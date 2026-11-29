@@ -28,3 +28,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Content scripts (added in plan Tasks 3–4): `npm run fetch-data`, `npm run validate`, `npm run content`, `npm run export-review <questId>`
 
 The implementation plan is `docs/superpowers/plans/2026-11-29-stage1-engine-one-day.md`. The quest YAML schema is `src/content/schema.ts`, the scenario pool is `content/SCENARIOS.md`, licensing obligations are in `docs/licensing.md`, and the optional Gemini notes are in `docs/ai-gemini.md`.
+
+## Player profiles
+
+A quest is compiled once per profile (`f-m | f-f | m-f | m-m`, meaning player gender then partner gender). Gendered wording goes in node `variants` with `when: { player?, partner? }`, not in copied files. Speakers are character ids from `content/characters.yaml` (`partner` = ハルト or ユイ). The player's kana name is `{player}` and is never allowed in `accept`. Anna plays `f-m`, so romance content is written for that profile first.

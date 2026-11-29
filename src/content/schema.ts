@@ -2,6 +2,37 @@ import { parse as parseYaml } from 'yaml'
 import { z } from 'zod'
 
 const nodeId = z.string().min(1)
+
+// ── Player profile: player gender × partner gender ─────────────────────────
+export const GENDERS = ['female', 'male'] as const
+export type Gender = (typeof GENDERS)[number]
+/** `<player>-<partner>`, e.g. 'f-m' = female player dating a man. */
+export const ALL_PROFILES = ['f-m', 'f-f', 'm-f', 'm-m'] as const
+export type Profile = (typeof ALL_PROFILES)[number]
+const letter = (g: 'f' | 'm'): Gender => (g === 'f' ? 'female' : 'male')
+export function profileParts(p: Profile): { player: Gender; partner: Gender } {
+  const [a, b] = p.split('-') as ['f' | 'm', 'f' | 'm']
+  return { player: letter(a), partner: letter(b) }
+}
+
+export const WhenSchema = z
+  .object({ player: z.enum(GENDERS).optional(), partner: z.enum(GENDERS).optional() })
+  .strict()
+  .refine((w) => w.player !== undefined || w.partner !== undefined, 'when needs player and/or partner')
+export type When = z.infer<typeof WhenSchema>
+export function matchesWhen(w: When, p: Profile): boolean {
+  const parts = profileParts(p)
+  return (w.player === undefined || w.player === parts.player) && (w.partner === undefined || w.partner === parts.partner)
+}
+
+// ── Body map regions for `point` nodes. Sided regions are the *character's* own right/left. ──
+const SIDED = ['eye', 'ear', 'shoulder', 'arm', 'elbow', 'wrist', 'hand', 'thigh', 'knee', 'shin', 'calf', 'ankle', 'heel', 'foot'] as const
+const SINGLE = ['head', 'face', 'nose', 'mouth', 'neck', 'throat', 'chest', 'stomach', 'back', 'lower-back', 'buttocks'] as const
+export const BODY_REGIONS = [...SINGLE, ...SIDED.flatMap((r) => [`${r}-r`, `${r}-l`] as const)] as [string, ...string[]]
+export const BODY_MAPS = ['body-front', 'body-back'] as const
+
+/** `{player}` is replaced by the player's chosen kana name at runtime; not allowed where answers are matched. */
+const noPlayerName = (s: string) => !s.includes('{player}')
 const flagValue = z.union([z.boolean(), z.number(), z.string()])
 
 export const HintsSchema = z.object({
@@ -31,12 +62,30 @@ export const ConditionSchema = z.union([
   z.object({ relationship: z.string().min(1), gte: z.number() }).strict(),
 ])
 
+const ChoiceOptionRef = () => ChoiceOption
+
+/** Per-profile override of a node's wording; first matching variant wins, fields replace the base. */
+const VariantSchema = z
+  .object({
+    when: WhenSchema,
+    speaker: z.string().optional(),
+    text: z.string().optional(),
+    source: z.lazy(() => SourceSchema).optional(),
+    hints: z.lazy(() => HintsSchema).optional(),
+    teach: z.lazy(() => TeachSchema).optional(),
+    accept: z.array(z.string().min(1).refine(noPlayerName, 'accept answers cannot contain {player}')).optional(),
+    options: z.array(z.lazy(ChoiceOptionRef)).optional(),
+  })
+  .strict()
+
 const spoken = {
+  /** A character id from content/characters.yaml (or `partner`), or a literal label like 店員. */
   speaker: z.string().optional(),
   source: SourceSchema,
   hints: HintsSchema,
   teach: TeachSchema.optional(),
   effects: EffectsSchema.optional(),
+  variants: z.array(VariantSchema).optional(),
 }
 
 const LineNode = z.object({
@@ -51,7 +100,17 @@ const InputNode = z.object({
   type: z.literal('input'),
   ...spoken,
   text: z.string().min(1),
-  accept: z.array(z.string().min(1)).min(1),
+  accept: z.array(z.string().min(1).refine(noPlayerName, 'accept answers cannot contain {player}')).min(1),
+  next: nodeId,
+})
+
+const PointNode = z.object({
+  type: z.literal('point'),
+  ...spoken,
+  map: z.enum(BODY_MAPS),
+  text: z.string().min(1),
+  /** Accepted body-region ids, e.g. [knee-r]. */
+  accept: z.array(z.enum(BODY_REGIONS)).min(1),
   next: nodeId,
 })
 
@@ -79,13 +138,15 @@ const BranchNode = z.object({
 
 const EndNode = z.object({ type: z.literal('end') })
 
-export const NodeSchema = z.discriminatedUnion('type', [LineNode, InputNode, ChoiceNode, BranchNode, EndNode])
+export const NodeSchema = z.discriminatedUnion('type', [LineNode, InputNode, PointNode, ChoiceNode, BranchNode, EndNode])
 
 export const QuestSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string().min(1),
   review: z.enum(['unreviewed', 'ai-checked', 'human-reviewed']),
   presentation: z.enum(['dialogue', 'phone']).default('dialogue'),
+  /** Which player/partner profiles this quest is written for. Default: all (gender-neutral quest). */
+  profiles: z.array(z.enum(ALL_PROFILES)).min(1).default([...ALL_PROFILES]),
   /** Surface → hiragana reading overrides for words kuromoji misreads. */
   readings: z.record(z.string(), z.string().regex(/^[ぁ-ゟー]+$/)).default({}),
   start: nodeId,
@@ -112,6 +173,14 @@ export const GrammarSchema = z.object({
   examples: z.array(z.object({ ja: z.string().min(1), en: z.string().min(1) })).default([]),
 })
 
+const CharacterSchema = z.object({ name: z.string().min(1), reading: z.string().optional() }).strict()
+export const CharactersSchema = z.object({
+  characters: z
+    .record(z.string().regex(/^[a-z0-9-]+$/), CharacterSchema)
+    .refine((c) => !('partner' in c), 'the id "partner" is reserved; define it under partner:'),
+  partner: z.object({ male: CharacterSchema, female: CharacterSchema }),
+})
+
 export type HintsSource = z.infer<typeof HintsSchema>
 export type EffectsSource = z.infer<typeof EffectsSchema>
 export type ConditionSource = z.infer<typeof ConditionSchema>
@@ -119,6 +188,8 @@ export type NodeSource = z.infer<typeof NodeSchema>
 export type QuestSource = z.infer<typeof QuestSchema>
 export type DaySource = z.infer<typeof DaySchema>
 export type GrammarSource = z.infer<typeof GrammarSchema>
+export type CharactersSource = z.infer<typeof CharactersSchema>
+export type Character = z.infer<typeof CharacterSchema>
 
 function parseWith<T>(schema: z.ZodType<T>, text: string, what: string): T {
   const result = schema.safeParse(parseYaml(text))
@@ -130,3 +201,4 @@ function parseWith<T>(schema: z.ZodType<T>, text: string, what: string): T {
 export const parseQuestYaml = (text: string): QuestSource => parseWith(QuestSchema, text, 'quest')
 export const parseDayYaml = (text: string): DaySource => parseWith(DaySchema, text, 'day')
 export const parseGrammarYaml = (text: string): GrammarSource => parseWith(GrammarSchema, text, 'grammar note')
+export const parseCharactersYaml = (text: string): CharactersSource => parseWith(CharactersSchema, text, 'characters')

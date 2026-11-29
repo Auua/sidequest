@@ -83,6 +83,14 @@ A single day in a small town, which exercises every system:
   - `npm run export-review` writes a readable sheet of all lines (Japanese, hints, English, notes) for a human reviewer later.
 - **Time: the story moves on each session, and finished days can be replayed.** Each session plays the next in-game day on the main save, and choices carry over. Any finished day can be replayed from the day log as a **sandbox episode** to try other choices. A replay never changes the main story, but words reviewed during it still update review progress, because review runs on real time. Bedtime review shows what's due in real time; if nothing is due, it gives a light recap of today's words.
 
+## Added 2026-11-29: player profile, family, health
+- **Player profile (Anna):** at a new game the player picks their own gender (女性／男性) and their partner's (男性／女性), which gives four profiles: `f-m`, `f-f`, `m-f`, `m-m`. **Anna's first is `f-m`**, a female player dating a man. Romance quests are written for one profile at a time. Unwritten profiles show 準備中 ("coming soon") and that slot is skipped.
+- **How it's built (my proposal):** quests stay single files. A line can carry `variants` keyed by `when: { player?, partner? }`, and the build compiles one version per profile, so furigana, dictionary and review checks run on each version. Gender changes real Japanese: casual first person (私／あたし／僕／俺), how others address you (〜ちゃん／〜くん), and the partner's speech style.
+- **Characters by id** in `content/characters.yaml`. The love interest is `partner`: **ハルト** (male) or **ユイ** (female), both easy to rename. This replaces the earlier ユキ placeholder.
+- **Player name (my proposal):** typed in kana at the new-game screen and written as `{player}` in lines, because family and friends need something to call you.
+- **New arcs (Anna):** extended family (cousins, grandparents, family events) and health and accidents (a sore knee → the doctor, body parts, symptoms). See `content/SCENARIOS.md`.
+- **New interaction, `point` (my proposal):** a body diagram. The doctor asks 「どこが痛いですか？」 ("Where does it hurt?") and you click 右膝 (right knee). It uses the same hint ladder and reveal rule as typed answers. The figure faces you, as on a Japanese 問診票 (intake form), so the character's right side is on your left.
+
 ## Calls I made after the review (open to correction)
 - **What goes into review:** only the words and grammar a quest explicitly tags with `teach`, plus any word Anna taps. Particles and the like don't go in automatically.
 - **Devices:** desktop browser with a keyboard first (arrow keys or WASD, Enter, the OS Japanese input). Clicking a word does what tapping does. Touch and phone layouts are out for now.

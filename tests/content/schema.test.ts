@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest'
-import { parseDayYaml, parseGrammarYaml, parseQuestYaml } from '../../src/content/schema'
+import {
+  ALL_PROFILES,
+  BODY_REGIONS,
+  matchesWhen,
+  parseCharactersYaml,
+  parseDayYaml,
+  parseGrammarYaml,
+  parseQuestYaml,
+  profileParts,
+} from '../../src/content/schema'
 
 const hints = `{ ja: いりますか？, note: 「ご利用」は「使う」の丁寧な言い方。, en: "Do you need a bag?" }`
 
@@ -107,5 +116,100 @@ examples:
   - { ja: 一緒に行きませんか。, en: Won't you come with me? }
 `)
     expect(g.examples).toHaveLength(1)
+  })
+})
+
+const date = `
+id: date-cafe
+title: カフェで
+review: unreviewed
+profiles: [f-m]
+start: hi
+nodes:
+  hi:
+    type: line
+    speaker: partner
+    text: "{player}、待った？"
+    source: authored
+    hints: { ja: 長く待ちましたか？, note: 「待った？」は「待ちましたか」のカジュアル形。, en: "Did you wait long?" }
+    variants:
+      - when: { player: male }
+        text: "{player}、待った？ごめんな。"
+    next: knee
+  knee:
+    type: point
+    speaker: doctor
+    map: body-front
+    text: どこが痛いですか？
+    source: authored
+    hints: { ja: 痛いところを教えてください。, note: 膝（ひざ）は脚の真ん中です。, en: "Where does it hurt?" }
+    accept: [knee-r]
+    next: done
+  done: { type: end }
+`
+
+describe('profiles, variants and point nodes', () => {
+  it('lists four player-partner profiles', () => {
+    expect(ALL_PROFILES).toEqual(['f-m', 'f-f', 'm-f', 'm-m'])
+    expect(profileParts('f-m')).toEqual({ player: 'female', partner: 'male' })
+  })
+
+  it('defaults profiles to all four', () => {
+    expect(parseQuestYaml(konbini).profiles).toEqual(ALL_PROFILES)
+  })
+
+  it('parses profiles, variants and a point node', () => {
+    const q = parseQuestYaml(date)
+    expect(q.profiles).toEqual(['f-m'])
+    const hi = q.nodes.hi
+    expect(hi?.type === 'line' && hi.variants?.[0]?.when).toEqual({ player: 'male' })
+    expect(q.nodes.knee?.type).toBe('point')
+  })
+
+  it('rejects an unknown body region', () => {
+    expect(() => parseQuestYaml(date.replace('accept: [knee-r]', 'accept: [kneee]'))).toThrow(/accept/)
+  })
+
+  it('rejects {player} inside typed accept answers', () => {
+    const bad = konbini.replace('accept: [大丈夫です', 'accept: ["{player}です"')
+    expect(() => parseQuestYaml(bad)).toThrow(/\{player\}/)
+  })
+
+  it('rejects an empty variant condition', () => {
+    expect(() => parseQuestYaml(date.replace('when: { player: male }', 'when: {}'))).toThrow()
+  })
+
+  it('matchesWhen checks player and partner', () => {
+    expect(matchesWhen({ player: 'male' }, 'm-f')).toBe(true)
+    expect(matchesWhen({ player: 'male' }, 'f-m')).toBe(false)
+    expect(matchesWhen({ player: 'female', partner: 'female' }, 'f-f')).toBe(true)
+  })
+
+  it('has sided body regions for limbs', () => {
+    expect(BODY_REGIONS).toContain('knee-r')
+    expect(BODY_REGIONS).toContain('knee-l')
+    expect(BODY_REGIONS).toContain('lower-back')
+    expect(BODY_REGIONS).not.toContain('knee')
+  })
+})
+
+describe('parseCharactersYaml', () => {
+  it('parses characters with a gendered partner', () => {
+    const c = parseCharactersYaml(`
+characters:
+  grandma: { name: おばあちゃん }
+  tanaka: { name: 田中先輩, reading: たなかせんぱい }
+partner:
+  male: { name: ハルト }
+  female: { name: ユイ }
+`)
+    expect(c.partner.male.name).toBe('ハルト')
+    expect(c.characters.tanaka?.reading).toBe('たなかせんぱい')
+  })
+
+  it('rejects a character id named partner', () => {
+    expect(() =>
+      parseCharactersYaml(`characters:\n  partner: { name: x }\npartner:\n  male: { name: a }\n  female: { name: b }\n`),
+    ).toThrow(/partner/)
   })
 })
