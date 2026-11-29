@@ -66,7 +66,7 @@ describe('day1-office playthrough', () => {
     expect(r.state.relationships).toEqual({ tanaka: 3, buchou: 1 })
     const taught = r.state.taughtToday
     expect(taught.filter((t) => t.startsWith('word:')).length).toBeGreaterThanOrEqual(5)
-    expect(taught).toEqual(expect.arrayContaining(['word:お疲れ様', 'word:障害', 'word:本番', 'word:承知', 'word:復旧']))
+    expect(taught).toEqual(expect.arrayContaining(['word:障害', 'word:本番', 'word:発生', 'word:復旧', 'word:現在', 'word:デプロイ', 'word:確認']))
     expect(seen.length).toBe(20)
   })
 
@@ -122,6 +122,7 @@ describe('day1-office playthrough', () => {
     expect(r.view().kind).toBe('end')
     expect(r.state.flags.fixed_staging_bug).toBe(true)
     expect(r.state.flags.ate_lunch_with_tanaka).toBeUndefined()
+    expect(r.state.taughtToday).toContain('word:承知') // taught on ryoukai, whose text has it (R22)
     // tanaka: −1 (ご苦労様) +1 −1 (quiet) +1 −1 (shoulder) +1; buchou: −1 −1 (casual, hiding) 0 (させていただく) +1
     expect(r.state.relationships).toEqual({ tanaka: 0, buchou: -1 })
   })

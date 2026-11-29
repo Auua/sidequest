@@ -21,7 +21,7 @@
 # correct for all of them; only the word popup is missing.
 id: day1-line
 title: 夜・LINE
-review: unreviewed   # Gemini cross-check pending: both attempts hit 429 (see content/reviews/day1-line.md)
+review: unreviewed   # Gemini cross-check pending: all three attempts hit 429 (see content/reviews/day1-line.md)
 presentation: phone
 profiles: [f-m]
 start: stamp_in
@@ -49,6 +49,19 @@ nodes:
       note: 「スタンプ」＝LINEで送る、大きな絵。言葉の代わりに気持ちを伝えます。「おじぎ」＝頭を下げるあいさつ。
       en: (A sticker of a bear bowing, saying "Good work today")
     teach: { words: [スタンプ, おじぎ] }
+    next: kidoku
+
+  # She opened the chat, so ハルト sees 既読 (read) next to his sticker.
+  kidoku:
+    type: line
+    speaker: partner
+    text: お、既読ついた。
+    source: authored
+    hints:
+      ja: あなたがメッセージを読んだことが、ハルトにわかりました。
+      note: 「既読」＝LINEで、相手がメッセージを読んだというしるし。読むと、送った人の画面に「既読」と出ます。「つく」＝ここでは、しるしが出ること。
+      en: Oh, it says "read."
+    teach: { words: [既読] }
     next: ask_home
 
   ask_home:
@@ -58,9 +71,8 @@ nodes:
     source: authored
     hints:
       ja: もう家にいますか？と聞いています。返事をしましょう。
-      note: 「おつかれ」は「お疲れ様」の短い言い方で、仲のいい人に使います。「もう家？」＝もう家にいるの？
+      note: 「おつかれ」は「お疲れ様」の短い言い方で、仲のいい人に使います。「もう家？」＝もう家にいるの？ 既読がついているので、ハルトは返事を待っています。
       en: Hey, good work today! Are you home yet?
-    teach: { words: [既読] }
     options:
       - text: うん、家だよ。今、晩ご飯食べ終わったところ。
         en: Yeah, I'm home. I just finished dinner.
@@ -86,7 +98,7 @@ nodes:
       en: Welcome home. How was work today?
     teach: { words: [おかえり] }
     options:
-      - text: 実は、朝ステージングで障害があって……原因、私の設定ミスだった。
+      - text: 実は朝、ステージングで障害があって……原因、私の設定ミスだったんだ。
         en: Actually, there was an incident on staging this morning... and it was my config mistake.
         next: bug_comfort
         effects: { relationships: { partner: 1 } }
@@ -157,6 +169,9 @@ nodes:
       - うん、なんとか直ったよ
       - もう直ってる
       - 直ってるよ
+      - うん、もう直ってるよ
+      - もう直ったよ、ありがとう
+      - 修正したよ
       # polite forms are a little distant to a partner but still a fine answer
       - 直りました
       - はい、直りました
@@ -223,6 +238,11 @@ nodes:
       - 肉じゃがとサラダ食べたよ
       - 肉じゃが作ったんだ
       - 肉じゃがを作ったんだ
+      - 肉じゃがにした
+      - 肉じゃが作ってみた
+      - 肉じゃが作ってみたよ
+      - 肉じゃが作ったの
+      - 肉じゃがだった
       - 肉じゃがです
       - 肉じゃがを作りました
     next: salty_gate
@@ -351,7 +371,7 @@ nodes:
     source: authored
     hints:
       ja: それは、コンビニの新しいプリンですか？ うらやましいです。ハルトも明日買います。
-      note: 「もしかして」＝ひょっとしたら、〜かもしれない。「やつ」＝ここでは「もの」のくだけた言い方。「買おっと」＝「買おう」に「と」がついた形で、自分に言うように決める話し言葉です。
+      note: 「もしかして」＝ひょっとしたら、〜かもしれない。「やつ」＝ここでは「もの」のくだけた言い方。「買おっと」＝「買おうっと」の短い形で、自分に言うように決める話し言葉。
       en: Wait, is that the new one from the konbini? Lucky. I'm getting one tomorrow too.
     teach: { words: [もしかして, やつ] }
     next: weekend
@@ -403,6 +423,15 @@ nodes:
       - 暇
       - うん、暇
       - 大丈夫
+      - 土日空いてるよ
+      - 土日なら空いてる
+      - 日曜空いてる
+      - 土曜空いてるよ
+      - うん、なんで
+      - 空いてるよ、何かあるの
+      - 今のところ空いてる
+      - たぶん空いてる
+      # bare はい stays here: on LINE a short はい is an ordinary "yeah", not the keigo that keigo_tease teases.
       - はい
     next: plan
     branches:
@@ -429,6 +458,22 @@ nodes:
           - ごめん、今週はちょっと
           - ちょっと予定がある
           - ごめん、ちょっと予定ある
+          - 忙しい
+          - ちょっと忙しい
+          - ごめん、忙しい
+          - ごめん、忙しいんだ
+          - 無理
+          - ごめん、無理
+          - ごめん、無理かも
+          - ごめん、仕事がある
+          - ごめん、予定あるの
+          - ごめん、用事あるんだ
+          - ごめんなさい、予定がある
+          - ごめんね、予定あるんだ
+        next: busy
+      # polite busy replies: correct Japanese, so they are accepted; they go to the same "next weekend" scene
+      # (one keigo tease on the free path is enough).
+      - accept: [予定があります, すみません、予定があります, すみません、今週末はちょっと, 予定があるので、すみません]
         next: busy
       # polite です／ます to a partner: correct Japanese, so it is accepted; ハルト teases her and goes on.
       - accept: [空いてます, 空いています, はい、空いてます, はい、空いています, 暇です, 予定はありません, 予定はないです, 大丈夫です]
@@ -515,6 +560,15 @@ nodes:
       - 行きたいです
       - はい、行きたいです
       - ぜひ行きたいです
+      - いいの？行きたい
+      - 本当？行きたい
+      - 行く、楽しみ
+      - 行こう、楽しみ
+      - いいね、楽しみ
+      - いいね、水族館行こう
+      - うん、行きたい、ありがとう
+      - 行きたい、誘ってくれてありがとう
+      - いつ行く
       - うん
     next: date_set
     branches:
@@ -537,6 +591,11 @@ nodes:
           - 遠慮しておく
           - ごめん、行けない
           - 行けない
+          - ごめん、無理
+          - ごめん、行けないや
+          - ごめん、その日はちょっと
+          - 来週末も予定ある
+          - ごめん、来週末も無理
         next: date_later
 
   plan_next:
@@ -571,7 +630,7 @@ nodes:
   date_later:
     type: line
     speaker: partner
-    text: そっか、わかった。じゃあ、また今度な。
+    text: わかった。じゃあ、また今度な。
     source: authored
     hints:
       ja: わかりました。では、また今度にしましょう。
@@ -612,6 +671,12 @@ nodes:
       - ゆっくり休んでね、おやすみ
       - うん、おやすみなさい
       - おやすみなさい、また明日
+      - おやすみ、いい夢見てね
+      - うん、おやすみー
+      - わかった、おやすみ
+      - 私もそろそろ寝る、おやすみ
+      - おやすみ、明日も頑張ってね
+      - おやすみ、またね
     next: stamp_out
 
   stamp_out:
@@ -621,7 +686,7 @@ nodes:
     source: authored
     hints:
       ja: ハルトから、クマが寝ているスタンプが来ました。
-      note: 「布団」＝寝る時に使う、日本のふとん。「ぐっすり」＝よく眠っている様子。
+      note: 「布団」＝床に敷いて寝る、日本の寝具。「ぐっすり」＝よく眠っている様子。
       en: (A sticker of a bear sound asleep under a futon)
     teach: { words: [布団, ぐっすり] }
     next: done

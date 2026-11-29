@@ -52,3 +52,10 @@ These came from the controller's code review, not from Gemini. All items were ap
 - **M6:** pudding continuity. pudding_have now says the pudding was kept in the office fridge and brought along on the way home: 「朝コンビニで買ったプリンを、まだ食べていなかった。会社の冷蔵庫に入れておいて、帰りに持ってきたんだ。」 This fits the konbini (for after work) and the office (田中先輩 sees it in the bag at lunch).
 - **M7:** the self-checkout line now says 「商品のバーコードをスキャンしてください。」. The teach word is スキャン instead of 読み取る.
 - **M8:** skipped. The aisle accept list already covers the natural "I'll go myself" replies; ambiguous ones stay out on purpose.
+
+### Controller ruling R22 (2026-11-29): outcome
+A teach word must now be in the node's own text, because the review card's sentence is that text.
+- eggs_where: どこ is no longer taught.
+- staffed: 枚 is no longer taught.
+- pack: the text now has 「次は袋詰めだ。」 so 袋詰め can be taught there (en updated). 詰める is no longer taught.
+- The pack edit has not had an AI pass yet.

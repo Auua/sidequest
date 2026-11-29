@@ -44,3 +44,11 @@ These came from the controller's code review, not from Gemini. All items were ap
   - The last sentence now says 「最後の動詞だけが、文の時制（過去か今か）やていねいさを決めます。」 (M1).
   - The same 「て形」 fix was made in g-tewa-ikenai.
   - A new test asserts that no grammar note's reading contains てかたち.
+
+### Controller ruling R22 (2026-11-29): outcome
+A teach word must now be in the node's own text, because the review card's sentence is that text.
+- season: 大さじ is no longer taught here (recipe teaches it).
+- taste: 足す／小さじ moved to taste_good. Its text is now 「小さじ１足したら、ちょうどいい味になった。」 (was 「うん、ちょうどいい。」), and its hints were updated.
+- phone: 箸置き moved to serve. serve now ends 「お箸は、いつもの箸置きに置いておく。」 and its hints were updated.
+- gochiso: ごちそうさま is no longer taught (it is only in the answer).
+- These text edits have not had an AI pass yet; the quest is still unreviewed.

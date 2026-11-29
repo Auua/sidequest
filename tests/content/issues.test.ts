@@ -67,9 +67,9 @@ describe('input branch checks', () => {
     expect(await issuesOf(yaml)).toEqual([])
   })
 
-  it('a teach word may come from a branch answer', async () => {
+  it('a teach word only in a branch answer is an error (the review card comes from the node text)', async () => {
     const yaml = mutate(branch('{ accept: [ありがとう], next: done }'), 'tatoeba:12345\n', 'tatoeba:12345\n    teach: { words: [ありがとう] }\n')
-    expect(await issuesOf(yaml)).toEqual([])
+    expectOne(await issuesOf(yaml), 'error', 'teach word not in text: "ありがとう"')
   })
 })
 
@@ -78,9 +78,9 @@ describe('teach checks', () => {
     expectOne(await issuesOf(mutate(valid, 'words: [いらっしゃる]', 'words: [食べる]')), 'error', 'teach word not in text')
   })
 
-  it('teach word found in accept answers', async () => {
+  it('teach word only in accept answers is an error (the review card comes from the node text)', async () => {
     const yaml = mutate(valid, 'accept: [大丈夫です', 'teach: { words: [大丈夫] }\n    accept: [大丈夫です')
-    expect(await issuesOf(yaml)).toEqual([])
+    expectOne(await issuesOf(yaml), 'error', 'teach word not in text: "大丈夫"')
   })
 
   it('unknown grammar id', async () => {

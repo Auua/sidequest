@@ -40,3 +40,8 @@ Gemini found no problems with naturalness, politeness, readings, etiquette accur
 
 ### Re-run 2026-11-29 (gemini-3.5-flash, Interactions API)
 The edited morning quest (the round 1 changes above, which had not had an AI pass yet) was re-reviewed by gemini-3.5-flash, a full Flash model; gemini-3.8-flash timed out first. It returned **no findings**, so nothing needed deciding. The quest stays `review: ai-checked`, now covering the round 1 edits too.
+
+### Controller ruling R22 (2026-11-29): outcome
+A teach word must now be in the node's own text, because the review card's sentence is that text.
+- greet: おはようございます moved to sato_hello (佐藤さん: 「あら、{player}さん。おはようございます。」).
+- No text changed.
