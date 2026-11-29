@@ -1,0 +1,349 @@
+import type { CompiledGrammar, QuestDict, RichText, Token } from '../content/compiled'
+import type { BODY_MAPS } from '../content/schema'
+import type { QuestRunner, RunnerEvent, View } from '../engine/runner'
+import type { Settings } from '../save/storage'
+import type { Srs } from '../srs/srs'
+import { renderBodyMap, renderRegionLabel } from './bodyMap'
+import { el, grammarLinksFor, hintsBlock, lineBlock, nextButton, optionButton, type PartsCtx } from './dialogueParts'
+import { furiganaRule, renderRichText } from './richText'
+import { showWordPopup } from './wordPopup'
+
+export { speak } from './tts'
+
+type BodyMap = (typeof BODY_MAPS)[number]
+type Presentation = 'dialogue' | 'phone'
+type Spoken = Exclude<View, { kind: 'feedback' } | { kind: 'end' }>
+
+export type DialogueDeps = {
+  srs: Srs
+  settings: Settings
+  dict: QuestDict
+  grammar: CompiledGrammar
+  onTeach: (e: RunnerEvent) => void
+  onTapWord: (t: Token, sentence: RichText, en: string) => void
+  /** Display name for a node's speaker (character id → name). Default: as written. */
+  speakerName?: (speaker: string) => string
+  /** Source of the static body SVGs. Default: fetch from public/assets/body. */
+  loadSvg?: (map: BodyMap) => Promise<string>
+}
+
+const defaultLoadSvg = async (map: BodyMap): Promise<string> => {
+  const res = await fetch(`${import.meta.env.BASE_URL}assets/body/${map}.svg`)
+  if (!res.ok) throw new Error(`Failed to load ${map}.svg: ${res.status}`)
+  return res.text()
+}
+
+const isTextField = (t: EventTarget | null): boolean =>
+  t instanceof HTMLElement && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)
+
+/** Drives a QuestRunner through the HTML dialogue layer (dialogue box or phone/LINE chat). */
+export class DialogueController {
+  private runner: QuestRunner | undefined
+  private phone = false
+  private frame: HTMLElement | undefined
+  private log: HTMLElement | undefined
+  private panel: HTMLElement | undefined
+  private hintsEl: HTMLElement | undefined
+  private finish: (() => void) | undefined
+  private closePopup: (() => void) | undefined
+  /** Set while a correct body-map pick is labelled; Enter/つぎへ continues to the runner's next view. */
+  private ack: (() => void) | undefined
+  private lastBubbled: string | undefined
+  private feedbackEn = false
+  private composing = false
+  private renderSeq = 0
+  private readonly svgCache = new Map<BodyMap, string>()
+  private readonly ctx: PartsCtx
+
+  constructor(
+    private readonly root: HTMLElement,
+    private readonly deps: DialogueDeps,
+  ) {
+    const showRuby = furiganaRule(deps.settings, deps.srs)
+    const playerName = deps.settings.playerName
+    this.ctx = {
+      rt: (rt, en) => renderRichText(rt, { playerName, showRuby, onWord: (t, anchor) => this.openWord(t, anchor, rt, en) }),
+      plainRt: (rt) => renderRichText(rt, { playerName, showRuby }),
+      speakerName: deps.speakerName ?? ((s) => s),
+      playerName,
+      tts: deps.settings.tts,
+    }
+  }
+
+  play(runner: QuestRunner, presentation: Presentation): Promise<void> {
+    if (this.runner) throw new Error('DialogueController is already playing')
+    this.runner = runner
+    this.phone = presentation === 'phone'
+    this.lastBubbled = undefined
+    const frame = el('div', this.phone ? 'phone' : 'dialogue-box')
+    if (this.phone) {
+      this.log = el('div', 'phone-log')
+      frame.append(this.log)
+    }
+    this.panel = el('div', 'dialogue-panel')
+    frame.append(this.panel)
+    this.frame = frame
+    this.root.append(frame)
+    this.root.ownerDocument.addEventListener('keydown', this.onKey)
+    return new Promise<void>((resolve) => {
+      this.finish = resolve
+      this.forward()
+      this.render()
+    })
+  }
+
+  // ── runner plumbing ──────────────────────────────────────────────────────────
+
+  private get r(): QuestRunner {
+    if (!this.runner) throw new Error('Not playing')
+    return this.runner
+  }
+
+  private forward(): void {
+    for (const e of this.r.drainEvents()) this.deps.onTeach(e)
+  }
+
+  /** Run a runner call, forward its events, and redraw. */
+  private act(fn: (r: QuestRunner) => void): void {
+    fn(this.r)
+    this.forward()
+    this.render()
+  }
+
+  private end(): void {
+    this.root.ownerDocument.removeEventListener('keydown', this.onKey)
+    this.closeWord()
+    this.frame?.remove()
+    this.frame = this.log = this.panel = this.hintsEl = undefined
+    this.runner = undefined
+    this.ack = undefined
+    const done = this.finish
+    this.finish = undefined
+    done?.()
+  }
+
+  // ── rendering ────────────────────────────────────────────────────────────────
+
+  private render(): void {
+    this.closeWord()
+    this.ack = undefined
+    this.composing = false
+    const seq = ++this.renderSeq
+    const v = this.r.view()
+    if (v.kind === 'end') return this.end()
+    const panel = this.panel!
+    panel.replaceChildren()
+    this.hintsEl = undefined
+    if (v.kind === 'feedback') return this.renderFeedback(v.etiquette)
+    this.feedbackEn = false
+
+    const text = v.text
+    if (text) {
+      const opts = { ...(v.speaker !== undefined ? { speaker: v.speaker } : {}), text, en: v.hints.en, ...(v.kind === 'line' ? { style: v.style } : {}) }
+      if (!this.phone) panel.append(lineBlock(this.ctx, opts))
+      else if (this.lastBubbled !== v.nodeId) this.bubble(lineBlock(this.ctx, { ...opts, cls: 'bubble them' }))
+    }
+    this.lastBubbled = v.nodeId
+    this.hintsEl = hintsBlock(this.ctx, v.hints, this.r.hintLevel())
+    panel.append(this.hintsEl)
+
+    switch (v.kind) {
+      case 'line':
+        panel.append(nextButton(() => this.act((r) => r.advance())))
+        break
+      case 'choice': {
+        const list = el('div', 'options')
+        v.options.forEach((o, i) => list.append(optionButton(this.ctx, i, o.text, () => this.choose(i))))
+        panel.append(list)
+        break
+      }
+      case 'input':
+        this.renderInput(v)
+        break
+      case 'point':
+        this.renderPoint(v, seq)
+        break
+    }
+  }
+
+  private bubble(b: HTMLElement): void {
+    this.log!.append(b)
+    b.scrollIntoView?.({ block: 'end' })
+  }
+
+  private meBubble(content: HTMLElement | string): void {
+    if (!this.phone) return
+    const b = el('div', 'bubble me')
+    b.append(content)
+    this.bubble(b)
+  }
+
+  private refreshHints(v: Spoken): void {
+    const fresh = hintsBlock(this.ctx, v.hints, this.r.hintLevel())
+    this.hintsEl?.replaceWith(fresh)
+    this.hintsEl = fresh
+  }
+
+  private renderFeedback(et: { ja: RichText; en: string }): void {
+    const box = el('div', 'feedback')
+    const ja = el('div', 'feedback-ja')
+    ja.lang = 'ja'
+    ja.append(this.ctx.rt(et.ja, et.en))
+    box.append(ja)
+    if (this.feedbackEn) {
+      const en = el('div', 'feedback-en', et.en)
+      en.lang = 'en'
+      box.append(en)
+    }
+    this.panel!.append(box, nextButton(() => this.act((r) => r.advance())))
+  }
+
+  private choose(i: number): void {
+    const v = this.r.view()
+    if (v.kind !== 'choice' || !v.options[i]) return
+    this.meBubble(this.ctx.plainRt(v.options[i].text))
+    this.act((r) => r.choose(i))
+  }
+
+  private renderInput(v: Extract<View, { kind: 'input' }>): void {
+    const panel = this.panel!
+    if (v.revealed) {
+      const rev = el('div', 'revealed')
+      rev.lang = 'ja'
+      rev.append(this.ctx.rt(v.revealed, v.hints.en))
+      panel.append(rev, nextButton(() => this.act((r) => r.advance())))
+    }
+    const input = el('input', 'answer')
+    input.type = 'text'
+    input.lang = 'ja'
+    input.autocomplete = 'off'
+    input.spellcheck = false
+    input.addEventListener('compositionstart', () => (this.composing = true))
+    input.addEventListener('compositionend', () => (this.composing = false))
+    input.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter') return
+      // IME: Enter confirms the conversion, not the answer. Chrome flags isComposing; Safari sends keyCode 229 after compositionend.
+      if (e.isComposing || e.keyCode === 229 || this.composing) return
+      e.preventDefault()
+      this.submit(input.value)
+    })
+    panel.append(input)
+    input.focus()
+  }
+
+  private submit(value: string): void {
+    if (!value.trim()) return
+    const { correct } = this.r.submit(value)
+    this.forward()
+    if (correct) this.meBubble(value)
+    this.render()
+    if (correct) return
+    const input = this.panel?.querySelector<HTMLInputElement>('input.answer')
+    if (!input) return
+    input.value = value
+    shake(input)
+    input.focus()
+  }
+
+  private renderPoint(v: Extract<View, { kind: 'point' }>, seq: number): void {
+    const wrap = el('div', 'body-wrap')
+    const labels = el('div', 'region-labels')
+    this.panel!.append(wrap, labels)
+    const mount = (svgText: string) => {
+      if (seq !== this.renderSeq) return
+      const svg = renderBodyMap(svgText, (region) => this.pick(region, svg, labels))
+      wrap.append(svg)
+      if (v.revealed) {
+        svg.querySelector(`[data-region="${v.revealed}"]`)?.classList.add('revealed')
+        labels.append(renderRegionLabel(v.revealed))
+        this.panel!.append(nextButton(() => this.act((r) => r.advance())))
+      }
+    }
+    const cached = this.svgCache.get(v.map)
+    if (cached !== undefined) return mount(cached)
+    wrap.classList.add('loading')
+    void (this.deps.loadSvg ?? defaultLoadSvg)(v.map).then(
+      (text) => {
+        this.svgCache.set(v.map, text)
+        wrap.classList.remove('loading')
+        mount(text)
+      },
+      (err: unknown) => {
+        if (seq === this.renderSeq) wrap.textContent = String(err)
+      },
+    )
+  }
+
+  private pick(region: string, svg: SVGSVGElement, labels: HTMLElement): void {
+    if (this.ack || !this.runner) return
+    const { correct } = this.r.submitPoint(region)
+    this.forward()
+    if (!correct) {
+      this.render()
+      const wrap = this.panel?.querySelector<HTMLElement>('.body-wrap')
+      if (wrap) shake(wrap)
+      return
+    }
+    // Show the region's name before moving on; the runner has already advanced.
+    svg.querySelector(`[data-region="${region}"]`)?.classList.add('correct')
+    labels.append(renderRegionLabel(region))
+    this.meBubble(renderRegionLabel(region))
+    const go = () => this.render()
+    this.ack = go
+    this.panel!.querySelector('.hints')?.remove()
+    this.panel!.append(nextButton(go))
+  }
+
+  // ── word popup ───────────────────────────────────────────────────────────────
+
+  private openWord(t: Token, anchor: HTMLElement, sentence: RichText, en: string): void {
+    this.closeWord()
+    const entry = t.dictId !== undefined ? this.deps.dict[t.dictId] : undefined
+    this.closePopup = showWordPopup(anchor, t, entry, grammarLinksFor(this.deps.grammar, sentence), () => this.deps.onTapWord(t, sentence, en))
+  }
+
+  private closeWord(): void {
+    this.closePopup?.()
+    this.closePopup = undefined
+  }
+
+  // ── keys ─────────────────────────────────────────────────────────────────────
+
+  private readonly onKey = (e: KeyboardEvent): void => {
+    if (!this.runner) return
+    if (e.key === 'Escape') return this.closeWord()
+    if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey || isTextField(e.target)) return
+    const onButton = e.target instanceof HTMLElement && e.target.tagName === 'BUTTON'
+    if (e.key === 'Enter' || e.key === ' ') {
+      if (onButton) return // let the focused button's own click happen
+      e.preventDefault()
+      if (this.ack) return this.ack()
+      const v = this.r.view()
+      if (v.kind === 'line' || v.kind === 'feedback' || ((v.kind === 'input' || v.kind === 'point') && v.revealed !== undefined)) {
+        this.act((r) => r.advance())
+      }
+      return
+    }
+    if (this.ack) return
+    if (e.key === 'h' || e.key === 'H') return this.hint()
+    if (/^[1-9]$/.test(e.key)) this.choose(Number(e.key) - 1)
+  }
+
+  private hint(): void {
+    const v = this.r.view()
+    if (v.kind === 'end') return
+    if (v.kind === 'feedback') {
+      this.feedbackEn = true
+      return this.render()
+    }
+    this.r.requestHint()
+    this.refreshHints(v)
+  }
+}
+
+function shake(target: HTMLElement): void {
+  target.classList.remove('shake')
+  void target.offsetWidth // restart the animation
+  target.classList.add('shake')
+  target.addEventListener('animationend', () => target.classList.remove('shake'), { once: true })
+}

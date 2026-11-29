@@ -1,0 +1,85 @@
+import type { CompiledGrammar, CompiledHints, RichText } from '../content/compiled'
+import { speak } from './tts'
+
+/** Shared rendering context for one dialogue: furigana rule, player name, word taps, speaker names. */
+export type PartsCtx = {
+  rt: (rt: RichText, en: string) => HTMLElement
+  plainRt: (rt: RichText) => HTMLElement
+  speakerName: (speaker: string) => string
+  playerName: string
+  tts: boolean
+}
+
+export function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, text?: string): HTMLElementTagNameMap[K] {
+  const e = document.createElement(tag)
+  if (cls) e.className = cls
+  if (text !== undefined) e.textContent = text
+  return e
+}
+
+export function button(cls: string, text: string, onClick: () => void): HTMLButtonElement {
+  const b = el('button', cls, text)
+  b.type = 'button'
+  b.addEventListener('click', onClick)
+  return b
+}
+
+export const nextButton = (onClick: () => void) => button('next', 'つぎへ', onClick)
+
+/** What TTS should read: the sentence with the player's name substituted. */
+export function speechText(rt: RichText, playerName: string): string {
+  if (rt.tokens.length === 0) return rt.raw.replaceAll('{player}', playerName)
+  return rt.tokens.map((t) => (t.pos === 'player' ? playerName : t.surface)).join('')
+}
+
+/** A spoken/document line: optional speaker label, the text (word-tappable), and a 🔊 button when TTS is on. */
+export function lineBlock(ctx: PartsCtx, o: { speaker?: string; text: RichText; en: string; style?: 'speech' | 'document'; cls?: string }): HTMLElement {
+  const box = el('div', o.cls ?? 'line')
+  if (o.speaker !== undefined) box.append(el('div', 'speaker', ctx.speakerName(o.speaker)))
+  const body = el('div', o.style === 'document' ? 'line-text doc' : 'line-text')
+  body.lang = 'ja'
+  body.append(ctx.rt(o.text, o.en))
+  box.append(body)
+  if (ctx.tts) {
+    const b = button('tts', '🔊', () => speak(speechText(o.text, ctx.playerName)))
+    b.setAttribute('aria-label', '読み上げ')
+    box.append(b)
+  }
+  return box
+}
+
+/** The hint ladder up to `level`: 1 = simpler Japanese, 2 = note, 3 = English. */
+export function hintsBlock(ctx: PartsCtx, hints: CompiledHints, level: number): HTMLElement {
+  const box = el('div', 'hints')
+  if (level >= 1) box.append(wrapRt('hint-ja', ctx.rt(hints.ja, hints.en)))
+  if (level >= 2) box.append(wrapRt('hint-note', ctx.rt(hints.note, hints.en)))
+  if (level >= 3) {
+    const en = el('div', 'hint-en', hints.en)
+    en.lang = 'en'
+    box.append(en)
+  }
+  return box
+}
+
+function wrapRt(cls: string, rt: HTMLElement): HTMLElement {
+  const d = el('div', cls)
+  d.lang = 'ja'
+  d.append(rt)
+  return d
+}
+
+export function optionButton(ctx: PartsCtx, i: number, text: RichText, onClick: () => void): HTMLButtonElement {
+  const b = button('option', '', onClick)
+  b.append(el('span', 'option-num', `${i + 1}`), ctx.plainRt(text))
+  return b
+}
+
+/** Grammar entries whose pattern (minus a leading 〜) occurs in the sentence; shown as popup links. */
+export function grammarLinksFor(grammar: CompiledGrammar, sentence: RichText): string[] {
+  const out: string[] = []
+  for (const g of Object.values(grammar)) {
+    const p = g.pattern.replace(/^[〜~～]/, '').trim()
+    if (p && sentence.raw.includes(p)) out.push(g.title)
+  }
+  return out
+}
