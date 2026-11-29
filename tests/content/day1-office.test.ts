@@ -212,6 +212,62 @@ describe('day1-office playthrough', () => {
     expect(lunch.branches?.[0]?.accept.find((a) => a.raw.includes('一人'))?.readingNorm).toContain('ひとり')
   })
 
+  it('報連相 reads ほうれんそう (admit note and etiquette, 朝会 etiquette) and 一文字 reads いちもじ', () => {
+    const r = (tokens: { surface: string; reading: string }[], surface: string) => tokens.find((k) => k.surface === surface)?.reading
+    const admit = quest.nodes.admit
+    const rep = quest.nodes.report_buchou
+    const found = quest.nodes.found
+    if (admit?.type !== 'choice' || rep?.type !== 'choice' || found?.type !== 'line') throw new Error('unexpected node types')
+    expect(r(admit.hints.note.tokens, '報連相')).toBe('ほうれんそう')
+    expect(r(admit.options[1]!.etiquette!.ja.tokens, '報連相')).toBe('ほうれんそう')
+    expect(r(rep.options[2]!.etiquette!.ja.tokens, '報連相')).toBe('ほうれんそう')
+    expect(r(found.text.tokens, '一文字')).toBe('いちもじ')
+  })
+
+  it('the 朝会 report uses 〜により and いたします; the review request says what is needed; the pudding is seen in the bag', () => {
+    const rep = quest.nodes.report_buchou
+    const ask = quest.nodes.ask_review
+    const pudding = quest.nodes.pudding
+    if (rep?.type !== 'choice' || ask?.type !== 'choice' || pudding?.type !== 'line') throw new Error('unexpected node types')
+    expect(rep.options[0]?.text.raw).toBe('昨日の私の設定ミスにより、ステージング環境で障害が発生しておりました。先ほど修正をデプロイし、現在は復旧しております。本番環境への影響はございません。今後は確認を徹底いたします。申し訳ありませんでした。')
+    for (const i of [0, 1]) expect(ask.options[i]?.text.raw).toContain('プルリクのレビューをお願いしたいんですが。')
+    expect(ask.options[2]?.etiquette?.ja.raw).toContain('見ていただけますか')
+    expect(pudding.text.raw).toContain('袋に入ってるの')
+  })
+
+  // Fix round 1: answers the review found missing. Each must be accepted and lead to its own next.
+  it.each([
+    ['where_env', 'ステージング環境で起きてます', 'cause'],
+    ['where_env', 'ステージングだけ', 'cause'],
+    ['where_env', 'ステージング環境みたいです', 'cause'],
+    ['where_env', 'ステージングみたいです', 'cause'],
+    ['buchou_ack', 'はい、承知しました、見直しておきます', 'work_after'],
+    ['buchou_ack', '承知いたしました、田中さんと見直します', 'work_after'],
+    ['buchou_ack', '承知しました、田中さんと見直しておきます', 'work_after'],
+    ['buchou_ack', 'はい、田中さんと見直しておきます', 'work_after'],
+    ['buchou_ack', '見直します', 'work_after'],
+    ['buchou_ack', 'はい、見直します', 'work_after'],
+    ['buchou_ack', 'わかりました、ありがとうございます', 'work_after'],
+    ['buchou_ack', '了解いたしました', 'ryoukai'],
+    ['buchou_ack', 'はい、了解いたしました', 'ryoukai'],
+    ['lunch', 'いいですよ', 'lunch_yes'],
+    ['lunch', 'はい、いいですよ', 'lunch_yes'],
+    ['lunch', '行きましょう', 'lunch_yes'],
+    ['lunch', 'はい、行きましょう', 'lunch_yes'],
+    ['lunch', 'ご一緒します', 'lunch_yes'],
+    ['lunch', 'ぜひご一緒させてください', 'lunch_yes'],
+    ['lunch', 'ご一緒させてください', 'lunch_yes'],
+    ['lunch', '食べたいです', 'lunch_yes'],
+    ['lunch', 'ごめんなさい、今日はちょっと', 'lunch_no'],
+    ['lunch', 'すみません、今日は遠慮しておきます', 'lunch_no'],
+    ['lunch', '今日は遠慮しておきます', 'lunch_no'],
+    ['lunch', 'すみません、また今度で', 'lunch_no'],
+  ])('%s accepts %s → %s', (id, answer, next) => {
+    const r = start(id)
+    expect(r.submit(answer)).toEqual({ correct: true })
+    expect(nodeOf(r)).toBe(next)
+  })
+
   it('day1.yaml plays the office after the konbini, and the review stays last', () => {
     const day = parseDayYaml(readFileSync('content/days/day1.yaml', 'utf8'))
     expect(day.slots[2]).toEqual({ quest: 'day1-office', location: 'office', time: '昼' })

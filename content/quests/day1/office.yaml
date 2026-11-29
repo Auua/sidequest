@@ -29,6 +29,8 @@ readings:
   一人: ひとり         # read いちにん otherwise
   唐揚げ: からあげ     # kuromoji reads 唐 as とう on its own
   正しく: ただしく     # read まさしく in the mail note otherwise
+  報連相: ほうれんそう # read ほうれんしょう otherwise
+  一文字: いちもじ     # read ひともじ otherwise; いちもじ is the usual reading for "one character off"
   # validate warns '"ステージング" not in dictionary' on report, where_env, review_ok, deployed and report_buchou:
   # JMdict has no entry for this IT loanword. Kept: ステージング（環境） is what Japanese dev teams call it; the
   # furigana is plain katakana, only the popup is missing.
@@ -131,6 +133,10 @@ nodes:
       - ステージングだけで、本番には影響ないです
       - 本番じゃなくてステージングです
       - 本番ではなくステージングです
+      - ステージング環境で起きてます
+      - ステージングだけ
+      - ステージング環境みたいです
+      - ステージングみたいです
     next: cause
 
   cause:
@@ -186,8 +192,8 @@ nodes:
       en: How should I tell Tanaka-senpai?
     teach: { words: [伝える] }
     options:
-      - text: 田中さん、原因がわかりました。昨日の私の設定ミスです。すみません。
-        en: Tanaka-san, I found the cause. It was my config mistake yesterday. Sorry.
+      - text: 田中さん、原因がわかりました。昨日の私の設定ミスでした。すみません。
+        en: Tanaka-san, I found the cause. It was my config mistake from yesterday. Sorry.
         next: tanaka_ok
         effects: { relationships: { tanaka: 1 } }
       - text: （黙って直して、何も言わないでおく）
@@ -231,12 +237,12 @@ nodes:
       en: I'd like to ask for a review, but how?
     teach: { words: [よろしい] }
     options:
-      - text: （手が止まるのを待って）田中さん、今お時間よろしいですか？
-        en: (Wait until they pause) Tanaka-san, do you have a moment?
+      - text: （手が止まるのを待って）田中さん、今お時間よろしいですか？プルリクのレビューをお願いしたいんですが。
+        en: (Wait until they pause) Tanaka-san, do you have a moment? I'd like to ask you to review my pull request.
         next: review_ok
         effects: { relationships: { tanaka: 1 } }
-      - text: （手が止まるのを待って）田中さん、今ちょっといいですか？
-        en: (Wait until they pause) Tanaka-san, got a minute?
+      - text: （手が止まるのを待って）田中さん、今ちょっといいですか？プルリクのレビューをお願いしたいんですが。
+        en: (Wait until they pause) Tanaka-san, got a minute? I'd like to ask you to review my pull request.
         next: review_ok
         effects: { relationships: { tanaka: 1 } }
       - text: （肩をたたいて）田中さん、プルリク出したので、すぐ見てください！
@@ -244,8 +250,8 @@ nodes:
         next: ask_review
         effects: { relationships: { tanaka: -1 } }
         etiquette:
-          ja: 集中している人の作業を急に止めると、失礼に感じられることがあります。急ぎの時でも、まず「今お時間よろしいですか」と聞いてから用件を言うと、ていねいです。
-          en: Suddenly breaking into someone's focused work can come across as rude. Even when it's urgent, first ask 今お時間よろしいですか (do you have a moment?), then say what you need.
+          ja: 集中している人の作業を急に止めると、失礼に感じられることがあります。急ぎの時でも、まず「今お時間よろしいですか」と聞いてから用件を言うと、ていねいです。「すぐ見てください」も命令のように聞こえます。「見ていただけますか」がやわらかいです。
+          en: Suddenly breaking into someone's focused work can come across as rude. Even when it's urgent, first ask 今お時間よろしいですか (do you have a moment?), then say what you need. すぐ見てください also sounds like an order; 見ていただけますか is softer.
 
   review_ok:
     type: line
@@ -265,7 +271,7 @@ nodes:
     source: authored
     hints:
       ja: 直したものを出したら、ログインできました。今から、朝のミーティングです。
-      note: 「〜ようになる」＝前はできなかったことが、できるようになる。「ちょうど」＝ぴったり。
+      note: 「〜ようになる」＝前と違う状態に変わる。「ちょうど」＝ぴったり。
       en: Once I deployed to staging, logging in worked again. And it's just time for the stand-up.
     next: report_buchou
 
@@ -281,8 +287,8 @@ nodes:
       en: Good morning. Let's start the stand-up. You first, please.
     teach: { words: [発生, 復旧, 先ほど, 現在] }
     options:
-      - text: 昨日の私の設定ミスで、ステージング環境で障害が発生しておりました。先ほど修正をデプロイし、現在は復旧しております。本番環境への影響はありません。申し訳ありませんでした。
-        en: Because of my config mistake yesterday, there was an incident on staging. I deployed a fix a little while ago, and it's back up now. Production wasn't affected. I'm very sorry.
+      - text: 昨日の私の設定ミスにより、ステージング環境で障害が発生しておりました。先ほど修正をデプロイし、現在は復旧しております。本番環境への影響はございません。今後は確認を徹底いたします。申し訳ありませんでした。
+        en: Due to my config mistake yesterday, there was an incident on staging. I deployed a fix a little while ago, and it's back up now. Production was not affected. From now on I will be thorough with checks. I'm very sorry.
         next: buchou_ack
         effects: { relationships: { buchou: 1 } }
       - text: あ、ステージングでちょっとバグってたんですけど、もう直しました。
@@ -339,19 +345,26 @@ nodes:
       - はい、田中さんと確認します
       - はい、そうします
       - ありがとうございます、承知しました
+      - はい、承知しました、見直しておきます
+      - 承知いたしました、田中さんと見直します
+      - 承知しました、田中さんと見直しておきます
+      - はい、田中さんと見直しておきます
+      - 見直します
+      - はい、見直します
+      - わかりました、ありがとうございます
     next: work_after
     branches:
-      - accept: [了解しました, はい、了解しました, 了解です, はい、了解です, 了解しました、見直しておきます]
+      - accept: [了解しました, はい、了解しました, 了解です, はい、了解です, 了解しました、見直しておきます, 了解いたしました, はい、了解いたしました]
         next: ryoukai
 
   ryoukai:
     type: line
-    text: ……あ、部長には「了解しました」より「承知しました」のほうがよかったかな。
+    text: ……あ、部長には「了解」より「承知しました」のほうがよかったかな。
     source: authored
     hints:
       ja: 部長には、「承知しました」のほうがていねいです。
       note: 「了解しました」は同僚にはよく使いますが、目上の人に使うと失礼だと感じる人もいます。「承知しました」なら安心です。
-      en: ...Oh, with the department head, 承知しました might have been better than 了解しました.
+      en: ...Oh, with the department head, 承知しました might have been better than 了解.
     teach: { words: [了解] }
     next: work_after
 
@@ -394,10 +407,18 @@ nodes:
       - 食べます
       - 行きます
       - はい、行きます
+      - いいですよ
+      - はい、いいですよ
+      - 行きましょう
+      - はい、行きましょう
+      - ご一緒します
+      - ぜひご一緒させてください
+      - ご一緒させてください
+      - 食べたいです
     next: lunch_yes
     branches:
       # 大丈夫です is left out of both lists: to an invitation it can mean either "I'm fine (no thanks)" or "I'm free".
-      - accept: [すみません、今日はちょっと, 今日はちょっと, すみません、また今度, また今度お願いします, すみません、また今度お願いします, すみません、今日はやめておきます, 今日はやめておきます, すみません、今日は一人で食べます]
+      - accept: [すみません、今日はちょっと, 今日はちょっと, すみません、また今度, また今度お願いします, すみません、また今度お願いします, すみません、今日はやめておきます, 今日はやめておきます, すみません、今日は一人で食べます, ごめんなさい、今日はちょっと, すみません、今日は遠慮しておきます, 今日は遠慮しておきます, すみません、また今度で]
         next: lunch_no
 
   lunch_yes:
@@ -422,12 +443,12 @@ nodes:
   pudding:
     type: line
     speaker: tanaka
-    text: あ、それ、コンビニの新しいプリンでしょ？ 私も気になってたんだ。
+    text: あ、袋に入ってるの、コンビニの新しいプリンでしょ？ 私も気になってたんだ。
     source: authored
     hints:
-      ja: 先輩も、そのプリンを食べてみたかったそうです。
-      note: 「〜でしょ？」＝「〜でしょう？」のくだけた言い方（たしかめる時）。「気になる」＝ここでは、ちょっと興味がある。「〜てた」＝「〜ていた」。
-      en: Oh, that's the new pudding from the konbini, isn't it? I've been curious about it too.
+      ja: 先輩が、袋の中のプリンに気がつきました。先輩も、食べてみたかったそうです。
+      note: 「〜でしょ？」＝「〜でしょう？」のくだけた言い方（たしかめる時）。「気になる」＝ここでは、ちょっと興味がある。「入ってる」＝「入っている」。「〜てた」＝「〜ていた」。
+      en: Oh, the thing in your bag, that's the new pudding from the konbini, isn't it? I've been curious about it too.
     next: lunch_end
 
   lunch_no:
