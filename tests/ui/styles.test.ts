@@ -8,6 +8,12 @@ const rule = (sel: string): string => {
   if (!m) throw new Error(`no rule for ${sel}`)
   return m[2]!
 }
+/** Declarations of every rule whose comma-separated selector list contains `sel` (shared + own rules). */
+const rules = (sel: string): string =>
+  [...css.matchAll(/(?:^|\n)([^{}\n]+)\{([^}]*)\}/g)]
+    .filter((m) => m[1]!.split(',').map((x) => x.trim()).includes(sel))
+    .map((m) => m[2]!)
+    .join(';')
 
 describe('dialogue layout CSS (jsdom cannot lay out; guard the real-browser fixes)', () => {
   it('body map is shown large: no 22vh cap, wrapper positioned fixed above the dialogue box', () => {
@@ -19,5 +25,77 @@ describe('dialogue layout CSS (jsdom cannot lay out; guard the real-browser fixe
     expect(rule('.line-text')).toMatch(/font-size:\s*1\.7rem/)
     expect(rule('.dialogue-box')).toMatch(/height:\s*36vh/)
     expect(rule('.answer')).toMatch(/font-size:\s*1\.6rem/)
+  })
+})
+
+describe('visual direction D tokens (soft pixel, high contrast)', () => {
+  const root = () => rule(':root')
+  it.each([
+    ['ink', '#1d1a2e'],
+    ['frame', '#2a2440'],
+    ['furigana', '#4a4060'],
+    ['paper', '#ffffff'],
+    ['field', '#f4f1fa'],
+    ['accent', '#ffd23f'],
+    ['primary', '#0f5f56'],
+    ['primary-light', '#d3f0eb'],
+  ])(':root defines --%s: %s', (name, value) => {
+    expect(root()).toMatch(new RegExp(`--${name}:\\s*${value};`, 'i'))
+  })
+  it(':root defines the hard offset shadows', () => {
+    expect(root()).toMatch(/--shadow:\s*8px 8px 0 rgba\(42,\s*36,\s*64,\s*0\.45\)/)
+    expect(root()).toMatch(/--shadow-sm:\s*4px 4px 0 rgba\(42,\s*36,\s*64,\s*0\.35\)/)
+  })
+  it('dialogue box is a white card with the frame border, 26px radius and offset shadow', () => {
+    const d = rule('.dialogue-box')
+    expect(d).toMatch(/background:\s*var\(--paper\)/)
+    expect(d).toMatch(/border:\s*5px solid var\(--frame\)/)
+    expect(d).toMatch(/border-radius:\s*26px/)
+    expect(d).toMatch(/box-shadow:\s*var\(--shadow\)/)
+    expect(d).toMatch(/font-family:\s*'Zen Maru Gothic'/)
+  })
+  it('no blurred shadows anywhere (box-shadow, text-shadow, drop-shadow blur radius is 0)', () => {
+    const vals = [...css.matchAll(/(?:box-shadow|text-shadow):\s*([^;}]+)/g), ...css.matchAll(/drop-shadow\(([^)]*\)?)\)/g)].map((m) => m[1]!)
+    expect(vals.length).toBeGreaterThan(0)
+    for (const v of vals) {
+      if (/^(none|var\()/.test(v.trim())) continue
+      for (const shadow of v.split(/,(?![^(]*\))/)) {
+        const lens = shadow.replace(/rgba?\([^)]*\)|#[0-9a-f]+|var\([^)]*\)|inset/gi, '').trim().split(/\s+/).filter(Boolean)
+        // offset-x offset-y [blur [spread]]
+        expect(lens[2] === undefined || /^0(px)?$/.test(lens[2]), `blurred shadow: ${shadow}`).toBe(true)
+      }
+    }
+  })
+  it('speaker name tag is a yellow DotGothic16 tab overlapping the top border', () => {
+    const s = rule('.dialogue-box .speaker')
+    expect(s).toMatch(/top:\s*-28px/)
+    expect(s).toMatch(/background:\s*var\(--accent\)/)
+    expect(s).toMatch(/border:\s*4px solid var\(--frame\)/)
+    expect(s).toMatch(/font-family:\s*'DotGothic16'/)
+  })
+  it('speaker avatar is a 112px teal-light circle', () => {
+    const a = rule('.avatar')
+    expect(a).toMatch(/width:\s*112px/)
+    expect(a).toMatch(/background:\s*var\(--primary-light\)/)
+    expect(a).toMatch(/border-radius:\s*50%/)
+    expect(a).toMatch(/font-weight:\s*900/)
+  })
+  it('furigana is bold in the furigana color', () => {
+    const r = rule('.rt rt')
+    expect(r).toMatch(/color:\s*var\(--furigana\)/)
+    expect(r).toMatch(/font-weight:\s*700/)
+  })
+  it('primary buttons are teal pills with a hard frame shadow; focus ring is yellow', () => {
+    const n = rules('.next')
+    expect(n).toMatch(/background:\s*var\(--primary\)/)
+    expect(n).toMatch(/border-radius:\s*999px/)
+    expect(n).toMatch(/box-shadow:\s*3px 3px 0 var\(--frame\)/)
+    expect(rule(':focus-visible')).toMatch(/outline:\s*3px solid var\(--accent\)/)
+  })
+  it('answer field is a pill on the field color', () => {
+    const f = rule('.answer-field')
+    expect(f).toMatch(/background:\s*var\(--field\)/)
+    expect(f).toMatch(/border:\s*3px solid var\(--frame\)/)
+    expect(f).toMatch(/border-radius:\s*999px/)
   })
 })

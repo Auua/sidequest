@@ -1,5 +1,6 @@
-import '@fontsource/noto-sans-jp/400.css'
-import '@fontsource/noto-sans-jp/700.css'
+import '@fontsource/zen-maru-gothic/500.css'
+import '@fontsource/zen-maru-gothic/700.css'
+import '@fontsource/zen-maru-gothic/900.css'
 import '@fontsource/dotgothic16/400.css'
 import './ui/styles.css'
 import { App } from './app'

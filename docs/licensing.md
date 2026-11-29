@@ -29,7 +29,7 @@ None of these restrict a personal project. If we distribute the game, the bundle
 
 ## Fonts and art
 
-- **Noto Sans JP** and **DotGothic16**: SIL Open Font License 1.1. Free to bundle with the game. The fonts can't be sold on their own.
+- **Zen Maru Gothic** and **DotGothic16**: SIL Open Font License 1.1. Free to bundle with the game. The fonts can't be sold on their own.
 - **Kenney "Tiny Town"** (placeholder tiles): CC0, no obligations. We credit it anyway.
 - **Our own art**: must be original. Don't copy Pokémon sprites, tiles, characters, music or maps, and don't trace them.
 

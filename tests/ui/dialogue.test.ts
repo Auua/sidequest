@@ -67,6 +67,24 @@ describe('DialogueController', () => {
     expect(root.querySelector('.speaker')!.textContent).toBe('<店員>')
   })
 
+  it('dialogue box shows a speaker avatar with the first letter of the display name', () => {
+    const { ctl } = setup({ speakerName: (s) => `<${s}>` })
+    void ctl.play(at('greet'), 'dialogue')
+    const av = root.querySelector('.dialogue-box .avatar')!
+    expect(av.textContent).toBe('店')
+    expect(av.getAttribute('aria-hidden')).toBe('true')
+    expect(root.querySelector('.dialogue-box')!.classList.contains('with-avatar')).toBe(true)
+    expect(root.querySelector('.answer-field input.answer')).toBeNull()
+    key('Enter')
+    expect(root.querySelector('.answer-field input.answer')).not.toBeNull()
+  })
+
+  it('phone bubbles have no avatar', () => {
+    const { ctl } = setup()
+    void ctl.play(at('one', phone), 'phone')
+    expect(root.querySelector('.avatar')).toBeNull()
+  })
+
   it('pressing 2 picks option 2 and shows etiquette feedback ja then en after H', () => {
     const { ctl } = setup()
     const r = at('pick')

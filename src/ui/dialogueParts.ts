@@ -32,10 +32,27 @@ export function speechText(rt: RichText, playerName: string): string {
   return rt.tokens.map((t) => (t.pos === 'player' ? playerName : t.surface)).join('')
 }
 
-/** A spoken/document line: optional speaker label, the text (word-tappable), and a 🔊 button when TTS is on. */
-export function lineBlock(ctx: PartsCtx, o: { speaker?: string; text: RichText; en: string; style?: 'speech' | 'document'; cls?: string }): HTMLElement {
+/** First letter of a display name for the avatar circle (店員 → 店, <店員> → 店). */
+export function avatarGlyph(name: string): string {
+  return /[\p{L}\p{N}]/u.exec(name)?.[0] ?? ''
+}
+
+/** A spoken/document line: optional speaker label (+ avatar circle), the text (word-tappable), and a 🔊 button when TTS is on. */
+export function lineBlock(
+  ctx: PartsCtx,
+  o: { speaker?: string; text: RichText; en: string; style?: 'speech' | 'document'; cls?: string; avatar?: boolean },
+): HTMLElement {
   const box = el('div', o.cls ?? 'line')
-  if (o.speaker !== undefined) box.append(el('div', 'speaker', ctx.speakerName(o.speaker)))
+  if (o.speaker !== undefined) {
+    const name = ctx.speakerName(o.speaker)
+    box.append(el('div', 'speaker', name))
+    const glyph = o.avatar ? avatarGlyph(name) : ''
+    if (glyph) {
+      const av = el('div', 'avatar', glyph)
+      av.setAttribute('aria-hidden', 'true')
+      box.append(av)
+    }
+  }
   const body = el('div', o.style === 'document' ? 'line-text doc' : 'line-text')
   body.lang = 'ja'
   body.append(ctx.rt(o.text, o.en))
