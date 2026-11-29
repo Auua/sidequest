@@ -3,7 +3,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { compileDay, compileGrammar, compileQuest, type CompileCtx, type CompileResult } from '../../src/content/compiler'
 import { checkDay, parseTatoebaTsv } from '../../src/content/issues'
-import type { CompiledDay, CompiledGrammar, Issue } from '../../src/content/compiled'
+import type { CompiledDay, CompiledGrammar, Issue, QuestDict } from '../../src/content/compiled'
 import {
   parseCharactersYaml,
   parseDayYaml,
@@ -25,6 +25,8 @@ export type ContentBuild = {
   quests: CompiledQuestSet[]
   days: CompiledDay[]
   grammar: CompiledGrammar
+  /** Dictionary entries for the grammar notes' example sentences. */
+  grammarDict: QuestDict
   characters: CharactersSource
   issues: Issue[]
 }
@@ -55,7 +57,9 @@ async function loadCtx(grammarIds: Set<string>, characters: CharactersSource): P
   return { tokenizer, dict, tatoeba: parseTatoebaTsv(readFileSync(TATOEBA, 'utf8')), grammarIds, characters }
 }
 
-export async function buildContent(root = CONTENT): Promise<ContentBuild> {
+export type CtxLoader = (grammarIds: Set<string>, characters: CharactersSource) => Promise<CompileCtx>
+
+export async function buildContent(root = CONTENT, makeCtx: CtxLoader = loadCtx): Promise<ContentBuild> {
   const issues: Issue[] = []
   const characters = parseCharactersYaml(readFileSync(join(root, 'characters.yaml'), 'utf8'))
   const questSrcs = parseAll(yamlFiles(join(root, 'quests'), true), parseQuestYaml, issues)
@@ -71,7 +75,7 @@ export async function buildContent(root = CONTENT): Promise<ContentBuild> {
   }
 
   const needsCtx = questSrcs.length > 0 || notes.length > 0
-  const ctx = needsCtx ? await loadCtx(grammarIds, characters) : undefined
+  const ctx = needsCtx ? await makeCtx(grammarIds, characters) : undefined
 
   const quests: CompiledQuestSet[] = []
   const questProfiles = new Map<string, Profile[]>()
@@ -96,8 +100,8 @@ export async function buildContent(root = CONTENT): Promise<ContentBuild> {
     days.push(compileDay(day, questProfiles))
   }
 
-  const grammar = ctx ? compileGrammar(notes, ctx) : {}
-  return { quests, days, grammar, characters, issues }
+  const { grammar, dict: grammarDict } = ctx ? compileGrammar(notes, ctx) : { grammar: {}, dict: {} }
+  return { quests, days, grammar, grammarDict, characters, issues }
 }
 
 /** One line per issue; an issue repeated for several profiles is printed once with all of them. */

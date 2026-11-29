@@ -196,11 +196,10 @@ export function compileDay(day: DaySource, questProfiles: Map<string, Profile[]>
   }
 }
 
-export function compileGrammar(notes: GrammarSource[], ctx: CompileCtx): CompiledGrammar {
-  const out: CompiledGrammar = {}
-  for (const g of notes) {
-    const tc = new TextCompiler(ctx, {})
-    out[g.id] = { ...g, exampleTexts: g.examples.map((e) => tc.rich(e.ja)) }
-  }
-  return out
+/** Compiles grammar notes; `dict` holds the JMdict entries their example tokens link to (shipped as grammar-dict.json). */
+export function compileGrammar(notes: GrammarSource[], ctx: CompileCtx): { grammar: CompiledGrammar; dict: QuestDict } {
+  const grammar: CompiledGrammar = {}
+  const tc = new TextCompiler(ctx, {})
+  for (const g of notes) grammar[g.id] = { ...g, exampleTexts: g.examples.map((e) => tc.rich(e.ja)) }
+  return { grammar, dict: tc.dict }
 }
