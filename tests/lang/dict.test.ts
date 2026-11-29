@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import jmdict from '../fixtures/jmdict-mini.json'
 import kanjidic from '../fixtures/kanjidic-mini.json'
-import { buildDictIndex, lookup, type JmdictJson, type KanjidicJson } from '../../src/lang/dict'
+import { buildDictIndex, hasPos, lookup, type JmdictJson, type KanjidicJson } from '../../src/lang/dict'
 
 const ix = buildDictIndex(jmdict as JmdictJson, kanjidic as KanjidicJson)
 
@@ -28,5 +28,13 @@ describe('dict index', () => {
   })
   it('returns undefined for unknown words', () => {
     expect(lookup(ix, '未知', 'みち')).toBeUndefined()
+  })
+})
+
+describe('lookup filter', () => {
+  it('skips candidates the filter rejects', () => {
+    expect(lookup(ix, 'ご', 'ご')?.kanji[0]).toBe('五')
+    expect(lookup(ix, 'ご', 'ご', { filter: (w) => hasPos(w, 'pref') })?.kanji[0]).toBe('御')
+    expect(lookup(ix, '袋', 'ふくろ', { filter: (w) => hasPos(w, 'pref') })).toBeUndefined()
   })
 })

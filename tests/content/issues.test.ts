@@ -1,0 +1,149 @@
+import { beforeAll, describe, expect, it } from 'vitest'
+import { compileFixtureResult, fixtureCtx, readFixture } from '../helpers/compile'
+import { checkDay } from '../../src/content/issues'
+import { parseDayYaml } from '../../src/content/schema'
+import type { Issue } from '../../src/content/compiled'
+
+const valid = readFixture('valid')
+
+beforeAll(async () => {
+  await fixtureCtx()
+}, 60000)
+
+/** Replace exactly one occurrence, so a typo in a test can't silently do nothing. */
+function mutate(src: string, from: string, to: string): string {
+  expect(src.split(from)).toHaveLength(2)
+  return src.replace(from, to)
+}
+
+async function issuesOf(yaml: string): Promise<Issue[]> {
+  return (await compileFixtureResult(yaml)).issues
+}
+
+function expectOne(issues: Issue[], level: Issue['level'], fragment: string): Issue {
+  expect(issues, JSON.stringify(issues, null, 1)).toHaveLength(1)
+  const [i] = issues
+  expect(i?.level).toBe(level)
+  expect(i?.message).toContain(fragment)
+  return i!
+}
+
+describe('graph checks', () => {
+  it('next pointing at a missing node', async () => {
+    const i = expectOne(await issuesOf(mutate(valid, 'next: gate\n        effects', 'next: nowhere\n        effects')), 'error', 'unknown node')
+    expect(i.nodeId).toBe('pick')
+  })
+
+  it('then/else pointing at a missing node', async () => {
+    expectOne(await issuesOf(mutate(valid, 'else: done', 'else: gone')), 'error', 'unknown node')
+  })
+
+  it('missing start', async () => {
+    expectOne(await issuesOf(mutate(valid, 'start: greet', 'start: nope')), 'error', 'unknown node')
+  })
+
+  it('no reachable end', async () => {
+    const loop = mutate(valid, 'done:\n    type: end', 'done:\n    type: branch\n    if: { flag: polite }\n    then: greet\n    else: greet')
+    expectOne(await issuesOf(loop), 'error', 'no reachable end')
+  })
+
+  it('unreachable node', async () => {
+    const extra = `${valid}  orphan:\n    type: end\n`
+    const i = expectOne(await issuesOf(extra), 'warning', 'unreachable')
+    expect(i.nodeId).toBe('orphan')
+  })
+})
+
+describe('teach checks', () => {
+  it('teach word not in the text', async () => {
+    expectOne(await issuesOf(mutate(valid, 'words: [いらっしゃる]', 'words: [食べる]')), 'error', 'teach word not in text')
+  })
+
+  it('teach word found in accept answers', async () => {
+    const yaml = mutate(valid, 'accept: [大丈夫です', 'teach: { words: [大丈夫] }\n    accept: [大丈夫です')
+    expect(await issuesOf(yaml)).toEqual([])
+  })
+
+  it('unknown grammar id', async () => {
+    expectOne(await issuesOf(mutate(valid, 'words: [いらっしゃる]', 'words: [いらっしゃる], grammar: [g-nope]')), 'error', 'unknown grammar')
+  })
+
+  it('known grammar id expands to a teach id', async () => {
+    const { quest, issues } = await compileFixtureResult(mutate(valid, 'words: [いらっしゃる]', 'words: [いらっしゃる], grammar: [g-masen-ka]'))
+    expect(issues).toEqual([])
+    const greet = quest.nodes.greet
+    expect(greet?.type === 'line' && greet.teachIds).toEqual(['word:いらっしゃる', 'grammar:g-masen-ka'])
+  })
+})
+
+describe('tatoeba checks', () => {
+  it('id not in the TSV', async () => {
+    expectOne(await issuesOf(mutate(valid, 'tatoeba:12345', 'tatoeba:99999')), 'error', 'tatoeba id not found')
+  })
+
+  it('text differs from the TSV', async () => {
+    expectOne(await issuesOf(mutate(valid, 'tatoeba:12345', 'tatoeba:12346')), 'error', 'tatoeba text mismatch')
+  })
+
+  it('compares after NFKC and trim', async () => {
+    expect(await issuesOf(mutate(valid, 'text: 袋はご利用ですか？', 'text: "袋はご利用ですか? "'))).toEqual([])
+  })
+})
+
+describe('token checks', () => {
+  it('kanji with no reading', async () => {
+    expectOne(await issuesOf(mutate(valid, 'note: 袋です。, en: Welcome.', 'note: 璢です。, en: Welcome.')), 'error', 'no reading')
+  })
+
+  it('content word missing from the dictionary', async () => {
+    expectOne(await issuesOf(mutate(valid, 'note: 袋です。, en: Welcome.', 'note: 犬です。, en: Welcome.')), 'warning', 'not in dictionary')
+  })
+
+  it('proper nouns need no dictionary entry', async () => {
+    expect(await issuesOf(mutate(valid, 'note: 袋です。, en: Welcome.', 'note: 佐藤です。, en: Welcome.'))).toEqual([])
+  })
+})
+
+describe('profile checks', () => {
+  it('accept in a line variant', async () => {
+    const yaml = mutate(valid, '    teach: { words: [いらっしゃる] }', '    teach: { words: [いらっしゃる] }\n    variants:\n      - when: { player: male }\n        accept: [はい]')
+    expectOne(await issuesOf(yaml), 'error', 'variant field')
+  })
+
+  it('options in an input variant', async () => {
+    const yaml = mutate(valid, '    accept: [大丈夫です', '    variants:\n      - when: { partner: female }\n        options: [{ text: はい, next: pick }, { text: いいえ, next: pick }]\n    accept: [大丈夫です')
+    expectOne(await issuesOf(yaml), 'error', 'variant field')
+  })
+
+  it('unknown lowercase character id', async () => {
+    const i = expectOne(await issuesOf(mutate(valid, 'speaker: sato', 'speaker: suzuki')), 'error', 'unknown character')
+    expect(i.message.startsWith('[f-m]')).toBe(true)
+  })
+
+  it('partner and literal labels are fine', async () => {
+    expect(await issuesOf(mutate(valid, 'speaker: sato', 'speaker: partner'))).toEqual([])
+  })
+
+  it('prefixes per-profile issues with the profile', async () => {
+    const { issues } = await compileFixtureResult(mutate(valid, 'start: greet', 'start: nope'), 'm-m')
+    expect(issues[0]?.message.startsWith('[m-m] ')).toBe(true)
+    expect(issues[0]?.questId).toBe('fixture-konbini')
+  })
+})
+
+describe('checkDay', () => {
+  const day = parseDayYaml(`
+day: 1
+title: 一日目
+slots:
+  - { quest: fixture-konbini, location: konbini, time: 朝 }
+  - { quest: day1-missing, location: home, time: 昼 }
+  - { review: true, location: home, time: 夜 }
+`)
+  it('flags unknown quest ids', () => {
+    expectOne(checkDay(day, new Set(['fixture-konbini'])), 'error', 'unknown quest')
+  })
+  it('is clean when all quests exist', () => {
+    expect(checkDay(day, new Set(['fixture-konbini', 'day1-missing']))).toEqual([])
+  })
+})

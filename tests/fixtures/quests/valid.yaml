@@ -1,0 +1,42 @@
+id: fixture-konbini
+title: コンビニで
+review: unreviewed
+start: greet
+nodes:
+  greet:
+    type: line
+    speaker: 店員
+    text: いらっしゃいませ。
+    source: authored
+    hints: { ja: こんにちは。, note: 袋です。, en: Welcome. }
+    teach: { words: [いらっしゃる] }
+    next: bag
+  bag:
+    type: input
+    speaker: 店員
+    text: 袋はご利用ですか？
+    source: tatoeba:12345
+    hints: { ja: 袋ですか？, note: 袋です。, en: "Do you need a bag?" }
+    accept: [大丈夫です, いいえ、大丈夫です]
+    next: pick
+  pick:
+    type: choice
+    speaker: sato
+    text: 袋ですか？
+    source: authored
+    hints: { ja: 袋ですか？, note: 袋です。, en: "A bag?" }
+    options:
+      - text: ありがとうございます。
+        en: Thank you.
+        next: gate
+        effects: { flags: { polite: true } }
+      - text: どうも。
+        next: gate
+        etiquette: { ja: 少しカジュアルです。, en: A bit casual. }
+  gate:
+    type: branch
+    if: { flag: polite, equals: true }
+    then: done
+    else: done
+  done:
+    type: end

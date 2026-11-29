@@ -1,3 +1,6 @@
+import type { AcceptedAnswer } from '../lang/normalize'
+import type { ConditionSource, DaySource, EffectsSource, GrammarSource, Profile, QuestSource } from './schema'
+
 export type RubySeg = { text: string; rt?: string }
 
 export type Token = {
@@ -25,3 +28,49 @@ export type DictEntry = {
 }
 
 export type QuestDict = Record<string, DictEntry>
+
+// ── Compiled content (build output, loaded by the browser) ───────────────────
+
+export type CompiledHints = { ja: RichText; note: RichText; en: string }
+
+/** An accepted typed answer; `tokens` lets the runner reveal it as RichText. */
+export type CompiledAnswer = AcceptedAnswer & { tokens: Token[] }
+
+type Spoken = {
+  speaker?: string
+  source: string
+  hints: CompiledHints
+  /** Pre-expanded teach ids: `word:<base>`, `grammar:<id>`. */
+  teachIds: string[]
+  effects?: EffectsSource
+}
+
+export type CompiledOption = {
+  text: RichText
+  en?: string
+  next: string
+  effects?: EffectsSource
+  etiquette?: { ja: RichText; en: string }
+}
+
+export type CompiledNode =
+  | ({ type: 'line'; style: 'speech' | 'document'; text: RichText; next: string } & Spoken)
+  | ({ type: 'input'; text: RichText; accept: CompiledAnswer[]; next: string } & Spoken)
+  | ({ type: 'point'; map: 'body-front' | 'body-back'; text: RichText; /** body-region ids */ accept: string[]; next: string } & Spoken)
+  | ({ type: 'choice'; text?: RichText; options: CompiledOption[] } & Spoken)
+  | { type: 'branch'; if: ConditionSource; then: string; else: string }
+  | { type: 'end' }
+
+export type CompiledQuest = Pick<QuestSource, 'id' | 'title' | 'review' | 'presentation' | 'profiles' | 'readings' | 'start'> & {
+  /** The profile this file was compiled for (variants resolved). */
+  profile: Profile
+  nodes: Record<string, CompiledNode>
+}
+
+type QuestSlot = Extract<DaySource['slots'][number], { quest: string }>
+type ReviewSlot = Extract<DaySource['slots'][number], { review: true }>
+export type CompiledDay = Omit<DaySource, 'slots'> & { slots: ((QuestSlot & { profiles: Profile[] }) | ReviewSlot)[] }
+
+export type CompiledGrammar = Record<string, GrammarSource & { exampleTexts: RichText[] }>
+
+export type Issue = { level: 'error' | 'warning'; questId: string; nodeId?: string; message: string }
