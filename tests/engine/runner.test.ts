@@ -5,7 +5,7 @@ import type { CompiledQuest } from '../../src/content/compiled'
 import { compileFixture, fixtureCtx, readFixture } from '../helpers/compile'
 
 let quest: CompiledQuest
-const fresh = (): StoryState => ({ day: 1, completedToday: [], taughtToday: [], flags: {}, relationships: {}, dayLog: [] })
+const fresh = (): StoryState => ({ day: 1, completedToday: [], taughtToday: [], flags: {}, relationships: {}, dayLog: [], dayStart: { flags: {}, relationships: {} } })
 const runner = (state = fresh()) => new QuestRunner(quest, state)
 const at = (nodeId: string, state = fresh()) => new QuestRunner({ ...quest, start: nodeId }, state)
 
