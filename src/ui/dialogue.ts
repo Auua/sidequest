@@ -133,6 +133,7 @@ export class DialogueController {
     if (v.kind === 'end') return this.end()
     const panel = this.panel!
     panel.replaceChildren()
+    this.frame?.classList.remove('with-avatar')
     this.hintsEl = undefined
     if (v.kind === 'feedback') return this.renderFeedback(v.etiquette)
     this.feedbackEn = false
@@ -140,8 +141,11 @@ export class DialogueController {
     const text = v.text
     if (text) {
       const opts = { ...(v.speaker !== undefined ? { speaker: v.speaker } : {}), text, en: v.hints.en, ...(v.kind === 'line' ? { style: v.style } : {}) }
-      if (!this.phone) panel.append(lineBlock(this.ctx, opts))
-      else if (this.lastBubbled !== v.nodeId) this.bubble(lineBlock(this.ctx, { ...opts, cls: 'bubble them' }))
+      if (!this.phone) {
+        panel.append(lineBlock(this.ctx, { ...opts, avatar: true }))
+        // The text column is padded to clear the avatar circle only when there is one.
+        this.frame?.classList.toggle('with-avatar', panel.querySelector('.avatar') !== null)
+      } else if (this.lastBubbled !== v.nodeId) this.bubble(lineBlock(this.ctx, { ...opts, cls: 'bubble them' }))
     }
     this.lastBubbled = v.nodeId
     this.hintsEl = hintsBlock(this.ctx, v.hints, this.r.hintLevel())
@@ -229,7 +233,10 @@ export class DialogueController {
       if (v.revealed && !input.value.trim()) this.act((r) => r.advance())
       else this.submit(input.value)
     })
-    panel.append(input)
+    // Label wrapper draws the pill and the ▶ prompt (CSS); the input itself stays the answer element.
+    const field = el('label', 'answer-field')
+    field.append(input)
+    panel.append(field)
     input.focus()
   }
 

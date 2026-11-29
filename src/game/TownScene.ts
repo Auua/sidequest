@@ -4,6 +4,7 @@ import { shouldHandleKey, shouldPreventDefault } from './keys'
 import { dirDelta, stepTarget, type Dir, type Pos } from './grid'
 
 const TILE = 16
+const FRAME = 0x2a2440
 const STEP_MS = 120
 
 export class TownScene extends Phaser.Scene {
@@ -14,7 +15,7 @@ export class TownScene extends Phaser.Scene {
   private uiOpen = false
   private buildings!: Phaser.Tilemaps.TilemapLayer
   private triggers = new Map<string, string>() // "x,y" -> location
-  private marks = new Map<string, Phaser.GameObjects.Text>()
+  private marks = new Map<string, Phaser.GameObjects.Container>()
   private keys!: Record<Dir | 'enter' | 'space', Phaser.Input.Keyboard.Key>
   private onOpen = () => { this.uiOpen = true; this.input.keyboard?.resetKeys() }
   private onClose = () => { this.uiOpen = false; this.input.keyboard?.resetKeys() }
@@ -41,10 +42,17 @@ export class TownScene extends Phaser.Scene {
     map.createLayer('ground', ts)
     this.buildings = map.createLayer('buildings', ts)!
 
+    // Player: frame-outlined silhouette, dark hair, face, teal shirt (visual direction D).
     const g = this.make.graphics({ x: 0, y: 0 }, false)
-    g.fillStyle(0x2a2a5a).fillRect(3, 2, 10, 12).fillStyle(0xf0c8a0).fillRect(4, 1, 8, 6)
-    g.fillStyle(0xe05050).fillRect(3, 0, 10, 3).generateTexture('player', TILE, TILE)
+    g.fillStyle(FRAME).fillRect(4, 0, 8, 1).fillRect(3, 1, 10, 14).fillRect(4, 15, 8, 1)
+    g.fillStyle(0x3a2a30).fillRect(4, 1, 8, 3)
+    g.fillStyle(0xf6d2b8).fillRect(4, 4, 8, 4)
+    g.fillStyle(FRAME).fillRect(6, 5, 1, 2).fillRect(9, 5, 1, 2)
+    g.fillStyle(0x128a7d).fillRect(4, 9, 8, 5)
+    g.generateTexture('player', TILE, TILE)
     g.destroy()
+    // DotGothic16 for the marker if the web font is ready, else a bold fallback.
+    const pixelFont = typeof document !== 'undefined' && document.fonts?.check('14px DotGothic16')
 
     for (const o of map.getObjectLayer('triggers')?.objects ?? []) {
       const tx = Math.floor((o.x ?? 0) / TILE), ty = Math.floor((o.y ?? 0) / TILE)
@@ -52,9 +60,15 @@ export class TownScene extends Phaser.Scene {
       const loc = (o.properties as { name: string; value: string }[] | undefined)?.find((p) => p.name === 'location')?.value
       if (loc) {
         this.triggers.set(`${tx},${ty}`, loc)
-        const t = this.add.text(tx * TILE + 8, ty * TILE - 6, '！', {
-          fontFamily: 'DotGothic16, sans-serif', fontSize: '14px', color: '#ffe14d', stroke: '#000', strokeThickness: 3,
-        }).setOrigin(0.5).setDepth(10).setVisible(false)
+        // Quest marker 「！」: yellow rounded box with a frame border and a hard offset shadow.
+        const box = this.add.graphics()
+        box.fillStyle(FRAME, 0.35).fillRoundedRect(-5, -6, 12, 14, 3)
+        box.fillStyle(0xffd23f).fillRoundedRect(-6, -7, 12, 14, 3)
+        box.lineStyle(2, FRAME).strokeRoundedRect(-6, -7, 12, 14, 3)
+        const mark = this.add.text(0, 0, '！', {
+          fontFamily: pixelFont ? 'DotGothic16' : 'sans-serif', fontStyle: pixelFont ? 'normal' : 'bold', fontSize: '11px', color: '#2a2440',
+        }).setOrigin(0.5).setResolution(3)
+        const t = this.add.container(tx * TILE + 8, ty * TILE - 8, [box, mark]).setDepth(10).setVisible(false)
         this.tweens.add({ targets: t, y: t.y - 4, duration: 400, yoyo: true, repeat: -1 })
         this.marks.set(loc, t)
       }

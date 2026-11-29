@@ -38,12 +38,43 @@ const FURIGANA: { value: Settings['furigana']; label: string }[] = [
   { value: 'never', label: 'なし' },
 ]
 
+const SVG_NS = 'http://www.w3.org/2000/svg'
+const SUN = ['M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4']
+const MOON = ['M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z']
+
+/** Sun for 朝/昼, moon for 夕方/夜: a stroke icon in the yellow circle of the day badge. */
+function timeIcon(night: boolean): SVGSVGElement {
+  const svg = document.createElementNS(SVG_NS, 'svg')
+  svg.setAttribute('viewBox', '0 0 24 24')
+  svg.setAttribute('aria-hidden', 'true')
+  svg.setAttribute('fill', 'none')
+  svg.setAttribute('stroke', 'currentColor')
+  svg.setAttribute('stroke-width', '2.4')
+  svg.setAttribute('stroke-linecap', 'round')
+  svg.setAttribute('stroke-linejoin', 'round')
+  if (!night) {
+    const c = document.createElementNS(SVG_NS, 'circle')
+    c.setAttribute('cx', '12')
+    c.setAttribute('cy', '12')
+    c.setAttribute('r', '4')
+    svg.append(c)
+  }
+  for (const d of night ? MOON : SUN) {
+    const p = document.createElementNS(SVG_NS, 'path')
+    p.setAttribute('d', d)
+    svg.append(p)
+  }
+  return svg
+}
+
 const isTextField = (t: EventTarget | null): boolean =>
   t instanceof HTMLElement && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.isContentEditable)
 
 /** Day/time label, plus the Q menu: quest log, settings and 日記 (day-log replay). */
 export class Hud {
   private readonly label: HTMLElement
+  private readonly icon: HTMLElement
+  private readonly labelText: HTMLElement
   private panel: HTMLElement | undefined
   private entries: QuestLogEntry[] = []
   private openSeq = 0
@@ -54,6 +85,9 @@ export class Hud {
   ) {
     const bar = el('div', 'hud-bar')
     this.label = el('div', 'hud-label')
+    this.icon = el('span', 'hud-icon')
+    this.labelText = el('span', 'hud-day')
+    this.label.append(this.icon, this.labelText)
     const menu = button('hud-menu', 'メニュー', () => this.toggle())
     menu.title = 'Q'
     bar.append(this.label, menu)
@@ -62,7 +96,9 @@ export class Hud {
   }
 
   setStatus(text: string): void {
-    this.label.textContent = text
+    this.labelText.textContent = text
+    this.icon.replaceChildren(timeIcon(/夕|夜/.test(text)))
+    this.label.classList.toggle('night', /夕|夜/.test(text))
   }
 
   get isOpen(): boolean {

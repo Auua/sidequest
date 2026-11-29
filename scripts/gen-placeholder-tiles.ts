@@ -15,16 +15,46 @@ const tile = (idx: number, f: (x: number, y: number) => RGB) => {
   const ox = (idx % COLS) * T, oy = Math.floor(idx / COLS) * T
   for (let y = 0; y < T; y++) for (let x = 0; x < T; x++) set(ox + x, oy + y, f(x, y))
 }
-const grass: RGB = [96, 168, 80], grass2: RGB = [84, 150, 70]
-tile(0, (x, y) => ((x * 7 + y * 13) % 11 === 0 ? grass2 : grass))
-tile(1, (x, y) => ((x + y * 3) % 9 === 0 ? [190, 165, 120] : [208, 184, 140]))
-tile(2, (x, y) => (x < 2 || x > 13 || y < 1 ? [90, 56, 30] : (x === 11 && y === 8 ? [240, 210, 80] : [140, 90, 50])))
-const wall: RGB[] = [[230, 200, 180], [120, 190, 230], [190, 190, 200], [150, 220, 140]]
-const roof: RGB[] = [[200, 70, 60], [60, 90, 200], [90, 90, 110], [60, 150, 70]]
+// Palette: visual direction D (soft pixel, high contrast); every wall/roof/door/window has a 2px frame outline.
+const hex = (h: string): RGB => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]
+const FRAME = hex('#2a2440')
+const LAWN = hex('#8fc79a'), LAWN_DARK = hex('#84bd8f')
+const PATH = hex('#f1e3c2'), PATH_DOT = hex('#e4d2a9')
+const DOOR = hex('#9b6a43'), KNOB = hex('#ffd23f'), WINDOW = hex('#bfe8f5'), GLINT = hex('#ffffff')
+const edge = (x: number, y: number, x0 = 0, y0 = 0, x1 = T - 1, y1 = T - 1) =>
+  x >= x0 && x <= x1 && y >= y0 && y <= y1 && (x - x0 < 2 || x1 - x < 2 || y - y0 < 2 || y1 - y < 2)
+const inside = (x: number, y: number, x0: number, y0: number, x1: number, y1: number) => x >= x0 && x <= x1 && y >= y0 && y <= y1
+const shade = (c: RGB, d: number): RGB => c.map((v) => Math.max(0, Math.min(255, v + d))) as RGB
+
+// Index: 0 grass, 1 path, 2 door, 3-6 walls H/K/O/S, 8-11 roofs H/K/O/S (unchanged map contract).
+tile(0, (x, y) => ((x < 8) !== (y < 8) ? LAWN_DARK : LAWN))
+tile(1, (x, y) => ((x === 3 && y === 4) || (x === 11 && y === 10) || (x === 7 && y === 13) ? PATH_DOT : PATH))
+tile(2, (x, y) => {
+  if ((x < 2 || x > 13) && y < 4) return FRAME // rounded top corners
+  if (edge(x, y)) return FRAME
+  if (inside(x, y, 10, 8, 11, 9)) return KNOB
+  return DOOR
+})
+// home (red roof / peach wall), konbini (teal / white), office (indigo / pale blue), super (teal / pale blue)
+const wall: RGB[] = ['#ffe2d8', '#ffffff', '#dfe7f7', '#dfe7f7'].map(hex)
+const roof: RGB[] = ['#e2574c', '#128a7d', '#4f63a8', '#128a7d'].map(hex)
 wall.forEach((c, i) =>
-  tile(3 + i, (x, y) => (y % 8 === 7 || x === 0 ? c.map((v) => v - 30) as RGB : (x > 3 && x < 12 && y > 3 && y < 10 && !(x === 7 || x === 8) ? [150, 210, 240] : c))),
+  tile(3 + i, (x, y) => {
+    if (edge(x, y)) return FRAME
+    if (edge(x, y, 4, 4, 11, 11)) return FRAME // window outline
+    if (inside(x, y, 6, 6, 6, 6)) return GLINT
+    if (inside(x, y, 6, 6, 9, 9)) return WINDOW
+    return c
+  }),
 )
-roof.forEach((c, i) => tile(8 + i, (_x, y) => (y % 4 === 3 ? c.map((v) => v - 40) as RGB : c)))
+roof.forEach((c, i) =>
+  tile(8 + i, (x, y) => {
+    if (edge(x, y)) return FRAME
+    if (y === 8) return shade(c, -40) // shingle line
+    if (y < 5) return shade(c, 24) // highlight
+    return c
+  }),
+)
 
 const crcTable = Array.from({ length: 256 }, (_, n) => {
   let c = n
