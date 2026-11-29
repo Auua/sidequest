@@ -1,0 +1,79 @@
+// @vitest-environment jsdom
+import { describe, expect, it, vi } from 'vitest'
+import type { DictEntry, RichText, Token } from '../../src/content/compiled'
+import { furiganaRule, renderRichText } from '../../src/ui/richText'
+import { showWordPopup } from '../../src/ui/wordPopup'
+
+const tok = (o: Partial<Token>): Token => ({
+  surface: '', reading: '', base: '', pos: '名詞', posDetail: '', content: true, ruby: [], ...o,
+})
+const taberu = tok({ surface: '食べ', reading: 'たべ', base: '食べる', ruby: [{ text: '食', rt: 'た' }, { text: 'べ' }] })
+const masu = tok({ surface: 'ます', base: 'ます', pos: '助動詞', content: false, ruby: [{ text: 'ます' }] })
+const wa = tok({ surface: 'は', base: 'は', pos: '助詞', content: false, ruby: [{ text: 'は' }] })
+const player = tok({ surface: '{player}', base: '{player}', pos: 'player', content: false })
+const rt = (tokens: Token[]): RichText => ({ raw: '', tokens })
+const base = { playerName: 'Anna', showRuby: () => true }
+
+describe('renderRichText', () => {
+  it('renders ruby for kanji', () => {
+    const el = renderRichText(rt([taberu, masu]), base)
+    expect(el.querySelector('rt')!.textContent).toBe('た')
+    expect(el.textContent).toContain('べ')
+  })
+  it('no ruby when showRuby false', () => {
+    const el = renderRichText(rt([taberu]), { ...base, showRuby: () => false })
+    expect(el.querySelector('ruby')).toBeNull()
+    expect(el.textContent).toBe('食べ')
+  })
+  it('renders player name', () => {
+    const el = renderRichText(rt([player]), base)
+    expect(el.querySelector('span.player')!.textContent).toBe('Anna')
+  })
+  it('particle has no word class and no click', () => {
+    const onWord = vi.fn()
+    const el = renderRichText(rt([wa]), { ...base, onWord })
+    expect(el.querySelector('.word')).toBeNull()
+    ;(el.querySelector('span span') as HTMLElement).click()
+    expect(onWord).not.toHaveBeenCalled()
+  })
+  it('click word calls onWord; highlight', () => {
+    const onWord = vi.fn()
+    const el = renderRichText(rt([taberu]), { ...base, onWord, highlightBase: '食べる' })
+    const w = el.querySelector('.word') as HTMLElement
+    expect(w.dataset.base).toBe('食べる')
+    expect(w.classList.contains('hl')).toBe(true)
+    w.click()
+    expect(onWord).toHaveBeenCalledWith(taberu, w)
+  })
+})
+
+describe('furiganaRule', () => {
+  const srs = { isKnown: (id: string) => id === 'word:食べる' } as never
+  const s = (furigana: 'auto' | 'always' | 'never') => ({ furigana }) as never
+  it('auto hides known', () => {
+    expect(furiganaRule(s('auto'), srs)(taberu)).toBe(false)
+    expect(furiganaRule(s('auto'), srs)(tok({ base: '水' }))).toBe(true)
+    expect(furiganaRule(s('always'), srs)(taberu)).toBe(true)
+    expect(furiganaRule(s('never'), srs)(tok({ base: '水' }))).toBe(false)
+  })
+})
+
+describe('showWordPopup', () => {
+  it('shows senses and calls onAdd once', () => {
+    const entry: DictEntry = {
+      id: '1', kanji: ['食べる'], kana: ['たべる'],
+      senses: [{ pos: [], gloss: ['to eat'] }],
+      kanjiInfo: [{ literal: '食', meanings: ['eat'], on: ['ショク'], kun: ['た.べる'] }],
+    }
+    const onAdd = vi.fn()
+    const anchor = document.createElement('span')
+    document.body.append(anchor)
+    const close = showWordPopup(anchor, taberu, entry, ['grammar:masu'], onAdd)
+    const pop = document.querySelector('.word-popup')!
+    expect(pop.textContent).toContain('to eat')
+    expect(pop.textContent).toContain('ショク')
+    expect(onAdd).toHaveBeenCalledTimes(1)
+    close()
+    expect(document.querySelector('.word-popup')).toBeNull()
+  })
+})
