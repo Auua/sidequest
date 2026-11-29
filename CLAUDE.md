@@ -19,4 +19,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Japanese in quests should start from real sources (Tatoeba, JMdict examples). Web novels and Weblio are references only: never copy web-novel text and never scrape Weblio.
 - Every quest carries `review: unreviewed | ai-checked | human-reviewed`.
 
-Update this file with build, lint and test commands once the project is scaffolded.
+## Commands
+
+- `npm run dev`: Vite dev server on :5173 (runs `npm run content` first once that script exists)
+- `npm test`: all Vitest tests. Single test: `npx vitest run tests/content/schema.test.ts -t "parses the konbini example"`
+- `npm run typecheck`: `tsc --noEmit` (TypeScript 7)
+- `npm run build`: content build, typecheck, then `vite build`
+- Content scripts (added in plan Tasks 3–4): `npm run fetch-data`, `npm run validate`, `npm run content`, `npm run export-review <questId>`
+
+The implementation plan is `docs/superpowers/plans/2026-11-29-stage1-engine-one-day.md`. The quest YAML schema is `src/content/schema.ts`, the scenario pool is `content/SCENARIOS.md`, licensing obligations are in `docs/licensing.md`, and the optional Gemini notes are in `docs/ai-gemini.md`.
