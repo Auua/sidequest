@@ -55,7 +55,7 @@ nodes:
       ja: 先輩があいさつしました。ていねいに、あいさつを返しましょう。
       note: 先輩は後輩に「おはよう」と言いますが、後輩は先輩に「おはようございます」と言います。会社によっては、朝でも「お疲れ様です」とあいさつします。
       en: Oh, good morning.
-    teach: { words: [お疲れ様, ご苦労様] }
+    # no teach: お疲れ様／ご苦労様 are only in the options, so their cards would have no sentence (R22).
     options:
       - text: おはようございます。
         en: Good morning.
@@ -99,7 +99,7 @@ nodes:
       ja: ステージングで、ログインができません。本番は大丈夫です。データベースにつながりません。昨日の夕方、自分が設定ファイルを変えました。
       note: 「発生」＝起きること。「影響範囲」＝問題が出ている所。「事象」＝起きていること。「接続」＝つなぐこと。「担当」＝その仕事をする人。「調査中」＝今、調べているところ。
       en: "[Incident report] Can't log in on staging / Started: around 2 a.m. today / Scope: staging only (no impact on production) / Symptom: logging in shows \"Cannot connect to the database\" / Last change: config file change yesterday evening (owner: you) / Status: investigating the cause"
-    teach: { words: [環境, 本番, 影響, 接続, 原因] }
+    teach: { words: [環境, 本番, 影響, 接続, 原因, 発生] }
     next: where_env
 
   where_env:
@@ -148,7 +148,7 @@ nodes:
       ja: 本番は大丈夫でした。最初に何を調べますか？報告の「直前の変更」を思い出しましょう。
       note: 「だよね」＝「そうだよね」。「〜じゃなくてよかった」＝〜ではなかったので安心した。「直前」＝すぐ前。
       en: Right. Good thing it's not production. So, where do we start looking?
-    teach: { words: [確認, デプロイ] }
+    # no teach: 確認 is taught on buchou_ack, デプロイ on deployed, whose texts have them (R22).
     options:
       - text: 昨日デプロイした設定ファイルを確認します。
         en: I'll check the config file I deployed yesterday.
@@ -235,7 +235,7 @@ nodes:
       ja: 先輩は集中しています。話しかける前に、今いいかどうか聞きましょう。
       note: 忙しそうな人に話しかける時は、先に「今お時間よろしいですか」「今ちょっといいですか」と聞きます。チャットで「お手すきの時に、レビューをお願いします」と送るのもよくあります。
       en: I'd like to ask for a review, but how?
-    teach: { words: [よろしい] }
+    # no teach: よろしい is only in the option, so its card would have no sentence (R22); the note explains it.
     options:
       - text: （手が止まるのを待って）田中さん、今お時間よろしいですか？プルリクのレビューをお願いしたいんですが。
         en: (Wait until they pause) Tanaka-san, do you have a moment? I'd like to ask you to review my pull request.
@@ -273,6 +273,7 @@ nodes:
       ja: 直したものを出したら、ログインできました。今から、朝のミーティングです。
       note: 「〜ようになる」＝前と違う状態に変わる。「ちょうど」＝ぴったり。
       en: Once I deployed to staging, logging in worked again. And it's just time for the stand-up.
+    teach: { words: [デプロイ] }
     next: report_buchou
 
   # The 部長's opening line is the choice's text, so it stays on screen while the player picks the report.
@@ -285,7 +286,7 @@ nodes:
       ja: 朝のミーティングが始まりました。最初に話すのは自分です。何が起きたか、今どうなっているかを、ていねいに話しましょう。
       note: 部長には丁寧語と謙譲語を使います。「〜しております」は「〜しています」のていねいな言い方です。悪いニュースは、最初に伝えます。
       en: Good morning. Let's start the stand-up. You first, please.
-    teach: { words: [発生, 復旧, 先ほど, 現在] }
+    # no teach: the report is the player's option (R22). 発生 is taught on report, 復旧／現在 on buchou_ack.
     options:
       - text: 昨日の私の設定ミスにより、ステージング環境で障害が発生しておりました。先ほど修正をデプロイし、現在は復旧しております。本番環境への影響はございません。今後は確認を徹底いたします。申し訳ありませんでした。
         en: Due to my config mistake yesterday, there was an incident on staging. I deployed a fix a little while ago, and it's back up now. Production was not affected. From now on I will be thorough with checks. I'm very sorry.
@@ -315,13 +316,13 @@ nodes:
   buchou_ack:
     type: input
     speaker: yamamoto
-    text: わかりました。早めに報告してくれて助かります。本番に反映する前に、確認の手順を田中さんと見直しておいてください。
+    text: わかりました。現在は復旧しているんですね。早めに報告してくれて助かります。本番に反映する前に、確認の手順を田中さんと見直しておいてください。
     source: authored
     hints:
-      ja: 部長は「わかった」と言いました。それから、田中さんと、チェックのやり方をもう一度考えてください、と言いました。返事をしましょう。
+      ja: 部長は「わかった。もう直っているんですね」と言いました。それから、田中さんと、チェックのやり方をもう一度考えてください、と言いました。返事をしましょう。
       note: 「助かります」＝ありがたいです。「反映する」＝変更を本番に入れる。「見直す」＝もう一度よく見て、直す所を探す。部長への返事は「承知しました」「承知いたしました」がていねいです。
-      en: Understood. Reporting it early really helps. Before you roll it out to production, please go over the check procedure with Tanaka-san.
-    teach: { words: [反映, 手順, 見直す, 承知] }
+      en: Understood. So it's back up now. Reporting it early really helps. Before you roll it out to production, please go over the check procedure with Tanaka-san.
+    teach: { words: [反映, 手順, 見直す, 確認, 復旧, 現在] }   # 承知 is only in the answers; it is taught on ryoukai (R22)
     accept:
       - 承知しました
       - 承知いたしました
@@ -365,7 +366,7 @@ nodes:
       ja: 部長には、「承知しました」のほうがていねいです。
       note: 「了解しました」は同僚にはよく使いますが、目上の人に使うと失礼だと感じる人もいます。「承知しました」なら安心です。
       en: ...Oh, with the department head, 承知しました might have been better than 了解.
-    teach: { words: [了解] }
+    teach: { words: [了解, 承知] }
     next: work_after
 
   work_after:

@@ -5,7 +5,7 @@ Rules every quest follows (Tasks 13–17 and later). The schema is `src/content/
 ## Shape
 - A quest has **12–30 nodes**, at least **one choice option with an `etiquette` consequence**, and at least **5 teach words**.
 - Every `line`, `choice` and `input` node carries the full **hint ladder**: `hints.ja` (the same idea in simpler Japanese), `hints.note` (a reading or grammar note, in Japanese), `hints.en` (English).
-- `teach` on a **choice** node requires that node to have `text` (the review card's sentence comes from it). A teach word must occur in the node's text, options or accepted answers, never only in the hints.
+- **A teach word must occur in the node's own `text`.** The review card's sentence is that text, and the card's reading and meaning are looked up in it. A word that is only in the options, the accepted answers or the hints gives an empty card, so the validator rejects it (ruling R22). To teach a word that only the player says (an option or a typed answer), put the teach on a nearby line whose text contains it, for example the NPC's reply, or the next line that mentions it. Do not teach it on the choice or input itself. `teach` on a **choice** node therefore also needs `text`.
 - **Typed answers (`input`):** `accept` lists the answers that go to `next`. Kana forms match through each answer's reading, so list kanji forms. Punctuation and spaces are ignored. Be generous: cover the short natural replies a native speaker would give.
 - **When a question has two natural answers, accept both and branch.** A typed reply that is correct Japanese must never be marked wrong just because the story wanted the other answer. Put the other direction in `branches`:
   ```yaml

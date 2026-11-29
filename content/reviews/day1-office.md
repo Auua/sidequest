@@ -56,3 +56,12 @@ These came from the controller's code review, not from Gemini. All items were ap
   - M8: the admit line is now 「昨日の私の設定ミスでした」.
   - M9: the deployed note now says 「〜ようになる＝前と違う状態に変わる」.
 - **AUTHORING.md:** added a variants checklist for typed answers.
+
+### Controller ruling R22 (2026-11-29): outcome
+A teach word must now be in the node's own text, because the review card's sentence is that text.
+- greet: お疲れ様／ご苦労様 are no longer taught (they are only options).
+- cause: 確認 moved to buchou_ack and デプロイ to deployed.
+- ask_review: よろしい is no longer taught.
+- report_buchou: 発生 moved to report. 復旧／現在 moved to buchou_ack, whose text now starts 「わかりました。現在は復旧しているんですね。」 (hints.ja and en updated). 先ほど is no longer taught.
+- buchou_ack: 承知 moved to ryoukai (了解しました branch), whose text has it.
+- The buchou_ack edit has not had an AI pass yet.

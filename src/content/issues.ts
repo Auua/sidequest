@@ -64,8 +64,17 @@ function checkGraph(src: QuestSource): NodeIssue[] {
   return issues
 }
 
-/** Texts a teach word must appear in: the node's text, options and accepted answers (not hints). */
-function teachTexts(n: CompiledNode): RichText[] {
+/**
+ * A teach word must appear in the node's own text: the runner builds the review card's sentence from it, and
+ * srsItemFor looks the word up there. Options, accepted answers and hints don't count (R22).
+ */
+function ownText(n: CompiledNode): RichText[] {
+  if (n.type === 'branch' || n.type === 'end') return []
+  return n.text ? [n.text] : []
+}
+
+/** Every player-facing text of a node apart from hints: text, options and accepted answers. */
+function playerTexts(n: CompiledNode): RichText[] {
   switch (n.type) {
     case 'line':
     case 'point':
@@ -82,7 +91,7 @@ function teachTexts(n: CompiledNode): RichText[] {
 function allTexts(n: CompiledNode): RichText[] {
   if (n.type === 'branch' || n.type === 'end') return []
   const etiquette = n.type === 'choice' ? n.options.flatMap((o) => (o.etiquette ? [o.etiquette.ja] : [])) : []
-  return [...teachTexts(n), n.hints.ja, n.hints.note, ...etiquette]
+  return [...playerTexts(n), n.hints.ja, n.hints.note, ...etiquette]
 }
 
 function tokenIssue(t: Token): NodeIssue | undefined {
@@ -105,7 +114,7 @@ function checkNode(nodeId: string, src: NodeSource, n: CompiledNode, ctx: Compil
     add('error', `unknown character "${sp}" (use a characters.yaml id, partner, or a literal label)`)
   }
 
-  const teachTokens = teachTexts(n).flatMap((r) => r.tokens)
+  const teachTokens = ownText(n).flatMap((r) => r.tokens)
   for (const w of src.teach?.words ?? []) {
     if (!teachTokens.some((t) => t.base === w || t.surface === w)) add('error', `teach word not in text: "${w}"`)
   }

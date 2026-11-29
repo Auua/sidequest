@@ -61,7 +61,7 @@ describe('day1-konbini playthrough', () => {
     expect(r.state.flags).toMatchObject({ bought_pudding: true, bought_bento: true })
     const taught = r.state.taughtToday
     expect(taught.filter((t) => t.startsWith('word:')).length).toBeGreaterThanOrEqual(5)
-    expect(taught).toEqual(expect.arrayContaining(['word:いらっしゃいませ', 'word:温める', 'word:袋', 'word:預かる', 'word:ご褒美']))
+    expect(taught).toEqual(expect.arrayContaining(['word:いらっしゃいませ', 'word:温める', 'word:袋', 'word:預かる', 'word:プリン']))
     expect(seen.length).toBeGreaterThanOrEqual(16)
   })
 

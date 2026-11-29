@@ -37,6 +37,7 @@ describe('day1-line playthrough', () => {
       act()
     }
     step('stamp_in', () => r.advance())
+    step('kidoku', () => r.advance())
     step('ask_home', () => {
       r.choose(2) // 既読スルー → etiquette, back to the choice
       expect(r.view()).toMatchObject({ kind: 'feedback' })
@@ -84,6 +85,7 @@ describe('day1-line playthrough', () => {
   it('no pudding, not salty: so-so day, teasing, busy this weekend → next weekend, declines → another time', () => {
     const r = new QuestRunner(quest, fresh())
     r.advance() // stamp_in
+    r.advance() // kidoku
     r.choose(1) // sticker back
     expect(nodeOf(r)).toBe('day_q')
     r.choose(1) // まあまあかな
@@ -168,12 +170,42 @@ describe('day1-line playthrough', () => {
     ['sleepy', 'おやすみ、また明日'],
     ['bug_fixed', '直ったよ！'],
     ['dinner_q', '肉じゃがだよ'],
+    ['dinner_q', '肉じゃが作ってみたよ'],
+    ['bug_fixed', '修正したよ'],
+    ['sleepy', 'おやすみ、いい夢見てね'],
+    ['sleepy', '私もそろそろ寝る、おやすみ'],
+    ['weekend', '土日空いてるよ'],
+    ['weekend', '今のところ空いてる'],
+    ['plan', 'いいの？行きたい！'],
+    ['plan', 'いつ行く？'],
   ])('%s handles %s', (id, answer) => {
     const r = start(id)
     const res = r.submit(answer)
     // いいね on its own after 空いてる？ is not an answer to the question.
     if (answer === 'いいね！') expect(res).toEqual({ correct: false })
     else expect(res).toEqual({ correct: true })
+  })
+
+  it.each([
+    '忙しい', 'ちょっと忙しい', 'ごめん、忙しい', 'ごめん、忙しいんだ', '無理', 'ごめん、無理', 'ごめん、無理かも', 'ごめん、仕事がある',
+    'ごめん、予定あるの', 'ごめん、用事あるんだ', 'ごめんなさい、予定がある', 'ごめんね、予定あるんだ',
+    '予定があります', 'すみません、予定があります', 'すみません、今週末はちょっと',
+  ])('weekend: "%s" is busy and moves the date to next weekend', (answer) => {
+    const r = start('weekend')
+    expect(r.submit(answer)).toEqual({ correct: true })
+    expect(nodeOf(r)).toBe('busy')
+  })
+
+  it.each(['ごめん、無理', 'ごめん、行けないや', 'ごめん、その日はちょっと', '来週末も予定ある', 'ごめん、来週末も無理'])('plan_next: "%s" declines', (answer) => {
+    const r = start('plan_next')
+    expect(r.submit(answer)).toEqual({ correct: true })
+    expect(nodeOf(r)).toBe('date_later')
+  })
+
+  it('a bare はい to 空いてる？ is an ordinary yes, not a keigo tease', () => {
+    const r = start('weekend')
+    expect(r.submit('はい')).toEqual({ correct: true })
+    expect(nodeOf(r)).toBe('plan')
   })
 
   it('大丈夫 after the invitation is ambiguous and goes in neither list', () => {
@@ -197,6 +229,13 @@ describe('day1-line playthrough', () => {
     if (n?.type !== 'line' && n?.type !== 'choice' && n?.type !== 'input') throw new Error(`${id} has no text`)
     return n
   }
+
+  it('既読 is taught on a ハルト line that contains it (the review card needs it in the text)', () => {
+    const k = node('kidoku')
+    expect(k.text?.raw).toContain('既読')
+    expect(k.teachIds).toContain('word:既読')
+    expect(reading(k.text, '既読')).toBe('きどく')
+  })
 
   it('kuromoji misreadings are fixed', () => {
     const ask = node('ask_home')

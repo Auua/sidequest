@@ -65,3 +65,9 @@ All items applied.
 ### Controller ruling R18 (2026-11-29): outcome
 - The dessert option 「仕事を頑張ったご褒美に、一つ買っちゃおう。」 used past 頑張った before the work day had started. It is now 「仕事のあとのご褒美に、一つ買っちゃおう。」 (en: "I'll get one as a treat for after work.").
 - The review export now has a `→ next` column for every node, so reviewers can check the flow; REVIEWING.md asks them to check that each line flows naturally into its next.
+
+### Controller ruling R22 (2026-11-29): outcome
+A teach word must now be in the node's own text, because the review card's sentence is that text.
+- dessert: ご褒美 is no longer taught (it is only an option).
+- pay_*: 千円札 is no longer taught (it is only in the options).
+- No text changed.

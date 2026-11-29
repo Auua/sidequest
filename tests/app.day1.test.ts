@@ -1,10 +1,9 @@
 // @vitest-environment jsdom
 // Full Day 1 end to end through App and the HTML dialogue layer (DOM clicks and typed answers), profile f-m:
 // all 7 slots in order, the bedtime review, the day ending, つづく…, the 日記 replay and a reload mid-quest.
-// Content: public/content/** from `npm run content` when it is there (the real dictionary); otherwise the real
-// content/ YAML is compiled in memory by the same pipeline with the fixture dictionary.
+// Content: the real content/ YAML, compiled in memory by the same pipeline as `npm run content` (with the
+// fixture dictionary), so the test never plays a stale public/content/.
 import 'fake-indexeddb/auto'
-import { existsSync, readFileSync } from 'node:fs'
 import { clear } from 'idb-keyval'
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { App } from '../src/app'
@@ -19,28 +18,16 @@ const DAY1 = ['day1-morning', 'day1-konbini', 'day1-office', 'day1-super', 'day1
 const LOCATIONS = ['home', 'konbini', 'office', 'super', 'home', 'home', 'home'] // the 7th is the review slot
 
 /** content path (e.g. "quests/day1-line/f-m.json") → JSON */
-let files = new Map<string, unknown>()
-let mode = ''
+const files = new Map<string, unknown>()
 
 beforeAll(async () => {
-  const pub = 'public/content'
-  const day1Path = `${pub}/days/day1.json`
-  const fromDisk = existsSync(day1Path) && DAY1.every((q) => (JSON.parse(readFileSync(day1Path, 'utf8')) as { slots: { quest?: string }[] }).slots.some((s) => s.quest === q))
-  if (fromDisk) {
-    mode = 'public/content'
-    const read = (p: string) => (existsSync(`${pub}/${p}`) ? files.set(p, JSON.parse(readFileSync(`${pub}/${p}`, 'utf8'))) : undefined)
-    for (const p of ['days/day1.json', 'characters.json', 'grammar.json', 'grammar-dict.json']) read(p)
-    for (const q of DAY1) read(`quests/${q}/f-m.json`)
-  } else {
-    mode = 'in-memory build (fixture dictionary)'
-    const build = await buildContent('content', async (grammarIds, characters) => ({ ...(await fixtureCtx()), grammarIds, characters }))
-    for (const q of build.quests) for (const [p, r] of q.byProfile) files.set(`quests/${q.src.id}/${p}.json`, { quest: r.quest, dict: r.dict })
-    for (const d of build.days) files.set(`days/day${d.day}.json`, d)
-    files.set('characters.json', build.characters)
-    files.set('grammar.json', build.grammar)
-    files.set('grammar-dict.json', build.grammarDict)
-  }
-  console.log(`app.day1: content from ${mode}`)
+  const build = await buildContent('content', async (grammarIds, characters) => ({ ...(await fixtureCtx()), grammarIds, characters }))
+  for (const q of build.quests) for (const [p, r] of q.byProfile) files.set(`quests/${q.src.id}/${p}.json`, { quest: r.quest, dict: r.dict })
+  for (const d of build.days) files.set(`days/day${d.day}.json`, d)
+  files.set('characters.json', build.characters)
+  files.set('grammar.json', build.grammar)
+  files.set('grammar-dict.json', build.grammarDict)
+  expect((files.get('days/day1.json') as { slots: { quest?: string }[] }).slots.flatMap((x) => (x.quest ? [x.quest] : []))).toEqual(DAY1)
 }, 180000)
 
 // Record the runner the dialogue is drawing, so the driver can see which node is on screen.
@@ -211,7 +198,7 @@ describe('Day 1 end to end (f-m)', () => {
     // The LINE quest is a phone chat and reacted to the earlier quests.
     const save = await loadSave()
     expect(save.story.flags).toMatchObject({ bought_pudding: true, nikujaga_salty: true, made_nikujaga: true, fixed_staging_bug: true, aquarium_date: true })
-    expect(save.story.relationships.partner).toBeGreaterThanOrEqual(2)
+    expect(save.story.relationships.partner).toBe(3) // told him about the bug, promised to cook, accepted the date
     expect(seenBy['day1-line']).toEqual(expect.arrayContaining(['taste_salty', 'salty_tease', 'pudding_photo', 'pudding_react', 'plan', 'date_set']))
     expect(seenBy['day1-line']).not.toContain('taste_ok')
     expect(seenBy['day1-line']!.filter((n) => n === 'ask_home')).toHaveLength(2) // the 既読スルー loop
@@ -249,6 +236,7 @@ describe('Day 1 end to end (f-m)', () => {
       replaySeen[id] = seen
     }
     await replay
+    // By design only the story is compared: the replay keeps what it adds to SRS (the review cards), so save.srs may change.
     expect(replaySeen['day1-line']).toEqual(expect.arrayContaining(['taste_ok', 'busy', 'plan_next', 'date_later']))
     expect(replaySeen['day1-line']).not.toContain('pudding_photo')
     const final = await loadSave()
@@ -257,7 +245,12 @@ describe('Day 1 end to end (f-m)', () => {
   }, 120000)
 
   it('a reload in the middle of the LINE quest restarts it and commits nothing to the story', async () => {
-    const before: Partial<StoryState> = { completedToday: DAY1.slice(0, 5), flags: { bought_pudding: true, made_nikujaga: true }, relationships: { tanaka: 2 } }
+    const before: Partial<StoryState> = {
+      completedToday: DAY1.slice(0, 5),
+      flags: { bought_pudding: true, made_nikujaga: true },
+      relationships: { tanaka: 2 },
+      taughtToday: ['word:鳴る', 'word:肉じゃが'],
+    }
     await seed(before)
     const first = make()
     await first.app.start()
@@ -265,6 +258,7 @@ describe('Day 1 end to end (f-m)', () => {
     await vi.waitFor(() => expect(first.els.ui.querySelector('.phone')).not.toBeNull())
     expect(first.els.ui.textContent).toContain('おじぎをするクマのスタンプ')
     btn(first.els.ui, 'button.next').click() // stamp_in
+    btn(first.els.ui, 'button.next').click() // kidoku
     btn(first.els.ui, 'button.option', 'うん、').click() // ask_home
     btn(first.els.ui, 'button.option', 'ミス').click() // day_q: partner +1 in the runner
     expect(current!.view()).toMatchObject({ nodeId: 'bug_comfort' })
@@ -279,6 +273,7 @@ describe('Day 1 end to end (f-m)', () => {
     expect(save.story.completedToday).toEqual(DAY1.slice(0, 5))
     expect(save.story.flags).toEqual(before.flags)
     expect(save.story.relationships).toEqual(before.relationships)
+    expect(save.story.taughtToday).toEqual(before.taughtToday) // the words taught before the reload were not committed
     const done = second.app.handleInteract('home')
     const { seen } = await drive(second.els.ui, { weekend: '空いてる', plan: 'いいね' }, current)
     await done
