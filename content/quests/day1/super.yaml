@@ -31,6 +31,7 @@ readings:
   晩ご飯: ばんごはん
   方: かた             # 「ご購入の方」 (person) was read ほう; this quest has no ほう
   日本: にほん         # kuromoji defaults to にっぽん
+  鶏: とり             # 「牛・豚・鶏」 in the eggs note (meat) was read にわとり
   品出し: しなだし
   袋詰め: ふくろづめ
   レジ袋: れじぶくろ
@@ -123,6 +124,14 @@ nodes:
       - すみません、卵を探してるんですが
       - 卵はありますか
       - すみません、卵はありますか
+      - 卵どこにありますか
+      - すみません、卵どこにありますか
+      - 卵はどこでしょうか
+      - すみません、卵はどこでしょうか
+      - 卵売り場はどこにありますか
+      - 卵はどこで売っていますか
+      - 玉子はどこですか
+      - 玉子はどこにありますか
     next: aisle
 
   # Two natural answers: going alone (intended; the hints steer to it) or being shown the way (branch).
@@ -207,7 +216,7 @@ nodes:
     source: authored
     hints:
       ja: 卵をかごに入れました。お肉は、お店の人に量ってもらって買います。
-      note: 「１パック」は「ひとパック」と読みます。「精肉」＝お店で売る肉。「量る」＝重さを調べる。「〜てもらう」＝ほかの人にしてもらう。
+      note: 「１パック」は「ひとパック」とも「いちパック」とも読みます。「精肉」＝食べるために切り分けた生の肉（牛・豚・鶏など）。「量る」＝重さを調べる。「〜てもらう」＝ほかの人にしてもらう。
       en: I put a pack of eggs in my basket. For the meat, I'll have them weigh it at the butcher's counter at the back.
     teach: { words: [精肉, 量る] }
     next: meat_order
@@ -219,7 +228,7 @@ nodes:
     source: authored
     hints:
       ja: 何がほしいですか？ メモを見て、「豚肉を２００グラムください」と言いましょう。
-      note: 「何にいたしましょうか」は「何がいいですか」のていねいな言い方です。量を言う時は「物＋を＋数＋ください」。２００グラムは「にひゃくグラム」と読みます。
+      note: 「何にいたしましょうか」は「何がいいですか」のていねいな言い方です。量を言う時は「物＋を＋数＋助数詞＋ください」。２００グラムは「にひゃくグラム」と読みます。
       en: Welcome. What can I get you? (Ask for 200 grams of thinly sliced pork.)
     teach: { words: [いたす], grammar: [g-counters] }
     # The amount alone (２００グラムください) is in neither list: it doesn't say which meat.
@@ -257,6 +266,11 @@ nodes:
       - 豚肉を２００グラムでお願いします
       - 豚肉の薄切りを２００グラムでお願いします
       - 豚肉の薄切り２００グラムでお願いします
+      - 豚肉の薄切りを２００グラム
+      - 豚肉２００グラム
+      - ２００グラムの豚肉をください
+      - 豚肉２００ｇください
+      - 豚肉の薄切りを２００ｇください
     next: meat_weigh
 
   # Two natural answers: "that's fine" (intended) or "a little less, please" (branch).
@@ -292,6 +306,7 @@ nodes:
       - はい、いいですよ
       - いいですよ
       - はい、構いません
+      - はい、結構です
       - 構いません
       - そのままで大丈夫です
       - そのままでお願いします
@@ -324,6 +339,10 @@ nodes:
           - すみません、減らしてもらえますか
           - 減らしていただけますか
           - 減らしてもらってもいいですか
+          - もう少し減らしてください
+          - すみません、２００グラムにしてください
+          - ２００グラムにしてもらえませんか
+          - 少なめにしてください
           - もうちょっと少なくしてもらえますか
         next: meat_less
 
@@ -398,12 +417,12 @@ nodes:
 
   pudding_have:
     type: line
-    text: デザートの棚の前で思い出した。かばんの中には、朝コンビニで買ったプリンがある。デザートはそれで十分だ。
+    text: デザートの棚の前で思い出した。朝コンビニで買ったプリンを、まだ食べていなかった。会社の冷蔵庫に入れておいて、帰りに持ってきたんだ。デザートはそれで十分だ。
     source: authored
     hints:
-      ja: 朝買ったプリンがあるので、デザートは買いません。
-      note: 「思い出す」＝忘れていたことを、また頭に浮かべる。「十分」＝もう足りている。
-      en: In front of the dessert shelf, I remembered the pudding I bought at the konbini this morning. It's in my bag. That's dessert enough.
+      ja: 朝買ったプリンを、会社から持ってきました。だから、デザートは買いません。
+      note: 「思い出す」＝忘れていたことを、また頭に浮かべる。「〜ておく」＝あとのために、前もってしておく。「〜んだ」＝わけや事情を、自分で確かめる言い方。「十分」＝もう足りている。
+      en: In front of the dessert shelf, I remembered that I still haven't eaten the pudding I bought at the konbini this morning. I kept it in the office fridge and brought it with me on the way home. That's dessert enough.
     teach: { words: [思い出す, 十分] }
     next: checkout
 
@@ -456,13 +475,13 @@ nodes:
   self_scan:
     type: line
     speaker: セルフレジ
-    text: 商品のバーコードを読み取ってください。
+    text: 商品のバーコードをスキャンしてください。
     source: authored
     hints:
       ja: 買う物のバーコードを、機械に見せてください。
-      note: 「読み取る」＝機械が文字や記号を読む。「商品」＝お店で売っている物。セルフレジの声は「〜てください」と、ていねいにお願いします。
+      note: 「スキャンする」＝機械でバーコードを読み取る。「商品」＝お店で売っている物。セルフレジの声は「〜てください」と、ていねいにお願いします。
       en: Please scan the barcode of each item.
-    teach: { words: [商品, 読み取る] }
+    teach: { words: [商品, スキャン] }
     next: self_bag
 
   self_bag:
