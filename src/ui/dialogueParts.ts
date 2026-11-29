@@ -83,3 +83,11 @@ export function grammarLinksFor(grammar: CompiledGrammar, sentence: RichText): s
   }
   return out
 }
+
+/** Restartable shake animation for a wrong answer. */
+export function shake(target: HTMLElement): void {
+  target.classList.remove('shake')
+  void target.offsetWidth // restart the animation
+  target.classList.add('shake')
+  target.addEventListener('animationend', () => target.classList.remove('shake'), { once: true })
+}
