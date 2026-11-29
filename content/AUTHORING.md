@@ -15,6 +15,14 @@ Rules every quest follows (Tasks 13–17 and later). The schema is `src/content/
     - { accept: [お願いします, はい], next: warm_yes }   # its own short scene, then rejoin
   ```
   `submit` checks `accept` first, then each branch in order, and the first match wins. Misses, hints and the reveal (which shows `accept[0]`) work as before. Branch answers count for teach words, and they are listed in the review export as `(accept, branch n)` rows. Use the hints to steer toward the intended answer, but accept both.
+- **Variants checklist for typed answers.** Typed answers have missed natural variants in three quests so far. Before you finish an `accept` or `branches` list, go through each item:
+  - with and without はい／いいえ (or いえ) in front;
+  - です／ます forms, plus a plain short form where it fits (ステージング / ステージングです);
+  - the reply families with their humble forms: 承知しました／承知いたしました, 了解しました／了解いたしました／了解です, わかりました, かしこまりました. Decide which list each family belongs in, so that a register the story wants to comment on becomes a branch rather than a miss;
+  - the reply with a short reason or a "thanks" clause added (〜、ありがとうございます / 〜ので大丈夫です / 〜、見直しておきます);
+  - casual and polite forms where the situation allows (行きます／行きましょう, いいですね／いいですよ, ご一緒します／ご一緒させてください);
+  - the common polite declines: 遠慮しておきます, また今度（で／お願いします）, 今日はちょっと, with and without すみません／ごめんなさい;
+  - ambiguous replies (大丈夫です after an invitation, いいです) go in neither list, with a YAML comment saying why.
 - Each slot's quest ends with a reachable `end`. Wrong-choice loops (back to the same choice after etiquette feedback) are fine.
 - **Day 1** needs at least one `branch` that reads a flag set in an earlier quest (for example, the partner's LINE message reacts to something from the konbini or office). Set flags with descriptive names (`took_out_rubbish`, `bought_pudding`) and list the ones later quests may read in the quest's header comment.
 

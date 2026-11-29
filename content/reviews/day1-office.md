@@ -34,3 +34,25 @@ Gemini (gemini-3.5-flash, a full Flash model) reported no problems. This was the
   - 了解しました to 部長 is correct Japanese, so it is accepted and branches to a short self-correction thought; it is not marked wrong.
 - `ステージング` is not in JMdict, which gives 5 validate warnings. These are justified in the YAML.
 
+
+### Code review round 1 (controller, 2026-11-29): outcome
+These came from the controller's code review, not from Gemini. All items were applied, and Gemini was not re-run.
+- **Readings:**
+  - `報連相: ほうれんそう` (it was ほうれんしょう in the admit note and etiquette, and in the 朝会 etiquette).
+  - `一文字: いちもじ` in `found`.
+- **buchou_ack:**
+  - Added to accept: はい、承知しました、見直しておきます／承知いたしました、田中さんと見直します／承知しました、田中さんと見直しておきます／はい、田中さんと見直しておきます／見直します／はい、見直します／わかりました、ありがとうございます.
+  - Added to the 了解 branch: 了解いたしました／はい、了解いたしました.
+- **lunch:**
+  - Added to yes: いいですよ／はい、いいですよ／行きましょう／はい、行きましょう／ご一緒します／ぜひご一緒させてください／ご一緒させてください／食べたいです.
+  - Added to decline: ごめんなさい、今日はちょっと／すみません、今日は遠慮しておきます／今日は遠慮しておきます／すみません、また今度で.
+- **where_env:** added ステージング環境で起きてます／ステージングだけ／ステージング環境みたいです／ステージングみたいです.
+- **R19 Japanese quality:**
+  - M1: the 朝会 report now uses 「〜により」, 「影響はございません」 and 「今後は確認を徹底いたします」.
+  - M2: both polite review requests now add 「プルリクのレビューをお願いしたいんですが。」.
+  - M3: the shoulder-tap etiquette adds that 「すぐ見てください」 sounds like an order, and that 「見ていただけますか」 is softer.
+  - M4: tanaka now sees the pudding 「袋に入ってるの」, so it is still kept for after work.
+  - M6: the ryoukai thought now reads 「『了解』より『承知しました』のほうが…」.
+  - M8: the admit line is now 「昨日の私の設定ミスでした」.
+  - M9: the deployed note now says 「〜ようになる＝前と違う状態に変わる」.
+- **AUTHORING.md:** added a variants checklist for typed answers.
