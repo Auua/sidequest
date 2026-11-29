@@ -21,7 +21,10 @@ function rows(id: string, n: CompiledNode): string[] {
   const main = row([id, n.speaker, n.text?.raw ?? '', yomi(n.text), n.hints.ja.raw, n.hints.note.raw, n.hints.en, n.source])
   const extra: string[] = []
   if (n.type === 'input') {
-    extra.push(row([`${id} (accept)`, '(player)', n.accept.map((a) => a.raw).join(' / '), n.accept.map((a) => a.readingNorm).join(' / '), '', '', '', '']))
+    extra.push(row([`${id} (accept)`, '(player)', n.accept.map((a) => a.raw).join(' / '), n.accept.map((a) => a.readingNorm).join(' / '), '', '', '', `→ ${n.next}`]))
+    n.branches?.forEach((b, i) => {
+      extra.push(row([`${id} (accept, branch ${i + 1})`, '(player)', b.accept.map((a) => a.raw).join(' / '), b.accept.map((a) => a.readingNorm).join(' / '), '', '', '', `→ ${b.next}`]))
+    })
   }
   if (n.type === 'point') extra.push(row([`${id} (accept)`, '(player)', n.accept.join(' / '), '', '', '', '', '']))
   if (n.type === 'choice') {

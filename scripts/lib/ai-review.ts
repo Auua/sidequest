@@ -2,7 +2,11 @@
 
 export type Finding = { node: string; problem: string; fix: string }
 
-export const DEFAULT_MODEL = 'gemini-flash-latest'
+/**
+ * Tried in order when GEMINI_MODEL is not set. Full Flash models first; the lite model is a weaker reviewer and only
+ * answers when the others are overloaded (503). See docs/ai-gemini.md.
+ */
+export const DEFAULT_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-flash-lite-latest'] as const
 
 /** Minimal .env parser: KEY=value lines, `#` comments, optional surrounding quotes. */
 export function parseEnv(text: string): Record<string, string> {
@@ -21,14 +25,17 @@ export function parseEnv(text: string): Record<string, string> {
   return out
 }
 
-export type ReviewConfig = { apiKey: string; model: string }
+export type ReviewConfig = { apiKey: string; /** Models to try in order. */ models: string[] }
 
-/** Reads GEMINI_API_KEY / GEMINI_MODEL, letting the process environment win over the file. */
+/** Reads GEMINI_API_KEY / GEMINI_MODEL, letting the process environment win over the file. GEMINI_MODEL pins one model. */
 export function reviewConfig(file: Record<string, string>, env: Record<string, string | undefined> = {}): ReviewConfig {
   const apiKey = env.GEMINI_API_KEY || file.GEMINI_API_KEY || ''
   if (!apiKey) throw new Error('GEMINI_API_KEY is not set (put it in .env.local; see docs/ai-gemini.md)')
-  return { apiKey, model: env.GEMINI_MODEL || file.GEMINI_MODEL || DEFAULT_MODEL }
+  const pinned = env.GEMINI_MODEL || file.GEMINI_MODEL
+  return { apiKey, models: pinned ? [pinned] : [...DEFAULT_MODELS] }
 }
+
+export const isLiteModel = (model: string): boolean => /lite/i.test(model)
 
 export const FINDINGS_SCHEMA = {
   type: 'array',
@@ -39,14 +46,87 @@ export const FINDINGS_SCHEMA = {
   },
 } as const
 
-export type ReviewRequest = { model: string; contents: string; config: { systemInstruction: string; responseMimeType: 'application/json'; responseJsonSchema: unknown } }
+/** Body of `POST /v1beta/interactions` (SDK: `ai.interactions.create`). generateContent returns 404 for current models. */
+export type ReviewRequest = {
+  model: string
+  input: string
+  system_instruction: string
+  response_format: { type: 'text'; mime_type: 'application/json'; schema: Record<string, unknown> }
+}
 
 export function buildRequest(model: string, reviewingMd: string, questMd: string): ReviewRequest {
   return {
     model,
-    contents: `${questMd.trim()}\n\nReview the quest above as instructed. Answer with the JSON array only.`,
-    config: { systemInstruction: reviewingMd, responseMimeType: 'application/json', responseJsonSchema: FINDINGS_SCHEMA },
+    input: `${questMd.trim()}\n\nReview the quest above as instructed. Answer with the JSON array only.`,
+    system_instruction: reviewingMd,
+    response_format: { type: 'text', mime_type: 'application/json', schema: FINDINGS_SCHEMA as unknown as Record<string, unknown> },
   }
+}
+
+/** The reply text of an interaction: the SDK's `output_text`, else the REST shape steps[model_output].content[text]. */
+export function interactionText(res: unknown): string {
+  const r = res as { output_text?: unknown; steps?: unknown; outputs?: unknown }
+  if (typeof r?.output_text === 'string' && r.output_text !== '') return r.output_text
+  const blocks = (list: unknown): string[] =>
+    Array.isArray(list) ? list.flatMap((c) => ((c as { type?: string; text?: unknown })?.type === 'text' && typeof (c as { text?: unknown }).text === 'string' ? [(c as { text: string }).text] : [])) : []
+  const steps = Array.isArray(r?.steps) ? (r.steps as { type?: string; content?: unknown }[]) : []
+  const fromSteps = steps.filter((st) => st?.type === 'model_output').flatMap((st) => blocks(st.content))
+  if (fromSteps.length > 0) return fromSteps.at(-1)!
+  const fromOutputs = blocks(r?.outputs)
+  if (fromOutputs.length > 0) return fromOutputs.join('')
+  throw new Error('the interaction has no text output')
+}
+
+export type Attempt = { model: string; error: string }
+export type ChainResult = { model: string; text: string; failed: Attempt[] }
+
+/** A request that ran past its timeout (SDK APIConnectionTimeoutError / AbortError): the model is stuck, move on. */
+export function isTimeout(e: unknown): boolean {
+  const err = e as { name?: unknown; message?: unknown }
+  return /timeout|timed out|abort/i.test(`${String(err?.name ?? '')} ${String(err?.message ?? '')}`)
+}
+
+const statusOf = (e: unknown): number | undefined => {
+  const s = (e as { status?: unknown })?.status
+  return typeof s === 'number' ? s : undefined
+}
+
+/**
+ * Asks each model in turn. A retryable error (503, 429, network) gets `triesPerModel` tries with a backoff, then the
+ * next model; 404 (model gone) or a timeout moves on at once; an auth error (401/403) or bad request stops the chain.
+ */
+export async function runChain(
+  models: string[],
+  ask: (model: string) => Promise<string>,
+  opts: { triesPerModel?: number; backoffMs?: number; sleep?: (ms: number) => Promise<void>; log?: (msg: string) => void } = {},
+): Promise<ChainResult> {
+  const tries = opts.triesPerModel ?? 2
+  const backoff = opts.backoffMs ?? 5000
+  const sleep = opts.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)))
+  const log = opts.log ?? (() => {})
+  const failed: Attempt[] = []
+  for (const model of models) {
+    for (let attempt = 1; attempt <= tries; attempt++) {
+      try {
+        log(`asking ${model} (try ${attempt}/${tries})…`)
+        return { model, text: await ask(model), failed }
+      } catch (e) {
+        const msg = describeError(e)
+        log(msg)
+        const status = statusOf(e)
+        if (status === 401 || status === 403 || (status !== undefined && status !== 404 && !isRetryable(e))) {
+          failed.push({ model, error: msg })
+          throw Object.assign(new Error(msg), { failed })
+        }
+        if (status === 404 || (status === undefined && isTimeout(e)) || attempt === tries) {
+          failed.push({ model, error: msg })
+          break
+        }
+        await sleep(backoff * attempt)
+      }
+    }
+  }
+  throw Object.assign(new Error(`no model answered (${failed.map((f) => f.model).join(', ')})`), { failed })
 }
 
 /** Parses the model's reply; tolerates a ```json fence. Throws on anything that isn't a findings array. */
@@ -66,8 +146,10 @@ export function parseFindings(text: string): Finding[] {
 const cell = (s: string): string => s.replace(/\|/g, '\\|').replace(/\r?\n/g, '<br>')
 
 /** One run's section: `## Gemini run <date> (<model>)` with a numbered findings table. */
-export function runSection(model: string, date: string, findings: Finding[]): string {
+export function runSection(model: string, date: string, findings: Finding[], failed: Attempt[] = []): string {
   const lines = [`## Gemini run ${date} (${model})`, '']
+  if (failed.length > 0) lines.push(`Answered by ${model} after: ${failed.map((f) => `${f.model} (${f.error})`).join('; ')}.`, '')
+  if (isLiteModel(model)) lines.push(`> **Lite model.** ${model} is a weaker reviewer than the full Flash models; an empty or short findings list is weaker evidence. Re-run when a full model is available.`, '')
   if (findings.length === 0) lines.push('(no findings)')
   else {
     lines.push('| # | node | problem | suggested fix |', '| --- | --- | --- | --- |')
@@ -82,8 +164,8 @@ const DECISIONS = '## Decisions'
  * The new content of content/reviews/<id>.md. A first run creates the file; later runs insert their section just
  * before `## Decisions`, so earlier runs and every decision already written are kept.
  */
-export function updateReviewFile(existing: string | undefined, questId: string, model: string, date: string, findings: Finding[]): string {
-  const run = runSection(model, date, findings)
+export function updateReviewFile(existing: string | undefined, questId: string, model: string, date: string, findings: Finding[], failed: Attempt[] = []): string {
+  const run = runSection(model, date, findings, failed)
   const stub = `${DECISIONS}\n\n(to be filled in by the author)\n`
   if (existing === undefined || existing.trim() === '') {
     return [
@@ -109,6 +191,8 @@ export function describeError(e: unknown): string {
   const msg = String(err?.message ?? e)
   if (status === 429 || /RESOURCE_EXHAUSTED|quota/i.test(msg)) return 'Gemini quota or rate limit reached (429). Wait, or check the limits in AI Studio.'
   if (status === 401 || status === 403 || /API key/i.test(msg)) return `Gemini rejected the API key (${status ?? 'auth'}). Check GEMINI_API_KEY in .env.local.`
+  if (status === 404) return 'model not available to this key (404).'
+  if (status === undefined && isTimeout(e)) return 'request timed out.'
   if (status !== undefined && status >= 500) return `Gemini server error (${status}). Try again later.`
   const code = err?.code ?? err?.cause?.code
   if (code || /fetch failed|ENOTFOUND|ECONNREFUSED|ETIMEDOUT|network/i.test(msg)) return `Network error reaching Gemini${code ? ` (${code})` : ''}. Check your connection.`

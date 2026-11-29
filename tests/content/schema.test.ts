@@ -67,6 +67,19 @@ describe('parseQuestYaml', () => {
     expect(q.readings).toEqual({ 今日: 'きょう' })
   })
 
+  it('parses input branches', () => {
+    const q = parseQuestYaml(konbini.replace('    next: pick\n', '    next: pick\n    branches:\n      - { accept: [お願いします], next: done }\n'))
+    const bag = q.nodes.bag
+    expect(bag?.type === 'input' && bag.branches).toEqual([{ accept: ['お願いします'], next: 'done' }])
+  })
+
+  it('rejects {player} in a branch accept, an empty branch accept and unknown branch keys', () => {
+    const withBranch = (b: string) => konbini.replace('    next: pick\n', `    next: pick\n    branches:\n      - ${b}\n`)
+    expect(() => parseQuestYaml(withBranch('{ accept: ["{player}です"], next: done }'))).toThrow(/{player}/)
+    expect(() => parseQuestYaml(withBranch('{ accept: [], next: done }'))).toThrow()
+    expect(() => parseQuestYaml(withBranch('{ accept: [はい], next: done, effects: {} }'))).toThrow()
+  })
+
   it('rejects a line without hints.en', () => {
     const bad = konbini.replace(`hints: ${hints}\n    teach`, `hints: { ja: a, note: b }\n    teach`)
     expect(() => parseQuestYaml(bad)).toThrow(/nodes\.greet\.hints\.en/)

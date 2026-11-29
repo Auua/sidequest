@@ -6,6 +6,15 @@ Rules every quest follows (Tasks 13–17 and later). The schema is `src/content/
 - A quest has **12–30 nodes**, at least **one choice option with an `etiquette` consequence**, and at least **5 teach words**.
 - Every `line`, `choice` and `input` node carries the full **hint ladder**: `hints.ja` (the same idea in simpler Japanese), `hints.note` (a reading or grammar note, in Japanese), `hints.en` (English).
 - `teach` on a **choice** node requires that node to have `text` (the review card's sentence comes from it). A teach word must occur in the node's text, options or accepted answers, never only in the hints.
+- **Typed answers (`input`):** `accept` lists the answers that go to `next`. Kana forms match through each answer's reading, so list kanji forms. Punctuation and spaces are ignored. Be generous: cover the short natural replies a native speaker would give.
+- **When a question has two natural answers, accept both and branch.** A typed reply that is correct Japanese must never be marked wrong just because the story wanted the other answer. Put the other direction in `branches`:
+  ```yaml
+  accept: [大丈夫です, 結構です]          # → next
+  next: total
+  branches:
+    - { accept: [お願いします, はい], next: warm_yes }   # its own short scene, then rejoin
+  ```
+  `submit` checks `accept` first, then each branch in order, and the first match wins. Misses, hints and the reveal (which shows `accept[0]`) work as before. Branch answers count for teach words, and they are listed in the review export as `(accept, branch n)` rows. Use the hints to steer toward the intended answer, but accept both.
 - Each slot's quest ends with a reachable `end`. Wrong-choice loops (back to the same choice after etiquette feedback) are fine.
 - **Day 1** needs at least one `branch` that reads a flag set in an earlier quest (for example, the partner's LINE message reacts to something from the konbini or office). Set flags with descriptive names (`took_out_rubbish`, `bought_pudding`) and list the ones later quests may read in the quest's header comment.
 

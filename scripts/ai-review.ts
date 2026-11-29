@@ -3,9 +3,10 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { GoogleGenAI } from '@google/genai'
-import { buildRequest, describeError, isRetryable, parseEnv, parseFindings, reviewConfig, updateReviewFile } from './lib/ai-review'
+import { buildRequest, interactionText, isLiteModel, parseEnv, parseFindings, reviewConfig, runChain, updateReviewFile } from './lib/ai-review'
 
-const TRIES = 2
+/** Per request; a stuck model times out and the chain moves on. Override with GEMINI_TIMEOUT_MS. */
+const TIMEOUT_MS = Number(process.env.GEMINI_TIMEOUT_MS) || 240_000
 
 function fail(msg: string): never {
   console.error(`ai-review: ${msg}`)
@@ -24,26 +25,27 @@ try {
   fail((e as Error).message)
 }
 
-const req = buildRequest(config.model, readFileSync(join('content', 'REVIEWING.md'), 'utf8'), readFileSync(questMdPath, 'utf8'))
-// v1beta: the -latest aliases (gemini-flash-latest) are only served there.
-const ai = new GoogleGenAI({ apiKey: config.apiKey, apiVersion: 'v1beta' })
+const reviewingMd = readFileSync(join('content', 'REVIEWING.md'), 'utf8')
+const questMd = readFileSync(questMdPath, 'utf8')
+// Interactions API (POST /v1beta/interactions): generateContent now returns 404 for current models on this key.
+const ai = new GoogleGenAI({ apiKey: config.apiKey })
 
-let text: string | undefined
-for (let attempt = 1; attempt <= TRIES && text === undefined; attempt++) {
-  try {
-    console.log(`asking ${config.model} (try ${attempt}/${TRIES})…`)
-    const res = await ai.models.generateContent(req)
-    text = res.text ?? ''
-  } catch (e) {
-    console.error(`ai-review: ${describeError(e)}`)
-    if (attempt === TRIES || !isRetryable(e)) process.exit(1)
-    await new Promise((r) => setTimeout(r, 5000))
-  }
+let result
+try {
+  result = await runChain(
+    config.models,
+    async (model) => interactionText(await ai.interactions.create(buildRequest(model, reviewingMd, questMd), { timeout_ms: TIMEOUT_MS })),
+    { log: (m) => console.log(m.startsWith('asking') ? m : `ai-review: ${m}`) },
+  )
+} catch (e) {
+  fail((e as Error).message)
 }
+const text = result.text
+if (isLiteModel(result.model)) console.log(`note: answered by the lite model ${result.model} (a weaker reviewer)`)
 
 let findings
 try {
-  findings = parseFindings(text ?? '')
+  findings = parseFindings(text)
 } catch (e) {
   fail(`could not parse the model's reply as findings: ${(e as Error).message}`)
 }
@@ -51,5 +53,5 @@ try {
 mkdirSync(join('content', 'reviews'), { recursive: true })
 const out = join('content', 'reviews', `${questId}.md`)
 const existing = existsSync(out) ? readFileSync(out, 'utf8') : undefined
-writeFileSync(out, updateReviewFile(existing, questId, config.model, new Date().toISOString().slice(0, 10), findings))
+writeFileSync(out, updateReviewFile(existing, questId, result.model, new Date().toISOString().slice(0, 10), findings, result.failed))
 console.log(`wrote ${out} (${findings.length} finding(s))`)

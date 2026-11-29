@@ -98,6 +98,31 @@ describe('QuestRunner', () => {
     expect(r2.view().kind).toBe('point')
   })
 
+  it('input branches: a branch answer goes to its own next, the base answer to the base next', () => {
+    const r = at('ask')
+    expect(r.submit('はい、おねがいします')).toEqual({ correct: true })
+    expect(r.view()).toMatchObject({ kind: 'line', nodeId: 'bad' })
+
+    const base = at('ask')
+    expect(base.submit('大丈夫です')).toEqual({ correct: true }) // listed in base and branch 2: base is checked first
+    expect(base.view().kind).toBe('point')
+
+    const second = at('ask')
+    expect(second.submit('けっこうです')).toEqual({ correct: true })
+    expect(second.view().kind).toBe('end')
+  })
+
+  it('input branches: a miss still climbs the hints and the reveal shows base accept[0]', () => {
+    const r = at('ask')
+    for (let i = 0; i < 3; i++) r.submit('ちがう')
+    expect(r.hintLevel()).toBe(3)
+    r.submit('ちがう')
+    const v = r.view()
+    expect(v.kind === 'input' && v.revealed?.raw).toBe('大丈夫です')
+    expect(r.submit('お願いします')).toEqual({ correct: true }) // a branch answer still works after the reveal
+    expect(r.view()).toMatchObject({ nodeId: 'bad' })
+  })
+
   it('advance on an unrevealed input throws', () => {
     expect(() => at('ask').advance()).toThrow()
   })

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildRequest, DEFAULT_MODEL, describeError, isRetryable, parseEnv, parseFindings, reviewConfig, updateReviewFile } from '../../scripts/lib/ai-review'
+import { buildRequest, DEFAULT_MODELS, describeError, interactionText, isLiteModel, isRetryable, parseEnv, parseFindings, reviewConfig, runChain, updateReviewFile } from '../../scripts/lib/ai-review'
 
 describe('ai-review: env', () => {
   it('parses KEY=value lines, comments, quotes and export', () => {
@@ -7,21 +7,74 @@ describe('ai-review: env', () => {
     expect(env).toEqual({ GEMINI_API_KEY: 'abc123', GEMINI_MODEL: 'gemini-x', OTHER: 'q v', TRAIL: 'val' })
   })
 
-  it('defaults the model, lets the process env win, and requires a key', () => {
-    expect(reviewConfig({ GEMINI_API_KEY: 'k' })).toEqual({ apiKey: 'k', model: DEFAULT_MODEL })
-    expect(reviewConfig({ GEMINI_API_KEY: 'k', GEMINI_MODEL: 'm1' }, { GEMINI_MODEL: 'm2' })).toEqual({ apiKey: 'k', model: 'm2' })
+  it('defaults to the model chain, GEMINI_MODEL pins one model (process env wins), and requires a key', () => {
+    expect(reviewConfig({ GEMINI_API_KEY: 'k' })).toEqual({ apiKey: 'k', models: ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-flash-lite-latest'] })
+    expect(DEFAULT_MODELS.at(-1)).toBe('gemini-flash-lite-latest')
+    expect(reviewConfig({ GEMINI_API_KEY: 'k', GEMINI_MODEL: 'm1' }, { GEMINI_MODEL: 'm2' })).toEqual({ apiKey: 'k', models: ['m2'] })
+    expect(reviewConfig({ GEMINI_API_KEY: 'k', GEMINI_MODEL: 'm1' })).toEqual({ apiKey: 'k', models: ['m1'] })
     expect(() => reviewConfig({}, {})).toThrow(/GEMINI_API_KEY/)
   })
 })
 
 describe('ai-review: request', () => {
-  it('sends REVIEWING.md as the system instruction and the quest table as the prompt, asking for JSON', () => {
-    const r = buildRequest('gemini-flash-latest', '# Reviewer prompt', '| node | ... |\n')
-    expect(r.model).toBe('gemini-flash-latest')
-    expect(r.config.systemInstruction).toBe('# Reviewer prompt')
-    expect(r.config.responseMimeType).toBe('application/json')
-    expect(r.contents.startsWith('| node | ... |')).toBe(true)
-    expect(r.contents).toMatch(/JSON array only/)
+  it('builds an Interactions API body: REVIEWING.md as system_instruction, the quest table as input, JSON response_format', () => {
+    const r = buildRequest('gemini-3.8-flash', '# Reviewer prompt', '| node | ... |\n')
+    expect(r.model).toBe('gemini-3.8-flash')
+    expect(r.system_instruction).toBe('# Reviewer prompt')
+    expect(r.response_format).toMatchObject({ type: 'text', mime_type: 'application/json', schema: { type: 'array' } })
+    expect(r.input.startsWith('| node | ... |')).toBe(true)
+    expect(r.input).toMatch(/JSON array only/)
+  })
+
+  it('reads the reply text from output_text (SDK) or steps[model_output].content[text] (REST)', () => {
+    expect(interactionText({ output_text: '[]' })).toBe('[]')
+    const rest = { steps: [{ type: 'thought', content: [{ type: 'text', text: 'thinking' }] }, { type: 'model_output', content: [{ type: 'text', text: '[{"node":"a","problem":"p","fix":"f"}]' }] }] }
+    expect(parseFindings(interactionText(rest))).toEqual([{ node: 'a', problem: 'p', fix: 'f' }])
+    expect(interactionText({ outputs: [{ type: 'text', text: '[' }, { type: 'text', text: ']' }] })).toBe('[]')
+    expect(() => interactionText({ steps: [] })).toThrow(/no text/)
+  })
+})
+
+describe('ai-review: model chain (no network)', () => {
+  const err = (status: number) => Object.assign(new Error(`status ${status}`), { status })
+  const noSleep = { sleep: async () => {}, backoffMs: 1 }
+
+  it('falls through 503 (with retries) and 404 to the next model, and reports which model answered', async () => {
+    const calls: string[] = []
+    const res = await runChain(['a', 'b', 'c-lite'], async (m) => {
+      calls.push(m)
+      if (m === 'a') throw err(503)
+      if (m === 'b') throw err(404)
+      return '[]'
+    }, noSleep)
+    expect(calls).toEqual(['a', 'a', 'b', 'c-lite']) // 503 retried once, 404 not retried
+    expect(res.model).toBe('c-lite')
+    expect(res.failed.map((f) => f.model)).toEqual(['a', 'b'])
+    expect(res.failed[0]?.error).toMatch(/503/)
+    expect(res.failed[1]?.error).toMatch(/404/)
+  })
+
+  it('backs off between tries on 503 and succeeds on the second try of the first model', async () => {
+    const waits: number[] = []
+    let n = 0
+    const res = await runChain(['a', 'b'], async () => (n++ === 0 ? Promise.reject(err(503)) : '[]'), { sleep: async (ms) => void waits.push(ms), backoffMs: 100 })
+    expect(res).toEqual({ model: 'a', text: '[]', failed: [] })
+    expect(waits).toEqual([100])
+  })
+
+  it('a timeout moves on to the next model without a retry', async () => {
+    const calls: string[] = []
+    const timeout = Object.assign(new Error('Request timed out.'), { name: 'APIConnectionTimeoutError' })
+    const res = await runChain(['a', 'b'], async (m) => (calls.push(m), m === 'a' ? Promise.reject(timeout) : '[]'), noSleep)
+    expect(calls).toEqual(['a', 'b'])
+    expect(res.failed).toEqual([{ model: 'a', error: 'request timed out.' }])
+  })
+
+  it('stops at once on an auth error, and fails when no model answers', async () => {
+    const calls: string[] = []
+    await expect(runChain(['a', 'b'], async (m) => (calls.push(m), Promise.reject(err(403))), noSleep)).rejects.toThrow(/API key/)
+    expect(calls).toEqual(['a'])
+    await expect(runChain(['a', 'b'], async () => Promise.reject(err(503)), noSleep)).rejects.toThrow(/no model answered \(a, b\)/)
   })
 })
 
@@ -65,6 +118,18 @@ describe('ai-review: findings', () => {
     const md = updateReviewFile('# old notes\n', 'q', 'm', 'd', [])
     expect(md.startsWith('# old notes')).toBe(true)
     expect(md).toMatch(/## Gemini run d \(m\)[\s\S]*## Decisions/)
+  })
+})
+
+describe('ai-review: run section', () => {
+  it('names the model that answered, the models that failed, and flags a lite model as weaker', () => {
+    const md = updateReviewFile(undefined, 'q', 'gemini-flash-lite-latest', '2026-11-29', [], [{ model: 'gemini-3.8-flash', error: 'Gemini server error (503). Try again later.' }])
+    expect(md).toContain('## Gemini run 2026-11-29 (gemini-flash-lite-latest)')
+    expect(md).toContain('after: gemini-3.8-flash (Gemini server error (503)')
+    expect(md).toMatch(/Lite model.*weaker reviewer/)
+    expect(updateReviewFile(undefined, 'q', 'gemini-3.8-flash', 'd', [])).not.toMatch(/Lite model|after:/)
+    expect(isLiteModel('gemini-3.5-flash-lite')).toBe(true)
+    expect(isLiteModel('gemini-3.5-flash')).toBe(false)
   })
 })
 

@@ -21,6 +21,15 @@ describe('compileQuest', () => {
     expect(bag.text.raw).toBe('袋はご利用ですか？')
   })
 
+  it('compiles input branch answers like the base accept', async () => {
+    const yaml = valid.replace('    next: pick\n', '    next: pick\n    branches:\n      - { accept: [お願いします], next: done }\n')
+    const bag = (await compileFixture(yaml)).nodes.bag
+    if (bag?.type !== 'input') throw new Error('bag is not an input')
+    expect(bag.branches).toHaveLength(1)
+    expect(bag.branches?.[0]).toMatchObject({ next: 'done', accept: [{ raw: 'お願いします', readingNorm: 'おねがいします' }] })
+    expect((await compileFixture(valid)).nodes.bag).not.toHaveProperty('branches')
+  })
+
   it('pre-expands teach ids', async () => {
     const greet = (await compileFixture(valid)).nodes.greet
     expect(greet?.type === 'line' && greet.teachIds).toEqual(['word:いらっしゃる'])

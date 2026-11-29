@@ -14,10 +14,22 @@ Gemini is a different model family from Claude, which makes it a good **cross-ch
 2. Put it in `.env.local` at the repo root, which is already gitignored:
    ```
    GEMINI_API_KEY=...
-   GEMINI_MODEL=gemini-flash-latest
+   # GEMINI_MODEL=gemini-3.8-flash   # optional: pins one model and turns off the fallback chain
    ```
-   `gemini-flash-latest` is an alias that follows the current Flash model. Pin a specific model id instead if you want results that don't change.
+   Without `GEMINI_MODEL`, `npm run ai-review` tries a chain of models (see "Endpoint and model chain" below).
 3. Check the rate-limit page in AI Studio for your project. Free limits are **per project**, change often, and are small for Flash models (from tens to a few hundred requests per day). Pro-class models may have no free quota at all.
+
+## Endpoint and model chain (state as of 2026-11-29)
+- **Use the Interactions API**, not `generateContent`. On this key, `models/<id>:generateContent` on v1beta returns **404 for every current model**. For `gemini-2.5-flash` the body says the model "is no longer available to new users", tells you to use `gemini-3.8-flash`, and recommends the Interactions API. `gemini-3.8-flash` and `gemini-flash-latest` return an empty 404.
+- REST: `POST https://generativelanguage.googleapis.com/v1beta/interactions` with header `x-goog-api-key`. The body is `{ "model", "input", "system_instruction", "response_format": { "type": "text", "mime_type": "application/json", "schema": {…} } }`. The reply text is in `steps[type=model_output].content[type=text].text`.
+- SDK (`@google/genai` 3.6): `ai.interactions.create({ model, input, system_instruction, response_format })`. The SDK adds `output_text` with the last model output.
+- **Fallback chain** in `scripts/lib/ai-review.ts` (`DEFAULT_MODELS`): `gemini-3.8-flash` → `gemini-3.5-flash` → `gemini-flash-lite-latest`.
+  - A 503 (high demand), 429 or network error gets 2 tries per model with a short backoff, then the chain moves on.
+  - A 404 moves on at once.
+  - 401/403 (bad key) or 400 stops the chain.
+- **Recorded in the run:** the run section in `content/reviews/<id>.md` names the model that answered and the models that failed before it.
+- **Lite models:** an answer from a lite model is marked as coming from a **weaker reviewer**. An empty findings list from a lite model is weak evidence, so re-run when a full Flash model is back.
+- **503s:** on 2026-11-29 the full models (`gemini-3.8-flash`, `gemini-3.5-flash`, `gemini-flash-latest`, `gemini-4-hydrogen`, `gemma-4-31b-it`) often answered 503 "currently experiencing high demand". The lite models answered quickly: `gemini-3.5-flash-lite` and `gemini-flash-lite-latest` in about 2 s, `gemini-3.1-flash-lite` in about 15 s.
 
 ## 2. Install the SDK
 ```bash
@@ -32,26 +44,27 @@ export interface LanguageModel {
   generate(req: { system: string; prompt: string; json?: boolean }): Promise<string>
 }
 
-// src/ai/gemini.ts
+// src/ai/gemini.ts (Interactions API; generateContent returns 404 for current models)
 import { GoogleGenAI } from '@google/genai'
-export function geminiModel(apiKey: string, model = 'gemini-flash-latest'): LanguageModel {
+export function geminiModel(apiKey: string, model = 'gemini-3.8-flash'): LanguageModel {
   const ai = new GoogleGenAI({ apiKey })
   return {
     name: `gemini:${model}`,
     async generate({ system, prompt, json }) {
-      const res = await ai.models.generateContent({
+      const res = await ai.interactions.create({
         model,
-        contents: prompt,
-        config: { systemInstruction: system, ...(json ? { responseMimeType: 'application/json' } : {}) },
+        input: prompt,
+        system_instruction: system,
+        ...(json ? { response_format: { type: 'text', mime_type: 'application/json' } } : {}),
       })
-      return res.text ?? ''
+      return res.output_text ?? ''
     },
   }
 }
 ```
 An `ollamaModel()` adapter (local, fully free and private, e.g. a Qwen model) implements the same interface, so the two can be swapped in settings.
 
-**Cross-checker (use A):** `scripts/ai-review.ts <questId>` reads `review/<id>.md` (from `npm run export-review`) and the prompt in `content/REVIEWING.md`. It asks for JSON `[{node, problem, fix}]` and adds a dated run section to `content/reviews/<id>.md` (earlier runs and the Decisions section are kept). You or Claude then decide which fixes to apply. Gemini's suggestions are never applied automatically.
+**Cross-checker (use A):** `scripts/ai-review.ts <questId>` (Interactions API, model chain above) reads `review/<id>.md` (from `npm run export-review`) and the prompt in `content/REVIEWING.md`. It asks for JSON `[{node, problem, fix}]` and adds a dated run section to `content/reviews/<id>.md` (earlier runs and the Decisions section are kept). You or Claude then decide which fixes to apply. Gemini's suggestions are never applied automatically.
 
 **In-game (use B):**
 - Every AI reply is shown with an 「AI・未確認」 (AI, unchecked) badge, and nothing from it enters review automatically. That's the anti-goal in the design.
