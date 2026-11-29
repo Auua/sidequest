@@ -1,0 +1,32 @@
+import { beforeAll, describe, expect, it } from 'vitest'
+import type { Tokenizer, IpadicFeatures } from 'kuromoji'
+import { getTokenizer, tokenize } from '../../src/lang/tokenizer'
+
+let t: Tokenizer<IpadicFeatures>
+beforeAll(async () => {
+  t = await getTokenizer()
+}, 60000)
+
+describe('tokenize', () => {
+  it('tokenizes a sentence', () => {
+    const toks = tokenize(t, '袋はご利用ですか')
+    expect(toks.map((x) => x.surface)).toEqual(['袋', 'は', 'ご', '利用', 'です', 'か'])
+    expect(toks.map((x) => x.reading)).toEqual(['ふくろ', 'は', 'ご', 'りよう', 'です', 'か'])
+    expect(toks.map((x) => x.content)).toEqual([true, false, true, true, false, false])
+  })
+  it('gives base and ruby', () => {
+    expect(tokenize(t, '食べます')[0]).toMatchObject({
+      surface: '食べ', base: '食べる', reading: 'たべ',
+      ruby: [{ text: '食', rt: 'た' }, { text: 'べ' }],
+    })
+  })
+  it('override applies to a single token', () => {
+    expect(tokenize(t, '今日は', { 今日: 'こんにち' })[0]?.reading).toBe('こんにち')
+  })
+  it('override merges multiple tokens', () => {
+    expect(tokenize(t, '一日中').length).toBeGreaterThan(1)
+    const toks = tokenize(t, '一日中', { 一日中: 'いちにちじゅう' })
+    expect(toks).toHaveLength(1)
+    expect(toks[0]).toMatchObject({ surface: '一日中', reading: 'いちにちじゅう', base: '一日中', content: true })
+  })
+})
