@@ -1,7 +1,7 @@
 // Markdown export of a compiled quest for human / AI review (Review Focus 2: readings are visible).
 import type { CompiledNode, CompiledQuest, RichText, Token } from './compiled'
 
-const HEADER = ['node', 'speaker', '日本語', '読み', 'hints.ja', 'note', 'en', 'source']
+const HEADER = ['node', 'speaker', '日本語', '読み', 'hints.ja', 'note', 'en', 'source', '→ next']
 
 const cell = (s: string | undefined): string => (s ?? '').replace(/\|/g, '\\|').replace(/\r?\n/g, '<br>')
 const row = (cells: (string | undefined)[]): string => `| ${cells.map(cell).join(' | ')} |`
@@ -16,24 +16,30 @@ export function readingOf(tokens: Token[]): string {
 const yomi = (r: RichText | undefined): string => (r ? readingOf(r.tokens) : '')
 
 function rows(id: string, n: CompiledNode): string[] {
-  if (n.type === 'branch') return [row([id, '', `(branch ${JSON.stringify(n.if)} → ${n.then} / ${n.else})`, '', '', '', '', ''])]
-  if (n.type === 'end') return [row([id, '', '(end)', '', '', '', '', ''])]
-  const main = row([id, n.speaker, n.text?.raw ?? '', yomi(n.text), n.hints.ja.raw, n.hints.note.raw, n.hints.en, n.source])
+  if (n.type === 'branch') return [row([id, '', `(branch ${JSON.stringify(n.if)})`, '', '', '', '', '', `→ ${n.then} / else → ${n.else}`])]
+  if (n.type === 'end') return [row([id, '', '(end)', '', '', '', '', '', ''])]
+  // Where the node continues: lines, inputs and points have one `next` (inputs also list their branch targets);
+  // a choice's edges are on its option rows.
+  const next =
+    n.type === 'choice'
+      ? ''
+      : [`→ ${n.next}`, ...(n.type === 'input' ? (n.branches ?? []).map((b, i) => `branch ${i + 1} → ${b.next}`) : [])].join('; ')
+  const main = row([id, n.speaker, n.text?.raw ?? '', yomi(n.text), n.hints.ja.raw, n.hints.note.raw, n.hints.en, n.source, next])
   const extra: string[] = []
   if (n.type === 'input') {
-    extra.push(row([`${id} (accept)`, '(player)', n.accept.map((a) => a.raw).join(' / '), n.accept.map((a) => a.readingNorm).join(' / '), '', '', '', `→ ${n.next}`]))
+    extra.push(row([`${id} (accept)`, '(player)', n.accept.map((a) => a.raw).join(' / '), n.accept.map((a) => a.readingNorm).join(' / '), '', '', '', '', `→ ${n.next}`]))
     n.branches?.forEach((b, i) => {
-      extra.push(row([`${id} (accept, branch ${i + 1})`, '(player)', b.accept.map((a) => a.raw).join(' / '), b.accept.map((a) => a.readingNorm).join(' / '), '', '', '', `→ ${b.next}`]))
+      extra.push(row([`${id} (accept, branch ${i + 1})`, '(player)', b.accept.map((a) => a.raw).join(' / '), b.accept.map((a) => a.readingNorm).join(' / '), '', '', '', '', `→ ${b.next}`]))
     })
   }
-  if (n.type === 'point') extra.push(row([`${id} (accept)`, '(player)', n.accept.join(' / '), '', '', '', '', '']))
+  if (n.type === 'point') extra.push(row([`${id} (accept)`, '(player)', n.accept.join(' / '), '', '', '', '', '', `→ ${n.next}`]))
   if (n.type === 'choice') {
     n.options.forEach((o, i) => {
-      extra.push(row([`${id} (${i + 1})`, '(player)', o.text.raw, yomi(o.text), '', '', o.en, `→ ${o.next}`]))
-      if (o.etiquette) extra.push(row([`${id} (${i + 1} etiquette)`, '', o.etiquette.ja.raw, yomi(o.etiquette.ja), '', '', o.etiquette.en, '']))
+      extra.push(row([`${id} (${i + 1})`, '(player)', o.text.raw, yomi(o.text), '', '', o.en, '', `→ ${o.next}`]))
+      if (o.etiquette) extra.push(row([`${id} (${i + 1} etiquette)`, '', o.etiquette.ja.raw, yomi(o.etiquette.ja), '', '', o.etiquette.en, '', '']))
     })
   }
-  if (n.teachIds.length > 0) extra.push(row([`${id} (teach)`, '', n.teachIds.join(', '), '', '', '', '', '']))
+  if (n.teachIds.length > 0) extra.push(row([`${id} (teach)`, '', n.teachIds.join(', '), '', '', '', '', '', '']))
   return [main, ...extra]
 }
 

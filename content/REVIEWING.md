@@ -4,10 +4,10 @@ You are reviewing one quest of **sidequest**, a browser game for adults relearni
 
 You get `review/<questId>.md`: one table per player profile (`f-m`, `f-f`, `m-f`, `m-m` = player gender, partner gender). Each row is a node or a part of one:
 
-- `node` rows: `speaker` (a character id such as `sato`, `tanaka`, `yamamoto`, `partner`, a literal label such as 店員, or empty for narration / the player's own thoughts), `日本語` (the text shown), `読み` (the reading the furigana will show, punctuation dropped), `hints.ja` (step 1: the same idea in simpler Japanese), `note` (step 2: a reading or grammar note in Japanese), `en` (step 3: English), `source` (`authored` or `tatoeba:<id>`).
+- `node` rows: `speaker` (a character id such as `sato`, `tanaka`, `yamamoto`, `partner`, a literal label such as 店員, or empty for narration / the player's own thoughts), `日本語` (the text shown), `読み` (the reading the furigana will show, punctuation dropped), `hints.ja` (step 1: the same idea in simpler Japanese), `note` (step 2: a reading or grammar note in Japanese), `en` (step 3: English), `source` (`authored` or `tatoeba:<id>`), `→ next` (the node that follows; an input also lists where its branches go, a choice's edges are on its option rows, a `branch` node reads a flag or relationship and shows both targets).
 - `node (1)`, `node (2)` …: the player's choice options, with `en` and `→ next`.
 - `node (n etiquette)`: the feedback shown when the player picks that option (it marks an etiquette mistake).
-- `node (accept)`: the typed answers accepted for an input node, with their normalised readings; `source` shows where they lead (`→ next`). `node (accept, branch n)`: further correct answers that lead somewhere else (for example "yes, please" vs "no, thanks"). Check that every answer is in the right list.
+- `node (accept)`: the typed answers accepted for an input node, with their normalised readings; `→ next` shows where they lead. `node (accept, branch n)`: further correct answers that lead somewhere else (for example "yes, please" vs "no, thanks"). Check that every answer is in the right list.
 - `node (teach)`: the words and grammar notes sent to spaced-repetition review.
 - `{player}` is replaced at runtime by the player's name in kana.
 
@@ -22,8 +22,7 @@ Characters: 佐藤さん (`sato`) is an older neighbour, polite and warm. 田中
 5. **Hint consistency:** do `hints.ja`, `note` and `en` say the same thing as the line? Is `hints.ja` actually simpler? Is `note` correct Japanese and correct grammar explanation?
 6. **Accepted answers:** for `input` nodes, does the accept list cover the common natural replies a learner would type (kanji and kana forms are matched automatically; punctuation and spaces are ignored)? Is anything accepted that is wrong?
 7. **English:** does `en` translate the line and options accurately?
-
-The table does not show where `line` nodes continue (their `next`); the quest graph is checked by the validator and playthrough tests, so do not report missing transitions.
+8. **Flow:** using the `→ next` column, check that each line flows naturally into its next (no repeated question, no reply that ignores what was just said, no jump in the story). The validator and playthrough tests already check that every edge exists.
 
 Tatoeba lines (`source: tatoeba:<id>`) must stay verbatim; if one is wrong for the situation, suggest replacing it rather than editing it.
 
