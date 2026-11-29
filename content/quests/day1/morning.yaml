@@ -1,0 +1,312 @@
+# Day 1, 朝 at home: rubbish day and a morning chat with 佐藤さん (older neighbour, polite and warm).
+# Mostly choices. Etiquette points: greeting an older neighbour politely, sorting rubbish by
+# collection day, never putting it out the night before, tucking bags under the crow net,
+# 行ってらっしゃい → 行ってきます.
+id: day1-morning
+title: 朝・アパート
+review: ai-checked
+start: forgot
+readings:
+  # kuromoji splits these set phrases; merge them so the popup and review card show the whole phrase.
+  おはようございます: おはようございます
+  行ってらっしゃい: いってらっしゃい
+  行ってきます: いってきます
+  行ってまいります: いってまいります
+  ゴミ出し: ごみだし
+  気をつけて: きをつけて   # links 気をつけて in the hints to its JMdict entry
+nodes:
+  forgot:
+    type: line
+    text: あ、忘れてた。今日はゴミ出しの日だった！
+    source: tatoeba:886076
+    hints:
+      ja: 今日はゴミを出す日です。忘れていました。
+      note: 「ゴミ出し」＝ゴミを外に出すこと。「忘れてた」は「忘れていた」の話し言葉です。
+      en: Oh, I forgot! Today's rubbish day!
+    teach: { words: [ゴミ出し] }
+    next: calendar
+
+  calendar:
+    type: line
+    style: document
+    text: |-
+      ゴミ出しのルール
+      燃えるゴミ：火曜日・金曜日
+      燃えないゴミ：第２・第４水曜日
+      資源ゴミ（缶・びん・ペットボトル）：第１・第３水曜日
+      ※収集日の朝８時までに出してください。
+    source: authored
+    hints:
+      ja: どの日に、どのゴミを出すかが書いてあります。
+      note: 燃えるゴミ＝燃やして処理するゴミ。資源ゴミ＝リサイクルするゴミ。収集日＝ゴミを集めに来る日。「第２水曜日」＝その月の二回目の水曜日。
+      en: "Rubbish rules — Burnable: Tue & Fri / Non-burnable: 2nd & 4th Wed / Recyclables (cans, glass bottles, PET bottles): 1st & 3rd Wed / Put it out by 8 a.m. on collection day."
+    teach: { words: [燃える, 資源, 収集] }
+    next: which_bag
+
+  which_bag:
+    type: choice
+    text: 今日は金曜日。どのゴミを出そうかな。
+    source: authored
+    hints:
+      ja: 金曜日は、何のゴミの日ですか？
+      note: カレンダーを見ると、金曜日は「燃えるゴミ」の日です。
+      en: It's Friday. Which rubbish should I put out?
+    teach: { words: [金曜日] }
+    options:
+      - text: 燃えるゴミの袋
+        en: The bag of burnable rubbish
+        next: arrive
+      - text: 缶とペットボトルの袋
+        en: The bag of cans and PET bottles
+        next: which_bag
+        etiquette:
+          ja: 缶やペットボトルは資源ゴミで、この地域では第１・第３水曜日です。収集日ではない日に出すと回収されず、そのまま残ってしまいます。
+          en: Cans and PET bottles are recyclables, collected here on the 1st and 3rd Wednesday. Rubbish put out on the wrong day isn't collected and just gets left there.
+      - text: 割れたお皿の袋
+        en: The bag with a broken plate
+        next: which_bag
+        etiquette:
+          ja: 割れたお皿は燃えないゴミです。この地域では第２・第４水曜日に出します。
+          en: A broken plate is non-burnable rubbish. Here it goes out on the 2nd and 4th Wednesday.
+
+  arrive:
+    type: line
+    text: ゴミ置き場に行くと、隣の佐藤さんがほうきで掃除をしていた。
+    source: authored
+    hints:
+      ja: ゴミを置く場所に行ったら、佐藤さんが掃除をしていました。
+      note: ゴミ置き場＝ゴミを出す場所。隣＝すぐ横の部屋や家。
+      en: When I got to the rubbish collection point, my next-door neighbour Sato-san was sweeping with a broom.
+    teach: { words: [置き場, 隣, 掃除] }
+    next: greet
+
+  greet:
+    type: choice
+    text: 佐藤さんがこちらに気づいた。
+    source: authored
+    hints:
+      ja: 佐藤さんに朝のあいさつをしましょう。
+      note: 「気づく」＝わかる、見つける。朝のていねいなあいさつは「おはようございます」です。
+      en: Sato-san has noticed me. (Greet her.)
+    teach: { words: [おはようございます, 気づく] }
+    options:
+      - text: おはようございます。
+        en: Good morning.
+        next: sato_hello
+        effects: { flags: { greeted_sato: true }, relationships: { sato: 1 } }
+      - text: おはよう！
+        en: Morning!
+        next: sato_hello
+        etiquette:
+          ja: 「おはよう」は家族や友達に使う言い方です。年上の近所の人には「おはようございます」と言いましょう。
+          en: おはよう is for family and friends. To an older neighbour, say おはようございます.
+      - text: （軽く会釈だけする）
+        en: (Just give a small nod)
+        next: sato_hello
+        etiquette:
+          ja: 会釈だけでも失礼ではありませんが、顔見知りの近所の人には、声に出してあいさつしたほうが感じがいいです。
+          en: A silent nod isn't rude, but with a neighbour you know, saying the greeting out loud comes across much better.
+
+  sato_hello:
+    type: line
+    speaker: sato
+    text: あら、{player}さん。おはようございます。
+    source: authored
+    hints:
+      ja: 佐藤さんも「おはようございます」と言いました。
+      note: 「あら」は、人に気づいた時や少し驚いた時に言う言葉です。
+      en: Oh, good morning!
+    next: sato_weather
+
+  # NPC line + player reply share one choice node, so her line stays on screen while you choose.
+  sato_weather:
+    type: choice
+    speaker: sato
+    text: 今朝は寒いですね。
+    source: tatoeba:172276
+    hints:
+      ja: 今日の朝は寒いですね。「そうですね」と返しましょう。
+      note: 今朝＝今日の朝。「〜ですね」は、相手も同じだと思って言う言い方です。天気の話には「本当ですね」「そうですね」で返すと自然です。
+      en: It's cold this morning, isn't it? (Agree with her.)
+    teach: { words: [今朝] }
+    options:
+      - text: 本当ですね。風も冷たいですね。
+        en: It really is. The wind's cold too.
+        next: sato_crows
+      - text: そうですね。もうすぐ十二月ですからね。
+        en: It is. It's nearly December, after all.
+        next: sato_crows
+
+  sato_crows:
+    type: choice
+    speaker: sato
+    text: それがね、ゆうべ誰かがゴミを出したみたいで、カラスに散らかされちゃったんですよ。
+    source: authored
+    hints:
+      ja: 昨日の夜にゴミを出した人がいて、カラスがゴミを散らかしました。佐藤さんにやさしく返しましょう。
+      note: ゆうべ＝昨日の夜。「散らかされちゃった」は「散らかす」の受け身「散らかされる」＋「〜てしまった」です。「〜てくださる」は「〜てくれる」のていねいな言い方です。
+      en: Well, it seems someone put their rubbish out last night, and the crows made a mess of it. (Respond kindly.)
+    teach: { words: [ゆうべ, カラス, 散らかす] }
+    options:
+      - text: それで掃除してくださっていたんですね。ありがとうございます。
+        en: So that's why you were sweeping. Thank you.
+        next: help_gate
+        effects: { relationships: { sato: 1 } }
+      - text: 大変でしたね。手伝いましょうか？
+        en: That must have been a pain. Shall I help?
+        next: help_gate
+        effects: { flags: { offered_help_sato: true }, relationships: { sato: 1 } }
+      - text: え、私のゴミじゃないですよ。
+        en: Hey, that wasn't my rubbish.
+        next: help_gate
+        etiquette:
+          ja: 佐藤さんはあなたを責めていません。まず「大変でしたね」と相手の苦労を思いやると、会話がやわらかくなります。
+          en: Sato-san isn't blaming you. Acknowledging her trouble first (大変でしたね) keeps the conversation friendly.
+
+  help_gate:
+    type: branch
+    if: { flag: offered_help_sato }
+    then: sato_nohelp
+    else: sato_rule1
+
+  sato_nohelp:
+    type: line
+    speaker: sato
+    text: ありがとうございます。でも、もうすぐ終わるから大丈夫ですよ。
+    source: authored
+    hints:
+      ja: 手伝わなくても大丈夫です。もうすぐ終わります。
+      note: 「〜から大丈夫です」は、理由を言ってやわらかく断る言い方です。
+      en: Thank you. But I'm almost done, so don't worry.
+    next: sato_rule1
+
+  sato_rule1:
+    type: line
+    speaker: sato
+    text: この辺りでは、ゴミを前の晩に出してはいけないことになっているんです。
+    source: authored
+    hints:
+      ja: ここでは、ゴミを前の日の夜に出してはだめです。
+      note: 辺り＝このへん。晩＝夜。「〜てはいけない」＝してはだめ。「〜ことになっている」＝そういう決まりです。
+      en: Around here, the rule is that you mustn't put rubbish out the night before.
+    teach: { words: [辺り, 晩], grammar: [g-tewa-ikenai, g-koto-ni-natte-iru] }
+    next: sato_rule2
+
+  sato_rule2:
+    type: choice
+    speaker: sato
+    text: 収集日の朝、八時までに出してくださいね。地域によってルールが違うので、引っ越してきたばかりの人はよく間違えるんですよ。
+    source: authored
+    hints:
+      ja: ゴミを集める日の朝、八時までに出します。場所によってルールは違います。ルールを守ると伝えましょう。
+      note: 収集日＝ゴミを集めに来る日。「〜によって違う」＝場所や人で変わる。「〜たばかり」＝少し前に〜した。「気をつけます」＝これから注意します。
+      en: Please put it out by eight on the morning of collection day. The rules differ from area to area, so people who've just moved here often get it wrong.
+    teach: { words: [収集, 地域, 間違える] }
+    options:
+      - text: そうなんですね。気をつけます。
+        en: I see. I'll be careful.
+        next: sato_net
+      - text: 夜のうちに出したほうが楽なんですけどね……。
+        en: It'd be easier to put it out the night before, though…
+        next: sato_net
+        etiquette:
+          ja: 前の晩に出すと、カラスや猫に荒らされて近所の迷惑になります。ルールは自治体や地域によって違うので、自分の地域のゴミ出しカレンダーで確認しましょう。
+          en: Rubbish left out overnight gets torn open by crows and cats, which is a nuisance for the neighbours. Rules vary by town and area, so check your own area's rubbish calendar.
+
+  sato_net:
+    type: choice
+    speaker: sato
+    text: 出したら、カラスよけのネットをしっかりかけておいてくださいね。
+    source: authored
+    hints:
+      ja: ゴミを置いたら、上からネットをかけてください。袋はネットの下に入れます。
+      note: カラスよけ＝カラスが来ないようにするもの。「〜ておく」＝あとのために、先にしておくこと。
+      en: Once you've put it out, make sure you cover it properly with the crow net.
+    teach: { words: [ネット, しっかり] }
+    options:
+      - text: （ネットの下に袋を入れる）はい、しっかりかけておきます。
+        en: (Tuck the bag under the net) Yes, I'll cover it properly.
+        next: sato_work
+      - text: （ネットの上に袋をのせる）これで大丈夫ですよね。
+        en: (Set the bag on top of the net) That should do, right?
+        next: sato_net
+        etiquette:
+          ja: 袋はネットの下に入れます。ネットの上に置くと、カラスにつつかれて中身が散らばってしまいます。
+          en: Bags go under the net. Left on top, crows peck them open and the contents get scattered.
+
+  sato_work:
+    type: choice
+    speaker: sato
+    text: "{player}さんは、これからお仕事ですか？"
+    source: authored
+    hints:
+      ja: 今から会社に行きますか？「はい」と答えましょう。
+      note: 「お仕事」の「お」は、ていねいにする言葉です。「これから」＝今から。「早め」＝いつもより少し早く。
+      en: Are you off to work now?
+    options:
+      - text: はい、今日は少し早めに出るんです。
+        en: Yes, I'm heading out a little early today.
+        next: sato_bye
+      - text: はい、これから会社です。
+        en: Yes, I'm off to the office now.
+        next: sato_bye
+
+  sato_bye:
+    type: input
+    speaker: sato
+    text: 行ってらっしゃい。
+    source: tatoeba:1848747
+    hints:
+      ja: 出かける時のあいさつで返しましょう。
+      note: 「行ってらっしゃい」と言われたら、「行ってきます」と返します。
+      en: "Have a good day! (Reply with what you say when you leave: \"I'm off.\")"
+    teach: { words: [行ってらっしゃい, 行ってきます] }
+    accept: [行ってきます, いってきます, はい、行ってきます, はい、いってきます, 行ってまいります, いってまいります]
+    next: sato_last
+
+  # validate warns '"お気" not in dictionary': kuromoji makes お気 one token and JMdict has no
+  # お気 or お気をつけて entry (only 気をつけて). Kept: the Tatoeba line is the natural phrase, and
+  # the furigana (おき) is correct; only the popup for お気 is missing.
+  sato_last:
+    type: line
+    speaker: sato
+    text: お気をつけて。
+    source: tatoeba:227330
+    hints:
+      ja: 気をつけて行ってください。
+      note: 「お気をつけて」は「気をつけてね」のていねいな言い方です。
+      en: Take care.
+    next: gate
+
+  gate:
+    type: branch
+    if: { relationship: sato, gte: 2 }
+    then: sato_thanks
+    else: leave
+
+  sato_thanks:
+    type: line
+    speaker: sato
+    text: いつも気持ちのいいあいさつをしてくれて、ありがとうね。
+    source: authored
+    hints:
+      ja: あなたのあいさつはいいですね。ありがとう。
+      note: 「気持ちのいい」＝相手をいい気分にする。「ありがとうね」は年上の人がよく使う、親しみのある言い方です。
+      en: Thank you for always greeting me so nicely.
+    teach: { words: [気持ち] }
+    next: leave
+
+  leave:
+    type: line
+    text: さて、コンビニに寄ってから会社に行こう。
+    source: authored
+    hints:
+      ja: コンビニに行って、そのあとで会社に行きます。
+      note: 「寄る」＝行く途中で少し入る。「〜てから」＝先に〜して、そのあとで。
+      en: Right, I'll stop by the konbini and then head to work.
+    teach: { words: [寄る] }
+    effects: { flags: { took_out_rubbish: true } }
+    next: done
+
+  done:
+    type: end
