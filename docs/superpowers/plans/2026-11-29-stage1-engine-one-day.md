@@ -188,7 +188,7 @@ Grammar: `{ id: g-masen-ka, title: …, pattern: 〜ませんか, ja: …, en: �
   - The valid fixture yields `[]`. Its compiled `bag.accept[0].readingNorm === 'だいじょうぶです'` and `greet.teachIds` equals `['word:いらっしゃる']`. Its dict contains the entry referenced by the 袋 token's `dictId`.
   - **(Review Focus 2)** `export.test.ts`: for a fixture line `今日は寒いですね。` with `readings: {今日: こんにち}`, `exportReviewMarkdown` has a row with columns `node | speaker | 日本語 | 読み | hints.ja | note | en | source`. The 読み cell for that node is `こんにちはさむいですね`, so the overridden reading is visible to a reviewer.
 - [ ] **Step 2: Run** `npx vitest run tests/content`. Expected: FAIL.
-- [ ] **Step 3: Implement the compiler and issues** (find reachability by graph traversal from `start`). Then write the CLIs:
+- [ ] **Step 3: Implement the compiler and issues** (find reachability by graph traversal from `start`). Then write the CLIs, and add `"predev": "npm run content"` to package.json:
   - `build-content.ts` compiles `content/quests/**/*.yaml`, `content/days/*.yaml` and `content/grammar/*.yaml` into `public/content/`. It prints the issues and exits 1 on any error.
   - `validate.ts` does the same without writing, and also prints the teach summary per quest (word and grammar ids).
   - `export-review.ts [questId]` writes `review/<id>.md`.

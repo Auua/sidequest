@@ -21,7 +21,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Commands
 
-- `npm run dev`: Vite dev server on :5173 (runs `npm run content` first once that script exists)
+- `npm run dev`: Vite dev server on :5173 (Task 4 adds a `predev` hook that runs `npm run content`)
 - `npm test`: all Vitest tests. Single test: `npx vitest run tests/content/schema.test.ts -t "parses the konbini example"`
 - `npm run typecheck`: `tsc --noEmit` (TypeScript 7)
 - `npm run build`: content build, typecheck, then `vite build`
