@@ -149,6 +149,33 @@ describe('DialogueController', () => {
     expect(r.view().kind).toBe('point')
   })
 
+  it('clicking こたえる submits a correct answer and advances', () => {
+    const { ctl } = setup()
+    const r = at('ask')
+    void ctl.play(r, 'dialogue')
+    const input = root.querySelector('input[lang="ja"]') as HTMLInputElement
+    input.value = '大丈夫です'
+    const answer = [...root.querySelectorAll('button')].find((b) => b.textContent === 'こたえる')!
+    expect(answer.classList.contains('submit')).toBe(true)
+    answer.click()
+    expect(r.view()).toMatchObject({ kind: 'point', nodeId: 'where' })
+  })
+
+  it('clicking こたえる on an empty field after the reveal advances', () => {
+    const { ctl } = setup()
+    const r = at('ask')
+    void ctl.play(r, 'dialogue')
+    const answer = () => [...root.querySelectorAll('button')].find((b) => b.textContent === 'こたえる')!
+    for (let i = 0; i < 4; i++) {
+      ;(root.querySelector('input[lang="ja"]') as HTMLInputElement).value = 'ちがう'
+      answer().click()
+    }
+    expect(root.querySelector('.revealed')!.textContent).toContain('大丈夫です')
+    expect(r.view()).toMatchObject({ kind: 'input', nodeId: 'ask' })
+    answer().click()
+    expect(r.view().kind).toBe('point')
+  })
+
   it('after the reveal, Enter in the input advances instead of re-submitting the wrong answer', () => {
     const { ctl } = setup()
     const r = at('ask')

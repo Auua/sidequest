@@ -55,10 +55,10 @@ body { margin: 0; background: var(--frame); color: var(--paper); font-family: va
 }
 
 /* ── buttons ── */
-.next, .hint, .option, .ql-choice, .ng-choice, .wp-grammar { font: inherit; font-family: var(--font-ja); font-weight: 700; cursor: pointer; border: 3px solid var(--frame); border-radius: 999px; }
-.next { min-height: 2.8rem; padding: 0.2rem 1.4rem; margin-left: auto; background: var(--primary); color: var(--paper); box-shadow: 3px 3px 0 var(--frame); font-size: 1.2rem; }
-.next::after { content: '▼'; content: '▼' / ''; margin-left: 0.5em; font-family: var(--font-pixel); font-weight: 400; }
-.next:active, .option:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--frame); }
+.next, .submit, .hint, .option, .ql-choice, .ng-choice, .wp-grammar { font: inherit; font-family: var(--font-ja); font-weight: 700; cursor: pointer; border: 3px solid var(--frame); border-radius: 999px; }
+.next, .submit { min-height: 2.8rem; padding: 0.2rem 1.4rem; margin-left: auto; background: var(--primary); color: var(--paper); box-shadow: 3px 3px 0 var(--frame); font-size: 1.2rem; }
+.next::after, .submit::after { content: '▼'; content: '▼' / ''; margin-left: 0.5em; font-family: var(--font-pixel); font-weight: 400; }
+.next:active, .submit:active, .option:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--frame); }
 .hint { min-height: 2.8rem; padding: 0.2rem 1.2rem; background: var(--paper); color: var(--frame); font-size: 1.2rem; }
 .hint::after { content: 'H'; content: 'H' / ''; margin-left: 0.5em; font-family: var(--font-pixel); font-weight: 400; font-size: 0.8em; color: var(--furigana); }
 .options { display: flex; flex-direction: column; gap: 0.5rem; align-items: stretch; }
@@ -114,7 +114,7 @@ body { margin: 0; background: var(--frame); color: var(--paper); font-family: va
 .phone .line-text { font-size: 1.2rem; line-height: 2.2; }
 .phone .dialogue-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; background: var(--paper); border-top: 4px solid var(--frame); padding: 0.6rem 0.75rem; max-height: 45%; overflow-y: auto; }
 .phone .dialogue-panel > .hints, .phone .dialogue-panel > .options, .phone .dialogue-panel > .feedback, .phone .dialogue-panel > .revealed { flex: 1 0 100%; }
-.phone .option, .phone .next, .phone .hint { font-size: 1rem; min-height: 2.2rem; }
+.phone .option, .phone .next, .phone .submit, .phone .hint { font-size: 1rem; min-height: 2.2rem; }
 .phone .answer { font-size: 1.2rem; }
 .phone .feedback-ja { font-size: 1.2rem; line-height: 2.2; }
 .phone .options { align-items: stretch; }
@@ -179,3 +179,10 @@ body { margin: 0; background: var(--frame); color: var(--paper); font-family: va
 .ng-error { color: var(--error); min-height: 1.2em; }
 .profile-form .next { align-self: flex-end; margin-left: 0; display: flex; align-items: center; }
 .fatal { padding: 2rem; font-family: var(--font-ja); color: var(--paper); }
+
+/* ── focus halo (keep last) ──
+   Same specificity as the controls' own box-shadow rules, so it must come after them: yellow ring + frame halo,
+   layered over each button's hard offset shadow so focus stays visible on white (yellow alone is 1.44:1). */
+.next:focus-visible, .submit:focus-visible, .option:focus-visible, .review-grades .option:focus-visible, .ql-choice[aria-pressed='true']:focus-visible, .ng-choice[aria-pressed='true']:focus-visible { outline: 3px solid var(--accent); outline-offset: 0; box-shadow: 3px 3px 0 var(--frame), 0 0 0 6px var(--frame); }
+.hint:focus-visible, .ql-choice:focus-visible, .ng-choice:focus-visible, .wp-grammar:focus-visible, .tts:focus-visible { outline: 3px solid var(--accent); outline-offset: 0; box-shadow: 0 0 0 6px var(--frame); }
+.hud-menu:focus-visible { outline: 3px solid var(--accent); outline-offset: 0; box-shadow: var(--shadow-sm), 0 0 0 6px var(--frame); }

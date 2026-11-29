@@ -229,14 +229,18 @@ export class DialogueController {
       // IME: Enter confirms the conversion, not the answer. Chrome flags isComposing; Safari sends keyCode 229 after compositionend.
       if (e.isComposing || e.keyCode === 229 || this.composing) return
       e.preventDefault()
-      // Once revealed, an empty Enter moves on (the wrong answer is not put back, so it can't loop).
+      answer()
+    })
+    // Once revealed, an empty answer moves on (the wrong answer is not put back, so it can't loop).
+    const answer = () => {
       if (v.revealed && !input.value.trim()) this.act((r) => r.advance())
       else this.submit(input.value)
-    })
+    }
     // Label wrapper draws the pill and the ▶ prompt (CSS); the input itself stays the answer element.
     const field = el('label', 'answer-field')
     field.append(input)
-    panel.append(field)
+    // Same path as Enter; a click is never part of an IME composition, so no composition guard is needed.
+    panel.append(field, button('submit', 'こたえる', answer))
     input.focus()
   }
 
