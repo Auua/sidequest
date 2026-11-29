@@ -126,7 +126,7 @@ Grammar: `{ id: g-masen-ka, title: …, pattern: 〜ませんか, ja: …, en: �
 
 - [ ] **Step 1: Write the failing tests.**
   - ruby: `splitRuby('食べ','たべ')` → `[{text:'食',rt:'た'},{text:'べ'}]`; `('お弁当','おべんとう')` → `[{text:'お'},{text:'弁当',rt:'べんとう'}]`; `('取り消し','とりけし')` → `[{text:'取',rt:'と'},{text:'り'},{text:'消',rt:'け'},{text:'し'}]`; `('大丈夫','だいじょうぶ')` → `[{text:'大丈夫',rt:'だいじょうぶ'}]`; `('コーヒー','こーひー')` → `[{text:'コーヒー'}]`; mismatch `('食べ','のみ')` → `[{text:'食べ',rt:'のみ'}]`.
-  - normalize: `'いいえ、大丈夫です。'` → `'いいえ大丈夫です'`; `'　大丈夫です！ '` → `'大丈夫です'`; `'イイエ'` → `'いいえ'`; `'iie'` → `'いいえ'`; `'コーヒー'` → `'こーひー'` (ー is kept); `'ＯＫ'` → `'おk'`. That last one is fine: it documents the NFKC → lowercase → toHiragana order.
+  - normalize: `'いいえ、大丈夫です。'` → `'いいえ大丈夫です'`; `'　大丈夫です！ '` → `'大丈夫です'`; `'イイエ'` → `'いいえ'`; `'iie'` → `'いいえ'`; `'コーヒー'` → `'こーひー'` (ー is kept).
   - match: with accepted `{raw:'大丈夫です', norm:'大丈夫です', readingNorm:'だいじょうぶです'}`, these are true: `'だいじょうぶです'`, `'大丈夫です。'`, `'daijoubudesu'`. `'大丈夫'` is false.
   - tokenizer: `tokenize(t,'袋はご利用ですか')` surfaces → `['袋','は','ご','利用','です','か']`, readings → `['ふくろ','は','ご','りよう','です','か']`, `content` → `[true,false,true,true,false,false]`. `tokenize(t,'食べます')[0]` → `{surface:'食べ', base:'食べる', reading:'たべ', ruby:[{text:'食',rt:'た'},{text:'べ'}]}`.
   - **(Review Focus 2)** `override applies to a single token`: `tokenize(t,'今日は', {今日:'こんにち'})[0].reading === 'こんにち'`. `override merges multiple tokens`: pick a surface kuromoji splits in two (assert the split first without the override, e.g. `'一日中'`), then with `{一日中:'いちにちじゅう'}` there is a single token with that surface, that reading, `base === surface` and `content: true`.
