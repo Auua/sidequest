@@ -20,7 +20,7 @@ const nodeOf = (r: QuestRunner): string | undefined => {
 }
 
 describe('day1-konbini playthrough', () => {
-  it('pudding path: nod at the door, typed replies, tray, receipt, thanks', () => {
+  it('pudding path: いらっしゃいませ mistake, "yes" to the point card, a bag (+3円), tray, receipt', () => {
     const r = new QuestRunner(quest, fresh())
     const seen: string[] = []
     const step = (expected: string, act: () => void) => {
@@ -36,26 +36,25 @@ describe('day1-konbini playthrough', () => {
     expect(r.view()).toMatchObject({ kind: 'feedback' })
     r.advance()
     step('welcome', () => r.choose(0))
-    step('shelf', () => r.advance())
     step('dessert', () => r.choose(0)) // buy the pudding
     step('register', () => r.advance())
     step('point_card', () => {
-      expect(r.submit('はい')).toEqual({ correct: false })
-      expect(r.submit('いいえ、ないです')).toEqual({ correct: true })
+      expect(r.submit('いらっしゃいませ')).toEqual({ correct: false })
+      expect(r.hintLevel()).toBe(1)
+      expect(r.submit('はい、あります')).toEqual({ correct: true }) // correct Japanese, other direction → its branch
     })
-    step('warm', () => {
-      expect(r.submit('お願いします')).toEqual({ correct: false }) // it's for lunch
-      expect(r.submit('大丈夫です')).toEqual({ correct: true })
-    })
+    step('point_yes', () => r.advance())
+    step('warm', () => expect(r.submit('大丈夫です')).toEqual({ correct: true }))
     step('hashi_spoon', () => expect(r.submit('はい、お願いします')).toEqual({ correct: true }))
-    step('bag', () => expect(r.submit('だいじょうぶです、もってます')).toEqual({ correct: true }))
-    step('total_pudding', () => r.advance())
-    step('pay', () => r.choose(0))
-    step('azukari', () => r.advance())
-    step('change_pudding', () => r.advance())
+    step('bag_p', () => expect(r.submit('お願いします')).toEqual({ correct: true }))
+    step('fee_p', () => r.advance())
+    step('pay_801', () => {
+      expect(r.view()).toMatchObject({ kind: 'choice', speaker: '店員', text: { raw: 'お会計、８０１円です。' } })
+      r.choose(0)
+    })
+    step('change_199', () => r.advance())
     step('receipt', () => r.choose(1))
     step('thanks', () => r.choose(0))
-    step('pudding_later', () => r.advance())
     step('outside', () => r.advance())
     expect(r.view().kind).toBe('end')
 
@@ -63,71 +62,104 @@ describe('day1-konbini playthrough', () => {
     const taught = r.state.taughtToday
     expect(taught.filter((t) => t.startsWith('word:')).length).toBeGreaterThanOrEqual(5)
     expect(taught).toEqual(expect.arrayContaining(['word:いらっしゃいませ', 'word:温める', 'word:袋', 'word:預かる', 'word:ご褒美']))
-    expect(seen.length).toBeGreaterThanOrEqual(18)
+    expect(seen.length).toBeGreaterThanOrEqual(16)
   })
 
-  it('no-pudding path: chopsticks only, plain total and change, handing money over, ごちそうさま mistake', () => {
+  it('no-pudding path: bento heated, no chopsticks, no bag, money handed over, ごちそうさま mistake', () => {
     const r = new QuestRunner(quest, fresh())
     r.advance() // enter
     r.choose(1) // welcome: おはようございます
-    expect(nodeOf(r)).toBe('shelf')
-    r.advance()
-    r.choose(1) // dessert: skip
+    expect(nodeOf(r)).toBe('dessert')
+    r.choose(1) // skip the pudding
     r.advance() // register
     expect(r.submit('持ってないです')).toEqual({ correct: true })
-    expect(r.submit('そのままで')).toEqual({ correct: true })
-    expect(nodeOf(r)).toBe('hashi')
-    expect(r.submit('一膳お願いします')).toEqual({ correct: true })
-    expect(r.submit('いりません')).toEqual({ correct: true })
-    expect(nodeOf(r)).toBe('total_plain')
+    expect(nodeOf(r)).toBe('warm')
+    expect(r.submit('温めてください')).toEqual({ correct: true })
+    expect(nodeOf(r)).toBe('warm_yes')
     r.advance()
-    r.choose(1) // hand it over → etiquette, then on to azukari
+    expect(nodeOf(r)).toBe('warm_wait')
+    r.advance()
+    expect(nodeOf(r)).toBe('hashi')
+    expect(r.submit('大丈夫です')).toEqual({ correct: true })
+    expect(nodeOf(r)).toBe('hashi_no_n')
+    r.advance()
+    expect(nodeOf(r)).toBe('bag_n')
+    expect(r.submit('いりません')).toEqual({ correct: true })
+    expect(nodeOf(r)).toBe('pay_550')
+    r.choose(1) // hand it over → etiquette, then on to the change
     expect(r.view()).toMatchObject({ kind: 'feedback' })
     r.advance()
-    expect(nodeOf(r)).toBe('azukari')
-    r.advance()
-    expect(nodeOf(r)).toBe('change_plain')
+    expect(nodeOf(r)).toBe('change_450')
     r.advance()
     r.choose(0) // receipt: 大丈夫です
     r.choose(2) // thanks: ごちそうさまでした → etiquette, back to the choice
     r.advance()
     expect(nodeOf(r)).toBe('thanks')
     r.choose(1)
-    expect(nodeOf(r)).toBe('outside') // no pudding line
+    expect(nodeOf(r)).toBe('outside')
     r.advance()
     expect(r.view().kind).toBe('end')
     expect(r.state.flags.bought_pudding).toBeUndefined()
     expect(r.state.flags.bought_bento).toBe(true)
   })
 
-  const acceptOf = (id: string) => {
+  it.each([
+    // [bag node, answer, fee line or none, pay node, change node, total, change]
+    ['bag_p', '大丈夫です', undefined, 'pay_798', 'change_202', 798, 202],
+    ['bag_p', 'はい', 'fee_p', 'pay_801', 'change_199', 801, 199],
+    ['bag_n', 'エコバッグあります', undefined, 'pay_550', 'change_450', 550, 450],
+    ['bag_n', '袋ください', 'fee_n', 'pay_553', 'change_447', 553, 447],
+  ] as const)('%s + %s leads to the right total and change', (bag, answer, fee, pay, change, total, back) => {
+    expect(total + back).toBe(1000)
+    const r = start(bag)
+    expect(r.submit(answer)).toEqual({ correct: true })
+    if (fee) {
+      expect(nodeOf(r)).toBe(fee)
+      r.advance()
+    }
+    expect(nodeOf(r)).toBe(pay)
+    r.choose(0)
+    expect(nodeOf(r)).toBe(change)
+  })
+
+  const inputOf = (id: string) => {
     const n = quest.nodes[id]
     if (n?.type !== 'input') throw new Error(`${id} is not an input`)
-    return n.accept
+    return n
   }
   const start = (id: string, flags: Record<string, boolean> = {}) => new QuestRunner({ ...quest, start: id }, fresh(flags))
-  const nextOf: Record<string, string> = { point_card: 'warm', warm: 'hashi', hashi_spoon: 'bag', hashi: 'bag', bag: 'total_plain' }
+  const inputs = ['point_card', 'warm', 'hashi_spoon', 'hashi', 'bag_p', 'bag_n']
 
-  for (const id of ['point_card', 'warm', 'hashi_spoon', 'hashi', 'bag']) {
-    it(`${id} accepts every listed answer, in kanji and in kana`, () => {
-      const answers = acceptOf(id)
-      expect(answers.length).toBeGreaterThanOrEqual(10)
-      for (const a of answers) {
-        for (const typed of [a.raw, a.readingNorm]) {
-          const r = start(id)
-          expect(r.submit(typed), `${id}: ${typed}`).toEqual({ correct: true })
-          expect(nodeOf(r)).toBe(nextOf[id])
+  for (const id of inputs) {
+    it(`${id}: every base and branch answer, in kanji and in kana, goes to its own next`, () => {
+      const n = inputOf(id)
+      expect(n.accept.length).toBeGreaterThanOrEqual(10)
+      expect(n.branches?.length).toBe(1)
+      const lists = [{ accept: n.accept, next: n.next }, ...(n.branches ?? [])]
+      for (const { accept, next } of lists) {
+        for (const a of accept) {
+          for (const typed of [a.raw, a.readingNorm]) {
+            const r = start(id)
+            expect(r.submit(typed), `${id}: ${typed}`).toEqual({ correct: true })
+            expect(nodeOf(r), `${id}: ${typed}`).toBe(quest.nodes[next]?.type === 'branch' ? nodeOf(start(next)) : next)
+          }
         }
       }
+    })
+
+    it(`${id}: no answer is listed in both directions`, () => {
+      const n = inputOf(id)
+      const base = new Set(n.accept.flatMap((a) => [a.norm, a.readingNorm]))
+      for (const b of n.branches ?? []) for (const a of b.accept) expect(base.has(a.readingNorm), `${id}: ${a.raw}`).toBe(false)
     })
   }
 
   it.each([
-    ['point_card', 'はい、あります'],
-    ['warm', 'はい、お願いします'],
-    ['hashi', 'いりません'],
-    ['hashi_spoon', '大丈夫です'],
-    ['bag', 'はい、お願いします'],
+    ['point_card', 'いらっしゃいませ'],
+    ['warm', 'ごちそうさまでした'],
+    ['hashi', '温めてください'],
+    ['hashi_spoon', 'ポイントカード'],
+    ['bag_p', '温めてください'],
   ])('%s rejects %s', (id, answer) => {
     expect(start(id).submit(answer)).toEqual({ correct: false })
   })
@@ -137,15 +169,30 @@ describe('day1-konbini playthrough', () => {
     expect(nodes.length).toBeGreaterThanOrEqual(12)
     expect(nodes.length).toBeLessThanOrEqual(30)
     expect(nodes.filter((n) => n.type === 'input').length).toBeGreaterThanOrEqual(3)
+    expect(nodes.length).toBe(30)
     for (const n of nodes) if (n.type === 'line' || n.type === 'choice' || n.type === 'input') expect(n.hints.ja.raw && n.hints.note.raw && n.hints.en).toBeTruthy()
     expect(nodes.some((n) => n.type === 'choice' && n.options.some((o) => o.etiquette))).toBe(true)
     for (const n of nodes) if (n.type === 'choice' && n.teachIds.length > 0) expect(n.text).toBeDefined()
   })
 
   it('prices carry their full reading', () => {
-    const t = quest.nodes.total_pudding
-    if (t?.type !== 'line') throw new Error('total_pudding is not a line')
-    expect(t.text.tokens.find((k) => k.surface === '７９８円')?.reading).toBe('ななひゃくきゅうじゅうはちえん')
+    const reading = (id: string, amount: string) => {
+      const n = quest.nodes[id]
+      if (n?.type !== 'line' && n?.type !== 'choice') throw new Error(`${id} has no text`)
+      return n.text?.tokens.find((k) => k.surface === amount)?.reading
+    }
+    expect(reading('pay_798', '７９８円')).toBe('ななひゃくきゅうじゅうはちえん')
+    expect(reading('pay_801', '８０１円')).toBe('はっぴゃくいちえん')
+    expect(reading('pay_553', '５５３円')).toBe('ごひゃくごじゅうさんえん')
+    expect(reading('change_199', '１９９円')).toBe('ひゃくきゅうじゅうきゅうえん')
+    expect(reading('change_447', '４４７円')).toBe('よんひゃくよんじゅうななえん')
+  })
+
+  it('唐揚げ and 鶏肉 get the right readings', () => {
+    const d = quest.nodes.dessert
+    if (d?.type !== 'choice') throw new Error('dessert is not a choice')
+    expect(d.text?.tokens.find((k) => k.surface === '唐揚げ')?.reading).toBe('からあげ')
+    expect(d.hints.note.tokens.find((k) => k.surface === '鶏肉')?.reading).toBe('とりにく')
   })
 
   it('day1.yaml plays the konbini right after the morning', () => {

@@ -26,6 +26,15 @@ nodes:
 const cells = (row: string): string[] => row.split('|').slice(1, -1).map((c) => c.trim())
 
 describe('exportReviewMarkdown (Review Focus 2)', () => {
+  it('lists input branch answers with where they lead', async () => {
+    const md = exportReviewMarkdown(await compileFixture(readFixture('runner')))
+    const base = md.split('\n').find((l) => l.startsWith('| ask (accept) |'))
+    const b1 = md.split('\n').find((l) => l.startsWith('| ask (accept, branch 1) |'))
+    expect(base && cells(base)[7]).toBe('→ where')
+    expect(b1 && cells(b1).slice(2, 4)).toEqual(['お願いします / はい、お願いします', 'おねがいします / はいおねがいします'])
+    expect(b1 && cells(b1)[7]).toBe('→ bad')
+  })
+
   it('shows the overridden reading in the 読み column', async () => {
     const md = exportReviewMarkdown(await compileFixture(yaml))
     const lines = md.split('\n')

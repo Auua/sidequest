@@ -154,8 +154,9 @@ export class QuestRunner {
   submit(text: string): { correct: boolean } {
     const n = this.node()
     if (n.type !== 'input' || this.feedback) throw new Error('Not at an input')
-    if (matchAnswer(text, n.accept)) {
-      this.enter(n.next)
+    const next = matchAnswer(text, n.accept) ? n.next : n.branches?.find((b) => matchAnswer(text, b.accept))?.next
+    if (next !== undefined) {
+      this.enter(next)
       return { correct: true }
     }
     return this.miss()

@@ -22,9 +22,10 @@ const norm = (s: string): string => s.normalize('NFKC').trim()
 function edges(n: NodeSource): { field: string; to: string }[] {
   switch (n.type) {
     case 'line':
-    case 'input':
     case 'point':
       return [{ field: 'next', to: n.next }]
+    case 'input':
+      return [{ field: 'next', to: n.next }, ...(n.branches ?? []).map((b, i) => ({ field: `branches[${i}].next`, to: b.next }))]
     case 'choice':
       return n.options.map((o, i) => ({ field: `options[${i}].next`, to: o.next }))
     case 'branch':
@@ -70,7 +71,7 @@ function teachTexts(n: CompiledNode): RichText[] {
     case 'point':
       return [n.text]
     case 'input':
-      return [n.text, ...n.accept]
+      return [n.text, ...n.accept, ...(n.branches ?? []).flatMap((b) => b.accept)]
     case 'choice':
       return [...(n.text ? [n.text] : []), ...n.options.map((o) => o.text)]
     default:

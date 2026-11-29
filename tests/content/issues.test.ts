@@ -54,6 +54,25 @@ describe('graph checks', () => {
   })
 })
 
+describe('input branch checks', () => {
+  const branch = (b: string) => mutate(valid, '    next: pick\n', `    next: pick\n    branches:\n      - ${b}\n`)
+
+  it('a branch next pointing at a missing node', async () => {
+    const i = expectOne(await issuesOf(branch('{ accept: [ありがとう], next: nowhere }')), 'error', 'branches[0].next: unknown node')
+    expect(i.nodeId).toBe('bag')
+  })
+
+  it('a node reached only through a branch is reachable', async () => {
+    const yaml = `${branch('{ accept: [ありがとう], next: extra }')}  extra:\n    type: end\n`
+    expect(await issuesOf(yaml)).toEqual([])
+  })
+
+  it('a teach word may come from a branch answer', async () => {
+    const yaml = mutate(branch('{ accept: [ありがとう], next: done }'), 'tatoeba:12345\n', 'tatoeba:12345\n    teach: { words: [ありがとう] }\n')
+    expect(await issuesOf(yaml)).toEqual([])
+  })
+})
+
 describe('teach checks', () => {
   it('teach word not in the text', async () => {
     expectOne(await issuesOf(mutate(valid, 'words: [いらっしゃる]', 'words: [食べる]')), 'error', 'teach word not in text')

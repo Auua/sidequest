@@ -47,7 +47,7 @@ export type NodeIssue = Omit<Issue, 'questId'>
 const SPOKEN_FIELDS = ['speaker', 'text', 'source', 'hints', 'teach']
 const VARIANT_FIELDS: Record<string, string[]> = {
   line: SPOKEN_FIELDS,
-  input: [...SPOKEN_FIELDS, 'accept'],
+  input: [...SPOKEN_FIELDS, 'accept', 'branches'],
   point: [...SPOKEN_FIELDS, 'accept'],
   choice: [...SPOKEN_FIELDS, 'options'],
 }
@@ -142,7 +142,14 @@ function compileNode(n: NodeSource, tc: TextCompiler): CompiledNode {
     case 'line':
       return { type: 'line', ...spoken, style: n.style, text: tc.rich(n.text), next: n.next }
     case 'input':
-      return { type: 'input', ...spoken, text: tc.rich(n.text), accept: n.accept.map((a) => tc.answer(a)), next: n.next }
+      return {
+        type: 'input',
+        ...spoken,
+        text: tc.rich(n.text),
+        accept: n.accept.map((a) => tc.answer(a)),
+        next: n.next,
+        ...(n.branches !== undefined && { branches: n.branches.map((b) => ({ accept: b.accept.map((a) => tc.answer(a)), next: b.next })) }),
+      }
     case 'point':
       return { type: 'point', ...spoken, map: n.map, text: tc.rich(n.text), accept: [...n.accept], next: n.next }
     case 'choice':

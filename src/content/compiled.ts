@@ -45,6 +45,9 @@ type Spoken = {
   effects?: EffectsSource
 }
 
+/** Other correct answers of an input node and where they lead. */
+export type CompiledInputBranch = { accept: CompiledAnswer[]; next: string }
+
 export type CompiledOption = {
   text: RichText
   en?: string
@@ -55,7 +58,7 @@ export type CompiledOption = {
 
 export type CompiledNode =
   | ({ type: 'line'; style: 'speech' | 'document'; text: RichText; next: string } & Spoken)
-  | ({ type: 'input'; text: RichText; accept: CompiledAnswer[]; next: string } & Spoken)
+  | ({ type: 'input'; text: RichText; accept: CompiledAnswer[]; next: string; branches?: CompiledInputBranch[] } & Spoken)
   | ({ type: 'point'; map: 'body-front' | 'body-back'; text: RichText; /** body-region ids */ accept: string[]; next: string } & Spoken)
   | ({ type: 'choice'; text?: RichText; options: CompiledOption[] } & Spoken)
   | { type: 'branch'; if: ConditionSource; then: string; else: string }

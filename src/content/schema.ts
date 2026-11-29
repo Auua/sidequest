@@ -64,6 +64,10 @@ export const ConditionSchema = z.union([
 
 const ChoiceOptionRef = () => ChoiceOption
 
+const answerText = z.string().min(1).refine(noPlayerName, 'accept answers cannot contain {player}')
+/** Another set of correct answers for an input node, leading somewhere else (e.g. "yes, please" vs "no, thanks"). */
+export const InputBranchSchema = z.object({ accept: z.array(answerText).min(1), next: nodeId }).strict()
+
 /** Per-profile override of a node's wording; first matching variant wins, fields replace the base. */
 const VariantSchema = z
   .object({
@@ -73,7 +77,8 @@ const VariantSchema = z
     source: z.lazy(() => SourceSchema).optional(),
     hints: z.lazy(() => HintsSchema).optional(),
     teach: z.lazy(() => TeachSchema).optional(),
-    accept: z.array(z.string().min(1).refine(noPlayerName, 'accept answers cannot contain {player}')).optional(),
+    accept: z.array(answerText).optional(),
+    branches: z.array(InputBranchSchema).optional(),
     options: z.array(z.lazy(ChoiceOptionRef)).optional(),
   })
   .strict()
@@ -100,8 +105,10 @@ const InputNode = z.object({
   type: z.literal('input'),
   ...spoken,
   text: z.string().min(1),
-  accept: z.array(z.string().min(1).refine(noPlayerName, 'accept answers cannot contain {player}')).min(1),
+  accept: z.array(answerText).min(1),
   next: nodeId,
+  /** Other correct answers, checked in order after `accept`; the first match goes to that branch's `next`. */
+  branches: z.array(InputBranchSchema).optional(),
 })
 
 const PointNode = z.object({

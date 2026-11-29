@@ -1,30 +1,38 @@
 # Day 1, 朝 at the konbini: buying lunch on the way to work. 店員 speaks 接客敬語; the player
 # answers with short polite replies, mostly typed (point card, heating the bento, chopsticks, bag).
-# Etiquette points: customers don't say いらっしゃいませ back, money goes in the tray (カルトン),
-# ごちそうさまでした is for meals, not for shopping.
+# Every typed question accepts both natural directions (yes / no thanks) and branches; the hints
+# steer toward the intended one. Etiquette points: customers don't say いらっしゃいませ back, money
+# goes in the tray, ごちそうさまでした is for meals, not for shopping.
+# The checkout splits by pudding (hashi_spoon / bag_p / pay_798 or 801) or none (hashi / bag_n /
+# pay_550 or 553), so the four totals need no branch nodes.
 # Flags later quests may read:
 #   bought_pudding: true if the player bought the pudding (the evening LINE chat can ask about it)
 #   bought_bento:   always true at the end (lunch for the office quest)
 id: day1-konbini
 title: 朝・コンビニ
-review: unreviewed
+review: ai-checked
 start: enter
 readings:
   # kuromoji splits these set phrases; merge them so the popup and review card show the whole phrase.
   いらっしゃいませ: いらっしゃいませ
   唐揚げ: からあげ   # kuromoji reads 唐 as とう on its own
+  鶏肉: とりにく     # kuromoji defaults to けいにく
   エコバッグ: えこばっぐ
   ポイントカード: ぽいんとかーど
   千円札: せんえんさつ
   ご褒美: ごほうび
-  日本: にほん   # kuromoji defaults to にっぽん
+  日本: にほん       # kuromoji defaults to にっぽん
   # prices: kuromoji reads digits one by one (７９８ → ななきゅうはち); give each amount its full reading.
-  # validate then warns "７９８円 not in dictionary" (and the other three) on total_*/change_*: expected and
+  # validate then warns "７９８円 not in dictionary" (and the other amounts) on pay_* / change_*: expected and
   # kept, an amount has no JMdict entry; the furigana over the whole amount is correct, only the popup is missing.
   ７９８円: ななひゃくきゅうじゅうはちえん
+  ８０１円: はっぴゃくいちえん
   ５５０円: ごひゃくごじゅうえん
+  ５５３円: ごひゃくごじゅうさんえん
   ２０２円: にひゃくにえん
+  １９９円: ひゃくきゅうじゅうきゅうえん
   ４５０円: よんひゃくごじゅうえん
+  ４４７円: よんひゃくよんじゅうななえん
 nodes:
   enter:
     type: line
@@ -50,10 +58,10 @@ nodes:
     options:
       - text: （軽く会釈して、お弁当の棚に向かう）
         en: (Give a small nod and head for the bento shelf)
-        next: shelf
+        next: dessert
       - text: おはようございます。
         en: Good morning.
-        next: shelf
+        next: dessert
       - text: いらっしゃいませ。
         en: Welcome!
         next: welcome
@@ -61,29 +69,18 @@ nodes:
           ja: 「いらっしゃいませ」はお店の人がお客さんに言う言葉で、お客さんが返す言葉ではありません。何も言わずに入っても失礼ではありません。
           en: いらっしゃいませ is what shop staff say to customers; customers don't say it back. Walking in without a word isn't rude at all.
 
-  shelf:
-    type: line
-    text: お弁当の棚から、唐揚げ弁当を一つ取った。今日のお昼はこれにしよう。
-    source: authored
-    hints:
-      ja: お弁当を一つ選びました。昼ご飯にします。
-      note: 棚＝物を並べて置く台。唐揚げ＝油で揚げた鶏肉。「〜にしよう」＝〜に決める。
-      en: I took a karaage bento from the bento shelf. That'll be my lunch today.
-    teach: { words: [棚, 唐揚げ, 弁当] }
-    next: dessert
-
   dessert:
     type: choice
-    text: レジの近くに、新しいプリンが並んでいる。
+    text: お昼用に、唐揚げ弁当を一つ取った。レジの近くには、新しいプリンが並んでいる。
     source: authored
     hints:
-      ja: レジの近くに、新しいプリンがあります。買いますか？
-      note: 「並ぶ」＝たくさん、列のように置いてある。「〜ちゃおう」は「〜てしまおう」の話し言葉で、ちょっと楽しい気持ちで決める時に使います。
-      en: There's a new pudding lined up near the register. (Buy one?)
-    teach: { words: [並ぶ, プリン] }
+      ja: 昼ご飯のお弁当を選びました。レジの近くに、新しいプリンがあります。買いますか？
+      note: 唐揚げ＝油で揚げた鶏肉。「〜用」＝〜のための。「並ぶ」＝列のように置いてある。「〜ちゃおう」は「〜てしまおう」の話し言葉で、ちょっと楽しい気持ちで決める時に使います。「ご褒美」＝よくできた時の、うれしいもの。
+      en: I picked up a karaage bento for lunch. There's a new pudding lined up near the register. (Buy one?)
+    teach: { words: [唐揚げ, 弁当, 並ぶ, プリン, ご褒美] }
     options:
-      - text: おいしそう。一つ買っちゃおう。
-        en: Looks good. I'll treat myself to one.
+      - text: おいしそう。仕事を頑張ったご褒美に、一つ買っちゃおう。
+        en: Looks good. I'll get one as a reward for working hard.
         next: register
         effects: { flags: { bought_pudding: true } }
       - text: 今日はやめておこう。
@@ -92,13 +89,13 @@ nodes:
 
   register:
     type: line
-    text: レジに持っていって、カウンターに置いた。エコバッグは、かばんに入っている。
+    text: レジに持っていって、カウンターに置いた。このお店のポイントカードは持っていない。エコバッグは、かばんに入っている。
     source: authored
     hints:
-      ja: レジに買う物を置きました。自分の袋を持っています。
+      ja: レジに買う物を置きました。このお店のカードはありません。自分の袋はあります。
       note: 「持っていく」＝持って、そこまで行く。エコバッグ＝買い物のために持ち歩く自分の袋。
-      en: I took my things to the register and put them on the counter. I have my own eco bag in my bag.
-    teach: { words: [エコバッグ] }
+      en: I took my things to the register and put them on the counter. I don't have this shop's point card. I have my own eco bag in my bag.
+    teach: { words: [ポイントカード, エコバッグ] }
     next: point_card
 
   point_card:
@@ -107,10 +104,9 @@ nodes:
     text: ポイントカードはお持ちですか？
     source: authored
     hints:
-      ja: ポイントカードを持っていますか？持っていないので、「いいえ」と答えましょう。
+      ja: ポイントカードを持っていますか？このお店のカードはないので、「いいえ」と答えましょう。
       note: 「お持ちですか」は「持っていますか」のていねいな言い方です。答えは「いいえ、ないです」「持ってないです」など、短くて大丈夫です。
-      en: Do you have a point card? (You don't — say so briefly.)
-    teach: { words: [ポイントカード] }
+      en: Do you have a point card? (You don't have one for this shop — say so briefly.)
     # kana forms match through each answer's reading, so only kanji forms are listed.
     accept:
       - いいえ
@@ -118,12 +114,14 @@ nodes:
       - いいえ、ないです
       - いえ、ないです
       - ないです
+      - ないです、すみません
       - いいえ、ありません
       - ありません
       - 持ってないです
       - 持っていないです
       - 持ってません
       - 持っていません
+      - 持ってないです、すみません
       - いいえ、持ってないです
       - いいえ、持っていないです
       - いいえ、持ってません
@@ -131,9 +129,26 @@ nodes:
       - いえ、持ってないです
       - すみません、持ってないです
       - すみません、ないです
+      - ポイントカードないです
+      - カードは持ってないです
       - 大丈夫です
+      - 大丈夫です、ないです
       - いいえ、大丈夫です
       - いえ、大丈夫です
+    next: warm
+    branches:
+      - accept: [はい, はい、あります, あります, 持ってます, 持っています, はい、持ってます, はい、持っています]
+        next: point_yes
+
+  point_yes:
+    type: line
+    text: 財布を探したけれど、このお店のカードは入っていなかった。「すみません、やっぱりないです。」
+    source: authored
+    hints:
+      ja: 財布にカードがありませんでした。「ないです」と言い直しました。
+      note: 「〜けれど」＝〜が、でも。「やっぱり」＝思ったとおり、または考えが元に戻る時の言葉。
+      en: I looked through my wallet, but this shop's card wasn't there. "Sorry, I don't have one after all."
+    teach: { words: [財布, やっぱり] }
     next: warm
 
   warm:
@@ -151,6 +166,7 @@ nodes:
       - いいえ、大丈夫です
       - いえ、大丈夫です
       - 大丈夫です、ありがとうございます
+      - 大丈夫です、そのままで
       - そのままで
       - そのままでいいです
       - そのままで大丈夫です
@@ -159,14 +175,45 @@ nodes:
       - いいえ、そのままでいいです
       - いいえ、そのままで大丈夫です
       - いいえ、そのままでお願いします
+      - いえ、そのままで
+      - いえ、そのままでいいです
       - 温めなくていいです
       - 温めなくて大丈夫です
       - いいえ、温めなくていいです
       - いいえ、温めなくて大丈夫です
       - 結構です
       - いいえ、結構です
-      - 今は大丈夫です
+      - いえ、結構です
+      - いいです
       - 後で食べるので大丈夫です
+    next: hashi_gate
+    branches:
+      - accept: [お願いします, はい、お願いします, はい, 温めてください, はい、温めてください, 温めてもらえますか, お願いします、温めてください]
+        next: warm_yes
+
+  # validate warns '"お待ち" not in dictionary': kuromoji makes お待ち one noun token and JMdict has no
+  # お待ち entry. Kept: 少々お待ちください is the set phrase staff use; the furigana (おまち) is correct.
+  warm_yes:
+    type: line
+    speaker: 店員
+    text: かしこまりました。少々お待ちください。
+    source: authored
+    hints:
+      ja: わかりました。少し待ってください。
+      note: 「かしこまりました」は「わかりました」のとてもていねいな言い方です。「少々」＝少し。
+      en: Certainly. Just a moment, please.
+    teach: { words: [かしこまる, 少々] }
+    next: warm_wait
+
+  warm_wait:
+    type: line
+    speaker: 店員
+    text: お待たせしました。
+    source: authored
+    hints:
+      ja: 待ってくれて、ありがとうございます。
+      note: 「お待たせしました」は、相手を待たせたあとに言うあいさつです。温めたお弁当は、お昼には冷めてしまいそうですね。
+      en: Sorry to keep you waiting.
     next: hashi_gate
 
   hashi_gate:
@@ -189,6 +236,8 @@ nodes:
       - お願いします
       - はい、お願いします
       - はい
+      - はい、両方
+      - 両方で
       - 両方お願いします
       - はい、両方お願いします
       - 両方ともお願いします
@@ -197,11 +246,28 @@ nodes:
       - お箸とスプーンをお願いします
       - はい、お箸とスプーンお願いします
       - はい、お箸とスプーンをお願いします
+      - お箸とスプーンください
+      - お箸だけお願いします
+      - スプーンだけお願いします
       - お願いします、ありがとうございます
       - ください
       - はい、ください
       - 両方ください
-    next: bag
+    next: bag_p
+    branches:
+      - accept: &no_cutlery [大丈夫です, いいえ、大丈夫です, いえ、大丈夫です, 大丈夫です、ありがとうございます, 結構です, いいえ、結構です, いりません, いらないです, いいえ、いりません]
+        next: hashi_no_p
+
+  hashi_no_p:
+    type: line
+    speaker: 店員
+    text: かしこまりました。
+    source: authored
+    hints:
+      ja: わかりました。
+      note: 「かしこまりました」は「わかりました」のとてもていねいな言い方です。
+      en: Certainly.
+    next: bag_p
 
   hashi:
     type: input
@@ -217,8 +283,11 @@ nodes:
       - お願いします
       - はい、お願いします
       - はい
+      - はい、一膳
       - 一膳お願いします
       - はい、一膳お願いします
+      - 一膳ください
+      - お箸一膳お願いします
       - 一つお願いします
       - はい、一つお願いします
       - お箸お願いします
@@ -229,28 +298,48 @@ nodes:
       - ください
       - はい、ください
       - お箸ください
-    next: bag
+      - はい、お箸ください
+    next: bag_n
+    branches:
+      - accept: *no_cutlery
+        next: hashi_no_n
 
-  bag:
+  hashi_no_n:
+    type: line
+    speaker: 店員
+    text: かしこまりました。
+    source: authored
+    hints:
+      ja: わかりました。
+      note: 「かしこまりました」は「わかりました」のとてもていねいな言い方です。
+      en: Certainly.
+    next: bag_n
+
+  # bag_p and bag_n are the same question; they differ only in where they lead (with or without the pudding).
+  bag_p:
     type: input
     speaker: 店員
     text: 袋はご利用ですか？
     source: authored
-    hints:
+    hints: &bag_hints
       ja: 袋はいりますか？エコバッグがあるので、いりません。
-      note: 「ご利用ですか」＝使いますか。コンビニのレジ袋は有料（数円）なので、自分の袋がある時は「大丈夫です」と断ります。
+      note: 「ご利用ですか」＝使いますか。コンビニのレジ袋は有料（数円）なので、自分の袋がある時は「大丈夫です」と断ります。「いりません」も通じますが、「大丈夫です」の方がやわらかいです。
       en: Do you need a bag? (You have your own eco bag, so politely say no.)
     teach: { words: [袋, 利用] }
-    accept:
+    accept: &bag_no
       - 大丈夫です
       - いいえ、大丈夫です
       - いえ、大丈夫です
       - 大丈夫です、ありがとうございます
       - 大丈夫です、持ってます
       - 大丈夫です、持っています
+      - 大丈夫です、エコバッグあります
       - 袋は大丈夫です
+      - 袋大丈夫です
+      - 袋はいいです
       - 結構です
       - いいえ、結構です
+      - いえ、結構です
       - いりません
       - いらないです
       - いいえ、いりません
@@ -263,116 +352,171 @@ nodes:
       - 袋は持っています
       - エコバッグ持ってます
       - エコバッグを持っています
+      - エコバッグあります
       - エコバッグがあります
       - エコバッグあるので大丈夫です
+      - マイバッグ持ってます
+      - マイバッグあります
       - 袋なしで
       - 袋なしでお願いします
       - なしで
       - なしでお願いします
-    next: total_gate
+    next: pay_798
+    branches:
+      - accept: &bag_yes [お願いします, はい、お願いします, はい, 袋お願いします, 袋をお願いします, 一枚お願いします, はい、一枚お願いします, 袋ください]
+        next: fee_p
 
-  total_gate:
-    type: branch
-    if: { flag: bought_pudding }
-    then: total_pudding
-    else: total_plain
-
-  total_pudding:
+  fee_p:
     type: line
+    speaker: 店員
+    text: 袋代３円いただきます。
+    source: authored
+    hints: &fee_hints
+      ja: 袋は３円です。
+      note: 「袋代」＝袋のお金。「いただきます」は、ここでは「もらいます」のていねいな言い方です（食事の「いただきます」とは使い方が違います）。
+      en: The bag is 3 yen extra.
+    teach: { words: [いただく] }
+    next: pay_801
+
+  bag_n:
+    type: input
+    speaker: 店員
+    text: 袋はご利用ですか？
+    source: authored
+    hints: *bag_hints
+    teach: { words: [袋, 利用] }
+    accept: *bag_no
+    next: pay_550
+    branches:
+      - accept: *bag_yes
+        next: fee_n
+
+  fee_n:
+    type: line
+    speaker: 店員
+    text: 袋代３円いただきます。
+    source: authored
+    hints: *fee_hints
+    teach: { words: [いただく] }
+    next: pay_553
+
+  # The total is the clerk's line on the pay choice, so it stays on screen while you pay.
+  # validate warns '"セミセルフレジ" not in dictionary' on each pay_* (etiquette text): JMdict has no entry for
+  # this katakana compound. Kept: it is the real name for registers where you feed cash into a machine.
+  pay_798:
+    type: choice
     speaker: 店員
     text: お会計、７９８円です。
     source: authored
     hints:
-      ja: 全部で７９８円です。
-      note: 「お会計」＝払うお金。７９８円＝七百九十八円。
-      en: That'll be 798 yen.
-    teach: { words: [会計] }
-    next: pay
+      ja: 全部で７９８円です。千円札で払いましょう。
+      note: &pay_note 「お会計」＝お店でお金を払うこと（ここでは払う金額）。レジの前には、お金を置く小さなトレーがあります。お店の人は「カルトン」と呼びます。
+      en: That'll be 798 yen. (Pay with a 1,000-yen note.)
+    teach: &pay_teach { words: [会計, 千円札] }
+    options:
+      - { text: （千円札をトレーに置く）, en: (Put the note in the cash tray), next: change_202 }
+      - { text: （千円札を店員さんに直接手渡す）, en: (Hand the note straight to the clerk), next: change_202, etiquette: &tray_etiquette { ja: 日本のレジでは、お金はレジの前の小さなトレー（お店の人の言い方では「カルトン」）に置くのが一般的です。手渡しでも受け取ってもらえますが、トレーがある時はそこに置くと店員さんが数えやすいです。最近は、お金を自分で機械に入れるセミセルフレジの店も増えています。, en: "At Japanese registers you normally put your money in the little cash tray (staff call it a カルトン). Handing it over still works, but when there's a tray, using it lets the clerk count it easily. Many shops now also have semi-self registers where you feed the cash into a machine yourself." } }
 
-  total_plain:
-    type: line
+  pay_801:
+    type: choice
+    speaker: 店員
+    text: お会計、８０１円です。
+    source: authored
+    hints:
+      ja: 全部で８０１円です。千円札で払いましょう。
+      note: *pay_note
+      en: That'll be 801 yen. (Pay with a 1,000-yen note.)
+    teach: *pay_teach
+    options:
+      - { text: （千円札をトレーに置く）, en: (Put the note in the cash tray), next: change_199 }
+      - { text: （千円札を店員さんに直接手渡す）, en: (Hand the note straight to the clerk), next: change_199, etiquette: *tray_etiquette }
+
+  pay_550:
+    type: choice
     speaker: 店員
     text: お会計、５５０円です。
     source: authored
     hints:
-      ja: 全部で５５０円です。
-      note: 「お会計」＝払うお金。５５０円＝五百五十円。
-      en: That'll be 550 yen.
-    teach: { words: [会計] }
-    next: pay
-
-  pay:
-    type: choice
-    text: 財布から千円札を出した。
-    source: authored
-    hints:
-      ja: お金を払います。レジの前に、お金を置く小さいトレーがあります。
-      note: 「千円札」＝千円の紙のお金。「〜札」は紙のお金、「〜玉」は丸いお金（百円玉など）です。
-      en: I took a 1,000-yen note out of my wallet. (How do you pay?)
-    teach: { words: [財布, 千円札] }
+      ja: 全部で５５０円です。千円札で払いましょう。
+      note: *pay_note
+      en: That'll be 550 yen. (Pay with a 1,000-yen note.)
+    teach: *pay_teach
     options:
-      - text: （千円札をカルトンに置く）
-        en: (Put the note in the cash tray)
-        next: azukari
-      - text: （千円札を店員さんに直接手渡す）
-        en: (Hand the note straight to the clerk)
-        next: azukari
-        etiquette:
-          ja: 日本のレジでは、お金はカルトン（お金を置く小さなトレー）に置くのが一般的です。手渡しでも受け取ってもらえますが、トレーがある時はそこに置くと店員さんが数えやすいです。最近は、お金を自分で機械に入れるセルフレジの店も増えています。
-          en: At Japanese registers you normally put your money in the cash tray (カルトン). Handing it over still works, but when there's a tray, using it lets the clerk count it easily. Many shops now also have registers where you feed the cash into a machine yourself.
+      - { text: （千円札をトレーに置く）, en: (Put the note in the cash tray), next: change_450 }
+      - { text: （千円札を店員さんに直接手渡す）, en: (Hand the note straight to the clerk), next: change_450, etiquette: *tray_etiquette }
 
-  azukari:
-    type: line
+  pay_553:
+    type: choice
     speaker: 店員
-    text: 千円お預かりします。
+    text: お会計、５５３円です。
     source: authored
     hints:
-      ja: 千円をもらいました。
-      note: 「お預かりします」＝（おつりを返すまで）お金を受け取ります、というていねいな言い方です。
-      en: Out of 1,000 yen.
-    teach: { words: [預かる] }
-    next: change_gate
+      ja: 全部で５５３円です。千円札で払いましょう。
+      note: *pay_note
+      en: That'll be 553 yen. (Pay with a 1,000-yen note.)
+    teach: *pay_teach
+    options:
+      - { text: （千円札をトレーに置く）, en: (Put the note in the cash tray), next: change_447 }
+      - { text: （千円札を店員さんに直接手渡す）, en: (Hand the note straight to the clerk), next: change_447, etiquette: *tray_etiquette }
 
-  change_gate:
-    type: branch
-    if: { flag: bought_pudding }
-    then: change_pudding
-    else: change_plain
-
-  change_pudding:
+  change_202:
     type: line
     speaker: 店員
-    text: ２０２円のお返しです。
+    text: 千円お預かりします。２０２円のお返しです。
     source: authored
     hints:
-      ja: おつりは２０２円です。
-      note: 「お返し」＝ここでは、おつりのこと。２０２円＝二百二円。
-      en: Here's 202 yen change.
-    teach: { words: [お返し] }
+      ja: 千円をもらいました。おつりは２０２円です。
+      note: &change_note 「お預かりします」＝（おつりを返すまで）お金を受け取ります、というていねいな言い方です。「お返し」＝ここでは、おつりのこと。
+      en: Out of 1,000 yen. Here's 202 yen change.
+    teach: &change_teach { words: [預かる, お返し] }
     next: receipt
 
-  change_plain:
+  change_199:
     type: line
     speaker: 店員
-    text: ４５０円のお返しです。
+    text: 千円お預かりします。１９９円のお返しです。
     source: authored
     hints:
-      ja: おつりは４５０円です。
-      note: 「お返し」＝ここでは、おつりのこと。４５０円＝四百五十円。
-      en: Here's 450 yen change.
-    teach: { words: [お返し] }
+      ja: 千円をもらいました。おつりは１９９円です。
+      note: *change_note
+      en: Out of 1,000 yen. Here's 199 yen change.
+    teach: *change_teach
+    next: receipt
+
+  change_450:
+    type: line
+    speaker: 店員
+    text: 千円お預かりします。４５０円のお返しです。
+    source: authored
+    hints:
+      ja: 千円をもらいました。おつりは４５０円です。
+      note: *change_note
+      en: Out of 1,000 yen. Here's 450 yen change.
+    teach: *change_teach
+    next: receipt
+
+  change_447:
+    type: line
+    speaker: 店員
+    text: 千円お預かりします。４４７円のお返しです。
+    source: authored
+    hints:
+      ja: 千円をもらいました。おつりは４４７円です。
+      note: *change_note
+      en: Out of 1,000 yen. Here's 447 yen change.
+    teach: *change_teach
     next: receipt
 
   receipt:
     type: choice
     speaker: 店員
-    text: レシートはご利用ですか？
+    text: レシートはご入用ですか？
     source: authored
     hints:
       ja: レシートはいりますか？
-      note: レシート＝買った物と値段が書いてある紙。いらない時は「大丈夫です」、ほしい時は「お願いします」と言います。
+      note: 「ご入用」＝いる、必要。レシート＝買った物と値段が書いてある紙。いらない時は「大丈夫です」、ほしい時は「お願いします」と言います。
       en: Would you like the receipt?
-    teach: { words: [レシート] }
+    teach: { words: [レシート, 入用] }
     options:
       - text: 大丈夫です。
         en: I'm fine, thanks.
@@ -393,33 +537,16 @@ nodes:
     options:
       - text: ありがとうございます。
         en: Thank you.
-        next: pudding_gate
+        next: outside
       - text: （軽く会釈して、店を出る）
         en: (Give a small nod and leave)
-        next: pudding_gate
+        next: outside
       - text: ごちそうさまでした。
         en: Thank you for the meal.
         next: thanks
         etiquette:
           ja: 「ごちそうさまでした」は、食事のあとに言う言葉です。コンビニで買い物をしただけの時は使いません。「ありがとうございます」で十分です。
           en: ごちそうさまでした is said after eating a meal (at home or at a restaurant), not after shopping. ありがとうございます is all you need.
-
-  pudding_gate:
-    type: branch
-    if: { flag: bought_pudding }
-    then: pudding_later
-    else: outside
-
-  pudding_later:
-    type: line
-    text: プリンは、仕事を頑張ったご褒美にしよう。
-    source: authored
-    hints:
-      ja: 仕事のあとで、プリンを食べます。
-      note: 「ご褒美」＝よくできた時にもらう、うれしいもの。「頑張った」＝一生けんめいやった。
-      en: The pudding will be my reward for working hard.
-    teach: { words: [ご褒美] }
-    next: outside
 
   outside:
     type: line
