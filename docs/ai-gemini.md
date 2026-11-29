@@ -51,7 +51,7 @@ export function geminiModel(apiKey: string, model = 'gemini-flash-latest'): Lang
 ```
 An `ollamaModel()` adapter (local, fully free and private, e.g. a Qwen model) implements the same interface, so the two can be swapped in settings.
 
-**Cross-checker (use A):** `scripts/ai-review.ts <questId>` reads `review/<id>.md` (from `npm run export-review`) and the prompt in `content/REVIEWING.md`. It asks for JSON `[{node, problem, fix}]` and writes `content/reviews/<id>.gemini.md`. You or Claude then decide which fixes to apply. Gemini's suggestions are never applied automatically.
+**Cross-checker (use A):** `scripts/ai-review.ts <questId>` reads `review/<id>.md` (from `npm run export-review`) and the prompt in `content/REVIEWING.md`. It asks for JSON `[{node, problem, fix}]` and adds a dated run section to `content/reviews/<id>.md` (earlier runs and the Decisions section are kept). You or Claude then decide which fixes to apply. Gemini's suggestions are never applied automatically.
 
 **In-game (use B):**
 - Every AI reply is shown with an 「AI・未確認」 (AI, unchecked) badge, and nothing from it enters review automatically. That's the anti-goal in the design.

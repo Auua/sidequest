@@ -65,24 +65,41 @@ export function parseFindings(text: string): Finding[] {
 
 const cell = (s: string): string => s.replace(/\|/g, '\\|').replace(/\r?\n/g, '<br>')
 
-export function findingsMarkdown(questId: string, model: string, date: string, findings: Finding[]): string {
-  const lines = [
-    `# AI cross-check: ${questId}`,
-    '',
-    `model: ${model} · date: ${date} · prompt: content/REVIEWING.md · input: review/${questId}.md`,
-    '',
-    'Findings are suggestions only; each one is decided under **Decisions** below.',
-    '',
-    '## Findings',
-    '',
-  ]
-  if (findings.length === 0) lines.push('(none)')
+/** One run's section: `## Gemini run <date> (<model>)` with a numbered findings table. */
+export function runSection(model: string, date: string, findings: Finding[]): string {
+  const lines = [`## Gemini run ${date} (${model})`, '']
+  if (findings.length === 0) lines.push('(no findings)')
   else {
     lines.push('| # | node | problem | suggested fix |', '| --- | --- | --- | --- |')
     findings.forEach((f, i) => lines.push(`| ${i + 1} | ${cell(f.node)} | ${cell(f.problem)} | ${cell(f.fix)} |`))
   }
-  lines.push('', '## Decisions', '', '(to be filled in by the author)', '')
-  return lines.join('\n')
+  return lines.join('\n') + '\n'
+}
+
+const DECISIONS = '## Decisions'
+
+/**
+ * The new content of content/reviews/<id>.md. A first run creates the file; later runs insert their section just
+ * before `## Decisions`, so earlier runs and every decision already written are kept.
+ */
+export function updateReviewFile(existing: string | undefined, questId: string, model: string, date: string, findings: Finding[]): string {
+  const run = runSection(model, date, findings)
+  const stub = `${DECISIONS}\n\n(to be filled in by the author)\n`
+  if (existing === undefined || existing.trim() === '') {
+    return [
+      `# AI cross-check: ${questId}`,
+      '',
+      `prompt: content/REVIEWING.md · input: review/${questId}.md · one section per Gemini run (newest last)`,
+      '',
+      'Findings are suggestions only; each one is decided under **Decisions** below (refer to them as <run date> #n).',
+      '',
+      run,
+      stub,
+    ].join('\n')
+  }
+  const at = existing.search(/^## Decisions\s*$/m)
+  if (at < 0) return `${existing.trimEnd()}\n\n${run}\n${stub}`
+  return `${existing.slice(0, at).trimEnd()}\n\n${run}\n${existing.slice(at)}`
 }
 
 /** A short, key-free explanation of an SDK / network error. */

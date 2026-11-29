@@ -1,7 +1,7 @@
-// npm run export-review [questId]: write review/<id>.md (one section per profile) for human / AI review.
+// npm run export-review [questId]: write review/<id>.md (one section per distinct profile table) for human / AI review.
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { exportReviewMarkdown } from '../src/content/review'
+import { exportReviewMarkdownAll } from '../src/content/review'
 import { buildContent, formatIssues } from './lib/pipeline'
 
 const wanted = process.argv[2]
@@ -20,7 +20,7 @@ for (const q of quests) {
     `source file: ${q.file}`,
     '',
     ...(issues.length > 0 ? ['### Validator issues', '', ...formatIssues(issues).map((l) => `- ${l}`), ''] : []),
-    ...[...q.byProfile.values()].map((r) => exportReviewMarkdown(r.quest)),
+    exportReviewMarkdownAll([...q.byProfile.values()].map((r) => r.quest)),
   ].join('\n')
   const out = join('review', `${q.src.id}.md`)
   writeFileSync(out, md)

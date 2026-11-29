@@ -133,19 +133,19 @@ nodes:
       - text: 本当ですね。風も冷たいですね。
         en: It really is. The wind's cold too.
         next: sato_crows
-      - text: そうですね。もうすぐ十二月ですからね。
-        en: It is. It's nearly December, after all.
+      - text: そうですね。すっかり冬ですね。
+        en: It is. It's really winter now.
         next: sato_crows
 
   sato_crows:
     type: choice
     speaker: sato
-    text: それがね、ゆうべ誰かがゴミを出したみたいで、カラスに散らかされちゃったんですよ。
+    text: そうそう、ゆうべ誰かがゴミを出しちゃったみたいで、カラスに散らかされちゃったんですよ。
     source: authored
     hints:
       ja: 昨日の夜にゴミを出した人がいて、カラスがゴミを散らかしました。佐藤さんにやさしく返しましょう。
-      note: ゆうべ＝昨日の夜。「散らかされちゃった」は「散らかす」の受け身「散らかされる」＋「〜てしまった」です。「〜てくださる」は「〜てくれる」のていねいな言い方です。
-      en: Well, it seems someone put their rubbish out last night, and the crows made a mess of it. (Respond kindly.)
+      note: 「そうそう」＝何かを思い出して話し始める時の言葉。ゆうべ＝昨日の夜。「出しちゃった」＝「出してしまった」。「散らかされちゃった」は「散らかす」の受け身「散らかされる」＋「〜てしまった」です。「〜てくださる」は「〜てくれる」のていねいな言い方です。
+      en: Oh, that reminds me — it seems someone went and put their rubbish out last night, and the crows made a mess of it. (Respond kindly.)
     teach: { words: [ゆうべ, カラス, 散らかす] }
     options:
       - text: それで掃除してくださっていたんですね。ありがとうございます。
@@ -195,10 +195,10 @@ nodes:
   sato_rule2:
     type: choice
     speaker: sato
-    text: 収集日の朝、八時までに出してくださいね。地域によってルールが違うので、引っ越してきたばかりの人はよく間違えるんですよ。
+    text: 収集日の朝、８時までに出してくださいね。地域によってルールが違うので、引っ越してきたばかりの人はよく間違えるんですよ。
     source: authored
     hints:
-      ja: ゴミを集める日の朝、八時までに出します。場所によってルールは違います。ルールを守ると伝えましょう。
+      ja: ゴミを集める日の朝、８時までに出します。場所によってルールは違います。ルールを守ると伝えましょう。
       note: 収集日＝ゴミを集めに来る日。「〜によって違う」＝場所や人で変わる。「〜たばかり」＝少し前に〜した。「気をつけます」＝これから注意します。
       en: Please put it out by eight on the morning of collection day. The rules differ from area to area, so people who've just moved here often get it wrong.
     teach: { words: [収集, 地域, 間違える] }
@@ -260,8 +260,9 @@ nodes:
       ja: 出かける時のあいさつで返しましょう。
       note: 「行ってらっしゃい」と言われたら、「行ってきます」と返します。
       en: "Have a good day! (Reply with what you say when you leave: \"I'm off.\")"
-    teach: { words: [行ってらっしゃい, 行ってきます] }
-    accept: [行ってきます, いってきます, はい、行ってきます, はい、いってきます, 行ってまいります, いってまいります]
+    teach: { words: [行ってらっしゃい] }
+    # kana forms (いってきます …) match through each answer's reading, so only kanji forms are listed.
+    accept: [行ってきます, はい、行ってきます, 行ってまいります, はい、行ってまいります, ありがとうございます、行ってきます, ありがとうございます、行ってまいります]
     next: sato_last
 
   # validate warns '"お気" not in dictionary': kuromoji makes お気 one token and JMdict has no
@@ -282,7 +283,7 @@ nodes:
     type: branch
     if: { relationship: sato, gte: 2 }
     then: sato_thanks
-    else: leave
+    else: head_out
 
   sato_thanks:
     type: line
@@ -294,6 +295,17 @@ nodes:
       note: 「気持ちのいい」＝相手をいい気分にする。「ありがとうね」は年上の人がよく使う、親しみのある言い方です。
       en: Thank you for always greeting me so nicely.
     teach: { words: [気持ち] }
+    next: head_out
+
+  head_out:
+    type: line
+    text: 「行ってきます」と軽く頭を下げて、ゴミ置き場を離れた。
+    source: authored
+    hints:
+      ja: 「行ってきます」と言って、おじぎをして、ゴミ置き場から歩き出しました。
+      note: 「行ってきます」＝出かける時のあいさつ。「〜と頭を下げる」＝〜と言いながらおじぎをする。「離れる」＝その場所から行ってしまう。
+      en: With a little bow and an "I'm off," I left the rubbish point.
+    teach: { words: [行ってきます] }
     next: leave
 
   leave:

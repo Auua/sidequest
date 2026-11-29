@@ -59,6 +59,11 @@ describe('day1-morning playthrough', () => {
     })
     step('sato_last', () => r.advance())
     step('sato_thanks', () => r.advance()) // relationship sato = 2 → the thank-you line
+    step('head_out', () => {
+      // 行ってきます is taught from a real line, so its review card has a sentence with furigana
+      expect(r.drainEvents().at(-1)).toMatchObject({ ids: ['word:行ってきます'] })
+      r.advance()
+    })
     step('leave', () => r.advance())
     expect(r.view().kind).toBe('end')
 
@@ -94,10 +99,34 @@ describe('day1-morning playthrough', () => {
     r.choose(0) // sato_work
     expect(r.submit('いってまいります')).toEqual({ correct: true })
     r.advance() // sato_last
+    expect(nodeOf(r)).toBe('head_out')
+    r.advance()
     expect(nodeOf(r)).toBe('leave')
     r.advance()
     expect(r.view().kind).toBe('end')
     expect(r.state.relationships.sato ?? 0).toBe(0)
+  })
+
+  it.each([
+    '行ってきます',
+    'いってきます',
+    'はい、行ってきます',
+    'はい、いってきます',
+    '行ってまいります',
+    'いってまいります',
+    'はい、行ってまいります',
+    'ありがとうございます、行ってきます',
+    'ありがとうございます、行ってまいります',
+    'ありがとうございます。いってまいります！',
+  ])('sato_bye accepts %s', (answer) => {
+    const r = new QuestRunner({ ...quest, start: 'sato_bye' }, fresh())
+    expect(r.submit(answer)).toEqual({ correct: true })
+    expect(nodeOf(r)).toBe('sato_last')
+  })
+
+  it('sato_bye rejects a wrong reply', () => {
+    const r = new QuestRunner({ ...quest, start: 'sato_bye' }, fresh())
+    expect(r.submit('行ってらっしゃい')).toEqual({ correct: false })
   })
 
   it('every speaking node has the full hint ladder and the quest meets the authoring minimums', () => {
