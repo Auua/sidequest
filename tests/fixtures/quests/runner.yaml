@@ -1,0 +1,65 @@
+id: fixture-runner
+title: ランナー
+review: unreviewed
+start: greet
+nodes:
+  greet:
+    type: line
+    speaker: 店員
+    text: いらっしゃいませ。
+    source: authored
+    hints: { ja: こんにちは。, note: 袋です。, en: Welcome. }
+    teach: { words: [いらっしゃる] }
+    next: ask
+  ask:
+    type: input
+    speaker: 店員
+    text: 袋はご利用ですか？
+    source: authored
+    hints: { ja: 袋ですか？, note: 袋です。, en: "Do you need a bag?" }
+    accept: [大丈夫です, いいえ、大丈夫です]
+    next: where
+  where:
+    type: point
+    map: body-front
+    text: どこが痛いですか？
+    source: authored
+    hints: { ja: どこですか？, note: 膝です。, en: Where does it hurt? }
+    accept: [knee-r, knee-l]
+    next: pick
+  pick:
+    type: choice
+    text: 何を買いますか？
+    source: authored
+    hints: { ja: 何ですか？, note: 買います。, en: What will you buy? }
+    options:
+      - text: プリンをください。
+        en: Pudding please.
+        next: gate
+        effects: { flags: { bought_pudding: true }, relationships: { partner: 1 } }
+      - text: どうも。
+        next: gate2
+        etiquette: { ja: 少しカジュアルです。, en: A bit casual. }
+  gate:
+    type: branch
+    if: { flag: bought_pudding, equals: true }
+    then: rel
+    else: bad
+  gate2:
+    type: branch
+    if: { flag: bought_pudding, equals: true }
+    then: bad
+    else: rel
+  rel:
+    type: branch
+    if: { relationship: partner, gte: 1 }
+    then: done
+    else: bad
+  bad:
+    type: line
+    text: だめです。
+    source: authored
+    hints: { ja: だめです。, note: だめです。, en: No. }
+    next: done
+  done:
+    type: end

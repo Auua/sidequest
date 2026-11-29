@@ -1,0 +1,135 @@
+import { beforeAll, describe, expect, it } from 'vitest'
+import { QuestRunner } from '../../src/engine/runner'
+import type { StoryState } from '../../src/engine/story'
+import type { CompiledQuest } from '../../src/content/compiled'
+import { compileFixture, fixtureCtx, readFixture } from '../helpers/compile'
+
+let quest: CompiledQuest
+const fresh = (): StoryState => ({ day: 1, completedToday: [], taughtToday: [], flags: {}, relationships: {}, dayLog: [] })
+const runner = (state = fresh()) => new QuestRunner(quest, state)
+const at = (nodeId: string, state = fresh()) => new QuestRunner({ ...quest, start: nodeId }, state)
+
+beforeAll(async () => {
+  await fixtureCtx()
+  quest = await compileFixture(readFixture('runner'))
+}, 60000)
+
+describe('QuestRunner', () => {
+  it('line -> advance -> next', () => {
+    const r = runner()
+    expect(r.view()).toMatchObject({ kind: 'line', nodeId: 'greet', style: 'speech', speaker: '店員' })
+    r.advance()
+    expect(r.view()).toMatchObject({ kind: 'input', nodeId: 'ask' })
+  })
+
+  it('entering a node with teach emits a teach event; taughtToday is deduped', () => {
+    const state = fresh()
+    const r = runner(state)
+    const ev = r.drainEvents()
+    expect(ev).toHaveLength(1)
+    expect(ev[0]).toMatchObject({ type: 'teach', ids: ['word:いらっしゃる'], en: 'Welcome.', questId: 'fixture-runner' })
+    expect(ev[0]?.sentence.raw).toBe('いらっしゃいませ。')
+    expect(r.drainEvents()).toEqual([])
+    expect(r.state.taughtToday).toEqual(['word:いらっしゃる'])
+    expect(state.taughtToday).toEqual([])
+    const r2 = runner(structuredClone(r.state))
+    expect(r2.drainEvents()).toHaveLength(1)
+    expect(r2.state.taughtToday).toEqual(['word:いらっしゃる'])
+  })
+
+  it('requestHint climbs 1,2,3 and stays at 3', () => {
+    const r = runner()
+    expect(r.hintLevel()).toBe(0)
+    expect([r.requestHint(), r.requestHint(), r.requestHint(), r.requestHint()]).toEqual([1, 2, 3, 3])
+    r.advance()
+    expect(r.hintLevel()).toBe(0)
+  })
+
+  it('choose applies option effects, shows feedback with etiquette, then advances', () => {
+    const r = at('pick')
+    r.choose(0)
+    expect(r.state.flags.bought_pudding).toBe(true)
+    expect(r.state.relationships.partner).toBe(1)
+    expect(r.view().kind).toBe('end')
+
+    const r2 = at('pick')
+    r2.choose(1)
+    expect(r2.view()).toMatchObject({ kind: 'feedback', etiquette: { en: 'A bit casual.' } })
+    r2.advance()
+    expect(r2.view()).toMatchObject({ kind: 'line', nodeId: 'bad' })
+  })
+
+  it('branch on flag and on relationship gte', () => {
+    const a = at('gate', { ...fresh(), flags: { bought_pudding: true }, relationships: { partner: 2 } })
+    expect(a.view().kind).toBe('end')
+    const b = at('gate', fresh())
+    expect(b.view()).toMatchObject({ nodeId: 'bad' })
+    const c = at('rel', { ...fresh(), relationships: { partner: 1 } })
+    expect(c.view().kind).toBe('end')
+    const d = at('rel', fresh())
+    expect(d.view()).toMatchObject({ nodeId: 'bad' })
+  })
+
+  it('submit correct moves on', () => {
+    const r = at('ask')
+    expect(r.submit('だいじょうぶです')).toEqual({ correct: true })
+    expect(r.view()).toMatchObject({ kind: 'point' })
+  })
+
+  it('four wrong answers reveal the answer; advance or typing it moves on', () => {
+    const r = at('ask')
+    const levels: number[] = []
+    for (let i = 0; i < 3; i++) {
+      expect(r.submit('ちがう')).toEqual({ correct: false })
+      levels.push(r.hintLevel())
+    }
+    expect(levels).toEqual([1, 2, 3])
+    const v = r.view()
+    expect(v.kind === 'input' && v.revealed).toBeFalsy()
+    r.submit('ちがう')
+    const v2 = r.view()
+    expect(v2.kind === 'input' && v2.revealed?.raw).toBe('大丈夫です')
+    r.advance()
+    expect(r.view().kind).toBe('point')
+
+    const r2 = at('ask')
+    for (let i = 0; i < 4; i++) r2.submit('ちがう')
+    expect(r2.submit('大丈夫です').correct).toBe(true)
+    expect(r2.view().kind).toBe('point')
+  })
+
+  it('advance on an unrevealed input throws', () => {
+    expect(() => at('ask').advance()).toThrow()
+  })
+
+  it('point node: wrong region climbs hints, accepted moves on, 4th miss reveals region id', () => {
+    const r = at('where')
+    expect(r.submitPoint('head')).toEqual({ correct: false })
+    expect(r.hintLevel()).toBe(1)
+    r.submitPoint('head')
+    r.submitPoint('head')
+    expect(r.hintLevel()).toBe(3)
+    r.submitPoint('head')
+    const v = r.view()
+    expect(v.kind === 'point' && v.revealed).toBe('knee-r')
+    r.advance()
+    expect(r.view().kind).toBe('choice')
+
+    const r2 = at('where')
+    expect(r2.submitPoint('knee-l')).toEqual({ correct: true })
+    expect(r2.view().kind).toBe('choice')
+  })
+
+  it('constructor does not mutate the input state', () => {
+    const state = fresh()
+    const before = structuredClone(state)
+    const r = runner(state)
+    r.advance()
+    r.submit('大丈夫です')
+    expect(state).toEqual(before)
+  })
+
+  it('advance on a choice throws', () => {
+    expect(() => at('pick').advance()).toThrow()
+  })
+})
