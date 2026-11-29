@@ -456,6 +456,10 @@ Quest 1 `day1-morning` (location `home`, 朝) covers: greeting 佐藤さん, rub
 - [ ] **Step 4: Play it** with `npm run dev` (via the `run` skill or a browser). Walk to home, finish the quest, check the furigana, word popup and hints, and finish the bedtime review.
 - [ ] **Step 5: Commit** `content: authoring kit and day 1 morning quest`.
 
+### Task V: Visual style "D" (added 2026-11-29 after Anna approved mockup D)
+
+Restyle the game to the approved mockup D: B+C soft, high contrast. The brief lives in the SDD workspace (`task-V-brief.md`). It covers design tokens as CSS variables, Zen Maru Gothic for Japanese text, DotGothic16 for labels, a white dialogue card with a thick dark frame and hard offset shadow, a yellow name tag, a speaker avatar, teal pill buttons, the HUD day badge, and placeholder tiles regenerated in D's palette. Contrast: body text at least 7:1, furigana and labels at least 4.5:1. No behaviour changes.
+
 ### Tasks 14–17: Remaining Day 1 quests
 
 Each one follows Task 13's steps 1–5 exactly: write → validate with 0 errors → export → AI cross-check saved to `content/reviews/<id>.md` → set `ai-checked` → play in the browser → commit. Each also adds its slot to `day1.yaml`, keeping the order set in Task 13.
