@@ -61,3 +61,7 @@ All items applied.
 - Prices avoid 〜四円 (よえん), which kuromoji would give as よん.
 - Taught compounds that kuromoji splits are merged (エコバッグ, ポイントカード, 千円札, ご褒美). 付ける is not taught: お付け tokenizes as the noun 付け, so the teach check can't see 付ける.
 - Accept lists: the decline answers (point card, warm, bag) and the yes answers (chopsticks) are separate, and the hints say which one the situation wants (no point card, lunch is for later, you need chopsticks, you have an eco bag). Plain いいえ／いえ are accepted for the point card only.
+
+### Controller ruling R18 (2026-11-29): outcome
+- The dessert option 「仕事を頑張ったご褒美に、一つ買っちゃおう。」 used past 頑張った before the work day had started. It is now 「仕事のあとのご褒美に、一つ買っちゃおう。」 (en: "I'll get one as a treat for after work.").
+- The review export now has a `→ next` column for every node, so reviewers can check the flow; REVIEWING.md asks them to check that each line flows naturally into its next.

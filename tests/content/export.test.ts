@@ -30,16 +30,39 @@ describe('exportReviewMarkdown (Review Focus 2)', () => {
     const md = exportReviewMarkdown(await compileFixture(readFixture('runner')))
     const base = md.split('\n').find((l) => l.startsWith('| ask (accept) |'))
     const b1 = md.split('\n').find((l) => l.startsWith('| ask (accept, branch 1) |'))
-    expect(base && cells(base)[7]).toBe('→ where')
+    expect(base && cells(base)[8]).toBe('→ where')
     expect(b1 && cells(b1).slice(2, 4)).toEqual(['お願いします / はい、お願いします', 'おねがいします / はいおねがいします'])
-    expect(b1 && cells(b1)[7]).toBe('→ bad')
+    expect(b1 && cells(b1)[8]).toBe('→ bad')
+  })
+
+  it('has a → next column: lines, points and inputs (with branch targets), choice options and branch nodes', async () => {
+    const lines = exportReviewMarkdown(await compileFixture(readFixture('runner'))).split('\n')
+    const next = (label: string) => {
+      const r = lines.find((l) => l.startsWith(`| ${label} |`))
+      expect(r, label).toBeDefined()
+      return cells(r!)[8]
+    }
+    expect(next('greet')).toBe('→ ask')
+    expect(next('ask')).toBe('→ where; branch 1 → bad; branch 2 → done')
+    expect(next('where')).toBe('→ pick')
+    expect(next('where (accept)')).toBe('→ pick')
+    expect(next('pick')).toBe('')
+    expect(next('pick (1)')).toBe('→ gate')
+    expect(next('pick (2)')).toBe('→ gate2')
+    expect(next('pick (2 etiquette)')).toBe('')
+    expect(next('gate')).toBe('→ rel / else → bad')
+    expect(next('bad')).toBe('→ done')
+    expect(next('done')).toBe('')
+    // the source column holds only the source now
+    expect(cells(lines.find((l) => l.startsWith('| greet |'))!)[7]).toBe('authored')
+    expect(cells(lines.find((l) => l.startsWith('| pick (1) |'))!)[7]).toBe('')
   })
 
   it('shows the overridden reading in the 読み column', async () => {
     const md = exportReviewMarkdown(await compileFixture(yaml))
     const lines = md.split('\n')
     const header = lines.find((l) => l.startsWith('| node'))
-    expect(header && cells(header)).toEqual(['node', 'speaker', '日本語', '読み', 'hints.ja', 'note', 'en', 'source'])
+    expect(header && cells(header)).toEqual(['node', 'speaker', '日本語', '読み', 'hints.ja', 'note', 'en', 'source', '→ next'])
     const row = lines.find((l) => l.startsWith('| hi |'))
     expect(row).toBeDefined()
     const c = cells(row!)
@@ -48,6 +71,7 @@ describe('exportReviewMarkdown (Review Focus 2)', () => {
     expect(c[3]).toBe('こんにちはさむいですね')
     expect(c[6]).toBe("It's cold today.")
     expect(c[7]).toBe('authored')
+    expect(c[8]).toBe('→ done')
   })
 })
 
