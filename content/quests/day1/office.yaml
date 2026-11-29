@@ -1,0 +1,457 @@
+# Day 1, 昼 at the office: an overnight incident on staging, caused by the player's own config change.
+# The player greets 田中先輩, reads the 障害報告 (style: document) to find the environment and the cause,
+# admits the mistake (報連相), asks for a review without interrupting (今お時間よろしいですか), reports at
+# the 朝会 to 山本部長 in 丁寧語＋謙譲語 (〜しております), and answers 部長 with 承知しました／承知いたしました.
+# 田中先輩 speaks casual-polite to the player (a junior); the player speaks です／ます to the 先輩 and calls
+# them 田中さん, as is usual at work. Wrong options loop back with etiquette feedback.
+# Two natural answers → both accepted: 了解しました to 部長 branches to a short self-correction thought,
+# and declining the lunch invitation branches to 田中先輩's "next time".
+# Relationships: tanaka (greeting, admitting the mistake, asking before interrupting),
+#   buchou (山本部長: the register and honesty of the 朝会 report).
+# Flags later quests may read:
+#   fixed_staging_bug:     always true at the end (the evening LINE chat can ask how work went)
+#   ate_lunch_with_tanaka: true if the player accepted the lunch invitation
+id: day1-office
+title: 昼・会社
+review: ai-checked
+start: arrive
+readings:
+  # kuromoji splits these set phrases; merge them so the popup and review card show the whole phrase.
+  お疲れ様: おつかれさま
+  ご苦労様: ごくろうさま
+  朝会: ちょうかい      # many IT companies say あさかい; the note says so
+  ２時: にじ           # kuromoji reads the digit on its own
+  休憩室: きゅうけいしつ
+  # kuromoji misreadings found in the exported 読み column:
+  目下: めした         # read もっか ("at present") otherwise
+  日本: にほん         # kuromoji defaults to にっぽん
+  今: いま             # 今お時間 was read こん (as in 今回)
+  一人: ひとり         # read いちにん otherwise
+  唐揚げ: からあげ     # kuromoji reads 唐 as とう on its own
+  正しく: ただしく     # read まさしく in the mail note otherwise
+  # validate warns '"ステージング" not in dictionary' on report, where_env, review_ok, deployed and report_buchou:
+  # JMdict has no entry for this IT loanword. Kept: ステージング（環境） is what Japanese dev teams call it; the
+  # furigana is plain katakana, only the popup is missing.
+nodes:
+  arrive:
+    type: line
+    text: 会社に着くと、隣の席の田中先輩は、もうパソコンに向かっていた。
+    source: authored
+    hints:
+      ja: 会社に着きました。田中先輩は、もう仕事を始めています。
+      note: 「〜に向かう」＝ここでは、〜の前に座って作業をする。「もう」＝思ったより早く。
+      en: When I got to the office, Tanaka-senpai at the next desk was already at the computer.
+    teach: { words: [隣, 席] }
+    next: greet
+
+  greet:
+    type: choice
+    speaker: tanaka
+    text: あ、{player}さん、おはよう。
+    source: authored
+    hints:
+      ja: 先輩があいさつしました。ていねいに、あいさつを返しましょう。
+      note: 先輩は後輩に「おはよう」と言いますが、後輩は先輩に「おはようございます」と言います。会社によっては、朝でも「お疲れ様です」とあいさつします。
+      en: Oh, good morning.
+    teach: { words: [お疲れ様, ご苦労様] }
+    options:
+      - text: おはようございます。
+        en: Good morning.
+        next: mail
+        effects: { relationships: { tanaka: 1 } }
+      - text: お疲れ様です。
+        en: Hello. (A common office greeting, even in the morning at some companies.)
+        next: mail
+        effects: { relationships: { tanaka: 1 } }
+      - text: ご苦労様です。
+        en: Thanks for your trouble. (Said to people below you.)
+        next: greet
+        effects: { relationships: { tanaka: -1 } }
+        etiquette:
+          ja: 「ご苦労様です」は、ふつう目上の人が目下の人をねぎらう時に使う言葉です。先輩や上司には「お疲れ様です」を使うのが、ビジネスマナーとされています。
+          en: ご苦労様です is usually said by someone higher up to someone below them. Business etiquette says to use お疲れ様です with a senior colleague or your boss.
+
+  mail:
+    type: line
+    text: メールを開くと、夜のうちに障害報告が届いていた。
+    source: authored
+    hints:
+      ja: メールに、システムの問題についての報告が来ていました。
+      note: 「障害」＝ここでは、システムが正しく動かない問題。「〜のうちに」＝〜の間に。
+      en: When I opened my email, an incident report had come in overnight.
+    teach: { words: [障害, 報告] }
+    next: report
+
+  report:
+    type: line
+    style: document
+    text: |-
+      【障害報告】ステージング環境でログインできない
+      発生日時：本日２時ごろ
+      影響範囲：ステージング環境のみ（本番環境への影響なし）
+      事象：ログイン時に「データベースに接続できません」と表示される
+      直前の変更：昨日夕方の設定ファイル変更（担当：{player}）
+      対応状況：原因を調査中
+    source: authored
+    hints:
+      ja: ステージングで、ログインができません。本番は大丈夫です。データベースにつながりません。昨日の夕方、自分が設定ファイルを変えました。
+      note: 「発生」＝起きること。「影響範囲」＝問題が出ている所。「事象」＝起きていること。「接続」＝つなぐこと。「担当」＝その仕事をする人。「調査中」＝今、調べているところ。
+      en: "[Incident report] Can't log in on staging / Started: around 2 a.m. today / Scope: staging only (no impact on production) / Symptom: logging in shows \"Cannot connect to the database\" / Last change: config file change yesterday evening (owner: you) / Status: investigating the cause"
+    teach: { words: [環境, 本番, 影響, 接続, 原因] }
+    next: where_env
+
+  where_env:
+    type: input
+    speaker: tanaka
+    text: 障害報告、見た？ どの環境で起きてるの？
+    source: authored
+    hints:
+      ja: 問題が起きているのは、ステージングですか、本番ですか？
+      note: 「起きてる」は「起きている」の話し言葉です。報告の「影響範囲」を見ましょう。答えは「〜です」と、環境の名前だけで十分です。
+      en: Did you see the incident report? Which environment is it happening in?
+    # kana forms match through each answer's reading, so only kanji forms are listed.
+    accept:
+      - ステージング
+      - ステージングです
+      - ステージング環境
+      - ステージング環境です
+      - ステージングだけです
+      - ステージング環境だけです
+      - ステージングのみです
+      - ステージング環境のみです
+      - はい、ステージングです
+      - はい、ステージング環境です
+      - 見ました、ステージングです
+      - はい、見ました、ステージングです
+      - ステージングで起きてます
+      - ステージングで起きています
+      - ステージング環境で起きています
+      - ステージングです、本番は大丈夫です
+      - ステージングだけで、本番は大丈夫です
+      - ステージングだけで、本番には影響ないです
+      - 本番じゃなくてステージングです
+      - 本番ではなくステージングです
+    next: cause
+
+  cause:
+    type: choice
+    speaker: tanaka
+    text: だよね。本番じゃなくてよかった。じゃあ、まずどこから調べる？
+    source: authored
+    hints:
+      ja: 本番は大丈夫でした。最初に何を調べますか？報告の「直前の変更」を思い出しましょう。
+      note: 「だよね」＝「そうだよね」。「〜じゃなくてよかった」＝〜ではなかったので安心した。「直前」＝すぐ前。
+      en: Right. Good thing it's not production. So, where do we start looking?
+    teach: { words: [確認, デプロイ] }
+    options:
+      - text: 昨日デプロイした設定ファイルを確認します。
+        en: I'll check the config file I deployed yesterday.
+        next: found
+      - text: データベースのサーバーを再起動してみます。
+        en: I'll try restarting the database server.
+        next: cause_wrong
+      - text: 本番環境のログを確認します。
+        en: I'll check the production logs.
+        next: cause_wrong
+
+  cause_wrong:
+    type: line
+    speaker: tanaka
+    text: うーん、その前に、報告の「直前の変更」を見てみて。昨日の夕方に設定を変えてから、エラーが出てるよね。
+    source: authored
+    hints:
+      ja: 先に、昨日変えた設定を調べたほうがいいです。
+      note: 「その前に」＝それをする前に。「〜てみて」＝ためしに〜して（やわらかいお願い）。「〜てから」＝〜したあとで。
+      en: Hmm, before that, look at "last change" in the report. The errors started after the settings were changed yesterday evening, right?
+    next: cause
+
+  found:
+    type: line
+    text: 設定ファイルを開くと、データベースの接続先が一文字だけ間違っていた。……自分のミスだ。
+    source: authored
+    hints:
+      ja: 設定ファイルに、間違いがありました。間違えたのは自分です。
+      note: 「接続先」＝つなぐ相手（ここでは、データベースのサーバー）。「〜だけ」＝それ以上はない。「ミス」＝まちがい。
+      en: "I opened the config file: the database host was wrong by a single character. ...My mistake."
+    teach: { words: [間違う, ミス] }
+    next: admit
+
+  admit:
+    type: choice
+    text: 田中先輩に、どう伝えよう？
+    source: authored
+    hints:
+      ja: 自分のミスです。先輩に、正直に言いましょう。
+      note: 報連相（報告・連絡・相談）は、日本の職場でとても大切です。悪いニュースほど、早く伝えます。職場では、先輩を「田中さん」のように「さん」で呼ぶのが一般的です。
+      en: How should I tell Tanaka-senpai?
+    teach: { words: [伝える] }
+    options:
+      - text: 田中さん、原因がわかりました。昨日の私の設定ミスです。すみません。
+        en: Tanaka-san, I found the cause. It was my config mistake yesterday. Sorry.
+        next: tanaka_ok
+        effects: { relationships: { tanaka: 1 } }
+      - text: （黙って直して、何も言わないでおく）
+        en: (Quietly fix it and say nothing)
+        next: admit
+        effects: { relationships: { tanaka: -1 } }
+        etiquette:
+          ja: 日本の職場では「報連相」が大切にされています。自分のミスでも、わかった時点ですぐに報告するのが基本です。黙って直すと、あとでわかった時に信頼を失ってしまいます。
+          en: Japanese workplaces value 報連相 (report, inform, consult). Even when it's your own mistake, the rule is to report it as soon as you know. Fixing it quietly costs you trust when it comes out later.
+
+  tanaka_ok:
+    type: line
+    speaker: tanaka
+    text: 正直に言ってくれてありがとう。早めにわかってよかったよ。直したらプルリク出して。レビューするから。
+    source: authored
+    hints:
+      ja: 言ってくれて、ありがとう。直したら、チェックをお願いしてね。先輩が見ます。
+      note: 「〜てくれて」＝相手が自分のために〜して。「プルリク」＝プルリクエスト。コードの変更を見てもらうためのお願い。「レビュー」＝コードをチェックすること。
+      en: Thanks for being honest. Good thing we found out early. Once it's fixed, open a pull request. I'll review it.
+    teach: { words: [正直, レビュー] }
+    next: pr_sent
+
+  pr_sent:
+    type: line
+    text: 接続先を直して、プルリクを出した。田中先輩はヘッドホンをして、何かに集中している。
+    source: authored
+    hints:
+      ja: 間違いを直して、プルリクを出しました。先輩は今、忙しそうです。
+      note: 「集中する」＝一つのことだけを一生懸命する。
+      en: I fixed the database host and opened a pull request. Tanaka-senpai has headphones on and is concentrating on something.
+    teach: { words: [集中] }
+    next: ask_review
+
+  ask_review:
+    type: choice
+    text: レビューをお願いしたいけど、どうしよう？
+    source: authored
+    hints:
+      ja: 先輩は集中しています。話しかける前に、今いいかどうか聞きましょう。
+      note: 忙しそうな人に話しかける時は、先に「今お時間よろしいですか」「今ちょっといいですか」と聞きます。チャットで「お手すきの時に、レビューをお願いします」と送るのもよくあります。
+      en: I'd like to ask for a review, but how?
+    teach: { words: [よろしい] }
+    options:
+      - text: （手が止まるのを待って）田中さん、今お時間よろしいですか？
+        en: (Wait until they pause) Tanaka-san, do you have a moment?
+        next: review_ok
+        effects: { relationships: { tanaka: 1 } }
+      - text: （手が止まるのを待って）田中さん、今ちょっといいですか？
+        en: (Wait until they pause) Tanaka-san, got a minute?
+        next: review_ok
+        effects: { relationships: { tanaka: 1 } }
+      - text: （肩をたたいて）田中さん、プルリク出したので、すぐ見てください！
+        en: (Tap their shoulder) Tanaka-san, I opened the PR, look at it right now!
+        next: ask_review
+        effects: { relationships: { tanaka: -1 } }
+        etiquette:
+          ja: 集中している人の作業を急に止めると、失礼に感じられることがあります。急ぎの時でも、まず「今お時間よろしいですか」と聞いてから用件を言うと、ていねいです。
+          en: Suddenly breaking into someone's focused work can come across as rude. Even when it's urgent, first ask 今お時間よろしいですか (do you have a moment?), then say what you need.
+
+  review_ok:
+    type: line
+    speaker: tanaka
+    text: うん、いいよ。……修正、問題なさそうだね。承認しておいたから、ステージングにデプロイして大丈夫。朝会で部長にも報告しておいてね。
+    source: authored
+    hints:
+      ja: 先輩がチェックしました。大丈夫です。ステージングに出していいです。朝のミーティングで、部長にも話してください。
+      note: 「承認」＝いいと認めること（ここでは、プルリクを「これでいい」と認めること）。「〜ておく」＝前もって〜する。「朝会」＝朝の短いミーティング。「あさかい」と読む会社もあります。
+      en: Sure. ...The fix looks fine. I've approved it, so go ahead and deploy to staging. And report it to the department head at the stand-up too, okay?
+    teach: { words: [修正, 承認, 朝会] }
+    next: deployed
+
+  deployed:
+    type: line
+    text: ステージングにデプロイすると、ログインできるようになった。ちょうど朝会の時間だ。
+    source: authored
+    hints:
+      ja: 直したものを出したら、ログインできました。今から、朝のミーティングです。
+      note: 「〜ようになる」＝前はできなかったことが、できるようになる。「ちょうど」＝ぴったり。
+      en: Once I deployed to staging, logging in worked again. And it's just time for the stand-up.
+    next: report_buchou
+
+  # The 部長's opening line is the choice's text, so it stays on screen while the player picks the report.
+  report_buchou:
+    type: choice
+    speaker: yamamoto
+    text: おはようございます。では、朝会を始めます。{player}さんから、お願いします。
+    source: authored
+    hints:
+      ja: 朝のミーティングが始まりました。最初に話すのは自分です。何が起きたか、今どうなっているかを、ていねいに話しましょう。
+      note: 部長には丁寧語と謙譲語を使います。「〜しております」は「〜しています」のていねいな言い方です。悪いニュースは、最初に伝えます。
+      en: Good morning. Let's start the stand-up. You first, please.
+    teach: { words: [発生, 復旧, 先ほど, 現在] }
+    options:
+      - text: 昨日の私の設定ミスで、ステージング環境で障害が発生しておりました。先ほど修正をデプロイし、現在は復旧しております。本番環境への影響はありません。申し訳ありませんでした。
+        en: Because of my config mistake yesterday, there was an incident on staging. I deployed a fix a little while ago, and it's back up now. Production wasn't affected. I'm very sorry.
+        next: buchou_ack
+        effects: { relationships: { buchou: 1 } }
+      - text: あ、ステージングでちょっとバグってたんですけど、もう直しました。
+        en: Oh, staging was kind of buggy, but I fixed it already.
+        next: report_buchou
+        effects: { relationships: { buchou: -1 } }
+        etiquette:
+          ja: 部長への報告には、丁寧語と謙譲語を使います。「バグってた」はくだけた言い方です。また、何が起きたか、原因、今の状況を、はっきり伝えましょう。
+          en: Use polite and humble language (丁寧語・謙譲語) when reporting to the department head. バグってた is slangy. Also say clearly what happened, the cause and where things stand now.
+      - text: 昨日に引き続き、ログイン機能の開発を進めております。特に問題はございません。
+        en: I'm continuing yesterday's work on the login feature. There are no particular issues.
+        next: report_buchou
+        effects: { relationships: { buchou: -1 } }
+        etiquette:
+          ja: 朝会では、悪いニュースほど先に報告します（報連相）。もう直っていても、障害があったことは部長に伝えるべきです。隠すと、あとで信頼を失います。
+          en: At a stand-up, bad news comes first (報連相). Even when it's already fixed, the department head needs to know there was an incident. Hiding it costs trust later.
+      - text: 設定を修正させていただき、デプロイさせていただきました。
+        en: I humbly took the liberty of fixing the config and humbly deployed it.
+        next: report_buchou
+        etiquette:
+          ja: 「〜させていただく」は、相手の許可をもらって何かをする時の言い方です（例：「明日、休ませていただけますか」）。自分の仕事の報告に何度も使うと、回りくどく聞こえます。「修正して、デプロイしました」で十分です。それに、何が起きたのかが伝わっていません。
+          en: 〜させていただく is for doing something with the other person's permission (e.g. 明日、休ませていただけますか). Using it again and again for your own work sounds roundabout; 修正して、デプロイしました is enough. And this doesn't say what actually happened.
+
+  buchou_ack:
+    type: input
+    speaker: yamamoto
+    text: わかりました。早めに報告してくれて助かります。本番に反映する前に、確認の手順を田中さんと見直しておいてください。
+    source: authored
+    hints:
+      ja: 部長は「わかった」と言いました。それから、田中さんと、チェックのやり方をもう一度考えてください、と言いました。返事をしましょう。
+      note: 「助かります」＝ありがたいです。「反映する」＝変更を本番に入れる。「見直す」＝もう一度よく見て、直す所を探す。部長への返事は「承知しました」「承知いたしました」がていねいです。
+      en: Understood. Reporting it early really helps. Before you roll it out to production, please go over the check procedure with Tanaka-san.
+    teach: { words: [反映, 手順, 見直す, 承知] }
+    accept:
+      - 承知しました
+      - 承知いたしました
+      - はい、承知しました
+      - はい、承知いたしました
+      - 承知しました、見直しておきます
+      - 承知いたしました、見直しておきます
+      - 承知しました、田中さんと見直します
+      - 承知しました、ありがとうございます
+      - 承知いたしました、ありがとうございます
+      - かしこまりました
+      - はい、かしこまりました
+      - わかりました
+      - はい、わかりました
+      - わかりました、見直しておきます
+      - はい
+      - はい、見直しておきます
+      - 見直しておきます
+      - 田中さんと見直します
+      - はい、田中さんと見直します
+      - はい、田中さんと確認します
+      - はい、そうします
+      - ありがとうございます、承知しました
+    next: work_after
+    branches:
+      - accept: [了解しました, はい、了解しました, 了解です, はい、了解です, 了解しました、見直しておきます]
+        next: ryoukai
+
+  ryoukai:
+    type: line
+    text: ……あ、部長には「了解しました」より「承知しました」のほうがよかったかな。
+    source: authored
+    hints:
+      ja: 部長には、「承知しました」のほうがていねいです。
+      note: 「了解しました」は同僚にはよく使いますが、目上の人に使うと失礼だと感じる人もいます。「承知しました」なら安心です。
+      en: ...Oh, with the department head, 承知しました might have been better than 了解しました.
+    teach: { words: [了解] }
+    next: work_after
+
+  work_after:
+    type: line
+    text: 朝会のあとは、田中先輩と確認の手順を見直した。気がつくと、もうお昼だ。
+    source: authored
+    hints:
+      ja: ミーティングのあと、先輩とチェックのやり方を考えました。もう昼ご飯の時間です。
+      note: 「気がつくと」＝ふと見ると、いつの間にか。「手順」＝やり方の順番。
+      en: After the stand-up, I went over the check procedure with Tanaka-senpai. Before I knew it, it was lunchtime.
+    next: lunch
+
+  lunch:
+    type: input
+    speaker: tanaka
+    text: お昼一緒に食べない？
+    source: tatoeba:226818
+    hints:
+      ja: 一緒に昼ご飯を食べようと、さそっています。「はい」と答えましょう。
+      note: 「〜ない？」は、さそう時のくだけた言い方です。先輩には「はい、ぜひ」「いいですね」などと答えます。断る時は「すみません、今日はちょっと…」がやわらかいです。
+      en: Want to have lunch together?
+    teach: { words: [一緒] }
+    accept:
+      - はい
+      - はい、ぜひ
+      - ぜひ
+      - ぜひお願いします
+      - はい、お願いします
+      - お願いします
+      - いいですね
+      - はい、いいですね
+      - いいですね、ぜひ
+      - 食べましょう
+      - はい、食べましょう
+      - 一緒に食べましょう
+      - はい、一緒に食べましょう
+      - いいですね、食べましょう
+      - はい、食べます
+      - 食べます
+      - 行きます
+      - はい、行きます
+    next: lunch_yes
+    branches:
+      # 大丈夫です is left out of both lists: to an invitation it can mean either "I'm fine (no thanks)" or "I'm free".
+      - accept: [すみません、今日はちょっと, 今日はちょっと, すみません、また今度, また今度お願いします, すみません、また今度お願いします, すみません、今日はやめておきます, 今日はやめておきます, すみません、今日は一人で食べます]
+        next: lunch_no
+
+  lunch_yes:
+    type: line
+    speaker: tanaka
+    text: よかった。じゃあ、休憩室に行こう。
+    source: authored
+    hints:
+      ja: よかった。じゃあ、休む部屋に行きましょう。
+      note: 「休憩室」＝会社で休んだり、ご飯を食べたりする部屋。「行こう」は「行きましょう」のくだけた言い方です。
+      en: Great. Let's go to the break room, then.
+    teach: { words: [休憩室] }
+    effects: { flags: { ate_lunch_with_tanaka: true } }
+    next: pudding_gate
+
+  pudding_gate:
+    type: branch
+    if: { flag: bought_pudding }
+    then: pudding
+    else: lunch_end
+
+  pudding:
+    type: line
+    speaker: tanaka
+    text: あ、それ、コンビニの新しいプリンでしょ？ 私も気になってたんだ。
+    source: authored
+    hints:
+      ja: 先輩も、そのプリンを食べてみたかったそうです。
+      note: 「〜でしょ？」＝「〜でしょう？」のくだけた言い方（たしかめる時）。「気になる」＝ここでは、ちょっと興味がある。「〜てた」＝「〜ていた」。
+      en: Oh, that's the new pudding from the konbini, isn't it? I've been curious about it too.
+    next: lunch_end
+
+  lunch_no:
+    type: line
+    speaker: tanaka
+    text: そっか。じゃあ、また今度ね。
+    source: authored
+    hints:
+      ja: わかった。また別の日にね。
+      note: 「そっか」＝「そうか」のくだけた言い方。「今度」＝次の機会。
+      en: Okay. Next time, then.
+    next: lunch_end
+
+  lunch_end:
+    type: line
+    text: 唐揚げ弁当を食べながら、やっと少しほっとした。朝はどうなるかと思ったけど、何とかなってよかった。
+    source: authored
+    hints:
+      ja: お弁当を食べて、安心しました。朝は心配でしたが、問題は解決しました。
+      note: 「ほっとする」＝安心する。「どうなるかと思った」＝とても心配した。「何とかなる」＝最後は、なんとかうまくいく。
+      en: Eating my karaage bento, I finally relaxed a little. This morning I wondered how things would turn out, but I'm glad it worked out.
+    teach: { words: [ほっと, 何とか] }
+    effects: { flags: { fixed_staging_bug: true } }
+    next: done
+
+  done:
+    type: end
