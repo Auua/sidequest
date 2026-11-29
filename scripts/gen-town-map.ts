@@ -1,6 +1,7 @@
 // Builds public/maps/town.json (Tiled JSON) from the ASCII layout below.
 // Legend: . grass, # path, H/K/O/S walls (home/konbini/office/super),
 // h/k/o/s door = trigger (door tile sits in `ground`, so it is walkable), @ spawn.
+// Layers: ground, buildings (collision), outline (2px frame on building outer edges), triggers.
 import { mkdirSync, writeFileSync } from 'node:fs'
 
 const LAYOUT = [
@@ -26,31 +27,58 @@ const LAYOUT = [
   '..............................',
 ]
 const W = 30, H = LAYOUT.length
-const GRASS = 1, PATH = 2, DOOR = 3
-const WALL: Record<string, number> = { H: 4, K: 5, O: 6, S: 7 }
-const ROOF: Record<string, number> = { H: 9, K: 10, O: 11, S: 12 }
+// GIDs = tileset index + 1 (see gen-placeholder-tiles.ts for the tileset layout).
+const GRASS = 1, PATH = 2
+const BUILDING = ['H', 'K', 'O', 'S'] as const
+const DOOR = 3, WALL = 9, WINDOW = 13, ROOF = 17, SIGN = 21, OUTLINE = 25
+/** Konbini shop-sign row, counted from the roof row. */
+const SIGN_ROW: Record<string, number> = { K: 1 }
+// Window rows, counted from the roof row (0); windows sit on every other column (1, 3, 5, …).
+const WINDOW_ROWS: Record<string, number[]> = { H: [2], K: [2], O: [1, 2], S: [2] }
 const LOC: Record<string, string> = { h: 'home', k: 'konbini', o: 'office', s: 'super' }
 
-const ground: number[] = [], buildings: number[] = []
+/** Building letter owning a cell (its walls/roof or its door), or undefined for open ground. */
+const owner = (x: number, y: number): string | undefined => {
+  const ch = LAYOUT[y]?.[x]
+  if (!ch) return undefined
+  const up = ch.toUpperCase()
+  return (BUILDING as readonly string[]).includes(up) ? up : undefined
+}
+const top: Record<string, { x: number; y: number }> = {}
+LAYOUT.forEach((row, y) => [...row].forEach((_, x) => {
+  const b = owner(x, y)
+  if (b && !top[b]) top[b] = { x, y }
+}))
+
+const ground: number[] = [], buildings: number[] = [], outline: number[] = []
 const objects: object[] = []
 let id = 1
 LAYOUT.forEach((row, y) => {
   if (row.length !== W) throw new Error(`row ${y} has width ${row.length}`)
   ;[...row].forEach((ch, x) => {
-    let g = GRASS, b = 0
+    let g = GRASS, b = 0, o = 0
+    const own = owner(x, y)
     if (ch === '#' || ch === '@') g = PATH
-    else if (WALL[ch]) {
-      b = LAYOUT[y - 1]?.[x] === ch ? WALL[ch]! : ROOF[ch]!
-    } else if (LOC[ch]) {
-      g = DOOR
-      objects.push({
-        id: id++, name: LOC[ch], type: 'trigger', point: true, x: x * 16 + 8, y: y * 16 + 8,
-        properties: [{ name: 'location', type: 'string', value: LOC[ch] }],
-      })
+    if (own) {
+      const i = BUILDING.indexOf(own as (typeof BUILDING)[number])
+      const rx = x - top[own]!.x, ry = y - top[own]!.y
+      if (LOC[ch]) {
+        g = DOOR + i // door tile sits in `ground`, so it is walkable
+        objects.push({
+          id: id++, name: LOC[ch], type: 'trigger', point: true, x: x * 16 + 8, y: y * 16 + 8,
+          properties: [{ name: 'location', type: 'string', value: LOC[ch] }],
+        })
+      } else if (ry === 0) b = ROOF + i
+      else if (SIGN_ROW[own] === ry) b = SIGN
+      else b = (WINDOW_ROWS[own]!.includes(ry) && rx % 2 === 1 ? WINDOW : WALL) + i
+      // Outline only on the building's outer edges: 1 top, 2 right, 4 bottom, 8 left.
+      const mask = (owner(x, y - 1) !== own ? 1 : 0) | (owner(x + 1, y) !== own ? 2 : 0) | (owner(x, y + 1) !== own ? 4 : 0) | (owner(x - 1, y) !== own ? 8 : 0)
+      if (mask) o = OUTLINE + mask
     }
     if (ch === '@') objects.push({ id: id++, name: 'spawn', type: 'spawn', point: true, x: x * 16 + 8, y: y * 16 + 8 })
     ground.push(g)
     buildings.push(b)
+    outline.push(o)
   })
 })
 const tl = (lid: number, name: string, data: number[]) => ({
@@ -58,15 +86,16 @@ const tl = (lid: number, name: string, data: number[]) => ({
 })
 const map = {
   type: 'map', version: '1.10', tiledversion: '1.10.0', orientation: 'orthogonal', renderorder: 'right-down',
-  width: W, height: H, tilewidth: 16, tileheight: 16, infinite: false, nextlayerid: 4, nextobjectid: id,
+  width: W, height: H, tilewidth: 16, tileheight: 16, infinite: false, nextlayerid: 5, nextobjectid: id,
   layers: [
     tl(1, 'ground', ground),
     tl(2, 'buildings', buildings),
+    tl(4, 'outline', outline),
     { id: 3, name: 'triggers', type: 'objectgroup', draworder: 'topdown', x: 0, y: 0, opacity: 1, visible: true, objects },
   ],
   tilesets: [{
-    firstgid: 1, name: 'placeholder', image: '../assets/tiles/placeholder.png', imagewidth: 128, imageheight: 32,
-    tilewidth: 16, tileheight: 16, tilecount: 16, columns: 8, margin: 0, spacing: 0,
+    firstgid: 1, name: 'placeholder', image: '../assets/tiles/placeholder.png', imagewidth: 128, imageheight: 80,
+    tilewidth: 16, tileheight: 16, tilecount: 40, columns: 8, margin: 0, spacing: 0,
   }],
 }
 mkdirSync('public/maps', { recursive: true })

@@ -2,6 +2,7 @@ import Phaser from 'phaser'
 import { bus } from './bus'
 import { shouldHandleKey, shouldPreventDefault } from './keys'
 import { dirDelta, stepTarget, type Dir, type Pos } from './grid'
+import { coverZoom } from './viewport'
 
 const TILE = 16
 const FRAME = 0x2a2440
@@ -48,6 +49,7 @@ export class TownScene extends Phaser.Scene {
     const ts = map.addTilesetImage('placeholder', 'tiles')!
     map.createLayer('ground', ts)
     this.buildings = map.createLayer('buildings', ts)!
+    map.createLayer('outline', ts) // building outlines on outer edges only (no seams between tiles)
 
     // Player: frame-outlined silhouette, dark hair, face, teal shirt (visual direction D).
     const g = this.make.graphics({ x: 0, y: 0 }, false)
@@ -88,7 +90,15 @@ export class TownScene extends Phaser.Scene {
     })
 
     this.player = this.add.image(this.pos.x * TILE + 8, this.pos.y * TILE + 8, 'player').setDepth(5)
-    this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels).startFollow(this.player, true)
+    const cam = this.cameras.main
+    cam.setBounds(0, 0, map.widthInPixels, map.heightInPixels).startFollow(this.player, true)
+    // Whole-number zoom that covers the window; recomputed when the window (and so the RESIZE canvas) changes.
+    const fit = (size: Phaser.Structs.Size = this.scale.gameSize) => {
+      cam.setSize(size.width, size.height)
+      cam.setZoom(coverZoom(size.width, size.height, map.widthInPixels, map.heightInPixels))
+    }
+    fit()
+    this.scale.on(Phaser.Scale.Events.RESIZE, fit)
 
     const kb = this.input.keyboard!
     const K = Phaser.Input.Keyboard.KeyCodes
@@ -105,6 +115,7 @@ export class TownScene extends Phaser.Scene {
     bus.on('markers', this.onMarkers)
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       window.removeEventListener('keydown', this.onKeyDown)
+      this.scale.off(Phaser.Scale.Events.RESIZE, fit)
       bus.off('ui-open', this.onOpen)
       bus.off('ui-close', this.onClose)
       bus.off('markers', this.onMarkers)
