@@ -5,6 +5,13 @@ import { dirDelta, stepTarget, type Dir, type Pos } from './grid'
 
 const TILE = 16
 const FRAME = 0x2a2440
+
+/** Resolves true once DotGothic16 is loaded; false where document.fonts is missing or the load fails. */
+function pixelFontReady(): Promise<boolean> {
+  const fonts = typeof document !== 'undefined' ? document.fonts : undefined
+  if (!fonts?.load) return Promise.resolve(false)
+  return fonts.load("14px 'DotGothic16'", '！').then((faces) => faces.length > 0, () => false)
+}
 const STEP_MS = 120
 
 export class TownScene extends Phaser.Scene {
@@ -51,8 +58,6 @@ export class TownScene extends Phaser.Scene {
     g.fillStyle(0x128a7d).fillRect(4, 9, 8, 5)
     g.generateTexture('player', TILE, TILE)
     g.destroy()
-    // DotGothic16 for the marker if the web font is ready, else a bold fallback.
-    const pixelFont = typeof document !== 'undefined' && document.fonts?.check('14px DotGothic16')
 
     for (const o of map.getObjectLayer('triggers')?.objects ?? []) {
       const tx = Math.floor((o.x ?? 0) / TILE), ty = Math.floor((o.y ?? 0) / TILE)
@@ -65,14 +70,22 @@ export class TownScene extends Phaser.Scene {
         box.fillStyle(FRAME, 0.35).fillRoundedRect(-5, -6, 12, 14, 3)
         box.fillStyle(0xffd23f).fillRoundedRect(-6, -7, 12, 14, 3)
         box.lineStyle(2, FRAME).strokeRoundedRect(-6, -7, 12, 14, 3)
-        const mark = this.add.text(0, 0, '！', {
-          fontFamily: pixelFont ? 'DotGothic16' : 'sans-serif', fontStyle: pixelFont ? 'normal' : 'bold', fontSize: '11px', color: '#2a2440',
-        }).setOrigin(0.5).setResolution(3)
-        const t = this.add.container(tx * TILE + 8, ty * TILE - 8, [box, mark]).setDepth(10).setVisible(false)
+        const t = this.add.container(tx * TILE + 8, ty * TILE - 8, [box]).setDepth(10).setVisible(false)
         this.tweens.add({ targets: t, y: t.y - 4, duration: 400, yoyo: true, repeat: -1 })
         this.marks.set(loc, t)
       }
     }
+
+    // Phaser rasterizes text once, so the 「！」 glyph is added only after DotGothic16 has loaded
+    // (fonts.check() can report true before the face is ready). Markers start hidden, so nothing flashes.
+    void pixelFontReady().then((loaded) => {
+      for (const c of this.marks.values()) {
+        if (!c.scene) continue // scene shut down meanwhile
+        c.add(this.add.text(0, 0, '！', {
+          fontFamily: "'DotGothic16', sans-serif", fontStyle: loaded ? 'normal' : 'bold', fontSize: '11px', color: '#2a2440',
+        }).setOrigin(0.5).setResolution(3))
+      }
+    })
 
     this.player = this.add.image(this.pos.x * TILE + 8, this.pos.y * TILE + 8, 'player').setDepth(5)
     this.cameras.main.setBounds(0, 0, map.widthInPixels, map.heightInPixels).startFollow(this.player, true)

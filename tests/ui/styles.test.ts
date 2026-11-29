@@ -98,4 +98,15 @@ describe('visual direction D tokens (soft pixel, high contrast)', () => {
     expect(f).toMatch(/border:\s*3px solid var\(--frame\)/)
     expect(f).toMatch(/border-radius:\s*999px/)
   })
+  it.each(['.next', '.submit', '.hint', '.option', '.review-grades .option', '.hud-menu', '.ql-choice', ".ql-choice[aria-pressed='true']", '.ng-choice', '.wp-grammar', '.tts'])(
+    '%s keeps the frame halo on :focus-visible (a later rule with its own box-shadow must not win)',
+    (sel) => {
+      const all = [...css.matchAll(/(?:^|\n)([^{}\n]+)\{([^}]*)\}/g)].map((m) => ({ sels: m[1]!.split(',').map((x) => x.trim()), body: m[2]!, at: m.index }))
+      const focus = all.filter((r) => r.sels.includes(`${sel}:focus-visible`) && /box-shadow:[^;]*0 0 0 6px var\(--frame\)/.test(r.body) && /outline:\s*3px solid var\(--accent\)/.test(r.body))
+      expect(focus.length, `no ${sel}:focus-visible halo rule`).toBeGreaterThan(0)
+      const lastFocus = Math.max(...focus.map((r) => r.at))
+      // Same-specificity rules for the control that set box-shadow must come before the focus rule.
+      for (const r of all) if (r.sels.includes(sel) && /box-shadow/.test(r.body)) expect(r.at).toBeLessThan(lastFocus)
+    },
+  )
 })
