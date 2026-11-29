@@ -152,6 +152,11 @@ describe('day1-super playthrough', () => {
     ['meat_order', 'ぶたにくをにひゃくぐらむください', 'meat_weigh'],
     ['meat_order', '豚肉を二百グラムください', 'meat_weigh'],
     ['meat_weigh', '200グラムでお願いします', 'meat_less'],
+    // fix round 1 additions
+    ...['卵どこにありますか', 'すみません、卵どこにありますか', '卵はどこでしょうか', 'すみません、卵はどこでしょうか', '卵売り場はどこにありますか', '卵はどこで売っていますか', '玉子はどこですか', '玉子はどこにありますか'].map((a) => ['eggs_where', a, 'aisle']),
+    ...['もう少し減らしてください', 'すみません、２００グラムにしてください', '２００グラムにしてもらえませんか', '少なめにしてください'].map((a) => ['meat_weigh', a, 'meat_less']),
+    ['meat_weigh', 'はい、結構です', 'meat_done'],
+    ...['豚肉の薄切りを２００グラム', '豚肉２００グラム', '２００グラムの豚肉をください', '豚肉２００ｇください', '豚肉の薄切りを２００ｇください'].map((a) => ['meat_order', a, 'meat_weigh']),
   ])('%s accepts %s', (id, answer, next) => {
     const r = start(id)
     expect(r.submit(answer)).toEqual({ correct: true })
@@ -199,9 +204,18 @@ describe('day1-super playthrough', () => {
     expect(textReading('self_bag', '方')).toBe('かた') // ご購入の方 = customers, not ほう
     expect(textReading('eggs_where', '品出し')).toBe('しなだし')
     expect(textReading('enter', '晩ご飯')).toBe('ばんごはん')
+    const eggs = quest.nodes.eggs
+    if (eggs?.type !== 'line') throw new Error('eggs is not a line')
+    expect(eggs.hints.note.tokens.find((k) => k.surface === '鶏')?.reading).toBe('とり')
     const enter = quest.nodes.enter
     if (enter?.type !== 'line') throw new Error('enter is not a line')
     expect(enter.hints.note.tokens.find((k) => k.surface === '日本')?.reading).toBe('にほん')
+  })
+
+  it('the pudding was kept in the office fridge (consistent with the konbini and office quests)', () => {
+    const n = quest.nodes.pudding_have
+    if (n?.type !== 'line') throw new Error('pudding_have is not a line')
+    expect(n.text.raw).toContain('会社の冷蔵庫')
   })
 
   it('day1.yaml plays the supermarket after the office, then cooking', () => {

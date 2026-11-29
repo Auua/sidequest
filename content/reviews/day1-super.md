@@ -37,3 +37,18 @@ With both findings applied: `review: ai-checked`.
   - 「２００グラムください」 without the meat is rejected, because it doesn't say what to weigh.
   - The self-checkout line now says 「枚数をお選びください」, which is the usual machine wording. It was changed after the export that Gemini saw.
 
+
+### Code review round 1 (controller, 2026-11-29): outcome
+These came from the controller's code review, not from Gemini. All items were applied, and Gemini was not re-run.
+- **eggs_where:** added 卵どこにありますか, すみません、卵どこにありますか, 卵はどこでしょうか, すみません、卵はどこでしょうか, 卵売り場はどこにありますか, 卵はどこで売っていますか, 玉子はどこですか and 玉子はどこにありますか.
+- **meat_order:** added 豚肉の薄切りを２００グラム, 豚肉２００グラム, ２００グラムの豚肉をください, 豚肉２００ｇください and 豚肉の薄切りを２００ｇください.
+- **meat_weigh:**
+  - Added to the base list: はい、結構です.
+  - Added to the "less" branch: もう少し減らしてください, すみません、２００グラムにしてください, ２００グラムにしてもらえませんか and 少なめにしてください.
+- **M2:** the eggs note now says 「１パック」は「ひとパック」とも「いちパック」とも読みます.
+- **M3:** 精肉 is now explained as 食べるために切り分けた生の肉（牛・豚・鶏など）. Added `鶏: とり`, because it was read にわとり.
+- **M4:** the meat_order note now gives the pattern 「物＋を＋数＋助数詞＋ください」.
+- **M5:** g-counters now says 重さは単位の「〜グラム」を使います.
+- **M6:** pudding continuity. pudding_have now says the pudding was kept in the office fridge and brought along on the way home: 「朝コンビニで買ったプリンを、まだ食べていなかった。会社の冷蔵庫に入れておいて、帰りに持ってきたんだ。」 This fits the konbini (for after work) and the office (田中先輩 sees it in the bag at lunch).
+- **M7:** the self-checkout line now says 「商品のバーコードをスキャンしてください。」. The teach word is スキャン instead of 読み取る.
+- **M8:** skipped. The aisle accept list already covers the natural "I'll go myself" replies; ambiguous ones stay out on purpose.

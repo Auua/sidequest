@@ -140,7 +140,18 @@ describe('day1-cooking playthrough', () => {
     expect(start(id).submit(answer)).toEqual({ correct: false })
   })
 
-  it.each([['season', '大さじ3'], ['season', '45ml'], ['season', 'おおさじさん'], ['gochiso', 'ご馳走様でした']])('%s accepts %s', (id, answer) => {
+  it.each([
+    ['season', '大さじ3'],
+    ['season', '45ml'],
+    ['season', 'おおさじさん'],
+    ['season', '大さじ３杯入れる'],
+    ['itadaki', '頂きます'],
+    ['itadaki', '頂きまーす'],
+    ['itadaki', '頂きます、おいしそう'],
+    ['gochiso', 'ご馳走様でした'],
+    ['gochiso', 'ご馳走様'],
+    ['gochiso', 'ご馳走さま'],
+  ])('%s accepts %s', (id, answer) => {
     expect(start(id).submit(answer)).toEqual({ correct: true })
   })
 
@@ -190,5 +201,9 @@ describe('day1-cooking playthrough', () => {
     if (phone?.type !== 'choice') throw new Error('phone is not a choice')
     expect(reading(phone.options[1]?.etiquette?.ja, '立て箸')).toBe('たてばし')
     expect(reading(phone.options[2]?.etiquette?.ja, '渡し箸')).toBe('わたしばし')
+  })
+
+  it('cut_oops says to peel and cut first', () => {
+    expect(node('cut_oops').text?.raw).toContain('先に皮をむいて、切らないと。')
   })
 })
