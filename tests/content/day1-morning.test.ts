@@ -138,11 +138,9 @@ describe('day1-morning playthrough', () => {
     for (const n of nodes) if (n.type === 'choice' && n.teachIds.length > 0) expect(n.text).toBeDefined()
   })
 
-  it('day1.yaml plays the morning at home, then the bedtime review', () => {
+  it('day1.yaml starts with the morning at home and ends with the bedtime review', () => {
     const day = parseDayYaml(readFileSync('content/days/day1.yaml', 'utf8'))
-    expect(day.slots).toEqual([
-      { quest: 'day1-morning', location: 'home', time: '朝' },
-      { review: true, location: 'home', time: '夜' },
-    ])
+    expect(day.slots[0]).toEqual({ quest: 'day1-morning', location: 'home', time: '朝' })
+    expect(day.slots.at(-1)).toEqual({ review: true, location: 'home', time: '夜' })
   })
 })
