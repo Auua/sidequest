@@ -1,0 +1,519 @@
+# Day 1, 夕方 at the supermarket: buying the ingredients for nikujaga on the way home from work.
+# The player reads her shopping list (style: document), asks a clerk where the eggs are
+# (〜はどこにありますか), answers the clerk's offer to show her (both directions accepted), orders
+# pork by weight at the butcher's counter with counters (〜グラム), answers whether 215 g is all right
+# (both directions accepted), and chooses a register (staffed or self-checkout).
+# 店員 and the self-checkout voice speak 接客敬語. Counters: 〜個, 〜本, 〜パック, 〜グラム, 〜枚 (g-counters).
+# Etiquette points: waiting until the clerk has finished putting on 半額 stickers (no reaching in,
+# no asking for a discount), and bagging at the packing counter, not at the register.
+# Reads bought_pudding (day1-konbini): the dessert shelf reminds her of the pudding in her bag.
+# Flags later quests may read:
+#   bought_half_price_salad: true if she waited and took the half-price salad (day1-cooking sets it out)
+#   bought_ingredients:      always true at the end
+id: day1-super
+title: 夕方・スーパー
+review: ai-checked
+start: enter
+readings:
+  # kuromoji reads number + counter digit by digit or without the sound change (１本 いちほん, ３本 さんほん,
+  # １個 いちこ, ２００グラム にぜろぜろグラム). Each pair used here gets its full reading. validate then warns
+  # that these merged words are not in the dictionary: expected and kept, as for the konbini prices; the
+  # furigana is correct, only the popup is missing. The counters themselves are taught by g-counters.
+  １本: いっぽん
+  ３本: さんぼん
+  １個: いっこ
+  ２００グラム: にひゃくぐらむ
+  ２１５グラム: にひゃくじゅうごぐらむ
+  ２０２グラム: にひゃくにぐらむ
+  ２００ｇ: にひゃくぐらむ
+  １パック: ひとぱっく
+  # kuromoji splits these words; merge them so the popup and review card show the whole word.
+  晩ご飯: ばんごはん
+  方: かた             # 「ご購入の方」 (person) was read ほう; this quest has no ほう
+  日本: にほん         # kuromoji defaults to にっぽん
+  品出し: しなだし
+  袋詰め: ふくろづめ
+  レジ袋: れじぶくろ
+  セルフレジ: せるふれじ
+nodes:
+  enter:
+    type: line
+    text: 仕事の帰りに、駅前のスーパーに寄った。今日の晩ご飯は、肉じゃがにしよう。
+    source: authored
+    hints:
+      ja: 会社から帰る時に、スーパーに行きました。晩ご飯に肉じゃがを作ります。
+      note: 「寄る」＝どこかへ行く途中で、ほかの所に行くこと。「〜にしよう」＝〜に決めよう。肉じゃが＝肉とじゃがいもを甘辛く煮た、日本の家庭料理です。
+      en: On my way home from work, I stopped by the supermarket near the station. Tonight's dinner will be nikujaga.
+    teach: { words: [寄る, 晩ご飯, 肉じゃが] }
+    next: memo
+
+  memo:
+    type: line
+    style: document
+    text: |-
+      【買い物メモ】
+      じゃがいも　３個
+      にんじん　１本
+      玉ねぎ　１個
+      豚肉（薄切り）　２００グラム
+      卵　１パック（明日の朝ご飯用）
+    source: authored
+    hints:
+      ja: 買う物は、じゃがいも、にんじん、玉ねぎ、豚肉、卵です。
+      note: 丸い物は「〜個」、長い物は「〜本」で数えます。１本、１個、２００グラム、１パックの読み方に気をつけましょう。「薄切り」＝うすく切ったもの。「〜用」＝〜のための。
+      en: "[Shopping list] Potatoes ×3 / Carrot ×1 / Onion ×1 / Pork (thinly sliced) 200 g / Eggs, 1 pack (for tomorrow's breakfast)"
+    teach: { words: [じゃがいも, にんじん, 玉ねぎ, 豚肉, 薄切り, 卵], grammar: [g-counters] }
+    next: veg
+
+  veg:
+    type: choice
+    text: 野菜売り場で、じゃがいもを３個と玉ねぎを１個、かごに入れた。にんじんは、１本ずつのバラ売りと、３本入りの袋がある。
+    source: authored
+    hints:
+      ja: じゃがいもと玉ねぎは取りました。にんじんは、１本だけでも、３本入りの袋でもいいです。
+      note: 「バラ売り」＝一つずつ売ること。「〜ずつ」＝同じ数を、それぞれに。「３本入り」＝袋の中に３本入っている。どちらを選んでも大丈夫です。
+      en: In the produce section, I put three potatoes and one onion in my basket. The carrots come loose, one at a time, or in a bag of three.
+    teach: { words: [売り場, かご, ずつ], grammar: [g-counters] }
+    options:
+      - text: メモのとおり、にんじんは１本だけにしよう。
+        en: Just one carrot, like the list says.
+        next: eggs_where
+      - text: ３本入りの袋にしよう。明日のお弁当にも使えるし。
+        en: I'll take the bag of three. I can use them in tomorrow's lunch too.
+        next: eggs_where
+
+  eggs_where:
+    type: input
+    text: 卵の売り場が見つからない。近くで品出しをしている店員さんに、聞いてみよう。
+    source: authored
+    hints:
+      ja: 店員さんに「卵はどこですか？」と聞きましょう。
+      note: 場所を聞く時は「〜はどこですか」「〜はどこにありますか」と言います。最初に「すみません」をつけると、ていねいに話しかけられます。「品出し」＝商品を棚に並べる仕事。
+      en: I can't find the eggs. I'll ask the clerk stocking the shelves nearby. (Ask where the eggs are.)
+    teach: { words: [どこ, 店員] }
+    # kana forms match through each answer's reading, so only kanji forms are listed.
+    # The other direction does not exist here (any correct question leads to the clerk's answer), so no branches.
+    accept:
+      - すみません、卵はどこにありますか
+      - 卵はどこにありますか
+      - すみません、卵はどこですか
+      - 卵はどこですか
+      - 卵どこですか
+      - すみません、卵どこですか
+      - あの、すみません、卵はどこですか
+      - あの、すみません、卵はどこにありますか
+      - すいません、卵はどこですか
+      - すいません、卵はどこにありますか
+      - 卵はどちらですか
+      - すみません、卵はどちらですか
+      - 卵はどちらにありますか
+      - すみません、卵はどちらにありますか
+      - 卵の売り場はどこですか
+      - すみません、卵の売り場はどこですか
+      - 卵売り場はどこですか
+      - 卵の売り場はどちらですか
+      - すみません、卵の売り場はどちらですか
+      - 卵はどこに置いてありますか
+      - すみません、卵はどこに置いてありますか
+      - 卵ってどこにありますか
+      - すみません、卵ってどこですか
+      - 卵を探しているんですが
+      - すみません、卵を探しているんですが
+      - 卵を探してるんですが
+      - すみません、卵を探してるんですが
+      - 卵はありますか
+      - すみません、卵はありますか
+    next: aisle
+
+  # Two natural answers: going alone (intended; the hints steer to it) or being shown the way (branch).
+  # ありがとうございます and わかりました on their own are in neither list: after 「ご案内いたしましょうか」
+  # they could mean either, and a clerk would ask again.
+  aisle:
+    type: input
+    speaker: 店員
+    text: 卵でしたら、３番の通路の奥にございます。ご案内いたしましょうか。
+    source: authored
+    hints:
+      ja: 卵は、３番の通路の一番奥です。一緒に行きましょうか？ 近いので、自分で行けます。
+      note: 「〜でしたら」＝〜なら。「ございます」は「あります」のとてもていねいな言い方です。「ご案内いたしましょうか」＝そこまで連れて行きましょうか。自分で行く時は「大丈夫です、ありがとうございます」と言います。
+      en: The eggs are at the back of aisle 3. Shall I show you the way? (It's close, so you can go by yourself.)
+    teach: { words: [通路, 奥, 案内] }
+    accept:
+      - 大丈夫です、ありがとうございます
+      - ありがとうございます、大丈夫です
+      - 大丈夫です
+      - いえ、大丈夫です
+      - いいえ、大丈夫です
+      - いえいえ、大丈夫です
+      - 大丈夫です、すみません
+      - 大丈夫です、自分で行けます
+      - 大丈夫です、自分で行きます
+      - 自分で行けます
+      - 自分で行きます
+      - 自分で探します
+      - ありがとうございます、自分で行きます
+      - ありがとうございます、自分で行けます
+      - わかりました、ありがとうございます
+      - ３番ですね、ありがとうございます
+      - ３番の奥ですね、ありがとうございます
+      - ３番の通路ですね、ありがとうございます
+      - 結構です
+      - いえ、結構です
+      - 結構です、ありがとうございます
+      - 大丈夫です、わかります
+      - わかりました、自分で行きます
+    next: self_find
+    branches:
+      - accept:
+          - お願いします
+          - はい、お願いします
+          - すみません、お願いします
+          - じゃあ、お願いします
+          - ありがとうございます、お願いします
+          - ぜひお願いします
+          - お願いできますか
+          - すみません、お願いできますか
+          - お願いしてもいいですか
+          - はい
+          - 案内してください
+          - 案内をお願いします
+        next: guided
+
+  guided:
+    type: line
+    speaker: 店員
+    text: こちらでございます。
+    source: authored
+    hints:
+      ja: ここです。
+      note: 「こちら」＝ここ（ていねいな言い方）。「でございます」は「です」のとてもていねいな言い方です。
+      en: Here we are.
+    next: eggs
+
+  self_find:
+    type: line
+    text: ３番の通路の奥まで行くと、卵がずらっと並んでいた。
+    source: authored
+    hints:
+      ja: ３番の通路の奥に、卵がたくさんありました。
+      note: 「ずらっと」＝たくさんの物が、列になっている様子。「並ぶ」＝列のように置いてある。
+      en: At the back of aisle 3, there were rows and rows of eggs.
+    teach: { words: [並ぶ] }
+    next: eggs
+
+  eggs:
+    type: line
+    text: 卵を１パック、かごに入れた。お肉は、奥の精肉コーナーで量ってもらおう。
+    source: authored
+    hints:
+      ja: 卵をかごに入れました。お肉は、お店の人に量ってもらって買います。
+      note: 「１パック」は「ひとパック」と読みます。「精肉」＝お店で売る肉。「量る」＝重さを調べる。「〜てもらう」＝ほかの人にしてもらう。
+      en: I put a pack of eggs in my basket. For the meat, I'll have them weigh it at the butcher's counter at the back.
+    teach: { words: [精肉, 量る] }
+    next: meat_order
+
+  meat_order:
+    type: input
+    speaker: 店員
+    text: いらっしゃいませ。何にいたしましょうか。
+    source: authored
+    hints:
+      ja: 何がほしいですか？ メモを見て、「豚肉を２００グラムください」と言いましょう。
+      note: 「何にいたしましょうか」は「何がいいですか」のていねいな言い方です。量を言う時は「物＋を＋数＋ください」。２００グラムは「にひゃくグラム」と読みます。
+      en: Welcome. What can I get you? (Ask for 200 grams of thinly sliced pork.)
+    teach: { words: [いたす], grammar: [g-counters] }
+    # The amount alone (２００グラムください) is in neither list: it doesn't say which meat.
+    accept:
+      - 豚肉を２００グラムください
+      - 豚肉２００グラムください
+      - 豚肉を２００グラムお願いします
+      - 豚肉２００グラムお願いします
+      - 豚肉の薄切りを２００グラムください
+      - 豚肉の薄切り２００グラムください
+      - 豚肉の薄切りを２００グラムお願いします
+      - 豚肉の薄切り２００グラムお願いします
+      - 豚の薄切りを２００グラムください
+      - 豚の薄切り２００グラムください
+      - 豚の薄切りを２００グラムお願いします
+      - 豚の薄切り２００グラムお願いします
+      - 薄切りの豚肉を２００グラムください
+      - 薄切りの豚肉を２００グラムお願いします
+      - 豚肉を二百グラムください
+      - 豚肉を二百グラムお願いします
+      - 豚肉の薄切りを二百グラムください
+      - 豚肉を２００ｇください
+      - 豚肉２００ｇお願いします
+      - 豚肉を２００グラム
+      - 豚肉２００グラムで
+      - すみません、豚肉を２００グラムください
+      - すみません、豚肉の薄切りを２００グラムください
+      - すみません、豚肉を２００グラムお願いします
+      - 豚肉を２００グラムもらえますか
+      - 豚肉を２００グラムいただけますか
+      - 豚肉の薄切りを２００グラムいただけますか
+      - 豚肉を２００グラムお願いできますか
+      - 豚肉を２００グラムほしいんですが
+      - 豚肉２００グラムでお願いします
+      - 豚肉を２００グラムでお願いします
+      - 豚肉の薄切りを２００グラムでお願いします
+      - 豚肉の薄切り２００グラムでお願いします
+    next: meat_weigh
+
+  # Two natural answers: "that's fine" (intended) or "a little less, please" (branch).
+  # いいです on its own is in neither list: it can mean "no thanks" as well as "that's fine".
+  meat_weigh:
+    type: input
+    speaker: 店員
+    text: 少し多めになりましたが、２１５グラムでよろしいでしょうか。
+    source: authored
+    hints:
+      ja: ２００グラムより少し多い、２１５グラムです。これでいいですか？ 少しだけなので、「大丈夫です」と答えましょう。
+      note: 「多め」＝少し多いこと。「よろしいでしょうか」は「いいですか」のとてもていねいな言い方です。いい時は「はい、大丈夫です」、減らしてほしい時は「少し減らしてもらえますか」と言えます。
+      en: It came out a little over. Is 215 grams all right? (It's only a little, so say that's fine.)
+    teach: { words: [多め, よろしい] }
+    accept:
+      - はい、大丈夫です
+      - 大丈夫です
+      - 大丈夫ですよ
+      - はい、大丈夫ですよ
+      - 大丈夫です、ありがとうございます
+      - はい、大丈夫です、ありがとうございます
+      - はい
+      - はい、お願いします
+      - お願いします
+      - はい、それでお願いします
+      - それでお願いします
+      - はい、それで大丈夫です
+      - それで大丈夫です
+      - それでいいです
+      - はい、それでいいです
+      - それでいいですよ
+      - はい、いいです
+      - はい、いいですよ
+      - いいですよ
+      - はい、構いません
+      - 構いません
+      - そのままで大丈夫です
+      - そのままでお願いします
+      - そのままでいいです
+      - ２１５グラムでお願いします
+      - ２１５グラムで大丈夫です
+    next: meat_done
+    branches:
+      - accept:
+          - 少し減らしてください
+          - 少し減らしてもらえますか
+          - すみません、少し減らしてもらえますか
+          - 少し減らしていただけますか
+          - すみません、少し減らしていただけますか
+          - ２００グラムにしてください
+          - ２００グラムにしてもらえますか
+          - すみません、２００グラムにしてもらえますか
+          - ２００グラムにしていただけますか
+          - ２００グラムでお願いします
+          - すみません、２００グラムでお願いします
+          - いいえ、２００グラムでお願いします
+          - もう少し少なくしてください
+          - もう少し少なめでお願いします
+          - 少なめでお願いします
+          - もう少し減らしてもらえますか
+          - 少し減らしてもらってもいいですか
+          - ２００グラムくらいでお願いします
+          - 減らしてください
+          - 減らしてもらえますか
+          - すみません、減らしてもらえますか
+          - 減らしていただけますか
+          - 減らしてもらってもいいですか
+          - もうちょっと少なくしてもらえますか
+        next: meat_less
+
+  meat_less:
+    type: line
+    speaker: 店員
+    text: かしこまりました。……お待たせいたしました。２０２グラムでございます。
+    source: authored
+    hints:
+      ja: わかりました。……待たせてすみません。２０２グラムです。
+      note: 「かしこまりました」＝わかりました（とてもていねい）。「お待たせいたしました」＝待たせてすみません。２０２グラムは「にひゃくにグラム」と読みます。
+      en: Certainly. ...Thank you for waiting. That's 202 grams.
+    next: meat_done
+
+  meat_done:
+    type: line
+    speaker: 店員
+    text: ありがとうございます。お会計は、レジでお願いいたします。
+    source: authored
+    hints:
+      ja: ありがとうございます。お金は、レジで払ってください。
+      note: 精肉コーナーでは、値段のシールを貼ったパックを渡してくれます。お金は、ほかの物と一緒にレジで払います。「お願いいたします」は「お願いします」のていねいな言い方です。
+      en: Thank you. Please pay at the register.
+    next: sozai
+
+  sozai:
+    type: choice
+    text: お惣菜コーナーの前を通ると、店員さんが値引きシールを貼り始めたところだった。サラダのパックに「半額」のシールが見える。
+    source: authored
+    hints:
+      ja: お店の人が、安くなるシールを貼っています。サラダが半分の値段になっています。
+      note: 「惣菜」＝お店で作って売っている、できあがったおかず。「値引き」＝値段を安くすること。「半額」＝半分の値段。「〜始めたところ」＝ちょうど始めたばかり。夕方から閉店前にかけて、お惣菜やお弁当に値引きシールが貼られることがよくあります。
+      en: As I passed the ready-made food section, a clerk had just started putting on discount stickers. I can see a "half price" sticker on a pack of salad.
+    teach: { words: [惣菜, 値引き, 半額, 貼る] }
+    options:
+      - text: （店員さんが貼り終わって、ほかの棚に移るまで、少し離れて待つ）
+        en: (Wait a little way off until the clerk finishes and moves on to another shelf)
+        next: sozai_wait
+      - text: （店員さんの手元に手を伸ばして、シールを貼ったばかりのパックを取る）
+        en: (Reach in by the clerk's hands and grab the pack that was just stickered)
+        next: sozai
+        etiquette:
+          ja: 値引きシールを貼っている最中に手を伸ばしたり、店員さんの周りに集まったりすると、作業のじゃまになりますし、ぶつかって危ないこともあります。貼り終わって、店員さんが離れてから取るのがマナーです。
+          en: Reaching in while the clerk is still putting stickers on, or crowding around them, gets in the way of their work and can even lead to bumping into people. The polite way is to wait until they've finished and moved away.
+      - text: 「すみません、これも半額にしてもらえますか？」
+        en: '"Excuse me, could you make this one half price too?"'
+        next: sozai
+        etiquette:
+          ja: どの商品を、いつ、いくら値引きするかは、お店が決めています。スーパーで「安くしてください」と頼むことは普通しませんし、店員さんを困らせてしまいます。シールが貼られた物から選びましょう。
+          en: The shop decides what gets discounted, when and by how much. Asking for a discount isn't done at a Japanese supermarket and puts the clerk in an awkward spot. Just choose from what's already stickered.
+      - text: （今日は肉じゃがだけで十分。そのまま通り過ぎる）
+        en: (Nikujaga is plenty tonight. Walk on by)
+        next: dessert_gate
+
+  sozai_wait:
+    type: line
+    text: 店員さんが離れてから、半額のサラダを１パック取った。肉じゃがと一緒に食べよう。
+    source: authored
+    hints:
+      ja: 店員さんがいなくなってから、安いサラダを取りました。
+      note: 「〜てから」＝〜したあとで。「離れる」＝そこからいなくなる、遠くへ行く。
+      en: Once the clerk had moved away, I took a pack of the half-price salad. I'll have it with the nikujaga.
+    teach: { words: [離れる] }
+    effects: { flags: { bought_half_price_salad: true } }
+    next: dessert_gate
+
+  dessert_gate:
+    type: branch
+    if: { flag: bought_pudding }
+    then: pudding_have
+    else: pudding_none
+
+  pudding_have:
+    type: line
+    text: デザートの棚の前で思い出した。かばんの中には、朝コンビニで買ったプリンがある。デザートはそれで十分だ。
+    source: authored
+    hints:
+      ja: 朝買ったプリンがあるので、デザートは買いません。
+      note: 「思い出す」＝忘れていたことを、また頭に浮かべる。「十分」＝もう足りている。
+      en: In front of the dessert shelf, I remembered the pudding I bought at the konbini this morning. It's in my bag. That's dessert enough.
+    teach: { words: [思い出す, 十分] }
+    next: checkout
+
+  pudding_none:
+    type: line
+    text: デザートの棚に、おいしそうなケーキが並んでいる。……今日はやめておこう。
+    source: authored
+    hints:
+      ja: おいしそうなケーキがあります。でも、今日は買いません。
+      note: 「〜そう」＝見た感じが〜だ。「やめておく」＝しないことにする。「〜ておこう」で、自分で決める気持ちが出ます。
+      en: There are delicious-looking cakes on the dessert shelf... I'll pass today.
+    teach: { words: [やめる] }
+    next: checkout
+
+  checkout:
+    type: choice
+    text: 買い物が終わった。レジは、店員さんのいる普通のレジと、セルフレジがある。
+    source: authored
+    hints:
+      ja: 店員さんがいるレジと、自分で払うレジがあります。どちらでもいいです。
+      note: 「セルフレジ」＝自分で商品のバーコードを読み取って、お金を払うレジ。最近は、多くのスーパーにあります。
+      en: Shopping done. There are regular registers with a clerk and self-checkouts.
+    teach: { words: [セルフレジ] }
+    options:
+      - text: （店員さんのいるレジに並ぶ）
+        en: (Queue at a register with a clerk)
+        next: staffed
+      - text: （セルフレジを使う）
+        en: (Use a self-checkout)
+        next: self_scan
+
+  staffed:
+    type: choice
+    speaker: 店員
+    text: お待たせいたしました。レジ袋はご利用ですか？
+    source: authored
+    hints:
+      ja: 待たせてすみません。袋はいりますか？ エコバッグがあれば、いりません。
+      note: 「レジ袋」＝お店でもらえる袋（有料）。「ご利用ですか」＝使いますか。袋は「〜枚」で数えます。
+      en: Thank you for waiting. Do you need a plastic bag?
+    teach: { words: [レジ袋, 枚] }
+    options:
+      - text: 大丈夫です。エコバッグがあるので。
+        en: I'm fine, I have my own bag.
+        next: pack
+      - text: はい、１枚お願いします。
+        en: Yes, one please.
+        next: pack
+
+  self_scan:
+    type: line
+    speaker: セルフレジ
+    text: 商品のバーコードを読み取ってください。
+    source: authored
+    hints:
+      ja: 買う物のバーコードを、機械に見せてください。
+      note: 「読み取る」＝機械が文字や記号を読む。「商品」＝お店で売っている物。セルフレジの声は「〜てください」と、ていねいにお願いします。
+      en: Please scan the barcode of each item.
+    teach: { words: [商品, 読み取る] }
+    next: self_bag
+
+  self_bag:
+    type: choice
+    speaker: セルフレジ
+    text: レジ袋をご購入の方は、枚数をお選びください。
+    source: authored
+    hints:
+      ja: 袋を買う人は、いくつ買うか選んでください。
+      note: 「ご購入」＝買うこと（ていねいな言い方）。「〜の方」＝〜の人。「枚数」＝何枚か。「お選びください」は「選んでください」のていねいな言い方です。
+      en: If you're buying plastic bags, please select how many.
+    teach: { words: [購入, 枚数] }
+    options:
+      - text: （エコバッグがあるので、「０枚」を押して、支払いに進む）
+        en: (I have my own bag, so press "0" and go on to payment)
+        next: pack
+      - text: （荷物が多いので、「１枚」を押す）
+        en: (There's a lot to carry, so press "1")
+        next: pack
+
+  pack:
+    type: choice
+    text: 会計が終わった。商品の入ったかごを持って……
+    source: authored
+    hints:
+      ja: お金を払いました。買った物を袋に入れましょう。どこで入れますか？
+      note: スーパーには、買った物を袋に入れるための台があります。「サッカー台」と呼ばれることもあります。「詰める」＝中にいっぱい入れる。
+      en: I've paid. Picking up the basket with my shopping...
+    teach: { words: [袋詰め, 詰める] }
+    options:
+      - text: （袋詰め用の台にかごを運んで、そこで袋に詰める）
+        en: (Carry the basket to the packing counter and bag things there)
+        next: outside
+      - text: （レジの前で、そのまま袋に詰め始める）
+        en: (Start bagging right there at the register)
+        next: pack
+        etiquette:
+          ja: 多くのスーパーでは、会計が終わったら、かごを袋詰め用の台（サッカー台）に運んで、自分で袋に詰めます。レジの前で詰めると、後ろのお客さんを待たせてしまいます。
+          en: At most supermarkets, once you've paid you carry the basket to a packing counter (called a サッカー台) and bag things yourself. Bagging at the register keeps the people behind you waiting.
+
+  outside:
+    type: line
+    text: ちょっと重いけど、材料は全部そろった。早く帰って作ろう。
+    source: authored
+    hints:
+      ja: 荷物は重いです。でも、料理に使う物は全部買いました。
+      note: 「材料」＝料理に使う物。「そろう」＝必要な物が全部ある状態になる。「〜けど」＝〜が。
+      en: It's a bit heavy, but I've got all the ingredients. Let's hurry home and cook.
+    teach: { words: [材料, そろう] }
+    effects: { flags: { bought_ingredients: true } }
+    next: done
+
+  done:
+    type: end

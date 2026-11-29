@@ -1,0 +1,361 @@
+# Day 1, 夕方 at home: cooking nikujaga from a recipe on the phone (style: document) with the te-form
+# chain (皮をむいて、一口大に切る／油を熱して、豚肉を炒める), 大さじ／小さじ and the cooking verbs
+# 切る, 炒める, 加える, 混ぜる, 煮る (g-te-sequence). The player eats alone, so all lines are her own
+# thoughts. Typed answers: how much soy sauce (大さじ３), いただきます before the meal, ごちそうさまでした after.
+# A wrong step in the recipe loops back with a short self-correction; adding too much soy sauce is a real
+# consequence (nikujaga_salty). Etiquette points: chopsticks go on the 箸置き, never stood upright in rice
+# (立て箸) and preferably not laid across the bowl (渡し箸).
+# Reads bought_half_price_salad (day1-super): the salad is set out next to the nikujaga.
+# Flags later quests may read:
+#   nikujaga_salty: true if she added too much soy sauce (the evening LINE chat can tease her)
+#   made_nikujaga:  always true at the end (leftovers for tomorrow's lunch)
+id: day1-cooking
+title: 夕方・料理
+review: unreviewed   # Gemini cross-check pending: every attempt hit 429 (see content/reviews/day1-cooking.md)
+start: hungry
+readings:
+  # kuromoji misreadings found in the exported 読み column:
+  空い: すい           # お腹が空いた was read おなかがあいた
+  竹串: たけぐし       # read たけくし otherwise
+  一晩: ひとばん       # read いちばん otherwise
+  一人: ひとり         # read いちにん otherwise (itadaki note, 渡し箸 etiquette)
+  熱する: ねっする     # 「熱する」 in the recipe note was read ねつする
+  二人: ふたり         # read ににん in the cut note otherwise
+  立て箸: たてばし     # read たてはし otherwise
+  渡し箸: わたしばし   # read わたしはし otherwise
+  晩ご飯: ばんごはん   # merged so the popup shows the whole word
+  # number + counter pairs (read digit by digit or without the sound change otherwise). validate then
+  # warns that these merged words are not in the dictionary: expected and kept, as for the konbini prices;
+  # the furigana is correct, only the popup is missing.
+  １本: いっぽん
+  １個: いっこ
+  ２００グラム: にひゃくぐらむ
+  ２００ｍｌ: にひゃくみりりっとる
+  １５分: じゅうごふん
+  ２人分: ふたりぶん
+  ３杯: さんばい
+  三杯: さんばい
+  ４５ｍｌ: よんじゅうごみりりっとる
+  １５ｍｌ: じゅうごみりりっとる
+  # kuromoji splits these; merge them so the popup and review card show the whole word.
+  調味料: ちょうみりょう
+  一口大: ひとくちだい
+  くし形: くしがた
+  いただきます: いただきます
+nodes:
+  hungry:
+    type: line
+    text: ああ、お腹が空いた。
+    source: tatoeba:234717
+    hints:
+      ja: とてもお腹がすきました。
+      note: 「お腹が空く」＝何か食べたくなる。話し言葉では「お腹すいた」とも言います。
+      en: Ah, I'm hungry.
+    teach: { words: [お腹, 空く] }
+    next: start
+
+  start:
+    type: line
+    text: 手を洗って、エプロンをつけた。スマホで、肉じゃがのレシピを開こう。
+    source: authored
+    hints:
+      ja: 手をきれいにして、エプロンをしました。スマホのレシピを見ます。
+      note: 「〜て、〜た」は、したことを順番に言う形です。「エプロンをつける」＝エプロンをする。
+      en: I washed my hands and put on my apron. Let me open the nikujaga recipe on my phone.
+    teach: { words: [洗う, エプロン, レシピ], grammar: [g-te-sequence] }
+    next: recipe
+
+  recipe:
+    type: line
+    style: document
+    text: |-
+      【肉じゃが（２人分）】
+      材料：じゃがいも３個、にんじん１本、玉ねぎ１個、豚肉（薄切り）２００グラム
+      調味料：しょうゆ大さじ３、砂糖大さじ２、みりん大さじ２
+      １．じゃがいもとにんじんは皮をむいて、一口大に切る。玉ねぎはくし形に切る。
+      ２．鍋に油を熱して、豚肉を炒める。
+      ３．肉の色が変わったら、野菜を加えて、さっと炒める。
+      ４．水２００ｍｌと調味料を加えて、軽く混ぜる。ふたをして、弱火で１５分ほど煮る。
+      ５．じゃがいもがやわらかくなったら、できあがり。
+    source: authored
+    hints:
+      ja: 野菜を切って、肉と野菜を炒めて、水と調味料を入れて、１５分煮ます。
+      note: レシピは「〜て、〜て、〜する」と、することを順番に書きます。「一口大」＝一口で食べられる大きさ。「くし形」＝丸い物を、真ん中から放射状に切った形。「熱する」＝熱くする。「加える」＝入れる。「弱火」＝小さい火。大さじ＝１５ｍｌ、小さじ＝５ｍｌ。
+      en: "[Nikujaga (serves 2)] Ingredients: 3 potatoes, 1 carrot, 1 onion, 200 g thinly sliced pork / Seasoning: 3 Tbsp soy sauce, 2 Tbsp sugar, 2 Tbsp mirin / 1. Peel the potatoes and carrot and cut them into bite-sized pieces. Cut the onion into wedges. 2. Heat oil in a pot and stir-fry the pork. 3. When the meat changes colour, add the vegetables and stir-fry briefly. 4. Add 200 ml water and the seasoning and stir lightly. Cover and simmer on low heat for about 15 minutes. 5. When the potatoes are soft, it's done."
+    teach: { words: [皮, 切る, 炒める, 加える, 混ぜる, 煮る, 弱火, 大さじ], grammar: [g-te-sequence] }
+    next: cut
+
+  cut:
+    type: choice
+    text: ２人分のレシピだけど、残りは明日のお弁当にしよう。まずは、野菜の準備だ。
+    source: authored
+    hints:
+      ja: レシピの１番を見ましょう。最初に何をしますか？
+      note: 「２人分」＝二人が食べる量。「残り」＝残ったもの。「準備」＝前もって用意すること。
+      en: The recipe serves two, but I'll take the rest for lunch tomorrow. First, the vegetables.
+    teach: { words: [残り, 準備] }
+    options:
+      - text: じゃがいもとにんじんの皮をむいて、一口大に切る。
+        en: Peel the potatoes and carrot and cut them into bite-sized pieces.
+        next: onion
+      - text: じゃがいもを洗って、皮ごと鍋に入れる。
+        en: Wash the potatoes and put them in the pot, skins and all.
+        next: cut_oops
+
+  cut_oops:
+    type: line
+    text: ……待って。レシピには「皮をむいて、一口大に切る」と書いてある。先に切らないと。
+    source: authored
+    hints:
+      ja: レシピを見ると、先に皮をむいて、切ります。
+      note: 「〜と書いてある」＝〜と書かれている。「〜ないと」は「〜ないといけない」の短い話し言葉です。
+      en: ...Wait. The recipe says "peel and cut into bite-sized pieces." I have to cut them first.
+    next: cut
+
+  onion:
+    type: line
+    text: 玉ねぎを切っていたら涙が出てきた。
+    source: tatoeba:179998
+    hints:
+      ja: 玉ねぎを切ると、目から涙が出ました。
+      note: 「〜ていたら」＝〜しているときに。玉ねぎを切ると目にしみて、涙が出ることがあります。
+      en: I was cutting the onion, and tears started to come.
+    teach: { words: [涙] }
+    next: fry
+
+  fry:
+    type: line
+    text: 鍋に油を熱して、豚肉を炒めた。肉の色が変わったので、野菜を加えて、さっと炒めた。
+    source: authored
+    hints:
+      ja: 鍋に油を入れて熱くして、肉を炒めました。次に野菜を入れて、少し炒めました。
+      note: 「〜て、〜て」で、することを順番に言っています。「さっと」＝短い時間で、すばやく。
+      en: I heated oil in the pot and stir-fried the pork. Once the meat changed colour, I added the vegetables and gave them a quick stir-fry.
+    teach: { words: [鍋, 油, さっと], grammar: [g-te-sequence] }
+    next: season
+
+  # Only one direction: the recipe gives one amount. 大さじ２ (the sugar and mirin) is rejected.
+  season:
+    type: input
+    text: 水を加えたら、次は調味料。しょうゆは、どのくらい入れるんだっけ？
+    source: authored
+    hints:
+      ja: レシピの「調味料」を見ましょう。しょうゆは大さじいくつですか？
+      note: 「〜っけ」＝忘れたことを思い出そうとする時の言い方。答えは「大さじ〜」だけで大丈夫です。大さじ＝１５ｍｌのスプーン。
+      en: The water's in; now the seasoning. How much soy sauce was it again?
+    teach: { words: [調味料, 大さじ] }
+    accept:
+      - 大さじ３
+      - 大さじ三
+      - 大さじ３杯
+      - 大さじ三杯
+      - 大さじ３です
+      - 大さじ３杯です
+      - 大さじ３だ
+      - 大さじ３だった
+      - 大さじ３だね
+      - しょうゆ大さじ３
+      - しょうゆは大さじ３
+      - しょうゆを大さじ３
+      - しょうゆは大さじ３杯
+      - しょうゆは大さじ３だ
+      - ４５ｍｌ
+    next: season_done
+
+  season_done:
+    type: line
+    text: 砂糖とみりんも、大さじ２ずつ。軽く混ぜて、ふたをして、弱火で１５分ほど煮る。
+    source: authored
+    hints:
+      ja: 砂糖とみりんを大さじ２入れて、混ぜて、ふたをして、１５分煮ます。
+      note: 「〜ずつ」＝同じ量を、それぞれに。「〜ほど」＝だいたい。「ふた」＝鍋の上にのせる物。
+      en: Sugar and mirin, two tablespoons each. I stir lightly, put the lid on, and simmer on low heat for about 15 minutes.
+    teach: { words: [砂糖, ふた, 混ぜる], grammar: [g-te-sequence] }
+    next: taste
+
+  taste:
+    type: choice
+    text: １５分たった。じゃがいもに竹串がすっと通る。味見をしてみると……少し薄いかな。
+    source: authored
+    hints:
+      ja: じゃがいもがやわらかくなりました。食べてみると、味が少し足りません。
+      note: 「竹串がすっと通る」＝やわらかく煮えた、というしるし。「味見」＝味を確かめるために、少し食べること。「薄い」＝ここでは、味が弱いこと。「足す」＝加える。小さじ＝５ｍｌ。
+      en: Fifteen minutes later, a bamboo skewer slides right into the potatoes. I taste it... maybe a little bland.
+    teach: { words: [味見, 薄い, 足す, 小さじ] }
+    options:
+      - text: しょうゆを小さじ１だけ足す。
+        en: Add just one teaspoon of soy sauce.
+        next: taste_good
+      - text: しょうゆを、もう大さじ３入れる。
+        en: Add another three tablespoons of soy sauce.
+        next: taste_salty
+      - text: このままでいいや。やさしい味だ。
+        en: It's fine as it is. A gentle flavour.
+        next: serve
+
+  taste_good:
+    type: line
+    text: うん、ちょうどいい。
+    source: authored
+    hints:
+      ja: 味がよくなりました。
+      note: 「ちょうどいい」＝多すぎず、少なすぎず、いい具合。
+      en: Mm, just right.
+    next: serve
+
+  taste_salty:
+    type: line
+    text: ……しょっぱい！ 入れすぎた。水を少し足して、なんとかしよう。
+    source: authored
+    hints:
+      ja: 塩の味が強すぎます。しょうゆを入れすぎました。水を入れて、味を薄くします。
+      note: 「しょっぱい」＝塩の味が強い。「〜すぎる」＝多すぎる、やりすぎる。「なんとかする」＝どうにかして、うまくいくようにする。
+      en: ...Salty! I overdid it. I'll add a little water and make it work.
+    teach: { words: [しょっぱい, すぎる] }
+    effects: { flags: { nikujaga_salty: true } }
+    next: serve
+
+  serve:
+    type: line
+    text: 肉じゃがをお皿に盛って、ご飯をよそった。
+    source: authored
+    hints:
+      ja: 肉じゃがをお皿に入れて、ご飯を茶碗に入れました。
+      note: 「盛る」＝お皿に料理をのせる。「よそう」＝ご飯や汁物を、茶碗やお椀に入れる。
+      en: I dished up the nikujaga and served myself some rice.
+    teach: { words: [盛る, よそう] }
+    next: salad_gate
+
+  salad_gate:
+    type: branch
+    if: { flag: bought_half_price_salad }
+    then: salad
+    else: itadaki
+
+  salad:
+    type: line
+    text: スーパーで買った半額のサラダも並べた。ちょっとした晩ご飯の完成だ。
+    source: authored
+    hints:
+      ja: 安く買ったサラダも、テーブルに出しました。晩ご飯ができました。
+      note: 「並べる」＝いくつかの物を、横に置く。「ちょっとした」＝大きくはないけれど、なかなかいい。「完成」＝できあがること。
+      en: I set out the half-price salad from the supermarket too. A proper little dinner, all ready.
+    teach: { words: [並べる, 完成] }
+    next: itadaki
+
+  itadaki:
+    type: input
+    text: テーブルについて、手を合わせる。
+    source: authored
+    hints:
+      ja: 食べる前のあいさつをしましょう。
+      note: 食べる前は「いただきます」、食べたあとは「ごちそうさまでした」と言います。一人で食べる時も、手を合わせて言う人は多いです。
+      en: I sit down at the table and put my hands together. (What do you say before eating?)
+    teach: { words: [合わせる] }
+    accept:
+      - いただきます
+      - いただきまーす
+      - いただきます、おいしそう
+    next: eat_gate
+
+  eat_gate:
+    type: branch
+    if: { flag: nikujaga_salty }
+    then: eat_salty
+    else: eat_good
+
+  eat_good:
+    type: line
+    text: じゃがいもがほくほくして、おいしい！
+    source: authored
+    hints:
+      ja: じゃがいもがやわらかくて、おいしいです。
+      note: 「ほくほく」＝じゃがいもやかぼちゃが、熱くてやわらかい様子。
+      en: The potatoes are soft and fluffy. Delicious!
+    teach: { words: [ほくほく] }
+    next: phone
+
+  eat_salty:
+    type: line
+    text: ちょっとしょっぱいけど、ご飯が進む。
+    source: authored
+    hints:
+      ja: 少し塩の味が強いですが、ご飯をたくさん食べられます。
+      note: 「ご飯が進む」＝おかずの味が濃くておいしいので、ご飯をたくさん食べてしまう。
+      en: It's a bit salty, but it goes great with rice.
+    teach: { words: [進む] }
+    next: phone
+
+  phone:
+    type: choice
+    text: 食べている途中で、スマホが鳴った。お箸を置いて、見てみよう。
+    source: authored
+    hints:
+      ja: 食べている時に、スマホの音がしました。お箸をどこに置きますか？
+      note: 「途中」＝まだ終わっていない時。「箸置き」＝お箸を置くための、小さな台。
+      en: Partway through eating, my phone went off. I'll put my chopsticks down and check it.
+    teach: { words: [途中, 箸置き] }
+    options:
+      - text: （お箸を箸置きに置く）
+        en: (Put the chopsticks on the chopstick rest)
+        next: phone_check
+      - text: （お箸をご飯にまっすぐ立てておく）
+        en: (Stand the chopsticks upright in the rice)
+        next: phone
+        etiquette:
+          ja: ご飯にお箸を立てるのは「立て箸」といって、お葬式などで亡くなった人に供えるご飯の形です。普段の食事では縁起が悪いとされているので、しないようにしましょう。お箸は箸置きに置きます。
+          en: Standing chopsticks upright in rice (立て箸) is how rice is offered to the dead at funerals, so it's considered bad luck at an ordinary meal. Put them on the chopstick rest.
+      - text: （お箸を茶碗の上に渡して置く）
+        en: (Lay the chopsticks across the top of the rice bowl)
+        next: phone_check
+        etiquette:
+          ja: 茶碗の上にお箸を橋のように置くのは「渡し箸」といって、和食のマナーでは良くないとされています。家で一人の時にする人もいますが、箸置きがある時はそこに置きましょう。
+          en: Laying chopsticks across the top of your bowl (渡し箸) is considered poor manners in Japanese dining. Some people do it at home on their own, but when there's a chopstick rest, use it.
+
+  phone_check:
+    type: line
+    text: ただのアプリのお知らせだった。続きを食べよう。
+    source: authored
+    hints:
+      ja: アプリからのお知らせでした。また食べます。
+      note: 「ただの〜」＝特別ではない、普通の〜。「続き」＝途中で止めたことの、その先。
+      en: It was just an app notification. Back to eating.
+    teach: { words: [お知らせ, 続き] }
+    next: gochiso
+
+  gochiso:
+    type: input
+    text: きれいに全部食べた。手を合わせて……
+    source: authored
+    hints:
+      ja: 食べたあとのあいさつをしましょう。
+      note: 食べ終わったら「ごちそうさまでした」と言います。家族や友だちと食べる時は、「ごちそうさま」と短く言うことも多いです。
+      en: I ate every last bit. Hands together... (What do you say after a meal?)
+    teach: { words: [ごちそうさま] }
+    accept:
+      - ごちそうさまでした
+      - ごちそうさま
+      - ご馳走様でした
+      - ご馳走さまでした
+      - ごちそうさまでした、おいしかった
+      - ごちそうさまでした、おいしかったです
+      - おいしかった、ごちそうさまでした
+      - おいしかったです、ごちそうさまでした
+      - ごちそうさま、おいしかった
+      - おいしかった、ごちそうさま
+    next: leftover
+
+  leftover:
+    type: line
+    text: 残った肉じゃがは、明日のお弁当用に冷蔵庫に入れた。一晩おくと、味がしみておいしくなるんだよね。
+    source: authored
+    hints:
+      ja: 残った肉じゃがを、冷蔵庫に入れました。明日は、もっとおいしくなります。
+      note: 「一晩おく」＝次の日まで置いておく。「しみる」＝味が中まで入る。煮物は、次の日の方がおいしいとよく言われます。「〜んだよね」＝自分の知っていることを、思い出すように言う話し言葉。
+      en: I put the leftover nikujaga in the fridge for tomorrow's lunch. Leaving it overnight lets the flavour soak in, so it gets even better.
+    teach: { words: [冷蔵庫, 一晩, しみる] }
+    effects: { flags: { made_nikujaga: true } }
+    next: done
+
+  done:
+    type: end
