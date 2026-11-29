@@ -55,4 +55,33 @@ describe('town map', () => {
     }
     for (const t of triggers()) expect(seen.has(`${t.x},${t.y}`), t.loc).toBe(true)
   })
+  it('buildings are mostly plain wall: window tiles are a minority of wall tiles', () => {
+    // gids (see scripts/gen-placeholder-tiles.ts): plain walls 9-12, window walls 13-16
+    const b = layer('buildings').data!
+    const plain = b.filter((g) => g >= 9 && g <= 12).length
+    const windows = b.filter((g) => g >= 13 && g <= 16).length
+    expect(windows).toBeGreaterThan(0)
+    expect(windows).toBeLessThan(plain)
+  })
+  it('outline layer frames only outer edges (no seams inside a building)', () => {
+    const b = layer('buildings').data!
+    const g = layer('ground').data!
+    const o = layer('outline').data!
+    const W = map.width
+    // A cell is "building" if it has a building tile or a door (ground gids 3-6).
+    const inB = (x: number, y: number) => x >= 0 && y >= 0 && x < W && y < map.height && ((b[y * W + x] ?? 0) !== 0 || ((g[y * W + x] ?? 0) >= 3 && (g[y * W + x] ?? 0) <= 6))
+    let edges = 0
+    for (let y = 0; y < map.height; y++)
+      for (let x = 0; x < W; x++) {
+        const gid = o[y * W + x] ?? 0
+        if (!inB(x, y)) {
+          expect(gid, `outline outside a building at ${x},${y}`).toBe(0)
+          continue
+        }
+        const interior = inB(x, y - 1) && inB(x + 1, y) && inB(x, y + 1) && inB(x - 1, y)
+        if (interior) expect(gid, `seam at ${x},${y}`).toBe(0)
+        else edges++
+      }
+    expect(edges).toBeGreaterThan(0)
+  })
 })
