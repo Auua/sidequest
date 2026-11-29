@@ -3,6 +3,8 @@ export interface BusEvents {
   'ui-open': void
   'ui-close': void
   markers: { active: string | null }
+  /** TownScene finished create(); the app re-sends markers it may have emitted earlier. */
+  'town-ready': void
 }
 type Handler<T> = (payload: T) => void
 

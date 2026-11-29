@@ -1,0 +1,284 @@
+// @vitest-environment jsdom
+import 'fake-indexeddb/auto'
+import { readFileSync } from 'node:fs'
+import { clear } from 'idb-keyval'
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+import { App } from '../src/app'
+import type { CompiledDay } from '../src/content/compiled'
+import { ALL_PROFILES, type Profile } from '../src/content/schema'
+import { bus } from '../src/game/bus'
+import { newStory, type StoryState } from '../src/engine/story'
+import { defaultSave, loadSave, writeSave } from '../src/save/storage'
+import { compileFixtureResult, fixtureCtx, FIXTURE_CHARACTERS } from './helpers/compile'
+
+const questYaml = readFileSync('tests/fixtures/app/app-a.yaml', 'utf8')
+const day1: CompiledDay = {
+  day: 1,
+  title: '一日目',
+  slots: [
+    { quest: 'app-a', location: 'konbini', time: '朝', profiles: [...ALL_PROFILES] },
+    { review: true, location: 'home', time: '夜' },
+  ],
+}
+
+let fetched: string[] = []
+function stubFetch() {
+  fetched = []
+  vi.stubGlobal('fetch', async (input: string) => {
+    const url = String(input)
+    fetched.push(url)
+    const json = (data: unknown) => new Response(JSON.stringify(data), { status: 200, headers: { 'content-type': 'application/json' } })
+    if (url.endsWith('/content/days/day1.json')) return json(day1)
+    if (url.endsWith('/content/characters.json')) return json(FIXTURE_CHARACTERS)
+    if (url.endsWith('/content/grammar.json')) return json({})
+    if (url.endsWith('/content/grammar-dict.json')) return json({})
+    const m = /\/content\/quests\/app-a\/([fm]-[fm])\.json$/.exec(url)
+    if (m) {
+      const { quest, dict } = await compileFixtureResult(questYaml, m[1] as Profile)
+      return json({ quest, dict })
+    }
+    return new Response('not found', { status: 404 })
+  })
+}
+
+async function seed(story: Partial<StoryState> = {}) {
+  const s = defaultSave()
+  s.settings = { ...s.settings, profile: 'f-m', playerName: 'ハナ' }
+  s.story = { ...newStory(), ...story }
+  await writeSave(s)
+}
+
+function mount() {
+  const els = { game: document.createElement('div'), ui: document.createElement('div'), hud: document.createElement('div') }
+  document.body.append(els.game, els.hud, els.ui)
+  return els
+}
+
+const click = (root: HTMLElement, text: string) => {
+  const b = [...root.querySelectorAll('button')].find((x) => (x.textContent ?? '').includes(text))
+  if (!b) throw new Error(`no button "${text}" in: ${root.textContent}`)
+  b.click()
+}
+const waitText = (root: HTMLElement, text: string) => vi.waitFor(() => expect(root.textContent).toContain(text))
+
+/** Plays app-a: greet line → choice (option index). */
+async function playA(ui: HTMLElement, option = 0) {
+  await waitText(ui, 'いらっしゃいませ')
+  click(ui, 'つぎへ')
+  await waitText(ui, 'ご利用')
+  ;(ui.querySelectorAll<HTMLButtonElement>('button.option')[option] ?? null)?.click()
+}
+
+let apps: App[] = []
+const make = (els = mount()) => {
+  const app = new App(els)
+  apps.push(app)
+  return { app, els }
+}
+
+beforeAll(async () => {
+  await fixtureCtx()
+}, 60000)
+
+beforeEach(async () => {
+  await clear()
+  stubFetch()
+})
+
+afterEach(() => {
+  for (const a of apps) a.dispose()
+  apps = []
+  document.body.replaceChildren()
+  vi.unstubAllGlobals()
+})
+
+describe('App', () => {
+  it('interacting with the next slot plays it and marks it done in the saved story', async () => {
+    await seed()
+    const markers: (string | null)[] = []
+    const onMarkers = ({ active }: { active: string | null }) => markers.push(active)
+    bus.on('markers', onMarkers)
+    const events: string[] = []
+    const onOpen = () => events.push('open')
+    const onClose = () => events.push('close')
+    bus.on('ui-open', onOpen)
+    bus.on('ui-close', onClose)
+    try {
+      const { app, els } = make()
+      await app.start()
+      expect(markers.at(-1)).toBe('konbini')
+      expect(els.hud.textContent).toContain('一日目・朝')
+      const done = app.handleInteract('konbini')
+      await playA(els.ui)
+      await done
+      const save = await loadSave()
+      expect(save.story.completedToday).toEqual(['app-a'])
+      expect(save.story.flags).toEqual({ said_no_bag: true })
+      expect(save.srs['word:いらっしゃる']).toBeDefined()
+      expect(events).toEqual(['open', 'close'])
+      expect(markers.at(-1)).toBe('home')
+      expect(els.hud.textContent).toContain('一日目・夜')
+    } finally {
+      bus.off('markers', onMarkers)
+      bus.off('ui-open', onOpen)
+      bus.off('ui-close', onClose)
+    }
+  })
+
+  it('wrong location does nothing', async () => {
+    await seed()
+    const opened = vi.fn()
+    bus.on('ui-open', opened)
+    try {
+      const { app, els } = make()
+      await app.start()
+      await app.handleInteract('office')
+      await app.handleInteract('home') // the review slot is not next yet
+      expect(opened).not.toHaveBeenCalled()
+      expect(els.ui.textContent).toBe('')
+      expect((await loadSave()).story.completedToday).toEqual([])
+    } finally {
+      bus.off('ui-open', opened)
+    }
+  })
+
+  it('first start shows the new-game screen; "Anna" is rejected as a name; choosing ハナ + 女性 + 男性 saves profile f-m and the next quest loads quests/<id>/f-m.json', async () => {
+    const { app, els } = make()
+    const started = app.start()
+    await waitText(els.ui, 'はじめまして')
+    expect(els.ui.textContent).toContain('あなたは？')
+    expect(els.ui.textContent).toContain('恋人は？')
+    const name = els.ui.querySelector<HTMLInputElement>('input')!
+    name.value = 'Anna'
+    name.dispatchEvent(new Event('input', { bubbles: true }))
+    const [playerF] = [...els.ui.querySelectorAll<HTMLButtonElement>('.ng-player button')].filter((b) => b.textContent === '女性')
+    const [partnerM] = [...els.ui.querySelectorAll<HTMLButtonElement>('.ng-partner button')].filter((b) => b.textContent === '男性')
+    playerF!.click()
+    partnerM!.click()
+    click(els.ui, 'はじめる')
+    await new Promise((r) => setTimeout(r, 20))
+    expect(els.ui.textContent).toContain('はじめまして') // still open
+    expect((await loadSave()).settings.profile).toBeNull()
+    name.value = 'ハナ'
+    name.dispatchEvent(new Event('input', { bubbles: true }))
+    click(els.ui, 'はじめる')
+    await started
+    expect(els.ui.textContent).not.toContain('はじめまして')
+    const save = await loadSave()
+    expect(save.settings.profile).toBe('f-m')
+    expect(save.settings.playerName).toBe('ハナ')
+    const done = app.handleInteract('konbini')
+    await waitText(els.ui, 'いらっしゃいませ')
+    expect(fetched.some((u) => u.endsWith('/content/quests/app-a/f-m.json'))).toBe(true)
+    expect(els.ui.querySelector('.speaker')?.textContent).toBe('ハルト') // partner of a f-m player
+    click(els.ui, 'つぎへ')
+    await waitText(els.ui, 'ご利用')
+    expect(els.ui.querySelector('.speaker')?.textContent).toBe('佐藤さん')
+    els.ui.querySelector<HTMLButtonElement>('button.option')!.click()
+    await done
+  })
+
+  it('reload mid-quest: progress is not committed, the quest restarts, and taught items stay in SRS', async () => {
+    await seed()
+    const first = make()
+    await first.app.start()
+    void first.app.handleInteract('konbini')
+    await waitText(first.els.ui, 'いらっしゃいませ')
+    click(first.els.ui, 'つぎへ')
+    await waitText(first.els.ui, 'ご利用')
+    await vi.waitFor(async () => expect((await loadSave()).srs['word:いらっしゃる']).toBeDefined())
+    // Throw the first app away without finishing the quest.
+    first.app.dispose()
+    first.els.ui.remove()
+
+    const second = make()
+    await second.app.start()
+    const save = await loadSave()
+    expect(save.story.completedToday).toEqual([])
+    const item = save.srs['word:いらっしゃる']!
+    expect(item.label).toBe('いらっしゃる')
+    expect(item.reading).toBe('いらっしゃる')
+    expect(item.meaning.length).toBeGreaterThan(0)
+    expect(item.example.questId).toBe('app-a')
+    expect(item.example.text.raw).toBe('いらっしゃいませ。')
+    expect(item.example.en).toBe('Welcome.')
+    const done = second.app.handleInteract('konbini')
+    await waitText(second.els.ui, 'いらっしゃいませ') // restarted from start
+    expect(second.els.ui.textContent).not.toContain('ご利用')
+    await playA(second.els.ui)
+    await done
+    expect((await loadSave()).story.completedToday).toEqual(['app-a'])
+  })
+
+  it('review slot ends the day; with no day 2 the HUD shows つづく…', async () => {
+    await seed({ completedToday: ['app-a'] })
+    const { app, els } = make()
+    await app.start()
+    const done = app.handleInteract('home')
+    await waitText(els.ui, 'おやすみなさい')
+    click(els.ui, 'つぎへ')
+    await done
+    const save = await loadSave()
+    expect(save.story.day).toBe(2)
+    expect(save.story.dayLog.map((e) => e.day)).toEqual([1])
+    expect(els.hud.textContent).toContain('つづく…')
+    // The town stays walkable and nothing is interactable.
+    await app.handleInteract('konbini')
+    expect(els.ui.textContent).toBe('')
+  })
+
+  it('replayDay(1) plays in sandbox: saved flags are unchanged and SRS additions are kept', async () => {
+    await seed({
+      day: 2,
+      flags: { met_partner: true },
+      dayLog: [{ day: 1, quests: ['app-a', '#review'], startSnapshot: { flags: {}, relationships: {} } }],
+      dayStart: { flags: { met_partner: true }, relationships: {} },
+    })
+    const { app, els } = make()
+    await app.start()
+    expect(els.hud.textContent).toContain('つづく…')
+    const done = app.replayDay(1)
+    await playA(els.ui, 0)
+    await done
+    const save = await loadSave()
+    expect(save.story.flags).toEqual({ met_partner: true })
+    expect(save.story.day).toBe(2)
+    expect(save.story.dayLog).toHaveLength(1)
+    expect(save.srs['word:いらっしゃる']).toBeDefined()
+  })
+
+  it('with no day or grammar content (only characters.json), start() does not crash and the HUD shows つづく…', async () => {
+    vi.stubGlobal('fetch', async (input: string) =>
+      String(input).endsWith('/content/characters.json') ? new Response(JSON.stringify(FIXTURE_CHARACTERS), { status: 200 }) : new Response('not found', { status: 404 }),
+    )
+    await seed()
+    const { app, els } = make()
+    await app.start()
+    expect(els.hud.textContent).toContain('つづく…')
+    await app.handleInteract('konbini')
+    expect(els.ui.textContent).toBe('')
+  })
+})
+
+describe('HUD', () => {
+  it('Q opens the quest log with titles, ✓ and review badges; settings and 日記 replay', async () => {
+    await seed({ completedToday: ['app-a'], dayLog: [{ day: 1, quests: ['app-a'], startSnapshot: { flags: {}, relationships: {} } }] })
+    const { app, els } = make()
+    await app.start()
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'q', bubbles: true }))
+    await waitText(els.hud, 'コンビニで')
+    const log = els.hud.querySelector('.quest-log')!
+    expect(log.textContent).toContain('✓')
+    expect(log.textContent).toContain('AI確認済')
+    expect(log.textContent).toContain('自動')
+    expect(log.textContent).toContain('日記')
+    click(els.hud, 'なし')
+    await vi.waitFor(async () => expect((await loadSave()).settings.furigana).toBe('never'))
+    click(els.hud, '読み上げ')
+    await vi.waitFor(async () => expect((await loadSave()).settings.tts).toBe(true))
+    const replay = vi.spyOn(app, 'replayDay').mockResolvedValue()
+    click(els.hud, 'もう一度')
+    expect(replay).toHaveBeenCalledWith(1)
+    expect(els.hud.querySelector('.quest-log')).toBeNull()
+  })
+})

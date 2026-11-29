@@ -1,0 +1,28 @@
+id: app-a
+title: コンビニで
+review: ai-checked
+start: greet
+nodes:
+  greet:
+    type: line
+    speaker: partner
+    text: いらっしゃいませ。
+    source: authored
+    hints: { ja: こんにちは。, note: 袋です。, en: Welcome. }
+    teach: { words: [いらっしゃる] }
+    next: pick
+  pick:
+    type: choice
+    speaker: sato
+    text: 袋はご利用ですか？
+    source: authored
+    hints: { ja: 袋ですか？, note: 袋です。, en: "Do you need a bag?" }
+    options:
+      - text: 大丈夫です。
+        en: I'm fine.
+        next: done
+        effects: { flags: { said_no_bag: true } }
+      - text: ありがとう。
+        next: done
+  done:
+    type: end

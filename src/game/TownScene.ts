@@ -82,6 +82,7 @@ export class TownScene extends Phaser.Scene {
       bus.off('ui-close', this.onClose)
       bus.off('markers', this.onMarkers)
     })
+    bus.emit('town-ready')
   }
 
   update(): void {

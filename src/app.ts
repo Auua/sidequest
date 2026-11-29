@@ -1,0 +1,244 @@
+// The playable game: save + day flow, wiring the Phaser town (bus), the HTML dialogue, the review screen and the HUD.
+import type { CompiledDay, CompiledGrammar, CompiledQuest, QuestDict, RichText, Token } from './content/compiled'
+import { loadCharacters, loadDay, loadGrammar, loadGrammarDict, loadQuest } from './content/runtime'
+import { profileParts, type CharactersSource, type Profile } from './content/schema'
+import { QuestRunner } from './engine/runner'
+import { commitQuestResult, endDay, nextSlot, startSandbox, type StoryState } from './engine/story'
+import { bus } from './game/bus'
+import { defaultSave, loadSave, writeSave, type SaveData, type Settings } from './save/storage'
+import { srsItemFor, type ItemSource } from './srs/items'
+import { Srs } from './srs/srs'
+import { DialogueController } from './ui/dialogue'
+import { dayLabel, Hud, type QuestLogEntry } from './ui/hud'
+import { showNewGame, type ProfileChoice } from './ui/newGame'
+import { ReviewScreen } from './ui/review'
+
+export type AppElements = { game: HTMLElement; ui: HTMLElement; hud: HTMLElement }
+export type AppOptions = { mountGame?: (parent: HTMLElement) => void }
+
+type QuestFile = { quest: CompiledQuest; dict: QuestDict }
+
+export class App {
+  private save: SaveData = defaultSave()
+  private srs = new Srs()
+  private day: CompiledDay | null = null
+  private characters: CharactersSource | undefined
+  private grammar: CompiledGrammar = {}
+  private grammarDict: QuestDict = {}
+  private hud: Hud | undefined
+  private busy = false
+  private writes: Promise<void> = Promise.resolve()
+  private readonly quests = new Map<string, Promise<QuestFile>>()
+
+  constructor(
+    private readonly els: AppElements,
+    private readonly opts: AppOptions = {},
+  ) {}
+
+  private get story(): StoryState {
+    return this.save.story
+  }
+
+  private get settings(): Settings {
+    return this.save.settings
+  }
+
+  async start(): Promise<void> {
+    this.save = await loadSave()
+    this.srs = Srs.fromJSON(this.save.srs)
+    ;[this.characters, this.grammar, this.grammarDict] = await Promise.all([loadCharacters(), loadGrammar(), loadGrammarDict()])
+    this.hud = new Hud(this.els.hud, {
+      settings: () => this.settings,
+      dayLog: () => this.story.dayLog,
+      questLog: () => this.questLog(),
+      canOpen: () => !this.busy,
+      onOpen: () => bus.emit('ui-open'),
+      onClose: () => {
+        bus.emit('ui-close')
+        this.refocus()
+      },
+      onSettings: (patch) => {
+        Object.assign(this.settings, patch)
+        void this.persist()
+      },
+      onProfile: (c) => this.applyProfile(c),
+      onReplay: (d) => void this.replayDay(d).catch((e: unknown) => console.error(e)),
+    })
+    bus.on('interact', this.onInteract)
+    bus.on('town-ready', this.onTownReady)
+    this.opts.mountGame?.(this.els.game)
+    if (this.settings.profile === null) {
+      await this.withUi(async () => {
+        this.applyProfile(await showNewGame(this.els.ui))
+        await this.writes
+      })
+    }
+    this.day = await loadDay(this.story.day)
+    this.refresh()
+  }
+
+  dispose(): void {
+    bus.off('interact', this.onInteract)
+    bus.off('town-ready', this.onTownReady)
+    this.hud?.dispose()
+  }
+
+  async handleInteract(location: string): Promise<void> {
+    const profile = this.settings.profile
+    if (this.busy || this.hud?.isOpen || !profile) return
+    const slot = nextSlot(this.story, this.day, profile)
+    if (!slot || slot.location !== location) return
+    await this.withUi(async () => {
+      if ('review' in slot) {
+        await new ReviewScreen(this.els.ui, this.srs, { ...this.settings }, { todayIds: [...this.story.taughtToday] }).open()
+        this.save.story = endDay(this.story)
+        await this.persist()
+        this.day = await loadDay(this.story.day)
+      } else {
+        const working = await this.playQuest(slot.quest, this.story, profile)
+        this.save.story = commitQuestResult(this.story, working, slot.quest, false)
+        await this.persist()
+      }
+    })
+  }
+
+  /** Replays a finished day from its start snapshot; the story is untouched, SRS additions are kept. */
+  async replayDay(day: number): Promise<void> {
+    const profile = this.settings.profile
+    if (this.busy || this.hud?.isOpen || !profile) return
+    const entry = this.story.dayLog.find((e) => e.day === day)
+    if (!entry) return
+    await this.withUi(async () => {
+      const compiled = await loadDay(day)
+      const playable = (q: string) => !compiled || compiled.slots.some((s) => 'quest' in s && s.quest === q && s.profiles.includes(profile))
+      let sandbox = startSandbox(this.story, day)
+      for (const q of entry.quests) {
+        if (q === '#review' || !playable(q)) continue
+        const working = await this.playQuest(q, sandbox, profile)
+        sandbox = commitQuestResult(sandbox, working, q, false)
+      }
+      await this.persist()
+    })
+  }
+
+  // ── quests ───────────────────────────────────────────────────────────────────
+
+  private quest(id: string, profile: Profile): Promise<QuestFile> {
+    const key = `${id}/${profile}`
+    let p = this.quests.get(key)
+    if (!p) {
+      p = loadQuest(id, profile)
+      p.catch(() => this.quests.delete(key))
+      this.quests.set(key, p)
+    }
+    return p
+  }
+
+  /** Plays one quest from its start; resolves with the runner's final (uncommitted) state. */
+  private async playQuest(id: string, state: StoryState, profile: Profile): Promise<StoryState> {
+    const { quest, dict } = await this.quest(id, profile)
+    const merged = { ...this.grammarDict, ...dict }
+    const src = (sentence: RichText, en: string): ItemSource => ({ sentence, en, questId: quest.id, dict: merged, grammar: this.grammar })
+    const runner = new QuestRunner(quest, state)
+    // One controller per play: it captures the settings at construction.
+    const ctl = new DialogueController(this.els.ui, {
+      srs: this.srs,
+      settings: { ...this.settings },
+      dict: merged,
+      grammar: this.grammar,
+      onTeach: (e) => this.learn(e.ids, src(e.sentence, e.en)),
+      onTapWord: (t: Token, sentence, en) => this.learn([`word:${t.base}`], src(sentence, en), t),
+      speakerName: (s) => this.speakerName(s, profile),
+    })
+    await ctl.play(runner, quest.presentation)
+    return runner.state
+  }
+
+  private speakerName(s: string, profile: Profile): string {
+    const c = this.characters
+    if (!c) return s
+    if (Object.hasOwn(c.characters, s)) return c.characters[s]!.name
+    return s === 'partner' ? c.partner[profileParts(profile).partner].name : s
+  }
+
+  private learn(ids: string[], src: ItemSource, token?: Token): void {
+    let added = false
+    for (const id of ids) {
+      const item = srsItemFor(id, src, token)
+      if (item && this.srs.add(item)) added = true
+    }
+    if (added) void this.persist()
+  }
+
+  private async questLog(): Promise<QuestLogEntry[]> {
+    const profile = this.settings.profile
+    if (!this.day || !profile) return []
+    const done = this.story.completedToday
+    return Promise.all(
+      this.day.slots.flatMap((s) => {
+        if ('review' in s) return [Promise.resolve({ title: 'おさらい', done: done.includes('#review') })]
+        if (!s.profiles.includes(profile)) return []
+        return [
+          this.quest(s.quest, profile).then(
+            ({ quest }) => ({ title: quest.title, done: done.includes(s.quest), review: quest.review }),
+            () => ({ title: s.quest, done: done.includes(s.quest) }),
+          ),
+        ]
+      }),
+    )
+  }
+
+  // ── state, UI and focus ──────────────────────────────────────────────────────
+
+  private applyProfile(c: ProfileChoice): void {
+    this.settings.playerName = c.playerName
+    this.settings.profile = c.profile
+    void this.persist()
+    if (this.hud) this.refresh()
+  }
+
+  /** Writes are queued so a later save never lands before an earlier one. */
+  private persist(): Promise<void> {
+    this.save.srs = this.srs.toJSON()
+    const data = this.save
+    this.writes = this.writes.then(() => writeSave(data)).catch((e: unknown) => console.error('Save failed', e))
+    return this.writes
+  }
+
+  private async withUi(fn: () => Promise<void>): Promise<void> {
+    this.busy = true
+    bus.emit('ui-open')
+    try {
+      await fn()
+    } finally {
+      this.busy = false
+      this.refresh()
+      bus.emit('ui-close')
+      this.refocus()
+    }
+  }
+
+  private refresh(): void {
+    const profile = this.settings.profile
+    const slot = profile ? nextSlot(this.story, this.day, profile) : null
+    this.hud?.setStatus(this.day ? dayLabel(this.story.day, slot?.time) : 'つづく…')
+    bus.emit('markers', { active: slot && !this.busy ? slot.location : null })
+  }
+
+  /** Give the keyboard back to the town: TownScene ignores keys while a button or input has focus. */
+  private refocus(): void {
+    const doc = this.els.ui.ownerDocument
+    const ae = doc.activeElement
+    if (ae instanceof HTMLElement && (this.els.ui.contains(ae) || this.els.hud.contains(ae))) ae.blur()
+    this.els.game.querySelector('canvas')?.focus()
+  }
+
+  private readonly onInteract = ({ location }: { location: string }): void => {
+    void this.handleInteract(location).catch((e: unknown) => console.error(e))
+  }
+
+  private readonly onTownReady = (): void => {
+    if (this.busy || this.hud?.isOpen) bus.emit('ui-open')
+    this.refresh()
+  }
+}

@@ -19,5 +19,6 @@ for (const q of build.quests) {
 }
 for (const day of build.days) write(join(OUT, 'days', `day${day.day}.json`), day)
 write(join(OUT, 'grammar.json'), build.grammar)
+write(join(OUT, 'grammar-dict.json'), build.grammarDict)
 write(join(OUT, 'characters.json'), build.characters)
 console.log(`wrote ${build.quests.length} quest(s), ${build.days.length} day(s), ${Object.keys(build.grammar).length} grammar note(s) to ${OUT}/`)
