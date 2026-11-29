@@ -131,6 +131,69 @@ describe('DialogueController', () => {
     expect(r.view().kind).toBe('point')
   })
 
+  it('after the reveal, Enter in the input advances instead of re-submitting the wrong answer', () => {
+    const { ctl } = setup()
+    const r = at('ask')
+    void ctl.play(r, 'dialogue')
+    for (let i = 0; i < 4; i++) {
+      const input = root.querySelector('input[lang="ja"]') as HTMLInputElement
+      input.value = 'ちがう'
+      key('Enter', {}, input)
+    }
+    const input = root.querySelector('input[lang="ja"]') as HTMLInputElement
+    expect(root.querySelector('.revealed')).not.toBeNull()
+    expect(input.value).toBe('')
+    key('Enter', {}, input)
+    expect(r.view()).toMatchObject({ kind: 'point', nodeId: 'where' })
+  })
+
+  it('clicking ヒント on an input node raises the hint level', () => {
+    const { ctl } = setup()
+    const r = at('ask')
+    void ctl.play(r, 'dialogue')
+    const hint = root.querySelector('button.hint') as HTMLButtonElement
+    expect(hint.textContent).toBe('ヒント')
+    hint.click()
+    expect(r.hintLevel()).toBe(1)
+    expect(root.querySelectorAll('.hints > *')).toHaveLength(1)
+  })
+
+  it('a ヒント button shows on line, choice and point views', async () => {
+    for (const [node, kind] of [['greet', 'line'], ['pick', 'choice'], ['where', 'point']] as const) {
+      const { ctl } = setup()
+      const r = at(node)
+      void ctl.play(r, 'dialogue')
+      expect(r.view().kind).toBe(kind)
+      ;(root.querySelector('button.hint') as HTMLButtonElement).click()
+      expect(r.hintLevel(), node).toBe(1)
+      document.body.replaceChildren()
+    }
+  })
+
+  it('Esc blurs the answer field so H requests a hint', () => {
+    const { ctl } = setup()
+    const r = at('ask')
+    void ctl.play(r, 'dialogue')
+    const input = root.querySelector('input[lang="ja"]') as HTMLInputElement
+    expect(document.activeElement).toBe(input)
+    key('Escape', {}, input)
+    expect(document.activeElement).not.toBe(input)
+    key('h')
+    expect(r.hintLevel()).toBe(1)
+  })
+
+  it('a failed body-map load shows a Japanese message and logs the error', async () => {
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {})
+    try {
+      const { ctl } = setup({ loadSvg: () => Promise.reject(new Error('404')) })
+      void ctl.play(at('where'), 'dialogue')
+      await vi.waitFor(() => expect(root.querySelector('.body-wrap')!.textContent).toBe('図を読み込めませんでした。'))
+      expect(err).toHaveBeenCalledTimes(1)
+    } finally {
+      err.mockRestore()
+    }
+  })
+
   it('Enter during IME composition does not submit', () => {
     const { ctl } = setup()
     const r = at('ask')
@@ -289,7 +352,26 @@ describe('DialogueController', () => {
     key('Enter')
     await done
     expect(root.children).toHaveLength(0)
-    expect(() => key('Enter')).not.toThrow()
     expect(r.view().kind).toBe('end')
+  })
+
+  it('end removes the keydown listener; a second play handles each key once', async () => {
+    const add = vi.spyOn(document, 'addEventListener')
+    const remove = vi.spyOn(document, 'removeEventListener')
+    try {
+      const { ctl } = setup()
+      const done = ctl.play(at('bad'), 'dialogue')
+      const handler = add.mock.calls.find((c) => c[0] === 'keydown')![1]
+      key('Enter')
+      await done
+      expect(remove).toHaveBeenCalledWith('keydown', handler)
+      const r2 = at('one', phone)
+      void ctl.play(r2, 'dialogue')
+      key('Enter')
+      expect(r2.view()).toMatchObject({ kind: 'line', nodeId: 'two' })
+    } finally {
+      add.mockRestore()
+      remove.mockRestore()
+    }
   })
 })

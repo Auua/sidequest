@@ -4,7 +4,7 @@ import type { QuestRunner, RunnerEvent, View } from '../engine/runner'
 import type { Settings } from '../save/storage'
 import type { Srs } from '../srs/srs'
 import { renderBodyMap, renderRegionLabel } from './bodyMap'
-import { el, grammarLinksFor, hintsBlock, lineBlock, nextButton, optionButton, type PartsCtx } from './dialogueParts'
+import { button, el, grammarLinksFor, hintsBlock, lineBlock, nextButton, optionButton, shake, type PartsCtx } from './dialogueParts'
 import { furiganaRule, renderRichText } from './richText'
 import { showWordPopup } from './wordPopup'
 
@@ -145,7 +145,7 @@ export class DialogueController {
     }
     this.lastBubbled = v.nodeId
     this.hintsEl = hintsBlock(this.ctx, v.hints, this.r.hintLevel())
-    panel.append(this.hintsEl)
+    panel.append(this.hintsEl, button('hint', 'ヒント', () => this.hint()))
 
     switch (v.kind) {
       case 'line':
@@ -225,7 +225,9 @@ export class DialogueController {
       // IME: Enter confirms the conversion, not the answer. Chrome flags isComposing; Safari sends keyCode 229 after compositionend.
       if (e.isComposing || e.keyCode === 229 || this.composing) return
       e.preventDefault()
-      this.submit(input.value)
+      // Once revealed, an empty Enter moves on (the wrong answer is not put back, so it can't loop).
+      if (v.revealed && !input.value.trim()) this.act((r) => r.advance())
+      else this.submit(input.value)
     })
     panel.append(input)
     input.focus()
@@ -240,7 +242,8 @@ export class DialogueController {
     if (correct) return
     const input = this.panel?.querySelector<HTMLInputElement>('input.answer')
     if (!input) return
-    input.value = value
+    const v = this.r.view()
+    if (!(v.kind === 'input' && v.revealed)) input.value = value
     shake(input)
     input.focus()
   }
@@ -269,7 +272,8 @@ export class DialogueController {
         mount(text)
       },
       (err: unknown) => {
-        if (seq === this.renderSeq) wrap.textContent = String(err)
+        console.error(`Failed to load body map ${v.map}`, err)
+        if (seq === this.renderSeq) wrap.textContent = '図を読み込めませんでした。'
       },
     )
   }
@@ -291,6 +295,7 @@ export class DialogueController {
     const go = () => this.render()
     this.ack = go
     this.panel!.querySelector('.hints')?.remove()
+    this.panel!.querySelector('button.hint')?.remove()
     this.panel!.append(nextButton(go))
   }
 
@@ -311,7 +316,12 @@ export class DialogueController {
 
   private readonly onKey = (e: KeyboardEvent): void => {
     if (!this.runner) return
-    if (e.key === 'Escape') return this.closeWord()
+    if (e.key === 'Escape') {
+      // Esc closes an open popup first; otherwise it leaves the answer field so H / 1–9 work.
+      if (this.closePopup) return this.closeWord()
+      if (isTextField(e.target)) (e.target as HTMLElement).blur()
+      return
+    }
     if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey || isTextField(e.target)) return
     const onButton = e.target instanceof HTMLElement && e.target.tagName === 'BUTTON'
     if (e.key === 'Enter' || e.key === ' ') {
@@ -339,11 +349,4 @@ export class DialogueController {
     this.r.requestHint()
     this.refreshHints(v)
   }
-}
-
-function shake(target: HTMLElement): void {
-  target.classList.remove('shake')
-  void target.offsetWidth // restart the animation
-  target.classList.add('shake')
-  target.addEventListener('animationend', () => target.classList.remove('shake'), { once: true })
 }
