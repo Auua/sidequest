@@ -34,10 +34,11 @@ function rows(id: string, n: CompiledNode): string[] {
   return [main, ...extra]
 }
 
-export function exportReviewMarkdown(quest: CompiledQuest): string {
+/** One profile's table. `profiles` labels the heading (default: the quest's own profile). */
+export function exportReviewMarkdown(quest: CompiledQuest, profiles: string[] = [quest.profile]): string {
   const overrides = Object.entries(quest.readings).map(([k, v]) => `${k}→${v}`).join(', ')
   return [
-    `## ${quest.title} (${quest.id}) — profile ${quest.profile}`,
+    `## ${quest.title} (${quest.id}) — profile${profiles.length > 1 ? 's' : ''} ${profiles.join(', ')}`,
     '',
     `review: ${quest.review} · presentation: ${quest.presentation} · readings overrides: ${overrides || '(none)'}`,
     '',
@@ -46,4 +47,19 @@ export function exportReviewMarkdown(quest: CompiledQuest): string {
     ...Object.entries(quest.nodes).flatMap(([id, n]) => rows(id, n)),
     '',
   ].join('\n')
+}
+
+/**
+ * All profiles of one quest, with identical tables collapsed into one labelled with every profile it covers.
+ * Only profiles whose variants really change the text get a table of their own (keeps AI-review prompts small).
+ */
+export function exportReviewMarkdownAll(quests: CompiledQuest[]): string {
+  const groups = new Map<string, { quest: CompiledQuest; profiles: string[] }>()
+  for (const q of quests) {
+    const key = exportReviewMarkdown(q, ['*'])
+    const g = groups.get(key)
+    if (g) g.profiles.push(q.profile)
+    else groups.set(key, { quest: q, profiles: [q.profile] })
+  }
+  return [...groups.values()].map((g) => exportReviewMarkdown(g.quest, g.profiles)).join('\n')
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildRequest, DEFAULT_MODEL, describeError, findingsMarkdown, isRetryable, parseEnv, parseFindings, reviewConfig } from '../../scripts/lib/ai-review'
+import { buildRequest, DEFAULT_MODEL, describeError, isRetryable, parseEnv, parseFindings, reviewConfig, updateReviewFile } from '../../scripts/lib/ai-review'
 
 describe('ai-review: env', () => {
   it('parses KEY=value lines, comments, quotes and export', () => {
@@ -39,13 +39,32 @@ describe('ai-review: findings', () => {
     expect(() => parseFindings('not json')).toThrow()
   })
 
-  it('renders a markdown table with model, date and an empty Decisions section, escaping pipes and newlines', () => {
-    const md = findingsMarkdown('day1-morning', 'gemini-flash-latest', '2026-11-29', [{ node: 'a|b', problem: 'line1\nline2', fix: 'x' }])
+  it('first run: creates the file with a dated run table (pipes and newlines escaped) and a Decisions stub', () => {
+    const md = updateReviewFile(undefined, 'day1-morning', 'gemini-flash-latest', '2026-11-29', [{ node: 'a|b', problem: 'line1\nline2', fix: 'x' }])
     expect(md).toContain('# AI cross-check: day1-morning')
-    expect(md).toContain('model: gemini-flash-latest · date: 2026-11-29')
+    expect(md).toContain('## Gemini run 2026-11-29 (gemini-flash-latest)')
     expect(md).toContain('| 1 | a\\|b | line1<br>line2 | x |')
-    expect(md).toContain('## Decisions')
-    expect(findingsMarkdown('q', 'm', 'd', [])).toContain('(none)')
+    expect(md.indexOf('## Gemini run')).toBeLessThan(md.indexOf('## Decisions'))
+    expect(updateReviewFile(undefined, 'q', 'm', 'd', [])).toContain('(no findings)')
+  })
+
+  it('later runs are inserted before Decisions; earlier runs and decisions are kept', () => {
+    const first = updateReviewFile(undefined, 'q', 'm1', '2026-11-29', [{ node: 'n1', problem: 'p1', fix: 'f1' }])
+    const decided = first.replace('(to be filled in by the author)', '| 1 | applied | ok |')
+    const second = updateReviewFile(decided, 'q', 'm2', '2026-11-30', [{ node: 'n2', problem: 'p2', fix: 'f2' }])
+    expect(second).toContain('## Gemini run 2026-11-29 (m1)')
+    expect(second).toContain('| 1 | n1 | p1 | f1 |')
+    expect(second).toContain('| 1 | applied | ok |')
+    const i1 = second.indexOf('## Gemini run 2026-11-29'), i2 = second.indexOf('## Gemini run 2026-11-30'), id = second.indexOf('## Decisions')
+    expect(i1).toBeLessThan(i2)
+    expect(i2).toBeLessThan(id)
+    expect(second.match(/^## Decisions/gm)).toHaveLength(1)
+  })
+
+  it('a file without a Decisions heading gets the run appended plus a stub', () => {
+    const md = updateReviewFile('# old notes\n', 'q', 'm', 'd', [])
+    expect(md.startsWith('# old notes')).toBe(true)
+    expect(md).toMatch(/## Gemini run d \(m\)[\s\S]*## Decisions/)
   })
 })
 

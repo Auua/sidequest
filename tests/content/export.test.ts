@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest'
-import { compileFixture, fixtureCtx } from '../helpers/compile'
-import { exportReviewMarkdown } from '../../src/content/review'
+import { compileFixture, fixtureCtx, readFixture } from '../helpers/compile'
+import { exportReviewMarkdown, exportReviewMarkdownAll } from '../../src/content/review'
 
 beforeAll(async () => {
   await fixtureCtx()
@@ -39,5 +39,24 @@ describe('exportReviewMarkdown (Review Focus 2)', () => {
     expect(c[3]).toBe('こんにちはさむいですね')
     expect(c[6]).toBe("It's cold today.")
     expect(c[7]).toBe('authored')
+  })
+})
+
+describe('exportReviewMarkdownAll: identical profile tables collapse', () => {
+  it('a gender-neutral quest gives one table labelled with all four profiles', async () => {
+    const quests = await Promise.all((['f-m', 'f-f', 'm-f', 'm-m'] as const).map((p) => compileFixture(yaml, p)))
+    const md = exportReviewMarkdownAll(quests)
+    expect(md.match(/^## /gm)).toHaveLength(1)
+    expect(md).toContain('## 寒い日 (cold-day) — profiles f-m, f-f, m-f, m-m')
+    expect(md.match(/^\| hi \|/gm)).toHaveLength(1)
+  })
+
+  it('profiles whose variants change the text keep their own table', async () => {
+    const quests = await Promise.all((['f-m', 'm-f'] as const).map((p) => compileFixture(readFixture('date-cafe'), p)))
+    const md = exportReviewMarkdownAll(quests)
+    expect(md.match(/^## /gm)).toHaveLength(2)
+    expect(md).toContain('— profile f-m\n')
+    expect(md).toContain('— profile m-f\n')
+    expect(md).toContain('ごめんな')
   })
 })

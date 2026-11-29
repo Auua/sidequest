@@ -1,9 +1,9 @@
 // npm run ai-review <questId>: Gemini cross-check of review/<id>.md with content/REVIEWING.md as the system prompt.
-// Writes content/reviews/<id>.md. The API key comes from .env.local (or the environment) and is never printed.
+// Adds a dated run section to content/reviews/<id>.md, keeping earlier runs and the Decisions section. The API key comes from .env.local (or the environment) and is never printed.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { GoogleGenAI } from '@google/genai'
-import { buildRequest, describeError, findingsMarkdown, isRetryable, parseEnv, parseFindings, reviewConfig } from './lib/ai-review'
+import { buildRequest, describeError, isRetryable, parseEnv, parseFindings, reviewConfig, updateReviewFile } from './lib/ai-review'
 
 const TRIES = 2
 
@@ -50,5 +50,6 @@ try {
 
 mkdirSync(join('content', 'reviews'), { recursive: true })
 const out = join('content', 'reviews', `${questId}.md`)
-writeFileSync(out, findingsMarkdown(questId, config.model, new Date().toISOString().slice(0, 10), findings))
+const existing = existsSync(out) ? readFileSync(out, 'utf8') : undefined
+writeFileSync(out, updateReviewFile(existing, questId, config.model, new Date().toISOString().slice(0, 10), findings))
 console.log(`wrote ${out} (${findings.length} finding(s))`)
