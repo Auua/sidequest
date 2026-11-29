@@ -1,0 +1,37 @@
+# Authoring quests
+
+Rules every quest follows (Tasks 13–17 and later). The schema is `src/content/schema.ts`; `npm run validate` checks most of what follows.
+
+## Shape
+- A quest has **12–30 nodes**, at least **one choice option with an `etiquette` consequence**, and at least **5 teach words**.
+- Every `line`, `choice` and `input` node carries the full **hint ladder**: `hints.ja` (the same idea in simpler Japanese), `hints.note` (a reading or grammar note, in Japanese), `hints.en` (English).
+- `teach` on a **choice** node requires that node to have `text` (the review card's sentence comes from it). A teach word must occur in the node's text, options or accepted answers, never only in the hints.
+- Each slot's quest ends with a reachable `end`. Wrong-choice loops (back to the same choice after etiquette feedback) are fine.
+- **Day 1** needs at least one `branch` that reads a flag set in an earlier quest (for example, the partner's LINE message reacts to something from the konbini or office). Set flags with descriptive names (`took_out_rubbish`, `bought_pudding`) and list the ones later quests may read in the quest's header comment.
+
+## Where the Japanese comes from
+1. First search `data/raw/jpn_sentences.tsv` (`grep`) for sentences that fit the situation and use them **verbatim** with `source: tatoeba:<id>`. The validator rejects any difference.
+2. Otherwise write the line fresh (`source: authored`), checking usage by hand in Weblio, JMdict examples and natural dialogue in web novels as **style reference only**. Never copy web-novel text, and never scrape Weblio.
+3. Real, natural Japanese with kanji: furigana is automatic, so do not add readings in parentheses (they break tokenization) and do not simplify kanji away.
+
+## Register per speaker
+- Shop staff: 接客敬語 (いらっしゃいませ, 〜でよろしいでしょうか).
+- 山本部長 and 田中先輩 at work: the right keigo (to 部長: 尊敬語／謙譲語; 先輩 may answer in softer です／ます).
+- Neighbours (佐藤さん): polite です／ます, warm, may mix in friendly endings (〜ね, ありがとうね).
+- The partner: casual speech.
+
+## Characters and profiles
+- Characters live in `content/characters.yaml`: `sato` (佐藤さん), `tanaka` (田中先輩), `yamamoto` (山本部長), and `partner` = **ハルト** (male) / **ユイ** (female). Walk-on roles use literal labels (店員). Narration and the player's own thoughts have no `speaker`.
+- NPCs address the player as `{player}さん`. `{player}` is never allowed in `accept`, and `hints.en` is plain text (no `{player}`).
+- Use `variants` (`when: { player?, partner? }`) wherever gender really changes the Japanese: casual first person, ちゃん／くん, the partner's speech. Do not copy whole files per profile. Gender-neutral quests leave `profiles` at the default.
+
+## Readings and the dictionary
+- If kuromoji splits a word or set phrase you teach (おはようございます, 行ってきます, ゴミ出し) or misreads one, add it to `readings:` (surface → hiragana). A multi-token key merges those tokens into one word.
+- Fix every validator warning, or justify it in a YAML comment next to the node.
+
+## Workflow (per quest)
+1. Write the YAML (and any `content/grammar/g-*.yaml` it references) and add its slot to `content/days/dayN.yaml`.
+2. `npm run validate` → 0 errors; fix or justify warnings.
+3. `npm run export-review <id>` → `review/<id>.md`, then `npm run ai-review <id>` (Gemini cross-check, prompt in `content/REVIEWING.md`) → `content/reviews/<id>.md`.
+4. Decide every finding: apply it, or record why not under **Decisions** in `content/reviews/<id>.md`. Re-validate, then set `review: ai-checked`. Gemini's suggestions are never applied automatically.
+5. Play it (`npm run dev`) and commit.
