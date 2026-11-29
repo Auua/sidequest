@@ -1,0 +1,630 @@
+# Day 1, 夜 at home: a LINE chat with the partner (ハルト in f-m) after dinner (presentation: phone).
+# Every speaking node is a message from ハルト; the player's choices and typed answers are her own messages.
+# Casual couple speech: ハルト speaks casually and warmly (俺, 〜じゃん, 〜よな, マジか), the player answers in
+# plain casual speech (〜だよ, 〜かな, 〜ちゃった). LINE culture: スタンプ, 既読 and 既読スルー.
+# Etiquette points: leaving a message 既読 without answering (既読スルー) can worry the other person;
+# business keigo to a partner sounds cold.
+# Reads (earlier quests):
+#   nikujaga_salty (day1-cooking): ハルト teases her about the salty nikujaga
+#   bought_pudding (day1-konbini, carried home in day1-super): she sends a photo of the new pudding
+# Two natural answers → both accepted: being busy this weekend branches to "next weekend, then"
+# (and a polite です／ます answer branches to ハルト teasing her for the keigo);
+# turning down the aquarium branches to "another time".
+# Relationships: partner (+1 for telling him about the incident, promising to cook for him, accepting the date).
+# Flags later quests may read:
+#   weekend_busy:  true if she said she is busy this weekend (the date moves to next weekend)
+#   aquarium_date: true if she accepted the aquarium date (the romance hook for a later day)
+#   promised_to_cook: true if she promised to cook for him
+# validate warnings kept: "ハルト" (the partner's name in the f-m hints; names have no JMdict entry), "LINE"
+# (the app's name, written in Latin letters as in Japan; reading fixed to らいん), "ステージング" (as in
+# day1-office) and "来週末" (merged so it reads らいしゅうまつ; JMdict has 週末 and 今週末 only). Furigana is
+# correct for all of them; only the word popup is missing.
+id: day1-line
+title: 夜・LINE
+review: unreviewed   # Gemini cross-check pending: both attempts hit 429 (see content/reviews/day1-line.md)
+presentation: phone
+profiles: [f-m]
+start: stamp_in
+readings:
+  # kuromoji splits these; merge them so the popup and review card show the whole word.
+  既読: きどく
+  既読スルー: きどくするー
+  晩ご飯: ばんごはん
+  今週末: こんしゅうまつ
+  来週末: らいしゅうまつ
+  急に: きゅうに
+  # kuromoji misreadings found in the exported 読み column:
+  LINE: らいん         # read ぃね otherwise
+  行く行く: いくいく   # read ゆくゆく otherwise
+  家: うち             # casual 「もう家？」／「家だよ」 is read うち
+  日本: にほん         # kuromoji defaults to にっぽん (stamp_out note)
+nodes:
+  stamp_in:
+    type: line
+    speaker: partner
+    text: （「おつかれさま」とおじぎをするクマのスタンプ）
+    source: authored
+    hints:
+      ja: ハルトから、クマの絵のスタンプが来ました。
+      note: 「スタンプ」＝LINEで送る、大きな絵。言葉の代わりに気持ちを伝えます。「おじぎ」＝頭を下げるあいさつ。
+      en: (A sticker of a bear bowing, saying "Good work today")
+    teach: { words: [スタンプ, おじぎ] }
+    next: ask_home
+
+  ask_home:
+    type: choice
+    speaker: partner
+    text: おつかれ！ もう家？
+    source: authored
+    hints:
+      ja: もう家にいますか？と聞いています。返事をしましょう。
+      note: 「おつかれ」は「お疲れ様」の短い言い方で、仲のいい人に使います。「もう家？」＝もう家にいるの？
+      en: Hey, good work today! Are you home yet?
+    teach: { words: [既読] }
+    options:
+      - text: うん、家だよ。今、晩ご飯食べ終わったところ。
+        en: Yeah, I'm home. I just finished dinner.
+        next: day_q
+      - text: （「おつかれさま」のスタンプを返す）
+        en: (Send a "good work" sticker back)
+        next: day_q
+      - text: （既読のまま、あとで返そう）
+        en: (Leave it on "read" and reply later)
+        next: ask_home
+        etiquette:
+          ja: LINEでは、メッセージを開くと、相手の画面に「既読」と出ます。読んだのに返事をしないことを「既読スルー」と言い、気にする人もいます。すぐに長い返事ができない時は、スタンプを一つ送るだけでも安心してもらえます。
+          en: On LINE, opening a message shows "Read" (既読) on the sender's screen. Reading without replying is called 既読スルー, and some people worry about it. If you can't write a proper reply right away, even a single sticker reassures them.
+
+  day_q:
+    type: choice
+    speaker: partner
+    text: おかえり。今日、仕事どうだった？
+    source: authored
+    hints:
+      ja: 今日の仕事はどうでしたか？と聞いています。恋人なので、普通の話し言葉で答えましょう。
+      note: 「おかえり」は「おかえりなさい」の短い言い方です。「どうだった？」＝どうでしたか。
+      en: Welcome home. How was work today?
+    teach: { words: [おかえり] }
+    options:
+      - text: 実は、朝ステージングで障害があって……原因、私の設定ミスだった。
+        en: Actually, there was an incident on staging this morning... and it was my config mistake.
+        next: bug_comfort
+        effects: { relationships: { partner: 1 } }
+      - text: まあまあかな。ちょっとバタバタしたけど。
+        en: So-so, I guess. It got a bit hectic.
+        next: so_so
+      - text: 本日は、ステージング環境で障害が発生いたしました。
+        en: Today, an incident occurred in the staging environment.
+        next: day_q
+        etiquette:
+          ja: 恋人へのLINEで会社のような敬語を使うと、冷たく聞こえたり、「何かあった？」と心配されたりします。仲のいい相手には、普段の話し言葉で大丈夫です。
+          en: Using office keigo in a LINE message to your partner sounds cold, or makes them wonder whether something is wrong. With someone close, plain everyday speech is right.
+
+  bug_comfort:
+    type: line
+    speaker: partner
+    text: え、マジか。でも、自分で気づいて、ちゃんと報告したんだろ？ それ、えらいじゃん。
+    source: authored
+    hints:
+      ja: 本当？ でも、自分でミスを見つけて、会社の人に言ったんでしょう？ それはすごいです。
+      note: 「マジか」＝本当か（くだけた言い方）。「〜だろ？」は男性がよく使う「〜でしょう？」のくだけた形。「えらい」＝ここでは、りっぱだ、よくやった。「〜じゃん」＝〜じゃないか（話し言葉）。
+      en: Wait, seriously? But you caught it yourself and reported it properly, right? Good for you.
+    teach: { words: [報告, えらい] }
+    next: bug_fixed
+
+  bug_fixed:
+    type: input
+    speaker: partner
+    text: で、もう直ったの？
+    source: authored
+    hints:
+      ja: もう問題はなくなりましたか？と聞いています。「うん、直ったよ」と答えましょう。
+      note: 「直る」＝悪いところが、元のいい状態になる。自分で直した時は「直した」とも言えます。文の終わりの「の？」は、やわらかい質問です。
+      en: So, is it fixed now?
+    teach: { words: [直る] }
+    accept:
+      - うん、直った
+      - うん、直ったよ
+      - 直った
+      - 直ったよ
+      - もう直った
+      - もう直ったよ
+      - うん、もう直った
+      - うん、もう直ったよ
+      - ちゃんと直ったよ
+      - 直った、ありがとう
+      - 直ったよ、ありがとう
+      - うん、直ったよ、ありがとう
+      - 直した
+      - 直したよ
+      - うん、直した
+      - うん、直したよ
+      - もう直したよ
+      - ちゃんと直したよ
+      - 田中さんに見てもらって、直したよ
+      - 先輩に見てもらって、直したよ
+      - 大丈夫
+      - 大丈夫だよ
+      - うん、大丈夫
+      - うん、大丈夫だよ
+      - もう大丈夫
+      - もう大丈夫だよ
+      - うん、もう大丈夫
+      - 解決した
+      - 解決したよ
+      - うん、解決したよ
+      - なんとか直った
+      - うん、なんとか直ったよ
+      - もう直ってる
+      - 直ってるよ
+      # polite forms are a little distant to a partner but still a fine answer
+      - 直りました
+      - はい、直りました
+      - 大丈夫です
+      - うん
+    next: fixed_reply
+
+  fixed_reply:
+    type: line
+    speaker: partner
+    text: よかった。今日はゆっくりしなよ。
+    source: authored
+    hints:
+      ja: よかったです。今日はゆっくり休んでください。
+      note: 「〜しなよ」＝「〜しなさいよ」のやわらかい言い方で、友だちや恋人にすすめる時に使います。
+      en: Good. Take it easy tonight.
+    teach: { words: [ゆっくり] }
+    next: dinner_q
+
+  so_so:
+    type: line
+    speaker: partner
+    text: そっか。まあ、そういう日もあるよな。
+    source: authored
+    hints:
+      ja: そうですか。そんな日もありますね。
+      note: 「そっか」＝そうか。「〜よな」＝「〜よね」のくだけた言い方で、男性がよく使います。
+      en: I see. Well, we all have days like that.
+    next: dinner_q
+
+  # One direction only: the story fact is that she made nikujaga, so the answer has to name it.
+  dinner_q:
+    type: input
+    speaker: partner
+    text: 晩ご飯、何食べた？
+    source: authored
+    hints:
+      ja: 夜ご飯は何を食べましたか？ 今日作った料理の名前を言いましょう。
+      note: 話し言葉では「を」がよく落ちます（何を食べた → 何食べた）。答えは「肉じゃがだよ」「肉じゃが作った」など、短くて大丈夫です。
+      en: What did you have for dinner?
+    teach: { words: [晩ご飯] }
+    accept:
+      - 肉じゃが
+      - 肉じゃがだよ
+      - 今日は肉じゃが
+      - 今日は肉じゃがだよ
+      - 肉じゃが作った
+      - 肉じゃが作ったよ
+      - 肉じゃがを作った
+      - 肉じゃがを作ったよ
+      - 今日は肉じゃが作ったよ
+      - 自分で肉じゃが作った
+      - 自分で肉じゃが作ったよ
+      - 肉じゃが作って食べた
+      - 肉じゃがを作って食べたよ
+      - 肉じゃが食べた
+      - 肉じゃが食べたよ
+      - 肉じゃがを食べた
+      - 肉じゃがを食べたよ
+      - 肉じゃがとご飯
+      - 肉じゃがとご飯だよ
+      - 肉じゃがとサラダ
+      - 肉じゃがとサラダだよ
+      - 肉じゃがとサラダ食べたよ
+      - 肉じゃが作ったんだ
+      - 肉じゃがを作ったんだ
+      - 肉じゃがです
+      - 肉じゃがを作りました
+    next: salty_gate
+
+  salty_gate:
+    type: branch
+    if: { flag: nikujaga_salty }
+    then: taste_salty
+    else: taste_ok
+
+  # taste_ok and taste_salty are the same message; only her possible answers differ.
+  taste_ok:
+    type: choice
+    speaker: partner
+    text: 肉じゃが！？ いいなー。うまくできた？
+    source: authored
+    hints: &taste_hints
+      ja: 肉じゃがですか。いいですね。上手にできましたか？
+      note: 「いいなー」＝うらやましい気持ち。「うまくできる」＝上手にできる。
+      en: Nikujaga!? Lucky you. Did it turn out well?
+    teach: { words: [肉じゃが] }
+    options:
+      - text: うん、じゃがいもがほくほくで、おいしかったよ。
+        en: Yeah, the potatoes were soft and fluffy. It was good.
+        next: jealous
+      - text: まあまあかな。でも、けっこうおいしかった。
+        en: Not bad, I guess. Actually pretty tasty.
+        next: jealous
+
+  taste_salty:
+    type: choice
+    speaker: partner
+    text: 肉じゃが！？ いいなー。うまくできた？
+    source: authored
+    hints: *taste_hints
+    teach: { words: [肉じゃが] }
+    options:
+      - text: しょうゆを入れすぎて、ちょっとしょっぱくなっちゃった。
+        en: I put in too much soy sauce, so it came out a bit salty.
+        next: salty_tease
+      - text: うーん、ちょっとしょっぱかったかも。
+        en: Hmm, it might have been a bit salty.
+        next: salty_tease
+
+  salty_tease:
+    type: line
+    speaker: partner
+    text: ははっ。でも、ご飯が進んでいいじゃん。
+    source: authored
+    hints:
+      ja: しょっぱくても、ご飯がたくさん食べられるから、いいですね。
+      note: 「ご飯が進む」＝おかずの味が濃くて、ご飯をたくさん食べてしまう。「〜じゃん」＝〜じゃないか（話し言葉）。
+      en: Ha. Well, at least it goes great with rice.
+    teach: { words: [進む] }
+    next: jealous
+
+  jealous:
+    type: choice
+    speaker: partner
+    text: 俺なんか、今日もコンビニ弁当だったよ。今度、俺にも作ってよ。
+    source: authored
+    hints:
+      ja: ハルトは今日もコンビニのお弁当でした。今度、ハルトにも料理を作ってほしいと言っています。
+      note: 「俺」は男性が使う、くだけた「私」。「〜なんか」＝自分を下げて言う言い方。「〜てよ」＝親しい人へのお願い。「〜てあげる」＝相手のために何かをする。
+      en: Me, I had a konbini bento again today. Make me some next time.
+    teach: { words: [今度] }
+    options:
+      - text: いいよ。今度作ってあげる。
+        en: Sure. I'll make it for you next time.
+        next: jealous_yes
+        effects: { flags: { promised_to_cook: true }, relationships: { partner: 1 } }
+      - text: えー、どうしよっかな。
+        en: Hmm, should I?
+        next: jealous_tease
+
+  jealous_yes:
+    type: line
+    speaker: partner
+    text: やった。約束な。
+    source: authored
+    hints:
+      ja: うれしいです。約束ですよ。
+      note: 「約束な」＝「約束だよ」のくだけた言い方で、男性がよく使います。
+      en: Yes! It's a promise.
+    teach: { words: [約束] }
+    next: pudding_gate
+
+  jealous_tease:
+    type: line
+    speaker: partner
+    text: えー、なんでだよ。頼むって。
+    source: authored
+    hints:
+      ja: どうしてですか。お願いします。
+      note: 「なんでだよ」＝どうしてだ（冗談っぽく言っています）。「頼むって」＝お願いだから、と強く頼む言い方。
+      en: Aw, why not? Come on, please.
+    teach: { words: [頼む] }
+    next: pudding_gate
+
+  pudding_gate:
+    type: branch
+    if: { flag: bought_pudding }
+    then: pudding_photo
+    else: weekend
+
+  # No text: ハルト's last message is still on screen; she adds the pudding she brought home from the konbini.
+  pudding_photo:
+    type: choice
+    source: authored
+    hints:
+      ja: 朝コンビニで買ったプリンのことを、ハルトに伝えましょう。
+      note: LINEでは、言葉の代わりに写真を送ることもよくあります。「〜ところ」＝ちょうど今から〜する時。
+      en: (Tell him about the pudding you bought at the konbini this morning.)
+    options:
+      - text: （プリンの写真を送る）
+        en: (Send a photo of the pudding)
+        next: pudding_react
+      - text: 今から、デザートにプリン食べるところ。
+        en: I'm about to have pudding for dessert.
+        next: pudding_react
+
+  pudding_react:
+    type: line
+    speaker: partner
+    text: え、もしかしてコンビニの新しいやつ？ いいなー。俺も明日買おっと。
+    source: authored
+    hints:
+      ja: それは、コンビニの新しいプリンですか？ うらやましいです。ハルトも明日買います。
+      note: 「もしかして」＝ひょっとしたら、〜かもしれない。「やつ」＝ここでは「もの」のくだけた言い方。「買おっと」＝「買おう」に「と」がついた形で、自分に言うように決める話し言葉です。
+      en: Wait, is that the new one from the konbini? Lucky. I'm getting one tomorrow too.
+    teach: { words: [もしかして, やつ] }
+    next: weekend
+
+  weekend:
+    type: input
+    speaker: partner
+    text: ところでさ、今週末って空いてる？
+    source: authored
+    hints:
+      ja: 今週の土曜日か日曜日に、予定がありますか？と聞いています。予定はないので、「空いてるよ」と答えましょう。
+      note: 「ところで」＝話を変える時の言葉。「空いてる」＝「空いている」の話し言葉で、ここでは予定がない、ひまだという意味です。「〜って」は話題を出す「〜は」の話し言葉です。
+      en: By the way, are you free this weekend?
+    teach: { words: [ところで, 今週末, 空く] }
+    accept:
+      - 空いてる
+      - 空いてるよ
+      - うん、空いてる
+      - うん、空いてるよ
+      - 空いてるよ、どうしたの
+      - うん、空いてるよ、どうしたの
+      - 空いてるけど、どうしたの
+      - 空いてるけど、なんで
+      - うん、空いてるけど、なんで
+      - 空いてるよ、なんで
+      - 土曜なら空いてる
+      - 土曜なら空いてるよ
+      - 日曜なら空いてる
+      - 日曜なら空いてるよ
+      - 土曜日なら空いてるよ
+      - 日曜日なら空いてるよ
+      - 土曜は空いてるよ
+      - 日曜は空いてるよ
+      - 暇だよ
+      - うん、暇だよ
+      - 暇だけど、どうしたの
+      - 予定ないよ
+      - 特に予定ないよ
+      - 何も予定ないよ
+      - うん、予定ないよ
+      - 何もないよ
+      - 大丈夫だよ
+      - うん、大丈夫
+      - うん、大丈夫だよ
+      - うん
+      - うん、どうしたの
+      - うん、空いてる、どうしたの
+      - 空いてるけど
+      - 暇
+      - うん、暇
+      - 大丈夫
+      - はい
+    next: plan
+    branches:
+      - accept:
+          - ごめん、予定ある
+          - ごめん、予定あるんだ
+          - ごめん、予定があるの
+          - ごめんね、予定ある
+          - 予定ある
+          - 予定あるよ
+          - 予定があるんだ
+          - ごめん、空いてない
+          - 空いてない
+          - 空いてないんだ
+          - ごめん、今週末はちょっと
+          - 今週末はちょっと
+          - ごめん、ちょっと用事がある
+          - ごめん、用事がある
+          - 用事がある
+          - 用事あるんだ
+          - ごめん、埋まってる
+          - 埋まってる
+          - 今週はちょっと
+          - ごめん、今週はちょっと
+          - ちょっと予定がある
+          - ごめん、ちょっと予定ある
+        next: busy
+      # polite です／ます to a partner: correct Japanese, so it is accepted; ハルト teases her and goes on.
+      - accept: [空いてます, 空いています, はい、空いてます, はい、空いています, 暇です, 予定はありません, 予定はないです, 大丈夫です]
+        next: keigo_tease
+
+  keigo_tease:
+    type: line
+    speaker: partner
+    text: なんで急に敬語なんだよ。
+    source: authored
+    hints:
+      ja: どうして急にていねいな言葉で話すのですか。
+      note: 「急に」＝前ぶれなく、とつぜん。恋人どうしでは、ふだんは敬語を使わないので、ハルトは笑っています。
+      en: Why the sudden polite talk?
+    teach: { words: [急に, 敬語] }
+    next: plan
+
+  busy:
+    type: line
+    speaker: partner
+    text: そっか、残念。
+    source: authored
+    hints:
+      ja: そうですか。それは残念です。
+      note: 「残念」＝思ったようにならなくて、がっかりする気持ち。
+      en: Ah, too bad.
+    teach: { words: [残念] }
+    effects: { flags: { weekend_busy: true } }
+    next: plan_next
+
+  # plan and plan_next are the same invitation; plan_next moves it to next weekend.
+  # 大丈夫 is in neither list: after 一緒に行かない？ it can mean "sure" or "no thanks".
+  plan:
+    type: input
+    speaker: partner
+    text: 実は、会社の人に水族館のチケットを二枚もらってさ。一緒に行かない？
+    source: authored
+    hints: &plan_hints
+      ja: ハルトは水族館のチケットを二枚持っています。一緒に行こうと誘っています。「行きたい！」と答えましょう。
+      note: 「実は」＝本当のことを言うと。「〜てさ」は話を続ける時の話し言葉。「〜ない？」＝さそう時の言い方（〜しませんか）。「水族館」＝魚などを見せる所。
+      en: Actually, someone at work gave me two tickets to the aquarium. Want to go together?
+    teach: &plan_teach { words: [実は, 水族館, チケット, 一緒] }
+    accept: &plan_yes
+      - 行きたい
+      - うん、行きたい
+      - 行く
+      - うん、行く
+      - 行く行く
+      - 行こう
+      - うん、行こう
+      - 行こう行こう
+      - 行こうよ
+      - いいね
+      - いいね、行こう
+      - いいね、行きたい
+      - いいよ
+      - うん、いいよ
+      - いいよ、行こう
+      - 水族館いいね
+      - 水族館行きたい
+      - ぜひ
+      - ぜひ行きたい
+      - 絶対行く
+      - もちろん
+      - もちろん行く
+      - もちろん、行きたい
+      - やった
+      - やった、行く
+      - 嬉しい
+      - 嬉しい、行きたい
+      - 楽しみ
+      - 楽しみにしてる
+      - 行きたい、楽しみ
+      - 行きたい、ありがとう
+      - ありがとう、行きたい
+      - 誘ってくれてありがとう
+      - 誘ってくれてありがとう、行きたい
+      - ありがとう、行く
+      - 行きたいな
+      - 行ってみたい
+      - いいじゃん
+      - 行こっか
+      - うん、行こっか
+      - 行きたいです
+      - はい、行きたいです
+      - ぜひ行きたいです
+      - うん
+    next: date_set
+    branches:
+      - accept: &plan_no
+          - ごめん、やめとく
+          - やめとく
+          - やめておく
+          - 今回はやめとく
+          - ごめん、今回はやめとく
+          - また今度
+          - また今度ね
+          - ごめん、また今度
+          - ごめん、また今度ね
+          - ごめんね、また今度にしよう
+          - また今度にしよう
+          - ごめん、水族館はちょっと
+          - 水族館はちょっと
+          - ごめん、ちょっと
+          - 遠慮しとく
+          - 遠慮しておく
+          - ごめん、行けない
+          - 行けない
+        next: date_later
+
+  plan_next:
+    type: input
+    speaker: partner
+    text: 実は、会社の人に水族館のチケットを二枚もらってさ。来週末でもいいから、一緒に行かない？
+    source: authored
+    hints:
+      ja: ハルトは水族館のチケットを二枚持っています。来週末でもいいので、一緒に行こうと誘っています。「行きたい！」と答えましょう。
+      note: 「実は」＝本当のことを言うと。「〜てさ」は話を続ける時の話し言葉。「〜でもいいから」＝〜でもかまわないので。「〜ない？」＝さそう時の言い方（〜しませんか）。
+      en: Actually, someone at work gave me two tickets to the aquarium. Next weekend is fine too, so want to go together?
+    teach: *plan_teach
+    accept: *plan_yes
+    next: date_set
+    branches:
+      - accept: *plan_no
+        next: date_later
+
+  date_set:
+    type: line
+    speaker: partner
+    text: よっしゃ！ じゃあ、時間とかはまた決めよう。楽しみにしてる。
+    source: authored
+    hints:
+      ja: うれしいです。時間は、あとで決めましょう。楽しみです。
+      note: 「よっしゃ」＝うれしい時の、くだけた言葉。「〜とか」＝〜など。「楽しみにする」＝その日が来るのを、うれしく待つ。
+      en: Yes! Let's decide the time and stuff later. I'm looking forward to it.
+    teach: { words: [決める, 楽しみ] }
+    effects: { flags: { aquarium_date: true }, relationships: { partner: 1 } }
+    next: sleepy
+
+  date_later:
+    type: line
+    speaker: partner
+    text: そっか、わかった。じゃあ、また今度な。
+    source: authored
+    hints:
+      ja: わかりました。では、また今度にしましょう。
+      note: 「また今度」＝いつか、別の時に。「〜な」は男性がよく使う、くだけた文の終わりです。
+      en: Okay, got it. Another time, then.
+    next: sleepy
+
+  sleepy:
+    type: input
+    speaker: partner
+    text: 明日も早いし、そろそろ寝るわ。おやすみ。
+    source: authored
+    hints:
+      ja: ハルトはもう寝ます。寝る前のあいさつを返しましょう。
+      note: 「〜し」＝理由を言う形。「そろそろ」＝もうすぐ。「寝るわ」の「わ」は、ここでは男性も使う軽い言い方です。寝る前は「おやすみ」（ていねいに言うと「おやすみなさい」）と言います。
+      en: I've got an early start tomorrow too, so I'm going to bed. Night.
+    teach: { words: [そろそろ, 寝る, おやすみ] }
+    accept:
+      - おやすみ
+      - おやすみー
+      - おやすみなさい
+      - うん、おやすみ
+      - おやすみ、また明日
+      - おやすみ、また明日ね
+      - うん、おやすみ、また明日ね
+      - また明日ね、おやすみ
+      - また明日ね
+      - また明日
+      - じゃあね、おやすみ
+      - おやすみ、ありがとう
+      - ありがとう、おやすみ
+      - 今日はありがとう、おやすみ
+      - お疲れ、おやすみ
+      - お疲れ様、おやすみ
+      - おやすみ、ゆっくり寝てね
+      - おやすみ、ゆっくり休んでね
+      - ゆっくり休んでね
+      - ゆっくり休んでね、おやすみ
+      - うん、おやすみなさい
+      - おやすみなさい、また明日
+    next: stamp_out
+
+  stamp_out:
+    type: line
+    speaker: partner
+    text: （布団でぐっすり眠るクマのスタンプ）
+    source: authored
+    hints:
+      ja: ハルトから、クマが寝ているスタンプが来ました。
+      note: 「布団」＝寝る時に使う、日本のふとん。「ぐっすり」＝よく眠っている様子。
+      en: (A sticker of a bear sound asleep under a futon)
+    teach: { words: [布団, ぐっすり] }
+    next: done
+
+  done:
+    type: end

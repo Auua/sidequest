@@ -207,6 +207,7 @@ describe('day1-super playthrough', () => {
     const eggs = quest.nodes.eggs
     if (eggs?.type !== 'line') throw new Error('eggs is not a line')
     expect(eggs.hints.note.tokens.find((k) => k.surface === '鶏')?.reading).toBe('とり')
+    expect(eggs.hints.note.tokens.find((k) => k.surface === '牛')?.reading).toBe('ぎゅう')
     const enter = quest.nodes.enter
     if (enter?.type !== 'line') throw new Error('enter is not a line')
     expect(enter.hints.note.tokens.find((k) => k.surface === '日本')?.reading).toBe('にほん')
