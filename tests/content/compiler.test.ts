@@ -1,0 +1,99 @@
+import { beforeAll, describe, expect, it } from 'vitest'
+import { compileFixture, compileFixtureResult, fixtureCtx, fixtureDictWithout, readFixture } from '../helpers/compile'
+
+const valid = readFixture('valid')
+
+beforeAll(async () => {
+  await fixtureCtx()
+}, 60000)
+
+describe('compileQuest', () => {
+  it('the valid fixture has no issues', async () => {
+    expect((await compileFixtureResult(valid)).issues).toEqual([])
+  })
+
+  it('compiles accept answers with reading-normalized forms', async () => {
+    const bag = (await compileFixture(valid)).nodes.bag
+    expect(bag?.type).toBe('input')
+    if (bag?.type !== 'input') return
+    expect(bag.accept[0]).toMatchObject({ raw: '大丈夫です', readingNorm: 'だいじょうぶです' })
+    expect(bag.accept[1]?.readingNorm).toBe('いいえだいじょうぶです')
+    expect(bag.text.raw).toBe('袋はご利用ですか？')
+  })
+
+  it('pre-expands teach ids', async () => {
+    const greet = (await compileFixture(valid)).nodes.greet
+    expect(greet?.type === 'line' && greet.teachIds).toEqual(['word:いらっしゃる'])
+  })
+
+  it('turns hints, options and etiquette into RichText', async () => {
+    const q = await compileFixture(valid)
+    const pick = q.nodes.pick
+    if (pick?.type !== 'choice') throw new Error('pick is not a choice')
+    expect(pick.hints.ja.tokens.length).toBeGreaterThan(0)
+    expect(pick.hints.en).toBe('A bag?')
+    expect(pick.options[0]?.text.raw).toBe('ありがとうございます。')
+    expect(pick.options[1]?.etiquette?.ja.tokens[0]?.surface).toBe('少し')
+    expect(pick.options[1]?.etiquette?.en).toBe('A bit casual.')
+    expect(q.profile).toBe('f-m')
+  })
+
+  it('attaches dict entries referenced by token dictIds', async () => {
+    const { quest, dict } = await compileFixtureResult(valid)
+    const bag = quest.nodes.bag
+    if (bag?.type !== 'input') throw new Error('bag is not an input')
+    const fukuro = bag.text.tokens.find((t) => t.surface === '袋')
+    expect(fukuro?.dictId).toBeDefined()
+    expect(dict[fukuro!.dictId!]?.kanji).toContain('袋')
+  })
+})
+
+describe('profiles and {player}', () => {
+  const date = readFixture('date-cafe')
+
+  it('uses the variant matching the profile', async () => {
+    const fm = (await compileFixture(date, 'f-m')).nodes.hi
+    const mf = (await compileFixture(date, 'm-f')).nodes.hi
+    expect(fm?.type === 'line' && fm.text.raw).toBe('{player}、待った？')
+    expect(mf?.type === 'line' && mf.text.raw).toBe('{player}、待った？ごめんな。')
+    expect(mf && 'variants' in mf).toBe(false)
+  })
+
+  it('inserts a player token and still tokenizes the rest', async () => {
+    const hi = (await compileFixture(date, 'f-m')).nodes.hi
+    if (hi?.type !== 'line') throw new Error('hi is not a line')
+    const [p, comma, matsu] = hi.text.tokens
+    expect(p).toEqual({ surface: '{player}', reading: '', base: '{player}', pos: 'player', posDetail: '', content: false, ruby: [] })
+    expect(comma?.surface).toBe('、')
+    expect(matsu?.base).toBe('待つ')
+  })
+
+  it('keeps point accept as region ids', async () => {
+    const knee = (await compileFixture(date)).nodes.knee
+    expect(knee?.type === 'point' && knee.accept).toEqual(['knee-r'])
+  })
+})
+
+describe('prefix tokens (接頭詞)', () => {
+  const goToken = async (dict?: ReturnType<typeof fixtureDictWithout>) => {
+    const r = await compileFixtureResult(valid, 'f-m', dict ? { dict } : {})
+    const bag = r.quest.nodes.bag
+    if (bag?.type !== 'input') throw new Error('bag is not an input')
+    const go = bag.text.tokens.find((t) => t.surface === 'ご')
+    expect(go?.pos).toBe('接頭詞')
+    return { go: go!, r }
+  }
+
+  it('links ご to the pref entry (御), not the num entry (五)', async () => {
+    const { go, r } = await goToken()
+    expect(go.dictId).toBe('12')
+    expect(r.dict['12']?.kanji).toEqual(['御'])
+    expect(r.dict['9']).toBeUndefined()
+  })
+
+  it('gives ご no dictId and no warning when only the num entry exists', async () => {
+    const { go, r } = await goToken(fixtureDictWithout('12'))
+    expect(go.dictId).toBeUndefined()
+    expect(r.issues).toEqual([])
+  })
+})

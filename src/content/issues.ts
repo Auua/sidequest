@@ -1,0 +1,146 @@
+// Build-time validation of quests and days.
+import type { CompiledNode, CompiledQuest, Issue, RichText, Token } from './compiled'
+import type { CompileCtx, NodeIssue } from './compiler'
+import type { DaySource, NodeSource, QuestSource } from './schema'
+
+/** Parses Tatoeba's `id\tlang\ttext` export into id → text. */
+export function parseTatoebaTsv(tsv: string): Map<string, string> {
+  const out = new Map<string, string>()
+  for (const line of tsv.split('\n')) {
+    const [id, , text] = line.split('\t')
+    if (id && text !== undefined) out.set(id, text.replace(/\r$/, ''))
+  }
+  return out
+}
+
+const KANJI = /[㐀-䶿一-鿿豈-﫿々\u{20000}-\u{3FFFF}]/u
+/** Tokens that are only punctuation/symbols (kuromoji tags ASCII '?' as a noun). */
+const SYMBOLS_ONLY = /^[\p{P}\p{S}\s]+$/u
+const CHARACTER_ID = /^[a-z0-9-]+$/
+const norm = (s: string): string => s.normalize('NFKC').trim()
+
+function edges(n: NodeSource): { field: string; to: string }[] {
+  switch (n.type) {
+    case 'line':
+    case 'input':
+    case 'point':
+      return [{ field: 'next', to: n.next }]
+    case 'choice':
+      return n.options.map((o, i) => ({ field: `options[${i}].next`, to: o.next }))
+    case 'branch':
+      return [{ field: 'then', to: n.then }, { field: 'else', to: n.else }]
+    case 'end':
+      return []
+  }
+}
+
+function checkGraph(src: QuestSource): NodeIssue[] {
+  const issues: NodeIssue[] = []
+  if (!(src.start in src.nodes)) issues.push({ level: 'error', message: `start: unknown node "${src.start}"` })
+  for (const [nodeId, n] of Object.entries(src.nodes)) {
+    for (const e of edges(n)) {
+      if (!(e.to in src.nodes)) issues.push({ level: 'error', nodeId, message: `${e.field}: unknown node "${e.to}"` })
+    }
+  }
+  // Reachability is only meaningful on a closed graph; dangling edges would cascade into noise.
+  if (issues.length > 0) return issues
+  const seen = new Set<string>([src.start])
+  const queue = [src.start]
+  for (let id = queue.shift(); id !== undefined; id = queue.shift()) {
+    for (const e of edges(src.nodes[id]!)) {
+      if (!seen.has(e.to)) {
+        seen.add(e.to)
+        queue.push(e.to)
+      }
+    }
+  }
+  if (![...seen].some((id) => src.nodes[id]?.type === 'end')) {
+    issues.push({ level: 'error', message: `no reachable end from start "${src.start}"` })
+  }
+  for (const nodeId of Object.keys(src.nodes)) {
+    if (!seen.has(nodeId)) issues.push({ level: 'warning', nodeId, message: 'unreachable from start' })
+  }
+  return issues
+}
+
+/** Texts a teach word must appear in: the node's text, options and accepted answers (not hints). */
+function teachTexts(n: CompiledNode): RichText[] {
+  switch (n.type) {
+    case 'line':
+    case 'point':
+      return [n.text]
+    case 'input':
+      return [n.text, ...n.accept]
+    case 'choice':
+      return [...(n.text ? [n.text] : []), ...n.options.map((o) => o.text)]
+    default:
+      return []
+  }
+}
+
+function allTexts(n: CompiledNode): RichText[] {
+  if (n.type === 'branch' || n.type === 'end') return []
+  const etiquette = n.type === 'choice' ? n.options.flatMap((o) => (o.etiquette ? [o.etiquette.ja] : [])) : []
+  return [...teachTexts(n), n.hints.ja, n.hints.note, ...etiquette]
+}
+
+function tokenIssue(t: Token): NodeIssue | undefined {
+  if (KANJI.test(t.surface) && KANJI.test(t.reading)) return { level: 'error', message: `no reading for "${t.surface}"` }
+  if (t.content && t.dictId === undefined && t.posDetail !== '固有名詞' && t.pos !== '接頭詞' && !SYMBOLS_ONLY.test(t.surface)) {
+    return { level: 'warning', message: `"${t.base}" not in dictionary` }
+  }
+  return undefined
+}
+
+function checkNode(nodeId: string, src: NodeSource, n: CompiledNode, ctx: CompileCtx): NodeIssue[] {
+  if (src.type === 'branch' || src.type === 'end' || n.type === 'branch' || n.type === 'end') return []
+  const issues: NodeIssue[] = []
+  const add = (level: Issue['level'], message: string): void => {
+    if (!issues.some((i) => i.message === message)) issues.push({ level, nodeId, message })
+  }
+
+  const sp = src.speaker
+  if (sp !== undefined && CHARACTER_ID.test(sp) && sp !== 'partner' && !(sp in ctx.characters.characters)) {
+    add('error', `unknown character "${sp}" (use a characters.yaml id, partner, or a literal label)`)
+  }
+
+  const teachTokens = teachTexts(n).flatMap((r) => r.tokens)
+  for (const w of src.teach?.words ?? []) {
+    if (!teachTokens.some((t) => t.base === w || t.surface === w)) add('error', `teach word not in text: "${w}"`)
+  }
+  for (const g of src.teach?.grammar ?? []) {
+    if (!ctx.grammarIds.has(g)) add('error', `unknown grammar "${g}"`)
+  }
+
+  const tatoeba = /^tatoeba:(\d+)$/.exec(src.source)?.[1]
+  if (tatoeba !== undefined) {
+    const expected = ctx.tatoeba.get(tatoeba)
+    if (expected === undefined) add('error', `tatoeba id not found: ${tatoeba}`)
+    else if (src.text !== undefined && norm(expected) !== norm(src.text)) {
+      add('error', `tatoeba text mismatch: ${tatoeba} is "${expected}"`)
+    }
+  }
+
+  for (const t of allTexts(n).flatMap((r) => r.tokens)) {
+    const i = tokenIssue(t)
+    if (i) add(i.level, i.message)
+  }
+  return issues
+}
+
+/** Checks a variant-resolved quest source against its compiled form. */
+export function checkQuest(src: QuestSource, compiled: CompiledQuest, ctx: CompileCtx): NodeIssue[] {
+  const issues = checkGraph(src)
+  for (const [nodeId, n] of Object.entries(src.nodes)) {
+    const c = compiled.nodes[nodeId]
+    if (c) issues.push(...checkNode(nodeId, n, c, ctx))
+  }
+  return issues
+}
+
+export function checkDay(day: DaySource, questIds: Set<string>): Issue[] {
+  const questId = `day${day.day}`
+  return day.slots.flatMap((s, i): Issue[] =>
+    'quest' in s && !questIds.has(s.quest) ? [{ level: 'error', questId, message: `slots[${i}]: unknown quest "${s.quest}"` }] : [],
+  )
+}

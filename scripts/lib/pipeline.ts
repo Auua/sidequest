@@ -1,0 +1,128 @@
+// Shared by build-content, validate and export-review: load content/, compile every quest per profile.
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { compileDay, compileGrammar, compileQuest, type CompileCtx, type CompileResult } from '../../src/content/compiler'
+import { checkDay, parseTatoebaTsv } from '../../src/content/issues'
+import type { CompiledDay, CompiledGrammar, Issue } from '../../src/content/compiled'
+import {
+  parseCharactersYaml,
+  parseDayYaml,
+  parseGrammarYaml,
+  parseQuestYaml,
+  type CharactersSource,
+  type GrammarSource,
+  type Profile,
+  type QuestSource,
+} from '../../src/content/schema'
+import { loadDictIndex } from '../../src/lang/dict'
+import { getTokenizer } from '../../src/lang/tokenizer'
+
+export const CONTENT = 'content'
+const TATOEBA = 'data/raw/jpn_sentences.tsv'
+
+export type CompiledQuestSet = { src: QuestSource; file: string; byProfile: Map<Profile, CompileResult> }
+export type ContentBuild = {
+  quests: CompiledQuestSet[]
+  days: CompiledDay[]
+  grammar: CompiledGrammar
+  characters: CharactersSource
+  issues: Issue[]
+}
+
+function yamlFiles(dir: string, recursive: boolean): string[] {
+  if (!existsSync(dir)) return []
+  return (readdirSync(dir, { recursive }) as string[])
+    .filter((f) => f.endsWith('.yaml'))
+    .sort()
+    .map((f) => join(dir, f))
+}
+
+/** Parses each file, turning parse failures into error issues so one bad file doesn't hide the rest. */
+function parseAll<T>(files: string[], parse: (text: string) => T, issues: Issue[]): { file: string; value: T }[] {
+  return files.flatMap((file) => {
+    try {
+      return [{ file, value: parse(readFileSync(file, 'utf8')) }]
+    } catch (e) {
+      issues.push({ level: 'error', questId: file, message: (e as Error).message })
+      return []
+    }
+  })
+}
+
+async function loadCtx(grammarIds: Set<string>, characters: CharactersSource): Promise<CompileCtx> {
+  if (!existsSync(TATOEBA)) throw new Error('Run npm run fetch-data first')
+  const [tokenizer, dict] = await Promise.all([getTokenizer(), loadDictIndex()])
+  return { tokenizer, dict, tatoeba: parseTatoebaTsv(readFileSync(TATOEBA, 'utf8')), grammarIds, characters }
+}
+
+export async function buildContent(root = CONTENT): Promise<ContentBuild> {
+  const issues: Issue[] = []
+  const characters = parseCharactersYaml(readFileSync(join(root, 'characters.yaml'), 'utf8'))
+  const questSrcs = parseAll(yamlFiles(join(root, 'quests'), true), parseQuestYaml, issues)
+  const daySrcs = parseAll(yamlFiles(join(root, 'days'), false), parseDayYaml, issues)
+  const grammarSrcs = parseAll(yamlFiles(join(root, 'grammar'), false), parseGrammarYaml, issues)
+
+  const grammarIds = new Set<string>()
+  const notes: GrammarSource[] = []
+  for (const { file, value } of grammarSrcs) {
+    if (grammarIds.has(value.id)) issues.push({ level: 'error', questId: file, message: `duplicate grammar id "${value.id}"` })
+    grammarIds.add(value.id)
+    notes.push(value)
+  }
+
+  const needsCtx = questSrcs.length > 0 || notes.length > 0
+  const ctx = needsCtx ? await loadCtx(grammarIds, characters) : undefined
+
+  const quests: CompiledQuestSet[] = []
+  const questProfiles = new Map<string, Profile[]>()
+  for (const { file, value: src } of questSrcs) {
+    if (questProfiles.has(src.id)) {
+      issues.push({ level: 'error', questId: src.id, message: `duplicate quest id (${file})` })
+      continue
+    }
+    questProfiles.set(src.id, src.profiles)
+    const byProfile = new Map<Profile, CompileResult>()
+    for (const p of src.profiles) {
+      const r = compileQuest(src, ctx!, p)
+      byProfile.set(p, r)
+      issues.push(...r.issues)
+    }
+    quests.push({ src, file, byProfile })
+  }
+
+  const days: CompiledDay[] = []
+  for (const { value: day } of daySrcs) {
+    issues.push(...checkDay(day, new Set(questProfiles.keys())))
+    days.push(compileDay(day, questProfiles))
+  }
+
+  const grammar = ctx ? compileGrammar(notes, ctx) : {}
+  return { quests, days, grammar, characters, issues }
+}
+
+/** One line per issue; an issue repeated for several profiles is printed once with all of them. */
+export function formatIssues(issues: Issue[]): string[] {
+  const groups = new Map<string, { i: Issue; profiles: string[] }>()
+  for (const i of issues) {
+    const m = /^\[([a-z-]+)\] (.*)$/s.exec(i.message)
+    const msg = m?.[2] ?? i.message
+    const key = JSON.stringify([i.level, i.questId, i.nodeId, msg])
+    const g = groups.get(key)
+    if (g) {
+      if (m?.[1]) g.profiles.push(m[1])
+    } else groups.set(key, { i: { ...i, message: msg }, profiles: m?.[1] ? [m[1]] : [] })
+  }
+  return [...groups.values()].map(({ i, profiles }) => {
+    const where = i.nodeId ? `${i.questId}/${i.nodeId}` : i.questId
+    const tag = profiles.length > 0 ? ` [${profiles.join(',')}]` : ''
+    return `${i.level === 'error' ? 'ERROR  ' : 'warning'} ${where}${tag}: ${i.message}`
+  })
+}
+
+/** Prints issues and a count line; returns true when there are errors. */
+export function report(issues: Issue[]): boolean {
+  for (const line of formatIssues(issues)) console.log(line)
+  const errors = issues.filter((i) => i.level === 'error').length
+  console.log(`${errors} error(s), ${issues.length - errors} warning(s)`)
+  return errors > 0
+}

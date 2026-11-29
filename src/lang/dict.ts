@@ -60,8 +60,14 @@ export function buildDictIndex(jmdict: JmdictJson, kanjidic: KanjidicJson): Dict
   return { byText, kanji }
 }
 
-export function lookup(ix: DictIndex, base: string, reading: string): DictEntry | undefined {
-  const cands = ix.byText.get(base)
+export type LookupOptions = { /** Only consider candidates this returns true for. */ filter?: (w: JmdictWord) => boolean }
+
+/** True when some sense of `w` has a part of speech starting with `pos` (e.g. 'pref'). */
+export const hasPos = (w: JmdictWord, pos: string): boolean => w.sense.some((s) => s.partOfSpeech.some((p) => p === pos || p.startsWith(`${pos}-`)))
+
+export function lookup(ix: DictIndex, base: string, reading: string, opts: LookupOptions = {}): DictEntry | undefined {
+  const all = ix.byText.get(base)
+  const cands = opts.filter ? all?.filter(opts.filter) : all
   if (!cands || cands.length === 0) return undefined
   const r = hira(reading)
   const w =
