@@ -251,11 +251,13 @@ export class DialogueController {
   private renderPoint(v: Extract<View, { kind: 'point' }>, seq: number): void {
     const wrap = el('div', 'body-wrap')
     const labels = el('div', 'region-labels')
-    this.panel!.append(wrap, labels)
+    // The wrapper is fixed in the open area above the dialogue box; labels sit beside the figure.
+    wrap.append(labels)
+    this.panel!.append(wrap)
     const mount = (svgText: string) => {
       if (seq !== this.renderSeq) return
       const svg = renderBodyMap(svgText, (region) => this.pick(region, svg, labels))
-      wrap.append(svg)
+      wrap.prepend(svg)
       if (v.revealed) {
         svg.querySelector(`[data-region="${v.revealed}"]`)?.classList.add('revealed')
         labels.append(renderRegionLabel(v.revealed))
@@ -284,8 +286,8 @@ export class DialogueController {
     this.forward()
     if (!correct) {
       this.render()
-      const wrap = this.panel?.querySelector<HTMLElement>('.body-wrap')
-      if (wrap) shake(wrap)
+      const fig = this.panel?.querySelector<HTMLElement>('.body-wrap svg')
+      if (fig) shake(fig)
       return
     }
     // Show the region's name before moving on; the runner has already advanced.
