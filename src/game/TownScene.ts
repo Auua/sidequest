@@ -1,5 +1,6 @@
 import Phaser from 'phaser'
 import { bus } from './bus'
+import { shouldHandleKey, shouldPreventDefault } from './keys'
 import { dirDelta, stepTarget, type Dir, type Pos } from './grid'
 
 const TILE = 16
@@ -15,8 +16,14 @@ export class TownScene extends Phaser.Scene {
   private triggers = new Map<string, string>() // "x,y" -> location
   private marks = new Map<string, Phaser.GameObjects.Text>()
   private keys!: Record<Dir | 'enter' | 'space', Phaser.Input.Keyboard.Key>
-  private onOpen = () => { this.uiOpen = true }
-  private onClose = () => { this.uiOpen = false }
+  private onOpen = () => { this.uiOpen = true; this.input.keyboard?.resetKeys() }
+  private onClose = () => { this.uiOpen = false; this.input.keyboard?.resetKeys() }
+  private onKeyDown = (e: KeyboardEvent) => {
+    const el = e.target as HTMLElement | null
+    const info = { tag: el?.tagName, editable: !!el?.isContentEditable, ctrlKey: e.ctrlKey, metaKey: e.metaKey, altKey: e.altKey }
+    if (this.keyCodes.has(e.code) && shouldPreventDefault(this.uiOpen, info)) e.preventDefault()
+  }
+  private keyCodes = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', 'Space'])
   private onMarkers = ({ active }: { active: string | null }) => {
     this.marks.forEach((t, loc) => t.setVisible(loc === active))
   }
@@ -59,16 +66,18 @@ export class TownScene extends Phaser.Scene {
     const kb = this.input.keyboard!
     const K = Phaser.Input.Keyboard.KeyCodes
     this.keys = {
-      up: kb.addKey(K.UP), down: kb.addKey(K.DOWN), left: kb.addKey(K.LEFT), right: kb.addKey(K.RIGHT),
-      enter: kb.addKey(K.ENTER), space: kb.addKey(K.SPACE),
+      up: kb.addKey(K.UP, false), down: kb.addKey(K.DOWN, false), left: kb.addKey(K.LEFT, false), right: kb.addKey(K.RIGHT, false),
+      enter: kb.addKey(K.ENTER, false), space: kb.addKey(K.SPACE, false),
     }
-    // Keys are only captured while the game canvas is focused; typed UI text is unaffected.
-    kb.removeCapture([K.SPACE])
+    // No Phaser global capture: it would preventDefault on window for every key and break HTML
+    // inputs/buttons. We preventDefault ourselves, only when the game is the key target.
+    window.addEventListener('keydown', this.onKeyDown)
 
     bus.on('ui-open', this.onOpen)
     bus.on('ui-close', this.onClose)
     bus.on('markers', this.onMarkers)
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
+      window.removeEventListener('keydown', this.onKeyDown)
       bus.off('ui-open', this.onOpen)
       bus.off('ui-close', this.onClose)
       bus.off('markers', this.onMarkers)
@@ -76,7 +85,12 @@ export class TownScene extends Phaser.Scene {
   }
 
   update(): void {
-    if (this.uiOpen) return
+    const ae = document.activeElement as HTMLElement | null
+    if (!shouldHandleKey(this.uiOpen, { tag: ae?.tagName, editable: !!ae?.isContentEditable })) {
+      // Keys pressed in HTML controls must not latch into the game.
+      this.input.keyboard?.resetKeys()
+      return
+    }
     if (!this.moving) {
       const k = this.keys
       if (Phaser.Input.Keyboard.JustDown(k.enter) || Phaser.Input.Keyboard.JustDown(k.space)) {
