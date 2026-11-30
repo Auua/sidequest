@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { ALL_PROFILES, type Profile } from '../content/schema'
 import { newStory, type StoryState } from '../engine/story'
 import type { SrsItem } from '../srs/srs'
+import { NAME_RE } from './playerName'
 
 export type Settings = { furigana: 'auto' | 'always' | 'never'; tts: boolean; profile: Profile | null; playerName: string }
 export type SaveData = { version: 1; story: StoryState; srs: Record<string, SrsItem>; settings: Settings }
@@ -95,6 +96,12 @@ export async function loadSave(read: () => Promise<unknown> = () => get<unknown>
   const parsed = SaveSchema.safeParse(raw)
   if (!parsed.success) return backUp(raw, `Corrupt save (${parsed.error.issues[0]?.path.join('.') ?? '?'})`)
   // Keep the stored object itself (parsing would drop nothing we use, but cards keep their Date objects as stored).
+  // A name that breaks the new-game rule is reset (progress kept) so the new-game screen asks again.
+  const name = parsed.data.settings.playerName
+  if (name !== '' && !NAME_RE.test(name)) {
+    console.warn('Invalid saved player name; reset')
+    ;(raw as SaveData).settings.playerName = ''
+  }
   return raw as SaveData
 }
 
