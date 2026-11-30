@@ -8,7 +8,7 @@ You get `review/<questId>.md`: one table per player profile (`f-m`, `f-f`, `m-f`
 - `node (1)`, `node (2)` …: the player's choice options, with `en` and `→ next`.
 - `node (n etiquette)`: the feedback shown when the player picks that option (it marks an etiquette mistake).
 - `node (accept)`: the typed answers accepted for an input node, with their normalised readings; `→ next` shows where they lead. `node (accept, branch n)`: further correct answers that lead somewhere else (for example "yes, please" vs "no, thanks"). Check that every answer is in the right list.
-- `node (teach)`: the words and grammar notes sent to spaced-repetition review.
+- `node (teach)`: the words and grammar notes sent to spaced-repetition review. Each word is shown as its review card, `label · reading · gloss`: check that the reading and the gloss are what the word means in this node's text.
 - `{player}` is replaced at runtime by the player's name in kana.
 
 Characters: 佐藤さん (`sato`) is an older neighbour, polite and warm. 田中先輩 (`tanaka`) is a senior colleague, 山本部長 (`yamamoto`) the department head. `partner` is the love interest (ハルト or ユイ) and speaks casually. Shop staff speak 接客敬語.
