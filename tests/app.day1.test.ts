@@ -23,7 +23,8 @@ const files = new Map<string, unknown>()
 beforeAll(async () => {
   const build = await buildContent('content', async (grammarIds, characters) => ({ ...(await fixtureCtx()), grammarIds, characters }))
   for (const q of build.quests) for (const [p, r] of q.byProfile) files.set(`quests/${q.src.id}/${p}.json`, { quest: r.quest, dict: r.dict })
-  for (const d of build.days) files.set(`days/day${d.day}.json`, d)
+  // Day 1 only: this test ends at the end of the content (つづく…), so later days are left out.
+  for (const d of build.days) if (d.day === 1) files.set(`days/day${d.day}.json`, d)
   files.set('characters.json', build.characters)
   files.set('grammar.json', build.grammar)
   files.set('grammar-dict.json', build.grammarDict)
