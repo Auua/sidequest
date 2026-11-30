@@ -3,6 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { GoogleGenAI } from '@google/genai'
+import { budgetLimits, createBudget, usageOf } from './lib/ai-budget'
 import { buildRequest, interactionText, isLiteModel, parseEnv, parseFindings, reviewConfig, runChain, updateReviewFile } from './lib/ai-review'
 
 /** Per request; a stuck model times out and the chain moves on. Override with GEMINI_TIMEOUT_MS. */
@@ -30,11 +31,25 @@ const questMd = readFileSync(questMdPath, 'utf8')
 // Interactions API (POST /v1beta/interactions): generateContent now returns 404 for current models on this key.
 const ai = new GoogleGenAI({ apiKey: config.apiKey })
 
+// Spending guard: limits are checked before every attempt (retries and failures count); see docs/ai-gemini.md.
+const envFile = existsSync('.env.local') ? parseEnv(readFileSync('.env.local', 'utf8')) : {}
+const { limits, warnings } = budgetLimits(envFile, process.env)
+for (const w of warnings) console.warn(`ai-review: ${w}`)
+const budget = createBudget({ ledgerPath: '.ai-usage.json', limits })
+process.on('exit', () => console.log(budget.summary()))
+
 let result
 try {
   result = await runChain(
     config.models,
-    async (model) => interactionText(await ai.interactions.create(buildRequest(model, reviewingMd, questMd), { timeout_ms: TIMEOUT_MS })),
+    async (model) => {
+      const req = buildRequest(model, reviewingMd, questMd)
+      const id = budget.begin(model, req.input.length + req.system_instruction.length + JSON.stringify(req.response_format).length)
+      // If create() throws, the estimated entry written by begin() stays in the ledger (conservative).
+      const res = await ai.interactions.create(req, { timeout_ms: TIMEOUT_MS })
+      budget.settle(id, usageOf(res))
+      return interactionText(res)
+    },
     { log: (m) => console.log(m.startsWith('asking') ? m : `ai-review: ${m}`) },
   )
 } catch (e) {

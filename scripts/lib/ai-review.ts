@@ -1,5 +1,7 @@
 // Pure parts of `npm run ai-review` (no network, no fs): env parsing, request assembly, findings → markdown.
 
+import { BudgetError, MAX_OUTPUT_TOKENS } from './ai-budget'
+
 export type Finding = { node: string; problem: string; fix: string }
 
 /**
@@ -52,6 +54,8 @@ export type ReviewRequest = {
   input: string
   system_instruction: string
   response_format: { type: 'text'; mime_type: 'application/json'; schema: Record<string, unknown> }
+  /** Caps a single answer (spending guard). */
+  generation_config: { max_output_tokens: number }
 }
 
 export function buildRequest(model: string, reviewingMd: string, questMd: string): ReviewRequest {
@@ -60,6 +64,7 @@ export function buildRequest(model: string, reviewingMd: string, questMd: string
     input: `${questMd.trim()}\n\nReview the quest above as instructed. Answer with the JSON array only.`,
     system_instruction: reviewingMd,
     response_format: { type: 'text', mime_type: 'application/json', schema: FINDINGS_SCHEMA as unknown as Record<string, unknown> },
+    generation_config: { max_output_tokens: MAX_OUTPUT_TOKENS },
   }
 }
 
@@ -111,6 +116,7 @@ export async function runChain(
         log(`asking ${model} (try ${attempt}/${tries})…`)
         return { model, text: await ask(model), failed }
       } catch (e) {
+        if (e instanceof BudgetError) throw e // a spending limit stops the whole chain
         const msg = describeError(e)
         log(msg)
         const status = statusOf(e)

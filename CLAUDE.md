@@ -27,7 +27,7 @@ Vite + TypeScript 7 (strict, `noUncheckedIndexedAccess`), Phaser 3 for the town 
 1. Write the quest YAML in `content/quests/dayN/` (rules in `content/AUTHORING.md`), any `content/grammar/g-*.yaml` it uses, and its slot in `content/days/dayN.yaml`.
 2. `npm run validate`: 0 errors; fix or justify warnings in a YAML comment.
 3. `npm run export-review <questId>` writes `review/<questId>.md`; its `(teach)` rows show each review card as `label · reading · gloss`.
-4. `npm run ai-review <questId>`: Gemini cross-check (prompt `content/REVIEWING.md`), key `GEMINI_API_KEY` in `.env.local` (never commit or print it). Adds a run section to `content/reviews/<questId>.md`; see `docs/ai-gemini.md`.
+4. `npm run ai-review <questId>`: Gemini cross-check (prompt `content/REVIEWING.md`), key `GEMINI_API_KEY` in `.env.local` (never commit or print it). Adds a run section to `content/reviews/<questId>.md`; see `docs/ai-gemini.md`. Spending is capped by local limits (`.ai-usage.json`, `AI_MAX_*` env vars): see "Spending safety" there.
 5. Decide every finding under **Decisions** in `content/reviews/<questId>.md` (applied, or why not), re-validate, then set `review: ai-checked`. Gemini output is never applied automatically.
 
 Rules the validator and AUTHORING enforce:

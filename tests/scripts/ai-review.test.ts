@@ -159,3 +159,9 @@ describe('describeError redacts keys (M12)', () => {
     expect(describeError(new Error(`oops api_key=${key}`))).not.toContain(key)
   })
 })
+
+describe('ai-review: output cap', () => {
+  it('asks for at most 8192 output tokens', () => {
+    expect(buildRequest('m', 'x', 'y').generation_config).toEqual({ max_output_tokens: 8192 })
+  })
+})
