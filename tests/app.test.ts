@@ -14,6 +14,7 @@ import { compileFixtureResult, fixtureCtx, FIXTURE_CHARACTERS } from './helpers/
 
 const questYaml = readFileSync('tests/fixtures/app/app-a.yaml', 'utf8')
 let vaultKnown: string[] = []
+const withGrammar = questYaml.replace('teach: { words: [いらっしゃる] }', 'teach: { words: [いらっしゃる], grammar: [g-masen-ka] }')
 const day1: CompiledDay = {
   day: 1,
   title: '一日目',
@@ -36,7 +37,7 @@ function stubFetch() {
     if (url.endsWith('/content/grammar-dict.json')) return json({})
     const m = /\/content\/quests\/app-a\/([fm]-[fm])\.json$/.exec(url)
     if (m) {
-      const { quest, dict } = await compileFixtureResult(questYaml, m[1] as Profile)
+      const { quest, dict } = await compileFixtureResult(withGrammar, m[1] as Profile)
       return json({ quest: { ...quest, vaultKnown }, dict })
     }
     return new Response('not found', { status: 404 })
@@ -128,7 +129,7 @@ describe('App', () => {
     }
   })
 
-  it('a word the vault marks known gets no card; the other taught words still do', async () => {
+  it('a word the vault marks known gets no card; the grammar taught alongside still does', async () => {
     vaultKnown = ['いらっしゃる']
     await seed()
     const { app, els } = make()
@@ -136,7 +137,21 @@ describe('App', () => {
     const done = app.handleInteract('konbini')
     await playA(els.ui)
     await done
-    expect((await loadSave()).srs['word:いらっしゃる']).toBeUndefined()
+    const srs = (await loadSave()).srs
+    expect(srs['word:いらっしゃる']).toBeUndefined()
+    expect(srs['grammar:g-masen-ka']).toBeDefined()
+  })
+
+  it('the same quest without vaultKnown does add the word card', async () => {
+    await seed()
+    const { app, els } = make()
+    await app.start()
+    const done = app.handleInteract('konbini')
+    await playA(els.ui)
+    await done
+    const srs = (await loadSave()).srs
+    expect(srs['word:いらっしゃる']).toBeDefined()
+    expect(srs['grammar:g-masen-ka']).toBeDefined()
   })
 
   it('wrong location does nothing', async () => {
