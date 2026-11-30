@@ -6,6 +6,7 @@ import type { Srs } from '../srs/srs'
 import { renderBodyMap, renderRegionLabel } from './bodyMap'
 import { button, el, grammarLinksFor, hintsBlock, lineBlock, nextButton, optionButton, shake, type PartsCtx } from './dialogueParts'
 import { furiganaRule, renderRichText } from './richText'
+import { showGrammarNote } from './grammarNote'
 import { showWordPopup } from './wordPopup'
 
 export { speak } from './tts'
@@ -46,6 +47,9 @@ export class DialogueController {
   private hintsEl: HTMLElement | undefined
   private finish: (() => void) | undefined
   private closePopup: (() => void) | undefined
+  private closeNote: (() => void) | undefined
+  /** Teach ids of the node being rendered; word popups opened from its texts link its grammar notes. */
+  private nodeTeach: string[] = []
   /** Set while a correct body-map pick is labelled; Enter/つぎへ continues to the runner's next view. */
   private ack: (() => void) | undefined
   private lastBubbled: string | undefined
@@ -62,7 +66,10 @@ export class DialogueController {
     const showRuby = furiganaRule(deps.settings, deps.srs)
     const playerName = deps.settings.playerName
     this.ctx = {
-      rt: (rt, en) => renderRichText(rt, { playerName, showRuby, onWord: (t, anchor) => this.openWord(t, anchor, rt, en) }),
+      rt: (rt, en) => {
+        const teach = this.nodeTeach
+        return renderRichText(rt, { playerName, showRuby, onWord: (t, anchor) => this.openWord(t, anchor, rt, en, teach) })
+      },
       plainRt: (rt) => renderRichText(rt, { playerName, showRuby }),
       speakerName: deps.speakerName ?? ((s) => s),
       playerName,
@@ -113,6 +120,7 @@ export class DialogueController {
   private end(): void {
     this.root.ownerDocument.removeEventListener('keydown', this.onKey)
     this.closeWord()
+    this.closeGrammar()
     this.frame?.remove()
     this.frame = this.log = this.panel = this.hintsEl = undefined
     this.runner = undefined
@@ -126,11 +134,13 @@ export class DialogueController {
 
   private render(): void {
     this.closeWord()
+    this.closeGrammar()
     this.ack = undefined
     this.composing = false
     const seq = ++this.renderSeq
     const v = this.r.view()
     if (v.kind === 'end') return this.end()
+    this.nodeTeach = 'nodeId' in v ? this.r.teachIdsOf(v.nodeId) : []
     const panel = this.panel!
     panel.replaceChildren()
     this.frame?.classList.remove('with-avatar')
@@ -314,10 +324,17 @@ export class DialogueController {
 
   // ── word popup ───────────────────────────────────────────────────────────────
 
-  private openWord(t: Token, anchor: HTMLElement, sentence: RichText, en: string): void {
+  private openWord(t: Token, anchor: HTMLElement, sentence: RichText, en: string, teachIds: string[]): void {
     this.closeWord()
     const entry = t.dictId !== undefined ? this.deps.dict[t.dictId] : undefined
-    this.closePopup = showWordPopup(anchor, t, entry, grammarLinksFor(this.deps.grammar, sentence), () => this.deps.onTapWord(t, sentence, en))
+    this.closePopup = showWordPopup(
+      anchor,
+      t,
+      entry,
+      grammarLinksFor(this.deps.grammar, teachIds),
+      () => this.deps.onTapWord(t, sentence, en),
+      (id) => this.openGrammar(id, anchor),
+    )
   }
 
   private closeWord(): void {
@@ -325,18 +342,42 @@ export class DialogueController {
     this.closePopup = undefined
   }
 
+  /** Opens a grammar note; its example words open word popups (entries from grammar-dict.json, merged into deps.dict). */
+  private openGrammar(id: string, returnFocus: HTMLElement): void {
+    this.closeWord()
+    this.closeGrammar()
+    const note = Object.hasOwn(this.deps.grammar, id) ? this.deps.grammar[id] : undefined
+    if (!note) return
+    const showRuby = furiganaRule(this.deps.settings, this.deps.srs)
+    const playerName = this.deps.settings.playerName
+    this.closeNote = showGrammarNote(note, {
+      renderRt: (rt, en) => renderRichText(rt, { playerName, showRuby, onWord: (t, a) => this.openWord(t, a, rt, en, []) }),
+      returnFocus,
+    })
+  }
+
+  private closeGrammar(): void {
+    const close = this.closeNote
+    this.closeNote = undefined
+    close?.()
+  }
+
   // ── keys ─────────────────────────────────────────────────────────────────────
 
   private readonly onKey = (e: KeyboardEvent): void => {
     if (!this.runner) return
     if (e.key === 'Escape') {
-      // Esc closes an open popup first; otherwise it leaves the answer field so H / 1–9 work.
+      // Esc closes an open popup first, then a grammar note; otherwise it leaves the answer field so H / 1–9 work.
       if (this.closePopup) return this.closeWord()
+      if (this.closeNote) return this.closeGrammar()
       if (isTextField(e.target)) (e.target as HTMLElement).blur()
       return
     }
+    // A grammar note is modal: dialogue keys wait until it is closed (its own buttons still work).
+    if (this.closeNote) return
     if (e.isComposing || e.ctrlKey || e.metaKey || e.altKey || isTextField(e.target)) return
-    const onButton = e.target instanceof HTMLElement && e.target.tagName === 'BUTTON'
+    // Buttons and word tokens (role=button) handle their own Enter / Space.
+    const onButton = e.target instanceof HTMLElement && (e.target.tagName === 'BUTTON' || e.target.getAttribute('role') === 'button')
     if (e.key === 'Enter' || e.key === ' ') {
       if (onButton) return // let the focused button's own click happen
       e.preventDefault()

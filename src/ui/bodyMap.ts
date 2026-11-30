@@ -72,7 +72,7 @@ export function renderRegionLabel(id: string): HTMLElement {
   return wrap
 }
 
-/** Parse one of our own static body SVGs and wire a click handler per `data-region` element. */
+/** Parse one of our own static body SVGs and wire a click / Enter / Space handler per `data-region` element (focusable). */
 export function renderBodyMap(svgText: string, onPick: (region: string) => void): SVGSVGElement {
   const doc = new DOMParser().parseFromString(svgText, 'image/svg+xml')
   const svg = document.importNode(doc.documentElement, true) as unknown as SVGSVGElement
@@ -81,7 +81,13 @@ export function renderBodyMap(svgText: string, onPick: (region: string) => void)
     const region = el.dataset['region'] ?? ''
     el.setAttribute('role', 'button')
     el.setAttribute('aria-label', REGION_LABELS[region]?.label ?? region)
+    el.setAttribute('tabindex', '0')
     el.addEventListener('click', () => onPick(region))
+    el.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return
+      e.preventDefault()
+      onPick(region)
+    })
   }
   return svg
 }

@@ -38,6 +38,12 @@ export class QuestRunner {
     this.enter(quest.start)
   }
 
+  /** The pre-expanded teach ids of a node (`word:…`, `grammar:…`); [] for unknown, branch and end nodes. */
+  teachIdsOf(nodeId: string): string[] {
+    const n = this.quest.nodes[nodeId]
+    return n && 'teachIds' in n ? [...n.teachIds] : []
+  }
+
   private node(): CompiledNode {
     const n = this.quest.nodes[this.nodeId]
     if (!n) throw new Error(`Unknown node ${this.nodeId}`)

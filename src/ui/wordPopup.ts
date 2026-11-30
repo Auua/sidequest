@@ -1,4 +1,5 @@
 import type { DictEntry, Token } from '../content/compiled'
+import type { GrammarLink } from './dialogueParts'
 
 function div(cls: string, text?: string): HTMLElement {
   const d = document.createElement('div')
@@ -11,8 +12,9 @@ export function showWordPopup(
   anchor: HTMLElement,
   token: Token,
   entry: DictEntry | undefined,
-  grammarLinks: string[],
+  grammarLinks: GrammarLink[],
   onAdd: () => void,
+  onGrammar: (id: string) => void = () => {},
 ): () => void {
   const pop = div('word-popup')
   pop.append(div('wp-surface', token.surface), div('wp-reading', token.reading))
@@ -29,8 +31,13 @@ export function showWordPopup(
   }
   for (const g of grammarLinks) {
     const b = document.createElement('button')
+    b.type = 'button'
     b.className = 'wp-grammar'
-    b.textContent = g
+    b.textContent = g.title
+    b.addEventListener('click', () => {
+      close()
+      onGrammar(g.id)
+    })
     pop.append(b)
   }
   const rect = anchor.getBoundingClientRect()

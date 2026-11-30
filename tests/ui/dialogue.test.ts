@@ -420,3 +420,85 @@ describe('DialogueController', () => {
     }
   })
 })
+
+describe('grammar notes from word popups (I3)', () => {
+  const tok = { surface: '水', reading: 'みず', base: '水', pos: '名詞', posDetail: '一般', content: true, ruby: [{ text: '水', rt: 'みず' }], dictId: 'd1' }
+  const grammar: DialogueDeps['grammar'] = {
+    'g-test': {
+      id: 'g-test', title: 'テストの文法', pattern: 'never-in-the-text', ja: '説明です。', en: 'An explanation.',
+      examples: [{ ja: '水。', en: 'Water.' }], exampleTexts: [{ raw: '水。', tokens: [tok] }],
+    },
+  }
+  const withGrammar = () => {
+    const greet = quest.nodes.greet!
+    if (greet.type !== 'line') throw new Error('greet is not a line')
+    return { ...quest, nodes: { ...quest.nodes, greet: { ...greet, teachIds: [...greet.teachIds, 'grammar:g-test', 'grammar:g-missing'] } } }
+  }
+  const dict = { d1: { id: 'd1', kanji: ['水'], kana: ['みず'], senses: [{ pos: ['n'], gloss: ['water'] }], kanjiInfo: [] } }
+
+  it('links the node’s grammar teach ids (not a pattern match) and opens the note; Esc closes it and focus returns', () => {
+    const { ctl, deps } = setup({ grammar, dict })
+    const r = at('greet', withGrammar())
+    void ctl.play(r, 'dialogue')
+    const word = root.querySelector('.line-text .word') as HTMLElement
+    word.click()
+    const links = [...document.querySelectorAll<HTMLButtonElement>('.word-popup .wp-grammar')]
+    expect(links.map((b) => b.textContent)).toEqual(['テストの文法'])
+    links[0]!.click()
+    expect(document.querySelector('.word-popup')).toBeNull()
+    const note = document.querySelector('.grammar-note')!
+    expect(note.getAttribute('role')).toBe('dialog')
+    expect(note.textContent).toContain('説明です。')
+    expect(note.textContent).toContain('An explanation.')
+    expect(note.textContent).toContain('Water.')
+    expect(document.activeElement?.textContent).toBe('とじる')
+    // Example words are tappable (grammar-dict entries) and Esc closes that popup first.
+    ;(note.querySelector('.gn-ex-ja .word') as HTMLElement).click()
+    expect(document.querySelector('.word-popup')?.textContent).toContain('water')
+    expect(deps.onTapWord).toHaveBeenLastCalledWith(expect.objectContaining({ base: '水' }), expect.objectContaining({ raw: '水。' }), 'Water.')
+    key('Escape')
+    expect(document.querySelector('.word-popup')).toBeNull()
+    expect(document.querySelector('.grammar-note')).not.toBeNull()
+    key('Enter', {}, document.activeElement!) // modal: Enter on the close button does not advance the dialogue
+    expect(r.view()).toMatchObject({ nodeId: 'greet' })
+    key('Escape')
+    expect(document.querySelector('.grammar-note')).toBeNull()
+    expect(document.activeElement).toBe(word)
+  })
+
+  it('a node without grammar teach ids shows no grammar links', () => {
+    const { ctl } = setup({ grammar, dict })
+    void ctl.play(at('greet'), 'dialogue')
+    ;(root.querySelector('.line-text .word') as HTMLElement).click()
+    expect(document.querySelectorAll('.word-popup .wp-grammar')).toHaveLength(0)
+  })
+
+  it('word tokens are keyboard reachable: Enter opens the popup instead of advancing (M7)', () => {
+    const { ctl } = setup()
+    const r = at('greet')
+    void ctl.play(r, 'dialogue')
+    const word = root.querySelector('.line-text .word') as HTMLElement
+    expect(word.tabIndex).toBe(0)
+    expect(word.getAttribute('role')).toBe('button')
+    word.focus()
+    key('Enter', {}, word)
+    expect(document.querySelectorAll('.word-popup')).toHaveLength(1)
+    expect(r.view()).toMatchObject({ nodeId: 'greet' })
+  })
+})
+
+describe('body map keyboard (M7)', () => {
+  it('regions are focusable and Enter on one submits it', async () => {
+    const submitted: string[] = []
+    const { ctl } = setup()
+    const r = at('where')
+    const orig = r.submitPoint.bind(r)
+    r.submitPoint = (region: string) => (submitted.push(region), orig(region))
+    void ctl.play(r, 'dialogue')
+    await vi.waitFor(() => expect(root.querySelector('[data-region="knee-r"]')).not.toBeNull())
+    const knee = root.querySelector('[data-region="knee-r"]') as SVGElement
+    expect(knee.getAttribute('tabindex')).toBe('0')
+    key('Enter', {}, knee)
+    expect(submitted).toEqual(['knee-r'])
+  })
+})

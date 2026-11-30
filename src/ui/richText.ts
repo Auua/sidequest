@@ -39,7 +39,17 @@ export function renderRichText(rt: RichText, opts: RichTextOpts): HTMLElement {
       el.dataset['base'] = t.base
       if (opts.highlightBase !== undefined && t.base === opts.highlightBase) el.classList.add('hl')
       const onWord = opts.onWord
-      if (onWord) el.addEventListener('click', () => onWord(t, el))
+      if (onWord) {
+        // Keyboard reachable: Tab to a word, Enter / Space opens its popup.
+        el.tabIndex = 0
+        el.setAttribute('role', 'button')
+        el.addEventListener('click', () => onWord(t, el))
+        el.addEventListener('keydown', (e) => {
+          if (e.key !== 'Enter' && e.key !== ' ') return
+          e.preventDefault()
+          onWord(t, el)
+        })
+      }
     }
     root.append(el)
   }

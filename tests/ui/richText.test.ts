@@ -68,7 +68,7 @@ describe('showWordPopup', () => {
     const onAdd = vi.fn()
     const anchor = document.createElement('span')
     document.body.append(anchor)
-    const close = showWordPopup(anchor, taberu, entry, ['grammar:masu'], onAdd)
+    const close = showWordPopup(anchor, taberu, entry, [{ id: 'g-masu', title: '〜ます' }], onAdd)
     const pop = document.querySelector('.word-popup')!
     expect(pop.textContent).toContain('to eat')
     expect(pop.textContent).toContain('ショク')
