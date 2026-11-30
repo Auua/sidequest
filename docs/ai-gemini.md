@@ -31,6 +31,26 @@ Gemini is a different model family from Claude, which makes it a good **cross-ch
 - **Lite models:** an answer from a lite model is marked as coming from a **weaker reviewer**. An empty findings list from a lite model is weak evidence, so re-run when a full Flash model is back.
 - **503s:** on 2026-11-29 the full models (`gemini-3.8-flash`, `gemini-3.5-flash`, `gemini-flash-latest`, `gemini-4-hydrogen`, `gemma-4-31b-it`) often answered 503 "currently experiencing high demand". The lite models answered quickly: `gemini-3.5-flash-lite` and `gemini-flash-lite-latest` in about 2 s, `gemini-3.1-flash-lite` in about 15 s.
 
+## Spending safety
+Nobody, including a buggy loop in our own script, should be able to run up a bill on your key. Two layers:
+
+**Local limits (built in, `scripts/lib/ai-budget.ts`).** Every API attempt, including retries and failures, is written to `.ai-usage.json` (gitignored) *before* the request goes out, with the model, token counts and an estimated cost. Token counts come from the response's `usage` (`total_input_tokens`, `total_output_tokens` + `total_thought_tokens`); when a response has none (or the call failed) the entry keeps a conservative estimate: prompt characters / 2 input tokens and the full 8192-token output cap. A limit that would be exceeded stops the script before any request, with a message naming the limit. Set overrides in `.env.local`; an invalid or negative value is ignored with a warning (the default applies, never "unlimited").
+
+| Env var | Default | Meaning |
+|---|---|---|
+| `AI_MAX_REQUESTS_PER_RUN` | 12 | attempts in one `npm run ai-review` |
+| `AI_MAX_REQUESTS_PER_DAY` | 40 | attempts per local calendar day |
+| `AI_MAX_USD_PER_MONTH` | 2.00 | estimated spend per calendar month (the next request's worst case is included) |
+| `AI_MAX_PROMPT_CHARS` | 400000 | larger prompts are refused |
+
+Each answer is capped with `generation_config.max_output_tokens = 8192`. Prices live in `PRICE_PER_MTOK` and are **estimates (deliberately high placeholders): verify them at https://ai.google.dev/pricing**. An unlisted model is priced at the table's highest values. A one-line usage summary prints at the end of each run. The ledger is local to this machine: it cannot see use of the key elsewhere, and deleting the file resets it. The limits are a guard against our own mistakes, not against a leaked key, so do the console steps below too.
+
+**What you must do yourself in Google's consoles** (the script cannot):
+1. **Keep the AI Studio project on the free tier with no billing account** if you can. Then it cannot be charged; the worst case is hitting the free quota.
+2. If billing is enabled, open Google Cloud Console, APIs & Services, Generative Language API, Quotas, and **set a per-day request quota cap**. That is the only hard cap. Budget alerts only send notifications and **do not stop spending**.
+3. **Restrict the API key** (Cloud Console, Credentials) to the Generative Language API only.
+4. **Rotate the key** (create a new one, delete the old) if it was ever exposed, for example pasted into a chat, log or commit.
+
 ## 2. Install the SDK
 ```bash
 npm install @google/genai
