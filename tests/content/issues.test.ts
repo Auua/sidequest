@@ -166,3 +166,16 @@ slots:
     expect(checkDay(day, new Set(['fixture-konbini', 'day1-missing']))).toEqual([])
   })
 })
+
+describe('prototype keys are not node or character ids (M8)', () => {
+  it('next: constructor is an unknown node', async () => {
+    expectOne(await issuesOf(mutate(valid, 'next: gate\n        effects', 'next: constructor\n        effects')), 'error', 'unknown node "constructor"')
+  })
+  it('start: toString is an unknown node', async () => {
+    const issues = await issuesOf(mutate(valid, 'start: greet', 'start: toString'))
+    expect(issues.some((i) => i.level === 'error' && i.message.includes('start: unknown node "toString"'))).toBe(true)
+  })
+  it('speaker: constructor is an unknown character', async () => {
+    expectOne(await issuesOf(mutate(valid, 'speaker: sato', 'speaker: constructor')), 'error', 'unknown character "constructor"')
+  })
+})
