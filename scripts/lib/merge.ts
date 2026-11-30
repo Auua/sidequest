@@ -53,14 +53,16 @@ const q = (s: string): string => `"${s.replace(/\\/g, '\\\\').replace(/"/g, '\\"
 /** A vault-relative path that stays inside the vault. */
 const safePath = (p: string): boolean => !p.startsWith('/') && !/(^|\/)\.\.(\/|$)/.test(p) && !p.includes('\0')
 
+const FENCE = /^---[ \t]*$/
+
 type Frontmatter = { lines: string[]; start: number } | { problem: string }
 
 /** The frontmatter lines (between the first two `---` lines) of an LF file, or the reason it cannot be edited. */
 function frontmatter(text: string): Frontmatter {
   if (text.includes('\r')) return { problem: 'CRLF line endings' }
   const lines = text.split('\n')
-  if (lines[0] !== '---') return { problem: 'no frontmatter' }
-  const end = lines.indexOf('---', 1)
+  if (!FENCE.test(lines[0]!)) return { problem: 'no frontmatter' }
+  const end = lines.findIndex((l, i) => i > 0 && FENCE.test(l))
   if (end < 0) return { problem: 'no frontmatter' }
   return { lines, start: end }
 }
@@ -162,7 +164,7 @@ export function planMerge(
     }
     planned.add(notePath)
     const own = `${exp.exportedAt} ${it.vaultId}.md`
-    const recurring = folder.some((f) => f !== own && f.endsWith(` ${it.vaultId}.md`))
+    const recurring = folder.some((f) => f !== own && /^\d{4}-\d{2}-\d{2} (.+)\.md$/.exec(f)?.[1] === it.vaultId)
     out.push({ kind: 'mistake-note', path: notePath, content: mistakeNote(exp, it, it.vaultId, recurring), recurring })
 
     const text = read(rec.path)
@@ -197,32 +199,42 @@ export function planMerge(
   return out
 }
 
-/** Carries out the planned actions. A mistake note is never overwritten; a status or confidence edit only happens when the line still holds the planned value. Returns what was skipped at write time. */
+export type Outcome = { action: MergeAction; result: 'applied' } | { action: MergeAction; result: 'skipped' | 'failed'; reason: string }
+
+const failReason = (e: unknown): string => {
+  const code = (e as { code?: unknown } | null)?.code
+  return typeof code === 'string' ? `write failed (${code})` : 'write failed'
+}
+
+/**
+ * Carries out the planned actions, one outcome per action. A mistake note is written exclusively and never overwritten; a status or confidence
+ * edit only happens when the line still holds the planned value. A failing write is reported for that action and the rest continue.
+ */
 export function applyMerge(
   actions: MergeAction[],
   _vaultDir: string,
-  write: (path: string, content: string) => void,
+  write: (path: string, content: string, flag?: 'wx') => void,
   read: (path: string) => string | null,
-): MergeAction[] {
-  const skipped: MergeAction[] = []
-  for (const a of actions) {
-    if (a.kind === 'skip') continue
-    if (a.kind === 'mistake-note') {
-      if (read(a.path) !== null) skipped.push({ kind: 'skip', path: a.path, reason: 'already merged' })
-      else write(a.path, a.content)
-      continue
+): Outcome[] {
+  return actions.map((a): Outcome => {
+    if (a.kind === 'skip') return { action: a, result: 'skipped', reason: a.reason }
+    try {
+      if (a.kind === 'mistake-note') {
+        write(a.path, a.content, 'wx')
+        return { action: a, result: 'applied' }
+      }
+      const text = read(a.path)
+      const key = a.kind === 'status' ? 'status' : 'confidence'
+      const fm = text === null ? null : frontmatter(text)
+      const cur = fm && !('problem' in fm) ? field(fm, key) : null
+      if (text === null || !cur || cur.value !== String(a.from)) return { action: a, result: 'skipped', reason: `${key} line changed or missing` }
+      const next = setField(text, key, String(a.to))
+      if (next === null) return { action: a, result: 'skipped', reason: `${key} line not editable` }
+      write(a.path, next)
+      return { action: a, result: 'applied' }
+    } catch (e) {
+      if ((e as { code?: unknown } | null)?.code === 'EEXIST') return { action: a, result: 'skipped', reason: 'already merged' }
+      return { action: a, result: 'failed', reason: failReason(e) }
     }
-    const text = read(a.path)
-    const key = a.kind === 'status' ? 'status' : 'confidence'
-    const fm = text === null ? null : frontmatter(text)
-    const cur = fm && !('problem' in fm) ? field(fm, key) : null
-    if (text === null || !cur || cur.value !== String(a.from)) {
-      skipped.push({ kind: 'skip', path: a.path, reason: `${key} line changed or missing` })
-      continue
-    }
-    const next = setField(text, key, String(a.to))
-    if (next === null) skipped.push({ kind: 'skip', path: a.path, reason: `${key} line not editable` })
-    else write(a.path, next)
-  }
-  return skipped
+  })
 }
