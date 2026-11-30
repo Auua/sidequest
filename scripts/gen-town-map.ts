@@ -1,7 +1,7 @@
 // Builds public/maps/town.json (Tiled JSON) from the ASCII layout below.
 // Legend: . grass, # path, H/K/O/S walls (home/konbini/office/super),
 // h/k/o/s door = trigger (door tile sits in `ground`, so it is walkable), @ spawn.
-// Layers: ground, buildings (collision), outline (2px frame on building outer edges), triggers.
+// Layers: ground, buildings (collision), outline (2px frame on building outer edges), triggers, labels (roof names).
 import { mkdirSync, writeFileSync } from 'node:fs'
 
 const LAYOUT = [
@@ -18,7 +18,7 @@ const LAYOUT = [
   '........#....SSSSSSS..........',
   '........#....SSSSSSS..........',
   '........#....SSSsSSS..........',
-  '........#..........#..........',
+  '........#.......#.............',
   '..##########################..',
   '...................#..........',
   '...................@..........',
@@ -36,6 +36,8 @@ const SIGN_ROW: Record<string, number> = { K: 1 }
 // Window rows, counted from the roof row (0); windows sit on every other column (1, 3, 5, …).
 const WINDOW_ROWS: Record<string, number[]> = { H: [2], K: [2], O: [1, 2], S: [2] }
 const LOC: Record<string, string> = { h: 'home', k: 'konbini', o: 'office', s: 'super' }
+/** Name shown on each building's roof (labels layer). */
+const NAME: Record<string, string> = { H: 'アパート', K: 'コンビニ', O: '会社', S: 'スーパー' }
 
 /** Building letter owning a cell (its walls/roof or its door), or undefined for open ground. */
 const owner = (x: number, y: number): string | undefined => {
@@ -81,17 +83,30 @@ LAYOUT.forEach((row, y) => {
     outline.push(o)
   })
 })
+// One label per building, centred on its roof row.
+const labels: object[] = []
+for (const b of BUILDING) {
+  const t = top[b]
+  if (!t) continue
+  let w = 0
+  while (owner(t.x + w, t.y) === b) w++
+  labels.push({
+    id: id++, name: b, type: 'label', point: true, x: (t.x + w / 2) * 16, y: t.y * 16 + 8,
+    properties: [{ name: 'text', type: 'string', value: NAME[b] }],
+  })
+}
 const tl = (lid: number, name: string, data: number[]) => ({
   id: lid, name, type: 'tilelayer', width: W, height: H, x: 0, y: 0, opacity: 1, visible: true, data,
 })
 const map = {
   type: 'map', version: '1.10', tiledversion: '1.10.0', orientation: 'orthogonal', renderorder: 'right-down',
-  width: W, height: H, tilewidth: 16, tileheight: 16, infinite: false, nextlayerid: 5, nextobjectid: id,
+  width: W, height: H, tilewidth: 16, tileheight: 16, infinite: false, nextlayerid: 6, nextobjectid: id,
   layers: [
     tl(1, 'ground', ground),
     tl(2, 'buildings', buildings),
     tl(4, 'outline', outline),
     { id: 3, name: 'triggers', type: 'objectgroup', draworder: 'topdown', x: 0, y: 0, opacity: 1, visible: true, objects },
+    { id: 5, name: 'labels', type: 'objectgroup', draworder: 'topdown', x: 0, y: 0, opacity: 1, visible: true, objects: labels },
   ],
   tilesets: [{
     firstgid: 1, name: 'placeholder', image: '../assets/tiles/placeholder.png', imagewidth: 128, imageheight: 80,
