@@ -2,7 +2,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { parseEnv } from './lib/ai-review'
-import { applyMerge, parseExport, planMerge, type MergeAction } from './lib/merge'
+import { applyMerge, parseExport, planMerge, type Outcome } from './lib/merge'
 import { loadVault, VaultError, vaultDir } from './lib/vault'
 
 const file = process.argv.slice(2).find((a) => !a.startsWith('--'))
@@ -32,24 +32,30 @@ const list = (p: string): string[] => {
     return []
   }
 }
-const write = (p: string, content: string): void => {
+const write = (p: string, content: string, flag?: 'wx'): void => {
   mkdirSync(dirname(join(dir, p)), { recursive: true })
-  writeFileSync(join(dir, p), content, 'utf8')
+  writeFileSync(join(dir, p), content, { encoding: 'utf8', ...(flag ? { flag } : {}) })
 }
 
 try {
   const exp = parseExport(readFileSync(file, 'utf8'))
   const actions = planMerge(exp, loadVault(dir), dir, read, list)
-  const lateSkips = apply ? applyMerge(actions, dir, write, read) : []
-  const all: MergeAction[] = [...actions, ...lateSkips]
-  for (const a of all) {
-    if (a.kind === 'mistake-note') console.log(`note ${a.path}${a.recurring ? ' (recurring)' : ''}`)
+  const outcomes: Outcome[] = apply ? applyMerge(actions, dir, write, read) : actions.map((action) => ({ action, result: 'applied' as const }))
+  let failed = 0
+  for (const o of outcomes) {
+    const a = o.action
+    if (o.result === 'failed') {
+      failed++
+      console.log(`failed ${a.path}: ${o.reason}`)
+    } else if (o.result === 'skipped') console.log(`skip ${a.path}: ${o.reason}`)
+    else if (a.kind === 'mistake-note') console.log(`note ${a.path}${a.recurring ? ' (recurring)' : ''}`)
     else if (a.kind === 'status') console.log(`status ${a.path}: ${a.from} -> ${a.to}`)
     else if (a.kind === 'confidence') console.log(`confidence ${a.path}: ${a.from} -> ${a.to}`)
-    else console.log(`skip ${a.path}: ${a.reason}`)
   }
-  const n = (k: MergeAction['kind']) => all.filter((a) => a.kind === k).length
-  console.log(`${n('mistake-note')} notes, ${n('status')} status, ${n('confidence')} confidence, ${n('skip')} skipped${apply ? '' : ' (dry run)'}`)
+  const n = (k: string) => outcomes.filter((o) => o.result === 'applied' && o.action.kind === k).length
+  const skipped = outcomes.filter((o) => o.result === 'skipped').length
+  console.log(`${n('mistake-note')} notes, ${n('status')} status, ${n('confidence')} confidence, ${skipped} skipped${failed ? `, ${failed} failed` : ''}${apply ? '' : ' (dry run)'}`)
+  if (failed) process.exitCode = 1
 } catch (e) {
   if (e instanceof VaultError || e instanceof Error) {
     console.error(`vault-merge: ${e.message}`)

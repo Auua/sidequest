@@ -80,7 +80,7 @@ describe('vault-merge', () => {
     const before = files.map((f) => readFileSync(join(dir, f)))
     const a = plan(exp(item('Ilman'), item('Crlf')))
     expect(a.filter((x) => x.kind === 'skip').map((x) => (x as { reason: string }).reason)).toEqual(['no status line', 'CRLF line endings'])
-    applyMerge(a, dir, (p, c) => writeFileSync(join(dir, p), c), read)
+    applyMerge(a, dir, (p, c, flag) => writeFileSync(join(dir, p), c, { flag: flag ?? 'w' }), read)
     expect(files.map((f) => readFileSync(join(dir, f)))).toEqual(before)
   })
 
@@ -103,9 +103,7 @@ describe('vault-merge', () => {
 
   it('applyMerge edits only the status/confidence lines', () => {
     const before = ['Uusi', 'Tuttu'].map((n) => read(`Japanese/Kielioppi/${n}.md`)!)
-    applyMerge(plan(exp(item('Uusi'), item('Tuttu'))), dir, (p, c) => {
-      writeFileSync(join(dir, p), c)
-    }, read)
+    applyMerge(plan(exp(item('Uusi'), item('Tuttu'))), dir, (p, c, flag) => writeFileSync(join(dir, p), c, { flag: flag ?? 'w' }), read)
     const after = ['Uusi', 'Tuttu'].map((n) => read(`Japanese/Kielioppi/${n}.md`)!)
     for (const [i, b] of before.entries()) {
       const x = b.split('\n'), y = after[i]!.split('\n')
@@ -116,6 +114,39 @@ describe('vault-merge', () => {
     expect(after[0]).toContain('status: new in body')
     expect(after[1]).toContain('confidence: 2')
     expect(read(`${NOTE}Uusi.md`)).toContain('type: mistake')
+  })
+
+  it('recurring needs the whole id, not a shared suffix', () => {
+    writeFileSync(join(dir, 'Japanese/90 Paivakirja/Virheet/2026-11-01 Hyvin Tuttu.md'), '---\n---\n')
+    expect(plan(exp(item('Tuttu')))[0]).toMatchObject({ recurring: false })
+  })
+
+  it('a note changed between plan and apply is reported once, as skipped', () => {
+    const a = plan(exp(item('Uusi')))
+    writeFileSync(join(dir, 'Japanese/Kielioppi/Uusi.md'), '---\nstatus: known\nconfidence: 2\n---\n')
+    const out = applyMerge(a, dir, (p, c, flag) => writeFileSync(join(dir, p), c, { flag: flag ?? 'w' }), read)
+    expect(out.map((o) => o.result)).toEqual(['applied', 'skipped'])
+    expect(out[1]).toMatchObject({ reason: 'status line changed or missing' })
+  })
+
+  it('an existing mistake note is never overwritten, and a failing write does not stop the rest', () => {
+    const a = plan(exp(item('Uusi'), item('Tuttu')))
+    const note = a[0] as { path: string }
+    writeFileSync(join(dir, note.path), 'mine')
+    const out = applyMerge(a, dir, (p, c, flag) => {
+      if (p.endsWith('Tuttu.md') && !flag) throw Object.assign(new Error('/abs/secret'), { code: 'EACCES' })
+      writeFileSync(join(dir, p), c, { flag: flag ?? 'w' })
+    }, read)
+    expect(read(note.path)).toBe('mine')
+    expect(out.map((o) => o.result)).toEqual(['skipped', 'applied', 'applied', 'failed'])
+    expect(out[3]).toMatchObject({ reason: 'write failed (EACCES)' })
+  })
+
+  it('a closing fence with trailing space is honoured and the body is left alone', () => {
+    const p = 'Japanese/Kielioppi/Uusi.md'
+    writeFileSync(join(dir, p), '--- \nstatus: new\n--- \n\ntext\n---\nstatus: new\n')
+    applyMerge(plan(exp(item('Uusi'))), dir, (q, c, flag) => writeFileSync(join(dir, q), c, { flag: flag ?? 'w' }), read)
+    expect(read(p)).toBe('--- \nstatus: shaky\n--- \n\ntext\n---\nstatus: new\n')
   })
 
   it('rejects other formats and versions', () => {
