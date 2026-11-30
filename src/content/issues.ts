@@ -37,10 +37,10 @@ function edges(n: NodeSource): { field: string; to: string }[] {
 
 function checkGraph(src: QuestSource): NodeIssue[] {
   const issues: NodeIssue[] = []
-  if (!(src.start in src.nodes)) issues.push({ level: 'error', message: `start: unknown node "${src.start}"` })
+  if (!Object.hasOwn(src.nodes, src.start)) issues.push({ level: 'error', message: `start: unknown node "${src.start}"` })
   for (const [nodeId, n] of Object.entries(src.nodes)) {
     for (const e of edges(n)) {
-      if (!(e.to in src.nodes)) issues.push({ level: 'error', nodeId, message: `${e.field}: unknown node "${e.to}"` })
+      if (!Object.hasOwn(src.nodes, e.to)) issues.push({ level: 'error', nodeId, message: `${e.field}: unknown node "${e.to}"` })
     }
   }
   // Reachability is only meaningful on a closed graph; dangling edges would cascade into noise.
@@ -110,7 +110,7 @@ function checkNode(nodeId: string, src: NodeSource, n: CompiledNode, ctx: Compil
   }
 
   const sp = src.speaker
-  if (sp !== undefined && CHARACTER_ID.test(sp) && sp !== 'partner' && !(sp in ctx.characters.characters)) {
+  if (sp !== undefined && CHARACTER_ID.test(sp) && sp !== 'partner' && !Object.hasOwn(ctx.characters.characters, sp)) {
     add('error', `unknown character "${sp}" (use a characters.yaml id, partner, or a literal label)`)
   }
 
