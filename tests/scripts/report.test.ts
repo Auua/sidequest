@@ -39,6 +39,23 @@ describe('carryOver', () => {
   })
 })
 
+describe('carryOver, more days', () => {
+  it('a third day is carried against days 1 and 2', () => {
+    const b = build(
+      [quest('a', line(['word:水'], '水')), quest('b', line(['word:犬'], '犬')), quest('c', line(['word:水', 'word:犬', 'word:猫'], '猫'))],
+      [day(1, 'a'), day(2, 'b'), day(3, 'c')],
+    )
+    const d3 = carryOver(b)[2]!
+    expect(d3.carried).toEqual(['word:水', 'word:犬'])
+    expect(d3.ratio).toBeCloseTo(2 / 3)
+  })
+
+  it('a day with no teach ids has ratio 1', () => {
+    const b = build([quest('a', line(['word:水'], '水')), quest('b', line([], '犬'))], [day(1, 'a'), day(2, 'b')])
+    expect(carryOver(b)[1]).toMatchObject({ teach: [], ratio: 1 })
+  })
+})
+
 describe('vaultCoverage', () => {
   const g = (id: string, status: VaultGrammar['status']): VaultGrammar => ({ id, path: `p/${id}.md`, ja: `ja-${id}`, status })
   const vault: VaultIndex = { grammar: new Map([g('used', 'shaky'), g('weak', 'learning'), g('shaky2', 'shaky'), g('ok', 'known'), g('fresh', 'new')].map((x) => [x.id, x])), words: new Map(), aliases: [] }
@@ -50,8 +67,8 @@ describe('vaultCoverage', () => {
 
   it('uncoveredWeak lists shaky/learning vault grammar no quest links', () => {
     expect(vaultCoverage(b, vault).uncoveredWeak).toEqual([
-      { ja: 'ja-weak', status: 'learning' },
       { ja: 'ja-shaky2', status: 'shaky' },
+      { ja: 'ja-weak', status: 'learning' },
     ])
   })
 })

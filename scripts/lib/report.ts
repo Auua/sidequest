@@ -55,9 +55,10 @@ export function carryOver(build: Build): DayCarry[] {
 
 export function vaultCoverage(build: Pick<ContentBuild, 'quests' | 'vaultLinks'>, vault: VaultIndex): VaultCoverage {
   const use = vaultGrammarUsage(build)
-  const linked = [...use].map(([vaultId, quests]) => ({ vaultId, ja: vault.grammar.get(vaultId)?.ja ?? vaultId, quests: [...quests].sort() }))
+  const linked = [...use].map(([vaultId, quests]) => ({ vaultId, ja: vault.grammar.get(vaultId)?.ja ?? '(unknown note)', quests: [...quests].sort() }))
   const uncoveredWeak = [...vault.grammar.values()]
     .filter((g) => (g.status === 'shaky' || g.status === 'learning') && !use.has(g.id))
     .map((g) => ({ ja: g.ja, status: g.status }))
+    .sort((a, b) => (a.status === b.status ? 0 : a.status === 'shaky' ? -1 : 1) || a.ja.localeCompare(b.ja))
   return { linked, uncoveredWeak }
 }
