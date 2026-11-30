@@ -56,6 +56,7 @@ Rules the validator and AUTHORING enforce:
 - `npm run ai-review <questId>`: Gemini cross-check into `content/reviews/<id>.md`
 - `npm run vault-suggest [-- --jlpt N5,N4 --limit 20]`: with `VAULT_DIR` set, lists vault grammar worth a quest (shaky, then learning, then new) with whether it is linked and how many quests use it; exits 1 without `VAULT_DIR`
 - `npm run vocab-report`: per day, how many teach ids were already taught or seen on earlier days (`dayN: X/Y carried (Z%)`); with `VAULT_DIR` set it also lists linked vault grammar with its quests and weak vault grammar no quest uses
+- `npm run vault-merge -- <export.json> [--apply]`: merges a game export (menu "Export for vault") into the vault at `VAULT_DIR`. Dry run by default; with `--apply` it adds `Japanese/90 Paivakirja/Virheet/<date> <id>.md` mistake notes and edits only the `status:` (new/learning -> shaky) or `confidence:` (known, minus 1) frontmatter line. CRLF notes or notes missing the line are skipped untouched. Never deletes, never runs git. Needs `--` before the flags
 - `npm run fetch-data`: download the dictionary and sentence data
 - `npm run gen-map`: rebuild `public/maps/town.json` from the ASCII layout in `scripts/gen-town-map.ts`
 
