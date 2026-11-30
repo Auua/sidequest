@@ -1,0 +1,225 @@
+# Day 2, 夕方 at the office: the player's work is done a little after 定時, but 田中先輩 and 山本部長 are
+# still working. A colleague leaves first (お先に失礼します → お疲れ様でした), so the player hears the
+# exchange once; then the player answers 田中先輩's もう上がり？ (typed) and says goodbye to 山本部長 on the
+# way out. The etiquette slip: ご苦労様です to the 部長 (ご苦労様 is for people below you; お疲れ様 is safe
+# with anyone).
+# Grammar picked with `npm run vault-suggest` (shaky in the vault, unused before):
+#   g-te-iru (〜ている: まだ仕事をしている／資料を読んでいる, and the state in 暗くなっていた)
+#   g-mae-ni (V辞書形＋前に: 帰る前に、部長にも一言あいさつしておこう)
+# Carried over from day1-office: 席 and 報告 (taught again here), the `buchou` relationship (day 1's 朝会
+#   report: +1 when honest and in keigo) and day2-code-review's flag `asked_tanaka_review_tips`.
+# 田中先輩 speaks casual-polite to the player (a junior); the 部長 speaks plainly and kindly to a subordinate.
+# Relationships: buchou (the goodbye: お疲れ様です vs ご苦労様です).
+# Flags later quests may read: none new.
+id: day2-leaving
+title: 夕方・退社
+review: ai-checked
+start: evening
+readings:
+  # kuromoji splits these set phrases; merge them so the popup and review card show the whole phrase.
+  お疲れ様: おつかれさま
+  ご苦労様: ごくろうさま
+  お先に失礼します: おさきにしつれいします
+  一言: ひとこと
+  目下: めした         # read もっか ("at present") in the etiquette note otherwise
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  片付く: { id: 1511770, sense: 3 }    # 仕事が片付く: "to be finished", not "to be put in order"
+  上がる: { id: 1352290, sense: 12 }   # もう上がり？: "to be finished; to be done", not "to rise" (the note explains 上がり = done for the day)
+nodes:
+  evening:
+    type: line
+    text: 定時を少し過ぎた。プルリクもマージできたし、今日の仕事はもう片付いた。
+    source: authored
+    hints:
+      ja: 仕事の終わる時間を、少しすぎました。今日の仕事は、ぜんぶ終わりました。
+      note: 「定時」＝会社で決まっている、仕事が終わる時間。「〜し」＝理由をならべる言い方。「片付く」＝ここでは、やることが終わる。
+      en: It's a little past quitting time. I merged my pull request, and today's work is all done.
+    teach: { words: [定時, 片付く] }
+    next: colleague
+
+  colleague:
+    type: line
+    speaker: 同僚
+    text: お先に失礼します。
+    source: tatoeba:226989
+    hints:
+      ja: 先に帰ります。さようなら。
+      note: まだ残っている人より先に帰る時の、決まったあいさつです。「失礼します」＝ここでは、「帰ります」のていねいな言い方。「お先に」＝ほかの人より先に。
+      en: I'll be heading out before you. (Said when you leave while others are still working.)
+    teach: { words: [お先に失礼します] }
+    next: tanaka_otsukare
+
+  tanaka_otsukare:
+    type: line
+    speaker: tanaka
+    text: お疲れ様でした。
+    source: tatoeba:688395
+    hints:
+      ja: 今日も一日、ありがとうございました。さようなら。
+      note: 「お疲れ様でした」は、帰る人に、残る人が言うあいさつです。「お疲れ様です」は、会社の中でいつでも使えます。目上の人にも目下の人にも使えます。
+      en: Thanks for your hard work today. (Said to someone who is leaving.)
+    teach: { words: [お疲れ様] }
+    next: look
+
+  look:
+    type: line
+    text: 隣の席の田中先輩は、まだ仕事をしている。奥の席では、山本部長も資料を読んでいる。
+    source: authored
+    hints:
+      ja: 田中先輩は、まだ仕事が終わっていません。山本部長も、まだ書類を読んでいます。
+      note: 「〜ている」＝今、している最中。「奥」＝入口から遠い、中のほう。「資料」＝仕事で使う書類やデータ。
+      en: Tanaka-senpai at the next desk is still working. At the desk in the back, Department Head Yamamoto is reading some documents too.
+    teach: { words: [席, 奥, 資料], grammar: [g-te-iru] }
+    next: tanaka_ask
+
+  # 上がり is the 先輩's word; お先に失礼します is the answer the hints steer to.
+  # Accepted: every natural way to say "yes, I'm leaving", polite and humble, with or without はい／お疲れ様です.
+  # お先です is light but common between colleagues, so it is accepted (the note gives the full form).
+  # Neither list: お疲れ様でした (what the one who stays says to the one who leaves, as in tanaka_otsukare).
+  tanaka_ask:
+    type: input
+    speaker: tanaka
+    text: あ、{player}さんも、もう上がり？
+    source: authored
+    hints:
+      ja: 「もう帰るの？」と聞かれました。先に帰る時のあいさつで答えましょう。
+      note: 「上がり」＝その日の仕事が終わって、帰ること。先に帰る時は「お先に失礼します」と言います。前に「はい」や「お疲れ様です」をつけてもいいです。
+      en: Oh, are you done for the day too?
+    teach: { words: [上がり] }
+    accept:
+      - お先に失礼します
+      - はい、お先に失礼します
+      - お先に失礼いたします
+      - はい、お先に失礼いたします
+      - お疲れ様です。お先に失礼します
+      - はい、お疲れ様です。お先に失礼します
+      - お疲れ様です。お先に失礼いたします
+      - はい、お疲れ様です。お先に失礼いたします
+      - すみません、お先に失礼します
+      - はい、すみません、お先に失礼します
+      - はい、お先に失礼しますね
+      - はい、お先に失礼させていただきます
+      - お先に失礼させていただきます
+      - はい、今日はこれで失礼します
+      - 今日はこれで失礼します
+      - はい、今日はこれで失礼いたします
+      - はい、お先に帰ります
+      - お先に帰ります
+      - はい、失礼します
+      - 失礼します
+      - はい、そろそろ失礼します
+      - そろそろ失礼します
+      - はい、上がります
+      - 上がります
+      - はい、帰ります
+      - 帰ります
+      - はい、そろそろ帰ります
+      - はい、お先です
+      - お先です
+      - はい、お疲れ様です
+      - お疲れ様です
+      - はい
+      - はい、そうです
+    next: tips_gate
+
+  # Reads day2-code-review: the player asked 田中先輩 for review tips over lunch.
+  tips_gate:
+    type: branch
+    if: { flag: asked_tanaka_review_tips }
+    then: tanaka_bye_tips
+    else: tanaka_bye
+
+  tanaka_bye_tips:
+    type: line
+    speaker: tanaka
+    text: うん、お疲れ様。レビューのコツの話は、今度お昼でも食べながらね。こっちはもう少しやってから帰るよ。
+    source: authored
+    hints:
+      ja: さようなら。レビューの話は、今度、昼ご飯の時にしましょう。わたしは、もう少し仕事をしてから帰ります。
+      note: 先輩は後輩に「お疲れ様」と、「です」をつけないで言うことがあります。「こっち」＝ここでは、自分（話している人）。「〜てから」＝〜したあとで。
+      en: Yeah, good work today. Let's talk about review tips over lunch sometime. I'm going to do a bit more before I head home.
+    next: to_buchou
+
+  tanaka_bye:
+    type: line
+    speaker: tanaka
+    text: うん、お疲れ様。こっちはもう少しやってから帰るよ。気をつけてね。
+    source: authored
+    hints:
+      ja: さようなら。わたしは、もう少し仕事をしてから帰ります。気をつけて帰ってください。
+      note: 先輩は後輩に「お疲れ様」と、「です」をつけないで言うことがあります。「こっち」＝ここでは、自分（話している人）。「〜てから」＝〜したあとで。「気をつけてね」＝帰り道に気をつけて。
+      en: Yeah, good work today. I'm going to do a bit more before I head home. Get home safe.
+    next: to_buchou
+
+  to_buchou:
+    type: choice
+    text: 部長の席の前を通る。帰る前に、部長にも一言あいさつしておこう。
+    source: authored
+    hints:
+      ja: 部長の近くを通ります。帰る時のあいさつを、ていねいに言いましょう。
+      note: 「帰る前に」＝帰るより先に。「前に」の前は、いつも辞書形です。「一言」＝短いことば。上司には「お疲れ様です」を使います。
+      en: I pass in front of the department head's desk. Before I go home, I'll say a quick goodbye to the department head too.
+    # お先に失礼します and お疲れ様 are taught on colleague and tanaka_otsukare, whose texts have them (R22);
+    # ご苦労様 is only in an option, so it is not taught (the etiquette note explains it).
+    teach: { words: [一言], grammar: [g-mae-ni] }
+    options:
+      - text: 部長、お先に失礼します。
+        en: I'll be heading out now, Department Head.
+        next: buchou_gate
+        effects: { relationships: { buchou: 1 } }
+      - text: お疲れ様です。お先に失礼いたします。
+        en: Thank you for your hard work. I'll be heading out now.
+        next: buchou_gate
+        effects: { relationships: { buchou: 1 } }
+      - text: ご苦労様です。お先に失礼します。
+        en: Thanks for your trouble. I'll be heading out now. (Said to people below you.)
+        next: to_buchou
+        effects: { relationships: { buchou: -1 } }
+        etiquette:
+          ja: 「ご苦労様です」は、ふつう目上の人が目下の人をねぎらう時に使う言葉だとされています。部長のような上司に言うと、失礼だと感じる人が多いです。上司や先輩には「お疲れ様です」を使いましょう。「お疲れ様です」なら、社内のだれにでも使えます。
+          en: ご苦労様です is generally understood as something a superior says to people below them, and many people find it rude when said to a boss. Use お疲れ様です with your boss or a senior colleague; it works with anyone in the company.
+
+  # day1-office's 朝会 report gives buchou +1 when honest and in keigo; with this goodbye that is 2.
+  buchou_gate:
+    type: branch
+    if: { relationship: buchou, gte: 2 }
+    then: buchou_warm
+    else: buchou_plain
+
+  buchou_warm:
+    type: line
+    speaker: yamamoto
+    text: ああ、お疲れ様。昨日の報告、わかりやすかったよ。今日はゆっくり休んで。
+    source: authored
+    hints:
+      ja: さようなら。昨日の朝会の話は、よくわかりました。今日は、家でよく休んでください。
+      note: 上司は部下に「お疲れ様」と、「です」をつけないで言うことがよくあります。「報告」＝ここでは、昨日の朝会で話した障害のこと。「ゆっくり休んで」＝「ゆっくり休んでください」のくだけた言い方。
+      en: Ah, good work today. Your report yesterday was easy to follow. Get some proper rest tonight.
+    teach: { words: [報告] }
+    next: outside
+
+  buchou_plain:
+    type: line
+    speaker: yamamoto
+    text: ああ、お疲れ様。気をつけて帰ってね。
+    source: authored
+    hints:
+      ja: さようなら。帰り道に気をつけてください。
+      note: 上司は部下に「お疲れ様」と、「です」をつけないで言うことがよくあります。「気をつけて帰ってね」は、帰る人によく言うことばです。
+      en: Ah, good work today. Get home safe.
+    next: outside
+
+  outside:
+    type: line
+    text: 会社を出ると、外はもう暗くなっていた。
+    source: authored
+    hints:
+      ja: 会社の外に出ました。もう夜のように暗かったです。
+      note: 「〜と」＝〜したら、その時。「暗くなっていた」＝暗くなって、その状態が続いていた（〜ている）。
+      en: When I left the office, it had already gotten dark outside.
+    teach: { words: [暗い] }
+    next: done
+
+  done:
+    type: end
