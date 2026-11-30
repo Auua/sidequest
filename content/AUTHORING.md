@@ -54,6 +54,10 @@ Rules every quest follows (Tasks 13–17 and later). The schema is `src/content/
   A pin applies to every token of the quest with that surface or base, also tokens kuromoji tags as particles (ずつ). The card reading follows the entry's kana for the text's reading, or the quest's `readings:` override. The validator rejects a teach word without a dictionary entry or gloss, an unknown id, or a sense number out of range, and warns about a pin that matches no word.
 - Fix every validator warning, or justify it in a YAML comment next to the node.
 
+## Linking grammar notes to the vault
+
+A `content/grammar/g-*.yaml` note may carry `vault: "<id>"`, the id of the matching grammar note in the learning vault (the note's file name without `.md`). The id is internal and never shown. With `VAULT_DIR` set, `npm run validate` errors on an id that is not in the vault; without it the field is ignored. Link only clear matches; leave a note unlinked when no vault note fits.
+
 ## Workflow (per quest)
 1. Write the YAML (and any `content/grammar/g-*.yaml` it references) and add its slot to `content/days/dayN.yaml`.
 2. `npm run validate` → 0 errors; fix or justify warnings.

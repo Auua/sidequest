@@ -245,6 +245,7 @@ export function compileQuest(src: QuestSource, ctx: CompileCtx, profile: Profile
     start: src.start,
     profile,
     nodes,
+    vaultKnown: [],
   }
   const issues = [...variantIssues, ...checkQuest(resolved, quest, ctx), ...checkPins(resolved.senses, tc, ctx.dict)].map((i) => ({
     ...i,

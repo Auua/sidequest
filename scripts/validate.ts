@@ -1,7 +1,7 @@
 // npm run validate: compile everything without writing, print issues and the teach summary per quest.
-import { buildContent, report } from './lib/pipeline'
+import { buildContent, loadVaultForBuild, report } from './lib/pipeline'
 
-const build = await buildContent()
+const build = await buildContent(undefined, undefined, loadVaultForBuild())
 for (const q of build.quests) {
   const ids = new Set([...q.byProfile.values()].flatMap((r) => Object.values(r.quest.nodes).flatMap((n) => ('teachIds' in n ? n.teachIds : []))))
   const words = [...ids].filter((i) => i.startsWith('word:')).map((i) => i.slice(5))

@@ -74,6 +74,8 @@ export type CompiledQuest = Pick<QuestSource, 'id' | 'title' | 'review' | 'prese
   /** The profile this file was compiled for (variants resolved). */
   profile: Profile
   nodes: Record<string, CompiledNode>
+  /** Word bases the vault marks as known (filled by the build when a vault is on). */
+  vaultKnown: string[]
 }
 
 type QuestSlot = Extract<DaySource['slots'][number], { quest: string }>
