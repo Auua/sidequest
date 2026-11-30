@@ -5,7 +5,7 @@ import { profileParts, type CharactersSource, type Profile } from './content/sch
 import { QuestRunner } from './engine/runner'
 import { commitQuestResult, endDay, nextSlot, startSandbox, type StoryState } from './engine/story'
 import { bus } from './game/bus'
-import { defaultSave, loadSave, writeSave, type SaveData, type Settings } from './save/storage'
+import { defaultSave, loadSave, StorageUnavailableError, writeSave, type SaveData, type Settings } from './save/storage'
 import { srsItemFor, type ItemSource } from './srs/items'
 import { Srs } from './srs/srs'
 import { DialogueController } from './ui/dialogue'
@@ -14,9 +14,12 @@ import { showNewGame, type ProfileChoice } from './ui/newGame'
 import { ReviewScreen } from './ui/review'
 
 export type AppElements = { game: HTMLElement; ui: HTMLElement; hud: HTMLElement }
-export type AppOptions = { mountGame?: (parent: HTMLElement) => void }
+export type AppOptions = { mountGame?: (parent: HTMLElement) => void; /** Default: IndexedDB (tests inject failures). */ loadSave?: () => Promise<SaveData> }
 
 type QuestFile = { quest: CompiledQuest; dict: QuestDict }
+
+const MEMORY_ONLY = 'このブラウザではセーブできません。このまま遊べますが、ページを閉じると進み具合は消えます。'
+const LOAD_FAILED = 'クエストを読み込めませんでした。ページを再読み込みしてください。'
 
 export class App {
   private save: SaveData = defaultSave()
@@ -28,6 +31,8 @@ export class App {
   private hud: Hud | undefined
   private review: ReviewScreen | undefined
   private busy = false
+  /** IndexedDB is unavailable: play on in memory, never write. */
+  private memoryOnly = false
   private writes: Promise<void> = Promise.resolve()
   private readonly quests = new Map<string, Promise<QuestFile>>()
 
@@ -45,7 +50,14 @@ export class App {
   }
 
   async start(): Promise<void> {
-    this.save = await loadSave()
+    try {
+      this.save = await (this.opts.loadSave ?? loadSave)()
+    } catch (e) {
+      if (!(e instanceof StorageUnavailableError)) throw e
+      console.warn(e)
+      this.memoryOnly = true
+      this.save = defaultSave()
+    }
     this.srs = Srs.fromJSON(this.save.srs)
     ;[this.characters, this.grammar, this.grammarDict] = await Promise.all([loadCharacters(), loadGrammar(), loadGrammarDict()])
     this.hud = new Hud(this.els.hud, {
@@ -63,8 +75,13 @@ export class App {
         void this.persist()
       },
       onProfile: (c) => this.applyProfile(c),
-      onReplay: (d) => void this.replayDay(d).catch((e: unknown) => console.error(e)),
+      onReplay: (d) =>
+        void this.replayDay(d).catch((e: unknown) => {
+          console.error(e)
+          this.hud?.notify(LOAD_FAILED, 'alert')
+        }),
     })
+    if (this.memoryOnly) this.hud.notify(MEMORY_ONLY, 'alert')
     bus.on('interact', this.onInteract)
     bus.on('town-ready', this.onTownReady)
     this.opts.mountGame?.(this.els.game)
@@ -207,6 +224,7 @@ export class App {
   /** Writes are queued so a later save never lands before an earlier one. */
   private persist(): Promise<void> {
     this.save.srs = this.srs.toJSON()
+    if (this.memoryOnly) return this.writes
     const data = this.save
     this.writes = this.writes.then(() => writeSave(data)).catch((e: unknown) => console.error('Save failed', e))
     return this.writes
@@ -241,7 +259,10 @@ export class App {
   }
 
   private readonly onInteract = ({ location }: { location: string }): void => {
-    void this.handleInteract(location).catch((e: unknown) => console.error(e))
+    void this.handleInteract(location).catch((e: unknown) => {
+      console.error(e)
+      this.hud?.notify(LOAD_FAILED, 'alert')
+    })
   }
 
   private readonly onTownReady = (): void => {

@@ -1,7 +1,8 @@
 import 'fake-indexeddb/auto'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { clear, keys, set } from 'idb-keyval'
-import { loadSave, writeSave } from '../../src/save/storage'
+import { createEmptyCard } from 'ts-fsrs'
+import { loadSave, StorageUnavailableError, writeSave, type SaveData } from '../../src/save/storage'
 
 beforeEach(async () => {
   await clear()
@@ -31,5 +32,39 @@ describe('save storage', () => {
     expect(ks.filter((k) => k.startsWith('sidequest-save-backup-'))).toHaveLength(1)
     expect(warn).toHaveBeenCalled()
     warn.mockRestore()
+  })
+
+  it.each([
+    ['null', null],
+    ['a string', 'garbage'],
+    ['version 1 without story', { version: 1, srs: {}, settings: { furigana: 'auto', tts: false, profile: null, playerName: '' } }],
+    ['a bad profile', { version: 1, story: {}, srs: {}, settings: { furigana: 'auto', tts: false, profile: 'x-y', playerName: '' } }],
+    ['an srs item without a card', { version: 1, story: { day: 1, completedToday: [], taughtToday: [], flags: {}, relationships: {}, dayLog: [], dayStart: { flags: {}, relationships: {} } }, srs: { 'word:水': { id: 'word:水' } }, settings: { furigana: 'auto', tts: false, profile: 'f-m', playerName: 'ハナ' } }],
+  ])('a corrupt save (%s) is backed up and a fresh save returned (I5)', async (_, raw) => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    await set('sidequest-save', raw)
+    const d = await loadSave()
+    expect(d.settings.profile).toBeNull() // new-game screen
+    expect(d.story.day).toBe(1)
+    const ks = (await keys()).map(String).filter((k) => k.startsWith('sidequest-save-backup-'))
+    expect(ks).toHaveLength(1)
+    expect(warn).toHaveBeenCalled()
+    warn.mockRestore()
+  })
+
+  it('a valid save with SRS cards passes validation (I5)', async () => {
+    const d = await loadSave()
+    d.settings = { furigana: 'never', tts: true, profile: 'f-m', playerName: 'ハナ' }
+    const card = createEmptyCard(new Date('2026-01-01T00:00:00Z'))
+    const item: SaveData['srs'][string] = { id: 'word:水', kind: 'word', label: '水', reading: 'みず', meaning: 'water', example: { questId: 'q', text: { raw: '水', tokens: [] }, en: 'Water.' }, card }
+    d.srs = { 'word:水': item }
+    d.story.flags = { bought_pudding: true, n: 2, s: 'x' }
+    await writeSave(d)
+    expect(await loadSave()).toEqual(d)
+    expect((await keys()).map(String).filter((k) => k.startsWith('sidequest-save-backup-'))).toHaveLength(0)
+  })
+
+  it('IndexedDB unavailable: loadSave throws StorageUnavailableError (I5)', async () => {
+    await expect(loadSave(() => Promise.reject(new Error('blocked')))).rejects.toBeInstanceOf(StorageUnavailableError)
   })
 })

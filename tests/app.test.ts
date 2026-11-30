@@ -1,14 +1,14 @@
 // @vitest-environment jsdom
 import 'fake-indexeddb/auto'
 import { readFileSync } from 'node:fs'
-import { clear } from 'idb-keyval'
+import { clear, keys, set } from 'idb-keyval'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 import { App } from '../src/app'
 import type { CompiledDay } from '../src/content/compiled'
 import { ALL_PROFILES, type Profile } from '../src/content/schema'
 import { bus } from '../src/game/bus'
 import { newStory, type StoryState } from '../src/engine/story'
-import { defaultSave, loadSave, writeSave } from '../src/save/storage'
+import { defaultSave, loadSave, StorageUnavailableError, writeSave } from '../src/save/storage'
 import { Srs } from '../src/srs/srs'
 import { compileFixtureResult, fixtureCtx, FIXTURE_CHARACTERS } from './helpers/compile'
 
@@ -238,6 +238,49 @@ describe('App', () => {
     expect(save.srs['word:水']?.card.reps).toBe(1)
     expect(save.srs['word:火']?.card.reps).toBe(0)
     expect(save.story.day).toBe(1) // the day did not end
+  })
+
+  it('a corrupt save is backed up and the new-game screen shows (I5)', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    await set('sidequest-save', { version: 1, story: 'broken' })
+    const { app, els } = make()
+    void app.start()
+    await waitText(els.ui, 'はじめまして')
+    expect((await keys()).map(String).some((k) => k.startsWith('sidequest-save-backup-'))).toBe(true)
+    warn.mockRestore()
+  })
+
+  it('IndexedDB unavailable: plays in memory and shows a Japanese notice (I5)', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const els = mount()
+    const app = new App(els, { loadSave: () => Promise.reject(new StorageUnavailableError(new Error('blocked'))) })
+    apps.push(app)
+    void app.start()
+    await waitText(els.hud, 'セーブできません')
+    expect(els.hud.querySelector('.hud-notice')?.getAttribute('role')).toBe('alert')
+    warn.mockRestore()
+  })
+
+  it('a quest that fails to load shows a Japanese message (M6)', async () => {
+    await seed()
+    const err = vi.spyOn(console, 'error').mockImplementation(() => {})
+    const { app, els } = make()
+    await app.start()
+    vi.stubGlobal('fetch', async () => new Response('not found', { status: 404 }))
+    bus.emit('interact', { location: 'konbini' })
+    await waitText(els.hud, 'クエストを読み込めませんでした')
+    err.mockRestore()
+  })
+
+  it('the HUD menu is a labelled modal dialog that takes focus (M11)', async () => {
+    await seed()
+    const { app, els } = make()
+    await app.start()
+    click(els.hud, 'メニュー')
+    const panel = els.hud.querySelector('.quest-log') as HTMLElement
+    expect(panel.getAttribute('aria-modal')).toBe('true')
+    expect(panel.getAttribute('aria-label')).toBe('メニュー')
+    expect(document.activeElement).toBe(panel)
   })
 
   it('review slot ends the day; with no day 2 the HUD shows つづく…', async () => {
