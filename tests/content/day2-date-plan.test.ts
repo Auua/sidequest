@@ -123,6 +123,12 @@ describe('day2-date-plan playthrough', () => {
     ['7時', 'time_7', '19時'],
     ['しちじ', 'time_7', '19時'],
     ['20時なら大丈夫', 'time_8', '20時'],
+    ['8時半なら行けるよ', 'time_830', '20時'],
+    ['20時半ごろ', 'time_830', '20時'],
+    ['7時から', 'time_7', '19時'],
+    ['8時からなら大丈夫', 'time_8', '20時'],
+    ['9時以降', 'time_9', '21時'],
+    ['7時半からなら行ける', 'time_730', '19時半'],
   ])('ask_time: "%s" → %s, date_time %s', (answer, node, time) => {
     const r = start('ask_time')
     expect(r.submit(answer)).toEqual({ correct: true })
@@ -183,6 +189,12 @@ describe('day2-date-plan playthrough', () => {
     }
   })
 
+  it('removed accepts: どっちがいいかな asks back, bare また明日ね skips the good night', () => {
+    expect(start('place_q').submit('どっちがいいかな')).toEqual({ correct: false })
+    expect(start('bedtime').submit('また明日ね')).toEqual({ correct: false })
+    expect(start('bedtime').submit('楽しみにしてるね、おやすみ')).toEqual({ correct: true })
+  })
+
   it('bare はい／うん are not answers to "what time" or "which place"', () => {
     for (const id of ['ask_time', 'place_q']) for (const a of ['はい', 'うん']) expect(start(id).submit(a), `${id}: ${a}`).toEqual({ correct: false })
   })
@@ -198,6 +210,11 @@ describe('day2-date-plan playthrough', () => {
   })
 
   const reading = (rt: RichText | undefined, surface: string) => rt?.tokens.find((k) => k.surface === surface)?.reading
+  const t0 = () => {
+    const n = quest.nodes.ask_time
+    if (n?.type !== 'input') throw new Error('ask_time is not an input')
+    return n
+  }
   it('readings: 何時, ７時, 〜時半, 来週末, 仕事帰り', () => {
     const text = (id: string) => {
       const n = quest.nodes[id]
@@ -207,10 +224,12 @@ describe('day2-date-plan playthrough', () => {
     expect(reading(text('time_7'), '７時')).toBe('しちじ')
     expect(reading(text('time_730'), '７時半')).toBe('しちじはん') // ai-review 2026-11-30 #1
     expect(reading(text('too_early'), '６時半')).toBe('ろくじはん')
+    expect(reading(text('time_830'), '８時半')).toBe('はちじはん')
+    expect(t0().branches?.[2]?.accept.find((a) => a.raw === '２０時半')?.readingNorm).toBe('にじゅうじはん')
     const t = quest.nodes.ask_time
     if (t?.type !== 'input') throw new Error('ask_time is not an input')
     expect(t.branches?.[0]?.accept.find((a) => a.raw === '１９時半')?.readingNorm).toBe('じゅうくじはん') // #2
-    expect(t.branches?.[3]?.accept.find((a) => a.raw === '１８時半')?.readingNorm).toBe('じゅうはちじはん')
+    expect(t.branches?.[4]?.accept.find((a) => a.raw === '１８時半')?.readingNorm).toBe('じゅうはちじはん')
     expect(reading(text('aq_next'), '来週末')).toBe('らいしゅうまつ')
     expect(reading(text('famires_yes'), '仕事帰り')).toBe('しごとがえり')
   })
