@@ -1,0 +1,461 @@
+# Day 2, 朝 at home: a 不在票 in the mailbox, 佐藤さん on the landing, then booking 再配達 by phone.
+# Grammar picked with `npm run vault-suggest` (both shaky in the vault, unused before):
+#   g-made-ni   (N（時間）までに: the slip's 19時までに deadline; Day 1's rubbish calendar used it too)
+#   g-te-shimau (Vてしまいます: 来ちゃった, the parcel came while I was out)
+# Reads from day1-morning: relationship `sato` (≥2 after the polite greeting and a kind reply).
+# Flags set here, for later quests: sato_keeps_parcels (佐藤さん will take in parcels),
+# redelivery_tomorrow (booked for tomorrow instead of today), booked_redelivery.
+# Etiquette points: greeting a neighbour you pass, not expecting a neighbour to have taken
+# your parcel unasked, polite requests and closings with call-centre staff.
+id: day2-parcel
+title: 朝・不在票
+review: ai-checked
+start: mailbox
+readings:
+  # kuromoji splits these; merge them so the popup and review card show the whole word or phrase.
+  不在票: ふざいひょう
+  再配達: さいはいたつ
+  時間帯: じかんたい
+  今日中: きょうじゅう
+  宅配便: たくはいびん
+  そういえば: そういえば
+  お互い様: おたがいさま
+  おはようございます: おはようございます
+  行ってらっしゃい: いってらっしゃい
+  行ってきます: いってきます
+  行ってまいります: いってまいります
+  # numbers: kuromoji reads digits one by one (１９ → いちきゅう); give each time its full reading.
+  # The tracking and phone numbers keep digit-by-digit readings, which is how they are read aloud.
+  # validate then warns "２０分", "２１" and "本日中" not in dictionary (slip, ask_time, ask_day): expected,
+  # JMdict has no entries for numbers or 本日中; the readings below are right, only the popup is missing.
+  １２: じゅうに
+  １４: じゅうよん
+  １６: じゅうろく
+  １９: じゅうく
+  ８時: はちじ
+  １４時: じゅうよじ
+  １６時: じゅうろくじ
+  １８時: じゅうはちじ
+  １９時: じゅうくじ
+  ２１時: にじゅういちじ
+  ２０分: にじっぷん
+  ２１: にじゅういち       # ２１時の間 in the ask_time answers splits as ２１ + 時の間
+  時の間: じのあいだ       # kuromoji reads ２１時の間 as …ときのま (ai-review 2026-11-30 #3)
+  何時: なんじ             # 何時までに: なんじ, not いつ (ai-review 2026-11-30 #1)
+  本日中: ほんじつじゅう   # ai-review 2026-11-30 #2
+  様: さま       # {player}様 on the slip (kuromoji reads it よう)
+  間: あいだ     # 〜までの間に (kuromoji reads ま)
+senses:
+  再配達: 2143700     # redelivery
+  鍵: 1260490          # 鍵をかける: the door key/lock, not a piano key (2247650)
+  時間帯: { id: 1316010, sense: 1 }   # delivery time slot, not "time zone"
+  宅配便: { id: 1415790, sense: 1 }   # 宅配便の人: the delivery service
+  預かる: { id: 1544970, sense: 1 }   # to look after (a parcel) for someone
+nodes:
+  mailbox:
+    type: line
+    text: 出かける前に郵便受けをのぞくと、紙が一枚入っていた。
+    source: authored
+    hints:
+      ja: 家を出る前に、ポストを見ました。紙が入っていました。
+      note: 郵便受け＝手紙などが入る箱。「のぞく」＝小さいところから中を見る。「一枚」＝紙などのうすいものを数える言葉。
+      en: Before heading out, I peeked into the mailbox. There was a slip of paper in it.
+    teach: { words: [郵便受け] }
+    next: notice
+
+  notice:
+    type: line
+    text: あれ、不在票が入ってる。昨日、会社に行ってる間に荷物が来ちゃったんだ。
+    source: authored
+    hints:
+      ja: 家にいなかった時に、荷物が来ました。だから不在票が入っています。
+      note: 不在票＝家にいなかった時に、配達の人が入れていく紙。「来ちゃった」は「来てしまった」の話し言葉で、「残念だ」という気持ちを表します。「行ってる」＝「行っている」。
+      en: Huh, a missed-delivery slip. A parcel came yesterday while I was at work.
+    teach: { words: [不在票, 荷物], grammar: [g-te-shimau] }
+    next: slip
+
+  slip:
+    type: line
+    style: document
+    text: |-
+      ご不在連絡票
+      {player}様
+      お荷物をお届けにまいりましたが、ご不在のため持ち帰りました。
+      お届け日時：月曜日　１４時２０分
+      お問い合わせ番号：４０８３-７７３５-２０５６
+      再配達のお申し込みは、下記のセンターまでお電話ください。
+      緑町センター　０５７０-００８-５５３（受付時間 ８時〜２１時）
+      ※当日の再配達は、１９時までにお申し込みください。
+      お届け時間帯：午前中／１２〜１４時／１４〜１６時／１６〜１８時／１９〜２１時
+      ひまわり運輸
+    source: authored
+    hints:
+      ja: 荷物をもう一度届けてもらうには、センターに電話します。今日届けてほしい時は、１９時より前に電話します。
+      note: 再配達＝もう一度届けること。持ち帰る＝持って帰る。お問い合わせ番号＝荷物の番号。下記＝下に書いてあること。当日＝その日。時間帯＝「１９〜２１時」のような時間のはば。
+      en: "Missed-delivery notice — We came to deliver your parcel but you were out, so we took it back. Delivery attempt: Monday 14:20 / Tracking number: 4083-7735-2056 / To arrange redelivery, call the centre below: Midoricho Centre 0570-008-553 (open 8:00–21:00) / For same-day redelivery, request by 19:00. / Time slots: morning / 12–14 / 14–16 / 16–18 / 19–21 — Himawari Transport"
+    teach: { words: [再配達, 時間帯] }
+    next: check_time
+
+  check_time:
+    type: choice
+    text: 今日中に届けてもらうには、何時までに申し込みをすればいいのかな。
+    source: authored
+    hints:
+      ja: 不在票の「※」のところを見ましょう。今日届けてほしい時は、何時より前に電話しますか？
+      note: 今日中＝今日が終わる前に。「〜までに」＝その時間より前に（しめきり）。申し込み＝「してください」とお願いすること。
+      en: To get it delivered today, by what time do I have to ask?
+    teach: { words: [今日中, 申し込み], grammar: [g-made-ni] }
+    options:
+      - text: １９時までに電話すればいい。
+        en: I need to ask by 7 p.m.
+        next: sato_meet
+      - text: ２１時までに電話すればいい。
+        en: I need to ask by 9 p.m.
+        next: check_time
+        etiquette:
+          ja: ２１時は、センターの電話の受付が終わる時間です。当日の再配達は「１９時までに」と書いてあります。
+          en: 21:00 is when the centre's phone line closes. Same-day redelivery has to be requested by 19:00.
+      - text: 今日の分は、もう間に合わない。
+        en: It's too late to get it today.
+        next: check_time
+        etiquette:
+          ja: 今は朝なので、まだ間に合います。１９時までに申し込めば、その日のうちに届けてもらえます。
+          en: It's still morning, so there's time. Request by 19:00 and it comes the same day.
+
+  sato_meet:
+    type: line
+    text: ドアに鍵をかけていると、隣の佐藤さんが出てきた。
+    source: authored
+    hints:
+      ja: 部屋のドアをしめている時、となりの佐藤さんが外に出てきました。
+      note: 「鍵をかける」＝ドアを開かないようにする。「〜ていると」＝〜している時に。隣＝すぐ横の部屋。
+      en: As I was locking the door, my next-door neighbour Sato-san came out.
+    teach: { words: [鍵, 隣] }
+    next: sato_gate
+
+  # Reads day1-morning: polite greeting (+1) and a kind reply about the crows (+1) give sato ≥ 2.
+  sato_gate:
+    type: branch
+    if: { relationship: sato, gte: 2 }
+    then: sato_warm
+    else: sato_plain
+
+  sato_warm:
+    type: line
+    speaker: sato
+    text: あら、{player}さん、おはようございます。昨日はネットをしっかりかけてくれて、ありがとうね。
+    source: authored
+    hints:
+      ja: 佐藤さんがあいさつをして、昨日のゴミのネットのお礼を言っています。
+      note: 「〜てくれて、ありがとう」＝相手がしてくれたことへのお礼。「ありがとうね」は年上の人がよく使う、親しみのある言い方です。
+      en: Oh, good morning! Thanks for putting the net on properly yesterday.
+    teach: { words: [おはようございます] }
+    next: sato_parcel
+
+  sato_plain:
+    type: choice
+    speaker: sato
+    text: あら、{player}さん。おはようございます。
+    source: authored
+    hints:
+      ja: 佐藤さんにあいさつを返しましょう。
+      note: 近所の人には「おはようございます」とあいさつします。お礼を一言足すと、もっと感じがいいです。
+      en: Oh, good morning. (Greet her back.)
+    teach: { words: [おはようございます] }
+    options:
+      - text: おはようございます。昨日はいろいろ教えていただいて、ありがとうございました。
+        en: Good morning. Thank you for telling me all that yesterday.
+        next: sato_parcel
+        effects: { relationships: { sato: 1 } }
+      - text: おはようございます。
+        en: Good morning.
+        next: sato_parcel
+      - text: （目をそらして、そのまま通り過ぎる）
+        en: (Look away and walk straight past)
+        next: sato_plain
+        etiquette:
+          ja: あいさつされたのに何も言わずに通り過ぎると、とても冷たく見えます。急いでいても「おはようございます」と一言返しましょう。
+          en: Walking past without a word after being greeted comes across as very cold. Even in a hurry, say おはようございます back.
+
+  sato_parcel:
+    type: choice
+    speaker: sato
+    text: そういえば、昨日の午後、{player}さんのところに宅配便の人が来てましたよ。
+    source: authored
+    hints:
+      ja: 昨日、荷物を届ける人があなたの部屋に来ていました。
+      note: 「そういえば」＝話を思い出した時の言葉。宅配便＝荷物を家まで届けるサービス。「来てました」＝「来ていました」。
+      en: Oh, that reminds me — a delivery person came to your door yesterday afternoon.
+    teach: { words: [そういえば, 宅配便] }
+    options:
+      - text: そうなんです。不在票が入っていたので、これから再配達を頼みます。
+        en: Yes, there was a slip in my mailbox, so I'm going to arrange a redelivery.
+        next: sato_offer_gate
+      - text: 見てたなら、受け取っておいてくれたらよかったのに。
+        en: If you saw them, you could've taken it in for me.
+        next: sato_offer_gate
+        etiquette:
+          ja: 頼まれていないのに、近所の人の荷物を勝手に受け取ることは普通しません。相手を責めるような言い方は失礼です。
+          en: Neighbours don't normally sign for someone else's parcel unasked, and putting it like this sounds like you're blaming her.
+
+  # sato ≥ 2 (from day 1, or lifted by the thank-you above): she offers to take in parcels.
+  sato_offer_gate:
+    type: branch
+    if: { relationship: sato, gte: 2 }
+    then: sato_offer
+    else: sato_bye
+
+  sato_offer:
+    type: choice
+    speaker: sato
+    text: 私、昼間はたいてい家にいるから、今度留守の時は、うちで預かりましょうか？
+    source: authored
+    hints:
+      ja: 佐藤さんは昼も家にいます。あなたがいない時、荷物をもらっておいてくれると言っています。
+      note: 昼間＝朝から夕方まで。たいてい＝だいたいいつも。留守＝家にいないこと。「預かる」＝人のものを、しばらく持っていてあげる。
+      en: I'm usually home during the day, so next time you're out, shall I keep your parcels for you?
+    teach: { words: [昼間, 留守, 預かる] }
+    options:
+      - text: いいんですか？助かります。ありがとうございます。
+        en: Are you sure? That'd be a big help. Thank you.
+        next: sato_offer_yes
+        effects: { flags: { sato_keeps_parcels: true }, relationships: { sato: 1 } }
+      - text: ありがとうございます。でも、お気持ちだけいただいておきます。
+        en: Thank you, but the thought is enough.
+        next: sato_bye
+
+  sato_offer_yes:
+    type: line
+    speaker: sato
+    text: 困った時はお互い様ですよ。
+    source: tatoeba:1142864
+    hints:
+      ja: 困った時は、助け合いましょう。
+      note: 「お互い様」＝自分も相手も同じ立場なので、助け合うのは当然だということ。
+      en: We all help each other out when we need it.
+    teach: { words: [お互い様] }
+    next: sato_bye
+
+  sato_bye:
+    type: input
+    speaker: sato
+    text: じゃあ、行ってらっしゃい。
+    source: authored
+    hints:
+      ja: 出かける時のあいさつで返しましょう。
+      note: 「行ってらっしゃい」と言われたら、「行ってきます」と返します。
+      en: "Well, have a good day! (Reply with what you say when you leave: \"I'm off.\")"
+    teach: { words: [行ってらっしゃい] }
+    # kana forms (いってきます …) match through each answer's reading, so only kanji forms are listed.
+    accept: [行ってきます, はい、行ってきます, 行ってまいります, はい、行ってまいります, ありがとうございます、行ってきます, ありがとうございます、行ってまいります]
+    next: walk_call
+
+  walk_call:
+    type: line
+    text: 今日は７時すぎには帰れそうだ。駅まで歩きながら、不在票のセンターに電話をかけた。
+    source: authored
+    hints:
+      ja: 今日は夜７時ごろ家に帰ります。駅に行く時に、センターに電話しました。
+      note: 「帰れそう」＝帰ることができると思う。「〜ながら」＝二つのことを同時にする。「電話をかける」＝電話をする。
+      en: I should be home a bit after seven today. Walking to the station, I called the centre on the slip.
+    next: op_hello
+
+  op_hello:
+    type: choice
+    speaker: センターの人
+    text: お電話ありがとうございます。ひまわり運輸、緑町センターでございます。
+    source: authored
+    hints:
+      ja: センターの人が電話に出ました。再配達をていねいに頼みましょう。
+      note: 「でございます」は「です」のとてもていねいな言い方です。「〜たいんですが」は、お願いを始める時のやわらかい言い方です。
+      en: Thank you for calling. Himawari Transport, Midoricho Centre.
+    options:
+      - text: あの、再配達をお願いしたいんですが。
+        en: Um, I'd like to arrange a redelivery, please.
+        next: ask_number
+      - text: 再配達をお願いします。
+        en: A redelivery, please.
+        next: ask_number
+      - text: 荷物、もう一回持ってきて。
+        en: Bring my parcel again.
+        next: op_hello
+        etiquette:
+          ja: 知らない人、特にお店や会社の人には、です・ます（ていねい語）で話します。友達のような話し方は失礼に聞こえます。
+          en: With strangers, and especially staff, speak in です／ます. Talking like you would to a friend sounds rude.
+
+  ask_number:
+    type: choice
+    speaker: センターの人
+    text: かしこまりました。お手元の不在票に記載のお問い合わせ番号をお願いいたします。
+    source: authored
+    hints:
+      ja: 不在票に書いてある荷物の番号を言ってください。
+      note: お手元＝あなたの手のところ。記載＝書いてあること。お問い合わせ番号＝荷物の番号。「お願いいたします」は「お願いします」のよりていねいな言い方です。
+      en: Certainly. Could I have the tracking number printed on your slip?
+    teach: { words: [問い合わせ] }
+    options:
+      - text: ４０８３-７７３５-２０５６です。
+        en: It's 4083-7735-2056.
+        next: ask_day
+      - text: ０５７０-００８-５５３です。
+        en: It's 0570-008-553.
+        next: ask_number
+        etiquette:
+          ja: それはセンターの電話番号です。不在票の「お問い合わせ番号」のところを読みましょう。
+          en: That's the centre's phone number. Read the number next to お問い合わせ番号 on the slip.
+
+  ask_day:
+    type: input
+    speaker: センターの人
+    text: ありがとうございます。{player}様のお荷物ですね。お届けのご希望日はいつがよろしいでしょうか。
+    source: authored
+    hints:
+      ja: いつ届けてほしいですか？今日の夜は家にいます。
+      note: ご希望日＝届けてほしい日。「よろしいでしょうか」は「いいですか」のとてもていねいな言い方です。「今日」は「本日」と言うと、もっとていねいです。
+      en: Thank you. That's your parcel, then. Which day would you like it delivered?
+    teach: { words: [希望] }
+    accept:
+      - 今日
+      - 今日です
+      - 本日
+      - 本日です
+      - 今日でお願いします
+      - 本日でお願いします
+      - 今日でお願いいたします
+      - 本日でお願いいたします
+      - 今日お願いします
+      - 本日お願いします
+      - 今日中
+      - 今日中にお願いします
+      - 本日中にお願いします
+      - 今日中でお願いします
+      - 今日がいいです
+      - 今日の夜
+      - 今日の夜でお願いします
+      - 今日の夜にお願いします
+    next: ask_time
+    branches:
+      # Tomorrow is also a fine answer: its own confirmation, then the same time-slot question.
+      - accept: [明日, 明日です, 明日でお願いします, 明日でお願いいたします, 明日お願いします, 明日がいいです, 明日の夜, 明日の夜でお願いします, 明日の夜にお願いします]
+        next: op_tomorrow
+
+  op_tomorrow:
+    type: line
+    speaker: センターの人
+    text: 明日のお届けですね。
+    source: authored
+    hints:
+      ja: 明日届けます、と確認しています。
+      note: 「〜ですね」は、相手の言ったことを確かめる言い方です。
+      en: Tomorrow, then.
+    effects: { flags: { redelivery_tomorrow: true } }
+    next: ask_time
+
+  # Only one evening slot is on the slip, and the player gets home after seven (walk_call), so
+  # 19〜21時 is the one answer; daytime slots are the wrong fact, not wrong Japanese, and the
+  # hints steer to the evening. 〜 and ～ are dropped by the matcher, so 19〜21時 → "1921時".
+  # validate warns '"時の間" not in dictionary' for the 〜の間 answers: kuromoji makes ２１時の間 one
+  # token 時の間 after the digits. Its reading is fixed under readings: (じのあいだ); only the popup is missing.
+  ask_time:
+    type: input
+    speaker: センターの人
+    text: かしこまりました。お時間帯はいかがなさいますか。
+    source: authored
+    hints:
+      ja: 何時から何時に届けてほしいですか？あなたは７時すぎに家に帰ります。不在票の時間帯から選びましょう。
+      note: 「いかがなさいますか」は「どうしますか」のとてもていねいな言い方です。時間帯は「１９時から２１時」のように言います。
+      en: Certainly. Which time slot would you like?
+    accept:
+      - １９時から２１時
+      - １９時から２１時で
+      - １９時から２１時です
+      - １９時から２１時でお願いします
+      - １９時から２１時でお願いいたします
+      - １９時から２１時の間
+      - １９時から２１時の間でお願いします
+      - １９時から２１時の間でお願いいたします
+      - １９〜２１時
+      - １９〜２１時で
+      - １９〜２１時でお願いします
+      - １９〜２１時でお願いいたします
+      - １９時〜２１時
+      - １９時〜２１時で
+      - １９時〜２１時でお願いします
+      - １９時〜２１時でお願いいたします
+      - 夜７時から９時
+      - 夜７時から９時で
+      - 夜７時から９時でお願いします
+      - 夜７時から９時でお願いいたします
+      - 夜の７時から９時でお願いします
+      - ７時から９時
+      - ７時から９時で
+      - ７時から９時でお願いします
+      - ７時から９時でお願いいたします
+      - 午後７時から９時でお願いします
+    next: confirm_gate
+
+  confirm_gate:
+    type: branch
+    if: { flag: redelivery_tomorrow }
+    then: confirm_tomorrow
+    else: confirm_today
+
+  confirm_today:
+    type: line
+    speaker: センターの人
+    text: 承知いたしました。本日の１９時から２１時までの間にお届けにまいります。
+    source: authored
+    hints:
+      ja: 今日の夜７時から９時までの間に、荷物を届けます。
+      note: 本日＝今日（ていねいな言い方）。「まいります」は「行きます・来ます」の謙譲語です。「〜の間に」＝その時間のどこかで。
+      en: Understood. We'll bring it today between 7 and 9 p.m.
+    teach: { words: [本日] }
+    next: op_more
+
+  confirm_tomorrow:
+    type: line
+    speaker: センターの人
+    text: 承知いたしました。明日の１９時から２１時までの間にお届けにまいります。
+    source: authored
+    hints:
+      ja: 明日の夜７時から９時までの間に、荷物を届けます。
+      note: 「まいります」は「行きます・来ます」の謙譲語です。「〜の間に」＝その時間のどこかで。
+      en: Understood. We'll bring it tomorrow between 7 and 9 p.m.
+    next: op_more
+
+  op_more:
+    type: choice
+    speaker: センターの人
+    text: ほかに何かご不明な点はございますか。
+    source: authored
+    hints:
+      ja: ほかに聞きたいことはありますか？なければ、ていねいにお礼を言って終わりましょう。
+      note: ご不明な点＝わからないところ。「ございますか」は「ありますか」のとてもていねいな言い方です。
+      en: Is there anything else I can help you with?
+    options:
+      - text: いえ、大丈夫です。よろしくお願いします。
+        en: No, that's all. Thank you.
+        next: hangup
+      - text: 大丈夫です。ありがとうございました。
+        en: That's all. Thank you very much.
+        next: hangup
+      - text: ないよ。じゃ、よろしく。
+        en: Nope. Later.
+        next: op_more
+        etiquette:
+          ja: 電話で知らない人と話す時は、最後までていねい語で話しましょう。「よろしくお願いします」「ありがとうございました」で終わると自然です。
+          en: On the phone with a stranger, stay polite to the end. Closing with よろしくお願いします or ありがとうございました is natural.
+
+  hangup:
+    type: line
+    text: 電話を切って、不在票をかばんに入れた。さあ、会社に急ごう。
+    source: authored
+    hints:
+      ja: 電話が終わりました。不在票をかばんに入れて、会社に行きます。
+      note: 「電話を切る」＝電話を終わりにする。「急ごう」＝「急ぐ」の「〜よう」の形で、自分に言っています。
+      en: I hung up and put the slip in my bag. Right, I'd better hurry to work.
+    effects: { flags: { booked_redelivery: true } }
+    next: done
+
+  done:
+    type: end
