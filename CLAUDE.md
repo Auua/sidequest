@@ -54,6 +54,7 @@ Rules the validator and AUTHORING enforce:
 - `npm run validate`: compile without writing; prints issues and each quest's teach words; with `VAULT_DIR` set it also checks `vault:` links
 - `npm run export-review [questId]`: write `review/<id>.md` for human / AI review
 - `npm run ai-review <questId>`: Gemini cross-check into `content/reviews/<id>.md`
+- `npm run vault-suggest [-- --jlpt N5,N4 --limit 20]`: with `VAULT_DIR` set, lists vault grammar worth a quest (shaky, then learning, then new) with whether it is linked and how many quests use it; exits 1 without `VAULT_DIR`
 - `npm run fetch-data`: download the dictionary and sentence data
 - `npm run gen-map`: rebuild `public/maps/town.json` from the ASCII layout in `scripts/gen-town-map.ts`
 

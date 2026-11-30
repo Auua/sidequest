@@ -118,6 +118,26 @@ Body parts are taught on the **body diagram** (`point` nodes). Symptoms use Japa
 | お盆 (Obon) and 帰省 (going home) | お土産, 実家, 久しぶり | Bringing お土産 back for colleagues | C | ●● |
 | 年賀状 (New Year card) writing | Set phrases, 旧年中は… | Who to send to; 喪中 (mourning year, no card) | T D | ●●● |
 
+## 11. Everyday themes (from MnN)
+Situation themes for the beginner levels, to be written fresh as quests: the situations below are generic and the phrases are authored here, not taken from any textbook. Use them to pick the next grammar the vault says is shaky (`npm run vault-suggest`).
+
+| Scenario | Language focus | Etiquette point | Type | Level |
+|---|---|---|---|---|
+| Inviting a colleague to lunch | 一緒にお昼を食べませんか, 行きましょう, いいですね | Offering a way out: 都合が悪ければ大丈夫です | C T | ● |
+| Weekend plans with a friend | 日曜日に映画を見ませんか, 〜ましょう, ちょっと… (soft refusal) | A vague 〜はちょっと… is a polite no | C P | ● |
+| Birthday present for a coworker | 友達にプレゼントをあげました, 先輩にもらいました, 母がくれました | Giving with both hands; opening gifts later | C T | ● |
+| Who gave what (photo of the party table) | あげる／もらう／くれる, 〜に〜をあげる | Choosing the right verb for who gives to whom | C | ●● |
+| Lost tourist at the station | 駅はどこですか, 右に曲がってください, 郵便局の隣です | Offering to walk them there | C T | ● |
+| Ordering at a cafe | ご注文はお決まりですか, コーヒーをください, 以上でよろしいですか | Calling the staff politely; confirming the order | T | ● |
+| Asking permission in the office | ここに座ってもいいですか, 写真を撮ってもいいですか, 窓を開けてもいいですか | Asking before using someone's things | C T | ● |
+| Not allowed here (signs and rules) | 入ってはいけません, 写真はご遠慮ください | Reading a polite prohibition | D C | ● |
+| Describing symptoms (saved for the Health stage) | 頭が痛いです, 熱があります, 昨日から咳が出ます | Say when it started; see section 7 | B C T | ●● |
+| First day at a part-time job | アルバイトを始めました, 週に三日働きます, シフトは何時からですか | Arriving ten minutes early | C T | ●● |
+| Telling a friend to rest | 早く寝たほうがいいですよ, 無理しないほうがいいです | Advice softened with ね／よ, not an order | C P | ●● |
+| Advice for a nervous newcomer | 毎日練習したほうがいいです, 食べすぎないほうがいいです | Giving advice only when asked | C T | ●● |
+| Plans for the holidays | 夏休みは京都へ行くつもりです, まだ決めていません | Not promising more than you've decided | C T P | ●● |
+| Intentions after work | 今晩は家で料理するつもりです, 〜予定です | つもり (intention) versus 予定 (arrangement) | C T | ●● |
+
 ## Choosing the order
 - Keep **one arc of each kind running** at a time (home, work, romance), so every in-game day mixes all three. Family and health episodes slot in as weekend or surprise events: an accident can interrupt an ordinary day.
 - Bring words back from earlier days in later quests, so the review list feels useful (for example, counters from the supermarket reappear at the izakaya).
