@@ -77,3 +77,27 @@ describe('showWordPopup', () => {
     expect(document.querySelector('.word-popup')).toBeNull()
   })
 })
+
+describe('showWordPopup: pinned sense and gloss (C1b)', () => {
+  const entry: DictEntry = {
+    id: '1002640', kanji: ['お返し'], kana: ['おかえし'],
+    senses: [{ pos: [], gloss: ['return gift'] }, { pos: [], gloss: ['revenge'] }, { pos: [], gloss: ['change (in a cash transaction)'] }],
+    kanjiInfo: [],
+  }
+  it('shows the pinned sense first', () => {
+    const anchor = document.createElement('span')
+    document.body.append(anchor)
+    const close = showWordPopup(anchor, { ...taberu, surface: 'お返し', sense: 2 }, entry, [], () => {})
+    const senses = [...document.querySelectorAll('.word-popup .wp-sense')].map((e) => e.textContent)
+    expect(senses[0]).toBe('change (in a cash transaction)')
+    expect(senses).toHaveLength(3)
+    close()
+  })
+  it('shows an authored gloss when there is no entry', () => {
+    const anchor = document.createElement('span')
+    document.body.append(anchor)
+    const close = showWordPopup(anchor, { ...taberu, gloss: 'soft and flaky' }, undefined, [], () => {})
+    expect(document.querySelector('.word-popup .wp-sense')?.textContent).toBe('soft and flaky')
+    close()
+  })
+})

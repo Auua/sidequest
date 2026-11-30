@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from 'vitest'
-import { compileFixture, fixtureCtx, readFixture } from '../helpers/compile'
+import { compileFixture, compileFixtureResult, fixtureCtx, readFixture } from '../helpers/compile'
 import { exportReviewMarkdown, exportReviewMarkdownAll } from '../../src/content/review'
 
 beforeAll(async () => {
@@ -91,5 +91,14 @@ describe('exportReviewMarkdownAll: identical profile tables collapse', () => {
     expect(md).toContain('— profile f-m\n')
     expect(md).toContain('— profile m-f\n')
     expect(md).toContain('ごめんな')
+  })
+})
+
+describe('teach rows show the review card (C1c)', () => {
+  it('each teach word is printed as label · reading · gloss', async () => {
+    const src = yaml.replace("    next: done\n", "    teach: { words: [今日, 寒い] }\n    next: done\n")
+    const { quest, dict } = await compileFixtureResult(src)
+    const row = exportReviewMarkdown(quest, [quest.profile], dict).split('\n').find((l) => l.startsWith('| hi (teach)'))!
+    expect(cells(row)[2]).toBe('今日 · こんにち · today / 寒い · さむい · cold')
   })
 })

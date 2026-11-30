@@ -1,5 +1,6 @@
 // Markdown export of a compiled quest for human / AI review (Review Focus 2: readings are visible).
-import type { CompiledNode, CompiledQuest, RichText, Token } from './compiled'
+import { srsItemFor } from '../srs/items'
+import type { CompiledNode, CompiledQuest, QuestDict, RichText, Token } from './compiled'
 
 const HEADER = ['node', 'speaker', '日本語', '読み', 'hints.ja', 'note', 'en', 'source', '→ next']
 
@@ -15,7 +16,19 @@ export function readingOf(tokens: Token[]): string {
 }
 const yomi = (r: RichText | undefined): string => (r ? readingOf(r.tokens) : '')
 
-function rows(id: string, n: CompiledNode): string[] {
+/** What the review card of each teach id shows: `label · reading · gloss` for words, the id for grammar. */
+function teachCards(n: Extract<CompiledNode, { teachIds: string[] }>, dict: QuestDict): string {
+  const sentence = n.text ?? { raw: '', tokens: [] }
+  return n.teachIds
+    .map((id) => {
+      if (!id.startsWith('word:')) return id
+      const it = srsItemFor(id, { sentence, en: '', questId: '', dict, grammar: {} })
+      return [it?.label ?? id.slice(5), it?.reading ?? '?', it?.meaning || '(no meaning)'].join(' · ')
+    })
+    .join(' / ')
+}
+
+function rows(id: string, n: CompiledNode, dict: QuestDict): string[] {
   if (n.type === 'branch') return [row([id, '', `(branch ${JSON.stringify(n.if)})`, '', '', '', '', '', `→ ${n.then} / else → ${n.else}`])]
   if (n.type === 'end') return [row([id, '', '(end)', '', '', '', '', '', ''])]
   // Where the node continues: lines, inputs and points have one `next` (inputs also list their branch targets);
@@ -39,12 +52,12 @@ function rows(id: string, n: CompiledNode): string[] {
       if (o.etiquette) extra.push(row([`${id} (${i + 1} etiquette)`, '', o.etiquette.ja.raw, yomi(o.etiquette.ja), '', '', o.etiquette.en, '', '']))
     })
   }
-  if (n.teachIds.length > 0) extra.push(row([`${id} (teach)`, '', n.teachIds.join(', '), '', '', '', '', '', '']))
+  if (n.teachIds.length > 0) extra.push(row([`${id} (teach)`, '', teachCards(n, dict), '', '', '', '', '', '']))
   return [main, ...extra]
 }
 
-/** One profile's table. `profiles` labels the heading (default: the quest's own profile). */
-export function exportReviewMarkdown(quest: CompiledQuest, profiles: string[] = [quest.profile]): string {
+/** One profile's table. `profiles` labels the heading (default: the quest's own profile); `dict` fills the teach cards. */
+export function exportReviewMarkdown(quest: CompiledQuest, profiles: string[] = [quest.profile], dict: QuestDict = {}): string {
   const overrides = Object.entries(quest.readings).map(([k, v]) => `${k}→${v}`).join(', ')
   return [
     `## ${quest.title} (${quest.id}) — profile${profiles.length > 1 ? 's' : ''} ${profiles.join(', ')}`,
@@ -53,7 +66,7 @@ export function exportReviewMarkdown(quest: CompiledQuest, profiles: string[] = 
     '',
     row(HEADER),
     row(HEADER.map(() => '---')),
-    ...Object.entries(quest.nodes).flatMap(([id, n]) => rows(id, n)),
+    ...Object.entries(quest.nodes).flatMap(([id, n]) => rows(id, n, dict)),
     '',
   ].join('\n')
 }
@@ -62,13 +75,13 @@ export function exportReviewMarkdown(quest: CompiledQuest, profiles: string[] = 
  * All profiles of one quest, with identical tables collapsed into one labelled with every profile it covers.
  * Only profiles whose variants really change the text get a table of their own (keeps AI-review prompts small).
  */
-export function exportReviewMarkdownAll(quests: CompiledQuest[]): string {
+export function exportReviewMarkdownAll(quests: CompiledQuest[], dict: QuestDict = {}): string {
   const groups = new Map<string, { quest: CompiledQuest; profiles: string[] }>()
   for (const q of quests) {
-    const key = exportReviewMarkdown(q, ['*'])
+    const key = exportReviewMarkdown(q, ['*'], dict)
     const g = groups.get(key)
     if (g) g.profiles.push(q.profile)
     else groups.set(key, { quest: q, profiles: [q.profile] })
   }
-  return [...groups.values()].map((g) => exportReviewMarkdown(g.quest, g.profiles)).join('\n')
+  return [...groups.values()].map((g) => exportReviewMarkdown(g.quest, g.profiles, dict)).join('\n')
 }

@@ -1,6 +1,6 @@
 // Build-time only (node): YAML source → compiled JSON. Do not import from browser code.
 import type { IpadicFeatures, Tokenizer } from 'kuromoji'
-import { hasPos, lookup, type DictIndex, type LookupOptions } from '../lang/dict'
+import { entryById, hasPos, hira, lemmaReading, lookup, type DictIndex, type LookupOptions } from '../lang/dict'
 import { normalizeAnswer } from '../lang/normalize'
 import { tokenize } from '../lang/tokenizer'
 import type {
@@ -10,6 +10,7 @@ import type {
   CompiledHints,
   CompiledNode,
   CompiledQuest,
+  DictEntry,
   Issue,
   QuestDict,
   RichText,
@@ -26,6 +27,7 @@ import {
   type NodeSource,
   type Profile,
   type QuestSource,
+  type SensePin,
 } from './schema'
 
 export type CompileCtx = {
@@ -87,17 +89,28 @@ export function resolveVariants(src: QuestSource, profile: Profile): { quest: Qu
 
 const PLAYER = '{player}'
 const playerToken = (): Token => ({ surface: PLAYER, reading: '', base: PLAYER, pos: 'player', posDetail: '', content: false, ruby: [] })
+const NAME_SUFFIXES = new Set(['さん', 'くん', 'ちゃん', 'さま', '様'])
 const PREFIX_ONLY: LookupOptions = { filter: (w) => hasPos(w, 'pref') }
 
 class TextCompiler {
   readonly dict: QuestDict = {}
-  constructor(private ctx: CompileCtx, private readings: Record<string, string>) {}
+  /** `senses:` keys that matched some token. */
+  readonly usedPins = new Set<string>()
+  constructor(
+    private ctx: CompileCtx,
+    private readings: Record<string, string>,
+    private senses: Record<string, SensePin> = {},
+  ) {}
 
   tokens(text: string): Token[] {
     const out: Token[] = []
     text.split(PLAYER).forEach((piece, i) => {
       if (i > 0) out.push(playerToken())
-      if (piece) out.push(...tokenize(this.ctx.tokenizer, piece, this.readings).map((t) => this.attach(t)))
+      const toks = piece ? tokenize(this.ctx.tokenizer, piece, this.readings) : []
+      // {player}さん: kuromoji sees さん at the start of a piece as a noun (酸, "acid"); after a name it is a suffix.
+      const first = toks[0]
+      if (i > 0 && first && NAME_SUFFIXES.has(first.surface)) toks[0] = { ...first, posDetail: '接尾' }
+      out.push(...toks.map((t) => this.attach(t)))
     })
     return out
   }
@@ -115,15 +128,63 @@ class TextCompiler {
     return { raw, norm: normalizeAnswer(raw), readingNorm: normalizeAnswer(tokens.map((t) => t.reading).join('')), tokens }
   }
 
-  /** Links a content token to its JMdict entry. Prefixes (接頭詞) only link to `pref` entries, so ご never becomes 五. */
-  private attach(t: Token): Token {
-    if (!t.content) return t
-    const opts = t.pos === '接頭詞' ? PREFIX_ONLY : {}
-    const e = lookup(this.ctx.dict, t.base, t.reading, opts) ?? (t.surface !== t.base ? lookup(this.ctx.dict, t.surface, t.reading, opts) : undefined)
-    if (!e) return t
-    this.dict[e.id] = e
-    return { ...t, dictId: e.id }
+  /** The `senses:` pin for a token (by surface, then base). */
+  private pinFor(t: Token): SensePin | undefined {
+    for (const k of [t.surface, t.base]) {
+      if (Object.hasOwn(this.senses, k)) {
+        this.usedPins.add(k)
+        return this.senses[k]
+      }
+    }
+    return undefined
   }
+
+  /**
+   * Links a content token to its JMdict entry, matched on the dictionary form and its reading (空い（あい）→ 空く／あく).
+   * A `senses:` pin wins (and also links non-content tokens such as ずつ). Prefixes (接頭詞) only link to `pref`
+   * entries, so ご never becomes 五.
+   */
+  private attach(t: Token): Token {
+    const pin = this.pinFor(t)
+    if (!t.content && !pin) return t
+    const lemma = lemmaReading(t.surface, t.reading, t.base)
+    let out: Token = t
+    let e: DictEntry | undefined
+    if (pin && 'gloss' in pin) out = { ...t, gloss: pin.gloss }
+    else if (pin) {
+      e = entryById(this.ctx.dict, pin.id)
+      if (pin.sense !== undefined) out = { ...t, sense: pin.sense - 1 }
+    } else {
+      const opts: LookupOptions = { ...(t.pos === '接頭詞' ? PREFIX_ONLY : {}), pos: t.pos, posDetail: t.posDetail }
+      e =
+        lookup(this.ctx.dict, t.base, lemma ?? t.reading, opts) ??
+        (t.surface !== t.base ? lookup(this.ctx.dict, t.surface, t.reading, opts) : undefined)
+    }
+    // The card's reading: the entry's kana for this reading, the quest's override, or the rebuilt dictionary form.
+    const overridden = Object.hasOwn(this.readings, t.surface)
+    const lr = lemma !== undefined ? hira(lemma) : undefined
+    const matched = lr !== undefined ? e?.kana.find((k) => hira(k) === lr) : undefined
+    const baseReading = e ? (matched ?? (overridden ? lemma : undefined)) : lemma !== t.reading ? lemma : undefined
+    if (baseReading !== undefined && baseReading !== (e?.kana[0] ?? t.reading)) out = { ...out, baseReading }
+    if (!e) return out
+    this.dict[e.id] = e
+    return { ...out, dictId: e.id }
+  }
+}
+
+/** `senses:` pins that name an unknown entry or sense, or match no word (checked after compiling). */
+function checkPins(senses: Record<string, SensePin>, tc: TextCompiler, dict: DictIndex): NodeIssue[] {
+  const issues: NodeIssue[] = []
+  for (const [k, pin] of Object.entries(senses)) {
+    if (!tc.usedPins.has(k)) issues.push({ level: 'warning', message: `senses.${k}: matches no word in this quest` })
+    if ('gloss' in pin) continue
+    const w = dict.byId.get(pin.id)
+    if (!w) issues.push({ level: 'error', message: `senses.${k}: unknown JMdict id ${pin.id}` })
+    else if (pin.sense !== undefined && pin.sense > w.sense.length) {
+      issues.push({ level: 'error', message: `senses.${k}: JMdict ${pin.id} has ${w.sense.length} senses, not ${pin.sense}` })
+    }
+  }
+  return issues
 }
 
 // ── Quests ─────────────────────────────────────────────────────────────────
@@ -171,7 +232,7 @@ function compileNode(n: NodeSource, tc: TextCompiler): CompiledNode {
 /** Compiles one quest for one profile. Every issue is prefixed with `[<profile>] `. */
 export function compileQuest(src: QuestSource, ctx: CompileCtx, profile: Profile): CompileResult {
   const { quest: resolved, issues: variantIssues } = resolveVariants(src, profile)
-  const tc = new TextCompiler(ctx, resolved.readings)
+  const tc = new TextCompiler(ctx, resolved.readings, resolved.senses)
   const nodes: Record<string, CompiledNode> = {}
   for (const [id, n] of Object.entries(resolved.nodes)) nodes[id] = compileNode(n, tc)
   const quest: CompiledQuest = {
@@ -185,7 +246,7 @@ export function compileQuest(src: QuestSource, ctx: CompileCtx, profile: Profile
     profile,
     nodes,
   }
-  const issues = [...variantIssues, ...checkQuest(resolved, quest, ctx)].map((i) => ({
+  const issues = [...variantIssues, ...checkQuest(resolved, quest, ctx), ...checkPins(resolved.senses, tc, ctx.dict)].map((i) => ({
     ...i,
     questId: src.id,
     message: `[${profile}] ${i.message}`,

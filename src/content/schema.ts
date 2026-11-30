@@ -147,6 +147,18 @@ const EndNode = z.object({ type: z.literal('end') })
 
 export const NodeSchema = z.discriminatedUnion('type', [LineNode, InputNode, PointNode, ChoiceNode, BranchNode, EndNode])
 
+const jmdictId = z.union([z.number().int().positive().transform(String), z.string().regex(/^\d+$/)])
+/**
+ * A `senses:` pin. `1586265` (or `{ id: 1586265 }`) picks that JMdict entry; `sense: 2` its second sense (counted
+ * from 1); `{ gloss: "…" }` is an authored meaning for a word JMdict lacks. Normalized to `{ id, sense? } | { gloss }`.
+ */
+export const SensePinSchema = z.union([
+  jmdictId.transform((id): { id: string; sense?: number } => ({ id })),
+  z.object({ id: jmdictId, sense: z.number().int().min(1).optional() }).strict(),
+  z.object({ gloss: z.string().min(1) }).strict(),
+])
+export type SensePin = z.infer<typeof SensePinSchema>
+
 export const QuestSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string().min(1),
@@ -156,6 +168,8 @@ export const QuestSchema = z.object({
   profiles: z.array(z.enum(ALL_PROFILES)).min(1).default([...ALL_PROFILES]),
   /** Surface → hiragana reading overrides for words kuromoji misreads. */
   readings: z.record(z.string(), z.string().regex(/^[ぁ-ゟー]+$/)).default({}),
+  /** Surface or base → the JMdict entry (and sense) the card and popup show, or an authored gloss. */
+  senses: z.record(z.string(), SensePinSchema).default({}),
   start: nodeId,
   nodes: z.record(nodeId, NodeSchema),
 })

@@ -5,7 +5,7 @@ Rules every quest follows (Tasks 13–17 and later). The schema is `src/content/
 ## Shape
 - A quest has **12–30 nodes**, at least **one choice option with an `etiquette` consequence**, and at least **5 teach words**.
 - Every `line`, `choice` and `input` node carries the full **hint ladder**: `hints.ja` (the same idea in simpler Japanese), `hints.note` (a reading or grammar note, in Japanese), `hints.en` (English).
-- **A teach word must occur in the node's own `text`.** The review card's sentence is that text, and the card's reading and meaning are looked up in it. A word that is only in the options, the accepted answers or the hints gives an empty card, so the validator rejects it (ruling R22). To teach a word that only the player says (an option or a typed answer), put the teach on a nearby line whose text contains it, for example the NPC's reply, or the next line that mentions it. Do not teach it on the choice or input itself. `teach` on a **choice** node therefore also needs `text`.
+- **A teach word must occur in the node's own `text`.** The review card's sentence is that text, and the card's reading and meaning are looked up in it. A word that is only in the options, the accepted answers or the hints gives an empty card, so the validator rejects it (ruling R22). To teach a word that only the player says (an option or a typed answer), put the teach on a nearby line whose text contains it, for example the NPC's reply, or the next line that mentions it. Do not teach it on the choice or input itself. `teach` on a **choice** node therefore also needs `text`. Trade-off: words that only the player says (options, typed answers) are not taught where the player says them. That waits for per-answer teach events (stage 2).
 - **Typed answers (`input`):** `accept` lists the answers that go to `next`. Kana forms match through each answer's reading, so list kanji forms. Punctuation and spaces are ignored. Be generous: cover the short natural replies a native speaker would give.
 - **When a question has two natural answers, accept both and branch.** A typed reply that is correct Japanese must never be marked wrong just because the story wanted the other answer. Put the other direction in `branches`:
   ```yaml
@@ -14,7 +14,7 @@ Rules every quest follows (Tasks 13–17 and later). The schema is `src/content/
   branches:
     - { accept: [お願いします, はい], next: warm_yes }   # its own short scene, then rejoin
   ```
-  `submit` checks `accept` first, then each branch in order, and the first match wins. Misses, hints and the reveal (which shows `accept[0]`) work as before. Branch answers count for teach words, and they are listed in the review export as `(accept, branch n)` rows. Use the hints to steer toward the intended answer, but accept both.
+  `submit` checks `accept` first, then each branch in order, and the first match wins. Misses, hints and the reveal (which shows `accept[0]`) work as before. Branch answers are listed in the review export as `(accept, branch n)` rows. Like `accept`, they do not count for teach words (R22). Use the hints to steer toward the intended answer, but accept both.
 - **Variants checklist for typed answers.** Typed answers have missed natural variants in three quests so far. Before you finish an `accept` or `branches` list, go through each item:
   - with and without はい／いいえ (or いえ) in front;
   - です／ます forms, plus a plain short form where it fits (ステージング / ステージングです);
@@ -44,6 +44,14 @@ Rules every quest follows (Tasks 13–17 and later). The schema is `src/content/
 
 ## Readings and the dictionary
 - If kuromoji splits a word or set phrase you teach (おはようございます, 行ってきます, ゴミ出し) or misreads one, add it to `readings:` (surface → hiragana). A multi-token key merges those tokens into one word.
+- **Check the card of every teach word** in the `(teach)` rows of `npm run export-review <id>`: each shows `label · reading · gloss`, which is what the review card and the word popup show. The dictionary lookup can pick the wrong homophone (かご → 加護 "divine protection") or the wrong first sense (お返し → "return gift" at a cash register). Pin the sense the scene means under `senses:` (surface or base → JMdict id, with `sense` counted from 1):
+  ```yaml
+  senses:
+    お返し: { id: 1002640, sense: 3 }   # 〜円のお返しです: "change (in a cash transaction)"
+    かご: 1590200                       # the entry only (籠); first sense
+    ほくほく: { gloss: "soft and flaky (potatoes, squash)" }   # authored gloss when JMdict lacks the word
+  ```
+  A pin applies to every token of the quest with that surface or base, also tokens kuromoji tags as particles (ずつ). The card reading follows the entry's kana for the text's reading, or the quest's `readings:` override. The validator rejects a teach word without a dictionary entry or gloss, an unknown id, or a sense number out of range, and warns about a pin that matches no word.
 - Fix every validator warning, or justify it in a YAML comment next to the node.
 
 ## Workflow (per quest)

@@ -19,7 +19,8 @@ export function srsItemFor(id: string, src: ItemSource, token?: Token): Omit<Srs
   const base = id.slice('word:'.length)
   const t = token ?? src.sentence.tokens.find((x) => x.base === base) ?? src.sentence.tokens.find((x) => x.surface === base)
   const entry = t?.dictId !== undefined ? own(src.dict, t.dictId) : undefined
-  const reading = entry?.kana[0] ?? t?.reading
-  const meaning = (entry?.senses[0]?.gloss ?? []).slice(0, 3).join(', ')
+  const reading = t?.baseReading ?? entry?.kana[0] ?? t?.reading
+  const sense = entry?.senses[t?.sense ?? 0] ?? entry?.senses[0]
+  const meaning = t?.gloss ?? (sense?.gloss ?? []).slice(0, 3).join(', ')
   return { id, kind: 'word', label: base, ...(reading ? { reading } : {}), meaning, example }
 }
