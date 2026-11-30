@@ -20,7 +20,7 @@ export const localDate = (d: Date): string => `${d.getFullYear()}-${pad(d.getMon
 export const vaultExportFileName = (exportedAt: string): string => `sidequest-vault-export-${exportedAt}.json`
 
 /**
- * What changed since the last export: items practised after it, or whose card lapses grew. Null when nothing
+ * What changed since the last export: items with more wrong answers or hints than at the last export, or whose card lapses grew. Null when nothing
  * qualifies. `next` is the new `save.vaultExport` (date and every card's lapses) to store once the file is saved.
  */
 export function buildVaultExport(
@@ -29,14 +29,13 @@ export function buildVaultExport(
   now: Date,
 ): { file: VaultExport; next: NonNullable<SaveData['vaultExport']> } | null {
   const prev = save.vaultExport
-  const sinceDate = prev?.at.slice(0, 10)
   const practice = save.practice ?? {}
   const items: VaultExportItem[] = []
   for (const id of new Set([...Object.keys(practice), ...Object.keys(save.srs)])) {
     const p = practice[id]
     const card = save.srs[id]
     const lapses = card?.card.lapses ?? 0
-    const practised = p !== undefined && (sinceDate === undefined || p.last > sinceDate)
+    const practised = p !== undefined && p.wrong + p.hints > (prev?.practice?.[id] ?? 0)
     if (!practised && lapses <= (prev?.lapses[id] ?? 0)) continue
     const colon = id.indexOf(':')
     const kind = card?.kind ?? (id.slice(0, colon) === 'grammar' ? 'grammar' : 'word')
@@ -58,6 +57,6 @@ export function buildVaultExport(
   const lapses = Object.fromEntries(Object.values(save.srs).map((i) => [i.id, i.card.lapses]))
   return {
     file: { format: 'sidequest-vault-export', version: 1, exportedAt: at, since: prev?.at ?? null, items },
-    next: { at, lapses },
+    next: { at, lapses, practice: Object.fromEntries(Object.entries(practice).map(([id, p]) => [id, p.wrong + p.hints])) },
   }
 }

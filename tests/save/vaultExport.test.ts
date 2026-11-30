@@ -24,7 +24,7 @@ describe('buildVaultExport', () => {
     const s = save({
       srs: { 'grammar:te-form': card('grammar:te-form', 0) },
       practice: { 'grammar:te-form': prac('2026-11-29', 2, 1), 'word:水': prac('2026-11-20') },
-      vaultExport: { at: '2026-11-25', lapses: {} },
+      vaultExport: { at: '2026-11-25', lapses: {}, practice: { 'word:水': 1 } },
     })
     const r = buildVaultExport(s, { 'grammar:te-form': 'g-001' }, NOW)!
     expect(r.file).toMatchObject({ format: 'sidequest-vault-export', version: 1, exportedAt: '2026-11-30', since: '2026-11-25' })
@@ -50,7 +50,7 @@ describe('buildVaultExport', () => {
     const s = save({
       srs: { 'word:水': card('word:水', 1), 'word:火': card('word:火', 0) },
       practice: { 'word:水': prac('2026-11-25'), 'word:火': prac('2026-11-29') },
-      vaultExport: { at: '2026-11-25', lapses: { 'word:水': 1 } },
+      vaultExport: { at: '2026-11-25', lapses: { 'word:水': 1 }, practice: { 'word:水': 1 } },
     })
     expect(buildVaultExport(s, {}, NOW)!.file.items.map((i) => i.teachId)).toEqual(['word:火'])
   })
@@ -59,10 +59,24 @@ describe('buildVaultExport', () => {
     const s = save({
       srs: { 'word:水': card('word:水', 1) },
       practice: { 'word:水': prac('2026-11-25') },
-      vaultExport: { at: '2026-11-25', lapses: { 'word:水': 1 } },
+      vaultExport: { at: '2026-11-25', lapses: { 'word:水': 1 }, practice: { 'word:水': 1 } },
     })
     expect(buildVaultExport(s, {}, NOW)).toBeNull()
     expect(buildVaultExport(save({}), {}, NOW)).toBeNull()
+  })
+
+  it('a mistake made after an export on the same day is exported next time', () => {
+    const s = save({ practice: { 'word:水': prac('2026-11-30', 1, 0) } })
+    const first = buildVaultExport(s, {}, NOW)!
+    s.vaultExport = first.next
+    expect(buildVaultExport(s, {}, NOW)).toBeNull()
+    s.practice!['word:水'] = prac('2026-11-30', 2, 1)
+    expect(buildVaultExport(s, {}, NOW)!.file.items).toMatchObject([{ teachId: 'word:水', wrong: 2, hints: 1 }])
+  })
+
+  it('an older vaultExport without a practice snapshot still works', () => {
+    const s = save({ practice: { 'word:水': prac('2026-11-29') }, vaultExport: { at: '2026-11-25', lapses: {} } })
+    expect(buildVaultExport(s, {}, NOW)!.file.items).toHaveLength(1)
   })
 
   it("next.lapses snapshots every card's lapses", () => {
@@ -70,6 +84,6 @@ describe('buildVaultExport', () => {
       srs: { 'word:水': card('word:水', 2), 'word:火': card('word:火', 0) },
       practice: { 'word:水': prac('2026-11-29') },
     })
-    expect(buildVaultExport(s, {}, NOW)!.next).toEqual({ at: '2026-11-30', lapses: { 'word:水': 2, 'word:火': 0 } })
+    expect(buildVaultExport(s, {}, NOW)!.next).toEqual({ at: '2026-11-30', lapses: { 'word:水': 2, 'word:火': 0 }, practice: { 'word:水': 1 } })
   })
 })
