@@ -120,14 +120,14 @@ describe('day2-leaving playthrough', () => {
     }
   })
 
-  it.each(['お先に失礼いたします', 'お疲れ様です。お先に失礼します', 'はい、今日はこれで失礼します', 'すみません、お先に失礼します', 'はい、上がります', 'はい、お先です'])(
+  it.each(['お先に失礼いたします', 'お疲れ様です。お先に失礼します', 'はい、今日はこれで失礼します', 'すみません、お先に失礼します', 'はい、上がります', 'はい、お先です', 'お先に失礼します。お疲れ様でした', 'はい、お先に失礼します。お疲れ様です', 'お先に上がらせていただきます'])(
     'tanaka_ask accepts %s',
     (answer) => {
       expect(start('tanaka_ask').submit(answer)).toEqual({ correct: true })
     },
   )
 
-  it.each(['ご苦労様です', 'いいえ', 'まだです'])('tanaka_ask rejects %s', (answer) => {
+  it.each(['ご苦労様です', 'いいえ', 'まだです', 'はい', 'はい、そうです', 'お疲れ様でした'])('tanaka_ask rejects %s', (answer) => {
     expect(start('tanaka_ask').submit(answer)).toEqual({ correct: false })
   })
 
