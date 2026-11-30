@@ -2,7 +2,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { loadVault, vaultDir } from '../../scripts/lib/vault'
+import { loadVault, matchWord, vaultDir } from '../../scripts/lib/vault'
 
 const FIXTURE = join(__dirname, '..', 'fixtures', 'vault')
 let tmp = ''
@@ -85,5 +85,20 @@ describe('vault index', () => {
     const v = loadVault(tmp)
     expect(v.grammar.get('A')?.status).toBe('new')
     expect(v.grammar.get('B')?.status).toBe('new')
+  })
+})
+
+describe('matchWord', () => {
+  const v = loadVault(FIXTURE)
+  it('matches 食べる by base and reading', () => {
+    expect(matchWord(v, '食べる', 'たべる')?.id).toBe('食べる')
+    expect(matchWord(v, '食べる', 'タベル')?.id).toBe('食べる')
+  })
+  it('rejects a same-head word with a different reading', () => {
+    expect(matchWord(v, '食べる', 'くべる')).toBeUndefined()
+    expect(matchWord(v, '食べる', undefined)).toBeUndefined()
+  })
+  it('matches a sense-tagged title (かける (電話)) by its head', () => {
+    expect(matchWord(v, 'かける', 'かける')?.id).toBe('かける (電話)')
   })
 })

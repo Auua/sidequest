@@ -88,7 +88,7 @@ function playerTexts(n: CompiledNode): RichText[] {
   }
 }
 
-function allTexts(n: CompiledNode): RichText[] {
+export function allTexts(n: CompiledNode): RichText[] {
   if (n.type === 'branch' || n.type === 'end') return []
   const etiquette = n.type === 'choice' ? n.options.flatMap((o) => (o.etiquette ? [o.etiquette.ja] : [])) : []
   return [...playerTexts(n), n.hints.ja, n.hints.note, ...etiquette]

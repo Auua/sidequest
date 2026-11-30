@@ -2,7 +2,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { compileDay, compileGrammar, compileQuest, type CompileCtx, type CompileResult } from '../../src/content/compiler'
-import { checkDay, parseTatoebaTsv } from '../../src/content/issues'
+import { allTexts, checkDay, parseTatoebaTsv } from '../../src/content/issues'
 import type { CompiledDay, CompiledGrammar, Issue, QuestDict } from '../../src/content/compiled'
 import {
   parseCharactersYaml,
@@ -15,7 +15,7 @@ import {
   type QuestSource,
 } from '../../src/content/schema'
 import { parseEnv } from './ai-review'
-import { VaultError, loadVault, vaultDir, type VaultIndex } from './vault'
+import { VaultError, loadVault, matchWord, vaultDir, type VaultIndex } from './vault'
 import { loadDictIndex } from '../../src/lang/dict'
 import { getTokenizer } from '../../src/lang/tokenizer'
 
@@ -30,7 +30,7 @@ export type ContentBuild = {
   /** Dictionary entries for the grammar notes' example sentences. */
   grammarDict: QuestDict
   characters: CharactersSource
-  /** Teach id (`grammar:<id>`) to vault id; empty when the vault is off. */
+  /** Teach id (`grammar:<id>` or `word:<base>`) to vault id; empty when the vault is off. */
   vaultLinks: Record<string, string>
   vaultOn: boolean
   issues: Issue[]
@@ -81,6 +81,20 @@ export function loadVaultForBuild(): VaultIndex | null {
   }
 }
 
+/** Matches each content token of a compiled quest to a vault word: records `word:<base>` links, returns the bases marked known. */
+function vaultWords(vault: VaultIndex, r: CompileResult, links: Record<string, string>): string[] {
+  const known = new Set<string>()
+  for (const t of Object.values(r.quest.nodes).flatMap((n) => allTexts(n).flatMap((x) => x.tokens))) {
+    if (!t.content) continue
+    const reading = t.baseReading ?? (t.dictId !== undefined ? r.dict[t.dictId]?.kana[0] : undefined) ?? t.reading
+    const w = matchWord(vault, t.base, reading)
+    if (!w) continue
+    links[`word:${t.base}`] = w.id
+    if (w.status === 'known') known.add(t.base)
+  }
+  return [...known].sort()
+}
+
 export async function buildContent(root = CONTENT, makeCtx: CtxLoader = loadCtx, vault: VaultIndex | null = null): Promise<ContentBuild> {
   const issues: Issue[] = []
   const characters = parseCharactersYaml(readFileSync(join(root, 'characters.yaml'), 'utf8'))
@@ -115,6 +129,7 @@ export async function buildContent(root = CONTENT, makeCtx: CtxLoader = loadCtx,
     const byProfile = new Map<Profile, CompileResult>()
     for (const p of src.profiles) {
       const r = compileQuest(src, ctx!, p)
+      if (vault) r.quest.vaultKnown = vaultWords(vault, r, vaultLinks)
       byProfile.set(p, r)
       issues.push(...r.issues)
     }
