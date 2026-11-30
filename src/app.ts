@@ -1,6 +1,7 @@
 // The playable game: save + day flow, wiring the Phaser town (bus), the HTML dialogue, the review screen and the HUD.
 import type { CompiledDay, CompiledGrammar, CompiledQuest, QuestDict, RichText, Token } from './content/compiled'
-import { loadCharacters, loadDay, loadGrammar, loadGrammarDict, loadQuest } from './content/runtime'
+import { loadCharacters, loadDay, loadGrammar, loadGrammarDict, loadQuest, loadVaultLinks } from './content/runtime'
+import { buildVaultExport, vaultExportFileName } from './save/vaultExport'
 import { profileParts, type CharactersSource, type Profile } from './content/schema'
 import { QuestRunner, type RunnerEvent } from './engine/runner'
 import { commitQuestResult, endDay, nextSlot, startSandbox, type StoryState } from './engine/story'
@@ -79,6 +80,7 @@ export class App {
         void this.persist()
       },
       onProfile: (c) => this.applyProfile(c),
+      onExport: () => this.exportForVault(),
       onReplay: (d) =>
         void this.replayDay(d).catch((e: unknown) => {
           console.error(e)
@@ -241,6 +243,23 @@ export class App {
     this.settings.profile = c.profile
     void this.persist()
     if (this.hud) this.refresh()
+  }
+
+  /** Downloads what changed since the last export; the export mark moves only after a file was produced. */
+  private async exportForVault(): Promise<'done' | 'empty'> {
+    const built = buildVaultExport(this.save, await loadVaultLinks(), this.clock.now())
+    if (!built) return 'empty'
+    const url = URL.createObjectURL(new Blob([JSON.stringify(built.file, null, 2)], { type: 'application/json' }))
+    const a = document.createElement('a')
+    a.href = url
+    a.download = vaultExportFileName(built.file.exportedAt)
+    document.body.append(a)
+    a.click()
+    a.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 0)
+    this.save.vaultExport = built.next
+    await this.persist()
+    return 'done'
   }
 
   /** Writes are queued so a later save never lands before an earlier one. */

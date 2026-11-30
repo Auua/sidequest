@@ -17,6 +17,8 @@ export type HudDeps = {
   onSettings: (patch: Partial<Settings>) => void
   onProfile: (c: ProfileChoice) => void
   onReplay: (day: number) => void
+  /** Builds and downloads the vault export; 'empty' when nothing is new. */
+  onExport: () => Promise<'done' | 'empty'>
 }
 
 const DIGITS = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九']
@@ -78,6 +80,7 @@ export class Hud {
   private panel: HTMLElement | undefined
   private entries: QuestLogEntry[] = []
   private openSeq = 0
+  private exportNote = ''
 
   constructor(
     private readonly root: HTMLElement,
@@ -145,6 +148,7 @@ export class Hud {
   close(): void {
     if (!this.panel) return
     this.openSeq++
+    this.exportNote = ''
     this.panel.remove()
     this.panel = undefined
     this.deps.onClose()
@@ -191,7 +195,28 @@ export class Hud {
       diary.append(li)
     }
     if (this.deps.dayLog().length === 0) diary.append(el('li', 'ql-item', 'まだありません'))
-    p.append(diary, button('next', 'とじる', () => this.close()))
+    p.append(diary)
+
+    p.append(el('h2', 'ql-title', '学習ノート'))
+    const note = el('div', 'ql-note', this.exportNote)
+    note.setAttribute('role', 'status')
+    note.lang = 'ja'
+    p.append(button('ql-choice', '学習ノートに書き出す', () => void this.exportNow()), note)
+    p.append(button('next', 'とじる', () => this.close()))
+  }
+
+  private async exportNow(): Promise<void> {
+    let result: 'done' | 'empty'
+    try {
+      result = await this.deps.onExport()
+    } catch (e) {
+      console.error(e)
+      this.exportNote = '書き出せませんでした'
+      this.render()
+      return
+    }
+    this.exportNote = result === 'empty' ? '書き出す新しい記録はありません' : '書き出しました'
+    this.render()
   }
 
   private change(patch: Partial<Settings>): void {
