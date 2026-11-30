@@ -19,12 +19,15 @@ describe('dialogue layout CSS (jsdom cannot lay out; guard the real-browser fixe
   it('body map is shown large: no 22vh cap, wrapper positioned fixed above the dialogue box', () => {
     expect(css).not.toMatch(/\.body-map[^{]*\{[^}]*max-height:\s*22vh/)
     expect(rule('.body-wrap')).toMatch(/position:\s*fixed/)
-    expect(rule('.body-map')).toMatch(/height:\s*52vh/)
+    expect(rule('.body-map')).toMatch(/height:\s*48vh/)
   })
-  it('dialogue text is large enough for Japanese with furigana', () => {
-    expect(rule('.line-text')).toMatch(/font-size:\s*1\.7rem/)
-    expect(rule('.dialogue-box')).toMatch(/height:\s*36vh/)
-    expect(rule('.answer')).toMatch(/font-size:\s*1\.6rem/)
+  it('dialogue box is tall enough and its text readable with furigana', () => {
+    expect(rule('.line-text')).toMatch(/font-size:\s*1\.4rem/)
+    expect(rule('.dialogue-box')).toMatch(/height:\s*42vh/)
+    expect(rule('.answer')).toMatch(/font-size:\s*1\.4rem/)
+  })
+  it('choices in the dialogue box sit in two columns', () => {
+    expect(rule('.dialogue-box .options')).toMatch(/grid-template-columns:\s*repeat\(2,/)
   })
 })
 
