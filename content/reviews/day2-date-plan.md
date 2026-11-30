@@ -19,3 +19,4 @@ Answered by gemini-3.6-flash after: gemini-3.8-flash (Gemini quota or rate limit
 - 2026-11-30 #2 (１８時半 read いちはちじはん): **applied**, same fix.
 - Author's own pass after the run (not from Gemini): too_early 「ごめん、俺が明日６時半まで仕事なんだ」 → 「ごめん、俺、明日は６時半まで仕事なんだ」 (が sounded contrastive, as if someone else were free).
 - Re-validated (0 errors; kept warnings justified in the quest header), re-exported, `review: ai-checked`.
+- Task review round 1 (controller's language check, not Gemini): aq_this rewritten (no longer contradicts itself), 8時半／20時半 accepted (→ time_830, date_time 20時), 〜から／〜以降 time forms added, italian's reason is now "too late to book for tomorrow", hint and note wording, g-masen-ka's 〜ましょう rule softened.
