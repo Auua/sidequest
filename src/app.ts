@@ -2,7 +2,7 @@
 import type { CompiledDay, CompiledGrammar, CompiledQuest, QuestDict, RichText, Token } from './content/compiled'
 import { loadCharacters, loadDay, loadGrammar, loadGrammarDict, loadQuest } from './content/runtime'
 import { profileParts, type CharactersSource, type Profile } from './content/schema'
-import { QuestRunner } from './engine/runner'
+import { QuestRunner, type RunnerEvent } from './engine/runner'
 import { commitQuestResult, endDay, nextSlot, startSandbox, type StoryState } from './engine/story'
 import { devClock } from './dev/clock'
 import { bus } from './game/bus'
@@ -178,6 +178,7 @@ export class App {
       dict: merged,
       grammar: this.grammar,
       onTeach: (e) => this.learn(e.ids, src(e.sentence, e.en)),
+      onPractice: (e) => this.recordPractice(e),
       onTapWord: (t: Token, sentence, en) => this.learn([`word:${t.base}`], src(sentence, en), t),
       speakerName: (s) => this.speakerName(s, profile),
     })
@@ -190,6 +191,19 @@ export class App {
     if (!c) return s
     if (Object.hasOwn(c.characters, s)) return c.characters[s]!.name
     return s === 'partner' ? c.partner[profileParts(profile).partner].name : s
+  }
+
+  private recordPractice(e: Extract<RunnerEvent, { type: 'practice' }>): void {
+    const d = this.clock.now()
+    const last = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+    const practice = (this.save.practice ??= {})
+    for (const id of e.ids) {
+      const p = (practice[id] ??= { wrong: 0, hints: 0, last, questId: e.questId, sentence: e.sentence.raw, en: e.en })
+      if (e.kind === 'wrong') p.wrong++
+      else p.hints++
+      Object.assign(p, { last, questId: e.questId, sentence: e.sentence.raw, en: e.en })
+    }
+    void this.persist()
   }
 
   private learn(ids: string[], src: ItemSource, token?: Token): void {
