@@ -142,6 +142,42 @@ describe('App', () => {
     expect(srs['grammar:g-masen-ka']).toBeDefined()
   })
 
+  it('a wrong answer on a teaching input node is recorded in the save with the dev-clock date', async () => {
+    const withInput = withGrammar.replace(
+      '    next: pick\n  pick:',
+      "    next: ask\n  ask:\n    type: input\n    speaker: sato\n    text: 袋はご利用ですか？\n    source: authored\n    hints: { ja: 袋ですか？, note: 袋です。, en: Do you need a bag? }\n    teach: { grammar: [g-masen-ka] }\n    accept: [大丈夫です]\n    next: pick\n  pick:",
+    )
+    const base = globalThis.fetch as unknown as (input: string) => Promise<Response>
+    vi.stubGlobal('fetch', async (input: string) => {
+      if (/\/content\/quests\/app-a\/([fm]-[fm])\.json$/.test(String(input))) {
+        const profile = /([fm]-[fm])\.json$/.exec(String(input))![1] as Profile
+        const { quest, dict } = await compileFixtureResult(withInput, profile)
+        return new Response(JSON.stringify({ quest, dict }), { status: 200 })
+      }
+      return base(input)
+    })
+    history.replaceState(null, '', '/?now=2026-03-04')
+    try {
+      await seed()
+      await writeSave(await loadSave(), 'sidequest-save-dev') // the dev clock uses its own save
+      const { app, els } = make()
+      await app.start()
+      void app.handleInteract('konbini')
+      await waitText(els.ui, 'いらっしゃいませ')
+      click(els.ui, 'つぎへ')
+      await vi.waitFor(() => expect(els.ui.querySelector('input.answer')).not.toBeNull())
+      const input = els.ui.querySelector<HTMLInputElement>('input.answer')!
+      input.value = 'ちがう'
+      click(els.ui, 'こたえる')
+      await vi.waitFor(async () => {
+        const p = (await loadSave(undefined, 'sidequest-save-dev')).practice?.['grammar:g-masen-ka']
+        expect(p).toMatchObject({ wrong: 1, hints: 0, last: '2026-03-04', questId: 'app-a', sentence: '袋はご利用ですか？' })
+      })
+    } finally {
+      history.replaceState(null, '', '/')
+    }
+  })
+
   it('the same quest without vaultKnown does add the word card', async () => {
     await seed()
     const { app, els } = make()

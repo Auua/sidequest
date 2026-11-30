@@ -26,6 +26,7 @@ export type DialogueDeps = {
   /** Word bases the vault marks known, across the quests loaded this session: no furigana under `auto`. */
   vaultKnown?: ReadonlySet<string>
   onTeach: (e: RunnerEvent) => void
+  onPractice?: (e: Extract<RunnerEvent, { type: 'practice' }>) => void
   onTapWord: (t: Token, sentence: RichText, en: string) => void
   /** Display name for a node's speaker (character id → name). Default: as written. */
   speakerName?: (speaker: string) => string
@@ -114,7 +115,10 @@ export class DialogueController {
   }
 
   private forward(): void {
-    for (const e of this.r.drainEvents()) this.deps.onTeach(e)
+    for (const e of this.r.drainEvents()) {
+      if (e.type === 'practice') this.deps.onPractice?.(e)
+      else this.deps.onTeach(e)
+    }
   }
 
   /** Run a runner call, forward its events, and redraw. */

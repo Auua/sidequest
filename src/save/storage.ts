@@ -6,7 +6,16 @@ import type { SrsItem } from '../srs/srs'
 import { NAME_RE } from './playerName'
 
 export type Settings = { furigana: 'auto' | 'always' | 'never'; tts: boolean; profile: Profile | null; playerName: string }
-export type SaveData = { version: 1; story: StoryState; srs: Record<string, SrsItem>; settings: Settings }
+export type PracticeEntry = { wrong: number; hints: number; last: string; questId: string; sentence: string; en: string }
+export type SaveData = {
+  version: 1
+  story: StoryState
+  srs: Record<string, SrsItem>
+  settings: Settings
+  /** Wrong answers and hints per teach id; `last` is an ISO date (YYYY-MM-DD). */
+  practice?: Record<string, PracticeEntry>
+  vaultExport?: { at: string; lapses: Record<string, number> }
+}
 
 export const SAVE_KEY = 'sidequest-save'
 
@@ -61,6 +70,10 @@ const SaveSchema = z.object({
     profile: z.enum(ALL_PROFILES).nullable(),
     playerName: z.string(),
   }),
+  practice: z
+    .record(z.string(), z.object({ wrong: z.number(), hints: z.number(), last: z.string(), questId: z.string(), sentence: z.string(), en: z.string() }))
+    .optional(),
+  vaultExport: z.object({ at: z.string(), lapses: z.record(z.string(), z.number()) }).optional(),
 })
 
 export function defaultSave(): SaveData {
