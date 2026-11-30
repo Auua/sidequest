@@ -4,6 +4,7 @@ import { loadCharacters, loadDay, loadGrammar, loadGrammarDict, loadQuest } from
 import { profileParts, type CharactersSource, type Profile } from './content/schema'
 import { QuestRunner } from './engine/runner'
 import { commitQuestResult, endDay, nextSlot, startSandbox, type StoryState } from './engine/story'
+import { devClock } from './dev/clock'
 import { bus } from './game/bus'
 import { defaultSave, loadSave, StorageUnavailableError, writeSave, type SaveData, type Settings } from './save/storage'
 import { srsItemFor, type ItemSource } from './srs/items'
@@ -23,6 +24,7 @@ const LOAD_FAILED = 'クエストを読み込めませんでした。ページ�
 
 export class App {
   private save: SaveData = defaultSave()
+  private clock = devClock(location.search, import.meta.env.DEV)
   private srs = new Srs()
   private day: CompiledDay | null = null
   private characters: CharactersSource | undefined
@@ -51,14 +53,14 @@ export class App {
 
   async start(): Promise<void> {
     try {
-      this.save = await (this.opts.loadSave ?? loadSave)()
+      this.save = await (this.opts.loadSave ?? (() => loadSave(undefined, this.clock.saveKey)))()
     } catch (e) {
       if (!(e instanceof StorageUnavailableError)) throw e
       console.warn(e)
       this.memoryOnly = true
       this.save = defaultSave()
     }
-    this.srs = Srs.fromJSON(this.save.srs)
+    this.srs = Srs.fromJSON(this.save.srs, this.clock.now)
     ;[this.characters, this.grammar, this.grammarDict] = await Promise.all([loadCharacters(), loadGrammar(), loadGrammarDict()])
     this.hud = new Hud(this.els.hud, {
       settings: () => this.settings,
@@ -226,7 +228,7 @@ export class App {
     this.save.srs = this.srs.toJSON()
     if (this.memoryOnly) return this.writes
     const data = this.save
-    this.writes = this.writes.then(() => writeSave(data)).catch((e: unknown) => console.error('Save failed', e))
+    this.writes = this.writes.then(() => writeSave(data, this.clock.saveKey)).catch((e: unknown) => console.error('Save failed', e))
     return this.writes
   }
 
@@ -246,7 +248,8 @@ export class App {
   private refresh(): void {
     const profile = this.settings.profile
     const slot = profile ? nextSlot(this.story, this.day, profile) : null
-    this.hud?.setStatus(this.day ? dayLabel(this.story.day, slot?.time) : 'つづく…')
+    const status = this.day ? dayLabel(this.story.day, slot?.time) : 'つづく…'
+    this.hud?.setStatus(this.clock.fixed ? `DEV ${this.clock.fixed.toLocaleDateString('sv')} ${status}` : status)
     bus.emit('markers', { active: slot && !this.busy ? slot.location : null })
   }
 

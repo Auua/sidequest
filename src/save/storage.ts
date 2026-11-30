@@ -8,7 +8,7 @@ import { NAME_RE } from './playerName'
 export type Settings = { furigana: 'auto' | 'always' | 'never'; tts: boolean; profile: Profile | null; playerName: string }
 export type SaveData = { version: 1; story: StoryState; srs: Record<string, SrsItem>; settings: Settings }
 
-const KEY = 'sidequest-save'
+export const SAVE_KEY = 'sidequest-save'
 
 /** IndexedDB could not be read (private mode, blocked storage): the game runs in memory only. */
 export class StorageUnavailableError extends Error {
@@ -84,7 +84,7 @@ async function backUp(raw: unknown, why: string): Promise<SaveData> {
  * `sidequest-save-backup-<time>` and a fresh save is returned (the new-game screen). Throws
  * StorageUnavailableError when IndexedDB cannot be read at all.
  */
-export async function loadSave(read: () => Promise<unknown> = () => get<unknown>(KEY)): Promise<SaveData> {
+export async function loadSave(read: () => Promise<unknown> = () => get<unknown>(key), key: string = SAVE_KEY): Promise<SaveData> {
   let raw: unknown
   try {
     raw = await read()
@@ -105,6 +105,6 @@ export async function loadSave(read: () => Promise<unknown> = () => get<unknown>
   return raw as SaveData
 }
 
-export async function writeSave(d: SaveData): Promise<void> {
-  await set(KEY, d)
+export async function writeSave(d: SaveData, key: string = SAVE_KEY): Promise<void> {
+  await set(key, d)
 }

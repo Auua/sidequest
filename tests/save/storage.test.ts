@@ -9,6 +9,13 @@ beforeEach(async () => {
 })
 
 describe('save storage', () => {
+  it('different keys do not mix', async () => {
+    const d = await loadSave()
+    d.story.day = 4
+    await writeSave(d, 'sidequest-save-dev')
+    expect((await loadSave(undefined, 'sidequest-save')).story.day).toBe(1)
+    expect((await loadSave(undefined, 'sidequest-save-dev')).story.day).toBe(4)
+  })
   it('loadSave on empty db returns default with furigana auto', async () => {
     const d = await loadSave()
     expect(d.version).toBe(1)
