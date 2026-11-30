@@ -80,7 +80,23 @@ export class TownScene extends Phaser.Scene {
 
     // Phaser rasterizes text once, so the 「！」 glyph is added only after DotGothic16 has loaded
     // (fonts.check() can report true before the face is ready). Markers start hidden, so nothing flashes.
+    const labels = (map.getObjectLayer('labels')?.objects ?? []).flatMap((o) => {
+      const text = (o.properties as { name: string; value: string }[] | undefined)?.find((p) => p.name === 'text')?.value
+      return text ? [{ x: o.x ?? 0, y: o.y ?? 0, text }] : []
+    })
     void pixelFontReady().then((loaded) => {
+      if (!this.sys.isActive()) return // scene shut down meanwhile
+      // Building names: a cream plate with a frame border on the roof row (visual direction D).
+      for (const l of labels) {
+        const t = this.add.text(l.x, l.y, l.text, {
+          fontFamily: "'DotGothic16', sans-serif", fontStyle: loaded ? 'normal' : 'bold', fontSize: '10px', color: '#2a2440',
+        }).setOrigin(0.5).setResolution(4).setDepth(4)
+        const w = Math.ceil(t.width) + 8, h = 13
+        this.add.graphics().setDepth(3)
+          .fillStyle(FRAME, 0.35).fillRoundedRect(l.x - w / 2 + 1, l.y - h / 2 + 1, w, h, 3)
+          .fillStyle(0xfff6e0).fillRoundedRect(l.x - w / 2, l.y - h / 2, w, h, 3)
+          .lineStyle(1.5, FRAME).strokeRoundedRect(l.x - w / 2, l.y - h / 2, w, h, 3)
+      }
       for (const c of this.marks.values()) {
         if (!c.scene) continue // scene shut down meanwhile
         c.add(this.add.text(0, 0, '！', {

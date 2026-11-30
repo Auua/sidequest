@@ -29,6 +29,15 @@ const triggers = () =>
   }))
 
 describe('town map', () => {
+  it('every door has a path tile directly below it', () => {
+    const g = layer('ground').data!
+    const PATH = 2 // gid, see scripts/gen-town-map.ts
+    for (const t of triggers()) expect(g[(t.y + 1) * map.width + t.x], t.loc).toBe(PATH)
+  })
+  it('labels each building with its Japanese name', () => {
+    const names = (layer('labels').objects ?? []).map((o) => o.properties?.find((p) => p.name === 'text')?.value)
+    expect(new Set(names)).toEqual(new Set(['アパート', 'コンビニ', '会社', 'スーパー']))
+  })
   it('has the contract layers and exact trigger locations', () => {
     expect(map.layers.map((l) => l.name)).toEqual(expect.arrayContaining(['ground', 'buildings', 'triggers']))
     expect(new Set(triggers().map((t) => t.loc))).toEqual(new Set(['home', 'konbini', 'office', 'super']))
