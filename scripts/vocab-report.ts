@@ -5,9 +5,16 @@ import { carryOver, vaultCoverage } from './lib/report'
 const vault = loadVaultForBuild()
 const build = await buildContent(undefined, undefined, vault)
 
-for (const d of carryOver(build)) {
-  console.log(`day${d.day}: ${d.carried.length}/${d.teach.length} carried (${Math.round(d.ratio * 100)}%)`)
-}
+const label = (id: string) => id.replace(/^(word|grammar):/, '')
+carryOver(build).forEach((d, i) => {
+  if (!d.teach.length) console.log(`day${d.day}: no teach words`)
+  else if (i === 0) console.log(`day${d.day}: ${d.teach.length} taught (first day)`)
+  else {
+    console.log(`day${d.day}: ${d.carried.length}/${d.teach.length} carried (${Math.round(d.ratio * 100)}%)`)
+    const missing = d.teach.filter((id) => !d.carried.includes(id))
+    if (missing.length) console.log(`  not carried: ${missing.map(label).join(', ')}`)
+  }
+})
 if (vault) {
   const cov = vaultCoverage(build, vault)
   console.log('\nvault grammar used by quests:')
