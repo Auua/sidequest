@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, expect, it, vi } from 'vitest'
-import { Hud, type HudDeps } from '../../src/ui/hud'
+import { dayLabel, Hud, type HudDeps } from '../../src/ui/hud'
 
 const settings = { furigana: 'auto', tts: false, profile: null, playerName: 'Anna' } as const
 
@@ -38,5 +38,16 @@ describe('Hud export', () => {
     await hud.open()
     exportButton(root)!.click()
     await vi.waitFor(() => expect(root.textContent).toContain('書き出す新しい記録はありません'))
+  })
+})
+
+describe('dayLabel', () => {
+  it('adds the weekday before the time of day', () => {
+    expect(dayLabel(2, '朝', '火曜日')).toBe('二日目（火曜日）・朝')
+    expect(dayLabel(2, undefined, '火曜日')).toBe('二日目（火曜日）')
+  })
+  it('is unchanged without a weekday', () => {
+    expect(dayLabel(2, '朝')).toBe('二日目・朝')
+    expect(dayLabel(1)).toBe('一日目')
   })
 })

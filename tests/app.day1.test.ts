@@ -177,7 +177,7 @@ describe('Day 1 end to end (f-m)', () => {
     await seed()
     const { app, els } = make()
     await app.start()
-    expect(els.hud.textContent).toContain('一日目・朝')
+    expect(els.hud.textContent).toContain('一日目（月曜日）・朝')
 
     const seenBy: Record<string, string[]> = {}
     let prev: QuestRunner | undefined
@@ -193,7 +193,7 @@ describe('Day 1 end to end (f-m)', () => {
       await done
       expect((await loadSave()).story.completedToday).toEqual(DAY1.slice(0, i + 1))
     }
-    expect(els.hud.textContent).toContain('一日目・夜')
+    expect(els.hud.textContent).toContain('一日目（月曜日）・夜')
 
     // The LINE quest is a phone chat and reacted to the earlier quests.
     const save = await loadSave()
