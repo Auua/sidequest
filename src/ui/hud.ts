@@ -31,7 +31,8 @@ export function kanjiNumber(n: number): string {
   return (tens === 0 ? '' : tens === 1 ? '十' : `${DIGITS[tens]}十`) + DIGITS[ones]
 }
 
-export const dayLabel = (day: number, time?: string): string => `${kanjiNumber(day)}日目${time ? `・${time}` : ''}`
+export const dayLabel = (day: number, time?: string, weekday?: string): string =>
+  `${kanjiNumber(day)}日目${weekday ? `（${weekday}）` : ''}${time ? `・${time}` : ''}`
 
 const BADGE: Record<CompiledQuest['review'], string> = { unreviewed: '未確認', 'ai-checked': 'AI確認済', 'human-reviewed': '確認済' }
 const FURIGANA: { value: Settings['furigana']; label: string }[] = [

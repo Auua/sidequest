@@ -112,6 +112,12 @@ slots:
     expect(slot && 'review' in slot && slot.review).toBe(true)
   })
 
+  it('accepts a weekday and rejects an unknown one', () => {
+    const day = (w: string) => `day: 2\ntitle: x\nweekday: ${w}\nslots:\n  - { review: true, location: home, time: 夜 }\n`
+    expect(parseDayYaml(day('火曜日')).weekday).toBe('火曜日')
+    expect(() => parseDayYaml(day('火曜'))).toThrow()
+  })
+
   it('rejects an unknown time of day', () => {
     expect(() => parseDayYaml(`day: 1\ntitle: x\nslots:\n  - { quest: a, location: home, time: 深夜 }\n`)).toThrow()
   })

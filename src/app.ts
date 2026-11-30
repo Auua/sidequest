@@ -287,7 +287,7 @@ export class App {
   private refresh(): void {
     const profile = this.settings.profile
     const slot = profile ? nextSlot(this.story, this.day, profile) : null
-    const status = this.day ? dayLabel(this.story.day, slot?.time) : 'つづく…'
+    const status = this.day ? dayLabel(this.story.day, slot?.time, this.day.weekday) : 'つづく…'
     this.hud?.setStatus(this.clock.fixed ? `DEV ${this.clock.fixed.toLocaleDateString('sv')} ${status}` : status)
     bus.emit('markers', { active: slot && !this.busy ? slot.location : null })
   }
