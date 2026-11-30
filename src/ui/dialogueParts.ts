@@ -91,12 +91,16 @@ export function optionButton(ctx: PartsCtx, i: number, text: RichText, onClick: 
   return b
 }
 
-/** Grammar entries whose pattern (minus a leading 〜) occurs in the sentence; shown as popup links. */
-export function grammarLinksFor(grammar: CompiledGrammar, sentence: RichText): string[] {
-  const out: string[] = []
-  for (const g of Object.values(grammar)) {
-    const p = g.pattern.replace(/^[〜~～]/, '').trim()
-    if (p && sentence.raw.includes(p)) out.push(g.title)
+export type GrammarLink = { id: string; title: string }
+
+/** The grammar notes a node teaches (its `grammar:` teach ids), in order; shown as popup links. */
+export function grammarLinksFor(grammar: CompiledGrammar, teachIds: string[]): GrammarLink[] {
+  const out: GrammarLink[] = []
+  for (const t of teachIds) {
+    if (!t.startsWith('grammar:')) continue
+    const id = t.slice('grammar:'.length)
+    const g = Object.hasOwn(grammar, id) ? grammar[id] : undefined
+    if (g) out.push({ id, title: g.title })
   }
   return out
 }
