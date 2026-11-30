@@ -5,7 +5,8 @@ import { z } from 'zod'
 export type VaultStatus = 'new' | 'learning' | 'shaky' | 'known'
 export type VaultGrammar = { id: string; path: string; ja: string; jlpt?: string; status: VaultStatus; confidence?: number; en?: string }
 export type VaultWord = { id: string; path: string; head: string; reading?: string; jlpt?: string; status: VaultStatus; en?: string }
-export type VaultIndex = { grammar: Map<string, VaultGrammar>; words: Map<string, VaultWord> }
+export type VaultAlias = { id: string; kept: string; dropped: string }
+export type VaultIndex = { grammar: Map<string, VaultGrammar>; words: Map<string, VaultWord>; aliases: VaultAlias[] }
 
 export class VaultError extends Error {}
 
@@ -99,16 +100,34 @@ export function loadVault(dir: string): VaultIndex {
       }, 'grammar')
     }
   }
-  for (const shard of [...m.data.shards.vocab, ...m.data.shards.verb]) {
+  const aliases: VaultAlias[] = []
+  const vocabIds = new Set<string>()
+  const toWord = (r: Rec, id: string): VaultWord => ({
+    id, path: r.path, head: headOf(id), status: statusOf(r.status),
+    ...(r.reading ? { reading: r.reading } : {}),
+    ...(r.jlpt ? { jlpt: r.jlpt } : {}),
+    ...(r.meaning?.en ? { en: r.meaning.en } : {}),
+  })
+  for (const shard of m.data.shards.vocab) {
     for (const r of readLines(join(base, shard), shard)) {
       const id = vaultIdOf(r.path)
-      add(words, id, {
-        id, path: r.path, head: headOf(id), status: statusOf(r.status),
-        ...(r.reading ? { reading: r.reading } : {}),
-        ...(r.jlpt ? { jlpt: r.jlpt } : {}),
-        ...(r.meaning?.en ? { en: r.meaning.en } : {}),
-      }, 'word')
+      add(words, id, toWord(r, id), 'word')
+      vocabIds.add(id)
     }
   }
-  return { grammar, words }
+  const verbIds = new Set<string>()
+  for (const shard of m.data.shards.verb) {
+    for (const r of readLines(join(base, shard), shard)) {
+      const id = vaultIdOf(r.path)
+      if (verbIds.has(id)) add(words, id, toWord(r, id), 'word')
+      verbIds.add(id)
+      const prev = words.get(id)
+      if (prev && vocabIds.has(id)) {
+        aliases.push({ id, kept: r.path, dropped: prev.path })
+        vocabIds.delete(id)
+      }
+      words.set(id, toWord(r, id))
+    }
+  }
+  return { grammar, words, aliases }
 }

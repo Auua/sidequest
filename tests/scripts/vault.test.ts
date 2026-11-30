@@ -54,6 +54,19 @@ describe('vault index', () => {
   it('rejects a duplicate id within a type, naming both paths', () => {
     write(manifest(), { 'grammar.000.jsonl': `${rec('one/A.md')}\n${rec('two/A.md')}\n`, 'vocab.000.jsonl': '' })
     expect(() => loadVault(tmp)).toThrow(/one\/A\.md.*two\/A\.md/)
+    write(manifest(), { 'grammar.000.jsonl': '', 'vocab.000.jsonl': `${rec('one/B.md')}\n${rec('two/B.md')}\n` })
+    expect(() => loadVault(tmp)).toThrow(/one\/B\.md.*two\/B\.md/)
+  })
+
+  it('keeps the verb record when a word is in both vocab and verb', () => {
+    write(manifest({ shards: { grammar: [], vocab: ['vocab.000.jsonl'], verb: ['verb.000.jsonl'] } }), {
+      'vocab.000.jsonl': rec('Sanat/飛ぶ.md', { reading: 'とぶ' }) + '\n',
+      'verb.000.jsonl': rec('Verbit/飛ぶ.md', { reading: 'とぶ' }) + '\n',
+    })
+    const v = loadVault(tmp)
+    expect(v.words.size).toBe(1)
+    expect(v.words.get('飛ぶ')?.path).toBe('Verbit/飛ぶ.md')
+    expect(v.aliases).toEqual([{ id: '飛ぶ', kept: 'Verbit/飛ぶ.md', dropped: 'Sanat/飛ぶ.md' }])
   })
 
   it('allows the same id across grammar and words', () => {
