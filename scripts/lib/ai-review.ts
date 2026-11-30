@@ -6,7 +6,7 @@ export type Finding = { node: string; problem: string; fix: string }
  * Tried in order when GEMINI_MODEL is not set. Full Flash models first; the lite model is a weaker reviewer and only
  * answers when the others are overloaded (503). See docs/ai-gemini.md.
  */
-export const DEFAULT_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-flash-lite-latest'] as const
+export const DEFAULT_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'] as const
 
 /** Minimal .env parser: KEY=value lines, `#` comments, optional surrounding quotes. */
 export function parseEnv(text: string): Record<string, string> {
@@ -184,11 +184,16 @@ export function updateReviewFile(existing: string | undefined, questId: string, 
   return `${existing.slice(0, at).trimEnd()}\n\n${run}\n${existing.slice(at)}`
 }
 
+/** Removes API keys from text we echo: `key=…` / `api_key=…` parameters and Google `AIza…` keys. */
+export function redactKeys(text: string): string {
+  return text.replace(/\b((?:api[_-]?)?key=)[^&\s"']+/gi, '$1[redacted]').replace(/AIza[0-9A-Za-z_-]{8,}/g, '[redacted]')
+}
+
 /** A short, key-free explanation of an SDK / network error. */
 export function describeError(e: unknown): string {
   const err = e as { status?: number; message?: string; code?: string; cause?: { code?: string } }
   const status = typeof err?.status === 'number' ? err.status : undefined
-  const msg = String(err?.message ?? e)
+  const msg = redactKeys(String(err?.message ?? e))
   if (status === 429 || /RESOURCE_EXHAUSTED|quota/i.test(msg)) return 'Gemini quota or rate limit reached (429). Wait, or check the limits in AI Studio.'
   if (status === 401 || status === 403 || /API key/i.test(msg)) return `Gemini rejected the API key (${status ?? 'auth'}). Check GEMINI_API_KEY in .env.local.`
   if (status === 404) return 'model not available to this key (404).'
