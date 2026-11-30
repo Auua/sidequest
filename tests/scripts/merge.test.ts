@@ -116,6 +116,19 @@ describe('vault-merge', () => {
     expect(read(`${NOTE}Uusi.md`)).toContain('type: mistake')
   })
 
+  it('a dry run prints skips and counts them', () => {
+    const file = join(dir, '..', `skip-export-${Date.now()}.json`)
+    writeFileSync(file, JSON.stringify(exp(item('Crlf'), item('x', { vaultId: undefined }))))
+    try {
+      const out = execFileSync('npx', ['tsx', 'scripts/vault-merge.ts', file], { env: { ...process.env, VAULT_DIR: dir }, encoding: 'utf8' })
+      expect(out).toContain('skip Japanese/Kielioppi/Crlf.md: CRLF line endings')
+      expect(out).toContain('skip grammar:x: no vault id')
+      expect(out).toContain('1 notes, 0 status, 0 confidence, 2 skipped (dry run)')
+    } finally {
+      rmSync(file, { force: true })
+    }
+  })
+
   it('recurring needs the whole id, not a shared suffix', () => {
     writeFileSync(join(dir, 'Japanese/90 Paivakirja/Virheet/2026-11-01 Hyvin Tuttu.md'), '---\n---\n')
     expect(plan(exp(item('Tuttu')))[0]).toMatchObject({ recurring: false })

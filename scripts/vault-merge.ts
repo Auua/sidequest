@@ -2,7 +2,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { parseEnv } from './lib/ai-review'
-import { applyMerge, parseExport, planMerge, type Outcome } from './lib/merge'
+import { applyMerge, parseExport, planMerge, planOutcomes, type Outcome } from './lib/merge'
 import { loadVault, VaultError, vaultDir } from './lib/vault'
 
 const file = process.argv.slice(2).find((a) => !a.startsWith('--'))
@@ -40,7 +40,7 @@ const write = (p: string, content: string, flag?: 'wx'): void => {
 try {
   const exp = parseExport(readFileSync(file, 'utf8'))
   const actions = planMerge(exp, loadVault(dir), dir, read, list)
-  const outcomes: Outcome[] = apply ? applyMerge(actions, dir, write, read) : actions.map((action) => ({ action, result: 'applied' as const }))
+  const outcomes: Outcome[] = apply ? applyMerge(actions, dir, write, read) : planOutcomes(actions)
   let failed = 0
   for (const o of outcomes) {
     const a = o.action
