@@ -8,8 +8,10 @@ describe('ai-review: env', () => {
   })
 
   it('defaults to the model chain, GEMINI_MODEL pins one model (process env wins), and requires a key', () => {
-    expect(reviewConfig({ GEMINI_API_KEY: 'k' })).toEqual({ apiKey: 'k', models: ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-flash-lite-latest'] })
-    expect(DEFAULT_MODELS.at(-1)).toBe('gemini-flash-lite-latest')
+    expect(reviewConfig({ GEMINI_API_KEY: 'k' })).toEqual({ apiKey: 'k', models: ['gemini-3.8-flash', 'gemini-3.5-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash-lite'] })
+    expect(DEFAULT_MODELS.at(-1)).toBe('gemini-3.5-flash-lite')
+    expect(DEFAULT_MODELS.filter(isLiteModel)).toEqual(['gemini-3.5-flash-lite']) // M10: concrete lite model, no -latest alias
+    expect(DEFAULT_MODELS.some((m) => m.includes('latest'))).toBe(false)
     expect(reviewConfig({ GEMINI_API_KEY: 'k', GEMINI_MODEL: 'm1' }, { GEMINI_MODEL: 'm2' })).toEqual({ apiKey: 'k', models: ['m2'] })
     expect(reviewConfig({ GEMINI_API_KEY: 'k', GEMINI_MODEL: 'm1' })).toEqual({ apiKey: 'k', models: ['m1'] })
     expect(() => reviewConfig({}, {})).toThrow(/GEMINI_API_KEY/)
@@ -141,5 +143,19 @@ describe('ai-review: errors', () => {
     expect(isRetryable({ status: 429 })).toBe(true)
     expect(isRetryable({ status: 400 })).toBe(false)
     expect(isRetryable(new TypeError('fetch failed'))).toBe(true)
+  })
+})
+
+describe('describeError redacts keys (M12)', () => {
+  const key = 'AIzaSyD' + 'x'.repeat(32)
+  it('removes AIza… keys and key= parameters from echoed SDK text', () => {
+    const msg = describeError({ status: 400, message: `bad request https://generativelanguage.googleapis.com/v1beta/x?key=${key}&alt=json; header ${key}` })
+    expect(msg).not.toContain(key)
+    expect(msg).not.toMatch(/AIza[0-9A-Za-z_-]{8,}/)
+    expect(msg).toContain('key=[redacted]')
+    expect(msg).toContain('alt=json')
+  })
+  it('redacts plain errors too', () => {
+    expect(describeError(new Error(`oops api_key=${key}`))).not.toContain(key)
   })
 })

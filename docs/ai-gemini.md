@@ -23,7 +23,7 @@ Gemini is a different model family from Claude, which makes it a good **cross-ch
 - **Use the Interactions API**, not `generateContent`. On this key, `models/<id>:generateContent` on v1beta returns **404 for every current model**. For `gemini-2.5-flash` the body says the model "is no longer available to new users", tells you to use `gemini-3.8-flash`, and recommends the Interactions API. `gemini-3.8-flash` and `gemini-flash-latest` return an empty 404.
 - REST: `POST https://generativelanguage.googleapis.com/v1beta/interactions` with header `x-goog-api-key`. The body is `{ "model", "input", "system_instruction", "response_format": { "type": "text", "mime_type": "application/json", "schema": {…} } }`. The reply text is in `steps[type=model_output].content[type=text].text`.
 - SDK (`@google/genai` 3.6): `ai.interactions.create({ model, input, system_instruction, response_format })`. The SDK adds `output_text` with the last model output.
-- **Fallback chain** in `scripts/lib/ai-review.ts` (`DEFAULT_MODELS`): `gemini-3.8-flash` → `gemini-3.5-flash` → `gemini-flash-lite-latest`.
+- **Fallback chain** in `scripts/lib/ai-review.ts` (`DEFAULT_MODELS`): `gemini-3.8-flash` → `gemini-3.5-flash` → `gemini-3.7-flash` → `gemini-3.6-flash` → `gemini-3.5-flash-lite`. The lite model is a concrete id, not the `-latest` alias, so a run always names the model that answered.
   - A 503 (high demand), 429 or network error gets 2 tries per model with a short backoff, then the chain moves on.
   - A 404 moves on at once.
   - 401/403 (bad key) or 400 stops the chain.
