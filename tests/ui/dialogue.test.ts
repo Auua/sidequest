@@ -89,7 +89,7 @@ describe('DialogueController', () => {
     const { ctl } = setup()
     const r = at('pick')
     void ctl.play(r, 'dialogue')
-    expect(root.querySelectorAll('button.option')).toHaveLength(2)
+    expect(root.querySelectorAll('.options .option')).toHaveLength(2)
     key('2')
     expect(r.view().kind).toBe('feedback')
     expect(text()).toContain('少しカジュアルです。')
@@ -297,7 +297,7 @@ describe('DialogueController', () => {
     expect(root.querySelector('.region-label ruby')).not.toBeNull()
     expect(root.querySelector('.region-label')!.textContent).toContain('右膝')
     key('Enter')
-    expect(root.querySelectorAll('button.option')).toHaveLength(2)
+    expect(root.querySelectorAll('.options .option')).toHaveLength(2)
   })
 
   it('point: a wrong region climbs hints; revealed region is labelled', async () => {
@@ -387,6 +387,76 @@ describe('DialogueController', () => {
     expect(deps.onTapWord).toHaveBeenCalledWith(expect.objectContaining({ content: true }), expect.objectContaining({ raw: 'いらっしゃいませ。' }), 'Welcome.')
     key('Escape')
     expect(document.querySelectorAll('.word-popup')).toHaveLength(0)
+  })
+
+  describe('words inside choice options', () => {
+    const start = () => {
+      const { ctl, deps } = setup()
+      const r = at('pick')
+      void ctl.play(r, 'dialogue')
+      const opt = root.querySelector('.options .option') as HTMLElement
+      const word = opt.querySelector('.word') as HTMLElement
+      return { r, deps, opt, word }
+    }
+
+    it('options are role=button containers, not <button>, with no button nesting', () => {
+      const { opt, word } = start()
+      expect(opt.tagName).not.toBe('BUTTON')
+      expect(opt.getAttribute('role')).toBe('button')
+      expect(opt.tabIndex).toBe(0)
+      expect(word).not.toBeNull()
+      expect(root.querySelector('button button')).toBeNull()
+    })
+
+    it('clicking a word opens the popup and does not choose', () => {
+      const { r, deps, word } = start()
+      word.click()
+      expect(document.querySelectorAll('.word-popup')).toHaveLength(1)
+      expect(deps.onTapWord).toHaveBeenCalledTimes(1)
+      expect(r.view().kind).toBe('choice')
+    })
+
+    it('clicking the number badge chooses', () => {
+      const { r, opt } = start()
+      ;(opt.querySelector('.option-num') as HTMLElement).click()
+      expect(r.view().kind).not.toBe('choice')
+    })
+
+    it('clicking the row itself chooses', () => {
+      const { r, opt } = start()
+      opt.click()
+      expect(r.view().kind).not.toBe('choice')
+    })
+
+    it('number key still chooses', () => {
+      const { r } = start()
+      key('1')
+      expect(r.view().kind).not.toBe('choice')
+    })
+
+    it('Enter and Space on the focused option choose', () => {
+      for (const k of ['Enter', ' ']) {
+        document.body.replaceChildren()
+        const { r, opt } = start()
+        key(k, {}, opt)
+        expect(r.view().kind, k).not.toBe('choice')
+      }
+    })
+
+    it('Enter on a focused word opens the popup, not the choice', () => {
+      const { r, word } = start()
+      key('Enter', {}, word)
+      expect(document.querySelectorAll('.word-popup')).toHaveLength(1)
+      expect(r.view().kind).toBe('choice')
+    })
+
+    it('Esc closes the popup without choosing', () => {
+      const { r, word } = start()
+      word.click()
+      key('Escape')
+      expect(document.querySelectorAll('.word-popup')).toHaveLength(0)
+      expect(r.view().kind).toBe('choice')
+    })
   })
 
   it('play resolves on end and removes root children', async () => {

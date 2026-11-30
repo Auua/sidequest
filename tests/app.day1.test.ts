@@ -130,7 +130,7 @@ async function drive(ui: HTMLElement, script: Script = {}, prev?: QuestRunner): 
       const node = questOf(runner).nodes[v.nodeId]
       if (node?.type !== 'choice') throw new Error(`${v.nodeId} is not a choice`)
       const i = typeof s === 'number' ? s : node.options.findIndex((o) => !o.etiquette)
-      ui.querySelectorAll<HTMLButtonElement>('button.option')[i]!.click()
+      ui.querySelectorAll<HTMLElement>('.options .option')[i]!.click()
     } else if (v.kind === 'input') {
       const node = questOf(runner).nodes[v.nodeId]
       if (node?.type !== 'input') throw new Error(`${v.nodeId} is not an input`)
@@ -259,8 +259,8 @@ describe('Day 1 end to end (f-m)', () => {
     expect(first.els.ui.textContent).toContain('おじぎをするクマのスタンプ')
     btn(first.els.ui, 'button.next').click() // stamp_in
     btn(first.els.ui, 'button.next').click() // kidoku
-    btn(first.els.ui, 'button.option', 'うん、').click() // ask_home
-    btn(first.els.ui, 'button.option', 'ミス').click() // day_q: partner +1 in the runner
+    btn(first.els.ui, '.options .option', 'うん、').click() // ask_home
+    btn(first.els.ui, '.options .option', 'ミス').click() // day_q: partner +1 in the runner
     expect(current!.view()).toMatchObject({ nodeId: 'bug_comfort' })
     expect(current!.state.relationships.partner).toBe(1)
     // Reload: throw the first app away mid-quest.
