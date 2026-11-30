@@ -24,8 +24,13 @@ export class ReviewScreen {
     private root: HTMLElement,
     private srs: Srs,
     private settings: Settings,
-    private opts: { todayIds: string[]; now?: () => Date },
+    private opts: { todayIds: string[]; now?: () => Date; /** Called after each grade, so the caller can save it at once. */ onGrade?: (id: string) => void },
   ) {}
+
+  /** Stops listening for keys without resolving (the app is being torn down). */
+  dispose(): void {
+    this.root.ownerDocument.removeEventListener('keydown', this.onKey)
+  }
 
   open(): Promise<{ reviewed: number }> {
     this.queue = this.srs.due(this.opts.now?.() ?? new Date())
@@ -66,6 +71,7 @@ export class ReviewScreen {
 
   private grade(card: SrsItem, rating: Grade): void {
     this.srs.grade(card.id, rating)
+    this.opts.onGrade?.(card.id)
     this.reviewed++
     this.index++
     this.revealed = false

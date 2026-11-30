@@ -26,6 +26,7 @@ export class App {
   private grammar: CompiledGrammar = {}
   private grammarDict: QuestDict = {}
   private hud: Hud | undefined
+  private review: ReviewScreen | undefined
   private busy = false
   private writes: Promise<void> = Promise.resolve()
   private readonly quests = new Map<string, Promise<QuestFile>>()
@@ -81,6 +82,7 @@ export class App {
     bus.off('interact', this.onInteract)
     bus.off('town-ready', this.onTownReady)
     this.hud?.dispose()
+    this.review?.dispose()
   }
 
   async handleInteract(location: string): Promise<void> {
@@ -90,7 +92,12 @@ export class App {
     if (!slot || slot.location !== location) return
     await this.withUi(async () => {
       if ('review' in slot) {
-        await new ReviewScreen(this.els.ui, this.srs, { ...this.settings }, { todayIds: [...this.story.taughtToday] }).open()
+        // Each grade is saved at once: closing the tab mid-review must not lose the cards already graded.
+        this.review = new ReviewScreen(this.els.ui, this.srs, { ...this.settings }, {
+          todayIds: [...this.story.taughtToday],
+          onGrade: () => void this.persist(),
+        })
+        await this.review.open().finally(() => (this.review = undefined))
         this.save.story = endDay(this.story)
         await this.persist()
         this.day = await loadDay(this.story.day)
