@@ -191,6 +191,8 @@ export const GrammarSchema = z.object({
   pattern: z.string().min(1),
   ja: z.string().min(1),
   en: z.string().min(1),
+  /** Id of the matching note in the learning vault (internal, never shown). */
+  vault: z.string().min(1).optional(),
   examples: z.array(z.object({ ja: z.string().min(1), en: z.string().min(1) })).default([]),
 })
 

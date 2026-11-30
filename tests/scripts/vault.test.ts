@@ -35,6 +35,7 @@ describe('vault index', () => {
     expect(vaultDir({ VAULT_DIR: '/a' }, { VAULT_DIR: '/b' })).toBe('/b')
     expect(vaultDir({ VAULT_DIR: '/a' }, {})).toBe('/a')
     expect(vaultDir({}, {})).toBeNull()
+    expect(vaultDir({ VAULT_DIR: '/a' }, { VAULT_DIR: '' })).toBeNull()
   })
 
   it('errors clearly when the manifest is missing', () => {

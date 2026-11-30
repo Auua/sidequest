@@ -34,7 +34,8 @@ const Rec = z.object({
 type Rec = z.infer<typeof Rec>
 
 export function vaultDir(envFile: Record<string, string>, env: NodeJS.ProcessEnv): string | null {
-  return env.VAULT_DIR || envFile.VAULT_DIR || null
+  // An explicitly empty environment value switches the vault off even when .env.local sets it.
+  return (env.VAULT_DIR ?? envFile.VAULT_DIR) || null
 }
 
 export function vaultIdOf(path: string): string {

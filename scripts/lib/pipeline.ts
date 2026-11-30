@@ -14,6 +14,8 @@ import {
   type Profile,
   type QuestSource,
 } from '../../src/content/schema'
+import { parseEnv } from './ai-review'
+import { VaultError, loadVault, vaultDir, type VaultIndex } from './vault'
 import { loadDictIndex } from '../../src/lang/dict'
 import { getTokenizer } from '../../src/lang/tokenizer'
 
@@ -28,6 +30,9 @@ export type ContentBuild = {
   /** Dictionary entries for the grammar notes' example sentences. */
   grammarDict: QuestDict
   characters: CharactersSource
+  /** Teach id (`grammar:<id>`) to vault id; empty when the vault is off. */
+  vaultLinks: Record<string, string>
+  vaultOn: boolean
   issues: Issue[]
 }
 
@@ -59,7 +64,24 @@ async function loadCtx(grammarIds: Set<string>, characters: CharactersSource): P
 
 export type CtxLoader = (grammarIds: Set<string>, characters: CharactersSource) => Promise<CompileCtx>
 
-export async function buildContent(root = CONTENT, makeCtx: CtxLoader = loadCtx): Promise<ContentBuild> {
+/** Loads the vault index named by VAULT_DIR (.env.local or environment); null when unset. A broken vault exits 1. */
+export function loadVaultForBuild(): VaultIndex | null {
+  const envFile = existsSync('.env.local') ? parseEnv(readFileSync('.env.local', 'utf8')) : {}
+  const dir = vaultDir(envFile, process.env)
+  if (!dir) {
+    console.log('vault: VAULT_DIR not set, vault checks skipped')
+    return null
+  }
+  try {
+    return loadVault(dir)
+  } catch (e) {
+    if (!(e instanceof VaultError)) throw e
+    console.error(`vault: ${e.message}`)
+    process.exit(1)
+  }
+}
+
+export async function buildContent(root = CONTENT, makeCtx: CtxLoader = loadCtx, vault: VaultIndex | null = null): Promise<ContentBuild> {
   const issues: Issue[] = []
   const characters = parseCharactersYaml(readFileSync(join(root, 'characters.yaml'), 'utf8'))
   const questSrcs = parseAll(yamlFiles(join(root, 'quests'), true), parseQuestYaml, issues)
@@ -67,11 +89,16 @@ export async function buildContent(root = CONTENT, makeCtx: CtxLoader = loadCtx)
   const grammarSrcs = parseAll(yamlFiles(join(root, 'grammar'), false), parseGrammarYaml, issues)
 
   const grammarIds = new Set<string>()
+  const vaultLinks: Record<string, string> = {}
   const notes: GrammarSource[] = []
   for (const { file, value } of grammarSrcs) {
     if (grammarIds.has(value.id)) issues.push({ level: 'error', questId: file, message: `duplicate grammar id "${value.id}"` })
     grammarIds.add(value.id)
     notes.push(value)
+    if (vault && value.vault) {
+      if (vault.grammar.has(value.vault)) vaultLinks[`grammar:${value.id}`] = value.vault
+      else issues.push({ level: 'error', questId: file, message: `vault id "${value.vault}" not found in the vault grammar notes` })
+    }
   }
 
   const needsCtx = questSrcs.length > 0 || notes.length > 0
@@ -101,7 +128,7 @@ export async function buildContent(root = CONTENT, makeCtx: CtxLoader = loadCtx)
   }
 
   const { grammar, dict: grammarDict } = ctx ? compileGrammar(notes, ctx) : { grammar: {}, dict: {} }
-  return { quests, days, grammar, grammarDict, characters, issues }
+  return { quests, days, grammar, grammarDict, characters, vaultLinks, vaultOn: vault !== null, issues }
 }
 
 /** One line per issue; an issue repeated for several profiles is printed once with all of them. */
