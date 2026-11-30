@@ -37,6 +37,8 @@ export class App {
   private memoryOnly = false
   private writes: Promise<void> = Promise.resolve()
   private readonly quests = new Map<string, Promise<QuestFile>>()
+  /** Union of `vaultKnown` over every quest loaded this session. */
+  private readonly vaultKnown = new Set<string>()
 
   constructor(
     private readonly els: AppElements,
@@ -114,6 +116,7 @@ export class App {
         // Each grade is saved at once: closing the tab mid-review must not lose the cards already graded.
         this.review = new ReviewScreen(this.els.ui, this.srs, { ...this.settings }, {
           todayIds: [...this.story.taughtToday],
+          vaultKnown: this.vaultKnown,
           onGrade: () => void this.persist(),
         })
         await this.review.open().finally(() => (this.review = undefined))
@@ -154,6 +157,7 @@ export class App {
     let p = this.quests.get(key)
     if (!p) {
       p = loadQuest(id, profile)
+      void p.then(({ quest }) => quest.vaultKnown?.forEach((b) => this.vaultKnown.add(b)), () => {})
       p.catch(() => this.quests.delete(key))
       this.quests.set(key, p)
     }
@@ -169,6 +173,7 @@ export class App {
     // One controller per play: it captures the settings at construction.
     const ctl = new DialogueController(this.els.ui, {
       srs: this.srs,
+      vaultKnown: this.vaultKnown,
       settings: { ...this.settings },
       dict: merged,
       grammar: this.grammar,
@@ -190,6 +195,7 @@ export class App {
   private learn(ids: string[], src: ItemSource, token?: Token): void {
     let added = false
     for (const id of ids) {
+      if (id.startsWith('word:') && this.vaultKnown.has(id.slice(5))) continue
       const item = srsItemFor(id, src, token)
       if (item && this.srs.add(item)) added = true
     }

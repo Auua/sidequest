@@ -13,6 +13,7 @@ import { Srs } from '../src/srs/srs'
 import { compileFixtureResult, fixtureCtx, FIXTURE_CHARACTERS } from './helpers/compile'
 
 const questYaml = readFileSync('tests/fixtures/app/app-a.yaml', 'utf8')
+let vaultKnown: string[] = []
 const day1: CompiledDay = {
   day: 1,
   title: '一日目',
@@ -36,7 +37,7 @@ function stubFetch() {
     const m = /\/content\/quests\/app-a\/([fm]-[fm])\.json$/.exec(url)
     if (m) {
       const { quest, dict } = await compileFixtureResult(questYaml, m[1] as Profile)
-      return json({ quest, dict })
+      return json({ quest: { ...quest, vaultKnown }, dict })
     }
     return new Response('not found', { status: 404 })
   })
@@ -82,6 +83,7 @@ beforeAll(async () => {
 }, 60000)
 
 beforeEach(async () => {
+  vaultKnown = []
   await clear()
   stubFetch()
 })
@@ -124,6 +126,17 @@ describe('App', () => {
       bus.off('ui-open', onOpen)
       bus.off('ui-close', onClose)
     }
+  })
+
+  it('a word the vault marks known gets no card; the other taught words still do', async () => {
+    vaultKnown = ['いらっしゃる']
+    await seed()
+    const { app, els } = make()
+    await app.start()
+    const done = app.handleInteract('konbini')
+    await playA(els.ui)
+    await done
+    expect((await loadSave()).srs['word:いらっしゃる']).toBeUndefined()
   })
 
   it('wrong location does nothing', async () => {

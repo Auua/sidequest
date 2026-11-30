@@ -2,6 +2,8 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { DictEntry, RichText, Token } from '../../src/content/compiled'
 import { furiganaRule, renderRichText } from '../../src/ui/richText'
+import type { Settings } from '../../src/save/storage'
+import type { Srs } from '../../src/srs/srs'
 import { showWordPopup } from '../../src/ui/wordPopup'
 
 const tok = (o: Partial<Token>): Token => ({
@@ -99,5 +101,18 @@ describe('showWordPopup: pinned sense and gloss (C1b)', () => {
     const close = showWordPopup(anchor, { ...taberu, gloss: 'soft and flaky' }, undefined, [], () => {})
     expect(document.querySelector('.word-popup .wp-sense')?.textContent).toBe('soft and flaky')
     close()
+  })
+})
+
+describe('furiganaRule with vaultKnown', () => {
+  const srs = { isKnown: () => false } as unknown as Srs
+  const settings = (furigana: 'auto' | 'always' | 'never') => ({ furigana }) as Settings
+  const known = new Set(['食べる'])
+  it('auto hides ruby for a vault-known base', () => {
+    expect(furiganaRule(settings('auto'), srs, known)(taberu)).toBe(false)
+    expect(furiganaRule(settings('auto'), srs)(taberu)).toBe(true)
+  })
+  it('always still shows it', () => {
+    expect(furiganaRule(settings('always'), srs, known)(taberu)).toBe(true)
   })
 })

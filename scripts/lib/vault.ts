@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { z } from 'zod'
+import { hira } from '../../src/lang/dict'
 
 export type VaultStatus = 'new' | 'learning' | 'shaky' | 'known'
 export type VaultGrammar = { id: string; path: string; ja: string; jlpt?: string; status: VaultStatus; confidence?: number; en?: string }
@@ -131,4 +132,25 @@ export function loadVault(dir: string): VaultIndex {
     }
   }
   return { grammar, words, aliases }
+}
+
+const byHead = new WeakMap<VaultIndex, Map<string, VaultWord[]>>()
+
+function headIndex(vault: VaultIndex): Map<string, VaultWord[]> {
+  let m = byHead.get(vault)
+  if (!m) {
+    m = new Map()
+    for (const w of vault.words.values()) {
+      const list = m.get(w.head)
+      if (list) list.push(w)
+      else m.set(w.head, [w])
+    }
+    byHead.set(vault, m)
+  }
+  return m
+}
+
+/** The vault word for a dictionary-form token: same head, and the same reading when the note gives one. First match wins. */
+export function matchWord(vault: VaultIndex, base: string, baseReading: string | undefined): VaultWord | undefined {
+  return headIndex(vault).get(base)?.find((w) => w.reading === undefined || (baseReading !== undefined && hira(w.reading) === hira(baseReading)))
 }

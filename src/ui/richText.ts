@@ -56,8 +56,8 @@ export function renderRichText(rt: RichText, opts: RichTextOpts): HTMLElement {
   return root
 }
 
-export function furiganaRule(settings: Settings, srs: Srs): (t: Token) => boolean {
+export function furiganaRule(settings: Settings, srs: Srs, vaultKnown?: ReadonlySet<string>): (t: Token) => boolean {
   if (settings.furigana === 'always') return () => true
   if (settings.furigana === 'never') return () => false
-  return (t) => !srs.isKnown('word:' + t.base)
+  return (t) => !srs.isKnown('word:' + t.base) && !vaultKnown?.has(t.base)
 }

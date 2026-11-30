@@ -54,4 +54,43 @@ describe('content pipeline', () => {
       expect(build.vaultLinks).toEqual({ 'grammar:g-tai': VAULT_ID })
     })
   })
+
+  describe('vault-known words', () => {
+    const vault = loadVault(join(__dirname, '..', 'fixtures', 'vault'))
+    const quest = `id: vk
+title: テスト
+review: unreviewed
+start: a
+nodes:
+  a:
+    type: line
+    speaker: 店員
+    text: 食べるのは水です。地です。
+    source: authored
+    hints: { ja: 食べる。, note: 地です。, en: x }
+    next: z
+  z:
+    type: end
+`
+    it('lists known words only and links every matched word', async () => {
+      const root = tempContent()
+      mkdirSync(join(root, 'quests'))
+      writeFileSync(join(root, 'quests', 'vk.yaml'), quest)
+      const build = await buildContent(root, ctxOf, vault)
+      const known = build.quests[0]!.byProfile.get('f-m')!.quest.vaultKnown
+      expect(known).toContain('食べる')
+      expect(known).toContain('地')
+      expect(known).not.toContain('水')
+      expect(build.vaultLinks['word:食べる']).toBe('食べる')
+      expect(build.vaultLinks['word:水']).toBe('水')
+    })
+
+    it('is empty without a vault', async () => {
+      const root = tempContent()
+      mkdirSync(join(root, 'quests'))
+      writeFileSync(join(root, 'quests', 'vk.yaml'), quest)
+      const build = await buildContent(root, ctxOf, null)
+      expect(build.quests[0]!.byProfile.get('f-m')!.quest.vaultKnown).toEqual([])
+    })
+  })
 })
