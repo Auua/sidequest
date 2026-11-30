@@ -16,8 +16,13 @@ export function showWordPopup(
 ): () => void {
   const pop = div('word-popup')
   pop.append(div('wp-surface', token.surface), div('wp-reading', token.reading))
+  if (token.gloss !== undefined) pop.append(div('wp-sense', token.gloss))
   if (entry) {
-    for (const s of entry.senses.slice(0, 3)) pop.append(div('wp-sense', s.gloss.join('; ')))
+    // The sense this text means (a quest's `senses:` pin) comes first; then up to two others.
+    const i = token.sense ?? 0
+    const pinned = entry.senses[i]
+    const rest = entry.senses.filter((_, j) => j !== i)
+    for (const s of [...(pinned ? [pinned] : []), ...rest].slice(0, 3)) pop.append(div('wp-sense', s.gloss.join('; ')))
     for (const k of entry.kanjiInfo) {
       pop.append(div('wp-kanji', `${k.literal}  ${k.meanings.join(', ')}  音 ${k.on.join('・')}  訓 ${k.kun.join('・')}`))
     }

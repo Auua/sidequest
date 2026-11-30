@@ -8,7 +8,8 @@ export type JmdictWord = {
   id: string
   kanji: { text: string; common?: boolean }[]
   kana: { text: string; common?: boolean }[]
-  sense: { partOfSpeech: string[]; gloss: { text: string }[] }[]
+  /** `misc` carries JMdict tags such as `uk` (usually written in kana). */
+  sense: { partOfSpeech: string[]; misc?: string[]; gloss: { text: string }[] }[]
 }
 export type JmdictJson = { words: JmdictWord[] }
 
@@ -26,10 +27,12 @@ export type KanjidicJson = { characters: KanjidicChar[] }
 
 export type DictIndex = {
   byText: Map<string, JmdictWord[]>
+  byId: Map<string, JmdictWord>
   kanji: Map<string, KanjiInfo>
 }
 
-const hira = (s: string): string => toHiragana(s, { convertLongVowelMark: false })
+/** Katakana → hiragana, keeping ー. */
+export const hira = (s: string): string => toHiragana(s, { convertLongVowelMark: false })
 
 function kanjiRecord(c: KanjidicChar): KanjiInfo {
   const groups = c.readingMeaning?.groups ?? []
@@ -57,24 +60,93 @@ export function buildDictIndex(jmdict: JmdictJson, kanjidic: KanjidicJson): Dict
   }
   const kanji = new Map<string, KanjiInfo>()
   for (const c of kanjidic.characters) kanji.set(c.literal, kanjiRecord(c))
-  return { byText, kanji }
+  return { byText, byId: new Map(jmdict.words.map((w) => [w.id, w])), kanji }
 }
 
-export type LookupOptions = { /** Only consider candidates this returns true for. */ filter?: (w: JmdictWord) => boolean }
+export type LookupOptions = {
+  /** Only consider candidates this returns true for. */
+  filter?: (w: JmdictWord) => boolean
+  /** kuromoji part of speech (and detail) of the token, used to rank kana-only homophones. */
+  pos?: string
+  posDetail?: string
+}
 
 /** True when some sense of `w` has a part of speech starting with `pos` (e.g. 'pref'). */
 export const hasPos = (w: JmdictWord, pos: string): boolean => w.sense.some((s) => s.partOfSpeech.some((p) => p === pos || p.startsWith(`${pos}-`)))
 
-export function lookup(ix: DictIndex, base: string, reading: string, opts: LookupOptions = {}): DictEntry | undefined {
-  const all = ix.byText.get(base)
-  const cands = opts.filter ? all?.filter(opts.filter) : all
-  if (!cands || cands.length === 0) return undefined
+const KANJI = /[㐀-䶿一-鿿豈-﫿々]/
+
+/**
+ * The reading of a token's dictionary form, rebuilt from the conjugated token: 空い（あい）→ 空く → あく.
+ * Strips the surface's kana ending from the reading and adds the base's. Undefined when that does not work
+ * (the base's ending is not kana, or the reading does not end in the surface's ending).
+ */
+export function lemmaReading(surface: string, reading: string, base: string): string | undefined {
+  if (surface === base) return hira(reading)
+  let i = 0
+  while (i < surface.length && i < base.length && surface[i] === base[i]) i++
+  const surfTail = hira(surface.slice(i))
+  const baseTail = base.slice(i)
   const r = hira(reading)
-  const w =
-    cands.find((c) => c.kana.some((k) => hira(k.text) === r)) ??
-    cands.find((c) => c.kanji.some((k) => k.common) || c.kana.some((k) => k.common)) ??
-    cands[0]
-  if (!w) return undefined
+  if (KANJI.test(surfTail) || KANJI.test(baseTail) || !r.endsWith(surfTail)) return undefined
+  return r.slice(0, r.length - surfTail.length) + hira(baseTail)
+}
+
+const isCommon = (w: JmdictWord): boolean => w.kanji.some((k) => k.common) || w.kana.some((k) => k.common)
+/** Some sense is tagged `uk` (usually written in kana). */
+const usuallyKana = (w: JmdictWord): boolean => w.sense.some((s) => s.misc?.includes('uk'))
+
+/** JMdict part-of-speech test for a kuromoji part of speech (undefined: no opinion). */
+function jmdictPos(pos: string | undefined, detail: string | undefined, base: string): ((p: string) => boolean) | undefined {
+  switch (pos) {
+    case '動詞':
+      // 非自立: the helper verbs of 〜ている, 〜ておく, 〜てみる (JMdict tags those senses aux-v).
+      if (detail === '非自立') return (p) => p === 'aux-v'
+      return (p) => (p.startsWith('v') && !p.startsWith('vs')) || p === 'vs-i' || p === 'vs-s'
+    case '形容詞':
+      return (p) => p.startsWith('adj-i')
+    case '副詞':
+      return (p) => p.startsWith('adv')
+    case '感動詞':
+    case 'フィラー':
+      return (p) => p === 'int'
+    case '連体詞':
+      return (p) => p === 'adj-pn'
+    case '接続詞':
+      return (p) => p === 'conj'
+    case '名詞':
+      if (detail === '数') return (p) => p === 'num'
+      if (detail === '接尾') return (p) => p === 'suf' || p === 'aux'
+      if (detail === '形容動詞語幹') return (p) => p === 'adj-na'
+      if (detail === '副詞可能') return (p) => p.startsWith('adv')
+      // 特殊: そう (hearsay); 非自立: こと, もの, とき, よう, and the nominalizer の (JMdict lists it as a particle).
+      if (detail === '特殊') return (p) => p.startsWith('suf') || p.startsWith('aux') || p === 'exp'
+      if (detail === '非自立' && base === 'の') return (p) => p === 'prt'
+      return (p) => p === 'n' || p === 'pn' || p === 'adj-no'
+    default:
+      return undefined
+  }
+}
+
+/** Picks the entry for a dictionary form and its reading (`lemmaReading`, not the conjugated reading). */
+function pick(cands: JmdictWord[], base: string, reading: string, opts: LookupOptions): JmdictWord | undefined {
+  if (!KANJI.test(base)) {
+    // Kana-only base: every homophone matches the reading. Rank by part of speech, then common, then usually-kana (かご → 籠, not 加護; よそう (verb) → 装う, not 予想; びん → 瓶, not 鬢).
+    const b = hira(base)
+    const same = cands.filter((c) => c.kana.some((k) => hira(k.text) === b))
+    const pool = same.length > 0 ? same : cands
+    const posOk = jmdictPos(opts.pos, opts.posDetail, base)
+    const score = (w: JmdictWord): number =>
+      (posOk && w.sense.some((s) => s.partOfSpeech.some(posOk)) ? 4 : 0) +
+      (isCommon(w) ? 2 : 0) +
+      (usuallyKana(w) ? 1 : 0)
+    return pool.reduce<JmdictWord | undefined>((best, w) => (best === undefined || score(w) > score(best) ? w : best), undefined)
+  }
+  const r = hira(reading)
+  return cands.find((c) => c.kana.some((k) => hira(k.text) === r)) ?? cands.find(isCommon) ?? cands[0]
+}
+
+function toEntry(ix: DictIndex, w: JmdictWord): DictEntry {
   const kanjiInfo: KanjiInfo[] = []
   for (const ch of w.kanji[0]?.text ?? '') {
     const k = ix.kanji.get(ch)
@@ -87,6 +159,21 @@ export function lookup(ix: DictIndex, base: string, reading: string, opts: Looku
     senses: w.sense.map((s) => ({ pos: s.partOfSpeech, gloss: s.gloss.map((g) => g.text) })),
     kanjiInfo,
   }
+}
+
+/** Looks up a dictionary form (`base`) with the reading of that form. */
+export function lookup(ix: DictIndex, base: string, reading: string, opts: LookupOptions = {}): DictEntry | undefined {
+  const all = ix.byText.get(base)
+  const cands = opts.filter ? all?.filter(opts.filter) : all
+  if (!cands || cands.length === 0) return undefined
+  const w = pick(cands, base, reading, opts)
+  return w ? toEntry(ix, w) : undefined
+}
+
+/** The entry with this JMdict id (a quest's `senses:` pin). */
+export function entryById(ix: DictIndex, id: string): DictEntry | undefined {
+  const w = ix.byId.get(id)
+  return w ? toEntry(ix, w) : undefined
 }
 
 export async function loadDictIndex(): Promise<DictIndex> {

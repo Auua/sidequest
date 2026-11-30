@@ -116,7 +116,11 @@ function checkNode(nodeId: string, src: NodeSource, n: CompiledNode, ctx: Compil
 
   const teachTokens = ownText(n).flatMap((r) => r.tokens)
   for (const w of src.teach?.words ?? []) {
-    if (!teachTokens.some((t) => t.base === w || t.surface === w)) add('error', `teach word not in text: "${w}"`)
+    const t = teachTokens.find((x) => x.base === w) ?? teachTokens.find((x) => x.surface === w)
+    if (!t) add('error', `teach word not in text: "${w}"`)
+    else if (t.dictId === undefined && t.gloss === undefined) {
+      add('error', `teach word "${w}" has no dictionary entry: pin one under senses: (JMdict id) or give { gloss: … }`)
+    }
   }
   for (const g of src.teach?.grammar ?? []) {
     if (!ctx.grammarIds.has(g)) add('error', `unknown grammar "${g}"`)

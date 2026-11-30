@@ -13,6 +13,12 @@ export type Token = {
   content: boolean
   ruby: RubySeg[]
   dictId?: string
+  /** Index into the entry's senses that this text means (a `senses:` pin); default 0. */
+  sense?: number
+  /** Authored meaning (a `senses:` gloss pin) for a word without a dictionary entry. */
+  gloss?: string
+  /** Hiragana or katakana of the dictionary form, when it is not the entry's first kana (or there is no entry). */
+  baseReading?: string
 }
 
 export type RichText = { raw: string; tokens: Token[] }

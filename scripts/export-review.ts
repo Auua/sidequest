@@ -20,7 +20,10 @@ for (const q of quests) {
     `source file: ${q.file}`,
     '',
     ...(issues.length > 0 ? ['### Validator issues', '', ...formatIssues(issues).map((l) => `- ${l}`), ''] : []),
-    exportReviewMarkdownAll([...q.byProfile.values()].map((r) => r.quest)),
+    exportReviewMarkdownAll(
+      [...q.byProfile.values()].map((r) => r.quest),
+      Object.assign({}, ...[...q.byProfile.values()].map((r) => r.dict)),
+    ),
   ].join('\n')
   const out = join('review', `${q.src.id}.md`)
   writeFileSync(out, md)
