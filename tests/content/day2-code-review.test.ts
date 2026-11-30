@@ -15,7 +15,7 @@ const fresh = (tanaka = 0): StoryState => ({
   day: 2,
   completedToday: [],
   taughtToday: [],
-  flags: { fixed_staging_bug: true },
+  flags: {},
   relationships: tanaka ? { tanaka } : {},
   dayLog: [],
   dayStart: { flags: {}, relationships: {} },
@@ -141,9 +141,14 @@ describe('day2-code-review playthrough', () => {
     ['which_must', '一つ目のコメントです'],
     ['which_must', 'トークンの有効期限です'],
     ['which_must', 'MUSTのやつです'],
+    ['which_must', '1番です'],
+    ['which_must', '一番目です'],
+    ['which_must', '有効期限のチェックですね'],
     ['tanaka_check', '直せました'],
     ['tanaka_check', 'はい、テストも追加しました'],
     ['tanaka_check', 'はい、ちょうど終わったところです'],
+    ['tanaka_check', '対応済みです'],
+    ['tanaka_check', 'はい、直しました。テストも書きました'],
   ])('%s accepts %s', (id, answer) => {
     expect(start(id).submit(answer)).toEqual({ correct: true })
   })
