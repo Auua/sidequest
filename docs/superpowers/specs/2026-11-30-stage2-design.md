@@ -30,7 +30,7 @@ Stage 1 gave one playable day. Stage 2 makes the game something Anna comes back 
 ## Constraints
 - Same engine, content pipeline and review loop as Stage 1: write → `npm run validate` (0 errors) → export-review → `ai-review` (Gemini, spending guard) → decisions → `ai-checked` → play in the browser → commit.
 - R15, R22 and the `senses:`/`readings:` rules from `content/AUTHORING.md` still apply.
-- Romance is `f-m` only (decided). *(My call:)* for other profiles a romance slot shows one short 準備中 line and counts as done; its flags are never set, so later branches take their default path.
+- Romance is `f-m` only, and there are no other date profiles yet (Anna, 2026-11-30): Stage 2 writes and tests only `f-m`, and builds no placeholder for other profiles.
 - *(Answered by Stage 1 practice:)* the plan covers writing all nine quests, not just the tooling. Claude writes them in session following `content/AUTHORING.md`, starting from Tatoeba/JMdict where possible; a quest is done only after the Gemini review, its decisions and `ai-checked`.
 - Days 2 and 3 are weekdays (decided).
 
@@ -82,7 +82,7 @@ Stage 1 gave one playable day. Stage 2 makes the game something Anna comes back 
 - **In game:** an "Export for vault" (`ボルト書き出し`, wording to be checked) item in the Q menu downloads `sidequest-vault-export-<date>.json`: every item with a mistake, a lapse or a hint since the last export, with its vault id (when linked), the sentence it was met in, and the counts. The save remembers the last export date. Nothing happens automatically.
 - **Merge:** `npm run vault-merge <file>` reads the export and `VAULT_DIR`. By default it is a **dry run** that prints what it would change. With `--apply` it:
   - writes one mistake note per item into `90 Paivakirja/Virheet/`, named `<export date> <vault id>.md`, with the frontmatter of her `T Virhe.md` template (`type: mistake`, `date`, `topic` = the vault id as a link, `cause`, `recurring`, `fixed: false`, `created`, `tags: [mistake]`) and its sections filled with the wrong answer, the correct Japanese sentence and the English meaning. If that file already exists it is skipped (running the same export twice changes nothing); if an earlier note for the same id exists, `recurring: true`;
-  - *(my call)* changes the frontmatter `status:` line from `new` or `learning` to `shaky` on linked notes, editing only that line. Notes Anna marked `known` are **not** changed; the dry run lists them so she can decide herself.
+  - changes the frontmatter `status:` line from `new` or `learning` to `shaky` on linked notes. On notes marked `known`, the status stays `known` and `confidence` drops by 1 (never below 1) instead (Anna, 2026-11-30). It edits only those frontmatter lines.
   It never commits, pushes or deletes anything in the vault.
 
 ### 7. World additions (from the draft)
