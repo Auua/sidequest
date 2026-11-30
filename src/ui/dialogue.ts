@@ -9,6 +9,9 @@ import { furiganaRule, renderRichText } from './richText'
 import { showGrammarNote } from './grammarNote'
 import { showWordPopup } from './wordPopup'
 
+/** Longest typed answer accepted (the input's maxLength; submit also enforces it for programmatic values). */
+const MAX_ANSWER = 100
+
 export { speak } from './tts'
 
 type BodyMap = (typeof BODY_MAPS)[number]
@@ -234,6 +237,7 @@ export class DialogueController {
     input.lang = 'ja'
     input.autocomplete = 'off'
     input.spellcheck = false
+    input.maxLength = MAX_ANSWER
     input.addEventListener('compositionstart', () => (this.composing = true))
     input.addEventListener('compositionend', () => (this.composing = false))
     input.addEventListener('keydown', (e) => {
@@ -257,7 +261,7 @@ export class DialogueController {
   }
 
   private submit(value: string): void {
-    if (!value.trim()) return
+    if (!value.trim() || value.length > MAX_ANSWER) return
     const { correct } = this.r.submit(value)
     this.forward()
     if (correct) this.meBubble(value)

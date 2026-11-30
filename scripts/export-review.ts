@@ -2,9 +2,14 @@
 import { mkdirSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { exportReviewMarkdownAll } from '../src/content/review'
+import { isQuestId } from './lib/quest-id'
 import { buildContent, formatIssues } from './lib/pipeline'
 
 const wanted = process.argv[2]
+if (wanted !== undefined && !isQuestId(wanted)) {
+  console.error('usage: npm run export-review [questId]  (lowercase letters, digits and single dashes, e.g. day1-konbini)')
+  process.exit(1)
+}
 const build = await buildContent()
 const quests = build.quests.filter((q) => wanted === undefined || q.src.id === wanted)
 if (wanted !== undefined && quests.length === 0) {

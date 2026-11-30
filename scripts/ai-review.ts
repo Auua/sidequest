@@ -3,6 +3,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { GoogleGenAI } from '@google/genai'
+import { isQuestId } from './lib/quest-id'
 import { budgetLimits, createBudget, usageOf } from './lib/ai-budget'
 import { buildRequest, interactionText, isLiteModel, parseEnv, parseFindings, reviewConfig, runChain, updateReviewFile } from './lib/ai-review'
 
@@ -15,7 +16,7 @@ function fail(msg: string): never {
 }
 
 const questId = process.argv[2]
-if (!questId) fail('usage: npm run ai-review <questId>')
+if (!isQuestId(questId)) fail('usage: npm run ai-review <questId>  (lowercase letters, digits and single dashes, e.g. day1-konbini)')
 const questMdPath = join('review', `${questId}.md`)
 if (!existsSync(questMdPath)) fail(`${questMdPath} not found; run npm run export-review ${questId} first`)
 

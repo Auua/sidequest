@@ -67,4 +67,19 @@ describe('save storage', () => {
   it('IndexedDB unavailable: loadSave throws StorageUnavailableError (I5)', async () => {
     await expect(loadSave(() => Promise.reject(new Error('blocked')))).rejects.toBeInstanceOf(StorageUnavailableError)
   })
+
+  const withName = (playerName: string) => ({ version: 1, story: { day: 2, completedToday: [], taughtToday: [], flags: {}, relationships: {}, dayLog: [], dayStart: { flags: {}, relationships: {} } }, srs: {}, settings: { furigana: 'auto', tts: false, profile: 'f-m', playerName } })
+  it.each(['<b>x</b>', 'あいうえおかきくけ', 'anna', 'ハナ '])('invalid saved name %j is reset, progress kept', async (name) => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    await set('sidequest-save', withName(name))
+    const d = await loadSave()
+    expect(d.settings.playerName).toBe('')
+    expect(d.settings.profile).toBe('f-m')
+    expect(d.story.day).toBe(2)
+    warn.mockRestore()
+  })
+  it.each(['', 'アンナ', 'あいうえおかきく'])('valid saved name %j is unchanged', async (name) => {
+    await set('sidequest-save', withName(name))
+    expect((await loadSave()).settings.playerName).toBe(name)
+  })
 })

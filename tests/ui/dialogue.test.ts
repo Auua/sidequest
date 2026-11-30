@@ -149,6 +149,17 @@ describe('DialogueController', () => {
     expect(r.view().kind).toBe('point')
   })
 
+  it('the answer field has maxLength 100 and an over-long answer is ignored', () => {
+    const { ctl } = setup()
+    const r = at('ask')
+    void ctl.play(r, 'dialogue')
+    const input = root.querySelector('input[lang="ja"]') as HTMLInputElement
+    expect(input.maxLength).toBe(100)
+    input.value = '大丈夫です' + 'あ'.repeat(100)
+    key('Enter', {}, input)
+    expect(r.view()).toMatchObject({ kind: 'input', nodeId: 'ask' })
+  })
+
   it('clicking こたえる submits a correct answer and advances', () => {
     const { ctl } = setup()
     const r = at('ask')

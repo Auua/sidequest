@@ -1,7 +1,8 @@
 import { profileParts, type Gender, type Profile } from '../content/schema'
+import { NAME_RE } from '../save/playerName'
 import { button, el } from './dialogueParts'
 
-export const NAME_RE = /^[ぁ-んァ-ヶー]{1,8}$/
+export { NAME_RE }
 
 export type ProfileChoice = { playerName: string; profile: Profile }
 
