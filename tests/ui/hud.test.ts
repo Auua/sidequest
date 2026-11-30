@@ -1,0 +1,42 @@
+// @vitest-environment jsdom
+import { describe, expect, it, vi } from 'vitest'
+import { Hud, type HudDeps } from '../../src/ui/hud'
+
+const settings = { furigana: 'auto', tts: false, profile: null, playerName: 'Anna' } as const
+
+function setup(onExport: HudDeps['onExport']) {
+  const root = document.createElement('div')
+  document.body.append(root)
+  const deps: HudDeps = {
+    settings: () => settings,
+    dayLog: () => [],
+    questLog: async () => [],
+    canOpen: () => true,
+    onOpen: () => {},
+    onClose: () => {},
+    onSettings: () => {},
+    onProfile: () => {},
+    onReplay: () => {},
+    onExport,
+  }
+  return { root, hud: new Hud(root, deps) }
+}
+const exportButton = (root: HTMLElement) => [...root.querySelectorAll('button')].find((b) => b.textContent === '学習ノートに書き出す')
+
+describe('Hud export', () => {
+  it('shows the export item and calls onExport on click', async () => {
+    const onExport = vi.fn(async () => 'done' as const)
+    const { root, hud } = setup(onExport)
+    await hud.open()
+    exportButton(root)!.click()
+    await vi.waitFor(() => expect(onExport).toHaveBeenCalledOnce())
+    expect(root.textContent).not.toContain('書き出す新しい記録はありません')
+  })
+
+  it('says so in the panel when there is nothing new', async () => {
+    const { root, hud } = setup(async () => 'empty')
+    await hud.open()
+    exportButton(root)!.click()
+    await vi.waitFor(() => expect(root.textContent).toContain('書き出す新しい記録はありません'))
+  })
+})
