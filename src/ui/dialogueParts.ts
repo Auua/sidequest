@@ -85,10 +85,31 @@ function wrapRt(cls: string, rt: HTMLElement): HTMLElement {
   return d
 }
 
-export function optionButton(ctx: PartsCtx, i: number, text: RichText, onClick: () => void): HTMLButtonElement {
-  const b = button('option', '', onClick)
-  b.append(el('span', 'option-num', `${i + 1}`), ctx.plainRt(text))
-  return b
+/**
+ * A choice row. Not a <button>: its words are focusable/tappable (word popup) and interactive elements must not nest
+ * inside a button. The row is a role=button container; taps on a word open the popup and never pick the choice.
+ */
+export function optionButton(ctx: PartsCtx, i: number, text: RichText, en: string, onClick: () => void): HTMLElement {
+  const row = el('div', 'option')
+  row.setAttribute('role', 'button')
+  row.tabIndex = 0
+  row.append(el('span', 'option-num', `${i + 1}`), ctx.rt(text, en))
+  // A word token (role=button inside the row) handles its own click and Enter / Space.
+  const onWord = (e: Event) => {
+    const hit = e.target instanceof Element ? e.target.closest('[role="button"]') : null
+    return hit !== null && hit !== row
+  }
+  row.addEventListener('click', (e) => {
+    if (onWord(e)) return
+    onClick()
+  })
+  row.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return
+    if (e.target !== row) return
+    e.preventDefault()
+    onClick()
+  })
+  return row
 }
 
 export type GrammarLink = { id: string; title: string }

@@ -67,7 +67,7 @@ async function playA(ui: HTMLElement, option = 0) {
   await waitText(ui, 'いらっしゃいませ')
   click(ui, 'つぎへ')
   await waitText(ui, 'ご利用')
-  ;(ui.querySelectorAll<HTMLButtonElement>('button.option')[option] ?? null)?.click()
+  ;(ui.querySelectorAll<HTMLElement>('.options .option')[option] ?? null)?.click()
 }
 
 let apps: App[] = []
@@ -175,7 +175,7 @@ describe('App', () => {
     click(els.ui, 'つぎへ')
     await waitText(els.ui, 'ご利用')
     expect(els.ui.querySelector('.speaker')?.textContent).toBe('佐藤さん')
-    els.ui.querySelector<HTMLButtonElement>('button.option')!.click()
+    els.ui.querySelector<HTMLElement>('.options .option')!.click()
     await done
   })
 

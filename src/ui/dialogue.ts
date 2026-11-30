@@ -169,7 +169,7 @@ export class DialogueController {
         break
       case 'choice': {
         const list = el('div', 'options')
-        v.options.forEach((o, i) => list.append(optionButton(this.ctx, i, o.text, () => this.choose(i))))
+        v.options.forEach((o, i) => list.append(optionButton(this.ctx, i, o.text, o.en ?? v.hints.en, () => this.choose(i))))
         panel.append(list)
         break
       }
