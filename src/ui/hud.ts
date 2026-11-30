@@ -101,6 +101,15 @@ export class Hud {
     this.label.classList.toggle('night', /夕|夜/.test(text))
   }
 
+  /** A Japanese message under the HUD bar that stays until closed (save problems, failed loads). */
+  notify(text: string, role: 'status' | 'alert' = 'status'): void {
+    const box = el('div', 'hud-notice')
+    box.setAttribute('role', role)
+    box.lang = 'ja'
+    box.append(el('span', 'hud-notice-text', text), button('ql-choice', 'とじる', () => box.remove()))
+    this.root.append(box)
+  }
+
   get isOpen(): boolean {
     return this.panel !== undefined
   }
@@ -121,7 +130,11 @@ export class Hud {
     const seq = ++this.openSeq
     this.panel = el('div', 'quest-log')
     this.panel.setAttribute('role', 'dialog')
+    this.panel.setAttribute('aria-modal', 'true')
+    this.panel.setAttribute('aria-label', 'メニュー')
+    this.panel.tabIndex = -1
     this.root.append(this.panel)
+    this.panel.focus()
     this.deps.onOpen()
     const entries = await this.deps.questLog()
     if (seq !== this.openSeq || !this.panel) return

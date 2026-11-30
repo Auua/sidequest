@@ -85,9 +85,11 @@ export class DialogueController {
     const frame = el('div', this.phone ? 'phone' : 'dialogue-box')
     if (this.phone) {
       this.log = el('div', 'phone-log')
+      this.log.setAttribute('aria-live', 'polite')
       frame.append(this.log)
     }
     this.panel = el('div', 'dialogue-panel')
+    if (!this.phone) this.panel.setAttribute('aria-live', 'polite')
     frame.append(this.panel)
     this.frame = frame
     this.root.append(frame)
