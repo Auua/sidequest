@@ -135,14 +135,34 @@ describe('day2-parcel playthrough', () => {
     expect(nodeOf(r)).toBe('sato_bye')
   })
 
-  it.each(['今日', '本日です', '今日中にお願いします', 'きょうでおねがいします', '今日の夜でお願いします'])('ask_day accepts %s', (a) => {
+  it.each(['今日', '本日です', '今日中にお願いします', 'きょうでおねがいします', '今日の夜でお願いします', '今日にしてください', 'はい、今日でお願いします', '今日でいいです', '今日でお願いできますか'])('ask_day accepts %s', (a) => {
     const r = new QuestRunner({ ...quest, start: 'ask_day' }, fresh())
     expect(r.submit(a)).toEqual({ correct: true })
     expect(nodeOf(r)).toBe('ask_time')
   })
 
-  it.each(['19時から21時', '19〜21時でお願いします', '夜７時から９時でお願いします', '19時～21時で', '19時から21時の間でお願いいたします'])('ask_time accepts %s', (a) => {
+  it.each(['19時から21時', '19〜21時でお願いします', '夜７時から９時でお願いします', '19時～21時で', '19時から21時の間でお願いいたします', '１９時から２１時にお願いします', '19時から21時の間にお願いします', 'はい、19時から21時でお願いします', '夜でお願いします', '夜の時間帯で', '19時から21時にしてください', '19時から21時でお願いできますか'])('ask_time accepts %s', (a) => {
     const r = new QuestRunner({ ...quest, start: 'ask_time' }, fresh())
+    expect(r.submit(a)).toEqual({ correct: true })
+  })
+
+  it.each([
+    ['今日の１９時から２１時でお願いします', 'confirm_today'],
+    ['本日の19時から21時にお願いいたします', 'confirm_today'],
+    ['明日の19時から21時でお願いします', 'op_tomorrow_slot'],
+  ])('ask_day takes day and slot in one answer: %s → %s', (a, node) => {
+    const r = new QuestRunner({ ...quest, start: 'ask_day' }, fresh())
+    expect(r.submit(a)).toEqual({ correct: true })
+    expect(nodeOf(r)).toBe(node)
+    if (node === 'op_tomorrow_slot') {
+      r.advance()
+      expect(nodeOf(r)).toBe('confirm_tomorrow')
+      expect(r.state.flags.redelivery_tomorrow).toBe(true)
+    }
+  })
+
+  it.each(['じゃあ、行ってきます', 'それでは行ってきます'])('sato_bye accepts %s', (a) => {
+    const r = new QuestRunner({ ...quest, start: 'sato_bye' }, fresh())
     expect(r.submit(a)).toEqual({ correct: true })
   })
 
