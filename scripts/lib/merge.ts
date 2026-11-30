@@ -201,6 +201,10 @@ export function planMerge(
 
 export type Outcome = { action: MergeAction; result: 'applied' } | { action: MergeAction; result: 'skipped' | 'failed'; reason: string }
 
+/** What a dry run reports: every planned action as it would turn out, skips included, in the same shape as `applyMerge`. */
+export const planOutcomes = (actions: MergeAction[]): Outcome[] =>
+  actions.map((a): Outcome => (a.kind === 'skip' ? { action: a, result: 'skipped', reason: a.reason } : { action: a, result: 'applied' }))
+
 const failReason = (e: unknown): string => {
   const code = (e as { code?: unknown } | null)?.code
   return typeof code === 'string' ? `write failed (${code})` : 'write failed'
@@ -217,7 +221,7 @@ export function applyMerge(
   read: (path: string) => string | null,
 ): Outcome[] {
   return actions.map((a): Outcome => {
-    if (a.kind === 'skip') return { action: a, result: 'skipped', reason: a.reason }
+    if (a.kind === 'skip') return planOutcomes([a])[0]!
     try {
       if (a.kind === 'mistake-note') {
         write(a.path, a.content, 'wx')
