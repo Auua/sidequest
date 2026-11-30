@@ -9,6 +9,7 @@ import { ALL_PROFILES, type Profile } from '../src/content/schema'
 import { bus } from '../src/game/bus'
 import { newStory, type StoryState } from '../src/engine/story'
 import { defaultSave, loadSave, writeSave } from '../src/save/storage'
+import { Srs } from '../src/srs/srs'
 import { compileFixtureResult, fixtureCtx, FIXTURE_CHARACTERS } from './helpers/compile'
 
 const questYaml = readFileSync('tests/fixtures/app/app-a.yaml', 'utf8')
@@ -208,6 +209,35 @@ describe('App', () => {
     await playA(second.els.ui)
     await done
     expect((await loadSave()).story.completedToday).toEqual(['app-a'])
+  })
+
+  it('a review grade is saved at once and survives a reload mid-review (I2)', async () => {
+    const srs = new Srs()
+    const text = { raw: '水', tokens: [] }
+    for (const w of ['水', '火']) srs.add({ id: `word:${w}`, kind: 'word', label: w, meaning: w, example: { questId: 'app-a', text, en: '' } })
+    const s = defaultSave()
+    s.settings = { ...s.settings, profile: 'f-m', playerName: 'ハナ' }
+    s.story = { ...newStory(), completedToday: ['app-a'] }
+    s.srs = srs.toJSON()
+    await writeSave(s)
+    const first = make()
+    await first.app.start()
+    void first.app.handleInteract('home')
+    await waitText(first.els.ui, '1 / 2')
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: ' ' }))
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: '3' }))
+    await waitText(first.els.ui, '2 / 2')
+    await vi.waitFor(async () => expect((await loadSave()).srs['word:水']?.card.reps).toBe(1))
+    // Abandon the review (tab closed) before the second card.
+    first.app.dispose()
+    first.els.ui.remove()
+
+    const second = make()
+    await second.app.start()
+    const save = await loadSave()
+    expect(save.srs['word:水']?.card.reps).toBe(1)
+    expect(save.srs['word:火']?.card.reps).toBe(0)
+    expect(save.story.day).toBe(1) // the day did not end
   })
 
   it('review slot ends the day; with no day 2 the HUD shows つづく…', async () => {

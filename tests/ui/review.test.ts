@@ -52,4 +52,16 @@ describe('ReviewScreen', () => {
     key('Enter')
     expect(await p).toEqual({ reviewed: 0 })
   })
+
+  it('calls onGrade after each grade, before the review closes (I2)', () => {
+    const { srs, root } = setup()
+    const later = new Date(NOW.getTime() + 1000)
+    const graded: string[] = []
+    void new ReviewScreen(root, srs, settings, { todayIds: [], now: () => later, onGrade: (id) => graded.push(`${id}:${srs.toJSON()[id]?.card.reps}`) }).open()
+    key(' ')
+    key('3')
+    expect(graded).toEqual(['word:水:1'])
+    expect(root.textContent).toContain('おやすみなさい') // still open
+    key('Enter')
+  })
 })
