@@ -2,7 +2,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { BudgetError, budgetLimits, createBudget, DEFAULT_LIMITS, MAX_OUTPUT_TOKENS, PRICE_PER_MTOK, priceFor, usageOf, type Limits } from '../../scripts/lib/ai-budget'
+import { BudgetError, dropUnreported, isNonBilledRejection, ledgerSummary, budgetLimits, createBudget, DEFAULT_LIMITS, MAX_OUTPUT_TOKENS, PRICE_PER_MTOK, priceFor, usageOf, type Limits } from '../../scripts/lib/ai-budget'
 import { runChain } from '../../scripts/lib/ai-review'
 
 let dir = ''
@@ -104,5 +104,58 @@ describe('ai-budget', () => {
   it('refuses to run on a corrupt ledger instead of assuming zero spending', () => {
     writeFileSync(ledgerPath, '{nope')
     expect(() => make().begin('m', 10)).toThrow(BudgetError)
+  })
+
+  describe('rejected calls', () => {
+    const fail = (status?: number, message = 'x') => Object.assign(new Error(message), status === undefined ? {} : { status })
+    const last = () => entries()[0] as { usd: number; reported: boolean; rejected?: boolean; status?: number }
+
+    it('classifies non-billed rejections', () => {
+      for (const s of [400, 401, 403, 404, 429]) expect(isNonBilledRejection(fail(s))).toBe(true)
+      for (const s of [500, 503, undefined]) expect(isNonBilledRejection(fail(s))).toBe(false)
+    })
+    it('429 and 404 settle to $0 and keep the entry', () => {
+      for (const s of [429, 404]) {
+        writeFileSync(ledgerPath, '{"version":1,"entries":[]}')
+        const b = make()
+        const id = b.begin('gemini-3.8-flash', 1000)
+        expect(last().usd).toBeGreaterThan(0)
+        b.fail(id, fail(s))
+        expect(entries()).toHaveLength(1)
+        expect(last()).toMatchObject({ usd: 0, rejected: true, status: s, reported: false })
+      }
+    })
+    it('500 and timeouts keep the estimate', () => {
+      const b = make()
+      const a = b.begin('gemini-3.8-flash', 1000)
+      const before = last().usd
+      b.fail(a, fail(500))
+      b.fail(a, fail(undefined, 'Request timed out'))
+      expect(last()).toMatchObject({ usd: before, reported: false })
+      expect(last().rejected).toBeUndefined()
+    })
+    it('a success keeps real usage', () => {
+      const b = make()
+      const id = b.begin('gemini-3.8-flash', 1000)
+      b.settle(id, { inputTokens: 10, outputTokens: 10 })
+      expect(last()).toMatchObject({ reported: true })
+      expect(last().rejected).toBeUndefined()
+    })
+    it('summarises and drops only old unreported entries', () => {
+      const b = make()
+      b.settle(b.begin('gemini-3.8-flash', 1000), { inputTokens: 10, outputTokens: 10 })
+      b.fail(b.begin('gemini-3.8-flash', 1000), fail(429))
+      b.begin('gemini-3.8-flash', 1000) // old unreported
+      clock = new Date(clock.getTime() + 11 * 60_000)
+      b.begin('gemini-3.8-flash', 1000) // fresh unreported
+      const s = ledgerSummary(ledgerPath)
+      expect([s.reported.count, s.rejected.count, s.unreported.count]).toEqual([1, 1, 2])
+      expect(s.rejected.usd).toBe(0)
+      const d = dropUnreported(ledgerPath, clock)
+      expect(d.count).toBe(1)
+      expect(d.usd).toBeGreaterThan(0)
+      expect(ledgerSummary(ledgerPath).unreported.count).toBe(1)
+      expect(ledgerSummary(ledgerPath).reported.count).toBe(1)
+    })
   })
 })
