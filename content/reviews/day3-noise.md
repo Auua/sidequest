@@ -4,13 +4,22 @@ prompt: content/REVIEWING.md · input: review/day3-noise.md · one section per G
 
 Findings are suggestions only; each one is decided under **Decisions** below (refer to them as <run date> #n).
 
-No Gemini run has answered yet. One run on 2026-11-30: gemini-3.8-flash and gemini-3.5-flash answered 429 (quota or rate limit) twice each, and the spending guard then stopped gemini-3.7-flash before any request (`monthly spending limit would be exceeded (estimated $1.9431 used this month, this request could cost up to $0.0584, limit $2.00)`). The limit was not raised. The quest therefore stays `review: unreviewed`. Re-run `npm run ai-review day3-noise` once the quota or monthly budget allows.
+The first run on 2026-11-30 got no answer: gemini-3.8-flash and gemini-3.5-flash answered 429 (quota or rate limit) twice each, and the spending guard then stopped gemini-3.7-flash before any request (`monthly spending limit would be exceeded (estimated $1.9431 used this month, this request could cost up to $0.0584, limit $2.00)`). The limit was not raised. The quest stayed `review: unreviewed` until the 2026-12-01 run below.
+
+## Gemini run 2026-12-01 (gemini-3.5-flash)
+
+Answered by gemini-3.5-flash after: gemini-3.8-flash (Gemini quota or rate limit reached (429). Wait, or check the limits in AI Studio.).
+
+| # | node | problem | suggested fix |
+| --- | --- | --- | --- |
+| 1 | sato_line | Typo in Japanese text: 「響くんんですよね」 has a duplicated 「ん」. | おはようございます。さっき、山口さんがいらしてたでしょう？ ここ、意外と音が響くんですよね。私も越してきた頃、同じことを言われたんですよ。あまり気にしないでくださいね。 |
 
 ## Decisions
 
-Decided by the implementer (Claude), 2026-11-30.
+Decided by the implementer (Claude).
 
-There are no Gemini findings to decide yet. Only the author self-check below has been done.
+### Gemini run 2026-12-01 (gemini-3.5-flash)
+- **#1 (sato_line, "duplicated ん in 響くんんですよね"): rejected.** The quest text reads 響くんですよね, with no doubled ん (checked with grep in noise.yaml and in the exported review/day3-noise.md). The suggested fix is identical to the current line, so the finding is a false positive and nothing changes.
 
 ### Author self-check, 2026-11-30 (Claude)
 - Every 読み cell and every `(teach)` card in the export was read. Fixes:
