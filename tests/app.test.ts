@@ -275,6 +275,29 @@ describe('App', () => {
     expect((await loadSave()).story.completedToday).toEqual(['app-a'])
   })
 
+  it('the bedtime review uses the dev clock: a card from an earlier dev day is due two days later', async () => {
+    // Card created on a dev day far in the future, so it is not due by the real date.
+    const srs = new Srs({}, () => new Date('2099-01-01T09:00:00'))
+    srs.add({ id: 'word:水', kind: 'word', label: '水', meaning: 'water', example: { questId: 'app-a', text: { raw: '水', tokens: [] }, en: '' } })
+    const s = defaultSave()
+    s.settings = { ...s.settings, profile: 'f-m', playerName: 'ハナ' }
+    s.story = { ...newStory(), completedToday: ['app-a'] }
+    s.srs = srs.toJSON()
+    history.replaceState(null, '', '/?now=2099-01-03')
+    try {
+      await writeSave(s, 'sidequest-save-dev') // the dev clock uses its own save
+      const { app, els } = make()
+      await app.start()
+      void app.handleInteract('home')
+      await waitText(els.ui, '1 / 1')
+      expect(els.ui.textContent).not.toContain('おやすみなさい')
+      click(els.ui, 'こたえを見る')
+      await waitText(els.ui, 'water')
+    } finally {
+      history.replaceState(null, '', '/')
+    }
+  })
+
   it('a review grade is saved at once and survives a reload mid-review (I2)', async () => {
     const srs = new Srs()
     const text = { raw: '水', tokens: [] }

@@ -119,6 +119,7 @@ export class App {
         this.review = new ReviewScreen(this.els.ui, this.srs, { ...this.settings }, {
           todayIds: [...this.story.taughtToday],
           vaultKnown: this.vaultKnown,
+          now: this.clock.now,
           onGrade: () => void this.persist(),
         })
         await this.review.open().finally(() => (this.review = undefined))
