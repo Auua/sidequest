@@ -1,6 +1,7 @@
 // Markdown export of a compiled quest for human / AI review (Review Focus 2: readings are visible).
 import { srsItemFor } from '../srs/items'
-import type { CompiledNode, CompiledQuest, QuestDict, RichText, Token } from './compiled'
+import { gridSize, isAcceptGrid, type AcceptEntry } from './schema'
+import type { CompiledAnswer, CompiledNode, CompiledQuest, QuestDict, RichText, Token } from './compiled'
 
 const HEADER = ['node', 'speaker', '日本語', '読み', 'hints.ja', 'note', 'en', 'source', '→ next']
 
@@ -28,6 +29,35 @@ function teachCards(n: Extract<CompiledNode, { teachIds: string[] }>, dict: Ques
     .join(' / ')
 }
 
+/** `prefix {…} × core {…} (N answers)`: a grid is never printed expanded. */
+export const gridLabel = (g: Extract<AcceptEntry, object>): string =>
+  `prefix {${g.prefix.map((p) => p || '∅').join(', ')}} × core {${g.core.join(', ')}} (${gridSize(g)} answers)`
+
+/**
+ * Accepted answers and readings for the table: plain ones in full, grids compact. A grid's readings are shown for its
+ * diagonal only (`prefix[0] + core[j]` and `prefix[i] + core[0]`, P+C-1 answers) so every prefix and core is read once.
+ */
+function acceptCells(accept: CompiledAnswer[], src: AcceptEntry[] | undefined): [string, string] {
+  if (src === undefined) return [accept.map((a) => a.raw).join(' / '), accept.map((a) => a.readingNorm).join(' / ')]
+  const byRaw = new Map(accept.map((a) => [a.raw, a]))
+  const reading = (raw: string): string => byRaw.get(raw)?.readingNorm ?? '?'
+  const raws: string[] = []
+  const readings: string[] = []
+  for (const e of src) {
+    if (!isAcceptGrid(e)) {
+      raws.push(e)
+      readings.push(reading(e))
+      continue
+    }
+    raws.push(gridLabel(e))
+    const [p0 = ''] = e.prefix
+    const [c0 = ''] = e.core
+    const diag = [...e.core.map((c) => p0 + c), ...e.prefix.slice(1).map((p) => p + c0)]
+    readings.push(...diag.map(reading))
+  }
+  return [raws.join(' / '), readings.join(' / ')]
+}
+
 function rows(id: string, n: CompiledNode, dict: QuestDict): string[] {
   if (n.type === 'branch') return [row([id, '', `(branch ${JSON.stringify(n.if)})`, '', '', '', '', '', `→ ${n.then} / else → ${n.else}`])]
   if (n.type === 'end') return [row([id, '', '(end)', '', '', '', '', '', ''])]
@@ -40,9 +70,11 @@ function rows(id: string, n: CompiledNode, dict: QuestDict): string[] {
   const main = row([id, n.speaker, n.text?.raw ?? '', yomi(n.text), n.hints.ja.raw, n.hints.note.raw, n.hints.en, n.source, next])
   const extra: string[] = []
   if (n.type === 'input') {
-    extra.push(row([`${id} (accept)`, '(player)', n.accept.map((a) => a.raw).join(' / '), n.accept.map((a) => a.readingNorm).join(' / '), '', '', '', '', `→ ${n.next}`]))
+    const [raw, yo] = acceptCells(n.accept, n.acceptSrc)
+    extra.push(row([`${id} (accept)`, '(player)', raw, yo, '', '', '', '', `→ ${n.next}`]))
     n.branches?.forEach((b, i) => {
-      extra.push(row([`${id} (accept, branch ${i + 1})`, '(player)', b.accept.map((a) => a.raw).join(' / '), b.accept.map((a) => a.readingNorm).join(' / '), '', '', '', '', `→ ${b.next}`]))
+      const [braw, byo] = acceptCells(b.accept, b.acceptSrc)
+      extra.push(row([`${id} (accept, branch ${i + 1})`, '(player)', braw, byo, '', '', '', '', `→ ${b.next}`]))
     })
   }
   if (n.type === 'point') extra.push(row([`${id} (accept)`, '(player)', n.accept.join(' / '), '', '', '', '', '', `→ ${n.next}`]))

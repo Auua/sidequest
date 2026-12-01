@@ -1,0 +1,356 @@
+# Day 2, 昼 at the office: 田中先輩 has reviewed the player's pull request (a password-reset mail feature).
+# The player reads the review comments (style: document, with the [MUST]／[IMO]／[nits] prefixes many
+# Japanese dev teams use), says which one must be fixed before merging (typed), replies to the [IMO]
+# comment with cushion words (クッション言葉: ご指摘ありがとうございます、恐れ入りますが…てもよろしいでしょうか),
+# reports the fix (typed), asks for a re-review (お手数ですが), and may ask 田中先輩 for review tips
+# (もしよろしければ〜ていただけませんか).
+# Grammar picked with `npm run vault-suggest` (unused before):
+#   g-nakute-mo-ii (Vなくてもいいです: ③は直さなくてもいいよ／そんなにかしこまらなくてもいいのに)
+#   (〜ちゃう from Day 2's g-te-shimau appears again in must_ok; it is mentioned in the note, not re-taught.)
+# Carried over from day1-office: レビュー, 修正, 承認 (taught again here), and the `tanaka` relationship
+#   (≥2 after day 1's polite greeting, honesty and asking before interrupting → a warmer opening).
+# 田中先輩 speaks casual-polite to the player (a junior); the player speaks です／ます and calls them 田中さん.
+# Relationships: tanaka (the tone of the review reply, the re-review request and asking for tips).
+# Flags later quests may read:
+#   asked_tanaka_review_tips: the player asked 田中先輩 for review tips; 田中先輩 suggested talking over
+#                             lunch some day (day3-ramen may pick it up)
+# Etiquette points: replying to a review with thanks first and a softened question instead of a flat
+# "I won't"; not pushing a reviewer to approve; です／ます and a cushion word when asking a 先輩 a favour.
+id: day2-code-review
+title: 昼・コードレビュー
+review: ai-checked
+start: arrive
+readings:
+  # kuromoji splits these; merge them so the popup and review card show the whole word.
+  午前中: ごぜんちゅう
+  有効期限: ゆうこうきげん
+  期限切れ: きげんぎれ
+  再設定: さいせってい
+  再レビュー: さいれびゅー
+  要修正: ようしゅうせい
+  一つ目: ひとつめ
+  行目: ぎょうめ
+  昨日の今日: きのうのきょう
+  ４２: よんじゅうに
+  ５８: ごじゅうはち
+  １２: じゅうに
+  一番上: いちばんうえ   # read いちばんじょう otherwise
+  お手数: おてすう       # read おてかず otherwise
+  トークン: とーくん     # kuromoji splits ト＋クン
+  # Latin tokens: kuromoji turns them into broken kana (IMO → いも, MUST → むst); give the spoken readings.
+  MUST: ますと
+  IMO: あいえむおー
+  nits: にっつ
+  url: ゆーあーるえる
+  resetUrl: りせっとゆーあーるえる
+  # validate then warns "not in dictionary" for ①–④, 214, ４２, ５８, 行目, MUST, IMO, OK (comments, which_must,
+  # must_ok, reply_imo, reply_ok, fixing, approve, merge) and 直せる (tanaka_check): expected. JMdict has no entries
+  # for numbers, circled numbers, these Latin labels or the potential form 直せる; the readings are right
+  # (checked in the export), only the popup is missing. None of them is a teach word.
+  # "1" (which_must answers 1番／1つ目) is the same case. "かしこまる" (reply_ok, offer note) is written in kana
+  # and the dictionary only lists it under 畏まる; its card uses the authored gloss under `senses:` (checked in
+  # the export), only the popup in the offer note is missing.
+senses:
+  恐れ入る: { id: 1236680, sense: 1 }   # "to be sorry; to beg someone's pardon" (ai-review 2026-11-30 #1: a wrong id showed 合いの戸)
+  かしこまる: { gloss: "to be formal and stiff; to stand on ceremony" }   # JMdict's only sense is "to obey respectfully; to sit up straight"
+nodes:
+  arrive:
+    type: line
+    text: 午前中に出したプルリクに、田中先輩からレビューが返ってきた。
+    source: authored
+    hints:
+      ja: 朝に出したプルリクを、田中先輩がチェックしてくれました。
+      note: 「午前中」＝朝から１２時まで。「プルリク」＝プルリクエスト（コードの変更を見てもらうためのお願い）。「レビューが返ってくる」＝チェックした結果が来る。
+      en: Tanaka-senpai's review came back on the pull request I opened this morning.
+    teach: { words: [午前中, レビュー] }
+    next: tanaka_gate
+
+  # Reads day1-office: a polite greeting, owning up and asking before interrupting give tanaka ≥ 2.
+  tanaka_gate:
+    type: branch
+    if: { relationship: tanaka, gte: 2 }
+    then: tanaka_warm
+    else: tanaka_plain
+
+  tanaka_warm:
+    type: line
+    speaker: tanaka
+    text: '{player}さん、プルリク見たよ。昨日の今日で、もうテストまでちゃんと書いてあるんだ。いいね。コメントをいくつか付けたから、見ておいて。'
+    source: authored
+    hints:
+      ja: プルリクを見ました。昨日は大変だったのに、テストも書いてあって、いいです。コメントを書いたので、読んでください。
+      note: 「昨日の今日」＝昨日のことがあったばかりの今日。「〜まで」＝ここでは、そこまでしてあるとは思わなかった、という気持ち。「見ておいて」＝「見ておいてね」（くだけたお願い）。
+      en: Hey, I looked at your pull request. Only a day after yesterday, and you've already got proper tests in there. Nice. I left a few comments, so take a look.
+    teach: { words: [コメント] }
+    next: comments
+
+  tanaka_plain:
+    type: line
+    speaker: tanaka
+    text: '{player}さん、プルリク見たよ。コメントをいくつか付けたから、確認しておいてね。'
+    source: authored
+    hints:
+      ja: プルリクを見ました。コメントを書いたので、読んでください。
+      note: 「コメントを付ける」＝コードの気になる所に、意見を書く。「確認しておいて」＝見ておいてください（くだけたお願い）。
+      en: Hey, I looked at your pull request. I left a few comments, so have a look.
+    teach: { words: [コメント] }
+    next: comments
+
+  comments:
+    type: line
+    style: document
+    text: |-
+      【プルリクエスト #214】パスワード再設定メールの送信機能を追加
+      レビュアー：田中　結果：要修正
+      ① ４２行目［MUST］
+      トークンの有効期限をチェックしていないため、古いリンクからでもパスワードを再設定できてしまいます。セキュリティ上のバグなので、お手数ですが、マージ前に修正をお願いします。
+      ② ５８行目［IMO］
+      この関数は少し長いので、メールを送る部分は別の関数に分けたほうが読みやすいと思います。
+      ③ １２行目［nits］
+      細かいですが、変数名は「url」より「resetUrl」にするのはいかがでしょうか。対応は任意です。
+      ④ 全体
+      テストまで書いてくれてありがとうございます！ 修正が終わったら、再レビューを依頼してください。
+    source: authored
+    hints:
+      ja: ①古いリンクでもパスワードを変えられます。これはバグです。マージの前に直してください。②関数が長いので、分けたほうがいいと思います。③変数の名前は、変えても変えなくてもいいです。④テスト、ありがとう。直したら、もう一度見せてください。
+      note: ［MUST］＝必ず直すもの。［IMO］＝「私の意見では」（直すかどうかは相談）。［nits］＝とても細かいこと（直さなくてもいい）。「有効期限」＝使える期間の終わり。「〜たほうがいいと思います」「〜はいかがでしょうか」は、やわらかい提案の言い方です。「任意」＝してもしなくてもいい。「お手数ですが」＝手間をかけるお願いの前につける言葉。
+      en: "[Pull request #214] Add sending the password-reset mail / Reviewer: Tanaka, Result: changes needed / ① line 42 [MUST]: The token's expiry isn't checked, so the password can be reset even from an old link. It's a security bug, so sorry for the trouble, but please fix it before merging. / ② line 58 [IMO]: This function is a bit long; I think it would read better with the mail-sending part split into its own function. / ③ line 12 [nits]: A small thing, but how about naming the variable resetUrl rather than url? Optional. / ④ Overall: Thanks for writing tests too! When the fix is done, please request a re-review."
+    teach: { words: [有効期限, バグ, 関数, 変数, 任意, お手数] }
+    next: which_must
+
+  # A comprehension question (the comments mark it [MUST]): one right answer, so no branches.
+  which_must:
+    type: input
+    speaker: tanaka
+    text: コメント、読んでくれた？ マージする前に必ず直してほしいのは、どれかわかる？
+    source: authored
+    hints:
+      ja: マージの前に、ぜったい直すコメントはどれですか？［MUST］を見ましょう。
+      note: 「必ず」＝ぜったいに。「〜てほしい」＝相手にしてもらいたい。答えは「①です」「一つ目です」「有効期限のチェックです」のように言えます。
+      en: Did you read the comments? Do you know which one I need you to fix before merging?
+    accept:
+      - 有効期限のチェックです
+      - 有効期限のチェック
+      - 有効期限です
+      - 有効期限
+      - 有効期限のところです
+      - 有効期限のバグです
+      - 有効期限をチェックしていないところです
+      - トークンの有効期限です
+      - トークンの有効期限のチェックです
+      - ①です
+      - ①
+      - ①の有効期限のチェックです
+      - 一つ目です
+      - 一つ目
+      - 一つ目のコメントです
+      - 一つ目の有効期限のチェックです
+      - 最初のです
+      - 最初のコメントです
+      - 一番上のです
+      - MUSTのです
+      - MUSTのやつです
+      - MUSTのコメントです
+      - セキュリティのバグです
+      - はい、①です
+      - はい、一つ目です
+      - はい、有効期限のチェックです
+      - はい、トークンの有効期限です
+      - 古いリンクで再設定できてしまうバグです
+      - ４２行目です
+      - 1つ目です
+      - 1つ目
+      - 1番です
+      - 一番です
+      - 1番目です
+      - 一番目です
+      - 1番のコメントです
+      - ①ですね
+      - 一つ目ですね
+      - 有効期限のチェックですね
+      - トークンのチェックです
+    next: must_ok
+
+  must_ok:
+    type: line
+    speaker: tanaka
+    text: そう、①ね。古いリンクでパスワードを変えられちゃうと、まずいからね。③は好みの問題だから、直さなくてもいいよ。
+    source: authored
+    hints:
+      ja: そうです。①は大切です。③は、直しても直さなくても、どちらでもいいです。
+      note: 「〜ちゃう」＝「〜てしまう」の話し言葉（困ること）。「まずい」＝ここでは、よくない、困る。「好みの問題」＝人によって、いいと思うものが違うこと。「直さなくてもいい」＝直す必要はない。
+      en: Right, number one. It would be bad if someone could change a password with an old link. Number three is just a matter of taste, so you don't have to change it.
+    teach: { words: [好み], grammar: [g-nakute-mo-ii] }
+    next: reply_imo
+
+  reply_imo:
+    type: choice
+    text: ②のコメントには、どう返信しよう？ 関数を分けると、ほかのファイルにも影響が出そうだ。
+    source: authored
+    hints:
+      ja: ②は意見です。今回は直さないで、あとで別にやりたいです。ていねいに、やわらかく返事を書きましょう。
+      note: レビューへの返信では、まず「ご指摘ありがとうございます」とお礼を言います。ちがう考えを伝える時や、お願い・相談をする時は、「恐れ入りますが」「申し訳ないのですが」などのクッション言葉を前につけて、「〜てもよろしいでしょうか」と質問の形にすると、やわらかくなります。
+      en: How should I reply to comment ②? Splitting the function looks like it would affect other files too.
+    # 指摘 and 恐れ入る are only in the option; 恐れ入る is taught on reply_ok, whose text quotes it (R22).
+    teach: { words: [返信] }
+    options:
+      - text: ご指摘ありがとうございます。恐れ入りますが、ほかのファイルにも影響が出そうなので、関数の分割は別のプルリクで対応してもよろしいでしょうか。
+        en: Thank you for pointing this out. I'm sorry to ask, but since it looks like it would affect other files too, would it be all right to split the function in a separate pull request?
+        next: reply_ok
+        effects: { relationships: { tanaka: 1 } }
+      - text: 分けなくても読めると思うので、このままにします。
+        en: I think it's readable without splitting it, so I'll leave it as it is.
+        next: reply_imo
+        effects: { relationships: { tanaka: -1 } }
+        etiquette:
+          ja: 先輩の意見に、自分の考えだけ書いて「このままにします」と決めてしまうと、冷たく聞こえます。まずお礼を言い、「恐れ入りますが」などのクッション言葉をつけて、「〜てもよろしいでしょうか」と相談の形にしましょう。
+          en: Answering a senior's suggestion with only your own view and "I'll leave it as it is" sounds cold. Thank them first, add a cushion word such as 恐れ入りますが, and make it a question (〜てもよろしいでしょうか).
+      - text: IMOなので、対応しません。
+        en: It's only IMO, so I won't do it.
+        next: reply_imo
+        effects: { relationships: { tanaka: -1 } }
+        etiquette:
+          ja: ［IMO］は「直すかどうかは相談しましょう」という意味ですが、理由も書かずに「対応しません」とだけ返すと、失礼に聞こえます。お礼と理由を書いて、どうしたいかを相談しましょう。
+          en: "[IMO] means the change is open for discussion, but replying only \"I won't do it\" with no reason sounds rude. Say thanks, give your reason, and propose what you'd like to do."
+
+  reply_ok:
+    type: line
+    speaker: tanaka
+    text: 返信見たよ。「恐れ入りますが」なんて、そんなにかしこまらなくてもいいのに。②は別のプルリクで大丈夫。チケットだけ切っておいてね。
+    source: authored
+    hints:
+      ja: 返事を読みました。そんなにていねいにしなくてもいいです。②は、あとで別のプルリクでいいです。
+      note: 「かしこまる」＝とてもていねいに、かたくなる。「〜のに」＝ここでは、そうしなくてもよかった、という気持ち。書いた文では「恐れ入りますが」はよく使われる、ていねいな言い方で、失礼ではありません。社内の先輩には「すみませんが」「申し訳ないのですが」くらいで十分です。「恐れ入りますが」はお客様や目上の人へのメールでよく使います。「チケットを切る」＝やることをタスク管理のツールに登録する（IT業界の言い方）。
+      en: I saw your reply. "I'm sorry to ask, but" — you don't have to be so formal with me. Doing ② in a separate pull request is fine. Just open a ticket for it.
+    teach: { words: [恐れ入る, かしこまる, チケット] }
+    next: fixing
+
+  fixing:
+    type: line
+    text: ①の有効期限のチェックを追加して、期限切れのリンクを試すテストも書いた。テストは全部通った。
+    source: authored
+    hints:
+      ja: ①を直しました。古いリンクのテストも書きました。テストは全部うまくいきました。
+      note: 「追加する」＝足す。「期限切れ」＝有効期限がすぎたこと。「テストが通る」＝テストが成功する。
+      en: I added the expiry check for ①, and wrote a test that tries an expired link too. All the tests passed.
+    teach: { words: [追加, 期限切れ] }
+    next: tanaka_check
+
+  # The fix is done (fixing), so "not yet" is not a natural answer here: no branches.
+  tanaka_check:
+    type: input
+    speaker: tanaka
+    text: どう？ 有効期限のほう、直せた？
+    source: authored
+    hints:
+      ja: 有効期限のバグは、直りましたか？ 「はい」と答えましょう。
+      note: 「直せた」＝直すことができた（「直せる」の過去形）。答えは「はい、直しました」「はい、修正しました」などです。
+      en: How's it going? Did you manage to fix the expiry thing?
+    accept:
+      - はい、大丈夫です
+      - はい、なんとか
+      - はい、さっき直しました
+      - はい、テストも追加しました
+      - はい、直して、テストも書きました
+      - はい、修正して、テストも書きました
+      - はい、テストも通りました
+      - はい、直しました。テストも書きました
+      - はい、修正しました。テストも追加しました
+      - はい
+      - 修正して、テストも追加しました
+      - 対応済みです
+      - 修正しておきました
+      - 直しておきました
+      - 直しました。テストも通りました
+      - prefix: [はい、, '']
+        core: [修正しました, 直しました, 直せました, 修正できました, できました, 終わりました, ちょうど終わったところです, 今終わりました, 直りました, 対応しました,
+          修正済みです]
+    next: ask_rereview
+
+  ask_rereview:
+    type: choice
+    text: 再レビューも、お願いしなきゃ。
+    source: authored
+    hints:
+      ja: もう一度チェックしてもらいたいです。先輩の時間を使ってもらうので、ていねいにお願いしましょう。
+      note: 「お手数ですが」＝相手に手間をかけるお願いの前につけるクッション言葉。「〜ていただけますか」は「〜てください」よりやわらかいお願いです。「〜なきゃ」＝「〜なければ（ならない）」の話し言葉。
+      en: I need to ask for a re-review, too.
+    options:
+      - text: お手数ですが、もう一度見ていただけますか。
+        en: Sorry for the trouble, but could you take another look?
+        next: approve
+        effects: { relationships: { tanaka: 1 } }
+      - text: お手数ですが、お時間のある時に再レビューをお願いします。
+        en: Sorry for the trouble, but please re-review it when you have time.
+        next: approve
+        effects: { relationships: { tanaka: 1 } }
+      - text: じゃあ、すぐ承認してください。
+        en: Okay, then approve it right away, please.
+        next: ask_rereview
+        effects: { relationships: { tanaka: -1 } }
+        etiquette:
+          ja: 「すぐ承認してください」は命令のように聞こえますし、レビューする人を急がせてしまいます。承認するかどうかを決めるのは、レビューする人です。「お手数ですが、もう一度見ていただけますか」とお願いしましょう。
+          en: すぐ承認してください sounds like an order and rushes the reviewer, and whether to approve is the reviewer's call. Ask お手数ですが、もう一度見ていただけますか instead.
+
+  approve:
+    type: line
+    speaker: tanaka
+    text: うん、いいよ。……期限切れのテストもあるし、修正、大丈夫そうだね。承認したから、マージしていいよ。
+    source: authored
+    hints:
+      ja: もう一度見ました。テストもあるし、問題ありません。OKを出したので、マージしてください。
+      note: 「〜し」＝理由をならべる言い方。「〜そう」＝見たところ〜のようだ。「承認」＝いいと認めること。「マージ」＝変更を、元のコードに合わせること。
+      en: Sure. ...There's a test for expired links too, so the fix looks fine. I've approved it, so go ahead and merge.
+    teach: { words: [修正, 承認, マージ] }
+    next: offer
+
+  offer:
+    type: choice
+    text: 田中先輩のレビューは、いつも的確だ。せっかくだから、コツを聞いてみようかな。
+    source: authored
+    hints:
+      ja: 先輩のレビューは、いつもいいところを見ています。レビューのやり方を、教えてもらいたいです。
+      note: 「的確」＝ぴったり合っていて、正しい。「せっかくだから」＝いい機会だから。先輩にお願いする時は「もしよろしければ」をつけて、「〜ていただけませんか」と聞くと、ていねいです。
+      en: Tanaka-senpai's reviews are always spot on. While I have the chance, maybe I should ask for some tips.
+    # よろしい is only in the option (R22); the note explains もしよろしければ.
+    teach: { words: [的確, コツ] }
+    options:
+      - text: 田中さん、もしよろしければ、今度、レビューで気をつけていることを教えていただけませんか。
+        en: Tanaka-san, if it's all right with you, could you tell me some time what you look out for in reviews?
+        next: tanaka_tips
+        effects: { relationships: { tanaka: 1 }, flags: { asked_tanaka_review_tips: true } }
+      - text: 田中さん、今度レビューのコツ教えてよ。
+        en: Tanaka-san, teach me your review tricks sometime.
+        next: offer
+        effects: { relationships: { tanaka: -1 } }
+        etiquette:
+          ja: 先輩に「教えてよ」は、くだけすぎです。仲がよくても、職場の先輩には「です・ます」で話します。「かしこまらなくていい」と言われても、タメ口でいいという意味ではありません。お願いする時は「もしよろしければ」「〜ていただけませんか」のように、やわらかくしましょう。
+          en: 教えてよ is too casual for a senior colleague. Even if you get along, speak です／ます to a 先輩 at work, and soften a favour with もしよろしければ and 〜ていただけませんか.
+      - text: （忙しそうだから、また今度にしよう）
+        en: (They look busy, so I'll ask another time.)
+        next: merge
+
+  tanaka_tips:
+    type: line
+    speaker: tanaka
+    text: もちろん。じゃあ、今度お昼でも食べながら話そうか。
+    source: authored
+    hints:
+      ja: いいですよ。今度、昼ご飯を食べながら話しましょう。
+      note: 「〜でも」＝ここでは、例えば〜など（軽くさそう言い方）。「〜ながら」＝二つのことを同時にする。「話そうか」＝「話しましょうか」のくだけた言い方。
+      en: Of course. Let's talk about it over lunch sometime, then.
+    next: merge
+
+  merge:
+    type: line
+    text: プルリクをマージして、②のチケットも切った。昨日とは違って、今日は落ち着いて仕事ができた。
+    source: authored
+    hints:
+      ja: マージしました。②のタスクも登録しました。今日は、あわてないで仕事ができました。
+      note: 「〜とは違って」＝〜と比べて、同じではなく。「落ち着く」＝あわてないで、静かな気持ちでいる。
+      en: I merged the pull request and opened the ticket for ② too. Unlike yesterday, I could work calmly today.
+    teach: { words: [落ち着く] }
+    next: done
+
+  done:
+    type: end

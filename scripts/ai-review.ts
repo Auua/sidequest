@@ -46,8 +46,14 @@ try {
     async (model) => {
       const req = buildRequest(model, reviewingMd, questMd)
       const id = budget.begin(model, req.input.length + req.system_instruction.length + JSON.stringify(req.response_format).length)
-      // If create() throws, the estimated entry written by begin() stays in the ledger (conservative).
-      const res = await ai.interactions.create(req, { timeout_ms: TIMEOUT_MS })
+      // If create() throws: a 4xx rejection is not billed and is settled to $0; a timeout, network error or 5xx keeps the estimate from begin().
+      let res
+      try {
+        res = await ai.interactions.create(req, { timeout_ms: TIMEOUT_MS })
+      } catch (e) {
+        budget.fail(id, e)
+        throw e
+      }
       budget.settle(id, usageOf(res))
       return interactionText(res)
     },

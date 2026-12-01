@@ -1,0 +1,367 @@
+# Day 3, 夕方 at home (Wednesday, early December 2026): the family group LINE (presentation: phone).
+# 母 (`mama`) asks when she is coming home for 年末年始. The calendar: work runs to Monday 28 December
+# (仕事納め), the holiday is Tuesday 29 December to Sunday 3 January, work starts again Monday 4 January.
+# 父 (literal label) answers in the group with a one-word 了解。 Mother's speech: warm, plain casual
+# (〜ね, 〜でしょ, 〜じゃない, ありがと), not stereotyped; the player answers in plain casual family speech.
+# いつ帰ってくるの？ (typed): every realistic date is accepted and branches: 29日 (main), 28日 after work,
+# 30日／31日／New Year's Day (late, misses the 大掃除), "not decided yet". 〜しといてね: 母 asks her to book the
+# shinkansen ticket early (typed reply 予約しとく／取っとく／買っとく; "already booked" is a branch, except after
+# she has just said the date or time isn't settled: then 母 asks through `request_open`, which has no such branch).
+# 28日 (after work, arriving late) skips the arrival-time question: 母 asks her to message from the train instead.
+# Uchi/soto (the etiquette point): 母 calls herself お母さん to her daughter; when the player says how she will
+# ask her 先輩 for 4 January off, quoting her mother as 『実家のお母さんに…』 to a colleague is the slip (→ 『実家の母に…』).
+# Both non-slip paths end on a line from 母 that teaches 母 and the uchi/soto note. The closing typed reply
+# drills お母さん as the in-family word (お母さんも気をつけてね).
+# Grammar picked with `npm run vault-suggest`:
+#   g-te-oku (〜ておく／〜とく: 予約しといてね; new note, linked to the vault's Vておきます note)
+#   g-yotei  (V予定: 何時ごろ着く予定？; new note, linked to the vault's V予定です note)
+#   plus g-uchi-soto-family (母／お母さん; new note, no vault note fits, so unlinked)
+# Carried over: スタンプ (day1-line, day2-date-plan), 了解 (day2-date-plan), 楽しみ (day1-line, day2-date-plan),
+# taught again here.
+# Reads no flags. Relationships, flags later quests may read: none.
+# validate warnings kept: "LINE" (the app's name, reading fixed to らいん, as in day1-line) and the potential
+# form "帰れる" (accepted answer 29日には帰れる), which JMdict lists only under 帰る. Furigana is correct for both.
+id: day3-family-line
+title: 夕方・家族LINE
+review: ai-checked
+presentation: phone
+start: stamp_in
+readings:
+  # kuromoji splits or misreads these; merge them so the popup and review card show the whole word.
+  年末年始: ねんまつねんし
+  仕事納め: しごとおさめ
+  大掃除: おおそうじ
+  LINE: らいん          # read ぃね otherwise (as in day1-line)
+  １２月: じゅうにがつ
+  12月: じゅうにがつ
+  ２８日: にじゅうはちにち
+  28日: にじゅうはちにち
+  ２９日: にじゅうくにち
+  29日: にじゅうくにち
+  ３０日: さんじゅうにち
+  30日: さんじゅうにち
+  ３１日: さんじゅういちにち
+  31日: さんじゅういちにち
+  １月: いちがつ
+  ３日: みっか
+  ４日: よっか
+  １日: ついたち
+  ２日: ふつか
+  元日: がんじつ
+  元旦: がんたん
+  4日: よっか
+  一日: いちにち        # もう一日: a day's length, not ついたち
+  社会人: しゃかいじん  # split as 社会／人 otherwise
+  笑: わら              # （笑） in chat is read わら (read えみ otherwise)
+  午前中: ごぜんちゅう  # read ごぜんなか otherwise
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  了解: { id: 1553310, sense: 2 }     # 了解。: "OK, roger", as in day2-date-plan
+  大掃除: 1414390                     # おおそうじ "major cleanup" (the year-end clean)
+  迎える: { id: 1253190, sense: 1 }   # 迎えに行く: "to go out to meet" (kuromoji takes 迎え as the verb 迎える)
+nodes:
+  stamp_in:
+    type: line
+    speaker: mama
+    text: （「おつかれさま」とお辞儀するネコのスタンプ）
+    source: authored
+    hints:
+      ja: 家族のグループLINEに、母からスタンプが来ました。
+      note: 「スタンプ」＝LINEで送る、大きな絵。「お辞儀する」＝頭を下げてあいさつする。「おつかれさま」は、仕事が終わった人へのあいさつです。
+      en: (A sticker of a cat bowing, saying "Good work today")
+    teach: { words: [スタンプ] }
+    next: plan_intro
+
+  plan_intro:
+    type: line
+    speaker: mama
+    text: もう１２月だね。年末年始の予定、そろそろ決めないとね。
+    source: authored
+    hints:
+      ja: もう１２月です。年の終わりと新しい年の始めの予定を、もうすぐ決めなければいけません。
+      note: 「年末年始」＝年の終わりと年の始め（だいたい１２月の終わりから１月３日ごろ）。「予定」＝これからすることで、もう決まっていること。「決めないと」は「決めないといけない」の短い言い方です。
+      en: It's December already. We should start sorting out the plans for New Year's.
+    teach: { words: [年末年始, 予定] }
+    next: ask_when
+
+  # Four directions, all accepted: 29日 (→ when_29), 28日 after work (→ when_28), 30日／31日／元日 (→ when_late),
+  # not decided yet (→ when_unsure). Bare うん／はい answer nothing and are in no list.
+  ask_when:
+    type: input
+    speaker: mama
+    text: いつ帰ってくるの？
+    source: tatoeba:228677
+    hints:
+      ja: 実家に、何日に帰りますか？と聞いています。会社の休みは１２月２９日（火）から１月３日（日）までです。「２９日に帰るよ」のように、日にちで答えましょう。
+      note: 「帰ってくる」＝ここ（実家）に帰って来る。母から見た言い方です。答えは「２９日かな」「２９日に帰る予定」のように短くていいです。
+      en: When are you coming home?
+    accept:
+      - prefix: ['', １２月, たぶん, 今年は, 年末は, 今のところ]
+        core: [２９日, ２９日に帰る, ２９日に帰るよ, ２９日かな, ２９日だよ, ２９日の予定, ２９日に帰る予定, ２９日に帰るつもり, ２９日のつもり, ２９日に帰ろうと思う, ２９日になると思う, ２９日になりそう, ２９日に帰るね, ２９日に帰る予定だよ, ２９日の予定だよ, ２９日に帰ろうかな, ２９日に帰ろうと思ってる, ２９日の朝, ２９日の朝に帰る, ２９日の午前中, ２９日のお昼ごろ, ２９日の夕方, ２９日の夕方に帰る, ２９日の夜, ２９日の夜に帰る, ２９日から, ２９日から帰る, ２９日には帰れる, ２９日には帰るよ, ２９日に帰ります, ２９日に帰る予定です, ２９日に行く, ２９日に行くね]
+    next: when_29
+    branches:
+      - accept:
+          - prefix: ['', １２月, たぶん, 今年は, 年末は, 今のところ]
+            core: [２８日, ２８日に帰る, ２８日に帰るよ, ２８日かな, ２８日だよ, ２８日の予定, ２８日に帰る予定, ２８日に帰るつもり, ２８日のつもり, ２８日に帰ろうと思う, ２８日になると思う, ２８日になりそう, ２８日の夜, ２８日の夜に帰る, ２８日の夜かな, ２８日の夜に帰る予定, ２８日の夜に帰るつもり, ２８日の仕事のあと, ２８日、仕事終わってから, ２８日の仕事が終わってから]
+        next: when_28
+      - accept:
+          - prefix: ['', １２月, たぶん, 今年は, 年末は, 今のところ, ごめん、]
+            core: [３０日, ３０日に帰る, ３０日に帰るよ, ３０日かな, ３０日だよ, ３０日の予定, ３０日に帰る予定, ３０日に帰るつもり, ３０日のつもり, ３０日に帰ろうと思う, ３０日になると思う, ３０日になりそう, ３１日, ３１日に帰る, ３１日に帰るよ, ３１日かな, ３１日だよ, ３１日の予定, ３１日に帰る予定, ３１日に帰るつもり, ３１日のつもり, ３１日に帰ろうと思う, ３１日になると思う, ３１日になりそう, 大晦日, 大晦日に帰る, 大晦日かな]
+          # New Year's Day and after: no 12月／年末は prefix.
+          - prefix: ['', たぶん, 今年は, ごめん、, 今のところ]
+            core: [元日, 元日に帰る, 元日かな, 元旦, 元旦に帰る, 元旦かな, お正月, お正月に帰る, お正月かな, １月１日, １月１日に帰る, １月１日かな, １月２日, １月２日に帰る, １月２日かな]
+        next: when_late
+      - accept:
+          - prefix: ['', うーん、, ごめん、, それが、]
+            core: [まだわからない, まだわかんない, まだ決めてない, まだ決まってない, まだ決まってないんだ, まだ未定, 未定, わからない, 決まったら連絡する, 決まったら連絡するね, 決まったら連絡するよ, 決まったら言うね, まだ考え中, 今考えてる, 仕事次第かな, 仕事次第]
+        next: when_unsure
+
+  when_29:
+    type: line
+    speaker: mama
+    text: ２９日ね。よかった、大掃除に間に合うね。
+    source: authored
+    hints:
+      ja: ２９日に帰るのですね。よかったです。家の大きな掃除の日に間に合います。
+      note: 「大掃除」＝年末に、家じゅうをきれいにする大きな掃除。「間に合う」＝決まった時間に遅れない。
+      en: The 29th, then. Good, you'll be in time for the big end-of-year clean.
+    teach: { words: [大掃除, 間に合う] }
+    next: dad_ok
+
+  when_28:
+    type: line
+    speaker: mama
+    text: ２８日って仕事納めでしょ？ 仕事のあとに来るなら、着くの遅くなるね。駅まで迎えに行くから、新幹線に乗ったら連絡してね。
+    source: authored
+    hints:
+      ja: ２８日は、今年最後の仕事の日ですね。仕事が終わってから来ると、着くのが夜遅くなります。母が駅まで来てくれるので、新幹線に乗ったら知らせてください。
+      note: 「仕事納め」＝その年の最後の仕事の日。「〜でしょ？」＝「〜ですよね？」のくだけた言い方。「着くの」＝「着くのが」（話し言葉で「が」が落ちています）。「迎えに行く」＝来る人を待って、会いに行く。
+      en: The 28th is your last workday of the year, isn't it? If you come after work, you'll get here late. I'll pick you up at the station, so message me once you're on the shinkansen.
+    teach: { words: [仕事納め, 迎える] }
+    next: dad_ok_28
+
+  when_late:
+    type: line
+    speaker: mama
+    text: えー、そんなに遅いの？ 大掃除、手伝ってほしかったのに。まあ、そっちも色々あるもんね。
+    source: authored
+    hints:
+      ja: そんなに遅い日なのですか？ 家の大きな掃除を手伝ってほしかったです。でも、そちらにもいろいろ事情がありますね。
+      note: 「大掃除」＝年末に、家じゅうをきれいにする大きな掃除。「〜てほしかったのに」＝してほしかったけれど、できなくて少し残念。「色々ある」＝いろいろな事情がある。「〜もんね」＝「〜からね」のくだけた言い方で、理由をわかってあげる感じです。
+      en: Aw, that late? I was hoping you'd help with the big clean. Oh well, you've got your own things going on.
+    teach: { words: [大掃除] }
+    next: dad_ok
+
+  when_unsure:
+    type: line
+    speaker: mama
+    text: そっか。決まったら早めに教えてね。
+    source: authored
+    hints:
+      ja: わかりました。帰る日が決まったら、なるべく早く教えてください。
+      note: 「早めに」＝少し早く、時間に余裕があるうちに。「〜め」は「少し〜のほう」（早め、遅め、多め）。
+      en: I see. Let me know early once you've decided.
+    teach: { words: [早め] }
+    next: request_open
+
+  dad_ok:
+    type: line
+    speaker: 父
+    text: 了解。
+    source: tatoeba:762125
+    hints:
+      ja: 父も家族LINEを読んでいて、「わかった」と返しました。
+      note: 「了解」＝わかった。家族や友だちとの短い返事によく使います。目上の人や仕事の相手には「承知しました」のほうが安心です。
+      en: Got it.
+    teach: { words: [了解] }
+    next: arrive_q
+
+  # The same 了解。 on the 28日 path, which skips the arrival-time question (she arrives late at night).
+  dad_ok_28:
+    type: line
+    speaker: 父
+    text: 了解。
+    source: tatoeba:762125
+    hints:
+      ja: 父も家族LINEを読んでいて、「わかった」と返しました。
+      note: 「了解」＝わかった。家族や友だちとの短い返事によく使います。目上の人や仕事の相手には「承知しました」のほうが安心です。
+      en: Got it.
+    teach: { words: [了解] }
+    next: request
+
+  arrive_q:
+    type: choice
+    speaker: mama
+    text: 何時ごろ着く予定？
+    source: authored
+    hints:
+      ja: 何時ぐらいに、こちらに着きますか？と聞いています。
+      note: 「着く予定」＝着くことになっている時間（予定）。「動詞の辞書形＋予定」で、決まっていることを言います。話し言葉では「です」がなくてもいいです。
+      en: Around what time do you think you'll get here?
+    teach: { words: [着く], grammar: [g-yotei] }
+    options:
+      - text: お昼ごろには着く予定。
+        en: I should get there around midday.
+        next: arrive_ok
+      - text: 夕方になると思う。
+        en: Probably in the evening.
+        next: arrive_ok
+      - text: まだはっきりしない。決まったら連絡するね。
+        en: It's not clear yet. I'll let you know once it's settled.
+        next: arrive_later
+
+  arrive_ok:
+    type: line
+    speaker: mama
+    text: わかった。駅まで迎えに行くから、新幹線に乗ったら連絡してね。
+    source: authored
+    hints:
+      ja: わかりました。母が駅まで来てくれます。新幹線に乗ったら、知らせてください。
+      note: 「迎えに行く」＝来る人を待って、会いに行く。「連絡する」＝メッセージや電話で知らせる。
+      en: Okay. I'll come and pick you up at the station, so message me once you're on the shinkansen.
+    teach: { words: [迎える, 新幹線, 連絡] }
+    next: request
+
+  arrive_later:
+    type: line
+    speaker: mama
+    text: うん、決まったら教えてね。駅まで迎えに行くから。
+    source: authored
+    hints:
+      ja: 決まったら教えてください。母が駅まで来てくれます。
+      note: 「迎えに行く」＝来る人を待って、会いに行く。「〜から」で文が終わると、「だから教えてね」という理由をあとから足す言い方です。
+      en: Okay, let me know once it's settled. I'll come and pick you up at the station.
+    teach: { words: [迎える] }
+    next: request_open
+
+  # 〜しといてね: the reply has to say she will book it (予約しとく／取っとく／買っとく); "already booked" is a branch.
+  # A bare はーい／わかった／了解 skips the drilled 〜とく and is in no list.
+  request:
+    type: input
+    speaker: mama
+    text: あと、年末は新幹線が混むから、切符、早めに予約しといてね。
+    source: authored
+    hints:
+      ja: 年末は新幹線に乗る人が多いので、切符を早く予約しておいてください、と頼まれました。「わかった、予約しとくね」のように返しましょう。
+      note: 「予約しといて」＝「予約しておいて」の話し言葉。「〜ておく」は、あとのために前もってすること。返事は「予約しとく」「取っとく」（＝取っておく）のように言えます。「切符を取る」＝切符を買う、予約する。
+      en: Also, the shinkansen gets crowded at the end of the year, so book your ticket early, okay?
+    teach: { words: [混む, 切符], grammar: [g-te-oku] }
+    accept:
+      - prefix: ['', うん、, わかった、, はーい、, 了解、, オッケー、, うん、わかった。]
+        core: [予約しとく, 予約しとくね, 予約しとくよ, 予約しておく, 予約しておくね, 早めに予約しとく, 早めに予約しとくね, 明日予約しとく, 今週中に予約しとく, 取っとく, 取っとくね, 取っとくよ, 取っておく, 取っておくね, 取っておくよ, 早めに取っとく, 早めに取っとくね, 明日取っとく, 明日取っとくね, 今週中に取っとく, 今週中に取っとくね, 切符取っとく, 切符取っとくね, 買っとく, 買っとくね, 買っておく, 早めに買っとく, 切符買っとくね]
+    next: stay_q
+    branches:
+      - accept:
+          - prefix: ['', 実は, あ、, 大丈夫、]
+            core: [もう取った, もう取ったよ, もう取ってある, もう取ってあるよ, もう予約した, もう予約したよ, もう予約してある, もう予約してあるよ, 切符はもう取った, 切符はもう取ってある, もう買った, もう買ったよ, もう買ってある, 切符はもう買った]
+        next: already_booked
+
+  # The same request after she has just said the date or time isn't settled: no "already booked" branch,
+  # which would contradict what she just wrote.
+  request_open:
+    type: input
+    speaker: mama
+    text: あと、年末は新幹線が混むから、切符、早めに予約しといてね。
+    source: authored
+    hints:
+      ja: 年末は新幹線に乗る人が多いので、切符を早く予約しておいてください、と頼まれました。「わかった、予約しとくね」のように返しましょう。
+      note: 「予約しといて」＝「予約しておいて」の話し言葉。「〜ておく」は、あとのために前もってすること。返事は「予約しとく」「取っとく」（＝取っておく）のように言えます。「切符を取る」＝切符を買う、予約する。
+      en: Also, the shinkansen gets crowded at the end of the year, so book your ticket early, okay?
+    teach: { words: [混む, 切符], grammar: [g-te-oku] }
+    accept:
+      - prefix: ['', うん、, わかった、, はーい、, 了解、, オッケー、, うん、わかった。]
+        core: [予約しとく, 予約しとくね, 予約しとくよ, 予約しておく, 予約しておくね, 早めに予約しとく, 早めに予約しとくね, 明日予約しとく, 今週中に予約しとく, 取っとく, 取っとくね, 取っとくよ, 取っておく, 取っておくね, 取っておくよ, 早めに取っとく, 早めに取っとくね, 明日取っとく, 明日取っとくね, 今週中に取っとく, 今週中に取っとくね, 切符取っとく, 切符取っとくね, 買っとく, 買っとくね, 買っておく, 早めに買っとく, 切符買っとくね]
+    next: stay_q
+
+  already_booked:
+    type: line
+    speaker: mama
+    text: え、もう取ったの？ さすが、仕事が早いね。
+    source: authored
+    hints:
+      ja: もう切符を買ったのですか？ すごい、早いですね、とほめています。
+      note: 「さすが」＝思ったとおり、やっぱりすごい（ほめる時の言葉）。「仕事が早い」＝することが早い（ここでは仕事ではなく、切符の予約のことを冗談っぽく言っています）。
+      en: Oh, you've already booked it? Impressive, you don't waste any time.
+    teach: { words: [さすが] }
+    next: stay_q
+
+  stay_q:
+    type: choice
+    speaker: mama
+    text: ねえ、４日も休めないの？ お母さん、もう一日ゆっくりしていってほしいな。
+    source: authored
+    hints:
+      ja: １月４日（月）も会社を休めませんか？ 母は、もう一日長く家にいてほしいと思っています。
+      note: 母親は子どもに、自分のことを「お母さん」と言います。「ゆっくりしていく」＝急がないで、のんびり過ごしてから帰る。「〜てほしいな」＝相手にそうしてもらいたい、というやわらかいお願いです。
+      en: Hey, can't you take the 4th off too? I'd love you to stay one more day and take it easy.
+    teach: { words: [お母さん] }
+    options:
+      - text: じゃあ明日、先輩に相談してみる。『実家の母に、もう一日いてほしいと言われていて』って。
+        en: Okay, I'll talk to my senior tomorrow. Something like, "My mother back home has asked me to stay one more day."
+        next: mom_praise
+      - text: じゃあ明日、先輩に相談してみる。『実家のお母さんに、もう一日いてほしいと言われていて』って。
+        en: Okay, I'll talk to my senior tomorrow. Something like, "My mother back home has asked me to stay one more day."
+        next: stay_q
+        etiquette:
+          ja: 家族の中では「お母さん」ですが、会社の人など家族の外の人に自分の母親の話をする時は、「母」と言うのがふつうです。大人が先輩や上司に「お母さんが…」と言うと、子どもっぽく聞こえることが多いです（親しい同僚との雑談なら、あまり気にしない人もいます）。
+          en: Within the family she's お母さん, but when you talk about your own mother to people outside it, such as colleagues, the usual word is 母. An adult saying お母さんが… to a senior or a boss often sounds childish (in casual chat with close colleagues, some people don't mind much).
+      - text: ４日は仕事始めだから、たぶん無理。でも一応、聞いてみるね。
+        en: The 4th is the first workday, so probably not. But I'll ask anyway.
+        next: mom_remind
+
+  mom_praise:
+    type: line
+    speaker: mama
+    text: ありがと。へえ、ちゃんと「母」って言うんだ。社会人らしくなったね（笑）
+    source: authored
+    hints:
+      ja: ありがとう。会社の人には、自分の母親のことを「母」と言いますね。ちゃんと大人らしくなった、と母はうれしそうです。
+      note: 家族と話す時は「お母さん」、会社の人など外の人に自分の母親の話をする時は「母」と言います。「社会人」＝学校を出て、働いている大人。「〜らしい」＝いかにも〜という感じ。
+      en: Thanks. Oh, you say 母 properly, huh. You've become a real working adult (lol).
+    teach: { words: [母, 社会人], grammar: [g-uchi-soto-family] }
+    next: close
+
+  mom_remind:
+    type: line
+    speaker: mama
+    text: うん、ダメ元でいいからね。『お母さんが寂しがってる』って言っといて（笑）……あ、先輩には「母」って言わなきゃね。
+    source: authored
+    hints:
+      ja: だめでもいいので、聞いてみてね。「母がさびしがっている」と言ってね、と冗談を言っています。そして、先輩には自分の母親のことを「母」と言うんだった、と気がつきました。
+      note: 「ダメ元」＝「だめでもともと」。だめでもいいから、やってみる。「寂しがる」＝さびしそうにする。「言っといて」＝「言っておいて」。家族と話す時は「お母さん」、会社の人など外の人に自分の母親の話をする時は「母」と言います。
+      en: Sure, no harm in asking. Tell them your mum's lonely (lol)... oh, to your senior it should be 母, right?
+    teach: { words: [母], grammar: [g-uchi-soto-family] }
+    next: close
+
+  # The in-family side of uchi/soto: back to her mother she says お母さん. 母も気をつけてね (the outside word,
+  # said to her own mother) and a bare ありがとう／はーい are in no list.
+  close:
+    type: input
+    speaker: mama
+    text: じゃあ、楽しみに待ってるね。寒くなってきたから、風邪ひかないようにね。
+    source: authored
+    hints:
+      ja: 母は、帰ってくるのを楽しみにしています。寒いので、病気にならないように気をつけてね、と言っています。「お母さんも気をつけてね」と返しましょう。
+      note: 「楽しみに待つ」＝その日が来るのを、うれしく待つ。「風邪をひく」＝風邪の病気になる（話し言葉では「を」が落ちます）。家族の中なので、母親には「お母さん」と呼びかけます。
+      en: Well, I'm looking forward to it. It's getting cold, so don't catch a cold.
+    teach: { words: [楽しみ, 風邪] }
+    accept:
+      - prefix: ['', うん、, ありがとう、, うん、ありがとう。, ありがと、, 気をつけるね、, うん、気をつけるね。, ありがとう、気をつけるね。, うん、気をつける。, 楽しみにしてるね。, 私も楽しみにしてる。]
+        core: [お母さんもね, お母さんも気をつけてね, お母さんも風邪ひかないでね, お母さんも風邪ひかないようにね, お母さんも風邪に気をつけてね, お母さんも体に気をつけてね, お母さんも暖かくしてね, お母さんも無理しないでね, お母さんたちもね, お母さんたちも気をつけてね, お母さんもお父さんもね, お母さんもお父さんも気をつけてね, お父さんとお母さんも気をつけてね, 母さんもね, 母さんも気をつけてね, 母さんも風邪ひかないでね, ママもね, ママも気をつけてね, ママも風邪ひかないでね, ママも体に気をつけてね]
+      - お母さんもね、私も楽しみ
+      - 私も楽しみ、お母さんも気をつけてね
+    next: stamp_out
+
+  stamp_out:
+    type: line
+    speaker: mama
+    text: （「またね」と手をふるネコのスタンプ）
+    source: authored
+    hints:
+      ja: 母から、「またね」のスタンプが来ました。
+      note: 「またね」＝また会おう、という、くだけた別れのあいさつ。「手をふる」＝手を左右に動かす。
+      en: (A sticker of a cat waving, saying "Talk soon")
+    next: done
+
+  done:
+    type: end

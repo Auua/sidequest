@@ -14,6 +14,38 @@ beforeAll(async () => {
   quest = await compileFixture(readFixture('runner'))
 }, 60000)
 
+describe('practice events', () => {
+  const teaching = async () => {
+    const q = await compileFixture(readFixture('runner').replace('    accept: [大丈夫です, いいえ、大丈夫です]', '    teach: { words: [大丈夫] }\n    accept: [大丈夫です, いいえ、大丈夫です]'))
+    return new QuestRunner({ ...q, start: 'ask' }, fresh())
+  }
+  const practice = (r: QuestRunner) => r.drainEvents().filter((e) => e.type === 'practice')
+
+  it('a wrong typed answer on a node with teach ids emits one practice/wrong event', async () => {
+    const r = await teaching()
+    r.drainEvents()
+    r.submit('ちがう')
+    const ev = practice(r)
+    expect(ev).toHaveLength(1)
+    expect(ev[0]).toMatchObject({ type: 'practice', kind: 'wrong', ids: ['word:大丈夫'], questId: 'fixture-runner', en: 'Do you need a bag?' })
+    expect(ev[0]?.sentence.raw).toBe('袋はご利用ですか？')
+  })
+
+  it('a hint step emits practice/hint, once per step that raises the level', async () => {
+    const r = await teaching()
+    r.drainEvents()
+    for (let i = 0; i < 5; i++) r.requestHint()
+    expect(practice(r).map((e) => (e as { kind: string }).kind)).toEqual(['hint', 'hint', 'hint'])
+  })
+
+  it('a node without teach ids emits none', () => {
+    const r = at('ask')
+    r.submit('ちがう')
+    r.requestHint()
+    expect(practice(r)).toEqual([])
+  })
+})
+
 describe('QuestRunner', () => {
   it('line -> advance -> next', () => {
     const r = runner()

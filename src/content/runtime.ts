@@ -30,3 +30,6 @@ export const loadGrammar = async (): Promise<CompiledGrammar> => (await getJson<
 
 /** Dictionary entries for the grammar notes' example words; merged into each quest's dict at play time. */
 export const loadGrammarDict = async (): Promise<QuestDict> => (await getJson<QuestDict>('grammar-dict.json')) ?? {}
+
+/** Teach id → vault note id (`grammar:<gid>` / `word:<base>`); empty when the build had no vault. */
+export const loadVaultLinks = async (): Promise<Record<string, string>> => (await getJson<Record<string, string>>('vault-links.json')) ?? {}

@@ -13,6 +13,8 @@ import { Srs } from '../src/srs/srs'
 import { compileFixtureResult, fixtureCtx, FIXTURE_CHARACTERS } from './helpers/compile'
 
 const questYaml = readFileSync('tests/fixtures/app/app-a.yaml', 'utf8')
+let vaultKnown: string[] = []
+const withGrammar = questYaml.replace('teach: { words: [いらっしゃる] }', 'teach: { words: [いらっしゃる], grammar: [g-masen-ka] }')
 const day1: CompiledDay = {
   day: 1,
   title: '一日目',
@@ -35,8 +37,8 @@ function stubFetch() {
     if (url.endsWith('/content/grammar-dict.json')) return json({})
     const m = /\/content\/quests\/app-a\/([fm]-[fm])\.json$/.exec(url)
     if (m) {
-      const { quest, dict } = await compileFixtureResult(questYaml, m[1] as Profile)
-      return json({ quest, dict })
+      const { quest, dict } = await compileFixtureResult(withGrammar, m[1] as Profile)
+      return json({ quest: { ...quest, vaultKnown }, dict })
     }
     return new Response('not found', { status: 404 })
   })
@@ -82,6 +84,7 @@ beforeAll(async () => {
 }, 60000)
 
 beforeEach(async () => {
+  vaultKnown = []
   await clear()
   stubFetch()
 })
@@ -124,6 +127,67 @@ describe('App', () => {
       bus.off('ui-open', onOpen)
       bus.off('ui-close', onClose)
     }
+  })
+
+  it('a word the vault marks known gets no card; the grammar taught alongside still does', async () => {
+    vaultKnown = ['いらっしゃる']
+    await seed()
+    const { app, els } = make()
+    await app.start()
+    const done = app.handleInteract('konbini')
+    await playA(els.ui)
+    await done
+    const srs = (await loadSave()).srs
+    expect(srs['word:いらっしゃる']).toBeUndefined()
+    expect(srs['grammar:g-masen-ka']).toBeDefined()
+  })
+
+  it('a wrong answer on a teaching input node is recorded in the save with the dev-clock date', async () => {
+    const withInput = withGrammar.replace(
+      '    next: pick\n  pick:',
+      "    next: ask\n  ask:\n    type: input\n    speaker: sato\n    text: 袋はご利用ですか？\n    source: authored\n    hints: { ja: 袋ですか？, note: 袋です。, en: Do you need a bag? }\n    teach: { grammar: [g-masen-ka] }\n    accept: [大丈夫です]\n    next: pick\n  pick:",
+    )
+    const base = globalThis.fetch as unknown as (input: string) => Promise<Response>
+    vi.stubGlobal('fetch', async (input: string) => {
+      if (/\/content\/quests\/app-a\/([fm]-[fm])\.json$/.test(String(input))) {
+        const profile = /([fm]-[fm])\.json$/.exec(String(input))![1] as Profile
+        const { quest, dict } = await compileFixtureResult(withInput, profile)
+        return new Response(JSON.stringify({ quest, dict }), { status: 200 })
+      }
+      return base(input)
+    })
+    history.replaceState(null, '', '/?now=2026-03-04')
+    try {
+      await seed()
+      await writeSave(await loadSave(), 'sidequest-save-dev') // the dev clock uses its own save
+      const { app, els } = make()
+      await app.start()
+      void app.handleInteract('konbini')
+      await waitText(els.ui, 'いらっしゃいませ')
+      click(els.ui, 'つぎへ')
+      await vi.waitFor(() => expect(els.ui.querySelector('input.answer')).not.toBeNull())
+      const input = els.ui.querySelector<HTMLInputElement>('input.answer')!
+      input.value = 'ちがう'
+      click(els.ui, 'こたえる')
+      await vi.waitFor(async () => {
+        const p = (await loadSave(undefined, 'sidequest-save-dev')).practice?.['grammar:g-masen-ka']
+        expect(p).toMatchObject({ wrong: 1, hints: 0, last: '2026-03-04', questId: 'app-a', sentence: '袋はご利用ですか？' })
+      })
+    } finally {
+      history.replaceState(null, '', '/')
+    }
+  })
+
+  it('the same quest without vaultKnown does add the word card', async () => {
+    await seed()
+    const { app, els } = make()
+    await app.start()
+    const done = app.handleInteract('konbini')
+    await playA(els.ui)
+    await done
+    const srs = (await loadSave()).srs
+    expect(srs['word:いらっしゃる']).toBeDefined()
+    expect(srs['grammar:g-masen-ka']).toBeDefined()
   })
 
   it('wrong location does nothing', async () => {
@@ -209,6 +273,29 @@ describe('App', () => {
     await playA(second.els.ui)
     await done
     expect((await loadSave()).story.completedToday).toEqual(['app-a'])
+  })
+
+  it('the bedtime review uses the dev clock: a card from an earlier dev day is due two days later', async () => {
+    // Card created on a dev day far in the future, so it is not due by the real date.
+    const srs = new Srs({}, () => new Date('2099-01-01T09:00:00'))
+    srs.add({ id: 'word:水', kind: 'word', label: '水', meaning: 'water', example: { questId: 'app-a', text: { raw: '水', tokens: [] }, en: '' } })
+    const s = defaultSave()
+    s.settings = { ...s.settings, profile: 'f-m', playerName: 'ハナ' }
+    s.story = { ...newStory(), completedToday: ['app-a'] }
+    s.srs = srs.toJSON()
+    history.replaceState(null, '', '/?now=2099-01-03')
+    try {
+      await writeSave(s, 'sidequest-save-dev') // the dev clock uses its own save
+      const { app, els } = make()
+      await app.start()
+      void app.handleInteract('home')
+      await waitText(els.ui, '1 / 1')
+      expect(els.ui.textContent).not.toContain('おやすみなさい')
+      click(els.ui, 'こたえを見る')
+      await waitText(els.ui, 'water')
+    } finally {
+      history.replaceState(null, '', '/')
+    }
   })
 
   it('a review grade is saved at once and survives a reload mid-review (I2)', async () => {
@@ -353,5 +440,60 @@ describe('HUD', () => {
     click(els.hud, 'もう一度')
     expect(replay).toHaveBeenCalledWith(1)
     expect(els.hud.querySelector('.quest-log')).toBeNull()
+  })
+
+  it('two rapid export clicks download once', async () => {
+    const s = defaultSave()
+    s.settings = { ...s.settings, profile: 'f-m', playerName: 'ハナ' }
+    s.practice = { 'word:水': { wrong: 1, hints: 0, last: '2026-11-30', questId: 'app-a', sentence: '水をください', en: 'Water please' } }
+    await writeSave(s)
+    const create = vi.fn(() => 'blob:x')
+    const orig = { c: URL.createObjectURL, r: URL.revokeObjectURL }
+    Object.assign(URL, { createObjectURL: create, revokeObjectURL: vi.fn() })
+    const clicks = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+    try {
+      const { app, els } = make()
+      await app.start()
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'q', bubbles: true }))
+      await waitText(els.hud, '学習ノートに書き出す')
+      click(els.hud, '学習ノートに書き出す')
+      click(els.hud, '学習ノートに書き出す')
+      await waitText(els.hud, '書き出しました')
+      expect(clicks).toHaveBeenCalledTimes(1)
+      expect(create).toHaveBeenCalledTimes(1)
+    } finally {
+      clicks.mockRestore()
+      Object.assign(URL, { createObjectURL: orig.c, revokeObjectURL: orig.r })
+    }
+  })
+
+  it('menu export downloads once, records the snapshot, and a second export is empty', async () => {
+    const s = defaultSave()
+    s.settings = { ...s.settings, profile: 'f-m', playerName: 'ハナ' }
+    s.practice = { 'word:水': { wrong: 1, hints: 0, last: '2026-11-30', questId: 'app-a', sentence: '水をください', en: 'Water please' } }
+    await writeSave(s)
+    const create = vi.fn(() => 'blob:x')
+    const revoke = vi.fn()
+    const orig = { c: URL.createObjectURL, r: URL.revokeObjectURL }
+    Object.assign(URL, { createObjectURL: create, revokeObjectURL: revoke })
+    const clicks = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+    try {
+      const { app, els } = make()
+      await app.start()
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'q', bubbles: true }))
+      await waitText(els.hud, '学習ノートに書き出す')
+      click(els.hud, '学習ノートに書き出す')
+      await waitText(els.hud, '書き出しました')
+      expect(clicks).toHaveBeenCalledTimes(1)
+      expect(create).toHaveBeenCalledTimes(1)
+      await vi.waitFor(async () => expect((await loadSave()).vaultExport?.practice).toEqual({ 'word:水': 1 }))
+      click(els.hud, '学習ノートに書き出す')
+      await waitText(els.hud, '書き出す新しい記録はありません')
+      expect(clicks).toHaveBeenCalledTimes(1)
+      expect(create).toHaveBeenCalledTimes(1)
+    } finally {
+      clicks.mockRestore()
+      Object.assign(URL, { createObjectURL: orig.c, revokeObjectURL: orig.r })
+    }
   })
 })

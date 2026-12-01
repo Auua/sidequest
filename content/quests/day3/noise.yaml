@@ -1,0 +1,254 @@
+# Day 3, 朝 at home (Wednesday): the neighbour from the flat below (walk-on 下の階の人, who introduces
+# herself as 山口さん) rings the bell about the washing machine running in the middle of last night.
+# Etiquette point: when someone complains, apologise first (申し訳ありません／すみませんでした), explain
+# second, then promise to take care (〜ないようにします／気をつけます). Explaining or excusing first is the slip.
+# Grammar picked with `npm run vault-suggest`:
+#   g-you-ni-suru (〜ないようにします: the promise; new note, linked to the vault's Vようにする note)
+#   g-te-shimau   (回しちゃった／回してしまって: the regret; used once before in day2-parcel)
+# Reads:
+#   date_place (day2-date-plan, f-m only): she ran the machine late to wash what she'll wear on tonight's date;
+#     without the flag she simply noticed her laundry had piled up. Both fit day 2 (home a bit after seven,
+#     the LINE chat that night).
+#   sato relationship (day1-morning, day2-parcel): with sato ≥ 2, 佐藤さん next door adds a kind word.
+# Carried over: ゆうべ (day1-morning), 実は (day1-line), お互い様 (day2-parcel), taught again here.
+# Relationships, flags later quests may read: none new.
+id: day3-noise
+title: 朝・下の階の人
+review: ai-checked
+start: chime
+readings:
+  # kuromoji splits these; merge them so the popup and review card show the whole word or phrase.
+  申し訳ない: もうしわけない
+  洗濯機: せんたくき
+  洗濯物: せんたくもの
+  お互い様: おたがいさま
+  おはようございます: おはようございます
+  山口: やまぐち
+  こちらこそ: こちらこそ
+  夜中: よなか         # read やちゅう otherwise
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  回す: { id: 1199350, sense: 5 }     # 洗濯機を回す: "to turn on (a washing machine)", not "to rotate"
+  越す: { id: 1175300, sense: 5 }     # 越してきた: "to move house", not "to cross over"
+  階: 1203020                         # かい "floor (of a building)", not しな／きざはし
+  響く: { id: 1238610, sense: 1 }     # 音が響く: "to resound; to be heard far away" (not どよめく)
+  こちらこそ: 1004510
+  夜中: 1536930                       # よなか "middle of the night" (not やちゅう)
+  助かる: { id: 1344380, sense: 3 }   # 〜ていただけると助かります: "to be helped", not "to be rescued"
+  おかけ: { id: 1207610, sense: 8 }   # ご迷惑をおかけしました (accepted answers): "to cause (someone) inconvenience"
+nodes:
+  chime:
+    type: line
+    text: 出かける準備をしていると、玄関のチャイムが鳴った。こんな朝早くに、だれだろう。
+    source: authored
+    hints:
+      ja: 家を出る前に、ドアのベルが鳴りました。朝早いのに、だれか来ました。
+      note: 「〜ていると」＝〜している時に。「玄関」＝家の入り口。「チャイムが鳴る」＝ドアのベルの音がする。
+      en: As I was getting ready to go out, the doorbell rang. Who could it be this early in the morning?
+    teach: { words: [準備, 玄関, チャイム] }
+    next: door
+
+  door:
+    type: line
+    text: ドアを開けると、見覚えのある女の人が立っていた。たしか、下の階の人だ。
+    source: authored
+    hints:
+      ja: ドアを開けました。前に見たことがある女の人がいました。下の部屋に住んでいる人です。
+      note: 「見覚えがある」＝前に見たことがある。「たしか」＝はっきりではないけど、そうだと思う。「階」＝建物の上下の場所（１階、２階）。
+      en: When I opened the door, a woman I'd seen before was standing there. I think she lives downstairs.
+    teach: { words: [見覚え, 階] }
+    next: hello
+
+  hello:
+    type: line
+    speaker: 下の階の人
+    text: 朝早くにすみません。下の階に住んでいる山口と申します。
+    source: authored
+    hints:
+      ja: 朝早く来て、ごめんなさい。わたしは下の部屋に住んでいる山口です。
+      note: 「〜と申します」は「〜といいます」のていねいな言い方（謙譲語）で、初めての人に名前を言う時に使います。「朝早くにすみません」＝早い時間に来たことをあやまっています。
+      en: Sorry to bother you so early. I'm Yamaguchi; I live downstairs.
+    teach: { words: [申す, 住む] }
+    next: complaint
+
+  complaint:
+    type: line
+    speaker: 下の階の人
+    text: 申し訳ないんですけど、実はゆうべ、夜中に洗濯機の音がずっと響いてきて……。なかなか眠れなかったんです。
+    source: authored
+    hints:
+      ja: きのうの夜おそく、上から洗濯機の音がずっと聞こえました。それで、よく寝られませんでした。
+      note: 「申し訳ないんですけど」＝言いにくいことを言う前のクッション言葉。「ゆうべ」＝きのうの夜。「夜中」＝夜おそく、みんなが寝ている時間。「響く」＝音が広がって、遠くまで聞こえる。
+      en: I'm sorry to bring this up, but last night, in the middle of the night, I could hear a washing machine going on and on... I could hardly sleep.
+    teach: { words: [申し訳ない, 実は, ゆうべ, 夜中, 響く] }
+    next: realize_gate
+
+  # Reads day2-date-plan (f-m only): date_place is set once she and ハルト have agreed on dinner tonight.
+  realize_gate:
+    type: branch
+    if: { flag: date_place, equals: famires }
+    then: realize_date
+    else: realize_plain
+
+  realize_date:
+    type: line
+    text: あっ……。今日のデートに着ていく服を洗いたくて、夜中に洗濯機を回しちゃったんだ。
+    source: authored
+    hints:
+      ja: わたしが夜おそくに洗濯をしたからです。今日のデートで着る服を、洗っておきたかったのです。
+      note: 「回しちゃった」は「回してしまった」の話し言葉で、「しなければよかった」という気持ちを表します。「洗濯機を回す」＝洗濯機を使う。「着ていく」＝着て出かける。
+      en: Oh no... I wanted to wash what I'm wearing on tonight's date, so I ran the washing machine in the middle of the night.
+    teach: { words: [洗濯機, 回す], grammar: [g-te-shimau] }
+    next: reply
+
+  realize_plain:
+    type: line
+    text: あっ……。洗濯物がたまっていたから、夜中に洗濯機を回しちゃったんだ。
+    source: authored
+    hints:
+      ja: わたしが夜おそくに洗濯をしたからです。洗う服がたくさんありました。
+      note: 「回しちゃった」は「回してしまった」の話し言葉で、「しなければよかった」という気持ちを表します。「洗濯機を回す」＝洗濯機を使う。「たまる」＝少しずつ増えて、多くなる。
+      en: Oh no... my laundry had piled up, so I ran the washing machine in the middle of the night.
+    teach: { words: [洗濯物, 洗濯機, 回す], grammar: [g-te-shimau] }
+    next: reply
+
+  # The option en lines are visible: none of them says which order is right.
+  reply:
+    type: choice
+    text: 山口さんは、疲れた顔をしている。まず、何と言おう。
+    source: authored
+    hints:
+      ja: 山口さんは、よく寝られなくて困っています。最初に何を言いますか？
+      note: 近所の人に苦情を言われた時は、まず何を伝えるかが大切です。「申し訳ありません」は「すみません」よりていねいなあやまり方です。
+      en: Yamaguchi-san looks tired. What should I say first?
+    options:
+      - text: 申し訳ありません。ゆうべ、どうしても洗濯しておきたくて、夜中に回してしまって……。
+        en: I'm so sorry. I really wanted to get the washing done, so I ran it in the middle of the night...
+        next: sorry_ok
+      - text: すみませんでした。夜遅くに、うるさくしてしまって……。
+        en: I'm really sorry for making so much noise late at night...
+        next: sorry_ok
+      - text: 実は、ゆうべはどうしても洗濯しておきたくて、夜しか時間がなかったんです。
+        en: Actually, I really needed to get some washing done last night, and that was the only time I had.
+        next: reply
+        etiquette:
+          ja: 苦情を言われた時は、まず「申し訳ありません」「すみませんでした」とあやまるのが普通です。理由を言うなら、そのあとで短く。先に理由から話すと、言い訳のように聞こえてしまうことが多いです。
+          en: When someone complains, people usually apologise first and explain after. Opening with the reason tends to sound like an excuse.
+      - text: えっ、そんなに響いてましたか？ 普通に洗濯しただけなんですけど。
+        en: Oh, could you really hear it that much? I was just doing my laundry.
+        next: reply
+        etiquette:
+          ja: 山口さんは、眠れなくて困っています。「普通に〜しただけ」は、自分は悪くないと言っているように聞こえます。まずあやまりましょう。
+          en: She couldn't sleep. "I was just doing my laundry" sounds like you're saying it isn't your fault. Apologise first.
+
+  sorry_ok:
+    type: line
+    speaker: 下の階の人
+    text: ああ、やっぱりこちらだったんですね。この建物、夜は思ったより音が響くんですよ。
+    source: authored
+    hints:
+      ja: ああ、あなたの部屋の音だったんですね。このアパートは、夜、音がよく聞こえます。
+      note: 「やっぱり」＝思っていたとおり。「こちら」＝あなたの部屋。「建物」＝家やビル。「思ったより」＝考えていたよりも。
+      en: Ah, so it was coming from your place after all. Sound carries more than you'd think in this building at night.
+    teach: { words: [やっぱり, 建物] }
+    next: promise
+
+  # The hints steer to 〜ないようにします／気をつけます. Accepted: the promise in every natural form (気をつけます
+  # with これから／今後／以後／次から, 〜ないようにします about washing, the machine or 使う, 控えます), with or without
+  # はい, and with a leading わかりました／すみません／申し訳ありません (she has already apologised once, but a
+  # second apology before the promise is natural). Rejected on purpose: bare はい／わかりました／すみません／
+  # 申し訳ありません, which skip the promise this node drills.
+  # promise accept is one prefix × core grid (13 prefixes × 67 cores = 871 answers), as listed here:
+  #   prefixes: ∅, はい、, わかりました。, はい、わかりました。, すみません、, すみませんでした。, 申し訳ありません(でした)。,
+  #             本当にすみません(でした)。, 本当に申し訳ありません(でした)。, はい、すみません。
+  #   cores: 気をつけます with ∅／これから(は)／今後(は)／以後／次から(は), 気をつけるようにします, 今後は気をつけるようにします;
+  #          注意します with ∅／今後(は)／以後／これからは;
+  #          {夜は, 夜に, 夜遅くは, 夜遅くに, 夜中は, 夜中に, 遅い時間は, これからは夜に, これからは夜遅くに} ×
+  #          {洗濯しないようにします, 洗濯機を回さないようにします, 洗濯機を使わないようにします, 使わないようにします};
+  #          控えます／控えるようにします (∅, 今後は, これからは, 夜は, 夜遅くは); このようなことがないように気をつけます,
+  #          今後(は)このようなこと…; ご迷惑をおかけして申し訳ありませんでした。今後気をつけます; the positive
+  #          〜ようにします (昼間に洗濯する, 洗濯は朝か昼にする); そうします (はい、そうします).
+  promise:
+    type: input
+    speaker: 下の階の人
+    text: できれば、夜遅い時間の洗濯は控えていただけると助かります。
+    source: authored
+    hints:
+      ja: 夜おそくに洗濯をしないでほしいと言っています。これからどうするか、約束しましょう。
+      note: 「控える」＝しないようにする、少なくする。「〜ていただけると助かります」＝ていねいなお願い。答えは「これからは〜ないようにします」や「今後気をつけます」がいいです。
+      en: If possible, I'd be grateful if you could avoid doing laundry late at night.
+    teach: { words: [控える, 助かる] }
+    accept:
+      - prefix: ['', はい、, わかりました。, はい、わかりました。, すみません、, すみませんでした。, 申し訳ありません。, 申し訳ありませんでした。, 本当にすみません。,
+          本当にすみませんでした。, 本当に申し訳ありません。, 本当に申し訳ありませんでした。, はい、すみません。]
+        core: [気をつけます, これから気をつけます, これからは気をつけます, 今後気をつけます, 今後は気をつけます, 以後気をつけます, 次から気をつけます, 次からは気をつけます,
+          気をつけるようにします, 今後は気をつけるようにします, 注意します, 今後注意します, 今後は注意します, 以後注意します, これからは注意します, 夜は洗濯しないようにします,
+          夜は洗濯機を回さないようにします, 夜は洗濯機を使わないようにします, 夜は使わないようにします, 夜に洗濯しないようにします, 夜に洗濯機を回さないようにします,
+          夜に洗濯機を使わないようにします, 夜に使わないようにします, 夜遅くは洗濯しないようにします, 夜遅くは洗濯機を回さないようにします, 夜遅くは洗濯機を使わないようにします,
+          夜遅くは使わないようにします, 夜遅くに洗濯しないようにします, 夜遅くに洗濯機を回さないようにします, 夜遅くに洗濯機を使わないようにします, 夜遅くに使わないようにします,
+          夜中は洗濯しないようにします, 夜中は洗濯機を回さないようにします, 夜中は洗濯機を使わないようにします, 夜中は使わないようにします, 夜中に洗濯しないようにします,
+          夜中に洗濯機を回さないようにします, 夜中に洗濯機を使わないようにします, 夜中に使わないようにします, 遅い時間は洗濯しないようにします, 遅い時間は洗濯機を回さないようにします,
+          遅い時間は洗濯機を使わないようにします, 遅い時間は使わないようにします, これからは夜に洗濯しないようにします, これからは夜に洗濯機を回さないようにします,
+          これからは夜に洗濯機を使わないようにします, これからは夜に使わないようにします, これからは夜遅くに洗濯しないようにします, これからは夜遅くに洗濯機を回さないようにします,
+          これからは夜遅くに洗濯機を使わないようにします, これからは夜遅くに使わないようにします, 控えます, 今後は控えます, これからは控えます, 夜は控えます, 夜遅くは控えます,
+          控えるようにします, 夜は控えるようにします, 今後は控えるようにします, このようなことがないように気をつけます, 今後このようなことがないように気をつけます,
+          今後はこのようなことがないようにします, ご迷惑をおかけして申し訳ありませんでした。今後気をつけます, これからは昼間に洗濯するようにします, 洗濯は朝か昼にするようにします,
+          洗濯は昼間にするようにします, そうします]
+    next: after_promise
+
+  after_promise:
+    type: line
+    speaker: 下の階の人
+    text: ありがとうございます。こちらこそ、朝早くからすみませんでした。アパートですし、お互い様ですから。
+    source: authored
+    hints:
+      ja: ありがとう。わたしも、朝早く来てごめんなさい。アパートでは、みんなが同じように音を出します。
+      note: 「こちらこそ」＝わたしのほうこそ。「お互い様」＝自分も相手も同じ立場なので、気にしなくていいということ。
+      en: Thank you. And I'm sorry too, for coming round so early. In an apartment building, we're all in the same boat.
+    teach: { words: [こちらこそ, お互い様] }
+    next: resolve
+
+  resolve:
+    type: line
+    text: ドアを閉めて、小さくため息をついた。山口さんに迷惑をかけちゃった。これからは、夜遅くに洗濯機を回さないようにしよう。
+    source: authored
+    hints:
+      ja: ドアを閉めました。山口さんを困らせてしまいました。これからは、夜おそくに洗濯をしません。
+      note: 「ため息をつく」＝がっかりした時などに、長く息をはく。「迷惑をかける」＝ほかの人を困らせる。「〜ないようにしよう」＝これからしないと、自分に決める。
+      en: I closed the door and let out a small sigh. I caused Yamaguchi-san trouble. From now on, I'll make sure not to run the washing machine late at night.
+    teach: { words: [ため息, 迷惑], grammar: [g-you-ni-suru] }
+    next: sato_gate
+
+  # Reads day1-morning / day2-parcel: with sato ≥ 2, 佐藤さん next door adds a kind word on the way out.
+  sato_gate:
+    type: branch
+    if: { relationship: sato, gte: 2 }
+    then: hallway
+    else: done
+
+  hallway:
+    type: line
+    text: 少しして家を出ると、隣の佐藤さんが廊下を掃除していた。
+    source: authored
+    hints:
+      ja: そのあと、家を出ました。となりの佐藤さんが、部屋の前をきれいにしていました。
+      note: 「少しして」＝少し時間がたって。「廊下」＝部屋の外の、歩くところ。「〜ていた」＝その時、している最中だった。
+      en: A little later, when I left home, Sato-san from next door was sweeping the corridor.
+    teach: { words: [廊下, 掃除] }
+    next: sato_line
+
+  sato_line:
+    type: line
+    speaker: sato
+    text: おはようございます。さっき、山口さんがいらしてたでしょう？ ここ、意外と音が響くんですよね。私も越してきた頃、同じことを言われたんですよ。あまり気にしないでくださいね。
+    source: authored
+    hints:
+      ja: さっき山口さんが来ましたね。このアパートは、思ったより音がよく聞こえます。わたしも前に同じことを言われました。心配しないでください。
+      note: 「意外と」＝思っていたのとちがって。「越してくる」＝引っ越してくる。「越してきた頃」＝引っ越してきた時。「いらしてた」＝「来ていた」の尊敬語。
+      en: Good morning. Yamaguchi-san came by earlier, didn't she? Sound carries more than you'd expect here. Someone told me the same thing when I moved in. Don't worry about it too much.
+    # validate warns "意外と" not in dictionary: JMdict has only 意外; the note explains 意外と, so it is not taught.
+    teach: { words: [越す] }
+    next: done
+
+  done:
+    type: end

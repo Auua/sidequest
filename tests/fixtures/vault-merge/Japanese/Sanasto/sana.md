@@ -1,0 +1,4 @@
+---
+type: word
+status: new
+---

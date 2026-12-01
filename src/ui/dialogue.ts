@@ -23,7 +23,10 @@ export type DialogueDeps = {
   settings: Settings
   dict: QuestDict
   grammar: CompiledGrammar
+  /** Word bases the vault marks known, across the quests loaded this session: no furigana under `auto`. */
+  vaultKnown?: ReadonlySet<string>
   onTeach: (e: RunnerEvent) => void
+  onPractice?: (e: Extract<RunnerEvent, { type: 'practice' }>) => void
   onTapWord: (t: Token, sentence: RichText, en: string) => void
   /** Display name for a node's speaker (character id → name). Default: as written. */
   speakerName?: (speaker: string) => string
@@ -66,7 +69,7 @@ export class DialogueController {
     private readonly root: HTMLElement,
     private readonly deps: DialogueDeps,
   ) {
-    const showRuby = furiganaRule(deps.settings, deps.srs)
+    const showRuby = furiganaRule(deps.settings, deps.srs, deps.vaultKnown)
     const playerName = deps.settings.playerName
     this.ctx = {
       rt: (rt, en) => {
@@ -112,7 +115,10 @@ export class DialogueController {
   }
 
   private forward(): void {
-    for (const e of this.r.drainEvents()) this.deps.onTeach(e)
+    for (const e of this.r.drainEvents()) {
+      if (e.type === 'practice') this.deps.onPractice?.(e)
+      else this.deps.onTeach(e)
+    }
   }
 
   /** Run a runner call, forward its events, and redraw. */
@@ -354,7 +360,7 @@ export class DialogueController {
     this.closeGrammar()
     const note = Object.hasOwn(this.deps.grammar, id) ? this.deps.grammar[id] : undefined
     if (!note) return
-    const showRuby = furiganaRule(this.deps.settings, this.deps.srs)
+    const showRuby = furiganaRule(this.deps.settings, this.deps.srs, this.deps.vaultKnown)
     const playerName = this.deps.settings.playerName
     this.closeNote = showGrammarNote(note, {
       renderRt: (rt, en) => renderRichText(rt, { playerName, showRuby, onWord: (t, a) => this.openWord(t, a, rt, en, []) }),

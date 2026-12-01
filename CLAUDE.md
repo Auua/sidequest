@@ -30,6 +30,8 @@ Vite + TypeScript 7 (strict, `noUncheckedIndexedAccess`), Phaser 3 for the town 
 4. `npm run ai-review <questId>`: Gemini cross-check (prompt `content/REVIEWING.md`), key `GEMINI_API_KEY` in `.env.local` (never commit or print it). Adds a run section to `content/reviews/<questId>.md`; see `docs/ai-gemini.md`. Spending is capped by local limits (`.ai-usage.json`, `AI_MAX_*` env vars): see "Spending safety" there.
 5. Decide every finding under **Decisions** in `content/reviews/<questId>.md` (applied, or why not), re-validate, then set `review: ai-checked`. Gemini output is never applied automatically.
 
+Vault (optional): set `VAULT_DIR` in `.env.local` to the learning vault folder. The build reads only its `.cc/index/` and links grammar notes through their `vault:` field (`public/content/vault-links.json`); unset, `validate` prints `vault: VAULT_DIR not set, vault checks skipped` and nothing else changes.
+
 Rules the validator and AUTHORING enforce:
 - **R15 `branches`:** when a typed question has two natural answers, both are accepted; the other direction goes in the input node's `branches: [{ accept, next }]`.
 - **R22 teach words in own text:** a teach word must be a token of the node's own `text` (the card's sentence); options, accepted answers and hints do not count.
@@ -49,9 +51,13 @@ Rules the validator and AUTHORING enforce:
 - `npm run typecheck`: `tsc --noEmit`
 - `npm run build`: content build, typecheck, then `vite build`; `npm run preview` serves the build
 - `npm run content`: compile `content/` into `public/content/` (exits 1 on any validator error)
-- `npm run validate`: compile without writing; prints issues and each quest's teach words
+- `npm run validate`: compile without writing; prints issues and each quest's teach words; with `VAULT_DIR` set it also checks `vault:` links
 - `npm run export-review [questId]`: write `review/<id>.md` for human / AI review
 - `npm run ai-review <questId>`: Gemini cross-check into `content/reviews/<id>.md`
+- `npm run vault-suggest [-- --jlpt N5,N4 --limit 20]`: with `VAULT_DIR` set, lists vault grammar worth a quest (shaky, then learning, then new) with whether it is linked and how many quests use it; exits 1 without `VAULT_DIR`
+- `npm run build` copies `public/content` (including `vault-links.json`, `vaultKnown` and grammar `vault:` ids, i.e. personal study data) into `dist/`, so `dist/` must not be deployed publicly as-is
+- `npm run vocab-report`: per day, how many teach ids were already taught or seen on earlier days (`dayN: X/Y carried (Z%)`); with `VAULT_DIR` set it also lists linked vault grammar with its quests and weak vault grammar no quest uses
+- `npm run vault-merge -- <export.json> [--apply]`: merges a game export (menu "Export for vault") into the vault at `VAULT_DIR`. Dry run by default; with `--apply` it adds `Japanese/90 Paivakirja/Virheet/<date> <id>.md` mistake notes and edits only the `status:` (new/learning -> shaky) or `confidence:` (known, minus 1) frontmatter line. CRLF notes or notes missing the line are skipped untouched. Never deletes, never runs git. Needs `--` before the flags
 - `npm run fetch-data`: download the dictionary and sentence data
 - `npm run gen-map`: rebuild `public/maps/town.json` from the ASCII layout in `scripts/gen-town-map.ts`
 

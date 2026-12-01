@@ -11,7 +11,9 @@ export type View =
   | { kind: 'feedback'; etiquette: { ja: RichText; en: string } }
   | { kind: 'end' }
 
-export type RunnerEvent = { type: 'teach'; ids: string[]; sentence: RichText; en: string; questId: string }
+export type RunnerEvent =
+  | { type: 'teach'; ids: string[]; sentence: RichText; en: string; questId: string }
+  | { type: 'practice'; kind: 'wrong' | 'hint'; ids: string[]; questId: string; sentence: RichText; en: string }
 
 type Level = 0 | 1 | 2 | 3
 const REVEAL_AFTER = 4
@@ -122,8 +124,18 @@ export class QuestRunner {
   }
 
   requestHint(): Level {
-    if (this.hint < 3) this.hint = (this.hint + 1) as Level
+    if (this.hint < 3) {
+      this.hint = (this.hint + 1) as Level
+      this.practice('hint')
+    }
     return this.hint
+  }
+
+  /** Records a stumble on the current node's teach items (no event when it teaches nothing). */
+  private practice(kind: 'wrong' | 'hint'): void {
+    const n = this.node()
+    if (!('teachIds' in n) || n.teachIds.length === 0) return
+    this.events.push({ type: 'practice', kind, ids: [...n.teachIds], questId: this.quest.id, sentence: n.text ?? { raw: '', tokens: [] }, en: n.hints.en })
   }
 
   advance(): void {
@@ -153,6 +165,7 @@ export class QuestRunner {
 
   private miss(): { correct: false } {
     this.misses++
+    this.practice('wrong')
     this.hint = Math.max(this.hint, Math.min(3, this.misses)) as Level
     return { correct: false }
   }

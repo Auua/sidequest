@@ -1,0 +1,351 @@
+# Day 3, 昼 at the office (Wednesday, just before lunch): a short 見積もり meeting with 山本部長 and 田中先輩.
+# The task is day2-code-review's follow-up ticket (comment ②: split the mail-sending part of the
+# password-reset function, which touches other files and their tests). The player estimates the 工数
+# (typed: 三日くらいかかりそうです; Wed afternoon + Thu + Fri = done Friday evening), then the 部長 asks for it
+# by tomorrow evening so it can be checked on staging before Monday afternoon's release. The etiquette point:
+# don't say "no" flatly (無理です／できません); say ちょっと難しいかもしれません／〜までは厳しいかもしれません
+# and offer an alternative (〜なら可能です).
+# Over-promising (なんとかやってみます) is not an etiquette slip, but 田中先輩 steps in and the choice comes back.
+# A second typed estimate (comment ③'s variable name: 10分くらいで終わりそうです) drills the minute/hour form.
+# Grammar picked with `npm run vault-suggest`:
+#   g-kamoshiremasen (Vかもしれません: ちょっと難しいかもしれません; new note, linked to the vault note)
+#   g-made-ni        (N（時間）までに: 明日の夕方までに; used once before in day2-parcel)
+# Carried over: チケット (day2-code-review, taught again here), g-made-ni (day2-parcel), and the `buchou`
+#   relationship (day1-office's 朝会 report, day2-leaving's goodbye: ≥2 → a warmer opening).
+# 承知 is taught only on the 了解 branch (ryoukai), the one line whose text contains 承知しました.
+# 山本部長 speaks plainly and kindly to a subordinate; 田中先輩 speaks です／ます to the 部長 and casual-polite to
+# the player; the player speaks です／ます with humble forms to the 部長.
+# Relationships: buchou (how the player answers the unrealistic deadline).
+# Flags later quests may read: none new.
+id: day3-estimate
+title: 昼・見積もり
+review: ai-checked
+start: arrive
+readings:
+  # kuromoji splits or misreads these; merge them so the popup and review card show the whole word.
+  三日: みっか
+  ３日: みっか
+  3日: みっか
+  ２、３日: にさんにち
+  2、3日: にさんにち
+  二、三日: にさんにち
+  一日: いちにち      # a duration here, not ついたち
+  1日: いちにち
+  二日: ふつか
+  2日: ふつか
+  四日: よっか
+  4日: よっか
+  一週間: いっしゅうかん
+  5分: ごふん
+  五分: ごふん       # read ごぶ otherwise
+  10分: じゅっぷん
+  15分: じゅうごふん
+  20分: にじゅっぷん
+  30分: さんじゅっぷん
+  三十分: さんじゅっぷん
+  1時間: いちじかん
+  一時間: いちじかん
+  午前中: ごぜんちゅう
+  月曜日: げつようび
+  金曜日: きんようび
+  ついでに: ついでに
+  # validate then warns "not in dictionary" for the number tokens in the accepted answers (3日, 2、3日, 5分,
+  # 10分, …), ③ (ask_nits), ステージング (days_reply, buchou_ok; no JMdict entry, as in day1-office): expected.
+  # JMdict has no entries for these numbers or this loanword; the readings are right (checked in the export),
+  # only the popup is missing. None of them is a teach word.
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  厳しい: { id: 1262530, sense: 2 }   # 明日までは厳しい: "hard (to do); difficult", not "severe; strict"
+  ついでに: 1008050                   # 序でに: "while one is at it; in passing"
+  承知: { id: 1349480, sense: 2 }     # 承知しました: "acknowledgment, consent", not "knowledge"
+nodes:
+  arrive:
+    type: line
+    text: お昼前、山本部長と田中先輩と三人で、チケットの作業の見積もりをすることになった。
+    source: authored
+    hints:
+      ja: 昼ご飯の前に、部長と先輩と、次の仕事にどのくらい時間がかかるか、話し合います。
+      note: 「見積もり」＝仕事にかかる時間やお金を、前もって計算すること。「〜ことになった」＝そう決まった。
+      en: Just before lunch, Yamamoto-buchou, Tanaka-senpai and I are getting together to estimate the work on a ticket.
+    teach: { words: [見積もり, 作業] }
+    next: buchou_gate
+
+  # Reads day1-office (朝会 report in keigo, honest: +1) and day2-leaving (お疲れ様です: +1): ≥2 → a warmer opening.
+  buchou_gate:
+    type: branch
+    if: { relationship: buchou, gte: 2 }
+    then: buchou_warm
+    else: buchou_plain
+
+  buchou_warm:
+    type: line
+    speaker: yamamoto
+    text: '{player}さん、昨日の有効期限のバグ、すぐ直してくれたんだってね。助かったよ。じゃあ、始めようか。まずは、田中さんのレビューで出たチケットからだね。メールを送る部分を、別の関数に分ける件。'
+    source: authored
+    hints:
+      ja: 昨日、バグをすぐ直してくれて、ありがとう。では、始めましょう。最初は、レビューで出た仕事です。メールを送る部分を分ける仕事です。
+      note: 「〜てくれたんだってね」＝〜してくれたと聞いたよ。「助かる」＝手伝ってもらって楽になる。「チケット」＝やることを、タスク管理のツールに登録したもの。「〜件」＝〜のこと（仕事の話でよく使う）。
+      en: I hear you fixed the expiry bug right away yesterday — that helped. Right, let's start. First, the ticket from Tanaka-san's review — splitting the mail-sending part into its own function.
+    teach: { words: [チケット, 関数] }
+    next: think
+
+  buchou_plain:
+    type: line
+    speaker: yamamoto
+    text: じゃあ、始めようか。まずは、田中さんのレビューで出たチケットからだね。メールを送る部分を、別の関数に分ける件。
+    source: authored
+    hints:
+      ja: では、始めましょう。最初は、レビューで出た仕事です。メールを送る部分を分ける仕事です。
+      note: 「チケット」＝やることを、タスク管理のツールに登録したもの。「〜件」＝〜のこと（仕事の話でよく使う）。
+      en: Right, let's start. First, the ticket from Tanaka-san's review — splitting the mail-sending part into its own function.
+    teach: { words: [チケット, 関数] }
+    next: think
+
+  think:
+    type: line
+    text: 関数を分けると、ほかのファイルとテストも直さないといけない。工数は、三日くらいかな。
+    source: authored
+    hints:
+      ja: ほかのファイルとテストも直します。三日ぐらいの仕事です。
+      note: 「工数」＝ある仕事に必要な作業の量（何人で何日かかるか）。仕事では「三人日」（一人で三日分）のように数えることも多いです。「〜ないといけない」＝〜する必要がある。
+      en: If I split the function, I'll have to fix the other files and the tests too. The effort is maybe about three days.
+    teach: { words: [工数] }
+    next: ask_days
+
+  # The line before says 三日, and the schedule (Wed afternoon + Thu + Fri → 金曜日の夕方) depends on it:
+  # three-day answers go on; other estimates are correct Japanese, so they are accepted as a branch where
+  # 田中先輩 suggests padding it to three days (R15). Bare はい／わかりません are not estimates.
+  ask_days:
+    type: input
+    speaker: yamamoto
+    text: '{player}さん、これはどのくらいかかりそう？'
+    source: authored
+    hints:
+      ja: この仕事は、何日ぐらいですか？ 「三日くらい」と答えましょう。
+      note: 「どのくらい」＝どれだけ（時間・量）。「〜そう」＝今わかっていることから考えると、たぶん〜。答えは「三日くらいかかりそうです」のように言います。「くらい」と「ぐらい」は同じ意味です。
+      en: How long do you think this will take?
+    accept:
+      - prefix: [三日, 3日, そうですね、三日, そうですね、3日, えっと、三日, えっと、3日, はい、三日, はい、3日]
+        core:
+          - くらいかかりそうです
+          - ぐらいかかりそうです
+          - ほどかかりそうです
+          - 程度かかりそうです
+          - はかかりそうです
+          - かかりそうです
+          - くらいかかると思います
+          - ほどかかると思います
+          - くらいだと思います
+          - くらいかと思います
+          - くらいかかるかと思います
+          - くらいかかるかもしれません
+          - くらいです
+          - くらいいただけますか
+          - くらいいただけると助かります
+          - ほど見ていただけると助かります
+          - は見ておいていただけますか
+      - prefix: ['', そうですね、, えっと、]
+        core: [二、三日かかりそうです, 二、三日くらいかかりそうです, 2、3日かかりそうです, 2、3日くらいかかりそうです]
+    branches:
+      - accept:
+          - prefix: [一日, 1日, 二日, 2日, 四日, 4日, 一週間, そうですね、一日, そうですね、二日, そうですね、四日, そうですね、一週間]
+            core: [くらいかかりそうです, ぐらいかかりそうです, ほどかかりそうです, かかりそうです, くらいかかると思います, くらいだと思います, くらいです]
+        next: tanaka_pad
+    next: days_reply
+
+  tanaka_pad:
+    type: line
+    speaker: tanaka
+    text: うーん、テストの修正もあるし、三日くらいは見ておいたほうがいいんじゃない？
+    source: authored
+    hints:
+      ja: テストも直すので、三日ぐらいと考えたほうがいいと思います。
+      note: 「見ておく」＝ここでは、それだけの時間を予定に入れておく。「〜んじゃない？」＝「〜と思うけど、どう？」のくだけた言い方。
+      en: Hmm, with the test fixes too, wouldn't it be safer to allow about three days?
+    next: days_reply
+
+  days_reply:
+    type: line
+    speaker: yamamoto
+    text: なるほど、三日か。テストの修正もあるからね。……実は、パスワード再設定の機能は、来週の月曜日の午後にリリースする予定なんだ。リリース前に、この分割も入れておきたいんだ。ステージングで確認したいから、明日の夕方までにできないかな？
+    source: authored
+    hints:
+      ja: 三日ですね。テストもあるからですね。……来週の月曜日の午後に、新しい機能を出します。その前に、この仕事も入れたいです。チェックしたいので、明日の夕方までにできますか？
+      note: 「リリース」＝新しい機能を、使えるように出すこと。「〜予定」＝そうすると決めていること。「〜までに」＝その時より前に（しめきり）。「〜できないかな」＝「〜できる？」をやわらかくしたお願い。
+      en: I see, three days. There are the test fixes too, after all. ...The thing is, the password-reset feature is scheduled to be released next Monday afternoon, and I'd like this split in before the release. I want to check it on staging, so could you get it done by tomorrow evening?
+    # ステージング has no JMdict entry (validate warns "not in dictionary", as in day1-office); not taught.
+    teach: { words: [リリース, 予定, 確認], grammar: [g-made-ni] }
+    next: answer_deadline
+
+  answer_deadline:
+    type: choice
+    text: 明日の夕方まで？ テストの修正もあるし、さすがにそれは無理だ……。どう答えよう？
+    source: authored
+    hints:
+      ja: 明日までは、むずかしいです。でも、部長に「できません」とだけ言うと、強く聞こえることがあります。
+      note: 上司に「できない」と伝える時は、「ちょっと難しいかもしれません」「〜までは厳しいかもしれません」とやわらかく言って、「〜なら可能です」と代わりの案を出すと、相談の形になります。「さすがに」＝いくらなんでも。
+      en: By tomorrow evening? With the test fixes too, that's really not doable... How should I answer?
+    options:
+      - text: 明日の夕方まではちょっと難しいかもしれません。金曜日の夕方までなら可能です。
+        en: By tomorrow evening might be a little difficult. I can have it done by Friday evening.
+        next: buchou_ok
+        effects: { relationships: { buchou: 1 } }
+      - text: 申し訳ありません。明日までだと厳しいかもしれません。関数の分割だけなら、明日の夕方までに可能です。
+        en: I'm sorry. By tomorrow might be tough. Just splitting the function, I could do by tomorrow evening.
+        next: buchou_partial
+        effects: { relationships: { buchou: 1 } }
+      - text: 無理です。明日まではできません。
+        en: That's impossible. I can't do it by tomorrow.
+        next: answer_deadline
+        effects: { relationships: { buchou: -1 } }
+        etiquette:
+          ja: 上司に「無理です」「できません」と言い切ると、強く、冷たく聞こえることが多いです。できないことを正直に伝えるのは大切ですが、「ちょっと難しいかもしれません」「〜までは厳しいかもしれません」とやわらかく言って、「〜なら可能です」と代わりの案を出すと、相談として受け取ってもらえます。
+          en: Telling a boss 無理です／できません flatly often comes across as blunt. Being honest that it can't be done matters, but saying ちょっと難しいかもしれません or 〜までは厳しいかもしれません and offering an alternative (〜なら可能です) turns it into a discussion.
+      - text: わかりました。なんとかやってみます。
+        en: Understood. I'll manage somehow.
+        next: tanaka_worry
+
+  tanaka_worry:
+    type: line
+    speaker: tanaka
+    text: え、大丈夫？ テストの修正もあるし、明日までは厳しくない？ 難しそうなら、今のうちに言っておいたほうがいいよ。
+    source: authored
+    hints:
+      ja: 本当にできますか？ むずかしいなら、今、部長に言ったほうがいいです。
+      note: 「厳しくない？」＝厳しいと思うけど、どう？（くだけた確認）。「今のうちに」＝あとで困る前に、今。できない約束をして、あとで遅れるより、早めに相談するほうが喜ばれます。
+      en: Wait, are you sure? With the test fixes too, isn't tomorrow pushing it? If it looks hard, better say so now.
+    next: answer_deadline
+
+  buchou_ok:
+    type: line
+    speaker: yamamoto
+    text: そうか、明日までは厳しいか。金曜日の夕方までなら可能、と。それなら月曜の朝にステージングで確認できるから、午後のリリースにも間に合うね。
+    source: authored
+    hints:
+      ja: 明日はむずかしいですね。金曜日の夕方ならできますね。それなら月曜日の朝にチェックできるので、午後に間に合います。
+      note: 「厳しい」＝ここでは、時間が足りなくて、むずかしい。「可能、と」＝「可能だということですね」と、相手の言ったことを確かめる言い方。「間に合う」＝決まった時間に遅れない。
+      en: I see, tomorrow's tough. Friday evening is doable, then. That way I can check it on staging Monday morning, and it'll still make the afternoon release.
+    teach: { words: [厳しい, 可能, 間に合う] }
+    next: tanaka_backup
+
+  buchou_partial:
+    type: line
+    speaker: yamamoto
+    text: そうか、明日までは厳しいか。分割だけなら明日までに可能、と。じゃあ、分割は明日の夕方まで、テストの修正は金曜日の夕方まで、ということにしようか。それなら月曜のリリースにも間に合うね。
+    source: authored
+    hints:
+      ja: 明日はむずかしいですね。関数を分けるのは明日、テストは金曜日の夕方にしましょう。それなら、月曜日に間に合います。
+      note: 「厳しい」＝ここでは、時間が足りなくて、むずかしい。「可能、と」＝「可能だということですね」と、相手の言ったことを確かめる言い方。「〜ということにする」＝そう決める。「間に合う」＝決まった時間に遅れない。
+      en: I see, tomorrow's tough. Just the split is possible by tomorrow, then. So let's say the split by tomorrow evening and the test fixes by Friday evening. That still makes Monday's release.
+    teach: { words: [厳しい, 可能, 間に合う, 分割] }
+    next: tanaka_backup
+
+  tanaka_backup:
+    type: line
+    speaker: tanaka
+    text: 部長、ほかのファイルへの影響もありますし、私もその見積もりは妥当だと思います。
+    source: authored
+    hints:
+      ja: ほかのファイルも直すので、私も、その時間でちょうどいいと思います。
+      note: 「影響」＝あることが、ほかのものを変えてしまうこと。「妥当」＝考えて、ちょうどいい、正しい。田中先輩は部長に「〜ですし」「〜と思います」と、ていねいに話しています。
+      en: Buchou, it affects other files too, so I also think that estimate is reasonable.
+    teach: { words: [影響, 妥当] }
+    next: ask_nits
+
+  # Number grids: the minute counts are written in digits (and 五分／三十分／一時間 in kanji), never 十分,
+  # which would also read じゅうぶん ("enough").
+  ask_nits:
+    type: input
+    speaker: tanaka
+    text: あ、そうだ。{player}さん、昨日の③の変数名も直しちゃおうか。あれはどのくらいかかりそう？
+    source: authored
+    hints:
+      ja: 変数の名前を変えるのは、何分ぐらいですか？ 「十分くらい」など、時間で答えましょう。
+      note: 「直しちゃおうか」＝「直してしまおうか」の話し言葉（ついでにやってしまおう）。時間は「〜分」「〜時間」で答えます。「十分くらいで終わりそうです」「三十分もかからないと思います」など。
+      en: Oh, that's right. Shall we fix the variable name from yesterday's comment ③ too? How long do you think that would take?
+    accept:
+      - prefix: [5分, 10分, 15分, 20分, 30分, 1時間, 五分, 三十分, 一時間, はい、5分, はい、10分, はい、15分, はい、20分, はい、30分, はい、1時間, はい、五分, はい、三十分, はい、一時間]
+        core:
+          - くらいかかりそうです
+          - ぐらいかかりそうです
+          - ほどかかりそうです
+          - くらいで終わりそうです
+          - ぐらいで終わりそうです
+          - くらいでできそうです
+          - くらいです
+          - くらいだと思います
+          - もかからないと思います
+          - あればできそうです
+      - prefix: ['', はい、, あれなら]
+        core: [すぐ終わりそうです, すぐできそうです, すぐです, すぐ終わると思います]
+    next: nits_ok
+
+  nits_ok:
+    type: line
+    speaker: tanaka
+    text: それくらいなら、ついでに分割のプルリクに入れちゃっていいよ。
+    source: authored
+    hints:
+      ja: 短い時間でできるので、関数を分けるプルリクに、いっしょに入れてください。
+      note: 「ついでに」＝ほかのことをする時に、いっしょに。「入れちゃって」＝「入れてしまって」の話し言葉。
+      en: If it's that quick, just put it in the split pull request while you're at it.
+    teach: { words: [ついでに] }
+    next: confirm
+
+  # 了解しました／了解です is polite Japanese, but some business-manner guides say it doesn't suit a boss:
+  # accepted, as a branch to a short self-correcting thought (R15). Bare はい skips the reply and is a miss;
+  # bare 大丈夫です is left out (ambiguous: "fine" or "no thanks").
+  confirm:
+    type: input
+    speaker: yamamoto
+    text: よし。じゃあ、変数名の修正も入れて、その予定で進めてもらえるかな。
+    source: authored
+    hints:
+      ja: その予定でお願いします。部長に「わかりました」と、ていねいに答えましょう。
+      note: 「進める」＝仕事を前に動かす。部長への返事は「承知しました」「かしこまりました」がていねいです。「金曜日までに対応します」と、しめきりを言ってもいいです。
+      en: Good. Then could you go ahead on that schedule, with the variable-name fix included?
+    accept:
+      - prefix: ['', はい、]
+        core:
+          - 承知しました
+          - 承知いたしました
+          - かしこまりました
+          - わかりました
+          - 金曜日までに対応します
+          - その予定で進めます
+          - それで進めます
+          - よろしくお願いします
+          - よろしくお願いいたします
+      - prefix: [承知しました。, 承知いたしました。, かしこまりました。, わかりました。]
+        core: [その予定で進めます, 金曜日までに対応します, よろしくお願いします, よろしくお願いいたします]
+    branches:
+      - accept:
+          - prefix: ['', はい、]
+            core: [了解しました, 了解です, 了解いたしました]
+        next: ryoukai
+    next: closing
+
+  ryoukai:
+    type: line
+    text: （「了解」って言っちゃった。部長には「承知しました」のほうがよかったかな……。）
+    source: authored
+    hints:
+      ja: 部長には「承知しました」と言ったほうが、ていねいだったかもしれません。
+      note: 「了解しました」はていねいな言い方で、気にしない人も多いです。でも、目上の人には「承知しました」のほうがいい、と書いてあるビジネスマナーの本もあるので、部長には「承知しました」が安心です。
+      en: (I said 了解. Maybe 承知しました would have been better with the department head...)
+    teach: { words: [承知] }
+    next: closing
+
+  closing:
+    type: line
+    text: 「できません」と言い切るより、「難しいかもしれません」と伝えて代わりの案を出すほうが、話が進む。そろそろお昼だ。
+    source: authored
+    hints:
+      ja: 「できません」とだけ言うより、やわらかく言って、ちがう方法を話すほうが、うまくいきます。もうすぐ昼ご飯です。
+      note: 「〜かもしれません」＝そうなる可能性がある。「言い切る」＝はっきり、強く言う。「案」＝考え、アイデア。「代わりの案」＝ちがう方法。「話が進む」＝話し合いが先に進む。
+      en: Rather than flatly saying "I can't", saying it might be difficult and offering an alternative keeps things moving. It's almost lunchtime.
+    teach: { words: [案], grammar: [g-kamoshiremasen] }
+    next: done
+
+  done:
+    type: end

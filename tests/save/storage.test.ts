@@ -9,6 +9,13 @@ beforeEach(async () => {
 })
 
 describe('save storage', () => {
+  it('different keys do not mix', async () => {
+    const d = await loadSave()
+    d.story.day = 4
+    await writeSave(d, 'sidequest-save-dev')
+    expect((await loadSave(undefined, 'sidequest-save')).story.day).toBe(1)
+    expect((await loadSave(undefined, 'sidequest-save-dev')).story.day).toBe(4)
+  })
   it('loadSave on empty db returns default with furigana auto', async () => {
     const d = await loadSave()
     expect(d.version).toBe(1)
@@ -59,6 +66,25 @@ describe('save storage', () => {
     const item: SaveData['srs'][string] = { id: 'word:水', kind: 'word', label: '水', reading: 'みず', meaning: 'water', example: { questId: 'q', text: { raw: '水', tokens: [] }, en: 'Water.' }, card }
     d.srs = { 'word:水': item }
     d.story.flags = { bought_pudding: true, n: 2, s: 'x' }
+    await writeSave(d)
+    expect(await loadSave()).toEqual(d)
+    expect((await keys()).map(String).filter((k) => k.startsWith('sidequest-save-backup-'))).toHaveLength(0)
+  })
+
+  it('a Stage 1 save without practice fields loads unchanged and is not backed up', async () => {
+    const d = await loadSave()
+    d.story.day = 2
+    await writeSave(d)
+    const loaded = await loadSave()
+    expect(loaded).toEqual(d)
+    expect(loaded.practice).toBeUndefined()
+    expect((await keys()).map(String).filter((k) => k.startsWith('sidequest-save-backup-'))).toHaveLength(0)
+  })
+
+  it('a save with practice round-trips', async () => {
+    const d = await loadSave()
+    d.practice = { 'grammar:g-x': { wrong: 2, hints: 1, last: '2026-11-30', questId: 'q', sentence: '大丈夫です。', en: "I'm fine." } }
+    d.vaultExport = { at: '2026-11-30', lapses: { 'word:水': 1 } }
     await writeSave(d)
     expect(await loadSave()).toEqual(d)
     expect((await keys()).map(String).filter((k) => k.startsWith('sidequest-save-backup-'))).toHaveLength(0)

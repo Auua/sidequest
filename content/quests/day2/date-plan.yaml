@@ -1,0 +1,527 @@
+# Day 2, 夜 at home: a LINE chat with the partner (ハルト in f-m), Tuesday night (presentation: phone).
+# ハルト asks whether she is free tomorrow night and, half joking, invites her "properly" with 〜ませんか.
+# They pick a time (何時なら都合いい？, typed) and a place (駅前のイタリアン or the ファミレス nearby, typed);
+# the ファミレス is where every path lands (close, cheap, no booking needed on a weekday).
+# Every speaking node is a message from ハルト; the player's choices and typed answers are her own messages.
+# Casual couple speech as in day1-line: ハルト uses 俺, 〜な, 〜じゃん; the player answers in plain casual speech.
+# Grammar picked with `npm run vault-suggest`:
+#   g-masen-ka (Vませんか／casual Vない？: the invitation; required by the plan; unused before)
+#   g-hou-ga   (AとB、どっちがいい？／Aのほうが: choosing the place; unused before)
+# Reads (day1-line):
+#   aquarium_date: ハルト mentions the aquarium date (no contradiction: this is an extra weekday dinner)
+#   weekend_busy:  with aquarium_date, the aquarium is next weekend, so he says that is too long to wait
+#   promised_to_cook: he reminds her of the nikujaga promise
+# Carried over from day1-line: 空く (空いてる), スタンプ, 晩ご飯, 決める, 楽しみ, 約束 (taught again here).
+# Etiquette point: 行けたら行く ("I'll come if I can") usually sounds like a polite no.
+# Relationships: partner +1 for saying yes to the dinner.
+# Flags later quests may read (day3-date):
+#   date_place: 'famires' (always, once the place is set)
+#   date_time:  '19時' | '19時半' | '20時' | '21時' (the time they agreed on; 6時 answers become 19時,
+#               8時半 answers 20時: ハルト gets there at 8 and waits)
+# validate warnings kept: "ハルト" (the partner's name in the hints; names have no JMdict entry), "LINE" (the
+# app's name; reading fixed to らいん), "来週末" (merged so it reads らいしゅうまつ, as in day1-line), and the
+# potential form "会える" (会えない／会えますか), which JMdict lists only under 会う, and the merged times
+# "６時半" "７時半" "８時半" "１９時半" (JMdict has no entries for clock times).
+# Furigana is correct for all of them; only the word popup is missing.
+id: day2-date-plan
+title: 夜・デートの約束
+review: ai-checked
+presentation: phone
+profiles: [f-m]
+start: stamp_in
+readings:
+  # kuromoji splits these; merge them so the popup and review card show the whole word.
+  来週末: らいしゅうまつ
+  晩ご飯: ばんごはん
+  仕事帰り: しごとがえり
+  何時: なんじ
+  遅め: おそめ
+  LINE: らいん          # read ぃね otherwise (as in day1-line)
+  # times: kuromoji reads digits one by one; give each time its full reading.
+  ６時: ろくじ
+  ７時: しちじ
+  ８時: はちじ
+  ９時: くじ
+  １８時: じゅうはちじ
+  １９時: じゅうくじ
+  ２０時: にじゅうじ
+  ２１時: にじゅういちじ
+  # 〜時半 splits as digits + 時半 (７時半 was read ななじはん, １９時半 いちきゅうじはん): ai-review 2026-11-30 #1, #2
+  ６時半: ろくじはん
+  ７時半: しちじはん
+  １８時半: じゅうはちじはん
+  １９時半: じゅうくじはん
+  ８時半: はちじはん
+  ２０時半: にじゅうじはん
+senses:
+  # The sense each teach word has in this scene (JMdict id, sense counted from 1); see AUTHORING "Readings and the dictionary".
+  空く: { id: 1586270, sense: 4 }     # 空いてる（あいてる）: "to be free, available", as in day1-line
+  正直: { id: 1377590, sense: 2 }     # でも正直、…: "honestly, frankly" (adverb), not "honest"
+  なかなか: { id: 1599420, sense: 2 } # なかなか会えない: "(not) readily", not "very"
+  無理: { id: 1530970, sense: 5 }     # 無理しないで: "to work too hard; overdo it"
+  了解: { id: 1553310, sense: 2 }     # 了解。: "OK, roger"
+  おやすみ: { id: 1612680, sense: 3 } # "good night", not "holiday" (as in day1-line)
+nodes:
+  stamp_in:
+    type: line
+    speaker: partner
+    text: （「やっほー」と手をふるクマのスタンプ）
+    source: authored
+    hints:
+      ja: ハルトから、クマが手をふっているスタンプが来ました。
+      note: 「スタンプ」＝LINEで送る、大きな絵。「やっほー」は、仲のいい人への軽いあいさつです。「手をふる」＝手を左右に動かす。
+      en: (A sticker of a bear waving, saying "Heyyy!")
+    teach: { words: [スタンプ] }
+    next: aq_gate
+
+  aq_gate:
+    type: branch
+    if: { flag: aquarium_date }
+    then: aq_week_gate
+    else: no_aq
+
+  aq_week_gate:
+    type: branch
+    if: { flag: weekend_busy }
+    then: aq_next
+    else: aq_this
+
+  aq_this:
+    type: line
+    speaker: partner
+    text: 週末の水族館、楽しみだな。でも正直、それまで会えないのはちょっと長いなって。
+    source: authored
+    hints:
+      ja: 週末に水族館に行くのが楽しみです。でも正直、それまで会えないのは少し長いと思っています。
+      note: 「楽しみだ」＝その日が来るのがうれしい。「正直」＝本当の気持ちを言うと。「〜なって」は「〜なと思って」の短い形で、自分の気持ちをやわらかく伝えます。
+      en: Can't wait for the aquarium this weekend. But honestly, going till then without seeing you feels long.
+    teach: { words: [楽しみ, 正直] }
+    next: ask_free
+
+  aq_next:
+    type: line
+    speaker: partner
+    text: 来週末の水族館、楽しみだな。でも、それまで会えないのは長すぎるよな。
+    source: authored
+    hints:
+      ja: 来週末の水族館が楽しみです。でも、それまで会えないのは長いです。
+      note: 「来週末」＝来週の土曜日と日曜日。「長すぎる」＝長さが、ちょうどいいより多い。「〜よな」＝くだけた「〜よね」。
+      en: Can't wait for the aquarium next weekend. But going that long without seeing you is too long, right?
+    teach: { words: [楽しみ] }
+    next: ask_free
+
+  no_aq:
+    type: line
+    speaker: partner
+    text: 最近、平日はなかなか会えないよな。
+    source: authored
+    hints:
+      ja: このごろ、月曜日から金曜日は、あまり会えませんね。
+      note: 「平日」＝土日と祝日ではない日（月曜〜金曜）。「なかなか〜ない」＝思うように、かんたんには〜ない。
+      en: We hardly get to see each other on weekdays lately, huh.
+    teach: { words: [平日, なかなか] }
+    next: ask_free
+
+  ask_free:
+    type: line
+    speaker: partner
+    text: 明日の夜って空いてる？
+    source: tatoeba:8814342
+    hints:
+      ja: 明日の夜、予定がありますか？と聞いています。
+      note: 「空いてる」＝「空いている」の話し言葉で、ここでは予定がない、時間があるという意味です。「〜って」は話題を出す「〜は」の話し言葉です。
+      en: Are you free tomorrow night?
+    teach: { words: [空く] }
+    next: invite
+
+  invite:
+    type: choice
+    speaker: partner
+    text: ちゃんと誘います。仕事のあと、一緒に晩ご飯でも行きませんか？
+    source: authored
+    hints:
+      ja: ハルトが、明日の仕事のあとに、晩ご飯を食べに行こうとさそっています。行きたい気持ちを返しましょう。
+      note: いつもはくだけた話し方のハルトが、デートのさそいなので、わざと「〜ませんか」とていねいに言っています（ちょっとした冗談です）。いつもなら「一緒に行かない？」と聞くところです。「誘う」＝一緒に何かをしようと声をかける。「晩ご飯でも」の「でも」は「たとえば晩ご飯」というやわらかい言い方です。
+      en: Let me ask you properly. Would you like to go out for dinner with me after work?
+    teach: { words: [誘う, 晩ご飯], grammar: [g-masen-ka] }
+    options:
+      - text: うん、空いてるよ！ 行きたい。
+        en: Yes, I'm free! I'd love to.
+        next: yes_reply
+        effects: { relationships: { partner: 1 } }
+      - text: 行く！ でも明日、ちょっと残業になるかも。
+        en: I'm in! But I might have to work a bit late tomorrow.
+        next: late_reply
+        effects: { relationships: { partner: 1 } }
+      - text: 行けたら行く。
+        en: I'll come if I can.
+        next: invite
+        etiquette:
+          ja: 「行けたら行く」は、日本では「たぶん行かない」という、やわらかい断りに聞こえることが多い言い方です。恋人のさそいにこう返すと、「行きたくないのかな」と思われるかもしれません。行きたい時は「行く！」、予定がわからない時は「残業かもしれないけど、行きたい」のように、気持ちと事情をはっきり伝えると安心してもらえます。
+          en: In Japan, 行けたら行く ("I'll come if I can") often sounds like a soft "probably not". Said to your partner's invitation, it may make him think you don't want to go. If you want to go, say 行く！; if you're unsure of your schedule, say so plainly, e.g. "I might have overtime, but I want to go."
+
+  yes_reply:
+    type: line
+    speaker: partner
+    text: よっしゃ！ じゃあ、時間決めよっか。
+    source: authored
+    hints:
+      ja: うれしいです。では、会う時間を決めましょう。
+      note: 「よっしゃ」＝うれしい時の、くだけた言葉。「決めよっか」＝「決めようか」の話し言葉。
+      en: Yes! Okay, let's decide on a time.
+    teach: { words: [決める] }
+    next: ask_time
+
+  late_reply:
+    type: line
+    speaker: partner
+    text: 全然いいよ。残業なら、終わってからで大丈夫。無理しないでな。
+    source: authored
+    hints:
+      ja: だいじょうぶです。仕事が長くなったら、終わってから会いましょう。がんばりすぎないでください。
+      note: 「残業」＝決まった時間のあとも、会社で仕事をすること。「無理しないで」＝体や時間に合わないことを、がんばってしないで。相手の都合を気にかける一言です。
+      en: That's totally fine. If you have overtime, after you finish is fine. Don't push yourself.
+    teach: { words: [残業, 無理] }
+    next: ask_time
+
+  # One question, several right answers: each time goes to its own short confirmation, which sets date_time.
+  # Ambiguous replies (仕事が終わったら, わからない) are in no list: they don't name a time.
+  ask_time:
+    type: input
+    speaker: partner
+    text: 何時なら都合いい？
+    source: authored
+    hints:
+      ja: 明日、何時なら会えますか？と聞いています。「７時なら大丈夫」のように、時間を答えましょう。残業がありそうなら、少し遅い時間でもいいです。
+      note: 「都合」＝予定や時間が合うかどうか。「都合がいい」＝その時間なら大丈夫。話し言葉では「が」が落ちて「都合いい？」になります。答えは「７時」「８時ごろ」「７時なら大丈夫」のように短くていいです。
+      en: What time works for you?
+    teach: { words: [都合] }
+    accept: [７時, ７時で, ７時がいい, ７時でいい, ７時でいいよ, ７時ならいいよ, ７時なら大丈夫, ７時なら大丈夫だよ, ７時なら行ける, ７時なら行けるよ, ７時ごろ, ７時ごろなら行けるよ, ７時ごろなら大丈夫, ７時くらい, ７時ぐらい, ７時くらいなら行ける, ７時にしよう, ７時でどう, ７時はどう, ７時かな, じゃあ、７時で, うん、７時なら大丈夫, ７時に会おう, 夜７時, ７時から, ７時からなら大丈夫, ７時からなら行ける, ７時以降, １９時, １９時で, １９時がいい, １９時でいい, １９時でいいよ, １９時ならいいよ, １９時なら大丈夫, １９時なら大丈夫だよ, １９時なら行ける, １９時なら行けるよ, １９時ごろ, １９時ごろなら行けるよ, １９時ごろなら大丈夫, １９時くらい, １９時ぐらい, １９時くらいなら行ける, １９時にしよう, １９時でどう, １９時はどう, １９時かな, じゃあ、１９時で, うん、１９時なら大丈夫, １９時に会おう, 夜１９時, １９時から, １９時からなら大丈夫, １９時からなら行ける, １９時以降, ７時以降なら大丈夫, ７時過ぎなら大丈夫, 仕事が終わってから、７時ごろ, ７時です, ７時なら大丈夫です, １９時です]
+    next: time_7
+    branches:
+      - accept: [７時半, ７時半で, ７時半がいい, ７時半でいい, ７時半でいいよ, ７時半ならいいよ, ７時半なら大丈夫, ７時半なら大丈夫だよ, ７時半なら行ける, ７時半なら行けるよ, ７時半ごろ, ７時半ごろなら行けるよ, ７時半ごろなら大丈夫, ７時半くらい, ７時半ぐらい, ７時半くらいなら行ける, ７時半にしよう, ７時半でどう, ７時半はどう, ７時半かな, じゃあ、７時半で, うん、７時半なら大丈夫, ７時半に会おう, 夜７時半, ７時半から, ７時半からなら大丈夫, ７時半からなら行ける, ７時半以降, １９時半, １９時半で, １９時半がいい, １９時半でいい, １９時半でいいよ, １９時半ならいいよ, １９時半なら大丈夫, １９時半なら大丈夫だよ, １９時半なら行ける, １９時半なら行けるよ, １９時半ごろ, １９時半ごろなら行けるよ, １９時半ごろなら大丈夫, １９時半くらい, １９時半ぐらい, １９時半くらいなら行ける, １９時半にしよう, １９時半でどう, １９時半はどう, １９時半かな, じゃあ、１９時半で, うん、１９時半なら大丈夫, １９時半に会おう, 夜１９時半, １９時半から, １９時半からなら大丈夫, １９時半からなら行ける, １９時半以降]
+        next: time_730
+      - accept: [８時, ８時で, ８時がいい, ８時でいい, ８時でいいよ, ８時ならいいよ, ８時なら大丈夫, ８時なら大丈夫だよ, ８時なら行ける, ８時なら行けるよ, ８時ごろ, ８時ごろなら行けるよ, ８時ごろなら大丈夫, ８時くらい, ８時ぐらい, ８時くらいなら行ける, ８時にしよう, ８時でどう, ８時はどう, ８時かな, じゃあ、８時で, うん、８時なら大丈夫, ８時に会おう, 夜８時, ８時から, ８時からなら大丈夫, ８時からなら行ける, ８時以降, ２０時, ２０時で, ２０時がいい, ２０時でいい, ２０時でいいよ, ２０時ならいいよ, ２０時なら大丈夫, ２０時なら大丈夫だよ, ２０時なら行ける, ２０時なら行けるよ, ２０時ごろ, ２０時ごろなら行けるよ, ２０時ごろなら大丈夫, ２０時くらい, ２０時ぐらい, ２０時くらいなら行ける, ２０時にしよう, ２０時でどう, ２０時はどう, ２０時かな, じゃあ、２０時で, うん、２０時なら大丈夫, ２０時に会おう, 夜２０時, ２０時から, ２０時からなら大丈夫, ２０時からなら行ける, ２０時以降, ８時以降なら大丈夫, ８時なら確実, ８時なら確実に行ける, ８時です, ８時なら大丈夫です, 残業になったら８時ごろかな]
+        next: time_8
+      - accept: [８時半, ８時半で, ８時半がいい, ８時半でいい, ８時半でいいよ, ８時半ならいいよ, ８時半なら大丈夫, ８時半なら大丈夫だよ, ８時半なら行ける, ８時半なら行けるよ, ８時半ごろ, ８時半ごろなら行けるよ, ８時半ごろなら大丈夫, ８時半くらい, ８時半ぐらい, ８時半くらいなら行ける, ８時半にしよう, ８時半でどう, ８時半はどう, ８時半かな, じゃあ、８時半で, うん、８時半なら大丈夫, ８時半に会おう, 夜８時半, ８時半から, ８時半からなら大丈夫, ８時半からなら行ける, ８時半以降, ２０時半, ２０時半で, ２０時半がいい, ２０時半でいい, ２０時半でいいよ, ２０時半ならいいよ, ２０時半なら大丈夫, ２０時半なら大丈夫だよ, ２０時半なら行ける, ２０時半なら行けるよ, ２０時半ごろ, ２０時半ごろなら行けるよ, ２０時半ごろなら大丈夫, ２０時半くらい, ２０時半ぐらい, ２０時半くらいなら行ける, ２０時半にしよう, ２０時半でどう, ２０時半はどう, ２０時半かな, じゃあ、２０時半で, うん、２０時半なら大丈夫, ２０時半に会おう, 夜２０時半, ２０時半から, ２０時半からなら大丈夫, ２０時半からなら行ける, ２０時半以降]
+        next: time_830
+      - accept: [９時, ９時で, ９時がいい, ９時でいい, ９時でいいよ, ９時ならいいよ, ９時なら大丈夫, ９時なら大丈夫だよ, ９時なら行ける, ９時なら行けるよ, ９時ごろ, ９時ごろなら行けるよ, ９時ごろなら大丈夫, ９時くらい, ９時ぐらい, ９時くらいなら行ける, ９時にしよう, ９時でどう, ９時はどう, ９時かな, じゃあ、９時で, うん、９時なら大丈夫, ９時に会おう, 夜９時, ９時から, ９時からなら大丈夫, ９時からなら行ける, ９時以降, ２１時, ２１時で, ２１時がいい, ２１時でいい, ２１時でいいよ, ２１時ならいいよ, ２１時なら大丈夫, ２１時なら大丈夫だよ, ２１時なら行ける, ２１時なら行けるよ, ２１時ごろ, ２１時ごろなら行けるよ, ２１時ごろなら大丈夫, ２１時くらい, ２１時ぐらい, ２１時くらいなら行ける, ２１時にしよう, ２１時でどう, ２１時はどう, ２１時かな, じゃあ、２１時で, うん、２１時なら大丈夫, ２１時に会おう, 夜２１時, ２１時から, ２１時からなら大丈夫, ２１時からなら行ける, ２１時以降]
+        next: time_9
+      - accept: [６時, ６時で, ６時がいい, ６時でいい, ６時でいいよ, ６時ならいいよ, ６時なら大丈夫, ６時なら大丈夫だよ, ６時なら行ける, ６時なら行けるよ, ６時ごろ, ６時ごろなら行けるよ, ６時ごろなら大丈夫, ６時くらい, ６時ぐらい, ６時くらいなら行ける, ６時にしよう, ６時でどう, ６時はどう, ６時かな, じゃあ、６時で, うん、６時なら大丈夫, ６時に会おう, 夜６時, ６時から, ６時からなら大丈夫, ６時からなら行ける, ６時以降, ６時半, ６時半で, ６時半がいい, ６時半でいい, ６時半でいいよ, ６時半ならいいよ, ６時半なら大丈夫, ６時半なら大丈夫だよ, ６時半なら行ける, ６時半なら行けるよ, ６時半ごろ, ６時半ごろなら行けるよ, ６時半ごろなら大丈夫, ６時半くらい, ６時半ぐらい, ６時半くらいなら行ける, ６時半にしよう, ６時半でどう, ６時半はどう, ６時半かな, じゃあ、６時半で, うん、６時半なら大丈夫, ６時半に会おう, 夜６時半, ６時半から, ６時半からなら大丈夫, ６時半からなら行ける, ６時半以降, １８時, １８時で, １８時がいい, １８時でいい, １８時でいいよ, １８時ならいいよ, １８時なら大丈夫, １８時なら大丈夫だよ, １８時なら行ける, １８時なら行けるよ, １８時ごろ, １８時ごろなら行けるよ, １８時ごろなら大丈夫, １８時くらい, １８時ぐらい, １８時くらいなら行ける, １８時にしよう, １８時でどう, １８時はどう, １８時かな, じゃあ、１８時で, うん、１８時なら大丈夫, １８時に会おう, 夜１８時, １８時から, １８時からなら大丈夫, １８時からなら行ける, １８時以降, １８時半, １８時半で, １８時半がいい, １８時半でいい, １８時半でいいよ, １８時半ならいいよ, １８時半なら大丈夫, １８時半なら大丈夫だよ, １８時半なら行ける, １８時半なら行けるよ, １８時半ごろ, １８時半ごろなら行けるよ, １８時半ごろなら大丈夫, １８時半くらい, １８時半ぐらい, １８時半くらいなら行ける, １８時半にしよう, １８時半でどう, １８時半はどう, １８時半かな, じゃあ、１８時半で, うん、１８時半なら大丈夫, １８時半に会おう, 夜１８時半, １８時半から, １８時半からなら大丈夫, １８時半からなら行ける, １８時半以降]
+        next: too_early
+      - accept: [何時でもいい, 何時でもいいよ, 何時でも大丈夫, 何時でも大丈夫だよ, 何時でも, いつでもいい, いつでもいいよ, 合わせるよ, そっちに合わせるよ, 任せる, 任せるよ, お任せ]
+        next: time_any
+
+  time_7:
+    type: line
+    speaker: partner
+    text: 了解。じゃあ、７時な。
+    source: authored
+    hints:
+      ja: わかりました。では、その時間に会いましょう。
+      note: 「了解」＝わかった（くだけた言い方）。「〜な」は、くだけた文の終わりです。
+      en: Got it. Seven o'clock, then.
+    teach: { words: [了解] }
+    effects: { flags: { date_time: 19時 } }
+    next: place_q
+
+  time_730:
+    type: line
+    speaker: partner
+    text: 了解。じゃあ、７時半な。
+    source: authored
+    hints:
+      ja: わかりました。では、その時間に会いましょう。
+      note: 「了解」＝わかった（くだけた言い方）。「〜な」は、くだけた文の終わりです。
+      en: Got it. Seven thirty, then.
+    teach: { words: [了解] }
+    effects: { flags: { date_time: 19時半 } }
+    next: place_q
+
+  time_8:
+    type: line
+    speaker: partner
+    text: 了解。じゃあ、８時な。
+    source: authored
+    hints:
+      ja: わかりました。では、その時間に会いましょう。
+      note: 「了解」＝わかった（くだけた言い方）。「〜な」は、くだけた文の終わりです。
+      en: Got it. Eight o'clock, then.
+    teach: { words: [了解] }
+    effects: { flags: { date_time: 20時 } }
+    next: place_q
+
+  # 8時半 keeps date_time 20時 (the values day3-date reads stay 19時/19時半/20時/21時): ハルト gets there at 8 and waits.
+  time_830:
+    type: line
+    speaker: partner
+    text: ８時半か、了解。俺は８時ごろには着いてるから、先に入って待ってるよ。
+    source: authored
+    hints:
+      ja: ８時半ですね。わかりました。ハルトは８時ごろに着いて、先に店に入って待っています。
+      note: 「着いてる」＝「着いている」の話し言葉で、もう着いた状態。「先に」＝相手より前に。
+      en: Eight thirty, got it. I'll be there by around eight, so I'll go in first and wait.
+    teach: { words: [了解] }
+    effects: { flags: { date_time: 20時 } }
+    next: place_q
+
+  time_9:
+    type: line
+    speaker: partner
+    text: ９時な。ちょっと遅めだけど、了解。
+    source: authored
+    hints:
+      ja: ９時ですね。少し遅い時間ですが、わかりました。
+      note: 「遅め」＝少し遅いほう。「〜め」は「少し〜のほう」という意味です（早め、多め）。
+      en: Nine, then. A bit on the late side, but got it.
+    teach: { words: [遅め, 了解] }
+    effects: { flags: { date_time: 21時 } }
+    next: place_q
+
+  too_early:
+    type: choice
+    speaker: partner
+    text: ごめん、俺、明日は６時半まで仕事なんだ。７時でもいい？
+    source: authored
+    hints:
+      ja: ハルトは明日、６時半まで仕事があります。だから、７時にしてもいいですか？と聞いています。
+      note: 「〜なんだ」は、理由や事情を説明する話し言葉です。「〜でもいい？」＝〜でもかまいませんか。
+      en: Sorry, I'm at work until 6:30 tomorrow. Is seven okay?
+    effects: { flags: { date_time: 19時 } }
+    options:
+      - text: うん、７時でいいよ。
+        en: Sure, seven is fine.
+        next: place_q
+      - text: わかった。じゃあ、７時ね。
+        en: Okay. Seven, then.
+        next: place_q
+
+  time_any:
+    type: line
+    speaker: partner
+    text: じゃあ、７時にしよっか。
+    source: authored
+    hints:
+      ja: では、７時にしましょう。
+      note: 「しよっか」＝「しようか」の話し言葉。「〜にする」＝〜に決める。
+      en: Let's make it seven, then.
+    effects: { flags: { date_time: 19時 } }
+    next: place_q
+
+  # Three directions, all accepted: the ファミレス (→ famires_yes), the Italian place (→ italian, which needs a
+  # booking, so they still go to the ファミレス), and "either is fine" (→ any_place, ハルト picks the ファミレス).
+  # 大丈夫／いいよ are in no list: they don't say which place.
+  place_q:
+    type: input
+    speaker: partner
+    text: 場所は、駅前のイタリアンと近くのファミレス、どっちがいい？
+    source: authored
+    hints:
+      ja: 駅の前のイタリア料理の店と、近くのファミリーレストランと、どちらがいいですか？ 近くて安いのはファミレスです。
+      note: 「ファミレス」＝ファミリーレストラン。「駅前」＝駅のすぐ前。「どっち」＝「どちら」の話し言葉。答えは「ファミレスのほうがいいな」のように「〜のほうが」で言えます。
+      en: For the place, which would you prefer, the Italian place by the station or the family restaurant nearby?
+    teach: { words: [駅前, ファミレス], grammar: [g-hou-ga] }
+    accept:
+      - ファミレス
+      - ファミレスがいい
+      - ファミレスがいいな
+      - ファミレスがいいかな
+      - ファミレスのほうがいい
+      - ファミレスのほうがいいな
+      - ファミレスのほうがいいかな
+      - ファミレスかな
+      - ファミレスで
+      - ファミレスでいい
+      - ファミレスでいいよ
+      - ファミレスにしよう
+      - ファミレスにしよっか
+      - ファミレス行こう
+      - ファミレスに行こう
+      - ファミレスがいいです
+      - ファミレスのほうがいいです
+      - 近くのファミレス
+      - 近くのファミレスがいい
+      - 近くのファミレスがいいな
+      - 近くのファミレスにしよう
+      - 近いほうがいい
+      - 近いほうがいいな
+      - 安いほうがいい
+      - ファミレスのほうが近いし
+      - ファミレスのほうが近いからいい
+      - ファミレスのほうが気楽
+      - ファミレスのほうが気楽でいいな
+      - 明日は平日だし、ファミレスがいいな
+      - じゃあ、ファミレス
+      - じゃあ、ファミレスで
+      - うん、ファミレスがいい
+    next: famires_yes
+    branches:
+      - accept:
+          - イタリアン
+          - イタリアンがいい
+          - イタリアンがいいな
+          - イタリアンがいいかな
+          - イタリアンのほうがいい
+          - イタリアンのほうがいいな
+          - イタリアンかな
+          - イタリアンで
+          - イタリアンにしよう
+          - イタリアン行きたい
+          - イタリアンに行きたい
+          - イタリアンがいいです
+          - イタリアンのほうがいいです
+          - 駅前のイタリアン
+          - 駅前のイタリアンがいい
+          - 駅前のイタリアンがいいな
+          - 駅前のイタリアンにしよう
+          - じゃあ、イタリアン
+        next: italian
+      - accept:
+          - どっちでもいい
+          - どっちでもいいよ
+          - どっちでも
+          - どっちでも大丈夫
+          - どっちでも大丈夫だよ
+          - どちらでもいい
+          - どっちもいいね
+          - どっちも好き
+          - 任せるよ
+          - 場所は任せる
+          - 場所は任せるよ
+          - そっちが決めて
+          - 迷う
+          - うーん、迷う
+        next: any_place
+
+  famires_yes:
+    type: line
+    speaker: partner
+    text: だよな。安いし近いし、仕事帰りにちょうどいい。
+    source: authored
+    hints:
+      ja: そうですね。ファミレスは安くて、近くて、仕事が終わってから行くのにいいです。
+      note: 「だよな」＝くだけた「そうだよね」。「〜し、〜し」＝理由をならべる言い方。「仕事帰り」＝仕事が終わって帰る途中。「ちょうどいい」＝ぴったり合う。
+      en: Right? It's cheap and close, perfect on the way home from work.
+    teach: { words: [仕事帰り, ちょうど] }
+    next: famires_set
+
+  italian:
+    type: choice
+    speaker: partner
+    text: いいね。……あ、でもあそこ人気だから、明日だともう予約取れないかもな。今回はファミレスでもいい？
+    source: authored
+    hints:
+      ja: イタリアンは人気の店なので、明日の予約はもう取れないかもしれません。だから、今回はファミレスでもいいですか？と聞いています。
+      note: 「人気」＝たくさんの人に好かれていること。「予約」＝店などに、前もって席を取っておくこと。「予約が取れる」＝予約ができる。話し言葉では「が」が落ちます。「今回は」＝今度のこの一回は。
+      en: Nice. ...Oh, but that place is popular, so we probably can't get a reservation for tomorrow anymore. Is the family restaurant okay this time?
+    teach: { words: [人気, 予約] }
+    options:
+      - text: うん、ファミレスでいいよ。
+        en: Sure, the family restaurant is fine.
+        next: famires_set
+      - text: そっか。じゃあ、イタリアンはまた今度ね。
+        en: I see. The Italian place another time, then.
+        next: famires_set
+
+  any_place:
+    type: line
+    speaker: partner
+    text: じゃあ、ファミレスにしよっか。近いし、仕事帰りでも気軽に行けるし。
+    source: authored
+    hints:
+      ja: では、ファミレスにしましょう。近いので、仕事が終わってからでも、かんたんに行けます。
+      note: 「気軽に」＝むずかしく考えないで、かんたんに。「〜し、〜し」＝理由をならべる言い方。
+      en: Let's go with the family restaurant, then. It's close, and easy to drop by on the way home from work.
+    teach: { words: [仕事帰り, 気軽] }
+    next: famires_set
+
+  famires_set:
+    type: line
+    speaker: partner
+    text: 決まり！ じゃあ明日、ファミレスでな。
+    source: authored
+    hints:
+      ja: これで決まりました。では、明日ファミレスで会いましょう。
+      note: 「決まり」＝決まったこと（くだけた言い方で「それで決定！」）。「〜でな」＝くだけた「〜でね」。
+      en: It's settled! See you at the family restaurant tomorrow, then.
+    effects: { flags: { date_place: famires } }
+    next: cook_gate
+
+  cook_gate:
+    type: branch
+    if: { flag: promised_to_cook }
+    then: cook_line
+    else: bedtime
+
+  cook_line:
+    type: choice
+    speaker: partner
+    text: あ、そうだ。肉じゃがの約束も、忘れてないからな。
+    source: authored
+    hints:
+      ja: 昨日、肉じゃがを作ってあげると約束しました。ハルトは、それをおぼえています。
+      note: 「約束」＝これをすると、相手と決めたこと。「忘れてない」＝「忘れていない」の話し言葉。「〜からな」は、念をおす言い方です（男性がよく使います）。
+      en: Oh, right. I haven't forgotten your nikujaga promise, you know.
+    teach: { words: [約束] }
+    options:
+      - text: わかってるって。今度ちゃんと作るね。
+        en: I know, I know! I'll make it for you properly next time.
+        next: bedtime
+      - text: えー、覚えてたの？（笑）
+        en: Aw, you remembered? (lol)
+        next: bedtime
+
+  bedtime:
+    type: input
+    speaker: partner
+    text: 明日、楽しみにしてる。じゃあ、そろそろ寝るわ。おやすみ。
+    source: authored
+    hints:
+      ja: ハルトはもう寝ます。寝る前のあいさつを返しましょう。
+      note: 「楽しみにする」＝その日が来るのを、うれしく待つ。寝る前は「おやすみ」（ていねいに言うと「おやすみなさい」）。「私も楽しみ」と一言足してもいいです。
+      en: Looking forward to tomorrow. Well, I'm off to bed. Night.
+    teach: { words: [楽しみ, おやすみ] }
+    accept:
+      - おやすみ
+      - おやすみー
+      - おやすみなさい
+      - うん、おやすみ
+      - うん、おやすみなさい
+      - おやすみ、また明日
+      - おやすみ、また明日ね
+      - また明日ね、おやすみ
+      - 楽しみにしてるね、おやすみ
+      - じゃあね、おやすみ
+      - 私も楽しみ、おやすみ
+      - 私も楽しみにしてる、おやすみ
+      - 私も楽しみにしてるね、おやすみ
+      - うん、楽しみにしてる、おやすみ
+      - 楽しみだね、おやすみ
+      - 楽しみ、おやすみ
+      - 私も、おやすみ
+      - おやすみ、明日楽しみだね
+      - おやすみ、明日楽しみにしてる
+      - おやすみ、ゆっくり寝てね
+      - おやすみ、ゆっくり休んでね
+      - おやすみ、明日もがんばろうね
+      - おやすみ、ありがとう
+      - ありがとう、おやすみ
+      - 誘ってくれてありがとう、おやすみ
+      - わかった、おやすみ
+      - うん、おやすみ、また明日ね
+      - おやすみ、いい夢見てね
+    next: stamp_out
+
+  stamp_out:
+    type: line
+    speaker: partner
+    text: （「また明日」と手をふるクマのスタンプ）
+    source: authored
+    hints:
+      ja: ハルトから、「また明日」のスタンプが来ました。
+      note: 「また明日」＝明日また会おう、という別れのあいさつ。
+      en: (A sticker of a bear waving, saying "See you tomorrow")
+    next: done
+
+  done:
+    type: end

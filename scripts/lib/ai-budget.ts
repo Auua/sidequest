@@ -71,6 +71,9 @@ export type LedgerEntry = {
   /** true: counted from the response's usage; false: estimated (prompt chars / 2, and the output cap). */
   reported: boolean
   usd: number
+  /** true: Gemini rejected the request with an HTTP 4xx status, which is not billed; usd is 0. */
+  rejected?: boolean
+  status?: number
 }
 
 type LedgerFile = { version: 1; entries: LedgerEntry[] }
@@ -107,11 +110,24 @@ export function usageOf(res: unknown): Usage | undefined {
   return { inputTokens: input, outputTokens: out + (num(u.total_thought_tokens) ?? 0) }
 }
 
+const REJECTED_STATUSES = [400, 401, 403, 404, 429]
+
+/** HTTP status of a Gemini rejection that is not billed (400, 401, 403, 404, 429), else undefined. Timeouts, network errors (no status) and 5xx are undefined: the request may have been processed. */
+export function rejectionStatus(e: unknown): number | undefined {
+  const s = (e as { status?: unknown } | null | undefined)?.status
+  return typeof s === 'number' && REJECTED_STATUSES.includes(s) ? s : undefined
+}
+
+/** True when the error is a non-billed rejection (see rejectionStatus). */
+export const isNonBilledRejection = (e: unknown): boolean => rejectionStatus(e) !== undefined
+
 export type Budget = {
   /** Checks every limit, then writes an estimated entry to the ledger. Throws BudgetError (and sends nothing) if a limit would be exceeded. */
   begin(model: string, promptChars: number): string
   /** Replaces the estimate of an attempt with the reported usage. Without usage the (conservative) estimate stays. */
   settle(id: string, usage?: Usage): void
+  /** Settles an attempt after a failed request: a non-billed rejection (see rejectionStatus) records $0, anything else keeps the estimate. */
+  fail(id: string, error: unknown): void
   summary(): string
   readonly requestsThisRun: number
 }
@@ -177,6 +193,17 @@ export function createBudget(opts: { ledgerPath: string; limits?: Limits; now?: 
       e.usd = costUsd(e.model, usage.inputTokens, usage.outputTokens, opts.prices)
       save(ledger)
     },
+    fail(id, error) {
+      const status = rejectionStatus(error)
+      if (status === undefined) return
+      const ledger = readLedger(opts.ledgerPath)
+      const e = ledger.entries.find((x) => x.id === id)
+      if (!e) return
+      e.rejected = true
+      e.status = status
+      e.usd = 0
+      save(ledger)
+    },
     summary() {
       let day = 0
       let usd = 0
@@ -191,4 +218,36 @@ export function createBudget(opts: { ledgerPath: string; limits?: Limits; now?: 
       return run
     },
   }
+}
+
+export type LedgerGroup = { count: number; usd: number }
+export type LedgerSummary = { reported: LedgerGroup; rejected: LedgerGroup; unreported: LedgerGroup }
+
+const groupOf = (entries: LedgerEntry[]): LedgerGroup => ({ count: entries.length, usd: entries.reduce((a, e) => a + e.usd, 0) })
+const isRejected = (e: LedgerEntry): boolean => e.rejected === true
+
+/** Counts and USD of reported, rejected (not billed) and unreported (estimate only) entries. No keys, no prompts. */
+export function ledgerSummary(ledgerPath: string): LedgerSummary {
+  const entries = readLedger(ledgerPath).entries
+  return {
+    reported: groupOf(entries.filter((e) => e.reported && !isRejected(e))),
+    rejected: groupOf(entries.filter(isRejected)),
+    unreported: groupOf(entries.filter((e) => !e.reported && !isRejected(e))),
+  }
+}
+
+/** Entries from before this instant come from the older guard, which never settled rejections; newer unreported entries (timeouts, 5xx) may really have been billed. */
+export const GUARD_FIX_AT = Date.parse('2026-12-01T00:00:00Z')
+
+/** One-off cleanup: drops entries that are neither reported nor rejected, are older than `olderThanMs` and predate the guard fix (GUARD_FIX_AT). Returns what was dropped. */
+export function dropUnreported(ledgerPath: string, now: Date = new Date(), olderThanMs = 10 * 60_000): LedgerGroup {
+  const ledger = readLedger(ledgerPath)
+  const drop = (e: LedgerEntry): boolean => !e.reported && !isRejected(e) && Date.parse(e.at) < GUARD_FIX_AT && now.getTime() - Date.parse(e.at) > olderThanMs
+  const dropped = ledger.entries.filter(drop)
+  if (dropped.length > 0) {
+    const tmp = `${ledgerPath}.tmp`
+    writeFileSync(tmp, JSON.stringify({ version: 1, entries: ledger.entries.filter((e) => !drop(e)) }, null, 2) + '\n')
+    renameSync(tmp, ledgerPath)
+  }
+  return groupOf(dropped)
 }

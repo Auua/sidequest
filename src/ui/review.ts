@@ -24,7 +24,7 @@ export class ReviewScreen {
     private root: HTMLElement,
     private srs: Srs,
     private settings: Settings,
-    private opts: { todayIds: string[]; now?: () => Date; /** Called after each grade, so the caller can save it at once. */ onGrade?: (id: string) => void },
+    private opts: { todayIds: string[]; vaultKnown?: ReadonlySet<string>; now?: () => Date; /** Called after each grade, so the caller can save it at once. */ onGrade?: (id: string) => void },
   ) {}
 
   /** Stops listening for keys without resolving (the app is being torn down). */
@@ -85,7 +85,7 @@ export class ReviewScreen {
     const box = el('div', 'review')
     box.append(el('div', 'review-progress', `${this.index + 1} / ${this.queue.length}`))
     const target = card.id.replace(/^word:/, '')
-    const rule = furiganaRule(this.settings, this.srs)
+    const rule = furiganaRule(this.settings, this.srs, this.opts.vaultKnown)
     const sentence = el('div', 'review-sentence')
     sentence.lang = 'ja'
     sentence.append(
