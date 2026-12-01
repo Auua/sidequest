@@ -15,6 +15,14 @@ Rules every quest follows (Tasks 13–17 and later). The schema is `src/content/
     - { accept: [お願いします, はい], next: warm_yes }   # its own short scene, then rejoin
   ```
   `submit` checks `accept` first, then each branch in order, and the first match wins. Misses, hints and the reveal (which shows `accept[0]`) work as before. Branch answers are listed in the review export as `(accept, branch n)` rows. Like `accept`, they do not count for teach words (R22). Use the hints to steer toward the intended answer, but accept both.
+- **Accept grids (`prefix` × `core`).** When an answer list is every prefix in front of every core, write the two sets and let the compiler expand them. A grid is an entry of `accept` (also in `branches` and `variants`) next to plain strings:
+  ```yaml
+  accept:
+    - 控えます                                  # a plain answer
+    - prefix: ['', はい、, すみません、]         # '' = no prefix
+      core: [気をつけます, 今後は気をつけます]    # 3 × 2 = 6 answers
+  ```
+  Every `prefix[i] + core[j]` is accepted, duplicates are dropped, and the compiled answers are the same as if you had listed them all. Both lists must be non-empty, and `{player}` is banned in both. The review export and the Gemini prompt show a grid as `prefix {…} × core {…} (N answers)` without its readings, so keep each prefix and core a natural phrase on its own. Do not use a grid for combinations that are not all natural; list those as plain answers.
 - **Variants checklist for typed answers.** Typed answers have missed natural variants in three quests so far. Before you finish an `accept` or `branches` list, go through each item:
   - with and without はい／いいえ (or いえ) in front;
   - です／ます forms, plus a plain short form where it fits (ステージング / ステージングです);

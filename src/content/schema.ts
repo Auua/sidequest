@@ -65,8 +65,32 @@ export const ConditionSchema = z.union([
 const ChoiceOptionRef = () => ChoiceOption
 
 const answerText = z.string().min(1).refine(noPlayerName, 'accept answers cannot contain {player}')
+/** Compact accept entry: every `prefix[i] + core[j]` is accepted. `''` in `prefix` means "no prefix". */
+const AcceptGridSchema = z
+  .object({
+    prefix: z.array(z.string().refine(noPlayerName, 'accept answers cannot contain {player}')).min(1),
+    core: z.array(answerText).min(1),
+  })
+  .strict()
+export type AcceptGrid = z.infer<typeof AcceptGridSchema>
+/** A plain accepted answer or a prefix × core grid. */
+export type AcceptEntry = string | AcceptGrid
+const acceptEntry = z.union([answerText, AcceptGridSchema])
+
+export const isAcceptGrid = (e: AcceptEntry): e is AcceptGrid => typeof e !== 'string'
+export const gridSize = (g: AcceptGrid): number => g.prefix.length * g.core.length
+
+/** Expands grids to every prefix + core pair; plain strings stay as they are. Order kept, duplicates dropped. */
+export function expandAccept(entries: readonly AcceptEntry[]): string[] {
+  const out = new Set<string>()
+  for (const e of entries) {
+    if (typeof e === 'string') out.add(e)
+    else for (const p of e.prefix) for (const c of e.core) out.add(p + c)
+  }
+  return [...out]
+}
 /** Another set of correct answers for an input node, leading somewhere else (e.g. "yes, please" vs "no, thanks"). */
-export const InputBranchSchema = z.object({ accept: z.array(answerText).min(1), next: nodeId }).strict()
+export const InputBranchSchema = z.object({ accept: z.array(acceptEntry).min(1), next: nodeId }).strict()
 
 /** Per-profile override of a node's wording; first matching variant wins, fields replace the base. */
 const VariantSchema = z
@@ -77,7 +101,7 @@ const VariantSchema = z
     source: z.lazy(() => SourceSchema).optional(),
     hints: z.lazy(() => HintsSchema).optional(),
     teach: z.lazy(() => TeachSchema).optional(),
-    accept: z.array(answerText).optional(),
+    accept: z.array(acceptEntry).optional(),
     branches: z.array(InputBranchSchema).optional(),
     options: z.array(z.lazy(ChoiceOptionRef)).optional(),
   })
@@ -105,7 +129,7 @@ const InputNode = z.object({
   type: z.literal('input'),
   ...spoken,
   text: z.string().min(1),
-  accept: z.array(answerText).min(1),
+  accept: z.array(acceptEntry).min(1),
   next: nodeId,
   /** Other correct answers, checked in order after `accept`; the first match goes to that branch's `next`. */
   branches: z.array(InputBranchSchema).optional(),
