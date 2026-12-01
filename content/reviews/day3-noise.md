@@ -22,3 +22,9 @@ There are no Gemini findings to decide yet. Only the author self-check below has
   - こちらこそ was split; merged and pinned (1004510). おかけ in two accepted answers was pinned to 掛ける sense 8 ("to cause inconvenience") to clear its warning.
   - 意外と has no JMdict entry; it is not taught (the note explains it), and the warning is justified next to the node.
 - Native-editor pass on every line: after_promise first opened with いえ、こちらこそ; since it answers a promise rather than an apology, it now opens with ありがとうございます。こちらこそ、…すみませんでした.
+
+### Task review round 1, 2026-12-01 (controller's language check, applied by Claude)
+- `promise` accept list rebuilt as every prefix × every core (871 answers; the sets are named in a YAML comment above the node). Adds 夜中 forms, 注意します, the positive 〜ようにします, そうします.
+- sorry_ok: やっぱり洗濯機だった → やっぱりこちらだった (she had already named the machine).
+- sato_line: back to 佐藤さん's polite です／ます register (いらしてた, 〜んですよね, 気にしないでくださいね).
+- reply: option 0 gives the same reason as the slip in the right order; etiquette note says to keep the reason short and after the apology. Option 1 en, the choice note, sorry_ok hints.ja, after_promise wording (アパートですし、お互い様ですから) and the g-you-ni-suru note (a softer promise than 〜しません) were also revised.
