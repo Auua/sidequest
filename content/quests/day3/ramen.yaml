@@ -1,0 +1,483 @@
+# Day 3, 昼 at the ラーメン屋 (Wednesday lunch, right after day3-estimate's meeting, which ends "そろそろお昼だ"):
+# lunch with 田中先輩. The player buys a 食券 first (sitting down first is the etiquette slip), reads the ticket
+# machine (style: document, prices, 大盛り +100円, toppings), says what she'll have (typed: 〜にします), is offered
+# 大盛り, says which noodle firmness she likes (typed: 硬めのほうが好きです), and picks 硬め／普通／柔らかめ when the
+# 店員 takes the tickets (choice). While they wait, 田中先輩 shares the review tip promised on day 2 (if asked) or
+# makes small talk. Leaving, the player says ごちそうさまでした to the staff (asking for the bill in a ticket
+# shop is the second etiquette slip), and thanks 田中先輩 if they treated (typed).
+# Grammar picked with `npm run vault-suggest` (shaky in the vault):
+#   g-hou-ga         (AとB、どっちが好き？／Aのほうが好きです: the noodle firmness; used once before in day2-date-plan)
+#   g-nakanaka-zehi  (なかなか〜ない／ぜひ〜たい・〜てください: new note, linked to the vault note)
+#   (g-nakute-mo-ii from day2-code-review comes back in offer_big: 大盛りにしなくていい？)
+# Carried over: 好み (day2-code-review), 預かる (day1-konbini, day2-parcel), なかなか (day2-date-plan), g-hou-ga,
+#   g-nakute-mo-ii; the `tanaka` relationship (days 1–2; ≥4 → 田中先輩 treats) and day2-code-review's
+#   `asked_tanaka_review_tips` flag (→ the review-tips talk).
+# 田中先輩 speaks casual-polite to the player (私, 〜よ, 〜ね); the player speaks です／ます and calls them 田中さん.
+# The 店員 uses 接客敬語.
+# Relationships: tanaka (thanking for the treat; the casual やった！ ありがとう！ costs one).
+# Flags later quests may read:
+#   tanaka_treated: 田中先輩 paid for lunch (set on the treat line).
+# Etiquette points: 食券 first, then sit; no bill in a ticket shop, ごちそうさまでした to the staff when leaving;
+# thanking a 先輩 who treats you with ごちそうになります／ごちそうさまでした (declining once first is common).
+# Slurping is fine (slurp's note); don't linger at lunchtime (leave's note).
+id: day3-ramen
+title: 昼・ラーメン屋
+review: ai-checked
+start: arrive
+readings:
+  # kuromoji splits or misreads these; merge them so the popup and review card show the whole word.
+  ラーメン屋: らーめんや
+  食券: しょっけん
+  券売機: けんばいき
+  お待たせしました: おまたせしました
+  大盛り: おおもり
+  味噌: みそ
+  醤油: しょうゆ
+  味玉: あじたま
+  つけ麺: つけめん
+  餃子: ぎょうざ
+  硬め: かため
+  硬さ: かたさ
+  柔らかめ: やわらかめ
+  お札: おさつ
+  いただきます: いただきます
+  ごちそうさま: ごちそうさま
+  長居: ながい
+  二人: ふたり         # read ににん otherwise
+  # validate then warns "not in dictionary" for the prices and counts on the ticket machine (850, 100, 5, …; machine,
+  # offer_big), 選べる (firmness, staff_ask: the potential form; JMdict lists only 選ぶ), お待ち (staff_ok), お気 (served:
+  # お気をつけください) and ズズッ (slurp, an onomatopoeia): expected, as in day1-konbini and day3-estimate. The readings
+  # are right (checked in the export), only the popup is missing. None of them is a teach word.
+senses:
+  お待たせしました: 2149640   # "thank you for waiting; sorry to have kept you waiting"
+  ごちそうさま: { id: 1270520, sense: 1 }   # "thank you (for the meal)", not the teasing second sense
+  なかなか: { id: 1599420, sense: 2 }      # なかなか入れない／納得できない: "by no means; not readily"
+  流れ: { id: 1552130, sense: 3 }          # ラーメン屋の流れ: "(step-by-step) procedure", not "flow of a fluid"
+  預かる: { id: 1544970, sense: 1 }        # 食券、お預かりします: "to keep; to hold on to" (as in day2-parcel)
+nodes:
+  arrive:
+    type: line
+    text: 見積もりのあと、田中先輩に誘われて、会社の近くのラーメン屋に来た。カウンターだけの小さな店だ。
+    source: authored
+    hints:
+      ja: 会議のあと、田中先輩と、会社の近くのラーメンの店に来ました。カウンターの席しかない、小さい店です。
+      note: 「誘われる」＝「いっしょに行こう」と言われる。「ラーメン屋」＝ラーメンの店（「〜屋」＝〜を売る店）。「カウンター」＝店の人の前にある、長いテーブルの席。
+      en: After the estimate, Tanaka-senpai invited me to a ramen shop near the office. It's a small place with only counter seats.
+    teach: { words: [ラーメン屋, 誘う] }
+    next: enter
+
+  enter:
+    type: choice
+    text: 入り口の横に食券機があって、カウンター席も空いている。
+    source: authored
+    hints:
+      ja: 入り口に、食べるもののチケットを買う機械があります。席も空いています。
+      note: 「食券」＝お店で食べるものを、先にお金を払って買うチケット。「食券機」＝食券を買う機械（「券売機」とも言います）。「空いている」＝人がいない。
+      en: There's a meal-ticket machine by the entrance, and there are free seats at the counter.
+    options:
+      - text: 先に食券を買う。
+        en: Buy a ticket first.
+        next: tanaka_gate
+      - text: まずカウンター席に座る。
+        en: Sit down at the counter first.
+        next: enter
+        etiquette:
+          ja: 食券機のあるお店では、ふつうは先に食券を買ってから席に座ります。先に座ると、お店の人に「先に食券をお願いします」と言われることが多いです。混んでいる時は先に席を取るように言うお店もありますが、まずは食券、と覚えておくと安心です。
+          en: In a shop with a ticket machine you usually buy your ticket first and then sit down; sit first and the staff will often ask you to get a ticket. A few busy shops have you take a seat first, but "ticket first" is the safe default.
+
+  # Reads days 1–2: polite greetings, owning up, softened review replies and asking for tips build tanaka up
+  # (about 3 after day 1, up to 6 after day 2). ≥4 → 田中先輩 treats.
+  tanaka_gate:
+    type: branch
+    if: { relationship: tanaka, gte: 4 }
+    then: treat
+    else: plain
+
+  treat:
+    type: line
+    speaker: tanaka
+    text: さっきの見積もり、お疲れさま。今日のお昼は、私がおごるよ。
+    source: authored
+    hints:
+      ja: さっきの会議、大変でしたね。今日の昼ご飯は、私があなたの分もお金を払います。
+      note: 「おごる」＝ほかの人の分も、自分がお金を払う。「お疲れさま」＝がんばった人への、ねぎらいの言葉。
+      en: Good work in the estimate meeting just now. Lunch is on me today.
+    teach: { words: [おごる] }
+    effects: { flags: { tanaka_treated: true } }
+    next: treat_reply
+
+  # ごちそう／お言葉 are only in the options (R22); ごちそうさま is taught on closing, the note explains the rest.
+  treat_reply:
+    type: choice
+    source: authored
+    hints:
+      ja: 先輩が、お昼のお金を払ってくれます。ていねいにお礼を言いましょう。
+      note: 「お言葉に甘えて」＝相手の親切を、ありがたく受ける時の言い方。「ごちそうになります」＝おごってもらう前に言うお礼。最初に一度「悪いです」と遠慮するのも、よくあることです。
+      en: Tanaka-senpai is paying for lunch. Thank them politely.
+    options:
+      - text: いいんですか？ ありがとうございます。じゃあ、お言葉に甘えて、ごちそうになります。
+        en: Are you sure? Thank you. In that case, I'll gratefully accept.
+        next: treat_ok
+        effects: { relationships: { tanaka: 1 } }
+      - text: やった！ ありがとう！
+        en: Yay! Thanks!
+        next: treat_reply
+        effects: { relationships: { tanaka: -1 } }
+        etiquette:
+          ja: 仲のいい先輩でも、職場の先輩には「です・ます」でお礼を言います。「やった！ ありがとう！」だけだと、くだけすぎて聞こえます。「ありがとうございます。ごちそうになります」と言いましょう。
+          en: Even with a friendly senior, thank a colleague above you in です／ます. やった！ ありがとう！ on its own sounds too casual; say ありがとうございます。ごちそうになります instead.
+      - text: いえ、そんな、悪いです。自分の分は自分で払います。
+        en: Oh no, I couldn't. I'll pay for my own.
+        next: treat_insist
+
+  treat_insist:
+    type: line
+    speaker: tanaka
+    text: いいから、いいから。たまには先輩らしいこと、させてよ。
+    source: authored
+    hints:
+      ja: 気にしないでください。ときどきは、先輩らしいことをしたいです。
+      note: 「いいから、いいから」＝気にしないで（相手の遠慮を止める言い方）。「〜らしい」＝〜にふさわしい。「させてよ」＝させてください（くだけた言い方）。
+      en: Come on, it's fine. Let me act like a proper senior for once.
+    next: treat_reply
+
+  treat_ok:
+    type: line
+    speaker: tanaka
+    text: うん。お札入れたから、好きなの押して。
+    source: authored
+    hints:
+      ja: お金を入れました。好きなボタンを押してください。
+      note: 「お札」＝紙のお金。「好きなの」＝好きなもの。「押して」＝押してください（くだけた言い方）。
+      en: Sure. I've put a note in, so press whatever you like.
+    teach: { words: [お札] }
+    next: machine
+
+  plain:
+    type: line
+    speaker: tanaka
+    text: ここ、食券制なんだ。先に買っちゃおう。
+    source: authored
+    hints:
+      ja: このお店では、先に食券を買います。買いましょう。
+      note: 「食券制」＝先に食券を買うしくみ。「買っちゃおう」＝「買ってしまおう」の話し言葉。
+      en: This place works with meal tickets. Let's buy ours first.
+    next: machine
+
+  machine:
+    type: line
+    style: document
+    text: |-
+      【食券機】
+      ラーメン（醤油）　850円
+      味噌ラーメン　900円
+      つけ麺　950円
+      ［トッピング］
+      大盛り　＋100円
+      味玉　＋120円
+      チャーシュー　＋250円
+      ［サイドメニュー］
+      餃子（5個）　350円
+      ライス　150円
+      ※麺の硬さは、食券をお渡しの際にお申し付けください。
+    source: authored
+    hints:
+      ja: ラーメンは850円、味噌ラーメンは900円です。量を多くすると、100円高くなります。麺の硬さは、食券を出す時に言います。
+      note: 「大盛り」＝量が多いもの（ご飯や麺）。「トッピング」＝上にのせるもの。「味玉」＝味をつけたゆで卵。「〜の際に」＝〜の時に。「お申し付けください」＝言ってください（お店のていねいな言い方）。
+      en: "[Ticket machine] Ramen (soy sauce) ¥850 / Miso ramen ¥900 / Tsukemen (dipping noodles) ¥950 / [Toppings] Large portion +¥100 / Seasoned egg +¥120 / Chashu pork +¥250 / [Sides] Gyoza (5) ¥350 / Rice ¥150 / * Please tell us how firm you'd like your noodles when you hand over your ticket."
+    teach: { words: [食券, 大盛り, トッピング, 麺, 硬さ] }
+    next: order
+
+  # 大盛り orders go to big_ok (田中先輩 joins in), the rest to offer_big. A bare 大盛り names no dish: in no list.
+  order:
+    type: input
+    speaker: tanaka
+    text: 何にする？ 私は味噌にしようかな。
+    source: authored
+    hints:
+      ja: 何を食べますか？ 私は味噌ラーメンにします。
+      note: 「〜にする」＝〜に決める。答えは「味噌ラーメンにします」「ラーメンでお願いします」のように言えます。
+      en: What are you getting? I think I'll have the miso.
+    accept:
+      - prefix: [ラーメン, 味噌ラーメン, 醤油ラーメン, 醤油, 味噌, つけ麺, ラーメンと餃子, 味噌ラーメンと餃子, つけ麺と餃子, ラーメンとライス]
+        core: [にします, がいいです, でお願いします, で]
+      - prefix: [じゃあ、, 私は, じゃあ、私は]
+        core: [ラーメンにします, 味噌ラーメンにします, 醤油ラーメンにします, 味噌にします, 醤油にします, つけ麺にします]
+      - prefix: ['', じゃあ、]
+        core: [私も味噌にします, 私も味噌ラーメンにします, 私も味噌で, 私も同じのにします, 同じのにします, 田中さんと同じのにします, 私も同じので]
+      - ラーメン
+      - 味噌ラーメン
+      - 醤油ラーメン
+      - つけ麺
+      - ラーメンです
+      - 味噌ラーメンです
+      - つけ麺です
+    next: offer_big
+    branches:
+      - accept:
+          - prefix: [ラーメンの大盛り, ラーメン大盛り, 味噌ラーメンの大盛り, 味噌ラーメン大盛り, 味噌の大盛り, 味噌大盛り, つけ麺の大盛り, つけ麺大盛り]
+            core: [にします, がいいです, でお願いします, で]
+          - prefix: [じゃあ、, 私は, じゃあ、私は]
+            core: [ラーメンの大盛りにします, 味噌ラーメンの大盛りにします, 味噌の大盛りにします, つけ麺の大盛りにします, ラーメン大盛りにします, 味噌大盛りにします, つけ麺大盛りにします]
+          - prefix: [ラーメンを, 味噌ラーメンを, 味噌を, つけ麺を]
+            core: [大盛りで, 大盛りでお願いします, 大盛りにします]
+          - 私も味噌の大盛りにします
+          - ラーメン大盛り
+          - 味噌ラーメン大盛り
+          - 味噌大盛り
+        next: big_ok
+
+  offer_big:
+    type: choice
+    speaker: tanaka
+    text: 私は大盛りにするけど、{player}さんは大盛りにしなくていい？ ここ、プラス100円なんだよ。
+    source: authored
+    hints:
+      ja: 私は量の多いのにします。あなたは、多くしなくて大丈夫ですか？ 100円高いだけです。
+      note: 「〜なくていい？」＝「〜なくてもいい？」の話し言葉。ここでは「本当にしなくていいの？」と、すすめる気持ちです。「プラス100円」＝100円足すだけ。大盛りが無料のお店もあります。
+      en: I'm getting a large, but are you sure you don't want one too? It's only 100 yen extra here.
+    teach: { grammar: [g-nakute-mo-ii] }
+    options:
+      - text: じゃあ、私も大盛りにします。
+        en: Then I'll get a large one too.
+        next: firmness
+      - text: いえ、普通で大丈夫です。
+        en: No, a regular one is fine for me.
+        next: firmness
+
+  big_ok:
+    type: line
+    speaker: tanaka
+    text: お、大盛り？ いいね。私も大盛りにしよう。
+    source: authored
+    hints:
+      ja: 量の多いのですね。いいですね。私も同じにします。
+      note: 「お、」＝ちょっとおどろいた時の声。「〜にしよう」＝「〜にしましょう」の話し言葉（自分で決める時）。
+      en: Oh, a large? Nice. I'll go large too.
+    next: firmness
+
+  # Every firmness is accepted; "either is fine" is a natural answer too and goes to its own short reply (R15).
+  firmness:
+    type: input
+    speaker: tanaka
+    text: ここ、麺の硬さが選べるんだよ。私はいつも硬め。{player}さんは、硬めと普通、どっちが好き？
+    source: authored
+    hints:
+      ja: 麺の硬さを選べます。私は少し硬いのが好きです。あなたは、硬めと普通と、どちらが好きですか？
+      note: 「硬め」＝少し硬い（「〜め」＝少し〜）。「どっち」＝「どちら」の話し言葉。答えは「硬めのほうが好きです」「普通がいいです」のように言えます。
+      en: You can choose how firm the noodles are here. I always get them firm. Which do you like, firm or regular?
+    teach: { grammar: [g-hou-ga] }
+    accept:
+      - prefix: ['', 私は, そうですね、, そうですね、私は]
+        core: [硬めのほうが好きです, 普通のほうが好きです, 柔らかめのほうが好きです, 硬めが好きです, 普通が好きです, 柔らかめが好きです,
+          硬めのほうがいいです, 普通のほうがいいです, 柔らかめのほうがいいです, 硬めがいいです, 普通がいいです, 柔らかめがいいです, 硬めです, 普通です,
+          柔らかめです]
+      - prefix: ['', 私も]
+        core: [硬め派です, 硬めのほうが好きです, 硬めが好きです, 硬めがいいです, 硬めです]
+      - 普通派です
+    next: staff_ask
+    branches:
+      - accept:
+          - prefix: ['', そうですね、]
+            core: [どっちでもいいです, どちらでもいいです, どっちも好きです, どちらも好きです, どっちでも大丈夫です, どちらでも大丈夫です, 特にこだわりはないです,
+              こだわりはないです, よくわからないです, わかりません]
+        next: either
+
+  either:
+    type: line
+    speaker: tanaka
+    text: じゃあ、最初は普通がいいかもね。お店のおすすめの硬さだから。
+    source: authored
+    hints:
+      ja: それなら、はじめは普通にしましょう。お店がいちばんいいと思う硬さです。
+      note: 「〜かもね」＝「〜かもしれないね」の話し言葉。「おすすめ」＝いいと思って、人にすすめること。
+      en: Then regular might be best to start with. It's the firmness the shop recommends.
+    teach: { words: [おすすめ] }
+    next: staff_ask
+
+  staff_ask:
+    type: choice
+    speaker: 店員
+    text: いらっしゃいませ。食券、お預かりします。麺の硬さ、お好みはございますか？ 硬め、普通、柔らかめからお選びいただけます。
+    source: authored
+    hints:
+      ja: 食券をもらいます。麺は、少し硬いの、ふつうの、少しやわらかいの、どれがいいですか？
+      note: 「お預かりします」＝（食券やお金を）受け取ります（店員のていねいな言い方）。「お好み」＝好み、好きなもの。「〜め」＝少し〜。「お選びいただけます」＝選べます（とてもていねいな言い方）。自分の好みは「〜でお願いします」で伝えられます。
+      en: Welcome. I'll take your tickets. Do you have a preference for how firm your noodles are? You can choose firm, regular or soft.
+    teach: { words: [預かる, 好み, 硬め, 柔らかめ] }
+    options:
+      - text: 硬めでお願いします。
+        en: Firm, please.
+        next: staff_ok
+      - text: 普通でお願いします。
+        en: Regular, please.
+        next: staff_ok
+      - text: 柔らかめでお願いします。
+        en: Soft, please.
+        next: staff_ok
+
+  staff_ok:
+    type: line
+    speaker: 店員
+    text: かしこまりました。少々お待ちください。
+    source: authored
+    hints:
+      ja: わかりました。少し待ってください。
+      note: 「かしこまりました」＝わかりました（お店のていねいな言い方）。「少々」＝少し。
+      en: Certainly. Just a moment, please.
+    next: tips_gate
+
+  # Reads day2-code-review: the player asked for review tips and 田中先輩 suggested talking over lunch.
+  tips_gate:
+    type: branch
+    if: { flag: asked_tanaka_review_tips }
+    then: tips
+    else: chat
+
+  tips:
+    type: line
+    speaker: tanaka
+    text: そういえば、昨日のレビューのコツの話。私が気をつけてるのは、直してほしい理由を必ず書くことかな。理由がないと、言われたほうはなかなか納得できないからね。
+    source: authored
+    hints:
+      ja: 昨日話した、レビューで気をつけることです。直してほしい時は、どうしてかを書きます。理由がないと、コメントをもらった人は「そうか」と思えません。
+      note: 「そういえば」＝思い出した時の言い方。「気をつけてる」＝「気をつけている」の話し言葉。「なかなか〜ない」＝かんたんには〜ない。「納得」＝よくわかって、そうだと思うこと。「言われたほう」＝コメントをもらった人。
+      en: Speaking of which, about those review tips from yesterday. What I watch out for is always writing why I want something changed. Without a reason, the person getting the comment has a hard time accepting it.
+    teach: { words: [理由, なかなか, 納得], grammar: [g-nakanaka-zehi] }
+    next: tips_reply
+
+  # 参考 is only in an option (R22); the note explains it.
+  tips_reply:
+    type: choice
+    source: authored
+    hints:
+      ja: 先輩が教えてくれました。お礼を言いましょう。
+      note: 「ぜひ」＝強くそうしたい気持ち（「〜たい」「〜てください」「〜させてください」といっしょに使います）。「参考にする」＝自分のやり方に役立てる。「勉強になります」＝教えてもらって、ためになります（先輩へのお礼によく使います）。
+      en: Your senior has shared a tip. Thank them.
+    options:
+      - text: なるほど。ぜひ参考にさせてください。
+        en: I see. I'll definitely keep that in mind.
+        next: served
+      - text: 勉強になります。ほかにもあったら、ぜひ教えてください。
+        en: That's really helpful. If there's anything else, please do tell me.
+        next: served
+
+  chat:
+    type: line
+    speaker: tanaka
+    text: ここ、いつもは行列で、なかなか入れないんだよ。今日は空いててラッキーだったね。{player}さんにも、ぜひ食べてほしかったんだ。
+    source: authored
+    hints:
+      ja: このお店は、いつも人が並んでいて、すぐには入れません。今日は人が少なくてよかったです。あなたにも、ここのラーメンを食べてもらいたかったです。
+      note: 「行列」＝順番を待つ人の列。「なかなか〜ない」＝かんたんには〜ない。「空いてて」＝「空いていて」の話し言葉。「ぜひ〜てほしい」＝強く〜してもらいたい。
+      en: There's usually a queue here and it's hard to get in. We were lucky it's quiet today. I really wanted you to try it too.
+    teach: { words: [行列, なかなか], grammar: [g-nakanaka-zehi] }
+    next: served
+
+  served:
+    type: line
+    speaker: 店員
+    text: お待たせしました。熱いので、お気をつけください。
+    source: authored
+    hints:
+      ja: 待たせてすみません。ラーメンです。熱いので、気をつけてください。
+      note: 「お待たせしました」＝待たせてしまいました（料理を出す時のあいさつ）。「お気をつけください」＝気をつけてください（ていねいな言い方）。
+      en: Sorry to keep you waiting. It's hot, so please be careful.
+    teach: { words: [お待たせしました] }
+    next: slurp
+
+  slurp:
+    type: line
+    text: 二人で「いただきます」と手を合わせた。田中先輩は、ズズッと音を立てて麺をすすっている。ラーメンは、音を立てて食べても大丈夫だ。
+    source: authored
+    hints:
+      ja: 「いただきます」と言って、食べ始めました。先輩は、音を出して麺を食べています。ラーメンは、音を出して食べてもいいです。
+      note: 「すする」＝音を立てて、吸いこむように食べる・飲む。日本では、ラーメンやそばをすすって食べるのは、ふつうのことです。「手を合わせる」＝両手を胸の前で合わせる（「いただきます」の時のしぐさ）。
+      en: We put our hands together and said "itadakimasu". Tanaka-senpai is slurping the noodles noisily. With ramen, it's fine to make noise while you eat.
+    teach: { words: [いただきます, すする] }
+    next: leave
+
+  leave:
+    type: choice
+    text: スープまで飲んで、食べ終わった。お昼どきは混むから、長居しないで出よう。
+    source: authored
+    hints:
+      ja: スープも全部飲みました。昼はお客さんが多いので、すぐに店を出ます。店員さんに、何と言いますか？
+      note: 「お昼どき」＝お昼ご飯の時間。「長居」＝お店などに長くいること。ラーメン屋では、食べたらすぐ出るのがふつうです。「ごちそうさまでした」は、食べたあとのお礼のあいさつで、お店の人にも言います。
+      en: I finished, soup and all. It gets busy at lunchtime, so I shouldn't linger.
+    teach: { words: [長居] }
+    options:
+      - text: ごちそうさまでした。
+        en: Thank you for the meal.
+        next: staff_bye
+      - text: すみません、お会計お願いします。
+        en: Excuse me, could I have the bill?
+        next: leave
+        etiquette:
+          ja: 食券のお店では、食券を買った時にもう払ってあるので、お会計はありません。出る時は、店員さんに「ごちそうさまでした」と言えば十分です。どんぶりをカウンターの上に上げるお店もあります。
+          en: In a meal-ticket shop you already paid when you bought the ticket, so there's no bill. When you leave, a ごちそうさまでした to the staff is all you need. Some shops also like you to put your bowl up on the counter.
+
+  staff_bye:
+    type: line
+    speaker: 店員
+    text: ありがとうございました！ またお越しくださいませ。
+    source: authored
+    hints:
+      ja: ありがとうございました。また来てください。
+      note: 「お越しください」＝来てください（とてもていねいな言い方）。「〜ませ」は、お店の人がよく使う、ていねいな終わり方です。
+      en: Thank you very much! Please come again.
+    next: treat_gate
+
+  treat_gate:
+    type: branch
+    if: { flag: tanaka_treated }
+    then: thank_tanaka
+    else: again
+
+  # A bare はい or おいしかったです is not a thank-you: in no list.
+  thank_tanaka:
+    type: input
+    text: 店を出た。おごってもらったから、田中先輩にもお礼を言おう。
+    source: authored
+    hints:
+      ja: 先輩がお金を払ってくれました。食べたあとのお礼を言いましょう。
+      note: おごってもらったあとは、「ごちそうさまでした」とお礼を言います。会社では「ごちそうさまです」もよく使います。「ありがとうございました」をつけても、ていねいです。
+      en: We've left the shop. Tanaka-senpai treated me, so I should thank them too.
+    accept:
+      - prefix: ['', 田中さん、, 今日は, 田中さん、今日は]
+        core: [ごちそうさまでした, ごちそうさまです, ごちそうさまでした。ありがとうございました, ごちそうさまでした。おいしかったです, ごちそうさまです。おいしかったです,
+          ありがとうございました。ごちそうさまでした, ごちそうになりました, ごちそうになりました。ありがとうございました, ありがとうございました,
+          ごちそうさまでした。とてもおいしかったです, ごちそうさまでした。すごくおいしかったです, おいしかったです。ごちそうさまでした]
+    next: again
+
+  # ぜひ is in both options; the note explains it.
+  again:
+    type: choice
+    speaker: tanaka
+    text: ここのラーメン、どうだった？
+    source: authored
+    hints:
+      ja: このお店のラーメンは、どうでしたか？
+      note: 「どうだった？」＝「どうでしたか」のくだけた言い方。「ぜひ〜たい」＝とても〜したい。「連れてくる」＝いっしょに来る（案内して）。
+      en: So, how was the ramen here?
+    options:
+      - text: すごくおいしかったです。ぜひ、また来たいです。
+        en: It was really good. I'd love to come again.
+        next: closing
+      - text: おいしかったです。ぜひ、また連れてきてください。
+        en: It was delicious. Please do bring me again.
+        next: closing
+
+  closing:
+    type: line
+    text: 田中先輩は「また来よう」と笑った。食券を買って、好みを伝えて、「ごちそうさまでした」で店を出る。ラーメン屋の流れは、もう大丈夫だ。
+    source: authored
+    hints:
+      ja: 先輩は「また来ましょう」と言いました。食券を買う、好みを言う、「ごちそうさまでした」と言って出る。ラーメン屋のやり方は、もうわかりました。
+      note: 「流れ」＝ここでは、することの順番。「好みを伝える」＝自分の好きなようにしてほしいと言う。
+      en: '"Let''s come again," Tanaka-senpai said with a smile. Buy a ticket, say how you like it, and leave with a gochisousama deshita: I''ve got the ramen-shop routine down now.'
+    teach: { words: [ごちそうさま, 流れ] }
+    next: done
+
+  done:
+    type: end
