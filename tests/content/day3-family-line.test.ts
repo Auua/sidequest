@@ -61,7 +61,7 @@ describe('day3-family-line playthrough', () => {
     step('arrive_ok', () => r.advance())
     step('request', () => {
       expect(r.submit('はーい')).toEqual({ correct: false }) // skips the 〜とく being drilled
-      expect(r.submit('わかった、取っとくね')).toEqual({ correct: true })
+      expect(r.submit('わかった、予約しとくね')).toEqual({ correct: true })
     })
     step('stay_q', () => {
       r.choose(1) // 『お母さんに…』 to a 先輩: the uchi/soto slip
@@ -88,17 +88,14 @@ describe('day3-family-line playthrough', () => {
     )
   })
 
-  it('28日 after work skips the arrival question; "probably not" on the 4th still gets the 母 reminder', () => {
+  it('28日 after work: 母 asks for a message from the train, 父 了解, no arrival-time question; "probably not" still gets the 母 reminder', () => {
     const r = start('ask_when')
     expect(r.submit('28日の夜かな')).toEqual({ correct: true })
     expect(nodeOf(r)).toBe('when_28')
     r.advance()
-    expect(nodeOf(r)).toBe('dad_ok')
+    expect(nodeOf(r)).toBe('dad_ok_28')
     r.advance()
-    expect(nodeOf(r)).toBe('arrive_q')
-    r.choose(2)
-    expect(nodeOf(r)).toBe('arrive_later')
-    r.advance()
+    expect(nodeOf(r)).toBe('request')
     expect(r.submit('もう予約してあるよ')).toEqual({ correct: true })
     expect(nodeOf(r)).toBe('already_booked')
     r.advance()
@@ -108,7 +105,18 @@ describe('day3-family-line playthrough', () => {
     expect(r.submit('ママもね')).toEqual({ correct: true })
     r.advance()
     expect(r.view().kind).toBe('end')
-    expect(r.state.taughtToday).toEqual(expect.arrayContaining(['word:母', 'grammar:g-uchi-soto-family']))
+    expect(r.state.taughtToday).toEqual(expect.arrayContaining(['word:母', 'word:迎える', 'grammar:g-uchi-soto-family']))
+  })
+
+  it('time not settled yet: arrive_later asks through request_open, which has no "already booked" branch', () => {
+    const r = start('arrive_q')
+    r.choose(2)
+    expect(nodeOf(r)).toBe('arrive_later')
+    r.advance()
+    expect(nodeOf(r)).toBe('request_open')
+    expect(r.submit('もう取った')).toEqual({ correct: false })
+    expect(r.submit('うん、買っとくね')).toEqual({ correct: true })
+    expect(nodeOf(r)).toBe('stay_q')
   })
 
   it.each([
@@ -119,6 +127,16 @@ describe('day3-family-line playthrough', () => {
     ['30日になりそう', 'when_late'],
     ['ごめん、31日かな', 'when_late'],
     ['まだ決めてない', 'when_unsure'],
+    ['29日に帰るつもり', 'when_29'],
+    ['29日になりそう', 'when_29'],
+    ['29日の夜', 'when_29'],
+    ['たぶん28日のつもり', 'when_28'],
+    ['31日だよ', 'when_late'],
+    ['元日かな', 'when_late'],
+    ['お正月に帰る', 'when_late'],
+    ['1月2日かな', 'when_late'],
+    ['仕事次第かな', 'when_unsure'],
+    ['まだ決まってないんだ', 'when_unsure'],
   ])('ask_when: %s → %s', (answer, next) => {
     const r = start('ask_when')
     expect(r.submit(answer), answer).toEqual({ correct: true })
@@ -133,7 +151,7 @@ describe('day3-family-line playthrough', () => {
     r = start('ask_when')
     r.submit('まだわからない')
     r.advance()
-    expect(nodeOf(r)).toBe('request')
+    expect(nodeOf(r)).toBe('request_open')
     r.submit('予約しとく')
     expect(nodeOf(r)).toBe('stay_q')
     r.choose(0)
@@ -143,7 +161,7 @@ describe('day3-family-line playthrough', () => {
     expect(r.view().kind).toBe('end')
   })
 
-  for (const id of ['request', 'close']) {
+  for (const id of ['request', 'request_open', 'close']) {
     it(`${id}: every answer, in kanji and in kana, goes to next`, () => {
       const n = inputOf(id)
       expect(n.accept.length).toBeGreaterThanOrEqual(10)
@@ -163,6 +181,12 @@ describe('day3-family-line playthrough', () => {
     ['request', 'とっておく'],
     ['close', 'ありがとう、お母さんも体に気をつけてね'],
     ['close', 'お母さんたちもね'],
+    ['close', 'うん、気をつけるね。お母さんも暖かくしてね'],
+    ['close', '母さんも気をつけてね'],
+    ['close', '私も楽しみにしてる。お父さんとお母さんも気をつけてね'],
+    ['request', '切符買っとくね'],
+    ['request', 'もう買ったよ'],
+    ['request', 'わかった、取っておくよ'],
   ])('%s accepts %s', (id, answer) => {
     expect(start(id).submit(answer)).toEqual({ correct: true })
   })
@@ -181,8 +205,8 @@ describe('day3-family-line playthrough', () => {
     const c = quest.nodes.stay_q
     if (c?.type !== 'choice') throw new Error('stay_q is not a choice')
     expect(c.options[0]!.en).toBe(c.options[1]!.en)
-    expect(c.options[0]!.text.raw).toContain('母に')
-    expect(c.options[1]!.text.raw).toContain('お母さんに')
+    expect(c.options[0]!.text.raw).toContain('実家の母に')
+    expect(c.options[1]!.text.raw).toContain('実家のお母さんに')
     expect(c.options.map((o) => Boolean(o.etiquette))).toEqual([false, true, false])
   })
 
