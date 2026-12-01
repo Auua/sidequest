@@ -1,0 +1,504 @@
+# Day 3, 夜 at the ファミレス (Wednesday night, after work): the dinner date planned in day2-date-plan (f-m only).
+# Arrival reads `date_time`: at 20時 (which also covers the 8時半 answer, when ハルト said he'd go in first and wait)
+# ハルト is already at a table, so she tells the 店員 待ち合わせです; at 19時／19時半／21時 they meet outside and give the
+# party size (何名様ですか → 二人です). The lines on the 20時 path work whether she is on time or a bit late.
+# Then: the menu (style: document: four dishes, the drink-bar set, the call button, pay at the レジ), deciding with
+# ハルト (typed, casual: 〜にする／〜にしようかな), ordering from the 店員 after the call button (typed, polite; every
+# dish with or without the drink bar is orderable), casual talk (よく来るの？), the food, and the bill: ハルト offers
+# to pay; letting him treat, 割り勘, or "next time is on me" are all fine (the hedged note is in the choice's hints).
+# On 割り勘 the 店員 asks お会計はご一緒でよろしいですか？ (typed): 別々で is the drill; paying together and settling
+# later is a natural answer too and branches (R15). Treated, she thanks him (typed: ごちそうさま).
+# Casual couple speech as in day2-date-plan: ハルト uses 俺, 〜な, 〜わ; the player answers in plain casual speech;
+# the 店員 uses 接客敬語 and the player answers the 店員 in です／ます.
+# Grammar picked with `npm run vault-suggest` (both shaky in the vault, unused before; new notes, linked):
+#   g-yoku-amari  (よく／あまり〜ない／全然〜ない: ここにはよく来るの？ and its three answers)
+#   g-jisho-jikan (V辞書形＋時間・約束・用事: そろそろ帰る時間だな)
+# Reads:
+#   date_time (day2-date-plan): '20時' → ハルト is inside already; '19時' | '19時半' | '21時' → meet outside.
+#     (date_place is always 'famires' once day2-date-plan is done, so it needs no branch.)
+#   promised_to_cook (day1-line): ハルト brings up the nikujaga promise over dinner.
+#   aquarium_date (day1-line): saying goodbye, he says he's looking forward to the aquarium (no weekend named, so
+#     it fits weekend_busy too).
+# Carried over: ファミレス, 平日, 仕事帰り, 了解, 誘う (day2-date-plan), 約束, おやすみ, 楽しみ (day1-line,
+# day2-date-plan), taught again here.
+# Etiquette point: at a ファミレス you wait at the entrance to be shown to a table (and say 待ち合わせです when
+# someone is already inside); some places are seat-yourself. The bill: hedged note, no "wrong" option.
+# Relationships, flags later quests may read: none.
+# validate warnings kept: "ハルト" (the partner's name in the hints; names have no JMdict entry), the menu prices
+# (790, 890, …), the one-token katakana compounds ミートソースパスタ and ドリンクバーセット, the merged readings 何名様,
+# 二名, ２名 (merged so they read なんめいさま／にめい), お待ち (ご案内までお待ちください), 入ろう (入ろっか) and the
+# potential 会える (会えてよかった), which JMdict lists only under 会う. Furigana is correct for all of them (checked in
+# the export); none is a teach word, only the word popup is missing.
+id: day3-date
+title: 夜・ファミレスでデート
+review: ai-checked
+presentation: dialogue
+profiles: [f-m]
+start: time_gate
+readings:
+  # kuromoji splits or misreads these; merge them so the popup and review card show the whole word.
+  ファミレス: ふぁみれす
+  ドリンクバー: どりんくばー
+  仕事帰り: しごとがえり
+  待ち合わせ: まちあわせ
+  割り勘: わりかん
+  別々: べつべつ
+  何名様: なんめいさま
+  お一人様: おひとりさま
+  お二人様: おふたりさま
+  二人: ふたり
+  一人: ひとり         # read いちにん otherwise (一人で, もう一人)
+  連れ: つれ           # read づれ (the suffix) otherwise
+  ２人: ふたり
+  二名: にめい
+  ２名: にめい
+  肉じゃが: にくじゃが
+senses:
+  了解: { id: 1553310, sense: 2 }     # 了解。: "OK, roger" (as in day2-date-plan)
+  おやすみ: { id: 1612680, sense: 3 } # "good night", not "holiday" (as in day1-line)
+  よく: { id: 1605870, sense: 2 }     # よく来るの？: "often", not "well"
+  会計: { id: 1198430, sense: 2 }     # お会計: "bill (at a restaurant); check", not "accounting"
+  連れ: 1559260                       # お連れ様: "companion" (つれ), not the suffix 〜連れ (づれ)
+nodes:
+  time_gate:
+    type: branch
+    if: { flag: date_time, equals: 20時 }
+    then: inside_wave
+    else: meet_outside
+
+  meet_outside:
+    type: line
+    speaker: partner
+    text: おつかれ！ 俺もちょうど今着いたとこ。平日の夜でも、ファミレスってけっこう混んでるな。入ろっか。
+    source: authored
+    hints:
+      ja: お仕事、おつかれさまです。ぼくも、今着いたばかりです。平日の夜ですが、ファミレスはこんでいますね。中に入りましょう。
+      note: 「おつかれ」＝「おつかれさま」のくだけた形で、仕事のあとのあいさつにも使います。「着いたとこ」＝「着いたところ」の話し言葉（着いたばかり）。「平日」＝月曜〜金曜。「けっこう」＝思ったより。「混んでる」＝「混んでいる」の話し言葉（人が多い）。「入ろっか」＝「入ろうか」の話し言葉。
+      en: Hey, good work today! I literally just got here too. Even on a weeknight the family restaurant's pretty busy, huh. Shall we go in?
+    teach: { words: [平日, ファミレス] }
+    next: enter
+
+  # 20時 is also the 8時半 path: the line works whether she is on time or a bit late.
+  inside_wave:
+    type: line
+    text: ファミレスに着くと、窓ぎわの席でハルトが手をふっているのが見えた。先に入って、待っていてくれたみたいだ。
+    source: authored
+    hints:
+      ja: ファミレスに来ました。窓の近くの席で、ハルトが手をふっています。ハルトは先に店に入って、待っていました。
+      note: 「窓ぎわ」＝窓のすぐそば。「手をふる」＝手を左右に動かす（ここにいるよ、という合図）。「〜てくれた」＝相手が自分のためにしてくれた。「〜みたいだ」＝〜ようだ（見て、そう思う）。
+      en: When I got to the family restaurant, I saw Haruto waving from a window seat. Looks like he went in first and waited for me.
+    teach: { words: [ファミレス] }
+    next: enter
+
+  enter:
+    type: choice
+    text: 入り口に「ご案内まで、少々お待ちください」と書いてある。
+    source: authored
+    hints:
+      ja: 入り口に「店の人が席まで連れていくので、少し待ってください」と書いてあります。
+      note: 「ご案内」＝（店の人が）席まで連れていくこと（「案内」のていねいな言い方）。「少々」＝少し。「お待ちください」＝待ってください（ていねいな言い方）。
+      en: 'A sign at the entrance says "Please wait here to be seated."'
+    teach: { words: [案内] }
+    options:
+      - text: 店員さんが来るのを待つ。
+        en: Wait for a member of staff to come over.
+        next: staff_gate
+      - text: そのまま中に入って、席に座る。
+        en: Go straight in and sit down.
+        next: enter
+        etiquette:
+          ja: ファミレスでは、ふつうは入り口で待って、店員さんに人数を伝えてから、席に案内してもらいます。先に連れが来ている時も、「待ち合わせです」と一言伝えると、店員さんが人数をまちがえずにすみます。「お好きな席へどうぞ」と書いてある、自分で席を選ぶお店もあります。
+          en: At a family restaurant you usually wait at the entrance, tell the staff how many you are, and let them seat you. If someone is already inside, a quick 待ち合わせです ("I'm meeting someone") saves them miscounting. Some places do have a "sit anywhere" sign and let you pick your own table.
+
+  staff_gate:
+    type: branch
+    if: { flag: date_time, equals: 20時 }
+    then: staff_wait
+    else: staff_count
+
+  # A bare はい is not a party size: in no list.
+  staff_count:
+    type: input
+    speaker: 店員
+    text: 何名様ですか。
+    source: tatoeba:4694697
+    hints:
+      ja: 何人ですか？と聞いています。ハルトとあなたで、二人です。
+      note: 「何名様」＝何人（お店のていねいな言い方。「名」は人を数える言葉）。答えは「二人です」「２名です」のように言えます。
+      en: How many in your party?
+    accept:
+      - prefix: ['', あ、, えっと、]
+        core: [二人です, 二名です, ２人です, ２名です, 二人で, 二名で, ２人で, ２名で, 二人, 二名, 二人でお願いします, 二名でお願いします, 二人なんですけど, 二人なんですが]
+    next: seat_free
+
+  seat_free:
+    type: line
+    speaker: 店員
+    text: お二人様ですね。お好きなお席へどうぞ。
+    source: authored
+    hints:
+      ja: 二人ですね。好きな席に座ってください。
+      note: 「お二人様」＝二人（お客さんへのていねいな言い方）。「お好きなお席へどうぞ」＝好きな席に座ってください。
+      en: Two of you? Please sit wherever you like.
+    teach: { words: [席] }
+    next: menu
+
+  # She is alone at the door, so the 店員 asks お一人様ですか. A bare はい／いいえ answers nothing useful: in no list.
+  # 二人です is accepted as well: the 店員 sees ハルト waving (inside_wave), so wait_seat fits either answer.
+  staff_wait:
+    type: input
+    speaker: 店員
+    text: いらっしゃいませ。お一人様ですか？
+    source: authored
+    hints:
+      ja: 一人ですか？と聞いています。ハルトが先に来ていることを伝えましょう。
+      note: 「お一人様」＝一人（お客さんへのていねいな言い方）。先に来ている人と会う時は「待ち合わせです」と言います。「連れが先に来ています」でもいいです（「連れ」＝いっしょに来た人）。
+      en: Welcome. Just one?
+    accept:
+      - prefix: ['', あ、, いえ、, いいえ、, すみません、, えっと、, あ、いえ、]
+        core: [待ち合わせです, 待ち合わせしてます, 待ち合わせしています, 待ち合わせなんですけど, 待ち合わせなんですが, 待ち合わせで, 連れが先に来てます,
+          連れが先に来ています, 連れが来てます, 連れが来ています, 連れがいます, 先に連れが来てます, 連れが中にいます, 彼が先に来てます, 先に来てる人がいます,
+          二人です。連れが先に来てます, 二人です。もう一人は先に来てます, 二人です, 二名です, ２人です, ２名です, 二人で]
+    next: wait_seat
+
+  wait_seat:
+    type: line
+    speaker: 店員
+    text: お待ち合わせですね。どうぞ、お連れ様のお席へ。
+    source: authored
+    hints:
+      ja: 先に来ている人と会うのですね。その人の席へどうぞ。
+      note: 「待ち合わせ」＝時間と場所を決めて、そこで会うこと。「お連れ様」＝いっしょに来たお客さん（「連れ」のていねいな言い方）。
+      en: You're meeting someone? Please go on through to their table.
+    teach: { words: [待ち合わせ, 連れ] }
+    next: haruto_inside
+
+  haruto_inside:
+    type: choice
+    speaker: partner
+    text: おつかれ。待ってる間、メニュー見てた。もう腹減ったわ。
+    source: authored
+    hints:
+      ja: お仕事おつかれさま。待っている時に、メニューを見ていました。もうおなかがすきました。
+      note: 「待ってる間」＝「待っている間」の話し言葉（待っているあいだ）。「腹減った」＝「おなかがすいた」のくだけた言い方（男性がよく使います）。「〜わ」は、ここでは男性のくだけた文の終わりです。
+      en: Hey, good work today. I was looking at the menu while I waited. I'm starving already.
+    teach: { words: [メニュー] }
+    options:
+      - text: おまたせ！
+        en: Sorry to keep you waiting!
+        next: menu
+      - text: 待たせてごめんね。
+        en: Sorry I made you wait.
+        next: menu
+
+  menu:
+    type: line
+    style: document
+    text: |-
+      【メニュー】
+      ハンバーグ（ライス付き）　790円
+      チーズハンバーグ（ライス付き）　890円
+      ミートソースパスタ　690円
+      チーズドリア　590円
+      ［ドリンク］
+      ドリンクバー（お食事とセットで）　＋250円
+      ※ご注文の際は、テーブルのボタンでお呼びください。
+      ※お会計は、伝票をレジまでお持ちください。
+    source: authored
+    hints:
+      ja: ハンバーグは790円、パスタは690円です。料理といっしょなら、ドリンクバーは250円です。注文する時は、テーブルのボタンを押します。お金はレジで払います。
+      note: 「〜付き」＝〜がついている。「ドリンクバー」＝自分で好きな飲み物を、何回でも取りに行けるサービス。「セット」＝いっしょに頼むこと。「〜の際は」＝〜の時は。「伝票」＝注文したものと値段が書いてある紙。「レジ」＝お金を払うところ。
+      en: "[Menu] Hamburg steak (with rice) ¥790 / Cheese hamburg steak (with rice) ¥890 / Spaghetti with meat sauce ¥690 / Cheese doria ¥590 / [Drinks] Drink bar (as a set with a meal) +¥250 / * To order, please call us with the button on your table. / * Please bring your bill to the register to pay."
+    teach: { words: [ドリンクバー, セット, 注文, 伝票, レジ] }
+    next: what_q
+
+  # Casual, to ハルト: every dish, with or without the drink bar, in decision forms (〜にする／〜にしようかな／〜かな).
+  # A bare はい／うん names no dish: in no list.
+  what_q:
+    type: input
+    speaker: partner
+    text: 何にする？ 俺はチーズハンバーグとドリンクバー。決まったら、ボタン押すから。
+    source: authored
+    hints:
+      ja: 何を食べますか？ ぼくはチーズハンバーグとドリンクバーにします。決まったら、店員さんを呼ぶボタンを押します。
+      note: 「何にする？」＝何に決める？ 答えは「ハンバーグにする」「パスタにしようかな」「私も同じの」のように言えます。「〜にしようかな」＝まだ少し迷いながら決める言い方。
+      en: What are you getting? I'm having the cheese hamburg steak and the drink bar. Once you've decided, I'll press the button.
+    accept:
+      - prefix: [ハンバーグ, チーズハンバーグ, ミートソースパスタ, ミートソース, パスタ, チーズドリア, ドリア,
+          じゃあ、ハンバーグ, じゃあ、チーズハンバーグ, じゃあ、ミートソースパスタ, じゃあ、ミートソース, じゃあ、パスタ, じゃあ、チーズドリア, じゃあ、ドリア,
+          私はハンバーグ, 私はチーズハンバーグ, 私はミートソースパスタ, 私はミートソース, 私はパスタ, 私はチーズドリア, 私はドリア,
+          うーん、ハンバーグ, うーん、チーズハンバーグ, うーん、ミートソースパスタ, うーん、パスタ, うーん、チーズドリア, うーん、ドリア]
+        core: [にする, にしよう, にしようかな, にしよっかな, がいい, がいいな, かな, で, にします, とドリンクバーにする, とドリンクバーにしようかな,
+          とドリンクバーかな, とドリンクバー, とドリンクバーがいいな, とドリンクバーで, のドリンクバーセットにする, にする。ドリンクバーも]
+      - prefix: ['', じゃあ、]
+        core: [私も同じのにする, 私も同じので, 私も同じの, 私も同じのにしようかな, 私も同じのにしよう, 同じのにする, 私もチーズハンバーグにする,
+          私もチーズハンバーグ, 私もチーズハンバーグにしようかな, 私もチーズハンバーグとドリンクバーにする, 私もチーズハンバーグとドリンクバー]
+      - ハンバーグ
+      - チーズハンバーグ
+      - ミートソースパスタ
+      - パスタ
+      - チーズドリア
+      - ドリア
+    next: order
+
+  # Polite, to the 店員: every dish, with or without the drink bar (〜をお願いします／〜でお願いします／〜をください／〜にします).
+  # A bare ドリンクバー is in no list: the menu sells it only as a set with a meal.
+  order:
+    type: input
+    speaker: 店員
+    text: （ピンポーン）お待たせいたしました。ご注文をお伺いします。
+    source: authored
+    hints:
+      ja: ハルトがボタンを押して、店員さんが来ました。ハルトはもう注文しました。あなたの食べたいものを、ていねいに言いましょう。
+      note: 「お伺いします」＝聞きます（店員の謙譲語）。注文は「ハンバーグをお願いします」「パスタとドリンクバーをお願いします」「チーズドリアをください」のように言えます。店員さんには「です・ます」で話します。
+      en: (Ding-dong) Thank you for waiting. May I take your order?
+    accept:
+      - prefix: [ハンバーグ, チーズハンバーグ, ミートソースパスタ, ミートソース, パスタ, チーズドリア, ドリア,
+          私はハンバーグ, 私はチーズハンバーグ, 私はミートソースパスタ, 私はミートソース, 私はパスタ, 私はチーズドリア, 私はドリア,
+          えっと、ハンバーグ, えっと、チーズハンバーグ, えっと、ミートソースパスタ, えっと、ミートソース, えっと、パスタ, えっと、チーズドリア, えっと、ドリア,
+          じゃあ、ハンバーグ, じゃあ、チーズハンバーグ, じゃあ、ミートソースパスタ, じゃあ、パスタ, じゃあ、チーズドリア, じゃあ、ドリア]
+        core: [をお願いします, でお願いします, お願いします, をください, ください, をひとつお願いします, ひとつお願いします, をひとつ, ひとつ, で, にします,
+          をお願いできますか, とドリンクバーをお願いします, とドリンクバーお願いします, とドリンクバーでお願いします, とドリンクバーもお願いします,
+          とドリンクバーをください, とドリンクバーください, とドリンクバーで, とドリンクバーにします, とドリンクバーのセットでお願いします,
+          のドリンクバーセットでお願いします, をドリンクバーセットでお願いします, にドリンクバーをつけてください, にドリンクバーもつけてください,
+          とドリンクバーをひとつずつお願いします]
+      - ハンバーグ
+      - チーズハンバーグ
+      - ミートソースパスタ
+      - チーズドリア
+    next: staff_ok
+
+  staff_ok:
+    type: line
+    speaker: 店員
+    text: かしこまりました。ドリンクバーはあちらにございますので、ご自由にどうぞ。
+    source: authored
+    hints:
+      ja: わかりました。飲み物はあそこにあります。好きなだけ取ってください。
+      note: 「かしこまりました」＝わかりました（お店のていねいな言い方）。「ございます」＝あります（ていねいな言い方）。「ご自由にどうぞ」＝好きなように使ってください。
+      en: Certainly. The drink bar is over there, so please help yourselves.
+    next: often_q
+
+  often_q:
+    type: choice
+    speaker: partner
+    text: ここにはよく来るの？
+    source: tatoeba:4751842
+    hints:
+      ja: このファミレスに、何回も来ていますか？と聞いています。
+      note: 「よく」＝何回も。答えは「よく来る」「あまり来ない」「全然来ない」のように言えます。「あまり」と「全然」は、ふつう「〜ない」といっしょに使います。
+      en: Do you come here a lot?
+    teach: { words: [よく], grammar: [g-yoku-amari] }
+    options:
+      - text: うん、けっこうよく来るよ。
+        en: Yeah, pretty often.
+        next: often_reply
+      - text: ううん、最近はあまり来ないかな。
+        en: No, not much lately.
+        next: often_reply
+      - text: ううん、全然来ない。ここは初めて。
+        en: No, never. This is my first time here.
+        next: often_reply
+
+  often_reply:
+    type: line
+    speaker: partner
+    text: そっか。俺は仕事帰りに、たまに一人で来るよ。ドリンクバーで、のんびりできるし。
+    source: authored
+    hints:
+      ja: そうですか。ぼくは仕事が終わったあと、ときどき一人で来ます。飲み物を飲みながら、ゆっくりできるからです。
+      note: 「仕事帰り」＝仕事が終わって帰る途中。「たまに」＝ときどき（「よく」より少ない）。「のんびりする」＝急がないで、ゆっくりする。「〜し」＝理由を言う時の話し言葉。
+      en: I see. I come here alone now and then on my way home from work. You can just relax with the drink bar.
+    teach: { words: [仕事帰り, たまに, のんびり] }
+    next: served
+
+  served:
+    type: line
+    speaker: 店員
+    text: お待たせいたしました。ご注文の品は、以上でおそろいでしょうか。伝票、こちらに失礼いたします。
+    source: authored
+    hints:
+      ja: 料理を持ってきました。注文したものは、これで全部ですか？ 伝票をここに置きます。
+      note: 「ご注文の品」＝注文したもの。「おそろいでしょうか」＝全部そろっていますか（店員のていねいな言い方。「そろう」＝全部ある）。「失礼いたします」は、ここでは「置かせてもらいます」というていねいな一言です。
+      en: Sorry to keep you waiting. Is that everything you ordered? I'll leave the bill here.
+    teach: { words: [伝票] }
+    next: cook_gate
+
+  cook_gate:
+    type: branch
+    if: { flag: promised_to_cook }
+    then: cook_talk
+    else: time_up
+
+  cook_talk:
+    type: choice
+    speaker: partner
+    text: ハンバーグもうまいけど、そろそろ肉じゃがも食べたいな。約束、覚えてる？
+    source: authored
+    hints:
+      ja: ハンバーグもおいしいですが、そろそろ、あなたの肉じゃがも食べたいです。作ってくれると約束したのを、おぼえていますか？
+      note: 「うまい」＝おいしい（くだけた言い方で、男性がよく使います）。「そろそろ」＝もうすぐ、その時だ。「約束」＝これをすると、相手と決めたこと。
+      en: The hamburg steak's good too, but I'm getting hungry for your nikujaga. You remember your promise?
+    teach: { words: [約束] }
+    options:
+      - text: もちろん。近いうちに作るね。
+        en: Of course. I'll make it for you soon.
+        next: time_up
+      - text: 覚えてるよ。楽しみにしてて。
+        en: I remember. Look forward to it.
+        next: time_up
+
+  time_up:
+    type: line
+    speaker: partner
+    text: あ、もうこんな時間か。そろそろ帰る時間だな。明日も仕事だし。
+    source: authored
+    hints:
+      ja: もう遅い時間になりました。そろそろ家に帰らないといけません。明日も仕事があります。
+      note: 「もうこんな時間」＝思ったより時間がたった時の言い方。「帰る時間」＝帰らなければならない時間（動詞の辞書形＋「時間」）。「〜し」＝理由を言う時の話し言葉。
+      en: Oh, is it that late already? It's about time to head home. We've both got work tomorrow.
+    teach: { grammar: [g-jisho-jikan] }
+    next: bill
+
+  # Paying: letting him treat, splitting, or "my turn next time" are all fine; the hedged note is in hints.note.
+  bill:
+    type: choice
+    speaker: partner
+    text: （伝票を取って）今日は俺が誘ったし、ここは俺が出すよ。
+    source: authored
+    hints:
+      ja: ハルトが伝票を持って、「今日はぼくがさそったから、ぼくが払います」と言っています。どうしますか？
+      note: 「誘う」＝いっしょに何かをしようと声をかける。「出す」＝ここでは、お金を払う。支払いのしかたは、カップルによってさまざまです。割り勘にする人も、交代で払う人も、誘った人が払う人もいて、どれもまちがいではありません。おごってもらう時は「ありがとう」「ごちそうになるね」と言い、店を出てから「ごちそうさま」と言うことが多いです。割り勘なら、レジで「別々でお願いします」と言えます。
+      en: (Picking up the bill) I'm the one who asked you out today, so this one's on me.
+    teach: { words: [誘う] }
+    options:
+      - text: ありがとう。じゃあ、ごちそうになるね。
+        en: Thanks. I'll let you treat me, then.
+        next: thank_treat
+      - text: ううん、今日は割り勘にしよう。
+        en: No, let's split it today.
+        next: warikan
+      - text: ありがとう。じゃあ、次は私が出すね。
+        en: Thanks. Next time is on me, then.
+        next: thank_treat
+
+  warikan:
+    type: line
+    speaker: partner
+    text: そっか、了解。じゃあ、今日は割り勘な。
+    source: authored
+    hints:
+      ja: わかりました。では、今日は二人で半分ずつ払いましょう。
+      note: 「割り勘」＝みんなで同じ金額ずつ、または自分の分を払うこと。「了解」＝わかった（くだけた言い方）。
+      en: Okay, got it. We'll split it today, then.
+    teach: { words: [割り勘, 了解] }
+    next: register
+
+  # 別々で is the drill (→ split_ok). Paying together and settling up later is natural too (→ together, R15):
+  # a bare はい answers this yes/no question ("together?") for real, so it goes in that branch.
+  register:
+    type: input
+    speaker: 店員
+    text: ありがとうございます。お会計は、ご一緒でよろしいですか？
+    source: authored
+    hints:
+      ja: 二人の分を、いっしょに払いますか？と聞いています。一人ずつ払う時は「別々で」と言いましょう。
+      note: 「お会計」＝お金を払うこと（お店でのていねいな言い方）。「ご一緒」＝いっしょ（ていねいな言い方）。一人ずつ払いたい時は「別々でお願いします」と言います。
+      en: Thank you. Will you be paying together?
+    teach: { words: [会計] }
+    accept:
+      - prefix: ['', あ、, すみません、, あ、すみません、, いえ、]
+        core: [別々でお願いします, 別々で, 別々にお願いします, 別々に, 別でお願いします, 別々でお願いできますか, 別々でもいいですか, 別々でも大丈夫ですか,
+          別々で払います, 別々に払います, 別会計でお願いします, 別々でお願いいたします, 会計は別々でお願いします, お会計は別々でお願いします, 割り勘で,
+          割り勘でお願いします]
+    next: split_ok
+    branches:
+      - accept:
+          - prefix: ['', はい、]
+            core: [一緒でお願いします, 一緒で, 一緒でいいです, 一緒で大丈夫です, 一緒にお願いします, まとめてお願いします, まとめてで]
+          - はい
+          - はい、お願いします
+          - はい、大丈夫です
+        next: together
+
+  split_ok:
+    type: line
+    speaker: 店員
+    text: かしこまりました。では、別々にお会計いたします。
+    source: authored
+    hints:
+      ja: わかりました。では、一人ずつ払ってください。
+      note: 「別々」＝一つ一つ分かれていること。ここでは、一人ずつ払うこと。
+      en: Certainly. I'll ring you up separately, then.
+    teach: { words: [別々] }
+    next: bye_gate
+
+  together:
+    type: line
+    speaker: partner
+    text: じゃあ、俺がまとめて払っとくから、半分はあとでちょうだい。
+    source: authored
+    hints:
+      ja: では、ぼくが二人の分をいっしょに払います。あなたの分は、あとでください。
+      note: 「まとめて」＝全部いっしょに。「払っとく」＝「払っておく」の話し言葉。「半分」＝二つに分けた一つ。「ちょうだい」＝ください（くだけた言い方）。
+      en: I'll pay for both of us now, then. Just give me your half later.
+    teach: { words: [半分] }
+    next: bye_gate
+
+  # A bare うん／はい or おいしかった alone is not a thank-you: in no list.
+  thank_treat:
+    type: input
+    text: ハルトがレジでまとめて払ってくれた。店を出たら、ちゃんとお礼を言おう。
+    source: authored
+    hints:
+      ja: ハルトが二人の分を払ってくれました。お礼を言いましょう。
+      note: おごってもらったあとは「ごちそうさま」とお礼を言います。恋人や友だちには「ごちそうさま、ありがとう」のように、くだけた形でいいです。「次は私が出すね」と足すこともできます。
+      en: Haruto paid for both of us at the register. Once we're outside, I should thank him properly.
+    teach: { words: [払う] }
+    accept:
+      - prefix: ['', ハルト、, 今日は, ハルト、今日は]
+        core: [ごちそうさま, ごちそうさまでした, ごちそうさま、ありがとう, ありがとう、ごちそうさま, ありがとう, ありがとうね, ごちそうさま。おいしかった,
+          おいしかった、ごちそうさま, ごちそうさま。すごくおいしかった, ごちそうになりました, ごちそうさま、ありがとうね, 本当にありがとう,
+          ごちそうさま。次は私が出すね, ありがとう。次は私が出すね]
+    next: bye_gate
+
+  bye_gate:
+    type: branch
+    if: { flag: aquarium_date }
+    then: bye_aq
+    else: goodnight
+
+  bye_aq:
+    type: line
+    speaker: partner
+    text: 今日は会えてよかった。水族館も、楽しみにしてるからな。
+    source: authored
+    hints:
+      ja: 今日会えて、うれしかったです。水族館に行くのも、楽しみに待っています。
+      note: 「会えてよかった」＝会えて、うれしかった。「楽しみにする」＝その日が来るのを、うれしく待つ。「〜からな」は、気持ちを念をおして伝える言い方です（男性がよく使います）。
+      en: I'm glad we got to see each other today. And I'm looking forward to the aquarium, you know.
+    teach: { words: [楽しみ] }
+    next: goodnight
+
+  # Goodbye: おやすみ, or an acknowledgement / "you too" / thanks for today. A bare うん／はい is in no list.
+  goodnight:
+    type: input
+    speaker: partner
+    text: じゃあ、気をつけて帰ってな。おやすみ。
+    source: authored
+    hints:
+      ja: 帰り道、気をつけてください。おやすみなさい。あいさつを返しましょう。
+      note: 「気をつけて帰って」＝安全に帰ってね。返事は「ハルトもね」「おやすみ」、または「今日はありがとう」と一言足してもいいです。
+      en: Well, get home safe. Night.
+    teach: { words: [おやすみ] }
+    accept:
+      - prefix: ['', うん、, ありがとう。, うん、ありがとう。, 今日はありがとう。, 今日は楽しかった。, 楽しかった。, ハルトもね。, うん、ハルトもね。,
+          ハルトも気をつけてね。, うん、ハルトも気をつけてね。, 今日はありがとう。楽しかった。]
+        core: [おやすみ, おやすみなさい, おやすみー, またね、おやすみ, おやすみ、またね]
+      - prefix: ['', うん、]
+        core: [ハルトもね, ハルトも気をつけてね, ありがとう、ハルトもね, ありがとう。ハルトも気をつけてね, 今日はありがとう, 今日は楽しかった,
+          今日はありがとう、楽しかった, 楽しかった、ありがとう, ありがとう, またね, じゃあね, ありがとう、またね, 気をつけてね]
+    next: done
+
+  done:
+    type: end
