@@ -209,6 +209,14 @@ describe('day3-date playthrough', () => {
     ['thank_treat', 'ごちそうさまでした'],
     ['goodnight', 'ハルトも気をつけてね'],
     ['goodnight', 'おやすみなさい'],
+    ['order', '私も同じものをお願いします'],
+    ['order', 'じゃあ、同じので'],
+    ['what_q', 'ハンバーグにしよっと'],
+    ['what_q', '私もそれにする'],
+    ['thank_treat', 'ごちそうさま、ありがとね'],
+    ['goodnight', 'うん、ハルトも気をつけて帰ってね'],
+    ['goodnight', 'そっちもね'],
+    ['staff_wait', '待ち合わせしてるんですけど'],
   ])('%s accepts %s', (id, answer) => {
     expect(start(id).submit(answer)).toEqual({ correct: true })
   })

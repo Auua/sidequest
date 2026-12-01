@@ -30,3 +30,9 @@ Decided by the implementer (Claude).
   - 二人／２人 read ふたり, 二名／２名 にめい, 何名様 なんめいさま, お一人様 おひとりさま, お二人様 おふたりさま (merged readings).
 - Native-editor pass over every line: 店員 接客敬語 (何名様ですか, お一人様ですか, お好きなお席へどうぞ, お伺いします, ございますので, おそろいでしょうか, 伝票、こちらに失礼いたします, ご一緒でよろしいですか); ハルト casual male speech (俺, 〜な, 〜わ, 腹減った, うまい, 払っとく); the player casual to ハルト and です／ます to the 店員. The order answers are polite (〜をお願いします／〜をください／〜にします); the what_q answers casual decision forms (〜にする／〜にしようかな). The menu is a call-button ファミレス (pay at the レジ with the 伝票), and the drink bar is sold only as a set with a meal, so every dish × drink-bar combination it shows is orderable and a bare ドリンクバー is not.
 - Etiquette: waiting at the entrance to be seated is the one slip, and its note is hedged (some places are seat-yourself). The bill has no wrong option: letting him treat, 割り勘 and "next time is on me" are all fine, and the choice's note says payment varies by couple. At the register, paying together (and settling later) is a branch, not a miss; bare はい goes there because it really answers "together?".
+
+### Task review round 1, 2026-12-01 (Opus language check), all applied
+- seat_free now seats them (２名様ですね。お席へご案内いたします。…ボタンでお呼びください), matching the wait-to-be-seated sign; wait_seat opens with かしこまりました and ends お進みください, so it fits the 二人です answer too.
+- order shows ハルト's order first (…チーズハンバーグとドリンクバーのセットがおひとつですね。お客様は、いかがなさいますか？) and accepts 同じもの／同じの answers; casual variants were added to what_q, thank_treat, goodnight and staff_wait.
+- cook_talk: やっぱ{player}の肉じゃがが食べたいな。約束、いつにする？ The options are 来週のどこかはどう？ and 近いうちに作るね. The suggested 今度の週末 was not used because it would clash with weekend_busy and the aquarium weekend.
+- The enter etiquette note says 待ち合わせです helps the staff seat you, and that walking over to a waving companion is normal. often_q option 3 is now ううん、全然。実はここ、初めて来た。 The menu adds ※価格はすべて税込です。
