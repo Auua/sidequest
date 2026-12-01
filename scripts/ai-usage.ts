@@ -1,5 +1,5 @@
 // `npm run ai-usage`: prints a summary of the spending ledger (.ai-usage.json). With --drop-unreported, first drops
-// entries that were never settled (neither reported nor rejected) and are older than 10 minutes. No network, no keys.
+// entries that were never settled (neither reported nor rejected) and are older than 10 minutes and dated before 2026-12-01 (newer ones may have been billed). No network, no keys.
 import { dropUnreported, ledgerSummary, type LedgerGroup } from './lib/ai-budget'
 
 const ledgerPath = '.ai-usage.json'
@@ -12,6 +12,6 @@ const print = (title: string): void => {
 print('ledger')
 if (process.argv.includes('--drop-unreported')) {
   const d = dropUnreported(ledgerPath)
-  console.log(`dropped ${d.count} unreported entries older than 10 minutes, $${d.usd.toFixed(4)} in total`)
+  console.log(`dropped ${d.count} unreported entries from before 2026-12-01 (older than 10 minutes), $${d.usd.toFixed(4)} in total`)
   print('ledger after')
 }

@@ -141,6 +141,13 @@ describe('ai-budget', () => {
       expect(last()).toMatchObject({ reported: true })
       expect(last().rejected).toBeUndefined()
     })
+    it('keeps unreported entries dated on or after the guard fix', () => {
+      const e = (id: string, at: string) => ({ id, at, model: 'm', inputTokens: 1, outputTokens: 1, reported: false, usd: 0.01 })
+      writeFileSync(ledgerPath, JSON.stringify({ version: 1, entries: [e('old', '2026-11-30T23:59:00Z'), e('new', '2026-12-01T00:00:00Z')] }))
+      const d = dropUnreported(ledgerPath, new Date('2026-12-02T00:00:00Z'))
+      expect(d.count).toBe(1)
+      expect((entries() as unknown as { id: string }[]).map((x) => x.id)).toEqual(['new'])
+    })
     it('summarises and drops only old unreported entries', () => {
       const b = make()
       b.settle(b.begin('gemini-3.8-flash', 1000), { inputTokens: 10, outputTokens: 10 })

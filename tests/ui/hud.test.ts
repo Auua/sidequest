@@ -33,6 +33,18 @@ describe('Hud export', () => {
     expect(root.textContent).not.toContain('書き出す新しい記録はありません')
   })
 
+  it('drops an export result that arrives after the panel was closed', async () => {
+    let finish!: (r: 'done') => void
+    const { root, hud } = setup(() => new Promise((res) => { finish = res }))
+    await hud.open()
+    exportButton(root)!.click()
+    hud.close()
+    finish('done')
+    await Promise.resolve()
+    await hud.open()
+    expect(root.textContent).not.toContain('書き出しました')
+  })
+
   it('says so in the panel when there is nothing new', async () => {
     const { root, hud } = setup(async () => 'empty')
     await hud.open()

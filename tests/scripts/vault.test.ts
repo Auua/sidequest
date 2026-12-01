@@ -52,6 +52,11 @@ describe('vault index', () => {
     expect(() => loadVault(tmp)).toThrow(/grammar\.000\.jsonl:2/)
   })
 
+  it('names a shard the manifest lists but that is missing', () => {
+    write(manifest(), { 'grammar.000.jsonl': '' })
+    expect(() => loadVault(tmp)).toThrow(/vocab\.000\.jsonl listed in manifest but missing: .*vocab\.000\.jsonl/)
+  })
+
   it('rejects a duplicate id within a type, naming both paths', () => {
     write(manifest(), { 'grammar.000.jsonl': `${rec('one/A.md')}\n${rec('two/A.md')}\n`, 'vocab.000.jsonl': '' })
     expect(() => loadVault(tmp)).toThrow(/one\/A\.md.*two\/A\.md/)

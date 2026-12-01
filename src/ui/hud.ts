@@ -207,15 +207,18 @@ export class Hud {
   }
 
   private async exportNow(): Promise<void> {
+    const seq = this.openSeq
     let result: 'done' | 'empty'
     try {
       result = await this.deps.onExport()
     } catch (e) {
       console.error(e)
+      if (seq !== this.openSeq) return // the panel was closed meanwhile
       this.exportNote = '書き出せませんでした'
       this.render()
       return
     }
+    if (seq !== this.openSeq) return
     this.exportNote = result === 'empty' ? '書き出す新しい記録はありません' : '書き出しました'
     this.render()
   }
