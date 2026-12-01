@@ -1,5 +1,5 @@
 import type { AcceptedAnswer } from '../lang/normalize'
-import type { ConditionSource, DaySource, EffectsSource, GrammarSource, Profile, QuestSource } from './schema'
+import type { AcceptEntry, ConditionSource, DaySource, EffectsSource, GrammarSource, Profile, QuestSource } from './schema'
 
 export type RubySeg = { text: string; rt?: string }
 
@@ -51,8 +51,8 @@ type Spoken = {
   effects?: EffectsSource
 }
 
-/** Other correct answers of an input node and where they lead. */
-export type CompiledInputBranch = { accept: CompiledAnswer[]; next: string }
+/** Other correct answers of an input node and where they lead. `acceptSrc` (only when a grid was used) keeps the authored form so the review export can stay compact. */
+export type CompiledInputBranch = { accept: CompiledAnswer[]; acceptSrc?: AcceptEntry[]; next: string }
 
 export type CompiledOption = {
   text: RichText
@@ -64,7 +64,7 @@ export type CompiledOption = {
 
 export type CompiledNode =
   | ({ type: 'line'; style: 'speech' | 'document'; text: RichText; next: string } & Spoken)
-  | ({ type: 'input'; text: RichText; accept: CompiledAnswer[]; next: string; branches?: CompiledInputBranch[] } & Spoken)
+  | ({ type: 'input'; text: RichText; accept: CompiledAnswer[]; acceptSrc?: AcceptEntry[]; next: string; branches?: CompiledInputBranch[] } & Spoken)
   | ({ type: 'point'; map: 'body-front' | 'body-back'; text: RichText; /** body-region ids */ accept: string[]; next: string } & Spoken)
   | ({ type: 'choice'; text?: RichText; options: CompiledOption[] } & Spoken)
   | { type: 'branch'; if: ConditionSource; then: string; else: string }

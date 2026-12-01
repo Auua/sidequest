@@ -19,6 +19,8 @@ import type {
 import { checkQuest } from './issues'
 import {
   BODY_REGIONS,
+  expandAccept,
+  isAcceptGrid,
   matchesWhen,
   type CharactersSource,
   type DaySource,
@@ -207,9 +209,16 @@ function compileNode(n: NodeSource, tc: TextCompiler): CompiledNode {
         type: 'input',
         ...spoken,
         text: tc.rich(n.text),
-        accept: n.accept.map((a) => tc.answer(a)),
+        accept: expandAccept(n.accept).map((a) => tc.answer(a)),
+        ...(n.accept.some(isAcceptGrid) && { acceptSrc: n.accept }),
         next: n.next,
-        ...(n.branches !== undefined && { branches: n.branches.map((b) => ({ accept: b.accept.map((a) => tc.answer(a)), next: b.next })) }),
+        ...(n.branches !== undefined && {
+          branches: n.branches.map((b) => ({
+            accept: expandAccept(b.accept).map((a) => tc.answer(a)),
+            ...(b.accept.some(isAcceptGrid) && { acceptSrc: b.accept }),
+            next: b.next,
+          })),
+        }),
       }
     case 'point':
       return { type: 'point', ...spoken, map: n.map, text: tc.rich(n.text), accept: [...n.accept], next: n.next }
