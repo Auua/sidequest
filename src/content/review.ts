@@ -33,13 +33,29 @@ function teachCards(n: Extract<CompiledNode, { teachIds: string[] }>, dict: Ques
 export const gridLabel = (g: Extract<AcceptEntry, object>): string =>
   `prefix {${g.prefix.map((p) => p || '∅').join(', ')}} × core {${g.core.join(', ')}} (${gridSize(g)} answers)`
 
-/** Accepted answers and readings for the table: plain ones in full, grids compact (their readings are omitted). */
+/**
+ * Accepted answers and readings for the table: plain ones in full, grids compact. A grid's readings are shown for its
+ * diagonal only (`prefix[0] + core[j]` and `prefix[i] + core[0]`, P+C-1 answers) so every prefix and core is read once.
+ */
 function acceptCells(accept: CompiledAnswer[], src: AcceptEntry[] | undefined): [string, string] {
   if (src === undefined) return [accept.map((a) => a.raw).join(' / '), accept.map((a) => a.readingNorm).join(' / ')]
-  const plain = new Set(src.filter((e): e is string => !isAcceptGrid(e)))
-  const kept = accept.filter((a) => plain.has(a.raw))
-  const grids = src.filter(isAcceptGrid).map(gridLabel)
-  return [[...kept.map((a) => a.raw), ...grids].join(' / '), kept.map((a) => a.readingNorm).join(' / ')]
+  const byRaw = new Map(accept.map((a) => [a.raw, a]))
+  const reading = (raw: string): string => byRaw.get(raw)?.readingNorm ?? '?'
+  const raws: string[] = []
+  const readings: string[] = []
+  for (const e of src) {
+    if (!isAcceptGrid(e)) {
+      raws.push(e)
+      readings.push(reading(e))
+      continue
+    }
+    raws.push(gridLabel(e))
+    const [p0 = ''] = e.prefix
+    const [c0 = ''] = e.core
+    const diag = [...e.core.map((c) => p0 + c), ...e.prefix.slice(1).map((p) => p + c0)]
+    readings.push(...diag.map(reading))
+  }
+  return [raws.join(' / '), readings.join(' / ')]
 }
 
 function rows(id: string, n: CompiledNode, dict: QuestDict): string[] {

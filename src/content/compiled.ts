@@ -51,7 +51,7 @@ type Spoken = {
   effects?: EffectsSource
 }
 
-/** Other correct answers of an input node and where they lead. `acceptSrc` (only when a grid was used) keeps the authored form so the review export can stay compact. */
+/** Other correct answers of an input node and where they lead. `acceptSrc` (only when a grid was used) keeps the authored form so the review export can stay compact. Review-only: the runtime never reads it. */
 export type CompiledInputBranch = { accept: CompiledAnswer[]; acceptSrc?: AcceptEntry[]; next: string }
 
 export type CompiledOption = {
