@@ -58,7 +58,12 @@ describe('day3-ramen playthrough', () => {
     })
     step('treat_reply', () => r.choose(2)) // declines once
     step('treat_insist', () => r.advance())
-    step('treat_reply', () => r.choose(0)) // お言葉に甘えて
+    step('treat_reply2', () => {
+      const v = r.view()
+      if (v.kind !== 'choice') throw new Error('expected a choice')
+      expect(v.options.length).toBe(2) // no second decline
+      r.choose(0) // お言葉に甘えて
+    })
     step('treat_ok', () => r.advance())
     step('machine', () => r.advance())
     step('order', () => {
@@ -161,6 +166,15 @@ describe('day3-ramen playthrough', () => {
     expect(r.state.relationships.tanaka).toBe(3)
   })
 
+  it('the treat gate: tanaka 3 → plain, tanaka 4 → treat', () => {
+    for (const [tanaka, node] of [[3, 'plain'], [4, 'treat']] as const) {
+      const r = new QuestRunner(quest, fresh(tanaka))
+      r.advance() // arrive
+      r.choose(0) // ticket first
+      expect(nodeOf(r), `tanaka ${tanaka}`).toBe(node)
+    }
+  })
+
   for (const id of ['order', 'firmness', 'thank_tanaka']) {
     it(`${id}: every answer, in kanji and in kana, goes to next`, () => {
       const n = inputOf(id)
@@ -188,6 +202,13 @@ describe('day3-ramen playthrough', () => {
     ['thank_tanaka', '田中さん、ごちそうさまでした'],
     ['thank_tanaka', 'ごちそうさまです'],
     ['thank_tanaka', 'ごちそうさまでした。おいしかったです'],
+    ['thank_tanaka', 'ありがとうございます。ごちそうさまでした'],
+    ['order', '醤油ラーメンと味玉にします'],
+    ['order', 'ラーメンに味玉をつけます'],
+    ['order', '味噌ラーメンにしようかな'],
+    ['firmness', '普通にします'],
+    ['firmness', 'どちらかというと、硬めのほうが好きです'],
+    ['firmness', '柔らかめでいいです'],
   ])('%s accepts %s', (id, answer) => {
     expect(start(id, 4).submit(answer)).toEqual({ correct: true })
   })
@@ -203,7 +224,7 @@ describe('day3-ramen playthrough', () => {
   })
 
   it('大盛り orders go to the 大盛り branch, the rest to the offer', () => {
-    for (const answer of ['味噌ラーメンの大盛りにします', '味噌の大盛りでお願いします', 'じゃあ、つけ麺大盛りにします']) {
+    for (const answer of ['味噌ラーメンの大盛りにします', '味噌の大盛りでお願いします', 'じゃあ、つけ麺大盛りにします', '醤油ラーメンの大盛りにします']) {
       const r = start('order')
       expect(r.submit(answer), answer).toEqual({ correct: true })
       expect(nodeOf(r), answer).toBe('big_ok')
