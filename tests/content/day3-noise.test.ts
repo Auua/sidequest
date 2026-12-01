@@ -116,7 +116,7 @@ describe('day3-noise playthrough', () => {
 
   it('promise: every answer, in kanji and in kana, goes to next', () => {
     const n = inputOf('promise')
-    expect(n.accept.length).toBeGreaterThanOrEqual(20)
+    expect(n.accept.length).toBeGreaterThanOrEqual(500)
     for (const a of n.accept) {
       for (const typed of [a.raw, a.readingNorm]) {
         const r = start('promise')
@@ -136,6 +136,12 @@ describe('day3-noise playthrough', () => {
     'わかりました。夜は使わないようにします',
     '今後はこのようなことがないようにします',
     'はい、控えます',
+    '夜中は洗濯しないようにします',
+    'すみません、これからは気をつけます',
+    'はい、すみません。夜中に洗濯機を回さないようにします',
+    '本当に申し訳ありませんでした。今後注意します',
+    'はい、そうします',
+    'これからは昼間に洗濯するようにします',
   ])('promise accepts %s', (answer) => {
     expect(start('promise').submit(answer)).toEqual({ correct: true })
   })
