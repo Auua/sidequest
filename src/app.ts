@@ -37,6 +37,7 @@ export class App {
   /** IndexedDB is unavailable: play on in memory, never write. */
   private memoryOnly = false
   private writes: Promise<void> = Promise.resolve()
+  private exporting: Promise<'done' | 'empty'> | null = null
   private readonly quests = new Map<string, Promise<QuestFile>>()
   /** Union of `vaultKnown` over every quest loaded this session. */
   private readonly vaultKnown = new Set<string>()
@@ -248,6 +249,18 @@ export class App {
 
   /** Downloads what changed since the last export; the export mark moves only after a file was produced. */
   private async exportForVault(): Promise<'done' | 'empty'> {
+    // A click while an export is running joins it instead of starting a second download.
+    if (this.exporting) return this.exporting
+    const run = this.exportOnce()
+    this.exporting = run
+    try {
+      return await run
+    } finally {
+      this.exporting = null
+    }
+  }
+
+  private async exportOnce(): Promise<'done' | 'empty'> {
     const built = buildVaultExport(this.save, await loadVaultLinks(), this.clock.now())
     if (!built) return 'empty'
     const url = URL.createObjectURL(new Blob([JSON.stringify(built.file, null, 2)], { type: 'application/json' }))

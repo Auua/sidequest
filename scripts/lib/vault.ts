@@ -52,6 +52,7 @@ const statusOf = (s: unknown): VaultStatus => (typeof s === 'string' && STATUSES
 
 function readLines(file: string, shard: string): Rec[] {
   const out: Rec[] = []
+  if (!existsSync(file)) throw new VaultError(`${shard} listed in manifest but missing: ${file}`)
   readFileSync(file, 'utf8').split(/\r?\n/).forEach((line, i) => {
     if (!line.trim()) return
     const where = `${shard}:${i + 1}`

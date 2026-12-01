@@ -442,6 +442,31 @@ describe('HUD', () => {
     expect(els.hud.querySelector('.quest-log')).toBeNull()
   })
 
+  it('two rapid export clicks download once', async () => {
+    const s = defaultSave()
+    s.settings = { ...s.settings, profile: 'f-m', playerName: 'ハナ' }
+    s.practice = { 'word:水': { wrong: 1, hints: 0, last: '2026-11-30', questId: 'app-a', sentence: '水をください', en: 'Water please' } }
+    await writeSave(s)
+    const create = vi.fn(() => 'blob:x')
+    const orig = { c: URL.createObjectURL, r: URL.revokeObjectURL }
+    Object.assign(URL, { createObjectURL: create, revokeObjectURL: vi.fn() })
+    const clicks = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+    try {
+      const { app, els } = make()
+      await app.start()
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'q', bubbles: true }))
+      await waitText(els.hud, '学習ノートに書き出す')
+      click(els.hud, '学習ノートに書き出す')
+      click(els.hud, '学習ノートに書き出す')
+      await waitText(els.hud, '書き出しました')
+      expect(clicks).toHaveBeenCalledTimes(1)
+      expect(create).toHaveBeenCalledTimes(1)
+    } finally {
+      clicks.mockRestore()
+      Object.assign(URL, { createObjectURL: orig.c, revokeObjectURL: orig.r })
+    }
+  })
+
   it('menu export downloads once, records the snapshot, and a second export is empty', async () => {
     const s = defaultSave()
     s.settings = { ...s.settings, profile: 'f-m', playerName: 'ハナ' }

@@ -236,10 +236,13 @@ export function ledgerSummary(ledgerPath: string): LedgerSummary {
   }
 }
 
-/** One-off cleanup: drops entries that are neither reported nor rejected and are older than `olderThanMs`. Returns what was dropped. */
+/** Entries from before this instant come from the older guard, which never settled rejections; newer unreported entries (timeouts, 5xx) may really have been billed. */
+export const GUARD_FIX_AT = Date.parse('2026-12-01T00:00:00Z')
+
+/** One-off cleanup: drops entries that are neither reported nor rejected, are older than `olderThanMs` and predate the guard fix (GUARD_FIX_AT). Returns what was dropped. */
 export function dropUnreported(ledgerPath: string, now: Date = new Date(), olderThanMs = 10 * 60_000): LedgerGroup {
   const ledger = readLedger(ledgerPath)
-  const drop = (e: LedgerEntry): boolean => !e.reported && !isRejected(e) && now.getTime() - Date.parse(e.at) > olderThanMs
+  const drop = (e: LedgerEntry): boolean => !e.reported && !isRejected(e) && Date.parse(e.at) < GUARD_FIX_AT && now.getTime() - Date.parse(e.at) > olderThanMs
   const dropped = ledger.entries.filter(drop)
   if (dropped.length > 0) {
     const tmp = `${ledgerPath}.tmp`
