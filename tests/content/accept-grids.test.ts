@@ -81,11 +81,15 @@ describe('accept grids: review export', () => {
     expect(md).toContain('大丈夫です')
     expect(md).toContain('prefix {∅, はい、, すみません、} × core {お願いします, 結構です} (6 answers)')
     expect(md).not.toContain('すみません、結構です')
+    // readings of the diagonal (prefix[0]+core[j], prefix[i]+core[0]): 結構です, お願いします, はい、お願いします, すみません、お願いします
+    const acc = md.split('\n').find((l) => l.startsWith('| ask (accept)'))!
+    expect(acc.split(' | ')[3]!.split(' / ')).toHaveLength(1 + 4)
   })
 })
 
 // Converting a hand-expanded list to a grid must not change what is accepted. The snapshot (count + sha256 of the
 // sorted raw answers per node/branch/profile) was taken from the hand-expanded quests before they were converted.
+// NEVER regenerate it (UPDATE_ACCEPT_SNAPSHOT) after conversion: that would make the test compare the grids with themselves.
 const SNAPSHOT = 'tests/content/fixtures/accept-sets.json'
 const QUESTS = ['day2/code-review', 'day2/date-plan', 'day2/leaving', 'day2/parcel', 'day3/noise']
 
