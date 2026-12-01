@@ -30,3 +30,17 @@ Decided by the implementer (Claude).
 - ask_days accepts only three-day answers (and 二、三日): the line before says 三日 and the 金曜日の午前中 deadline depends on it (YAML comment on the node).
 - confirm: 了解しました／了解です／了解いたしました are accepted as a branch to a short self-correcting thought; the note is hedged (many people don't mind; some business-manner guides prefer 承知しました to superiors). Bare はい is rejected.
 - The over-promising option (なんとかやってみます) is not tagged as etiquette; 田中先輩 steps in and the choice comes back.
+
+### Task review round 1, 2026-12-01 (controller's language check, applied by Claude)
+- Schedule: three days from Wednesday noon end Friday evening. Option 0, buchou_ok and buchou_partial now say 金曜日の夕方まで. The release is Monday afternoon, with the staging check on Monday morning. days_reply echoes 三日 and says why the split must be in before the release. buchou_ok and buchou_partial echo with 〜なら可能、と.
+- ask_days: number-prefix grids, with 三日 and 3日 symmetric, plus 程度／かと思います／かもしれません／見ていただけると助かります forms. Other estimates (一日／二日／四日／一週間) are accepted as a branch to tanaka_pad, where 田中先輩 suggests allowing three days, then the quest rejoins days_reply.
+- ask_nits: number-prefix grids for 5–30分 and 1時間 (no kanji 十分, which clashes with じゅうぶん), plus もかからないと思います／あればできそうです and すぐです／すぐ終わると思います.
+- confirm: bare 大丈夫です dropped. Added 承知しました。／かしこまりました。… × その予定で進めます／金曜日までに対応します／よろしくお願いします.
+- Wording changes:
+  - buchou_warm now thanks the player for fixing the expiry bug, instead of a hint that glossed お疲れ様 as thanks.
+  - arrive now says チケットの作業 instead of 来週の作業.
+  - tanaka_backup adds 私も.
+  - The answer_deadline hint is hedged.
+  - ryoukai says 「了解」.
+  - The closing line is the same on every path.
+- ついで card → ついでに (序でに, 1008050).
