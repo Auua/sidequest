@@ -55,13 +55,17 @@ describe('day3-estimate playthrough', () => {
       expect(r.submit('三日くらいかかりそうです')).toEqual({ correct: true })
     })
     step('days_reply', () => r.advance())
-    step('answer_deadline', () => r.choose(0))
+    step('answer_deadline', () => {
+      const v = r.view()
+      if (v.kind !== 'choice') throw new Error('expected a choice')
+      r.choose(0)
+    })
     step('buchou_ok', () => r.advance())
     step('tanaka_backup', () => {
       expect(r.view()).toMatchObject({ kind: 'line', speaker: 'tanaka' })
       r.advance()
     })
-    step('ask_nits', () => expect(r.submit('30分くらいかかりそうです')).toEqual({ correct: true }))
+    step('ask_nits', () => expect(r.submit('10分くらいで終わりそうです')).toEqual({ correct: true }))
     step('nits_ok', () => r.advance())
     step('confirm', () => expect(r.submit('承知しました')).toEqual({ correct: true }))
     step('closing', () => r.advance())
@@ -76,6 +80,7 @@ describe('day3-estimate playthrough', () => {
         'word:工数',
         'word:チケット', // carried over from day2-code-review
         'word:厳しい',
+        'word:ついでに',
         'word:可能',
         'grammar:g-made-ni', // carried over from day2-parcel
         'grammar:g-kamoshiremasen',
@@ -135,6 +140,12 @@ describe('day3-estimate playthrough', () => {
     ['ask_days', '2、3日かかりそうです'],
     ['ask_days', '三日ほどかかると思います'],
     ['ask_nits', '30分くらいで終わりそうです'],
+    ['ask_nits', '10分くらいで終わりそうです'],
+    ['ask_nits', '5分もかからないと思います'],
+    ['ask_nits', 'すぐです'],
+    ['ask_days', '三日程度かかりそうです'],
+    ['ask_days', '3日くらいかかるかもしれません'],
+    ['confirm', '承知しました。その予定で進めます'],
     ['ask_nits', 'はい、一時間ぐらいかかりそうです'],
     ['ask_nits', 'すぐ終わりそうです'],
     ['confirm', 'はい、承知いたしました'],
@@ -150,15 +161,38 @@ describe('day3-estimate playthrough', () => {
     ['ask_nits', 'はい'],
     ['ask_nits', '直します'],
     ['confirm', 'はい'],
+    ['confirm', '大丈夫です'],
   ])('%s rejects %s', (id, answer) => {
     expect(start(id).submit(answer)).toEqual({ correct: false })
+  })
+
+  it('other estimates are accepted as a branch where 田中先輩 suggests three days, then rejoin', () => {
+    for (const answer of ['二日くらいかかりそうです', '一週間くらいかかると思います', 'ふつかくらいです']) {
+      const r = start('ask_days')
+      expect(r.submit(answer), answer).toEqual({ correct: true })
+      expect(nodeOf(r), answer).toBe('tanaka_pad')
+      r.advance()
+      expect(nodeOf(r)).toBe('days_reply')
+    }
+  })
+
+  it('the three-day schedule ends on Friday evening for a Monday-afternoon release', () => {
+    const texts = ['days_reply', 'buchou_ok', 'buchou_partial'].map((id) => {
+      const n = quest.nodes[id]
+      if (n?.type !== 'line') throw new Error(`${id} is not a line`)
+      return n.text.raw
+    })
+    expect(texts[0]).toContain('月曜日の午後にリリース')
+    expect(texts[1]).toContain('金曜日の夕方まで')
+    expect(texts[2]).toContain('金曜日の夕方まで')
+    for (const t of texts) expect(t).not.toContain('午前中')
   })
 
   it('the softened options say 〜かもしれません and offer 〜なら可能です; the slip says 無理です', () => {
     const c = quest.nodes.answer_deadline
     if (c?.type !== 'choice') throw new Error('answer_deadline is not a choice')
     expect(c.options[0]?.text.raw).toContain('難しいかもしれません')
-    expect(c.options[0]?.text.raw).toContain('なら可能です')
+    expect(c.options[0]?.text.raw).toContain('金曜日の夕方までなら可能です')
     expect(c.options[1]?.text.raw).toContain('厳しいかもしれません')
     expect(c.options[2]?.text.raw).toContain('無理です')
     expect(c.options[2]?.etiquette).toBeDefined()
