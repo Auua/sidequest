@@ -163,6 +163,8 @@ export function checkDay(day: DaySource, questIds: Set<string>, placeIds?: Set<s
   return dateIssues.concat(day.slots.flatMap((s, i): Issue[] =>
     'quest' in s && !questIds.has(s.quest) ? [{ level: 'error', questId, message: `slots[${i}]: unknown quest "${s.quest}"` }] : [],
   ).concat(day.slots.flatMap((s, i): Issue[] =>
+    'quest' in s && s.location === 'station' && s.away === undefined ? [{ level: 'warning', questId, message: `slots[${i}]: station slot without away place` }] : [],
+  )).concat(day.slots.flatMap((s, i): Issue[] =>
     placeIds && 'away' in s && s.away !== undefined && !placeIds.has(s.away) ? [{ level: 'error', questId, message: `slots[${i}]: unknown place "${s.away}" (away)` }] : [],
   )))
 }
