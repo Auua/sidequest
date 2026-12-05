@@ -37,6 +37,9 @@ export class App {
   private characters: CharactersSource | undefined
   private grammar: CompiledGrammar = {}
   private grammarDict: QuestDict = {}
+  /** The running away scene, if any; its place follows backdrop switches. */
+  private scene: AwayScene | null = null
+  private statusTime?: string
   private places: Record<string, { name: string }> = {}
   private hud: Hud | undefined
   private review: ReviewScreen | undefined
@@ -235,9 +238,11 @@ export class App {
       showBackdrop(this.els.ui, away.place)
       this.setStatus(away.time, away)
     }
+    this.scene = away ?? null
     try {
       return await this.runQuest(id, state, profile)
     } finally {
+      this.scene = null
       showBackdrop(this.els.ui, null)
     }
   }
@@ -256,12 +261,18 @@ export class App {
       grammar: this.grammar,
       onTeach: (e) => this.learn(e.ids, src(e.sentence, e.en)),
       onPractice: (e) => this.recordPractice(e),
-      onBackdrop: (id) => showBackdrop(this.els.ui, id),
+      onBackdrop: (id) => this.switchBackdrop(id),
       onTapWord: (t: Token, sentence, en) => this.learn([`word:${t.base}`], src(sentence, en), t),
       speakerName: (s) => this.speakerName(s, profile),
     })
     await ctl.play(runner, quest.presentation)
     return runner.state
+  }
+
+  /** A line node switched the backdrop: show it and name the new place in the HUD. */
+  private switchBackdrop(placeId: string): void {
+    showBackdrop(this.els.ui, placeId)
+    this.setStatus(this.scene?.time ?? this.statusTime, this.scene ? { ...this.scene, place: placeId } : undefined, placeId)
   }
 
   private speakerName(s: string, profile: Profile): string {
@@ -381,11 +392,12 @@ export class App {
   }
 
   /** HUD status line; `away` is the place id of a running away quest. */
-  private setStatus(time?: string, away?: AwayScene): void {
+  private setStatus(time?: string, away?: AwayScene, townPlace?: string): void {
+    this.statusTime = time
     const status = away
       ? dayLabel(away.day, time, away.weekday, this.places[away.place]?.name ?? away.place)
       : this.day
-        ? dayLabel(this.story.day, time, this.day.weekday)
+        ? dayLabel(this.story.day, time, this.day.weekday, townPlace && (this.places[townPlace]?.name ?? townPlace))
         : 'つづく…'
     this.hud?.setStatus(this.clock.fixed ? `DEV ${this.clock.fixed.toLocaleDateString('sv')} ${status}` : status)
   }

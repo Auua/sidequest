@@ -238,7 +238,7 @@ describe('App', () => {
       const run = app.handleInteract('station')
       await waitText(els.ui, 'いらっしゃいませ')
       expect(backdrop()).toContain('backdrops/zoo.svg')
-      expect(els.hud.textContent).toContain('昼 ・ 水族館')
+      expect(els.hud.textContent).toContain('昼 ・ 市の動物園')
       await playA(els.ui)
       await run
       expect(backdrop()).toBeNull()
@@ -254,6 +254,29 @@ describe('App', () => {
       await waitText(els.ui, 'いらっしゃいませ')
       expect(backdrop()).toContain('backdrops/aquarium.svg')
       await playA(els.ui)
+      await run
+    })
+
+    it('a later line switching the backdrop also updates the place name in the HUD', async () => {
+      dayData = awayDay
+      questText = withGrammar
+        .replace('next: pick', 'next: second')
+        .replace('  pick:', '  second:\n    type: line\n    speaker: sato\n    backdrop: zoo\n    text: どうぶつえんです。\n    source: authored\n    hints: { ja: どうぶつえんです。, note: どうぶつえんです。, en: The zoo. }\n    next: pick\n  pick:')
+      await seed()
+      const { app, els } = make()
+      await app.start()
+      const run = app.handleInteract('station')
+      await waitText(els.ui, 'いらっしゃいませ')
+      expect(els.hud.textContent).toContain('昼 ・ 水族館')
+      expect(backdrop()).toContain('backdrops/aquarium.svg')
+      click(els.ui, 'つぎへ')
+      await waitText(els.ui, 'どうぶつえん')
+      expect(backdrop()).toContain('backdrops/zoo.svg')
+      expect(els.hud.textContent).toContain('昼 ・ 市の動物園')
+      expect(els.hud.textContent).not.toContain('水族館')
+      click(els.ui, 'つぎへ')
+      await waitText(els.ui, 'ご利用')
+      ;(els.ui.querySelectorAll<HTMLElement>('.options .option')[0] ?? null)?.click()
       await run
     })
 
