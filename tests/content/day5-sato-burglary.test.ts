@@ -64,7 +64,10 @@ describe('day5-sato-burglary playthrough', () => {
       expect(r.submit('はい、気をつけます')).toEqual({ correct: true })
     })
     step('sato_bye_warm', () => r.advance())
-    step('sato_bye', () => r.choose(0))
+    step('sato_bye', () => {
+      expect(r.submit('はい')).toEqual({ correct: false })
+      expect(r.submit('はい、行ってきます')).toEqual({ correct: true })
+    })
     step('walk', () => r.advance())
     expect(r.view().kind).toBe('end')
     expect(r.state.relationships.sato).toBe(4)
@@ -93,7 +96,9 @@ describe('day5-sato-burglary playthrough', () => {
     r.advance() // sato_meet
     expect(nodeOf(r)).toBe('sato_plain')
     r.advance()
-    r.choose(1) // sato_news: hadn't heard
+    r.choose(1) // sato_news: hadn't heard, 三丁目 is close
+    expect(nodeOf(r)).toBe('sato_near')
+    r.advance()
     r.advance() // sato_detail
     r.choose(2) // sato_friend: the slip
     expect(r.view()).toMatchObject({ kind: 'feedback' })
@@ -113,9 +118,18 @@ describe('day5-sato-burglary playthrough', () => {
     r.advance()
     expect(r.submit('佐藤さんも気をつけてくださいね')).toEqual({ correct: true })
     expect(nodeOf(r)).toBe('sato_bye')
-    r.choose(1)
+    expect(r.submit('行ってきます')).toEqual({ correct: true })
     r.advance() // walk
     expect(r.view().kind).toBe('end')
+  })
+
+  it('the さすが compliment needs sato ≥ 2', () => {
+    const warm = new QuestRunner({ ...quest, start: 'sato_lock' }, fresh(2))
+    warm.choose(1)
+    expect(nodeOf(warm)).toBe('sato_checked_warm')
+    const plain = new QuestRunner({ ...quest, start: 'sato_lock' }, fresh())
+    plain.choose(1)
+    expect(nodeOf(plain)).toBe('sato_checked')
   })
 
   it('sato 2 gets the warm greeting but not the warm goodbye', () => {
@@ -128,10 +142,10 @@ describe('day5-sato-burglary playthrough', () => {
     expect(nodeOf(r2)).toBe('sato_bye')
   })
 
-  for (const id of ['ask_you', 'sato_careful']) {
+  for (const id of ['ask_you', 'sato_careful', 'sato_bye']) {
     it(`${id}: every answer, in kanji and in kana, goes to next`, () => {
       const n = inputOf(id)
-      expect(n.accept.length).toBeGreaterThanOrEqual(10)
+      expect(n.accept.length).toBeGreaterThanOrEqual(id === 'sato_bye' ? 8 : 10)
       for (const a of n.accept) {
         for (const typed of [a.raw, a.readingNorm]) {
           const r = start(id)
@@ -150,6 +164,14 @@ describe('day5-sato-burglary playthrough', () => {
     ['ask_you', '前にかばんを取られたことがあります'],
     ['ask_you', '私も一度、自転車が盗まれたことがあります'],
     ['ask_you', 'じてんしゃをぬすまれました'],
+    ['ask_you', 'はい、あります、自転車を盗まれました'],
+    ['ask_you', '財布をすられました'],
+    ['ask_you', '私も一回、傘を盗まれたことあります'],
+    ['ask_you', '定期券を盗まれたことがあります'],
+    ['ask_you', '盗まれたことがあります'],
+    ['sato_careful', '物騒ですね、気をつけます'],
+    ['sato_careful', '戸締まり、気をつけます'],
+    ['sato_bye', 'ありがとうございます、行ってまいります'],
     ['sato_careful', '気をつけます'],
     ['sato_careful', 'はい、お互い気をつけましょう'],
     ['sato_careful', 'そうですね、気をつけましょうね'],
@@ -165,6 +187,8 @@ describe('day5-sato-burglary playthrough', () => {
     ['ask_you', 'ないです'],
     ['ask_you', 'いいえ、一度もありません'],
     ['ask_you', '今のところないです'],
+    ['ask_you', 'まだないです'],
+    ['ask_you', 'いいえ、まだ一度もありません'],
   ])('%s branches %s to sato_never', (id, answer) => {
     const r = start(id)
     expect(r.submit(answer)).toEqual({ correct: true })
@@ -177,6 +201,7 @@ describe('day5-sato-burglary playthrough', () => {
     ['ask_you', '自転車'],
     ['sato_careful', 'はい'],
     ['sato_careful', 'そうですね'],
+    ['sato_bye', 'はい'],
   ])('%s rejects %s', (id, answer) => {
     expect(start(id).submit(answer)).toEqual({ correct: false })
   })
