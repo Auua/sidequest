@@ -36,7 +36,7 @@ describe('town map', () => {
   })
   it('labels each building with its Japanese name', () => {
     const names = (layer('labels').objects ?? []).map((o) => o.properties?.find((p) => p.name === 'text')?.value)
-    expect(new Set(names)).toEqual(new Set(['アパート', 'コンビニ', '会社', 'スーパー', 'ラーメン屋', 'ファミレス']))
+    expect(new Set(names)).toEqual(new Set(['アパート', 'コンビニ', '会社', 'スーパー', 'ラーメン屋', 'ファミレス', '駅']))
   })
   it('has ramen and famires doors, each with a path tile below', () => {
     const g = layer('ground').data!
@@ -50,9 +50,18 @@ describe('town map', () => {
     const names = (layer('labels').objects ?? []).map((o) => o.properties?.find((p) => p.name === 'text')?.value)
     expect(names).toEqual(expect.arrayContaining(['ラーメン屋', 'ファミレス']))
   })
+  it('has a station door with a path tile below it', () => {
+    const t = triggers().find((x) => x.loc === 'station')
+    expect(t).toBeDefined()
+    expect(layer('ground').data![(t!.y + 1) * map.width + t!.x]).toBe(2)
+  })
+  it('labels it 駅', () => {
+    const names = (layer('labels').objects ?? []).map((o) => o.properties?.find((p) => p.name === 'text')?.value)
+    expect(names).toContain('駅')
+  })
   it('has the contract layers and exact trigger locations', () => {
     expect(map.layers.map((l) => l.name)).toEqual(expect.arrayContaining(['ground', 'buildings', 'triggers']))
-    expect(new Set(triggers().map((t) => t.loc))).toEqual(new Set(['home', 'konbini', 'office', 'super', 'ramen', 'famires']))
+    expect(new Set(triggers().map((t) => t.loc))).toEqual(new Set(['home', 'konbini', 'office', 'super', 'ramen', 'famires', 'station']))
   })
   it('has a spawn object', () => {
     expect(layer('triggers').objects?.some((o) => o.name === 'spawn') ?? false).toBe(true)
