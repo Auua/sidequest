@@ -115,6 +115,9 @@ describe('day6-aquarium playthrough', () => {
     expect(lineOf('zoo_panda').text.raw).toContain('パンダの赤ちゃん')
     r.advance()
     r.choose(0) // zoo_stop: walk and shoot
+    expect(nodeOf(r)).toBe('zoo_more')
+    expect(lineOf('zoo_more').text.raw).toContain('ライオン')
+    r.advance()
     expect(nodeOf(r)).toBe('zoo_fav')
     expect(r.submit('キリンかな')).toEqual({ correct: true })
     expect(nodeOf(r)).toBe('zoo_fav_other')
@@ -160,6 +163,8 @@ describe('day6-aquarium playthrough', () => {
     expect(z.view()).toMatchObject({ kind: 'feedback' })
     z.advance()
     expect(nodeOf(z)).toBe('zoo_stop_note')
+    z.advance()
+    expect(nodeOf(z)).toBe('zoo_more')
     for (const id of ['aq_photo', 'zoo_stop']) {
       const c = quest.nodes[id]
       if (c?.type !== 'choice') throw new Error(`${id} is not a choice`)
@@ -196,6 +201,9 @@ describe('day6-aquarium playthrough', () => {
     ['zoo_see', 'キリンが2頭見える'],
     ['zoo_see', '向こうにキリンがいる'],
     ['zoo_fav', 'やっぱりパンダの赤ちゃん'],
+    ['zoo_fav', '子パンダ'],
+    ['aq_fav', 'サメがかっこよかった'],
+    ['aq_ticket', '大人２枚'],
   ])('%s accepts %s', (id, answer) => {
     const flags = id.startsWith('zoo') ? { day6_plan: 'zoo' } : { day6_plan: 'aquarium' }
     expect(start(id, flags).submit(answer)).toEqual({ correct: true })
