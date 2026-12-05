@@ -2,13 +2,14 @@ import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { compileNews } from '../../src/content/compiler'
+import { compileNews, splitSentences } from '../../src/content/compiler'
 import { exportNewsMarkdown } from '../../src/content/review'
 import { loadNews } from '../../src/content/runtime'
 import { parseNewsYaml } from '../../src/content/schema'
 import type { CharactersSource } from '../../src/content/schema'
 import { writeContent } from '../../scripts/lib/write-content'
 import { buildContent } from '../../scripts/lib/pipeline'
+import { isQuestId } from '../../scripts/lib/quest-id'
 import { fixtureCtx } from '../helpers/compile'
 
 const YAML = `day: 4
@@ -60,6 +61,37 @@ describe('compileNews', () => {
   })
 })
 
+const withText = (text: string, extra = '') => parseNewsYaml(YAML.replace(/text: .*\n/, `text: ${text}\n`) + extra)
+
+describe('compileNews coverage', () => {
+  it('splits on ！ and ？ and mixed endings', () => {
+    expect(splitSentences('水です！本当ですか？はい。終わり')).toEqual(['水です！', '本当ですか？', 'はい。', '終わり'])
+    expect(splitSentences('すごい！？はい。')).toEqual(['すごい！？', 'はい。'])
+  })
+  it('warns above 6 sentences', async () => {
+    const { issues } = compileNews(withText('水です。'.repeat(7)), await fixtureCtx())
+    expect(issues).toContainEqual(expect.objectContaining({ level: 'warning', message: expect.stringContaining('7 sentence') }))
+  })
+  it('an unknown word warns "not in dictionary", tagged with the news id', async () => {
+    const { issues } = compileNews(withText('ほくほくです。水です。水です。'), await fixtureCtx())
+    expect(issues).toContainEqual({ level: 'warning', questId: 'news-day4', message: '"ほくほく" not in dictionary' })
+  })
+  it('a senses: pin sets the token sense; an unknown id is an error', async () => {
+    const ctx = await fixtureCtx()
+    const ok = compileNews(withText('お腹が空いた。水です。水です。', 'readings: { 空い: すい }\nsenses: { 空く: { id: 1586265, sense: 2 } }\n'), ctx)
+    expect(ok.news.sentences[0]!.tokens.find((t) => t.base === '空く')).toMatchObject({ dictId: '1586265', sense: 1 })
+    const bad = compileNews(withText('お腹が空いた。水です。水です。', 'senses: { 空く: 424242 }\n'), ctx)
+    expect(bad.issues).toContainEqual(expect.objectContaining({ level: 'error', questId: 'news-day4', message: expect.stringContaining('unknown JMdict id 424242') }))
+  })
+  it('the export shows an overridden reading', async () => {
+    const { news } = compileNews(parseNewsYaml(YAML + 'readings:\n  水: すい\n'), await fixtureCtx())
+    expect(exportNewsMarkdown(news)).toContain('すい')
+  })
+  it('news ids are valid review ids', () => {
+    expect(isQuestId('news-day4')).toBe(true)
+  })
+})
+
 describe('news in the build', () => {
   const setup = (newsDay: number, withDay: boolean) => {
     const root = mkdtempSync(join(tmpdir(), 'sq-news-'))
@@ -85,6 +117,17 @@ describe('news in the build', () => {
     const json = JSON.parse(readFileSync(join(out, 'news', 'day4.json'), 'utf8'))
     expect(json.news.id).toBe('news-day4')
     expect(json.dict).toBeTypeOf('object')
+  })
+  it('two items for one day are an error', async () => {
+    const root = setup(4, true)
+    writeFileSync(join(root, 'news', 'day4b.yaml'), YAML)
+    const build = await buildContent(root, ctxOf)
+    expect(build.issues).toContainEqual(expect.objectContaining({ level: 'error', questId: 'news-day4', message: expect.stringContaining('duplicate news') }))
+    expect(build.news).toHaveLength(1)
+  })
+  it('export-review finds a news item by its id', async () => {
+    const build = await buildContent(setup(4, true), ctxOf)
+    expect(build.news.filter((n) => n.result.news.id === 'news-day4')).toHaveLength(1)
   })
   it('a day without a day file is an error', async () => {
     const build = await buildContent(setup(4, false), ctxOf)
