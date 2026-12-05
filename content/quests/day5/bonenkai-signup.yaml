@@ -1,0 +1,454 @@
+# Day 5, 昼 at the office (Friday 4 December, just after the lunch break). The sign-up sheet for the development
+# department's 忘年会 (Friday 18 December, as in the month-1 outline; 出欠 due Friday 11 December) has come round
+# (a document). 山本部長 is leaving for a client and 田中先輩 (the 幹事) is away from her desk, so he asks the player to
+# pass two things on: he will attend, and the company is chipping in this year, so the fee can be 4,000円 instead of
+# the sheet's 5,000円. Replying to 部長 is the etiquette choice (了解です／言っときます sounds light to a boss).
+# 田中先輩 comes back; the player says there is a message (typed: 部長から伝言があります), then passes it on (typed:
+# 部長が、出席すると言っていました; 会社から補助が出るので、会費は4,000円でいいと言っていました). Saying only the 補助
+# half branches to 田中先輩 asking how much. 田中先輩 asks her to pass thanks back to 部長 (typed: お伝えします, humble
+# because the one who will hear it is 部長). A short line on the split ticket: its remaining part is due this evening
+# (true on both day3-estimate paths: with `split_due_thu` the split was due yesterday and the test fixes today;
+# without it everything is due Friday evening), so no branch is needed.
+# The brief suggested 部長 asking 田中先輩 for 一言 before the 乾杯; not used, because day 16 has 部長 asking the player
+# to give the toast. Continuity for day 19: the 会費 is 4,000円 (company 補助), 田中先輩 is the 幹事, the place is the
+# 居酒屋「まるや」 by the station.
+# Grammar picked with `npm run vault-suggest` (the brief's target, vault status learning, unused before):
+#   g-to-itte-imashita (…と言っていました／…と伝える; new note, linked to the vault note)
+# Carried over: 分割 (day3-estimate, day4-ticket-split), g-te-oku (day3: 伝えておいてもらえるかな／伝えておきます),
+#   g-made-ni (day2-parcel, day3-estimate, day4: 12月11日（金）までに).
+# 山本部長 speaks plain-polite to the player (〜かな, 〜よ); 田中先輩 casual-polite (〜ね, 〜よ); the player speaks
+# です／ます, with 承知しました-type replies to 部長.
+# Relationships: buchou (the reply to his request), tanaka (+1 for passing the message on).
+# Flags later quests may read: none new.
+# Etiquette point: replying to a boss's request — 了解です is fine between colleagues but some people feel it is light
+# toward a boss; 承知しました／かしこまりました／わかりました＋伝えておきます is the safe reply.
+id: day5-bonenkai-signup
+title: 昼・忘年会の出欠表
+review: ai-checked
+start: arrive
+readings:
+  出欠: しゅっけつ
+  下記: かき
+  日時: にちじ
+  会費: かいひ
+  幹事: かんじ
+  客先: きゃくさき
+  行い: おこない
+  18日: じゅうはちにち
+  11日: じゅういちにち
+  3分: さんぷん
+  一人: ひとり
+  12月: じゅうにがつ
+  19時: じゅうくじ
+  21時: にじゅういちじ
+  来られる: こられる   # 来られるそうです (pass_attend): read きたられる otherwise
+  4,000円: よんせんえん      # kuromoji splits 4／,／000; merged into one word with the right reading
+  5,000円: ごせんえん
+  行っ: いっ   # 行ってらっしゃいませ (memo): read おこなっ otherwise
+  # validate still warns "not in dictionary" for the numbers (12月, 19時, 21時, 18日, 11日, 3分, 4,000円, 5,000円, 7 in
+  # the hint), for お伝え (ask_relay's hint/answers) and for the merged 来られる (pass_attend's answers): JMdict has no entries for them; the readings are right
+  # (checked in the export) and none is a teach word. 会費 and 幹事 warn too because their pins are authored
+  # glosses (as 呼び出し元 in day4-ticket-split); their cards show the gloss.
+senses:
+  会費: { gloss: "fee (for a party or meeting); membership fee" }   # JMdict has only "membership fee"
+  幹事: { gloss: "organizer (of a party or outing); person in charge of arrangements" }   # not "executive secretary"
+nodes:
+  arrive:
+    type: line
+    text: 金曜日、昼休み明け。席に戻ると、忘年会の出欠表が回ってきていた。
+    source: authored
+    hints:
+      ja: 昼ご飯のあと、自分の机に帰りました。忘年会に出るか出ないかを書く紙が、机に来ていました。
+      note: 「忘年会」＝年の終わりに、会社の人や友だちとする飲み会。「出欠」＝出席と欠席（出るか、出ないか）。「回ってくる」＝人から人へ順番に渡されて、自分のところに来る。
+      en: Friday, just after the lunch break. When I get back to my desk, the sign-up sheet for the year-end party has come round.
+    teach: { words: [忘年会, 出欠] }
+    next: sheet
+
+  sheet:
+    type: line
+    style: document
+    text: |-
+      【開発部　忘年会のお知らせ】
+      今年も一年、お疲れさまでした。忘年会を下記のとおり行います。
+      日時：12月18日（金）19時〜21時
+      場所：駅前の居酒屋「まるや」（駅から歩いて3分）
+      会費：5,000円（当日、幹事が集めます）
+      出欠：12月11日（金）までに、名前の横に○か×を書いてください。
+      幹事：田中
+      山本（　）　田中（○）　{player}（　）
+    source: authored
+    hints:
+      ja: 忘年会は12月18日の金曜日、夜7時からです。お金は一人5,000円です。来週の金曜日までに、出るか出ないかを書きます。
+      note: 「下記のとおり」＝下に書いてあるように。「日時」＝日にちと時間。「会費」＝会に出る人が払うお金。「幹事」＝会の準備をする係の人。「〜までに」＝その日より前に（しめきり）。○は出席、×は欠席です。
+      en: "[Development Dept. — Year-end party] Thank you for all your hard work this year. The year-end party will be held as follows. / Date and time: Fri 18 Dec, 19:00–21:00 / Place: the Maruya izakaya by the station (3 minutes' walk) / Fee: ¥5,000 (the organiser collects it on the day) / Attendance: by Fri 11 Dec, write ○ or × next to your name. / Organiser: Tanaka / Yamamoto ( )  Tanaka (○)  me ( )"
+    teach: { words: [下記, 日時, 会費, 幹事], grammar: [g-made-ni] }
+    next: mark
+
+  mark:
+    type: line
+    text: （自分の名前の横に○を書いた。部長の欄は、まだ空いている。）
+    source: authored
+    hints:
+      ja: 自分の名前のとなりに○を書きました。部長のところには、まだ何も書いてありません。
+      note: 「横」＝となり。「欄」＝表の中の、書くための場所。「空いている」＝何も書いていない。
+      en: (I write ○ next to my name. The department head's box is still empty.)
+    next: buchou_call
+
+  buchou_call:
+    type: line
+    speaker: yamamoto
+    text: '{player}さん、ちょっといいかな。これから客先に出かけるんだけど、田中さんが席にいなくてね。'
+    source: authored
+    hints:
+      ja: 少し話してもいいですか。私はこれから、お客さんの会社に行きます。でも、田中さんが机にいません。
+      note: 「客先」＝お客さんの会社。「〜んだけど」＝話の前おき（このあとに頼みごとが来ることが多い）。「席にいない」＝自分の机にいない。
+      en: Got a moment? I'm heading out to a client now, but Tanaka-san isn't at her desk.
+    teach: { words: [客先] }
+    next: buchou_msg
+
+  buchou_msg:
+    type: line
+    speaker: yamamoto
+    text: 忘年会、私は出席すると伝えておいてもらえるかな。それから、今年は会社から補助が出るから、会費は4,000円でいい、とも。夕方には戻るよ。
+    source: authored
+    hints:
+      ja: 田中さんに、二つ言ってください。一つ目、部長は忘年会に出ます。二つ目、会社がお金を少し出すので、会費は4,000円です。部長は夕方に帰ってきます。
+      note: 「〜と伝える」＝聞いたことを、ほかの人に言う。「と」の前は普通形（出席する）。「伝えておいてもらえるかな」＝伝えておいてくれますか（上の人が下の人に頼む、やわらかい言い方）。「補助」＝足りない分を助けること。ここでは、会社が会費の一部を払う。「〜とも」＝「〜とも伝えて」のうしろを省いた言い方。
+      en: Could you let her know I'll be at the year-end party? And also that the company is chipping in this year, so the fee can be 4,000 yen. I'll be back by the evening.
+    teach: { words: [伝える, 補助], grammar: [g-to-itte-imashita, g-te-oku] }
+    next: buchou_reply
+
+  buchou_reply:
+    type: choice
+    text: 部長に返事をしよう。
+    source: authored
+    hints:
+      ja: 部長に、ていねいに返事をしましょう。
+      note: 上の人に頼まれた時は「承知しました」「かしこまりました」などで答えます。「伝えておきます」＝あとで、きちんと伝えます。
+      en: I'll answer the department head.
+    options:
+      - text: 承知しました。田中さんに伝えておきます。
+        en: Understood. I'll let Tanaka-san know.
+        next: buchou_ok
+        effects: { relationships: { buchou: 1 } }
+      - text: わかりました。田中さんが戻ったら、すぐに伝えます。
+        en: All right. I'll tell her as soon as she's back.
+        next: buchou_ok
+        effects: { relationships: { buchou: 1 } }
+      - text: 了解です！ 言っときます。
+        en: Got it! I'll tell her.
+        next: buchou_again
+        effects: { relationships: { buchou: -1 } }
+        etiquette:
+          ja: 「了解です」は同僚どうしではよく使われますが、上司に使うと軽く聞こえると感じる人もいます。「言っときます」も、くだけた話し言葉です。部長への返事は「承知しました」「かしこまりました」「わかりました」に「伝えておきます」をつけると、安心です。
+          en: 了解です is common between colleagues, but some people feel it sounds a little light toward a boss, and 言っときます is casual speech. With a department head, 承知しました／かしこまりました／わかりました plus 伝えておきます is the safe reply.
+
+  # After the slip, only the two polite replies are offered (the slip is shown once).
+  buchou_again:
+    type: choice
+    text: （部長には、もう少していねいに言おう。）
+    source: authored
+    hints:
+      ja: 上の人への返事を、ていねいな言葉で言いなおしましょう。
+      note: 「承知しました」は「わかりました」の、もっとていねいな言い方です。
+      en: (I should put that a bit more politely to the department head.)
+    options:
+      - text: 承知しました。田中さんに伝えておきます。
+        en: Understood. I'll let Tanaka-san know.
+        next: buchou_ok
+        effects: { relationships: { buchou: 1 } }
+      - text: わかりました。田中さんが戻ったら、すぐに伝えます。
+        en: All right. I'll tell her as soon as she's back.
+        next: buchou_ok
+        effects: { relationships: { buchou: 1 } }
+
+  buchou_ok:
+    type: line
+    speaker: yamamoto
+    text: うん、よろしく。じゃあ、行ってきます。
+    source: authored
+    hints:
+      ja: お願いします。では、出かけます。
+      note: 「よろしく」＝「よろしく頼む」の短い言い方。「行ってきます」＝出かける時のあいさつ。答えは「行ってらっしゃい（ませ）」です。
+      en: Great, thanks. Right, I'm off.
+    next: memo
+
+  memo:
+    type: line
+    text: （行ってらっしゃいませ、と部長を見送った。忘れないうちに、メモしておこう。「部長：出席。会社から補助が出るので、会費は4,000円でいい」）
+    source: authored
+    hints:
+      ja: 部長が出かけました。忘れないように、部長の話を紙に書きます。
+      note: 「見送る」＝出かける人を、そこで見て送る。「忘れないうちに」＝忘れる前に。「〜ておく」＝あとのために、先にしておく。
+      en: '(I see the department head off with a polite "have a good trip". I''ll jot it down before I forget: "Dept. head: attending. The company is chipping in, so the fee can be ¥4,000.")'
+    next: tanaka_back
+
+  tanaka_back:
+    type: line
+    speaker: tanaka
+    text: '{player}さん、出欠表、書いてくれた？ あ、○だね。ありがとう。'
+    source: authored
+    hints:
+      ja: 出欠表に書きましたか？ ○ですね。出席ですね。ありがとう。
+      note: 「出欠表」＝出席か欠席かを書く表。○は出席のしるしです。
+      en: Did you fill in the sign-up sheet? Oh, a circle. Thanks.
+    next: pass_intro
+
+  # Starting straight with the message itself is natural too (R15): that goes to the attend branch and skips
+  # 田中先輩's "a message?" line. Bare はい is not an answer.
+  pass_intro:
+    type: input
+    text: （そうだ、部長の話を伝えなきゃ。まず、伝言があることを言おう。）
+    source: authored
+    hints:
+      ja: 「部長から伝言があります」と言いましょう。
+      note: 「伝言」＝ほかの人に頼まれて伝える話。「〜から伝言があります」「〜から伝言を預かっています」と言って、話を始めます。
+      en: (Oh right, I need to pass on what the department head said. First, I'll say there's a message.)
+    accept:
+      - prefix: ['', あの、, 田中さん、, あ、田中さん、, あの、田中さん、, すみません、, 田中さん、すみません、, そうだ、, そうだ、田中さん、]
+        core:
+          - 部長から伝言があります
+          - 部長から伝言です
+          - 部長からの伝言です
+          - 部長からの伝言があります
+          - 部長から伝言があるんですが
+          - 部長から伝言があるんですけど
+          - 部長から伝言を預かっています
+          - 部長から伝言を預かってます
+          - 部長から伝言をお預かりしています
+          - 部長に伝言を頼まれました
+          - 部長から伝言を頼まれました
+          - 山本部長から伝言があります
+          - 山本部長から伝言を預かっています
+    branches:
+      - accept: &attend
+          - prefix: ['', 部長が, 部長は, 部長も, 山本部長が, 山本部長は, 部長が忘年会に, 部長は忘年会に, 部長も忘年会に]
+            core:
+              - 出席すると言っていました
+              - 出席すると言ってました
+              - 出席するって言ってました
+              - 出席するって言っていました
+              - 出席するとおっしゃっていました
+              - 出席するとおっしゃってました
+              - 出席されるとおっしゃっていました
+              - 出席だと言っていました
+              - 出席だそうです
+              - 出席するそうです
+              - 出席されるそうです
+              - 出席するとのことです
+              - 出席されるとのことです
+              - 出ると言っていました
+              - 出るとおっしゃっていました
+              - 出るそうです
+              - 参加すると言っていました
+              - 参加するとおっしゃっていました
+              - 参加するそうです
+              - 参加されるそうです
+              - 来ると言っていました
+              - 来られるそうです
+              - いらっしゃるそうです
+        next: tanaka_attend
+    next: tanaka_what
+
+  tanaka_what:
+    type: line
+    speaker: tanaka
+    text: え、部長から伝言？ 何だろう。
+    source: authored
+    hints:
+      ja: 部長からの話ですか？ 何ですか？
+      note: 「伝言」＝人に頼まれて伝える話。「何だろう」＝何かな（知りたい気持ちを、ひとりごとのように言う）。
+      en: Oh, a message from the department head? What is it?
+    teach: { words: [伝言] }
+    next: pass_attend
+
+  # 部長 is above both of them, so おっしゃっていました／出席されるそうです are the politer forms; 言っていました is what
+  # the scene drills and is fine between colleagues. Hearsay そうです／とのことです are correct relays too.
+  # A bare 出席します (the player's own attendance) and はい are not the message.
+  pass_attend:
+    type: input
+    text: （まず、部長が忘年会に出ることを伝えよう。）
+    source: authored
+    hints:
+      ja: 「部長が、出席すると言っていました」と言いましょう。
+      note: 聞いた話を伝える時は「普通形＋と言っていました」。部長は目上の人なので、「出席するとおっしゃっていました」と言うと、もっとていねいです。
+      en: (First, I'll tell her the department head is coming to the party.)
+    accept: *attend
+    next: tanaka_attend
+
+  tanaka_attend:
+    type: line
+    speaker: tanaka
+    text: 部長、出席ね。よかった。ほかに何か言ってた？
+    source: authored
+    hints:
+      ja: 部長は忘年会に出るんですね。よかったです。ほかに、何か話していましたか？
+      note: 「言ってた」＝「言っていた」の話し言葉（「い」が落ちる）。「ほかに」＝それ以外に。
+      en: The department head's coming, great. Did he say anything else?
+    next: pass_fee
+
+  # Saying only the 補助 half is a correct relay too: a branch where 田中先輩 asks how much (R15).
+  pass_fee:
+    type: input
+    text: （次は、会費のことを伝えよう。）
+    source: authored
+    hints:
+      ja: 「会社から補助が出るので、会費は4,000円でいいと言っていました」と言いましょう。
+      note: 「〜ので」は理由。「〜でいい」＝それで十分だ。「と」の前は普通形の「4,000円でいい」です。
+      en: (Next, I'll tell her about the fee.)
+    accept:
+      - prefix: ['', それから, それから、, あと, あと、, それと, それと、, 部長が, 部長は, それから部長が, あと部長が]
+        core:
+          - 会社から補助が出るので、会費は4,000円でいいと言っていました
+          - 会社から補助が出るので、会費は4,000円でいいと言ってました
+          - 会社から補助が出るので、会費は4,000円でいいって言ってました
+          - 会社から補助が出るので、会費は4,000円でいいとおっしゃっていました
+          - 会社から補助が出るので、会費は4,000円でいいそうです
+          - 会社から補助が出るから、会費は4,000円でいいと言っていました
+          - 会社から補助が出るので、会費は4,000円になると言っていました
+          - 今年は会社から補助が出るので、会費は4,000円でいいと言っていました
+          - 今年は会社から補助が出るので、会費は4,000円でいいとおっしゃっていました
+          - 今年は会社から補助が出るので、会費は4,000円でいいそうです
+          - 会社から補助が出るそうで、会費は4,000円でいいそうです
+          - 会費は4,000円でいいと言っていました
+          - 会費は4,000円でいいと言ってました
+          - 会費は4,000円でいいって言ってました
+          - 会費は4,000円でいいとおっしゃっていました
+          - 会費は4,000円でいいそうです
+          - 会費は4,000円になると言っていました
+          - 会費は4,000円になるそうです
+          - 会費は一人4,000円でいいと言っていました
+          - 4,000円でいいと言っていました
+          - 4,000円でいいそうです
+          - 会社から補助が出るので、会費は四千円でいいと言っていました
+          - 会費は四千円でいいと言っていました
+          - 会費は四千円でいいそうです
+          - 会費は四千円でいいとおっしゃっていました
+    branches:
+      - accept:
+          - prefix: ['', それから, あと, それと, 部長が, それから部長が, あと部長が]
+            core:
+              - 会社から補助が出ると言っていました
+              - 会社から補助が出ると言ってました
+              - 会社から補助が出るとおっしゃっていました
+              - 会社から補助が出るそうです
+              - 今年は会社から補助が出ると言っていました
+              - 今年は会社から補助が出るそうです
+              - 補助が出ると言っていました
+              - 補助が出るそうです
+        next: fee_ask
+    next: tanaka_fee
+
+  fee_ask:
+    type: line
+    speaker: tanaka
+    text: え、補助が出るの？ じゃあ、会費はいくらって言ってた？
+    source: authored
+    hints:
+      ja: 会社がお金を出すんですか？ では、会費はいくらだと話していましたか？
+      note: 「いくらって言ってた？」＝「いくらだと言っていましたか？」の話し言葉。「って」は「と」のくだけた言い方です。
+      en: Oh, the company's chipping in? So how much did he say the fee would be?
+    next: pass_fee_amount
+
+  # いくら asks for the amount, so a plain 4,000円です is an answer too.
+  pass_fee_amount:
+    type: input
+    text: （部長のメモを見て、金額を伝えよう。）
+    source: authored
+    hints:
+      ja: 「4,000円でいいと言っていました」と言いましょう。
+      note: 「〜でいい」＝それで十分だ。聞いた話なので「〜と言っていました」「〜そうです」で伝えます。
+      en: (I'll check my note and tell her the amount.)
+    accept:
+      - prefix: ['', 会費は, 一人, 会費は一人, 部長は, 部長が]
+        core:
+          - 4,000円でいいと言っていました
+          - 4,000円でいいと言ってました
+          - 4,000円でいいって言ってました
+          - 4,000円でいいとおっしゃっていました
+          - 4,000円でいいそうです
+          - 4,000円だそうです
+          - 4,000円だと言っていました
+          - 4,000円になると言っていました
+          - 4,000円になるそうです
+          - 四千円でいいと言っていました
+          - 四千円でいいそうです
+          - 四千円だそうです
+      - 4,000円です
+      - 会費は4,000円です
+      - 四千円です
+    next: tanaka_fee
+
+  tanaka_fee:
+    type: line
+    speaker: tanaka
+    text: 4,000円でいいんだ！ みんな喜ぶよ。じゃあ、お知らせも直しておくね。伝えてくれてありがとう。
+    source: authored
+    hints:
+      ja: 4,000円ですね。みんな、うれしいと思います。お知らせの紙も、直します。教えてくれて、ありがとう。
+      note: 「〜んだ！」＝聞いて、わかって、少しおどろいた気持ち。「喜ぶ」＝うれしく思う。「直しておく」＝あとのために、先に直す。
+      en: Only 4,000? Everyone will be pleased. I'll fix the notice, then. Thanks for passing it on.
+    effects: { relationships: { tanaka: 1 } }
+    next: ask_relay
+
+  # 田中先輩 asks the player to pass thanks back. お伝えします is humble toward the one who will hear it (部長), so it
+  # fits here. Bare はい／わかりました skip the phrase and are rejected.
+  ask_relay:
+    type: input
+    speaker: tanaka
+    text: あ、私、午後はずっと会議なんだ。部長が戻ったら、「承知しました、ありがとうございます」と伝えてもらえる？
+    source: authored
+    hints:
+      ja: 部長に伝えてほしいと頼まれました。「はい、お伝えします」と答えましょう。
+      note: 頼まれた時は「伝えておきます」と答えます。聞く人が部長（目上の人）なので、「お伝えします」と謙譲語にすると、ていねいです。
+      en: Oh, I'm in meetings all afternoon. When the department head gets back, could you tell him "Understood, thank you"?
+    accept:
+      - prefix: ['', はい、, わかりました。, 承知しました。, はい、わかりました。, はい、承知しました。, 了解です。, 了解しました。, はい、了解です。]
+        core:
+          - お伝えします
+          - お伝えしておきます
+          - 伝えます
+          - 伝えておきます
+          - 伝えておきますね
+          - お伝えしておきますね
+          - 部長にお伝えします
+          - 部長にお伝えしておきます
+          - 部長に伝えておきます
+          - 部長に伝えます
+          - 戻られたらお伝えします
+          - 戻られたら伝えておきます
+          - 戻ったらお伝えします
+          - 戻ったら伝えておきます
+          - 戻ったら伝えます
+          - 部長が戻られたらお伝えします
+          - 部長が戻られたら伝えておきます
+          - 部長が戻ったらお伝えします
+          - 部長が戻ったら伝えておきます
+          - 夕方、部長にお伝えします
+          - 任せてください
+    next: relay_ok
+
+  relay_ok:
+    type: line
+    speaker: tanaka
+    text: ありがとう、助かる。そういえば、分割のチケット、残りは今日の夕方までだったよね。午後もがんばろうね。
+    source: authored
+    hints:
+      ja: ありがとう。ところで、関数を分ける仕事は、残りを今日の夕方までに終わらせるんですよね。午後もがんばりましょう。
+      note: 「助かる」＝手伝ってもらって楽になる。「分割」＝一つのものを分けること。「残り」＝まだ終わっていない部分。「〜だったよね」＝覚えていることを確かめる言い方。
+      en: Thanks, that's a big help. Oh, and the rest of the split ticket is due this evening, right? Let's keep at it this afternoon.
+    teach: { words: [分割] }
+    next: closing
+
+  closing:
+    type: line
+    text: 部長の伝言は、ちゃんと田中さんに伝えた。あとは部長が戻ったら田中さんのお礼を伝えて、チケットの残りを終わらせよう。
+    source: authored
+    hints:
+      ja: 部長の話を、田中さんに言いました。部長が帰ってきたら、田中さんの「ありがとう」を言います。それから、仕事の残りをします。
+      note: 「ちゃんと」＝きちんと。「お礼」＝ありがとうの気持ち、その言葉。
+      en: I passed the department head's message on to Tanaka-san properly. Now I just need to give him her thanks when he's back, and finish the rest of the ticket.
+    next: done
+
+  done:
+    type: end
