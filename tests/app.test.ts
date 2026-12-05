@@ -28,6 +28,13 @@ let dayData: CompiledDay = day1
 let questText = withGrammar
 const awayDay: CompiledDay = { ...day1, slots: [{ quest: 'app-a', location: 'station', time: '昼', away: 'aquarium', profiles: [...ALL_PROFILES] }, day1.slots[1]!] }
 
+let newsData: unknown = null
+const NEWS_TOKEN = { surface: '猫', reading: 'ねこ', base: '猫', pos: '名詞', posDetail: '', content: true, ruby: [{ text: '猫', rt: 'ねこ' }], gloss: 'cat' }
+const newsFile = {
+  news: { id: 'news-day1', day: 1, headline: { raw: '猫', tokens: [NEWS_TOKEN] }, sentences: [{ raw: '猫', tokens: [NEWS_TOKEN] }], en: 'A cat.', review: 'unreviewed' },
+  dict: {},
+}
+
 let fetched: string[] = []
 function stubFetch() {
   fetched = []
@@ -36,6 +43,7 @@ function stubFetch() {
     fetched.push(url)
     const json = (data: unknown) => new Response(JSON.stringify(data), { status: 200, headers: { 'content-type': 'application/json' } })
     if (url.endsWith('/content/days/day1.json')) return json(dayData)
+    if (url.endsWith('/content/news/day1.json') && newsData) return json(newsData)
     if (url.endsWith('/content/places.json')) return json({ aquarium: { name: '水族館' }, zoo: { name: '市の動物園' } })
     if (url.endsWith('/content/characters.json')) return json(FIXTURE_CHARACTERS)
     if (url.endsWith('/content/grammar.json')) return json({})
@@ -90,6 +98,7 @@ beforeAll(async () => {
 
 beforeEach(async () => {
   vaultKnown = []
+  newsData = null
   dayData = day1
   questText = withGrammar
   await clear()
@@ -566,4 +575,56 @@ describe('HUD', () => {
       Object.assign(URL, { createObjectURL: orig.c, revokeObjectURL: orig.r })
     }
   })
+
+describe('App news', () => {
+  const newsBtn = (hud: HTMLElement) => hud.querySelector<HTMLButtonElement>('.hud-news')!
+  it('no news file for the day: no button, no error', async () => {
+    await seed()
+    const { app, els } = make()
+    await app.start()
+    expect(newsBtn(els.hud).hidden).toBe(true)
+  })
+  it('shows the button unread, marks read on close, and a pick makes a word card (not for vault-known)', async () => {
+    newsData = newsFile
+    await seed()
+    const { app, els } = make()
+    await app.start()
+    expect(newsBtn(els.hud).hidden).toBe(false)
+    expect(newsBtn(els.hud).classList.contains('unread')).toBe(true)
+    newsBtn(els.hud).click()
+    await vi.waitFor(() => expect(els.ui.querySelector('.news-screen')).not.toBeNull())
+    ;(els.ui.querySelector('.word') as HTMLElement).click()
+    ;[...document.querySelectorAll<HTMLButtonElement>('.word-popup button')].find((b) => b.textContent === 'メモに追加')!.click()
+    click(els.ui, 'とじる')
+    await vi.waitFor(async () => expect((await loadSave()).news?.['1']).toEqual({ read: true, picks: ['猫'] }))
+    const save = await loadSave()
+    expect(save.srs['word:猫']?.example.questId).toBe('news-day1')
+    expect(save.srs['word:猫']?.example.text.raw).toBe('猫')
+    expect(newsBtn(els.hud).classList.contains('unread')).toBe(false)
+    // slots still playable
+    const done = app.handleInteract('konbini')
+    await playA(els.ui)
+    await done
+    expect((await loadSave()).story.completedToday).toEqual(['app-a'])
+  })
+  it('a vault-known pick is noted but gets no card', async () => {
+    newsData = newsFile
+    vaultKnown = ['猫']
+    await seed()
+    const { app, els } = make()
+    await app.start()
+    // vaultKnown is learned from loaded quests: load one first by playing its quest log
+    const done = app.handleInteract('konbini')
+    await playA(els.ui)
+    await done
+    newsBtn(els.hud).click()
+    await vi.waitFor(() => expect(els.ui.querySelector('.news-screen')).not.toBeNull())
+    ;(els.ui.querySelector('.word') as HTMLElement).click()
+    ;[...document.querySelectorAll<HTMLButtonElement>('.word-popup button')].find((b) => b.textContent === 'メモに追加')!.click()
+    click(els.ui, 'とじる')
+    await vi.waitFor(async () => expect((await loadSave()).news?.['1']?.picks).toEqual(['猫']))
+    expect((await loadSave()).srs['word:猫']).toBeUndefined()
+  })
+})
+
 })

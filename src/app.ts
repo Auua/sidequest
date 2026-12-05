@@ -1,6 +1,6 @@
 // The playable game: save + day flow, wiring the Phaser town (bus), the HTML dialogue, the review screen and the HUD.
-import type { CompiledDay, CompiledGrammar, CompiledQuest, QuestDict, RichText, Token } from './content/compiled'
-import { loadCharacters, loadDay, loadGrammar, loadGrammarDict, loadPlaces, loadQuest, loadVaultLinks } from './content/runtime'
+import type { CompiledDay, CompiledGrammar, CompiledNews, CompiledQuest, QuestDict, RichText, Token } from './content/compiled'
+import { loadCharacters, loadDay, loadGrammar, loadGrammarDict, loadNews, loadPlaces, loadQuest, loadVaultLinks } from './content/runtime'
 import { buildVaultExport, vaultExportFileName } from './save/vaultExport'
 import { profileParts, type CharactersSource, type Profile } from './content/schema'
 import { QuestRunner, type RunnerEvent } from './engine/runner'
@@ -14,6 +14,7 @@ import { showBackdrop } from './ui/backdrop'
 import { DialogueController } from './ui/dialogue'
 import { dayLabel, Hud, type QuestLogEntry } from './ui/hud'
 import { showNewGame, type ProfileChoice } from './ui/newGame'
+import { NewsScreen } from './ui/newsScreen'
 import { ReviewScreen } from './ui/review'
 
 export type AppElements = { game: HTMLElement; ui: HTMLElement; hud: HTMLElement }
@@ -32,6 +33,7 @@ export class App {
   private clock = devClock(location.search, import.meta.env.DEV)
   private srs = new Srs()
   private day: CompiledDay | null = null
+  private news: { news: CompiledNews; dict: QuestDict } | null = null
   private characters: CharactersSource | undefined
   private grammar: CompiledGrammar = {}
   private grammarDict: QuestDict = {}
@@ -86,6 +88,11 @@ export class App {
         void this.persist()
       },
       onProfile: (c) => this.applyProfile(c),
+      onNews: () =>
+        void this.openNews().catch((e: unknown) => {
+          console.error(e)
+          this.hud?.notify(LOAD_FAILED, 'alert')
+        }),
       onExport: () => this.exportForVault(),
       onReplay: (d) =>
         void this.replayDay(d).catch((e: unknown) => {
@@ -103,7 +110,7 @@ export class App {
         await this.writes
       })
     }
-    this.day = await loadDay(this.story.day)
+    await this.loadToday()
     this.refresh()
   }
 
@@ -131,13 +138,54 @@ export class App {
         await this.review.open().finally(() => (this.review = undefined))
         this.save.story = endDay(this.story)
         await this.persist()
-        this.day = await loadDay(this.story.day)
+        await this.loadToday()
       } else {
         const away = 'away' in slot ? slot.away : undefined
         const working = await this.playQuest(slot.quest, this.story, profile, away ? { place: away, time: slot.time, day: this.story.day, weekday: this.day?.weekday } : undefined)
         this.save.story = commitQuestResult(this.story, working, slot.quest, false)
         await this.persist()
       }
+    })
+  }
+
+  /** Loads the current day and its news; a missing or broken news file just means no news. */
+  private async loadToday(): Promise<void> {
+    this.day = await loadDay(this.story.day)
+    this.news = await loadNews(this.story.day).catch((e: unknown) => {
+      console.warn(e)
+      return null
+    })
+  }
+
+  /** The news screen: optional, never blocks a slot; picks become word cards like tapped words. */
+  async openNews(): Promise<void> {
+    const news = this.news
+    if (!news || this.busy || this.hud?.isOpen || !this.settings.profile) return
+    const key = String(this.story.day)
+    const entry = ((this.save.news ??= {})[key] ??= { read: false, picks: [] })
+    const dict = { ...this.grammarDict, ...news.dict }
+    await this.withUi(async () => {
+      const screen = new NewsScreen(this.els.ui, {
+        news: news.news,
+        dict,
+        settings: { ...this.settings },
+        srs: this.srs,
+        vaultKnown: this.vaultKnown,
+        picks: [...entry.picks],
+        onPick: (base, sentence) => {
+          if (!entry.picks.includes(base)) entry.picks.push(base)
+          this.learn([`word:${base}`], { sentence, en: news.news.en, questId: news.news.id, dict, grammar: this.grammar })
+          void this.persist()
+        },
+        onUnpick: (base) => {
+          entry.picks = entry.picks.filter((b) => b !== base)
+          void this.persist()
+        },
+        onClose: () => {},
+      })
+      await screen.open()
+      entry.read = true
+      await this.persist()
     })
   }
 
@@ -323,6 +371,7 @@ export class App {
     const profile = this.settings.profile
     const slot = profile ? nextSlot(this.story, this.day, profile) : null
     this.setStatus(slot?.time)
+    this.hud?.setNews(this.news !== null && profile !== null, this.save.news?.[String(this.story.day)]?.read ?? false)
     bus.emit('markers', { active: slot && !this.busy ? slot.location : null })
   }
 

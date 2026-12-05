@@ -30,6 +30,15 @@ describe('save storage', () => {
     await writeSave(d)
     expect(await loadSave()).toEqual(d)
   })
+  it('a save without news loads unchanged; a save with news round-trips', async () => {
+    const d = await loadSave()
+    await writeSave(d)
+    expect(await loadSave()).toEqual(d)
+    expect((await loadSave()).news).toBeUndefined()
+    d.news = { '1': { read: true, picks: ['猫'] } }
+    await writeSave(d)
+    expect(await loadSave()).toEqual(d)
+  })
   it('version 99 is backed up and default returned', async () => {
     const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
     await set('sidequest-save', { version: 99, junk: true })
