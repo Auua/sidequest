@@ -1,5 +1,5 @@
 // Scripted playthrough of the real day6-train quest (content/quests/day6/train.yaml) with QuestRunner.
-// Carry-over from earlier days: 改札 and 乗り換え (day5-aquarium-plan), 寒波 (day4) and g-he-de-to (day5) are taught
+// Carry-over from earlier days: 改札 and 乗り換え (day5-aquarium-plan) and g-he-de-to (day5) are taught
 // again here; day6_plan (day5-aquarium-plan) picks the destination wording.
 import { readFileSync } from 'node:fs'
 import { beforeAll, describe, expect, it } from 'vitest'
@@ -89,7 +89,6 @@ describe('day6-train playthrough', () => {
       expect.arrayContaining([
         'word:改札', // carried over from day5-aquarium-plan
         'word:乗り換え', // carried over from day5-aquarium-plan
-        'word:寒波', // carried over from day4
         'word:残高',
         'word:券売機',
         'word:往復',
@@ -149,10 +148,9 @@ describe('day6-train playthrough', () => {
     const k = quest.nodes.kairo
     if (k?.type !== 'choice') throw new Error('kairo is not a choice')
     expect(k.text?.raw).toContain('乗り換えの途中で')
-    expect(k.options.some((o) => o.text.raw.includes('来る途中で'))).toBe(true)
+    expect(k.options.some((o) => o.text.raw.includes('来る途中で、体が冷えちゃった'))).toBe(true)
   })
 
-  const resolved: Record<string, string> = {}
   for (const id of ['fare_aq', 'charge_amount', 'back', 'delay_ask']) {
     it(`${id}: every answer, in kanji and in kana, goes to next`, () => {
       const n = inputOf(id)
@@ -161,7 +159,7 @@ describe('day6-train playthrough', () => {
         for (const typed of [a.raw, a.readingNorm]) {
           const r = start(id)
           expect(r.submit(typed), `${id}: ${typed}`).toEqual({ correct: true })
-          expect(nodeOf(r), `${id}: ${typed}`).toBe(resolved[n.next] ?? n.next)
+          expect(nodeOf(r), `${id}: ${typed}`).toBe(n.next)
         }
       }
     })
@@ -182,6 +180,13 @@ describe('day6-train playthrough', () => {
     ['delay_ask', '信号確認で5分遅れてるって'],
     ['delay_ask', 'うん、5分くらい'],
     ['delay_ask', 'ごふんおくれてる'],
+    ['fare_aq', '430円です'],
+    ['fare_aq', 'よんひゃくさんじゅう円'],
+    ['delay_ask', '５分遅れてるよ'],
+    ['delay_ask', '約5分遅れています'],
+    ['charge_amount', '1000円分チャージ'],
+    ['charge_amount', '2千円でいいや'],
+    ['back', 'ただいま、お待たせ'],
   ])('%s accepts %s', (id, answer) => {
     expect(start(id).submit(answer)).toEqual({ correct: true })
   })
@@ -192,6 +197,7 @@ describe('day6-train playthrough', () => {
     ['charge_amount', 'はい'],
     ['back', 'うん'],
     ['back', 'はい'],
+    ['back', 'ただいま'],
     ['delay_ask', 'うん'],
     ['delay_ask', '遅れてる'],
   ])('%s rejects %s', (id, answer) => {
