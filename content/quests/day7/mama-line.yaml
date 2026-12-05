@@ -1,0 +1,389 @@
+# Day 7, 夜 at home (Sunday 6 December 2026): 母 (`mama`) checks in on LINE (presentation: phone). This is a
+# one-to-one chat with her mother, not the family group from day3-family-line, so 父 does not read it.
+# After a cold weekend (news day 4: a cold wave, about 1 degree on Saturday and Sunday mornings) 母 asks whether
+# she has eaten and whether she has caught a cold, what she did at the weekend, and about the shinkansen ticket for
+# the year-end trip home (day3-family-line: 〜しといてね). The quest drills casual questions without か and with
+# dropped particles (晩ご飯食べた？, 風邪ひいてない？, 切符もう取った？) and plain casual replies (うん、食べたよ).
+# Mother's speech as in day 3: warm, plain casual (〜ね, 〜でしょ, 〜なさいよ, （笑）), calls herself お母さん.
+# Branches:
+#   return_day (day3-family-line, 28|29|30|31): the ticket question names the day (ticket_28 …; 31 also covers
+#     New Year's Day and after, so ticket_31 says 大晦日とかお正月). Unset (she was undecided on day 3): 母 asks again
+#     (ask_day); the answer goes to the matching ticket node, whose effects set return_day. "Still undecided" →
+#     undecided (return_day stays unset; week 5 treats unset as 29).
+#   promised_to_cook (day1-line): ハルト came for 肉じゃが (day7-nikujaga). 母 only hears about the 肉じゃが if the player
+#     mentions it in the weekend choice; then she asks 一人で全部食べた？ and the player may keep ハルト private (友達) or
+#     mention him (いい感じの人). Without the promise she cooked for herself, so 母 does not ask who ate it. The weekend
+#     choice also has a "went out with someone" option, so ハルト can come up on either path; 母 never names him.
+#   ask_cold: "a bit of a cold" is accepted and branches to cold_bit.
+# Etiquette point: writing to her own mother in です／ます (〜していました) sounds distant (hedged); the option's en is
+# the same as the plain one's.
+# Grammar picked with `npm run vault-suggest` (the brief's target; vault note shaky, unused before; new note, linked):
+#   g-futsuu-gimon (普通形の疑問文と助詞の省略)
+# Carried over: 風邪, 切符, 新幹線, 早め, 混む (day3-family-line), 週末 (day1-line), taught again here.
+# Reads: return_day (day3-family-line), promised_to_cook (day1-line). Flags set: return_day (only when unset and
+# she names a day now).
+# validate warnings kept: "LINE" in the hints of ask_dinner and the weekend etiquette note (the app's name, reading
+# pinned to らいん as in day1-line; furigana is correct, only the word popup is missing).
+# Typed answers: casual replies are the target; a bare うん／はい／はーい skips the reply being drilled and is in no list.
+id: day7-mama-line
+title: 夜・お母さんとLINE
+review: ai-checked
+presentation: phone
+profiles: [f-m]
+start: ask_dinner
+readings:
+  # kuromoji splits or misreads these; merge them so the popup and review card show the whole word.
+  晩ご飯: ばんごはん
+  肉じゃが: にくじゃが
+  天気予報: てんきよほう
+  大晦日: おおみそか
+  一人: ひとり
+  初耳: はつみみ
+  年末: ねんまつ
+  ２８日: にじゅうはちにち
+  28日: にじゅうはちにち
+  ２９日: にじゅうくにち
+  29日: にじゅうくにち
+  ３０日: さんじゅうにち
+  30日: さんじゅうにち
+  ３１日: さんじゅういちにち
+  31日: さんじゅういちにち
+  元日: がんじつ
+  元旦: がんたん
+  １月: いちがつ
+  １日: ついたち
+  ２日: ふつか
+  LINE: らいん          # read ぃね otherwise (as in day1-line)
+  笑: わら              # （笑） in chat is read わら
+senses: {}
+nodes:
+  ask_dinner:
+    type: input
+    speaker: mama
+    text: もう、晩ご飯食べた？
+    source: tatoeba:12816976
+    hints:
+      ja: 母から、夜のLINEが来ました。晩ご飯をもう食べたか、聞いています。夕方、肉じゃがを作って食べましたね。「うん、食べたよ」のように、くだけた言い方で答えましょう。
+      note: 「晩ご飯食べた？」＝「晩ご飯を食べましたか」のくだけた言い方。家族には「か」をつけず、「を」も落として、普通形のまま「？」で聞きます。答えも普通形で「うん、食べたよ」。
+      en: Have you had dinner yet?
+    teach: { words: [晩ご飯], grammar: [g-futsuu-gimon] }
+    # She cooked and ate 肉じゃが this 夕方 (day7-nikujaga, both paths), so "not yet" is not offered.
+    accept:
+      - prefix: ['', うん、, うん、もう, もう]
+        core: [食べた, 食べたよ, 食べたよー, 食べました, ちゃんと食べた, ちゃんと食べたよ, 晩ご飯食べた, 晩ご飯食べたよ, ご飯食べたよ, 肉じゃが食べた, 肉じゃが食べたよ, 肉じゃが作って食べた, 肉じゃが作って食べたよ, 自分で作って食べた, 自分で作って食べたよ]
+    next: ask_cold
+
+  ask_cold:
+    type: input
+    speaker: mama
+    text: そう。急に寒くなったけど、元気？ 風邪ひいてない？
+    source: authored
+    hints:
+      ja: 急に寒くなりましたが、元気ですか？ 風邪をひいていませんか？と聞いています。「うん、元気だよ」「ひいてないよ」のように答えましょう。
+      note: 「元気？」＝「元気ですか」。「風邪ひいてない？」＝「風邪をひいていませんか」。話し言葉では「か」をつけず、「を」も落ち、「ひいていない」が「ひいてない」になります。「ない？」で聞かれて「ひいていない」なら、「うん、ひいてない」と答えます。
+      en: I see. It's suddenly got cold. Are you okay? You haven't caught a cold, have you?
+    teach: { words: [風邪], grammar: [g-futsuu-gimon] }
+    accept:
+      - prefix: ['', うん、, 大丈夫、, うん、大丈夫。, うん、ありがとう。]
+        core: [ひいてない, ひいてないよ, 風邪ひいてないよ, 風邪はひいてないよ, 大丈夫, 大丈夫だよ, 元気, 元気だよ, 元気にしてるよ, 平気, 平気だよ, 全然大丈夫, ひいてないよ、ありがとう, 大丈夫、ありがとう]
+    next: cold_ok
+    branches:
+      - accept:
+          - prefix: ['', うーん、, それが、, 実は, 実はね、]
+            core: [ちょっと風邪気味, ちょっと風邪気味かも, 少し風邪気味, 風邪気味, 風邪気味かも, ちょっとひいたかも, 風邪ひいたかも, ちょっと喉が痛い, 喉がちょっと痛い, ちょっとだるい, ひいちゃった, 風邪ひいちゃった, ちょっと寒気がする]
+        next: cold_bit
+
+  cold_ok:
+    type: line
+    speaker: mama
+    text: よかった。天気予報で、そっちは週末すごく冷えるって言ってたから、心配してたの。
+    source: authored
+    hints:
+      ja: よかったです。天気予報で、あなたの町はこの週末とても寒くなると言っていたので、母は心配していました。
+      note: 「天気予報」＝明日からの天気を知らせるニュース。「冷える」＝とても寒くなる。「〜って言ってた」＝「〜と言っていた」のくだけた言い方。「心配してたの」の「の」は、話し言葉で理由や気持ちをやわらかく言う形です。
+      en: Good. The weather forecast said it'd get really cold where you are this weekend, so I was worried.
+    teach: { words: [天気予報, 心配] }
+    next: weekend
+
+  cold_bit:
+    type: line
+    speaker: mama
+    text: えー、大丈夫？ 今日は暖かくして、早く寝なさいよ。
+    source: authored
+    hints:
+      ja: 大丈夫ですか？ 今夜は暖かい服を着て、早く寝てください、と言っています。
+      note: 「暖かくする」＝服や部屋を暖かくする。「寝なさい」＝「寝て」の強い言い方で、親が子どもによく使います。「〜なさいよ」の「よ」で、心配している気持ちが出ます。
+      en: Oh no, are you okay? Keep warm today and go to bed early, alright?
+    teach: { words: [暖かい] }
+    next: weekend
+
+  # Option 3 is option 2 in です／ます: the etiquette slip (same en, so the en does not give it away).
+  weekend:
+    type: choice
+    speaker: mama
+    text: 週末、何してた？
+    source: authored
+    hints:
+      ja: 土曜日と日曜日に、何をしていましたか？と聞いています。家族なので、くだけた言い方で答えましょう。
+      note: 「週末、何してた？」＝「週末は何をしていましたか」。「は」と「を」が落ち、「していた」が「してた」になっています。答えも普通形で（〜してた、〜作ったよ）。
+      en: What did you get up to this weekend?
+    teach: { words: [週末], grammar: [g-futsuu-gimon] }
+    options:
+      - text: 土曜日は出かけて、今日は肉じゃが作ったよ。
+        en: I went out on Saturday, and today I made nikujaga.
+        next: cook_gate
+      - text: 実はね、土曜日、いい感じの人と出かけてたんだ。
+        en: Actually, on Saturday I went out with someone I've been getting close to.
+        next: news_person
+      - text: 買い物したり、料理したり、のんびりしてた。
+        en: Shopping, cooking, just taking it easy.
+        next: weekend_plain
+      - text: 買い物をしたり、料理をしたりして、のんびりしていました。
+        en: Shopping, cooking, just taking it easy.
+        next: weekend
+        etiquette:
+          ja: 家族とのLINEでは、普通形（〜してた）で話すのがふつうです。自分の母親に「〜していました」と丁寧形で書くと、よそよそしく聞こえたり、「怒ってる？」と思われたりすることがあります（冗談でわざと丁寧に話す家族や、親に丁寧語を使う家庭もあります）。
+          en: In a family LINE chat, the plain form (〜してた) is the usual register. Writing to your own mother in です／ます (〜していました) can sound distant, or make her wonder if you're upset (some families do joke in polite speech, and some speak politely to their parents).
+
+  cook_gate:
+    type: branch
+    if: { flag: promised_to_cook }
+    then: who_ate
+    else: nikujaga_mom
+
+  # Only with promised_to_cook (ハルト came for the 肉じゃが): mention him or keep him private.
+  who_ate:
+    type: choice
+    speaker: mama
+    text: へえ、肉じゃが？ 一人で全部食べた？
+    source: authored
+    hints:
+      ja: 肉じゃがを作ったのですか。一人で全部食べましたか？と、母が少しからかっています。
+      note: 「一人で全部食べた？」＝「一人で全部を食べましたか」。「を」と「か」がありません。「へえ」＝少し驚いて、興味を持った時の言葉。
+      en: Oh, nikujaga? Did you eat the whole lot by yourself?
+    teach: { words: [肉じゃが] }
+    options:
+      - text: ううん、友達が来たから、一緒に食べた。
+        en: No, a friend came over, so we ate it together.
+        next: nikujaga_mom
+      - text: ううん。実はね、いい感じの人が来て、その人に作ってあげたんだ。
+        en: No. Actually, someone I've been getting close to came over, and I made it for him.
+        next: news_person
+
+  nikujaga_mom:
+    type: line
+    speaker: mama
+    text: いいね。今度帰ってきたら、お母さんにも作ってよ。
+    source: authored
+    hints:
+      ja: いいですね。次に実家に帰ってきたら、母にも肉じゃがを作ってください、と言っています。
+      note: 「今度」＝次の時。「帰ってきたら」＝ここ（実家）に帰って来た時。母親は子どもに、自分のことを「お母さん」と言います。「作ってよ」＝「作ってね」より少し甘えた言い方。
+      en: Nice. Make some for me too next time you come home.
+    next: rd_28
+
+  news_person:
+    type: line
+    speaker: mama
+    text: え、いい感じの人！？ 初耳なんだけど。今度帰ってきたら、ゆっくり聞かせてね。お父さんには、まだ内緒にしとく（笑）
+    source: authored
+    hints:
+      ja: えっ、仲よくなっている人がいるのですか？ 母は初めて聞いて、驚いています。帰ってきたら、ゆっくり話を聞かせてね。父にはまだ言わないでおく、と冗談っぽく言っています。
+      note: 「いい感じの人」＝付き合う前ぐらいの、仲よくなっている相手。「初耳」＝初めて聞くこと。「〜なんだけど」＝少し文句や驚きを言う時の話し言葉。「内緒」＝人に言わないこと。「しとく」＝「しておく」。
+      en: Wait, someone you're getting close to?! This is the first I've heard of it. Tell me all about it when you come home. I'll keep it from your dad for now (lol)
+    teach: { words: [初耳, 内緒] }
+    next: rd_28
+
+  weekend_plain:
+    type: line
+    speaker: mama
+    text: そう。ちゃんと自炊してるんだ。えらいえらい。
+    source: authored
+    hints:
+      ja: そうですか。自分でご飯を作っているのですね。えらいですね、と母がほめています。
+      note: 「自炊」＝自分でご飯を作ること。「〜してるんだ」＝「〜しているんだね」と、わかったことを言う形。「えらいえらい」＝ほめる時の、くだけた言い方。
+      en: I see. You're cooking for yourself properly, then. Good for you.
+    teach: { words: [自炊] }
+    next: rd_28
+
+  # The ticket question names the day 母 heard on day 3; unset → ask_day.
+  rd_28:
+    type: branch
+    if: { flag: return_day, equals: 28 }
+    then: ticket_28
+    else: rd_29
+  rd_29:
+    type: branch
+    if: { flag: return_day, equals: 29 }
+    then: ticket_29
+    else: rd_30
+  rd_30:
+    type: branch
+    if: { flag: return_day, equals: 30 }
+    then: ticket_30
+    else: rd_31
+  rd_31:
+    type: branch
+    if: { flag: return_day, equals: 31 }
+    then: ticket_31
+    else: ask_day
+
+  # return_day unset (undecided on day 3): every realistic day is accepted and goes to its ticket node, which sets
+  # return_day. 31日／大晦日 and New Year's Day count as 31, as on day 3.
+  ask_day:
+    type: input
+    speaker: mama
+    text: そういえば、年末いつ帰ってくるか、決まった？
+    source: authored
+    hints:
+      ja: 年末に実家に帰る日が、もう決まりましたか？と聞いています。会社の休みは１２月２９日（火）からです。「２９日に帰るよ」のように、日にちで答えましょう。まだなら「まだ決まってない」。
+      note: 「いつ帰ってくるか、決まった？」＝「いつ帰ってくるかは決まりましたか」。「は」と「か」（文の終わり）が落ちています。「いつ〜か」は、文の中に質問を入れる形です。
+      en: By the way, have you decided when you're coming home at the end of the year?
+    teach: { words: [年末, 決まる], grammar: [g-futsuu-gimon] }
+    accept:
+      - prefix: &day_prefix ['', うん、, 決まったよ。, うん、決まったよ。, たぶん, 今のところ]
+        core: [２９日, ２９日に帰る, ２９日に帰るよ, ２９日かな, ２９日だよ, ２９日の予定, ２９日に帰る予定, ２９日に帰るつもり, ２９日になりそう, ２９日になると思う, ２９日に帰ろうと思う, ２９日に帰ることにした, ２９日にした, ２９日の朝, ２９日の夕方, ２９日の夜]
+    next: ticket_29
+    branches:
+      - accept:
+          - prefix: *day_prefix
+            core: [２８日, ２８日に帰る, ２８日に帰るよ, ２８日かな, ２８日だよ, ２８日の予定, ２８日になりそう, ２８日の夜, ２８日の夜に帰る, ２８日の夜かな, ２８日の夜に帰る予定, ２８日の仕事のあと, ２８日、仕事が終わってから]
+        next: ticket_28
+      - accept:
+          - prefix: *day_prefix
+            core: [３０日, ３０日に帰る, ３０日に帰るよ, ３０日かな, ３０日だよ, ３０日の予定, ３０日に帰る予定, ３０日になりそう, ３０日になると思う, ３０日にした]
+        next: ticket_30
+      - accept:
+          - prefix: *day_prefix
+            core: [３１日, ３１日に帰る, ３１日に帰るよ, ３１日かな, ３１日だよ, ３１日の予定, ３１日になりそう, 大晦日, 大晦日に帰る, 大晦日かな]
+          - prefix: ['', うん、, 決まったよ。, たぶん, ごめん、]
+            core: [元日, 元日に帰る, 元日かな, 元旦, 元旦に帰る, お正月, お正月に帰る, お正月かな, １月１日, １月１日に帰る, １月２日, １月２日に帰る]
+        next: ticket_31
+      - accept:
+          - prefix: ['', うーん、, ごめん、, それが、]
+            core: [まだ, まだ決まってない, まだ決まってないよ, 決まってない, 決まってないよ, まだ決めてない, まだ決めてないよ, まだわからない, まだわかんない, まだ未定, 未定, 決まったら連絡する, 決まったら連絡するね, 決まったら言うね, まだ考え中, 仕事次第かな]
+        next: undecided
+
+  # The four ticket questions: the same answers, the day in the text, and return_day set on entry.
+  ticket_28:
+    type: input
+    speaker: mama
+    text: ２８日の夜の新幹線、切符もう取った？
+    source: authored
+    hints:
+      ja: １２月２８日の夜に乗る新幹線の切符を、もう買いましたか？と聞いています。「うん、取ったよ」か「まだ取ってない」で答えましょう。
+      note: 「切符もう取った？」＝「切符はもう取りましたか」。「は」と「か」が落ちています。「切符を取る」＝切符を買う、予約する。答えは「うん、もう取ったよ」「ううん、まだ」。
+      en: Have you got your ticket for the shinkansen on the night of the 28th yet?
+    teach: { words: [新幹線, 切符], grammar: [g-futsuu-gimon] }
+    effects: { flags: { return_day: 28 } }
+    accept: &ticket_yes
+      - prefix: ['', うん、, 大丈夫、, うん、大丈夫。, あ、うん、]
+        core: [取った, 取ったよ, もう取った, もう取ったよ, 取ってある, 取ってあるよ, もう取ってある, もう取ってあるよ, 切符取ったよ, 切符はもう取ったよ, 予約した, 予約したよ, もう予約した, もう予約したよ, 予約してある, 予約してあるよ, もう予約してあるよ, 買った, 買ったよ, もう買った, もう買ったよ, この前取ったよ, 先週取ったよ]
+    next: booked
+    branches: &ticket_no
+      - accept:
+          - prefix: ['', あ、, ごめん、, ううん、, あ、ごめん、]
+            core: [まだ, まだ取ってない, まだ取ってないよ, まだ取ってないんだ, まだ予約してない, まだ予約してないよ, まだ買ってない, まだ買ってないよ, まだなんだ, まだ。明日取る, まだ。明日取るね, まだ。今週中に取るね, 明日取る, 明日取るね, 今週中に取る, 今週中に取るね, これから取る, これから取るね, 忘れてた]
+        next: not_yet
+
+  ticket_29:
+    type: input
+    speaker: mama
+    text: ２９日の新幹線、切符もう取った？
+    source: authored
+    hints:
+      ja: １２月２９日に乗る新幹線の切符を、もう買いましたか？と聞いています。「うん、取ったよ」か「まだ取ってない」で答えましょう。
+      note: 「切符もう取った？」＝「切符はもう取りましたか」。「は」と「か」が落ちています。「切符を取る」＝切符を買う、予約する。答えは「うん、もう取ったよ」「ううん、まだ」。
+      en: Have you got your ticket for the shinkansen on the 29th yet?
+    teach: { words: [新幹線, 切符], grammar: [g-futsuu-gimon] }
+    effects: { flags: { return_day: 29 } }
+    accept: *ticket_yes
+    next: booked
+    branches: *ticket_no
+
+  ticket_30:
+    type: input
+    speaker: mama
+    text: ３０日の新幹線、切符もう取った？
+    source: authored
+    hints:
+      ja: １２月３０日に乗る新幹線の切符を、もう買いましたか？と聞いています。「うん、取ったよ」か「まだ取ってない」で答えましょう。
+      note: 「切符もう取った？」＝「切符はもう取りましたか」。「は」と「か」が落ちています。「切符を取る」＝切符を買う、予約する。答えは「うん、もう取ったよ」「ううん、まだ」。
+      en: Have you got your ticket for the shinkansen on the 30th yet?
+    teach: { words: [新幹線, 切符], grammar: [g-futsuu-gimon] }
+    effects: { flags: { return_day: 30 } }
+    accept: *ticket_yes
+    next: booked
+    branches: *ticket_no
+
+  # return_day 31 also stands for New Year's Day and after, so no single date is named.
+  ticket_31:
+    type: input
+    speaker: mama
+    text: 大晦日とかお正月の新幹線って、すごく混むでしょ。切符もう取った？
+    source: authored
+    hints:
+      ja: 大晦日（１２月３１日）やお正月の新幹線は、とても混みます。切符をもう買いましたか？と聞いています。「うん、取ったよ」か「まだ取ってない」で答えましょう。
+      note: 「大晦日」＝１２月３１日。「〜とか」＝「〜や」のくだけた言い方。「〜って」＝「〜は」の話し言葉。「混むでしょ」＝「混みますよね」。「切符もう取った？」は「は」と「か」が落ちています。
+      en: The shinkansen gets really crowded around New Year's Eve and New Year's, you know. Have you got your ticket yet?
+    teach: { words: [大晦日, 混む, 切符], grammar: [g-futsuu-gimon] }
+    effects: { flags: { return_day: 31 } }
+    accept: *ticket_yes
+    next: booked
+    branches: *ticket_no
+
+  booked:
+    type: line
+    speaker: mama
+    text: よかった、安心した。じゃあ、あとは気をつけて帰ってくるだけだね。
+    source: authored
+    hints:
+      ja: よかったです。母は安心しました。あとは、事故などに気をつけて帰ってくるだけですね。
+      note: 「安心する」＝心配がなくなる。「あとは〜だけ」＝ほかのことはもう終わって、残っているのはそれだけ。
+      en: Good, that's a relief. Then all that's left is getting home safely.
+    teach: { words: [安心] }
+    next: goodnight
+
+  not_yet:
+    type: line
+    speaker: mama
+    text: えー、まだなの？ 年末の切符はすぐ売り切れちゃうから、早めに取ってね。
+    source: authored
+    hints:
+      ja: まだ買っていないのですか？ 年末の新幹線の切符はすぐになくなるので、早く買ってください、と言っています。
+      note: 「まだなの？」＝「まだなんですか」のくだけた言い方。「売り切れる」＝全部売れて、もうない。「〜ちゃう」＝「〜てしまう」の話し言葉。「早めに」＝少し早く。
+      en: What, not yet? Tickets around the end of the year sell out fast, so get yours early.
+    teach: { words: [売り切れる, 早め] }
+    next: goodnight
+
+  undecided:
+    type: line
+    speaker: mama
+    text: そっか。決まったら教えてね。年末の新幹線は混むから、切符は早めにね。
+    source: authored
+    hints:
+      ja: わかりました。帰る日が決まったら知らせてください。年末の新幹線は人が多いので、切符は早く買ってね、と言っています。
+      note: 「そっか」＝「そうか」のくだけた言い方。「混む」＝人がたくさんいる。「早めにね」のあとの「取ってね」が省略されています。
+      en: I see. Let me know once you've decided. The shinkansen gets crowded at the end of the year, so get your ticket early.
+    teach: { words: [混む, 早め] }
+    next: goodnight
+
+  # Closing: おやすみ (with an acknowledgement or お母さんも in front). A bare うん／はーい is in no list.
+  goodnight:
+    type: input
+    speaker: mama
+    text: じゃあ、もう遅いから寝るね。暖かくして寝なさいよ。おやすみ。
+    source: authored
+    hints:
+      ja: もう夜遅いので、母は寝ます。暖かくして寝てね、と言っています。「おやすみ」と返しましょう。
+      note: 「おやすみ」＝寝る前のあいさつ。家族には「おやすみなさい」より短い「おやすみ」がよく使われます。「お母さんもね」をつけると、やさしい返事になります。
+      en: Well, it's late, so I'm off to bed. Keep warm when you sleep, okay? Good night.
+    teach: { words: [暖かい] }
+    accept:
+      - prefix: ['', うん、, はーい、, わかった、, ありがとう、, うん、ありがとう。, うん、暖かくして寝るね。, 暖かくして寝るね。, お母さんもね。, うん、お母さんもね。, お母さんも暖かくしてね。, 母さんもね。, ママもね。]
+        core: [おやすみ, おやすみなさい, おやすみー]
+      - prefix: ['', うん、, ありがとう、]
+        core: [お母さんもおやすみ, おやすみ、お母さんもね, おやすみ、お母さんも暖かくしてね, おやすみ、母さんもね, おやすみ、ママもね, また連絡するね。おやすみ]
+    next: done
+
+  done:
+    type: end

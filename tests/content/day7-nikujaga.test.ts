@@ -234,12 +234,12 @@ describe('day7-nikujaga playthrough', () => {
     for (const n of nodes) if (n.type === 'line' || n.type === 'choice' || n.type === 'input') expect(n.hints.ja.raw && n.hints.note.raw && n.hints.en).toBeTruthy()
   }, 120000)
 
-  it('day7.yaml has the 肉じゃが at home in the 夕方 after the 百円ショップ and before the review slot', () => {
+  it('day7.yaml has the 肉じゃが at home in the 夕方 after the 百円ショップ and before the 夜 LINE with 母', () => {
     const day = parseDayYaml(readFileSync('content/days/day7.yaml', 'utf8'))
     const i = day.slots.findIndex((s) => 'quest' in s && s.quest === 'day7-nikujaga')
     expect(day.slots[i]).toEqual({ quest: 'day7-nikujaga', location: 'home', time: '夕方' })
     expect(day.slots[i - 1]).toMatchObject({ quest: 'day7-100yen' })
     expect(day.slots[day.slots.length - 1]).toMatchObject({ review: true })
-    expect(i).toBe(day.slots.length - 2)
+    expect(day.slots[i + 1]).toMatchObject({ quest: 'day7-mama-line' }) // the 夜 LINE with 母 comes next, then the review
   })
 })
