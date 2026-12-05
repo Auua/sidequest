@@ -152,6 +152,12 @@ describe('day5-aquarium-plan playthrough', () => {
     r.choose(0)
     expect(nodeOf(r)).toBe('confirm')
     r = start('ask_time')
+    expect(r.submit('9時半ごろ')).toEqual({ correct: true })
+    expect(nodeOf(r)).toBe('time_early')
+    r = start('ask_time')
+    expect(r.submit('昼過ぎかな')).toEqual({ correct: true })
+    expect(nodeOf(r)).toBe('time_late')
+    r = start('ask_time')
     expect(r.submit('11時がいいな')).toEqual({ correct: true })
     expect(nodeOf(r)).toBe('time_late')
     r = start('ask_time')
@@ -207,6 +213,10 @@ describe('day5-aquarium-plan playthrough', () => {
     ['ask_time', '10時ごろかな'],
     ['goodnight', 'うん、おやすみなさい'],
     ['goodnight', 'また明日ね、おやすみ'],
+    ['goodnight', 'また明日ね'],
+    ['ask_meet', '最寄り駅の改札で'],
+    ['ask_exit', 'どこから出るの？'],
+    ['ask_time', 'うん、10時でいいよ'],
   ])('%s accepts %s', (id, answer) => {
     expect(start(id).submit(answer)).toEqual({ correct: true })
   })

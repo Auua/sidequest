@@ -11,7 +11,7 @@
 #     cub can be seen from 10:00. Sets day6_plan: zoo.
 # Then, shared: she asks how they get there (typed: どうやって行くの？), which exit (typed: 何番出口？／どの出口？),
 # where to meet (typed: 駅の改札で; meeting over there or being picked up branch to a short reply that lands on the
-# ticket gates), and what time (typed; 10時 is the answer; earlier times branch to ハルト pointing at the 1-degree
+# ticket gates), and what time (typed; 10時 is the answer; earlier times (7–9時半) branch to ハルト pointing at the 1-degree
 # mornings of the 寒波 from the day-4 news, later times to "it gets crowded from midday", both back to 10時).
 # Confirming the time is the etiquette choice; then he tells her to dress warmly (the 寒波 weekend) and says good night.
 # Continuity for day 6: meet at 10時 at the ticket gates of their usual station, train, one change at 中央駅,
@@ -30,7 +30,7 @@
 #   day6_plan: 'aquarium' | 'zoo'
 # validate warnings kept: "ハルト" (the partner's name in the hints; names have no JMdict entry), "LINE" (the app's
 # name; reading fixed to らいん), "ICカード" (in two hints; reading fixed to あいしーかーど), the station names 水族館前駅／動物園前駅 and
-# the exits １番出口／２番出口／何番出口 (merged so they read as one word), the merged times ４０分, ８時半, ９時半, １０時半,
+# the exits １番出口／２番出口／何番出口 (merged so they read as one word), the merged times ４０分, ７時半, ８時半, ９時半, １０時半, １時半,
 # 九時半, １１時半 (JMdict has no entries for clock times), and the potential 乗れる (乗れます), which JMdict lists only under
 # 乗る. Furigana is correct for all of them (checked in the export); none is a teach word.
 id: day5-aquarium-plan
@@ -60,8 +60,13 @@ readings:
   出口: でぐち         # 出口どこ was read いでぐち (ai-review 2026-12-05 #2)
   行き方: いきかた
   # numbers: kuromoji reads digits one by one; give each its full reading.
-  ４０分: よんじっぷん
-  ３０分: さんじっぷん
+  ４０分: よんじゅっぷん
+  ３０分: さんじゅっぷん
+  開く: あく              # 開くのは９時半 (opening hours): read ひらく otherwise
+  ７時: しちじ
+  ７時半: しちじはん
+  ２時: にじ
+  １時半: いちじはん
   ５分: ごふん
   ３分: さんぷん
   １度: いちど
@@ -112,7 +117,7 @@ nodes:
   aq_intro:
     type: line
     speaker: partner
-    text: いよいよ明日だな、水族館。チケットくれた先輩も、前に彼女と行ったらしいんだけど、すごくよかったって。
+    text: いよいよ明日だな、水族館。チケットくれた先輩、前に彼女と行ったらしくて、すごくよかったって。
     source: authored
     hints:
       ja: 明日、とうとう水族館に行きます。チケットをくれた会社の先輩も、前に恋人と一緒に行って、とてもよかったと言っていました。
@@ -125,12 +130,12 @@ nodes:
   aq_later:
     type: line
     speaker: partner
-    text: 水族館は来週末の楽しみにとっておくとして、ちょっと聞いて。
+    text: 水族館は来週末の約束だから、それはそれとして、ちょっと聞いて。
     source: authored
     hints:
-      ja: 水族館は来週末に行きます。それとは別に、話したいことがあります。
-      note: 「とっておく」＝あとのために残しておく。「〜として」＝〜ということにして。「ちょっと聞いて」＝話を始める時の、くだけた言い方。
-      en: Saving the aquarium for next weekend — but listen to this.
+      ja: 水族館は来週末に行く約束です。それとは別に、話したいことがあります。
+      note: 「約束」＝相手と決めたこと。「それはそれとして」＝その話はそのままにして、別の話をすると。「ちょっと聞いて」＝話を始める時の、くだけた言い方。
+      en: The aquarium's our plan for next weekend, so that stays as it is — but listen to this.
     next: zoo_news
 
   zoo_news:
@@ -196,7 +201,7 @@ nodes:
     source: authored
     hints:
       ja: うれしいです。これで決まりました。ハルトが動物園に行くのは、子どもの時に家族と一緒に行った時から初めてです。
-      note: 「よっしゃ」＝うれしい時の、くだけた言葉。「家族と」の「と」は、一緒にする人を表します。「〜て以来」＝〜した時から今まで（一度もない）。
+      note: 「よっしゃ」＝うれしい時の、くだけた言葉。「家族と」の「と」は、一緒にする人を表します。「〜て以来」＝〜した時から今まで。「〜て以来だ」で「それから一度も〜していない」という意味になります。
       en: Yes, it's settled! I haven't been to a zoo since I went with my family as a kid.
     teach: { words: [家族, 以来], grammar: [g-he-de-to] }
     effects: { flags: { day6_plan: zoo } }
@@ -216,7 +221,7 @@ nodes:
     accept:
       - prefix: ['', ありがとう、, じゃあ、, で、]
         core: [どうやって行くの, どうやって行く, どうやって行くんだっけ, どうやって行けばいいの, どうやって行けばいい, どうやって行こうか,
-          どうやって行くか教えて, 行き方教えて, 電車で行くの, 電車で行く, 電車, バスで行くの, バスで行く, 車で行くの,
+          どうやって行くか教えて, 行き方教えて, どう行くの, どこで乗り換えるの, どの電車で行くの, 電車で行くの, 電車で行く, バスで行くの, バスで行く, 車で行くの,
           どの電車に乗るの, どの電車に乗ればいいの, どの駅で降りるの, どこで降りるの, 何線に乗るの, どれくらいかかるの,
           どのくらいかかるの, 何分くらいかかるの, 遠いの]
     next: how_gate
@@ -267,7 +272,8 @@ nodes:
         core: [何番出口, 何番出口なの, 何番出口から出るの, 何番出口から出ればいいの, 何番出口から出ればいい, 何番出口だっけ,
           出口は何番, 出口は何番なの, どの出口, どの出口なの, どの出口から出るの, どの出口から出ればいいの, どの出口から出ればいい,
           どの出口が近いの, どの出口が近い, 出口はどこ, 出口はどこなの, 出口どこ, どこの出口, どこの出口から出るの, どっちの出口,
-          どっちの出口から出るの, 出口はどっち]
+          どっちの出口から出るの, 出口はどっち, どこから出るの, どこから出ればいいの, どこから出ればいい,
+          どっから出るの, 何番出口から行くの, 出口は]
     next: exit_gate
 
   exit_gate:
@@ -316,7 +322,8 @@ nodes:
       - prefix: ['', じゃあ、, うーん、]
         core: [駅の改札で, 駅の改札, 改札で, 改札, 改札の前で, 改札前で, 改札前, 駅の改札の前で, 駅の改札前で, 駅で, 駅, 駅前で, 駅前,
           駅でいい, 駅の改札でいい, 改札でいい, 駅の改札にしよう, 改札にしよう, 駅にしよう, 駅で待ち合わせ, 駅の改札で待ち合わせ,
-          駅で待ち合わせしよう, 駅の改札で待ち合わせしよう, 改札で待ち合わせしよう, いつもの駅の改札で, いつもの駅の改札, いつもの駅で,
+          駅で待ち合わせしよう, 駅の改札で待ち合わせしよう, 改札で待ち合わせしよう, 改札口で, 改札口, 最寄り駅で, 最寄り駅の改札で, 最寄りの駅で,
+          いつもの所で, いつものところで, いつもの場所で, いつもの駅の改札で, いつもの駅の改札, いつもの駅で,
           駅の改札はどう, 改札はどう, 駅はどう, 駅の改札で会おう, 改札で会おう, 駅で会おう, どこでもいい, どこでもいいよ, 任せる, 任せるよ]
     next: ask_time
     branches:
@@ -332,12 +339,12 @@ nodes:
   meet_there:
     type: choice
     speaker: partner
-    text: 向こうで会うのもいいけど、明日は寒いし、人も多そうだからさ。いつもの駅から一緒に行かない？
+    text: 途中や向こうで会うのもいいけど、明日は寒いし、人も多そうだからさ。いつもの駅から一緒に行かない？
     source: authored
     hints:
       ja: 向こうの駅で会うこともできますが、明日は寒くて人も多そうなので、いつもの駅で会って、一緒に行こうと言っています。
-      note: 「向こう」＝行き先の場所。「〜し」＝理由をならべる言い方。「多そう」＝多いように見える、多いだろう。「〜からさ」＝くだけた理由の言い方。
-      en: Meeting over there is fine too, but it'll be cold tomorrow and probably crowded. Why don't we go together from our usual station?
+      note: 「途中」＝行く道のなか（ここでは乗り換えの駅）。「向こう」＝行き先の場所。「〜し」＝理由をならべる言い方。「多そう」＝多いように見える、多いだろう。「〜からさ」＝くだけた理由の言い方。
+      en: Meeting on the way or over there is fine too, but it'll be cold tomorrow and probably crowded. Why don't we go together from our usual station?
     options:
       - { text: うん、そうしよう。駅の改札ね。, en: "Sure, let's do that. The ticket gates at the station, then.", next: ask_time }
       - { text: そうだね、一緒に行こう！, en: "You're right, let's go together!", next: ask_time }
@@ -356,7 +363,7 @@ nodes:
       - { text: そっか、じゃあ改札で！, en: "I see. The ticket gates, then!", next: ask_time }
 
   # 10時 is the answer (the cub is on show from 10; the aquarium opens at 9:30 and the mornings are about 1 degree).
-  # Earlier times (8–9時半) branch to time_early and later ones (10時半–午後) to time_late: both are fine Japanese,
+  # Earlier times (7–9時半) branch to time_early and later ones (10時半–午後2時) to time_late: both are fine Japanese,
   # and ハルト suggests 10時. "Any time" goes straight to the confirmation. A bare うん names no time: no list.
   ask_time:
     type: input
@@ -369,18 +376,13 @@ nodes:
       en: The ticket gates at our usual station, then. What time shall we make it?
     teach: { words: [改札] }
     accept:
-      - １０時
-      - 十時
-      - 朝１０時
-      - 朝の１０時
-      - 午前１０時
-      - じゃあ１０時
-      - じゃあ、１０時
-      - １０時ごろ
-      - １０時くらい
-      - １０時ぐらい
-      - prefix: [１０時, 十時, 朝１０時, 朝の１０時, 午前１０時, じゃあ１０時, じゃあ、１０時, １０時ごろ, １０時くらい, １０時ぐらい]
+      # Grids: [nothing／じゃあ／うん／うーん／そうだね] × the time, and the time × a short ending. Same for each branch.
+      - prefix: ['', じゃあ、, じゃあ, うん、, うーん、, そうだね、]
+        core: [１０時, 十時, 朝１０時, 朝の１０時, 午前１０時, １０時ごろ, １０時くらい, １０時ぐらい, 十時ごろ]
+      - prefix: [１０時, 十時, 朝１０時, 朝の１０時, 午前１０時, １０時ごろ, １０時くらい, １０時ぐらい, 十時ごろ]
         core: [で, でいい, でいいよ, がいい, がいいな, にしよう, にしよっか, にする, でどう, はどう, かな, なら大丈夫, に会おう, ね]
+      - prefix: [うん、, うーん、, そうだね、, じゃあ、]
+        core: [１０時で, １０時でいい, １０時でいいよ, １０時がいい, １０時にしよう, １０時かな, １０時でどう, １０時はどう, １０時ごろかな, １０時くらいかな, 十時にしよう, １０時ね, 朝１０時で, 午前１０時で, １０時なら大丈夫]
       - 何時でもいい
       - 何時でもいいよ
       - 何時でも大丈夫
@@ -395,50 +397,27 @@ nodes:
     next: confirm
     branches:
       - accept:
-          - ８時
-          - ８時半
-          - ９時
-          - ９時半
-          - 朝８時
-          - 朝９時
-          - 朝９時半
-          - 八時
-          - 九時
-          - 九時半
-          - 午前９時
-          - ９時ごろ
-          - ９時くらい
-          - じゃあ、９時
-          - prefix: [８時, ８時半, ９時, ９時半, 朝８時, 朝９時, 朝９時半, 八時, 九時, 九時半, 午前９時, ９時ごろ, ９時くらい, じゃあ、９時]
+          - prefix: ['', じゃあ、, じゃあ, うん、, うーん、, そうだね、]
+            core: [７時, ７時ごろ, ７時半, ８時, ８時ごろ, ８時くらい, ８時半, ８時半ごろ, ９時, ９時ごろ, ９時くらい, ９時ぐらい, ９時半, ９時半ごろ, ９時半くらい, 八時, 八時半, 九時, 九時半, 朝８時, 朝８時半, 朝９時, 朝９時半, 午前８時, 午前９時, 午前９時半]
+          - prefix: [７時, ７時ごろ, ７時半, ８時, ８時ごろ, ８時くらい, ８時半, ８時半ごろ, ９時, ９時ごろ, ９時くらい, ９時ぐらい, ９時半, ９時半ごろ, ９時半くらい, 八時, 八時半, 九時, 九時半, 朝８時, 朝８時半, 朝９時, 朝９時半, 午前８時, 午前９時, 午前９時半]
             core: [で, でいい, でいいよ, がいい, がいいな, にしよう, にしよっか, にする, でどう, はどう, かな, なら大丈夫, に会おう, ね]
         next: time_early
       - accept:
-          - １０時半
-          - １１時
-          - １１時半
-          - １２時
-          - １時
-          - １３時
-          - 十一時
-          - 十時半
-          - 昼
-          - お昼
-          - 昼ごろ
-          - 午後
-          - 午後１時
-          - prefix: [１０時半, １１時, １１時半, １２時, １時, １３時, 十一時, 十時半, 昼, お昼, 昼ごろ, 午後, 午後１時]
+          - prefix: ['', じゃあ、, じゃあ, うん、, うーん、, そうだね、]
+            core: [１０時半, １０時半ごろ, １１時, １１時ごろ, １１時半, １２時, １２時ごろ, 十二時, 十一時, 十時半, １時, １時半, ２時, １３時, 昼, お昼, 昼ごろ, お昼ごろ, 昼過ぎ, 午後, 午後１時, 午後２時]
+          - prefix: [１０時半, １０時半ごろ, １１時, １１時ごろ, １１時半, １２時, １２時ごろ, 十二時, 十一時, 十時半, １時, １時半, ２時, １３時, 昼, お昼, 昼ごろ, お昼ごろ, 昼過ぎ, 午後, 午後１時, 午後２時]
             core: [で, でいい, でいいよ, がいい, がいいな, にしよう, にしよっか, にする, でどう, はどう, かな, なら大丈夫, に会おう, ね]
         next: time_late
 
   time_early:
     type: choice
     speaker: partner
-    text: 朝は気温が１度くらいまで下がるらしいし、もう少しゆっくりにしない？ １０時でどう？
+    text: 朝は気温が１度くらいまで下がるらしいし、もう少し遅めにしない？ １０時でどう？
     source: authored
     hints:
       ja: 朝はとても寒くなるそうなので、もう少し遅い時間にしようと言っています。１０時はどうですか？と聞いています。
-      note: 「気温」＝空気の温度。「下がる」＝低くなる。「〜らしい」＝聞いた話では（木曜日の天気予報のニュースの話です）。「ゆっくり」＝急がないで。
-      en: Apparently it'll drop to about one degree in the morning, so how about a bit later? Ten o'clock?
+      note: 「気温」＝空気の温度。「下がる」＝低くなる。「〜らしい」＝聞いた話では（木曜日の天気予報のニュースの話です）。「遅め」＝少し遅いほう（「〜め」は「少し〜のほう」）。
+      en: Apparently it'll drop to about one degree in the morning, so how about making it a bit later? Ten o'clock?
     teach: { words: [気温] }
     options:
       - { text: うん、１０時でいいよ。, en: "Sure, ten is fine.", next: confirm }
@@ -478,18 +457,18 @@ nodes:
         en: I'll turn up around ten-ish.
         next: confirm_again
         etiquette:
-          ja: 日本では、待ち合わせの時間をわりときちんと守る人が多いです。「〜ごろ、適当に行く」と言うと、相手は何時まで待てばいいのかわからず、少し不安になるかもしれません。特に寒い日に外で待つ時はそうです。今は、遅れそうな時に「５分遅れる！」と前もって連絡するのが、ふつうのマナーになっています。
+          ja: 日本では、待ち合わせの時間をわりときちんと守る人が多いです。「適当に行く」と言うと、相手は何時まで待てばいいのかわからず、少し不安になるかもしれません。特に寒い日に外で待つ時はそうです。今は、遅れそうな時に「５分遅れる！」と前もって連絡するのが、ふつうのマナーになっています。
           en: Many people in Japan keep meeting times fairly precisely. "I'll turn up around ten-ish" can leave him unsure how long he'll be waiting, especially outside on a cold day. These days the usual courtesy is to message ahead if you're going to be late ("Running five minutes late!").
 
   confirm_again:
     type: choice
     speaker: partner
-    text: じゃあ決まり！ 明日の１０時に、いつもの駅の改札な。
+    text: 「ごろ」じゃなくて、１０時ぴったりな（笑）。いつもの駅の改札で待ってるから。
     source: authored
     hints:
-      ja: 明日の１０時に、いつもの駅の改札で会います。時間をはっきり返事しましょう。
-      note: 「決まり」＝決まったこと（くだけた言い方で「それで決定！」）。待ち合わせでは、時間と場所をもう一度たしかめると安心です。
-      en: Then it's settled! Ten tomorrow, at the ticket gates of our usual station.
+      ja: 「ごろ」ではなく、ちょうど１０時に会いたいと言っています。時間をはっきり返事しましょう。
+      note: 「ぴったり」＝ちょうど、その時間に。「（笑）」は文の終わりにつけて、笑っている気持ちを表します。待ち合わせでは、時間と場所をもう一度たしかめると安心です。
+      en: "Not 'around' — ten sharp (lol). I'll be waiting at the ticket gates of our usual station."
     options:
       - { text: うん、１０時に改札ね。遅れそうだったら連絡する！, en: "Okay, ten at the ticket gates. I'll message you if I'm running late!", next: cold }
       - { text: 了解！ 楽しみにしてるね。, en: "Got it! I'm looking forward to it.", next: cold }
@@ -497,12 +476,12 @@ nodes:
   cold:
     type: choice
     speaker: partner
-    text: あと、明日から寒波だってさ。暖かい格好で来てな。
+    text: あと、明日は寒波で本当に寒いらしいから、暖かい格好で来てな。
     source: authored
     hints:
       ja: 明日から、とても寒くなるそうです。暖かい服を着て来てくださいと言っています。
-      note: 「寒波」＝とても冷たい空気が来て、急に寒くなること（木曜日のニュースの話です）。「格好」＝服装。「〜だってさ」＝聞いた話を伝える、くだけた言い方。「来てな」＝くだけた「来てね」。
-      en: Also, there's a cold wave from tomorrow, apparently. Dress warmly, okay?
+      note: 「寒波」＝とても冷たい空気が来て、急に寒くなること（木曜日のニュースの話です）。「格好」＝服装。「〜らしい」＝聞いた話では。「来てな」＝くだけた「来てね」。
+      en: Also, apparently it'll be really cold tomorrow with the cold wave, so dress warmly, okay?
     teach: { words: [寒波, 暖かい, 格好] }
     options:
       - { text: うん、マフラーと手袋もしていくね。, en: "Yeah, I'll wear a scarf and gloves too.", next: goodnight }
@@ -520,8 +499,11 @@ nodes:
       en: Right, it's an early start tomorrow, so I'm off to bed soon. Looking forward to it. Night.
     teach: { words: [楽しみ, そろそろ] }
     accept:
-      - prefix: ['', うん、, わかった、, 私も楽しみ、, 私も楽しみにしてる、, 楽しみだね、, 明日楽しみだね、, じゃあ明日ね、, また明日ね、, ありがとう、]
+      - prefix: ['', うん、, わかった、, 私も楽しみ、, うん、私も楽しみ、, 私も！, 私も楽しみにしてる、, 楽しみにしてる、, 楽しみだね、, 明日楽しみだね、,
+          じゃあ明日ね、, また明日ね、, ありがとう、]
         core: [おやすみ, おやすみー, おやすみなさい]
+      - また明日ね
+      - また明日
       - おやすみ、また明日
       - おやすみ、また明日ね
       - おやすみ、明日楽しみだね
