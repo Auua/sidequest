@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-`sidequest` is a browser game for learning Japanese: a pixel-art top-down town with slice-of-life quests (work and software problems, shopping, cooking, romance). Stage 1 is built: the engine and Day 1 (six quests plus the bedtime review) are playable on branch `stage1`. The design is `docs/superpowers/specs/2026-11-29-sidequest-design.md` and the stage 1 plan `docs/superpowers/plans/2026-11-29-stage1-engine-one-day.md`.
+`sidequest` is a browser game for learning Japanese: a pixel-art top-down town with slice-of-life quests (work and software problems, shopping, cooking, romance). Days 1–7 are playable: Stage 1 (engine, day 1), Stage 2 (days 2–3, the learning-vault link, practice export) and Build 1 of Month 1 (a daily news item with a word-notes screen, the station and scenes away from the town map with backdrops, days 4–7). The game design is `docs/superpowers/specs/2026-11-29-sidequest-design.md`; the month outlines are `docs/superpowers/specs/2026-12-0*-month-*-outline.md`; plans are in `docs/superpowers/plans/`.
 
 ## Architecture
 
