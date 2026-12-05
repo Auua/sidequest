@@ -1,17 +1,19 @@
 // Shared by build-content, validate and export-review: load content/, compile every quest per profile.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { compileDay, compileGrammar, compileQuest, type CompileCtx, type CompileResult } from '../../src/content/compiler'
-import { allTexts, checkBackdrops, checkDay, parseTatoebaTsv } from '../../src/content/issues'
-import type { CompiledDay, CompiledGrammar, Issue, QuestDict } from '../../src/content/compiled'
+import { compileDay, compileGrammar, compileNews, compileQuest, type CompileCtx, type CompileResult } from '../../src/content/compiler'
+import { allTexts, checkBackdrops, checkDay, checkNewsDay, parseTatoebaTsv } from '../../src/content/issues'
+import type { CompiledDay, CompiledGrammar, CompiledNews, Issue, QuestDict } from '../../src/content/compiled'
 import {
   parseCharactersYaml,
   parseDayYaml,
   parseGrammarYaml,
+  parseNewsYaml,
   parsePlacesYaml,
   parseQuestYaml,
   type CharactersSource,
   type GrammarSource,
+  type NewsSource,
   type Profile,
   type QuestSource,
 } from '../../src/content/schema'
@@ -24,8 +26,10 @@ export const CONTENT = 'content'
 const TATOEBA = 'data/raw/jpn_sentences.tsv'
 
 export type CompiledQuestSet = { src: QuestSource; file: string; byProfile: Map<Profile, CompileResult> }
+export type CompiledNewsItem = { src: NewsSource; file: string; result: { news: CompiledNews; dict: QuestDict } }
 export type ContentBuild = {
   quests: CompiledQuestSet[]
+  news: CompiledNewsItem[]
   days: CompiledDay[]
   grammar: CompiledGrammar
   /** Dictionary entries for the grammar notes' example sentences. */
@@ -106,6 +110,7 @@ export async function buildContent(root = CONTENT, makeCtx: CtxLoader = loadCtx,
   const placeIds = new Set(Object.keys(places))
   const questSrcs = parseAll(yamlFiles(join(root, 'quests'), true), parseQuestYaml, issues)
   const daySrcs = parseAll(yamlFiles(join(root, 'days'), false), parseDayYaml, issues)
+  const newsSrcs = parseAll(yamlFiles(join(root, 'news'), false), parseNewsYaml, issues)
   const grammarSrcs = parseAll(yamlFiles(join(root, 'grammar'), false), parseGrammarYaml, issues)
 
   const grammarIds = new Set<string>()
@@ -121,7 +126,7 @@ export async function buildContent(root = CONTENT, makeCtx: CtxLoader = loadCtx,
     }
   }
 
-  const needsCtx = questSrcs.length > 0 || notes.length > 0
+  const needsCtx = questSrcs.length > 0 || notes.length > 0 || newsSrcs.length > 0
   const ctx = needsCtx ? await makeCtx(grammarIds, characters) : undefined
 
   const quests: CompiledQuestSet[] = []
@@ -149,8 +154,23 @@ export async function buildContent(root = CONTENT, makeCtx: CtxLoader = loadCtx,
     days.push(compileDay(day, questProfiles))
   }
 
+  const dayNumbers = new Set(days.map((d) => d.day))
+  const news: CompiledNewsItem[] = []
+  const newsDays = new Set<number>()
+  for (const { file, value: src } of newsSrcs) {
+    if (newsDays.has(src.day)) {
+      issues.push({ level: 'error', questId: `news-day${src.day}`, message: `duplicate news item for day ${src.day} (${file})` })
+      continue
+    }
+    newsDays.add(src.day)
+    issues.push(...checkNewsDay(src.day, dayNumbers, file))
+    const { issues: newsIssues, ...result } = compileNews(src, ctx!)
+    issues.push(...newsIssues)
+    news.push({ src, file, result })
+  }
+
   const { grammar, dict: grammarDict } = ctx ? compileGrammar(notes, ctx) : { grammar: {}, dict: {} }
-  return { quests, days, grammar, grammarDict, characters, places, vaultLinks, vaultOn: vault !== null, issues }
+  return { quests, news, days, grammar, grammarDict, characters, places, vaultLinks, vaultOn: vault !== null, issues }
 }
 
 /** One line per issue; an issue repeated for several profiles is printed once with all of them. */

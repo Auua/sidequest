@@ -35,3 +35,7 @@ Report only real problems; do not list rows that are fine. Return **JSON only**:
 ```
 
 Return `[]` if you find nothing. The same node appearing in several profile tables only needs one entry unless the problem is profile-specific (then name the profile in `problem`).
+
+## News items
+
+`review/news-dayN.md` is a short news item shown on a day, not a quest: a headline, numbered sentences with readings, and the English. Check that the news style is natural (plain written Japanese, as in a real headline and short report), that the facts are consistent with the game's town and day, and that it names no real people or real events. The readings must match the words as used in the text.

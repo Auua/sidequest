@@ -82,6 +82,8 @@ type QuestSlot = Extract<DaySource['slots'][number], { quest: string }>
 type ReviewSlot = Extract<DaySource['slots'][number], { review: true }>
 export type CompiledDay = Omit<DaySource, 'slots'> & { slots: ((QuestSlot & { profiles: Profile[] }) | ReviewSlot)[] }
 
+export type CompiledNews = { id: string; day: number; headline: RichText; sentences: RichText[]; en: string; review: string }
+
 export type CompiledGrammar = Record<string, GrammarSource & { exampleTexts: RichText[] }>
 
 export type Issue = { level: 'error' | 'warning'; questId: string; nodeId?: string; message: string }

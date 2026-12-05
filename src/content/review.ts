@@ -1,7 +1,7 @@
 // Markdown export of a compiled quest for human / AI review (Review Focus 2: readings are visible).
 import { srsItemFor } from '../srs/items'
 import { gridSize, isAcceptGrid, type AcceptEntry } from './schema'
-import type { CompiledAnswer, CompiledNode, CompiledQuest, QuestDict, RichText, Token } from './compiled'
+import type { CompiledAnswer, CompiledNews, CompiledNode, CompiledQuest, QuestDict, RichText, Token } from './compiled'
 
 const HEADER = ['node', 'speaker', '日本語', '読み', 'hints.ja', 'note', 'en', 'source', '→ next']
 
@@ -116,4 +116,21 @@ export function exportReviewMarkdownAll(quests: CompiledQuest[], dict: QuestDict
     else groups.set(key, { quest: q, profiles: [q.profile] })
   }
   return [...groups.values()].map((g) => exportReviewMarkdown(g.quest, g.profiles, dict)).join('\n')
+}
+
+/** A news item for review: headline, numbered sentences with their readings, and the English. */
+export function exportNewsMarkdown(news: CompiledNews): string {
+  return [
+    `## News, day ${news.day} (${news.id})`,
+    '',
+    `review: ${news.review}`,
+    '',
+    `Headline: ${news.headline.raw}`,
+    `Reading: ${readingOf(news.headline.tokens)}`,
+    '',
+    ...news.sentences.flatMap((s, i) => [`${i + 1}. ${s.raw}`, `   読み: ${readingOf(s.tokens)}`]),
+    '',
+    `English: ${news.en}`,
+    '',
+  ].join('\n')
 }

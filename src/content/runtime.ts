@@ -1,5 +1,5 @@
 // Browser-side loaders for the compiled content in public/content/ (written by `npm run content`).
-import type { CompiledDay, CompiledGrammar, CompiledQuest, QuestDict } from './compiled'
+import type { CompiledDay, CompiledGrammar, CompiledNews, CompiledQuest, QuestDict } from './compiled'
 import type { CharactersSource, Profile } from './schema'
 
 const base = (): string => import.meta.env?.BASE_URL ?? '/'
@@ -20,6 +20,10 @@ async function need<T>(path: string): Promise<T> {
 }
 
 export const loadDay = (n: number): Promise<CompiledDay | null> => getJson<CompiledDay>(`days/day${n}.json`)
+
+/** The day's news item with its dictionary entries; null when the day has none. */
+export const loadNews = (day: number): Promise<{ news: CompiledNews; dict: QuestDict } | null> =>
+  getJson<{ news: CompiledNews; dict: QuestDict }>(`news/day${day}.json`)
 
 export const loadCharacters = (): Promise<CharactersSource> => need<CharactersSource>('characters.json')
 
