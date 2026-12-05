@@ -90,3 +90,15 @@ describe('card reading honours readings: (C1e)', () => {
     expect(card(r, 'a', '今日')?.reading).toBe('きょう')
   })
 })
+
+describe('readings: overrides on inflected tokens', () => {
+  const warnings = (r: CompileResult) => r.issues.filter((i) => i.level === 'warning').map((i) => i.message)
+  it('warns when the key matches an inflected token', async () => {
+    const r = await compileFixtureResult(quest('readings: { 空い: すい }', line('a', 'お腹が空いた。', ['空く'], 'z')))
+    expect(warnings(r)).toContainEqual(expect.stringContaining('readings "空い" overrides an inflected token (base "空く"); its card will show the base word'))
+  })
+  it('does not warn when the surface is the dictionary form', async () => {
+    const r = await compileFixtureResult(quest('readings: { 空く: すく }', line('a', '空く。', ['空く'], 'z')))
+    expect(warnings(r).filter((m) => m.includes('readings'))).toEqual([])
+  })
+})

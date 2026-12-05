@@ -101,6 +101,8 @@ class TextCompiler {
   readonly dict: QuestDict = {}
   /** `senses:` keys that matched some token. */
   readonly usedPins = new Set<string>()
+  /** `readings:` keys that matched an inflected token (surface differs from its dictionary base), key → base. */
+  readonly inflectedReadings = new Map<string, string>()
   constructor(
     private ctx: CompileCtx,
     private readings: Record<string, string>,
@@ -150,6 +152,7 @@ class TextCompiler {
    * entries, so ご never becomes 五.
    */
   private attach(t: Token): Token {
+    if (t.content && t.surface !== t.base && Object.hasOwn(this.readings, t.surface)) this.inflectedReadings.set(t.surface, t.base)
     const pin = this.pinFor(t)
     if (!t.content && !pin) return t
     const lemma = lemmaReading(t.surface, t.reading, t.base)
@@ -175,6 +178,14 @@ class TextCompiler {
     this.dict[e.id] = e
     return { ...out, dictId: e.id }
   }
+}
+
+/** `readings:` overrides that hit an inflected token: the review card shows the base word's reading, not the override. */
+function checkReadings(tc: TextCompiler): NodeIssue[] {
+  return [...tc.inflectedReadings].map(([key, base]) => ({
+    level: 'warning',
+    message: `readings "${key}" overrides an inflected token (base "${base}"); its card will show the base word`,
+  }))
 }
 
 /** `senses:` pins that name an unknown entry or sense, or match no word (checked after compiling). */
@@ -259,7 +270,7 @@ export function compileQuest(src: QuestSource, ctx: CompileCtx, profile: Profile
     nodes,
     vaultKnown: [],
   }
-  const issues = [...variantIssues, ...checkQuest(resolved, quest, ctx), ...checkPins(resolved.senses, tc, ctx.dict)].map((i) => ({
+  const issues = [...variantIssues, ...checkQuest(resolved, quest, ctx), ...checkPins(resolved.senses, tc, ctx.dict), ...checkReadings(tc)].map((i) => ({
     ...i,
     questId: src.id,
     message: `[${profile}] ${i.message}`,
@@ -304,6 +315,6 @@ export function compileNews(src: NewsSource, ctx: CompileCtx): { news: CompiledN
     en: src.en,
     review: src.review,
   }
-  const issues = [...checkNews(news), ...checkPins(src.senses, tc, ctx.dict)].map((i) => ({ ...i, questId: id }))
+  const issues = [...checkNews(news), ...checkPins(src.senses, tc, ctx.dict), ...checkReadings(tc)].map((i) => ({ ...i, questId: id }))
   return { news, dict: tc.dict, issues }
 }

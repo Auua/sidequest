@@ -98,14 +98,14 @@ export class NewsScreen {
         if (e.key === 'Escape') finish()
       }
       const finish = (): void => {
-        document.removeEventListener('keydown', onKey)
+        this.root.ownerDocument.removeEventListener('keydown', onKey)
         this.closePopup?.()
         this.closePopup = undefined
         screen.remove()
         deps.onClose()
         resolve()
       }
-      document.addEventListener('keydown', onKey)
+      this.root.ownerDocument.addEventListener('keydown', onKey)
       const close = button('next', 'とじる', finish)
       screen.append(article, side, close)
       this.root.append(screen)
