@@ -179,6 +179,11 @@ export class App {
         },
         onUnpick: (base) => {
           entry.picks = entry.picks.filter((b) => b !== base)
+          // Drop the card only if this news made it and it was never reviewed or picked on another day.
+          const id = `word:${base}`
+          const card = this.srs.toJSON()[id]
+          const pickedElsewhere = Object.entries(this.save.news ?? {}).some(([d, n]) => d !== key && n.picks.includes(base))
+          if (card && card.example.questId === news.news.id && card.card.reps === 0 && !pickedElsewhere) this.srs.remove(id)
           void this.persist()
         },
         onClose: () => {},

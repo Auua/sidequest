@@ -113,6 +113,8 @@ export class Hud {
   setNews(available: boolean, read: boolean): void {
     this.newsBtn.hidden = !available
     this.newsBtn.classList.toggle('unread', available && !read)
+    if (available && !read) this.newsBtn.setAttribute('aria-label', '今日のニュース（未読）')
+    else this.newsBtn.removeAttribute('aria-label')
   }
 
   /** A Japanese message under the HUD bar that stays until closed (save problems, failed loads). */

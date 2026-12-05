@@ -33,6 +33,12 @@ export class Srs {
     return true
   }
 
+  remove(id: string): boolean {
+    if (!(id in this.items)) return false
+    delete this.items[id]
+    return true
+  }
+
   has(id: string): boolean {
     return id in this.items
   }

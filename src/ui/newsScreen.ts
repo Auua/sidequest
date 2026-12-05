@@ -94,13 +94,19 @@ export class NewsScreen {
       side.append(this.list)
       this.renderNotes()
 
-      const close = button('next', 'とじる', () => {
+      const onKey = (e: KeyboardEvent): void => {
+        if (e.key === 'Escape') finish()
+      }
+      const finish = (): void => {
+        document.removeEventListener('keydown', onKey)
         this.closePopup?.()
         this.closePopup = undefined
         screen.remove()
         deps.onClose()
         resolve()
-      })
+      }
+      document.addEventListener('keydown', onKey)
+      const close = button('next', 'とじる', finish)
       screen.append(article, side, close)
       this.root.append(screen)
       screen.focus()
