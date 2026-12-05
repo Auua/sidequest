@@ -151,14 +151,22 @@ describe('day5-bonenkai-signup playthrough', () => {
   it.each([
     ['pass_intro', '部長から伝言を預かっています'],
     ['pass_intro', 'あの、部長に伝言を頼まれました'],
+    ['pass_intro', '部長から伝言を預かりました'],
+    ['pass_attend', '出席するそうですよ'],
+    ['pass_attend', '部長は出席とのことです'],
     ['pass_attend', '部長は出席するって言ってました'],
     ['pass_attend', '部長も忘年会に参加されるそうです'],
     ['pass_attend', '出席するとおっしゃっていました'],
     ['pass_attend', 'ぶちょうはこられるそうです'], // 来られる read こられる (readings pin)
     ['pass_fee', '会費は4000円でいいって言ってました'],
-    ['pass_fee', '部長が会費は四千円でいいそうです'],
+    ['pass_fee', '会費は四千円でいいそうです'],
+    ['pass_fee', '部長が、会費は四千円でいいと言っていました'],
+    ['pass_fee', 'あと、会費は4,000円で大丈夫だそうです'],
     ['pass_fee', '今年は会社から補助が出るので、会費は4,000円でいいそうです'],
     ['pass_fee_amount', '4,000円です'],
+    ['pass_fee_amount', '4千円です'],
+    ['pass_fee_amount', 'よんせんえんでいいそうです'],
+    ['ask_relay', 'かしこまりました。お伝えしますね'],
     ['ask_relay', 'わかりました。伝えておきます'],
     ['ask_relay', 'はい、部長にお伝えしておきます'],
     ['ask_relay', '了解です。戻ったら伝えます'],
@@ -172,6 +180,8 @@ describe('day5-bonenkai-signup playthrough', () => {
     ['pass_attend', '出席します'],
     ['pass_fee', 'はい'],
     ['pass_fee', '5,000円でいいと言っていました'],
+    ['pass_fee', '部長が会費は4,000円でいいそうです'], // subject + hearsay: not natural, not in the grids
+    ['pass_fee_amount', '部長が4,000円だそうです'],
     ['ask_relay', 'はい'],
     ['ask_relay', 'わかりました'],
   ])('%s rejects %s', (id, answer) => {
