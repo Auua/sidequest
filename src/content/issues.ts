@@ -194,7 +194,7 @@ export function checkNews(news: CompiledNews): NodeIssue[] {
   return issues
 }
 
-/** A news item needs a day file with the same number, and only one item per day. */
+/** A news item needs a day file with the same number (one item per day is checked in the pipeline). */
 export function checkNewsDay(day: number, dayNumbers: Set<number>, file: string): Issue[] {
   const questId = `news-day${day}`
   return dayNumbers.has(day) ? [] : [{ level: 'error', questId, message: `no day file for day ${day} (${file})` }]
