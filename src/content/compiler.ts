@@ -203,7 +203,7 @@ function compileNode(n: NodeSource, tc: TextCompiler): CompiledNode {
   }
   switch (n.type) {
     case 'line':
-      return { type: 'line', ...spoken, style: n.style, text: tc.rich(n.text), next: n.next }
+      return { type: 'line', ...spoken, style: n.style, ...(n.backdrop ? { backdrop: n.backdrop } : {}), text: tc.rich(n.text), next: n.next }
     case 'input':
       return {
         type: 'input',

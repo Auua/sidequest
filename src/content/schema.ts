@@ -117,10 +117,15 @@ const spoken = {
   variants: z.array(VariantSchema).optional(),
 }
 
+/** Id of a place in content/places.yaml. */
+const placeId = z.string().regex(/^[a-z0-9-]+$/)
+
 const LineNode = z.object({
   type: z.literal('line'),
   ...spoken,
   style: z.enum(['speech', 'document']).default('speech'),
+  /** A place id from content/places.yaml: from this node on, the scene's backdrop switches to it. */
+  backdrop: placeId.optional(),
   text: z.string().min(1),
   next: nodeId,
 })
@@ -200,7 +205,8 @@ export const QuestSchema = z.object({
 
 export const TimeOfDay = z.enum(['朝', '昼', '夕方', '夜'])
 
-const QuestSlot = z.object({ quest: z.string().min(1), location: z.string().min(1), time: TimeOfDay }).strict()
+/** `away`: the quest happens at this place (a places.yaml id); it is started from the station. */
+const QuestSlot = z.object({ quest: z.string().min(1), location: z.string().min(1), time: TimeOfDay, away: placeId.optional() }).strict()
 const ReviewSlot = z.object({ review: z.literal(true), location: z.string().min(1), time: TimeOfDay }).strict()
 
 const isRealDate = (s: string): boolean => {
@@ -218,8 +224,20 @@ export const DaySchema = z.object({
     .refine(isRealDate, 'not a real calendar date')
     .optional(),
   weekday: z.enum(['月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日', '日曜日']).optional(),
-  slots: z.array(z.union([QuestSlot, ReviewSlot])).min(1),
+  slots: z
+    .array(z.union([QuestSlot, ReviewSlot]))
+    .min(1)
+    .superRefine((slots, ctx) => {
+      slots.forEach((s, i) => {
+        if ('away' in s && s.away !== undefined && s.location !== 'station') {
+          ctx.addIssue({ code: 'custom', path: [i, 'location'], message: `an away slot must have location: station (got "${s.location}")` })
+        }
+      })
+    }),
 })
+
+export const PlacesSchema = z.object({ places: z.record(placeId, z.object({ name: z.string().min(1) }).strict()) }).strict()
+export type PlacesSource = z.infer<typeof PlacesSchema>
 
 export const GrammarSchema = z.object({
   id: z.string().regex(/^g-[a-z0-9-]+$/),
@@ -259,5 +277,6 @@ function parseWith<T>(schema: z.ZodType<T>, text: string, what: string): T {
 
 export const parseQuestYaml = (text: string): QuestSource => parseWith(QuestSchema, text, 'quest')
 export const parseDayYaml = (text: string): DaySource => parseWith(DaySchema, text, 'day')
+export const parsePlacesYaml = (text: string): PlacesSource => parseWith(PlacesSchema, text, 'places')
 export const parseGrammarYaml = (text: string): GrammarSource => parseWith(GrammarSchema, text, 'grammar note')
 export const parseCharactersYaml = (text: string): CharactersSource => parseWith(CharactersSchema, text, 'characters')

@@ -30,6 +30,8 @@ export type DialogueDeps = {
   onTapWord: (t: Token, sentence: RichText, en: string) => void
   /** Display name for a node's speaker (character id → name). Default: as written. */
   speakerName?: (speaker: string) => string
+  /** A line node switched the scene's backdrop to this place id. */
+  onBackdrop?: (placeId: string) => void
   /** Source of the static body SVGs. Default: fetch from public/assets/body. */
   loadSvg?: (map: BodyMap) => Promise<string>
 }
@@ -151,6 +153,7 @@ export class DialogueController {
     const seq = ++this.renderSeq
     const v = this.r.view()
     if (v.kind === 'end') return this.end()
+    if (v.kind === 'line' && v.backdrop) this.deps.onBackdrop?.(v.backdrop)
     this.nodeTeach = 'nodeId' in v ? this.r.teachIdsOf(v.nodeId) : []
     const panel = this.panel!
     panel.replaceChildren()

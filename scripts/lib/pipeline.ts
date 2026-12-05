@@ -2,12 +2,13 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { compileDay, compileGrammar, compileQuest, type CompileCtx, type CompileResult } from '../../src/content/compiler'
-import { allTexts, checkDay, parseTatoebaTsv } from '../../src/content/issues'
+import { allTexts, checkBackdrops, checkDay, parseTatoebaTsv } from '../../src/content/issues'
 import type { CompiledDay, CompiledGrammar, Issue, QuestDict } from '../../src/content/compiled'
 import {
   parseCharactersYaml,
   parseDayYaml,
   parseGrammarYaml,
+  parsePlacesYaml,
   parseQuestYaml,
   type CharactersSource,
   type GrammarSource,
@@ -30,6 +31,8 @@ export type ContentBuild = {
   /** Dictionary entries for the grammar notes' example sentences. */
   grammarDict: QuestDict
   characters: CharactersSource
+  /** places.yaml: place id → name (empty when the file is missing). */
+  places: Record<string, { name: string }>
   /** Teach id (`grammar:<id>` or `word:<base>`) to vault id; empty when the vault is off. */
   vaultLinks: Record<string, string>
   vaultOn: boolean
@@ -98,6 +101,9 @@ function vaultWords(vault: VaultIndex, r: CompileResult, links: Record<string, s
 export async function buildContent(root = CONTENT, makeCtx: CtxLoader = loadCtx, vault: VaultIndex | null = null): Promise<ContentBuild> {
   const issues: Issue[] = []
   const characters = parseCharactersYaml(readFileSync(join(root, 'characters.yaml'), 'utf8'))
+  const placesFile = join(root, 'places.yaml')
+  const places = existsSync(placesFile) ? (parseAll([placesFile], parsePlacesYaml, issues)[0]?.value.places ?? {}) : {}
+  const placeIds = new Set(Object.keys(places))
   const questSrcs = parseAll(yamlFiles(join(root, 'quests'), true), parseQuestYaml, issues)
   const daySrcs = parseAll(yamlFiles(join(root, 'days'), false), parseDayYaml, issues)
   const grammarSrcs = parseAll(yamlFiles(join(root, 'grammar'), false), parseGrammarYaml, issues)
@@ -126,6 +132,7 @@ export async function buildContent(root = CONTENT, makeCtx: CtxLoader = loadCtx,
       continue
     }
     questProfiles.set(src.id, src.profiles)
+    issues.push(...checkBackdrops(src, placeIds))
     const byProfile = new Map<Profile, CompileResult>()
     for (const p of src.profiles) {
       const r = compileQuest(src, ctx!, p)
@@ -138,12 +145,12 @@ export async function buildContent(root = CONTENT, makeCtx: CtxLoader = loadCtx,
 
   const days: CompiledDay[] = []
   for (const { value: day } of daySrcs) {
-    issues.push(...checkDay(day, new Set(questProfiles.keys())))
+    issues.push(...checkDay(day, new Set(questProfiles.keys()), placeIds))
     days.push(compileDay(day, questProfiles))
   }
 
   const { grammar, dict: grammarDict } = ctx ? compileGrammar(notes, ctx) : { grammar: {}, dict: {} }
-  return { quests, days, grammar, grammarDict, characters, vaultLinks, vaultOn: vault !== null, issues }
+  return { quests, days, grammar, grammarDict, characters, places, vaultLinks, vaultOn: vault !== null, issues }
 }
 
 /** One line per issue; an issue repeated for several profiles is printed once with all of them. */

@@ -63,7 +63,7 @@ export type CompiledOption = {
 }
 
 export type CompiledNode =
-  | ({ type: 'line'; style: 'speech' | 'document'; text: RichText; next: string } & Spoken)
+  | ({ type: 'line'; style: 'speech' | 'document'; backdrop?: string; text: RichText; next: string } & Spoken)
   | ({ type: 'input'; text: RichText; accept: CompiledAnswer[]; acceptSrc?: AcceptEntry[]; next: string; branches?: CompiledInputBranch[] } & Spoken)
   | ({ type: 'point'; map: 'body-front' | 'body-back'; text: RichText; /** body-region ids */ accept: string[]; next: string } & Spoken)
   | ({ type: 'choice'; text?: RichText; options: CompiledOption[] } & Spoken)
