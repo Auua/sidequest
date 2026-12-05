@@ -3,7 +3,7 @@
 // promised_to_cook (day1-line) ハルト comes over, helps or watches, and they eat; with nikujaga_salty (day1-cooking)
 // she is careful with the soy sauce and he jokes about it. Without the promise she cooks for herself and invites
 // him on LINE.
-// Carry-over from earlier days: レシピ, 調味料, 弱火, 箸置き and ほくほく (day1-cooking), 約束 (day1-line) and the
+// Carry-over from earlier days: レシピ, 調味料, 弱火, 味見 (salty path) and ほくほく (day1-cooking), 約束 (day1-line) and the
 // grammar g-mae-ni (day2) are taught again here.
 import { readFileSync } from 'node:fs'
 import { beforeAll, describe, expect, it } from 'vitest'
@@ -93,7 +93,7 @@ describe('day7-nikujaga playthrough', () => {
       expect.arrayContaining([
         'word:レシピ', // carried over from day1-cooking
         'word:調味料', // carried over from day1-cooking
-        'word:箸置き', // carried over from day1-cooking
+        'word:弱火', // carried over from day1-cooking
         'word:落とし蓋', // from day7-100yen
         'word:手伝う',
         'grammar:g-nagara',
@@ -199,6 +199,17 @@ describe('day7-nikujaga playthrough', () => {
     ['gochiso', 'よかった'],
     ['gochiso', 'うん、また作るね'],
     ['gochiso', 'お口に合ってよかった'],
+    ['gochiso', 'ごちそうさまでした'],
+    ['gochiso', 'うん、私もごちそうさま'],
+    ['gochiso', 'ごちそうさまでした、また作るね'],
+    ['gochiso', 'うん、また作るよ'],
+    ['gochiso', 'どういたしまして'],
+    ['gochiso', 'もちろん'],
+    ['welcome', '寒かったね、上がってください'],
+    ['welcome', 'お疲れさま、どうぞ中へ'],
+    ['soy', '大さじ３杯です'],
+    ['soy', 'しょうゆは大さじ３だって'],
+    ['soy', 'しょうゆを大さじ３入れる'],
   ])('%s accepts %s', (id, answer) => {
     expect(start(id).submit(answer)).toEqual({ correct: true })
   })
