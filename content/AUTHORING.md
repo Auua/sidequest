@@ -97,3 +97,5 @@ Found in the Stage 2 reviews; these add to the rules above.
 ## News items
 
 `content/news/dayN.yaml`: `day`, `headline`, `text` (3 to 6 sentences, split after 。！？), `en`, `source: authored`, `review`, and optional `readings:` / `senses:` like a quest. `{player}` is not allowed. It needs a matching `content/days/dayN.yaml`. News teaches nothing by itself (no `teach`). Review it with `npm run export-review news-dayN`.
+
+Numbers with irregular readings (4時 よじ, 9時 くじ, 1日 ついたち, 2–10日, 14日, 20日 はつか, 24日, 1個 いっこ, 6個 ろっこ, 8個 はっこ, 10個 じゅっこ) are written in kanji/kana or get a `readings:` pin.
