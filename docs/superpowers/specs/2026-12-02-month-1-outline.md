@@ -48,8 +48,8 @@ Day N's date = 29 November + N. Types: **C** choices, **T** typed, **D** reading
 | 7 | Sun 6 Dec | イルミネーション点灯 — the station illuminations are lit (good news) | `day7-100yen` 100円ショップ 昼: hunting for kitchen things, 〜用 (C T) · `day7-nikujaga` home 夕方: cooking 肉じゃが for ハルト as promised (C T D) · `day7-mama-line` home 夜: family LINE, 母 checks on her (P) | V辞書形/Vた形/Nの＋とおりに · V(ます-vartalo)ながら | `promised_to_cook`, `nikujaga_salty` (day 1); recipe verbs (day 1 cooking) |
 
 *(My call)* Branches from Day 1:
-- `aquarium_date` not set → day 6's date is an illuminations walk (same slots, different scene).
-- `aquarium_date` and `weekend_busy` → ハルト already said 来週末 on Day 2, so day 6 is a short evening at the illuminations and the aquarium moves to **day 14 (Sun 13 Dec)**, replacing `day14-clothes` (the coat moves to day 20's shopping). Day 5's LINE plans whichever comes first.
+- `aquarium_date` not set → day 6's date is the zoo (same slots, different scene).
+- `aquarium_date` and `weekend_busy` → ハルト already said 来週末 on Day 2, so day 6 is a trip to the zoo to see the panda cub (the day-6 news) and the aquarium moves to **day 14 (Sun 13 Dec)**, replacing `day14-clothes` (the coat moves to day 20's shopping). Day 5's LINE plans whichever comes first.
 - `promised_to_cook` not set → day 7 is cooking 肉じゃが for herself and inviting ハルト next time (same grammar).
 
 ### Week 2 — 7–13 December: a release, a new junior, a cold
