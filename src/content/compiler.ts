@@ -8,6 +8,7 @@ import type {
   CompiledDay,
   CompiledGrammar,
   CompiledHints,
+  CompiledNews,
   CompiledNode,
   CompiledQuest,
   DictEntry,
@@ -16,7 +17,7 @@ import type {
   RichText,
   Token,
 } from './compiled'
-import { checkQuest } from './issues'
+import { checkNews, checkQuest } from './issues'
 import {
   BODY_REGIONS,
   expandAccept,
@@ -26,10 +27,12 @@ import {
   type DaySource,
   type GrammarSource,
   type HintsSource,
+  type NewsSource,
   type NodeSource,
   type Profile,
   type QuestSource,
   type SensePin,
+  newsId,
 } from './schema'
 
 export type CompileCtx = {
@@ -280,4 +283,27 @@ export function compileGrammar(notes: GrammarSource[], ctx: CompileCtx): { gramm
   const tc = new TextCompiler(ctx, {})
   for (const g of notes) grammar[g.id] = { ...g, exampleTexts: g.examples.map((e) => tc.rich(e.ja)) }
   return { grammar, dict: tc.dict }
+}
+
+// ── News ───────────────────────────────────────────────────────────────────
+
+/** Splits after each 。！？ (keeping it); line breaks and surrounding space are dropped. */
+export function splitSentences(text: string): string[] {
+  return (text.replace(/\s+/g, ' ').trim().match(/[^。！？]+[。！？]*/g) ?? []).map((s) => s.trim()).filter(Boolean)
+}
+
+/** Compiles one news item with the same text compiler as quests; `dict` holds the entries its tokens link to. */
+export function compileNews(src: NewsSource, ctx: CompileCtx): { news: CompiledNews; dict: QuestDict; issues: Issue[] } {
+  const tc = new TextCompiler(ctx, src.readings, src.senses)
+  const id = newsId(src.day)
+  const news: CompiledNews = {
+    id,
+    day: src.day,
+    headline: tc.rich(src.headline),
+    sentences: splitSentences(src.text).map((s) => tc.rich(s)),
+    en: src.en,
+    review: src.review,
+  }
+  const issues = [...checkNews(news), ...checkPins(src.senses, tc, ctx.dict)].map((i) => ({ ...i, questId: id }))
+  return { news, dict: tc.dict, issues }
 }

@@ -1,5 +1,5 @@
 // Build-time validation of quests and days.
-import type { CompiledNode, CompiledQuest, Issue, RichText, Token } from './compiled'
+import type { CompiledNews, CompiledNode, CompiledQuest, Issue, RichText, Token } from './compiled'
 import type { CompileCtx, NodeIssue } from './compiler'
 import type { DaySource, NodeSource, QuestSource } from './schema'
 
@@ -176,4 +176,26 @@ export function checkBackdrops(src: QuestSource, placeIds: Set<string>): Issue[]
       ? [{ level: 'error', questId: src.id, nodeId, message: `unknown place "${n.backdrop}" (backdrop)` }]
       : [],
   )
+}
+
+const NEWS_SENTENCES = { min: 3, max: 6 }
+
+/** Token problems (missing reading, word not in the dictionary) and the sentence count of one news item. */
+export function checkNews(news: CompiledNews): NodeIssue[] {
+  const issues: NodeIssue[] = []
+  const n = news.sentences.length
+  if (n < NEWS_SENTENCES.min || n > NEWS_SENTENCES.max) {
+    issues.push({ level: 'warning', message: `${n} sentence(s); news items are ${NEWS_SENTENCES.min} to ${NEWS_SENTENCES.max}` })
+  }
+  for (const t of [news.headline, ...news.sentences].flatMap((r) => r.tokens)) {
+    const i = tokenIssue(t)
+    if (i && !issues.some((x) => x.message === i.message)) issues.push(i)
+  }
+  return issues
+}
+
+/** A news item needs a day file with the same number, and only one item per day. */
+export function checkNewsDay(day: number, dayNumbers: Set<number>, file: string): Issue[] {
+  const questId = `news-day${day}`
+  return dayNumbers.has(day) ? [] : [{ level: 'error', questId, message: `no day file for day ${day} (${file})` }]
 }

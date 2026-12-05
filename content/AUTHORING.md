@@ -93,3 +93,7 @@ Found in the Stage 2 reviews; these add to the rules above.
 - Trace every branch for continuity: a later question must not offer what an earlier line on that path rules out.
 - After one decline, a loop offers only the remaining options.
 - Use accept grids for prefix × core instead of hand-expanding.
+
+## News items
+
+`content/news/dayN.yaml`: `day`, `headline`, `text` (3 to 6 sentences, split after 。！？), `en`, `source: authored`, `review`, and optional `readings:` / `senses:` like a quest. `{player}` is not allowed. It needs a matching `content/days/dayN.yaml`. News teaches nothing by itself (no `teach`). Review it with `npm run export-review news-dayN`.

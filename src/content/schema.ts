@@ -236,6 +236,22 @@ export const DaySchema = z.object({
     }),
 })
 
+/** A short news item shown on a day (content/news/dayN.yaml). It teaches nothing by itself, so there is no `teach`. */
+export const NewsSchema = z
+  .object({
+    day: z.number().int().positive(),
+    headline: z.string().min(1).refine(noPlayerName, 'news text cannot contain {player}'),
+    text: z.string().min(1).refine(noPlayerName, 'news text cannot contain {player}'),
+    en: z.string().min(1),
+    source: z.literal('authored'),
+    review: z.enum(['unreviewed', 'ai-checked', 'human-reviewed']),
+    readings: z.record(z.string(), z.string().regex(/^[ぁ-ゟー]+$/)).default({}),
+    senses: z.record(z.string(), SensePinSchema).default({}),
+  })
+  .strict()
+
+export const newsId = (day: number): string => `news-day${day}`
+
 export const PlacesSchema = z.object({ places: z.record(placeId, z.object({ name: z.string().min(1) }).strict()) }).strict()
 export type PlacesSource = z.infer<typeof PlacesSchema>
 
@@ -264,6 +280,7 @@ export type ConditionSource = z.infer<typeof ConditionSchema>
 export type NodeSource = z.infer<typeof NodeSchema>
 export type QuestSource = z.infer<typeof QuestSchema>
 export type DaySource = z.infer<typeof DaySchema>
+export type NewsSource = z.infer<typeof NewsSchema>
 export type GrammarSource = z.infer<typeof GrammarSchema>
 export type CharactersSource = z.infer<typeof CharactersSchema>
 export type Character = z.infer<typeof CharacterSchema>
@@ -279,4 +296,5 @@ export const parseQuestYaml = (text: string): QuestSource => parseWith(QuestSche
 export const parseDayYaml = (text: string): DaySource => parseWith(DaySchema, text, 'day')
 export const parsePlacesYaml = (text: string): PlacesSource => parseWith(PlacesSchema, text, 'places')
 export const parseGrammarYaml = (text: string): GrammarSource => parseWith(GrammarSchema, text, 'grammar note')
+export const parseNewsYaml = (text: string): NewsSource => parseWith(NewsSchema, text, 'news item')
 export const parseCharactersYaml = (text: string): CharactersSource => parseWith(CharactersSchema, text, 'characters')
