@@ -575,6 +575,7 @@ describe('HUD', () => {
       Object.assign(URL, { createObjectURL: orig.c, revokeObjectURL: orig.r })
     }
   })
+})
 
 describe('App news', () => {
   const newsBtn = (hud: HTMLElement) => hud.querySelector<HTMLButtonElement>('.hud-news')!
@@ -625,6 +626,57 @@ describe('App news', () => {
     await vi.waitFor(async () => expect((await loadSave()).news?.['1']?.picks).toEqual(['猫']))
     expect((await loadSave()).srs['word:猫']).toBeUndefined()
   })
-})
-
+  async function pickAndUnpick(els: ReturnType<typeof mount>, beforePick?: () => Promise<void>) {
+    await beforePick?.()
+    newsBtn(els.hud).click()
+    await vi.waitFor(() => expect(els.ui.querySelector('.news-screen')).not.toBeNull())
+    ;(els.ui.querySelector('.word') as HTMLElement).click()
+    ;[...document.querySelectorAll<HTMLButtonElement>('.word-popup button')].find((b) => b.textContent === 'メモに追加')!.click()
+    ;(els.ui.querySelector('.news-note button') as HTMLButtonElement).click()
+    click(els.ui, 'とじる')
+    await vi.waitFor(async () => expect((await loadSave()).news?.['1']?.read).toBe(true))
+    return loadSave()
+  }
+  it('× on a fresh pick removes its untouched card', async () => {
+    newsData = newsFile
+    await seed()
+    const { app, els } = make()
+    await app.start()
+    const save = await pickAndUnpick(els)
+    expect(save.srs['word:猫']).toBeUndefined()
+    expect(save.news?.['1']?.picks).toEqual([])
+  })
+  async function seedCard(questId: string, grade: boolean) {
+    await seed()
+    const cur = await loadSave()
+    const srs = new Srs()
+    srs.add({ id: 'word:猫', kind: 'word', label: '猫', meaning: 'cat', example: { questId, text: { raw: '猫', tokens: [] }, en: '' } })
+    if (grade) srs.grade('word:猫', 3)
+    cur.srs = srs.toJSON()
+    await writeSave(cur)
+  }
+  it('× keeps a news card that was already reviewed (reps > 0)', async () => {
+    newsData = newsFile
+    await seedCard('news-day1', true)
+    const { app, els } = make()
+    await app.start()
+    expect((await pickAndUnpick(els)).srs['word:猫']).toBeDefined()
+  })
+  it('× keeps a card that came from a quest before the pick', async () => {
+    newsData = newsFile
+    await seedCard('app-a', false)
+    const { app, els } = make()
+    await app.start()
+    expect((await pickAndUnpick(els)).srs['word:猫']?.example.questId).toBe('app-a')
+  })
+  it('Escape closes the news screen', async () => {
+    newsData = newsFile
+    await seed()
+    const { app, els } = make()
+    await app.start()
+    newsBtn(els.hud).click()
+    await vi.waitFor(() => expect(els.ui.querySelector('.news-screen')).not.toBeNull())
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }))
+    await vi.waitFor(() => expect(els.ui.querySelector('.news-screen')).toBeNull())
+  })
 })
