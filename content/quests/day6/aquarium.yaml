@@ -1,0 +1,513 @@
+# Day 6, 昼, away from the station (Saturday 5 December): the outing planned in day5-aquarium-plan, after day6-train
+# (f-m, ハルト). They took the 港行き train from 中央駅 and arrive a little after 11時 on a very cold 寒波 day.
+# Branch at the start on day6_plan (day5-aquarium-plan):
+#   aquarium: 水族館前駅 exit 2, 5 minutes on foot, by the harbour. The tickets ハルト got from his 先輩 (day1-line,
+#     day5) are 招待券, exchanged for 入場券 at the window: the player asks for 大人２枚 (typed). Inside: the big tank,
+#     she tells him what she can see over the crowd (typed: サメが見える…; Nが見える), あそこで泳いでる魚 (イワシ);
+#     the dark jellyfish room (using the flash is the etiquette slip); the penguins' outdoor area by the sea, eyes
+#     closed: what can you hear (typed: 波の音が聞こえる…); which creature was best (typed: N［の中］で何がいちばん;
+#     クラゲ, his favourite too, and the others both count and branch to さっき見たクラゲ).
+#   zoo: the first line sets `backdrop: zoo`. 動物園前駅 exit 1, 3 minutes on foot; buying 大人２枚 at the window
+#     (typed); the panda-cub queue (30 minutes, keep walking past the cub, no flash: the day-6 news says 10–15時);
+#     キリンが見える over the crowd (typed), ゾウの鳴き声が聞こえる; the cub climbing a tree; stopping for photos is the
+#     etiquette slip; which animal was cutest (typed; パンダ/赤ちゃん and the others branch to 木に登ってた赤ちゃん).
+# Shared end: ハルト is chilled and suggests a warm dinner at いつものファミレス tonight (day6-aquarium-dinner, 夜).
+# Casual couple speech as in day5-aquarium-plan / day6-train: ハルト uses 俺, 〜な, 〜ぜ, 〜わ; the player answers casually;
+# window staff and the zoo attendant use 接客敬語.
+# Grammar picked with `npm run vault-suggest` (the brief's three targets, all vault status shaky, unused before; new
+# notes, linked):
+#   g-mieru-kikoeru (Nが見える／Nが聞こえる: サメが見える, 波の音が聞こえる, キリンが二頭見える)
+#   g-ichiban       (N［の中］で疑問詞がいちばんadj: 今日見た生き物の中で、何がいちばんよかった？)
+#   g-kankeisetsu   (関係節: あそこで泳いでる魚, さっき見たクラゲ, ペンギンのいる広場, 木に登ってた赤ちゃん)
+# Reads: day6_plan (day5-aquarium-plan).
+# Carried over: 水族館 (day1-line, day5-aquarium-plan), 動物園 and 赤ちゃん (day5-aquarium-plan), 並ぶ (day1-konbini,
+#   day1-super, day4-konbini-oden), taught again here.
+# Etiquette points: aquarium: many aquariums ask visitors not to use the flash (signs say フラッシュ撮影はご遠慮ください);
+#   zoo: in the queue for a popular animal, staff ask people to keep moving (立ち止まらずに).
+# Flags: none set.
+# validate warnings kept: "ハルト" (the partner's name in the hints; names have no JMdict entry), the station names
+# 水族館前駅／動物園前駅 and the exits ２番出口／１番出口, パンダ舎, the counted forms ２名様, 二頭／２頭, ３０分後 and the price
+# １，２００円 (merged so they read as one word; JMdict has no entries for them). Furigana is correct for all of them
+# (checked in the export); none is a teach word.
+id: day6-aquarium
+title: 昼・水族館で
+review: ai-checked
+profiles: [f-m]
+start: plan
+readings:
+  # kuromoji splits these; merge them so the popup and review card show the whole word.
+  水族館前駅: すいぞくかんまええき
+  動物園前駅: どうぶつえんまええき
+  動物園: どうぶつえん
+  ２番出口: にばんでぐち
+  １番出口: いちばんでぐち
+  招待券: しょうたいけん
+  入場券: にゅうじょうけん
+  入園券: にゅうえんけん
+  パンダ舎: ぱんだしゃ
+  最後尾: さいこうび
+  鳴き声: なきごえ
+  生き物: いきもの
+  貼り紙: はりがみ
+  引き換える: ひきかえる
+  # numbers: kuromoji reads digits one by one; give each its full reading.
+  ５分: ごふん
+  ３分: さんぷん
+  ２枚: にまい
+  ２名様: にめいさま
+  何名様: なんめいさま   # read なにめいさま otherwise
+  ２人: ふたり           # typed answers (大人２人です): read ににん otherwise
+  二人: ふたり
+  ３０分: さんじゅっぷん
+  ３０分後: さんじゅっぷんご
+  １，２００円: せんにひゃくえん
+  二頭: にとう
+  柵: さく               # read しがらみ otherwise
+  間: あいだ             # 人の間を通って: read ま otherwise (ai-review 2026-12-05 #1)
+  方: かた               # ご覧になる方: read ほう otherwise (ai-review 2026-12-05 #2)
+  ２頭: にとう
+senses:
+  # The sense each teach word has in this scene (JMdict id, sense counted from 1); see AUTHORING "Readings and the dictionary".
+  最後尾: 2134380                       # kuromoji splits 最後＋尾; "end (of a line)"
+  遠慮: { id: 1178450, sense: 2 }       # ご遠慮ください: "refraining", not "reserve, modesty"
+  貼り紙: { id: 1427820, sense: 2 }     # そこの貼り紙に…書いてある: "notice, poster", not "paper patch"
+nodes:
+  plan:
+    type: branch
+    if: { flag: day6_plan, equals: aquarium }
+    then: aq_arrive
+    else: zoo_arrive
+
+  # ---------------------------------------------------------------- aquarium
+  aq_arrive:
+    type: line
+    text: 水族館前駅の２番出口から５分歩いて、港のそばの水族館に着いた。ハルトが先輩にもらったチケットは招待券で、入口の横の窓口で入場券に引き換えるらしい。
+    source: authored
+    hints:
+      ja: 駅から５分歩いて、海の近くにある水族館に着きました。ハルトのチケットは「招待券」なので、窓口で入るためのチケットにかえます。
+      note: 「招待券」＝お金を払わないで入れる、招待のチケット。「窓口」＝チケットなどを売ったり、受け付けたりする所。「引き換える」＝あるものを出して、別のものにかえてもらう。
+      en: We walked five minutes from exit 2 of Suizokukan-mae Station and reached the aquarium by the harbour. The tickets Haruto got from his senior are invitation tickets, and it seems you exchange them for admission tickets at the window beside the entrance.
+    teach: { words: [水族館, 招待券, 窓口, 引き換える] }
+    next: aq_ticket
+
+  # The drill is 大人２枚. Handing over the 招待券 with a request to exchange it answers the clerk too.
+  # A bare はい names nothing and is in no list.
+  aq_ticket:
+    type: input
+    speaker: 店員
+    text: いらっしゃいませ。チケットをお求めでしょうか。
+    source: authored
+    hints:
+      ja: 招待券を出して、大人二人分のチケットがほしいと言いましょう。「招待券で、大人２枚お願いします」のように言えます。
+      note: 「お求めでしょうか」＝「買いますか」のとてもていねいな言い方（店の人のことば）。チケットの数は「〜枚」、人の数は「〜人」「〜名」で言います。
+      en: Welcome. Are you buying tickets?
+    accept:
+      - prefix: ['', あの、, すみません、, これで, この招待券で, 招待券で, 招待券なんですが、, いえ、招待券なんですが、, 招待券があるので、]
+        core: [大人２枚お願いします, 大人二枚お願いします, 大人２枚でお願いします, 大人２枚ください, 大人２人です, 大人二人です,
+          大人２名です, 大人２人お願いします, 大人二人お願いします, 大人２名でお願いします, ２枚お願いします, 二枚お願いします,
+          ２人です, 二人です, ２人お願いします]
+      - prefix: ['', あの、, すみません、]
+        core: [招待券の引き換えをお願いします, 招待券の引き換えお願いします, これ、引き換えお願いします, これ、引き換えてもらえますか,
+          招待券を引き換えてください, 招待券を引き換えたいんですが, この招待券、使えますか, 招待券２枚です]
+    next: aq_ticket_ok
+
+  aq_ticket_ok:
+    type: line
+    speaker: 店員
+    text: ありがとうございます。招待券２枚で、大人２名様ですね。こちらが入場券でございます。ごゆっくりどうぞ。
+    source: authored
+    hints:
+      ja: 招待券２枚で、大人二人が入れます。これが入るためのチケットです。ゆっくり楽しんでください。
+      note: 「〜名様」＝人の数のていねいな言い方（店の人がお客さんに使います）。「入場券」＝中に入るためのチケット。「ごゆっくりどうぞ」＝ゆっくり楽しんでください、というあいさつ。
+      en: Thank you. Two invitation tickets, so two adults. Here are your admission tickets. Enjoy your visit.
+    teach: { words: [入場券] }
+    next: aq_tank
+
+  aq_tank:
+    type: line
+    text: 中に入ると、目の前に大きな水槽があった。人の間を通って水槽のすぐ前まで行くと、大きなエイとサメ、それから銀色の小さな魚の群れが見える。
+    source: authored
+    hints:
+      ja: 中には大きな水槽がありました。前まで行くと、エイとサメと、たくさんの小さい魚が見えます。
+      note: 「水槽」＝魚などを入れて見せる、水の入ったガラスの入れ物。「群れ」＝たくさんの魚や動物が集まったもの。「〜が見える」＝見ようとしなくても、目に入る。
+      en: Inside, a huge tank stood right in front of us. When I made my way between people to the front of the tank, I could see a big ray and sharks, and a school of small silver fish.
+    teach: { words: [水槽, 群れ], grammar: [g-mieru-kikoeru] }
+    next: aq_see
+
+  # Anything the tank line shows counts (サメ, エイ, the fish / their school, イワシ). A bare 見える or うん names nothing.
+  aq_see:
+    type: input
+    speaker: partner
+    text: 人が多くて、後ろからだとよく見えないな。前から何が見える？
+    source: authored
+    hints:
+      ja: 水槽の前から見えるものを、ハルトに教えましょう。「サメが見える」「エイが見える」のように言います。
+      note: 「よく見えない」＝人が多くて、目に入らない。見えるものは「が」で言います（サメが見える）。「〜がいる」と言ってもいいです。
+      en: It's so crowded I can't really see from back here. What can you see from the front?
+    accept:
+      - prefix: [サメ, エイ, 大きなエイ, 大きいエイ, イワシ, 魚, 魚の群れ, 小さな魚の群れ, 小さい魚の群れ, 銀色の魚, 銀色の魚の群れ,
+          エイとサメ, サメとエイ, 大きなエイとサメ]
+        core: [が見える, が見えるよ, が見えます, がいる, がいるよ, が泳いでる, が泳いでるよ, が泳いでいる]
+      - prefix: [あ、, えっと、, うん、]
+        core: [サメが見える, エイが見える, 大きなエイが見える, 魚の群れが見える, エイとサメが見える, サメがいる, エイがいる]
+      - サメ
+      - エイ
+      - 大きなエイ
+      - 魚の群れ
+      - エイとサメ
+      - サメとエイ
+    next: aq_fish
+
+  aq_fish:
+    type: line
+    speaker: partner
+    text: お、見えた。あそこで泳いでる銀色の魚、イワシだって。すげえ数だな。
+    source: authored
+    hints:
+      ja: ハルトにも見えました。向こうで泳いでいる銀色の魚は、イワシだそうです。とても多いです。
+      note: 「あそこで泳いでる魚」＝あそこで泳いでいる魚。文（あそこで泳いでいる）が名詞（魚）を説明しています。話し言葉では「〜ている」が「〜てる」になります。「〜だって」＝〜だそうだ（ここでは水槽の説明に書いてある）。「すげえ」＝「すごい」の男の人のくだけた言い方。
+      en: Oh, now I see it. Those silver fish swimming over there are sardines, it says. That's a crazy number of them.
+    teach: { words: [泳ぐ], grammar: [g-kankeisetsu] }
+    next: aq_jelly
+
+  aq_jelly:
+    type: line
+    text: 次の部屋は暗くて、静かな音楽が聞こえる。青い光の中で、クラゲがゆっくり浮かんでいる。
+    source: authored
+    hints:
+      ja: 次の部屋は暗いです。静かな音楽が流れています。クラゲがゆっくり水の中にいます。
+      note: 「〜が聞こえる」＝聞こうとしなくても、耳に入る。「浮かぶ」＝水や空の中で、下に落ちないでいる。「クラゲ」＝やわらかくて、すきとおった海の生き物。
+      en: The next room is dark, and quiet music is playing. Jellyfish drift slowly in the blue light.
+    teach: { words: [クラゲ, 浮かぶ], grammar: [g-mieru-kikoeru] }
+    next: aq_photo
+
+  aq_photo:
+    type: choice
+    speaker: partner
+    text: きれいだな……。写真、撮っとく？
+    source: authored
+    hints:
+      ja: クラゲがきれいなので、写真を撮るかどうか聞いています。
+      note: 「撮っとく」＝「撮っておく」の話し言葉。今のうちに撮っておこうか、という気持ちです。
+      en: So pretty… Shall we get a photo?
+    options:
+      - text: うん、撮ろう。暗いけど、フラッシュなしでも撮れそう。
+        en: Yeah, let's. It's dark, but I think it'll work without the flash.
+        next: aq_penguin
+      - text: うん！ 暗いから、フラッシュつけて撮ろう。
+        en: Yeah! It's dark, so let's put the flash on.
+        next: aq_flash
+        etiquette:
+          ja: 暗い展示室では、フラッシュを使わないようにお願いしている水族館が多いです。強い光は生き物をおどろかせることがあり、まわりの人の見る楽しみのじゃまにもなります。「フラッシュ撮影はご遠慮ください」という貼り紙もよく見かけます。ルールは館によって違うので、案内を見てみるといいでしょう。
+          en: Many aquariums ask visitors not to use the flash in dark exhibit rooms. A bright flash can startle the animals and spoil the view for the people around you, and signs saying フラッシュ撮影はご遠慮ください ("please refrain from flash photography") are common. Rules differ from place to place, so it's worth checking the signs.
+      - text: 写真はいいや。もう少し、ゆっくり見てたい。
+        en: I'll skip the photo. I'd rather just watch them a bit longer.
+        next: aq_penguin
+
+  aq_flash:
+    type: line
+    speaker: partner
+    text: あ、待って。そこの貼り紙に「フラッシュ撮影はご遠慮ください」って書いてある。フラッシュなしで撮ろうぜ。
+    source: authored
+    hints:
+      ja: 壁の紙に、フラッシュを使って写真を撮らないでくださいと書いてあります。フラッシュを使わないで撮りましょう。
+      note: 「貼り紙」＝壁などにはったお知らせの紙。「撮影」＝写真やビデオを撮ること。「ご遠慮ください」＝「しないでください」のていねいでやわらかい言い方。
+      en: "Oh, wait. The sign there says \"Please refrain from flash photography\". Let's take it without the flash."
+    teach: { words: [貼り紙, 撮影, 遠慮] }
+    next: aq_penguin
+
+  aq_penguin:
+    type: line
+    text: 外に出ると、ペンギンのいる広場だった。柵のすぐ向こうは海で、冷たい風が吹いている。ペンギンたちは、寒さなんて平気な顔で歩いている。
+    source: authored
+    hints:
+      ja: 外にペンギンがいる広場がありました。すぐ近くが海で、風が冷たいです。ペンギンは寒くても大丈夫そうです。
+      note: 「ペンギンのいる広場」＝ペンギンがいる広場。名詞を説明する文の中では、「が」を「の」にできます。「広場」＝広く開いた場所。「平気」＝気にしない、大丈夫。「〜なんて」＝そんなことは何でもない、という気持ち。
+      en: When we went outside, it was the open area where the penguins are. The sea is just beyond the railing, and a cold wind is blowing. The penguins waddle around as if the cold were nothing.
+    teach: { words: [広場, 平気], grammar: [g-kankeisetsu] }
+    next: aq_hear
+
+  # Waves are the intended answer (the sea is right there); the penguins' calls and the wind are also realistic, so
+  # they are accepted too, and his reply (aq_fav) fits all of them. A bare 聞こえる or うん names nothing.
+  aq_hear:
+    type: input
+    speaker: partner
+    text: なあ、ちょっと目、閉じてみて。……何が聞こえる？
+    source: authored
+    hints:
+      ja: 目を閉じて、耳に入ってくる音をハルトに言いましょう。すぐそこは海です。「波の音が聞こえる」のように言えます。
+      note: 「目を閉じる」＝目をつぶる。聞こえるものは「が」で言います（波の音が聞こえる）。「〜の音がする」とも言えます。
+      en: Hey, close your eyes for a second. … What can you hear?
+    accept:
+      - prefix: ['', うーん、, えっと、, あ、]
+        core: [波の音が聞こえる, 波の音が聞こえるよ, 波の音が聞こえます, 波の音, 波の音かな, 波の音がする, 波の音がするよ,
+          海の音が聞こえる, 海の音, 波の音とペンギンの声, 波の音とペンギンの声が聞こえる, 波と風の音が聞こえる,
+          ペンギンの声が聞こえる, ペンギンの鳴き声が聞こえる, ペンギンの声, 風の音が聞こえる, 風の音]
+    next: aq_fav
+
+  # クラゲ (his favourite too) goes to aq_fav_same; every other creature they saw is just as correct and goes to
+  # aq_fav_other. Both name さっき見たクラゲ. A bare うん or いちばん names nothing.
+  aq_fav:
+    type: input
+    speaker: partner
+    text: 波の音も、ペンギンの声も聞こえるな。海のすぐそばって、いいよな。……今日見た生き物の中で、何がいちばんよかった？
+    source: authored
+    hints:
+      ja: 今日見た魚や動物の中で、いちばんよかったものを言いましょう。「クラゲがいちばんよかった」「ペンギンかな」のように答えます。
+      note: 「〜の中で何がいちばん…？」＝三つ以上の中で、いちばんのものを聞く言い方。答えは「（もの）がいちばん…」。「生き物」＝動物や魚など、生きているもの。「波」＝海の水が動いてできる形。
+      en: You can hear the waves and the penguins too. It's nice, being right by the sea. … Of all the creatures we saw today, which did you like best?
+    teach: { words: [波, 生き物], grammar: [g-mieru-kikoeru, g-ichiban] }
+    accept:
+      - prefix: [クラゲ, さっき見たクラゲ, やっぱりクラゲ, 私はクラゲ, うーん、クラゲ, クラゲの部屋, 私はやっぱりクラゲ]
+        core: [がいちばんよかった, が一番よかった, がよかった, かな, がいちばん, が一番, がいちばん好き, が一番好き, が好き,
+          がいちばんきれいだった, が一番きれいだった]
+      - クラゲ
+      - やっぱりクラゲ
+    next: aq_fav_same
+    branches:
+      - accept:
+          - prefix: [ペンギン, やっぱりペンギン, 私はペンギン, うーん、ペンギン, イワシ, イワシの群れ, 魚の群れ, サメ, エイ, 大きなエイ,
+              大きな水槽]
+            core: [がいちばんよかった, が一番よかった, がよかった, かな, がいちばん, が一番, がいちばん好き, が一番好き, が好き]
+          - prefix: [ペンギン, やっぱりペンギン, 私はペンギン]
+            core: [がいちばんかわいかった, が一番かわいかった]
+          - ペンギン
+          - やっぱりペンギン
+          - イワシ
+          - サメ
+          - エイ
+        next: aq_fav_other
+
+  aq_fav_same:
+    type: line
+    speaker: partner
+    text: だよな、俺も。さっき見たクラゲ、ずっと見ていられたもんな。
+    source: authored
+    hints:
+      ja: ハルトも同じです。少し前に見たクラゲは、いつまでも見ていられました。
+      note: 「さっき見たクラゲ」＝少し前に見たクラゲ。「さっき見た」がクラゲを説明しています。「見ていられる」＝ずっと見ていても、あきない。「〜もんな」＝「〜ものな」の話し言葉で、理由を言って同意する時に使います。
+      en: Right? Me too. We could've watched those jellyfish from earlier forever.
+    teach: { grammar: [g-kankeisetsu] }
+    next: out
+
+  aq_fav_other:
+    type: line
+    speaker: partner
+    text: へえ、いいな。俺は、さっき見たクラゲかな。ずっと見ていられたし。
+    source: authored
+    hints:
+      ja: ハルトは、少し前に見たクラゲがいちばんよかったそうです。いつまでも見ていられました。
+      note: 「さっき見たクラゲ」＝少し前に見たクラゲ。「さっき見た」がクラゲを説明しています。「〜かな」＝自分の答えを、やわらかく言う時のことば。
+      en: Oh, nice. For me it'd be those jellyfish from earlier. I could've watched them forever.
+    teach: { grammar: [g-kankeisetsu] }
+    next: out
+
+  # ---------------------------------------------------------------- zoo
+  zoo_arrive:
+    type: line
+    backdrop: zoo
+    text: 動物園前駅の１番出口から３分歩いて、市の動物園に着いた。入口の窓口には、もう人が並んでいる。
+    source: authored
+    hints:
+      ja: 駅から３分歩いて、動物園に着きました。チケットを売る所には、もうたくさんの人がいます。
+      note: 「並ぶ」＝順番を待って、列を作る。「窓口」＝チケットなどを売ったり、受け付けたりする所。
+      en: We walked three minutes from exit 1 of Dobutsuen-mae Station and reached the city zoo. There's already a queue at the ticket window by the entrance.
+    teach: { words: [動物園, 窓口, 並ぶ] }
+    next: zoo_ticket
+
+  # The drill is 大人２枚／大人２人. A bare はい answers nothing.
+  zoo_ticket:
+    type: input
+    speaker: 店員
+    text: いらっしゃいませ。何名様でしょうか。
+    source: authored
+    hints:
+      ja: 大人二人分のチケットがほしいと言いましょう。「大人２枚お願いします」「大人２人です」のように言えます。
+      note: 「何名様」＝「何人」のていねいな言い方（店の人のことば）。答える時は、自分のことなので「〜名様」ではなく「〜人です」「〜名です」と言います。
+      en: Welcome. How many people?
+    accept:
+      - prefix: ['', あの、, すみません、, えっと、]
+        core: [大人２枚お願いします, 大人二枚お願いします, 大人２枚でお願いします, 大人２枚ください, 大人２人です, 大人二人です,
+          大人２名です, 大人２人お願いします, 大人二人お願いします, 大人２名でお願いします, ２枚お願いします, 二枚お願いします,
+          ２人です, 二人です, ２名です, ２人お願いします, 大人２人で, 大人二人で, ２人で, 二人で]
+    next: zoo_ticket_ok
+
+  zoo_ticket_ok:
+    type: line
+    speaker: 店員
+    text: 大人２名様で、１，２００円でございます。パンダの赤ちゃんをご覧になる方は、パンダ舎の前の列にお並びください。
+    source: authored
+    hints:
+      ja: 大人二人で１２００円です。パンダの赤ちゃんを見たい人は、パンダのいる建物の前で並んでください。
+      note: 「ご覧になる」＝「見る」の尊敬語。「列」＝人が順番に並んだもの。「お並びください」＝「並んでください」のていねいな言い方。「パンダ舎」＝パンダがいる建物。
+      en: That's ¥1,200 for two adults. If you'd like to see the panda cub, please queue in front of the panda house.
+    teach: { words: [赤ちゃん, 列] }
+    next: zoo_queue
+
+  zoo_queue:
+    type: line
+    speaker: 係員
+    text: パンダの赤ちゃんの列、最後尾はこちらです。ただ今、３０分待ちです。観覧中は、立ち止まらずにお進みください。
+    source: authored
+    hints:
+      ja: ここが列のいちばん後ろです。今は３０分待ちます。パンダを見る時は、止まらないで歩いてください。
+      note: 「最後尾」＝列のいちばん後ろ。「〜待ち」＝それだけ待つ。「観覧」＝見ること（かたいことば）。「立ち止まる」＝歩いていて止まる。「〜ずに」＝「〜ないで」のかたい言い方。
+      en: This is the end of the line for the panda cub. The wait is currently thirty minutes. Please keep moving while viewing.
+    teach: { words: [最後尾, 立ち止まる] }
+    next: zoo_line
+
+  zoo_line:
+    type: line
+    text: 列に並ぶと、柵の向こうにキリンが二頭見える。遠くから、ゾウの鳴き声も聞こえる。
+    source: authored
+    hints:
+      ja: 並んでいる所から、キリンが二頭見えます。遠くでゾウが鳴いているのも聞こえます。
+      note: 「〜が見える」「〜が聞こえる」＝見よう・聞こうとしなくても、目や耳に入る。「〜頭」＝大きい動物を数える言葉。「鳴き声」＝動物や鳥が出す声。
+      en: Once we're in line, I can see two giraffes beyond the fence. I can hear an elephant calling in the distance, too.
+    teach: { words: [鳴き声], grammar: [g-mieru-kikoeru] }
+    next: zoo_see
+
+  # The line shows the giraffes; the elephant is only heard, so ゾウが見える is in no list. A bare うん names nothing.
+  zoo_see:
+    type: input
+    speaker: partner
+    text: 前の人の帽子で、俺のとこからは全然見えないわ。何が見える？
+    source: authored
+    hints:
+      ja: 柵の向こうに見える動物を、ハルトに教えましょう。「キリンが見える」のように言います。
+      note: 見えるものは「が」で言います（キリンが見える）。数も言うなら「キリンが二頭見える」。「〜がいる」と言ってもいいです。
+      en: The hat of the person in front is in the way, I can't see a thing from here. What can you see?
+    accept:
+      - prefix: [キリン, 柵の向こうにキリン, 向こうにキリン, あっちにキリン, あ、キリン, えっと、キリン]
+        core: [が見える, が見えるよ, が見えます, がいる, がいるよ, が二頭見える, が２頭見える, が二頭いる, が２頭いる, が二頭見えるよ]
+      - キリン
+      - キリンだよ
+      - キリンが二頭
+      - キリンの首が見える
+      - キリンの首が見えるよ
+    next: zoo_panda
+
+  zoo_panda:
+    type: line
+    text: ハルトが背伸びをして、「お、キリンだ」と笑った。３０分後、やっとパンダ舎に入った。ガラスの向こうで、パンダの赤ちゃんが木に登っている。
+    source: authored
+    hints:
+      ja: ハルトがつま先で立って、キリンを見ました。３０分待って、パンダの建物に入りました。パンダの赤ちゃんが木の上へ上がっています。
+      note: 「背伸び」＝つま先で立って、体を高くすること。「やっと」＝長く待って、ようやく。「登る」＝高い所へ上がっていく。
+      en: "Haruto stretched up on his toes too and laughed, \"Oh, a giraffe.\" Thirty minutes later we finally got into the panda house. Behind the glass, the panda cub is climbing a tree."
+    teach: { words: [背伸び, 登る] }
+    next: zoo_stop
+
+  zoo_stop:
+    type: choice
+    speaker: partner
+    text: やばい、かわいすぎる……。写真撮りたいけど、止まっちゃだめなんだよな。
+    source: authored
+    hints:
+      ja: パンダの赤ちゃんがとてもかわいいです。写真を撮りたいけれど、ここでは止まってはいけません。
+      note: 「やばい」＝ここでは「すごい」の意味の、若い人のくだけた言い方。「止まっちゃだめ」＝「止まってはだめ」の話し言葉。
+      en: Oh no, it's way too cute… I want a photo, but we're not supposed to stop, right?
+    options:
+      - text: 歩きながら撮ろう。ゆっくりなら大丈夫だよ。
+        en: Let's take them as we walk. It's fine if we go slowly.
+        next: zoo_fav
+      - text: ちょっとだけ止まって、ちゃんと撮ろうよ。
+        en: Let's just stop for a moment and get a proper shot.
+        next: zoo_stop_note
+        etiquette:
+          ja: 人気の動物を見る長い列では、係の人が「立ち止まらずにご覧ください」と案内することがよくあります。止まって写真を撮ると、後ろで待っている人がなかなか見られません。こういう時は、歩きながら見たり撮ったりする人が多いです。
+          en: In long queues for a popular animal, staff often ask people to keep moving (立ち止まらずにご覧ください). If you stop for photos, the people waiting behind you don't get their turn. In situations like this most people look, and take pictures, as they walk.
+      - text: 写真はいいや。今は、ちゃんと見ておきたい。
+        en: Forget the photos. I want to really look at it right now.
+        next: zoo_fav
+
+  zoo_stop_note:
+    type: line
+    speaker: 係員
+    text: 申し訳ありません、立ち止まらずに、ゆっくりお進みください。
+    source: authored
+    hints:
+      ja: すみませんが、止まらないで、ゆっくり歩いてください。
+      note: 「申し訳ありません」＝お客さんにお願いする前の、ていねいなおわび。「お進みください」＝「進んでください」のていねいな言い方。「進む」＝前へ行く。
+      en: I'm sorry, please keep moving slowly without stopping.
+    teach: { words: [進む] }
+    next: zoo_fav
+
+  # The cub (his favourite too) goes to zoo_fav_same; the other animals they saw are just as correct and go to
+  # zoo_fav_other. Both name 木に登ってた赤ちゃん. A bare うん names nothing.
+  zoo_fav:
+    type: input
+    speaker: partner
+    text: いやー、最高だった。今日見た動物の中で、何がいちばんかわいかった？
+    source: authored
+    hints:
+      ja: 今日見た動物の中で、いちばんかわいかったものを言いましょう。「パンダの赤ちゃんがいちばんかわいかった」「キリンかな」のように答えます。
+      note: 「〜の中で何がいちばん…？」＝三つ以上の中で、いちばんのものを聞く言い方。答えは「（もの）がいちばん…」。「最高」＝いちばんいい。
+      en: Man, that was the best. Of all the animals we saw today, which was the cutest?
+    teach: { words: [動物], grammar: [g-ichiban] }
+    accept:
+      - prefix: [パンダの赤ちゃん, パンダ, 赤ちゃん, やっぱりパンダの赤ちゃん, やっぱりパンダ, もちろんパンダの赤ちゃん, 私はパンダの赤ちゃん,
+          木に登ってた赤ちゃん, 木に登っていた赤ちゃん]
+        core: [がいちばんかわいかった, が一番かわいかった, がかわいかった, かな, がいちばん, が一番, がいちばん好き, が一番好き, が好き, でしょ,
+          だよ]
+      - パンダの赤ちゃん
+      - パンダ
+      - 赤ちゃん
+      - やっぱりパンダの赤ちゃん
+      - やっぱりパンダ
+      - もちろんパンダの赤ちゃん
+    next: zoo_fav_same
+    branches:
+      - accept:
+          - prefix: [キリン, やっぱりキリン, 私はキリン, うーん、キリン, ゾウ, 私はゾウ]
+            core: [がいちばんかわいかった, が一番かわいかった, がかわいかった, かな, がいちばん, が一番, がいちばん好き, が一番好き, が好き]
+          - キリン
+          - やっぱりキリン
+          - ゾウ
+        next: zoo_fav_other
+
+  zoo_fav_same:
+    type: line
+    speaker: partner
+    text: だよな！ 木に登ってた赤ちゃん、本当にかわいかった。
+    source: authored
+    hints:
+      ja: ハルトも同じ意見です。木に登っていたパンダの赤ちゃんが、とてもかわいかったです。
+      note: 「木に登ってた赤ちゃん」＝木に登っていた赤ちゃん。「木に登ってた」が赤ちゃんを説明しています。話し言葉では「〜ていた」が「〜てた」になります。
+      en: Right?! The cub climbing the tree was seriously cute.
+    teach: { grammar: [g-kankeisetsu] }
+    next: out
+
+  zoo_fav_other:
+    type: line
+    speaker: partner
+    text: へえ、そっか。俺はやっぱり、木に登ってた赤ちゃんがいちばんかな。
+    source: authored
+    hints:
+      ja: ハルトは、木に登っていたパンダの赤ちゃんがいちばんかわいかったと思っています。
+      note: 「木に登ってた赤ちゃん」＝木に登っていた赤ちゃん。「木に登ってた」が赤ちゃんを説明しています。「やっぱり」＝いろいろ考えても、結局。
+      en: Huh, I see. For me it's still the cub that was climbing the tree.
+    teach: { grammar: [g-kankeisetsu] }
+    next: out
+
+  # ---------------------------------------------------------------- shared
+  out:
+    type: choice
+    speaker: partner
+    text: あー、楽しかった。でも寒波の日はさすがに体が冷えるな。夜は、いつものファミレスで温かいものでも食べない？
+    source: authored
+    hints:
+      ja: 今日は楽しかったけれど、とても寒くて体が冷たくなりました。夜はいつものファミレスで、温かいものを食べようと誘っています。
+      note: 「寒波」＝とても冷たい空気が来て、急に寒くなること。「さすがに」＝思ったとおり、やはり。「冷える」＝体などが冷たくなる。「〜でも食べない？」＝軽くさそう言い方。
+      en: Ah, that was fun. But on a cold-snap day like this, you really do get chilled. How about something warm at our usual family restaurant tonight?
+    teach: { words: [寒波, 冷える] }
+    options:
+      - text: いいね、そうしよう！
+        en: Sounds good, let's do that!
+        next: done
+      - text: うん、温かいもの食べたい！
+        en: Yeah, I want something warm!
+        next: done
+
+  done:
+    type: end
