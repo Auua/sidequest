@@ -1,6 +1,6 @@
 // Scripted playthrough of the real day7-mama-line quest (content/quests/day7/mama-line.yaml) with QuestRunner.
 // Sunday 夜 at home: 母 checks in on LINE (presentation: phone). Casual questions without か and with dropped
-// particles (晩ご飯食べた？, 風邪ひいてない？, 切符もう取った？), answered casually. The ticket question names the
+// particles (晩ご飯食べた？, 風邪ひいてない？, 切符ちゃんと取れてる？), answered casually. The ticket question names the
 // return day from day3-family-line (return_day 28|29|30|31); unset, 母 asks again and the answer sets it.
 // With promised_to_cook (day1-line) 母 asks who ate the 肉じゃが, and the player may mention ハルト or not.
 // Carry-over from earlier days: 風邪, 切符, 新幹線, 早め, 混む (day3-family-line) are taught again here.
@@ -153,6 +153,9 @@ describe('day7-mama-line playthrough', () => {
     ['ask_cold', 'うん、風邪はひいてないよ'],
     ['ask_cold', '大丈夫、ありがとう'],
     ['ticket_29', '取ったよ'],
+    ['ticket_29', '取れてるよ'],
+    ['ask_cold', 'ううん、ひいてないよ'],
+    ['ask_dinner', 'さっき食べたよ'],
     ['ticket_29', 'うん、予約してあるよ'],
     ['ticket_29', '大丈夫、もう買った'],
     ['ticket_29', 'まだ'],
