@@ -2,7 +2,9 @@
 
 /** Shows the place's backdrop in `root` (replacing any current one); null removes it. */
 export function showBackdrop(root: HTMLElement, placeId: string | null): void {
-  root.querySelector(':scope > .backdrop')?.remove()
+  const current = root.querySelector<HTMLElement>(':scope > .backdrop')
+  if (current?.dataset.place === placeId) return
+  current?.remove()
   if (placeId === null) return
   const el = root.ownerDocument.createElement('div')
   el.className = 'backdrop'

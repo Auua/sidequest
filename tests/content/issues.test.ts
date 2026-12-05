@@ -165,6 +165,11 @@ slots:
   it('is clean when all quests exist', () => {
     expect(checkDay(day, new Set(['fixture-konbini', 'day1-missing']))).toEqual([])
   })
+  it('warns about a station slot without an away place', () => {
+    const d = (extra: string) => parseDayYaml(`day: 1\ntitle: x\nslots:\n  - { quest: q, location: station, time: 昼${extra} }\n`)
+    expectOne(checkDay(d(''), new Set(['q'])), 'warning', 'station slot without away place')
+    expect(checkDay(d(', away: zoo'), new Set(['q']), new Set(['zoo']))).toEqual([])
+  })
   it('warns when the date does not match 2026-11-29 + day', () => {
     const d = (date: string) => parseDayYaml(`day: 3\ntitle: x\ndate: ${date}\nslots:\n  - { review: true, location: home, time: 夜 }\n`)
     expect(checkDay(d('2026-12-02'), new Set())).toEqual([])

@@ -248,6 +248,24 @@ describe('App', () => {
       await run
     })
 
+    it('replaying a day with an away quest shows its backdrop and place name', async () => {
+      dayData = awayDay
+      await seed({
+        day: 2,
+        dayLog: [{ day: 1, quests: ['app-a', '#review'], startSnapshot: { flags: {}, relationships: {} } }],
+        dayStart: { flags: {}, relationships: {} },
+      })
+      const { app, els } = make()
+      await app.start()
+      const done = app.replayDay(1)
+      await waitText(els.ui, 'いらっしゃいませ')
+      expect(backdrop()).toContain('backdrops/aquarium.svg')
+      expect(els.hud.textContent).toContain('昼 ・ 水族館')
+      await playA(els.ui)
+      await done
+      expect(backdrop()).toBeNull()
+    })
+
     it('station does nothing when the next slot is not away', async () => {
       await seed()
       const { app, els } = make()

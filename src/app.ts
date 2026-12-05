@@ -19,6 +19,9 @@ import { ReviewScreen } from './ui/review'
 export type AppElements = { game: HTMLElement; ui: HTMLElement; hud: HTMLElement }
 export type AppOptions = { mountGame?: (parent: HTMLElement) => void; /** Default: IndexedDB (tests inject failures). */ loadSave?: () => Promise<SaveData> }
 
+/** An away quest running: where, when, and the day label it belongs to (a replay shows the replayed day). */
+type AwayScene = { place: string; time: string; day: number; weekday?: string }
+
 type QuestFile = { quest: CompiledQuest; dict: QuestDict }
 
 const MEMORY_ONLY = 'このブラウザではセーブできません。このまま遊べますが、ページを閉じると進み具合は消えます。'
@@ -131,8 +134,7 @@ export class App {
         this.day = await loadDay(this.story.day)
       } else {
         const away = 'away' in slot ? slot.away : undefined
-        if (away) this.setStatus(slot.time, away)
-        const working = await this.playQuest(slot.quest, this.story, profile, away)
+        const working = await this.playQuest(slot.quest, this.story, profile, away ? { place: away, time: slot.time, day: this.story.day, weekday: this.day?.weekday } : undefined)
         this.save.story = commitQuestResult(this.story, working, slot.quest, false)
         await this.persist()
       }
@@ -151,7 +153,9 @@ export class App {
       let sandbox = startSandbox(this.story, day)
       for (const q of entry.quests) {
         if (q === '#review' || !playable(q)) continue
-        const working = await this.playQuest(q, sandbox, profile)
+        const s = compiled?.slots.find((x) => 'quest' in x && x.quest === q)
+        const away = s && 'away' in s && s.away ? { place: s.away, time: s.time, day, weekday: compiled?.weekday } : undefined
+        const working = await this.playQuest(q, sandbox, profile, away)
         sandbox = commitQuestResult(sandbox, working, q, false)
       }
       await this.persist()
@@ -173,8 +177,11 @@ export class App {
   }
 
   /** Plays one quest from its start; resolves with the runner's final (uncommitted) state. */
-  private async playQuest(id: string, state: StoryState, profile: Profile, away?: string): Promise<StoryState> {
-    if (away) showBackdrop(this.els.ui, away)
+  private async playQuest(id: string, state: StoryState, profile: Profile, away?: AwayScene): Promise<StoryState> {
+    if (away) {
+      showBackdrop(this.els.ui, away.place)
+      this.setStatus(away.time, away)
+    }
     try {
       return await this.runQuest(id, state, profile)
     } finally {
@@ -320,8 +327,12 @@ export class App {
   }
 
   /** HUD status line; `away` is the place id of a running away quest. */
-  private setStatus(time?: string, away?: string): void {
-    const status = this.day ? dayLabel(this.story.day, time, this.day.weekday, away ? (this.places[away]?.name ?? away) : undefined) : 'つづく…'
+  private setStatus(time?: string, away?: AwayScene): void {
+    const status = away
+      ? dayLabel(away.day, time, away.weekday, this.places[away.place]?.name ?? away.place)
+      : this.day
+        ? dayLabel(this.story.day, time, this.day.weekday)
+        : 'つづく…'
     this.hud?.setStatus(this.clock.fixed ? `DEV ${this.clock.fixed.toLocaleDateString('sv')} ${status}` : status)
   }
 

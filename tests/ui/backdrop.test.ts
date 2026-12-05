@@ -19,6 +19,14 @@ describe('showBackdrop', () => {
     expect(root.querySelector<HTMLElement>('.backdrop')!.style.backgroundImage).toContain('zoo.svg')
   })
 
+  it('keeps the same element when the place is unchanged', () => {
+    const root = document.createElement('div')
+    showBackdrop(root, 'zoo')
+    const el = root.querySelector('.backdrop')
+    showBackdrop(root, 'zoo')
+    expect(root.querySelector('.backdrop')).toBe(el)
+  })
+
   it('null removes it', () => {
     const root = document.createElement('div')
     showBackdrop(root, 'zoo')
