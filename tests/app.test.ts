@@ -24,6 +24,10 @@ const day1: CompiledDay = {
   ],
 }
 
+let dayData: CompiledDay = day1
+let questText = withGrammar
+const awayDay: CompiledDay = { ...day1, slots: [{ quest: 'app-a', location: 'station', time: '昼', away: 'aquarium', profiles: [...ALL_PROFILES] }, day1.slots[1]!] }
+
 let fetched: string[] = []
 function stubFetch() {
   fetched = []
@@ -31,13 +35,14 @@ function stubFetch() {
     const url = String(input)
     fetched.push(url)
     const json = (data: unknown) => new Response(JSON.stringify(data), { status: 200, headers: { 'content-type': 'application/json' } })
-    if (url.endsWith('/content/days/day1.json')) return json(day1)
+    if (url.endsWith('/content/days/day1.json')) return json(dayData)
+    if (url.endsWith('/content/places.json')) return json({ aquarium: { name: '水族館' }, zoo: { name: '市の動物園' } })
     if (url.endsWith('/content/characters.json')) return json(FIXTURE_CHARACTERS)
     if (url.endsWith('/content/grammar.json')) return json({})
     if (url.endsWith('/content/grammar-dict.json')) return json({})
     const m = /\/content\/quests\/app-a\/([fm]-[fm])\.json$/.exec(url)
     if (m) {
-      const { quest, dict } = await compileFixtureResult(withGrammar, m[1] as Profile)
+      const { quest, dict } = await compileFixtureResult(questText, m[1] as Profile)
       return json({ quest: { ...quest, vaultKnown }, dict })
     }
     return new Response('not found', { status: 404 })
@@ -85,6 +90,8 @@ beforeAll(async () => {
 
 beforeEach(async () => {
   vaultKnown = []
+  dayData = day1
+  questText = withGrammar
   await clear()
   stubFetch()
 })
@@ -205,6 +212,51 @@ describe('App', () => {
     } finally {
       bus.off('ui-open', opened)
     }
+  })
+
+  describe('away scenes', () => {
+    const backdrop = () => document.querySelector<HTMLElement>('.backdrop')?.style.backgroundImage ?? null
+
+    it('station starts the away quest with its backdrop, the place in the HUD, and removes it afterwards; home does nothing', async () => {
+      dayData = awayDay
+      questText = withGrammar.replace('type: line', 'type: line\n    backdrop: zoo')
+      await seed()
+      const { app, els } = make()
+      await app.start()
+      await app.handleInteract('home')
+      expect(els.ui.textContent).toBe('')
+      expect(backdrop()).toBeNull()
+      const run = app.handleInteract('station')
+      await waitText(els.ui, 'いらっしゃいませ')
+      expect(backdrop()).toContain('backdrops/zoo.svg')
+      expect(els.hud.textContent).toContain('昼 ・ 水族館')
+      await playA(els.ui)
+      await run
+      expect(backdrop()).toBeNull()
+      expect((await loadSave()).story.completedToday).toEqual(['app-a'])
+    })
+
+    it('an away slot shows its place before any line sets a backdrop', async () => {
+      dayData = awayDay
+      await seed()
+      const { app, els } = make()
+      await app.start()
+      const run = app.handleInteract('station')
+      await waitText(els.ui, 'いらっしゃいませ')
+      expect(backdrop()).toContain('backdrops/aquarium.svg')
+      await playA(els.ui)
+      await run
+    })
+
+    it('station does nothing when the next slot is not away', async () => {
+      await seed()
+      const { app, els } = make()
+      await app.start()
+      await app.handleInteract('station')
+      expect(els.ui.textContent).toBe('')
+      expect(backdrop()).toBeNull()
+      expect((await loadSave()).story.completedToday).toEqual([])
+    })
   })
 
   it('first start shows the new-game screen; "Anna" is rejected as a name; choosing ハナ + 女性 + 男性 saves profile f-m and the next quest loads quests/<id>/f-m.json', async () => {

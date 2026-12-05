@@ -59,6 +59,7 @@ Rules the validator and AUTHORING enforce:
 - `npm run vocab-report`: per day, how many teach ids were already taught or seen on earlier days (`dayN: X/Y carried (Z%)`); with `VAULT_DIR` set it also lists linked vault grammar with its quests and weak vault grammar no quest uses
 - `npm run vault-merge -- <export.json> [--apply]`: merges a game export (menu "Export for vault") into the vault at `VAULT_DIR`. Dry run by default; with `--apply` it adds `Japanese/90 Paivakirja/Virheet/<date> <id>.md` mistake notes and edits only the `status:` (new/learning -> shaky) or `confidence:` (known, minus 1) frontmatter line. CRLF notes or notes missing the line are skipped untouched. Never deletes, never runs git. Needs `--` before the flags
 - `npm run fetch-data`: download the dictionary and sentence data
+- `npm run gen-backdrops`: draw `public/backdrops/<place>.svg` for each place in `content/places.yaml` (commit the SVGs)
 - `npm run gen-map`: rebuild `public/maps/town.json` from the ASCII layout in `scripts/gen-town-map.ts`
 
 The quest YAML schema is `src/content/schema.ts`, the authoring rules `content/AUTHORING.md`, the reviewer prompt `content/REVIEWING.md`, the scenario pool `content/SCENARIOS.md`, licensing obligations `docs/licensing.md`, and the Gemini notes `docs/ai-gemini.md`.

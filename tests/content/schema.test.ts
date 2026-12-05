@@ -112,6 +112,19 @@ slots:
     expect(slot && 'review' in slot && slot.review).toBe(true)
   })
 
+  it('accepts an away slot at the station and rejects one elsewhere', () => {
+    const day = (loc: string) => `day: 4\ntitle: x\nslots:\n  - { quest: a, location: ${loc}, time: 昼, away: aquarium }\n`
+    const s = parseDayYaml(day('station')).slots[0]
+    expect(s && 'away' in s && s.away).toBe('aquarium')
+    expect(() => parseDayYaml(day('home'))).toThrow(/station/)
+  })
+
+  it('parses a backdrop on a line node', () => {
+    const q = parseQuestYaml(`id: q\ntitle: t\nreview: unreviewed\nstart: a\nnodes:\n  a:\n    type: line\n    backdrop: aquarium\n    text: こんにちは。\n    source: authored\n    hints: { ja: a, note: b, en: c }\n    next: z\n  z: { type: end }\n`)
+    const n = q.nodes.a
+    expect(n && n.type === 'line' && n.backdrop).toBe('aquarium')
+  })
+
   it('accepts a weekday and rejects an unknown one', () => {
     const day = (w: string) => `day: 2\ntitle: x\nweekday: ${w}\nslots:\n  - { review: true, location: home, time: 夜 }\n`
     expect(parseDayYaml(day('火曜日')).weekday).toBe('火曜日')

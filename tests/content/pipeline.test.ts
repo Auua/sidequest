@@ -32,6 +32,49 @@ describe('content pipeline', () => {
     expect(Object.values(build.grammarDict).some((e) => e.kana.includes('ふくろ'))).toBe(true)
   })
 
+  describe('places', () => {
+    const questWith = (backdrop: string) => `id: pq
+title: テスト
+review: unreviewed
+start: a
+nodes:
+  a:
+    type: line
+    backdrop: ${backdrop}
+    text: 水です。
+    source: authored
+    hints: { ja: 水。, note: 水です。, en: x }
+    next: z
+  z:
+    type: end
+`
+    const setup = (backdrop: string, away: string) => {
+      const root = tempContent()
+      mkdirSync(join(root, 'quests'))
+      mkdirSync(join(root, 'days'))
+      writeFileSync(join(root, 'places.yaml'), 'places:\n  aquarium: { name: 水族館 }\n')
+      writeFileSync(join(root, 'quests', 'pq.yaml'), questWith(backdrop))
+      writeFileSync(join(root, 'days', 'day1.yaml'), `day: 1\ntitle: x\nslots:\n  - { quest: pq, location: station, time: 昼, away: ${away} }\n`)
+      return root
+    }
+
+    it('known places pass and are emitted', async () => {
+      const build = await buildContent(setup('aquarium', 'aquarium'), ctxOf)
+      expect(build.issues.filter((i) => i.level === 'error')).toEqual([])
+      expect(build.places).toEqual({ aquarium: { name: '水族館' } })
+    })
+
+    it('an unknown away place is an error naming it', async () => {
+      const build = await buildContent(setup('aquarium', 'nowhere'), ctxOf)
+      expect(build.issues).toContainEqual(expect.objectContaining({ level: 'error', message: expect.stringContaining('nowhere') }))
+    })
+
+    it('an unknown backdrop is an error naming it', async () => {
+      const build = await buildContent(setup('nowhere', 'aquarium'), ctxOf)
+      expect(build.issues).toContainEqual(expect.objectContaining({ level: 'error', nodeId: 'a', message: expect.stringContaining('nowhere') }))
+    })
+  })
+
   describe('vault links', () => {
     const vault = loadVault(join(__dirname, '..', 'fixtures', 'vault'))
 

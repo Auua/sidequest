@@ -1,6 +1,6 @@
 // The playable game: save + day flow, wiring the Phaser town (bus), the HTML dialogue, the review screen and the HUD.
 import type { CompiledDay, CompiledGrammar, CompiledQuest, QuestDict, RichText, Token } from './content/compiled'
-import { loadCharacters, loadDay, loadGrammar, loadGrammarDict, loadQuest, loadVaultLinks } from './content/runtime'
+import { loadCharacters, loadDay, loadGrammar, loadGrammarDict, loadPlaces, loadQuest, loadVaultLinks } from './content/runtime'
 import { buildVaultExport, vaultExportFileName } from './save/vaultExport'
 import { profileParts, type CharactersSource, type Profile } from './content/schema'
 import { QuestRunner, type RunnerEvent } from './engine/runner'
@@ -10,6 +10,7 @@ import { bus } from './game/bus'
 import { defaultSave, loadSave, StorageUnavailableError, writeSave, type SaveData, type Settings } from './save/storage'
 import { srsItemFor, type ItemSource } from './srs/items'
 import { Srs } from './srs/srs'
+import { showBackdrop } from './ui/backdrop'
 import { DialogueController } from './ui/dialogue'
 import { dayLabel, Hud, type QuestLogEntry } from './ui/hud'
 import { showNewGame, type ProfileChoice } from './ui/newGame'
@@ -31,6 +32,7 @@ export class App {
   private characters: CharactersSource | undefined
   private grammar: CompiledGrammar = {}
   private grammarDict: QuestDict = {}
+  private places: Record<string, { name: string }> = {}
   private hud: Hud | undefined
   private review: ReviewScreen | undefined
   private busy = false
@@ -65,7 +67,7 @@ export class App {
       this.save = defaultSave()
     }
     this.srs = Srs.fromJSON(this.save.srs, this.clock.now)
-    ;[this.characters, this.grammar, this.grammarDict] = await Promise.all([loadCharacters(), loadGrammar(), loadGrammarDict()])
+    ;[this.characters, this.grammar, this.grammarDict, this.places] = await Promise.all([loadCharacters(), loadGrammar(), loadGrammarDict(), loadPlaces()])
     this.hud = new Hud(this.els.hud, {
       settings: () => this.settings,
       dayLog: () => this.story.dayLog,
@@ -128,7 +130,9 @@ export class App {
         await this.persist()
         this.day = await loadDay(this.story.day)
       } else {
-        const working = await this.playQuest(slot.quest, this.story, profile)
+        const away = 'away' in slot ? slot.away : undefined
+        if (away) this.setStatus(slot.time, away)
+        const working = await this.playQuest(slot.quest, this.story, profile, away)
         this.save.story = commitQuestResult(this.story, working, slot.quest, false)
         await this.persist()
       }
@@ -169,7 +173,16 @@ export class App {
   }
 
   /** Plays one quest from its start; resolves with the runner's final (uncommitted) state. */
-  private async playQuest(id: string, state: StoryState, profile: Profile): Promise<StoryState> {
+  private async playQuest(id: string, state: StoryState, profile: Profile, away?: string): Promise<StoryState> {
+    if (away) showBackdrop(this.els.ui, away)
+    try {
+      return await this.runQuest(id, state, profile)
+    } finally {
+      showBackdrop(this.els.ui, null)
+    }
+  }
+
+  private async runQuest(id: string, state: StoryState, profile: Profile): Promise<StoryState> {
     const { quest, dict } = await this.quest(id, profile)
     const merged = { ...this.grammarDict, ...dict }
     const src = (sentence: RichText, en: string): ItemSource => ({ sentence, en, questId: quest.id, dict: merged, grammar: this.grammar })
@@ -183,6 +196,7 @@ export class App {
       grammar: this.grammar,
       onTeach: (e) => this.learn(e.ids, src(e.sentence, e.en)),
       onPractice: (e) => this.recordPractice(e),
+      onBackdrop: (id) => showBackdrop(this.els.ui, id),
       onTapWord: (t: Token, sentence, en) => this.learn([`word:${t.base}`], src(sentence, en), t),
       speakerName: (s) => this.speakerName(s, profile),
     })
@@ -301,9 +315,14 @@ export class App {
   private refresh(): void {
     const profile = this.settings.profile
     const slot = profile ? nextSlot(this.story, this.day, profile) : null
-    const status = this.day ? dayLabel(this.story.day, slot?.time, this.day.weekday) : 'つづく…'
-    this.hud?.setStatus(this.clock.fixed ? `DEV ${this.clock.fixed.toLocaleDateString('sv')} ${status}` : status)
+    this.setStatus(slot?.time)
     bus.emit('markers', { active: slot && !this.busy ? slot.location : null })
+  }
+
+  /** HUD status line; `away` is the place id of a running away quest. */
+  private setStatus(time?: string, away?: string): void {
+    const status = this.day ? dayLabel(this.story.day, time, this.day.weekday, away ? (this.places[away]?.name ?? away) : undefined) : 'つづく…'
+    this.hud?.setStatus(this.clock.fixed ? `DEV ${this.clock.fixed.toLocaleDateString('sv')} ${status}` : status)
   }
 
   /** Give the keyboard back to the town: TownScene ignores keys while a button or input has focus. */

@@ -4,7 +4,7 @@ import { matchAnswer } from '../lang/normalize'
 import type { StoryState } from './story'
 
 export type View =
-  | { kind: 'line'; nodeId: string; speaker?: string; style: 'speech' | 'document'; text: RichText; hints: CompiledHints }
+  | { kind: 'line'; nodeId: string; speaker?: string; style: 'speech' | 'document'; backdrop?: string; text: RichText; hints: CompiledHints }
   | { kind: 'choice'; nodeId: string; speaker?: string; text?: RichText; hints: CompiledHints; options: { text: RichText; en?: string }[] }
   | { kind: 'input'; nodeId: string; speaker?: string; text: RichText; hints: CompiledHints; revealed?: RichText }
   | { kind: 'point'; nodeId: string; speaker?: string; map: 'body-front' | 'body-back'; text: RichText; hints: CompiledHints; revealed?: string }
@@ -94,7 +94,7 @@ export class QuestRunner {
     const base = (): { nodeId: string; speaker?: string } => (n.type === 'end' || n.type === 'branch' ? { nodeId: this.nodeId } : n.speaker === undefined ? { nodeId: this.nodeId } : { nodeId: this.nodeId, speaker: n.speaker })
     switch (n.type) {
       case 'line':
-        return { kind: 'line', ...base(), style: n.style, text: n.text, hints: n.hints }
+        return { kind: 'line', ...base(), style: n.style, ...(n.backdrop ? { backdrop: n.backdrop } : {}), text: n.text, hints: n.hints }
       case 'choice':
         return {
           kind: 'choice',

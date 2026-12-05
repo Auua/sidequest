@@ -152,7 +152,8 @@ export function checkQuest(src: QuestSource, compiled: CompiledQuest, ctx: Compi
   return issues
 }
 
-export function checkDay(day: DaySource, questIds: Set<string>): Issue[] {
+/** `placeIds`: the ids in places.yaml; omit to skip the away-place check. */
+export function checkDay(day: DaySource, questIds: Set<string>, placeIds?: Set<string>): Issue[] {
   const questId = `day${day.day}`
   const dateIssues: Issue[] = []
   if (day.date) {
@@ -161,5 +162,16 @@ export function checkDay(day: DaySource, questIds: Set<string>): Issue[] {
   }
   return dateIssues.concat(day.slots.flatMap((s, i): Issue[] =>
     'quest' in s && !questIds.has(s.quest) ? [{ level: 'error', questId, message: `slots[${i}]: unknown quest "${s.quest}"` }] : [],
-  ))
+  ).concat(day.slots.flatMap((s, i): Issue[] =>
+    placeIds && 'away' in s && s.away !== undefined && !placeIds.has(s.away) ? [{ level: 'error', questId, message: `slots[${i}]: unknown place "${s.away}" (away)` }] : [],
+  )))
+}
+
+/** Line nodes whose `backdrop` is not in places.yaml. */
+export function checkBackdrops(src: QuestSource, placeIds: Set<string>): Issue[] {
+  return Object.entries(src.nodes).flatMap(([nodeId, n]): Issue[] =>
+    n.type === 'line' && n.backdrop !== undefined && !placeIds.has(n.backdrop)
+      ? [{ level: 'error', questId: src.id, nodeId, message: `unknown place "${n.backdrop}" (backdrop)` }]
+      : [],
+  )
 }
