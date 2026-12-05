@@ -72,3 +72,17 @@ A `content/grammar/g-*.yaml` note may carry `vault: "<id>"`, the id of the match
 3. `npm run export-review <id>` → `review/<id>.md`, then `npm run ai-review <id>` (Gemini cross-check, prompt in `content/REVIEWING.md`) → `content/reviews/<id>.md`.
 4. Decide every finding: apply it, or record why not under **Decisions** in `content/reviews/<id>.md`. Re-validate, then set `review: ai-checked`. Gemini's suggestions are never applied automatically.
 5. Play it (`npm run dev`) and commit.
+
+## Lessons from Stage 2
+Found in the Stage 2 reviews; these add to the rules above.
+- Every combination a menu or document shows (dish × size × topping/side) must be orderable.
+- Decision forms (〜にします／〜でいいです／〜にしようかな) and present-tense ありがとうございます count as answers.
+- Never reject a realistic answer the scene doesn't pin down; branch other plausible numbers to a short reply instead.
+- A bare はい that skips the drilled phrase is rejected (and tested as rejected).
+- A choice option's `en` must not give away the etiquette slip.
+- Hint paraphrases stay in the scene's register (お疲れ様でした is not ありがとう).
+- Etiquette notes describe today's usage, hedged, not an over-strict rule.
+- Check schedule maths against the in-game date (an estimate and the deadline must agree).
+- Trace every branch for continuity: a later question must not offer what an earlier line on that path rules out.
+- After one decline, a loop offers only the remaining options.
+- Use accept grids for prefix × core instead of hand-expanding.

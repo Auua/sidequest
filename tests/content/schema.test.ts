@@ -118,6 +118,13 @@ slots:
     expect(() => parseDayYaml(day('火曜'))).toThrow()
   })
 
+  it('accepts an ISO date and rejects other forms', () => {
+    const day = (d: string) => `day: 3\ntitle: x\ndate: ${d}\nslots:\n  - { review: true, location: home, time: 夜 }\n`
+    expect(parseDayYaml(day('2026-12-03')).date).toBe('2026-12-03')
+    expect(() => parseDayYaml(day('3 Dec'))).toThrow()
+    expect(() => parseDayYaml(day('2026-02-30'))).toThrow()
+  })
+
   it('rejects an unknown time of day', () => {
     expect(() => parseDayYaml(`day: 1\ntitle: x\nslots:\n  - { quest: a, location: home, time: 深夜 }\n`)).toThrow()
   })

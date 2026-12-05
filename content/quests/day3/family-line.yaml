@@ -84,6 +84,7 @@ nodes:
     teach: { words: [年末年始, 予定] }
     next: ask_when
 
+  # return_day (28|29|30|31) is set on the first line of each path; New Year's Day and after count as 31.
   # Four directions, all accepted: 29日 (→ when_29), 28日 after work (→ when_28), 30日／31日／元日 (→ when_late),
   # not decided yet (→ when_unsure). Bare うん／はい answer nothing and are in no list.
   ask_when:
@@ -106,7 +107,11 @@ nodes:
         next: when_28
       - accept:
           - prefix: ['', １２月, たぶん, 今年は, 年末は, 今のところ, ごめん、]
-            core: [３０日, ３０日に帰る, ３０日に帰るよ, ３０日かな, ３０日だよ, ３０日の予定, ３０日に帰る予定, ３０日に帰るつもり, ３０日のつもり, ３０日に帰ろうと思う, ３０日になると思う, ３０日になりそう, ３１日, ３１日に帰る, ３１日に帰るよ, ３１日かな, ３１日だよ, ３１日の予定, ３１日に帰る予定, ３１日に帰るつもり, ３１日のつもり, ３１日に帰ろうと思う, ３１日になると思う, ３１日になりそう, 大晦日, 大晦日に帰る, 大晦日かな]
+            core: [３０日, ３０日に帰る, ３０日に帰るよ, ３０日かな, ３０日だよ, ３０日の予定, ３０日に帰る予定, ３０日に帰るつもり, ３０日のつもり, ３０日に帰ろうと思う, ３０日になると思う, ３０日になりそう]
+        next: when_late_30
+      - accept:
+          - prefix: ['', １２月, たぶん, 今年は, 年末は, 今のところ, ごめん、]
+            core: [３１日, ３１日に帰る, ３１日に帰るよ, ３１日かな, ３１日だよ, ３１日の予定, ３１日に帰る予定, ３１日に帰るつもり, ３１日のつもり, ３１日に帰ろうと思う, ３１日になると思う, ３１日になりそう, 大晦日, 大晦日に帰る, 大晦日かな]
           # New Year's Day and after: no 12月／年末は prefix.
           - prefix: ['', たぶん, 今年は, ごめん、, 今のところ]
             core: [元日, 元日に帰る, 元日かな, 元旦, 元旦に帰る, 元旦かな, お正月, お正月に帰る, お正月かな, １月１日, １月１日に帰る, １月１日かな, １月２日, １月２日に帰る, １月２日かな]
@@ -126,6 +131,7 @@ nodes:
       note: 「大掃除」＝年末に、家じゅうをきれいにする大きな掃除。「間に合う」＝決まった時間に遅れない。
       en: The 29th, then. Good, you'll be in time for the big end-of-year clean.
     teach: { words: [大掃除, 間に合う] }
+    effects: { flags: { return_day: 29 } }
     next: dad_ok
 
   when_28:
@@ -138,8 +144,10 @@ nodes:
       note: 「仕事納め」＝その年の最後の仕事の日。「〜でしょ？」＝「〜ですよね？」のくだけた言い方。「着くの」＝「着くのが」（話し言葉で「が」が落ちています）。「迎えに行く」＝来る人を待って、会いに行く。
       en: The 28th is your last workday of the year, isn't it? If you come after work, you'll get here late. I'll pick you up at the station, so message me once you're on the shinkansen.
     teach: { words: [仕事納め, 迎える] }
+    effects: { flags: { return_day: 28 } }
     next: dad_ok_28
 
+  # when_late (31日, 大晦日, New Year) and when_late_30 are the same line; they differ only in return_day.
   when_late:
     type: line
     speaker: mama
@@ -150,6 +158,20 @@ nodes:
       note: 「大掃除」＝年末に、家じゅうをきれいにする大きな掃除。「〜てほしかったのに」＝してほしかったけれど、できなくて少し残念。「色々ある」＝いろいろな事情がある。「〜もんね」＝「〜からね」のくだけた言い方で、理由をわかってあげる感じです。
       en: Aw, that late? I was hoping you'd help with the big clean. Oh well, you've got your own things going on.
     teach: { words: [大掃除] }
+    effects: { flags: { return_day: 31 } }
+    next: dad_ok
+
+  when_late_30:
+    type: line
+    speaker: mama
+    text: えー、そんなに遅いの？ 大掃除、手伝ってほしかったのに。まあ、そっちも色々あるもんね。
+    source: authored
+    hints:
+      ja: そんなに遅い日なのですか？ 家の大きな掃除を手伝ってほしかったです。でも、そちらにもいろいろ事情がありますね。
+      note: 「大掃除」＝年末に、家じゅうをきれいにする大きな掃除。「〜てほしかったのに」＝してほしかったけれど、できなくて少し残念。「色々ある」＝いろいろな事情がある。「〜もんね」＝「〜からね」のくだけた言い方で、理由をわかってあげる感じです。
+      en: Aw, that late? I was hoping you'd help with the big clean. Oh well, you've got your own things going on.
+    teach: { words: [大掃除] }
+    effects: { flags: { return_day: 30 } }
     next: dad_ok
 
   when_unsure:
