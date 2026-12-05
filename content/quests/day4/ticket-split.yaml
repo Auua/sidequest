@@ -1,0 +1,369 @@
+# Day 4, 昼 at the office (Thursday, just after the lunch break): the player has started the ticket from
+# day2-code-review's comment ② (split the mail-sending part of the password-reset function), estimated at three
+# days in day3-estimate. She wrote tests for the current behaviour this morning (before splitting: 前に).
+# 田中先輩 checks progress: what's done (typed), what order the rest goes in (typed: 関数を分けてから、呼び出し元を
+# 直します), how many call sites there are (four, more than expected), and when the pull request goes up (typed:
+# テストが全部通ってから出します). Passing remark on the day-4 news: a strong 寒波 this weekend.
+# Schedule: day3-estimate ends with either everything by 金曜日の夕方 or the split by Thursday evening and the
+# test fixes by Friday evening, and sets no flag saying which. So this quest names no deadline for the split
+# itself: only "everything by Friday" (true on both paths) and an evening progress check.
+# Grammar picked with `npm run vault-suggest`:
+#   g-te-kara (Vてから、V2: 関数を分けてから、呼び出し元を直します; new note, linked to the vault note)
+#   g-mae-ni  (V辞書形前に: 分ける前に; contrast with てから; used once before in day2-leaving)
+#   (g-made-ni from day2-parcel／day3-estimate comes back in weekend: 金曜日までに.)
+# Carried over: 分割 (day3-estimate), 見積もる／見積もり (day3-estimate), 呼び出し元 idea from day2's review,
+#   g-mae-ni, g-made-ni, and day3-ramen's `tanaka_treated` flag (→ thanking again the next day).
+# 田中先輩 speaks casual-polite to the player (〜よ, 〜ね); the player speaks です／ます and calls them 田中さん.
+# Relationships: tanaka (thanking for yesterday's lunch; how the player reports the extra call sites).
+# Flags later quests may read: none new.
+# Etiquette point: 報連相 — when the work looks bigger than estimated, say so early instead of "it's fine".
+id: day4-ticket-split
+title: 昼・チケットの分割
+review: unreviewed
+start: arrive
+readings:
+  ３日: みっか
+  四か所: よんかしょ
+  二か所: にかしょ
+  何か所: なんかしょ
+  午前中: ごぜんちゅう
+  金曜日: きんようび
+  呼び出し元: よびだしもと
+  進み具合: すすみぐあい
+  通っ: とおっ        # テストが通って／通ったら: read かよっ otherwise
+  一回: いっかい
+  今日中: きょうじゅう   # read きょうちゅう otherwise
+  # validate then warns "not in dictionary" for the counter words 四か所／何か所, #215 and ③） in the ticket
+  # (as in day2-code-review): JMdict has no entries for these numbers; the readings are right (checked in the
+  # export), only the popup is missing. None of them is a teach word.
+senses:
+  # 呼び出し元 has no JMdict entry: the authored gloss gives the card and popup, but validate still warns
+  # "not in dictionary" for it (expected).
+  呼び出し元: { gloss: "caller; the code that calls a function" }
+nodes:
+  arrive:
+    type: line
+    text: 木曜日、昼休み明け。午前中から、昨日見積もった関数の分割のチケットに取りかかっている。関数を分ける前に、まず今の動きを確かめるテストを書いた。
+    source: authored
+    hints:
+      ja: 木曜日の昼ご飯のあとです。朝から、関数を分ける仕事をしています。分ける前に、テストを書きました。
+      note: 「取りかかる」＝仕事を始める。「〜前に」＝〜するより先に（前の動詞は辞書形）。「確かめる」＝本当にそうか、見て調べる。
+      en: Thursday, just after the lunch break. Since this morning I've been working on the function-split ticket I estimated yesterday. Before splitting the function, I first wrote tests that check how it behaves now.
+    teach: { words: [取りかかる, 確かめる], grammar: [g-mae-ni] }
+    next: ticket
+
+  ticket:
+    type: line
+    style: document
+    text: |-
+      【チケット #215】パスワード再設定：メール送信の部分を別の関数に分割
+      担当：{player}　見積もり：３日
+      ✔ 今の動きを確認するテストを追加
+      □ メール送信の部分を別の関数に分ける
+      □ 呼び出し元のファイルを修正
+      □ 既存のテストを修正
+      □ 変数名の修正（レビューの③）
+    source: authored
+    hints:
+      ja: テストを足す仕事は、もう終わりました。次は、関数を分けて、それを使っているファイルと、前からあるテストを直します。
+      note: 「担当」＝その仕事をする人。「追加」＝足すこと。「呼び出し元」＝その関数を使っている（呼んでいる）ところ。「既存」＝前からあるもの。✔は終わったもの、□はまだのものです。
+      en: "[Ticket #215] Password reset: split the mail-sending part into its own function / Assignee: me, Estimate: 3 days / ✔ Add tests that check the current behaviour / □ Split the mail-sending part into its own function / □ Fix the calling files / □ Fix the existing tests / □ Fix the variable name (review comment ③)"
+    teach: { words: [分割, 担当, 追加, 既存, 呼び出し元] }
+    next: hello
+
+  hello:
+    type: line
+    speaker: tanaka
+    text: '{player}さん、お疲れさま。ちょっといい？'
+    source: authored
+    hints:
+      ja: こんにちは。少し話してもいいですか？
+      note: 「お疲れさま」＝職場で、あいさつのように使う言葉。「ちょっといい？」＝少し時間をもらってもいい？（くだけた言い方）
+      en: Hi, good work today. Got a minute?
+    next: treat_gate
+
+  # day3-ramen: 田中先輩 paid for lunch → thanking again the next day.
+  treat_gate:
+    type: branch
+    if: { flag: tanaka_treated }
+    then: thank_lunch
+    else: ask_progress
+
+  # 昨日 is what makes it a next-day thanks; a bare ありがとう is too casual for a 先輩 and bare はい skips it.
+  thank_lunch:
+    type: input
+    text: （あ、昨日は田中さんにラーメンをおごってもらったんだった。まず、お礼を言おう。）
+    source: authored
+    hints:
+      ja: 昨日のお昼のお礼を、ていねいに言いましょう。「昨日は〜でした」と言います。
+      note: ごちそうになった次の日に、もう一度「昨日はごちそうさまでした」「昨日はありがとうございました」とお礼を言うと、ていねいです。
+      en: (Oh, Tanaka-san treated me to ramen yesterday. I'll say thanks for that first.)
+    accept:
+      - prefix: ['', あ、, 田中さん、, あ、田中さん、, あの、]
+        core:
+          - 昨日はごちそうさまでした
+          - 昨日はごちそうさまでした。おいしかったです
+          - 昨日はごちそうさまでした。ありがとうございました
+          - 昨日はラーメン、ごちそうさまでした
+          - 昨日はごちそうになりました
+          - 昨日はごちそうになりました。ありがとうございました
+          - 昨日はありがとうございました
+          - 昨日はありがとうございました。ごちそうさまでした
+          - 昨日はありがとうございました。おいしかったです
+    next: thank_reply
+
+  thank_reply:
+    type: line
+    speaker: tanaka
+    text: いえいえ、わざわざありがとう。{player}さんって律儀だね。また行こうね。
+    source: authored
+    hints:
+      ja: どういたしまして。もう一度お礼を言ってくれて、ありがとう。ていねいな人ですね。また食べに行きましょう。
+      note: 「わざわざ」＝しなくてもいいのに、手間をかけて。「律儀」＝礼儀や約束を、きちんと守る。次の日にもう一度お礼を言うのは、日本でよくある習慣です。
+      en: Oh, not at all — thanks for mentioning it. You're so conscientious. Let's go again sometime.
+    teach: { words: [わざわざ, 律儀] }
+    effects: { relationships: { tanaka: 1 } }
+    next: ask_progress
+
+  # The ticket shows the tests done (✔), so the answer is the tests; with or without "next I'll split".
+  ask_progress:
+    type: input
+    speaker: tanaka
+    text: 分割のチケット、今どこまで進んだ？
+    source: authored
+    hints:
+      ja: 仕事は、今どこまで終わりましたか？ チケットの✔を見ましょう。「テストを書きました」と答えます。
+      note: 「どこまで」＝どの段階まで。終わったことは「〜ました」「〜終わりました」「〜済みです」で言います。
+      en: How far along are you with the split ticket?
+    accept:
+      - prefix: ['', はい、, えっと、, 午前中に, はい、午前中に, 今のところ、]
+        core:
+          - テストを書きました
+          - テストを書き終わりました
+          - テストを追加しました
+          - テストは書きました
+          - テストは書き終わりました
+          - テストは追加しました
+          - テストの追加が終わりました
+          - テストの追加は終わりました
+          - 今の動きを確認するテストを書きました
+          - 今の動きを確認するテストを追加しました
+      - prefix: [テストは書きました。, テストは書き終わりました。, テストは追加しました。, テストの追加は終わりました。, テストは追加済みです。]
+        core: [これから関数を分けます, 次は関数を分けます, 今から関数を分けます, これから分割します, 次は分割です]
+      - テストは追加済みです
+      - テストまで終わりました
+      - テストまでできました
+    next: progress_ok
+
+  progress_ok:
+    type: line
+    speaker: tanaka
+    text: お、先にテストを書いたんだ。いいね。今の動きをテストで確かめてから分けると、安心だよね。
+    source: authored
+    hints:
+      ja: 先にテストを書いたのは、いいですね。テストのあとで関数を分けると、こわれた時にすぐわかります。
+      note: 「〜てから」＝〜が終わったあとで（順番をはっきり言う）。「確かめてから分ける」＝まず確かめて、そのあとで分ける。「安心」＝心配がない。
+      en: Oh, you wrote the tests first. Nice. Checking the current behaviour with tests before you split it is reassuring.
+    teach: { words: [安心], grammar: [g-te-kara] }
+    next: ask_order
+
+  # The ticket lists the order (split → callers → existing tests). A plain te-chain in that order is correct
+  # Japanese too, so it is accepted. The callers-first order is correct Japanese but can't work (the callers
+  # need the new function): a branch where 田中先輩 says so (R15). Bare はい／わかりました are not an answer.
+  ask_order:
+    type: input
+    speaker: tanaka
+    text: じゃあ、このあとはどういう順番で進める？
+    source: authored
+    hints:
+      ja: チケットの□の順番を見ましょう。「関数を分けてから、呼び出し元を直します」と答えます。
+      note: 「〜てから、〜」＝先のことが終わったあとで、次のことをする。仕事の順番を説明する時によく使います。「修正します」は「直します」のかたい言い方です。
+      en: Then what order will you do the rest in?
+    accept:
+      - prefix: ['', まず, まずは, 先に, えっと、まず, そうですね、まず, はい、まず]
+        core:
+          - 関数を分けてから、呼び出し元を直します
+          - 関数を分けてから、呼び出し元を修正します
+          - 関数を分けてから、呼び出し元のファイルを直します
+          - 関数を分けてから、呼び出し元のファイルを修正します
+          - 関数を分けてから、呼び出し元とテストを直します
+          - 関数を分けてから、呼び出し元と既存のテストを直します
+          - 関数を分割してから、呼び出し元を直します
+          - 関数を分割してから、呼び出し元を修正します
+          - 関数を分けてから、ほかのファイルを直します
+          - 関数を分けてから、呼び出し元を直そうと思います
+          - 関数を分けてから、呼び出し元を直す予定です
+          - メール送信の部分を分けてから、呼び出し元を直します
+      - prefix: ['', まず, まずは]
+        core:
+          - 関数を分けて、それから呼び出し元を直します
+          - 関数を分けて、呼び出し元を直して、既存のテストを直します
+          - 関数を分けて、呼び出し元を直して、テストを直します
+    branches:
+      - accept:
+          - prefix: ['', まず, 先に]
+            core:
+              - 呼び出し元を直してから、関数を分けます
+              - 呼び出し元を修正してから、関数を分けます
+              - 既存のテストを直してから、関数を分けます
+              - テストを直してから、関数を分けます
+        next: order_swap
+    next: order_ok
+
+  order_swap:
+    type: line
+    speaker: tanaka
+    text: うーん、呼び出し元もテストも、新しい関数ができる前に直すのは難しいんじゃない？ 先に関数を分けちゃおう。
+    source: authored
+    hints:
+      ja: 新しい関数ができる前に、ほかのファイルを直すのは難しいと思います。まず関数を分けましょう。
+      note: 「〜んじゃない？」＝「〜と思うけど、どう？」のくだけた言い方。「分けちゃおう」＝「分けてしまおう」の話し言葉。
+      en: Hmm, you can't really fix the callers or the tests until the new function exists, can you? Let's split the function first.
+    next: order_ok
+
+  order_ok:
+    type: line
+    speaker: tanaka
+    text: うん、その順番でいいと思う。そういえば、呼び出し元って何か所あった？
+    source: authored
+    hints:
+      ja: その順番で、いいです。ところで、その関数を使っているところは、いくつありましたか？
+      note: 「順番」＝どれを先に、どれをあとにするか。「〜か所」＝場所を数える言葉。「何か所」＝いくつの場所。
+      en: Yeah, I think that order works. By the way, how many call sites were there?
+    teach: { words: [順番] }
+    next: callers
+
+  callers:
+    type: line
+    text: （検索したら、四か所あった。見積もりの時は、二か所くらいだと思っていたのに……。）
+    source: authored
+    hints:
+      ja: 調べたら、四つありました。見積もりの時は、二つぐらいだと考えていました。
+      note: 「検索」＝コンピューターで探すこと。「〜のに」＝思っていたことと、ちがった時の気持ち。
+      en: (When I searched, there were four. At estimate time I'd thought there were about two...)
+    teach: { words: [検索] }
+    next: report
+
+  report:
+    type: choice
+    text: 見積もりより作業が増えそうだ。田中さんに、どう伝えよう？
+    source: authored
+    hints:
+      ja: 思ったより、仕事が多くなりそうです。先輩に、どう話しますか？
+      note: 「増える」＝多くなる。仕事で心配なことがある時、早めに伝えるかどうかが大切です。
+      en: It looks like there's more work than I estimated. How should I put it to Tanaka-san?
+    options:
+      - text: 四か所でした。思ったより多いので、金曜日に間に合わないようなら、早めに相談させてください。
+        en: Four. That's more than I thought, so if it looks like it won't make Friday, I'd like to talk it over with you early.
+        next: report_ok
+        effects: { relationships: { tanaka: 1 } }
+      - text: 四か所でした。予定より少し増えそうなので、夕方にもう一度ご報告します。
+        en: Four. It looks like a bit more than planned, so I'll give you another update this evening.
+        next: report_ok
+        effects: { relationships: { tanaka: 1 } }
+      - text: 四か所でした。でも、大丈夫です。なんとかします。
+        en: Four. But it's fine. I'll manage.
+        next: report
+        effects: { relationships: { tanaka: -1 } }
+        etiquette:
+          ja: 見積もりより作業が増えそうな時に「大丈夫です」とだけ言うと、あとで遅れた時に、まわりが困ってしまうことがあります。日本の職場では「報連相」（報告・連絡・相談）が大切だとよく言われます。心配なことは早めに伝えて相談するほうが、安心してもらえることが多いです。
+          en: When the work looks bigger than estimated, just saying "it's fine" can leave people stuck if it slips later. Japanese workplaces often stress 報連相 (report, inform, consult); raising a worry early usually reassures people more.
+
+  report_ok:
+    type: line
+    speaker: tanaka
+    text: 四か所か。早めに言ってくれて助かるよ。じゃあ、夕方にもう一回、進み具合を報告してね。間に合わなそうなら、部長には私からも話すから。
+    source: authored
+    hints:
+      ja: 早く教えてくれて、よかったです。夕方に、どこまで終わったか、また教えてください。金曜日に終わらないなら、私も部長に話します。
+      note: 「助かる」＝手伝ってもらって楽になる。「進み具合」＝仕事がどこまで進んだか。「報告」＝仕事のことを、上の人に伝えること。「間に合わなそう」＝「間に合わないかもしれない」の話し言葉。
+      en: Four, huh. Thanks for telling me early. Then give me another progress update this evening. If it looks like it won't make it, I'll talk to the department head too.
+    teach: { words: [進み具合, 報告] }
+    next: ask_pr
+
+  # いつ asks for a time, but the scene drills the condition (テストが通ってから). Time answers are correct
+  # Japanese, so they are a branch where 田中先輩 adds the condition (R15). No date is pinned (see header).
+  ask_pr:
+    type: input
+    speaker: tanaka
+    text: で、プルリクはいつ出す？
+    source: authored
+    hints:
+      ja: プルリクは、テストが全部うまくいったあとで出します。「テストが全部通ってから出します」と答えましょう。
+      note: 「テストが通る」＝テストが全部成功する。「〜てから出します」で、出す前に終わらせることを言えます。
+      en: And when will you put up the pull request?
+    accept:
+      - prefix: ['', はい、, えっと、, そうですね、]
+        core:
+          - テストが全部通ってから出します
+          - テストが通ってから出します
+          - 既存のテストを直してから出します
+          - テストを全部直してから出します
+          - 全部直してから出します
+          - 全部終わってから出します
+          - テストが全部通ってから出そうと思います
+          - テストが全部通ってから出す予定です
+          - テストが全部通ってからにします
+          - テストが通ってからにします
+          - テストが全部通ったら出します
+          - テストが通ったら出します
+    branches:
+      - accept:
+          - prefix: ['', たぶん, えっと、, そうですね、]
+            core:
+              - 金曜日に出します
+              - 金曜日の午後に出します
+              - 金曜日の夕方までに出します
+              - 明日出します
+              - 明日の午後に出します
+              - 今日の夕方に出します
+              - 今日中に出します
+        next: pr_time
+    next: pr_ok
+
+  pr_time:
+    type: line
+    speaker: tanaka
+    text: うん。でも、出すのはテストが全部通ってからね。
+    source: authored
+    hints:
+      ja: いいです。でも、テストが全部うまくいったあとで、出してください。
+      note: 「〜てからね」＝「〜てから（出して）ね」の、うしろを省いた言い方。
+      en: Sure. But only once all the tests pass, okay?
+    next: pr_ok
+
+  pr_ok:
+    type: line
+    speaker: tanaka
+    text: 了解。レビューは私がやるから、出したら声をかけてね。
+    source: authored
+    hints:
+      ja: わかりました。私がレビューをするので、プルリクを出したら、教えてください。
+      note: 「了解」＝わかった（同僚や後輩によく使う）。「声をかける」＝話しかけて知らせる。
+      en: Got it. I'll do the review, so give me a shout when it's up.
+    next: weekend
+
+  weekend:
+    type: line
+    speaker: tanaka
+    text: そういえば、ニュースで見たんだけど、週末は強い寒波が来るらしいよ。金曜日までに終わらせて、週末は暖かくしてゆっくり休もうね。
+    source: authored
+    hints:
+      ja: ニュースによると、週末はとても寒くなります。金曜日に仕事を終わらせて、週末は暖かい部屋で休みましょう。
+      note: 「寒波」＝とても冷たい空気が来て、急に寒くなること。「〜らしい」＝聞いた話では〜。「〜までに」＝その時より前に（しめきり）。「暖かくする」＝服や部屋を暖かくする。
+      en: By the way, I saw on the news that a strong cold snap is coming this weekend. Let's get this done by Friday and take it easy somewhere warm over the weekend.
+    teach: { words: [寒波], grammar: [g-made-ni] }
+    next: closing
+
+  closing:
+    type: line
+    text: 関数を分けてから、呼び出し元を直す。テストが通ってから、プルリクを出す。順番が決まると、少し気が楽になった。
+    source: authored
+    hints:
+      ja: 次にすることの順番がわかって、少し心配がなくなりました。
+      note: 「〜てから」＝〜が終わったあとで。「気が楽になる」＝心配が少なくなって、楽な気持ちになる。
+      en: Split the function, then fix the callers. Once the tests pass, put up the pull request. With the order settled, I feel a bit lighter.
+    next: done
+
+  done:
+    type: end
