@@ -1,0 +1,353 @@
+# Day 5, 朝 at home (Friday 4 December, the morning of the day-5 news: a 空き巣 in 三丁目, cash stolen, nobody home,
+# a window not locked). The player locks her front door on the way to work; 佐藤さん next door comes out and talks
+# about the news (the player does not live in 三丁目; it is a part of town nearby). Her friend had her bag stolen at
+# the station last month (知らない人にかばんを盗まれた); asking whether the friend was all right is right, blaming the
+# victim is the etiquette slip (friend_again then offers only the two caring replies). 佐藤さん asks whether the
+# player has ever had anything stolen (typed: 私も自転車を盗まれたことがあります…; "never" is accepted too and
+# branches). She asks about the window locks (the news quoted the police); the player either goes back and finds
+# the balcony window unlocked, or says she already checked. お互い、気をつけましょうね (typed: the promise), then, with
+# a close relationship, the warm goodbye (いつでも声をかけて／お互い様), and the walk to the station.
+# Grammar picked with `npm run vault-suggest` (the brief's target, vault status shaky, unused before):
+#   g-ukemi-mochinushi (N1（人）はN2（人）にN3をV受身形: 友だちも…知らない人にかばんを盗まれた; the player's own
+#                       〜を盗まれたことがあります; new note, linked to the vault note. sato_detail's 入られた and
+#                       friend_ok's 取られていた are other passives, explained in their notes, not taught as this point)
+# Carried over: 鍵, 留守, お互い様 (day2-parcel), 辺り (day1-morning), 空き巣, 現金 (the day-5 news).
+# Reads the `sato` relationship (day1-morning, day2-parcel, up to 4): ≥ 2 → she greets the player warmly; ≥ 3 → the
+# warm goodbye. Asking after the friend adds sato +1.
+# 佐藤さん speaks polite です／ます with warm endings (〜ね, 〜んですって); the player answers in です／ます.
+# Flags later quests may read: none new.
+# Etiquette point: when someone tells you about a theft, people usually ask after the victim first; implying the
+# victim was careless comes across as unkind.
+id: day5-sato-burglary
+title: 朝・佐藤さんと空き巣の話
+review: ai-checked
+start: leave
+readings:
+  三丁目: さんちょうめ
+  開い: あい   # 開いて／開いた／開いてた: the door opens, the lock is open (あく); kuromoji reads ひらい
+  戸締まり: とじまり
+  お互い様: おたがいさま
+  おはようございます: おはようございます
+  行ってらっしゃい: いってらっしゃい
+  行ってきます: いってきます
+  行ってまいります: いってまいります
+senses:
+  # The sense each teach word has in this scene (JMdict id, sense counted from 1).
+  鍵: 1260490                         # the door / window lock and key, not a piano key (as in day2-parcel)
+  空き巣: { id: 1586220, sense: 3 }   # "burglary of an empty house; burglar", not "empty nest" (as in the day-5 news)
+  かかる: { id: 1207590, sense: 10 }  # 鍵がかかる: "to be locked"
+  かける: { id: 1207610, sense: 10 }  # 鍵をかける: "to lock"
+nodes:
+  leave:
+    type: line
+    text: 金曜日の朝。会社に行く前に、玄関のドアに鍵をかけた。
+    source: authored
+    hints:
+      ja: 金曜日の朝です。会社に行く前に、ドアをしめて、鍵をかけました。
+      note: 「鍵をかける」＝ドアや窓が開かないようにする。玄関＝家の入り口。
+      en: Friday morning. Before leaving for work, I locked the front door.
+    teach: { words: [鍵, 玄関] }
+    next: sato_meet
+
+  sato_meet:
+    type: line
+    text: すると、隣のドアが開いて、佐藤さんが顔を出した。
+    source: authored
+    hints:
+      ja: その時、となりの部屋のドアが開きました。佐藤さんが出てきました。
+      note: 「すると」＝そうしたら、ちょうどその時。「顔を出す」＝ちょっと外に出てきて、すがたを見せる。
+      en: Just then, the door next to mine opened and Sato-san looked out.
+    next: sato_gate
+
+  # Reads day1-morning / day2-parcel: with sato ≥ 2 she was hoping to catch the player.
+  sato_gate:
+    type: branch
+    if: { relationship: sato, gte: 2 }
+    then: sato_warm
+    else: sato_plain
+
+  sato_warm:
+    type: line
+    speaker: sato
+    text: あら、{player}さん、おはようございます。ちょうどよかった。ちょっとお話ししたいことがあったんですよ。
+    source: authored
+    hints:
+      ja: 佐藤さんがあいさつをしました。ちょうどあなたに話したいことがあったので、よかったと言っています。
+      note: 「ちょうどよかった」＝ちょうどいい時に、あなたが出てきた。「お話しする」＝「話す」の謙譲語（自分がする時のていねいな言い方）。
+      en: Oh, good morning! Perfect timing — there was something I wanted to tell you.
+    next: sato_news
+
+  sato_plain:
+    type: line
+    speaker: sato
+    text: あら、{player}さん、おはようございます。今朝も冷えますね。
+    source: authored
+    hints:
+      ja: 佐藤さんがあいさつをしました。今日の朝も寒いですね、と言っています。
+      note: 「冷える」＝寒くなる、つめたくなる。「今朝も」＝今日の朝も（昨日と同じように）。
+      en: Oh, good morning. Chilly again this morning, isn't it?
+    next: sato_news
+
+  sato_news:
+    type: choice
+    speaker: sato
+    text: ねえ、今朝のニュース、見ました？　三丁目の家に空き巣が入ったんですって。
+    source: authored
+    hints:
+      ja: 今日のニュースを見ましたか。三丁目の家に、人がいない時にどろぼうが入りました。
+      note: 空き巣＝人がいない家に入って物を盗むこと、またはその人。「〜んですって」＝「〜そうです」の話し言葉で、聞いた話を伝える時の言い方です。親しい人との会話でよく使います。
+      en: Did you see the news this morning? A burglar broke into a house in 3-chome, apparently.
+    # validate warns "三丁目" not in dictionary: JMdict has no entry for this place-name number; the reading is pinned above and it is not taught.
+    teach: { words: [空き巣] }
+    options:
+      - text: 見ました。怖いですね。
+        en: I saw it. It's scary, isn't it?
+        next: sato_detail
+      - text: いえ、知りませんでした。三丁目って、わりと近いですよね。
+        en: No, I hadn't heard. 3-chome's fairly close, isn't it?
+        next: sato_detail
+
+  sato_detail:
+    type: line
+    speaker: sato
+    text: 昼間、家の人が留守の時に入られたそうですよ。窓に鍵がかかっていなかったんですって。
+    source: authored
+    hints:
+      ja: 昼に、家にだれもいない時に、空き巣が入りました。窓の鍵が開いていました。
+      note: 留守＝家にいないこと。「入られた」は「入る」の受け身で、空き巣に入られて家の人が困った、という気持ちを表します。「鍵がかかる」＝鍵がしまっている。
+      en: They say it happened in the daytime, while the family was out. Apparently a window wasn't locked.
+    teach: { words: [留守, 窓] }
+    next: sato_friend
+
+  sato_friend:
+    type: choice
+    speaker: sato
+    text: 実はね、私の友だちも先月、駅のベンチで、知らない人にかばんを盗まれたんですよ。
+    source: authored
+    hints:
+      ja: 佐藤さんの友だちのかばんを、先月、駅で知らない人が盗みました。友だちのことを気づかって返しましょう。
+      note: 「盗まれた」は「盗む」の受け身です。「友だちは知らない人にかばんを盗まれた」＝知らない人が友だちのかばんを盗んで、友だちが困った。「実はね」＝本当のことを打ち明ける時の言い方。
+      en: Actually, a friend of mine had her bag stolen by a stranger on a bench at the station last month.
+    teach: { words: [盗む], grammar: [g-ukemi-mochinushi] }
+    options:
+      - text: えっ、大丈夫だったんですか？
+        en: Oh no, was she all right?
+        next: friend_ok
+        effects: { relationships: { sato: 1 } }
+      - text: それは大変でしたね。
+        en: That must have been awful for her.
+        next: friend_ok
+      - text: でも、かばんをちゃんと見ていなかったほうも悪いですよね。
+        en: But whoever wasn't watching their bag is partly at fault too, aren't they?
+        next: friend_again
+        etiquette:
+          ja: 被害にあった人を責めるような言い方は、聞いている人を嫌な気持ちにさせやすいです。佐藤さんの友だちのことなので、まず「大丈夫だったんですか」「大変でしたね」と気づかうのが自然です。
+          en: Talking as if the victim were to blame tends to upset people, all the more when it's about the speaker's friend. Asking whether she was all right, or saying it must have been awful, comes first.
+
+  friend_again:
+    type: choice
+    text: 今のは言い方がよくなかった。まず、佐藤さんの友だちのことを気づかおう。
+    source: authored
+    hints:
+      ja: さっきの言葉はよくなかったです。友だちは大丈夫だったか、聞きましょう。
+      note: 「気づかう」＝相手のことを心配して、思いやる。「〜おう」＝自分でそうしようと決める形（気づかう→気づかおう）。
+      en: That came out wrong. I should show some concern for her friend first.
+    options:
+      - text: すみません。お友だち、大丈夫だったんですか？
+        en: Sorry. Was your friend all right?
+        next: friend_ok
+        effects: { relationships: { sato: 1 } }
+      - text: すみません。それは大変でしたね。
+        en: Sorry. That must have been awful for her.
+        next: friend_ok
+
+  friend_ok:
+    type: line
+    speaker: sato
+    text: ええ、けがはなかったんですけどね。かばんは次の日に見つかったけど、中の現金は取られていたそうです。
+    source: authored
+    hints:
+      ja: 友だちはけがをしませんでした。かばんは次の日に見つかりました。でも、中のお金はなくなっていました。
+      note: 現金＝お札やコインのお金。「取られていた」＝見つかった時には、もうだれかが取っていた（受け身）。「〜そうです」＝聞いた話を伝える言い方。
+      en: Yes, she wasn't hurt, at least. The bag turned up the next day, but the cash inside had been taken.
+    teach: { words: [現金] }
+    next: ask_you
+
+  ask_you:
+    type: input
+    speaker: sato
+    text: '{player}さんは、何か盗まれたこと、あります？'
+    source: authored
+    hints:
+      ja: 何かを盗まれたことがありますか、と聞かれました。たとえば「私も自転車を盗まれたことがあります」と答えましょう。ない時は「いいえ、ありません」。
+      note: 「盗む」の受け身は「盗まれる」。自分の物をとられた時は「（私は）自転車を盗まれました」と言います。「私の自転車が盗まれました」も言えます。「〜たことがある」＝前にそういう経験をした。
+      en: "Have you ever had anything stolen? (e.g. \"I had my bike stolen once too.\" If not: \"No, never.\")"
+    # Any of the usual things people lose this way is accepted, with を盗まれた, が盗まれた (the thing as subject) or
+    # を取られた; a bare はい／あります does not say what happened, so it is rejected.
+    accept:
+      - prefix: ['', はい、, ええ、, 私も, はい、私も, 実は私も, 前に, 私も前に, 昔, 私も昔, 一度, 私も一度, 学生の時に, 私も学生の時に,
+          はい、学生の時に]
+        core: [
+          自転車を盗まれたことがあります, 自転車を盗まれました, 自転車を盗まれたんです, 自転車を盗まれたことがあるんです, 自転車が盗まれたことがあります, 自転車が盗まれました, 自転車盗まれたことがあります, 自転車を取られたことがあります, 自転車を取られました,
+          財布を盗まれたことがあります, 財布を盗まれました, 財布を盗まれたんです, 財布を盗まれたことがあるんです, 財布が盗まれたことがあります, 財布が盗まれました, 財布盗まれたことがあります, 財布を取られたことがあります, 財布を取られました,
+          かばんを盗まれたことがあります, かばんを盗まれました, かばんを盗まれたんです, かばんを盗まれたことがあるんです, かばんが盗まれたことがあります, かばんが盗まれました, かばん盗まれたことがあります, かばんを取られたことがあります, かばんを取られました,
+          バッグを盗まれたことがあります, バッグを盗まれました, バッグを盗まれたんです, バッグを盗まれたことがあるんです, バッグが盗まれたことがあります, バッグが盗まれました, バッグ盗まれたことがあります, バッグを取られたことがあります, バッグを取られました,
+          傘を盗まれたことがあります, 傘を盗まれました, 傘を盗まれたんです, 傘を盗まれたことがあるんです, 傘が盗まれたことがあります, 傘が盗まれました, 傘盗まれたことがあります, 傘を取られたことがあります, 傘を取られました,
+          スマホを盗まれたことがあります, スマホを盗まれました, スマホを盗まれたんです, スマホを盗まれたことがあるんです, スマホが盗まれたことがあります, スマホが盗まれました, スマホ盗まれたことがあります, スマホを取られたことがあります, スマホを取られました,
+          携帯を盗まれたことがあります, 携帯を盗まれました, 携帯を盗まれたんです, 携帯を盗まれたことがあるんです, 携帯が盗まれたことがあります, 携帯が盗まれました, 携帯盗まれたことがあります, 携帯を取られたことがあります, 携帯を取られました,
+          お金を盗まれたことがあります, お金を盗まれました, お金を盗まれたんです, お金を盗まれたことがあるんです, お金が盗まれたことがあります, お金が盗まれました, お金盗まれたことがあります, お金を取られたことがあります, お金を取られました,
+          現金を盗まれたことがあります, 現金を盗まれました, 現金を盗まれたんです, 現金を盗まれたことがあるんです, 現金が盗まれたことがあります, 現金が盗まれました, 現金盗まれたことがあります, 現金を取られたことがあります, 現金を取られました,
+          車を盗まれたことがあります, 車を盗まれました, 車を盗まれたんです, 車を盗まれたことがあるんです, 車が盗まれたことがあります, 車が盗まれました, 車盗まれたことがあります, 車を取られたことがあります, 車を取られました,
+        ]
+    next: sato_also
+    branches:
+      # Never having had anything stolen is a fine answer too: her short reply, then the same window question.
+      - accept:
+          - いいえ
+          - いえ
+          - prefix: ['', いいえ、, いえ、, 私は, いいえ、私は, 今のところ, 幸い, いいえ、今まで, 今まで]
+            core: [ありません, ないです, 一度もありません, 一度もないです, ないですね, ありませんね, 盗まれたことはありません, 盗まれたことはないです]
+        next: sato_never
+
+  sato_also:
+    type: line
+    speaker: sato
+    text: あら、{player}さんも？　本当に嫌な気持ちになりますよね。
+    source: authored
+    hints:
+      ja: あなたも盗まれたことがあるんですね。盗まれると、とても嫌な気持ちになります。
+      note: 「嫌な気持ちになる」＝気分が悪くなる。「〜よね」＝相手も同じ気持ちだと思って言う言い方。
+      en: Oh, you too? It really leaves you feeling awful, doesn't it.
+    next: sato_lock
+
+  sato_never:
+    type: line
+    speaker: sato
+    text: それはよかった。でも、いつ何があるかわかりませんからね。
+    source: authored
+    hints:
+      ja: 盗まれたことがなくて、よかったです。でも、これから何が起きるかはわかりません。
+      note: 「いつ何があるかわからない」＝いつ、どんなことが起きるか、前もってはわからない。
+      en: That's good. But you never know what might happen.
+    next: sato_lock
+
+  sato_lock:
+    type: choice
+    speaker: sato
+    text: '{player}さんのところは、窓の鍵、大丈夫ですか？　ニュースでも、出かける時は窓にも鍵をかけてくださいって言ってましたよ。'
+    source: authored
+    hints:
+      ja: あなたの部屋の窓に、鍵はかかっていますか。ニュースでも、出かける時は窓の鍵もかけてと言っていました。
+      note: 「〜のところ」＝〜の家、〜の部屋。「〜って言ってました」＝「〜と言っていました」の話し言葉。
+      en: What about your place — are your windows locked? The news said to lock the windows too when you go out.
+    options:
+      - text: あ、ベランダの窓、鍵をかけたかな……。ちょっと見てきます。
+        en: Oh, did I lock the balcony window...? I'll just go and check.
+        next: check_window
+      - text: 出る前に、窓も確認しました。大丈夫です。
+        en: I checked the windows too before I came out. They're fine.
+        next: sato_checked
+
+  check_window:
+    type: line
+    text: 部屋に戻ってベランダの窓を見ると、鍵が開いたままだった。あわてて鍵をかけて、佐藤さんに伝えた。
+    source: authored
+    hints:
+      ja: 部屋に戻って、ベランダの窓を見ました。鍵が開いていました。いそいで鍵をかけて、佐藤さんに話しました。
+      note: ベランダ＝部屋の外にある、洗濯物などを干す場所。「〜たまま」＝その状態が変わらないで続いている。「あわてて」＝いそいで、びっくりして。
+      en: I went back in and looked at the balcony window. It had been left unlocked. I hurriedly locked it and went to tell Sato-san.
+    teach: { words: [ベランダ] }
+    next: window_back
+
+  window_back:
+    type: line
+    speaker: sato
+    text: やっぱり開いてたんですか。出かける前に気がついて、よかったですね。
+    source: authored
+    hints:
+      ja: 窓の鍵が開いていたんですね。家を出る前にわかって、よかったです。
+      note: 「やっぱり」＝思っていたとおり。「開いてた」＝「開いていた」の話し言葉。「気がつく」＝気づく、わかる。
+      en: So it was unlocked after all? Good thing you noticed before you left.
+    next: sato_careful
+
+  sato_checked:
+    type: line
+    speaker: sato
+    text: さすが{player}さん、しっかりしてますね。
+    source: authored
+    hints:
+      ja: あなたはちゃんとしている人ですね、とほめています。
+      note: 「さすが」＝思っていたとおりすごい。「しっかりしている」＝ちゃんとしていて、たよりになる。
+      en: That's just like you — you're so on top of things.
+    next: sato_careful
+
+  sato_careful:
+    type: input
+    speaker: sato
+    text: 最近、この辺りも物騒ですからね。お互い、気をつけましょうね。
+    source: authored
+    hints:
+      ja: このへんも、最近あぶないです。あなたも私も気をつけましょう。「はい、気をつけます」と返しましょう。
+      note: 物騒＝あぶない、安全ではない。「お互い」＝あなたも私も。「気をつけましょう」＝いっしょに注意しよう、とさそう言い方。返事は「はい、気をつけます」「佐藤さんも気をつけてくださいね」など。
+      en: It's not so safe around here lately either. Let's both be careful. (Promise to be careful.)
+    teach: { words: [物騒, お互い, 辺り] }
+    # validate warns "お気" not in dictionary (佐藤さんもお気をつけて／お気をつけください in the answers): kuromoji splits お気＋を; the answers still match as typed, in kanji and kana (tested).
+    # はい／そうですね alone do not answer the 気をつけましょう that is being drilled, so they are rejected.
+    accept:
+      - prefix: ['', はい、, ええ、, そうですね、, 本当ですね、, ありがとうございます、, 教えてくださってありがとうございます、]
+        core: [気をつけます, 気をつけますね, 気をつけましょう, 気をつけましょうね, お互い気をつけましょう, お互い気をつけましょうね,
+          お互いに気をつけましょう, 私も気をつけます, ちゃんと気をつけます, 戸締まりに気をつけます, 佐藤さんも気をつけてください,
+          佐藤さんも気をつけてくださいね, 佐藤さんもお気をつけて, 佐藤さんもお気をつけください]
+      - prefix: [気をつけます、, はい、気をつけます、, 私も気をつけます、, はい、私も気をつけます、]
+        core: [佐藤さんも気をつけてください, 佐藤さんも気をつけてくださいね, 佐藤さんもお気をつけて, 佐藤さんもお気をつけください]
+    next: bye_gate
+
+  # Reads day1-morning / day2-parcel (and the friend reply above): with sato ≥ 3 she adds a warm word.
+  bye_gate:
+    type: branch
+    if: { relationship: sato, gte: 3 }
+    then: sato_bye_warm
+    else: sato_bye
+
+  sato_bye_warm:
+    type: line
+    speaker: sato
+    text: 何かあったら、遠慮しないで、いつでも声をかけてくださいね。困った時はお互い様ですから。
+    source: authored
+    hints:
+      ja: 何か困ったことがあったら、いつでも私に言ってください。困った時は助け合いましょう。
+      note: 「遠慮しないで」＝気をつかわないで。「声をかける」＝話しかける、呼ぶ。「お互い様」＝おたがいに同じ立場なので、助け合うのは当然だということ。
+      en: If anything happens, don't hesitate — just give me a shout any time. We all help each other out when things go wrong.
+    teach: { words: [遠慮, お互い様] }
+    next: sato_bye
+
+  sato_bye:
+    type: choice
+    speaker: sato
+    text: じゃあ、行ってらっしゃい。
+    source: authored
+    hints:
+      ja: 出かける時のあいさつで返しましょう。
+      note: 「行ってらっしゃい」と言われたら、「行ってきます」と返します。「行ってまいります」は、もっとていねいな言い方です。
+      en: Well, have a good day!
+    options:
+      - text: 行ってきます。
+        en: I'm off.
+        next: walk
+      - text: ありがとうございます。行ってまいります。
+        en: Thank you. I'll be off, then.
+        next: walk
+
+  walk:
+    type: line
+    text: 駅に向かいながら思った。これからは、出かける前と寝る前に、戸締まりをちゃんと確認しよう。
+    source: authored
+    hints:
+      ja: 駅に行く時に、考えました。家を出る前と寝る前に、ドアや窓の鍵をちゃんと見ようと決めました。
+      note: 戸締まり＝ドアや窓をしめて、鍵をかけること。確認＝本当にそうか、たしかめること。「〜しよう」＝自分でそうすると決める形。
+      en: "On the way to the station, I made up my mind: from now on, I'll check the doors and windows properly before I go out and before bed."
+    teach: { words: [戸締まり, 確認] }
+    next: done
+
+  done:
+    type: end
