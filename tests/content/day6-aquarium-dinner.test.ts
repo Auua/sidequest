@@ -60,7 +60,7 @@ describe('day6-aquarium-dinner playthrough', () => {
       expect(r.submit('うん')).toEqual({ correct: false })
       expect(r.submit('ペンギンだと思う')).toEqual({ correct: true })
     })
-    step('popular_reply', () => r.advance())
+    step('popular_same', () => r.advance())
     step('colder', () => r.advance())
     step('cook_ask', () => r.choose(0))
     step('cook_time', () => {
@@ -69,6 +69,7 @@ describe('day6-aquarium-dinner playthrough', () => {
     })
     step('cook_buy', () => r.choose(0))
     step('cook_list', () => r.advance())
+    step('pay', () => r.advance())
     step('bye', () => r.choose(0))
     expect(r.view().kind).toBe('end')
 
@@ -80,6 +81,7 @@ describe('day6-aquarium-dinner playthrough', () => {
         'word:約束', // carried over from day1-line / day3-date
         'word:人気',
         'word:材料',
+        'word:割り勘', // carried over from day3-date
         'grammar:g-to-omou',
         'grammar:g-ichiban', // carried over from day6-aquarium
         'grammar:g-kankeisetsu', // carried over from day6-aquarium
@@ -97,19 +99,59 @@ describe('day6-aquarium-dinner playthrough', () => {
     r.choose(1) // pick
     r.advance() // served
     expect(nodeOf(r)).toBe('zoo_popular')
-    expect(r.submit('パンダの赤ちゃんだと思う')).toEqual({ correct: true })
-    expect(nodeOf(r)).toBe('popular_reply')
+    expect(r.submit('キリンだと思います')).toEqual({ correct: true })
+    expect(nodeOf(r)).toBe('popular_other')
     r.advance()
     r.advance() // colder
     expect(nodeOf(r)).toBe('next_time')
     r.choose(1)
     expect(nodeOf(r)).toBe('next_time_reply')
     r.advance()
+    expect(nodeOf(r)).toBe('pay')
+    r.advance()
     expect(nodeOf(r)).toBe('bye')
     r.choose(1)
     expect(r.view().kind).toBe('end')
     expect(r.state.taughtToday).toEqual(expect.arrayContaining(['word:楽しみ', 'grammar:g-to-omou']))
     expect(r.state.taughtToday).not.toContain('word:材料')
+  })
+
+  it('weekend_busy + promised_to_cook: he asks about tomorrow evening, not "are you free tomorrow"', () => {
+    const r = start('cook_gate', { day6_plan: 'zoo', promised_to_cook: true, weekend_busy: true })
+    expect(nodeOf(r)).toBe('cook_ask_busy')
+    const c = quest.nodes['cook_ask_busy']
+    if (c?.type !== 'choice') throw new Error('cook_ask_busy is not a choice')
+    expect(c.text?.raw).toContain('週末は忙しいって言ってたけど')
+    expect(c.options[0]?.text.raw).toBe('うん、夜なら大丈夫。うちで作るね。')
+    r.choose(0)
+    expect(nodeOf(r)).toBe('cook_time')
+    expect(r.submit('6時くらいに来て')).toEqual({ correct: true })
+    expect(nodeOf(r)).toBe('cook_buy')
+    expect(start('cook_gate', { day6_plan: 'zoo', promised_to_cook: true }).view()).toMatchObject({ nodeId: 'cook_ask' })
+  })
+
+  it('popular: the obvious favourites agree (だよな), the others branch to そうかもな', () => {
+    for (const a of ['ペンギンだと思います', 'さっき見たクラゲかな', 'ペンギンが一番人気だった']) {
+      const r = start('aq_popular')
+      expect(r.submit(a), a).toEqual({ correct: true })
+      expect(nodeOf(r), a).toBe('popular_same')
+    }
+    for (const a of ['あそこで泳いでた魚だと思う', 'エイ', 'イワシの群れ', '魚の群れかな']) {
+      const r = start('aq_popular')
+      expect(r.submit(a), a).toEqual({ correct: true })
+      expect(nodeOf(r), a).toBe('popular_other')
+    }
+    const zoo = { day6_plan: 'zoo' }
+    for (const a of ['木に登ってた赤ちゃん', '木に登っていた赤ちゃんだと思う', 'パンダの赤ちゃんに決まってるでしょ']) {
+      const r = start('zoo_popular', zoo)
+      expect(r.submit(a), a).toEqual({ correct: true })
+      expect(nodeOf(r), a).toBe('popular_same')
+    }
+    for (const a of ['ゾウ', 'ライオンかな']) {
+      const r = start('zoo_popular', zoo)
+      expect(r.submit(a), a).toEqual({ correct: true })
+      expect(nodeOf(r), a).toBe('popular_other')
+    }
   })
 
   it('blowing your nose hard at the table is the etiquette slip, and loops back', () => {
@@ -153,6 +195,14 @@ describe('day6-aquarium-dinner playthrough', () => {
     ['cook_time', 'ろくじごろきて'],
     ['cook_time', '六時ごろ来て'],
     ['cook_time', '7時ごろに来られる？'],
+    ['cook_time', '6時くらいに来て'],
+    ['cook_time', '6時ごろ来てね'],
+    ['cook_time', '6時ぐらいかな'],
+    ['cook_time', '6時ごろにはできると思います'],
+    ['cook_time', '7時でいいよ'],
+    ['cook_time', '6時ごろおいで'],
+    ['aq_popular', 'ペンギンだと思います'],
+    ['aq_popular', 'クラゲがいちばん人気だったと思います'],
   ])('%s accepts %s', (id, answer) => {
     const flags = id === 'zoo_popular' ? { day6_plan: 'zoo' } : AQ
     expect(start(id, flags).submit(answer)).toEqual({ correct: true })
