@@ -2,8 +2,8 @@
 // Sunday noon at the 百円ショップ by the station: the shelf and aisle signs (〜用, 〜と書いてあります), plates and
 // chopsticks for two (promised_to_cook → tonight's 肉じゃが with ハルト; otherwise stocking up), asking a clerk where
 // the chopsticks are, reading a price tag aloud for an older customer, and the register.
-// Carry-over from earlier days: 店員, 品出し, 通路 and レジ袋 (day1-super, with 〜はどこにありますか), 約束 (day1-line),
-// and the day6-train grammar g-tochuu (レジに向かう途中) are taught again here.
+// Carry-over from earlier days: 通路 (day1-super, with 〜はどこにありますか) and the day6-train grammar g-tochuu
+// (レジに向かう途中で) are taught again here.
 import { readFileSync } from 'node:fs'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { QuestRunner } from '../../src/engine/runner'
@@ -83,11 +83,8 @@ describe('day7-100yen playthrough', () => {
     expect(taught.filter((t) => t.startsWith('word:')).length).toBeGreaterThanOrEqual(5)
     expect(taught).toEqual(
       expect.arrayContaining([
-        'word:店員', // carried over from day1-super
-        'word:品出し', // carried over from day1-super
         'word:通路', // carried over from day1-super
-        'word:レジ袋', // carried over from day1-super
-        'word:約束', // carried over from day1-line
+        'word:二人分',
         'word:食器',
         'word:値札',
         'word:用品',
@@ -129,19 +126,25 @@ describe('day7-100yen playthrough', () => {
     expect(nodeOf(r)).toBe('outside_stock')
     r.advance()
     expect(r.view().kind).toBe('end')
-    expect(r.state.taughtToday).not.toContain('word:約束')
+    expect(r.state.taughtToday).not.toContain('word:約束') // no longer a teach word (round 1 trim)
     expect(r.state.taughtToday).toEqual(expect.arrayContaining(['word:二人分', 'grammar:g-to-kaite-aru']))
   })
 
-  it('opening the chopsticks bag before paying is the etiquette slip, and loops back', () => {
+  it('opening the chopsticks bag before paying is the etiquette slip; afterwards only the two sensible options remain', () => {
     const r = start('chopsticks')
     r.choose(1)
     expect(r.view()).toMatchObject({ kind: 'feedback' })
     r.advance()
-    expect(nodeOf(r)).toBe('chopsticks')
+    expect(nodeOf(r)).toBe('chopsticks_again')
     const c = quest.nodes['chopsticks']
     if (c?.type !== 'choice') throw new Error('chopsticks is not a choice')
     expect(c.options.map((o) => Boolean(o.etiquette))).toEqual([false, true, false])
+    const again = quest.nodes['chopsticks_again']
+    if (again?.type !== 'choice') throw new Error('chopsticks_again is not a choice')
+    expect(again.options.map((o) => o.text.raw)).toEqual([c.options[0]?.text.raw, c.options[2]?.text.raw])
+    expect(again.options.every((o) => !o.etiquette && o.next === 'otoshibuta')).toBe(true)
+    r.choose(1)
+    expect(nodeOf(r)).toBe('otoshibuta')
   })
 
   for (const id of ['chopsticks_where', 'granny', 'register']) {
@@ -163,6 +166,12 @@ describe('day7-100yen playthrough', () => {
     ['chopsticks_where', 'あの、すみません、お箸はどこですか'],
     ['chopsticks_where', 'すいません、お箸を探しているんですが'],
     ['chopsticks_where', 'おはしはどこにありますか'],
+    ['chopsticks_where', 'あの、すいません、お箸ってどこですか'],
+    ['granny', '値札には330円と書いてあります'],
+    ['granny', 'これ、330円です'],
+    ['granny', '330円になってます'],
+    ['register', 'マイバッグがあるので大丈夫です'],
+    ['register', '袋はいらないです'],
     ['granny', 'ええと、330円って書いてあります'],
     ['granny', '税込で330円と書いてありますよ'],
     ['granny', '３３０円と書いてあります'],
@@ -179,6 +188,7 @@ describe('day7-100yen playthrough', () => {
     ['register', 'お願いします'],
     ['register', 'はい、１枚お願いします'],
     ['register', 'じゃあ、袋お願いします'],
+    ['register', 'レジ袋ください'],
   ])('register: %s → the bag branch', (_id, answer) => {
     const r = start('register')
     expect(r.submit(answer)).toEqual({ correct: true })
