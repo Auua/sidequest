@@ -17,6 +17,7 @@ function setup(onExport: HudDeps['onExport']) {
     onSettings: () => {},
     onProfile: () => {},
     onReplay: () => {},
+    onNews: () => {},
     onExport,
   }
   return { root, hud: new Hud(root, deps) }
