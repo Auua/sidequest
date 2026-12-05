@@ -165,6 +165,14 @@ slots:
   it('is clean when all quests exist', () => {
     expect(checkDay(day, new Set(['fixture-konbini', 'day1-missing']))).toEqual([])
   })
+  it('warns when the date does not match 2026-11-29 + day', () => {
+    const d = (date: string) => parseDayYaml(`day: 3\ntitle: x\ndate: ${date}\nslots:\n  - { review: true, location: home, time: 夜 }\n`)
+    expect(checkDay(d('2026-12-02'), new Set())).toEqual([])
+    const [w] = checkDay(d('2026-12-03'), new Set())
+    expect(w?.level).toBe('warning')
+    expect(w?.message).toContain('2026-12-03')
+    expect(w?.message).toContain('2026-12-02')
+  })
 })
 
 describe('prototype keys are not node or character ids (M8)', () => {

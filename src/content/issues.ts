@@ -154,7 +154,12 @@ export function checkQuest(src: QuestSource, compiled: CompiledQuest, ctx: Compi
 
 export function checkDay(day: DaySource, questIds: Set<string>): Issue[] {
   const questId = `day${day.day}`
-  return day.slots.flatMap((s, i): Issue[] =>
+  const dateIssues: Issue[] = []
+  if (day.date) {
+    const expected = new Date(Date.UTC(2026, 10, 29 + day.day)).toISOString().slice(0, 10)
+    if (day.date !== expected) dateIssues.push({ level: 'warning', questId, message: `date ${day.date} does not match day ${day.day} (expected ${expected})` })
+  }
+  return dateIssues.concat(day.slots.flatMap((s, i): Issue[] =>
     'quest' in s && !questIds.has(s.quest) ? [{ level: 'error', questId, message: `slots[${i}]: unknown quest "${s.quest}"` }] : [],
-  )
+  ))
 }

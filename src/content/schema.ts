@@ -203,9 +203,20 @@ export const TimeOfDay = z.enum(['朝', '昼', '夕方', '夜'])
 const QuestSlot = z.object({ quest: z.string().min(1), location: z.string().min(1), time: TimeOfDay }).strict()
 const ReviewSlot = z.object({ review: z.literal(true), location: z.string().min(1), time: TimeOfDay }).strict()
 
+const isRealDate = (s: string): boolean => {
+  const d = new Date(`${s}T00:00:00Z`)
+  return !Number.isNaN(d.getTime()) && d.toISOString().startsWith(s)
+}
+
 export const DaySchema = z.object({
   day: z.number().int().positive(),
   title: z.string().min(1),
+  /** In-game calendar date, `YYYY-MM-DD` (day 1 = 2026-11-30). */
+  date: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .refine(isRealDate, 'not a real calendar date')
+    .optional(),
   weekday: z.enum(['月曜日', '火曜日', '水曜日', '木曜日', '金曜日', '土曜日', '日曜日']).optional(),
   slots: z.array(z.union([QuestSlot, ReviewSlot])).min(1),
 })

@@ -124,7 +124,7 @@ describe('day3-family-line playthrough', () => {
     ['12月29日かな', 'when_29'],
     ['にじゅうくにちにかえる', 'when_29'],
     ['28日、仕事終わってから', 'when_28'],
-    ['30日になりそう', 'when_late'],
+    ['30日になりそう', 'when_late_30'],
     ['ごめん、31日かな', 'when_late'],
     ['まだ決めてない', 'when_unsure'],
     ['29日に帰るつもり', 'when_29'],
@@ -141,6 +141,28 @@ describe('day3-family-line playthrough', () => {
     const r = start('ask_when')
     expect(r.submit(answer), answer).toEqual({ correct: true })
     expect(nodeOf(r)).toBe(next)
+  })
+
+  it.each([
+    ['29日', 29],
+    ['28日、仕事終わってから', 28],
+    ['30日', 30],
+    ['31日だよ', 31],
+    ['大晦日かな', 31],
+    ['元日かな', 31],
+    ['1月2日かな', 31],
+  ])('ask_when: %s sets return_day %i', (answer, day) => {
+    const r = start('ask_when')
+    r.submit(answer)
+    r.advance()
+    expect(r.state.flags.return_day).toBe(day)
+  })
+
+  it('the undecided path sets no return_day', () => {
+    const r = start('ask_when')
+    r.submit('まだわからない')
+    r.advance()
+    expect(r.state.flags.return_day).toBeUndefined()
   })
 
   it('late and undecided paths reach the end (undecided skips 父 and the arrival question)', () => {
