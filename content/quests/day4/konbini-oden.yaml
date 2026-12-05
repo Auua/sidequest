@@ -1,0 +1,404 @@
+# Day 4, 夕方 at the konbini (Thursday 3 December, on the way home from work, the evening of the day-4 news about
+# this weekend's 寒波). It is already dark and cold; the player buys a hot drink (choice) and asks for おでん at the
+# counter. The oden sign is a document (five items, prices, カラシ (mustard) on request); she orders by typing (大根と卵を
+# ください, 〜を一つずつ, 〜を二つと〜を一つ: every item and every pair or three of them is orderable), takes カラシ
+# (typed, yes/no both accepted), and answers the clerk's small talk 今日は急に寒くなりましたね (typed: the drilled
+# phrase; 寒いですね is accepted too and branches to the clerk modelling the change). The clerk passes on the news
+# (週末は寒波が来て、もっと寒くなるらしいですよ). With people queuing behind her, a short reply is right; a long
+# story is the etiquette slip (queue_again then offers only the two short replies). A bag for the soup (typed,
+# yes/no), payment (choice), 暖かくしてくださいね, and the walk home.
+# Grammar picked with `npm run vault-suggest`:
+#   g-naru     (い-adj（〜く）／な-adj・N（〜に）なります: 真っ暗になっていた, 夜になって, 寒くなりました,
+#               12月になりました, 温かくなってきた; new note, linked to the vault note; pay's note contrasts the
+#               shop phrase こちらになります, bye's note contrasts 暖かくする)
+#   g-counters (一つずつ／二つと一つ: the oden order; carried over from day1-super)
+# Carried over: 温める, ポイントカード, 袋, 利用, 会計, 並ぶ (day1-konbini), 卵 (day1-super), 寒波 (day4-ticket-split
+#   and the day-4 news), g-counters; day1-line's `weekend_busy` / `aquarium_date` flags (aquarium agreed for this
+#   weekend → the thought about dressing warmly for it; with weekend_busy the date moved to next weekend, no thought).
+# The 店員 uses 接客敬語 for the transaction and plain polite です／ます for the small talk; the player answers in
+# short です／ます.
+# Flags later quests may read: none new.
+# Etiquette point: weather small talk at the register is common, but with a queue behind you a short reply is usual.
+id: day4-konbini-oden
+title: 夕方・コンビニのおでん
+review: ai-checked
+start: arrive
+readings:
+  牛すじ: ぎゅうすじ   # read うし＋すじ otherwise
+  ちくわ: ちくわ       # split ちく＋わ otherwise
+  12月: じゅうにがつ
+  一気に: いっきに
+  二人: ふたり         # read ににん otherwise
+  交通系: こうつうけい
+  千円札: せんえんさつ
+  ポイントカード: ぽいんとかーど
+  # validate then warns "not in dictionary" for the prices on the sign (120, 100, 150), the digits in typed answers
+  # (1つ, 2つ, 1枚), 12月 (news), 思い出せる (queue: the potential form; JMdict lists 思い出す), お気 (bag_no:
+  # お気をつけください), 交通系 and IC (pay): expected, as in day1-konbini and day3-ramen; none is a teach word and
+  # the readings are right (checked in the export). It also warns for "ゃくとちくわ…" in order: in a few answers
+  # (こんにゃくとちくわを…) kuromoji makes one unknown token of the kana; those answers still match exactly as typed
+  # in kana (tested), and the sign itself tokenizes こんにゃく and ちくわ correctly.
+senses:
+  # The sense each teach word has in this scene (JMdict id, sense counted from 1).
+  カラシ: 1202390                   # mustard (written in katakana: kuromoji reads hiragana からし as 辛い or 枯らす)
+  会計: { id: 1198430, sense: 2 }   # お会計: "bill, check", not "accounting" (as in day1-konbini)
+  格好: { id: 1590480, sense: 2 }   # 暖かい格好: "appearance, style" (what you wear), not "shape"
+nodes:
+  arrive:
+    type: line
+    text: 会社を出ると、外はもう真っ暗になっていた。
+    source: authored
+    hints:
+      ja: 会社を出ました。外は、もうとても暗かったです。
+      note: 「真っ暗」＝とても暗い。な形容詞や名詞のあとは「に」＋「なる」（真っ暗になる）。「〜ていた」＝その時にはもう、その様子だった。
+      en: When I left the office, it had already got pitch-dark outside.
+    teach: { words: [真っ暗], grammar: [g-naru] }
+    next: chill
+
+  chill:
+    type: line
+    text: 夜になって少し寒くなってきた。
+    source: tatoeba:13059128
+    hints:
+      ja: 夜です。さっきより、少し寒いです。
+      note: 「夜になる」＝名詞＋に＋なる。「寒くなる」＝い形容詞の「い」を「く」にして＋なる。「〜てきた」は、だんだん変わってきた感じを表します。
+      en: Night has come, and it's getting a little colder.
+    teach: { grammar: [g-naru] }
+    next: enter
+
+  enter:
+    type: line
+    text: いつものコンビニに入ると、レジの横から、おでんのいい匂いがしてきた。今夜は、温かいもので体を温めよう。
+    source: authored
+    hints:
+      ja: コンビニに入りました。おでんのいい匂いがします。今日の夜ご飯は、温かいものにします。
+      note: 「おでん」＝大根や卵などを、だしで長く煮た冬の料理。冬のコンビニでは、レジの横で売っています。「匂いがする」＝匂いを感じる。「温める」＝温かくする。
+      en: As I walked into my usual konbini, the nice smell of oden drifted over from beside the register. Tonight, I'll warm myself up with something hot.
+    teach: { words: [おでん, 匂い, 温める] }
+    next: drink
+
+  drink:
+    type: choice
+    text: レジの近くの棚には、ホットの飲み物が並んでいる。
+    source: authored
+    hints:
+      ja: レジの近くに、温かい飲み物があります。一つ選びましょう。
+      note: 「ホット」＝温かい（飲み物）。冬のコンビニでは、温かい飲み物を専用の棚で温めて売っています。「〜にしよう」＝〜に決めた（ひとりごと）。
+      en: The shelf near the register is lined with hot drinks. (Pick one.)
+    teach: { words: [ホット, 棚, 並ぶ] }
+    options:
+      - { text: ホットのお茶にしよう。, en: I'll get a hot tea., next: point_card }
+      - { text: 缶コーヒーにしよう。, en: I'll get a can of coffee., next: point_card }
+      - { text: ココアにしよう。, en: I'll get a hot chocolate., next: point_card }
+
+  point_card:
+    type: choice
+    speaker: 店員
+    text: いらっしゃいませ。ポイントカードはお持ちですか？
+    source: authored
+    hints:
+      ja: ポイントカードを持っていますか？ 月曜日と同じで、このお店のカードは持っていません。
+      note: 「お持ちですか」は「持っていますか」のていねいな言い方です。答えは短くて大丈夫です。
+      en: Hello. Do you have a point card? (You still don't have one for this shop.)
+    teach: { words: [ポイントカード] }
+    options:
+      - { text: いえ、ないです。, en: "No, I don't.", next: oden_call }
+      - { text: 持ってないです、すみません。, en: "I don't have one, sorry.", next: oden_call }
+
+  oden_call:
+    type: line
+    text: 「あと、おでんもお願いします。」と言うと、店員さんがおでんの容器を手に取った。
+    source: authored
+    hints:
+      ja: 「おでんもください」と言いました。店員さんが、おでんを入れるカップを持ちました。
+      note: 「あと」＝それから、ほかに。「容器」＝物を入れるもの（ここでは、ふたのあるカップ）。「手に取る」＝手で持つ。
+      en: '"Oh, and some oden too, please," I said, and the clerk picked up an oden container.'
+    teach: { words: [容器] }
+    next: sign
+
+  sign:
+    type: line
+    style: document
+    text: |-
+      【おでん】
+      大根　120円
+      卵　100円
+      ちくわ　100円
+      こんにゃく　100円
+      牛すじ　150円
+      ※カラシは、お申し付けください。
+    source: authored
+    hints:
+      ja: おでんは五つあります。大根は120円、卵とちくわとこんにゃくは100円、牛すじは150円です。カラシがほしい時は、店員さんに言います。
+      note: 「ちくわ」＝魚のすり身を焼いた、穴のあるもの。「牛すじ」＝牛肉のかたい部分を、やわらかく煮たもの。「お申し付けください」＝言ってください（お店のていねいな言い方）。
+      en: "[Oden] Daikon radish ¥120 / Egg ¥100 / Chikuwa (fish cake tube) ¥100 / Konnyaku ¥100 / Beef tendon ¥150 / * Please ask if you'd like mustard."
+    teach: { words: [大根, 卵, ちくわ, こんにゃく, 牛すじ] }
+    next: order
+
+  # Every item and every pair or three of them (any order), with を／no を, 一つずつ, 二つと一つ, じゃあ、 in front.
+  # A bare はい names nothing: rejected (tested).
+  order:
+    type: input
+    speaker: 店員
+    text: 何になさいますか？
+    source: authored
+    hints:
+      ja: どれがいいですか？ 例えば「大根と卵をください」と言いましょう。
+      note: 「なさる」は「する」の尊敬語で、「何になさいますか」＝何にしますか。答えは「大根と卵をください」「大根と卵を一つずつお願いします」「大根を二つと卵を一つください」のように言えます。「〜ずつ」＝それぞれ同じ数。
+      en: What would you like? (Name one to three items, e.g. daikon and an egg.)
+    teach: { grammar: [g-counters] }
+    accept:
+      - prefix: [大根, 卵, ちくわ, こんにゃく, 牛すじ, じゃあ、大根, じゃあ、卵, じゃあ、ちくわ, じゃあ、こんにゃく, じゃあ、牛すじ]
+        core: [をください, ください, をお願いします, お願いします, で, でお願いします, にします, を一つください, 一つください, を一つお願いします, 一つお願いします, を1つください, 1つください, を二つください, 二つください, を二つお願いします, 二つお願いします, を2つください, 2つください]
+      - prefix: [大根と卵, 大根とちくわ, 大根とこんにゃく, 大根と牛すじ, 卵と大根, 卵とちくわ, 卵とこんにゃく, 卵と牛すじ, ちくわと大根, ちくわと卵, ちくわとこんにゃく, ちくわと牛すじ, こんにゃくと大根, こんにゃくと卵, こんにゃくとちくわ, こんにゃくと牛すじ, 牛すじと大根, 牛すじと卵, 牛すじとちくわ, 牛すじとこんにゃく, じゃあ、大根と卵, じゃあ、大根とちくわ, じゃあ、大根とこんにゃく, じゃあ、大根と牛すじ, じゃあ、卵と大根, じゃあ、卵とちくわ, じゃあ、卵とこんにゃく, じゃあ、卵と牛すじ, じゃあ、ちくわと大根, じゃあ、ちくわと卵, じゃあ、ちくわとこんにゃく, じゃあ、ちくわと牛すじ, じゃあ、こんにゃくと大根, じゃあ、こんにゃくと卵, じゃあ、こんにゃくとちくわ, じゃあ、こんにゃくと牛すじ, じゃあ、牛すじと大根, じゃあ、牛すじと卵, じゃあ、牛すじとちくわ, じゃあ、牛すじとこんにゃく]
+        core: &multi_core [をください, ください, をお願いします, お願いします, で, でお願いします, にします, を一つずつください, 一つずつください, を一つずつお願いします, 一つずつお願いします, を一つずつ, 一つずつ, を1つずつください, 1つずつください, を1つずつお願いします, 1つずつお願いします]
+      - prefix: [大根と卵とちくわ, 大根と卵とこんにゃく, 大根と卵と牛すじ, 大根とちくわと卵, 大根とちくわとこんにゃく, 大根とちくわと牛すじ, 大根とこんにゃくと卵, 大根とこんにゃくとちくわ, 大根とこんにゃくと牛すじ, 大根と牛すじと卵, 大根と牛すじとちくわ, 大根と牛すじとこんにゃく, 卵と大根とちくわ, 卵と大根とこんにゃく, 卵と大根と牛すじ, 卵とちくわと大根, 卵とちくわとこんにゃく, 卵とちくわと牛すじ, 卵とこんにゃくと大根, 卵とこんにゃくとちくわ, 卵とこんにゃくと牛すじ, 卵と牛すじと大根, 卵と牛すじとちくわ, 卵と牛すじとこんにゃく, ちくわと大根と卵, ちくわと大根とこんにゃく, ちくわと大根と牛すじ, ちくわと卵と大根, ちくわと卵とこんにゃく, ちくわと卵と牛すじ, ちくわとこんにゃくと大根, ちくわとこんにゃくと卵, ちくわとこんにゃくと牛すじ, ちくわと牛すじと大根, ちくわと牛すじと卵, ちくわと牛すじとこんにゃく, こんにゃくと大根と卵, こんにゃくと大根とちくわ, こんにゃくと大根と牛すじ, こんにゃくと卵と大根, こんにゃくと卵とちくわ, こんにゃくと卵と牛すじ, こんにゃくとちくわと大根, こんにゃくとちくわと卵, こんにゃくとちくわと牛すじ, こんにゃくと牛すじと大根, こんにゃくと牛すじと卵, こんにゃくと牛すじとちくわ, 牛すじと大根と卵, 牛すじと大根とちくわ, 牛すじと大根とこんにゃく, 牛すじと卵と大根, 牛すじと卵とちくわ, 牛すじと卵とこんにゃく, 牛すじとちくわと大根, 牛すじとちくわと卵, 牛すじとちくわとこんにゃく, 牛すじとこんにゃくと大根, 牛すじとこんにゃくと卵, 牛すじとこんにゃくとちくわ, じゃあ、大根と卵とちくわ, じゃあ、大根と卵とこんにゃく, じゃあ、大根と卵と牛すじ, じゃあ、大根とちくわと卵, じゃあ、大根とちくわとこんにゃく, じゃあ、大根とちくわと牛すじ, じゃあ、大根とこんにゃくと卵, じゃあ、大根とこんにゃくとちくわ, じゃあ、大根とこんにゃくと牛すじ, じゃあ、大根と牛すじと卵, じゃあ、大根と牛すじとちくわ, じゃあ、大根と牛すじとこんにゃく, じゃあ、卵と大根とちくわ, じゃあ、卵と大根とこんにゃく, じゃあ、卵と大根と牛すじ, じゃあ、卵とちくわと大根, じゃあ、卵とちくわとこんにゃく, じゃあ、卵とちくわと牛すじ, じゃあ、卵とこんにゃくと大根, じゃあ、卵とこんにゃくとちくわ, じゃあ、卵とこんにゃくと牛すじ, じゃあ、卵と牛すじと大根, じゃあ、卵と牛すじとちくわ, じゃあ、卵と牛すじとこんにゃく, じゃあ、ちくわと大根と卵, じゃあ、ちくわと大根とこんにゃく, じゃあ、ちくわと大根と牛すじ, じゃあ、ちくわと卵と大根, じゃあ、ちくわと卵とこんにゃく, じゃあ、ちくわと卵と牛すじ, じゃあ、ちくわとこんにゃくと大根, じゃあ、ちくわとこんにゃくと卵, じゃあ、ちくわとこんにゃくと牛すじ, じゃあ、ちくわと牛すじと大根, じゃあ、ちくわと牛すじと卵, じゃあ、ちくわと牛すじとこんにゃく, じゃあ、こんにゃくと大根と卵, じゃあ、こんにゃくと大根とちくわ, じゃあ、こんにゃくと大根と牛すじ, じゃあ、こんにゃくと卵と大根, じゃあ、こんにゃくと卵とちくわ, じゃあ、こんにゃくと卵と牛すじ, じゃあ、こんにゃくとちくわと大根, じゃあ、こんにゃくとちくわと卵, じゃあ、こんにゃくとちくわと牛すじ, じゃあ、こんにゃくと牛すじと大根, じゃあ、こんにゃくと牛すじと卵, じゃあ、こんにゃくと牛すじとちくわ, じゃあ、牛すじと大根と卵, じゃあ、牛すじと大根とちくわ, じゃあ、牛すじと大根とこんにゃく, じゃあ、牛すじと卵と大根, じゃあ、牛すじと卵とちくわ, じゃあ、牛すじと卵とこんにゃく, じゃあ、牛すじとちくわと大根, じゃあ、牛すじとちくわと卵, じゃあ、牛すじとちくわとこんにゃく, じゃあ、牛すじとこんにゃくと大根, じゃあ、牛すじとこんにゃくと卵, じゃあ、牛すじとこんにゃくとちくわ]
+        core: *multi_core
+      - prefix: [大根を二つと卵を一つ, 大根二つと卵一つ, 大根を2つと卵を1つ, 大根2つと卵1つ, 大根を二つとちくわを一つ, 大根二つとちくわ一つ, 大根を2つとちくわを1つ, 大根2つとちくわ1つ, 大根を二つとこんにゃくを一つ, 大根二つとこんにゃく一つ, 大根を2つとこんにゃくを1つ, 大根2つとこんにゃく1つ, 大根を二つと牛すじを一つ, 大根二つと牛すじ一つ, 大根を2つと牛すじを1つ, 大根2つと牛すじ1つ, 卵を二つと大根を一つ, 卵二つと大根一つ, 卵を2つと大根を1つ, 卵2つと大根1つ, 卵を二つとちくわを一つ, 卵二つとちくわ一つ, 卵を2つとちくわを1つ, 卵2つとちくわ1つ, 卵を二つとこんにゃくを一つ, 卵二つとこんにゃく一つ, 卵を2つとこんにゃくを1つ, 卵2つとこんにゃく1つ, 卵を二つと牛すじを一つ, 卵二つと牛すじ一つ, 卵を2つと牛すじを1つ, 卵2つと牛すじ1つ, ちくわを二つと大根を一つ, ちくわ二つと大根一つ, ちくわを2つと大根を1つ, ちくわ2つと大根1つ, ちくわを二つと卵を一つ, ちくわ二つと卵一つ, ちくわを2つと卵を1つ, ちくわ2つと卵1つ, ちくわを二つとこんにゃくを一つ, ちくわ二つとこんにゃく一つ, ちくわを2つとこんにゃくを1つ, ちくわ2つとこんにゃく1つ, ちくわを二つと牛すじを一つ, ちくわ二つと牛すじ一つ, ちくわを2つと牛すじを1つ, ちくわ2つと牛すじ1つ, こんにゃくを二つと大根を一つ, こんにゃく二つと大根一つ, こんにゃくを2つと大根を1つ, こんにゃく2つと大根1つ, こんにゃくを二つと卵を一つ, こんにゃく二つと卵一つ, こんにゃくを2つと卵を1つ, こんにゃく2つと卵1つ, こんにゃくを二つとちくわを一つ, こんにゃく二つとちくわ一つ, こんにゃくを2つとちくわを1つ, こんにゃく2つとちくわ1つ, こんにゃくを二つと牛すじを一つ, こんにゃく二つと牛すじ一つ, こんにゃくを2つと牛すじを1つ, こんにゃく2つと牛すじ1つ, 牛すじを二つと大根を一つ, 牛すじ二つと大根一つ, 牛すじを2つと大根を1つ, 牛すじ2つと大根1つ, 牛すじを二つと卵を一つ, 牛すじ二つと卵一つ, 牛すじを2つと卵を1つ, 牛すじ2つと卵1つ, 牛すじを二つとちくわを一つ, 牛すじ二つとちくわ一つ, 牛すじを2つとちくわを1つ, 牛すじ2つとちくわ1つ, 牛すじを二つとこんにゃくを一つ, 牛すじ二つとこんにゃく一つ, 牛すじを2つとこんにゃくを1つ, 牛すじ2つとこんにゃく1つ]
+        core: [ください, お願いします, でお願いします]
+      - 全部一つずつください
+      - 全部一つずつお願いします
+      - 全部1つずつください
+      - 全部1つずつお願いします
+      - 全種類一つずつください
+      - 全種類一つずつお願いします
+    next: karashi
+
+  karashi:
+    type: input
+    speaker: 店員
+    text: カラシはお付けしますか？
+    source: authored
+    hints:
+      ja: カラシはいりますか？ おでんにはカラシが合うので、もらいましょう。
+      note: 「カラシ」＝黄色くて辛い調味料。おでんにつけて食べます。コンビニでは小さい袋に入っています。「お付けしますか」＝つけましょうか。ほしい時は「お願いします」で十分です。
+      en: Would you like some mustard? (It goes well with oden, so say yes.)
+    teach: { words: [カラシ] }
+    accept:
+      - prefix: ['', はい、]
+        core: [お願いします, カラシお願いします, カラシをお願いします, カラシください, ください, つけてください, 一つお願いします, 1つお願いします,
+          二つお願いします, 2つお願いします, お願いします、ありがとうございます]
+      - はい
+    next: small_talk
+    branches:
+      - accept:
+          - prefix: ['', いいえ、, いえ、]
+            core: [大丈夫です, 結構です, いりません, いらないです, なしで, なしでお願いします, カラシは大丈夫です, カラシはいりません,
+              大丈夫です、ありがとうございます]
+        next: karashi_no
+
+  karashi_no:
+    type: line
+    speaker: 店員
+    text: かしこまりました。
+    source: authored
+    hints:
+      ja: わかりました。
+      note: 「かしこまりました」は「わかりました」のとてもていねいな言い方です。
+      en: Certainly.
+    next: small_talk
+
+  # The drilled phrase is 寒くなりました (the change). 寒いですね (just the state) is a natural reply too, so it is
+  # accepted and branches to the clerk's line, which models the change. A bare そうですね／はい skips the phrase:
+  # rejected (tested).
+  small_talk:
+    type: input
+    speaker: 店員
+    text: 今日は急に寒くなりましたね。
+    source: authored
+    hints:
+      ja: 今日は、昨日より寒いですね。「そうですね」のあとに、同じ言葉をくり返して返しましょう。
+      note: 「寒くなりました」＝い形容詞の「い」を「く」にして＋なる。前と比べて変わった、という言い方で、天気のあいさつによく使います。「そうですね、急に寒くなりましたね」のように同じ言葉で返すと、自然に会話が続きます。
+      en: It suddenly got cold today, didn't it? (Agree, and say it back.)
+    teach: { words: [急], grammar: [g-naru] }
+    accept:
+      - prefix: ['', そうですね、, はい、, ええ、, 本当に, ほんとに, ほんと, ですね、, そうですよね、]
+        core: [寒くなりましたね, 急に寒くなりましたね, 寒くなりましたよね, 急に寒くなりましたよね, すっかり寒くなりましたね,
+          寒くなってきましたね, 急に寒くなってきましたね, 冬らしくなりましたね, すっかり冬らしくなりましたね,
+          もう冬になりましたね, 冬になりましたね, すっかり冬になりましたね]
+    next: news
+    branches:
+      - accept:
+          - prefix: ['', そうですね、, はい、, ええ、, 本当に, ほんとに, ほんと, ですね、]
+            core: [寒いですね, 今日は寒いですね, 外は寒いですね, 外、寒いですね, 寒かったです, 外は寒かったです]
+        next: samui
+
+  samui:
+    type: line
+    speaker: 店員
+    text: ですよね。夕方から、一気に冷えてきましたよね。
+    source: authored
+    hints:
+      ja: そうですね。夕方から、急に寒くなりました。
+      note: 「寒いですね」は今の様子、「寒くなりましたね」は前からの変化を言います。「一気に」＝急に、いっぺんに。「冷える」＝寒くなる、冷たくなる。「ですよね」＝「そうですよね」の話し言葉。
+      en: Right? It's really cooled down since late afternoon.
+    teach: { words: [一気に, 冷える] }
+    next: news
+
+  news:
+    type: line
+    speaker: 店員
+    text: もう12月になりましたもんね。週末は寒波が来て、もっと寒くなるらしいですよ。
+    source: authored
+    hints:
+      ja: もう12月です。週末は、もっと寒くなるそうです。
+      note: 「12月になりました」＝名詞＋に＋なる。「寒くなる」＝い形容詞の「い」→「く」＋なる。「〜もんね」＝「〜ものね」の話し言葉（「だから当然ですね」という気持ち）。「寒波」＝とても冷たい空気が来ること。「〜らしいです」＝聞いた話では〜です。
+      en: Well, it's December already. I hear a cold wave is coming this weekend and it's going to get even colder.
+    teach: { words: [寒波], grammar: [g-naru] }
+    next: busy_gate
+
+  # day1-line: with weekend_busy the aquarium moved to next weekend; with aquarium_date (and not busy) it is this
+  # weekend, so the cold wave matters for it.
+  busy_gate:
+    type: branch
+    if: { flag: weekend_busy }
+    then: queue
+    else: date_gate
+
+  date_gate:
+    type: branch
+    if: { flag: aquarium_date }
+    then: date_thought
+    else: queue
+
+  date_thought:
+    type: line
+    text: 週末に寒波か……。水族館に行く約束をしているから、暖かい格好で行かなきゃ。
+    source: authored
+    hints:
+      ja: 週末はとても寒くなります。水族館に行くので、暖かい服を着て行きましょう。
+      note: 「〜か……」＝ひとりで考える時の言い方。「格好」＝服装。「〜なきゃ」＝「〜なければ（いけない）」の話し言葉。
+      en: A cold wave this weekend... I've promised to go to the aquarium, so I'll have to dress warmly.
+    teach: { words: [格好] }
+    next: queue
+
+  queue:
+    type: choice
+    text: ふと後ろを見ると、レジにはもう二人並んでいる。
+    source: authored
+    hints:
+      ja: 後ろに、待っている人が二人います。店員さんに返事をしましょう。
+      note: 「ふと」＝特に理由なく。「並んでいる」＝列になって待っている。
+      en: "I glance behind me: two people are already waiting at the register. (Reply to the clerk.)"
+    options:
+      - { text: そうなんですか。暖かくしないといけませんね。, en: "Really? I'd better keep warm, then.", next: bag }
+      - { text: ニュースで見ました。風邪をひかないようにしないと。, en: "I saw that on the news. I'd better not catch a cold.", next: bag }
+      - text: そうなんですよ！ 今朝も駅まで歩いてたら手が冷たくて、手袋を探したんですけど、どこにしまったか思い出せなくて、それで……
+        en: "Tell me about it! This morning on the way to the station my hands were freezing, so I looked for my gloves, but I couldn't remember where I'd put them, and..."
+        next: queue_again
+        etiquette:
+          ja: コンビニのレジで、店員さんと天気の話を少しするのはよくあることです。でも、後ろに人が並んでいる時は、一言二言で返すのがふつうです。長い話は、お店がすいている時のほうがいいでしょう。
+          en: A little weather small talk at a konbini register is common. But when people are waiting behind you, a reply of a sentence or two is the usual thing; a longer chat is better kept for when the shop is quiet.
+
+  # After the slip, only the two short replies are offered.
+  queue_again:
+    type: choice
+    text: 後ろの二人が待っている。短く返そう。
+    source: authored
+    hints:
+      ja: 後ろで人が待っています。短い返事を選びましょう。
+      note: 「短く」＝い形容詞「短い」＋動詞（〜く＋返す）。
+      en: The two people behind me are waiting. I'll keep it short.
+    options:
+      - { text: そうなんですか。暖かくしないといけませんね。, en: "Really? I'd better keep warm, then.", next: bag }
+      - { text: ニュースで見ました。風邪をひかないようにしないと。, en: "I saw that on the news. I'd better not catch a cold.", next: bag }
+
+  bag:
+    type: input
+    speaker: 店員
+    text: 袋はご利用ですか？
+    source: authored
+    hints:
+      ja: 袋はいりますか？ おでんのおつゆがこぼれると困るので、今日は袋をもらいましょう。
+      note: 「ご利用ですか」＝使いますか。おでんの容器にはおつゆが入っているので、袋に入れてもらうと持ち帰りやすいです。エコバッグがある時は「大丈夫です」と断ってもかまいません。
+      en: Do you need a bag? (The oden comes with hot broth, so this time say yes.)
+    teach: { words: [袋, 利用] }
+    accept:
+      - prefix: ['', はい、]
+        core: [お願いします, 袋お願いします, 袋をお願いします, 一枚お願いします, 1枚お願いします, 袋ください, ください, 袋もお願いします,
+          お願いします、ありがとうございます]
+      - はい
+    next: bag_yes
+    branches:
+      - accept:
+          - prefix: ['', いいえ、, いえ、]
+            core: [大丈夫です, 結構です, いりません, いらないです, 袋は大丈夫です, 袋はいりません, なしで, なしでお願いします,
+              大丈夫です、ありがとうございます, エコバッグがあります, エコバッグあります, エコバッグ持ってます, エコバッグを持っています,
+              持ってます, 持っています, マイバッグあります, エコバッグがあるので大丈夫です]
+        next: bag_no
+
+  bag_yes:
+    type: line
+    speaker: 店員
+    text: かしこまりました。袋代、３円いただきます。おでんは、おつゆがこぼれないようにお入れしますね。
+    source: authored
+    hints:
+      ja: わかりました。袋は３円です。おでんのおつゆが出ないように、気をつけて入れます。
+      note: 「袋代」＝袋のお金。「こぼれる」＝中の水などが外に出てしまう。「お入れします」＝入れます（ていねいな言い方）。
+      en: Certainly. The bag is 3 yen. I'll pack the oden so the broth doesn't spill.
+    teach: { words: [こぼれる] }
+    next: pay
+
+  bag_no:
+    type: line
+    speaker: 店員
+    text: かしこまりました。おつゆがこぼれやすいので、お気をつけください。
+    source: authored
+    hints:
+      ja: わかりました。おでんのおつゆが出やすいので、気をつけてください。
+      note: 「こぼれる」＝中の水などが外に出てしまう。「〜やすい」＝簡単に〜する。「お気をつけください」＝気をつけてください（ていねいな言い方）。
+      en: Certainly. The broth spills easily, so please be careful.
+    teach: { words: [こぼれる] }
+    next: pay
+
+  pay:
+    type: choice
+    speaker: 店員
+    text: お会計、こちらになります。
+    source: authored
+    hints:
+      ja: 金額は、画面に出ています。払いましょう。
+      note: 「お会計」＝払うお金。「こちらになります」は、お店でよく聞く「こちらです」のやわらかい言い方です。変化の「なる」ではありません。おかしいと言う人もいますが、今はとてもよく使われています。
+      en: Here's your total. (The clerk points to the amount on the screen.)
+    teach: { words: [会計] }
+    options:
+      - { text: （交通系ICカードをタッチする）, en: (Tap a transit IC card), next: bye }
+      - { text: （スマホのバーコードを見せる）, en: (Show the payment barcode on your phone), next: bye }
+      - { text: （千円札をトレーに置く）, en: "(Put a 1,000-yen note in the cash tray)", next: bye }
+
+  bye:
+    type: line
+    speaker: 店員
+    text: ありがとうございました。週末、暖かくしてくださいね。
+    source: authored
+    hints:
+      ja: ありがとうございました。週末は寒いので、暖かい服を着てくださいね。
+      note: 「暖かくする」＝い形容詞＋する（自分で暖かい状態にする）。「暖かくなる」（自然に変わる）と比べてみましょう。
+      en: Thank you very much. Keep warm this weekend.
+    teach: { words: [暖かい] }
+    next: outside
+
+  outside:
+    type: line
+    text: 外に出ると、風はやっぱり冷たい。でも、温かい飲み物を両手で持っていると、指が少しずつ温かくなってきた。
+    source: authored
+    hints:
+      ja: 外は寒いです。でも、温かい飲み物を持っていたら、指が温かくなりました。
+      note: 「温かくなってきた」＝い形容詞「温かい」→「温かく」＋なる。「〜てきた」で、少しずつ変わる様子を表します。「両手」＝右と左の手。
+      en: Outside, the wind is as cold as ever. But holding the hot drink in both hands, my fingers slowly started to warm up.
+    teach: { words: [両手, 指], grammar: [g-naru] }
+    next: home
+
+  home:
+    type: line
+    text: 早く帰って、熱いうちにおでんを食べよう。
+    source: authored
+    hints:
+      ja: 早く家に帰ります。おでんが熱い時に食べます。
+      note: 「〜うちに」＝〜の間に（冷める前に）。「熱い」＝温度がとても高い。
+      en: I'll hurry home and eat the oden while it's hot.
+    teach: { words: [熱い] }
+    next: done
+
+  done:
+    type: end
