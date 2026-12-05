@@ -17,6 +17,7 @@ export type HudDeps = {
   onSettings: (patch: Partial<Settings>) => void
   onProfile: (c: ProfileChoice) => void
   onReplay: (day: number) => void
+  onNews: () => void
   /** Builds and downloads the vault export; 'empty' when nothing is new. */
   onExport: () => Promise<'done' | 'empty'>
 }
@@ -78,6 +79,7 @@ export class Hud {
   private readonly label: HTMLElement
   private readonly icon: HTMLElement
   private readonly labelText: HTMLElement
+  private readonly newsBtn: HTMLButtonElement
   private panel: HTMLElement | undefined
   private entries: QuestLogEntry[] = []
   private openSeq = 0
@@ -94,7 +96,9 @@ export class Hud {
     this.label.append(this.icon, this.labelText)
     const menu = button('hud-menu', 'メニュー', () => this.toggle())
     menu.title = 'Q'
-    bar.append(this.label, menu)
+    this.newsBtn = button('hud-news', '今日のニュース', () => this.deps.onNews())
+    this.newsBtn.hidden = true
+    bar.append(this.label, this.newsBtn, menu)
     root.append(bar)
     root.ownerDocument.addEventListener('keydown', this.onKey)
   }
@@ -103,6 +107,12 @@ export class Hud {
     this.labelText.textContent = text
     this.icon.replaceChildren(timeIcon(/夕|夜/.test(text)))
     this.label.classList.toggle('night', /夕|夜/.test(text))
+  }
+
+  /** Shows the news button when today has news; a dot marks it unread. */
+  setNews(available: boolean, read: boolean): void {
+    this.newsBtn.hidden = !available
+    this.newsBtn.classList.toggle('unread', available && !read)
   }
 
   /** A Japanese message under the HUD bar that stays until closed (save problems, failed loads). */

@@ -33,6 +33,10 @@ describe('dialogue layout CSS (jsdom cannot lay out; guard the real-browser fixe
 
 describe('visual direction D tokens (soft pixel, high contrast)', () => {
   const root = () => rule(':root')
+  it('news screen is two columns that stack under 900px', () => {
+    expect(rule('.news-screen')).toMatch(/grid-template-columns:\s*2fr 1fr/)
+    expect(css).toMatch(/@media \(max-width: 900px\)\s*\{\s*\.news-screen\s*\{[^}]*grid-template-columns:\s*1fr/)
+  })
   it.each([
     ['ink', '#1d1a2e'],
     ['frame', '#2a2440'],

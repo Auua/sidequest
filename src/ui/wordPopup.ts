@@ -15,6 +15,8 @@ export function showWordPopup(
   grammarLinks: GrammarLink[],
   onAdd: () => void,
   onGrammar: (id: string) => void = () => {},
+  /** An extra action button (the news screen's メモに追加). */
+  extra?: { label: string; onClick: () => void },
 ): () => void {
   const pop = div('word-popup')
   pop.append(div('wp-surface', token.surface), div('wp-reading', token.reading))
@@ -37,6 +39,17 @@ export function showWordPopup(
     b.addEventListener('click', () => {
       close()
       onGrammar(g.id)
+    })
+    pop.append(b)
+  }
+  if (extra) {
+    const b = document.createElement('button')
+    b.type = 'button'
+    b.className = 'wp-grammar wp-extra'
+    b.textContent = extra.label
+    b.addEventListener('click', () => {
+      extra.onClick()
+      close()
     })
     pop.append(b)
   }

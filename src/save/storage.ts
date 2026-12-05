@@ -16,6 +16,8 @@ export type SaveData = {
   practice?: Record<string, PracticeEntry>
   /** Snapshot at the last export: date, each card's lapses, each item's wrong + hints. */
   vaultExport?: { at: string; lapses: Record<string, number>; practice?: Record<string, number> }
+  /** Per day: whether the news was read and the word bases picked into the notes. */
+  news?: Record<string, { read: boolean; picks: string[] }>
 }
 
 export const SAVE_KEY = 'sidequest-save'
@@ -74,6 +76,7 @@ const SaveSchema = z.object({
   practice: z
     .record(z.string(), z.object({ wrong: z.number(), hints: z.number(), last: z.string(), questId: z.string(), sentence: z.string(), en: z.string() }))
     .optional(),
+  news: z.record(z.string(), z.object({ read: z.boolean(), picks: z.array(z.string()) })).optional(),
   vaultExport: z.object({ at: z.string(), lapses: z.record(z.string(), z.number()), practice: z.record(z.string(), z.number()).optional() }).optional(),
 })
 
