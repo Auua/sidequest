@@ -27,7 +27,7 @@ function makeToken(surface: string, reading: string, base: string, pos: string, 
   }
 }
 
-export function tokenize(t: Tokenizer<IpadicFeatures>, text: string, overrides: Record<string, string> = {}): Token[] {
+export function tokenize(t: Tokenizer<IpadicFeatures>, text: string, overrides: Record<string, string | { reading: string; pos?: string }> = {}): Token[] {
   const toks = t.tokenize(text).map((k) => {
     const r = k.reading && k.reading !== '*' ? toHiragana(k.reading, { convertLongVowelMark: false }) : toHiragana(k.surface_form, { convertLongVowelMark: false })
     const base = k.basic_form && k.basic_form !== '*' ? k.basic_form : k.surface_form
@@ -41,9 +41,10 @@ export function tokenize(t: Tokenizer<IpadicFeatures>, text: string, overrides: 
     // greedy: prefer the longest run of tokens matching an override key
     for (let j = toks.length; j > i; j--) {
       const surface = toks.slice(i, j).map((x) => x.surface).join('')
-      const reading = overrides[surface]
-      if (reading !== undefined) {
-        const first = toks[i]!
+      const o = overrides[surface]
+      const first = toks[i]!
+      if (o !== undefined && (typeof o === 'string' || o.pos === undefined || o.pos === first.pos)) {
+        const reading = typeof o === 'string' ? o : o.reading
         out.push(j - i === 1
           ? makeToken(surface, reading, first.base, first.pos, first.posDetail)
           : makeToken(surface, reading, surface, first.pos, first.posDetail))

@@ -177,14 +177,21 @@ const EndNode = z.object({ type: z.literal('end') })
 export const NodeSchema = z.discriminatedUnion('type', [LineNode, InputNode, PointNode, ChoiceNode, BranchNode, EndNode])
 
 const jmdictId = z.union([z.number().int().positive().transform(String), z.string().regex(/^\d+$/)])
+/** Limits an override or pin to tokens of one part of speech (kuromoji 名詞 / 動詞 / 形容詞). */
+export const PosGuardSchema = z.enum(['noun', 'verb', 'adjective'])
+export type PosGuard = z.infer<typeof PosGuardSchema>
+export const KUROMOJI_POS: Record<PosGuard, string> = { noun: '名詞', verb: '動詞', adjective: '形容詞' }
+/** True when the token's kuromoji part of speech passes the guard (no guard: always). */
+export const posMatches = (guard: PosGuard | undefined, pos: string): boolean => guard === undefined || KUROMOJI_POS[guard] === pos
+
 /**
  * A `senses:` pin. `1586265` (or `{ id: 1586265 }`) picks that JMdict entry; `sense: 2` its second sense (counted
  * from 1); `{ gloss: "…" }` is an authored meaning for a word JMdict lacks. Normalized to `{ id, sense? } | { gloss }`.
  */
 export const SensePinSchema = z.union([
-  jmdictId.transform((id): { id: string; sense?: number } => ({ id })),
-  z.object({ id: jmdictId, sense: z.number().int().min(1).optional() }).strict(),
-  z.object({ gloss: z.string().min(1) }).strict(),
+  jmdictId.transform((id): { id: string; sense?: number; pos?: PosGuard } => ({ id })),
+  z.object({ id: jmdictId, sense: z.number().int().min(1).optional(), pos: PosGuardSchema.optional() }).strict(),
+  z.object({ gloss: z.string().min(1), pos: PosGuardSchema.optional() }).strict(),
 ])
 export type SensePin = z.infer<typeof SensePinSchema>
 
@@ -192,7 +199,7 @@ const kanaReading = z.string().regex(/^[ぁ-ゟー]+$/)
 /** A reading override: the kana, or the kana plus the dictionary base word the token means (and its reading). */
 export const ReadingSpecSchema = z.union([
   kanaReading,
-  z.object({ reading: kanaReading, base: z.string().min(1).optional(), baseReading: z.string().regex(/^[ぁ-ゟァ-ヺー]+$/).optional() }).strict(),
+  z.object({ reading: kanaReading, pos: PosGuardSchema.optional(), base: z.string().min(1).optional(), baseReading: z.string().regex(/^[ぁ-ゟァ-ヺー]+$/).optional() }).strict(),
 ])
 export const ReadingsSchema = z.record(z.string(), ReadingSpecSchema).default({})
 export type ReadingSpec = z.infer<typeof ReadingSpecSchema>

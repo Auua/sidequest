@@ -23,6 +23,8 @@ import {
   expandAccept,
   isAcceptGrid,
   matchesWhen,
+  KUROMOJI_POS,
+  posMatches,
   readingOf,
   type ReadingSpec,
   type CharactersSource,
@@ -106,13 +108,13 @@ class TextCompiler {
   /** `readings:` keys that matched an inflected token (surface differs from its dictionary base), key → base. */
   readonly inflectedReadings = new Map<string, string>()
   /** The kana of each `readings:` override, for the tokenizer. */
-  private readonly readingKana: Record<string, string>
+  private readonly readingKana: Record<string, { reading: string; pos?: string }>
   constructor(
     private ctx: CompileCtx,
     private readings: Record<string, ReadingSpec>,
     private senses: Record<string, SensePin> = {},
   ) {
-    this.readingKana = Object.fromEntries(Object.entries(readings).map(([k, v]) => [k, readingOf(v)]))
+    this.readingKana = Object.fromEntries(Object.entries(readings).map(([k, v]) => [k, { reading: readingOf(v), ...(typeof v === 'object' && v.pos ? { pos: KUROMOJI_POS[v.pos] } : {}) }]))
   }
 
   tokens(text: string): Token[] {
@@ -144,7 +146,7 @@ class TextCompiler {
   /** The `senses:` pin for a token (by surface, then base). */
   private pinFor(t: Token): SensePin | undefined {
     for (const k of [t.surface, t.base]) {
-      if (Object.hasOwn(this.senses, k)) {
+      if (Object.hasOwn(this.senses, k) && posMatches(this.senses[k]!.pos, t.pos)) {
         this.usedPins.add(k)
         return this.senses[k]
       }
@@ -159,7 +161,8 @@ class TextCompiler {
    */
   private attach(t0: Token): Token {
     let t = t0
-    const spec = Object.hasOwn(this.readings, t.surface) ? this.readings[t.surface] : undefined
+    const found = Object.hasOwn(this.readings, t.surface) ? this.readings[t.surface] : undefined
+    const spec = found !== undefined && posMatches(typeof found === 'object' ? found.pos : undefined, t.pos) ? found : undefined
     const newBase = typeof spec === 'object' ? spec.base : undefined
     if (newBase !== undefined) t = { ...t, base: newBase }
     else if (t.content && t.surface !== t.base && spec !== undefined) this.inflectedReadings.set(t.surface, t.base)
@@ -180,7 +183,7 @@ class TextCompiler {
         (t.surface !== t.base ? lookup(this.ctx.dict, t.surface, t.reading, opts) : undefined)
     }
     // The card's reading: the entry's kana for this reading, the quest's override, or the rebuilt dictionary form.
-    const overridden = Object.hasOwn(this.readings, t.surface)
+    const overridden = spec !== undefined
     const lr = lemma !== undefined ? hira(lemma) : undefined
     const matched = lr !== undefined ? e?.kana.find((k) => hira(k) === lr) : undefined
     const baseReading = e ? (matched ?? (overridden ? lemma : undefined)) : lemma !== t.reading ? lemma : undefined
