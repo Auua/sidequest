@@ -36,7 +36,12 @@ const ai = new GoogleGenAI({ apiKey: config.apiKey })
 const envFile = existsSync('.env.local') ? parseEnv(readFileSync('.env.local', 'utf8')) : {}
 const { limits, warnings } = budgetLimits(envFile, process.env)
 for (const w of warnings) console.warn(`ai-review: ${w}`)
-const budget = createBudget({ ledgerPath: ledgerPath(), limits })
+let budget: ReturnType<typeof createBudget>
+try {
+  budget = createBudget({ ledgerPath: ledgerPath(), limits })
+} catch (e) {
+  fail((e as Error).message)
+}
 process.on('exit', () => console.log(budget.summary()))
 
 let result

@@ -2,7 +2,13 @@
 // entries that were never settled (neither reported nor rejected) and are older than 10 minutes and dated before 2026-12-01 (newer ones may have been billed). No network, no keys.
 import { dropUnreported, ledgerPath as sharedLedgerPath, ledgerSummary, type LedgerGroup } from './lib/ai-budget'
 
-const ledgerPath = sharedLedgerPath()
+let ledgerPath: string
+try {
+  ledgerPath = sharedLedgerPath()
+} catch (e) {
+  console.error(`ai-usage: ${(e as Error).message}`)
+  process.exit(1)
+}
 const line = (name: string, g: LedgerGroup): string => `  ${name.padEnd(10)} ${String(g.count).padStart(4)} entries  $${g.usd.toFixed(4)}`
 const print = (title: string): void => {
   const s = ledgerSummary(ledgerPath)

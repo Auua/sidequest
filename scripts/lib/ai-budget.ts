@@ -122,6 +122,7 @@ export function ledgerPath(cwd: string = process.cwd()): string {
     const common = execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
     if (common) shared = join(dirname(common), LEDGER_NAME)
   } catch {
+    if (existsSync(join(cwd, '.git'))) console.warn('ai-budget: git failed in a repository, so spending is tracked per directory (not shared across worktrees)')
     return shared
   }
   const local = join(cwd, LEDGER_NAME)

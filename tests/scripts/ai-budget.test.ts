@@ -233,4 +233,19 @@ describe('shared ledger across worktrees', () => {
     expect(existsSync(join(main, '.ai-usage.json'))).toBe(true)
     expect(existsSync(join(main, '.ai-usage.json.merged'))).toBe(false)
   })
+
+  it('throws on an unparseable local ledger and leaves it unrenamed', () => {
+    writeFileSync(join(wt, '.ai-usage.json'), '{nope')
+    expect(() => sharedLedgerPath(wt)).toThrow(BudgetError)
+    expect(existsSync(join(wt, '.ai-usage.json'))).toBe(true)
+    expect(existsSync(join(wt, '.ai-usage.json.merged'))).toBe(false)
+  })
+
+  it('throws on an unparseable shared ledger and leaves the local one unrenamed', () => {
+    writeFileSync(join(main, '.ai-usage.json'), '{nope')
+    write(join(wt, '.ai-usage.json'), [entry('a')])
+    expect(() => sharedLedgerPath(wt)).toThrow(BudgetError)
+    expect(existsSync(join(wt, '.ai-usage.json'))).toBe(true)
+    expect(existsSync(join(wt, '.ai-usage.json.merged'))).toBe(false)
+  })
 })
