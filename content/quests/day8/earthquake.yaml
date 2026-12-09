@@ -1,0 +1,420 @@
+# Day 8, 朝 at home (Monday 7 December, the morning of the day-8 news: a quake at about 5時, 震度3 in the city, nobody
+# hurt and nothing damaged, trains stopped for a short time, the city asks people to check their 非常持ち出し袋).
+# The bed shakes and wakes her; she protects her head and waits (running outside mid-shake is the slip). The phone's
+# quake alert (style: document: 5時ごろ, 震度3, no tsunami risk). A book has fallen off the shelf; she goes down to see
+# whether 山口さん (`yamaguchi`, downstairs, day3-noise) is all right, passing the permanent sign by the lift
+# (style: document: 地震や火事の時は、エレベーターを使わないでください). At the door she introduces herself politely
+# (a casual だいじょうぶ？けがしてない？ to a neighbour she barely knows is the etiquette slip). 山口さん thanks her (and
+# again for the washing machine, day 3), and wants to go outside to look; she heads for the lift and the player warns
+# her (typed: エレベーターは使わないでください／〜って書いてありましたよ). 山口さん asks about the emergency kit and has
+# put a torch and water by her door (〜ておきました). Back home the news on the phone matches the day-8 item; the kit
+# from her move holds two bottles of water and a torch with dead batteries. The checklist (style: document) and what
+# to buy on the way home (typed: 電池を買っておこう; a bare item name is accepted too and branches to a line modelling
+# 〜ておこう).
+# Grammar picked with `npm run vault-suggest` (the brief's targets):
+#   g-naide-kudasai (Vないでください: the lift sign and the typed warning; vault status shaky, unused before; new note,
+#                    linked to the vault note)
+#   g-te-oku        (Vておきます: 置いておきました, 見ておく, 買っておこう; carried over from day3-family-line)
+# Carried over: 廊下 (day3-noise), 現金 (day5-sato-burglary and the day-5 news), 地震／揺れ／震度 (the day-8 news),
+#   g-te-oku; 山口さん and the washing machine (day3-noise).
+# 山口さん speaks polite です／ます with soft endings (〜ね, 〜んです); the player answers in です／ます.
+# Reads: no flags (gender-neutral; nothing earlier changes the scene). Flags later quests may read: none new.
+# Etiquette point: with a neighbour you hardly know, people usually keep to です／ます even when worried; a safety
+# note on the first choice (stay put and protect your head while it shakes).
+id: day8-earthquake
+title: 朝・地震
+review: ai-checked
+start: shake
+readings:
+  # kuromoji splits these; merge them so the popup and review card show the whole word.
+  非常持ち出し袋: ひじょうもちだしぶくろ
+  懐中電灯: かいちゅうでんとう
+  充電器: じゅうでんき
+  山口: やまぐち
+  一日: いちにち      # 一人一日3リットル: いちにち, not ついたち
+  上着: うわぎ
+  間: あいだ          # 揺れている間, 少しの間: あいだ, not ま
+  中: なか            # 一度中を見て: なか, not ちゅう (every 中 in this quest is なか)
+  一人: ひとり        # 一人一日: ひとり, not いちにん
+  三日: みっか        # 三日分: みっかぶん, not さんにちぶん
+  行っ: { reading: いっ, base: 行く }   # 階段で行ってください (buy… warn accepts): いって, not おこなって
+  # validate then warns "not in dictionary" for the bare digits on the alert, the checklist and the clock (5, 3, 0, 7,
+  # 6: the counter beside them carries the word, as in the day-8 news) and for 歩ける (checklist's note, the potential
+  # of 歩く): none is a teach word and the readings are right (checked in the export).
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  貼り紙: { id: 1427820, sense: 2 }   # "notice; poster", not "paper backing; sticker"
+  間: { id: 1215230, sense: 2 }       # 少しの間: "period of time", as in news-day8
+nodes:
+  shake:
+    type: line
+    text: ベッドがぐらっと揺れて、目が覚めた。まだ外は暗い。……地震だ！
+    source: authored
+    hints:
+      ja: ベッドが急に動いて、起きました。まだ朝早いです。地震です。
+      note: 「揺れる」＝前後や左右に動く。「ぐらっと」＝急に一度、大きく揺れる様子。「目が覚める」＝寝ていて、起きる。
+      en: The bed gave a sudden lurch and I woke up. It's still dark outside... An earthquake!
+    teach: { words: [揺れる, 地震] }
+    next: protect
+
+  # The option en lines are visible: none says which is the unsafe one.
+  protect:
+    type: choice
+    text: どうしよう。
+    source: authored
+    hints:
+      ja: 揺れている時、何をしますか？
+      note: 揺れている間は、あわてて動かないで、まず頭を守るのがいいと言われています。「かぶる」＝頭の上からかける。
+      en: What should I do?
+    options:
+      - text: 布団をかぶって、頭を守る。
+        en: Pull the covers over me and protect my head.
+        next: stopped
+      - text: 枕で頭を守って、揺れが止まるのを待つ。
+        en: Protect my head with the pillow and wait for it to stop.
+        next: stopped
+      - text: 急いで部屋の外に出る。
+        en: Hurry out of the flat.
+        next: protect
+        etiquette:
+          ja: 揺れている間に急いで動くと、落ちてきた物や割れたガラスでけがをすることがあります。揺れている間は、その場で頭を守って、揺れが止まるのを待つのがいいと言われています。
+          en: Moving around while it's shaking can get you hurt by falling things or broken glass. The usual advice is to protect your head where you are and wait until it stops.
+
+  stopped:
+    type: line
+    text: 揺れは、すぐに止まった。スマホが鳴っている。
+    source: authored
+    hints:
+      ja: 地震は短い時間で終わりました。スマホから音がしています。
+      note: 「止まる」＝動いていたものが、動かなくなる（自動詞）。「鳴る」＝音が出る。
+      en: The shaking stopped soon. My phone is going off.
+    next: alert
+
+  alert:
+    type: line
+    style: document
+    text: |-
+      【地震情報】
+      5時ごろ、地震がありました。
+      市内の震度：3
+      この地震による津波の心配はありません。
+    source: authored
+    hints:
+      ja: 朝5時ごろに地震がありました。この町の揺れは「3」でした。海の大きな波は来ません。
+      note: 「震度」＝その場所がどのくらい揺れたかを表す数字（0〜7）。「津波」＝地震のあとに来る、海の大きな波。「〜による」＝〜が原因の。
+      en: "[Earthquake information] There was an earthquake at about 5:00. Seismic intensity in the city: 3. There is no risk of a tsunami from this earthquake."
+    teach: { words: [震度, 津波] }
+    next: room
+
+  room:
+    type: line
+    text: 部屋を見回した。棚の物も落ちていないし、部屋の中は大丈夫みたい。……下の階の山口さんは大丈夫かな。ちょっと様子を見に行こう。
+    source: authored
+    hints:
+      ja: 部屋の中を見ました。棚の物は落ちていません。部屋は大丈夫です。下の部屋の山口さんが心配なので、見に行きます。
+      note: 「見回す」＝まわりをぐるっと見る。「棚」＝物を置く板。「様子を見る」＝どうなっているか見て確かめる。
+      en: I looked around the room. Nothing has fallen off the shelves; the room seems fine... I wonder if Yamaguchi-san downstairs is all right. I'll go and see how she is.
+    teach: { words: [棚, 様子] }
+    next: hallway
+
+  hallway:
+    type: line
+    text: 上着を着て廊下に出ると、エレベーターの横の貼り紙が目に入った。前からあったけど、ちゃんと読んだのは初めてだ。
+    source: authored
+    hints:
+      ja: 上に服を着て、部屋の外に出ました。エレベーターのとなりに紙が貼ってあります。
+      note: 「廊下」＝部屋の外の、歩くところ。「貼り紙」＝かべなどに貼ってある、お知らせの紙。「目に入る」＝見ようとしないのに、見える。
+      en: When I put on a jacket and went out into the corridor, the notice next to the lift caught my eye. It has always been there, but this is the first time I've really read it.
+    teach: { words: [廊下, エレベーター, 貼り紙] }
+    next: sign
+
+  sign:
+    type: line
+    style: document
+    text: |-
+      【お願い】
+      地震や火事の時は、エレベーターを使わないでください。
+      階段をご利用ください。
+    source: authored
+    hints:
+      ja: 地震の時や火事の時は、エレベーターに乗らないで、階段を使ってください。
+      note: 「〜ないでください」＝〜しないでほしい、というていねいなお願い。「火事」＝家などが燃えること。「ご利用ください」＝使ってください（ていねいな言い方）。
+      en: "[Please note] In an earthquake or fire, please do not use the lift. Please use the stairs."
+    teach: { words: [火事, 階段], grammar: [g-naide-kudasai] }
+    next: downstairs
+
+  downstairs:
+    type: line
+    text: 階段を下りて、山口さんの部屋のチャイムを鳴らした。すぐにドアが開いた。
+    source: authored
+    hints:
+      ja: 階段を使って、下の階に行きました。山口さんの部屋のベルを鳴らすと、山口さんが出てきました。
+      note: 「下りる」＝上から下へ行く。「チャイムを鳴らす」＝ドアのベルを押す。「階」＝建物の上下の場所（１階、２階）。
+      en: I took the stairs down and rang Yamaguchi-san's bell. The door opened right away.
+    next: greet
+
+  # The option en lines are visible: none says which one is too casual.
+  greet:
+    type: choice
+    text: 山口さんが顔を出した。何と言おう。
+    source: authored
+    hints:
+      ja: 山口さんが出てきました。最初に何と言いますか？
+      note: 山口さんとは、まだあまり話したことがありません。朝早く来たので、まず名前を言って、あいさつするといいです。
+      en: Yamaguchi-san looked out. What should I say?
+    options:
+      - text: 朝早くにすみません。上の階の{player}です。大丈夫でしたか？
+        en: Sorry to come so early. I'm {player}, from upstairs. Are you all right?
+        next: fine
+      - text: おはようございます。上の階の{player}です。けがはありませんか？
+        en: Good morning. I'm {player}, from upstairs. You're not hurt, are you?
+        next: fine
+      - text: 山口さん、大丈夫？ けがしてない？
+        en: Yamaguchi-san, are you all right? Are you hurt?
+        next: greet
+        etiquette:
+          ja: 心配な気持ちは伝わりますが、あまり話したことがない近所の人には、ふつう「です・ます」で話します。まず名前を言うと、だれが来たのかもわかって安心してもらえます。
+          en: The concern comes across, but with a neighbour you hardly know, people usually keep to です／ます. Saying who you are first also puts her at ease.
+
+  fine:
+    type: line
+    speaker: yamaguchi
+    text: あら、わざわざありがとうございます。大丈夫です。食器が少しカタカタ鳴ったくらいで。
+    source: authored
+    hints:
+      ja: 来てくれてありがとう。わたしは大丈夫です。お皿が少し音を出しただけです。
+      note: 「わざわざ」＝そのために、手間をかけて。「食器」＝お皿やコップなど。「カタカタ」＝かたい物が当たる、小さい音。「〜くらいで」＝それだけで、大きなことはなかった。
+      en: Oh, thank you for coming all this way. I'm fine. Just the dishes rattling a little.
+    teach: { words: [わざわざ, 食器] }
+    next: thanks_wash
+
+  thanks_wash:
+    type: line
+    speaker: yamaguchi
+    text: それに、この前は洗濯機のこと、すぐに気をつけてくださって、ありがとうございました。おかげで、よく眠れています。
+    source: authored
+    hints:
+      ja: 前に洗濯機の音のことを話しましたね。夜に使わないでくれて、ありがとう。今はよく寝られます。
+      note: 「気をつけてくださって」＝気をつけてくれて（ていねいな言い方）。「おかげで」＝あなたがしてくれたことのために、いい結果になった。
+      en: And thank you for taking care with the washing machine straight away the other day. Thanks to you, I've been sleeping well.
+    next: outside
+
+  outside:
+    type: line
+    speaker: yamaguchi
+    text: わたし、ちょっと外の様子を見てこようと思って。
+    source: authored
+    hints:
+      ja: わたしは、外がどうなっているか、見に行きます。
+      note: 「〜てこよう」＝行って〜して、また戻ってこよう。「〜と思って」＝〜するつもりです（あとの言葉を言わない、話し言葉）。
+      en: I was just thinking of going out to see what it's like outside.
+    next: to_lift
+
+  to_lift:
+    type: line
+    text: 山口さんは上着を取って、廊下の奥のエレベーターのほうへ歩いていく。
+    source: authored
+    hints:
+      ja: 山口さんは服を持って、エレベーターのほうへ行きます。
+      note: 「奥」＝入り口から遠いほう。「〜ていく」＝向こうへ動いていく。
+      en: Yamaguchi-san grabbed a jacket and set off down the corridor towards the lift.
+    next: warn
+
+  # The hints steer to 〜ないでください (or its softened 〜って書いてありましたよ). Accepted: the warning in every natural
+  # form (使わないでください with は／を／今は and ね, 乗らないでください (Gemini 2026-12-09 #4), the quote of the sign,
+  # 使わないほうがいいですよ／やめたほうがいいですよ／危ないですよ, 階段を使ってください／階段で行きましょう), with
+  # あ、／あの、／山口さん、／すみません、／待ってください、 in front. "The lift may have stopped" (止まっているかも
+  # しれません, 止まるかもしれません) and 止まっていますよ are accepted too: after a quake lifts often stop by themselves, and
+  # stairs' reply (止まって中に閉じ込められたら) fits them. Rejected on purpose: bare
+  # 待ってください／あ／エレベーター, which don't say what is wrong (tested).
+  warn:
+    type: input
+    text: あ、さっきの貼り紙！ 山口さんに伝えないと。
+    source: authored
+    hints:
+      ja: エレベーターの横の紙に、何と書いてありましたか？ 山口さんに教えましょう。
+      note: 「〜ないでください」で、しないように頼みます。近所の人には「〜ないでくださいって書いてありましたよ」と言うと、やわらかくなります。
+      en: Oh, the notice from earlier! I need to tell Yamaguchi-san. (Tell her not to use the lift.)
+    accept:
+      - prefix: ['', あ、, あっ、, あの、, 山口さん、, あ、山口さん、, あっ、山口さん、, あの、山口さん、, すみません、, 待ってください、, あ、待ってください、, 山口さん、待ってください、]
+        core: [エレベーターは使わないでください, エレベーターを使わないでください, エレベーターは使わないでくださいね, エレベーターを使わないでくださいね,
+          今はエレベーターを使わないでください, エレベーターは今使わないでください, エレベーターは今は使わないでください, 使わないでください,
+          エレベーターは使わないでくださいって書いてありました, エレベーターは使わないでくださいって書いてありましたよ,
+          エレベーターを使わないでくださいって書いてありました, エレベーターを使わないでくださいって書いてありましたよ,
+          地震の時はエレベーターを使わないでくださいって書いてありましたよ, 地震の時はエレベーターは使わないでください,
+          使わないでくださいって書いてありましたよ, エレベーターは使わないでくださいって貼り紙がありましたよ,
+          エレベーターは使わないほうがいいですよ, エレベーターは使わない方がいいですよ, 今はエレベーターは使わないほうがいいですよ,
+          使わないほうがいいですよ, エレベーターはやめたほうがいいですよ, エレベーターはやめたほうがいいと思います,
+          エレベーターは危ないですよ, 地震の時はエレベーターは危ないですよ,
+          エレベーターは止まっているかもしれません, エレベーターは止まっているかもしれませんよ, エレベーターは止まってるかもしれませんよ,
+          エレベーターは止まるかもしれませんよ, エレベーターは止まっていますよ, エレベーター、止まってるかもしれませんよ,
+          エレベーターに乗らないでください, エレベーターには乗らないでください, エレベーターに乗らないでくださいね, エレベーターには乗らないでくださいね,
+          乗らないでください, エレベーターに乗らないほうがいいですよ, エレベーターには乗らないほうがいいですよ, 乗らないほうがいいですよ,
+          エレベーターに乗らないでくださいって書いてありましたよ,
+          階段を使ってください, 階段を使ってくださいって書いてありましたよ, 階段のほうがいいですよ, 階段で行ってください, 階段で行きましょう]
+    next: stairs
+
+  stairs:
+    type: line
+    speaker: yamaguchi
+    text: あ、そうでしたね。止まって中に閉じ込められたら大変ですもんね。じゃあ、階段で下ります。
+    source: authored
+    hints:
+      ja: そうですね。エレベーターが止まって、出られなくなったら困ります。階段を使います。
+      note: 「閉じ込められる」＝中から出られなくなる（受身）。「〜もんね」＝「〜ものね」の話し言葉で、理由を言ってなっとくする言い方。
+      en: Oh, that's right. It would be awful to get stuck inside if it stopped. I'll take the stairs, then.
+    next: kit_ask
+
+  kit_ask:
+    type: line
+    speaker: yamaguchi
+    text: そうだ、{player}さん、非常持ち出し袋は用意していますか？ わたしは今、水と懐中電灯を玄関に出しておきました。
+    source: authored
+    hints:
+      ja: 地震の時に持って出るかばんは、ありますか？ わたしは、水とライトを入り口に置きました。
+      note: 「非常持ち出し袋」＝地震などの時に、すぐ持って逃げるための袋。「用意する」＝前もってそろえる。「懐中電灯」＝手に持つ小さなライト。「出しておきました」＝すぐ使えるように、前もって出した（〜ておく）。
+      en: Oh, by the way, do you have an emergency bag ready? I've just put water and a torch out by my front door.
+    teach: { words: [非常持ち出し袋, 用意, 懐中電灯], grammar: [g-te-oku] }
+    next: kit_reply
+
+  kit_reply:
+    type: choice
+    source: authored
+    hints:
+      ja: 引っ越しの時に持ってきた袋があります。でも、中をよく見ていません。
+      note: 「一応」＝十分ではないけど、いちおう。「中身」＝中に入っている物。
+      en: There's a bag I brought when I moved, but I haven't really looked inside it.
+    options:
+      - text: 一応あります。でも、中はずっと見ていなくて……。
+        en: I do, sort of. But I haven't looked inside it in ages...
+        next: advice
+      - text: 引っ越しの時に買ったのがあるんですけど、中身はまだ確認していません。
+        en: I've got one I bought when I moved, but I haven't checked what's in it yet.
+        next: advice
+
+  advice:
+    type: line
+    speaker: yamaguchi
+    text: いい機会ですから、一度中を見ておくといいですよ。電池なんか、気がつくと切れていますから。じゃあ、わたしはちょっと外を見てきますね。
+    source: authored
+    hints:
+      ja: 今、中を見たほうがいいです。電池は、古くなって使えないことがよくあります。わたしは外を見てきます。
+      note: 「機会」＝ちょうどいい時。「〜ておくといい」＝前もってしたほうがいい（〜ておく）。「電池が切れる」＝電池が使えなくなる。「〜なんか」＝たとえば〜など。
+      en: It's a good chance to take a look inside. Batteries, for one, go flat before you know it. Well, I'll just pop outside and have a look.
+    teach: { words: [電池], grammar: [g-te-oku] }
+    next: home_news
+
+  home_news:
+    type: line
+    text: 部屋に戻ってニュースを見た。けがをした人や、壊れた建物はないらしい。電車は少しの間止まったけど、今は動いているそうだ。市は「非常持ち出し袋の中を確認してください」と言っている。
+    source: authored
+    hints:
+      ja: ニュースによると、けがをした人はいません。こわれた建物もありません。電車は少し止まりましたが、もう動いています。市は、袋の中を見てくださいと言っています。
+      note: 「〜らしい」「〜そうだ」＝ニュースなどで聞いたことを伝える言い方。「少しの間」＝短い時間。「確認する」＝本当にそうか、よく見て確かめる。
+      en: Back in my flat I checked the news. It seems nobody was hurt and no buildings were damaged. The trains stopped for a little while, but they're running now. The city is asking people to check what's in their emergency bags.
+    teach: { words: [確認] }
+    next: bag
+
+  bag:
+    type: line
+    text: クローゼットの奥から袋を出してみた。中には、水が二本と懐中電灯だけ。懐中電灯をつけてみたけど、つかない。山口さんの言ったとおり、電池が切れている。
+    source: authored
+    hints:
+      ja: 袋を出して、中を見ました。水が二本と、ライトが一つだけです。ライトはつきません。電池がもう使えません。
+      note: 「つける」＝電気などを入れる（他動詞）。「つく」＝電気などが入る（自動詞）。「〜とおり」＝〜と同じように。
+      en: I took the bag out from the back of the closet. Inside there were two bottles of water and a torch, and that was all. I tried switching the torch on, but nothing. Just as Yamaguchi-san said, the batteries are flat.
+    next: checklist
+
+  checklist:
+    type: line
+    style: document
+    text: |-
+      【非常持ち出し袋　チェックリスト】
+      □ 水（一人一日3リットル）
+      □ 食べ物（三日分）
+      □ 懐中電灯と電池
+      □ 携帯ラジオ
+      □ スマホの充電器
+      □ 薬
+      □ 現金（小銭も）
+      □ マスク・タオル
+    source: authored
+    hints:
+      ja: 袋に入れる物のリストです。水、食べ物、ライトと電池、ラジオ、スマホの充電器、薬、お金、マスクとタオルです。
+      note: 「携帯ラジオ」＝持って歩ける小さいラジオ。「充電器」＝スマホなどに電気を入れる物。「現金」＝カードではない、お札やお金。「小銭」＝百円玉などの、こまかいお金。「三日分」＝三日間で使う量。
+      en: "[Emergency bag checklist] Water (3 litres per person per day) / Food (three days' worth) / Torch and batteries / Portable radio / Phone charger / Medicine / Cash (coins too) / Mask, towel"
+    teach: { words: [充電器, 現金] }
+    next: buy
+
+  # Accepted (→ plan): the 〜ておこう／〜ておきます plan for anything the checklist shows that the bag lacks, alone or two
+  # together, with まず／じゃあ／あと in front: buy it (買っておこう…), put it in (入れておこう…), get it ready
+  # (用意／準備しておこう…); cash and coins take 入れる／用意する／下ろす, not 買う. Branch (→ model): a bare item name or a
+  # plain 買おう／買います without ておく; the line then models 〜ておこう. Rejected: a bare はい／うん, and the torch on its
+  # own (the bag already has one; only its batteries are flat). Both tested.
+  buy:
+    type: input
+    text: 足りない物が、けっこうある。会社の帰りに、何を買っておこう？
+    source: authored
+    hints:
+      ja: リストを見て、袋にない物を選びましょう。「〜を買っておこう」と言います。
+      note: 「〜ておこう」＝あとで困らないように、前もってしよう（〜ておく＋意向形）。答えの例：「電池を買っておこう」「水と食べ物を買っておきます」。
+      en: There's quite a lot missing. What should I pick up on the way home from work? (Plan ahead with 〜ておこう.)
+    accept:
+      - prefix: ['', まず, じゃあ, じゃあ、, あと, まず、]
+        core: [電池を買っておこう, 電池を買っておきます, 電池を買っておく, 電池を買っとこう, 電池を買っとく,
+          予備の電池を買っておこう, 新しい電池を買っておこう, 懐中電灯の電池を買っておこう, 単三電池を買っておこう,
+          水を買っておこう, 水を買っておきます, 水を買っておく, 水を買っとこう, 水を買っとく,
+          食べ物を買っておこう, 食べ物を買っておきます, 食べ物を買っておく, 食べ物を買っとこう, 食べ物を買っとく,
+          携帯ラジオを買っておこう, 携帯ラジオを買っておきます, ラジオを買っておこう, ラジオを買っておきます, ラジオを買っとこう,
+          充電器を買っておこう, 充電器を買っておきます, スマホの充電器を買っておこう, 充電器を買っとこう,
+          薬を買っておこう, 薬を買っておきます, 薬を買っとこう, マスクを買っておこう, マスクを買っておきます, タオルを入れておこう,
+          電池と水を買っておこう, 水と電池を買っておこう, 電池と食べ物を買っておこう, 食べ物と電池を買っておこう, 水と食べ物を買っておこう,
+          食べ物と水を買っておこう, 電池と水を買っておきます, 水と食べ物を買っておきます, 電池と食べ物を買っておきます,
+          電池を入れておこう, 水を入れておこう, 食べ物を入れておこう, 充電器を入れておこう, 薬を入れておこう, 現金を入れておこう,
+          小銭を入れておこう, 現金を入れておきます, 現金と小銭を入れておこう, 現金を用意しておこう, 小銭を用意しておこう,
+          お金を下ろしておこう, 現金を下ろしておこう, 電池を用意しておこう, 水を用意しておこう, 食べ物を用意しておこう,
+          電池を準備しておこう, 食べ物を準備しておこう, 水を準備しておこう, 電池を買っておかなきゃ, 電池を買っておかないと,
+          水と食べ物を買っておかなきゃ]
+    next: plan
+    branches:
+      - accept:
+          - prefix: ['', まず, じゃあ, あと]
+            core: [電池, 水, 食べ物, ラジオ, 携帯ラジオ, 充電器, スマホの充電器, 薬, マスク, 電池と水, 水と電池, 電池と食べ物, 水と食べ物,
+              電池です, 水です, 食べ物です, 電池を買おう, 電池を買います, 水を買おう, 水を買います, 食べ物を買おう, 食べ物を買います,
+              ラジオを買おう, 充電器を買おう, 薬を買おう, 電池と水を買おう, 水と食べ物を買おう, 電池と食べ物を買おう]
+        next: model
+
+  plan:
+    type: line
+    text: うん。ほかに足りない物も、メモしておこう。帰りにまとめて買えば、今夜には袋が完成だ。
+    source: authored
+    hints:
+      ja: 足りない物を紙に書いて、帰りに全部買います。そうすれば、今夜、袋の準備が終わります。
+      note: 「メモしておこう」＝忘れないように、前もって書いておこう（〜ておく）。「まとめて」＝一度に全部。「完成」＝全部できあがること。
+      en: Right. I'll make a note of the other missing things too. If I buy them all on the way home, the bag will be done tonight.
+    teach: { grammar: [g-te-oku] }
+    next: last
+
+  model:
+    type: line
+    text: うん、それも入っていない。足りない物は、会社の帰りにまとめて買っておこう。忘れないように、メモもしておこう。
+    source: authored
+    hints:
+      ja: それも袋にありません。足りない物は、帰りに全部買います。紙にも書きます。
+      note: 「買っておこう」＝あとで困らないように、前もって買おう（〜ておく＋意向形）。「まとめて」＝一度に全部。
+      en: Right, that's not in there either. I'll pick up everything that's missing on the way home from work. And I'll make a note so I don't forget.
+    teach: { grammar: [g-te-oku] }
+    next: last
+
+  last:
+    type: line
+    text: 時計を見ると、まだ6時前だった。今日は月曜日。少し休んでから、会社に行く準備をしよう。
+    source: authored
+    hints:
+      ja: 今は朝の6時の少し前です。今日は月曜日なので、仕事があります。少し休んで、出かける準備をします。
+      note: 「〜前」＝その時間より少し早い。「〜てから」＝〜したあとで。「準備」＝前もってそろえること。
+      en: When I looked at the clock, it wasn't even six yet. It's Monday. I'll rest a little, then get ready for work.
+    next: done
+
+  done:
+    type: end
