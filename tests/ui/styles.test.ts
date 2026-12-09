@@ -33,6 +33,22 @@ describe('dialogue layout CSS (jsdom cannot lay out; guard the real-browser fixe
 
 describe('visual direction D tokens (soft pixel, high contrast)', () => {
   const root = () => rule(':root')
+  it('news article is a dialogue-style card with readable text, notes a lighter card', () => {
+    const card = rule('.news-article')
+    expect(card).toMatch(/background:\s*var\(--paper\)/)
+    expect(card).toMatch(/border:\s*5px solid var\(--frame\)/)
+    expect(card).toMatch(/border-radius:\s*26px/)
+    expect(card).toMatch(/box-shadow:\s*var\(--shadow\)/)
+    expect(rule('.news-headline')).toMatch(/DotGothic16/)
+    expect(rule('.news-sentence')).toMatch(/font-size:\s*1\.4rem/)
+    expect(rule('.news-sentence')).toMatch(/line-height:\s*2\.15/)
+    expect(rule('.news-notes')).toMatch(/background:\s*var\(--field\)/)
+  })
+  it('news screen is a centred container over a dimmed backdrop', () => {
+    expect(rule('.news-screen')).toMatch(/max-width:\s*1100px/)
+    expect(rule('.news-screen')).toMatch(/margin:\s*0 auto/)
+    expect(rule('.news-screen')).toMatch(/0 0 0 100vmax rgba\(/)
+  })
   it('news screen is two columns that stack under 900px', () => {
     expect(rule('.news-screen')).toMatch(/grid-template-columns:\s*2fr 1fr/)
     expect(css).toMatch(/@media \(max-width: 900px\)\s*\{\s*\.news-screen\s*\{[^}]*grid-template-columns:\s*1fr/)
