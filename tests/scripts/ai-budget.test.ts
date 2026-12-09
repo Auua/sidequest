@@ -1,8 +1,9 @@
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, beforeEach, describe, expect, it } from 'vitest'
-import { BudgetError, dropUnreported, isNonBilledRejection, ledgerSummary, budgetLimits, createBudget, DEFAULT_LIMITS, MAX_OUTPUT_TOKENS, PRICE_PER_MTOK, priceFor, usageOf, type Limits } from '../../scripts/lib/ai-budget'
+import { BudgetError, dropUnreported, isNonBilledRejection, ledgerSummary, budgetLimits, createBudget, ledgerPath as sharedLedgerPath, DEFAULT_LIMITS, MAX_OUTPUT_TOKENS, PRICE_PER_MTOK, priceFor, usageOf, type Limits } from '../../scripts/lib/ai-budget'
 import { runChain } from '../../scripts/lib/ai-review'
 
 let dir = ''
@@ -164,5 +165,72 @@ describe('ai-budget', () => {
       expect(ledgerSummary(ledgerPath).unreported.count).toBe(1)
       expect(ledgerSummary(ledgerPath).reported.count).toBe(1)
     })
+  })
+})
+
+describe('shared ledger across worktrees', () => {
+  const entry = (id: string, extra: Record<string, unknown> = {}) => ({ id, at: '2026-11-15T10:00:00Z', model: 'gemini-3.5-flash', inputTokens: 10, outputTokens: 5, reported: false, usd: 0.5, ...extra })
+  const write = (path: string, es: unknown[]) => writeFileSync(path, JSON.stringify({ version: 1, entries: es }))
+  const ids = (path: string) => (JSON.parse(readFileSync(path, 'utf8')) as { entries: { id: string }[] }).entries.map((e) => e.id).sort()
+  const git = (cwd: string, ...args: string[]) => execFileSync('git', args, { cwd, stdio: 'ignore' })
+  let main = ''
+  let wt = ''
+
+  beforeEach(() => {
+    const root = realpathSync(mkdtempSync(join(tmpdir(), 'ai-wt-')))
+    main = join(root, 'main')
+    wt = join(root, 'wt')
+    mkdirSync(main)
+    git(main, 'init', '-q')
+    git(main, '-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-q', '--allow-empty', '-m', 'init')
+    git(main, 'worktree', 'add', '-q', wt)
+  })
+  afterEach(() => rmSync(join(main, '..'), { recursive: true, force: true }))
+
+  it('resolves the same path from the main checkout and a worktree', () => {
+    expect(sharedLedgerPath(wt)).toBe(join(main, '.ai-usage.json'))
+    expect(sharedLedgerPath(main)).toBe(join(main, '.ai-usage.json'))
+  })
+
+  it('falls back to cwd outside git', () => {
+    const plain = mkdtempSync(join(tmpdir(), 'ai-nogit-'))
+    try {
+      expect(sharedLedgerPath(plain)).toBe(join(plain, '.ai-usage.json'))
+    } finally {
+      rmSync(plain, { recursive: true, force: true })
+    }
+  })
+
+  it('merges a local ledger by id, once, and renames it', () => {
+    write(join(main, '.ai-usage.json'), [entry('a'), entry('b')])
+    write(join(wt, '.ai-usage.json'), [entry('b'), entry('c')])
+    const p = sharedLedgerPath(wt)
+    expect(ids(p)).toEqual(['a', 'b', 'c'])
+    expect(existsSync(join(wt, '.ai-usage.json'))).toBe(false)
+    expect(existsSync(join(wt, '.ai-usage.json.merged'))).toBe(true)
+  })
+
+  it('keeps the settled copy of a shared id', () => {
+    write(join(main, '.ai-usage.json'), [entry('a')])
+    write(join(wt, '.ai-usage.json'), [entry('a', { reported: true, usd: 0.1 })])
+    const e = (JSON.parse(readFileSync(sharedLedgerPath(wt), 'utf8')) as { entries: { reported: boolean }[] }).entries
+    expect(e).toHaveLength(1)
+    expect(e[0]?.reported).toBe(true)
+  })
+
+  it('creates the shared ledger when only the local one exists, and a second call changes nothing', () => {
+    write(join(wt, '.ai-usage.json'), [entry('x'), entry('y')])
+    const p = sharedLedgerPath(wt)
+    const first = readFileSync(p, 'utf8')
+    expect(sharedLedgerPath(wt)).toBe(p)
+    expect(readFileSync(p, 'utf8')).toBe(first)
+    expect(ids(p)).toEqual(['x', 'y'])
+  })
+
+  it('does not merge the main checkout into itself', () => {
+    write(join(main, '.ai-usage.json'), [entry('a')])
+    sharedLedgerPath(main)
+    expect(existsSync(join(main, '.ai-usage.json'))).toBe(true)
+    expect(existsSync(join(main, '.ai-usage.json.merged'))).toBe(false)
   })
 })
