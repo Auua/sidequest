@@ -100,7 +100,7 @@ describe('day8-earthquake playthrough', () => {
     )
   })
 
-  it('slip paths: running out mid-shake and a casual greeting each get a note and loop back', () => {
+  it('slip paths: running out mid-shake and a casual greeting each get a note, then only the right options again', () => {
     const r = new QuestRunner(quest, fresh())
     r.advance() // shake
     const protect = choiceOf('protect')
@@ -109,7 +109,10 @@ describe('day8-earthquake playthrough', () => {
     r.choose(run)
     expect(r.view()).toMatchObject({ kind: 'feedback' })
     r.advance()
-    expect(nodeOf(r)).toBe('protect')
+    expect(nodeOf(r)).toBe('protect_again')
+    const again = choiceOf('protect_again')
+    expect(again.options.length).toBe(2)
+    expect(again.options.every((o) => !o.etiquette && o.next === 'stopped')).toBe(true)
     r.choose(1)
     for (const id of ['stopped', 'alert', 'room', 'hallway', 'sign', 'downstairs']) {
       expect(nodeOf(r)).toBe(id)
@@ -121,9 +124,18 @@ describe('day8-earthquake playthrough', () => {
     r.choose(casual)
     expect(r.view()).toMatchObject({ kind: 'feedback' })
     r.advance()
-    expect(nodeOf(r)).toBe('greet')
+    expect(nodeOf(r)).toBe('greet_again')
+    const greetAgain = choiceOf('greet_again')
+    expect(greetAgain.options.length).toBe(2)
+    for (const o of greetAgain.options) expect(o.text.raw).toContain('上の階の')
     r.choose(1)
     expect(nodeOf(r)).toBe('fine')
+  })
+
+  it.each(['タオル', '現金', '電池と充電器', '電池を買わなきゃ', '電池を買っていこう'])('buy branches %s to model', (answer) => {
+    const r = start('buy')
+    expect(r.submit(answer)).toEqual({ correct: true })
+    expect(nodeOf(r)).toBe('model')
   })
 
   it('buy: a bare item name branches to the line that models 〜ておこう, then the same ending', () => {
@@ -158,6 +170,10 @@ describe('day8-earthquake playthrough', () => {
     '階段を使ってください',
     'エレベーターには乗らないでください',
     'エレベーターは止まっているかもしれませんよ',
+    'エレベーター使わないでください',
+    'エレベーターは使わないでくださいって書いてありますよ',
+    'エレベーターは使っちゃだめですよ',
+    '階段を使ったほうがいいですよ',
     'えれべーたーはつかわないでください',
   ])('warn accepts %s', (answer) => {
     expect(start('warn').submit(answer)).toEqual({ correct: true })
@@ -167,7 +183,7 @@ describe('day8-earthquake playthrough', () => {
     expect(start('warn').submit(answer)).toEqual({ correct: false })
   })
 
-  it.each(['電池を買っておこう', 'まず水と食べ物を買っておこう', '充電器を買っておきます', '現金を入れておこう', 'じゃあ、電池を買っとこう'])(
+  it.each(['電池を買っておこう', 'まず水と食べ物を買っておこう', '充電器を買っておきます', '現金を入れておこう', 'じゃあ、電池を買っとこう', '電池を買っておこうかな', '電池買っておこう', '水と電池と食べ物を買っておこう', 'マスクとタオルを買っておこう'])(
     'buy accepts %s',
     (answer) => {
       expect(start('buy').submit(answer)).toEqual({ correct: true })

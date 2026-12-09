@@ -1,10 +1,12 @@
 # Day 8, 朝 at home (Monday 7 December, the morning of the day-8 news: a quake at about 5時, 震度3 in the city, nobody
 # hurt and nothing damaged, trains stopped for a short time, the city asks people to check their 非常持ち出し袋).
-# The bed shakes and wakes her; she protects her head and waits (running outside mid-shake is the slip). The phone's
-# quake alert (style: document: 5時ごろ, 震度3, no tsunami risk). A book has fallen off the shelf; she goes down to see
+# The bed shakes and wakes her; she protects her head and waits (running outside mid-shake is the slip; protect_again
+# then offers only the two safe options). The phone's quake alert (style: document: 5時ごろ, 震度3, no tsunami risk).
+# Nothing has fallen off the shelves; she goes down to see
 # whether 山口さん (`yamaguchi`, downstairs, day3-noise) is all right, passing the permanent sign by the lift
 # (style: document: 地震や火事の時は、エレベーターを使わないでください). At the door she introduces herself politely
-# (a casual だいじょうぶ？けがしてない？ to a neighbour she barely knows is the etiquette slip). 山口さん thanks her (and
+# (a casual だいじょうぶ？けがしてない？ to a neighbour she barely knows is the etiquette slip; greet_again offers only
+# the two named greetings). 山口さん thanks her (and
 # again for the washing machine, day 3), and wants to go outside to look; she heads for the lift and the player warns
 # her (typed: エレベーターは使わないでください／〜って書いてありましたよ). 山口さん asks about the emergency kit and has
 # put a torch and water by her door (〜ておきました). Back home the news on the phone matches the day-8 item; the kit
@@ -33,6 +35,7 @@ readings:
   山口: やまぐち
   一日: いちにち      # 一人一日3リットル: いちにち, not ついたち
   上着: うわぎ
+  飲み水: のみみず    # buy answers: read のみすい otherwise
   間: あいだ          # 揺れている間, 少しの間: あいだ, not ま
   中: なか            # 一度中を見て: なか, not ちゅう (every 中 in this quest is なか)
   一人: ひとり        # 一人一日: ひとり, not いちにん
@@ -75,10 +78,27 @@ nodes:
         next: stopped
       - text: 急いで部屋の外に出る。
         en: Hurry out of the flat.
-        next: protect
+        next: protect_again
         etiquette:
           ja: 揺れている間に急いで動くと、落ちてきた物や割れたガラスでけがをすることがあります。揺れている間は、その場で頭を守って、揺れが止まるのを待つのがいいと言われています。
           en: Moving around while it's shaking can get you hurt by falling things or broken glass. The usual advice is to protect your head where you are and wait until it stops.
+
+  # After the slip, only the two safe options are offered again.
+  protect_again:
+    type: choice
+    text: まだ少し揺れている。頭を守らないと。
+    source: authored
+    hints:
+      ja: まだ揺れています。まず、頭を守ります。
+      note: 「〜ないと」＝「〜なければいけない」の話し言葉。揺れている間は、その場で頭を守ります。
+      en: It's still shaking a little. I need to protect my head.
+    options:
+      - text: 布団をかぶって、頭を守る。
+        en: Pull the covers over me and protect my head.
+        next: stopped
+      - text: 枕で頭を守って、揺れが止まるのを待つ。
+        en: Protect my head with the pillow and wait for it to stop.
+        next: stopped
 
   stopped:
     type: line
@@ -171,10 +191,27 @@ nodes:
         next: fine
       - text: 山口さん、大丈夫？ けがしてない？
         en: Yamaguchi-san, are you all right? Are you hurt?
-        next: greet
+        next: greet_again
         etiquette:
           ja: 心配な気持ちは伝わりますが、あまり話したことがない近所の人には、ふつう「です・ます」で話します。まず名前を言うと、だれが来たのかもわかって安心してもらえます。
           en: The concern comes across, but with a neighbour you hardly know, people usually keep to です／ます. Saying who you are first also puts her at ease.
+
+  # After the slip, only the two named greetings are offered again.
+  greet_again:
+    type: choice
+    text: 落ち着いて、まずちゃんとあいさつしよう。
+    source: authored
+    hints:
+      ja: あわてないで、名前を言って、ていねいにあいさつします。
+      note: 「落ち着く」＝あわてない。「ちゃんと」＝きちんと、正しく。
+      en: Calm down and greet her properly first.
+    options:
+      - text: 朝早くにすみません。上の階の{player}です。大丈夫でしたか？
+        en: Sorry to come so early. I'm {player}, from upstairs. Are you all right?
+        next: fine
+      - text: おはようございます。上の階の{player}です。けがはありませんか？
+        en: Good morning. I'm {player}, from upstairs. You're not hurt, are you?
+        next: fine
 
   fine:
     type: line
@@ -191,11 +228,11 @@ nodes:
   thanks_wash:
     type: line
     speaker: yamaguchi
-    text: それに、この前は洗濯機のこと、すぐに気をつけてくださって、ありがとうございました。おかげで、よく眠れています。
+    text: それに、この前は洗濯機のこと、すぐに気にかけてくださって、ありがとうございました。おかげで、よく眠れています。
     source: authored
     hints:
       ja: 前に洗濯機の音のことを話しましたね。夜に使わないでくれて、ありがとう。今はよく寝られます。
-      note: 「気をつけてくださって」＝気をつけてくれて（ていねいな言い方）。「おかげで」＝あなたがしてくれたことのために、いい結果になった。
+      note: 「気にかけてくださって」＝気にして、注意してくれて（ていねいな言い方）。「おかげで」＝あなたがしてくれたことのために、いい結果になった。
       en: And thank you for taking care with the washing machine straight away the other day. Thanks to you, I've been sleeping well.
     next: outside
 
@@ -221,8 +258,10 @@ nodes:
     next: warn
 
   # The hints steer to 〜ないでください (or its softened 〜って書いてありましたよ). Accepted: the warning in every natural
-  # form (使わないでください with は／を／今は and ね, 乗らないでください (Gemini 2026-12-09 #4), the quote of the sign,
-  # 使わないほうがいいですよ／やめたほうがいいですよ／危ないですよ, 階段を使ってください／階段で行きましょう), with
+  # form (使わないでください with は／を／今は／no particle and ね, 乗らないでください (Gemini 2026-12-09 #4), the quote of
+  # the sign in past and present (〜って書いてありました／あります(よ), also 使わないでって), 使わないほうがいいですよ／
+  # やめたほうがいいですよ／使っちゃだめですよ／だめですよ／危ないです(よ), 階段を使ってください／階段を使ったほうが
+  # いいですよ／階段で行ったほうがいいですよ), with
   # あ、／あの、／山口さん、／すみません、／待ってください、 in front. "The lift may have stopped" (止まっているかも
   # しれません, 止まるかもしれません) and 止まっていますよ are accepted too: after a quake lifts often stop by themselves, and
   # stairs' reply (止まって中に閉じ込められたら) fits them. Rejected on purpose: bare
@@ -245,19 +284,27 @@ nodes:
           使わないでくださいって書いてありましたよ, エレベーターは使わないでくださいって貼り紙がありましたよ,
           エレベーターは使わないほうがいいですよ, エレベーターは使わない方がいいですよ, 今はエレベーターは使わないほうがいいですよ,
           使わないほうがいいですよ, エレベーターはやめたほうがいいですよ, エレベーターはやめたほうがいいと思います,
+          エレベーター使わないでください, エレベーター使わないでくださいね, エレベーター乗らないでください, エレベーター乗らないでくださいね,
+          エレベーターは使わないでくださいって書いてあります, エレベーターは使わないでくださいって書いてありますよ,
+          エレベーターを使わないでくださいって書いてあります, エレベーターを使わないでくださいって書いてありますよ,
+          使わないでくださいって書いてありますよ, エレベーターに乗らないでくださいって書いてありますよ,
+          地震の時はエレベーターを使わないでくださいって書いてありますよ, 地震の時はエレベーターを使わないでください,
+          エレベーターは使わないでって書いてありましたよ, エレベーターは使わないでって書いてありますよ,
+          エレベーターは使っちゃだめですよ, 使っちゃだめですよ, エレベーターはだめですよ, 階段を使ったほうがいいですよ,
+          エレベーター使わないほうがいいですよ, エレベーターは危ないです, 階段で行ったほうがいいですよ,
           エレベーターは危ないですよ, 地震の時はエレベーターは危ないですよ,
           エレベーターは止まっているかもしれません, エレベーターは止まっているかもしれませんよ, エレベーターは止まってるかもしれませんよ,
           エレベーターは止まるかもしれませんよ, エレベーターは止まっていますよ, エレベーター、止まってるかもしれませんよ,
           エレベーターに乗らないでください, エレベーターには乗らないでください, エレベーターに乗らないでくださいね, エレベーターには乗らないでくださいね,
           乗らないでください, エレベーターに乗らないほうがいいですよ, エレベーターには乗らないほうがいいですよ, 乗らないほうがいいですよ,
           エレベーターに乗らないでくださいって書いてありましたよ,
-          階段を使ってください, 階段を使ってくださいって書いてありましたよ, 階段のほうがいいですよ, 階段で行ってください, 階段で行きましょう]
+          階段を使ってください, 階段を使ってくださいって書いてありましたよ, 階段を使ってくださいって書いてありますよ, 階段のほうがいいですよ, 階段で行ってください]
     next: stairs
 
   stairs:
     type: line
     speaker: yamaguchi
-    text: あ、そうでしたね。止まって中に閉じ込められたら大変ですもんね。じゃあ、階段で下ります。
+    text: あ、そうですね。止まって中に閉じ込められたら大変ですもんね。じゃあ、階段で下ります。
     source: authored
     hints:
       ja: そうですね。エレベーターが止まって、出られなくなったら困ります。階段を使います。
@@ -268,12 +315,12 @@ nodes:
   kit_ask:
     type: line
     speaker: yamaguchi
-    text: そうだ、{player}さん、非常持ち出し袋は用意していますか？ わたしは今、水と懐中電灯を玄関に出しておきました。
+    text: そうだ、{player}さん、非常持ち出し袋は用意していますか？ わたしはさっき、水と懐中電灯を玄関に出しておきました。
     source: authored
     hints:
       ja: 地震の時に持って出るかばんは、ありますか？ わたしは、水とライトを入り口に置きました。
       note: 「非常持ち出し袋」＝地震などの時に、すぐ持って逃げるための袋。「用意する」＝前もってそろえる。「懐中電灯」＝手に持つ小さなライト。「出しておきました」＝すぐ使えるように、前もって出した（〜ておく）。
-      en: Oh, by the way, do you have an emergency bag ready? I've just put water and a torch out by my front door.
+      en: Oh, by the way, do you have an emergency bag ready? I put water and a torch out by my front door a little while ago.
     teach: { words: [非常持ち出し袋, 用意, 懐中電灯], grammar: [g-te-oku] }
     next: kit_reply
 
@@ -281,15 +328,15 @@ nodes:
     type: choice
     source: authored
     hints:
-      ja: 引っ越しの時に持ってきた袋があります。でも、中をよく見ていません。
+      ja: 引っ越しの時に用意した袋があります。でも、中をよく見ていません。
       note: 「一応」＝十分ではないけど、いちおう。「中身」＝中に入っている物。
-      en: There's a bag I brought when I moved, but I haven't really looked inside it.
+      en: There's a bag I got ready when I moved, but I haven't really looked inside it.
     options:
       - text: 一応あります。でも、中はずっと見ていなくて……。
         en: I do, sort of. But I haven't looked inside it in ages...
         next: advice
-      - text: 引っ越しの時に買ったのがあるんですけど、中身はまだ確認していません。
-        en: I've got one I bought when I moved, but I haven't checked what's in it yet.
+      - text: 引っ越しの時に用意した袋があるんですけど、中身はまだ確認していません。
+        en: I've got a bag I put together when I moved, but I haven't checked what's in it yet.
         next: advice
 
   advice:
@@ -346,11 +393,12 @@ nodes:
     teach: { words: [充電器, 現金] }
     next: buy
 
-  # Accepted (→ plan): the 〜ておこう／〜ておきます plan for anything the checklist shows that the bag lacks, alone or two
-  # together, with まず／じゃあ／あと in front: buy it (買っておこう…), put it in (入れておこう…), get it ready
-  # (用意／準備しておこう…); cash and coins take 入れる／用意する／下ろす, not 買う. Branch (→ model): a bare item name or a
-  # plain 買おう／買います without ておく; the line then models 〜ておこう. Rejected: a bare はい／うん, and the torch on its
-  # own (the bag already has one; only its batteries are flat). Both tested.
+  # Accepted (→ plan): the 〜ておく plan for anything on the checklist the bag lacks, alone, in pairs (both orders) or a
+  # three-item list, with or without を, and まず／じゃあ／あと versions of the main ones: 買っておこう(かな)／買っておきます／
+  # 買っておきましょう／買っておく／買っとこう／買っとく／買っておかなきゃ／〜ないと／〜なくちゃ; also 入れておこう, 用意／準備しておこう,
+  # and for cash 入れる／用意する／下ろす (not 買う). Branch (→ model): a bare item or pair (現金, 小銭 too), or 買う／買おう／
+  # 買います／買わなきゃ／買わないと／買っていこう／買って帰ろう without ておく; the line then models 〜ておこう. Rejected: a bare
+  # はい／うん, and the torch on its own (the bag already has one; only its batteries are flat). Both tested.
   buy:
     type: input
     text: 足りない物が、けっこうある。会社の帰りに、何を買っておこう？
@@ -359,29 +407,43 @@ nodes:
       ja: リストを見て、袋にない物を選びましょう。「〜を買っておこう」と言います。
       note: 「〜ておこう」＝あとで困らないように、前もってしよう（〜ておく＋意向形）。答えの例：「電池を買っておこう」「水と食べ物を買っておきます」。
       en: There's quite a lot missing. What should I pick up on the way home from work? (Plan ahead with 〜ておこう.)
+    # accept grid 1: item phrase + を (115: every checklist item the bag lacks, pairs both ways, a few three-item lists,
+    #   まず／じゃあ／あと versions of the main ones) × the 〜ておく plan forms (10); grid 2: the same without を.
     accept:
-      - prefix: ['', まず, じゃあ, じゃあ、, あと, まず、]
-        core: [電池を買っておこう, 電池を買っておきます, 電池を買っておく, 電池を買っとこう, 電池を買っとく,
-          予備の電池を買っておこう, 新しい電池を買っておこう, 懐中電灯の電池を買っておこう, 単三電池を買っておこう,
-          水を買っておこう, 水を買っておきます, 水を買っておく, 水を買っとこう, 水を買っとく,
-          食べ物を買っておこう, 食べ物を買っておきます, 食べ物を買っておく, 食べ物を買っとこう, 食べ物を買っとく,
-          携帯ラジオを買っておこう, 携帯ラジオを買っておきます, ラジオを買っておこう, ラジオを買っておきます, ラジオを買っとこう,
-          充電器を買っておこう, 充電器を買っておきます, スマホの充電器を買っておこう, 充電器を買っとこう,
-          薬を買っておこう, 薬を買っておきます, 薬を買っとこう, マスクを買っておこう, マスクを買っておきます, タオルを入れておこう,
-          電池と水を買っておこう, 水と電池を買っておこう, 電池と食べ物を買っておこう, 食べ物と電池を買っておこう, 水と食べ物を買っておこう,
-          食べ物と水を買っておこう, 電池と水を買っておきます, 水と食べ物を買っておきます, 電池と食べ物を買っておきます,
-          電池を入れておこう, 水を入れておこう, 食べ物を入れておこう, 充電器を入れておこう, 薬を入れておこう, 現金を入れておこう,
-          小銭を入れておこう, 現金を入れておきます, 現金と小銭を入れておこう, 現金を用意しておこう, 小銭を用意しておこう,
-          お金を下ろしておこう, 現金を下ろしておこう, 電池を用意しておこう, 水を用意しておこう, 食べ物を用意しておこう,
-          電池を準備しておこう, 食べ物を準備しておこう, 水を準備しておこう, 電池を買っておかなきゃ, 電池を買っておかないと,
-          水と食べ物を買っておかなきゃ]
+      - prefix: [電池を, 乾電池を, 単三電池を, 予備の電池を, 新しい電池を, 懐中電灯の電池を, 水を, 飲み水を, 食べ物を, 携帯ラジオを, ラジオを, 充電器を, スマホの充電器を, 薬を, マスクを, タオルを, 電池と水を, 電池と食べ物を, 電池と充電器を, 電池とラジオを, 電池と携帯ラジオを, 電池と薬を, 電池とマスクを, 電池とタオルを, 水と電池を, 水と食べ物を, 水と充電器を, 水とラジオを, 水と携帯ラジオを, 水と薬を, 水とマスクを, 水とタオルを, 食べ物と電池を, 食べ物と水を, 食べ物と充電器を, 食べ物とラジオを, 食べ物と携帯ラジオを, 食べ物と薬を, 食べ物とマスクを, 食べ物とタオルを, 充電器と電池を, 充電器と水を, 充電器と食べ物を, 充電器とラジオを, 充電器と携帯ラジオを, 充電器と薬を, 充電器とマスクを, 充電器とタオルを, ラジオと電池を, ラジオと水を, ラジオと食べ物を, ラジオと充電器を, ラジオと薬を, ラジオとマスクを, ラジオとタオルを, 携帯ラジオと電池を, 携帯ラジオと水を, 携帯ラジオと食べ物を, 携帯ラジオと充電器を, 携帯ラジオと薬を, 携帯ラジオとマスクを, 携帯ラジオとタオルを, 薬と電池を, 薬と水を, 薬と食べ物を, 薬と充電器を, 薬とラジオを, 薬と携帯ラジオを, 薬とマスクを, 薬とタオルを, マスクと電池を, マスクと水を, マスクと食べ物を, マスクと充電器を, マスクとラジオを, マスクと携帯ラジオを, マスクと薬を, マスクとタオルを, タオルと電池を, タオルと水を, タオルと食べ物を, タオルと充電器を, タオルとラジオを, タオルと携帯ラジオを, タオルと薬を, タオルとマスクを, 水と電池と食べ物を, 電池と水と食べ物を, 水と食べ物と電池を, 食べ物と水と電池を, 電池と充電器とラジオを, まず電池を, まず水を, まず食べ物を, まず充電器を, まずラジオを, まず電池と水を, まず水と食べ物を, まず電池と食べ物を, じゃあ電池を, じゃあ水を, じゃあ食べ物を, じゃあ充電器を, じゃあラジオを, じゃあ電池と水を, じゃあ水と食べ物を, じゃあ電池と食べ物を, あと電池を, あと水を, あと食べ物を, あと充電器を, あとラジオを, あと電池と水を, あと水と食べ物を, あと電池と食べ物を]
+        core: &plan_forms [買っておこう, 買っておこうかな, 買っておきます, 買っておきましょう, 買っておく, 買っとこう, 買っとく, 買っておかなきゃ, 買っておかないと, 買っておかなくちゃ]
+      - prefix: [電池, 乾電池, 単三電池, 予備の電池, 新しい電池, 懐中電灯の電池, 水, 飲み水, 食べ物, 携帯ラジオ, ラジオ, 充電器, スマホの充電器, 薬, マスク, タオル, 電池と水, 電池と食べ物, 電池と充電器, 電池とラジオ, 電池と携帯ラジオ, 電池と薬, 電池とマスク, 電池とタオル, 水と電池, 水と食べ物, 水と充電器, 水とラジオ, 水と携帯ラジオ, 水と薬, 水とマスク, 水とタオル, 食べ物と電池, 食べ物と水, 食べ物と充電器, 食べ物とラジオ, 食べ物と携帯ラジオ, 食べ物と薬, 食べ物とマスク, 食べ物とタオル, 充電器と電池, 充電器と水, 充電器と食べ物, 充電器とラジオ, 充電器と携帯ラジオ, 充電器と薬, 充電器とマスク, 充電器とタオル, ラジオと電池, ラジオと水, ラジオと食べ物, ラジオと充電器, ラジオと薬, ラジオとマスク, ラジオとタオル, 携帯ラジオと電池, 携帯ラジオと水, 携帯ラジオと食べ物, 携帯ラジオと充電器, 携帯ラジオと薬, 携帯ラジオとマスク, 携帯ラジオとタオル, 薬と電池, 薬と水, 薬と食べ物, 薬と充電器, 薬とラジオ, 薬と携帯ラジオ, 薬とマスク, 薬とタオル, マスクと電池, マスクと水, マスクと食べ物, マスクと充電器, マスクとラジオ, マスクと携帯ラジオ, マスクと薬, マスクとタオル, タオルと電池, タオルと水, タオルと食べ物, タオルと充電器, タオルとラジオ, タオルと携帯ラジオ, タオルと薬, タオルとマスク, 水と電池と食べ物, 電池と水と食べ物, 水と食べ物と電池, 食べ物と水と電池, 電池と充電器とラジオ, まず電池, まず水, まず食べ物, まず充電器, まずラジオ, まず電池と水, まず水と食べ物, まず電池と食べ物, じゃあ電池, じゃあ水, じゃあ食べ物, じゃあ充電器, じゃあラジオ, じゃあ電池と水, じゃあ水と食べ物, じゃあ電池と食べ物, あと電池, あと水, あと食べ物, あと充電器, あとラジオ, あと電池と水, あと水と食べ物, あと電池と食べ物]
+        core: *plan_forms
+      - 電池を入れておこう
+      - 水を入れておこう
+      - 食べ物を入れておこう
+      - 充電器を入れておこう
+      - 薬を入れておこう
+      - タオルを入れておこう
+      - マスクを入れておこう
+      - 現金を入れておこう
+      - 現金を入れておきます
+      - 小銭を入れておこう
+      - 現金と小銭を入れておこう
+      - 小銭と現金を入れておこう
+      - 現金を用意しておこう
+      - 小銭を用意しておこう
+      - お金を下ろしておこう
+      - 現金を下ろしておこう
+      - お金を下ろしておきます
+      - 電池を用意しておこう
+      - 水を用意しておこう
+      - 食べ物を用意しておこう
+      - 電池を準備しておこう
+      - 食べ物を準備しておこう
+      - 水を準備しておこう
     next: plan
     branches:
       - accept:
           - prefix: ['', まず, じゃあ, あと]
-            core: [電池, 水, 食べ物, ラジオ, 携帯ラジオ, 充電器, スマホの充電器, 薬, マスク, 電池と水, 水と電池, 電池と食べ物, 水と食べ物,
-              電池です, 水です, 食べ物です, 電池を買おう, 電池を買います, 水を買おう, 水を買います, 食べ物を買おう, 食べ物を買います,
-              ラジオを買おう, 充電器を買おう, 薬を買おう, 電池と水を買おう, 水と食べ物を買おう, 電池と食べ物を買おう]
+            core: [電池, 乾電池, 単三電池, 予備の電池, 新しい電池, 懐中電灯の電池, 水, 飲み水, 食べ物, 携帯ラジオ, ラジオ, 充電器, スマホの充電器, 薬, マスク, タオル, 現金, 小銭, お金, 電池と水, 電池と食べ物, 電池と充電器, 電池とラジオ, 電池と携帯ラジオ, 電池と薬, 電池とマスク, 電池とタオル, 水と電池, 水と食べ物, 水と充電器, 水とラジオ, 水と携帯ラジオ, 水と薬, 水とマスク, 水とタオル, 食べ物と電池, 食べ物と水, 食べ物と充電器, 食べ物とラジオ, 食べ物と携帯ラジオ, 食べ物と薬, 食べ物とマスク, 食べ物とタオル, 充電器と電池, 充電器と水, 充電器と食べ物, 充電器とラジオ, 充電器と携帯ラジオ, 充電器と薬, 充電器とマスク, 充電器とタオル, ラジオと電池, ラジオと水, ラジオと食べ物, ラジオと充電器, ラジオと薬, ラジオとマスク, ラジオとタオル, 携帯ラジオと電池, 携帯ラジオと水, 携帯ラジオと食べ物, 携帯ラジオと充電器, 携帯ラジオと薬, 携帯ラジオとマスク, 携帯ラジオとタオル, 薬と電池, 薬と水, 薬と食べ物, 薬と充電器, 薬とラジオ, 薬と携帯ラジオ, 薬とマスク, 薬とタオル, マスクと電池, マスクと水, マスクと食べ物, マスクと充電器, マスクとラジオ, マスクと携帯ラジオ, マスクと薬, マスクとタオル, タオルと電池, タオルと水, タオルと食べ物, タオルと充電器, タオルとラジオ, タオルと携帯ラジオ, タオルと薬, タオルとマスク, 現金と小銭, 電池と現金, 水と現金, 水と電池と食べ物, 電池と水と食べ物, 水と食べ物と電池, 食べ物と水と電池, 電池と充電器とラジオ, 電池です, 水です, 食べ物です, 充電器です]
+          - prefix: [電池を, 乾電池を, 単三電池を, 予備の電池を, 新しい電池を, 懐中電灯の電池を, 水を, 飲み水を, 食べ物を, 携帯ラジオを, ラジオを, 充電器を, スマホの充電器を, 薬を, マスクを, タオルを, 現金を, 小銭を, お金を, 電池と水を, 電池と食べ物を, 電池と充電器を, 電池とラジオを, 電池と携帯ラジオを, 電池と薬を, 電池とマスクを, 電池とタオルを, 水と電池を, 水と食べ物を, 水と充電器を, 水とラジオを, 水と携帯ラジオを, 水と薬を, 水とマスクを, 水とタオルを, 食べ物と電池を, 食べ物と水を, 食べ物と充電器を, 食べ物とラジオを, 食べ物と携帯ラジオを, 食べ物と薬を, 食べ物とマスクを, 食べ物とタオルを, 充電器と電池を, 充電器と水を, 充電器と食べ物を, 充電器とラジオを, 充電器と携帯ラジオを, 充電器と薬を, 充電器とマスクを, 充電器とタオルを, ラジオと電池を, ラジオと水を, ラジオと食べ物を, ラジオと充電器を, ラジオと薬を, ラジオとマスクを, ラジオとタオルを, 携帯ラジオと電池を, 携帯ラジオと水を, 携帯ラジオと食べ物を, 携帯ラジオと充電器を, 携帯ラジオと薬を, 携帯ラジオとマスクを, 携帯ラジオとタオルを, 薬と電池を, 薬と水を, 薬と食べ物を, 薬と充電器を, 薬とラジオを, 薬と携帯ラジオを, 薬とマスクを, 薬とタオルを, マスクと電池を, マスクと水を, マスクと食べ物を, マスクと充電器を, マスクとラジオを, マスクと携帯ラジオを, マスクと薬を, マスクとタオルを, タオルと電池を, タオルと水を, タオルと食べ物を, タオルと充電器を, タオルとラジオを, タオルと携帯ラジオを, タオルと薬を, タオルとマスクを, 現金と小銭を, 電池と現金を, 水と現金を, 水と電池と食べ物を, 電池と水と食べ物を, 水と食べ物と電池を, 食べ物と水と電池を, 電池と充電器とラジオを, 電池, 乾電池, 単三電池, 予備の電池, 新しい電池, 懐中電灯の電池, 水, 飲み水, 食べ物, 携帯ラジオ, ラジオ, 充電器, スマホの充電器, 薬, マスク, タオル, 現金, 小銭, お金, 電池と水, 電池と食べ物, 電池と充電器, 電池とラジオ, 電池と携帯ラジオ, 電池と薬, 電池とマスク, 電池とタオル, 水と電池, 水と食べ物, 水と充電器, 水とラジオ, 水と携帯ラジオ, 水と薬, 水とマスク, 水とタオル, 食べ物と電池, 食べ物と水, 食べ物と充電器, 食べ物とラジオ, 食べ物と携帯ラジオ, 食べ物と薬, 食べ物とマスク, 食べ物とタオル, 充電器と電池, 充電器と水, 充電器と食べ物, 充電器とラジオ, 充電器と携帯ラジオ, 充電器と薬, 充電器とマスク, 充電器とタオル, ラジオと電池, ラジオと水, ラジオと食べ物, ラジオと充電器, ラジオと薬, ラジオとマスク, ラジオとタオル, 携帯ラジオと電池, 携帯ラジオと水, 携帯ラジオと食べ物, 携帯ラジオと充電器, 携帯ラジオと薬, 携帯ラジオとマスク, 携帯ラジオとタオル, 薬と電池, 薬と水, 薬と食べ物, 薬と充電器, 薬とラジオ, 薬と携帯ラジオ, 薬とマスク, 薬とタオル, マスクと電池, マスクと水, マスクと食べ物, マスクと充電器, マスクとラジオ, マスクと携帯ラジオ, マスクと薬, マスクとタオル, タオルと電池, タオルと水, タオルと食べ物, タオルと充電器, タオルとラジオ, タオルと携帯ラジオ, タオルと薬, タオルとマスク, 現金と小銭, 電池と現金, 水と現金, 水と電池と食べ物, 電池と水と食べ物, 水と食べ物と電池, 食べ物と水と電池, 電池と充電器とラジオ]
+            core: [買う, 買おう, 買います, 買わなきゃ, 買わないと, 買っていこう, 買って帰ろう]
         next: model
 
   plan:

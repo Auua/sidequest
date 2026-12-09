@@ -15,7 +15,6 @@ Findings are suggestions only; each one is decided under **Decisions** below (re
 
 ## Decisions
 
-(to be filled in by the author)
 Decided by the implementer (Claude).
 
 ### Gemini run 2026-12-09 (gemini-3.8-flash)
@@ -32,3 +31,10 @@ Decided by the implementer (Claude).
   - 貼り紙 showed "paper patch; sticker": pinned to 1427820 sense 2 ("notice; poster").
 - Native-editor pass, facts matched to the day-8 news (5時ごろ, 震度3, no injuries or damage, trains briefly stopped and running again, the city's 非常持ち出し袋 request). For 震度3: the bed gives one lurch (ぐらっと, not ぐらぐら), nothing falls off the shelves, and 山口さん's dishes only rattle (カタカタ), which is how 震度3 is usually described. The lift sign is the permanent 地震や火事の時は… notice found in most Japanese blocks of flats, since a management company could not post a fresh sign minutes after a 5時 quake.
 - warn: also accepts "the lift may have stopped" (エレベーターは止まっているかもしれません(よ), 止まるかもしれませんよ, 止まっていますよ). Lifts often stop by themselves after a quake, and 山口さん's reply fits these answers too.
+
+### Post-review edits, 2026-12-09 (language review fix round 1, applied by Claude; no new Gemini run)
+- Slip loops: the unsafe choice now goes to `protect_again` (only the two safe options) and the casual greeting to `greet_again` (only the two named greetings), as in day7-100yen.
+- warn: also accepts the particle-less エレベーター使わないでください(ね)／エレベーター乗らないでください(ね); the sign quoted in the present (〜って書いてあります(よ)) as well as the past; 地震の時はエレベーターを使わないでください; 使わないでって書いてありましたよ; 使っちゃだめですよ; エレベーターはだめですよ; 階段を使ったほうがいいですよ; エレベーター使わないほうがいいですよ; 危ないです. 階段で行きましょう was replaced by 階段で行ったほうがいいですよ.
+- buy: rebuilt as two grids (item phrases with and without を × 10 〜ておく plan forms incl. 買っておこうかな, 買っておきましょう, 買っておかなくちゃ), covering every missing checklist item (乾電池, 単三電池, タオル, マスク too), pairs in both orders and three-item lists; the cash answers are kept. The branch to `model` now takes every bare item (incl. タオル, 現金, 小銭), any pair, and 〜を買う／買わなきゃ／買っていこう.
+- Wording: kit_ask 今 → さっき; thanks_wash 気をつけてくださって → 気にかけてくださって; stairs あ、そうでしたね → あ、そうですね; kit_reply option 2 and its hint now both say 引っ越しの時に用意した袋; the header comment no longer mentions a fallen book.
+- 飲み水 (new in the buy answers) was read のみすい: pinned `飲み水: のみみず`.
