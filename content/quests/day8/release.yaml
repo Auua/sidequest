@@ -38,6 +38,8 @@ readings:
   # validate then warns "not in dictionary" for 14時 and 20分 (merged number keys; JMdict has no entries for them, the
   # readings じゅうよじ／にじゅっぷん are right, as with 10分 in day3-estimate) and for ステージング (buchou_come, checklist;
   # no JMdict entry, as in day1-office and day3-estimate). None of them is a teach word.
+  # The potential 書ける (ask_notes accepts: まだ書けていません) also warns: JMdict lists only 書く; the reading is right
+  # and it is not a teach word (as with 書ける in day4-ticket-split).
 senses:
   # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
   本番: { id: 1523150, sense: 5 }   # 本番にデプロイ: "production environment", not "performance (as opposed to practice)"
@@ -115,16 +117,16 @@ nodes:
       en: Have you merged the split pull request yet?
     teach: { words: [マージ], grammar: [g-mou-mada] }
     accept:
-      - prefix: ['', はい、, はい、もう, もう, はい、金曜日に, 金曜日に, はい、金曜日の夕方に, 金曜日の夕方に, はい、先週, 先週, はい、先週の金曜日に]
+      - prefix: ['', はい、, はい、もう, もう, はい、金曜日に, 金曜日に, はい、金曜に, 金曜に, はい、金曜日の夕方に, 金曜日の夕方に, はい、先週, 先週, はい、先週の金曜日に]
         core: [マージしました, マージしましたよ, マージしてあります, マージしておきました, マージしています, マージしてます]
       - prefix: ['', はい、]
-        core: [マージは終わりました, マージはもう終わりました, マージは完了しています, マージは完了しました, マージは済んでいます, マージはもう済んでいます]
+        core: [マージは終わりました, マージはもう終わりました, マージは終わっています, マージはもう終わっています, マージは完了しています, マージは完了しました, マージは済んでいます, マージはもう済んでいます]
       - prefix: ['', はい、]
-        core: [もうマージ済みです, マージ済みです, もうしました, しました, もう終わりました, 終わりました, もう済んでいます, 済んでいます, 完了しています, もう完了しています, もう完了しました, 完了しました]
+        core: [もうマージ済みです, マージ済みです, マージ完了です, 済みです, もう済みです, もうしてあります, してあります, もうしました, しました, もう終わりました, 終わりました, 終わっています, もう終わっています, もう済んでいます, 済んでいます, 完了しています, もう完了しています, もう完了しました, 完了しました]
     branches:
       - accept:
           - prefix: ['', いいえ、, いえ、, すみません、]
-            core: [まだです, まだマージしていません, まだマージしてません, まだしていません]
+            core: [まだです, まだマージしていません, まだマージしてません, まだしていません, まだしてません]
         next: merge_oops
     next: ask_notes
 
@@ -147,7 +149,7 @@ nodes:
     source: authored
     hints:
       ja: リストの「リリースノート」の行は「まだ」です。「いいえ、まだです」と答えましょう。
-      note: 終わっていない時は「いいえ、まだです」「まだ書いていません」と答えます。「まだ書きませんでした」とは言いません。「これから書きます」と足してもいいです。
+      note: 終わっていない時は「いいえ、まだです」「まだ書いていません」と答えます。今の時点で「まだしていない」と言う時は、「まだ書きませんでした」ではなく「まだ書いていません」と言います。「これから書きます」と足してもいいです。
       en: Good. And have you written the release note yet?
     accept:
       - prefix: ['', いいえ、, いえ、, すみません、, いいえ、すみません、, いえ、すみません、, あ、, あ、すみません、]
@@ -157,6 +159,8 @@ nodes:
           - まだでした
           - まだ書いていません
           - まだ書いてません
+          - まだ書けていません
+          - まだ書けてません
           - まだ書いていないです
           - まだ書いてないです
           - まだです。これから書きます
@@ -173,6 +177,13 @@ nodes:
           - まだ書いていません。すぐ書きます
           - まだです、すみません
           - まだ書いていません、すみません
+          - まだです。14時までに書きます
+          - まだです。リリースまでに書きます
+          - リリースまでに書きます
+          - デプロイ前に書きます
+          - まだです。デプロイ前に書きます
+          - これから書くところです
+          - まだです。これから書くところです
     branches:
       - accept:
           - prefix: ['', はい、]
@@ -238,8 +249,13 @@ nodes:
           - メールのサーバーを止めて、デプロイします
           - メールのサーバーを止めて、本番にデプロイします
           - サーバーを止めて、デプロイします
-      - prefix: [メール送信のサーバーを, メールのサーバーを, メールサーバーを, メール送信サーバーを, メールの送信を, メール送信を, サーバーを, メールを]
-        core: [止めます, 止めるんです, 止めるんですよね, 止めることになっています, 止めることです, 停止します]
+          - メールサーバーを止めて、デプロイします
+          - メール送信のサーバーを止めて、デプロイします
+          - メール送信のサーバーを止めて、本番にデプロイします
+      - prefix: [メール送信のサーバーを, メールのサーバーを, メールサーバーを, メール送信サーバーを, メールの送信サーバーを, メールの送信を, メール送信を, サーバーを, メールを]
+        core: [止めます, 止めておきます, いったん止めます, 一旦止めます, ストップします, 止めるんです, 止めるんですよね, 止めることになっています, 止めることです, 停止します]
+      - prefix: ['', まず、, 最初に、, 14時になったら、]
+        core: [メールのサーバーを止めておきます, サーバーを止めておきます, メールのサーバーをいったん止めます, サーバーをいったん止めます, メールのサーバーをストップします, サーバーをストップします, メールの送信サーバーを止めます]
     branches:
       - accept:
           - prefix: ['', まず、, 最初に、, まずは、, 14時になったら、, 14時になったら、まず, 14時に]
@@ -254,12 +270,12 @@ nodes:
   tomaru_fix:
     type: line
     speaker: tanaka
-    text: 「止まります」だと、サーバーが自分で止まるみたいに聞こえるよ。私たちが止めるんだから、「サーバーを止めます」だね。
+    text: 「サーバーが止まります」だと、何が起きるかの説明みたいだね。私たちがすることだから、「サーバーを止めます」のほうがいいよ。
     source: authored
     hints:
-      ja: 「止まる」は、サーバーが自分でストップすることです。私たちがストップさせるので、「止める」を使います。
-      note: 「サーバーが止まる」（自動詞）＝サーバーが自分で止まる。「サーバーを止める」（他動詞）＝だれかが止める。「〜みたいに聞こえる」＝〜のように思われる。
-      en: If you say 止まります, it sounds like the server stops by itself. We're the ones stopping it, so it's サーバーを止めます.
+      ja: 「止まる」は、サーバーに起きることを言います。私たちがストップさせるので、「止める」がいいです。
+      note: 「サーバーが止まる」（自動詞）＝起きること（だれが止めるかは言わない）。「サーバーを止める」（他動詞）＝だれかが止める。「〜みたい」＝〜のよう。
+      en: "サーバーが止まります sounds like a description of what will happen. It's something we do, so サーバーを止めます is better."
     teach: { grammar: [g-jidoushi-tadoushi] }
     next: first_ok
 
@@ -277,7 +293,7 @@ nodes:
   first_ok:
     type: line
     speaker: yamamoto
-    text: そうだね。デプロイの間にメールが二重に送られないように、先に止めておくんだよね。デプロイが終わったら、動かすのを忘れないようにね。
+    text: そうだね。デプロイの間にメールが二重に送られないように、先に止めておくんだよ。デプロイが終わったら、動かすのを忘れないようにね。
     source: authored
     hints:
       ja: デプロイの時に、同じメールが二回送られないように、先にサーバーを止めます。デプロイのあとで、また動かすのを忘れないでください。
@@ -298,16 +314,16 @@ nodes:
 
   deploy_start:
     type: line
-    text: 手順どおりに、メール送信のサーバーを止めて、本番にデプロイを始めた。画面に、ログがどんどん流れていく。
+    text: 手順どおりに、メール送信のサーバーを止めて、本番にデプロイを始めた。画面に、ログがどんどん流れていく。……しばらくすると、ログが止まって、最後に「完了」と出た。
     source: authored
     hints:
-      ja: リストの順番に、サーバーを止めて、デプロイを始めました。画面に、たくさんの文字が出ています。
-      note: 「〜どおりに」＝〜と同じように。「ログ」＝プログラムがしたことの記録。「どんどん」＝次々に、速く。
-      en: Following the procedure, I stopped the mail-sending server and started the deploy to production. The log streams down the screen.
+      ja: リストの順番に、サーバーを止めて、デプロイを始めました。画面に、たくさんの文字が出ました。少しして、文字が止まって、「完了」と出ました。
+      note: 「〜どおりに」＝〜と同じように。「ログ」＝プログラムがしたことの記録。「どんどん」＝次々に、速く。「しばらくすると」＝少し時間がたつと。「ログが止まる」（が＋自動詞）＝新しいログが出なくなる。
+      en: Following the procedure, I stopped the mail-sending server and started the deploy to production. The log streams down the screen. ...After a while, the log stops, and at the end it says "Done".
     next: ask_deployed
 
   # Done answers go on (自動詞 終わりました, or デプロイしました／終えました／完了しました). まだです／もう少しです are natural
-  # mid-deploy answers and branch to deploy_almost, where it finishes. A bare はい is a miss; the plain 終わった is left
+  # answers if she hasn't noticed, and branch to deploy_almost, where 田中先輩 points at 「完了」. A bare はい is a miss; the plain 終わった is left
   # out (the player speaks です／ます to 田中先輩 throughout).
   ask_deployed:
     type: input
@@ -320,8 +336,8 @@ nodes:
       en: How's it going? Is the deploy done yet?
     accept:
       - prefix: ['', はい、, はい、もう, もう, はい、ちょうど今, ちょうど今, はい、今, 今, はい、無事に, 無事に, はい、もう無事に]
-        core: [終わりました, 終わりましたよ, 終わったところです, 終わっています, 終わってます, 完了しました]
-      - prefix: ['', はい、, うん、]
+        core: [終わりました, 終わりましたよ, 終わったところです, 終わっています, 終わってます, 完了しました, 終わったみたいです, 終わったと思います]
+      - prefix: ['', はい、]
         core: [ちょうど終わりました, ちょうど今終わりました, 今終わりました, もう終わりました, 終わりました]
       - prefix: ['', はい、, はい、もう, もう, はい、今, はい、無事に]
         core:
@@ -337,19 +353,19 @@ nodes:
     branches:
       - accept:
           - prefix: ['', いいえ、, いえ、]
-            core: [まだです, まだ終わっていません, まだ終わってません, もう少しです, もうすぐ終わります, あと少しです, もうちょっとです]
+            core: [まだです, まだ終わっていません, まだ終わってません, もう少しです, もうすぐです, もうすぐ終わります, あと少しです, もうちょっとです]
         next: deploy_almost
     next: check
 
   deploy_almost:
     type: line
     speaker: tanaka
-    text: そっか、もう少しだね。……あ、ログが止まった。今、終わったみたい。
+    text: え、画面に「完了」って出てるよ。もう終わったんじゃない？
     source: authored
     hints:
-      ja: あと少しですね。……ログが出なくなりました。デプロイは終わりました。
-      note: 「そっか」＝「そうか」のくだけた言い方。「ログが止まった」（が＋自動詞）＝新しいログが出なくなった。「〜みたい」＝〜のようだ。
-      en: Okay, almost there. ...Oh, the log's stopped. Looks like it just finished.
+      ja: 画面に「完了」と書いてあります。デプロイは、もう終わっていると思います。
+      note: 「〜って出てる」＝「〜と出ている」の話し言葉（画面に〜と書いてある）。「〜んじゃない？」＝「〜と思うけど、どう？」のくだけた言い方。
+      en: Huh, the screen says "Done". Isn't it finished already?
     next: check
 
   check:
@@ -393,11 +409,11 @@ nodes:
     source: authored
     hints:
       ja: 部長にリリースのことを報告します。メールのサーバーのことも、ちゃんと話しましょう。
-      note: 自分がしたことは「私が〜を止めた」（を＋他動詞）と言うと、何が原因か、はっきり伝わります。「〜が止まっていました」（が＋自動詞）だけだと、自然にそうなったように聞こえます。
+      note: 自分のミスが原因の時は、「私が〜を止めた」（を＋他動詞）と自分がしたことを言って、おわびもすると、何が原因か、はっきり伝わります。「〜が止まっていました」（が＋自動詞）は起きたことの説明ですが、それだけだと、原因が伝わりません。
       en: How's the release going?
     options:
-      - text: デプロイは終わりました。ただ、私がメール送信のサーバーを止めたまま、動かすのを忘れていました。今は動かして、止めていた間のメールも全部届いています。申し訳ありません。
-        en: The deploy is done. But I left the mail-sending server stopped and forgot to start it again. It's running now, and the mails from while it was stopped have all arrived. I'm very sorry.
+      - text: デプロイは終わりました。ただ、私がメール送信のサーバーを止めたまま、動かすのを忘れていました。すぐに動かして、止めていた間のメールも、今は全部届いています。申し訳ありません。
+        en: The deploy is done. But I left the mail-sending server stopped and forgot to start it again. I started it right away, and the mails from while it was stopped have all arrived now. I'm very sorry.
         next: buchou_reply
         effects: { relationships: { buchou: 1 } }
       - text: デプロイは終わりました。ただ、メールのサーバーが20分ほど止まっていました。今は動いています。
@@ -405,8 +421,8 @@ nodes:
         next: report_again
         effects: { relationships: { buchou: -1 } }
         etiquette:
-          ja: 「サーバーが止まっていました」（自動詞）だけだと、サーバーが自然に止まったように聞こえます。自分がしたことが原因の時は、「私が〜を止めたまま、忘れていました」のように他動詞で言うと、原因がはっきり伝わります。だれがしたかを言わないと、ごまかしているように受け取られることもあります。
-          en: Saying only サーバーが止まっていました (intransitive) makes it sound as if the server stopped by itself. When something you did is the cause, saying it with the transitive (私が〜を止めたまま、忘れていました) makes the cause clear. Leaving out who did it can come across as dodging it.
+          ja: 「サーバーが止まっていました」は、起きたことの説明としては正しい言い方です。でも、それだけだと、だれが止めたのか（原因）が伝わらず、自然に止まったようにも聞こえます。自分のミスが原因の時は、「私が〜を止めたまま、忘れていました」のように自分がしたことを言って、おわびもすると、ていねいです。言わないと、ごまかしているように受け取られることもあります。
+          en: サーバーが止まっていました is a correct way to describe what happened. But on its own it doesn't say who stopped it (the cause), and it can even sound as if it stopped by itself. When your own mistake is the cause, say what you did (私が〜を止めたまま、忘れていました) and apologise; that is the polite way. Leaving it out can come across as dodging it.
       - text: デプロイは終わりました。すみません、私のミスで、メール送信のサーバーを動かすのが遅れました。止めていた間のメールも、今は全部届いています。
         en: The deploy is done. I'm sorry, through my mistake I was late starting the mail-sending server again. The mails from while it was stopped have all arrived now.
         next: buchou_reply
@@ -421,11 +437,11 @@ nodes:
       note: 「〜ないと」＝「〜なければいけない」の話し言葉。自分がしたことは「〜を止めた」と言います。
       en: I need to say properly that I was the one who stopped it.
     options:
-      - text: すみません、言い直します。私がメール送信のサーバーを止めたまま、動かすのを忘れていました。今は動かして、メールも全部届いています。申し訳ありません。
-        en: Sorry, let me put that properly. I left the mail-sending server stopped and forgot to start it again. It's running now, and the mails have all arrived. I'm very sorry.
+      - text: すみません、言い直します。私がメール送信のサーバーを止めたまま、動かすのを忘れていました。すぐに動かして、止めていた間のメールも、今は全部届いています。申し訳ありません。
+        en: Sorry, let me put that properly. I left the mail-sending server stopped and forgot to start it again. I started it right away, and the mails from while it was stopped have all arrived now. I'm very sorry.
         next: buchou_reply
-      - text: すみません、私のミスです。メール送信のサーバーを止めたあと、動かすのが遅れました。今は全部届いています。
-        en: I'm sorry, it was my mistake. After stopping the mail-sending server, I was late starting it again. They've all arrived now.
+      - text: すみません、私のミスです。メール送信のサーバーを止めたあと、動かすのが遅れました。メールも今は全部届いています。
+        en: I'm sorry, it was my mistake. After stopping the mail-sending server, I was late starting it again. The mails have all arrived now.
         next: buchou_reply
 
   buchou_reply:

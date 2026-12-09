@@ -59,7 +59,10 @@ describe('day8-release playthrough', () => {
     walk(r, ['notes_ok'])
     expect(nodeOf(r)).toBe('ask_first')
     expect(r.submit('まず、メールのサーバーを止めます')).toEqual({ correct: true })
-    walk(r, ['first_ok', 'notes_written', 'deploy_start'])
+    walk(r, ['first_ok', 'notes_written'])
+    expect(nodeOf(r)).toBe('deploy_start')
+    expect(r.view()).toMatchObject({ kind: 'line' })
+    r.advance()
     expect(nodeOf(r)).toBe('ask_deployed')
     expect(r.submit('はい、終わりました')).toEqual({ correct: true })
     walk(r, ['check', 'cause', 'restart'])
@@ -113,6 +116,8 @@ describe('day8-release playthrough', () => {
     ['ask_first', 'サーバーが止まります', 'tomaru_fix', 'first_ok'],
     ['ask_first', 'デプロイします', 'before_deploy', 'first_ok'],
     ['ask_deployed', 'まだ終わっていません', 'deploy_almost', 'check'],
+    ['ask_deployed', 'もうすぐです', 'deploy_almost', 'check'],
+    ['ask_merge', 'まだしてません', 'merge_oops', 'ask_notes'],
   ])('%s: %s branches to %s, then rejoins at %s', (id, answer, branch, rejoin) => {
     const r = start(id)
     expect(r.submit(answer)).toEqual({ correct: true })
@@ -152,6 +157,15 @@ describe('day8-release playthrough', () => {
     ['ask_deployed', 'はい、もう終わりました'],
     ['ask_deployed', 'デプロイが完了しました'],
     ['ask_deployed', 'はい、ちょうど終わりました'],
+    ['ask_deployed', '終わったみたいです'],
+    ['ask_notes', 'まだ書けていません'],
+    ['ask_notes', 'まだです。リリースまでに書きます'],
+    ['ask_notes', 'これから書くところです'],
+    ['ask_first', 'メールのサーバーを止めておきます'],
+    ['ask_first', 'サーバーをいったん止めます'],
+    ['ask_first', 'メールの送信サーバーを止めます'],
+    ['ask_merge', 'マージは終わっています'],
+    ['ask_merge', 'はい、金曜にマージしました'],
   ])('%s accepts %s', (id, answer) => {
     const r = start(id)
     expect(r.submit(answer)).toEqual({ correct: true })
@@ -165,6 +179,7 @@ describe('day8-release playthrough', () => {
     ['ask_first', 'はい'],
     ['ask_first', '止めます'],
     ['ask_deployed', 'はい'],
+    ['ask_deployed', 'うん、終わりました'],
   ])('%s rejects %s', (id, answer) => {
     expect(start(id).submit(answer)).toEqual({ correct: false })
   })
