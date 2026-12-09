@@ -22,3 +22,7 @@ Decided by the implementer (Claude).
 - Every 読み line in the export was read. Fix: 少しの間 was read すこしのま → `間: あいだ` and pinned to 1215230 sense 2 ("period of time").
 - Continuity: Monday 7 Dec, 震度3 at about 5:00, no injuries or damage, trains stopped briefly; the city asks people to check the 非常持ち出し袋, which day8-earthquake (Task 7) uses as its checklist document.
 - Native-editor pass: です／ます, five short sentences; 少しの間止まりましたが、今は動いています is plain news style.
+
+### Post-review edits, 2026-12-09 (language review, no new Gemini run)
+- Sentence 2 「市の震度は3でした。」 → 「この地震で、市内では震度3の揺れがありました。」; 揺れ reads ゆれ, pinned to 1545700 sense 1 ("shaking").
+- Optional 「…と言っています」 for the city's quote: not applied; 話しています matches the police quote in news-day5.

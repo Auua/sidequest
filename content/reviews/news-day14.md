@@ -28,3 +28,7 @@ Note: this run was answered by the fallback model (gemini-3.5-flash; 2 requests 
 - Every 読み line in the export was read. Fixes before the run: 9時 was read as digit + じ → merged pin `9時: くじ` (it then warns as one word with no entry; noted in the YAML comment); 通れません tokenized with base 通れる (no entry) → `通れ: { reading: とおれ, base: 通る, baseReading: とおる }`; 大会 pinned to "tournament; competition". バスの道も変わる was rewritten as バスも、いつもと違う道を走る so 道 keeps one sense ("road") throughout.
 - Continuity: Sunday 13 Dec; the relay passes 駅前 at about 10:30, and cars cannot use the 駅前 road 9:00–12:00, which day14-sato-snow can mention.
 - Native-editor pass: です／ます, five sentences; たすきをつないで走ります is the usual way to describe an 駅伝.
+
+### Post-review edits, 2026-12-09 (language review, no new Gemini run)
+- Sentence 5 → 「この時間は、バスもいつもと違う道を走ります。」.
+- Added an authored gloss for the merged 9時 ("9 o'clock") so the popup isn't empty. It still warns "not in dictionary" because that check looks for a JMdict entry.

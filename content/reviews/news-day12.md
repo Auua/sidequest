@@ -22,3 +22,7 @@ Decided by the implementer (Claude).
 - Every 読み line in the export was read. Fixes: 12月 read つき → `月: がつ`; 日 (23日) pinned to "nth day (of the month)" as in news-day7; 当たる pinned to 1448810 sense 5 ("to be selected (in a lottery); to win"), not "to be hit". 一等 is written in kanji so it reads いっとう.
 - Continuity: Friday 11 Dec; sales start today with a queue at the 駅前 売り場, on sale until 23 Dec (the draw is on 31 Dec in real life; not stated). 一等 7億円 is fictional for the game.
 - Native-editor pass: five sentences; the queuer's 今年こそ当たってほしいです is natural spoken hope; 売っています for "on sale" is plain easy-news style. Trimmed from six sentences (dropped 毎年ここで買っています) to keep 3–5.
+
+### Post-review edits, 2026-12-09 (language review, no new Gemini run)
+- 年末ジャンボ really goes on sale in late November, so "sales start 11 Dec" was wrong. The item is now about the last-week rush: headline 「年末ジャンボ宝くじを買う人が増えています」, sentence 1 「年末ジャンボ宝くじの販売が、あと一週間ぐらいで終わります。」, last sentence 「宝くじは12月18日まで買うことができます。」. The 駅前 queue stays. `en` was updated; `一週間: いっしゅうかん` was pinned as in news-day13.
+- The self-check's continuity line above (sales start today, on sale until 23 Dec) is superseded by this edit.

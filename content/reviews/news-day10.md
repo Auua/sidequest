@@ -21,3 +21,6 @@ Decided by the implementer (Claude).
 - Every 読み line in the export was read; all readings correct. Pins: によると merged and pinned as in news-day4/5; はやる → 1552310 sense 2 (流行る "to spread widely (disease)"), not 逸る.
 - Continuity: Wednesday 9 Dec; flu season started earlier than usual, cases doubled week on week. Advice stays at what a city notice says (wash hands, rest at home with a fever), per the plan's health rule. Sets up day10-sore-throat and day11's clinic.
 - Native-editor pass: です／ます, four sentences; 無理をしないで、家でゆっくり休んでください is standard public-health wording.
+
+### Post-review edits, 2026-12-09 (language review, no new Gemini run)
+- Sentence 2 → 「先週インフルエンザになった人の数は、その前の週の2倍でした。」 (the count doubled, not the people); 数 pinned to 1580820 かず "number".
