@@ -34,7 +34,7 @@ describe('tokenize', () => {
 
 describe('numberForms with real tokens', () => {
   it('keeps digits and spells them out', () => {
-    expect(numberForms(tokenize(t, '430円'))).toEqual(['430えん', 'よんひゃくさんじゅうえん'])
+    expect(numberForms(tokenize(t, '430円')).sort()).toEqual(['430えん', 'よんひゃくさんじゅうえん'].sort())
   })
   it('none without digits', () => expect(numberForms(tokenize(t, '大丈夫です'))).toEqual([]))
 })

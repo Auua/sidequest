@@ -66,34 +66,213 @@ export function numberToKana(n: number): string {
   return (man ? group(man) + 'まん' : '') + group(n % 10000)
 }
 
+type CounterForm = { num?: string; unit: string; keep?: boolean }
+type CounterRule = { reads: string[]; forms: (n: number, hasRest: boolean) => CounterForm[] | null }
+
+const swapTail = (s: string, from: string, to: string): string => (s.endsWith(from) ? s.slice(0, -from.length) + to : s)
+
 /**
- * Build-time alternates for an answer: the reading with each run of digit tokens kept as digits, and the reading
- * with each run spelled out in kana. `parts` are token surface/reading pairs. Only forms that differ from the
- * reading are returned.
+ * How the number ends, for counters that change sound after it. Undefined for 200, 300 ... 900 and the like: their
+ * sound changes (さんびゃっぽん) are not covered, so no form is built.
  */
-export function numberForms(parts: { surface: string; reading: string }[]): string[] {
-  const kept: string[] = []
-  const spoken: string[] = []
-  let run = ''
-  const flush = (): void => {
-    if (!run) return
-    kept.push(run)
-    spoken.push(/^0\d/.test(run) || run.length > 8 ? run : numberToKana(Number(run)))
-    run = ''
-  }
+function ending(n: number): 'd' | 'juu' | 'hyaku' | 'thousand' | undefined {
+  if (n % 100 !== 0) return n % 10 === 0 ? 'juu' : 'd'
+  if (n === 100) return 'hyaku'
+  return n % 1000 === 0 ? 'thousand' : undefined
+}
+
+/** The number's reading with its last unit shortened for a following k/s/p/t sound (1 いっ, 6 ろっ, 8 はっ, 10 じゅっ, 100 ひゃっ). */
+function geminate(n: number, only?: number[]): string | undefined {
+  const e = ending(n)
+  const d = n % 10
+  const base = numberToKana(n)
+  if (e === 'd' && d === 1 && (!only || only.includes(1))) return swapTail(base, 'いち', 'いっ')
+  if (e === 'd' && d === 6 && (!only || only.includes(6))) return swapTail(base, 'ろく', 'ろっ')
+  if (e === 'd' && d === 8 && (!only || only.includes(8))) return swapTail(base, 'はち', 'はっ')
+  if (e === 'juu') return swapTail(base, 'じゅう', 'じゅっ')
+  if (e === 'hyaku' && !only) return swapTail(base, 'ひゃく', 'ひゃっ')
+  return undefined
+}
+
+/** The number ends in ん (さん, よん, せん, まん), so ほん becomes ぼん, ふん ぷん, はい ばい. */
+const endsInN = (n: number): boolean => (ending(n) === 'd' && (n % 10 === 3 || n % 10 === 4)) || ending(n) === 'thousand'
+
+const plain = (unit: string) => (): CounterForm[] => [{ unit, keep: true }]
+/** A counter with a sound change: no forms when the number's ending is not covered. */
+const changing = (f: (n: number) => CounterForm[]) => (n: number): CounterForm[] | null => (ending(n) ? f(n) : null)
+
+const DAYS: Record<number, string> = {
+  1: 'ついたち', 2: 'ふつか', 3: 'みっか', 4: 'よっか', 5: 'いつか', 6: 'むいか', 7: 'なのか', 8: 'ようか', 9: 'ここのか',
+  10: 'とおか', 14: 'じゅうよっか', 20: 'はつか', 24: 'にじゅうよっか',
+}
+
+const COUNTER_RULES: Record<string, CounterRule> = {
+  円: {
+    reads: ['えん'],
+    forms: (n) => (n % 10 === 4 ? [{ num: swapTail(numberToKana(n), 'よん', 'よ'), unit: 'えん', keep: true }] : [{ unit: 'えん', keep: true }]),
+  },
+  時: {
+    reads: ['じ'],
+    forms: (n) => {
+      const b = numberToKana(n)
+      if (n % 10 === 4) return [{ num: swapTail(b, 'よん', 'よ'), unit: 'じ', keep: true }]
+      if (n % 10 === 7) return [{ unit: 'じ', keep: true }, { num: swapTail(b, 'なな', 'しち'), unit: 'じ', keep: true }]
+      if (n % 10 === 9) return [{ num: swapTail(b, 'きゅう', 'く'), unit: 'じ', keep: true }]
+      return [{ unit: 'じ', keep: true }]
+    },
+  },
+  月: {
+    reads: ['がつ', 'つき'],
+    forms: (n) => {
+      if (n < 1 || n > 12) return null
+      const month = { 4: 'し', 7: 'しち', 9: 'く' }[n]
+      return month ? [{ num: month, unit: 'がつ', keep: true }] : [{ unit: 'がつ', keep: true }]
+    },
+  },
+  人: {
+    reads: ['にん', 'ひと'],
+    forms: (n) => {
+      if (n === 1) return [{ num: 'ひとり', unit: '' }]
+      if (n === 2) return [{ num: 'ふたり', unit: '' }]
+      const b = numberToKana(n)
+      if (n % 10 === 4) return [{ num: swapTail(b, 'よん', 'よ'), unit: 'にん', keep: true }]
+      if (n % 10 === 7) return [{ unit: 'にん', keep: true }, { num: swapTail(b, 'なな', 'しち'), unit: 'にん', keep: true }]
+      return [{ unit: 'にん', keep: true }]
+    },
+  },
+  本: {
+    reads: ['ほん', 'ぼん', 'ぽん'],
+    forms: changing((n) => {
+      const g = geminate(n)
+      if (g) return [{ num: g, unit: 'ぽん' }]
+      return [{ unit: n % 10 === 3 || ending(n) === 'thousand' ? 'ぼん' : 'ほん' }]
+    }),
+  },
+  分: {
+    reads: ['ふん', 'ぷん'],
+    forms: changing((n) => {
+      const g = geminate(n)
+      if (g) return [{ num: g, unit: 'ぷん' }]
+      return [{ unit: endsInN(n) ? 'ぷん' : 'ふん' }]
+    }),
+  },
+  回: {
+    reads: ['かい'],
+    forms: changing((n) => {
+      const g = geminate(n)
+      return g ? [{ num: g, unit: 'かい' }] : [{ unit: 'かい' }]
+    }),
+  },
+  杯: {
+    reads: ['はい', 'ばい', 'ぱい'],
+    forms: changing((n) => {
+      const g = geminate(n)
+      if (g) return [{ num: g, unit: 'ぱい' }]
+      return [{ unit: n % 10 === 3 || ending(n) === 'thousand' ? 'ばい' : 'はい' }]
+    }),
+  },
+  個: {
+    reads: ['こ'],
+    forms: changing((n) => {
+      const g = geminate(n)
+      return g ? [{ num: g, unit: 'こ' }] : [{ unit: 'こ' }]
+    }),
+  },
+  階: {
+    reads: ['かい', 'がい'],
+    forms: changing((n) => {
+      const g = geminate(n)
+      if (g) return [{ num: g, unit: 'かい' }]
+      return [{ unit: n % 10 === 3 || ending(n) === 'thousand' ? 'がい' : 'かい' }]
+    }),
+  },
+  歳: {
+    reads: ['さい'],
+    forms: changing((n) => {
+      const g = geminate(n, [1, 8])
+      const out: CounterForm[] = g ? [{ num: g, unit: 'さい', keep: true }] : [{ unit: 'さい', keep: true }]
+      if (n === 20) out.push({ num: 'はたち', unit: '' })
+      return out
+    }),
+  },
+  日: {
+    reads: ['にち'],
+    forms: (n, hasRest) => {
+      if (hasRest || n < 1 || n > 31) return hasRest ? null : [{ unit: 'にち', keep: true }]
+      const special = DAYS[n]
+      if (special) return n === 1 ? [{ num: special, unit: '' }, { unit: 'にち', keep: true }] : [{ num: special, unit: '' }]
+      const b = numberToKana(n)
+      if (n % 10 === 7) return [{ num: swapTail(b, 'なな', 'しち'), unit: 'にち', keep: true }]
+      if (n % 10 === 9) return [{ num: swapTail(b, 'きゅう', 'く'), unit: 'にち', keep: true }]
+      return [{ unit: 'にち', keep: true }]
+    },
+  },
+  枚: { reads: ['まい'], forms: plain('まい') },
+  番: { reads: ['ばん'], forms: plain('ばん') },
+  号: { reads: ['ごう'], forms: plain('ごう') },
+  線: { reads: ['せん'], forms: plain('せん') },
+  度: { reads: ['ど'], forms: plain('ど') },
+}
+
+type FormPart = { surface: string; reading: string; pos?: string }
+const MAX_FORMS = 32
+
+/** Cartesian product of per-segment spellings, joined; capped. */
+function product(segs: string[][]): string[] {
+  let out = ['']
+  for (const seg of segs) out = out.flatMap((a) => seg.map((b) => a + b)).slice(0, MAX_FORMS)
+  return out
+}
+
+/**
+ * Build-time alternates for an answer, from its token surface/reading pairs: the reading with each run of digits kept
+ * (430えん) and with each run spelled out in kana (よんひゃくさんじゅうえん). kuromoji reads a counter the same
+ * after every number (3本 さんほん), so a counter's reading is built from a per-counter rule table instead (3本 さんぼん,
+ * 4時 よじ, 1日 ついたち, 20歳 はたち). The whole answer gets no alternates when a number is followed by something
+ * the table does not cover, rather than risk a wrong reading. Forms equal to nothing new are dropped by the caller.
+ */
+export function numberForms(parts: FormPart[]): string[] {
+  const kept: string[][] = []
+  const spoken: string[][] = []
+  let keptOk = true
   let hasDigits = false
-  for (const p of parts) {
-    const s = p.surface.normalize('NFKC')
-    if (/^\d+$/.test(s)) {
-      run += s
-      hasDigits = true
+  const digitsAt = (i: number): boolean => /^\d+$/.test(parts[i]?.surface.normalize('NFKC') ?? '')
+  for (let i = 0; i < parts.length; i++) {
+    const p = parts[i]!
+    if (!digitsAt(i)) {
+      kept.push([p.reading])
+      spoken.push([p.reading])
       continue
     }
-    flush()
-    kept.push(p.reading)
-    spoken.push(p.reading)
+    hasDigits = true
+    const before = parts[i - 1]
+    let run = ''
+    while (i < parts.length && digitsAt(i)) run += parts[i++]!.surface.normalize('NFKC')
+    const next = parts[i]
+    // 1.5 or 10:30: not a plain number, so no alternates
+    if ([before, next].some((q) => /^[.,:/]+$/.test(q?.surface.normalize('NFKC') ?? ''))) return []
+    const valid = !/^0\d/.test(run) && run.length <= 8
+    const n = valid ? Number(run) : NaN
+    const c = next?.surface[0]
+    const rule = c ? COUNTER_RULES[c] : undefined
+    if (rule) {
+      const prefix = rule.reads.find((r) => next!.reading.startsWith(r))
+      const rest = prefix === undefined ? undefined : next!.reading.slice(prefix.length)
+      const forms = valid && n >= 1 && rest !== undefined ? rule.forms(n, next!.surface.length > 1) : null
+      if (!forms || rest === undefined) return []
+      spoken.push(forms.map((f) => (f.num ?? numberToKana(n)) + f.unit + rest))
+      const keptForms = forms.filter((f) => f.keep ?? f.num === undefined).map((f) => run + f.unit + rest)
+      if (keptForms.length) kept.push(keptForms)
+      else keptOk = false
+      i++ // the counter token is consumed
+    } else {
+      if (c && /[\u4e00-\u9fff]/.test(c)) return []
+      if (c && /[぀-ゟ]/.test(c) && next?.pos !== '助詞' && next?.surface !== 'です') return []
+      spoken.push([valid ? numberToKana(n) : run])
+      kept.push([run])
+    }
+    i-- // the loop increment steps over the token after the run
   }
-  flush()
   if (!hasDigits) return []
-  return [kept.join(''), spoken.join('')].map(normalizeAnswer)
+  return [...product(spoken), ...(keptOk ? product(kept) : [])].map(normalizeAnswer)
 }
