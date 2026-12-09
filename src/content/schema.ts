@@ -188,6 +188,17 @@ export const SensePinSchema = z.union([
 ])
 export type SensePin = z.infer<typeof SensePinSchema>
 
+const kanaReading = z.string().regex(/^[ぁ-ゟー]+$/)
+/** A reading override: the kana, or the kana plus the dictionary base word the token means (and its reading). */
+export const ReadingSpecSchema = z.union([
+  kanaReading,
+  z.object({ reading: kanaReading, base: z.string().min(1).optional(), baseReading: z.string().regex(/^[ぁ-ゟァ-ヺー]+$/).optional() }).strict(),
+])
+export const ReadingsSchema = z.record(z.string(), ReadingSpecSchema).default({})
+export type ReadingSpec = z.infer<typeof ReadingSpecSchema>
+/** The kana of a reading override. */
+export const readingOf = (r: ReadingSpec): string => (typeof r === 'string' ? r : r.reading)
+
 export const QuestSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   title: z.string().min(1),
@@ -196,7 +207,7 @@ export const QuestSchema = z.object({
   /** Which player/partner profiles this quest is written for. Default: all (gender-neutral quest). */
   profiles: z.array(z.enum(ALL_PROFILES)).min(1).default([...ALL_PROFILES]),
   /** Surface → hiragana reading overrides for words kuromoji misreads. */
-  readings: z.record(z.string(), z.string().regex(/^[ぁ-ゟー]+$/)).default({}),
+  readings: ReadingsSchema,
   /** Surface or base → the JMdict entry (and sense) the card and popup show, or an authored gloss. */
   senses: z.record(z.string(), SensePinSchema).default({}),
   start: nodeId,
@@ -245,7 +256,7 @@ export const NewsSchema = z
     en: z.string().min(1),
     source: z.literal('authored'),
     review: z.enum(['unreviewed', 'ai-checked', 'human-reviewed']),
-    readings: z.record(z.string(), z.string().regex(/^[ぁ-ゟー]+$/)).default({}),
+    readings: ReadingsSchema,
     senses: z.record(z.string(), SensePinSchema).default({}),
   })
   .strict()

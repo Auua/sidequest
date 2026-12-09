@@ -52,6 +52,7 @@ Rules every quest follows (Tasks 13–17 and later). The schema is `src/content/
 
 ## Readings and the dictionary
 - If kuromoji splits a word or set phrase you teach (おはようございます, 行ってきます, ゴミ出し) or misreads one, add it to `readings:` (surface → hiragana). A multi-token key merges those tokens into one word.
+  A value can also be `{ reading: とおっ, base: 通る, baseReading: とおる }` (`baseReading` optional, and only needed when the entry has several readings, e.g. 空く あく／すく). `base` sets the dictionary word the token means, so the popup, the review card and the vault match use it. Use it when the key is an inflected form (通っ, 開い, 行っ): without `base` the validator warns that the card would show the tokenizer's base word, which can be wrong (行っ read as 行う, 通っ as 通う). The base applies to every token of the quest with that surface, so do not override a surface that is both a noun and a verb in your text. `readings:` works the same in news items.
 - **Check the card of every teach word** in the `(teach)` rows of `npm run export-review <id>`: each shows `label · reading · gloss`, which is what the review card and the word popup show. The dictionary lookup can pick the wrong homophone (かご → 加護 "divine protection") or the wrong first sense (お返し → "return gift" at a cash register). Pin the sense the scene means under `senses:` (surface or base → JMdict id, with `sense` counted from 1):
   ```yaml
   senses:

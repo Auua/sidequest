@@ -23,6 +23,8 @@ import {
   expandAccept,
   isAcceptGrid,
   matchesWhen,
+  readingOf,
+  type ReadingSpec,
   type CharactersSource,
   type DaySource,
   type GrammarSource,
@@ -103,17 +105,21 @@ class TextCompiler {
   readonly usedPins = new Set<string>()
   /** `readings:` keys that matched an inflected token (surface differs from its dictionary base), key → base. */
   readonly inflectedReadings = new Map<string, string>()
+  /** The kana of each `readings:` override, for the tokenizer. */
+  private readonly readingKana: Record<string, string>
   constructor(
     private ctx: CompileCtx,
-    private readings: Record<string, string>,
+    private readings: Record<string, ReadingSpec>,
     private senses: Record<string, SensePin> = {},
-  ) {}
+  ) {
+    this.readingKana = Object.fromEntries(Object.entries(readings).map(([k, v]) => [k, readingOf(v)]))
+  }
 
   tokens(text: string): Token[] {
     const out: Token[] = []
     text.split(PLAYER).forEach((piece, i) => {
       if (i > 0) out.push(playerToken())
-      const toks = piece ? tokenize(this.ctx.tokenizer, piece, this.readings) : []
+      const toks = piece ? tokenize(this.ctx.tokenizer, piece, this.readingKana) : []
       // {player}さん: kuromoji sees さん at the start of a piece as a noun (酸, "acid"); after a name it is a suffix.
       const first = toks[0]
       if (i > 0 && first && NAME_SUFFIXES.has(first.surface)) toks[0] = { ...first, posDetail: '接尾' }
@@ -151,11 +157,16 @@ class TextCompiler {
    * A `senses:` pin wins (and also links non-content tokens such as ずつ). Prefixes (接頭詞) only link to `pref`
    * entries, so ご never becomes 五.
    */
-  private attach(t: Token): Token {
-    if (t.content && t.surface !== t.base && Object.hasOwn(this.readings, t.surface)) this.inflectedReadings.set(t.surface, t.base)
+  private attach(t0: Token): Token {
+    let t = t0
+    const spec = Object.hasOwn(this.readings, t.surface) ? this.readings[t.surface] : undefined
+    const newBase = typeof spec === 'object' ? spec.base : undefined
+    if (newBase !== undefined) t = { ...t, base: newBase }
+    else if (t.content && t.surface !== t.base && spec !== undefined) this.inflectedReadings.set(t.surface, t.base)
     const pin = this.pinFor(t)
     if (!t.content && !pin) return t
-    const lemma = lemmaReading(t.surface, t.reading, t.base)
+    const given = typeof spec === 'object' ? spec.baseReading : undefined
+    const lemma = given !== undefined ? hira(given) : lemmaReading(t.surface, t.reading, t.base)
     let out: Token = t
     let e: DictEntry | undefined
     if (pin && 'gloss' in pin) out = { ...t, gloss: pin.gloss }
