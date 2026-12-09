@@ -1,7 +1,7 @@
 // Build-time only (node): YAML source → compiled JSON. Do not import from browser code.
 import type { IpadicFeatures, Tokenizer } from 'kuromoji'
 import { entryById, hasPos, hira, lemmaReading, lookup, type DictIndex, type LookupOptions } from '../lang/dict'
-import { normalizeAnswer } from '../lang/normalize'
+import { normalizeAnswer, numberForms } from '../lang/normalize'
 import { tokenize } from '../lang/tokenizer'
 import type {
   CompiledAnswer,
@@ -140,7 +140,10 @@ class TextCompiler {
 
   answer(raw: string): CompiledAnswer {
     const tokens = this.tokens(raw)
-    return { raw, norm: normalizeAnswer(raw), readingNorm: normalizeAnswer(tokens.map((t) => t.reading).join('')), tokens }
+    const readingNorm = normalizeAnswer(tokens.map((t) => t.reading).join(''))
+    const norm = normalizeAnswer(raw)
+    const altNorms = [...new Set(numberForms(tokens))].filter((f) => f !== norm && f !== readingNorm)
+    return { raw, norm, readingNorm, ...(altNorms.length ? { altNorms } : {}), tokens }
   }
 
   /** The `senses:` pin for a token (by surface, then base). */

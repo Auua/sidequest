@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import type { Tokenizer, IpadicFeatures } from 'kuromoji'
 import { getTokenizer, tokenize } from '../../src/lang/tokenizer'
+import { numberForms } from '../../src/lang/normalize'
 
 let t: Tokenizer<IpadicFeatures>
 beforeAll(async () => {
@@ -29,4 +30,11 @@ describe('tokenize', () => {
     expect(toks).toHaveLength(1)
     expect(toks[0]).toMatchObject({ surface: '一日中', reading: 'いちにちじゅう', base: '一日中', content: true })
   })
+})
+
+describe('numberForms with real tokens', () => {
+  it('keeps digits and spells them out', () => {
+    expect(numberForms(tokenize(t, '430円'))).toEqual(['430えん', 'よんひゃくさんじゅうえん'])
+  })
+  it('none without digits', () => expect(numberForms(tokenize(t, '大丈夫です'))).toEqual([]))
 })

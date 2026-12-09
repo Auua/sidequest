@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { matchAnswer, normalizeAnswer, type AcceptedAnswer } from '../../src/lang/normalize'
+import { matchAnswer, normalizeAnswer, numberToKana, type AcceptedAnswer } from '../../src/lang/normalize'
 
 describe('normalizeAnswer', () => {
   it('strips punctuation', () => expect(normalizeAnswer('いいえ、大丈夫です。')).toBe('いいえ大丈夫です'))
@@ -17,4 +17,37 @@ describe('matchAnswer', () => {
   it('matches with punctuation', () => expect(matchAnswer('大丈夫です。', accepted)).toBe(true))
   it('matches romaji', () => expect(matchAnswer('daijoubudesu', accepted)).toBe(true))
   it('rejects partial', () => expect(matchAnswer('大丈夫', accepted)).toBe(false))
+})
+
+describe('matchAnswer with mixed kana and counter kanji', () => {
+  const ans = (raw: string, readingNorm: string, altNorms?: string[]): AcceptedAnswer => ({
+    raw,
+    norm: normalizeAnswer(raw),
+    readingNorm,
+    ...(altNorms ? { altNorms } : {}),
+  })
+  const yen = ans('430円', '430えん', ['よんひゃくさんじゅうえん'])
+  it('kana number with a counter kanji', () => expect(matchAnswer('よんひゃくさんじゅう円', [yen])).toBe(true))
+  it('digits with kana counter', () => expect(matchAnswer('430えん', [yen])).toBe(true))
+  it('full-width digits with kana counter', () => expect(matchAnswer('４３０えん', [yen])).toBe(true))
+  it('a wrong number still fails', () => {
+    expect(matchAnswer('よんひゃく円', [yen])).toBe(false)
+    expect(matchAnswer('よんひゃくさんじゅうご円', [yen])).toBe(false)
+  })
+  it('kana time with 半', () => expect(matchAnswer('ごじ半', [ans('5時半', 'ごじはん')])).toBe(true))
+  it('kana counter', () => expect(matchAnswer('さんまい', [ans('3枚', 'さんまい')])).toBe(true))
+  it('tries each counter reading', () => {
+    expect(matchAnswer('さん本', [ans('3本', 'さんぼん')])).toBe(true)
+    expect(matchAnswer('ろっ本', [ans('6本', 'ろっぽん')])).toBe(true)
+    expect(matchAnswer('いち本', [ans('2本', 'にほん')])).toBe(false)
+  })
+  it('works without altNorms (old compiled content)', () => expect(matchAnswer('ごじ半', [{ raw: '5時半', norm: '5時半', readingNorm: 'ごじはん' }])).toBe(true))
+})
+
+describe('numberToKana', () => {
+  const cases: [number, string][] = [
+    [0, 'ぜろ'], [10, 'じゅう'], [430, 'よんひゃくさんじゅう'], [300, 'さんびゃく'], [600, 'ろっぴゃく'], [800, 'はっぴゃく'],
+    [1000, 'せん'], [3000, 'さんぜん'], [8000, 'はっせん'], [1500, 'せんごひゃく'], [10000, 'いちまん'], [25000, 'にまんごせん'],
+  ]
+  for (const [n, k] of cases) it(`${n}`, () => expect(numberToKana(n)).toBe(k))
 })
