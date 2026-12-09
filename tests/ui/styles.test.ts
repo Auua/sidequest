@@ -44,6 +44,9 @@ describe('visual direction D tokens (soft pixel, high contrast)', () => {
     expect(rule('.news-sentence')).toMatch(/line-height:\s*2\.15/)
     expect(rule('.news-notes')).toMatch(/background:\s*var\(--field\)/)
   })
+  it('HUD is hidden while the news screen is open', () => {
+    expect(css).toMatch(/body:has\(\.news-screen\) #hud\s*\{[^}]*visibility:\s*hidden/)
+  })
   it('news screen is a centred container over a dimmed backdrop', () => {
     expect(rule('.news-screen')).toMatch(/max-width:\s*1100px/)
     expect(rule('.news-screen')).toMatch(/margin:\s*0 auto/)
