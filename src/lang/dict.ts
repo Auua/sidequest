@@ -201,8 +201,29 @@ export function kanjiSpellings(ix: DictIndex, id: string, reading: string, lemma
     const stem = k.text.slice(0, k.text.length - i)
     const stemReading = lr.slice(0, lr.length - i)
     if (stem && r.startsWith(stemReading)) out.push(stem + r.slice(stemReading.length))
+    // カ変: 来 is read く, き or こ (きます 来ます, こない 来ない).
+    else if (stem === '来' && w.id === KURU_ID) {
+      const kuru = ['く', 'き', 'こ'].find((x) => r.startsWith(x))
+      if (kuru) out.push(stem + r.slice(kuru.length))
+    }
   }
   return out
+}
+
+const KURU_ID = '1547720'
+
+/**
+ * Everyday verbs whose kana dictionary form almost always means one word, so a kana-written answer can take its
+ * kanji spelling even though JMdict has common homophones (みる 見る, not 看る or 診る; かう 買う, not 飼う). Left out
+ * because two meanings are both everyday: かえる (帰る/変える), かく (書く/描く), あう (会う/合う), すむ (住む/済む),
+ * しめる (閉める/締める), つける (付ける/点ける), たつ (立つ/経つ), おくる (送る/贈る), とる.
+ */
+export const EVERYDAY_KANA_VERBS: Readonly<Record<string, string>> = {
+  みる: '1259290', くる: KURU_ID, かう: '1473740', よむ: '1456360', きく: '1591110', はなす: '1562350',
+  まつ: '1410590', つくる: '1597890', おきる: '1223640', ねる: '1360010', はいる: '1465590', でる: '1338240',
+  つかう: '1305990', おしえる: '1236900', わすれる: '1519210', あける: '1202450', けす: '1350110', おもう: '1589350',
+  すわる: '1291800', たべる: '1358280', のむ: '1169870', おわる: '1589600', はじめる: '1307550', もつ: '1315720',
+  のる: '1355120', うる: '1473950',
 }
 
 /**

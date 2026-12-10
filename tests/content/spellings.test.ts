@@ -48,6 +48,22 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     })
   }
 
+  it('everyday verbs in kana take their kanji though JMdict has homophones', async () => {
+    const miru = await typed('みます')
+    expect(miru('見ます')).toBe(true)
+    expect(miru('診ます')).toBe(false)
+    const kuru = await typed('きます')
+    expect(kuru('来ます')).toBe(true)
+    expect(kuru('着ます')).toBe(false)
+    expect((await typed('こない'))('来ない')).toBe(true)
+    expect((await typed('くる'))('来る')).toBe(true)
+    const kau = await typed('かいます')
+    expect(kau('買います')).toBe(true)
+    expect(kau('飼います')).toBe(false)
+    expect((await typed('ほんをよみました'))('本を読みました')).toBe(true) // ほん has no common homophone
+    expect((await typed('本をよみました'))('本を読みました')).toBe(true)
+  })
+
   it('a kana word with common homophones gets no kanji spelling unless pinned with senses:', async () => {
     expect((await typed('すきです'))('好きです')).toBe(false) // すき: 好き, 隙, 鋤 ...
     expect((await typed('すきです'))('隙です')).toBe(false)
@@ -97,7 +113,8 @@ describe('matchAnswer with segs: speed', () => {
     const inputs = Array.from({ length: 50 }, (_, i) => `まいにち${i * 7}番目です`)
     const t0 = performance.now()
     for (const s of inputs) matchAnswer(s, answers)
-    expect(performance.now() - t0).toBeLessThan(200)
+    // Measured at a few ms; the bound only catches a pathological slowdown, not a busy machine.
+    expect(performance.now() - t0).toBeLessThan(2000)
     expect(matchAnswer('まいにち2999番目', answers)).toBe(true)
   })
 })

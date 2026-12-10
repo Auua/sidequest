@@ -1,6 +1,6 @@
 // Build-time only (node): YAML source → compiled JSON. Do not import from browser code.
 import type { IpadicFeatures, Tokenizer } from 'kuromoji'
-import { entryById, hasPos, hira, kanjiSpellings, lemmaReading, lookup, soleKanaEntry, type DictIndex, type LookupOptions } from '../lang/dict'
+import { entryById, EVERYDAY_KANA_VERBS, hasPos, hira, kanjiSpellings, lemmaReading, lookup, soleKanaEntry, type DictIndex, type LookupOptions } from '../lang/dict'
 import { normalizeAnswer, numberForms } from '../lang/normalize'
 import { tokenize } from '../lang/tokenizer'
 import type {
@@ -161,7 +161,8 @@ class TextCompiler {
       const surface = normalizeAnswer(t.surface)
       const reading = normalizeAnswer(t.reading)
       const lemma = t.baseReading ?? lemmaReading(t.surface, t.reading, t.base)
-      const fromDict = lemma !== undefined && this.sureEntry(t, lemma) ? kanjiSpellings(this.ctx.dict, t.dictId!, t.reading, lemma) : []
+      const id = lemma !== undefined ? this.spellingEntry(t, lemma) : undefined
+      const fromDict = id !== undefined ? kanjiSpellings(this.ctx.dict, id, t.reading, lemma!) : []
       const seg = [...new Set([surface, reading, ...fromDict.map(normalizeAnswer)])].filter((x) => x !== '')
       if (seg.length === 0) continue
       if (seg.length > 1) multi++
@@ -172,13 +173,16 @@ class TextCompiler {
   }
 
   /**
-   * The token's entry is certain enough to credit its other spellings: written with kanji, pinned with `senses:`, or
-   * a kana word with no common homophone (`soleKanaEntry`).
+   * The entry whose other spellings the token may be typed in, when it is certain enough: the token is written with
+   * kanji, pinned with `senses:`, an everyday verb in kana (`EVERYDAY_KANA_VERBS`), or a kana word with no common
+   * homophone (`soleKanaEntry`).
    */
-  private sureEntry(t: Token, lemma: string): boolean {
-    if (t.dictId === undefined) return false
-    if (KANJI.test(t.surface) || KANJI.test(t.base) || this.pinFor(t)) return true
-    return soleKanaEntry(this.ctx.dict, t.dictId, t.base, lemma, { pos: t.pos, posDetail: t.posDetail })
+  private spellingEntry(t: Token, lemma: string): string | undefined {
+    if (KANJI.test(t.surface) || KANJI.test(t.base) || this.pinFor(t)) return t.dictId
+    const l = hira(lemma)
+    if (t.pos === '動詞' && t.posDetail === '自立' && Object.hasOwn(EVERYDAY_KANA_VERBS, l)) return EVERYDAY_KANA_VERBS[l]
+    if (t.dictId === undefined) return undefined
+    return soleKanaEntry(this.ctx.dict, t.dictId, t.base, lemma, { pos: t.pos, posDetail: t.posDetail }) ? t.dictId : undefined
   }
 
   /** The `senses:` pin for a token (by surface, then base). */
