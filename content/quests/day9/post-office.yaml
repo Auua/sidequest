@@ -1,0 +1,716 @@
+# Day 9, 夕方 at the 郵便局 by the station (Tuesday 8 December), away at post-office. A solo scene.
+# After work she sends a year-end gift to her 実家: two bottles of 地酒 her father likes (new canon: 父 likes 日本酒),
+# bought at the 酒屋 by the station. お歳暮 in a small way (お歳暮というほどじゃないけど): bottles are heavy to carry on
+# the 新幹線 at the year end, and the family can drink them at New Year.
+# The scene: the poster at the entrance (「お歳暮のご発送はお早めに」と書いてある); the ticket machine (document:
+# 郵便・ゆうパック／貯金・保険) and the choice (etiquette point below; the 貯金 ticket is a harmless detour); the
+# announcement (tatoeba:3930252); at the window she says she wants to send the parcel (typed), what is in it (typed:
+# 日本酒です); the clerk calls it 割れ物 and puts on a 「こわれもの」 sticker; 元払い or 着払い (typed: 元払いで
+# お願いします; 着払い branches to her own correction, since the parents would pay for their own gift; asking what
+# the words mean branches to the clerk's 〜という意味です explanation and the question again); the ゆうパック label
+# (document: お届け先, ご依頼主, 品名, the handling boxes); she asks what 「逆さま厳禁」 means (typed: 〜ってどういう意味
+# ですか) and the clerk explains (〜という意味です); she fills it in; she asks when it arrives (typed: 何日に着きますか);
+# 明後日, Thursday the 10th; a LINE to 母 (〜って, 届く) and 母's reply.
+# return_day (day3-family-line / day7-mama-line), lightly: 29 → the purpose line names 29日; any other value or unset →
+# 年末に (week 5 treats unset as 29, but the line stays vague there).
+# Grammar: the brief's target, carried over from day7-100yen (no new note):
+#   g-to-kaite-aru (〜と書いてあります・〜という意味です: the poster, the ticket, 逆さま厳禁 and 元払い／着払い)
+# Carried over: 窓口 (day6-aquarium), 届く (day8-release), 予定 (day3-estimate, day3-family-line), g-to-kaite-aru
+#   (day7-100yen); 実家 and 母 from day3-family-line / day7-mama-line. 20 teach words.
+# Etiquette point: where a post office uses 番号札, walking straight to a window that looks free skips the people
+# already waiting with tickets (hedged); ticket_again offers only the two ticket options.
+# 母's speech as in day 3 and day 7: warm, plain casual, calls herself and 父 from the family's side (お父さん).
+# Reads: return_day (day3-family-line, day7-mama-line). Flags set: sent_year_end_gift (always true at the end).
+# The ゆうパック label is drawn from memory of the real one (元払／着払 labels, the handling boxes in the 品名 area);
+# the delivery time (two days, shinkansen distance) is a plausible estimate; no price is named.
+# validate warnings kept: the merged ticket and window numbers (３番, ４７番, ４７: merged so they read さんばん／よんじゅうななばん／
+# よんじゅうなな),
+# "LINE" in line_mama (the app's name, as in day1-line), 希望日 in label and fill (merged so it reads きぼうび, not
+# きぼうにち), 何日ごろ in when's accepts (merged so it reads なんにちごろ) and the potential 書ける in label's hints
+# (JMdict lists only 書く).
+# Furigana is right for all of them; only the word popup is missing.
+id: day9-post-office
+title: 夕方・郵便局
+review: ai-checked
+start: arrive
+readings:
+  # kuromoji splits or misreads these; merge them so furigana, the popup and the review card show the whole word.
+  お歳暮: おせいぼ
+  地酒: じざけ
+  番号札: ばんごうふだ
+  元払い: もとばらい
+  元払: もとばらい         # the label's header ゆうパック（元払）
+  着払い: ちゃくばらい
+  割れ物: われもの
+  お届け先: おとどけさき
+  依頼主: いらいぬし
+  品名: ひんめい
+  ビン類: びんるい
+  逆さま: さかさま
+  厳禁: げんきん
+  下積厳禁: したづみげんきん
+  明後日: あさって
+  瓶: びん
+  日本酒: にほんしゅ       # kuromoji reads にっぽんしゅ
+  LINE: らいん            # read ぃね otherwise (as in day1-line)
+  笑: わら                # （笑） in chat is read わら (as in day7-mama-line)
+  月: がつ                # the label's blank date （　）月（　）日
+  日: にち
+  希望日: きぼうび
+  様: さま
+  # numbers: kuromoji reads digits one by one; give each its full reading.
+  ７時: しちじ
+  ４７番: よんじゅうななばん
+  ３番: さんばん
+  ２本: にほん
+  ２９日: にじゅうくにち
+  １０日: とおか
+  １番: いちばん
+  ４７: よんじゅうなな     # the bare number on the ticket (ai-review 2026-12-10 #2)
+  何日: なんにち           # 何日に／何日かかりますか: なんにち
+  何日ごろ: なんにちごろ   # kuromoji splits 何＋日ごろ and reads なにひごろ (ai-review 2026-12-10 #3)
+  開い: { reading: あい, base: 開く, baseReading: あく }   # 窓口は開いている: あいている (ai-review 2026-12-10 #1)
+  ２番: にばん
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  お届け先: { gloss: "recipient, delivery address (on a parcel label)" }
+  依頼主: { id: 2805440, sense: 2 }   # ご依頼主 on the label: "sender", not "client"
+  届く: { id: 1457200, sense: 2 }   # １０日に届く: "to be delivered; to arrive", as in day8-release
+nodes:
+  arrive:
+    type: line
+    text: 仕事のあと、駅前の郵便局に来た。ここの郵便の窓口は、夜７時まで開いている。入り口のポスターには「お歳暮のご発送はお早めに」と書いてある。
+    source: authored
+    hints:
+      ja: 会社が終わってから、駅の前の郵便局に来ました。窓口は夜７時までです。ポスターに「お歳暮は早く送ってください」と書いてあります。
+      note: 「〜と書いてある」＝ポスターや紙に、その言葉がある。「お歳暮」＝年末に、お世話になった人に送るプレゼント。「発送」＝荷物を送り出すこと。「ご発送」「お早めに」は、お客さんへのていねいな言い方です。
+      en: After work I came to the post office by the station. The postal counter here is open until seven in the evening. A poster at the entrance says "Please send your year-end gifts early".
+    teach: { words: [お歳暮, 発送, 窓口], grammar: [g-to-kaite-aru] }
+    next: purpose_gate
+
+  # return_day, lightly: only 29 is named; other values and unset get the vague 年末に.
+  purpose_gate:
+    type: branch
+    if: { flag: return_day, equals: 29 }
+    then: purpose_29
+    else: purpose_other
+
+  purpose_29:
+    type: line
+    text: 箱の中は、お父さんの好きな地酒の瓶が２本。お歳暮というほどじゃないけど、実家に送ろう。２９日に新幹線で持って帰るのは重いし、先に送っておけば、お正月にみんなで飲める。
+    source: authored
+    hints:
+      ja: 箱には、父が好きなこの町のお酒が２本入っています。重いので、新幹線で持って帰らないで、先に家に送ります。お正月に家族で飲みます。
+      note: 「地酒」＝その土地で作ったお酒。「瓶」＝ガラスの入れ物。「実家」＝親の家、自分が育った家。「〜というほどじゃない」＝そう言うほど大きなことではない。「〜ておけば」＝前にしておくと。
+      en: In the box are two bottles of local sake my dad likes. It's not really a proper year-end gift, but I'll send it home. Carrying it on the shinkansen on the 29th would be heavy, and if I send it ahead, we can all drink it at New Year.
+    teach: { words: [地酒, 瓶, 実家] }
+    next: machine
+
+  purpose_other:
+    type: line
+    text: 箱の中は、お父さんの好きな地酒の瓶が２本。お歳暮というほどじゃないけど、実家に送ろう。年末に新幹線で持って帰るのは重いし、先に送っておけば、お正月にみんなで飲める。
+    source: authored
+    hints:
+      ja: 箱には、父が好きなこの町のお酒が２本入っています。重いので、新幹線で持って帰らないで、先に家に送ります。お正月に家族で飲みます。
+      note: 「地酒」＝その土地で作ったお酒。「瓶」＝ガラスの入れ物。「実家」＝親の家、自分が育った家。「〜というほどじゃない」＝そう言うほど大きなことではない。「〜ておけば」＝前にしておくと。
+      en: In the box are two bottles of local sake my dad likes. It's not really a proper year-end gift, but I'll send it home. Carrying it on the shinkansen at the year end would be heavy, and if I send it ahead, we can all drink it at New Year.
+    teach: { words: [地酒, 瓶, 実家] }
+    next: machine
+
+  machine:
+    type: line
+    style: document
+    text: |-
+      番号札をお取りください
+      １　郵便・ゆうパック
+      ２　貯金・保険
+    source: authored
+    hints:
+      ja: 入り口の機械の案内です。番号が書いてある紙を取ります。荷物を送る時は１番、お金のことは２番です。
+      note: 「番号札」＝順番の番号が書いてある紙。「お取りください」＝取ってください（ていねいな言い方）。「貯金」＝お金をためること（銀行のような窓口）。「保険」＝病気や事故の時のためにお金を払っておく仕組み。
+      en: "(The ticket machine) Please take a number. 1 Mail / Yu-Pack parcels 2 Savings / insurance"
+    teach: { words: [番号札] }
+    next: ticket_pick
+
+  ticket_pick:
+    type: choice
+    text: ソファでは、番号札を持った人が何人か待っている。３番の窓口は、今だれもいないみたいだ。
+    source: authored
+    hints:
+      ja: 待っている人が何人かいます。３番の窓口には、今はだれもいません。どうしますか？
+      note: 「何人か」＝はっきりしない数の人（二、三人ぐらい）。「〜みたいだ」＝見て、そう思う。郵便局では、荷物は「郵便」の窓口です。
+      en: A few people with numbered tickets are waiting on the sofas. Window 3 seems to have no one at it right now.
+    options:
+      - text: （「郵便・ゆうパック」の番号札を取る）
+        en: (Take a "Mail / Yu-Pack" ticket)
+        next: ticket_got
+      - text: （「貯金・保険」の番号札を取る）
+        en: (Take a "Savings / insurance" ticket)
+        next: wrong_ticket
+      - text: （だれもいない３番の窓口に、そのまま行く）
+        en: (Go straight to window 3, where no one is)
+        next: ticket_again
+        etiquette:
+          ja: 番号札がある所では、番号の順に呼ばれます。窓口が空いているように見えても、次の番号の人を呼ぶところかもしれません。そのまま行くと、先に待っている人の順番を飛ばすことになるので、まず番号札を取るのが普通です。わからない時は、近くの局員さんに聞くと安心です。
+          en: Where there are numbered tickets, people are called in number order. Even if a window looks free, the clerk may be about to call the next number. Going straight up skips the people who were waiting first, so the usual thing is to take a ticket. If you're not sure, ask a clerk nearby.
+
+  # After the slip, only the two ticket options are offered (no loop back to the slip).
+  ticket_again:
+    type: choice
+    text: そうだ、みんな番号札を持って待っている。先に番号札を取ろう。
+    source: authored
+    hints:
+      ja: ほかの人は番号札を持って待っています。自分も番号札を取ります。荷物は１番です。
+      note: 「先に」＝ほかのことより前に。「〜を取ろう」＝自分で決める言い方。
+      en: Right, everyone is waiting with a ticket. I'll take a ticket first.
+    options:
+      - text: （「郵便・ゆうパック」の番号札を取る）
+        en: (Take a "Mail / Yu-Pack" ticket)
+        next: ticket_got
+      - text: （「貯金・保険」の番号札を取る）
+        en: (Take a "Savings / insurance" ticket)
+        next: wrong_ticket
+
+  wrong_ticket:
+    type: line
+    text: あ、出てきた番号札には「貯金・保険」と書いてある。荷物は１番の郵便だった。取り直そう。
+    source: authored
+    hints:
+      ja: まちがえて、お金の窓口の番号札を取りました。荷物を送るので、１番の番号札をもう一度取ります。
+      note: 「〜と書いてある」＝紙にその言葉がある。「取り直す」＝もう一度取る（「〜直す」＝もう一度〜する）。「〜だった」＝今、気づいた時の言い方。
+      en: Oh, the ticket that came out says "Savings / insurance". Parcels were 1, Mail. I'll take another one.
+    teach: { grammar: [g-to-kaite-aru] }
+    next: ticket_got
+
+  ticket_got:
+    type: line
+    text: 番号札には「４７」と書いてある。ソファに座って、呼ばれるのを待とう。
+    source: authored
+    hints:
+      ja: 番号は４７番です。座って待ちます。
+      note: 「呼ばれる」＝名前や番号を言われる（「呼ぶ」の受け身）。「〜のを待つ」＝〜ことを待つ。
+      en: The ticket says "47". I'll sit on the sofa and wait to be called.
+    teach: { grammar: [g-to-kaite-aru] }
+    next: call
+
+  call:
+    type: line
+    speaker: アナウンス
+    text: ４７番の番号札をお持ちのお客様、３番の窓口までお越しください。
+    source: tatoeba:3930252
+    hints:
+      ja: ４７番の人、３番の窓口に来てください。
+      note: 「お持ちの」＝持っている（ていねいな言い方）。「お越しください」＝来てください（とてもていねいな言い方）。
+      en: Customer with ticket number 47, please come to window 3.
+    next: window
+
+  window:
+    type: input
+    speaker: 局員
+    text: お待たせいたしました。本日はどのようなご用件でしょうか。
+    source: authored
+    hints:
+      ja: 何をしに来ましたか？と聞いています。「この荷物を送りたいんですが」と言いましょう。
+      note: 「ご用件」＝用事、来た理由。「〜たいんですが」＝したいことを、やわらかく伝える言い方。荷物を窓口に出しながら「これ、お願いします」と言うこともあります。
+      en: Sorry to keep you waiting. How can I help you today? (Say you'd like to send this parcel.)
+    # A bare お願いします or はい doesn't say what she wants; これ、お願いします while handing the box over does, so it is in.
+    # Object (この荷物を／これ、…) × destination or service (実家に／ゆうパックで) × verb. With no object, a destination or
+    # service is required: a bare お願いします or はい doesn't say what she wants.
+    accept:
+      - prefix: [この荷物を, これを, これ、, 荷物を, この荷物、, 小包を, すみません、この荷物を, すみません、これを, すみません、これ、, すみません、荷物を, すみません、この荷物、, すみません、小包を, あの、この荷物を, あの、これを, あの、これ、, あの、荷物を, あの、この荷物、, あの、小包を, あ、この荷物を, あ、これを, あ、これ、, あ、荷物を, あ、この荷物、, あ、小包を, えっと、この荷物を, えっと、これを, えっと、これ、, えっと、荷物を, えっと、この荷物、, えっと、小包を, こんばんは。この荷物を, こんばんは。これを, こんばんは。これ、, こんばんは。荷物を, こんばんは。この荷物、, こんばんは。小包を, はい、この荷物を, はい、これを, はい、これ、, はい、荷物を, はい、この荷物、, はい、小包を]
+        core:
+          - 送りたいんですが
+          - 送りたいのですが
+          - 送りたいんですけど
+          - 送りたいです
+          - 送ってもらえますか
+          - 送っていただけますか
+          - 送ってください
+          - お願いします
+          - お願いしたいんですが
+          - 実家に送りたいんですが
+          - 実家に送りたいのですが
+          - 実家に送りたいんですけど
+          - 実家に送りたいです
+          - 実家に送ってもらえますか
+          - 実家に送っていただけますか
+          - 実家に送ってください
+          - 実家にお願いします
+          - 実家にお願いしたいんですが
+          - ゆうパックで送りたいんですが
+          - ゆうパックで送りたいのですが
+          - ゆうパックで送りたいんですけど
+          - ゆうパックで送りたいです
+          - ゆうパックで送ってもらえますか
+          - ゆうパックで送っていただけますか
+          - ゆうパックで送ってください
+          - ゆうパックでお願いします
+          - ゆうパックでお願いしたいんですが
+          - 実家にゆうパックで送りたいんですが
+          - 実家にゆうパックで送りたいのですが
+          - 実家にゆうパックで送りたいんですけど
+          - 実家にゆうパックで送りたいです
+          - 実家にゆうパックで送ってもらえますか
+          - 実家にゆうパックで送っていただけますか
+          - 実家にゆうパックで送ってください
+          - 実家にゆうパックでお願いします
+          - 実家にゆうパックでお願いしたいんですが
+      - prefix: ['', すみません、, あの、, あ、, えっと、, こんばんは。, はい、]
+        core:
+          - 実家に送りたいんですが
+          - 実家に送りたいのですが
+          - 実家に送りたいんですけど
+          - 実家に送りたいです
+          - 実家に送ってもらえますか
+          - 実家に送っていただけますか
+          - 実家に送ってください
+          - 実家にお願いします
+          - 実家にお願いしたいんですが
+          - ゆうパックで送りたいんですが
+          - ゆうパックで送りたいのですが
+          - ゆうパックで送りたいんですけど
+          - ゆうパックで送りたいです
+          - ゆうパックで送ってもらえますか
+          - ゆうパックで送っていただけますか
+          - ゆうパックで送ってください
+          - ゆうパックでお願いします
+          - ゆうパックでお願いしたいんですが
+          - 実家にゆうパックで送りたいんですが
+          - 実家にゆうパックで送りたいのですが
+          - 実家にゆうパックで送りたいんですけど
+          - 実家にゆうパックで送りたいです
+          - 実家にゆうパックで送ってもらえますか
+          - 実家にゆうパックで送っていただけますか
+          - 実家にゆうパックで送ってください
+          - 実家にゆうパックでお願いします
+          - 実家にゆうパックでお願いしたいんですが
+          - ゆうパックをお願いします
+          - 荷物の発送をお願いします
+          - 荷物を出したいんですが
+          - これを出したいんですが
+          - 発送をお願いします
+    next: contents
+
+  contents:
+    type: input
+    speaker: 局員
+    text: かしこまりました。ゆうパックですね。中身は何でしょうか。
+    source: authored
+    hints:
+      ja: 箱の中に何が入っているか、聞いています。「日本酒です」と答えましょう。
+      note: 「中身」＝箱や袋の中に入っている物。郵便局では、送ってはいけない物がないか確かめるために聞きます。「〜でしょうか」＝「〜ですか」のていねいな言い方。
+      en: Certainly, Yu-Pack then. What's inside? (Say it's Japanese sake.)
+    # 瓶です, 割れ物です or 荷物です alone don't say what is inside (the clerk's reply names the sake), so they are not in.
+    accept:
+      - prefix: ['', ええと、, えっと、, はい、, 中身は, あ、]
+        core:
+          - 日本酒です
+          - 日本酒が２本です
+          - 日本酒が二本です
+          - 日本酒が入っています
+          - 日本酒が２本入っています
+          - 日本酒が入ってます
+          - 日本酒が二本入っています
+          - 日本酒が２本入ってます
+          - お酒です
+          - お酒が２本です
+          - お酒が二本です
+          - お酒が入っています
+          - お酒が２本入っています
+          - お酒が入ってます
+          - お酒が二本入っています
+          - お酒が２本入ってます
+          - 地酒です
+          - 地酒が２本です
+          - 地酒が二本です
+          - 地酒が入っています
+          - 地酒が２本入っています
+          - 地酒が入ってます
+          - 地酒が二本入っています
+          - 地酒が２本入ってます
+          - 日本酒の瓶です
+          - 日本酒の瓶が２本です
+          - 日本酒の瓶が二本です
+          - 日本酒の瓶が入っています
+          - 日本酒の瓶が２本入っています
+          - 日本酒の瓶が入ってます
+          - 日本酒の瓶が二本入っています
+          - 日本酒の瓶が２本入ってます
+          - お酒の瓶です
+          - お酒の瓶が２本です
+          - お酒の瓶が二本です
+          - お酒の瓶が入っています
+          - お酒の瓶が２本入っています
+          - お酒の瓶が入ってます
+          - お酒の瓶が二本入っています
+          - お酒の瓶が２本入ってます
+          - 瓶のお酒です
+          - 瓶のお酒が２本です
+          - 瓶のお酒が二本です
+          - 瓶のお酒が入っています
+          - 瓶のお酒が２本入っています
+          - 瓶のお酒が入ってます
+          - 瓶のお酒が二本入っています
+          - 瓶のお酒が２本入ってます
+          - 日本酒二本です
+          - 日本酒２本です
+          - お酒二本です
+          - 酒です
+          - 日本酒
+          - お酒
+          - 日本酒です。瓶なので割れ物です
+          - お酒です。割れ物です
+          - 日本酒です。割れ物です
+          - お酒なので割れ物です
+          - 日本酒なので割れ物です
+    next: fragile
+
+  fragile:
+    type: line
+    speaker: 局員
+    text: お酒の瓶ですね。割れ物ですので、「こわれもの」のシールをお貼りしますね。
+    source: authored
+    hints:
+      ja: 瓶は割れやすいので、「こわれもの」と書いてあるシールを箱に貼ります。
+      note: 「割れ物」＝ガラスや瀬戸物など、落とすと割れる物。「こわれもの」も同じ意味で、シールや荷札によく書いてあります。「〜ので」＝理由。「お貼りします」＝貼ります（相手のためにする、ていねいな言い方）。
+      en: Bottles of sake, then. As it's fragile, I'll put a "Fragile" sticker on it.
+    teach: { words: [割れ物] }
+    next: pay
+
+  # Two natural answers: 元払い (accept) or 着払い (branch → her own correction). Asking what the words mean is a
+  # third branch: the clerk explains, then asks again (pay_after, which has only the 着払い branch).
+  pay:
+    type: input
+    speaker: 局員
+    text: お支払いは、元払いと着払い、どちらになさいますか。
+    source: authored
+    hints:
+      ja: 送るお金を、今ここで払うか（元払い）、荷物を受け取る人が払うか（着払い）、聞いています。プレゼントなので、「元払いでお願いします」と言いましょう。意味がわからない時は、聞いてもいいです。
+      note: 「元払い」＝送る人が、出す時に送料を払うこと。「着払い」＝受け取る人が、届いた時に払うこと。「〜になさいますか」＝「〜にしますか」のていねいな言い方。答えは「〜でお願いします」「〜にします」。
+      en: Will you pay now, or should the recipient pay on delivery? (Say you'll pay now.)
+    teach: { words: [元払い, 着払い] }
+    accept: &pay_now
+      - prefix: ['', じゃあ、, はい、, あ、, えっと、, じゃあ、はい、]
+        core:
+          - 元払いでお願いします
+          - 元払いでお願いいたします
+          - 元払いで
+          - 元払いにします
+          - 元払いにしてください
+          - 元払いでいいです
+          - 元払いでお願いできますか
+          - 元払いです
+          - 元払いでお願いします。今払います
+          - 今払います
+          - 今ここで払います
+          - ここで払います
+          - こちらで払います
+          - 私が払います
+          - 私が今払います
+          - 今お支払いします
+          - 元払いで。今払います
+          - 元払い
+          - 元払いがいいです
+          - 元払いでいいですか
+          - 元払いでもいいですか
+          - 今払いたいです
+          - ここで払いたいです
+          - 今払いたいんですが
+    next: pay_ok
+    branches:
+      - accept: &pay_later
+          - prefix: ['', じゃあ、, はい、, あ、, えっと、]
+            core:
+              - 着払いでお願いします
+              - 着払いでお願いいたします
+              - 着払いで
+              - 着払いにします
+              - 着払いでいいです
+              - 着払いです
+              - 着払い
+              - 着払いがいいです
+              - 着払いでいいですか
+              - 着払いでお願いできますか
+              - 向こうで払ってもらいます
+        next: pay_slip
+      - accept:
+          - prefix: ['', すみません、, あの、, あの、すみません、, えっと、, すいません、]
+            core:
+              - 着払いってどういう意味ですか
+              - 着払いはどういう意味ですか
+              - 着払いって何ですか
+              - 着払いとは何ですか
+              - 元払いってどういう意味ですか
+              - 元払いはどういう意味ですか
+              - 元払いって何ですか
+              - 元払いと着払いはどう違いますか
+              - 元払いと着払いの違いは何ですか
+              - 元払いと着払いって何ですか
+              - 元払いと着払いって何が違うんですか
+              - どう違うんですか
+              - どう違いますか
+              - 違いは何ですか
+              - どういう意味ですか
+              - 元払いと着払いの意味を教えてください
+        next: pay_explain
+
+  pay_explain:
+    type: line
+    speaker: 局員
+    text: 「元払い」は、今こちらで送料をお支払いいただくという意味です。「着払い」は、お荷物を受け取る方が、届いた時にお支払いになるという意味です。
+    source: authored
+    hints:
+      ja: 元払いは、今ここで送るお金を払うことです。着払いは、荷物をもらう人が、荷物が来た時に払うことです。
+      note: 「〜という意味です」＝言葉の意味を説明する言い方。聞く時は「〜ってどういう意味ですか」。「送料」＝送るためのお金。「お支払いいただく」「お支払いになる」は、お客さんの「払う」をていねいに言う言い方です。
+      en: '"Motobarai" means you pay the postage here now. "Chakubarai" means the person receiving the parcel pays when it arrives.'
+    teach: { words: [送料], grammar: [g-to-kaite-aru] }
+    next: pay_after
+
+  pay_after:
+    type: input
+    speaker: 局員
+    text: どちらになさいますか。
+    source: authored
+    hints:
+      ja: 今払うか、受け取る人が払うか、決めます。プレゼントなので「元払いでお願いします」と言いましょう。
+      note: 「どちらになさいますか」＝どちらにしますか（ていねいな言い方）。答えは「〜でお願いします」「〜にします」。
+      en: Which would you like? (Say you'll pay now.)
+    accept: *pay_now
+    next: pay_ok
+    branches:
+      - accept: *pay_later
+        next: pay_slip
+
+  pay_slip:
+    type: line
+    text: ……あ、でも、着払いだと、お父さんたちが送料を払うことになる。贈り物なのに、それはおかしい。「すみません、やっぱり元払いでお願いします」
+    source: authored
+    hints:
+      ja: 着払いにすると、お酒をもらう両親がお金を払います。プレゼントなので、自分で払うことにしました。
+      note: 「〜ことになる」＝結果として〜になる。「贈り物」＝プレゼント。着払いは、自分の荷物を家に送る時などによく使います。人への贈り物は、送る人が払う元払いにすることが多いです。「やっぱり」＝考えを変えて、前とちがう方にする時の言葉。
+      en: "...Oh, but with chakubarai, Mum and Dad would be paying the postage. That's odd for a present. \"Sorry, I'll pay now after all.\""
+    next: pay_ok
+
+  pay_ok:
+    type: line
+    speaker: 局員
+    text: かしこまりました。では、こちらのラベルに、お届け先とご依頼主のご住所とお名前をご記入ください。
+    source: authored
+    hints:
+      ja: この紙に、荷物を受け取る人と送る人の住所と名前を書いてください。
+      note: 「お届け先」＝荷物を届ける所、受け取る人。「ご依頼主」＝荷物を送る人（たのんだ人）。「ご記入ください」＝書いてください（ていねいな言い方）。
+      en: Certainly. Then please write the addresses and names of the recipient and the sender on this label.
+    teach: { words: [お届け先, 依頼主, 記入] }
+    next: label
+
+  label:
+    type: line
+    style: document
+    text: |-
+      ゆうパック（元払）
+      お届け先　〒　　ご住所　　お名前　　様
+      ご依頼主　〒　　ご住所　　お名前
+      品名（　　　　）
+      □こわれもの　□なまもの　□ビン類　□逆さま厳禁　□下積厳禁
+      お届け希望日　（　　）月（　　）日
+    source: authored
+    hints:
+      ja: 荷物のラベルです。受け取る人、送る人、中の物の名前を書きます。四角は、荷物の扱い方の印です。届けてほしい日も書けます。
+      note: 「品名」＝中に入っている物の名前。「なまもの」＝生の食べ物など、早く悪くなる物。「ビン類」＝瓶など。「希望日」＝そうしてほしい日。「様」＝人の名前のあとにつける、とてもていねいな言葉。
+      en: "(The Yu-Pack label, prepaid) Recipient: postcode, address, name / Sender: postcode, address, name / Contents ( ) / □ Fragile □ Perishable □ Bottles □ This way up □ Do not stack / Requested delivery date: month, day"
+    teach: { words: [品名] }
+    next: label_q
+
+  label_q:
+    type: input
+    text: 「こわれもの」と「ビン類」はわかる。でも、「逆さま厳禁」は、どういう意味だろう。局員さんに聞いてみよう。
+    source: authored
+    hints:
+      ja: 局員さんに「逆さま厳禁って、どういう意味ですか」と聞きましょう。
+      note: 言葉の意味を聞く時は「〜ってどういう意味ですか」「〜はどういう意味ですか」と言います。「〜って」は「〜は」「〜というのは」の話し言葉です。指で指しながら「これはどういう意味ですか」とも言えます。
+      en: '"Fragile" and "bottles" I understand. But what does "sakasama genkin" mean? I''ll ask the clerk. (Ask what it means.)'
+    # Asking whether to tick it is answered by the same reply (meaning + "ticking it is a good idea"), so it is in too.
+    # A bare 逆さま厳禁 or わかりません is not a question.
+    accept:
+      - prefix: ['', すみません、, あの、, あの、すみません、, すいません、, えっと、]
+        core:
+          - 逆さま厳禁ってどういう意味ですか
+          - 逆さま厳禁、どういう意味ですか
+          - これ、どういう意味ですか
+          - これ、何ですか
+          - 逆さま厳禁はどういう意味ですか
+          - 逆さま厳禁ってどういう意味でしょうか
+          - 逆さま厳禁はどういう意味でしょうか
+          - 逆さま厳禁って何ですか
+          - 逆さま厳禁ってなんですか
+          - 逆さま厳禁は何ですか
+          - 逆さま厳禁って何という意味ですか
+          - 逆さま厳禁は何という意味ですか
+          - 逆さま厳禁の意味は何ですか
+          - 逆さま厳禁の意味を教えてください
+          - 逆さま厳禁ってどういうことですか
+          - 逆さま厳禁って？
+          - この逆さま厳禁ってどういう意味ですか
+          - この逆さま厳禁はどういう意味ですか
+          - この逆さま厳禁ってどういう意味でしょうか
+          - この逆さま厳禁はどういう意味でしょうか
+          - この逆さま厳禁って何ですか
+          - この逆さま厳禁ってなんですか
+          - この逆さま厳禁は何ですか
+          - この逆さま厳禁って何という意味ですか
+          - この逆さま厳禁は何という意味ですか
+          - この逆さま厳禁の意味は何ですか
+          - この逆さま厳禁の意味を教えてください
+          - この逆さま厳禁ってどういうことですか
+          - この逆さま厳禁って？
+          - 厳禁ってどういう意味ですか
+          - 厳禁はどういう意味ですか
+          - 厳禁ってどういう意味でしょうか
+          - 厳禁はどういう意味でしょうか
+          - 厳禁って何ですか
+          - 厳禁ってなんですか
+          - 厳禁は何ですか
+          - 厳禁って何という意味ですか
+          - 厳禁は何という意味ですか
+          - 厳禁の意味は何ですか
+          - 厳禁の意味を教えてください
+          - 厳禁ってどういうことですか
+          - 厳禁って？
+          - これってどういう意味ですか
+          - これはどういう意味ですか
+          - これってどういう意味でしょうか
+          - これはどういう意味でしょうか
+          - これって何ですか
+          - これってなんですか
+          - これは何ですか
+          - これって何という意味ですか
+          - これは何という意味ですか
+          - これの意味は何ですか
+          - これの意味を教えてください
+          - これってどういうことですか
+          - これって？
+      - prefix: ['', すみません、, あの、, すいません、]
+        core:
+          - 逆さま厳禁にも印をつけたほうがいいですか
+          - 逆さま厳禁もつけたほうがいいですか
+          - 逆さま厳禁にも印をつけますか
+          - 逆さま厳禁とは何ですか
+          - 逆さま厳禁というのは、どういう意味ですか
+          - 逆さま厳禁というのは何ですか
+    next: label_explain
+
+  label_explain:
+    type: line
+    speaker: 局員
+    text: 「逆さま厳禁」は、荷物を逆さまにしないでください、という意味です。瓶でしたら、印をつけておくと安心ですよ。
+    source: authored
+    hints:
+      ja: 荷物の上と下を反対にしないでください、という意味です。瓶なので、この四角にも印をつけたほうがいいです。
+      note: 「逆さま」＝上と下が反対になること。「厳禁」＝絶対にしてはいけないこと（張り紙やラベルのかたい言葉）。「〜という意味です」＝言葉の意味を説明する言い方。「〜でしたら」＝〜なら。
+      en: '"Sakasama genkin" means "please don''t turn the parcel upside down". For bottles, it''s a good idea to tick it.'
+    teach: { words: [逆さま, 厳禁], grammar: [g-to-kaite-aru] }
+    next: fill
+
+  fill:
+    type: line
+    text: お届け先に実家の住所とお父さんの名前、ご依頼主に自分の住所と名前を書いた。品名には「日本酒（瓶２本）」と書いて、「こわれもの」「ビン類」「逆さま厳禁」に印をつけた。
+    source: authored
+    hints:
+      ja: 受け取る人に父の名前、送る人に自分の名前を書きました。中の物は「日本酒」と書いて、三つの四角に印をつけました。
+      note: 「印をつける」＝四角の中にレ点（✓）や○を書く。お届け希望日は書かなかったので、いちばん早い日に届きます。
+      en: I wrote our family home's address and Dad's name as the recipient, and my own address and name as the sender. For the contents I wrote "Japanese sake (2 bottles)", and ticked "Fragile", "Bottles" and "This way up".
+    next: when
+
+  when:
+    type: input
+    text: 局員さんが、箱に「こわれもの」のシールを貼って、大きさを測っている。いつ届くか、聞いておこう。
+    source: authored
+    hints:
+      ja: 局員さんに「何日に着きますか」と聞きましょう。
+      note: 「着く」＝その場所に行って、そこに入る（荷物が着く＝届く）。日にちを聞く時は「何日に」、だいたいの時は「いつごろ」。「測る」＝長さや大きさを調べる。ゆうパックは、箱の大きさで送料が決まります。
+      en: The clerk puts a "Fragile" sticker on the box and measures it. I'll ask when it will arrive.
+    # Every way of asking the date or how long it takes gets the same reply (明後日、１０日の木曜日). 明日着きますか is a
+    # yes/no question the reply answers too. A bare 何日 or いつ is not a question in this register.
+    accept:
+      - prefix: ['', すみません、, あの、, あ、, えっと、, それで、, ちなみに、, あの、すみません、]
+        core:
+          - 何日に着きますか
+          - 何日ごろ着きますか
+          - 何日ぐらいに着きますか
+          - 何日くらいに着きますか
+          - 何日に届きますか
+          - 何日ごろ届きますか
+          - いつ着きますか
+          - いつごろ着きますか
+          - いつ届きますか
+          - いつごろ届きますか
+          - いつ頃届きますか
+          - 何曜日に着きますか
+          - 何曜日に届きますか
+          - 着くのはいつですか
+          - 届くのはいつですか
+          - 何日に着くんですか
+          - いつ着くんですか
+          - いつ届くんですか
+          - 何日かかりますか
+          - 何日ぐらいかかりますか
+          - 何日くらいかかりますか
+          - どのくらいかかりますか
+          - どれくらいかかりますか
+          - 明日着きますか
+          - 明日届きますか
+          - 明日には着きますか
+          - 明日には届きますか
+          - 何日に着きますでしょうか
+          - いつ着きますでしょうか
+          - お届けは何日になりますか
+          - お届けはいつになりますか
+          - いつ届きますでしょうか
+          - 到着はいつですか
+          - 到着は何日ですか
+          - 到着は何日になりますか
+          - いつ届けてもらえますか
+          - 何日に届けてもらえますか
+          - いつ着く
+          - いつ届く
+          - 何日に着く
+          - 何日に届く
+    next: when_answer
+
+  when_answer:
+    type: line
+    speaker: 局員
+    text: 明後日、１０日の木曜日にお届けの予定です。送料は、こちらの金額になります。
+    source: authored
+    hints:
+      ja: あさって、１０日の木曜日に届きます。送るお金は、ここに出ている金額です。
+      note: 「明後日」＝明日の次の日。今日は８日（火）なので、１０日（木）です。「お届けの予定です」＝届ける予定です（ていねいな言い方）。「こちらの金額」＝画面やレシートに出ている値段。
+      en: It's due to be delivered the day after tomorrow, Thursday the 10th. The postage is the amount shown here.
+    teach: { words: [明後日, 予定, 送料] }
+    next: line_mama
+
+  line_mama:
+    type: line
+    text: 郵便局を出て、お母さんにLINEを送った。「お父さんの好きなお酒、送ったよ。１０日に届くって」
+    source: authored
+    hints:
+      ja: 郵便局を出てから、母にメッセージを送りました。「父の好きなお酒を送りました。１０日に着くそうです」。
+      note: 「〜って」＝人から聞いたことを伝える話し言葉（＝〜そうだ、〜と言っていた）。「届く」＝送った物が、相手の所に着く。家族には、くだけた話し方で書きます。
+      en: I left the post office and sent Mum a LINE. "I've sent the sake Dad likes. They say it'll arrive on the 10th."
+    teach: { words: [届く] }
+    next: mama_reply
+
+  mama_reply:
+    type: line
+    speaker: mama
+    text: ありがと！ お父さん、喜ぶわ。お正月にみんなで飲めるように、それまでお父さんが飲んじゃわないか見張っとくね（笑）
+    source: authored
+    hints:
+      ja: ありがとう。父はきっとうれしいです。お正月に家族で飲みたいので、父が先に飲まないように、気をつけて見ておきます、と冗談を言っています。
+      note: 「ありがと」＝「ありがとう」のくだけた言い方。「喜ぶわ」＝喜ぶと思う（「わ」はやわらかい言い方）。「飲んじゃう」＝「飲んでしまう」の話し言葉。「見張っとく」＝「見張っておく」＝よく見ておく。母親は子どもに、父を「お父さん」と言います。
+      en: Thanks! Dad will be so pleased. I'll keep an eye on him so he doesn't drink it before New Year, so we can all have it together. (lol)
+    effects: { flags: { sent_year_end_gift: true } }
+    next: done
+
+  done:
+    type: end
