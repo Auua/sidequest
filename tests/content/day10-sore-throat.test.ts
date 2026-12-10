@@ -85,6 +85,14 @@ describe('day10-sore-throat playthrough', () => {
     expect(taught).toEqual(expect.arrayContaining(['word:のど', 'word:熱', 'word:体温計', 'word:休む', 'word:お大事に', 'grammar:g-ta-hou-ga-ii']))
   })
 
+  it('accepting the offer in request forms goes to the drop-off branch', () => {
+    for (const a of ['お願いできる？', '持ってきてもらえる？', 'いいの？ありがとう', 'ほんと？うれしい']) {
+      const r = start('visit')
+      expect(r.submit(a), a).toEqual({ correct: true })
+      expect(nodeOf(r), a).toBe('visit_yes')
+    }
+  })
+
   it('a cold or feeling tired both lead to the throat', () => {
     let r = start('how_day')
     expect(r.submit('風邪ひいたかも')).toEqual({ correct: true })
@@ -122,6 +130,8 @@ describe('day10-sore-throat playthrough', () => {
     r.advance()
     expect(r.state.flags.haruto_dropoff).toBe(true)
     expect(r.state.relationships.partner).toBe(1)
+    expect(nodeOf(r)).toBe('dropoff_msg')
+    r.advance()
     expect(nodeOf(r)).toBe('dropoff')
     r.advance()
     expect(nodeOf(r)).toBe('goodnight')
@@ -154,6 +164,15 @@ describe('day10-sore-throat playthrough', () => {
     ['visit', 'ありがとう、でも大丈夫'],
     ['visit', 'インフルかもしれないから、来なくていいよ'],
     ['visit', '気持ちだけでうれしい'],
+    ['how_day', 'のど痛いんだよね'],
+    ['how_day', 'のどが痛くなっちゃって'],
+    ['tell_temp', 'ちょっと熱あった'],
+    ['tell_temp', '37度2分だったよ'],
+    ['visit', 'うつしたくないから来ないで'],
+    ['visit', 'ううん、大丈夫'],
+    ['visit', '気持ちだけもらっとくね'],
+    ['goodnight', 'ありがとね、おやすみ'],
+    ['goodnight', 'うん、そうするね。おやすみ'],
     ['goodnight', 'おやすみ'],
     ['goodnight', 'うん、ありがとう。おやすみなさい'],
   ])('%s accepts %s', (id, answer) => {
