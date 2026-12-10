@@ -21,3 +21,10 @@ Answered by gemini-3.5-flash after: gemini-3.8-flash (Gemini quota or rate limit
 - 2026-12-10 #2 (fever_q accept, same reading): **applied** by the same `readings:` pin.
 - 2026-12-10 #3 (greet prefix おはようございます。朝早くから doubles the core): **applied.** Removed it, and also おはようございます。すみません、 (it made すみません、朝早くにすみません).
 - 2026-12-10 #4 (bye prefixes ご迷惑をおかけ… repeat the core): **applied.** The apology prefixes (and すみません／申し訳ありません) moved to a second grid whose cores are only thanks or closings, so no phrase repeats. The same check found 助かります。助かります and ありがとう、ありがとう in thanks; that grid was split the same way.
+
+### Edits after the language review (2026-12-10, no new Gemini run)
+- Typed accepts widened at every input (greet, reason, fever_q, ask_off, buchou_tasks, who, bye, handover, thanks) per the review's list, and the big grids rewritten as block lists, one grid per lead (shared cores through YAML anchors) so the file stays readable.
+- reason: reason + request in one answer now branches straight to buchou_ok; reason + plain wish (休みたいです) branches to declare_note; "a cold, and a fever too" is a main answer; since-when leads no longer combine with numbers or 熱が下がらなくて.
+- ask_off: お休みしたいです／お休みしたいのですが branch to declare_note with 休みます.
+- bye: grid no longer builds ありがとうございます。ありがとうございます; では／それでは closings and 結果がわかったらご連絡します added.
+- Text: g-nakereba-naranai pattern (ない → なければ); ask_off note V（さ）せていただく; buchou_ok 〜休まなければならないことになってるから; f-m think 熱も上がったし、ハルトにも言われたし、今日は会社を休もう; buchou_suggest leads with "rest" (fits both branches); dropoff drink taken from the fridge; etiquette note adds that no word after the start time makes people worry.

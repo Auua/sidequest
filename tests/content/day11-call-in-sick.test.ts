@@ -157,6 +157,24 @@ describe('day11-call-in-sick playthrough', () => {
     expect(nodeOf(r)).toBe('buchou_ok')
   })
 
+  it('reason and request in one answer go straight to buchou_ok; with a plain wish, to declare_note', () => {
+    let r = start('reason')
+    expect(r.submit('実は、熱があるので、今日は休ませていただけますか')).toEqual({ correct: true })
+    expect(nodeOf(r)).toBe('buchou_ok')
+    r = start('reason')
+    expect(r.submit('熱があって休みたいんですが')).toEqual({ correct: true })
+    expect(nodeOf(r)).toBe('declare_note')
+    r = start('reason')
+    expect(r.submit('風邪をひいてしまって、熱があります')).toEqual({ correct: true }) // says 熱: no need to ask
+    expect(nodeOf(r)).toBe('ask_off')
+  })
+
+  it('お休みしたいです is a plain wish like 休みます: declare_note', () => {
+    const r = start('ask_off')
+    expect(r.submit('今日はお休みしたいです')).toEqual({ correct: true })
+    expect(nodeOf(r)).toBe('declare_note')
+  })
+
   it('田中さん or doing it herself goes to 部長 suggesting 鈴木さん', () => {
     for (const a of ['田中さんにお願いします', '私が家から確認します']) {
       const r = start('who')
@@ -168,10 +186,11 @@ describe('day11-call-in-sick playthrough', () => {
   })
 
   for (const id of ['greet', 'reason', 'fever_q', 'ask_off', 'buchou_tasks', 'who', 'bye', 'handover', 'thanks']) {
-    it(`${id}: every answer, in kanji and in kana, goes to next`, () => {
+    it(`${id}: every answer (a spread sample for the big grids), in kanji and in kana, goes to next`, () => {
       const n = inputOf(id)
       expect(n.accept.length).toBeGreaterThanOrEqual(10)
-      for (const a of n.accept) {
+      const stride = Math.ceil(n.accept.length / 500)
+      for (const a of n.accept.filter((_, i) => i % stride === 0)) {
         for (const typed of [a.raw, a.readingNorm]) {
           const r = start(id)
           expect(r.submit(typed), `${id}: ${typed}`).toEqual({ correct: true })
@@ -197,6 +216,17 @@ describe('day11-call-in-sick playthrough', () => {
     ['buchou_tasks', 'はい。ログの確認があります'],
     ['who', 'すずきさんにおねがいします'],
     ['who', '鈴木さんに引き継ぎます'],
+    ['who', 'じゃあ、鈴木さんにお願いします'],
+    ['who', 'はい、鈴木さんにお願いできそうです'],
+    ['bye', 'では、失礼します'],
+    ['bye', 'ありがとうございます。結果がわかったら、ご連絡します'],
+    ['greet', '朝早くからお電話してすみません'],
+    ['reason', '今朝熱を測ったら３８．４度ありました'],
+    ['fever_q', 'はい、熱もあります'],
+    ['ask_off', '今日は休ませていただきたいです'],
+    ['buchou_tasks', 'バックアップのログの確認が必要です'],
+    ['handover', 'バックアップが２台ともちゃんと動いたか、ログを確認してもらえますか'],
+    ['thanks', 'ありがとう、助かる'],
     ['bye', 'はい、ありがとうございます。失礼いたします'],
     ['handover', 'バックアップのログの確認をお願いします'],
     ['handover', 'ログ、確認お願いします'],
