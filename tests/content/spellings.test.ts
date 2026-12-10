@@ -1,0 +1,103 @@
+// Typed answers accept other standard spellings of the same words (kana for kanji, JMdict kanji forms for kana).
+// Uses the real JMdict (npm run fetch-data); skipped when data/raw is missing.
+import { existsSync } from 'node:fs'
+import { beforeAll, describe, expect, it } from 'vitest'
+import type { CompiledAnswer } from '../../src/content/compiled'
+import { loadDictIndex, type DictIndex } from '../../src/lang/dict'
+import { matchAnswer } from '../../src/lang/normalize'
+import { compileFixtureResult, readFixture } from '../helpers/compile'
+
+const hasData = existsSync('data/raw/jmdict-eng.json') && existsSync('data/raw/kanjidic2-en.json')
+const valid = readFixture('valid')
+let dict: DictIndex
+
+beforeAll(async () => {
+  if (hasData) dict = await loadDictIndex()
+}, 120000)
+
+/** Compiles `raw` as an accepted answer through the real compiler and JMdict. */
+async function compiled(raw: string, top = ''): Promise<CompiledAnswer> {
+  const yaml = valid.replace('review: unreviewed\n', `review: unreviewed\n${top}`).replace('    next: pick\n', `    next: pick\n    branches:\n      - { accept: [${raw}], next: done }\n`)
+  const bag = (await compileFixtureResult(yaml, 'f-m', { dict })).quest.nodes.bag
+  if (bag?.type !== 'input') throw new Error('bag is not an input')
+  const a = bag.branches?.[0]?.accept[0]
+  if (!a) throw new Error('no branch')
+  return a
+}
+
+const typed = async (raw: string, top = '') => {
+  const a = await compiled(raw, top)
+  return (input: string): boolean => matchAnswer(input, [a])
+}
+
+describe.skipIf(!hasData)('typed answers: other spellings of the same words', () => {
+  const cases: [string, string[], string[]][] = [
+    ['わかりました', ['分かりました', 'わかりました', '解りました', 'わかりまシタ'], ['わかりません', '分かりません']],
+    ['分かりました', ['わかりました', '分かりました'], ['わかりません']],
+    ['好きです', ['すきです', '好きです', 'すき です'], ['好き', 'すきだ']],
+    ['だいじょうぶです', ['大丈夫です', 'だいじょうぶです'], ['大丈夫', 'だいじょぶです']],
+    ['がんばります', ['頑張ります'], ['頑張りました']],
+    ['毎日あります', ['まいにちあります', '毎日有ります', 'まいにち有ります'], ['毎日ある']],
+    ['毎日勉強します', ['まいにち勉強します', '毎日べんきょうします'], ['毎日勉強']],
+  ]
+  for (const [raw, yes, no] of cases) {
+    it(raw, async () => {
+      const m = await typed(raw)
+      for (const y of yes) expect(m(y), y).toBe(true)
+      for (const n of no) expect(m(n), n).toBe(false)
+    })
+  }
+
+  it('a kana word with common homophones gets no kanji spelling unless pinned with senses:', async () => {
+    expect((await typed('すきです'))('好きです')).toBe(false) // すき: 好き, 隙, 鋤 ...
+    expect((await typed('すきです'))('隙です')).toBe(false)
+    const pinned = await typed('すきです', 'senses: { すき: { id: 1277450 } }\n')
+    expect(pinned('好きです')).toBe(true)
+    expect(pinned('隙です')).toBe(false)
+    const hashi = await typed('はしです')
+    expect(hashi('橋です')).toBe(false)
+    expect(hashi('箸です')).toBe(false)
+  })
+
+  it('does not accept a different word with the same reading', async () => {
+    const m = await typed('橋です')
+    expect(m('はしです')).toBe(true)
+    expect(m('箸です')).toBe(false)
+  })
+
+  it('accepts 分りました: JMdict lists 分る as a form of 分かる (no rare/search-only tag)', async () => {
+    expect((await typed('わかりました'))('分りました')).toBe(true)
+  })
+
+  it('skips search-only kanji forms (理解る is sK)', async () => {
+    expect((await typed('わかりました'))('理解りました')).toBe(false)
+  })
+
+  it('particles must still be present', async () => {
+    const m = await typed('日本語が好きです')
+    expect(m('にほんごがすきです')).toBe(true)
+    expect(m('日本語がすきです')).toBe(true)
+    expect(m('日本語好きです')).toBe(false)
+    expect(m('にほんごすきです')).toBe(false)
+  })
+
+  it('stores no segs when the whole answer has one spelling', async () => {
+    expect((await compiled('はい')).segs).toBeUndefined()
+  })
+})
+
+describe('matchAnswer with segs: speed', () => {
+  it('3000 answers × 50 inputs well under 200 ms', () => {
+    const answers = Array.from({ length: 3000 }, (_, i) => ({
+      raw: `${i}`,
+      norm: `毎日${i}ばんめ`,
+      readingNorm: `まいにち${i}ばんめ`,
+      segs: [['毎日', 'まいにち'], [`${i}`], ['番目', 'ばんめ']],
+    }))
+    const inputs = Array.from({ length: 50 }, (_, i) => `まいにち${i * 7}番目です`)
+    const t0 = performance.now()
+    for (const s of inputs) matchAnswer(s, answers)
+    expect(performance.now() - t0).toBeLessThan(200)
+    expect(matchAnswer('まいにち2999番目', answers)).toBe(true)
+  })
+})

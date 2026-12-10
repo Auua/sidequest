@@ -1,6 +1,6 @@
 // Build-time only (node): YAML source → compiled JSON. Do not import from browser code.
 import type { IpadicFeatures, Tokenizer } from 'kuromoji'
-import { entryById, hasPos, hira, lemmaReading, lookup, type DictIndex, type LookupOptions } from '../lang/dict'
+import { entryById, hasPos, hira, kanjiSpellings, lemmaReading, lookup, soleKanaEntry, type DictIndex, type LookupOptions } from '../lang/dict'
 import { normalizeAnswer, numberForms } from '../lang/normalize'
 import { tokenize } from '../lang/tokenizer'
 import type {
@@ -99,6 +99,7 @@ export function resolveVariants(src: QuestSource, profile: Profile): { quest: Qu
 const PLAYER = '{player}'
 const playerToken = (): Token => ({ surface: PLAYER, reading: '', base: PLAYER, pos: 'player', posDetail: '', content: false, ruby: [] })
 const NAME_SUFFIXES = new Set(['さん', 'くん', 'ちゃん', 'さま', '様'])
+const KANJI = /[㐀-䶿一-鿿豈-﫿々]/
 const PREFIX_ONLY: LookupOptions = { filter: (w) => hasPos(w, 'pref') }
 
 class TextCompiler {
@@ -143,7 +144,41 @@ class TextCompiler {
     const readingNorm = normalizeAnswer(tokens.map((t) => t.reading).join(''))
     const norm = normalizeAnswer(raw)
     const altNorms = [...new Set(numberForms(tokens))].filter((f) => f !== norm && f !== readingNorm)
-    return { raw, norm, readingNorm, ...(altNorms.length ? { altNorms } : {}), tokens }
+    const segs = this.spellings(tokens)
+    return { raw, norm, readingNorm, ...(altNorms.length ? { altNorms } : {}), ...(segs ? { segs } : {}), tokens }
+  }
+
+  /**
+   * Per token, every normalized spelling it may be typed in: as written, its kana, and the other standard kanji forms
+   * of its JMdict entry (`kanjiSpellings`). Undefined when that allows nothing beyond the whole answer as written or
+   * in kana.
+   */
+  private spellings(tokens: Token[]): string[][] | undefined {
+    const segs: string[][] = []
+    let multi = 0
+    let beyondTwo = false
+    for (const t of tokens) {
+      const surface = normalizeAnswer(t.surface)
+      const reading = normalizeAnswer(t.reading)
+      const lemma = t.baseReading ?? lemmaReading(t.surface, t.reading, t.base)
+      const fromDict = lemma !== undefined && this.sureEntry(t, lemma) ? kanjiSpellings(this.ctx.dict, t.dictId!, t.reading, lemma) : []
+      const seg = [...new Set([surface, reading, ...fromDict.map(normalizeAnswer)])].filter((x) => x !== '')
+      if (seg.length === 0) continue
+      if (seg.length > 1) multi++
+      if (seg.some((x) => x !== surface && x !== reading)) beyondTwo = true
+      segs.push(seg)
+    }
+    return multi > 1 || beyondTwo ? segs : undefined
+  }
+
+  /**
+   * The token's entry is certain enough to credit its other spellings: written with kanji, pinned with `senses:`, or
+   * a kana word with no common homophone (`soleKanaEntry`).
+   */
+  private sureEntry(t: Token, lemma: string): boolean {
+    if (t.dictId === undefined) return false
+    if (KANJI.test(t.surface) || KANJI.test(t.base) || this.pinFor(t)) return true
+    return soleKanaEntry(this.ctx.dict, t.dictId, t.base, lemma, { pos: t.pos, posDetail: t.posDetail })
   }
 
   /** The `senses:` pin for a token (by surface, then base). */

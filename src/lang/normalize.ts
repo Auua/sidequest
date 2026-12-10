@@ -3,9 +3,11 @@ import { toHiragana } from 'wanakana'
 /**
  * `norm` and `readingNorm` are always present. `altNorms` (build time, optional so older compiled content still loads)
  * are further spellings of the whole answer that the reading alone does not give: digits kept with counters in kana
- * (430えん), and numbers spelled out in kana (よんひゃくさんじゅうえん).
+ * (430えん), and numbers spelled out in kana (よんひゃくさんじゅうえん). `segs` (build time, optional): for each
+ * token of the answer in order, every normalized spelling it may be typed in (as written, its kana, other standard
+ * kanji forms of the same word); present only when it allows more than `norm` and `readingNorm` do.
  */
-export type AcceptedAnswer = { raw: string; norm: string; readingNorm: string; altNorms?: string[] }
+export type AcceptedAnswer = { raw: string; norm: string; readingNorm: string; altNorms?: string[]; segs?: string[][] }
 
 export function normalizeAnswer(s: string): string {
   return toHiragana(s.normalize('NFKC').toLowerCase(), { convertLongVowelMark: false }).replace(/[\s。、，,．.！!？?「」『』…~〜・]/g, '')
@@ -35,16 +37,38 @@ function counterVariants(n: string): string[] {
   return any ? out : []
 }
 
+/** True when `s` splits into consecutive pieces, the i-th one of `segs[i]`, covering all of `s`. */
+function splitsInto(s: string, segs: string[][]): boolean {
+  let at = [0]
+  for (const seg of segs) {
+    const next: number[] = []
+    for (const p of at) {
+      for (const sp of seg) {
+        const q = p + sp.length
+        if (s.startsWith(sp, p) && !next.includes(q)) next.push(q)
+      }
+    }
+    if (next.length === 0) return false
+    at = next
+  }
+  return at.includes(s.length)
+}
+
 export function matchAnswer(input: string, accepted: AcceptedAnswer[]): boolean {
   const n = normalizeAnswer(input)
   if (!n) return false
   const forms = (a: AcceptedAnswer): string[] => [a.norm, a.readingNorm, ...(a.altNorms ?? [])]
   if (accepted.some((a) => a.norm === n || a.readingNorm === n)) return true
   const variants = counterVariants(n)
-  return accepted.some((a) => {
-    const f = forms(a)
-    return f.includes(n) || variants.some((v) => f.includes(v))
-  })
+  if (
+    accepted.some((a) => {
+      const f = forms(a)
+      return f.includes(n) || variants.some((v) => f.includes(v))
+    })
+  )
+    return true
+  const inputs = [n, ...variants]
+  return accepted.some((a) => a.segs !== undefined && inputs.some((s) => splitsInto(s, a.segs!)))
 }
 
 const DIGIT_KANA = ['ぜろ', 'いち', 'に', 'さん', 'よん', 'ご', 'ろく', 'なな', 'はち', 'きゅう']

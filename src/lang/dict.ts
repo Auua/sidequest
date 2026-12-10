@@ -6,8 +6,10 @@ import type { DictEntry, KanjiInfo } from '../content/compiled'
 
 export type JmdictWord = {
   id: string
-  kanji: { text: string; common?: boolean }[]
-  kana: { text: string; common?: boolean }[]
+  /** `tags` carries form tags such as `iK` (irregular), `oK` (out-dated), `rK` (rare), `sK` (search-only). */
+  kanji: { text: string; common?: boolean; tags?: string[] }[]
+  /** `appliesToKanji`: the kanji forms this reading belongs to (`*`: all). */
+  kana: { text: string; common?: boolean; tags?: string[]; appliesToKanji?: string[] }[]
   /** `misc` carries JMdict tags such as `uk` (usually written in kana). */
   sense: { partOfSpeech: string[]; misc?: string[]; gloss: { text: string }[] }[]
 }
@@ -168,6 +170,55 @@ export function lookup(ix: DictIndex, base: string, reading: string, opts: Looku
   if (!cands || cands.length === 0) return undefined
   const w = pick(cands, base, reading, opts)
   return w ? toEntry(ix, w) : undefined
+}
+
+/** Kanji form tags for spellings a learner should not be credited with: irregular, out-dated, rare, search-only. */
+const ODD_KANJI = new Set(['iK', 'oK', 'rK', 'sK'])
+const ODD_KANA = new Set(['ik', 'ok', 'rk', 'sk'])
+
+/**
+ * Other standard spellings of one (possibly inflected) token: each kanji form of entry `id` that belongs to the
+ * token's dictionary-form reading `lemma`, rewritten for the inflection. The kana ending the form shares with the
+ * reading is cut off (分かる／わかる → 分 + わ), and the rest of the token's `reading` after that stem reading is kept
+ * (わかり → 分かり). Empty when `lemma` is not one of the entry's readings. Irregular, out-dated, rare and search-only
+ * forms are skipped.
+ */
+export function kanjiSpellings(ix: DictIndex, id: string, reading: string, lemma: string): string[] {
+  const w = ix.byId.get(id)
+  if (!w) return []
+  const lr = hira(lemma)
+  const r = hira(reading)
+  const kana = w.kana.filter((k) => hira(k.text) === lr && !k.tags?.some((t) => ODD_KANA.has(t)))
+  if (kana.length === 0) return []
+  const applies = new Set(kana.flatMap((k) => k.appliesToKanji ?? ['*']))
+  const out: string[] = []
+  for (const k of w.kanji) {
+    if (k.tags?.some((t) => ODD_KANJI.has(t))) continue
+    if (!applies.has('*') && !applies.has(k.text)) continue
+    const hk = hira(k.text)
+    let i = 0
+    while (i < hk.length && i < lr.length && hk[hk.length - 1 - i] === lr[lr.length - 1 - i]) i++
+    const stem = k.text.slice(0, k.text.length - i)
+    const stemReading = lr.slice(0, lr.length - i)
+    if (stem && r.startsWith(stemReading)) out.push(stem + r.slice(stemReading.length))
+  }
+  return out
+}
+
+/**
+ * True when a kana-written word can only mean entry `id`: among the entries spelled `base` with reading `lemma` that
+ * have a kanji form, it is the only common one (of the kuromoji part of speech, when any has it). すき (好き, 隙, 鋤)
+ * and はし (橋, 箸, 端) are not; まいにち and がんばる are.
+ */
+export function soleKanaEntry(ix: DictIndex, id: string, base: string, lemma: string, opts: LookupOptions = {}): boolean {
+  const lr = hira(lemma)
+  const cands = (ix.byText.get(base) ?? []).filter((w) => w.kanji.length > 0 && w.kana.some((k) => hira(k.text) === lr))
+  const posOk = jmdictPos(opts.pos, opts.posDetail, base)
+  const ofPos = posOk ? cands.filter((w) => w.sense.some((s) => s.partOfSpeech.some(posOk))) : []
+  const pool = ofPos.length > 0 ? ofPos : cands
+  const common = pool.filter(isCommon)
+  const rivals = common.length > 0 ? common : pool
+  return rivals.length === 1 && rivals[0]!.id === id
 }
 
 /** The entry with this JMdict id (a quest's `senses:` pin). */
