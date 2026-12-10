@@ -20,3 +20,9 @@ Decided by the implementer (Claude).
 - **#1 (arrive: 開いている read ひらいている): applied.** A counter that is open for business is あいている; `readings:` now has 開い → { reading: あい, base: 開く, baseReading: あく }, so the furigana, popup and card use 開く（あく）.
 - **#2 (ticket_got: ４７ read よんなな): applied.** The bare number on the ticket is pinned to よんじゅうなな, matching ４７番 in the announcement.
 - **#3 (when: 何日ごろ read なにひごろ, so kana input fails): applied.** 何日 → なんにち and the merged key 何日ごろ → なんにちごろ (kuromoji splits it as 何＋日ごろ); the test now types なんにちごろつきますか.
+
+### Post-review edits (language review round 1, no new Gemini run)
+- Typed accepts widened as the review listed: window (送れますか, お願いできますか, 送りたいんです, この箱を, 実家まで, ゆうパックお願いします, 宅配便), contents (２本／二本 × 入っています／入ってます／入っております, reason tails), pay (送料は…, 先に払います, a プレゼントなので tail), the 着払い branch (着払いにしてください, 受け取る人が払います, 向こうに払ってもらいます), the meaning branch (元払いとは, 〜って？, どちらがいいですか), label_q (stems × tails incl. どんな意味／何の意味／何のこと／意味がわからないんですが, 逆さまって…), when (いつ頃, 予定／到着／配達 forms, 何日で, yes/no 明後日には／木曜日に／年内に, polite rising いつ着きます？). Plain いつ着く／いつ届く／何日に着く／何日に届く removed (curt to a clerk) and いつ着く is a reject test.
+- pay now asks 送料は、元払いと着払い、どちらになさいますか (送料 taught on the main path) and pay_ok opens 元払いですね。かしこまりました。, asking for phone numbers too.
+- Label: 電話 for both parties and 希望時間帯 (午前中, １２時～１４時 …); fill mentions the phone numbers.
+- pay_slip: 贈り物で着払いは失礼だよね. when no longer repeats the こわれもの sticker. when_answer's note says 〜になります is common counter speech.

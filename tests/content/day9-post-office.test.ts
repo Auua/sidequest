@@ -155,6 +155,17 @@ describe('day9-post-office playthrough', () => {
     expect(r.submit('着払いで')).toEqual({ correct: true })
     expect(nodeOf(r)).toBe('pay_slip')
 
+    for (const a of ['着払いにしてください', '受け取る人が払います']) {
+      r = start('pay')
+      expect(r.submit(a)).toEqual({ correct: true })
+      expect(nodeOf(r)).toBe('pay_slip')
+    }
+    r = start('pay')
+    expect(r.submit('どちらがいいですか')).toEqual({ correct: true })
+    expect(nodeOf(r)).toBe('pay_explain')
+    expect(lineOf('pay_slip').text.raw).toContain('失礼')
+    expect(lineOf('pay_ok').text.raw).toMatch(/^元払いですね/)
+
     r = start('pay_after')
     expect(r.submit('じゃあ、元払いで')).toEqual({ correct: true })
     expect(nodeOf(r)).toBe('pay_ok')
@@ -195,6 +206,14 @@ describe('day9-post-office playthrough', () => {
     ['when', 'なんにちごろつきますか'], // ai-review 2026-12-10 #3
     ['when', '何日ぐらいかかりますか'],
     ['when', '到着はいつですか'],
+    // language review round 1
+    ['window', 'これ、送れますか'],
+    ['window', 'ゆうパックお願いします'],
+    ['contents', '日本酒です。２本です'],
+    ['pay', '送料は私が払います'],
+    ['label_q', '逆さま厳禁の意味がわからないんですが'],
+    ['when', 'いつ頃着きますか'],
+    ['when', 'いつ着きます？'],
   ])('%s accepts %s', (id, answer) => {
     expect(start(id).submit(answer)).toEqual({ correct: true })
   })
@@ -210,6 +229,7 @@ describe('day9-post-office playthrough', () => {
     ['label_q', 'わかりません'],
     ['when', '何日'],
     ['when', 'いつ'],
+    ['when', 'いつ着く'], // curt to a clerk (language review round 1)
   ])('%s rejects %s', (id, answer) => {
     expect(start(id).submit(answer)).toEqual({ correct: false })
   })
