@@ -121,6 +121,8 @@ describe('day11-pharmacy playthrough', () => {
     ['questions', 'どのくらいで効きますか', 'q_effect', 'pay'],
     ['questions', 'どのくらいできくんですか', 'q_effect', 'pay'], // kana きく = 効く here
     ['questions', '熱が下がったら、やめてもいいですか', 'q_stop', 'pay'],
+    ['questions', '飲み忘れたらどうしたらいいですか', 'q_missed', 'pay'],
+    ['meal', 'おかゆなら食べられます', 'meal_ok', 'drive'],
     ['mom_ask', 'うん、ちゃんと飲むよ', 'mom_echo', 'mom_end'],
   ])('%s: %s goes to %s, then %s', (id, answer, node, after) => {
     const r = start(id)
@@ -145,12 +147,21 @@ describe('day11-pharmacy playthrough', () => {
     ['pay', 'はい、ありがとうございます'],
     ['mom_ask', '説明書のとおりに飲むよ'],
     ['mom_ask', 'もらったよ。言われたとおりに飲むね'],
+    ['questions', '特に質問はありません'],
+    ['questions', '特にないです。ありがとうございました'],
+    ['meal', 'あまり食べられないです'],
+    ['techou', '持っていないです。作ってもらえますか'],
+    ['drive', '免許がないので、しません'],
+    ['allergy', 'ほかの薬は飲んでいません'],
+    ['pay', 'ありがとうございます。お世話になりました'],
+    ['mom_ask', 'うん、大丈夫。言われたとおりに飲むね'],
   ])('%s accepts %s', (id, answer) => {
     expect(start(id).submit(answer)).toEqual({ correct: true })
   })
 
   it.each([
     ['techou', 'はい'],
+    ['techou', '忘れました'], // she has none (enter says so)
     ['allergy', 'はい'],
     ['questions', 'はい'],
     ['pay', 'はい'],
