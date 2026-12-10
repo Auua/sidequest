@@ -1,0 +1,354 @@
+# Day 10, 夜 at home (Wednesday 9 December): a LINE chat with the partner (ハルト in f-m; presentation: phone).
+# Other profiles skip this slot (as with day3-date and day5-aquarium-plan).
+# Lead-in: at the end of day10-pair her throat felt a little scratchy (イガイガ); by evening it hurts.
+# ハルト asks how her day was; she tells him her throat hurts (typed: のどが痛い; "I think I've caught a cold" /
+# "I feel unwell" branch to cold_how, "I'm tired / it was busy" to tired, and both land on worried). He worries (the
+# day-10 flu news) and asks if she took her temperature (tatoeba:9183072); she measures 37.2度 (a slight fever) and tells
+# him (typed). He advises: keep warm and go to bed early, drink enough (honey in hot water is nice for the throat),
+# and stay home tomorrow if the fever goes up (the etiquette choice: going in to work with a fever so as not to cause
+# trouble is the slip; tomorrow_again offers only the two remaining options). He offers to bring drinks and jelly:
+# she declines kindly (typed: うつるといけないから、来ないほうがいいよ, the target grammar in her own words), or
+# accepts (branch → he leaves a bag at her door and goes; sets haruto_dropoff). Good night (typed: おやすみ).
+# Continuity for day 11: 37.2度 tonight; she plans to measure again in the morning, stay home with a fever and see a
+# doctor. Nothing is said about the weekend (day13-recovered handles it).
+# Casual couple speech as in day5-aquarium-plan: ハルト uses 俺, 〜な, 〜わ, 〜って; the player answers in plain casual speech.
+# Grammar picked with `npm run vault-suggest` (the brief's target, vault status shaky, unlinked and unused before):
+#   g-ta-hou-ga-ii (new note, linked to vault "Vたほうがいいです"): 早く寝たほうがいい, 取ったほうがいい,
+#   休んだほうがいい, 行かないほうがいい (his advice), 来ないほうがいい (her typed decline).
+# Carried over: インフルエンザ and はやる (day-10 news, day10-pair, same sense pin), 暖かい (day5-aquarium-plan:
+#   暖かい格好), 早め (day5-aquarium-plan), 夜中 (day10-pair), 心配 / 連絡 (earlier days), taught again here.
+# Reads: no flags. Etiquette point: these days many workplaces expect you to stay home with a fever (it can spread);
+#   calling in early is the courtesy, not pushing through (hedged).
+# Relationships: partner +1 for declining his visit to protect him, +1 for letting him help (either way).
+# Flags later quests may read:
+#   haruto_dropoff: true if she let ハルト bring drinks and jelly (he left them at her door)
+# validate warnings kept: "ハルト" (the partner's name in the hints; names have no JMdict entry), "LINE" (the app's
+# name; reading fixed to らいん), the temperatures ３７．２度／３７．２／３７度 and the time ２０分 (merged so they read as one
+# word; JMdict has no entries for numbers with counters). Furigana is correct for all of them (checked in the export);
+# none is a teach word.
+id: day10-sore-throat
+title: 夜・のどが痛い
+review: ai-checked
+presentation: phone
+profiles: [f-m]
+start: stamp_in
+readings:
+  LINE: らいん          # as in day1-line
+  ３７．２度: さんじゅうななてんにど
+  ３７．２: さんじゅうななてんに   # bare 37.2 in tell_temp: digits are read one by one otherwise (ai-review 2026-12-10 #1)
+  ２分: にぶ               # ３７度２分 (body temperature, 分 = tenths of a degree): read にふん otherwise
+  ３７度: さんじゅうななど
+  ２０分: にじゅっぷん
+  体温計: たいおんけい
+  お大事に: おだいじに
+  夜中: よなか
+  一回: いっかい         # read いちかい otherwise
+  行っ: { reading: いっ, base: 行く }  # 行ってみる: read おこなっ otherwise
+senses:
+  お大事に: 1002390                  # merged by readings: (kuromoji splits お＋大事＋に)
+  はやる: { id: 1552310, sense: 2 } # はやり始めてる (flu): "to spread widely (disease)", as in the day-10 news
+  熱: { id: 1467710, sense: 2 }      # 熱は測ったの？／熱が上がる: "fever; temperature", not "heat"
+  無理: { id: 1530970, sense: 5 }    # 無理しないで: "to work too hard", not "unreasonable"
+  うつる: { id: 1158210, sense: 2 }  # 会社の人にうつる: 移る "to catch (an illness), to be contagious"
+nodes:
+  stamp_in:
+    type: line
+    speaker: partner
+    text: （「今日もおつかれ」と言うネコのスタンプ）
+    source: authored
+    hints:
+      ja: ハルトから、ネコが「今日もおつかれ」と言っているスタンプが来ました。
+      note: 「スタンプ」＝LINEで送る、大きな絵。「おつかれ」＝「お疲れさま」のくだけた形で、仕事のあとのあいさつによく使います。
+      en: (A sticker of a cat saying "Good work today too")
+    next: how_day
+
+  # She says her throat hurts. A cold / feeling unwell branches to cold_how, tired / busy to tired: both are true
+  # answers to "how was your day" and lead to the throat. A bare うん or 大丈夫 says nothing about the day: no list.
+  how_day:
+    type: input
+    speaker: partner
+    text: 今日はどうだった？
+    source: authored
+    hints:
+      ja: 昼からのどが少しイガイガしていて、今は痛くなってきました。ハルトに伝えましょう。
+      note: 体のどこかが痛い時は「〜が痛い」と言います（のどが痛い、頭が痛い）。くだけた話では「のど痛い」「のどが痛くて」も使います。
+      en: How was your day?
+    accept:
+      - prefix: ['', うーん、, それが、, それがね、, 実は, 実は、, なんか, ちょっと, 仕事は大丈夫だったけど、, 仕事はよかったけど、, 昼から]
+        core: [喉が痛い, 喉が痛いの, 喉が痛くて, 喉が痛いんだ, 喉が痛いんだよね, 喉が痛いよ, 喉が痛いです, 喉痛い, 喉痛くて, 喉が痛くなってきた, 喉が痛くなってきて,
+          喉がイガイガする, 喉がイガイガして, 喉の調子が悪い, 喉の調子が悪くて]
+      # ちょっと／少し in the core: every prefix but ちょっと (ちょっと喉がちょっと… is not natural).
+      - prefix: ['', うーん、, それが、, それがね、, 実は, 実は、, なんか, 仕事は大丈夫だったけど、, 仕事はよかったけど、, 昼から]
+        core: [喉がちょっと痛い, 喉がちょっと痛くて, 喉がちょっと痛いの, 喉がちょっと痛いんだ, 喉が少し痛い, 喉が少し痛くて]
+    next: worried
+    branches:
+      - accept:
+          - prefix: ['', うーん、, それが、, それがね、, 実は, 実は、, なんか, ちょっと]
+            core: [風邪ひいたかも, 風邪をひいたかも, 風邪引いたかも, 風邪を引いたかも, 風邪ひいたみたい, 風邪をひいたみたい, 風邪引いたみたい,
+              風邪を引いたみたい, 風邪気味, 風邪っぽい, 体調が悪い, 体調が悪くて, 体調悪い, 具合が悪い, 具合が悪くて, 具合悪い, 調子が悪い,
+              調子が悪くて, 調子悪い, 熱っぽい, 熱っぽくて]
+        next: cold_how
+      - accept:
+          - prefix: ['', うーん、, なんか, ちょっと, 今日は]
+            core: [疲れた, 疲れちゃった, 忙しかった, 大変だった, まあまあ, まあまあだった, まあまあかな, 普通]
+        next: tired
+
+  cold_how:
+    type: choice
+    speaker: partner
+    text: え、風邪？ どんな感じ？
+    source: authored
+    hints:
+      ja: 風邪かもしれないと聞いて、ハルトが、どこが悪いのか聞いています。
+      note: 「どんな感じ？」＝どういう様子？ 体のどこが、どう悪いかを聞く、くだけた言い方です。
+      en: Huh, a cold? How do you feel?
+    options:
+      - { text: のどが痛くて。昼から、ちょっとイガイガしてたんだけど。, en: "My throat hurts. It's been a bit scratchy since lunchtime.", next: worried }
+      - { text: のどがちょっと痛いだけ。, en: "My throat's just a little sore.", next: worried }
+
+  tired:
+    type: choice
+    speaker: partner
+    text: おつかれ。でも、なんか元気なさそうだな。大丈夫？
+    source: authored
+    hints:
+      ja: 仕事、おつかれさまと言っています。でも、いつもより元気がないように見えるので、心配しています。
+      note: 「元気なさそう」＝「元気がなさそう」の話し言葉で、元気がないように見える。メッセージの文だけでも、相手の様子に気づくことがあります。
+      en: Good work today. But you don't sound too good. You okay?
+    options:
+      - { text: 実は、のどが痛くて。, en: "Actually, my throat hurts.", next: worried }
+      - { text: うーん、のどがちょっと痛い。, en: "Hmm, my throat's a bit sore.", next: worried }
+
+  worried:
+    type: line
+    speaker: partner
+    text: のどが痛いのか……大丈夫？ インフルエンザがはやり始めてるってニュースで言ってたし、心配だな。
+    source: authored
+    hints:
+      ja: のどが痛いと聞いて、ハルトは心配しています。今、インフルエンザの人が多くなっていると、ニュースで言っていました。
+      note: 「はやる」＝病気などが、たくさんの人に広がる。「〜てるって」＝「〜ていると」の話し言葉。「〜し」は理由を言う時に使います。「心配」＝悪いことにならないか、気になること。
+      en: Your throat hurts… Are you okay? The news said the flu's starting to go around, so I'm a bit worried.
+    teach: { words: [のど, 痛い, インフルエンザ, はやる, 心配] }
+    next: ask_fever
+
+  ask_fever:
+    type: choice
+    speaker: partner
+    text: 熱は測ったの？
+    source: tatoeba:9183072
+    hints:
+      ja: 体の熱が何度か、もう調べましたかと聞いています。
+      note: 「熱を測る」＝体温計で、体の温度を調べる。「〜の？」は、くだけた質問の言い方です。
+      en: Have you taken your temperature?
+    teach: { words: [熱, 測る] }
+    options:
+      - { text: まだ。今、測ってみる。, en: "Not yet. I'll take it now.", next: measure }
+      - { text: ううん、まだ。ちょっと待ってて。, en: "No, not yet. Hang on a sec.", next: measure }
+
+  measure:
+    type: line
+    text: 体温計で熱を測ると、３７．２度だった。少し熱がある。
+    source: authored
+    hints:
+      ja: 体温計で調べたら、３７．２度でした。いつもより少し高いです。
+      note: 「体温計」＝体の温度を測る道具。「〜と、…だった」＝〜したら、…だとわかった。体温は「３７．２度」のように、小数点を「てん」と読みます。
+      en: I take my temperature with the thermometer — 37.2. A slight fever.
+    teach: { words: [体温計] }
+    next: tell_temp
+
+  # The thermometer showed 37.2, so the number is pinned by the scene; "a slight fever" answers count too.
+  # A bare うん or 測った gives no result: no list.
+  tell_temp:
+    type: input
+    speaker: partner
+    text: 何度だった？
+    source: authored
+    hints:
+      ja: 体温計の数字を、ハルトに伝えましょう。「３７．２度」「少し熱がある」のように言えます。
+      note: 「何度」＝温度がいくつか。答えは「３７．２度」「３７．２度だった」。「微熱」＝少しだけ高い熱。
+      en: What was it?
+    accept:
+      - prefix: ['', うーん、, 今測ったら, 測ったら, 測ったら、]
+        core: [３７．２度, ３７．２度だった, ３７．２度だったよ, ３７．２度あった, ３７．２度ある, ３７．２, ３７．２だった, ３７．２だったよ, ３７度２分, ３７度２分だった, ３７度２分あった, ３７度ちょっと,
+          ３７度ちょっとだった, 微熱, 微熱だった, 微熱がある, 微熱があった, ちょっと熱がある, ちょっと熱があった, 少し熱がある, 少し熱があった]
+      - prefix: [３７．２度、, ３７．２度だった、, ３７．２度だったよ、, ３７度２分、]
+        core: [微熱, 微熱かな, ちょっと熱がある, 少し熱がある, ちょっと高い, 少し高い, ちょっと高いね]
+    next: advice
+
+  advice:
+    type: line
+    speaker: partner
+    text: ３７．２度か。今日はもう、暖かくして早く寝たほうがいいよ。
+    source: authored
+    hints:
+      ja: 熱が少しあるので、今日は体を冷やさないようにして、早く寝るといいと言っています。
+      note: 「〜たほうがいい」＝そうするといい、というアドバイスの言い方。「た」の形でも、これからのことです。「暖かくする」＝体が寒くないようにする。
+      en: 37.2, huh. You'd better keep warm and go to bed early tonight.
+    teach: { words: [暖かい], grammar: [g-ta-hou-ga-ii] }
+    next: drink
+
+  drink:
+    type: choice
+    speaker: partner
+    text: あと、水分はちゃんと取ったほうがいいよ。のどには、お湯にはちみつを入れて飲むのもいいって聞くし。
+    source: authored
+    hints:
+      ja: 水やお茶などを、たくさん飲むといいと言っています。のどには、はちみつを入れたお湯もいいそうです。
+      note: 「水分を取る」＝水やお茶などを飲む。「ちゃんと」＝しっかり、きちんと。「〜って聞く」＝〜と聞いたことがある。
+      en: Also, make sure you drink enough. I've heard hot water with honey in it is good for your throat, too.
+    teach: { words: [水分, はちみつ], grammar: [g-ta-hou-ga-ii] }
+    options:
+      - { text: はちみつ、あったかな。探してみる。, en: "Do I have honey? I'll take a look.", next: tomorrow }
+      - { text: うん、お湯飲んでから寝るね。, en: "Okay, I'll have some hot water before bed.", next: tomorrow }
+
+  tomorrow:
+    type: choice
+    speaker: partner
+    text: それと、明日の朝、熱が上がってたら、無理しないで会社は休んだほうがいいよ。
+    source: authored
+    hints:
+      ja: 明日の朝、熱が今より高くなっていたら、がんばって会社に行かないで、休むといいと言っています。
+      note: 「熱が上がる」＝熱が高くなる。「無理する」＝体の調子が悪いのに、がんばりすぎる。「無理しないで」＝がんばりすぎないで。「休む」＝ここでは、会社に行かないこと。
+      en: And if your fever's gone up tomorrow morning, don't push yourself — you should take the day off work.
+    teach: { words: [上がる, 無理, 休む], grammar: [g-ta-hou-ga-ii] }
+    options:
+      - text: うん、朝もう一回測って、熱があったら休む。
+        en: Yeah, I'll check again in the morning, and if I've got a fever I'll stay home.
+        next: visit
+      - text: そうだね。熱があったら、病院にも行ってみる。
+        en: You're right. If I have a fever, I'll go see a doctor too.
+        next: visit
+      - text: 平気だよ。熱があっても会社は行く。休んだら迷惑かけちゃうし。
+        en: I'll be fine. I'm going in even with a fever — taking the day off would just make trouble for everyone.
+        next: tomorrow_again
+        etiquette:
+          ja: 以前は「熱があっても会社に行くのがまじめ」と考える人もいましたが、今は「熱がある時は休む」という職場が多くなっています。インフルエンザなどだと、会社の人にうつしてしまうかもしれないからです。休む時は、朝早めに上司に連絡すれば、迷惑だと思われることは少ないでしょう。
+          en: Some people used to see going in with a fever as the dedicated thing to do, but these days many workplaces expect you to stay home when you have one, since something like the flu could spread to your colleagues. If you let your boss know early in the morning, taking the day off is rarely seen as causing trouble.
+
+  tomorrow_again:
+    type: choice
+    speaker: partner
+    text: いや、熱があるなら行かないほうがいいって。インフルだったら、会社の人にうつるかもしれないし。休むなら、朝早めに連絡すれば大丈夫だよ。
+    source: authored
+    hints:
+      ja: 熱がある時は、会社に行かないほうがいいと言っています。インフルエンザなら、会社の人も病気になるかもしれません。朝早く会社に連絡すれば、休んでも大丈夫です。
+      note: 「〜ないほうがいい」＝しないほうがいい、というアドバイス。「インフル」＝インフルエンザの短い言い方。「うつる」＝病気がほかの人にも広がる。「早め」＝少し早く。
+      en: No, if you've got a fever you'd better not go. If it's the flu, people at work might catch it. If you take the day off, it's fine as long as you let them know early in the morning.
+    teach: { words: [うつる, 早め, 連絡], grammar: [g-ta-hou-ga-ii] }
+    options:
+      - { text: そっか……。うん、朝もう一回測って、熱があったら休む。, en: "I see… Okay, I'll check again in the morning, and if I've got a fever I'll stay home.", next: visit }
+      - { text: そうだね。熱があったら、病院にも行ってみる。, en: "You're right. If I have a fever, I'll go see a doctor too.", next: visit }
+
+  # She declines kindly (main: 来ないほうがいいよ and other declines) or accepts (branch → visit_yes). A bare 大丈夫
+  # after an offer is ambiguous (AUTHORING), so 大丈夫 counts only after ありがとう／でも; a bare ありがとう is in no list
+  # (thanks before yes or no). A bare うん is in no list either.
+  visit:
+    type: input
+    speaker: partner
+    text: 何か買って持っていこうか？ スポーツドリンクとか、ゼリーとか。
+    source: authored
+    hints:
+      ja: ハルトが飲み物や食べ物を持って来てくれると言っています。でも、ハルトに病気がうつるといけないので、来なくていいと、やさしく伝えましょう。
+      note: 「持っていく」＝物を持って、相手の所へ行く。断る時は「うつるといけないから、来ないほうがいいよ」のように理由を言うと、やさしく聞こえます。「〜といけないから」＝〜になると困るから。
+      en: Want me to pick something up and bring it over? Sports drinks, jelly, that kind of thing?
+    accept:
+      - prefix: ['', ありがとう、, ありがとう。でも, ありがとう、でも, うれしいけど, 気持ちはうれしいけど, ありがとう、うれしいけど,
+          うつるといけないから, うつるといけないから、, うつったら困るから, うつったら困るから、, うつると悪いから, うつるから,
+          インフルエンザかもしれないから, インフルかもしれないから, ハルトにうつるといけないから, ハルトにうつったら困るから,
+          ありがとう、でもうつるといけないから, ありがとう。でもうつるといけないから]
+        core: [来ないほうがいいよ, 来ないほうがいい, 来ないほうがいいと思う, 今日は来ないほうがいいよ, 来なくていいよ, 来なくていい,
+          来なくて大丈夫, 来なくて大丈夫だよ, 今日はいいよ, やめといたほうがいいよ, やめたほうがいいよ, やめておいたほうがいいよ, 来ちゃだめだよ,
+          来ないで, 来ないでいいよ]
+      - prefix: [ありがとう、, ありがとう。でも, ありがとう、でも, うれしいけど, 気持ちはうれしいけど, ありがとう、うれしいけど]
+        core: [大丈夫, 大丈夫だよ, 家にあるから大丈夫, 気持ちだけで十分, 気持ちだけでうれしい]
+      - 家にあるから大丈夫
+      - 大丈夫だよ、ありがとう
+      - 大丈夫、ありがとう
+      - いいよ、大丈夫
+      - 今日はいいよ、ありがとう
+      - 気持ちだけで十分
+      - 気持ちだけでうれしい
+    next: visit_no
+    branches:
+      - accept:
+          - prefix: ['', ありがとう、, じゃあ、, うん、]
+            core: [お願い, お願いしていい, お願いしようかな, 来て, 来てほしい, 来てくれる, 持ってきて, 持ってきてほしい, 持ってきてくれる,
+              助かる, うれしい, ゼリー買ってきて, スポーツドリンク買ってきて, ゼリーとスポーツドリンクお願い]
+          - prefix: [ほんと？, いいの？]
+            core: [お願い, 助かる, ありがとう、お願い, ありがとう、助かる, じゃあお願い]
+          - 持ってきてくれるの？ありがとう
+          - 持ってきてくれるの？助かる
+          - 来てくれるの？ありがとう
+        next: visit_yes
+
+  visit_no:
+    type: line
+    speaker: partner
+    text: そっか、わかった。じゃあ、何かあったら夜中でもすぐ連絡してな。
+    source: authored
+    hints:
+      ja: ハルトは来ないことにしました。でも、困ったことがあったら、夜遅くでもすぐにメッセージをしてと言っています。
+      note: 「夜中」＝夜のおそい時間。「〜でも」＝〜であっても。「連絡してな」＝くだけた「連絡してね」。
+      en: Okay, got it. Then if anything happens, message me right away, even in the middle of the night.
+    teach: { words: [夜中, 連絡] }
+    effects: { relationships: { partner: 1 } }
+    next: goodnight
+
+  visit_yes:
+    type: line
+    speaker: partner
+    text: 了解。でも、うつるといけないから、ドアの前に置いてすぐ帰るわ。
+    source: authored
+    hints:
+      ja: ハルトが持って来てくれます。でも、病気がうつると困るので、部屋の前に置いて、会わないで帰ると言っています。
+      note: 「うつるといけないから」＝病気がうつると困るから。「置く」＝物をある所に置く。「〜わ」はハルトのくだけた話し方です。
+      en: Got it. But so I don't catch it, I'll leave it outside your door and head straight home.
+    teach: { words: [置く] }
+    effects: { flags: { haruto_dropoff: true }, relationships: { partner: 1 } }
+    next: dropoff
+
+  dropoff:
+    type: line
+    text: ２０分くらいして、ドアの前を見ると、ゼリーとスポーツドリンクの入った袋が置いてあった。
+    source: authored
+    hints:
+      ja: ２０分ぐらいあとで、ドアの外を見ました。ゼリーとスポーツドリンクが入った袋がありました。
+      note: 「〜して」＝〜たってから。「〜てあった」＝だれかがそうしておいた様子。ハルトが置いていった袋です。
+      en: About twenty minutes later, I look outside my door — there's a bag with jelly and sports drinks in it.
+    next: goodnight
+
+  # Good night: おやすみ, with or without thanks. A bare うん or ありがとう skips the greeting: no list.
+  goodnight:
+    type: input
+    speaker: partner
+    text: 今日はもう寝な。お大事に。おやすみ。
+    source: authored
+    hints:
+      ja: ハルトは、早く寝てと言っています。お礼と、寝る前のあいさつを返しましょう。
+      note: 「寝な」＝くだけた「寝なさい」「寝て」。「お大事に」＝病気の人に言う「体を大切にしてね」。寝る前は「おやすみ」。「ありがとう」を前につけてもいいです。
+      en: Go to bed now. Take care of yourself. Night.
+    teach: { words: [お大事に] }
+    accept:
+      - prefix: ['', うん、, わかった、, ありがとう、, うん、ありがとう、, いろいろありがとう、, 心配してくれてありがとう、, ありがとう。,
+          うん、ありがとう。, ほんとにありがとう、, そうする、, うん、そうする、]
+        core: [おやすみ, おやすみー, おやすみなさい]
+      - ありがとう、おやすみ、また明日
+      - おやすみ、また明日
+      - おやすみ、また明日ね
+      - おやすみ、ハルトもね
+      - おやすみ、ありがとう
+    next: stamp_out
+
+  stamp_out:
+    type: line
+    speaker: partner
+    text: （ふとんで寝ているクマのスタンプ）
+    source: authored
+    hints:
+      ja: ハルトから、クマがふとんで寝ているスタンプが来ました。
+      note: 「ふとん」＝寝る時に使う、日本のベッドのようなもの。
+      en: (A sticker of a bear asleep in a futon)
+    next: done
+
+  done:
+    type: end
