@@ -157,6 +157,12 @@ describe('day11-clinic playthrough', () => {
     expect(nodeOf(r)).toBe('rest')
   })
 
+  it('arrive shows the bedtime cough that the cough answer relies on', () => {
+    const n = quest.nodes.arrive
+    if (n?.type !== 'choice' || !n.text) throw new Error('expected a choice with text')
+    expect(n.text.raw).toContain('寝るときに咳が出て')
+  })
+
   it('the throat point also accepts the neck; head is the only "anywhere else"', () => {
     expect(start('point_throat').submitPoint('neck')).toEqual({ correct: true })
     expect(start('point_more').submitPoint('head')).toEqual({ correct: true })
@@ -185,6 +191,17 @@ describe('day11-clinic playthrough', () => {
     ['report', 'インフルエンザじゃありませんでした'],
     ['report', '検査の結果、インフルエンザは陰性でした'],
     ['report', 'お疲れさまです。インフルエンザではありませんでした。のどの風邪でした'],
+    ['reception', '熱があって来ました'],
+    ['reception', '昨日から熱があって'],
+    ['ask_rest', 'どれぐらい休んだらいいでしょうか'],
+    ['ask_rest', '何日ぐらい休んだらよろしいですか'],
+    ['ask_rest', '何日ぐらい休んだ方がいいですか'],
+    ['since', '昨日のお昼ぐらいからです'],
+    ['since', '昨日の夜から痛いです'],
+    ['form_symptom', 'のどの痛み、頭痛、熱'],
+    ['cough', '寝るときと朝起きたとき'],
+    ['form_temp', '三十八度四分'],
+    ['report', 'お疲れ様です。風邪だそうです'],
   ])('%s accepts %s', (id, answer) => {
     expect(start(id).submit(answer)).toEqual({ correct: true })
   })
