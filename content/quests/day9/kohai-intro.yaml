@@ -13,7 +13,8 @@
 # to the vault note "Nが好きです・上手です (mieltymys, kyky, omistus)"):
 #   g-ga-suki (Nが好きです／上手です／得意です／わかります／あります)
 # Carried over: 席 (day1-office, day2-leaving), 朝会 (day1-office), 了解／承知 (day1-office), お世話になります
-#   (day2-parcel's お世話になりました); the `buchou` relationship (≥3 → 部長 mentions yesterday's release, day8-release)
+#   (day2-parcel's お世話になりました); the `buchou` relationship (days 1–3, day5-bonenkai-signup, day8-release; ≥3 → 部長 mentions
+#   yesterday's release: she spotted the mail-server problem and fixed it, true on every day8-release path)
 #   and the `tanaka` relationship (≥4, as in day3-ramen's treat → 田中先輩 praises her explanations).
 # 山本部長 speaks plainly and kindly; 田中先輩 casual-polite (〜ね, 私); 鈴木さん polite and earnest (僕, です／ます,
 # 申します, お願いいたします). The player speaks です／ます to 部長 and, as the senior, polite to 鈴木さん on his first day
@@ -63,12 +64,12 @@ nodes:
   buchou_announce:
     type: line
     speaker: yamamoto
-    text: みんな、おはよう。ちょっといいかな。今日からうちのチームに、新人が一人入ります。四月から研修を受けていて、今日からここに配属になりました。
+    text: みんな、おはよう。ちょっといいかな。今日からうちのチームに、新人が一人入ります。四月から研修を受けていて、このたびこちらに配属になりました。
     source: authored
     hints:
-      ja: おはようございます。少し聞いてください。今日から、新しい人がこのチームで働きます。四月から勉強をしていて、今日からこのチームの人になりました。
-      note: 「新人」＝入ったばかりの人。「研修」＝仕事を始める前に、仕事のやり方を勉強すること。「配属」＝会社の中で、働く部やチームが決まること。「うちの」＝自分たちの。
-      en: Morning, everyone. Have you got a moment? A new hire joins our team today. He's been in training since April, and from today he's been assigned here.
+      ja: おはようございます。少し聞いてください。今日から、新しい人がこのチームで働きます。四月から勉強をしていて、今回このチームの人になりました。
+      note: 「新人」＝入ったばかりの人。「研修」＝仕事を始める前に、仕事のやり方を勉強すること。「配属」＝会社の中で、働く部やチームが決まること。「うちの」＝自分たちの（会社・チーム）。「このたび」＝今回（少しあらたまった言い方）。
+      en: Morning, everyone. Have you got a moment? A new hire joins our team today. He's been in training since April, and he's now been assigned to us.
     teach: { words: [新人, 研修, 配属] }
     next: buchou_ask_intro
 
@@ -114,13 +115,14 @@ nodes:
     text: まだわからないことばかりですが、一生懸命がんばります。よろしくお願いいたします。
     source: authored
     hints:
-      ja: まだ、わからないことがたくさんありますが、とてもがんばります。どうぞよろしく。
+      ja: まだ、わからないことがたくさんありますが、とてもがんばります。よろしくお願いします。
       note: 「〜ばかり」＝〜がとても多い。「一生懸命」＝全部の力を出して。「よろしくお願いいたします」は「よろしくお願いします」のもっとていねいな言い方です。
       en: There's still a lot I don't know, but I'll do my very best. I look forward to working with you all.
     teach: { words: [一生懸命] }
     next: buchou_gate
 
-  # Reads day1-office／day2-leaving／day3-estimate／day8-release (+1 each for honest, polite replies): ≥3 → warmer.
+  # Reads the buchou total (day1-office, day2-leaving, day3-estimate, day5-bonenkai-signup, day8-release): ≥3 → warmer.
+  # The warm line is true on every day-8 path (she noticed the stopped mail server and restarted it on all of them).
   buchou_gate:
     type: branch
     if: { relationship: buchou, gte: 3 }
@@ -130,12 +132,12 @@ nodes:
   buchou_warm:
     type: line
     speaker: yamamoto
-    text: ありがとう。それで、{player}さん。昨日のリリースも最後までしっかり対応してくれたし、一つお願いしたいことがあるんだ。
+    text: ありがとう。それで、{player}さん。昨日のリリースも、メールのサーバーのことにすぐ気がついて直してくれたし、{player}さんなら安心して任せられると思うんだ。一つお願いしたいことがあるんだけど。
     source: authored
     hints:
-      ja: ありがとう。それから、昨日の仕事も最後までよくやってくれたので、あなたに頼みたいことがあります。
-      note: 「対応する」＝問題や仕事に合わせて、必要なことをする。「〜し」＝理由をならべる言い方。「お願いしたいことがあるんだ」＝頼みたいことがあります（くだけた言い方）。
-      en: Thank you. Now, about you. You saw yesterday's release through properly to the end, so there's something I'd like to ask of you.
+      ja: ありがとう。昨日の仕事で、メールのサーバーの問題にすぐ気がついて直してくれたので、あなたなら大丈夫だと思います。頼みたいことがあります。
+      note: 「気がつく」＝わかる、見つける。「〜し」＝理由をならべる言い方。「任せられる」＝安心して仕事をやってもらえる。「〜んだけど」＝話を始める時のやわらかい言い方。
+      en: "Thank you. Now, about you. Yesterday's release too: you spotted the mail-server problem right away and fixed it, so I feel I can trust you with this. There's something I'd like to ask."
     next: ask_trainer
 
   buchou_plain:
@@ -153,27 +155,29 @@ nodes:
   # がんばります, お任せください, やらせていただきます), with or without はい and a short closing.
   # 了解しました／了解です branch to ryoukai_fix (accepted, but day1-office's point comes back).
   # 私でいいんですか-style humble questions branch to buchou_reassure (a common modest acceptance).
-  # Bare はい is rejected on purpose: it skips the reply phrase this node drills (tested). はい、お願いします is in neither
-  # list: it answers an offer ("yes, please"), not a request made to you.
+  # Bare はい is rejected on purpose: it skips the reply phrase this node drills (tested). はい、お願いします／ぜひお願いします
+  # are in neither list: they answer an offer ("yes, please"), not a request made to you.
   ask_trainer:
     type: input
     speaker: yamamoto
     text: 鈴木さんの指導係を、{player}さんにお願いできるかな。
     source: authored
     hints:
-      ja: 鈴木さんに仕事を教える人になってください、と頼まれました。上司に、ていねいに「はい」と答えましょう。
+      ja: 鈴木さんに仕事を教える人になってください、と頼まれました。上司に、ていねいに引き受ける言葉で答えましょう。
       note: 「指導係」＝新しい人に仕事を教える担当の人。上司に頼まれた時は「承知しました」「かしこまりました」がていねいです。「わかりました」も使えます。
       en: Could I ask you to be Suzuki-san's mentor?
     teach: { words: [指導係] }
     accept:
+      # A reply alone or a willing reply, with or without はい.
       - prefix: ['', はい、]
-        core: [承知しました, 承知いたしました, かしこまりました, わかりました, 喜んで, 喜んでお引き受けします, お任せください, がんばります,
-          頑張ります, がんばります。よろしくお願いします, ぜひやらせてください, やらせていただきます, お引き受けします, 引き受けます,
-          承知しました。がんばります, 承知しました。頑張ります, 承知いたしました。がんばります, わかりました。がんばります,
-          わかりました。頑張ります, 承知しました。よろしくお願いします, 承知しました。精一杯がんばります, ぜひお願いします,
-          私でよければ, 私でよければ、がんばります, 私でよければ喜んで, 私でよろしければ, 私でよろしければ、がんばります,
-          承知しました。よろしくお願いいたします, 承知いたしました。よろしくお願いいたします, わかりました。よろしくお願いします,
-          やります, やらせてください, ぜひ, ぜひやります, 承知しました。やってみます, わかりました。やってみます, やってみます]
+        core: [承知しました, 承知いたしました, かしこまりました, わかりました, 喜んで, 喜んでお引き受けします, お任せください, 任せてください,
+          がんばります, 頑張ります, 精一杯がんばります, 精一杯頑張ります, ぜひやらせてください, やらせていただきます, お引き受けします,
+          引き受けます, やります, やらせてください, ぜひ, ぜひやります, やってみます, もちろんです, 私でよければ, 私でよければ、がんばります,
+          私でよければ喜んで, 私でよろしければ, 私でよろしければ、がんばります]
+      # Reply × closing (punctuation is ignored, so 、 and 。 between them both match).
+      - prefix: [承知しました。, 承知いたしました。, かしこまりました。, わかりました。, はい、承知しました。, はい、承知いたしました。,
+          はい、かしこまりました。, はい、わかりました。, はい、喜んで。]
+        core: [がんばります, 頑張ります, 精一杯がんばります, 精一杯頑張ります, よろしくお願いします, よろしくお願いいたします, やってみます]
     next: buchou_seat
     branches:
       - accept:
@@ -200,23 +204,23 @@ nodes:
   buchou_reassure:
     type: line
     speaker: yamamoto
-    text: もちろん。{player}さんなら大丈夫だよ。よろしくね。
+    text: もちろん。{player}さんなら大丈夫だよ。
     source: authored
     hints:
       ja: はい、あなたにお願いしたいです。あなたならできます。
       note: 「〜なら」＝〜だったら（ここでは、その人を信じている気持ち）。「私でいいんですか」は、引き受ける前のけんそんした言い方で、よく使われます。
-      en: Of course. You'll be fine. I'm counting on you.
+      en: Of course. You'll be fine.
     next: buchou_seat
 
   buchou_seat:
     type: line
     speaker: yamamoto
-    text: ありがとう。じゃあ、鈴木さんの席は{player}さんの隣ね。10時から朝会だから、それまでに少し話しておいて。
+    text: よろしくね。じゃあ、鈴木さんの席は{player}さんの隣ね。10時から朝会だから、それまでに少し話しておいて。
     source: authored
     hints:
-      ja: ありがとう。鈴木さんは、あなたの隣の机に座ります。10時のミーティングの前に、二人で少し話してください。
+      ja: お願いします。鈴木さんは、あなたの隣の机に座ります。10時のミーティングの前に、二人で少し話してください。
       note: 「朝会」＝朝の短いミーティング。「それまでに」＝その時間より前に。「話しておいて」＝「話しておいてください」のくだけた言い方（「〜ておく」＝前もって〜する）。
-      en: Thanks. Then Suzuki-san's desk will be next to yours. The stand-up is at ten, so have a little chat before then.
+      en: I'm counting on you. Then Suzuki-san's desk will be next to yours. The stand-up is at ten, so have a little chat before then.
     teach: { words: [朝会] }
     next: intro_choice
 
@@ -286,13 +290,14 @@ nodes:
       - prefix: ['', はい、, ええ、, うん、, 私も, はい、私も, ええ、私も, うん、私も]
         core: [好きです, 好きですよ, 大好きです, 大好きですよ, 好き, 好きだよ, 大好き, 大好きだよ, ラーメン好きです, ラーメンが好きです,
           ラーメン大好きです, ラーメンが大好きです, ラーメンが好き, ラーメン好き, 結構好きです, けっこう好きです, わりと好きです, よく食べます,
-          好きですね, 大好きですね, とても好きです, すごく好きです, まあまあ好きです, 好きなほうです, 嫌いじゃないです, 結構好き]
+          好きですね, 大好きですね, とても好きです, すごく好きです, まあまあ好きです, 好きなほうです, 嫌いじゃないです, 結構好き, もちろん好きです, もちろん, すごく好き, まあ、好きです,
+          好きですよ。よく食べます, 好きです。よく食べます]
     next: ramen_yes
     branches:
       - accept:
           - prefix: ['', いえ、, いいえ、, うーん、, すみません、, 実は]
             core: [あまり好きじゃないです, あまり好きではありません, あまり好きじゃありません, あんまり好きじゃないです, 好きじゃないです,
-              苦手です, ちょっと苦手です, 嫌いです, 普通です, まあまあです, あまり食べません, あまり好きじゃない, あんまり好きじゃない, あまり, あんまり]
+              苦手です, ちょっと苦手です, 嫌いです, 普通です, まあまあです, あまり食べません, あまり好きじゃない, あんまり好きじゃない, あまり, あんまり, 普通かな, あまり食べないんです]
         next: ramen_not
 
   ramen_yes:
@@ -309,12 +314,12 @@ nodes:
   ramen_not:
     type: line
     speaker: suzuki
-    text: そうなんですか。じゃあ、ほかのおいしいお店も探しておきます。
+    text: そうなんですか。じゃあ、今度{player}さんの好きな食べ物も教えてください。
     source: authored
     hints:
-      ja: そうですか。それなら、ラーメンじゃないおいしいお店も見つけておきます。
-      note: 「そうなんですか」＝相手の話を聞いて、少しおどろいた時の言い方。「〜ておきます」＝前もって〜します。
-      en: Oh, I see. Then I'll look for some other good places too.
+      ja: そうですか。それなら、あなたの好きな食べ物を、今度教えてください。
+      note: 「そうなんですか」＝相手の話を聞いて、少しおどろいた時の言い方。「好きな食べ物」＝好きな＋名詞（「が好き」と同じ意味です）。
+      en: Oh, I see. Then tell me what food you like sometime.
     next: hobby
 
   hobby:
@@ -402,13 +407,14 @@ nodes:
       en: There's still a little time before the stand-up. I'll ask Suzuki-san whether he has any questions.
     teach: { words: [質問] }
     accept:
-      - prefix: ['', 鈴木さん、, じゃあ、, じゃあ鈴木さん、, 今のところ、, 鈴木さん、今のところ、, それで、, 今、, 鈴木さん、今、]
+      - prefix: ['', 鈴木さん、, じゃあ、, じゃあ鈴木さん、, 今のところ、, 鈴木さん、今のところ、, それで、, 今、, 鈴木さん、今、, ここまでで、, 今までで、, 鈴木さん、ここまでで、]
         core: [何か質問はありますか, 何か質問ありますか, 質問はありますか, 質問ありますか, 何か質問はありませんか, 何か質問ありませんか,
           質問はありませんか, 何か質問はある, 何か質問ある, 質問ある, 何か聞きたいことはありますか, 何か聞きたいことありますか,
           聞きたいことはありますか, 何かわからないことはありますか, 何かわからないことありますか, わからないことはありますか,
           わからないことありますか, 何かわからないことある, 何か聞きたいことある, 何か質問とかありますか, 何か質問はございますか,
           何か質問がありますか, 質問がありますか, 何か質問とかある, 質問とかありますか, 何か質問がある, 質問は, 何か質問は,
-          質問はある]
+          質問はある, 質問ありませんか, 何かわからないことはありませんか, わからないことはある, 聞きたいことはない,
+          何か質問ございますか, 何か気になることはありますか]
     next: suzuki_question
 
   # Accepted: はい、毎日あります and its shapes (毎朝, 平日は, with 10時から from buchou_seat, casual あるよ, 毎日です).
@@ -423,13 +429,14 @@ nodes:
       note: 「あるんですか」＝ありますか（知りたい気持ちで聞く言い方）。答えは「はい、毎日あります」「毎朝10時からあります」のように言えます。
       en: Yes, I have one. Is there a stand-up every day?
     accept:
-      - prefix: ['', はい、, ええ、, うん、]
+      - prefix: ['', はい、, ええ、, うん、, そうです、, はい、そうです。, うん、そう。, そう、]
         core: [毎日あります, 毎日ありますよ, 毎朝あります, 毎朝ありますよ, あります, ありますよ, 平日は毎日あります, 平日は毎朝あります,
           毎日10時からあります, 毎日10時からありますよ, 毎朝10時からあります, 毎朝10時からありますよ, 10時からあります, 10時からありますよ,
           平日は毎日10時からあります, 毎日10時からです, 毎朝10時からです, 毎日です, 毎朝です, 毎日あるよ, 毎朝あるよ, あるよ,
           毎日10時からあるよ, 毎日10時からだよ, 毎日やっています, 毎朝やっています, 毎日やってます, 毎日十時からあります, 毎朝十時からあります, 十時からあります,
           月曜日から金曜日まで毎日あります, 月曜から金曜まで毎日あります, 月曜から金曜まであります, 平日は毎日です, 毎日10時です,
-          毎朝10時です, 10時からです, 毎日十時からです, 十時からです]
+          毎朝10時です, 10時からです, 毎日十時からです, 十時からです, 毎日だよ, 毎朝だよ, 毎朝10時からだよ, 10時からだよ, 毎日10時から,
+          毎日あるんです, 毎日ありますよ。10時からです]
     next: closing
 
   closing:

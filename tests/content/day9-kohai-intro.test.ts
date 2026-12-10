@@ -121,28 +121,32 @@ describe('day9-kohai-intro playthrough', () => {
     expect(nodeOf(r)).toBe('buchou_reassure')
     r.advance()
     expect(nodeOf(r)).toBe('buchou_seat')
+    // buchou_seat opens with よろしくね, which follows both an acceptance and the reassurance (no ありがとう for an unspoken yes)
+    expect(quest.nodes.buchou_reassure?.type === 'line' && quest.nodes.buchou_reassure.text.raw).not.toContain('よろしく')
+    expect(quest.nodes.buchou_seat?.type === 'line' && quest.nodes.buchou_seat.text.raw).toMatch(/^よろしくね/)
   })
 
-  it.each(['承知いたしました', 'かしこまりました', 'はい、わかりました。がんばります', 'はい、喜んで', 'はい、私でよければ', 'しょうちしました'])('ask_trainer accepts %s', (a) => {
+  it.each(['承知いたしました', 'かしこまりました', 'はい、わかりました。がんばります', 'はい、喜んで', 'はい、私でよければ', 'しょうちしました', 'わかりました。よろしくお願いいたします', 'かしこまりました。がんばります', 'はい、もちろんです'])('ask_trainer accepts %s', (a) => {
     const r = start('ask_trainer')
     expect(r.submit(a), a).toEqual({ correct: true })
     expect(nodeOf(r)).toBe('buchou_seat')
   })
 
-  it.each(['うん、大好き', '私もラーメンが好きです', 'ええ、好きですよ', 'すごく好きです'])('ask_ramen accepts %s', (a) => {
+  it.each(['うん、大好き', '私もラーメンが好きです', 'ええ、好きですよ', 'すごく好きです', 'もちろん好きです', '好きです。よく食べます'])('ask_ramen accepts %s', (a) => {
     expect(start('ask_ramen').submit(a)).toEqual({ correct: true })
   })
 
-  it.each(['鈴木さん、何か質問ある？', 'わからないことはありますか', '何か聞きたいことはありますか', 'なにかしつもんはありますか'])('ask_question accepts %s', (a) => {
+  it.each(['鈴木さん、何か質問ある？', 'わからないことはありますか', '何か聞きたいことはありますか', 'なにかしつもんはありますか', 'ここまでで何か質問はありますか', '何か気になることはありますか'])('ask_question accepts %s', (a) => {
     expect(start('ask_question').submit(a)).toEqual({ correct: true })
   })
 
-  it.each(['毎朝10時からあります', 'うん、毎日あるよ', '平日は毎日あります', 'はい、毎日10時からです'])('suzuki_question accepts %s', (a) => {
+  it.each(['毎朝10時からあります', 'うん、毎日あるよ', '平日は毎日あります', 'はい、毎日10時からです', 'そうです、毎日あります', 'はい、そうです。毎日あります', '毎朝10時からだよ'])('suzuki_question accepts %s', (a) => {
     expect(start('suzuki_question').submit(a)).toEqual({ correct: true })
   })
 
   it.each([
     ['ask_trainer', 'はい'],
+    ['ask_trainer', 'ぜひお願いします'],
     ['ask_ramen', 'うん'],
     ['ask_question', '何でも聞いてください'],
     ['suzuki_question', 'はい、そうです'],
