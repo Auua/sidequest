@@ -157,11 +157,11 @@ class TextCompiler {
     const segs: string[][] = []
     let multi = 0
     let beyondTwo = false
-    for (const t of tokens) {
+    for (const [i, t] of tokens.entries()) {
       const surface = normalizeAnswer(t.surface)
       const reading = normalizeAnswer(t.reading)
       const lemma = t.baseReading ?? lemmaReading(t.surface, t.reading, t.base)
-      const id = lemma !== undefined ? this.spellingEntry(t, lemma) : undefined
+      const id = lemma !== undefined ? this.spellingEntry(t, lemma, tokens[i - 1]) : undefined
       const fromDict = id !== undefined ? kanjiSpellings(this.ctx.dict, id, t.reading, lemma!) : []
       const seg = [...new Set([surface, reading, ...fromDict.map(normalizeAnswer)])].filter((x) => x !== '')
       if (seg.length === 0) continue
@@ -175,12 +175,14 @@ class TextCompiler {
   /**
    * The entry whose other spellings the token may be typed in, when it is certain enough: the token is written with
    * kanji, pinned with `senses:`, an everyday verb in kana (`EVERYDAY_KANA_VERBS`), or a kana word with no common
-   * homophone (`soleKanaEntry`).
+   * homophone (`soleKanaEntry`). A kana verb after て／で gets none.
    */
-  private spellingEntry(t: Token, lemma: string): string | undefined {
+  private spellingEntry(t: Token, lemma: string, prev: Token | undefined): string | undefined {
     if (KANJI.test(t.surface) || KANJI.test(t.base) || this.pinFor(t)) return t.dictId
     const l = hira(lemma)
-    if (t.pos === '動詞' && t.posDetail === '自立' && Object.hasOwn(EVERYDAY_KANA_VERBS, l)) return EVERYDAY_KANA_VERBS[l]
+    // A helper verb after て／で (〜てみる, 〜てくる, 〜ていく) is written in kana.
+    if (t.pos === '動詞' && (t.posDetail === '非自立' || prev?.surface === 'て' || prev?.surface === 'で')) return undefined
+    if (t.pos === '動詞' && Object.hasOwn(EVERYDAY_KANA_VERBS, l)) return EVERYDAY_KANA_VERBS[l]
     if (t.dictId === undefined) return undefined
     return soleKanaEntry(this.ctx.dict, t.dictId, t.base, lemma, { pos: t.pos, posDetail: t.posDetail }) ? t.dictId : undefined
   }

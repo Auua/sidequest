@@ -60,6 +60,10 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     const kau = await typed('かいます')
     expect(kau('買います')).toBe(true)
     expect(kau('飼います')).toBe(false)
+    expect((await typed('くすりがききます'))('薬が聞きます')).toBe(false) // 効く and 聞く are both everyday
+    expect((await typed('はなします'))('離します')).toBe(false)
+    expect((await typed('たべてみます'))('食べて見ます')).toBe(false) // helper みる stays in kana
+    expect((await typed('たべてみます'))('食べてみます')).toBe(true)
     expect((await typed('ほんをよみました'))('本を読みました')).toBe(true) // ほん has no common homophone
     expect((await typed('本をよみました'))('本を読みました')).toBe(true)
   })
@@ -103,7 +107,7 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
 })
 
 describe('matchAnswer with segs: speed', () => {
-  it('3000 answers × 50 inputs well under 200 ms', () => {
+  it('3000 answers × 50 inputs: no pathological slowdown (measured a few ms)', () => {
     const answers = Array.from({ length: 3000 }, (_, i) => ({
       raw: `${i}`,
       norm: `毎日${i}ばんめ`,
