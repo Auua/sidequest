@@ -1,0 +1,513 @@
+# Day 12, 昼 at home (Friday 11 December; her second day off with the cold from day11-clinic: rest two or three days).
+# The fever is down to ３７．４度 but she is still sluggish. The bell rings: 佐藤さん from next door, who heard from
+# 山口さん (downstairs, day3-noise / day8-earthquake) that she is ill: 山口さん saw her come home in a mask yesterday
+# (day 11, back from the clinic and the pharmacy). 佐藤さん brings 野菜スープ with しょうが, made from vegetables her
+# sister gave her (妹がくれた: the target grammar). Taking it with thanks is right; offering to pay for it is the
+# etiquette slip (receive_again then offers only the two thank-yous). 佐藤さん asks about the fever (typed: down a
+# little; "still a bit" branches to a short reply), offers to buy anything she needs (typed: a polite no; asking for
+# something branches to her promise to hang it on the door this evening, flag sato_shopping). The player feels bad
+# about always being helped; 佐藤さん answers with the お互い様 callback (前にも言ったでしょう when the player already
+# heard it from her: day2-parcel's sato_keeps_parcels or sato ≥ 3 from day5-sato-burglary; else the plain
+# tatoeba line). Goodbye (typed: thanks). She heats the soup; 母 LINEs (風邪の具合はどう？ ご飯は？) and the player
+# answers with the target (typed: 隣の佐藤さんがスープをくれた; もらった branches to 母 saying くれた; a bare
+# 食べてるよ branches to 母 asking what she ate).
+# Grammar picked with `npm run vault-suggest` (the brief's target; vault くれます, status learning, unused before):
+#   g-kureru   (人が（私に）Nをくれます: 妹が野菜をたくさんくれた (sato_soup), 佐藤さんがスープをくれたのね (mom_echo),
+#               佐藤さんがくれたスープ (closing); typed by the player in mom_ask / mom_what. New note, linked to the
+#               vault note.)
+#   g-te-ageru (Vてくれます, carried over from day10-pair: 山口さんが教えてくれた (sato_how), 返してくれれば (receive_ok))
+# Carried over: 隣 (day1-morning), お互い様 (day2-parcel, day3-noise, day5-sato-burglary), 遠慮 (day5-sato-burglary),
+#   無理 and お大事に (day10-sore-throat, day11), だるい and 測る (day11-call-in-sick), 具合.
+# Reads: flag sato_keeps_parcels (day2-parcel) and the `sato` relationship (day1-morning, day2-parcel,
+#   day5-sato-burglary). Sets: sato +1 (the warm thank-you), flag sato_shopping (she will hang a bag of shopping on the
+#   door this evening; later quests may read it).
+# Registers: 佐藤さん polite です／ます with warm endings (〜ね, 〜の, ごめんなさいね); the player です／ます to her; 母
+#   warm plain casual (〜わね, 〜なさいね); the player plain casual to 母. Profiles: all (no gendered wording).
+# Etiquette point: home-made food from a neighbour is a kindness, not a sale; offering money can make it feel like a
+#   transaction and embarrass the giver (hedged: people often return the favour later with something small).
+# validate warnings kept: ３７．４度／３７度 (merged by readings: so they read as one word; JMdict has no entries for
+#   numbers with counters, as in day10-sore-throat), LINE (the app's name, read らいん as in day1-line) and お隣 (in
+#   お隣さん／お隣の佐藤さん: kuromoji splits お隣＋さん and JMdict has no お隣 entry; read おとなり, not taught).
+#   Furigana is correct for all of them (checked in the export).
+id: day12-sato-soup
+title: 昼・佐藤さんのスープ
+review: ai-checked
+start: wake
+readings:
+  ３７．４度: さんじゅうななてんよんど
+  ３７．４: さんじゅうななてんよん
+  ３７度: さんじゅうななど
+  ４分: よんぶ             # ３７度４分 in the fever answers: read よんぷん otherwise
+  山口: やまぐち
+  一人: ひとり             # 一人だと (mom_ask): ひとり, not いちにん (ai-review 2026-12-10 #1)
+  お互い様: おたがいさま
+  お大事に: おだいじに
+  LINE: らいん            # as in day1-line
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  だるい: 1007520                     # "sluggish; listless", not "tiresome"
+  しょうが: 1379620                   # 生姜 "ginger", not しょうがない
+  温める: 1586440                     # あたためる "to warm up", not ぬるめる
+  具合: { id: 1592500, sense: 2 }     # 風邪の具合: "health; state of health"
+  ついで: 1345470                     # 買い物のついでに: "opportunity; while (doing)", not 次いで "next"
+  無理: { id: 1530970, sense: 5 }     # 無理しないで: "to work too hard; overdo it" (as in day10-sore-throat)
+  お大事に: 1002390                   # merged by readings: (as in day11-clinic)
+nodes:
+  wake:
+    type: line
+    text: 金曜日のお昼。朝、熱を測ったら、３７．４度だった。昨日よりは下がったけど、まだ体がだるい。
+    source: authored
+    hints:
+      ja: 金曜日の昼です。朝の熱は３７．４度でした。昨日より低いです。でも、まだ体が重くて、元気がありません。
+      note: 「熱を測る」＝体温計で体の温度を見る。「下がる」＝低くなる。「だるい」＝つかれて、体が重い感じ。
+      en: Friday, around noon. When I took my temperature this morning it was 37.4. It's down from yesterday, but I still feel sluggish.
+    teach: { words: [測る, 下がる, だるい] }
+    next: chime
+
+  chime:
+    type: line
+    text: ベッドでうとうとしていたら、チャイムが鳴った。インターホンの画面を見ると、隣の佐藤さんだ。
+    source: authored
+    hints:
+      ja: ベッドで少しねむっていた時、チャイムの音がしました。画面を見ると、となりの部屋の佐藤さんでした。
+      note: 「うとうと」＝少しだけ、浅くねむっている様子。「鳴る」＝音が出る。隣＝すぐ横の部屋や家。
+      en: I was dozing in bed when the doorbell rang. On the intercom screen — it's Sato-san from next door.
+    teach: { words: [うとうと, 隣] }
+    next: door
+
+  door:
+    type: line
+    text: うつすといけないので、マスクをつけてからドアを開けた。
+    source: authored
+    hints:
+      ja: 佐藤さんに風邪がうつらないように、マスクをして、ドアを開けました。
+      note: 「うつす」＝自分の病気を、ほかの人にもかからせてしまう。「〜といけない」＝〜になると困る（だから、前に気をつける）。
+      en: I didn't want to give it to her, so I put on a mask before opening the door.
+    next: sato_hi
+
+  sato_hi:
+    type: choice
+    speaker: sato
+    text: あ、{player}さん。寝てたところ、ごめんなさいね。風邪、ひいたんですって？
+    source: authored
+    hints:
+      ja: 寝ていたところに来て、すみません。風邪をひいたと聞きました、と言っています。
+      note: 「寝てた」＝「寝ていた」の話し言葉。「〜んですって？」＝聞いた話が本当かどうか、たしかめる言い方。
+      en: Oh, sorry to bother you when you were sleeping. I hear you've caught a cold?
+    options:
+      - text: はい……。でも、どうしてご存じなんですか？
+        en: Yes... But how did you know?
+        next: sato_how
+      - text: はい、昨日から会社を休んでいるんです。
+        en: Yes, I've been off work since yesterday.
+        next: sato_how
+
+  sato_how:
+    type: line
+    speaker: sato
+    text: 下の山口さんが教えてくれたんですよ。昨日、{player}さんがマスクをして帰ってくるのを見かけたんですって。つらそうだったって、心配してましたよ。
+    source: authored
+    hints:
+      ja: 下の階の山口さんから聞きました。山口さんは、昨日あなたがマスクをして帰ってくるのを見ました。とても具合が悪そうで、心配していました。
+      note: 「教えてくれた」＝山口さんが、佐藤さんのために話した（「〜てくれる」）。「見かける」＝たまたま見る。「〜んですって」＝聞いた話を伝える言い方。「心配してました」＝「心配していました」。
+      en: Yamaguchi-san downstairs told me. She saw you coming home in a mask yesterday, apparently. She said you looked awful — she was worried.
+    teach: { words: [見かける, 心配], grammar: [g-te-ageru] }
+    next: sato_soup
+
+  sato_soup:
+    type: line
+    speaker: sato
+    text: それでね、これ、野菜スープ。田舎の妹が野菜をたくさんくれたから、作ったの。しょうがも入れたから、体が温まりますよ。
+    source: authored
+    hints:
+      ja: 佐藤さんは、野菜のスープを持ってきました。妹さんから野菜をたくさんもらったので、作りました。しょうがが入っているので、体があたたかくなります。
+      note: 「妹がくれた」＝妹が佐藤さんに野菜をあげた（もらう人は佐藤さん。自分や自分の側の人がもらう時は「くれる」）。しょうが＝からい味の根の野菜で、体があたたまると言われます。「温まる」＝あたたかくなる。
+      en: So — this is vegetable soup. My sister in the country gave me loads of vegetables, so I made some. There's ginger in it too, so it'll warm you up.
+    teach: { words: [しょうが, 温まる], grammar: [g-kureru] }
+    next: receive
+
+  receive:
+    type: choice
+    text: 佐藤さんが、温かいスープの入った容器を差し出した。
+    source: authored
+    hints:
+      ja: 佐藤さんが、スープの入った入れ物を、あなたにわたそうとしています。お礼を言いましょう。
+      note: 容器＝物を入れる入れ物。「差し出す」＝相手のほうへ、手で前に出す。
+      en: Sato-san holds out a container of warm soup.
+    teach: { words: [容器] }
+    options:
+      - text: わざわざすみません。ありがとうございます。
+        en: You shouldn't have gone to the trouble. Thank you.
+        next: receive_ok
+        effects: { relationships: { sato: 1 } }
+      - text: うれしいです。じゃあ、遠慮なくいただきます。
+        en: How lovely. Then I'll gladly take it.
+        next: receive_ok
+      - text: あ、すみません。おいくらでしたか？
+        en: Oh, thank you. How much do I owe you?
+        next: receive_again
+        etiquette:
+          ja: 近所の人が作ってくれた料理にお金を払おうとすると、親切が売り買いのように感じられて、相手を困らせてしまうことが多いです。まずはお礼を言って受け取るのが自然です。お返しをしたい時は、元気になってから、ちょっとしたお菓子などを渡す人が多いです。
+          en: Offering money for food a neighbour cooked for you can make her kindness feel like a sale, and it often embarrasses the giver. Taking it with thanks is the natural thing. If you want to return the favour, people often give something small, like sweets, once they're better.
+
+  receive_again:
+    type: choice
+    text: 佐藤さんが、困った顔をしている。お金の話じゃなくて、まずお礼を言おう。
+    source: authored
+    hints:
+      ja: 佐藤さんは、お金がほしいのではありません。「ありがとうございます」と言いましょう。
+      note: 「困った顔」＝どうしたらいいかわからない、という顔。「〜じゃなくて」＝〜ではなくて。
+      en: Sato-san looks uncomfortable. Forget the money — thank her first.
+    options:
+      - text: すみません。わざわざありがとうございます。
+        en: Sorry. Thank you for going to the trouble.
+        next: receive_ok
+      - text: すみません。うれしいです。遠慮なくいただきます。
+        en: Sorry. How lovely. I'll gladly take it.
+        next: receive_ok
+
+  receive_ok:
+    type: line
+    speaker: sato
+    text: いいの、いいの。たくさん作っちゃったから。容器は、元気になってから返してくれればいいですからね。
+    source: authored
+    hints:
+      ja: 気にしないでください。たくさん作りました。入れ物は、元気になったあとで返してください。
+      note: 「いいの、いいの」＝気にしなくていい、という親しみのある言い方。「作っちゃった」＝「作ってしまった」。「返してくれればいい」＝返すのは、それで十分（急がなくていい）。
+      en: Oh, don't mention it. I made far too much. You can give the container back once you're better.
+    next: fever
+
+  # The scene shows ３７．４度 and "down from yesterday", so "down a bit" is the main answer; "still a bit of a fever" is
+  # just as true and branches to her sympathetic line. A bare はい skips the 下がる being drilled and is rejected.
+  fever:
+    type: input
+    speaker: sato
+    text: 熱はどうですか？ 少しは下がりました？
+    source: authored
+    hints:
+      ja: 熱が少し下がったかどうか、聞いています。「はい、少し下がりました」と答えましょう。
+      note: 「少しは」＝全部ではないけど、少し。「下がりました？」＝「下がりましたか」の話し言葉。答えは「少し下がりました」「３７．４度です」など。
+      en: How's the fever? Has it come down a bit?
+    accept:
+      - prefix: ['', はい、, ええ、, おかげさまで、, はい、おかげさまで、, ええ、おかげさまで、]
+        core: [少し下がりました, 少しは下がりました, だいぶ下がりました, ちょっと下がりました, 下がりました, 昨日よりは下がりました, 昨日より下がりました,
+          ３７．４度です, ３７．４度でした, 今朝は３７．４度でした, ３７．４度まで下がりました, ３７度４分です, ３７度４分でした, ３７度台です,
+          ３７度台まで下がりました, ３７度ぐらいです, ３７度ちょっとです, 少し下がって、３７．４度です, 少し下がりました。３７．４度です,
+          少し下がりました。でも、まだ少しあります, 下がりました。でも、まだ少しだるいです, 少し下がりました。でも、まだだるいです,
+          少し下がりましたけど、まだだるいです, 下がりましたけど、まだ少しあります, 少し下がりましたけど、まだ少しあります, 下がりました。ありがとうございます,
+          少し下がりました。ありがとうございます, だいぶ下がりました。ありがとうございます, 少しだけ下がりました, ３７度台になりました,
+          # kana よく never matches 良く (known engine gap), so both spellings are listed
+          だいぶよくなりました, だいぶ良くなりました, 少しよくなりました, 少し良くなりました, よくなりました, 良くなりました]
+      - はい、少し
+      - ええ、少し
+    branches:
+      - accept:
+          - prefix: ['', いえ、, いいえ、, うーん、, それが、]
+            core: [まだ少しあります, まだ少し熱があります, まだ熱があります, まだ微熱があります, 微熱があります, まだあまり下がっていません,
+              あまり下がっていません, まだ下がりません, まだ３７．４度あります, まだ３７度台です, まだ３７度ちょっとあります, まだちょっとあります, まだちょっと熱があります,
+              まだ少し熱があって、だるいです, まだ熱があって、だるいです, まだ下がっていません, まだ下がりきっていません]
+        next: fever_still
+    next: fever_ok
+
+  fever_ok:
+    type: line
+    speaker: sato
+    text: よかった。でも、治りかけが大事ですから、無理しないでくださいね。
+    source: authored
+    hints:
+      ja: よかったです。でも、よくなってきた時こそ、気をつけてください。がんばりすぎないでね。
+      note: 「治りかけ」＝病気がよくなり始めたところ。「無理する」＝体がつらいのに、がんばりすぎる。
+      en: Good. But the tail end of a cold is when you need to be careful, so don't overdo it.
+    teach: { words: [無理] }
+    next: offer
+
+  fever_still:
+    type: line
+    speaker: sato
+    text: そう……。まだつらいでしょう。今日は無理しないで、ゆっくり寝ててくださいね。
+    source: authored
+    hints:
+      ja: まだ具合が悪いんですね。今日はがんばらないで、ゆっくり休んでください。
+      note: 「つらい」＝体や気持ちが苦しい。「無理しないで」＝がんばりすぎないで。「寝ててください」＝「寝ていてください」の話し言葉。
+      en: I see... You must still feel rotten. Don't push yourself today — just stay in bed and rest.
+    teach: { words: [無理] }
+    next: offer
+
+  # A polite no is the main path. Asking for something (an item, or a pair in either order) branches to her
+  # promise to bring it; both rejoin at sorry. An item with no request (スポーツドリンク alone) or a bare はい／お願いします
+  # names nothing to buy and is rejected. 大丈夫です after "anything you need?" is a clear no here, so it is accepted.
+  offer:
+    type: input
+    speaker: sato
+    text: 何か買ってきてほしいものとか、ありません？ 遠慮しないで言ってくださいね。
+    source: authored
+    hints:
+      ja: 買い物に行ってほしい物があるか、聞いています。気をつかわないで、と言っています。「今は大丈夫です。ありがとうございます」と答えましょう。
+      note: 「買ってきてほしいもの」＝あなたが、佐藤さんに買ってきてもらいたい物。「遠慮しないで」＝気をつかわないで。いらない時は「今は大丈夫です」、頼む時は「〜をお願いしてもいいですか」。
+      en: Is there anything you'd like me to pick up for you? Don't be shy — just say.
+    teach: { words: [遠慮] }
+    accept:
+      - prefix: ['', いえ、, いいえ、, ありがとうございます。, ありがとうございます、, いえ、ありがとうございます。, ありがとうございます。でも、, ありがとうございます、でも、]
+        core: [大丈夫です, 今は大丈夫です, 今のところ大丈夫です, 本当に大丈夫です, 特にありません, 今は特にありません, 十分です, スープだけで十分です,
+          これで十分です, お気持ちだけで十分です, お気持ちだけいただきます, 食べ物はあるので大丈夫です, 薬もあるので大丈夫です, 昨日買ってきたので大丈夫です,
+          飲み物もあるので大丈夫です, 大丈夫です。ありがとうございます, 大丈夫です、ありがとうございます, 今は大丈夫です。ありがとうございます,
+          特にありません。ありがとうございます, 大丈夫です。お気持ちだけいただきます, 気持ちだけで十分です, 特にないです, 今は特にないです,
+          大丈夫です。気持ちだけで十分です, 大丈夫です。スープだけで十分です, 大丈夫です。これで十分です]
+    branches:
+      - accept:
+          - prefix: [スポーツドリンク, ポカリ, 飲み物, 水, お水, お茶, ゼリー, ヨーグルト, プリン, バナナ, りんご, アイス, のど飴, パン, 牛乳, 果物, おかゆ,
+              スポーツドリンクとゼリー, ゼリーとスポーツドリンク, スポーツドリンクとヨーグルト, ヨーグルトとスポーツドリンク, ゼリーとヨーグルト, ヨーグルトとゼリー,
+              水とゼリー, ゼリーと水, スポーツドリンクとのど飴, のど飴とスポーツドリンク,
+              じゃあ、スポーツドリンク, じゃあ、飲み物, じゃあ、水, じゃあ、お水, じゃあ、お茶, じゃあ、ゼリー, じゃあ、ヨーグルト, じゃあ、プリン, じゃあ、バナナ,
+              じゃあ、りんご, じゃあ、アイス, じゃあ、のど飴, じゃあ、パン, じゃあ、牛乳, じゃあ、果物, じゃあ、おかゆ,
+              じゃあ、スポーツドリンクとゼリー, じゃあ、ゼリーとスポーツドリンク, じゃあ、スポーツドリンクとヨーグルト, じゃあ、ヨーグルトとスポーツドリンク,
+              すみません、スポーツドリンク, すみません、ゼリー, すみません、ヨーグルト, すみません、飲み物, すみません、のど飴, すみません、水, すみません、お水,
+              じゃあ、すみません、スポーツドリンク, じゃあ、すみません、ゼリー, じゃあ、すみません、ヨーグルト, じゃあ、すみません、飲み物,
+              すみません、じゃあ、スポーツドリンク, すみません、じゃあ、ゼリー, すみません、じゃあ、ヨーグルト, すみません、じゃあ、飲み物]
+            core: [をお願いできますか, をお願いしてもいいですか, をお願いします, をお願いできませんか, を買ってきてもらえますか, を買ってきてもらえませんか,
+              を買ってきていただけますか, を買ってきていただけませんか, を買ってきてもらってもいいですか, お願いできますか, お願いしてもいいですか,
+              お願いします, を頼んでもいいですか, 買ってきてもらえますか, 買ってきてもらえませんか, 買ってきていただけますか,
+              買ってきていただけませんか, 買ってきてもらってもいいですか]
+        next: offer_yes
+    next: sorry
+
+  offer_yes:
+    type: line
+    speaker: sato
+    text: はい、わかりました。夕方、買い物に行くついでに買ってきて、ドアノブにかけておきますね。
+    source: authored
+    hints:
+      ja: わかりました。夕方、自分の買い物に行く時にいっしょに買って、ドアの取っ手にかけておきます。
+      note: 「〜ついでに」＝何かをする時に、いっしょにほかのこともする。「ドアノブ」＝ドアを開ける時に持つところ。「かけておきます」＝袋をかけておく（あなたが出てこなくてもいいように）。
+      en: Of course. I'm going shopping this evening anyway, so I'll pick it up and hang it on your door.
+    teach: { words: [ついで], grammar: [g-te-oku] }
+    effects: { flags: { sato_shopping: true } }
+    next: sorry
+
+  sorry:
+    type: choice
+    text: 佐藤さんには、いつも助けてもらってばかりだ。
+    source: authored
+    hints:
+      ja: 佐藤さんは、いつもあなたを助けてくれます。気持ちを伝えましょう。
+      note: 「〜てもらってばかり」＝してもらうことが多くて、自分は何も返していない、という気持ち。
+      en: Sato-san is always the one helping me.
+    options:
+      - text: いつもすみません。助けていただいてばかりで……。
+        en: I'm always imposing on you. You're always helping me out...
+        next: otagai_gate
+      - text: 本当に助かります。元気になったら、何かお礼をさせてください。
+        en: This really helps. Please let me do something to thank you when I'm better.
+        next: otagai_gate
+
+  # The お互い様 callback: when 佐藤さん already said it to the player (day2-parcel's sato_offer_yes sets
+  # sato_keeps_parcels; day5-sato-burglary's warm goodbye needs sato ≥ 3), she reminds her; otherwise the plain line.
+  otagai_gate:
+    type: branch
+    if: { flag: sato_keeps_parcels }
+    then: otagai_again
+    else: otagai_gate2
+
+  otagai_gate2:
+    type: branch
+    if: { relationship: sato, gte: 3 }
+    then: otagai_again
+    else: otagai
+
+  otagai_again:
+    type: line
+    speaker: sato
+    text: 何言ってるんですか。前にも言ったでしょう？ 困った時はお互い様ですよ。
+    source: authored
+    hints:
+      ja: そんなこと、気にしないでください。前にも話しましたね。困った時は、助け合うのがあたりまえです。
+      note: 「何言ってるんですか」＝そんなこと言わなくていい、という親しみのある言い方。「お互い様」＝自分も相手も同じ立場なので、助け合うのは当然だということ。
+      en: Oh, don't be silly. I've told you before, haven't I? We all help each other when things are hard.
+    teach: { words: [お互い様] }
+    next: sato_bye
+
+  otagai:
+    type: line
+    speaker: sato
+    text: 困った時はお互い様ですよ。
+    source: tatoeba:1142864
+    hints:
+      ja: 困った時は、助け合うのがあたりまえです。気にしないでください。
+      note: 「お互い様」＝自分も相手も同じ立場なので、助け合うのは当然だということ。
+      en: We all help each other when things are hard.
+    teach: { words: [お互い様] }
+    next: sato_bye
+
+  # A bare はい skips the thanks that closes the visit and is rejected; thanks with スープ／わざわざ／a word for
+  # 山口さん are all accepted.
+  sato_bye:
+    type: input
+    speaker: sato
+    text: じゃあ、私はこれで。お大事にね。
+    source: authored
+    hints:
+      ja: 佐藤さんは帰ります。「お大事に」＝体を大切にしてね。お礼を言いましょう。
+      note: 「私はこれで」＝「私はこれで帰ります」を短くした言い方。「お大事に」と言われたら、「ありがとうございます」とお礼を返します。
+      en: Well, I'll be off. Take care of yourself.
+    teach: { words: [お大事に] }
+    accept:
+      - prefix: ['', はい、, はい。, 本当に, はい、本当に, 本当に、]
+        core: [ありがとうございます, ありがとうございました, どうもありがとうございます, どうもありがとうございました, わざわざありがとうございました, わざわざありがとうございます,
+          スープ、ありがとうございました, スープ、ありがとうございます, スープ、ありがとうございました。いただきます, ありがとうございます。いただきます,
+          ありがとうございました。いただきます, ありがとうございます。スープ、いただきます, ありがとうございました。スープ、いただきます,
+          わざわざすみませんでした, わざわざすみません。ありがとうございました, すみません、ありがとうございました, ありがとうございます。助かりました,
+          ありがとうございました。助かりました, ありがとうございました。山口さんにもよろしくお伝えください, ありがとうございます。山口さんにもよろしくお伝えください,
+          ありがとうございました。山口さんにもよろしく伝えてください, ありがとうございます。佐藤さんも気をつけてください,
+          ありがとうございました。佐藤さんも気をつけてくださいね]
+    next: eat
+
+  eat:
+    type: line
+    text: 部屋に戻って、スープを温めて飲んだ。しょうがの味がして、体がぽかぽかしてきた。
+    source: authored
+    hints:
+      ja: 部屋に入って、スープをあたたかくして、飲みました。しょうがの味がしました。体があたたかくなってきました。
+      note: 「温める」＝あたたかくする（「温まる」は、自分からあたたかくなる）。「ぽかぽか」＝体があたたかくて気持ちいい様子。
+      en: Back inside, I heated up the soup and had it. It tasted of ginger, and I started to feel nice and warm.
+    teach: { words: [温める, ぽかぽか] }
+    next: phone
+
+  phone:
+    type: line
+    text: 食べ終わったころ、スマホが鳴った。母からのLINEだ。
+    source: authored
+    hints:
+      ja: スープを食べたあと、電話が鳴りました。母からメッセージが来ました。
+      note: 「食べ終わる」＝全部食べて、食べることが終わる。「ころ」＝だいたいその時。
+      en: Just as I finished eating, my phone buzzed. A LINE message from Mum.
+    next: mom_msg
+
+  mom_msg:
+    type: line
+    speaker: mama
+    text: 風邪の具合はどう？
+    source: tatoeba:83971
+    hints:
+      ja: 母からメッセージが来ました。風邪はよくなったか、聞いています。
+      note: 「具合」＝体の調子。「〜はどう？」＝「〜はどうですか」の、くだけた言い方。
+      en: How's the cold?
+    teach: { words: [具合] }
+    next: mom_ask
+
+  # The target: 隣の佐藤さんがスープをくれた(よ／の) and friends (いい、くれたスープを食べた). The same with もらった branches
+  # to mom_echo, where 母 says くれた; a bare 食べてるよ／スープ食べた (no giver) branches to mom_what. うん alone is rejected.
+  mom_ask:
+    type: input
+    speaker: mama
+    text: ご飯、ちゃんと食べてる？ 一人だと、作るのも大変でしょう。
+    source: authored
+    hints:
+      ja: ご飯を食べているか、聞いています。佐藤さんのスープのことを伝えましょう。「うん、隣の佐藤さんがスープをくれたよ」。
+      note: 「くれた」＝ほかの人が、自分に物をあげた。あげた人に「が」をつけます（佐藤さんがくれた）。家族には「〜よ」「〜の」の、くだけた言い方で。
+      en: Are you eating properly? It must be hard to cook when you're on your own.
+    accept:
+      - prefix: ['', うん、, うん。, 大丈夫、, 大丈夫だよ。, うん、大丈夫。, 食べてるよ。, うん、食べてるよ。, 食べたよ。, うん、食べたよ。, 今日は, うん、今日は, さっき, うん、さっき,
+          熱は下がってきたよ。, だいぶよくなったよ。]
+        core: [隣の佐藤さんがスープをくれた, 隣の佐藤さんがスープをくれたよ, 隣の佐藤さんがスープをくれたの, 隣の佐藤さんがスープをくれたんだ, 隣の佐藤さんがスープをくれたんだよ, 隣の佐藤さんがスープくれた, 隣の佐藤さんがスープくれたよ, 隣の佐藤さんがスープくれたの,
+          隣の佐藤さんがスープくれたんだ, 隣の佐藤さんが野菜スープをくれた, 隣の佐藤さんが野菜スープをくれたよ, 隣の佐藤さんが野菜スープをくれたの, 隣の佐藤さんが野菜スープをくれたんだ, 隣の佐藤さんがスープを持ってきてくれた, 隣の佐藤さんがスープを持ってきてくれたよ,
+          隣の佐藤さんがスープを持ってきてくれたの, 隣の佐藤さんがスープを持ってきてくれたんだ, 隣の佐藤さんがスープを作ってくれた, 隣の佐藤さんがスープを作ってくれたよ, 隣の佐藤さんがスープを作ってくれたの, 隣の佐藤さんがスープを作ってくれたんだ,
+          隣の佐藤さんが作ってくれたスープを食べた, 隣の佐藤さんが作ってくれたスープを食べたよ, 隣の佐藤さんがくれたスープを食べた, 隣の佐藤さんがくれたスープを食べたよ, 隣の佐藤さんがくれたスープを飲んだ, 隣の佐藤さんがくれたスープを飲んだよ, 佐藤さんがスープをくれた,
+          佐藤さんがスープをくれたよ, 佐藤さんがスープをくれたの, 佐藤さんがスープをくれたんだ, 佐藤さんがスープをくれたんだよ, 佐藤さんがスープくれた, 佐藤さんがスープくれたよ, 佐藤さんがスープくれたの, 佐藤さんがスープくれたんだ, 佐藤さんが野菜スープをくれた,
+          佐藤さんが野菜スープをくれたよ, 佐藤さんが野菜スープをくれたの, 佐藤さんが野菜スープをくれたんだ, 佐藤さんがスープを持ってきてくれた, 佐藤さんがスープを持ってきてくれたよ, 佐藤さんがスープを持ってきてくれたの, 佐藤さんがスープを持ってきてくれたんだ,
+          佐藤さんがスープを作ってくれた, 佐藤さんがスープを作ってくれたよ, 佐藤さんがスープを作ってくれたの, 佐藤さんがスープを作ってくれたんだ, 佐藤さんが作ってくれたスープを食べた, 佐藤さんが作ってくれたスープを食べたよ, 佐藤さんがくれたスープを食べた,
+          佐藤さんがくれたスープを食べたよ, 佐藤さんがくれたスープを飲んだ, 佐藤さんがくれたスープを飲んだよ, お隣の佐藤さんがスープをくれた, お隣の佐藤さんがスープをくれたよ, お隣の佐藤さんがスープをくれたの, お隣の佐藤さんがスープをくれたんだ,
+          お隣の佐藤さんがスープをくれたんだよ, お隣の佐藤さんがスープくれた, お隣の佐藤さんがスープくれたよ, お隣の佐藤さんがスープくれたの, お隣の佐藤さんがスープくれたんだ, お隣の佐藤さんが野菜スープをくれた, お隣の佐藤さんが野菜スープをくれたよ,
+          お隣の佐藤さんが野菜スープをくれたの, お隣の佐藤さんが野菜スープをくれたんだ, お隣の佐藤さんがスープを持ってきてくれた, お隣の佐藤さんがスープを持ってきてくれたよ, お隣の佐藤さんがスープを持ってきてくれたの, お隣の佐藤さんがスープを持ってきてくれたんだ,
+          お隣の佐藤さんがスープを作ってくれた, お隣の佐藤さんがスープを作ってくれたよ, お隣の佐藤さんがスープを作ってくれたの, お隣の佐藤さんがスープを作ってくれたんだ, お隣の佐藤さんが作ってくれたスープを食べた, お隣の佐藤さんが作ってくれたスープを食べたよ,
+          お隣の佐藤さんがくれたスープを食べた, お隣の佐藤さんがくれたスープを食べたよ, お隣の佐藤さんがくれたスープを飲んだ, お隣の佐藤さんがくれたスープを飲んだよ, 隣の人がスープをくれた, 隣の人がスープをくれたよ, 隣の人がスープをくれたの, 隣の人がスープをくれたんだ,
+          隣の人がスープをくれたんだよ, 隣の人がスープくれた, 隣の人がスープくれたよ, 隣の人がスープくれたの, 隣の人がスープくれたんだ, 隣の人が野菜スープをくれた, 隣の人が野菜スープをくれたよ, 隣の人が野菜スープをくれたの, 隣の人が野菜スープをくれたんだ,
+          隣の人がスープを持ってきてくれた, 隣の人がスープを持ってきてくれたよ, 隣の人がスープを持ってきてくれたの, 隣の人がスープを持ってきてくれたんだ, 隣の人がスープを作ってくれた, 隣の人がスープを作ってくれたよ, 隣の人がスープを作ってくれたの,
+          隣の人がスープを作ってくれたんだ, 隣の人が作ってくれたスープを食べた, 隣の人が作ってくれたスープを食べたよ, 隣の人がくれたスープを食べた, 隣の人がくれたスープを食べたよ, 隣の人がくれたスープを飲んだ, 隣の人がくれたスープを飲んだよ, お隣さんがスープをくれた,
+          お隣さんがスープをくれたよ, お隣さんがスープをくれたの, お隣さんがスープをくれたんだ, お隣さんがスープをくれたんだよ, お隣さんがスープくれた, お隣さんがスープくれたよ, お隣さんがスープくれたの, お隣さんがスープくれたんだ, お隣さんが野菜スープをくれた,
+          お隣さんが野菜スープをくれたよ, お隣さんが野菜スープをくれたの, お隣さんが野菜スープをくれたんだ, お隣さんがスープを持ってきてくれた, お隣さんがスープを持ってきてくれたよ, お隣さんがスープを持ってきてくれたの, お隣さんがスープを持ってきてくれたんだ,
+          お隣さんがスープを作ってくれた, お隣さんがスープを作ってくれたよ, お隣さんがスープを作ってくれたの, お隣さんがスープを作ってくれたんだ, お隣さんが作ってくれたスープを食べた, お隣さんが作ってくれたスープを食べたよ, お隣さんがくれたスープを食べた,
+          お隣さんがくれたスープを食べたよ, お隣さんがくれたスープを飲んだ, お隣さんがくれたスープを飲んだよ]
+    branches:
+      - accept:
+          - prefix: ['', うん、, うん。, 大丈夫、, 大丈夫だよ。, 食べてるよ。, うん、食べてるよ。, 食べたよ。, うん、食べたよ。, 今日は, さっき, うん、さっき]
+            core: [隣の佐藤さんにスープをもらった, 隣の佐藤さんにスープをもらったよ, 隣の佐藤さんにスープをもらったの, 隣の佐藤さんにスープをもらったんだ, 隣の佐藤さんにスープもらった, 隣の佐藤さんにスープもらったよ, 隣の佐藤さんに野菜スープをもらった,
+              隣の佐藤さんに野菜スープをもらったよ, 隣の佐藤さんにもらったスープを食べた, 隣の佐藤さんにもらったスープを食べたよ, 隣の佐藤さんにもらったスープを飲んだ, 隣の佐藤さんにもらったスープを飲んだよ, 佐藤さんにスープをもらった, 佐藤さんにスープをもらったよ,
+              佐藤さんにスープをもらったの, 佐藤さんにスープをもらったんだ, 佐藤さんにスープもらった, 佐藤さんにスープもらったよ, 佐藤さんに野菜スープをもらった, 佐藤さんに野菜スープをもらったよ, 佐藤さんにもらったスープを食べた, 佐藤さんにもらったスープを食べたよ,
+              佐藤さんにもらったスープを飲んだ, 佐藤さんにもらったスープを飲んだよ, お隣の佐藤さんにスープをもらった, お隣の佐藤さんにスープをもらったよ, お隣の佐藤さんにスープをもらったの, お隣の佐藤さんにスープをもらったんだ, お隣の佐藤さんにスープもらった,
+              お隣の佐藤さんにスープもらったよ, お隣の佐藤さんに野菜スープをもらった, お隣の佐藤さんに野菜スープをもらったよ, お隣の佐藤さんにもらったスープを食べた, お隣の佐藤さんにもらったスープを食べたよ, お隣の佐藤さんにもらったスープを飲んだ,
+              お隣の佐藤さんにもらったスープを飲んだよ, 隣の人にスープをもらった, 隣の人にスープをもらったよ, 隣の人にスープをもらったの, 隣の人にスープをもらったんだ, 隣の人にスープもらった, 隣の人にスープもらったよ, 隣の人に野菜スープをもらった,
+              隣の人に野菜スープをもらったよ, 隣の人にもらったスープを食べた, 隣の人にもらったスープを食べたよ, 隣の人にもらったスープを飲んだ, 隣の人にもらったスープを飲んだよ, お隣さんにスープをもらった, お隣さんにスープをもらったよ, お隣さんにスープをもらったの,
+              お隣さんにスープをもらったんだ, お隣さんにスープもらった, お隣さんにスープもらったよ, お隣さんに野菜スープをもらった, お隣さんに野菜スープをもらったよ, お隣さんにもらったスープを食べた, お隣さんにもらったスープを食べたよ, お隣さんにもらったスープを飲んだ,
+              お隣さんにもらったスープを飲んだよ]
+        next: mom_echo
+      - accept:
+          - prefix: ['', うん、, うん。, 大丈夫、, うん、大丈夫。, 大丈夫だよ。]
+            core: [食べてるよ, 食べてる, 食べたよ, ちゃんと食べてるよ, ちゃんと食べたよ, さっき食べたよ, スープを食べたよ, スープ食べたよ, 野菜スープを食べたよ,
+              スープを飲んだよ, スープ飲んだよ, さっきスープを飲んだよ, 食べてるから大丈夫, 食べてるから大丈夫だよ, 大丈夫だよ]
+        next: mom_what
+    next: mom_end
+
+  # She ate but didn't say who made it: 母 asks, and the answer is the target (くれた); もらった counts too.
+  mom_what:
+    type: input
+    speaker: mama
+    text: そう、よかった。何を食べたの？ 自分で作ったの？
+    source: authored
+    hints:
+      ja: 何を食べたか、自分で作ったか、聞いています。「ううん、隣の佐藤さんがスープをくれたの」と答えましょう。
+      note: 「ううん」＝「いいえ」のくだけた言い方。「〜がくれた」＝ほかの人が自分に物をあげた。
+      en: Oh good. What did you have? Did you make it yourself?
+    accept:
+      - prefix: ['', ううん、, ううん。, いや、, 違うよ、, ううん、違うよ。, スープ。, スープだよ。, ううん、スープ。, 野菜スープ。, ううん、自分じゃないよ。]
+        core: [隣の佐藤さんがくれた, 隣の佐藤さんがくれたよ, 隣の佐藤さんがくれたの, 隣の佐藤さんがくれたんだ, 隣の佐藤さんが作ってくれた, 隣の佐藤さんが作ってくれたよ, 隣の佐藤さんが作ってくれたの, 隣の佐藤さんが作ってくれたんだ, 隣の佐藤さんが持ってきてくれた,
+          隣の佐藤さんが持ってきてくれたよ, 隣の佐藤さんが持ってきてくれたの, 隣の佐藤さんが持ってきてくれたんだ, 隣の佐藤さんにもらった, 隣の佐藤さんにもらったよ, 隣の佐藤さんにもらったの, 隣の佐藤さんにもらったんだ, 隣の佐藤さんがスープをくれた,
+          隣の佐藤さんがスープをくれたよ, 隣の佐藤さんがスープをくれたの, 隣の佐藤さんがスープをくれたんだ, 隣の佐藤さんにスープをもらった, 隣の佐藤さんにスープをもらったよ, 隣の佐藤さんにスープをもらったの, 佐藤さんがくれた, 佐藤さんがくれたよ, 佐藤さんがくれたの,
+          佐藤さんがくれたんだ, 佐藤さんが作ってくれた, 佐藤さんが作ってくれたよ, 佐藤さんが作ってくれたの, 佐藤さんが作ってくれたんだ, 佐藤さんが持ってきてくれた, 佐藤さんが持ってきてくれたよ, 佐藤さんが持ってきてくれたの, 佐藤さんが持ってきてくれたんだ,
+          佐藤さんにもらった, 佐藤さんにもらったよ, 佐藤さんにもらったの, 佐藤さんにもらったんだ, 佐藤さんがスープをくれた, 佐藤さんがスープをくれたよ, 佐藤さんがスープをくれたの, 佐藤さんがスープをくれたんだ, 佐藤さんにスープをもらった, 佐藤さんにスープをもらったよ,
+          佐藤さんにスープをもらったの, お隣の佐藤さんがくれた, お隣の佐藤さんがくれたよ, お隣の佐藤さんがくれたの, お隣の佐藤さんがくれたんだ, お隣の佐藤さんが作ってくれた, お隣の佐藤さんが作ってくれたよ, お隣の佐藤さんが作ってくれたの, お隣の佐藤さんが作ってくれたんだ,
+          お隣の佐藤さんが持ってきてくれた, お隣の佐藤さんが持ってきてくれたよ, お隣の佐藤さんが持ってきてくれたの, お隣の佐藤さんが持ってきてくれたんだ, お隣の佐藤さんにもらった, お隣の佐藤さんにもらったよ, お隣の佐藤さんにもらったの, お隣の佐藤さんにもらったんだ,
+          お隣の佐藤さんがスープをくれた, お隣の佐藤さんがスープをくれたよ, お隣の佐藤さんがスープをくれたの, お隣の佐藤さんがスープをくれたんだ, お隣の佐藤さんにスープをもらった, お隣の佐藤さんにスープをもらったよ, お隣の佐藤さんにスープをもらったの, 隣の人がくれた,
+          隣の人がくれたよ, 隣の人がくれたの, 隣の人がくれたんだ, 隣の人が作ってくれた, 隣の人が作ってくれたよ, 隣の人が作ってくれたの, 隣の人が作ってくれたんだ, 隣の人が持ってきてくれた, 隣の人が持ってきてくれたよ, 隣の人が持ってきてくれたの,
+          隣の人が持ってきてくれたんだ, 隣の人にもらった, 隣の人にもらったよ, 隣の人にもらったの, 隣の人にもらったんだ, 隣の人がスープをくれた, 隣の人がスープをくれたよ, 隣の人がスープをくれたの, 隣の人がスープをくれたんだ, 隣の人にスープをもらった,
+          隣の人にスープをもらったよ, 隣の人にスープをもらったの, お隣さんがくれた, お隣さんがくれたよ, お隣さんがくれたの, お隣さんがくれたんだ, お隣さんが作ってくれた, お隣さんが作ってくれたよ, お隣さんが作ってくれたの, お隣さんが作ってくれたんだ,
+          お隣さんが持ってきてくれた, お隣さんが持ってきてくれたよ, お隣さんが持ってきてくれたの, お隣さんが持ってきてくれたんだ, お隣さんにもらった, お隣さんにもらったよ, お隣さんにもらったの, お隣さんにもらったんだ, お隣さんがスープをくれた,
+          お隣さんがスープをくれたよ, お隣さんがスープをくれたの, お隣さんがスープをくれたんだ, お隣さんにスープをもらった, お隣さんにスープをもらったよ, お隣さんにスープをもらったの]
+    next: mom_end
+
+  mom_echo:
+    type: line
+    speaker: mama
+    text: あら、佐藤さんがスープをくれたのね。
+    source: authored
+    hints:
+      ja: 佐藤さんからスープをもらったんですね、と母が言っています。
+      note: 「佐藤さんがくれた」＝「佐藤さんにもらった」と同じこと。くれた人に「が」、もらった人から見ると「に」をつけます。
+      en: Oh, Sato-san gave you some soup?
+    teach: { grammar: [g-kureru] }
+    next: mom_end
+
+  mom_end:
+    type: line
+    speaker: mama
+    text: よかったわね。優しいお隣さんで。元気になったら、ちゃんとお礼しなさいね。
+    source: authored
+    hints:
+      ja: いいお隣さんがいて、よかったです。よくなったら、佐藤さんにありがとうの気持ちを伝えてね。
+      note: 「お隣さん」＝となりに住んでいる人（親しみのある言い方）。「お礼する」＝ありがとうの気持ちを、言葉や物で伝える。「〜なさいね」＝母が子に言う、やさしい命令。
+      en: How nice — you've got a kind neighbour. Make sure you thank her properly once you're better.
+    teach: { words: [お礼] }
+    next: closing
+
+  closing:
+    type: line
+    text: 佐藤さんがくれたスープの容器を洗いながら、考えた。元気になったら、佐藤さんにも山口さんにも、何か持っていこう。
+    source: authored
+    hints:
+      ja: 佐藤さんのスープの入れ物を洗っています。よくなったら、二人に何かあげようと思いました。
+      note: 「〜ながら」＝二つのことをいっしょにする。「持っていこう」＝持っていくと、自分で決める形。
+      en: Washing up the container from Sato-san's soup, I thought it over. Once I'm better, I'll take something round to both Sato-san and Yamaguchi-san.
+    teach: { grammar: [g-kureru] }
+    next: done
+
+  done:
+    type: end
