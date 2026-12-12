@@ -68,6 +68,19 @@ describe('matchAnswer with leading fillers', () => {
   })
 })
 
+describe('matchAnswer long-vowel mark', () => {
+  const a = (raw: string): AcceptedAnswer => ({ raw, norm: normalizeAnswer(raw), readingNorm: normalizeAnswer(raw) })
+  it('keeps ー in katakana words', () => {
+    expect(matchAnswer('ビール', [a('ビル')])).toBe(false)
+    expect(matchAnswer('ケーキ', [a('ケキ')])).toBe(false)
+  })
+  it('うーん is not うん', () => {
+    expect(matchAnswer('うーん', [a('うん')])).toBe(false)
+    expect(matchAnswer('うーん、ちょっとだるい', [a('うん、ちょっとだるい')])).toBe(false)
+  })
+  it('still drops ー after hiragana', () => expect(matchAnswer('お願いしまーす', [a('お願いします')])).toBe(true))
+})
+
 describe('numberToKana', () => {
   const cases: [number, string][] = [
     [0, 'ぜろ'], [10, 'じゅう'], [430, 'よんひゃくさんじゅう'], [300, 'さんびゃく'], [600, 'ろっぴゃく'], [800, 'はっぴゃく'],

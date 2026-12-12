@@ -104,17 +104,18 @@ function strippedRemainders(n: string): string[] {
 
 /**
  * Exact match first; when nothing matches, retry with leading fillers stripped (あ、 えっと、 じゃあ、 すみません、),
- * and with the long-vowel mark dropped (お願いしまーす). Only ever adds acceptances.
+ * and with a long-vowel mark after hiragana dropped (お願いしまーす). Only ever adds acceptances.
  */
 export function matchAnswer(input: string, accepted: AcceptedAnswer[]): boolean {
   const n = normalizeAnswer(input)
   if (!n) return false
   if (matchNormalized(n, accepted)) return true
-  const bases = [n, ...strippedRemainders(n)]
-  for (const b of bases) {
-    if (b !== n && matchNormalized(b, accepted)) return true
-    const noMark = b.replace(/ー/g, '')
-    if (noMark && noMark !== b && matchNormalized(noMark, accepted)) return true
+  for (const r of strippedRemainders(n)) if (matchNormalized(r, accepted)) return true
+  // ー after a hiragana in the raw input (しまーす), never after katakana (ビール) or う (うーん)
+  const nm = normalizeAnswer(input.normalize('NFKC').replace(/(?<=[ぁ-ゖ])(?<!う)ー+/g, ''))
+  if (nm && nm !== n) {
+    if (matchNormalized(nm, accepted)) return true
+    for (const r of strippedRemainders(nm)) if (matchNormalized(r, accepted)) return true
   }
   return false
 }
