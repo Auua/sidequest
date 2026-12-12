@@ -56,7 +56,7 @@ describe('day12-sato-soup playthrough', () => {
       expect(r.submit('今は大丈夫です。ありがとうございます')).toEqual({ correct: true })
     })
     step('sorry', () => r.choose(0))
-    step('otagai', () => r.advance()) // fresh state: no sato_keeps_parcels, sato 1 (from the thank-you) → the plain line
+    step('otagai', () => r.advance()) // fresh state: no sato_keeps_parcels, sato 0 → the plain line
     step('sato_bye', () => {
       expect(r.submit('はい')).toEqual({ correct: false })
       expect(r.submit('ありがとうございます')).toEqual({ correct: true })
@@ -117,6 +117,23 @@ describe('day12-sato-soup playthrough', () => {
     expect(via(fresh())).toBe('otagai')
   })
 
+  it('a sato-2 player who thanks warmly still hears the plain お互い様 line (the visit +1 comes after the gate)', () => {
+    const r = start('receive', fresh({}, { sato: 2 }))
+    r.choose(0)
+    expect(nodeOf(r)).toBe('receive_ok')
+    r.advance()
+    expect(r.submit('少し下がりました')).toEqual({ correct: true })
+    r.advance()
+    expect(r.submit('大丈夫です')).toEqual({ correct: true })
+    expect(nodeOf(r)).toBe('sorry')
+    r.choose(0)
+    expect(nodeOf(r)).toBe('otagai')
+    expect(r.state.relationships.sato).toBe(2)
+    r.advance()
+    expect(r.submit('ありがとうございます')).toEqual({ correct: true })
+    expect(r.state.relationships.sato).toBe(3)
+  })
+
   it('asking for shopping sets sato_shopping and rejoins at sorry', () => {
     const r = start('offer')
     expect(r.submit('スポーツドリンクをお願いできますか')).toEqual({ correct: true })
@@ -144,7 +161,14 @@ describe('day12-sato-soup playthrough', () => {
   it.each([
     ['fever', '３７．４度です'],
     ['fever', 'おかげさまで、だいぶ下がりました'],
-    ['fever', 'ええ、少し'],
+    ['fever', '３７．４度に下がりました'],
+    ['fever', '少し下がりましたが、まだだるいです'],
+    ['offer', 'じゃあ、お言葉に甘えて、スポーツドリンクをお願いできますか'],
+    ['offer', 'ヨーグルトとスポーツドリンクとゼリーをお願いします'],
+    ['offer', '昨日薬局で買ったので大丈夫です'],
+    ['sato_bye', 'ありがとうございました。容器は今度返します'],
+    ['mom_ask', 'うん、隣の佐藤さんがスープをくれたから大丈夫'],
+    ['mom_what', 'ううん、隣の佐藤さんがスープを持ってきてくれたんだよ'],
     ['offer', '大丈夫です'],
     ['offer', 'ありがとうございます。でも、スープだけで十分です'],
     ['offer', 'お気持ちだけいただきます'],
@@ -159,6 +183,7 @@ describe('day12-sato-soup playthrough', () => {
 
   it.each([
     ['fever', 'はい'],
+    ['fever', 'はい、少し'], // skips the 下がる being drilled
     ['offer', 'はい'],
     ['offer', 'お願いします'], // names nothing to buy
     ['sato_bye', 'はい'],
