@@ -121,6 +121,8 @@ describe('day13-konbini-bills playthrough', () => {
     ['mom_ask', 'うん、ちゃんと食べてるよ', 'mom_echo', 'ask_back'],
     ['mom_ask', 'もう大丈夫だよ', 'mom_echo', 'ask_back'],
     ['mom_ask', '平気だよ', 'mom_echo', 'ask_back'],
+    ['mom_ask', 'うん、下がったよ', 'mom_echo', 'ask_back'],
+    ['mom_ask', 'うん、もう外に出られるよ', 'mom_echo', 'ask_back'],
   ])('%s: %s goes to %s, then %s', (id, answer, node, after) => {
     const r = start(id)
     expect(r.submit(answer)).toEqual({ correct: true })
@@ -161,6 +163,7 @@ describe('day13-konbini-bills playthrough', () => {
     ['smalltalk', 'ええ、そうなんです'],
     ['ask_pay', 'これの支払いをお願いできますか'],
     ['mom_ask', 'もう外に出られるようになったよ'],
+    ['mom_ask', '熱も下がったし、外にも出られるようになったよ'],
     ['mom_ask', '咳はまだ出るけど、ご飯も食べられるようになったよ'],
     ['mom_ask', 'うん、普通に食べられるようになったよ'],
     ['mom_ask', '熱は下がったよ。ご飯も食べられるようになったよ'],

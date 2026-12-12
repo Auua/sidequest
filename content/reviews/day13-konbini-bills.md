@@ -30,3 +30,8 @@ Findings are suggestions only; each one is decided under **Decisions** below (re
 - I3: the smalltalk grid split: "better now" answers (anchor &better) × leads; cold-answer + でも leads × &better; おかげさまで × &better only; bare cold answers as their own grid; better-now + thanks. おかげさまで、風邪です and the doubled answers are rejected now (tested).
 - I4: mom_echo → 〜食べられるようになったなら、もう一安心ね (note and en updated).
 - M1: smalltalk → お風邪ですか？ 大丈夫ですか？ (note explains お風邪). M2: doc → ※この払込票をコンビニエンスストアのレジにお持ちください。／※バーコード部分を折り曲げたり、汚したりしないでください。 (hints updated). M3: new node azukari (五千円、お預かりします) before the stamp; receipt → 20円のお返しです。こちらが受領証になります…; note mentions こちら、お控えになります. M4: g-you-ni-naru note: change "少しずつでも、ある日からでも" with 来月から、スマホで払えるようになります; わかる／見える／聞こえる take ようになる directly. M5: 二日ぶりに外に出た (二日 read ふつか by readings:).
+
+### Edits after the re-review (2026-12-12, fix round 2, no new Gemini run)
+- N1: mom_ask main also takes 熱も下がったし、外にも出られるようになったよ; the branch (→ mom_echo) takes 下がったよ, 起きてても平気, 今外にいるよ, もう外に出られるよ, 今コンビニ行くとこ (with 大丈夫だよ。／下がったよ。 leads). Probed with the real dictionary; うん、下がったよ → mom_echo pinned in the test.
+- N2: mom_echo → そう、よかった。熱が下がって、起きていられるようになったなら、もう一安心ね。 (no ご飯; note and en updated).
+- N3: phone → おとといから、ずっと体調を気にしてくれている (母 has known since day 11).

@@ -4,7 +4,7 @@
 # shady path is icy (the news). Near the konbini 母 LINEs, following on from day12-sato-soup (meals and 佐藤さん's soup were
 # day 12's topics, so not asked again): もう熱下がった？ 起きてて大丈夫なの？ (casual questions with particles dropped). She
 # answers (typed: うん、熱も下がって、外に出られるようになったよ／ご飯も食べられるようになったよ; a plain "the fever's down / I'm
-# OK" branches to mom_echo, where 母 says 食べられるようになったなら; the main path gets 母 guessing 佐藤さんのスープが効いた).
+# OK" branches to mom_echo, where 母 says 起きていられるようになったなら; the main path gets 母 guessing 佐藤さんのスープが効いた).
 # She asks back with a casual question (choice: snow there? / has Dad had the sake? (お正月まで我慢) / no colds?) and 母 signs
 # off (治りかけが肝心). At the konbini door she has a mask in her pocket (choice): putting it on is right; "no fever now, so
 # skip the mask" is the etiquette slip (咳エチケット; door_again then offers only the two mask options). She ordered a 加湿器
@@ -19,7 +19,7 @@
 # to walk home slowly.
 # Grammar picked with `npm run vault-suggest` (the brief's target and carry-over):
 #   g-you-ni-naru (V(potentiaali/普通形)ようになります, shaky in the vault; new note, linked): 食べられるようになった
-#     (recover), 食べられるようになったなら (mom_echo), 外に出られるようになって (clerk_reply); typed by the player in mom_ask
+#     (recover), 起きていられるようになったなら (mom_echo), 外に出られるようになって (clerk_reply); typed by the player in mom_ask
 #     (the drilled form) and smalltalk (accepted, hinted).
 #   g-futsuu-gimon (carried over from day3-family-line / day7-mama-line): 母's もう熱下がった？ 起きてて大丈夫なの？
 #     (mom_ask) and her own casual questions (ask_back: 雪降った？ お酒もう飲んだ？ 風邪ひいてない？).
@@ -114,18 +114,18 @@ nodes:
 
   phone:
     type: line
-    text: コンビニの近くまで来た時、スマホが鳴った。母からのLINEだ。きのうから、ずっと体調を気にしてくれている。
+    text: コンビニの近くまで来た時、スマホが鳴った。母からのLINEだ。おとといから、ずっと体調を気にしてくれている。
     source: authored
     hints:
-      ja: コンビニの近くで、スマホの音が鳴りました。母からメッセージが来ました。母は、きのうから体のことを心配しています。
+      ja: コンビニの近くで、スマホの音が鳴りました。母からメッセージが来ました。母は、おとといから体のことを心配しています。
       note: 「鳴る」＝音が出る。「体調」＝体の調子。「気にしてくれる」＝（わたしのために）心配してくれる。
-      en: When I was nearly at the konbini, my phone went off. A LINE message from Mum. She's been worrying about how I'm feeling since yesterday.
+      en: When I was nearly at the konbini, my phone went off. A LINE message from Mum. She's been worrying about how I'm feeling since the day before yesterday.
     teach: { words: [体調] }
     next: mom_ask
 
   # Follows day12-sato-soup (母 asked about meals and the soup then). The target: 外に出られるようになったよ／ご飯も食べられる
   # ようになったよ (with うん／熱は下がったよ／咳はまだ出るけど in front, also 食べれる). A plain answer (熱は下がったよ, もう大丈夫だよ,
-  # ご飯も食べられてるよ…) branches to mom_echo, where 母 says 食べられるようになったなら. Rejected: うん alone (tested).
+  # ご飯も食べられてるよ…) branches to mom_echo, where 母 says 起きていられるようになったなら. Rejected: うん alone (tested).
   mom_ask:
     type: input
     speaker: mama
@@ -148,19 +148,20 @@ nodes:
           食べられるようになったから大丈夫, ご飯も食べられるようになったから大丈夫だよ, ご飯も食べられるようになったから大丈夫,
           きのうからご飯食べられるようになったよ, 食べれるようになったよ, ご飯も食べれるようになったよ,
           もうご飯も食べられるようになったよ, 熱も下がって、ご飯も食べられるようになったよ, 熱が下がって、ご飯も食べられるようになったよ,
-          熱も下がったし、ご飯も食べられるようになったよ, 熱は下がって、ご飯も食べられるようになったよ, 起きられるようになったよ,
+          熱も下がったし、ご飯も食べられるようになったよ, 熱も下がったし、外にも出られるようになったよ, 熱は下がって、ご飯も食べられるようになったよ, 起きられるようになったよ,
           もう起きられるようになったよ]
       - 大丈夫だよ、ご飯も食べられるようになったし
       - うん、大丈夫だよ、ご飯も食べられるようになったし
       - 大丈夫だよ、外にも出られるようになったし
     branches:
       - accept:
-          - prefix: ['', うん、, 大丈夫、, 熱は下がったよ。, 熱も下がったよ。, うん、熱は下がったよ。, 咳はまだ出るけど、, うん、咳はまだ出るけど、, 咳はまだちょっと出るけど、]
+          - prefix: ['', うん、, 大丈夫、, 大丈夫だよ。, 下がったよ。, 熱は下がったよ。, 熱も下がったよ。, うん、熱は下がったよ。, 咳はまだ出るけど、, うん、咳はまだ出るけど、, 咳はまだちょっと出るけど、]
             core: [熱は下がったよ, 熱も下がったよ, 熱下がったよ, 熱は下がった, 熱はもうないよ, もう熱もないよ, もう大丈夫だよ, 大丈夫だよ, 大丈夫,
               もう大丈夫, だいぶ良くなったよ, だいぶ良くなった, 良くなったよ, だいぶいいよ, 元気になったよ, もう元気だよ, もう元気, 元気だよ, 元気,
               平気, もう平気, 平気だよ, もう平気だよ, 心配しないで, ご飯も食べてるよ, ちゃんと食べてるよ, ご飯も食べられてるよ, ご飯も食べれてるよ,
               熱は下がったし、ご飯も食べれてるよ, 熱は下がったし、ご飯も食べられてるよ, 熱も下がって、ご飯も食べてるよ, 起きてても大丈夫だよ,
-              起きてて大丈夫だよ, 食べてるよ, 食べてる, ちゃんと食べてる, ご飯食べてるよ, ご飯もちゃんと食べてるよ, 普通に食べてるよ]
+              起きてて大丈夫だよ, 下がったよ, もう下がったよ, 起きてても平気, もう起きてても平気, 起きてても平気だよ, 今外にいるよ,
+              外に出られるよ, もう外に出られるよ, 今コンビニに行くところ, 今コンビニ行くとこ, 今コンビニに行くとこだよ, 食べてるよ, 食べてる, ちゃんと食べてる, ご飯食べてるよ, ご飯もちゃんと食べてるよ, 普通に食べてるよ]
         next: mom_echo
     next: mom_good
 
@@ -178,12 +179,12 @@ nodes:
   mom_echo:
     type: line
     speaker: mama
-    text: そう、よかった。熱が下がって、ご飯も普通に食べられるようになったなら、もう一安心ね。
+    text: そう、よかった。熱が下がって、起きていられるようになったなら、もう一安心ね。
     source: authored
     hints:
-      ja: よかったです。熱がなくて、ご飯も前のように食べられるなら、もう安心です。
-      note: 「食べられるようになったなら」＝食べられるように変わったのなら。「一安心」＝心配が少しなくなって、ほっとすること。
-      en: Oh, good. If your fever's down and you can eat normally again, I can stop worrying.
+      ja: よかったです。熱がなくて、もうずっと寝ていなくてもいいなら、安心です。
+      note: 「起きていられるようになったなら」＝（寝ていなくても）起きていられるように変わったのなら。「いられる」は「いる」の可能形。「一安心」＝心配が少しなくなって、ほっとすること。
+      en: Oh, good. If your fever's down and you can stay up now, I can stop worrying.
     teach: { grammar: [g-you-ni-naru] }
     next: ask_back
 
