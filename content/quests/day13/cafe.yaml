@@ -1,0 +1,574 @@
+# Day 13, 昼 at the 駅前のカフェ (Saturday 12 December, after day13-konbini-bills; the 初雪 news). On the way back from
+# the konbini she drops in at the station cafe on her own: the first time she has sat down somewhere since the cold. It is
+# a self-service cafe (order and pay at the counter, take the drink, return the tray). In the queue she reads the menu
+# (document: ブレンドコーヒー／カフェラテ／紅茶, each ホット・アイス, S／M／L) and overhears the couple in front deciding
+# (何にする？ え、アイス？ 寒くない？ ゆうべ雪降ったのに。 店の中暖かいし、平気。 席空いてる？: the carry grammar). She
+# orders (typed). The 店員 asks only what she left out: a drink alone → ホットとアイス、どちらになさいますか？ (typed) →
+# サイズは…？ (typed); a drink with ホット／アイス skips the first question; a full order (drink, temperature and size)
+# skips both. アイス is accepted everywhere (iced_a / iced_b set the local flag cafe_iced, so the handover line says
+# ストロー instead of 熱いので). 店内でお召し上がりですか？ (typed: 店内で／はい／ここで飲みます…; 持ち帰りで branches to
+# takeout_change, where she sees a free window seat and changes her mind). She pays with her 交通系IC card (paying by
+# card is easy, no coins) or a 千円札 (choice). She gets the drink, sits by the window, takes the mask off, and watches
+# last night's snow melt; two days ago she could hardly get up, now she can come to a cafe on her own
+# (来られるようになった, an untaught echo of 18a's target). Leaving, the 返却口 (choice): leaving the tray and cup on the
+# table is the etiquette slip at a self-service cafe; leave_again offers only the two return options. Outside, the snow in
+# the sun has melted; back to work on Monday (day12-slack), so she heads home early to rest.
+# Grammar picked with `npm run vault-suggest` (the brief's carry; 18a has the ようになります target):
+#   g-futsuu-gimon (carried over from day3-family-line, day7-mama-line, day13-konbini-bills): the couple's 何にする？,
+#     寒くない？, 雪降った (が dropped), 店の中暖かいし (は dropped), 席空いてる？ (q_her, q_him).
+#   g-you-ni-naru appears once (relax: 来られるようになった) but is not taught again here (18a taught it this morning).
+# Carried over (taught again): 寄る (day6-train, same sense pin), 並ぶ (day1/day4…), 注文 (day1-super…), 会計 (day3-ramen…).
+# Registers: 店員 接客敬語 (ご注文をどうぞ, どちらになさいますか, お召し上がりですか, お預かりいたします); the player polite
+#   to the 店員; the couple casual (彼女: 私, ね; 彼: 俺). Player's own thoughts plain.
+# Reads: no flags from earlier quests. Sets: cafe_iced (local only, read by the recv branch in this quest).
+# Profiles: all (no gendered wording for the player).
+# Etiquette point: at self-service cafes most customers take the tray and cup to the 返却口; at cafes where staff bring
+#   the order to the table, leaving them is usually fine (hedged).
+# Accepted orders: every drink × ホット／アイス × S／M／L the menu shows (R: every menu combination orderable), as a
+#   drink alone, with the temperature, or as a full order, plus the usual endings (ください／お願いします／で／にします…).
+# validate warnings kept: 330円／380円／430円／480円 (merged by readings: so each price reads as one word; no JMdict
+#   entries for amounts), S／M／L (sizes; read えす／えむ／える by readings:), compounds in accepted orders (ホットラテ,
+#   アイスブレンド, ラテホット…: no single JMdict entry; matched by reading), 交通系 and IC (pay; read こうつうけい／あいしー,
+#   as in day13-konbini-bills), お待ち and お気 (kuromoji makes one noun token; as in day1-konbini) and 来られる (merged by
+#   readings: こられる, as in day5-bonenkai-signup). Furigana is correct for all of them (checked in the export).
+id: day13-cafe
+title: 昼・駅前のカフェ
+review: ai-checked
+start: arrive
+readings:
+  窓際: まどぎわ
+  返却口: へんきゃくぐち
+  店内: てんない
+  一口: ひとくち
+  千円札: せんえんさつ
+  交通系: こうつうけい
+  IC: あいしー
+  S: えす
+  M: えむ
+  L: える
+  330円: さんびゃくさんじゅうえん
+  380円: さんびゃくはちじゅうえん
+  430円: よんひゃくさんじゅうえん
+  480円: よんひゃくはちじゅうえん
+  二人: ふたり            # read ににん otherwise
+  一人: ひとり            # read いちにん otherwise
+  間: あいだ              # 待っている間に (read ま otherwise)
+  日: ひ                  # 日に当たって (read にち otherwise)
+  来られる: こられる      # 来られるようになった: read きたられる otherwise (as in day5-bonenkai-signup)
+senses:
+  寄る: { id: 1219680, sense: 3 }      # カフェに寄った: "to stop by (on the way)", as in day6-train
+  アイス: { id: 1013970, sense: 4 }    # "cold; iced (iced tea, iced coffee)", not "ice"
+  平気: { id: 1507180, sense: 2 }      # 平気: "all right; fine", not "calm, composed"
+  会計: { id: 1198430, sense: 2 }      # お会計: "bill, check", as in day1-konbini
+  返却口: { id: 2648270, sense: 2 }    # "tray return station", not the coin slot of a vending machine
+nodes:
+  arrive:
+    type: line
+    text: コンビニの帰りに、駅前のカフェに寄った。熱が出てから、どこかに座ってゆっくりするのは初めてだ。
+    source: authored
+    hints:
+      ja: コンビニから帰る時、駅の前のカフェに入りました。熱が出てから、外でゆっくり座るのは今日が初めてです。
+      note: 「〜の帰りに」＝〜から帰る途中で。「寄る」＝どこかへ行く途中で、ちょっと入る。
+      en: On the way back from the konbini, I stopped by the cafe in front of the station. It's the first time I've sat down somewhere and relaxed since the fever started.
+    teach: { words: [寄る] }
+    next: line_up
+
+  line_up:
+    type: line
+    text: 店の中は暖かい。レジの前には二人並んでいて、カウンターにメニューが置いてある。待っている間に見ておこう。
+    source: authored
+    hints:
+      ja: 店の中は寒くありません。レジの前で、二人が待っています。メニューがあるので、今のうちに見ます。
+      note: 「並ぶ」＝順番を待って、列を作る。「置いてある」＝だれかが置いて、そのままになっている。「〜ておこう」＝あとのために、今しておく。
+      en: It's warm inside. Two people are queuing at the register, and there's a menu on the counter. I'll look at it while I wait.
+    teach: { words: [並ぶ] }
+    next: menu
+
+  menu:
+    type: line
+    style: document
+    text: |-
+      【ドリンクメニュー】　S／M／L
+      ブレンドコーヒー（ホット・アイス）　330円／380円／430円
+      カフェラテ（ホット・アイス）　380円／430円／480円
+      紅茶（ホット・アイス）　330円／380円／430円
+      ※ご注文とお会計はレジでお願いします。
+      ※お飲み物は、レジ横のカウンターでお渡しします。
+    source: authored
+    hints:
+      ja: 飲み物は三つです。どれも温かいもの（ホット）と冷たいもの（アイス）があります。大きさはS・M・Lの三つです。注文してお金を払うのはレジで、飲み物はレジの横でもらいます。
+      note: 「ホット」＝温かい飲み物。「アイス」＝冷たい飲み物。「サイズ」＝大きさ。「お会計」＝お金を払うこと。「お渡しします」＝渡します（ていねいな言い方）。
+      en: "[Drinks menu] S / M / L — Blend coffee (hot or iced) ¥330 / ¥380 / ¥430 — Caffè latte (hot or iced) ¥380 / ¥430 / ¥480 — Tea (hot or iced) ¥330 / ¥380 / ¥430 — * Please order and pay at the register. — * Drinks are handed over at the counter next to the register."
+    teach: { words: [ホット, アイス, 会計] }
+    next: q_her
+
+  q_her:
+    type: line
+    speaker: 前の女の人
+    text: ねえ、何にする？ 私はホットのカフェラテかな。
+    source: authored
+    hints:
+      ja: 何を飲みますか？ 私は温かいカフェラテにしようと思います。
+      note: 友だちとの会話です。「何にする？」は「何にしますか」の普通形。「〜かな」＝自分の考えを、やわらかく言う。
+      en: "Hey, what are you getting? I think I'll have a hot latte."
+    teach: { grammar: [g-futsuu-gimon] }
+    next: q_him
+
+  q_him:
+    type: line
+    speaker: 前の男の人
+    text: 俺はアイスコーヒーにしよっかな。
+    source: authored
+    hints:
+      ja: 僕は冷たいコーヒーにしようと思います。
+      note: 「〜にしよっかな」＝「〜にしようかな」の話し言葉。自分で決めかけている時の言い方。
+      en: I think I'll get an iced coffee.
+    next: q_her2
+
+  q_her2:
+    type: line
+    speaker: 前の女の人
+    text: え、アイス？ 寒くない？ ゆうべ雪降ったのに。
+    source: authored
+    hints:
+      ja: えっ、冷たいのですか？ 寒くありませんか？ きのうの夜、雪が降りましたよ。
+      note: 「寒くない？」＝「寒くないですか」の普通形。上がり調子で聞きます。「雪降った」は「雪が降った」の「が」が落ちた形。「〜のに」＝それなのに、とおどろく気持ち。
+      en: What, iced? Aren't you cold? It snowed last night, you know.
+    teach: { grammar: [g-futsuu-gimon] }
+    next: q_him2
+
+  q_him2:
+    type: line
+    speaker: 前の男の人
+    text: 店の中暖かいし、平気。それより、席空いてる？
+    source: authored
+    hints:
+      ja: 店の中は暖かいので、大丈夫です。それより、座る所は空いていますか？
+      note: 「平気」＝大丈夫、気にならない。「店の中暖かい」「席空いてる」は「は」「が」が落ちた話し言葉。「それより」＝そのことより、こっちのほうが大事。
+      en: "It's warm in here, so I'm fine. More importantly, are there any free seats?"
+    teach: { words: [平気] }
+    next: order
+
+  # The 店員 asks only for what she leaves out. Drink alone → ask_temp; drink + ホット → ask_size; drink + アイス → iced_a;
+  # a full order with the size → ask_here (ホット) or iced_b (アイス); drink + size without the temperature → ask_temp_sized.
+  # アイスティー／ホットティー count as 紅茶. Rejected: はい, a size or temperature alone (no drink).
+  order:
+    type: input
+    speaker: 店員
+    text: お待たせしました。ご注文をどうぞ。
+    source: authored
+    hints:
+      ja: 飲みたいものを言いましょう。「カフェラテをください」「ブレンドコーヒーをお願いします」。ホットかアイスか、サイズも一緒に言ってもいいです。
+      note: 「ご注文をどうぞ」＝何がほしいか言ってください。答えは「カフェラテをください」「ホットのカフェラテのMをお願いします」など。「〜で」「〜にします」も使えます。
+      en: Sorry to keep you waiting. What can I get you?
+    teach: { words: [注文] }
+    accept:
+      - prefix: [ブレンドコーヒー, ブレンド, コーヒー, カフェラテ, ラテ, 紅茶, じゃあ、ブレンドコーヒー, じゃあ、ブレンド, じゃあ、コーヒー, じゃあ、カフェラテ, じゃあ、ラテ, じゃあ、紅茶,
+                えっと、ブレンドコーヒー, えっと、ブレンド, えっと、コーヒー, えっと、カフェラテ, えっと、ラテ, えっと、紅茶, あの、ブレンドコーヒー, あの、ブレンド, あの、コーヒー, あの、カフェラテ, あの、ラテ,
+                あの、紅茶, すみません、ブレンドコーヒー, すみません、ブレンド, すみません、コーヒー, すみません、カフェラテ, すみません、ラテ, すみません、紅茶]
+        core: [をください, ください, をお願いします, お願いします, で, でお願いします, にします, を一つください, 一つください, を一つお願いします, 一つお願いします, 一つ, を一つ, がいいです, です,
+              にしようかな]
+      - ブレンドコーヒー
+      - ブレンド
+      - コーヒー
+      - カフェラテ
+      - ラテ
+      - 紅茶
+    next: ask_temp
+    branches:
+      - accept:
+          - prefix: [ホットのブレンドコーヒー, ホットのブレンド, ホットのコーヒー, ホットのカフェラテ, ホットのラテ, ホットの紅茶, ブレンドコーヒーのホット, ブレンドのホット, コーヒーのホット, カフェラテのホット,
+                    ラテのホット, 紅茶のホット, ホットブレンドコーヒー, ホットブレンド, ホットコーヒー, ホットカフェラテ, ホットラテ, ホット紅茶, ホットティー, じゃあ、ホットのブレンドコーヒー,
+                    じゃあ、ホットのブレンド, じゃあ、ホットのコーヒー, じゃあ、ホットのカフェラテ, じゃあ、ホットのラテ, じゃあ、ホットの紅茶, じゃあ、ブレンドコーヒーのホット, じゃあ、ブレンドのホット,
+                    じゃあ、コーヒーのホット, じゃあ、カフェラテのホット, じゃあ、ラテのホット, じゃあ、紅茶のホット, じゃあ、ホットブレンドコーヒー, じゃあ、ホットブレンド, じゃあ、ホットコーヒー, じゃあ、ホットカフェラテ,
+                    じゃあ、ホットラテ, じゃあ、ホット紅茶, じゃあ、ホットティー, あの、ホットのブレンドコーヒー, あの、ホットのブレンド, あの、ホットのコーヒー, あの、ホットのカフェラテ, あの、ホットのラテ,
+                    あの、ホットの紅茶, あの、ブレンドコーヒーのホット, あの、ブレンドのホット, あの、コーヒーのホット, あの、カフェラテのホット, あの、ラテのホット, あの、紅茶のホット, あの、ホットブレンドコーヒー,
+                    あの、ホットブレンド, あの、ホットコーヒー, あの、ホットカフェラテ, あの、ホットラテ, あの、ホット紅茶, あの、ホットティー, すみません、ホットのブレンドコーヒー, すみません、ホットのブレンド,
+                    すみません、ホットのコーヒー, すみません、ホットのカフェラテ, すみません、ホットのラテ, すみません、ホットの紅茶, すみません、ブレンドコーヒーのホット, すみません、ブレンドのホット,
+                    すみません、コーヒーのホット, すみません、カフェラテのホット, すみません、ラテのホット, すみません、紅茶のホット, すみません、ホットブレンドコーヒー, すみません、ホットブレンド, すみません、ホットコーヒー,
+                    すみません、ホットカフェラテ, すみません、ホットラテ, すみません、ホット紅茶, すみません、ホットティー]
+            core: [をください, ください, をお願いします, お願いします, で, でお願いします, にします, を一つください, を一つお願いします, 一つお願いします, がいいです, にしようかな]
+          - prefix: [ブレンドコーヒー, ブレンド, コーヒー, カフェラテ, ラテ, 紅茶, じゃあ、ブレンドコーヒー, じゃあ、ブレンド, じゃあ、コーヒー, じゃあ、カフェラテ, じゃあ、ラテ, じゃあ、紅茶,
+                    あの、ブレンドコーヒー, あの、ブレンド, あの、コーヒー, あの、カフェラテ, あの、ラテ, あの、紅茶, すみません、ブレンドコーヒー, すみません、ブレンド, すみません、コーヒー, すみません、カフェラテ,
+                    すみません、ラテ, すみません、紅茶]
+            core: [をホットで, をホットでお願いします, をホットでください, 、ホットで, 、ホットでお願いします, ホットで, ホットでお願いします]
+          - prefix: ["", じゃあ、, あの、, すみません、]
+            core: [ホットのブレンドコーヒー, ホットのブレンド, ホットのコーヒー, ホットのカフェラテ, ホットのラテ, ホットの紅茶, ブレンドコーヒーのホット, ブレンドのホット, コーヒーのホット, カフェラテのホット,
+                  ラテのホット, 紅茶のホット, ホットブレンドコーヒー, ホットブレンド, ホットコーヒー, ホットカフェラテ, ホットラテ, ホット紅茶, ホットティー]
+        next: ask_size
+      - accept:
+          - prefix: [ホットのブレンドコーヒー, ホットのブレンド, ホットのコーヒー, ホットのカフェラテ, ホットのラテ, ホットの紅茶, ブレンドコーヒーのホット, ブレンドのホット, コーヒーのホット, カフェラテのホット,
+                    ラテのホット, 紅茶のホット, ホットブレンドコーヒー, ホットブレンド, ホットコーヒー, ホットカフェラテ, ホットラテ, ホット紅茶, ホットティー, じゃあ、ホットのブレンドコーヒー,
+                    じゃあ、ホットのブレンド, じゃあ、ホットのコーヒー, じゃあ、ホットのカフェラテ, じゃあ、ホットのラテ, じゃあ、ホットの紅茶, じゃあ、ブレンドコーヒーのホット, じゃあ、ブレンドのホット,
+                    じゃあ、コーヒーのホット, じゃあ、カフェラテのホット, じゃあ、ラテのホット, じゃあ、紅茶のホット, じゃあ、ホットブレンドコーヒー, じゃあ、ホットブレンド, じゃあ、ホットコーヒー, じゃあ、ホットカフェラテ,
+                    じゃあ、ホットラテ, じゃあ、ホット紅茶, じゃあ、ホットティー]
+            core: [のSをください, のSをお願いします, のSで, のSでお願いします, のSサイズで, をSで, 、Sで, のS, をSでお願いします, をSサイズで, をSサイズでお願いします, 、Sサイズで, のMをください,
+                  のMをお願いします, のMで, のMでお願いします, のMサイズで, をMで, 、Mで, のM, をMでお願いします, をMサイズで, をMサイズでお願いします, 、Mサイズで, のLをください, のLをお願いします,
+                  のLで, のLでお願いします, のLサイズで, をLで, 、Lで, のL, をLでお願いします, をLサイズで, をLサイズでお願いします, 、Lサイズで]
+          - prefix: [ブレンドコーヒー, ブレンド, コーヒー, カフェラテ, ラテ, 紅茶, じゃあ、ブレンドコーヒー, じゃあ、ブレンド, じゃあ、コーヒー, じゃあ、カフェラテ, じゃあ、ラテ, じゃあ、紅茶]
+            core: [をホットのSで, をホットのSでお願いします, 、ホットのSで, 、ホットでSサイズで, をSサイズのホットで, をホットのMで, をホットのMでお願いします, 、ホットのMで, 、ホットでMサイズで,
+                  をMサイズのホットで, をホットのLで, をホットのLでお願いします, 、ホットのLで, 、ホットでLサイズで, をLサイズのホットで]
+          - prefix: [ブレンドコーヒーのS, ブレンドコーヒーのM, ブレンドコーヒーのL, ブレンドのS, ブレンドのM, ブレンドのL, コーヒーのS, コーヒーのM, コーヒーのL, カフェラテのS, カフェラテのM,
+                    カフェラテのL, ラテのS, ラテのM, ラテのL, 紅茶のS, 紅茶のM, 紅茶のL]
+            core: [をホットで, をホットでお願いします, 、ホットで, 、ホットでお願いします]
+          - prefix: [Sの, Sサイズの, Mの, Mサイズの, Lの, Lサイズの]
+            core: [ホットのブレンドコーヒーをください, ホットのブレンドコーヒーをお願いします, ホットのブレンドコーヒーで, ホットのブレンドをください, ホットのブレンドをお願いします, ホットのブレンドで,
+                  ホットのコーヒーをください, ホットのコーヒーをお願いします, ホットのコーヒーで, ホットのカフェラテをください, ホットのカフェラテをお願いします, ホットのカフェラテで, ホットのラテをください,
+                  ホットのラテをお願いします, ホットのラテで, ホットの紅茶をください, ホットの紅茶をお願いします, ホットの紅茶で, ブレンドコーヒーのホットをください, ブレンドコーヒーのホットをお願いします,
+                  ブレンドコーヒーのホットで, ブレンドのホットをください, ブレンドのホットをお願いします, ブレンドのホットで, コーヒーのホットをください, コーヒーのホットをお願いします, コーヒーのホットで,
+                  カフェラテのホットをください, カフェラテのホットをお願いします, カフェラテのホットで, ラテのホットをください, ラテのホットをお願いします, ラテのホットで, 紅茶のホットをください,
+                  紅茶のホットをお願いします, 紅茶のホットで, ホットブレンドコーヒーをください, ホットブレンドコーヒーをお願いします, ホットブレンドコーヒーで, ホットブレンドをください, ホットブレンドをお願いします,
+                  ホットブレンドで, ホットコーヒーをください, ホットコーヒーをお願いします, ホットコーヒーで, ホットカフェラテをください, ホットカフェラテをお願いします, ホットカフェラテで, ホットラテをください,
+                  ホットラテをお願いします, ホットラテで, ホット紅茶をください, ホット紅茶をお願いします, ホット紅茶で, ホットティーをください, ホットティーをお願いします, ホットティーで]
+        next: ask_here
+      - accept:
+          - prefix: [アイスのブレンドコーヒー, アイスのブレンド, アイスのコーヒー, アイスのカフェラテ, アイスのラテ, アイスの紅茶, ブレンドコーヒーのアイス, ブレンドのアイス, コーヒーのアイス, カフェラテのアイス,
+                    ラテのアイス, 紅茶のアイス, アイスブレンドコーヒー, アイスブレンド, アイスコーヒー, アイスカフェラテ, アイスラテ, アイス紅茶, アイスティー, じゃあ、アイスのブレンドコーヒー,
+                    じゃあ、アイスのブレンド, じゃあ、アイスのコーヒー, じゃあ、アイスのカフェラテ, じゃあ、アイスのラテ, じゃあ、アイスの紅茶, じゃあ、ブレンドコーヒーのアイス, じゃあ、ブレンドのアイス,
+                    じゃあ、コーヒーのアイス, じゃあ、カフェラテのアイス, じゃあ、ラテのアイス, じゃあ、紅茶のアイス, じゃあ、アイスブレンドコーヒー, じゃあ、アイスブレンド, じゃあ、アイスコーヒー, じゃあ、アイスカフェラテ,
+                    じゃあ、アイスラテ, じゃあ、アイス紅茶, じゃあ、アイスティー, あの、アイスのブレンドコーヒー, あの、アイスのブレンド, あの、アイスのコーヒー, あの、アイスのカフェラテ, あの、アイスのラテ,
+                    あの、アイスの紅茶, あの、ブレンドコーヒーのアイス, あの、ブレンドのアイス, あの、コーヒーのアイス, あの、カフェラテのアイス, あの、ラテのアイス, あの、紅茶のアイス, あの、アイスブレンドコーヒー,
+                    あの、アイスブレンド, あの、アイスコーヒー, あの、アイスカフェラテ, あの、アイスラテ, あの、アイス紅茶, あの、アイスティー, すみません、アイスのブレンドコーヒー, すみません、アイスのブレンド,
+                    すみません、アイスのコーヒー, すみません、アイスのカフェラテ, すみません、アイスのラテ, すみません、アイスの紅茶, すみません、ブレンドコーヒーのアイス, すみません、ブレンドのアイス,
+                    すみません、コーヒーのアイス, すみません、カフェラテのアイス, すみません、ラテのアイス, すみません、紅茶のアイス, すみません、アイスブレンドコーヒー, すみません、アイスブレンド, すみません、アイスコーヒー,
+                    すみません、アイスカフェラテ, すみません、アイスラテ, すみません、アイス紅茶, すみません、アイスティー]
+            core: [をください, ください, をお願いします, お願いします, で, でお願いします, にします, を一つください, を一つお願いします, 一つお願いします, がいいです, にしようかな]
+          - prefix: [ブレンドコーヒー, ブレンド, コーヒー, カフェラテ, ラテ, 紅茶, じゃあ、ブレンドコーヒー, じゃあ、ブレンド, じゃあ、コーヒー, じゃあ、カフェラテ, じゃあ、ラテ, じゃあ、紅茶,
+                    あの、ブレンドコーヒー, あの、ブレンド, あの、コーヒー, あの、カフェラテ, あの、ラテ, あの、紅茶, すみません、ブレンドコーヒー, すみません、ブレンド, すみません、コーヒー, すみません、カフェラテ,
+                    すみません、ラテ, すみません、紅茶]
+            core: [をアイスで, をアイスでお願いします, をアイスでください, 、アイスで, 、アイスでお願いします, アイスで, アイスでお願いします]
+          - prefix: ["", じゃあ、, あの、, すみません、]
+            core: [アイスのブレンドコーヒー, アイスのブレンド, アイスのコーヒー, アイスのカフェラテ, アイスのラテ, アイスの紅茶, ブレンドコーヒーのアイス, ブレンドのアイス, コーヒーのアイス, カフェラテのアイス,
+                  ラテのアイス, 紅茶のアイス, アイスブレンドコーヒー, アイスブレンド, アイスコーヒー, アイスカフェラテ, アイスラテ, アイス紅茶, アイスティー]
+        next: iced_a
+      - accept:
+          - prefix: [アイスのブレンドコーヒー, アイスのブレンド, アイスのコーヒー, アイスのカフェラテ, アイスのラテ, アイスの紅茶, ブレンドコーヒーのアイス, ブレンドのアイス, コーヒーのアイス, カフェラテのアイス,
+                    ラテのアイス, 紅茶のアイス, アイスブレンドコーヒー, アイスブレンド, アイスコーヒー, アイスカフェラテ, アイスラテ, アイス紅茶, アイスティー, じゃあ、アイスのブレンドコーヒー,
+                    じゃあ、アイスのブレンド, じゃあ、アイスのコーヒー, じゃあ、アイスのカフェラテ, じゃあ、アイスのラテ, じゃあ、アイスの紅茶, じゃあ、ブレンドコーヒーのアイス, じゃあ、ブレンドのアイス,
+                    じゃあ、コーヒーのアイス, じゃあ、カフェラテのアイス, じゃあ、ラテのアイス, じゃあ、紅茶のアイス, じゃあ、アイスブレンドコーヒー, じゃあ、アイスブレンド, じゃあ、アイスコーヒー, じゃあ、アイスカフェラテ,
+                    じゃあ、アイスラテ, じゃあ、アイス紅茶, じゃあ、アイスティー]
+            core: [のSをください, のSをお願いします, のSで, のSでお願いします, のSサイズで, をSで, 、Sで, のS, をSでお願いします, をSサイズで, をSサイズでお願いします, 、Sサイズで, のMをください,
+                  のMをお願いします, のMで, のMでお願いします, のMサイズで, をMで, 、Mで, のM, をMでお願いします, をMサイズで, をMサイズでお願いします, 、Mサイズで, のLをください, のLをお願いします,
+                  のLで, のLでお願いします, のLサイズで, をLで, 、Lで, のL, をLでお願いします, をLサイズで, をLサイズでお願いします, 、Lサイズで]
+          - prefix: [ブレンドコーヒー, ブレンド, コーヒー, カフェラテ, ラテ, 紅茶, じゃあ、ブレンドコーヒー, じゃあ、ブレンド, じゃあ、コーヒー, じゃあ、カフェラテ, じゃあ、ラテ, じゃあ、紅茶]
+            core: [をアイスのSで, をアイスのSでお願いします, 、アイスのSで, 、アイスでSサイズで, をSサイズのアイスで, をアイスのMで, をアイスのMでお願いします, 、アイスのMで, 、アイスでMサイズで,
+                  をMサイズのアイスで, をアイスのLで, をアイスのLでお願いします, 、アイスのLで, 、アイスでLサイズで, をLサイズのアイスで]
+          - prefix: [ブレンドコーヒーのS, ブレンドコーヒーのM, ブレンドコーヒーのL, ブレンドのS, ブレンドのM, ブレンドのL, コーヒーのS, コーヒーのM, コーヒーのL, カフェラテのS, カフェラテのM,
+                    カフェラテのL, ラテのS, ラテのM, ラテのL, 紅茶のS, 紅茶のM, 紅茶のL]
+            core: [をアイスで, をアイスでお願いします, 、アイスで, 、アイスでお願いします]
+          - prefix: [Sの, Sサイズの, Mの, Mサイズの, Lの, Lサイズの]
+            core: [アイスのブレンドコーヒーをください, アイスのブレンドコーヒーをお願いします, アイスのブレンドコーヒーで, アイスのブレンドをください, アイスのブレンドをお願いします, アイスのブレンドで,
+                  アイスのコーヒーをください, アイスのコーヒーをお願いします, アイスのコーヒーで, アイスのカフェラテをください, アイスのカフェラテをお願いします, アイスのカフェラテで, アイスのラテをください,
+                  アイスのラテをお願いします, アイスのラテで, アイスの紅茶をください, アイスの紅茶をお願いします, アイスの紅茶で, ブレンドコーヒーのアイスをください, ブレンドコーヒーのアイスをお願いします,
+                  ブレンドコーヒーのアイスで, ブレンドのアイスをください, ブレンドのアイスをお願いします, ブレンドのアイスで, コーヒーのアイスをください, コーヒーのアイスをお願いします, コーヒーのアイスで,
+                  カフェラテのアイスをください, カフェラテのアイスをお願いします, カフェラテのアイスで, ラテのアイスをください, ラテのアイスをお願いします, ラテのアイスで, 紅茶のアイスをください,
+                  紅茶のアイスをお願いします, 紅茶のアイスで, アイスブレンドコーヒーをください, アイスブレンドコーヒーをお願いします, アイスブレンドコーヒーで, アイスブレンドをください, アイスブレンドをお願いします,
+                  アイスブレンドで, アイスコーヒーをください, アイスコーヒーをお願いします, アイスコーヒーで, アイスカフェラテをください, アイスカフェラテをお願いします, アイスカフェラテで, アイスラテをください,
+                  アイスラテをお願いします, アイスラテで, アイス紅茶をください, アイス紅茶をお願いします, アイス紅茶で, アイスティーをください, アイスティーをお願いします, アイスティーで]
+        next: iced_b
+      - accept:
+          - prefix: [ブレンドコーヒー, ブレンド, コーヒー, カフェラテ, ラテ, 紅茶, じゃあ、ブレンドコーヒー, じゃあ、ブレンド, じゃあ、コーヒー, じゃあ、カフェラテ, じゃあ、ラテ, じゃあ、紅茶,
+                    あの、ブレンドコーヒー, あの、ブレンド, あの、コーヒー, あの、カフェラテ, あの、ラテ, あの、紅茶, すみません、ブレンドコーヒー, すみません、ブレンド, すみません、コーヒー, すみません、カフェラテ,
+                    すみません、ラテ, すみません、紅茶]
+            core: [のSをください, のSをお願いします, のSで, のSでお願いします, のSサイズで, をSで, 、Sで, のS, をSでお願いします, をSサイズで, をSサイズでお願いします, 、Sサイズで, のMをください,
+                  のMをお願いします, のMで, のMでお願いします, のMサイズで, をMで, 、Mで, のM, をMでお願いします, をMサイズで, をMサイズでお願いします, 、Mサイズで, のLをください, のLをお願いします,
+                  のLで, のLでお願いします, のLサイズで, をLで, 、Lで, のL, をLでお願いします, をLサイズで, をLサイズでお願いします, 、Lサイズで]
+        next: ask_temp_sized
+
+  # Both temperatures are natural; アイス goes on via iced_a / iced_b (they set cafe_iced). A temperature with the size
+  # skips the size question.
+  ask_temp:
+    type: input
+    speaker: 店員
+    text: ホットとアイス、どちらになさいますか？
+    source: authored
+    hints:
+      ja: 温かいのと冷たいの、どちらがいいですか？ 「ホットでお願いします」「アイスで」と答えましょう。
+      note: 「どちらになさいますか」＝どちらにしますか（お店のていねいな言い方）。答えは「ホットで」「アイスでお願いします」など。
+      en: Would you like that hot or iced?
+    accept:
+      - prefix: ["", じゃあ、, えっと、, あ、]
+        core: [ホットで, ホットでお願いします, ホットをお願いします, ホットにします, ホットです, ホットがいいです, ホットでいいです, ホットにしようかな, ホットをください, ホットでください, 温かいので,
+              温かいのでお願いします, 温かいのをお願いします, 温かいのにします, 温かいのです, 温かいのがいいです, 温かいのでいいです, 温かいのにしようかな, 温かいのをください, 温かいのでください, あったかいので,
+              あったかいのでお願いします, あったかいのをお願いします, あったかいのにします, あったかいのです, あったかいのがいいです, あったかいのでいいです, あったかいのにしようかな, あったかいのをください,
+              あったかいのでください, ホット]
+    next: ask_size
+    branches:
+      - accept:
+          - prefix: ["", じゃあ、, えっと、, あ、]
+            core: [アイスで, アイスでお願いします, アイスをお願いします, アイスにします, アイスです, アイスがいいです, アイスでいいです, アイスにしようかな, アイスをください, アイスでください, 冷たいので,
+                  冷たいのでお願いします, 冷たいのをお願いします, 冷たいのにします, 冷たいのです, 冷たいのがいいです, 冷たいのでいいです, 冷たいのにしようかな, 冷たいのをください, 冷たいのでください, アイス]
+        next: iced_a
+      - accept:
+          - prefix: ["", じゃあ、, えっと、]
+            core: [ホットのSで, ホットのSでお願いします, ホットのSサイズで, ホットでSサイズで, ホットで、Sで, ホットのSをください, ホットのS, ホットでSでお願いします, ホットでSサイズでお願いします,
+                  ホットのMで, ホットのMでお願いします, ホットのMサイズで, ホットでMサイズで, ホットで、Mで, ホットのMをください, ホットのM, ホットでMでお願いします, ホットでMサイズでお願いします,
+                  ホットのLで, ホットのLでお願いします, ホットのLサイズで, ホットでLサイズで, ホットで、Lで, ホットのLをください, ホットのL, ホットでLでお願いします, ホットでLサイズでお願いします]
+        next: ask_here
+      - accept:
+          - prefix: ["", じゃあ、, えっと、]
+            core: [アイスのSで, アイスのSでお願いします, アイスのSサイズで, アイスでSサイズで, アイスで、Sで, アイスのSをください, アイスのS, アイスでSでお願いします, アイスでSサイズでお願いします,
+                  アイスのMで, アイスのMでお願いします, アイスのMサイズで, アイスでMサイズで, アイスで、Mで, アイスのMをください, アイスのM, アイスでMでお願いします, アイスでMサイズでお願いします,
+                  アイスのLで, アイスのLでお願いします, アイスのLサイズで, アイスでLサイズで, アイスで、Lで, アイスのLをください, アイスのL, アイスでLでお願いします, アイスでLサイズでお願いします]
+        next: iced_b
+
+  # The same question after an order that already named the size: the answer goes straight on to ask_here.
+  ask_temp_sized:
+    type: input
+    speaker: 店員
+    text: ホットとアイス、どちらになさいますか？
+    source: authored
+    hints:
+      ja: 温かいのと冷たいの、どちらがいいですか？ 「ホットでお願いします」「アイスで」と答えましょう。
+      note: 「どちらになさいますか」＝どちらにしますか（お店のていねいな言い方）。答えは「ホットで」「アイスでお願いします」など。
+      en: Would you like that hot or iced?
+    accept:
+      - prefix: ["", じゃあ、, えっと、, あ、]
+        core: [ホットで, ホットでお願いします, ホットをお願いします, ホットにします, ホットです, ホットがいいです, ホットでいいです, ホットにしようかな, ホットをください, ホットでください, 温かいので,
+              温かいのでお願いします, 温かいのをお願いします, 温かいのにします, 温かいのです, 温かいのがいいです, 温かいのでいいです, 温かいのにしようかな, 温かいのをください, 温かいのでください, あったかいので,
+              あったかいのでお願いします, あったかいのをお願いします, あったかいのにします, あったかいのです, あったかいのがいいです, あったかいのでいいです, あったかいのにしようかな, あったかいのをください,
+              あったかいのでください, ホット]
+    next: ask_here
+    branches:
+      - accept:
+          - prefix: ["", じゃあ、, えっと、, あ、]
+            core: [アイスで, アイスでお願いします, アイスをお願いします, アイスにします, アイスです, アイスがいいです, アイスでいいです, アイスにしようかな, アイスをください, アイスでください, 冷たいので,
+                  冷たいのでお願いします, 冷たいのをお願いします, 冷たいのにします, 冷たいのです, 冷たいのがいいです, 冷たいのでいいです, 冷たいのにしようかな, 冷たいのをください, 冷たいのでください, アイス]
+        next: iced_b
+
+  iced_a:
+    type: line
+    text: 外にはまだ雪が残っているけど、店の中は暖かいし、アイスでも大丈夫だろう。
+    source: authored
+    hints:
+      ja: 外にはまだ雪があります。でも、店の中は暖かいので、冷たい飲み物でもいいと思います。
+      note: 「残っている」＝まだなくならないで、ある。「〜けど」＝〜けれども。「〜でも大丈夫」＝〜であっても問題ない。「〜だろう」＝たぶん〜（ひとりごと）。
+      en: There's still snow outside, but it's warm in here, so iced should be fine.
+    effects: { flags: { cafe_iced: true } }
+    next: ask_size
+
+  iced_b:
+    type: line
+    text: 外にはまだ雪が残っているけど、店の中は暖かいし、アイスでも大丈夫だろう。
+    source: authored
+    hints:
+      ja: 外にはまだ雪があります。でも、店の中は暖かいので、冷たい飲み物でもいいと思います。
+      note: 「残っている」＝まだなくならないで、ある。「〜けど」＝〜けれども。「〜でも大丈夫」＝〜であっても問題ない。「〜だろう」＝たぶん〜（ひとりごと）。
+      en: There's still snow outside, but it's warm in here, so iced should be fine.
+    effects: { flags: { cafe_iced: true } }
+    next: ask_here
+
+  # Any size on the menu goes on. Rejected: はい (names no size).
+  ask_size:
+    type: input
+    speaker: 店員
+    text: サイズは、S、M、Lがございますが、いかがなさいますか？
+    source: authored
+    hints:
+      ja: 大きさを選んでください。「Mでお願いします」「Sで」のように答えましょう。
+      note: 「サイズ」＝大きさ。「いかがなさいますか」＝どうしますか（お店のていねいな言い方）。「〜がございます」＝〜があります。
+      en: We have small, medium and large. Which size would you like?
+    teach: { words: [サイズ] }
+    accept:
+      - prefix: ["", じゃあ、, えっと、, あ、]
+        core: [Sで, Sでお願いします, Sにします, Sをお願いします, Sお願いします, Sをください, Sください, Sです, Sがいいです, Sでいいです, Sにしようかな, Sサイズで, Sサイズでお願いします,
+              Sサイズにします, Sサイズをお願いします, Sサイズお願いします, Sサイズをください, Sサイズください, Sサイズです, Sサイズがいいです, Sサイズでいいです, Sサイズにしようかな, Mで,
+              Mでお願いします, Mにします, Mをお願いします, Mお願いします, Mをください, Mください, Mです, Mがいいです, Mでいいです, Mにしようかな, Mサイズで, Mサイズでお願いします,
+              Mサイズにします, Mサイズをお願いします, Mサイズお願いします, Mサイズをください, Mサイズください, Mサイズです, Mサイズがいいです, Mサイズでいいです, Mサイズにしようかな, Lで,
+              Lでお願いします, Lにします, Lをお願いします, Lお願いします, Lをください, Lください, Lです, Lがいいです, Lでいいです, Lにしようかな, Lサイズで, Lサイズでお願いします,
+              Lサイズにします, Lサイズをお願いします, Lサイズお願いします, Lサイズをください, Lサイズください, Lサイズです, Lサイズがいいです, Lサイズでいいです, Lサイズにしようかな, S, Sサイズ, M,
+              Mサイズ, L, Lサイズ, 一番小さいので, 一番小さいのでお願いします, 一番小さいのをください, 一番小さいのにします, 一番大きいので, 一番大きいのでお願いします, 一番大きいのをください,
+              一番大きいのにします, 真ん中ので, 真ん中のでお願いします, 真ん中のをください, 真ん中のにします, 真ん中のサイズで, 真ん中のサイズでお願いします]
+    next: ask_here
+
+  # はい is a full answer to お召し上がりですか (yes, eating in), so it is accepted here. 持ち帰り／テイクアウト is natural
+  # too and goes to takeout_change (R15).
+  ask_here:
+    type: input
+    speaker: 店員
+    text: かしこまりました。店内でお召し上がりですか？
+    source: authored
+    hints:
+      ja: 店の中で飲みますか？ 座って飲みたいので、「はい、店内で」と答えましょう。
+      note: 「店内」＝店の中。「お召し上がりですか」＝食べますか・飲みますか（尊敬語）。答えは「はい、店内で」「店内でお願いします」「ここで飲みます」など。
+      en: Certainly. Will you be having it here?
+    teach: { words: [店内, 召し上がる] }
+    accept:
+      - prefix: ['', はい、, あ、はい、, えっと、]
+        core: [店内で, 店内でお願いします, 店内です, 店内で飲みます, ここで, ここで飲みます, ここでお願いします, ここで飲んでいきます, 中で,
+          中で飲みます, 中でお願いします, 店内で飲んでいきます]
+      - はい
+      - はい、お願いします
+      - はい、そうです
+      - そうです
+      - はい、イートインで
+      - イートインで
+    next: pay
+    branches:
+      - accept:
+          - prefix: ['', いいえ、, いえ、, あ、, えっと、]
+            core: [持ち帰りで, 持ち帰りでお願いします, 持ち帰りです, お持ち帰りで, お持ち帰りでお願いします, テイクアウトで,
+              テイクアウトでお願いします, 持って帰ります]
+        next: takeout_change
+
+  takeout_change:
+    type: line
+    text: 持ち帰りで、と言ってから、窓のそばの空いている席が目に入った。「あ、すみません。やっぱり店内でお願いします」
+    source: authored
+    hints:
+      ja: 持って帰ると言いました。でも、窓の近くに空いている席を見つけました。それで、店の中で飲むことにしました。
+      note: 「持ち帰り」＝買った物を店で食べたり飲んだりしないで、持って帰ること。「目に入る」＝自然に見える。「やっぱり」＝考えを変える時の言葉。
+      en: "Right after I said \"to go\", I noticed a free seat by the window. \"Oh, sorry. Actually, I'll have it here.\""
+    teach: { words: [持ち帰り] }
+    next: pay
+
+  pay:
+    type: choice
+    speaker: 店員
+    text: お会計は、こちらになります。
+    source: authored
+    hints:
+      ja: レジの画面に、払うお金が出ています。どうやって払いますか。
+      note: 「お会計」＝お金を払うこと。「こちらになります」＝これです（お店でよく聞く言い方）。
+      en: Here's your total. (How will you pay?)
+    options:
+      - { text: （交通系ICカードを機械にタッチする）, en: (Touch my transit IC card on the reader), next: paid_ic }
+      - { text: （千円札を出す）, en: "(Hand over a 1,000-yen note)", next: paid_cash }
+
+  paid_ic:
+    type: line
+    text: ピッと音がして、支払いが終わった。カードだと、小銭を出さなくていいから楽だ。
+    source: authored
+    hints:
+      ja: カードで払いました。カードなら、細かいお金を出さなくてもいいので、簡単です。
+      note: 「ピッ」＝機械の短い音。「小銭」＝百円玉や十円玉などの、細かいお金。「〜なくていい」＝〜しなくても大丈夫。「楽」＝大変じゃない。
+      en: There was a beep and the payment went through. Paying by card is easy, since I don't have to dig out coins.
+    next: handover
+
+  paid_cash:
+    type: line
+    speaker: 店員
+    text: 千円お預かりいたします。お返しと、レシートでございます。
+    source: authored
+    hints:
+      ja: 千円を受け取ります。おつりとレシートです。
+      note: 「お預かりいたします」＝受け取ります（ていねいな言い方）。「お返し」＝おつり。「〜でございます」＝「〜です」のていねいな言い方。
+      en: Out of ¥1,000. Here's your change and your receipt.
+    next: handover
+
+  handover:
+    type: line
+    speaker: 店員
+    text: お飲み物は、あちらのカウンターでお渡しします。少々お待ちください。
+    source: authored
+    hints:
+      ja: 飲み物は、あそこのカウンターで渡します。少し待ってください。
+      note: 「お渡しします」＝渡します（謙譲語）。「少々」＝少し（ていねいな言い方）。
+      en: Your drink will be ready at the counter over there. Please wait a moment.
+    next: recv
+
+  recv:
+    type: branch
+    if: { flag: cafe_iced }
+    then: recv_iced
+    else: recv_hot
+
+  recv_hot:
+    type: line
+    speaker: 店員
+    text: お待たせいたしました。熱いので、お気をつけください。
+    source: authored
+    hints:
+      ja: 待たせてすみません。熱いので、気をつけてください。
+      note: 「お待たせいたしました」＝待たせてすみません（ていねいな言い方）。「お気をつけください」＝気をつけてください。
+      en: Sorry for the wait. It's hot, so please be careful.
+    next: seat
+
+  recv_iced:
+    type: line
+    speaker: 店員
+    text: お待たせいたしました。ストローとミルクは、そちらにございます。
+    source: authored
+    hints:
+      ja: 待たせてすみません。ストローとミルクは、そこにあります。
+      note: 「お待たせいたしました」＝待たせてすみません（ていねいな言い方）。「〜にございます」＝〜にあります（ていねいな言い方）。
+      en: Sorry for the wait. Straws and milk are over there.
+    next: seat
+
+  seat:
+    type: line
+    text: トレーを持って、窓際の席に座った。マスクを外して外を見ると、ゆうべの雪が日に当たって、少しずつ溶けている。
+    source: authored
+    hints:
+      ja: 窓の近くの席に座りました。マスクを取って外を見ました。日の光で、きのうの夜の雪が少しずつ水になっています。
+      note: 「トレー」＝物をのせて運ぶ、平たい板。「窓際」＝窓のすぐそば。「日に当たる」＝日の光を受ける。「溶ける」＝氷や雪が水になる。
+      en: I carried the tray to a window seat and sat down. I took my mask off and looked out; last night's snow is slowly melting in the sun.
+    teach: { words: [トレー, 窓際, 溶ける] }
+    next: relax
+
+  relax:
+    type: line
+    text: 一口飲んで、ほっとした。おとといは起きるのもつらかったのに、もう一人でカフェにも来られるようになった。今日はここで、のんびりしよう。
+    source: authored
+    hints:
+      ja: 少し飲んで、安心しました。おとといは、起きることも大変でした。でも今は、一人でカフェに来ることができます。今日は、ここでゆっくりします。
+      note: 「ほっとする」＝安心する。「〜のに」＝それなのに。「来られるようになった」＝前は来られなかったけれど、今は来られる、という変化。「のんびり」＝急がないで、ゆっくり。
+      en: I took a sip and felt relieved. The day before yesterday even getting up was hard, and now I can come to a cafe on my own. I'll take it easy here today.
+    teach: { words: [のんびり] }
+    next: leave
+
+  leave:
+    type: choice
+    text: しばらくして、飲み終わった。レジの横に「返却口」と書いてある。
+    source: authored
+    hints:
+      ja: 飲み物がなくなりました。レジの横に、使ったトレーやカップを返す所があります。
+      note: 「しばらくして」＝少し時間がたって。「返却口」＝使った物を返す所。「〜と書いてある」＝そういう字がある。
+      en: After a while I finished my drink. Next to the register there's a sign that says "Returns". (What will you do?)
+    teach: { words: [返却口] }
+    options:
+      - { text: トレーごと返却口に戻してから帰ろう。, en: "I'll take the tray, cup and all, back to the return counter before I go.", next: bye }
+      - { text: 「ごちそうさまでした」と言って、トレーを返却口に置こう。, en: "I'll say \"thank you, that was lovely\" and put the tray on the return counter.", next: bye }
+      - text: トレーとカップは、テーブルに置いたまま帰ろう。
+        en: "I'll leave the tray and cup on the table and go."
+        next: leave_again
+        etiquette:
+          ja: このお店のように、レジで注文して自分で飲み物を受け取る（セルフサービスの）カフェでは、飲み終わったら、トレーやカップを自分で返却口に返す人がほとんどです。店員さんが席まで運んでくれるお店では、そのままにして帰ることも多いです。
+          en: At self-service cafes like this one, where you order at the register and collect your own drink, almost everyone takes their tray and cup back to the return counter. At cafes where staff bring your order to the table, leaving them there is usually fine.
+
+  # After the slip, only the two return options are offered.
+  leave_again:
+    type: choice
+    text: 立ち上がると、ほかのお客さんがトレーを返却口に持っていくのが見えた。私も返そう。
+    source: authored
+    hints:
+      ja: ほかの人は、トレーを返す所に持っていっています。私も同じようにします。
+      note: 「立ち上がる」＝座っていて、立つ。「〜のが見えた」＝〜しているところが見えた。
+      en: As I stood up, I saw another customer taking their tray to the return counter. I'll take mine back too.
+    options:
+      - { text: トレーごと返却口に戻してから帰ろう。, en: "I'll take the tray, cup and all, back to the return counter before I go.", next: bye }
+      - { text: 「ごちそうさまでした」と言って、トレーを返却口に置こう。, en: "I'll say \"thank you, that was lovely\" and put the tray on the return counter.", next: bye }
+
+  bye:
+    type: line
+    speaker: 店員
+    text: ありがとうございました。またお越しくださいませ。
+    source: authored
+    hints:
+      ja: ありがとうございました。また来てください。
+      note: 「お越しください」＝来てください（尊敬語）。「〜ませ」＝お店の人がよく使う、ていねいな言い方。
+      en: Thank you very much. Please come again.
+    next: outside
+
+  outside:
+    type: line
+    text: 外に出ると、日なたの雪はもうほとんど溶けていた。月曜日からは、また仕事だ。今日は早めに帰って、ゆっくり休もう。
+    source: authored
+    hints:
+      ja: 外に出ました。日が当たる所の雪は、もうほとんどありません。月曜日から、また会社に行きます。今日は早く家に帰って、休みます。
+      note: 「日なた」＝日が当たる所。「早め」＝いつもより少し早く。「〜よう」＝自分で決めた時のひとりごと（意向形）。
+      en: When I stepped outside, the snow in the sun had almost all melted. It's back to work on Monday. I'll head home early today and get some rest.
+    next: done
+
+  done:
+    type: end
