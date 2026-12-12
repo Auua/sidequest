@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project status
 
-`sidequest` is a browser game for learning Japanese: a pixel-art top-down town with slice-of-life quests (work and software problems, shopping, cooking, romance). Days 1–7 are playable: Stage 1 (engine, day 1), Stage 2 (days 2–3, the learning-vault link, practice export) and Build 1 of Month 1 (a daily news item with a word-notes screen, the station and scenes away from the town map with backdrops, days 4–7). The game design is `docs/superpowers/specs/2026-11-29-sidequest-design.md`; the month outlines are `docs/superpowers/specs/2026-12-0*-month-*-outline.md`; plans are in `docs/superpowers/plans/`.
+`sidequest` is a browser game for learning Japanese: a pixel-art top-down town with slice-of-life quests (work and software problems, shopping, cooking, romance). Days 1–14 are playable: Stage 1 (engine, day 1), Stage 2 (days 2–3, the learning-vault link, practice export), Build 1 of Month 1 (a daily news item with a word-notes screen, the station and scenes away from the town map with backdrops, days 4–7) and Build 2 (days 8–14; typed answers also accept kana numbers, other standard spellings of the same words and leading fillers; a faster content build). The game design is `docs/superpowers/specs/2026-11-29-sidequest-design.md`; the month outlines are `docs/superpowers/specs/2026-12-0*-month-*-outline.md`; plans are in `docs/superpowers/plans/`.
 
 ## Architecture
 
@@ -27,7 +27,7 @@ Vite + TypeScript 7 (strict, `noUncheckedIndexedAccess`), Phaser 3 for the town 
 1. Write the quest YAML in `content/quests/dayN/` (rules in `content/AUTHORING.md`), any `content/grammar/g-*.yaml` it uses, and its slot in `content/days/dayN.yaml`.
 2. `npm run validate`: 0 errors; fix or justify warnings in a YAML comment.
 3. `npm run export-review <questId>` writes `review/<questId>.md`; its `(teach)` rows show each review card as `label · reading · gloss`.
-4. `npm run ai-review <questId>`: Gemini cross-check (prompt `content/REVIEWING.md`), key `GEMINI_API_KEY` in `.env.local` (never commit or print it). Adds a run section to `content/reviews/<questId>.md`; see `docs/ai-gemini.md`. Spending is capped by local limits (`.ai-usage.json`, `AI_MAX_*` env vars): see "Spending safety" there.
+4. `npm run ai-review <questId>`: Gemini cross-check (prompt `content/REVIEWING.md`), key `GEMINI_API_KEY` in `.env.local` (never commit or print it). Adds a run section to `content/reviews/<questId>.md`; see `docs/ai-gemini.md`. Spending is capped by local limits (one `.ai-usage.json` in the main checkout, shared by all worktrees; `AI_MAX_*` env vars): see "Spending safety" there.
 5. Decide every finding under **Decisions** in `content/reviews/<questId>.md` (applied, or why not), re-validate, then set `review: ai-checked`. Gemini output is never applied automatically.
 
 Vault (optional): set `VAULT_DIR` in `.env.local` to the learning vault folder. The build reads only its `.cc/index/` and links grammar notes through their `vault:` field (`public/content/vault-links.json`); unset, `validate` prints `vault: VAULT_DIR not set, vault checks skipped` and nothing else changes.
@@ -36,7 +36,7 @@ Rules the validator and AUTHORING enforce:
 - **R15 `branches`:** when a typed question has two natural answers, both are accepted; the other direction goes in the input node's `branches: [{ accept, next }]`.
 - **R22 teach words in own text:** a teach word must be a token of the node's own `text` (the card's sentence); options, accepted answers and hints do not count.
 - **`senses:` pins:** a quest maps a surface or base to the JMdict entry (`id`, optional `sense` counted from 1) or an authored `gloss`, so the card and popup show the sense the scene means. A teach word with no entry and no gloss is an error.
-- `readings:` overrides kuromoji readings (a multi-token key merges the tokens into one word); the card reading follows it.
+- `readings:` overrides kuromoji readings (a multi-token key merges the tokens into one word); the card reading follows it. A value may be `{ reading, base?, baseReading?, pos? }` to also set the dictionary form or limit it to nouns, verbs or adjectives; `senses:` pins take `pos` too.
 
 ## Content rules
 
