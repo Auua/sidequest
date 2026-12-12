@@ -19,3 +19,14 @@ Findings are suggestions only; each one is decided under **Decisions** below (re
 - Readings fixed: 道の端 (はじ → はし), 毎晩箱 (ばこ → はこ), 寝込んでいる間 (ま → あいだ).
 - receipt: 五千円お預かりしましたので → 五千円お預かりします。20円のお返しと、こちらが受領証になります (the usual register order); doc: the barcode line rewritten as お持ちいただき、バーコードでお支払いください (one subject).
 - Typed accepts probed with the real dictionary (scratchpad probe18a.mts, ~80 answers): only the intended rejects remain (bare はい／うん; これでお願いします at ask_pay, which names a way to pay, not the slip).
+
+### Edits after the language review (2026-12-12, no new Gemini run)
+- I1: the 母 exchange moved onto the walk (arrive → recover → walk → phone → mom_ask … mom_end → door); the quest now ends at the konbini (clerk_reply → leave: 受領証を財布にしまって…ゆっくり帰ろう). 母's questions follow on from day 12 instead of repeating it: もう熱下がった？ 起きてて大丈夫なの？; 体調 is taught on the new narration line phone. mom_good → 佐藤さんのスープが効いたのかもね (効く pinned). mom_sake → お正月まで我慢するんだって（笑） (no box joke); mom_end → 風邪は治りかけが肝心なんだから、無理しちゃだめよ。じゃあ、またね (no あったかく repeat).
+- I2: accepts widened (probed with the real dictionary, scratchpad probe18a2.mts = my cases + the reviewer's probe18ar.mts cases):
+  - smalltalk: だいぶいいです／もうだいぶいいです, もう治りました／ほとんど治りました, もう平気です, 風邪で寝込んでいました／ちょっと寝込んでいました, 体調を崩してて, 咳はまだ出ますけど、もう大丈夫です (and 咳だけです), (はい／ええ、)そうなんです, はい、そうです, でも、もう良くなりました.
+  - mom_ask: 外に出られるようになったよ (now the hinted target, matching 起きてて大丈夫なの？), もう／やっと外に出られるようになったよ, 咳はまだ出るけど、 and だいぶいいよ。 leads, 大丈夫だよ、ご飯も食べられるようになったし, 起きられるようになったよ. Branch: 食べられてるよ／食べれてるよ, 平気（だよ）, だいぶいいよ, 熱はもうないよ／もう熱もないよ, 咳はまだ（ちょっと）出るけど、熱は下がったよ, 起きてても大丈夫だよ.
+  - ask_pay: これの支払いをお願いできますか, この払込票の支払いをお願いします, 払い込みお願いします, これを払いたいのですが, （これの）支払いをしたいです.
+  - Remaining rejects (intended): bare はい／うん; これでお願いします／これで払いたいんですが (a way to pay, not the slip); はい、お風邪で (echoes the clerk's honorific); 今コンビニ行ってきたところ (wrong, she hasn't been yet); まあまあかな; long-vowel お願いしまーす (engine question, M6).
+- I3: the smalltalk grid split: "better now" answers (anchor &better) × leads; cold-answer + でも leads × &better; おかげさまで × &better only; bare cold answers as their own grid; better-now + thanks. おかげさまで、風邪です and the doubled answers are rejected now (tested).
+- I4: mom_echo → 〜食べられるようになったなら、もう一安心ね (note and en updated).
+- M1: smalltalk → お風邪ですか？ 大丈夫ですか？ (note explains お風邪). M2: doc → ※この払込票をコンビニエンスストアのレジにお持ちください。／※バーコード部分を折り曲げたり、汚したりしないでください。 (hints updated). M3: new node azukari (五千円、お預かりします) before the stamp; receipt → 20円のお返しです。こちらが受領証になります…; note mentions こちら、お控えになります. M4: g-you-ni-naru note: change "少しずつでも、ある日からでも" with 来月から、スマホで払えるようになります; わかる／見える／聞こえる take ようになる directly. M5: 二日ぶりに外に出た (二日 read ふつか by readings:).

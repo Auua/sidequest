@@ -32,15 +32,24 @@ const nodeOf = (r: QuestRunner): string | undefined => {
 const start = (id: string) => new QuestRunner({ ...quest, start: id }, fresh())
 
 describe('day13-konbini-bills playthrough', () => {
-  it('main path: mask on, the slip, cash, the clerk, 母 (食べられるようになった), a question back', () => {
+  it('main path: the walk, 母 (外に出られるようになった), a question back, mask on, the slip, cash, the clerk', () => {
     const r = new QuestRunner(quest, fresh())
     const step = (expected: string, act: () => void) => {
       expect(nodeOf(r)).toBe(expected)
       act()
     }
     step('arrive', () => r.advance())
-    step('walk', () => r.advance())
     step('recover', () => r.advance())
+    step('walk', () => r.advance())
+    step('phone', () => r.advance())
+    step('mom_ask', () => {
+      expect(r.submit('うん')).toEqual({ correct: false })
+      expect(r.submit('うん、熱も下がって、外に出られるようになったよ')).toEqual({ correct: true })
+    })
+    step('mom_good', () => r.advance())
+    step('ask_back', () => r.choose(1))
+    step('mom_sake', () => r.advance())
+    step('mom_end', () => r.advance())
     step('door', () => r.choose(0))
     step('slip_intro', () => r.advance())
     step('doc', () => r.advance())
@@ -50,6 +59,7 @@ describe('day13-konbini-bills playthrough', () => {
     })
     step('scan', () => r.advance())
     step('pay', () => r.choose(0))
+    step('azukari', () => r.advance())
     step('paid', () => r.advance())
     step('receipt', () => r.advance())
     step('smalltalk', () => {
@@ -57,15 +67,7 @@ describe('day13-konbini-bills playthrough', () => {
       expect(r.submit('はい、でも、ご飯も食べられるようになりました')).toEqual({ correct: true })
     })
     step('clerk_reply', () => r.advance())
-    step('outside', () => r.advance())
-    step('mom_ask', () => {
-      expect(r.submit('うん')).toEqual({ correct: false })
-      expect(r.submit('うん、ご飯も食べられるようになったよ')).toEqual({ correct: true })
-    })
-    step('mom_good', () => r.advance())
-    step('ask_back', () => r.choose(1))
-    step('mom_sake', () => r.advance())
-    step('mom_end', () => r.advance())
+    step('leave', () => r.advance())
     expect(r.view().kind).toBe('end')
 
     const taught = r.state.taughtToday
@@ -108,6 +110,8 @@ describe('day13-konbini-bills playthrough', () => {
     r.advance()
     expect(nodeOf(r)).toBe('cash_pay')
     r.advance()
+    expect(nodeOf(r)).toBe('azukari')
+    r.advance()
     expect(nodeOf(r)).toBe('paid')
     expect(r.state.taughtToday).toContain('word:現金') // carried over from day1-konbini
   })
@@ -116,6 +120,7 @@ describe('day13-konbini-bills playthrough', () => {
     ['mom_ask', '熱は下がったよ', 'mom_echo', 'ask_back'],
     ['mom_ask', 'うん、ちゃんと食べてるよ', 'mom_echo', 'ask_back'],
     ['mom_ask', 'もう大丈夫だよ', 'mom_echo', 'ask_back'],
+    ['mom_ask', '平気だよ', 'mom_echo', 'ask_back'],
   ])('%s: %s goes to %s, then %s', (id, answer, node, after) => {
     const r = start(id)
     expect(r.submit(answer)).toEqual({ correct: true })
@@ -128,12 +133,14 @@ describe('day13-konbini-bills playthrough', () => {
     [0, 'mom_snow'],
     [1, 'mom_sake'],
     [2, 'mom_fine'],
-  ])('ask_back option %i goes to %s, then mom_end', (i, node) => {
+  ])('ask_back option %i goes to %s, then mom_end and on to the konbini door', (i, node) => {
     const r = start('ask_back')
     r.choose(i)
     expect(nodeOf(r)).toBe(node)
     r.advance()
     expect(nodeOf(r)).toBe('mom_end')
+    r.advance()
+    expect(nodeOf(r)).toBe('door')
   })
 
   it.each([
@@ -148,6 +155,13 @@ describe('day13-konbini-bills playthrough', () => {
     ['smalltalk', '熱は下がりました'],
     ['smalltalk', 'おかげさまで、だいぶ良くなりました'],
     ['smalltalk', 'はい、もう大丈夫です。ありがとうございます'],
+    ['smalltalk', 'はい、でも、もうだいぶいいです'],
+    ['smalltalk', 'もう治りました'],
+    ['smalltalk', 'はい、咳はまだ出ますけど、もう大丈夫です'],
+    ['smalltalk', 'ええ、そうなんです'],
+    ['ask_pay', 'これの支払いをお願いできますか'],
+    ['mom_ask', 'もう外に出られるようになったよ'],
+    ['mom_ask', '咳はまだ出るけど、ご飯も食べられるようになったよ'],
     ['mom_ask', 'うん、普通に食べられるようになったよ'],
     ['mom_ask', '熱は下がったよ。ご飯も食べられるようになったよ'],
     ['mom_ask', 'うん、食べれるようになったよ'],
@@ -159,6 +173,8 @@ describe('day13-konbini-bills playthrough', () => {
     ['ask_pay', 'はい'],
     ['smalltalk', 'はい'],
     ['mom_ask', 'うん'],
+    ['smalltalk', 'おかげさまで、風邪です'], // おかげさまで introduces good news only
+    ['smalltalk', 'はい、風邪です。風邪でした'],
   ])('%s rejects %s', (id, answer) => {
     expect(start(id).submit(answer)).toEqual({ correct: false })
   })
