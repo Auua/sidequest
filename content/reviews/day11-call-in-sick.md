@@ -29,4 +29,4 @@ Answered by gemini-3.5-flash after: gemini-3.8-flash (Gemini quota or rate limit
 - bye: grid no longer builds ありがとうございます。ありがとうございます; では／それでは closings and 結果がわかったらご連絡します added.
 - Text: g-nakereba-naranai pattern (ない → なければ); ask_off note V（さ）せていただく; buchou_ok 〜休まなければならないことになってるから; f-m think 熱も上がったし、ハルトにも言われたし、今日は会社を休もう; buchou_suggest leads with "rest" (fits both branches); dropoff drink taken from the fridge; etiquette note adds that no word after the start time makes people worry.
 
-**Final review fixes (2026-12-12):** senses pin ひく: 1169250 (sense 6, to catch a cold), so 風邪をひく no longer shows 引く "to pull".
+**Final review fixes (2026-12-12):** senses pin ひく: { id: 1169250, sense: 6 } ("to catch (a cold)"), so 風邪をひく no longer shows 引く "to pull".

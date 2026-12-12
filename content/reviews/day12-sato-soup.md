@@ -23,4 +23,4 @@ Answered by gemini-3.5-flash after: gemini-3.8-flash (Gemini quota or rate limit
   - sato_hi 休んでるところ; receive hint no longer steers past the slip; mom_echo says お隣さん, and its note on が／に is clarified; ginger note; g-kureru en scoped to standard speech.
 - Fix round 2 (re-review): mom_ask lead-ins 食べたよ／うん、大丈夫／大丈夫だよ／今日は restored for 隣の佐藤さん and 佐藤さん; stray 食べたよ、お隣さん prefix removed.
 
-**Final review fixes (2026-12-12):** senses pin ひく: 1169250 (sense 6, to catch a cold), so 風邪をひく no longer shows 引く "to pull".
+**Final review fixes (2026-12-12):** senses pin ひく: { id: 1169250, sense: 6 } ("to catch (a cold)"), so 風邪をひく no longer shows 引く "to pull".
