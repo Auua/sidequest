@@ -1,0 +1,61 @@
+import { beforeAll, describe, expect, it } from 'vitest'
+import { matchAnswer } from '../../src/lang/normalize'
+import { compileFixture, fixtureCtx, readFixture } from '../helpers/compile'
+
+const valid = readFixture('valid')
+
+beforeAll(async () => {
+  await fixtureCtx()
+}, 60000)
+
+/** Compiles `raw` as an accepted answer (real kuromoji, real compiler) and returns a matcher against it. */
+async function typed(raw: string): Promise<(input: string) => boolean> {
+  const yaml = valid.replace('    next: pick\n', `    next: pick\n    branches:\n      - { accept: [${raw}], next: done }\n`)
+  const bag = (await compileFixture(yaml)).nodes.bag
+  if (bag?.type !== 'input') throw new Error('bag is not an input')
+  const accept = bag.branches?.[0]?.accept
+  if (!accept) throw new Error('no branch')
+  return (input) => matchAnswer(input, accept)
+}
+
+describe('typed number answers: counter sound changes', () => {
+  const ok: [string, string[], string[]][] = [
+    ['4時', ['よじ', 'よ時', '4時', '4じ'], ['よんじ', 'しじ']],
+    ['7時', ['しちじ', 'ななじ'], ['しちじゅうじ']],
+    ['9時', ['くじ'], ['きゅうじ']],
+    ['3本', ['さんぼん', 'さん本', '3ぼん'], ['さんほん', 'さんぽん']],
+    ['1本', ['いっぽん', 'いっ本'], ['いちほん', 'いちぽん']],
+    ['13本', ['じゅうさんぼん'], ['じゅうさんほん']],
+    ['100本', ['ひゃっぽん'], ['ひゃくほん']],
+    ['1000本', ['せんぼん'], ['せんほん']],
+    ['3分', ['さんぷん'], ['さんふん']],
+    ['10分', ['じゅっぷん'], ['じゅうふん']],
+    ['1日', ['ついたち', 'いちにち'], ['いちび']],
+    ['14日', ['じゅうよっか'], ['じゅうよんにち']],
+    ['4人', ['よにん'], ['よんにん']],
+    ['1人', ['ひとり'], ['いちにん']],
+    ['20歳', ['はたち', 'にじゅっさい'], ['にじゅうさい']],
+    ['6回', ['ろっかい'], ['ろくかい']],
+    ['3階', ['さんがい'], ['さんかい']],
+    ['4月', ['しがつ'], ['よんがつ', 'よがつ']],
+  ]
+  for (const [raw, yes, no] of ok) {
+    it(raw, async () => {
+      const m = await typed(raw)
+      for (const y of yes) expect(m(y), y).toBe(true)
+      for (const n of no) expect(m(n), n).toBe(false)
+    })
+  }
+
+  it('430円 accepts kana numbers and mixed forms, not wrong numbers', async () => {
+    const m = await typed('430円')
+    for (const y of ['430円', '430えん', 'よんひゃくさんじゅう円', 'よんひゃくさんじゅうえん']) expect(m(y), y).toBe(true)
+    expect(m('よんひゃく円')).toBe(false)
+  })
+
+  it('emits no spoken form for a number whose sound change is not covered', async () => {
+    const m = await typed('300本')
+    expect(m('さんびゃっぽん')).toBe(false) // not covered: nothing rather than a guess
+    expect(m('300本')).toBe(true)
+  })
+})

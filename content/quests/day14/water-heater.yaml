@@ -1,0 +1,499 @@
+# Day 14, 朝 at home (Sunday 13 December; the city 駅伝 closes the road by 駅前 9–12時, the day-14 news; leftover snow from
+# the day-13 初雪 in shady spots). At 8時半 there is no hot water: the water heater's control panel has a red light on and
+# shows 「１１１」. A magnet on the fridge gives the 管理会社 (みどり管理, fictional) and says 設備のトラブル are taken 24 hours.
+# On f-m with day14_aquarium she has to be at the station at 12時 (day13-recovered), so she wants it sorted quickly.
+# The call: what to say first (the etiquette choice: building, room number and name before the problem; launching into
+# the problem is the slip, intro_again offers only the two good options). The operator asks what is wrong (typed, the
+# target grammar: お湯が出ないんです／給湯器が壊れているみたいなんです), which number is showing (typed: １１１と出ています),
+# asks her to switch the panel off and on; it still shows 111 (typed: まだ１１１が出ています／まだランプがついています).
+# The operator arranges a repair visit: today about 10時 (typed: １０時で大丈夫です…; asking for the afternoon branches to
+# op_pm: the afternoon is full, next is tomorrow evening, so she takes 10時). The 駅伝 may delay the repairer (op_road).
+# With day14_aquarium she then checks it will be done before she leaves at 11時半 (aq_tell → aq_ok: about 30 minutes'
+# work, done by about 11時 even if late; reached from both the 10時 answer and op_pm). She is asked to clear the area
+# around the heater on the balcony (typed: わかりました。片付けておきます…).
+# The visit (10時すぎ): the repairer came round the closed road; has she cleared the balcony (typed, the second target:
+# もう片付けてあります)? He replaces the old ignition part, the hot water is back, he warns that the shady snow at the
+# entrance has frozen (lead-in to day14-sato-snow in the evening); she thanks him (typed). It is 10時45分: time for a shower.
+# Grammar picked with `npm run vault-suggest` (the brief's targets, both vault status learning, unlinked and unused before):
+#   g-jidoushi-te-iru (new note, linked to vault "自動詞＋ている (jaljelle jaanyt tila)"): ランプがついている, 番号が出ている,
+#     壊れているみたい (remote, think, typed in ask_problem, display, retry), 消えていない, 凍っていて (thank).
+#   g-te-aru (new note, linked to vault "Vてあります (tarkoituksella tehty tila)"): マグネットが貼ってある, 書いてある (think),
+#     片付けてある, メモしてある (prep), typed in tidy (もう片付けてあります), 片付けてありますね (work).
+# Carried over: 都合 (day2-date-plan), 貼る (day1-super), 受付 (day11-clinic), 助かる (day3-noise, same sense pin),
+#   駅伝 and 凍る (day13-recovered, the day-14 news).
+# Registers: the operator (管理会社の人) 接客敬語 (〜でございます, 伺えるそうです, ご都合はいかがでしょうか); the repairer
+#   (修理の人) polite and plain-spoken; the player polite です／ます to both.
+# Reads: flag day14_aquarium (day13-recovered, f-m only; never set on other profiles, so they take the else paths).
+# Profiles: all. Flags later quests may read: none new.
+# New canon: her building is グリーンハイツ, room 305 (3F, as before: 山口さん lives below); the 管理会社 is みどり管理 (24-hour
+#   line for 設備 trouble); the water heater is on the balcony, its panel in the kitchen; the repair (an old ignition part
+#   replaced) was done by about 10時45分; the shady snow at the building entrance has frozen (day14-sato-snow clears it).
+# Etiquette point: on the phone to a 管理会社 (which manages many buildings), give the building, room number and your name
+#   before the problem (hedged: they may ask first, but saying it yourself is smoother).
+# validate warnings kept: the times and numbers ８時半, １１時半, ２０分, １０時４５分, １１１, ３０５号室 (merged by readings: so
+#   they read right; JMdict has no entries for numbers with counters), ハルト (a name), 業者 and 交換 (authored glosses under
+#   senses:, so no JMdict entry is linked), お待ち (少々お待ちください) and お気 (お気をつけて in thank's accepts): kuromoji's
+#   split of an honorific phrase, as in day3-ramen and day13-cafe. Furigana is correct for all (checked in the export).
+id: day14-water-heater
+title: 朝・お湯が出ない
+review: unreviewed
+start: wake
+readings:
+  ８時半: はちじはん
+  １０時: じゅうじ
+  １１時半: じゅういちじはん
+  １１時: じゅういちじ     # １１時前: read いちいちじ otherwise
+  様: さま                 # {player}様 (kuromoji reads it よう)
+  お手数: おてすう         # read おてかず otherwise
+  １０時４５分: じゅうじよんじゅうごふん
+  ３０分: さんじゅっぷん
+  ２０分: にじゅっぷん
+  ２４時間: にじゅうよじかん
+  １２時: じゅうにじ
+  １１１: いちいちいち          # an error code is read digit by digit
+  ３０５号室: さんまるごごうしつ   # room numbers are usually read digit by digit (also さんびゃくご)
+  管理会社: かんりがいしゃ
+  給湯器: きゅうとうき
+  伺える: { reading: うかがえる, base: 伺う, baseReading: うかがう }   # 伺えるそうです: potential of 伺う
+  木村: きむら
+  通れ: { reading: とおれ, base: 通る, baseReading: とおる }   # 通れません／通れなくて: potential of 通る (as in news-day14)
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  助かる: { id: 1344380, sense: 3 }   # 助かります／助かりました: "to be helped, to be saved trouble" (as in day3-noise)
+  業者: { gloss: "contractor; tradesperson (a firm hired for a job)" }   # JMdict's one sense starts "trader; dealer"
+  電源: { id: 1443220, sense: 2 }   # リモコンの電源を切る／入れる: "power (button)", not "source of electricity"
+  交換: { gloss: "replacement (of a part); exchange" }   # 部品を交換する; JMdict lists "replacement" seventh
+nodes:
+  wake:
+    type: line
+    text: 日曜日の朝８時半。顔を洗おうと思って蛇口をひねったけど、いくら待っても、冷たい水しか出てこない。
+    source: authored
+    hints:
+      ja: 朝、顔を洗おうとしました。でも、ずっと冷たい水です。お湯になりません。
+      note: 「蛇口」＝水が出るところ（ひねって水を出す）。「いくら〜ても」＝どんなに〜しても。「〜しか出てこない」＝〜だけが出る（ほかのものは出ない）。
+      en: Sunday, half past eight. I turned on the tap to wash my face, but no matter how long I wait, only cold water comes out.
+    teach: { words: [蛇口] }
+    next: remote
+
+  remote:
+    type: line
+    text: 台所の壁にある給湯器のリモコンを見ると、赤いランプがついていて、「１１１」という番号が出ている。
+    source: authored
+    hints:
+      ja: お湯を作る機械のスイッチを見ました。赤い光がついています。「１１１」と番号が見えます。
+      note: 「給湯器」＝お湯を作る機械。「リモコン」＝はなれた所から機械を動かすスイッチ。「ランプがついている」＝ランプが光っている状態。「番号が出ている」＝画面に番号が見える状態。どちらも、変わったあとの状態を言う「自動詞＋ている」です。
+      en: I look at the water heater's control panel on the kitchen wall. A red light is on, and the number "111" is showing.
+    teach: { words: [給湯器, 番号], grammar: [g-jidoushi-te-iru] }
+    next: think
+
+  think:
+    type: line
+    text: 給湯器が壊れているみたいだ。そういえば、冷蔵庫に管理会社のマグネットが貼ってある。「お部屋の設備のトラブルは、２４時間受付」と書いてある。
+    source: authored
+    hints:
+      ja: お湯の機械がこわれたようです。冷蔵庫に、アパートの会社の連絡先があります。部屋の機械の問題は、いつでも電話していいと書いてあります。
+      note: 「壊れているみたい」＝壊れたように見える（自動詞＋ている）。「管理会社」＝アパートの建物や部屋のことをする会社。「貼ってある」＝だれかが貼って、今もそこにある（他動詞＋てある）。「設備」＝建物や部屋についている機械など。「受付」＝電話や話を受けること。
+      en: "The water heater seems to be broken. Oh, right — there's a magnet from the property management company on the fridge. It says, \"Problems with your flat's fittings: calls taken 24 hours.\""
+    teach: { words: [壊れる, 管理会社, 貼る, 設備], grammar: [g-jidoushi-te-iru, g-te-aru] }
+    next: aq_gate
+
+  # day14_aquarium is set only on f-m (day13-recovered, when she agreed to the aquarium today at 12時).
+  aq_gate:
+    type: branch
+    if: { flag: day14_aquarium }
+    then: aq_worry
+    else: plain_go
+
+  aq_worry:
+    type: line
+    text: 今日はゆっくり寝るつもりだったのに……。１２時には駅でハルトと待ち合わせだし、シャワーも浴びたい。早く電話しよう。
+    source: authored
+    hints:
+      ja: 今日は遅くまで寝たかったです。でも、お昼の１２時に、駅でハルトと会う約束があります。その前にシャワーをしたいので、すぐ電話します。
+      note: 「〜つもりだったのに」＝そうしようと思っていたのに、できなかった（困った気持ち）。「待ち合わせ」＝会う時間と場所を決めて、そこで会うこと。「〜し」＝理由をならべる言い方。
+      en: And I meant to sleep in today... I'm meeting Haruto at the station at twelve, and I want a shower too. I'd better call right away.
+    next: ring
+
+  plain_go:
+    type: line
+    text: 今日は日曜日だけど、２４時間って書いてあるし、電話してみよう。
+    source: authored
+    hints:
+      ja: 今日は日曜日です。でも、いつでも電話していいと書いてあるので、電話します。
+      note: 「〜って書いてある」＝「〜と書いてある」の話し言葉。「〜し」＝理由を言う言い方。「〜てみる」＝ためしにする。
+      en: It's Sunday, but it says 24 hours, so I'll give them a call.
+    next: ring
+
+  ring:
+    type: line
+    speaker: 管理会社の人
+    text: お電話ありがとうございます。みどり管理、受付の木村でございます。
+    source: authored
+    hints:
+      ja: 電話に出たのは、管理会社の木村さんです。
+      note: 「〜でございます」＝「〜です」のとてもていねいな言い方。会社の電話では、まず会社の名前と自分の名前を言います。
+      en: Thank you for calling. Midori Property Management, Kimura at the front desk speaking.
+    teach: { words: [受付] }   # "reception (desk)", as in day11-clinic; the magnet's 24時間受付 (think) stays untaught
+    next: intro
+
+  # The option en lines are visible: none of them says which one skips the introduction.
+  intro:
+    type: choice
+    text: まず、何と言おう。
+    source: authored
+    hints:
+      ja: 相手は、たくさんの建物の部屋を管理している会社です。最初に何を言いますか。
+      note: 管理会社に電話する時は、問題を話す前に、建物の名前、部屋の番号、自分の名前を言うことが多いです。「〜と申します」＝「〜といいます」のていねいな言い方。
+      en: What should I say first?
+    options:
+      - text: グリーンハイツ３０５号室の{player}と申します。
+        en: This is {player}, from room 305 at Green Heights.
+        next: ask_problem
+      - text: おはようございます。グリーンハイツの３０５号室に住んでいる{player}です。
+        en: Good morning. My name's {player}; I live in room 305 at Green Heights.
+        next: ask_problem
+      - text: あの、お湯が出ないんですけど、どうしたらいいですか。
+        en: Um, the hot water isn't working. What should I do?
+        next: intro_again
+        etiquette:
+          ja: 管理会社は、たくさんの建物と部屋を管理しています。問題を話す前に、まず建物の名前と部屋の番号、自分の名前を言うのがふつうです。先に言わないと、相手は「どちらの建物の、何号室ですか」と聞き直さなければなりません（相手から先に聞いてくれることも多いですが、自分から言うと話が早く進みます）。
+          en: A property management company looks after many buildings and flats. People usually give the building name, the room number and their own name before describing the problem; otherwise the operator has to stop and ask which building and which flat. (Operators often ask first anyway, but saying it yourself gets things moving faster.)
+
+  intro_again:
+    type: choice
+    text: まず、何と言おう。
+    source: authored
+    hints:
+      ja: 問題を話す前に、どの建物の、何号室の、だれかを言いましょう。
+      note: 「〜号室」＝部屋の番号。「〜と申します」＝「〜といいます」のていねいな言い方。
+      en: What should I say first?
+    options:
+      - text: グリーンハイツ３０５号室の{player}と申します。
+        en: This is {player}, from room 305 at Green Heights.
+        next: ask_problem
+      - text: おはようございます。グリーンハイツの３０５号室に住んでいる{player}です。
+        en: Good morning. My name's {player}; I live in room 305 at Green Heights.
+        next: ask_problem
+
+  # A bare はい or お湯 does not say what is wrong (tested).
+  ask_problem:
+    type: input
+    speaker: 管理会社の人
+    text: グリーンハイツ３０５号室の{player}様ですね。いつもお世話になっております。本日はどうなさいましたか。
+    source: authored
+    hints:
+      ja: どうしたのか、聞いています。お湯が出ないこと、給湯器が壊れているみたいなことを話しましょう。
+      note: 「どうなさいましたか」＝「どうしましたか」のていねいな言い方。困っていることは「お湯が出ないんです」「給湯器が壊れているみたいなんです」のように言えます。「〜みたい」＝はっきりわからないけど、そう見える。
+      en: Room 305 at Green Heights — thank you for being with us. What seems to be the problem today?
+    accept:
+      - prefix: ['', 実は、, 実は, 朝から, 今朝から, 実は、朝から, 実は、今朝から]
+        core: [お湯が出ないんです, お湯が出なくて, お湯が出ません, お湯が出ないんですが, お湯が出ないんですけど, お湯が出ないんですよ, お湯が出ていないんです, お湯が出ていません, お湯が出なくて困っています,
+          お湯が出なくて困ってるんです, お湯が出なくて困っているんですが, お湯が出なくなりました, お湯が出なくなったんです, お湯が出なくなってしまいました, お湯が出なくなってしまったんです, お湯が出なくなっちゃって,
+          お湯が出なくなってしまって, 給湯器からお湯が出ないんです, 給湯器が壊れているみたいなんです, 給湯器が壊れているみたいです, 給湯器が壊れてるみたいです, 給湯器が壊れてるみたいなんです,
+          給湯器が壊れたみたいです, 給湯器が壊れたみたいなんです, 給湯器が壊れているみたいで, 給湯器が壊れてるみたいで, 給湯器が壊れたみたいで, 給湯器が壊れてしまったみたいです, 給湯器が壊れちゃったみたいです,
+          給湯器が壊れているようです, 給湯器が壊れているようなんです, 給湯器の調子が悪いんです, 給湯器の調子が悪いみたいです, 給湯器の調子がおかしいんです, 給湯器がおかしいんです, 給湯器が故障したみたいです,
+          給湯器が故障しているみたいです, 給湯器が故障してるみたいです, 給湯器が動かないんです, 給湯器が動かなくて, 冷たい水しか出ません, 冷たい水しか出ないんです, 水しか出ないんです, 水しか出ません,
+          お湯出ないんです, 給湯器壊れてるみたいです, シャワーのお湯が出ないんです, シャワーのお湯が出なくて]
+      - prefix: [お湯が出なくて、, お湯が出ないんです。, お湯が出ません。, 実は、お湯が出なくて、, 朝からお湯が出なくて、, 今朝からお湯が出なくて、, お湯が出ないんですが、, お湯が出ないんですけど、, お湯が出ないので、,
+          給湯器が壊れているみたいで、, 給湯器が壊れてるみたいで、, 赤いランプがついていて、, ランプがついていて、, エラーが出ていて、, 給湯器のランプがついていて、]
+        core: [給湯器が壊れているみたいです, 給湯器が壊れてるみたいです, 給湯器が壊れたみたいです, 壊れているみたいです, 壊れてるみたいです, 給湯器が壊れているみたいなんです, 給湯器の調子が悪いみたいです,
+          給湯器が故障したみたいです, 困っています, 困っているんです, 見ていただけますか, 見ていただけないでしょうか, 修理をお願いしたいんですが, 修理をお願いできますか, 電話しました, お電話しました,
+          どうすればいいですか, どうしたらいいですか, お湯が出ないんです, お湯が出ません, お湯が出なくて, お湯が出ていないんです]
+    next: display
+
+  # The operator asks which number is showing; an answer must give it (１１１, typed as ASCII or full-width digits, or in kana).
+  display:
+    type: input
+    speaker: 管理会社の人
+    text: お湯が出ない、ということですね。かしこまりました。給湯器のリモコンの画面に番号が出ていると思うのですが、何番でしょうか。
+    source: authored
+    hints:
+      ja: リモコンに見える番号を聞いています。「１１１」と出ていることを伝えましょう。
+      note: 「番号が出ている」＝画面に番号が見える状態。答えは「１１１と出ています」「１１１って出ています」「１１１です」など。「〜って」は「〜と」の話し言葉です。
+      en: So there's no hot water — I see. There should be a number showing on the water heater's control panel. Which number is it?
+    accept:
+      - prefix: ['', はい、, 今、, はい、今、, 赤いランプがついていて、, ランプがついていて、, エラーで, エラーで、]
+        core: [１１１です, １１１と出ています, １１１って出ています, １１１が出ています, １１１と出てます, １１１って出てます, １１１が出てます, １１１という番号が出ています, １１１という番号が出てます,
+          １１１と表示されています, １１１と表示されてます, １１１番です, １１１番が出ています, １１１というエラーが出ています, １１１のエラーが出ています, １１１と書いてあります, １１１って書いてあります,
+          １１１番と出ています, １１１, １１１番, エラー１１１です, エラーの１１１です, エラー１１１が出ています, １１１というエラーです, エラーコードは１１１です, １１１が表示されています,
+          １１１という番号です, １１１と出ていました, １１１って出ていました, １１１と出ていますね, １１１って出てますね]
+    next: op_111
+
+  op_111:
+    type: line
+    speaker: 管理会社の人
+    text: １１１ですね。それは、給湯器の火がつかない時に出るエラーです。お手数ですが、一度リモコンの電源を切って、もう一度入れてみていただけますか。
+    source: authored
+    hints:
+      ja: １１１は、火がつかないという意味です。リモコンのスイッチを切って、また入れてみてくださいと言っています。
+      note: 「お手数ですが」＝面倒なことをたのむ時のクッション言葉。「電源を切る／入れる」＝スイッチをオフ／オンにする。「〜てみていただけますか」＝ためしに〜してくださいの、ていねいな言い方。
+      en: "111 — I see. That's the error that shows when the heater can't light. Sorry for the trouble, but could you switch the control panel off once and then on again?"
+    teach: { words: [電源] }
+    next: retry
+
+  # Narration: she has tried it. The answer reports that nothing changed (bare はい is rejected, tested).
+  retry:
+    type: input
+    text: 言われたとおり、電源を切って、もう一度入れてみた。でも、赤いランプはまだついていて、「１１１」も消えていない。
+    source: authored
+    hints:
+      ja: やってみましたが、だめでした。まだ番号が出ていることを、木村さんに伝えましょう。
+      note: 「まだ〜ている」＝前と同じ状態が続いている。「消える」＝見えなくなる。答えは「やってみましたが、まだ１１１が出ています」「だめでした。まだランプがついています」など。
+      en: I did as she said — switched it off and on again. But the red light is still on, and the "111" hasn't gone away.
+    teach: { words: [消える], grammar: [g-jidoushi-te-iru] }
+    accept:
+      - prefix: ['', やってみましたが、, やってみましたけど、, やってみたんですが、, やってみたんですけど、, 切ってみましたが、, 入れ直してみましたが、, 電源を入れ直しましたが、, だめでした。,
+          すみません、だめでした。, やってみましたが、だめでした。, はい、やってみましたが、, はい、でも, やりましたが、, やったんですが、, 切って入れてみましたが、, 入れ直しましたが、]
+        core: [まだ１１１が出ています, まだ１１１が出てます, まだ１１１と出ています, まだ１１１と出てます, まだ１１１って出ています, まだ１１１って出てます, １１１がまだ出ています, まだ１１１が消えません,
+          １１１が消えません, まだ１１１が消えていません, １１１が消えていません, まだランプがついています, まだランプがついてます, まだ赤いランプがついています, まだ赤いランプがついてます, まだお湯が出ません,
+          お湯はまだ出ません, まだ消えません, まだ消えていません, 消えません, 消えていません, だめでした, だめです, まだだめです, まだだめでした, だめみたいです, 変わりません, 変わりませんでした,
+          変わらないです, 同じです, まだ同じです, まだ直りません, 直りませんでした, まだエラーが出ています, まだエラーが出てます, まだ１１１のままです, １１１のままです, まだ１１１です, まだついています,
+          まだついてます]
+      - prefix: [まだランプがついていて、, まだ赤いランプがついていて、, ランプがついていて、]
+        core: [１１１も消えていません, １１１も消えません, １１１が出ています, １１１も出ています, まだ１１１が出ています]
+    next: op_visit
+
+  # 10時 is the only slot today; the afternoon branches to op_pm (full, next tomorrow evening), then she takes 10時.
+  # A bare はい is not an answer to ご都合はいかがでしょうか (tested as rejected).
+  op_visit:
+    type: input
+    speaker: 管理会社の人
+    text: そうですか……。では、修理の業者を手配いたします。少々お待ちください。……お待たせいたしました。本日でしたら、１０時ごろに伺えるそうです。ご都合はいかがでしょうか。
+    source: authored
+    hints:
+      ja: 修理の人が、今日の１０時ごろ来られます。その時間で大丈夫かどうか、答えましょう。
+      note: 「業者」＝仕事として修理などをする会社や人。「手配する」＝人や物を用意する。「伺う」＝「行く・訪ねる」の謙譲語。「ご都合はいかがでしょうか」＝その時間で大丈夫ですか。答えは「１０時で大丈夫です」「お願いします」など。
+      en: I see... Then I'll arrange for a repair contractor. One moment, please. ... Thank you for waiting. They can come at about ten today. Would that suit you?
+    teach: { words: [修理, 業者, 伺う, 都合] }
+    accept:
+      - prefix: ['', はい、, はい。, わかりました。, よかった。, よかったです。, ありがとうございます。, ありがとうございます、, 助かります。, はい、ありがとうございます。]
+        core: [１０時で大丈夫です, １０時で大丈夫です。助かります, １０時で大丈夫です。ありがとうございます, １０時で大丈夫です。お待ちしています, １０時で大丈夫です。家で待っています, １０時でお願いします,
+          １０時でお願いします。助かります, １０時でお願いします。ありがとうございます, １０時でお願いします。お待ちしています, １０時でお願いします。家で待っています, １０時にお願いします,
+          １０時にお願いします。助かります, １０時にお願いします。ありがとうございます, １０時にお願いします。お待ちしています, １０時にお願いします。家で待っています, １０時ごろで大丈夫です,
+          １０時ごろで大丈夫です。助かります, １０時ごろで大丈夫です。ありがとうございます, １０時ごろで大丈夫です。お待ちしています, １０時ごろで大丈夫です。家で待っています, １０時ごろでお願いします,
+          １０時ごろでお願いします。助かります, １０時ごろでお願いします。ありがとうございます, １０時ごろでお願いします。お待ちしています, １０時ごろでお願いします。家で待っています, １０時ごろなら大丈夫です,
+          １０時ごろなら大丈夫です。助かります, １０時ごろなら大丈夫です。ありがとうございます, １０時ごろなら大丈夫です。お待ちしています, １０時ごろなら大丈夫です。家で待っています, １０時なら大丈夫です,
+          １０時なら大丈夫です。助かります, １０時なら大丈夫です。ありがとうございます, １０時なら大丈夫です。お待ちしています, １０時なら大丈夫です。家で待っています, １０時で問題ありません,
+          １０時で問題ありません。助かります, １０時で問題ありません。ありがとうございます, １０時で問題ありません。お待ちしています, １０時で問題ありません。家で待っています, １０時でいいです,
+          １０時でいいです。助かります, １０時でいいです。ありがとうございます, １０時でいいです。お待ちしています, １０時でいいです。家で待っています, １０時で結構です, １０時で結構です。助かります,
+          １０時で結構です。ありがとうございます, １０時で結構です。お待ちしています, １０時で結構です。家で待っています, １０時ですね。大丈夫です, １０時ですね。大丈夫です。助かります,
+          １０時ですね。大丈夫です。ありがとうございます, １０時ですね。大丈夫です。お待ちしています, １０時ですね。大丈夫です。家で待っています, １０時ですね。お願いします, １０時ですね。お願いします。助かります,
+          １０時ですね。お願いします。ありがとうございます, １０時ですね。お願いします。お待ちしています, １０時ですね。お願いします。家で待っています, １０時ですね。わかりました, １０時ですね。わかりました。助かります,
+          １０時ですね。わかりました。ありがとうございます, １０時ですね。わかりました。お待ちしています, １０時ですね。わかりました。家で待っています, １０時ごろですね。大丈夫です,
+          １０時ごろですね。大丈夫です。助かります, １０時ごろですね。大丈夫です。ありがとうございます, １０時ごろですね。大丈夫です。お待ちしています, １０時ごろですね。大丈夫です。家で待っています,
+          １０時ごろですね。お願いします, １０時ごろですね。お願いします。助かります, １０時ごろですね。お願いします。ありがとうございます, １０時ごろですね。お願いします。お待ちしています,
+          １０時ごろですね。お願いします。家で待っています, 大丈夫です, 大丈夫です。助かります, 大丈夫です。ありがとうございます, 大丈夫です。お待ちしています, 大丈夫です。家で待っています, お願いします,
+          お願いします。助かります, お願いします。ありがとうございます, お願いします。お待ちしています, お願いします。家で待っています, お願いいたします, お願いいたします。助かります,
+          お願いいたします。ありがとうございます, お願いいたします。お待ちしています, お願いいたします。家で待っています, ぜひお願いします, ぜひお願いします。助かります, ぜひお願いします。ありがとうございます,
+          ぜひお願いします。お待ちしています, ぜひお願いします。家で待っています, それでお願いします, それでお願いします。助かります, それでお願いします。ありがとうございます, それでお願いします。お待ちしています,
+          それでお願いします。家で待っています, それで大丈夫です, それで大丈夫です。助かります, それで大丈夫です。ありがとうございます, それで大丈夫です。お待ちしています, それで大丈夫です。家で待っています,
+          よろしくお願いします, よろしくお願いします。助かります, よろしくお願いします。ありがとうございます, よろしくお願いします。お待ちしています, よろしくお願いします。家で待っています, よろしくお願いいたします,
+          よろしくお願いいたします。助かります, よろしくお願いいたします。ありがとうございます, よろしくお願いいたします。お待ちしています, よろしくお願いいたします。家で待っています, １０時でお願いできますか,
+          １０時でお願いできますか。助かります, １０時でお願いできますか。ありがとうございます, １０時でお願いできますか。お待ちしています, １０時でお願いできますか。家で待っています]
+      - prefix: ['', はい、]
+        core: [１０時ならいます, １０時なら家にいます, 家にいますので、お願いします, １０時に家にいます, 今日来ていただけると助かります, 来ていただけると助かります, 今日来ていただけるんですね。助かります, １０時に来てください,
+          １０時に来ていただけますか, １０時で大丈夫です。よろしくお願いします, 大丈夫です。よろしくお願いします, 大丈夫です。１０時でお願いします, 大丈夫です。お願いします, 大丈夫です。１０時にお願いします]
+    next: op_road
+    branches:
+      - accept: [午後でもいいですか, 午後にしてもらえますか, 午後にしていただけますか, 午後はだめですか, 午後のほうがいいんですが, 午後の方がいいんですが,
+          午後がいいです, 午後にお願いできますか, 午後でお願いします, 午後は空いていますか, 午後のほうがいいです, 午後の方がいいです, 午後にしてもらえませんか,
+          午後にお願いしたいんですが, もっと遅い時間はだめですか, １２時以降はどうですか, もう少し遅くてもいいですか, 午後でも大丈夫ですか,
+          もう少し遅い時間はありますか, 午後はどうですか]
+        next: op_pm
+
+  op_pm:
+    type: choice
+    speaker: 管理会社の人
+    text: 申し訳ございません。本日の午後は、もう予定がいっぱいでして……。次は、明日の夕方になってしまいます。
+    source: authored
+    hints:
+      ja: 今日の午後は、修理の人が来られません。今日なら１０時、ほかの日なら明日の夕方です。
+      note: 「予定がいっぱい」＝もう時間がない。「〜てしまいます」＝残念な気持ち。お湯がないので、今日の１０時のほうが助かります。
+      en: I'm very sorry. This afternoon is already fully booked... The next opening would be tomorrow evening.
+    options:
+      - text: じゃあ、今日の１０時でお願いします。
+        en: Then ten o'clock today, please.
+        next: op_road
+      - text: 明日までお湯がないのは困るので、１０時でお願いします。
+        en: I can't do without hot water until tomorrow, so ten, please.
+        next: op_road
+
+  aq_gate2:
+    type: branch
+    if: { flag: day14_aquarium }
+    then: aq_tell
+    else: closing
+
+  aq_tell:
+    type: choice
+    text: １２時の待ち合わせに間に合うかな。聞いておこう。
+    source: authored
+    hints:
+      ja: ハルトと会う時間までに、修理が終わるか知りたいです。
+      note: 「間に合う」＝決まった時間に、おくれない。「〜ておこう」＝あとのために、今しておこう。
+      en: Will I make it to my twelve o'clock meeting? I'd better ask.
+    options:
+      - text: 実は、１１時半には出かけないといけないんですが、間に合いますか。
+        en: Actually, I have to leave by half past eleven. Will it be done in time?
+        next: aq_ok
+      - text: １１時半ごろに出かける予定があるんですが、大丈夫でしょうか。
+        en: I'm planning to head out at around half past eleven. Would that be all right?
+        next: aq_ok
+
+  aq_ok:
+    type: line
+    speaker: 管理会社の人
+    text: 作業は３０分ほどと聞いておりますので、少し遅れても、１１時ごろには終わると思います。
+    source: authored
+    hints:
+      ja: 修理は３０分ぐらいかかります。少しおくれても、１１時ごろには終わるだろうと言っています。
+      note: 「作業」＝仕事（ここでは修理）。「〜と聞いております」＝「〜と聞いています」のていねいな言い方。
+      en: I'm told the work takes about thirty minutes, so even if they're a little late, it should be finished by around eleven.
+    next: closing
+
+  op_road:
+    type: line
+    speaker: 管理会社の人
+    text: ただ、本日は駅伝で、駅前の道が１２時まで通れません。少し遅れるかもしれませんが、その場合はお電話いたします。
+    source: authored
+    hints:
+      ja: 今日は駅伝があって、駅の前の道に車が入れません。修理の人がおくれるかもしれないので、その時は電話をくれます。
+      note: 「駅伝」＝チームで、たすきをつないで長い道を走るレース。「通れません」＝通ることができません。「その場合は」＝もしそうなったら。
+      en: However, because of the ekiden today, the road in front of the station is closed until twelve. They may be a little late; if so, we'll call you.
+    teach: { words: [駅伝] }
+    next: aq_gate2
+
+  # A bare はい skips the reply to the request (tested as rejected).
+  closing:
+    type: input
+    speaker: 管理会社の人
+    text: それから、作業ができるように、ベランダの給湯器のまわりを片付けておいていただけますか。
+    source: authored
+    hints:
+      ja: 修理の人が仕事をしやすいように、ベランダの給湯器の近くにある物をどかしてください、とたのんでいます。わかったと答えて、電話を終えましょう。
+      note: 「片付けておく」＝あとのために、先に片付ける。答えは「わかりました。片付けておきます」「承知しました。よろしくお願いします」など。
+      en: Also, could you clear the area around the water heater on your balcony beforehand, so they can work?
+    teach: { words: [片付ける], grammar: [g-te-oku] }
+    accept:
+      - prefix: ['', はい、, わかりました。, わかりました、, はい、わかりました。, 承知しました。, 承知いたしました。, かしこまりました。, 大丈夫です。]
+        core: [片付けておきます, 片付けておきます。よろしくお願いします, 片付けておきますので、よろしくお願いします, 片付けておきます。よろしくお願いいたします, 片付けておきます。お願いします,
+          片付けておきます。ありがとうございます, 片付けておきます。ありがとうございました, 片付けておきます。失礼します, 片付けておきますね, 片付けておきますね。よろしくお願いします,
+          片付けておきますね。よろしくお願いいたします, 片付けておきますね。お願いします, 片付けておきますね。ありがとうございます,
+          片付けておきますね。ありがとうございました, 片付けておきますね。失礼します, 片付けときます, 片付けときます。よろしくお願いします, 片付けときますので、よろしくお願いします,
+          片付けときます。よろしくお願いいたします, 片付けときます。お願いします, 片付けときます。ありがとうございます, 片付けときます。ありがとうございました, 片付けときます。失礼します, 片付けます,
+          片付けます。よろしくお願いします, 片付けますので、よろしくお願いします, 片付けます。よろしくお願いいたします, 片付けます。お願いします, 片付けます。ありがとうございます, 片付けます。ありがとうございました,
+          片付けます。失礼します, すぐ片付けます, すぐ片付けます。よろしくお願いします, すぐ片付けますので、よろしくお願いします, すぐ片付けます。よろしくお願いいたします, すぐ片付けます。お願いします,
+          すぐ片付けます。ありがとうございます, すぐ片付けます。ありがとうございました, すぐ片付けます。失礼します, 今から片付けます, 今から片付けます。よろしくお願いします, 今から片付けますので、よろしくお願いします,
+          今から片付けます。よろしくお願いいたします, 今から片付けます。お願いします, 今から片付けます。ありがとうございます, 今から片付けます。ありがとうございました, 今から片付けます。失礼します, どかしておきます,
+          どかしておきます。よろしくお願いします, どかしておきますので、よろしくお願いします, どかしておきます。よろしくお願いいたします, どかしておきます。お願いします, どかしておきます。ありがとうございます,
+          どかしておきます。ありがとうございました, どかしておきます。失礼します, やっておきます, やっておきます。よろしくお願いします, やっておきますので、よろしくお願いします,
+          やっておきます。よろしくお願いいたします, やっておきます。お願いします, やっておきます。ありがとうございます, やっておきます。ありがとうございました, やっておきます。失礼します]
+      - prefix: ['', はい、, はい。]
+        core: [わかりました, わかりました。よろしくお願いします, わかりました。よろしくお願いいたします, わかりました。お願いします, 承知しました, 承知いたしました, 承知しました。よろしくお願いします, かしこまりました,
+          よろしくお願いします, よろしくお願いいたします, わかりました。ありがとうございます, わかりました。ありがとうございました, わかりました。失礼します, 了解しました]
+    next: prep
+
+  prep:
+    type: line
+    text: 電話を切って、ベランダの植木鉢やサンダルを部屋の中に入れた。すみには、まだ少し雪が残っている。給湯器の前はもう片付けてあるし、リモコンの番号もメモしてある。１０時すぎ、玄関のチャイムが鳴った。
+    source: authored
+    hints:
+      ja: 電話のあと、ベランダの物を部屋に入れました。給湯器の前には、もう何もありません。番号も紙に書きました。１０時すぎに、だれかが来ました。
+      note: 「片付けてある」「メモしてある」＝もうして、その結果が今もある（他動詞＋てある）。「すみ」＝はし。「残っている」＝なくならないで、まだある。
+      en: After the call, I brought the flowerpot and sandals on the balcony inside. There's still a little snow in the corner. The space in front of the heater is cleared now, and I've written down the number on the panel. Just after ten, the doorbell rang.
+    teach: { grammar: [g-te-aru] }
+    next: door
+
+  door:
+    type: line
+    speaker: 修理の人
+    text: おはようございます。みどり管理さんからのご依頼で、給湯器の修理に参りました。駅伝で駅前の道が通れなくて、少し遅くなってしまいました。すみません。
+    source: authored
+    hints:
+      ja: 修理の人が来ました。駅伝で道が使えなかったので、少しおそくなったと言っています。
+      note: 「〜からのご依頼で」＝〜にたのまれて。「参りました」＝「来ました」の謙譲語。
+      en: Good morning. Midori Property Management asked us to come and repair your water heater. The road in front of the station was closed for the ekiden, so I'm a bit late. Sorry about that.
+    next: tidy
+
+  # The drill is てある (もう片付けてあります); 片付けました／大丈夫です／どうぞ are natural and accepted too. Bare はい is rejected (tested).
+  tidy:
+    type: input
+    speaker: 修理の人
+    text: 給湯器はベランダですよね。管理会社さんから、まわりを片付けていただくようにお願いしてあると伺っているんですが……。
+    source: authored
+    hints:
+      ja: ベランダは、もう片付けました。そのことを「〜てあります」を使って伝えましょう。
+      note: 「お願いしてある」＝前にお願いして、そのままになっている（他動詞＋てある）。「伺っている」＝「聞いている」の謙譲語。自分がもうして、その結果が今もあることも「他動詞＋てあります」で言えます（片付けてあります）。答えは「はい、もう片付けてあります」「はい、片付けてありますので、どうぞ」など。
+      en: The water heater's on the balcony, right? I understand the management company asked you to clear the area around it...
+    accept:
+      - prefix: ['', はい、, はい。, ええ、, はい、もう, もう, ええ、もう, はい、ベランダは, ベランダは, ベランダはもう, はい、ベランダはもう, まわりは, 給湯器のまわりは, 給湯器の前は, 物は, 全部,
+          もう全部, はい、もう全部, はい、ちゃんと, ちゃんと]
+        core: [片付けてあります, 片付けてあります。どうぞ, 片付けてありますので、どうぞ, 片付けてあります。こちらです, 片付けてあります。こちらへどうぞ, 片付けてあります。どうぞこちらへ,
+          片付けてありますので、どうぞこちらへ, 片付けてありますよ, 片付けてありますよ。どうぞ, 片付けてありますよ。こちらです, 片付けてありますよ。こちらへどうぞ,
+          片付けてありますよ。どうぞこちらへ, 片付けておきました, 片付けておきました。どうぞ, 片付けておきましたので、どうぞ, 片付けておきました。こちらです,
+          片付けておきました。こちらへどうぞ, 片付けておきました。どうぞこちらへ, 片付けておきましたので、どうぞこちらへ, 片付けました, 片付けました。どうぞ, 片付けましたので、どうぞ, 片付けました。こちらです,
+          片付けました。こちらへどうぞ, 片付けました。どうぞこちらへ, 片付けましたので、どうぞこちらへ, きれいにしてあります, きれいにしてあります。どうぞ, きれいにしてありますので、どうぞ,
+          きれいにしてあります。こちらです, きれいにしてあります。こちらへどうぞ, きれいにしてあります。どうぞこちらへ, きれいにしてありますので、どうぞこちらへ]
+      - prefix: ['', はい、, ええ、]
+        core: [何も置いてありません, もう何も置いてありません, 何も置いてありませんので、どうぞ, 大丈夫です, 大丈夫です。どうぞ, 大丈夫です。片付けてあります, どうぞ, こちらです, どうぞ、こちらです, こちらへどうぞ]
+    next: work
+
+  work:
+    type: line
+    speaker: 修理の人
+    text: あ、きれいに片付けてありますね。助かります。じゃあ、ちょっと見てみますね。
+    source: authored
+    hints:
+      ja: ベランダがきれいなので、修理の人はうれしそうです。これから給湯器を見ます。
+      note: 「片付けてある」＝だれかが片付けて、今もきれいな状態（他動詞＋てある）。「助かります」＝楽になります、ありがたいです。
+      en: Oh, it's all nicely cleared. That helps. Right, let me take a look.
+    teach: { words: [助かる], grammar: [g-te-aru] }
+    next: fix
+
+  fix:
+    type: line
+    text: ２０分ほどして、修理の人が部屋に戻ってきた。火をつける部品が古くなっていたので、新しいものと交換したそうだ。蛇口をひねると、少しして、温かいお湯が出てきた。
+    source: authored
+    hints:
+      ja: ２０分ぐらいで、修理が終わりました。古い部品を、新しい部品にかえました。お湯がまた出るようになりました。
+      note: 「部品」＝機械の中の小さいパーツ。「交換する」＝古いものを新しいものにかえる。「〜そうだ」＝人から聞いたこと。
+      en: About twenty minutes later, the repairman came back in. The part that lights the flame had worn out, so he replaced it with a new one. When I turned on the tap, after a moment, warm water came out.
+    teach: { words: [部品, 交換] }
+    next: thank
+
+  # Thanks are the drill; a bare はい／気をつけます without thanks is rejected (tested).
+  thank:
+    type: input
+    speaker: 修理の人
+    text: これで、もう大丈夫です。あ、それから、建物の入り口の日陰の雪が凍っていて、すべりやすいので、気をつけてくださいね。
+    source: authored
+    hints:
+      ja: 修理が終わりました。日曜日なのに来てくれた修理の人に、お礼を言いましょう。
+      note: 「凍っている」＝氷になった状態（自動詞＋ている）。「日陰」＝日が当たらない所。お礼は「ありがとうございました。助かりました」「日曜日なのに、ありがとうございました」など。
+      en: That's it, you're all set. Oh, and the snow in the shade by the building entrance has frozen and it's slippery, so do be careful.
+    teach: { words: [凍る], grammar: [g-jidoushi-te-iru] }
+    accept:
+      - prefix: ['', はい、, 本当に, はい、気をつけます。, 気をつけます。, わかりました。気をつけます。, はい、わかりました。, 日曜日なのに, 日曜日なのに、, お休みの日に, 寒い中, 寒い中、, 朝早くから,
+          わざわざ, 早く来ていただいて、]
+        core: [ありがとうございました, ありがとうございました。気をつけます, ありがとうございました。お疲れ様でした, ありがとうございます, ありがとうございます。気をつけます, ありがとうございます。お疲れ様でした,
+          ありがとうございました。助かりました, ありがとうございました。助かりました。気をつけます, ありがとうございました。助かりました。お疲れ様でした, 助かりました。ありがとうございました,
+          助かりました。ありがとうございました。気をつけます, 助かりました。ありがとうございました。お疲れ様でした, 助かりました, 助かりました。気をつけます, 助かりました。お疲れ様でした,
+          ありがとうございました。本当に助かりました, ありがとうございました。本当に助かりました。気をつけます, ありがとうございました。本当に助かりました。お疲れ様でした, どうもありがとうございました,
+          どうもありがとうございました。気をつけます, どうもありがとうございました。お疲れ様でした, 助かりました。ありがとうございます, 助かりました。ありがとうございます。気をつけます,
+          助かりました。ありがとうございます。お疲れ様でした]
+      - prefix: ['', はい、, 本当に]
+        core: [お疲れ様でした。ありがとうございました, お疲れ様でした。ありがとうございました。助かりました, ありがとうございました。お気をつけて, ありがとうございました。お世話になりました, お世話になりました]
+    next: end_line
+
+  end_line:
+    type: line
+    text: 修理の人を見送って時計を見ると、まだ１０時４５分。やっと、温かいシャワーが浴びられる。
+    source: authored
+    hints:
+      ja: 修理の人が帰りました。まだ１０時４５分です。これで、温かいシャワーができます。
+      note: 「見送る」＝帰る人を、出口まで行って送る。「浴びられる」＝浴びることができる。
+      en: I saw the repairman off and checked the clock — still only 10:45. At last I can have a hot shower.
+    next: end
+
+  end:
+    type: end

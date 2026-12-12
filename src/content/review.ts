@@ -90,7 +90,7 @@ function rows(id: string, n: CompiledNode, dict: QuestDict): string[] {
 
 /** One profile's table. `profiles` labels the heading (default: the quest's own profile); `dict` fills the teach cards. */
 export function exportReviewMarkdown(quest: CompiledQuest, profiles: string[] = [quest.profile], dict: QuestDict = {}): string {
-  const overrides = Object.entries(quest.readings).map(([k, v]) => `${k}→${v}`).join(', ')
+  const overrides = Object.entries(quest.readings).map(([k, v]) => `${k}→${typeof v === 'string' ? v : v.reading + (v.base ? `（${v.base}）` : '')}`).join(', ')
   return [
     `## ${quest.title} (${quest.id}) — profile${profiles.length > 1 ? 's' : ''} ${profiles.join(', ')}`,
     '',

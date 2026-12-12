@@ -1,6 +1,8 @@
 // Spending guard for `npm run ai-review`: a local usage ledger (.ai-usage.json) plus hard limits checked BEFORE every
 // API attempt. No network. The Gemini key is never touched here. See docs/ai-gemini.md "Spending safety".
-import { existsSync, readFileSync, renameSync, writeFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { existsSync, readFileSync, realpathSync, renameSync, writeFileSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 
 /**
  * USD per 1M tokens. ESTIMATES, deliberately high: verify at https://ai.google.dev/pricing and lower them if you like.
@@ -97,6 +99,46 @@ function readLedger(path: string): LedgerFile {
   return { version: 1, entries: entries as LedgerEntry[] }
 }
 
+const LEDGER_NAME = '.ai-usage.json'
+
+/** Rank of an entry's state, so a merge keeps the more settled copy of the same id (reported or rejected beats an estimate). */
+const settled = (e: LedgerEntry): number => (e.reported || e.rejected ? 1 : 0)
+
+function writeLedgerFile(path: string, entries: LedgerEntry[]): void {
+  const tmp = `${path}.tmp`
+  writeFileSync(tmp, JSON.stringify({ version: 1, entries }, null, 2) + '\n')
+  renameSync(tmp, path)
+}
+
+/**
+ * The one ledger all git worktrees share: `<main checkout root>/.ai-usage.json`, the parent of `git rev-parse --git-common-dir`.
+ * Outside git it is `<cwd>/.ai-usage.json`. A local `<cwd>/.ai-usage.json` that is a different file is merged into it by entry
+ * id (union, an id kept once) and renamed to `.ai-usage.json.merged`, so running this again changes nothing.
+ * Not locked: two processes merging or writing at the same instant can lose one write (the guard's read-modify-write has always had that gap).
+ */
+export function ledgerPath(cwd: string = process.cwd()): string {
+  let shared = join(cwd, LEDGER_NAME)
+  try {
+    const common = execFileSync('git', ['rev-parse', '--path-format=absolute', '--git-common-dir'], { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+    if (common) shared = join(dirname(common), LEDGER_NAME)
+  } catch {
+    if (existsSync(join(cwd, '.git'))) console.warn('ai-budget: git failed in a repository, so spending is tracked per directory (not shared across worktrees)')
+    return shared
+  }
+  const local = join(cwd, LEDGER_NAME)
+  if (!existsSync(local)) return shared
+  if (existsSync(shared) && realpathSync(local) === realpathSync(shared)) return shared
+  const byId = new Map<string, LedgerEntry>()
+  for (const e of [...readLedger(shared).entries, ...readLedger(local).entries]) {
+    const have = byId.get(e.id)
+    if (!have || settled(e) > settled(have)) byId.set(e.id, e)
+  }
+  const merged = [...byId.values()].sort((a, b) => Date.parse(a.at) - Date.parse(b.at))
+  writeLedgerFile(shared, merged)
+  renameSync(local, `${local}.merged`)
+  return shared
+}
+
 export type Usage = { inputTokens: number; outputTokens: number }
 
 /** Token counts of an Interactions response (`usage.total_input_tokens`, `total_output_tokens` + `total_thought_tokens`), or undefined when absent. */
@@ -142,9 +184,7 @@ export function createBudget(opts: { ledgerPath: string; limits?: Limits; now?: 
   const save = (ledger: LedgerFile): void => {
     const cutoff = now().getTime() - KEEP_DAYS * 86_400_000
     const kept = ledger.entries.filter((e) => Date.parse(e.at) >= cutoff)
-    const tmp = `${opts.ledgerPath}.tmp`
-    writeFileSync(tmp, JSON.stringify({ version: 1, entries: kept }, null, 2) + '\n')
-    renameSync(tmp, opts.ledgerPath)
+    writeLedgerFile(opts.ledgerPath, kept)
   }
   const stats = (ledger: LedgerFile) => {
     const t = now()
@@ -245,9 +285,7 @@ export function dropUnreported(ledgerPath: string, now: Date = new Date(), older
   const drop = (e: LedgerEntry): boolean => !e.reported && !isRejected(e) && Date.parse(e.at) < GUARD_FIX_AT && now.getTime() - Date.parse(e.at) > olderThanMs
   const dropped = ledger.entries.filter(drop)
   if (dropped.length > 0) {
-    const tmp = `${ledgerPath}.tmp`
-    writeFileSync(tmp, JSON.stringify({ version: 1, entries: ledger.entries.filter((e) => !drop(e)) }, null, 2) + '\n')
-    renameSync(tmp, ledgerPath)
+    writeLedgerFile(ledgerPath, ledger.entries.filter((e) => !drop(e)))
   }
   return groupOf(dropped)
 }

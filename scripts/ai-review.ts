@@ -4,7 +4,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { GoogleGenAI } from '@google/genai'
 import { isQuestId } from './lib/quest-id'
-import { budgetLimits, createBudget, usageOf } from './lib/ai-budget'
+import { budgetLimits, createBudget, ledgerPath, usageOf } from './lib/ai-budget'
 import { buildRequest, interactionText, isLiteModel, parseEnv, parseFindings, reviewConfig, runChain, updateReviewFile } from './lib/ai-review'
 
 /** Per request; a stuck model times out and the chain moves on. Override with GEMINI_TIMEOUT_MS. */
@@ -36,7 +36,12 @@ const ai = new GoogleGenAI({ apiKey: config.apiKey })
 const envFile = existsSync('.env.local') ? parseEnv(readFileSync('.env.local', 'utf8')) : {}
 const { limits, warnings } = budgetLimits(envFile, process.env)
 for (const w of warnings) console.warn(`ai-review: ${w}`)
-const budget = createBudget({ ledgerPath: '.ai-usage.json', limits })
+let budget: ReturnType<typeof createBudget>
+try {
+  budget = createBudget({ ledgerPath: ledgerPath(), limits })
+} catch (e) {
+  fail((e as Error).message)
+}
 process.on('exit', () => console.log(budget.summary()))
 
 let result

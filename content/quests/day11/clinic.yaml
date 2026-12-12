@@ -1,0 +1,606 @@
+# Day 11, 昼 at 駅前のクリニック (Thursday 10 December; away: clinic). Continues day11-call-in-sick: 38.4度 this morning,
+# a sore throat since yesterday (day10-pair: scratchy in the afternoon; day10-sore-throat: hurting by the evening) and a
+# headache (call-in-sick wake). She told 部長 she would go at noon and report the result.
+# arrive shows the cough at bedtime last night (ゆうべも、寝るときに咳が出て), which the cough answer relies on.
+# Before going in (choice): a mask (with or without hand sanitiser) is right; going in without one because it is hard
+# to breathe is the etiquette slip (mask_again offers only the two good options). At reception (受付) she says why she
+# has come (typed); first visit, so she holds her マイナ保険証 to the card reader (narration). The 問診票 (document):
+# she writes her symptoms (typed) and her temperature (typed: ３８．４度, shown in the text: 今朝測ったとき).
+# The doctor: いつから (typed: 昨日から…), the body map twice (point: where in the throat → throat/neck; anything else →
+# head), the cough: どんなときに出ますか (typed: 寝るとき…, the target grammar; "hardly any cough" branches to a short
+# reply). Flu test (念のため) → negative: a throat cold (ruling: flu test negative, rest two or three days, so she can go
+# out lightly on day 13 and go back to work on Monday 14 Dec). She asks a question (typed: 何日ぐらい休んだらいいですか,
+# the second target grammar; bath / throat-care questions branch to short answers, "no questions" goes straight on), the
+# doctor says two or three days, then probably Monday. Prescription (処方箋 → the pharmacy next door, day11-pharmacy).
+# Thanks (typed), the bill at 受付, and a chat to 部長 with the result (typed). Ends heading to the pharmacy.
+# Grammar picked with `npm run vault-suggest` (the brief's targets, both vault status shaky, unlinked and unused before):
+#   g-toki (new, vault "V／adjとき"): 今朝測ったとき (form_temp), どんなときに出ますか (cough), 乾燥しているとき (cough_reply),
+#     熱が高いとき (bath_tip), のどが痛いとき (throat_tip); typed by the player in cough.
+#   g-tara-ii-desuka (new, vault "疑問詞＋Vたらいいですか"): 家でどうしたらいいか (ask_rest, the card sentence), 〜たらいいですよ
+#     (rest, the answer form, untaught there); typed by the player in ask_rest. g-toki is also taught on rx (下がらないときや…).
+# Carried over: 熱 (day10-sore-throat, day11-call-in-sick; same sense pin), のど (day10-sore-throat), 頭 (day11-call-in-sick),
+#   お大事に (day10-sore-throat, day11-call-in-sick), 風邪 and インフルエンザ (day10 news / quests) taught again here.
+# Registers: 受付 接客敬語 (〜ください, お待たせしました); the doctor polite and calm (です／ます, 〜ね); the player polite.
+# Reads: no flags. Sets: none. Profiles: all; the f-m end line mentions telling ハルト later.
+# Etiquette point: people with a fever or cough usually wear a mask at a clinic, and many clinics ask for it at the
+#   door (hedged: if a mask is hard to bear, reception can usually help).
+# validate warnings kept: the temperatures ３８．４度／３８度, the times １５分 and the amount １，９８０円 and
+# 二、三日 (merged by readings: so they read as one word; JMdict has no entries for numbers with counters), ①–④ (form
+# numbering), 書ける (書けます in a hint: the potential form, which JMdict has no entry for), おかけ (ご心配をおかけ
+# しました in an accept), 風邪 (pinned to an authored gloss, since JMdict's one sense adds "influenza; flu", wrong here)
+# and ハルト (a name). Furigana is correct for all of them (checked in the export); only 風邪 is a teach word.
+id: day11-clinic
+title: 昼・駅前のクリニック
+review: ai-checked
+start: arrive
+readings:
+  １２時: じゅうにじ
+  ３８．４度: さんじゅうはちてんよんど
+  ３８度: さんじゅうはちど
+  ４分: よんぶ          # ３８度４分 (body temperature, 分 = tenths of a degree)
+  １５分: じゅうごふん
+  二、三日: にさんにち
+  １，９８０円: せんきゅうひゃくはちじゅうえん
+  問診票: もんしんひょう
+  保険証: ほけんしょう
+  念のため: ねんのため
+  お大事に: おだいじに
+  咳: せき
+  入ろう: { reading: はいろう, base: 入る, baseReading: はいる }
+  舌: した
+  入り口: いりぐち
+  ①: いち             # form numbering (ai-review 2026-12-10 #1–#3)
+  ②: に
+  ③: さん
+  ④: よん
+senses:
+  お大事に: 1002390                  # merged by readings: (kuromoji splits お＋大事＋に)
+  熱: { id: 1467710, sense: 2 }      # "fever; temperature", not "heat" (as in day10-sore-throat, day11-call-in-sick)
+  ひく: { id: 1169250, sense: 6 }  # 風邪をひく: 引く sense 6 "to catch (a cold)" — not "to pull", not 轢く
+  会計: { id: 1198430, sense: 4 }    # お会計: "settlement (of a bill, fee), payment", not "accounting"
+  風邪: { gloss: "(common) cold" }    # JMdict's one sense adds "influenza; flu": wrong here, the flu test was negative
+nodes:
+  arrive:
+    type: choice
+    text: お昼の１２時すぎ、駅前のクリニックに着いた。熱があるし、咳も少し出る。ゆうべも、寝るときに咳が出て、あまり眠れなかった。中に入る前に、どうしよう。
+    source: authored
+    hints:
+      ja: 昼の１２時ごろ、駅の近くの病院に来ました。熱と咳があります。昨日の夜は、寝る時に咳が出て、よく寝られませんでした。入る前に、何をしますか。
+      note: 「クリニック」＝小さい病院。「〜し」＝理由を一つずつ言う言い方。「咳が出る」＝のどから「ゴホゴホ」と音が出る。「ゆうべ」＝昨日の夜。「寝るとき」＝寝ようとする時。
+      en: Just after twelve, I got to the clinic by the station. I have a fever and a bit of a cough. Last night I kept coughing when I went to bed and hardly slept. What should I do before I go in?
+    teach: { words: [咳] }
+    options:
+      - text: マスクをつけてから、中に入ろう。
+        en: I'll put on a mask before I go in.
+        next: reception
+      - text: マスクをつけて、入り口のアルコールで手も消毒しよう。
+        en: I'll put on a mask and use the hand sanitiser at the entrance too.
+        next: reception
+      - text: マスクをすると息が苦しいから、つけないで入ろう。
+        en: Breathing is hard with a mask on, so I'll go in without one.
+        next: mask_again
+        etiquette:
+          ja: 熱や咳があってクリニックに行く時は、待合室のほかの人にうつさないように、マスクをつける人がほとんどです。入り口で、そうお願いしているクリニックも多いです（マスクが苦しい時は、受付で言えば、相談にのってもらえることが多いです）。
+          en: When people with a fever or a cough go to a clinic, almost everyone wears a mask so as not to pass it on to others in the waiting room, and many clinics ask for one at the door. (If a mask is hard to bear, reception can usually help.)
+
+  mask_again:
+    type: choice
+    text: お昼の１２時すぎ、駅前のクリニックに着いた。熱があるし、咳も少し出る。ゆうべも、寝るときに咳が出て、あまり眠れなかった。中に入る前に、どうしよう。
+    source: authored
+    hints:
+      ja: ほかの人にうつさないように、マスクをつけて入りましょう。
+      note: 「うつす」＝自分の病気を、ほかの人にあげてしまうこと。「消毒」＝ばいきんを消すこと。
+      en: Just after twelve, I got to the clinic by the station. I have a fever and a bit of a cough. Last night I kept coughing when I went to bed and hardly slept. What should I do before I go in?
+    options:
+      - text: マスクをつけてから、中に入ろう。
+        en: I'll put on a mask before I go in.
+        next: reception
+      - text: マスクをつけて、入り口のアルコールで手も消毒しよう。
+        en: I'll put on a mask and use the hand sanitiser at the entrance too.
+        next: reception
+
+  # Accepted: why she has come (熱／のど／風邪), a request to be seen (診ていただけますか…), or 初めてなんですが, each with
+  # すみません／こんにちは／あの in front, and 初めてなんですが＋the reason. Rejected: こんにちは and はい (they say nothing).
+  reception:
+    type: input
+    speaker: 受付
+    text: こんにちは。今日は、どうされましたか？
+    source: authored
+    hints:
+      ja: どうして来たのか、受付の人に言いましょう。「熱があって……」や「初めてなんですが、診ていただけますか」と言えます。
+      note: 「どうされましたか」＝「どうしましたか」のていねいな言い方。病院でよく聞きます。「診る」＝医者が、病気やけがを見る。「〜ていただけますか」＝ていねいなお願い。
+      en: Hello. What brings you in today?
+    accept:
+      - prefix: ['', すみません、, こんにちは。, あの、, あの、すみません、, 初めてなんですが、, 初めてなんですけど、, 初めてです。, すみません、初めてなんですが、, こんにちは。初めてなんですが、, あの、初めてなんですが、, あの、初めてなんですけど、, すみません、初めてなんですけど、]
+        core: [熱があって, 熱があります, 熱があるんです, 熱があるんですが, 熱があるんですけど, 熱が出て, 熱が出てしまって, 熱が出たので,
+          熱があって、喉が痛いんです, 熱があって、喉も痛いんです, 熱があって、喉が痛いです, 熱があって、喉も痛いです, 熱と喉の痛みがあります,
+          喉が痛くて, 喉が痛いんです, 喉が痛いです, 熱があって、喉が痛くて, 熱があって、診ていただきたいんですが, 熱があるので、診ていただけますか,
+          風邪を引いたみたいで, 風邪を引いたみたいなんです, 風邪を引いてしまって, 風邪みたいなんです, 風邪を引いたみたいなので、診ていただけますか,
+          診ていただけますか, 診てもらえますか, 診ていただきたいんですが, 診察をお願いします, 診察をお願いしたいんですが,
+          予約していないんですが、診ていただけますか, 予約はしていないんですが、診ていただけますか, 予約していないんですが, 予約してないんですが,
+          熱があるんですが、診ていただけますか, 熱があるんですけど、診ていただけますか, 喉が痛くて、熱もあります, 喉が痛くて、熱もあるんです,
+          熱が出てしまいました, 熱が出ました, 具合が悪くて, 具合が悪いんです, 体調が悪くて, 体調が悪いんです, 熱が３８度あって, ３８度の熱があって,
+          ３８．４度の熱があって, 熱が３８度あるんです, 風邪を引いたみたいです, 熱があって、頭も痛いんです,
+          熱があって来ました, 熱が出たので来ました, 喉が痛くて来ました, 熱があって来たんですが, 喉が痛くて来たんですが, 熱があって、喉が痛いんですが,
+          熱があって、喉が痛いんですけど, 熱と喉の痛みがあって, 熱と喉の痛みがあるんです, 咳と熱があります, 熱と咳があります, 熱があって、咳も出ます,
+          熱があって、診てほしいんですが, 診てほしいんですが, 診察お願いします, 風邪ひいたみたいで, 風邪ひいたみたいです]
+      - prefix: [昨日から, 昨日の夜から, すみません、昨日から, あの、昨日から]
+        core: [熱があって, 熱があります, 熱があるんです, 喉が痛くて, 喉が痛いんです, 熱があって、喉が痛いんです, 熱が下がらなくて]
+      - prefix: ['', すみません、, こんにちは。, あの、, あの、すみません、]
+        core: [初めてなんですが, 初めてなんですけど, 初めてです, 初めて来ました]
+    next: card
+
+  card:
+    type: line
+    text: 受付で、保険証を出すように言われた。マイナ保険証を受付の横のカードリーダーに置いて、顔認証をする。
+    source: authored
+    hints:
+      ja: 受付の人に、保険証を見せてくださいと言われました。マイナンバーカードを機械の上に置いて、カメラで顔を確かめます。
+      note: 「保険証」＝健康保険の証明。病院で見せるカード。今は、マイナンバーカードを保険証として使う「マイナ保険証」か、マイナ保険証がない人に届く「資格確認書」を出します。「顔認証」＝カメラで顔を見て、本人かどうか確かめること。「〜ように言われた」＝〜してくださいと言われた。
+      en: At reception they asked for my health insurance card. I put my My Number card on the reader next to the desk and let it check my face.
+    teach: { words: [受付, 保険証] }
+    next: monshin
+
+  monshin:
+    type: line
+    speaker: 受付
+    text: ありがとうございます。では、こちらの問診票にご記入ください。ご記入が終わりましたら、受付までお持ちください。
+    source: authored
+    hints:
+      ja: この紙に、体のことを書いてください。書いたら、受付に出してください。
+      note: 「問診票」＝医者に会う前に、症状などを書く紙。「ご記入ください」＝書いてください（ていねいな言い方）。「ご記入が終わりましたら」＝書き終わったら（ていねいな言い方）。「お持ちください」＝持ってきてください。
+      en: Thank you. Please fill in this medical questionnaire, and bring it to reception when you're done.
+    teach: { words: [問診票, 記入] }
+    next: form
+
+  form:
+    type: line
+    style: document
+    text: |-
+      問診票
+      ①今日はどうされましたか。（症状）
+      ②熱はありますか。　ない　・　ある（　　　度）
+      ③今、飲んでいる薬はありますか。
+      ④アレルギーはありますか。
+    source: authored
+    hints:
+      ja: 問診票です。①今の体の具合、②熱、③飲んでいる薬、④アレルギーを書きます。
+      note: 「症状」＝病気の時の、体の具合（熱、咳、痛みなど）。「アレルギー」＝ある食べ物や薬で、体の具合が悪くなること。
+      en: "Medical questionnaire: 1. What brings you in today? (symptoms) 2. Do you have a fever? No / Yes (__ degrees) 3. Are you taking any medicine now? 4. Do you have any allergies?"
+    teach: { words: [症状] }
+    next: form_symptom
+
+  # A form answer: short noun lists (熱、のどの痛み、頭痛) or sentences (熱があって、のどが痛いです); a single symptom is a
+  # true partial answer and is accepted. Rejected: はい／ない (tested).
+  form_symptom:
+    type: input
+    text: ①に、今の症状を書こう。
+    source: authored
+    hints:
+      ja: 熱があって、のどが痛いです。頭も痛いです。それを書きましょう。「熱、のどの痛み」のように短く書いてもいいです。
+      note: 問診票には、短く「熱、のどの痛み、頭痛」と書くことが多いです。文で「熱があって、のどが痛いです」と書いてもいいです。「頭痛」＝頭が痛いこと。
+      en: "Under 1, I'll write my symptoms."
+    accept:
+      - prefix: [熱、, 熱と, 発熱、]
+        core: [喉の痛み, 喉の痛みと頭痛, 喉の痛み、頭痛, 喉の痛み、頭痛、咳, 喉の痛み、咳, 喉の痛みと咳, 喉の痛み、咳、頭痛]
+      - prefix: [熱があって、, 熱があります。, 熱が出て、, 熱があり、, 昨日から熱があって、, 熱が出ました。, '']
+        core: [喉が痛い, 喉が痛いです, 喉も痛いです, 喉も痛い, 喉が痛くて、頭も痛い, 喉が痛くて、頭も痛いです, 喉と頭が痛いです,
+          喉と頭が痛い, 喉が痛くて、咳も出ます, 喉が痛いです。頭も痛いです, 喉が痛いです。咳も出ます]
+      - 喉の痛み
+      - 熱、喉
+      - 熱、喉、頭
+      - 喉、熱
+      - 喉の痛み、熱
+      - 喉の痛み、熱、頭痛
+      - 喉の痛みと熱
+      - 熱、咳、喉の痛み
+      - 熱、頭痛、喉の痛み
+      - 熱、咳、喉の痛み、頭痛
+      # order-free: the throat first, or after other items
+      - prefix: [喉の痛み、, 喉の痛みと]
+        core: [熱, 頭痛, 熱、頭痛, 頭痛、熱, 熱、咳, 咳, 熱と頭痛, 咳、熱, 熱、咳、頭痛]
+      - 頭痛、喉の痛み
+      - 頭痛、喉の痛み、熱
+      - 頭痛、熱、喉の痛み
+      - 咳、喉の痛み
+      - 咳、熱、喉の痛み
+      - 喉が痛い、熱がある
+      - 発熱（３８．４度）、喉の痛み
+      - ３８度の熱、喉の痛み
+      - ３８．４度の熱、喉の痛み
+    # A true answer without the throat (熱, 風邪, 熱、頭痛…): she adds it in a short thought, so the doctor's 熱と、のどの
+    # 痛みですね (since) still follows.
+    branches:
+      - accept: [熱, 熱がある, 熱があります, 発熱, 風邪, 熱、頭痛, 熱、咳, 熱、頭痛、咳, 熱と頭痛, 熱があって、頭が痛いです, 風邪、熱, 頭痛、熱, 咳、熱, 頭痛, 咳, 熱、咳、頭痛]
+        next: form_more
+    next: form_temp
+
+  form_more:
+    type: line
+    text: あ、のどの痛みも書いておこう。いちばんつらいのは、のどだから。
+    source: authored
+    hints:
+      ja: のどが痛いことも、書いておきます。のどがいちばん痛いです。
+      note: 「〜ておこう」＝あとのために、今しておく。「つらい」＝体や心が、とても苦しい。
+      en: Oh, I should write down the sore throat too. My throat is what's worst.
+    next: form_temp
+
+  # The temperature is shown in the text (今朝測ったとき、３８．４度). Accepted: the number alone or with ある／あり／
+  # あります in front (written as ３８．４度 or ３８度４分). Rejected: ある／あります without a number (the form asks 何度).
+  form_temp:
+    type: input
+    text: ②は熱。今朝測ったときは、３８．４度だった。
+    source: authored
+    hints:
+      ja: 今朝の熱は、３８．４度でした。それを書きましょう。
+      note: 「測ったとき」＝測った、その時。「〜とき」の前の動詞が「た」の形だと、そのことが終わった時です。体温は「３８．４度」とも「３８度４分」とも言います。
+      en: "Under 2, the fever. When I took my temperature this morning, it was 38.4."
+    teach: { grammar: [g-toki] }
+    accept:
+      - prefix: ['', ある、, あり、, ある, あります。, はい、, 今朝、, ある、今朝]
+        core: [３８．４度, ３８．４度です, ３８度４分, ３８度４分です, ３８．４, ３８．４℃, ３８．４度でした, ３８度４分でした, 三十八度四分, 三十八．四度]
+    next: called
+
+  called:
+    type: line
+    text: 問診票を受付に出すと、熱がある人用の小さい部屋で待つように言われた。しばらくすると、名前を呼ばれて、診察室に入った。
+    source: authored
+    hints:
+      ja: 書いた紙を受付に出すと、熱がある人のための部屋で待ってくださいと言われました。名前を呼ばれて、医者のいる部屋に入りました。
+      note: 「〜用」＝〜のための（熱がある人用＝熱がある人のための）。「呼ばれる」＝名前を言われる。「診察室」＝医者が病気を見る部屋。
+      en: When I handed in the questionnaire, they asked me to wait in a small room for patients with a fever. After a while my name was called, and I went into the consultation room.
+    next: since
+
+  # The pain began yesterday (day10-pair afternoon, worse by the evening): 昨日から with 昼／お昼／午後／夕方／夜／仕事中,
+  # with のどは／痛みは／はい in front. 今朝から is rejected: the throat hurt yesterday (the hints say so).
+  since:
+    type: input
+    speaker: 医師
+    text: こんにちは。問診票、見ました。熱と、のどの痛みですね。痛みはいつからですか？
+    source: authored
+    hints:
+      ja: のどは、昨日の昼から少しイガイガして、夜には痛くなりました。「昨日から」と答えましょう。
+      note: 「いつから」＝始まったのはいつか。「昨日から」「昨日の夜から」のように「〜から」で答えます。「痛み」＝痛いこと（「痛い」の名詞の形）。
+      en: Hello. I've read your questionnaire. A fever and a sore throat, I see. Since when has it been hurting?
+    teach: { words: [痛み] }
+    accept:
+      - prefix: ['', 喉は, 痛みは, 喉の痛みは, はい、, ええと、, えっと、]
+        core: [昨日から, 昨日からです, 昨日の昼から, 昨日の昼からです, 昨日のお昼から, 昨日のお昼からです, 昨日の午後から, 昨日の午後からです,
+          昨日の夕方から, 昨日の夕方からです, 昨日の夜から, 昨日の夜からです, 昨日の昼ごろから, 昨日の昼ごろからです, 昨日の仕事中から, 昨日の仕事中からです,
+          昨日、仕事をしているときから, 昨日、仕事をしているときからです, 昨日の昼から少しイガイガして、夜から痛いです,
+          昨日の昼からイガイガしていて、夜から痛くなりました, 昨日の昼からです。夜から痛くなりました, 昨日からです。夜から痛くなりました, 昨日、仕事をしている時から, 昨日、仕事をしている時からです,
+          昨日の昼ぐらいから, 昨日の昼ぐらいからです, 昨日のお昼ぐらいから, 昨日のお昼ぐらいからです, 昨日の夕方ぐらいから, 昨日の夕方ぐらいからです,
+          昨日の夜ぐらいから, 昨日の夜ぐらいからです, 昨日の昼くらいから, 昨日の昼くらいからです, 昨日のお昼くらいから, 昨日のお昼くらいからです,
+          昨日の夕方くらいから, 昨日の夕方くらいからです, 昨日の夜くらいから, 昨日の夜くらいからです, 昨日です, 昨日からちょっと痛くて]
+      - prefix: ['', 喉は, はい、]
+        core: [昨日から痛いです, 昨日から痛くて, 昨日の昼から痛いです, 昨日の昼から痛くて, 昨日のお昼から痛いです, 昨日のお昼からちょっと痛くて,
+          昨日の午後から痛いです, 昨日の午後から痛くて, 昨日の夕方から痛いです, 昨日の夕方から痛くて, 昨日の夜から痛いです, 昨日の夜から痛くて,
+          昨日のお昼から痛くて, 昨日の昼からちょっと痛くて]
+    next: point_throat
+
+  point_throat:
+    type: point
+    map: body-front
+    speaker: 医師
+    text: 昨日からですね。のどの、どのあたりが痛みますか？指でさしてください。
+    source: authored
+    hints:
+      ja: のどが痛いです。体の絵の、のどのところをさしましょう。
+      note: 「どのあたり」＝どこのへん。「痛む」＝痛い。「指でさす」＝指で、その場所を見せる。
+      en: Since yesterday, then. Whereabouts in your throat does it hurt? Please point to it.
+    accept: [throat, neck]
+    next: open_mouth
+
+  open_mouth:
+    type: line
+    speaker: 医師
+    text: では、口を開けて、舌を出してください。……ああ、のどが赤く腫れていますね。
+    source: authored
+    hints:
+      ja: 口を大きく開けてください。……のどが赤くて、大きくなっていますね。
+      note: 「舌を出す」＝口の中の舌を、外に出す。「腫れる」＝けがや病気で、その場所がふくらむこと。
+      en: Now open your mouth and stick out your tongue. ...Ah, your throat is red and swollen.
+    teach: { words: [のど, 腫れる] }
+    next: point_more
+
+  point_more:
+    type: point
+    map: body-front
+    speaker: 医師
+    text: ほかに、痛いところはありますか？
+    source: authored
+    hints:
+      ja: 今朝起きた時、頭も痛かったですね。頭をさしましょう。
+      note: 「ほかに」＝それ以外に。「痛いところ」＝痛い場所。
+      en: Does it hurt anywhere else?
+    accept: [head]
+    next: cough
+
+  # どんなときに出ますか: 寝るとき／夜寝るとき／横になったとき／寝ているとき／朝起きたとき／話すとき (+に), alone or with
+  # 咳が出ます／よく出ます／少し出ます…; 夜に／夜だけ also count. "Hardly any cough" branches to cough_none.
+  # Rejected: はい (the question is どんなとき, tested).
+  cough:
+    type: input
+    speaker: 医師
+    text: 頭も痛いんですね。熱のせいかもしれません。咳は、どんなときに出ますか？
+    source: authored
+    hints:
+      ja: 夜、寝る時に、咳が出ます。「寝るとき、咳が出ます」と答えましょう。
+      note: 「どんなとき」＝どういう時。「寝るとき」＝寝ようとする時。「動詞（辞書形）＋とき」で、その時のことを言います。「〜のせい」＝〜が理由で（よくないことに使う）。
+      en: Your head hurts too. It may be the fever. When do you cough — at what times?
+    teach: { words: [頭, 咳, 熱], grammar: [g-toki] }
+    accept:
+      - prefix: [寝るとき, 寝るときに, 夜寝るとき, 夜寝るときに, 夜、寝るとき, 横になったとき, 横になったときに, 寝ているとき, 寝ているときに,
+          朝起きたとき, 朝起きたときに, 話すとき, 話すときに, 話しているとき, 話しているときに, はい、寝るとき, 主に寝るとき, 夜, 夜に, 夜だけ, 寝るときと朝起きたとき, 寝るときとか、朝起きたとき, 寝るときと朝, 朝と寝るとき,
+          寝る時と朝起きた時, 朝と寝る時]
+        core: [咳が出ます, よく出ます, 少し出ます, 出ます, 咳が少し出ます, 咳がよく出ます, よく咳が出ます, 少し咳が出ます, ちょっと出ます, 咳がひどいです, です, 咳が出ることが多いです, 出ることが多いです]
+      - 寝るとき
+      - 夜寝るとき
+      - 横になったとき
+      - 寝ているとき
+      - 朝起きたとき
+      - 話すとき
+      - 夜
+      - 夜だけ
+      - prefix: [寝る時, 寝る時に, 夜寝る時, 夜寝る時に, 横になった時, 横になった時に, 寝ている時, 寝ている時に, 朝起きた時, 朝起きた時に, 話す時, 話す時に,
+          話している時, 話している時に, 横になると, 寝る前に, 夜になると, 寝ようとすると, 寝ようとするとき, 寝ようとする時, 朝と夜, 朝と夜に]
+        core: [咳が出ます, よく出ます, 少し出ます, 出ます, 咳が少し出ます, 咳がよく出ます, よく咳が出ます, 少し咳が出ます, ちょっと出ます, です]
+      - 寝る時
+      - 夜寝る時
+      - 横になった時
+      - 寝ている時
+      - 朝起きた時
+      - 話す時
+      - 寝ようとするとき
+      - 寝ようとする時
+      - 寝るときと朝起きたとき
+      - 寝る時と朝起きた時
+      - 寝るときとか、朝起きたときです
+    branches:
+      - accept:
+          - prefix: ['', 咳は, いいえ、咳は, いえ、咳は]
+            core: [あまり出ません, ほとんど出ません, そんなに出ません, まだあまり出ません, 少しだけです, あまり出ないです, ほとんど出ないです]
+        next: cough_none
+    next: cough_reply
+
+  cough_reply:
+    type: line
+    speaker: 医師
+    text: わかりました。咳は、のどが乾燥しているときに出やすいので、部屋を少し加湿するといいですよ。
+    source: authored
+    hints:
+      ja: 咳は、のどがかわいている時に出やすいです。部屋の空気に、水を少し入れるといいです。
+      note: 「乾燥している」＝水が少なくて、かわいている。「〜とき」＝その時。「出やすい」＝出ることが多い。「加湿する」＝空気に水分を足す。
+      en: I see. Coughs come more easily when the throat is dry, so it helps to humidify your room a little.
+    teach: { grammar: [g-toki] }
+    next: test
+
+  cough_none:
+    type: line
+    speaker: 医師
+    text: 咳はあまり出ないんですね。わかりました。
+    source: authored
+    hints:
+      ja: 咳は少ないんですね。わかりました。
+      note: 「〜んですね」＝相手の話を聞いて、たしかめる言い方。
+      en: So you hardly cough. All right.
+    next: test
+
+  test:
+    type: line
+    speaker: 医師
+    text: 念のため、インフルエンザの検査をしておきましょう。鼻に細い綿棒を入れますね。少し痛いかもしれません。
+    source: authored
+    hints:
+      ja: もしもの時のために、インフルエンザかどうか、調べましょう。鼻に細い棒を入れます。少し痛いかもしれません。
+      note: 「念のため」＝たぶん大丈夫だけど、もしもの時のために。「検査」＝病気かどうか調べること。「綿棒」＝先に綿がついた細い棒。
+      en: Just to be safe, let's do a flu test. I'll put a thin swab in your nose. It may hurt a little.
+    teach: { words: [念のため, 検査] }
+    next: wait
+
+  wait:
+    type: line
+    text: その部屋で１５分ぐらい待って、もう一度、診察室に呼ばれた。
+    source: authored
+    hints:
+      ja: また、その部屋で待ちました。１５分ぐらいあとで、また呼ばれました。
+      note: 「〜ぐらい」＝だいたい。「もう一度」＝また。
+      en: I waited about fifteen minutes in that room and was called back into the consultation room.
+    next: result
+
+  result:
+    type: line
+    speaker: 医師
+    text: 検査の結果ですが、インフルエンザは陰性でした。のどの風邪ですね。
+    source: authored
+    hints:
+      ja: 調べた答えです。インフルエンザではありませんでした。のどにくる風邪です。
+      note: 「結果」＝調べて、わかったこと。「陰性」＝検査で、その病気が見つからなかったこと（反対は「陽性」）。
+      en: As for the test result, it's negative for flu. It's a cold in your throat.
+    teach: { words: [結果, 陰性, 風邪] }
+    next: ask_rest
+
+  # The target: 何日ぐらい／どのくらい休んだらいいですか (休めばいいですか, 〜でしょうか, 休んだほうがいいですか) and
+  # いつから（仕事に／会社に）行ったらいいですか／行ってもいいですか, with 仕事は／あの／すみません in front.
+  # Branches: bath questions → bath_tip; throat care / what to eat or drink → throat_tip; "no questions" → rest (the
+  # doctor gives the advice anyway; a question about medicine also goes there, and rx follows at once). Also accepted in the
+  # main list: yes/no forms (仕事に行ってもいいですか, 明日も休んだほうがいいですか) and いつまで休んだらいいですか.
+  # Rejected: はい (it doesn't ask anything, tested).
+  ask_rest:
+    type: input
+    speaker: 医師
+    text: インフルエンザではないので、安心してください。お仕事のことや、家でどうしたらいいかなど、何か聞きたいことはありますか？
+    source: authored
+    hints:
+      ja: 仕事を何日休むか、聞きましょう。「何日ぐらい休んだらいいですか」と聞けます。
+      note: 「何日ぐらい＋〜たらいいですか」＝どうするのがいいか、相手に決めてもらう聞き方。「家でどうしたらいいか」＝家で、どうするのがいいか（質問が文の中に入った形）。「〜ばいいですか」「〜たらいいでしょうか」とも言います。
+      en: It isn't the flu, so you can relax. Is there anything you'd like to ask — about work, or what to do at home?
+    teach: { grammar: [g-tara-ii-desuka] }
+    accept:
+      # stems × endings: the target 疑問詞＋〜たら／〜ば＋いいですか in every polite ending (良い written by hand: see Decisions)
+      - prefix: [何日ぐらい休んだら, 何日くらい休んだら, 何日休んだら, 何日間休んだら, 何日間ぐらい休んだら, どのくらい休んだら, どのぐらい休んだら,
+          どれくらい休んだら, どれぐらい休んだら, いつまで休んだら, 何日ぐらい休めば, 何日くらい休めば, 何日休めば, 何日間休めば, どのくらい休めば, どのぐらい休めば,
+          どれくらい休めば, どれぐらい休めば, いつまで休めば, 仕事を何日ぐらい休んだら, 会社を何日ぐらい休んだら, 何日ぐらい仕事を休んだら, 何日ぐらい会社を休んだら,
+          仕事は何日ぐらい休んだら, 仕事は何日くらい休んだら, 仕事は何日ぐらい休めば, 仕事は何日くらい休めば, 仕事はどのくらい休んだら, 会社は何日ぐらい休んだら, お仕事は何日ぐらい休んだら, 仕事、何日休んだら, 何日ぐらい家で休んだら, いつから仕事に行ったら, いつから行ったら, いつから行けば,
+          いつ仕事に戻ったら, いつから仕事に戻ったら, いつから会社に行ったら]
+        core: [いいですか, いいでしょうか, 良いですか, 良いでしょうか, よろしいですか, よろしいでしょうか, いい]
+      - prefix: [あの、, すみません、, あの、すみません、, じゃあ、, それでは、, 仕事は, お仕事は, 会社は, あの、仕事は, すみません、仕事は, はい、]
+        core: [何日ぐらい休んだらいいですか, 何日くらい休んだらいいですか, 何日休んだらいいですか, どのくらい休んだらいいですか, 何日ぐらい休めばいいですか,
+          何日ぐらい休んだらいいでしょうか, いつから行ったらいいですか, いつから行ってもいいですか, いつから行けますか, いつから行っても大丈夫ですか]
+      # other natural questions about work (〜てもいいですか, 〜ほうがいいですか with ほう／方, 行けますか)
+      - prefix: ['', あの、, すみません、, じゃあ、]
+        core: [いつから行けますか, いつから行ってもいいですか, いつから行っても大丈夫ですか, いつから仕事に行ってもいいですか, いつから会社に行ってもいいですか, いつから仕事に戻ってもいいですか, いつから出社してもいいですか, いつから働いてもいいですか,
+          いつから仕事に行けますか, いつから仕事に行っても大丈夫ですか, 会社にいつから行ってもいいですか, 仕事にいつから行ってもいいですか, 仕事に行ってもいいですか,
+          明日は仕事に行ってもいいですか, 明日、仕事に行ってもいいですか, 明日は仕事に行けますか, 明日、会社に行けますか, 何日ぐらい休む必要がありますか,
+          何日ぐらい休んだほうがいいですか, 何日くらい休んだほうがいいですか, どのくらい休んだほうがいいですか, 何日休んだほうがいいですか, 仕事は休んだほうがいいですか,
+          明日も休んだほうがいいですか, 何日ぐらい休んだ方がいいですか, 何日くらい休んだ方がいいですか, どのくらい休んだ方がいいですか, 何日休んだ方がいいですか,
+          仕事は休んだ方がいいですか, 明日も休んだ方がいいですか, いつから行っても良いですか, いつから仕事に行っても良いですか, いつから行ってもいいでしょうか,
+          いつから仕事に行ってもいいでしょうか, いつから仕事に行ってもよろしいですか]
+    branches:
+      - accept:
+          - prefix: ['', あの、, すみません、, 今日は, 今日、, 今夜は]
+            core: [お風呂に入ってもいいですか, お風呂に入っても大丈夫ですか, お風呂は入ってもいいですか, シャワーを浴びてもいいですか, シャワーは大丈夫ですか,
+              お風呂はどうしたらいいですか, お風呂に入ってもいいでしょうか, お風呂に入らないほうがいいですか]
+        next: bath_tip
+      - accept:
+          - prefix: ['', あの、, すみません、, 家では]
+            core: [喉が痛いときは、どうしたらいいですか, 喉が痛いとき、どうしたらいいですか, 咳が出るときは、どうしたらいいですか, 何を食べたらいいですか,
+              何を飲んだらいいですか, 何に気をつけたらいいですか, どうしたらいいですか, 何をしたらいいですか, 何を食べればいいですか, 何に気をつければいいですか,
+              喉が痛いときは、どうすればいいですか, 食べ物は何がいいですか, 何を食べたらいいでしょうか, 喉が痛い時は、どうしたらいいですか,
+              喉が痛い時、どうしたらいいですか, 咳が出る時は、どうしたらいいですか, 喉が痛い時は、どうすればいいですか]
+        next: throat_tip
+      - accept:
+          - prefix: ['', いいえ、, いえ、]
+            core: [特にありません, 大丈夫です, ありません, 特にないです, 大丈夫です。ありがとうございます, 薬は出ますか, 薬はもらえますか, 薬はありますか]
+        next: rest
+    next: rest
+
+  bath_tip:
+    type: line
+    speaker: 医師
+    text: 熱が高いときは、シャワーだけにしてください。熱が下がったら、お風呂に入っても大丈夫ですよ。
+    source: authored
+    hints:
+      ja: 熱が高い時は、シャワーだけにしましょう。熱が低くなったら、お風呂に入ってもいいです。
+      note: 「い形容詞＋とき」＝その様子の時（熱が高いとき）。「〜だけにする」＝それ以外はしない。「下がる」＝低くなる。
+      en: While your fever is high, just take a shower. Once it comes down, a bath is fine.
+    teach: { grammar: [g-toki] }
+    next: rest
+
+  throat_tip:
+    type: line
+    speaker: 医師
+    text: のどが痛いときは、温かい飲み物を少しずつ飲んでください。食べ物は、おかゆやうどんのような、やわらかいものがいいですよ。
+    source: authored
+    hints:
+      ja: のどが痛い時は、温かいものを少しずつ飲みましょう。食べるのは、やわらかいものがいいです。
+      note: 「のどが痛いときは」＝「〜ときは」で、その時のやり方を言います。「少しずつ」＝少しを何回も。「おかゆ」＝水を多くして、やわらかくしたご飯。
+      en: When your throat hurts, sip warm drinks a little at a time. For food, something soft like rice porridge or udon is good.
+    teach: { grammar: [g-toki] }
+    next: rest
+
+  # Day 11 is Thursday: two or three days of rest (Fri, Sat, maybe Sun) → back to work on Monday 14 Dec (ruling).
+  rest:
+    type: line
+    speaker: 医師
+    text: 二、三日はお仕事を休んで、家でゆっくりしたらいいですよ。熱が下がれば、来週の月曜日からは行けると思います。
+    source: authored
+    hints:
+      ja: 二日か三日、仕事を休んで、家で休んでください。熱が下がったら、月曜日から仕事に行けるでしょう。
+      note: 「〜たらいいですよ」＝そうするのがいい、というアドバイス（「〜たらいいですか」と聞かれた時の答え方）。「二、三日」＝二日か三日。「〜ば」＝もし〜なら。
+      en: Take two or three days off work and rest at home. If your fever comes down, I think you'll be able to go in from Monday next week.
+    next: rx
+
+  rx:
+    type: line
+    speaker: 医師
+    text: 熱とのどの痛みの薬を出しておきますね。受付で処方箋をもらって、隣の薬局で薬を受け取ってください。熱が下がらないときや、つらくなったときは、また来てくださいね。
+    source: authored
+    hints:
+      ja: 熱とのどのための薬を出します。受付で紙をもらって、となりの薬の店で薬をもらってください。熱が下がらない時や、もっと悪くなった時は、また来てください。
+      note: 「処方箋」＝医者が書く、薬の名前や飲み方の紙。これを薬局に持っていきます。「薬局」＝薬をもらう店。「受け取る」＝もらう。「〜ときや、〜ときは」＝二つの場合を並べる言い方。
+      en: I'll prescribe something for the fever and the sore throat. Get the prescription at reception and pick up the medicine at the pharmacy next door. If the fever doesn't come down or you feel worse, come back.
+    teach: { words: [処方箋, 薬局], grammar: [g-toki] }
+    next: thank_doc
+
+  # Accepted: ありがとうございました／ございます, お世話になりました, 失礼します／いたします, alone or combined, with
+  # はい／先生 in front. Rejected: はい alone (tested).
+  thank_doc:
+    type: input
+    speaker: 医師
+    text: では、お大事に。
+    source: authored
+    hints:
+      ja: 先生にお礼を言って、部屋を出ましょう。「ありがとうございました」と言います。
+      note: 「お大事に」＝体を大切にしてください（病気の人に言うあいさつ）。病院を出る時は「ありがとうございました」「失礼します」とよく言います。
+      en: Well then, take care of yourself.
+    teach: { words: [お大事に] }
+    accept:
+      - prefix: ['', はい、, 先生、, はい。]
+        core: [ありがとうございました, ありがとうございます, ありがとうございました。失礼します, ありがとうございます。失礼します, お世話になりました,
+          ありがとうございました。お世話になりました, 失礼します, 失礼いたします, ありがとうございました。失礼いたします, どうもありがとうございました,
+          お世話になりました。失礼します, ありがとうございました。お世話になりました。失礼します]
+    next: pay
+
+  pay:
+    type: line
+    speaker: 受付
+    text: '{player}さん、お待たせしました。本日のお会計は、１，９８０円です。こちらが処方箋です。お大事にどうぞ。'
+    source: authored
+    hints:
+      ja: 待ってもらってすみません。今日払うお金は１，９８０円です。これが薬の紙です。体を大切にしてください。
+      note: 「お会計」＝お金を払うこと。「本日」＝「今日」のていねいな言い方。「お大事にどうぞ」＝「お大事に」のていねいな言い方。
+      en: Sorry to keep you waiting. Today's total is 1,980 yen. Here's your prescription. Take care.
+    teach: { words: [会計] }
+    next: report
+
+  # A chat to 部長 with the result (call-in-sick: 結果がわかったら、ご連絡します). Core: インフルエンザではありませんでした／
+  # じゃありませんでした／じゃなかったです, (インフルエンザは)陰性でした, (ただの／のどの)風邪でした, with お疲れ様です／部長／
+  # 検査の結果 in front, alone or followed by a second sentence (風邪でした, ご心配をおかけしました, 二、三日休むように言われました).
+  # Rejected: はい／お疲れ様です alone (tested).
+  report:
+    type: input
+    text: クリニックを出て、部長に結果をチャットで送ろう。
+    source: authored
+    hints:
+      ja: 部長に、インフルエンザではなかったことを知らせましょう。「お疲れ様です。インフルエンザではありませんでした」と書けます。
+      note: 会社のチャットは「お疲れ様です」から始めることが多いです。「〜ではありませんでした」＝「〜ではありません」の過去の形。
+      en: I'll leave the clinic and send the manager the result by chat.
+    accept:
+      - prefix: ['', 部長、, お疲れ様です。, お疲れさまです。, 部長、お疲れ様です。, 検査の結果、, お疲れ様です。検査の結果、, お疲れさまです。検査の結果、,
+          部長、お疲れ様です。検査の結果、, クリニックに行ってきました。, お疲れ様です。クリニックに行ってきました。,
+          お疲れ様です。クリニックに行ってきました。検査の結果、, ご報告です。, お疲れ様です。ご報告です。]
+        core: [インフルエンザではありませんでした, インフルエンザじゃありませんでした, インフルエンザじゃなかったです, インフルエンザではなかったです,
+          インフルエンザは陰性でした, 陰性でした, 風邪でした, ただの風邪でした, 喉の風邪でした, インフルエンザではなく、風邪でした,
+          インフルエンザではなく、喉の風邪でした, インフルエンザは陰性で、風邪でした, インフルエンザは陰性で、喉の風邪でした,
+          風邪だそうです, 喉の風邪だそうです, ただの風邪だそうです, インフルエンザは陰性で、ただの風邪でした, インフルエンザではなく、ただの風邪でした]
+      # the result + a second sentence (the diagnosis, an apology for the worry, or the doctor's advice)
+      - prefix: [インフルエンザではありませんでした。, インフルエンザじゃありませんでした。, インフルエンザではなかったです。, インフルエンザじゃなかったです。,
+          インフルエンザは陰性でした。, お疲れ様です。インフルエンザではありませんでした。, お疲れさまです。インフルエンザではありませんでした。,
+          お疲れ様です。検査の結果、インフルエンザではありませんでした。, お疲れ様です。インフルエンザは陰性でした。, 部長、インフルエンザではありませんでした。,
+          風邪でした。, 喉の風邪でした。, お疲れ様です。風邪でした。, 部長、お疲れ様です。インフルエンザではありませんでした。,
+          お疲れ様です。インフルエンザじゃありませんでした。, お疲れ様です。インフルエンザではなかったです。]
+        core: [風邪でした, ただの風邪でした, 喉の風邪でした, 風邪です, ただの風邪です, 喉の風邪です, ご心配をおかけしました, ご心配をおかけしてすみません,
+          二、三日休むように言われました, 風邪なので、二、三日休むように言われました, 二、三日休んでくださいと言われました,
+          風邪だそうです, 喉の風邪だそうです, 月曜日から出社できると思います, 来週の月曜日から出社できると思います, ご心配をおかけしました。すみません]
+    next: end_line
+
+  end_line:
+    type: line
+    text: 部長からすぐに返事が来た。「インフルエンザじゃなくてよかった。ゆっくり休んでね」。さあ、隣の薬局で薬をもらおう。
+    source: authored
+    hints:
+      ja: 部長から「よかったね。休んでください」と返事が来ました。次は、となりの薬局に行きます。
+      note: 「〜じゃなくてよかった」＝〜ではなかったので、安心した。「返事」＝答えのメッセージ。
+      en: "The manager replied right away: \"Glad it isn't the flu. Get some rest.\" Now, off to the pharmacy next door for my medicine."
+    variants:
+      - when: { player: female, partner: male }
+        text: 部長からすぐに返事が来た。「インフルエンザじゃなくてよかった。ゆっくり休んでね」。ハルトにも、あとで知らせよう。さあ、隣の薬局で薬をもらおう。
+        hints:
+          ja: 部長から「よかったね。休んでください」と返事が来ました。ハルトにも、あとでメッセージを送ります。次は、となりの薬局に行きます。
+          note: 「〜じゃなくてよかった」＝〜ではなかったので、安心した。「返事」＝答えのメッセージ。「知らせる」＝伝える。
+          en: "The manager replied right away: \"Glad it isn't the flu. Get some rest.\" I'll let Haruto know later too. Now, off to the pharmacy next door for my medicine."
+    next: done
+
+  done:
+    type: end

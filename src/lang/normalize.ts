@@ -1,13 +1,351 @@
 import { toHiragana } from 'wanakana'
 
-export type AcceptedAnswer = { raw: string; norm: string; readingNorm: string }
+/**
+ * `norm` and `readingNorm` are always present. `altNorms` (build time, optional so older compiled content still loads)
+ * are further spellings of the whole answer that the reading alone does not give: digits kept with counters in kana
+ * (430えん), and numbers spelled out in kana (よんひゃくさんじゅうえん). `segs` (build time, optional): for each
+ * token of the answer in order, every normalized spelling it may be typed in (as written, its kana, other standard
+ * kanji forms of the same word); present only when it allows more than `norm` and `readingNorm` do.
+ */
+export type AcceptedAnswer = { raw: string; norm: string; readingNorm: string; altNorms?: string[]; segs?: string[][] }
 
+const normMemo = new Map<string, string>()
+const NORM_MEMO_MAX = 200_000
+
+/** Memoized (the content build normalizes the same short strings many times); the memo is cleared when it gets large. */
 export function normalizeAnswer(s: string): string {
-  return toHiragana(s.normalize('NFKC').toLowerCase(), { convertLongVowelMark: false }).replace(/[\s。、，,．.！!？?「」『』…~〜・]/g, '')
+  let out = normMemo.get(s)
+  if (out === undefined) {
+    out = toHiragana(s.normalize('NFKC').toLowerCase(), { convertLongVowelMark: false }).replace(/[\s。、，,．.！!？?「」『』…~〜・()（）[\]［］{}｛｝【】〔〕〈〉《》]/g, '')
+    if (normMemo.size >= NORM_MEMO_MAX) normMemo.clear()
+    normMemo.set(s, out)
+  }
+  return out
 }
 
+/** Counter and unit kanji a learner may type next to a kana number, with each reading they can take. */
+const COUNTERS: Record<string, string[]> = {
+  円: ['えん'], 時: ['じ'], 分: ['ふん', 'ぷん'], 半: ['はん'], 枚: ['まい'], 個: ['こ'], 本: ['ほん', 'ぼん', 'ぽん'],
+  人: ['にん'], 回: ['かい'], 日: ['にち'], 月: ['がつ'], 度: ['ど'], 番: ['ばん'], 階: ['かい'], 歳: ['さい'],
+  杯: ['はい', 'ばい', 'ぱい'], 号: ['ごう'], 線: ['せん'], 口: ['ぐち'],
+}
+const MAX_VARIANTS = 64
+
+/** Every way to read the counter kanji in an already-normalized input; empty when it has none. */
+function counterVariants(n: string): string[] {
+  let out = ['']
+  let any = false
+  for (const ch of n) {
+    const readings = COUNTERS[ch]
+    if (!readings) {
+      out = out.map((s) => s + ch)
+      continue
+    }
+    any = true
+    out = out.flatMap((s) => readings.map((r) => s + r)).slice(0, MAX_VARIANTS)
+  }
+  return any ? out : []
+}
+
+/** True when `s` splits into consecutive pieces, the i-th one of `segs[i]`, covering all of `s`. */
+function splitsInto(s: string, segs: string[][]): boolean {
+  let at = [0]
+  for (const seg of segs) {
+    const next: number[] = []
+    for (const p of at) {
+      for (const sp of seg) {
+        const q = p + sp.length
+        if (s.startsWith(sp, p) && !next.includes(q)) next.push(q)
+      }
+    }
+    if (next.length === 0) return false
+    at = next
+  }
+  return at.includes(s.length)
+}
+
+function matchNormalized(n: string, accepted: AcceptedAnswer[]): boolean {
+  const forms = (a: AcceptedAnswer): string[] => [a.norm, a.readingNorm, ...(a.altNorms ?? [])]
+  if (accepted.some((a) => a.norm === n || a.readingNorm === n)) return true
+  const variants = counterVariants(n)
+  if (
+    accepted.some((a) => {
+      const f = forms(a)
+      return f.includes(n) || variants.some((v) => f.includes(v))
+    })
+  )
+    return true
+  const inputs = [n, ...variants]
+  return accepted.some((a) => a.segs !== undefined && inputs.some((s) => splitsInto(s, a.segs!)))
+}
+
+/** Openers a learner may put before an answer (normalized); never answers themselves, so うん, はい, ええ and ありがとう are not here. */
+const FILLERS = [
+  'それでは', 'すみません', 'すいません', 'それじゃあ', 'それじゃ', 'あのう', 'ええと', 'えっと', 'えーと', 'うーん', 'じゃあ', 'では', 'あの', 'あっ', 'えと', 'じゃ', 'あ',
+]
+const MAX_FILLERS = 3
+
+/** Every remainder after stripping one to three leading fillers, longest filler first; never empty. */
+function strippedRemainders(n: string): string[] {
+  const out: string[] = []
+  const walk = (rest: string, depth: number): void => {
+    if (depth === MAX_FILLERS) return
+    for (const f of FILLERS) {
+      if (rest.startsWith(f) && rest.length > f.length) {
+        const r = rest.slice(f.length)
+        if (!out.includes(r)) out.push(r)
+        walk(r, depth + 1)
+      }
+    }
+  }
+  walk(n, 0)
+  return out
+}
+
+/**
+ * Exact match first; when nothing matches, retry with leading fillers stripped (あ、 えっと、 じゃあ、 すみません、),
+ * and with a long-vowel mark after hiragana dropped (お願いしまーす). Only ever adds acceptances.
+ */
 export function matchAnswer(input: string, accepted: AcceptedAnswer[]): boolean {
   const n = normalizeAnswer(input)
   if (!n) return false
-  return accepted.some((a) => a.norm === n || a.readingNorm === n)
+  if (matchNormalized(n, accepted)) return true
+  for (const r of strippedRemainders(n)) if (matchNormalized(r, accepted)) return true
+  // ー after a hiragana in the raw input (しまーす), never after katakana (ビール) or う (うーん)
+  const nm = normalizeAnswer(input.normalize('NFKC').replace(/(?<=[ぁ-ゖ])(?<!う)ー+/g, ''))
+  if (nm && nm !== n) {
+    if (matchNormalized(nm, accepted)) return true
+    for (const r of strippedRemainders(nm)) if (matchNormalized(r, accepted)) return true
+  }
+  return false
+}
+
+const DIGIT_KANA = ['ぜろ', 'いち', 'に', 'さん', 'よん', 'ご', 'ろく', 'なな', 'はち', 'きゅう']
+const HUNDREDS = ['', 'ひゃく', 'にひゃく', 'さんびゃく', 'よんひゃく', 'ごひゃく', 'ろっぴゃく', 'ななひゃく', 'はっぴゃく', 'きゅうひゃく']
+const THOUSANDS = ['', 'せん', 'にせん', 'さんぜん', 'よんせん', 'ごせん', 'ろくせん', 'ななせん', 'はっせん', 'きゅうせん']
+
+/** Standard reading of a whole number below 100 million (4桁 groups, 万 and 億 never drop いち). */
+export function numberToKana(n: number): string {
+  if (!Number.isInteger(n) || n < 0 || n >= 1e8) throw new RangeError(`numberToKana: ${n}`)
+  if (n === 0) return DIGIT_KANA[0]!
+  const group = (g: number): string => {
+    const th = Math.floor(g / 1000)
+    const h = Math.floor((g % 1000) / 100)
+    const t = Math.floor((g % 100) / 10)
+    const o = g % 10
+    return THOUSANDS[th]! + HUNDREDS[h]! + (t === 0 ? '' : (t === 1 ? '' : DIGIT_KANA[t]!) + 'じゅう') + (o === 0 ? '' : DIGIT_KANA[o]!)
+  }
+  const man = Math.floor(n / 10000)
+  return (man ? group(man) + 'まん' : '') + group(n % 10000)
+}
+
+type CounterForm = { num?: string; unit: string; keep?: boolean }
+type CounterRule = { reads: string[]; forms: (n: number, hasRest: boolean) => CounterForm[] | null }
+
+const swapTail = (s: string, from: string, to: string): string => (s.endsWith(from) ? s.slice(0, -from.length) + to : s)
+
+/**
+ * How the number ends, for counters that change sound after it. Undefined for 200, 300 ... 900 and the like: their
+ * sound changes (さんびゃっぽん) are not covered, so no form is built.
+ */
+function ending(n: number): 'd' | 'juu' | 'hyaku' | 'thousand' | undefined {
+  if (n % 100 !== 0) return n % 10 === 0 ? 'juu' : 'd'
+  if (n === 100) return 'hyaku'
+  return n % 1000 === 0 ? 'thousand' : undefined
+}
+
+/** The number's reading with its last unit shortened for a following k/s/p/t sound (1 いっ, 6 ろっ, 8 はっ, 10 じゅっ, 100 ひゃっ). */
+function geminate(n: number, only?: number[]): string | undefined {
+  const e = ending(n)
+  const d = n % 10
+  const base = numberToKana(n)
+  if (e === 'd' && d === 1 && (!only || only.includes(1))) return swapTail(base, 'いち', 'いっ')
+  if (e === 'd' && d === 6 && (!only || only.includes(6))) return swapTail(base, 'ろく', 'ろっ')
+  if (e === 'd' && d === 8 && (!only || only.includes(8))) return swapTail(base, 'はち', 'はっ')
+  if (e === 'juu') return swapTail(base, 'じゅう', 'じゅっ')
+  if (e === 'hyaku' && !only) return swapTail(base, 'ひゃく', 'ひゃっ')
+  return undefined
+}
+
+/** The number ends in ん (さん, よん, せん, まん), so ほん becomes ぼん, ふん ぷん, はい ばい. */
+const endsInN = (n: number): boolean => (ending(n) === 'd' && (n % 10 === 3 || n % 10 === 4)) || ending(n) === 'thousand'
+
+const plain = (unit: string) => (): CounterForm[] => [{ unit, keep: true }]
+/** A counter with a sound change: no forms when the number's ending is not covered. */
+const changing = (f: (n: number) => CounterForm[]) => (n: number): CounterForm[] | null => (ending(n) ? f(n) : null)
+
+const DAYS: Record<number, string> = {
+  1: 'ついたち', 2: 'ふつか', 3: 'みっか', 4: 'よっか', 5: 'いつか', 6: 'むいか', 7: 'なのか', 8: 'ようか', 9: 'ここのか',
+  10: 'とおか', 14: 'じゅうよっか', 20: 'はつか', 24: 'にじゅうよっか',
+}
+
+const COUNTER_RULES: Record<string, CounterRule> = {
+  円: {
+    reads: ['えん'],
+    forms: (n) => (n % 10 === 4 ? [{ num: swapTail(numberToKana(n), 'よん', 'よ'), unit: 'えん', keep: true }] : [{ unit: 'えん', keep: true }]),
+  },
+  時: {
+    reads: ['じ'],
+    forms: (n) => {
+      const b = numberToKana(n)
+      if (n % 10 === 4) return [{ num: swapTail(b, 'よん', 'よ'), unit: 'じ', keep: true }]
+      if (n % 10 === 7) return [{ unit: 'じ', keep: true }, { num: swapTail(b, 'なな', 'しち'), unit: 'じ', keep: true }]
+      if (n % 10 === 9) return [{ num: swapTail(b, 'きゅう', 'く'), unit: 'じ', keep: true }]
+      return [{ unit: 'じ', keep: true }]
+    },
+  },
+  月: {
+    reads: ['がつ', 'つき'],
+    forms: (n) => {
+      if (n < 1 || n > 12) return null
+      const month = { 4: 'し', 7: 'しち', 9: 'く' }[n]
+      return month ? [{ num: month, unit: 'がつ', keep: true }] : [{ unit: 'がつ', keep: true }]
+    },
+  },
+  人: {
+    reads: ['にん', 'ひと'],
+    forms: (n) => {
+      if (n === 1) return [{ num: 'ひとり', unit: '' }]
+      if (n === 2) return [{ num: 'ふたり', unit: '' }]
+      const b = numberToKana(n)
+      if (n % 10 === 4) return [{ num: swapTail(b, 'よん', 'よ'), unit: 'にん', keep: true }]
+      if (n % 10 === 7) return [{ unit: 'にん', keep: true }, { num: swapTail(b, 'なな', 'しち'), unit: 'にん', keep: true }]
+      return [{ unit: 'にん', keep: true }]
+    },
+  },
+  本: {
+    reads: ['ほん', 'ぼん', 'ぽん'],
+    forms: changing((n) => {
+      const g = geminate(n)
+      if (g) return [{ num: g, unit: 'ぽん' }]
+      return [{ unit: n % 10 === 3 || ending(n) === 'thousand' ? 'ぼん' : 'ほん' }]
+    }),
+  },
+  分: {
+    reads: ['ふん', 'ぷん'],
+    forms: changing((n) => {
+      const g = geminate(n)
+      if (g) return [{ num: g, unit: 'ぷん' }]
+      return [{ unit: endsInN(n) ? 'ぷん' : 'ふん' }]
+    }),
+  },
+  回: {
+    reads: ['かい'],
+    forms: changing((n) => {
+      const g = geminate(n)
+      return g ? [{ num: g, unit: 'かい' }] : [{ unit: 'かい' }]
+    }),
+  },
+  杯: {
+    reads: ['はい', 'ばい', 'ぱい'],
+    forms: changing((n) => {
+      const g = geminate(n)
+      if (g) return [{ num: g, unit: 'ぱい' }]
+      return [{ unit: n % 10 === 3 || ending(n) === 'thousand' ? 'ばい' : 'はい' }]
+    }),
+  },
+  個: {
+    reads: ['こ'],
+    forms: changing((n) => {
+      const g = geminate(n)
+      return g ? [{ num: g, unit: 'こ' }] : [{ unit: 'こ' }]
+    }),
+  },
+  階: {
+    reads: ['かい', 'がい'],
+    forms: changing((n) => {
+      const g = geminate(n)
+      if (g) return [{ num: g, unit: 'かい' }]
+      return [{ unit: n % 10 === 3 || ending(n) === 'thousand' ? 'がい' : 'かい' }]
+    }),
+  },
+  歳: {
+    reads: ['さい'],
+    forms: changing((n) => {
+      const g = geminate(n, [1, 8])
+      const out: CounterForm[] = g ? [{ num: g, unit: 'さい', keep: true }] : [{ unit: 'さい', keep: true }]
+      if (n === 20) out.push({ num: 'はたち', unit: '' })
+      return out
+    }),
+  },
+  日: {
+    reads: ['にち'],
+    forms: (n, hasRest) => {
+      if (hasRest || n < 1 || n > 31) return hasRest ? null : [{ unit: 'にち', keep: true }]
+      const special = DAYS[n]
+      if (special) return n === 1 ? [{ num: special, unit: '' }, { unit: 'にち', keep: true }] : [{ num: special, unit: '' }]
+      const b = numberToKana(n)
+      if (n % 10 === 7) return [{ num: swapTail(b, 'なな', 'しち'), unit: 'にち', keep: true }]
+      if (n % 10 === 9) return [{ num: swapTail(b, 'きゅう', 'く'), unit: 'にち', keep: true }]
+      return [{ unit: 'にち', keep: true }]
+    },
+  },
+  枚: { reads: ['まい'], forms: plain('まい') },
+  番: { reads: ['ばん'], forms: plain('ばん') },
+  号: { reads: ['ごう'], forms: plain('ごう') },
+  線: { reads: ['せん'], forms: plain('せん') },
+  度: { reads: ['ど'], forms: plain('ど') },
+}
+
+type FormPart = { surface: string; reading: string; pos?: string }
+const MAX_FORMS = 32
+
+/** Cartesian product of per-segment spellings, joined; capped. */
+function product(segs: string[][]): string[] {
+  let out = ['']
+  for (const seg of segs) out = out.flatMap((a) => seg.map((b) => a + b)).slice(0, MAX_FORMS)
+  return out
+}
+
+/**
+ * Build-time alternates for an answer, from its token surface/reading pairs: the reading with each run of digits kept
+ * (430えん) and with each run spelled out in kana (よんひゃくさんじゅうえん). kuromoji reads a counter the same
+ * after every number (3本 さんほん), so a counter's reading is built from a per-counter rule table instead (3本 さんぼん,
+ * 4時 よじ, 1日 ついたち, 20歳 はたち). The whole answer gets no alternates when a number is followed by something
+ * the table does not cover, rather than risk a wrong reading. Forms equal to nothing new are dropped by the caller.
+ */
+export function numberForms(parts: FormPart[]): string[] {
+  const kept: string[][] = []
+  const spoken: string[][] = []
+  let keptOk = true
+  let hasDigits = false
+  const digitsAt = (i: number): boolean => /^\d+$/.test(parts[i]?.surface.normalize('NFKC') ?? '')
+  for (let i = 0; i < parts.length; i++) {
+    const p = parts[i]!
+    if (!digitsAt(i)) {
+      kept.push([p.reading])
+      spoken.push([p.reading])
+      continue
+    }
+    hasDigits = true
+    const before = parts[i - 1]
+    let run = ''
+    while (i < parts.length && digitsAt(i)) run += parts[i++]!.surface.normalize('NFKC')
+    const next = parts[i]
+    // 1.5 or 10:30: not a plain number, so no alternates
+    if ([before, next].some((q) => /^[.,:/]+$/.test(q?.surface.normalize('NFKC') ?? ''))) return []
+    const valid = !/^0\d/.test(run) && run.length <= 8
+    const n = valid ? Number(run) : NaN
+    const c = next?.surface[0]
+    const rule = c ? COUNTER_RULES[c] : undefined
+    if (rule) {
+      const prefix = rule.reads.find((r) => next!.reading.startsWith(r))
+      const rest = prefix === undefined ? undefined : next!.reading.slice(prefix.length)
+      const forms = valid && n >= 1 && rest !== undefined ? rule.forms(n, next!.surface.length > 1) : null
+      if (!forms || rest === undefined) return []
+      spoken.push(forms.map((f) => (f.num ?? numberToKana(n)) + f.unit + rest))
+      const keptForms = forms.filter((f) => f.keep ?? f.num === undefined).map((f) => run + f.unit + rest)
+      if (keptForms.length) kept.push(keptForms)
+      else keptOk = false
+      i++ // the counter token is consumed
+    } else {
+      if (c && /[\u4e00-\u9fff]/.test(c)) return []
+      if (c && /[぀-ゟ]/.test(c) && next?.pos !== '助詞' && next?.surface !== 'です') return []
+      spoken.push([valid ? numberToKana(n) : run])
+      kept.push([run])
+    }
+    i-- // the loop increment steps over the token after the run
+  }
+  if (!hasDigits) return []
+  return [...product(spoken), ...(keptOk ? product(kept) : [])].map(normalizeAnswer)
 }

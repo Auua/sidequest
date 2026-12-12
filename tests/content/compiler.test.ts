@@ -1,4 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest'
+import { compileQuest } from '../../src/content/compiler'
+import { parseQuestYaml } from '../../src/content/schema'
 import { compileFixture, compileFixtureResult, fixtureCtx, fixtureDictWithout, readFixture } from '../helpers/compile'
 
 const valid = readFixture('valid')
@@ -104,5 +106,29 @@ describe('prefix tokens (接頭詞)', () => {
     const { go, r } = await goToken(fixtureDictWithout('12'))
     expect(go.dictId).toBeUndefined()
     expect(r.issues).toEqual([])
+  })
+})
+
+describe('profiles share compiled texts', () => {
+  // f-m says お腹が空いた (the pinned 空く); other profiles say こんにちは, so the pin is unused there.
+  const yaml = valid
+    .replace('review: unreviewed\n', 'review: unreviewed\nreadings: { 空い: すい }\nsenses: { 空く: { id: 1586265, sense: 2 } }\n')
+    .replace('    teach: { words: [いらっしゃる] }\n', '    teach: { words: [いらっしゃる] }\n    variants:\n      - when: { player: female }\n        text: お腹が空いた。\n        teach: { words: [空く] }\n')
+  const unusedPin = (r: { issues: { message: string }[] }) => r.issues.some((i) => i.message.includes('senses.空く: matches no word'))
+
+  it('each profile gets its own dict and unused-pin warnings, and a reused text equals a cold compile', async () => {
+    const ctx = await fixtureCtx()
+    for (const order of [['f-m', 'm-m'], ['m-m', 'f-m']] as const) {
+      const src = parseQuestYaml(yaml)
+      const warm = order.map((p) => compileQuest(src, ctx, p))
+      const cold = order.map((p) => compileQuest(parseQuestYaml(yaml), { ...ctx }, p))
+      expect(warm).toEqual(cold)
+      const fm = warm[order.indexOf('f-m')]!
+      const mm = warm[order.indexOf('m-m')]!
+      expect(fm.dict['1586265']).toBeDefined()
+      expect(mm.dict['1586265']).toBeUndefined()
+      expect(unusedPin(fm)).toBe(false)
+      expect(unusedPin(mm)).toBe(true)
+    }
   })
 })

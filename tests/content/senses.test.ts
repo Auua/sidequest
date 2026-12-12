@@ -101,4 +101,50 @@ describe('readings: overrides on inflected tokens', () => {
     const r = await compileFixtureResult(quest('readings: { 空く: すく }', line('a', '空く。', ['空く'], 'z')))
     expect(warnings(r).filter((m) => m.includes('readings'))).toEqual([])
   })
+  it('a base in the override silences the warning and sets the base word', async () => {
+    const r = await compileFixtureResult(quest('readings: { 空い: { reading: すい, base: 空く, baseReading: すく } }', line('a', 'お腹が空いた。', ['空く'], 'z')))
+    expect(warnings(r).filter((m) => m.includes('readings'))).toEqual([])
+  })
+})
+
+describe('readings: { reading, base } sets the base word', () => {
+  const tok = (r: CompileResult, base: string) => {
+    const n = r.quest.nodes.a
+    return n && 'text' in n ? n.text?.tokens.find((x) => x.base === base) : undefined
+  }
+  it('通っ with base 通る gives the card 通る / とおる', async () => {
+    const r = await compileFixtureResult(quest('readings: { 通っ: { reading: とおっ, base: 通る } }', line('a', '道を通った。', ['通る'], 'z')))
+    expect(tok(r, '通る')).toMatchObject({ surface: '通っ', reading: 'とおっ', base: '通る' })
+    expect(card(r, 'a', '通る')).toMatchObject({ reading: 'とおる', label: '通る' })
+  })
+  it('a baseReading picks the entry reading (空い → 空く あく)', async () => {
+    const r = await compileFixtureResult(quest('readings: { 空い: { reading: あい, base: 空く, baseReading: あく } }', line('a', '店が空いた。', ['空く'], 'z')))
+    expect(card(r, 'a', '空く')).toMatchObject({ reading: 'あく', meaning: 'to open (e.g. doors)' })
+  })
+  it('a plain string override is unchanged', async () => {
+    const r = await compileFixtureResult(quest('readings: { 通っ: とおっ }', line('a', '道を通った。', ['通る'], 'z')))
+    const n = r.quest.nodes.a
+    const t = n && 'text' in n ? n.text?.tokens.find((x) => x.surface === '通っ') : undefined
+    expect(t).toMatchObject({ reading: 'とおっ', base: '通る' })
+    expect(r.issues.filter((i) => i.message.includes('overrides an inflected token'))).toHaveLength(1)
+  })
+})
+
+describe('pos guard on readings: and senses:', () => {
+  const text = '連れが来た。友達を連れていく。'
+  const toks = (r: CompileResult) => {
+    const n = r.quest.nodes.a
+    return n && 'text' in n ? (n.text?.tokens.filter((x) => x.surface === '連れ') ?? []) : []
+  }
+  it('pos: noun applies the override and the pin to the noun only', async () => {
+    const r = await compileFixtureResult(quest('readings: { 連れ: { reading: づれ, pos: noun, base: 連れ } }\nsenses: { 連れ: { gloss: companion, pos: noun } }', line('a', text, ['連れ'], 'z')))
+    const [noun, verb] = toks(r)
+    expect(noun).toMatchObject({ reading: 'づれ', base: '連れ', gloss: 'companion' })
+    expect(verb).toMatchObject({ reading: 'つれ', base: '連れる' })
+    expect(verb).not.toHaveProperty('gloss')
+  })
+  it('without pos both tokens get it (per surface)', async () => {
+    const r = await compileFixtureResult(quest('readings: { 連れ: { reading: づれ, base: 連れ } }', line('a', text, ['連れ'], 'z')))
+    expect(toks(r).map((t) => t.reading)).toEqual(['づれ', 'づれ'])
+  })
 })

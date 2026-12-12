@@ -1,7 +1,7 @@
 // Build-time only (node): YAML source → compiled JSON. Do not import from browser code.
 import type { IpadicFeatures, Tokenizer } from 'kuromoji'
-import { entryById, hasPos, hira, lemmaReading, lookup, type DictIndex, type LookupOptions } from '../lang/dict'
-import { normalizeAnswer } from '../lang/normalize'
+import { entryById, EVERYDAY_KANA_VERBS, FUNCTION_NOUNS, hasBorrowedKanji, KANA_VERB_ENTRIES, hasPos, hira, kanjiSpellings, lemmaReading, lookup, soleKanaEntry, type DictIndex, type LookupOptions } from '../lang/dict'
+import { normalizeAnswer, numberForms } from '../lang/normalize'
 import { tokenize } from '../lang/tokenizer'
 import type {
   CompiledAnswer,
@@ -23,6 +23,10 @@ import {
   expandAccept,
   isAcceptGrid,
   matchesWhen,
+  KUROMOJI_POS,
+  posMatches,
+  readingOf,
+  type ReadingSpec,
   type CharactersSource,
   type DaySource,
   type GrammarSource,
@@ -95,7 +99,17 @@ export function resolveVariants(src: QuestSource, profile: Profile): { quest: Qu
 const PLAYER = '{player}'
 const playerToken = (): Token => ({ surface: PLAYER, reading: '', base: PLAYER, pos: 'player', posDetail: '', content: false, ruby: [] })
 const NAME_SUFFIXES = new Set(['さん', 'くん', 'ちゃん', 'さま', '様'])
+const KANJI = /[㐀-䶿一-鿿豈-﫿々]/
 const PREFIX_ONLY: LookupOptions = { filter: (w) => hasPos(w, 'pref') }
+
+/** A change `TextCompiler.tokens` or `answer` makes to the compiler's state, replayed when a cached result is reused. */
+type Effect = { kind: 'entry'; entry: DictEntry } | { kind: 'pin'; key: string } | { kind: 'inflected'; key: string; base: string }
+/**
+ * Compiled texts and answers of one quest, by text, with the state changes they made. The four profiles of a quest
+ * share it: `readings:` and `senses:` cannot vary by profile, so the same text compiles the same way in each. Cached
+ * tokens and answers end up shared by the profiles' compiled quests: never mutate them after compiling.
+ */
+type TextCache = Map<string, { value: Token[] | CompiledAnswer; effects: Effect[] }>
 
 class TextCompiler {
   readonly dict: QuestDict = {}
@@ -103,21 +117,61 @@ class TextCompiler {
   readonly usedPins = new Set<string>()
   /** `readings:` keys that matched an inflected token (surface differs from its dictionary base), key → base. */
   readonly inflectedReadings = new Map<string, string>()
+  /** The kana of each `readings:` override, for the tokenizer. */
+  private readonly readingKana: Record<string, { reading: string; pos?: string }>
+  /** The effects of the text being compiled, while it is compiled for the cache. */
+  private recording: Effect[] | undefined
   constructor(
     private ctx: CompileCtx,
-    private readings: Record<string, string>,
+    private readings: Record<string, ReadingSpec>,
     private senses: Record<string, SensePin> = {},
-  ) {}
+    private cache: TextCache = new Map(),
+  ) {
+    this.readingKana = Object.fromEntries(Object.entries(readings).map(([k, v]) => [k, { reading: readingOf(v), ...(typeof v === 'object' && v.pos ? { pos: KUROMOJI_POS[v.pos] } : {}) }]))
+  }
+
+  /** Applies a state change (and records it for the text being cached). */
+  private apply(e: Effect): void {
+    if (e.kind === 'entry') this.dict[e.entry.id] = e.entry
+    else if (e.kind === 'pin') this.usedPins.add(e.key)
+    else this.inflectedReadings.set(e.key, e.base)
+    this.recording?.push(e)
+  }
+
+  /** `compute()` once per key for the cache's lifetime; a cached result replays the state changes it made. */
+  private cached<T extends Token[] | CompiledAnswer>(key: string, compute: () => T): T {
+    const hit = this.cache.get(key)
+    if (hit) {
+      for (const e of hit.effects) this.apply(e)
+      return hit.value as T
+    }
+    const outer = this.recording
+    const effects: Effect[] = []
+    this.recording = effects
+    let value: T
+    try {
+      value = compute()
+    } finally {
+      this.recording = outer
+    }
+    outer?.push(...effects)
+    this.cache.set(key, { value, effects })
+    return value
+  }
 
   tokens(text: string): Token[] {
+    return [...this.cached(`t:${text}`, () => this.compileTokens(text))]
+  }
+
+  private compileTokens(text: string): Token[] {
     const out: Token[] = []
     text.split(PLAYER).forEach((piece, i) => {
       if (i > 0) out.push(playerToken())
-      const toks = piece ? tokenize(this.ctx.tokenizer, piece, this.readings) : []
+      const toks = piece ? tokenize(this.ctx.tokenizer, piece, this.readingKana) : []
       // {player}さん: kuromoji sees さん at the start of a piece as a noun (酸, "acid"); after a name it is a suffix.
       const first = toks[0]
       if (i > 0 && first && NAME_SUFFIXES.has(first.surface)) toks[0] = { ...first, posDetail: '接尾' }
-      out.push(...toks.map((t) => this.attach(t)))
+      out.push(...toks.map((t, j) => this.attach(asAdjectiveIi(t, toks[j + 1]), toks[j + 1])))
     })
     return out
   }
@@ -131,15 +185,66 @@ class TextCompiler {
   }
 
   answer(raw: string): CompiledAnswer {
+    return this.cached(`a:${raw}`, () => this.compileAnswer(raw))
+  }
+
+  private compileAnswer(raw: string): CompiledAnswer {
     const tokens = this.tokens(raw)
-    return { raw, norm: normalizeAnswer(raw), readingNorm: normalizeAnswer(tokens.map((t) => t.reading).join('')), tokens }
+    const readingNorm = normalizeAnswer(tokens.map((t) => t.reading).join(''))
+    const norm = normalizeAnswer(raw)
+    const altNorms = [...new Set(numberForms(tokens))].filter((f) => f !== norm && f !== readingNorm)
+    const segs = this.spellings(tokens)
+    return { raw, norm, readingNorm, ...(altNorms.length ? { altNorms } : {}), ...(segs ? { segs } : {}), tokens }
+  }
+
+  /**
+   * Per token, every normalized spelling it may be typed in: as written, its kana, and the other standard kanji forms
+   * of its JMdict entry (`kanjiSpellings`). Undefined when that allows nothing beyond the whole answer as written or
+   * in kana.
+   */
+  private spellings(tokens: Token[]): string[][] | undefined {
+    const segs: string[][] = []
+    let multi = 0
+    let beyondTwo = false
+    for (const [i, t] of tokens.entries()) {
+      const surface = normalizeAnswer(t.surface)
+      const reading = normalizeAnswer(t.reading)
+      const lemma = t.baseReading ?? lemmaReading(t.surface, t.reading, t.base)
+      const id = lemma !== undefined ? this.spellingEntry(t, lemma, tokens[i - 1]) : undefined
+      const fromDict = id !== undefined ? kanjiSpellings(this.ctx.dict, id, t.reading, lemma!) : []
+      const seg = [...new Set([surface, reading, ...fromDict.map(normalizeAnswer)])].filter((x) => x !== '')
+      if (seg.length === 0) continue
+      if (seg.length > 1) multi++
+      if (seg.some((x) => x !== surface && x !== reading)) beyondTwo = true
+      segs.push(seg)
+    }
+    return multi > 1 || beyondTwo ? segs : undefined
+  }
+
+  /**
+   * The entry whose other spellings the token may be typed in, when it is certain enough: the token is written with
+   * kanji, pinned with `senses:`, an everyday verb in kana (`EVERYDAY_KANA_VERBS`), a kana function noun
+   * (`FUNCTION_NOUNS`: ほう 方), いい (良い), or a kana word with no common homophone (`soleKanaEntry`). A kana verb
+   * after て／で gets none, nor does a helper verb other than the humble いたす (失礼いたします 失礼致します).
+   */
+  private spellingEntry(t: Token, lemma: string, prev: Token | undefined): string | undefined {
+    if (KANJI.test(t.surface) || KANJI.test(t.base) || this.pinFor(t)) return t.dictId
+    const l = hira(lemma)
+    // A helper verb after て／で (〜てみる, 〜てくる, 〜ていく) is written in kana.
+    if (t.pos === '動詞' && (prev?.surface === 'て' || prev?.surface === 'で')) return undefined
+    if (t.pos === '動詞' && t.posDetail === '非自立' && l !== 'いたす') return undefined
+    if (t.pos === '動詞' && Object.hasOwn(EVERYDAY_KANA_VERBS, l)) return EVERYDAY_KANA_VERBS[l]
+    if (t.pos === '名詞' && t.posDetail === '非自立' && Object.hasOwn(FUNCTION_NOUNS, l)) return FUNCTION_NOUNS[l]!.id
+    if (t.dictId === undefined) return undefined
+    if (hasBorrowedKanji(t.dictId)) return t.dictId
+    return soleKanaEntry(this.ctx.dict, t.dictId, t.base, lemma, { pos: t.pos, posDetail: t.posDetail }) ? t.dictId : undefined
   }
 
   /** The `senses:` pin for a token (by surface, then base). */
   private pinFor(t: Token): SensePin | undefined {
     for (const k of [t.surface, t.base]) {
-      if (Object.hasOwn(this.senses, k)) {
-        this.usedPins.add(k)
+      if (Object.hasOwn(this.senses, k) && posMatches(this.senses[k]!.pos, t.pos)) {
+        this.apply({ kind: 'pin', key: k })
         return this.senses[k]
       }
     }
@@ -149,19 +254,33 @@ class TextCompiler {
   /**
    * Links a content token to its JMdict entry, matched on the dictionary form and its reading (空い（あい）→ 空く／あく).
    * A `senses:` pin wins (and also links non-content tokens such as ずつ). Prefixes (接頭詞) only link to `pref`
-   * entries, so ご never becomes 五.
+   * entries, so ご never becomes 五. Kana function nouns (`FUNCTION_NOUNS`: ほう 方) and kana verbs in
+   * `KANA_VERB_ENTRIES` (いう 言う) link to their fixed entry.
    */
-  private attach(t: Token): Token {
-    if (t.content && t.surface !== t.base && Object.hasOwn(this.readings, t.surface)) this.inflectedReadings.set(t.surface, t.base)
+  private attach(t0: Token, next: Token | undefined): Token {
+    let t = t0
+    const found = Object.hasOwn(this.readings, t.surface) ? this.readings[t.surface] : undefined
+    const spec = found !== undefined && posMatches(typeof found === 'object' ? found.pos : undefined, t.pos) ? found : undefined
+    const newBase = typeof spec === 'object' ? spec.base : undefined
+    if (newBase !== undefined) t = { ...t, base: newBase }
+    else if (t.content && t.surface !== t.base && spec !== undefined) this.apply({ kind: 'inflected', key: t.surface, base: t.base })
     const pin = this.pinFor(t)
     if (!t.content && !pin) return t
-    const lemma = lemmaReading(t.surface, t.reading, t.base)
+    const given = typeof spec === 'object' ? spec.baseReading : undefined
+    const lemma = given !== undefined ? hira(given) : lemmaReading(t.surface, t.reading, t.base)
     let out: Token = t
     let e: DictEntry | undefined
+    const fn = t.pos === '名詞' && t.posDetail === '非自立' && Object.hasOwn(FUNCTION_NOUNS, hira(t.base)) ? FUNCTION_NOUNS[hira(t.base)] : undefined
+    const kanaVerb = t.pos === '動詞' && !KANJI.test(t.base) && Object.hasOwn(KANA_VERB_ENTRIES, hira(t.base)) ? KANA_VERB_ENTRIES[hira(t.base)] : undefined
     if (pin && 'gloss' in pin) out = { ...t, gloss: pin.gloss }
     else if (pin) {
       e = entryById(this.ctx.dict, pin.id)
       if (pin.sense !== undefined) out = { ...t, sense: pin.sense - 1 }
+    } else if (fn) {
+      e = entryById(this.ctx.dict, fn.id)
+      if (fn.senseBeforeGa !== undefined && next?.surface === 'が') out = { ...t, sense: fn.senseBeforeGa - 1 }
+    } else if (kanaVerb) {
+      e = entryById(this.ctx.dict, kanaVerb)
     } else {
       const opts: LookupOptions = { ...(t.pos === '接頭詞' ? PREFIX_ONLY : {}), pos: t.pos, posDetail: t.posDetail }
       e =
@@ -169,15 +288,28 @@ class TextCompiler {
         (t.surface !== t.base ? lookup(this.ctx.dict, t.surface, t.reading, opts) : undefined)
     }
     // The card's reading: the entry's kana for this reading, the quest's override, or the rebuilt dictionary form.
-    const overridden = Object.hasOwn(this.readings, t.surface)
+    const overridden = spec !== undefined
     const lr = lemma !== undefined ? hira(lemma) : undefined
     const matched = lr !== undefined ? e?.kana.find((k) => hira(k) === lr) : undefined
     const baseReading = e ? (matched ?? (overridden ? lemma : undefined)) : lemma !== t.reading ? lemma : undefined
     if (baseReading !== undefined && baseReading !== (e?.kana[0] ?? t.reading)) out = { ...out, baseReading }
     if (!e) return out
-    this.dict[e.id] = e
+    this.apply({ kind: 'entry', entry: e })
     return { ...out, dictId: e.id }
   }
+}
+
+/** What may follow the adjective いい but not the verb stem いい (言い): the end, a symbol, the copula, ね／よ／か, そう. */
+const AFTER_ADJ_II = new Set(['です', 'でしょ', 'だ', 'よ', 'ね', 'か', 'より', 'そう', 'けど'])
+
+/**
+ * kuromoji reads some kana いい as the stem of 言う (ちょうどいい」, でもいいです, ちょっといい？). Before the end, a
+ * symbol or a word in `AFTER_ADJ_II` the verb stem cannot stand, so the token is the adjective いい; といいます stays 言う.
+ */
+function asAdjectiveIi(t: Token, next: Token | undefined): Token {
+  if (t.surface !== 'いい' || t.base !== 'いう' || t.pos !== '動詞') return t
+  if (next !== undefined && next.pos !== '記号' && !AFTER_ADJ_II.has(next.surface)) return t
+  return { ...t, base: 'いい', pos: '形容詞', posDetail: '自立' }
 }
 
 /** `readings:` overrides that hit an inflected token: the review card shows the base word's reading, not the override. */
@@ -252,10 +384,21 @@ function compileNode(n: NodeSource, tc: TextCompiler): CompiledNode {
   }
 }
 
+/** Text caches by quest source and context, so a quest's profiles reuse each other's compiled texts. */
+const textCaches = new WeakMap<QuestSource, WeakMap<CompileCtx, TextCache>>()
+
+function textCache(src: QuestSource, ctx: CompileCtx): TextCache {
+  let byCtx = textCaches.get(src)
+  if (!byCtx) textCaches.set(src, (byCtx = new WeakMap()))
+  let cache = byCtx.get(ctx)
+  if (!cache) byCtx.set(ctx, (cache = new Map()))
+  return cache
+}
+
 /** Compiles one quest for one profile. Every issue is prefixed with `[<profile>] `. */
 export function compileQuest(src: QuestSource, ctx: CompileCtx, profile: Profile): CompileResult {
   const { quest: resolved, issues: variantIssues } = resolveVariants(src, profile)
-  const tc = new TextCompiler(ctx, resolved.readings, resolved.senses)
+  const tc = new TextCompiler(ctx, resolved.readings, resolved.senses, textCache(src, ctx))
   const nodes: Record<string, CompiledNode> = {}
   for (const [id, n] of Object.entries(resolved.nodes)) nodes[id] = compileNode(n, tc)
   const quest: CompiledQuest = {
