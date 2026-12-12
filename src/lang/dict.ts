@@ -201,6 +201,12 @@ export const hasBorrowedKanji = (id: string): boolean => Object.hasOwn(KANA_ENTR
 export const FUNCTION_NOUNS: Readonly<Record<string, { id: string; senseBeforeGa?: number }>> = { ほう: { id: '1516930', senseBeforeGa: 5 } }
 
 /**
+ * Kana verbs whose popup entry is fixed when there is no `senses:` pin: kana いう is 言う (the homophone ranking would
+ * pick 結う "to do up (hair)", whose kana also lists いう).
+ */
+export const KANA_VERB_ENTRIES: Readonly<Record<string, string>> = { いう: '1587040' }
+
+/**
  * Other standard spellings of one (possibly inflected) token: each kanji form of entry `id` that belongs to the
  * token's dictionary-form reading `lemma`, rewritten for the inflection. The kana ending the form shares with the
  * reading is cut off (分かる／わかる → 分 + わ), and the rest of the token's `reading` after that stem reading is kept

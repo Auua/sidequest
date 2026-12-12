@@ -1,6 +1,6 @@
 // Build-time only (node): YAML source → compiled JSON. Do not import from browser code.
 import type { IpadicFeatures, Tokenizer } from 'kuromoji'
-import { entryById, EVERYDAY_KANA_VERBS, FUNCTION_NOUNS, hasBorrowedKanji, hasPos, hira, kanjiSpellings, lemmaReading, lookup, soleKanaEntry, type DictIndex, type LookupOptions } from '../lang/dict'
+import { entryById, EVERYDAY_KANA_VERBS, FUNCTION_NOUNS, hasBorrowedKanji, KANA_VERB_ENTRIES, hasPos, hira, kanjiSpellings, lemmaReading, lookup, soleKanaEntry, type DictIndex, type LookupOptions } from '../lang/dict'
 import { normalizeAnswer, numberForms } from '../lang/normalize'
 import { tokenize } from '../lang/tokenizer'
 import type {
@@ -254,7 +254,8 @@ class TextCompiler {
   /**
    * Links a content token to its JMdict entry, matched on the dictionary form and its reading (空い（あい）→ 空く／あく).
    * A `senses:` pin wins (and also links non-content tokens such as ずつ). Prefixes (接頭詞) only link to `pref`
-   * entries, so ご never becomes 五.
+   * entries, so ご never becomes 五. Kana function nouns (`FUNCTION_NOUNS`: ほう 方) and kana verbs in
+   * `KANA_VERB_ENTRIES` (いう 言う) link to their fixed entry.
    */
   private attach(t0: Token, next: Token | undefined): Token {
     let t = t0
@@ -270,6 +271,7 @@ class TextCompiler {
     let out: Token = t
     let e: DictEntry | undefined
     const fn = t.pos === '名詞' && t.posDetail === '非自立' && Object.hasOwn(FUNCTION_NOUNS, hira(t.base)) ? FUNCTION_NOUNS[hira(t.base)] : undefined
+    const kanaVerb = t.pos === '動詞' && !KANJI.test(t.base) && Object.hasOwn(KANA_VERB_ENTRIES, hira(t.base)) ? KANA_VERB_ENTRIES[hira(t.base)] : undefined
     if (pin && 'gloss' in pin) out = { ...t, gloss: pin.gloss }
     else if (pin) {
       e = entryById(this.ctx.dict, pin.id)
@@ -277,6 +279,8 @@ class TextCompiler {
     } else if (fn) {
       e = entryById(this.ctx.dict, fn.id)
       if (fn.senseBeforeGa !== undefined && next?.surface === 'が') out = { ...t, sense: fn.senseBeforeGa - 1 }
+    } else if (kanaVerb) {
+      e = entryById(this.ctx.dict, kanaVerb)
     } else {
       const opts: LookupOptions = { ...(t.pos === '接頭詞' ? PREFIX_ONLY : {}), pos: t.pos, posDetail: t.posDetail }
       e =

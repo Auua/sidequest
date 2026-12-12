@@ -163,6 +163,15 @@ describe.skipIf(!hasData)('popup links of kana function words', () => {
     }
     expect(await tok('田中といいます', 'いい')).toMatchObject({ base: 'いう', pos: '動詞' })
   })
+
+  it('kana いう links to 言う, not 結う (in any inflection)', async () => {
+    expect(await tok('先生にいうよ', 'いう')).toMatchObject({ dictId: '1587040' })
+    // kuromoji keeps the quoting という as one particle (助詞): no popup entry, never 結う
+    expect((await tok('田中という人', 'という')).dictId).toBeUndefined()
+    expect(await tok('田中といいます', 'いい')).toMatchObject({ dictId: '1587040' })
+    expect(await tok('なんていった？', 'いっ')).toMatchObject({ base: 'いう', dictId: '1587040' })
+    expect(await tok('ゆっくりいってください', 'いっ')).toMatchObject({ dictId: '1587040' })
+  })
 })
 
 describe('matchAnswer with segs: speed', () => {
