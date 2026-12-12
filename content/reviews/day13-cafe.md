@@ -27,3 +27,8 @@ Findings are suggestions only; each one is decided under **Decisions** below (re
 - Also: order E gets 一つ／一つお願いします (コーヒーひとつ, カフェラテ1つ).
 - Not done (optional): 11, the tax note on the menu (it would raise a take-out price question the scene doesn't use); 12, the 会計 pin (kept s2 as the reviewer suggests); 13, q_him2 (kept 席空いてる？, which carries the grammar).
 - Remaining rejects, all intended: はい at order／ask_temp／ask_size; a size or temperature alone at order; ホットがいい (too casual to a clerk); 普通（のサイズ）で (no such size); answers with two sentences; カフェオレ (not on the menu).
+
+### Fix round 2 (re-review, 2026-12-12, no new Gemini run)
+- Opener grids removed: the matcher now strips leading fillers (engine task 2d, 214e23f), so the order, ask_temp, ask_size and ask_here grids no longer list あ、えっと、あの、じゃあ、すみません、. ask_here keeps はい、 and the take-out branch keeps いいえ、／いえ、, because those carry meaning. The order node drops from ~7.9k to ~5.6k answers.
+- Sized endings のS／のSサイズ now also take にします／がいいです／でください (カフェラテのMにします, ホットのカフェラテのMがいいです, ラテのSでください).
+- Header Registers comment: お預かりいたします (no longer said, since paid_cash is narrated) replaced with いかがなさいますか, お越しくださいませ.

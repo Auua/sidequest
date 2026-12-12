@@ -178,14 +178,10 @@ describe('day13-cafe playthrough', () => {
   })
 
   it.each([
-    ['order', 'じゃあ、カフェラテにします'],
-    ['order', 'すみません、紅茶を一つください'],
     ['order', 'かふぇらてをください'],
     ['order', 'アイスティーをください'],
     ['order', 'Mサイズのホットコーヒーをください'],
     ['order', 'ホットのカフェラテをMサイズでお願いします'],
-    ['order', 'あ、カフェラテをください'],
-    ['order', 'えっと、ホットのカフェラテください'],
     ['order', 'ホットのカフェラテのMサイズをお願いします'],
     ['order', 'ホットのカフェラテをMでください'],
     ['order', 'ホットのブレンド、Mでお願いします'],
@@ -203,7 +199,26 @@ describe('day13-cafe playthrough', () => {
     ['ask_size', '一番小さいので'],
     ['ask_here', 'はい'],
     ['ask_here', 'はい、店内でお願いします'],
+    ['order', 'カフェラテのMにします'],
+    ['order', 'ホットのカフェラテのMがいいです'],
+    ['order', 'ブレンドのSサイズにします'],
+    ['order', 'ラテのSでください'],
+    ['order', 'ホットコーヒーのMでください'],
   ])('%s accepts %s', (id, answer) => {
+    expect(start(id).submit(answer)).toEqual({ correct: true })
+  })
+
+  // Openers (あ、えっと、あの、じゃあ、すみません、) are stripped by the matcher (engine task 2d), so the grids list none.
+  it.each([
+    ['order', 'じゃあ、カフェラテにします'],
+    ['order', 'すみません、紅茶を一つください'],
+    ['order', 'あ、カフェラテをください'],
+    ['order', 'えっと、ホットのカフェラテください'],
+    ['order', 'じゃあ、ホットのカフェラテのMで'],
+    ['order', 'すみません、紅茶のLをください'],
+    ['ask_size', 'じゃあ、Mで'],
+    ['ask_here', 'あ、はい、店内で'],
+  ])('%s accepts %s with an opener (filler stripping)', (id, answer) => {
     expect(start(id).submit(answer)).toEqual({ correct: true })
   })
 
