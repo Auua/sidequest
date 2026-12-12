@@ -58,11 +58,11 @@ const playthrough = (aq: boolean) => {
     expect(r.submit('はい')).toEqual({ correct: false })
     expect(r.submit('１０時で大丈夫です')).toEqual({ correct: true })
   })
+  step('op_road', () => r.advance())
   if (aq) {
     step('aq_tell', () => r.choose(0))
     step('aq_ok', () => r.advance())
   }
-  step('op_road', () => r.advance())
   step('closing', () => {
     expect(r.submit('はい')).toEqual({ correct: false })
     expect(r.submit('わかりました。片付けておきます')).toEqual({ correct: true })
@@ -78,6 +78,7 @@ const playthrough = (aq: boolean) => {
   step('thank', () => {
     expect(r.submit('はい')).toEqual({ correct: false })
     expect(r.submit('気をつけます')).toEqual({ correct: false }) // no thanks
+    expect(r.submit('お疲れ様でした')).toEqual({ correct: false }) // not thanks
     expect(r.submit('日曜日なのに、ありがとうございました')).toEqual({ correct: true })
   })
   step('end_line', () => r.advance())
@@ -122,12 +123,20 @@ describe('day14-water-heater playthrough', () => {
     expect(nodeOf(r)).toBe('ask_problem')
   })
 
-  it('asking for the afternoon branches to op_pm, which leads to 10時 without the aquarium question', () => {
-    const r = start('op_visit', { day14_aquarium: true })
-    expect(r.submit('午後でもいいですか')).toEqual({ correct: true })
+  it('asking for the afternoon branches to op_pm, then 10時; with day14_aquarium the timing check still follows', () => {
+    let r = start('op_visit', { day14_aquarium: true })
+    expect(r.submit('午後の方がいいです')).toEqual({ correct: true })
     expect(nodeOf(r)).toBe('op_pm')
     r.choose(0)
     expect(nodeOf(r)).toBe('op_road')
+    r.advance()
+    expect(nodeOf(r)).toBe('aq_tell')
+    r = start('op_visit')
+    expect(r.submit('午後でもいいですか')).toEqual({ correct: true })
+    r.choose(1)
+    expect(nodeOf(r)).toBe('op_road')
+    r.advance()
+    expect(nodeOf(r)).toBe('closing')
   })
 
   it('typed variants: natural forms of each answer are accepted', () => {
@@ -136,9 +145,9 @@ describe('day14-water-heater playthrough', () => {
       display: ['１１１です', '111って出てます', '赤いランプがついていて、１１１と出ています'],
       retry: ['まだランプがついています', 'だめでした', 'まだ消えません'],
       op_visit: ['はい、お願いします', '１０時でお願いします', 'ありがとうございます。１０時でお願いします'],
-      closing: ['承知しました。よろしくお願いします', '片付けておきます'],
-      tidy: ['片付けてあります', 'はい、片付けてありますので、どうぞ', '何も置いてありません', 'はい、片付けておきました'],
-      thank: ['ありがとうございました。助かりました', 'はい、気をつけます。ありがとうございました'],
+      closing: ['承知しました。よろしくお願いします', '片付けておきます', 'わかりました。片付けておきますね'],
+      tidy: ['片付けてありますよ', 'はい、ベランダは片付けてあります', 'もう片付けてありますので、どうぞこちらへ', '片付けてあります', 'はい、片付けてありますので、どうぞ', '何も置いてありません', 'はい、片付けておきました'],
+      thank: ['ありがとうございました。助かりました', 'はい、気をつけます。ありがとうございました', 'ありがとうございました。お疲れ様でした'],
     }
     for (const [id, answers] of Object.entries(cases)) {
       for (const a of answers) expect(start(id).submit(a), `${id}: ${a}`).toEqual({ correct: true })
