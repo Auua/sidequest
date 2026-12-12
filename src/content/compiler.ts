@@ -102,6 +102,14 @@ const NAME_SUFFIXES = new Set(['さん', 'くん', 'ちゃん', 'さま', '様']
 const KANJI = /[㐀-䶿一-鿿豈-﫿々]/
 const PREFIX_ONLY: LookupOptions = { filter: (w) => hasPos(w, 'pref') }
 
+/** A change `TextCompiler.tokens` or `answer` makes to the compiler's state, replayed when a cached result is reused. */
+type Effect = { kind: 'entry'; entry: DictEntry } | { kind: 'pin'; key: string } | { kind: 'inflected'; key: string; base: string }
+/**
+ * Compiled texts and answers of one quest, by text, with the state changes they made. The four profiles of a quest
+ * share it: `readings:` and `senses:` cannot vary by profile, so the same text compiles the same way in each.
+ */
+type TextCache = Map<string, { value: Token[] | CompiledAnswer; effects: Effect[] }>
+
 class TextCompiler {
   readonly dict: QuestDict = {}
   /** `senses:` keys that matched some token. */
@@ -110,15 +118,51 @@ class TextCompiler {
   readonly inflectedReadings = new Map<string, string>()
   /** The kana of each `readings:` override, for the tokenizer. */
   private readonly readingKana: Record<string, { reading: string; pos?: string }>
+  /** The effects of the text being compiled, while it is compiled for the cache. */
+  private recording: Effect[] | undefined
   constructor(
     private ctx: CompileCtx,
     private readings: Record<string, ReadingSpec>,
     private senses: Record<string, SensePin> = {},
+    private cache: TextCache = new Map(),
   ) {
     this.readingKana = Object.fromEntries(Object.entries(readings).map(([k, v]) => [k, { reading: readingOf(v), ...(typeof v === 'object' && v.pos ? { pos: KUROMOJI_POS[v.pos] } : {}) }]))
   }
 
+  /** Applies a state change (and records it for the text being cached). */
+  private apply(e: Effect): void {
+    if (e.kind === 'entry') this.dict[e.entry.id] = e.entry
+    else if (e.kind === 'pin') this.usedPins.add(e.key)
+    else this.inflectedReadings.set(e.key, e.base)
+    this.recording?.push(e)
+  }
+
+  /** `compute()` once per key for the cache's lifetime; a cached result replays the state changes it made. */
+  private cached<T extends Token[] | CompiledAnswer>(key: string, compute: () => T): T {
+    const hit = this.cache.get(key)
+    if (hit) {
+      for (const e of hit.effects) this.apply(e)
+      return hit.value as T
+    }
+    const outer = this.recording
+    const effects: Effect[] = []
+    this.recording = effects
+    let value: T
+    try {
+      value = compute()
+    } finally {
+      this.recording = outer
+    }
+    outer?.push(...effects)
+    this.cache.set(key, { value, effects })
+    return value
+  }
+
   tokens(text: string): Token[] {
+    return [...this.cached(`t:${text}`, () => this.compileTokens(text))]
+  }
+
+  private compileTokens(text: string): Token[] {
     const out: Token[] = []
     text.split(PLAYER).forEach((piece, i) => {
       if (i > 0) out.push(playerToken())
@@ -140,6 +184,10 @@ class TextCompiler {
   }
 
   answer(raw: string): CompiledAnswer {
+    return this.cached(`a:${raw}`, () => this.compileAnswer(raw))
+  }
+
+  private compileAnswer(raw: string): CompiledAnswer {
     const tokens = this.tokens(raw)
     const readingNorm = normalizeAnswer(tokens.map((t) => t.reading).join(''))
     const norm = normalizeAnswer(raw)
@@ -191,7 +239,7 @@ class TextCompiler {
   private pinFor(t: Token): SensePin | undefined {
     for (const k of [t.surface, t.base]) {
       if (Object.hasOwn(this.senses, k) && posMatches(this.senses[k]!.pos, t.pos)) {
-        this.usedPins.add(k)
+        this.apply({ kind: 'pin', key: k })
         return this.senses[k]
       }
     }
@@ -209,7 +257,7 @@ class TextCompiler {
     const spec = found !== undefined && posMatches(typeof found === 'object' ? found.pos : undefined, t.pos) ? found : undefined
     const newBase = typeof spec === 'object' ? spec.base : undefined
     if (newBase !== undefined) t = { ...t, base: newBase }
-    else if (t.content && t.surface !== t.base && spec !== undefined) this.inflectedReadings.set(t.surface, t.base)
+    else if (t.content && t.surface !== t.base && spec !== undefined) this.apply({ kind: 'inflected', key: t.surface, base: t.base })
     const pin = this.pinFor(t)
     if (!t.content && !pin) return t
     const given = typeof spec === 'object' ? spec.baseReading : undefined
@@ -233,7 +281,7 @@ class TextCompiler {
     const baseReading = e ? (matched ?? (overridden ? lemma : undefined)) : lemma !== t.reading ? lemma : undefined
     if (baseReading !== undefined && baseReading !== (e?.kana[0] ?? t.reading)) out = { ...out, baseReading }
     if (!e) return out
-    this.dict[e.id] = e
+    this.apply({ kind: 'entry', entry: e })
     return { ...out, dictId: e.id }
   }
 }
@@ -310,10 +358,21 @@ function compileNode(n: NodeSource, tc: TextCompiler): CompiledNode {
   }
 }
 
+/** Text caches by quest source and context, so a quest's profiles reuse each other's compiled texts. */
+const textCaches = new WeakMap<QuestSource, WeakMap<CompileCtx, TextCache>>()
+
+function textCache(src: QuestSource, ctx: CompileCtx): TextCache {
+  let byCtx = textCaches.get(src)
+  if (!byCtx) textCaches.set(src, (byCtx = new WeakMap()))
+  let cache = byCtx.get(ctx)
+  if (!cache) byCtx.set(ctx, (cache = new Map()))
+  return cache
+}
+
 /** Compiles one quest for one profile. Every issue is prefixed with `[<profile>] `. */
 export function compileQuest(src: QuestSource, ctx: CompileCtx, profile: Profile): CompileResult {
   const { quest: resolved, issues: variantIssues } = resolveVariants(src, profile)
-  const tc = new TextCompiler(ctx, resolved.readings, resolved.senses)
+  const tc = new TextCompiler(ctx, resolved.readings, resolved.senses, textCache(src, ctx))
   const nodes: Record<string, CompiledNode> = {}
   for (const [id, n] of Object.entries(resolved.nodes)) nodes[id] = compileNode(n, tc)
   const quest: CompiledQuest = {

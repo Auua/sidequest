@@ -9,8 +9,18 @@ import { toHiragana } from 'wanakana'
  */
 export type AcceptedAnswer = { raw: string; norm: string; readingNorm: string; altNorms?: string[]; segs?: string[][] }
 
+const normMemo = new Map<string, string>()
+const NORM_MEMO_MAX = 200_000
+
+/** Memoized (the content build normalizes the same short strings many times); the memo is cleared when it gets large. */
 export function normalizeAnswer(s: string): string {
-  return toHiragana(s.normalize('NFKC').toLowerCase(), { convertLongVowelMark: false }).replace(/[\s。、，,．.！!？?「」『』…~〜・]/g, '')
+  let out = normMemo.get(s)
+  if (out === undefined) {
+    out = toHiragana(s.normalize('NFKC').toLowerCase(), { convertLongVowelMark: false }).replace(/[\s。、，,．.！!？?「」『』…~〜・]/g, '')
+    if (normMemo.size >= NORM_MEMO_MAX) normMemo.clear()
+    normMemo.set(s, out)
+  }
+  return out
 }
 
 /** Counter and unit kanji a learner may type next to a kana number, with each reading they can take. */

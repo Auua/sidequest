@@ -33,8 +33,16 @@ export type DictIndex = {
   kanji: Map<string, KanjiInfo>
 }
 
-/** Katakana → hiragana, keeping ー. */
-export const hira = (s: string): string => toHiragana(s, { convertLongVowelMark: false })
+const hiraMemo = new Map<string, string>()
+/** Katakana → hiragana, keeping ー. Memoized: the content build converts the same short strings many times. */
+export function hira(s: string): string {
+  let out = hiraMemo.get(s)
+  if (out === undefined) {
+    out = toHiragana(s, { convertLongVowelMark: false })
+    hiraMemo.set(s, out)
+  }
+  return out
+}
 
 function kanjiRecord(c: KanjidicChar): KanjiInfo {
   const groups = c.readingMeaning?.groups ?? []
