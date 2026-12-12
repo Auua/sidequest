@@ -97,7 +97,7 @@ describe('day12-slack playthrough', () => {
   })
 
   it('monday: natural variants are accepted; "I will tell you on Sunday" branches to unsure', () => {
-    for (const a of ['月曜日から出社できそうです', 'おかげさまで、来週の月曜日から出社します', '体調も良くなりましたので、月曜から出勤いたします', '月曜日から出社できると思います']) {
+    for (const a of ['月曜日に出社します', '月曜日から出社予定です', '月曜日から出社できそうです', 'おかげさまで、来週の月曜日から出社します', '体調も良くなりましたので、月曜から出勤いたします', '月曜日から出社できると思います']) {
       expect(start('monday').submit(a), a).toEqual({ correct: true })
     }
     const r = start('monday')
@@ -107,7 +107,7 @@ describe('day12-slack playthrough', () => {
   })
 
   it('thanks: ご／お〜いただき variants pass; plain thanks branch to thanks_plain', () => {
-    for (const a of ['ご配慮いただきありがとうございます', 'お気遣いいただいて、ありがとうございました', '田中さんにお願いしてくださって、ありがとうございました', 'ご配慮頂き、ありがとうございました']) {
+    for (const a of ['ご配慮いただきありがとうございます', 'お気遣いいただいて、ありがとうございました', '田中さんにお願いしてくださって、ありがとうございました', 'ご配慮頂き、ありがとうございました', 'ご配慮いただきまして、ありがとうございました']) {
       const r = start('thanks')
       expect(r.submit(a), a).toEqual({ correct: true })
       expect(nodeOf(r)).toBe('final_a')
@@ -119,7 +119,7 @@ describe('day12-slack playthrough', () => {
   })
 
   it('suzuki_answer: ほうがいい／ないほうがいい／てください pass; "nothing" branches to suzuki_none', () => {
-    for (const a of ['週末は無理しないほうがいいよ', '週末は休んだ方がいいと思います', '特にないです。週末はゆっくり休んでください']) {
+    for (const a of ['週末はちゃんと休んだほうがいいよ', '鈴木さんもゆっくり休んでね', '週末は無理しないほうがいいよ', '週末は休んだ方がいいと思います', '特にないです。週末はゆっくり休んでください']) {
       const r = start('suzuki_answer')
       expect(r.submit(a), a).toEqual({ correct: true })
       expect(nodeOf(r)).toBe('suzuki_ok')

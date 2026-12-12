@@ -17,3 +17,20 @@ Findings are suggestions only; each one is decided under **Decisions** below (re
   day11-call-in-sick / day11-clinic use the same f-m-only end-line variant). The neutral default is intended.
 - Own checks before the run: 二日も in the slip option was read ににち; pinned `二日: ふつか`. Accepts probed with the real
   dictionary (scratchpad probe17.mts, ~75 answers).
+
+### Post-review edits (language review 2026-12-12, no new Gemini run)
+- Typed answers widened, probed with the real dictionary:
+  - monday: 月曜日に, 来週月曜日から, 週明けの月曜日から; 出社予定です, 出勤（する）予定です, 〜できると思います, 復帰できそうです／できます,
+    仕事に戻れそうです, 行けます／行けそうです; おかげさまで熱が／体調も leads; the よろしくお願いします tails. The Sunday branch
+    also takes またご連絡します and 日曜日にまたご連絡いたします.
+  - thanks: いただきまして and くださいまして, the lead 鈴木さんのことで, お心遣いいただいて, 頼んでくださり, and 感謝いたします／
+    感謝しています／本当に助かりました. thanks_plain also takes いろいろ and 鈴木さんの件、. The unreachable branch entry was removed.
+  - suzuki_answer: ちゃんと, 週末くらいは, 鈴木さんも with the てね／てください forms, 仕事のことは忘れてゆっくり休んで, the leads 大丈夫／
+    ないよ, and 良い with よ／です／と思います. suzuki_none also takes 特に準備しなくていい, 準備は特にいらない, 特にないかな and
+    大丈夫だよ。ありがとう.
+- 田中's channel line now reads {player}さんが戻るまでは (月曜日までは read oddly on a Friday evening).
+- sent: 読み直してから、送信した。少しして… (the hint now matches the text's timing).
+- The 予定 teach moved from unsure to suzuki_dm, which is on the main path.
+- The slip option's en dropped "whole".
+- dm_buchou adds 今日もゆっくり休んでね.
+- g-go-itadaku: the ご／お rule is hedged (多くの場合) and gives the お電話いただき exception.
