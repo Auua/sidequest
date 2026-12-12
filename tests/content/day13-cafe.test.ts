@@ -128,6 +128,22 @@ describe('day13-cafe playthrough', () => {
     expect(seen).not.toContain('recv_hot')
   })
 
+  it.each([
+    ['order', 'Mサイズのカフェラテをください', 'ask_temp_sized'],
+    ['order', 'Mのカフェラテをください', 'ask_temp_sized'],
+    ['order', 'カフェラテのMサイズをお願いします', 'ask_temp_sized'],
+    ['order', 'カフェラテをMサイズでください', 'ask_temp_sized'],
+    ['order', 'アイスのカフェラテのMサイズをください', 'iced_b'],
+    ['ask_temp', 'ホットのMサイズでお願いします', 'ask_here'],
+    ['ask_temp', '冷たい方で', 'iced_a'],
+    ['ask_temp_sized', 'アイスのMで', 'iced_b'],
+    ['ask_temp_sized', 'ホットのMでお願いします', 'ask_here'],
+  ])('%s: %s goes to %s', (id, answer, node) => {
+    const r = start(id)
+    expect(r.submit(answer)).toEqual({ correct: true })
+    expect(nodeOf(r)).toBe(node)
+  })
+
   it('take-out: 持ち帰りで goes to takeout_change (she stays after all), then pay', () => {
     const r = start('ask_here')
     expect(r.submit('持ち帰りでお願いします')).toEqual({ correct: true })
@@ -168,6 +184,18 @@ describe('day13-cafe playthrough', () => {
     ['order', 'アイスティーをください'],
     ['order', 'Mサイズのホットコーヒーをください'],
     ['order', 'ホットのカフェラテをMサイズでお願いします'],
+    ['order', 'あ、カフェラテをください'],
+    ['order', 'えっと、ホットのカフェラテください'],
+    ['order', 'ホットのカフェラテのMサイズをお願いします'],
+    ['order', 'ホットのカフェラテをMでください'],
+    ['order', 'ホットのブレンド、Mでお願いします'],
+    ['order', 'カフェラテをホットのMサイズでお願いします'],
+    ['ask_temp', '温かい方で'],
+    ['ask_temp', 'ホット、お願いします'],
+    ['ask_size', 'ミディアムで'],
+    ['ask_here', 'イートインでお願いします'],
+    ['ask_here', '中で飲んでいきます'],
+    ['ask_here', '店内でいただきます'],
     ['ask_temp', '温かいのでお願いします'],
     ['ask_temp', 'ホットのMで'],
     ['ask_size', 'Ｍで'],
