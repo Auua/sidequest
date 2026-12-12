@@ -64,9 +64,7 @@ function splitsInto(s: string, segs: string[][]): boolean {
   return at.includes(s.length)
 }
 
-export function matchAnswer(input: string, accepted: AcceptedAnswer[]): boolean {
-  const n = normalizeAnswer(input)
-  if (!n) return false
+function matchNormalized(n: string, accepted: AcceptedAnswer[]): boolean {
   const forms = (a: AcceptedAnswer): string[] => [a.norm, a.readingNorm, ...(a.altNorms ?? [])]
   if (accepted.some((a) => a.norm === n || a.readingNorm === n)) return true
   const variants = counterVariants(n)
@@ -79,6 +77,46 @@ export function matchAnswer(input: string, accepted: AcceptedAnswer[]): boolean 
     return true
   const inputs = [n, ...variants]
   return accepted.some((a) => a.segs !== undefined && inputs.some((s) => splitsInto(s, a.segs!)))
+}
+
+/** Openers a learner may put before an answer (normalized); never answers themselves, so うん, はい, ええ and ありがとう are not here. */
+const FILLERS = [
+  'それでは', 'すみません', 'すいません', 'それじゃあ', 'それじゃ', 'あのう', 'ええと', 'えっと', 'えーと', 'うーん', 'じゃあ', 'では', 'あの', 'あっ', 'えと', 'じゃ', 'あ',
+]
+const MAX_FILLERS = 3
+
+/** Every remainder after stripping one to three leading fillers, longest filler first; never empty. */
+function strippedRemainders(n: string): string[] {
+  const out: string[] = []
+  const walk = (rest: string, depth: number): void => {
+    if (depth === MAX_FILLERS) return
+    for (const f of FILLERS) {
+      if (rest.startsWith(f) && rest.length > f.length) {
+        const r = rest.slice(f.length)
+        if (!out.includes(r)) out.push(r)
+        walk(r, depth + 1)
+      }
+    }
+  }
+  walk(n, 0)
+  return out
+}
+
+/**
+ * Exact match first; when nothing matches, retry with leading fillers stripped (あ、 えっと、 じゃあ、 すみません、),
+ * and with the long-vowel mark dropped (お願いしまーす). Only ever adds acceptances.
+ */
+export function matchAnswer(input: string, accepted: AcceptedAnswer[]): boolean {
+  const n = normalizeAnswer(input)
+  if (!n) return false
+  if (matchNormalized(n, accepted)) return true
+  const bases = [n, ...strippedRemainders(n)]
+  for (const b of bases) {
+    if (b !== n && matchNormalized(b, accepted)) return true
+    const noMark = b.replace(/ー/g, '')
+    if (noMark && noMark !== b && matchNormalized(noMark, accepted)) return true
+  }
+  return false
 }
 
 const DIGIT_KANA = ['ぜろ', 'いち', 'に', 'さん', 'よん', 'ご', 'ろく', 'なな', 'はち', 'きゅう']

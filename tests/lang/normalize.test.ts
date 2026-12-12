@@ -46,6 +46,28 @@ describe('matchAnswer with mixed kana and counter kanji', () => {
   it('works without altNorms (old compiled content)', () => expect(matchAnswer('ごじ半', [{ raw: '5時半', norm: '5時半', readingNorm: 'ごじはん' }])).toBe(true))
 })
 
+describe('matchAnswer with leading fillers', () => {
+  const a = (raw: string, readingNorm = normalizeAnswer(raw)): AcceptedAnswer => ({ raw, norm: normalizeAnswer(raw), readingNorm })
+  const latte = [a('ホットのカフェラテのMで')]
+  it('strips one filler', () => expect(matchAnswer('じゃあ、ホットのカフェラテのMで', latte)).toBe(true))
+  it('strips several fillers', () => expect(matchAnswer('えっと、あの、カフェラテをください', [a('カフェラテをください')])).toBe(true))
+  it('strips すみません', () => expect(matchAnswer('すみません、紅茶のLをください', [a('紅茶のLをください', 'こうちゃのLをください')])).toBe(true))
+  it('bare fillers fail', () => {
+    expect(matchAnswer('えっと', latte)).toBe(false)
+    expect(matchAnswer('あ、えっと', latte)).toBe(false)
+  })
+  it('does not turn a rejected answer into a match', () => {
+    expect(matchAnswer('あ、はい', [a('いいえ')])).toBe(false)
+    expect(matchAnswer('あ、はい', [a('はい')])).toBe(true)
+  })
+  it('a filler word that is itself the answer still matches', () => expect(matchAnswer('すみません', [a('すみません')])).toBe(true))
+  it('more than three fillers are not stripped', () => expect(matchAnswer('あ、あ、あ、あ、カフェラテ', [a('カフェラテ')])).toBe(false))
+  it('ignores the long-vowel mark', () => {
+    expect(matchAnswer('お願いしまーす', [a('お願いします', 'おねがいします')])).toBe(true)
+    expect(matchAnswer('えーと、お願いしまーす', [a('お願いします', 'おねがいします')])).toBe(true)
+  })
+})
+
 describe('numberToKana', () => {
   const cases: [number, string][] = [
     [0, 'ぜろ'], [10, 'じゅう'], [430, 'よんひゃくさんじゅう'], [300, 'さんびゃく'], [600, 'ろっぴゃく'], [800, 'はっぴゃく'],
