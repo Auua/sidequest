@@ -101,6 +101,43 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     expect(m('にほんごすきです')).toBe(false)
   })
 
+  it('kana いい takes 良い (JMdict files いい as a kana-only entry); よく／よかった take 良く／良かった', async () => {
+    const ii = await typed('いいです')
+    expect(ii('良いです')).toBe(true)
+    expect(ii('いいです')).toBe(true)
+    expect(ii('好いです')).toBe(false)
+    expect((await typed('いいですね'))('良いですね')).toBe(true)
+    expect((await typed('よくねました'))('良く寝ました')).toBe(true)
+    expect((await typed('よくないです'))('良くないです')).toBe(true)
+    expect((await typed('よかったです'))('良かったです')).toBe(true)
+    expect((await typed('良かったです'))('よかったです')).toBe(true)
+  })
+
+  it('the ほう of 〜たほうがいい takes 方; other ほう homophones do not', async () => {
+    const m = await typed('行ったほうがいいです')
+    expect(m('行った方がいいです')).toBe(true)
+    expect(m('行った方が良いです')).toBe(true)
+    expect(m('いったほうがいいです')).toBe(true)
+    expect(m('行った報がいいです')).toBe(false)
+    expect((await typed('こっちのほうがいい'))('こっちの方がいい')).toBe(true)
+  })
+
+  it('いただく and いたす take 頂く and 致す (not the rare 戴く); after て they stay in kana', async () => {
+    expect((await typed('いただきます'))('頂きます')).toBe(true)
+    expect((await typed('いただきます'))('戴きます')).toBe(false)
+    expect((await typed('いただけますか'))('頂けますか')).toBe(true)
+    expect((await typed('いたします'))('致します')).toBe(true)
+    expect((await typed('失礼いたします'))('失礼致します')).toBe(true)
+    expect((await typed('よろしくお願いいたします'))('宜しくお願い致します')).toBe(true)
+    expect((await typed('おしえていただけますか'))('教えて頂けますか')).toBe(false)
+  })
+
+  it('full-width brackets in the typed answer are ignored', async () => {
+    const m = await typed('はい')
+    expect(m('（はい）')).toBe(true)
+    expect(m('【はい】')).toBe(true)
+  })
+
   it('stores no segs when the whole answer has one spelling', async () => {
     expect((await compiled('はい')).segs).toBeUndefined()
   })

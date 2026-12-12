@@ -16,7 +16,7 @@ const NORM_MEMO_MAX = 200_000
 export function normalizeAnswer(s: string): string {
   let out = normMemo.get(s)
   if (out === undefined) {
-    out = toHiragana(s.normalize('NFKC').toLowerCase(), { convertLongVowelMark: false }).replace(/[\s。、，,．.！!？?「」『』…~〜・]/g, '')
+    out = toHiragana(s.normalize('NFKC').toLowerCase(), { convertLongVowelMark: false }).replace(/[\s。、，,．.！!？?「」『』…~〜・()（）[\]［］{}｛｝【】〔〕〈〉《》]/g, '')
     if (normMemo.size >= NORM_MEMO_MAX) normMemo.clear()
     normMemo.set(s, out)
   }

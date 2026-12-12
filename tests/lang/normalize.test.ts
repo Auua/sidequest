@@ -7,6 +7,8 @@ describe('normalizeAnswer', () => {
   it('katakana to hiragana', () => expect(normalizeAnswer('イイエ')).toBe('いいえ'))
   it('romaji to hiragana', () => expect(normalizeAnswer('iie')).toBe('いいえ'))
   it('keeps long vowel mark', () => expect(normalizeAnswer('コーヒー')).toBe('こーひー'))
+  it('strips brackets, full-width and half-width', () =>
+    expect(normalizeAnswer('（はい）［え］｛お｝【か】〔き〕〈く〉《け》(こ)[さ]')).toBe('はいえおかきくけこさ'))
 })
 
 describe('matchAnswer', () => {

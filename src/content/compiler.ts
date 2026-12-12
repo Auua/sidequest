@@ -1,6 +1,6 @@
 // Build-time only (node): YAML source → compiled JSON. Do not import from browser code.
 import type { IpadicFeatures, Tokenizer } from 'kuromoji'
-import { entryById, EVERYDAY_KANA_VERBS, hasPos, hira, kanjiSpellings, lemmaReading, lookup, soleKanaEntry, type DictIndex, type LookupOptions } from '../lang/dict'
+import { entryById, EVERYDAY_KANA_VERBS, FUNCTION_NOUNS, hasBorrowedKanji, hasPos, hira, kanjiSpellings, lemmaReading, lookup, soleKanaEntry, type DictIndex, type LookupOptions } from '../lang/dict'
 import { normalizeAnswer, numberForms } from '../lang/normalize'
 import { tokenize } from '../lang/tokenizer'
 import type {
@@ -222,16 +222,20 @@ class TextCompiler {
 
   /**
    * The entry whose other spellings the token may be typed in, when it is certain enough: the token is written with
-   * kanji, pinned with `senses:`, an everyday verb in kana (`EVERYDAY_KANA_VERBS`), or a kana word with no common
-   * homophone (`soleKanaEntry`). A kana verb after て／で gets none.
+   * kanji, pinned with `senses:`, an everyday verb in kana (`EVERYDAY_KANA_VERBS`), a kana function noun
+   * (`FUNCTION_NOUNS`: ほう 方), いい (良い), or a kana word with no common homophone (`soleKanaEntry`). A kana verb
+   * after て／で gets none, nor does a helper verb other than the humble いたす (失礼いたします 失礼致します).
    */
   private spellingEntry(t: Token, lemma: string, prev: Token | undefined): string | undefined {
     if (KANJI.test(t.surface) || KANJI.test(t.base) || this.pinFor(t)) return t.dictId
     const l = hira(lemma)
     // A helper verb after て／で (〜てみる, 〜てくる, 〜ていく) is written in kana.
-    if (t.pos === '動詞' && (t.posDetail === '非自立' || prev?.surface === 'て' || prev?.surface === 'で')) return undefined
+    if (t.pos === '動詞' && (prev?.surface === 'て' || prev?.surface === 'で')) return undefined
+    if (t.pos === '動詞' && t.posDetail === '非自立' && l !== 'いたす') return undefined
     if (t.pos === '動詞' && Object.hasOwn(EVERYDAY_KANA_VERBS, l)) return EVERYDAY_KANA_VERBS[l]
+    if (t.pos === '名詞' && t.posDetail === '非自立' && Object.hasOwn(FUNCTION_NOUNS, l)) return FUNCTION_NOUNS[l]
     if (t.dictId === undefined) return undefined
+    if (hasBorrowedKanji(t.dictId)) return t.dictId
     return soleKanaEntry(this.ctx.dict, t.dictId, t.base, lemma, { pos: t.pos, posDetail: t.posDetail }) ? t.dictId : undefined
   }
 

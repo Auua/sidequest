@@ -185,6 +185,21 @@ const ODD_KANJI = new Set(['iK', 'oK', 'rK', 'sK'])
 const ODD_KANA = new Set(['ik', 'ok', 'rk', 'sk'])
 
 /**
+ * Kana-only JMdict entries whose word is also written with kanji filed under another entry: いい (2820690) is 良い,
+ * whose own entry lists only the readings よい／えい. `kanjiSpellings` uses these as the entry's kanji forms.
+ */
+const KANA_ENTRY_KANJI: Readonly<Record<string, readonly string[]>> = { '2820690': ['良い'] }
+
+/** True when `kanjiSpellings` has kanji forms for entry `id` that JMdict files under another entry (いい → 良い). */
+export const hasBorrowedKanji = (id: string): boolean => Object.hasOwn(KANA_ENTRY_KANJI, id)
+
+/**
+ * Kana function nouns (名詞・非自立) and the entry they stand for: the ほう of 〜たほうがいい and こっちのほうが is 方
+ * (kuromoji's own lookup would rank 報 first among the common ほう nouns).
+ */
+export const FUNCTION_NOUNS: Readonly<Record<string, string>> = { ほう: '1516930' }
+
+/**
  * Other standard spellings of one (possibly inflected) token: each kanji form of entry `id` that belongs to the
  * token's dictionary-form reading `lemma`, rewritten for the inflection. The kana ending the form shares with the
  * reading is cut off (分かる／わかる → 分 + わ), and the rest of the token's `reading` after that stem reading is kept
@@ -200,7 +215,8 @@ export function kanjiSpellings(ix: DictIndex, id: string, reading: string, lemma
   if (kana.length === 0) return []
   const applies = new Set(kana.flatMap((k) => k.appliesToKanji ?? ['*']))
   const out: string[] = []
-  for (const k of w.kanji) {
+  const forms: JmdictWord['kanji'] = w.kanji.length > 0 ? w.kanji : (KANA_ENTRY_KANJI[id] ?? []).map((text) => ({ text }))
+  for (const k of forms) {
     if (k.tags?.some((t) => ODD_KANJI.has(t))) continue
     if (!applies.has('*') && !applies.has(k.text)) continue
     const hk = hira(k.text)
