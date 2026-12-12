@@ -31,8 +31,8 @@ const nodeOf = (r: QuestRunner): string | undefined => {
 }
 const start = (id: string, flags: Record<string, boolean> = {}) => new QuestRunner({ ...quest, start: id }, fresh(flags))
 
-/** One full run: `aq` sets day14_aquarium (day13-recovered), `shop` sets sato_shopping (day12-sato-soup). */
-const playthrough = (aq: boolean, shop: boolean) => {
+/** One full run: `aq` sets day14_aquarium (day13-recovered), `shop` sets sato_shopping (day12-sato-soup), `idea` picks the help option. */
+const playthrough = (aq: boolean, shop: boolean, idea = 0) => {
   const flags: Record<string, boolean> = {}
   if (aq) flags.day14_aquarium = true
   if (shop) flags.sato_shopping = true
@@ -48,11 +48,12 @@ const playthrough = (aq: boolean, shop: boolean) => {
   step('container', () => r.advance())
   if (shop) step('shop_thanks', () => r.advance())
   step('ice', () => r.advance())
-  step('idea', () => r.choose(0))
+  step('idea', () => r.choose(idea))
   step('help_ok', () => r.advance())
   step('yama_salt', () => r.advance())
   step('work', () => r.advance())
   step('ekiden_sato', () => r.advance())
+  step('ekiden_yama', () => r.advance())
   step('ekiden_ask', () => {
     expect(r.submit('はい')).toEqual({ correct: false })
     expect(r.submit('見ました')).toEqual({ correct: false }) // she was at home with the repairer
@@ -103,6 +104,11 @@ describe('day14-sato-snow playthrough', () => {
     expect(r.state.relationships.sato).toBe(1)
   })
 
+  it('carrying the ice into the sun is the other good option and goes straight on', () => {
+    const r = playthrough(false, false, 1)
+    expect(r.state.relationships.sato).toBe(1)
+  })
+
   it('aquarium path (day14_aquarium) with sato_shopping: thanks for the shopping, クラゲがきれいで楽しかったです', () => {
     const r = playthrough(true, true)
     expect(r.state.taughtToday).toContain('word:見かける')
@@ -142,15 +148,17 @@ describe('day14-sato-snow playthrough', () => {
 
   it('typed variants: natural forms of each answer are accepted', () => {
     const cases: Record<string, string[]> = {
-      ekiden_ask: ['忙しくて見られませんでした', '給湯器の修理で見れませんでした', 'お湯が出なくて見られなかったです', '修理があったので見られませんでした', '見られませんでした。給湯器の修理で', '実は、給湯器が壊れて行けませんでした'],
-      ekiden_why: ['給湯器の修理でした', 'はい、実は、お湯が出なかったんです', '修理の人が来ていました'],
-      coat_ask: ['暖かくて軽いです', 'はい、軽くて、とても暖かいです', '軽いし、暖かいです', '軽くてあったかいです'],
-      aq_how: ['きれいで、楽しかったです', '楽しくて、あっという間でした', '人が多くて、少し疲れました'],
-      bye: ['頑張ります', 'ありがとうございます。頑張ります', 'こちらこそ、ありがとうございました', '佐藤さんも、お疲れ様でした'],
+      ekiden_ask: ['修理で見られませんでしたよ', '忙しくて見に行けなかったです', 'いいえ、ちょっと忙しくて', 'いいえ、残念ですが、修理で見られませんでした', '忙しくて見られませんでした', '給湯器の修理で見れませんでした', 'お湯が出なくて見られなかったです', '修理があったので見られませんでした', '見られませんでした。給湯器の修理で', '実は、給湯器が壊れて行けませんでした'],
+      ekiden_why: ['給湯器の修理で', 'ちょっと忙しくて', '給湯器が壊れちゃって', '給湯器の修理でした', 'はい、実は、お湯が出なかったんです', '修理の人が来ていました'],
+      coat_ask: ['軽くて暖かいですね', 'はい、今日買いました。軽くて暖かいです', '暖かくて軽いです', 'はい、軽くて、とても暖かいです', '軽いし、暖かいです', '軽くてあったかいです'],
+      aq_how: ['クラゲがきれいで、とても楽しかったです', 'サメが大きくて、楽しかったです', '楽しくて、また行きたいです', 'きれいで、楽しかったです', '楽しくて、あっという間でした', '人が多くて、少し疲れました'],
+      bye: ['お疲れ様でした。ありがとうございました', 'いいえ、こちらこそ。頑張ります', 'とんでもないです。お疲れ様でした', '山口さんも、お疲れ様でした', '頑張ります', 'ありがとうございます。頑張ります', 'こちらこそ、ありがとうございました', '佐藤さんも、お疲れ様でした'],
     }
     for (const [id, answers] of Object.entries(cases)) {
       for (const a of answers) expect(start(id).submit(a), `${id}: ${a}`).toEqual({ correct: true })
     }
+    expect(start('aq_how').submit('ペンギンがかわいくて楽しかったです')).toEqual({ correct: false }) // ペンギン: saved for next time
+    expect(start('ekiden_why').submit('いいえ')).toEqual({ correct: false })
   })
 
   it('is the day-14 夕方 slot at home, after day14-clothes and before the review slot', () => {
