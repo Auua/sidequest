@@ -194,10 +194,11 @@ const KANA_ENTRY_KANJI: Readonly<Record<string, readonly string[]>> = { '2820690
 export const hasBorrowedKanji = (id: string): boolean => Object.hasOwn(KANA_ENTRY_KANJI, id)
 
 /**
- * Kana function nouns (名詞・非自立) and the entry they stand for: the ほう of 〜たほうがいい and こっちのほうが is 方
- * (kuromoji's own lookup would rank 報 first among the common ほう nouns).
+ * Kana function nouns (名詞・非自立) and the entry they stand for: the ほう of 〜たほうがいい and 駅のほう is 方
+ * (the plain lookup would rank 報 first among the common ほう nouns). `senseBeforeGa` (counted from 1): the sense
+ * meant when が follows (〜たほうがいい, こっちのほうが: one side of a comparison).
  */
-export const FUNCTION_NOUNS: Readonly<Record<string, string>> = { ほう: '1516930' }
+export const FUNCTION_NOUNS: Readonly<Record<string, { id: string; senseBeforeGa?: number }>> = { ほう: { id: '1516930', senseBeforeGa: 5 } }
 
 /**
  * Other standard spellings of one (possibly inflected) token: each kanji form of entry `id` that belongs to the

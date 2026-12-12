@@ -106,7 +106,8 @@ const PREFIX_ONLY: LookupOptions = { filter: (w) => hasPos(w, 'pref') }
 type Effect = { kind: 'entry'; entry: DictEntry } | { kind: 'pin'; key: string } | { kind: 'inflected'; key: string; base: string }
 /**
  * Compiled texts and answers of one quest, by text, with the state changes they made. The four profiles of a quest
- * share it: `readings:` and `senses:` cannot vary by profile, so the same text compiles the same way in each.
+ * share it: `readings:` and `senses:` cannot vary by profile, so the same text compiles the same way in each. Cached
+ * tokens and answers end up shared by the profiles' compiled quests: never mutate them after compiling.
  */
 type TextCache = Map<string, { value: Token[] | CompiledAnswer; effects: Effect[] }>
 
@@ -170,7 +171,7 @@ class TextCompiler {
       // {player}さん: kuromoji sees さん at the start of a piece as a noun (酸, "acid"); after a name it is a suffix.
       const first = toks[0]
       if (i > 0 && first && NAME_SUFFIXES.has(first.surface)) toks[0] = { ...first, posDetail: '接尾' }
-      out.push(...toks.map((t) => this.attach(t)))
+      out.push(...toks.map((t, j) => this.attach(asAdjectiveIi(t, toks[j + 1]), toks[j + 1])))
     })
     return out
   }
@@ -233,7 +234,7 @@ class TextCompiler {
     if (t.pos === '動詞' && (prev?.surface === 'て' || prev?.surface === 'で')) return undefined
     if (t.pos === '動詞' && t.posDetail === '非自立' && l !== 'いたす') return undefined
     if (t.pos === '動詞' && Object.hasOwn(EVERYDAY_KANA_VERBS, l)) return EVERYDAY_KANA_VERBS[l]
-    if (t.pos === '名詞' && t.posDetail === '非自立' && Object.hasOwn(FUNCTION_NOUNS, l)) return FUNCTION_NOUNS[l]
+    if (t.pos === '名詞' && t.posDetail === '非自立' && Object.hasOwn(FUNCTION_NOUNS, l)) return FUNCTION_NOUNS[l]!.id
     if (t.dictId === undefined) return undefined
     if (hasBorrowedKanji(t.dictId)) return t.dictId
     return soleKanaEntry(this.ctx.dict, t.dictId, t.base, lemma, { pos: t.pos, posDetail: t.posDetail }) ? t.dictId : undefined
@@ -255,7 +256,7 @@ class TextCompiler {
    * A `senses:` pin wins (and also links non-content tokens such as ずつ). Prefixes (接頭詞) only link to `pref`
    * entries, so ご never becomes 五.
    */
-  private attach(t0: Token): Token {
+  private attach(t0: Token, next: Token | undefined): Token {
     let t = t0
     const found = Object.hasOwn(this.readings, t.surface) ? this.readings[t.surface] : undefined
     const spec = found !== undefined && posMatches(typeof found === 'object' ? found.pos : undefined, t.pos) ? found : undefined
@@ -268,10 +269,14 @@ class TextCompiler {
     const lemma = given !== undefined ? hira(given) : lemmaReading(t.surface, t.reading, t.base)
     let out: Token = t
     let e: DictEntry | undefined
+    const fn = t.pos === '名詞' && t.posDetail === '非自立' && Object.hasOwn(FUNCTION_NOUNS, hira(t.base)) ? FUNCTION_NOUNS[hira(t.base)] : undefined
     if (pin && 'gloss' in pin) out = { ...t, gloss: pin.gloss }
     else if (pin) {
       e = entryById(this.ctx.dict, pin.id)
       if (pin.sense !== undefined) out = { ...t, sense: pin.sense - 1 }
+    } else if (fn) {
+      e = entryById(this.ctx.dict, fn.id)
+      if (fn.senseBeforeGa !== undefined && next?.surface === 'が') out = { ...t, sense: fn.senseBeforeGa - 1 }
     } else {
       const opts: LookupOptions = { ...(t.pos === '接頭詞' ? PREFIX_ONLY : {}), pos: t.pos, posDetail: t.posDetail }
       e =
@@ -288,6 +293,19 @@ class TextCompiler {
     this.apply({ kind: 'entry', entry: e })
     return { ...out, dictId: e.id }
   }
+}
+
+/** What may follow the adjective いい but not the verb stem いい (言い): the end, a symbol, the copula, ね／よ／か, そう. */
+const AFTER_ADJ_II = new Set(['です', 'でしょ', 'だ', 'よ', 'ね', 'か', 'より', 'そう', 'けど'])
+
+/**
+ * kuromoji reads some kana いい as the stem of 言う (ちょうどいい」, でもいいです, ちょっといい？). Before the end, a
+ * symbol or a word in `AFTER_ADJ_II` the verb stem cannot stand, so the token is the adjective いい; といいます stays 言う.
+ */
+function asAdjectiveIi(t: Token, next: Token | undefined): Token {
+  if (t.surface !== 'いい' || t.base !== 'いう' || t.pos !== '動詞') return t
+  if (next !== undefined && next.pos !== '記号' && !AFTER_ADJ_II.has(next.surface)) return t
+  return { ...t, base: 'いい', pos: '形容詞', posDetail: '自立' }
 }
 
 /** `readings:` overrides that hit an inflected token: the review card shows the base word's reading, not the override. */

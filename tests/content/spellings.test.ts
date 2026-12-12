@@ -143,6 +143,28 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
   })
 })
 
+describe.skipIf(!hasData)('popup links of kana function words', () => {
+  const tok = async (raw: string, surface: string) => {
+    const t = (await compiled(raw)).tokens.find((x) => x.surface === surface)
+    if (!t) throw new Error(`no ${surface} in ${raw}`)
+    return t
+  }
+
+  it('ほう (名詞・非自立) links to 方, with the comparison sense before が', async () => {
+    expect(await tok('行ったほうがいい', 'ほう')).toMatchObject({ dictId: '1516930', sense: 4 })
+    const eki = await tok('駅のほうに行きます', 'ほう')
+    expect(eki.dictId).toBe('1516930')
+    expect(eki.sense).toBeUndefined()
+  })
+
+  it('kana いい that kuromoji reads as 言う is the adjective いい when the verb stem cannot stand there', async () => {
+    for (const raw of ['ちょうどいい', 'これでもいいです', 'ちょっといい？', 'いけるといいね']) {
+      expect(await tok(raw, 'いい'), raw).toMatchObject({ base: 'いい', pos: '形容詞', dictId: '2820690' })
+    }
+    expect(await tok('田中といいます', 'いい')).toMatchObject({ base: 'いう', pos: '動詞' })
+  })
+})
+
 describe('matchAnswer with segs: speed', () => {
   it('3000 answers × 50 inputs: no pathological slowdown (measured a few ms)', () => {
     const answers = Array.from({ length: 3000 }, (_, i) => ({
