@@ -26,3 +26,5 @@ Decided by the implementer (Claude).
 - pay now asks 送料は、元払いと着払い、どちらになさいますか (送料 taught on the main path) and pay_ok opens 元払いですね。かしこまりました。, asking for phone numbers too.
 - Label: 電話 for both parties and 希望時間帯 (午前中, １２時～１４時 …); fill mentions the phone numbers.
 - pay_slip: 贈り物で着払いは失礼だよね. when no longer repeats the こわれもの sticker. when_answer's note says 〜になります is common counter speech.
+
+**Final review fixes (2026-12-12):** readings ゆうパック→ゆうぱっく (one word) plus authored gloss pin "Yu-Pack (Japan Post parcel service)"; JMdict has no entry, so the validator still warns, as for ダウンコート.

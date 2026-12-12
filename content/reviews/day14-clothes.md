@@ -54,3 +54,5 @@ Findings are suggestions only; each one is decided under **Decisions** below (re
   - Probed with the real dictionary (about 75 answers): all of the review's rejected answers now pass, except the ones kept out
     on purpose (bare はい at greet／try_on／size_ask, 大丈夫です at size_ask, bare ありがとうございます at decide, 袋に入れてお願いします,
     寒いし／せっかくなので、お願いします, 軽いし、気に入りました。これにします, サイズがちょっと袖が長いです, Lはちょっと大きいです, bare 見える).
+
+**Final review fixes (2026-12-12):** senses pin コーン {1049630, sense 3} (traffic cone); wear_ask now accepts はい、じゃあ + the existing cores and タグ切ってもらえますか / タグ切ってください / タグ切っていただけますか; size_ask accepts 袖もちょっと長いです and 袖も少し長いです.

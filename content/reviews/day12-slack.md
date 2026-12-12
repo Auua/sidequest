@@ -34,3 +34,5 @@ Findings are suggestions only; each one is decided under **Decisions** below (re
 - The slip option's en dropped "whole".
 - dm_buchou adds 今日もゆっくり休んでね.
 - g-go-itadaku: the ご／お rule is hedged (多くの場合) and gives the お電話いただき exception.
+
+**Final review fixes (2026-12-12):** readings key いいえ→いいえ so いいえないよ is not split into 言う + 得る.
