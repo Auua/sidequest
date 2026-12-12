@@ -144,6 +144,31 @@ describe('day13-recovered playthrough', () => {
     expect(nodeOf(r)).toBe('greet')
   })
 
+  it('echoes from the language review: 月曜から行けると思う, もう平気, また今度ね, ぜひ行きたい, ハルトもね、おやすみ', () => {
+    let r = start('monday')
+    expect(r.submit('月曜から行けると思う')).toEqual({ correct: true })
+    expect(nodeOf(r)).toBe('monday_reply')
+    for (const a of ['もう平気', '治ったよ', 'だいぶ良くなってきたよ']) {
+      r = start('how_feel')
+      expect(r.submit(a), a).toEqual({ correct: true })
+      expect(nodeOf(r), a).toBe('glad')
+    }
+    r = start('how_feel')
+    expect(r.submit('咳が少しあるけど大丈夫')).toEqual({ correct: true })
+    expect(nodeOf(r)).toBe('cough_reply')
+    for (const a of ['また今度ね', 'うーん、まだやめとこうかな']) {
+      r = start('aq_ask')
+      expect(r.submit(a), a).toEqual({ correct: true })
+      expect(nodeOf(r), a).toBe('aq_later')
+    }
+    r = start('aq_ask')
+    expect(r.submit('ぜひ行きたい')).toEqual({ correct: true })
+    expect(nodeOf(r)).toBe('aq_yes')
+    for (const a of ['ハルトもね、おやすみ', 'うん、そうする。おやすみ']) {
+      expect(start('goodnight').submit(a), a).toEqual({ correct: true })
+    }
+  })
+
   it('saying nothing at work on Monday is the etiquette slip, shown once', () => {
     const r = start('greet')
     r.choose(2)
