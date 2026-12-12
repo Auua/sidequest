@@ -33,3 +33,9 @@ Full review: .superpowers/sdd/2026-12-09-build2-week2/task-22-review.md. Decisio
 - Minor 15: applied. coat_ask gains the prefixes 今日買いました。／新しいです。／さっき買ったんです。 (with はい、) and the cores 〜ですね, 軽くて暖かくていいですよ, 〜て、(とても)気に入っています.
 - Minor 16: applied. The test has a carry-the-ice playthrough, regression cases for items 3–6 and 15, and ペンギン／bare いいえ rejections.
 - The vault id could not be checked by the reviewer. `npm run validate` in this worktree reads VAULT_DIR from .env.local and reports 0 errors, including the vault link check.
+
+## Re-review 2026-12-12 (fix round 2)
+
+- A (aq_where note read 行っ as おこなっ): applied. Pinned `行っ: { reading: いっ, base: 行く, baseReading: いく }`; every 行っ in the quest means "go". The compiled quest no longer contains おこなっ.
+- B: applied. Dropped 静かで、きれいでした and 静かで、楽しかったです from aq_how, since it was crowded and aq_reply says 混んでいたでしょう.
+- C: applied. いいえ、／いえ、／いえいえ。 now pair only with replies, so いいえ、ありがとうございます is gone. ちょっと忙しくて is now its own grid, without the ちょっと、 prefix. aq_how has no はい、 opener anywhere. In the sound note, 割る is pinned to わる and 土 to つち.
