@@ -1,6 +1,7 @@
 // Scripted playthrough of the real day14-clothes quest (content/quests/day14/clothes.yaml) with QuestRunner.
-// Carry-over from earlier days: 会計 (day1-konbini, day13-cafe), 病み上がり (day13-recovered), 招待券 / 窓口 / 水槽 / クラゲ
-// (day6-aquarium) are taught again here; the grammar g-mieru-kikoeru is carried from day6-aquarium.
+// Carry-over from earlier days: 会計 (day1-konbini, day13-cafe) and 病み上がり (day13-recovered) are taught again here; the
+// grammar g-mieru-kikoeru is carried from day6-aquarium. 招待券 / 窓口 / 水槽 / クラゲ are day6-aquarium words, but the
+// aquarium path needs the day-6 zoo plan, so they are new to this player's deck.
 import { readFileSync } from 'node:fs'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { QuestRunner } from '../../src/engine/runner'
@@ -129,6 +130,10 @@ describe('day14-clothes playthrough', () => {
     expect(nodeOf(g)).toBe('just_looking')
     g.advance()
     expect(nodeOf(g)).toBe('try_on')
+    expect(start('wear_ask').submit('袋に入れてお願いします')).toEqual({ correct: false }) // ungrammatical; not taught
+    const w0 = start('wear_ask')
+    expect(w0.submit('いえ、袋で大丈夫です')).toEqual({ correct: true })
+    expect(nodeOf(w0)).toBe('bag')
     const w = start('wear_ask')
     expect(w.submit('袋に入れてください')).toEqual({ correct: true })
     expect(nodeOf(w)).toBe('bag')
@@ -140,13 +145,41 @@ describe('day14-clothes playthrough', () => {
 
   it('typed variants: natural forms of each answer are accepted', () => {
     const cases: Record<string, string[]> = {
-      greet: ['あったかいコートを探してるんですが', '冬のコートがほしいんですが', 'コートありますか'],
-      try_on: ['これ、試着してもいいですか', '着てみてもいいですか', '試着できますか', 'このコートを試着してもいいですか'],
-      size_ask: ['袖が長すぎます', 'もう少し小さいサイズはありますか', 'ちょっと大きいので、小さいサイズはありますか', '少し大きいです'],
-      decide: ['ありがとうございます。暖かいし、軽いし、これにします', 'これにします', '軽いし暖かいしこれください', 'あったかいし、軽いし、これにします'],
-      wear_ask: ['はい', 'このまま着て帰ります', 'はい、着て行きます'],
+      greet: ['あったかいコートを探してるんですが', '冬のコートがほしいんですが', 'コートありますか', 'コートを探してるんですけど', '冬物のコートを探しています'],
+      try_on: ['これ、試着してもいいですか', '着てみてもいいですか', '試着できますか', 'このコートを試着してもいいですか', '着てもいいですか', '試着したいです'],
+      size_ask: [
+        '袖が長すぎます',
+        'もう少し小さいサイズはありますか',
+        'ちょっと大きいので、小さいサイズはありますか',
+        '少し大きいです',
+        'ちょっと大きかったです',
+        '袖がちょっと長いです',
+        '大きすぎます。袖も長いです',
+        'もう少し小さいのありますか',
+      ],
+      decide: [
+        'ありがとうございます。暖かいし、軽いし、これにします',
+        'これにします',
+        '軽いし暖かいしこれください',
+        'あったかいし、軽いし、これにします',
+        '軽いし、暖かいし、色もいいし、これにします', // three reasons
+        'ぴったりだし、これにします', // one reason
+        'そうですか。軽いし、暖かいし、これにします',
+        'あったかいし、サイズもぴったりだし、これにします',
+        'これにします。軽いし、暖かいし', // reasons after the decision
+        '軽くて暖かいので、これにします',
+        '軽いですし、暖かいですし、これにします',
+      ],
+      wear_ask: [
+        'はい',
+        'このまま着て帰ります',
+        'はい、着て行きます',
+        'はい、このまま着ていきます。タグを切ってもらえますか',
+        'タグを切ってもらえますか',
+        'はい、タグを切ってください',
+      ],
       a_ticket: ['大人２枚お願いします', 'これ、引き換えお願いします', '大人２人です'],
-      a_see: ['エイが見えるよ', '魚の群れが見える', 'サメ'],
+      a_see: ['エイが見えるよ', '魚の群れが見える', 'サメ', '魚がいっぱい見える', '魚がたくさん見える'],
     }
     for (const [id, answers] of Object.entries(cases)) {
       for (const a of answers) expect(start(id).submit(a), `${id}: ${a}`).toEqual({ correct: true })
