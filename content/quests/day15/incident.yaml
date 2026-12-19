@@ -3,12 +3,13 @@
 # 山本部長 asks if she is better (choice): おかげさまで＋ご迷惑をおかけしました or お休みをいただき＋ありがとうございました
 # are right; a cheerful もう元気です！ and straight back to her desk, with no word for the people who covered, is the
 # etiquette slip (greet_again offers only the two good options).
+# She thanks 田中先輩 for looking after 鈴木さん (as planned in day13-recovered).
 # The incident: since this morning customers write in that their orders from before last week are gone from their order
 # history. 田中先輩 (who looked after 鈴木さん while she was off) and 鈴木さん show her the database log (document): at
 # 2時 last night a batch job 「古いテストデータの削除」 deleted 12480 orders; the backup (moved to 3時 in day10-pair) ran
 # after it. What happened to the data (typed, the passive target: 夜中の2時に消されました; the intransitive 消えました or
-# the active バッチ処理が消しました are correct Japanese and branch to side_note, where 田中先輩 puts it from the data's
-# side: バッチ処理に消された). That batch belongs to the test environment and should never run on production. 部長: check
+# the active バッチ処理が消しました are correct Japanese and branch to side_note, where 田中先輩 restates it with the
+# passive: バッチ処理でデータが消された). That batch belongs to the test environment (it deletes all data older than 7 days) and should never run on production. 部長: check
 # first whether last week's release (day8-release) is the cause (かどうか). The player tells 鈴木さん what to check (typed,
 # the target: リリースが原因かどうか確認してください). He finds it: the release overwrote the batch settings file with the
 # staging one, so the batch runs on production every Monday at 2時 (the first Monday after the release is today). What
@@ -19,7 +20,7 @@
 # deletion and branches to today_no, her own correction). They restore it after the 朝会; by noon customers see their
 # history again. 部長 asks for the incident report by the evening (day15-report).
 # Grammar (the day's targets, docs/superpowers/specs/2026-12-19-grammar-coverage-map.md; new notes, linked to the vault):
-#   g-ukemi-mono (N（物・事）が／はV受身形, vault "NがV受身 (asiasubjektin passiivi)", shaky): データが消された (tanaka_hello,
+#   g-ukemi-mono (N（物・事）が／はV受身形, vault "NがV受身 (asiasubjektin passiivi)", shaky): データが消された (tanaka_issue,
 #     ask_deleted's answers, side_note, today_no, restore_plan), 上書きされていました (suzuki_found).
 #   g-kadouka (普通形かどうか, vault "〜かどうか (jompikumpi, epavarmuus)", shaky): buchou_check, her typed answer in ask_suzuki,
 #     buchou_noblame.
@@ -58,6 +59,8 @@ readings:
   報告書: ほうこくしょ
   手順書: てじゅんしょ
   12月14日: じゅうにがつじゅうよっか   # the log's date (月 was read つき)
+  いつも通り: いつもどおり   # one JMdict entry (2069030 "as always"); 通り was read とおり
+  言い直し: { reading: いいなおし, base: 言い直す, baseReading: いいなおす }   # today_no: 言い直した, "to correct oneself" (not 言う＋直す)
   # Bare digits (2時, 3時, 12480件, the log times 02:00 …, 10時, 12月14日) warn "not in dictionary": digits are left as
   # written and the counter carries the word, as in day10-pair.
 senses:
@@ -66,6 +69,13 @@ senses:
   バックアップ: { id: 1098770, sense: 3 }   # データのバックアップ: "backup", as in day10-pair
   設定: { id: 1386060, sense: 2 }          # バッチ処理の設定ファイル: "configuration; setup", not "establishment"
   上書き: { id: 1353430, sense: 2 }        # ファイルが上書きされた: "overwriting (data, file, etc.)", not "address (on a letter)"
+  の: { id: 1469800, sense: 2, pos: noun }   # the cleft's 〜のは: nominalizer の, not possessive (pos keeps particle の unpinned)
+  起きる: { id: 1223640, sense: 3 }        # 問題が起きる／何が起きたか: "to occur", not "to get up"
+  動く: { id: 1451210, sense: 2 }          # バッチ処理が本番で動く: "to operate; to run", not "to move"
+  出る: { id: 1338240, sense: 5 }          # 注文履歴に出てこない: "to appear", not "to leave"
+  入る: { id: 1465590, sense: 3 }          # ファイルが入っていないか: "to be included (in)", not "to enter"
+  対応: { id: 1409840, sense: 3 }          # 障害の対応: "dealing with; handling", not "correspondence"
+  悪い: { id: 1151260, sense: 8 }          # 戻ったばかりで悪いんだけど: "sorry"; hints avoid 悪い in its other senses
   障害: { gloss: "fault; failure; outage (of a computer system)" }   # 障害の対応: JMdict's senses are "obstacle" and "disability"
 nodes:
   arrive:
@@ -74,7 +84,7 @@ nodes:
     source: authored
     hints:
       ja: 月曜日の朝です。何日も休んだので、会社に行くのは何日かぶりです。昨日の夜、大通りで車の事故がありました。今朝は、ふつうに車が走っています。
-      note: 「久しぶり」＝長い時間のあとで、もう一度すること。「事故」＝車がぶつかるなどの、悪い出来事（今日のニュース）。「いつも通り」＝いつもと同じように。
+      note: 「久しぶり」＝長い時間のあとで、もう一度すること。「事故」＝車がぶつかるなどの、よくない出来事（今日のニュース）。「いつも通り」＝いつもと同じように。
       en: Monday morning. My first day at work in a while. The main road from the station is where there was an accident last night. This morning the cars are running as usual.
     teach: { words: [久しぶり, 事故] }
     next: greet
@@ -132,12 +142,33 @@ nodes:
   tanaka_hello:
     type: line
     speaker: tanaka
-    text: お帰り、{player}さん。鈴木さん、ちゃんとがんばってたよ。……でね、今朝、お客様から「先週より前の注文が、注文履歴に出てこない」っていう問い合わせが何件も来ているの。どうも、データが消されたみたい。
+    text: お帰り、{player}さん。鈴木さん、ちゃんとがんばってたよ。
     source: authored
     hints:
-      ja: 鈴木さんは、休みの間もがんばっていました。今朝、お客様から「前の注文が見られない」という連絡がたくさん来ました。データがなくなったようです。
+      ja: 田中さんが「お帰り」と言っています。休んでいる間、鈴木さんもがんばっていたそうです。
+      note: 「お帰り」＝戻ってきた人に言うあいさつ。「〜てた」＝「〜ていた」の話し言葉。
+      en: Welcome back. Suzuki-san worked really hard while you were away.
+    next: thank_tanaka
+
+  thank_tanaka:
+    type: line
+    text: 「田中さん、休んでいる間、鈴木さんのこと、ありがとうございました」と言うと、田中さんは「気にしないで」と笑った。
+    source: authored
+    hints:
+      ja: 鈴木さんの仕事を見てくれた田中さんに、お礼を言いました。田中さんは、気にしなくていいと笑いました。
+      note: 「鈴木さんのこと」＝鈴木さんについていろいろしてくれたこと。「気にしないで」＝心配しなくていい、という軽い返事。
+      en: "\"Thank you for looking after Suzuki-san while I was off,\" I said, and Tanaka-san laughed, \"Don't mention it.\""
+    next: tanaka_issue
+
+  tanaka_issue:
+    type: line
+    speaker: tanaka
+    text: でね、今朝、お客様から「先週より前の注文が、注文履歴に出てこない」っていう問い合わせが何件も来ているの。どうも、データが消されたみたい。
+    source: authored
+    hints:
+      ja: 今朝、お客様から「前の注文が見られない」という連絡がたくさん来ました。データがなくなったようです。
       note: 「注文履歴」＝前に注文したもののリスト。「問い合わせ」＝わからないことを聞くこと・その連絡。「件」＝問い合わせなどを数える言葉。「データが消された」＝だれか・何かがデータを消した（物が主語の受け身）。
-      en: Welcome back. Suzuki-san worked really hard while you were away. ...So, this morning we've had a number of enquiries from customers saying their orders from before last week don't show up in their order history. It looks like the data's been deleted.
+      en: So, this morning we've had a number of enquiries from customers saying their orders from before last week don't show up in their order history. It looks like the data's been deleted.
     teach: { words: [注文履歴, 問い合わせ, 消す], grammar: [g-ukemi-mono] }
     next: suzuki_log
 
@@ -170,9 +201,10 @@ nodes:
     teach: { words: [バッチ処理, 削除, 終了] }
     next: ask_deleted
 
-  # Main: the passive (消されました／削除されました, with or without when or by what). The intransitive 消えました／
-  # なくなりました and the active バッチ処理が消しました are correct Japanese: they branch to side_note, where 田中先輩 puts
-  # it from the data's side (バッチ処理に消された) and rejoins. A bare はい says nothing: no list.
+  # Main: the passive (消されました／削除されました, with or without when, how many or by what: バッチ処理で, or the
+  # written バッチ処理によって, accepted but not taught; によって is day17-bakery's target). The intransitive 消えました／
+  # なくなりました and the active バッチ処理が消しました are correct Japanese: they branch to side_note, where 田中先輩 restates
+  # it with the passive (バッチ処理でデータが消された) and rejoins. A bare はい says nothing: no list.
   ask_deleted:
     type: input
     speaker: tanaka
@@ -183,43 +215,47 @@ nodes:
       note: 物を主語にして、それに何が起きたかを言う時は、受け身形を使います。消す→消される。「消されました」＝だれか・何かが消しました。
       en: Looking at this log, can you tell what happened to the order data?
     accept:
-      - prefix: ['', 夜中の2時に, 2時に, 夜中に, 昨日の夜中に, 今日の2時に, 夜中の2時にバッチ処理で, 2時にバッチ処理で, バッチ処理で, バッチ処理に,
-          夜中の2時にバッチ処理に, データが, 注文のデータが, 注文データが, データは, 注文のデータは, 夜中の2時にデータが, 2時にデータが,
-          夜中の2時に注文のデータが, 12480件, 12480件が, 夜中の2時に12480件, バッチ処理でデータが, バッチ処理にデータが]
+      - prefix: ['', 夜中の2時に, 2時に, 夜中に, 昨日の夜中に, 今日の2時に, 今朝の2時に, 夜中の2時にバッチ処理で, 2時にバッチ処理で, 夜中にバッチ処理で,
+          バッチ処理で, バッチ処理に, 夜中の2時にバッチ処理に, バッチ処理によって, 夜中の2時にバッチ処理によって, データが, 注文のデータが, 注文データが,
+          データは, 注文のデータは, 夜中の2時にデータが, 2時にデータが, 夜中の2時に注文のデータが, 12480件, 12480件が, 夜中の2時に12480件,
+          12480件の注文が, 12480件の注文データが, 注文データが12480件, 夜中の2時に注文データが12480件, バッチ処理でデータが, バッチ処理にデータが,
+          全部, データが全部, 夜中の2時に全部]
         core: [消されました, 削除されました, 消されています, 削除されています, 消されたみたいです, 消されたようです, 削除されたみたいです,
-          削除されたようです, 消されたんですね, 削除されたんですね, 消されてしまいました, 削除されてしまいました]
+          削除されたようです, 消されたんですね, 削除されたんですね, 消されてしまいました, 削除されてしまいました, 消されたと思います, 削除されたと思います]
     next: tanaka_batch
     branches:
       - accept:
-          - prefix: ['', 夜中の2時に, 2時に, 夜中に, データが, 注文のデータが, 夜中の2時にデータが, 2時にデータが, データは, 注文のデータは]
+          - prefix: ['', 夜中の2時に, 2時に, 夜中に, データが, 注文のデータが, 注文データが, 夜中の2時にデータが, 2時にデータが, データは, 注文のデータは,
+              12480件, 12480件の注文が, データが全部, 全部]
             core: [消えました, 消えています, 消えたみたいです, 消えたようです, 消えてしまいました, なくなりました, なくなっています, なくなったみたいです,
-              なくなってしまいました]
+              なくなってしまいました, 消えたと思います, なくなったと思います]
           - prefix: ['', 夜中の2時に, 2時に]
             core: [バッチ処理が消しました, バッチ処理がデータを消しました, バッチ処理が注文のデータを消しました, バッチ処理が削除しました,
-              バッチ処理がデータを削除しました, バッチ処理が消したみたいです, バッチ処理がデータを消したみたいです, バッチ処理が消したんですね]
+              バッチ処理がデータを削除しました, バッチ処理が消したみたいです, バッチ処理がデータを消したみたいです, バッチ処理が消したんですね,
+              バッチ処理が12480件削除しました, バッチ処理が12480件消しました, バッチ処理が注文データを削除しました]
         next: side_note
 
   side_note:
     type: line
     speaker: tanaka
-    text: そうだね。データの側から言うと、夜中の2時に、バッチ処理にデータが消された、ってことだね。
+    text: そうだね。ログを見ると、夜中の2時に、バッチ処理でデータが消されたんだね。
     source: authored
     hints:
-      ja: そのとおりです。データを主語にすると、「バッチ処理にデータが消された」と言えます。
-      note: 「消えた」（自動詞）＝なくなったことだけを言う。「バッチ処理が消した」＝バッチ処理が主語。「データが消された」（受け身）＝データが主語で、何かが消したこともわかる。したものは「〜に」で言います。
-      en: Right. From the data's side, the data was deleted by a batch job at two in the morning.
+      ja: そのとおりです。データを主語にすると、「バッチ処理でデータが消された」と言えます。
+      note: 「消えた」（自動詞）＝データがなくなったことだけを言う。「データが消された」（受け身）＝何かがデータを消したことも言う。物が物にされた時、したもの（原因・手段）は「〜で」で言います。
+      en: Right. Going by the log, the data was deleted by a batch job at two in the morning.
     teach: { grammar: [g-ukemi-mono] }
     next: tanaka_batch
 
   tanaka_batch:
     type: line
     speaker: tanaka
-    text: でも、このバッチ処理、テスト環境用の古いものなんだよね。本番では動かないはずなのに……。
+    text: でも、このバッチ処理、テスト環境用の古いものなんだよね。7日より前のデータを全部消す処理で、本番では動かないはずなのに……。
     source: authored
     hints:
-      ja: このプログラムは、テストのためだけの、古いものです。お客様が使うシステムでは、動かないはずでした。
+      ja: このプログラムは、テストのためだけの、古いものです。一週間より前のデータを、全部消します。お客様が使うシステムでは、動かないはずでした。
       note: 「環境」＝プログラムが動く場所（テスト環境・本番環境）。「〜用」＝〜のための。「〜はず」＝そうなると思っていること。
-      en: But this batch job is an old one meant for the test environment. It's not supposed to run on production...
+      en: But this batch job is an old one meant for the test environment. It deletes all data older than seven days, and it's not supposed to run on production...
     teach: { words: [環境] }
     next: buchou_check
 
@@ -250,14 +286,19 @@ nodes:
       en: What should I check?
     accept:
       - prefix: [リリースが原因かどうか, 先週のリリースが原因かどうか, リリースのせいかどうか, 先週のリリースのせいかどうか, リリースが原因か,
-          先週のリリースが原因か, リリースで何が変わったか, 先週のリリースで何が変わったか, リリースで変わったファイルを]
+          先週のリリースが原因か, リリースのせいか, リリースが問題かどうか, リリースが原因かどうかを, 先週のリリースが原因かどうかを,
+          リリースで何が変わったか, 先週のリリースで何が変わったか, リリースで変わったファイルを, リリースで設定が変わったかどうか,
+          設定ファイルが変わったかどうか, リリースでファイルが変わったかどうか]
         core: [確認してください, 確認してもらえますか, 確認してくれますか, 確認してもらえませんか, 調べてください, 調べてもらえますか,
           見てください, 見てもらえますか, 確認して, 確認してくれる, 調べて, 調べてくれる, 見て, 見てくれる, 確認しましょう, 一緒に確認しましょう,
-          確認してくれませんか, チェックしてください, チェックしてもらえますか, チェックして, 調べてくれませんか]
+          確認してくれませんか, チェックしてください, チェックしてもらえますか, チェックして, 調べてくれませんか, 調べてもらえませんか, 調べてくれますか,
+          見てくれますか, 確認してもらえる, 確認してくれない, 確かめてください, 確かめてもらえますか, 確認してもらってもいいですか, 確認してほしいです,
+          確認お願いします, 確認をお願いします, 確認してもらってもいい]
       - prefix: [鈴木さん、, まず, まず、, 鈴木さんは, 鈴木さんは、, 鈴木さん、まず]
         core: [リリースが原因かどうか確認してください, 先週のリリースが原因かどうか確認してください, リリースが原因かどうか調べてください,
           リリースが原因かどうか確認してもらえますか, リリースのせいかどうか確認してください, リリースが原因か確認してください,
-          リリースが原因かどうか見てください, リリースが原因かどうか確認して, リリースが原因かどうか確認しましょう]
+          リリースが原因かどうか見てください, リリースが原因かどうか確認して, リリースが原因かどうか確認しましょう,
+          リリースが原因かどうかを確認してください, リリースが原因かどうか確認お願いします]
     next: suzuki_found
 
   suzuki_found:
@@ -288,16 +329,21 @@ nodes:
     accept:
       - prefix: ['', データを消したのは, 消したのは, 注文のデータを消したのは, データを削除したのは, 削除したのは]
         core: [古いバッチ処理です, バッチ処理です, テスト用のバッチ処理です, テスト環境用のバッチ処理です, テスト環境用の古いバッチ処理です,
-          古いテストデータの削除のバッチ処理です, 古いテストデータの削除です, テスト用の古いバッチ処理です, 古いバッチ処理でした, バッチ処理でした,
-          古いバッチ処理だと思います, バッチ処理だと思います, テスト用のバッチ処理だと思います, 古いバッチ処理みたいです, 古いバッチ処理, バッチ処理, テスト用のバッチ処理]
+          テスト環境のバッチ処理です, テスト用の古いバッチ処理です, 古いバッチ処理でした, バッチ処理でした, 古いバッチ処理だと思います,
+          バッチ処理だと思います, テスト用のバッチ処理だと思います, 古いバッチ処理みたいです, 古いバッチ処理, バッチ処理, テスト用のバッチ処理,
+          バッチです, 古いバッチです, テスト用のバッチです, バッチだと思います, 古いバッチ処理ですね, バッチ処理ですね]
+      # the batch's name from the log (kept apart: 削除したのは × 〜の削除です would read 削除 twice)
+      - prefix: ['', データを消したのは, 消したのは, 注文のデータを消したのは]
+        core: [古いテストデータの削除のバッチ処理です, 古いテストデータの削除です]
       - prefix: ['']
-        core: [古いバッチ処理が消しました, バッチ処理が消しました, 古いバッチ処理がデータを消しました, バッチ処理がデータを消しました, 古いバッチ処理です。リリースで設定が上書きされたので,
-          古いバッチ処理です。設定ファイルが上書きされたので, 古いバッチ処理が動いたからです, バッチ処理が動いたからです]
+        core: [古いバッチ処理が消しました, バッチ処理が消しました, 古いバッチ処理がデータを消しました, バッチ処理がデータを消しました,
+          古いバッチ処理です。リリースで設定が上書きされたので, 古いバッチ処理です。設定ファイルが上書きされたので,
+          バッチ処理です。リリースで設定が上書きされたので, 古いバッチ処理が動いたからです, バッチ処理が動いたからです]
     next: own_it
     branches:
       - accept:
           - prefix: ['', 原因は, 消したのは, データを消したのは]
-            core: [リリースです, 先週のリリースです, リリースでした, 先週のリリースでした]
+            core: [リリースです, 先週のリリースです, リリースでした, 先週のリリースでした, リリースのせいです, 先週のリリースのせいです]
         next: release_side
 
   release_side:
@@ -335,8 +381,8 @@ nodes:
     text: 謝らなくていいよ。ステージングのファイルが入っていないかどうか、手順でチェックしていなかった。誰かのせいじゃなくて、手順の問題だね。対策は、報告書に書こう。
     source: authored
     hints:
-      ja: あなたが悪いのではありません。テスト用のファイルが入っていないかを、手順の中で調べていませんでした。直し方は、あとで書きましょう。
-      note: 「〜ないかどうか」＝〜ないか、〜ているか（ない形にも「かどうか」がつきます）。「〜のせい」＝悪いことの原因。「対策」＝同じ問題が起きないようにすること。
+      ja: あなたのせいではありません。テスト用のファイルが入っていないかを、手順の中で調べていませんでした。直し方は、あとで書きましょう。
+      note: 「入っていないかどうか」＝入っていないか、入っているか（「ない」ほうを心配してチェックする時によく使います）。「〜のせい」＝よくないことの原因。「対策」＝同じ問題が起きないようにすること。
       en: There's no need to apologise. Our procedure never checked whether a staging file had got in. It's not anyone's fault, it's a problem with the procedure. We'll put the countermeasure in the report.
     teach: { words: [対策], grammar: [g-kadouka] }
     next: ask_restore
@@ -356,12 +402,13 @@ nodes:
       en: Now, can we restore the deleted data?
     accept:
       - prefix: [昨日のバックアップから, 日曜日のバックアップから, 昨日の3時のバックアップから, 日曜日の3時のバックアップから, 昨日のバックアップで,
-          日曜日のバックアップで, バックアップから, バックアップで, 前の日のバックアップから]
+          日曜日のバックアップで, バックアップから, バックアップで, 前の日のバックアップから, 前日のバックアップから, 昨日の夜中のバックアップから,
+          昨日のバックアップなら, 日曜日のバックアップなら, 昨日の3時のバックアップなら, 前日のバックアップなら, バックアップなら]
         core: [戻せます, 戻せると思います, 戻せるはずです, 戻せそうです, 復元できます, 復元できると思います, 戻すことができます, 戻しましょう, 戻します]
       - prefix: [はい、, はい。, たぶん, はい、たぶん]
         core: [昨日のバックアップから戻せます, 昨日のバックアップから戻せると思います, 日曜日のバックアップから戻せます, バックアップから戻せます,
           バックアップから戻せると思います, 昨日の3時のバックアップから戻せます, 昨日のバックアップで戻せます, バックアップから復元できます,
-          昨日のバックアップから復元できます]
+          昨日のバックアップから復元できます, 昨日のバックアップなら戻せます, 昨日のバックアップなら戻せると思います, 前日のバックアップから戻せます]
       # yes without the source: 鈴木さん's next line names yesterday's 3時 backup
       - prefix: ['', はい、, はい。, たぶん, はい、たぶん]
         core: [戻せます, 戻せると思います, 戻せるはずです, 戻せます。昨日のバックアップがあります, 戻せます。バックアップがあります,
@@ -370,10 +417,12 @@ nodes:
     next: restore_plan
     branches:
       - accept:
-          - prefix: [今日のバックアップから, 今日のバックアップで, 今朝のバックアップから, 今朝のバックアップで, 3時のバックアップから, 3時のバックアップで]
+          - prefix: [今日のバックアップから, 今日のバックアップで, 今朝のバックアップから, 今朝のバックアップで, 3時のバックアップから, 3時のバックアップで, 今朝3時のバックアップから]
             core: [戻せます, 戻せると思います, 戻せるはずです, 復元できます, 戻しましょう, 戻します]
           - prefix: [はい、, はい。]
             core: [今日のバックアップから戻せます, 今朝のバックアップから戻せます, 3時のバックアップから戻せます, 今日のバックアップから戻せると思います]
+          - prefix: [今日のバックアップなら, 今朝のバックアップなら]
+            core: [戻せます, 戻せると思います]
         next: today_no
 
   today_no:

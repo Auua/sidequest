@@ -54,7 +54,7 @@ describe('day15-incident playthrough', () => {
     expect(nodeOf(r)).toBe('greet')
     r.choose(0)
     expect(r.state.relationships.buchou).toBe(1)
-    walk(r, ['buchou_reply', 'tanaka_hello', 'suzuki_log', 'log'])
+    walk(r, ['buchou_reply', 'tanaka_hello', 'thank_tanaka', 'tanaka_issue', 'suzuki_log', 'log'])
     expect(nodeOf(r)).toBe('ask_deleted')
     expect(r.submit('はい')).toEqual({ correct: false })
     expect(r.submit('夜中の2時に消されました')).toEqual({ correct: true })
@@ -110,6 +110,11 @@ describe('day15-incident playthrough', () => {
     expect(nodeOf(r)).toBe('buchou_reply')
   })
 
+  it('side_note models the passive with で, not an inanimate に-agent', () => {
+    const n = quest.nodes.side_note
+    expect(n?.type === 'line' && n.text.raw).toContain('バッチ処理でデータが消された')
+  })
+
   it('both own_it options go to 部長, who blames the procedure', () => {
     const own = choiceOf('own_it')
     expect(own.options.length).toBe(2)
@@ -125,6 +130,9 @@ describe('day15-incident playthrough', () => {
     ['ask_cause', '原因は先週のリリースです', 'release_side', 'own_it'],
     ['ask_restore', '今日のバックアップから戻せます', 'today_no', 'restore_plan'],
     ['ask_restore', 'はい、3時のバックアップから戻せます', 'today_no', 'restore_plan'],
+    ['ask_cause', 'リリースのせいです', 'release_side', 'own_it'],
+    ['ask_deleted', '注文データが消えました', 'side_note', 'tanaka_batch'],
+    ['ask_restore', '今朝のバックアップなら戻せます', 'today_no', 'restore_plan'],
   ])('%s: %s branches to %s, then rejoins at %s', (id, answer, branch, rejoin) => {
     const r = start(id)
     expect(r.submit(answer)).toEqual({ correct: true })
@@ -166,6 +174,14 @@ describe('day15-incident playthrough', () => {
     ['ask_restore', '昨日のバックアップから戻せると思います'],
     ['ask_restore', '日曜日のバックアップから戻せます'],
     ['ask_restore', 'はい、戻せます'],
+    ['ask_deleted', 'バッチ処理によって削除されました'],
+    ['ask_deleted', '削除されたと思います'],
+    ['ask_deleted', '注文データが12480件削除されました'],
+    ['ask_suzuki', 'リリースが原因かどうかを確認してください'],
+    ['ask_suzuki', 'リリースが原因かどうか確認お願いします'],
+    ['ask_suzuki', '設定ファイルが変わったかどうか確認してください'],
+    ['ask_cause', 'バッチです'],
+    ['ask_restore', '昨日のバックアップなら戻せます'],
   ])('%s accepts %s', (id, answer) => {
     const r = start(id)
     expect(r.submit(answer)).toEqual({ correct: true })
