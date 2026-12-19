@@ -83,7 +83,7 @@ describe('day18-birthday playthrough', () => {
   it('the grammar lines show Nにもらう／Nにあげる and the occasion with に', () => {
     expect(lineText('tanaka_secret')).toContain('誕生日プレゼントにマフラーを買った')
     expect(lineText('nakamura_flowers')).toContain('部長にもお花をもらった')
-    expect(lineText('flowers_ok')).toContain('部長にお花をもらった')
+    expect(lineText('flowers_ok')).toContain('部長にお花をいただいた')
     expect(lineText('side_nakamura')).toContain('部長にもらった')
     expect(lineText('gift_ok')).toContain('誕生日プレゼントにマフラーをあげた')
     expect(lineText('gift_side')).toContain('中村さんにマフラーをあげた')
@@ -153,6 +153,12 @@ describe('day18-birthday playthrough', () => {
     ['ask_gift', 'みんなでマフラーをあげたんです'],
     ['ask_gift', 'みんなでお金を出して、マフラーを買いました'],
     ['ask_gift', 'マフラーをプレゼントしました'],
+    ['ask_flowers', '部長にもらったそうです'],
+    ['ask_flowers', '中村さんのお誕生日なので、部長からいただいたんです'],
+    ['ask_flowers', '部長にもらったお花です'],
+    ['ask_gift', '私たちはお誕生日プレゼントにマフラーを贈りました'],
+    ['ask_gift', 'プレゼントはマフラーにしました'],
+    ['ask_gift', '田中先輩がマフラーを買ってくれました'],
   ])('%s accepts %s', (id, answer) => {
     expect(start(id).submit(answer)).toEqual({ correct: true })
   })
@@ -162,6 +168,7 @@ describe('day18-birthday playthrough', () => {
     ['ask_flowers', '部長にあげました'],
     ['ask_gift', 'はい'],
     ['ask_gift', 'マフラーをもらいました'],
+    ['ask_flowers', '中村さんは部長に花をあげました'],
   ])('%s rejects %s', (id, answer) => {
     expect(start(id).submit(answer)).toEqual({ correct: false })
   })
