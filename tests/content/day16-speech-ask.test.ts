@@ -87,11 +87,12 @@ describe('day16-speech-ask playthrough', () => {
     for (const s of ['まるや', '金曜日', '19時', '4,000円', '当日']) expect(details).toContain(s)
     expect(lineText('buchou_go')).toContain('幹事の田中さん')
     expect(lineText('buchou_ask')).toContain('お願いがあるんですが')
-    expect(lineText('buchou_short')).toContain('短くするようにしている')
     const memo = quest.nodes.memo
     if (memo?.type !== 'line') throw new Error('memo is not a line')
     expect(memo.style).toBe('document')
-    for (const s of ['お疲れ様でした', '今年のことを一言', '来年もよろしくお願いします', '乾杯！']) expect(memo.text.raw).toContain(s)
+    expect(lineText('topic_release')).not.toContain('無事')
+    expect(lineText('buchou_short')).toContain('短くしてもらうようにしている')
+    for (const s of ['僭越ながら、乾杯の音頭を取らせていただきます', 'お疲れ様でした', '今年のことを一言', '来年もよろしくお願いします', '乾杯！']) expect(memo.text.raw).toContain(s)
   })
 
   it('slip: only いいですよ gets a note, then only the two good replies', () => {
@@ -129,8 +130,8 @@ describe('day16-speech-ask playthrough', () => {
 
   it.each([
     ['ask_length', '初めてなんですが、何を話せばいいですか', 'buchou_what', 'buchou_short'],
-    ['ask_length', '何を言えばいいですか', 'buchou_what', 'buchou_short'],
-    ['ask_tanaka', 'そうなんです', 'tanaka_sou', 'ask_habit'],
+    ['ask_length', '初めてなんですけど、どんなことを言ったらいいですか', 'buchou_what', 'buchou_short'],
+    ['ask_tanaka', 'そうなんです。部長に頼まれました', 'tanaka_sou', 'ask_habit'],
     ['ask_tanaka', 'はい、緊張しています', 'tanaka_sou', 'ask_habit'],
     ['ask_habit', '特にないです', 'habit_none', 'memo'],
     ['ask_habit', '特にありません', 'habit_none', 'memo'],
@@ -141,6 +142,17 @@ describe('day16-speech-ask playthrough', () => {
     r.advance()
     expect(nodeOf(r)).toBe(rejoin)
   })
+
+  it.each(['どのくらい話せばいいですか', '何分話せばいいですか', '何を言えばいいですか'])(
+    'ask_length: the bare question %s goes to length_plain (models the opener), then buchou_what and buchou_short',
+    (answer) => {
+      const r = start('ask_length')
+      expect(r.submit(answer)).toEqual({ correct: true })
+      walk(r, ['length_plain', 'buchou_what'])
+      expect(nodeOf(r)).toBe('buchou_short')
+      expect(lineText('length_plain')).toContain('初めてなんですが')
+    },
+  )
 
   it('every accepted answer, in kanji and in kana, goes on', () => {
     for (const [id, next] of [
@@ -160,7 +172,12 @@ describe('day16-speech-ask playthrough', () => {
 
   it.each([
     ['ask_length', '初めてなんですが'],
-    ['ask_length', 'どのくらい話せばいいですか'],
+    ['ask_length', '乾杯の挨拶をするのは初めてなんですけど'],
+    ['ask_length', '部長、初めてなんですが、どれぐらい話せばいいですか'],
+    ['ask_tanaka', '相談したいことがあるんですけど'],
+    ['ask_tanaka', 'そうなんです。初めてなんですが'],
+    ['ask_habit', '落ち着いて話すようにしています'],
+    ['ask_habit', 'はい、あります。ゆっくり話すようにしています'],
     ['ask_length', '初めてなんですけど、何分くらい話せばいいですか'],
     ['ask_tanaka', 'ちょっと相談があるんですが'],
     ['ask_tanaka', '実は、聞きたいことがあるんですが'],
@@ -178,6 +195,9 @@ describe('day16-speech-ask playthrough', () => {
     ['ask_length', 'はい'],
     ['ask_length', '何時からですか'],
     ['ask_tanaka', 'いいえ'],
+    ['ask_tanaka', 'はい'],
+    ['ask_tanaka', 'そうなんです'],
+    ['ask_tanaka', 'はい、そうです'],
     ['ask_habit', 'はい'],
   ])('%s rejects %s', (id, answer) => {
     expect(start(id).submit(answer)).toEqual({ correct: false })

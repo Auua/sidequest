@@ -1,16 +1,17 @@
 # Day 16, 昼 at the office (Tuesday 15 December), the day after the incident (day15-incident, day15-report). 山本部長 asks
 # the player to give the toast (乾杯の挨拶) at Friday's 忘年会. Party facts from docs/canon.md and day5-bonenkai-signup:
 # Fri 18 Dec, 居酒屋「まるや」 by the station, 19:00–21:00, 会費 4,000円 collected on the day by the 幹事 田中先輩.
-# Flow: 部長 opens the favour politely (ちょっとお願いがあるんですが: 普通形＋んですが) and explains why her: every year he
+# Flow: 部長 opens the favour politely (実は、お願いがあるんですが: 普通形＋んですが) and explains why her: every year he
 #   makes a point of asking the person who worked hardest that year (お願いするようにしている), and this year she did the
 #   release, trained 鈴木さん and handled yesterday's incident.
 #   Her reply (choice): the etiquette slip is あ、いいですよ (to a boss's request it can sound like granting permission);
 #   reply_again offers only the two good replies. A good first reply gives buchou +1.
-#   ask_length (typed, んですが target): 乾杯の挨拶は初めてなんですが、どのくらい話せばいいですか and its family; asking
-#     what to say instead (何を話せばいいですか) is just as natural and branches to buchou_what, then rejoins. 部長: he keeps
-#     toasts short (短くするようにしている), a minute is plenty. He goes to a meeting: details from the 幹事 田中先輩.
+#   ask_length (typed, んですが target): 乾杯の挨拶は初めてなんですが、どのくらい話せばいいですか and its family; opener +
+#     what to say (何を話せばいいですか) branches to buchou_what, then rejoins. The bare question without the opener goes to
+#     length_plain (部長 asks 初めて？, her reply models 初めてなんですが……), then buchou_what. 部長: he has toasts kept
+#     short (短くしてもらうようにしている), a minute is plenty. He goes to a meeting: details from the 幹事 田中先輩.
 #   ask_tanaka (typed, んですが target): 田中先輩 has heard; she opens with そうなんです。ちょっと相談があるんですが. A bare
-#     yes or 緊張しています is a natural reply too and branches to tanaka_sou, then rejoins.
+#     yes skips the drilled phrase and is rejected; 緊張しています／部長に頼まれました branch to tanaka_sou, then rejoin.
 #   ask_habit (typed, ようにしています target, the player's own habit when speaking in front of people): ゆっくり話すように
 #     しています and similar; the plain forms (ゆっくり話します, …ように気をつけています) are accepted too. 特にないです and
 #     the like branch to habit_none (田中先輩 gives her own habits instead), then rejoin. 田中先輩's habits: she tries not to
@@ -18,17 +19,19 @@
 #   田中先輩's memo with the order of the toast (document) → the topic (choice, no wrong answer; flag toast_topic) → the
 #   party details and the day-16 news (izakaya fully booked this week; don't walk along the platform edge after drinking).
 # Grammar: g-ndesuga (new note, vault ～んですが), g-you-ni-shite-iru (new note, vault Vようにしています). Review:
-#   g-noha-desu (topic_release: 無事に終わったのは、皆さんのおかげです).
-# Register: 部長 is casual-polite to the player (〜かな, 〜よ) but asks the favour itself in です／ます (a personal request, so
-#   he is more polite than when he gives work); 田中先輩 casual; the player です／ます.
+#   g-noha-desu (topic_release: 大きなリリースを乗り越えられたのは、皆さんのおかげです; not 無事, the release caused the
+#   incident).
+# Register: 部長 is casual-polite to the player (〜かな, 〜よ) but softens the favour itself into です／ます (bosses often do when
+#   asking a favour); 田中先輩 casual; the player です／ます.
 # Relationships: buchou +1 (a good first reply to the request).
 # Flags later quests may read: toast_topic = release | suzuki | incident (what she plans to talk about in part 2 of the
 #   toast; day18-toast-practice / day19-bonenkai may use it).
 # New canon (docs/canon.md): she gives the 乾杯の挨拶 right after 部長's opening words at 19時; 部長 asks the person who
-#   worked hardest that year each year; about one minute; 田中先輩's order: お疲れ様でした → 今年のこと一言 → 来年もよろしく
-#   → グラスをお持ちください、乾杯; 田中先輩 gave the toast last year.
-# validate warnings kept: bare digits and number words (1分, 19時, 4,000円 merged, 2番, the memo's 1.–4., the 7 in the details
-#   hint) have no JMdict entry; digits stay as written and the readings are right (checked in the export). None is a teach word.
+#   worked hardest that year each year; about one minute; 田中先輩's order: 僭越ながら、乾杯の音頭を取らせていただきます → お疲れ様でした →
+#   今年のこと一言 → 来年もよろしく → グラスをお持ちください、乾杯; 田中先輩 gave the toast last year.
+# validate warnings kept: bare digits and number words (1分, 19時, 4,000円 merged, 3番, the memo's 1.–5., the 7 in the details
+#   hint) have no JMdict entry; digits stay as written and the readings are right (checked in the export). None is a teach word. 端 warns because
+#   its pin is an authored gloss (JMdict 1581610 s1 leads with "end (e.g. of street)"; ホームの端 needs "edge").
 # Etiquette point: answering a superior's request — いいですよ is natural between colleagues, but to a boss's request it can
 #   sound like granting permission; はい、喜んで／私でよければ is the usual reply (hedged).
 id: day16-speech-ask
@@ -54,11 +57,14 @@ readings:
   三日: みっか
   皆さん: みなさん
   長さ: ながさ
-  2番: にばん
+  3番: さんばん
   戻せ: { reading: もどせ, base: 戻す }   # 戻せました (potential): the card/popup shows 戻す
   直せ: { reading: なおせ, base: 直す }
   一人: ひとり         # 一人ずつ: ひとり, not いちにん
   何でも: なんでも     # なにでも otherwise
+  僭越ながら: せんえつながら   # one JMdict expression (僭越ながら)
+  音頭: おんど
+  取らせ: { reading: とらせ, base: 取る }
   端: はし             # ホームの端: はし, as in news-day16
   頑張っ: { reading: がんばっ, base: 頑張る }
   引き受け: { reading: ひきうけ, base: 引き受ける }
@@ -66,7 +72,8 @@ readings:
 senses:
   # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
   挨拶: { id: 1151120, sense: 2 }      # 乾杯の挨拶: "speech; address", not "greeting"
-  無事: { id: 1530030, sense: 2 }      # 無事に終わった: "safely; without incident", not "safety; peace"
+  乗り越える: { id: 1354770, sense: 2 }   # リリースを乗り越えられた: "to overcome; to get through", not "to climb over"
+  端: { gloss: "edge (e.g. of a platform); end" }   # ホームの端: JMdict 1581610 s1 leads with "end (e.g. of street)"
   落ち着く: { id: 1589220, sense: 2 }  # オフィスは落ち着いている: "to settle down; to become stable" (of a place)
 nodes:
   arrive:
@@ -87,7 +94,7 @@ nodes:
     source: authored
     hints:
       ja: 部長が頼みごとをしています。金曜日の会社の飲み会で、最初に「乾杯」と言う前の、短い話をしてほしいそうです。
-      note: 「お願いがあるんですが」＝頼む前に、まず「頼みたいことがある」と言う形（普通形＋んですが）。仕事の指示ではない頼みごとなので、部長もていねいに言っています。「乾杯の挨拶」＝乾杯の前にする短い話。
+      note: 「お願いがあるんですが」＝頼む前に、まず「頼みたいことがある」と言う形（普通形＋んですが）。頼みごとをする時は、上の人でも少していねいな言い方になることがあります。「乾杯の挨拶」＝乾杯の前にする短い話。
       en: Have you got a minute? ...Actually, there's a favour I'd like to ask. Would you give the toast at Friday's year-end party?
     teach: { words: [乾杯, 挨拶], grammar: [g-ndesuga] }
     next: buchou_why
@@ -163,11 +170,13 @@ nodes:
     teach: { words: [引き受ける, 一言] }
     next: ask_length
 
-  # The んですが target: (乾杯の挨拶は)初めてなんですが／したことがないんですが、どのくらい話せばいいですか, or the
-  # opener alone (初めてなんですが……: the question is left unsaid, as the note explains). The bare question without the
-  # opener is correct too and is accepted. Asking what to say (何を話せばいいですか) is an equally natural question and
-  # branches to buchou_what, then rejoins at buchou_short. Questions about the time or place go to 田中先輩 (buchou_go):
-  # the narration pins the question to the length.
+  # The んですが target: an opener ((乾杯の挨拶は)初めてなんですが／したことがないんですが, also 〜んですけど and the ので
+  # form) × a length question (どのくらい／どれくらい／何分(くらい) × 話せば／話したら／話すといい…), or the opener alone
+  # (初めてなんですが……: the question is left unsaid, as the note explains). Opener + what-to-say (何を話せばいいですか)
+  # branches to buchou_what and rejoins at buchou_short. The bare question without an opener is correct Japanese but skips
+  # the target: it goes to length_plain, where 部長 asks 初めて？ and her reply models the opener, then buchou_what and
+  # buchou_short answer both what and how long. Questions about the time or place go to 田中先輩 (buchou_go): the narration
+  # pins the question to the length.
   ask_length:
     type: input
     text: 乾杯の挨拶をするのは、初めてだ。どのくらい話せばいいんだろう。部長に聞いてみよう。
@@ -177,29 +186,319 @@ nodes:
       note: 「初めてなんですが、〜」＝聞く前に、自分の様子を先に言う形。名詞のあとは「な」（初めて＋な＋んですが）。
       en: It's my first time giving a toast. How long should I speak? I'll ask the department head.
     accept:
-      - prefix: ['', 乾杯の挨拶は初めてなんですが、, 初めてなんですが、, 挨拶は初めてなんですが、, 乾杯の挨拶をしたことがないんですが、,
-          乾杯の挨拶をするのは初めてなんですが、, したことがないんですが、, 乾杯の挨拶は初めてなんですけど、, 初めてなんですけど、,
-          乾杯の挨拶をしたことがないんですけど、]
-        core: [どのくらい話せばいいですか, どのぐらい話せばいいですか, どれくらい話せばいいですか, 何分くらい話せばいいですか,
-          何分ぐらい話せばいいですか, どのくらい話したらいいですか, 何分くらい話したらいいですか, どのくらい話せばよろしいですか,
-          どのくらいの長さがいいですか, 長さはどのくらいがいいですか, 長さはどのくらいですか, 何分くらいがいいですか, 何分くらいですか,
-          短い方がいいですか, 短くてもいいですか, どのくらい話せばいいでしょうか, どのくらい話したらいいでしょうか, 何分くらい話せばいいでしょうか,
-          どのくらいの長さがいいでしょうか, 何分ぐらいですか]
+      - prefix:
+          - 乾杯の挨拶は初めてなんですが、
+          - 乾杯の挨拶は初めてなんですけど、
+          - 初めてなんですが、
+          - 初めてなんですけど、
+          - 挨拶は初めてなんですが、
+          - 挨拶は初めてなんですけど、
+          - 乾杯の挨拶をするのは初めてなんですが、
+          - 乾杯の挨拶をするのは初めてなんですけど、
+          - 乾杯の挨拶をしたことがないんですが、
+          - 乾杯の挨拶をしたことがないんですけど、
+          - 乾杯の挨拶はしたことがないんですが、
+          - 乾杯の挨拶はしたことがないんですけど、
+          - 乾杯の挨拶は一度もしたことがないんですが、
+          - 乾杯の挨拶は一度もしたことがないんですけど、
+          - したことがないんですが、
+          - したことがないんですけど、
+          - 実は、乾杯の挨拶は初めてなんですが、
+          - 実は、乾杯の挨拶は初めてなんですけど、
+          - 実は、初めてなんですが、
+          - 実は、初めてなんですけど、
+          - 乾杯の挨拶は初めてなので、
+          - 初めてなので、
+          - 乾杯の挨拶をしたことがないので、
+          - 部長、乾杯の挨拶は初めてなんですが、
+          - 部長、乾杯の挨拶は初めてなんですけど、
+          - 部長、初めてなんですが、
+          - 部長、初めてなんですけど、
+          - 部長、挨拶は初めてなんですが、
+          - 部長、挨拶は初めてなんですけど、
+          - 部長、乾杯の挨拶をするのは初めてなんですが、
+          - 部長、乾杯の挨拶をするのは初めてなんですけど、
+          - 部長、乾杯の挨拶をしたことがないんですが、
+          - 部長、乾杯の挨拶をしたことがないんですけど、
+          - 部長、乾杯の挨拶はしたことがないんですが、
+          - 部長、乾杯の挨拶はしたことがないんですけど、
+          - 部長、乾杯の挨拶は一度もしたことがないんですが、
+          - 部長、乾杯の挨拶は一度もしたことがないんですけど、
+          - 部長、したことがないんですが、
+          - 部長、したことがないんですけど、
+          - 部長、実は、乾杯の挨拶は初めてなんですが、
+          - 部長、実は、乾杯の挨拶は初めてなんですけど、
+          - 部長、実は、初めてなんですが、
+          - 部長、実は、初めてなんですけど、
+          - 部長、乾杯の挨拶は初めてなので、
+          - 部長、初めてなので、
+          - 部長、乾杯の挨拶をしたことがないので、
+        core:
+          - どのくらい話せばいいですか
+          - どのくらい話したらいいですか
+          - どのくらい話せばいいでしょうか
+          - どのくらい話したらいいでしょうか
+          - どのくらい話すといいですか
+          - どのくらい話せばいいんですか
+          - どのくらい話せばよろしいですか
+          - どのぐらい話せばいいですか
+          - どのぐらい話したらいいですか
+          - どのぐらい話せばいいでしょうか
+          - どのぐらい話したらいいでしょうか
+          - どのぐらい話すといいですか
+          - どのぐらい話せばいいんですか
+          - どのぐらい話せばよろしいですか
+          - どれくらい話せばいいですか
+          - どれくらい話したらいいですか
+          - どれくらい話せばいいでしょうか
+          - どれくらい話したらいいでしょうか
+          - どれくらい話すといいですか
+          - どれくらい話せばいいんですか
+          - どれくらい話せばよろしいですか
+          - どれぐらい話せばいいですか
+          - どれぐらい話したらいいですか
+          - どれぐらい話せばいいでしょうか
+          - どれぐらい話したらいいでしょうか
+          - どれぐらい話すといいですか
+          - どれぐらい話せばいいんですか
+          - どれぐらい話せばよろしいですか
+          - 何分くらい話せばいいですか
+          - 何分くらい話したらいいですか
+          - 何分くらい話せばいいでしょうか
+          - 何分くらい話したらいいでしょうか
+          - 何分くらい話すといいですか
+          - 何分くらい話せばいいんですか
+          - 何分くらい話せばよろしいですか
+          - 何分ぐらい話せばいいですか
+          - 何分ぐらい話したらいいですか
+          - 何分ぐらい話せばいいでしょうか
+          - 何分ぐらい話したらいいでしょうか
+          - 何分ぐらい話すといいですか
+          - 何分ぐらい話せばいいんですか
+          - 何分ぐらい話せばよろしいですか
+          - 何分話せばいいですか
+          - 何分話したらいいですか
+          - 何分話せばいいでしょうか
+          - 何分話したらいいでしょうか
+          - 何分話すといいですか
+          - 何分話せばいいんですか
+          - 何分話せばよろしいですか
+          - どのくらいの長さがいいですか
+          - どれくらいの長さがいいですか
+          - どのくらいの長さがいいでしょうか
+          - どのくらいの長さで話せばいいですか
+          - 長さはどのくらいがいいですか
+          - 長さはどれくらいがいいですか
+          - 長さはどのくらいですか
+          - 時間はどのくらいですか
+          - どのくらいの時間話せばいいですか
+          - 何分くらいがいいですか
+          - 何分ぐらいがいいですか
+          - 何分くらいですか
+          - 何分ぐらいですか
+          - 短い方がいいですか
+          - 短くてもいいですか
+          - 短くていいですか
       - 乾杯の挨拶は初めてなんですが
-      - 初めてなんですが
-      - 乾杯の挨拶をしたことがないんですが
-      - 乾杯の挨拶をするのは初めてなんですが
-      - 初めてなんですけど
       - 乾杯の挨拶は初めてなんですけど
+      - 初めてなんですが
+      - 初めてなんですけど
+      - 挨拶は初めてなんですが
+      - 挨拶は初めてなんですけど
+      - 乾杯の挨拶をするのは初めてなんですが
+      - 乾杯の挨拶をするのは初めてなんですけど
+      - 乾杯の挨拶をしたことがないんですが
+      - 乾杯の挨拶をしたことがないんですけど
+      - 乾杯の挨拶はしたことがないんですが
+      - 乾杯の挨拶はしたことがないんですけど
+      - 乾杯の挨拶は一度もしたことがないんですが
+      - 乾杯の挨拶は一度もしたことがないんですけど
+      - したことがないんですが
+      - したことがないんですけど
+      - 実は、乾杯の挨拶は初めてなんですが
+      - 実は、乾杯の挨拶は初めてなんですけど
+      - 実は、初めてなんですが
+      - 実は、初めてなんですけど
+      - 部長、乾杯の挨拶は初めてなんですが
+      - 部長、乾杯の挨拶は初めてなんですけど
+      - 部長、初めてなんですが
+      - 部長、初めてなんですけど
+      - 部長、挨拶は初めてなんですが
+      - 部長、挨拶は初めてなんですけど
+      - 部長、乾杯の挨拶をするのは初めてなんですが
+      - 部長、乾杯の挨拶をするのは初めてなんですけど
+      - 部長、乾杯の挨拶をしたことがないんですが
+      - 部長、乾杯の挨拶をしたことがないんですけど
+      - 部長、乾杯の挨拶はしたことがないんですが
+      - 部長、乾杯の挨拶はしたことがないんですけど
+      - 部長、乾杯の挨拶は一度もしたことがないんですが
+      - 部長、乾杯の挨拶は一度もしたことがないんですけど
+      - 部長、したことがないんですが
+      - 部長、したことがないんですけど
+      - 部長、実は、乾杯の挨拶は初めてなんですが
+      - 部長、実は、乾杯の挨拶は初めてなんですけど
+      - 部長、実は、初めてなんですが
+      - 部長、実は、初めてなんですけど
     next: buchou_short
     branches:
       - accept:
-          - prefix: ['', 乾杯の挨拶は初めてなんですが、, 初めてなんですが、, 挨拶は初めてなんですが、, 乾杯の挨拶をしたことがないんですが、,
-              乾杯の挨拶をするのは初めてなんですが、, したことがないんですが、, 乾杯の挨拶は初めてなんですけど、, 初めてなんですけど、,
-              乾杯の挨拶をしたことがないんですけど、]
-            core: [何を話せばいいですか, 何を言えばいいですか, どんなことを話せばいいですか, どんなことを言えばいいですか, どんな話をすればいいですか,
-              何を話したらいいですか, 何を言ったらいいですか, 何を話せばいいでしょうか, 何を話したらいいでしょうか, どんなことを話せばいいでしょうか]
+          - prefix:
+              - 乾杯の挨拶は初めてなんですが、
+              - 乾杯の挨拶は初めてなんですけど、
+              - 初めてなんですが、
+              - 初めてなんですけど、
+              - 挨拶は初めてなんですが、
+              - 挨拶は初めてなんですけど、
+              - 乾杯の挨拶をするのは初めてなんですが、
+              - 乾杯の挨拶をするのは初めてなんですけど、
+              - 乾杯の挨拶をしたことがないんですが、
+              - 乾杯の挨拶をしたことがないんですけど、
+              - 乾杯の挨拶はしたことがないんですが、
+              - 乾杯の挨拶はしたことがないんですけど、
+              - 乾杯の挨拶は一度もしたことがないんですが、
+              - 乾杯の挨拶は一度もしたことがないんですけど、
+              - したことがないんですが、
+              - したことがないんですけど、
+              - 実は、乾杯の挨拶は初めてなんですが、
+              - 実は、乾杯の挨拶は初めてなんですけど、
+              - 実は、初めてなんですが、
+              - 実は、初めてなんですけど、
+              - 乾杯の挨拶は初めてなので、
+              - 初めてなので、
+              - 乾杯の挨拶をしたことがないので、
+              - 部長、乾杯の挨拶は初めてなんですが、
+              - 部長、乾杯の挨拶は初めてなんですけど、
+              - 部長、初めてなんですが、
+              - 部長、初めてなんですけど、
+              - 部長、挨拶は初めてなんですが、
+              - 部長、挨拶は初めてなんですけど、
+              - 部長、乾杯の挨拶をするのは初めてなんですが、
+              - 部長、乾杯の挨拶をするのは初めてなんですけど、
+              - 部長、乾杯の挨拶をしたことがないんですが、
+              - 部長、乾杯の挨拶をしたことがないんですけど、
+              - 部長、乾杯の挨拶はしたことがないんですが、
+              - 部長、乾杯の挨拶はしたことがないんですけど、
+              - 部長、乾杯の挨拶は一度もしたことがないんですが、
+              - 部長、乾杯の挨拶は一度もしたことがないんですけど、
+              - 部長、したことがないんですが、
+              - 部長、したことがないんですけど、
+              - 部長、実は、乾杯の挨拶は初めてなんですが、
+              - 部長、実は、乾杯の挨拶は初めてなんですけど、
+              - 部長、実は、初めてなんですが、
+              - 部長、実は、初めてなんですけど、
+              - 部長、乾杯の挨拶は初めてなので、
+              - 部長、初めてなので、
+              - 部長、乾杯の挨拶をしたことがないので、
+            core:
+              - 何を話せばいいですか
+              - 何を言えばいいですか
+              - どんなことを話せばいいですか
+              - どんなことを言えばいいですか
+              - どんな話をすればいいですか
+              - 何を話したらいいですか
+              - 何を言ったらいいですか
+              - どんなことを言ったらいいですか
+              - 何を話せばいいでしょうか
+              - 何を言えばいいでしょうか
+              - 何を話したらいいでしょうか
+              - どんなことを話せばいいでしょうか
+              - 何について話せばいいですか
+              - 何について話したらいいですか
         next: buchou_what
+      # The bare question without an opener is correct Japanese: it goes to length_plain, which models the opener, then
+      # buchou_what and buchou_short answer what and how long.
+      - accept:
+          - どのくらい話せばいいですか
+          - どのくらい話したらいいですか
+          - どのくらい話せばいいでしょうか
+          - どのくらい話したらいいでしょうか
+          - どのくらい話すといいですか
+          - どのくらい話せばいいんですか
+          - どのくらい話せばよろしいですか
+          - どのぐらい話せばいいですか
+          - どのぐらい話したらいいですか
+          - どのぐらい話せばいいでしょうか
+          - どのぐらい話したらいいでしょうか
+          - どのぐらい話すといいですか
+          - どのぐらい話せばいいんですか
+          - どのぐらい話せばよろしいですか
+          - どれくらい話せばいいですか
+          - どれくらい話したらいいですか
+          - どれくらい話せばいいでしょうか
+          - どれくらい話したらいいでしょうか
+          - どれくらい話すといいですか
+          - どれくらい話せばいいんですか
+          - どれくらい話せばよろしいですか
+          - どれぐらい話せばいいですか
+          - どれぐらい話したらいいですか
+          - どれぐらい話せばいいでしょうか
+          - どれぐらい話したらいいでしょうか
+          - どれぐらい話すといいですか
+          - どれぐらい話せばいいんですか
+          - どれぐらい話せばよろしいですか
+          - 何分くらい話せばいいですか
+          - 何分くらい話したらいいですか
+          - 何分くらい話せばいいでしょうか
+          - 何分くらい話したらいいでしょうか
+          - 何分くらい話すといいですか
+          - 何分くらい話せばいいんですか
+          - 何分くらい話せばよろしいですか
+          - 何分ぐらい話せばいいですか
+          - 何分ぐらい話したらいいですか
+          - 何分ぐらい話せばいいでしょうか
+          - 何分ぐらい話したらいいでしょうか
+          - 何分ぐらい話すといいですか
+          - 何分ぐらい話せばいいんですか
+          - 何分ぐらい話せばよろしいですか
+          - 何分話せばいいですか
+          - 何分話したらいいですか
+          - 何分話せばいいでしょうか
+          - 何分話したらいいでしょうか
+          - 何分話すといいですか
+          - 何分話せばいいんですか
+          - 何分話せばよろしいですか
+          - どのくらいの長さがいいですか
+          - どれくらいの長さがいいですか
+          - どのくらいの長さがいいでしょうか
+          - どのくらいの長さで話せばいいですか
+          - 長さはどのくらいがいいですか
+          - 長さはどれくらいがいいですか
+          - 長さはどのくらいですか
+          - 時間はどのくらいですか
+          - どのくらいの時間話せばいいですか
+          - 何分くらいがいいですか
+          - 何分ぐらいがいいですか
+          - 何分くらいですか
+          - 何分ぐらいですか
+          - 短い方がいいですか
+          - 短くてもいいですか
+          - 短くていいですか
+          - 何を話せばいいですか
+          - 何を言えばいいですか
+          - どんなことを話せばいいですか
+          - どんなことを言えばいいですか
+          - どんな話をすればいいですか
+          - 何を話したらいいですか
+          - 何を言ったらいいですか
+          - どんなことを言ったらいいですか
+          - 何を話せばいいでしょうか
+          - 何を言えばいいでしょうか
+          - 何を話したらいいでしょうか
+          - どんなことを話せばいいでしょうか
+          - 何について話せばいいですか
+          - 何について話したらいいですか
+        next: length_plain
+
+  length_plain:
+    type: line
+    text: 部長に「乾杯の挨拶は初めて？」と聞かれて、「はい、初めてなんですが……」と答えた。部長は、にっこり笑った。
+    source: authored
+    hints:
+      ja: 部長が「初めてですか」と聞きました。「はい、初めてです」と答えました。部長は笑顔になりました。
+      note: 「初めてなんですが……」＝自分の様子を先に言って、「だから教えてほしい」という気持ちを伝える前置き（名詞＋な＋んですが）。質問の前につけると、やわらかく聞こえます。
+      en: The department head asked, "Is this your first time giving a toast?" and I answered, "Yes, it's my first time, so..." He smiled.
+    teach: { grammar: [g-ndesuga] }
+    next: buchou_what
 
   buchou_what:
     type: line
@@ -215,12 +514,12 @@ nodes:
   buchou_short:
     type: line
     speaker: yamamoto
-    text: 難しく考えなくていいよ。私は、乾杯の挨拶は短くするようにしているんだ。みんな、早く飲みたいからね。長さは1分くらいで十分。
+    text: 難しく考えなくていいよ。乾杯の挨拶は、短くしてもらうようにしているんだ。みんな、早く飲みたいからね。長さは1分くらいで十分。
     source: authored
     hints:
-      ja: むずかしく考えなくて大丈夫です。部長は、いつも乾杯の前の話を短くします。1分ぐらいでいいそうです。
-      note: 「短くするようにしている」＝いつも気をつけて短くしている（辞書形＋ようにしている）。「十分」＝それだけあれば足りる。
-      en: Don't overthink it. I always make a point of keeping toasts short. Everyone wants to start drinking, after all. About a minute is plenty.
+      ja: むずかしく考えなくて大丈夫です。部長は、いつも乾杯の前の話を短くしてもらいます。1分ぐらいでいいそうです。
+      note: 「短くしてもらうようにしている」＝いつも、挨拶をする人に短くしてもらうよう気をつけている（辞書形＋ようにしている）。「十分」＝それだけあれば足りる。
+      en: Don't overthink it. I always make a point of having the toast kept short. Everyone wants to start drinking, after all. About a minute is plenty.
     teach: { words: [長さ, 十分], grammar: [g-you-ni-shite-iru] }
     next: buchou_go
 
@@ -236,9 +535,11 @@ nodes:
     teach: { words: [詳しい] }
     next: ask_tanaka
 
-  # The second んですが target: (そうなんです。)ちょっと相談があるんですが and its family (聞きたいことがあるんですが,
-  # 相談してもいいですか, 相談に乗ってもらえますか). A plain yes (そうなんです／はい) or 緊張しています answers her question
-  # just as naturally and branches to tanaka_sou, then rejoins at ask_habit.
+  # The second んですが target: (そうなんです。)ちょっと相談があるんですが and its family, each in 〜んですが and 〜んですけど
+  # (聞きたいことがある, お願いがある, 田中先輩に相談がある, 緊張している, 初めてな…), plus the polite asks 相談してもいいですか,
+  # 聞いてもいいですか, 相談に乗ってもらえますか, アドバイスをもらえますか. A bare yes (はい／そうです／そうなんです) skips
+  # the drilled phrase and is rejected (controller ruling, fix round 1). A content reply (部長に頼まれました, 緊張しています)
+  # branches to tanaka_sou, then rejoins at ask_habit.
   ask_tanaka:
     type: input
     speaker: tanaka
@@ -249,32 +550,101 @@ nodes:
       note: 「相談があるんですが」＝話を聞いてほしい時の前置き（普通形＋んですが）。頼みの部分は言わなくても伝わります。
       en: I heard from the department head! You're giving the toast on Friday?
     accept:
-      - prefix: ['', そうなんです。, はい、そうなんです。, そうなんですよ。, そうなんです。それで、, はい。, 実は、]
-        core: [ちょっと相談があるんですが, 相談があるんですが, 少し相談があるんですが, ちょっと聞きたいことがあるんですが, 聞きたいことがあるんですが,
-          ちょっと相談したいんですが, 相談したいことがあるんですが, 教えてほしいことがあるんですが, ちょっと相談してもいいですか, 相談してもいいですか,
-          相談に乗ってもらえますか, ちょっと相談に乗ってもらえませんか, ちょっといいですか, ちょっと相談があるんですけど, 相談があるんですけど,
-          ちょっと聞きたいことがあるんですけど, アドバイスをもらえますか, アドバイスをもらえませんか, アドバイスをお願いできますか]
+      - prefix:
+          - ''
+          - そうなんです。
+          - はい、そうなんです。
+          - そうなんですよ。
+          - そうなんです。それで、
+          - はい、そうです。
+          - はい。
+          - 実は、
+          - そうなんです。実は、
+          - はい、そうなんです。実は、
+          - はい。実は、
+        core:
+          - ちょっと相談があるんですが
+          - ちょっと相談があるんですけど
+          - 相談があるんですが
+          - 相談があるんですけど
+          - 少し相談があるんですが
+          - 少し相談があるんですけど
+          - ちょっと聞きたいことがあるんですが
+          - ちょっと聞きたいことがあるんですけど
+          - 聞きたいことがあるんですが
+          - 聞きたいことがあるんですけど
+          - 少し聞きたいことがあるんですが
+          - 少し聞きたいことがあるんですけど
+          - ちょっと相談したいんですが
+          - ちょっと相談したいんですけど
+          - 相談したいことがあるんですが
+          - 相談したいことがあるんですけど
+          - 教えてほしいことがあるんですが
+          - 教えてほしいことがあるんですけど
+          - ちょっとお願いがあるんですが
+          - ちょっとお願いがあるんですけど
+          - 田中さんにちょっと相談があるんですが
+          - 田中さんにちょっと相談があるんですけど
+          - 田中さんに相談があるんですが
+          - 田中さんに相談があるんですけど
+          - 田中先輩にちょっと相談があるんですが
+          - 田中先輩にちょっと相談があるんですけど
+          - 田中先輩に相談があるんですが
+          - 田中先輩に相談があるんですけど
+          - 緊張しているんですが
+          - 緊張しているんですけど
+          - ちょっと緊張しているんですが
+          - ちょっと緊張しているんですけど
+          - 初めてなんですが
+          - 初めてなんですけど
+          - 乾杯の挨拶は初めてなんですが
+          - 乾杯の挨拶は初めてなんですけど
+          - 挨拶は初めてなんですが
+          - 挨拶は初めてなんですけど
+          - ちょっと相談してもいいですか
+          - 相談してもいいですか
+          - 相談に乗ってもらえますか
+          - ちょっと相談に乗ってもらえませんか
+          - ちょっと聞いてもいいですか
+          - 聞いてもいいですか
+          - ちょっと教えてもらえますか
+          - 教えてもらえますか
+          - アドバイスをもらえますか
+          - アドバイスをもらえませんか
+          - アドバイスをいただけますか
+          - アドバイスをお願いできますか
+      - prefix: ['', そうなんです。, はい、そうなんです。, そうなんですよ。, はい、そうです。]
+        core: [ちょっといいですか]
     next: ask_habit
     branches:
       - accept:
-          - そうなんです
-          - そうなんですよ
-          - はい
-          - prefix: [はい、, '']
-            core: [そうです, そうなんです, 部長に頼まれました, 緊張しています, 頼まれました]
-          - prefix: [そうなんです。, はい、そうなんです。, そうなんですよ。]
-            core: [部長に頼まれました, 緊張しています, ちょっと緊張しています]
+          - prefix:
+              - ''
+              - はい、
+              - そうなんです。
+              - はい、そうなんです。
+              - そうなんですよ。
+            core:
+              - 部長に頼まれました
+              - 部長にお願いされました
+              - 頼まれました
+              - 緊張しています
+              - ちょっと緊張しています
+              - すごく緊張しています
+              - とても緊張しています
+              - 私がします
+              - 私がやります
         next: tanaka_sou
 
   tanaka_sou:
     type: line
     speaker: tanaka
-    text: そっか。顔に「緊張してる」って書いてあるよ。困ったことがあったら、何でも相談してね。
+    text: そっか。顔に「緊張してる」って書いてあるよ。困ったことがあったら、相談してね。
     source: authored
     hints:
       ja: 田中さんは、{player}さんが心配していることがわかりました。何でも聞いていいと言っています。
       note: 「顔に書いてある」＝気持ちが顔を見るとすぐわかる。「相談」＝困ったことを話して、意見を聞くこと。
-      en: I see. It's written all over your face that you're nervous. If anything's bothering you, ask me anything.
+      en: I see. It's written all over your face that you're nervous. If anything's bothering you, come and talk to me.
     teach: { words: [緊張, 相談] }
     next: ask_habit
 
@@ -293,19 +663,82 @@ nodes:
       en: I did it last year, so ask me anything. First, is there anything you're careful about when you speak in front of people?
     teach: { words: [去年] }
     accept:
-      - prefix: ['', はい、, いつも, はい、いつも, なるべく, できるだけ]
-        core: [ゆっくり話すようにしています, はっきり話すようにしています, 短く話すようにしています, 短くするようにしています, 大きい声で話すようにしています,
-          大きな声で話すようにしています, 早口にならないようにしています, 下を見ないようにしています, 前を見て話すようにしています,
-          みんなの顔を見て話すようにしています, 皆さんの顔を見て話すようにしています, 笑顔で話すようにしています, 練習するようにしています,
-          前の日に練習するようにしています, メモを用意するようにしています]
-      - prefix: ['', はい、, いつも, はい、いつも]
-        core: [ゆっくり話します, はっきり話します, 大きい声で話します, ゆっくり話すことです, ゆっくり話すように気をつけています,
-          早口にならないように気をつけています, 下を見ないで話します, ゆっくり話すようにしている, 早口にならないようにしている]
+      - prefix:
+          - ''
+          - はい、
+          - いつも
+          - はい、いつも
+          - なるべく
+          - できるだけ
+          - はい、あります。
+          - そうですね、
+        core:
+          - ゆっくり話すようにしています
+          - はっきり話すようにしています
+          - ゆっくりはっきり話すようにしています
+          - 短く話すようにしています
+          - 短くするようにしています
+          - 大きい声で話すようにしています
+          - 大きな声で話すようにしています
+          - 大きな声ではっきり話すようにしています
+          - 声を大きくするようにしています
+          - 早口にならないようにしています
+          - 緊張しないようにしています
+          - 落ち着いて話すようにしています
+          - 深呼吸するようにしています
+          - 下を見ないようにしています
+          - 下を向かないようにしています
+          - 前を見て話すようにしています
+          - みんなの顔を見て話すようにしています
+          - 皆さんの顔を見て話すようにしています
+          - 相手の目を見て話すようにしています
+          - 笑顔で話すようにしています
+          - 笑顔でいるようにしています
+          - 練習するようにしています
+          - 前の日に練習するようにしています
+          - 前もって練習するようにしています
+          - メモを用意するようにしています
+          - メモを見ながら話すようにしています
+          - 話すことをメモしておくようにしています
+          - ゆっくり話すように心がけています
+          - はっきり話すように心がけています
+          - ゆっくり話すようにしている
+          - 早口にならないようにしている
+      - prefix:
+          - ''
+          - はい、
+          - はい、あります。
+          - そうですね、
+        core:
+          - ゆっくり話します
+          - はっきり話します
+          - 大きい声で話します
+          - ゆっくり話すことです
+          - はっきり話すことです
+          - ゆっくり話すように気をつけています
+          - 早口にならないように気をつけています
+          - ゆっくり話すことに気をつけています
+          - 下を見ないで話します
     next: tanaka_tips
     branches:
       - accept:
-          - prefix: ['', いいえ、, うーん、]
-            core: [特にないです, 特にありません, 何もないです, 何もしていません, 特に何もしていません, 特に気をつけていません, わかりません, 苦手なので、わかりません]
+          - prefix:
+              - ''
+              - いいえ、
+              - うーん、
+            core:
+              - 特にないです
+              - 特にありません
+              - 特に何もないです
+              - 何もないです
+              - あまりないです
+              - 何もしていません
+              - 特に何もしていません
+              - 特に気をつけていません
+              - わかりません
+              - 苦手なので、わかりません
+              - 人前で話すのが苦手で、わかりません
+              - 人前で話すのは苦手です
         next: habit_none
 
   tanaka_tips:
@@ -337,27 +770,28 @@ nodes:
     style: document
     text: |-
       【乾杯の挨拶の順番】
-      1.「皆さん、今年一年、お疲れ様でした。」
-      2. 今年のことを一言
-      3.「来年もよろしくお願いします。」
-      4.「それでは、グラスをお持ちください。……乾杯！」
+      1.「僭越ながら、乾杯の音頭を取らせていただきます。」
+      2.「皆さん、今年一年、お疲れ様でした。」
+      3. 今年のことを一言
+      4.「来年もよろしくお願いします。」
+      5.「それでは、グラスをお持ちください。……乾杯！」
     source: authored
     hints:
       ja: 田中さんが、乾杯の挨拶で話すことを、順番に紙に書いてくれました。
-      note: 「順番」＝何を先にして、何をあとにするか。「お持ちください」＝「持ってください」のていねいな言い方。
-      en: "[Order of the toast] 1. \"Everyone, thank you for all your hard work this year.\" 2. A word about this year. 3. \"I look forward to working with you next year too.\" 4. \"Now, please raise your glasses. ...Cheers!\""
+      note: 「順番」＝何を先にして、何をあとにするか。「僭越ながら」＝「私のような者が、失礼ですが」という、へりくだった前置き。「音頭を取る」＝みんなの先に立って、合図をする。「お持ちください」＝「持ってください」のていねいな言い方。
+      en: "[Order of the toast] 1. \"If I may be so bold, I will lead the toast.\" 2. \"Everyone, thank you for all your hard work this year.\" 3. A word about this year. 4. \"I look forward to working with you next year too.\" 5. \"Now, please raise your glasses. ...Cheers!\""
     teach: { words: [順番, グラス] }
     next: topic
 
   topic:
     type: choice
     speaker: tanaka
-    text: 2番の「今年のこと」は、何を話す？
+    text: 3番の「今年のこと」は、何を話す？
     source: authored
     hints:
       ja: 今年、チームであったことを一つ選びましょう。どれを選んでも大丈夫です。
       note: 「〜にします」＝いくつかの中から、それに決める言い方。
-      en: For number 2, "this year", what will you talk about?
+      en: For number 3, "this year", what will you talk about?
     options:
       - text: 先週のリリースのことにします。みんなで頑張ったので。
         en: The release last week. We all worked hard on it.
@@ -375,13 +809,13 @@ nodes:
   topic_release:
     type: line
     speaker: tanaka
-    text: いいね。あのリリース、大変だったもんね。「無事に終わったのは、皆さんのおかげです」なんて、どう？
+    text: いいね。昨日のことはあったけど、あのリリースはみんなで頑張ったもんね。「大きなリリースを乗り越えられたのは、皆さんのおかげです」なんて、どう？
     source: authored
     hints:
-      ja: いい話です。リリースは大変でした。「問題なく終わったのは、みんなのおかげです」と言うのはどうですか。
-      note: 「無事に」＝問題なく、安全に。「終わったのは、皆さんのおかげです」＝〜のは N です（大事なところを最後に言う）。
-      en: Nice. That release was tough, wasn't it. How about "It went off without a hitch thanks to all of you"?
-    teach: { words: [無事], grammar: [g-noha-desu] }
+      ja: いい話です。昨日の問題はありましたが、リリースはみんなで頑張りました。「大変なリリースができたのは、みんなのおかげです」と言うのはどうですか。
+      note: 「乗り越える」＝大変なことを、がんばって最後までやる。「乗り越えられたのは、皆さんのおかげです」＝〜のは N です（大事なところを最後に言う）。
+      en: Nice. Yesterday happened, but we all worked hard on that release, didn't we. How about "It's thanks to all of you that we got through a big release"?
+    teach: { words: [乗り越える], grammar: [g-noha-desu] }
     next: details
 
   topic_suzuki:
@@ -399,12 +833,12 @@ nodes:
   topic_incident:
     type: line
     speaker: tanaka
-    text: えっ、それはまだ、みんな思い出したくないかも。でも、「みんなのおかげで、すぐに戻せました」って言うなら、いいかもね。
+    text: えっ、それはまだ、みんな思い出したくないかも。でも、「みんなのおかげで、その日のうちに戻せました」って言うなら、いいんじゃない？
     source: authored
     hints:
-      ja: 昨日の問題は、まだみんな考えたくないかもしれません。でも、「みんなが手伝ってくれて、すぐ直せた」という話ならいいです。
+      ja: 昨日の問題は、まだみんな考えたくないかもしれません。でも、「みんなが手伝ってくれて、その日に直せた」という話ならいいです。
       note: 「思い出す」＝前のことを、もう一度頭に浮かべる。「戻せました」＝「戻す」の可能形の過去。
-      en: Huh, people might not want to be reminded of that yet. But if you say "thanks to everyone, we got it back right away", that could work.
+      en: Huh, people might not want to be reminded of that yet. But if you say "thanks to everyone, we got it back the same day", that'd be fine, wouldn't it?
     teach: { words: [思い出す] }
     next: details
 
