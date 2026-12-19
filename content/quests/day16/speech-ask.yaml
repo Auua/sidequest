@@ -1,0 +1,447 @@
+# Day 16, 昼 at the office (Tuesday 15 December), the day after the incident (day15-incident, day15-report). 山本部長 asks
+# the player to give the toast (乾杯の挨拶) at Friday's 忘年会. Party facts from docs/canon.md and day5-bonenkai-signup:
+# Fri 18 Dec, 居酒屋「まるや」 by the station, 19:00–21:00, 会費 4,000円 collected on the day by the 幹事 田中先輩.
+# Flow: 部長 opens the favour politely (ちょっとお願いがあるんですが: 普通形＋んですが) and explains why her: every year he
+#   makes a point of asking the person who worked hardest that year (お願いするようにしている), and this year she did the
+#   release, trained 鈴木さん and handled yesterday's incident.
+#   Her reply (choice): the etiquette slip is あ、いいですよ (to a boss's request it can sound like granting permission);
+#   reply_again offers only the two good replies. A good first reply gives buchou +1.
+#   ask_length (typed, んですが target): 乾杯の挨拶は初めてなんですが、どのくらい話せばいいですか and its family; asking
+#     what to say instead (何を話せばいいですか) is just as natural and branches to buchou_what, then rejoins. 部長: he keeps
+#     toasts short (短くするようにしている), a minute is plenty. He goes to a meeting: details from the 幹事 田中先輩.
+#   ask_tanaka (typed, んですが target): 田中先輩 has heard; she opens with そうなんです。ちょっと相談があるんですが. A bare
+#     yes or 緊張しています is a natural reply too and branches to tanaka_sou, then rejoins.
+#   ask_habit (typed, ようにしています target, the player's own habit when speaking in front of people): ゆっくり話すように
+#     しています and similar; the plain forms (ゆっくり話します, …ように気をつけています) are accepted too. 特にないです and
+#     the like branch to habit_none (田中先輩 gives her own habits instead), then rejoin. 田中先輩's habits: she tries not to
+#     name everyone one by one (ない形＋ようにしてる).
+#   田中先輩's memo with the order of the toast (document) → the topic (choice, no wrong answer; flag toast_topic) → the
+#   party details and the day-16 news (izakaya fully booked this week; don't walk along the platform edge after drinking).
+# Grammar: g-ndesuga (new note, vault ～んですが), g-you-ni-shite-iru (new note, vault Vようにしています). Review:
+#   g-noha-desu (topic_release: 無事に終わったのは、皆さんのおかげです).
+# Register: 部長 is casual-polite to the player (〜かな, 〜よ) but asks the favour itself in です／ます (a personal request, so
+#   he is more polite than when he gives work); 田中先輩 casual; the player です／ます.
+# Relationships: buchou +1 (a good first reply to the request).
+# Flags later quests may read: toast_topic = release | suzuki | incident (what she plans to talk about in part 2 of the
+#   toast; day18-toast-practice / day19-bonenkai may use it).
+# New canon (docs/canon.md): she gives the 乾杯の挨拶 right after 部長's opening words at 19時; 部長 asks the person who
+#   worked hardest that year each year; about one minute; 田中先輩's order: お疲れ様でした → 今年のこと一言 → 来年もよろしく
+#   → グラスをお持ちください、乾杯; 田中先輩 gave the toast last year.
+# validate warnings kept: bare digits and number words (1分, 19時, 4,000円 merged, 2番, the memo's 1.–4., the 7 in the details
+#   hint) have no JMdict entry; digits stay as written and the readings are right (checked in the export). None is a teach word.
+# Etiquette point: answering a superior's request — いいですよ is natural between colleagues, but to a boss's request it can
+#   sound like granting permission; はい、喜んで／私でよければ is the usual reply (hedged).
+id: day16-speech-ask
+title: 昼・乾杯の挨拶
+review: unreviewed   # ai-review blocked by the spending guard 2026-12-19; Opus self-review in content/reviews/day16-speech-ask.md
+start: arrive
+readings:
+  昼休み: ひるやすみ
+  乾杯: かんぱい
+  挨拶: あいさつ
+  金曜日: きんようび
+  木曜日: もくようび
+  忘年会: ぼうねんかい
+  一言: ひとこと
+  人前: ひとまえ
+  早口: はやくち
+  去年: きょねん
+  当日: とうじつ
+  十分: じゅうぶん     # 1分くらいで十分: じゅうぶん, not じっぷん
+  1分: いっぷん
+  19時: じゅうくじ
+  4,000円: よんせんえん   # kuromoji splits 4／,／000; merged as in day5-bonenkai-signup
+  三日: みっか
+  皆さん: みなさん
+  長さ: ながさ
+  2番: にばん
+  戻せ: { reading: もどせ, base: 戻す }   # 戻せました (potential): the card/popup shows 戻す
+  直せ: { reading: なおせ, base: 直す }
+  一人: ひとり         # 一人ずつ: ひとり, not いちにん
+  何でも: なんでも     # なにでも otherwise
+  端: はし             # ホームの端: はし, as in news-day16
+  頑張っ: { reading: がんばっ, base: 頑張る }
+  引き受け: { reading: ひきうけ, base: 引き受ける }
+  貼っ: { reading: はっ, base: 貼る }
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  挨拶: { id: 1151120, sense: 2 }      # 乾杯の挨拶: "speech; address", not "greeting"
+  無事: { id: 1530030, sense: 2 }      # 無事に終わった: "safely; without incident", not "safety; peace"
+  落ち着く: { id: 1589220, sense: 2 }  # オフィスは落ち着いている: "to settle down; to become stable" (of a place)
+nodes:
+  arrive:
+    type: line
+    text: 火曜日、昼休みが終わるころ。昨日の騒ぎがうそのように、オフィスは落ち着いている。席に戻ると、部長に呼ばれた。
+    source: authored
+    hints:
+      ja: 昼ご飯のあとです。昨日は大変でしたが、今日の会社は静かです。机に戻ったら、部長が名前を呼びました。
+      note: 「騒ぎ」＝大きな問題が起きて、みんながあわてること。「〜がうそのように」＝〜がなかったかのように。「呼ばれた」＝「呼ぶ」の受け身。
+      en: Tuesday, near the end of the lunch break. As if yesterday's commotion had never happened, the office is calm. When I get back to my desk, the department head calls me over.
+    teach: { words: [落ち着く] }
+    next: buchou_ask
+
+  buchou_ask:
+    type: line
+    speaker: yamamoto
+    text: '{player}さん、ちょっといいかな。……実は、お願いがあるんですが。金曜日の忘年会で、乾杯の挨拶をお願いできませんか。'
+    source: authored
+    hints:
+      ja: 部長が頼みごとをしています。金曜日の会社の飲み会で、最初に「乾杯」と言う前の、短い話をしてほしいそうです。
+      note: 「お願いがあるんですが」＝頼む前に、まず「頼みたいことがある」と言う形（普通形＋んですが）。仕事の指示ではない頼みごとなので、部長もていねいに言っています。「乾杯の挨拶」＝乾杯の前にする短い話。
+      en: Have you got a minute? ...Actually, there's a favour I'd like to ask. Would you give the toast at Friday's year-end party?
+    teach: { words: [乾杯, 挨拶], grammar: [g-ndesuga] }
+    next: buchou_why
+
+  buchou_why:
+    type: line
+    speaker: yamamoto
+    text: 毎年、その年に一番頑張ってくれた人にお願いするようにしているんだ。今年は、リリースも、鈴木さんの指導も、昨日の障害の対応も、本当によくやってくれたからね。
+    source: authored
+    hints:
+      ja: 部長は、毎年、一年でいちばん頑張った人に乾杯の挨拶を頼みます。今年は{player}さんがたくさんいい仕事をしたので、頼みました。
+      note: 「お願いするようにしている」＝毎年、気をつけてそうしている（辞書形＋ようにしている）。「指導」＝仕事のやり方を教えること。
+      en: Every year I make a point of asking the person who worked hardest that year. This year you really did well, with the release, training Suzuki-san, and handling yesterday's outage.
+    teach: { words: [頑張る, 指導], grammar: [g-you-ni-shite-iru] }
+    next: think
+
+  think:
+    type: line
+    text: 乾杯の挨拶……。人前で話すのは、あまり得意じゃない。でも、部長がそう言ってくれるのは、うれしい。
+    source: authored
+    hints:
+      ja: たくさんの人の前で話すのは、上手ではありません。でも、部長にほめられて、うれしいです。
+      note: 「人前」＝ほかの人たちが見ている所。「得意じゃない」＝上手ではない、好きではない。
+      en: The toast... I'm not very good at speaking in front of people. But I'm glad the department head said that.
+    teach: { words: [人前] }
+    next: reply
+
+  reply:
+    type: choice
+    text: 部長に返事をしよう。
+    source: authored
+    hints:
+      ja: 上の人からの頼みに、ていねいに「はい」と答えましょう。
+      note: 上の人の頼みには「はい、喜んで」「私でよければ」などと答えることが多いです。「喜んで」＝うれしい気持ちで、する。
+      en: I'll answer the department head.
+    options:
+      - text: はい、私でよければ、喜んで。
+        en: Yes, if I'm the right person, I'd be glad to.
+        next: buchou_thanks
+        effects: { relationships: { buchou: 1 } }
+      - text: えっ、私でいいんですか。……ありがとうございます。頑張ります。
+        en: Oh, me? ...Thank you. I'll do my best.
+        next: buchou_thanks
+        effects: { relationships: { buchou: 1 } }
+      - text: あ、いいですよ。
+        en: Oh, sure.
+        next: reply_again
+        etiquette:
+          ja: 「いいですよ」は、友だちや同僚の頼みに答える時には自然です。ただ、上の人からの頼みに使うと、「してあげてもいい」と許可しているように聞こえることがあります。部長には「はい、喜んで」「私でよければ」などと答える人が多いです。
+          en: いいですよ is a natural answer to a friend's or colleague's request. To a superior's request, though, it can sound as if you are giving permission ("fine, I'll do it for you"). With a department head, many people answer はい、喜んで or 私でよければ instead.
+
+  reply_again:
+    type: choice
+    text: ……部長の頼みに「いいですよ」は、ちょっと軽かったかな。言い直そう。
+    source: authored
+    hints:
+      ja: 上の人の頼みに答える、ていねいな言い方で、もう一度言いましょう。
+      note: 「軽い」＝ここでは、まじめに聞こえないこと。「お引き受けします」＝「引き受けます」の謙譲語。
+      en: ...Hmm, いいですよ might have sounded a bit casual for a request from the department head. I'll say it again.
+    options:
+      - { text: 失礼しました。私でよければ、喜んでお引き受けします。, en: "Excuse me. If I'm the right person, I'd be glad to take it on.", next: buchou_thanks }
+      - { text: すみません。ありがとうございます。精一杯頑張ります。, en: "Sorry. Thank you. I'll do my very best.", next: buchou_thanks }
+
+  buchou_thanks:
+    type: line
+    speaker: yamamoto
+    text: よかった、引き受けてくれてありがとう。最初に私が一言話すから、そのあとに乾杯をお願いね。何か聞きたいことはある？
+    source: authored
+    hints:
+      ja: 部長は、うれしそうです。パーティーの最初に部長が少し話して、そのあと{player}さんが乾杯の挨拶をします。
+      note: 「引き受ける」＝頼まれた仕事を「やります」と言って受けること。「一言」＝短い話。
+      en: Good, thank you for taking it on. I'll say a few words first, so please do the toast after that. Is there anything you'd like to ask?
+    teach: { words: [引き受ける, 一言] }
+    next: ask_length
+
+  # The んですが target: (乾杯の挨拶は)初めてなんですが／したことがないんですが、どのくらい話せばいいですか, or the
+  # opener alone (初めてなんですが……: the question is left unsaid, as the note explains). The bare question without the
+  # opener is correct too and is accepted. Asking what to say (何を話せばいいですか) is an equally natural question and
+  # branches to buchou_what, then rejoins at buchou_short. Questions about the time or place go to 田中先輩 (buchou_go):
+  # the narration pins the question to the length.
+  ask_length:
+    type: input
+    text: 乾杯の挨拶をするのは、初めてだ。どのくらい話せばいいんだろう。部長に聞いてみよう。
+    source: authored
+    hints:
+      ja: まず「初めてです」と言ってから、長さを聞きましょう。「乾杯の挨拶は初めてなんですが、どのくらい話せばいいですか」。
+      note: 「初めてなんですが、〜」＝聞く前に、自分の様子を先に言う形。名詞のあとは「な」（初めて＋な＋んですが）。
+      en: It's my first time giving a toast. How long should I speak? I'll ask the department head.
+    accept:
+      - prefix: ['', 乾杯の挨拶は初めてなんですが、, 初めてなんですが、, 挨拶は初めてなんですが、, 乾杯の挨拶をしたことがないんですが、,
+          乾杯の挨拶をするのは初めてなんですが、, したことがないんですが、, 乾杯の挨拶は初めてなんですけど、, 初めてなんですけど、,
+          乾杯の挨拶をしたことがないんですけど、]
+        core: [どのくらい話せばいいですか, どのぐらい話せばいいですか, どれくらい話せばいいですか, 何分くらい話せばいいですか,
+          何分ぐらい話せばいいですか, どのくらい話したらいいですか, 何分くらい話したらいいですか, どのくらい話せばよろしいですか,
+          どのくらいの長さがいいですか, 長さはどのくらいがいいですか, 長さはどのくらいですか, 何分くらいがいいですか, 何分くらいですか,
+          短い方がいいですか, 短くてもいいですか, どのくらい話せばいいでしょうか, どのくらい話したらいいでしょうか, 何分くらい話せばいいでしょうか,
+          どのくらいの長さがいいでしょうか, 何分ぐらいですか]
+      - 乾杯の挨拶は初めてなんですが
+      - 初めてなんですが
+      - 乾杯の挨拶をしたことがないんですが
+      - 乾杯の挨拶をするのは初めてなんですが
+      - 初めてなんですけど
+      - 乾杯の挨拶は初めてなんですけど
+    next: buchou_short
+    branches:
+      - accept:
+          - prefix: ['', 乾杯の挨拶は初めてなんですが、, 初めてなんですが、, 挨拶は初めてなんですが、, 乾杯の挨拶をしたことがないんですが、,
+              乾杯の挨拶をするのは初めてなんですが、, したことがないんですが、, 乾杯の挨拶は初めてなんですけど、, 初めてなんですけど、,
+              乾杯の挨拶をしたことがないんですけど、]
+            core: [何を話せばいいですか, 何を言えばいいですか, どんなことを話せばいいですか, どんなことを言えばいいですか, どんな話をすればいいですか,
+              何を話したらいいですか, 何を言ったらいいですか, 何を話せばいいでしょうか, 何を話したらいいでしょうか, どんなことを話せばいいでしょうか]
+        next: buchou_what
+
+  buchou_what:
+    type: line
+    speaker: yamamoto
+    text: 今年のことを一言話して、「来年もよろしく」と言えば、それでいいよ。
+    source: authored
+    hints:
+      ja: 今年あったことを少し話して、最後に「来年もよろしくお願いします」と言えば大丈夫です。
+      note: 「〜ば、それでいい」＝〜すれば、ほかには何もいらない。
+      en: Just say a word about this year, then "here's to next year", and that's enough.
+    next: buchou_short
+
+  buchou_short:
+    type: line
+    speaker: yamamoto
+    text: 難しく考えなくていいよ。私は、乾杯の挨拶は短くするようにしているんだ。みんな、早く飲みたいからね。長さは1分くらいで十分。
+    source: authored
+    hints:
+      ja: むずかしく考えなくて大丈夫です。部長は、いつも乾杯の前の話を短くします。1分ぐらいでいいそうです。
+      note: 「短くするようにしている」＝いつも気をつけて短くしている（辞書形＋ようにしている）。「十分」＝それだけあれば足りる。
+      en: Don't overthink it. I always make a point of keeping toasts short. Everyone wants to start drinking, after all. About a minute is plenty.
+    teach: { words: [長さ, 十分], grammar: [g-you-ni-shite-iru] }
+    next: buchou_go
+
+  buchou_go:
+    type: line
+    speaker: yamamoto
+    text: 詳しいことは、幹事の田中さんに聞いてね。じゃあ、これから会議だから。よろしく頼むよ。
+    source: authored
+    hints:
+      ja: お店や時間のことは、忘年会の係の田中さんが知っています。部長は会議に行きます。
+      note: 「詳しい」＝細かいところまで。「幹事」＝飲み会などの準備をする係の人。
+      en: Ask Tanaka-san, the organizer, about the details. Right, I have a meeting now. I'm counting on you.
+    teach: { words: [詳しい] }
+    next: ask_tanaka
+
+  # The second んですが target: (そうなんです。)ちょっと相談があるんですが and its family (聞きたいことがあるんですが,
+  # 相談してもいいですか, 相談に乗ってもらえますか). A plain yes (そうなんです／はい) or 緊張しています answers her question
+  # just as naturally and branches to tanaka_sou, then rejoins at ask_habit.
+  ask_tanaka:
+    type: input
+    speaker: tanaka
+    text: '{player}さん、部長から聞いたよ！ 金曜日の乾杯の挨拶、{player}さんがするんだって？'
+    source: authored
+    hints:
+      ja: 「そうなんです」と答えて、田中さんに話を聞いてもらいましょう。「そうなんです。ちょっと相談があるんですが」。
+      note: 「相談があるんですが」＝話を聞いてほしい時の前置き（普通形＋んですが）。頼みの部分は言わなくても伝わります。
+      en: I heard from the department head! You're giving the toast on Friday?
+    accept:
+      - prefix: ['', そうなんです。, はい、そうなんです。, そうなんですよ。, そうなんです。それで、, はい。, 実は、]
+        core: [ちょっと相談があるんですが, 相談があるんですが, 少し相談があるんですが, ちょっと聞きたいことがあるんですが, 聞きたいことがあるんですが,
+          ちょっと相談したいんですが, 相談したいことがあるんですが, 教えてほしいことがあるんですが, ちょっと相談してもいいですか, 相談してもいいですか,
+          相談に乗ってもらえますか, ちょっと相談に乗ってもらえませんか, ちょっといいですか, ちょっと相談があるんですけど, 相談があるんですけど,
+          ちょっと聞きたいことがあるんですけど, アドバイスをもらえますか, アドバイスをもらえませんか, アドバイスをお願いできますか]
+    next: ask_habit
+    branches:
+      - accept:
+          - そうなんです
+          - そうなんですよ
+          - はい
+          - prefix: [はい、, '']
+            core: [そうです, そうなんです, 部長に頼まれました, 緊張しています, 頼まれました]
+          - prefix: [そうなんです。, はい、そうなんです。, そうなんですよ。]
+            core: [部長に頼まれました, 緊張しています, ちょっと緊張しています]
+        next: tanaka_sou
+
+  tanaka_sou:
+    type: line
+    speaker: tanaka
+    text: そっか。顔に「緊張してる」って書いてあるよ。困ったことがあったら、何でも相談してね。
+    source: authored
+    hints:
+      ja: 田中さんは、{player}さんが心配していることがわかりました。何でも聞いていいと言っています。
+      note: 「顔に書いてある」＝気持ちが顔を見るとすぐわかる。「相談」＝困ったことを話して、意見を聞くこと。
+      en: I see. It's written all over your face that you're nervous. If anything's bothering you, ask me anything.
+    teach: { words: [緊張, 相談] }
+    next: ask_habit
+
+  # The ようにしています target, her own habit when speaking in front of people. The scene has shown the form twice (部長:
+  # お願いするようにしている, 短くするようにしている). Plain answers (ゆっくり話します, …ことです, …ように気をつけています)
+  # are correct and accepted too. "Nothing in particular" answers branch to habit_none (田中先輩 gives her own habits) and
+  # rejoin at memo.
+  ask_habit:
+    type: input
+    speaker: tanaka
+    text: 私も去年やったから、何でも聞いて。まず、{player}さんは、人前で話す時、何か気をつけてることある？
+    source: authored
+    hints:
+      ja: いつもしていることを言いましょう。「ゆっくり話すようにしています」「早口にならないようにしています」。
+      note: 「気をつけてる」＝「気をつけている」の話し言葉。いつも気をつけてしていることは「辞書形／ない形＋ようにしています」で言えます。
+      en: I did it last year, so ask me anything. First, is there anything you're careful about when you speak in front of people?
+    teach: { words: [去年] }
+    accept:
+      - prefix: ['', はい、, いつも, はい、いつも, なるべく, できるだけ]
+        core: [ゆっくり話すようにしています, はっきり話すようにしています, 短く話すようにしています, 短くするようにしています, 大きい声で話すようにしています,
+          大きな声で話すようにしています, 早口にならないようにしています, 下を見ないようにしています, 前を見て話すようにしています,
+          みんなの顔を見て話すようにしています, 皆さんの顔を見て話すようにしています, 笑顔で話すようにしています, 練習するようにしています,
+          前の日に練習するようにしています, メモを用意するようにしています]
+      - prefix: ['', はい、, いつも, はい、いつも]
+        core: [ゆっくり話します, はっきり話します, 大きい声で話します, ゆっくり話すことです, ゆっくり話すように気をつけています,
+          早口にならないように気をつけています, 下を見ないで話します, ゆっくり話すようにしている, 早口にならないようにしている]
+    next: tanaka_tips
+    branches:
+      - accept:
+          - prefix: ['', いいえ、, うーん、]
+            core: [特にないです, 特にありません, 何もないです, 何もしていません, 特に何もしていません, 特に気をつけていません, わかりません, 苦手なので、わかりません]
+        next: habit_none
+
+  tanaka_tips:
+    type: line
+    speaker: tanaka
+    text: うん、それ大事だね。私は、緊張すると早口になっちゃうから、そこに気をつけてる。あと、乾杯の挨拶では、一人ずつ名前を言わないようにしてる。長くなっちゃうからね。
+    source: authored
+    hints:
+      ja: 田中さんも、緊張すると話すのが速くなります。それから、乾杯の前の話では、みんなの名前を一人ずつ言いません。長くなるからです。
+      note: 「早口」＝話すのが速いこと。「言わないようにしてる」＝言わないように気をつけている（ない形＋ようにしている、話し言葉）。
+      en: Yes, that's important. I start talking too fast when I'm nervous, so that's what I watch out for. And in a toast, I make a point of not naming people one by one. It gets long.
+    teach: { words: [緊張, 早口], grammar: [g-you-ni-shite-iru] }
+    next: memo
+
+  habit_none:
+    type: line
+    speaker: tanaka
+    text: そっか。私はね、緊張すると早口になっちゃうから、ゆっくり話すようにしてる。あと、乾杯の挨拶では、一人ずつ名前を言わないようにしてる。長くなっちゃうからね。
+    source: authored
+    hints:
+      ja: 田中さんは、緊張すると話すのが速くなるので、ゆっくり話します。それから、みんなの名前を一人ずつ言いません。長くなるからです。
+      note: 「早口」＝話すのが速いこと。「話すようにしてる」「言わないようにしてる」＝いつも気をつけてそうしている（辞書形／ない形＋ようにしている）。
+      en: I see. Me, I start talking too fast when I'm nervous, so I make a point of speaking slowly. And in a toast, I make a point of not naming people one by one. It gets long.
+    teach: { words: [緊張, 早口], grammar: [g-you-ni-shite-iru] }
+    next: memo
+
+  memo:
+    type: line
+    style: document
+    text: |-
+      【乾杯の挨拶の順番】
+      1.「皆さん、今年一年、お疲れ様でした。」
+      2. 今年のことを一言
+      3.「来年もよろしくお願いします。」
+      4.「それでは、グラスをお持ちください。……乾杯！」
+    source: authored
+    hints:
+      ja: 田中さんが、乾杯の挨拶で話すことを、順番に紙に書いてくれました。
+      note: 「順番」＝何を先にして、何をあとにするか。「お持ちください」＝「持ってください」のていねいな言い方。
+      en: "[Order of the toast] 1. \"Everyone, thank you for all your hard work this year.\" 2. A word about this year. 3. \"I look forward to working with you next year too.\" 4. \"Now, please raise your glasses. ...Cheers!\""
+    teach: { words: [順番, グラス] }
+    next: topic
+
+  topic:
+    type: choice
+    speaker: tanaka
+    text: 2番の「今年のこと」は、何を話す？
+    source: authored
+    hints:
+      ja: 今年、チームであったことを一つ選びましょう。どれを選んでも大丈夫です。
+      note: 「〜にします」＝いくつかの中から、それに決める言い方。
+      en: For number 2, "this year", what will you talk about?
+    options:
+      - text: 先週のリリースのことにします。みんなで頑張ったので。
+        en: The release last week. We all worked hard on it.
+        next: topic_release
+        effects: { flags: { toast_topic: release } }
+      - text: 鈴木さんがチームに来てくれたことにします。
+        en: Suzuki-san joining the team.
+        next: topic_suzuki
+        effects: { flags: { toast_topic: suzuki } }
+      - text: 昨日の障害のことにしようかな……。
+        en: Maybe yesterday's outage...
+        next: topic_incident
+        effects: { flags: { toast_topic: incident } }
+
+  topic_release:
+    type: line
+    speaker: tanaka
+    text: いいね。あのリリース、大変だったもんね。「無事に終わったのは、皆さんのおかげです」なんて、どう？
+    source: authored
+    hints:
+      ja: いい話です。リリースは大変でした。「問題なく終わったのは、みんなのおかげです」と言うのはどうですか。
+      note: 「無事に」＝問題なく、安全に。「終わったのは、皆さんのおかげです」＝〜のは N です（大事なところを最後に言う）。
+      en: Nice. That release was tough, wasn't it. How about "It went off without a hitch thanks to all of you"?
+    teach: { words: [無事], grammar: [g-noha-desu] }
+    next: details
+
+  topic_suzuki:
+    type: line
+    speaker: tanaka
+    text: いいね！ 鈴木さん、きっと喜ぶよ。新しい仲間が増えて、チームがにぎやかになったもんね。
+    source: authored
+    hints:
+      ja: いい話です。鈴木さんはうれしいと思います。新しい人が来て、チームが楽しくなりました。
+      note: 「仲間」＝一緒に何かをする人たち。「にぎやか」＝人や声が多くて、楽しそうな様子。
+      en: Nice! Suzuki-san will be really pleased. With a new member, the team's got livelier, hasn't it.
+    teach: { words: [仲間] }
+    next: details
+
+  topic_incident:
+    type: line
+    speaker: tanaka
+    text: えっ、それはまだ、みんな思い出したくないかも。でも、「みんなのおかげで、すぐに戻せました」って言うなら、いいかもね。
+    source: authored
+    hints:
+      ja: 昨日の問題は、まだみんな考えたくないかもしれません。でも、「みんなが手伝ってくれて、すぐ直せた」という話ならいいです。
+      note: 「思い出す」＝前のことを、もう一度頭に浮かべる。「戻せました」＝「戻す」の可能形の過去。
+      en: Huh, people might not want to be reminded of that yet. But if you say "thanks to everyone, we got it back right away", that could work.
+    teach: { words: [思い出す] }
+    next: details
+
+  details:
+    type: line
+    speaker: tanaka
+    text: よし。お店は駅前の「まるや」で、金曜日の19時から。会費の4,000円は、当日集めるね。駅前の居酒屋は、今週はどこも予約でいっぱいなんだって。早めに予約しといてよかったよ。
+    source: authored
+    hints:
+      ja: 忘年会は、金曜日の夜7時から、駅の前の「まるや」です。お金は、その日に田中さんが集めます。今週は居酒屋がとても混んでいます。
+      note: 「当日」＝その日。「予約」＝前もって、席などを取っておくこと。「しといて」＝「しておいて」の話し言葉。
+      en: Okay. The place is Maruya by the station, from 7 p.m. on Friday. I'll collect the 4,000-yen fee on the day. Apparently every izakaya by the station is fully booked this week. Good thing I booked early.
+    teach: { words: [当日, 予約] }
+    next: tanaka_bye
+
+  tanaka_bye:
+    type: line
+    speaker: tanaka
+    text: それと、帰りは気をつけてね。お酒を飲んだあとは、ホームの端を歩かないように。今朝のニュースでも言ってたよ。
+    source: authored
+    hints:
+      ja: お酒を飲んだ日の帰りは、駅のホームの線路に近いところを歩かないでください。ニュースでもそう言っていました。
+      note: 「端」＝真ん中から一番遠いところ。「〜ないように」＝〜しないように気をつけて（注意する時の言い方）。
+      en: And be careful on the way home. After drinking, don't walk along the edge of the platform. They said so on the news this morning, too.
+    teach: { words: [端] }
+    next: wrap
+
+  wrap:
+    type: line
+    text: 席に戻って、田中先輩のメモをパソコンの横に貼った。金曜日まで、あと三日。木曜日の夜に、家で練習しよう。
+    source: authored
+    hints:
+      ja: 机に帰って、メモをパソコンのそばにつけました。忘年会は三日あとです。木曜日の夜、家で挨拶の練習をします。
+      note: 「貼る」＝紙などを、ほかの物の表面につける。「あと三日」＝残りは三日。
+      en: Back at my desk, I stuck Tanaka-senpai's memo beside my computer. Three days until Friday. I'll practise at home on Thursday night.
+    teach: { words: [貼る] }
+    next: done
+
+  done:
+    type: end
