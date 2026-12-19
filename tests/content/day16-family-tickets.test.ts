@@ -154,6 +154,16 @@ describe('day16-family-tickets playthrough', () => {
     ['mama_tease', 'お父さん、飲みすぎないでね', 'dad_keep'],
     ['buy_now', '今から取るね', 'bought_q'],
     ['buy_now', 'わかった、今夜取っとく', 'bought_q'],
+    ['mama_tease', '喜んでくれてよかった', 'dad_keep'],
+    ['mama_tease', 'どういたしまして', 'dad_keep'],
+    ['mama_tease', 'よかった。お正月まで残しといてね', 'dad_keep'],
+    ['ask_ticket', 'まだ取れてない', 'mama_rush'],
+    ['ask_ticket', '行きは買ってあるけど、帰りはまだ', 'mama_rush'],
+    ['ask_ticket', '行きも帰りも、もう取ってある', 'all_bought'],
+    ['buy_now', '今日中に取っとく', 'bought_q'],
+    ['buy_now', 'わかりました、今から取ります', 'bought_q'],
+    ['dad_write', 'お父さんこそ早めにね', 'offer'],
+    ['dad_write', '早めに書いたほうがいいです（笑）', 'offer'],
   ])('%s accepts %s', (id, answer, next) => {
     const r = start(id)
     expect(r.submit(answer)).toEqual({ correct: true })
@@ -166,6 +176,7 @@ describe('day16-family-tickets playthrough', () => {
     ['ask_ticket', 'まだ買わなかった'],
     ['buy_now', 'わかった'],
     ['buy_now', 'はーい'],
+    ['buy_now', 'うん、そうする'], // answers 〜たほうがいい but skips the drilled 〜ておく
     ['dad_write', 'うん'],
   ])('%s rejects %s', (id, answer) => {
     expect(start(id).submit(answer)).toEqual({ correct: false })

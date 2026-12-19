@@ -22,3 +22,12 @@ Decided by the implementer (Claude).
 - Typed answers probed with the real JMdict (66 probes, /tmp, not committed): all as intended after one round of additions (まだ買ってなかった, 〜んです, 〜や, 忘れてた, もう予約してある, 取っておく／取ります, a trailing 笑). Rejected on purpose: a bare うん (all inputs), a bare わかった／はーい in buy_now (skips the drilled 〜とく, as in day3-family-line), まだ買わなかった.
 - Etiquette: 迎えはいらない。 to a parent's offer is hedged ("can sound cold"; close families may not mind), names the social point (thanks or a short reason when declining), and the option's en ("I don't need picking up.") does not flag it; pickup_again offers only the two kind replies.
 - All profiles: no partner, no gendered wording; dad_write accepts both 私にも and 僕にも.
+
+### Post-review edits, 2026-12-19 (Opus language review, task-9-review.md)
+- Important 1 applied: the four accept lists were rebuilt and widened. mama_tease got 〜てくれてよかった, おいしいならよかった, うれしい, どういたしまして, もう開けたの／飲んだの, 取っておいてね, 飲みすぎないようにね, 敬語やめてよ, お父さん、 as a prefix, a full grid 2 and a 笑 grid. ask_ticket got まだ買っていないの／です, まだ買えていない／取れていない, 帰りの切符、／帰りの分は／帰りのは, 行きは買ってある／取ってあるけど、帰りは, and まだ買っていない。今夜買う. Its branch got 往復で取ってある, もう全部買った, 往復、もう買った, and 行きも帰りも（、もう）取ってある. buy_now got the full time × 〜ておく cross, 取ってみる and 取ります, plus わかりました、. dad_write got お父さんこそ早めにね, 早めに書いたほうがいい(です), 頑張ってください and 私にも／僕にも送ってね.
+- Accepts are written in full forms (取っておく, 買っていない). The probes showed that the engine does not expand 〜といてね, 〜ててよ or 〜てなかった mid-sentence, so those contracted forms are listed as well.
+- うん、そうする in buy_now stays rejected on purpose, because it skips the drilled 〜ておく. The test covers this.
+- I dropped the odd grid combinations (うん、もう × もう…, and お父さん、年賀状 × 無理しないでね).
+- Minor 2–4: g-mada-te-inai now covers what g-mou-mada does not: 昨日は買わなかった versus まだ買っていない, まだ一〜も〜ていない, and まだ〜ている. The question form is hedged (驚いたり心配したりして聞く時). The 買わなかった claims in the note and in ask_ticket are scoped to the present.
+- Minor 5: mama_rush now reads えっ、帰りはまだ買ってないの？. Minor 6: the canon bullet is reworded (父 still sends one-word replies; the outbound counts as booked; `tickets_bought` means the return ticket is booked). Minor 7: pickup option 2 and the etiquette example now say わざわざ来てもらうのも悪いから. Minor 8: the photo hint says 減っています. Minor 9: Ｕターンラッシュ has an authored gloss covering both roads and trains.
+- Re-checked: probes 125/125, validate 0 errors, quest test 34/34, npm test 2359 passing.
