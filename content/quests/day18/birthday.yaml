@@ -1,0 +1,403 @@
+# Day 18, 昼 at the office (Thursday 17 December): 中村さん's birthday (canon: female coworker on the same team, a little
+# older than the player). Another cold spell came in today (news day18: マイナス3度 this morning), so the team chipped in for a
+# scarf. 部長 gave her flowers this morning.
+# Flow: 田中先輩 calls the player over at lunch: the team collected money and bought a scarf as a birthday present (N（行事）に),
+#   中村さん feels the cold, so she'll be glad of it (普通形と思う, review). The 寄せ書き card: the player writes one line
+#   (choice, etiquette): thanks or good wishes are right; joking that she's another year older (年を取る) is the slip, and
+#   card_again offers only the two good lines. 中村さん comes back from lunch to flowers on her desk; 田中先輩 hands over the
+#   present; she opens the scarf and says 部長 gave her the flowers this morning (Nに〜をもらう). 鈴木さん, back from training,
+#   asks about the flowers → ask_flowers (typed, the あげる／もらう target: 部長にもらいました／部長があげました; "it's her
+#   birthday" without saying who gave them is a fair answer and branches to flowers_side, where 中村さん says it with もらう).
+#   He asks what the team gave → ask_gift (typed: (誕生日プレゼントに)マフラーをあげました; a bare マフラーです branches to
+#   gift_side, where 田中先輩 says the full sentence with 誕生日プレゼントに). He had nothing ready; the player answers him
+#   (choice, both fine); 中村さん: the thought is enough; she will bring sweets in return (お返しに). Cake; she wraps the scarf.
+# Grammar (docs/superpowers/specs/2026-12-19-grammar-coverage-map.md, day 18): new notes g-ageru-morau (vault "N (人) に
+#   あげます・もらいます", learning) and g-gyouji-ni (vault "N（tilaisuus）に (お祝いに, lahjan tarkoitus)", new).
+#   g-ageru-morau: nakamura_flowers, flowers_ok, side_nakamura, gift_ok, gift_side; ask_flowers / ask_gift (her answers).
+#   g-gyouji-ni: tanaka_secret, nakamura_flowers, gift_ok, gift_side, nakamura_okaeshi.
+#   Review: g-to-omou (喜んでくれると思う, tanaka_omou), g-te-ageru (喜んでくれる).
+#   S1が、S2 is day18-toast-practice's target, not this quest's.
+# Carried over: 寒波 (news day18), マイナス3度 (news), 部長／田中先輩／鈴木さん (canon), 研修 (new: 鈴木さん's first-year training).
+# Registers: 田中先輩 casual-polite to the player (〜の, 〜ね, 私); 中村さん polite-soft (です／ます; casual 気にしないで to
+#   鈴木さん, her junior); 鈴木さん polite and earnest (僕); the player polite to 鈴木さん (casual replies accepted).
+# Reads: none. Flags later quests may read: none new.
+# New canon (docs/canon.md): the team gave 中村さん a scarf (money collected by 田中先輩) and a 寄せ書き card; 部長 gave her
+#   flowers; she feels the cold (寒がり); she will bring sweets in return; 鈴木さん was at a training session that morning.
+# Etiquette point: in a workplace birthday card, joking about someone getting older can come across as rude, even kindly
+#   meant; many people keep to congratulations and thanks (hedged).
+id: day18-birthday
+title: 昼・中村さんの誕生日
+review: unreviewed
+start: lunch_cold
+readings:
+  中村: なかむら
+  鈴木: すずき
+  寄せ書き: よせがき
+  寒がり: さむがり
+  寒さ: さむさ
+  一言: ひとこと
+  花束: はなたば
+  一年: いちねん          # すてきな一年: keeps いちねん next to the 年 override
+  年: とし                # 年を取る／年の話 (kuromoji reads ねん)
+  今朝: けさ
+  3度: さんど            # merged so the furigana reads さんど; validate warns "3度" not in dictionary (digits stay as written)
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  お返し: { id: 1002640, sense: 1 }    # お返しに: "return gift; return favour", not "change" at a till
+  ぴったり: { id: 1010900, sense: 4 }  # この寒さだから、ぴったり: "perfectly (suited)", not "tightly"
+  年: { id: 1468060, sense: 2 }        # 年の話／年を取る: "age", not "year"
+  気持ち: { id: 1591430, sense: 3 }    # その気持ちだけで: "thought; consideration" (the thought that counts)
+nodes:
+  lunch_cold:
+    type: line
+    text: また寒波が来て、今朝はマイナス3度だった。昼休み、田中先輩が小さな声で私を呼んだ。
+    source: authored
+    hints:
+      ja: また、とても寒い日です。朝の気温はマイナス3度でした。昼休みに、田中さんが小さい声で私に「ちょっと来て」と言いました。
+      note: 「寒波」＝とても冷たい空気が来て、急に寒くなること。「呼ぶ」＝名前を言って、来てもらうこと。
+      en: Another cold wave had come in, and it was minus three degrees this morning. At lunch, Tanaka-senpai called me over in a low voice.
+    teach: { words: [寒波] }
+    next: tanaka_secret
+
+  tanaka_secret:
+    type: line
+    speaker: tanaka
+    text: '{player}さん、ちょっと。今日、中村さんの誕生日なの。みんなからお金を集めて、誕生日プレゼントにマフラーを買ったんだ。'
+    source: authored
+    hints:
+      ja: 今日は中村さんの誕生日です。田中さんがチームのみんなからお金をもらって、プレゼントのマフラーを買いました。
+      note: 「集める」＝あちこちから一つの所に持ってくること（お金を集める）。「誕生日プレゼントに」＝誕生日のプレゼントとして（〜に：何のためにわたすか）。
+      en: Got a minute? It's Nakamura-san's birthday today. I collected money from everyone and bought her a scarf as a birthday present.
+    teach: { words: [集める, マフラー], grammar: [g-gyouji-ni] }
+    next: tanaka_omou
+
+  tanaka_omou:
+    type: line
+    speaker: tanaka
+    text: 中村さん、寒がりでしょう？ この寒さだから、マフラーなら喜んでくれると思う。
+    source: authored
+    hints:
+      ja: 中村さんは寒いのが苦手です。今週はとても寒いので、マフラーをもらったら、うれしいはずです。
+      note: 「寒がり」＝ほかの人より寒さを強く感じる人。「寒さ」＝寒いこと、その程度（形容詞＋さ）。「喜んでくれると思う」＝うれしく思ってくれるだろう（〜と思う）。
+      en: Nakamura-san really feels the cold, doesn't she? With this cold, I think she'll be happy with a scarf.
+    teach: { words: [寒がり, 寒さ, 喜ぶ], grammar: [g-to-omou, g-te-ageru] }
+    next: tanaka_card
+
+  tanaka_card:
+    type: line
+    speaker: tanaka
+    text: それから、これ。寄せ書きのカード。{player}さんも一言書いてくれる？ 中村さんには内緒ね。
+    source: authored
+    hints:
+      ja: みんながメッセージを書くカードがあります。私も短いメッセージを書きます。中村さんには、まだ言いません。
+      note: 「寄せ書き」＝一枚の紙やカードに、何人もの人が言葉を書いたもの。「一言」＝短い言葉。「内緒」＝ほかの人に言わないこと、秘密。
+      en: And this. It's the group card. Will you write a line too? Keep it a secret from Nakamura-san.
+    teach: { words: [寄せ書き, 一言, 内緒] }
+    next: write_card
+
+  write_card:
+    type: choice
+    text: カードには、もう部長と鈴木さん以外の全員のメッセージがある。私は、何と書こう？
+    source: authored
+    hints:
+      ja: カードには、ほとんどの人がもう書いています。中村さんに、どんな言葉を書きますか。
+      note: 「以外」＝それを入れないで、ほかの全部。「全員」＝みんな、一人も残らず。
+      en: Everyone except the department head and Suzuki-san has already written something on the card. What shall I write?
+    options:
+      - text: 中村さん、お誕生日おめでとうございます！ いつも助けていただいて、ありがとうございます。
+        en: Happy birthday, Nakamura-san! Thank you for always helping me out.
+        next: card_done
+      - text: お誕生日おめでとうございます。すてきな一年になりますように！
+        en: Happy birthday. I hope you have a wonderful year!
+        next: card_done
+      - text: また一つ年を取りましたね！ お誕生日おめでとうございます！
+        en: Another year older! Happy birthday!
+        next: card_again
+        etiquette:
+          ja: 職場の誕生日カードで「年を取りましたね」と年のことを言うと、冗談のつもりでも、失礼に感じる人がいるかもしれません。お祝いと感謝の言葉だけにする人が多いようです。
+          en: In a workplace birthday card, joking that someone is getting older may come across as rude to some people, even when it's meant kindly. Many people keep to congratulations and thanks.
+
+  card_again:
+    type: choice
+    text: ……やっぱり、年の話はやめておこう。別の言葉に書き直そう。
+    source: authored
+    hints:
+      ja: 年のことを書くのは、よくないかもしれません。ちがうメッセージにします。
+      note: 「年」＝ここでは、何歳かということ（年を取る＝年齢が上がる）。「やめておこう」＝しないことにしよう。
+      en: "...On second thought, I'll leave out the age thing. I'll write something else."
+    teach: { words: [年] }
+    options:
+      - { text: 中村さん、お誕生日おめでとうございます！ いつも助けていただいて、ありがとうございます。, en: "Happy birthday, Nakamura-san! Thank you for always helping me out.", next: card_done }
+      - { text: お誕生日おめでとうございます。すてきな一年になりますように！, en: "Happy birthday. I hope you have a wonderful year!", next: card_done }
+
+  card_done:
+    type: line
+    speaker: tanaka
+    text: ありがとう。中村さんがお昼から戻ってきたら、みんなで渡そう。ケーキも買ってあるの。
+    source: authored
+    hints:
+      ja: 中村さんが昼ごはんから帰ってきたら、チームのみんなでプレゼントをあげます。ケーキもあります。
+      note: 「渡す」＝手から手へ、ほかの人に物をあげること。「買ってある」＝もう買って、用意ができている（〜てある）。
+      en: Thanks. When Nakamura-san gets back from lunch, let's all give it to her together. I've got a cake too.
+    next: nakamura_back
+
+  nakamura_back:
+    type: line
+    text: しばらくして、中村さんが戻ってきた。机の上には、もうきれいな花束が置いてある。
+    source: authored
+    hints:
+      ja: 少しあとで、中村さんが帰ってきました。中村さんの机には、きれいな花があります。
+      note: 「しばらくして」＝少し時間がたってから。「花束」＝何本かの花を一つにまとめたもの。「置いてある」＝だれかが置いて、そのままある（〜てある）。
+      en: A little later, Nakamura-san came back. A lovely bouquet was already sitting on her desk.
+    teach: { words: [花束] }
+    next: tanaka_give
+
+  tanaka_give:
+    type: line
+    speaker: tanaka
+    text: 中村さん、お誕生日おめでとう！ これ、チームのみんなから。
+    source: authored
+    hints:
+      ja: 田中さんが中村さんにプレゼントをわたしました。チームのみんなからのプレゼントです。
+      note: 「みんなから」＝みんながあげる物（から＝だれがあげたか）。
+      en: Happy birthday, Nakamura-san! This is from everyone on the team.
+    next: nakamura_scarf
+
+  nakamura_scarf:
+    type: line
+    speaker: nakamura
+    text: えっ、私に？ ありがとうございます！ ……わあ、マフラー！ 暖かそう。この寒さだから、さっそく今日の帰りに使いますね。
+    source: authored
+    hints:
+      ja: 中村さんはとてもびっくりして、よろこびました。マフラーは暖かそうです。今日、家に帰る時に使うそうです。
+      note: 「暖かそう」＝見て、暖かいだろうと思う（〜そう）。「さっそく」＝すぐに、時間をおかないで。
+      en: What, for me? Thank you! ...Oh, a scarf! It looks so warm. In this cold, I'll wear it on my way home today.
+    teach: { words: [暖かい, さっそく] }
+    next: nakamura_flowers
+
+  nakamura_flowers:
+    type: line
+    speaker: nakamura
+    text: 実は、今朝、部長にもお花をもらったんです。誕生日にお花をもらったのは、久しぶりです。
+    source: authored
+    hints:
+      ja: 今朝、部長が中村さんに花をあげました。誕生日に花をもらうのは、長い間なかったことです。
+      note: 「部長にもらった」＝部長があげた（もらう人が主語、あげた人に「に」）。「誕生日に」＝誕生日のお祝いとして。「久しぶり」＝長い間なかったことが、またあること。
+      en: Actually, the department head gave me flowers too, this morning. It's been a long time since I got flowers for my birthday.
+    teach: { words: [久しぶり], grammar: [g-ageru-morau, g-gyouji-ni] }
+    next: suzuki_back
+
+  suzuki_back:
+    type: line
+    text: そこへ、朝から研修に行っていた鈴木さんが戻ってきた。花束とケーキを見て、不思議そうな顔をしている。
+    source: authored
+    hints:
+      ja: 朝から勉強の会に出ていた鈴木さんが、会社に帰ってきました。花とケーキを見て、「何だろう」と思っています。
+      note: 「研修」＝仕事に必要なことを学ぶための勉強の会。「不思議そう」＝わからなくて、「どうしてだろう」と思っている様子。
+      en: Just then Suzuki-san, who had been at a training session since the morning, came back. Seeing the bouquet and the cake, he looked puzzled.
+    teach: { words: [研修] }
+    next: ask_flowers
+
+  # The あげる／もらう target. 中村さん is understood as the subject of もらう, so the core is 部長に（お花を）もらいました／
+  # 部長からもらいました／部長にいただきました, or the giver's side 部長が（中村さんに）（お花を）あげました, with a time or
+  # occasion in front (今朝, 誕生日に, 中村さんの誕生日に, 今日は中村さんの誕生日で…). 部長からです／部長からのプレゼントです say
+  # who gave them too. 部長がくれたんです／くださったんです: くれる to a teammate (the speaker's in-group) is used by many
+  # speakers, so it is accepted (not taught). A reply that only says it is her birthday is a fair answer to どうしたんですか: it
+  # branches to flowers_side, where 中村さん says who gave them with もらう. A bare はい says nothing: no list.
+  ask_flowers:
+    type: input
+    speaker: suzuki
+    text: あれ？ 中村さんの机に、きれいなお花がありますね。どうしたんですか？
+    source: authored
+    hints:
+      ja: 花は、今朝、部長が中村さんにあげたものです。「部長にもらったんです」「部長があげたんです」と言いましょう。
+      note: 「もらう」＝もらった人が主語（中村さんは部長にもらいました）。「あげる」＝あげた人が主語（部長が中村さんにあげました）。あげた人には「が」、もらった人には「に」をつけます。
+      en: Huh? There are lovely flowers on Nakamura-san's desk. What's the occasion?
+    accept:
+      - prefix: ['', 中村さんが, 中村さんは, 今朝, 中村さんが今朝, 中村さんは今朝, 誕生日に, 誕生日のお祝いに, 中村さんが誕生日に, 中村さんは誕生日に,
+          今日は中村さんの誕生日で, 今日は中村さんの誕生日で、, 今日、中村さんの誕生日で、, 中村さんの誕生日で、, 今日は中村さんの誕生日なので、, 中村さんの誕生日なので、,
+          今日は中村さんの誕生日なんです。, 中村さんの誕生日なんです。, 誕生日なんです。, 誕生日で、, 誕生日なので、]
+        core: [部長にもらいました, 部長にもらったんです, 部長にもらった, 部長にもらったの, 部長からもらいました, 部長からもらったんです, 部長からもらった, 部長に花をもらいました, 部長に花をもらったんです,
+          部長にお花をもらいました, 部長にお花をもらったんです, 部長からお花をもらいました, 部長からお花をもらったんです, 部長から花をもらいました, 部長にいただきました, 部長にいただいたんです,
+          部長からいただきました, 部長からいただいたんです, 部長にお花をいただきました, 部長にお花をいただいたんです, 部長からお花をいただきました]
+      - prefix: ['', 今朝, 今朝、, 誕生日に, 誕生日のお祝いに, 中村さんの誕生日に, 今日は中村さんの誕生日で、, 中村さんの誕生日で、, 今日は中村さんの誕生日なので、, 中村さんの誕生日なので、,
+          今日は中村さんの誕生日なんです。, 中村さんの誕生日なんです。, 誕生日なんです。, 誕生日なので、]
+        core: [部長があげました, 部長があげたんです, 部長があげた, 部長が中村さんにあげました, 部長が中村さんにあげたんです, 部長がお花をあげました, 部長がお花をあげたんです, 部長が花をあげました,
+          部長が中村さんにお花をあげました, 部長が中村さんにお花をあげたんです, 部長が中村さんに花をあげました, 部長がくれたんです, 部長がくれました, 部長がくださったんです, 部長がくださいました,
+          部長からです, 部長からのプレゼントです, 部長からのお花です, 部長からの誕生日プレゼントです, 部長がプレゼントしました, 部長がプレゼントしたんです, 部長が中村さんにプレゼントしました]
+    next: flowers_ok
+    branches:
+      - accept:
+          - prefix: ['', 今日は, 今日、, 実は, 実は今日, 実は今日は]
+            core: [中村さんの誕生日です, 中村さんの誕生日なんです, 中村さんの誕生日だから, 中村さんの誕生日なので, 中村さんの誕生日]
+          - prefix: ['', 今日、, 実は]
+            core: [中村さん、今日誕生日なんです, 中村さん、今日が誕生日なんです, 中村さんは今日誕生日なんです, 中村さんは今日が誕生日なんです]
+          - 誕生日です
+          - 誕生日なんです
+          - 誕生日だから
+          - prefix: ['', 中村さんの, 中村さんへの]
+            core: [誕生日プレゼントです, 誕生日のプレゼントです, 誕生日のお祝いです]
+        next: flowers_side
+
+  flowers_ok:
+    type: line
+    speaker: suzuki
+    text: えっ、今日、中村さんの誕生日なんですか！ それで部長にお花をもらったんですね。
+    source: authored
+    hints:
+      ja: 鈴木さんは、今日が中村さんの誕生日だと知りませんでした。花は部長からだとわかりました。
+      note: 「部長にもらった」＝あげた人（部長）に「に」、もらった人（中村さん）が主語。「それで」＝そういう理由で。
+      en: What, it's Nakamura-san's birthday today? So that's why the department head gave her flowers.
+    teach: { grammar: [g-ageru-morau] }
+    next: ask_gift
+
+  flowers_side:
+    type: line
+    speaker: suzuki
+    text: えっ、そうなんですか！ じゃあ、あのお花は……？
+    source: authored
+    hints:
+      ja: 鈴木さんは、今日が中村さんの誕生日だと知りませんでした。花はだれからか、聞きたいです。
+      note: 「あのお花は……？」＝「あのお花はだれからですか」を短くした言い方。
+      en: Oh, really? Then those flowers are...?
+    next: side_nakamura
+
+  side_nakamura:
+    type: line
+    speaker: nakamura
+    text: ふふ、今朝、部長にもらったんです。
+    source: authored
+    hints:
+      ja: 花は、今朝、部長が中村さんにあげたものです。
+      note: 「部長にもらった」＝部長があげた（もらう人が主語、あげた人に「に」）。
+      en: Heh, the department head gave them to me this morning.
+    teach: { grammar: [g-ageru-morau] }
+    next: ask_gift
+
+  # The second target, the occasion: (誕生日プレゼントに／誕生日に／お祝いに／みんなで…) マフラーをあげました, or 買いました／
+  # プレゼントしました／渡しました, with a card added (マフラーと寄せ書き（のカード）を…). A bare noun answer (マフラーです,
+  # プレゼントはマフラーです) is correct Japanese: it branches to gift_side, where 田中先輩 says it in full with 誕生日プレゼントに.
+  # A bare はい says nothing: no list.
+  ask_gift:
+    type: input
+    speaker: suzuki
+    text: '{player}さん、皆さんは中村さんに何をあげたんですか？'
+    source: authored
+    hints:
+      ja: チームのみんなで、中村さんにマフラーをあげました。「誕生日プレゼントにマフラーをあげました」と言いましょう。
+      note: 「誕生日プレゼントに」＝誕生日のプレゼントとして（〜に：何のためにあげるか）。「みんなで」＝みんないっしょに。
+      en: What did everyone give Nakamura-san?
+    accept:
+      - prefix: ['', みんなで, チームのみんなで, 誕生日プレゼントに, 誕生日に, 誕生日のプレゼントに, 誕生日のお祝いに, お祝いに, プレゼントに, みんなで誕生日プレゼントに,
+          誕生日プレゼントにみんなで, みんなでお金を出して, みんなでお金を集めて, みんなでお金を出して、, みんなでお金を集めて、, 中村さんに, みんなで中村さんに, 誕生日プレゼントに中村さんに,
+          中村さんに誕生日プレゼントに, この寒さだから, 寒いから]
+        core: [マフラーをあげました, マフラーをあげたんです, マフラーをあげた, マフラーをあげたの, マフラーとカードをあげました, マフラーと寄せ書きをあげました, マフラーと寄せ書きのカードをあげました,
+          マフラーを買いました, マフラーを買ったんです, マフラーを買った, マフラーをプレゼントしました, マフラーをプレゼントしたんです, マフラーをプレゼントした, マフラーを渡しました, マフラーを渡したんです,
+          マフラーをさしあげました]
+    next: gift_ok
+    branches:
+      - accept:
+          - prefix: ['', 誕生日プレゼントは, プレゼントは, あげたのは, みんなからは]
+            core: [マフラーです, マフラー, マフラーと寄せ書きです, マフラーとカードです, マフラーと寄せ書きのカードです, マフラーとケーキです, ケーキとマフラーです,
+              カードとマフラーです, 寄せ書きとマフラーです]
+        next: gift_side
+
+  gift_ok:
+    type: line
+    speaker: suzuki
+    text: 誕生日プレゼントにマフラーをあげたんですね。この寒さだから、ぴったりですね。
+    source: authored
+    hints:
+      ja: 誕生日のプレゼントがマフラーなのは、寒い今週にちょうどいいと、鈴木さんは思いました。
+      note: 「誕生日プレゼントに」＝誕生日のプレゼントとして。「ぴったり」＝ちょうどよく合っている様子。
+      en: So you gave her a scarf for her birthday. Perfect, in this cold.
+    teach: { words: [ぴったり], grammar: [g-ageru-morau, g-gyouji-ni] }
+    next: suzuki_sorry
+
+  gift_side:
+    type: line
+    speaker: tanaka
+    text: そう。誕生日プレゼントに、みんなで中村さんにマフラーをあげたの。寄せ書きのカードもね。
+    source: authored
+    hints:
+      ja: チームのみんなで、誕生日のプレゼントとして、中村さんにマフラーとカードをあげました。
+      note: 「誕生日プレゼントに」＝誕生日のプレゼントとして（〜に）。「中村さんにあげた」＝もらった人に「に」をつけます。
+      en: That's right. We all gave Nakamura-san a scarf as a birthday present. And a group card, too.
+    teach: { grammar: [g-ageru-morau, g-gyouji-ni] }
+    next: suzuki_sorry
+
+  suzuki_sorry:
+    type: line
+    speaker: suzuki
+    text: 僕、ぜんぜん知らなくて、何も用意していません……。中村さん、すみません。
+    source: authored
+    hints:
+      ja: 鈴木さんは、誕生日を知らなかったので、プレゼントがありません。悪いと思っています。
+      note: 「用意する」＝使う前に、必要な物を準備しておくこと。「用意していません」＝まだ準備がない状態。
+      en: I had no idea, so I haven't got anything ready... I'm sorry, Nakamura-san.
+    teach: { words: [用意] }
+    next: tell_suzuki
+
+  tell_suzuki:
+    type: choice
+    text: 鈴木さんは、困った顔をしている。何と言おう？
+    source: authored
+    hints:
+      ja: 鈴木さんは、プレゼントがなくて困っています。やさしく声をかけましょう。
+      note: どちらも、鈴木さんの気持ちを楽にする言い方です。
+      en: Suzuki-san looks troubled. What should I say?
+    options:
+      - text: 大丈夫ですよ。今、中村さんに「おめでとうございます」って言えば十分です。
+        en: It's fine. Just saying "Happy birthday" to her now is plenty.
+        next: nakamura_kind
+      - text: 研修だったから、しかたないですよ。一緒にケーキを食べましょう。
+        en: You were at training, so it couldn't be helped. Let's have some cake together.
+        next: nakamura_kind
+
+  nakamura_kind:
+    type: line
+    speaker: nakamura
+    text: 気にしないで。その気持ちだけで、十分うれしいから。
+    source: authored
+    hints:
+      ja: 中村さんは、プレゼントがなくても大丈夫だと言いました。鈴木さんがそう思ってくれただけで、うれしいです。
+      note: 「気持ち」＝心の中で思うこと。「十分」＝足りないところがない様子。「〜だけで」＝それ一つで。
+      en: Don't worry about it. Just the thought makes me happy enough.
+    teach: { words: [気持ち] }
+    next: cake
+
+  cake:
+    type: line
+    text: 田中先輩がケーキを切って、みんなで少しずつ食べた。部長も、自分の席から「おめでとう」と声をかけてくれた。
+    source: authored
+    hints:
+      ja: ケーキをみんなで分けて食べました。部長も「おめでとう」と言いました。
+      note: 「少しずつ」＝一人に少しの量で。「声をかける」＝話しかける。「〜てくれた」＝ありがたい気持ち。
+      en: Tanaka-senpai cut the cake, and we each had a little. The department head called out "Happy birthday" from his desk, too.
+    next: nakamura_okaeshi
+
+  nakamura_okaeshi:
+    type: line
+    speaker: nakamura
+    text: 皆さん、本当にありがとうございました。お返しに、今度、実家から届いたみかんを持ってきますね。
+    source: authored
+    hints:
+      ja: 中村さんは、みんなにお礼を言いました。プレゼントのお礼として、家族が送ってくれたみかんを持ってくるそうです。
+      note: 「お返しに」＝もらったお礼として（〜に：何のためにわたすか）。「実家」＝親の家、自分が育った家。
+      en: Thank you all so much. To return the favour, I'll bring in some of the mandarins my family sent me.
+    teach: { words: [お返し, 実家], grammar: [g-gyouji-ni] }
+    next: close
+
+  close:
+    type: line
+    text: 中村さんは、さっそくマフラーを首に巻いてみて、うれしそうに笑った。外は寒いけれど、事務所の中は、なんだか暖かい。
+    source: authored
+    hints:
+      ja: 中村さんはすぐにマフラーをして、うれしそうでした。外は寒いですが、会社の中はあたたかい気持ちです。
+      note: 「巻く」＝長い物を、ほかの物のまわりにぐるっと回すこと（マフラーを巻く）。「なんだか」＝なぜかわからないが、そう感じる。
+      en: Nakamura-san tried the scarf on around her neck straight away and smiled happily. It's cold outside, but somehow it feels warm in the office.
+    teach: { words: [巻く] }
+    next: done
+
+  done:
+    type: end
