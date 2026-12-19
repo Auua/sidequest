@@ -101,3 +101,40 @@ describe('numberToKana', () => {
   ]
   for (const [n, k] of cases) it(`${n}`, () => expect(numberToKana(n)).toBe(k))
 })
+
+describe('matchAnswer final particles and contractions', () => {
+  const a = (raw: string, reading = raw): AcceptedAnswer => ({ raw, norm: normalizeAnswer(raw), readingNorm: normalizeAnswer(reading) })
+  it('drops a final ね／よ／よね', () => {
+    expect(matchAnswer('確認してくださいね', [a('確認してください')])).toBe(true)
+    expect(matchAnswer('よかったよね', [a('よかった')])).toBe(true)
+    expect(matchAnswer('行くよ', [a('行く')])).toBe(true)
+    expect(matchAnswer('えっと、行きますね。', [a('行きます')])).toBe(true)
+  })
+  it('an accepted answer that ends in ね still matches exactly', () => {
+    expect(matchAnswer('いいですね', [a('いいですね')])).toBe(true)
+  })
+  it('bare ね／よ／よね fail', () => {
+    for (const s of ['ね', 'よ', 'よね', 'ねね']) expect(matchAnswer(s, [a('行く')])).toBe(false)
+  })
+  it('食べるな is not 食べる', () => expect(matchAnswer('食べるな', [a('食べる')])).toBe(false))
+  it('expands contractions', () => {
+    expect(matchAnswer('消されてます', [a('消されています')])).toBe(true)
+    expect(matchAnswer('見てる', [a('見ている')])).toBe(true)
+    expect(matchAnswer('見てた', [a('見ていた')])).toBe(true)
+    expect(matchAnswer('片付けとく', [a('片付けておく')])).toBe(true)
+    expect(matchAnswer('忘れちゃった', [a('忘れてしまった')])).toBe(true)
+    expect(matchAnswer('読んじゃう', [a('読んでしまう')])).toBe(true)
+    expect(matchAnswer('読んでる', [a('読んでいる')])).toBe(true)
+  })
+  it('combines endings, contractions and fillers', () => {
+    expect(matchAnswer('あ、消されてますね', [a('消されています')])).toBe(true)
+    expect(matchAnswer('片付けとくよ', [a('片付けておく')])).toBe(true)
+  })
+  it('works through the reading form', () => {
+    expect(matchAnswer('かたづけとく', [a('片付けておく', 'かたづけておく')])).toBe(true)
+  })
+  it('wrong expansions still fail', () => {
+    expect(matchAnswer('見てる', [a('見ておく')])).toBe(false)
+    expect(matchAnswer('見るね', [a('見ない')])).toBe(false)
+  })
+})

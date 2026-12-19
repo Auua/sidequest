@@ -106,20 +106,64 @@ function strippedRemainders(n: string): string[] {
   return out
 }
 
+/** Exact match, then with leading fillers stripped. */
+function matchWithFillers(n: string, accepted: AcceptedAnswer[]): boolean {
+  if (matchNormalized(n, accepted)) return true
+  return strippedRemainders(n).some((r) => matchNormalized(r, accepted))
+}
+
+/** Sentence-final particles a learner may add (normalized input). な is left out: 食べるな is a different sentence. */
+const ENDINGS = ['よね', 'ね', 'よ']
+
+/** The input without one final ね／よ／よね; each one that applies, never leaving an empty remainder. */
+function withoutEnding(n: string): string[] {
+  return ENDINGS.filter((e) => n.endsWith(e) && n.length > e.length).map((e) => n.slice(0, -e.length))
+}
+
+/** Spoken contractions and the full forms they stand for (normalized). A wrong expansion simply fails to match. */
+const CONTRACTIONS: [string, string][] = [
+  ['てる', 'ている'], ['てた', 'ていた'], ['てます', 'ています'], ['てました', 'ていました'], ['てません', 'ていません'], ['てない', 'ていない'],
+  ['でる', 'でいる'], ['でた', 'でいた'], ['でます', 'でいます'], ['でました', 'でいました'], ['でません', 'でいません'], ['でない', 'でいない'],
+  ['とく', 'ておく'], ['どく', 'でおく'], ['ちゃう', 'てしまう'], ['じゃう', 'でしまう'],
+  ['ちゃった', 'てしまった'], ['じゃった', 'でしまった'], ['ちゃいます', 'てしまいます'], ['じゃいます', 'でしまいます'],
+]
+
+/** The input with each contraction that occurs expanded on its own, and with all of them expanded together. */
+function expandContractions(n: string): string[] {
+  const out: string[] = []
+  let all = n
+  for (const [from, to] of CONTRACTIONS) {
+    if (!n.includes(from)) continue
+    const one = n.split(from).join(to)
+    if (!out.includes(one)) out.push(one)
+    all = all.split(from).join(to)
+  }
+  if (all !== n && !out.includes(all)) out.push(all)
+  return out
+}
+
 /**
  * Exact match first; when nothing matches, retry with leading fillers stripped (あ、 えっと、 じゃあ、 すみません、),
- * and with a long-vowel mark after hiragana dropped (お願いしまーす). Only ever adds acceptances.
+ * and with a long-vowel mark after hiragana dropped (お願いしまーす); then with one final ね／よ／よね dropped and
+ * spoken contractions expanded (てる, とく, ちゃう), each through the same filler retry. Only ever adds acceptances.
  */
 export function matchAnswer(input: string, accepted: AcceptedAnswer[]): boolean {
   const n = normalizeAnswer(input)
   if (!n) return false
-  if (matchNormalized(n, accepted)) return true
-  for (const r of strippedRemainders(n)) if (matchNormalized(r, accepted)) return true
+  if (matchWithFillers(n, accepted)) return true
   // ー after a hiragana in the raw input (しまーす), never after katakana (ビール) or う (うーん)
   const nm = normalizeAnswer(input.normalize('NFKC').replace(/(?<=[ぁ-ゖ])(?<!う)ー+/g, ''))
-  if (nm && nm !== n) {
-    if (matchNormalized(nm, accepted)) return true
-    for (const r of strippedRemainders(nm)) if (matchNormalized(r, accepted)) return true
+  const bases = nm && nm !== n ? [n, nm] : [n]
+  if (nm && nm !== n && matchWithFillers(nm, accepted)) return true
+  const tried = new Set(bases)
+  for (const b of bases) {
+    for (const e of [b, ...withoutEnding(b)]) {
+      for (const c of [e, ...expandContractions(e)]) {
+        if (tried.has(c)) continue
+        tried.add(c)
+        if (matchWithFillers(c, accepted)) return true
+      }
+    }
   }
   return false
 }

@@ -106,6 +106,7 @@ Numbers with irregular readings (4時 よじ, 9時 くじ, 1日 ついたち, 2�
 
 - **Slips:** after a slip pick, go to an `_again` node offering only the remaining options; never loop back to the same choice.
 - **Typed accepts:** cover spoken forms without particles, present and past (〜って書いてあります／ありました), ちゃだめ／ほうがいい alternatives, decision forms (〜ておこうかな, 〜なきゃ, 〜ないと, 〜なくちゃ, にします, がいいです), and item lists as order-free grids (singles, pairs both orders, a three-item list). Don't list filler openers or other spellings of the same word; the engine handles them. Probe 10+ natural answers per input with the real dictionary (`loadDictIndex()`) before committing; the test fixture dictionary under-reports.
+- **Final particles and contractions:** accept lists need no final ね／よ／よね and no てる／とく／ちゃう variants (てます, てた, じゃう too); the engine strips one final ね／よ／よね and expands spoken contractions at match time.
 - **Grids** generate every combination: check they read naturally (no おかげさまで + bad news, no doubled sentences, no 〜よので), and keep one node under ~8k answers.
 - **Show before you expect:** the scene must show what a hint or an expected answer assumes.
 - **Notes:** grammar rules state their scope (not "never say X"); etiquette notes name the real social point (cause and apology, waiting your turn), not a grammar form as the fault.
