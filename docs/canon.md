@@ -10,4 +10,6 @@ Facts later quests must keep. Add to it when a quest sets a new fact.
 - **Family:** parents a shinkansen ride away; 父 likes 日本酒 (two bottles of 地酒 sent day 9, arrived 10 Dec); `return_day` (e.g. 29) is when she goes home.
 - **Partner (f-m: ハルト):** meeting place いつもの駅の改札; the aquarium/zoo route: change at 中央駅 to the 港行き, 水族館前駅 exit 2 / 動物園前駅 exit 1; panda cub on show from day 6. Flags: `aquarium_date`, `weekend_busy`, `haruto_dropoff`, `day14_aquarium` (delayed aquarium date on day 14).
 - **Day 14:** water heater (error 111) fixed 10時45分; frozen shady snow at the entrance cleared with 佐藤さん and 山口さん; city 駅伝 closed 駅前 9–12時; clothes path: a black down coat (M) bought at 駅ビルの服屋.
-- **Places:** station, konbini (regular clerk), supermarket, ramen shop, family restaurant; away: aquarium, zoo, station-shops, post-office, clinic, pharmacy, cafe, clothes-shop.
+- **Nakamura-san (中村さん):** female coworker on the same team, a little older than the player; her birthday is day 18 (Thu 17 Dec).
+- **Baker (パン屋の店主):** runs 駅前のパン屋 (away place, week 3).
+- **Places:** station, konbini (regular clerk), supermarket, ramen shop, family restaurant; away: aquarium, zoo, station-shops, post-office, clinic, pharmacy, cafe, clothes-shop; week 3 adds izakaya 居酒屋「まるや」, bakery 駅前のパン屋, park 中央公園 (Christmas market).

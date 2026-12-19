@@ -14,6 +14,9 @@ const GRADIENTS: Record<string, [string, string]> = {
   pharmacy: ['#d6e9fa', '#f2f9ff'],
   cafe: ['#e8cfb0', '#b98a5e'],
   'clothes-shop': ['#f6ecdc', '#e3d2b8'],
+  izakaya: ['#e9b79a', '#8a3b2e'],
+  bakery: ['#fff1d0', '#e8b95c'],
+  park: ['#cfe8c4', '#7fb27a'],
 }
 const FALLBACK: [string, string] = ['#d3f0eb', '#f4f1fa']
 
