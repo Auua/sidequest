@@ -96,3 +96,24 @@ describe('１１時半 merged by readings:', () => {
     expect(m('12じはんに出ます')).toBe(false)
   })
 })
+
+describe('merged numbers whose reading the rule does not produce stay unsplit', () => {
+  const cases: [string, string, string[], string[]][] = [
+    ['2月', 'ふたつき', ['2月', 'ふたつき'], ['にがつ', '2がつ']],
+    ['1月', 'ひとつき', ['1月', 'ひとつき'], ['いちがつ', '1がつ']],
+    ['1日', 'ついたち', ['1日', 'ついたち'], ['1にち', 'いちにち']],
+    ['20日', 'はつか', ['20日', 'はつか'], ['にじゅうにち', '20にち']],
+  ]
+  for (const [raw, reading, yes, no] of cases) {
+    it(`${raw}: ${reading}`, async () => {
+      const m = await typed(raw, `${raw}: ${reading}`)
+      for (const y of yes) expect(m(y), y).toBe(true)
+      for (const n of no) expect(m(n), n).toBe(false)
+    })
+  }
+  it('20歳: はたち accepts only readings of 20歳', async () => {
+    const m = await typed('20歳', '20歳: はたち')
+    for (const y of ['20歳', 'はたち']) expect(m(y), y).toBe(true)
+    expect(m('20ごう')).toBe(false)
+  })
+})

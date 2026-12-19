@@ -306,7 +306,12 @@ function splitMergedNumber(p: FormPart): FormPart[] {
   const rule = m ? COUNTER_RULES[m[2]!] : undefined
   const half = m?.[3] ? 'はん' : ''
   const read = p.reading.endsWith(half) ? rule?.reads.find((r) => p.reading.slice(0, p.reading.length - half.length).endsWith(r)) : undefined
-  if (!m || read === undefined) return [p]
+  if (!m || !rule || read === undefined) return [p]
+  // only when the author's reading is one the rule itself produces for this number (2月 ふたつき stays unsplit)
+  const n = m[1]!.length <= 8 && !/^0/.test(m[1]!) ? Number(m[1]) : NaN
+  const forms = n >= 1 ? rule.forms(n, false) : null
+  const body = p.reading.slice(0, p.reading.length - half.length)
+  if (!forms?.some((f) => (f.num ?? numberToKana(n)) + f.unit === body)) return [p]
   const num = p.reading.slice(0, p.reading.length - half.length - read.length)
   return [
     { surface: m[1]!, reading: num },
