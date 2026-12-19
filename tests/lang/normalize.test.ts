@@ -125,6 +125,10 @@ describe('matchAnswer final particles and contractions', () => {
     expect(matchAnswer('忘れちゃった', [a('忘れてしまった')])).toBe(true)
     expect(matchAnswer('読んじゃう', [a('読んでしまう')])).toBe(true)
     expect(matchAnswer('読んでる', [a('読んでいる')])).toBe(true)
+    expect(matchAnswer('消されちゃいました', [a('消されてしまいました')])).toBe(true)
+    expect(matchAnswer('消えちゃいました', [a('消えてしまいました')])).toBe(true)
+    expect(matchAnswer('読んじゃいました', [a('読んでしまいました')])).toBe(true)
+    expect(matchAnswer('消えちゃいません', [a('消えてしまいません')])).toBe(true)
   })
   it('combines endings, contractions and fillers', () => {
     expect(matchAnswer('あ、消されてますね', [a('消されています')])).toBe(true)
