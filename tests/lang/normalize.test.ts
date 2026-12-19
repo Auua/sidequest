@@ -130,6 +130,16 @@ describe('matchAnswer final particles and contractions', () => {
     expect(matchAnswer('読んじゃいました', [a('読んでしまいました')])).toBe(true)
     expect(matchAnswer('消えちゃいません', [a('消えてしまいません')])).toBe(true)
   })
+  it('expands more contractions anywhere in the sentence', () => {
+    expect(matchAnswer('残しといてね', [a('残しておいて')])).toBe(true)
+    expect(matchAnswer('待っててよ', [a('待っていて')])).toBe(true)
+    expect(matchAnswer('買ってなかった', [a('買っていなかった')])).toBe(true)
+    expect(matchAnswer('読んどいた', [a('読んでおいた')])).toBe(true)
+    expect(matchAnswer('飲んでなくて困った', [a('飲んでいなくて困った')])).toBe(true)
+    expect(matchAnswer('待ってて、すぐ行く', [a('待っていて、すぐ行く')])).toBe(true)
+    expect(matchAnswer('知らなかった', [a('知らなかった')])).toBe(true)
+    expect(matchAnswer('知らなかった', [a('知っていなかった')])).toBe(false)
+  })
   it('combines endings, contractions and fillers', () => {
     expect(matchAnswer('あ、消されてますね', [a('消されています')])).toBe(true)
     expect(matchAnswer('片付けとくよ', [a('片付けておく')])).toBe(true)
