@@ -68,6 +68,16 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     expect((await typed('本をよみました'))('本を読みました')).toBe(true)
   })
 
+  it('ください／くださる take 下さい／下さる', async () => {
+    const m = await typed('りんごパンを一つください')
+    expect(m('りんごパンを一つ下さい')).toBe(true)
+    expect(m('りんごパンを一つください')).toBe(true)
+    expect((await typed('見てくださいます'))('見て下さいます')).toBe(true)
+    expect((await typed('見てくださって'))('見て下さって')).toBe(true)
+    expect((await typed('くださる'))('下さる')).toBe(true)
+    expect(m('りんごパンを一つ呉さい')).toBe(false)
+  })
+
   it('a kana word with common homophones gets no kanji spelling unless pinned with senses:', async () => {
     expect((await typed('すきです'))('好きです')).toBe(false) // すき: 好き, 隙, 鋤 ...
     expect((await typed('すきです'))('隙です')).toBe(false)
