@@ -84,6 +84,8 @@ const FILLERS = [
   'それでは', 'すみません', 'すいません', 'それじゃあ', 'それじゃ', 'あのう', 'ええと', 'えっと', 'えーと', 'うーん', 'じゃあ', 'では', 'あの', 'あっ', 'えと', 'じゃ', 'あ',
 ]
 const MAX_FILLERS = 3
+/** What follows the copula's じゃ／では in a negative: ない, ありません, なかった (and the forms of ない). */
+const NEGATIVE = /^(ない|なかっ|なく|なけれ|ありません|ありませんでした)/
 
 /** Every remainder after stripping one to three leading fillers, longest filler first; never empty. */
 function strippedRemainders(n: string): string[] {
@@ -93,6 +95,8 @@ function strippedRemainders(n: string): string[] {
     for (const f of FILLERS) {
       if (rest.startsWith(f) && rest.length > f.length) {
         const r = rest.slice(f.length)
+        // じゃ／では opens じゃない／ではありません: the negative is the answer, not a filler plus ない.
+        if ((f === 'じゃ' || f === 'では') && NEGATIVE.test(r)) continue
         if (!out.includes(r)) out.push(r)
         walk(r, depth + 1)
       }

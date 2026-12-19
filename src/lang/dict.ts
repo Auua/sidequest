@@ -207,6 +207,20 @@ export const FUNCTION_NOUNS: Readonly<Record<string, { id: string; senseBeforeGa
 export const KANA_VERB_ENTRIES: Readonly<Record<string, string>> = { いう: '1587040' }
 
 /**
+ * Entries a kana token should never link to in this game: homophone picks that were wrong in earlier quests. The
+ * `popup-suspect` validator warning fires when a kana-only token links to one (a pin with `senses:` or a `readings:`
+ * fix removes the hit). `sense` (counted from 1): only that sense is suspect; absent means the whole entry.
+ */
+export const SUSPECT_ENTRIES: Readonly<Record<string, { sense?: number; reason: string }>> = {
+  '1234050': { reason: 'to compete; the せる of 食べさせる／行かせる is the causative' },
+  '1612920': { reason: 'to run over; the ひく of 風邪をひく is 引く sense 6' },
+  '1254600': { reason: 'to do up hair; the いう of ということ／〜といい is 言う' },
+  '1588760': { reason: 'to get; the え of ええ／〜え is not 得る' },
+  '1454500': { reason: 'to be able to; not meant for kana うる' },
+  '1049630': { sense: 1, reason: 'コーン sense 1 is the ice-cream cone; corn is another entry' },
+}
+
+/**
  * Other standard spellings of one (possibly inflected) token: each kanji form of entry `id` that belongs to the
  * token's dictionary-form reading `lemma`, rewritten for the inflection. The kana ending the form shares with the
  * reading is cut off (分かる／わかる → 分 + わ), and the rest of the token's `reading` after that stem reading is kept

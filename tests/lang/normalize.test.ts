@@ -62,6 +62,15 @@ describe('matchAnswer with leading fillers', () => {
   })
   it('a filler word that is itself the answer still matches', () => expect(matchAnswer('すみません', [a('すみません')])).toBe(true))
   it('more than three fillers are not stripped', () => expect(matchAnswer('あ、あ、あ、あ、カフェラテ', [a('カフェラテ')])).toBe(false))
+  it('じゃ／では before a negative is not a filler', () => {
+    const neg = [a('ないです')]
+    expect(matchAnswer('じゃないです', neg)).toBe(false)
+    expect(matchAnswer('ではありません', [a('ありません')])).toBe(false)
+    expect(matchAnswer('じゃなかった', [a('なかった')])).toBe(false)
+    expect(matchAnswer('じゃあ、ないです', neg)).toBe(true)
+    expect(matchAnswer('じゃないです', [a('じゃないです')])).toBe(true)
+    expect(matchAnswer('じゃ、お願いします', [a('お願いします')])).toBe(true)
+  })
   it('ignores the long-vowel mark', () => {
     expect(matchAnswer('お願いしまーす', [a('お願いします', 'おねがいします')])).toBe(true)
     expect(matchAnswer('えーと、お願いしまーす', [a('お願いします', 'おねがいします')])).toBe(true)

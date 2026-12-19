@@ -268,6 +268,8 @@ class TextCompiler {
     else if (t.content && t.surface !== t.base && spec !== undefined) this.apply({ kind: 'inflected', key: t.surface, base: t.base })
     const pin = this.pinFor(t)
     if (!t.content && !pin) return t
+    // The causative せる／させる (食べさせて, 行かせる) is an ending, not 競る (to compete); only a pin links it.
+    if (!pin && t.pos === '動詞' && t.posDetail === '接尾' && CAUSATIVES.has(t.base)) return t
     const given = typeof spec === 'object' ? spec.baseReading : undefined
     const lemma = given !== undefined ? hira(given) : lemmaReading(t.surface, t.reading, t.base)
     let out: Token = t
@@ -300,6 +302,8 @@ class TextCompiler {
     return { ...out, dictId: e.id }
   }
 }
+
+const CAUSATIVES = new Set(['せる', 'させる'])
 
 /** What may follow the adjective いい but not the verb stem いい (言い): the end, a symbol, the copula, ね／よ／か, そう. */
 const AFTER_ADJ_II = new Set(['です', 'でしょ', 'だ', 'よ', 'ね', 'か', 'より', 'そう', 'けど'])
