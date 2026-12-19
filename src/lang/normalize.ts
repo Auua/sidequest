@@ -302,11 +302,17 @@ function product(segs: string[][]): string[] {
  * into a digit token and a counter token so the counter rule applies; the counter keeps only its own reading.
  */
 function splitMergedNumber(p: FormPart): FormPart[] {
-  const m = /^(\d+)(\D)$/.exec(p.surface.normalize('NFKC'))
+  const m = /^(\d+)(\D)(半?)$/.exec(p.surface.normalize('NFKC'))
   const rule = m ? COUNTER_RULES[m[2]!] : undefined
-  const read = rule?.reads.find((r) => p.reading.endsWith(r))
+  const half = m?.[3] ? 'はん' : ''
+  const read = p.reading.endsWith(half) ? rule?.reads.find((r) => p.reading.slice(0, p.reading.length - half.length).endsWith(r)) : undefined
   if (!m || read === undefined) return [p]
-  return [{ surface: m[1]!, reading: p.reading.slice(0, p.reading.length - read.length) }, { surface: m[2]!, reading: read, ...(p.pos ? { pos: p.pos } : {}) }]
+  const num = p.reading.slice(0, p.reading.length - half.length - read.length)
+  return [
+    { surface: m[1]!, reading: num },
+    { surface: m[2]!, reading: read, ...(p.pos ? { pos: p.pos } : {}) },
+    ...(half ? [{ surface: '半', reading: half }] : []),
+  ]
 }
 
 /**

@@ -77,4 +77,22 @@ describe('numbers merged with their counter by readings:', () => {
     for (const y of ['10時', '10じ', 'じゅうじ']) expect(m(y), y).toBe(true)
     expect(m('11じ')).toBe(false)
   })
+  it('８時半 accepts 8じはん and はちじはん, not 9じはん', async () => {
+    const m = await typed('８時半です', '８時半: はちじはん')
+    for (const y of ['８時半です', '8じはんです', 'はちじはんです', '8時半です']) expect(m(y), y).toBe(true)
+    expect(m('9じはんです')).toBe(false)
+  })
+  it('4時半 accepts よじはん and 4じはん', async () => {
+    const m = await typed('4時半', '4時半: よじはん')
+    for (const y of ['よじはん', '4じはん']) expect(m(y), y).toBe(true)
+    expect(m('よんじはん')).toBe(false)
+  })
+})
+
+describe('１１時半 merged by readings:', () => {
+  it('accepts 11じはん, not 12じはん', async () => {
+    const m = await typed('１１時半に出ます', '１１時半: じゅういちじはん')
+    for (const y of ['11じはんに出ます', 'じゅういちじはんにでます']) expect(m(y), y).toBe(true)
+    expect(m('12じはんに出ます')).toBe(false)
+  })
 })
