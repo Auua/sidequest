@@ -9,8 +9,9 @@ beforeAll(async () => {
 }, 60000)
 
 /** Compiles `raw` as an accepted answer (real kuromoji, real compiler) and returns a matcher against it. */
-async function typed(raw: string): Promise<(input: string) => boolean> {
-  const yaml = valid.replace('    next: pick\n', `    next: pick\n    branches:\n      - { accept: [${raw}], next: done }\n`)
+async function typed(raw: string, readings = ''): Promise<(input: string) => boolean> {
+  let yaml = valid.replace('    next: pick\n', `    next: pick\n    branches:\n      - { accept: [${raw}], next: done }\n`)
+  if (readings) yaml = yaml.replace('review: unreviewed\n', `review: unreviewed\nreadings: { ${readings} }\n`)
   const bag = (await compileFixture(yaml)).nodes.bag
   if (bag?.type !== 'input') throw new Error('bag is not an input')
   const accept = bag.branches?.[0]?.accept
@@ -57,5 +58,23 @@ describe('typed number answers: counter sound changes', () => {
     const m = await typed('300本')
     expect(m('さんびゃっぽん')).toBe(false) // not covered: nothing rather than a guess
     expect(m('300本')).toBe(true)
+  })
+})
+
+describe('numbers merged with their counter by readings:', () => {
+  it('2枚 accepts 2まい and にまい', async () => {
+    const m = await typed('大人2枚お願いします', '2枚: にまい')
+    for (const y of ['大人2枚お願いします', '大人2まいお願いします', '大人にまいお願いします']) expect(m(y), y).toBe(true)
+    expect(m('大人3まいお願いします')).toBe(false)
+  })
+  it('430円 accepts 430えん and the spelled-out form', async () => {
+    const m = await typed('430円', '430円: よんひゃくさんじゅうえん')
+    for (const y of ['430円', '430えん', 'よんひゃくさんじゅうえん']) expect(m(y), y).toBe(true)
+    expect(m('440えん')).toBe(false)
+  })
+  it('10時 accepts 10じ', async () => {
+    const m = await typed('10時', '10時: じゅうじ')
+    for (const y of ['10時', '10じ', 'じゅうじ']) expect(m(y), y).toBe(true)
+    expect(m('11じ')).toBe(false)
   })
 })

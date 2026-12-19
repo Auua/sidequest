@@ -212,7 +212,9 @@ class TextCompiler {
       const lemma = t.baseReading ?? lemmaReading(t.surface, t.reading, t.base)
       const id = lemma !== undefined ? this.spellingEntry(t, lemma, tokens[i - 1]) : undefined
       const fromDict = id !== undefined ? kanjiSpellings(this.ctx.dict, id, t.reading, lemma!) : []
-      const seg = [...new Set([surface, reading, ...fromDict.map(normalizeAnswer)])].filter((x) => x !== '')
+      // a number merged with its counter by `readings:` (2枚 にまい) may be typed 2まい
+      const merged = /^\d+\D$/.test(t.surface.normalize('NFKC')) ? numberForms([t]) : []
+      const seg = [...new Set([surface, reading, ...fromDict.map(normalizeAnswer), ...merged])].filter((x) => x !== '')
       if (seg.length === 0) continue
       if (seg.length > 1) multi++
       if (seg.some((x) => x !== surface && x !== reading)) beyondTwo = true

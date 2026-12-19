@@ -298,13 +298,26 @@ function product(segs: string[][]): string[] {
 }
 
 /**
+ * A `readings:` merge can fuse a number and its counter into one token (surface 2枚, reading にまい). Split it back
+ * into a digit token and a counter token so the counter rule applies; the counter keeps only its own reading.
+ */
+function splitMergedNumber(p: FormPart): FormPart[] {
+  const m = /^(\d+)(\D)$/.exec(p.surface.normalize('NFKC'))
+  const rule = m ? COUNTER_RULES[m[2]!] : undefined
+  const read = rule?.reads.find((r) => p.reading.endsWith(r))
+  if (!m || read === undefined) return [p]
+  return [{ surface: m[1]!, reading: p.reading.slice(0, p.reading.length - read.length) }, { surface: m[2]!, reading: read, ...(p.pos ? { pos: p.pos } : {}) }]
+}
+
+/**
  * Build-time alternates for an answer, from its token surface/reading pairs: the reading with each run of digits kept
  * (430えん) and with each run spelled out in kana (よんひゃくさんじゅうえん). kuromoji reads a counter the same
  * after every number (3本 さんほん), so a counter's reading is built from a per-counter rule table instead (3本 さんぼん,
  * 4時 よじ, 1日 ついたち, 20歳 はたち). The whole answer gets no alternates when a number is followed by something
  * the table does not cover, rather than risk a wrong reading. Forms equal to nothing new are dropped by the caller.
  */
-export function numberForms(parts: FormPart[]): string[] {
+export function numberForms(tokens: FormPart[]): string[] {
+  const parts = tokens.flatMap(splitMergedNumber)
   const kept: string[][] = []
   const spoken: string[][] = []
   let keptOk = true
