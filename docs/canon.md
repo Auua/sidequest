@@ -13,3 +13,4 @@ Facts later quests must keep. Add to it when a quest sets a new fact.
 - **Nakamura-san (中村さん):** female coworker on the same team, a little older than the player; her birthday is day 18 (Thu 17 Dec).
 - **Baker (パン屋の店主):** runs 駅前のパン屋 (away place, week 3).
 - **Places:** station, konbini (regular clerk), supermarket, ramen shop, family restaurant; away: aquarium, zoo, station-shops, post-office, clinic, pharmacy, cafe, clothes-shop; week 3 adds izakaya 居酒屋「まるや」, bakery 駅前のパン屋, park 中央公園 (Christmas market).
+- **Week 3 news:** day 15 two-car crash on the 大通り near the station (Sun night, minor injury); day 17 駅前のパン屋's りんごパン (apples grown in the city) wins first place at the prefectural bread contest, queue since Tue; day 18 cold spell through Fri; day 20 Christmas market in 中央公園, 19–25 Dec, 11時–20時, tree lit at 夕方5時; day 21 ~150 volunteers cleaned the river on Sat 19 Dec (300キロ of rubbish).
