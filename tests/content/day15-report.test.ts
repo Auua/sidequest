@@ -81,7 +81,7 @@ describe('day15-report playthrough', () => {
     const doc = quest.nodes.final_report
     if (doc?.type !== 'line') throw new Error('final_report is not a line')
     expect(doc.style).toBe('document')
-    for (const s of ['データを削除したのは、テスト環境用の古いバッチ処理である', '12480件', '2:00', '日曜日3:00のバックアップ', '11:40', '入っていないかどうか', '古いバッチ処理を削除する'])
+    for (const s of ['データを削除したのは、テスト環境用の古いバッチ処理である', '12480件', '2:00', '12月7日のリリース', 'ステージング用のファイルで上書きされた', 'ステージングのファイルを確認する項目がなかった', '12月13日　日曜日　3:00のバックアップ', '11:40', '入っていないかどうか', '古いバッチ処理を削除する'])
       expect(doc.text.raw).toContain(s)
   })
 
@@ -112,6 +112,8 @@ describe('day15-report playthrough', () => {
     ['ask_cause', 'データは古いバッチ処理に削除されました', 'cause_side', 'tanaka_ok'],
     ['ask_measure', '古いバッチ処理を削除することです', 'measure_side', 'final_report'],
     ['ask_measure', '古いバッチ処理を消します', 'measure_side', 'final_report'],
+    ['ask_measure', '古いバッチ処理を止めることです', 'measure_side', 'final_report'],
+    ['ask_found', '深夜2時です', 'found_side', 'write_found'],
   ])('%s: %s branches to %s, then rejoins at %s', (id, answer, branch, rejoin) => {
     const r = start(id)
     expect(r.submit(answer)).toEqual({ correct: true })
@@ -148,6 +150,12 @@ describe('day15-report playthrough', () => {
     ['ask_measure', '手順書にチェックを追加します'],
     ['ask_leave', 'ありがとうございます。お先に失礼します'],
     ['ask_leave', 'お先に失礼いたします'],
+    ['ask_found', 'お客様の問い合わせで発見しました'],
+    ['ask_cause', 'データを削除したのは古いバッチ処理だ'],
+    ['ask_measure', '手順です'],
+    ['ask_measure', '手順を見直すことです'],
+    ['ask_measure', 'ステージングのファイルが入っていないか確認することです'],
+    ['ask_leave', 'お先に失礼します。お疲れ様です'],
   ])('%s accepts %s', (id, answer) => {
     const r = start(id)
     expect(r.submit(answer)).toEqual({ correct: true })

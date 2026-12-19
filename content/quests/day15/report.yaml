@@ -32,8 +32,8 @@
 # Etiquette point: handing work to a superior, people usually ask for 確認 (ご確認をお願いします／ご確認いただけますか);
 #   見てください is fine between equals but to a 部長 can sound like an instruction (hedged).
 # validate warnings kept: bare digits (2:00, 2時, 3時, 11時40分 and its merged 40分 reading, 12480, 対策1／2) as in
-#   day15-incident (digits stay as written, the counter carries the word); 12月14日 (the merged date reading, as in
-#   day15-incident); ステージング (no JMdict entry, as in day8-release and day15-incident); 障害 and 埋める (authored gloss
+#   day15-incident (digits stay as written, the counter carries the word); 12月14日, 12月7日, 12月13日 (merged date
+#   readings, as in day15-incident; the filed report uses absolute dates while the dialogue says 今朝／先週／日曜日); ステージング (no JMdict entry, as in day8-release and day15-incident); 障害 and 埋める (authored gloss
 #   pins: JMdict's 障害 senses are "obstacle"/"disability", and 埋める's form sense is the last gloss of 1524500 s3, after
 #   "to plug (a gap)"). Furigana is correct for all of them (checked in the export).
 id: day15-report
@@ -45,6 +45,8 @@ readings:
   件名: けんめい
   日時: にちじ
   12月14日: じゅうにがつじゅうよっか   # the report's date (月 is read つき otherwise), as in day15-incident
+  12月7日: じゅうにがつなのか          # the day-8 release date in the report
+  12月13日: じゅうにがつじゅうさんにち  # Sunday's backup in the report
   月曜日: げつようび
   日曜日: にちようび
   バッチ処理: ばっちしょり  # one JMdict entry ("batch processing"); kuromoji splits it
@@ -80,12 +82,12 @@ senses:
 nodes:
   evening:
     type: line
-    text: 夕方になった。問い合わせも止まって、オフィスはやっと静かになった。あとは、部長に出す報告書を書くだけだ。
+    text: 夕方になった。問い合わせも止まって、オフィスはやっと静かになった。あとは、部長に出す報告書を仕上げるだけだ。
     source: authored
     hints:
-      ja: もう夕方です。お客様からの連絡も来なくなって、会社の中は静かです。最後の仕事は、部長に出す報告書です。
+      ja: もう夕方です。お客様からの連絡も来なくなって、会社の中は静かです。最後の仕事は、部長に出す報告書を完成することです。
       note: 「夕方」＝日が暮れるころ。「静か」＝音や声が少ない様子。「〜だけだ」＝ほかにはない、それひとつ。
-      en: It's evening. The enquiries have stopped, and the office has finally gone quiet. All that's left is to write the report for the department head.
+      en: It's evening. The enquiries have stopped, and the office has finally gone quiet. All that's left is to finish the report for the department head.
     teach: { words: [夕方, 静か] }
     next: template
 
@@ -94,8 +96,8 @@ nodes:
     style: document
     text: |-
       【障害報告書】
-      件名：注文データの削除について
-      発生日時：12月14日　月曜日　2:00
+      件名：本番環境での注文データ削除について
+      発生日時：12月14日　月曜日　2:00頃
       発見：
       影響：
       原因：
@@ -105,7 +107,7 @@ nodes:
     hints:
       ja: 会社の報告書の形です。上の三つはもう書いてあります。下の「発見」から「対策」までを、これから書きます。
       note: 「件名」＝何についての文書かを短く書いたもの。「発生」＝事故や問題が起きること。「日時」＝日にちと時間。
-      en: "[Incident report] Subject: Deletion of order data. Occurred: Mon 14 Dec, 2:00. Discovered: / Impact: / Cause: / Response: / Countermeasures:"
+      en: "[Incident report] Subject: Deletion of order data on production. Occurred: Mon 14 Dec, about 2:00. Discovered: / Impact: / Cause: / Response: / Countermeasures:"
     teach: { words: [件名, 発生, 日時] }
     next: suzuki_time
 
@@ -148,9 +150,11 @@ nodes:
       en: The "Discovered" section first. When did we find out about this problem?
     accept:
       - prefix: ['', 問題がわかったのは, わかったのは, 問題に気づいたのは, 気づいたのは, 発見したのは]
-        core: [今朝です, 今日の朝です, 今朝でした, 朝です, 今朝、お客様の問い合わせからです, 今朝、お客様からの問い合わせです]
+        core: [今朝です, 今日の朝です, 今朝でした, 朝です, 月曜日の朝です, 今日です, 今朝、お客様の問い合わせからです, 今朝、お客様からの問い合わせです]
       - prefix: ['', 今朝、]
-        core: [お客様の問い合わせでわかりました, お客様からの問い合わせでわかりました, 問い合わせでわかりました, お客様の問い合わせで気づきました,
+        core: [お客様の問い合わせで発見しました, お客様からの問い合わせで発見しました, 問い合わせで発見しました, 問い合わせがあってわかりました,
+          お客様から問い合わせがあってわかりました, お客様から連絡が来てわかりました, お客様からの連絡でわかりました, 問い合わせが来てわかりました,
+          お客様の問い合わせでわかりました, お客様からの問い合わせでわかりました, 問い合わせでわかりました, お客様の問い合わせで気づきました,
           お客様からの問い合わせで気づきました, お客様から問い合わせが来てわかりました]
       - 今朝わかりました
       - 今朝気づきました
@@ -158,7 +162,7 @@ nodes:
     branches:
       - accept:
           - prefix: ['', 起きたのは, 消されたのは, データが消されたのは, 削除されたのは]
-            core: [夜中の2時です, 2時です, 夜中です, 夜中の2時でした, 2時でした, 今日の夜中の2時です]
+            core: [夜中の2時です, 2時です, 夜中です, 夜中の2時でした, 2時でした, 今日の夜中の2時です, 午前2時です, 深夜2時です, 深夜の2時です, 午前2時でした, 深夜2時でした]
         next: found_side
 
   found_side:
@@ -175,12 +179,12 @@ nodes:
 
   write_found:
     type: line
-    text: 「発見」の欄に「今朝、お客様からの問い合わせで発見」、「影響」の欄に「12480件の注文が、お客様の注文履歴に表示されなかった」と書いた。
+    text: 「発見」の欄に「12月14日朝、お客様からの問い合わせにより発見」、「影響」の欄に「注文データ12480件が削除され、お客様の注文履歴に表示されなかった」と書いた。
     source: authored
     hints:
       ja: 問題が見つかった時と、お客様にどんな困ったことがあったかを書きました。
-      note: 「影響」＝あることが、ほかのものに変化を起こすこと。「表示」＝画面などに出して見せること。「表示されなかった」＝画面に出なかった（受け身）。
-      en: "In \"Discovered\" I wrote \"Found this morning through customer enquiries\", and in \"Impact\", \"12,480 orders did not appear in customers' order histories.\""
+      note: 「影響」＝あることが、ほかのものに変化を起こすこと。「表示」＝画面などに出して見せること。「削除され、」「表示されなかった」＝物が主語の受け身（書き言葉では「〜され、」で文をつなぎます）。「〜により」＝〜で（書き言葉）。
+      en: "In \"Discovered\" I wrote \"Found on the morning of 14 Dec through customer enquiries\", and in \"Impact\", \"12,480 order records were deleted and did not appear in customers' order histories.\""
     teach: { words: [発見, 影響, 表示] }
     next: draft
 
@@ -213,17 +217,18 @@ nodes:
       en: Yes, that's right. But what the department head most wants to know is what deleted the data. Try putting that in one sentence with the 〜のは〜です pattern.
     teach: { grammar: [g-noha-desu] }
     accept:
-      - prefix: [データを削除したのは, データを消したのは, 注文データを削除したのは, 注文データを消したのは, 注文のデータを削除したのは,
+      - prefix: [注文を消したのは, 注文を削除したのは, データを削除したのは, データを消したのは, 注文データを削除したのは, 注文データを消したのは, 注文のデータを削除したのは,
           注文のデータを消したのは, 12480件の注文データを削除したのは, 削除したのは, 消したのは]
         core: [古いバッチ処理です, テスト環境用の古いバッチ処理です, テスト環境用のバッチ処理です, テスト用の古いバッチ処理です, テスト用のバッチ処理です,
           テスト環境の古いバッチ処理です, バッチ処理です, 古いテストデータの削除というバッチ処理です, 古いバッチ処理である, テスト環境用の古いバッチ処理である,
-          バッチ処理である, 古いバッチ処理でした, テスト環境用の古いバッチ処理でした, バッチ処理でした]
+          バッチ処理である, 古いバッチ処理でした, テスト環境用の古いバッチ処理でした, バッチ処理でした, 古いバッチ処理だ, テスト環境用の古いバッチ処理だ, バッチ処理だ,
+          テスト環境のバッチ処理です, テスト環境のバッチ処理でした, 古いバッチです, 古いテスト用のバッチ処理です, 古いテストデータの削除です, 古いバッチ処理なんです]
     next: tanaka_ok
     branches:
       - accept:
           - prefix: ['', テスト環境用の, テスト用の]
             core: [古いバッチ処理がデータを削除しました, 古いバッチ処理がデータを消しました, 古いバッチ処理が注文データを削除しました,
-              古いバッチ処理が削除しました, 古いバッチ処理が消しました]
+              古いバッチ処理が削除しました, 古いバッチ処理が消しました, 古いバッチ処理がデータを削除した, 古いバッチ処理がデータを消した]
           - prefix: [データは, 注文データは, データが, 注文データが]
             core: [古いバッチ処理に削除されました, 古いバッチ処理に消されました, テスト環境用のバッチ処理に削除されました, 古いバッチ処理によって削除されました]
           - バッチ処理がデータを削除しました
@@ -270,10 +275,18 @@ nodes:
       en: Last is the countermeasures. What do you think matters most, so the same thing never happens again?
     accept:
       - prefix: ['', 一番大事なのは, 大事なのは, 対策で一番大事なのは, 一番大切なのは, 大切なのは]
-        core: [手順のチェックです, デプロイの前に確認することです, デプロイの前にチェックすることです, デプロイの前のチェックです, デプロイ前のチェックです, デプロイの前の確認です, 手順書にチェックを追加することです,
+        core: [手順のチェックです, 手順です, 手順書です, 手順の見直しです, 手順を見直すことです, 手順書を見直すことです, 手順書を変えることです,
+          手順書を更新することです, 手順をチェックすることです, 手順書に確認項目を追加することです, 手順書にチェック項目を追加することです,
+          ステージングのファイルを確認することです, 設定ファイルを確認することです, デプロイの前に設定ファイルを確認することです,
+          ステージングのファイルが入っていないか確認することです, 確認することです, チェックすることです, 手順書にチェックを追加しておくことです,
+          デプロイの前に確認することです, デプロイの前にチェックすることです, デプロイの前のチェックです, デプロイ前のチェックです, デプロイの前の確認です, 手順書にチェックを追加することです,
           手順書に確認の項目を追加することです, 手順書を直すことです, 手順を直すことです, デプロイの前に、ステージングのファイルが入っていないかどうか確認することです,
           ステージングのファイルが入っていないかどうか確認することです, ステージングのファイルが入っていないかどうかチェックすることです,
           デプロイの前にファイルを確認することです, 設定ファイルの確認です, ステージングのファイルのチェックです, 手順だと思います, 手順のチェックだと思います]
+      - prefix: ['', 一番大事なのは, 大事なのは, 一番大切なのは, 大切なのは]
+        core: [手順書にチェックを追加することだと思います, 手順を見直すことだと思います, 手順書を見直すことだと思います, 手順の見直しだと思います,
+          ステージングのファイルが入っていないかどうか確認することだと思います, デプロイの前のチェックだと思います, 手順書に確認項目を追加することだと思います,
+          ステージングのファイルが入っていないか確認することだと思います]
       - prefix: ['', デプロイの前に]
         core: [ステージングのファイルが入っていないかどうか確認します, ステージングのファイルが入っていないかどうかチェックします, ファイルを確認します]
       - prefix: ['']
@@ -283,6 +296,8 @@ nodes:
       - accept:
           - prefix: ['', 一番大事なのは, 大事なのは, 一番大切なのは, 大切なのは]
             core: [古いバッチ処理を削除することです, 古いバッチ処理を消すことです, バッチ処理を削除することです, バッチ処理を消すことです,
+              古いバッチを消すことです, 古いバッチを削除することです, 古いバッチ処理を止めることです, バッチ処理を止めることです,
+              古いバッチ処理を削除することだと思います, 古いバッチ処理を消すことだと思います, 古いバッチ処理を止めることだと思います,
               テスト用のバッチ処理を消すことです, テスト用のバッチ処理を削除することです]
           - prefix: ['']
             core: [古いバッチ処理を削除します, 古いバッチ処理を消します, 古いバッチ処理を消しましょう, 古いバッチ処理を削除しましょう]
@@ -317,19 +332,19 @@ nodes:
     style: document
     text: |-
       【障害報告書】
-      件名：注文データの削除について
-      発生日時：12月14日　月曜日　2:00
-      発見：今朝、お客様からの問い合わせで発見
+      件名：本番環境での注文データ削除について
+      発生日時：12月14日　月曜日　2:00頃
+      発見：12月14日朝、お客様からの問い合わせにより発見
       影響：注文データ12480件が削除され、お客様の注文履歴に表示されなかった。
-      原因：データを削除したのは、テスト環境用の古いバッチ処理である。先週のリリースで設定ファイルが上書きされたため、本番でも動いた。
-      対応：日曜日3:00のバックアップから復元した（11:40に完了）。
+      原因：データを削除したのは、テスト環境用の古いバッチ処理である。12月7日のリリースで、設定ファイルがステージング用のファイルで上書きされたため、本番でも動いた。デプロイの手順に、ステージングのファイルを確認する項目がなかった。
+      対応：12月13日　日曜日　3:00のバックアップから復元した（11:40に完了）。
       対策1：デプロイの前に、ステージングのファイルが入っていないかどうか確認する項目を、手順書に追加する。
       対策2：古いバッチ処理を削除する。
     source: authored
     hints:
       ja: 報告書ができました。何が起きたか、なぜ起きたか、どう直したか、これからどうするかが書いてあります。
       note: 報告書は「〜である」「〜た」の形（書き言葉）で書きます。「削除したのは〜である」＝〜のは N だ の書き言葉。「〜ため」＝〜が理由で。
-      en: "[Incident report] Subject: Deletion of order data. Occurred: Mon 14 Dec, 2:00. Discovered: this morning, through customer enquiries. Impact: 12,480 order records were deleted and did not appear in customers' order histories. Cause: The data was deleted by an old batch job for the test environment. Its settings file was overwritten in last week's release, so it also ran on production. Response: Restored from Sunday's 3:00 backup (completed 11:40). Countermeasures: Add a check to the procedure document, before deploying, for whether any staging files are included. Delete the old batch job."
+      en: "[Incident report] Subject: Deletion of order data on production. Occurred: Mon 14 Dec, about 2:00. Discovered: morning of 14 Dec, through customer enquiries. Impact: 12,480 order records were deleted and did not appear in customers' order histories. Cause: The data was deleted by an old batch job for the test environment. In the 7 Dec release its settings file was overwritten with the staging file, so it also ran on production. The deploy procedure had no item checking for staging files. Response: Restored from the backup of Sun 13 Dec, 3:00 (completed 11:40). Countermeasures: Add a check to the procedure document, before deploying, for whether any staging files are included. Delete the old batch job."
     teach: { grammar: [g-noha-desu, g-kadouka] }
     next: go_buchou
 
@@ -358,7 +373,7 @@ nodes:
         en: Good work today. The report on today's outage is ready; could you please look it over?
         next: buchou_reads
         effects: { relationships: { buchou: 1 } }
-      - text: 部長、今、少しよろしいでしょうか。報告書をお持ちしました。お時間のある時に、ご確認いただけますか。
+      - text: 部長、今、少しよろしいでしょうか。報告書をお持ちしました。お手すきの際に、ご確認いただけますか。
         en: Do you have a moment? I've brought the report. Could you look it over when you have time?
         next: buchou_reads
         effects: { relationships: { buchou: 1 } }
@@ -366,8 +381,8 @@ nodes:
         en: The report's done. Here, take a look.
         next: handin_again
         etiquette:
-          ja: 「見てください」は、同僚や友だちになら自然な頼み方です。ただ、部長のような上の人に書類を渡す時は、「ご確認をお願いします」「ご確認いただけますか」と頼む人が多いです。「見てください」だと、指示しているように聞こえることがあります。
-          en: 見てください is a natural request between colleagues or friends. But when handing a document to a superior such as a department head, many people ask with ご確認をお願いします or ご確認いただけますか. 見てください can sound a little like giving an instruction.
+          ja: 「見てください」は、同僚や後輩になら自然な頼み方です。ただ、部長のような上の人に書類を渡す時は、「ご確認をお願いします」「ご確認いただけますか」と頼む人が多いです。「見てください」だと、指示しているように聞こえることがあります。
+          en: 見てください is a natural request to colleagues or juniors. But when handing a document to a superior such as a department head, many people ask with ご確認をお願いします or ご確認いただけますか. 見てください can sound a little like giving an instruction.
 
   handin_again:
     type: choice
@@ -379,7 +394,7 @@ nodes:
       en: ...Hmm, 見てください might have been a bit rude to the department head. I'll say it again.
     options:
       - { text: すみません。報告書ができましたので、ご確認をお願いいたします。, en: "Sorry. The report is ready, so could you please look it over?", next: buchou_reads }
-      - { text: 失礼しました。お時間のある時に、ご確認いただけますか。, en: "Excuse me. Could you look it over when you have time?", next: buchou_reads }
+      - { text: 失礼しました。お手すきの際に、ご確認いただけますか。, en: "Excuse me. Could you look it over when you have time?", next: buchou_reads }
 
   buchou_reads:
     type: line
@@ -396,12 +411,12 @@ nodes:
   buchou_share:
     type: line
     speaker: yamamoto
-    text: この報告書は、チームのみんなにも共有しておくよ。今日は戻ったばかりなのに、本当にお疲れ様。早く帰って、ゆっくり休んでね。
+    text: この報告書は、チームのみんなにも共有しておくよ。今日は戻ったばかりなのに、大変だったね。本当にお疲れ様。早く帰って、ゆっくり休んでね。
     source: authored
     hints:
       ja: 部長は、報告書をチームの人たちにも見せます。そして、病気のあと会社に来た最初の日だったので、早く帰って休むように言いました。
       note: 「共有」＝ほかの人と同じものを持つこと・同じ情報を知らせること。「〜たばかりなのに」＝〜してから少ししかたっていないのに。
-      en: I'll share this report with the whole team. You'd only just come back, and then a day like this. Thank you, really. Go home early and get some rest.
+      en: I'll share this report with the whole team. You'd only just come back, and it was a tough day. Thank you, really. Go home early and get some rest.
     teach: { words: [共有] }
     next: ask_leave
 
@@ -418,8 +433,9 @@ nodes:
       note: 「お先に失礼します」＝ほかの人より先に帰る時のあいさつ。もっとていねいに「お先に失礼いたします」。
       en: I'll say goodbye to the department head.
     accept:
-      - prefix: ['', ありがとうございます。, はい、ありがとうございます。, ありがとうございます。では、, はい。, はい、]
-        core: [お先に失礼します, お先に失礼いたします, お先に失礼します。お疲れ様でした, お先に失礼いたします。お疲れ様でした, 失礼します, 失礼いたします]
+      - prefix: ['', ありがとうございます。, はい、ありがとうございます。, ありがとうございます。では、, はい。, はい、, ありがとうございました。, はい、そうします。, そうします。]
+        core: [お先に失礼します, お先に失礼いたします, お先に失礼します。お疲れ様でした, お先に失礼いたします。お疲れ様でした, お先に失礼します。お疲れ様です,
+          お先に失礼いたします。お疲れ様です, 失礼します, 失礼いたします]
       - prefix: ['', はい、]
         core: [ありがとうございます, ありがとうございます。そうします, ありがとうございます。今日は早く帰ります, そうします]
     next: leave_end
