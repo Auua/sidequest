@@ -23,3 +23,13 @@ Decided by the implementer (Claude).
 - Typed answers probed with the real JMdict (54 probes, /tmp, not committed): all as intended after adding the で forms to the ask_made branch and 生地が／りんごパンは prefixes. Not matched: 林檎パン in kanji (the merged りんごパン has no JMdict entry, so its kanji spelling is not generated); the name is only ever shown as りんごパン, so it is left out.
 - Etiquette: the slip (入り口は空いている。とりあえず中に入って、パンを見てみよう。) names the social point (going in past a queue outside a popular shop can look like cutting in; join the end first, or ask the last person), hedged (ふつうです, ことがあります), and its en is a plain translation. queue_again offers only the two good options.
 - Length: 21 nodes (≤30); 21 teach words in the quest, 18–19 on any one path (割り込み only after the slip, 最後尾 only on last_man, 本日 only on limit).
+
+### Language review 2026-12-19 (Opus, task-11-review.md): Needs fixes; all applied
+- #1 applied: the sign says 毎日、店主によって一つ一つ焼かれています (was 毎朝…一つずつ), so it agrees with 焼きたて and the baking smell at 夕方; hints, header and canon updated. The apples still arrive 毎朝 (baker_talk).
+- #2 applied: readings 入り口 いりぐち, 米 こめ (baker_talk note), 紙 かみ (outside note).
+- #3 applied: ask_made rebuilt as generated grids (そう／んです／みたい endings, the sign's own wording, 小麦から作られたパンで…, りんごも／たっぷり／地元の・中に市内のりんご, reversed order without 生地は, contest-first and 看板によると openers, 。-split sentences; ~6.6k answers); its branch widened (apple tails with んです／そうです／パンです, 小麦とりんごで作られたパンです, contest grid, 一位のパンです, 甘いパンです). ask_order: one grid of number × 13 endings (incl. でいいです, お願いできますか, もらいます, ほしいです, 買いたいです), same for the limit branch. ask_hear: テレビ／ネット／スマホで見ました grid, はい、今朝の, ニュースを見て知りました etc.; 新聞, SNS／インスタ, 同僚／家族, 通りがかり, 家が近いので branch to hear_side. Probes: /tmp/sq-rev11 (133) and /tmp/sidequest-day17-bakery re-run.
+- #4 applied: 小麦で作られています stays on the branch; the two hints.ja that modelled で now say 〜を使って.
+- #5 applied: g-niyotte scoped to creation verbs, with に normal for 読む／使う／愛する (この歌は多くの人に愛されている).
+- #6 not applied: a 造る line is not needed for this scene (optional in the review).
+- #7, #8, #9, #10 applied: 寒い中、; 一つ一つ; 【レジの横に貼ってある新聞の記事】 (パン屋 kept, matching the news); ask_hear opens with 今日はたくさんの方に来ていただいて…….
+- #11 (下さい in kanji not matched) is an engine matter, left to the controller.

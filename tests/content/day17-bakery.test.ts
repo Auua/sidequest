@@ -121,6 +121,8 @@ describe('day17-bakery playthrough', () => {
     ['ask_order', 'りんごパンを三つください', 'limit', 'ask_hear'],
     ['ask_hear', '列を見て', 'hear_side', 'baker_talk'],
     ['ask_hear', '友達に聞きました', 'hear_side', 'baker_talk'],
+    ['ask_hear', '新聞で見ました', 'hear_side', 'baker_talk'],
+    ['ask_order', 'りんごパンを四つにします', 'limit', 'ask_hear'],
   ])('%s: %s branches to %s, then rejoins at %s', (id, answer, branch, rejoin) => {
     const r = start(id)
     expect(r.submit(answer)).toEqual({ correct: true })
@@ -152,6 +154,11 @@ describe('day17-bakery playthrough', () => {
     ['ask_order', '二つお願いします'],
     ['ask_order', 'りんごパンにします'],
     ['ask_hear', 'テレビのニュースで知りました'],
+    ['ask_made', '県の小麦から作られているそうです'],
+    ['ask_made', '県でとれた小麦から作られていて、市内でとれたりんごがたくさん入っています'],
+    ['ask_order', '二つにします'],
+    ['ask_order', 'りんごパンを一ついただけますか'],
+    ['ask_hear', 'テレビで見ました'],
   ])('%s accepts %s', (id, answer) => {
     expect(start(id).submit(answer)).toEqual({ correct: true })
   })
