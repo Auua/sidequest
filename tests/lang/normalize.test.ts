@@ -66,6 +66,10 @@ describe('matchAnswer with leading fillers', () => {
     const neg = [a('ないです')]
     expect(matchAnswer('じゃないです', neg)).toBe(false)
     expect(matchAnswer('ではありません', [a('ありません')])).toBe(false)
+    expect(matchAnswer('ではない', [a('ない')])).toBe(false)
+    expect(matchAnswer('じゃなくて', [a('なくて')])).toBe(false)
+    expect(matchAnswer('じゃない', [a('ない')])).toBe(false)
+    expect(matchAnswer('じゃなきゃ', [a('なきゃ')])).toBe(false)
     expect(matchAnswer('じゃなかった', [a('なかった')])).toBe(false)
     expect(matchAnswer('じゃあ、ないです', neg)).toBe(true)
     expect(matchAnswer('じゃないです', [a('じゃないです')])).toBe(true)

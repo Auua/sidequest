@@ -85,7 +85,7 @@ const FILLERS = [
 ]
 const MAX_FILLERS = 3
 /** What follows the copula's じゃ／では in a negative: ない, ありません, なかった (and the forms of ない). */
-const NEGATIVE = /^(ない|なかっ|なく|なけれ|ありません|ありませんでした)/
+const NEGATIVE = /^(ない|なきゃ|なかっ|なく|なけれ|ありません|ありませんでした)/
 
 /** Every remainder after stripping one to three leading fillers, longest filler first; never empty. */
 function strippedRemainders(n: string): string[] {

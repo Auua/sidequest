@@ -43,6 +43,20 @@ describe.skipIf(!hasData)('popup scan (real JMdict)', () => {
     expect(causative.every((t) => t.dictId === undefined)).toBe(true)
   })
 
+  it.each(['見せる', '寄せる', '任せる'])('%s keeps its dictionary link', async (text) => {
+    const n = (await compileFixtureResult(quest(text), 'f-m', { dict })).quest.nodes.a
+    if (n?.type !== 'line' || !n.text) throw new Error('no line')
+    expect(n.text.tokens.some((t) => t.dictId !== undefined)).toBe(true)
+  })
+
+  it('a kana ひく without a pin warns popup-suspect; a pin silences it', async () => {
+    const text = '風邪をひかないでね。'
+    const warns = async (top: string) =>
+      (await compileFixtureResult(quest(text).replace('start: a\n', `${top}start: a\n`), 'f-m', { dict })).issues.some((i) => i.message.includes('popup-suspect'))
+    expect(await warns('')).toBe(true)
+    expect(await warns('senses:\n  ひく: { id: 1169250, sense: 6 }\n')).toBe(false)
+  })
+
   it('no popup-suspect warning in any quest, news item or grammar note', () => {
     const hits = build.issues.filter((i) => i.message.includes('popup-suspect'))
     expect(hits.map((i) => `${i.questId ?? ''}/${i.nodeId ?? ''} ${i.message}`)).toEqual([])
