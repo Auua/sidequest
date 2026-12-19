@@ -23,3 +23,6 @@ Decided by the implementer (Claude).
 - Popup senses checked against the real JMdict, pinned: 台 counter for vehicles (1412560 s4), 運転 driving (s2), 軽いけが minor (1252560 s3), スピードを出す (1338180 s6), 〜すぎる too much (1195970 s6), hearsay そう (1006650 s2), スピードを落とす lessen (1589260 s4).
 - Timing: Monday 14 Dec; the crash was Sunday night 8時; December is year-end traffic-safety season, so the police appeal fits. Calm and short: one minor injury.
 - Native-editor pass: five sentences, です／ます; the quote was one sentence (年末は車が多くなるので、…) to keep the item at five sentences.
+
+### Post-review edits, 2026-12-19 (language review round 1, no new Gemini run)
+- 出す (スピードを出す): sense-6 pin replaced by an authored gloss "to speed; to go fast"; no JMdict sense fits. The resulting "not in dictionary" warning is justified in a YAML comment.

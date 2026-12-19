@@ -22,3 +22,6 @@ Decided by the implementer (Claude).
 - Popup senses: hearsay そう (1006650 s2), 飲んだあと "after" (1269320 s2).
 - Timing: Tue 15 Dec, mid-December is the peak of 忘年会 season; railway platform-safety appeals about drunk passengers are a December staple. Links to day 19 (the party at まるや) and day16-speech-ask.
 - Native-editor pass: four sentences; 駅員は「…」と話しています matches the quote style of earlier items.
+
+### Post-review edits, 2026-12-19 (language review round 1, no new Gemini run)
+- Sentence 3 now closes 〜によると with a reporting ending: 「…事故が増えるそうです。」 Sentence 2 is a plain statement 「…予約が多くなっています。」, so そうです does not appear twice in a row. The English summary is updated to match.

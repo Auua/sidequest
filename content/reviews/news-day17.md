@@ -18,3 +18,6 @@ Decided by the implementer (Claude).
 - Continuity: the bakery is 駅前のパン屋 (content/places.yaml, canon); the bread is a りんごパン with apples grown in the city, which day17-bakery (Task 11) can build on (〜から作られます). The owner is the `baker` character.
 - Timing: Wed 16 Dec; a prefectural bread contest result and a queue since Tuesday; apples (ふじ, harvested in November and stored) are in season.
 - Native-editor pass: four sentences; 「地元の人に食べてもらいたくて、作りました」 is natural spoken Japanese for a quote.
+
+### Post-review edits, 2026-12-19 (language review round 1, no new Gemini run)
+- Popup pins added: 入っています "to be contained (in)" (1465590 s3); 列ができています "to form; to appear" (1340450 s3).

@@ -17,3 +17,6 @@ Decided by the implementer (Claude).
 - Popup senses: 約150人 had no popup → pinned 約 (1538100 "approximately"); 300キロ "kilogram" (1042610 s2).
 - Timing: Sun 20 Dec, reporting Saturday's cleanup; year-end river cleanups by volunteers are common. 集まったのは…約150人です previews …のは N です (day 15 grammar). Links to the 大掃除 (day21-osoji-plan).
 - Native-editor pass: four sentences; 2時間で集めたごみは、全部で300キロありました is natural.
+
+### Post-review edits, 2026-12-19 (language review round 1, no new Gemini run)
+- 集まったのは: nominalizer の pinned `{ id: 1469800, sense: 2, pos: noun }` (it previews …のは N です); `pos` keeps particle の unaffected.

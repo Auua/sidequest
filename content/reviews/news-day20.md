@@ -18,3 +18,6 @@ Decided by the implementer (Claude).
 - Continuity: the market is in 中央公園 (content/places.yaml, canon); runs 19–25 Dec, 11時–20時; the tree lights at 夕方5時, which day20-market (Task 17, 夕方) can use. Numbers avoid irregular readings (no 4時／9時).
 - Timing: Sat 19 Dec; a small town market running the last week before Christmas is plausible (bigger Japanese Christmas markets open late November).
 - Native-editor pass: four sentences; かざり written in kana for an easy-news level.
+
+### Post-review edits, 2026-12-19 (language review round 1, no new Gemini run)
+- 開いています pinned to 開く sense 2 "to open (e.g. business)" (1586270). Sentence 2 「…を売る店が、30ぐらい並びます」 → 「…を売る30ぐらいの店が並びます」.
