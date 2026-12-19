@@ -101,3 +101,15 @@ Found in the Stage 2 reviews; these add to the rules above.
 `content/news/dayN.yaml`: `day`, `headline`, `text` (3 to 6 sentences, split after 。！？), `en`, `source: authored`, `review`, and optional `readings:` / `senses:` like a quest. `{player}` is not allowed. It needs a matching `content/days/dayN.yaml`. News teaches nothing by itself (no `teach`). Review it with `npm run export-review news-dayN`.
 
 Numbers with irregular readings (4時 よじ, 9時 くじ, 1日 ついたち, 2–10日, 14日, 20日 はつか, 24日, 1個 いっこ, 6個 ろっこ, 8個 はっこ, 10個 じゅっこ) are written in kanji/kana or get a `readings:` pin.
+
+## Lessons from Build 2
+
+- **Slips:** after a slip pick, go to an `_again` node offering only the remaining options; never loop back to the same choice.
+- **Typed accepts:** cover spoken forms without particles, present and past (〜って書いてあります／ありました), ちゃだめ／ほうがいい alternatives, decision forms (〜ておこうかな, 〜なきゃ, 〜ないと, 〜なくちゃ, にします, がいいです), and item lists as order-free grids (singles, pairs both orders, a three-item list). Don't list filler openers or other spellings of the same word; the engine handles them. Probe 10+ natural answers per input with the real dictionary (`loadDictIndex()`) before committing; the test fixture dictionary under-reports.
+- **Grids** generate every combination: check they read naturally (no おかげさまで + bad news, no doubled sentences, no 〜よので), and keep one node under ~8k answers.
+- **Show before you expect:** the scene must show what a hint or an expected answer assumes.
+- **Notes:** grammar rules state their scope (not "never say X"); etiquette notes name the real social point (cause and apology, waiting your turn), not a grammar form as the fault.
+- **Flags and scores:** if a choice's `effects` change a score that a later node gates on, check the order with a playthrough from the start.
+- **Profiles:** partner lines (ハルト／ユイ) only in `profiles: [f-m]` quests or behind f-m-only flags; English hints must not assume the player's gender.
+- **Don't end every quest the same way** (e.g. 母's LINE): vary closings across a day.
+- **Pins:** kana ひく (catch a cold) → `{ id: 1169250, sense: 6 }`; pin any word whose popup would show the wrong sense (check `export-review`).

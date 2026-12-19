@@ -1,0 +1,13 @@
+# Story canon (days 1–14)
+
+Facts later quests must keep. Add to it when a quest sets a new fact.
+
+- **Calendar:** day N = 2026-11-29 + N. Day 1 Mon 30 Nov. Work starts 9時; 朝会 daily at 10時.
+- **Home:** アパート グリーンハイツ, room 305 (3F), lift; 管理会社 みどり管理 (24-hour line). Neighbours: 佐藤さん (older, warm; お互い様; soup on day 12; flag `sato_shopping`, `sato_keeps_parcels`), 山口さん (downstairs, female, met day 3).
+- **Office:** 部長, 田中先輩 (the player's senior; 幹事 of the 忘年会), 鈴木さん (junior from day 9; first-year, polite; a little Python, likes ramen, can't cook; the player is his 指導係). Day 8 release done; she forgot to restart the mail server, fixed it. Backups on two servers at 3時.
+- **忘年会:** Fri 18 Dec (day 19), 居酒屋「まるや」, 19:00–21:00, 会費 4,000円, 幹事 田中先輩.
+- **The cold (days 10–13):** sore throat day 10 (37.2度, f-m chat with ハルト), 38.4度 day 11, called 部長, clinic (flu test negative, a cold, rest 2–3 days; マイナ保険証), pharmacy (お薬手帳; 1日3回食後; may cause drowsiness), back at work Mon 14 Dec (day 15). Humidifier ordered day 11, arrived day 12.
+- **Family:** parents a shinkansen ride away; 父 likes 日本酒 (two bottles of 地酒 sent day 9, arrived 10 Dec); `return_day` (e.g. 29) is when she goes home.
+- **Partner (f-m: ハルト):** meeting place いつもの駅の改札; the aquarium/zoo route: change at 中央駅 to the 港行き, 水族館前駅 exit 2 / 動物園前駅 exit 1; panda cub on show from day 6. Flags: `aquarium_date`, `weekend_busy`, `haruto_dropoff`, `day14_aquarium` (delayed aquarium date on day 14).
+- **Day 14:** water heater (error 111) fixed 10時45分; frozen shady snow at the entrance cleared with 佐藤さん and 山口さん; city 駅伝 closed 駅前 9–12時; clothes path: a black down coat (M) bought at 駅ビルの服屋.
+- **Places:** station, konbini (regular clerk), supermarket, ramen shop, family restaurant; away: aquarium, zoo, station-shops, post-office, clinic, pharmacy, cafe, clothes-shop.
