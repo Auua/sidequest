@@ -1,0 +1,551 @@
+# Day 20, 夜 at home (Saturday 19 December), after the Christmas market (day20-market): writing 年賀状 (document + typed).
+# All profiles. f-m only: ハルト is on her list and gets a card (variants on list and friend); other profiles write to a
+#   university friend instead. No partner on screen.
+# Canon before today: 父 hadn't written a single 年賀状 on day 16 (day16-family-tickets: ……これから書きます。); 鈴木さん joined
+#   on day 9; on day 17 she told him to ask straight away if unsure (もし分からなかったら…) after he deleted the 手順書 page;
+#   中村さん is 寒がり (day 18); 田中先輩 was 幹事 of the 忘年会 (day 19); she goes home to her parents at the end of the year.
+# 年賀状 conventions used: 年賀はがき have the postage printed (the stamp shows next year's 干支, 2027 = ひつじ); cards posted
+#   15–25 Dec are delivered on 元日 (25日 is Friday); 賀詞 for a boss: 謹賀新年 or あけましておめでとうございます (two-character
+#   賀正／迎春 felt too brief for 目上, hedged); last year = 旧年中／昨年 (去年 avoided; 今年 on the card means the new year);
+#   本年もよろしくお願いいたします; the date 令和九年 元旦 (not 一月元旦).
+# Flow: arrive (the pack of 年賀はがき) → stamp (postage printed; 切手 not needed) → notice (document: 25日 → 元日) → deadline
+#   → list (document; f-m adds ハルト) → family (parents: no card needed, she sees them at New Year) → addresses (from the
+#   cards she got at New Year; checks whether addresses changed) → suzuki_addr (his address not asked yet; Monday is in time)
+#   → habit (she writes everything by hand every year) → sample (document: an example card to a boss) → gashi (choice;
+#   etiquette: 賀正 → gashi_again with the two remaining) → top (字が上手じゃなくても…) → kyunen (typed: 旧年中は大変お世話に
+#   なりました; 去年／今年／no time word branches to kyunen_note, then rejoins) → honnen (typed: 本年もよろしくお願いいたします;
+#   来年も is rejected: the card is read on New Year's Day; the hint says so) → date → buchou_line → others (田中先輩, 中村さん)
+#   → suzuki_card (typed: 失敗しても大丈夫です／もし分からなかったら…; a plain line branches to suzuki_plain, where she adds
+#   the ても line, then rejoins) → friend (f-m: ハルト) → call (母) → mama_q (typed, tatoeba:9393267: done → mama_done; not
+#   quite / not yet → mama_notyet) → mama_dad (父 still hasn't written half) → finish → end.
+# Grammar: no new target (day 20's three are in day20-gift and day20-market). Review: g-nakute-mo-ii (stamp, family),
+#   g-te-aru (stamp), g-ukemi-mono (notice: 出された年賀状は…配達されます), g-made-ni (deadline), g-ageru-morau (addresses),
+#   g-kadouka (addresses), g-mada-te-inai (suzuki_addr, mama_dad), g-you-ni-shite-iru (habit), g-temo (top, suzuki_plain;
+#   her typed 失敗しても大丈夫です), g-deshou (mama_dad), g-to-kaite-aru (finish), g-te-oku (finish).
+# Flags: sets none, reads none.
+# New canon (docs/canon.md "Day 20 nengajo"): she writes her 年賀状 by hand every year; recipients 山本部長, 田中先輩, 中村さん,
+#   鈴木さん (address to ask on Monday; posted later that week), a university friend (f-m: also ハルト); no card to her parents;
+#   on 19 Dec 父 had written fewer than half of his.
+# Etiquette point: the 賀詞 for a boss (two-character 賀正／迎春 can seem too brief to some; hedged).
+# Typed answers in full forms; the engine strips leading fillers and a final ね／よ, and expands contractions.
+# validate warnings kept: "令和九年" (merged so it reads れいわくねん; not a JMdict headword), "直せる"／"戻せる" (potentials in
+#   suzuki_card answers, which match: probe), "ハルト" (the partner's name in the f-m variants). None is a teach word.
+id: day20-nengajo
+title: 夜・年賀状
+review: unreviewed
+start: arrive
+readings:
+  年賀はがき: ねんがはがき
+  年賀状: ねんがじょう
+  干支: えと
+  元日: がんじつ
+  元旦: がんたん
+  謹賀新年: きんがしんねん
+  旧年中: { reading: きゅうねんちゅう, base: 旧年, baseReading: きゅうねん }
+  寒がり: さむがり
+  書き足した: { reading: かきたした, base: 書き足す, baseReading: かきたす }
+  書き終わる: かきおわる
+  書き終わっ: { reading: かきおわっ, base: 書き終わる, baseReading: かきおわる }
+  十九日: じゅうくにち
+  一番上: いちばんうえ
+  一人: ひとり
+  二十五日: にじゅうごにち
+  十五日: じゅうごにち
+  本年: ほんねん
+  賀詞: がし
+  賀正: がしょう
+  筆ペン: ふでぺん
+  宛名: あてな
+  一言: ひとこと
+  令和九年: れいわくねん
+  役に立てる: { reading: やくにたてる, base: 役に立つ, baseReading: やくにたつ }
+senses:
+  年賀はがき: 1468270                 # 年賀はがきの束: "New Year's postcard"
+  束: 1404450                         # はがきの束: "bundle" (たば)
+  切手: 1385070                       # 切手をはらなくてもいい: "stamp (postage)"
+  干支: { id: 1650120, sense: 2 }     # 来年の干支のひつじ: "12-year Chinese zodiac"
+  届く: { id: 1457200, sense: 2 }     # 元日に届く: "to be delivered; to arrive"
+  元旦: { id: 1260950, sense: 2 }     # 「元旦」は一月一日の朝: "New Year's morning"
+  旧年: 1577960                       # 旧年中は…: "the old year; last year"
+  一言: 1575990                       # 部長への一言: "a few words; brief comment"
+  伝わる: { id: 1441900, sense: 4 }   # 気持ちは伝わる: "to be conveyed (of a feeling); to come across"
+  手書き: 1327830                     # 手書きで書く: "handwriting" (not 手書き てかき "skilled penman")
+nodes:
+  arrive:
+    type: line
+    text: 夜。マーケットから帰って、温かいお茶を入れた。机の上には、この前郵便局で買った年賀はがきの束がある。
+    source: authored
+    hints:
+      ja: 夜、家に帰りました。お茶を飲みます。机の上に、お正月のはがきがたくさんあります。
+      note: 「年賀はがき」＝年賀状を書くための、郵便局で売っているはがき。「束」＝たくさんのものを一つにまとめたもの。
+      en: Night. Back from the market, I made a cup of hot tea. On the desk is the bundle of New Year's postcards I bought at the post office the other day.
+    teach: { words: [年賀はがき] }
+    next: stamp
+
+  stamp:
+    type: line
+    text: 切手のところには、来年の干支のひつじの絵が印刷してある。年賀はがきなら、切手をはらなくてもいい。
+    source: authored
+    hints:
+      ja: はがきに、もう切手の絵があります。来年はひつじの年です。切手は買わなくて大丈夫です。
+      note: 「干支」＝ねずみ、うし、とら……と、十二年で回る動物。「印刷してある」＝（前に）印刷して、今もそこにある。「〜なくてもいい」＝しなくても問題ない。
+      en: Where the stamp goes, next year's zodiac animal, a sheep, is printed. With New Year's postcards, you don't need to stick on a stamp.
+    teach: { words: [切手, 干支], grammar: [g-te-aru, g-nakute-mo-ii] }
+    next: notice
+
+  notice:
+    type: line
+    style: document
+    text: |-
+      【年賀状のご案内】
+      十二月十五日から二十五日までに出された年賀状は、元日に配達されます。
+    source: authored
+    hints:
+      ja: 十二月二十五日までに出すと、年賀状は一月一日に届きます。
+      note: 「元日」＝一月一日。「出された年賀状は、配達されます」＝受身の形。だれが出すか、だれが配達するかではなく、年賀状のことを話しています。「配達」＝郵便などを、家まで届けること。
+      en: "[New Year's cards] Cards posted from 15 to 25 December will be delivered on New Year's Day."
+    teach: { words: [元日, 配達], grammar: [g-ukemi-mono] }
+    next: deadline
+
+  deadline:
+    type: line
+    text: 今日は十九日。二十五日までに出せば、ちゃんと元日に届く。あと一週間ある。
+    source: authored
+    hints:
+      ja: 今日は十九日です。二十五日より前に出すと、一月一日に届きます。まだ時間があります。
+      note: 「〜までに」＝その日より前のどこかで（しめきり）。「出せば」＝出したら。「届く」＝送ったものが、相手の所に着く。
+      en: Today is the 19th. If I post them by the 25th, they'll arrive on New Year's Day. I still have a week.
+    teach: { words: [届く], grammar: [g-made-ni] }
+    next: list
+
+  list:
+    type: line
+    style: document
+    text: |-
+      【年賀状を出す人】
+      山本部長、田中先輩、中村さん、鈴木さん、大学の友達
+    source: authored
+    hints:
+      ja: 年賀状を送る人の名前を書いたメモです。会社の人と、大学の友達です。
+      note: 「出す人」＝年賀状を送る相手。会社の上司や先輩、同僚、友達に出すことが多いです。
+      en: "[New Year's cards to send] Department head Yamamoto, Tanaka (senior colleague), Nakamura-san, Suzuki-san, a university friend"
+    variants:
+      - when: { player: female, partner: male }
+        text: |-
+          【年賀状を出す人】
+          山本部長、田中先輩、中村さん、鈴木さん、大学の友達、ハルト
+        hints:
+          ja: 年賀状を送る人の名前を書いたメモです。会社の人と、大学の友達と、ハルトです。
+          note: 「出す人」＝年賀状を送る相手。会社の上司や先輩、同僚、友達に出すことが多いです。
+          en: "[New Year's cards to send] Department head Yamamoto, Tanaka (senior colleague), Nakamura-san, Suzuki-san, a university friend, Haruto"
+    next: family
+
+  family:
+    type: line
+    text: 両親には、出さなくてもいいかな。年末には実家に帰るから、お正月は会って挨拶できる。
+    source: authored
+    hints:
+      ja: お父さんとお母さんには、年賀状はいりません。お正月に会うからです。
+      note: 「両親」＝父と母。「〜なくてもいい」＝しなくても問題ない。「実家」＝親の家（自分が育った家）。
+      en: I probably don't need to send one to my parents. I'm going home at the end of the year, so I can greet them in person at New Year.
+    teach: { words: [両親], grammar: [g-nakute-mo-ii] }
+    next: addresses
+
+  addresses:
+    type: line
+    text: 今年のお正月に部長や田中先輩、中村さんにもらった年賀状を、箱から取り出した。住所が変わっていないかどうか確かめながら、宛名を書いていく。
+    source: authored
+    hints:
+      ja: 前のお正月に、会社の人から年賀状が来ました。それを見て、住所が同じか見ながら、名前と住所を書きます。
+      note: 「〜にもらった」＝その人から受け取った。「〜かどうか」＝〜か、〜ないか。「確かめる」＝本当にそうか、よく見る。「宛名」＝はがきの表に書く、相手の名前と住所。
+      en: I got out the cards I received from the department head, Tanaka and Nakamura-san this New Year. I write the names and addresses, checking whether any address has changed.
+    teach: { words: [住所, 確かめる, 宛名], grammar: [g-ageru-morau, g-kadouka] }
+    next: suzuki_addr
+
+  suzuki_addr:
+    type: line
+    text: 鈴木さんは今月来たばかりだから、住所はまだ聞いていない。月曜日に聞けば、二十五日に間に合う。
+    source: authored
+    hints:
+      ja: 鈴木さんの住所は、まだわかりません。月曜日に聞いても、二十五日に間に合います。
+      note: 「来たばかり」＝来て、少ししかたっていない。「まだ聞いていない」＝今の時点で、まだ聞いていない。「間に合う」＝決まった時間に遅れない。
+      en: Suzuki-san only joined this month, so I haven't asked for his address yet. If I ask on Monday, I'll still make the 25th.
+    teach: { words: [間に合う], grammar: [g-mada-te-inai] }
+    next: habit
+
+  habit:
+    type: line
+    text: パソコンで印刷する人も多いけど、私は毎年、全部手書きで書くようにしている。筆ペンを持つと、少し緊張する。
+    source: authored
+    hints:
+      ja: 年賀状を機械で作る人もいますが、私は自分の手で書きます。毎年そうしています。
+      note: 「手書き」＝機械ではなく、自分の手で書くこと。「〜ようにしている」＝いつも気をつけて、そうしている（習慣）。「筆ペン」＝筆のような字を書くペン。
+      en: Lots of people print theirs on a computer, but every year I make a point of writing everything by hand. Holding the brush pen makes me a little nervous.
+    teach: { words: [手書き, 筆ペン], grammar: [g-you-ni-shite-iru] }
+    next: sample
+
+  sample:
+    type: line
+    style: document
+    text: |-
+      【上司への年賀状の例】
+      謹賀新年
+      旧年中は大変お世話になりました。
+      本年もよろしくお願いいたします。
+      令和九年　元旦
+    source: authored
+    hints:
+      ja: 上の人に出す年賀状の例です。「新年おめでとうございます。去年はありがとうございました。今年もよろしくお願いします。」という意味です。
+      note: 「謹賀新年」＝つつしんで新年をお祝いします（ていねいな挨拶）。「旧年」＝前の年。「本年」＝今年（年賀状を読む、新しい年）。
+      en: "[Example New Year's card to a boss] Happy New Year. Thank you very much for all your help last year. I look forward to working with you again this year. Reiwa 9, New Year's Day"
+    teach: { words: [謹賀新年, 旧年, 本年] }
+    next: gashi
+
+  # Option 3 is the etiquette slip (two-character 賀詞 to a boss); its en does not give it away.
+  gashi:
+    type: choice
+    text: まず、部長の年賀状から。一番上に大きく書く賀詞は、どれにしよう。
+    source: authored
+    hints:
+      ja: はがきの一番上に書く、新年の挨拶の言葉を選びましょう。部長は目上の人です。
+      note: 「賀詞」＝年賀状の一番上に書く、新年を祝う言葉。目上の人には、ていねいな賀詞を選びます。
+      en: First, the department head's card. Which New Year greeting shall I write big at the top?
+    teach: { words: [賀詞] }
+    options:
+      - text: 謹賀新年
+        en: Kinga shinnen (Happy New Year)
+        next: top
+      - text: あけましておめでとうございます
+        en: Akemashite omedetō gozaimasu (Happy New Year)
+        next: top
+      - text: 賀正
+        en: Gashō (New Year greetings)
+        next: gashi_again
+        etiquette:
+          ja: 「賀正」「迎春」のような二文字の賀詞は、目上の人には少し簡単すぎる、と考える人もいます。上司や先生には、「謹賀新年」や「あけましておめでとうございます」のほうが安心です。友達や同僚になら、二文字でもかまいません。
+          en: Some people feel two-character greetings such as 賀正 or 迎春 are a little too brief for someone above you. For a boss or a teacher, 謹賀新年 or あけましておめでとうございます is the safer choice; for friends and peers, two characters are fine.
+
+  # After the slip: only the two remaining options.
+  gashi_again:
+    type: choice
+    text: 部長には、もっとていねいな賀詞にしよう。
+    source: authored
+    hints:
+      ja: 残りの二つから、選びましょう。どちらも目上の人に使えます。
+      note: 「ていねいな」＝相手を大切にした、きちんとした。
+      en: For the department head, I'll go with a more polite greeting.
+    options:
+      - text: 謹賀新年
+        en: Kinga shinnen (Happy New Year)
+        next: top
+      - text: あけましておめでとうございます
+        en: Akemashite omedetō gozaimasu (Happy New Year)
+        next: top
+
+  top:
+    type: line
+    text: 一番上に、大きく書いた。字が上手じゃなくても、ていねいに書けば、気持ちは伝わると思う。
+    source: authored
+    hints:
+      ja: 字はあまり上手ではありません。でも、ていねいに書くと、相手に気持ちがわかってもらえます。
+      note: 「上手じゃなくても」＝上手ではない場合でも（結果は変わらない）。「伝わる」＝気持ちや話が、相手にわかる。
+      en: I wrote it big at the top. Even if my handwriting isn't great, I think the feeling comes across if I write carefully.
+    teach: { words: [伝わる], grammar: [g-temo] }
+    next: kyunen
+
+  # The target: 旧年中は大変お世話になりました (shown in sample). 去年は… is correct Japanese but avoided on 年賀状; 今年は… on a
+  # card read on New Year's Day means the new year; a bare お世話になりました has no time word. All three branch to
+  # kyunen_note, which explains and rewrites the line, then rejoin.
+  kyunen:
+    type: input
+    text: 次は、この一年のお礼。年賀状は元日に読むものだから、書き方に気をつけないと。
+    source: authored
+    hints:
+      ja: 例のとおり、「旧年中は大変お世話になりました」と書きましょう。
+      note: 「旧年中」＝前の年の間。年賀状は新しい年に読むので、今年のことは「旧年」や「昨年」と書きます。「お世話になりました」＝助けてもらって、ありがとうございました。
+      en: Next, thanks for this past year. A New Year's card is read on New Year's Day, so I have to watch how I put it. (Write it as in the example.)
+    accept:
+      - prefix: [旧年中は, 昨年中は, 昨年は, 旧年は]
+        core:
+          - 大変お世話になりました
+          - お世話になりました
+          - 本当にお世話になりました
+          - 誠にお世話になりました
+          - いろいろとお世話になりました
+          - いろいろお世話になりました
+          - 大変お世話になり、ありがとうございました
+          - 大変お世話になり、誠にありがとうございました
+          - 大変お世話になり、心より感謝申し上げます
+          - 大変お世話になり、感謝しております
+          - ひとかたならぬお世話になりました
+          - ご指導いただき、ありがとうございました
+          - 大変ご指導いただき、ありがとうございました
+          - いろいろと教えていただき、ありがとうございました
+          - いろいろ教えていただき、ありがとうございました
+          - いろいろとお世話になり、ありがとうございました
+          - いろいろお世話になり、ありがとうございました
+          - 大変お世話になり、厚く御礼申し上げます
+          - 格別のご厚情を賜り、厚く御礼申し上げます
+    next: honnen
+    branches:
+      - accept:
+          - prefix: [去年は, 今年は, 今年一年, 今年一年間, 今年一年間は, この一年, この一年間, 一年間, '', 去年一年間, 去年一年間は]
+            core:
+              - 大変お世話になりました
+              - お世話になりました
+              - 本当にお世話になりました
+              - いろいろお世話になりました
+              - いろいろとお世話になりました
+              - 大変お世話になり、ありがとうございました
+              - ありがとうございました
+        next: kyunen_note
+
+  kyunen_note:
+    type: line
+    text: 年賀状では、前の年のことを「旧年中」や「昨年」と書くことが多い。「去年」の「去る」をきらう人もいるし、元日に読むと「今年」は新しい年になってしまう。「旧年中は大変お世話になりました」と書き直した。
+    source: authored
+    hints:
+      ja: 年賀状では、前の年を「旧年」「昨年」と書きます。だから、例のとおりに書きました。
+      note: 「旧年中」＝前の年の間。「きらう」＝いやだと思う。「書き直す」＝もう一度、正しく書く。「去年」も間違いではありませんが、年賀状ではさける人がいます。
+      en: On New Year's cards, the year just gone is usually written 旧年中 or 昨年. Some people dislike the 去 (to leave) in 去年, and read on New Year's Day, 今年 would mean the new year. I rewrote it as 旧年中は大変お世話になりました.
+    teach: { words: [旧年] }
+    next: honnen
+
+  # 来年も… is rejected on purpose (the card is read on New Year's Day); hints.note says so.
+  honnen:
+    type: input
+    text: 最後に、新しい一年のお願いを書く。
+    source: authored
+    hints:
+      ja: 例のとおり、「本年もよろしくお願いいたします」と書きましょう。
+      note: 「本年」＝今年。年賀状を読むのは新しい年なので、「来年も」ではなく「本年も」「今年も」と書きます。「いたします」＝「します」のていねいな言い方。
+      en: Finally, I write my request for the new year. (Write it as in the example.)
+    accept:
+      - prefix: [本年も, 今年も, 本年もどうぞ, 今年もどうぞ, 本年も引き続き, 今年も引き続き, 本年も変わらず, 今年も変わらず, 本年もご指導, 今年もご指導, 本年もご指導のほど, 本年も変わらぬご指導のほど, 本年もご指導ご鞭撻のほど, 本年も何卒, 本年もなにとぞ]
+        core: [よろしくお願いいたします, よろしくお願いします, よろしくお願い申し上げます]
+    next: date
+
+  date:
+    type: line
+    text: 日付は「令和九年　元旦」。「元旦」は一月一日の朝のことだから、「一月元旦」とは書かない。
+    source: authored
+    hints:
+      ja: 日付は「令和九年　元旦」と書きます。「元旦」に、もう「一月一日」という意味があります。
+      note: 「元旦」＝一月一日の朝（一月一日）。「令和九年」＝二〇二七年。同じ意味を二回書かないように、「一月」はつけません。
+      en: The date is 令和九年 元旦 (Reiwa 9, New Year's Day). 元旦 already means the morning of 1 January, so you don't write 一月元旦.
+    teach: { words: [元旦] }
+    next: buchou_line
+
+  buchou_line:
+    type: line
+    text: 最後に、部長への一言。「今年は、もっとお役に立てるように頑張ります」。元日に読むから、「来年」ではなく「今年」だ。
+    source: authored
+    hints:
+      ja: 部長に、短いメッセージを書きました。新しい年に、もっと会社のためにがんばる、という意味です。
+      note: 「一言」＝短い言葉。「お役に立てる」＝相手のためになることができる。「〜ように頑張る」＝そうなるように努力する。
+      en: 'Last, a few words for the department head: "This year, I''ll work hard to be of more help." It''s read on New Year''s Day, so it''s "this year", not "next year".'
+    teach: { words: [一言, 役に立つ] }
+    next: others
+
+  others:
+    type: line
+    text: 田中先輩には、「忘年会の幹事、お疲れ様でした。今年もいろいろ教えてください」。寒がりの中村さんには、「寒い日が続きますが、お体に気をつけてください」。
+    source: authored
+    hints:
+      ja: 田中先輩には、忘年会のお礼を書きました。寒いのが苦手な中村さんには、体を大切にしてくださいと書きました。
+      note: 「幹事」＝会の準備をする人。「寒がり」＝寒さを強く感じる人。「続く」＝同じことが、長く変わらない。「お体に気をつけて」＝手紙の終わりによく書く言葉。
+      en: 'For Tanaka: "Thank you for organising the year-end party. Please keep teaching me lots this year." For Nakamura-san, who feels the cold: "The cold days go on, so please take care of yourself."'
+    teach: { words: [寒がり] }
+    next: suzuki_card
+
+  # The target: 〜ても (失敗しても大丈夫です) or もし〜たら (もし分からなかったら、いつでも聞いてください), the day-17 advice;
+  # both belong to the same vault point (g-temo). A plain line (いつでも聞いてください, 今年もよろしくお願いします…) is a
+  # fine card too: it branches to suzuki_plain, where she adds the ても line, then rejoins.
+  suzuki_card:
+    type: input
+    text: 鈴木さんのはがきには、水曜日のことを思い出して書こう。手順書のページを消してしまって、一人で一時間も困っていた鈴木さん。
+    source: authored
+    hints:
+      ja: 「失敗する」と「大丈夫」を「〜ても」でつないで、「失敗しても大丈夫です」と書きましょう。
+      note: 「〜ても」＝〜した場合でも、結果は変わらない。水曜日に言った「もし分からなかったら、聞いてください」も使えます。
+      en: For Suzuki-san's card, I'll write something with Wednesday in mind. He deleted a page of the manual and struggled on his own for a whole hour. (Write "It's fine even if you make a mistake", with 〜ても.)
+    accept:
+      - prefix: [失敗しても, 間違えても, ミスしても]
+        core:
+          - 大丈夫です
+          - 大丈夫
+          - 平気です
+          - 問題ないです
+          - 問題ありません
+          - 気にしないでください
+          - 気にしないで
+          - 心配しないでください
+          - 心配いりません
+          - 一人で悩まないでください
+          - すぐに直せます
+          - すぐ直せます
+          - 元に戻せます
+      - prefix: [失敗しても大丈夫です。, 失敗しても大丈夫なので、, 失敗しても大丈夫ですから、, 失敗しても大丈夫。, 今年も一緒に頑張りましょう。]
+        core: [いつでも聞いてください, 何でも聞いてください, 一緒に頑張りましょう, 一緒に頑張ろう, 今年もよろしくお願いします, 今年も一緒に頑張りましょう, 失敗しても大丈夫です]
+      - prefix: [もし分からなかったら、, 分からなかったら、, もし分からないことがあったら、, 分からないことがあったら、, もし分からないことがあれば、, 分からないことがあれば、, もし困ったら、, 困ったら、, もし迷ったら、, 迷ったら、]
+        core: [いつでも聞いてください, すぐに聞いてください, すぐ聞いてください, 聞いてください, いつでも聞いて, すぐ聞いて, いつでも相談してください, 何でも聞いてください, 遠慮しないで聞いてください, 遠慮なく聞いてください]
+      - 分からなくても大丈夫です
+      - 困っても、一人で悩まないでください
+    next: friend
+    branches:
+      - accept:
+          - prefix: ['', 今年も、, 本年も]
+            core:
+              - いつでも聞いてください
+              - 何でも聞いてください
+              - 一緒に頑張りましょう
+              - よろしくお願いします
+              - よろしくお願いいたします
+              - 頑張りましょう
+              - 頑張ってください
+              - 無理しないでください
+              - 一人で悩まないでください
+              - 分からないことは、いつでも聞いてください
+              - 困った時は、いつでも聞いてください
+          - prefix: ['']
+            core: [気にしないでください, 水曜日はお疲れ様でした, すぐに聞いてください, 今年もよろしく, 一緒に頑張ろう, 頑張ろう, 今年も一緒に頑張ろう]
+        next: suzuki_plain
+
+  suzuki_plain:
+    type: line
+    text: 少し考えて、その下に「失敗しても大丈夫です」と書き足した。水曜日の鈴木さんの顔を思い出したから。
+    source: authored
+    hints:
+      ja: もう一つ、「失敗しても大丈夫」という言葉も書きました。
+      note: 「書き足す」＝あとから、もっと書く。「失敗しても」＝失敗した場合でも（結果は変わらない）。
+      en: After a moment's thought, I added "It's fine even if you make a mistake" underneath. I remembered Suzuki-san's face on Wednesday.
+    teach: { words: [書き足す], grammar: [g-temo] }
+    next: friend
+
+  friend:
+    type: line
+    text: 大学の友達には、「今年も会おうね！」と大きく書いた。やっと全部書き終わった。肩が少し痛い。
+    source: authored
+    hints:
+      ja: 友達には、短く楽しいメッセージを書きました。たくさん書いたので、少し疲れました。
+      note: 「会おうね」＝会いましょうね（友達への言い方）。「書き終わる」＝全部書いて、終わる。
+      en: 'For my university friend, I wrote in big letters: "Let''s meet up this year too!" Finally, all done. My shoulders ache a little.'
+    variants:
+      - when: { player: female, partner: male }
+        text: 大学の友達には、「今年も会おうね！」と大きく書いた。それから、ハルトにも一枚。毎日連絡しているけど、元日に年賀状が届いたら、きっと驚くだろう。やっと全部書き終わった。肩が少し痛い。
+        hints:
+          ja: 友達と、ハルトにも書きました。ハルトとは毎日話していますが、年賀状が来たら、びっくりすると思います。
+          note: 「会おうね」＝会いましょうね（友達への言い方）。「驚くだろう」＝たぶん驚く（「でしょう」のくだけた言い方）。「書き終わる」＝全部書いて、終わる。
+          en: 'For my university friend, I wrote in big letters: "Let''s meet up this year too!" Then one for Haruto as well. We''re in touch every day, but he''ll surely be surprised when a New Year''s card arrives on New Year''s Day. Finally, all done. My shoulders ache a little.'
+    next: call
+
+  call:
+    type: line
+    text: その時、スマホが鳴った。母からの電話だ。少し話してから、母が聞いた。
+    source: authored
+    hints:
+      ja: 電話が来ました。お母さんです。
+      note: 「鳴る」＝音が出る。「〜てから」＝〜したあとで。
+      en: Just then my phone rang. It was Mum. After chatting for a bit, she asked.
+    next: mama_q
+
+  # Done → mama_done; not quite (Suzuki-san's address is still to come) or not yet → mama_notyet. Both are true enough
+  # for her, so both are accepted. A bare うん answers the question and goes to mama_done.
+  mama_q:
+    type: input
+    speaker: mama
+    text: 年賀状はもう全部書き終わった？
+    source: tatoeba:9393267
+    hints:
+      ja: お母さんが、年賀状は全部終わったか、聞いています。「うん、もう書き終わった」や「まだ全部は書き終わっていない」と答えましょう。
+      note: 「書き終わる」＝全部書いて、終わる。終わっていない時は「まだ〜ていない」と言います。母と話す時は、くだけた言い方で大丈夫です。
+      en: Have you finished writing all your New Year's cards?
+    accept:
+      - うん
+      - prefix: ['', うん、, うん、もう, もう]
+        core: [全部書き終わった, 書き終わった, 全部書いた, 書いた, 全部終わった, 終わった, 全部書き終わりました, 書き終わりました]
+      - prefix: ['', うん、]
+        core: [今書き終わったところ, ちょうど今書き終わったところ, ちょうど今書き終わった, さっき書き終わった, 今日全部書いた, さっき全部書いた, ちょうど今終わった]
+    next: mama_done
+    branches:
+      - accept:
+          - prefix: ['', ううん、, いや、, まだ。]
+            core:
+              - まだ全部は書き終わっていない
+              - まだ書き終わっていない
+              - まだ全部は終わっていない
+              - まだ終わっていない
+              - ほとんど書き終わった
+              - だいたい書き終わった
+              - ほとんど終わった
+              - だいたい終わった
+              - あと一枚
+              - あと一枚だけ
+              - あと少し
+              - もう少し
+              - もうすぐ終わる
+              - 今書いているところ
+              - 今書いている
+              - まだ書いている
+              - 鈴木さんの住所をまだ聞いていない
+              - 一枚だけまだ
+              - 一枚以外は全部書いた
+              - 鈴木さんの以外は全部書いた
+              - 鈴木さんの以外は書き終わった
+              - ほとんど書き終わったけど、一枚だけまだ
+              - ほぼ終わった
+              - ほぼ書き終わった
+              - まだ全部は書いていない
+              - あと一枚残っている
+              - 一枚残っている
+          - prefix: ['', ううん、]
+            core: [まだ, まだまだ, うん、ほとんど, ほとんど, だいたい]
+        next: mama_notyet
+
+  mama_done:
+    type: line
+    speaker: mama
+    text: えっ、もう？ 早いわね。
+    source: authored
+    hints:
+      ja: お母さんは、もう終わったと聞いて、驚いています。
+      note: 「えっ」＝驚いた時の声。「〜わね」＝やわらかい言い方（女性の話し言葉）。
+      en: What, already? That was quick.
+    next: mama_dad
+
+  mama_notyet:
+    type: line
+    speaker: mama
+    text: まだ十九日だから、大丈夫よ。二十五日までに出せば、元日に届くから。
+    source: authored
+    hints:
+      ja: お母さんは、まだ時間があるから心配ない、と言っています。
+      note: 「〜までに出せば」＝その日より前に出したら。「届く」＝相手の所に着く。
+      en: It's only the 19th, so you're fine. If you post them by the 25th, they'll arrive on New Year's Day.
+    next: mama_dad
+
+  mama_dad:
+    type: line
+    speaker: mama
+    text: お父さんなんて、まだ半分も書いていないのよ。まあ、二十五日までには書くでしょうけど。
+    source: authored
+    hints:
+      ja: お父さんは、年賀状をまだ少ししか書いていません。でも、たぶん二十五日までには書く、とお母さんは思っています。
+      note: 「〜なんて」＝人のことを少し悪く言う時の言い方。「まだ半分も書いていない」＝半分より少ない。「書くでしょう」＝たぶん書く（予想）。
+      en: Your father hasn't even done half of his yet. Well, I expect he'll have them written by the 25th.
+    teach: { grammar: [g-mada-te-inai, g-deshou] }
+    next: finish
+
+  finish:
+    type: line
+    text: 電話の向こうで、父の「……明日、書きます」という声がした。思わず笑ってしまった。電話を切って、年賀状をかばんに入れた。明日、ポストの「年賀状」と書いてある口に入れよう。鈴木さんの一枚だけは、月曜日まで机に置いておく。
+    source: authored
+    hints:
+      ja: お父さんの声が聞こえて、笑いました。明日、年賀状をポストに入れます。鈴木さんの年賀状は、月曜日に住所を聞いてから出します。
+      note: 「思わず」＝そうするつもりはなかったのに。「〜と書いてある」＝そう書かれて、そこにある。「置いておく」＝あとのために、そこに置いたままにする。
+      en: 'On the other end of the line I heard Dad''s voice: "...I''ll write them tomorrow." I couldn''t help laughing. I hung up and put the cards in my bag. Tomorrow I''ll put them in the postbox slot marked "New Year''s cards". Only Suzuki-san''s stays on the desk until Monday.'
+    teach: { grammar: [g-to-kaite-aru, g-te-oku] }
+    next: done
+
+  done:
+    type: end

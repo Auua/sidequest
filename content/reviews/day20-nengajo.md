@@ -1,0 +1,24 @@
+# AI cross-check: day20-nengajo
+
+prompt: content/REVIEWING.md · input: review/day20-nengajo.md · one section per Gemini run (newest last)
+
+Findings are suggestions only; each one is decided under **Decisions** below (refer to them as <run date> #n).
+
+## Gemini run 2026-12-22: not run
+
+`npm run ai-review day20-nengajo` was blocked by the monthly spending guard (~$1.95 of $2.00 used, next request estimated up to $0.073). No request was made; limits were not raised. Re-run in January, then set `review: ai-checked`.
+
+## Decisions
+
+Decided by the implementer (Claude).
+
+### Author self-check, 2026-12-22 (Claude, Opus)
+- 読み lines read in the export (both profile sections): 年賀はがき ねんがはがき (merged), 年賀状 ねんがじょう, 束 たば, 干支 えと, 十二月十五日 じゅうにがつじゅうごにち, 二十五日 にじゅうごにち, 十九日 じゅうくにち (kuromoji gave じゅうきゅうにち; pinned), 元日 がんじつ, 配達 はいたつ, 両親 りょうしん, 宛名 あてな, 手書き てがき, 筆ペン ふでぺん, 謹賀新年 きんがしんねん, 旧年中 きゅうねんちゅう (kuromoji split it 旧／年中 ねんじゅう; merged with base 旧年), 本年 ほんねん, 令和九年 れいわくねん, 元旦 がんたん, 賀詞 がし, 賀正 がしょう, 迎春 げいしゅん, 目上 めうえ, 一番上 いちばんうえ (was いちばんじょう; pinned), 一人で ひとりで (was いちにん; pinned), 一言 ひとこと, お役に立てる おやくにたてる (base 役に立つ), 寒がり さむがり (merged), 書き足した かきたした, 書き終わる かきおわる. call used 話した後 (read のち); rewritten as 話してから.
+- Popup senses (export `(teach)` rows), pinned: 年賀はがき 1468270 (年賀葉書), 干支 1650120 s2 "12-year Chinese zodiac", 届く 1457200 s2 "to be delivered", 元旦 1260950 s2 "New Year's morning" (the date line explains it as the morning of 1 January), 伝わる 1441900 s4 "to be conveyed (of a feeling)", 旧年 1577960, 切手 1385070 (not 切れ手), 束 1404450 (たば), 一言 1575990, 手書き 1327830 (not てかき). The rest show the right first sense.
+- 年賀状 facts: 年賀はがき come with the postage printed (the stamp shows the coming year's 干支; 2027 is 未 ひつじ), so no stamp is needed. Japan Post delivers on 元日 the cards posted from 15 to 25 December; 25 Dec 2026 is a Friday, so on Sat 19 Dec she has a week. 令和九年 = 2027. 元旦 = the morning of 1 January, so 一月元旦 is redundant (a common manners point). 旧年中／昨年 for the year just gone (去年 avoided by some for 去る; 今年 on a card read on New Year's Day means the new year); 本年もよろしくお願いいたします. The etiquette slip (賀正 to a boss) is hedged (と考える人もいます) and says two characters are fine for friends and peers.
+- Continuity with docs/canon.md and day20-gift／day20-market: same Saturday, home 夜 after the market. Recipients: 山本部長, 田中先輩 (幹事 of the 忘年会, day 19), 中村さん (寒がり, day 18), 鈴木さん (joined day 9; his address is still to ask; the card recalls Wednesday's 手順書 page, day 17, and her advice もし分からなかったら…), a university friend; f-m also ハルト (variants on list and friend; no partner on screen; other profiles never see ハルト). No card to her parents: she goes home at the end of the year (return_day not stated, so 28 and 29 both fit). 父 had written none on day 16 (……これから書きます。); on day 20 he has written less than half and says ……明日、書きます (his stiff です／ます). The baker is not on her list (she has met him once).
+- Grammar: no new target (day 20's three are taught in day20-gift and day20-market). Review notes: g-nakute-mo-ii (stamp, family), g-te-aru (stamp), g-ukemi-mono (notice: 出された年賀状は、元日に配達されます), g-made-ni (deadline), g-ageru-morau (addresses: 部長や…にもらった年賀状), g-kadouka (addresses), g-mada-te-inai (suzuki_addr, mama_dad), g-you-ni-shite-iru (habit), g-temo (top, suzuki_plain; her typed 失敗しても大丈夫です or もし分からなかったら…), g-deshou (mama_dad: 書くでしょうけど, 母's guess about 父), g-to-kaite-aru and g-te-oku (finish). 
+- Branches (R15): kyunen — 去年は…／今年は…／a bare お世話になりました are correct Japanese, so they branch to kyunen_note (it explains the 年賀状 usage and rewrites the line) and rejoin. honnen — 来年もよろしく… is rejected on purpose: the card is read on New Year's Day (hints.note says so; tested). suzuki_card — a plain line (いつでも聞いてください, 今年もよろしくお願いします, 一緒に頑張ろう) branches to suzuki_plain, where she adds 失敗しても大丈夫です. mama_q — done (うん、もう書き終わった) → mama_done; not quite or not yet (まだ, ほとんど, あと一枚, 鈴木さんの住所をまだ聞いていない) → mama_notyet; both are true for her (one card waits for an address). Bare うん answers the question (→ mama_done); bare はい is in no list (unusual to 母; nothing else drilled there).
+- Typed answers probed with the real JMdict (100 probes, f-m and m-f, /tmp/sidequest-day20-nengajo, not committed): 100/100 as intended after one fix round. Added from misses: 昨年はいろいろ（と）お世話になり、ありがとうございました, 格別のご厚情を賜り、厚く御礼申し上げます, いろいろ教えていただき…, 失敗しても平気です／問題ないです／すぐ直せます, 分からないことがあれば…, もし分からなかったら、すぐ聞いてください, 失敗しても大丈夫。一緒に頑張ろう, 一緒に頑張ろう (plain branch), ちょうど今書き終わったところ, ほぼ終わった, まだ全部は書いていない, あと一枚残っている.
+- validate warnings kept: "令和九年" (merged so it reads れいわくねん; 令和 is not a JMdict headword here), "直せる"／"戻せる" (potentials inside suzuki_card answers, which match: probe), "ハルト" (the partner's name in the f-m variants). None is a teach word.
+- Length: 29 nodes (≤30); 23 teach words in the quest, 21 on the main path (旧年 also at kyunen_note, 書き足す only at suzuki_plain).
