@@ -144,7 +144,7 @@ const CONTRACTIONS: [string, string][] = [
 ]
 
 /** What a final なきゃ／なくちゃ leaves unsaid. */
-const DROPPED_AFTER_NAKYA = ['いけない', 'ならない', 'いけません', 'ならません']
+const DROPPED_AFTER_NAKYA = ['いけない', 'ならない', 'いけません', 'なりません']
 
 /** The input with each contraction that occurs expanded on its own, and with all of them expanded together. */
 function expandContractions(n: string): string[] {
