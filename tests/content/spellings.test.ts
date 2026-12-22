@@ -78,6 +78,16 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     expect(m('りんごパンを一つ呉さい')).toBe(false)
   })
 
+  it('いただく takes 頂く', async () => {
+    const m = await typed('僭越ながら、乾杯の音頭を取らせていただきます')
+    expect(m('僭越ながら、乾杯の音頭を取らせて頂きます')).toBe(true)
+    expect(m('僭越ながら、乾杯の音頭を取らせていただきます')).toBe(true)
+    expect((await typed('お気持ちだけいただきます'))('お気持ちだけ頂きます')).toBe(true)
+    expect((await typed('見ていただけますか'))('見て頂けますか')).toBe(true)
+    expect((await typed('見ていただいて'))('見て頂いて')).toBe(true)
+    expect((await typed('山頂です'))('山いただきです')).toBe(false)
+  })
+
   it('a kana word with common homophones gets no kanji spelling unless pinned with senses:', async () => {
     expect((await typed('すきです'))('好きです')).toBe(false) // すき: 好き, 隙, 鋤 ...
     expect((await typed('すきです'))('隙です')).toBe(false)
@@ -132,14 +142,14 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     expect((await typed('こっちのほうがいい'))('こっちの方がいい')).toBe(true)
   })
 
-  it('いただく and いたす take 頂く and 致す (not the rare 戴く); after て they stay in kana', async () => {
+  it('いただく and いたす take 頂く and 致す (not the rare 戴く), also after て', async () => {
     expect((await typed('いただきます'))('頂きます')).toBe(true)
     expect((await typed('いただきます'))('戴きます')).toBe(false)
     expect((await typed('いただけますか'))('頂けますか')).toBe(true)
     expect((await typed('いたします'))('致します')).toBe(true)
     expect((await typed('失礼いたします'))('失礼致します')).toBe(true)
     expect((await typed('よろしくお願いいたします'))('宜しくお願い致します')).toBe(true)
-    expect((await typed('おしえていただけますか'))('教えて頂けますか')).toBe(false)
+    expect((await typed('おしえていただけますか'))('教えて頂けますか')).toBe(true) // いただく is exempt like くださる
   })
 
   it('full-width brackets in the typed answer are ignored', async () => {

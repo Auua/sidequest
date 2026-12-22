@@ -111,6 +111,9 @@ type Effect = { kind: 'entry'; entry: DictEntry } | { kind: 'pin'; key: string }
  */
 type TextCache = Map<string, { value: Token[] | CompiledAnswer; effects: Effect[] }>
 
+/** いただく (頂く) and its potential: written 頂 in typed answers even as a helper verb. */
+const ITADAKU = new Set(['いただく', 'いただける'])
+
 class TextCompiler {
   readonly dict: QuestDict = {}
   /** `senses:` keys that matched some token. */
@@ -227,14 +230,14 @@ class TextCompiler {
    * The entry whose other spellings the token may be typed in, when it is certain enough: the token is written with
    * kanji, pinned with `senses:`, an everyday verb in kana (`EVERYDAY_KANA_VERBS`), a kana function noun
    * (`FUNCTION_NOUNS`: ほう 方), いい (良い), or a kana word with no common homophone (`soleKanaEntry`). A kana verb
-   * after て／で gets none, nor does a helper verb other than the humble いたす (失礼いたします 失礼致します) and くださる (ください 下さい).
+   * after て／で gets none, nor does a helper verb other than the humble いたす (失礼いたします 失礼致します) くださる (ください 下さい) and いただく／いただける (いただきます 頂きます).
    */
   private spellingEntry(t: Token, lemma: string, prev: Token | undefined): string | undefined {
     if (KANJI.test(t.surface) || KANJI.test(t.base) || this.pinFor(t)) return t.dictId
     const l = hira(lemma)
     // A helper verb after て／で (〜てみる, 〜てくる, 〜ていく) is written in kana.
-    if (t.pos === '動詞' && l !== 'くださる' && (prev?.surface === 'て' || prev?.surface === 'で')) return undefined
-    if (t.pos === '動詞' && t.posDetail === '非自立' && l !== 'いたす' && l !== 'くださる') return undefined
+    if (t.pos === '動詞' && l !== 'くださる' && !ITADAKU.has(l) && (prev?.surface === 'て' || prev?.surface === 'で')) return undefined
+    if (t.pos === '動詞' && t.posDetail === '非自立' && l !== 'いたす' && l !== 'くださる' && !ITADAKU.has(l)) return undefined
     if (t.pos === '動詞' && Object.hasOwn(EVERYDAY_KANA_VERBS, l)) return EVERYDAY_KANA_VERBS[l]
     if (t.pos === '名詞' && t.posDetail === '非自立' && Object.hasOwn(FUNCTION_NOUNS, l)) return FUNCTION_NOUNS[l]!.id
     if (t.dictId === undefined) return undefined
