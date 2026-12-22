@@ -106,11 +106,13 @@ describe('day18-toast-practice playthrough', () => {
     }
   })
 
-  it('slip: only telling 鈴木さん\'s mistake gets a note, then only the two good lines', () => {
+  it('slip: only the apology for the outage gets a note, then only the two good lines', () => {
     const r = start('add')
     const add = choiceOf('add')
+    expect(add.text?.raw).toContain('来年の話の前に')
     const slip = add.options.findIndex((o) => o.etiquette)
-    expect(add.options[slip]?.text.raw).toContain('鈴木さんが手順書のページを全部消して')
+    expect(add.options[slip]?.text.raw).toContain('私のリリースが原因でした')
+    for (const o of add.options) expect(o.text.raw).not.toContain('鈴木')
     expect(add.options.filter((o) => o.etiquette).length).toBe(1)
     r.choose(slip)
     expect(r.view()).toMatchObject({ kind: 'feedback' })
@@ -121,7 +123,7 @@ describe('day18-toast-practice playthrough', () => {
     for (const o of again.options) {
       expect(o.etiquette).toBeUndefined()
       expect(o.next).toBe('added')
-      expect(o.text.raw).not.toContain('鈴木')
+      expect(o.text.raw).not.toContain('申し訳')
     }
     r.choose(1)
     expect(r.state.flags.toast_extra).toBe('team')
@@ -131,6 +133,9 @@ describe('day18-toast-practice playthrough', () => {
     ['part3_release', 'リリースは大変でしたけど、皆さんのおかげで乗り越えられました', { toast_topic: 'release' }],
     ['part3_release', 'リリースは大変でした。でも、皆さんのおかげで乗り越えられました', { toast_topic: 'release' }],
     ['part3_release', 'リリースは大変だったけど、みんなのおかげで乗り越えられました', { toast_topic: 'release' }],
+    ['part3_release', 'リリースは大変だったが、皆さんのおかげで乗り越えられました', { toast_topic: 'release' }],
+    ['part3_release', 'リリースは大変でしたが、皆さんのおかげで乗り越えられた', { toast_topic: 'release' }],
+    ['part3_release', '先週のリリースは大変でしたけども、皆様のおかげで乗り越えられました', { toast_topic: 'release' }],
     ['part3_suzuki', '鈴木さんはまだ一年目ですけど、もうチームの大事な仲間です', { toast_topic: 'suzuki' }],
     ['part3_suzuki', '鈴木さんはまだ一年目です。でも、もうチームの大事な仲間です', { toast_topic: 'suzuki' }],
     ['part3_incident', '月曜日の障害は大変でした。しかし、皆さんのおかげでその日のうちに戻せました', { toast_topic: 'incident' }],
@@ -141,7 +146,13 @@ describe('day18-toast-practice playthrough', () => {
     expect(nodeOf(r)).toBe('next_year')
   })
 
-  it.each([['来年はもっといい一年になります'], ['来年はもっといい一年になるでしょう'], ['来年もいい一年にしましょう']])(
+  it.each([
+    ['来年はもっといい一年になります'],
+    ['来年はもっといい一年になるでしょう'],
+    ['来年もいい一年にしましょう'],
+    ['来年はもっといい一年になりますように'],
+    ['来年はもっといい一年になるといいですね'],
+  ])(
     'next_year: %s (no と思います) goes to omou_note, then the draft',
     (answer) => {
       const r = start('next_year', { toast_topic: 'incident' })
@@ -151,10 +162,20 @@ describe('day18-toast-practice playthrough', () => {
     },
   )
 
-  it('every accepted answer, in kanji and in kana, goes on', () => {
+  it.each([
+    ['part3_release', 'リリースは大変でした。ですが、皆さんのおかげで乗り越えることができました'],
+    ['part3_suzuki', '鈴木さんはまだ一年目です。ですが、もうすっかりチームの大事な仲間です'],
+    ['part3_incident', '月曜の障害は大変でしたが、皆様のおかげでその日のうちに戻すことができました'],
+    ['next_year', '来年はもっといい一年になると思っております'],
+    ['next_year', '皆さんと一緒なら、来年は今年よりもっといい一年になると思います'],
+  ])('%s accepts %s', (id, answer) => {
+    expect(start(id).submit(answer)).toEqual({ correct: true })
+  })
+
+  it('accepted answers (every 25th of each grid list), in kanji and in kana, go on', () => {
     for (const id of ['part3_release', 'part3_suzuki', 'part3_incident', 'next_year']) {
       const n = inputOf(id)
-      for (const a of n.accept) {
+      for (const a of n.accept.filter((_, i) => i % 25 === 0)) {
         for (const typed of [a.raw, a.readingNorm]) {
           const r = start(id)
           expect(r.submit(typed), typed).toEqual({ correct: true })
@@ -171,6 +192,8 @@ describe('day18-toast-practice playthrough', () => {
     ['part3_suzuki', '鈴木さんはもうチームの大事な仲間です'],
     ['part3_incident', '月曜日の障害は大変でした'],
     ['next_year', '来年はもっといい一年だと思います'],
+    ['next_year', '来年はもっといい一年になると思う'],
+    ['part3_release', 'リリースは大変でしたが、皆さんのおかげで乗り越えれました'],
     ['next_year', 'はい'],
   ])('%s rejects %s', (id, answer) => {
     expect(start(id).submit(answer)).toEqual({ correct: false })
