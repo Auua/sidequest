@@ -21,3 +21,11 @@ Decided by the implementer (Claude).
 - Typed answers probed with the real JMdict (90 probes, f-m and m-f, /tmp/sidequest-day21-osoji-plan, not committed): 90/90 as intended after two fix rounds. Engine findings: なきゃ／なくちゃ are not expanded to なければ／なくては, so 買わなきゃ／買わなくちゃ are listed; typed digits (20枚) only match answers written with digits, so the digit forms sit next to the kanji ones; って書いてあった is listed beside と書いてあった. Added from misses: 新しいの買おう／新しいの要る (no particle), 新しいのがほしい, まだ使えるから大丈夫, 買わなくていい, 重曹かな／重曹じゃない／重曹だったと思う, 10枚入りを一つ, 二十枚入りを買おう.
 - validate warnings kept: "四十五リットル" (merged reading; not a JMdict headword) and the bare digits 5–100 in bags_q answers. None is a teach word.
 - Length: 26 nodes (≤30); 23 teach words, 22 on the main path (迷惑 only at wash_again).
+
+### Language review round 1 (Claude, Opus; task-19-review.md), decided 2026-12-22
+- I-1 applied: room note 細かい砂のような (土 read ど), 紙 pinned かみ (bags_q note), finish note 店で買って (行って read おこなって), balcony hints.ja 水道管に (was 水の管). Hint ruby dumped and checked.
+- I-2 applied: bags_q is a grid of counts 四枚–二十枚 and 二十五／三十／三十五／四十／五十／六十／七十／八十／百枚, bare and with あと／ゴミ袋は／ゴミ袋が, × endings incl. 要るかな／ぐらい要るかな, ぐらい必要です, ぐらい要ると思う, ぐらいあればいい, ぐらいで足りる, ほど; plus packs, たくさん, もっと要る. Digit duplicates removed (engine a81aeb8 matches typed digits to kanji counts).
+- I-3 applied: 買い替える／買い替えよう／…, 新しいのにする／しよう／替える／取り替える, 買わないといけない, ほしいな; gloves_skip adds これでいい, 直す／直そう／直して使う, テープで直そう. Hand-listed なきゃ／なくちゃ removed (engine expands them).
+- I-4 applied: だっけ／だったっけ, 確か重曹, が要るんだ／が必要なんだ, bare って forms, みたい／らしい, を買う／を買わないといけない (purchase cores now only after 重曹, M-8), polite と思います, がないとだめ.
+- M-1 applied (g-hitsuyou-iru: 必要なもの; 必要 scoped as a little more formal than 要る, also spoken; 必要ない set apart). M-2 今度の土曜日 (test updated). M-3 少ししか残っていない. M-4 plan hint 順番に; canon "in this order". M-5 etiquette: 規則で…いけない建物, plus 排水口がつまる. M-6 重曹じゃない dropped, 重曹じゃないかな added. M-7 ごみを三百キロも. M-8 trimmed (新しいのは必要, 記事によると…を買う, pack oddities). M-9 この二つは. M-10 dropped the second sentence of wash hints.ja.
+- Probes: the reviewer's 148 (/tmp/sidequest-day21-osoji-plan-review) give 147 as intended plus 重曹じゃない, now a deliberate miss (M-6); my 107 (/tmp/sidequest-day21-osoji-plan) all as intended; f-m and m-f identical.

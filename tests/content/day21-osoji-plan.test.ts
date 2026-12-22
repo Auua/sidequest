@@ -112,7 +112,7 @@ describe('day21-osoji-plan playthrough', () => {
     expect(textOf(quest, 'sink')).toContain('置いてある')
     expect(textOf(quest, 'kitchen_ok')).toContain('スーパーのどこに')
     for (const item of ['重曹', 'ゴム手袋', 'お風呂用の洗剤', 'ゴミ袋']) expect(textOf(quest, 'list')).toContain(item)
-    expect(textOf(quest, 'decide')).toContain('二十六日')
+    expect(textOf(quest, 'decide')).toContain('今度の土曜日、二十六日')
   })
 
   it.each([
@@ -120,6 +120,10 @@ describe('day21-osoji-plan playthrough', () => {
     ['kitchen_q', '重曹が必要です', 'kitchen_ok'],
     ['kitchen_q', 'じゅうそうがいる', 'kitchen_ok'],
     ['kitchen_q', '重曹を買わなきゃ', 'kitchen_ok'],
+    ['kitchen_q', '重曹だっけ', 'kitchen_ok'],
+    ['gloves_q', '買い替えよう', 'bath'],
+    ['bags_q', '十枚ぐらい要るかな', 'bags_ok'],
+    ['bags_q', '9枚', 'bags_ok'],
     ['kitchen_q', '洗剤', 'kitchen_soap'],
     ['kitchen_q', 'ゴム手袋', 'kitchen_gloves'],
     ['gloves_q', '新しいのを買わなきゃ', 'bath'],
