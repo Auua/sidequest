@@ -113,6 +113,17 @@ describe('matchAnswer final particles and contractions', () => {
   it('an accepted answer that ends in ね still matches exactly', () => {
     expect(matchAnswer('いいですね', [a('いいですね')])).toBe(true)
   })
+  it('drops a final だよ／だね／だよね', () => {
+    expect(matchAnswer('大丈夫だよ', [a('大丈夫')])).toBe(true)
+    expect(matchAnswer('楽しみだね', [a('楽しみ')])).toBe(true)
+    expect(matchAnswer('そうだよね', [a('そう')])).toBe(true)
+    expect(matchAnswer('雪だよ', [a('雪')])).toBe(true)
+    expect(matchAnswer('雪だよ', [a('雪だ')])).toBe(true)
+    expect(matchAnswer('雪だよ', [a('雪だよ')])).toBe(true)
+    expect(matchAnswer('雪だ', [a('雪')])).toBe(false)
+    expect(matchAnswer('雪だよ', [a('雨')])).toBe(false)
+    expect(matchAnswer('だよ', [a('')])).toBe(false)
+  })
   it('bare ね／よ／よね fail', () => {
     for (const s of ['ね', 'よ', 'よね', 'ねね']) expect(matchAnswer(s, [a('行く')])).toBe(false)
   })

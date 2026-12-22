@@ -115,9 +115,16 @@ function matchWithFillers(n: string, accepted: AcceptedAnswer[]): boolean {
 /** Sentence-final particles a learner may add (normalized input). な is left out: 食べるな is a different sentence. */
 const ENDINGS = ['よね', 'ね', 'よ']
 
-/** The input without one final ね／よ／よね; each one that applies, never leaving an empty remainder. */
+/** The input without one final ね／よ／よね (and the copula だ it leaves: 大丈夫だよ → 大丈夫); each one that applies, never leaving an empty remainder. */
 function withoutEnding(n: string): string[] {
-  return ENDINGS.filter((e) => n.endsWith(e) && n.length > e.length).map((e) => n.slice(0, -e.length))
+  const out: string[] = []
+  for (const e of ENDINGS) {
+    if (!n.endsWith(e) || n.length <= e.length) continue
+    const r = n.slice(0, -e.length)
+    out.push(r)
+    if (r.endsWith('だ') && r.length > 1) out.push(r.slice(0, -1))
+  }
+  return out
 }
 
 /** Spoken contractions and the full forms they stand for (normalized). A wrong expansion simply fails to match. */
@@ -151,7 +158,7 @@ function expandContractions(n: string): string[] {
 
 /**
  * Exact match first; when nothing matches, retry with leading fillers stripped (あ、 えっと、 じゃあ、 すみません、),
- * and with a long-vowel mark after hiragana dropped (お願いしまーす); then with one final ね／よ／よね dropped and
+ * and with a long-vowel mark after hiragana dropped (お願いしまーす); then with one final ね／よ／よね (and a copula だ before it) dropped and
  * spoken contractions expanded (てる, とく, ちゃう), each through the same filler retry. Only ever adds acceptances.
  */
 export function matchAnswer(input: string, accepted: AcceptedAnswer[]): boolean {
