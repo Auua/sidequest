@@ -1,0 +1,565 @@
+# Day 19, 夜 at 居酒屋「まるや」 by the station (Friday 18 December): the 忘年会. Party facts from docs/canon.md (day5, day16):
+# 19:00–21:00, 会費 4,000円 collected at the door by the 幹事 田中先輩; 部長 says a few words at 19時, then her 乾杯の挨拶
+# (about a minute). The day-18 cold spell lasts into tonight (news day18, canon); news day19: the busiest party night of
+# the year, izakaya by the station fully booked, an extra train after the last one.
+# Flow: arrival in the cold → 田中先輩 takes the fee; the trains home will be crowded (でしょう↘ model) → 部長's opening words
+#   (来年は、もっと忙しくなるでしょう) → toast_open (typed): the opener she tripped over twice yesterday, 僭越ながら、乾杯の
+#   音頭を取らせていただきます (and its natural variants) → her day-18 script: お疲れ様でした + the topic sentence per
+#   toast_topic (release | suzuki | incident; unset → release), then the extra line per toast_extra (thanks | team; unset →
+#   thanks) + 来年は、もっといい一年になると思います + 来年もよろしく + グラスをお持ちください。乾杯！ → 田中先輩: not one slip, とても良かった →
+#   pour_input (typed): 部長's glass is empty; she offers to pour (お注ぎします and family) → 部長 offers her hot sake;
+#   ここの熱燗は、とてもおいしい (とても model) → decline (typed, あまり target): お酒はあまり強くないので、ウーロン茶にします
+#   and family; plain polite declines are accepted too (部長's reply models あまり). Accepting a drink (いただきます／
+#   少しだけ) branches to drink_little, then rejoins → the 無礼講 trap: 部長 says anything goes tonight, even complaints;
+#   the etiquette slip is actually complaining about his 朝会; mureiko_again offers only the two good answers →
+#   suzuki_ask (typed, でしょう↘ target): 鈴木さん asks whether there is a second party; she guesses (たぶんあるでしょう).
+#   と思います／かもしれません／分かりません and the like are correct Japanese: they branch to deshou_note, then rejoin →
+#   田中先輩: yes, karaoke by the station → she goes along for a bit or heads home (flag nijikai) → the cold street.
+# Grammar: g-deshou (new note, vault "普通形でしょう (todennakoisyys)"), g-totemo-amari (new note, vault "とても・あまり
+#   (hyvin, ei kovin)"). Review: g-ga-s2 and g-to-omou (the toast lines, as drafted on day 18), g-noha-desu (toast_team).
+#   でしょう examples fit the party (帰りの電車は混むでしょう, 来年はもっと忙しくなるでしょう, 二次会もあるでしょう), never
+#   weather or someone already present.
+# Register: 部長 casual-polite to her (〜よ, 〜かな), です／ます in his opening words; 田中先輩 casual; 鈴木さん polite; the
+#   player です／ます, the toast in humble keigo (させていただきます, いたします).
+# Partner: none (all profiles, gender-neutral).
+# Relationships: buchou +1 (a good answer to the 無礼講 invitation).
+# Flags read: toast_topic (day16-speech-ask), toast_extra (day18-toast-practice). Flags later quests may read: nijikai =
+#   true (she went to the karaoke second party for a while) | false (she went home after the party; day19-after may use it).
+# New canon (docs/canon.md): she gives the toast without tripping; she pours for 部長; she declines a second drink (あまり強く
+#   ない) and has ウーロン茶 (or a little 熱燗 first); 部長 says it is 無礼講; the 二次会 is karaoke by the station, booked by
+#   田中先輩.
+# Etiquette point: 無礼講 — the boss lifts the formality for the night, but most people still keep basic respect; open
+#   complaints about the boss himself can be remembered (hedged).
+# validate warnings kept: 4,000円 (merged as in day5/day16) and the 1 in toast_open's hint have no JMdict entry; the
+#   readings are right (checked in the export). 会費 and 障害 warn because their pins are authored glosses (as in day5 and
+#   day15/day18). させる／せる (取らせていただきます in toast_open's note) have no entry of their own; the causative never links
+#   to 競る. 働ける (toast_team's hint, 働けた) is a potential form JMdict has no entry for. None is a teach word.
+id: day19-bonenkai
+title: 夜・忘年会
+review: unreviewed
+start: arrive
+readings:
+  乾杯: かんぱい
+  挨拶: あいさつ
+  忘年会: ぼうねんかい
+  僭越ながら: せんえつながら   # one JMdict expression (僭越ながら), as in day16/day18
+  音頭: おんど
+  取らせ: { reading: とらせ, base: 取る }
+  一年: いちねん
+  皆さん: みなさん
+  寒波: かんぱ
+  指先: ゆびさき
+  会費: かいひ
+  4,000円: よんせんえん   # kuromoji splits 4／,／000; merged as in day5-bonenkai-signup
+  終電: しゅうでん
+  臨時: りんじ
+  七時: しちじ
+  九時: くじ
+  立ち上がる: たちあがる
+  瓶: びん
+  両手: りょうて
+  熱燗: あつかん
+  注ぎ: { reading: つぎ, base: 注ぐ, baseReading: つぐ }   # お注ぎします: つぐ (pour a drink), not そそぐ
+  無礼講: ぶれいこう
+  不満: ふまん
+  遠慮: えんりょ
+  上機嫌: じょうきげん
+  朝会: ちょうかい
+  二次会: にじかい
+  予想: よそう
+  支え: { reading: ささえ, base: 支える }
+  乗り越え: { reading: のりこえ, base: 乗り越える }
+  戻せ: { reading: もどせ, base: 戻す }
+  頼り: たより
+  何でも: なんでも     # なにでも otherwise
+  一回: いっかい       # 一回も噛まなかった: いっかい, not いちかい
+  噛ま: { reading: かま, base: 噛む }
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  挨拶: { id: 1151120, sense: 2 }      # 乾杯の挨拶: "speech; address", not "greeting"
+  乗り越える: { id: 1354770, sense: 2 }   # "to get through", not "to climb over"
+  障害: { gloss: "fault; failure; outage (of a computer system)" }   # as in day15/day18
+  会費: { gloss: "fee (for a party or meeting); membership fee" }   # as in day5: JMdict has only "membership fee"
+  臨時: { id: 1555610, sense: 2 }       # 臨時の電車: "special; extra", not "temporary"
+  にぎやか: { id: 1463480, sense: 2 }   # 店の中はにぎやか: "lively (party, voices)"
+  噛む: { id: 1209240, sense: 3 }       # 一回も噛まなかった: "to fumble one's words", not "to bite"
+nodes:
+  arrive:
+    type: line
+    text: 金曜日の夜、七時少し前。寒波は今夜も続いていて、駅からまるやまでの短い道でも、指先が冷たくなった。店の中は暖かくて、とてもにぎやかだ。
+    source: authored
+    hints:
+      ja: 金曜日の夜です。今日もとても寒くて、少し歩いただけで手が冷たくなりました。居酒屋の中は暖かくて、人がたくさんいます。
+      note: 「寒波」＝とても冷たい空気が来て、寒い日が続くこと。「指先」＝指のいちばん先。「にぎやか」＝人や声が多くて、元気な様子。
+      en: Friday night, a little before seven. The cold spell is still going on tonight; even on the short walk from the station to Maruya, my fingertips got cold. Inside, the place is warm and very lively.
+    teach: { words: [寒波, 指先, にぎやか] }
+    next: tanaka_fee
+
+  tanaka_fee:
+    type: line
+    speaker: tanaka
+    text: '{player}さん、お疲れ様！ 会費の4,000円、先にもらうね。……今夜は駅前のどの店も忘年会でいっぱいだから、帰りの電車は混むでしょうね。終電のあとに、臨時の電車も出るらしいよ。'
+    source: authored
+    hints:
+      ja: 田中さんが、飲み会のお金をもらっています。今日は飲み会がとても多いので、帰りの電車には人がたくさん乗っていると思っています。
+      note: 「混むでしょう」＝たぶん混む、という予想（普通形＋でしょう）。「臨時」＝いつもはないけれど、その時だけ特別にあること。「終電」＝その日の最後の電車。
+      en: Good work today! I'll take the 4,000-yen fee first. ...Every place by the station is full of year-end parties tonight, so the trains home will probably be crowded. I hear there's even an extra train after the last one.
+    teach: { words: [会費, 臨時], grammar: [g-deshou] }
+    next: buchou_open
+
+  buchou_open:
+    type: line
+    speaker: yamamoto
+    text: 皆さん、今年一年、お疲れ様でした。今年は、いろいろなことがありました。来年は、もっと忙しくなるでしょう。でも、このチームなら大丈夫だと思います。……では、乾杯の挨拶を、{player}さんにお願いします。
+    source: authored
+    hints:
+      ja: 部長が、最初に短く話しています。来年はたぶん今年より忙しいけれど、このチームなら心配ない、と言っています。そのあと、{player}さんの番です。
+      note: 「忙しくなるでしょう」＝たぶん忙しくなる、という部長の予想。「〜でしょう」は、挨拶やスピーチでよく使う、少し改まった言い方。
+      en: Everyone, thank you for all your hard work this year. A lot happened this year. Next year will probably be even busier. But with this team, I'm sure we'll be fine. ...Now, for the toast, I'll hand over to you.
+    teach: { grammar: [g-deshou] }
+    next: toast_open
+
+  # The opener she tripped over twice on day 18. Variants with 私が, ご挨拶, 僭越ではございますが, and without 僭越ながら are
+  # all natural openers and go on. Starting straight with part 2 (皆さん、お疲れ様でした) skips the opener the narration asks
+  # for and is a miss; the hints give the line.
+  toast_open:
+    type: input
+    text: みんなの目が、こちらを向いた。グラスを持って、立ち上がる。昨日、二回も噛んだ最初の一言だ。「せんえつながら……」。ゆっくり言おう。
+    source: authored
+    hints:
+      ja: メモの1番を言いましょう。「僭越ながら、乾杯の音頭を取らせていただきます」。
+      note: 「僭越ながら」＝「私のような者が、失礼ですが」という、へりくだった前置き。「音頭を取る」＝みんなの先に立って合図をする。「取らせていただきます」＝「取ります」のとてもていねいな言い方。
+      en: Everyone's eyes turn to me. I pick up my glass and stand up. It's the opening line I fumbled twice yesterday. "Sen'etsu nagara..." I'll say it slowly.
+    teach: { words: [立ち上がる] }
+    accept:
+      - prefix: ['', 皆さん、, 部長、ありがとうございます。, 失礼いたします。]
+        core:
+          - 僭越ながら、乾杯の音頭を取らせていただきます
+          - 僭越ながら、私が乾杯の音頭を取らせていただきます
+          - 僭越ながら、乾杯の音頭を取らせていただきます。よろしくお願いします
+          - 僭越ながら、乾杯の音頭を取らせていただきます。よろしくお願いいたします
+          - 僭越ながら、乾杯の音頭を務めさせていただきます
+          - 僭越ではございますが、乾杯の音頭を取らせていただきます
+          - 僭越ではありますが、乾杯の音頭を取らせていただきます
+          - 僭越ながら、乾杯のご挨拶をさせていただきます
+          - 僭越ながら、乾杯の挨拶をさせていただきます
+          - 僭越ながら、一言ご挨拶させていただきます
+          - 僭越ながら、一言ご挨拶をさせていただきます
+          - 乾杯の音頭を取らせていただきます
+          - 私が乾杯の音頭を取らせていただきます
+          - 乾杯のご挨拶をさせていただきます
+          - 僭越ながら、乾杯の音頭を取らせて頂きます   # kanji 頂く is not matched from いただく (probe)
+          - 乾杯の音頭を取らせて頂きます
+    next: topic_check
+
+  # The toast follows toast_topic (day16-speech-ask); every day-16 path sets it, a save without it gets the release.
+  topic_check:
+    type: branch
+    if: { flag: toast_topic, equals: suzuki }
+    then: toast_suzuki
+    else: topic_check2
+
+  topic_check2:
+    type: branch
+    if: { flag: toast_topic, equals: incident }
+    then: toast_incident
+    else: toast_release
+
+  # Her day-18 final script, word for word and in its order (docs/canon.md "Day 18 toast practice"): part 2 + the topic
+  # sentence here; the toast_extra line, 来年は…と思います, part 4 and part 5 in toast_thanks / toast_team.
+  toast_release:
+    type: line
+    text: 「皆さん、今年一年、お疲れ様でした。先週のリリースは大変でしたが、皆さんのおかげで乗り越えられました。」
+    source: authored
+    hints:
+      ja: 一年のお礼を言って、先週の大きな仕事のことを話しています。大変だったけれど、みんなのおかげでうまくいきました。
+      note: 「〜でしたが、〜」＝大変なことを先に、いいことを後に言う、挨拶らしい形。「乗り越えられました」＝「乗り越える」の可能形の過去。
+      en: '"Everyone, thank you for all your hard work this year. Last week''s release was tough, but thanks to all of you, we got through it."'
+    teach: { grammar: [g-ga-s2] }
+    next: extra_check
+
+  toast_suzuki:
+    type: line
+    text: 「皆さん、今年一年、お疲れ様でした。鈴木さんはまだ一年目ですが、もうチームの大事な仲間です。」
+    source: authored
+    hints:
+      ja: 一年のお礼を言って、新しく入った鈴木さんのことを話しています。まだ新人だけれど、もうチームに必要な人です。
+      note: 「〜ですが、〜」＝前と後ろで違うことを言う「が」。「仲間」＝一緒に何かをする人たち。
+      en: '"Everyone, thank you for all your hard work this year. Suzuki-san is still in his first year, but he''s already an important member of the team."'
+    teach: { grammar: [g-ga-s2] }
+    next: extra_check
+
+  toast_incident:
+    type: line
+    text: 「皆さん、今年一年、お疲れ様でした。月曜日の障害は大変でしたが、皆さんのおかげで、その日のうちに戻せました。」
+    source: authored
+    hints:
+      ja: 一年のお礼を言って、月曜日のシステムの問題のことを話しています。大変だったけれど、みんなのおかげで、すぐに元に戻せました。
+      note: 「〜でしたが、〜」＝大変なことを先に、いいことを後に言う形。「その日のうちに」＝その日が終わる前に。「戻せました」＝「戻す」の可能形の過去。
+      en: '"Everyone, thank you for all your hard work this year. Monday''s outage was tough, but thanks to all of you, we got things back the same day."'
+    teach: { grammar: [g-ga-s2] }
+    next: extra_check
+
+  # The extra line follows toast_extra (day18-toast-practice); unset → thanks.
+  extra_check:
+    type: branch
+    if: { flag: toast_extra, equals: team }
+    then: toast_team
+    else: toast_thanks
+
+  toast_thanks:
+    type: line
+    text: 「いつも支えていただいて、本当にありがとうございます。来年は、もっといい一年になると思います。来年もよろしくお願いいたします。それでは、グラスをお持ちください。……乾杯！」
+    source: authored
+    hints:
+      ja: いつも助けてくれる皆さんに、お礼を言っています。最後に「乾杯」と言って、みんなでグラスを上げます。
+      note: 「支えていただいて」＝「支えてもらって」のていねいな言い方。「支える」＝困らないように、助ける。「お持ちください」＝「持ってください」のていねいな言い方。
+      en: '"Thank you so much for always supporting me. I think next year will be an even better year. I look forward to working with you again next year. Now, please raise your glasses. ...Cheers!"'
+    teach: { words: [支える, 乾杯], grammar: [g-to-omou] }
+    next: cheers
+
+  toast_team:
+    type: line
+    text: 「毎日楽しく仕事ができたのは、このチームのおかげです。来年は、もっといい一年になると思います。来年もよろしくお願いいたします。それでは、グラスをお持ちください。……乾杯！」
+    source: authored
+    hints:
+      ja: 毎日楽しく働けたのは、このチームの皆さんがいたからです、と言っています。最後に「乾杯」と言って、みんなでグラスを上げます。
+      note: 「〜のは、〜のおかげです」＝いいことの理由を、あとで言う形。「お持ちください」＝「持ってください」のていねいな言い方。
+      en: '"The reason I could enjoy my work every day is this team. I think next year will be an even better year. I look forward to working with you again next year. Now, please raise your glasses. ...Cheers!"'
+    teach: { words: [乾杯], grammar: [g-noha-desu, g-to-omou] }
+    next: cheers
+
+  cheers:
+    type: line
+    speaker: tanaka
+    text: 乾杯！……{player}さん、お疲れ！ 一回も噛まなかったね。短くて、とても良かったよ。部長も、うれしそうだったし。
+    source: authored
+    hints:
+      ja: 田中さんがほめています。言い間違えないで、短く上手に話せました。部長も喜んでいました。
+      note: 「噛まなかった」＝話す時に、言葉がつかえなかった。「とても良かった」＝「とても」は、程度が大きいことを言う。
+      en: Cheers! ...Good job! You didn't stumble even once. It was short and really good. The department head looked pleased, too.
+    teach: { words: [噛む], grammar: [g-totemo-amari] }
+    next: pour_input
+
+  # Offering to pour: お注ぎします and its family; ビールはいかがですか／どうぞ are what people say holding the bottle, too.
+  pour_input:
+    type: input
+    text: 料理が運ばれてきて、しばらくすると、隣の部長のグラスが空になっていた。ビールの瓶を両手で持って、部長に声をかけよう。
+    source: authored
+    hints:
+      ja: 部長のグラスにビールを入れてあげましょう。「部長、お注ぎします」と言います。
+      note: 「お注ぎします」＝「注ぎます」の謙譲語（お＋ます形の語幹＋します）。「注ぐ（つぐ）」＝飲み物をグラスなどに入れる。上の人のグラスが空いたら、注ぐ人が多いです。
+      en: The food arrives, and after a while, the department head's glass next to me is empty. I'll pick up the bottle of beer with both hands and say something to him.
+    teach: { words: [瓶, 両手] }
+    accept:
+      - prefix: ['', 部長、, 部長、どうぞ。, 部長、グラスが空いていますね。, 部長、ビールでいいですか。]
+        core:
+          - お注ぎします
+          - お注ぎしましょうか
+          - お注ぎいたします
+          - 注ぎます
+          - 注ぎましょうか
+          - ビールをお注ぎします
+          - ビールをお注ぎしましょうか
+          - ビール、お注ぎします
+          - ビール、注ぎましょうか
+          - ビールを注ぎましょうか
+          - お酌します
+          - お酌しましょうか
+          - ビールはいかがですか
+          - ビールをどうぞ
+          - もう一杯いかがですか
+          - もう一杯どうぞ
+      - prefix: ['', 部長、]
+        core: [どうぞ, ビールをどうぞ, ビールどうぞ, どうぞ、ビールです]
+    next: buchou_pours
+
+  buchou_pours:
+    type: line
+    speaker: yamamoto
+    text: おっ、ありがとう。……{player}さんのグラスも、もう空だね。もう一杯どう？ 今夜は寒いから、熱燗もいいよ。ここの熱燗は、とてもおいしいんだ。
+    source: authored
+    hints:
+      ja: 部長が「ありがとう」と言って、今度は{player}さんにお酒をすすめています。寒い夜なので、温かい日本酒がおいしいそうです。
+      note: 「熱燗」＝温めた日本酒。「とてもおいしい」＝「とても」は、程度が大きいことを言う。「どう？」＝「いかがですか」のくだけた言い方。
+      en: Oh, thanks. ...Your glass is empty too. How about another? It's cold tonight, so hot sake is nice too. The hot sake here is really good.
+    teach: { words: [熱燗], grammar: [g-totemo-amari] }
+    next: decline
+
+  # The あまり target: a reason with あまり + the polite decline. Plain polite declines without あまり (もう結構です, お酒は
+  # 弱いので) are realistic and go on too: buchou_ok models あまり. Bare 大丈夫です／いいです are ambiguous after an offer and
+  # are in neither list. Accepting a drink (いただきます, 少しだけ) is correct Japanese: it branches to drink_little.
+  decline:
+    type: input
+    text: ビールは、もう二杯飲んだ。お酒は、あまり強くない。部長に、ていねいに断ろう。
+    source: authored
+    hints:
+      ja: 「あまり〜ない」を使って、もう飲めないことを言いましょう。「お酒はあまり強くないので、ウーロン茶にします」。
+      note: 「あまり強くない」＝少ししか飲めない（あまり＋否定の形）。「〜ので、〜にします」＝理由を言ってから、代わりのものを言う。「断る」＝「いいえ」と言って、受けない。
+      en: I've already had two glasses of beer. I'm not much of a drinker. I'll politely decline.
+    teach: { words: [断る], grammar: [g-totemo-amari] }
+    accept:
+      - prefix:
+          - お酒はあまり強くないので、
+          - あまり強くないので、
+          - お酒にあまり強くないので、
+          - お酒はあまり飲めないので、
+          - あまり飲めないので、
+          - 私はあまり飲めないので、
+          - 私はお酒があまり強くないので、
+          - お酒はあまり得意ではないので、
+          - お酒あまり強くないので、
+          - お酒あまり飲めないので、
+          - あんまり強くないので、
+          - あんまり飲めないので、
+          - お酒はあんまり強くないので、
+          - お酒はあんまり飲めないので、
+          - お酒はあまり得意じゃないので、
+          - すみません、お酒はあまり強くないので、
+          - すみません、あまり強くないので、
+          - すみません、お酒はあまり飲めないので、
+          - すみません、あまり飲めないので、
+          - ありがとうございます。でも、お酒はあまり強くないので、
+          - ありがとうございます。でも、あまり強くないので、
+          - ありがとうございます。でも、お酒はあまり飲めないので、
+          - ありがとうございます。でも、あまり飲めないので、
+          - ありがとうございます。すみません、あまり飲めないので、
+        core:
+          - ウーロン茶にします
+          - ウーロン茶をお願いします
+          - ウーロン茶でお願いします
+          - ウーロン茶をいただきます
+          - ソフトドリンクにします
+          - お水をお願いします
+          - 遠慮しておきます
+          - 今日はもう大丈夫です
+          - もう大丈夫です
+          - もう結構です
+          - 結構です
+          - 今日はこのくらいにしておきます
+          - 今日はやめておきます
+          # The engine expands とく／といて／といた but not ときます (probe): the spoken forms are listed until it does.
+          - 遠慮しときます
+          - 今日はこのくらいにしときます
+          - 今日はやめときます
+      - prefix: ['', すみません、, ありがとうございます。でも、, ありがとうございます。すみません、]
+        core:
+          - お酒はあまり強くないんです
+          - あまり強くないんです
+          - お酒はあまり強くありません
+          - あまり強くありません
+          - お酒はあまり飲めないんです
+          - あまり飲めないんです
+          - お酒はあまり飲めません
+          - あまり飲めません
+          - もうあまり飲めません
+          - お酒はあまり得意じゃないんです
+          - お酒はあまり得意ではありません
+          - あんまり飲めないんです
+          - お酒はあんまり強くないんです
+          - お酒あまり強くないんです
+      - prefix: ['', すみません、, ありがとうございます。でも、, ありがとうございます。すみません、]
+        core:
+          - もう結構です
+          - 今日はもう大丈夫です
+          - もう大丈夫です
+          - 遠慮しておきます
+          - 今日はやめておきます
+          - 遠慮しときます
+          - 今日はやめときます
+          - ウーロン茶にします
+          - ウーロン茶をお願いします
+          - お酒は弱いので、ウーロン茶にします
+          - お酒は弱いんです
+          - お酒が弱いんです
+          - お酒弱いんです
+          - お酒は苦手なんです
+          - お酒は苦手なので、ウーロン茶にします
+          - もう飲めません
+    next: buchou_ok
+    branches:
+      - accept:
+          - prefix: ['', ありがとうございます。, ありがとうございます、]
+            core: [いただきます, 少しだけいただきます, 少しいただきます, 一杯だけいただきます, お願いします, 少しだけお願いします, 熱燗をお願いします, 熱燗をいただきます, 少しだけ]
+          - prefix: [あまり強くないので、, お酒はあまり強くないので、, あまり飲めないので、, お酒はあまり飲めないので、]
+            core: [少しだけいただきます, 少しだけお願いします, 一杯だけいただきます]
+        next: drink_little
+
+  drink_little:
+    type: line
+    text: 少しだけ、熱燗をいただいた。体が、とても温まる。でも、お酒はあまり強くないから、このあとはウーロン茶にしよう。
+    source: authored
+    hints:
+      ja: 温かい日本酒を少し飲みました。体が温かくなりました。でも、たくさんは飲めないので、次はお茶にします。
+      note: 「いただいた」＝「もらった」「飲んだ」のていねいな言い方。「あまり強くない」＝たくさんは飲めない。
+      en: I had just a little hot sake. It really warms me up. But I'm not much of a drinker, so after this I'll have oolong tea.
+    teach: { grammar: [g-totemo-amari] }
+    next: mureiko
+
+  buchou_ok:
+    type: line
+    speaker: yamamoto
+    text: そうか、あまり飲めないんだね。無理しなくていいよ。すみません、ウーロン茶を一つ！
+    source: authored
+    hints:
+      ja: 部長は、{player}さんがたくさん飲めないことがわかりました。飲まなくてもいい、と言って、お店の人にお茶を頼みました。
+      note: 「あまり飲めない」＝少ししか飲めない。「無理しなくていい」＝がんばってしなくてもいい。
+      en: I see, you can't drink much. Don't push yourself. Excuse me, one oolong tea, please!
+    teach: { grammar: [g-totemo-amari] }
+    next: mureiko
+
+  mureiko:
+    type: line
+    speaker: yamamoto
+    text: いやあ、今年はみんな、本当によく頑張ってくれた。今日は無礼講だから、何でも言っていいよ。{player}さんも、来年やってみたいことでも、仕事の不満でも、遠慮しないで。
+    source: authored
+    hints:
+      ja: 部長はとても楽しそうです。今日は上の人も下の人も関係ないから、言いたいことを自由に言っていい、と言っています。
+      note: 「無礼講」＝その日だけ、上下の関係を気にしないで楽しむ会。「不満」＝よくないと思っている気持ち。「遠慮しないで」＝気をつかわないで。
+      en: Well, everyone really worked hard this year. Tonight there's no rank, so say anything you like. You too, don't hold back, whether it's something you'd like to try next year or a complaint about work.
+    teach: { words: [無礼講, 不満, 遠慮] }
+    next: mureiko_choice
+
+  mureiko_choice:
+    type: choice
+    text: 部長は、すっかり上機嫌だ。何と言おう。
+    source: authored
+    hints:
+      ja: 「何でも言っていい」と言われても、上の人には、ていねいに話すのが安心です。
+      note: 「上機嫌」＝とても機嫌がいい様子。「無礼講」と言われても、上の人への気づかいは、ある程度残す人が多いです。
+      en: The department head is in a great mood. What should I say?
+    teach: { words: [上機嫌] }
+    options:
+      - text: ありがとうございます。来年は、テストの自動化をやってみたいです。月曜日のようなことが、もう起きないように。
+        en: Thank you. Next year I'd like to try automating the tests, so that something like Monday never happens again.
+        next: buchou_reply
+        effects: { relationships: { buchou: 1 } }
+      - text: 今年は、部長にたくさん助けていただきました。来年も、ご指導よろしくお願いします。
+        en: You helped me a lot this year. I hope you'll keep guiding me next year too.
+        next: buchou_reply
+        effects: { relationships: { buchou: 1 } }
+      - text: じゃあ、言っちゃいますね。部長の朝会、いつもちょっと長すぎますよ！
+        en: Well then, I'll just say it. Your morning meetings always run a bit long!
+        next: mureiko_again
+        etiquette:
+          ja: 「無礼講」は、その夜だけ上下の関係をゆるめよう、という意味です。でも、実際には、上の人への基本的な礼儀は残す人が多いです。上の人本人への不満をそのまま言うと、冗談のつもりでも、あとまで覚えられてしまうことがあります。
+          en: 無礼講 means the boss relaxes the rank for the night. In practice, though, most people still keep basic respect toward superiors. Complaining openly about the boss himself, even as a joke, can be remembered long after the party.
+
+  mureiko_again:
+    type: choice
+    text: 部長の笑顔が、少し固くなった。……言い直そう。
+    source: authored
+    hints:
+      ja: 不満ではなく、来年のことや、お礼を言いましょう。
+      note: 「言い直す」＝もう一度、違う言い方で言う。
+      en: The department head's smile stiffens a little. ...I'll put it another way.
+    options:
+      - text: すみません、冗談です。来年は、テストの自動化をやってみたいです。月曜日のようなことが、もう起きないように。
+        en: Sorry, just joking. Next year I'd like to try automating the tests, so that something like Monday never happens again.
+        next: buchou_reply
+      - text: すみません、冗談です。今年は、部長にたくさん助けていただきました。来年も、ご指導よろしくお願いします。
+        en: Sorry, just joking. You helped me a lot this year. I hope you'll keep guiding me next year too.
+        next: buchou_reply
+
+  buchou_reply:
+    type: line
+    speaker: yamamoto
+    text: うん、ありがとう。来年も、頼りにしているよ。
+    source: authored
+    hints:
+      ja: 部長はうれしそうです。来年も{player}さんに期待している、と言っています。
+      note: 「頼りにする」＝この人なら大丈夫だと思って、任せる。
+      en: Mm, thank you. I'm counting on you next year too.
+    teach: { words: [頼り] }
+    next: suzuki_ask
+
+  # The でしょう（↘） target: she doesn't know, so she guesses. と思います／かもしれません／分かりません／聞いてみましょう are
+  # correct Japanese and branch to deshou_note. だろう (plain でしょう) is the same pattern and goes on.
+  suzuki_ask:
+    type: input
+    speaker: suzuki
+    text: 先輩、もうすぐ九時ですね。忘年会のあとって、二次会もあるんでしょうか。
+    source: authored
+    hints:
+      ja: 鈴木さんは、このあとにもう一つ飲み会があるか、聞いています。はっきり分からないので、「たぶん、あるでしょう」と答えましょう。
+      note: 「二次会」＝最初の会のあとに、場所を変えてする二つめの会。はっきり分からないことは「たぶん〜でしょう」と予想で言えます。
+      en: It's almost nine. Is there a second party after the year-end party?
+    teach: { words: [二次会] }
+    accept:
+      - prefix: ['', たぶん、, きっと、, 毎年, たぶん毎年, 今年も, たぶん今年も]
+        core: [あるでしょう, 二次会もあるでしょう, 二次会はあるでしょう, あるだろう, 二次会もあるだろう]
+      - prefix: [たぶんあるでしょう。, あるでしょう。, たぶん二次会もあるでしょう。, きっとあるでしょう。]
+        core: [田中先輩に聞いてみましょう, 田中先輩に聞いてみます, 田中さんに聞いてみましょう, 幹事の田中先輩に聞いてみましょう, 田中先輩が知っていると思います]
+    next: tanaka_nijikai
+    branches:
+      - accept:
+          - prefix: ['', たぶん、, きっと、, 毎年, たぶん毎年, 今年も]
+            core: [あると思います, あると思う, あります, あるかもしれません, あるかも, あるんじゃないかな, あるんじゃないでしょうか, あるんじゃないですか]
+          - prefix: ['', すみません、, 私も]
+            core: [分かりません, 分からないです, 知りません, 分かりません。田中先輩に聞いてみましょう, 田中先輩に聞いてみましょう, 田中先輩に聞いてみます, 田中さんに聞いてみましょう, どうでしょう]
+        next: deshou_note
+
+  deshou_note:
+    type: line
+    text: はっきり分からない時は、「たぶん、あるでしょう」と、予想で答えることもできる。そう思っていると、田中先輩がこちらを向いた。
+    source: authored
+    hints:
+      ja: 分からないことは、「たぶん〜でしょう」と言うことができます。
+      note: 「予想」＝これからどうなるか、前もって考えること。「〜でしょう（↘）」は、自分の予想を言う形。
+      en: When you don't know for sure, you can also answer with a guess, "there probably is." Just then, Tanaka-senpai turns to us.
+    teach: { words: [予想], grammar: [g-deshou] }
+    next: tanaka_nijikai
+
+  tanaka_nijikai:
+    type: line
+    speaker: tanaka
+    text: 二次会？ あるよ！ 駅前のカラオケ、もう予約してあるんだ。{player}さんも行く？ でも、今夜は寒いし、電車も混むから、無理しないでね。
+    source: authored
+    hints:
+      ja: 二次会はあります。田中さんが駅の近くのカラオケを予約しました。でも、寒いし電車も混むので、帰ってもいいそうです。
+      note: 「予約してある」＝もう予約した、その結果が今も続いている（〜てある）。「無理しないで」＝がんばりすぎないで。
+      en: A second party? Sure! I've already booked the karaoke place by the station. Are you coming too? But it's cold tonight and the trains will be crowded, so don't push yourself.
+    next: nijikai_choice
+
+  nijikai_choice:
+    type: choice
+    text: 二次会か……。どうしよう。
+    source: authored
+    hints:
+      ja: 二次会に行くか、帰るか、決めましょう。どちらでも大丈夫です。
+      note: 帰る時は「お先に失礼します」と言うことが多いです。
+      en: A second party... What shall I do?
+    options:
+      - text: じゃあ、少しだけ行きます。
+        en: Then I'll come along for a little while.
+        next: close_go
+        effects: { flags: { nijikai: true } }
+      - text: 今日は、これで失礼します。お先に失礼します。
+        en: I'll call it a night here. Excuse me for leaving first.
+        next: close_home
+        effects: { flags: { nijikai: false } }
+
+  close_go:
+    type: line
+    text: 外に出ると、冷たい風が顔に当たった。寒い。でも、挨拶が終わって、心はとても軽い。みんなと一緒に、駅前のカラオケへ歩いた。
+    source: authored
+    hints:
+      ja: 店の外はとても寒いです。でも、乾杯の挨拶が終わったので、気持ちが楽です。みんなでカラオケに行きます。
+      note: 「心が軽い」＝心配がなくなって、気持ちが楽な様子。
+      en: Outside, the cold wind hits my face. It's cold. But the toast is over, and my heart feels very light. I walk with everyone to the karaoke place by the station.
+    teach: { words: [軽い] }
+    next: done
+
+  close_home:
+    type: line
+    text: 外に出ると、冷たい風が顔に当たった。駅のホームは、田中先輩の言ったとおり、人でいっぱいだ。寒い。でも、挨拶が終わって、心はとても軽い。
+    source: authored
+    hints:
+      ja: 店の外はとても寒いです。駅には人がたくさんいます。でも、乾杯の挨拶が終わったので、気持ちが楽です。
+      note: 「〜の言ったとおり」＝〜が言ったのと同じように。「心が軽い」＝心配がなくなって、気持ちが楽な様子。
+      en: Outside, the cold wind hits my face. Just as Tanaka-senpai said, the station platform is packed. It's cold. But the toast is over, and my heart feels very light.
+    teach: { words: [軽い] }
+    next: done
+
+  done:
+    type: end
