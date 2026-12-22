@@ -114,6 +114,8 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     expect(what('なにを買いますか')).toBe(true)
     expect(what('何を買いますか')).toBe(true)
     expect(what('なんを買いますか')).toBe(false)
+    expect((await typed('何もないです'))('なんもないです')).toBe(true) // colloquial なんも
+    expect((await typed('何線に乗るの'))('なんせんに乗るの')).toBe(false)
   })
 
   it('kanji numerals also take digits and kana', async () => {
@@ -164,7 +166,7 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     expect(hashi('箸です')).toBe(false)
   })
 
-  it('skips an uncommon kanji form that is the common spelling of another word', async () => {
+  it('skips the listed wrong-word kanji forms (甘い for うまい, 臭い for におい)', async () => {
     const umaku = await typed('うまく言えた')
     expect(umaku('上手く言えた')).toBe(true)
     expect(umaku('甘く言えた')).toBe(false)
@@ -172,6 +174,12 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     expect(nioi('シナモンのいいにおいがします')).toBe(true)
     expect(nioi('シナモンのいい臭いがします')).toBe(false)
     expect((await typed('ほかにありますか'))('他にありますか')).toBe(true)
+    // only the listed wrong-word forms: real spellings still match
+    expect((await typed('熱があって体がだるいです'))('熱があって身体がだるいです')).toBe(true)
+    expect((await typed('来年はもっといい年になります'))('来年はもっといい歳になります')).toBe(true)
+    expect((await typed('税込みで330円です'))('税込で330円です')).toBe(true)
+    expect((await typed('着払いでお願いします'))('着払でお願いします')).toBe(true)
+    expect((await typed('定時で上がる'))('定時で上る')).toBe(false)
   })
 
   it('does not accept a different word with the same reading', async () => {

@@ -121,8 +121,8 @@ const SPOKEN_READINGS: [string, string, string][] = [
 
 /** Particles 何 may be read なに before (何を, 何が, 何か); なに is also fine at the end. */
 const NANI_BEFORE = new Set(['を', 'が', 'も', 'に', 'か', 'へ'])
-/** What 何 may be read なん before (何だ, 何で, 何です, 何でも, 何でしょう, 何の, 何なの, 何て, 何って, 何か); also any と (何と, 何という, 何とか). */
-const NAN_BEFORE = new Set(['だ', 'で', 'です', 'でも', 'でしょ', 'の', 'な', 'て', 'って', 'か'])
+/** What 何 may be read なん before (何だ, 何で, 何です, 何でも, 何でしょう, 何の, 何なの, 何て, 何って, 何か, colloquial 何も なんも); also any と (何と, 何という, 何とか). */
+const NAN_BEFORE = new Set(['だ', 'で', 'です', 'でも', 'でしょ', 'の', 'な', 'て', 'って', 'か', 'も'])
 
 /**
  * Whether 何 read `to` fits before the next token: never before a counter (何日 なんにち, not なににち); なん before
