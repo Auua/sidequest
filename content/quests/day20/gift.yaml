@@ -1,0 +1,528 @@
+# Day 20, 昼 at 駅前の商店街 (Saturday 19 December; away: station-shops): choosing a Christmas present.
+# All profiles (ledger ruling): on f-m the present is for ハルト (node variants with when: { player: female, partner: male });
+#   on every other profile it is for 母, to hand over when the player goes home at the end of the year. Romance stays f-m.
+# Canon before today (docs/canon.md "Day 19 after (f-m)"): her Saturday shopping is a secret; ハルト guessed it is his present
+#   (one option named 駅前の商店街). Day 18 cold spell; day 20 news: the Christmas market opens in 中央公園 today.
+# Flow: arrive at the busy shopping street → she has looked round many shops and can't decide → 考えれば考えるほどわからなく
+#   なる (tatoeba:898202, the Vば〜ほど model) → gloves in a small shop window; the recipient always says their hands are cold →
+#   greet (etiquette: answering the clerk in blunt casual speech is the slip; greet_again offers only the two polite replies,
+#   both 〜んですが openers) → ask_kind (typed target): どんな手袋がよろしいですか？ → 暖かければ暖かいほどいいです; a plain
+#   wish (暖かいのがいいです…) is correct Japanese and branches to clerk_plain, where the clerk models the target, then rejoins →
+#   show_two: black leather lined with wool 6,800円 / grey wool 3,500円 → the wool tag says 「スマホ対応」 → ask_tag (typed,
+#   〜と書いてあります review): what does it mean? → tag_answer (〜という意味です) → pick (flag gift_item) → leather_note
+#   (使えば使うほど、手になじみます) / wool_note → wrap (typed): お願いします, or no wrapping (branch → no_wrap) → ribbon (choice)
+#   → pay_how (typed): カードで／現金で… → thanks → outside: 近づけば近づくほど、渡す日が楽しみになる → end.
+# Grammar: g-ba-hodo (new note, vault "Vば〜ほど (mita enemman, sita)"): think (tatoeba), clerk_plain, leather_note, outside;
+#   her typed 暖かければ暖かいほどいいです. Review: g-to-kaite-aru (week 2) at tag / her typed question / tag_answer;
+#   g-ndesuga (week 3) in the greet options.
+# Flags set: gift_item = leather | wool (the present: gloves; f-m for ハルト, day25-christmas may read it; other profiles for 母).
+#   gift_wrapped = true (wrapped, with a ribbon) | false (bag only). Reads: none.
+# New canon (docs/canon.md "Day 20 gift"): the present is a pair of gloves from a small shop on 駅前の商店街; ハルト (f-m) or
+#   母 (other profiles) always says their hands are cold in winter.
+# Etiquette point: shop staff speak in 接客敬語 and most customers answer in polite です／ます; a blunt casual reply to a
+#   clerk you don't know can sound rude (hedged: a short casual word is common enough).
+# Typed answers in full forms; the engine strips leading fillers and a final ね／よ. Bare はい at wrap skips the drilled
+#   お願いします and is in no list (AUTHORING: a bare はい that skips the drilled phrase is rejected). 大丈夫です at wrap is
+#   ambiguous (yes or no thanks) and is in neither list.
+# validate warnings kept: "6,800円" and "3,500円" (merged so they read ろくせんはっぴゃくえん／さんぜんごひゃくえん, as 4,000円 in
+#   day5-bonenkai-signup); "払える" (the potential in the pay_how answer で払えますか, which matches: probe); "ハルト" (the
+#   partner's name in f-m variants). None is a teach word; furigana is right (export).
+id: day20-gift
+title: 昼・考えれば考えるほど
+review: unreviewed
+start: arrive
+readings:
+  商店街: しょうてんがい
+  手袋: てぶくろ
+  毛糸: けいと
+  指先: ゆびさき
+  革: かわ
+  会計: かいけい
+  支払い: しはらい
+  見て回っ: { reading: みてまわっ, base: 見て回る }
+  年末: ねんまつ
+  実家: じっか
+  6,800円: ろくせんはっぴゃくえん   # kuromoji splits 6／,／800; merged as in day5-bonenkai-signup
+  3,500円: さんぜんごひゃくえん
+senses:
+  革: 1483805                        # 革の手袋: "leather" (the card showed 凝り "muscle stiffness")
+  対応: { id: 1409840, sense: 4 }    # スマホ対応: "compatibility (with technology); support (for)"
+  なじむ: { id: 1459820, sense: 2 }  # 手になじんでいきます: "to come to fit; to suit"
+  渡す: { id: 1444610, sense: 3 }    # 渡す日: "to hand over; to give", not "to ferry across"
+  会計: { id: 1198430, sense: 4 }    # お会計はこちらになります: "settlement (of a bill), payment"
+nodes:
+  arrive:
+    type: line
+    text: 土曜日の昼。駅前の商店街は、買い物の人でにぎわっている。今日は、母へのプレゼントを探しに来た。年末に実家に帰る時、渡すつもりだ。
+    source: authored
+    backdrop: station-shops
+    hints:
+      ja: 土曜日のお昼です。駅の前の店がたくさんある通りは、人が多くて元気です。お母さんにあげるプレゼントを買いに来ました。
+      note: 「商店街」＝店がたくさん並んでいる通り。「にぎわう」＝人が多くて、活気がある。「〜を探しに来た」＝〜を探すために来た。
+      en: Saturday noon. The shopping street by the station is busy with shoppers. Today I've come to look for a present for my mother. I'm going to give it to her when I go home at the end of the year.
+    teach: { words: [商店街, にぎわう, 探す, 年末] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 土曜日の昼。駅前の商店街は、買い物の人でにぎわっている。今日は、ハルトへのクリスマスプレゼントを探しに来た。ハルトには、まだ秘密だ。
+        hints:
+          ja: 土曜日のお昼です。駅の前の店がたくさんある通りは、人が多くて元気です。ハルトにあげるクリスマスプレゼントを買いに来ました。ハルトには言っていません。
+          note: 「商店街」＝店がたくさん並んでいる通り。「にぎわう」＝人が多くて、活気がある。「〜を探しに来た」＝〜を探すために来た。「秘密」＝ほかの人に言わないこと。
+          en: Saturday noon. The shopping street by the station is busy with shoppers. Today I've come to look for a Christmas present for Haruto. It's still a secret from him.
+        teach: { words: [商店街, にぎわう, 探す, 秘密] }
+    next: wander
+
+  wander:
+    type: line
+    text: マフラー？ 財布？ それとも、本？ もう何軒も見て回ったけど、まだ決まらない。
+    source: authored
+    hints:
+      ja: マフラーや財布や本を考えています。店をたくさん見ましたが、何を買うか、まだ決められません。
+      note: 「何軒も」＝店や家をたくさん（「軒」は店や家を数える言葉）。「見て回る」＝いろいろな所を歩いて見る。「決まらない」＝決めることができない。
+      en: A scarf? A wallet? Or a book? I've already looked round lots of shops, but I still can't decide.
+    teach: { words: [見て回る, 決まる] }
+    next: think
+
+  think:
+    type: line
+    text: 考えれば考えるほどわからなくなる。
+    source: tatoeba:898202
+    hints:
+      ja: たくさん考えると、もっとわからなくなります。
+      note: 「考えれば考えるほど」＝もっと考えると、それと同じように（もっと）。「〜ば、〜ほど」の形です。
+      en: The more I think about it, the less I understand.
+    teach: { grammar: [g-ba-hodo] }
+    next: window
+
+  window:
+    type: line
+    text: その時、小さな店のショーウィンドウに、手袋が並んでいるのが見えた。そういえば、母は冬になると、いつも「手が冷たい」と言っている。手袋なら、毎日使ってもらえるかもしれない。
+    source: authored
+    hints:
+      ja: 小さな店の窓に、手袋がたくさんあります。お母さんは冬、いつも手が冷たいと言っています。手袋はいいプレゼントかもしれません。
+      note: 「並ぶ」＝ものが横に順番にある。「そういえば」＝何かを思い出した時の言葉。「使ってもらえる」＝（相手に）使ってもらうことができる。
+      en: Just then, I saw gloves lined up in a small shop window. Come to think of it, Mum always says her hands are cold in winter. Gloves might be something she'd use every day.
+    teach: { words: [手袋] }
+    variants:
+      - when: { player: female, partner: male }
+        text: その時、小さな店のショーウィンドウに、手袋が並んでいるのが見えた。そういえば、ハルトは冬になると、いつも「手が冷たい」と言っている。手袋なら、毎日使ってもらえるかもしれない。
+        hints:
+          ja: 小さな店の窓に、手袋がたくさんあります。ハルトは冬、いつも手が冷たいと言っています。手袋はいいプレゼントかもしれません。
+          note: 「並ぶ」＝ものが横に順番にある。「そういえば」＝何かを思い出した時の言葉。「使ってもらえる」＝（相手に）使ってもらうことができる。
+          en: Just then, I saw gloves lined up in a small shop window. Come to think of it, Haruto always says his hands are cold in winter. Gloves might be something he'd use every day.
+    next: greet
+
+  greet:
+    type: choice
+    speaker: 店員
+    text: いらっしゃいませ。何かお探しですか？
+    source: authored
+    hints:
+      ja: 店の人が「何を探していますか」と聞いています。お店の人には、ていねいに答えましょう。
+      note: 「お探しですか」＝「探していますか」のていねいな言い方。「〜んですが」は、話を始める時の前置きです。
+      en: Welcome. Are you looking for something?
+    options:
+      - text: 母へのプレゼントを探しているんですが……。
+        en: I'm looking for a present for my mother...
+        next: ask_kind
+      - text: 手袋を見たいんですが、プレゼント用で……。
+        en: I'd like to look at gloves. It's for a present...
+        next: ask_kind
+      - text: うん、プレゼント探してる。
+        en: Yeah, looking for a present.
+        next: greet_again
+        etiquette:
+          ja: 店員さんは敬語で話しかけてくれます。知らない店員さんには、客も「です・ます」で答える人が多いです。くだけた話し方で答えると、少しぶっきらぼうに聞こえることがあります（短い一言なら、気にしない店員さんも多いです）。
+          en: Shop staff address you in polite keigo, and most customers answer a clerk they don't know in です／ます. A blunt casual reply can sound a little curt (for a very short word, many clerks won't mind).
+    variants:
+      - when: { player: female, partner: male }
+        options:
+          - text: 彼へのクリスマスプレゼントを探しているんですが……。
+            en: I'm looking for a Christmas present for my boyfriend...
+            next: ask_kind
+          - text: 手袋を見たいんですが、プレゼント用で……。
+            en: I'd like to look at gloves. It's for a present...
+            next: ask_kind
+          - text: うん、プレゼント探してる。
+            en: Yeah, looking for a present.
+            next: greet_again
+            etiquette:
+              ja: 店員さんは敬語で話しかけてくれます。知らない店員さんには、客も「です・ます」で答える人が多いです。くだけた話し方で答えると、少しぶっきらぼうに聞こえることがあります（短い一言なら、気にしない店員さんも多いです）。
+              en: Shop staff address you in polite keigo, and most customers answer a clerk they don't know in です／ます. A blunt casual reply can sound a little curt (for a very short word, many clerks won't mind).
+
+  # After the slip: only the two polite replies.
+  greet_again:
+    type: choice
+    text: ……あ、店員さんには、ちゃんと「です・ます」で話そう。
+    source: authored
+    hints:
+      ja: 知らないお店の人です。ていねいな言葉で、もう一度答えましょう。
+      note: 「ちゃんと」＝きちんと、正しく。「〜んですが」で話を始めると、やわらかく聞こえます。
+      en: ...Oh, I should talk to the clerk properly, in です／ます.
+    options:
+      - text: 母へのプレゼントを探しているんですが……。
+        en: I'm looking for a present for my mother...
+        next: ask_kind
+      - text: 手袋を見たいんですが、プレゼント用で……。
+        en: I'd like to look at gloves. It's for a present...
+        next: ask_kind
+    variants:
+      - when: { player: female, partner: male }
+        options:
+          - text: 彼へのクリスマスプレゼントを探しているんですが……。
+            en: I'm looking for a Christmas present for my boyfriend...
+            next: ask_kind
+          - text: 手袋を見たいんですが、プレゼント用で……。
+            en: I'd like to look at gloves. It's for a present...
+            next: ask_kind
+
+  # The target: 暖かければ暖かいほどいいです (the recipient's hands are always cold: window). A plain wish is correct
+  # Japanese and branches to clerk_plain, which models the target.
+  ask_kind:
+    type: input
+    speaker: 店員
+    text: プレゼントですね。どんな手袋がよろしいですか？
+    source: authored
+    hints:
+      ja: 母は、いつも手が冷たいと言っています。「暖かい」を二回使って、「〜ければ〜いほどいいです」と答えましょう。
+      note: 「よろしいですか」＝「いいですか」のていねいな言い方。い形容詞は「暖かければ暖かいほど」の形になります。
+      en: A present, then. What kind of gloves would you like? (Say the warmer, the better.)
+    variants:
+      - when: { player: female, partner: male }
+        hints:
+          ja: ハルトは、いつも手が冷たいと言っています。「暖かい」を二回使って、「〜ければ〜いほどいいです」と答えましょう。
+          note: 「よろしいですか」＝「いいですか」のていねいな言い方。い形容詞は「暖かければ暖かいほど」の形になります。
+          en: A present, then. What kind of gloves would you like? (Say the warmer, the better.)
+    accept:
+      # あったかい (colloquial 暖かい) is a separate JMdict reading the engine does not cross to (probe), so it is listed.
+      - prefix: ['', そうですね、, 手が冷たいので、, 手が冷たいから、, いつも手が冷たいので、, とにかく]
+        core:
+          - 暖かければ暖かいほどいいです
+          - 暖かければ暖かいほどいい
+          - 暖かければ暖かいほどいいんですが
+          - 暖かければ暖かいほどいいんですけど
+          - 暖かければ暖かいほどいいと思います
+          - 暖かければ暖かいほどいいと思うんですが
+          - 暖かければ暖かいほど嬉しいです
+          - 暖かければ暖かいほど助かります
+          - 暖かければ暖かいほどいいかなと思います
+          - 暖かければ暖かいほどいいかな
+          - あったかければあったかいほどいいです
+          - あったかければあったかいほどいい
+      - prefix: ['', 暖かくて、, 手が冷たいので、]
+        core:
+          - 軽ければ軽いほどいいです
+          - 軽ければ軽いほどいい
+      - 暖かくて軽ければ軽いほどいいです
+    next: show_two
+    branches:
+      - accept:
+          - prefix: ['', そうですね、, 手が冷たいので、, 手が冷たいから、, いつも手が冷たいので、, とにかく]
+            core:
+              - 暖かいのがいいです
+              - 暖かいのがいい
+              - あったかいのがいいです
+              - あったかいのがいい
+              - 暖かいのがほしいです
+              - 暖かいのが欲しいです
+              - 暖かいものがいい
+              - 暖かいやつがいいです
+              - 暖かいのを探しているんですが
+              - 暖かい手袋を探しているんですが
+              - できるだけ暖かいものがいいです
+              - 暖かいのがいいんですが
+              - 暖かいのがいいんですけど
+              - 暖かいのが一番いいです
+              - 暖かい手袋がいいです
+              - 暖かい手袋がいい
+              - 暖かいものがいいです
+              - 暖かいのをお願いします
+              - 暖かいのを探しています
+              - 暖かい手袋を探しています
+              - 暖かいほうがいいです
+              - 暖かいほどいいです
+              - 暖かいほどいい
+              - 暖かくて軽いのがいいです
+              - 軽くて暖かいのがいいです
+              - なるべく暖かいのがいいです
+              - できるだけ暖かいのがいいです
+              - 一番暖かいのがいいです
+              - 暖かいの
+              - 暖かい手袋
+              - 暖かいのはありますか
+              - 暖かい手袋はありますか
+        next: clerk_plain
+
+  clerk_plain:
+    type: line
+    speaker: 店員
+    text: 暖かければ暖かいほどいい、ということですね。かしこまりました。
+    source: authored
+    hints:
+      ja: 店の人は「もっと暖かいほうがいい、ということですね」と確かめています。
+      note: 「暖かければ暖かいほどいい」＝もっと暖かいと、もっといい。「〜ということですね」＝相手の話をまとめて確かめる言い方。
+      en: So, the warmer the better. Certainly.
+    teach: { grammar: [g-ba-hodo] }
+    next: show_two
+
+  show_two:
+    type: line
+    speaker: 店員
+    text: それでしたら、こちらの二つがおすすめです。こちらの黒い手袋は革で、中に毛糸が入っているので、とても暖かいです。6,800円です。こちらのグレーはウールで、3,500円です。
+    source: authored
+    hints:
+      ja: 店の人が手袋を二つ見せています。黒い手袋は革で、中も暖かいです。グレーの手袋はウールで、安いです。
+      note: 「おすすめ」＝店の人がいいと思って、すすめるもの。「革」＝動物の皮から作った材料。「毛糸」＝セーターなどを作る糸。
+      en: In that case, I'd recommend these two. The black gloves are leather with a wool lining, so they're very warm. They're 6,800 yen. The grey ones are wool, 3,500 yen.
+    teach: { words: [おすすめ, 革, 毛糸] }
+    next: tag
+
+  tag:
+    type: line
+    text: グレーの手袋のタグには、「スマホ対応」と書いてある。どういう意味だろう。
+    source: authored
+    hints:
+      ja: グレーの手袋についている小さな紙に、「スマホ対応」という字があります。意味がわかりません。
+      note: 「タグ」＝商品についている小さな紙。「〜と書いてある」＝字が書かれて、そこにある。「対応」＝あるものに合わせて使えること。
+      en: The tag on the grey gloves says "smartphone compatible". What does that mean?
+    teach: { words: [対応], grammar: [g-to-kaite-aru] }
+    next: ask_tag
+
+  # 〜と書いてあります review: she asks the clerk. Shorter natural questions (〜って何ですか) are accepted too.
+  ask_tag:
+    type: input
+    text: 店員さんに聞いてみよう。
+    source: authored
+    hints:
+      ja: タグに「スマホ対応」と書いてあります。その意味を、店の人にていねいに聞きましょう。「〜と書いてありますが、どういう意味ですか」。
+      note: 「〜と書いてありますが」＝書いてあることを相手に伝えて、話を始める言い方。「どういう意味ですか」＝意味を聞く言い方。
+      en: I'll ask the clerk. (Say that it says "smartphone compatible", and ask what that means.)
+    accept:
+      - prefix: ['', ここに, タグに, このタグに, こちらに]
+        core:
+          - スマホ対応と書いてありますが、どういう意味ですか
+          - スマホ対応と書いてありますけど、どういう意味ですか
+          - スマホ対応と書いてありますが、どういうことですか
+          - スマホ対応と書いてありますけど、どういうことですか
+          - スマホ対応と書いてありますが、何という意味ですか
+          - スマホ対応と書いてありますが、これはどういう意味ですか
+          - スマホ対応と書いてありますが、何ですか
+          - スマホ対応と書いてあるんですが、どういう意味ですか
+          - スマホ対応と書いてあるんですけど、どういう意味ですか
+          - スマホ対応と書いてありますが、どういう意味でしょうか
+          - スマホ対応と書いてありますが、どういうことでしょうか
+          - スマホ対応って書いてありますが、どういう意味ですか
+          - スマホ対応って書いてありますけど、どういう意味ですか
+          - スマホ対応って書いてあるんですけど、どういう意味ですか
+          - スマホ対応って書いてあるんですが、どういう意味ですか
+          - スマホ対応って書いてありますけど、何ですか
+      - prefix: ['', この, タグの, このタグの, こちらの]
+        core:
+          - スマホ対応というのは、どういう意味ですか
+          - スマホ対応というのは、何ですか
+          - スマホ対応というのは、どういうことですか
+          - スマホ対応って、どういう意味ですか
+          - スマホ対応って、何ですか
+          - スマホ対応って、どういうことですか
+          - スマホ対応とは、どういう意味ですか
+          - スマホ対応とは、何ですか
+          - スマホ対応は、どういう意味ですか
+          - スマホ対応って何という意味ですか
+          - スマホ対応って何のことですか
+          - スマホ対応というのは、何のことですか
+          - スマホ対応ってなんですか
+          - スマホ対応とはなんですか
+          - スマホ対応というのは、なんですか
+          - スマホ対応って、どういう意味でしょうか
+          - スマホ対応というのは、どういう意味でしょうか
+      - prefix: ['', スマホ対応というのは、, スマホ対応って、, スマホ対応は、]
+        core:
+          - スマホが使えるという意味ですか
+          - 手袋のままスマホが使えるという意味ですか
+          - 手袋をしたままスマホが使えるという意味ですか
+          - 手袋をしたままスマホが使えるということですか
+          - スマホが使えるということですか
+    next: tag_answer
+
+  tag_answer:
+    type: line
+    speaker: 店員
+    text: はい。手袋をしたまま、指先でスマホが使えるという意味です。
+    source: authored
+    hints:
+      ja: この手袋をつけていても、スマホをさわって使うことができます。
+      note: 「〜したまま」＝〜した状態を変えないで。「指先」＝指のいちばん先。「〜という意味です」＝言葉の意味を説明する言い方。
+      en: Yes. It means you can use your smartphone with your fingertips while wearing the gloves.
+    teach: { words: [指先], grammar: [g-to-kaite-aru] }
+    next: pick
+
+  pick:
+    type: choice
+    speaker: 店員
+    text: どちらになさいますか？
+    source: authored
+    hints:
+      ja: 黒い革の手袋と、グレーのウールの手袋、どちらを買うか決めましょう。
+      note: 「なさいますか」＝「しますか」の尊敬語。「〜にします」＝決めた時の言い方。
+      en: Which would you like?
+    options:
+      - text: 黒い革の手袋にします。
+        en: I'll take the black leather gloves.
+        next: leather_note
+        effects: { flags: { gift_item: leather } }
+      - text: グレーのほうにします。スマホが使えると、便利なので。
+        en: I'll take the grey ones. Being able to use a phone is handy.
+        next: wool_note
+        effects: { flags: { gift_item: wool } }
+
+  leather_note:
+    type: line
+    speaker: 店員
+    text: ありがとうございます。革は使えば使うほど柔らかくなって、手になじんでいきますよ。
+    source: authored
+    hints:
+      ja: 革の手袋は、長く使うと、だんだん柔らかくなって、手の形に合ってきます。
+      note: 「使えば使うほど」＝たくさん使うと、それと同じように。「なじむ」＝なれて、ぴったり合うようになる。
+      en: Thank you. The more you use leather, the softer it gets, and it shapes itself to your hands.
+    teach: { words: [柔らかい, なじむ], grammar: [g-ba-hodo] }
+    next: wrap
+
+  wool_note:
+    type: line
+    speaker: 店員
+    text: ありがとうございます。冬は外でスマホを使うことが多いので、とても便利ですよ。
+    source: authored
+    hints:
+      ja: 冬に外でスマホを使う時、手袋をとらなくてもいいので、便利です。
+      note: 「〜ことが多い」＝よく〜する。「便利」＝使いやすくて、役に立つ。
+      en: Thank you. In winter you often use your phone outside, so they're very handy.
+    # 便利 (N5) is not taught again.
+    next: wrap
+
+  wrap:
+    type: input
+    speaker: 店員
+    text: プレゼント用にお包みしましょうか？
+    source: authored
+    hints:
+      ja: 店の人が、プレゼントのために紙で包むかどうか聞いています。包んでほしい時は「お願いします」と答えます。
+      note: 「お包みしましょうか」＝「包みましょうか」の謙譲語。「〜用」＝〜のための。
+      en: Shall I wrap them as a present?
+    accept:
+      - prefix: ['', はい、, ええ、, ありがとうございます、]
+        core:
+          - お願いします
+          - プレゼント用でお願いします
+          - プレゼント用にお願いします
+          - プレゼント用に包んでください
+          - 包んでください
+          - 包んでいただけますか
+          - 包んでもらえますか
+          - お願いできますか
+          - プレゼント用でお願いできますか
+          - プレゼント用で
+          - ぜひお願いします
+          - お願いいたします
+      - ありがとうございます
+    next: ribbon
+    branches:
+      - accept:
+          - prefix: ['', いいえ、, いえ、]
+            core:
+              - 結構です
+              - 袋だけで大丈夫です
+              - 袋だけでいいです
+              - 袋だけでお願いします
+              - 自分で包みます
+              - 包まなくていいです
+              - 包まなくて大丈夫です
+              - そのままでいいです
+              - そのままで大丈夫です
+              - 包装はいいです
+              - 包装は結構です
+        next: no_wrap
+    # 大丈夫です／いいです alone are ambiguous here (yes or no thanks) and are in neither list; bare はい skips お願いします.
+
+  ribbon:
+    type: choice
+    speaker: 店員
+    text: かしこまりました。リボンは赤と緑がございますが、どちらになさいますか？
+    source: authored
+    hints:
+      ja: 店の人が、プレゼントにつけるリボンの色を聞いています。赤と緑、どちらかを選びましょう。
+      note: 「ございます」＝「あります」のていねいな言い方。「どちらになさいますか」＝どちらにしますか（尊敬語）。
+      en: Certainly. We have red or green ribbon. Which would you like?
+    teach: { words: [リボン] }
+    options:
+      - text: じゃあ、赤でお願いします。
+        en: Red, please.
+        next: pay_how
+        effects: { flags: { gift_wrapped: true } }
+      - text: 緑でお願いします。クリスマスらしいので。
+        en: Green, please. It feels like Christmas.
+        next: pay_how
+        effects: { flags: { gift_wrapped: true } }
+
+  no_wrap:
+    type: line
+    speaker: 店員
+    text: かしこまりました。では、袋にだけお入れしますね。
+    source: authored
+    hints:
+      ja: 紙で包みません。袋に入れるだけです。
+      note: 「お入れします」＝「入れます」の謙譲語。「〜だけ」＝ほかのことはしないで、それだけ。
+      en: Certainly. Then I'll just put them in a bag.
+    teach: { words: [袋] }
+    effects: { flags: { gift_wrapped: false } }
+    next: pay_how
+
+  # Any payment method is fine; all go on.
+  pay_how:
+    type: input
+    speaker: 店員
+    text: お会計はこちらになります。お支払いは、どうなさいますか？
+    source: authored
+    hints:
+      ja: お金をどうやって払うか、聞いています。「カードで」「現金で」などと答えましょう。
+      note: 「お会計」＝お店で払うお金。「お支払い」＝お金を払うこと。「〜でお願いします」＝方法を言う言い方。
+      en: Here's your total. How would you like to pay?
+    teach: { words: [会計, 支払い] }
+    accept:
+      - prefix: [カード, クレジットカード, 現金, スマホ, 電子マネー, デビットカード]
+        core: [で, でお願いします, で払います, でいいですか, でもいいですか, で払えますか, でお願いできますか]
+      - prefix: ['', あの、]
+        core: [カードは使えますか, カード使えますか, カードでも大丈夫ですか, カードで大丈夫ですか, 現金でも大丈夫ですか, カードで一括でお願いします, カード一括でお願いします, 交通系ICでお願いします, 交通系ICで, QRコードでお願いします, QRコード決済で]
+    next: thanks
+
+  thanks:
+    type: line
+    speaker: 店員
+    text: ありがとうございました。素敵なクリスマスになりますように。
+    source: authored
+    hints:
+      ja: 店の人が、いいクリスマスになるといいですね、と言っています。
+      note: 「素敵」＝とてもいい、きれい。「〜ますように」＝そうなってほしい、という願いの言い方。
+      en: Thank you very much. I hope you have a lovely Christmas.
+    teach: { words: [素敵] }
+    next: outside
+
+  outside:
+    type: line
+    text: 店を出ると、冷たい風が吹いていた。でも、手の中の袋は温かく感じる。母、喜んでくれるかな。年末が近づけば近づくほど、渡す日が楽しみになる。
+    source: authored
+    hints:
+      ja: 外は寒いですが、プレゼントを持っているので、気持ちは温かいです。年末が近くなると、もっと楽しみになります。
+      note: 「喜ぶ」＝うれしいと思う。「近づけば近づくほど」＝もっと近くなると、それと同じように。「渡す」＝手から手へあげる。
+      en: When I left the shop, a cold wind was blowing. But the bag in my hand feels warm. I wonder if Mum will be happy. The closer the end of the year gets, the more I look forward to the day I give it to her.
+    teach: { words: [喜ぶ, 近づく, 渡す], grammar: [g-ba-hodo] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 店を出ると、冷たい風が吹いていた。でも、手の中の袋は温かく感じる。昨日の夜、ハルトは「俺へのクリスマスプレゼントだろ？」って笑っていたけど、当日まで秘密だ。クリスマスが近づけば近づくほど、渡す日が楽しみになる。
+        hints:
+          ja: 外は寒いですが、プレゼントを持っているので、気持ちは温かいです。ハルトにはまだ言いません。クリスマスが近くなると、もっと楽しみになります。
+          note: 「当日」＝その日（ここではクリスマス）。「近づけば近づくほど」＝もっと近くなると、それと同じように。「渡す」＝手から手へあげる。
+          en: When I left the shop, a cold wind was blowing. But the bag in my hand feels warm. Last night Haruto laughed, "It's my Christmas present, isn't it?", but it stays a secret until the day. The closer Christmas gets, the more I look forward to the day I give it to him.
+        teach: { words: [当日, 近づく, 渡す], grammar: [g-ba-hodo] }
+    next: done
+
+  done:
+    type: end
