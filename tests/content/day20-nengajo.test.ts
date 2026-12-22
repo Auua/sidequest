@@ -93,8 +93,8 @@ describe('day20-nengajo playthrough', () => {
     walk(r, ['top'])
     expect(r.submit('去年はお世話になりました')).toEqual({ correct: true })
     walk(r, ['kyunen_note'])
-    expect(r.submit('今年もよろしくお願いします')).toEqual({ correct: true })
-    walk(r, ['date', 'buchou_line', 'others'])
+    expect(r.submit('来年もよろしくお願いします')).toEqual({ correct: true })
+    walk(r, ['honnen_note', 'date', 'buchou_line', 'others'])
     expect(r.submit('いつでも聞いてください')).toEqual({ correct: true })
     walk(r, ['suzuki_plain', 'friend', 'call'])
     expect(r.submit('まだ全部は書き終わってない')).toEqual({ correct: true })
@@ -133,7 +133,23 @@ describe('day20-nengajo playthrough', () => {
     expect(textOf(quest, 'suzuki_addr')).toContain('まだ聞いていない')
     expect(textOf(quest, 'mama_dad')).toContain('まだ半分も書いていない')
     expect(inputOf(quest, 'suzuki_card').hints.ja.raw).toContain('失敗しても大丈夫です')
-    expect(inputOf(quest, 'honnen').hints.note.raw).toContain('「来年も」ではなく')
+    expect(textOf(quest, 'honnen_note')).toContain('忘年会の乾杯では「来年も」')
+    // The card to 部長 is written without 句読点 (a hedged convention in the note).
+    expect(textOf(quest, 'sample')).not.toMatch(/[。、]/)
+    expect(quest.nodes.sample?.type === 'line' && quest.nodes.sample.hints.note.raw).toContain('「。」や「、」を書かない')
+  })
+
+  it('reads 一月一日 as いちがつついたち and 一週間 as いっしゅうかん', () => {
+    const tokensOf = (id: string) => {
+      const n = quest.nodes[id]
+      if (n?.type !== 'line') throw new Error(id)
+      return [...n.text.tokens, ...n.hints.ja.tokens, ...n.hints.note.tokens]
+    }
+    for (const id of ['date', 'notice', 'deadline']) {
+      const t = tokensOf(id).find((x) => x.surface === '一月一日')
+      expect(t?.reading, id).toBe('いちがつついたち')
+    }
+    expect(tokensOf('deadline').find((x) => x.surface === '一週間')?.reading).toBe('いっしゅうかん')
   })
 
   it.each([
@@ -145,6 +161,16 @@ describe('day20-nengajo playthrough', () => {
     ['mama_q', 'うん', 'mama_done'],
     ['mama_q', 'あと一枚だけ', 'mama_notyet'],
     ['mama_q', 'まだ', 'mama_notyet'],
+    ['mama_q', 'まだ全部じゃない', 'mama_notyet'],
+    ['mama_q', '鈴木さんのだけまだ', 'mama_notyet'],
+    ['mama_q', 'うん、さっき終わった', 'mama_done'],
+    ['honnen', '来年もよろしくお願いいたします', 'honnen_note'],
+    ['honnen', 'よろしくお願いいたします', 'date'],
+    ['honnen', 'どうぞ本年もよろしくお願いいたします', 'date'],
+    ['kyunen', '昨年はありがとうございました', 'honnen'],
+    ['kyunen', '今年もお世話になりました', 'kyunen_note'],
+    ['suzuki_card', '何かあったら、いつでも言ってください', 'friend'],
+    ['suzuki_card', '今年も一緒に頑張りましょう。失敗しても大丈夫です', 'friend'],
   ])('%s: %s goes to %s', (id, answer, next) => {
     const r = start(id)
     expect(r.submit(answer)).toEqual({ correct: true })
@@ -172,8 +198,8 @@ describe('day20-nengajo playthrough', () => {
   it.each([
     ['kyunen', 'はい'],
     ['kyunen', '本年もよろしくお願いいたします'],
-    ['honnen', '来年もよろしくお願いします'],
-    ['honnen', 'よろしくお願いします'],
+    ['honnen', '本年'],
+    ['suzuki_card', '今年も一緒に頑張りましょう。いつでも聞いてください'],
     ['honnen', 'はい'],
     ['suzuki_card', 'はい'],
     ['suzuki_card', '失敗'],

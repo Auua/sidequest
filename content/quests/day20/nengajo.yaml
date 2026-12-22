@@ -10,11 +10,11 @@
 #   本年もよろしくお願いいたします; the date 令和九年 元旦 (not 一月元旦).
 # Flow: arrive (the pack of 年賀はがき) → stamp (postage printed; 切手 not needed) → notice (document: 25日 → 元日) → deadline
 #   → list (document; f-m adds ハルト) → family (parents: no card needed, she sees them at New Year) → addresses (from the
-#   cards she got at New Year; checks whether addresses changed) → suzuki_addr (his address not asked yet; Monday is in time)
+#   cards she got at New Year; checks whether anyone has moved) → suzuki_addr (his address not asked yet; Monday is in time)
 #   → habit (she writes everything by hand every year) → sample (document: an example card to a boss) → gashi (choice;
 #   etiquette: 賀正 → gashi_again with the two remaining) → top (字が上手じゃなくても…) → kyunen (typed: 旧年中は大変お世話に
 #   なりました; 去年／今年／no time word branches to kyunen_note, then rejoins) → honnen (typed: 本年もよろしくお願いいたします;
-#   来年も is rejected: the card is read on New Year's Day; the hint says so) → date → buchou_line → others (田中先輩, 中村さん)
+#   来年も… — the toast's closing line — branches to honnen_note: the card is read on New Year's Day) → date → buchou_line → others (田中先輩, 中村さん)
 #   → suzuki_card (typed: 失敗しても大丈夫です／もし分からなかったら…; a plain line branches to suzuki_plain, where she adds
 #   the ても line, then rejoins) → friend (f-m: ハルト) → call (母) → mama_q (typed, tatoeba:9393267: done → mama_done; not
 #   quite / not yet → mama_notyet) → mama_dad (父 still hasn't written half) → finish → end.
@@ -29,7 +29,8 @@
 # Etiquette point: the 賀詞 for a boss (two-character 賀正／迎春 can seem too brief to some; hedged).
 # Typed answers in full forms; the engine strips leading fillers and a final ね／よ, and expands contractions.
 # validate warnings kept: "令和九年" (merged so it reads れいわくねん; not a JMdict headword), "直せる"／"戻せる" (potentials in
-#   suzuki_card answers, which match: probe), "ハルト" (the partner's name in the f-m variants). None is a teach word.
+#   suzuki_card answers, which match: probe), "書ける" (全部書けた at mama_q, which matches: probe), "一月一日" (merged so
+#   it reads いちがつついたち, not いちがついちにち), "ハルト" (the partner's name in the f-m variants). None is a teach word.
 id: day20-nengajo
 title: 夜・年賀状
 review: unreviewed
@@ -48,6 +49,8 @@ readings:
   書き終わっ: { reading: かきおわっ, base: 書き終わる, baseReading: かきおわる }
   十九日: じゅうくにち
   一番上: いちばんうえ
+  一月一日: いちがつついたち
+  一週間: いっしゅうかん
   一人: ひとり
   二十五日: にじゅうごにち
   十五日: じゅうごにち
@@ -153,12 +156,12 @@ nodes:
 
   addresses:
     type: line
-    text: 今年のお正月に部長や田中先輩、中村さんにもらった年賀状を、箱から取り出した。住所が変わっていないかどうか確かめながら、宛名を書いていく。
+    text: 今年のお正月に部長や田中先輩、中村さんにもらった年賀状を見ながら、宛名を書いていく。引っ越して住所が変わった人がいないかどうかも、確かめておこう。
     source: authored
     hints:
-      ja: 前のお正月に、会社の人から年賀状が来ました。それを見て、住所が同じか見ながら、名前と住所を書きます。
-      note: 「〜にもらった」＝その人から受け取った。「〜かどうか」＝〜か、〜ないか。「確かめる」＝本当にそうか、よく見る。「宛名」＝はがきの表に書く、相手の名前と住所。
-      en: I got out the cards I received from the department head, Tanaka and Nakamura-san this New Year. I write the names and addresses, checking whether any address has changed.
+      ja: 前のお正月に、会社の人から年賀状が来ました。それを見て、名前と住所を書きます。住所が変わった人がいないかも、調べます。
+      note: 「〜にもらった」＝その人から受け取った。「〜かどうか」＝〜か、〜ないか。「引っ越す」＝住む所を変える。「確かめる」＝本当にそうか、よく見る。「宛名」＝はがきの表に書く、相手の名前と住所。
+      en: Looking at the cards I received from the department head, Tanaka and Nakamura-san this New Year, I write the names and addresses. I'll also check whether anyone has moved.
     teach: { words: [住所, 確かめる, 宛名], grammar: [g-ageru-morau, g-kadouka] }
     next: suzuki_addr
 
@@ -175,7 +178,7 @@ nodes:
 
   habit:
     type: line
-    text: パソコンで印刷する人も多いけど、私は毎年、全部手書きで書くようにしている。筆ペンを持つと、少し緊張する。
+    text: パソコンで印刷する人も多いけど、私は毎年、全部手書きにするようにしている。筆ペンを持つと、少し緊張する。
     source: authored
     hints:
       ja: 年賀状を機械で作る人もいますが、私は自分の手で書きます。毎年そうしています。
@@ -190,13 +193,13 @@ nodes:
     text: |-
       【上司への年賀状の例】
       謹賀新年
-      旧年中は大変お世話になりました。
-      本年もよろしくお願いいたします。
+      旧年中は大変お世話になりました
+      本年もよろしくお願いいたします
       令和九年　元旦
     source: authored
     hints:
       ja: 上の人に出す年賀状の例です。「新年おめでとうございます。去年はありがとうございました。今年もよろしくお願いします。」という意味です。
-      note: 「謹賀新年」＝つつしんで新年をお祝いします（ていねいな挨拶）。「旧年」＝前の年。「本年」＝今年（年賀状を読む、新しい年）。
+      note: 「謹賀新年」＝つつしんで新年をお祝いします（ていねいな挨拶）。「旧年」＝前の年。「本年」＝今年（年賀状を読む、新しい年）。目上の人への年賀状には、「。」や「、」を書かないという人もいます。
       en: "[Example New Year's card to a boss] Happy New Year. Thank you very much for all your help last year. I look forward to working with you again this year. Reiwa 9, New Year's Day"
     teach: { words: [謹賀新年, 旧年, 本年] }
     next: gashi
@@ -286,11 +289,24 @@ nodes:
           - いろいろお世話になり、ありがとうございました
           - 大変お世話になり、厚く御礼申し上げます
           - 格別のご厚情を賜り、厚く御礼申し上げます
+          - ありがとうございました
+          - 本当にありがとうございました
+          - いろいろとありがとうございました
+          - いろいろありがとうございました
+          - 大変お世話になり、本当にありがとうございました
+          - 大変お世話になりまして、ありがとうございました
+          - 何かとお世話になりました
+          - 何かとお世話になり、ありがとうございました
+          - いろいろ教えていただいて、ありがとうございました
+          - 大変お世話になり、心から感謝しています
     next: honnen
     branches:
       - accept:
-          - prefix: [去年は, 今年は, 今年一年, 今年一年間, 今年一年間は, この一年, この一年間, 一年間, '', 去年一年間, 去年一年間は]
+          - prefix: [去年は, 今年は, 今年一年, 今年一年間, 今年一年間は, この一年, この一年間, 一年間, '', 去年一年間, 去年一年間は, 今年も, 今年も一年, 去年も]
             core:
+              - 本当にありがとうございました
+              - いろいろ教えていただき、ありがとうございました
+              - 何かとお世話になりました
               - 大変お世話になりました
               - お世話になりました
               - 本当にお世話になりました
@@ -298,6 +314,8 @@ nodes:
               - いろいろとお世話になりました
               - 大変お世話になり、ありがとうございました
               - ありがとうございました
+          - いつもお世話になっております
+          - いつもありがとうございます
         next: kyunen_note
 
   kyunen_note:
@@ -311,18 +329,40 @@ nodes:
     teach: { words: [旧年] }
     next: honnen
 
-  # 来年も… is rejected on purpose (the card is read on New Year's Day); hints.note says so.
+  # 来年も… branches to honnen_note (fix round 1). A bare よろしくお願いいたします is accepted (controller ruling).
   honnen:
     type: input
-    text: 最後に、新しい一年のお願いを書く。
+    text: 続けて、新しい一年のお願いを書く。
     source: authored
     hints:
       ja: 例のとおり、「本年もよろしくお願いいたします」と書きましょう。
-      note: 「本年」＝今年。年賀状を読むのは新しい年なので、「来年も」ではなく「本年も」「今年も」と書きます。「いたします」＝「します」のていねいな言い方。
-      en: Finally, I write my request for the new year. (Write it as in the example.)
+      note: 「本年」＝今年。年賀状を読むのは新しい年なので、「本年も」「今年も」と書きます。「いたします」＝「します」のていねいな言い方。
+      en: Next, I write my request for the new year. (Write it as in the example.)
     accept:
-      - prefix: [本年も, 今年も, 本年もどうぞ, 今年もどうぞ, 本年も引き続き, 今年も引き続き, 本年も変わらず, 今年も変わらず, 本年もご指導, 今年もご指導, 本年もご指導のほど, 本年も変わらぬご指導のほど, 本年もご指導ご鞭撻のほど, 本年も何卒, 本年もなにとぞ]
+      - prefix: [本年も, 今年も, 今年も一年, 本年も一年, 本年もどうぞ, 今年もどうぞ, どうぞ本年も, どうぞ今年も, 本年もどうか, 今年もどうか, 本年も引き続き, 今年も引き続き, 引き続き本年も, 引き続き今年も, 本年も変わらず, 今年も変わらず, 本年もご指導, 今年もご指導, 本年もご指導のほど, 今年もご指導のほど, 本年も変わらぬご指導のほど, 本年もご指導ご鞭撻のほど, 本年も変わらぬお付き合いのほど, 本年も何卒, 本年もなにとぞ, 今年も何卒, 今年もなにとぞ]
         core: [よろしくお願いいたします, よろしくお願いします, よろしくお願い申し上げます]
+      - 本年もご指導のほどお願い申し上げます
+      - 本年もご指導くださいますよう、お願い申し上げます
+      # A bare よろしくお願いいたします is a real card line (controller ruling, fix round 1).
+      - prefix: ['', どうぞ, 引き続き, 何卒]
+        core: [よろしくお願いいたします, よろしくお願い申し上げます, よろしくお願いします]
+    next: date
+    branches:
+      # 来年も… is the toast's closing line (days 18–19), but the card is read on New Year's Day: honnen_note explains.
+      - accept:
+          - prefix: [来年も, 来年もどうぞ, 来年も引き続き, どうぞ来年も, 来年も何卒]
+            core: [よろしくお願いいたします, よろしくお願いします, よろしくお願い申し上げます]
+        next: honnen_note
+
+  honnen_note:
+    type: line
+    text: 忘年会の乾杯では「来年も」だったけど、年賀状は元日に読むものだ。「本年もよろしくお願いいたします」と書き直した。
+    source: authored
+    hints:
+      ja: 年賀状を読むのは、新しい年です。だから、「来年」ではなく「本年」と書きます。
+      note: 「本年」＝今年（年賀状を読む、新しい年）。「書き直す」＝もう一度、正しく書く。十二月の挨拶なら「来年も」ですが、年賀状では「本年も」「今年も」です。
+      en: At the year-end party toast it was "next year too", but a New Year's card is read on New Year's Day. I rewrote it as 本年もよろしくお願いいたします.
+    teach: { words: [本年] }
     next: date
 
   date:
@@ -385,10 +425,18 @@ nodes:
           - すぐに直せます
           - すぐ直せます
           - 元に戻せます
-      - prefix: [失敗しても大丈夫です。, 失敗しても大丈夫なので、, 失敗しても大丈夫ですから、, 失敗しても大丈夫。, 今年も一緒に頑張りましょう。]
-        core: [いつでも聞いてください, 何でも聞いてください, 一緒に頑張りましょう, 一緒に頑張ろう, 今年もよろしくお願いします, 今年も一緒に頑張りましょう, 失敗しても大丈夫です]
-      - prefix: [もし分からなかったら、, 分からなかったら、, もし分からないことがあったら、, 分からないことがあったら、, もし分からないことがあれば、, 分からないことがあれば、, もし困ったら、, 困ったら、, もし迷ったら、, 迷ったら、]
-        core: [いつでも聞いてください, すぐに聞いてください, すぐ聞いてください, 聞いてください, いつでも聞いて, すぐ聞いて, いつでも相談してください, 何でも聞いてください, 遠慮しないで聞いてください, 遠慮なく聞いてください]
+          - 誰かが助けてくれます
+          - みんなが助けてくれます
+          - みんなでフォローします
+          - 私がフォローします
+      - prefix: [失敗しても大丈夫です。, 失敗しても大丈夫なので、, 失敗しても大丈夫ですから、, 失敗しても大丈夫ですので、, 失敗しても大丈夫。, 失敗しても大丈夫だから、, 間違えても大丈夫だから、, 間違えても大丈夫なので、, 間違えても大丈夫です。]
+        core: [いつでも聞いてください, 何でも聞いてください, 一緒に頑張りましょう, 一緒に頑張ろう, 今年もよろしくお願いします, 今年も一緒に頑張りましょう, 安心してください, いつでも聞いて]
+      # The friendly openers pair only with a ても／たら line (fix round 1: no plain line on the main path).
+      - prefix: [今年も一緒に頑張りましょう。, 今年もよろしくお願いします。, 本年もよろしくお願いします。]
+        core: [失敗しても大丈夫です, 失敗しても大丈夫, 失敗しても気にしないでください, 間違えても大丈夫です, もし分からなかったら、いつでも聞いてください, 分からないことがあったら、いつでも聞いてください, 何かあったら、いつでも聞いてください, 困ったことがあったら、いつでも聞いてください]
+      - prefix: [もし分からなかったら、, 分からなかったら、, もし分からないことがあったら、, 分からないことがあったら、, もし分からないことがあれば、, 分からないことがあれば、, もし困ったら、, 困ったら、, もし迷ったら、, 迷ったら、, 何かあったら、, もし何かあったら、, 困ったことがあったら、, もし困ったことがあったら、]
+        core: [いつでも聞いてください, すぐに聞いてください, すぐ聞いてください, 聞いてください, いつでも聞いて, すぐ聞いて, いつでも相談してください, 何でも聞いてください, 遠慮しないで聞いてください, 遠慮なく聞いてください, いつでも言ってください, 遠慮なく相談してください]
+      - 失敗しても怒らないから、いつでも聞いてください
       - 分からなくても大丈夫です
       - 困っても、一人で悩まないでください
     next: friend
@@ -408,7 +456,7 @@ nodes:
               - 分からないことは、いつでも聞いてください
               - 困った時は、いつでも聞いてください
           - prefix: ['']
-            core: [気にしないでください, 水曜日はお疲れ様でした, すぐに聞いてください, 今年もよろしく, 一緒に頑張ろう, 頑張ろう, 今年も一緒に頑張ろう]
+            core: [気にしないでください, 水曜日はお疲れ様でした, すぐに聞いてください, 今年もよろしく, 一緒に頑張ろう, 頑張ろう, 今年も一緒に頑張ろう, いつでも相談してください, 遠慮なく聞いてください, 遠慮しないで聞いてください]
         next: suzuki_plain
 
   suzuki_plain:
@@ -462,14 +510,16 @@ nodes:
       en: Have you finished writing all your New Year's cards?
     accept:
       - うん
+      - ばっちり
+      - うん、ばっちり
       - prefix: ['', うん、, うん、もう, もう]
         core: [全部書き終わった, 書き終わった, 全部書いた, 書いた, 全部終わった, 終わった, 全部書き終わりました, 書き終わりました]
       - prefix: ['', うん、]
-        core: [今書き終わったところ, ちょうど今書き終わったところ, ちょうど今書き終わった, さっき書き終わった, 今日全部書いた, さっき全部書いた, ちょうど今終わった]
+        core: [今書き終わったところ, ちょうど今書き終わったところ, ちょうど今書き終わった, さっき書き終わった, 今日全部書いた, さっき全部書いた, ちょうど今終わった, さっき終わった, 今日書き終わった, 全部書けた, 書けた]
     next: mama_done
     branches:
       - accept:
-          - prefix: ['', ううん、, いや、, まだ。]
+          - prefix: ['', ううん、, いや、, まだ。, うん、]
             core:
               - まだ全部は書き終わっていない
               - まだ書き終わっていない
@@ -498,8 +548,16 @@ nodes:
               - まだ全部は書いていない
               - あと一枚残っている
               - 一枚残っている
+              - まだ全部じゃない
+              - あとちょっと
+              - もうちょっと
+              - 鈴木さんのだけまだ
+              - 一枚だけまだ書き終わっていない
+              - 鈴木さんの住所がまだ分からない
+              - もうすぐ書き終わる
+              - まだ半分くらい
           - prefix: ['', ううん、]
-            core: [まだ, まだまだ, うん、ほとんど, ほとんど, だいたい]
+            core: [まだ, まだまだ, うん、ほとんど, ほとんど, だいたい, まだなの]
         next: mama_notyet
 
   mama_done:
