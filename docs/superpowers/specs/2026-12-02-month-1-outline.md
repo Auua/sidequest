@@ -49,7 +49,7 @@ Day N's date = 29 November + N. Types: **C** choices, **T** typed, **D** reading
 
 *(My call)* Branches from Day 1:
 - `aquarium_date` not set → day 6's date is the zoo (same slots, different scene).
-- `aquarium_date` and `weekend_busy` → ハルト already said 来週末 on Day 2, so day 6 is a trip to the zoo to see the panda cub (the day-6 news) and the aquarium moves to **day 14 (Sun 13 Dec)**, replacing `day14-clothes` (the coat moves to day 20's shopping). Day 5's LINE plans whichever comes first.
+- `aquarium_date` and `weekend_busy` → ハルト already said 来週末 on Day 2, so day 6 is a trip to the zoo to see the panda cub (the day-6 news) and the aquarium moves to **day 14 (Sun 13 Dec)**, replacing `day14-clothes` on that path (canon: on the clothes path the coat is bought on day 14; day 20's shopping is the Christmas present, day20-gift). Day 5's LINE plans whichever comes first.
 - `promised_to_cook` not set → day 7 is cooking 肉じゃが for herself and inviting ハルト next time (same grammar).
 
 ### Week 2 — 7–13 December: a release, a new junior, a cold

@@ -68,7 +68,6 @@ describe('day20-gift playthrough', () => {
     expect(r.state.flags.gift_item).toBe('leather')
     walk(r, ['leather_note'])
     expect(nodeOf(r)).toBe('wrap')
-    expect(r.submit('はい')).toEqual({ correct: false })
     expect(r.submit('はい、お願いします')).toEqual({ correct: true })
     expect(nodeOf(r)).toBe('ribbon')
     r.choose(1)
@@ -124,6 +123,11 @@ describe('day20-gift playthrough', () => {
 
   it('slip: a casual reply to the clerk gets a note, then only the two polite replies', () => {
     for (const q of [quest, mother]) {
+      for (const id of ['greet', 'greet_again']) {
+        const n = q.nodes[id]
+        if (n?.type !== 'choice') throw new Error(id)
+        expect(n.options.slice(0, 2).every((o) => o.text.raw.includes('手袋')), id).toBe(true)
+      }
       const r = start('greet', q)
       r.choose(2)
       expect(r.view().kind).toBe('feedback')
@@ -138,7 +142,7 @@ describe('day20-gift playthrough', () => {
     }
   })
 
-  it.each(['暖かいのがいいです', '暖かい手袋はありますか', '暖かいほどいいです', '手が冷たいので、暖かいのがいいです'])(
+  it.each(['暖かいのがいいです', '暖かいのにします', '暖かいほどいいです', '手が冷たいので、暖かいのがいいです'])(
     'a plain wish (%s) branches to clerk_plain, which models 暖かければ暖かいほど, then rejoins',
     (answer) => {
       const r = start('ask_kind')
@@ -148,9 +152,40 @@ describe('day20-gift playthrough', () => {
     },
   )
 
+  it.each(['暖かい手袋はありますか', '暖かいのありますか', '暖かいのがあれば'])(
+    'a question (%s) branches to clerk_have, which answers it and models 暖かければ暖かいほど, then rejoins',
+    (answer) => {
+      const r = start('ask_kind')
+      expect(r.submit(answer)).toEqual({ correct: true })
+      walk(r, ['clerk_have'])
+      expect(nodeOf(r)).toBe('show_two')
+    },
+  )
+
+  it('recipient openers follow the profile (彼は on f-m, 母は elsewhere)', () => {
+    expect(start('ask_kind').submit('彼は手が冷たいので、暖かければ暖かいほどいいです')).toEqual({ correct: true })
+    expect(start('ask_kind').submit('母は手が冷たいので、暖かければ暖かいほどいいです')).toEqual({ correct: false })
+    expect(start('ask_kind', mother).submit('母は手が冷たいので、暖かければ暖かいほどいいです')).toEqual({ correct: true })
+    expect(start('ask_kind', mother).submit('彼は手が冷たいので、暖かければ暖かいほどいいです')).toEqual({ correct: false })
+  })
+
+  it('wrap drills no target: bare はい／ええ go on; いいえ、大丈夫です declines; bare 大丈夫です is in neither list', () => {
+    for (const yes of ['はい', 'ええ', 'はい、ぜひ', 'ラッピングお願いします']) {
+      const r = start('wrap')
+      expect(r.submit(yes), yes).toEqual({ correct: true })
+      expect(nodeOf(r)).toBe('ribbon')
+    }
+    for (const no of ['いいえ、大丈夫です', 'ラッピングは大丈夫です', '袋だけで']) {
+      const r = start('wrap')
+      expect(r.submit(no), no).toEqual({ correct: true })
+      expect(nodeOf(r)).toBe('no_wrap')
+    }
+  })
+
   it('Vば〜ほど is modelled on every path, and the target is in the hints', () => {
     expect(textOf(quest, 'think')).toBe('考えれば考えるほどわからなくなる。')
     expect(textOf(quest, 'clerk_plain')).toContain('暖かければ暖かいほど')
+    expect(textOf(quest, 'clerk_have')).toContain('暖かければ暖かいほど')
     expect(textOf(quest, 'leather_note')).toContain('使えば使うほど')
     expect(textOf(quest, 'outside')).toContain('近づけば近づくほど')
     expect(textOf(mother, 'outside')).toContain('近づけば近づくほど')
@@ -180,7 +215,7 @@ describe('day20-gift playthrough', () => {
     ['ask_kind', 'はい'],
     ['ask_kind', '黒いのがいいです'],
     ['ask_tag', 'スマホ'],
-    ['wrap', 'はい'],
+    ['ask_tag', 'スマホ対応って何'],
     ['wrap', '大丈夫です'],
     ['pay_how', 'はい'],
   ])('%s rejects %s', (id, answer) => {
