@@ -6,8 +6,8 @@
 # Flow: arrive (四時半, getting dark; 行ってみたら、すごい人だった: g-tara-ta) → stalls (handmade decorations, hot drinks;
 #   ソーセージを焼くいい匂いがする: g-ga-suru) → bells (鈴の音もする) → menu (the drinks stall's blackboard: ホットワイン 600円,
 #   ホットチョコレート 500円, マグカップ代 500円 refunded when the mug comes back; 〜と書いてある review) → order (typed; chocolate
-#   → served_choc, wine branch → served_wine) → sip → taste (typed target: シナモンの味がします; a plain おいしいです is
-#   correct Japanese and branches to taste_plain, where the stallholder models 〜の味がする) → voice (後ろから声がした。
+#   → served_choc → sip_choc → taste_choc, wine branch → served_wine → sip_wine → taste_wine; typed target: シナモンの味がします,
+#   each drink accepting only its own flavours; a plain おいしいです branches to taste_plain, which models 〜の味がする) → voice (後ろから声がした。
 #   振り向いたら、山口さんだった) → yamaguchi_hi → hi_reply (choice) → how (typed target: 来てみたら、すごい人でした; a plain
 #   reply branches to how_plain, where 山口さん models it) → yama_story (去年は五時ぎりぎりに来たら…) → countdown → lights →
 #   bigger (去年より大きい気がします) → mug (etiquette: leaving the mug on a bench is the slip → mug_again) → mug_return /
@@ -22,11 +22,13 @@
 # Etiquette point: at the market, used mugs go back to the stall (or home with you); leaving one on a bench leaves the
 #   clearing up to someone else (hedged).
 # Typed answers in full forms; the engine strips leading fillers and a final ね／よ, and expands contractions.
-#   taste: any taste or smell named with がする goes on (chocolate and orange are accepted on both drinks; sip_more doesn't
-#   repeat what she named). order: both drinks on the board are orderable; nothing else is sold at this stall.
+#   taste_choc / taste_wine: a taste or smell named with がする goes on, each drink only with its own flavours (chocolate;
+#   orange and wine). order: both drinks on the board are orderable, by bare name too; nothing else is sold at this stall.
 # validate warnings kept: "四時半" (merged so it reads よじはん, not よんじはん); "600" and "500" (prices on the blackboard,
-#   written in digits as on a real board; the 円 after them carries the word, as in the news); "ハルト" (the partner's name in
-#   the f-m closing thought). None is a teach word; furigana is right (export).
+#   written in digits as on a real board; the 円 after them carries the word, as in the news); "合わせる" (pinned to an
+#   authored gloss, which the validator reports as not in the dictionary; the card shows the gloss: export); "ぎやかで
+#   びっくりしました" (kuromoji splits the grid answer 来たら、にぎやかでびっくりしました oddly; it still matches: probe);
+#   "ハルト" (the partner's name in the f-m closing thought). Furigana is right (export).
 id: day20-market
 title: 夕方・行ってみたら
 review: unreviewed
@@ -38,6 +40,7 @@ readings:
   鈴: すず
   黒板: こくばん
   一口: ひとくち
+  一杯: いっぱい   # in the order accepts: 一杯ください (kuromoji reads いちはい)
   両手: りょうて
   明かり: あかり
   周り: まわり
@@ -46,21 +49,21 @@ senses:
   屋台: 1182720                      # 小さな屋台: "stall; stand"
   一口: { id: 1162370, sense: 2 }    # 一口飲んでみた: "sip", not "mouthful; bite"
   両手: 1553660                      # 両手で持って: "both hands" (not 諸手)
-  周り: { id: 1604290, sense: 3 }    # 周りの人たち: "people surrounding oneself"
+  周り: { id: 1604290, sense: 2 }    # 周りの人たち: "surroundings; vicinity" (人たち carries "people")
   つく: { id: 1441400, sense: 2 }    # 明かりがついた: 点く "to be turned on (of a light)", not 付く
   明かり: { id: 1586210, sense: 2 }  # ツリーに明かりがついた: "lights; lamp"
   返却口: { id: 2648270, sense: 2 }  # マグカップの返却口: "tray return station"
-  合わせる: { id: 1284480, sense: 2 }  # マグカップ代と合わせて: "to add up; to total", not "to match"
+  合わせる: { gloss: "to add together; (〜と合わせて) including" }  # マグカップ代と合わせて; JMdict s2 "to combine" is cut short on the card
 nodes:
   arrive:
     type: line
-    text: 夕方の四時半。商店街をもう少し歩いてから、中央公園に寄ってみた。ニュースで見たクリスマスマーケットは、初めてだ。広場まで行ってみたら、すごい人だった。
+    text: 夕方の四時半。商店街をしばらく歩いてから、中央公園に寄ってみた。今日から始まった、ニュースのクリスマスマーケットだ。こういうマーケットに来るのは、初めてだ。広場まで行ってみたら、すごい人だった。
     source: authored
     backdrop: park
     hints:
-      ja: 夕方です。買い物の後で、中央公園に来ました。クリスマスマーケットは初めてです。広場に行くと、人がとても多かったです。
+      ja: 夕方です。買い物の後で、中央公園に来ました。今日から始まったクリスマスマーケットです。こういうマーケットは初めてです。広場に行くと、人がとても多かったです。
       note: 「寄ってみた」＝ついでに行ってみた。「広場」＝広い場所。「行ってみたら、〜だった」＝行った時に、〜だとわかった（思っていなかったこと）。「すごい人」＝人がとても多いこと。
-      en: Half past four in the afternoon. After walking round the shopping street a little longer, I dropped in at Central Park. It's my first time at the Christmas market from the news. When I got as far as the square, it was packed.
+      en: Half past four in the afternoon. After walking round the shopping street for a while, I dropped in at Central Park. It's the Christmas market from the news, which opened today. It's my first time at a market like this. When I got as far as the square, it was packed.
     teach: { grammar: [g-tara-ta] }
     next: stalls
 
@@ -108,17 +111,22 @@ nodes:
       note: 「ご注文をどうぞ」＝何がほしいか言ってください。「〜を一つください」「〜をお願いします」で注文します。
       en: Welcome! What can I get you? (Order one of the two drinks.)
     accept:
+      - ホットチョコレート   # the bare drink name: a normal way to order at a stall
+      - ホットチョコ
+      - ホットチョコレートを一つください。マグカップで
       - prefix: [ホットチョコレート, ホットチョコ]
-        core: [を一つください, 一つください, をください, ください, を一つお願いします, 一つお願いします, をお願いします, お願いします, を一杯ください, 一杯ください, を一杯お願いします, 一杯お願いします, にします, でお願いします, を一つ, 一つ, で, を一つもらえますか, を一ついただけますか]
+        core: [を一つください, 一つください, をください, ください, を一つお願いします, 一つお願いします, をお願いします, お願いします, を一つお願いいたします, をお願いいたします, を一杯ください, 一杯ください, を一杯お願いします, 一杯お願いします, にします, にしようかな, がいいです, でいいです, でお願いします, を一つ, 一つ, で, を一つもらえますか, を一ついただけますか]
       - prefix: ['', じゃあ、]
-        core: [チョコレートを一つください, チョコレートをお願いします, チョコのほうをお願いします, チョコのほうを一つください, ホットチョコレートのほうをお願いします, 五百円のほうをお願いします]
+        core: [チョコレートを一つください, チョコレートをください, チョコレートください, チョコレートを一つ, チョコレート一つ, チョコレートをお願いします, チョコレートにします, チョコレートがいいです, チョコのほうをお願いします, チョコのほうを一つください, ホットチョコレートのほうをお願いします, 五百円のほうをお願いします]
     next: served_choc
     branches:
       - accept:
+          - ホットワイン
+          - ホットワインを一つください。マグカップで
           - prefix: [ホットワイン]
-            core: [を一つください, 一つください, をください, ください, を一つお願いします, 一つお願いします, をお願いします, お願いします, を一杯ください, 一杯ください, を一杯お願いします, 一杯お願いします, にします, でお願いします, を一つ, 一つ, で, を一つもらえますか, を一ついただけますか]
+            core: [を一つください, 一つください, をください, ください, を一つお願いします, 一つお願いします, をお願いします, お願いします, を一つお願いいたします, をお願いいたします, を一杯ください, 一杯ください, を一杯お願いします, 一杯お願いします, にします, にしようかな, がいいです, でいいです, でお願いします, を一つ, 一つ, で, を一つもらえますか, を一ついただけますか]
           - prefix: ['', じゃあ、]
-            core: [ワインを一つください, ワインをお願いします, ワインのほうをお願いします, ワインのほうを一つください, ホットワインのほうをお願いします, 六百円のほうをお願いします]
+            core: [ワインを一つください, ワインをください, ワインください, ワインを一つ, ワイン一つ, ワインをお願いします, ワインにします, ワインがいいです, ワインのほうをお願いします, ワインのほうを一つください, ホットワインのほうをお願いします, 六百円のほうをお願いします]
         next: served_wine
 
   served_choc:
@@ -131,7 +139,7 @@ nodes:
       note: 「〜と合わせて」＝〜も入れて、全部で。「入れてあります」＝（前に）入れて、今も入っている。
       en: One hot chocolate. With the mug, that comes to 1,000 yen. There's a little cinnamon in it.
     teach: { words: [合わせる] }
-    next: sip
+    next: sip_choc
 
   served_wine:
     type: line
@@ -143,9 +151,9 @@ nodes:
       note: 「〜と合わせて」＝〜も入れて、全部で。「温めてあります」＝（前に）温めて、今も温かい。
       en: One mulled wine. With the mug, that comes to 1,100 yen. It's warmed with cinnamon and orange.
     teach: { words: [合わせる, 温める] }
-    next: sip
+    next: sip_wine
 
-  sip:
+  sip_choc:
     type: line
     text: 赤いマグカップを両手で持って、一口飲んでみた。体の中から、ゆっくり温まっていく。
     source: authored
@@ -154,11 +162,25 @@ nodes:
       note: 「両手」＝右の手と左の手。「一口」＝口に一回入れるくらい（少し）。「温まっていく」＝だんだん温かくなる。
       en: Holding the red mug in both hands, I take a sip. I warm up slowly from the inside.
     teach: { words: [両手, 一口] }
-    next: taste
+    next: taste_choc
 
-  # The target: シナモンの味がします (both drinks have cinnamon: served_*). A plain おいしいです is correct Japanese and
-  # branches to taste_plain, where the stallholder models 〜の味がする.
-  taste:
+  sip_wine:
+    type: line
+    text: 赤いマグカップを両手で持って、一口飲んでみた。体の中から、ゆっくり温まっていく。
+    source: authored
+    hints:
+      ja: 赤いカップを二つの手で持って、少し飲みました。体が温かくなってきました。
+      note: 「両手」＝右の手と左の手。「一口」＝口に一回入れるくらい（少し）。「温まっていく」＝だんだん温かくなる。
+      en: Holding the red mug in both hands, I take a sip. I warm up slowly from the inside.
+    teach: { words: [両手, 一口] }
+    next: taste_wine
+
+  # The target: シナモンの味がします (both drinks have cinnamon). The drinks split here so each accepts only what is in it
+  # (served_choc: シナモン; served_wine: シナモンとオレンジ, and the wine itself); shared grids are YAML anchors.
+  # A plain おいしいです is correct Japanese and branches to taste_plain, where the stallholder models 〜の味がする.
+  # 熱いです, ちょっと甘いです and シナモンの味が強いです are in neither list: they can be complaints, and taste_plain opens
+  # with よかった！ (甘いです alone matches うまいです, since 甘い is also a spelling of うまい, and goes to taste_plain.)
+  taste_choc:
     type: input
     speaker: 店員
     text: お味はいかがですか？
@@ -168,45 +190,46 @@ nodes:
       note: 「お味はいかがですか」＝味はどうですか（ていねいな言い方）。「〜の味がする」＝口で〜を感じる。
       en: How does it taste? (Say what you can taste, with 〜の味がします.)
     accept:
-      - prefix: ['', おいしいです。, 甘くて、, 温かくて、, ちょっと, 少し, ほんのり]
-        core:
-          - シナモンの味がします
-          - シナモンの味がする
-          - シナモンの味がしておいしいです
-          - シナモンの香りがします
-          - シナモンの香りがする
-          - シナモンの香りがしておいしいです
-          - シナモンの匂いがします
-          - シナモンの匂いがする
-          - シナモンの風味がします
-          - シナモンの風味がする
-      - prefix: ['', おいしいです。]
-        core:
-          - いい香りがします
-          - いい匂いがします
-          - いい香りがする
-          - いい匂いがする
-          - 甘い味がします
-          - 甘い味がする
-          - オレンジの味がします
-          - オレンジの香りがします
-          - チョコレートの味がします
-          - クリスマスの味がします
-          - 優しい味がします
-          - シナモンとオレンジの味がします
-          - シナモンとオレンジの香りがします
-          - オレンジとシナモンの味がします
-          - 甘くていい香りがします
-          - 甘くていい匂いがします
+      - &cinnamon
+        prefix: ['', おいしいです。, 甘くて、, 温かくて、, ちょっと, 少し, ほんのり]
+        core: [シナモンの味がします, シナモンの味がする, シナモンの味がしました, シナモンの味がしておいしいです, シナモンの味がしておいしい, シナモンの味がして、体が温まります, シナモンの味がして、温かいです, シナモンの香りがします, シナモンの香りがする, シナモンの香りがしておいしいです, シナモンの匂いがします, シナモンの匂いがする, シナモンの風味がします, シナモンの風味がする]
+      - &cinnamon_adverb
+        prefix: ['', おいしいです。]
+        core: [シナモンの味がちょっとします, シナモンの味が少しします, シナモンの香りがちょっとします, シナモンの香りが少しします]
+      - &neutral
+        prefix: ['', おいしいです。]
+        core: [いい香りがします, いい匂いがします, いい香りがする, いい匂いがする, 甘い味がします, 甘い味がする, クリスマスの味がします, 優しい味がします, 甘くていい香りがします, 甘くていい匂いがします]
+      - prefix: ['', おいしいです。, 甘くて、]
+        core: [チョコレートの味がします, チョコの味がします, チョコレートの香りがします, チョコレートとシナモンの味がします, シナモンとチョコレートの味がします]
     next: sip_more
     branches:
-      - accept:
+      - accept: &plain
           - prefix: ['', とても, すごく, 本当に]
-            core: [おいしいです, おいしい, おいしかったです, うまいです, 甘いです, 甘くておいしいです, 温かいです, 温かくておいしいです, 体が温まります, 温まります, 最高です, ちょうどいいです]
+            core: [おいしいです, おいしい, おいしかったです, うまいです, 甘くておいしいです, 温かいです, 温かくておいしいです, 温かくて甘いです, 体が温まります, 温まります, 最高です, ちょうどいいです, ちょうどいい甘さです, いい香りです]
           - prefix: ['', はい、, ええ、]
-            core: [おいしいです, 甘くておいしいです, 温かくておいしいです]
+            core: [おいしいです, 甘くておいしいです, 温かくておいしいです, おいしいです。ありがとうございます, ありがとうございます。おいしいです]
           - prefix: ['', おいしいです。]
             core: [シナモンが効いています, シナモンが効いていておいしいです]
+        next: taste_plain
+
+  taste_wine:
+    type: input
+    speaker: 店員
+    text: お味はいかがですか？
+    source: authored
+    hints:
+      ja: シナモンとオレンジが入っていると言っていました。「〜の味がします」と、感じた味を言いましょう。
+      note: 「お味はいかがですか」＝味はどうですか（ていねいな言い方）。「〜の味がする」＝口で〜を感じる。
+      en: How does it taste? (Say what you can taste, with 〜の味がします.)
+    accept:
+      - *cinnamon
+      - *cinnamon_adverb
+      - *neutral
+      - prefix: ['', おいしいです。]
+        core: [オレンジの味がします, オレンジの香りがします, シナモンとオレンジの味がします, シナモンとオレンジの香りがします, オレンジとシナモンの味がします, オレンジとシナモンの香りがします, ワインの味がします, ワインの香りがします]
+    next: sip_more
+    branches:
+      - accept: *plain
         next: taste_plain
 
   taste_plain:
@@ -230,7 +253,6 @@ nodes:
       ja: 店の人はうれしそうです。この店は、シナモンを少し多く入れています。
       note: 「多め」＝いつもより少し多いこと。「〜が一番」＝〜がいちばんいい。
       en: Thank you. We put in a little extra cinnamon every year. On a cold day, there's nothing better.
-    teach: { words: [毎年] }
     next: voice
 
   voice:
@@ -272,8 +294,11 @@ nodes:
         en: Good evening. I'm on my way back from buying a present.
         next: how
 
-  # The target: 来てみたら、すごい人でした. A plain reply (すごい人ですね, 楽しいです) is correct Japanese and branches to
-  # how_plain, where 山口さん models 来てみたら…, then rejoins.
+  # The target: 来てみたら、すごい人でした. One shared grid: opener + verb (来てみたら／寄ってみたら／行ってみたら／来たら) ×
+  # one set of consequences (びっくりしました／驚きました paired; present 楽しいです is natural for a state still going on;
+  # plain past is a little casual to a neighbour but not wrong). A plain reply (すごい人ですね, 楽しいです) is correct Japanese
+  # and branches to how_plain, where 山口さん models 来てみたら…, then rejoins. arrive establishes her first visit, so
+  # いいえ／毎年来ています are ruled out by the scene and in no list.
   how:
     type: input
     speaker: yamaguchi
@@ -284,85 +309,26 @@ nodes:
       note: 「来てみて、どうですか」＝来てみた感想を聞いている。「来てみたら、〜でした」＝来た時に、（思っていなかった）〜だとわかった。
       en: I see. Is this your first time at the market? How do you find it? (Say that when you came, it turned out to be packed, with 来てみたら…)
     accept:
-      - prefix: ['', はい、, 初めてです。, はい、初めてです。, 初めて, ニュースを見て, ニュースで見て, 今日初めて]
-        core:
-          - 来てみたら、すごい人でした
-          - 来てみたら、人がいっぱいでした
-          - 来てみたら、人がたくさんいました
-          - 来てみたら、人が多くてびっくりしました
-          - 来てみたら、すごい人でびっくりしました
-          - 来てみたら、思ったより人が多かったです
-          - 来てみたら、人が多かったです
-          - 来てみたら、すごく人が多かったです
-          - 来てみたら、びっくりするほど人が多かったです
-          - 来てみたら、人でいっぱいでした
-          - 来てみたら、思ったより混んでいました
-          - 来てみたら、すごく混んでいました
-          - 来てみたら、とても混んでいました
-          - 来てみたら、混んでいました
-          - 来てみたら、お店がたくさんありました
-          - 来てみたら、楽しかったです
-          - 来てみたら、とても楽しかったです
-          - 来てみたら、すごく楽しかったです
-          - 来てみたら、とてもにぎやかでした
-          - 来てみたら、にぎやかでした
-          - 来てみたら、にぎわっていました
-          - 来てみたら、すごくきれいでした
-          - 寄ってみたら、すごい人でした
-          - 寄ってみたら、人がいっぱいでした
-          - 寄ってみたら、人がたくさんいました
-          - 寄ってみたら、人が多くてびっくりしました
-          - 寄ってみたら、思ったより人が多かったです
-          - 寄ってみたら、すごく混んでいました
-          - 寄ってみたら、楽しかったです
-          - 寄ってみたら、とてもにぎやかでした
-          - 行ってみたら、すごい人でした
-          - 行ってみたら、人がいっぱいでした
-          - 来たら、すごい人でした
-          - 来たら、人がいっぱいでした
-          - 来たら、人が多くてびっくりしました
-          - 来たら、思ったより人が多かったです
-      # Plain past is a little casual to a neighbour but not wrong.
-      - prefix: ['', 初めて]
-        core: [来てみたら、すごい人だった, 来てみたら、人がいっぱいだった, 来てみたら、すごく混んでいた, 来てみたら、人が多かった]
+      - prefix: [来てみたら、, 寄ってみたら、, 行ってみたら、, 来たら、, はい、来てみたら、, はい、寄ってみたら、, はい、行ってみたら、, はい、来たら、, 初めてです。来てみたら、, 初めてです。寄ってみたら、, 初めてです。行ってみたら、, 初めてです。来たら、, はい、初めてです。来てみたら、, はい、初めてです。寄ってみたら、, はい、初めてです。行ってみたら、, はい、初めてです。来たら、, ニュースを見て来てみたら、, ニュースを見て寄ってみたら、, ニュースを見て行ってみたら、, ニュースを見て来たら、, ニュースで見て来てみたら、, ニュースで見て寄ってみたら、, ニュースで見て行ってみたら、, ニュースで見て来たら、, 初めて来てみたら、, 今日初めて来てみたら、, 初めて行ってみたら、, 初めて来たら、]
+        core: [すごい人でした, すごい人だった, すごかったです, 人がいっぱいでした, 人がいっぱいだった, 人でいっぱいでした, 人がたくさんいました, 人が多かったです, 人が多かった, 人がすごく多かったです, すごく人が多かったです, 思ったより人が多かったです, 思っていたより人が多かったです, びっくりするほど人が多かったです, 人が多くて大変でした, 人が多くてびっくりしました, 人が多くて驚きました, すごく人が多くてびっくりしました, すごく人が多くて驚きました, すごい人でびっくりしました, すごい人で驚きました, 人がたくさんいてびっくりしました, 人がたくさんいて驚きました, 混んでいてびっくりしました, 混んでいて驚きました, すごく混んでいてびっくりしました, すごく混んでいて驚きました, にぎやかでびっくりしました, にぎやかで驚きました, 思ったより混んでいました, すごく混んでいました, とても混んでいました, 混んでいました, すごく混んでいた, 思ったよりにぎやかでした, とてもにぎやかでした, にぎやかでした, にぎわっていました, お店がたくさんありました, お店が多かったです, 思ったより大きかったです, 楽しかったです, とても楽しかったです, すごく楽しかったです, 楽しいです, すごく楽しいです, とても楽しいです, きれいでした, とてもきれいでした, すごくきれいでした]
     next: yama_story
     branches:
       - accept:
-          - prefix: ['', はい、, 初めてです。, はい、初めてです。]
-            core:
-              - すごい人ですね
-              - 人が多いですね
-              - 人がいっぱいですね
-              - 人がたくさんいますね
-              - 混んでいますね
-              - すごく混んでいますね
-              - 楽しいです
-              - とても楽しいです
-              - すごく楽しいです
-              - 楽しかったです
-              - にぎやかですね
-              - にぎやかで楽しいです
-              - きれいですね
-              - いいですね
-              - 素敵ですね
-              - 人が多くてびっくりしました
-              - すごい人でびっくりしました
-              - 思ったより人が多いです
-              - 思ったより人が多かったです
-              - 人が多いけど、楽しいです
-          - prefix: ['', はい、]
-            core: [初めてです, 初めて来ました, 初めて来ました。楽しいです]
+          - prefix: ['', はい、, ええ、, 初めてです。, はい、初めてです。]
+            core: [すごい人ですね, すごいですね, 人が多いですね, 人がいっぱいですね, 人がたくさんいますね, 混んでいますね, すごく混んでいますね, 楽しいです, 楽しいですね, とても楽しいです, すごく楽しいです, 楽しかったです, にぎやかですね, にぎやかで楽しいです, にぎやかで、楽しいですね, きれいですね, いいですね, 素敵ですね, 人が多くてびっくりしました, 人が多くて驚きました, すごい人でびっくりしました, 思ったより人が多いです, 思ったより人が多かったです, 人が多いけど、楽しいです, 人が多くて楽しいです, 来てみて、よかったです, 来てよかったです]
+          - prefix: ['', はい、, ええ、]
+            core: [初めてです, 初めて来ました, 初めて来ました。楽しいです, 初めてです。楽しいです, 初めてです。すごい人ですね]
         next: how_plain
 
   how_plain:
     type: line
     speaker: yamaguchi
-    text: わかります。私も初めての時、来てみたら、すごい人でびっくりしました。
+    text: そうですか。私も初めての時は、来てみたら、すごい人でびっくりしました。
     source: authored
     hints:
       ja: 山口さんも、初めて来た時、人がとても多くて、おどろきました。
-      note: 「来てみたら、〜でびっくりしました」＝来た時に〜だとわかって、おどろいた。「わかります」＝（気持ちが）よくわかる。
-      en: I know what you mean. The first time I came, it was so packed it surprised me.
+      note: 「来てみたら、〜でびっくりしました」＝来た時に〜だとわかって、おどろいた。「初めての時は」＝一回目に来た時は。
+      en: I see. The first time I came, it was so packed it surprised me.
     teach: { grammar: [g-tara-ta] }
     next: yama_story
 
@@ -375,7 +341,7 @@ nodes:
       ja: 山口さんは毎年ツリーを見に来ます。去年は遅く来て、人が多くて、ツリーがよく見えませんでした。
       note: 「ぎりぎり」＝時間がもう少しでなくなるところ。「来たら、〜でした」＝来た時、〜だった（思っていなかったこと）。「ほとんど」＝だいたい全部。「早め」＝いつもより少し早く。
       en: I come every year to see the tree lit up. Last year I got here right on five, and there were so many people in front that I could hardly see a thing. So this year I came early.
-    teach: { words: [ぎりぎり, ほとんど], grammar: [g-tara-ta] }
+    teach: { words: [毎年, ぎりぎり, ほとんど], grammar: [g-tara-ta] }
     next: countdown
 
   countdown:
@@ -414,7 +380,7 @@ nodes:
 
   mug:
     type: choice
-    text: 飲み終わったマグカップは、もう空っぽだ。どうしよう。
+    text: マグカップは、もう空っぽだ。どうしよう。
     source: authored
     hints:
       ja: 飲み物がなくなりました。カップをどうするか、決めましょう。

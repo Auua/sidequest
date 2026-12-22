@@ -57,8 +57,9 @@ describe('day20-market playthrough', () => {
     expect(nodeOf(r)).toBe('order')
     expect(r.submit('ソーセージをください')).toEqual({ correct: false })
     expect(r.submit('ホットチョコレートを一つください')).toEqual({ correct: true })
-    walk(r, ['served_choc', 'sip'])
-    expect(nodeOf(r)).toBe('taste')
+    walk(r, ['served_choc', 'sip_choc'])
+    expect(nodeOf(r)).toBe('taste_choc')
+    expect(r.submit('オレンジの味がします')).toEqual({ correct: false })
     expect(r.submit('シナモンの味がします')).toEqual({ correct: true })
     walk(r, ['sip_more', 'voice', 'yamaguchi_hi'])
     expect(nodeOf(r)).toBe('hi_reply')
@@ -73,7 +74,7 @@ describe('day20-market playthrough', () => {
     expect(r.view().kind).toBe('end')
 
     const taught = r.state.taughtToday
-    for (const w of ['屋台', '手作り', '飾り', '鈴', '黒板', '両手', '一口', '振り向く', '周り', '集まる', '明かり', '空っぽ', '振り返る']) {
+    for (const w of ['屋台', '手作り', '飾り', '鈴', '黒板', '両手', '一口', '振り向く', '毎年', '周り', '集まる', '明かり', '空っぽ', '振り返る']) {
       expect(taught.some((t) => t.includes(w)), w).toBe(true)
     }
     for (const g of ['g-ga-suru', 'g-tara-ta', 'g-to-kaite-aru']) expect(taught.some((t) => t.includes(g)), g).toBe(true)
@@ -83,7 +84,8 @@ describe('day20-market playthrough', () => {
     const r = new QuestRunner(other, fresh())
     walk(r, ['arrive', 'stalls', 'bells', 'menu'])
     expect(r.submit('ホットワインをお願いします')).toEqual({ correct: true })
-    walk(r, ['served_wine', 'sip'])
+    walk(r, ['served_wine', 'sip_wine'])
+    expect(nodeOf(r)).toBe('taste_wine')
     expect(r.submit('おいしいです')).toEqual({ correct: true })
     walk(r, ['taste_plain', 'voice', 'yamaguchi_hi'])
     r.choose(1)
@@ -98,7 +100,7 @@ describe('day20-market playthrough', () => {
     walk(r, ['mug_keep', 'home', 'walk'])
     expect(r.view().kind).toBe('end')
     const taught = r.state.taughtToday
-    for (const w of ['温める', '返却口', '集める']) expect(taught.some((t) => t.includes(w)), w).toBe(true)
+    for (const w of ['温める', '毎年', '返却口', '集める']) expect(taught.some((t) => t.includes(w)), w).toBe(true)
     for (const g of ['g-ga-suru', 'g-tara-ta']) expect(taught.some((t) => t.includes(g)), g).toBe(true)
   })
 
@@ -135,15 +137,31 @@ describe('day20-market playthrough', () => {
     expect(nodeOf(r)).toBe('mug_return')
   })
 
-  it.each(['おいしいです', '温かくておいしいです', '体が温まります', 'シナモンが効いています'])(
-    'a plain taste reply (%s) branches to taste_plain, which models 〜の味がする, then rejoins',
+  it.each(['おいしいです', '温かくておいしいです', '体が温まります', 'シナモンが効いています', 'ちょうどいい甘さです'])(
+    'a plain taste reply (%s) branches to taste_plain on both drinks, which models 〜の味がする, then rejoins',
     (answer) => {
-      const r = start('taste')
-      expect(r.submit(answer)).toEqual({ correct: true })
-      walk(r, ['taste_plain'])
-      expect(nodeOf(r)).toBe('voice')
+      for (const id of ['taste_choc', 'taste_wine']) {
+        const r = start(id)
+        expect(r.submit(answer)).toEqual({ correct: true })
+        walk(r, ['taste_plain'])
+        expect(nodeOf(r)).toBe('voice')
+      }
     },
   )
+
+  it('each drink accepts only its own flavours (chocolate; orange and wine); cinnamon goes on for both', () => {
+    for (const [id, own, other] of [
+      ['taste_choc', ['チョコレートの味がします', 'チョコの味がします'], ['オレンジの味がします', 'ワインの香りがします', 'シナモンとオレンジの味がします']],
+      ['taste_wine', ['オレンジの味がします', 'ワインの香りがします', 'シナモンとオレンジの味がします'], ['チョコレートの味がします', 'チョコの味がします']],
+    ] as const) {
+      for (const a of [...own, 'シナモンの味がします', 'シナモンの味がちょっとします', 'いい香りがします']) {
+        const r = start(id)
+        expect(r.submit(a), `${id} ${a}`).toEqual({ correct: true })
+        expect(nodeOf(r)).toBe('sip_more')
+      }
+      for (const a of other) expect(start(id).submit(a), `${id} ${a}`).toEqual({ correct: false })
+    }
+  })
 
   it.each(['すごい人ですね', '楽しいです', '初めて来ました', '人が多くてびっくりしました'])(
     'a plain reply (%s) branches to how_plain, which models 来てみたら…, then rejoins',
@@ -166,7 +184,9 @@ describe('day20-market playthrough', () => {
     expect(textOf(quest, 'yama_story')).toContain('来たら')
     expect(textOf(quest, 'bigger')).toContain('気がします')
     expect(textOf(quest, 'menu')).toContain('と書いてある')
-    expect(inputOf(quest, 'taste').hints.ja.raw).toContain('〜の味がします')
+    expect(inputOf(quest, 'taste_choc').hints.ja.raw).toContain('〜の味がします')
+    expect(inputOf(quest, 'taste_wine').hints.ja.raw).toContain('〜の味がします')
+    expect(textOf(quest, 'how_plain')).toMatch(/^そうですか。/)
     expect(inputOf(quest, 'how').hints.ja.raw).toContain('来てみたら')
     // Both drinks carry cinnamon, so the taste target fits either order.
     expect(textOf(quest, 'served_choc')).toContain('シナモン')
@@ -175,7 +195,7 @@ describe('day20-market playthrough', () => {
 
   it('every accepted answer, in kanji and in kana, goes on (two profiles)', () => {
     for (const q of [quest, other]) {
-      for (const id of ['order', 'taste', 'how']) {
+      for (const id of ['order', 'taste_choc', 'taste_wine', 'how']) {
         const n = inputOf(q, id)
         const groups: [typeof n.accept, string][] = [[n.accept, n.next], ...(n.branches ?? []).map((b) => [b.accept, b.next] as [typeof n.accept, string])]
         for (const [answers, next] of groups) {
@@ -195,9 +215,12 @@ describe('day20-market playthrough', () => {
     ['order', 'はい'],
     ['order', '一つください'],
     ['order', 'ソーセージをください'],
-    ['taste', 'はい'],
-    ['taste', 'シナモン'],
-    ['taste', 'まずいです'],
+    ['taste_choc', 'はい'],
+    ['taste_choc', 'シナモン'],
+    ['taste_choc', 'まずいです'],
+    ['taste_choc', '熱いです'],
+    ['taste_wine', 'ちょっと甘いです'],
+    ['taste_wine', 'シナモンの味が強いです'],
     ['how', 'はい'],
     ['how', 'いいえ'],
   ])('%s rejects %s', (id, answer) => {
