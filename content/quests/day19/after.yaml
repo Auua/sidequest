@@ -1,0 +1,437 @@
+# Day 19, 夜 at home (Friday 18 December), after the 忘年会 (day19-bonenkai): a LINE chat with the partner (ハルト in f-m;
+# presentation: phone). Other profiles skip this slot (romance is f-m only, as in day13-recovered).
+# Canon before tonight (docs/canon.md "Day 19 忘年会"): the party at まるや 19:00–21:00 in the cold spell; she gave the toast
+# without tripping over 僭越ながら; she declined a second drink (お酒はあまり強くない) and had ウーロン茶 (or a little 熱燗
+# first); the 二次会 was karaoke by the station (flag nijikai). ハルト has not been told about the toast on screen, so he
+# hears about it tonight; his last scene was the aquarium (day 14).
+# Flow: she gets home (nijikai true: 十一時半, after the karaoke; false or unset: 十時少し前, the platform was packed) to a cold
+#   room, and sees ハルト's LINE from 八時 (今夜も寒いな。何してる？) → reply_choice (etiquette: replying two hours late
+#   without a word of apology is the slip; reply_again offers only the two good replies) → ハルト: 返事がないから、もう寝たの
+#   かと思った → she tells him she gave the toast (choice) → ハルト: 人前で話すのって、緊張するだろ？ (だろ？ model) →
+#   stumble (typed, the でしょう？ target): 一回も噛まなかったよ。すごいでしょ？; plain good news without でしょ (一回も噛まな
+#   かった, ちゃんと言えた…) is correct Japanese and branches to haruto_plain, where he models the target (「すごいでしょ？」って、
+#   もっと自慢していいんだぞ), then rejoins → drinks (typed, あまり review): 飲みすぎてないか？ → あまり飲んでないよ／ウーロン茶に
+#   した… → 二次会は？ → nijikai: karaoke (go_reply: この時間の電車、混んでただろ？) or home (home_reply) → his question about
+#   tomorrow (Saturday): her plans are a secret (she shops for his present on day 20, day20-gift; option B: もうすぐクリスマス
+#   でしょ？) → ハルト: 俺へのクリスマスプレゼントだろ？（笑） → he suggests a call on Sunday night to talk over Christmas
+#   (sets up day21-haruto-call): 九時ごろ → good night (typed) → his sticker.
+# Grammar: g-deshou-q (new note, vault "普通形でしょう？ (varmistus)"): her typed すごいでしょ？ and option もうすぐクリスマス
+#   でしょ？; ハルト's 緊張するだろ？, 混んでただろ？, プレゼントだろ？ (male casual だろ？) and his 「すごいでしょ？」 quote. Review:
+#   とても／あまり from day19-bonenkai in her typed あまり飲んでない (answers carry no teach, so no card). f-m only (ruling:
+#   romance-only quests keep their grammar f-m-only).
+# Carried over (taught again): 噛む (day19-bonenkai, same sense pin), 二次会 (day19-bonenkai), 返事, 予定.
+# Speech: ハルト casual male (俺, 〜な, 〜わ, 〜だろ, 〜じゃん, 〜ぞ) as in day13-recovered; the player plain casual.
+# Etiquette point: on LINE, many people add a short 遅くなってごめん when they reply hours later, even to a partner;
+#   answering as if no time had passed can feel cold (hedged; some couples don't mind).
+# Relationships: partner +1 for a good first reply (reply_choice).
+# Reads: nijikai (day19-bonenkai). Flags set: none.
+# New canon (docs/canon.md): ハルト hears about the toast that night; 鈴木さん sings well (if she went to the karaoke);
+#   her Saturday plans are a secret from him (the present); ハルト will call on Sunday night (day 21) at about 9時 to talk
+#   over Christmas plans.
+# Typed answers: a bare うん skips the reply being drilled and is in no list. Accepts are in full forms (飲んでいない); the
+#   engine expands 飲んでない and strips a final ね／よ (not after 大丈夫, probe: 大丈夫だよ is listed).
+# validate warnings kept: "ハルト" (the partner's name in the hints; names have no JMdict entry) and "LINE" (the app's name,
+#   reading pinned to らいん), as in day13-recovered; 十一時半 (merged so it reads じゅういちじはん); せる (待たせて in
+#   reply_again, the causative; it never links to 競る). Furigana is right for all of them (export); none is a teach word.
+id: day19-after
+title: 夜・すごいでしょ？
+review: unreviewed
+presentation: phone
+profiles: [f-m]
+start: home_check
+readings:
+  LINE: らいん          # as in day1-line
+  笑: わら              # （笑） in chat is read わら
+  十一時半: じゅういちじはん
+  十時: じゅうじ
+  八時: はちじ
+  九時: くじ
+  一回: いっかい        # 一回も噛まなかった: いっかい
+  噛ま: { reading: かま, base: 噛む }
+  噛ん: { reading: かん, base: 噛む }
+  人前: ひとまえ
+  二日酔い: ふつかよい
+  二次会: にじかい
+  忘年会: ぼうねんかい
+  乾杯: かんぱい
+  挨拶: あいさつ
+  暖房: だんぼう
+  冷え: { reading: ひえ, base: 冷える }
+  温まっ: { reading: あたたまっ, base: 温まる }
+  気になる: きになる   # one JMdict expression (気になる)
+  行っ: { reading: いっ, base: 行く }   # 二次会は？ 行ったの？ (read おこなっ otherwise)
+  一言: ひとこと       # 一言そえる: ひとこと, not いちげん
+senses:
+  噛む: { id: 1209240, sense: 3 }       # 噛まなかった: "to fumble one's words", as in day19-bonenkai
+  挨拶: { id: 1151120, sense: 2 }      # 乾杯の挨拶: "speech; address", as in day19-bonenkai
+  スタンプ: { id: 1070030, sense: 2 }  # LINE sticker, as in day16-family-tickets
+  楽しみ: { id: 1207250, sense: 2 }    # 楽しみにしとく: "looking forward to", not "hobby"
+  気になる: { id: 1221690, sense: 2 }  # 気になるなあ: "to be curious (about)", not "to worry about"
+  無事: { id: 1530030, sense: 2 }      # 無事に帰れて: "safely, without incident"
+nodes:
+  # nijikai is set on every day19-bonenkai path; a save without it gets the early evening home.
+  home_check:
+    type: branch
+    if: { flag: nijikai }
+    then: home_late
+    else: home_early
+
+  home_late:
+    type: line
+    text: カラオケのあと、家に着いたのは十一時半だった。部屋はすっかり冷えている。暖房をつけて、コートを脱いだ。スマホを見ると、八時にハルトからLINEが来ていた。
+    source: authored
+    hints:
+      ja: 二次会のカラオケから帰ってきました。部屋はとても寒いです。部屋を暖かくして、スマホを見ると、ハルトからメッセージが来ていました。
+      note: 「冷える」＝冷たくなる。「暖房」＝部屋を暖かくする機械。「〜をつける」＝機械を動かす。「脱ぐ」＝着ている服をとる。
+      en: After the karaoke, it was eleven thirty by the time I got home. The room is freezing. I turn on the heating and take off my coat. When I look at my phone, there's a LINE message from Haruto from eight o'clock.
+    teach: { words: [冷える, 暖房, 脱ぐ] }
+    next: reply_choice
+
+  home_early:
+    type: line
+    text: 家に着いたのは、十時少し前だった。部屋はすっかり冷えている。暖房をつけて、コートを脱いだ。スマホを見ると、八時にハルトからLINEが来ていた。
+    source: authored
+    hints:
+      ja: 忘年会のあと、まっすぐ帰ってきました。部屋はとても寒いです。部屋を暖かくして、スマホを見ると、ハルトからメッセージが来ていました。
+      note: 「冷える」＝冷たくなる。「暖房」＝部屋を暖かくする機械。「〜をつける」＝機械を動かす。「脱ぐ」＝着ている服をとる。
+      en: It was a little before ten when I got home. The room is freezing. I turn on the heating and take off my coat. When I look at my phone, there's a LINE message from Haruto from eight o'clock.
+    teach: { words: [冷える, 暖房, 脱ぐ] }
+    next: reply_choice
+
+  reply_choice:
+    type: choice
+    speaker: partner
+    text: 今夜も寒いな。何してる？
+    source: authored
+    hints:
+      ja: ハルトは、八時に「何をしているの？」と聞いていました。もう何時間もたっています。返事をしましょう。
+      note: 「何してる？」＝「何をしている？」のくだけた聞き方。メッセージの返事が遅くなった時は、一言そえる人が多いです。
+      en: Another cold night. What are you up to?
+    options:
+      - text: 返事が遅くなって、ごめんね。今日は会社の忘年会だったんだ。
+        en: Sorry for the late reply. I had the company year-end party today.
+        next: haruto_bonenkai
+        effects: { relationships: { partner: 1 } }
+      - text: ごめん、今気づいた！ 会社の忘年会で、ずっとスマホを見てなかったの。
+        en: Sorry, I only just saw this! I was at the company year-end party and didn't look at my phone the whole time.
+        next: haruto_bonenkai
+        effects: { relationships: { partner: 1 } }
+      - text: 忘年会だった。疲れた～。
+        en: Year-end party. So tired.
+        next: reply_again
+        etiquette:
+          ja: LINEの返事が何時間も遅れた時は、恋人や友だちにも「遅くなってごめん」「今気づいた」と一言そえる人が多いです。何もなかったように返すと、少し冷たく感じられることがあります（気にしないカップルもいます）。
+          en: When a LINE reply comes hours late, many people add a short "sorry I'm late" or "I only just saw this", even to a partner or friend. Answering as if no time had passed can come across as a little cold (some couples don't mind).
+
+  # After the slip: only the two good replies.
+  reply_again:
+    type: choice
+    text: ……二時間以上も待たせてしまった。一言、そえよう。
+    source: authored
+    hints:
+      ja: ハルトは、長い時間、返事を待っていました。遅くなったことを、ひとこと謝りましょう。
+      note: 「待たせる」＝人を待つようにさせる。「そえる」＝ほかのものに、少し足す。
+      en: ...I kept him waiting more than two hours. I'll add a word about it.
+    options:
+      - text: 返事が遅くなって、ごめんね。今日は会社の忘年会だったんだ。
+        en: Sorry for the late reply. I had the company year-end party today.
+        next: haruto_bonenkai
+      - text: ごめん、今気づいた！ 会社の忘年会で、ずっとスマホを見てなかったの。
+        en: Sorry, I only just saw this! I was at the company year-end party and didn't look at my phone the whole time.
+        next: haruto_bonenkai
+
+  haruto_bonenkai:
+    type: line
+    speaker: partner
+    text: おかえり！ 忘年会だったのか。返事がないから、もう寝たのかと思ったよ。もうそんな時期なんだな。楽しかった？
+    source: authored
+    hints:
+      ja: ハルトは「おかえり」と言っています。メッセージが来ないので、もう寝たと思っていました。忘年会が楽しかったか、聞いています。
+      note: 「返事」＝聞かれたことや、もらったメッセージに答えること。「時期」＝何かをする、一年の中のころ。「〜のかと思った」＝そう思っていた（でも、違った）。
+      en: Welcome home! So it was your year-end party. You didn't reply, so I thought you'd already gone to bed. It's that time of year already, huh. Was it fun?
+    teach: { words: [返事, 時期] }
+    next: toast_tell
+
+  toast_tell:
+    type: choice
+    text: 今日いちばんの話は、もちろん、あれだ。
+    source: authored
+    hints:
+      ja: 今日いちばん大きなできごとは、乾杯の挨拶をしたことです。ハルトに話しましょう。
+      note: 「乾杯の挨拶」＝飲み会の最初に、みんなの前で短く話して、「乾杯」と言うこと。
+      en: Today's biggest news is, of course, that.
+    options:
+      - text: うん、楽しかった！ それにね、実は、乾杯の挨拶をしたんだ。
+        en: Yeah, it was fun! And actually, I gave the toast.
+        next: haruto_toast
+      - text: 楽しかったよ。部長に頼まれて、乾杯の挨拶もしたの。
+        en: It was fun. The department head asked me, so I gave the toast too.
+        next: haruto_toast
+
+  haruto_toast:
+    type: line
+    speaker: partner
+    text: え、乾杯の挨拶！？ すごいじゃん！ ああいうのって、みんなの前で話すから、緊張するだろ？ 俺、人前で話すの、本当に苦手でさ。
+    source: authored
+    hints:
+      ja: ハルトはびっくりして、ほめています。みんなの前で話すのは、ドキドキすることだと思っています。ハルトは、それが得意ではありません。
+      note: 「緊張するだろ？」＝「緊張するでしょ？」の男性のくだけた言い方。相手もそう思うだろう、と確かめています（↗）。「人前」＝ほかの人がいるところ。
+      en: Wait, you gave the toast!? That's amazing! Speaking in front of everyone like that makes you nervous, right? I'm really bad at speaking in front of people.
+    teach: { words: [緊張, 人前], grammar: [g-deshou-q] }
+    next: stumble
+
+  # The でしょう？ target: the good news + すごいでしょ？ (a little showing off). Plain good news without でしょ is correct
+  # Japanese and branches to haruto_plain, which models the target. A bare うん skips both: no list. 噛んだ is against canon
+  # (she didn't trip) and is in no list.
+  stumble:
+    type: input
+    speaker: partner
+    text: で、ちゃんと言えた？ 噛まなかった？
+    source: authored
+    hints:
+      ja: 一回も言い間違えないで、上手に言えました。少し自慢して、ハルトに確かめるように言いましょう。「一回も噛まなかったよ。すごいでしょ？」
+      note: 「噛む」＝話す時に、言葉がつかえる。「すごいでしょ？」＝「すごいよね？」と、相手に確かめる言い方（↗）。少し自慢する気持ちがあります。
+      en: So, did you get it all out? No stumbling?
+    teach: { words: [噛む] }
+    accept:
+      - prefix: ['', うん、, うん。, うん、一回も噛まなかった。, 一回も噛まなかった。, うん、一回も噛まなかったよ。, 一回も噛まなかったよ。,
+          一度も噛まなかったよ。, 全然噛まなかったよ。, うん、全然噛まなかったよ。, 噛まなかったよ。, うん、噛まなかったよ。, 一回も噛まなかったんだ。,
+          うん、一回も噛まなかったんだ。, 一回も噛まなかったんだよ。, 噛まなかったんだよ。, 全然噛まなかった。, 一度も噛まなかった。, ちゃんと言えたよ。, うん、ちゃんと言えたよ。, 最後までちゃんと言えたよ。, 噛まないで言えたよ。,
+          一回も噛まないで言えたよ。, 緊張したけど、一回も噛まなかったよ。, すごく緊張したけど、一回も噛まなかったよ。, 緊張したけど、ちゃんと言えたよ。,
+          練習したから、一回も噛まなかったよ。, 練習したから、ちゃんと言えたよ。, ばっちり。, ばっちりだったよ。, うん、ばっちり。]
+        core: [すごいでしょう, すごいでしょ, えらいでしょう, えらいでしょ, 頑張ったでしょう, 頑張ったでしょ, 上手でしょう, 上手でしょ]
+    next: haruto_proud
+    branches:
+      - accept:
+          - prefix: ['', うん、, うん。, 緊張したけど、, すごく緊張したけど、, ちょっと緊張したけど、, 練習したから、, うん、練習したから、]
+            core: [一回も噛まなかった, 一度も噛まなかった, 全然噛まなかった, 噛まなかった, 一回も噛まなかったんだ, 噛まなかったんだ,
+              ちゃんと言えた, 最後までちゃんと言えた, うまく言えた, 上手に言えた, 噛まないで言えた, 一回も噛まないで言えた, 噛まずに言えた,
+              ちゃんと言えたと思う, うまくいった, 大丈夫だった, ちゃんとできた, ばっちり, ばっちりだった]
+        next: haruto_plain
+
+  haruto_proud:
+    type: line
+    speaker: partner
+    text: はいはい、すごいすごい（笑）。……いや、でも本当にすごいよ。俺だったら、絶対噛んでるわ。
+    source: authored
+    hints:
+      ja: ハルトは笑いながら、本当にすごいとほめています。自分だったら、きっと言い間違えると言っています。
+      note: 「はいはい、すごいすごい」＝自慢を笑って受けとめる、くだけた言い方。「絶対」＝どんなことがあっても、必ず。「噛んでる」＝「噛んでいる」の話し言葉。
+      en: Yeah, yeah, very impressive (lol). ...No, but seriously, that's amazing. I'd definitely have stumbled.
+    teach: { words: [絶対] }
+    next: drinks
+
+  haruto_plain:
+    type: line
+    speaker: partner
+    text: 一回も？ やるじゃん！ そういう時は、「すごいでしょ？」って、もっと自慢していいんだぞ（笑）。
+    source: authored
+    hints:
+      ja: ハルトはほめています。うまくいった時は、「すごいでしょ？」と言って、もっと自分をほめてもいい、と言っています。
+      note: 「自慢する」＝自分のいいところを、人に言う。「すごいでしょ？」＝相手に「すごいよね？」と確かめる言い方（↗）。「〜んだぞ」は、男性のくだけた言い方。
+      en: Not even once? Nice one! At times like that, you can show off more and say "Pretty great, right?" (lol)
+    teach: { words: [自慢], grammar: [g-deshou-q] }
+    next: drinks
+
+  # Her drinking tonight (canon: two glasses of beer, then ウーロン茶, perhaps a little 熱燗 first). あまり (day19-bonenkai)
+  # is the hinted answer; 大丈夫 and 飲みすぎていない also answer the question and go on.
+  drinks:
+    type: input
+    speaker: partner
+    text: 飲みすぎてないか？ 明日、二日酔いになるなよ。
+    source: authored
+    hints:
+      ja: ビールは二杯だけ飲んで、そのあとはお茶にしました。「あまり〜ない」を使って、ハルトに答えましょう。「あまり飲んでないよ。ウーロン茶にした」
+      note: 「飲みすぎてない？」＝「飲みすぎていない？」の話し言葉。「二日酔い」＝お酒を飲みすぎて、次の日に気分が悪いこと。「あまり飲んでない」＝少ししか飲んでいない。
+      en: You didn't drink too much, did you? Don't get a hangover tomorrow.
+    teach: { words: [二日酔い] }
+    accept:
+      - prefix: ['', うん、, ううん、, 大丈夫、, 大丈夫。, うん、大丈夫。, ううん、大丈夫。, 大丈夫だよ。, うん、大丈夫だよ。, 今日は, うん、今日は]
+        core: [あまり飲んでいない, あんまり飲んでいない, あまり飲まなかった, あんまり飲まなかった, そんなに飲んでいない, 少ししか飲んでいない,
+          ちょっとしか飲んでいない, ビール二杯だけ, ビールを二杯だけ, ビール二杯だけだった, 二杯だけ, 二杯しか飲んでいない, ビールを二杯しか飲んでいない,
+          ウーロン茶にした, 途中からウーロン茶にした, あとはウーロン茶にした, ウーロン茶を飲んでいた, 飲みすぎていない, 全然飲みすぎていない,
+          あまり飲まないようにした, あまり飲んでいないから, あまり飲んでいません, 少しだけ飲んだ, ちょっとだけ飲んだ, 少ししか飲まなかった,
+          ビールを二杯だけだ, ビール二杯だけだ]
+      - prefix: [あまり飲んでいない。, あまり飲んでいないよ。, あんまり飲んでいないよ。, あまり飲んでいないから、, ビール二杯だけ。, ビール二杯だけだよ。,
+          ビールを二杯飲んで、, ビールを二杯飲んだけど、, 大丈夫、あまり飲んでいないよ。, うん、あまり飲んでいないよ。, ううん、あまり飲んでいないよ。,
+          お酒はあまり強くないから、, お酒あまり強くないから、, 熱燗を少しだけ飲んだけど、, 少しだけ熱燗を飲んだけど、, 熱燗をちょっと飲んだけど、]
+        core: [ウーロン茶にした, 途中からウーロン茶にした, あとはウーロン茶にした, そのあとはウーロン茶にした, ウーロン茶を飲んでいた, 大丈夫]
+      - 大丈夫
+      - 大丈夫だよ
+      - うん、大丈夫
+      - うん、大丈夫だよ
+      - あまり飲んでいないし、大丈夫
+      - あまり飲んでいないから、大丈夫
+      - ううん、大丈夫
+      - 大丈夫、飲みすぎていない
+      - 二日酔いにはならないと思う
+      - 大丈夫、二日酔いにはならないと思う
+    next: nijikai_ask
+
+  nijikai_ask:
+    type: line
+    speaker: partner
+    text: ならよかった。……で、二次会は？ 行ったの？
+    source: authored
+    hints:
+      ja: ハルトは安心しました。そのあとの、二つめの飲み会に行ったかどうか、聞いています。
+      note: 「二次会」＝最初の会のあとに、場所を変えてする二つめの会。「ならよかった」＝「それならよかった」の短い言い方。
+      en: Good. ...So, what about the second party? Did you go?
+    teach: { words: [二次会] }
+    next: nijikai_check
+
+  nijikai_check:
+    type: branch
+    if: { flag: nijikai }
+    then: go_choice
+    else: home_choice
+
+  go_choice:
+    type: choice
+    source: authored
+    hints:
+      ja: 二次会のカラオケに、少しだけ行きました。そのことを話しましょう。
+      note: 「少しだけ」＝短い時間だけ。
+      en: Tell him about the karaoke.
+    options:
+      - text: うん、駅前のカラオケに少しだけ。みんなで歌ったよ。
+        en: Yeah, to the karaoke place by the station for a bit. We all sang.
+        next: go_reply
+      - text: 少しだけね。鈴木さんが、歌がすごく上手だったの！
+        en: Just for a bit. Suzuki-san turned out to be a really good singer!
+        next: go_reply
+
+  go_reply:
+    type: line
+    speaker: partner
+    text: いいな、カラオケ。でも、この時間の電車、混んでただろ？ 無事に帰れてよかった。
+    source: authored
+    hints:
+      ja: カラオケを、うらやましく思っています。今夜は飲み会が多いので、電車はきっと混んでいたと思っています。何もなく帰れて、ほっとしています。
+      note: 「混んでただろ？」＝「混んでいたでしょ？」の男性のくだけた言い方（↗）。「無事に」＝事故や問題がなく。
+      en: Karaoke, nice. But the trains at this hour must've been packed, right? I'm glad you got home safe.
+    teach: { words: [無事], grammar: [g-deshou-q] }
+    next: tomorrow
+
+  home_choice:
+    type: choice
+    source: authored
+    hints:
+      ja: 二次会には行かないで、帰ってきました。そのことを話しましょう。
+      note: 「〜し、〜から」＝理由をいくつか言う形。
+      en: Tell him you went home.
+    options:
+      - text: ううん、今日は帰ってきた。駅のホーム、人でいっぱいだったよ。
+        en: No, I came home tonight. The station platform was packed.
+        next: home_reply
+      - text: ううん。寒いし、電車も混むから、帰ってきたの。
+        en: No. It's cold, and the trains get crowded, so I came home.
+        next: home_reply
+
+  home_reply:
+    type: line
+    speaker: partner
+    text: 金曜の夜だもんな。寒い中、お疲れ。無事に帰れてよかった。
+    source: authored
+    hints:
+      ja: 金曜日の夜は飲み会が多いので、しかたがないと思っています。寒い中、何もなく帰れて、ほっとしています。
+      note: 「〜だもんな」＝「〜だからね」のくだけた男性の言い方。「無事に」＝事故や問題がなく。「寒い中」＝寒いのに、その中で。
+      en: It's Friday night, after all. Good job getting through the cold. I'm glad you got home safe.
+    teach: { words: [無事] }
+    next: tomorrow
+
+  # Saturday: she shops for his Christmas present (day20-gift, 駅前の商店街), so it's a secret. Both options keep it.
+  tomorrow:
+    type: choice
+    speaker: partner
+    text: 明日は土曜だし、ゆっくりできるな。何か予定ある？
+    source: authored
+    hints:
+      ja: 明日の予定を聞いています。明日は、ハルトへのクリスマスプレゼントを探しに行くつもりです。でも、それはまだ言いたくありません。
+      note: 「予定」＝これからすることに決めていること。「予定ある？」＝「予定はある？」の助詞を省いた言い方。
+      en: Tomorrow's Saturday, so you can take it easy. Got any plans?
+    teach: { words: [予定] }
+    options:
+      - text: 昼に、ちょっと買い物に行くよ。何を買うかは、秘密。
+        en: I'm going shopping for a bit around noon. What I'm buying is a secret.
+        next: tomorrow_reply
+      - text: 駅前の商店街に買い物。もうすぐクリスマスでしょ？ だから、秘密！
+        en: Shopping at the shopping street by the station. It's almost Christmas, right? So it's a secret!
+        next: tomorrow_reply
+
+  tomorrow_reply:
+    type: line
+    speaker: partner
+    text: え、秘密？ 気になるなあ……。あ、もしかして、俺へのクリスマスプレゼントだろ？（笑） じゃあ、楽しみにしとく。
+    source: authored
+    hints:
+      ja: ハルトは、何を買うのか知りたがっています。自分へのプレゼントかな、と笑っています。楽しみに待つ、と言っています。
+      note: 「秘密」＝ほかの人に言わないこと。「気になる」＝知りたくて、心から離れない。「プレゼントだろ？」＝「プレゼントでしょ？」の男性のくだけた言い方（↗）。「楽しみにしとく」＝「楽しみにしておく」の話し言葉。
+      en: Huh, a secret? Now I'm curious... Oh, could it be my Christmas present? (lol) Then I'll look forward to it.
+    teach: { words: [秘密, 気になる, 楽しみ], grammar: [g-deshou-q] }
+    next: call_offer
+
+  call_offer:
+    type: choice
+    speaker: partner
+    text: そうだ、クリスマスの予定、まだちゃんと決めてないよな。日曜の夜、電話で相談しない？
+    source: authored
+    hints:
+      ja: クリスマスに何をするか、まだ決めていません。日曜日の夜に、電話で話して決めようと、さそっています。
+      note: 「相談する」＝どうするか、ほかの人と話して決める。「〜しない？」＝「〜しませんか」のくだけたさそい方。
+      en: Oh, right, we still haven't properly decided on Christmas. Want to talk it over on the phone Sunday night?
+    teach: { words: [相談] }
+    options:
+      - { text: うん、そうしよう！ 何時ごろがいい？, en: "Yeah, let's! What time works?", next: call_reply }
+      - { text: いいよ。日曜の夜なら、ずっと家にいるから。, en: "Sure. I'll be home all Sunday evening.", next: call_reply }
+
+  call_reply:
+    type: line
+    speaker: partner
+    text: じゃあ、日曜の九時ごろ電話するわ。
+    source: authored
+    hints:
+      ja: 日曜日の夜九時ぐらいに、ハルトから電話をかけます。
+      note: 「〜ごろ」＝だいたいその時間。「〜わ」はハルトのくだけた話し方です。
+      en: Then I'll call you around nine on Sunday.
+    next: goodnight
+
+  # Good night: おやすみ, with or without thanks / an acknowledgement. A bare うん skips the greeting: no list.
+  goodnight:
+    type: input
+    speaker: partner
+    text: 今日は本当にお疲れ。お風呂で温まってから寝ろよ。おやすみ。
+    source: authored
+    hints:
+      ja: ハルトは、お風呂で体を温かくしてから寝て、と言っています。寝る前のあいさつを返しましょう。
+      note: 「温まる」＝体が温かくなる。「寝ろよ」＝くだけた男性の「寝てね」。寝る前のあいさつは「おやすみ」。「うん」「ありがとう」を前につけてもいいです。
+      en: Really, good job today. Warm up in the bath before bed. Night.
+    teach: { words: [温まる] }
+    accept:
+      - prefix: ['', うん、, うん。, ありがとう、, ありがとう。, ありがとね、, ありがと、, うん、ありがとう。, わかった、, うん、わかった。, そうする、, うん、そうする。,
+          そうするね、, うん、そうするね。, お風呂に入って寝るね。, うん、お風呂に入って寝るね。, お風呂に入ってから寝るね。, ハルトも, うん、ハルトも,
+          ハルトもね、, ハルトもね。, 日曜日、楽しみにしているね。, 日曜、楽しみにしているね。, 電話、楽しみにしているね。, また日曜ね、, また日曜ね。,
+          うん、また日曜ね。, じゃあね、, またね、, はーい、]
+        core: [おやすみ, おやすみー, おやすみなさい]
+      - おやすみ、ハルト
+      - おやすみ、ハルトもね
+      - おやすみ、ありがとう
+      - おやすみ、また日曜ね
+      - ありがとう、ハルトもね。おやすみ
+      - おやすみ。ハルトも温かくして寝てね
+    next: stamp_out
+
+  stamp_out:
+    type: line
+    speaker: partner
+    text: （「おつかれさま」と言って、ふとんに入るクマのスタンプ）
+    source: authored
+    hints:
+      ja: ハルトから、クマが「おつかれさま」と言って、寝るところのスタンプが来ました。
+      note: 「ふとん」＝寝る時に使う、やわらかい布の寝具。「スタンプ」＝LINEで送る、大きな絵。
+      en: (A sticker of a bear saying "Good work today" and getting into bed)
+    teach: { words: [スタンプ] }
+    next: done
+
+  done:
+    type: end
