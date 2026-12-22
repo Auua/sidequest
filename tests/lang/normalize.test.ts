@@ -176,6 +176,16 @@ describe('matchAnswer final particles and contractions', () => {
     expect(matchAnswer('その時きます', [a('その時きます')])).toBe(true)
     expect(matchAnswer('その時きます', [a('その時ておきます')])).toBe(false)
   })
+  it('expands なきゃ／なくちゃ, also at the end with いけない／ならない unsaid', () => {
+    expect(matchAnswer('買わなきゃ', [a('買わなければ')])).toBe(true)
+    expect(matchAnswer('買わなくちゃ', [a('買わなくては')])).toBe(true)
+    expect(matchAnswer('買わなきゃ', [a('買わなければいけない')])).toBe(true)
+    expect(matchAnswer('買わなくちゃね', [a('買わなければならない')])).toBe(true)
+    expect(matchAnswer('買わなくちゃ', [a('買わなくてはいけません')])).toBe(true)
+    expect(matchAnswer('買わなきゃいけない', [a('買わなければいけない')])).toBe(true)
+    expect(matchAnswer('買わなきゃ', [a('買わない')])).toBe(false)
+    expect(matchAnswer('じゃあ行く', [a('ではあ行く')])).toBe(false)
+  })
   it('expands ちゃって／じゃって', () => {
     expect(matchAnswer('消しちゃっても', [a('消してしまっても')])).toBe(true)
     expect(matchAnswer('飲んじゃって', [a('飲んでしまって')])).toBe(true)

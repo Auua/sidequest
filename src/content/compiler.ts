@@ -1,7 +1,7 @@
 // Build-time only (node): YAML source → compiled JSON. Do not import from browser code.
 import type { IpadicFeatures, Tokenizer } from 'kuromoji'
 import { entryById, EVERYDAY_KANA_VERBS, FUNCTION_NOUNS, hasBorrowedKanji, KANA_VERB_ENTRIES, hasPos, hira, kanjiSpellings, lemmaReading, lookup, soleKanaEntry, type DictIndex, type LookupOptions } from '../lang/dict'
-import { normalizeAnswer, numberForms } from '../lang/normalize'
+import { normalizeAnswer, numberForms, withDigitNumerals } from '../lang/normalize'
 import { tokenize } from '../lang/tokenizer'
 import type {
   CompiledAnswer,
@@ -211,7 +211,11 @@ class TextCompiler {
     const tokens = this.tokens(raw)
     const readingNorm = normalizeAnswer(tokens.map((t) => t.reading).join(''))
     const norm = normalizeAnswer(raw)
-    const altNorms = [...new Set(numberForms(tokens))].filter((f) => f !== norm && f !== readingNorm)
+    // an answer written with kanji numerals (二十枚) also takes the number in digits (20枚) and in kana
+    const digitRaw = withDigitNumerals(raw)
+    const digitForms = digitRaw === undefined ? [] : numberForms(this.tokens(digitRaw))
+    if (digitForms.length && digitRaw !== undefined) digitForms.push(normalizeAnswer(digitRaw))
+    const altNorms = [...new Set([...numberForms(tokens), ...digitForms])].filter((f) => f !== norm && f !== readingNorm)
     const segs = this.spellings(tokens)
     return { raw, norm, readingNorm, ...(altNorms.length ? { altNorms } : {}), ...(segs ? { segs } : {}), tokens }
   }

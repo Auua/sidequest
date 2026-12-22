@@ -103,6 +103,22 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     expect((await typed('暖かいのがいいです'))('あついのがいいです')).toBe(false)
   })
 
+  it('kanji numerals also take digits and kana', async () => {
+    const m = await typed('二十枚ぐらい要ります')
+    expect(m('20枚ぐらい要ります')).toBe(true)
+    expect(m('２０枚ぐらい要ります')).toBe(true)
+    expect(m('にじゅうまいぐらい要ります')).toBe(true)
+    expect(m('二十枚ぐらい要ります')).toBe(true)
+    expect(m('21枚ぐらい要ります')).toBe(false)
+    const l = await typed('四十五リットルのごみ袋')
+    expect(l('45リットルのごみ袋')).toBe(true)
+    expect(l('４５リットルのごみ袋')).toBe(true)
+    expect(l('44リットルのごみ袋')).toBe(false)
+    expect((await typed('一つください'))('1つください')).toBe(true)
+    expect((await typed('一つください'))('ひとつください')).toBe(true)
+    expect((await typed('一人で行きます'))('ひとりでいきます')).toBe(true) // readings of 一つ／一人 unaffected
+  })
+
   it('a kana word with common homophones gets no kanji spelling unless pinned with senses:', async () => {
     expect((await typed('すきです'))('好きです')).toBe(false) // すき: 好き, 隙, 鋤 ...
     expect((await typed('すきです'))('隙です')).toBe(false)

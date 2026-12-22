@@ -137,10 +137,14 @@ const CONTRACTIONS: [string, string][] = [
   ['ときます', 'ておきます'], ['どきます', 'でおきます'], ['ときました', 'ておきました'], ['どきました', 'でおきました'],
   ['ときません', 'ておきません'], ['どきません', 'でおきません'], ['ときましょう', 'ておきましょう'], ['どきましょう', 'でおきましょう'],
   ['とこう', 'ておこう'], ['どこう', 'でおこう'],
+  ['なきゃ', 'なければ'], ['なけりゃ', 'なければ'], ['なくちゃ', 'なくては'],
   ['とく', 'ておく'], ['どく', 'でおく'], ['ちゃう', 'てしまう'], ['じゃう', 'でしまう'],
   ['ちゃった', 'てしまった'], ['じゃった', 'でしまった'], ['ちゃいます', 'てしまいます'], ['じゃいます', 'でしまいます'],
   ['ちゃいました', 'てしまいました'], ['じゃいました', 'でしまいました'], ['ちゃいません', 'てしまいません'], ['じゃいません', 'でしまいません'],
 ]
+
+/** What a final なきゃ／なくちゃ leaves unsaid. */
+const DROPPED_AFTER_NAKYA = ['いけない', 'ならない', 'いけません', 'ならません']
 
 /** The input with each contraction that occurs expanded on its own, and with all of them expanded together. */
 function expandContractions(n: string): string[] {
@@ -153,6 +157,11 @@ function expandContractions(n: string): string[] {
     all = all.split(from).join(to)
   }
   if (all !== n && !out.includes(all)) out.push(all)
+  // 買わなきゃ／買わなくちゃ at the end: the speaker drops いけない／ならない
+  if (/(なきゃ|なけりゃ|なくちゃ)$/.test(n)) {
+    const stem = n.replace(/(なきゃ|なけりゃ|なくちゃ)$/, '')
+    for (const end of ['なければ', 'なくては']) for (const tail of DROPPED_AFTER_NAKYA) if (!out.includes(stem + end + tail)) out.push(stem + end + tail)
+  }
   return out
 }
 
@@ -380,6 +389,45 @@ function splitMergedNumber(p: FormPart): FormPart[] {
     { surface: m[2]!, reading: read, ...(p.pos ? { pos: p.pos } : {}) },
     ...(half ? [{ surface: '半', reading: half }] : []),
   ]
+}
+
+const KANJI_DIGITS: Record<string, number> = { 〇: 0, 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 }
+const KANJI_UNITS: Record<string, number> = { 十: 10, 百: 100, 千: 1000 }
+
+/** The value of a run of kanji numerals below 100 million (二十, 四十五, 千二百, 三万五千), or undefined. */
+function kanjiNumberValue(run: string): number | undefined {
+  let total = 0
+  let section = 0
+  let digit: number | undefined
+  let any = false
+  for (const ch of run) {
+    if (ch in KANJI_DIGITS) {
+      if (digit !== undefined) return undefined // 二五 and other positional spellings are left alone
+      digit = KANJI_DIGITS[ch]!
+    } else if (ch in KANJI_UNITS) {
+      section += (digit ?? 1) * KANJI_UNITS[ch]!
+      digit = undefined
+    } else if (ch === '万') {
+      total += (section + (digit ?? 0) || 1) * 10000
+      section = 0
+      digit = undefined
+    } else return undefined
+    any = true
+  }
+  const n = total + section + (digit ?? 0)
+  return any && n >= 1 && n < 1e8 ? n : undefined
+}
+
+/** The answer with each run of kanji numerals written in digits (二十枚 → 20枚); undefined when it has none. */
+export function withDigitNumerals(raw: string): string | undefined {
+  let changed = false
+  const out = raw.replace(/[〇一二三四五六七八九十百千万]+/g, (run) => {
+    const n = kanjiNumberValue(run)
+    if (n === undefined) return run
+    changed = true
+    return String(n)
+  })
+  return changed ? out : undefined
 }
 
 /**
