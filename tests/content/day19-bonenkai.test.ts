@@ -88,6 +88,11 @@ describe('day19-bonenkai playthrough', () => {
     [{ toast_topic: 'release', toast_extra: 'thanks' }, 'toast_release', 'toast_thanks'],
     [{ toast_topic: 'suzuki', toast_extra: 'team' }, 'toast_suzuki', 'toast_team'],
     [{ toast_topic: 'incident', toast_extra: 'thanks' }, 'toast_incident', 'toast_thanks'],
+    [{ toast_topic: 'release', toast_extra: 'team' }, 'toast_release', 'toast_team'],
+    [{ toast_topic: 'suzuki', toast_extra: 'thanks' }, 'toast_suzuki', 'toast_thanks'],
+    [{ toast_topic: 'incident', toast_extra: 'team' }, 'toast_incident', 'toast_team'],
+    [{ toast_topic: 'suzuki' }, 'toast_suzuki', 'toast_thanks'],
+    [{ toast_extra: 'team' }, 'toast_release', 'toast_team'],
     [{}, 'toast_release', 'toast_thanks'],
   ] as const)('flags %o: the toast goes %s then %s', (flags, body, extra) => {
     const r = start('toast_open', { ...flags })
@@ -108,6 +113,7 @@ describe('day19-bonenkai playthrough', () => {
     expect(lineText('tanaka_fee')).toContain('混むでしょう')
     expect(lineText('buchou_open')).toContain('忙しくなるでしょう')
     expect(lineText('buchou_pours')).toContain('とてもおいしい')
+    expect(lineText('cheers')).toContain('すごく良かった')
     expect(lineText('buchou_ok')).toContain('あまり飲めない')
   })
 

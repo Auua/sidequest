@@ -22,3 +22,14 @@ Decided by the implementer (Claude).
 - Etiquette: the 無礼講 slip (complaining about 部長's 朝会 to his face) names the social point (basic respect stays; a complaint about the boss himself can be remembered, even as a joke), is hedged (多いです, ことがあります), and its en is a plain translation. mureiko_again offers only the two good answers (each opening with すみません、冗談です).
 - Profiles: no partner; 部長's en line avoids naming the player's gender ("for the toast, I'll hand over to you"); 鈴木さん is "he" (canon).
 - Length: 29 nodes (≤30); 21 teach words in the quest, 19 on the plain path (軽い once per ending; 支える only with toast_extra thanks; 予想 only on the deshou_note branch).
+
+### Language review (Claude Opus), fix round 1, 2026-12-22 (task-14-review.md)
+- Spec miss / Important 2 (g-deshou): applied. Weather examples replaced with non-weather Tatoeba sentences (111332 party guess first, 92145 たぶん, 99135 a reasoned guess; ids checked in data/raw). The lead example is now 二次会もあるでしょう. Text fixes: not for what you clearly know or can see (no longer "a person in front of you"); not for your own plans or actions (私は明日行くでしょう → 行くつもりです／行くと思います); casual speech uses だろう (more common among men) or と思う, not でしょうね as a casual form. The en follows.
+- Important 1: applied. decline gains the reason alone (〜ので／〜なくて, with すみません／ありがとうございます。でも), お気持ちだけいただきます, 遠慮します, ウーロン茶にしておきます／にさせてください, 今日はウーロン茶にします, お茶にします, もう十分です／いただきました, お水をください, 〜ので、すみません; the drink branch gains はい、 and 一杯だけ. pour_input gains お注ぎしてもよろしいですか／いいですか, お注ぎいたしましょうか, ビール、いかがですか, ビール、注ぎます and the prefix 部長、ビールでよろしいですか。
+- Minor 1: applied. The hand-listed ときます forms and their comment are removed (engine fix 6d4c251); 遠慮しときます／やめときます still go on (probed).
+- Minor 2: per controller ruling, kanji 頂きます is left to the engine fix (the two hand-listed lines are removed). Added openers: 僭越ではございますが…務めさせていただきます, 乾杯の発声をさせていただきます (with/without 僭越ながら), ご指名いただきましたので…, 僭越ながら、ご指名により….
+- Minor 3: applied. nijikai option 2 is now すみません、今日はこれで。お先に失礼します。
+- Minor 4 (optional): applied. 田中先輩 says すごく良かったよ (casual); とても is still modelled in arrive, buchou_pours, drink_little and the closes, and g-totemo-amari is taught at buchou_pours.
+- Minor 5: applied. 聞いてみよう added; guesses about the second party itself (たぶんカラオケでしょう, 田中先輩が予約しているでしょう) go on too.
+- Minor 6: the test now covers all 3×2 toast combinations plus topic-only, extra-only and unset.
+- Probes: the reviewer's 82 (/tmp/day19-review) pass 82/82; my own 119/119 (real JMdict).
