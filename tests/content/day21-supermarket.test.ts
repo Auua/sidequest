@@ -105,6 +105,18 @@ describe('day21-supermarket playthrough', () => {
     for (const w of ['お得', '溶ける']) expect(taught.some((t) => t.includes(w)), w).toBe(true)
   })
 
+  it('curt questions: she notices, asks again politely and rejoins', () => {
+    const r = start('ask_soda')
+    expect(r.submit('重曹はどこ')).toEqual({ correct: true })
+    walk(r, ['soda_curt'])
+    expect(nodeOf(r)).toBe('kind')
+    const b = start('ask_bags')
+    expect(b.submit('ゴミ袋はどこにある')).toEqual({ correct: true })
+    walk(b, ['bags_curt'])
+    expect(nodeOf(b)).toBe('bags_where')
+    expect(inputOf(quest, 'ask_bags').accept[0]?.raw).toBe('ゴミ袋はどちらですか')
+  })
+
   it('the slip: leaving the 餃子 on the tissue shelf gets a note, then only the two remaining ways', () => {
     const gyoza = quest.nodes.gyoza
     if (gyoza?.type !== 'choice') throw new Error('gyoza')
@@ -130,14 +142,23 @@ describe('day21-supermarket playthrough', () => {
     ['ask_soda', '重曹ってどこにありますか', 'kind'],
     ['ask_soda', '重曹はどこにありますでしょうか', 'kind'],
     ['ask_soda', '重曹を探してるんですが', 'kind'],
-    ['ask_soda', '重曹どこ', 'kind'],
+    ['ask_soda', '重曹はどの辺ですか', 'kind'],
+    ['ask_soda', '重曹はどこにございますか', 'kind'],
+    ['ask_soda', '重曹どこ', 'soda_curt'],
+    ['ask_soda', '重曹はどこにあるの', 'soda_curt'],
     ['kind', 'お掃除に使います', 'where'],
     ['kind', '掃除用にします', 'where'],
     ['kind', 'どっちでもいいです', 'kind_diff'],
+    ['kind', '掃除用のほうです', 'where'],
+    ['kind', '掃除用でいいです', 'where'],
+    ['kind', '何が違うんでしょうか', 'kind_diff'],
     ['kind', '料理用でも掃除に使えますか', 'kind_diff'],
     ['ask_bags', 'ごみ袋はどちらにありますか', 'bags_where'],
     ['ask_bags', '四十五リットルのゴミ袋はどちらですか', 'bags_where'],
     ['ask_bags', 'ゴミ袋ってありますか', 'bags_where'],
+    ['ask_bags', 'ゴミ袋は売っていますか', 'bags_where'],
+    ['ask_bags', '45Lのゴミ袋はどちらですか', 'bags_where'],
+    ['ask_bags', 'ゴミ袋はどこ', 'bags_curt'],
   ])('%s: %s goes to %s', (id, answer, next) => {
     const r = start(id)
     expect(r.submit(answer)).toEqual({ correct: true })
@@ -166,6 +187,7 @@ describe('day21-supermarket playthrough', () => {
     ['ask_soda', 'はい'],
     ['ask_soda', 'どこですか'],
     ['ask_soda', 'ゴミ袋はどこですか'],
+    ['ask_soda', '重曹とゴミ袋はどこですか'],
     ['kind', 'はい'],
     ['kind', '料理用です'],
     ['ask_bags', 'はい'],

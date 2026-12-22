@@ -6,10 +6,10 @@
 # Flow: arrive (Sunday crowd; a photo of the list) → food (food first; 鍋 this week) → veg (choice: half or whole 白菜) →
 #   frozen (pork, tofu, a bag of frozen 餃子) → cleaning (日用品: gloves and bath cleaner found at once) → refill (choice:
 #   refill pack or new bottle) → no_soda (no 重曹 and no bin bags on the detergent shelves) → ask_soda (typed target:
-#   重曹はどこですか／どちらですか) → kind (店員: cleaning or cooking grade? どちら = "which"; typed: 掃除用です; "either／
-#   what's the difference／can the cooking kind clean too" → kind_diff → kind_pick, rejoin) → where (今の時期は入口の近くの
+#   重曹はどこですか／どちらですか; the curt 重曹はどこ → soda_curt, she asks again politely, rejoin) → kind (店員:
+#   cleaning or cooking grade? どちら = "which"; typed: 掃除用です; "either／what's the difference／can the cooking kind clean too" → kind_diff → kind_pick, rejoin) → where (今の時期は入口の近くの
 #   大掃除コーナー) → corner (a 1 kg bag) → ask_bags (typed target again, the polite どちら steered by the hints:
-#   ゴミ袋はどちらですか) → bags_where (aisle 7, next to the tissues) → bags_pick (choice: 10-packs ×2 or a 30-pack) → gyoza
+#   ゴミ袋はどちらですか; curt → bags_curt, rejoin) → bags_where (aisle 7, next to the tissues) → bags_pick (choice: 10-packs ×2 or a 30-pack) → gyoza
 #   (choice; she remembers a bag of 餃子 in her freezer; etiquette: leaving frozen food on another shelf → gyoza_again with
 #   the two remaining) → gyoza_ok → checkout (queue; the 重曹 is heavy) → outside → end.
 # Grammar: new target g-doko-desuka (Nはどこですか／どちらですか; ask_soda, ask_bags, and どちら = "which" in kind).
@@ -21,7 +21,7 @@
 # Etiquette point: leaving an unwanted frozen item on another shelf (it thaws and can't be sold; hedged).
 # Typed answers in full forms; the engine strips leading fillers (すみません、あの) and a final ね／よ, and expands contractions.
 # validate warnings kept: 一キロ, 七番, 四十五リットル, 十枚入り, 三十枚入り (merged so they read right; not JMdict headwords) and
-#   the bare digits 45 in ask_bags answers (digit forms sit beside the kanji ones). None is a teach word.
+#   the bare digits 45, "L" (45Lのゴミ袋) and 買える in ask_soda／ask_bags answers (probed: they match). None is a teach word.
 id: day21-supermarket
 title: 夕方・スーパーで大掃除の買い物
 review: unreviewed
@@ -42,7 +42,12 @@ readings:
   四十五リットル: よんじゅうごりっとる
   十枚入り: じゅうまいいり
   三十枚入り: さんじゅうまいいり
+  空: から                           # もうすぐ空になる: "empty" (kuromoji gave そら)
+  一人: ひとり                       # 一人だから／一人ずつ (kuromoji gave いちにん)
+  間: あいだ                         # 棚と棚の間 (kuromoji gave ま)
 senses:
+  鍋: { id: 1459720, sense: 2 }      # 今週は鍋にしよう: "stew; hot pot" (the dish), not "pan, pot"
+  空: 1245280                        # 空になる: "emptiness, being empty" (not 空 そら "sky")
   大掃除: 1414390                    # "major cleanup" (the year-end clean), as in day21-osoji-plan
   ゴミ袋: 2106370                    # "garbage bag"
   お得: 1002520                      # お掃除用のほうがお得: "good-value"
@@ -52,11 +57,11 @@ senses:
 nodes:
   arrive:
     type: line
-    text: 夕方、駅前のスーパーに来た。日曜日なので、店の中はとても混んでいる。冷蔵庫に貼ったリストは、スマホで写真を撮ってきた。
+    text: 夕方、駅前のスーパーに来た。日曜日なので、店の中はとても混んでいる。冷蔵庫に貼ったリストは、スマホで写真に撮ってきた。
     source: authored
     hints:
       ja: 夕方、スーパーに行きました。日曜日なので、人がたくさんいます。買い物のメモは、スマホの写真で見ます。
-      note: 「混んでいる」＝人がたくさんいて、いっぱいだ（混む＋ている）。「撮ってくる」＝撮ってから、ここに来た。
+      note: 「混んでいる」＝人がたくさんいて、いっぱいだ（混む＋ている）。「写真に撮る」＝写真にする。「撮ってくる」＝撮ってから、ここに来た。
       en: Evening, and I've come to the supermarket by the station. It's Sunday, so the shop is packed. I took a photo of the list on the fridge with my phone.
     teach: { words: [混む] }
     next: food
@@ -141,44 +146,98 @@ nodes:
     teach: { words: [段] }
     next: ask_soda
 
-  # The target: 重曹はどこですか／どちらですか (どこにありますか, 売り場は, 探しているんですが too). The text pins 重曹, so a
-  # question about the bin bags is not accepted here (the hints say to ask about the baking soda first).
+  # The target: 重曹はどこですか／どちらですか (どこにありますか, どの辺, 何番, 売り場は, 探しているんですが too). The text pins
+  # 重曹, so a question about the bin bags (or both items) is not accepted here (the hints say to ask about the baking soda first).
+  # ask_soda and ask_bags share their core lists (YAML anchors &where_cores, &ask_cores, &tell_cores).
+  # The curt plain question to a clerk (重曹はどこ／どこにある) branches to soda_curt, where she notices and asks again politely.
   ask_soda:
     type: input
     text: 近くで、店員さんが棚に商品を並べている。まず、重曹のことを聞いてみよう。
     source: authored
     hints:
       ja: 店員さんに「すみません、重曹はどこですか」と聞きましょう。
-      note: 場所を聞く時は「〜はどこですか」。「どちらですか」と言うと、もっとていねいです。「並べる」＝物を順番に置く。
+      note: 場所を聞く時は「〜はどこですか」。「どちらですか」と言うと、もっとあらたまった言い方になります。「並べる」＝物を順番に置く。
       en: A clerk nearby is stocking the shelves. I'll ask about the baking soda first. (Ask where the baking soda is.)
     teach: { words: [並べる], grammar: [g-doko-desuka] }
     accept:
-      - prefix: [重曹は, 重曹って, 重曹, 重曹の売り場は, 重曹売り場は, 掃除用の重曹は, 掃除に使う重曹は]
-        core:
+      - prefix: [重曹は, 重曹って, 重曹, 重曹の売り場は, 重曹売り場は, 重曹の場所は, 重曹の棚は, 重曹のコーナーは, 掃除用の重曹は, 掃除に使う重曹は]
+        core: &where_cores
           - どこですか
           - どちらですか
           - どこにありますか
           - どちらにありますか
+          - どこにあります
+          - どちらにあります
           - どこにありますでしょうか
           - どちらにありますでしょうか
           - どこでしょうか
           - どちらでしょうか
+          - どこにあるでしょうか
+          - どちらにあるでしょうか
           - どこにあるんですか
+          - どちらにあるんですか
           - どこにあるんでしょうか
           - どちらにあるんでしょうか
+          - どこにございますか
+          - どちらにございますか
+          - どちらに置いてございますか
           - どこに置いてありますか
           - どちらに置いてありますか
           - どこに置いていますか
+          - どちらに置いていますか
           - どこで売っていますか
+          - どちらで売っていますか
+          - どこに売っていますか
+          - どちらに売っていますか
+          - どこで買えますか
+          - どの辺ですか
+          - どの辺にありますか
+          - どのあたりですか
+          - どのあたりにありますか
+          - 何番ですか
+          - 何番の通路ですか
           - どこにあるか教えてください
+          - どちらにあるか教えてください
           - どこにあるか教えていただけますか
+          - どちらにあるか教えていただけますか
           - どこにあるかわかりますか
-          - どこにありますかね
-          - どこ
-      - prefix: [重曹, 重曹は, 重曹って, 掃除用の重曹]
-        core: [ありますか, を探しているんですが, を探しています, はありますか, は置いていますか, は売っていますか, を探しているんですけど]
-      - prefix: [重曹が, 重曹は]
-        core: [どこにあるか教えてください, どこにあるか教えていただけますか, どこにあるかわかりますか]
+      - prefix: [重曹, 掃除用の重曹]
+        core: &ask_cores
+          - はありますか
+          - ありますか
+          - ってありますか
+          - はございますか
+          - は置いてありますか
+          - は置いていますか
+          - は売っていますか
+          - を探しているんですが
+          - を探しているのですが
+          - を探しているんですけど
+          - を探しています
+          - がほしいんですが
+          - を買いたいんですが
+          - を探しているんですが、どこにありますか
+          - を探しているんですが、どちらにありますか
+          - の場所を教えてください
+          - の場所を教えていただけますか
+      - prefix: [重曹が]
+        core: &tell_cores [どこにあるか教えてください, どちらにあるか教えてください, どこにあるか教えていただけますか, どちらにあるか教えていただけますか, どこにあるかわかりますか]
+    next: kind
+    branches:
+      - accept:
+          - prefix: [重曹は, 重曹って, 重曹]
+            core: &curt_cores [どこ, どこにある, どこにあるの, どこかな, どこにあるかな]
+        next: soda_curt
+
+  # The curt branch: she notices she spoke to the clerk like a friend and asks again; rejoins at kind.
+  soda_curt:
+    type: line
+    text: ……あ、店員さんに「です」もつけないで聞いてしまった。「すみません、重曹はどこですか」と、ていねいに聞き直した。
+    source: authored
+    hints:
+      ja: お店の人には、ていねいな言葉で聞きます。「〜はどこですか」と言い直しました。
+      note: 店員さんや知らない人には、「です・ます」で話すのが普通です。「聞き直す」＝もう一度聞く。
+      en: "...Oops, I asked the clerk without even a です. I asked again, politely: \"Excuse me, where is the baking soda?\""
     next: kind
 
   # The clerk's どちら here means "which (of two)". The intended answer is the cleaning kind (she needs it for the kitchen
@@ -196,35 +255,54 @@ nodes:
     teach: { words: [探す], grammar: [g-doko-desuka] }
     accept:
       - prefix: [掃除用, お掃除用, 掃除用の, 掃除用のもの, 掃除用の重曹, 大掃除用]
-        core: [です, でお願いします, をお願いします, を探しています, を探しているんですが, が欲しいです, がいいです, にします, で, をください]
+        core: [です, でお願いします, をお願いします, を探しています, を探しているんですが, が欲しいです, がいいです, にします, で, をください, でいいです, で大丈夫です, にしようかな]
+      - prefix: [掃除用, お掃除用, 掃除, お掃除]
+        core: [のほうです, のほうで, のほうをお願いします, のほうでお願いします]
       - prefix: [掃除, お掃除, 大掃除, キッチンの掃除, 台所の掃除, 油汚れの掃除, 年末の大掃除]
-        core: [に使います, に使いたいです, に使うんです, に使うんですが, で使います, 用です, です, のためです]
+        core: [に使います, するために使います, に使いたいです, に使うんです, に使うんですが, に使いたいんです, に使いたいんですが, に使うんですけど, に使いたいんですけど, で使います, 用です, です, のためです]
+      - prefix: [油汚れ, キッチンの油汚れ]
+        core: [に使います, に使いたいんです, に使うんです]
       - prefix: ['']
-        core: [掃除用, お掃除用, 掃除用の重曹]
+        core: [掃除用, お掃除用, 掃除用の重曹, 油汚れを落としたいんです]
     next: where
     branches:
       - accept:
-          - prefix: [どちらでも, どっちでも]
+          - prefix: [どちらでも, どっちでも, 掃除に使えればどちらでも]
             core: [いいです, 大丈夫です, 構いません]
+          - prefix: [掃除用と料理用は, 二つは]
+            core: [何が違いますか, どう違いますか, 何が違うんですか]
           - prefix: ['']
             core:
               - 違いは何ですか
+              - 違いは何でしょうか
               - 何が違いますか
               - 何が違うんですか
+              - 何が違うんでしょうか
               - どう違いますか
               - どう違うんですか
+              - どう違うんでしょうか
               - 違いはありますか
+              - 両方の違いは何ですか
               - どちらがいいですか
+              - どちらがいいでしょうか
               - どっちがいいですか
+              - どっちがいいでしょうか
+              - どれがいいですか
               - どちらがおすすめですか
               - おすすめはどちらですか
               - 料理用でも掃除に使えますか
               - 料理用も掃除に使えますか
+              - 料理用でも掃除できますか
+              - 料理用でも掃除に使えるんですか
               - 料理用でもいいですか
               - 料理用でも大丈夫ですか
               - 料理用は掃除に使えますか
+              - 安いほうがいいです
               - よくわかりません
               - わかりません
+              - わからないです
+              - よくわからないんですが
+              - 違いがわかりません
         next: kind_diff
 
   kind_diff:
@@ -272,41 +350,41 @@ nodes:
     teach: { grammar: [g-counters] }   # 重曹 was taught in day21-osoji-plan
     next: ask_bags
 
-  # The target again; the hints steer to the polite どちら, but どこ is just as correct and goes on too.
+  # The target again; the hints steer to the polite どちら, but どこ is just as correct and goes on too. Same core lists as
+  # ask_soda; the first answer (the reveal) is the どちら form. The curt plain question branches to bags_curt.
   ask_bags:
     type: input
-    text: でも、ゴミ袋はここにもない。レジの近くで、ほかの店員さんがかごを片付けている。今度は、もう少していねいに聞いてみよう。
+    text: でも、ゴミ袋はここにもない。レジの近くで、ほかの店員さんがかごを片付けている。今度は、「どちら」を使って聞いてみよう。
     source: authored
     hints:
       ja: 「すみません、ゴミ袋はどちらですか」と聞きましょう。
-      note: 「どちら」は「どこ」のていねいな言い方です。お店の人に聞く時によく使います。「片付ける」＝物をきれいに、元の所にもどす。
-      en: But there are no bin bags here either. Near the registers, another clerk is tidying the baskets. This time I'll ask a little more politely. (Ask where the bin bags are, with どちら.)
+      note: 「どちら」は「どこ」のあらたまった言い方です。お店の人に聞く時によく使います。「片付ける」＝物をきれいに、元の所にもどす。
+      en: But there are no bin bags here either. Near the registers, another clerk is tidying the baskets. This time I'll ask using どちら. (Ask where the bin bags are.)
     teach: { words: [ゴミ袋, 片付ける], grammar: [g-doko-desuka] }
     accept:
-      - prefix: [ゴミ袋は, ゴミ袋って, ゴミ袋, ゴミ袋の売り場は, 四十五リットルのゴミ袋は, 45リットルのゴミ袋は, 大きいゴミ袋は, 四十五リットルの袋は, 45リットルの袋は]
-        core:
-          - どちらですか
-          - どこですか
-          - どちらにありますか
-          - どこにありますか
-          - どちらにありますでしょうか
-          - どこにありますでしょうか
-          - どちらでしょうか
-          - どこでしょうか
-          - どちらにあるんでしょうか
-          - どこにあるんでしょうか
-          - どこにあるんですか
-          - どちらに置いてありますか
-          - どこに置いてありますか
-          - どこで売っていますか
-          - どちらで売っていますか
-          - どこにあるか教えていただけますか
-          - どこにあるか教えてください
-          - どこ
-      - prefix: [ゴミ袋, ゴミ袋は, ゴミ袋って, 四十五リットルのゴミ袋, 45リットルのゴミ袋]
-        core: [ありますか, を探しているんですが, を探しています, はありますか, は置いていますか, を探しているんですけど]
-      - prefix: [ゴミ袋が, ゴミ袋は]
-        core: [どこにあるか教えてください, どこにあるか教えていただけますか, どちらにあるか教えていただけますか, どこにあるかわかりますか]
+      - ゴミ袋はどちらですか
+      - prefix: [ゴミ袋は, ゴミ袋って, ゴミ袋, ゴミ袋の売り場は, ゴミ袋の場所は, ゴミ袋の棚は, ゴミ袋のコーナーは, 四十五リットルのゴミ袋は, 45リットルのゴミ袋は, 45Lのゴミ袋は, 大きいゴミ袋は, 四十五リットルの袋は, 45リットルの袋は]
+        core: *where_cores
+      - prefix: [ゴミ袋, 四十五リットルのゴミ袋, 45リットルのゴミ袋, 45Lのゴミ袋]
+        core: *ask_cores
+      - prefix: [ゴミ袋が]
+        core: *tell_cores
+    next: bags_where
+    branches:
+      - accept:
+          - prefix: [ゴミ袋は, ゴミ袋って, ゴミ袋]
+            core: *curt_cores
+        next: bags_curt
+
+  # The curt branch: she notices and asks again with どちら; rejoins at bags_where.
+  bags_curt:
+    type: line
+    text: ……あ、また「です」をつけないで聞いてしまった。「すみません、ゴミ袋はどちらですか」と、聞き直した。
+    source: authored
+    hints:
+      ja: もう一度、ていねいに「ゴミ袋はどちらですか」と聞きました。
+      note: 店員さんには「です・ます」で話します。「どちら」は「どこ」のあらたまった言い方です。
+      en: "...Oops, I left off the です again. I asked again: \"Excuse me, which way are the bin bags?\""
     next: bags_where
 
   bags_where:
@@ -393,12 +471,12 @@ nodes:
 
   checkout:
     type: line
-    text: レジは長い列だったけど、すぐに順番が来た。エコバッグに詰めると、重曹の袋が思ったより重い。
+    text: レジは長い列だったけど、思ったより早く順番が来た。エコバッグに詰めると、重曹の袋が思ったより重い。
     source: authored
     hints:
-      ja: レジに人がたくさん並んでいましたが、早く終わりました。重曹の袋が重いです。
+      ja: レジに人がたくさん並んでいましたが、思っていたより早く終わりました。重曹の袋が重いです。
       note: 「列」＝順番に並んだ人の線。「順番」＝前から一人ずつ、という決まり。「思ったより」＝考えていたよりも。
-      en: The register queue was long, but my turn came soon. When I pack my eco bag, the bag of baking soda is heavier than I expected.
+      en: The register queue was long, but my turn came sooner than I expected. When I pack my eco bag, the bag of baking soda is heavier than I expected.
     teach: { words: [列] }
     next: outside
 
