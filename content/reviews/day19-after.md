@@ -23,3 +23,11 @@ Decided by the implementer (Claude).
 - Profiles: f-m only (romance; ruling: its grammar stays f-m-only). English hints avoid the player's gender.
 - Length: 25 nodes (≤30); 20 teach words in the quest, 19 on any path (絶対 on the main path, 自慢 on the plain branch).
 - validate warnings kept (justified in the YAML header): ハルト and LINE (names), 十一時半 (merged for its reading), せる (待たせて, causative).
+
+### Language review (Claude Opus), fix round 1, 2026-12-22 (task-15-review.md)
+- Important 1: applied. The stumble target's prefixes are now the plain branch's sentences (28, incl. 噛まずに言えた, 噛んでいない, 〜の, 完璧, 言えた, 大丈夫だった) after the reason openers (緊張したけど、, 練習したから、, 昨日練習したから、, ゆっくり話したから／言ったから、), each with or without よ; the brag-first order (すごいでしょ。一回も噛まなかった) goes on too; すごいよね／すごくない after the news goes to the plain branch. drinks gains お酒はあまり飲んでいない, 二杯だけ飲んだ family, 二杯しか飲まなかった, あまり強くないから、あまり飲まなかった, 熱燗を少し飲んだけど／飲んで、…ウーロン茶にした, 大丈夫だよ、ウーロン茶にしたから, 二日酔いにはならない. goodnight gains ハルトもお疲れ様, うん、お風呂に入ってから寝るね, お風呂で温まってから寝るね, ハルトも温かくして寝てね, また日曜日ね, 電話、待っているね.
+- Implementer concern 1: the hand-listed bare 大丈夫だよ entries are removed (engine fix fe1c66b; probed).
+- Important 2: applied. reply_again says ずいぶん長く待たせてしまった; reply_choice's hint says もう長い時間がたっています.
+- Important 3: applied. haruto_plain opens ちゃんと言えたんだ！ やるじゃん！, which fits every plain answer.
+- Minors: 後輩の鈴木さん; ハルト thought she was busy (忙しいのかと思った), not asleep; drinks hint ビールを二杯飲んで、そのあとはウーロン茶; ビールを二杯だけだ dropped; おやすみー dropped (the engine matches it); はーい、 kept with a comment (the engine doesn't match はーい from はい: probe); bare 上手でしょ dropped (doesn't answer 噛まなかった？; tested as a miss), bare すごいでしょ／えらいでしょ／頑張ったでしょ kept as an implied yes (YAML comment); g-deshou-q hedges だろ？ as 男性に多い. Karaoke timing noted, no change.
+- Probes: the reviewer's 116 (/tmp/day19-after-review) pass 116/116; my own 80/80 (real JMdict).

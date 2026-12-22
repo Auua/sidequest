@@ -121,6 +121,8 @@ describe('day19-after playthrough', () => {
     'うん、ちゃんと言えた',
     '緊張したけど、ちゃんと言えたよ',
     '噛まずに言えた',
+    '一回も噛んでないよ',
+    '一回も噛まなかったよ。すごいよね？',
   ])('plain good news (%s) branches to haruto_plain, which models すごいでしょ？, then rejoins', (answer) => {
     const r = start('stumble')
     expect(r.submit(answer)).toEqual({ correct: true })
@@ -131,6 +133,8 @@ describe('day19-after playthrough', () => {
   it('でしょう？ is modelled by ハルト (だろ？) and in her option, and the target is in the hints', () => {
     expect(textOf('haruto_toast')).toContain('緊張するだろ？')
     expect(textOf('haruto_plain')).toContain('すごいでしょ？')
+    expect(textOf('haruto_plain')).not.toContain('一回も？') // fits every plain answer, not only 一回も噛まなかった
+    expect(textOf('reply_again')).not.toContain('二時間') // the early path is home before 10時, under two hours after 8時
     expect(textOf('go_reply')).toContain('混んでただろ？')
     expect(textOf('tomorrow_reply')).toContain('プレゼントだろ？')
     const tomorrow = quest.nodes.tomorrow
@@ -156,6 +160,7 @@ describe('day19-after playthrough', () => {
     ['stumble', 'うん'],
     ['stumble', '噛んだ'],
     ['stumble', 'すごい'],
+    ['stumble', '上手でしょ'],
     ['drinks', 'うん'],
     ['drinks', '飲みすぎた'],
     ['goodnight', 'うん'],
