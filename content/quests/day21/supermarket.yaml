@@ -1,0 +1,416 @@
+# Day 21, 夕方 at the supermarket (Sunday 20 December): the cleaning things from the day21-osoji-plan list and food for the
+# week. All profiles, solo (ハルト's 9時 call tonight is day21-haruto-call; not used here).
+# Canon before today: 駅前のスーパー (day1-super: aisle 3 eggs at the back, 精肉コーナー, セルフレジ, サッカー台; staff speak
+#   接客敬語). day21-osoji-plan: the list on the fridge (重曹, ゴム手袋, お風呂用の洗剤, ゴミ袋 45リットル), food for the week
+#   this evening, she has never bought 重曹 and doesn't know where the supermarket keeps it; the bath cleaner is nearly gone.
+# Flow: arrive (Sunday crowd; a photo of the list) → food (food first; 鍋 this week) → veg (choice: half or whole 白菜) →
+#   frozen (pork, tofu, a bag of frozen 餃子) → cleaning (日用品: gloves and bath cleaner found at once) → refill (choice:
+#   refill pack or new bottle) → no_soda (no 重曹 and no bin bags on the detergent shelves) → ask_soda (typed target:
+#   重曹はどこですか／どちらですか) → kind (店員: cleaning or cooking grade? どちら = "which"; typed: 掃除用です; "either／
+#   what's the difference／can the cooking kind clean too" → kind_diff → kind_pick, rejoin) → where (今の時期は入口の近くの
+#   大掃除コーナー) → corner (a 1 kg bag) → ask_bags (typed target again, the polite どちら steered by the hints:
+#   ゴミ袋はどちらですか) → bags_where (aisle 7, next to the tissues) → bags_pick (choice: 10-packs ×2 or a 30-pack) → gyoza
+#   (choice; she remembers a bag of 餃子 in her freezer; etiquette: leaving frozen food on another shelf → gyoza_again with
+#   the two remaining) → gyoza_ok → checkout (queue; the 重曹 is heavy) → outside → end.
+# Grammar: new target g-doko-desuka (Nはどこですか／どちらですか; ask_soda, ask_bags, and どちら = "which" in kind).
+#   Review: g-counters (一袋, 十枚入り, 一キロ).
+# Flags: sets none, reads none.
+# New canon (docs/canon.md "Day 21 supermarket"): in December the supermarket keeps cleaning 重曹 in a 大掃除コーナー near
+#   the entrance, not on the detergent shelves; bin bags are in aisle 7 next to the tissues; she bought cleaning-grade 重曹
+#   (1 kg) and frozen 餃子 are already in her freezer; this week's dinners are 鍋.
+# Etiquette point: leaving an unwanted frozen item on another shelf (it thaws and can't be sold; hedged).
+# Typed answers in full forms; the engine strips leading fillers (すみません、あの) and a final ね／よ, and expands contractions.
+# validate warnings kept: 一キロ, 七番, 四十五リットル, 十枚入り, 三十枚入り (merged so they read right; not JMdict headwords) and
+#   the bare digits 45 in ask_bags answers (digit forms sit beside the kanji ones). None is a teach word.
+id: day21-supermarket
+title: 夕方・スーパーで大掃除の買い物
+review: unreviewed
+start: arrive
+readings:
+  食料品: しょくりょうひん
+  一週間: いっしゅうかん             # kuromoji gave いちしゅうかん (as in day21-osoji-plan)
+  冷凍食品: れいとうしょくひん
+  日用品: にちようひん
+  一袋: ひとふくろ
+  詰め替え: { reading: つめかえ, base: 詰め替え }   # tagged as the verb 詰め替える; the noun "refill" is meant
+  ゴム手袋: ごむてぶくろ
+  ゴミ袋: ごみぶくろ
+  お得: おとく
+  大掃除: おおそうじ
+  一キロ: いちきろ
+  七番: ななばん
+  四十五リットル: よんじゅうごりっとる
+  十枚入り: じゅうまいいり
+  三十枚入り: さんじゅうまいいり
+senses:
+  大掃除: 1414390                    # "major cleanup" (the year-end clean), as in day21-osoji-plan
+  ゴミ袋: 2106370                    # "garbage bag"
+  お得: 1002520                      # お掃除用のほうがお得: "good-value"
+  コーナー: { id: 1049110, sense: 3 }   # 大掃除コーナー: "area, section (of a shop)", not "corner, bend"
+  段: { id: 1633690, sense: 2 }      # 上の段から下の段まで: "shelf, tier"
+  詰め替え: 2863495                  # "refilling" (詰め替え用 = refill pack)
+nodes:
+  arrive:
+    type: line
+    text: 夕方、駅前のスーパーに来た。日曜日なので、店の中はとても混んでいる。冷蔵庫に貼ったリストは、スマホで写真を撮ってきた。
+    source: authored
+    hints:
+      ja: 夕方、スーパーに行きました。日曜日なので、人がたくさんいます。買い物のメモは、スマホの写真で見ます。
+      note: 「混んでいる」＝人がたくさんいて、いっぱいだ（混む＋ている）。「撮ってくる」＝撮ってから、ここに来た。
+      en: Evening, and I've come to the supermarket by the station. It's Sunday, so the shop is packed. I took a photo of the list on the fridge with my phone.
+    teach: { words: [混む] }
+    next: food
+
+  food:
+    type: line
+    text: 掃除の物の前に、まず食料品。一週間分だから、少し多めに買おう。寒い日が続いているし、今週は鍋にしよう。
+    source: authored
+    hints:
+      ja: 先に食べ物を買います。一週間に食べる物なので、多く買います。寒いので、今週は鍋を作ります。
+      note: 「食料品」＝食べ物。「一週間分」＝一週間に必要な量。「鍋」＝なべで野菜や肉を煮て、みんなで食べる料理。「〜にしよう」＝〜に決めよう。
+      en: Before the cleaning things, food first. It's for a week, so I'll buy a bit extra. The cold days keep going, so this week it'll be hot pot.
+    teach: { words: [食料品, 鍋] }
+    next: veg
+
+  # Both options are fine; they rejoin at frozen.
+  veg:
+    type: choice
+    text: 野菜売り場の白菜は、丸ごとのと、半分に切ったのがある。
+    source: authored
+    hints:
+      ja: 白菜は、一つ全部のと、半分のがあります。どちらでもいいです。
+      note: 「白菜」＝冬によく食べる、大きい葉の野菜。鍋によく入れる。「丸ごと」＝切らないで、全部。「〜の」＝〜の白菜（「の」が「白菜」の代わり）。
+      en: The Chinese cabbage in the produce section comes whole or cut in half.
+    teach: { words: [白菜, 丸ごと] }
+    options:
+      - text: （一人だから、半分に切ったのにしよう）
+        en: (It's just me, so I'll get a half)
+        next: frozen
+      - text: （毎日鍋にするなら、丸ごと買ってもいいか）
+        en: (If it's hot pot every day, I might as well buy a whole one)
+        next: frozen
+
+  frozen:
+    type: line
+    text: 豚肉と豆腐もかごに入れた。冷凍食品の売り場では、餃子を一袋。お弁当のおかずにちょうどいい。
+    source: authored
+    hints:
+      ja: 肉と豆腐を買います。凍った餃子も一つ買います。お弁当に入れられます。
+      note: 「冷凍食品」＝凍ったまま売っている食べ物。「餃子」＝肉や野菜を皮で包んだ料理。「一袋」＝ひとふくろ。「おかず」＝ご飯と一緒に食べる物。
+      en: Pork and tofu go in the basket too. In the frozen food section, a bag of gyoza. Just right for my packed lunches.
+    teach: { words: [冷凍食品, 餃子], grammar: [g-counters] }
+    next: cleaning
+
+  cleaning:
+    type: line
+    text: 次は、リストの掃除の物だ。日用品の売り場に行くと、ゴム手袋とお風呂用の洗剤は、すぐ見つかった。
+    source: authored
+    hints:
+      ja: 掃除に使う物を買います。手袋とお風呂の洗剤は、すぐにありました。
+      note: 「日用品」＝毎日の生活で使う物（洗剤、ティッシュなど）。「見つかる」＝探していた物がある所がわかる。
+      en: Next, the cleaning things on the list. In the household goods section, I found the rubber gloves and the bath cleaner straight away.
+    teach: { words: [日用品, 見つかる] }
+    next: refill
+
+  # Both options are fine; they rejoin at no_soda.
+  refill:
+    type: choice
+    text: お風呂用の洗剤には、スプレーのボトルと、詰め替え用がある。家のボトルは、もうすぐ空になる。
+    source: authored
+    hints:
+      ja: ボトルの洗剤と、ボトルに入れる袋の洗剤があります。どちらでもいいです。
+      note: 「詰め替え用」＝前に買ったボトルに入れて使う、袋の商品。ボトルより安くて、ごみも少ない。「空」＝中に何もない。
+      en: The bath cleaner comes in a spray bottle or as a refill pack. The bottle at home will be empty soon.
+    teach: { words: [詰め替え] }
+    options:
+      - text: （家のボトルに入れればいいから、詰め替え用にしよう）
+        en: (I can pour it into the bottle at home, so I'll get the refill)
+        next: no_soda
+      - text: （スプレーが古くなったから、新しいボトルにしよう）
+        en: (The sprayer is getting old, so I'll get a new bottle)
+        next: no_soda
+
+  no_soda:
+    type: line
+    text: でも、重曹とゴミ袋が見つからない。洗剤の棚を、上の段から下の段まで見たけど、どこにもない。
+    source: authored
+    hints:
+      ja: 重曹とゴミ袋がありません。洗剤の棚を全部見ましたが、ありませんでした。
+      note: 「段」＝棚の一つ一つの高さ（上の段、下の段）。「どこにもない」＝どこを見ても、ない。
+      en: But I can't find the baking soda or the bin bags. I looked over the detergent shelves from the top shelf to the bottom one, and they're nowhere.
+    teach: { words: [段] }
+    next: ask_soda
+
+  # The target: 重曹はどこですか／どちらですか (どこにありますか, 売り場は, 探しているんですが too). The text pins 重曹, so a
+  # question about the bin bags is not accepted here (the hints say to ask about the baking soda first).
+  ask_soda:
+    type: input
+    text: 近くで、店員さんが棚に商品を並べている。まず、重曹のことを聞いてみよう。
+    source: authored
+    hints:
+      ja: 店員さんに「すみません、重曹はどこですか」と聞きましょう。
+      note: 場所を聞く時は「〜はどこですか」。「どちらですか」と言うと、もっとていねいです。「並べる」＝物を順番に置く。
+      en: A clerk nearby is stocking the shelves. I'll ask about the baking soda first. (Ask where the baking soda is.)
+    teach: { words: [並べる], grammar: [g-doko-desuka] }
+    accept:
+      - prefix: [重曹は, 重曹って, 重曹, 重曹の売り場は, 重曹売り場は, 掃除用の重曹は, 掃除に使う重曹は]
+        core:
+          - どこですか
+          - どちらですか
+          - どこにありますか
+          - どちらにありますか
+          - どこにありますでしょうか
+          - どちらにありますでしょうか
+          - どこでしょうか
+          - どちらでしょうか
+          - どこにあるんですか
+          - どこにあるんでしょうか
+          - どちらにあるんでしょうか
+          - どこに置いてありますか
+          - どちらに置いてありますか
+          - どこに置いていますか
+          - どこで売っていますか
+          - どこにあるか教えてください
+          - どこにあるか教えていただけますか
+          - どこにあるかわかりますか
+          - どこにありますかね
+          - どこ
+      - prefix: [重曹, 重曹は, 重曹って, 掃除用の重曹]
+        core: [ありますか, を探しているんですが, を探しています, はありますか, は置いていますか, は売っていますか, を探しているんですけど]
+      - prefix: [重曹が, 重曹は]
+        core: [どこにあるか教えてください, どこにあるか教えていただけますか, どこにあるかわかりますか]
+    next: kind
+
+  # The clerk's どちら here means "which (of two)". The intended answer is the cleaning kind (she needs it for the kitchen
+  # grease); "either／what's the difference／can the cooking kind clean too" are natural too and branch to kind_diff, which
+  # explains and rejoins. A bare 料理用です is in neither list: she wants it for the 大掃除, so it is not a fair answer.
+  kind:
+    type: input
+    speaker: 店員
+    text: 重曹ですね。お掃除用と、お料理用がございますが、どちらをお探しですか。
+    source: authored
+    hints:
+      ja: 掃除に使う重曹と、料理に使う重曹があります。どちらがほしいですか？ 「掃除用です」と答えましょう。
+      note: ここの「どちら」は「二つのうちのどっち」。「お探しですか」＝探していますか（ていねいな言い方）。「〜用」＝〜に使うための。
+      en: Baking soda, yes. We have a cleaning kind and a cooking kind. Which are you looking for? (Say it's for cleaning.)
+    teach: { words: [探す], grammar: [g-doko-desuka] }
+    accept:
+      - prefix: [掃除用, お掃除用, 掃除用の, 掃除用のもの, 掃除用の重曹, 大掃除用]
+        core: [です, でお願いします, をお願いします, を探しています, を探しているんですが, が欲しいです, がいいです, にします, で, をください]
+      - prefix: [掃除, お掃除, 大掃除, キッチンの掃除, 台所の掃除, 油汚れの掃除, 年末の大掃除]
+        core: [に使います, に使いたいです, に使うんです, に使うんですが, で使います, 用です, です, のためです]
+      - prefix: ['']
+        core: [掃除用, お掃除用, 掃除用の重曹]
+    next: where
+    branches:
+      - accept:
+          - prefix: [どちらでも, どっちでも]
+            core: [いいです, 大丈夫です, 構いません]
+          - prefix: ['']
+            core:
+              - 違いは何ですか
+              - 何が違いますか
+              - 何が違うんですか
+              - どう違いますか
+              - どう違うんですか
+              - 違いはありますか
+              - どちらがいいですか
+              - どっちがいいですか
+              - どちらがおすすめですか
+              - おすすめはどちらですか
+              - 料理用でも掃除に使えますか
+              - 料理用も掃除に使えますか
+              - 料理用でもいいですか
+              - 料理用でも大丈夫ですか
+              - 料理用は掃除に使えますか
+              - よくわかりません
+              - わかりません
+        next: kind_diff
+
+  kind_diff:
+    type: line
+    speaker: 店員
+    text: お料理用は、お掃除にもお使いいただけますが、お値段が少し高くなっております。お掃除だけでしたら、お掃除用のほうがお得です。
+    source: authored
+    hints:
+      ja: 料理用は掃除にも使えます。でも、少し高いです。掃除だけなら、掃除用のほうが安いです。
+      note: 「お使いいただけます」＝使えます（とてもていねい）。「お値段が高くなっております」＝値段が高いです（店員さんの言い方）。「お得」＝安くて、買う人にいい。
+      en: The cooking kind can be used for cleaning too, but it's a little more expensive. If it's only for cleaning, the cleaning kind is better value.
+    teach: { words: [お得] }
+    next: kind_pick
+
+  kind_pick:
+    type: line
+    text: 掃除にしか使わないから、掃除用でいい。「じゃあ、お掃除用をお願いします。」
+    source: authored
+    hints:
+      ja: 掃除だけに使います。だから、掃除用にします。
+      note: 「〜にしか使わない」＝〜だけに使う。「〜でいい」＝〜で十分だ。
+      en: I'll only use it for cleaning, so the cleaning kind will do. "The cleaning kind, then, please."
+    next: where
+
+  where:
+    type: line
+    speaker: 店員
+    text: かしこまりました。お掃除用でしたら、今の時期は、入口の近くの大掃除コーナーにございます。
+    source: authored
+    hints:
+      ja: わかりました。掃除用は、今は、入口のそばの大掃除の売り場にあります。
+      note: 「〜でしたら」＝〜なら。「今の時期は」＝今の季節は（年末だけ）。「ございます」＝あります（とてもていねい）。「コーナー」＝店の中の、ある物を集めた所。
+      en: Certainly. The cleaning kind is in the big-clean corner near the entrance at this time of year.
+    teach: { words: [時期, 入口, コーナー] }
+    next: corner
+
+  corner:
+    type: line
+    text: 入口の近くに行くと、本当に大掃除コーナーがあった。窓用のスプレーやスポンジと一緒に、重曹の袋が並んでいる。だから、洗剤の棚になかったんだ。一キロの袋を一つ、かごに入れた。
+    source: authored
+    hints:
+      ja: 入口のそばに、大掃除の物を集めた所がありました。重曹もありました。大きい袋を一つ買います。
+      note: 「〜と一緒に」＝〜といっしょに。「だから〜なかったんだ」＝理由がわかって、なっとくする言い方。「一キロ」＝いちキロ。
+      en: Near the entrance there really was a big-clean corner. Bags of baking soda are lined up with window sprays and sponges. So that's why it wasn't on the detergent shelves. I put a one-kilo bag in my basket.
+    teach: { grammar: [g-counters] }   # 重曹 was taught in day21-osoji-plan
+    next: ask_bags
+
+  # The target again; the hints steer to the polite どちら, but どこ is just as correct and goes on too.
+  ask_bags:
+    type: input
+    text: でも、ゴミ袋はここにもない。レジの近くで、ほかの店員さんがかごを片付けている。今度は、もう少していねいに聞いてみよう。
+    source: authored
+    hints:
+      ja: 「すみません、ゴミ袋はどちらですか」と聞きましょう。
+      note: 「どちら」は「どこ」のていねいな言い方です。お店の人に聞く時によく使います。「片付ける」＝物をきれいに、元の所にもどす。
+      en: But there are no bin bags here either. Near the registers, another clerk is tidying the baskets. This time I'll ask a little more politely. (Ask where the bin bags are, with どちら.)
+    teach: { words: [ゴミ袋, 片付ける], grammar: [g-doko-desuka] }
+    accept:
+      - prefix: [ゴミ袋は, ゴミ袋って, ゴミ袋, ゴミ袋の売り場は, 四十五リットルのゴミ袋は, 45リットルのゴミ袋は, 大きいゴミ袋は, 四十五リットルの袋は, 45リットルの袋は]
+        core:
+          - どちらですか
+          - どこですか
+          - どちらにありますか
+          - どこにありますか
+          - どちらにありますでしょうか
+          - どこにありますでしょうか
+          - どちらでしょうか
+          - どこでしょうか
+          - どちらにあるんでしょうか
+          - どこにあるんでしょうか
+          - どこにあるんですか
+          - どちらに置いてありますか
+          - どこに置いてありますか
+          - どこで売っていますか
+          - どちらで売っていますか
+          - どこにあるか教えていただけますか
+          - どこにあるか教えてください
+          - どこ
+      - prefix: [ゴミ袋, ゴミ袋は, ゴミ袋って, 四十五リットルのゴミ袋, 45リットルのゴミ袋]
+        core: [ありますか, を探しているんですが, を探しています, はありますか, は置いていますか, を探しているんですけど]
+      - prefix: [ゴミ袋が, ゴミ袋は]
+        core: [どこにあるか教えてください, どこにあるか教えていただけますか, どちらにあるか教えていただけますか, どこにあるかわかりますか]
+    next: bags_where
+
+  bags_where:
+    type: line
+    speaker: 店員
+    text: ゴミ袋でしたら、七番の通路の、ティッシュの隣にございます。
+    source: authored
+    hints:
+      ja: ゴミ袋は、七番の通路です。ティッシュのとなりにあります。
+      note: 「通路」＝棚と棚の間の道。「隣」＝すぐ横。「ございます」＝あります（とてもていねい）。
+      en: The bin bags are in aisle seven, next to the tissues.
+    teach: { words: [隣] }
+    next: bags_pick
+
+  # Both options are fine (any count suits the plan: day21-osoji-plan's typed count is not tracked).
+  bags_pick:
+    type: choice
+    text: 七番の通路に、四十五リットルのゴミ袋があった。十枚入りと、三十枚入りがある。
+    source: authored
+    hints:
+      ja: 大きいゴミ袋が、十枚のと三十枚のと、二つあります。どちらでもいいです。
+      note: 「十枚入り」＝一つの袋に十枚入っている。うすい物は「枚」で数えます。
+      en: In aisle seven there are the 45-litre bin bags. There are packs of ten and packs of thirty.
+    teach: { grammar: [g-counters] }
+    options:
+      - text: （十枚入りを二つにしよう）
+        en: (I'll take two packs of ten)
+        next: gyoza
+      - text: （三十枚入りを一つ。余ったら、年が明けてからも使える）
+        en: (One pack of thirty. Whatever's left I can use after the new year)
+        next: gyoza
+
+  # Option 2 is the etiquette slip (leaving a frozen item on another shelf); its en does not give it away.
+  gyoza:
+    type: choice
+    text: レジに並ぶ前に、かごの中を見た。……あ、家の冷凍庫に、まだ餃子が一袋あった。この餃子は、今日は買わなくていい。
+    source: authored
+    hints:
+      ja: 家にも餃子があります。だから、この餃子は要りません。どうしますか？
+      note: 「冷凍庫」＝食べ物を凍ったまま入れておく所。「〜なくていい」＝しなくても大丈夫。
+      en: Before queuing at the register, I looked in my basket... Oh, I've still got a bag of gyoza in the freezer at home. I don't need to buy this one today.
+    teach: { words: [冷凍庫], grammar: [g-nakute-mo-ii] }
+    options:
+      - text: （冷凍食品の売り場まで歩いて、元の棚に返す）
+        en: (Walk back to the frozen food section and put it back where it was)
+        next: gyoza_ok
+      - text: （近くのティッシュの棚に、置いていく）
+        en: (Leave it on the tissue shelf nearby)
+        next: gyoza_again
+        etiquette:
+          ja: 冷凍食品や冷たい物をほかの棚に置いていくと、溶けたり傷んだりして、売れなくなることがあります。要らなくなった物は、元の売り場に戻すか、レジで店員さんに渡すと安心です。
+          en: Frozen or chilled food left on another shelf can thaw or spoil, and then the shop may not be able to sell it. Put things you no longer want back where they came from, or hand them to the cashier.
+      - text: （レジで店員さんに「すみません、これはやめます」と言って渡す）
+        en: (At the register, hand it to the cashier and say "Sorry, I won't take this one")
+        next: gyoza_ok
+
+  # After the slip: only the two remaining options.
+  gyoza_again:
+    type: choice
+    text: 冷凍の餃子は、ここに置いたら溶けてしまう。ちゃんと返そう。
+    source: authored
+    hints:
+      ja: 残りの二つから選びましょう。
+      note: 「溶ける」＝凍った物が、温かくなって水のようになる。「〜てしまう」＝よくないことになる。
+      en: Frozen gyoza will thaw if I leave them here. I'll return them properly.
+    teach: { words: [溶ける] }
+    options:
+      - text: （冷凍食品の売り場まで歩いて、元の棚に返す）
+        en: (Walk back to the frozen food section and put it back where it was)
+        next: gyoza_ok
+      - text: （レジで店員さんに「すみません、これはやめます」と言って渡す）
+        en: (At the register, hand it to the cashier and say "Sorry, I won't take this one")
+        next: gyoza_ok
+
+  gyoza_ok:
+    type: line
+    text: 家の餃子を先に食べて、なくなったら、また買えばいい。
+    source: authored
+    hints:
+      ja: 家にある餃子を、先に食べます。また今度買います。
+      note: 「先に」＝ほかのことの前に。「〜ばいい」＝そうすれば、問題ない。
+      en: I'll eat the gyoza at home first, and buy more when they're gone.
+    next: checkout
+
+  checkout:
+    type: line
+    text: レジは長い列だったけど、すぐに順番が来た。エコバッグに詰めると、重曹の袋が思ったより重い。
+    source: authored
+    hints:
+      ja: レジに人がたくさん並んでいましたが、早く終わりました。重曹の袋が重いです。
+      note: 「列」＝順番に並んだ人の線。「順番」＝前から一人ずつ、という決まり。「思ったより」＝考えていたよりも。
+      en: The register queue was long, but my turn came soon. When I pack my eco bag, the bag of baking soda is heavier than I expected.
+    teach: { words: [列] }
+    next: outside
+
+  outside:
+    type: line
+    text: 外はもう暗い。掃除の物も、一週間分の食べ物も、全部そろった。土曜日の大掃除、がんばろう。
+    source: authored
+    hints:
+      ja: もう夜です。掃除の物と食べ物を、全部買いました。土曜日に大掃除をします。
+      note: 「そろう」＝必要な物が、全部ある。「がんばろう」＝がんばる＋（よ）う、自分に言う言葉。
+      en: It's already dark outside. I've got everything, the cleaning things and a week's food. Saturday's big clean, here I come.
+    next: end
+
+  end:
+    type: end
