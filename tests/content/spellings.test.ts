@@ -88,6 +88,21 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     expect((await typed('山頂です'))('山いただきです')).toBe(false)
   })
 
+  it('何 takes なに and なん; 暖かい／温かい take あったかい', async () => {
+    const m = await typed('それは何ですか')
+    expect(m('それはなんですか')).toBe(true)
+    expect(m('それはなにですか')).toBe(true)
+    expect(m('それは何ですか')).toBe(true)
+    expect(m('それはなぜですか')).toBe(false)
+    // なんで／なにで are both accepted for 何で (chosen: no context check)
+    expect((await typed('何で行きますか'))('なんで行きますか')).toBe(true)
+    expect((await typed('暖かいのがいいです'))('あったかいのがいいです')).toBe(true)
+    expect((await typed('暖かいのがいいです'))('あたたかいのがいいです')).toBe(true)
+    expect((await typed('温かいのがいいです'))('あったかいのがいいです')).toBe(true)
+    expect((await typed('暖かくなりました'))('あったかくなりました')).toBe(true)
+    expect((await typed('暖かいのがいいです'))('あついのがいいです')).toBe(false)
+  })
+
   it('a kana word with common homophones gets no kanji spelling unless pinned with senses:', async () => {
     expect((await typed('すきです'))('好きです')).toBe(false) // すき: 好き, 隙, 鋤 ...
     expect((await typed('すきです'))('隙です')).toBe(false)

@@ -124,6 +124,12 @@ describe('matchAnswer final particles and contractions', () => {
     expect(matchAnswer('雪だよ', [a('雨')])).toBe(false)
     expect(matchAnswer('だよ', [a('')])).toBe(false)
   })
+  it('はーい／はあい match はい; bare はい is not a filler', () => {
+    expect(matchAnswer('はーい、おやすみ', [a('はい、おやすみ')])).toBe(true)
+    expect(matchAnswer('はあい、おやすみ', [a('はい、おやすみ')])).toBe(true)
+    expect(matchAnswer('はい、おやすみ', [a('おやすみ')])).toBe(false)
+    expect(matchAnswer('はい', [a('おやすみ')])).toBe(false)
+  })
   it('bare ね／よ／よね fail', () => {
     for (const s of ['ね', 'よ', 'よね', 'ねね']) expect(matchAnswer(s, [a('行く')])).toBe(false)
   })

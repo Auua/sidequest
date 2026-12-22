@@ -166,7 +166,7 @@ export function matchAnswer(input: string, accepted: AcceptedAnswer[]): boolean 
   if (!n) return false
   if (matchWithFillers(n, accepted)) return true
   // ー after a hiragana in the raw input (しまーす), never after katakana (ビール) or う (うーん)
-  const nm = normalizeAnswer(input.normalize('NFKC').replace(/(?<=[ぁ-ゖ])(?<!う)ー+/g, ''))
+  const nm = normalizeAnswer(input.normalize('NFKC').replace(/(?<=[ぁ-ゖ])(?<!う)ー+/g, '').replace(/(?<![ぁ-ゖ])はあ+い/g, 'はい'))
   const bases = nm && nm !== n ? [n, nm] : [n]
   if (nm && nm !== n && matchWithFillers(nm, accepted)) return true
   const tried = new Set(bases)

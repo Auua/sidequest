@@ -114,6 +114,22 @@ type TextCache = Map<string, { value: Token[] | CompiledAnswer; effects: Effect[
 /** いただく (頂く) and its potential: written 頂 in typed answers even as a helper verb. */
 const ITADAKU = new Set(['いただく', 'いただける'])
 
+/** Other everyday readings of a token, as [surface or base, reading prefix, spoken prefix]: 何 なに／なん, 暖かい あったかい. */
+const SPOKEN_READINGS: [string, string, string][] = [
+  ['何', 'なに', 'なん'], ['何', 'なん', 'なに'], ['暖かい', 'あたたか', 'あったか'], ['温かい', 'あたたか', 'あったか'],
+]
+
+/** The token's reading with each spoken alternative applied (何 なに／なん, 暖かい あったかい). */
+function spokenReadings(t: Token): string[] {
+  const out: string[] = []
+  for (const [key, from, to] of SPOKEN_READINGS) {
+    if ((t.surface === key || t.base === key || (key.endsWith('い') && t.surface.startsWith(key.slice(0, -1)))) && t.reading.startsWith(from)) {
+      out.push(to + t.reading.slice(from.length))
+    }
+  }
+  return out
+}
+
 class TextCompiler {
   readonly dict: QuestDict = {}
   /** `senses:` keys that matched some token. */
@@ -217,7 +233,7 @@ class TextCompiler {
       const fromDict = id !== undefined ? kanjiSpellings(this.ctx.dict, id, t.reading, lemma!) : []
       // a number merged with its counter by `readings:` (2枚 にまい) may be typed 2まい
       const merged = /^\d+\D半?$/.test(t.surface.normalize('NFKC')) ? numberForms([t]) : []
-      const seg = [...new Set([surface, reading, ...fromDict.map(normalizeAnswer), ...merged])].filter((x) => x !== '')
+      const seg = [...new Set([surface, reading, ...fromDict.map(normalizeAnswer), ...merged, ...spokenReadings(t).map(normalizeAnswer)])].filter((x) => x !== '')
       if (seg.length === 0) continue
       if (seg.length > 1) multi++
       if (seg.some((x) => x !== surface && x !== reading)) beyondTwo = true
