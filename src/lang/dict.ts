@@ -180,8 +180,8 @@ export function lookup(ix: DictIndex, base: string, reading: string, opts: Looku
   return w ? toEntry(ix, w) : undefined
 }
 
-/** Kanji form tags for spellings a learner should not be credited with: irregular, out-dated, rare, search-only. */
-const ODD_KANJI = new Set(['iK', 'oK', 'rK', 'sK'])
+/** Kanji form tags for spellings a learner should not be credited with: irregular, out-dated, rare, search-only, irregular okurigana. */
+const ODD_KANJI = new Set(['iK', 'oK', 'rK', 'sK', 'io'])
 const ODD_KANA = new Set(['ik', 'ok', 'rk', 'sk'])
 
 /**
@@ -225,7 +225,7 @@ export const SUSPECT_ENTRIES: Readonly<Record<string, { sense?: number; reason: 
  * token's dictionary-form reading `lemma`, rewritten for the inflection. The kana ending the form shares with the
  * reading is cut off (分かる／わかる → 分 + わ), and the rest of the token's `reading` after that stem reading is kept
  * (わかり → 分かり). Empty when `lemma` is not one of the entry's readings. Irregular, out-dated, rare and search-only
- * forms are skipped.
+ * forms are skipped, and so is an uncommon form that is the common spelling of another word (うまい: not 甘い).
  */
 export function kanjiSpellings(ix: DictIndex, id: string, reading: string, lemma: string): string[] {
   const w = ix.byId.get(id)
@@ -236,10 +236,12 @@ export function kanjiSpellings(ix: DictIndex, id: string, reading: string, lemma
   if (kana.length === 0) return []
   const applies = new Set(kana.flatMap((k) => k.appliesToKanji ?? ['*']))
   const out: string[] = []
-  const forms: JmdictWord['kanji'] = w.kanji.length > 0 ? w.kanji : (KANA_ENTRY_KANJI[id] ?? []).map((text) => ({ text }))
+  // borrowed forms (いい → 良い) are another entry's spelling on purpose: mark them common so the homograph check passes
+  const forms: JmdictWord['kanji'] = w.kanji.length > 0 ? w.kanji : (KANA_ENTRY_KANJI[id] ?? []).map((text) => ({ text, common: true }))
   for (const k of forms) {
     if (k.tags?.some((t) => ODD_KANJI.has(t))) continue
     if (!applies.has('*') && !applies.has(k.text)) continue
+    if (!k.common && isOtherWordsSpelling(ix, w, k.text, lr)) continue
     const hk = hira(k.text)
     let i = 0
     while (i < hk.length && i < lr.length && hk[hk.length - 1 - i] === lr[lr.length - 1 - i]) i++
@@ -256,6 +258,16 @@ export function kanjiSpellings(ix: DictIndex, id: string, reading: string, lemma
 }
 
 const KURU_ID = '1547720'
+
+/**
+ * True when `text` is the common kanji spelling of another common word read differently: an uncommon form of うまい
+ * (甘い) is the everyday あまい, one of におい (臭い) is くさい, so typing it means that other word.
+ */
+function isOtherWordsSpelling(ix: DictIndex, w: JmdictWord, text: string, lemma: string): boolean {
+  return (ix.byText.get(text) ?? []).some(
+    (o) => o !== w && isCommon(o) && o.kanji.some((k) => k.text === text && k.common) && !o.kana.some((k) => hira(k.text) === lemma),
+  )
+}
 
 /**
  * Everyday verbs whose kana dictionary form almost always means one word, so a kana-written answer can take its

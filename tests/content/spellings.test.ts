@@ -103,6 +103,19 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     expect((await typed('暖かいのがいいです'))('あついのがいいです')).toBe(false)
   })
 
+  it('何 takes the other of なに／なん only where it fits', async () => {
+    const days = await typed('何日ぐらい休んだらいいですか')
+    expect(days('なんにちぐらい休んだらいいですか')).toBe(true)
+    expect(days('なににちぐらい休んだらいいですか')).toBe(false)
+    const times = await typed('消しても何回でも戻せます')
+    expect(times('消してもなんかいでも戻せます')).toBe(true)
+    expect(times('消してもなにかいでも戻せます')).toBe(false)
+    const what = await typed('何を買いますか')
+    expect(what('なにを買いますか')).toBe(true)
+    expect(what('何を買いますか')).toBe(true)
+    expect(what('なんを買いますか')).toBe(false)
+  })
+
   it('kanji numerals also take digits and kana', async () => {
     const m = await typed('二十枚ぐらい要ります')
     expect(m('20枚ぐらい要ります')).toBe(true)
@@ -119,6 +132,27 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     expect((await typed('一人で行きます'))('ひとりでいきます')).toBe(true) // readings of 一つ／一人 unaffected
   })
 
+  it('kanji numerals become digits only as numbers: not inside 十分, not as another reading of 一日', async () => {
+    const enough = await typed('お酒はあまり強くないので、もう十分です')
+    expect(enough('お酒はあまり強くないので、もう十分です')).toBe(true)
+    expect(enough('おさけはあまりつよくないので、もうじゅうぶんです')).toBe(true)
+    expect(enough('お酒はあまり強くないので、もう10分です')).toBe(false)
+    expect(enough('おさけはあまりつよくないので、もうじゅっぷんです')).toBe(false)
+    const day = await typed('土曜日一日でやろうと思っている')
+    expect(day('どようびいちにちでやろうとおもっている')).toBe(true)
+    expect(day('土曜日1日でやろうと思っている')).toBe(true)
+    expect(day('どようびついたちでやろうとおもっている')).toBe(false)
+    expect((await typed('精一杯がんばります'))('精1杯がんばります')).toBe(false)
+    // 十分 read じゅうぶん (readings:) stays as written; another number in the answer still takes digits
+    const both = await typed('三時なら十分です', 'readings: { 十分: じゅうぶん }\n')
+    expect(both('3時なら十分です')).toBe(true)
+    expect(both('3時なら10分です')).toBe(false)
+    // kuromoji's plain さんじゅうふん is still corrected by the counter rule
+    const half = await typed('三十分ぐらいかかります')
+    expect(half('30分ぐらいかかります')).toBe(true)
+    expect(half('さんじゅっぷんぐらいかかります')).toBe(true)
+  })
+
   it('a kana word with common homophones gets no kanji spelling unless pinned with senses:', async () => {
     expect((await typed('すきです'))('好きです')).toBe(false) // すき: 好き, 隙, 鋤 ...
     expect((await typed('すきです'))('隙です')).toBe(false)
@@ -128,6 +162,16 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     const hashi = await typed('はしです')
     expect(hashi('橋です')).toBe(false)
     expect(hashi('箸です')).toBe(false)
+  })
+
+  it('skips an uncommon kanji form that is the common spelling of another word', async () => {
+    const umaku = await typed('うまく言えた')
+    expect(umaku('上手く言えた')).toBe(true)
+    expect(umaku('甘く言えた')).toBe(false)
+    const nioi = await typed('シナモンのいい匂いがします')
+    expect(nioi('シナモンのいいにおいがします')).toBe(true)
+    expect(nioi('シナモンのいい臭いがします')).toBe(false)
+    expect((await typed('ほかにありますか'))('他にありますか')).toBe(true)
   })
 
   it('does not accept a different word with the same reading', async () => {
