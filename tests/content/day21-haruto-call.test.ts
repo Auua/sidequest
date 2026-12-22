@@ -85,7 +85,7 @@ describe('day21-haruto-call playthrough', () => {
     expect(taught.some((t) => t.includes('g-you-to-omotte-iru'))).toBe(true)
   })
 
-  it.each(['土曜日', '26日', '土曜日にやる', '土曜日にやるつもり', 'うん、土曜日にやることにした', '土曜日にしようかな'])(
+  it.each(['土曜日', '26日', '土曜日にやる', '土曜日にやるつもり', 'うん、土曜日にやることにした', '土曜日にしようかな', '土曜日にする', 'もう決めた、土曜日'])(
     'a plain answer (%s) branches to osoji_plain, which models 〜ようと思ってる, then rejoins',
     (answer) => {
       const r = start('osoji_when')
@@ -95,7 +95,7 @@ describe('day21-haruto-call playthrough', () => {
     },
   )
 
-  it.each(['定時', '六時に終わる', '6時ごろかな', '定時で帰れると思う', '定時で帰るつもり'])(
+  it.each(['定時', '六時に終わる', '6時ごろかな', '定時で帰れると思う', '定時で帰るつもり', '残業しない', '18時ごろかな'])(
     'a plain answer (%s) branches to work_plain, which models 〜ようと思ってる, then rejoins',
     (answer) => {
       const r = start('work_end')
@@ -104,6 +104,18 @@ describe('day21-haruto-call playthrough', () => {
       expect(nodeOf(r)).toBe('plan_later')
     },
   )
+
+  it.each([
+    ['work_end', '18時に帰ろうと思ってる'],
+    ['work_end', 'イブは絶対定時で帰ろうと思ってる'],
+    ['osoji_when', '次の土曜日にやろうと思ってる'],
+    ['present_tease', '教えてあげない'],
+    ['present_tease', 'イブに渡すね'],
+  ])('%s accepts %s (fix round 1)', (id, answer) => {
+    const r = start(id)
+    expect(r.submit(answer)).toEqual({ correct: true })
+    expect(nodeOf(r)).toBe(inputOf(id).next)
+  })
 
   it('slip: a big party gets a note, then only the two good options, no partner point', () => {
     const r = start('what_do')
@@ -122,6 +134,9 @@ describe('day21-haruto-call playthrough', () => {
 
   it('models the target and keeps canon: the 9時 call, the secret present, Christmas left undecided in detail', () => {
     expect(textOf('haruto_dinner')).toContain('予約しようと思ってる')
+    expect(textOf('haruto_dinner')).toContain('まだ空いてる')
+    expect(textOf('plan_later')).toContain('店の名前') // the meeting time is left to day24-plan
+    expect(textOf('plan_later')).toContain('相談')
     expect(textOf('osoji_plain')).toContain('しようと思ってる')
     expect(textOf('work_plain')).toContain('帰ろうと思ってる')
     expect(textOf('ring')).toContain('九時')
@@ -165,6 +180,7 @@ describe('day21-haruto-call playthrough', () => {
     ['osoji_when', '日曜日にやろうと思ってる'],
     ['work_end', 'うん'],
     ['work_end', 'わからない'],
+    ['work_end', '21時に帰ろうと思ってる'],
     ['present_tease', 'うん'],
     ['present_tease', '手袋'],
   ])('%s rejects %s', (id, answer) => {

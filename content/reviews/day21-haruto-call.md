@@ -21,3 +21,15 @@ Decided by the implementer (Claude).
 - Slip: what_do option 3 (a big party with people from work) → etiquette note (Christmas Eve as a couples' day in Japan, New Year for family; hedged) → what_again with only the two good options; no partner point. Its `en` does not give the slip away.
 - Typed answers probed with the real JMdict (96 probes, f-m only (the quest is f-m only), /tmp/sidequest-day21-haruto-call, not committed): 96/96 as intended after two fix rounds (added the day without に, 今週末, には出られる／帰れると思う, イブまで楽しみにしていて, お楽しみに).
 - Length: 21 nodes; 22 teach words, 20 on the main path (過ごす only at what_again, 残業 only at work_plain).
+
+### Language review (Claude, Opus) fix round 1, 2026-12-22
+Findings in .superpowers/sdd/2026-12-19-build3-week3/task-21-review.md.
+- I-1 applied: present_tease now also accepts 教えてあげない (まだ／イブまで), 言わない／言えない (まだ／それは／イブまで), それはまだ秘密／内緒, まだ教えられない, プレゼントは秘密／内緒, 当日までのお楽しみ, ヒントは秘密／内緒, ヒントなし, ヒントもあげられない, 秘密だもん／内緒だもん, bare イブに渡すね, イブまで内緒にしておく, 当日まで秘密にしておく. 手袋 is still rejected.
+- I-2 applied: the osoji_when plain branch adds する, 決めた／やると決めた／することに決めた, a もう決めた、 prefix, 来週の土曜／次の土曜日／次の土曜 (bare and with に), 〜の予定 and 〜に決めた after a bare day. 次の土曜(日)に and 土曜(日)の朝から are in the target prefixes; と考えている is in the target endings.
+- M-3 applied: the etiquette note now reads （家族で集まるのは、お正月という人が多いです） / (for many, New Year is the family holiday), and 大勢でパーティーをしようと言うと.
+- M-4 applied: 絶対／イブは絶対／その日は絶対 as target prefixes (イブは絶対 too in the plain branch), 残業しない／残業はしない in the plain core, and 24-hour times 十七時–十九時半 (digits match through the kanji-numeral rule) in a smaller grid. To keep work_end under ~8k answers, the rare prefixes 当日は, うん、その日は (target) and うん、たぶん (plain) were dropped: 7,412 answers in all.
+- M-5 applied (controller ruling): haruto_dinner adds まだ空いてるといいんだけど (空い pinned to あい／空く).
+- M-6 applied (controller ruling): plan_later now says 予約できたら、店の名前をLINEするわ。待ち合わせの時間は、また相談しよう. Canon: he LINEs the restaurant's name on Monday; the meeting time is settled in day24-plan; 定時 has no clock time and day25-leave-on-time must fix one or avoid quoting one.
+- M-7 recorded, no change: accepting 今週の土曜日 is lenient on purpose; osoji_plain keeps 土曜か (he knows the 大掃除 is on Saturday).
+- Probes: the reviewer's set 98/98 and my own 111/111 (f-m, real JMdict).
+- New validate warning "待ち合わせ" in plan_later: the card uses the authored gloss (export checked); justified in the header.
