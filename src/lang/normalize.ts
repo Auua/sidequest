@@ -462,6 +462,30 @@ const FUSED_KANJI_CLOCK = /^([〇一二三四五六七八九十]+)時(?:([〇一
 const FUSED_KANJI_NUMBER = /^([〇一二三四五六七八九十百千万]+)(\D)(半?)$|^([〇一二三四五六七八九十百千万]+)([゠-ヿ]+)$/
 
 /**
+ * A `readings:` merge of 一時間 or 一月一日 leaves the numerals before it as separate tokens when the number is longer
+ * (十 + 一時間 for 十一時間, 二 十 + 一時間): join the run to the fused token, so the whole number is read as one
+ * clock time, duration or date.
+ */
+function mergeNumeralsIntoFusedTime(tokens: NumeralToken[], isNumeral: (t: NumeralToken | undefined) => boolean): NumeralToken[] {
+  const out: NumeralToken[] = []
+  for (let i = 0; i < tokens.length; i++) {
+    let j = i
+    let run = ''
+    let reading = ''
+    for (; isNumeral(tokens[j]); j++) {
+      run += tokens[j]!.surface
+      reading += tokens[j]!.reading
+    }
+    const next = tokens[j]
+    if (j > i && next && (FUSED_KANJI_CLOCK.test(run + next.surface) || FUSED_KANJI_DATE.test(run + next.surface)) && /^[〇一二三四五六七八九十]/.test(next.surface)) {
+      out.push({ ...next, surface: run + next.surface, reading: reading + next.reading })
+      i = j
+    } else out.push(tokens[i]!)
+  }
+  return out
+}
+
+/**
  * The answer with each kanji-numeral number written in digits (二十枚 → 20枚), as `numberForms` parts built from its
  * tokens: only a run of number tokens (名詞・数: 二 十, 四 十 五) or a number fused with its counter (一番, or a
  * `readings:` merge such as 二十四日 にじゅうよっか) is converted, so words that merely contain a numeral (十分
@@ -471,8 +495,9 @@ const FUSED_KANJI_NUMBER = /^([〇一二三四五六七八九十百千万]+)(\D)
  * rule does not give (十分 じゅうぶん) stays as written. Undefined when nothing is converted, or when numerals run into
  * such a token.
  */
-export function withDigitNumerals(tokens: NumeralToken[]): { raw: string; parts: FormPart[] } | undefined {
+export function withDigitNumerals(input: NumeralToken[]): { raw: string; parts: FormPart[] } | undefined {
   const isNumeral = (t: NumeralToken | undefined): boolean => t?.pos === '名詞' && t.posDetail === '数' && KANJI_NUMERALS.test(t.surface)
+  const tokens = mergeNumeralsIntoFusedTime(input, isNumeral)
   const parts: FormPart[] = []
   let converted = false
   for (let i = 0; i < tokens.length; i++) {
