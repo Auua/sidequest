@@ -1,0 +1,407 @@
+# Day 48, 昼, 駅前の携帯ショップ (station away slot `away: phone-shop`; Saturday 16 January 2027; snow today, per the
+# outline's day-48 news 雪の中、試験). All profiles (no partner, no gendered wording).
+# She has paid for a 30 GB plan for a long time but uses only about 3–4 GB a month (Wi-Fi at home and at the office), so
+# she booked a visit to the phone shop to review her plan.
+# Flow: open (booked visit, called at once) → staff_hello (ご用件) → say_why (typed: プランを変えたいんですが…) →
+#   staff_check (本人確認; her usage) → usage (document: three months of usage, her current たっぷりプラン) → thought
+#   (三十ギガなんて、とても使い切れない) → staff_compare (大きいプランがお得とは限りません) → compare (document: three
+#   plans) → pick (typed: ライトプラン; スタンダードプラン is right too and branches; flag `phone_plan`) → light_ok /
+#   standard_ok → video_offer (動画見放題, a month free) → video (choice; etiquette: はい、結構です sounds like yes) →
+#   video_again (only the two clear declines) → declined (結構です, her reflection) → insure_offer (補償サービス) →
+#   insure (typed: いえ、結構です／大丈夫です; お願いします is right too and branches to insure_yes) → insure_no /
+#   insure_yes → summary (branch on phone_plan) → sum_light / sum_standard (document) → staff_bye → close → done.
+# Grammar (coverage map rows for day 48, both status new):
+#   g-to-wa-kagiranai (vault "～とは限らない (ei valttamatta)"): staff_compare, insure_no, close.
+#   g-totemo-nai (vault "とても～ない (ei mitenkaan)"): thought, insure_offer.
+#   結構です (outline review point): taught as the word 結構 on declined (pinned to the "no thank you" sense).
+# Registers: the staff member (`phone-staff`) 接客敬語 (ご用件, お調べいたします, ご覧ください, なさいますか, 承知いたしました);
+#   the player polite to the staff; her own thoughts plain.
+# Etiquette point: 結構です means both "that's fine" and "no thank you"; after はい it usually sounds like accepting, so
+#   when declining, many people say いえ、結構です or add a short reason (hedged).
+# Reads: none. Flags later quests may read: `phone_plan` = light (ライトプラン, 五ギガ, 二千九百七十円) | standard
+#   (スタンダードプラン, 十ギガ, 四千四百円); both from 二月一日. The 補償サービス answer is not tracked.
+# validate warnings kept: the GB amounts (三十ギガ…: kuromoji fuses number + ギガ; furigana right, not taught), the
+#   merged prices and 二月一日 (numbers, not taught), Wi-Fi (no JMdict entry; reading pinned), せる (お待たせ) and お気
+#   (お気をつけて; set phrase, not taught).
+# New canon (docs/canon.md "Day 48 phone plan"): see there.
+# Typed answers in full forms; the engine strips fillers (あの、すみません、) and a final ね／よ.
+id: day48-phone-plan
+title: 昼・スマホのプラン
+review: ai-checked
+start: open
+readings:
+  七千百五十円: ななせんひゃくごじゅうえん
+  四千四百円: よんせんよんひゃくえん
+  二千九百七十円: にせんきゅうひゃくななじゅうえん
+  五百五十円: ごひゃくごじゅうえん
+  八百八十円: はっぴゃくはちじゅうえん
+  二万円: にまんえん
+  二月一日: にがつついたち
+  三十秒: さんじゅうびょう
+  二十二円: にじゅうにえん
+  十月: じゅうがつ
+  十一月: じゅういちがつ
+  十二月: じゅうにがつ
+  使用量: しようりょう
+  使い切れ: { reading: つかいきれ, base: 使い切る }
+  見放題: みほうだい
+  一か月: いっかげつ
+  本日: ほんじつ
+  お待ち: { reading: おまち, base: 待つ }
+  おかけ: { reading: おかけ, base: 掛ける }
+  お調べ: { reading: おしらべ, base: 調べる }
+  お付け: { reading: おつけ, base: 付ける }
+  Wi-Fi: わいふぁい
+senses:
+  携帯: { id: 1250680, sense: 2 }     # 携帯ショップ: "mobile phone", not "carrying"
+  承る: { id: 1349440, sense: 2 }     # なしで承ります: "to receive (an order), to undertake"
+  見直す: { id: 1259900, sense: 2 }    # プランを見直す: "to re-examine, to review"
+  得: { id: 1454490, sense: 1 }       # お得: "profit, advantage" (as in day37-gym)
+  結構: { id: 1254760, sense: 3 }     # いえ、結構です: "no thank you"
+  超える: { id: 1593070, sense: 2 }   # 五ギガを超える: "to exceed"
+  割れる: { id: 1208020, sense: 2 }   # 画面が割れる: "to split, to crack"
+nodes:
+  open:
+    type: line
+    text: 土曜日の昼。ゆうべから雪が降っていて、道にも少し積もっている。駅前の携帯ショップに来た。毎月のスマホ代が高いので、プランを見直したくて、来店の予約をしておいた。受付で名前を言うと、すぐに呼ばれた。
+    source: authored
+    hints:
+      ja: 雪の土曜日です。道に雪があります。スマホのお金が高いので、携帯の店に来ました。予約していたので、待たずに呼ばれました。
+      note: 「見直す」＝もう一度よく見て、よくないところを直す。「来店」＝店に来ること。「予約」＝前もって約束しておくこと。
+      en: Saturday, midday. It's been snowing since last night, and a little has settled on the roads. I've come to the phone shop by the station. My phone bill is high every month, so I booked a visit to review my plan. When I gave my name at reception, I was called straight away.
+    teach: { words: [携帯, 見直す] }
+    next: staff_hello
+
+  staff_hello:
+    type: line
+    speaker: phone-staff
+    text: いらっしゃいませ。お待たせいたしました。どうぞ、おかけください。本日は、どのようなご用件でしょうか。
+    source: authored
+    hints:
+      ja: 店の人です。座ってください、今日は何をしに来ましたか、と聞いています。
+      note: 「おかけください」＝座ってください（ていねい）。「ご用件」＝相手が来た理由、したいこと。
+      en: Welcome. Thank you for waiting. Please, have a seat. What can I do for you today?
+    teach: { words: [用件] }
+    next: say_why
+
+  # Why she came: change／review the plan, make the bill cheaper, ask about plans; んですが／んですけど／です／に来ました.
+  # 予約した〜です (her name) would need {player}, which accept bans, and reception already took it: not listed.
+  say_why:
+    type: input
+    text: プランを変えたい、と伝えよう。
+    source: authored
+    hints:
+      ja: 「プランを変えたいんですが」と言いましょう。
+      note: 「〜たいんですが」＝したいことを、やわらかく伝える言い方。
+      en: I'll tell her I want to change my plan.
+    accept:
+      - prefix: ['', 今日は, 実は、, 今日は、, スマホの]
+        core: [プランを変えたいんですが, プランを変えたいんですけど, プランを変更したいんですが, プランを変更したいんですけど, プランの変更をお願いしたいんですが,
+          プランを見直したいんですが, プランを見直したいんですけど, 料金プランを見直したいんですが, 料金を安くしたいんですが, 料金を安くしたいんですけど, もっと安いプランにしたいんですが,
+          安いプランに変えたいんですが, 安いプランに変えたいんですけど, プランの相談をしたいんですが, プランを変えたいです, プランを変更したいです, プランの変更です, プランの変更をお願いします,
+          プランを見直したいです, プランの相談です, プランの相談に来ました, プランを変えに来ました, プランの見直しです, プランの見直しをお願いしたいんですが, 安いプランにしたいです,
+          料金を安くしたいです, プランを変えたくて来ました, 料金が高いので、プランを変えたいんですが, 料金が高いので、プランを見直したいんですが,
+          安いプランに変えたいです, 料金プランの相談です, 料金プランの相談をしたいんですが, プラン変えたいんですが, プラン変えたいんですけど, プラン変えたいです]
+    next: staff_check
+
+  staff_check:
+    type: line
+    speaker: phone-staff
+    text: プランの見直しですね。承知いたしました。では、ご本人確認のため、マイナンバーカードを拝見できますか。……ありがとうございます。最近のご利用状況をお調べいたしますので、少々お待ちください。
+    source: authored
+    hints:
+      ja: プランを変えたいことがわかりました。本人かどうか確かめるために、カードを見せてください。そのあと、最近どのくらい使ったか調べます。
+      note: 「本人確認」＝その人が本当に本人かどうか確かめること。「拝見する」＝「見る」の謙譲語。「利用状況」＝どのように使っているか。
+      en: A plan review, I see. Certainly. Then, to confirm your identity, may I see your My Number card? ...Thank you. I'll look up your recent usage, so please wait a moment.
+    teach: { words: [確認] }
+    next: usage
+
+  usage:
+    type: line
+    style: document
+    text: |-
+      【ご契約中のプラン】たっぷりプラン（三十ギガ）　月七千百五十円（税込）
+      【データ使用量】
+      十月：約三ギガ
+      十一月：約三ギガ
+      十二月：約四ギガ
+    source: authored
+    hints:
+      ja: 今のプランは三十ギガですが、毎月三ギガか四ギガしか使っていません。
+      note: 「契約」＝約束して決めること。「使用量」＝使った量。「税込」＝税金が入った値段。
+      en: "[Current plan] Tappuri Plan (30 GB), 7,150 yen a month (tax incl.). [Data usage] October: about 3 GB. November: about 3 GB. December: about 4 GB."
+    teach: { words: [契約, 使用量] }
+    next: thought
+
+  thought:
+    type: line
+    text: 三十ギガのうち、毎月四ギガも使っていない。家でも会社でもWi-Fiを使っているから、三十ギガなんて、とても使い切れない。
+    source: authored
+    hints:
+      ja: 三十ギガは多すぎます。家と会社ではWi-Fiなので、全部はぜったいに使えません。
+      note: 「とても〜ない」＝どんなにがんばっても〜できない。「使い切る」＝全部使う。「〜切れない」＝全部〜できない。
+      en: Out of 30 GB, I don't even use 4 a month. I'm on Wi-Fi at home and at work, so there's no way I could ever use up 30 GB.
+    teach: { words: [使い切る], grammar: [g-totemo-nai] }
+    next: staff_compare
+
+  staff_compare:
+    type: line
+    speaker: phone-staff
+    text: お客様のご利用ですと、大きいプランがお得とは限りません。こちらの比較表をご覧ください。
+    source: authored
+    hints:
+      ja: たくさん使えるプランが、いつもいいわけではありません。三つのプランを並べた表を見てください。
+      note: 「〜とは限りません」＝いつも〜というわけではない。「比較」＝くらべること。「ご覧ください」＝見てください（尊敬語）。
+      en: With your usage, a big plan isn't necessarily the best deal. Please have a look at this comparison table.
+    teach: { words: [得, 比較], grammar: [g-to-wa-kagiranai] }
+    next: compare
+
+  compare:
+    type: line
+    style: document
+    text: |-
+      【プラン比較】（月額・税込）
+      たっぷりプラン：三十ギガ　七千百五十円
+      スタンダードプラン：十ギガ　四千四百円
+      ライトプラン：五ギガ　二千九百七十円
+      ※通話料は別です（三十秒ごとに二十二円）。
+      ※プランのデータ量を超えると、通信速度が遅くなります。
+    source: authored
+    hints:
+      ja: 三つのプランです。ギガが少ないほど安いです。電話のお金は別です。ギガを使い切ると、遅くなります。
+      note: 「月額」＝一か月の金額。「通話」＝電話で話すこと。「超える」＝ある数より多くなる。「速度」＝速さ。
+      en: "[Plan comparison] (monthly, tax incl.) Tappuri Plan: 30 GB, 7,150 yen. Standard Plan: 10 GB, 4,400 yen. Light Plan: 5 GB, 2,970 yen. *Calls are charged separately (22 yen per 30 seconds). *If you go over your plan's data, the connection slows down."
+    teach: { words: [通話, 超える] }
+    next: pick
+
+  # Both smaller plans fit her usage (3–4 GB): ライト (accept) or スタンダード (branch, a little headroom). Plan name, the
+  # GB size or 一番安い／真ん中の…, with にします／でお願いします／がいいです／に変えます／に変更します／で. Keeping the
+  # 30 GB plan (今のままで) is ruled out by the scene (she came to cut the bill; the staff just showed it is too big).
+  pick:
+    type: input
+    speaker: phone-staff
+    text: どちらのプランになさいますか。
+    source: authored
+    hints:
+      ja: 毎月四ギガくらいなので、ライトプラン（五ギガ）で足ります。少し余裕がほしいなら、スタンダードプラン（十ギガ）。
+      note: 「〜になさいますか」＝「〜にしますか」の尊敬語。答えは「〜にします」「〜でお願いします」。
+      en: Which plan would you like?
+    accept:
+      - prefix: ['', じゃあ、, では、, それなら、]
+        core: [ライトプランにします, ライトプランでお願いします, ライトプランがいいです, ライトプランに変えます, ライトプランに変更します, ライトプランで, ライトプラン, ライトプランでいいです,
+          ライトにします, ライトでお願いします, 五ギガのプランにします, 五ギガのプランでお願いします, 一番安いプランにします, 一番安いプランでお願いします, ライトプランにしようかな,
+          ライトプランに変更をお願いします, ライトプランでお願いできますか]
+    next: light_ok
+    branches:
+      - accept:
+          - prefix: ['', じゃあ、, では、, それなら、, 念のため、]
+            core: [スタンダードプランにします, スタンダードプランでお願いします, スタンダードプランがいいです, スタンダードプランに変えます, スタンダードプランに変更します, スタンダードプランで,
+              スタンダードプラン, スタンダードプランでいいです, スタンダードにします, スタンダードでお願いします, 十ギガのプランにします, 十ギガのプランでお願いします, 真ん中のプランにします,
+              スタンダードプランにしようかな, スタンダードプランに変更をお願いします, スタンダードプランでお願いできますか]
+        next: standard_ok
+
+  light_ok:
+    type: line
+    speaker: phone-staff
+    text: ライトプランですね。毎月四ギガほどでしたら、五ギガで十分足りると思います。
+    source: authored
+    effects: { flags: { phone_plan: light } }
+    hints:
+      ja: ライトプランに決まりました。四ギガくらいしか使わないなら、五ギガで大丈夫です。
+      note: 「足りる」＝必要な量がある。「十分」＝これでいい、という量。
+      en: The Light Plan, then. If you use about 4 GB a month, I think 5 GB will be quite enough.
+    teach: { words: [足りる] }
+    next: video_offer
+
+  standard_ok:
+    type: line
+    speaker: phone-staff
+    text: スタンダードプランですね。十ギガあれば、外で動画を見ても足りますし、安心ですね。
+    source: authored
+    effects: { flags: { phone_plan: standard } }
+    hints:
+      ja: スタンダードプランに決まりました。十ギガなら、外でたくさん使っても大丈夫です。
+      note: 「足りる」＝必要な量がある。「安心」＝心配がない。
+      en: The Standard Plan, then. With 10 GB you'll have enough even if you watch videos when you're out, so you can relax.
+    teach: { words: [足りる] }
+    next: video_offer
+
+  video_offer:
+    type: line
+    speaker: phone-staff
+    text: それから、ただいま動画見放題のオプションが、最初の一か月無料でお付けできます。二か月目からは、月五百五十円になりますが、いかがでしょうか。
+    source: authored
+    hints:
+      ja: 動画をいくらでも見られるサービスを、一か月だけ無料でつけられます。でも、二か月目からはお金がかかります。
+      note: 「見放題」＝いくらでも見られること。「オプション」＝あとからつけられる、別のサービス。「無料」＝お金がかからない。
+      en: Also, right now we can add our unlimited video option free for the first month. From the second month it's 550 yen a month. How about it?
+    teach: { words: [見放題] }
+    next: video
+
+  # Etiquette: はい、結構です usually sounds like "yes, that's fine" here (the staff takes it as a yes). The two clear
+  # declines (いえ、結構です; いえ、大丈夫です + a reason) go on; video_again offers only those two.
+  video:
+    type: choice
+    text: 動画はあまり見ないし、無料のあとにお金がかかるのも心配だ。断ろう。
+    source: authored
+    hints:
+      ja: いらない時は、「いえ」をつけて、はっきり断りましょう。
+      note: 「結構です」は「それでいいです」の意味にも、「いりません」の意味にもなります。
+      en: I don't watch many videos, and I'm worried about paying once the free month ends. I'll say no.
+    options:
+      - { text: いえ、結構です。, en: "No, thank you.", next: declined }
+      - { text: いえ、大丈夫です。動画はあまり見ないので。, en: "No, I'm fine. I don't watch many videos.", next: declined }
+      - text: はい、結構です。
+        en: Yes, that's fine.
+        next: video_again
+        etiquette:
+          ja: 「結構です」は、「それでいいです」と「いりません」の両方の意味になります。「はい」をつけると、多くの場合「それでお願いします」と聞こえます。断る時は「いえ、結構です」と言ったり、短い理由をつけたりすると、はっきり伝わります。
+          en: 結構です can mean both "that's fine" and "no thank you". With はい in front, it usually sounds like "yes, please". When declining, saying いえ、結構です or adding a short reason makes it clear.
+
+  video_again:
+    type: choice
+    speaker: phone-staff
+    text: ありがとうございます。では、お付けしますね。
+    source: authored
+    hints:
+      ja: 店の人は「つけてほしい」と思いました。「いえ」と言って、いらないことをはっきり伝えましょう。
+      note: 「お付けします」＝「つけます」の謙譲語。
+      en: Thank you. Then I'll add it for you.
+    options:
+      - { text: あ、いえ、結構です。いらないという意味です。, en: "Oh, no, no thank you. I meant I don't need it.", next: declined }
+      - { text: すみません、いえ、大丈夫です。動画はあまり見ないので。, en: "Sorry, no, I'm fine. I don't watch many videos.", next: declined }
+
+  declined:
+    type: line
+    text: 店員さんは「かしこまりました」と言って、それ以上はすすめなかった。「結構です」は、ていねいに断りたい時に便利だ。
+    source: authored
+    hints:
+      ja: 店の人は、もうすすめませんでした。「結構です」は、ていねいに「いりません」と言う言葉です。
+      note: 「すすめる」＝いいと思うものを、人に使うように言う。「断る」＝「いいえ」と言って、受けない。
+      en: The staff member said "Certainly" and didn't push it any further. 結構です is handy when you want to decline politely.
+    teach: { words: [結構, 断る] }
+    next: insure_offer
+
+  insure_offer:
+    type: line
+    speaker: phone-staff
+    text: もう一つ、スマホの補償サービスはいかがでしょうか。月八百八十円で、落として画面が割れても、修理代が安くなります。画面の修理は、二万円以上かかることもありますので。
+    source: authored
+    hints:
+      ja: スマホがこわれた時のためのサービスです。毎月八百八十円です。画面を直すと、二万円以上かかることもあります。
+      note: 「補償」＝こわれたりした時に、お金などで助けること。「割れる」＝ガラスなどがこわれて、分かれる。「修理代」＝直すためのお金。
+      en: "One more thing: how about our phone protection service? For 880 yen a month, if you drop your phone and crack the screen, the repair costs less. A screen repair can cost over 20,000 yen."
+    teach: { words: [補償, 割れる, 修理] }
+    next: insure
+
+  # Declining (いえ、結構です／大丈夫です, with それも／今回は, a reason, or 遠慮しておきます) → insure_no. Taking it is a
+  # sensible choice too (二万円 is a lot) → insure_yes. いいです alone is ambiguous here (yes or no): in neither list.
+  insure:
+    type: input
+    text: 二万円は高い。でも、ケースもフィルムもつけているし……。どう答えよう？
+    source: authored
+    hints:
+      ja: ケースとフィルムがあるので、いらないなら「いえ、結構です」。ほしいなら「お願いします」。
+      note: 「結構です」で断る時は、「いえ」をつけるとはっきりします。
+      en: 20,000 yen is a lot. But I've got a case and a screen protector on it... How should I answer?
+    accept:
+      - prefix: ['', いえ、, いや、, それも, いえ、それも, 今回は, いえ、今回は, 補償は, いえ、補償は]
+        core: [結構です, 大丈夫です, 遠慮しておきます, 結構です、ありがとうございます, 大丈夫です、ありがとうございます, 結構です、ケースをつけているので,
+          大丈夫です、ケースをつけているので, 必要ないです, 要らないです, いりません]
+      - prefix: ['', いえ、]
+        core: [ケースをつけているので、結構です, ケースをつけているので、大丈夫です, ケースもフィルムもつけているので、結構です, ケースもフィルムもつけているので、大丈夫です,
+          なしでお願いします, なしで大丈夫です, つけなくて大丈夫です, つけなくて結構です, 補償サービスは結構です, 補償サービスは大丈夫です]
+    next: insure_no
+    branches:
+      - accept:
+          - prefix: ['', じゃあ、, では、, それは, 補償は, じゃあ、それは, 念のため、]
+            core: [お願いします, お願いしたいです, つけてください, つけてもらえますか, つけていただけますか, 入ります, 入りたいです, つけます, 補償サービスもお願いします,
+              補償サービスに入ります]
+        next: insure_yes
+
+  insure_no:
+    type: line
+    speaker: phone-staff
+    text: かしこまりました。ケースをおつけでしたら、画面が割れるとは限りませんからね。では、オプションはなしで承ります。
+    source: authored
+    hints:
+      ja: わかりました。ケースがあれば、画面がこわれないことも多いです。サービスはつけません。
+      note: 「〜とは限りません」＝必ず〜というわけではない。「承る」＝「受ける」「聞く」の謙譲語。
+      en: Certainly. With a case on, the screen won't necessarily crack, after all. Then I'll process it with no options.
+    teach: { words: [承る], grammar: [g-to-wa-kagiranai] }
+    next: summary
+
+  insure_yes:
+    type: line
+    speaker: phone-staff
+    text: かしこまりました。では、補償サービスをお付けしますね。動画のオプションは、なしで承ります。
+    source: authored
+    hints:
+      ja: スマホがこわれた時のサービスをつけます。動画のサービスはつけません。
+      note: 「承る」＝「受ける」「聞く」の謙譲語。
+      en: Certainly. Then I'll add the protection service. The video option I'll leave off.
+    teach: { words: [承る] }
+    next: summary
+
+  summary:
+    type: branch
+    if: { flag: phone_plan, equals: standard }
+    then: sum_standard
+    else: sum_light
+
+  sum_light:
+    type: line
+    style: document
+    text: |-
+      【お手続き内容】
+      変更前：たっぷりプラン（三十ギガ）　月七千百五十円
+      変更後：ライトプラン（五ギガ）　月二千九百七十円
+      開始日：二月一日
+    source: authored
+    hints:
+      ja: 二月一日から、ライトプランになります。毎月、四千円以上安くなります。
+      note: 「手続き」＝何かをするために必要なこと（書類を書くなど）。「変更」＝変えること。「開始」＝始まること。
+      en: "[Procedure details] Before: Tappuri Plan (30 GB), 7,150 yen a month. After: Light Plan (5 GB), 2,970 yen a month. Start date: 1 February."
+    teach: { words: [手続き, 変更] }
+    next: staff_bye
+
+  sum_standard:
+    type: line
+    style: document
+    text: |-
+      【お手続き内容】
+      変更前：たっぷりプラン（三十ギガ）　月七千百五十円
+      変更後：スタンダードプラン（十ギガ）　月四千四百円
+      開始日：二月一日
+    source: authored
+    hints:
+      ja: 二月一日から、スタンダードプランになります。毎月、二千円以上安くなります。
+      note: 「手続き」＝何かをするために必要なこと（書類を書くなど）。「変更」＝変えること。「開始」＝始まること。
+      en: "[Procedure details] Before: Tappuri Plan (30 GB), 7,150 yen a month. After: Standard Plan (10 GB), 4,400 yen a month. Start date: 1 February."
+    teach: { words: [手続き, 変更] }
+    next: staff_bye
+
+  staff_bye:
+    type: line
+    speaker: phone-staff
+    text: お手続きは以上です。新しいプランは、来月の一日から始まります。雪で足元が滑りやすくなっておりますので、お気をつけてお帰りください。
+    source: authored
+    hints:
+      ja: これで終わりです。新しいプランは二月一日からです。雪で道が滑るので、気をつけて帰ってください。
+      note: 「以上です」＝これで全部です。「足元」＝足の下、歩くところ。
+      en: That completes the procedure. The new plan starts on the first of next month. The snow is making it slippery underfoot, so please take care on your way home.
+    next: close
+
+  close:
+    type: line
+    text: 店を出ると、雪はまだ降っていた。たくさん使えるプランを選んでおけば安心だと思っていたけれど、高いプランがいいとは限らない。来月から、スマホ代がずいぶん安くなる。
+    source: authored
+    hints:
+      ja: 外はまだ雪です。高いプランが、いつもいいわけではありませんでした。来月から、スマホのお金が安くなります。
+      note: 「〜とは限らない」＝いつも〜というわけではない。「ずいぶん」＝思ったよりかなり。
+      en: When I left the shop, it was still snowing. I'd thought choosing a plan with lots of data was the safe option, but the expensive plan isn't always the best. From next month my phone bill will be much lower.
+    teach: { grammar: [g-to-wa-kagiranai] }
+    next: done
+
+  done:
+    type: end

@@ -1,0 +1,352 @@
+# Day 46, 昼 at the office (Thursday 14 January 2027; all profiles). After lunch she fills in the 自己評価シート (the
+# self-appraisal form) that 山本部長 handed out on Monday; it is due before tomorrow's appraisal meeting with 部長
+# (day47-appraisal, Fri 15 Jan, which reads this sheet). Story ruling 3: the appraisal reads `work_goal` (day37-goals:
+# tests | speed | mentoring) with a fallback for unset (tests's wording); 部長 is fair and warm.
+# Flow: open (the form, the 付箋 from day45-stretch by her PC) → sheet (document: ①去年よくできたこと ②反省点 ③今年の
+#   目標 ④そのためにすること) → good (choice, sets `sheet_good` = team | suzuki; claiming she fixed the December outage
+#   alone is the etiquette slip → good_again with the other two) → tanaka_q (田中先輩 drops by: typed ところです, 今、書いて
+#   いるところです) → tanaka_reply (田中先輩: これから書くところ; in her first year she worried alone: もっと早く相談すれば、
+#   楽だったのに; ruling 6: ば〜のに for all profiles) → reflect (the December outage: the staging settings file) →
+#   reflect_q (typed: リリースの前に、もっとよく確認すればよかったです; ruling 6: ばよかった for all profiles) →
+#   reflect_reply (the countermeasure: the check item in the 手順書) → goal_b1／goal_b2 (branches on work_goal) →
+#   goal_tests (also unset) | goal_speed | goal_mentor (③④ per goal) → busy (her three o'clock meeting: 時間があれば、
+#   もっとゆっくり書けるのに) → buchou_q (部長 at 二時半: typed ところです, ちょうど書き終わったところです／今出すところです;
+#   まだ書いているところです is correct too and branches to buchou_wait) → buchou_wait → handed | handed → buchou_thanks
+#   → close (she stands up and stretches, as the 付箋 says) → end.
+# Grammar (coverage map row for day 46, status new):
+#   g-tokoro-desu (new note, vault "Vところです (kolme vaihetta)"): tanaka_reply (これから書くところ), buchou_wait (書いている
+#     ところ), buchou_thanks (読み終わったところ); typed by the player in tanaka_q and buchou_q (all three stages).
+#   Ruling 6 (the f-m day46-make-up's targets for all profiles): g-ba-yokatta (new note, vault "Vばよかった (olisi
+#     pitanyt)"): reflect_reply; typed in reflect_q. g-ba-noni (new note, vault "～ば～のに (kunpa, harmittelu)"):
+#     tanaka_reply (相談すれば、楽だったのに), busy (時間があれば、…書けるのに).
+# Carried over: 障害, 手順書, 設定ファイル, ステージング (days 8, 15, 17), 自動化, 検索 (day 37), 指導係, 付箋 (day45-stretch).
+# Registers: 部長 casual and kind to her (〜かな, 〜ね, 〜よ); 田中先輩 casual and friendly (〜だよね, 〜なあ); the player polite
+#   to both (です／ます).
+# Reads: work_goal (day37-goals; unset → goal_tests's wording). Flags set: `sheet_good` = team (the outage put right
+#   with the team the same day) | suzuki (working with 鈴木さん every day as his 指導係). Day 47 may read it.
+# Etiquette point: in a self-appraisal, saying you did team work all by yourself can come across badly; people usually
+#   name the team's help (hedged). The slip option's en does not give it away.
+# New canon (docs/canon.md "Day 46 appraisal sheet").
+# validate warnings kept: 障害, 指導係, 設定ファイル, 振り返り (authored glosses: JMdict has no fitting sense / entry),
+#   ステージング (a loanword, as in day8-release), 三秒 (a merged count), 戻せる／書ける／貼れる (potential forms), せる (in
+#   聞かせて), 本当は (in hints), ①–④ (form numbering). Furigana checked in the export.
+# Pins: 本番 1523150 s5 (production environment), 楽 1207230.
+# Typed answers in full forms; fillers are stripped by the engine. A bare はい／まだです is in no list.
+id: day46-appraisal-sheet
+title: 昼・自己評価シート
+review: ai-checked
+start: open
+readings:
+  山本: やまもと
+  鈴木: すずき
+  田中: たなか
+  自己評価: じこひょうか
+  手順書: てじゅんしょ
+  設定ファイル: せっていふぁいる
+  二時半: にじはん
+  三時: さんじ
+  三秒: さんびょう
+  一秒: いちびょう
+  自動化: じどうか
+  指導係: しどうがかり
+  付箋: ふせん
+  今日中: きょうじゅう
+  一回: いっかい
+  一人: ひとり
+  二人: ふたり
+  何て: なんて
+  振り返り: { reading: ふりかえり, base: 振り返り, baseReading: ふりかえり }
+  書き足す: かきたす
+  ①: いち
+  ②: に
+  ③: さん
+  ④: よん
+senses:
+  障害: { gloss: "fault; failure; outage (of a computer system)" }   # as in day15: JMdict has "obstacle"/"disability"
+  本番: { id: 1523150, sense: 5 }   # 本番に入る: "production environment", as in day8-release
+  振り返り: { gloss: "review, looking back (at what was done)" }   # no JMdict noun entry
+  楽: 1207230                         # 楽だった: "comfort, ease", not がく "music"
+  指導係: { gloss: "trainer, mentor (the person who teaches a new employee the job)" }   # as in day37-goals
+  設定ファイル: { gloss: "settings file, configuration file" }
+nodes:
+  open:
+    type: line
+    text: 木曜日、お昼休みのあと。今日中に、自己評価シートを書かなければならない。明日、部長と面談があるからだ。パソコンの横の付箋には「一時間に一回、立って歩く」。……よし、始めよう。
+    source: authored
+    hints:
+      ja: 自分の仕事を自分で評価する紙を、今日書きます。明日、部長と二人で話す時に使います。
+      note: 「自己評価」＝自分で自分の仕事を見て、点をつけること。「面談」＝人と会って話すこと（会社では、上司と一対一で話すこと）。「今日中に」＝今日が終わるまでに。
+      en: Thursday, after lunch. I have to fill in my self-appraisal form today, because I have my meeting with the department head tomorrow. The sticky note by my computer says "Once an hour, stand up and walk around." ...Right, let's start.
+    teach: { words: [自己評価, 面談, 今日中] }
+    next: sheet
+
+  sheet:
+    type: line
+    style: document
+    text: |-
+      自己評価シート
+      ①去年、よくできたこと
+      ②反省点（うまくいかなかったこと）
+      ③今年の目標
+      ④目標のために、すること
+      ※明日の面談の前に、山本部長に出してください。
+    source: authored
+    hints:
+      ja: シートには四つの質問があります。去年のよかったこと、よくなかったこと、今年の目標、そのためにすることです。
+      note: 「反省点」＝よくなかったので、次は直したいところ。「目標」＝そこまで行きたいと思って決めたこと。「※」＝注意を書く時のしるし。
+      en: "Self-appraisal form. 1. What went well last year. 2. Points to reflect on (what didn't go well). 3. This year's goal. 4. What you'll do towards that goal. * Please hand it to Yamamoto-buchou before tomorrow's meeting."
+    teach: { words: [反省, 目標] }
+    next: good
+
+  good:
+    type: choice
+    text: まず①だ。去年、よくできたことは……。
+    source: authored
+    hints:
+      ja: 去年の仕事で、よかったことを一つ選びます。十二月の障害の時は、チームのみんなで直しました。
+      note: 「障害」＝システムが止まったり、動かなくなったりすること。「指導係」＝新しく入った人に、仕事を教える係。
+      en: First, number 1. What went well last year was...
+    options:
+      - text: 十二月の障害の時、チームのみんなと、その日のうちにデータを元に戻せたこと。
+        en: When the system went down in December, the team and I got the data back the same day.
+        next: tanaka_q
+        effects: { flags: { sheet_good: team } }
+      - text: 鈴木さんの指導係として、毎日一緒に仕事をしてきたこと。
+        en: Working with Suzuki-san every day as his mentor.
+        next: tanaka_q
+        effects: { flags: { sheet_good: suzuki } }
+      - text: 十二月の障害は、私が一人で全部直したこと。
+        en: I fixed December's outage all by myself.
+        next: good_again
+        etiquette:
+          ja: 自己評価シートでも、チームでした仕事を「一人で全部した」と書くと、よく思われないことが多いです。十二月の障害は、チームのみんなで直しました。「みんなと一緒に」「〜さんに助けてもらって」と書く人がほとんどです。
+          en: Even on a self-appraisal, writing that you did team work all by yourself often goes down badly. December's outage was put right by the whole team; most people would write "together with everyone" or "with help from …".
+
+  good_again:
+    type: choice
+    text: ……いや、障害の時は、部長も田中先輩も鈴木さんも手伝ってくれた。一人で直したわけじゃない。①は、こっちにしよう。
+    source: authored
+    hints:
+      ja: 障害は、チームのみんなで直しました。ほかの二つから選びましょう。
+      note: 「手伝う」＝人の仕事を助ける。「〜わけじゃない」＝〜ということではない。
+      en: ...No. When it happened, the department head, Tanaka-senpai and Suzuki-san all helped. I didn't fix it alone. I'll put this under 1 instead.
+    teach: { words: [手伝う] }
+    options:
+      - text: 十二月の障害の時、チームのみんなと、その日のうちにデータを元に戻せたこと。
+        en: When the system went down in December, the team and I got the data back the same day.
+        next: tanaka_q
+        effects: { flags: { sheet_good: team } }
+      - text: 鈴木さんの指導係として、毎日一緒に仕事をしてきたこと。
+        en: Working with Suzuki-san every day as his mentor.
+        next: tanaka_q
+        effects: { flags: { sheet_good: suzuki } }
+
+  # She is in the middle of the form (① done, ②–④ blank): 今、書いているところです (the target, ている＋ところ), with or
+  # without はい／ちょうど; plain correct replies that skip the target (今書いています, まだ途中です) are accepted too (R15:
+  # same meaning, same next). Rejected: はい、書きました／もう出しました (the scene shows it unfinished), はい, まだです.
+  tanaka_q:
+    type: input
+    speaker: tanaka
+    text: "{player}さん、お疲れ。自己評価シート、もう書いた？"
+    source: authored
+    hints:
+      ja: 今、シートを書いている途中です。「今、書いているところです」と言いましょう。
+      note: 「〜ているところです」＝ちょうど今、〜している（最中）。「〜るところです」＝これから〜する。「〜たところです」＝〜したばかり。
+      en: Hey, how's it going? Have you done your self-appraisal form yet?
+    accept:
+      - prefix: ['', はい、, いえ、, いいえ、, ちょうど, 今ちょうど, お疲れ様です。, お疲れ様です。今、, お疲れ様です。ちょうど]
+        core: [今、書いているところです, 今書いているところです, 書いているところです, 今、書いているところなんです, 今、シートを書いているところです,
+          今、①を書いたところです, 今、一番を書いたところです, まだ書いているところです, 今、書いています, 今書いています, まだ書いています, まだ途中です, 今、途中です,
+          今やっているところです, 今、やっているところです, 書いている途中です, 今、書いている途中です]
+      - prefix: ['', お疲れ様です。]
+        core: [ちょうど今、書いているところです, 今、ちょうど書いているところです, いえ、まだです。今、書いているところです, いいえ、まだです。今、書いているところです,
+          まだです。今、書いているところです, まだです。書いている途中です, まだ途中です。今、書いているところです]
+    next: tanaka_reply
+
+  tanaka_reply:
+    type: line
+    speaker: tanaka
+    text: そっか。私は、これから書くところ。毎年、反省点で手が止まるんだよね。一年目の時なんか、一人で悩んで、全然書けなかった。もっと早く誰かに相談すれば、楽だったのになあ。
+    source: authored
+    hints:
+      ja: 田中先輩は、今からシートを書きます。反省点を書くのが、毎年たいへんです。一年目の時は、だれにも聞かないで、一人で困っていました。
+      note: 「これから書くところ」＝今から書き始める（辞書形＋ところ）。「手が止まる」＝続けられなくなる。「〜なんか」＝例えば〜は（少し下に見る言い方）。「相談すれば、楽だったのに」＝本当は相談しなかったので、楽じゃなかった（ば〜のに）。
+      en: I see. I'm just about to start mine. Every year I get stuck on the reflection part. In my first year I fretted over it alone and couldn't write a thing. If only I'd asked someone sooner, it would have been so much easier.
+    teach: { words: [悩む, 相談, 楽], grammar: [g-tokoro-desu, g-ba-noni] }
+    next: reflect
+
+  reflect:
+    type: line
+    text: ②の反省点か……。やっぱり、十二月の障害だ。リリースで、ステージング用の設定ファイルが本番に入ってしまった。あの時、もっとよく確認していれば、起きなかったはずだ。
+    source: authored
+    hints:
+      ja: 十二月のリリースの時、テスト用のファイルが、本当のサーバーに入ってしまいました。よく見ていれば、問題は起きませんでした。
+      note: 「本番」＝お客さんが使う、本当の環境。「設定ファイル」＝プログラムの動かし方を決めるファイル。「〜ていれば、〜はずだ」＝本当はしなかったけれど、していたら……。
+      en: Number 2, points to reflect on... It has to be December's outage. In the release, the staging settings file went onto production. If I'd checked more carefully back then, it wouldn't have happened.
+    teach: { words: [本番, 設定ファイル, 確認] }
+    next: reflect_q
+
+  # The regret, in the form's polite or plain style: (リリースの前に、)もっとよく確認すればよかった(です) and the 〜ておけば
+  # form (and the spoken しとけば, which the engine does not expand here); 確認するべきでした／確認したほうがよかったです are correct too (same next, R15). Rejected: 確認しました, 特になし,
+  # 何もありません, もっとよく確認します (a plan, not the regret; it belongs in ④).
+  reflect_q:
+    type: input
+    text: ②に、何て書こう？
+    source: authored
+    hints:
+      ja: 本当はしなかったことを、残念に思っています。「リリースの前に、もっとよく確認すればよかったです」と書きましょう。
+      note: 「〜ばよかった」＝本当はしなかったけれど、したほうがよかった（確認する→確認すれば→確認すればよかった）。
+      en: What shall I write under 2?
+    accept:
+      - prefix: ['', リリースの前に、, 十二月のリリースの前に、, デプロイの前に、, 十二月のリリースで、, リリースの時、, 十二月のリリースの時、]
+        core: [もっとよく確認すればよかったです, もっとよく確認すればよかった, よく確認すればよかったです, よく確認すればよかった, 確認すればよかったです,
+          確認すればよかった, もっと確認すればよかったです, もっと確認すればよかった, ちゃんと確認すればよかったです, ちゃんと確認すればよかった,
+          設定ファイルを確認すればよかったです, 設定ファイルを確認すればよかった, 設定ファイルをよく確認すればよかったです, 設定ファイルをもっとよく確認すればよかったです,
+          手順書をよく確認すればよかったです, もっとよく確認しておけばよかったです, 確認しておけばよかったです, 確認しておけばよかった, 確認しとけばよかった, 確認しとけばよかったです,
+          もっとよく確認するべきでした, 確認するべきでした, もっと確認したほうがよかったです, もっとよく確認したほうがよかったです]
+    next: reflect_reply
+
+  reflect_reply:
+    type: line
+    text: ②に「リリースの前に、もっとよく確認すればよかった」と書いた。その下に、「今は手順書に、ステージング用のファイルの確認を入れた」と書き足す。
+    source: authored
+    hints:
+      ja: 反省点と、そのあと変えたことを書きました。今は、手順書に確認することが書いてあります。
+      note: 「確認すればよかった」＝確認しなかったことを、残念に思う（ば＋よかった）。「書き足す」＝あとから、もっと書く。
+      en: Under 2 I wrote "I should have checked more carefully before the release." Below it, I add "The procedure manual now includes a check for staging files."
+    teach: { words: [手順書, 書き足す], grammar: [g-ba-yokatta] }
+    next: goal_b1
+
+  goal_b1:
+    type: branch
+    if: { flag: work_goal, equals: speed }
+    then: goal_speed
+    else: goal_b2
+
+  goal_b2:
+    type: branch
+    if: { flag: work_goal, equals: mentoring }
+    then: goal_mentor
+    else: goal_tests
+
+  # work_goal = tests, and the fallback when it is unset.
+  goal_tests:
+    type: line
+    text: ③は、部長と決めた目標。「テストを自動化して、リリースの前の確認を楽にする」。④には、「毎週、テストを一つずつ自動化する」と書いた。
+    source: authored
+    hints:
+      ja: 今年の目標は、テストを機械でするようにすることです。そのために、毎週一つずつ進めます。
+      note: 「自動化」＝人がしないで、プログラムが自動でするようにすること。「一つずつ」＝一回に一つ。
+      en: Number 3 is the goal I set with the department head, "Automate the tests and make checks before a release easier." Under 4 I wrote, "Automate one test every week."
+    teach: { words: [自動化] }
+    next: busy
+
+  goal_speed:
+    type: line
+    text: ③は、部長と決めた目標。「検索の画面を、三秒から一秒にする」。④には、「まず、どこで時間がかかっているか調べる」と書いた。
+    source: authored
+    hints:
+      ja: 今年の目標は、検索の画面を速くすることです。まず、どこがおそいのか調べます。
+      note: 「検索」＝データの中から探すこと。「時間がかかる」＝長い時間が必要だ。
+      en: Number 3 is the goal I set with the department head, "Get the search screen from three seconds down to one." Under 4 I wrote, "First, find out where the time goes."
+    teach: { words: [検索] }
+    next: busy
+
+  goal_mentor:
+    type: line
+    text: ③は、部長と決めた目標。「鈴木さんが、一人で仕事ができるように教える」。④には、「毎週金曜日に、二人で振り返りの時間を作る」と書いた。
+    source: authored
+    hints:
+      ja: 今年の目標は、後輩の鈴木さんが一人で仕事ができるようになることです。毎週、二人で話す時間を作ります。
+      note: 「〜ように」＝〜ができるようになることを目的に。「振り返り」＝したことを、あとでもう一度考えること。
+      en: Number 3 is the goal I set with the department head, "Teach Suzuki-san so he can work on his own." Under 4 I wrote, "Make time every Friday for the two of us to look back on the week."
+    teach: { words: [振り返り] }
+    next: busy
+
+  busy:
+    type: line
+    text: 三時からは、大川商事の打ち合わせの準備もある。時間があれば、もっとゆっくり書けるのに。……でも、だいたい書けた。
+    source: authored
+    hints:
+      ja: このあと、ほかの仕事もあります。本当は時間がないので、ゆっくり書けません。でも、ほとんど書き終わりました。
+      note: 「時間があれば、書けるのに」＝本当は時間がないので、書けない（ば〜のに：残念な気持ち）。「打ち合わせ」＝仕事の話し合い。
+      en: From three I also have to get ready for the Okawa Shoji meeting. If only I had more time, I could write it more carefully... But it's more or less done.
+    teach: { words: [打ち合わせ, 準備], grammar: [g-ba-noni] }
+    next: buchou_q
+
+  # She has just finished: ちょうど書き終わったところです／今、出すところです／今から持っていくところです (た／辞書形＋ところ),
+  # with or without はい; 書き終わりました／できました are correct too (same next). まだ書いているところです／もう少しです is a
+  # natural reply too and branches to buchou_wait. Rejected: はい, まだです alone.
+  buchou_q:
+    type: input
+    speaker: yamamoto
+    text: "{player}さん、自己評価シートはどうかな？"
+    source: authored
+    hints:
+      ja: シートは、今書き終わりました。「ちょうど書き終わったところです」や「今、出すところです」と言いましょう。
+      note: 「〜たところです」＝〜したばかり。「〜るところです」＝これから〜する。「書き終わる」＝書くことが終わる。
+      en: How's your self-appraisal form coming along?
+    accept:
+      - prefix: ['', はい、, お疲れ様です。, はい、ちょうど]
+        core: [ちょうど書き終わったところです, 今、書き終わったところです, 今書き終わったところです, 書き終わったところです, ちょうど書いたところです,
+          今、書いたところです, ちょうど終わったところです, 今、終わったところです, ちょうどできたところです, 今、できたところです,
+          今、出すところです, 今から出すところです, これから出すところです, 今、持っていくところです, 今から持っていくところです, 今、お持ちするところです,
+          今からお持ちするところです, 今、お出しするところです, 書き終わりました, 今、書き終わりました, できました, ちょうどできました, 終わりました]
+      - prefix: ['', はい、, お疲れ様です。]
+        core: [ちょうど書き終わったので、今、出すところです, ちょうど書き終わったので、今からお持ちします, 今、書き終わりました。お願いします, 書き終わりました。お願いします]
+    next: handed
+    branches:
+      - accept:
+          - prefix: ['', はい、, お疲れ様です。, すみません、, いえ、]
+            core: [まだ書いているところです, 今、書いているところです, 今書いているところです, もう少しです, もう少しで終わります, まだ途中です,
+              もうすぐ終わります, もう少しかかります, 今、見直しているところです, 見直しているところです]
+        next: buchou_wait
+
+  buchou_wait:
+    type: line
+    speaker: yamamoto
+    text: そうか、まだ書いているところか。急がなくていいよ。明日の面談の前まででいいからね。
+    source: authored
+    hints:
+      ja: 部長は、急がなくてもいいと言っています。明日の面談の前までに出せば大丈夫です。
+      note: 「書いているところ」＝ちょうど今、書いている最中。「急ぐ」＝早くする。「〜まででいい」＝〜の時までにすれば大丈夫。
+      en: I see, still writing it. No need to rush. Any time before tomorrow's meeting is fine.
+    teach: { words: [急ぐ], grammar: [g-tokoro-desu] }
+    next: handed
+
+  handed:
+    type: line
+    text: 最後にもう一度見直して、シートを部長の席に持っていった。
+    source: authored
+    hints:
+      ja: もう一回読んでから、部長にシートをわたしました。
+      note: 「見直す」＝もう一度見て、まちがいがないか確かめる。「席」＝会社で、その人が座る机。
+      en: I read it through once more and took the form to the department head's desk.
+    teach: { words: [見直す, 席] }
+    next: buchou_thanks
+
+  buchou_thanks:
+    type: line
+    speaker: yamamoto
+    text: ありがとう。ちょうど、ほかの人のシートを読み終わったところだよ。明日の面談で、一つずつ聞かせてもらうね。……反省点も、ちゃんと書いてくれたんだね。
+    source: authored
+    hints:
+      ja: 部長はシートを受け取りました。ほかの人のシートを読み終わったばかりです。明日の面談で、書いたことについて質問します。反省点を書いたことを、いいと思っています。
+      note: 「読み終わったところ」＝読むのが終わったばかり（た形＋ところ）。「〜てもらう」＝相手にしてもらう（ここでは自分が「聞く」ことを、ていねいに言う）。
+      en: Thank you. I've just finished reading someone else's. In tomorrow's meeting I'll ask you about each point. ...And you wrote your reflection points properly too.
+    teach: { grammar: [g-tokoro-desu] }
+    next: close
+
+  close:
+    type: line
+    text: 席に戻って、パソコンの横の付箋を見た。……そうだ、一時間たった。立ち上がって、一回、大きくのびをした。
+    source: authored
+    hints:
+      ja: メモを見て、一時間座っていたことに気がつきました。立って、体をのばしました。
+      note: 「付箋」＝貼れる小さい紙。「たつ」＝時間が過ぎる。「のびをする」＝腕を上に上げて、体をのばす。
+      en: Back at my desk, I looked at the sticky note by my computer... Right, it's been an hour. I stood up and had a good big stretch.
+    teach: { words: [付箋] }
+    next: end
+
+  end:
+    type: end

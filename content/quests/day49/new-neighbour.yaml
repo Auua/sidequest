@@ -1,0 +1,365 @@
+# Day 49, 昼 at home (Sunday 17 January 2027): a new neighbour moves in next door. 中島さん (`nakajima`, a woman in her
+#   thirties) and her son 蓮くん (`ren`, five) move into room ３０４ (グリーンハイツ, 3F; the player is ３０５). She
+#   brings a towel as her greeting gift (つまらないものですが, plan ruling 5; the player learned the phrase on day 35).
+#   All profiles (C T).
+# Canon before today: day1-morning (the rubbish rules on her calendar: 燃えるゴミ 火・金, 燃えないゴミ 第２・第４水曜日,
+#   資源ゴミ 第１・第３水曜日, by ８時 on the collection day; 佐藤さん: 地域によってルールが違うので、引っ越してきたばかりの
+#   人はよく間違える); day35-back (つまらないものですが／ほんの気持ちですが); day3-noise (she apologised to 山口さん about
+#   her washing machine); day49-drill this morning (fire engines at 中央公園; she was out all morning).
+# Flow: back (十一時半; a removal van; boxes carried into ３０４, empty for a while) → bell (一時; the doorbell) →
+#   nakajima_hi (中島さん and 蓮くん; sorry for the noise this morning) → noise_reply (choice; etiquette: agreeing it was
+#   noisy is the slip → noise_again with the two others) → gift (つまらないものですが; a towel) → gift_thanks (typed:
+#   ご丁寧にありがとうございます; a polite first refusal いえ、そんな is correct Japanese and branches to gift_insist,
+#   ほんの気持ちですから, then rejoins) → ren_hi (蓮くん: five; saw the fire engines in the park) → ren_reply (choice, both
+#   fine; plain speech to a child) → rubbish_ask (中島さん asks how rubbish works here) → thought (佐藤さんが言っていた
+#   ように) → calendar (document: the day-1 rules) → rubbish_q (typed: 燃えるゴミ → 火曜日と金曜日です; 火曜日です alone
+#   (the next one) branches to rubbish_one, then rejoins) → rubbish_ok (管理会社の人が説明したように、朝八時までに) →
+#   confirm (choice, both fine; カレンダーにあるように) → sato (佐藤さん, hearing voices, comes out: お互い様) → bye
+#   (中島さん) → bye_reply (choice, both fine) → after (the towel; いつものように laundry) → end.
+# Grammar: g-you-ni-kuyou (new note, vault "普通形ように (kuten, niin kuin)"): thought (佐藤さんが言っていたように),
+#   rubbish_ok (説明したように), confirm (カレンダーにあるように, in an option; taught on the choice's text), after
+#   (いつものように). Review: g-made-ni (rubbish_ok: 朝八時までに; the day-1 point), g-te-kuru-iku (引っ越してきた),
+#   g-kata (出し方).
+# Carried over: 燃える, 収集, 地域 (day 1), お互い様 (day 2), 消防車 (day49-drill), 洗濯物.
+# Speech: 中島さん polite です／ます, a little tired from moving; 蓮くん a shy five-year-old, plain speech; 佐藤さん polite
+#   with warm endings (〜わね／〜のよ); the player です／ます to the adults, plain to 蓮くん.
+# Etiquette point (noise_reply): a new neighbour apologising for the noise of moving day expects it to be played down
+#   (いえいえ／お互い様); agreeing that it was noisy starts things off awkwardly (hedged: real, ongoing noise is raised
+#   politely another time, as 山口さん did on day 3).
+# Relationships: nakajima +1 (noise_reply, first try). Flags set: nakajima_met = true. Reads: none.
+# New canon (docs/canon.md "Day 49 new neighbour").
+# Typed answers in full forms; the engine strips fillers and a final ね／よ.
+id: day49-new-neighbour
+title: 昼・新しいお隣さん
+review: ai-checked
+start: back
+readings:
+  十一時半: じゅういちじはん
+  一時: いちじ
+  ３０４号室: さんまるよんごうしつ   # room numbers are read digit by digit, as ３０５号室 in day14-water-heater
+  ３０５号室: さんまるごごうしつ
+  段ボール: だんぼーる
+  五歳: ごさい
+  中島蓮: なかじまれん
+  八時: はちじ
+  お隣さん: おとなりさん
+  第２: だいに
+  第４: だいよん
+  第１: だいいち
+  第３: だいさん
+  ８時: はちじ
+  管理会社: かんりがいしゃ
+  蓮: れん
+  何曜日: なんようび
+  何でも: なんでも
+  明後日: あさって   # 明後日の火曜日 (rubbish_q branch); not みょうごにち
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  しるし: { id: 1168060, sense: 5 }   # ご挨拶のしるし: "token (of gratitude, affection, etc.)"
+  助かる: { id: 1344380, sense: 3 }   # 助かりました: "to be helped, to be saved trouble"
+  ふわふわ: { id: 1113060, sense: 2 } # ふわふわのタオル: "soft, fluffy"
+  にぎやか: { id: 1463480, sense: 2 } # にぎやかだと思ったら: "lively (voices)"
+nodes:
+  back:
+    type: line
+    text: 十一時半、訓練から帰ってくると、アパートの前に引っ越しのトラックが止まっていた。段ボール箱が、隣の３０４号室にどんどん運ばれていく。しばらく空いていた部屋だ。
+    source: authored
+    hints:
+      ja: 家に帰ると、引っ越しの車がありました。となりの部屋に、箱が運ばれています。
+      note: 「引っ越し」＝住む所を変えること。「段ボール箱」＝紙でできた、茶色い箱。「運ぶ」＝物を持って、ほかの所へ動かす。「どんどん」＝つぎつぎに。
+      en: At half past eleven, coming back from the drill, I find a removal van parked in front of the building. Cardboard boxes are being carried one after another into 304, next door. That flat has been empty for a while.
+    teach: { words: [引っ越し, 段ボール, 運ぶ], grammar: [g-te-kuru-iku] }
+    next: bell
+
+  bell:
+    type: line
+    text: 一時ごろ、昼ごはんを食べ終わった時、チャイムが鳴った。ドアを開けると、女の人と小さい男の子が立っていた。
+    source: authored
+    hints:
+      ja: 昼ごはんのあと、だれかが来ました。女の人と、男の子です。
+      note: 「〜終わる」＝〜することが、全部すむ。「チャイム」＝玄関のベル。
+      en: Around one, just as I've finished lunch, the doorbell rings. When I open the door, a woman and a little boy are standing there.
+    next: nakajima_hi
+
+  nakajima_hi:
+    type: line
+    speaker: nakajima
+    text: こんにちは。今日、隣の３０４号室に引っ越してきた中島です。こっちは息子の蓮です。朝から、うるさくてすみませんでした。
+    source: authored
+    hints:
+      ja: となりに引っ越してきた中島さんです。男の子は、中島さんの子どもです。朝からうるさかったことを、あやまっています。
+      note: 「引っ越してきた」＝ほかの所から、ここに住むために来た（〜てくる）。「息子」＝自分の男の子ども。
+      en: Hello. I'm Nakajima; we've moved into 304 next door today. This is my son, Ren. I'm sorry about the noise since this morning.
+    teach: { words: [息子], grammar: [g-te-kuru-iku] }
+    next: noise_reply
+
+  noise_reply:
+    type: choice
+    text: 中島さんは、引っ越しの音のことを気にしているようだ。
+    source: authored
+    hints:
+      ja: 中島さんは、うるさかったと心配しています。どう答えますか。
+      note: 「気にする」＝心配する、いやだと思う。「お互い様」＝同じようなことがあるから、気にしないで。
+      en: Ms Nakajima seems worried about the noise of the move.
+    options:
+      - text: いえいえ、朝は出かけていたので、全然気になりませんでしたよ。
+        en: "Not at all. I was out this morning, so it didn't bother me in the least."
+        next: gift
+        effects: { relationships: { nakajima: 1 } }
+      - text: いえ、引っ越しの日は、お互い様ですから。
+        en: "Oh, no. Moving day happens to all of us."
+        next: gift
+        effects: { relationships: { nakajima: 1 } }
+      - text: はい、ちょっとうるさかったです。
+        en: "Yes, it was a bit loud."
+        next: noise_again
+        etiquette:
+          ja: 引っ越しの日に「うるさくてすみません」と言われたら、ふつうは「いえいえ」「お互い様ですから」と、軽く答えます。初めて会った日に「うるさかったです」と言うと、関係が気まずく始まってしまうかもしれません。本当に毎日うるさくて困る時は、別の日に、ていねいに話すのがいいでしょう。
+          en: "When someone apologises for the noise on moving day, the usual answer plays it down (いえいえ, お互い様ですから). Saying it was noisy on the day you first meet can get things off to an awkward start. If noise is a real, everyday problem, it is better raised politely another time."
+
+  # After the slip: only the two good replies.
+  noise_again:
+    type: choice
+    text: ……中島さんが、困った顔をした。引っ越しの日は、しかたがない。言い直そう。
+    source: authored
+    hints:
+      ja: 引っ越しの日は、うるさくてもしかたがありません。やさしく答え直しましょう。
+      note: 「しかたがない」＝ほかに方法がない。「言い直す」＝もう一度、ちがう言い方で言う。
+      en: ...Ms Nakajima looks uncomfortable. Moving day can't be helped. Let me put that better.
+    options:
+      - { text: いえいえ、朝は出かけていたので、全然気になりませんでしたよ。, en: "Not at all. I was out this morning, so it didn't bother me in the least.", next: gift }
+      - { text: いえ、引っ越しの日は、お互い様ですから。, en: "Oh, no. Moving day happens to all of us.", next: gift }
+
+  gift:
+    type: line
+    speaker: nakajima
+    text: これ、つまらないものですが、ご挨拶のしるしに。タオルなんです。
+    source: authored
+    hints:
+      ja: 中島さんが、あいさつのプレゼントにタオルをくれました。
+      note: 「つまらないものですが」＝贈り物を渡す時の、へりくだった決まり文句（「ほんの気持ちですが」とも言う）。「しるし」＝気持ちを形にしたもの。
+      en: This is just a little something, by way of saying hello. It's a towel.
+    teach: { words: [挨拶, しるし] }
+    next: gift_thanks
+
+  # Thanks for the gift: ありがとうございます with or without ご丁寧に／わざわざ／すみません、, or すみません alone with
+  # a reason (わざわざすみません). A polite first refusal (いえ、そんな、いいですよ／気を使わないでください) is correct
+  # Japanese and often said first: it branches to gift_insist, where she presses it on her, then rejoins.
+  # A bare はい is in no list.
+  gift_thanks:
+    type: input
+    text: タオルを受け取って、お礼を言おう。
+    source: authored
+    hints:
+      ja: もらった時の、ていねいなお礼を言いましょう。「ご丁寧にありがとうございます」
+      note: 「ご丁寧に」＝ていねいにしてくれて（お礼の前によくつける）。「わざわざ」＝しなくてもいいのに、手間をかけて。
+      en: I'll take the towel and say thank you.
+    accept:
+      - prefix: ['', ご丁寧に, ご丁寧にどうも, わざわざ, すみません、, わざわざすみません。, ご丁寧にすみません。, うれしいです。, 助かります。]
+        core: [ありがとうございます, ありがとうございました, どうもありがとうございます]
+      - prefix: ['', ご丁寧に, わざわざ]
+        core: [すみません, すみません。いただきます, すみません。ありがたくいただきます]
+      - prefix: ['', ありがとうございます。, すみません。]
+        core: [いただきます, ありがたくいただきます, 遠慮なくいただきます, うれしいです, 助かります, タオル、助かります]
+      - お気遣いありがとうございます
+      - ご丁寧にどうも
+      - ご丁寧にありがとうございます。いただきます
+      - お気遣いいただいて、ありがとうございます
+      - 気を使っていただいて、ありがとうございます
+      - 気を使っていただいて、すみません
+    next: ren_hi
+    branches:
+      - accept:
+          - prefix: ['', いえ、, いえいえ、, そんな、, いえ、そんな、]
+            core: [いいですよ, 大丈夫ですよ, 気を使わないでください, お気遣いなく, そんな、いいんですか, いいんですか, いただけません, 悪いです, 悪いですよ]
+        next: gift_insist
+
+  gift_insist:
+    type: line
+    speaker: nakajima
+    text: いえいえ、ほんの気持ちですから。どうぞ、使ってください。
+    source: authored
+    hints:
+      ja: 中島さんは、小さいプレゼントだから、もらってほしいと言っています。
+      note: 「ほんの気持ち」＝小さい物ですが、気持ちです（贈り物を渡す時の言葉）。一度ことわられても、もう一度すすめるのは、よくあることです。
+      en: Oh, no, it's only a small token. Please, do use it.
+    next: ren_hi
+
+  ren_hi:
+    type: line
+    speaker: ren
+    text: ……中島蓮です。五歳。……さっき、公園で消防車見た！
+    source: authored
+    hints:
+      ja: 男の子は五さいです。公園で、消防車を見ました。
+      note: 小さい子どもは、「です」をつけないで、短く話すことが多いです。「〜歳」＝年を数える言葉。
+      en: ...I'm Ren Nakajima. I'm five. ...I saw a fire engine in the park just now!
+    teach: { words: [消防車] }
+    next: ren_reply
+
+  ren_reply:
+    type: choice
+    text: 蓮くんの目が、きらきらしている。訓練の消防車だ。
+    source: authored
+    hints:
+      ja: 小さい子どもには、やさしい普通の言葉で話していいです。
+      note: 大人には「です・ます」ですが、小さい子どもには、普通形（〜た？、〜ね）で話すのが自然です。「きらきら」＝目が光っているようす。
+      en: Ren's eyes are shining. That was the drill's fire engine.
+    options:
+      - { text: 見たの？ 大きくて、かっこよかったね。, en: "You saw it? It was big and cool, wasn't it?", next: rubbish_ask }
+      - { text: わたしも見たよ。赤くて、大きかったね。, en: "I saw it too. Big and red, wasn't it?", next: rubbish_ask }
+
+  rubbish_ask:
+    type: line
+    speaker: nakajima
+    text: 今日の訓練ですね。この子、朝からずっと喜んでいて。……あの、ゴミの出し方を教えていただけますか。前に住んでいた所と違うかもしれなくて。
+    source: authored
+    hints:
+      ja: 中島さんは、この町のゴミのルールを知りたいです。前の町と違うかもしれません。
+      note: 「出し方」＝出す方法（〜方）。「〜ていただけますか」＝「〜てくれますか」のていねいな言い方。「喜ぶ」＝うれしくなる。
+      en: That was today's drill, wasn't it. He's been thrilled since this morning. ...Um, could you tell me how the rubbish works here? It might be different from where we lived before.
+    teach: { words: [喜ぶ], grammar: [g-kata] }
+    next: thought
+
+  thought:
+    type: line
+    text: 佐藤さんが言っていたように、ゴミのルールは地域によって違う。わたしも最初は、間違えそうになった。カレンダーを見せてあげよう。
+    source: authored
+    hints:
+      ja: 佐藤さんも前に、町によってゴミのルールが違うと言っていました。カレンダーを見せます。
+      note: 「〜ように」＝〜と同じで（佐藤さんが言ったのと同じで）。「地域」＝ある広さの場所。「〜によって違う」＝〜で変わる。
+      en: As Sato-san told me, the rubbish rules differ from area to area. I nearly got them wrong at first myself. I'll show her my calendar.
+    teach: { words: [地域], grammar: [g-you-ni-kuyou] }
+    next: calendar
+
+  calendar:
+    type: line
+    style: document
+    text: |-
+      ゴミ出しのルール
+      燃えるゴミ：火曜日・金曜日
+      燃えないゴミ：第２・第４水曜日
+      資源ゴミ（缶・びん・ペットボトル）：第１・第３水曜日
+      ※収集日の朝８時までに出してください。
+    source: authored
+    hints:
+      ja: 一日目に見た、ゴミの日のカレンダーです。
+      note: 「燃えるゴミ」＝燃やして処理するゴミ。「資源ゴミ」＝リサイクルするゴミ。「収集日」＝ゴミを集めに来る日。
+      en: "Rubbish rules — Burnable: Tue & Fri / Non-burnable: 2nd & 4th Wed / Recyclables (cans, glass bottles, PET bottles): 1st & 3rd Wed / Put it out by 8 a.m. on collection day."
+    teach: { words: [燃える, 収集] }
+    next: rubbish_q
+
+  # Burnable days, from the calendar: 火曜日と金曜日です (either order, 曜 short forms, 毎週, with 燃えるゴミは in front).
+  # The next one only (火曜日です／次は火曜日です／明後日の火曜日です: today is Sunday) is correct and branches to
+  # rubbish_one, where 中島さん reads the second day off the calendar. 金曜日 alone is in the same branch. 水曜日 is in no list.
+  rubbish_q:
+    type: input
+    speaker: nakajima
+    text: 燃えるゴミは、何曜日ですか？
+    source: authored
+    hints:
+      ja: カレンダーを見ましょう。燃えるゴミの日は、二つあります。「火曜日と金曜日です」
+      note: 「何曜日」＝どの曜日。一週間に二回ある時は、「〜と〜です」と二つ言います。
+      en: Which days are burnable rubbish?
+    accept:
+      - prefix: ['', 燃えるゴミは, 毎週, 燃えるゴミは毎週]
+        core: [火曜日と金曜日です, 金曜日と火曜日です, 火曜と金曜です, 金曜と火曜です, 火曜日と金曜日, 火曜と金曜, 火曜日と金曜日の朝です,
+          火曜日と金曜日の朝八時までです, 火曜日と金曜日になります, 火曜日と金曜日みたいです, 火曜日と金曜日だそうです, 火曜日金曜日です, 火金です,
+          火曜日と金曜日の週二回です, 火曜日と金曜日の週に二回です]
+      - prefix: [火曜日と金曜日, 火曜と金曜]
+        core: [って書いてあります, と書いてあります]
+    next: rubbish_ok
+    branches:
+      - accept:
+          - prefix: ['', 次は, 今度の, 明後日の, 次は明後日の]
+            core: [火曜日です, 火曜です, 火曜日]
+          - prefix: ['', 次は]
+            core: [金曜日です, 金曜です, 金曜日]
+        next: rubbish_one
+
+  rubbish_one:
+    type: line
+    speaker: nakajima
+    text: 火曜日と……あ、金曜日もですね。一週間に二回あるんですね。
+    source: authored
+    hints:
+      ja: 中島さんがカレンダーを見ました。燃えるゴミは火曜日と金曜日、一週間に二回です。
+      note: 「〜も」＝ほかに、それも。「一週間に二回」＝七日の間に、二度。
+      en: Tuesday and... oh, Friday too. So it's twice a week.
+    next: rubbish_ok
+
+  rubbish_ok:
+    type: line
+    speaker: nakajima
+    text: 火曜日と金曜日ですね。管理会社の人が説明したように、朝八時までに出せばいいんですよね？ 前の日の夜に出したら、だめなんですか？
+    source: authored
+    hints:
+      ja: 管理会社の人も、朝八時までと言っていました。前の日の夜に出してもいいか、聞いています。
+      note: 「〜ように」＝〜と同じで（管理会社の人が説明したのと同じで）。「〜までに」＝その時間より前に。「〜ばいい」＝それで十分。
+      en: Tuesdays and Fridays, then. As the person from the management company explained, it's fine as long as it's out by eight in the morning, right? Is it not all right to put it out the night before?
+    teach: { words: [管理会社], grammar: [g-you-ni-kuyou, g-made-ni] }
+    next: confirm
+
+  confirm:
+    type: choice
+    text: 佐藤さんに教わったことを、伝えよう。
+    source: authored
+    hints:
+      ja: 前の日の夜はだめです。朝出します。カラスよけのネットのことも、伝えるといいです。
+      note: 「〜ように」＝〜と同じで（カレンダーに書いてあるのと同じで）。「カラス」＝黒い大きな鳥。「〜よけ」＝〜が来ないようにする物。
+      en: I'll pass on what Sato-san taught me.
+    teach: { grammar: [g-you-ni-kuyou] }
+    options:
+      - { text: はい、カレンダーにあるように、収集日の朝です。前の晩はだめなんです。, en: "Yes, as the calendar says, it's the morning of collection day. Not the night before.", next: sato }
+      - { text: 前の晩はだめなんです。朝出して、カラスよけのネットをかけてくださいね。, en: "Not the night before, I'm afraid. Put it out in the morning and pull the crow net over it.", next: sato }
+
+  sato:
+    type: line
+    speaker: sato
+    text: あら、にぎやかだと思ったら。新しいお隣さん？ {player}さんの隣の佐藤です。困ったことがあったら、何でも聞いてね。お互い様だから。
+    source: authored
+    hints:
+      ja: 佐藤さんが、声を聞いて出てきました。何かあったら、聞いてくださいと言っています。
+      note: 「にぎやか」＝人や声が多くて、楽しそうなようす。「お隣さん」＝となりに住んでいる人。「お互い様」＝同じように助けたり助けられたりするから、気にしないで。
+      en: Oh, I thought it sounded lively out here. Our new neighbours? I'm Sato, next door to her. If anything's bothering you, just ask. We all help each other out.
+    teach: { words: [にぎやか, お隣さん, お互い様] }
+    next: bye
+
+  bye:
+    type: line
+    speaker: nakajima
+    text: ありがとうございます。知らない町で少し心配だったんですけど、助かりました。これから、よろしくお願いします。
+    source: authored
+    hints:
+      ja: 中島さんは、知らない町で心配でしたが、今は安心しました。
+      note: 「助かる」＝手伝ってもらって、楽になる。「これから」＝今からあと。
+      en: Thank you. I was a little worried, in a town I don't know, but you've been a great help. I look forward to being your neighbour.
+    teach: { words: [助かる] }
+    effects: { flags: { nakajima_met: true } }
+    next: bye_reply
+
+  bye_reply:
+    type: choice
+    text: 最後に、一言。
+    source: authored
+    hints:
+      ja: これからよろしく、という気持ちを伝えましょう。
+      note: 「こちらこそ」＝わたしのほうこそ。「声をかける」＝話しかける。
+      en: One last word.
+    options:
+      - { text: こちらこそ、よろしくお願いします。蓮くんも、またね。, en: "Likewise, I look forward to it. See you, Ren.", next: after }
+      - { text: 何かあったら、いつでも声をかけてくださいね。, en: "If there's anything, just knock any time.", next: after }
+
+  after:
+    type: line
+    text: ドアを閉めて、タオルを出してみた。白くて、ふわふわだ。午後は、いつものように洗濯をして、新しいタオルもベランダに干した。
+    source: authored
+    hints:
+      ja: もらったタオルは、白くてやわらかいです。午後はいつもと同じように洗濯をしました。
+      note: 「いつものように」＝いつもと同じで。「ふわふわ」＝やわらかくて、軽いようす。「干す」＝ぬれた物を、外で乾かす。
+      en: I closed the door and took the towel out. It's white and fluffy. In the afternoon I did the washing as usual, and hung the new towel out on the balcony too.
+    teach: { words: [ふわふわ, 干す], grammar: [g-you-ni-kuyou] }
+    next: done
+
+  done:
+    type: end
