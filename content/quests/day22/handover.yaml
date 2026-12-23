@@ -1,0 +1,444 @@
+# Day 22, 昼 at the office (Monday 21 December): the year-end handover memo with 田中先輩 and 鈴木さん. All profiles.
+# Canon before today: 仕事納め is Mon 28 Dec (news day 29); the holiday is 29 Dec – 3 Jan. Day 15 incident: the old
+#   test batch (「古いテストデータの削除」) deleted orders on production; the countermeasures were a 手順書 check item (added by
+#   鈴木さん on day 17) and deleting the old batch. 鈴木さん is a first-year (指導係: the player); 田中先輩 is casual-polite.
+#   On day 20 she planned to ask 鈴木さん for his address on Monday for her 年賀状.
+# Flow: lunch_end (after lunch; 仕事納め next Monday) → tanaka_memo (田中先輩: a 引き継ぎメモ before the holiday: what is
+#   done, what is still open) → done_items (もう: the report and the 手順書 item) → suzuki_tests (鈴木さん: まだ書いています)
+#   → server (she checks: the old batch was stopped on the day of the incident but is still on the server) → ask_batch
+#   (typed target: まだ残っています; the negative まだ消していません／まだです is correct too and branches to batch_neg, where
+#   田中先輩 says it with まだ残っている, rejoin) → batch_must (年内に消さなくてはならない) → search (this morning: 5 s → 3 s,
+#   target 1 s) → ask_search (typed target: まだ少し遅いです; a bare fact 三秒です／速くなりました branches to search_plain,
+#   where 田中先輩 says まだ遅い, rejoin) → search_reply (next year is fine) → cert (the server certificate expires 2 Jan,
+#   inside the holiday) → ask_cert (typed target: 二十八日までに更新しなくてはいけません; a plain 更新します／更新しておきます
+#   branches to cert_plain, where 田中先輩 says it with なくてはならない, rejoin) → cert_yes → suzuki_offer (he wants to do
+#   the renewal) → offer (choice; etiquette: まだ無理 in front of 田中先輩 is the slip; offer_again offers the two others)
+#   → suzuki_thanks → tanaka_close → memo_final (document) → address (her 年賀状: his address) → suzuki_addr → end.
+# Grammar: g-mada-koutei (new note, vault "まだ＋myönteinen (yhä, edelleen)"): tanaka_memo, suzuki_tests, server,
+#   batch_neg, search_plain, offer, memo_final; her typed まだ残っています／まだ少し遅いです. g-nakute-wa-naranai (new note,
+#   vault "～なくてはならない・～なくてはいけない (pakko, toinen muoto)"): batch_must, cert_plain, tanaka_close, memo_final;
+#   her typed 更新しなくてはいけません. Review: g-mou-mada (done_items), g-nakute-mo-ii (search_reply), g-made-ni (ask_cert),
+#   g-mada-te-inai (suzuki_addr).
+# Carried over (taught again): 報告書, 手順書 (day15-report), 一年目 (day17-kohai-mistake), 年賀状 (day20-nengajo),
+#   バッチ処理 (day15).
+# Registers: 田中先輩 casual-polite (〜の, 〜ね, 〜よ); 鈴木さん polite and earnest (僕, です／ます); the player です／ます to both.
+# Etiquette point: telling a junior who volunteers "you're not ready yet" in front of others can take away their
+#   motivation; doing it together or agreeing on a check is the usual way (hedged).
+# Flags: sets none, reads none.
+# New canon (docs/canon.md "Day 22 handover"): the 引き継ぎメモ of Mon 21 Dec. Done: the incident report, the 手順書 item.
+#   Still open: 鈴木さん's tests (still writing), the search screen (5 s → 3 s after last week's fix; target 1 s; next
+#   year). By the 28th: deleting the old batch (stopped since 14 Dec, still on the server; the player) and renewing the
+#   server certificate (expires 2 Jan; 鈴木さん does it with the player's help). 鈴木さん sends his address by mail
+#   later that day; he hasn't written a single 年賀状 yet.
+# Typed answers in full forms; the engine strips leading fillers and a final ね／よ, and expands contractions
+#   (残ってます, なくちゃ). A bare はい／そうですね skips the reply being drilled and is in no list.
+# validate warnings kept: "一月二日", "一月三日", "十二月二十一日" (dates merged by readings so they read ふつか／みっか;
+#   not JMdict headwords), "一年目" and "障害" (authored glosses under senses:, as in day15／day17), "せる" (the causative
+#   in やらせて／終わらせます; furigana right). Checked in the export.
+id: day22-handover
+title: 昼・年末の引き継ぎ
+review: unreviewed
+start: lunch_end
+readings:
+  仕事納め: しごとおさめ
+  引き継ぎ: ひきつぎ
+  年末年始: ねんまつねんし
+  報告書: ほうこくしょ
+  手順書: てじゅんしょ
+  バッチ処理: ばっちしょり     # one JMdict entry ("batch processing"), as in day15-report
+  年内: ねんない
+  休み明け: やすみあけ
+  証明書: しょうめいしょ
+  今朝: けさ
+  一年目: いちねんめ
+  二十八日: にじゅうはちにち
+  二十九日: にじゅうくにち
+  一月二日: いちがつふつか
+  一月三日: いちがつみっか
+  十二月二十一日: じゅうにがつにじゅういちにち
+  止め: { reading: とめ, base: 止める, baseReading: とめる }   # 止めたまま／止めてある: とめ, not やめ
+  今日中: きょうじゅう
+  一枚: いちまい
+  作業: さぎょう
+  二人: ふたり                 # 二人とも (ににん otherwise)
+  一週間: いっしゅうかん       # いちしゅうかん otherwise
+  間: あいだ                   # 休みの間 (ま otherwise)
+  一番上: いちばんうえ         # メモの一番上 (いちばんじょう otherwise)
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  引き継ぎ: 1601670              # "taking over; handing over (duties)"
+  一年目: { gloss: "first year (at a job)" }   # merged by readings, no JMdict entry; as in day17-kohai-mistake
+  切れる: { id: 1384860, sense: 6 }   # 期限が切れる: "to expire; to run out", not "to break"
+  更新: 1279370                   # "renewal, update"
+  障害: { gloss: "fault; failure; outage (of a computer system)" }   # as in day15: JMdict has "obstacle"/"disability"
+  画面: 1197610                   # "screen"
+nodes:
+  lunch_end:
+    type: line
+    text: 月曜日の昼休みが終わった。来週の月曜日、二十八日は仕事納めだ。今年も、あと一週間しかない。
+    source: authored
+    hints:
+      ja: 昼ご飯の時間が終わりました。二十八日が、今年さいごの仕事の日です。
+      note: 「仕事納め」＝その年の、さいごの仕事の日。「あと一週間しかない」＝もう一週間だけ。
+      en: Monday's lunch break is over. Next Monday, the 28th, is the last work day of the year. Only one week of the year left.
+    teach: { words: [昼休み, 仕事納め] }
+    next: tanaka_memo
+
+  tanaka_memo:
+    type: line
+    speaker: tanaka
+    text: 二人とも、ちょっといい？ 年末年始の休みの前に、引き継ぎメモを作りたいの。何が終わっていて、何がまだ残っているか、全部書いておこう。
+    source: authored
+    hints:
+      ja: 休みの前に、仕事のメモを作りましょう。終わった仕事と、まだ終わっていない仕事を書きます。
+      note: 「引き継ぎ」＝自分の仕事のことを、ほかの人に伝えること。「まだ残っている」＝今もある、まだ終わっていない（まだ＋肯定の形）。
+      en: Have you two got a minute? Before the New Year holiday, I want to make a handover memo. Let's write down everything, what's finished and what's still left.
+    teach: { words: [年末年始, 残る], grammar: [g-mada-koutei] }
+    next: done_items
+
+  done_items:
+    type: line
+    speaker: tanaka
+    text: まず、終わったもの。障害の報告書と、手順書の項目は、もう終わったね。手順書は、鈴木さんが書いてくれたから。
+    source: authored
+    hints:
+      ja: 終わった仕事から書きます。報告書と手順書は、もう終わりました。
+      note: 「もう〜た」＝それは、もう終わった。「項目」＝リストの一つ一つ。「障害」＝システムが動かなくなる問題。
+      en: First, the things that are done. The incident report and the item in the procedures doc are done already. Suzuki-san wrote the procedures part for us.
+    teach: { words: [障害, 報告書, 手順書], grammar: [g-mou-mada] }
+    next: suzuki_tests
+
+  suzuki_tests:
+    type: line
+    speaker: suzuki
+    text: 僕のテストは……すみません、まだ書いています。今日中には、終わらないと思います。
+    source: authored
+    hints:
+      ja: 鈴木さんは、テストを書き始めましたが、まだ終わっていません。今も書いています。
+      note: 「まだ書いています」＝前から書いていて、今も続いている（まだ＋〜ている）。「今日中」＝今日が終わるまで。
+      en: My tests... sorry, I'm still writing them. I don't think I'll finish them today.
+    teach: { words: [今日中], grammar: [g-mada-koutei] }
+    next: server
+
+  server:
+    type: line
+    text: 私の番だ。サーバーの画面を開いて、古いバッチ処理を確認した。障害の日に止めたままだ。でも、ファイルは、まだサーバーに残っている。
+    source: authored
+    hints:
+      ja: 古いバッチ処理は、動いていません。でも、消していないので、サーバーの中にまだあります。
+      note: 「止めたまま」＝止めて、そのあと何もしていない。「まだ残っている」＝なくなっていない、今もある。
+      en: My turn. I opened the server screen and checked the old batch job. It's been stopped since the day of the incident. But the files are still there on the server.
+    teach: { words: [画面, バッチ処理, 止める], grammar: [g-mada-koutei] }
+    next: ask_batch
+
+  # The target: まだ残っています (with a reason in front: 止めてありますが、…). The negative まだ消していません／まだです is
+  # correct Japanese and says the same thing from the other side: it branches to batch_neg, where 田中先輩 says it with
+  # まだ残っている, and rejoins. A bare 止めました／止まっています does not answer "deleted?" and is in no list.
+  ask_batch:
+    type: input
+    speaker: tanaka
+    text: '{player}さん、古いバッチは？ もう消した？'
+    source: authored
+    hints:
+      ja: 消していません。今もサーバーにあります。「いいえ、まだ残っています」と答えましょう。
+      note: 「まだ」＋肯定の形（まだ残っています）＝今もある。「まだ消していません」は、同じことを反対から言う言い方です。
+      en: Have you deleted the old batch yet? (Say it's still there.)
+    accept:
+      - prefix: ['', いいえ、, いえ、, 止めてありますが、, 止めてあるんですが、, 止めてはありますが、, 止めましたが、, 止めたままですが、, 止まっていますが、, 動いていませんが、, 止めてありますけど、]
+        core:
+          - まだ残っています
+          - まだサーバーに残っています
+          - サーバーにまだ残っています
+          - まだ残っているんです
+          - ファイルはまだ残っています
+          - バッチはまだ残っています
+          - まだあります
+          - まだサーバーにあります
+          - サーバーにまだあります
+      - prefix: [いいえ、まだです。, まだです。]
+        core: [サーバーに残っています, サーバーにあります, まだサーバーに残っています]
+    next: batch_must
+    branches:
+      - accept:
+          - prefix: ['', いいえ、, いえ、, すみません、, 止めてありますが、, 止めましたが、, 止めたままですが、, 止まっていますが、]
+            core: [まだです, まだ消していません, まだ消していないです, まだ削除していません, 消していません, まだ消していないんです]
+        next: batch_neg
+
+  batch_neg:
+    type: line
+    speaker: tanaka
+    text: そっか。止めてはあるけど、まだサーバーに残っているんだね。
+    source: authored
+    hints:
+      ja: 動いていないけど、消していない。だから、今もサーバーにある、ということです。
+      note: 「まだ残っている」＝今もある（まだ＋肯定の形）。「まだ消していない」と同じことを言っています。
+      en: I see. It's stopped, but it's still sitting on the server.
+    teach: { grammar: [g-mada-koutei] }
+    next: batch_must
+
+  batch_must:
+    type: line
+    speaker: tanaka
+    text: じゃあ、それは年内に消さなくてはならないね。休みの間に、誰かが間違えて動かしたら大変だから。
+    source: authored
+    hints:
+      ja: 今年のうちに、消す必要があります。休みの時に動いたら、困るからです。
+      note: 「〜なくてはならない」＝しないとだめ（〜なければならない と同じ）。「年内」＝今年のうちに。
+      en: Then that has to be deleted before the end of the year. It'd be terrible if someone ran it by mistake over the holiday.
+    teach: { words: [年内, 動かす], grammar: [g-nakute-wa-naranai] }
+    next: search
+
+  search:
+    type: line
+    text: 次は、検索の画面だ。先週直したけど、今朝測ったら、まだ三秒かかった。前は五秒だったから、速くはなった。でも、目標は一秒だ。
+    source: authored
+    hints:
+      ja: 検索は、前より速くなりました。でも、一秒にしたいので、まだ遅いです。
+      note: 「測る」＝時間や長さを調べる。「目標」＝ここまでしたい、と決めたところ。「速くはなった」＝速くなったけど、十分ではない。
+      en: Next, the search screen. I fixed it last week, but when I timed it this morning it still took three seconds. It used to be five, so it is faster. But the goal is one second.
+    teach: { words: [検索, 測る, 目標] }
+    next: ask_search
+
+  # The target: まだ（少し）遅いです, also with "it's faster, but" in front. The bare facts (三秒です, 速くなりました) are
+  # correct Japanese and branch to search_plain, where 田中先輩 says まだ遅い, then rejoin. まだ三秒かかります is
+  # まだ＋a positive verb, the same point, and goes on.
+  ask_search:
+    type: input
+    speaker: tanaka
+    text: 検索の画面は？ 先週直したよね。もう速くなった？
+    source: authored
+    hints:
+      ja: 前より速いですが、一秒ではありません。「まだ少し遅いです」と答えましょう。
+      note: 「まだ＋形容詞」（まだ遅い）＝前の様子が、今も続いている。「〜けど、まだ〜」もよく使います。
+      en: How about the search screen? You fixed it last week, right? Is it faster now? (Say it's still a bit slow.)
+    accept:
+      - prefix: ['', いいえ、, いえ、, 少し速くなりましたが、, 前より速くなりましたが、, 速くはなりましたが、, 前よりはいいですが、, 前よりは速いですが、, 三秒になりましたが、, 五秒から三秒になりましたが、, 速くなりましたが、, 少し速くなったんですが、]
+        core: [まだ少し遅いです, まだ遅いです, まだちょっと遅いです, まだ遅いんです, まだ少し遅いんです, まだ三秒かかります, まだ三秒かかっています, まだ時間がかかります, まだ少し時間がかかります]
+    next: search_reply
+    branches:
+      - accept:
+          - prefix: ['', はい、]
+            core: [三秒です, 三秒かかります, 今は三秒です, 三秒ぐらいです, 三秒ぐらいかかります, 前より速くなりました, 少し速くなりました, 速くなりました, 五秒から三秒になりました, 前は五秒で、今は三秒です, 前は五秒でしたが、今は三秒です]
+        next: search_plain
+
+  search_plain:
+    type: line
+    speaker: tanaka
+    text: 三秒か。前よりは速いけど、目標は一秒だよね。じゃあ、まだ遅いってことか。
+    source: authored
+    hints:
+      ja: 前より速いですが、目標の一秒ではありません。だから、まだ遅いです。
+      note: 「まだ遅い」＝前から遅くて、今も遅い（まだ＋形容詞）。「〜ってことか」＝〜という意味だね（話し言葉）。
+      en: Three seconds, huh. Faster than before, but the goal is one second. So it's still slow, then.
+    teach: { grammar: [g-mada-koutei] }
+    next: search_reply
+
+  search_reply:
+    type: line
+    speaker: tanaka
+    text: でも、検索は来年でいいよ。急がなくていいから、休み明けにゆっくりやろう。
+    source: authored
+    hints:
+      ja: 検索の仕事は、来年にしましょう。急ぐ必要はありません。
+      note: 「急がなくていい」＝急ぐ必要がない（〜なくてもいい）。「休み明け」＝休みが終わったあと。
+      en: But the search can wait until next year. No need to rush; let's take our time on it after the holiday.
+    teach: { words: [急ぐ, 休み明け], grammar: [g-nakute-mo-ii] }
+    next: cert
+
+  cert:
+    type: line
+    speaker: tanaka
+    text: あ、それから大事なこと。サーバーの証明書の期限が、一月二日なの。
+    source: authored
+    hints:
+      ja: サーバーの証明書は、一月二日までしか使えません。
+      note: 「証明書」＝ここでは、サイトが安全だと見せるためのファイル。「期限」＝いつまで使えるか、決まっている日。「一月二日」＝いちがつふつか。
+      en: Oh, and something important. The server certificate expires on January 2nd.
+    teach: { words: [証明書, 期限] }
+    next: ask_cert
+
+  # The target: 二十八日までに更新しなくてはいけません (also なりません, なければ…, ないといけません, with 休みの前に／年内に).
+  # A plain 更新します／更新しておきます is correct Japanese (she takes the job on) and branches to cert_plain, where 田中先輩
+  # says it with なくてはならない, then rejoins. 更新しなくてはいけませんね (final ね) is handled by the engine.
+  ask_cert:
+    type: input
+    text: 休みは二十九日から一月三日まで。このままだと、休みの間に証明書が切れてしまう。
+    source: authored
+    hints:
+      ja: 休みの前に、新しくしないとだめです。「二十八日までに更新しなくてはいけませんね」と言いましょう。
+      note: 「〜なくてはいけません」＝しないとだめ。期限は「〜までに」で言います。「切れる」＝期限が終わって、使えなくなる。
+      en: The holiday is from the 29th to January 3rd. At this rate the certificate will expire during the holiday. (Say it has to be renewed by the 28th.)
+    teach: { words: [切れる] }
+    accept:
+      - prefix: [二十八日までに, '', 休みの前に, 休みに入る前に, 年内に, 仕事納めまでに, 今年中に, 今週中に, それまでに, 二十八日までには, 休みまでに]
+        core:
+          - 更新しなくてはいけません
+          - 更新しなくてはなりません
+          - 更新しなければいけません
+          - 更新しなければなりません
+          - 更新しないといけません
+          - 更新しなくてはいけないですね
+          - 更新しないといけないですね
+          - 更新しなくてはいけないんですね
+          - 更新しなければいけないですね
+          - 更新しておかなくてはいけません
+          - 更新しておかなければいけません
+          - 更新しておかないといけません
+          - 更新しとかないといけません   # the engine expands とく／とけ but not the negative とかない (probe)
+          - 新しくしなくてはいけません
+          - 新しくしないといけません
+    next: cert_yes
+    branches:
+      - accept:
+          - prefix: ['', 二十八日までに, 休みの前に, 年内に, 今週中に, 早めに]
+            core: [更新します, 更新しておきます, 更新しましょう, 私が更新します, 私が更新しておきます, 更新しておきましょう]
+        next: cert_plain
+
+  cert_plain:
+    type: line
+    speaker: tanaka
+    text: うん、お願い。休みの間に切れたら大変だから、二十八日までに、必ず更新しなくてはならないの。
+    source: authored
+    hints:
+      ja: お願いします。休みの時に使えなくなると困るので、二十八日までに新しくする必要があります。
+      note: 「〜なくてはならない」＝しないとだめ。「必ず」＝どうしても、きっと。
+      en: Yes, please. It'd be terrible if it expired over the holiday, so it absolutely has to be renewed by the 28th.
+    teach: { words: [必ず, 更新], grammar: [g-nakute-wa-naranai] }
+    next: suzuki_offer
+
+  cert_yes:
+    type: line
+    speaker: tanaka
+    text: そう。切れたら、お客様がサイトを見られなくなっちゃうからね。忘れないように、メモの一番上に書いておこう。
+    source: authored
+    hints:
+      ja: そうです。使えなくなると、お客さんがサイトを見られません。忘れないように、一番上に書きます。
+      note: 「見られなくなっちゃう」＝見ることができなくなってしまう（話し言葉）。「〜ように」＝〜ないために。
+      en: Right. If it expires, our customers won't be able to see the site. Let's write it at the very top of the memo so we don't forget.
+    teach: { words: [お客様, 忘れる] }
+    next: suzuki_offer
+
+  suzuki_offer:
+    type: line
+    speaker: suzuki
+    text: あの……証明書の更新、僕にやらせてもらえませんか。手順書を見ながら、やってみたいです。
+    source: authored
+    hints:
+      ja: 鈴木さんは、自分で証明書を新しくしたいと言っています。
+      note: 「やらせてもらえませんか」＝自分にさせてください、というていねいなお願い。「〜ながら」＝〜をしている時に、いっしょに。
+      en: Um... could you let me do the certificate renewal? I'd like to try it, following the procedures doc.
+    teach: { words: [手順書] }
+    next: offer
+
+  # Options 1 and 2 are fine; option 3 is the slip (still a first-year: まだ無理 in front of 田中先輩); its en does not
+  # give it away. offer_again offers only the two others.
+  offer:
+    type: choice
+    text: 鈴木さんは、まだ一年目だ。本番のサーバーで作業をしたことは、まだない。でも、やる気はある。
+    source: authored
+    hints:
+      ja: 鈴木さんは、会社に入って一年目です。でも、やってみたいと思っています。何と言いますか？
+      note: 「まだ一年目」＝今も一年目（まだ＋名詞）。「作業」＝仕事で手や機械を使ってすること。「やる気」＝やりたい気持ち。
+      en: Suzuki-san is still in his first year. He's never worked on the production server. But he's keen.
+    teach: { words: [一年目, 作業, やる気], grammar: [g-mada-koutei] }
+    options:
+      - text: じゃあ、一緒にやりましょう。私が隣で見ていますから。
+        en: Then let's do it together. I'll be right next to you.
+        next: suzuki_thanks
+      - text: いいですよ。手順書を見て、分からなかったら、すぐ聞いてくださいね。
+        en: Sure. Follow the procedures doc, and if anything's unclear, ask me straight away.
+        next: suzuki_thanks
+      - text: うーん、鈴木さんには、まだ無理だと思います。
+        en: Hmm, I think that's still beyond you, Suzuki-san.
+        next: offer_again
+        etiquette:
+          ja: 後輩が「やってみたい」と言った時、ほかの人の前で「まだ無理」と言うと、やる気をなくしてしまうことがあります。心配な時は、一緒にやったり、途中で確認したりする、と言う先輩が多いようです。
+          en: When a junior offers to try something, saying "you're not ready yet" in front of others can take the wind out of them. When worried, many seniors offer to do it together or to check along the way instead.
+
+  offer_again:
+    type: choice
+    text: ……あ、鈴木さんの顔が暗くなった。せっかく「やってみたい」と言ってくれたのに。言い直そう。
+    source: authored
+    hints:
+      ja: 鈴木さんは悲しそうです。ほかの言い方を選びましょう。
+      note: 「せっかく〜のに」＝いい気持ちでしてくれたのに、それをむだにして残念だ。「言い直す」＝もう一度、ちがう言葉で言う。
+      en: ...Oh, Suzuki-san's face fell. He was kind enough to say he wanted to try. Let me put it another way.
+    teach: { words: [言い直す] }
+    options:
+      - text: ごめんなさい、今のは言いすぎました。一緒にやりましょう。私が隣で見ていますから。
+        en: Sorry, that was too much. Let's do it together. I'll be right next to you.
+        next: suzuki_thanks
+      - text: ごめんなさい。手順書を見て、分からなかったら、すぐ聞いてくださいね。
+        en: Sorry. Follow the procedures doc, and if anything's unclear, ask me straight away.
+        next: suzuki_thanks
+
+  suzuki_thanks:
+    type: line
+    speaker: suzuki
+    text: ありがとうございます！ 二十八日までに、必ず終わらせます。テストも、今週中に頑張ります。
+    source: authored
+    hints:
+      ja: 鈴木さんはうれしそうです。二十八日までに、証明書の仕事を終わらせます。
+      note: 「必ず」＝どうしても、きっと。「終わらせる」＝終わるようにする。「今週中」＝今週が終わるまで。
+      en: Thank you! I'll definitely have it done by the 28th. I'll work hard on the tests this week, too.
+    teach: { words: [必ず] }
+    next: tanaka_close
+
+  tanaka_close:
+    type: line
+    speaker: tanaka
+    text: よし。じゃあ、二十八日までにしなくてはならないことは、二つ。古いバッチの削除は{player}さん、証明書の更新は鈴木さんと{player}さん。
+    source: authored
+    hints:
+      ja: 二十八日までにすることは、古いバッチを消すことと、証明書を新しくすることです。
+      note: 「しなくてはならないこと」＝しないとだめなこと。「削除」＝消すこと（書き言葉でよく使う）。
+      en: Right. So there are two things that have to be done by the 28th. Deleting the old batch is yours, and the certificate renewal is Suzuki-san and you.
+    teach: { words: [削除], grammar: [g-nakute-wa-naranai] }
+    next: memo_final
+
+  memo_final:
+    type: line
+    style: document
+    text: |-
+      【年末年始の引き継ぎメモ】（十二月二十一日）
+      ■二十八日までにしなくてはならないこと
+      ・サーバーの証明書の更新（期限：一月二日）
+      ・古いバッチ処理の削除（障害の日から止めてある）
+      ■まだ残っていること（来年）
+      ・鈴木さんのテスト（まだ書いている）
+      ・検索の画面（三秒。まだ遅い）
+      ■終わったこと
+      ・障害の報告書、手順書の項目
+    source: authored
+    hints:
+      ja: 引き継ぎのメモです。急ぐ仕事が二つ、来年の仕事が二つ、終わった仕事が二つあります。
+      note: 「■」の下に、仕事を書きます。「まだ残っていること」＝まだ終わっていない仕事。
+      en: "[Year-end handover memo] (21 December) ■ Must be done by the 28th: renew the server certificate (expires 2 Jan); delete the old batch job (stopped since the incident). ■ Still open (next year): Suzuki-san's tests (still being written); the search screen (3 s, still slow). ■ Done: the incident report, the procedures doc item."
+    teach: { words: [引き継ぎ], grammar: [g-nakute-wa-naranai, g-mada-koutei] }
+    next: address
+
+  address:
+    type: line
+    text: メモができた。あ、そうだ。鈴木さんに、年賀状の住所を聞こうと思っていたんだ。
+    source: authored
+    hints:
+      ja: 鈴木さんに年賀状を出したいので、住所を聞きます。
+      note: 「住所」＝住んでいる所の、町の名前や番号。「〜ようと思っていた」＝前からするつもりだった。
+      en: The memo's done. Oh, right. I meant to ask Suzuki-san for his address, for my New Year's card.
+    teach: { words: [住所, 年賀状] }
+    next: suzuki_addr
+
+  suzuki_addr:
+    type: line
+    speaker: suzuki
+    text: えっ、年賀状、くださるんですか！ うれしいです。僕、まだ一枚も書いていません……。住所は、あとでメールで送ります。
+    source: authored
+    hints:
+      ja: 鈴木さんはよろこんでいます。でも、鈴木さんは年賀状をまだ書いていません。住所はメールで送ります。
+      note: 「くださる」＝くれる（ていねいな言い方）。「まだ一枚も〜ていません」＝一つもしていない（まだ＋否定）。
+      en: Oh, you're sending me a New Year's card? I'm so happy. I haven't written a single one yet... I'll email you my address later.
+    teach: { grammar: [g-mada-te-inai] }
+    next: end
+
+  end:
+    type: end
