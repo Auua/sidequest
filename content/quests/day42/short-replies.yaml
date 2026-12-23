@@ -1,0 +1,293 @@
+# Day 42, 夜 at home (Sunday 10 January 2027): LINE with ハルト. His replies are oddly short, one or two words (f-m only;
+#   presentation: phone). Other profiles skip this slot (romance is f-m only).
+# Story ruling 6 (plan): the misunderstanding starts here. ハルト is tired and busy at work, NOT angry; nothing in this quest
+#   says he is angry, and nothing resolves it (day 43 continues). His lines stay neutral and short (うん、よかった／大丈夫？／
+#   そっか。気をつけて／ううん、大丈夫／おやすみ): he even asks 大丈夫？ about the finger. Only her worry (かな) imagines anger.
+# Canon before tonight: Sat 9 Jan she met ハルト's friends 大輔 (his university friend) and 彩 (大輔's girlfriend) at まるや at
+#   七時, and it went well (day41-friends; referred to lightly). Today: 佐藤さん's お汁粉 at lunch (day42-oshiruko) and the cut
+#   left index finger at 夕方, plasters from 佐藤さん (day42-cut-finger).
+# Flow: home (九時, after dinner) → first (choice, both fine: thanks for yesterday) → read (既読, but the reply comes thirty
+#   minutes later) → h_yesterday (うん。よかった。) → today_q (typed: today's news, casual: 今日、料理中に指を切ってしまった;
+#   the お汁粉 instead is correct too and branches to h_oshiruko) → h_finger (大丈夫？) → finger_reply (choice, both fine) →
+#   h_finger2 (そっか。気をつけて。) | h_oshiruko (いいな。) → worry (いつもなら長いのに; 怒ってるのかな; 何か言ったかな) → worry2
+#   (仕事が忙しいのかな) → choose (choice; sets short_replies; etiquette: a string of messages in a row → choose_again with
+#   the two remaining) → asked → h_asked (ううん、大丈夫。) → asked_after (本当かな) | waited → h_waited (おやすみ。) →
+#   waited_after (no sticker, though he always sends one: のに) → bed (明日になったら…かな) → end.
+# Grammar: new target g-kana (vault "普通形かな (itselle esitetty pohdinta)"): worry, worry2, asked_after, bed. Ruling 5: かな
+#   is also taught for all profiles in day42-cut-finger. Review: g-noni (worry いつもなら…のに, waited_after), g-te-shimau.
+# Carried over: 既読 (day 1), 返事, スタンプ, 指, 絆創膏 (day42-cut-finger), お汁粉 (day42-oshiruko), 佐藤さん.
+# Speech: ハルト casual male, here clipped (no 〜な／〜わ flourishes, no stickers); the player plain casual.
+# Etiquette point: sending a string of messages in a row (ねえ／なんで？／怒ってる？) to someone who is slow to reply can feel
+#   like pressure, especially if they are tired or busy; one gentle question is usually kinder (hedged; couples differ).
+# Relationships: none (nothing is resolved tonight). Reads: none.
+# Flags set: short_replies = asked (she asked if something was wrong) | waited (she left it and said goodnight). Day 43 reads
+#   it.
+# New canon (docs/canon.md "Day 42 short replies (f-m)").
+# validate warnings kept: "ハルト" (the partner's name; names have no JMdict entry), as in day26-thanks.
+#   Furigana is right (export).
+# Typed answers in full forms; the engine strips fillers and a final ね／よ and expands contractions (切っちゃった). A bare
+#   うん names nothing and is in no list.
+id: day42-short-replies
+title: 夜・短い返事
+review: ai-checked
+presentation: phone
+profiles: [f-m]
+start: home
+readings:
+  LINE: らいん          # as in day19-after
+  九時: くじ
+  三十分: さんじゅっぷん
+  大輔: だいすけ
+  彩: あや
+  お汁粉: おしるこ
+  絆創膏: ばんそうこう
+  既読: きどく
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  スタンプ: { id: 1070030, sense: 2 }  # LINE sticker, as in day19-after
+  怒る: { id: 1445690, sense: 1 }      # "to get angry"
+  電気: { id: 1443000, sense: 2 }      # 電気を消す: "(electric) light"
+  消す: { id: 1350110, sense: 2 }      # 電気を消す: "to turn off"
+  以上: { id: 1155120, sense: 2 }      # それ以上: "beyond, more than"
+  戻る: { id: 1535880, sense: 2 }      # いつものハルトに戻る: "to return, to go back"
+  既読: 2056830
+nodes:
+  home:
+    type: line
+    text: 日曜日の夜、九時。晩ごはんを食べて、少し落ち着いた。ハルトに、昨日のお礼と、今日のことをLINEしよう。
+    source: authored
+    hints:
+      ja: 夜です。ハルトに、昨日のことの「ありがとう」と、今日あったことを送ります。
+      note: 「落ち着く」＝さわがしくなくなって、しずかになる。「お礼」＝ありがとうの気持ちを伝えること。
+      en: Sunday night, nine o'clock. I've had dinner and settled down a bit. I'll LINE Haruto to thank him for yesterday and tell him about today.
+    teach: { words: [落ち着く, お礼] }
+    next: first
+
+  first:
+    type: choice
+    text: 何て送ろう？
+    source: authored
+    hints:
+      ja: 昨日は、ハルトの友だちの大輔さんと彩さんに会いました。楽しかったことを伝えましょう。
+      note: 「よろしく伝えて」＝その人に、わたしからのあいさつを言っておいて。
+      en: What should I send?
+    options:
+      - { text: 昨日はありがとう！ 大輔さんも彩さんも、すごくいい人たちだったね。, en: "Thanks for yesterday! Daisuke and Aya were both really lovely.", next: read }
+      - { text: 昨日は楽しかった！ 二人に、よろしく伝えてね。, en: "Yesterday was so much fun! Say hi to them both from me.", next: read }
+
+  read:
+    type: line
+    text: すぐに既読がついた。でも、返事が来たのは、三十分後だった。
+    source: authored
+    hints:
+      ja: ハルトはすぐにメッセージを読みました。でも、答えが来るまで、長くかかりました。
+      note: 「既読」＝相手がメッセージを読んだというしるし。「返事」＝答え。「〜後」＝〜たってから。
+      en: It's marked as read right away. But the reply only comes thirty minutes later.
+    teach: { words: [既読, 返事] }
+    next: h_yesterday
+
+  h_yesterday:
+    type: line
+    speaker: partner
+    text: うん。よかった。
+    source: authored
+    hints:
+      ja: ハルトの返事は、とても短いです。
+      note: 「よかった」＝（それを聞いて）安心した、うれしい。
+      en: Yeah. Good.
+    next: today_q
+
+  # Today's news, casual to ハルト (polite forms accepted too): the cut finger (料理中に／晩ごはんを作っていて + 指を切って
+  # しまった／切った, also 気をつけていたのに、…) → h_finger. The お汁粉 with 佐藤さん is just as natural and branches to
+  # h_oshiruko; both rejoin at worry. A bare うん／そう is in no list.
+  today_q:
+    type: input
+    text: 短いな……。まあ、いいか。今日のことも送ろう。
+    source: authored
+    hints:
+      ja: 今日あったことを、短く送りましょう。「今日、料理中に指を切ってしまった」「佐藤さんとお汁粉を食べた」
+      note: 「料理中に」＝料理をしている時に。「〜てしまった」＝しようと思わなかったことが起きた（話し言葉では「〜ちゃった」）。
+      en: That's short... Oh well. I'll tell him about today too.
+    accept:
+      - prefix: ['', 今日、, 実は、, 今日、実は, 料理中に, 今日、料理中に, 晩ごはんを作っていて、, 今日、晩ごはんを作っていて、, 料理をしていて、, 今日、料理をしていて、,
+          気をつけていたのに、, 今日、気をつけていたのに、]
+        core: [指を切ってしまった, 包丁で指を切ってしまった, 指を切った, 包丁で指を切った, ちょっと指を切ってしまった, 指を少し切ってしまった,
+          指を切ってしまったんだ, 指を切ってしまったの, 指を切ってしまいました, 指を切りました, 包丁で指を切ってしまいました,
+          指をちょっと切ってしまった, 指を少し切った, 指を切ってしまって, 指切ってしまった, 指切った, 包丁で指切ってしまった]
+    next: h_finger
+    branches:
+      - accept:
+          - prefix: ['', 今日、, 今日は, お昼に, 今日のお昼に, 今日、お昼に, 鏡開きで, 今日、鏡開きで]
+            core: [佐藤さんとお汁粉を食べた, 佐藤さんの家でお汁粉を食べた, 佐藤さんにお汁粉をもらった, お汁粉を食べた, 佐藤さんのお汁粉を食べた,
+              隣の佐藤さんとお汁粉を食べた, 佐藤さんと山口さんとお汁粉を食べた, お汁粉を食べました, 佐藤さんとお汁粉を食べました, 佐藤さんの家でお汁粉を食べました,
+              佐藤さんとお汁粉食べた, お汁粉食べた]
+        next: h_oshiruko
+
+  h_finger:
+    type: line
+    speaker: partner
+    text: 大丈夫？
+    source: authored
+    hints:
+      ja: ハルトは、指のことを心配しています。でも、返事はやっぱり短いです。
+      note: 「大丈夫？」＝問題はない？　心配している時の言葉。
+      en: You OK?
+    next: finger_reply
+
+  finger_reply:
+    type: choice
+    text: 心配してくれている……のかな。
+    source: authored
+    hints:
+      ja: 大丈夫だと答えましょう。
+      note: 「心配する」＝悪いことがないか、気にする。「〜てくれる」＝相手が自分のためにする。
+      en: He's worried about me... I think?
+    teach: { words: [心配], grammar: [g-kana] }
+    options:
+      - { text: うん、大丈夫。佐藤さんに絆創膏をもらったから。, en: "Yeah, I'm fine. Sato gave me some plasters.", next: h_finger2 }
+      - { text: ちょっと痛いけど、大丈夫！ もう血も止まったよ。, en: "It stings a bit, but I'm fine! It's stopped bleeding now.", next: h_finger2 }
+
+  h_finger2:
+    type: line
+    speaker: partner
+    text: そっか。気をつけて。
+    source: authored
+    hints:
+      ja: ハルトは「わかった、注意してね」と、短く言っています。
+      note: 「そっか」＝「そうか」の話し言葉。「気をつけて」＝あぶないことがないように、注意して。
+      en: I see. Be careful.
+    next: worry
+
+  h_oshiruko:
+    type: line
+    speaker: partner
+    text: いいな。
+    source: authored
+    hints:
+      ja: ハルトの返事は、一言だけです。
+      note: 「いいな」＝うらやましい、自分もしたい。
+      en: Nice.
+    next: worry
+
+  worry:
+    type: line
+    text: いつもなら、もっと長い返事が来るのに。スタンプもない。……怒ってるのかな。昨日、何か悪いことを言ったかな。
+    source: authored
+    hints:
+      ja: いつものハルトは、長いメッセージとスタンプを送ってきます。今日は違います。怒っているかもしれないと、心配しています。
+      note: 「〜のに」＝〜けれど（思っていたことと違って、残念な気持ち）。「〜のかな」＝理由やようすを、自分に聞く言い方。「怒る」＝いやなことがあって、気持ちが強く悪くなる。
+      en: Usually his replies are much longer. No sticker, either. ...Is he angry, I wonder? Did I say something wrong yesterday?
+    teach: { words: [いつも, スタンプ, 怒る, 悪い], grammar: [g-kana, g-noni] }
+    next: worry2
+
+  worry2:
+    type: line
+    text: それとも、仕事が忙しいのかな。明日は月曜日だし、疲れているだけかもしれない。
+    source: authored
+    hints:
+      ja: もしかしたら、仕事でつかれているだけかもしれません。
+      note: 「それとも」＝そうではなくて、もしかしたら。「〜だけかもしれない」＝それだけのことかもしれない。
+      en: Or maybe he's busy with work? It's Monday tomorrow. Maybe he's just tired.
+    teach: { words: [それとも, 忙しい, 疲れる], grammar: [g-kana] }
+    next: choose
+
+  choose:
+    type: choice
+    text: どうしよう。
+    source: authored
+    hints:
+      ja: 何かあったか聞くか、今日はそのままにするか、決めましょう。
+      note: 「何かあった？」＝何か問題があった？　やさしく聞く言い方。
+      en: What should I do?
+    options:
+      - text: 何かあった？ 疲れてるなら、無理しないでね。
+        en: "Did something happen? If you're tired, don't push yourself."
+        next: h_asked
+        effects: { flags: { short_replies: asked } }
+      - text: 今日はもう、そっとしておこう。「おやすみ。また明日ね」とだけ送る。
+        en: "I'll leave it for tonight and just send: 'Night. Talk tomorrow.'"
+        next: h_waited
+        effects: { flags: { short_replies: waited } }
+      - text: 「ねえ」「なんでそんなに短いの？」「怒ってる？」と、続けて三つ送る。
+        en: "Send three in a row: 'Hey', 'Why so short?', 'Are you angry?'"
+        next: choose_again
+        etiquette:
+          ja: 返事が遅い相手に、メッセージを続けていくつも送ると、相手はせかされているように感じることがあります。疲れている時や、忙しい時は、特にそうです。聞くなら、一回、やさしく聞くほうがいいことが多いです（カップルによって違います）。
+          en: Sending several messages in a row to someone who is slow to reply can make them feel pressured, especially when they are tired or busy. If you ask, one gentle question is usually kinder (couples differ).
+
+  # After the slip: only the two remaining options (nothing was sent).
+  choose_again:
+    type: choice
+    text: ……送る前に、手が止まった。続けて送るのは、やめておこう。
+    source: authored
+    hints:
+      ja: たくさん送らないで、やさしく一回聞くか、今日はそのままにしましょう。
+      note: 「続けて」＝あいだを空けないで、何回も。「やめておく」＝しないことにする。
+      en: ...My thumb stops before I send them. I won't fire off a string of messages.
+    options:
+      - text: 何かあった？ 疲れてるなら、無理しないでね。
+        en: "Did something happen? If you're tired, don't push yourself."
+        next: h_asked
+        effects: { flags: { short_replies: asked } }
+      - text: 今日はもう、そっとしておこう。「おやすみ。また明日ね」とだけ送る。
+        en: "I'll leave it for tonight and just send: 'Night. Talk tomorrow.'"
+        next: h_waited
+        effects: { flags: { short_replies: waited } }
+
+  h_asked:
+    type: line
+    speaker: partner
+    text: ううん、大丈夫。
+    source: authored
+    hints:
+      ja: ハルトは「何もない、問題ない」と、短く答えました。
+      note: 「ううん」＝「いいえ」のくだけた言い方。短い返事ですが、怒っているわけではありません。
+      en: No, I'm fine.
+    next: asked_after
+
+  asked_after:
+    type: line
+    text: 「大丈夫」って言うけど……本当かな。それ以上は、何も来なかった。
+    source: authored
+    hints:
+      ja: ハルトは大丈夫と言いましたが、ほんとうかどうか、わかりません。そのあと、メッセージはありません。
+      note: 「本当かな」＝本当かどうか、自分に聞く言い方（名詞のあとは「だ」なしで「かな」）。「それ以上」＝それより多く。
+      en: '"Fine," he says... but is he really? Nothing else comes.'
+    teach: { words: [本当, 以上], grammar: [g-kana] }
+    next: bed
+
+  h_waited:
+    type: line
+    speaker: partner
+    text: おやすみ。
+    source: authored
+    hints:
+      ja: ハルトの返事は、「おやすみ」だけです。
+      note: 「おやすみ」＝寝る前のあいさつ（「おやすみなさい」の短い言い方）。
+      en: Night.
+    next: waited_after
+
+  waited_after:
+    type: line
+    text: いつもは「おやすみ」のあとに、犬のスタンプが来るのに。今日は、それだけだった。
+    source: authored
+    hints:
+      ja: いつもは、犬の絵のスタンプもいっしょに来ます。今日は来ませんでした。
+      note: 「〜のに」＝〜けれど（いつもと違って、残念な気持ち）。「それだけ」＝ほかには何もない。
+      en: Usually a dog sticker comes after his "night." Tonight, that was all.
+    teach: { words: [犬, スタンプ], grammar: [g-noni] }
+    next: bed
+
+  bed:
+    type: line
+    text: スマホを置いて、電気を消した。でも、なかなか眠れない。明日になったら、いつものハルトに戻っているかな。
+    source: authored
+    hints:
+      ja: 寝ようとしましたが、ハルトのことが気になって、ねむれません。明日は、いつものハルトだといいなと思っています。
+      note: 「なかなか〜ない」＝なかなかできない、思ったより時間がかかる。「戻る」＝前と同じになる。「〜かな」＝自分に聞く言い方。
+      en: I put my phone down and turn off the light. But I just can't get to sleep. Will he be back to his usual self tomorrow, I wonder?
+    teach: { words: [電気, 消す, 戻る], grammar: [g-kana] }
+    next: done
+
+  done:
+    type: end
