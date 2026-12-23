@@ -1,0 +1,546 @@
+# Day 29, 昼 to 夕方 at the office (Monday 28 December, 仕事納め; the morning news: 仕事納め at many companies). The
+# last work day of the year, one long quest. After the morning's tidying, the office phone rings at about 12時40分: 部長
+# is in the meeting room and 田中先輩 is still at lunch, so she answers. The caller is 小林さん (character `client`) of
+# 大川商事, a client (取引先), with his year-end greeting for 部長.
+# Flow: answering the company phone (choice, etiquette): お電話ありがとうございます／はい + the company name
+#   (青葉システムでございます) are right; もしもし、どちら様でしょうか is the slip, and pickup_again offers only the two good
+#   options. 小林さん greets her (お世話になっております、…小林でございます、年末のご挨拶で…) → greet_back (typed: いつも
+#   お世話になっております; the year-end お世話になりました forms and 少々お待ちください are accepted too). She puts him on hold
+#   (少々お待ちください); 部長 signals "later" from the meeting room. Telling the client 部長 can't come (choice, etiquette):
+#   山本は、ただいま会議中でございます is right; 山本部長は…会議中でいらっしゃいます (title and 尊敬語 for her own boss, to
+#   an outsider) is the slip, and tell_again offers only the two good options. 小林さん leaves a message (さようでございますか,
+#   …とお伝えください; the first meeting's 日程 next year: ご連絡いたします) → confirm_name (typed, the よろしいでしょうか
+#   target: 大川商事の小林様でよろしいでしょうか; a plain かしこまりました／申し伝えます without the name is correct and
+#   branches to confirm_side, where she adds the check). His goodbye (良いお年をお迎えください) → say_bye (typed: 良いお年を
+#   ／良いお年をお迎えください, with or without 失礼いたします; a bare 失礼いたします is accepted too: it ends a call
+#   politely). The message memo (document). 部長 comes out (typed tell_buchou: who called and what he said, with
+#   と言っていました／とおっしゃっていました as a review point); he plans to visit 大川商事 with a New Year greeting.
+#   夕方: to 田中先輩 (typed to_tanaka: 一年間お世話になりました; a bare お疲れ様でした／良いお年を／来年もよろしくお願いします
+#   branches to tanaka_otsukare, where she says it first), 鈴木さん (his thanks; her reply is a choice, both fine),
+#   中村さん (the birthday scarf), 部長's closing words to the team (ご協力いただいて, ご家族, お過ごしください, 良いお年を
+#   お迎えください), her thanks to 部長 (typed to_buchou), and the close.
+# Grammar (docs/superpowers/specs/2026-12-19-grammar-coverage-map.md rows for day 29, all three status new):
+#   g-o-kudasai (new note, vault "お～ください (kunnioittava pyynto)"): hold, client_msg, client_bye, buchou_speech.
+#   g-go-kango (new note, vault "ご～ (kunnioittava etuliite, kango)"): client_hello (ご挨拶), client_more (ご連絡),
+#     suzuki (ご指導), buchou_speech (ご家族).
+#   g-gozaimasu (new note, vault "丁寧語 (ございます・でございます・よろしいでしょうか)"): pickup (her company greeting),
+#     client_hello, client_msg (さようでございます), confirm_side (よろしいでしょうか), client_bye.
+#   Review: g-go-itadaku (buchou_speech: ご協力いただいて), g-to-itte-imashita (buchou_reply, after her relay).
+# Carried over: 挨拶 (day16-speech-ask, the "greeting" sense here), 打ち合わせ, 指導 (指導係, day9), 片付ける (day27),
+#   乾杯 (day19), 障害 (day15), the 手順書 page (day17), the scarf (day18), 年末 (news).
+# Registers: 小林さん business keigo (でございます, いたします, お～ください); the player on the phone: business keigo
+#   (でございます, 申し訳ございません, よろしいでしょうか; her own boss is 山本, with no title or 尊敬語); 部長 plain and
+#   kind to her, formal-polite in his closing words to the team; 田中先輩 casual-polite; 鈴木さん polite and earnest;
+#   中村さん casual-polite.
+# Reads: none. Flags later quests may read: none new.
+# New canon (docs/canon.md): her company is 青葉システム; the client 大川商事's 小林さん called at about 12時40分 with
+#   his year-end greeting; the first meeting with 大川商事 next year: 小林さん will call with dates after New Year;
+#   部長 plans a New Year visit to 大川商事 (ご挨拶に伺う).
+# Etiquette points: (1) on a company phone people usually give the company name first rather than もしもし, and ask
+#   the caller's name only if they don't give it (hedged); (2) to someone outside the company, your own boss is
+#   called by surname only (山本 or 部長の山本), without さん／部長 or 尊敬語 such as いらっしゃる (hedged: the usual rule
+#   in business).
+# validate warnings kept: see the comments by readings: (merged words with no JMdict headword carry an authored gloss
+#   only when they are taught).
+id: day29-shigoto-osame
+title: 仕事納め
+review: unreviewed
+start: open
+readings:
+  仕事納め: しごとおさめ
+  青葉: あおば
+  大川: おおかわ
+  小林: こばやし
+  山本: やまもと
+  鈴木: すずき
+  中村: なかむら
+  田中: たなか
+  少々: しょうしょう
+  会議中: かいぎちゅう
+  短い間: みじかいあいだ   # まが otherwise; not taught (no JMdict headword)
+  一年間: いちねんかん
+  年末年始: ねんまつねんし
+  年明け: としあけ
+  良いお年を: よいおとしを   # one JMdict entry (the year-end greeting)
+  取引先: とりひきさき
+  念のため: ねんのため
+  こちらこそ: こちらこそ
+  お待ち: { reading: おまち, base: 待つ }
+  お伝え: { reading: おつたえ, base: 伝える }
+  お過ごし: { reading: おすごし, base: 過ごす }
+  お迎え: { reading: おむかえ, base: 迎える, baseReading: むかえる }
+  12月28日: じゅうにがつにじゅうはちにち
+  12時40分: じゅうにじよんじゅっぷん
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  挨拶: { id: 1151120, sense: 1 }   # 年末のご挨拶: "greeting; greetings" (day16 pinned sense 2, "speech")
+  迎える: { id: 1253190, sense: 4 }   # 良いお年をお迎えください: "to reach (a time); to enter (a new year)", not "to go out to meet"
+  少々: { id: 1594930, sense: 2 }     # 少々お待ちください: "a moment", not "a little (amount)"
+  年明け: 1469220                     # としあけ "early in the New Year", not ねんあけ "end of a term of service"
+  伝言: 1582180                       # でんごん, not the rare つてこと entry
+  改めて: { id: 1200740, sense: 1 }   # 改めてご連絡いたします: "another time; again"
+  伺う: { id: 1305700, sense: 1 }     # ご挨拶に伺う: "to call on; to visit"
+nodes:
+  open:
+    type: line
+    text: 今日は仕事納めだ。午前中に机の周りを片付けて、昼休みから戻ると、電話が鳴った。部長は会議室で打ち合わせをしていて、田中先輩はまだお昼から戻っていない。私が出よう。
+    source: authored
+    hints:
+      ja: 今日は、今年最後の仕事の日です。会社の電話が鳴りました。部長も田中さんもいないので、私が電話をとります。
+      note: 「仕事納め」＝その年の最後の仕事の日。「鳴る」＝電話やベルが音を出す。「打ち合わせ」＝仕事のことを前もって話し合うこと。「電話に出る」＝電話をとって話す。
+      en: Today is the last work day of the year. I tidied up around my desk in the morning, and when I got back from lunch the phone was ringing. The department head is in a meeting in the meeting room, and Tanaka-san isn't back from lunch yet. I'll get it.
+    teach: { words: [仕事納め, 打ち合わせ] }
+    next: pickup
+
+  pickup:
+    type: choice
+    text: 会社の電話だ。最初に、何と言おう？
+    source: authored
+    hints:
+      ja: 会社にかかってきた電話です。お客様かもしれません。最初に会社の名前を言いましょう。
+      note: 「お電話ありがとうございます」＝電話をくれた人へのお礼。「でございます」＝「です」のとてもていねいな言い方。
+      en: It's the company phone. What should I say first?
+    teach: { grammar: [g-gozaimasu] }
+    options:
+      - text: お電話ありがとうございます。青葉システムでございます。
+        en: Thank you for calling. Aoba Systems, how may I help you?
+        next: client_hello
+      - text: はい、青葉システムでございます。
+        en: Hello, Aoba Systems.
+        next: client_hello
+      - text: もしもし。どちら様でしょうか。
+        en: Hello? May I ask who's calling?
+        next: pickup_again
+        etiquette:
+          ja: 会社の電話では、「もしもし」と言わないで、最初に会社の名前を言うことが多いようです。かけてきた人はたいてい自分から名乗るので、名前は、相手が言わなかった時に「失礼ですが、どちら様でしょうか」と聞けば大丈夫です。
+          en: On a company phone, people usually give the company name first instead of saying もしもし. Callers normally say who they are, so you only need to ask (失礼ですが、どちら様でしょうか) if they don't.
+
+  pickup_again:
+    type: choice
+    text: ……あ、会社の電話だから、まず会社の名前を言おう。
+    source: authored
+    hints:
+      ja: 会社の電話では、最初に会社の名前を言います。
+      note: 「まず」＝はじめに。
+      en: "...Ah, it's the company phone, so I should give the company name first."
+    options:
+      - { text: 失礼いたしました。お電話ありがとうございます。青葉システムでございます。, en: "Excuse me. Thank you for calling, Aoba Systems.", next: client_hello }
+      - { text: 失礼いたしました。青葉システムでございます。, en: "Excuse me. Aoba Systems.", next: client_hello }
+
+  client_hello:
+    type: line
+    speaker: client
+    text: お世話になっております。大川商事の小林でございます。年末のご挨拶でお電話いたしました。山本部長はいらっしゃいますか。
+    source: authored
+    hints:
+      ja: 取引先の会社の小林さんです。年末のあいさつのために電話をしました。山本部長と話したいです。
+      note: 「お世話になっております」＝仕事の相手へのいつものあいさつ。「ご挨拶」＝「挨拶」のていねいな言い方（ご＋漢語）。「いらっしゃいますか」＝「いますか」の尊敬語。
+      en: Thank you for your continued support. This is Kobayashi from Ōkawa Trading. I'm calling with our year-end greetings. Is Mr Yamamoto, the department head, available?
+    teach: { words: [挨拶], grammar: [g-go-kango, g-gozaimasu] }
+    next: greet_back
+
+  # Her reply to お世話になっております: the same greeting back (いつも／こちらこそ／大変 + お世話になっております), or the
+  # year-end form (今年も（大変）お世話になりました), or with お電話ありがとうございます. Going straight to 少々お待ちください
+  # (with or without the greeting) is accepted too: the next line is her putting him on hold. A bare はい answers nothing:
+  # no list.
+  greet_back:
+    type: input
+    text: 小林さんに、あいさつを返そう。
+    source: authored
+    hints:
+      ja: 相手が「お世話になっております」と言いました。同じあいさつを返しましょう。「いつもお世話になっております」。
+      note: 仕事の電話では、相手が「お世話になっております」と言ったら、こちらも「いつもお世話になっております」「こちらこそお世話になっております」と返します。
+      en: I'll return Kobayashi-san's greeting.
+    accept:
+      - prefix: ['', はい、, こちらこそ、, 小林様、, お電話ありがとうございます。, 大川商事様、, 小林様、お電話ありがとうございます。]
+        core: [いつもお世話になっております, お世話になっております, いつも大変お世話になっております, 大変お世話になっております, こちらこそお世話になっております, いつもお世話になっています,
+          お世話になっています, こちらこそいつもお世話になっております, お世話になります, いつもお世話になっております。少々お待ちください, お世話になっております。少々お待ちください,
+          いつもお世話になっております。少々お待ちくださいませ, いつもお世話になっております。ただいま確認いたしますので、少々お待ちください]
+      - prefix: ['', はい、, こちらこそ、, 小林様、]
+        core: [今年もお世話になりました, 今年も大変お世話になりました, 今年は大変お世話になりました, 今年一年お世話になりました, 今年一年大変お世話になりました, 今年も一年お世話になりました,
+          今年も一年間お世話になりました, 一年間お世話になりました, 一年間大変お世話になりました, 大変お世話になりました, お世話になりました, 今年も大変お世話になりました。少々お待ちください,
+          今年もお世話になりました。少々お待ちください]
+      - 少々お待ちください
+      - 少々お待ちくださいませ
+      - ただいま確認いたしますので、少々お待ちください
+      - お電話ありがとうございます。少々お待ちください
+    next: hold
+
+  hold:
+    type: line
+    text: 「少々お待ちください」と言って、電話を保留にした。会議室をのぞくと、部長はまだ打ち合わせの途中で、手で「あとで」と合図された。
+    source: authored
+    hints:
+      ja: 電話を待たせて、部長のところに行きました。でも部長は忙しくて、「今は出られない、あとで」と手で伝えました。
+      note: 「少々」＝少し（ていねいな言い方）。「お待ちください」＝「待ってください」のていねいな言い方（お＋ます形＋ください）。「保留」＝電話を切らないで、待ってもらうこと。「合図」＝手や目で、言葉を使わずに伝えること。
+      en: 'I said "One moment, please" and put the call on hold. When I looked into the meeting room, the department head was still in his meeting, and he signalled with his hand: "later".'
+    teach: { words: [少々, 保留], grammar: [g-o-kudasai] }
+    next: tell_out
+
+  tell_out:
+    type: choice
+    text: 電話に戻ろう。部長が出られないことを、取引先の小林さんに伝えなければ。
+    source: authored
+    hints:
+      ja: 部長は今、電話に出られません。それを取引先の人に、ていねいに言いましょう。
+      note: 「申し訳ございません」＝「すみません」のとてもていねいな言い方。「ただいま」＝今（ていねいな言い方）。「取引先」＝いっしょに仕事をしている、ほかの会社。
+      en: I'll go back to the phone. I have to tell Kobayashi-san, from our client company, that the department head can't come to the phone.
+    teach: { words: [取引先] }
+    options:
+      - text: お待たせいたしました。申し訳ございません、山本は、ただいま会議中でございます。
+        en: Sorry to keep you waiting. I'm very sorry, Yamamoto is in a meeting at the moment.
+        next: client_msg
+      - text: お待たせいたしました。申し訳ございません、山本部長は、ただいま会議中でいらっしゃいます。
+        en: Sorry to keep you waiting. I'm very sorry, Mr Yamamoto, our department head, is in a meeting at the moment.
+        next: tell_again
+        etiquette:
+          ja: ほかの会社の人と話す時は、自分の会社の人のことは、上司でも「山本」と名字だけで言い、「いらっしゃる」のような尊敬語も使わないのが、ふつうのビジネスのルールです。役職を言いたい時は「部長の山本」と言います。
+          en: Talking to someone from another company, the usual business rule is to call your own colleagues, even your boss, by surname alone (山本) and not to use honorific verbs like いらっしゃる for them. To give the title, say 部長の山本.
+      - text: お待たせいたしました。申し訳ございません、部長の山本は、ただいま席を外しております。
+        en: Sorry to keep you waiting. I'm very sorry, Yamamoto, our department head, is away from his desk at the moment.
+        next: client_msg
+
+  tell_again:
+    type: choice
+    text: ……あ、取引先の人には、自分の会社の部長は「山本」と言うんだった。言い直そう。
+    source: authored
+    hints:
+      ja: ほかの会社の人には、自分の会社の人を高めて言いません。「山本は」と言い直しましょう。
+      note: 「取引先」＝いっしょに仕事をしている、ほかの会社。「言い直す」＝もう一度、正しく言う。
+      en: "...Ah, to a client, I should call my own department head just 'Yamamoto'. I'll say it again."
+    options:
+      - { text: 失礼いたしました。山本は、ただいま会議中でございます。, en: "Excuse me. Yamamoto is in a meeting at the moment.", next: client_msg }
+      - { text: 失礼いたしました。部長の山本は、ただいま席を外しております。, en: "Excuse me. Yamamoto, our department head, is away from his desk at the moment.", next: client_msg }
+
+  client_msg:
+    type: line
+    speaker: client
+    text: さようでございますか。では、山本部長に、今年一年大変お世話になりました、来年もどうぞよろしくお願いいたします、とお伝えください。
+    source: authored
+    hints:
+      ja: 小林さんは、部長への伝言を頼みました。「今年はありがとうございました。来年もよろしくお願いします」と部長に言ってほしいです。
+      note: 「さようでございますか」＝「そうですか」のとてもていねいな言い方。「お伝えください」＝「伝えてください」のていねいな言い方（お＋ます形＋ください）。
+      en: I see. Then please tell Mr Yamamoto that we're very grateful for all his help this year, and that we look forward to working with him next year too.
+    teach: { grammar: [g-gozaimasu, g-o-kudasai] }
+    next: client_more
+
+  client_more:
+    type: line
+    speaker: client
+    text: それから、来年最初の打ち合わせの日程は、年明けに改めてこちらからご連絡いたします。
+    source: authored
+    hints:
+      ja: 来年の最初の打ち合わせの日は、まだ決まっていません。お正月が終わったら、小林さんがまた連絡します。
+      note: 「日程」＝何日の何時にするかという予定。「年明け」＝新しい年が始まってすぐのころ。「改めて」＝もう一度、別の時に。「ご連絡いたします」＝「連絡します」の謙譲語（ご＋漢語＋いたす）。
+      en: Also, about the date for our first meeting next year, I'll get in touch again after New Year.
+    teach: { words: [日程, 年明け, 改めて], grammar: [g-go-kango] }
+    next: confirm_name
+
+  # The よろしいでしょうか target: (opener) × (大川商事の)小林様でよろしいでしょうか, or the same check with ですね／
+  # でございますね／でいらっしゃいますね／でお間違いないでしょうか; さん for 様 is accepted (common in speech). Asking for
+  # the name again (恐れ入りますが、もう一度お名前をお願いできますか) is accepted too: client_bye repeats it. Taking the message
+  # without checking the name (かしこまりました, 承知いたしました, 山本に申し伝えます, 確かに承りました) is correct and branches
+  # to confirm_side, where she checks it anyway. 了解しました is in that branch too (correct, if a little casual for a
+  # client). A bare はい answers nothing: no list.
+  confirm_name:
+    type: input
+    text: 伝言をメモに書いた。念のため、相手の名前を確認しよう。
+    source: authored
+    hints:
+      ja: 伝言を受けた時は、相手の会社と名前を確認します。「大川商事の小林様でよろしいでしょうか」と聞きましょう。
+      note: 「念のため」＝まちがいがないように、もう一度。「〜でよろしいでしょうか」＝「〜でいいですか」のとてもていねいな言い方。ほかの会社の人には「様」をつけます。
+      en: I wrote the message on a memo. Just to be safe, I'll check the caller's name.
+    accept:
+      - prefix: ['', はい、, 念のため、, かしこまりました。, かしこまりました。念のため、, 承知いたしました。, 承知いたしました。念のため、, 承知しました。, 確認いたします。, 確かに承りました。,
+          山本に申し伝えます。, かしこまりました。山本に申し伝えます。, 承知いたしました。山本に申し伝えます。, かしこまりました。山本に伝えておきます。, 恐れ入りますが、, 失礼ですが、]
+        core: [大川商事の小林様でよろしいでしょうか, 小林様でよろしいでしょうか, 大川商事の小林様でよろしいですか, 小林様でよろしいですか, 大川商事の小林さんでよろしいでしょうか,
+          小林さんでよろしいでしょうか, 大川商事の小林様ですね, 小林様ですね, 大川商事の小林様でございますね, 小林様でございますね, 大川商事の小林様でいらっしゃいますね, 小林様でいらっしゃいますね,
+          大川商事の小林様でいらっしゃいますか, 大川商事の小林様で間違いないでしょうか, 大川商事の小林様でお間違いないでしょうか, 小林様でお間違いないでしょうか, 大川商事の小林様でお間違いございませんか,
+          大川商事の小林様でございますか, 大川商事様の小林様でよろしいでしょうか, 大川商事の小林さんですね]
+      - prefix: ['', 恐れ入りますが、, 失礼ですが、, 念のため、, 恐れ入りますが、念のため、]
+        core: [もう一度お名前をお願いできますか, もう一度お名前をお願いできますでしょうか, もう一度お名前をお伺いしてもよろしいでしょうか, お名前をもう一度お願いします,
+          もう一度お名前を伺ってもよろしいでしょうか, お名前をもう一度お聞きしてもよろしいでしょうか, お名前をお伺いしてもよろしいでしょうか, お名前を伺ってもよろしいですか]
+    next: client_bye
+    branches:
+      - accept:
+          - prefix: ['', はい、]
+            core: [かしこまりました, 承知いたしました, 承知しました, 了解しました, 了解いたしました, 確かに承りました, 承りました, 山本に申し伝えます, 山本に伝えます, 山本に伝えておきます,
+              申し伝えます, 伝えておきます, お伝えします, お伝えいたします, かしこまりました。山本に申し伝えます, 承知いたしました。山本に申し伝えます, かしこまりました。山本に伝えます,
+              承知いたしました。山本に伝えます, かしこまりました。山本に伝えておきます, かしこまりました。申し伝えます, 承知いたしました。申し伝えます, かしこまりました。お伝えします,
+              かしこまりました。確かに承りました, 承知しました。山本に伝えます]
+        next: confirm_side
+
+  confirm_side:
+    type: line
+    text: ……念のため、名前も確認しておこう。「失礼ですが、大川商事の小林様でよろしいでしょうか」
+    source: authored
+    hints:
+      ja: 伝言を受けた時は、相手の名前も確かめておくと安心です。
+      note: 「念のため」＝まちがいがないように。「〜でよろしいでしょうか」＝「〜でいいですか」のとてもていねいな言い方。
+      en: "...Just to be safe, I'll check his name too. \"Excuse me, but am I right that it's Mr Kobayashi of Ōkawa Trading?\""
+    teach: { words: [念のため], grammar: [g-gozaimasu] }
+    next: client_bye
+
+  client_bye:
+    type: line
+    speaker: client
+    text: はい、大川商事の小林でございます。よろしくお願いいたします。では、どうぞ良いお年をお迎えください。
+    source: authored
+    hints:
+      ja: 小林さんは、名前をもう一度言いました。最後に、年末のあいさつをしました。
+      note: 「良いお年をお迎えください」＝年末のあいさつ。「良い新年になりますように」という気持ち。短く「良いお年を」とも言います。「お迎えください」＝「迎えてください」のていねいな言い方。
+      en: Yes, Kobayashi of Ōkawa Trading. Thank you very much. Well then, I wish you a happy New Year.
+    teach: { words: [良いお年を, 迎える], grammar: [g-o-kudasai, g-gozaimasu] }
+    next: say_bye
+
+  # The year-end goodbye: (ありがとうございます／こちらこそ) × (小林様も) × (どうぞ) 良いお年を／良いお年をお迎えください,
+  # with or without 失礼いたします after it, and with the year's thanks in front. A bare 失礼いたします／失礼します (with or
+  # without ありがとうございました) ends a business call politely: accepted too (the hints steer to 良いお年を). A bare はい
+  # answers nothing: no list.
+  say_bye:
+    type: input
+    text: 電話を切る前に、年末のあいさつを返そう。
+    source: authored
+    hints:
+      ja: 相手が「良いお年を」と言いました。こちらも「良いお年を」「良いお年をお迎えください」と返しましょう。
+      note: 「良いお年を」は、年末に、その年にもう会わない人に言うあいさつです。お客様には「良いお年をお迎えください」がていねいです。
+      en: Before I hang up, I'll return the year-end greeting.
+    accept:
+      - prefix: ['', ありがとうございます。, ありがとうございました。, こちらこそ、, 小林様も, 小林様もどうぞ, どうぞ, ありがとうございます。小林様も, ありがとうございます。小林様もどうぞ,
+          ありがとうございます。どうぞ, こちらこそ、小林様も, こちらこそ、小林様もどうぞ, 恐れ入ります。, 恐れ入ります。小林様もどうぞ, 小林さんも, ありがとうございます。小林さんも]
+        core: [良いお年を, 良いお年をお迎えください, 良いお年を。失礼いたします, 良いお年をお迎えください。失礼いたします, 良いお年を。失礼します, 良いお年をお迎えください。失礼します,
+          良いお年をお迎えくださいませ]
+      - prefix: ['', 今年も大変お世話になりました。, 今年もお世話になりました。, 今年一年大変お世話になりました。, こちらこそ、今年も大変お世話になりました。, 来年もよろしくお願いいたします。,
+          今年も大変お世話になりました。来年もよろしくお願いいたします。, こちらこそ、来年もよろしくお願いいたします。]
+        core: [良いお年を, 良いお年をお迎えください, 良いお年をお迎えください。失礼いたします, 良いお年を。失礼いたします, どうぞ良いお年をお迎えください, 小林様も良いお年をお迎えください,
+          小林様もどうぞ良いお年をお迎えください]
+      - prefix: ['', ありがとうございます。, ありがとうございました。, お電話ありがとうございました。, 確かに承りました。]
+        core: [失礼いたします, 失礼します]
+    next: memo
+
+  memo:
+    type: line
+    style: document
+    text: |-
+      【伝言メモ】山本部長へ
+      12月28日 12時40分　大川商事の小林様よりお電話がありました。
+      「今年一年大変お世話になりました。来年もどうぞよろしくお願いいたします」とのことです。
+      来年最初の打ち合わせの日程は、年明けに小林様からご連絡があるそうです。
+      受けた人：{player}
+    source: authored
+    hints:
+      ja: 部長のために書いた伝言のメモです。だれから、いつ、何の電話があったかを書きました。
+      note: 「伝言」＝その人がいない時に、ほかの人にたのんで伝えてもらう言葉。「〜とのことです」＝〜と言っていました（書く時の言い方）。
+      en: "[Message] For Yamamoto-buchō. 28 Dec, 12:40: a call from Mr Kobayashi of Ōkawa Trading. He said: \"Thank you very much for all your help this year. We look forward to working with you next year too.\" He will be in touch after New Year about the date of the first meeting next year. Taken by: me."
+    teach: { words: [伝言] }
+    next: buchou_back
+
+  # Who called and what he said: (大川商事の／取引先の) 小林さん／小林様から + です／でした／a short summary, or the relay with
+  # と言っていました／とおっしゃっていました (review point, g-to-itte-imashita). 部長 is her own boss and 小林さん an outsider, so
+  # 小林さん (or 様) is right either way. A bare はい or 電話がありました without the caller answers nothing: no list.
+  buchou_back:
+    type: input
+    speaker: yamamoto
+    text: ごめん、さっきは出られなくて。今の電話、誰からだった？
+    source: authored
+    hints:
+      ja: 部長が、だれからの電話か聞いています。「大川商事の小林さんからです」と答えましょう。小林さんが言ったことも伝えられます（〜とおっしゃっていました）。
+      note: 「〜からです」＝電話をかけた人を言う。ほかの人が言ったことを伝える時は「〜と言っていました」、目上の人の言葉なら「〜とおっしゃっていました」。
+      en: Sorry I couldn't take it just now. Who was that on the phone?
+    accept:
+      - prefix: [大川商事の小林さんから, 大川商事の小林様から, 小林さんから, 小林様から, 取引先の小林さんから, 取引先の大川商事の小林さんから, 大川商事の小林さんからで, 小林さんからで]
+        core: [です, でした, 、年末のご挨拶のお電話でした, 、年末のご挨拶でした, 、年末の挨拶でした, 、年末のご挨拶の電話でした, 、ご挨拶のお電話でした, 、年末のご挨拶です, 、年末の挨拶の電話でした,
+          、伝言があります, 、伝言をお預かりしました, 、伝言を預かりました, 、メモを書いておきました]
+      - prefix: [小林さんが、, 大川商事の小林さんが、, 小林様が、, 大川商事の小林様が、, 大川商事の小林さんから電話があって、, 小林さんから電話があって、, 小林さんからお電話があって、, 大川商事の小林さんからお電話があって、,
+          大川商事の小林さんからで、, 小林さんからで、]
+        core: [来年もよろしくお願いしますとおっしゃっていました, 来年もよろしくお願いしますと言っていました, 来年もよろしくお願いいたしますとおっしゃっていました,
+          今年一年お世話になりました、来年もよろしくお願いしますとおっしゃっていました, 今年一年お世話になりました、来年もよろしくお願いしますと言っていました,
+          今年もお世話になりました、来年もよろしくお願いしますとおっしゃっていました, 今年もお世話になりましたと言っていました, 今年もお世話になりましたとおっしゃっていました,
+          お世話になりましたとおっしゃっていました, お世話になりましたと言っていました, よろしくとおっしゃっていました, よろしくと言っていました, よろしくお伝えくださいとおっしゃっていました,
+          よろしくお伝えくださいと言っていました, 年末のご挨拶でした, 年明けに打ち合わせの日程を連絡するとおっしゃっていました, 年明けに打ち合わせの日程を連絡すると言っていました,
+          来年もよろしくお願いしますって言っていました, 来年もよろしくお願いしますっておっしゃっていました, よろしくって言っていました, よろしくっておっしゃっていました,
+          お世話になりましたって言っていました, 今年一年お世話になりました、来年もよろしくお願いしますって言っていました]
+    next: buchou_reply
+
+  buchou_reply:
+    type: line
+    speaker: yamamoto
+    text: そうか、小林さんが、わざわざ。……来年もよろしく、と言っていたんだね。メモ、ありがとう。年明けには、こちらからもご挨拶に伺わないとね。
+    source: authored
+    hints:
+      ja: 部長は、小林さんの伝言を聞いて喜んでいます。お正月のあと、部長も小林さんの会社にあいさつに行くつもりです。
+      note: 「わざわざ」＝しなくてもいいのに、相手のために特に（ここでは、小林さんがわざわざ電話をくれた）。「伺う」＝「行く」「訪ねる」の謙譲語。「〜と言っていた」＝ほかの人が言ったことを伝える言い方。
+      en: I see, Kobayashi-san took the trouble to call. ...So he said he looks forward to next year too. Thanks for the memo. After New Year we'll have to go and pay our respects to them too.
+    teach: { words: [わざわざ, 伺う], grammar: [g-to-itte-imashita] }
+    next: to_tanaka
+
+  # Thanks for the year to 田中先輩: (田中さん／田中先輩、／お疲れ様でした。) × 一年間（大変／本当に）お世話になりました,
+  # 今年も（大変）お世話になりました, 一年間ありがとうございました…, or the same followed by 来年もよろしくお願いします／
+  # 良いお年を. A bare お疲れ様でした／良いお年を／来年もよろしくお願いします (correct at day's end) branches to
+  # tanaka_otsukare, where she says お世話になりました first, and rejoins. A bare はい answers nothing: no list.
+  to_tanaka:
+    type: input
+    text: 夕方、最後の片付けも終わった。田中先輩が、コートを着て帰る準備をしている。今年のお礼を言おう。
+    source: authored
+    hints:
+      ja: 今年一年、田中さんにはいろいろ助けてもらいました。「一年間お世話になりました」と言いましょう。
+      note: 「お世話になりました」＝助けてもらったことへのお礼。年末や、仕事が終わる時によく言います。「一年間」＝一年のあいだずっと。
+      en: It's evening, and the last of the tidying is done. Tanaka-san is putting on her coat, getting ready to go home. I'll thank her for the year.
+    accept:
+      - prefix: ['', 田中さん、, 田中先輩、, お疲れ様でした。, 田中さん、お疲れ様でした。, 田中先輩、お疲れ様でした。, 田中さん、今年も, 今年も, 田中さん、今年は, 今年は, お疲れ様でした。今年も,
+          田中さん、お疲れ様でした。今年も, 田中先輩、今年も]
+        core: [一年間お世話になりました, 一年間大変お世話になりました, 一年間本当にお世話になりました, お世話になりました, 大変お世話になりました, 本当にお世話になりました,
+          一年間ありがとうございました, 一年間本当にありがとうございました, 本当にありがとうございました, いろいろお世話になりました, 一年間いろいろお世話になりました, いろいろありがとうございました]
+      - prefix: ['', 田中さん、, 田中先輩、, お疲れ様でした。, 田中さん、お疲れ様でした。]
+        core: [今年一年お世話になりました, 今年一年大変お世話になりました, 今年一年本当にお世話になりました, 今年一年ありがとうございました, 今年も一年間お世話になりました, 今年も一年お世話になりました]
+      - prefix: [一年間お世話になりました。, 一年間大変お世話になりました。, 一年間本当にお世話になりました。, 今年もお世話になりました。, 今年も大変お世話になりました。, 今年一年お世話になりました。,
+          今年は本当にお世話になりました。, お世話になりました。, 大変お世話になりました。, 本当にお世話になりました。, 一年間ありがとうございました。, 今年もありがとうございました。,
+          田中さん、一年間お世話になりました。, 田中さん、今年もお世話になりました。, 田中さん、今年は本当にお世話になりました。]
+        core: [来年もよろしくお願いします, 来年もよろしくお願いいたします, 来年もよろしくお願いします。良いお年を, 来年もよろしくお願いいたします。良いお年を, 良いお年を, 良いお年をお迎えください,
+          お疲れ様でした, また来年もよろしくお願いします]
+    next: tanaka_thanks
+    branches:
+      - accept:
+          - prefix: ['', 田中さん、, 田中先輩、]
+            core: [お疲れ様でした, お疲れ様です, お疲れ様, 良いお年を, 来年もよろしくお願いします, 来年もよろしくお願いいたします, お疲れ様でした。良いお年を, お疲れ様でした。来年もよろしくお願いします,
+              来年もよろしくお願いします。良いお年を, お疲れ様でした。来年もよろしくお願いします。良いお年を, 今年もありがとうございました]
+        next: tanaka_otsukare
+
+  tanaka_thanks:
+    type: line
+    speaker: tanaka
+    text: こちらこそ、お世話になりました！ 今年は、本当にいろいろあったね。
+    source: authored
+    hints:
+      ja: 田中さんも「私も、ありがとう」という気持ちです。今年はたくさんのことがありました。
+      note: 「こちらこそ」＝私のほうこそ（相手と同じ気持ちを返す言い方）。
+      en: Thank you too! Really, so much happened this year.
+    teach: { words: [こちらこそ] }
+    next: tanaka_reply
+
+  tanaka_otsukare:
+    type: line
+    speaker: tanaka
+    text: お疲れ様！ ……そっか、今日で今年も終わりだね。一年間、お世話になりました。
+    source: authored
+    hints:
+      ja: 田中さんは、今日が今年最後の仕事の日だと気がついて、お礼を言いました。
+      note: 「一年間お世話になりました」＝一年のあいだ、助けてもらったことへのお礼。後輩にも言うことがあります。
+      en: Good work! ...Oh right, today's the last day of the year. Thanks for everything this year.
+    teach: { words: [一年間] }
+    next: tanaka_reply
+
+  tanaka_reply:
+    type: line
+    speaker: tanaka
+    text: リリースも、障害の対応も、よく頑張ったよね。忘年会の乾杯の挨拶も、すごくよかった。来年もよろしくね。
+    source: authored
+    hints:
+      ja: 田中さんは、今年の仕事と、忘年会のあいさつをほめてくれました。
+      note: 「対応」＝問題などに合わせて、必要なことをすること。「乾杯の挨拶」＝ここでは、乾杯の前にみんなの前で話す短い言葉。
+      en: The release, handling the outage... you did really well. Your toast at the year-end party was great too. Let's keep it up next year.
+    next: suzuki
+
+  suzuki:
+    type: line
+    speaker: suzuki
+    text: '{player}さん、短い間でしたけど、本当にお世話になりました。手順書のページを消した日のことは、忘れません。来年も、ご指導よろしくお願いします。'
+    source: authored
+    hints:
+      ja: 鈴木さんは、まだ会社に来て少ししかたっていませんが、いろいろ教えてもらったお礼を言いました。来年も教えてほしいです。
+      note: 「短い間」＝少しの時間（ここでは、いっしょに働いた数週間）。「ご指導」＝「指導」（教えて、導くこと）のていねいな言い方（ご＋漢語）。
+      en: It's only been a short while, but thank you so much for everything. I'll never forget the day I deleted that page of the procedure document. I hope you'll keep teaching me next year too.
+    teach: { words: [指導], grammar: [g-go-kango] }
+    next: suzuki_reply
+
+  # Both replies are fine (no slip); both go on to 中村さん.
+  suzuki_reply:
+    type: choice
+    text: 鈴木さんは、深く頭を下げた。何と言おう？
+    source: authored
+    hints:
+      ja: 鈴木さんがお礼を言いました。返事をしましょう。
+      note: 「頭を下げる」＝おじぎをする。
+      en: Suzuki-san bowed deeply. What should I say?
+    options:
+      - text: こちらこそ。来年も、分からないことがあったら、すぐ聞いてくださいね。
+        en: Same here. Next year too, if there's anything you don't get, ask me straight away.
+        next: nakamura
+      - text: 鈴木さんも、お疲れ様でした。良いお年を！
+        en: Good work this year to you too, Suzuki-san. Happy New Year!
+        next: nakamura
+
+  nakamura:
+    type: line
+    speaker: nakamura
+    text: '{player}さん、今年もお世話になりました。誕生日にもらったマフラー、毎日巻いてるよ。おかげで、今年の冬は寒くないの。'
+    source: authored
+    hints:
+      ja: 中村さんもお礼を言いました。誕生日のプレゼントのマフラーを、毎日使っています。
+      note: 「巻く」＝長いものを、まわりにくるくるとつける（マフラーを巻く）。「おかげで」＝それがあったから、いいことになった。
+      en: Thanks for everything this year too. I wear the scarf you all gave me for my birthday every day. Thanks to it, I'm not cold this winter.
+    teach: { words: [巻く] }
+    next: buchou_speech
+
+  buchou_speech:
+    type: line
+    speaker: yamamoto
+    text: 皆さん、ちょっといいですか。今年一年、本当にお疲れ様でした。皆さんにご協力いただいて、無事に一年を終えることができました。年末年始は、ご家族とゆっくりお過ごしください。それでは、良いお年をお迎えください。
+    source: authored
+    hints:
+      ja: 部長が、みんなに最後のあいさつをしました。今年のお礼と、休みの間ゆっくりしてほしいという気持ちです。
+      note: 「ご協力いただいて」＝協力してもらって（ていねいな言い方）。「無事に」＝問題なく。「年末年始」＝年の終わりと、新しい年の始め（お休みの時期）。「お過ごしください」＝「過ごしてください」のていねいな言い方。
+      en: Everyone, may I have a moment? Thank you all for your hard work this year. Thanks to your cooperation, we've got through the year safely. Please have a relaxing time with your families over the holidays. And with that, I wish you all a happy New Year.
+    teach: { words: [無事, 年末年始, 過ごす], grammar: [g-o-kudasai, g-go-kango, g-go-itadaku] }
+    next: to_buchou
+
+  # Her thanks to 部長: keigo (一年間（大変）お世話になりました, 今年も大変お世話になりました, ありがとうございました) with or
+  # without 来年もよろしくお願いいたします／良いお年をお迎えください after it. A bare お疲れ様でした／お先に失礼します／良いお年を
+  # ends the day politely and is accepted too (his reply fits either). Casual お世話になったね is not for 部長: no list.
+  to_buchou:
+    type: input
+    text: 帰る前に、部長にもお礼を言おう。
+    source: authored
+    hints:
+      ja: 部長にも、一年のお礼を言いましょう。目上の人なので、ていねいに「一年間大変お世話になりました」。
+      note: 目上の人には「大変お世話になりました」「来年もよろしくお願いいたします」と、ていねいに言います。
+      en: Before I go home, I'll thank the department head too.
+    accept:
+      - prefix: ['', 部長、, 山本部長、, 部長、今年も, 今年も, 部長、今年は, 今年は]
+        core: [一年間大変お世話になりました, 一年間お世話になりました, 一年間本当にお世話になりました, 大変お世話になりました, お世話になりました, 本当にお世話になりました, 一年間ありがとうございました,
+          一年間本当にありがとうございました, 本当にありがとうございました, いろいろお世話になりました]
+      - prefix: ['', 部長、, 山本部長、]
+        core: [今年一年大変お世話になりました, 今年一年お世話になりました, 今年一年本当にお世話になりました, 今年一年ありがとうございました, 今年も一年間お世話になりました, 今年も大変お世話になりました]
+      - prefix: [一年間大変お世話になりました。, 一年間お世話になりました。, 今年も大変お世話になりました。, 今年一年大変お世話になりました。, 大変お世話になりました。, お世話になりました。,
+          本当にお世話になりました。, 一年間ありがとうございました。, 部長、一年間大変お世話になりました。, 部長、今年も大変お世話になりました。, 部長、一年間お世話になりました。]
+        core: [来年もよろしくお願いいたします, 来年もよろしくお願いします, 来年もどうぞよろしくお願いいたします, 良いお年をお迎えください, 良いお年を,
+          来年もよろしくお願いいたします。良いお年をお迎えください, 来年もよろしくお願いします。良いお年を, お先に失礼します, お先に失礼いたします]
+      - prefix: ['', 部長、]
+        core: [お疲れ様でした, お先に失礼します, お先に失礼いたします, 良いお年を, 良いお年をお迎えください, お疲れ様でした。良いお年を, お疲れ様でした。良いお年をお迎えください,
+          お先に失礼します。良いお年を, お先に失礼します。良いお年をお迎えください, 来年もよろしくお願いいたします, 来年もよろしくお願いします]
+    next: buchou_last
+
+  buchou_last:
+    type: line
+    speaker: yamamoto
+    text: うん、こちらこそありがとう。今年は{player}さんに、本当に助けられたよ。来年も、鈴木さんのこと、引き続きよろしく。良いお年を。
+    source: authored
+    hints:
+      ja: 部長は、今年たくさん助けてもらったと言いました。来年も鈴木さんに仕事を教えてほしいです。
+      note: 「助けられた」＝助けてもらった（受身）。「引き続き」＝今までと同じように、続けて。
+      en: Thank you too. You really helped me out this year. Please keep looking after Suzuki-san next year too. Happy New Year.
+    teach: { words: [引き続き] }
+    next: close
+
+  close:
+    type: line
+    text: 「良いお年を！」と言い合って、会社を出た。外は寒いけれど、なんだか体が軽い。今年の仕事は、これでおしまいだ。
+    source: authored
+    hints:
+      ja: みんなで年末のあいさつをして、会社を出ました。寒いですが、気分はいいです。今年の仕事は全部終わりました。
+      note: 「言い合う」＝おたがいに言う。「なんだか」＝理由ははっきりしないけれど。「おしまい」＝終わり。
+      en: We all said "Happy New Year!" to each other, and I left the office. It's cold outside, but somehow I feel light. That's it for this year's work.
+    next: done
+
+  done:
+    type: end
