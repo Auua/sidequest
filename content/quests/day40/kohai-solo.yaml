@@ -1,0 +1,443 @@
+# Day 40, 昼 at the office (Friday 8 January 2027): 鈴木さん's first task done alone. All profiles.
+# Canon before today (docs/canon.md): 鈴木さん is her first-year junior (polite, 僕, a little Python; she is his 指導係); on
+#   day 17 she told him to ask straight away when unsure. Day 26 bug: the 注文履歴 screen showed late-evening orders with the
+#   next day's date (a 時差 setting added nine hours to Japan time again; an order at 九時半 on the night of the 24th showed
+#   the 25th); the fix is one line of the setting, testing takes time; 部長: fix it in the new year, and a test goes into the
+#   手順書; she showed him the 時間変換ツール (he had never seen it). 田中先輩 is female (her first-year mistake, day 17) and
+#   casual-polite. This morning she was late through the snow (day40-delay; her arrival time is not fixed, she made the 朝会).
+# Flow: back (一時, after lunch; this week 部長 gave 鈴木さん the 時差 fix as his first task alone) → suzuki_ask (見ていただけない
+#   でしょうか) → reply (choice, both fine; "no need to be that polite" → suzuki_polite: じゃあ、見てもらえませんか？) → diff
+#   (document: the setting +9時間 → 0; テスト: まだ) → look (one line, right; no test yet) → test_ask (typed, the request
+#   family target): テストを書いてもらえませんか; a direct request (〜てください, 〜てくれませんか, 〜てほしいです) is correct
+#   Japanese and branches to test_direct, where 鈴木さん answers and asks back with 〜ていただけませんか, then rejoins →
+#   test_ok → tool_ask (使い方を、もう一度教えてもらえないでしょうか) → how (choice; etiquette: taking the keyboard and doing it
+#   herself is the slip → how_again with the two good options) → tool_done (he converts the time himself; the test passes)
+#   → suzuki_glad (a review from 田中先輩 too) → tanaka_ask (typed target, to 田中先輩): 鈴木さんの修正を見ていただけませんか;
+#   other polite forms (レビューをお願いできますか／お願いします, 〜てください) branch to tanaka_plain, where 田中先輩 quotes
+#   「見てもらえませんか」, then rejoin → tanaka_ok (after her three o'clock meeting, about 四時) → suzuki_tanaka (he asks her
+#   himself: リリースの手順も教えていただけないでしょうか) → tanaka_yes (release day: the player watches too) → last (choice, both
+#   fine) → end_line.
+# Grammar (coverage map, day 40; new note, linked): g-te-moraemasen-ka (vault "てもらえませんか・ていただけないでしょうか
+#   (kohtelias pyyntoperhe)"): suzuki_ask (ていただけないでしょうか), suzuki_polite (てもらえませんか), test_direct
+#   (ていただけませんか), tool_ask (てもらえないでしょうか), tanaka_plain (てもらえませんか), suzuki_tanaka (ていただけない
+#   でしょうか), and her typed test_ask／tanaka_ask answers: all four forms appear in the text.
+# Review: g-sou-desu-yousou (day40-delay: end_line 終わりそう), 手順書, 注文履歴, 設定 (day15／day26).
+# Registers: 鈴木さん very polite to her (〜ていただけないでしょうか, a little stiff: the joke in reply); the player polite to
+#   鈴木さん (casual answers are accepted too) and polite to 田中先輩; 田中先輩 casual-polite (〜よ, 〜ね).
+# Etiquette point: when a junior has been given a task of their own, many seniors let them do it and watch or explain,
+#   rather than taking over the keyboard because it is faster (hedged: in an emergency, a senior may step in).
+# Flags set: none. Reads: none.
+# New canon (docs/canon.md "Day 40 kohai solo"): this week 部長 gave 鈴木さん the day-26 時差 fix as his first task done alone;
+#   on Fri 8 Jan after lunch he showed her the fix (the 時差 setting +9時間 → 0); at her request he added a test for an
+#   evening order (九時半 at night), making the test data with the 時間変換ツール himself; it passed. 田中先輩 reviews it after
+#   her three o'clock meeting (about 四時) and will show him the release steps; on release day the player watches too (no
+#   date fixed).
+# Typed answers in full forms (書いてもらえませんか, 追加していただけませんか); fillers are stripped. A bare はい／いいです
+#   (test_ask) or お疲れ様です (tanaka_ask) does not ask anything and is in no list; asking for something the scene does not
+#   need (リリースしてください) is in no list.
+# 〜ていただけませんか accepts are written 〜て頂けませんか: kuromoji splits the kana いただけませんか as い＋た＋だけ, so a kana
+#   accept missed a typed 頂けませんか; the kanji accept matches both spellings (probed). 頂けないでしょうか needs no change.
+id: day40-kohai-solo
+title: 昼・鈴木さんの初めての仕事
+review: unreviewed
+start: back
+readings:
+  一時: いちじ
+  三時: さんじ
+  四時: よじ
+  九時半: くじはん
+  一行: いちぎょう
+  注文履歴: ちゅうもんりれき
+  手順書: てじゅんしょ
+  九時間: くじかん
+  今朝: けさ
+  今週: こんしゅう
+senses:
+  設定: { id: 1386060, sense: 2 }   # 時差の設定: "configuration; setup", as in day26-bug
+  つい: { id: 1008030, sense: 3 }   # すみません、つい: "unintentionally; by mistake"
+  合う: { id: 1284430, sense: 2 }   # 修正が合っている: "to be correct"
+  通る: { id: 1433030, sense: 8 }   # テストが通る: "to pass (a test)"
+nodes:
+  back:
+    type: line
+    text: 一時。昼休みが終わって、席にもどった。今週、部長は鈴木さんに、初めて一人で仕事を任せた。年末に見つけた、注文履歴の日付のバグの修正だ。
+    source: authored
+    hints:
+      ja: お昼ごはんのあと、席に帰りました。部長は、鈴木さんに一人でする仕事をあげました。去年見つけた、日付がまちがっている問題を直す仕事です。
+      note: 「任せる」＝仕事をその人にやってもらう（自分でしない）。「修正」＝まちがいを直すこと。「バグ」＝プログラムのまちがい。
+      en: One o'clock. Lunch is over and I'm back at my desk. This week the department head gave Suzuki-san a job to do on his own for the first time, fixing the date bug in the order history we found at the end of the year.
+    teach: { words: [任せる, 日付, 修正] }
+    next: suzuki_ask
+
+  suzuki_ask:
+    type: line
+    speaker: suzuki
+    text: '{player}さん、今、少しよろしいでしょうか。修正が終わったので、コードを見ていただけないでしょうか。'
+    source: authored
+    hints:
+      ja: 鈴木さんは、直したプログラムを見てほしいと、とてもていねいにお願いしています。
+      note: 「〜ていただけないでしょうか」＝「〜てください」より、ずっとていねいなお願い（後輩から先輩に）。「よろしいでしょうか」＝いいですか（ていねい）。
+      en: Do you have a moment? I've finished the fix, so I wonder if you could look over my code.
+    teach: { words: [コード], grammar: [g-te-moraemasen-ka] }
+    next: reply
+
+  reply:
+    type: choice
+    text: 鈴木さんに、返事をしよう。
+    source: authored
+    hints:
+      ja: 鈴木さんは、コードを見てほしいと言っています。返事をしましょう。
+      note: 「丁寧」＝ことばや態度が、相手を大切にしていること。
+      en: I'll answer Suzuki-san.
+    options:
+      - text: もちろんです。見せてください。
+        en: Of course. Show me.
+        next: diff
+      - text: いいですよ。でも、そんなに丁寧じゃなくても大丈夫ですよ。
+        en: Sure. But you don't need to be that formal.
+        next: suzuki_polite
+
+  suzuki_polite:
+    type: line
+    speaker: suzuki
+    text: あ、すみません、つい……。じゃあ、見てもらえませんか？
+    source: authored
+    hints:
+      ja: 鈴木さんは、少し軽い言い方にしました。でも、まだていねいです。
+      note: 「つい」＝そうするつもりはないのに、してしまう。「〜てもらえませんか」＝ていねいなお願い（「いただけないでしょうか」より軽い）。
+      en: Oh, sorry, force of habit... Then, could you take a look?
+    teach: { words: [つい], grammar: [g-te-moraemasen-ka] }
+    next: diff
+
+  diff:
+    type: line
+    style: document
+    text: |-
+      【修正】注文履歴の画面
+      ・時差の設定：「＋九時間」→「０」
+      ・テスト：まだ
+    source: authored
+    hints:
+      ja: 画面で、時間に九時間を足していた設定を、足さないようにしました。テストは、まだ書いていません。
+      note: 「時差」＝国や場所による、時間のちがい。「設定」＝プログラムやきかいを、どう動かすか決めること。「まだ」＝今はしていない。
+      en: "[Fix] Order history screen · Time-difference setting: \"+9 hours\" → \"0\" · Tests: not yet"
+    teach: { words: [時差, 設定] }
+    next: look
+
+  look:
+    type: line
+    text: 一行だけの修正で、合っている。でも、テストがまだだ。年末に部長も、テストを追加するように言っていた。
+    source: authored
+    hints:
+      ja: 直したところは一つで、正しいです。でも、テストがありません。去年、部長はテストを足してほしいと言っていました。
+      note: 「合っている」＝正しい。「追加」＝足すこと。「〜ように言っていた」＝〜してほしいと言っていた。
+      en: It's a one-line fix, and it's right. But there's no test yet. At the end of the year the department head said to add a test, too.
+    teach: { words: [合う, 追加] }
+    next: test_ask
+
+  # Target: her request for a test, in the request family (〜てもらえませんか; いただけませんか／もらえないでしょうか／
+  #   いただけないでしょうか are correct too, just more polite than a senior needs). A direct or casual request (〜てください,
+  #   〜てくれませんか, 〜てもらえる？, 〜てほしいです) is correct Japanese and branches to test_direct. A bare はい／いいです
+  #   asks for nothing and is in no list.
+  test_ask:
+    type: input
+    speaker: suzuki
+    text: どうでしょうか。これで大丈夫ですか？
+    source: authored
+    hints:
+      ja: 修正は正しいです。でも、テストがまだありません。ていねいにお願いしましょう。「テストを書いてもらえませんか。」
+      note: ていねいなお願いは「Vて＋もらえませんか」。もっとていねいにすると「いただけませんか」「もらえないでしょうか」になります。
+      en: How is it? Is this all right?
+    accept:
+      - prefix: ['', いいと思います。でも、, 修正はいいと思います。でも、, 大丈夫です。でも、, 合っています。でも、, 修正は合っています。でも、, いいですね。でも、, はい、いいと思います。でも、, いいと思います。あと、, 修正はいいです。あと、, でも、]
+        core:
+          - テストを書いてもらえませんか
+          - テストも書いてもらえませんか
+          - テストを追加してもらえませんか
+          - テストも追加してもらえませんか
+          - テストを作ってもらえませんか
+          - テストも作ってもらえませんか
+          - テストを書いてもらえないでしょうか
+          - テストを追加してもらえないでしょうか
+          - テストを書いて頂けませんか
+          - テストを追加して頂けませんか
+          - テストを書いていただけないでしょうか
+          - テストを追加していただけないでしょうか
+          - 夜の注文のテストを書いてもらえませんか
+          - 夜の注文のテストを追加してもらえませんか
+          - テストを一つ書いてもらえませんか
+          - テストを一つ追加してもらえませんか
+          - テストを書いてもらえますか
+          - テストを追加してもらえますか
+          - テストも書いてもらえますか
+          - テスト書いてもらえませんか
+          - テストも書いてもらえませんか。お願いします
+    next: test_ok
+    branches:
+      - accept:
+          - prefix: ['', いいと思います。でも、, 修正はいいと思います。でも、, 大丈夫です。でも、, 合っています。でも、, いいですね。でも、, いいと思います。あと、, でも、]
+            core:
+              - テストを書いてください
+              - テストも書いてください
+              - テストを追加してください
+              - テストも追加してください
+              - テストを作ってください
+              - テストを書いてくれませんか
+              - テストを追加してくれませんか
+              - テストを書いてくれますか
+              - テストを書いてほしいです
+              - テストを追加してほしいです
+              - テストも書いておいてください
+              - テストを書きましょう
+              - テストを追加しましょう
+              - テストも書きましょう
+              - テストを書いてもらえる
+              - テストを書いてくれる
+              - テストを書いて
+              - テストも書いて
+              - テストを書いたほうがいいです
+              - テストを追加したほうがいいです
+              - テストが必要です
+              - テストもお願いします
+              - テストをお願いします
+        next: test_direct
+
+  test_direct:
+    type: line
+    speaker: suzuki
+    text: はい、書きます！ ……あの、どんなテストがいいか、一緒に考えていただけませんか？
+    source: authored
+    hints:
+      ja: 鈴木さんはテストを書くと言いました。そして、どんなテストを書くか、いっしょに考えてほしいと、ていねいにお願いしました。
+      note: 「〜ていただけませんか」＝ていねいなお願い（「もらえませんか」より、もっとていねい）。「一緒に」＝二人で。
+      en: Yes, I'll write one! ...Um, could you think with me about what kind of test would be good?
+    teach: { grammar: [g-te-moraemasen-ka] }
+    next: test_ok
+
+  test_ok:
+    type: line
+    speaker: suzuki
+    text: 年末のメールの注文と同じ、夜九時半の注文で、日付が変わらないかどうか確かめるテストを書きます。
+    source: authored
+    hints:
+      ja: 鈴木さんは、去年お客様が注文した時間（夜の九時半）で、日付が正しいかどうかテストすると言っています。
+      note: 「〜かどうか」＝そうか、そうではないか。「確かめる」＝本当にそうか、見て調べる。
+      en: Like the order in that mail at the end of the year, I'll write a test that checks the date doesn't change for an order at half past nine at night.
+    teach: { words: [確かめる] }
+    next: tool_ask
+
+  tool_ask:
+    type: line
+    speaker: suzuki
+    text: でも、テストのデータを作るのに、年末の時間変換ツールを使いたいんです。使い方を、もう一度教えてもらえないでしょうか。
+    source: authored
+    hints:
+      ja: テストのデータを作るために、時間を変えるツールを使いたいです。でも、使い方を忘れたので、教えてほしいと言っています。
+      note: 「〜てもらえないでしょうか」＝「〜てもらえませんか」より、遠慮した言い方。「変換」＝ある形から、ほかの形に変えること。
+      en: But to make the test data, I want to use that time-conversion tool from the end of the year. I wonder if you could show me how to use it once more.
+    teach: { words: [変換, 使い方], grammar: [g-te-moraemasen-ka] }
+    next: how
+
+  how:
+    type: choice
+    text: 鈴木さんに、ツールの使い方を教えよう。
+    source: authored
+    hints:
+      ja: これは、鈴木さんが一人でする、初めての仕事です。どう教えるか、考えましょう。
+      note: 「指導係」＝新しい人に、仕事を教える係。「横で」＝すぐそばで。
+      en: I'll show Suzuki-san how to use the tool.
+    options:
+      - text: いいですよ。まず、自分でツールを開いてみてください。横で見ていますから。
+        en: Sure. First, try opening the tool yourself. I'll be right here watching.
+        next: tool_done
+      - text: じゃあ、一緒にやりましょう。わからないところがあったら、すぐ聞いてください。
+        en: Okay, let's do it together. If there's anything you don't get, ask me straight away.
+        next: tool_done
+      - text: ちょっと貸してください。私がやったほうが早いですから。
+        en: Let me have that for a sec. It'll be quicker if I do it.
+        next: how_again
+        etiquette:
+          ja: これは、部長が鈴木さんに任せた、初めての仕事です。先輩がキーボードを取ってやってしまうと、早くても、鈴木さんは覚えるチャンスをなくしてしまいます。後輩に自分で手を動かしてもらって、横で見たり説明したりする先輩が多いでしょう（急ぎのトラブルなら、先輩がやることもあります）。
+          en: This is the first task the department head has left to Suzuki-san. If a senior takes over the keyboard, it may be faster, but he loses the chance to learn. Many seniors have the junior do it with their own hands while they watch or explain. (In an urgent incident, a senior may step in.)
+
+  # After the slip: only the two good options.
+  how_again:
+    type: choice
+    text: ……あ、鈴木さんの仕事だった。私がやったら、鈴木さんが覚えられない。
+    source: authored
+    hints:
+      ja: これは鈴木さんに任された仕事です。鈴木さんが自分でやるほうがいいです。
+      note: 「覚えられない」＝覚えることができない。
+      en: ...Oh, this is Suzuki-san's job. If I do it, he won't learn it.
+    options:
+      - text: すみません、やっぱり自分でやってみてください。横で見ていますから。
+        en: Sorry, actually, try doing it yourself. I'll be right here watching.
+        next: tool_done
+      - text: ごめんなさい。一緒にやりましょう。わからないところは、すぐ聞いてください。
+        en: Sorry. Let's do it together. Ask me straight away about anything you don't get.
+        next: tool_done
+
+  tool_done:
+    type: line
+    text: 鈴木さんは、自分でツールを開いて、九時半の時間を変換した。テストのデータを作って、テストを動かすと……全部、緑になった。
+    source: authored
+    hints:
+      ja: 鈴木さんは一人でツールを使えました。テストをしてみると、全部うまくいきました。
+      note: 「緑になる」＝テストの結果が「OK」の色になる。「全部」＝一つも残らず、みんな。
+      en: Suzuki-san opens the tool himself and converts the half-past-nine time. He makes the test data, runs the test and... everything turns green.
+    teach: { words: [全部] }
+    next: suzuki_glad
+
+  suzuki_glad:
+    type: line
+    speaker: suzuki
+    text: 通りました！ ……あの、リリースの前に、田中先輩にもレビューをお願いしたいんですが……。
+    source: authored
+    hints:
+      ja: テストがOKになって、鈴木さんはうれしそうです。リリースの前に、田中先輩にもコードを見てほしいと思っています。
+      note: 「通る」＝ここでは、テストがOKになること。「レビュー」＝ほかの人がコードを見て、確かめること。
+      en: It passed! ...Um, before we release it, I'd like to ask Tanaka-senpai for a review too...
+    teach: { words: [通る, レビュー] }
+    next: tanaka_ask
+
+  # Target: her request to 田中先輩 for the review, in the request family (〜ていただけませんか is the natural form to a
+  #   senior; もらえませんか／もらえないでしょうか／いただけないでしょうか are fine too). Other polite requests (レビューを
+  #   お願いできますか／お願いします, 〜てください) are correct Japanese and branch to tanaka_plain. A bare お疲れ様です does
+  #   not ask anything and is in no list.
+  tanaka_ask:
+    type: input
+    speaker: tanaka
+    text: ん？ 二人とも、どうしたの？
+    source: authored
+    hints:
+      ja: 鈴木さんの修正を、田中先輩にも見てほしいです。先輩に、ていねいにお願いしましょう。「鈴木さんの修正を見ていただけませんか。」
+      note: 先輩や上の人には「Vて＋いただけませんか」がよく使われます。「もらえませんか」でも大丈夫です。
+      en: Hm? What's up, you two?
+    accept:
+      - prefix: ['', 田中先輩、, 先輩、, すみません、今いいですか。, 田中先輩、今いいですか。, お忙しいところすみません。, 田中先輩、お忙しいところすみません。]
+        core:
+          - 鈴木さんの修正を見て頂けませんか
+          - 鈴木さんの修正をレビューして頂けませんか
+          - 鈴木さんのコードを見て頂けませんか
+          - 鈴木さんのコードをレビューして頂けませんか
+          - 修正を見て頂けませんか
+          - コードを見て頂けませんか
+          - レビューして頂けませんか
+          - レビューをして頂けませんか
+          - 鈴木さんの修正を見ていただけないでしょうか
+          - 鈴木さんのコードをレビューしていただけないでしょうか
+          - レビューしていただけないでしょうか
+          - 鈴木さんの修正をレビューしていただけないでしょうか
+          - 鈴木さんのコードを見ていただけないでしょうか
+          - 鈴木さんの修正を見てもらえませんか
+          - 鈴木さんのコードを見てもらえませんか
+          - 鈴木さんの修正をレビューしてもらえませんか
+          - レビューしてもらえませんか
+          - 鈴木さんの修正を見てもらえないでしょうか
+          - レビューしてもらえないでしょうか
+          - 鈴木さんの修正を見ていただけますか
+          - 鈴木さんのコードをレビューしていただけますか
+          - 鈴木さんの修正を見てもらえますか
+          - レビューしていただけますか
+    next: tanaka_ok
+    branches:
+      - accept:
+          - prefix: ['', 田中先輩、, 先輩、, すみません、今いいですか。, お忙しいところすみません。]
+            core:
+              - 鈴木さんの修正のレビューをお願いできますか
+              - 鈴木さんの修正のレビューをお願いできませんか
+              - 鈴木さんのコードのレビューをお願いします
+              - 鈴木さんの修正のレビューをお願いします
+              - レビューをお願いできますか
+              - レビューをお願いできませんか
+              - レビューをお願いします
+              - レビューお願いします
+              - レビューをお願いしたいんですが
+              - 鈴木さんのレビューをお願いしたいんですが
+              - 鈴木さんの修正を見てください
+              - 鈴木さんのコードを見てください
+              - 鈴木さんの修正をレビューしてください
+              - レビューしてください
+              - 鈴木さんの修正を見てくれませんか
+              - レビューしてくれませんか
+              - 鈴木さんの修正を見てほしいんですが
+              - 鈴木さんの修正を見てほしいです
+        next: tanaka_plain
+
+  tanaka_plain:
+    type: line
+    speaker: tanaka
+    text: いいよ。……{player}さんも、後輩に「見てもらえませんか」って頼まれる先輩になったんだね。
+    source: authored
+    hints:
+      ja: 田中先輩は、レビューをすると言いました。そして、あなたが鈴木さんに頼られていることを、うれしく思っています。
+      note: 「頼まれる」＝お願いされる（頼む の受身形）。「〜てもらえませんか」は、後輩が先輩によく使う、ていねいなお願いです。
+      en: Sure. ...So you've become a senior whose junior asks, "Could you take a look?"
+    teach: { words: [頼む], grammar: [g-te-moraemasen-ka] }
+    next: tanaka_ok
+
+  tanaka_ok:
+    type: line
+    speaker: tanaka
+    text: 了解。三時から会議があるから、そのあとでもいい？ 四時ごろには見られると思う。
+    source: authored
+    hints:
+      ja: 田中先輩は、三時の会議が終わってから、四時ごろにコードを見ると言っています。
+      note: 「了解」＝わかった（親しい人や仕事で）。「見られる」＝見ることができる。
+      en: Got it. I've got a meeting from three, so is after that okay? I think I can look at it by around four.
+    teach: { words: [会議] }
+    next: suzuki_tanaka
+
+  suzuki_tanaka:
+    type: line
+    speaker: suzuki
+    text: ありがとうございます！ あの、田中先輩、レビューのあとで、リリースの手順も教えていただけないでしょうか。
+    source: authored
+    hints:
+      ja: 鈴木さんは、自分で田中先輩にお願いしました。リリースのやり方も知りたいと言っています。
+      note: 「手順」＝何かをする順番。「〜ていただけないでしょうか」＝とてもていねいなお願い。
+      en: Thank you! Um, Tanaka-senpai, after the review, I wonder if you could also show me the release steps.
+    teach: { words: [手順], grammar: [g-te-moraemasen-ka] }
+    next: tanaka_yes
+
+  tanaka_yes:
+    type: line
+    speaker: tanaka
+    text: もちろん。手順書を見ながら、一緒にやろう。リリースの日は、{player}さんにも横で見てもらおうか。
+    source: authored
+    hints:
+      ja: 田中先輩は、手順書を見て、いっしょにリリースすると言いました。あなたにも、そばにいてほしいと言っています。
+      note: 「手順書」＝手順を書いた文書。「〜ながら」＝二つのことを同時にする。「見てもらおうか」＝見てもらうのはどう？
+      en: Of course. We'll do it together, following the procedure doc. On release day, maybe we'll have you watch alongside too.
+    teach: { words: [手順書] }
+    next: last
+
+  last:
+    type: choice
+    text: 田中先輩に、返事をしよう。
+    source: authored
+    hints:
+      ja: 田中先輩は、リリースの日にあなたにもいてほしいと言いました。返事をしましょう。
+      note: 「ぜひ」＝強く、そうしたいという気持ち。
+      en: I'll answer Tanaka-senpai.
+    options:
+      - text: はい、ぜひ。よろしくお願いします。
+        en: Yes, I'd be glad to. Thank you.
+        next: end_line
+      - text: わかりました。鈴木さん、よかったですね。
+        en: All right. That's great, Suzuki-san.
+        next: end_line
+
+  end_line:
+    type: line
+    text: 鈴木さんは、うれしそうにうなずいた。初めて一人でした仕事は、もうすぐ終わりそうだ。
+    source: authored
+    hints:
+      ja: 鈴木さんは、うれしい顔で「はい」と頭を動かしました。鈴木さんの初めての仕事は、あと少しで終わります。
+      note: 「うなずく」＝「はい」の意味で、頭を下に動かす。「終わりそう」＝ようすから、もうすぐ終わると思う。
+      en: Suzuki-san nods happily. The first job he's done on his own looks almost finished.
+    teach: { words: [うなずく], grammar: [g-sou-desu-yousou] }
+    next: done
+
+  done:
+    type: end
