@@ -1,0 +1,369 @@
+# Day 48, 夜, 駅前のカフェ (station away slot `away: cafe`; Saturday 16 January 2027). f-m only: a calm date with ハルト
+# two days after the day-46 phone call that made up (story ruling 1). Light and warm; the snow (week 7 news) is easing.
+# Canon assumed from day46-make-up (written in parallel; the brief's assumption): ハルト explained that a senior on his
+#   team left suddenly at New Year and he took over that work, and that he didn't tell her so as not to worry her right
+#   after meeting his friends; they made up on both `famires_outcome` routes, and both said ばよかった. Day 43 (Mon,
+#   成人の日): the ファミレス evening when he kept checking his work phone. The cafe is self-service (day 13: order at the
+#   counter; ブレンドコーヒー／カフェラテ／紅茶, ホット・アイス). day48-phone-plan and day48-grandma-video (all profiles)
+#   always come before this slot.
+# Flow: open (七時; he waves from a window seat; 顔色がよくなったように見える) → haruto_hi (he buys the drinks) → order
+#   (typed: her drink, any of the menu's drinks × ホット／アイス, casual) → back (he brings two cups) → haruto_work (the
+#   handover is settling; sorry for the worry) → work_reply (choice, all warm; partner +1) → haruto_promise (今度からは、
+#   ちゃんと言う) → haruto_ask (her day) → plan_talk (branch on `phone_plan`; unset → light) → talk_light / talk_standard
+#   (he: しっかりしてるな) → talk_grandma (おばあちゃん's video call) → buzz (her phone buzzes: 母's snow photo) → phone
+#   (choice; etiquette: reading it in silence mid-sentence is the slip) → phone_again → haruto_monday (月曜日の俺みたいだな;
+#   one more sorry) → forgive_q (typed: もういいよ／気にしないで…) → haruto_onsen (when work settles, the 温泉 大輔 talked
+#   about, just the two of them; no date) → onsen_q (typed: 行きたい／行こう; 落ち着いてからでいいよ is right too and
+#   branches to haruto_soon) → haruto_yes / haruto_soon → closing (閉店 at 九時) → walk (to the station in the snow, his
+#   gloves) → haruto_bye → close → done.
+# Grammar: review only (the day's targets are taught in the all-profile quests, ruling 6): g-you-ni-mieru (open), g-mitai
+#   (haruto_monday). No new target.
+# Speech: ハルト casual male (俺, 〜な, 〜だろ, ありがとな, （笑）) as in day41-after; the player plain casual.
+# Etiquette point: on a date, starting to read your phone in silence in the middle of someone's sentence can make them
+#   feel ignored; a quick ちょっとごめん, or leaving it until later, is kinder (hedged: some couples don't mind).
+# Relationships: partner +1 for each warm work_reply option (all three).
+# Reads: `phone_plan` (day48-phone-plan; unset → light). Flags set: none.
+# validate warnings kept: ハルト (name), せる／させる (心配かけ／感じさせる splits), the potentials 手伝える／会える (JMdict lists
+#   the base verbs; furigana right).
+# New canon (docs/canon.md "Day 48 cafe (f-m)"): see there.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ／だよ.
+id: day48-cafe
+title: 夜・カフェで
+review: unreviewed
+presentation: dialogue
+profiles: [f-m]
+start: open
+readings:
+  七時: しちじ
+  九時: くじ
+  窓際: まどぎわ
+  顔色: かおいろ
+  笑: わら               # （笑） is read わら
+  大輔: だいすけ
+  小降り: こぶり
+  二人分: ふたりぶん
+senses:
+  戻る: { id: 1535880, sense: 2 }    # 戻ってきた: "to return, to come back"
+  しっかり: { id: 1594400, sense: 4 } # しっかりしてる: "reliably, levelheadedly"
+  小降り: { gloss: "light fall (of rain or snow); easing off" }   # JMdict has rain only
+  無理: { id: 1530970, sense: 5 }    # 無理しないで: "to work too hard; overdo it" (as in day10-sore-throat)
+nodes:
+  open:
+    type: line
+    text: 夜七時、駅前のカフェ。雪は小降りになっていた。窓際の席で、ハルトが手を振っている。月曜日のファミレスの時より、顔色がよくなったように見える。
+    source: authored
+    hints:
+      ja: 雪はあまり降っていません。ハルトが窓の近くの席にいます。月曜日より、元気そうな顔です。
+      note: 「小降り」＝雨や雪が少しだけ降ること。「窓際」＝窓のすぐそば。「顔色」＝顔の色、体の調子が顔に出たもの。「〜ように見える」＝見た様子から、そう感じる。
+      en: Seven in the evening, the cafe by the station. The snow had eased off. At a window seat, Haruto is waving. He looks better than he did at the family restaurant on Monday.
+    teach: { words: [小降り, 窓際, 顔色], grammar: [g-you-ni-mieru] }
+    next: haruto_hi
+
+  haruto_hi:
+    type: line
+    speaker: partner
+    text: よっ。雪、大丈夫だった？ 席、取っといた。今日は俺が飲み物買ってくるから、座ってて。何にする？
+    source: authored
+    hints:
+      ja: ハルトが席を取っておきました。飲み物を買ってくれます。何を飲みたいか聞いています。
+      note: 「取っといた」＝「取っておいた」の話し言葉。「座ってて」＝「座っていて」。
+      en: Hey. Was the snow okay? I saved us a seat. I'll get the drinks today, so sit down. What'll you have?
+    next: order
+
+  # The cafe's menu (day 13): ブレンドコーヒー／コーヒー／カフェラテ／紅茶, with or without ホット／アイス／あったかい, and a
+  # casual tail (にする, がいい, でいい, お願い, をお願い). Sizes are not asked (he chooses). A bare はい or ありがとう
+  # names no drink: in no list.
+  order:
+    type: input
+    text: 何を飲もうかな。
+    source: authored
+    hints:
+      ja: カフェのメニューは、ブレンドコーヒー、カフェラテ、紅茶です。「カフェラテにする」と言いましょう。
+      note: 「〜にする」＝〜に決める。友だちや恋人には「〜お願い」も使う。
+      en: What shall I have?
+    accept:
+      - prefix: ['', ホットの, アイスの, あったかい, じゃあ、, じゃあ、ホットの]
+        core: [ブレンドコーヒー, コーヒー, カフェラテ, 紅茶, ブレンドコーヒーにする, コーヒーにする, カフェラテにする, 紅茶にする, ブレンドコーヒーがいい, コーヒーがいい, カフェラテがいい,
+          紅茶がいい, ブレンドコーヒーでいい, コーヒーでいい, カフェラテでいい, 紅茶でいい, ブレンドコーヒーお願い, コーヒーお願い, カフェラテお願い, 紅茶お願い,
+          ブレンドコーヒーをお願い, コーヒーをお願い, カフェラテをお願い, 紅茶をお願い, ブレンドお願い, ブレンドにする, ブレンドがいい]
+      - prefix: ['', じゃあ、]
+        core: [ホットコーヒー, アイスコーヒー, ホットコーヒーにする, アイスコーヒーにする, ホットコーヒーお願い, アイスコーヒーお願い, ホットティー, ホットティーにする,
+          ホットのカフェラテで, カフェラテで, 紅茶で, コーヒーで, あったかいのがいいな, あったかいカフェラテがいいな, カフェラテがいいな, 紅茶がいいな, コーヒーがいいな]
+    next: back
+
+  back:
+    type: line
+    text: ハルトが、二人分のカップを持って戻ってきた。両手で持つと、温かい。
+    source: authored
+    hints:
+      ja: ハルトが二つの飲み物を持ってきました。カップが温かいです。
+      note: 「二人分」＝二人のための量。「戻る」＝元のところに帰る。
+      en: Haruto came back carrying two cups. When I hold mine in both hands, it's warm.
+    teach: { words: [二人分, 戻る] }
+    next: haruto_work
+
+  haruto_work:
+    type: line
+    speaker: partner
+    text: この前は、心配かけてごめんな。先輩から引き継いだ仕事、やっと少し慣れてきた。まだ忙しいけど、前よりは落ち着いたよ。
+    source: authored
+    hints:
+      ja: 心配させて、ごめんなさい。先輩の仕事を受けて、少し慣れました。まだ忙しいですが、前ほどではありません。
+      note: 「心配かける」＝人に心配させる。「引き継ぐ」＝人がしていた仕事を、続けてする。「落ち着く」＝さわがしくなくなる、安定する。
+      en: Sorry for making you worry the other day. I'm finally getting a bit used to the work I took over from my senior. I'm still busy, but it's calmer than before.
+    teach: { words: [心配, 引き継ぐ, 落ち着く] }
+    next: work_reply
+
+  # All warm (no slip); each is partner +1.
+  work_reply:
+    type: choice
+    text: 何て言おう？
+    source: authored
+    hints:
+      ja: ハルトの体のことや、これからのことを、やさしく言いましょう。
+      note: 「無理しないで」＝がんばりすぎないで。
+      en: What should I say?
+    options:
+      - { text: よかった。でも、無理しないでね。, en: "I'm glad. But don't overdo it.", next: haruto_promise, effects: { relationships: { partner: 1 } } }
+      - { text: 忙しい時は、ちゃんと言ってね。, en: "When you're busy, tell me, okay?", next: haruto_promise, effects: { relationships: { partner: 1 } } }
+      - { text: 何か手伝えることがあったら、言ってね。, en: "If there's anything I can help with, just say.", next: haruto_promise, effects: { relationships: { partner: 1 } } }
+
+  haruto_promise:
+    type: line
+    speaker: partner
+    text: ああ。今度からは、忙しくても、ちゃんと言う。約束する。……で、今日は何してた？
+    source: authored
+    hints:
+      ja: これからは、忙しい時もきちんと話す、と約束しました。今日何をしたか聞いています。
+      note: 「約束する」＝必ずそうすると言う。「で」＝ここでは「それで」（話を変える）。
+      en: Yeah. From now on I'll tell you, even when I'm busy. I promise. ...So, what did you do today?
+    teach: { words: [約束] }
+    next: plan_talk
+
+  plan_talk:
+    type: branch
+    if: { flag: phone_plan, equals: standard }
+    then: talk_standard
+    else: talk_light
+
+  talk_light:
+    type: line
+    text: 昼に携帯ショップで、プランを五ギガのライトプランに変えた話をした。毎月、四千円以上安くなる。
+    source: authored
+    hints:
+      ja: スマホのプランを、安いのに変えたと話しました。毎月四千円以上安くなります。
+      note: 「〜以上」＝その数か、それより多い。
+      en: I told him how I'd switched to the 5 GB Light Plan at the phone shop at midday. It's over 4,000 yen a month cheaper.
+    teach: { words: [以上] }
+    next: haruto_plan
+
+  talk_standard:
+    type: line
+    text: 昼に携帯ショップで、プランを十ギガのスタンダードプランに変えた話をした。毎月、二千円以上安くなる。
+    source: authored
+    hints:
+      ja: スマホのプランを、安いのに変えたと話しました。毎月二千円以上安くなります。
+      note: 「〜以上」＝その数か、それより多い。
+      en: I told him how I'd switched to the 10 GB Standard Plan at the phone shop at midday. It's over 2,000 yen a month cheaper.
+    teach: { words: [以上] }
+    next: haruto_plan
+
+  haruto_plan:
+    type: line
+    speaker: partner
+    text: しっかりしてるな。俺なんか、何年も同じプランのままだよ。今度、見直そうかな。
+    source: authored
+    hints:
+      ja: えらいね、とハルトが言っています。ハルトは、ずっと同じプランです。
+      note: 「しっかりしている」＝よく考えて、きちんとしている。「〜のまま」＝変わらないで、そのとおり。
+      en: You're on top of things. I've been on the same plan for years. Maybe I should look at mine too.
+    teach: { words: [しっかり] }
+    next: talk_grandma
+
+  talk_grandma:
+    type: line
+    text: 夕方、おばあちゃんから初めてビデオ通話がかかってきたことも話した。ハルトは「スマホでビデオ通話？ すごいな」と笑った。
+    source: authored
+    hints:
+      ja: おばあちゃんが顔の見える電話をしてきた、と話しました。ハルトは「すごい」と言いました。
+      note: 「かかってくる」＝電話が来る。
+      en: I also told him that Grandma had video-called me for the first time that evening. Haruto laughed and said, "A video call on her smartphone? Impressive."
+    next: buzz
+
+  buzz:
+    type: line
+    speaker: partner
+    text: うちのばあちゃんなんて、まだ電話しか……。
+    source: authored
+    hints:
+      ja: ハルトのおばあさんは、電話しか使えない、と話しています。その時、テーブルの上のスマホが鳴りました。
+      note: 「ばあちゃん」＝「おばあちゃん」のくだけた言い方。
+      en: My grandma still only uses the phone for...
+    next: phone
+
+  # The slip: reading the message in silence while he is mid-sentence. Leaving it, or a quick ちょっとごめん first, is fine;
+  # phone_again offers only those two.
+  phone:
+    type: choice
+    text: その時、テーブルの上の私のスマホが震えた。お母さんから、雪の写真が届いたみたいだ。
+    source: authored
+    hints:
+      ja: ハルトはまだ話しています。スマホを今見るか、あとで見るか考えましょう。
+      note: 「震える」＝ここでは、スマホが小さく動いて知らせる。「届く」＝送ったものが着く。
+      en: Just then, my phone on the table buzzed. It looks like Mum has sent a photo of the snow.
+    teach: { words: [震える] }
+    options:
+      - { text: 「あとで見よう」と思って、スマホを裏返す。, en: "Think \"I'll look later\" and turn the phone face down.", next: haruto_monday }
+      - { text: 「ちょっとごめん」と言ってから、さっと見る。, en: "Say \"Sorry, one sec\" and take a quick look.", next: haruto_monday }
+      - text: 話の途中だけど、黙ってスマホを見る。
+        en: He's mid-sentence, but look at the phone without a word.
+        next: phone_again
+        etiquette:
+          ja: 相手が話している途中で、黙ってスマホを見始めると、話を聞いてもらえていないと感じさせることがあります。「ちょっとごめん」と一言言うか、あとで見るほうが、やさしいです。気にしないカップルもいます。
+          en: Starting to read your phone in silence while someone is talking can make them feel you're not listening. A quick ちょっとごめん, or leaving it until later, is kinder. Some couples don't mind.
+
+  phone_again:
+    type: choice
+    speaker: partner
+    text: ……あれ？ 聞いてる？
+    source: authored
+    hints:
+      ja: ハルトは、話を聞いていないと思いました。あやまるか、スマホを置きましょう。
+      note: 「聞いてる？」＝「聞いている？」の話し言葉。
+      en: ...Huh? Are you listening?
+    options:
+      - { text: 「ごめん、聞いてるよ」と言って、スマホを裏返す。, en: "Say \"Sorry, I'm listening\" and turn the phone face down.", next: haruto_monday }
+      - { text: 「ごめんね。お母さんから写真が来ただけ。あとで見る」と言う。, en: "Say \"Sorry. It's just a photo from Mum. I'll look later.\"", next: haruto_monday }
+
+  haruto_monday:
+    type: line
+    speaker: partner
+    text: ……月曜日の俺、こんな感じだったんだろうな。ずっと仕事のスマホばっかり見てて。まるで別の人みたいだったよな。ほんと、ごめん。
+    source: authored
+    hints:
+      ja: スマホを見るのを見て、月曜日の自分を思い出しました。仕事のスマホばかり見ていたので、もう一度あやまっています。
+      note: 「〜みたいだ」＝〜のようだ（話し言葉）。「ばっかり」＝「ばかり」の話し言葉。
+      en: ...I bet that's what I was like on Monday. Staring at my work phone the whole time. I was like a different person, wasn't I? Really, I'm sorry.
+    teach: { grammar: [g-mitai] }
+    next: forgive_q
+
+  # He apologises a third time: she tells him it's settled. もういいよ／気にしないで／大丈夫／もう謝らなくていいよ／
+  # 仲直りしたでしょ, with ありがとう or 電話で話したし. A bare うん would accept the apology flatly: in no list.
+  forgive_q:
+    type: input
+    text: もう、ちゃんと話してくれたのに。何て言おう？
+    source: authored
+    hints:
+      ja: 「もういいよ」「気にしないで」と言いましょう。
+      note: 「〜なくていい」＝〜する必要はない（もう謝らなくていい）。
+      en: He's already explained everything. What should I say?
+    accept:
+      - prefix: ['', もう, ううん、, ううん、もう, 本当に, 電話で話したし、, 電話で話したし、もう, もうちゃんと話してくれたし、]
+        core: [いいよ, 大丈夫, 大丈夫だよ, 気にしないで, 気にしないでね, 謝らなくていいよ, 謝らなくていい, 謝らないで, 謝らないでよ, 仲直りしたでしょ, 仲直りしたじゃない,
+          わかってるよ, 怒ってないよ, 平気だよ, 平気]
+    next: haruto_onsen
+
+  haruto_onsen:
+    type: line
+    speaker: partner
+    text: ……ありがとな。なあ、仕事がもう少し落ち着いたら、どこか行かないか。大輔が温泉の話をしてただろ。二人で行くのもいいなと思って。
+    source: authored
+    hints:
+      ja: 仕事が落ち着いたら、二人で温泉に行きたい、とハルトが言っています。
+      note: 「行かないか」＝「行こう」とさそう言い方（男性の話し言葉）。「温泉」＝地下からわき出るお湯。またその場所。
+      en: ...Thanks. Hey, once work calms down a bit more, why don't we go somewhere? Daisuke was talking about hot springs, remember? I thought it'd be nice to go, just the two of us.
+    teach: { words: [温泉] }
+    next: onsen_q
+
+  # Yes (行きたい／行こう／楽しみ…) → haruto_yes. Telling him not to rush (落ち着いてからでいいよ／無理しなくていいよ) is a
+  # warm answer too and branches to haruto_soon. A bare うん is in neither list.
+  onsen_q:
+    type: input
+    text: 温泉か……。何て答えよう？
+    source: authored
+    hints:
+      ja: 行きたいなら「いいね、行きたい」。急がなくていいなら「落ち着いてからでいいよ」。
+      note: 「〜てからでいい」＝〜したあとで大丈夫。
+      en: A hot spring... How should I answer?
+    accept:
+      - prefix: ['', いいね、, うん、, わあ、, 温泉、, いいね。, 二人で]
+        core: [行きたい, 行こう, 行こうよ, 行きたいな, 絶対行こう, 楽しみ, 楽しみにしてる, 楽しみにしているね, 賛成, 行こうね, ぜひ行きたい, 温泉に行きたい, 温泉に行こう]
+    next: haruto_yes
+    branches:
+      - accept:
+          - prefix: ['', うん、, 行きたいけど、, いいね。でも、, 嬉しいけど、]
+            core: [落ち着いてからでいいよ, 仕事が落ち着いてからでいいよ, 無理しなくていいよ, 急がなくていいよ, 落ち着いたら行こう, 仕事が落ち着いたら行こう, 落ち着いたらね]
+        next: haruto_soon
+
+  haruto_yes:
+    type: line
+    speaker: partner
+    text: よし、決まり。いいところ、探しとくよ。
+    source: authored
+    hints:
+      ja: 行くことに決めました。ハルトがいい温泉を探します。
+      note: 「探しとく」＝「探しておく」の話し言葉。
+      en: Right, it's decided. I'll look for a good place.
+    teach: { words: [探す] }
+    next: closing
+
+  haruto_soon:
+    type: line
+    speaker: partner
+    text: ありがとな。でも、俺が行きたいんだよ。早く行けるように、仕事、がんばる。いいところ、探しとくよ。
+    source: authored
+    hints:
+      ja: ハルトは、自分が行きたいと言っています。早く行けるように、仕事をがんばります。温泉を探します。
+      note: 「〜ように」＝〜ができるために。「探しとく」＝「探しておく」の話し言葉。
+      en: Thanks. But I'm the one who wants to go. I'll work hard so we can go soon. I'll look for a good place.
+    teach: { words: [探す] }
+    next: closing
+
+  closing:
+    type: line
+    speaker: 店員
+    text: 恐れ入ります。まもなく閉店のお時間です。
+    source: authored
+    hints:
+      ja: お店の人です。もうすぐ店が終わる時間です。
+      note: 「恐れ入ります」＝すみません（ていねい）。「閉店」＝店を閉めること。
+      en: Excuse me. We'll be closing shortly.
+    teach: { words: [閉店] }
+    next: walk
+
+  walk:
+    type: line
+    text: 気がつくと、もう九時だった。駅まで、うっすら積もった雪の上を二人で歩いた。ハルトは、私があげた手袋をしている。
+    source: authored
+    hints:
+      ja: もう九時でした。少しだけ雪のある道を、駅まで歩きました。ハルトは、クリスマスにもらった手袋をしています。
+      note: 「気がつくと」＝ふと気づいたら。「うっすら」＝少しだけ、うすく。「積もる」＝雪などが重なって、高くなる。
+      en: Before I knew it, it was already nine. We walked to the station together over the thin layer of snow. Haruto is wearing the gloves I gave him.
+    teach: { words: [積もる] }
+    next: haruto_bye
+
+  haruto_bye:
+    type: line
+    speaker: partner
+    text: 今日は、会えてよかった。滑るから、気をつけて帰れよ。また連絡する。
+    source: authored
+    hints:
+      ja: 今日会えて、うれしかった。道が滑るので、気をつけて帰って。また連絡します。
+      note: 「〜てよかった」＝〜して、うれしい。「帰れよ」＝「帰って」の強い、親しい言い方。
+      en: I'm glad we met up today. It's slippery, so get home safe. I'll message you.
+    teach: { grammar: [g-te-yokatta] }
+    next: close
+
+  close:
+    type: line
+    text: 改札で手を振って別れた。帰りの電車の窓から、雪の町を見た。ゆっくり話せて、よかった。
+    source: authored
+    hints:
+      ja: 改札でさよならをしました。電車から雪の町を見ました。ゆっくり話せて、うれしかったです。
+      note: 「別れる」＝いっしょにいた人と、はなれる。「改札」＝駅で切符やカードを使って入るところ。
+      en: We waved goodbye at the ticket gate. On the train home, I looked out at the snowy town. I'm glad we got to talk properly.
+    teach: { words: [別れる, 改札] }
+    next: done
+
+  done:
+    type: end
