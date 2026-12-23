@@ -1,0 +1,451 @@
+# Day 62, 昼 at 駅前の美容院 (Saturday 30 January 2027): a haircut. Away slot from the station (`away: hair-salon`),
+#   right after day62-tourist (she reached the station at 一時 for her 一時半 appointment). All profiles; male players get
+#   variants where the wording really differs (ears and sides instead of shoulders and a fringe line).
+# Canon before today: she last had her hair cut before the end of the year (not in canon; set here); the 雪野温泉 trip
+#   (days 54–56) and the tourist at the station this afternoon (day62-tourist) are small-talk material.
+# The stylist (`biyoushi`, 美容師さん): 接客敬語, friendly, no gender.
+# New canon: 駅前の美容院, Sat 30 Jan 一時半 (booked ahead). Her hair had grown since before New Year; she asked for
+#   about 三センチ off (the length typed is not tracked; 二〜五センチ, 毛先をそろえる, 少しだけ all go on). The fringe
+#   (前髪): trimmed level with the eyebrows or left as it was (not tracked); shampoo (the water fine, or a little hot and
+#   cooled); かゆいところはございませんか; styling product or none (flag `haircut_wax` = yes | no); in the mirror she
+#   was happy or asked for a little more off the sides. カット＋シャンプー 四千四百円. Her head feels light; the wind is
+#   cold on her neck. A later quest (day 63) may notice the new haircut.
+# Flow: arrive (narration: hair grown) → welcome (予約の{player}様; coat taken) → length_q (typed target: 三センチぐらい
+#   切ってください) → length_ok → fringe (choice; etiquette: blaming the last salon; fringe_again offers the other two) →
+#   fringe_ok → water_q (typed: ちょうどいいです／大丈夫です; 少し熱いです branches to water_hot, then rejoins) →
+#   itch_q (typed: 大丈夫です／ありません; an itchy spot branches to itch_yes, then rejoins) → talk (choice, three fine
+#   options: the tourist, the trip, plans) → talk_tourist | talk_trip | talk_plan → cut (narration) → dry → wax_q (typed:
+#   お願いします → wax; 大丈夫です／結構です → no_wax: both natural, R15) → mirror (choice, both fine) → mirror_fix? → pay →
+#   after → end.
+# Grammar (no new target for this quest): review g-ku-suru (短くしてください / 軽くする), g-te-moraemasen-ka
+#   (mirror_fix, after her もう少しだけ短くしてもらえますか), g-joshi-mo (talk_tourist: この町にも), g-gozaimasu (itch_q: ございませんか).
+# Etiquette point: badmouthing the previous salon and telling the stylist to "do it properly" puts them on the spot;
+#   saying what went wrong as what you want this time (前髪が短くなりすぎたので、今日は長めに) gets the same across
+#   kindly (hedged).
+# Reads: none. Flags set: haircut_wax = yes | no.
+# validate warnings kept: 一時半, 三センチ, 四千四百円 (readings merged so they read as one number; not headwords);
+#   お待ち (お待ちしております, the humble お＋V＋する; JMdict lists 待つ).
+# Typed answers in full forms; the engine strips leading fillers and a final ね／よ. A bare はい is in no list.
+id: day62-haircut
+title: 昼・美容院
+review: unreviewed
+start: arrive
+readings:
+  一時半: いちじはん
+  三センチ: さんせんち
+  四千四百円: よんせんよんひゃくえん
+  前髪: まえがみ
+  毛先: けさき
+  様: さま               # {player}様 (kuromoji reads it よう)
+  美容院: びよういん     # one JMdict entry
+  長さ: ながさ           # one JMdict entry
+  先に: さきに           # one JMdict entry (先に, adverb)
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  伸びる: { id: 1358870, sense: 1 }    # 髪が伸びる: "to lengthen"
+  固い: { id: 1257110, sense: 2 }      # 顔が固くなる: "stiff"
+  先に: { id: 1387280, sense: 2 }      # 先にシャンプー: "first, before (something else)"
+  流す: { id: 1552120, sense: 3 }      # シャンプーを流す: "to wash away"
+  当たる: { id: 1448810, sense: 1 }    # 風が首に当たる: "to strike"
+  助かる: { id: 1344380, sense: 3 }    # 言っていただいて、助かります: "to be helped, to be saved trouble"
+nodes:
+  arrive:
+    type: line
+    text: 一時半、駅前の美容院。年末から一回も切っていないから、髪がずいぶん伸びた。毛先が、もう肩の下まである。
+    source: authored
+    variants:
+      - when: { player: male }
+        text: 一時半、駅前の美容院。年末から一回も切っていないから、髪がずいぶん伸びた。横の髪が、もう耳にかかっている。
+        hints:
+          ja: 美容院に来ました。十二月から髪を切っていないので、長くなりました。耳の上まで髪があります。
+          note: 「伸びる」＝長くなる。「耳にかかる」＝髪が耳の上に来る。「年末」＝一年の終わりのころ。
+          en: "Half past one, the salon by the station. I haven't had a cut once since the end of the year, so my hair's grown a lot. The sides are already over my ears."
+    hints:
+      ja: 美容院に来ました。十二月から髪を切っていないので、長くなりました。肩の下まで髪があります。
+      note: 「伸びる」＝長くなる。「毛先」＝髪のいちばん先。「年末」＝一年の終わりのころ。
+      en: "Half past one, the salon by the station. I haven't had a cut once since the end of the year, so my hair's grown a lot. The ends already come below my shoulders."
+    teach: { words: [美容院, 髪, 伸びる] }
+    next: welcome
+
+  welcome:
+    type: line
+    speaker: biyoushi
+    text: いらっしゃいませ。一時半にご予約の{player}様ですね。コートとお荷物、お預かりします。こちらのお席へどうぞ。
+    source: authored
+    hints:
+      ja: 美容師さんが、予約を確かめて、コートと荷物を持ってくれます。席に案内してくれます。
+      note: 「お預かりします」＝しばらく持っています（丁寧な言い方）。「お席」＝座る所。
+      en: Welcome. You're {player}, booked for half past one? I'll take your coat and bag. This seat, please.
+    teach: { words: [予約, 預かる, 席] }
+    next: length_q
+
+  # The target: 三センチぐらい切ってください (arrive showed how long it has got; the hint names 三センチ). Other lengths
+  # from two to five centimetres, 毛先をそろえる and 少しだけ are fine too: length_ok fits them all.
+  length_q:
+    type: input
+    speaker: biyoushi
+    text: 今日は、どうなさいますか。長さは、どのくらい切りましょうか。
+    source: authored
+    hints:
+      ja: 三センチぐらい短くしたいです。「三センチぐらい切ってください」と言いましょう。
+      note: 「どうなさいますか」＝どうしますか（お客さんへの丁寧な言い方）。「〜ぐらい」＝だいたい。
+      en: What are we doing today? How much shall I take off? (Ask for about three centimetres off.)
+    teach: { words: [長さ] }
+    accept:
+      - prefix: ['', 長さは, 全体を, 全体的に, えっと、長さは]
+        core: [三センチぐらい切ってください, 三センチくらい切ってください, 三センチ切ってください, 三センチぐらいお願いします, 三センチくらいお願いします, 三センチぐらいでお願いします, 三センチぐらい切ってもらえますか, 三センチぐらい切ってほしいです, 三センチぐらい, 三センチぐらいで, 三センチ, 二センチぐらい切ってください, 二センチぐらいでお願いします, 四センチぐらい切ってください, 四センチぐらいでお願いします, 五センチぐらい切ってください, 五センチぐらいでお願いします, 三センチから五センチぐらい切ってください]
+      - 毛先をそろえるぐらいでお願いします
+      - 毛先をそろえてください
+      - 少しだけ切ってください
+      - 少しだけ短くしてください
+      - 少し短くしてください
+    next: length_ok
+
+  length_ok:
+    type: line
+    speaker: biyoushi
+    text: かしこまりました。では、毛先をそろえながら、少し軽くしますね。
+    source: authored
+    variants:
+      - when: { player: male }
+        text: かしこまりました。では、横と後ろを短めにして、全体を少し軽くしますね。
+        hints:
+          ja: 分かりました。横と後ろを少し短くして、髪を少なくします。
+          note: 「短め」＝少し短い。「軽くする」＝髪を少なくして、重く見えないようにする。
+          en: Certainly. I'll keep the sides and back on the short side and lighten it all a little.
+    hints:
+      ja: 分かりました。髪の先を同じ長さにして、髪を少なくします。
+      note: 「そろえる」＝同じ長さにする。「軽くする」＝髪を少なくして、重く見えないようにする。
+      en: Certainly. I'll even up the ends and lighten it a little.
+    teach: { words: [軽い], grammar: [g-ku-suru] }
+    next: fringe
+
+  # Options 1 and 2 are fine; option 3 is the slip (its en does not give it away).
+  fringe:
+    type: choice
+    speaker: biyoushi
+    text: 前髪は、どうしましょうか。
+    source: authored
+    variants:
+      - when: { player: male }
+        options:
+          - text: 前髪は、眉にかからないぐらいでお願いします。
+            en: "The front, just clear of my eyebrows, please."
+            next: fringe_ok
+          - text: 前は、長さはそのままで、少しだけ整えてください。
+            en: Keep the front the same length, just tidy it a little.
+            next: fringe_ok
+          - text: 前の店、すごく下手だったんです。今日はちゃんと切ってくださいね。
+            en: The last place was really bad at it. Do a proper job today, OK?
+            next: fringe_again
+            etiquette:
+              ja: 前の店の悪口や「ちゃんと切って」は、美容師さんに強く聞こえることがあります。前回うまくいかなかったことは、「前が短くなりすぎたので、今日は少し長めに」のように、今日してほしいことで言うと、気持ちよく伝わります。
+              en: "Running down the last salon and saying \"do it properly\" can come across as harsh to the stylist. Putting what went wrong as what you'd like today (\"the front ended up too short last time, so a bit longer today\") gets it across nicely."
+    hints:
+      ja: 前の髪の長さを、どうしたいか言いましょう。
+      note: 「前髪」＝おでこの上の髪。「眉」＝目の上の毛。「整える」＝きれいにする。
+      en: What shall we do with your fringe?
+    teach: { words: [前髪] }
+    options:
+      - text: 前髪は、眉の上でそろえてください。
+        en: Please cut my fringe straight, just above my eyebrows.
+        next: fringe_ok
+      - text: 前髪は、長さはそのままで、少しだけ整えてください。
+        en: Keep my fringe the same length, just tidy it a little.
+        next: fringe_ok
+      - text: 前の店、すごく下手だったんです。今日はちゃんと切ってくださいね。
+        en: The last place was really bad at it. Do a proper job today, OK?
+        next: fringe_again
+        etiquette:
+          ja: 前の店の悪口や「ちゃんと切って」は、美容師さんに強く聞こえることがあります。前回うまくいかなかったことは、「前髪が短くなりすぎたので、今日は少し長めに」のように、今日してほしいことで言うと、気持ちよく伝わります。
+          en: "Running down the last salon and saying \"do it properly\" can come across as harsh to the stylist. Putting what went wrong as what you'd like today (\"my fringe ended up too short last time, so a bit longer today\") gets it across nicely."
+
+  fringe_again:
+    type: choice
+    text: 美容師さんの顔が、少し固くなった。言い方を変えよう。
+    source: authored
+    variants:
+      - when: { player: male }
+        options:
+          - text: すみません。前回、前が短くなりすぎたので、今日は眉にかからないぐらいでお願いします。
+            en: Sorry. The front ended up too short last time, so just clear of my eyebrows today, please.
+            next: fringe_ok
+          - text: すみません。前は、長さはそのままで、少しだけ整えてください。
+            en: Sorry. Keep the front the same length, just tidy it a little.
+            next: fringe_ok
+    hints:
+      ja: 美容師さんは、少しいやな気持ちになりました。今日してほしいことを言いましょう。
+      note: 「固くなる」＝やわらかくなくなる（ここでは、顔が笑わなくなる）。「前回」＝この前の時。
+      en: "The stylist's face stiffened a little. Let me put it another way."
+    teach: { words: [固い] }
+    options:
+      - text: すみません。前回、前髪が短くなりすぎたので、今日は眉の上でそろえてください。
+        en: Sorry. My fringe ended up too short last time, so just above my eyebrows today, please.
+        next: fringe_ok
+      - text: すみません。前髪は、長さはそのままで、少しだけ整えてください。
+        en: Sorry. Keep my fringe the same length, just tidy it a little.
+        next: fringe_ok
+
+  fringe_ok:
+    type: line
+    speaker: biyoushi
+    text: はい、かしこまりました。では、先にシャンプーをしますので、こちらへどうぞ。
+    source: authored
+    hints:
+      ja: 分かりました。切る前に、髪を洗います。洗う所へ行きます。
+      note: 「先に」＝ほかのことの前に。「〜ますので」＝〜ので（丁寧）。
+      en: Certainly. We'll do the shampoo first, so this way, please.
+    teach: { words: [先に] }
+    next: water_q
+
+  # The target: ちょうどいいです／大丈夫です. 少し熱いです is a fine answer too and branches to water_hot, then rejoins.
+  water_q:
+    type: input
+    speaker: biyoushi
+    text: お湯の温度は、いかがですか。熱くないですか。
+    source: authored
+    hints:
+      ja: お湯の熱さは、ちょうどいいです。「ちょうどいいです」と答えましょう。
+      note: 「温度」＝どのくらい熱いか、冷たいか。「いかがですか」＝どうですか（丁寧）。
+      en: How's the water temperature? Not too hot? (Say it's just right.)
+    teach: { words: [お湯, 温度] }
+    accept:
+      - prefix: ['', はい、, いえ、, はい、ちょうど, 温度は]
+        core: [ちょうどいいです, 大丈夫です, 熱くないです, 気持ちいいです, ちょうどいいです。ありがとうございます, 大丈夫です。ありがとうございます]
+      - prefix: ['', はい、, いえ、]
+        core: [ちょうどいい, 大丈夫, 熱くないです, いい温度です, ちょうどいい温度です]
+    next: itch_q
+    branches:
+      - accept:
+          - prefix: ['', あ、, すみません、, ちょっと, 少し]
+            core: [熱いです, 少し熱いです, ちょっと熱いです, 熱いかもしれません, もう少しぬるくしてください, もう少しぬるくしてもらえますか, 少しぬるくしてください]
+        next: water_hot
+
+  water_hot:
+    type: line
+    speaker: biyoushi
+    text: 失礼しました。少しぬるくしますね。……これくらいで、いかがでしょう。
+    source: authored
+    hints:
+      ja: すみません。お湯を少し冷たくします。これでどうですか。
+      note: 「ぬるい」＝少しだけ温かい。熱くない。「失礼しました」＝すみませんでした（丁寧）。
+      en: I'm sorry. I'll make it a little cooler... How's this?
+    teach: { words: [ぬるい] }
+    next: itch_q
+
+  # The target: 大丈夫です／ありません. Naming an itchy spot is a fine answer too and branches to itch_yes, then rejoins.
+  itch_q:
+    type: input
+    speaker: biyoushi
+    text: かゆいところは、ございませんか。
+    source: authored
+    hints:
+      ja: かゆいところは、ありません。「大丈夫です」と答えましょう。
+      note: 「かゆい」＝かきたくなる感じ。「ございませんか」＝ありませんか（とても丁寧）。美容院でよく聞く言葉です。
+      en: Is there anywhere itchy? (Say you're fine.)
+    teach: { words: [かゆい], grammar: [g-gozaimasu] }
+    accept:
+      - prefix: ['', はい、, いえ、, いいえ、]
+        core: [大丈夫です, ありません, ないです, 特にありません, 特にないです, 大丈夫, ない, ありません。気持ちいいです, 大丈夫です。気持ちいいです, 気持ちいいです]
+    next: talk
+    branches:
+      - accept:
+          - prefix: ['', あ、, すみません、, じゃあ、]
+            core: [右の後ろがかゆいです, 左の後ろがかゆいです, 後ろがかゆいです, 耳の後ろがかゆいです, 右耳の後ろがかゆいです, 左耳の後ろがかゆいです, 上がかゆいです, 頭の上がかゆいです, 少し右がかゆいです, 少し左がかゆいです, 右の後ろをお願いします, 耳の後ろをお願いします, 後ろの方をお願いします]
+        next: itch_yes
+
+  itch_yes:
+    type: line
+    speaker: biyoushi
+    text: このあたりですね。……はい、では、流しますね。
+    source: authored
+    hints:
+      ja: 美容師さんが、かゆいところを洗ってくれました。シャンプーを水で落とします。
+      note: 「このあたり」＝この近く。「流す」＝水で落とす。
+      en: Around here? ...Right, I'll rinse now.
+    teach: { words: [流す] }
+    next: talk
+
+  # Three fine options; each gets its own short reply, then cut.
+  talk:
+    type: choice
+    speaker: biyoushi
+    text: 今日は、お休みですか。
+    source: authored
+    hints:
+      ja: 美容師さんが、今日のことを聞いています。何か話しましょう。
+      note: 「お休み」＝仕事がない日。「観光客」＝旅行で来た人。
+      en: Day off today?
+    options:
+      - text: はい。さっき駅で、フィンランドの観光客の人に道を教えてきました。
+        en: Yes. Just now at the station I gave directions to a tourist from Finland.
+        next: talk_tourist
+      - text: はい。先週は、雪野温泉に行ってきたんです。
+        en: Yes. I went to Yukino Onsen last weekend.
+        next: talk_trip
+      - text: はい。このあと、駅ビルで買い物をしようと思っています。
+        en: Yes. After this I'm thinking of doing some shopping in the station building.
+        next: talk_plan
+
+  talk_tourist:
+    type: line
+    speaker: biyoushi
+    text: そうなんですか。最近、この町にも、外国の人が増えましたよね。うちのお店にも、時々いらっしゃいますよ。
+    source: authored
+    hints:
+      ja: 最近、町に外国の人が多くなりました。この美容院にも、時々来ます。
+      note: 「増える」＝数が多くなる。「いらっしゃる」＝来る（尊敬語）。「この町にも」＝ほかの町と同じように、この町に（に＋も）。
+      en: Really? There are more and more visitors from abroad in this town lately. Some come to our salon now and then too.
+    teach: { words: [増える, 最近], grammar: [g-joshi-mo] }
+    next: cut
+
+  talk_trip:
+    type: line
+    speaker: biyoushi
+    text: いいですね！ 雪の中の温泉、憧れます。私も、毎年行きたいと思いながら、なかなか行けなくて。
+    source: authored
+    hints:
+      ja: 雪の温泉に行ってみたいです。毎年行きたいけれど、行けません。
+      note: 「憧れる」＝そうなりたい、してみたいと強く思う。「〜ながら」＝〜けれど。「なかなか〜ない」＝簡単には〜ない。
+      en: Lovely! A hot spring in the snow, I'd love that. Every year I mean to go, but I never manage it.
+    teach: { words: [憧れる] }
+    next: cut
+
+  talk_plan:
+    type: line
+    speaker: biyoushi
+    text: いいですね。髪を切ったあとは、どこかに出かけたくなりますよね。
+    source: authored
+    hints:
+      ja: 髪を切ると、出かけたい気持ちになります。
+      note: 「出かける」＝家などから外へ行く。「〜たくなる」＝したい気持ちになる。
+      en: Nice. After a haircut you always feel like going out somewhere, don't you.
+    teach: { words: [出かける] }
+    next: cut
+
+  cut:
+    type: line
+    text: はさみの音が、気持ちいい。切った髪が、少しずつ床に落ちていく。鏡の中の自分が、だんだん軽くなっていく。
+    source: authored
+    hints:
+      ja: 美容師さんが、はさみで髪を切っています。髪が下に落ちます。鏡を見ると、髪が少なくなっていきます。
+      note: 「はさみ」＝紙や髪を切る道具。「床」＝部屋の下の平らな所。「だんだん」＝少しずつ。
+      en: The sound of the scissors is soothing. Bit by bit the cut hair falls to the floor. The me in the mirror gets lighter and lighter.
+    teach: { words: [はさみ, 床, 鏡] }
+    next: dry
+
+  dry:
+    type: line
+    speaker: biyoushi
+    text: では、ドライヤーで乾かしますね。熱かったら、言ってください。
+    source: authored
+    hints:
+      ja: 髪をドライヤーで乾かします。熱かったら、教えてください。
+      note: 「乾かす」＝水をなくす。「〜たら、言ってください」＝もし〜なら、教えてください。
+      en: Now I'll blow-dry it. Tell me if it's too hot.
+    teach: { words: [乾かす] }
+    next: wax_q
+
+  # Two natural answers (R15): お願いします → wax (haircut_wax yes); 大丈夫です／結構です／なしで → no_wax
+  # (haircut_wax no). いいです alone is ambiguous here (yes or no) and is in neither list.
+  wax_q:
+    type: input
+    speaker: biyoushi
+    text: 最後に、ワックスを少しつけましょうか。
+    source: authored
+    hints:
+      ja: つけてほしい時は「お願いします」、いらない時は「大丈夫です」と答えます。
+      note: 「ワックス」＝髪の形を作るためのもの。「〜ましょうか」＝〜しますか（相手のためにすることを聞く）。
+      en: Shall I put a little wax in to finish? (Say yes please, or that you're fine without.)
+    accept:
+      - prefix: ['', はい、, じゃあ、, あ、, 少しだけ]
+        core: [お願いします, 少しお願いします, つけてください, 少しつけてください, お願いします。ありがとうございます]
+    next: wax
+    branches:
+      - accept:
+          - prefix: ['', いえ、, いいえ、, あ、, すみません、]
+            core: [大丈夫です, 結構です, いりません, 要らないです, なしでお願いします, なしで大丈夫です, つけなくていいです, つけなくて大丈夫です, 今日は大丈夫です, 今日はなしで, 大丈夫です。ありがとうございます, 結構です。ありがとうございます]
+        next: no_wax
+
+  wax:
+    type: line
+    speaker: biyoushi
+    effects: { flags: { haircut_wax: yes } }
+    text: はい。少しだけつけて、毛先を動かしますね。軽く見えますよ。
+    source: authored
+    hints:
+      ja: ワックスを少しつけて、髪の先の形を作ります。
+      note: 「動かす」＝場所や形を変える。ここでは、髪の先に動きを出すこと。
+      en: Sure. Just a little, to give the ends some movement. It'll look lighter.
+    teach: { words: [動かす] }
+    next: mirror
+
+  no_wax:
+    type: line
+    speaker: biyoushi
+    effects: { flags: { haircut_wax: no } }
+    text: かしこまりました。では、このまま、ブラシで整えますね。
+    source: authored
+    hints:
+      ja: 分かりました。ワックスはつけないで、ブラシできれいにします。
+      note: 「このまま」＝今のままで。「整える」＝きれいにする。
+      en: Certainly. I'll just tidy it with a brush, then.
+    teach: { words: [整える] }
+    next: mirror
+
+  # Both options are fine: happy, or a little more off the sides (mirror_fix).
+  mirror:
+    type: choice
+    speaker: biyoushi
+    text: 後ろは、こんな感じです。いかがでしょうか。
+    source: authored
+    hints:
+      ja: 美容師さんが、鏡で後ろの髪を見せています。どうか言いましょう。
+      note: 「こんな感じ」＝このような様子。「いかがでしょうか」＝どうですか（とても丁寧）。
+      en: This is the back. How does that look?
+    teach: { words: [感じ] }
+    options:
+      - text: すごくいいです。ありがとうございます。
+        en: It looks great. Thank you.
+        next: pay
+      - text: いい感じです。あの、横をもう少しだけ短くしてもらえますか。
+        en: It's nice. Um, could you take the sides a little shorter?
+        next: mirror_fix
+
+  mirror_fix:
+    type: line
+    speaker: biyoushi
+    text: もちろんです。言っていただいて、助かります。……これで、いかがですか。
+    source: authored
+    hints:
+      ja: もちろん、短くします。言ってくれて、ありがたいです。これでどうですか。
+      note: 「言っていただいて」＝言ってくれて（丁寧）。「助かる」＝手伝ってもらったようで、ありがたい。
+      en: Of course. It really helps when you tell me. ...How about this?
+    teach: { words: [助かる], grammar: [g-te-moraemasen-ka] }
+    next: pay
+
+  pay:
+    type: line
+    speaker: biyoushi
+    text: お疲れ様でした。カットとシャンプーで、四千四百円になります。またのご来店を、お待ちしております。
+    source: authored
+    hints:
+      ja: 終わりました。全部で四千四百円です。また来てください。
+      note: 「ご来店」＝お店に来ること（丁寧）。「お待ちしております」＝待っています（謙譲語）。
+      en: All done. That'll be 4,400 yen for the cut and shampoo. We look forward to seeing you again.
+    teach: { words: [来店] }
+    next: after
+
+  after:
+    type: line
+    text: 外に出ると、冷たい風が首に当たった。でも、頭がすごく軽い。駅のガラスに映った自分を、つい見てしまう。
+    source: authored
+    hints:
+      ja: 外は風が冷たいです。でも、髪が短くなって、気持ちがいいです。ガラスの中の自分を見ます。
+      note: 「当たる」＝ものが、体にふれる。「映る」＝ガラスや鏡に形が見える。「つい」＝そうするつもりはないのに。
+      en: Outside, a cold wind hit my neck. But my head feels so light. I can't help looking at myself reflected in the station's glass.
+    teach: { words: [首, 映る] }
+    next: end
+
+  end:
+    type: end
