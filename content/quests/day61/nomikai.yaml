@@ -1,0 +1,470 @@
+# Day 61, 夜 at 居酒屋「まるや」 by the station (Friday 29 January 2027), all profiles; an away slot from the station
+#   (`izakaya`, as on days 19 and 41). A small drinks after work: 田中先輩 invited her and 鈴木さん after lunch ("January,
+#   well done"; the first time the three of them drink together since the 忘年会). Light talk: 雪野 (ようです review),
+#   田中先輩's gentle teasing about the trip (story ruling 1: f-m hints, she deflects; other profiles: a solo trip),
+#   鈴木さん's growth (his first piece of work done alone passed review first time this week: ruling 4), and paying.
+# Canon used: she isn't strong with alcohol (day 19: ウーロン茶; day 41); the 温泉まんじゅう handed out on Mon 25 Jan
+#   (ruling 1); 鈴木さん deleted a page of the 手順書 in December (day 17); development runs in February (ruling 1).
+# Flow: arrive (七時, invited after lunch) → seat (三名様, お通し) → menu (document: drinks) → staff_ask (target ご注文は)
+#   → tanaka_order (生二つ) → drink (typed, 店員: そちらのお客様は？; a soft drink → drink_soft (flag nomikai_drink =
+#   soft); beer／highball／sour branch to drink_alcohol (alcohol)) → drinks_come (choice; etiquette: drinking before the
+#   乾杯 → drinks_again with the two good options) → kanpai → food (店員: お料理のご注文は？) → food_pick (choice, not
+#   tracked) → staff_confirm (ご注文は以上でよろしいですか) → suzuki_yukino (ようです review: 雪野、楽しかったようですね) →
+#   tanaka_tease (f-m: who did you go with? / others: a solo trip with skiing) → deflect (choice, both fine) →
+#   tanaka_laugh → suzuki_review (田中先輩: his first solo fix passed review first time) → suzuki_thanks → praise
+#   (choice, both fine) → tanaka_memory (December's deleted page; 成長) → time_up (九時, 合計九千円) → pay (田中先輩 pays
+#   more: 四千円, the two of them 二千五百円 each) → pay_choice (both fine; 割り勘 offer → tanaka_insist) → outside → end.
+# Grammar: g-gochuumon-wa (vault "ご注文は (mitä saisi olla)", note created here): staff_ask (お飲み物のご注文は？), food
+#   (お料理のご注文は？), staff_confirm (ご注文は以上で). Review: g-you-desu (vault "普通形ようです …", day 41):
+#   suzuki_yukino (楽しかったようですね: he guesses from how she looked on Monday).
+# Registers: 店員 接客敬語 (何名様, お決まりですか, 以上でよろしいでしょうか); 田中先輩 friendly casual to both juniors
+#   (〜だよね, 〜ね; she calls him 鈴木さん, as in earlier quests); 鈴木さん polite to both (〜です, 〜てくださった); the player polite to 田中先輩 and polite,
+#   a little softer, to 鈴木さん (as in earlier quests).
+# Etiquette point: at a work drinks the first glass usually waits until everyone's drink has come and someone has said
+#   乾杯; starting early can feel rude, especially with seniors. Hedged.
+# Flags: sets nomikai_drink = soft | alcohol. Reads none. Paid: 九千円 in all; 田中先輩 四千円, she and 鈴木さん
+#   二千五百円 each.
+# New canon (docs/canon.md "Day 61 nomikai").
+# Typed answers in full forms; the engine strips fillers and a final ね／よ. An ambiguous なんでもいいです／おまかせします
+#   (to "what will you have?") is in no list: it orders nothing.
+id: day61-nomikai
+title: 夜・まるやで小さな飲み会
+review: unreviewed
+start: arrive
+readings:
+  居酒屋: いざかや
+  七時: しちじ
+  九時: くじ
+  忘年会: ぼうねんかい
+  三名様: さんめいさま
+  お通し: おとおし
+  生: なま
+  生ビール: なまびーる
+  枝豆: えだまめ
+  唐揚げ: からあげ
+  焼き鳥: やきとり
+  盛り合わせ: もりあわせ
+  だし巻き卵: だしまきたまご
+  雪野: ゆきの
+  一人: ひとり
+  二人: ふたり
+  行った: { reading: いった, base: 行く }   # kuromoji reads おこなった
+  手順書: てじゅんしょ
+  真っ青: まっさお
+  多め: おおめ
+  割り勘: わりかん
+  九千円: きゅうせんえん
+  四千円: よんせんえん
+  二千五百円: にせんごひゃくえん
+# Prices (九千円, 四千円, 二千五百円) and 三名様 are merged readings: their "not in dictionary" warnings are expected;
+#   they are not taught.
+senses:
+  生: { id: 1378450, sense: 7 }        # 生（ビール）: "draught beer"
+  誘う: { id: 1541900, sense: 1 }       # 飲みに誘う: "to invite"
+  通る: { id: 1433030, sense: 8 }       # レビューで通る: "to pass (a test); to be approved"
+  以上: { id: 1155120, sense: 5 }       # ご注文は以上で: "that's all"
+  おかげ: { id: 1001640, sense: 2 }     # 教えてくださったおかげ: "assistance, help"
+  ごまかす: { id: 1271480, sense: 3 }   # あ、ごまかした (f-m variant only: the "matches no word" warning in f-f／m-f／m-m is expected)
+  真っ青: { id: 1604080, sense: 2 }     # 真っ青になる: "ghastly pale, white as a sheet"
+  会計: { id: 1198430, sense: 2 }       # お会計: "bill, check"
+  ずつ: 2006560                       # 二千五百円ずつ: "apiece, each"
+nodes:
+  arrive:
+    type: line
+    text: 金曜日の夜七時。昼休みのあと、田中先輩に「一月、お疲れ様ってことで、軽く飲みに行かない？」と誘われて、鈴木さんと三人で、駅前の居酒屋まるやに来た。三人で飲むのは、忘年会以来だ。
+    source: authored
+    hints:
+      ja: 金曜日の夜です。田中先輩が「飲みに行こう」と言ったので、鈴木さんと三人で、駅の前の居酒屋に来ました。
+      note: 「誘う」＝いっしょにしようと声をかける。「軽く」＝少しだけ。「〜以来」＝〜の時から、今まで。
+      en: Friday, seven in the evening. After lunch Tanaka-senpai said, "To celebrate getting through January, fancy a quick drink?", so the three of us, with Suzuki-san, came to Maruya, the izakaya by the station. It's the first time the three of us have been drinking since the year-end party.
+    teach: { words: [誘う, 以来] }
+    next: seat
+
+  seat:
+    type: line
+    speaker: 店員
+    text: いらっしゃいませ！三名様ですね。こちらのお席へどうぞ。……こちら、お通しです。
+    source: authored
+    hints:
+      ja: お店の人が、三人の席に案内しました。最初に、小さい料理を持ってきました。
+      note: 「三名様」＝三人（お店の言い方）。「お通し」＝居酒屋で、注文の前に出てくる小さい料理。たいてい、お金がかかります。
+      en: Welcome! Three of you? This way, please. ...Here's your otōshi.
+    teach: { words: [お通し] }
+    next: menu
+
+  # Show before you expect: every drink here is orderable in drink.
+  menu:
+    type: line
+    style: document
+    text: |-
+      お飲み物
+      生ビール　五百五十円
+      ハイボール　四百五十円
+      レモンサワー　四百五十円
+      ウーロン茶　三百円
+      オレンジジュース　三百円
+    source: authored
+    hints:
+      ja: 飲み物のメニューです。お酒と、お酒じゃない飲み物があります。
+      note: 「生ビール」＝びんや缶に入れていない、たるから出すビール。「ハイボール」＝ウイスキーを炭酸で割った飲み物。「サワー」＝お酒に果物の味と炭酸を入れた飲み物。
+      en: "Drinks: draught beer ¥550, highball ¥450, lemon sour ¥450, oolong tea ¥300, orange juice ¥300."
+    next: staff_ask
+
+  staff_ask:
+    type: line
+    speaker: 店員
+    text: お飲み物のご注文は、お決まりですか？
+    source: authored
+    hints:
+      ja: お店の人が、何を飲むか聞いています。
+      note: 「ご注文は？」＝何を頼みますか（お店の人が聞く言い方）。「お決まりですか」＝もう決めましたか。
+      en: Have you decided on your drinks?
+    teach: { grammar: [g-gochuumon-wa] }
+    next: tanaka_order
+
+  tanaka_order:
+    type: line
+    speaker: tanaka
+    text: 私は生！ 鈴木さんも生でいい？ ……じゃあ、生二つで。
+    source: authored
+    hints:
+      ja: 田中先輩と鈴木さんは、生ビールを飲みます。
+      note: 「生」＝生ビール。「〜でいい？」＝〜でかまわない？
+      en: Draught beer for me! Beer OK for you too, Suzuki-san? ...Two draught beers, then.
+    teach: { words: [生] }
+    next: drink
+
+  # Two natural directions: a soft drink (she isn't strong with alcohol, day 19) → drink_soft; an alcoholic drink from
+  # the menu, or "the same" (= 生, as the other two) → drink_alcohol. Every drink on the menu is orderable.
+  # Ambiguous なんでもいいです／おまかせします／同じ (bare) orders nothing clear: in no list. Rejected: はい, ビール
+  # じゃないです, お水 (not on the menu; a real request, but the scene shows the menu and the hints steer to it).
+  drink:
+    type: input
+    speaker: 店員
+    text: かしこまりました。そちらのお客様は、何になさいますか？
+    source: authored
+    hints:
+      ja: メニューから飲み物を選んで、「ウーロン茶をお願いします」のように頼みましょう。
+      note: 「〜になさいますか」＝〜にしますか（ていねい）。頼む時は「〜をお願いします」「〜で」「〜にします」「〜を一つ」。
+      en: Certainly. And what will you have?
+    accept:
+      - ウーロン茶をお願いします
+      - ウーロン茶
+      - オレンジジュース
+      - prefix: [ウーロン茶, オレンジジュース, 私はウーロン茶, 私はオレンジジュース]
+        core: [で, でお願いします, をお願いします, お願いします, をください, ください, にします, を一つ, を一つお願いします, を一つください, がいいです]
+    next: drink_soft
+    branches:
+      - accept:
+          - 生
+          - 生ビール
+          - ビール
+          - ハイボール
+          - レモンサワー
+          - prefix: [生, 生ビール, ビール, ハイボール, レモンサワー, 私も生, 私も生ビール, 私もビール, 私はハイボール, 私はレモンサワー]
+            core: [で, でお願いします, をお願いします, お願いします, をください, ください, にします, を一つ, を一つお願いします, を一つください, がいいです]
+          - prefix: ['', 私も]
+            core: [同じもので, 同じものをお願いします, 同じのをお願いします, 同じのでお願いします]
+          - 生三つで
+          - 生三つでお願いします
+        next: drink_alcohol
+
+  drink_soft:
+    type: line
+    speaker: tanaka
+    text: そうだよね。{player}さん、お酒はあんまり強くないもんね。無理しないのが一番！
+    source: authored
+    hints:
+      ja: 田中先輩は、私がお酒に強くないことを知っています。飲まなくていいと言っています。
+      note: 「強くない」＝ここでは、お酒をたくさん飲めない。「無理しない」＝できないことを、がんばってしない。
+      en: Right. You're not much of a drinker, are you? Best not to push it!
+    effects: { flags: { nomikai_drink: soft } }
+    next: drinks_come
+
+  drink_alcohol:
+    type: line
+    speaker: tanaka
+    text: お、今日は飲むんだ！ 金曜日だもんね。でも、無理しないでね。
+    source: authored
+    hints:
+      ja: 私がお酒を頼んだので、田中先輩は少しおどろいて、うれしそうです。
+      note: 「〜もんね」＝〜だからね（くだけた言い方）。「無理しないで」＝がんばりすぎないで。
+      en: Oh, you're drinking tonight! It is Friday. Don't overdo it, though.
+    effects: { flags: { nomikai_drink: alcohol } }
+    next: drinks_come
+
+  drinks_come:
+    type: choice
+    text: 飲み物が運ばれてきた。私のと鈴木さんのが先に来て、田中先輩のは、まだ来ていない。のどが渇いている。
+    source: authored
+    hints:
+      ja: 全員の飲み物が来るまで、待ちましょう。まだ乾杯をしていません。
+      note: 「運ぶ」＝物を持って、ほかの場所へ移す。「のどが渇く」＝水などが飲みたくなる。
+      en: The drinks are brought over. Mine and Suzuki-san's come first; Tanaka-senpai's hasn't arrived yet. I'm thirsty.
+    teach: { words: [運ぶ] }
+    options:
+      - text: 先輩のが来るまで、待とう。
+        en: I'll wait until senpai's arrives.
+        next: kanpai
+      - text: 鈴木さんに、小さい声で「先輩のを待ちましょうね」と言おう。
+        en: "I'll whisper to Suzuki-san, \"Let's wait for senpai's.\""
+        next: kanpai
+      - text: のどが渇いたから、先に一口だけ飲んじゃおう。
+        en: I'm thirsty, so I'll just have one sip first.
+        next: drinks_again
+        etiquette:
+          ja: 職場の飲み会では、全員の飲み物がそろって「乾杯」をしてから飲み始める人が多いです。先輩や上司がいる時に先に飲むと、失礼だと感じる人もいます。
+          en: At work drinks, most people wait until everyone's drink has arrived and someone has said kanpai before starting. Drinking first, with seniors at the table, can strike some people as rude.
+
+  drinks_again:
+    type: choice
+    text: グラスに手を伸ばしかけて、やめた。まだ、乾杯をしていない。
+    source: authored
+    hints:
+      ja: 乾杯の前です。全員の飲み物が来るまで待ちましょう。
+      note: 「手を伸ばしかける」＝手を伸ばし始める。「乾杯」＝みんなでグラスを上げて、いっしょに飲み始めること。
+      en: I start to reach for my glass, then stop. We haven't said kanpai yet.
+    teach: { words: [乾杯] }
+    options:
+      - text: 先輩のが来るまで、待とう。
+        en: I'll wait until senpai's arrives.
+        next: kanpai
+      - text: 鈴木さんに、小さい声で「先輩のを待ちましょうね」と言おう。
+        en: "I'll whisper to Suzuki-san, \"Let's wait for senpai's.\""
+        next: kanpai
+
+  kanpai:
+    type: line
+    speaker: tanaka
+    text: 来た来た！ みんなそろったね。じゃあ、一月、お疲れ様でした！ 乾杯！
+    source: authored
+    hints:
+      ja: 全員の飲み物が来ました。田中先輩が「乾杯」と言って、飲み始めます。
+      note: 「そろう」＝必要なものや人が、全部集まる。「お疲れ様でした」＝よく働きましたね。
+      en: Here it is! We're all set. Well then, well done on January, everyone! Cheers!
+    teach: { words: [そろう, 乾杯] }
+    next: food
+
+  food:
+    type: line
+    speaker: 店員
+    text: お料理のご注文は、いかがなさいますか？
+    source: authored
+    hints:
+      ja: お店の人が、食べ物は何を頼むか聞いています。
+      note: 「いかがなさいますか」＝どうしますか（とてもていねい）。「ご注文」＝お客さんが頼むもの。
+      en: What would you like to order to eat?
+    teach: { grammar: [g-gochuumon-wa] }
+    next: food_pick
+
+  # Not tracked: all fine.
+  food_pick:
+    type: choice
+    speaker: tanaka
+    text: えっと、枝豆と唐揚げと、焼き鳥の盛り合わせ。{player}さん、ほかに何か食べたいものある？
+    source: authored
+    hints:
+      ja: 田中先輩が料理を頼みました。ほかに食べたい物があれば、言いましょう。
+      note: 「盛り合わせ」＝いろいろな種類を、一つのお皿にのせたもの。「枝豆」＝ゆでた若い大豆。
+      en: Um, edamame, fried chicken and a mixed yakitori platter. Anything else you'd like?
+    teach: { words: [枝豆, 唐揚げ, 盛り合わせ] }
+    options:
+      - { text: じゃあ、だし巻き卵もお願いします。, en: "Then a rolled omelette too, please.", next: staff_confirm }
+      - { text: ポテトサラダもいいですか？, en: "Could we have potato salad too?", next: staff_confirm }
+      - { text: 十分です。先輩におまかせします。, en: "That's plenty. I'll leave it to you.", next: staff_confirm }
+
+  staff_confirm:
+    type: line
+    speaker: 店員
+    text: かしこまりました。ご注文は、以上でよろしいでしょうか？ ……少々お待ちください。
+    source: authored
+    hints:
+      ja: お店の人が、注文はこれで全部か、確かめています。
+      note: 「以上」＝これで全部。「よろしいでしょうか」＝いいですか（とてもていねい）。
+      en: Certainly. Will that be all? ...Just a moment, please.
+    teach: { words: [以上], grammar: [g-gochuumon-wa] }
+    next: suzuki_yukino
+
+  suzuki_yukino:
+    type: line
+    speaker: suzuki
+    text: そういえば、{player}さん、雪野温泉、楽しかったようですね。月曜日、すごく元気そうでしたから。おまんじゅうも、おいしかったです！
+    source: authored
+    hints:
+      ja: 鈴木さんは、月曜日の私の様子を見て、旅行が楽しかったんだろうと思っています。
+      note: 「〜ようです」＝見たことや感じたことから考えると、たぶん〜だ（楽しかった → 楽しかったようです）。「元気そう」＝見た感じが元気。
+      en: By the way, it looks like you had a good time at Yukino Onsen. You seemed so full of energy on Monday. The manjū were delicious too!
+    teach: { grammar: [g-you-desu] }
+    next: tanaka_tease
+
+  # Ruling 1: f-m hints at someone (she never says who); other profiles went alone.
+  tanaka_tease:
+    type: line
+    speaker: tanaka
+    text: 一人で温泉にスキーなんて、すごいよね。私も月曜日に写真を見せてもらったけど、雪がすごくきれいだった。
+    source: authored
+    hints:
+      ja: 田中先輩は、一人で旅行してスキーもしたことを、すごいと思っています。写真を見ました。
+      note: 「〜なんて」＝おどろいた気持ちで言う。「見せてもらう」＝見せてくれた。
+      en: Hot springs and skiing on your own, that's impressive. I saw the photos on Monday too; the snow was gorgeous.
+    variants:
+      - when: { player: female, partner: male }
+        text: 楽しかったのは、温泉だけかなあ？ 月曜日にも聞いたけど、誰と行ったのか、まだ教えてもらってないんだよね。
+        hints:
+          ja: 田中先輩は、私がだれと旅行に行ったのか知りたくて、からかっています。
+          note: 「〜かなあ」＝〜だろうか（ひとりごとのように）。「教えてもらってない」＝教えてくれていない。
+          en: I wonder if it was only the hot springs that were fun? I asked on Monday too, but you still haven't told me who you went with.
+    next: deflect
+
+  # Both fine for every profile: one answers about the trip, one turns the talk to 鈴木さん.
+  deflect:
+    type: choice
+    text: 先輩が、にこにこしながら私を見ている。
+    source: authored
+    hints:
+      ja: 先輩に返事をしましょう。旅行の話をしても、話を変えてもいいです。
+      note: 「にこにこ」＝うれしそうに笑っている様子。
+      en: Senpai is looking at me with a big smile.
+    options:
+      - { text: 雪が、本当にきれいでした。また行きたいです。, en: "The snow really was beautiful. I'd like to go again.", next: tanaka_laugh }
+      - { text: 先輩、それより、今日は鈴木さんの話を聞きましょうよ。, en: "Senpai, never mind that. Let's hear about Suzuki-san today.", next: tanaka_laugh }
+
+  tanaka_laugh:
+    type: line
+    speaker: tanaka
+    text: ふふ、いいなあ。私も温泉、行きたくなっちゃった。……そうそう、今日は鈴木さんの話もしなきゃね。
+    source: authored
+    hints:
+      ja: 先輩は、うらやましいと言いました。それから、鈴木さんの話を始めます。
+      note: 「〜たくなっちゃった」＝〜たくなってしまった（くだけた言い方）。「〜しなきゃ」＝〜しなければ。
+      en: Heh, lucky you. Now I want to go to a hot spring too. ...Oh yes, we have to talk about Suzuki-san tonight too.
+    variants:
+      - when: { player: female, partner: male }
+        text: あ、ごまかした。……ま、いっか。そのうち教えてね。そうそう、今日は鈴木さんの話もしなきゃね。
+        hints:
+          ja: 先輩は、私が答えなかったことに気づきましたが、それ以上聞きませんでした。鈴木さんの話を始めます。
+          note: 「ごまかす」＝本当のことを言わないで、話をそらす。「そのうち」＝いつか、近いうちに。
+          en: Ah, you dodged it. ...Oh well. Tell me someday. Oh yes, we have to talk about Suzuki-san tonight too.
+        teach: { words: [ごまかす] }
+    next: suzuki_review
+
+  suzuki_review:
+    type: line
+    speaker: tanaka
+    text: 鈴木さん、今週、初めて一人で担当した修正が、レビューで一回で通ったんだよ。私、ほとんど何も直さなかったもん。
+    source: authored
+    hints:
+      ja: 鈴木さんが一人でした仕事は、チェックで一回目から合格でした。田中先輩はほとんど直しませんでした。
+      note: 「担当する」＝自分の仕事として受け持つ。「通る」＝ここでは、チェックを受けて合格する。「直す」＝まちがいを正しくする。
+      en: Suzuki-san, this week the first fix he handled on his own passed review first time. I hardly had to change a thing.
+    teach: { words: [担当, 通る] }
+    next: suzuki_thanks
+
+  suzuki_thanks:
+    type: line
+    speaker: suzuki
+    text: いえ、そんな……。一月、{player}さんと田中さんが、いろいろ教えてくださったおかげです。二月の開発では、もっと任せてもらえるように頑張ります。
+    source: authored
+    hints:
+      ja: 鈴木さんは、二人が教えてくれたからだと言っています。二月は、もっと自分の仕事を増やしたいです。
+      note: 「おかげ」＝人に助けてもらった、よい結果。「任せる」＝仕事などを、人にやってもらう。「〜ように頑張る」＝そうなるために努力する。
+      en: Oh no, not at all... It's thanks to the two of you teaching me so much in January. In February's development, I'll work hard so you can leave more to me.
+    teach: { words: [おかげ, 任せる] }
+    next: praise
+
+  # Both fine (no slip).
+  praise:
+    type: choice
+    text: 鈴木さんは、少し照れくさそうだ。
+    source: authored
+    hints:
+      ja: 鈴木さんに、何か言ってあげましょう。
+      note: 「照れくさい」＝ほめられて、少しはずかしい。
+      en: Suzuki-san looks a little embarrassed.
+    options:
+      - { text: 鈴木さんが毎日頑張っていたからですよ。, en: "It's because you worked hard every day.", next: tanaka_memory }
+      - { text: すごいですね。二月も、一緒に頑張りましょう。, en: "That's great. Let's keep at it together in February too.", next: tanaka_memory }
+
+  tanaka_memory:
+    type: line
+    speaker: tanaka
+    text: 十二月なんて、手順書のページを消しちゃって、真っ青になってたのにね。成長したなあ。
+    source: authored
+    hints:
+      ja: 十二月、鈴木さんは大事な書類のページを消してしまって、とても困っていました。今はずっと上手になりました。
+      note: 「真っ青になる」＝びっくりしたり心配したりして、顔の色が悪くなる。「成長する」＝人が大きくなる、上手になる。
+      en: Back in December he deleted a page of the procedures document and went white as a sheet. He's really grown.
+    teach: { words: [真っ青, 成長] }
+    next: suzuki_blush
+
+  suzuki_blush:
+    type: line
+    speaker: suzuki
+    text: それは、もう言わないでください……。
+    source: authored
+    hints:
+      ja: 鈴木さんは、その話をされるのがはずかしいです。
+      note: 「〜ないでください」＝〜しないでほしい、というお願い。
+      en: Please don't bring that up anymore...
+    next: time_up
+
+  time_up:
+    type: line
+    text: 気がつくと、もう九時を過ぎていた。お会計をお願いすると、合計は九千円だった。
+    source: authored
+    hints:
+      ja: 時間が早く過ぎました。帰る前に、お金を払います。全部で九千円です。
+      note: 「気がつくと」＝ふと気づいた時には。「会計」＝お店にお金を払うこと。「合計」＝全部を足した数。
+      en: Before I knew it, it was past nine. We asked for the bill; it came to nine thousand yen in all.
+    teach: { words: [会計, 合計] }
+    next: pay
+
+  pay:
+    type: line
+    speaker: tanaka
+    text: 今日は私が誘ったから、多めに出すね。私が四千円、二人は二千五百円ずつでいい？
+    source: authored
+    hints:
+      ja: 田中先輩が、自分が多く払うと言っています。私と鈴木さんは、二千五百円ずつです。
+      note: 「多め」＝少し多く。「出す」＝ここでは、お金を払う。「〜ずつ」＝一人〜。
+      en: I invited you tonight, so I'll put in more. Four thousand from me, and two thousand five hundred each from you two. OK?
+    teach: { words: [多め, ずつ] }
+    next: pay_choice
+
+  # Both fine: thanking her and paying the 2,500円, or offering an even split (田中先輩 insists, then the same).
+  pay_choice:
+    type: choice
+    text: 鈴木さんと顔を見合わせた。
+    source: authored
+    hints:
+      ja: 先輩にお礼を言って払うか、同じ金額で払おうと言うか、選びましょう。
+      note: 「顔を見合わせる」＝おたがいの顔を見る。
+      en: Suzuki-san and I look at each other.
+    options:
+      - { text: ありがとうございます。じゃあ、二千五百円、お願いします。, en: "Thank you. Then here's two thousand five hundred.", next: outside }
+      - { text: いえ、三千円ずつにしましょう。, en: "No, let's make it three thousand each.", next: tanaka_insist }
+
+  tanaka_insist:
+    type: line
+    speaker: tanaka
+    text: いいの、いいの。先輩なんだから、今日は割り勘なんて言わないの。
+    source: authored
+    hints:
+      ja: 先輩は、自分が多く払いたいと言っています。同じ金額で払わなくていいです。
+      note: 「割り勘」＝みんなで同じ金額ずつ払うこと。「〜なんて言わないの」＝〜と言わないで（やさしく注意する言い方）。
+      en: It's fine, it's fine. I'm your senpai, so no talk of splitting it evenly tonight.
+    teach: { words: [割り勘] }
+    next: outside
+
+  outside:
+    type: line
+    text: 二千五百円を払って、二人で「ごちそうさまでした」と言った。外に出ると、風が冷たい。鈴木さんは「来週も頑張ります！」と言って、駅のほうへ歩いていった。いい一週間の終わりだ。
+    source: authored
+    hints:
+      ja: お金を払って、先輩にお礼を言いました。外は寒いです。鈴木さんは元気に帰りました。いい週末になりそうです。
+      note: 「ごちそうさまでした」＝ここでは、多く払ってくれた先輩へのお礼。「終わり」＝最後。
+      en: I paid two thousand five hundred, and Suzuki-san and I both said, "Thank you for the treat." Outside, the wind is cold. Suzuki-san said, "I'll do my best next week too!" and headed off towards the station. A good end to the week.
+    next: done
+
+  done:
+    type: end
