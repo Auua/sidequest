@@ -1,0 +1,390 @@
+# Day 42, 昼 at home (Sunday 10 January 2027): 鏡開き. 佐藤さん invites her next door for お汁粉 made with her 鏡餅;
+#   山口さん (downstairs) is there too. All profiles.
+# Canon before today (docs/canon.md "Home", "Day 27 sato mochi", "Day 35 back"): 佐藤さん (next door, older, warm, polite
+#   です／ます with 〜わね／〜のよ) brought about ten freshly pounded お餅 on Sat 26 Dec; the player grilled one and froze the
+#   rest. She greeted 佐藤さん for the New Year on 3 Jan (day35-back), but has not seen 山口さん (downstairs, female; day 3,
+#   day 8, day 14, day 20 market) this year yet.
+# Flow: bell (Sunday, before noon) → sato_invite (鏡開き; お汁粉; 山口さん is coming) → sato_why (鏡開き is often on the 11th,
+#   but that is a work day, so a day early) → reply (choice, both fine) → freezer (choice, both fine: bring the day-27 お餅
+#   from the freezer, flag brought_mochi, or just go) → sato_mochi_ok (brought) | room → yamaguchi_hi (あけましておめでとう) →
+#   greet (choice; etiquette: 良いお年を is a year-end goodbye → greet_again with the two remaining) → kagami (too hard for a
+#   knife; a 木槌) → engi (切る／割る are unlucky words, so 開く) → katasa (この固さ) → has_mochi (branch brought_mochi) →
+#   mochi_grill | serve → eat (甘さ, 寒さ, 温かさ) → taste_q (typed: 甘さはどう？; "a little too sweet" branches to
+#   sweet_salt, 塩昆布) → sato_glad → yamaguchi_talk (she looks forward to it every year) → size (大きさ) → thanks_q (typed
+#   ごちそうさまでした) → leftover (she brings the rest at 夕方, to heat up for dinner) → home → end.
+# Grammar: new target g-sa-meishi (vault "Adj-vartalo＋さ"): katasa (固さ), eat (甘さ, 寒さ, 温かさ), taste_q (甘さ),
+#   sato_glad, size (大きさ). Review (outline row): g-ta-hou-ga-ii is in day42-cut-finger, not here.
+# Carried over: お餅, 冷凍庫 (day27-sato-mochi), 固い, 包丁, 年末, 隣, 楽しみ.
+# Registers: 佐藤さん polite with warm endings (〜わね, 〜のよ, 〜てね); 山口さん polite です／ます; the player です／ます to
+#   both.
+# Etiquette point: 良いお年を is said at the end of the year to someone you won't see again before New Year; the first
+#   time you meet someone in January, あけましておめでとうございます／今年もよろしくお願いします (hedged: many people say
+#   あけましておめでとう until about mid-January, varying by region and person).
+# 鏡開き's date: the 11th in many places (JMdict says January 11th); 佐藤さん does it a day early because the 11th is a
+#   Monday. Day 42 is fixed as 鏡開き by the plan (Review Focus 4); this line keeps both true.
+# Relationships: sato +1, yamaguchi +1 (thanks_q answered). Reads: brought_mochi (set here).
+# Flags set: brought_mochi = true (she took the frozen day-27 お餅 to 佐藤さん's; unset otherwise).
+# New canon (docs/canon.md "Day 42 oshiruko"): see there; 佐藤さん brings the leftover お汁粉 at 夕方 (day42-cut-finger).
+# validate warnings kept: 甘さ／温かさ (stem + さ merged by readings: no JMdict headword; glosses pinned under senses, so the
+#   cards are right), お年 (良いお年を in the slip option; read おとし correctly), せる (こおらせて in freezer's hints, the
+#   causative). Furigana is right for all of them (export).
+# Typed answers in full forms; the engine strips fillers and a final ね／よ. A bare はい does not answer taste_q; a bare
+#   ごちそうさま is rejected as too casual for the older neighbour (as plain ありがとう in day27-sato-mochi).
+id: day42-oshiruko
+title: 昼・鏡開きのお汁粉
+review: unreviewed
+start: bell
+readings:
+  鏡開き: かがみびらき
+  鏡餅: かがみもち
+  お汁粉: おしるこ
+  お餅: おもち
+  小豆: あずき
+  木槌: きづち
+  塩昆布: しおこんぶ
+  一口: ひとくち
+  十一日: じゅういちにち
+  一日: いちにち
+  冷凍庫: れいとうこ
+  甘さ: あまさ
+  寒さ: さむさ
+  温かさ: あたたかさ
+  大きさ: おおきさ
+  固さ: かたさ
+  割る: { reading: わる, base: 割る, baseReading: わる }   # kuromoji reads 割る as われる here
+  あけましておめでとうございます: あけましておめでとうございます
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  鏡開き: { id: 1799510, sense: 1 }    # "cutting the New Year's rice cake", not the sake cask
+  鏡餅: 1628490
+  お汁粉: 2588000
+  お餅: 1002700                        # as in day27-sato-mochi
+  小豆: 1348560                        # あずき
+  木槌: 1807530
+  塩昆布: 2713030
+  縁起: { id: 1177540, sense: 1 }      # 縁起が悪い: "omen, sign of luck"
+  甘さ: { gloss: "sweetness; how sweet something is" }   # 甘い + さ; no JMdict headword
+  温かさ: { gloss: "warmth (of food, a drink, a room)" }  # 温かい + さ; JMdict has only 暖かさ
+  寒さ: 1210390
+  大きさ: 1412910
+  固さ: 1610650
+  割る: { id: 1208000, sense: 3 }      # 木槌でたたいて割る: "to break, to crack, to smash"
+  合う: { id: 1284430, sense: 2 }      # しょっぱいものがよく合う: "to fit, to match, to suit"
+  迷う: { id: 1532710, sense: 2 }      # お砂糖を入れる時、迷う: "to waver, to hesitate", as in day26-thanks
+  楽しみ: { id: 1207250, sense: 2 }    # 楽しみにしている: "anticipation, looking forward to"
+nodes:
+  bell:
+    type: line
+    text: 日曜日の昼前。チャイムが鳴った。ドアを開けると、隣の佐藤さんが立っていた。
+    source: authored
+    hints:
+      ja: 日曜日です。だれかが来ました。となりに住んでいる佐藤さんです。
+      note: 「昼前」＝お昼の少し前。「チャイム」＝玄関の、ピンポンと鳴るもの。「隣」＝すぐ横。
+      en: Sunday, just before noon. The doorbell rings. When I open the door, Sato from next door is standing there.
+    next: sato_invite
+
+  sato_invite:
+    type: line
+    speaker: sato
+    text: こんにちは。今日はね、うちで鏡開きをしたの。鏡餅を開いて、お汁粉を作ったから、食べに来ない？ 山口さんも来るのよ。
+    source: authored
+    hints:
+      ja: 佐藤さんは、お正月のお餅で、あまいスープを作りました。いっしょに食べようと言っています。
+      note: 「鏡餅」＝お正月にかざる、大きくて丸いお餅。「鏡開き」＝その鏡餅を割って食べる日。「お汁粉」＝あずきのあまいスープに、お餅を入れたもの。
+      en: Hello. Today we did the kagami-biraki at my place. I broke open the kagami mochi and made oshiruko, so would you like to come and have some? Yamaguchi's coming too.
+    teach: { words: [鏡開き, 鏡餅, お汁粉] }
+    next: sato_why
+
+  sato_why:
+    type: line
+    speaker: sato
+    text: 鏡開きは、明日の十一日にするところが多いんだけど、明日はみんな仕事でしょう。だから、うちは一日早く、今日にしたの。
+    source: authored
+    hints:
+      ja: ふつうは一月十一日にしますが、明日は月曜日なので、今日しました。
+      note: 「ところが多い」＝そうする場所（地方や家）が多い。「一日早く」＝ある日より、一日前に。
+      en: Lots of places do kagami-biraki tomorrow, on the 11th, but everyone's at work tomorrow, right? So we did it a day early, today.
+    next: reply
+
+  reply:
+    type: choice
+    text: お汁粉に、誘われた。
+    source: authored
+    hints:
+      ja: 佐藤さんに、行くと答えましょう。
+      note: 「お邪魔します」＝人の家に入る時のあいさつ。ここでは「行きます」の意味でも使えます。
+      en: I've been invited for oshiruko.
+    options:
+      - { text: ありがとうございます。ぜひ、お邪魔します。, en: "Thank you. I'd love to come.", next: freezer }
+      - { text: いいんですか？ うれしいです。すぐ行きます。, en: "Are you sure? How lovely. I'll be right there.", next: freezer }
+
+  freezer:
+    type: choice
+    text: そういえば、年末に佐藤さんにもらったお餅が、まだ冷凍庫にいくつか残っている。
+    source: authored
+    hints:
+      ja: 十二月に佐藤さんからもらったお餅が、まだあります。持っていくかどうか、決めましょう。
+      note: 「そういえば」＝何かを急に思い出した時の言葉。「冷凍庫」＝ものをこおらせて入れておくところ。「残る」＝使わないで、まだある。
+      en: Come to think of it, I still have a few of the mochi Sato gave me at the end of the year in the freezer.
+    teach: { words: [お餅, 冷凍庫] }
+    options:
+      - text: 年末にいただいたお餅が、まだ冷凍庫にあるんです。持っていきますね。
+        en: "I've still got the mochi you gave me at the end of the year in the freezer. I'll bring them."
+        next: sato_mochi_ok
+        effects: { flags: { brought_mochi: true } }
+      - { text: じゃあ、すぐ行きますね。, en: "Right, I'll come over in a moment.", next: room }
+
+  sato_mochi_ok:
+    type: line
+    speaker: sato
+    text: あら、まだ残っていたの？ うれしいわ。じゃあ、それも焼いて、お汁粉に入れましょう。
+    source: authored
+    hints:
+      ja: 佐藤さんは、そのお餅も焼いて、お汁粉に入れようと言っています。
+      note: 「あら」＝少しおどろいた時の言葉（女の人がよく使います）。「〜ましょう」＝いっしょにしようと言う形。
+      en: Oh, you still had some? How nice. Then let's grill those too and put them in the oshiruko.
+    next: room
+
+  room:
+    type: line
+    text: 佐藤さんの部屋は、ストーブがついていて暖かい。こたつには、もう山口さんが座っていた。
+    source: authored
+    hints:
+      ja: 佐藤さんの部屋は暖かいです。下の階の山口さんが、もう来ています。
+      note: 「ストーブ」＝部屋を暖かくする道具。「こたつ」＝ふとんをかけた、低いテーブル。中が暖かい。
+      en: Sato's flat is warm with the heater on. Yamaguchi is already sitting at the kotatsu.
+    next: yamaguchi_hi
+
+  yamaguchi_hi:
+    type: line
+    speaker: yamaguchi
+    text: あ、{player}さん。あけましておめでとうございます。今年もよろしくお願いします。
+    source: authored
+    hints:
+      ja: 山口さんとは、今年はじめて会いました。新しい年のあいさつをしています。
+      note: 「あけましておめでとうございます」＝新しい年のはじめのあいさつ。「今年もよろしくお願いします」も、いっしょによく言います。
+      en: Oh, hello. Happy New Year. I hope we'll get on well this year too.
+    next: greet
+
+  greet:
+    type: choice
+    text: 山口さんに会うのは、今年はじめてだ。
+    source: authored
+    hints:
+      ja: 山口さんに、新しい年のあいさつを返しましょう。
+      note: 「こちらこそ」＝「わたしのほうこそ」。相手と同じことを、ていねいに返す言葉。
+      en: It's the first time I've seen Yamaguchi this year.
+    options:
+      - { text: あけましておめでとうございます。こちらこそ、今年もよろしくお願いします。, en: "Happy New Year. And I hope we'll get on well this year too.", next: kagami }
+      - { text: こちらこそ、今年もよろしくお願いします。, en: "Likewise, I hope we'll get on well this year too.", next: kagami }
+      - text: こんにちは。良いお年を！
+        en: "Hello. Have a good New Year!"
+        next: greet_again
+        etiquette:
+          ja: 「良いお年を」は、年末に、年が明ける前にもう会わない人に言うあいさつです。年が明けてから初めて会った人には、「あけましておめでとうございます」や「今年もよろしくお願いします」と言います。一月の半ばごろまで「あけましておめでとう」と言う人が多いです（地方や人によって、少し違います）。
+          en: "良いお年を is a year-end goodbye, for someone you won't see again before the New Year. The first time you meet someone after New Year, you say あけましておめでとうございます or 今年もよろしくお願いします. Many people keep saying あけましておめでとう until about the middle of January (it varies a little by region and person)."
+
+  # After the slip: only the two good options.
+  greet_again:
+    type: choice
+    text: ……山口さんが、くすっと笑った。それは、年末のあいさつだ。言い直そう。
+    source: authored
+    hints:
+      ja: 新しい年のあいさつを、もう一度言いましょう。
+      note: 「言い直す」＝もう一度、正しく言う。「くすっと笑う」＝小さく笑う。
+      en: ...Yamaguchi gives a little laugh. That's a year-end greeting. I'll say it again.
+    options:
+      - { text: あけましておめでとうございます。こちらこそ、今年もよろしくお願いします。, en: "Happy New Year. And I hope we'll get on well this year too.", next: kagami }
+      - { text: こちらこそ、今年もよろしくお願いします。, en: "Likewise, I hope we'll get on well this year too.", next: kagami }
+
+  kagami:
+    type: line
+    speaker: sato
+    text: 見て、これがうちの鏡餅。固くて、包丁では切れないから、木槌でたたいて割るのよ。
+    source: authored
+    hints:
+      ja: お正月のあいだ置いておいたお餅は、とてもかたいです。木の道具でたたいて、小さくします。
+      note: 「包丁」＝料理で使うナイフ。「木槌」＝木でできた、たたく道具。「割る」＝たたいて、いくつかに分ける。
+      en: Look, this is our kagami mochi. It's so hard you can't cut it with a kitchen knife, so you break it by hitting it with a wooden mallet.
+    teach: { words: [固い, 包丁, 木槌, 割る] }
+    next: engi
+
+  engi:
+    type: line
+    speaker: sato
+    text: でもね、「切る」とか「割る」は縁起が悪い言葉だから、言わないの。代わりに「開く」って言うのよ。それで「鏡開き」。
+    source: authored
+    hints:
+      ja: お正月に「切る」「割る」と言うのはよくないと考えられています。だから「開く」と言います。
+      note: 「縁起が悪い」＝悪いことが起こりそうな感じがする。「代わりに」＝それではなくて、ほかのものを。
+      en: "But 'cut' and 'break' are unlucky words, so we don't say them. We say 'open' instead. Hence 'kagami-biraki'."
+    teach: { words: [縁起, 開く] }
+    next: katasa
+
+  katasa:
+    type: line
+    text: 割れた鏡餅を一つ持ってみると、石みたいに固い。この固さなら、包丁で切れないのも分かる。
+    source: authored
+    hints:
+      ja: 鏡餅は、とてもかたいです。だから、包丁で切ることができません。
+      note: 「固さ」＝どのくらい固いか（い形容詞の「い」をとって「さ」をつけると、名詞になります）。「〜みたいに」＝〜のように。
+      en: I pick up one of the broken pieces of kagami mochi. It's as hard as a stone. With this hardness, no wonder a knife won't cut it.
+    teach: { words: [固さ], grammar: [g-sa-meishi] }
+    next: has_mochi
+
+  has_mochi:
+    type: branch
+    if: { flag: brought_mochi }
+    then: mochi_grill
+    else: serve
+
+  mochi_grill:
+    type: line
+    text: 佐藤さんは、私が持ってきたお餅も焼いて、お汁粉に入れてくれた。年末のお餅が、ここに戻ってきた。
+    source: authored
+    hints:
+      ja: わたしが持ってきたお餅も、お汁粉に入りました。もともと佐藤さんのお餅です。
+      note: 「焼く」＝火で、外が少し茶色くなるまで温める。「戻る」＝前にいた場所に、また来る。
+      en: Sato grills the mochi I brought as well and puts them in the oshiruko. The year-end mochi have come back home.
+    next: serve
+
+  serve:
+    type: line
+    speaker: sato
+    text: はい、どうぞ。熱いから、気をつけて食べてね。
+    source: authored
+    hints:
+      ja: お汁粉ができました。熱いので、ゆっくり食べてください。
+      note: 「気をつけて」＝あぶないことがないように、注意して。
+      en: Here you go. It's hot, so be careful.
+    next: eat
+
+  eat:
+    type: line
+    text: 一口食べると、小豆の甘さが口いっぱいに広がった。外の寒さを忘れるような温かさだ。
+    source: authored
+    hints:
+      ja: お汁粉はあまくて、温かくて、おいしいです。
+      note: 「甘さ」「寒さ」「温かさ」＝「甘い」「寒い」「温かい」の名詞の形（「い」をとって「さ」）。「広がる」＝少しずつ、大きくなる。「一口」＝一回、口に入れること。
+      en: At the first mouthful, the sweetness of the adzuki beans fills my mouth. It's a warmth that makes me forget the cold outside.
+    teach: { words: [小豆, 甘さ, 広がる, 寒さ, 温かさ], grammar: [g-sa-meishi] }
+    next: taste_q
+
+  # The answers say it's fine: ちょうどいい（甘さです）／甘さがちょうどいい／おいしい／甘すぎない／大丈夫, with or without
+  # はい／いいえ／いえ in front (はい affirms "not too sweet"); short casual reactions while eating (おいしい, 大丈夫,
+  # ちょうどいい) are accepted too, unlike the formal thanks in thanks_q. "A little too sweet (for me)" is correct Japanese too and
+  # branches to sweet_salt (塩昆布), then rejoins. A bare はい／いいえ says nothing about the taste and is in no list.
+  taste_q:
+    type: input
+    speaker: sato
+    text: "{player}さん、甘さはどう？ 甘すぎない？"
+    source: authored
+    hints:
+      ja: 味を答えましょう。「ちょうどいいです」「甘さがちょうどいいです」
+      note: 「甘さ」＝どのくらい甘いか。「甘すぎる」＝甘さが多すぎる。「ちょうどいい」＝多くも少なくもない。
+      en: How's the sweetness? Not too sweet?
+    teach: { grammar: [g-sa-meishi] }
+    accept:
+      - prefix: ['', いいえ、, いえ、, いえいえ、, はい、]
+        core: [ちょうどいいです, 甘さがちょうどいいです, ちょうどいい甘さです, 甘さもちょうどいいです, おいしいです, とてもおいしいです, すごくおいしいです,
+          ちょうどいいです。おいしいです, おいしいです。ちょうどいいです, 甘すぎないです, 甘すぎません, 全然甘すぎません, 全然甘すぎないです, 大丈夫です, 甘くておいしいです,
+          ちょうどいい甘さで、おいしいです, ちょうどいい, 甘さがちょうどいい, おいしい, 大丈夫]
+    next: sato_glad
+    branches:
+      - accept:
+          - prefix: ['', はい、, 実は、]
+            core: [少し甘いです, ちょっと甘いです, 少し甘すぎます, ちょっと甘すぎます, 私には少し甘いです, 私にはちょっと甘いです, 少し甘いかもしれません,
+              ちょっと甘いかもしれません, 少し甘いけど、おいしいです, ちょっと甘いけど、おいしいです, 甘いです, 少し甘すぎるかもしれません, ちょっと甘すぎるかもしれません]
+        next: sweet_salt
+
+  sweet_salt:
+    type: line
+    speaker: sato
+    text: あら、そう？ じゃあ、塩昆布をどうぞ。甘いものには、しょっぱいものがよく合うのよ。
+    source: authored
+    hints:
+      ja: 甘いと思ったら、しおからいものをいっしょに食べるといいと言っています。
+      note: 「塩昆布」＝しょうゆなどで味をつけた、しおからい昆布。「しょっぱい」＝しおの味が強い。「合う」＝いっしょにすると、よくなる。
+      en: Oh, is it? Then have some shio-kombu. Something salty goes really well with sweet things.
+    teach: { words: [塩昆布, 合う] }
+    next: yamaguchi_talk
+
+  sato_glad:
+    type: line
+    speaker: sato
+    text: よかった。甘さは毎年ちょっとずつ違うの。お砂糖を入れる時、いつも迷うのよ。
+    source: authored
+    hints:
+      ja: 佐藤さんは、うれしいと思っています。毎年、お砂糖の量を考えます。
+      note: 「ちょっとずつ」＝少しずつ。「迷う」＝どうしたらいいか、すぐに決められない。
+      en: Good. The sweetness is a little different every year. I always dither when I'm putting the sugar in.
+    teach: { words: [迷う], grammar: [g-sa-meishi] }
+    next: yamaguchi_talk
+
+  yamaguchi_talk:
+    type: line
+    speaker: yamaguchi
+    text: 私、佐藤さんのお汁粉を、毎年楽しみにしているんです。この寒さだと、温かいものが本当においしいですね。
+    source: authored
+    hints:
+      ja: 山口さんは、毎年このお汁粉を食べるのを待っています。寒い日は、温かいものがおいしいです。
+      note: 「楽しみにする」＝あとのことを、うれしい気持ちで待つ。「この寒さだと」＝こんなに寒いと。
+      en: I look forward to Sato's oshiruko every year. In this cold, something warm tastes really good, doesn't it?
+    teach: { words: [楽しみ] }
+    next: size
+
+  size:
+    type: line
+    speaker: sato
+    text: 昔は、もっと大きい鏡餅を飾っていたのよ。でも、今はこの大きさでちょうどいいの。三人で食べきれる量だしね。
+    source: authored
+    hints:
+      ja: 前は大きい鏡餅でしたが、今は小さい鏡餅です。三人で食べるのに、ちょうどいいです。
+      note: 「飾る」＝きれいに見えるように置く。「大きさ」＝どのくらい大きいか。「食べきる」＝全部食べる。
+      en: I used to put out a much bigger kagami mochi. But nowadays this size is just right. It's an amount the three of us can finish, too.
+    teach: { words: [飾る, 大きさ], grammar: [g-sa-meishi] }
+    next: thanks_q
+
+  # Thanks for the food, polite: ごちそうさまでした (with おいしかったです／ありがとうございました before or after). A bare
+  # ごちそうさま is fine at home but casual to the older neighbour (the player uses です／ます with her) and is rejected;
+  # おいしかったです alone is in the list (it thanks for the food).
+  thanks_q:
+    type: input
+    text: お汁粉を全部食べた。佐藤さんに、お礼を言おう。
+    source: authored
+    hints:
+      ja: ごはんを食べたあとのあいさつを、ていねいに言いましょう。「ごちそうさまでした」
+      note: 「ごちそうさまでした」＝食べたあとのあいさつ。作ってくれた人への「ありがとう」の気持ちも入っています。
+      en: I've finished the oshiruko. I'll thank Sato.
+    accept:
+      - prefix: ['', 本当に, とても, どうも, お汁粉、, お汁粉、本当に, おいしかったです。, とてもおいしかったです。, 本当においしかったです。]
+        core: [ごちそうさまでした, ごちそうさまです, ごちそうさまでした。おいしかったです, ごちそうさまでした。とてもおいしかったです, ごちそうさまでした。ありがとうございました]
+      - prefix: ['', とても, 本当に, すごく, お汁粉、, お汁粉、とても]
+        core: [おいしかったです, おいしかったです。ありがとうございました, ありがとうございました, ありがとうございます]
+    next: leftover
+    effects: { relationships: { sato: 1, yamaguchi: 1 } }
+
+  leftover:
+    type: line
+    speaker: sato
+    text: おそまつさまでした。まだたくさんあるから、夕方、残りを持っていくわね。夜、温めて食べて。
+    source: authored
+    hints:
+      ja: 佐藤さんは、多く作ったお汁粉を、あとで持ってきてくれます。夜に、また温めて食べてください、と言っています。
+      note: 「おそまつさまでした」＝「ごちそうさまでした」に答える言葉。「残り」＝使ったあと、まだあるもの。「温める」＝温かくする。
+      en: You're welcome, it was nothing. There's still lots left, so I'll bring the rest round this evening. Heat it up and have it tonight.
+    teach: { words: [残り] }
+    next: home
+
+  home:
+    type: line
+    text: 部屋に戻っても、体はまだぽかぽかしていた。夕方まで、ゆっくり本でも読もう。
+    source: authored
+    hints:
+      ja: 家に帰っても、体は温かいままです。夕方まで、休みます。
+      note: 「ぽかぽか」＝体や部屋が、気持ちよく温かいようす。「〜でも」＝ほかのことでもいいけれど、たとえば。
+      en: Even back in my flat, I'm still warm all over. I'll take it easy and read a book or something until the evening.
+    next: done
+
+  done:
+    type: end
