@@ -59,7 +59,7 @@ describe('day42-short-replies playthrough', () => {
     expect(r.view().kind).toBe('end')
     expect(r.state.relationships).toEqual({})
     const taught = r.state.taughtToday
-    for (const w of ['落ち着く', 'お礼', '既読', '返事', '心配', 'いつも', 'スタンプ', '怒る', '悪い', 'それとも', '忙しい', '疲れる', '別に', '本当', '以上', '電気', '消す', '戻る']) {
+    for (const w of ['落ち着く', 'お礼', '既読', '返事', '心配', 'いつも', 'スタンプ', '怒る', '悪い', 'それとも', '忙しい', '疲れる', '本当', '以上', '電気', '消す', '戻る']) {
       expect(taught.some((t) => t.includes(w)), w).toBe(true)
     }
     for (const g of ['g-kana', 'g-noni']) expect(taught.some((t) => t.includes(g)), g).toBe(true)

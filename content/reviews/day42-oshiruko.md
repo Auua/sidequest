@@ -21,3 +21,7 @@ Written by the implementer (Claude, agent G), 2026-12-23. All lines `source: aut
 ## Decisions
 
 (controller's language review)
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. 佐藤さん's casual-feminine register matches day 27; 鏡開き a day early (Mon 11 Jan is a work day) agrees with the day-42 news. The 甘さ answers allow short reactions while the thank-you wants ごちそうさまでした: kept (a taste reaction vs a set phrase). Set `review: ai-checked`.

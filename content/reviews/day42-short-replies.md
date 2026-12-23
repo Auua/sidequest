@@ -21,3 +21,8 @@ Written by the implementer (Claude, agent G), 2026-12-23. All lines `source: aut
 ## Decisions
 
 (controller's language review)
+
+## Claude review (2026-12-23)
+
+- `h_asked`: 「別に。大丈夫。」 sounded sulky, against ruling 6 (tired, not angry); now 「ううん、大丈夫。」 (別に dropped from teach and pins; test follows).
+Set `review: ai-checked`.
