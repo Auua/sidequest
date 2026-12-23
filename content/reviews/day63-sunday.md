@@ -18,3 +18,4 @@ No Gemini in Build 9 (Anna): the controller does the language review and records
 
 Read in full; no changes. Set `review: ai-checked`.
 Checked: the gloves are her day-20 Christmas present (f-m). Sunday recap lines (鈴木さん told her Wed, the present sent Thu, the 恵方巻 reserved) to be matched against days 59–61 at merge.
+- Merge fix: `tanaka` now says 鈴木さん's first solo code passed review first time (day59-kohai-thanks), not "the first review he handled".
