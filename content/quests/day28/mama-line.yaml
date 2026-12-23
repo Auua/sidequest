@@ -1,0 +1,375 @@
+# Day 28, 夜 at home (Sunday 27 December 2026): the family group LINE (presentation: phone), as in day3-family-line and
+# day16-family-tickets: 母 (`mama`), 父 (literal label, stiff です／ます on LINE) and the player. All profiles (no partner,
+# no gendered wording).
+# Canon before today: the train per return_day (day28-packing: 28 → 七時半 after 仕事納め, arriving 夜の十時四十分;
+#   29 (and unset), 30, 31 → 十一時, arriving 二時十分); dad_pickup (day16-family-tickets: true → 父 waits at the 改札;
+#   false → she takes a taxi and messages 母 from the station); the 肉じゃが (day 7, 母 knows she cooks it); the cousin's
+#   children come at New Year and she has お年玉 ready (day28-packing); the day-27 snow in 北日本.
+# return_day (ruling 5; unset → 29): 母's opener names the day (28 → 明日、仕事納めのあと; 29 → 明後日; 30／31 → the
+#   date), and 父's question goes to the matching input (ask_when_28: 十時四十分; ask_when: 二時十分).
+# Flow: opener per return_day → ready (choice, both fine) → mama_snow (こっちも、もしかしたら雪が降るかもって) →
+#   rd_when → ask_when／ask_when_28 (父, tatoeba: いつ頃着きますか。 typed: the arrival time) → pickup per dad_pickup (父 at the
+#   改札 | 母: 駅に着いたら連絡してね) → cousins (いとこの家族も来るって) → cousins_q (typed: いつ来るの？) → cousins_when
+#   (元日のお昼) → food (choice; etiquette) → food_again → food_nikujaga | food_nabe → dad_bye → bye (choice) → end.
+# Grammar: new target g-itsu (いつ: ask_when, ask_when_28, cousins_q and her typed question). Review: g-te-oku
+#   (cousins_when 用意しておいてね, food_nikujaga 作っておく), g-kitto-tabun (mama_snow もしかしたら).
+# Etiquette point: when a parent offers to cook for you, a flat なんでもいい can sound as if you don't care and leaves the
+#   cook to decide alone (hedged); naming a dish is kinder. The slip's en is literal.
+# Reads: return_day, dad_pickup. Flags set: homecoming_dinner = nikujaga | nabe (what 母 cooks the evening she arrives).
+# Closing: the player's own last message (choice), unlike day16 (父's sticker, 母's おやすみ).
+# validate warnings kept: "LINE" in hints (the app's name, reading pinned らいん as in day1-line), the merged times
+#   二時十分／十時四十分 (pinned readings, not JMdict headwords) and いとこ (kana; authored gloss).
+# Typed answers in full forms; the engine strips fillers and a final ね／よ. A bare うん is in no list.
+id: day28-mama-line
+title: 夜・家族LINEと着く時間
+review: unreviewed
+presentation: phone
+start: rd_28
+readings:
+  仕事納め: しごとおさめ
+  明後日: あさって
+  三十日: さんじゅうにち
+  三十一日: さんじゅういちにち
+  三日: みっか
+  四日: よっか
+  二時十分: にじじゅっぷん
+  十時四十分: じゅうじよんじゅっぷん
+  いつ頃: いつごろ
+  元日: がんじつ
+  肉じゃが: にくじゃが
+  晩ご飯: ばんごはん
+  気をつけ: { reading: きをつけ, base: 気をつける }   # 気をつけて: one word, the card shows 気をつける
+  お年玉: おとしだま
+  笑: わら              # （笑） in chat is read わら
+  LINE: らいん          # read ぃね otherwise (as in day1-line)
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  いとこ: { gloss: "cousin" }         # JMdict splits いとこ by age and sex; the scene does not say which
+  改札: { id: 1200840, sense: 2 }     # 改札の前で: "ticket gate", as in day16-family-tickets
+  いよいよ: { id: 1587670, sense: 2 } # いよいよ明日: "at last, finally"
+  了解: { id: 1553310, sense: 2 }     # 了解！: "OK, roger", as in day3-family-line
+  鍋: { id: 1459720, sense: 2 }       # 鍋にしよう: "hot pot" (the dish)
+  楽しみ: { id: 1207250, sense: 2 }   # 楽しみにしています: "looking forward to"
+nodes:
+  # return_day (ruling 5): 28 → tomorrow after 仕事納め; 30／31 → the date; 29 and unset → 明後日.
+  rd_28:
+    type: branch
+    if: { flag: return_day, equals: 28 }
+    then: open_28
+    else: rd_30
+
+  rd_30:
+    type: branch
+    if: { flag: return_day, equals: 30 }
+    then: open_30
+    else: rd_31
+
+  rd_31:
+    type: branch
+    if: { flag: return_day, equals: 31 }
+    then: open_31
+    else: open_29
+
+  open_28:
+    type: line
+    speaker: mama
+    text: いよいよ明日だね！ 仕事納めのあと、そのまま新幹線でしょ？ 準備はできた？
+    source: authored
+    hints:
+      ja: 家族のグループLINEに、母から来ました。明日、今年最後の仕事のあとで、すぐ新幹線に乗りますね。準備ができたか聞いています。
+      note: 「いよいよ」＝待っていたことが、とうとう近くなった。「仕事納め」＝その年の最後の仕事の日。「〜でしょ？」＝そうですよね、と確かめる話し言葉。
+      en: Tomorrow's the day! You're coming straight on the shinkansen after your last day at work, right? All packed?
+    teach: { words: [いよいよ, 仕事納め, 準備] }
+    next: ready
+
+  open_29:
+    type: line
+    speaker: mama
+    text: いよいよ明後日だね！ 準備はできた？
+    source: authored
+    hints:
+      ja: 家族のグループLINEに、母から来ました。実家に帰る日が、あさってになりました。準備ができたか聞いています。
+      note: 「いよいよ」＝待っていたことが、とうとう近くなった。「明後日」＝あしたの次の日。「準備はできた？」＝準備はできましたか。
+      en: Only two more days! All packed?
+    teach: { words: [いよいよ, 明後日, 準備] }
+    next: ready
+
+  open_30:
+    type: line
+    speaker: mama
+    text: 三十日まで、あと三日だね！ 準備はできた？
+    source: authored
+    hints:
+      ja: 家族のグループLINEに、母から来ました。帰ってくる三十日まで、あと三日です。準備ができたか聞いています。
+      note: 「あと三日」＝残りが三日。「準備はできた？」＝準備はできましたか。
+      en: Three more days till the 30th! All packed?
+    teach: { words: [準備] }
+    next: ready
+
+  open_31:
+    type: line
+    speaker: mama
+    text: 三十一日まで、あと四日だね！ 準備はできた？
+    source: authored
+    hints:
+      ja: 家族のグループLINEに、母から来ました。帰ってくる三十一日まで、あと四日です。準備ができたか聞いています。
+      note: 「あと四日」＝残りが四日。「準備はできた？」＝準備はできましたか。
+      en: Four more days till the 31st! All packed?
+    teach: { words: [準備] }
+    next: ready
+
+  # Both are fine: she packed today (day28-packing).
+  ready:
+    type: choice
+    source: authored
+    hints:
+      ja: 今日の昼、スーツケースに荷物を入れましたね。母に返事をしましょう。
+      note: 家族へのLINEなので、くだけた言い方で大丈夫です。「だいたい」＝ほとんど。
+      en: You packed your suitcase at lunchtime. Answer your mother.
+    options:
+      - text: うん、今日、だいたい終わったよ。
+        en: Yeah, I got most of it done today.
+        next: mama_snow
+      - text: できたよ！ スーツケース、もう閉まった。
+        en: All done! The suitcase is already shut.
+        next: mama_snow
+
+  mama_snow:
+    type: line
+    speaker: mama
+    text: えらい！ ニュースで、北のほうは大雪だって言ってたね。こっちも、もしかしたら雪が降るかもって。暖かい服、持ってきてね。
+    source: authored
+    hints:
+      ja: よくできました、とほめています。ニュースで、北の地方はたくさん雪が降ると言っていました。実家の町でも、雪が降るかもしれません。暖かい服を持ってきて、と言っています。
+      note: 「えらい」＝よくできた、とほめる言葉。「〜って言ってた」＝「〜と言っていた」。「降るかもって」＝「降るかもしれないと（言っていた）」の話し言葉。「もしかしたら」＝可能性は低いけれど。
+      en: Well done! The news said there's heavy snow up north. It might snow here too, apparently. Bring warm clothes.
+    teach: { words: [えらい, 大雪, 暖かい], grammar: [g-kitto-tabun] }
+    next: rd_when
+
+  # return_day 28: the evening train (十時四十分); every other value and unset: 二時十分.
+  rd_when:
+    type: branch
+    if: { flag: return_day, equals: 28 }
+    then: ask_when_28
+    else: ask_when
+
+  # いつ頃 + the arrival time from the ticket (day28-packing): 二時十分 on 29／30／31 and unset. Any natural way of
+  # giving that time is accepted (二時十分, 二時過ぎ, 昼過ぎ); other times are in no list.
+  ask_when:
+    type: input
+    speaker: 父
+    text: いつ頃着きますか。
+    source: tatoeba:228658
+    hints:
+      ja: 父が、何時ごろ実家の駅に着くか聞いています。昼に見た切符では、着くのは二時十分でしたね。「二時十分に着くよ」のように答えましょう。
+      note: 「いつ」＝時（日・時間）を聞く言葉。「いつ頃」＝だいたいいつ。答えは「〜時に」「〜時ごろ」。父は丁寧に書いていますが、答えは家族の言葉（普通形）で大丈夫です。
+      en: About when will you arrive?
+    teach: { words: [いつ頃, 着く], grammar: [g-itsu] }
+    accept:
+      - prefix: ['', 午後, 午後の, 昼の, 駅には, 駅に, 新幹線は]
+        core: [二時十分, 二時十分に着く, 二時十分に着くよ, 二時十分に着きます, 二時十分着, 二時十分の予定, 二時十分に着く予定, 二時十分ごろ, 二時十分ごろに着く, 二時十分ごろ着く, 二時十分ごろです, 二時十分です, 二時過ぎ, 二時過ぎに着く, 二時過ぎに着きます, 二時過ぎかな, 二時過ぎです, 二時ごろ, 二時ごろ着く, 二時ごろに着く, 二時ごろです, 二時ごろかな, 二時ちょっと過ぎ, 二時ちょっと過ぎに着く]
+      # Digits: the merged reading of 二時十分 (にじじゅっぷん) does not take typed digits, so they are listed.
+      - prefix: ['', 午後, 駅には, 駅に, 新幹線は]
+        core: [2時10分, 2時10分に着く, 2時10分に着きます, 2時10分着, 2時10分ごろ, 2時10分です, 2時10分の予定, 14時10分, 14時10分に着く, 14時10分に着きます, 14時10分着, 14時10分です, 14時10分の予定]
+      - prefix: ['', 駅には]
+        core: [昼過ぎ, 昼過ぎに着く, お昼過ぎ, お昼過ぎに着く, お昼過ぎかな, 昼過ぎです, お昼過ぎです]
+      - prefix: [十一時の新幹線で、, 十一時に乗って、, 十一時の新幹線だから、]
+        core: [二時十分に着く, 二時十分着, 二時過ぎに着く, 二時ごろ着く]
+    next: pickup
+
+  # The same question for return_day 28: the evening train arrives at 十時四十分.
+  ask_when_28:
+    type: input
+    speaker: 父
+    text: いつ頃着きますか。
+    source: tatoeba:228658
+    hints:
+      ja: 父が、何時ごろ実家の駅に着くか聞いています。昼に見た切符では、着くのは夜の十時四十分でしたね。「十時四十分に着くよ」のように答えましょう。
+      note: 「いつ」＝時（日・時間）を聞く言葉。「いつ頃」＝だいたいいつ。答えは「〜時に」「〜時ごろ」。父は丁寧に書いていますが、答えは家族の言葉（普通形）で大丈夫です。
+      en: About when will you arrive?
+    teach: { words: [いつ頃, 着く], grammar: [g-itsu] }
+    accept:
+      - prefix: ['', 夜の, 夜, 明日の夜の, 明日の夜, 駅には, 駅に, 新幹線は]
+        core: [十時四十分, 十時四十分に着く, 十時四十分に着くよ, 十時四十分に着きます, 十時四十分着, 十時四十分の予定, 十時四十分に着く予定, 十時四十分ごろ, 十時四十分ごろに着く, 十時四十分ごろ着く, 十時四十分です, 十時四十分ごろです, 十時半過ぎ, 十時半過ぎに着く, 十時半過ぎです, 十一時前, 十一時前に着く, 十一時前です, 十一時ごろ, 十一時ごろ着く, 十一時ごろです]
+      # Digits: the merged reading of 十時四十分 does not take typed digits (as in ask_when).
+      - prefix: ['', 夜の, 夜, 明日の夜の, 明日の夜, 駅には, 駅に, 新幹線は]
+        core: [10時40分, 10時40分に着く, 10時40分に着きます, 10時40分着, 10時40分ごろ, 10時40分です, 10時40分の予定]
+      - prefix: ['', 駅には, 駅に, 新幹線は]
+        core: [22時40分, 22時40分に着く, 22時40分に着きます, 22時40分着, 22時40分です, 22時40分の予定]
+      - prefix: [七時半の新幹線で、, 七時半に乗って、, 七時半の新幹線だから、]
+        core: [十時四十分に着く, 十時四十分着, 十一時前に着く, 十時半過ぎに着く]
+    next: pickup
+
+  # dad_pickup (day16-family-tickets): true → 父 waits at the 改札; false or unset → message 母 from the station.
+  pickup:
+    type: branch
+    if: { flag: dad_pickup }
+    then: pickup_dad
+    else: pickup_call
+
+  pickup_dad:
+    type: line
+    speaker: 父
+    text: わかりました。その時間に、お母さんと改札の前で待っています。
+    source: authored
+    hints:
+      ja: 父は、その時間に、母と一緒に駅の改札の前で待っている、と言っています。
+      note: 「改札」＝駅で切符やカードを通して入る所。「待っています」＝今から、その時まで待つ、という予定。
+      en: Understood. Your mother and I will be waiting in front of the ticket gates at that time.
+    teach: { words: [改札, 待つ] }
+    next: cousins
+
+  pickup_call:
+    type: line
+    speaker: mama
+    text: 了解！ 駅に着いたら、連絡してね。
+    source: authored
+    hints:
+      ja: わかりました。駅に着いたら、知らせてね、と母が言っています。
+      note: 「了解」＝わかった。「連絡する」＝知らせる。「着いたら」＝着いた時に（〜たら）。
+      en: Got it! Message me when you get to the station.
+    teach: { words: [了解, 連絡] }
+    next: cousins
+
+  cousins:
+    type: line
+    speaker: mama
+    text: そうそう、お正月は、いとこの家族も来るって。子どもたち、すごく大きくなったよ。
+    source: authored
+    hints:
+      ja: お正月に、いとこの家族も実家に来ると、母が知らせています。いとこの子どもたちは、ずいぶん大きくなりました。
+      note: 「そうそう」＝話を思い出した時の言葉。「いとこ」＝おじやおばの子ども。「〜って」＝「〜と言っていた」の短い形。
+      en: Oh, and your cousin's family is coming at New Year. The kids have got so big.
+    teach: { words: [いとこ, 家族] }
+    next: cousins_q
+
+  # The target: a question with いつ. Asking for the hour (何時に来るの) is accepted too; 母's reply names both.
+  # A bare うん／そうなんだ skips the question and is in no list.
+  cousins_q:
+    type: input
+    text: （いとこの家族が来るのは、何日だろう）
+    source: authored
+    hints:
+      ja: いとこの家族が来る日を、母に聞きましょう。「いつ来るの？」と聞きます。
+      note: 「いつ」＝時を聞く言葉。家族には「いつ来るの？」「いつ来る？」のように、くだけた形で聞きます。「いつに」とは、ふつう言いません。
+      en: (What day is my cousin's family coming?) Ask your mother when, with いつ.
+    teach: { grammar: [g-itsu] }
+    accept:
+      - prefix: ['', そうなんだ、, ほんと？, へえ、, 楽しみ！, いとこの家族は, いとこたちは, みんな, みんなは, 子どもたちは]
+        core: [いつ来るの, いつ来る, いつ来るの？, いつ来るんだっけ, いつ来るって, いつ来るって言ってた, いつ頃来るの, いつ頃来る, いつ来ますか, いつ来るんですか, いつなの, いつ, 何日に来るの, 何日に来る, 何日, 何日なの, 何時に来るの, 何時に来る, いつ来るのかな, いつ来る予定, いつ来る予定なの]
+    next: cousins_when
+
+  cousins_when:
+    type: line
+    speaker: mama
+    text: 元日のお昼よ。お年玉、用意しておいてね（笑）
+    source: authored
+    hints:
+      ja: 一月一日のお昼に来るそうです。子どもたちにあげるお年玉を準備しておいてね、と母が笑っています。
+      note: 「元日」＝一月一日。「お年玉」＝お正月に、大人が子どもにあげるお金。「用意しておいて」＝前もって準備して（〜ておく）。
+      en: Lunchtime on New Year's Day. Have your New Year money ready (lol).
+    teach: { words: [元日, お年玉, 用意], grammar: [g-te-oku] }
+    next: food
+
+  # Option 3 is the etiquette slip: a flat なんでもいい to a parent who wants to cook for you. Its en is literal.
+  food:
+    type: choice
+    speaker: mama
+    text: 着いた日の晩ご飯、何か食べたいものある？
+    source: authored
+    hints:
+      ja: あなたが着く日の夜ご飯に、何を食べたいか、母が聞いています。
+      note: 「着いた日」＝着く日（その日になった時から見た言い方）。「食べたいもの、ある？」＝食べたいものがありますか。料理を作ってくれる人には、何か一つ言うと喜ばれます。
+      en: What would you like for dinner the day you get here?
+    teach: { words: [晩ご飯] }
+    options:
+      - text: お母さんの肉じゃがが食べたい！
+        en: I want your nikujaga!
+        next: food_nikujaga
+        effects: { flags: { homecoming_dinner: nikujaga } }
+      - text: 寒いから、鍋がいいな。
+        en: It's cold, so hotpot would be nice.
+        next: food_nabe
+        effects: { flags: { homecoming_dinner: nabe } }
+      - text: なんでもいいよ。
+        en: Anything is fine.
+        next: food_again
+        etiquette:
+          ja: 作ってくれる人に「なんでもいい」とだけ返すと、気持ちがないように聞こえたり、相手が一人で決めなければならなくなったりします。食べたいものを一つ言うと、作る人も楽しみになります（家族なら、気にしないこともあります）。
+          en: Answering someone who wants to cook for you with just なんでもいい ("anything") can sound as if you don't care, and leaves them to decide alone. Naming one dish makes it fun for the cook too (in a family it may not matter much).
+
+  # After the slip: only the two dishes.
+  food_again:
+    type: choice
+    speaker: mama
+    text: なんでもいいが、いちばん困るのよ（笑） 何か一つ言って。
+    source: authored
+    hints:
+      ja: 「なんでもいい」と言われると、作る人は困ります、と母が笑っています。何か一つ選びましょう。
+      note: 「いちばん困る」＝何よりも困る。「何か一つ」＝どれでもいいから一つ。
+      en: "\"Anything\" is the hardest answer (lol). Name one thing."
+    teach: { words: [困る] }
+    options:
+      - text: じゃあ、お母さんの肉じゃがが食べたい！
+        en: Then I want your nikujaga!
+        next: food_nikujaga
+        effects: { flags: { homecoming_dinner: nikujaga } }
+      - text: じゃあ、寒いから、鍋がいいな。
+        en: Then, since it's cold, hotpot would be nice.
+        next: food_nabe
+        effects: { flags: { homecoming_dinner: nabe } }
+
+  food_nikujaga:
+    type: line
+    speaker: mama
+    text: はいはい、肉じゃがね。たくさん作っておくね。自分で作るのと、どっちがおいしいかな（笑）
+    source: authored
+    hints:
+      ja: わかりました、肉じゃがをたくさん作っておきます。あなたが作る肉じゃがと、どちらがおいしいでしょうね、と母が笑っています。
+      note: 「はいはい」＝やさしく「わかった」と言う言葉。「作っておく」＝前もって作る（〜ておく）。「どっち」＝「どちら」の話し言葉。
+      en: All right, nikujaga it is. I'll make lots. I wonder whose is better, yours or mine (lol).
+    teach: { words: [肉じゃが], grammar: [g-te-oku] }
+    next: dad_bye
+
+  food_nabe:
+    type: line
+    speaker: mama
+    text: いいね！ じゃあ、着いた日は、みんなで鍋にしよう。
+    source: authored
+    hints:
+      ja: いいですね。あなたが着く日の夜は、家族みんなで鍋を食べましょう、と母が言っています。
+      note: 「鍋」＝なべで野菜や肉を煮て、みんなで食べる料理。「〜にしよう」＝〜に決めよう。
+      en: Sounds good! Then on the day you arrive, we'll all have hotpot.
+    teach: { words: [鍋] }
+    next: dad_bye
+
+  dad_bye:
+    type: line
+    speaker: 父
+    text: 楽しみにしています。気をつけて来てください。
+    source: authored
+    hints:
+      ja: 父は、あなたが来るのを楽しみに待っていて、気をつけて来てください、と書いています。
+      note: 「楽しみにする」＝そうなる時を、うれしい気持ちで待つ。「気をつけて」＝事故などがないように注意して。
+      en: I am looking forward to it. Please travel safely.
+    teach: { words: [楽しみ, 気をつける] }
+    next: bye
+
+  # The closing is the player's own message; both are fine.
+  bye:
+    type: choice
+    source: authored
+    hints:
+      ja: 最後に、家族に返事をしましょう。
+      note: 「楽しみにしてる」＝「楽しみにしている」の話し言葉。「おやすみ」＝寝る前のあいさつ。
+      en: Send your family a last message.
+    options:
+      - text: ありがとう！ 楽しみにしてる。おやすみ！
+        en: Thanks! I'm looking forward to it. Good night!
+        next: done
+      - text: うん、気をつけて行くね。じゃあ、またね！
+        en: Yeah, I'll be careful. See you!
+        next: done
+
+  done:
+    type: end
