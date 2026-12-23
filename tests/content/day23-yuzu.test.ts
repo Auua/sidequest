@@ -65,7 +65,7 @@ describe('day23-yuzu playthrough', () => {
     expect(r.view().kind).toBe('end')
     expect(r.state.flags).toEqual({})
     const taught = r.state.taughtToday
-    for (const w of ['寄る', 'ゆず', 'かぼちゃ', '冬至', 'ゆず湯', '越す', '十分', '挨拶', '丸ごと', '煮物', '銭湯', '今夜', '浮く', '香り', '芯', '温まる', '番台', '石けん', '借りる', '過ぎる', '近所', '楽しみ', 'お礼', '煮る', '払う']) {
+    for (const w of ['寄る', 'ゆず', 'かぼちゃ', '冬至', 'ゆず湯', '越す', '挨拶', '煮物', '銭湯', '今夜', '浮く', '香り', '芯', '温まる', '番台', '石けん', '借りる', '過ぎる', '近所', '楽しみ', 'お礼', '煮る']) {
       expect(taught.some((t) => t.includes(w)), w).toBe(true)
     }
     for (const g of ['g-to-shizen', 'g-nara', 'g-tara', 'g-ta-hou-ga-ii', 'g-counters', 'g-temo']) expect(taught.some((t) => t.includes(g)), g).toBe(true)

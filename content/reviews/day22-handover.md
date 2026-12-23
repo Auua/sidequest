@@ -10,4 +10,4 @@ No Gemini in Build 4 (Anna, 2026-12-23): the controller's language review goes b
 - Etiquette: offer option 3 (鈴木さんには、まだ無理だと思います in front of 田中先輩) → offer_again with the two others (each with ごめんなさい).
 - Pins: 引き継ぎ 1601670, 切れる 1384860 s6 "to expire", 更新 1279370, 画面 1197610, 障害 gloss (as day15), 一年目 gloss (as day17); readings 止め とめ (base 止める), 二人 ふたり, 一週間 いっしゅうかん, 間 あいだ, 一番上 いちばんうえ, merged dates.
 - Probes (real JMdict, f-m and m-f, /tmp/sidequest-day22-handover): 129/129 as intended after one fix (added 更新しとかないといけません: the engine expands とく but not the negative とかない — possible engine gap). Intended misses: はい, もう消しました, 止めました, bare 残っています (no まだ), 遅いです, 一秒です, そうですね, 二十九日までに…, 更新しなくてもいいです.
-- 25 nodes; 33 teach words (31 on the main path).
+- 25 nodes; 28 teach words (26 on the main path; trimmed from 33 toward the ~20 target, dropping 昼休み, 今日中, 動かす, お客様, 忘れる).

@@ -67,7 +67,7 @@ describe('day22-handover playthrough', () => {
     expect(r.state.flags).toEqual({})
 
     const taught = r.state.taughtToday
-    for (const w of ['仕事納め', '年末年始', '残る', '報告書', '手順書', '今日中', 'バッチ処理', '止める', '年内', '検索', '測る', '目標', '急ぐ', '休み明け', '証明書', '期限', '切れる', '必ず', 'お客様', '一年目', 'やる気', '削除', '引き継ぎ', '住所']) {
+    for (const w of ['仕事納め', '年末年始', '残る', '報告書', '手順書', 'バッチ処理', '止める', '年内', '検索', '測る', '目標', '急ぐ', '休み明け', '証明書', '期限', '切れる', '必ず', '一年目', 'やる気', '削除', '引き継ぎ', '住所']) {
       expect(taught.some((t) => t.includes(w)), w).toBe(true)
     }
     for (const g of ['g-mada-koutei', 'g-nakute-wa-naranai', 'g-mou-mada', 'g-nakute-mo-ii', 'g-mada-te-inai']) {
