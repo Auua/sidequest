@@ -1,0 +1,377 @@
+# Day 30, 朝 (Tuesday 29 December 2026): the 新幹線 home to the 実家. Station away slot (`away: shinkansen`) with
+# `if: { flag: return_day, notEquals: 28 }`: on return_day 28 she travelled last night, so the slot is skipped.
+# All profiles (no partner, no gendered wording).
+# Canon before today: the ticket (day28-packing): 十一時発, reserved seat in 七号車, arriving 二時十分 (三時間ちょっと);
+#   母 asked her on day 3 to message once she is on the shinkansen; the news: today is the peak of the homecoming rush;
+#   the 実家 is much colder than the town (day28-packing weather app).
+# Ruling 1: return_day 30／31 opens with one line (changed): 母 phoned yesterday (the 28th) because おばあちゃん wanted
+#   to see her sooner, so she changed her ticket to today (same train: 十一時, 七号車, 二時十分着). 29 and unset start
+#   on the platform.
+# Flow: [changed] → platform (帰省ラッシュ) → car (号車 marks on the platform floor) → ekiben_think (tatoeba: お昼は駅弁に
+#   しよう。) → ekiben_shop (choice, both fine) → ekiben_pay → board (ホームに入ってきた／七号車に乗って) → depart (駅を出た)
+#   → line_mama (typed LINE to 母: 新幹線に乗った) → mama_ok → recline (choice; etiquette) → recline_again → recline_ok
+#   → tunnel (トンネルに入った; 食べている途中で) → sleep (phone battery dead) → ask_time (typed: 今何時ですか) →
+#   time_answer (一時半) → london_q (choice, both fine) → london_time (ロンドンは今…) → announce → get_off_q (typed:
+#   降りますか？ → 次で降ります) → get_off → off (二時十分、新幹線を降りる) → end.
+# Grammar: new targets g-ni-noru-wo-oriru (board, depart, tunnel, off, the typed 乗った／降ります) and g-ima-nanji
+#   (ask_time, london_q, london_time). Review: g-tochuu (tunnel: 食べている途中で), g-te-shimau (sleep).
+# Etiquette point: on the shinkansen many people ask the person behind before reclining (倒してもいいですか), and
+#   recline slowly; doing it suddenly all the way can knock things off their table (hedged: not everyone asks).
+# Reads: return_day. Flags set: none (the 駅弁 is not tracked).
+# Typed answers in full forms; the engine strips fillers (すみません、 あの、) and a final ね／よ. A casual 今何時？ to a
+#   stranger is in no list (register), and a bare はい to 降りますか？ skips the drilled 降ります (rejected).
+# validate warnings kept: the merged times and car number (七号車, 二時十分, 一時半, 四時半, 九時間, 四十分: pinned
+#   readings, not JMdict headwords), "LINE" (reading pinned らいん), 本当は and 会える (kuromoji merges; furigana right),
+#   "せる" (びっくりさせたり in the etiquette note). None is a teach word.
+id: day30-shinkansen
+title: 朝・新幹線で実家へ
+review: unreviewed
+start: rd_30
+readings:
+  七号車: ななごうしゃ
+  号車: ごうしゃ
+  十一時: じゅういちじ
+  二時十分: にじじゅっぷん
+  一時半: いちじはん
+  四時半: よじはん
+  九時間: くじかん
+  四十分: よんじゅっぷん
+  駅弁: えきべん
+  幕の内弁当: まくのうちべんとう
+  帰省ラッシュ: きせいらっしゅ
+  乗り場: のりば
+  窓側: まどがわ
+  足元: あしもと
+  良いお年を: よいおとしを
+  気をつけ: { reading: きをつけ, base: 気をつける }
+  LINE: らいん          # read ぃね otherwise (as in day1-line)
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  了解: { id: 1553310, sense: 2 }     # 了解！: "OK, roger", as in day3-family-line
+  倒す: 1445770                       # 席を倒す: sense 1 includes "to recline (a seat)"; not 倒かす
+  降りる: { id: 1589500, sense: 2 }   # 新幹線を降りる: "to get off", not "to descend"
+nodes:
+  # Ruling 1: return_day 30／31 changed the ticket to today; 29 and unset start on the platform.
+  rd_30:
+    type: branch
+    if: { flag: return_day, equals: 30 }
+    then: changed
+    else: rd_31
+
+  rd_31:
+    type: branch
+    if: { flag: return_day, equals: 31 }
+    then: changed
+    else: platform
+
+  changed:
+    type: line
+    text: 本当は、もう少しあとで帰るつもりだった。でも昨日の夜、母から電話があった。おばあちゃんが早く会いたがっているから、と。それで、切符を今日に変えた。同じ十一時の新幹線、七号車だ。
+    source: authored
+    hints:
+      ja: もっと遅い日に帰る予定でした。でも、昨日の夜、母が電話で「おばあちゃんが早く会いたいと言っている」と言いました。だから、今日の新幹線に変えました。時間と車両は同じです。
+      note: 「〜つもりだった」＝そうしようと思っていた（でも、しなかった）。「会いたがっている」＝ほかの人が会いたいと思っている様子。「切符を変える」＝乗る日や時間を別のものにする。「七号車」＝七番目の車両。
+      en: I'd meant to go home a bit later. But last night Mum phoned. Grandma was keen to see me sooner. So I changed my ticket to today. The same eleven o'clock shinkansen, car 7.
+    teach: { words: [切符] }
+    next: platform
+
+  platform:
+    type: line
+    text: 十一時の新幹線。今日は帰省ラッシュのピークで、ホームは、スーツケースを持った人でいっぱいだ。
+    source: authored
+    hints:
+      ja: 十一時に出る新幹線に乗ります。今日は、実家に帰る人がいちばん多い日です。電車を待つ所は、大きなかばんを持った人がたくさんいます。
+      note: 「帰省ラッシュ」＝年末やお盆に、実家に帰る人で電車や道がとても混むこと。「ピーク」＝いちばん多い時。「ホーム」＝駅で電車に乗り降りする所。「〜でいっぱい」＝〜がたくさんあって、場所が足りない。
+      en: The eleven o'clock shinkansen. Today's the peak of the homecoming rush, and the platform is packed with people with suitcases.
+    teach: { words: [帰省ラッシュ, ホーム] }
+    next: car
+
+  car:
+    type: line
+    text: 足元に、号車の番号が書いてある。七号車の乗り場は、もう少し先だ。
+    source: authored
+    hints:
+      ja: 下（ホームの床）に、車両の番号が書いてあります。七号車に乗る所は、もう少し向こうです。
+      note: 「足元」＝足のあたり、立っている所の下。「号車」＝新幹線や電車の車両の番号（一号車、二号車…）。「乗り場」＝乗り物に乗る所。「書いてある」＝だれかが書いて、今もそこにある。
+      en: The car numbers are marked on the ground at my feet. The boarding point for car 7 is a little further along.
+    teach: { words: [号車, 乗り場] }
+    next: ekiben_think
+
+  ekiben_think:
+    type: line
+    text: お昼は駅弁にしよう。
+    source: tatoeba:226822
+    hints:
+      ja: お昼ご飯は、駅で売っているお弁当を買って、新幹線の中で食べよう、と思いました。
+      note: 「駅弁」＝駅や電車の中で売っているお弁当。その土地の食べ物が入っていることも多いです。「〜にしよう」＝〜に決めよう。
+      en: I'll have a station bento for lunch.
+    teach: { words: [駅弁] }
+    next: ekiben_shop
+
+  # Both are fine (the 駅弁 is not tracked).
+  ekiben_shop:
+    type: choice
+    speaker: 店員
+    text: いらっしゃいませ。
+    source: authored
+    hints:
+      ja: ホームの売店に、いろいろな駅弁が並んでいます。一つ選んで、注文しましょう。
+      note: 「幕の内弁当」＝ご飯と、魚・卵焼き・煮物など、少しずついろいろなおかずが入ったお弁当。「牛肉弁当」＝牛肉がご飯の上にのったお弁当。「〜を一つください」で注文します。
+      en: Welcome.
+    options:
+      - text: 幕の内弁当を一つください。
+        en: One makunouchi bento, please.
+        next: ekiben_pay
+      - text: 牛肉弁当を一つください。
+        en: One beef bento, please.
+        next: ekiben_pay
+
+  ekiben_pay:
+    type: line
+    speaker: 店員
+    text: ありがとうございます。お箸をお付けしますね。
+    source: authored
+    hints:
+      ja: ありがとうございます。お箸を一緒に入れます、と言っています。
+      note: 「お箸」＝食べる時に使う二本の棒。「お付けします」＝「付けます」のていねいな言い方（お客さんのためにすること）。
+      en: Thank you. I'll put in some chopsticks for you.
+    next: board
+
+  board:
+    type: line
+    text: 新幹線がホームに入ってきた。七号車に乗って、窓側の席に座った。
+    source: authored
+    hints:
+      ja: 新幹線がホームに着きました。七号車の中に入って、窓のそばの席に座りました。
+      note: 「ホームに入ってくる」＝電車がホームまで来る。乗り物の中に入る時は「〜に乗る」（七号車に乗る）。「に」は、入っていく所です。「窓側」＝窓のほう。反対は「通路側」。
+      en: The shinkansen pulled into the platform. I got on car 7 and sat down in my window seat.
+    teach: { words: [入る, 乗る, 窓側, 席], grammar: [g-ni-noru-wo-oriru] }
+    next: depart
+
+  depart:
+    type: line
+    text: スーツケースを上の棚に上げた。十一時ちょうど、新幹線が駅を出た。
+    source: authored
+    hints:
+      ja: 大きなかばんを、座席の上の、物を置く所に置きました。十一時に、新幹線が出発しました。
+      note: 「棚」＝物を置く板。新幹線では座席の上にあります。「ちょうど」＝ぴったり、その時間に。「駅を出る」＝駅からはなれて行く。外に出る時は「を」を使います（駅を出る、家を出る）。
+      en: I lifted my suitcase onto the rack overhead. At eleven on the dot, the shinkansen left the station.
+    teach: { words: [棚, 出る], grammar: [g-ni-noru-wo-oriru] }
+    next: line_mama
+
+  # Both directions are the same message: 乗った (got on) and 出た (left). A bare うん／了解 says nothing.
+  line_mama:
+    type: input
+    text: そうだ、母に連絡しよう。スマホを出して、LINEを打つ。
+    source: authored
+    hints:
+      ja: 母に、新幹線に乗ったことを知らせましょう。家族へのLINEなので、くだけた言い方でいいです。「今、新幹線に乗ったよ」のように書きましょう。
+      note: 乗り物の中に入る時は「〜に乗る」です。「今、新幹線に乗った」「十一時の新幹線に乗ったよ」のように言います。「連絡する」＝メッセージや電話で知らせる。
+      en: Right, I'll let Mum know. I take out my phone and type a LINE message.
+    accept:
+      - prefix: ['', 今、, お母さん、, お母さん、今、]
+        core: [新幹線に乗った, 新幹線に乗ったよ, 乗った, 乗ったよ, 十一時の新幹線に乗った, 予定どおり新幹線に乗った, 新幹線に乗りました, 新幹線乗った, 七号車に乗った, 無事に乗った, 無事に新幹線に乗った, 新幹線が出た, 新幹線が出たよ, 出発した, 新幹線が出発した, 今から帰る, 今から帰るね, 新幹線に乗ったから、二時十分に着く, 新幹線に乗った。二時十分に着くね, 新幹線に乗った。予定どおり二時十分に着く, 新幹線に乗ったところ, 乗ったところ, 乗れた, 新幹線に乗れた, 無事に乗れた]
+    next: mama_ok
+
+  mama_ok:
+    type: line
+    speaker: mama
+    text: 了解！ 気をつけて来てね。
+    source: authored
+    hints:
+      ja: わかりました。気をつけて、こちらに来てね、と母から返事が来ました。
+      note: 「了解」＝わかった。家族や友だちとの短い返事によく使います。「気をつけて来てね」＝けがや事故がないように来てね。
+      en: Got it! Travel safe.
+    teach: { words: [了解, 気をつける] }
+    next: recline
+
+  # Etiquette point (hedged): many people ask the person behind before reclining; the slip's en is literal.
+  recline:
+    type: choice
+    text: 少し眠くなってきた。席を倒したい。後ろには、パソコンを広げた人が座っている。
+    source: authored
+    hints:
+      ja: 眠いので、いすの背中を後ろに下げたいです。後ろの人は、テーブルでパソコンを使っています。どうしますか。
+      note: 「席を倒す」＝いすの背中を後ろに下げる。「眠くなってきた」＝だんだん眠くなった。「パソコンを広げる」＝パソコンを開いて、テーブルの上で使う。
+      en: I'm getting a bit sleepy and want to recline my seat. The person behind me has a laptop open.
+    options:
+      - text: 後ろを向いて、「すみません、倒してもいいですか」と聞く。
+        en: Turn round and ask, "Excuse me, may I recline my seat?"
+        next: recline_ok
+      - text: 何も言わないで、いちばん後ろまで、一気に倒す。
+        en: Say nothing and put the seat all the way back in one go.
+        next: recline_again
+        etiquette:
+          ja: 新幹線では席を倒してもいいですが、後ろの人に一言「倒してもいいですか」と声をかける人が多いです。急にいちばん後ろまで倒すと、後ろの人のパソコンや飲み物に当たったり、びっくりさせたりすることがあります（声をかけない人もいますが、少しずつゆっくり倒すと親切です）。
+          en: Reclining is fine on the shinkansen, but many people first say a word to the person behind (倒してもいいですか). Putting the seat all the way back suddenly can knock their laptop or drink, or just startle them (not everyone asks, but reclining slowly, a little at a time, is considerate).
+      - text: 倒さないで、このまま座っている。
+        en: Leave the seat up and stay as I am.
+        next: tunnel
+
+  recline_again:
+    type: choice
+    text: 席を倒す前に、どうしようか。
+    source: authored
+    hints:
+      ja: 後ろの人に声をかけて倒すか、倒さないでいるか、選びましょう。
+      note: 「声をかける」＝話しかける。「倒してもいいですか」は、相手に許してもらう聞き方です（〜てもいいですか）。
+      en: Before reclining, what shall I do?
+    options:
+      - text: 後ろを向いて、「すみません、倒してもいいですか」と聞く。
+        en: Turn round and ask, "Excuse me, may I recline my seat?"
+        next: recline_ok
+      - text: 倒さないで、このまま座っている。
+        en: Leave the seat up and stay as I am.
+        next: tunnel
+
+  recline_ok:
+    type: line
+    text: 後ろの人は「どうぞ」と言ってくれた。ゆっくり、少しだけ席を倒した。
+    source: authored
+    hints:
+      ja: 後ろの人は、いいですよ、と言いました。いすの背中を、ゆっくり少し後ろに下げました。
+      note: 「〜てくれた」＝相手が自分のためにしてくれた。「倒す」＝立っているものを横や後ろに向ける。ここでは、いすの背中を後ろに下げること。
+      en: The person behind said "Go ahead." I slowly put my seat back, just a little.
+    teach: { words: [倒す] }
+    next: tunnel
+
+  tunnel:
+    type: line
+    text: 駅弁を食べている途中で、新幹線が長いトンネルに入った。窓の外が、急に暗くなった。
+    source: authored
+    hints:
+      ja: お弁当を食べているあいだに、新幹線が山の中の長い道（トンネル）に入りました。外が見えなくなりました。
+      note: 「〜ている途中で」＝〜しているあいだに。「トンネルに入る」＝トンネルの中に行く（入る所に「に」）。「急に」＝とつぜん。
+      en: Halfway through my bento, the shinkansen went into a long tunnel. Outside the window it suddenly went dark.
+    teach: { words: [途中, トンネル], grammar: [g-ni-noru-wo-oriru, g-tochuu] }
+    next: sleep
+
+  sleep:
+    type: line
+    text: いつの間にか、寝てしまった。目が覚めて、スマホを見ると、電池が切れている。
+    source: authored
+    hints:
+      ja: 知らないうちに、寝てしまいました。起きてスマホを見たら、電池がなくなっていて、時間がわかりません。
+      note: 「いつの間にか」＝気がつかないうちに。「寝てしまった」＝そのつもりはなかったけれど、寝た。「目が覚める」＝寝ていた人が起きる。「電池が切れる」＝電池がなくなって、使えなくなる。
+      en: Before I knew it, I'd fallen asleep. I wake up and look at my phone. The battery's dead.
+    teach: { words: [電池], grammar: [g-te-shimau] }
+    next: ask_time
+
+  # 今何時ですか to the stranger next to her, polite. The casual 今何時？ is in no list: wrong register for a stranger.
+  ask_time:
+    type: input
+    text: 今、何時だろう。隣の席の女の人は、起きて本を読んでいる。聞いてみよう。
+    source: authored
+    hints:
+      ja: 時間がわからないので、隣に座っている人に、時間を聞きましょう。知らない人なので、ていねいに「すみません、今何時ですか」と聞きます。
+      note: 時間を聞く時は「今何時ですか」と言います。知らない人には、前に「すみません、」をつけるとていねいです。もっとていねいに言う時は「今何時でしょうか」。
+      en: What time is it now? The woman in the next seat is awake, reading a book. I'll ask her.
+    teach: { grammar: [g-ima-nanji] }
+    accept:
+      - prefix: ['', 今、, 今は]
+        core: [何時ですか, 何時でしょうか, 何時でしょう, 何時ごろですか, 何時ごろでしょうか, 何時くらいですか, 何時かわかりますか, 何時かご存じですか, 何時か教えていただけますか, 何時か教えてもらえますか, 何時か教えてくださいませんか]
+      - 時間を教えてもらえますか
+      - 時間を教えていただけますか
+      - 時間、わかりますか
+      - 時間わかりますか
+      - 今の時間を教えてもらえますか
+    next: time_answer
+
+  time_answer:
+    type: line
+    speaker: 隣の人
+    text: 今ですか？ 一時半ですよ。あと四十分ぐらいですね。
+    source: authored
+    hints:
+      ja: 今は一時半です、と教えてくれました。着くまで、あと四十分ぐらいです。
+      note: 「一時半」＝一時三十分。「あと〜」＝のこりが〜。二時十分に着くので、あと四十分です。
+      en: Right now? It's half past one. About forty minutes to go.
+    next: london_q
+
+  # Both are fine; both lead to her answer about London.
+  london_q:
+    type: choice
+    speaker: 隣の人
+    text: 私は、息子に会いに行くんです。息子の家族は、ふだんはロンドンに住んでいて、お正月だけ帰ってくるの。
+    source: authored
+    hints:
+      ja: 隣の人は、息子さんに会いに行きます。息子さんの家族はいつもロンドンに住んでいて、お正月の時だけ日本に帰ってきます。返事をしましょう。
+      note: 「ふだん」＝いつも、特別でない時。「〜だけ」＝それ以外はない。ほかの場所の時間を聞く時は「〇〇は今何時ですか」と言います。
+      en: I'm going to see my son. His family normally lives in London; they only come home for New Year.
+    teach: { words: [息子] }
+    options:
+      - text: そうなんですか。ロンドンは今何時ですか？
+        en: Is that right? What time is it in London now?
+        next: london_time
+      - text: いいですね。お正月に、家族みんなで会えるんですね。
+        en: How nice. You'll all be together for New Year.
+        next: london_time
+
+  london_time:
+    type: line
+    speaker: 隣の人
+    text: ええ。時差が九時間だから……ロンドンは今、朝の四時半ね。向こうにいたら、まだ寝ている時間です。
+    source: authored
+    hints:
+      ja: 日本とロンドンの時間は九時間ちがいます。日本の一時半は、ロンドンでは朝の四時半です。ロンドンにいたら、まだ寝ている時間です。
+      note: 「時差」＝国や場所による時間のちがい。「ロンドンは今、〜時」＝ほかの場所の時間を言う時は、場所を「は」で前に出します。「向こう」＝あちら（ここではロンドン）。
+      en: Yes. With the nine-hour time difference... it's half past four in the morning in London now. If they were over there, they'd still be asleep.
+    teach: { words: [時差], grammar: [g-ima-nanji] }
+    next: announce
+
+  announce:
+    type: line
+    text: 二時を過ぎて、車内アナウンスが次の駅の名前を言った。実家のある町の駅だ。棚からスーツケースを下ろして、立ち上がった。
+    source: authored
+    hints:
+      ja: 二時を少し過ぎた時、新幹線の中の放送が、次の駅を知らせました。実家の町の駅です。かばんを棚から取って、立ちました。
+      note: 「車内アナウンス」＝電車の中の放送。「下ろす」＝高い所から下へ動かす（「上げる」の反対）。「立ち上がる」＝座っていた人が立つ。
+      en: Just after two, the onboard announcement named the next station, the one in my family's town. I took my suitcase down from the rack and stood up.
+    next: get_off_q
+
+  # The drilled reply says she gets off (降ります); 次です／次の駅です and asking to be let past answer it too.
+  # A bare はい skips the drilled verb and is in no list; the plain 降りる is the wrong register for a stranger.
+  get_off_q:
+    type: input
+    speaker: 隣の人
+    text: 降りますか？
+    source: tatoeba:901501
+    hints:
+      ja: 隣の人は、通路側に座っています。あなたが外に出られるように、「降りますか」と聞いてくれました。「はい、次で降ります」と答えましょう。
+      note: 乗り物から外に出る時は「〜を降りる」です。どこで降りるかは「次で降ります」「次の駅で降ります」のように「で」で言います。
+      en: Are you getting off?
+    accept:
+      - prefix: ['', はい、]
+        core: [降ります, 次で降ります, 次の駅で降ります, 次の駅で降りるんです, 次で降りるんです, 降りるんです, ここで降ります, 次で降りたいです, 次です, 次の駅です, 降ります、ありがとうございます, 次で降ります、ありがとうございます, 次です、ありがとうございます, 次で降ります。すみません, 降ります。すみません]
+      - prefix: ['', ええ、]
+        core: [降ります, 次で降ります, 次の駅で降ります]
+      # Asking to be let past answers the question too.
+      - prefix: ['', はい、]
+        core: [通してください, 通してもらえますか, 前を通ってもいいですか, 通ってもいいですか]
+    next: get_off
+
+  get_off:
+    type: line
+    speaker: 隣の人
+    text: じゃあ、どうぞ。良いお年を。
+    source: authored
+    hints:
+      ja: 隣の人は立って、通してくれました。「いい新年をむかえてください」というあいさつをしてくれました。
+      note: 「良いお年を」＝年末の別れのあいさつ。「良いお年をお迎えください」の短い形です。答える時も「良いお年を」と言います。
+      en: Go ahead, then. Have a good New Year.
+    teach: { words: [良いお年を] }
+    next: off
+
+  off:
+    type: line
+    text: 二時十分。新幹線を降りると、空気がとても冷たかった。実家の町に着いた。
+    source: authored
+    hints:
+      ja: 二時十分に、新幹線から外に出ました。外の空気は、とても冷たいです。実家のある町に着きました。
+      note: 「新幹線を降りる」＝新幹線から外に出る。外に出る時は「を」を使います（駅を出る、新幹線を降りる）。「〜と」＝〜したら、すぐ。「空気」＝まわりにある気体。
+      en: Ten past two. When I got off the shinkansen, the air was freezing. I'm in my family's town at last.
+    teach: { words: [降りる, 冷たい], grammar: [g-ni-noru-wo-oriru] }
+    next: done
+
+  done:
+    type: end
