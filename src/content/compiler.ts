@@ -121,25 +121,32 @@ const SPOKEN_READINGS: [string, string, string][] = [
 
 /** Particles 何 may be read なに before (何を, 何が, 何か); なに is also fine at the end. */
 const NANI_BEFORE = new Set(['を', 'が', 'も', 'に', 'か', 'へ'])
-/** What 何 may be read なん before (何だ, 何で, 何です, 何でも, 何でしょう, 何の, 何なの, 何て, 何って, 何か, colloquial 何も なんも); also any と (何と, 何という, 何とか). */
-const NAN_BEFORE = new Set(['だ', 'で', 'です', 'でも', 'でしょ', 'の', 'な', 'て', 'って', 'か', 'も'])
+/** Particles that never follow なん (なんを, なんが: 何 is なに there, and 何に is なにに). */
+const NAN_NEVER_BEFORE = new Set(['を', 'が', 'に', 'へ'])
 
 /**
- * Whether 何 read `to` fits before the next token: never before a counter (何日 なんにち, not なににち); なん before
- * NAN_BEFORE and before a noun (何曜日), なに before NANI_BEFORE or at the end.
+ * Whether 何 read `to` fits before the next token. Both なに and なん are accepted unless a known-wrong context
+ * follows: nothing before a counter (kuromoji's own reading stands: 何日 なんにち, not なににち); なに only before
+ * NANI_BEFORE or at the end (not なにようび, なにでも); なん anywhere except before the particles を／が／に／へ.
+ * Kuromoji splits なんだろう／なんでしたか／なんていう／なんじゃない／なんぐらい into several tokens, so what follows
+ * is not enumerated.
  */
 function nanContext(to: string, next: Token | undefined): boolean {
   if (next?.pos === '名詞' && next.posDetail === '接尾') return false
   if (to === 'なに') return next === undefined || next.pos === '記号' || (next.pos === '助詞' && NANI_BEFORE.has(next.surface))
-  return next !== undefined && (NAN_BEFORE.has(next.surface) || next.surface.startsWith('と') || (next.pos === '名詞' && next.posDetail !== '数'))
+  return !(next?.pos === '助詞' && NAN_NEVER_BEFORE.has(next.surface))
 }
+
+/** Tokens kuromoji fuses 何 into where both readings are standard (何で adverb, 何て, 何語); not 何曜日／何時／何人. */
+const FUSED_NANI = new Set(['何で', '何て', '何語'])
 
 /** The token's reading with each spoken alternative applied (何 なに／なん in context, 暖かい あったかい). */
 function spokenReadings(t: Token, next: Token | undefined): string[] {
   const out: string[] = []
   for (const [key, from, to] of SPOKEN_READINGS) {
-    if ((t.surface === key || t.base === key || (key.endsWith('い') && t.surface.startsWith(key.slice(0, -1)))) && t.reading.startsWith(from)) {
-      if (key === '何' && !nanContext(to, next)) continue
+    if ((t.surface === key || t.base === key || (key === '何' && FUSED_NANI.has(t.surface)) || (key.endsWith('い') && t.surface.startsWith(key.slice(0, -1)))) && t.reading.startsWith(from)) {
+      // a token that fuses 何 with what follows (何で, 何て: one adverb) has no next token to check
+      if (key === '何' && t.surface === key && !nanContext(to, next)) continue
       out.push(to + t.reading.slice(from.length))
     }
   }

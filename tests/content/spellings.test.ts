@@ -94,7 +94,7 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     expect(m('それはなにですか')).toBe(true)
     expect(m('それは何ですか')).toBe(true)
     expect(m('それはなぜですか')).toBe(false)
-    // なんで／なにで are both accepted for 何で (chosen: no context check)
+    // なんで／なにで are both accepted for 何で
     expect((await typed('何で行きますか'))('なんで行きますか')).toBe(true)
     expect((await typed('暖かいのがいいです'))('あったかいのがいいです')).toBe(true)
     expect((await typed('暖かいのがいいです'))('あたたかいのがいいです')).toBe(true)
@@ -116,6 +116,37 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     expect(what('なんを買いますか')).toBe(false)
     expect((await typed('何もないです'))('なんもないです')).toBe(true) // colloquial なんも
     expect((await typed('何線に乗るの'))('なんせんに乗るの')).toBe(false)
+  })
+
+  it('何 takes なん before split copula/particle tokens; なにで／なにご still match', async () => {
+    for (const [raw, ok] of [
+      ['何だろう', 'なんだろう'], ['何でしたか', 'なんでしたか'], ['何という店ですか', 'なんという店ですか'],
+      ['何じゃない', 'なんじゃない'], ['何ぐらいかかりますか', 'なんぐらいかかりますか'], ['何ていう名前ですか', 'なんていう名前ですか'],
+    ] as const) {
+      expect((await typed(raw))(ok), ok).toBe(true)
+      expect((await typed(raw))(raw), raw).toBe(true)
+    }
+    expect((await typed('何で行きますか'))('なにで行きますか')).toBe(true)
+    expect((await typed('何語で話しますか'))('なにごで話しますか')).toBe(true)
+    // still rejected
+    expect((await typed('何を買いますか'))('なんを買いますか')).toBe(false)
+    expect((await typed('何が好きですか'))('なんが好きですか')).toBe(false)
+    expect((await typed('何に乗りますか'))('なんに乗りますか')).toBe(false)
+    expect((await typed('何日ぐらい休みますか'))('なににちぐらい休みますか')).toBe(false)
+    expect((await typed('何線に乗るの'))('なんせんに乗るの')).toBe(false)
+  })
+
+  it('a readings:-pinned kanji date takes digits', async () => {
+    const ny = await typed('一月一日は休みです', 'readings: { 一月一日: いちがつついたち }\n')
+    expect(ny('1月1日は休みです')).toBe(true)
+    expect(ny('一月一日は休みです')).toBe(true)
+    expect(ny('いちがつついたちは休みです')).toBe(true)
+    expect(ny('1月2日は休みです')).toBe(false)
+    const enough = await typed('三時なら十分です', 'readings: { 十分: じゅうぶん }\n')
+    expect(enough('3時なら10分です')).toBe(false)
+    const eve = await typed('十二月二十四日です', 'readings: { 十二月二十四日: じゅうにがつにじゅうよっか }\n')
+    expect(eve('12月24日です')).toBe(true)
+    expect(eve('12月23日です')).toBe(false)
   })
 
   it('kanji numerals also take digits and kana', async () => {

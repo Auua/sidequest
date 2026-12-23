@@ -1,0 +1,274 @@
+# Day 26, 夜 at home (Friday 25 December): LINE with ハルト the night after the Christmas Eve dinner (f-m only; presentation:
+# phone). Other profiles skip this slot (romance is f-m only, story ruling 6).
+# Canon before tonight (docs/canon.md "Day 21 haruto call (f-m)", day25-christmas): on イブ (Thu 24 Dec) they met at 7時 at
+#   駅前の広場 by the illuminations, had dinner at イタリアン「ルーチェ」 and walked home; she gave him the gloves (gift_item:
+#   leather or wool, not named here, so this quest reads no flag); he gave her a small ゆず-scented ハンドクリーム (大したもの
+#   じゃないけど: for her hands in winter and Saturday's 大掃除). On day 21 they agreed on lunch
+#   together on Sat 26 Dec as a break from her 大掃除 (駅前のファミレス named as an example).
+# Flow: home (定時 at 6, home by 7; she remembers last night: お礼) → first (choice; etiquette: a message that skips last night
+#   is the slip; first_again offers only the two thank-yous) → haruto_reply (こっちこそ; ルーチェ was as good as he'd hoped) →
+#   gloves (he wore them this morning so his hands wouldn't get cold: 手が冷たくならないように) → present_reply (choice, both
+#   fine: she will use the hand cream so her hands don't get chapped) → haruto_glad (手が荒れないように; 選ぶのに迷った) → tomorrow (lunch: 駅前のファミレス, 十二時) →
+#   place_ok (choice) → start_q (typed, the Vように target): 大掃除、何時から始めるの？ → 昼に間に合うように、朝早く始める; a plain
+#   time (八時から／朝早く始める) is correct Japanese and branches to start_plain, where he models 昼に間に合うように, then
+#   rejoins → start_ok (he sets an alarm so he isn't late: 遅れないように) → cold (choice, both fine) → haruto_bye →
+#   sticker (早起き) → end.
+# Grammar: g-you-ni-mokuteki (new note, vault "Vように (jotta, niin etta)"; separate from g-you-ni-suru／g-you-ni-naru):
+#   gloves, present_reply (option 1), haruto_glad, start_plain, start_ok, sticker and her typed start_q answer. Review: g-no-ni-youto (選ぶのに迷った, haruto_glad;
+#   day26-bug), g-toori-ni (約束どおり, tomorrow).
+# Carried over: お礼, 待ち合わせ, 手袋 (day20-gift), 約束, 休憩 (day21-haruto-call), ファミレス (day2–3), 大掃除 (day21).
+# Speech: ハルト casual male (俺, 〜な, 〜わ, 〜だろ) as in day21-haruto-call; the player plain casual.
+# Etiquette point: many people thank again the next day for a date or a meal (昨日はありがとう); a message that skips last
+#   night entirely can feel a little cold (hedged).
+# Relationships: partner +1 for a thank-you on the first try (first).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 26 thanks (f-m)"): she thanked him on LINE on Fri 25 Dec at night; he wore her gloves to
+#   work that morning; he chose the hand cream so her hands wouldn't get chapped in the 大掃除 and spent a long time choosing it; Saturday lunch fixed: 十二時, 駅前のファミレス; she starts
+#   the cleaning early in the morning to be done in time; he sets an alarm so as not to be late.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ and expands contractions. A bare うん names no
+#   time and is in no list; an answer without a start (昼に間に合うように) is incomplete and rejected.
+# validate warnings kept: "ハルト" (the partner's name; names have no JMdict entry) and "LINE" (pinned to らいん), as in
+#   day19-after; "ルーチェ" (the restaurant's name, places.yaml); "六時半" (merged so it reads ろくじはん); "がんばれる" (the
+#   male imperative がんばれよ, read and shown correctly); "せる" (終わらせる in start_q answers, the causative; it never
+#   links to 競る). Furigana is right for all of them (export); none is a teach word.
+id: day26-thanks
+title: 夜・昨日はありがとう
+review: ai-checked
+presentation: phone
+profiles: [f-m]
+start: home
+readings:
+  LINE: らいん          # as in day19-after
+  笑: わら              # （笑） is read わら
+  七時: しちじ
+  六時: ろくじ
+  六時半: ろくじはん
+  八時: はちじ
+  十二時: じゅうにじ
+  今朝: けさ
+  大掃除: おおそうじ
+  早起き: はやおき
+  目覚まし: めざまし
+  駅前: えきまえ
+  間に合う: まにあう
+  間に合わ: { reading: まにあわ, base: 間に合う, baseReading: まにあう }
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  大掃除: 1414390                    # "major cleanup", as in day21-osoji-plan
+  お礼: { id: 1270810, sense: 1 }    # お礼を言う: "thanks, gratitude" (おれい)
+  迷う: { id: 1532710, sense: 2 }    # 選ぶのに迷った: "to waver, to hesitate", not "to get lost"
+  荒れる: { id: 1281490, sense: 3 }  # 手が荒れる: "to become rough (of skin); to get chapped", as in day21-osoji-plan
+  ひく: { id: 1169250, sense: 6 }    # 風邪をひかない (cold): "to catch (a cold)", not 轢く
+  スタンプ: { id: 1070030, sense: 2 }  # LINE sticker, as in day19-after
+nodes:
+  home:
+    type: line
+    text: 金曜日の夜。定時の六時に会社を出て、六時半に家に着いた。昨日のイブのことを思い出す。ハルトに、ちゃんとお礼を言おう。
+    source: authored
+    hints:
+      ja: 今日は仕事のあと、まっすぐ帰りました。昨日のクリスマスイブは楽しかったです。ハルトに「ありがとう」と送りましょう。
+      note: 「定時」＝仕事が終わる決まった時間。「思い出す」＝前のことを、また考える。「お礼」＝ありがとうの気持ちを伝えること。
+      en: Friday night. I left work on time at six and got home at half past six. I think back to last night, Christmas Eve. I should thank Haruto properly.
+    teach: { words: [定時, 思い出す, お礼] }
+    next: first
+
+  first:
+    type: choice
+    text: 何て送ろう？
+    source: authored
+    hints:
+      ja: 昨日は二人でクリスマスイブのごはんを食べて、ハンドクリームをもらいました。そのことに、ありがとうと言いましょう。
+      note: 「何て」＝「何と」のくだけた言い方。デートやごちそうのあと、次の日にもう一度お礼を言う人が多いです。
+      en: What should I send?
+    options:
+      - text: 昨日は本当にありがとう！ ルーチェ、すごくおいしかったし、楽しかった。
+        en: Thank you so much for last night! Luce was really delicious, and it was so much fun.
+        next: haruto_reply
+        effects: { relationships: { partner: 1 } }
+      - text: 昨日はありがとう。ハンドクリーム、すごくうれしかった！
+        en: Thanks for last night. I was so happy with the hand cream!
+        next: haruto_reply
+        effects: { relationships: { partner: 1 } }
+      - text: お疲れ～。今日も寒かったね。
+        en: Hey, long day. It was cold again today, huh.
+        next: first_again
+        etiquette:
+          ja: デートやごちそうのあと、次の日に「昨日はありがとう」ともう一度お礼を言う人が多いです。昨日のことに何もふれないと、少しさびしく感じられることがあります（気にしない人もいます）。
+          en: After a date or a meal, many people thank the other person again the next day (昨日はありがとう). Saying nothing at all about last night can feel a little cold (some people don't mind).
+
+  # After the slip: only the two thank-yous.
+  first_again:
+    type: choice
+    text: ……先に、昨日のお礼を書こう。
+    source: authored
+    hints:
+      ja: 寒さの話より先に、昨日のことにありがとうと言いましょう。
+      note: 「先に」＝ほかのことの前に。
+      en: ...I'll write the thank-you for last night first.
+    options:
+      - { text: 昨日は本当にありがとう！ ルーチェ、すごくおいしかったし、楽しかった。, en: "Thank you so much for last night! Luce was really delicious, and it was so much fun.", next: haruto_reply }
+      - { text: 昨日はありがとう。ハンドクリーム、すごくうれしかった！, en: "Thanks for last night. I was so happy with the hand cream!", next: haruto_reply }
+
+  haruto_reply:
+    type: line
+    speaker: partner
+    text: こっちこそ、ありがとう！ ルーチェ、思ってたとおり、いい店だったな。また行こう。
+    source: authored
+    hints:
+      ja: ハルトも「ありがとう」と言っています。レストランは、考えていたように、いいお店でした。もう一度行きたいと思っています。
+      note: 「こっちこそ」＝「私のほうこそ」。お礼や謝る言葉に、同じ気持ちで返す言い方。「思ってたとおり」＝思っていたのと同じ。
+      en: No, thank you! Luce was just as good as I'd hoped. Let's go again.
+    next: gloves
+
+  gloves:
+    type: line
+    speaker: partner
+    text: それに、手袋！ 今朝、手が冷たくならないように、さっそくつけて行ったよ。駅まで、全然寒くなかった。
+    source: authored
+    hints:
+      ja: ハルトは、もらった手袋を、今日の朝すぐに使いました。手が冷たくなりませんでした。
+      note: 「〜ないように」＝そうならないために。「冷たくならない」は自分で決められないことなので、「ために」ではなく「ように」を使います。「さっそく」＝すぐに。
+      en: And the gloves! This morning I put them on right away so my hands wouldn't get cold. I wasn't cold at all on the way to the station.
+    teach: { words: [手袋, 冷たい, さっそく], grammar: [g-you-ni-mokuteki] }
+    next: present_reply
+
+  present_reply:
+    type: choice
+    text: 手袋、さっそく使ってくれたんだ。
+    source: authored
+    hints:
+      ja: ハルトが手袋を使ってくれて、うれしいです。もらったハンドクリームのことも、伝えましょう。
+      note: 「〜てくれた」＝相手が自分のためにしてくれた。
+      en: He's already using the gloves.
+    options:
+      - { text: よかった！ 私も、ハンドクリーム、毎日使うね。手が荒れないように。, en: "I'm so glad! I'll use the hand cream every day too, so my hands don't get chapped.", next: haruto_glad }
+      - { text: 使ってくれて、うれしい！ ハンドクリーム、ゆずのいい匂いだね。大切に使うね。, en: "I'm so happy you're using them! The hand cream smells lovely, like yuzu. I'll use it carefully.", next: haruto_glad }
+
+  haruto_glad:
+    type: line
+    speaker: partner
+    text: 喜んでもらえて、よかった。明日の大掃除で手が荒れないように、と思ってさ。実は、選ぶのにけっこう迷ったんだ（笑）。
+    source: authored
+    hints:
+      ja: ハルトは、ハンドクリームを気に入ってもらえて、うれしいです。掃除で手がかさかさにならないために、えらびました。どれにするか決めるのに、長い時間考えました。
+      note: 「〜ないように」＝そうならないために。「荒れる」＝ここでは、はだがかさかさになる。「喜ぶ」＝うれしいと思う。「辞書形＋のに迷う」＝〜する時に迷う。「迷う」＝どれにするか、なかなか決められない。
+      en: I'm glad you like it. I thought it'd keep your hands from getting chapped in tomorrow's big clean. Actually, I agonised over choosing it (lol).
+    teach: { words: [喜ぶ, 荒れる, 選ぶ, 迷う], grammar: [g-you-ni-mokuteki, g-no-ni-youto] }
+    next: tomorrow
+
+  tomorrow:
+    type: line
+    speaker: partner
+    text: で、明日は大掃除だろ？ 昼は約束どおり、駅前のファミレスで休憩しよう。十二時でどう？
+    source: authored
+    hints:
+      ja: 明日は家の掃除の日です。前に話したとおり、お昼に駅の前のファミレスで会います。ハルトは十二時がいいと言っています。
+      note: 「約束どおり」＝約束したとおり。「休憩」＝しばらく休むこと。「〜でどう？」＝〜はいい？と聞く言い方。
+      en: So tomorrow's your big clean, right? For lunch, like we said, let's take a break at the family restaurant by the station. How's twelve?
+    teach: { words: [約束, 休憩, ファミレス], grammar: [g-toori-ni] }
+    next: place_ok
+
+  place_ok:
+    type: choice
+    text: 十二時に、駅前のファミレス。
+    source: authored
+    hints:
+      ja: 十二時でいいと答えましょう。
+      note: 「決まり」＝決まったこと。
+      en: Twelve o'clock, the family restaurant by the station.
+    options:
+      - { text: うん、十二時でいいよ。決まりね！, en: "Yeah, twelve is fine. It's a date!", next: start_q }
+      - { text: 十二時、了解！ 楽しみにしてる。, en: "Twelve, got it! Looking forward to it.", next: start_q }
+
+  # The Vように target: 昼に間に合うように、朝早く始める (start early so as to make it by lunch). A plain start time without
+  # ように (八時から／朝早く始める) is correct Japanese and branches to start_plain, which models it. Casual to ハルト;
+  # polite forms are accepted too. 昼に間に合うように alone (no start) is incomplete: no list.
+  start_q:
+    type: input
+    speaker: partner
+    text: 大掃除、何時から始めるの？ 昼までに、ちゃんと休憩できる？
+    source: authored
+    hints:
+      ja: お昼に間に合うために、朝早く始めると答えましょう。「昼に間に合うように、朝早く始める」
+      note: 「間に合う」＝決まった時間に遅れない。自分で決められないことなので「〜ように」を使います。「〜ように、〜する」＝その結果になるために、〜する。
+      en: What time are you starting the big clean? Will you actually get a break by lunchtime?
+    accept:
+      - prefix: [昼に間に合うように, お昼に間に合うように, 十二時に間に合うように, 間に合うように, 昼までに終わるように, お昼までに終わるように,
+          昼までに半分終わるように, 早く終わるように, 午前中に終わるように, 昼に遅れないように, 十二時に遅れないように, 遅れないように,
+          ちゃんと休憩できるように, 休憩できるように, 昼に行けるように, お昼に行けるように, 十二時に行けるように, ファミレスに行けるように,
+          昼に間に合うように、, お昼に間に合うように、, 間に合うように、, 遅れないように、, 早く終わるように、, 休憩できるように、,
+          うん、昼に間に合うように, うん、お昼に間に合うように, うん、間に合うように, うん、遅れないように, うん、早く終わるように]
+        core: [朝早く始める, 朝早くから始める, 朝から始める, 早く始める, 早めに始める, 早起きする, 早く起きる, 朝早く起きる,
+          八時から始める, 七時から始める, 九時から始める, 朝八時から始める, 朝七時から始める, 八時から始めるつもり, 朝早く始めるつもり,
+          朝早く始めようと思う, 朝早く始めようと思っている, 早起きして頑張る, 朝から頑張る, 頑張る, 朝早くから頑張る, 早起きして始める,
+          朝早く始めます, 八時から始めます, 早起きします, 朝早く始めるんだ, 早起きするんだ, 八時から始めるんだ]
+    next: start_ok
+    branches:
+      - accept:
+          - prefix: ['', 明日は, 大掃除は, 朝, うん、]
+            core: [八時から, 七時から, 九時から, 八時ごろから, 七時ごろから, 八時から始める, 七時から始める, 九時から始める, 八時ごろ始める, 八時ごろから始める, 七時ごろから始める, 九時から始めようと思う, 七時から始めようと思う,
+              朝から, 朝早くから, 朝早く始める, 朝から始める, 早く始める, 早起きして始める, 早めに始める, 早起きする,
+              朝早く始めるつもり, 八時から始めるつもり, 朝早く起きて頑張る, 朝から頑張る, 午前中から, 八時から始めようと思う,
+              早く始めて昼までに終わらせる, 朝早く始めて、昼に休憩する, 八時から始めて、昼に休憩する, 大丈夫、朝早く始める]
+        next: start_plain
+
+  start_plain:
+    type: line
+    speaker: partner
+    text: おっ、昼に間に合うように、朝早く始めるんだな。えらい。
+    source: authored
+    hints:
+      ja: ハルトは、お昼に遅れないために早く始めるんだ、とわかりました。ほめています。
+      note: 「〜ように」＝その結果になるために。「間に合う」＝決まった時間に遅れない。「えらい」＝ここでは「よくがんばっている」とほめる言葉。
+      en: Oh, so you're starting early to make it by lunch. Good for you.
+    teach: { words: [間に合う], grammar: [g-you-ni-mokuteki] }
+    next: start_ok
+
+  start_ok:
+    type: line
+    speaker: partner
+    text: さすが。じゃあ、俺も遅れないように、目覚ましをかけとくわ（笑）。
+    source: authored
+    hints:
+      ja: ハルトは、明日の約束の時間に遅れないために、目覚まし時計をセットします。
+      note: 「遅れないように」＝遅れることがないように。「目覚まし」＝朝起きるための時計。「かけとく」＝「かけておく」の短い言い方。
+      en: Impressive. Then I'll set an alarm so I'm not late either (lol).
+    teach: { words: [遅れる, 目覚まし], grammar: [g-you-ni-mokuteki] }
+    next: cold
+
+  cold:
+    type: choice
+    text: 明日も寒いらしい。
+    source: authored
+    hints:
+      ja: 明日も気温が低いそうです。ハルトの体のことを、ひとこと気にしましょう。
+      note: 「〜らしい」＝聞いた話では、〜のようだ。
+      en: Apparently it'll be cold tomorrow too.
+    options:
+      - { text: ハルトも、風邪をひかないように、あったかくして寝てね。, en: "You too: keep warm in bed so you don't catch a cold.", next: haruto_bye }
+      - { text: 明日も、手が冷たくならないように、手袋して来てね（笑）。, en: "Tomorrow too: wear the gloves so your hands don't get cold (lol).", next: haruto_bye }
+
+  haruto_bye:
+    type: line
+    speaker: partner
+    text: うん、手袋して行くよ（笑）。じゃあ、明日の十二時、ファミレスで。掃除、がんばれよ。おやすみ。
+    source: authored
+    hints:
+      ja: ハルトは、明日も手袋を使います。十二時にファミレスで会います。掃除をがんばって、と言っています。
+      note: 「がんばれよ」＝「がんばってね」の男性のくだけた言い方。
+      en: Yeah, I'll wear the gloves (lol). See you at twelve tomorrow at the family restaurant. Good luck with the cleaning. Night.
+    next: sticker
+
+  sticker:
+    type: line
+    text: ハルトから、おやすみのスタンプが来た。明日は、間に合うように早起きしよう。目覚ましを六時半にかけた。
+    source: authored
+    hints:
+      ja: ハルトから「おやすみ」の絵のメッセージが来ました。明日の朝は早く起きるので、時計をセットしました。
+      note: 「スタンプ」＝LINEで送る絵。「早起き」＝朝早く起きること。「〜ように」＝そうなるために。
+      en: A good-night sticker arrives from Haruto. I'll get up early tomorrow so I make it in time. I set the alarm for half past six.
+    teach: { words: [スタンプ, 早起き], grammar: [g-you-ni-mokuteki] }
+    next: done
+
+  done:
+    type: end

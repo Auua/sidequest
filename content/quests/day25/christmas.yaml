@@ -1,0 +1,531 @@
+# Day 25, 夜, away at イタリアン「ルーチェ」 (Thursday 24 December, Christmas Eve; slot location station, away: restaurant).
+# f-m only (romance, story ruling 6). Other profiles skip this slot.
+# Canon before tonight (docs/canon.md "Day 20 gift", "Day 21 haruto call (f-m)", "Day 24 plan (f-m)", "Day 25 leave on
+#   time"): she left the office at 六時 with the paper bag of gloves (brought to work that morning); they met at 七時 in the
+#   square in front of the station by the illuminations (lit until 十一時, day-24 news; clear and near 0度, day-25 news);
+#   table at 七時半, à la carte, pasta and pizza to share. ハルト always says his hands are cold in winter. She drinks little
+#   (お酒はあまり強くない, day 19). The 大掃除 is Sat 26 Dec and they have lunch that day (day 21).
+# Flow: walk_in (歩いてきた, the Vてくる model: from the station to the restaurant) → 店員 greets and seats them → drinks
+#   (choice) → food (choice; pasta and margherita half each) → 店員 brings the food (お持ちしました) → taste (typed target
+#   Vてよかった): この店、どう？ → 来てよかった; plain praise (おいしい, いい店だね) branches to taste_plain, where ハルト models
+#   it (予約してよかった), then rejoins → haruto_glad → gift_out (typed target Vてくる): その紙袋、何？ → プレゼント、持って
+#   きたよ; handing it over without 持ってくる (はい、プレゼント, メリークリスマス) branches to gift_plain (持ってきてくれたの？),
+#   then rejoins → wrap_check (gift_wrapped: ribbon or bag) → item_check (gift_item: leather or wool; unset → leather) →
+#   his reaction → haruto_wear (帰りは、これをして歩いていく: Vていく) → his gift (a small box) → open_choice (etiquette:
+#   tearing it open without a word is the slip; open_again offers only the two good options) → hand_cream: ゆずの香りの
+#   ハンドクリーム (for winter hands and Saturday's 大掃除) → her thanks (choice) → walk_ask (typed target Vていく): 駅まで
+#   どうする？ → 歩いていこう; a plain 歩こう／歩いて帰ろう branches to walk_plain (he models 歩いていこう), then rejoins →
+#   leaving: he wears the gloves; they walk to the station through the illuminations → end.
+# Grammar: g-te-kuru-iku (new note, vault "～てくる・～ていく (liikkeen suunta)"), direction sense only: walk_in (歩いてきた),
+#   staff_brings (お持ちしました／持ってきた), gift_out (her typed 持ってきた), gift_plain, haruto_wear (歩いていく), walk_ask (her
+#   typed 歩いていこう), walk_plain, leaving (歩いていった). No change-sense example (雪が降ってきた) is used.
+#   g-te-yokatta (new note, vault "Vてよかった (onneksi, olen iloinen etta)"): taste (her typed 来てよかった), taste_plain,
+#   haruto_glad, leaving (会えてよかった). Review (outline): g-kureru (予約してくれて, 覚えててくれた, 持ってきてくれた).
+# Speech: ハルト casual male (俺, 〜な, 〜だろ); the player plain casual; 店員 接客敬語.
+# Etiquette point: when you are handed a present, many people ask 開けてもいい？ before opening it in front of the giver;
+#   tearing it open without a word can look hasty (hedged: not a strict rule, and many givers say 開けてみて themselves).
+# Relationships: partner +1 for a good first reaction at open_choice.
+# Reads: gift_item (leather | wool; day20-gift), gift_wrapped (true | false; day20-gift). Unset gift_item → the leather
+#   lines; unset gift_wrapped → the bag line. Flags set: none.
+# New canon (docs/canon.md "Day 25 christmas (f-m)"): his present to her is a small tube of hand cream with a ゆず scent
+#   (for her hands in winter and the 大掃除 on Saturday); he wore her gloves on the way back; they walked to the station
+#   through the illuminations; she drank a glass of white wine or a non-alcoholic sparkling drink.
+# Typed answers in full forms (持ってきた, 歩いていこう); the engine strips leading fillers and a final ね／よ. A bare うん is in
+#   no list at the typed nodes.
+# validate warnings kept: "ハルト" (the partner's name), "ルーチェ" (the restaurant's name), "LINE" (reading らいん), "七時半" and "九時半"
+#   (merged so they read しちじはん／くじはん), "お待ち" (お待ちしておりました, read right), "トマトクリームパスタ" (a menu name, katakana),
+#   "せる" (お待たせいたしました, the causative). None is a teach word; furigana checked in the export.
+id: day25-christmas
+title: 夜・メリークリスマス
+review: ai-checked
+profiles: [f-m]
+start: walk_in
+readings:
+  LINE: らいん
+  七時: しちじ
+  七時半: しちじはん
+  二名: にめい
+  一つ: ひとつ
+  一杯: いっぱい
+  明日: あした
+  土曜: どよう
+  大掃除: おおそうじ
+  手袋: てぶくろ
+  紙袋: かみぶくろ
+  香り: かおり
+  荒れ: { reading: あれ, base: 荒れる }
+  開け: { reading: あけ, base: 開ける }
+  お持ちしました: おもちしました
+  大した: たいした
+  ハンドクリーム: はんどくりーむ   # one JMdict word (ハンド＋クリーム otherwise)
+  会え: { reading: あえ, base: 会う }   # 会えてよかった
+  二人: ふたり              # read ににん otherwise
+  来られ: { reading: こられ, base: 来る }   # 来られて (read きたられて otherwise)
+  九時半: くじはん
+senses:
+  いっぱい: { id: 1165670, sense: 3 }   # どこもいっぱい: "full", not "one cup" (the kana surface only; 一杯 in the drink option keeps "one glass")
+  のぞく: { id: 1470840, sense: 1 }     # 紙袋の中をのぞいた: "to peek", not 除く "to remove"
+  荒れる: { id: 1281490, sense: 3 }   # 手が荒れる: "to become rough (of skin), to get chapped", not "stormy"
+nodes:
+  walk_in:
+    type: line
+    text: 七時、駅前の広場でハルトと会った。イルミネーションの中を、二人でゆっくり歩いてきた。ルーチェのドアを開けると、温かい空気と、いいにおいがする。
+    source: authored
+    hints:
+      ja: 駅の前でハルトと会って、イルミネーションを見ながら、レストランまで歩きました。店に入ると、暖かくて、いいにおいがします。
+      note: 「歩いてきた」＝歩いて、ここ（レストラン）まで来た（〜てくる：こちらへ）。「におい」＝鼻で感じるもの。
+      en: At seven I met Haruto in the square in front of the station. We walked here slowly together through the illuminations. When I open the door of Luce, there's warm air and a lovely smell.
+    teach: { words: [ドア, におい], grammar: [g-te-kuru-iku] }
+    next: staff_seat
+
+  staff_seat:
+    type: line
+    speaker: 店員
+    text: いらっしゃいませ。七時半からご予約の、二名様ですね。お待ちしておりました。コートをお預かりします。お席へご案内いたします。
+    source: authored
+    hints:
+      ja: 店の人は、予約を確かめました。コートを持っていてくれます。席まで連れていってくれます。
+      note: 「預かる」＝人のものを、しばらく持っていてあげる。「案内」＝場所まで連れていくこと。「お〜します／ご〜いたします」＝店の人のていねいな言い方。
+      en: Good evening. A reservation for two at seven thirty, yes? We've been expecting you. May I take your coats? I'll show you to your table.
+    teach: { words: [預かる, 案内] }
+    next: order_drink
+
+  order_drink:
+    type: choice
+    speaker: 店員
+    text: お飲み物は、いかがなさいますか？ 本日は、クリスマスのスパークリングワインもございます。
+    source: authored
+    hints:
+      ja: 飲み物を注文します。お酒はあまり強くないので、少しだけか、お酒の入っていないものにしましょう。
+      note: 「いかがなさいますか」＝「どうしますか」のとてもていねいな言い方。「ございます」＝「あります」のていねいな言い方。
+      en: What would you like to drink? We also have a Christmas sparkling wine tonight.
+    options:
+      - text: じゃあ、そのスパークリングワインを、グラスで一杯お願いします。
+        en: Then a glass of that sparkling wine, please.
+        next: order_food
+      - text: 私は、ノンアルコールのものをお願いします。
+        en: Something non-alcoholic for me, please.
+        next: order_food
+
+  order_food:
+    type: choice
+    speaker: partner
+    text: 料理は、昨日言ってたとおり、パスタとピザを一つずつ頼んで、半分ずつにしようか。
+    source: authored
+    hints:
+      ja: ハルトは、パスタとピザを一つずつ注文して、二人で分けようと言っています。
+      note: 「〜とおり」＝〜と同じように。「一つずつ」＝それぞれ一つ。「半分ずつ」＝二人が、同じだけ。
+      en: For food, like we said yesterday, shall we get one pasta and one pizza and share them half and half?
+    options:
+      - text: うん、そうしよう！ パスタはエビのがいいな。
+        en: Yeah, let's! I'd like the shrimp pasta.
+        next: staff_brings
+      - text: うん。ピザは、マルゲリータがいいな。
+        en: Yeah. For the pizza, I'd like a margherita.
+        next: staff_brings
+
+  staff_brings:
+    type: line
+    speaker: 店員
+    text: お待たせいたしました。エビのトマトクリームパスタと、マルゲリータをお持ちしました。どうぞ、ごゆっくり。
+    source: authored
+    hints:
+      ja: 店の人が、料理を持ってきました。
+      note: 「お持ちしました」＝「持ってきました」のていねいな言い方（〜てくる：こちらへ）。「ごゆっくり」＝急がないで、楽しんでください。
+      en: Sorry to keep you waiting. Here's the shrimp tomato cream pasta and the margherita. Please, take your time.
+    teach: { grammar: [g-te-kuru-iku] }
+    next: taste
+
+  # Target Vてよかった: 来てよかった／この店に来てよかった／予約してくれてよかった…. Plain praise (おいしい, いい店だね, 最高) is
+  #   correct Japanese and branches to taste_plain. まずい and a bare うん are in no list.
+  taste:
+    type: input
+    speaker: partner
+    text: ……うまい！ どう？ この店。
+    source: authored
+    hints:
+      ja: 料理はとてもおいしいです。ここに来たことが、うれしいです。「〜て、よかった」を使って言いましょう。「来て、よかった。」
+      note: 「来てよかった」＝来たことが、うれしい（「て」の形＋よかった）。「予約してくれてよかった」とも言えます。
+      en: ...This is great! What do you think of this place?
+    accept:
+      - prefix: ['', すごくおいしい。, おいしい！, 本当においしい。, うん、, うん、おいしい。, すごくいいお店。, いいお店だね。]
+        core:
+          - 来てよかった
+          - ここに来てよかった
+          - この店に来てよかった
+          - このお店に来てよかった
+          - 一緒に来てよかった
+          - ハルトと来てよかった
+          - ハルトと一緒に来てよかった
+          - 今日来てよかった
+          - 本当に来てよかった
+          - 来られてよかった
+          - 予約してくれてよかった
+          - 予約してくれて本当によかった
+          - 予約が取れてよかった
+          - 予約できてよかった
+          - ここにしてよかった
+          - この店にしてよかった
+          - このお店にしてよかった
+          - 定時で帰れてよかった
+          - 間に合ってよかった
+          - 来てよかったです
+    next: haruto_glad
+    branches:
+      - accept:
+          - prefix: ['', うん、, すごく, 本当に, とっても]
+            core:
+              - おいしい
+              - いい店だね
+              - いいお店だね
+              - 素敵なお店だね
+              - 素敵な店だね
+              - 雰囲気がいいね
+              - 最高
+          - おいしいし、雰囲気もいいね
+          - すごくおいしいし、いいお店だね
+          - 大好き
+          - 気に入った
+          - すごく気に入った
+          - また来たい
+          - また来たいね
+        next: taste_plain
+
+  taste_plain:
+    type: line
+    speaker: partner
+    text: だろ？ 月曜に、すぐ予約してよかった。イブは、どこもいっぱいだからな。
+    source: authored
+    hints:
+      ja: ハルトも、この店が気に入りました。月曜日に早く予約したことを、うれしく思っています。
+      note: 「予約してよかった」＝予約したことが、うれしい（「て」の形＋よかった）。「いっぱい」＝ここでは、席が空いていない。
+      en: Right? Good thing I booked it right away on Monday. Everywhere's full on Christmas Eve.
+    teach: { words: [いっぱい], grammar: [g-te-yokatta] }
+    next: haruto_glad
+
+  haruto_glad:
+    type: line
+    speaker: partner
+    text: 俺も、前からずっと来てみたかったんだ。今日、一緒に来られて、本当によかった。
+    source: authored
+    hints:
+      ja: ハルトは、この店にずっと来たかったです。今日、二人で来ることができて、うれしいと言っています。
+      note: 「来られて、よかった」＝来ることができて、うれしい（可能の形＋て＋よかった）。「前からずっと」＝長い間。
+      en: I've wanted to come here for ages too. I'm really glad we could come together tonight.
+    teach: { grammar: [g-te-yokatta] }
+    next: gift_out
+
+  # Target Vてくる (direction): プレゼント（を）持ってきた(よ／の). Handing it over without 持ってくる (はい、プレゼント, メリー
+  #   クリスマス, ハルトにプレゼント) branches to gift_plain. Naming the gloves (手袋だよ) gives the surprise away and is in no
+  #   list; the hints steer to 持ってきた.
+  gift_out:
+    type: input
+    speaker: partner
+    text: ところで、その紙袋、何？ 会社から、ずっと大事そうに持ってるよな。
+    source: authored
+    hints:
+      ja: 紙袋の中は、ハルトへのプレゼントです。朝、会社に持っていって、ここまで持ってきました。「プレゼント、持ってきたよ。」
+      note: 「持ってきた」＝持って、ここへ来た（〜てくる：こちらへ）。プレゼントの中身は、まだ言いません。
+      en: By the way, what's in that paper bag? You've been holding it so carefully ever since you left work.
+    teach: { words: [紙袋] }
+    accept:
+      - prefix: ['', ふふ、, 実は、, 実はね、, これ？, じつは、ハルトに, ハルトに, ハルトへの]
+        core:
+          - プレゼント持ってきた
+          - プレゼントを持ってきた
+          - プレゼント持ってきたの
+          - プレゼントを持ってきたの
+          - プレゼント持ってきたんだ
+          - プレゼントを持ってきたんだ
+          - クリスマスプレゼント持ってきた
+          - クリスマスプレゼントを持ってきた
+          - クリスマスプレゼントを持ってきたの
+          - クリスマスプレゼントを持ってきたんだ
+          - プレゼント持ってきたんだよ
+          - プレゼント持って来た
+          - プレゼントを持って来た
+          - プレゼント持って来たの
+          - プレゼントを持って来たの
+          - クリスマスプレゼントを持って来たの
+          - プレゼント持ってきてしまった
+          - プレゼントを持ってきてしまった
+      - prefix: ['', ふふ、, 実は、]
+        core:
+          - ハルトのプレゼントを持ってきた
+          - ハルトのプレゼントを持ってきたの
+          - ハルトにプレゼントを持ってきた
+          - ハルトにプレゼントを持ってきたの
+          - ハルトにクリスマスプレゼントを持ってきたの
+          - これ、ハルトに持ってきたの
+          - ハルトに持ってきたの
+          - 持ってきたの、ハルトへのプレゼント
+          - メリークリスマス。プレゼント持ってきたよ
+          - メリークリスマス。プレゼントを持ってきたの
+          - 朝から持ってきたの。ハルトへのプレゼント
+    next: wrap_check
+    branches:
+      - accept:
+          - prefix: ['', ふふ、, 実は、, はい、, メリークリスマス。]
+            core:
+              - プレゼント
+              - ハルトにプレゼント
+              - ハルトへのプレゼント
+              - クリスマスプレゼント
+              - ハルトにクリスマスプレゼント
+              - これ、ハルトに
+              - ハルトにあげる
+              - プレゼントだよ
+              - ハルトへのプレゼントだよ
+              - クリスマスプレゼントだよ
+              - プレゼントがあるの
+              - プレゼント買ったの
+              - プレゼントを買ったの
+          - メリークリスマス
+          - はい、メリークリスマス
+          - 秘密のもの
+        next: gift_plain
+
+  gift_plain:
+    type: line
+    speaker: partner
+    text: え、俺に？ わざわざ会社から持ってきてくれたの？ ありがとう！
+    source: authored
+    hints:
+      ja: ハルトは、プレゼントが自分へのものだとわかって、びっくりしています。
+      note: 「持ってきてくれた」＝自分のために、持って、ここまで来てくれた（〜てくる＋くれる）。「わざわざ」＝手間をかけて。
+      en: Wait, for me? You carried it all the way from work? Thank you!
+    teach: { words: [わざわざ], grammar: [g-te-kuru-iku] }
+    next: wrap_check
+
+  # gift_wrapped (day20-gift): true → the ribbon; false or unset → straight out of the bag.
+  wrap_check:
+    type: branch
+    if: { flag: gift_wrapped }
+    then: unwrap_ribbon
+    else: unwrap_bag
+
+  unwrap_ribbon:
+    type: line
+    text: ハルトは「開けてもいい？」と聞いてから、リボンをていねいにほどいた。
+    source: authored
+    hints:
+      ja: ハルトは、開ける前に聞きました。それから、プレゼントのリボンを、ゆっくり取りました。
+      note: 「ほどく」＝結んであるものを、はなす。「ていねいに」＝気をつけて、きれいに。
+      en: Haruto asks "Can I open it?" and then carefully unties the ribbon.
+    teach: { words: [リボン] }
+    next: item_check
+
+  unwrap_bag:
+    type: line
+    text: ハルトは「開けてもいい？」と聞いてから、紙袋の中をそっとのぞいた。
+    source: authored
+    hints:
+      ja: ハルトは、開ける前に聞きました。それから、紙袋の中を見ました。
+      note: 「そっと」＝静かに、やさしく。「のぞく」＝小さいすきまから、中を見る。
+      en: Haruto asks "Can I open it?" and then gently peeks inside the paper bag.
+    teach: { words: [のぞく] }
+    next: item_check
+
+  # gift_item (day20-gift): wool → the knitted gloves; leather or unset → the leather gloves.
+  item_check:
+    type: branch
+    if: { flag: gift_item, equals: wool }
+    then: gloves_wool
+    else: gloves_leather
+
+  gloves_leather:
+    type: line
+    speaker: partner
+    text: 手袋だ！ 革で、中はウールなんだ。うわ、あったかい……。これ、高かっただろ？
+    source: authored
+    hints:
+      ja: プレゼントは、黒い革の手袋でした。中がウールで、暖かいです。ハルトは、とても喜んでいます。
+      note: 「革」＝動物の皮から作った材料。「あったかい」＝「暖かい」の話し言葉。「高かっただろ？」＝高かったでしょう？（男性のくだけた言い方）。
+      en: Gloves! Leather, with wool inside. Wow, they're warm... These must have been expensive, right?
+    teach: { words: [手袋, 革] }
+    next: haruto_wear
+
+  gloves_wool:
+    type: line
+    speaker: partner
+    text: 手袋だ！ 毛糸で、ふわふわ。……あ、指先でスマホも使えるのか。これなら、外でもLINEできるな。
+    source: authored
+    hints:
+      ja: プレゼントは、グレーの毛糸の手袋でした。手袋をしたままで、スマホが使えます。ハルトは、とても喜んでいます。
+      note: 「毛糸」＝セーターなどを編む、やわらかい糸。「指先」＝指のいちばん先。「これなら」＝これがあれば。
+      en: Gloves! Knitted and so fluffy. ...Oh, I can use my phone with the fingertips? With these I can even LINE you outside.
+    teach: { words: [手袋, 毛糸] }
+    next: haruto_wear
+
+  haruto_wear:
+    type: line
+    speaker: partner
+    text: 俺が冬はいつも手が冷たいって言ってたの、覚えててくれたんだ。ありがとう。帰りは、これをして歩いていくよ。
+    source: authored
+    hints:
+      ja: ハルトは、手が冷たいと言っていたことを、あなたが忘れていなかったので、うれしいです。帰る時に、手袋をして歩きます。
+      note: 「覚えててくれた」＝「覚えていてくれた」の話し言葉。「歩いていく」＝歩いて、ここから向こうへ行く（〜ていく：あちらへ）。
+      en: You remembered me always saying my hands are cold in winter. Thank you. I'll wear these on the walk back.
+    teach: { words: [冷たい], grammar: [g-te-kuru-iku] }
+    next: his_gift
+
+  his_gift:
+    type: line
+    speaker: partner
+    text: じゃ、俺からも。大したものじゃないけど、メリークリスマス。
+    source: authored
+    hints:
+      ja: ハルトも、小さい箱のプレゼントを出しました。
+      note: 「大したものじゃない」＝そんなに高くない、すごくないもの（プレゼントを渡す時のけんそんした言い方）。
+      en: Okay, here's one from me. It's nothing much, but Merry Christmas.
+    teach: { words: [大した] }
+    next: open_choice
+
+  open_choice:
+    type: choice
+    text: リボンのついた、小さい箱だ。
+    source: authored
+    hints:
+      ja: ハルトから、小さいプレゼントをもらいました。どうしますか。
+      note: プレゼントを、くれた人の前で開ける時は、「開けてもいい？」と聞く人が多いです。
+      en: It's a little box with a ribbon on it.
+    options:
+      - text: ありがとう！ 開けてもいい？
+        en: Thank you! Can I open it?
+        next: hand_cream
+        effects: { relationships: { partner: 1 } }
+      - text: うれしい！ 今、開けてみてもいい？
+        en: I'm so happy! Can I open it now?
+        next: hand_cream
+        effects: { relationships: { partner: 1 } }
+      - text: （何も言わないで、すぐに包み紙をびりびりやぶる）
+        en: (Rip the wrapping paper open straight away without a word)
+        next: open_again
+        etiquette:
+          ja: プレゼントをもらった時、くれた人の前で開けるなら、「ありがとう。開けてもいい？」と一言聞く人が多いです。何も言わないで、すぐにやぶって開けると、少しあわただしく見えることがあります（決まりではなく、くれた人が「開けてみて」と言うこともよくあります）。
+          en: When you open a present in front of the giver, many people first say "Thank you. Can I open it?" Tearing it open at once without a word can look a little hasty (it isn't a strict rule, and givers often say "go on, open it" themselves).
+
+  # After the slip: only the two good options.
+  open_again:
+    type: choice
+    text: ……ハルトが、びっくりした顔をしている。まず、お礼を言おう。
+    source: authored
+    hints:
+      ja: ハルトは、少しおどろいています。先に「ありがとう」と言って、開けてもいいか聞きましょう。
+      note: 「お礼」＝ありがとうという気持ちを、言葉にすること。
+      en: ...Haruto looks startled. I should thank him first.
+    teach: { words: [お礼] }
+    options:
+      - text: あ、ごめん、うれしくて、つい。ありがとう！ 開けてもいい？
+        en: Oh, sorry, I got so excited. Thank you! Can I open it?
+        next: hand_cream
+      - text: ごめんね。ありがとう、ハルト。開けてみてもいい？
+        en: Sorry. Thank you, Haruto. Can I open it?
+        next: hand_cream
+
+  hand_cream:
+    type: line
+    speaker: partner
+    text: もちろん。ハンドクリームだよ。ゆずの香りのやつ。冬は手が荒れるし、土曜は大掃除だろ？ 洗剤を使ったあとに、使って。
+    source: authored
+    hints:
+      ja: プレゼントは、ゆずのにおいのハンドクリームでした。冬や、掃除のあとは、手がかさかさになるので、使ってほしいと言っています。
+      note: 「香り」＝いいにおい。「荒れる」＝ここでは、手の皮がかさかさになる。「洗剤」＝洗う時に使う、せっけんのようなもの。
+      en: Of course. It's hand cream, the yuzu-scented kind. Your hands get rough in winter, and Saturday's the big clean, right? Use it after the detergent.
+    teach: { words: [ハンドクリーム, 香り, 荒れる, 洗剤] }
+    next: her_thanks
+
+  her_thanks:
+    type: choice
+    text: ふたを開けると、ゆずのいい香りがした。
+    source: authored
+    hints:
+      ja: ハンドクリームは、とてもいいにおいです。ハルトにお礼を言いましょう。
+      note: 「ふた」＝入れ物の上を閉じるもの。
+      en: When I open the lid, there's a lovely scent of yuzu.
+    options:
+      - text: いい香り！ ありがとう。大掃除のあと、毎日使うね。
+        en: It smells lovely! Thank you. I'll use it every day after the big clean.
+        next: walk_ask
+      - text: うれしい、ありがとう。冬至のゆず湯みたいな香りだね。
+        en: I love it, thank you. It smells like a winter-solstice yuzu bath.
+        next: walk_ask
+
+  # Target Vていく: (駅まで)歩いていこう／歩いていかない？. A plain 歩こう／歩いて帰ろう／歩きたい is correct Japanese and branches
+  #   to walk_plain. タクシー and a bare うん are in no list (the hints and the illuminations steer to walking).
+  walk_ask:
+    type: input
+    speaker: partner
+    text: ……もう九時半か。駅まで、どうする？ イルミネーション、まだやってるけど。
+    source: authored
+    hints:
+      ja: 駅まで、イルミネーションを見ながら、歩いて行きたいです。「〜ていく」を使って言いましょう。「歩いていこう。」
+      note: 「歩いていこう」＝歩いて、ここから駅へ行こう（〜ていく：あちらへ）。「〜ていかない？」とさそうこともできます。
+      en: ...Nine thirty already, huh. How do you want to get to the station? The illuminations are still on.
+    accept:
+      - prefix: ['', うん、, じゃあ、, せっかくだから、, イルミネーションを見ながら、, イルミネーションを見ながら, ゆっくり, 駅まで, 駅まで、]
+        core:
+          - 歩いていこう
+          - 歩いていこうよ
+          - 歩いていかない？
+          - 歩いていきたい
+          - 歩いていこうか
+          - 歩いてこう
+          - 歩いてこうよ
+          - 歩いて行こう
+          - 歩いて行こうよ
+          - 歩いて行かない？
+          - 歩いて行きたい
+      - prefix: ['', うん、, せっかくだから、]
+        core:
+          - イルミネーションを見ていこう
+          - イルミネーションを見ていこうよ
+          - イルミネーションを見ていかない？
+          - イルミネーション見ていこう
+          - イルミネーションを見ながら歩いていこう
+          - イルミネーションを見ながら駅まで歩いていこう
+          - 手袋をして歩いていこう
+          - 手袋して歩いていこう
+          - ゆっくり歩いていこう
+    next: leaving
+    branches:
+      - accept:
+          - prefix: ['', うん、, じゃあ、, せっかくだから、, イルミネーションを見ながら, 駅まで]
+            core:
+              - 歩こう
+              - 歩こうよ
+              - 歩かない？
+              - 歩きたい
+              - 歩いて帰ろう
+              - 歩いて駅まで行こう
+          - イルミネーションを見よう
+          - イルミネーション見たい
+          - イルミネーションを見ながら帰ろう
+          - 見て帰ろう
+        next: walk_plain
+
+  walk_plain:
+    type: line
+    speaker: partner
+    text: いいね。じゃ、イルミネーションを見ながら、駅まで歩いていこう。
+    source: authored
+    hints:
+      ja: ハルトも、歩いて駅まで行きたいです。
+      note: 「歩いていこう」＝歩いて、ここから駅へ行こう（〜ていく：あちらへ）。
+      en: Sounds good. Let's walk to the station looking at the illuminations, then.
+    teach: { grammar: [g-te-kuru-iku] }
+    next: leaving
+
+  leaving:
+    type: line
+    text: 店を出ると、空気がきんと冷たい。ハルトは、さっそく手袋をしている。光の中を、二人で駅まで歩いていった。……今日、会えてよかった。
+    source: authored
+    hints:
+      ja: 外はとても寒いです。ハルトは、もうプレゼントの手袋をしています。イルミネーションを見ながら、駅まで歩きました。今日、ハルトと会えて、うれしかったです。
+      note: 「きんと」＝空気がとても冷たくて、すんでいる感じ。「さっそく」＝すぐに。「歩いていった」＝歩いて、向こうへ行った（〜ていく）。「会えてよかった」＝会うことができて、うれしい。
+      en: Outside, the air is crisp and cold. Haruto's already wearing the gloves. We walked to the station together through the lights. ...I'm so glad we got to see each other tonight.
+    teach: { words: [空気, さっそく], grammar: [g-te-kuru-iku, g-te-yokatta] }
+    next: done
+
+  done:
+    type: end
