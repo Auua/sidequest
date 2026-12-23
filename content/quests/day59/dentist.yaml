@@ -1,0 +1,442 @@
+# Day 59, 夕方 at 駅前の歯医者 (Wednesday 27 January 2027; station away slot `dentist`, all profiles; B T). Story ruling 3:
+#   a new place, the dentist by the station (not the clinic). On the trip (day 56, the ski slope) a cold tea made a back
+#   tooth on her right sting (しみた); on Monday 25 Jan she phoned and booked a check-up (検診) for 四時半 today. She left
+#   the office at 四時 (部長 knew) and goes back afterwards (day59-kohai-thanks, 夜). Finding: one small, shallow cavity in
+#   the lowest back tooth on the right (右下の一番奥の歯); treated today with a white filling, with or without anaesthetic
+#   (her choice; not tracked). Next: 歯石 and cleaning on Wed 10 Feb, 四時半.
+# Flow: arrive → entrance (choice, etiquette: walking in with shoes on → entrance_again with the two remaining; asking
+#   → shoes_ok) → reception (typed: 四時半に予約している者です／歯がしみて…) → monshin → form (document: 歯科の問診票) →
+#   called → doc_point (point, body-front: mouth or face) → doc_where (typed target Nが: 右の奥の歯がしみます; a short
+#   右の奥の歯です branches to doc_echo, where the dentist echoes it with が) → exam → find (虫歯が一本あります) →
+#   masui_q (choice, both fine: 麻酔をしないで／麻酔をお願いします) → no_masui | yes_masui → treat → after (三十分は何も
+#   食べないでください) → habit (choice, both fine: 歯を磨かないで寝てしまうことは？) → habit_reply → advice (右でかまないで、
+#   左でかんでください) → confirm (typed target ないで: 右でかまないで、左でかむんですね; a plain 左でかむんですね branches to
+#   confirm_plain) → confirm_ok (next: 歯石, クリーニング) → reception_out (三千二百円; 二月十日) → close → end.
+# Grammar (coverage map rows for day 59, status new; notes created here):
+#   g-ga-new-info (vault "Nが (subjektipartikkeli, uusi tieto)"): doc_where (どの歯がしみますか — typed 右の奥の歯がしみます),
+#     doc_echo, find (虫歯が一本あります).
+#   g-naide (vault "Vないで、V2 (sen sijaan että)"): masui_q (麻酔をしないで治療する), habit (歯を磨かないで寝てしまう),
+#     advice (右でかまないで、左でかんで; 強くこすらないで、やわらかい歯ブラシで), confirm_plain; typed in confirm.
+#   Review: g-naide-kudasai (after: 何も食べないでください).
+# Carried over: 問診票, 保険証, 診察室 (days 11, 45, 51), 麻酔 is new.
+# Registers: 受付 接客敬語; 歯医者さん (`haisha`, no gender) polite and calm; the player polite.
+# Etiquette point: many Japanese dental clinics have you take your shoes off at the door and change into slippers;
+#   shoe shelves and slippers at the entrance are the sign (hedged: not everywhere).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 59 dentist").
+id: day59-dentist
+title: 夕方・歯医者
+review: ai-checked
+start: arrive
+readings:
+  一月二十七日: いちがつにじゅうしちにち
+  四時半: よじはん
+  四時: よじ
+  三十分: さんじゅっぷん
+  十五分: じゅうごふん
+  十分: じゅっぷん
+  二週間後: にしゅうかんご
+  二月十日: にがつとおか
+  三千二百円: さんぜんにひゃくえん
+  三年: さんねん
+  間: あいだ   # 寝ている間: kuromoji reads ま
+  歯医者: はいしゃ
+  歯科: しか
+  奥歯: おくば
+  前歯: まえば
+  歯石: しせき
+  歯ぐき: はぐき
+  詰め物: つめもの
+  問診票: もんしんひょう
+  保険証: ほけんしょう
+  診察室: しんさつしつ
+  検診: けんしん
+  靴箱: くつばこ
+  履き替え: { reading: はきかえ, base: 履き替える, pos: verb }   # 履き替えてください: kuromoji splits 履き＋替え
+  ①: いち
+  ②: に
+  ③: さん
+  ④: よん
+senses:
+  しみる: { id: 1391120, sense: 2 }   # 歯がしみる: "to sting (of a sensitive area); to smart; to twinge"
+  かむ: { id: 1209240, sense: 2 }     # 左でかむ: 噛む "to chew"
+  奥: { id: 1179320, sense: 1 }       # 右の奥の歯: "inner part; back"
+  詰め物: { id: 1659660, sense: 3 }   # "(dental) filling"
+  削る: { gloss: "to shave off; to drill away (a cavity)" }   # JMdict sense 1 is woodwork only
+  固まる: { id: 1266550, sense: 1 }   # 詰め物が固まる: "to harden; to solidify"
+nodes:
+  arrive:
+    type: line
+    text: 一月二十七日、水曜日の四時半。四時に会社を出て、駅前の歯医者に来た。旅行の時、スキー場で冷たいお茶を飲んだら、右の奥の歯がしみた。それで月曜日に電話して、検診の予約をした。終わったら、また会社に戻る。
+    source: authored
+    hints:
+      ja: 旅行で冷たいお茶を飲んだ時、右の奥の歯が少し痛くなりました。それで、歯を見てもらう予約をしました。
+      note: 「歯医者」＝歯の病院、または歯の医者。「しみる」＝冷たいものなどで、歯や傷がぴりっと痛む。「奥」＝中の、深いほう。「検診」＝病気がないか調べること。
+      en: Wednesday, 27 January, half past four. I left the office at four and came to the dentist by the station. On the trip, when I drank a cold tea at the ski slope, a back tooth on my right side stung. So on Monday I phoned and booked a check-up. When it's over, I'll go back to the office.
+    teach: { words: [歯医者, しみる, 奥, 検診] }
+    next: entrance
+
+  entrance:
+    type: choice
+    text: ドアを開けると、入り口に靴箱があって、スリッパが並んでいる。床はきれいなじゅうたんだ。どうしよう？
+    source: authored
+    hints:
+      ja: 入り口に、靴を入れる棚と、スリッパがあります。
+      note: 「靴箱」＝靴を入れる棚。「並ぶ」＝いくつも、横にきちんとある。
+      en: When I open the door, there's a shoe shelf at the entrance and a row of slippers. The floor is clean carpet. What should I do?
+    teach: { words: [靴箱] }
+    options:
+      - text: （靴を脱いで、スリッパに履き替える）
+        en: (Take off my shoes and change into slippers.)
+        next: reception
+      - text: （受付の人に「靴は、ここで脱ぎますか？」と聞く）
+        en: (Ask the receptionist, "Do I take my shoes off here?")
+        next: shoes_ok
+      - text: （靴のまま、受付まで歩いていく）
+        en: (Walk up to the reception desk.)
+        next: entrance_again
+        etiquette:
+          ja: 日本の歯医者や小さいクリニックでは、入り口で靴を脱いで、スリッパに履き替える所が多いです。入り口に靴箱とスリッパがあったら、たいていそのしるしです（そうでない所もあります）。
+          en: Many Japanese dentists and small clinics have you take your shoes off at the door and change into slippers. A shoe shelf and slippers at the entrance usually mean that (not everywhere does).
+
+  entrance_again:
+    type: choice
+    text: 受付の人が、少し困った顔でスリッパを見た。あ、ここは靴を脱ぐんだ。
+    source: authored
+    hints:
+      ja: ここでは、靴を脱いで入ります。
+      note: 「困った顔」＝どうしたらいいか分からない、という顔。
+      en: The receptionist glanced at the slippers, looking a little awkward. Oh, you take your shoes off here.
+    options:
+      - text: （靴を脱いで、スリッパに履き替える）
+        en: (Take off my shoes and change into slippers.)
+        next: reception
+      - text: （受付の人に「靴は、ここで脱ぎますか？」と聞く）
+        en: (Ask the receptionist, "Do I take my shoes off here?")
+        next: shoes_ok
+
+  shoes_ok:
+    type: line
+    speaker: 受付
+    text: はい、靴はそちらの靴箱に入れて、スリッパに履き替えてください。
+    source: authored
+    hints:
+      ja: 靴を棚に入れて、スリッパをはいてください、と言っています。
+      note: 「履き替える」＝今はいている物をぬいで、別の物をはく。
+      en: Yes, please put your shoes in the shelf there and change into slippers.
+    teach: { words: [履き替える] }
+    next: reception
+
+  # Why she is here: the booking (四時半に予約している者です, 予約しています, 検診の予約を…) or the complaint (冷たいものが
+  # しみて, 歯がしみるんです, 右の奥の歯がしみて), or the check-up (検診をお願いします). Rejected: こんにちは, はい,
+  # 目がかゆくて (the wrong complaint).
+  reception:
+    type: input
+    speaker: 受付
+    text: こんにちは。本日は、どうされましたか？
+    source: authored
+    hints:
+      ja: 予約をしていることを言いましょう。「四時半に予約している者です」と言えます。
+      note: 「〜している者です」＝〜している人です（自分のことを、ていねいに言う）。「どうされましたか」＝どうしましたか（ていねい）。
+      en: Hello. What can we do for you today?
+    accept:
+      - prefix: ['', 四時半に, 四時半に検診の, 検診の]
+        core: [予約している者です, 予約している者ですが, 予約しています, 予約していますが, 予約しているんですが, 予約しました, 予約をしている者です, 予約をしています, 予約をしているんですが]
+      - prefix: ['', 検診の予約をしていて、]
+        core: [検診をお願いします, 歯の検診をお願いします, 検診に来ました, 歯の検診に来ました]
+      - prefix: ['', 旅行の時から, 最近, ちょっと]
+        core: [歯がしみて, 歯がしみるんです, 右の奥の歯がしみて, 右の奥の歯がしみるんです, 奥歯がしみて, 冷たいものがしみて, 冷たいものを飲むと、歯がしみるんです, 冷たいものを飲むと、歯がしみて, 冷たいものが歯にしみて]
+    next: monshin
+
+  monshin:
+    type: line
+    speaker: 受付
+    text: 四時半にご予約の方ですね。初めての方は、保険証をお願いします。それから、こちらの問診票にご記入ください。
+    source: authored
+    hints:
+      ja: 初めて来た人は、保険証を出します。それから、紙に体のことを書きます。
+      note: 「問診票」＝病気や体のことについて答える紙。「ご記入ください」＝書いてください（ていねい）。
+      en: Your appointment is at half past four, then. As it's your first visit, your insurance card, please. And please fill in this questionnaire.
+    next: form
+
+  form:
+    type: line
+    style: document
+    text: |-
+      問診票（歯科）
+      ①今日は、どうされましたか。　検診　・　歯が痛い　・　歯がしみる　・　歯ぐきから血が出る　・　詰め物がとれた
+      ②どこが気になりますか。　右　・　左　　上　・　下　　前歯　・　奥歯
+      ③麻酔で、気分が悪くなったことがありますか。　はい　・　いいえ
+      ④最後に歯医者に行ったのは、いつですか。　（　　）年ぐらい前
+    source: authored
+    hints:
+      ja: ①は「検診」と「歯がしみる」。②は「右」と「奥歯」。③麻酔で気分が悪くなったことは、ありません。
+      note: 「歯科」＝歯の病気を見る科。「歯ぐき」＝歯の根もとの、ピンクのところ。「奥歯」＝口の奥のほうの歯。「麻酔」＝痛みを感じなくする薬。「詰め物」＝虫歯のあとに入れるもの。
+      en: "Questionnaire (dentistry): 1. What brings you in today? check-up / toothache / sensitive teeth / bleeding gums / lost filling. 2. Where is the problem? right / left, upper / lower, front teeth / back teeth. 3. Have you ever felt unwell from an anaesthetic? yes / no. 4. When did you last see a dentist? about ( ) years ago"
+    teach: { words: [歯科, 歯ぐき, 奥歯, 麻酔, 詰め物] }
+    next: called
+
+  called:
+    type: line
+    text: ①は「検診」と「歯がしみる」、②は「右」と「奥歯」、③は「いいえ」、④は「三年ぐらい前」。十分ぐらい待って、名前を呼ばれた。診察室には、大きな椅子がある。
+    source: authored
+    hints:
+      ja: 問診票を書いて、少し待ちました。名前が呼ばれて、部屋に入りました。
+      note: 「診察室」＝医者が病気を見る部屋。
+      en: "Under 1, \"check-up\" and \"sensitive teeth\"; under 2, \"right\" and \"back teeth\"; under 3, \"no\"; under 4, \"about three years ago\". After about ten minutes my name was called. In the consulting room there's a big chair."
+    next: doc_point
+
+  doc_point:
+    type: point
+    map: body-front
+    speaker: haisha
+    text: こんにちは。今日は検診と、冷たいものがしみる、ということですね。どのあたりですか？ この絵で、さしてください。
+    source: authored
+    hints:
+      ja: 歯のことです。体の絵の、口のところ（または顔）をさしましょう。
+      note: 「どのあたり」＝どこのへん。「さす」＝指で、その場所を見せる。
+      en: Hello. So you're here for a check-up, and cold things sting. Whereabouts? Please point on this picture.
+    accept: [mouth, face]
+    next: doc_where
+
+  # The target answers the question word with が: 右の奥の歯がしみます (also 右の奥歯／右下の奥歯／右上の奥歯, しみるんです,
+  # 痛いです, with 冷たいものを飲むと). A short 右の奥の歯です／奥歯です is correct too and branches to doc_echo, where the
+  # dentist echoes it with が. Rejected: はい, 前歯がしみます and 左の奥歯がしみます (her form says right, back teeth).
+  doc_where:
+    type: input
+    speaker: haisha
+    text: 口ですね。どの歯がしみますか？
+    source: authored
+    hints:
+      ja: 「右の奥の歯がしみます」と言いましょう。
+      note: 「どの歯が〜？」のように、疑問詞に「が」がついた質問には、「Nが〜」で答えます。「は」ではなく「が」です。
+      en: Your mouth, then. Which tooth stings?
+    accept:
+      - 右の奥の歯がしみます
+      - prefix: ['', たぶん, 冷たいものを飲むと, 冷たいものを飲むと、, たぶん、]
+        core: [右の奥の歯がしみます, 右の奥歯がしみます, 右下の奥歯がしみます, 右上の奥歯がしみます, 右の一番奥の歯がしみます, 右の奥の歯がしみるんです, 右の奥歯がしみるんです,
+          右の奥の歯がちょっとしみます, 右の奥の歯が少ししみます, 右の奥の歯が痛いです, 右の奥歯が痛いです, 右の奥の歯がちょっと痛いです, 右の奥の歯がしみました, 右の奥歯がしみました]
+    next: exam
+    branches:
+      - accept:
+          - prefix: ['', たぶん]
+            core: [右の奥の歯です, 右の奥歯です, 右下の奥歯です, 右上の奥歯です, 右の一番奥の歯です, 奥歯です, 右の奥です, 右の奥のほうです]
+        next: doc_echo
+
+  doc_echo:
+    type: line
+    speaker: haisha
+    text: 右の奥の歯がしみるんですね。分かりました。
+    source: authored
+    hints:
+      ja: 先生は、どの歯がしみるか、分かりました。
+      note: 「Nがしみる」＝Nが、ぴりっと痛む。新しく分かったことには「が」を使います。
+      en: So it's a back tooth on the right that stings. I see.
+    teach: { grammar: [g-ga-new-info] }
+    next: exam
+
+  exam:
+    type: line
+    text: 椅子が後ろに倒れて、明るいライトがついた。「口を大きく開けてください」。先生は、小さい鏡で、一本ずつ歯を見ていく。
+    source: authored
+    hints:
+      ja: 椅子が後ろに下がりました。先生が、鏡で歯を一本ずつ見ます。
+      note: 「倒れる」＝立っていたものが横になる。ここでは、椅子が後ろに下がる。「鏡」＝自分の顔などが見える、ガラスのもの。「一本ずつ」＝一本、一本。
+      en: The chair tipped back and a bright light came on. "Open wide, please." The dentist looks at my teeth one by one with a small mirror.
+    next: find
+
+  find:
+    type: line
+    speaker: haisha
+    text: ああ、ありました。右下の一番奥の歯に、小さい虫歯が一本ありますね。冷たいものがしみたのは、これが原因です。ほかの歯は、大丈夫ですよ。
+    source: authored
+    hints:
+      ja: 右の下の、一番奥の歯に、小さい虫歯が見つかりました。ほかの歯は、問題ありません。
+      note: 「虫歯」＝悪くなって、穴があいた歯。「原因」＝あることが起きた理由。初めて伝えることには「が」を使います（虫歯が一本あります）。
+      en: Ah, there it is. There's one small cavity in the lowest back tooth on the right. That's why cold things stung. The other teeth are fine.
+    teach: { words: [虫歯, 原因], grammar: [g-ga-new-info] }
+    next: masui_q
+
+  # Both answers are fine (no slip): without anaesthetic (the dentist offered it) or with it.
+  masui_q:
+    type: choice
+    speaker: haisha
+    text: まだ小さいので、今日、治療してしまいましょう。浅い虫歯ですから、麻酔をしないで治療することもできます。少しだけ痛いかもしれませんが、どうしますか？
+    source: authored
+    hints:
+      ja: 虫歯は小さいので、麻酔を使わなくても治療できます。麻酔を使うかどうか、決めましょう。
+      note: 「治療」＝病気やけがをなおすこと。「浅い」＝深くない。「麻酔をしないで治療する」＝麻酔を使わないまま、治療する。
+      en: It's still small, so let's treat it today. It's a shallow cavity, so we can also treat it without anaesthetic. It might hurt a little. What would you like?
+    teach: { words: [治療], grammar: [g-naide] }
+    options:
+      - text: じゃあ、麻酔をしないで、お願いします。
+        en: Then without anaesthetic, please.
+        next: no_masui
+      - text: 痛いのは苦手なので、麻酔をお願いします。
+        en: I'm not good with pain, so anaesthetic, please.
+        next: yes_masui
+
+  no_masui:
+    type: line
+    speaker: haisha
+    text: 分かりました。痛かったら、左手を上げてくださいね。
+    source: authored
+    hints:
+      ja: 痛い時は、左の手を上げて、先生に知らせます。
+      note: 「上げる」＝下から上へ動かす。
+      en: All right. If it hurts, raise your left hand.
+    next: treat
+
+  # validate warning kept: チクッ (onomatopoeia for a prick; JMdict has チクリ／ちくっと only as other forms).
+  yes_masui:
+    type: line
+    speaker: haisha
+    text: 分かりました。では、歯ぐきに麻酔の注射をしますね。少しチクッとしますよ。一時間ぐらい、唇がしびれますが、大丈夫です。
+    source: authored
+    hints:
+      ja: 歯ぐきに、麻酔の薬を入れます。少し痛いです。一時間ぐらい、唇の感じがなくなります。
+      note: 「注射」＝針で、薬を体に入れること。「チクッと」＝針でさしたように、少し痛い様子。「しびれる」＝感じがなくなる。
+      en: All right. I'll give you an injection of anaesthetic in the gum. It'll prick a little. Your lip will be numb for about an hour, but that's normal.
+    teach: { words: [注射, しびれる] }
+    next: treat
+
+  treat:
+    type: line
+    text: キーンという音がして、先生が虫歯を少しずつ削っていく。十五分ぐらいで、白い詰め物をしてもらった。
+    source: authored
+    hints:
+      ja: 先生は、機械で虫歯のところをとって、白いものを入れました。
+      note: 「削る」＝表面を少しずつとる。「少しずつ」＝少しを何回も。「詰め物をする」＝穴に、ものを入れる。
+      en: With a high-pitched whine, the dentist drills away the cavity bit by bit. In about fifteen minutes I had a white filling.
+    teach: { words: [削る] }
+    next: after
+
+  after:
+    type: line
+    speaker: haisha
+    text: はい、終わりました。詰め物が固まるまで、三十分は何も食べないでくださいね。
+    source: authored
+    hints:
+      ja: 治療が終わりました。三十分は、何も食べてはいけません。
+      note: 「固まる」＝やわらかいものが、かたくなる。「〜ないでください」＝しないように頼む言い方。
+      en: There, all done. Please don't eat anything for thirty minutes, until the filling hardens.
+    teach: { words: [固まる], grammar: [g-naide-kudasai] }
+    next: habit
+
+  # Both answers are fine (no slip); the dentist's advice follows either.
+  habit:
+    type: choice
+    speaker: haisha
+    text: それから、夜、疲れて、歯を磨かないで寝てしまうことはありますか？
+    source: authored
+    hints:
+      ja: 夜、歯を磨くのを忘れて、そのまま寝ることがあるか、聞いています。
+      note: 「歯を磨かないで寝る」＝歯を磨かないまま、寝る。「〜てしまう」＝したくないのに、してしまう。
+      en: Also, are there nights when you're tired and fall asleep without brushing your teeth?
+    teach: { grammar: [g-naide] }
+    options:
+      - text: 実は、残業で疲れた日は、ときどき……。
+        en: Actually, on days I'm worn out from overtime, sometimes…
+        next: habit_reply
+      - text: いいえ、毎晩ちゃんと磨いています。
+        en: No, I brush properly every night.
+        next: habit_reply
+
+  habit_reply:
+    type: line
+    speaker: haisha
+    text: 寝ている間は、口の中の菌が増えるので、夜の歯磨きが一番大事なんです。疲れた日も、寝る前に磨くようにしてくださいね。
+    source: authored
+    hints:
+      ja: 寝ている時に、口の中の悪いものが多くなります。だから、寝る前の歯磨きが大切です。
+      note: 「菌」＝とても小さい生き物（病気の原因になる）。「増える」＝多くなる。「歯磨き」＝歯を磨くこと。「〜ようにする」＝気をつけて、そうする。
+      en: While you sleep, the bacteria in your mouth multiply, so brushing at night matters most. Even on tired days, try to brush before bed.
+    teach: { words: [増える, 歯磨き] }
+    next: advice
+
+  advice:
+    type: line
+    speaker: haisha
+    text: 今日は、治療した右側でかまないで、左側でかんでください。それから、しみる時は、強くこすらないで、やわらかい歯ブラシで磨くといいですよ。
+    source: authored
+    hints:
+      ja: 今日は、右の歯ではなく、左の歯で食べてください。歯がしみる時は、やわらかい歯ブラシで、やさしく磨きます。
+      note: 「かむ」＝歯で食べ物を小さくする。「右側でかまないで、左側でかむ」＝右側のかわりに、左側でかむ。「こする」＝強く何回もさわる。
+      en: Today, please chew on your left side instead of the right side we treated. And when it stings, rather than scrubbing hard, it's best to brush with a soft toothbrush.
+    teach: { words: [かむ, 歯ブラシ], grammar: [g-naide] }
+    next: confirm
+
+  # The target repeats the instruction with ないで (instead of): 右でかまないで、左でかむんですね (右側／右の歯, かみます,
+  # かめばいいんですね, 食べるんですね; also ずに). A plain 左でかむんですね／右でかまないようにします is correct too and
+  # branches to confirm_plain, where the dentist says it with ないで. Rejected: はい, 右でかむんですね (backwards),
+  # 何も食べないでください (the dentist's line).
+  confirm:
+    type: input
+    text: 大事なことだ。先生に、もう一度確かめよう。
+    source: authored
+    hints:
+      ja: 「今日は、右でかまないで、左でかむんですね」と確かめましょう。
+      note: 「〜ないで、〜」＝あることのかわりに、別のことをする。「〜んですね」＝聞いたことを確かめる言い方。
+      en: This matters. I'll check with the dentist once more.
+    accept:
+      - 今日は、右でかまないで、左でかむんですね
+      - prefix: ['', 今日は, じゃあ、今日は, 今日は、]
+        core: [右でかまないで、左でかむんですね, 右側でかまないで、左側でかむんですね, 右の歯でかまないで、左の歯でかむんですね, 右でかまないで、左でかみます, 右側でかまないで、左側でかみます,
+          右でかまないで、左でかめばいいんですね, 右側でかまないで、左側でかめばいいんですね, 右でかまないで、左で食べるんですね, 右側でかまないで、左側で食べるんですね, 右でかまないで、左で食べます,
+          右でかまずに、左でかむんですね, 右側でかまずに、左側でかむんですね, 右でかまずに、左でかみます]
+    next: confirm_ok
+    branches:
+      - accept:
+          - prefix: ['', 今日は, じゃあ、今日は, 分かりました。今日は]
+            core: [左でかむんですね, 左側でかむんですね, 左でかみます, 左側でかみます, 左でかめばいいんですね, 左側でかめばいいんですね, 左で食べるんですね, 左で食べます,
+              右でかまないようにします, 右側でかまないようにします, 右ではかまないんですね, 右側ではかまないんですね]
+        next: confirm_plain
+
+  confirm_plain:
+    type: line
+    speaker: haisha
+    text: そうです。今日は、右でかまないで、左でかんでくださいね。
+    source: authored
+    hints:
+      ja: 今日は、右ではなく、左で食べます。
+      note: 「右でかまないで、左でかむ」＝右のかわりに、左でかむ。
+      en: That's right. Today, chew on the left instead of the right.
+    teach: { grammar: [g-naide] }
+    next: confirm_ok
+
+  confirm_ok:
+    type: line
+    speaker: haisha
+    text: はい、そのとおりです。次は二週間後に、歯石を取って、クリーニングをしましょう。
+    source: authored
+    hints:
+      ja: 二週間たったら、また来ます。その時、歯をきれいにします。
+      note: 「歯石」＝歯についた、かたいよごれ。「クリーニング」＝きれいにすること。
+      en: Yes, exactly. Next time, in two weeks, we'll remove the tartar and give your teeth a clean.
+    teach: { words: [歯石] }
+    next: reception_out
+
+  reception_out:
+    type: line
+    speaker: 受付
+    text: お疲れ様でした。本日は、三千二百円です。次回のご予約は、二月十日、水曜日の四時半でお取りしました。お大事にどうぞ。
+    source: authored
+    hints:
+      ja: 今日のお金は三千二百円です。次は二月十日の水曜日、四時半に来ます。
+      note: 「次回」＝次の時。「お取りしました」＝予約しました（ていねい）。「お大事に」＝体を大切にしてください。
+      en: Thank you for waiting. That's 3,200 yen today. Your next appointment is booked for Wednesday 10 February at half past four. Take care.
+    teach: { words: [次回] }
+    next: close
+
+  close:
+    type: line
+    text: 外に出ると、もう暗くなり始めていた。冷たい風が、右の頬に当たる。会社に戻ろう。今日の夕ご飯は、左でかもう。
+    source: authored
+    hints:
+      ja: 歯医者を出ました。会社に帰ります。今日は、左の歯で食べます。
+      note: 「頬」＝顔の、目の下の横のところ。「当たる」＝ぶつかる、ふれる。
+      en: When I step outside, it's already starting to get dark. A cold wind brushes my right cheek. Back to the office. Tonight I'll chew my dinner on the left.
+    next: done
+
+  done:
+    type: end

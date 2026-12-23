@@ -1,0 +1,287 @@
+# Day 59, 夜 at the office (Wednesday 27 January 2027), all profiles (C). Story ruling 4: 鈴木さん thanks her for January;
+#   today his first code written alone passed 田中先輩's review first time (一回で通った). She is back from the dentist
+#   (day59-dentist; back at the office about 六時) and finishing up at 七時半; 部長 and 田中先輩 have gone home.
+#   Reads `kohai_home` (day51-kohai-overwork): sent → he thanks her for sending him home and having him send the list;
+#   stayed → for staying thirty minutes with him; unset → treated as sent.
+# Flow: open → suzuki_news (レビューしていただいたんですけど、一回で通りました) → react (choice, etiquette: 本当に鈴木さん
+#   が？ sounds as if she never expected it → react_again with the two remaining) → thanks (相談に乗ってくれて) → kohai
+#   (branch kohai_home = stayed) → thanks_stayed | thanks_sent → humble (typed: 鈴木さんが頑張ったからですよ…; a correct
+#   こちらこそ／どういたしまして branches to modest_reply) → suzuki_kedo (まだ不安ですけど、頑張ります) → ask_habit (choice,
+#   both fine) → suzuki_habit (メモするようにしています; 前は…恥ずかしかったんですけど) → encourage (typed target けど:
+#   大変だけど、一緒に頑張りましょう; a plain 一緒に頑張りましょう branches to encourage_plain) → suzuki_last (the dentist)
+#   → close (一年目の自分; 先輩が聞いてくれた) → end.
+# Grammar (coverage map row for day 59, status new; note created here):
+#   g-kedo (vault "S1けど、S2 (mutta, puhekielinen)"): suzuki_news (前おき), suzuki_kedo, suzuki_habit, encourage_plain,
+#     suzuki_last; typed in encourage.
+#   Review: g-you-ni-shite-iru (suzuki_habit: メモするようにしています, すぐ聞くようにしています), g-te-ageru (てくれます:
+#     thanks 相談に乗ってくれて, thanks_sent／thanks_stayed, close).
+# Registers: 鈴木さん polite to her (calls her {player}さん, 田中先輩 田中さん); she speaks polite but light to him.
+# Etiquette point: when a junior shares good news, sounding too surprised (本当に鈴木さんが？) can come across as "I didn't
+#   think you could"; congratulating plainly is kinder (hedged).
+# Reads: kohai_home (unset → sent). Flags set: none.
+# New canon (docs/canon.md "Day 59 kohai thanks").
+# validate warnings kept: 七時半 (merged clock time), 一年目 (authored gloss), せる (the causative in open's hint note 終わらせる).
+id: day59-kohai-thanks
+title: 夜・後輩のお礼
+review: ai-checked
+start: open
+readings:
+  七時半: しちじはん
+  六時: ろくじ
+  三十分: さんじゅっぷん
+  一月: いちがつ
+  二月: にがつ
+  一回: いっかい
+  鈴木: すずき
+  田中: たなか
+  一年目: いちねんめ
+  そういえば: そういえば   # merged set phrase (teach word)
+senses:
+  通る: { id: 1433030, sense: 8 }      # レビューが通る: "to pass (a test); to be approved"
+  一年目: { gloss: "first year (at a company, school, etc.)" }
+  平気: { id: 1507180, sense: 2 }
+  助かる: { id: 1344380, sense: 3 }    # "to be helped; to be saved trouble" (as day52-trip-plan)
+  いよいよ: { id: 1587670, sense: 2 }  # いよいよ開発: "at last; finally"
+  番: { id: 2022640, sense: 2 }        # 私の番: "(one's) turn"      # 今は平気です: "all right; fine"
+  乗る: { id: 1355120, sense: 5 }      # 相談に乗る: "to take part; to join" (closest sense)
+nodes:
+  open:
+    type: line
+    text: 夜七時半。歯医者から六時に戻って、残りの仕事を片付けた。部長と田中先輩は、もう帰った。フロアには、私と鈴木さんだけだ。
+    source: authored
+    hints:
+      ja: 歯医者のあと、会社に戻って仕事をしました。今、会社には鈴木さんと二人だけです。
+      note: 「片付ける」＝終わらせる、きれいにする。「フロア」＝会社の、一つの階。
+      en: Half past seven at night. I got back from the dentist at six and finished off the rest of my work. The department head and Tanaka have already gone home. It's just me and Suzuki on the floor.
+    teach: { words: [片付ける] }
+    next: suzuki_news
+
+  suzuki_news:
+    type: line
+    speaker: suzuki
+    text: あの、{player}さん、ちょっといいですか。今日、初めて一人で書いたコードを、田中さんにレビューしていただいたんですけど、一回で通りました！
+    source: authored
+    hints:
+      ja: 鈴木さんが一人で書いたプログラムを、田中先輩が見ました。直すところがなくて、すぐにオーケーが出ました。
+      note: 「レビュー」＝ほかの人が見て、チェックすること。「通る」＝ここでは、チェックに合格する。「〜んですけど、」＝話の前おき。
+      en: Um, have you got a moment? Today Tanaka reviewed the first code I wrote on my own, and it passed first time!
+    teach: { words: [コード, レビュー, 通る], grammar: [g-kedo] }
+    next: react
+
+  react:
+    type: choice
+    text: 鈴木さんは、うれしそうな顔をしている。何と言おう？
+    source: authored
+    hints:
+      ja: 鈴木さんのいいニュースです。よろこんで、ほめましょう。
+      note: 「うれしそう」＝うれしく見える。
+      en: Suzuki looks delighted. What should I say?
+    options:
+      - text: すごい！ おめでとうございます。
+        en: That's great! Congratulations.
+        next: thanks
+      - text: よかったですね！ 毎日、頑張っていましたもんね。
+        en: That's wonderful! You've been working hard every day.
+        next: thanks
+      - text: えっ、一回で？ 本当に鈴木さんが？
+        en: What, first time? You, really?
+        next: react_again
+        etiquette:
+          ja: 後輩のいいニュースに、あまり驚きすぎると、「できると思っていなかった」と聞こえることがあります。まず素直に「おめでとう」「よかったですね」と言うほうが、やさしく聞こえます。
+          en: Sounding too surprised at a junior's good news can come across as "I didn't think you could". Plainly saying congratulations, or that's great, usually sounds kinder.
+
+  react_again:
+    type: choice
+    text: 鈴木さんの笑顔が、少し止まった。あ、そういう意味じゃないのに。言い直そう。
+    source: authored
+    hints:
+      ja: 驚きすぎました。素直に、よろこびましょう。
+      note: 「笑顔」＝笑っている顔。「言い直す」＝もう一度、ちがう言い方で言う。
+      en: Suzuki's smile freezes a little. Oh, I didn't mean it like that. I'll say it again.
+    options:
+      - text: ごめんなさい、びっくりしちゃって。すごい！ おめでとうございます。
+        en: Sorry, I was just surprised. That's great! Congratulations.
+        next: thanks
+      - text: ごめんなさい。よかったですね！ 毎日、頑張っていましたもんね。
+        en: Sorry. That's wonderful! You've been working hard every day.
+        next: thanks
+
+  thanks:
+    type: line
+    speaker: suzuki
+    text: ありがとうございます。一月は、本当にお世話になりました。分からない時、{player}さんがいつも相談に乗ってくれて、助かりました。
+    source: authored
+    hints:
+      ja: 鈴木さんは、一月の間、たくさん助けてもらったので、お礼を言っています。
+      note: 「お世話になる」＝助けてもらう。「相談に乗る」＝人の話を聞いて、一緒に考える。「〜てくれる」＝ほかの人が、自分のために〜する。
+      en: Thank you. You really looked after me in January. Whenever I didn't understand something, you always listened and helped me think it through. It made a big difference.
+    teach: { words: [お世話, 相談, 助かる], grammar: [g-te-ageru] }
+    next: kohai
+
+  kohai:
+    type: branch
+    if: { flag: kohai_home, equals: stayed }
+    then: thanks_stayed
+    else: thanks_sent
+
+  thanks_sent:
+    type: line
+    speaker: suzuki
+    text: デモの前の夜も、帰るように言ってくれましたよね。あの時、田中さんにリストを送って、本当によかったです。一人で悩んでいたら、今日のレビューも通らなかったと思います。
+    source: authored
+    hints:
+      ja: デモの前の夜、鈴木さんは家に帰って、田中先輩にリストを送りました。それがよかったと言っています。
+      note: 「〜ように言う」＝〜しなさい、と言う。「悩む」＝どうしたらいいか、いろいろ考えて苦しむ。
+      en: The night before the demo, you told me to go home, didn't you. I'm really glad I sent the list to Tanaka then. If I'd kept struggling alone, I don't think today's review would have passed either.
+    teach: { words: [悩む], grammar: [g-te-ageru] }
+    next: humble
+
+  thanks_stayed:
+    type: line
+    speaker: suzuki
+    text: デモの前の夜も、三十分、一緒に残ってくれましたよね。すごく心強かったです。一人で悩んでいたら、今日のレビューも通らなかったと思います。
+    source: authored
+    hints:
+      ja: デモの前の夜、先輩が一緒に残ってくれて、鈴木さんは安心しました。
+      note: 「心強い」＝そばにだれかがいて、安心できる。「悩む」＝どうしたらいいか、いろいろ考えて苦しむ。
+      en: The night before the demo, you stayed thirty minutes with me, didn't you. It was really reassuring. If I'd kept struggling alone, I don't think today's review would have passed either.
+    teach: { words: [心強い, 悩む], grammar: [g-te-ageru] }
+    next: humble
+
+  # Modest replies: 鈴木さんが頑張ったからですよ (also 鈴木さんの力ですよ, 私は何もしていませんよ, 少し手伝っただけです, with
+  # いえいえ／そんな). こちらこそ (ありがとうございます) and どういたしまして are correct too and branch to modest_reply.
+  # Rejected: はい, そうですね (sounds like taking the credit), おめでとうございます (already said).
+  humble:
+    type: input
+    text: お礼を言われて、少し照れくさい。でも、頑張ったのは鈴木さんだ。何と言おう？
+    source: authored
+    hints:
+      ja: 「鈴木さんが頑張ったからですよ」と言いましょう。
+      note: 「照れくさい」＝ほめられたりして、少しはずかしい。「〜からですよ」＝理由を言う言い方。
+      en: Being thanked makes me a little embarrassed. But Suzuki is the one who worked hard. What should I say?
+    accept:
+      - 鈴木さんが頑張ったからですよ
+      - prefix: ['', いえいえ、, いえ、, そんな、, いえいえ、それは, ううん、]
+        core: [鈴木さんが頑張ったからですよ, 鈴木さんが頑張ったからです, 鈴木さんが毎日頑張ったからですよ, 鈴木さんが頑張ったおかげですよ, 鈴木さんの力ですよ, 鈴木さんの実力ですよ,
+          私は何もしていませんよ, 私は何もしていないですよ, 私は少し手伝っただけですよ, 少し手伝っただけですよ, 話を聞いただけですよ, 頑張ったのは鈴木さんですよ]
+    next: suzuki_kedo
+    branches:
+      - accept:
+          - prefix: ['', いえいえ、, いえ、]
+            core: [こちらこそ, こちらこそありがとうございます, こちらこそ、いつもありがとうございます, どういたしまして, お役に立ててよかったです, 役に立ててよかったです]
+        next: modest_reply
+
+  modest_reply:
+    type: line
+    speaker: suzuki
+    text: いえ、本当に感謝しています。
+    source: authored
+    hints:
+      ja: 鈴木さんは、本当にありがたいと思っています。
+      note: 「感謝」＝ありがとうと思う気持ち。
+      en: No, I'm truly grateful.
+    teach: { words: [感謝] }
+    next: suzuki_kedo
+
+  suzuki_kedo:
+    type: line
+    speaker: suzuki
+    text: 二月からは、いよいよ開発ですよね。まだ不安ですけど、頑張ります。
+    source: authored
+    hints:
+      ja: 二月から、本当の開発の仕事が始まります。鈴木さんは心配ですが、頑張るつもりです。
+      note: 「いよいよ」＝待っていたことが、とうとう始まる。「不安」＝心配な気持ち。「〜けど、〜」＝〜、でも〜（話し言葉）。
+      en: From February we're finally into development, right? I'm still a bit uneasy, but I'll do my best.
+    teach: { words: [いよいよ, 開発, 不安], grammar: [g-kedo] }
+    next: ask_habit
+
+  # Both questions are fine (no slip).
+  ask_habit:
+    type: choice
+    text: 一か月で、鈴木さんは本当に変わった。聞いてみよう。
+    source: authored
+    hints:
+      ja: 鈴木さんが、毎日どうしているか聞きましょう。
+      note: 「変わる」＝前とちがうようになる。
+      en: Suzuki has really changed in a month. I'll ask him.
+    options:
+      - text: 最近、何か気をつけていることはありますか？
+        en: Is there anything you've been making a point of lately?
+        next: suzuki_habit
+      - text: 不安な時は、どうしているんですか？
+        en: What do you do when you feel uneasy?
+        next: suzuki_habit
+
+  suzuki_habit:
+    type: line
+    speaker: suzuki
+    text: 毎日、分からなかったことを、メモするようにしています。それから、三十分考えても分からない時は、すぐ聞くようにしています。前は、聞くのが恥ずかしかったんですけど、今は平気です。
+    source: authored
+    hints:
+      ja: 鈴木さんは、毎日分からないことを書いておきます。三十分考えて分からなかったら、すぐ人に聞きます。
+      note: 「〜ようにしている」＝いつも気をつけて、そうしている。「恥ずかしい」＝人に見られたくない気持ち。「平気」＝大丈夫。「〜んですけど、」＝前はそうだった、でも今は……。
+      en: Every day I make a note of what I didn't understand. And when I've thought about something for thirty minutes and still don't get it, I make a point of asking right away. I used to be embarrassed to ask, but I'm fine with it now.
+    teach: { words: [メモ, 恥ずかしい, 平気], grammar: [g-you-ni-shite-iru, g-kedo] }
+    next: encourage
+
+  # The target uses けど: 大変だけど、一緒に頑張りましょう (大変ですけど／けれど, 忙しくなるけど, 難しいけど, 鈴木さんなら大丈夫
+  # ですよ, 何でも聞いてください). A plain 一緒に頑張りましょう／鈴木さんなら大丈夫ですよ／頑張ってください is correct too and
+  # branches to encourage_plain, where 鈴木さん answers with けど. Rejected: はい, 不安ですね (no encouragement), 大変です.
+  encourage:
+    type: input
+    text: 二月は、きっと忙しくなる。鈴木さんを励まそう。
+    source: authored
+    hints:
+      ja: 「大変だけど、一緒に頑張りましょう」と言いましょう。
+      note: 「励ます」＝元気が出るように、言葉をかける。「〜けど、〜」＝〜、でも〜。
+      en: February is sure to be busy. I'll encourage Suzuki.
+    accept:
+      - 大変だけど、一緒に頑張りましょう
+      - prefix: ['', 開発は, 二月からは, 二月は]
+        core: [大変だけど、一緒に頑張りましょう, 大変ですけど、一緒に頑張りましょう, 大変だけれど、一緒に頑張りましょう, 大変ですけれど、一緒に頑張りましょう, 大変だけど、一緒に頑張ろう,
+          忙しくなるけど、一緒に頑張りましょう, 忙しくなりますけど、一緒に頑張りましょう, 難しいけど、一緒に頑張りましょう, 大変だけど、鈴木さんなら大丈夫ですよ, 大変ですけど、鈴木さんなら大丈夫ですよ,
+          忙しくなるけど、鈴木さんなら大丈夫ですよ, 大変だけど、何でも聞いてください, 大変ですけど、何でも聞いてくださいね, 不安だけど、一緒に頑張りましょう, 私も不安だけど、一緒に頑張りましょう]
+    next: suzuki_last
+    branches:
+      - accept:
+          - prefix: ['', 開発は, 二月からは, じゃあ、]
+            core: [一緒に頑張りましょう, 一緒に頑張ろう, 鈴木さんなら大丈夫ですよ, 大丈夫ですよ, 頑張ってください, 何でも聞いてください, いつでも聞いてくださいね, 困ったら、いつでも聞いてください]
+        next: encourage_plain
+
+  encourage_plain:
+    type: line
+    speaker: suzuki
+    text: はい。大変だと思いますけど、頑張ります。
+    source: authored
+    hints:
+      ja: 大変かもしれませんが、鈴木さんは頑張るつもりです。
+      note: 「〜けど、〜」＝〜、でも〜。
+      en: Yes. I think it'll be tough, but I'll do my best.
+    teach: { grammar: [g-kedo] }
+    next: suzuki_last
+
+  suzuki_last:
+    type: line
+    speaker: suzuki
+    text: はい！ ……あ、そういえば、今日は歯医者だったんですよね。大丈夫でしたか？
+    source: authored
+    hints:
+      ja: 鈴木さんは、歯医者のことを思い出して、聞いています。
+      note: 「そういえば」＝話の途中で、何かを思い出した時の言葉。
+      en: Yes! …Oh, that reminds me, you were at the dentist today, weren't you? Was it all right?
+    teach: { words: [そういえば] }
+    next: close
+
+  close:
+    type: line
+    text: 「小さい虫歯があったけど、もう治療してもらいました」と言うと、鈴木さんは「僕も行かなきゃ」と笑った。帰り道、一年目の自分を思い出した。あのころは、先輩がいつも話を聞いてくれた。今度は、私の番だ。
+    source: authored
+    hints:
+      ja: 鈴木さんと話したあと、帰りながら、自分が新人だったころを思い出しました。今は、自分が鈴木さんを助ける番です。
+      note: 「一年目」＝会社に入って最初の一年。「〜てくれた」＝ほかの人が、自分のために〜した。「番」＝順番。
+      en: "When I said, \"There was a small cavity, but it's been treated now,\" Suzuki laughed: \"I should go too.\" On the way home I remembered myself in my first year. Back then, my seniors always listened to me. Now it's my turn."
+    teach: { words: [一年目, 番], grammar: [g-te-ageru, g-kedo] }
+    next: done
+
+  done:
+    type: end

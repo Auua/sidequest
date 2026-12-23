@@ -1,0 +1,408 @@
+# Day 60, 夕方 at 駅前の商店街 (Thursday 28 January 2027; station away slot `station-shops`, all profiles; C T). Story
+#   ruling 5: 母's birthday is **Tue 2 Feb** (day 65). After work she buys a present at a small 雑貨屋 in the shopping street
+#   by the station and has the shop send it by 宅配便 to the 実家 to arrive on the 2nd (午前中). 母 doesn't know yet (day
+#   62's call: she still doesn't tell). Ruling 7: N1でN2があります (f-m-only in day60-ume-plan) is taught here for all
+#   profiles: the clerk mentions the 梅まつり in 中央公園 from Saturday (the day-60 news). The plan said 駅ビル; the place
+#   `station-shops` is named 駅前の商店街 in places.yaml, so the shop is in the 商店街.
+# The present: a thin wool scarf with a plum pattern (梅の柄), usable into early spring; colour per flag `mama_gift_color`
+#   = pink (薄いピンク) | navy (紺). Scarf 三千八百円, delivery 千百円, total 四千九百円.
+# Flow: arrive (母が今、何が欲しいか、よく分からない) → shop → clerk_hi (typed: 母の誕生日プレゼントを探しているんですが…)
+#   (見ているだけです branches to just_looking, where she asks after all) → clerk_ask (どんなものがお好きか) → likes (choice, both fine) → clerk_suggest (梅の柄; 土曜日から、中央公園で梅まつりが
+#   あります) → small (a small square: a handkerchief?) → clerk_not (これはハンカチじゃありません。小さいスカーフです) →
+#   color (choice, sets mama_gift_color) → wish (母が喜んでくれるといいな; 子どものころ母にもらったマフラー) → tag (choice,
+#   etiquette: leaving the price tag on a present → tag_again) → delivery (宅配便) → addr (typed target: いいえ、私の住所じゃ
+#   ありません。実家です; a plain いいえ、実家です branches to addr_plain, where the clerk says ではありません) → denpyou
+#   (document) → when_q (typed target: いつ届くか分かりますか; a plain いつ届きますか branches to when_plain, where the clerk
+#   echoes いつ届くか) → when_ans → date_q (typed: 二月二日にお願いします) → accepted (二月二日、午前中; 四千九百円) → close
+#   (母が何て言うか、楽しみ) → end.
+# Grammar (coverage map rows for day 60, status new; notes created here):
+#   g-ja-arimasen (vault "Nじゃありません (kielteinen kopula)"): clerk_not (これはハンカチじゃありません), addr_plain
+#     (ご住所ではありませんね); typed in addr (私の住所じゃありません).
+#   g-gimonshi-ka (vault "疑問詞＋か (upotettu kysymys)"): arrive (何が欲しいか), clerk_ask (どんなものがお好きか),
+#     when_plain (いつ届くか), close (何て言うか); typed in when_q (いつ届くか分かりますか).
+#   Review: g-de-ga-arimasu (clerk_suggest; ruling 7), g-to-ii-tara-ii (wish: 喜んでくれるといいな), g-ageru-morau (wish:
+#     母にもらったマフラー; 母にあげる in clerk_hi's accepts and hints).
+# Registers: 店員 接客敬語 (お母様, 〜でございます, 承りました); the player polite.
+# Etiquette point: a price tag is usually taken off a present in Japan (seeing the price can make the receiver feel
+#   awkward); shops ask or do it themselves (hedged).
+# Reads: none. Flags set: mama_gift_color = pink | navy (later quests: unset → don't name the colour).
+# New canon (docs/canon.md "Day 60 gift mama").
+# validate warnings kept: the merged dates and amounts (一月二十八日, 六時半, 二月二日, 三千八百円, 千百円, 四千九百円),
+#   中央公園 (place name), 梅まつり (merged, glossed), お送り (humble お＋stem).
+id: day60-gift-mama
+title: 夕方・母へのプレゼント
+review: ai-checked
+start: arrive
+readings:
+  一月二十八日: いちがつにじゅうはちにち
+  六時半: ろくじはん
+  二月二日: にがつふつか
+  二日: ふつか
+  三千八百円: さんぜんはっぴゃくえん
+  千百円: せんひゃくえん
+  四千九百円: よんせんきゅうひゃくえん
+  中央公園: ちゅうおうこうえん
+  梅まつり: うめまつり
+  雑貨屋: ざっかや
+  商店街: しょうてんがい
+  時間帯: じかんたい
+  宅配便: たくはいびん
+  依頼主: いらいぬし
+  届け先: とどけさき
+  紺: こん
+  春先: はるさき
+senses:
+  梅まつり: { gloss: "plum-blossom festival" }
+  柄: { id: 1508300, sense: 1 }      # 梅の柄: がら "pattern; design"
+  巻く: { id: 1211200, sense: 1 }    # 首に巻く: "to wind; to wrap"
+  承る: { id: 1349440, sense: 2 }    # 承りました: "to receive (an order)"
+  内緒: { id: 1458510, sense: 1 }
+nodes:
+  arrive:
+    type: line
+    text: 一月二十八日、木曜日の六時半。会社の帰りに、駅前の商店街に来た。来週の火曜日、二月二日は、母の誕生日だ。でも、母が今、何が欲しいか、よく分からない。
+    source: authored
+    hints:
+      ja: 来週、お母さんの誕生日です。プレゼントを買いに来ましたが、お母さんが欲しい物が分かりません。
+      note: 「商店街」＝店がたくさん並んでいる通り。「何が欲しいか分からない」＝「何が欲しいですか」という質問が、文の中に入った形。
+      en: Thursday, 28 January, half past six. On my way home from work, I've come to the shopping street by the station. Next Tuesday, 2 February, is my mother's birthday. But I don't really know what she wants right now.
+    teach: { words: [商店街], grammar: [g-gimonshi-ka] }
+    next: shop
+
+  shop:
+    type: line
+    text: 小さい雑貨屋に入った。ハンカチ、マグカップ、手袋、スカーフ……。かわいい物がたくさんある。
+    source: authored
+    hints:
+      ja: いろいろな物を売っている店に入りました。
+      note: 「雑貨屋」＝生活で使う、いろいろな小さい物を売る店。
+      en: I go into a small gift shop. Handkerchiefs, mugs, gloves, scarves… lots of pretty things.
+    teach: { words: [雑貨屋, スカーフ] }
+    next: clerk_hi
+
+  # What she is looking for: 母の誕生日プレゼントを探しているんですが (also 母にあげるプレゼント, 誕生日プレゼント, 母への
+  # プレゼント, を探しています／を探しているんです). 見ているだけです／ちょっと見ているだけです is correct too and branches
+  # to just_looking (she changes her mind and asks). Rejected: はい, スカーフをください (she hasn't chosen yet).
+  clerk_hi:
+    type: input
+    speaker: 店員
+    text: いらっしゃいませ。何かお探しですか？
+    source: authored
+    hints:
+      ja: 「母の誕生日プレゼントを探しているんですが」と言いましょう。
+      note: 「〜を探しているんですが」＝お店の人に手伝ってほしい時の言い方。「母にあげる」＝母にわたす。
+      en: Welcome. Are you looking for something?
+    accept:
+      - 母の誕生日プレゼントを探しているんですが
+      - prefix: ['', はい、, 実は、, あの、]
+        core: [母の誕生日プレゼントを探しているんですが, 母の誕生日プレゼントを探しています, 母の誕生日プレゼントを探しているんです, 母の誕生日のプレゼントを探しているんですが, 母の誕生日のプレゼントを探しています,
+          母にあげるプレゼントを探しているんですが, 母にあげるプレゼントを探しています, 母にあげる誕生日プレゼントを探しているんですが, 母への誕生日プレゼントを探しているんですが, 母へのプレゼントを探しています,
+          母へのプレゼントを探しているんですが, 誕生日プレゼントを探しているんですが, 誕生日プレゼントを探しています, 母の誕生日プレゼントを見に来ました, 母の誕生日プレゼントを買いに来ました]
+    next: clerk_ask
+    branches:
+      - accept:
+          - prefix: ['', はい、, いえ、]
+            core: [見ているだけです, ちょっと見ているだけです, 見ているだけなので, 大丈夫です、見ているだけです]
+        next: just_looking
+
+  just_looking:
+    type: line
+    text: 店員さんは「ごゆっくりどうぞ」と離れていった。……でも、一人で選ぶのは難しい。やっぱり聞いてみよう。「すみません、実は、母の誕生日プレゼントを探しているんです」
+    source: authored
+    hints:
+      ja: 一人では決められないので、お店の人に、お母さんへのプレゼントを探していると言いました。
+      note: 「ごゆっくりどうぞ」＝急がないで、見てください（店の人の言葉）。「離れる」＝そばからいなくなる。「やっぱり」＝考えて、やはり。
+      en: '"Take your time," says the clerk, and steps away. …But choosing on my own is hard. I''ll ask after all. "Excuse me, actually, I''m looking for a birthday present for my mother."'
+    next: clerk_ask
+
+  clerk_ask:
+    type: line
+    speaker: 店員
+    text: お母様へのプレゼントですね。お母様が、どんなものがお好きか、分かりますか？
+    source: authored
+    hints:
+      ja: お店の人は、お母さんが好きな物を聞いています。
+      note: 「お母様」＝相手のお母さん（ていねい）。「どんなものがお好きか」＝「どんなものがお好きですか」という質問が、文の中に入った形。
+      en: A present for your mother, then. Do you know what kind of things she likes?
+    teach: { grammar: [g-gimonshi-ka] }
+    next: likes
+
+  # Both answers are fine (no slip); the clerk suggests the scarf either way.
+  likes:
+    type: choice
+    text: 母の好きな物……。何と言おう？
+    source: authored
+    hints:
+      ja: お母さんは、冬はいつも寒いと言っています。花も好きです。
+      note: 「好きな物」＝好きなもの。
+      en: The things Mum likes… What should I say?
+    options:
+      - text: 冬は、いつも「寒い、寒い」と言っています。
+        en: In winter she's always saying, "It's cold, it's cold."
+        next: clerk_suggest
+      - text: 花が好きです。季節の花が。
+        en: She likes flowers. Seasonal flowers.
+        next: clerk_suggest
+
+  clerk_suggest:
+    type: line
+    speaker: 店員
+    text: でしたら、こちらはいかがですか。薄いウールのスカーフで、春先まで使えます。梅の柄で、今の季節にぴったりなんですよ。土曜日から、中央公園で梅まつりがありますし。
+    source: authored
+    hints:
+      ja: 店員さんは、梅の花の絵がついた、うすいスカーフをすすめています。土曜日から、公園で梅のお祭りがあります。
+      note: 「薄い」＝厚くない。「春先」＝春の初めのころ。「柄」＝布などの、もよう。「ぴったり」＝ちょうど合う。「（場所）で（イベント）がある」＝その場所で、お祭りなどが行われる。
+      en: In that case, how about this? It's a thin wool scarf you can use into early spring. It has a plum-blossom pattern, perfect for this time of year. There's a plum festival in Chuo Park from Saturday, too.
+    teach: { words: [薄い, 春先, 柄], grammar: [g-de-ga-arimasu] }
+    next: small
+
+  small:
+    type: line
+    text: きれいな梅の柄だ。隣に、同じ柄の、小さくて四角いのもある。これは、ハンカチかな？ 店員さんに聞いてみた。
+    source: authored
+    hints:
+      ja: 隣に、同じもようの小さい物があります。ハンカチだと思いました。
+      note: 「四角い」＝四つの角がある形。「隣」＝すぐ横。
+      en: It's a lovely plum pattern. Next to it there's a small square one with the same pattern. Is this a handkerchief? I ask the clerk.
+    next: clerk_not
+
+  clerk_not:
+    type: line
+    speaker: 店員
+    text: いえ、これはハンカチじゃありません。小さいスカーフです。首にくるっと巻いて使うんですよ。大きいほうは薄いピンク、小さいほうは紺がございます。
+    source: authored
+    hints:
+      ja: それはハンカチではなくて、小さいスカーフです。大きいのはピンク、小さいのは紺色です。
+      note: 「〜じゃありません」＝「〜です」の反対（ていねいな否定）。「巻く」＝ぐるっと回してつける。「紺」＝暗い青。「ございます」＝あります（ていねい）。
+      en: No, that's not a handkerchief. It's a small scarf. You wrap it round your neck. The large one comes in pale pink, the small one in navy.
+    teach: { words: [巻く, 紺], grammar: [g-ja-arimasen] }
+    next: color
+
+  # Both are fine; the flag only records the colour for later quests (day 62 call, day 65 birthday).
+  color:
+    type: choice
+    text: どっちにしよう？
+    source: authored
+    hints:
+      ja: 大きいピンクのスカーフか、小さい紺のスカーフを選びましょう。
+      note: 「どっちにしよう」＝どちらに決めよう。
+      en: Which one shall I go for?
+    options:
+      - text: 大きいほうの、薄いピンクにします。
+        en: I'll take the large one, in pale pink.
+        next: wish
+        effects: { flags: { mama_gift_color: pink } }
+      - text: 小さいほうの、紺にします。
+        en: I'll take the small one, in navy.
+        next: wish
+        effects: { flags: { mama_gift_color: navy } }
+
+  wish:
+    type: line
+    text: 子どものころ、母にもらったマフラーを、今も冬に使っている。今度は、私が母にあげる番だ。母が喜んでくれるといいな。
+    source: authored
+    hints:
+      ja: 前にお母さんからマフラーをもらいました。今度は自分がプレゼントします。お母さんが喜ぶことを願っています。
+      note: 「（人）にもらう」＝その人から受け取る。「（人）にあげる」＝その人にわたす。「〜といいな」＝そうなってほしい、という気持ち。
+      en: I still wear a scarf Mum gave me when I was a child every winter. This time it's my turn to give her something. I hope she'll be pleased.
+    teach: { words: [喜ぶ], grammar: [g-ageru-morau, g-to-ii-tara-ii] }
+    next: tag
+
+  tag:
+    type: choice
+    speaker: 店員
+    text: ありがとうございます。プレゼント用にお包みしますね。値札は、お取りしてよろしいですか？
+    source: authored
+    hints:
+      ja: お店の人が、きれいな紙で包んでくれます。値段が書いてある紙を取るかどうか、聞いています。
+      note: 「包む」＝紙などで、まわりをおおう。「値札」＝値段が書いてある小さい紙。
+      en: Thank you. I'll wrap it as a gift. May I take the price tag off?
+    teach: { words: [包む, 値札] }
+    options:
+      - text: はい、お願いします。
+        en: Yes, please.
+        next: delivery
+      - text: プレゼントなので、取ってください。
+        en: It's a present, so please take it off.
+        next: delivery
+      - text: いえ、付けたままで大丈夫です。
+        en: No, it's fine to leave it on.
+        next: tag_again
+        etiquette:
+          ja: 日本では、プレゼントの値札は取るのが普通です。値段が分かると、もらった人が気をつかうことがあるからです。お店の人が聞いてくれたり、自分で取ってくれたりします。
+          en: In Japan the price tag is usually taken off a present, since seeing the price can make the receiver feel awkward. Shops ask, or just take it off.
+
+  tag_again:
+    type: choice
+    speaker: 店員
+    text: あの、プレゼントですと、値段が分かってしまいますので、お取りすることが多いんですが……。
+    source: authored
+    hints:
+      ja: プレゼントの値札は、取ることが多いです。
+      note: 「〜てしまう」＝そうなってほしくないのに、そうなる。「〜ことが多い」＝よく〜する。
+      en: Um, with a present, the price would show, so we usually take it off…
+    options:
+      - text: あ、そうですね。お願いします。
+        en: Oh, of course. Please do.
+        next: delivery
+      - text: すみません、プレゼントなので、取ってください。
+        en: Sorry, it's a present, so please take it off.
+        next: delivery
+
+  delivery:
+    type: line
+    speaker: 店員
+    text: かしこまりました。ご実家が遠いようでしたら、こちらから宅配便でお送りすることもできますよ。
+    source: authored
+    hints:
+      ja: お店から、お母さんの家に荷物を送ることができます。
+      note: 「宅配便」＝荷物を家まで届けるサービス。「〜ようでしたら」＝〜なら（ていねい）。
+      en: Certainly. If your family home is far, we can also send it from here by courier.
+    teach: { words: [宅配便] }
+    next: addr
+
+  # The target uses じゃありません: いいえ、私の住所じゃありません。実家です (ではありません, 私の家／自分の住所, 母の家です,
+  # 実家に送りたいんです). A plain いいえ、実家です／実家にお願いします is correct too and branches to addr_plain, where the
+  # clerk says ではありません. Rejected: はい (wrong: she wants the 実家), 私の住所です, 住所.
+  addr:
+    type: input
+    speaker: 店員
+    text: では、お願いします。お届け先は、お客様のご住所でよろしいですか？
+    source: authored
+    hints:
+      ja: 「いいえ、私の住所じゃありません。実家です」と言いましょう。
+      note: 「お届け先」＝荷物を届ける所。「〜じゃありません」＝「〜です」の否定（ていねい）。「ではありません」は、少しかたい言い方。
+      en: Then, yes please. Is the delivery address your own?
+    accept:
+      - いいえ、私の住所じゃありません。実家です
+      - prefix: ['', いいえ、, いえ、]
+        core: [私の住所じゃありません。実家です, 私の住所ではありません。実家です, 私の住所じゃありません。実家の住所です, 私の住所ではありません。実家の住所です, 私の住所じゃありません。母の家です,
+          私の家じゃありません。実家です, 私の家じゃありません。母の家です, 私の家ではありません。母の家です, 自分の住所じゃありません。実家です, 自分の住所ではありません。実家です,
+          私の住所じゃありません。実家に送りたいんです, 私の住所じゃなくて、実家です, 私の住所ではなくて、実家です, 私の家じゃなくて、母の家です, うちじゃありません。実家です]
+    next: denpyou
+    branches:
+      - accept:
+          - prefix: ['', いいえ、, いえ、]
+            core: [実家です, 実家の住所です, 母の家です, 実家にお願いします, 実家に送りたいんです, 実家に送ってください, 母の家にお願いします, 実家までお願いします]
+        next: addr_plain
+
+  addr_plain:
+    type: line
+    speaker: 店員
+    text: お客様のご住所ではありませんね。ご実家ですね。かしこまりました。
+    source: authored
+    hints:
+      ja: お店の人は、送り先が実家だと分かりました。
+      note: 「〜ではありません」＝「〜じゃありません」の、少しかたい言い方。
+      en: So not your own address. Your family home, then. Certainly.
+    teach: { grammar: [g-ja-arimasen] }
+    next: denpyou
+
+  denpyou:
+    type: line
+    style: document
+    text: |-
+      宅配便　伝票
+      お届け先：　（実家の住所・電話番号）　様
+      ご依頼主：　（自分の住所・電話番号）
+      品名：　スカーフ（ギフト）
+      お届け希望日：　　月　　日
+      時間帯：　午前中　・　十四〜十六時　・　十六〜十八時　・　十八〜二十時
+    source: authored
+    hints:
+      ja: お届け先に実家の住所と母の名前、ご依頼主に自分の住所と名前を書きます。
+      note: 「伝票」＝荷物の情報を書く紙。「ご依頼主」＝荷物を送る人。「品名」＝中に入っている物の名前。「希望日」＝そうしてほしい日。「時間帯」＝一日の中の、だいたいの時間。
+      en: "Courier slip. Deliver to: (family home's address, phone number), Mr/Ms … Sender: (own address, phone number). Contents: scarf (gift). Preferred delivery date: month / day. Time slot: morning / 14–16 / 16–18 / 18–20"
+    teach: { words: [伝票, 依頼主, 品名, 時間帯] }
+    next: when_q
+
+  # The target embeds the question: いつ届くか分かりますか (also 教えてもらえますか／教えていただけますか, 知りたいんですが,
+  # 何日に届くか…). A plain いつ届きますか／何日に届きますか／火曜日までに届きますか is correct too and branches to
+  # when_plain, where the clerk echoes いつ届くか. Rejected: はい, 届きますか, 二月二日です (she hasn't been asked yet).
+  when_q:
+    type: input
+    text: 実家と自分の住所を書いた。火曜日に間に合うかな。いつ届くか、聞いておこう。
+    source: authored
+    hints:
+      ja: 「いつ届くか分かりますか」と聞きましょう。
+      note: 「いつ届くか分かりますか」＝「いつ届きますか」という質問が、文の中に入った形。「間に合う」＝その時までにできる。
+      en: I've written the family home's address and my own. Will it make it by Tuesday? I'll ask when it'll arrive.
+    accept:
+      - いつ届くか分かりますか
+      - prefix: ['', あの、, すみません、, 実家に]
+        core: [いつ届くか分かりますか, いつ届くか教えてもらえますか, いつ届くか教えていただけますか, いつ届くか教えてください, いつ届くか知りたいんですが, いつ届くか分かりますか？,
+          何日に届くか分かりますか, 何日に届くか教えてもらえますか, 何日に届くか教えていただけますか, いつごろ届くか分かりますか, いつ着くか分かりますか, 何曜日に届くか分かりますか]
+    next: when_ans
+    branches:
+      - accept:
+          - prefix: ['', あの、, すみません、, 実家に, 実家には]
+            core: [いつ届きますか, いつごろ届きますか, 何日に届きますか, 何曜日に届きますか, 火曜日までに届きますか, 火曜日に届きますか, 二月二日に届きますか, 二日に届きますか, いつ着きますか]
+        next: when_plain
+
+  when_plain:
+    type: line
+    speaker: 店員
+    text: いつ届くか、ですね。
+    source: authored
+    hints:
+      ja: お店の人は、届く日について答えます。
+      note: 「いつ届くか」＝「いつ届きますか」という質問が、文の中に入った形。
+      en: When it'll arrive, you mean.
+    teach: { grammar: [g-gimonshi-ka] }
+    next: when_ans
+
+  when_ans:
+    type: line
+    speaker: 店員
+    text: ご実家ですと、ふつうは二日ほどで届きますが、お届けの日の指定もできますよ。何日がよろしいですか？
+    source: authored
+    hints:
+      ja: 二日ぐらいで届きます。届く日を決めることもできます。
+      note: 「〜ほど」＝だいたい〜。「指定」＝はっきり決めること。
+      en: For your family home it usually takes about two days, but you can also choose the delivery date. Which date would you like?
+    teach: { words: [指定] }
+    next: date_q
+
+  # The birthday, Tuesday 2 Feb (the scene pins it: arrive and when_q): 二月二日にお願いします (二日, 火曜日, 誕生日の, with
+  # 午前中に). Other dates are rejected (the hints steer to the birthday): 一日, 三日, 明後日.
+  date_q:
+    type: input
+    text: 誕生日の当日に届くといいな。
+    source: authored
+    hints:
+      ja: 「二月二日にお願いします」と言いましょう。
+      note: 「当日」＝その日。「〜にお願いします」＝〜にしてください（ていねい）。
+      en: It'd be nice if it arrived on her birthday itself.
+    accept:
+      - 二月二日にお願いします
+      - prefix: ['', じゃあ、, では、]
+        core: [二月二日にお願いします, 二月二日でお願いします, 二日にお願いします, 二日でお願いします, 来週の火曜日にお願いします, 火曜日にお願いします, 二月二日の火曜日にお願いします, 二日の火曜日にお願いします,
+          二月二日の午前中にお願いします, 二日の午前中にお願いします, 二月二日、午前中でお願いします, 二月二日にしてください, 二月二日に届けてください, 二月二日に届くようにお願いします,
+          母の誕生日の二月二日にお願いします, 誕生日の二日にお願いします, 二月二日です, 二日です]
+    next: accepted
+
+  accepted:
+    type: line
+    speaker: 店員
+    text: 二月二日、火曜日の午前中のお届けで承りました。スカーフが三千八百円、送料が千百円で、合計四千九百円でございます。
+    source: authored
+    hints:
+      ja: 二月二日の午前中に届きます。全部で四千九百円です。
+      note: 「承りました」＝分かりました、引き受けました（とてもていねい）。「送料」＝荷物を送るお金。「合計」＝全部でいくら。
+      en: Delivery on the morning of Tuesday 2 February, then. The scarf is 3,800 yen and delivery 1,100 yen, 4,900 yen in all.
+    teach: { words: [承る, 送料, 合計] }
+    next: close
+
+  close:
+    type: line
+    text: 店を出ると、商店街に、梅まつりのポスターが貼ってあった。母が何て言うか、楽しみだ。プレゼントのことは、二日まで内緒にしておこう。
+    source: authored
+    hints:
+      ja: お母さんがプレゼントを見て何と言うか、楽しみです。それまで、お母さんには言いません。
+      note: 「何て言うか」＝「何て言いますか」が、文の中に入った形。「内緒」＝人に言わないこと。
+      en: Outside, there's a poster for the plum festival up in the shopping street. I can't wait to hear what Mum says. I'll keep the present a secret until the 2nd.
+    teach: { words: [内緒], grammar: [g-gimonshi-ka] }
+    next: done
+
+  done:
+    type: end
