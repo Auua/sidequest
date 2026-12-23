@@ -25,3 +25,7 @@ Written by the implementer (Claude, agent D), 2026-12-24. All quest lines `sourc
 ## Decisions
 
 (controller's language review)
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
