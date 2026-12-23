@@ -1,6 +1,6 @@
 // Scripted playthrough of the real day62-tourist quest (content/quests/day62/tourist.yaml) with QuestRunner.
-// Day 62, 昼 at the station (Sat 30 Jan, all profiles): a tourist from Finland asks the way to 中央公園; typed 十五分,
-// 改札, お国はどちらですか (a plainer question branches) and 「ありがとう」はフィンランド語で何ですか (こんにちは branches).
+// Day 62, 昼 at the station (Sat 30 Jan, all profiles): a tourist from Sweden asks the way to 中央公園; typed 十五分,
+// 改札, お国はどちらですか (a plainer question branches) and 「ありがとう」はスウェーデン語で何ですか (こんにちは branches).
 import { readFileSync } from 'node:fs'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { QuestRunner } from '../../src/engine/runner'
@@ -53,7 +53,7 @@ const walk = (r: QuestRunner, ids: string[]) => {
 }
 
 describe('day62-tourist playthrough', () => {
-  it('main path: directions, 十五分, 改札, お国はどちらですか, ありがとう in Finnish', () => {
+  it('main path: directions, 十五分, 改札, お国はどちらですか, ありがとう in Swedish', () => {
     const r = new QuestRunner(quest, fresh())
     walk(r, ['arrive', 'ask'])
     r.choose(0)
@@ -72,8 +72,8 @@ describe('day62-tourist playthrough', () => {
     r.choose(0)
     walk(r, ['yukino_reply'])
     expect(r.submit('ありがとう')).toEqual({ correct: false })
-    expect(r.submit('「ありがとう」はフィンランド語で何ですか')).toEqual({ correct: true })
-    walk(r, ['kiitos'])
+    expect(r.submit('「ありがとう」はスウェーデン語で何ですか')).toEqual({ correct: true })
+    walk(r, ['tack'])
     r.choose(0)
     walk(r, ['after'])
     expect(r.view().kind).toBe('end')
@@ -120,11 +120,11 @@ describe('day62-tourist playthrough', () => {
     expect(nodeOf(r)).toBe('finland')
   })
 
-  it('asking for こんにちは → hello_word (モイ, then キートス), then bye', () => {
+  it('asking for こんにちは → hello_word (ヘイ, then タック), then bye', () => {
     const r = start('word_q')
-    expect(r.submit('こんにちははフィンランド語で何ですか')).toEqual({ correct: true })
+    expect(r.submit('こんにちははスウェーデン語で何ですか')).toEqual({ correct: true })
     expect(nodeOf(r)).toBe('hello_word')
-    expect(lineOf('hello_word').text.raw).toContain('キートス')
+    expect(lineOf('hello_word').text.raw).toContain('タック')
     r.advance()
     expect(nodeOf(r)).toBe('bye')
     r.choose(1)
@@ -136,7 +136,7 @@ describe('day62-tourist playthrough', () => {
       ['minutes_q', 'minutes_ok'],
       ['gate_q', 'gate_thanks'],
       ['ask_country', 'country'],
-      ['word_q', 'kiitos'],
+      ['word_q', 'tack'],
     ] as const) {
       for (const a of inputOf(id).accept) {
         for (const typed of [a.raw, a.readingNorm]) {
@@ -154,7 +154,7 @@ describe('day62-tourist playthrough', () => {
     ['gate_q', '改札口って言います', 'gate_thanks'],
     ['ask_country', 'どちらからいらっしゃいましたか', 'country'],
     ['ask_country', '国はどこですか', 'country_plain'],
-    ['word_q', 'フィンランド語でありがとうは何と言いますか', 'kiitos'],
+    ['word_q', 'スウェーデン語でありがとうは何と言いますか', 'tack'],
   ])('%s accepts %s', (id, answer, next) => {
     const r = start(id)
     expect(r.submit(answer)).toEqual({ correct: true })

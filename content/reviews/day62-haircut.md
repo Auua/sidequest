@@ -13,3 +13,7 @@ No Gemini in Build 9 (Anna): the controller does the language review and records
 - Etiquette: blaming the last salon and telling the stylist to "do it properly"; the kind version says what you want today.
 - Pins/readings: 伸びる s1, 固い s2 "stiff", 先に s2 "first", 流す s3, 当たる s1, 助かる s3 "to be helped"; 様 さま, 美容院／長さ／先に merged.
 - 25 nodes, 31 words. Probes 161/161 in /tmp/sidequest-day62 (f-m and m-f).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes (haircut small talk now says スウェーデン). Set `review: ai-checked`.

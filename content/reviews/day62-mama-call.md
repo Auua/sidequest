@@ -13,3 +13,7 @@ No Gemini in Build 9 (Anna): the controller does the language review and records
 - Etiquette: snapping at ちゃんと食べてる？ (hedged: very common, many grown children find it tiresome).
 - Pins/readings: 代わる s2, 内緒 s1, 転ぶ s1, 切る s4 "hang up", 戻る s2 "return", 年 s2 "age", 楽しみ s2; 行っ いっ (base 行く), 一人 ひとり, 二人 ふたり, 誕生日 merged, 二組 ふたくみ.
 - 23 nodes, 32 words. No typed nodes.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes (haircut small talk now says スウェーデン). Set `review: ai-checked`.
