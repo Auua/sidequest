@@ -22,3 +22,9 @@ Written by the implementer (Claude, agent D), 2026-12-23. All lines `source: aut
 ## Decisions
 
 (controller's language review)
+
+## Claude review (2026-12-23)
+
+- `feel` option 1 named the aquarium, but that date depends on `aquarium_date` (day 1); changed to 「うん。イブのルーチェ、楽しかったなあ。」 (day 25 is f-m for everyone).
+- ハルト spends New Year at his parents' home (canon line kept); check day33-akeome agrees.
+Set `review: ai-checked`.

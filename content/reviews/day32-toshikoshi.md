@@ -21,3 +21,7 @@ Written by the implementer (Claude, agent D), 2026-12-23. All lines `source: aut
 ## Decisions
 
 (controller's language review)
+
+## Claude review (2026-12-23)
+
+Read in full. No changes: 〜なさい is used by 母 to her adult daughter (teasing, answered by もう子どもじゃない) and by おばあちゃん to her son; 母 to おばあちゃん stays polite. Set `review: ai-checked`.
