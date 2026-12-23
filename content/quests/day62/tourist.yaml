@@ -1,0 +1,405 @@
+# Day 62, 昼 at the station (Saturday 30 January 2027): a lost tourist at the ticket gate. A town slot (`location:
+#   station`, no away place). All profiles (no partner, no gendered wording).
+# Canon before today: the town station and 中央公園 (week 3 market, day-38 出初式, day-49 drill); the 梅 in 中央公園
+#   began to bloom (day-60 news); the 梅まつり starts Sun 31 Jan (day-63 news); 雪野温泉 (days 54–56: about two hours by
+#   特急, change at 北川駅; 温泉とおそばで有名). Her haircut at 駅前の美容院 is next (day62-haircut, 一時半).
+# The tourist (`tourist`, 観光客): a young woman from ヘルシンキ, Finland, who studies Japanese at university; plain,
+#   careful です／ます. Her first trip to Japan: Tokyo and Kyoto first, this town for the 梅 she saw online, and 雪野温泉
+#   tomorrow (via 北川駅).
+# News (day 62): foreign visitors at a record; the station's 観光案内所 sees them almost every day (after).
+# New canon: the route from the station to 中央公園: out of the 北口, straight along the road to the second traffic light
+#   (二つ目の信号), turn right there and the park's entrance is on the left; about 十五分 on foot.
+# Flow: arrive (narration: 一時, the tourist with a map) → ask (中央公園へ行きたいんですが) → greet (choice; etiquette:
+#   answering her Japanese in katakana English; greet_again offers the two others) → wants (the 梅 she saw online; the
+#   map is hard) → route (choice: two ways to say the route, both fine) → route_check (she repeats it: 見えるまで, 曲がる
+#   と) → minutes_q (typed: 公園まで歩いて十五分ぐらいです) → minutes_ok → gate_word (これは日本語で何ですか) → gate_q (typed:
+#   改札です) → gate_thanks → ask_country (typed target: お国はどちらですか; a plainer どこから来ましたか etc. is correct
+#   Japanese and branches to country_plain, where she names the polite phrase, then rejoins at finland) → country |
+#   country_plain → finland (この町にも, 雪野温泉へも) → chat (choice, both fine) → yukino_reply | sauna (家にもホテルにも)
+#   → word_q (typed target: 「ありがとう」はフィンランド語で何ですか; asking for 「こんにちは」 instead branches to
+#   hello_word, then rejoins) → kiitos | hello_word → bye (choice, both fine) → after → end.
+# Grammar: g-wa-go-de-nan (new; gate_word, word_q, kiitos), g-okuni-wa-dochira (new; ask_country, country,
+#   country_plain), g-joshi-mo (new; finland, sauna, yukino_reply). Review: g-to-shizen (route_check: 曲がると、…見える;
+#   directions), g-made-madeni (route_check: 信号が見えるまで、まっすぐ), g-he-de-to (ask: 中央公園へ).
+# Etiquette point: when someone who is learning Japanese asks you in Japanese, switching straight to (katakana)
+#   English can deflate them; answering slowly in simple Japanese is often kinder (hedged; some visitors are glad of
+#   English). The slip's en does not say it is wrong.
+# Reads: none. Flags set: none.
+# validate warnings kept: 一時半, 一時十五分, 十五分 (readings merged so they read as one time and take digits; not
+#   headwords); せる (the causative がっかりさせる in greet's etiquette note); "station slot without away place" (a town
+#   station scene, as day6 and day40).
+# Typed answers in full forms; the engine strips leading fillers and a final ね／よ. A bare はい is in no list.
+id: day62-tourist
+title: 昼・駅で道案内
+review: unreviewed
+start: arrive
+readings:
+  北口: きたぐち
+  観光案内所: かんこうあんないじょ   # one JMdict entry
+  外国人: がいこくじん   # one JMdict entry; 外国＋人 otherwise
+  二つ目: ふたつめ
+  十五分: じゅうごふん
+  一時: いちじ
+  一時半: いちじはん
+  一時十五分: いちじじゅうごふん
+  雪野: ゆきの
+  雪野温泉: ゆきのおんせん
+  北川駅: きたがわえき
+  入口: いりぐち
+  何: なん               # 何ですか／何と言おう: なん (kuromoji reads なに)
+  日本: にほん           # kuromoji defaults to にっぽん
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  曲がる: { id: 1239730, sense: 2 }   # 右に曲がる: "to turn"
+  改札: { id: 1200840, sense: 2 }     # "ticket gate", not "examination of tickets"
+  信号: { id: 1359240, sense: 2 }     # 二つ目の信号: "traffic light"
+  楽しみ: { id: 1207250, sense: 2 }   # 温泉、楽しみです: "looking forward to"
+nodes:
+  arrive:
+    type: line
+    text: 土曜日の昼、一時。美容院の予約は一時半だから、少し早く駅に着いた。改札の前で、外国人の女の人が、地図を見ながら困った顔をしている。
+    source: authored
+    hints:
+      ja: 美容院に行く前に、駅に来ました。外国の女の人が、地図を見て、困っています。
+      note: 「外国人」＝ほかの国の人。「困った顔」＝どうしたらいいか分からない顔。「〜ながら」＝二つのことを同時にする。
+      en: "Saturday, one o'clock. My hair appointment is at half past, so I got to the station a bit early. In front of the ticket gates, a foreign woman is looking at a map with a lost expression."
+    teach: { words: [外国人, 地図, 困る] }
+    next: ask
+
+  ask:
+    type: line
+    speaker: tourist
+    text: あの、すみません。ちょっと、いいですか。中央公園へ行きたいんですが……。
+    source: authored
+    hints:
+      ja: 女の人が、日本語で話しかけてきました。公園に行きたいそうです。
+      note: 「ちょっと、いいですか」＝少し時間をもらえますか。「〜へ行きたいんですが」＝行きたいので、教えてほしい、という気持ち。
+      en: "Excuse me. Do you have a moment? I'd like to go to Chuo Park, but..."
+    teach: { words: [公園], grammar: [g-he-de-to] }
+    next: greet
+
+  # Options 1 and 2 are fine; option 3 is the slip (its en does not give it away).
+  greet:
+    type: choice
+    text: 日本語で話しかけてくれた。何と答えよう。
+    source: authored
+    hints:
+      ja: 女の人は、日本語で聞いています。ゆっくり、やさしい日本語で答えましょう。
+      note: 「話しかける」＝知らない人に、話を始める。相手が日本語を勉強している人なら、ゆっくり、短い文で話すと伝わりやすいです。
+      en: She spoke to me in Japanese. What shall I answer?
+    options:
+      - text: はい、いいですよ。中央公園ですね。
+        en: Yes, of course. Chuo Park, right?
+        next: wants
+      - text: はい。中央公園なら、ここから近いですよ。
+        en: Sure. Chuo Park is close to here.
+        next: wants
+      - text: えっと……ソーリー、イングリッシュ、オーケー？
+        en: Um... sorry, English, OK?
+        next: greet_again
+        etiquette:
+          ja: 相手は日本語で聞いてくれました。日本語を勉強している人は、日本語で話したいことが多いです。すぐに英語に変えると、がっかりさせることがあります。英語がうれしい人もいますが、まずはゆっくり、やさしい日本語で答えると親切です。
+          en: She asked you in Japanese. People learning Japanese often want to use it, and switching straight to English can be a let-down. Some visitors are glad of English, but answering slowly in simple Japanese first is usually the kind thing to do.
+
+  greet_again:
+    type: choice
+    speaker: tourist
+    text: あ……日本語、少し話せます。ゆっくり話してくれたら、分かります。
+    source: authored
+    hints:
+      ja: 女の人は、日本語が少し話せます。ゆっくり話せば、分かります。
+      note: 「〜てくれたら」＝〜てくれれば。「話せる」＝話すことができる。
+      en: "Oh... I can speak a little Japanese. If you speak slowly, I'll understand."
+    teach: { words: [話せる] }
+    options:
+      - text: あ、ごめんなさい。はい、いいですよ。中央公園ですね。
+        en: Oh, sorry. Yes, of course. Chuo Park, right?
+        next: wants
+      - text: すみません。中央公園なら、ここから近いですよ。
+        en: Sorry. Chuo Park is close to here.
+        next: wants
+
+  wants:
+    type: line
+    speaker: tourist
+    text: よかった！ ネットで、中央公園の梅の写真を見ました。でも、この地図、ちょっと分かりにくくて……。
+    source: authored
+    hints:
+      ja: インターネットで、公園の梅の写真を見ました。でも、地図がよく分かりません。
+      note: 「梅」＝一月から三月ごろに咲く、白やピンクの花。「分かりにくい」＝分かるのが難しい（〜にくい）。
+      en: "Great! I saw photos of the plum blossoms at Chuo Park online. But this map is a bit hard to follow..."
+    teach: { words: [梅, 写真] }
+    next: route
+
+  # Both options are fine: the same route, said two ways (と for what you will see, まで for how far).
+  route:
+    type: choice
+    text: 公園までは、北口を出て、まっすぐ行って、二つ目の信号を右だ。歩いて十五分ぐらい。どう説明しよう。
+    source: authored
+    hints:
+      ja: 北口から出て、まっすぐ行きます。二つ目の信号で右に行きます。十五分ぐらい歩きます。
+      note: 「二つ目」＝二番目。「信号」＝道の、赤・青・黄色のライト。道の説明には「〜と、…があります」「〜まで、まっすぐ」をよく使います。
+      en: "To the park: out of the north exit, straight on, and right at the second traffic light. About fifteen minutes on foot. How shall I explain it?"
+    teach: { words: [北口, 信号] }
+    options:
+      - text: 北口を出て、まっすぐ行ってください。二つ目の信号を右に曲がると、左に公園の入口があります。
+        en: Go out of the north exit and straight on. Turn right at the second traffic light and the park entrance is on your left.
+        next: route_check
+      - text: 北口を出て、二つ目の信号まで、まっすぐです。そこを右に曲がると、すぐ左に入口が見えますよ。
+        en: Out of the north exit, it's straight on to the second traffic light. Turn right there and you'll see the entrance just on your left.
+        next: route_check
+
+  route_check:
+    type: line
+    speaker: tourist
+    text: 北口を出て……二つ目の信号が見えるまで、まっすぐ。そこを右に曲がると、左に入口……。はい、分かりました！
+    source: authored
+    hints:
+      ja: 女の人は、道を言い直して、覚えています。
+      note: 「見えるまで」＝見える時まで、ずっと（動詞＋まで）。「曲がると、〜」＝曲がったら、いつも〜がある（道の説明の「と」）。
+      en: "Out of the north exit... straight on until I can see the second traffic light. Turn right there, and the entrance is on the left... OK, got it!"
+    teach: { words: [曲がる, 入口], grammar: [g-made-madeni, g-to-shizen] }
+    next: minutes_q
+
+  # The target: 公園まで歩いて十五分ぐらいです (route showed 十五分). 十五分 alone, with だいたい, かかります, also count.
+  minutes_q:
+    type: input
+    speaker: tourist
+    text: 公園まで、歩いて、どのくらいかかりますか。
+    source: authored
+    hints:
+      ja: 歩いて十五分ぐらいです。「公園まで、歩いて十五分ぐらいです」と答えましょう。
+      note: 「公園まで」＝公園が終わりの場所。「どのくらいかかりますか」＝何分ぐらい必要ですか。
+      en: How long does it take to walk to the park? (About fifteen minutes on foot.)
+    teach: { grammar: [g-dono-kurai] }
+    accept:
+      - prefix: ['', 公園まで, 公園まで、歩いて, 歩いて, ここから, ここから歩いて, ここから公園まで, ここから公園まで歩いて, だいたい, 歩いてだいたい, 公園までだいたい]
+        core: [十五分ぐらいです, 十五分くらいです, 十五分です, 十五分ぐらい, 十五分くらい, 十五分, 十五分ぐらいかかります, 十五分くらいかかります, 十五分かかります, 十五分ほどです, 十五分ほど]
+    next: minutes_ok
+
+  minutes_ok:
+    type: line
+    speaker: tourist
+    text: 十五分ですね。じゃあ、歩いて行きます。今日は天気がいいですから。
+    source: authored
+    hints:
+      ja: 十五分なら、歩いて行きます。今日は晴れています。
+      note: 「〜ですから」＝〜なので（理由）。
+      en: Fifteen minutes, then. I'll walk. The weather's nice today.
+    teach: { words: [天気] }
+    next: gate_word
+
+  gate_word:
+    type: line
+    speaker: tourist
+    text: あ、もう一つ、いいですか。これは、日本語で何ですか。切符を入れて、通る所です。
+    source: authored
+    hints:
+      ja: 女の人は、切符を入れて通る機械の名前を、日本語で知りたいです。
+      note: 「〜は日本語で何ですか」＝日本語では、何と言いますか。「通る」＝向こうへ行く。
+      en: "Oh, one more thing? What is this called in Japanese? The place where you put your ticket in and go through."
+    teach: { words: [切符, 通る], grammar: [g-wa-go-de-nan] }
+    next: gate_q
+
+  # The target: 改札です (改札口, 自動改札 and the copula-less short forms count too).
+  gate_q:
+    type: input
+    text: 毎日通る、あれだ。
+    source: authored
+    hints:
+      ja: 駅で、切符やカードを使って通る所は「改札」です。「改札です」と答えましょう。
+      note: 「改札」＝駅で切符を見せたり、入れたりして通る所。「改札口」とも言います。
+      en: That thing I go through every day. (It's the ticket gate.)
+    accept:
+      - prefix: ['', これは, それは, あれは, 日本語で, 日本語では]
+        core: [改札です, 改札, 改札口です, 改札口, 自動改札です, 自動改札, 改札と言います, 改札って言います, 改札口と言います, 改札口って言います, 自動改札機です]
+    next: gate_thanks
+
+  gate_thanks:
+    type: line
+    speaker: tourist
+    text: 改札……改札。覚えました！ 東京の駅は、改札がとても多かったです。
+    source: authored
+    hints:
+      ja: 女の人は「改札」という言葉を覚えました。東京の駅には、改札がたくさんありました。
+      note: 「覚える」＝忘れないように、頭に入れる。
+      en: "Kaisatsu... kaisatsu. Got it! The stations in Tokyo had so many ticket gates."
+    teach: { words: [改札, 覚える] }
+    next: ask_country
+
+  # The target: お国はどちらですか (どちらからいらっしゃいましたか, ご出身はどちらですか count too). A plainer
+  # どこから来ましたか／国はどこですか is correct Japanese and branches to country_plain, where she names the polite phrase.
+  ask_country:
+    type: input
+    text: 日本語が上手だ。どこの国から来たのか、丁寧に聞いてみよう。
+    source: authored
+    hints:
+      ja: 相手の国を丁寧に聞きます。「お国はどちらですか」と聞きましょう。
+      note: 「お国」＝相手の国の丁寧な言い方。「どちら」＝「どこ」の丁寧な言い方。
+      en: Her Japanese is good. I'll politely ask which country she's from. (Ask which country she's from, politely.)
+    teach: { grammar: [g-okuni-wa-dochira] }
+    accept:
+      - prefix: ['', 日本語、お上手ですね。, 日本語が上手ですね。, 日本語、上手ですね。]
+        core: [お国はどちらですか, お国はどこですか, どちらの国からいらっしゃいましたか, どちらからいらっしゃいましたか, どちらからいらっしゃったんですか, どちらの国の方ですか, ご出身はどちらですか, お国はどちらでしょうか]
+    next: country
+    branches:
+      - accept:
+          - prefix: ['', 日本語、上手ですね。, 日本語が上手ですね。]
+            core: [どこから来ましたか, どこから来たんですか, どこの国から来ましたか, どこの国から来たんですか, 国はどこですか, 国はどちらですか, 出身はどこですか, ご出身はどこですか, どこの国の人ですか, どちらから来ましたか, どこの国の方ですか]
+        next: country_plain
+
+  country:
+    type: line
+    speaker: tourist
+    text: フィンランドです。ヘルシンキから来ました。「お国はどちらですか」と聞かれたのは、初めてです。教科書と同じです！
+    source: authored
+    hints:
+      ja: 女の人は、フィンランドのヘルシンキから来ました。教科書で習った質問を、初めて聞かれました。
+      note: 「聞かれた」＝人に聞かれた（受身）。「教科書」＝勉強に使う本。
+      en: "Finland. I'm from Helsinki. It's the first time anyone's asked me 'O-kuni wa dochira desu ka'. Just like the textbook!"
+    teach: { words: [教科書, 初めて], grammar: [g-okuni-wa-dochira] }
+    next: finland
+
+  country_plain:
+    type: line
+    speaker: tourist
+    text: フィンランドです。ヘルシンキから来ました。あ、教科書には、「お国はどちらですか」と書いてありました。丁寧な言い方ですね。
+    source: authored
+    hints:
+      ja: 女の人は、フィンランドから来ました。教科書では、丁寧に「お国はどちらですか」と聞く、と習いました。
+      note: 「お国はどちらですか」＝「どこから来ましたか」の丁寧な言い方。「書いてありました」＝書かれていました。
+      en: "Finland. I'm from Helsinki. Oh, my textbook had 'O-kuni wa dochira desu ka'. That's the polite way to say it, isn't it."
+    teach: { words: [教科書, 丁寧], grammar: [g-okuni-wa-dochira] }
+    next: finland
+
+  finland:
+    type: line
+    speaker: tourist
+    text: 大学で、日本語を勉強しています。東京と京都に行ってから、この町にも来ました。明日は、雪野温泉へも行きます。
+    source: authored
+    hints:
+      ja: 大学の学生です。東京と京都のあと、この町に来ました。明日は雪野温泉に行きます。
+      note: 「この町にも」＝東京、京都と同じように、この町に（に＋も）。「雪野温泉へも」＝雪野温泉にも（へ＋も、少し硬い言い方）。
+      en: "I study Japanese at university. After Tokyo and Kyoto, I came to this town too. Tomorrow I'm going to Yukino Onsen as well."
+    teach: { words: [大学, 町], grammar: [g-joshi-mo] }
+    next: chat
+
+  # Both options are fine.
+  chat:
+    type: choice
+    text: 何と言おう。
+    source: authored
+    hints:
+      ja: 雪野温泉の話か、フィンランドの話をしましょう。
+      note: 「先週」＝この前の週。「寒くないですか」＝寒いでしょう？と、相手を思って聞く。
+      en: What shall I say?
+    options:
+      - text: 雪野温泉ですか！ 私も先週、行きました。雪がすごくきれいでしたよ。
+        en: Yukino Onsen! I went there last week. The snow was really beautiful.
+        next: yukino_reply
+      - text: フィンランドからですか。日本の冬は、寒くないですか？
+        en: From Finland! Don't you find the Japanese winter cold?
+        next: sauna
+
+  yukino_reply:
+    type: line
+    speaker: tourist
+    text: 本当ですか！ 雪の中の温泉、楽しみです。それから、北川駅でも、乗り換えの写真を撮りたいです。電車が好きなんです。
+    source: authored
+    hints:
+      ja: 雪の温泉に入るのが楽しみです。乗り換えの駅でも、写真を撮りたいです。
+      note: 「楽しみ」＝これからのことを、うれしく待つ気持ち。「北川駅でも」＝温泉だけでなく、北川駅で（で＋も）。
+      en: "Really! I'm looking forward to a hot spring in the snow. And I want to take photos at Kitagawa Station too, where I change trains. I love trains."
+    teach: { words: [楽しみ, 乗り換え], grammar: [g-joshi-mo] }
+    next: word_q
+
+  sauna:
+    type: line
+    speaker: tourist
+    text: ヘルシンキは今、マイナス十度ぐらいです。でも、日本は家の中が寒いです！ フィンランドでは、家にもホテルにも、サウナがありますから。
+    source: authored
+    hints:
+      ja: ヘルシンキは、もっと寒いです。でも、日本の家の中は寒いです。フィンランドでは、どこにもサウナがあります。
+      note: 「家にもホテルにも」＝家にも、ホテルにも、どちらにも（に＋も）。「マイナス十度」＝零度より十度低い。
+      en: "It's about minus ten in Helsinki now. But in Japan it's cold inside the houses! In Finland there are saunas at home and in hotels too."
+    teach: { words: [マイナス, 家], grammar: [g-joshi-mo] }
+    next: word_q
+
+  # The target: 「ありがとう」はフィンランド語で何ですか (何と言いますか, 何て言うんですか too). Asking for 「こんにちは」
+  # instead is a fine question too and branches to hello_word, which then gives ありがとう as well.
+  word_q:
+    type: input
+    text: せっかくだから、フィンランド語を一つ教えてもらおう。「ありがとう」は……。
+    source: authored
+    hints:
+      ja: 「ありがとう」を、フィンランドの言葉で何と言うか聞きます。「『ありがとう』はフィンランド語で何ですか」と聞きましょう。
+      note: 「〜は〜語で何ですか」＝その言葉は、ほかの言語で何と言いますか。「何と言いますか」でもいいです。
+      en: "Since I've got the chance, I'll ask her to teach me a word of Finnish. 'Thank you'... (Ask what 'thank you' is in Finnish.)"
+    accept:
+      - prefix: [ありがとうは, ありがとうって, じゃあ、ありがとうは, あの、ありがとうは]
+        core: [フィンランド語で何ですか, フィンランド語で何と言いますか, フィンランド語で何て言いますか, フィンランド語で何と言うんですか, フィンランド語で何て言うんですか, フィンランド語で何, フィンランド語でどう言いますか, フィンランド語では何ですか, フィンランド語では何と言いますか]
+      - prefix: [フィンランド語で, フィンランド語では]
+        core: [ありがとうは何ですか, ありがとうは何と言いますか, ありがとうは何て言いますか, ありがとうは何て言うんですか, ありがとうはどう言いますか, ありがとうは]
+    next: kiitos
+    branches:
+      - accept:
+          - prefix: [こんにちはは, こんにちはって, じゃあ、こんにちはは]
+            core: [フィンランド語で何ですか, フィンランド語で何と言いますか, フィンランド語で何て言いますか, フィンランド語で何て言うんですか, フィンランド語でどう言いますか]
+          - prefix: [フィンランド語で]
+            core: [こんにちはは何ですか, こんにちはは何と言いますか, こんにちはは何て言いますか]
+        next: hello_word
+
+  kiitos:
+    type: line
+    speaker: tourist
+    text: 「ありがとう」は、フィンランド語で「キートス」です。……道を教えてくれて、本当にキートス！
+    source: authored
+    hints:
+      ja: フィンランドの言葉で、「ありがとう」は「キートス」です。女の人は、道を教えてもらって、うれしいです。
+      note: 「〜てくれて」＝自分のためにしてくれて。「キートス」＝フィンランド語の「ありがとう」。
+      en: "'Thank you' in Finnish is 'kiitos'. ...Thank you so much — kiitos! — for showing me the way!"
+    teach: { words: [教える], grammar: [g-wa-go-de-nan] }
+    next: bye
+
+  hello_word:
+    type: line
+    speaker: tourist
+    text: 「こんにちは」は「モイ」です。短いでしょう？ 「ありがとう」は「キートス」です。……道を教えてくれて、本当にキートス！
+    source: authored
+    hints:
+      ja: フィンランドの言葉で、「こんにちは」は「モイ」、「ありがとう」は「キートス」です。
+      note: 「短い」＝長くない。「〜てくれて」＝自分のためにしてくれて。
+      en: "'Hello' is 'moi'. Short, isn't it? And 'thank you' is 'kiitos'. ...Thank you so much — kiitos! — for showing me the way!"
+    teach: { words: [短い, 教える] }
+    next: bye
+
+  # Both options are fine.
+  bye:
+    type: choice
+    text: 最後に、何と言おう。
+    source: authored
+    hints:
+      ja: 女の人に、さようならの言葉を言いましょう。
+      note: 「楽しんでください」＝楽しい時間をすごしてください。「気をつけて」＝事故などがないように。
+      en: What shall I say to finish?
+    options:
+      - text: キートス！ 梅、楽しんでくださいね。
+        en: Kiitos! Enjoy the plum blossoms.
+        next: after
+      - text: どういたしまして。雪野温泉も、気をつけて行ってきてください。
+        en: You're welcome. Have a safe trip to Yukino Onsen too.
+        next: after
+
+  after:
+    type: line
+    text: 女の人は、手を振って北口へ歩いていった。最近は、駅の観光案内所にも、外国の人が毎日のように来るらしい。時計を見ると、一時十五分。私も、美容院へ急ごう。
+    source: authored
+    hints:
+      ja: 女の人は北口から出ていきました。最近、駅の案内所には、外国の人がたくさん来ます。もうすぐ一時半です。美容院へ急ぎます。
+      note: 「手を振る」＝さようならの時、手を左右に動かす。「観光案内所」＝旅行の人に、町のことを教える所。「〜らしい」＝そう聞いた。「急ぐ」＝早く行く。
+      en: "She waved and walked off towards the north exit. Apparently foreign visitors come to the station's tourist information office almost every day these days. I look at my watch: quarter past one. I'd better hurry to the salon too."
+    teach: { words: [振る, 観光案内所, 急ぐ], grammar: [g-joshi-mo] }
+    next: end
+
+  end:
+    type: end
