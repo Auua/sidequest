@@ -20,3 +20,8 @@ Written by the implementer (Claude, agent D), 2026-12-23. All lines `source: aut
 ## Decisions
 
 (controller's language review)
+
+## Claude review (2026-12-23)
+
+- `bus_choice`: she reaches 雪野駅 before noon (day55-train: 十時四十分), has lunch and a walk, then the 二時半 bus; canon follows.
+Set `review: ai-checked`.
