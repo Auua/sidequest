@@ -11,7 +11,8 @@ Written by the implementer (Claude, agent B), 2026-12-23. Fictional, `source: au
 - Pins: によると merged; 一日 merged and pinned 1576260 s1 "one day" (the 日 pin to nth day would otherwise gloss it as a date); 降りそう → 降る (ふり) like news-day13; 日 nth day.
 - Continuity: Sat 26 Dec; heavy snow in 北日本 from Sun 27 to about Tue 29 Dec, up to 50センチ a day in places; trains and shinkansen may be delayed. Her family's home is not named (canon: a shinkansen ride away); day28-packing can hedge with きっと／たぶん／もしかしたら.
 - Draft change: the travel appeal was moved from 気象庁 to 鉄道会社 (the JMA doesn't give train advice).
-- Native-editor pass: four sentences; 〜にかけて, 〜そうです (appearance) and 〜たり〜たり.
+- Sentence 4 「雪による事故や被害にも、注意が必要です。」 uses the week's news words 事故・被害; kuromoji takes による as one particle (no popup).
+- Native-editor pass: five sentences; 〜にかけて, 〜そうです (appearance) and 〜たり〜たり.
 
 ## Decisions
 
