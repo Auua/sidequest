@@ -1,0 +1,348 @@
+# Day 28, 朝 at home (Sunday 27 December 2026): before going home for the New Year, the player rings 佐藤さん's bell
+# next door to tell her she will be away. All profiles (no partner, no gendered wording).
+# Canon before today: 佐藤さん (older, warm, polite です／ます with 〜ね) next door; day2-parcel (she offered to keep
+# parcels: flag sato_keeps_parcels), day5-sato-burglary (the 空き巣 in 三丁目, window locks), day12-sato-soup (お互い様),
+# day27-sato-mochi (yesterday evening she brought お餅 to the door). The player goes home at the end of the year
+# (return_day 28–31; not read here: the scene names only the day she comes back, 一月三日, the same on every path).
+# Flow: intro (narration: back on 3 Jan; 実家 is a little over three hours by shinkansen) → door (佐藤さん in an apron)
+#   → tell (choice, both fine: thanks for the mochi and a greeting, or just the news) → how_long (typed: どのくらい —
+#   三日まで／一週間ぐらい …) → how_long_ok → travel_q (typed: どのくらいかかる — 三時間ぐらい) → travel_ok (混むでしょうね)
+#   → parcels: sato_keeps_parcels → known (choice: she will keep parcels as promised on day 2; two thank-yous)
+#     | else offer (choice: yes → offer_yes, sets sato_keeps_parcels; no → offer_no) → warn (空き巣 over the holidays,
+#   window locks) → moshi (typed: もし何かあったら、電話してください) → number → memo (she writes her mobile number on a
+#   memo and hands it over) → bye_sato (良いお年を) → bye (choice; etiquette) → last → end.
+# Grammar: new target g-dono-kurai (どのくらい／どのぐらい: how long she is away, how long the trip takes; how_long,
+#   travel_q, and her typed answers). Review: g-deshou (travel_ok 混むでしょうね), g-te-oku (known 預かっておきます).
+#   Optional outline point もし〜たら in moshi (no new note; the existing たら notes are other uses).
+# Etiquette point: あけましておめでとうございます is said from New Year's Day on; before it, the year-end goodbye is
+#   良いお年を（お迎えください）. The slip's en is the literal "Happy New Year!" (what an English speaker would say now).
+# Reads: sato_keeps_parcels (day2-parcel). Flags set: sato_keeps_parcels = true (only on offer → yes).
+# validate warnings kept: 一月三日 (merged so it reads いちがつみっか; not a JMdict headword), the
+#   potentials 過ごせる (how_long_ok hints) and 狙われる (warn note; JMdict lists only 狙う). Furigana is correct.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ. how_long: every realistic length (三日まで,
+#   three days to a week, 年明けまで) is accepted on every path: the scene shows only the day she comes back (一月三日),
+#   and the length depends on return_day (28 → about a week, 31 → three or four days), which is not read here.
+id: day28-sato-away
+title: 朝・佐藤さんに留守を伝える
+review: unreviewed
+start: intro
+readings:
+  一月三日: いちがつみっか
+  三日: みっか
+  年末年始: ねんまつねんし
+  良いお年を: よいおとしを
+  お迎え: おむかえ
+  空き巣: あきす
+  留守: るす
+  一週間: いっしゅうかん
+  お互い様: おたがいさま
+  電話番号: でんわばんごう
+  狙わ: { reading: ねらわ, base: 狙う }   # 狙われやすい: the passive of 狙う
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  空き巣: { id: 1586220, sense: 3 }    # 空き巣に狙われる: "burglary of an empty house", not "empty nest"
+  狙う: { id: 1396590, sense: 2 }      # 留守の家が狙われる: "to be after; to have an eye on"
+  渡す: { id: 1444610, sense: 3 }      # メモを渡す: "to hand over"
+  戻る: { id: 1535880, sense: 2 }      # 三日に戻ります: "to return; to go back"
+  かかる: 1207590                      # 三時間かかる: "to take (time)"
+  鍵: { id: 1260490, sense: 2 }        # 窓の鍵をかける: "lock", not "key"
+  ゆっくり: { id: 1013050, sense: 3 }  # ゆっくりできる: "comfortably", not "slowly"
+  よろしく: 2835139                    # ご家族によろしく: "best regards", not "well, properly"
+nodes:
+  intro:
+    type: line
+    text: 年末年始は、実家に帰る。戻ってくるのは、一月三日。実家までは、新幹線で三時間ちょっとかかる。出かける前に、隣の佐藤さんに伝えておこう。
+    source: authored
+    hints:
+      ja: お正月の休みに、家族の家に帰ります。こちらに戻るのは一月三日です。新幹線で三時間と少しかかります。出発の前に、隣の佐藤さんに知らせます。
+      note: 「実家」＝自分が生まれ育った、親の家。「戻ってくる」＝もとの所へ帰ってくる。「〜ちょっと」＝〜と少し（三時間ちょっと＝三時間と少し）。「伝えておこう」＝前もって伝えよう。
+      en: I'm going home to my parents' over New Year. I'll be back on 3 January. It takes a little over three hours by shinkansen. Before I go, I'll let Mrs Sato next door know.
+    teach: { words: [年末年始, 実家, 新幹線, 伝える], grammar: [g-te-oku] }
+    next: door
+
+  door:
+    type: line
+    speaker: sato
+    text: はーい。あら、{player}さん、おはようございます。日曜日の朝から、どうしたんですか？
+    source: authored
+    hints:
+      ja: チャイムを鳴らすと、エプロン姿の佐藤さんが出てきました。日曜日の朝に、何かありましたか、と聞いています。
+      note: 「はーい」＝呼ばれた時の返事。「どうしたんですか」＝何があったのですか、とやさしく聞く言い方。
+      en: Coming! Oh, good morning. What brings you here on a Sunday morning?
+    next: tell
+
+  # Both options are fine: thanking her again for yesterday's お餅 is a warm touch, not required.
+  tell:
+    type: choice
+    source: authored
+    hints:
+      ja: 佐藤さんに、しばらく家にいないことを伝えましょう。
+      note: 「ご挨拶に来ました」＝あいさつをしに来ました。「お知らせ」＝知らせること。
+      en: Tell Mrs Sato that you will be away for a while.
+    options:
+      - text: おはようございます。昨日はお餅をありがとうございました。実は、年末年始は実家に帰るので、ご挨拶に来ました。
+        en: Good morning. Thank you for the mochi yesterday. Actually, I'm going home to my parents' over New Year, so I came to say goodbye.
+        next: how_long
+      - text: おはようございます。実は、しばらく実家に帰るので、お知らせに来ました。
+        en: Good morning. Actually, I'm going home to my parents' for a while, so I came to let you know.
+        next: how_long
+
+  # The target: どのくらい + the length. Every realistic answer is accepted (see the header): the day she is back
+  # (三日まで, 一月三日に戻ります) or a length from three days to a week. A bare はい, or 長いです, is in no list.
+  how_long:
+    type: input
+    speaker: sato
+    text: あら、そうですか。どのくらい留守にするんですか？
+    source: authored
+    hints:
+      ja: どれだけの間、家にいないのか、佐藤さんが聞いています。戻るのは一月三日ですね。「三日までです」や「一週間ぐらいです」のように答えましょう。
+      note: 「どのくらい」＝どれだけ（時間・長さ・量）を聞く言葉。「どのぐらい」とも言います。「留守にする」＝家にいない。答えは「〜まで」（終わりの日）か「〜ぐらい」（だいたいの長さ）で。
+      en: Oh, I see. How long will you be away?
+    teach: { words: [留守], grammar: [g-dono-kurai] }
+    accept:
+      - prefix: ['', 一月, お正月の, 年明けの, 来年の]
+        core: [三日まで, 三日までです, 三日まで留守にします, 三日まで実家にいます, 三日まで向こうにいます, 三日に戻ります, 三日に帰ってきます, 三日に戻ってきます, 三日には戻ります, 三日には帰ってきます, 三日の日曜日まで, 三日の日曜日までです, 三日の日曜日に戻ります]
+      - prefix: [一週間, 四日, 五日, 六日, 三日間, 四日間, 五日間, 六日間, 三、四日, 四、五日, 五、六日, だいたい一週間, だいたい五日]
+        core: [ぐらい, くらい, ほど, ぐらいです, くらいです, ほどです, です, ぐらい留守にします, くらい留守にします, ほど留守にします, ぐらい実家にいます, ぐらい向こうにいます]
+      - prefix: [一週間ぐらいです。, 一週間くらいです。, 五日ぐらいです。, 四日ぐらいです。, 一週間ぐらい。, 五日ぐらい。]
+        core: [三日に戻ります, 三日に帰ってきます, 一月三日に戻ります, 一月三日に帰ってきます]
+      - 一週間弱
+      - 一週間弱です
+      - 年明けまで
+      - 年明けまでです
+      - お正月が終わるまで
+      - お正月が終わるまでです
+      - お正月の間
+      - お正月の間ずっと
+      - 年末年始の間
+      - 年末年始の間ずっと
+      - 年末年始ずっと
+    next: how_long_ok
+
+  how_long_ok:
+    type: line
+    speaker: sato
+    text: じゃあ、お正月は、ご家族とゆっくりできますね。
+    source: authored
+    hints:
+      ja: お正月は、家族とのんびり過ごせますね、と佐藤さんが言っています。
+      note: 「ゆっくりできる」＝急がないで、のんびり休める。「ご家族」＝相手の家族を丁寧に言う言葉。
+      en: Then you can take it easy with your family over New Year.
+    teach: { words: [お正月, ゆっくり] }
+    next: travel_q
+
+  # どのくらいかかる: the intro said 三時間ちょっと. A bare 遠いです skips the length and is in no list.
+  travel_q:
+    type: input
+    speaker: sato
+    text: ご実家までは、どのくらいかかるんですか？
+    source: authored
+    hints:
+      ja: 実家まで、どれだけ時間がかかるか、佐藤さんが聞いています。新幹線で三時間ちょっとでしたね。「新幹線で三時間ぐらいです」と答えましょう。
+      note: 「どのくらいかかる」＝どれだけの時間（お金）が必要か。答えは「〜時間ぐらい（かかります）」。相手の実家は「ご実家」と言います。
+      en: How long does it take to get to your parents'?
+    teach: { words: [かかる], grammar: [g-dono-kurai] }
+    accept:
+      - prefix: ['', 新幹線で, 新幹線で、, だいたい, 新幹線でだいたい, 新幹線で、だいたい]
+        core: [三時間ぐらい, 三時間くらい, 三時間ほど, 三時間, 三時間ちょっと, 三時間とちょっと, 三時間ぐらいです, 三時間くらいです, 三時間ほどです, 三時間です, 三時間ちょっとです, 三時間とちょっとです, 三時間ぐらいかかります, 三時間くらいかかります, 三時間ほどかかります, 三時間かかります, 三時間ちょっとかかります, 三時間以上かかります, 三時間ちょっとかかるんです, 三時間ぐらいかかるんです, 三時間ぐらいかかる, 三時間少し, 三時間と少し, 三時間と少しです, 三時間と少しかかります, 三時間ちょっとくらい, 三時間ちょっとぐらい, 三時間ちょっとぐらいです, 三時間ちょっとくらいです]
+      - prefix: [遠いです。, 結構遠いんです。, ちょっと遠いんです。]
+        core: [新幹線で三時間ぐらいです, 新幹線で三時間ちょっとです, 新幹線で三時間ぐらいかかります, 三時間ぐらいかかります, 三時間ちょっとかかります]
+    next: travel_ok
+
+  travel_ok:
+    type: line
+    speaker: sato
+    text: 三時間！ 遠いんですね。この時期は、新幹線も混むでしょうね。
+    source: authored
+    hints:
+      ja: 三時間もかかるのは遠いですね。年末は、新幹線にも人が多いだろう、と佐藤さんが言っています。
+      note: 「遠い」＝はなれている。「この時期」＝今ごろ（年末）。「混むでしょうね」＝たぶん混む、という予想（〜でしょう↘）。
+      en: Three hours! That's a long way. The shinkansen must be crowded at this time of year, too.
+    teach: { words: [遠い, 時期, 混む], grammar: [g-deshou] }
+    next: parcels
+
+  # sato_keeps_parcels (day2-parcel): she already offered; else she offers now.
+  parcels:
+    type: branch
+    if: { flag: sato_keeps_parcels }
+    then: known
+    else: offer
+
+  known:
+    type: choice
+    speaker: sato
+    text: 前にもお話ししましたけど、留守の間に荷物が来たら、うちで預かっておきますからね。
+    source: authored
+    hints:
+      ja: 前にも言ったように、いない間に届いた荷物は、佐藤さんの家でもらっておいてくれます。お礼を言いましょう。
+      note: 「留守の間に」＝家にいない時に。「預かっておきます」＝あとで渡すために、持っていてあげます（〜ておく）。
+      en: As I said before, if any parcels come while you're away, I'll keep them for you.
+    teach: { words: [荷物, 預かる] }
+    options:
+      - text: ありがとうございます。助かります。
+        en: Thank you. That's a big help.
+        next: warn
+      - text: すみません。よろしくお願いします。
+        en: Thank you, I appreciate it.
+        next: warn
+
+  offer:
+    type: choice
+    speaker: sato
+    text: 留守の間に荷物が来たら、うちで預かっておきましょうか？
+    source: authored
+    hints:
+      ja: いない間に届いた荷物を、佐藤さんの家でもらっておきましょうか、と言ってくれています。
+      note: 「留守の間に」＝家にいない時に。「預かる」＝人のものを、しばらく持っていてあげる。「〜ましょうか」＝してあげましょうか、という申し出。
+      en: If any parcels come while you're away, shall I keep them for you?
+    teach: { words: [荷物, 預かる] }
+    options:
+      - text: いいんですか？ 助かります。よろしくお願いします。
+        en: Are you sure? That'd be a big help. Thank you.
+        next: offer_yes
+        effects: { flags: { sato_keeps_parcels: true } }
+      - text: ありがとうございます。でも、年末年始は何も届かないようにしてあるので、大丈夫です。
+        en: Thank you. But I've made sure nothing will be delivered over the holidays, so it's fine.
+        next: offer_no
+
+  offer_yes:
+    type: line
+    speaker: sato
+    text: 困った時はお互い様ですよ。
+    source: tatoeba:1142864
+    hints:
+      ja: 困った時は、助け合いましょう、と言っています。
+      note: 「お互い様」＝自分も相手も同じ立場なので、助け合うのは当然だということ。
+      en: We all help each other out when we need it.
+    teach: { words: [お互い様] }
+    next: warn
+
+  offer_no:
+    type: line
+    speaker: sato
+    text: そうですか。でも、何かあったら、遠慮しないで言ってくださいね。
+    source: authored
+    hints:
+      ja: わかりました。でも、困ったことがあったら、気にしないで言ってください、と言っています。
+      note: 「遠慮しないで」＝気をつかわないで。「何かあったら」＝何か困ったことが起きたら。
+      en: All right. But if anything comes up, don't hesitate to tell me.
+    teach: { words: [遠慮] }
+    next: warn
+
+  # Day-5 callback: the 空き巣 in 三丁目 and the window locks.
+  warn:
+    type: line
+    speaker: sato
+    text: それから、年末年始は、留守の家が空き巣に狙われやすいそうですよ。窓の鍵も、忘れずにかけていってくださいね。
+    source: authored
+    hints:
+      ja: お正月の休みは、人がいない家にどろぼうが入りやすいそうです。窓の鍵もかけてから出かけてください、と佐藤さんが言っています。
+      note: 「空き巣」＝人がいない家に入るどろぼう。「狙われやすい」＝ねらわれることが多い（受け身＋やすい）。「忘れずに」＝忘れないで。「かけていく」＝かけてから出かける。
+      en: Also, apparently empty homes are easy targets for burglars over New Year. Don't forget to lock your windows before you go.
+    teach: { words: [空き巣, 狙う, 鍵, 忘れる] }
+    next: moshi
+
+  # もし〜たら (outline review point): she asks what to do if something happens; the player answers with
+  # (もし)何かあったら + a request. A bare はい／大丈夫です is in no list.
+  moshi:
+    type: input
+    speaker: sato
+    text: はい、わかりました。もし留守の間に何かあったら、どうしましょうか。
+    source: authored
+    hints:
+      ja: いない間に何か起きたら、どうすればいいか、佐藤さんが聞いています。「もし何かあったら、電話してください」のように頼みましょう。
+      note: 「もし〜たら」＝そうなった時は、という仮の話。「何かあったら」の「あったら」は「ある」の「たら」の形。頼む時は「〜てください」。
+      en: All right. If anything happens while you're away, what should I do?
+    teach: { words: [もし] }
+    accept:
+      - prefix: ['', もし何かあったら、, 何かあったら、, もし何かあったら, 何かあったら, その時は、, もしもの時は、, 何かあった時は、]
+        core: [電話してください, 連絡してください, 電話をください, 連絡をください, ご連絡ください, 知らせてください, 教えてください, 携帯に電話してください, この番号に電話してください, 私の携帯に電話してください, すぐ電話してください, すぐ連絡してください, 電話してもらえますか, 連絡してもらえますか, 電話していただけますか, 連絡していただけますか, 電話してもらえると助かります, 連絡してもらえると助かります, 電話していただけると助かります, 連絡していただけると助かります, 電話してくれますか, 連絡してくれますか, 携帯に連絡してください, 携帯に電話をください, 電話ください, 連絡ください]
+    next: number
+
+  number:
+    type: line
+    speaker: sato
+    text: わかりました。じゃあ、電話番号を教えてくださいね。
+    source: authored
+    hints:
+      ja: 何かあったら電話するので、番号を教えてください、と言っています。
+      note: 「電話番号」＝電話をかける時の数字。「教えてください」＝知らせてください。
+      en: All right. Then tell me your phone number, would you?
+    teach: { words: [電話番号] }
+    next: memo
+
+  memo:
+    type: line
+    text: 玄関に置いてあったメモに、携帯の番号を書いて、佐藤さんに渡した。これで、安心だ。
+    source: authored
+    hints:
+      ja: メモに自分の携帯電話の番号を書いて、佐藤さんにあげました。もう心配ありません。
+      note: 「渡す」＝手から手へあげる。「安心」＝心配がない気持ち。「置いてあった」＝だれかが置いて、そのままになっていた（〜てある）。
+      en: I wrote my mobile number on a memo pad that was by the door and handed it to Mrs Sato. That's a weight off my mind.
+    teach: { words: [渡す, 安心] }
+    next: bye_sato
+
+  bye_sato:
+    type: line
+    speaker: sato
+    text: 気をつけて、行ってきてくださいね。ちょっと早いけど、良いお年を。
+    source: authored
+    hints:
+      ja: 気をつけて行ってらっしゃい。今年はもう会わないので、少し早いですが、年末のあいさつをします、と佐藤さんが言っています。
+      note: 「良いお年を」＝「良いお年をお迎えください」の短い形。年末、その年にもう会わない人に言うあいさつです。
+      en: Take care on your trip. It's a little early, but have a happy New Year.
+    teach: { words: [良いお年を] }
+    next: bye
+
+  # Option 3 is the etiquette slip: the New Year greeting before New Year. Its en is the literal "Happy New Year!".
+  bye:
+    type: choice
+    source: authored
+    hints:
+      ja: 佐藤さんに、年末のあいさつを返しましょう。
+      note: 年が明ける前は「良いお年を（お迎えください）」。「あけましておめでとうございます」は、一月一日になってから言います。
+      en: Return Mrs Sato's year-end greeting.
+    options:
+      - text: ありがとうございます。佐藤さんも、良いお年をお迎えください。
+        en: Thank you. I hope you have a happy New Year too, Mrs Sato.
+        next: last
+      - text: はい、行ってきます。佐藤さんも、良いお年を。
+        en: Yes, I'll be off. Happy New Year to you too, Mrs Sato.
+        next: last
+      - text: ありがとうございます。あけましておめでとうございます！
+        en: Thank you. Happy New Year!
+        next: bye_again
+        etiquette:
+          ja: 「あけましておめでとうございます」は、新しい年になってから（一月一日から）言うあいさつです。年末に、今年もう会わない人と別れる時は、「良いお年を」や「良いお年をお迎えください」と言うのが普通です。
+          en: あけましておめでとうございます is the greeting once the new year has begun (from 1 January). When you part from someone at the end of the year and won't see them again before it, the usual words are 良いお年を or 良いお年をお迎えください.
+
+  # After the slip: only the two year-end greetings.
+  bye_again:
+    type: choice
+    source: authored
+    hints:
+      ja: 年が明ける前のあいさつで、もう一度返しましょう。
+      note: 年末は「良いお年を」。「あけましておめでとう」は、年が明けてから。
+      en: Answer again with the greeting for before New Year.
+    options:
+      - text: ありがとうございます。佐藤さんも、良いお年をお迎えください。
+        en: Thank you. I hope you have a happy New Year too, Mrs Sato.
+        next: last
+      - text: はい、行ってきます。佐藤さんも、良いお年を。
+        en: Yes, I'll be off. Happy New Year to you too, Mrs Sato.
+        next: last
+
+  last:
+    type: line
+    speaker: sato
+    text: はい、ありがとう。ご家族によろしくね。
+    source: authored
+    hints:
+      ja: ありがとう。あなたの家族にも、よろしく伝えてね、と佐藤さんが言っています。
+      note: 「〜によろしく」＝その人に、私からのあいさつを伝えてください、という言い方。
+      en: Thank you, dear. Give my regards to your family.
+    teach: { words: [よろしく] }
+    next: done
+
+  done:
+    type: end
