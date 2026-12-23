@@ -86,7 +86,7 @@ describe('day58-bank playthrough', () => {
     expect(nodeOf(r)).toBe('items_plain')
     walk(r, ['items_plain', 'items_show'])
     expect(nodeOf(r)).toBe('staff_card')
-    expect(lineText('staff_card')).toContain('はございますが、通帳は')
+    expect(lineText('staff_card')).toContain('はお持ちですが、通帳は')
   })
 
   it('a plain request → ask_plain (かどうか), rejoining at staff_hanko', () => {
