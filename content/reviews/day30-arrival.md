@@ -13,3 +13,10 @@ Written by the implementer (Claude, Opus), 2026-12-23. No Gemini in Build 5; the
 - Probe (real JMdict, /tmp/sidequest-day30-arrival, f-m and m-m): 83/83 after one widening round.
 - validate warnings kept (header comment): merged times, LINE in a hint, potential forms, お受け取り.
 - Length: 25 nodes; 22 teach words across paths (about 17 on one path).
+
+## Claude review (2026-12-23)
+
+- `arrive_bus` (dad_pickup false/unset): she said on day 16 「タクシーで帰るよ」, so she LINEs 母 from the station and takes a taxi (plan ruling 2 said bus; the player's choice wins). Canon and test follow.
+- `dinner_nikujaga`: 「あなたのと、お母さんのと、どっちがおいしいか」 (it was unclear what 母's was compared with).
+- Known: with return_day 28 the opening is the morning of the 29th but the HUD says 夕方 (slot time); left as is.
+Set `review: ai-checked`.

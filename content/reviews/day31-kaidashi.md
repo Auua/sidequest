@@ -13,3 +13,7 @@ Written by the implementer (Claude, Opus), 2026-12-23. No Gemini in Build 5; the
 - Probe (real JMdict, /tmp/sidequest-day31-kaidashi, f-m): 43/43 after one widening round.
 - validate warnings kept (header comment): merged numbers, 作れる, せる.
 - Length: 19 nodes; 22 teach words across paths (about 20 on one path).
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Set `review: ai-checked`.

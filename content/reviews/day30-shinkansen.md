@@ -12,3 +12,7 @@ Written by the implementer (Claude, Opus), 2026-12-23. No Gemini in Build 5; the
 - Probe (real JMdict, /tmp/sidequest-day30-shinkansen, f-m): 122/122 as intended after one widening round.
 - validate warnings kept (header comment): merged times and car number, LINE, 本当は, 会える, せる (etiquette text).
 - Length: 26 nodes; 23 teach words (22 on a 29 path).
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Times check out (一時半 + 40 min = 二時十分; London is 9 h behind in winter: 四時半). Set `review: ai-checked`.

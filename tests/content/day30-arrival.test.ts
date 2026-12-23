@@ -93,7 +93,7 @@ describe('day30-arrival playthrough', () => {
       const r = new QuestRunner(quest, fresh(flags))
       expect(nodeOf(r), JSON.stringify(flags)).toBe('arrive_bus')
     }
-    expect(lineText('arrive_bus')).toContain('バス')
+    expect(lineText('arrive_bus')).toContain('タクシー')
     expect(lineText('arrive_bus')).toContain('三時半')
     expect(lineText('arrive_car')).toContain('父と母')
     expect(lineText('arrive_car')).toContain('三時半')

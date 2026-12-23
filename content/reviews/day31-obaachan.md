@@ -13,3 +13,7 @@ Written by the implementer (Claude, Opus), 2026-12-23. No Gemini in Build 5; the
 - Probe (real JMdict, /tmp/sidequest-day31-obaachan, f-m and m-f): 120/120 after two widening rounds.
 - validate warnings kept (header comment): LINE, いとこ, 送り方, 送れる／書ける.
 - Length: 17 nodes; 19 teach words.
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Set `review: ai-checked`.
