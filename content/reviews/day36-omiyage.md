@@ -11,3 +11,8 @@ Written by the implementer (Claude, Opus, agent C), 2026-12-23. No Gemini in Bui
 - Probe (real JMdict, /tmp/sidequest-day36-omiyage, f-m): 114/115 as intended (flavour 38, suzuki_answer 37, nakamura_ask 40). The one miss: kana なんがはいっているんですか is accepted (an engine behaviour for all-kana input; AUTHORING says なん is not credited before が). Not fixable per quest; reported. Rejected on purpose: クッキーです／クリームです／いちごです (flavour: the label says ゆず); 雪です／ケーキです／お饅頭です (suzuki_answer); ありがとうございます alone, これは何 (casual), これはなにですか (wrong reading) (nakamura_ask).
 - validate warnings kept: 十二個入り, 一月二十日 (merged, not taught).
 - Length: 23 nodes; 18 teach words on every path.
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Set `review: ai-checked`.
+Engine carry-over: kana なんがはいっているんですか is accepted although なん before が is not credited (pre-existing, logged).

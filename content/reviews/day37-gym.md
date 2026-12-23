@@ -11,3 +11,7 @@ Written by the implementer (Claude, Opus, agent C), 2026-12-23. No Gemini in Bui
 - Probe (real JMdict, /tmp/sidequest-day37-gym, f-m): 82/82 as intended after one round (added 使っていいですか／使ってみていいですか). Rejected on purpose: はい, 使います, 使ってください, 入会します, 使ってもかまいません (a statement), 使わないでください, 見学だけします (ask_today); はい, 水です, 会員証です, お金です, タオルと水です, 鍵です, 何もいりません (quiz).
 - validate warnings kept: 黙々と (JMdict has 黙々; not taught), 一月三十一日 and the three prices (merged numbers), 二十分 (duration), 試せる and せる (potential／causative in accepts and options).
 - Length: 23 nodes; 21 teach words in the quest, 17–19 per path.
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Set `review: ai-checked`.

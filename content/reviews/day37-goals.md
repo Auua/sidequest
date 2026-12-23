@@ -10,3 +10,7 @@ Written by the implementer (Claude, Opus, agent C), 2026-12-23. No Gemini in Bui
 - Probe (real JMdict, /tmp/sidequest-day37-goals, f-m): 52/52 as intended after one round (added 〜ことにしたんです and 週一回). Rejected on purpose: はい, いいえ, 特にありません, ジム, ジムに行きました, ジムが好きです, ダイエットです, 毎週ジムに行かないことにしました, ジムに行ってください, ジムに行くことになりました (someone else decided), わかりません.
 - validate warnings kept: 一月五日 (merged date), 十五分 (duration, read じゅうごふん), せる in 終わらせる, 指導係 (merged, gloss).
 - Length: 21 nodes; 18 teach words in the quest, 14–15 per path (one goal line each).
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Set `review: ai-checked`.

@@ -12,3 +12,9 @@ Written by the implementer (Claude, Opus, agent C), 2026-12-23. No Gemini in Bui
 - Probe (real JMdict, /tmp/sidequest-day36-shigoto-hajime, f-m): 123/123 as intended (greet_back 40, hand_out 42, room 41). Rejected on purpose: あけましておめでとう, あけおめ, ことよろ, 今年もよろしく, 良いお年を (greet_back); 配ってください, お配りください, 配ってあげます, わかった (hand_out); 予約してください, 取ってあげます, わかりました, 私がやる (room).
 - validate warnings kept: 一月四日, 令和九年 (merged dates, not taught), せる in 聞かせて.
 - Length: 20 nodes; 19 teach words on every path.
+
+## Claude review (2026-12-23)
+
+- `hand_done`: narration 「配った」 (humble お配りする belongs in speech to 部長, not in her own narration).
+- Kept: a casual あけましておめでとう to 田中先輩 at work is rejected (a senior at the office).
+Set `review: ai-checked`.
