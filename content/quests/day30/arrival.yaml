@@ -1,0 +1,369 @@
+# Day 30, 夕方 at the 実家 (Tuesday 29 December 2026): coming home. No-walk slot (`location: away, away: jikka`).
+# All profiles; the gloves node and 母's reaction have an f-m variant (on f-m the day-20 gloves were ハルト's present).
+# Canon before today: day30-shinkansen (二時十分 arrival; skipped on return_day 28, who arrived on the 28th at 夜の十時四十分,
+#   day28-packing); dad_pickup (day16: true → 父 and 母 wait at the 改札; false／unset → ruling 2: the local bus); she
+#   reaches the house about 三時半 (ruling 2); homecoming_dinner (day28-mama-line: nikujaga | nabe); gift_item on
+#   non-f-m profiles = the gloves for 母 (day 20: leather 黒い革 | wool 灰色の毛糸, スマホ対応; unset → leather, as day 25);
+#   uchi/soto (day3-family-line: 母 is お母さん inside the family); 父 speaks stiff です／ます (day 16); おばあちゃん is 父's
+#   mother and lives with them (ruling 3); 母 cooks 肉じゃが (she teased about whose is better) or 鍋 (day 28).
+# Ruling 1: return_day 28 opens with open_28 (the late arrival last night; the scene is the morning of the 29th: she
+#   meets おばあちゃん, who was asleep when she got in). Every other value and unset: pickup per dad_pickup → door.
+# Flow: rd_28 → open_28 | pickup → arrive_car | arrive_bus → door → greet (typed: おかえり。→ ただいま) → tadaima (年に二回)
+#   → oba_q (typed: 週に三回ぐらい作っている; "hardly ever" → oba_worry) → oba_reply | oba_worry → omiyage (choice; etiquette)
+#   → omiyage_again → omiyage_thanks → gift (gift_item) → gloves_leather | gloves_wool → mama_gloves → dad (choice, both
+#   fine) → dad_ok → dinner (homecoming_dinner) → dinner_nikujaga | dinner_nabe → close → end.
+# Grammar: new target g-kikan-ni-kaisuu (tadaima: 年に二回; oba_q's typed 週に〜回). Review: g-uchi-soto-family (the
+#   omiyage etiquette; 母 called お母さん in the family), g-te-kuru-iku (帰ってきた).
+# Etiquette point (uchi/soto): つまらないものですが is the polite set phrase for a gift to people outside the family; said
+#   to your own family it sounds stand-offish, like a guest (hedged: some say it as a joke). The slip's en is literal.
+# Reads: return_day, dad_pickup, gift_item, homecoming_dinner. Flags set: none.
+# Typed answers in full forms (作っている); the engine strips fillers, a final ね／よ and expands 作ってる. A bare 久しぶり
+#   does not answer おかえり with the drilled ただいま and is in no list.
+# validate warnings kept: merged times (十時四十分, 三時半: pinned readings), "LINE" in a hint, and the potential forms
+#   会える／作れる／座れる and お受け取り (kuromoji merges; furigana right). None is a teach word.
+id: day30-arrival
+title: 夕方・実家に着く
+review: ai-checked
+start: rd_28
+readings:
+  十時四十分: じゅうじよんじゅっぷん
+  二時十分: にじじゅっぷん
+  三時半: さんじはん
+  十二時: じゅうにじ
+  肉じゃが: にくじゃが
+  今晩: こんばん
+  お正月: おしょうがつ
+  お盆: おぼん
+  お土産: おみやげ
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  改札: { id: 1200840, sense: 2 }     # 改札を出る: "ticket gate", as in day16-family-tickets
+  鍋: { id: 1459720, sense: 2 }       # 今晩は鍋: "hot pot" (the dish), as in day28-mama-line
+  お土産: { id: 1002500, sense: 1 }   # the merged お土産 (kuromoji splits お／土産)
+  向こう: { id: 1277140, sense: 3 }   # 向こうでは: "there (where she lives)", not "the other side"
+nodes:
+  # Ruling 1: return_day 28 arrived last night; this plays the morning of the 29th.
+  rd_28:
+    type: branch
+    if: { flag: return_day, equals: 28 }
+    then: open_28
+    else: pickup
+
+  open_28:
+    type: line
+    text: 昨日の夜、十時四十分に駅に着いた。家に着いたのは十二時近くで、おばあちゃんはもう寝ていた。今朝、起きて台所に行くと、おばあちゃんがお茶をいれていた。
+    source: authored
+    hints:
+      ja: 昨日は夜遅く、十時四十分に駅に着きました。家に着いた時、おばあちゃんはもう寝ていて、会えませんでした。今朝、台所でおばあちゃんに会いました。
+      note: 「〜近く」＝もう少しで〜。「十二時近く」＝十二時の少し前。「お茶をいれる」＝お茶を作る。「〜と」＝〜したら、そこで（見つけたこと）。
+      en: Last night I got to the station at 10:40. By the time I reached the house it was nearly midnight, and Grandma was already asleep. This morning I got up, went into the kitchen, and found Grandma making tea.
+    teach: { words: [台所] }
+    next: greet
+
+  # Ruling 2: with dad_pickup 父 and 母 wait at the 改札 and drive her; false or unset: the local bus. Home about 三時半.
+  pickup:
+    type: branch
+    if: { flag: dad_pickup, equals: true }
+    then: arrive_car
+    else: arrive_bus
+
+  arrive_car:
+    type: line
+    text: 改札を出ると、父と母が待っていてくれた。父の車で家に向かって、三時半ごろ、家に着いた。
+    source: authored
+    hints:
+      ja: 駅の改札の外で、父と母が待っていました。父が運転する車に乗って、三時半ぐらいに実家に着きました。
+      note: 「改札」＝駅で切符を見せたり、カードをタッチしたりして通る所。「改札を出る」＝改札から外に出る（出る所に「を」）。「〜に向かう」＝〜のほうへ行く。
+      en: When I came out of the ticket gates, Dad and Mum were there waiting for me. We drove home in Dad's car and got to the house at about half past three.
+    teach: { words: [改札], grammar: [g-ni-noru-wo-oriru] }
+    next: door
+
+  arrive_bus:
+    type: line
+    text: 改札を出て、母に「着いたよ」とLINEを送ってから、駅前でタクシーに乗った。窓の外は、知っている景色ばかりだ。三時半ごろ、家に着いた。
+    source: authored
+    hints:
+      ja: 駅の改札から出て、母に連絡してから、駅の前でタクシーに乗りました。外に見えるのは、よく知っている町の様子です。三時半ぐらいに実家に着きました。
+      note: 「改札」＝駅で切符を見せたり、カードをタッチしたりして通る所。「〜に乗る」＝乗り物の中に入る（「タクシーに乗る」）。「景色」＝外に見える様子。「〜ばかり」＝〜だけ、全部〜。
+      en: I came out of the ticket gates, sent Mum a LINE saying I'd arrived, and took a taxi from in front of the station. Everything outside the window is scenery I know. I got to the house at about half past three.
+    teach: { words: [改札], grammar: [g-ni-noru-wo-oriru] }
+    next: door
+
+  door:
+    type: line
+    text: 玄関を開けると、奥からおばあちゃんが出てきた。
+    source: authored
+    hints:
+      ja: 家の入り口の戸を開けたら、家の中のほうから、おばあちゃんが来ました。
+      note: 「玄関」＝家の入り口。くつをぬぐ所。「奥」＝中のほう、入り口から遠い所。「出てくる」＝中から、こちらへ来る。
+      en: I opened the front door, and Grandma came out from inside.
+    teach: { words: [玄関] }
+    next: greet
+
+  # おかえり → ただいま (the drilled reply). 帰ってきたよ also answers it; a bare 久しぶり does not (in no list).
+  greet:
+    type: input
+    speaker: obaachan
+    text: おかえり。
+    source: tatoeba:9997290
+    hints:
+      ja: おばあちゃんが「帰ってきたね」とむかえてくれました。家に帰った人のあいさつで答えましょう。「ただいま」です。
+      note: 家に帰った人は「ただいま」、家にいる人は「おかえり（なさい）」と言います。実家に帰った時も、家族には「ただいま」です。
+      en: Welcome home.
+    accept:
+      - prefix: ['', おばあちゃん、, ばあちゃん、]
+        core: [ただいま, ただいま帰りました, ただいま戻りました, ただいま帰った, 帰りました, ただいま、寒かった, ただいま、ばあちゃん, ただいま、おばあちゃん, ただいま。久しぶり, ただいま、久しぶり, ただいま。元気だった？, ただいま、元気だった？, 帰ってきたよ, 帰ったよ, ただいま、帰ってきたよ]
+    next: tadaima
+
+  tadaima:
+    type: line
+    text: 「ただいま」を言うのは、夏のお盆以来だ。実家に帰るのは、年に二回。お盆とお正月だけだ。
+    source: authored
+    hints:
+      ja: この家で「ただいま」と言うのは、夏から久しぶりです。実家には、一年に二回だけ帰ります。夏のお盆と、お正月です。
+      note: 「ただいま」＝家に帰った時のあいさつ。「〜以来」＝〜の時から今まで。「年に二回」＝一年の間に二回（期間＋に＋回数）。「お盆」＝夏（八月）に、家族が集まる時期。
+      en: The last time I said "I'm home" here was at Obon in the summer. I come home twice a year, Obon and New Year, that's all.
+    teach: { words: [ただいま, お盆, お正月], grammar: [g-kikan-ni-kaisuu] }
+    next: oba_q
+
+  # How often she cooks: 週に〜回 (the target), 毎日, 時々 → oba_reply; hardly ever → oba_worry.
+  oba_q:
+    type: input
+    speaker: obaachan
+    text: 寒かったでしょう。向こうでは、ちゃんとご飯を作っているの？
+    source: authored
+    hints:
+      ja: おばあちゃんは、一人で住んでいるあなたが、自分でご飯を作っているか心配しています。一週間に何回作るか、「週に三回ぐらい」のように答えましょう。
+      note: 「向こう」＝あちら。ここでは、あなたが住んでいる町。どのくらいよくするかは「期間＋に＋回数」で言います（週に三回、一日に一回）。「ちゃんと」＝しっかり、きちんと。
+      en: You must be cold. Are you cooking properly for yourself over there?
+    teach: { words: [向こう] }
+    # Frequency answers: 週に／一週間に／週 × 一回…七回 (and 二、三回 etc.) × ぐらい／くらい × 作っている.
+    accept:
+      - prefix: ['', うん、, 一応、, まあ、, だいたい, うん、寒かった。, 寒かったよ。]
+        core: [週に一回, 週に一回作っている, 週に一回は作っている, 週に一回ぐらい, 週に一回ぐらい作っている, 週に一回ぐらいは作っている, 週に一回くらい, 週に一回くらい作っている, 週に一回くらいは作っている, 週に二回, 週に二回作っている, 週に二回は作っている, 週に二回ぐらい, 週に二回ぐらい作っている, 週に二回ぐらいは作っている, 週に二回くらい, 週に二回くらい作っている, 週に二回くらいは作っている, 週に三回, 週に三回作っている, 週に三回は作っている, 週に三回ぐらい, 週に三回ぐらい作っている, 週に三回ぐらいは作っている, 週に三回くらい, 週に三回くらい作っている, 週に三回くらいは作っている, 週に四回, 週に四回作っている, 週に四回は作っている, 週に四回ぐらい, 週に四回ぐらい作っている, 週に四回ぐらいは作っている, 週に四回くらい, 週に四回くらい作っている, 週に四回くらいは作っている, 週に五回, 週に五回作っている, 週に五回は作っている, 週に五回ぐらい, 週に五回ぐらい作っている, 週に五回ぐらいは作っている, 週に五回くらい, 週に五回くらい作っている, 週に五回くらいは作っている, 週に六回, 週に六回作っている, 週に六回は作っている, 週に六回ぐらい, 週に六回ぐらい作っている, 週に六回ぐらいは作っている, 週に六回くらい, 週に六回くらい作っている, 週に六回くらいは作っている, 週に七回, 週に七回作っている, 週に七回は作っている, 週に七回ぐらい, 週に七回ぐらい作っている, 週に七回ぐらいは作っている, 週に七回くらい, 週に七回くらい作っている, 週に七回くらいは作っている, 週に二、三回, 週に二、三回作っている, 週に二、三回は作っている, 週に二、三回ぐらい, 週に二、三回ぐらい作っている, 週に二、三回ぐらいは作っている, 週に二、三回くらい, 週に二、三回くらい作っている, 週に二、三回くらいは作っている, 週に三、四回, 週に三、四回作っている, 週に三、四回は作っている, 週に三、四回ぐらい, 週に三、四回ぐらい作っている, 週に三、四回ぐらいは作っている, 週に三、四回くらい, 週に三、四回くらい作っている, 週に三、四回くらいは作っている, 週に四、五回, 週に四、五回作っている, 週に四、五回は作っている, 週に四、五回ぐらい, 週に四、五回ぐらい作っている, 週に四、五回ぐらいは作っている, 週に四、五回くらい, 週に四、五回くらい作っている, 週に四、五回くらいは作っている, 一週間に一回, 一週間に一回作っている, 一週間に一回は作っている, 一週間に一回ぐらい, 一週間に一回ぐらい作っている, 一週間に一回ぐらいは作っている, 一週間に一回くらい, 一週間に一回くらい作っている, 一週間に一回くらいは作っている, 一週間に二回, 一週間に二回作っている, 一週間に二回は作っている, 一週間に二回ぐらい, 一週間に二回ぐらい作っている, 一週間に二回ぐらいは作っている, 一週間に二回くらい, 一週間に二回くらい作っている, 一週間に二回くらいは作っている, 一週間に三回, 一週間に三回作っている, 一週間に三回は作っている, 一週間に三回ぐらい, 一週間に三回ぐらい作っている, 一週間に三回ぐらいは作っている, 一週間に三回くらい, 一週間に三回くらい作っている, 一週間に三回くらいは作っている, 一週間に四回, 一週間に四回作っている, 一週間に四回は作っている, 一週間に四回ぐらい, 一週間に四回ぐらい作っている, 一週間に四回ぐらいは作っている, 一週間に四回くらい, 一週間に四回くらい作っている, 一週間に四回くらいは作っている, 一週間に五回, 一週間に五回作っている, 一週間に五回は作っている, 一週間に五回ぐらい, 一週間に五回ぐらい作っている, 一週間に五回ぐらいは作っている, 一週間に五回くらい, 一週間に五回くらい作っている, 一週間に五回くらいは作っている, 一週間に六回, 一週間に六回作っている, 一週間に六回は作っている, 一週間に六回ぐらい, 一週間に六回ぐらい作っている, 一週間に六回ぐらいは作っている, 一週間に六回くらい, 一週間に六回くらい作っている, 一週間に六回くらいは作っている, 一週間に七回, 一週間に七回作っている, 一週間に七回は作っている, 一週間に七回ぐらい, 一週間に七回ぐらい作っている, 一週間に七回ぐらいは作っている, 一週間に七回くらい, 一週間に七回くらい作っている, 一週間に七回くらいは作っている, 一週間に二、三回, 一週間に二、三回作っている, 一週間に二、三回は作っている, 一週間に二、三回ぐらい, 一週間に二、三回ぐらい作っている, 一週間に二、三回ぐらいは作っている, 一週間に二、三回くらい, 一週間に二、三回くらい作っている, 一週間に二、三回くらいは作っている, 一週間に三、四回, 一週間に三、四回作っている, 一週間に三、四回は作っている, 一週間に三、四回ぐらい, 一週間に三、四回ぐらい作っている, 一週間に三、四回ぐらいは作っている, 一週間に三、四回くらい, 一週間に三、四回くらい作っている, 一週間に三、四回くらいは作っている, 一週間に四、五回, 一週間に四、五回作っている, 一週間に四、五回は作っている, 一週間に四、五回ぐらい, 一週間に四、五回ぐらい作っている, 一週間に四、五回ぐらいは作っている, 一週間に四、五回くらい, 一週間に四、五回くらい作っている, 一週間に四、五回くらいは作っている, 週一回, 週一回作っている, 週一回は作っている, 週一回ぐらい, 週一回ぐらい作っている, 週一回ぐらいは作っている, 週一回くらい, 週一回くらい作っている, 週一回くらいは作っている, 週二回, 週二回作っている, 週二回は作っている, 週二回ぐらい, 週二回ぐらい作っている, 週二回ぐらいは作っている, 週二回くらい, 週二回くらい作っている, 週二回くらいは作っている, 週三回, 週三回作っている, 週三回は作っている, 週三回ぐらい, 週三回ぐらい作っている, 週三回ぐらいは作っている, 週三回くらい, 週三回くらい作っている, 週三回くらいは作っている, 週四回, 週四回作っている, 週四回は作っている, 週四回ぐらい, 週四回ぐらい作っている, 週四回ぐらいは作っている, 週四回くらい, 週四回くらい作っている, 週四回くらいは作っている, 週五回, 週五回作っている, 週五回は作っている, 週五回ぐらい, 週五回ぐらい作っている, 週五回ぐらいは作っている, 週五回くらい, 週五回くらい作っている, 週五回くらいは作っている, 週六回, 週六回作っている, 週六回は作っている, 週六回ぐらい, 週六回ぐらい作っている, 週六回ぐらいは作っている, 週六回くらい, 週六回くらい作っている, 週六回くらいは作っている, 週七回, 週七回作っている, 週七回は作っている, 週七回ぐらい, 週七回ぐらい作っている, 週七回ぐらいは作っている, 週七回くらい, 週七回くらい作っている, 週七回くらいは作っている, 週二、三回, 週二、三回作っている, 週二、三回は作っている, 週二、三回ぐらい, 週二、三回ぐらい作っている, 週二、三回ぐらいは作っている, 週二、三回くらい, 週二、三回くらい作っている, 週二、三回くらいは作っている, 週三、四回, 週三、四回作っている, 週三、四回は作っている, 週三、四回ぐらい, 週三、四回ぐらい作っている, 週三、四回ぐらいは作っている, 週三、四回くらい, 週三、四回くらい作っている, 週三、四回くらいは作っている, 週四、五回, 週四、五回作っている, 週四、五回は作っている, 週四、五回ぐらい, 週四、五回ぐらい作っている, 週四、五回ぐらいは作っている, 週四、五回くらい, 週四、五回くらい作っている, 週四、五回くらいは作っている]
+      - prefix: ['', うん、, 一応、, まあ、, うん、寒かった。, 寒かったよ。]
+        core: [毎日, 毎日作っている, ほとんど毎日, ほとんど毎日作っている, 一日に一回は作っている, 夜だけ作っている, 晩ご飯は作っている, 時々, 時々作っている, 時々作るよ, 週末だけ, 週末は作っている, 休みの日は作っている, 作っている, 作っているよ, ちゃんと作っている]
+    next: oba_reply
+    branches:
+      - accept:
+          - prefix: ['', うーん、, 実は, それが、, ごめん、]
+            core: [あまり, あんまり, あまり作っていない, あんまり作っていない, 作っていない, 全然作っていない, ほとんど作っていない, 最近はあまり作っていない, 忙しくてあまり作れない, 忙しくて作れない, 週に一回も作っていない, 月に一回ぐらい, 月に二回ぐらい, ほとんどコンビニ, コンビニが多い, 外食が多い]
+        next: oba_worry
+
+  oba_reply:
+    type: line
+    speaker: obaachan
+    text: そう、えらいねえ。おばあちゃんは若い頃、毎日、家族八人分のご飯を作っていたのよ。
+    source: authored
+    hints:
+      ja: よくやっているね、とほめてくれました。おばあちゃんが若かった時は、毎日、八人の家族のご飯を作っていました。
+      note: 「えらい」＝よくできた、とほめる言葉。「若い頃」＝若かった時。「八人分」＝八人が食べる量。
+      en: Is that so? Good for you. When I was young, I cooked for a family of eight every day.
+    teach: { words: [えらい] }
+    next: omiyage
+
+  oba_worry:
+    type: line
+    speaker: obaachan
+    text: あらあら。忙しいのはわかるけど、ちゃんと食べないとだめよ。こっちにいる間に、たくさん食べていきなさい。
+    source: authored
+    hints:
+      ja: まあ、と心配しています。忙しいのはわかりますが、しっかり食べなければいけません。実家にいるあいだに、たくさん食べてね、と言っています。
+      note: 「あらあら」＝驚いたり心配したりする時の声（年上の女性がよく使う）。「〜ないとだめ」＝〜しなければいけない。「〜間に」＝〜しているあいだに。「食べていきなさい」＝ここで食べてから行きなさい。
+      en: Oh dear. I know you're busy, but you have to eat properly. While you're here, eat plenty before you go back.
+    teach: { words: [忙しい] }
+    next: omiyage
+
+  # Etiquette point (uchi/soto, hedged): the outsiders' set phrase to your own family. The slip's en is literal.
+  omiyage:
+    type: choice
+    text: 居間に、父と母も来た。スーツケースから紙袋を出す。家族にお土産を渡そう。
+    source: authored
+    hints:
+      ja: 家族がみんな、部屋に集まりました。かばんから、買ってきたお菓子を出します。家族に渡す時、何と言いますか。
+      note: 「居間」＝家族がいっしょに過ごす部屋。「お土産」＝旅行先や帰る時に、人に買っていくもの。家族の中（うち）と、家族の外（そと）では、言い方が変わります。
+      en: Dad and Mum come into the living room too. I take a paper bag out of my suitcase. Time to give the family their souvenir.
+    teach: { words: [居間, お土産] }
+    options:
+      - text: はい、これ、お土産。駅で買ったお菓子。みんなで食べて。
+        en: Here, a souvenir. Some sweets I bought at the station. Have them together.
+        next: omiyage_thanks
+      - text: つまらないものですが、どうぞお受け取りください。
+        en: It's only a small thing, but please accept it.
+        next: omiyage_again
+        etiquette:
+          ja: 「つまらないものですが」は、家族の外の人（近所の人や会社の人）にものを渡す時の、ていねいな決まり文句です。自分の家族に言うと、お客さんのように聞こえて、少し他人行儀です（冗談で言う人もいます）。家族には「はい、お土産」「みんなで食べて」くらいで十分です。
+          en: つまらないものですが is the polite set phrase for giving something to people outside the family (neighbours, colleagues). Said to your own family it sounds like a guest talking and a little stand-offish (some say it as a joke). To family, はい、お土産 or みんなで食べて is plenty.
+      - text: お土産、買ってきたよ。おばあちゃん、甘いもの好きでしょ？
+        en: I brought a souvenir. Grandma, you like sweet things, don't you?
+        next: omiyage_thanks
+
+  omiyage_again:
+    type: choice
+    text: 家族には、どう渡そうか。
+    source: authored
+    hints:
+      ja: 家族なので、いつものくだけた言い方で渡しましょう。
+      note: 家族の中（うち）では、ていねいすぎる決まり文句はいりません。「はい、お土産」「〜買ってきたよ」で十分です。
+      en: How shall I hand it to my family?
+    options:
+      - text: はい、これ、お土産。駅で買ったお菓子。みんなで食べて。
+        en: Here, a souvenir. Some sweets I bought at the station. Have them together.
+        next: omiyage_thanks
+      - text: お土産、買ってきたよ。おばあちゃん、甘いもの好きでしょ？
+        en: I brought a souvenir. Grandma, you like sweet things, don't you?
+        next: omiyage_thanks
+
+  omiyage_thanks:
+    type: line
+    speaker: mama
+    text: わあ、ありがとう。お土産なんて、気をつかわなくていいのに。じゃあ、お茶にしようか。
+    source: authored
+    hints:
+      ja: 母はうれしそうです。お土産を買わなくてもよかったのに、と言いながら、お茶をいれましょう、と言っています。
+      note: 「気をつかう」＝相手のことを考えて、いろいろする。「〜なくていいのに」＝しなくてもよかったのに（でも、うれしい）。「お茶にする」＝お茶を飲んで休む。
+      en: Oh, thank you! You didn't have to bring anything. Well then, shall we have some tea?
+    teach: { words: [お土産] }
+    next: gift
+
+  # gift_item (day 20): on profiles other than f-m, the gloves for 母; unset → leather (as day 25). On f-m the gloves
+  # were ハルト's present, so both nodes show the f-m variant (tea in the こたつ) instead.
+  gift:
+    type: branch
+    if: { flag: gift_item, equals: wool }
+    then: gloves_wool
+    else: gloves_leather
+
+  gloves_leather:
+    type: line
+    text: それから、お母さんにはこれ。黒い革の手袋だ。母は冬になると、いつも手が冷たいと言っている。
+    source: authored
+    hints:
+      ja: 母には、もう一つプレゼントがあります。黒い革でできた手袋です。母は冬、いつも手が冷たいと言うからです。
+      note: 家族の中なので、母に向かっては「お母さん」と呼びます。「革」＝動物の皮から作った材料。「手袋」＝手にはめる、冬の防寒具。「〜と言っている」＝いつもそう言う。
+      en: And this one's for Mum, black leather gloves. Every winter she says her hands are always cold.
+    teach: { words: [革, 手袋], grammar: [g-uchi-soto-family] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 母がお茶をいれてくれた。家族みんなでこたつに入って、一年の話をした。
+        hints:
+          ja: 母がお茶を作ってくれました。家族みんなで、テーブルの下が暖かい「こたつ」に入って、今年のことを話しました。
+          note: 「こたつ」＝テーブルの下にヒーターがついていて、布団をかけた、冬の家具。「お茶をいれる」＝お茶を作る。
+          en: Mum made us tea. We all sat with our legs under the kotatsu and talked about the year.
+        teach: { words: [こたつ] }
+    next: mama_gloves
+
+  gloves_wool:
+    type: line
+    text: それから、お母さんにはこれ。灰色の毛糸の手袋だ。スマホも使える。母は冬になると、いつも手が冷たいと言っている。
+    source: authored
+    hints:
+      ja: 母には、もう一つプレゼントがあります。灰色の毛糸の手袋で、はめたままスマホが使えます。母は冬、いつも手が冷たいと言うからです。
+      note: 家族の中なので、母に向かっては「お母さん」と呼びます。「毛糸」＝セーターなどを編む糸。「手袋」＝手にはめる、冬の防寒具。「〜と言っている」＝いつもそう言う。
+      en: And this one's for Mum, grey knitted gloves. You can use a phone with them on. Every winter she says her hands are always cold.
+    teach: { words: [毛糸, 手袋], grammar: [g-uchi-soto-family] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 母がお茶をいれてくれた。家族みんなでこたつに入って、一年の話をした。
+        hints:
+          ja: 母がお茶を作ってくれました。家族みんなで、テーブルの下が暖かい「こたつ」に入って、今年のことを話しました。
+          note: 「こたつ」＝テーブルの下にヒーターがついていて、布団をかけた、冬の家具。「お茶をいれる」＝お茶を作る。
+          en: Mum made us tea. We all sat with our legs under the kotatsu and talked about the year.
+        teach: { words: [こたつ] }
+    next: mama_gloves
+
+  mama_gloves:
+    type: line
+    speaker: mama
+    text: えっ、お母さんに？ うれしい！ ちゃんと覚えていてくれたのね。大事に使うね。
+    source: authored
+    hints:
+      ja: 母は、自分へのプレゼントだと知って、とても喜んでいます。手が冷たいという話を覚えていてくれて、うれしいと言っています。
+      note: 母親は子どもに、自分のことを「お母さん」と言います。「覚えていてくれた」＝忘れないでいてくれた。「大事に」＝ていねいに、大切に。
+      en: What, for me? I'm so happy! You remembered. I'll take good care of them.
+    teach: { words: [大事] }
+    variants:
+      - when: { player: female, partner: male }
+        text: このこたつ、今年、新しくしたのよ。暖かいでしょ？ おばあちゃんが一番喜んでるの。
+        hints:
+          ja: このこたつは今年買いかえました。暖かいですね。おばあちゃんがいちばんうれしそうです、と母が言っています。
+          note: 「新しくする」＝新しいものにかえる。「〜でしょ？」＝そうですよね、と確かめる話し言葉。「喜ぶ」＝うれしく思う。
+          en: We got a new kotatsu this year. Lovely and warm, isn't it? Grandma's the happiest of all about it.
+        teach: { words: [喜ぶ] }
+    next: dad
+
+  # Both are fine. 父 speaks stiff です／ます even at home (day 16).
+  dad:
+    type: choice
+    speaker: chichi
+    text: 長旅、お疲れ様でした。電車は混んでいましたか。
+    source: authored
+    hints:
+      ja: 父は、長い時間電車に乗って疲れたでしょう、と言って、電車が混んでいたか聞いています。
+      note: 「長旅」＝長い時間の旅行・移動。「お疲れ様でした」＝がんばった人へのあいさつ。父は家族にも「です・ます」で話します。
+      en: Thank you for making the long trip. Was the train crowded?
+    teach: { words: [混む] }
+    options:
+      - text: うん、すごく混んでた。でも、指定席だったから座れたよ。
+        en: Yeah, really packed. But I had a reserved seat, so I could sit down.
+        next: dad_ok
+      - text: ホームは人でいっぱいだったけど、中は大丈夫だったよ。
+        en: The platform was packed, but it was fine on board.
+        next: dad_ok
+
+  dad_ok:
+    type: line
+    speaker: chichi
+    text: そうですか。それはよかったです。今日は、ゆっくり休んでください。
+    source: authored
+    hints:
+      ja: よかった、と父は言いました。今日は何もしないで、休んでね、という意味です。
+      note: 「そうですか（↘）」＝わかりました、という気持ちの返事。「ゆっくり休む」＝急がないで、のんびり休む。
+      en: I see. That's good. Take it easy today.
+    next: dinner
+
+  # homecoming_dinner (day28-mama-line): nikujaga | nabe; unset → nabe (dinner for everyone).
+  dinner:
+    type: branch
+    if: { flag: homecoming_dinner, equals: nikujaga }
+    then: dinner_nikujaga
+    else: dinner_nabe
+
+  dinner_nikujaga:
+    type: line
+    speaker: mama
+    text: 今晩は、約束の肉じゃがよ。あなたのと、お母さんのと、どっちがおいしいか、ちゃんと比べてね。
+    source: authored
+    hints:
+      ja: 今日の晩ご飯は、LINEで約束した肉じゃがです。あなたが作る肉じゃがと、母の肉じゃがと、どちらがおいしいか比べてね、と冗談っぽく言っています。
+      note: 「今晩」＝今日の夜。「約束の〜」＝約束した〜。「お母さんの」＝お母さんの（肉じゃが）。「比べる」＝二つを見て、ちがいを考える。
+      en: Tonight it's the nikujaga I promised. Tell me honestly whose is better, yours or mine.
+    teach: { words: [今晩, 肉じゃが] }
+    next: close
+
+  dinner_nabe:
+    type: line
+    speaker: mama
+    text: 今晩は鍋よ。外は寒いから、みんなで温まろうね。
+    source: authored
+    hints:
+      ja: 今日の晩ご飯は、大きななべで作る料理（鍋）です。寒いので、家族みんなで食べて体を暖かくしましょう、と言っています。
+      note: 「今晩」＝今日の夜。「鍋」＝テーブルの真ん中で、なべに野菜や肉を入れて煮ながら食べる料理。「温まる」＝体が暖かくなる。
+      en: Tonight it's hot pot. It's cold out, so let's all warm up.
+    teach: { words: [今晩, 鍋] }
+    next: close
+
+  close:
+    type: line
+    speaker: obaachan
+    text: やっぱり、家族がそろうと、にぎやかでいいねえ。
+    source: authored
+    hints:
+      ja: 家族がみんな集まると、いろいろな声がして楽しい、とおばあちゃんはうれしそうです。
+      note: 「やっぱり」＝思っていたとおり。「そろう」＝みんな集まる。「にぎやか」＝人が多くて、声や音がして明るい様子。
+      en: It's lovely and lively when the whole family's together, isn't it?
+    teach: { words: [そろう] }
+    next: done
+
+  done:
+    type: end

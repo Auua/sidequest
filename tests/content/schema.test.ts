@@ -116,7 +116,23 @@ slots:
     const day = (loc: string) => `day: 4\ntitle: x\nslots:\n  - { quest: a, location: ${loc}, time: 昼, away: aquarium }\n`
     const s = parseDayYaml(day('station')).slots[0]
     expect(s && 'away' in s && s.away).toBe('aquarium')
-    expect(() => parseDayYaml(day('home'))).toThrow(/station/)
+    expect(() => parseDayYaml(day('home'))).toThrow(/station or away/)
+  })
+
+  it('no-walk slots: location away needs an away place on a quest, a review may omit it', () => {
+    const day = (...slots: string[]) => `day: 30\ntitle: x\nslots:\n${slots.map((x) => `  - { ${x} }`).join('\n')}\n`
+    const ok = parseDayYaml(day('quest: a, location: away, time: 朝, away: jikka', 'review: true, location: away, time: 夜'))
+    expect(ok.slots.map((s) => s.location)).toEqual(['away', 'away'])
+    expect(() => parseDayYaml(day('quest: a, location: away, time: 朝'))).toThrow(/needs an away place/)
+    expect(() => parseDayYaml(day('review: true, location: home, time: 夜, away: jikka'))).toThrow(/location: away/)
+  })
+
+  it('a slot if takes a flag with exactly one of equals / notEquals', () => {
+    const day = (c: string) => `day: 30\ntitle: x\nslots:\n  - { quest: a, location: away, time: 朝, away: jikka, if: ${c} }\n`
+    const s = parseDayYaml(day('{ flag: return_day, notEquals: 28 }')).slots[0]
+    expect(s && 'if' in s && s.if).toEqual({ flag: 'return_day', notEquals: 28 })
+    expect(() => parseDayYaml(day('{ flag: return_day }'))).toThrow(/exactly one/)
+    expect(() => parseDayYaml(day('{ flag: f, equals: 1, notEquals: 2 }'))).toThrow(/exactly one/)
   })
 
   it('parses a backdrop on a line node', () => {

@@ -1,0 +1,265 @@
+# Day 31, 夜 at the 実家 (Wednesday 30 December 2026): helping おばあちゃん with her new smartphone (LINE, photos,
+# stickers). No-walk slot (`location: away, away: jikka`). All profiles (no partner, no gendered wording).
+# Canon before tonight: ruling 3 (おばあちゃん, 父's mother, lives with them, new smartphone this year); the cousin's
+#   family (健太さん with 陽太くん (7) and さくらちゃん (4)) comes on 元日 (day28-mama-line); day31-kaidashi (the shopping
+#   today). おばあちゃん's speech: warm, plain, a little old-fashioned (〜のよ, 〜わ, 〜かしら, 〜ねえ). The player teaches
+#   in plain family speech.
+# Flow: open → oba_ask (使い方) → oba_photo (見方) → howto_q (typed: おばあちゃん's どこを押せばいいの？ → ここを押せばいい)
+#   → photo (健太さん's photo of the children) → oba_big (tatoeba: 大きくなったね。) → stamp_q (どうやって送ればいいの？)
+#   → patience (choice; etiquette) → patience_again → oba_try → oba_done (送れるようになった) → memo_q (typed: the memo's
+#   title, スタンプの送り方) → memo_done (教え方が上手) → icon_q (typed: どの写真にすればいい？) → icon_answer → close
+#   (母 wants the 送り方 too) → end.
+# Grammar: new targets g-kata (oba_ask, oba_photo, memo_q's typed title, memo_done, close) and g-ba-ii-desuka (howto_q,
+#   stamp_q, the typed answers ここを押せばいい／どの写真にすればいい, icon_answer). Review: g-you-ni-naru (oba_done),
+#   g-tara-ii-desuka (icon_q's たらいい answers are accepted; mentioned in the hint note).
+# Etiquette point: when teaching an older relative, taking the phone and doing it for them is quick, but they don't learn
+#   and may feel left out; letting them press while you guide is kinder (hedged: some prefer it done for them).
+# Reads: none. Flags set: none.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ. ここ alone (pointing) answers どこ and is accepted.
+# validate warnings kept: "LINE" (reading pinned らいん), いとこ (kana; authored gloss), 送り方 (merged reading; authored
+#   gloss), the potential forms 送れる／書ける (kuromoji merges; furigana right).
+id: day31-obaachan
+title: 夜・おばあちゃんのスマホ
+review: ai-checked
+start: open
+readings:
+  LINE: らいん          # read ぃね otherwise (as in day1-line)
+  見方: みかた
+  送り方: おくりかた
+  使い方: つかいかた
+  教え方: おしえかた
+  雪だるま: ゆきだるま
+  晩ご飯: ばんごはん
+  アイコン: あいこん
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  いとこ: { gloss: "cousin" }         # as in day28-mama-line
+  スタンプ: { id: 1070030, sense: 2 } # LINE sticker, as in day16-family-tickets
+  届く: { id: 1457200, sense: 2 }     # 写真が届いた: "to be delivered, to arrive"
+  押す: { id: 1180470, sense: 2 }     # 送信を押す: "to press (a button)"
+  見方: { id: 1260070, sense: 2 }     # 写真の見方: "how to read／view (something)"
+  送り方: { gloss: "how to send; way of sending" }   # 送る＋方; JMdict lists no headword
+nodes:
+  open:
+    type: line
+    text: 晩ご飯のあと、居間でテレビを見ていると、おばあちゃんが新しいスマホを持ってきた。
+    source: authored
+    hints:
+      ja: 夜ご飯を食べたあと、家族の部屋でテレビを見ていました。そこへ、おばあちゃんが買ったばかりのスマホを持って来ました。
+      note: 「〜ていると」＝〜しているところに。「スマホ」＝スマートフォン、指でさわって使う電話。「持ってくる」＝持って、こちらへ来る。
+      en: After dinner, I was watching TV in the living room when Grandma came in with her new smartphone.
+    teach: { words: [晩ご飯, スマホ] }
+    next: oba_ask
+
+  oba_ask:
+    type: line
+    speaker: obaachan
+    text: ちょっと、使い方を教えてくれる？ 今年スマホにしたんだけど、まだよくわからないのよ。
+    source: authored
+    hints:
+      ja: スマホの使うやり方を教えてほしい、とおばあちゃんが言っています。今年スマホを使い始めましたが、まだよくわかりません。
+      note: 「使い方」＝使うやり方（使います→使い＋方）。動詞のます形から「ます」をとって「方」をつけると、「〜するやり方」になります。「スマホにする」＝スマホに変える。
+      en: Could you show me how to use this? I switched to a smartphone this year, but I still don't really get it.
+    teach: { words: [使い方], grammar: [g-kata] }
+    next: oba_photo
+
+  oba_photo:
+    type: line
+    speaker: obaachan
+    text: LINEに写真が届いたみたいなんだけど、見方がわからなくて。
+    source: authored
+    hints:
+      ja: LINEに写真が来たようです。でも、写真を見るやり方がわかりません。
+      note: 「届く」＝送ったものが着く。「〜みたい」＝〜のようだ。「見方」＝見るやり方（見ます→見＋方）。「〜なくて」で文を終えると、「困っている」という気持ちです。
+      en: It looks like a photo's come in on LINE, but I can't work out how to look at it.
+    teach: { words: [写真, 届く, 見方], grammar: [g-kata] }
+    next: howto_q
+
+  # The target answer: ここを押せばいい (the same ば shape as her question). ここを押して／ここだよ (pointing) are
+  # natural answers too and are accepted.
+  howto_q:
+    type: input
+    speaker: obaachan
+    text: どこを押せばいいの？
+    source: authored
+    hints:
+      ja: 画面のどこをさわればいいか、聞いています。LINEのマークを指さして、「ここを押せばいいよ」と教えましょう。
+      note: 「どこを押せばいい？」＝どこを押すのがいいですか（やり方を聞く）。答えも同じ形で「ここを押せばいいよ」と言えます。「押す」→「押せば」。
+      en: Where do I press?
+    teach: { grammar: [g-ba-ii-desuka] }
+    accept:
+      - prefix: ['', おばあちゃん、, ほら、, まず]
+        core: [ここを押せばいい, ここを押せばいいんだよ, ここをタップすればいい, ここを押して, ここを押してみて, ここをタップして, ここを押したらいい, ここを押すの, ここを押すんだよ, ここを押すと見られる, ここを押せば見られる, ここをクリックして, ここをタッチすればいい, ここをタッチして, ここを押せばいいの, このマークをタッチして, そこを押せばいい, そこを押せばいいんだよ, そこをタップすればいい, そこを押して, そこを押してみて, そこをタップして, そこを押したらいい, そこを押すの, そこを押すんだよ, そこを押すと見られる, そこを押せば見られる, そこをクリックして, このマークを押せばいい, このマークを押せばいいんだよ, このマークをタップすればいい, このマークを押して, このマークを押してみて, このマークをタップして, このマークを押したらいい, このマークを押すの, このマークを押すんだよ, このマークを押すと見られる, このマークを押せば見られる, このマークをクリックして, この緑のマークを押せばいい, この緑のマークを押せばいいんだよ, この緑のマークをタップすればいい, この緑のマークを押して, この緑のマークを押してみて, この緑のマークをタップして, この緑のマークを押したらいい, この緑のマークを押すの, この緑のマークを押すんだよ, この緑のマークを押すと見られる, この緑のマークを押せば見られる, この緑のマークをクリックして, 緑のマークを押せばいい, 緑のマークを押せばいいんだよ, 緑のマークをタップすればいい, 緑のマークを押して, 緑のマークを押してみて, 緑のマークをタップして, 緑のマークを押したらいい, 緑のマークを押すの, 緑のマークを押すんだよ, 緑のマークを押すと見られる, 緑のマークを押せば見られる, 緑のマークをクリックして, 緑のところを押せばいい, 緑のところを押せばいいんだよ, 緑のところをタップすればいい, 緑のところを押して, 緑のところを押してみて, 緑のところをタップして, 緑のところを押したらいい, 緑のところを押すの, 緑のところを押すんだよ, 緑のところを押すと見られる, 緑のところを押せば見られる, 緑のところをクリックして, この写真を押せばいい, この写真を押せばいいんだよ, この写真をタップすればいい, この写真を押して, この写真を押してみて, この写真をタップして, この写真を押したらいい, この写真を押すの, この写真を押すんだよ, この写真を押すと見られる, この写真を押せば見られる, この写真をクリックして, 写真を押せばいい, 写真を押せばいいんだよ, 写真をタップすればいい, 写真を押して, 写真を押してみて, 写真をタップして, 写真を押したらいい, 写真を押すの, 写真を押すんだよ, 写真を押すと見られる, 写真を押せば見られる, 写真をクリックして, ここ, ここだよ, そこ, そこだよ, ここ押して, ここ押せばいい, LINEを開けばいい, LINEを開いて]
+    next: photo
+
+  photo:
+    type: line
+    text: 写真が開いた。いとこの健太さんからだ。陽太くんとさくらちゃんが、雪だるまの前で笑っている。
+    source: authored
+    hints:
+      ja: 写真が見られるようになりました。送ったのは、いとこの健太さんです。健太さんの子どもの陽太くんとさくらちゃんが、雪で作った人形の前で、にこにこしています。
+      note: 「開く」＝閉じていたものが見られるようになる。「いとこ」＝おじさんやおばさんの子ども。「雪だるま」＝雪を丸めて作った人形。「笑う」＝うれしくて顔がにこにこする。
+      en: The photo opens. It's from my cousin Kenta. Yota and Sakura are laughing in front of a snowman.
+    teach: { words: [開く, 雪だるま, 笑う] }
+    next: oba_big
+
+  oba_big:
+    type: line
+    speaker: obaachan
+    text: 大きくなったね。
+    source: tatoeba:137759
+    hints:
+      ja: 子どもたちが、前に会った時より大きくなった、とおばあちゃんはうれしそうです。
+      note: 「大きくなる」＝体が前より大きくなる、成長する（い形容詞〜く＋なる）。子どもに久しぶりに会った時によく言います。
+      en: They've got so big.
+    next: stamp_q
+
+  stamp_q:
+    type: line
+    speaker: obaachan
+    text: お礼を送りたいんだけど、スタンプって、どうやって送ればいいの？
+    source: authored
+    hints:
+      ja: 写真をありがとう、と返事をしたいです。LINEのスタンプ（大きな絵）を送るやり方を聞いています。
+      note: 「お礼」＝ありがとうの気持ち（を伝えること）。「どうやって送ればいいの？」＝どんなやり方で送るのがいいの？ 「送る」→「送れば」。
+      en: I'd like to send a thank-you, but how do I send one of those stickers?
+    teach: { words: [お礼, スタンプ], grammar: [g-ba-ii-desuka] }
+    next: patience
+
+  # Etiquette point (hedged): doing it for her is quick but she doesn't learn. The slip's en is literal.
+  patience:
+    type: choice
+    text: おばあちゃんは、画面をじっと見ている。どう教えよう。
+    source: authored
+    hints:
+      ja: おばあちゃんは、スマホの画面をよく見ています。どうやって教えますか。
+      note: 「じっと」＝動かないで、ずっと。「画面」＝スマホやテレビの、絵や字が出る所。
+      en: Grandma is staring at the screen. How shall I teach her?
+    options:
+      - text: ゆっくりでいいよ。おばあちゃんが押してみて。横で見てるから。
+        en: No rush. You try pressing it, Grandma. I'll watch from beside you.
+        next: oba_try
+      - text: 貸して。やってあげる。
+        en: Give it here. I'll do it for you.
+        next: patience_again
+        etiquette:
+          ja: お年寄りにスマホを教える時、取り上げて全部やってあげると早いですが、本人は覚えられず、置いていかれたように感じることもあります。横で説明しながら、本人に押してもらうほうが親切です（やってほしい、という人もいるので、聞いてみるといいです）。
+          en: When you help an older person with a phone, taking it and doing everything yourself is quick, but they don't learn, and they may feel left out. Explaining beside them while they press is kinder (some would rather you did it, so it's worth asking).
+      - text: まず、この顔のマークを押して。それから、好きなスタンプを選んでね。
+        en: First press this face icon. Then pick a sticker you like.
+        next: oba_try
+
+  patience_again:
+    type: choice
+    text: おばあちゃんは、少しさびしそうな顔をした。どう教えよう。
+    source: authored
+    hints:
+      ja: おばあちゃんは、自分でやってみたかったようです。もう一度、教え方を選びましょう。
+      note: 「さびしそう」＝さびしいように見える。自分でやってみると、使い方を覚えやすいです。
+      en: Grandma looks a little crestfallen. How shall I teach her?
+    options:
+      - text: ゆっくりでいいよ。おばあちゃんが押してみて。横で見てるから。
+        en: No rush. You try pressing it, Grandma. I'll watch from beside you.
+        next: oba_try
+      - text: まず、この顔のマークを押して。それから、好きなスタンプを選んでね。
+        en: First press this face icon. Then pick a sticker you like.
+        next: oba_try
+
+  oba_try:
+    type: line
+    text: おばあちゃんは、ゆっくりネコのスタンプを選んで、送信を押した。
+    source: authored
+    hints:
+      ja: おばあちゃんは、時間をかけてネコの絵のスタンプを決めて、送るボタンを押しました。
+      note: 「選ぶ」＝いくつかの中から、一つを決める。「送信」＝メッセージなどを送ること。「押す」＝指で上から力を入れる。
+      en: Grandma slowly chose a cat sticker and pressed send.
+    teach: { words: [選ぶ, 送信, 押す] }
+    next: oba_done
+
+  oba_done:
+    type: line
+    speaker: obaachan
+    text: できた！ これで、一人でもスタンプが送れるようになったわ。
+    source: authored
+    hints:
+      ja: できました、とおばあちゃんは喜んでいます。これからは、だれかに手伝ってもらわなくても、スタンプを送ることができます。
+      note: 「送れるようになった」＝前は送れなかったが、今は送れる（可能形＋ようになる）。「一人でも」＝だれもいなくても。
+      en: I did it! Now I can send stickers even on my own.
+    teach: { grammar: [g-you-ni-naru] }
+    next: memo_q
+
+  # The memo's title: a V(ます)＋方 noun (スタンプの送り方, 写真の見方, LINEの使い方). 〜方法 says the same and is
+  # accepted too.
+  memo_q:
+    type: input
+    text: 忘れないように、紙に手順を書いてあげることにした。一番上に、大きくタイトルを書こう。
+    source: authored
+    hints:
+      ja: おばあちゃんが忘れないように、やり方を紙に書きます。いちばん上に、何のやり方か書きましょう。「スタンプの送り方」のように書けます。
+      note: 「手順」＝する順番。やり方を言う時は「動詞のます形（ます をとる）＋方」で名詞にします：送ります→送り方、見ます→見方、使います→使い方。前は「の」です（スタンプの送り方）。
+      en: So she won't forget, I've decided to write the steps down on paper for her. I'll write a big title at the top.
+    accept:
+      - prefix: ['']
+        core: [スタンプの送り方, スタンプの見方, スタンプの使い方, スタンプの開き方, スタンプの開け方, スタンプのやり方, スタンプの送信の仕方, 写真の送り方, 写真の見方, 写真の使い方, 写真の開き方, 写真の開け方, 写真のやり方, 写真の送信の仕方, LINEの送り方, LINEの見方, LINEの使い方, LINEの開き方, LINEの開け方, LINEのやり方, LINEの送信の仕方, スマホの送り方, スマホの見方, スマホの使い方, スマホの開き方, スマホの開け方, スマホのやり方, スマホの送信の仕方, LINEのスタンプの送り方, LINEのスタンプの見方, LINEのスタンプの使い方, LINEのスタンプの開き方, LINEのスタンプの開け方, LINEのスタンプのやり方, LINEのスタンプの送信の仕方, LINEの写真の送り方, LINEの写真の見方, LINEの写真の使い方, LINEの写真の開き方, LINEの写真の開け方, LINEの写真のやり方, LINEの写真の送信の仕方, おばあちゃんのスマホの送り方, おばあちゃんのスマホの見方, おばあちゃんのスマホの使い方, おばあちゃんのスマホの開き方, おばあちゃんのスマホの開け方, おばあちゃんのスマホのやり方, おばあちゃんのスマホの送信の仕方, おばあちゃんのLINEの送り方, おばあちゃんのLINEの見方, おばあちゃんのLINEの使い方, おばあちゃんのLINEの開き方, おばあちゃんのLINEの開け方, おばあちゃんのLINEのやり方, おばあちゃんのLINEの送信の仕方, 送り方, 見方, 使い方, やり方, スタンプの送り方と写真の見方, 写真の見方とスタンプの送り方, スタンプを送る方法, 写真を見る方法, スタンプを送るやり方, 写真を見るやり方, スタンプの送信方法]
+      - prefix: [スタンプの送り方, スタンプの見方, スタンプの使い方, スタンプの開き方, スタンプの開け方, スタンプのやり方, スタンプの送信の仕方, 送り方, 使い方, LINEの使い方, スマホの使い方, 写真の見方]
+        core: [の手順, メモ, の説明]
+      - 手順
+      - スタンプのおくり方
+      - スタンプの送りかた
+      - 写真のみ方
+    next: memo_done
+
+  memo_done:
+    type: line
+    speaker: obaachan
+    text: ありがとう。教え方が上手ねえ。先生みたい。
+    source: authored
+    hints:
+      ja: ありがとう、とおばあちゃん。あなたの教えるやり方がとても上手で、学校の先生のようです、とほめてくれました。
+      note: 「教え方」＝教えるやり方（教えます→教え＋方）。「〜が上手」＝〜がうまい。「〜みたい」＝〜のよう。
+      en: Thank you. You're so good at explaining. Just like a teacher.
+    teach: { words: [教え方, 上手], grammar: [g-kata] }
+    next: icon_q
+
+  # The target: どの写真にすればいい？ (asking her to choose). どれがいい？／どの写真がいい？ and the たら forms are
+  # correct, natural questions too and are accepted; icon_answer models the ば form either way.
+  icon_q:
+    type: input
+    text: おばあちゃんのLINEのアイコンは、まだ灰色の人の形だ。写真にしてあげよう。どの写真がいいか、聞いてみよう。
+    source: authored
+    hints:
+      ja: おばあちゃんのLINEのプロフィールの絵は、まだ何もない灰色の絵です。写真に変えてあげましょう。どの写真にするか、「どの写真にすればいい？」と聞きましょう。
+      note: 「アイコン」＝LINEで名前の横に出る、小さな写真や絵。相手に決めてもらう時は「疑問詞＋Vばいい？」（どの写真にすればいい？）と聞きます。「〜にする」＝〜に決める。「〜たらいい？」もほぼ同じです。
+      en: Grandma's LINE icon is still the grey outline of a person. I'll set a photo for her. I'll ask her which photo she'd like.
+    teach: { words: [アイコン] }
+    accept:
+      - prefix: ['', おばあちゃん、, アイコン、, アイコンは, アイコンの写真、, おばあちゃん、アイコン、]
+        core: [どの写真にすればいい, どの写真にしたらいい, どの写真がいい, どの写真にする, どの写真にしようか, どの写真にしたい, どの写真にすればいいですか, どの写真にしたらいいですか, どれにすればいい, どれにしたらいい, どれがいい, どれにする, どれにしようか, どれにしたい, どれにすればいいですか, どれにしたらいいですか, 何の写真にすればいい, 何の写真にしたらいい, 何の写真がいい, 何の写真にする, 何の写真にしようか, 何の写真にしたい, 何の写真にすればいいですか, 何の写真にしたらいいですか, どんな写真にすればいい, どんな写真にしたらいい, どんな写真がいい, どんな写真にする, どんな写真にしようか, どんな写真にしたい, どんな写真にすればいいですか, どんな写真にしたらいいですか, 誰の写真にすればいい, 誰の写真にしたらいい, 誰の写真がいい, 誰の写真にする, 誰の写真にしようか, 誰の写真にしたい, 誰の写真にすればいいですか, 誰の写真にしたらいいですか, どの写真を使えばいい, どれを使えばいい, どの写真を使ったらいい, どの写真をアイコンにすればいい, どの写真をアイコンにする, どの写真をアイコンにしたい, どの写真が好き]
+    next: icon_answer
+
+  icon_answer:
+    type: line
+    speaker: obaachan
+    text: どれにすればいいかしらねえ。……そうだ、さっきの陽太とさくらの写真にしようかしら。
+    source: authored
+    hints:
+      ja: どれがいいでしょう、とおばあちゃんは考えています。そして、さっき見た、陽太くんとさくらちゃんの写真に決めました。
+      note: 「どれにすればいいかしら」＝どれに決めるのがいいだろう（〜かしら：女性のやわらかい「〜かな」）。「さっき」＝少し前。「〜にしよう」＝〜に決めよう。
+      en: Now which one should I choose... Oh, I know, I'll use that photo of Yota and Sakura from just now.
+    teach: { words: [さっき], grammar: [g-ba-ii-desuka] }
+    next: close
+
+  close:
+    type: line
+    speaker: mama
+    text: あら、いいアイコンね。お母さんにも、あとで写真の送り方、教えてくれる？
+    source: authored
+    hints:
+      ja: 台所から来た母が、おばあちゃんのスマホを見て、いいね、と言いました。母も、写真を送るやり方を教えてほしいそうです。
+      note: 「あら」＝気づいた時や驚いた時の声。母親は子どもに、自分のことを「お母さん」と言います。「送り方」＝送るやり方（送ります→送り＋方）。
+      en: Oh, what a nice icon. Could you show me how to send photos later, too?
+    teach: { words: [送り方], grammar: [g-kata] }
+    next: done
+
+  done:
+    type: end

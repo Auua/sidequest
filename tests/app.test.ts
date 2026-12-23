@@ -280,6 +280,74 @@ describe('App', () => {
       await run
     })
 
+    describe('no-walk slots', () => {
+      const noWalkDay: CompiledDay = {
+        ...day1,
+        slots: [
+          { quest: 'app-a', location: 'away', time: '昼', away: 'aquarium', profiles: [...ALL_PROFILES] },
+          { review: true, location: 'away', time: '夜' },
+        ],
+      }
+      const cont = (els: { hud: HTMLElement }) => [...els.hud.querySelectorAll<HTMLButtonElement>('button')].find((b) => b.textContent === '続ける')
+
+      it('shows the backdrop and 続ける before starting, ignores doors, and starts from the button', async () => {
+        dayData = noWalkDay
+        await seed()
+        const markers: (string | null)[] = []
+        const onMarkers = ({ active }: { active: string | null }) => markers.push(active)
+        bus.on('markers', onMarkers)
+        const { app, els } = make()
+        try {
+          await app.start()
+          expect(backdrop()).toContain('backdrops/aquarium.svg')
+          expect(els.hud.textContent).toContain('昼 ・ 水族館')
+          expect(cont(els)?.hidden).toBe(false)
+          expect(markers.at(-1)).toBeNull()
+          for (const door of ['away', 'home', 'station', 'konbini']) await app.handleInteract(door)
+          expect(els.ui.querySelector('.dialogue, .options')).toBeNull()
+          expect((await loadSave()).story.completedToday).toEqual([])
+          cont(els)!.click()
+          await playA(els.ui)
+          // the next slot (review) is also no-walk: its backdrop stays (no earlier-slot gap) and 続ける comes back
+          await vi.waitFor(() => expect(cont(els)?.hidden).toBe(false))
+          expect(backdrop()).toContain('backdrops/aquarium.svg')
+          expect(els.hud.textContent).toContain('夜 ・ 水族館')
+          expect((await loadSave()).story.completedToday).toEqual(['app-a'])
+        } finally {
+          bus.off('markers', onMarkers)
+        }
+      })
+
+      it('a town slot after a no-walk slot hides the backdrop and the button', async () => {
+        dayData = { ...noWalkDay, slots: [noWalkDay.slots[0]!, { quest: 'app-b', location: 'home', time: '夕方', profiles: [...ALL_PROFILES] }, day1.slots[1]!] }
+        await seed({ completedToday: [] })
+        const markers: (string | null)[] = []
+        const onMarkers = ({ active }: { active: string | null }) => markers.push(active)
+        bus.on('markers', onMarkers)
+        const { app, els } = make()
+        try {
+          await app.start()
+          cont(els)!.click()
+          await playA(els.ui)
+          await vi.waitFor(() => expect(markers.at(-1)).toBe('home'))
+          expect(backdrop()).toBeNull()
+          expect(cont(els)?.hidden).toBe(true)
+        } finally {
+          bus.off('markers', onMarkers)
+        }
+      })
+
+      it('a slot whose if fails is skipped, so the day can still end', async () => {
+        dayData = { ...noWalkDay, slots: [{ ...(noWalkDay.slots[0] as object), if: { flag: 'return_day', notEquals: 28 } } as CompiledDay['slots'][number], noWalkDay.slots[1]!] }
+        await seed({ flags: { return_day: 28 } })
+        const { app, els } = make()
+        await app.start()
+        expect(els.hud.textContent).toContain('夜 ・ 水族館')
+        cont(els)!.click()
+        await waitText(els.ui, 'おやすみ')
+      })
+    })
+
     it('replaying a day with an away quest shows its backdrop and place name', async () => {
       dayData = awayDay
       await seed({

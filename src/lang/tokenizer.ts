@@ -27,12 +27,39 @@ function makeToken(surface: string, reading: string, base: string, pos: string, 
   }
 }
 
+/** Kana words kuromoji splits into verb fragments (おせち → おせ＋ち); merged into one noun before `readings:` overrides apply. */
+const KANA_NOUNS = ['おせち']
+const TAIL_PARTICLES = new Set(['の', 'は', 'が', 'を', 'に', 'も', 'と', 'や', 'で'])
+
+function mergeKanaNouns(toks: Token[]): Token[] {
+  const out: Token[] = []
+  for (let i = 0; i < toks.length; ) {
+    let hit: { word: string; j: number; rest: string } | undefined
+    let surface = ''
+    for (let j = i + 1; j <= toks.length && surface.length < 8; j++) {
+      surface += toks[j - 1]!.surface
+      if (KANA_NOUNS.includes(surface)) hit = { word: surface, j, rest: '' }
+      // kuromoji can glue a particle onto the noun's tail (おせ＋ちの): split it off again
+      for (const w of KANA_NOUNS) {
+        const rest = surface.slice(w.length)
+        if (!hit && surface.startsWith(w) && TAIL_PARTICLES.has(rest)) hit = { word: w, j, rest }
+      }
+    }
+    if (hit && (hit.j - i > 1 || hit.rest)) {
+      out.push(makeToken(hit.word, hit.word, hit.word, '名詞', '一般'))
+      if (hit.rest) out.push(makeToken(hit.rest, hit.rest, hit.rest, '助詞', hit.rest === 'の' ? '連体化' : '格助詞'))
+      i = hit.j
+    } else out.push(toks[i++]!)
+  }
+  return out
+}
+
 export function tokenize(t: Tokenizer<IpadicFeatures>, text: string, overrides: Record<string, string | { reading: string; pos?: string }> = {}): Token[] {
-  const toks = t.tokenize(text).map((k) => {
+  const toks = mergeKanaNouns(t.tokenize(text).map((k) => {
     const r = hira(k.reading && k.reading !== '*' ? k.reading : k.surface_form)
     const base = k.basic_form && k.basic_form !== '*' ? k.basic_form : k.surface_form
     return makeToken(k.surface_form, r, base, k.pos, k.pos_detail_1)
-  })
+  }))
   const keys = Object.keys(overrides)
   if (keys.length === 0) return toks
   const maxLen = Math.max(...keys.map((k) => k.length))
