@@ -12,3 +12,8 @@ Written by the implementer (Claude, Opus), 2026-12-23. No Gemini in Build 6; the
 - Probe (real JMdict, /tmp/sidequest-day41-laundry, f-m and m-m): 81/81 as intended after two rounds (added 七十分 alone, 七十分って書いてあります, かかるんですね／ですか, and ようですが／けど forms). Rejected on purpose: はい, 洗濯物, こんにちは, 洗濯機が壊れているようです, 毛布を洗いたいです, 洗濯物が残っているそうです (hearsay is wrong here), 誰かの服が入っているみたいです (服 is not in the list; borderline); 六十分, 千円, 一時間, 一時間半, 七十分後 (how_long).
 - validate warnings kept: 八百円, 六十分, 七十分, 十枚 (merged so they read right; not headwords).
 - Length: 24 nodes; 28 teach words on the main path.
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Set `review: ai-checked`.
+Note: 28 teach words (over ~20) accepted: the sign is a document and most are everyday laundry words.

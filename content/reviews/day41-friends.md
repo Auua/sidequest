@@ -12,3 +12,8 @@ Written by the implementer (Claude, Opus), 2026-12-23. No Gemini in Build 6; the
 - Probe (real JMdict, /tmp/sidequest-day41-friends): 81/81 as intended after two rounds (added ウーロン茶がいいな／ビールがいいな, 忙しそう(です)). Rejected on purpose: いいよ, 大丈夫, うん (no drink named), 日本酒, ワイン, 水 (not offered); はい, 元気です, 暇みたい, 忙しくない, わからない, 知らない (ask_haruto).
 - validate warnings kept: ハルト, 彩 (names), LINE (pinned らいん), 会える (potential), 九時半 (merged reading).
 - Length: 27 nodes; 24 teach words (23 on the ウーロン茶 path).
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Set `review: ai-checked`.
+Note: 大輔's four-person onsen idea (no date) seeds the trip on days 52–56.

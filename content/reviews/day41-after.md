@@ -11,3 +11,7 @@ Written by the implementer (Claude, Opus), 2026-12-23. No Gemini in Build 6; the
 - Probe (real JMdict, /tmp/sidequest-day41-after): 40/40 as intended after one round (added お兄ちゃんみたい(だった), みたいだったな, みたいでした). Rejected on purpose: うるさかった, うん, はい, お兄さん, ハルト, わからない, 普通, お姉さんみたいだった (wrong person), 妹みたい; 子どもみたいだった is rejected too (a possible joke, but the reply wouldn't fit: noted as borderline).
 - validate warnings kept: ハルト, 彩 (names), LINE (pinned らいん), 会える (potential).
 - Length: 16 nodes; 10 teach words on the main path (a short LINE scene).
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Set `review: ai-checked`.
