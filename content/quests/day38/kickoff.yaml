@@ -1,0 +1,488 @@
+# Day 38, 昼 slot at the office (Wednesday 6 January 2027; the morning news: the 出初式). The kickoff of the new project
+# with the client 大川商事 (story ruling 1): 小林さん (character `client`), whom she knows only by phone (day 24's call
+# about the test URL, day 29's year-end call), visits with his manager 森課長 (`mori`, new) at 十時; 部長 and 田中先輩
+# attend. She meets them at the 受付, they exchange 名刺 in the meeting room, she serves the tea, and 森課長 explains the
+# project: a new 予約 screen (web booking for 来店 at 大川商事's showroom), to be delivered by 二月二十六日（金）.
+# Flow: open (the 朝会 was moved earlier today; nerves) → buchou_prep (部長, casual to his team: いらっしゃる; take your
+#   名刺) → lobby (受付 calls at 九時五十五分) → greet (typed, the welcome: お待ちしておりました／いつもお世話になっております
+#   and the other natural first words) → kobayashi_hello (小林さん in person for the first time; 上司の森: uchi/soto, no
+#   title for his own boss) → mori_hello → to_room (森課長 takes out his card: 出された, 受身 as 尊敬語) → meishi (choice,
+#   etiquette: one hand and straight into a pocket is the slip; meishi_again offers only the two good ways) → card (the
+#   名刺, document) → my_card (her card; the cards laid out on the table in seat order) → buchou_welcome (おかけになって,
+#   なさいますか; both ask for tea) → serve (typed, the 召し上がる target; a plain お茶をどうぞ／どうぞ is correct and branches to
+#   tea_plain, where 部長 models 召し上がってください) → tea_line → mori_project → show_doc (choice, etiquette: 拝見して
+#   ください for the clients' looking is the slip; show_again offers only the two ご覧ください options) → schedule
+#   (document) → kobayashi_q (ご覧になれますか, 予約される) → answer (choice, both fine) → buchou_said (森課長が言われた
+#   ように) → kobayashi_mail (the detailed 要望 by mail tomorrow: day39-requirements) → mori_call (day 29: 受けてくださった)
+#   → reply (choice, both fine) → see_off → bye (typed: 本日はありがとうございました／お気をつけてお帰りください…) →
+#   buchou_after (she and 田中先輩 are the project's 担当) → close → done.
+# Grammar (docs/superpowers/specs/2026-12-19-grammar-coverage-map.md, day 38, all new):
+#   g-o-ni-naru (vault "お～になる (kunnioittava toisen teko)"): buchou_welcome (おかけになって), tea_plain (お飲みになって
+#     is accepted in serve), buchou_said (お聞きになりたい).
+#   g-ukemi-sonkei (vault "V(ら)れる (kunnioittava muoto, 尊敬語)"): to_room (出された), tea_line (飲まれた), kobayashi_q
+#     (予約される), buchou_said (言われたように).
+#   g-tokubetsu-sonkeigo (vault "特別尊敬語 (erityiset kunnioittavat verbit)"): buchou_prep (いらっしゃる), buchou_welcome
+#     (なさいますか), tea_line／tea_plain (召し上がって), kobayashi_q (ご覧になれますか), mori_call (くださった), show_again
+#     (ご覧ください).
+#   Review: g-gozaimasu (mori_hello: 森でございます), g-go-itadaku (mori_call: 伝えていただいて is the plain いただく form;
+#     not linked), g-o-kudasai (bye: お気をつけてお帰りください, in the accepted answers only; not linked).
+# Carried over: 取引先 and 小林さん (day29), 打ち合わせ (day29), 資料, テスト.
+# Registers: 森課長 and 小林さん business keigo (でございます, 申します, 弊社, おります); 小林さん refers to his own boss as
+#   森 with no title (uchi/soto); 部長 casual to his team, formal (尊敬語) to the clients; the player business keigo to the
+#   clients; 田中先輩 not speaking (attends).
+# Etiquette points: (1) 名刺交換: a card is treated with care, like the person's face: people usually receive it with both
+#   hands, standing, hold it at chest height, read the name, and keep it on the table (not in a pocket) during the meeting
+#   (hedged: the usual business manners); (2) 拝見する is humble (her own looking): for a client's looking use ご覧ください.
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 38 kickoff"): 森課長's card: 大川商事株式会社 営業部 課長 森 誠; the meeting 十時–十一時 in
+#   the 会議室; tea, not coffee; the project: web booking for showroom visits (来店予約, now by phone only), on smartphones
+#   too; schedule: January 要望 and 設計, early February development, mid-February testing (大川商事 checks too), 納品
+#   二月二十六日（金）; 小林さん mails the detailed 要望 tomorrow (Thu 7 Jan); she and 田中先輩 are the project's 担当;
+#   森課長 thanked her for taking 小林さん's year-end call.
+# validate warnings kept: 九時半, 九時五十五分, 二月二十六日 (merged clock times and the date; read right, not taught);
+#   お気 (お気をつけてお帰りください in bye's answers: kuromoji splits お気＋を, as in day5-sato-burglary; the answer still matches).
+id: day38-kickoff
+title: 昼・キックオフ
+review: unreviewed
+start: open
+readings:
+  大川: おおかわ
+  大川商事: おおかわしょうじ
+  小林: こばやし
+  山本: やまもと
+  田中: たなか
+  青葉: あおば
+  森: もり
+  誠: まこと
+  十時: じゅうじ
+  十一時: じゅういちじ
+  九時半: くじはん
+  九時五十五分: くじごじゅうごふん
+  名刺入れ: めいしいれ
+  二人: ふたり
+  お二人: おふたり
+  一階: いっかい
+  一口: ひとくち
+  二月二十六日: にがつにじゅうろくにち
+  上旬: じょうじゅん
+  中旬: ちゅうじゅん
+  先ほど: さきほど
+  お待ち: { reading: おまち, base: 待つ }
+  お越し: { reading: おこし, base: 越す }
+  おかけ: { reading: おかけ, base: 掛ける, baseReading: かける }   # おかけになってください: 座ってください
+  お忙しい: { reading: おいそがしい, base: 忙しい }
+  お送り: { reading: おおくり, base: 送る }
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  受付: { id: 1588060, sense: 1 }    # 受付から電話: "reception (desk); information desk"
+  画面: { id: 1197610, sense: 1 }    # 予約画面: "screen (of a computer)"
+  まとめる: { id: 1440930, sense: 1 }  # 社内でまとめて: "to collect; to put (it all) together"
+  ご覧: { id: 1270760, sense: 3 }    # ご覧になれますか: "seeing; looking; watching", not "(please) try to"
+nodes:
+  open:
+    type: line
+    text: 水曜日。今日は十時から、大川商事の新しいプロジェクトのキックオフだ。朝会は九時半に早めに終わった。電話でしか話したことのない小林さんに、初めて会う。少し緊張する。
+    source: authored
+    hints:
+      ja: 今日は十時から、取引先の大川商事と、新しい仕事の最初の打ち合わせがあります。小林さんとは、電話で話しただけで、会うのは初めてです。
+      note: 「キックオフ」＝新しいプロジェクトを始める最初の打ち合わせ。「緊張する」＝大事なことの前に、心や体がかたくなる。
+      en: Wednesday. Today at ten is the kickoff of the new project with Ōkawa Trading. The morning meeting finished early, at half past nine. I'm meeting Kobayashi-san for the first time; I've only ever spoken to him on the phone. I'm a little nervous.
+    teach: { words: [キックオフ, 緊張] }
+    next: buchou_prep
+
+  buchou_prep:
+    type: line
+    speaker: yamamoto
+    text: 十時に、大川商事の森課長と小林さんがいらっしゃるから、受付に着かれたら、{player}さん、迎えに行ってくれる？ 名刺、忘れないようにね。
+    source: authored
+    hints:
+      ja: 十時に、取引先の二人が来ます。来たら、受付まで迎えに行ってください。名刺を持って行ってください。
+      note: 「いらっしゃる」＝「来る」の尊敬語。「着かれたら」＝「着いたら」の尊敬語（受け身の形）。「名刺」＝名前や会社が書いてある小さいカード。
+      en: Section Chief Mori and Kobayashi-san from Ōkawa Trading are coming at ten. When they arrive at reception, could you go down and meet them? Don't forget your business cards.
+    teach: { words: [名刺], grammar: [g-tokubetsu-sonkeigo] }
+    next: lobby
+
+  lobby:
+    type: line
+    text: 九時五十五分、受付から電話があった。名刺入れを持って一階に下りると、コートを腕にかけた男の人が二人、立っていた。
+    source: authored
+    hints:
+      ja: 受付の人が電話で、お客様が来たと教えてくれました。下に行くと、男の人が二人いました。
+      note: 「受付」＝会社の入口で、お客様の用事を聞くところ。「名刺入れ」＝名刺を入れておくケース。
+      en: At five to ten, reception called. When I went down to the ground floor with my card case, two men were standing there with their coats over their arms.
+    teach: { words: [受付] }
+    next: greet
+
+  # Her first words to the visitors: the welcome (お待ちしておりました), the business greeting (いつもお世話になっております),
+  # both, はじめまして, thanks for coming, or checking who they are (大川商事の小林様でいらっしゃいますか). Her name cannot be
+  # typed ({player}), so 青葉システムの〜です is not in the list; a bare はい／こんにちは greets nobody in particular: no list.
+  greet:
+    type: input
+    text: お客様に、最初のあいさつをしよう。
+    source: authored
+    hints:
+      ja: 取引先のお客様が来ました。「待っていました」をていねいに言いましょう。「お待ちしておりました」。
+      note: 「お待ちしておりました」＝「待っていました」の謙譲語。仕事の相手には「いつもお世話になっております」も言います。
+      en: I'll give the visitors my first greeting.
+    accept:
+      - prefix: ['', 大川商事の小林様ですね。, 小林様、, 大川商事様、, はじめまして。]
+        core: [お待ちしておりました, いつもお世話になっております, お世話になっております, いつもお世話になっております。お待ちしておりました, お待ちしておりました。いつもお世話になっております,
+          お待ちしていました, お世話になっています, いつもお世話になっています, 本日はよろしくお願いいたします, 本日はよろしくお願いします, 本日はありがとうございます, 本日はお越しいただきありがとうございます,
+          お忙しいところありがとうございます, お忙しいところお越しいただきありがとうございます, 寒い中ありがとうございます, 寒い中お越しいただきありがとうございます, ようこそいらっしゃいました]
+      - prefix: ['', 失礼ですが、, すみません、]
+        core: [大川商事の小林様でいらっしゃいますか, 大川商事の小林様ですか, 大川商事の方でいらっしゃいますか, 大川商事の方ですか, 小林様でいらっしゃいますか, 小林様ですか, 大川商事の小林様でしょうか, 小林様でしょうか]
+      - prefix: [はじめまして、]
+        core: [よろしくお願いいたします, よろしくお願いします]
+      - はじめまして
+    next: kobayashi_hello
+
+  kobayashi_hello:
+    type: line
+    speaker: client
+    text: ああ、{player}さんですね。お電話では、いつもお世話になっております。大川商事の小林です。こちらは、上司の森です。
+    source: authored
+    hints:
+      ja: 電話で話していた小林さんです。いっしょに来たのは、小林さんの上の人の森さんです。
+      note: 「上司」＝会社で自分より上の人。ほかの会社の人に話す時、自分の会社の人は「森」と名字だけで言います（「森課長」とは言いません）。
+      en: Ah, so you are the one I talk to on the phone. Thank you for all your help on the phone. I'm Kobayashi from Ōkawa Trading. This is my manager, Mori.
+    teach: { words: [上司] }
+    next: mori_hello
+
+  mori_hello:
+    type: line
+    speaker: mori
+    text: はじめまして、森でございます。本日は、よろしくお願いいたします。
+    source: authored
+    hints:
+      ja: 森課長のあいさつです。「はじめまして、森です。今日はよろしくお願いします」。
+      note: 「でございます」＝「です」のとてもていねいな言い方。「本日」＝今日（ていねいな言い方）。
+      en: How do you do, I'm Mori. Thank you for having us today.
+    teach: { grammar: [g-gozaimasu] }
+    next: to_room
+
+  to_room:
+    type: line
+    text: 「会議室へご案内いたします」と言って、二人を五階の会議室にお連れした。部長と田中先輩が、立って待っている。まず、名刺交換だ。森課長が、名刺入れから名刺を出された。
+    source: authored
+    hints:
+      ja: お客様を会議室に連れて行きました。部長と田中先輩がいます。最初に、名刺を交換します。森課長が名刺を出しました。
+      note: 「ご案内いたします」＝「案内します」の謙譲語。「交換」＝おたがいに物をあげたり、もらったりすること。「出された」＝「出した」の尊敬語（受け身の形）。
+      en: I said "Let me show you to the meeting room" and took them up to the meeting room on the fifth floor. The department head and Tanaka-san are standing, waiting. First, the exchange of business cards. Section Chief Mori took a card out of his card case.
+    teach: { words: [交換], grammar: [g-ukemi-sonkei] }
+    next: meishi
+
+  meishi:
+    type: choice
+    text: 森課長の名刺を、どうやって受け取ろう？
+    source: authored
+    hints:
+      ja: 名刺は、その人の顔のように大切なものです。ていねいに受け取りましょう。
+      note: 「頂戴いたします」＝「もらいます」のとてもていねいな言い方。「胸」＝体の前の、首とおなかの間。
+      en: How should I take Section Chief Mori's card?
+    options:
+      - text: 両手で受け取って、「頂戴いたします」と言い、胸の高さで持って名前を見る。
+        en: Take it with both hands, say "Thank you very much," hold it at chest height and read the name.
+        next: card
+      - text: 両手で受け取って、「ありがとうございます。森様ですね」と、名前を確かめる。
+        en: 'Take it with both hands and check the name: "Thank you. Mr Mori, is it?"'
+        next: card
+      - text: 片手で受け取って、すぐにスーツのポケットに入れ、自分の名刺を出す。
+        en: Take it with one hand, slip it into your suit pocket, and offer your own card.
+        next: meishi_again
+        etiquette:
+          ja: 名刺は、その人の顔のように大切に扱われることが多いです。立ったまま両手で受け取り、胸の高さで持って名前を確かめ、打ち合わせ中はしまわないでテーブルに置いておくのが、ふつうのビジネスのマナーです。
+          en: A business card is usually treated with care, like the person's own face. The usual manners are to take it standing, with both hands, hold it at chest height and read the name, and keep it on the table, not in a pocket, during the meeting.
+
+  # After the slip: only the two good ways.
+  meishi_again:
+    type: choice
+    text: ……あ、名刺はポケットに入れないで、ていねいに持とう。
+    source: authored
+    hints:
+      ja: 名刺は両手で持って、名前を見ましょう。
+      note: 「ていねいに」＝大切に、気をつけて。
+      en: "...Ah, I shouldn't put the card in my pocket. I'll hold it carefully."
+    options:
+      - { text: 失礼いたしました。両手で持ち直して、「頂戴いたします」と言い、名前を見る。, en: "Excuse me. Hold it again with both hands, say \"Thank you very much,\" and read the name.", next: card }
+      - { text: 失礼いたしました。両手で持ち直して、「森様ですね」と、名前を確かめる。, en: "Excuse me. Hold it again with both hands and check the name: \"Mr Mori, is it?\"", next: card }
+
+  card:
+    type: line
+    style: document
+    text: |-
+      大川商事株式会社
+      営業部　課長
+      森　誠
+    source: authored
+    hints:
+      ja: 森さんの名刺です。大川商事の営業部の課長です。名前は森誠さんです。
+      note: 「課長」＝会社で、部長の下、係長の上の人。「営業部」＝商品を売る仕事をする部。
+      en: "Ōkawa Trading Co., Ltd. / Sales Department, Section Chief / Mori Makoto"
+    teach: { words: [課長] }
+    next: my_card
+
+  my_card:
+    type: line
+    text: 私も「青葉システムの{player}と申します。よろしくお願いいたします」と、名刺を両手で渡した。小林さんとも交換して、もらった名刺は、お二人が座る順にテーブルに並べた。森課長の名刺は、名刺入れの上に置いた。
+    source: authored
+    hints:
+      ja: 私も自分の名刺を渡しました。もらった名刺は、しまわないで、テーブルの上に置きました。
+      note: 「申します」＝「言います」の謙譲語。「並べる」＝いくつかの物を、順番に置く。一番上の人の名刺は、名刺入れの上に置くことが多いです。
+      en: 'I handed over my own card with both hands too: "I''m (my name) from Aoba Systems. Pleased to meet you." I exchanged cards with Kobayashi-san as well, and laid the cards out on the table in the order the two of them were sitting. I put Section Chief Mori''s card on top of my card case.'
+    teach: { words: [名刺入れ] }
+    next: buchou_welcome
+
+  buchou_welcome:
+    type: line
+    speaker: yamamoto
+    text: 本日は、お忙しいところありがとうございます。どうぞ、おかけになってください。お飲み物は、コーヒーとお茶と、どちらになさいますか。
+    source: authored
+    hints:
+      ja: 部長が、お客様に「座ってください」とていねいに言いました。飲み物は、コーヒーとお茶のどちらがいいか聞いています。
+      note: 「おかけになって」＝「座って」の尊敬語（お〜になる）。「なさいます」＝「します」の尊敬語。
+      en: Thank you for making the time today. Please, have a seat. What would you like to drink, coffee or tea?
+    teach: { grammar: [g-o-ni-naru, g-tokubetsu-sonkeigo] }
+    next: serve
+
+  # The 召し上がる target: (どうぞ／お茶です。／失礼いたします。) + 召し上がってください／お召し上がりください, also お飲み
+  # ください／お飲みになってください (correct honorific forms of 飲む). A plain お茶をどうぞ／どうぞ, or 飲んでください (correct
+  # Japanese, too plain for clients), branches to tea_plain, where 部長 models 召し上がってください.
+  serve:
+    type: input
+    text: お二人とも、お茶がいいとのことだった。お茶を入れて、会議室に持ってきた。お二人の前に置いて、何と言おう？
+    source: authored
+    hints:
+      ja: お客様に「飲んでください」とていねいに言いましょう。「飲む」の尊敬語は「召し上がる」です。「どうぞ、召し上がってください」。
+      note: 「召し上がる」＝「食べる」「飲む」の尊敬語。お願いは「召し上がってください」。
+      en: They both asked for tea. I made it and brought it to the meeting room. As I set the tea in front of the two of them, what should I say?
+    accept:
+      - prefix: ['', お茶です。, お茶をお持ちしました。, 失礼いたします。, 失礼します。, お茶をどうぞ。]
+        core: [どうぞ召し上がってください, 召し上がってください, どうぞお召し上がりください, お召し上がりください, 温かいうちにどうぞ召し上がってください, 温かいうちに召し上がってください,
+          どうぞお飲みください, お飲みください, どうぞお飲みになってください, お飲みになってください]
+      - お茶をどうぞ召し上がってください
+    next: tea_line
+    branches:
+      - { accept: [お茶をどうぞ, どうぞ, お茶です, お茶をお持ちしました, 失礼いたします。お茶をどうぞ, 失礼します。お茶をどうぞ, お茶をお持ちしました。どうぞ, 飲んでください, どうぞ飲んでください, お茶を飲んでください], next: tea_plain }
+
+  tea_line:
+    type: line
+    text: 「どうぞ、召し上がってください」とお茶を出すと、森課長は「ありがとうございます」と、一口飲まれた。
+    source: authored
+    hints:
+      ja: お茶を出しました。森課長は「ありがとう」と言って、少し飲みました。
+      note: 「召し上がる」＝「飲む」「食べる」の尊敬語。「飲まれた」＝「飲んだ」の尊敬語（受け身の形）。「一口」＝口に一回入れるくらい、少し。
+      en: When I served the tea with "Please, help yourselves," Section Chief Mori said "Thank you" and took a sip.
+    teach: { words: [召し上がる], grammar: [g-tokubetsu-sonkeigo, g-ukemi-sonkei] }
+    next: mori_project
+
+  tea_plain:
+    type: line
+    speaker: yamamoto
+    text: 寒い中、ありがとうございます。温かいうちに、どうぞ召し上がってください。
+    source: authored
+    hints:
+      ja: 部長が、お客様に「温かい間に、飲んでください」とていねいに言いました。
+      note: 「召し上がる」＝「飲む」「食べる」の尊敬語。お客様に飲み物を出す時は「どうぞ、召し上がってください」とよく言います。「〜うちに」＝〜が変わる前に。
+      en: Thank you for coming out in the cold. Please, have it while it's warm.
+    teach: { words: [召し上がる], grammar: [g-tokubetsu-sonkeigo] }
+    next: mori_project
+
+  mori_project:
+    type: line
+    speaker: mori
+    text: では、さっそくですが。弊社のショールームでは、今、来店のご予約を電話だけで受けております。それを、ウェブからもできるようにしたいんです。新しい予約の画面を、二月末までにお願いできればと考えております。
+    source: authored
+    hints:
+      ja: 大川商事のショールームに来るお客様は、今は電話でしか予約できません。ウェブでも予約できる画面を、二月の終わりまでに作ってほしいです。
+      note: 「弊社」＝自分の会社（へりくだった言い方）。「来店」＝店に来ること。「二月末」＝二月の終わり。
+      en: Well, let's get started. At our showroom, we currently take bookings for visits by phone only. We'd like customers to be able to book on the web as well. We were hoping you could build the new booking screen for us by the end of February.
+    teach: { words: [弊社, ショールーム, 来店, 予約, 画面] }
+    next: show_doc
+
+  show_doc:
+    type: choice
+    text: 部長に目で合図された。スケジュールの資料を画面に映して、お二人に見てもらおう。
+    source: authored
+    hints:
+      ja: お客様に、資料を見てもらいます。お客様が見ることを、ていねいに言いましょう。
+      note: 「ご覧ください」＝「見てください」の尊敬語。「拝見する」＝自分が「見る」の謙譲語。
+      en: The department head signals me with a glance. I'll put the schedule up on the screen and have the two of them look at it.
+    options:
+      - text: スケジュールの案を作ってまいりました。画面をご覧ください。
+        en: We've prepared a draft schedule. Please take a look at the screen.
+        next: schedule
+      - text: お手元の資料と同じものです。どうぞ、ご覧ください。
+        en: It's the same as the handout in front of you. Please, take a look.
+        next: schedule
+      - text: スケジュールの案を作ってまいりました。画面を拝見してください。
+        en: We've prepared a draft schedule. Please have a look at the screen.
+        next: show_again
+        etiquette:
+          ja: 「拝見する」は、自分が見ることを低くして言う謙譲語なので、お客様が見ることには使いません。お客様には「ご覧ください」「ご覧になってください」と言うと、相手を高めることができます。
+          en: 拝見する lowers your own looking (it is humble), so it isn't used for what a client does. For a client, ご覧ください or ご覧になってください raises the other person instead.
+
+  # After the slip: only the two ご覧ください options.
+  show_again:
+    type: choice
+    text: ……あ、お客様が見るんだから、「拝見」じゃなくて、「ご覧ください」だ。
+    source: authored
+    hints:
+      ja: お客様が見る時は「ご覧ください」と言います。
+      note: 「ご覧ください」＝「見てください」の尊敬語。
+      en: "...Ah, they're the ones looking, so not 拝見 but ご覧ください."
+    teach: { grammar: [g-tokubetsu-sonkeigo] }
+    options:
+      - { text: 失礼いたしました。画面をご覧ください。, en: "Excuse me. Please take a look at the screen.", next: schedule }
+      - { text: 失礼いたしました。お手元の資料と同じものです。どうぞ、ご覧ください。, en: "Excuse me. It's the same as the handout in front of you. Please, take a look.", next: schedule }
+
+  schedule:
+    type: line
+    style: document
+    text: |-
+      【ショールーム予約画面　スケジュール（案）】
+      一月　　　ご要望の確認・画面の設計
+      二月上旬　開発
+      二月中旬　テスト（大川商事様にもご確認いただきます）
+      二月二十六日（金）　納品
+    source: authored
+    hints:
+      ja: スケジュールです。一月に、何がほしいかを聞いて、画面を考えます。二月の初めに作って、二月の真ん中にテストして、二月二十六日にわたします。
+      note: 「要望」＝こうしてほしいという気持ち。「設計」＝作る前に、形やしくみを考えること。「上旬」＝月の初めの十日。「中旬」＝月の真ん中の十日。「納品」＝できた物をお客様にわたすこと。
+      en: "[Showroom booking screen: schedule (draft)] January: confirming your requirements, screen design / Early February: development / Mid-February: testing (Ōkawa Trading will check too) / Fri 26 February: delivery"
+    teach: { words: [要望, 設計, 納品] }
+    next: kobayashi_q
+
+  kobayashi_q:
+    type: line
+    speaker: client
+    text: 一つ、よろしいですか。この画面は、スマホからでもご覧になれますか。お客様の多くは、スマホで予約されると思いますので。
+    source: authored
+    hints:
+      ja: 小林さんの質問です。お客様は、スマホでもこの画面を見られますか。たくさんのお客様がスマホで予約すると思います。
+      note: 「ご覧になれますか」＝「見られますか」の尊敬語。「予約される」＝「予約する」の尊敬語（受け身の形）。お客様がすることなので、尊敬語を使っています。
+      en: May I ask one thing? Will customers be able to see this screen on a smartphone too? I think most of our customers will book on their phones.
+    teach: { words: [ご覧], grammar: [g-tokubetsu-sonkeigo, g-ukemi-sonkei] }
+    next: answer
+
+  answer:
+    type: choice
+    text: 小林さんに答えよう。
+    source: authored
+    hints:
+      ja: スマホでも使える画面を作ると答えましょう。
+      note: 「対応する」＝ここでは、スマホでも使えるようにすること。
+      en: I'll answer Kobayashi-san.
+    options:
+      - { text: はい。スマホでも見やすい画面にいたします。, en: "Yes. We'll make the screen easy to read on a smartphone too.", next: buchou_said }
+      - { text: はい、スマホにも対応いたします。テストも、スマホで行います。, en: "Yes, it will work on smartphones too. We'll test on smartphones as well.", next: buchou_said }
+
+  buchou_said:
+    type: line
+    speaker: yamamoto
+    text: 先ほど森課長が言われたように、納品は二月末ですから、テストの時間もしっかり取りたいと思います。ほかに、何かお聞きになりたいことはございますか。
+    source: authored
+    hints:
+      ja: 部長が言いました。森課長が言ったとおり、二月の終わりにわたすので、テストの時間をたくさん作りたいです。ほかに質問はありますか。
+      note: 「言われた」＝「言った」の尊敬語（受け身の形）。「お聞きになりたい」＝「聞きたい」の尊敬語（お〜になる）。「先ほど」＝さっき（ていねいな言い方）。
+      en: As you said earlier, Section Chief Mori, delivery is at the end of February, so we want to set aside plenty of time for testing. Is there anything else you'd like to ask?
+    teach: { grammar: [g-ukemi-sonkei, g-o-ni-naru] }
+    next: kobayashi_mail
+
+  kobayashi_mail:
+    type: line
+    speaker: client
+    text: 今日はこのくらいで大丈夫です。細かいご要望は、今日のお話を社内でまとめて、明日、メールでお送りします。
+    source: authored
+    hints:
+      ja: 今日の質問はもうありません。何がほしいか、くわしいことは、会社の中で話し合って、明日メールで送ります。
+      note: 「社内」＝会社の中。「まとめる」＝いろいろな話を、一つにわかりやすくする。「お送りします」＝「送ります」の謙譲語。
+      en: That's all for today. We'll put together the detailed requirements in-house from today's discussion and send them to you by email tomorrow.
+    teach: { words: [まとめる] }
+    next: mori_call
+
+  mori_call:
+    type: line
+    speaker: mori
+    text: そういえば、年末に小林がお電話した時は、{player}さんが受けてくださったんですね。ていねいに伝えていただいて、ありがとうございました。
+    source: authored
+    hints:
+      ja: 森課長は、年末の小林さんの電話を、{player}さんが受けたことを知っています。ていねいに伝えてくれて、ありがとうと言っています。
+      note: 「受けてくださった」＝「受けてくれた」の尊敬語。「〜ていただいて」＝「〜てもらって」の謙譲語。
+      en: Come to think of it, you were the one who took Kobayashi's call at the end of the year. Thank you for passing the message on so carefully.
+    teach: { grammar: [g-tokubetsu-sonkeigo] }
+    next: reply
+
+  reply:
+    type: choice
+    text: 森課長に、お礼を言われた。
+    source: authored
+    hints:
+      ja: 森課長が、ありがとうと言いました。ていねいに返しましょう。
+      note: 「とんでもないです」＝「そんなことはありません」のていねいな言い方。お礼を言われた時の返事によく使います。
+      en: Section Chief Mori thanked me.
+    options:
+      - { text: とんでもないです。こちらこそ、ありがとうございました。, en: "Not at all. Thank you too.", next: see_off }
+      - { text: いえ、お電話をいただいて、ありがとうございました。, en: "No, thank you for calling us.", next: see_off }
+
+  see_off:
+    type: line
+    text: 打ち合わせは十一時に終わった。部長と一緒に、エレベーターの前まで、お二人を見送る。
+    source: authored
+    hints:
+      ja: 打ち合わせが終わりました。お客様が帰るので、エレベーターのところまで行きます。
+      note: 「見送る」＝帰る人と一緒に行って、さようならを言う。
+      en: The meeting finished at eleven. With the department head, I see the two of them off at the lift.
+    teach: { words: [見送る] }
+    next: bye
+
+  # The goodbye at the lift: thanks for today (本日は（お忙しいところ）ありがとうございました), お気をつけてお帰りください
+  # (review: g-o-kudasai), 今後ともよろしくお願いいたします, or two of them together. A bare さようなら is too casual for
+  # clients and a bare はい says nothing: no list.
+  bye:
+    type: input
+    text: エレベーターのドアが開いた。お二人に、最後のあいさつをしよう。
+    source: authored
+    hints:
+      ja: 来てくれたことに、お礼を言いましょう。「本日は、ありがとうございました」。
+      note: 「本日」＝今日（ていねいな言い方）。「お気をつけてお帰りください」＝「気をつけて帰ってください」のていねいな言い方。
+      en: The lift doors opened. I'll say my last goodbye to the two of them.
+    accept:
+      - prefix: ['', 本日はありがとうございました。, 本日はお忙しいところありがとうございました。, ありがとうございました。, 本日はお越しいただきありがとうございました。]
+        core: [お気をつけてお帰りください, 今後ともよろしくお願いいたします, 今後ともどうぞよろしくお願いいたします, 今後ともよろしくお願いします, これからよろしくお願いいたします, これからよろしくお願いします,
+          どうぞよろしくお願いいたします, よろしくお願いいたします, よろしくお願いします, 失礼いたします, お気をつけて]
+      - 本日はありがとうございました
+      - 今日はありがとうございました
+      - 今日はお忙しいところありがとうございました
+      - 本日はお忙しいところありがとうございました
+      - 本日はお忙しいところ、お越しいただきありがとうございました
+      - 本日はお越しいただきありがとうございました
+      - お越しいただきありがとうございました
+      - ありがとうございました
+      - 寒い中ありがとうございました
+      - 寒い中、お越しいただきありがとうございました
+    next: buchou_after
+
+  buchou_after:
+    type: line
+    speaker: yamamoto
+    text: お疲れさま。名刺交換も、落ち着いてできてたね。このプロジェクトは、{player}さんと田中さんの二人に担当してもらうから、よろしく。
+    source: authored
+    hints:
+      ja: 部長が「よくできた」と言っています。この仕事は、{player}さんと田中さんがすることになりました。
+      note: 「落ち着いて」＝あわてないで。「担当する」＝その仕事を自分の仕事として受け持つ。
+      en: Good work. You handled the card exchange calmly, too. You and Tanaka-san will be in charge of this project, so I'm counting on you.
+    teach: { words: [担当] }
+    next: close
+
+  close:
+    type: line
+    text: 席に戻って、もらった名刺を名刺入れにしまった。明日、小林さんから要望のメールが来る。二月末まで、忙しくなりそうだ。
+    source: authored
+    hints:
+      ja: 机に戻りました。明日、小林さんからメールが来ます。二月の終わりまで、忙しくなると思います。
+      note: 「しまう」＝物を入れるところに入れる。「〜そうだ」＝ここでは、そうなると思う（様子・予想）。
+      en: Back at my desk, I put the cards I'd received into my card case. Tomorrow Kobayashi-san's email with the requirements arrives. It looks like it'll be busy until the end of February.
+    next: done
+
+  done:
+    type: end
