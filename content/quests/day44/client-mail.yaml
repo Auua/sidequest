@@ -1,0 +1,311 @@
+# Day 44, 夕方 at the office (Tuesday 12 January 2027): following 田中先輩's lunchtime advice (day44-tanaka-lunch), she
+#   writes to 小林さん (大川商事) to ask, gently, whether he has looked at the 画面の案 sent on Fri 8 Jan, and asks a new
+#   question she noticed on yesterday's holiday: can customers book on 祝日? A document she composes, then 小林さん's reply.
+#   All profiles.
+# Canon before today: day 39 (the 要望: bookings every 三十分, 午前十時 to 午後六時; no bookings on Wednesdays, the showroom's
+#   定休日; nothing about 祝日); day 39's reply opening (大川商事　小林様／いつもお世話になっております／青葉システムの〜です);
+#   day44-tanaka-lunch (the 画面の案 went on Friday afternoon; no answer yet; 田中先輩: mail again with ご確認いただけました
+#   でしょうか, and add when you'd like an answer by). 小林さん calls his boss 森 (no 課長) to an outside company.
+# Flow: open (五時, still no reply) → subject (choice, both fine) → draft1 (document: greeting, the 案 went on Friday) →
+#   ask_q (typed, ご〜いただく review: ご確認いただけましたでしょうか; a correct 見ていただけましたか branches to ask_plain,
+#   where 田中先輩 suggests ご確認, then rejoins) → holiday (yesterday was a 祝日; the 要望 says nothing about it) → noka_q
+#   (typed, the のでしょうか target: 祝日も予約できるのでしょうか; a correct 〜ますか／〜でしょうか without の branches to
+#   noka_plain, where 田中先輩 suggests のでしょうか, then rejoins) → closing (choice; etiquette: 至急、返事をください →
+#   closing_again with the two remaining) → final (document: the whole mail) → sent → reply_in → kobayashi_reply
+#   (document) → tanaka_end → close → done.
+# Grammar (coverage map, day 44): new target g-no-deshou-ka (vault "普通形のでしょうか (kohtelias kysymys)"): holiday, noka_plain, final; her typed noka_q. Review: g-go-itadaku (ask_plain,
+#   final ご確認いただけましたでしょうか, closing ご返信いただけますと, kobayashi_reply), g-te-yokatta (tanaka_end).
+# Carried over: 件名, 要望, 定休日, 画面, 案 (day 39), 取引先 (day 29), 小林さん (`client`).
+# Registers: her mail business keigo; 小林さん's reply business keigo (申し訳ございません, 〜ております, 森); 田中先輩
+#   casual-polite.
+# Etiquette point: pressing a client with 至急、返事をください reads as a demand; a polite deadline (今週中にご返信いただけ
+#   ますと幸いです／木曜日までにご確認いただけますでしょうか) asks for the same thing (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 44 client mail"): 小林さん replied about 三十分 later: sorry for the delay; he and 森 are
+#   looking at the 画面の案 and will send their comments (ご意見) by Thursday (14 Jan); on 祝日 the showroom is open unless the
+#   holiday falls on a Wednesday, so bookings should be possible on holidays.
+# validate warnings kept: お忙しい (honorific お + 忙しい; JMdict lists 忙しい), 今週中 (merged reading, not taught), せる
+#   (causative 目立たせる in a hint), 幸い (authored gloss for the set phrase 〜と幸いです).
+# Typed answers in full forms; the engine strips fillers. A bare はい／確認しました is in no list.
+id: day44-client-mail
+title: 夕方・小林さんへのメール
+review: unreviewed
+start: open
+readings:
+  田中: たなか
+  小林: こばやし
+  森: もり
+  大川商事: おおかわしょうじ
+  青葉: あおば
+  様: さま
+  五時: ごじ
+  案: あん
+  今週中: こんしゅうちゅう
+  三十分: さんじゅっぷん
+  定休日: ていきゅうび
+  お手数: おてすう
+  お送り: { reading: おおくり, base: 送る }
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  件名: { id: 1255960, sense: 2 }    # "subject (of an email)", as in day39-requirements
+  案: { id: 1154770, sense: 1 }      # 画面の案: "plan; proposal"
+  合う: { id: 1284430, sense: 2 }    # 合ってるよ: "to fit, to match" (to be right)
+  幸い: { gloss: "(I would be) grateful (if...)" }   # 〜いただけますと幸いです: a set business phrase
+nodes:
+  open:
+    type: line
+    text: 夕方五時。小林さんからの返事は、まだない。田中さんのアドバイスどおり、もう一度メールを書こう。
+    source: authored
+    hints:
+      ja: 夕方になっても、小林さんから返事が来ません。昼に田中先輩が言ったとおり、もう一回メールを書きます。
+      note: 「アドバイスどおり」＝アドバイスのとおりに（名詞＋どおり）。「まだない」＝今も来ていない。
+      en: Five in the evening. Still no reply from Kobayashi-san. As Tanaka-san advised, I'll write to him once more.
+    teach: { words: [アドバイス] }
+    next: subject
+
+  subject:
+    type: choice
+    text: まずは件名だ。
+    source: authored
+    hints:
+      ja: メールの題名を選びましょう。どちらでも大丈夫です。
+      note: 「件名」＝メールの題名。「ご確認のお願い」＝確認してください、というていねいなお願い。【　】は、件名を目立たせる時によく使います。
+      en: First, the subject line.
+    teach: { words: [件名] }
+    options:
+      - { text: 予約画面の案について（ご確認のお願い）, en: "The booking screen proposal (request for confirmation)", next: draft1 }
+      - { text: 【ご確認のお願い】予約画面の案について, en: "[Request for confirmation] The booking screen proposal", next: draft1 }
+
+  draft1:
+    type: line
+    style: document
+    text: |-
+      大川商事　小林様
+      いつもお世話になっております。青葉システムの{player}です。
+      先週の金曜日に、予約画面の案をお送りいたしました。
+    source: authored
+    hints:
+      ja: メールの始めです。いつものあいさつのあとで、金曜日に画面の案を送ったことを書きました。
+      note: 「お送りいたしました」＝送りました、の謙譲語（お＋ます形＋いたす）。「案」＝考えて作った、まだ決まっていないもの。
+      en: "Ōkawa Trading, Mr Kobayashi. Thank you for your continued support. This is (my name) from Aoba Systems. Last Friday I sent you the proposal for the booking screen."
+    teach: { words: [案] }
+    next: ask_q
+
+  # ご〜いただく (review): ご確認いただけましたでしょうか, with ご覧 or ご確認, いただけましたか／いただけたでしょうか, also
+  # もう／すでに in front. The same question with a plain 見ていただけましたか (correct, a little less formal) branches to
+  # ask_plain, where 田中先輩 suggests ご確認, then rejoins. A bare 確認しましたか is too blunt to a client: no list.
+  ask_q:
+    type: input
+    text: 次に、案を見てもらえたか、ていねいに聞こう。
+    source: authored
+    hints:
+      ja: 「ご確認いただけましたでしょうか」と、とてもていねいに聞きましょう。
+      note: 「ご＋漢語＋いただく」＝相手がしてくれることを、へりくだって言う形。「〜いただけましたでしょうか」＝してもらえましたか、のとてもていねいな聞き方。
+      en: Next, I'll ask politely whether he's had a chance to look at it.
+    accept:
+      - prefix: ['', もう, すでに, 案は, 案を, もう案を, お忙しいところ恐れ入りますが、, お手数ですが、]
+        core: [ご確認いただけましたでしょうか, ご確認いただけましたか, ご確認いただけたでしょうか, ご覧いただけましたでしょうか, ご覧いただけましたか, ご覧いただけたでしょうか, ご確認いただけましたでしょうか？, ご確認いただいておりますでしょうか, ご確認いただけておりますでしょうか, ご確認いただきましたでしょうか, ご覧いただきましたでしょうか]
+    next: holiday
+    branches:
+      - accept:
+          - prefix: ['', もう, 案は, 案を, もう案を]
+            core: [見ていただけましたか, 見ていただけましたでしょうか, 見ていただけたでしょうか, 確認していただけましたか, 確認していただけましたでしょうか, 見ていただきましたか, 確認していただきましたか]
+        next: ask_plain
+
+  ask_plain:
+    type: line
+    speaker: tanaka
+    text: 後ろからちょっとごめんね。うん、合ってるよ。お客様へのメールなら、「ご確認いただけましたでしょうか」にすると、もっとていねいかな。
+    source: authored
+    hints:
+      ja: 田中先輩が通りかかって、メールを見ました。正しいけれど、お客様には「ご確認いただけましたでしょうか」のほうがもっとていねいだ、と言っています。
+      note: 「合っている」＝正しい。「ご確認いただく」＝確認してもらう、の謙譲語（ご＋漢語＋いただく）。
+      en: Sorry, peeking over your shoulder. Yes, that's right. For a client, "ご確認いただけましたでしょうか" would be even politer.
+    teach: { words: [合う], grammar: [g-go-itadaku] }
+    next: holiday
+
+  holiday:
+    type: line
+    text: そういえば、昨日は祝日だった。要望には「水曜日は定休日」と書いてあったけど、祝日のことは書いていない。祝日も予約できるのでしょうか、と聞いておこう。
+    source: authored
+    hints:
+      ja: 昨日は休みの日でした。小林さんの要望には、祝日に予約ができるかどうか、書いてありません。それも聞いておきます。
+      note: 「祝日」＝国の決めた休みの日。「定休日」＝店が毎週決まって休む日。「〜のでしょうか」＝ていねいに、やわらかく聞く言い方（事情を教えてもらう）。
+      en: Come to think of it, yesterday was a public holiday. The requirements said "closed on Wednesdays" but nothing about holidays. I'll ask whether bookings can be made on holidays too.
+    teach: { words: [祝日, 要望, 定休日], grammar: [g-no-deshou-ka] }
+    next: noka_q
+
+  # The のでしょうか target: 祝日も（は）予約できるのでしょうか, 祝日もショールームは営業している／開いているのでしょうか,
+  # 祝日の予約は受け付けるのでしょうか, and with なお、 or もう一点、 in front. The same question with 〜ますか／〜でしょうか
+  # (祝日も予約できますか／できるでしょうか) is correct and branches to noka_plain, where 田中先輩 suggests のでしょうか.
+  noka_q:
+    type: input
+    text: 祝日について、ていねいに質問を書こう。
+    source: authored
+    hints:
+      ja: 「祝日も予約できるのでしょうか」と書きましょう。
+      note: 「〜のでしょうか」＝「〜んですか」のていねいな形。相手の事情をやわらかく聞く時に使います。「できる＋のでしょうか」のように、普通形につけます。
+      en: I'll write a polite question about holidays.
+    accept:
+      - prefix: ['', なお、, また、, もう一点、, それから、, ところで、, 一つ質問ですが、, もう一つ、]
+        core: [祝日も予約できるのでしょうか, 祝日は予約できるのでしょうか, 祝日も予約ができるのでしょうか, 祝日も予約を受け付けるのでしょうか, 祝日の予約は受け付けるのでしょうか, 祝日の予約はできるのでしょうか, 祝日もショールームは営業しているのでしょうか, 祝日もショールームは開いているのでしょうか, 祝日は営業しているのでしょうか, 祝日も営業しているのでしょうか, 祝日も営業されているのでしょうか, 祝日は予約を受け付けないのでしょうか, 祝日は予約できないのでしょうか, 祝日も予約は可能なのでしょうか, 祝日の予約は可能なのでしょうか, 祝日はお休みなのでしょうか, 祝日も予約できるようにするのでしょうか]
+    next: closing
+    branches:
+      - accept:
+          - prefix: ['', なお、, また、, もう一点、, それから、, ところで、]
+            core: [祝日も予約できますか, 祝日は予約できますか, 祝日も予約できるでしょうか, 祝日は予約できるでしょうか, 祝日も予約できますでしょうか, 祝日の予約はできますか, 祝日の予約はできるでしょうか, 祝日も営業していますか, 祝日も営業していますでしょうか, 祝日は営業していますか, 祝日もショールームは開いていますか, 祝日も予約は可能でしょうか, 祝日も予約は可能ですか, 祝日の予約は可能でしょうか, 祝日はお休みですか, 祝日はお休みでしょうか, 祝日も予約できるんですか, 祝日は予約できるんですか, 祝日も営業しているんですか]
+        next: noka_plain
+
+  noka_plain:
+    type: line
+    speaker: tanaka
+    text: それでも大丈夫。でも、先方の事情を聞く質問だから、「祝日も予約できるのでしょうか」のほうが、やわらかいかもね。
+    source: authored
+    hints:
+      ja: 田中先輩は、今の書き方でも大丈夫だけれど、「〜のでしょうか」にすると、もっとやわらかくなる、と言っています。
+      note: 「先方」＝相手の会社や人（仕事の言葉）。「事情」＝そうなっている理由や様子。「〜のでしょうか」＝相手の事情を、ひかえめに聞く言い方。
+      en: That's fine too. But since you're asking about how things are on their side, "祝日も予約できるのでしょうか" might sound softer.
+    teach: { words: [先方, 事情], grammar: [g-no-deshou-ka] }
+    next: closing
+
+  # Option 3 is the etiquette slip (its en is literal).
+  closing:
+    type: choice
+    text: 最後に、返事がほしい日も書いておこう。
+    source: authored
+    hints:
+      ja: 田中先輩のアドバイスどおり、いつまでに返事がほしいか、ていねいに書きましょう。
+      note: 「〜いただけますと幸いです」＝〜してもらえるとうれしいです（とてもていねいなお願い）。「お手数ですが」＝面倒をかけますが。
+      en: Finally, I'll say when I'd like an answer by.
+    options:
+      - text: お忙しいところ恐れ入りますが、今週中にご返信いただけますと幸いです。
+        en: "I'm sorry to trouble you when you're busy, but I'd be grateful for a reply within this week."
+        next: final
+      - text: お手数ですが、木曜日までにご確認いただけますでしょうか。
+        en: "I'm sorry for the trouble, but could you check it by Thursday?"
+        next: final_thu
+      - text: 至急、返事をください。
+        en: "Reply urgently, please."
+        next: closing_again
+        etiquette:
+          ja: 取引先に「至急、返事をください」と書くと、命令のように強く聞こえることがあります。返事がほしい日は、「今週中にご返信いただけますと幸いです」「木曜日までにご確認いただけますでしょうか」のように、お願いの形で書くことが多いです。
+          en: Writing 至急、返事をください ("reply urgently, please") to a client can read like an order. A deadline is usually put as a request instead, such as 今週中にご返信いただけますと幸いです or 木曜日までにご確認いただけますでしょうか.
+
+  # After the slip: only the two polite closings.
+  closing_again:
+    type: choice
+    text: ……これでは、命令みたいだ。書き直そう。
+    source: authored
+    hints:
+      ja: 取引先へのお願いなので、ていねいな形で書き直しましょう。
+      note: 「命令」＝「しなさい」と言うこと。「書き直す」＝もう一度、書く。
+      en: "...That sounds like an order. I'll rewrite it."
+    options:
+      - text: お忙しいところ恐れ入りますが、今週中にご返信いただけますと幸いです。
+        en: "I'm sorry to trouble you when you're busy, but I'd be grateful for a reply within this week."
+        next: final
+      - text: お手数ですが、木曜日までにご確認いただけますでしょうか。
+        en: "I'm sorry for the trouble, but could you check it by Thursday?"
+        next: final_thu
+
+  final:
+    type: line
+    style: document
+    text: |-
+      件名：予約画面の案について（ご確認のお願い）
+      大川商事　小林様
+      いつもお世話になっております。青葉システムの{player}です。
+      先週の金曜日に、予約画面の案をお送りいたしました。ご確認いただけましたでしょうか。
+      また、ご要望には水曜日の定休日について書かれていましたが、祝日も予約できるのでしょうか。
+      お忙しいところ恐れ入りますが、今週中にご返信いただけますと幸いです。
+      よろしくお願いいたします。
+    source: authored
+    hints:
+      ja: できあがったメールです。案を見てもらえたかと、祝日に予約ができるかを聞いて、今週中に返事をお願いしています。
+      note: 「書かれていました」＝書いてありました（受身）。「幸いです」＝うれしいです（ていねいな書き言葉）。
+      en: "Subject: The booking screen proposal (request for confirmation). Ōkawa Trading, Mr Kobayashi. Thank you for your continued support. This is (my name) from Aoba Systems. Last Friday I sent you the proposal for the booking screen. Have you had a chance to look at it? Also, your requirements mentioned the Wednesday closing day: can bookings be made on public holidays too? I'm sorry to trouble you when you're busy, but I'd be grateful for a reply within this week. Kind regards."
+    teach: { words: [幸い], grammar: [g-no-deshou-ka, g-go-itadaku] }
+    next: sent
+
+  final_thu:
+    type: line
+    style: document
+    text: |-
+      件名：予約画面の案について（ご確認のお願い）
+      大川商事　小林様
+      いつもお世話になっております。青葉システムの{player}です。
+      先週の金曜日に、予約画面の案をお送りいたしました。ご確認いただけましたでしょうか。
+      また、ご要望には水曜日の定休日について書かれていましたが、祝日も予約できるのでしょうか。
+      お手数ですが、木曜日までにご確認いただけますでしょうか。
+      よろしくお願いいたします。
+    source: authored
+    hints:
+      ja: できあがったメールです。案を見てもらえたかと、祝日に予約ができるかを聞いて、木曜日までに確認をお願いしています。
+      note: 「書かれていました」＝書いてありました（受身）。「お手数ですが」＝面倒をかけますが（お願いの前の言葉）。
+      en: "Subject: The booking screen proposal (request for confirmation). Ōkawa Trading, Mr Kobayashi. Thank you for your continued support. This is (my name) from Aoba Systems. Last Friday I sent you the proposal for the booking screen. Have you had a chance to look at it? Also, your requirements mentioned the Wednesday closing day: can bookings be made on public holidays too? I'm sorry for the trouble, but could you check it by Thursday? Kind regards."
+    teach: { words: [お手数], grammar: [g-no-deshou-ka, g-go-itadaku] }
+    next: sent
+
+  sent:
+    type: line
+    text: もう一度読み直して、送信ボタンを押した。
+    source: authored
+    hints:
+      ja: まちがいがないか、もう一回読んでから、メールを送りました。
+      note: 「読み直す」＝もう一度読む。「送信」＝メールなどを送ること。
+      en: I read it through once more and press send.
+    teach: { words: [読み直す, 送信] }
+    next: reply_in
+
+  reply_in:
+    type: line
+    text: 三十分後、小林さんから返事が来た。
+    source: authored
+    hints:
+      ja: 三十分たって、小林さんの返事が届きました。
+      note: 「〜後」＝〜たってから。
+      en: Thirty minutes later, a reply from Kobayashi-san arrives.
+    next: kobayashi_reply
+
+  kobayashi_reply:
+    type: line
+    style: document
+    text: |-
+      青葉システム株式会社　{player}様
+      お世話になっております。大川商事の小林です。
+      ご連絡が遅くなり、申し訳ございません。画面の案は、森と一緒に確認しております。木曜日までに、意見をまとめてお送りいたします。
+      祝日は、水曜日でなければショールームを開けておりますので、予約できるようにしていただけますでしょうか。
+      よろしくお願いいたします。
+    source: authored
+    hints:
+      ja: 小林さんは、返事が遅れたことをあやまっています。森課長と一緒に案を見ていて、木曜日までに意見を送るそうです。祝日も、水曜日でなければショールームは開いているので、予約できるようにしてほしいそうです。
+      note: 「申し訳ございません」＝すみません、のとてもていねいな言い方。「森と」＝社外の人には、自分の上司も「さん」や「課長」をつけないで言います。「意見をまとめる」＝考えを一つにして整理する。
+      en: "Aoba Systems Co., Ltd., (my name). Thank you for your support. This is Kobayashi from Ōkawa Trading. I'm very sorry for the late reply. Mori and I are going through the screen proposal together. I'll put our comments together and send them by Thursday. On public holidays the showroom is open unless it's a Wednesday, so could you make bookings possible on those days? Kind regards."
+    teach: { words: [申し訳, 意見, まとめる] }
+    next: tanaka_end
+
+  tanaka_end:
+    type: line
+    speaker: tanaka
+    text: ほら、ちゃんと見てくれてたでしょ？ 祝日のことも、聞いておいてよかったね。
+    source: authored
+    hints:
+      ja: 小林さんは案を見ていました。祝日のことを聞いたのも正しかった、と田中先輩が言っています。
+      note: 「ほら」＝相手の注意を向ける言葉（言ったとおりでしょう？）。「〜てよかった」＝〜して、よかった。
+      en: See? He was looking at it after all. And it's a good thing you asked about the holidays too.
+    teach: { grammar: [g-te-yokatta] }
+    next: close
+
+  close:
+    type: line
+    text: 木曜日に、意見が届く。カレンダーに「祝日も予約可」とメモをして、パソコンを閉じた。
+    source: authored
+    hints:
+      ja: 木曜日に、小林さんたちの意見が来ます。祝日も予約できることをメモして、今日の仕事を終えました。
+      note: 「届く」＝送ったものが着く。「予約可」＝予約できる（「可」＝できる、の短い書き方）。
+      en: "Their comments will come on Thursday. I note \"Holidays: bookable\" on the calendar and close my laptop."
+    teach: { words: [届く] }
+    next: done
+
+  done:
+    type: end
