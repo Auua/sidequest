@@ -1,0 +1,373 @@
+# Day 37, 夜, 駅前のジム (station away slot `away: gym`; Tuesday 5 January 2027). After work, she goes to the gym by
+# the station, as she told 部長 at lunch (day37-goals: 今年は毎週ジムに行くことにしました).
+# Flow: open (the 新春入会キャンペーン poster: no joining fee until 31 Jan) → the staff member (`gym-staff`, 接客敬語:
+#   見学だけでもかまいません) → first (choice, both fine: hear about joining | look round first → tour) → the price plans
+#   (document) → staff_plans (ナイト会員 is a good deal after work) → the rules sheet (document: V辞書形／ないこと) →
+#   staff_rules (タオル and wiping the machines; イヤホンで聞いてもかまいません, drinks with a lid) → ask_today (typed, the
+#   てもかまいません target: 今日、少し使ってもかまいませんか; てもいいですか／使えますか／体験できますか accepted too) →
+#   staff_today (a free trial; towel and shoes lent) → trial (twenty minutes on the bike; someone is waiting) → wipe
+#   (choice, etiquette: wiping the bike with the towel before handing over is right; getting off and leaving it is the
+#   slip, and wipe_again offers only the two good options) → quiz (typed: what to bring next time: タオルと室内用の
+#   シューズ, as an order-free list or with 〜こと／〜を持ってきます; one item alone is correct but half the answer and
+#   branches to quiz_more, where the staff adds the other) → decide (choice; flag `gym_member`): ナイト会員 | レギュラー会員
+#   (true) | think it over (false) → join_yes / join_no and their closes.
+# Grammar (coverage map rows for day 37, both status new):
+#   g-temo-kamawanai (new note, vault "～てもかまいません (saa tehdä, ei haittaa)"): staff_hello, staff_rules,
+#     staff_today.
+#   g-koto-meirei (new note, vault "V辞書形・ないこと (ohje, saanto)"): rules (the sheet), staff_rules (タオルを持って
+#     くること), quiz_more.
+# Registers: the staff member 接客敬語 (いらっしゃいませ, ご入会, お使いいただけます, かしこまりました, お客様); the player
+#   polite.
+# Reads: none. Flags later quests may read: `gym_member` = true (joined tonight; ナイト or レギュラー, not tracked) |
+#   false (looked round and tried it, will think it over; the campaign runs until 31 Jan).
+# New canon (docs/canon.md): 駅前のジム: open every day 七時–十一時; レギュラー会員 七千七百円 a month, ナイト会員 五千五百円
+#   (weekdays from 五時, all day at weekends), 入会金 三千三百円, free until 31 Jan (新春入会キャンペーン); the rules sheet
+#   (indoor shoes, bring a towel, wipe the machines, no more than 三十分 on one machine when busy, no shouting, return the
+#   locker key at the desk); drinks with a lid and music on earphones are allowed; she tried the bike for 二十分.
+# validate warnings kept: 黙々と (JMdict has 黙々; not taught), 一月三十一日 and the prices (merged numbers, not taught), 二十分 (duration), 試せる and せる
+#   (potential and causative forms in accepts and options; JMdict lists the base verbs).
+# Etiquette point: at a gym, wiping the machine you used before the next person gets on is usual and often a rule
+#   (hedged).
+id: day37-gym
+title: ジム
+review: unreviewed
+start: open
+readings:
+  一月三十一日: いちがつさんじゅういちにち   # merged date; not taught
+  入会金: にゅうかいきん
+  七千七百円: ななせんななひゃくえん
+  五千五百円: ごせんごひゃくえん
+  三千三百円: さんぜんさんびゃくえん
+  七時: しちじ
+  五時: ごじ
+  十一時: じゅういちじ
+  三十分: さんじゅっぷん
+  二十分: にじゅっぷん
+  大声: おおごえ
+  館内: かんない
+  申込書: もうしこみしょ
+  一日中: いちにちじゅう
+  何: なん                 # 何でしたか／何と言おう: なん (kuromoji reads なに)
+  お貸し: { reading: おかし, base: 貸す }
+  お待ち: { reading: おまち, base: 待つ }
+  お忘れ: { reading: おわすれ, base: 忘れる }
+senses:
+  拭く: 1357240                       # "to wipe"
+  得: { id: 1454490, sense: 1 }       # お得: "profit, advantage"
+  見学: { id: 1259440, sense: 1 }     # "study by observation; a look round"
+  貸す: { id: 1411160, sense: 1 }     # お貸しします: "to lend"
+  譲る: { id: 1357030, sense: 2 }     # 次の人に譲る: "to give way, to give up (a seat)"
+nodes:
+  open:
+    type: line
+    text: 仕事のあと、駅前のジムに来た。入口に「新春入会キャンペーン　一月三十一日まで入会金無料！」と書いた紙が貼ってある。ドアを開けると、明るい受付があった。
+    source: authored
+    hints:
+      ja: 会社のあと、駅の前のジムに来ました。一月三十一日までに入ると、最初のお金がかかりません。
+      note: 「入会」＝会やクラブに入ること。「入会金」＝入る時に一回だけ払うお金。「無料」＝お金がいらない。「受付」＝来た人の用事を聞くところ。
+      en: 'After work, I came to the gym by the station. A poster at the entrance says "New Year joining campaign: no joining fee until 31 January!" When I opened the door, there was a bright reception desk.'
+    teach: { words: [入会, 無料, 受付] }
+    next: staff_hello
+
+  staff_hello:
+    type: line
+    speaker: gym-staff
+    text: こんばんは、いらっしゃいませ。ご入会のご相談ですか。今日は、見学だけでもかまいませんよ。
+    source: authored
+    hints:
+      ja: ジムの人です。入るかどうかの相談か聞いています。見るだけでも大丈夫です。
+      note: 「見学」＝実際に行って、見て知ること。「〜でもかまいません」＝〜でも問題ない（〜でもいいです）。
+      en: Good evening, welcome. Are you here to ask about joining? Just looking round is fine today, too.
+    teach: { words: [見学], grammar: [g-temo-kamawanai] }
+    next: first
+
+  # Both are fine (no slip): straight to the plans, or a look round first.
+  first:
+    type: choice
+    text: 何と言おう？
+    source: authored
+    hints:
+      ja: 入会の説明を聞くか、先に中を見るか、決めましょう。
+      note: 「〜ていただけますか」＝「〜てくれますか」のていねいな言い方。
+      en: What should I say?
+    options:
+      - { text: 入会を考えているんですが、説明していただけますか。, en: "I'm thinking of joining. Could you explain how it works?", next: plans }
+      - { text: まず、中を見せていただけますか。, en: "Could I have a look inside first?", next: tour }
+
+  tour:
+    type: line
+    text: 中を案内してもらった。マシンがきれいに並んでいて、仕事帰りの人たちが黙々と走っている。思ったより静かだ。
+    source: authored
+    hints:
+      ja: ジムの中を見ました。会社の帰りの人たちが、静かに運動しています。
+      note: 「案内する」＝場所を見せながら説明する。「黙々と」＝何も言わないで、一生懸命に。
+      en: I was shown around. The machines are neatly lined up, and people on their way home from work are running in silence. It's quieter than I expected.
+    teach: { words: [案内] }
+    next: plans
+
+  plans:
+    type: line
+    style: document
+    text: |-
+      【料金プラン】（一か月・税込）
+      レギュラー会員：七千七百円（毎日　朝七時〜夜十一時）
+      ナイト会員：五千五百円（平日は夕方五時から、土日は一日中）
+      入会金：三千三百円 → 一月三十一日まで無料
+    source: authored
+    hints:
+      ja: ジムのお金の表です。夜だけ使う会員は、少し安いです。
+      note: 「料金」＝使うために払うお金。「会員」＝会に入っている人。「平日」＝月曜日から金曜日。
+      en: "[Price plans] (per month, tax included) Regular member: 7,700 yen (every day, 7 a.m.–11 p.m.). Night member: 5,500 yen (weekdays from 5 p.m., all day at weekends). Joining fee: 3,300 yen → free until 31 January."
+    teach: { words: [料金, 会員, 平日] }
+    next: staff_plans
+
+  staff_plans:
+    type: line
+    speaker: gym-staff
+    text: お仕事帰りにいらっしゃるなら、ナイト会員がお得です。土日は、一日中お使いいただけます。入会される前に、こちらのルールもお読みください。
+    source: authored
+    hints:
+      ja: 会社のあとに来るなら、夜の会員が安くていいです。入る前に、ルールの紙を読んでほしいです。
+      note: 「お得」＝払うお金のわりに、いいことが多い。「お使いいただけます」＝「使えます」のていねいな言い方。
+      en: If you'll come after work, the night membership is a good deal. At weekends you can use it all day. Before you join, please read these rules too.
+    teach: { words: [得] }
+    next: rules
+
+  rules:
+    type: line
+    style: document
+    text: |-
+      【ご利用のルール】
+      ・館内では、室内用のシューズをはくこと。
+      ・タオルを持ってくること。
+      ・使ったマシンは、タオルで拭くこと。
+      ・混んでいる時は、一つのマシンを三十分以上使わないこと。
+      ・大声を出さないこと。
+      ・ロッカーの鍵は、帰る時に受付に返すこと。
+    source: authored
+    hints:
+      ja: ジムのルールの紙です。しなければならないことと、してはいけないことが書いてあります。
+      note: 「〜こと」＝ルールや指示（〜しなさい）。「〜ないこと」＝してはいけないこと。「館内」＝建物の中。「拭く」＝ぬれたところやよごれを、布などできれいにする。「大声」＝大きな声。
+      en: "[Rules] Wear indoor shoes inside the building. Bring a towel. Wipe the machines you use with your towel. When it's busy, don't use one machine for more than thirty minutes. Don't shout. Return your locker key to reception when you leave."
+    teach: { words: [館内, 拭く, 混む, 大声], grammar: [g-koto-meirei] }
+    next: staff_rules
+
+  staff_rules:
+    type: line
+    speaker: gym-staff
+    text: 特に、タオルを持ってくることと、使ったマシンを拭くことをお願いしています。音楽は、イヤホンで聞いてもかまいません。飲み物も、ふたのあるものなら持ってきてもかまいませんよ。
+    source: authored
+    hints:
+      ja: タオルと、マシンを拭くことが大事です。イヤホンで音楽を聞くのと、ふたのある飲み物はいいです。
+      note: 「〜てもかまいません」＝〜してもいいです（少していねい）。「ふた」＝入れものの上の、開けたり閉めたりする部分。
+      en: In particular, we ask you to bring a towel and to wipe the machines you've used. You may listen to music on earphones. You can bring drinks too, as long as they have a lid.
+    teach: { grammar: [g-temo-kamawanai, g-koto-meirei] }
+    next: ask_today
+
+  # Asking to try it today: the てもかまいません target ((今日、)(少し) 使って／体験して／試して + もかまいませんか), plus
+  # てもいいですか／てもよろしいですか, 使えますか／体験できますか, and with あの、すみません、 (fillers are free). A bare
+  # はい answers nothing: no list.
+  ask_today:
+    type: input
+    text: せっかく来たから、今日少し使ってみたい。聞いてみよう。
+    source: authored
+    hints:
+      ja: 今日使っていいか、ていねいに聞きましょう。「今日、少し使ってもかまいませんか」。
+      note: 許可を聞く時は「〜てもかまいませんか」「〜てもいいですか」。
+      en: Since I'm here anyway, I'd like to try it a little today. I'll ask.
+    accept:
+      - prefix: ['', 今日、, 今日は, 今日、少し, 少し, 今日少し, 今日から, 入会の前に、, 今日、ちょっと, ちょっと]
+        core: [使ってもかまいませんか, 使ってもいいですか, 使ってもよろしいですか, 使ってみてもかまいませんか, 使ってみてもいいですか, 使ってみてもよろしいですか, 体験してもかまいませんか,
+          体験してもいいですか, 体験してもよろしいですか, 試してもかまいませんか, 試してもいいですか, 使えますか, 体験できますか, 試せますか, 使わせていただけますか, 使わせてもらえますか,
+          使ってもかまわないですか, マシンを使ってもかまいませんか, マシンを使ってもいいですか, 使っていいですか, 使ってみていいですか]
+      - prefix: ['', 今日、]
+        core: [体験はできますか, 無料で体験できますか, 少し使ってみたいんですが, 少し使ってみたいんですが、いいですか, 少し使ってみたいんですが、かまいませんか]
+    next: staff_today
+
+  staff_today:
+    type: line
+    speaker: gym-staff
+    text: はい、今日は無料で体験していただいてもかまいません。タオルとシューズは、お貸しします。どうぞ、ごゆっくり。
+    source: authored
+    hints:
+      ja: 今日はお金を払わないで、使ってみることができます。タオルとくつも借りられます。
+      note: 「体験」＝自分で実際にやってみること。「お貸しします」＝「貸します」の謙譲語（お＋ます形＋する）。
+      en: Yes, you're welcome to try it free today. We'll lend you a towel and shoes. Please, take your time.
+    teach: { words: [体験, 貸す], grammar: [g-temo-kamawanai, g-o-suru] }
+    next: trial
+
+  trial:
+    type: line
+    text: 二十分、自転車のマシンをこいだ。久しぶりに汗をかいて、気持ちがいい。ふと見ると、後ろで男の人が順番を待っている。
+    source: authored
+    hints:
+      ja: 二十分運動して、汗が出ました。次の人が待っています。
+      note: 「こぐ」＝自転車のペダルを足で回す。「汗をかく」＝体から水が出る。「ふと」＝特に理由もなく、急に。
+      en: I pedalled the exercise bike for twenty minutes. It feels good to sweat for the first time in ages. Glancing round, I see a man waiting his turn behind me.
+    teach: { words: [汗, 順番] }
+    next: wipe
+
+  wipe:
+    type: choice
+    text: 次の人に、マシンを渡そう。どうしよう？
+    source: authored
+    hints:
+      ja: ルールの紙を思い出しましょう。使ったマシンは、どうすることになっていましたか。
+      note: 「渡す」＝ここでは、使っていたものを次の人が使えるようにする。
+      en: I'll let the next person have the machine. What should I do?
+    options:
+      - text: タオルでハンドルと椅子を拭いてから、「お待たせしました」と言って降りる。
+        en: Wipe the handles and seat with my towel, then say "Sorry to keep you waiting" and get off.
+        next: wiped
+      - text: さっと拭いて、「どうぞ」と次の人に譲る。
+        en: Give it a quick wipe and let the next person on with a "Go ahead."
+        next: wiped
+      - text: すぐに降りて、そのまま「どうぞ」と次の人に譲る。
+        en: Get straight off and let the next person on with a "Go ahead."
+        next: wipe_again
+        etiquette:
+          ja: ジムでは、使ったマシンを自分のタオルで拭いてから、次の人に渡すのがふつうで、ルールになっていることも多いです。汗が残っていると、次の人が気持ちよく使えません。
+          en: At a gym, wiping the machine with your own towel before the next person uses it is usual, and often a rule. If sweat is left on it, the next person can't use it comfortably.
+
+  wipe_again:
+    type: choice
+    text: ……あ、ルールの紙に「使ったマシンは、タオルで拭くこと」と書いてあった。
+    source: authored
+    hints:
+      ja: 使ったマシンは、タオルで拭きます。
+      note: 「〜と書いてあった」＝紙などに〜と書かれていた。
+      en: '...Oh, the rules sheet said "Wipe the machines you use with your towel."'
+    options:
+      - { text: 「すみません、ちょっと待ってください」と言って、タオルで拭く。, en: "Say \"Sorry, just a moment\" and wipe it with my towel.", next: wiped }
+      - { text: 急いでタオルで拭いてから、「お待たせしました」と言う。, en: "Quickly wipe it with my towel, then say \"Sorry to keep you waiting.\"", next: wiped }
+
+  wiped:
+    type: line
+    text: マシンを拭いて、次の人に譲った。男の人は、軽く頭を下げてくれた。
+    source: authored
+    hints:
+      ja: マシンをきれいにして、次の人に使ってもらいました。
+      note: 「譲る」＝自分が使っていたものや場所を、ほかの人にあげる。「頭を下げる」＝おじぎをする。
+      en: I wiped the machine and let the next person have it. The man gave me a little bow.
+    teach: { words: [譲る] }
+    next: quiz
+
+  # What to bring next time, from the rules sheet: タオル and 室内用の（運動用の）シューズ, in either order, as nouns (+ です),
+  # with を持ってくること (the rule form), or を持ってきます. One item alone is right but half the answer: it branches to
+  # quiz_more, where the staff adds the other. A bare はい answers nothing; 水／会員証 are not on the sheet: no list.
+  quiz:
+    type: input
+    speaker: gym-staff
+    text: お疲れ様でした。いかがでしたか。では、次からいらっしゃる時に、持ってくるものは何でしたか。
+    source: authored
+    hints:
+      ja: ルールの紙に書いてありました。タオルと、館内ではくシューズです。
+      note: 「〜こと」の形で言うこともできます（タオルを持ってくること）。
+      en: Well done. How was it? Now, what do you need to bring when you come next time?
+    accept:
+      - prefix: ['', はい、, えっと、, 次からは, 次から]
+        core: [タオルと室内用のシューズです, タオルとシューズです, 室内用のシューズとタオルです, シューズとタオルです, タオルと室内用のシューズ, タオルとシューズ, シューズとタオル,
+          室内用のシューズとタオル, タオルと室内用のシューズを持ってくることです, タオルとシューズを持ってくることです, タオルと室内用のシューズを持ってくること, タオルとシューズを持ってくること,
+          タオルと室内用のシューズを持ってきます, タオルとシューズを持ってきます, シューズとタオルを持ってきます, 室内用のシューズとタオルを持ってきます, タオルと室内履きです, タオルと運動靴です,
+          タオルと運動用のシューズです, タオルと運動用のシューズを持ってきます, タオルと室内用の靴です, タオルと室内用の靴を持ってきます, タオルと室内用のシューズを持ってくることですね]
+    next: staff_ok
+    branches:
+      - accept:
+          - prefix: ['', はい、, 次からは]
+            core: [タオルです, タオル, タオルを持ってくることです, タオルを持ってくること, タオルを持ってきます, 室内用のシューズです, シューズです, シューズ, 室内用のシューズを持ってくることです,
+              室内用のシューズを持ってきます, シューズを持ってきます]
+        next: quiz_more
+
+  quiz_more:
+    type: line
+    speaker: gym-staff
+    text: はい、そうです。それと、館内では室内用のシューズをはくことになっているので、タオルとシューズを両方持ってくることを、お忘れなく。
+    source: authored
+    hints:
+      ja: タオルとシューズの両方を持ってきてください。
+      note: 「〜こと」＝ルール（〜しなさい）。「お忘れなく」＝忘れないでください（ていねいな言い方）。
+      en: Yes, that's right. And since indoor shoes are required in the building, please don't forget to bring both a towel and shoes.
+    teach: { grammar: [g-koto-meirei] }
+    next: decide
+
+  staff_ok:
+    type: line
+    speaker: gym-staff
+    text: はい、その通りです。よく読んでいらっしゃいますね。
+    source: authored
+    hints:
+      ja: 正しい答えです。ルールをよく読んでいました。
+      note: 「その通り」＝言ったことが正しい。
+      en: Yes, exactly. You've read them carefully.
+    next: decide
+
+  decide:
+    type: choice
+    speaker: gym-staff
+    text: それで、ご入会は、いかがなさいますか。
+    source: authored
+    hints:
+      ja: ジムに入るかどうか聞いています。会社のあとに来るなら、ナイト会員が安いです。
+      note: 「いかがなさいますか」＝「どうしますか」の尊敬語。
+      en: So, would you like to join?
+    options:
+      - text: ナイト会員で、入会します。
+        en: I'll join as a night member.
+        next: join_yes
+        effects: { flags: { gym_member: true } }
+      - text: レギュラー会員で、入会します。
+        en: I'll join as a regular member.
+        next: join_yes
+        effects: { flags: { gym_member: true } }
+      - text: 今日は見学だけにして、もう少し考えます。
+        en: I'll just look round today and think about it a bit more.
+        next: join_no
+        effects: { flags: { gym_member: false } }
+
+  join_yes:
+    type: line
+    speaker: gym-staff
+    text: ありがとうございます！ では、こちらの申込書にご記入ください。会員証は、来週までにお作りしますね。
+    source: authored
+    hints:
+      ja: 入会の紙に名前などを書きます。会員のカードは来週できます。
+      note: 「申込書」＝何かを申し込む時に書く紙。「ご記入ください」＝「書いてください」のていねいな言い方。「会員証」＝会員だとわかるカード。
+      en: Thank you very much! Then please fill in this application form. We'll have your membership card ready by next week.
+    teach: { words: [申込書] }
+    next: close_yes
+
+  close_yes:
+    type: line
+    text: 申込書を書いて、ジムを出た。外の空気は冷たいけれど、体はぽかぽかしている。今年は、本当に毎週通おう。
+    source: authored
+    hints:
+      ja: ジムに入りました。体が温かいです。毎週来るつもりです。
+      note: 「ぽかぽか」＝温かくて、気持ちがいい様子。「通う」＝同じところに何度も行く。
+      en: I filled in the form and left the gym. The air outside is cold, but my body feels warm all over. This year I'll really come every week.
+    teach: { words: [通う] }
+    next: done
+
+  join_no:
+    type: line
+    speaker: gym-staff
+    text: かしこまりました。キャンペーンは一月三十一日までですので、ぜひご検討ください。またのお越しをお待ちしております。
+    source: authored
+    hints:
+      ja: よく考えてから決めてください。キャンペーンは一月の終わりまでです。また来てください。
+      note: 「ご検討ください」＝よく考えてください（ていねいな言い方）。「お越し」＝「来ること」の尊敬語。
+      en: Certainly. The campaign runs until 31 January, so please do consider it. We look forward to seeing you again.
+    teach: { words: [検討], grammar: [g-o-suru] }
+    next: close_no
+
+  close_no:
+    type: line
+    text: パンフレットをもらって、ジムを出た。外の空気は冷たいけれど、体はぽかぽかしている。今月中に、もう一度来てみよう。
+    source: authored
+    hints:
+      ja: ジムの紙をもらって帰りました。体が温かいです。一月のうちに、また来るつもりです。
+      note: 「ぽかぽか」＝温かくて、気持ちがいい様子。「今月中に」＝今月が終わるまでに。
+      en: I took a leaflet and left the gym. The air outside is cold, but my body feels warm all over. I'll come back once more this month.
+    next: done
+
+  done:
+    type: end
