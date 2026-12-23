@@ -14,3 +14,7 @@ Written by the implementer (Claude, agent B), 2026-12-23. Fictional, `source: au
 ## Decisions
 
 (controller's language review)
+
+## Claude review (2026-12-23)
+
+Read in full for naturalness, level and canon (local town news; 中央公園 and the 市民会館; day 40 snow matches day40-delay). No changes. Set `review: ai-checked`.
