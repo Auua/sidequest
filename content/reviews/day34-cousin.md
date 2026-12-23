@@ -21,3 +21,9 @@ Written by the implementer (Claude, agent F), 2026-12-23. All lines `source: aut
 ## Decisions
 
 (controller's language review)
+
+## Claude review (2026-12-23)
+
+- The slip option tied 大川商事 (day 29) to the day-15 outage, which canon never says. The slip is now about outage details on a customer's data (「十二月に、うちのテスト用のプログラムが、お客さんの本番のデータを一万二千件も消しちゃって……」, 12480 rows per canon); the etiquette note, hint and test follow.
+- Checked: 鈴木さん joined in 2026 (去年 from 2 Jan); 理沙ちゃん absent on 元日 (バイト).
+Set `review: ai-checked`.

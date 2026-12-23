@@ -22,3 +22,7 @@ Written by the implementer (Claude, agent F), 2026-12-23. All lines `source: aut
 ## Decisions
 
 (controller's language review)
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Facts checked: no 年賀状 delivery on 2 Jan (Japan Post, since 2004); 松の内 to the 7th (to the 15th in parts of 関西: the line says 七日ぐらい, fine); 令和九年 = 2027. Set `review: ai-checked`.

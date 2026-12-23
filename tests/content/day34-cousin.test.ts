@@ -114,11 +114,11 @@ describe('day34-cousin playthrough', () => {
     }
   })
 
-  it('slip on work talk: only naming the client gets a note, then only the two safe replies', () => {
+  it('slip on work talk: only the outage details get a note, then only the two safe replies', () => {
     const r = start('work_talk')
     const talk = choiceOf('work_talk')
     const slip = talk.options.findIndex((o) => o.etiquette)
-    expect(talk.options[slip]?.text.raw).toContain('大川商事')
+    expect(talk.options[slip]?.text.raw).toContain('本番のデータ')
     expect(talk.options.filter((o) => o.etiquette).length).toBe(1)
     for (const o of talk.options) if (!o.etiquette) expect(o.next).toBe('risa_thanks')
     r.choose(slip)
@@ -130,7 +130,7 @@ describe('day34-cousin playthrough', () => {
     for (const o of again.options) {
       expect(o.etiquette).toBeUndefined()
       expect(o.next).toBe('risa_thanks')
-      expect(o.text.raw).not.toContain('大川')
+      expect(o.text.raw).not.toContain('本番のデータ')
     }
   })
 
