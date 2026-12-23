@@ -60,7 +60,7 @@ describe('day26-thanks playthrough', () => {
     walk(r, ['haruto_bye', 'sticker'])
     expect(r.view().kind).toBe('end')
     const taught = r.state.taughtToday
-    for (const w of ['定時', '思い出す', 'お礼', '手袋', '冷たい', 'さっそく', '喜ぶ', '選ぶ', '迷う', '約束', '休憩', 'ファミレス', '遅れる', '目覚まし', 'スタンプ', '早起き']) {
+    for (const w of ['定時', '思い出す', 'お礼', '手袋', '冷たい', 'さっそく', '喜ぶ', '荒れる', '選ぶ', '迷う', '約束', '休憩', 'ファミレス', '遅れる', '目覚まし', 'スタンプ', '早起き']) {
       expect(taught.some((t) => t.includes(w)), w).toBe(true)
     }
     for (const g of ['g-you-ni-mokuteki', 'g-no-ni-youto', 'g-toori-ni']) expect(taught.some((t) => t.includes(g)), g).toBe(true)
@@ -96,9 +96,13 @@ describe('day26-thanks playthrough', () => {
     expect(again.options.map((o) => o.text.raw)).toEqual(first.options.slice(0, 2).map((o) => o.text.raw))
   })
 
-  it('keeps canon: ルーチェ, the gloves, twelve at the ファミレス, his present only as プレゼント', () => {
+  it('keeps canon: ルーチェ, the gloves, his hand cream, twelve at the ファミレス', () => {
     expect(textOf('haruto_reply')).toContain('ルーチェ')
     expect(textOf('gloves')).toContain('手が冷たくならないように')
+    expect(textOf('haruto_glad')).toContain('手が荒れないように')
+    const present = quest.nodes.present_reply
+    if (present?.type !== 'choice') throw new Error('present_reply')
+    expect(present.options.every((o) => o.text.raw.includes('ハンドクリーム'))).toBe(true)
     expect(textOf('tomorrow')).toContain('駅前のファミレス')
     expect(textOf('tomorrow')).toContain('十二時')
     expect(textOf('haruto_bye')).toContain('十二時')
