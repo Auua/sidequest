@@ -1,0 +1,400 @@
+# Day 53, 夜 at home (Thursday 21 January 2027): she phones 旅館「やまゆり」 in 雪野温泉 to book the weekend (story ruling 2;
+#   T C). All profiles: f-m books for two (she and ハルト, as agreed in day52-trip-plan), the other profiles for one (she
+#   decided to go away alone for the weekend). Weekends at 雪野温泉 are nearly full (week 8 news): she gets the last free
+#   room. Ruling 6: day52-trip-plan's って (f-m only) is taught here for all profiles.
+# Canon before tonight: ruling 2 (雪野温泉, two hours: 特急, one change at 北川駅; 旅館「やまゆり」 with a 女将さん; dinner and
+#   breakfast; Sat 23 – Sun 24 Jan, one night); day 50 (she asked to leave on time on Friday for the weekend trip);
+#   day52-trip-plan (f-m: she offered to call; two people, dinner and breakfast). The controller fixed the booking details
+#   that day54-packing's confirmation mail repeats: check-in from 十五時, dinner 十八時半ごろ, check-out 十時, a free 送迎
+#   バス from 雪野駅 (they take the 二時半 one), cancellation 前日50%／当日100%.
+# Flow: open (八時; the website: 土曜日 残りわずか, 送迎あり; f-m variant) → staff_hello → intro (choice; etiquette: a casual
+#   二十三日、空いてる？ → intro_again with the two polite openings) → staff_date → arimasen_q (typed, the Nはありませんか
+#   target: 二十三日に、空いている部屋はありませんか; ありますか is accepted too) → staff_guests → guests (choice; variants:
+#   二人／一人) → staff_last (混み合っておりまして、ちょうど一部屋だけ) → staff_plan (price; solo: お一人でご利用の場合は;
+#   variants) → ok_choice (both fine) → staff_name → staff_times (check-in, check-out, dinner) → bus_q (typed, って review
+#   for all profiles: 駅からの送迎バスって、ありますか; は is accepted too) → staff_bus (from 雪野駅, every hour at half past;
+#   which bus?) → bus_choice (both: 二時半) → staff_bus_ok (お待ちしております) → snow_q (typed, 場合は review: 雪で電車が
+#   止まった場合は、どうなりますか; たら is accepted too) → staff_cancel (no fee for a snow stop; otherwise 前日半額／当日
+#   全額) → staff_end (the confirmation mail: お送りいたします) → close (f-m: LINE to ハルト; else her calendar) → done.
+# Grammar (coverage map, day 53): new target g-wa-arimasen-ka (vault "Nはありませんか (onko teillä, kohtelias kysely)"):
+#   her typed arimasen_q (空いている部屋はありませんか), staff_guests (after her question), staff_bus_ok (the staff's politer
+#   何かご質問はございませんか). Review: g-tte (bus_q, close), g-baai-wa (staff_plan solo variant, snow_q,
+#   staff_cancel), g-o-suru (staff_bus_ok お待ちしております, staff_end お送りいたします), g-koto-ni-suru (open, solo).
+# Carried over: 旅館 (day52-trip-plan, f-m), 予約, キャンセル, 一泊 (day52), 雪野温泉.
+# Registers: the 旅館の人 (`ryokan-staff`) 接客敬語 (でございます, 〜ております, かしこまりました); the player polite
+#   です／ます with the usual phone forms.
+# Etiquette point: on the phone to a business you've never called, opening with casual speech (二十三日、空いてる？) can
+#   sound rude; people usually say what they want politely first (予約をお願いしたいのですが) (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 53 ryokan call").
+# validate warnings kept: ハルト (name), 泊まれる／会える (potentials), 二名／一部屋 (counters; read right), せる (causative
+#   splits in hints), the merged prices and clock times (一万六千五百円, 三万三千円, 一万九千八百円, 六時半, 二時半, 二時過ぎ).
+# Typed answers in full forms; the engine strips fillers and a final ね／よ.
+id: day53-ryokan-call
+title: 夜・旅館の予約
+review: unreviewed
+start: open
+readings:
+  八時: はちじ
+  雪野温泉: ゆきのおんせん
+  雪野駅: ゆきのえき
+  雪野: ゆきの
+  二十三日: にじゅうさんにち
+  一部屋: ひとへや
+  何名様: なんめいさま
+  一名: いちめい
+  二名: にめい
+  二名様: にめいさま
+  一泊: いっぱく
+  三時: さんじ
+  十時: じゅうじ
+  六時半: ろくじはん
+  二時半: にじはん
+  二時過ぎ: にじすぎ
+  一万六千五百円: いちまんろくせんごひゃくえん
+  三万三千円: さんまんさんぜんえん
+  一万九千八百円: いちまんきゅうせんはっぴゃくえん
+  夕食: ゆうしょく
+  朝食: ちょうしょく
+  半額: はんがく
+  全額: ぜんがく
+  当日: とうじつ
+  前日: ぜんじつ
+  送迎: そうげい
+  様: さま
+  お一人様: おひとりさま
+  お一人: おひとり
+  一人: ひとり
+  お二人: おふたり
+  三十分: さんじゅっぷん
+  何時: なんじ
+  百合: ゆり
+  残り: のこり
+  お待ち: { reading: おまち, base: 待つ }
+  お送り: { reading: おおくり, base: 送る }
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  付き: { id: 1583630, sense: 1 }   # 夕食と朝食付き: "including"
+nodes:
+  open:
+    type: line
+    text: 木曜日の夜、八時。週末は、一人で雪野温泉に行くことにした。旅館「やまゆり」のホームページを見ると、土曜日は「残りわずか」。「送迎あり」とも書いてある。空いている部屋はないかな。電話してみよう。
+    source: authored
+    hints:
+      ja: 週末に、一人で温泉に行きます。旅館のホームページを見ると、土曜日の部屋はもう少ししか残っていません。電話して聞いてみます。
+      note: 「〜ことにした」＝自分で決めた。「残りわずか」＝残っているのは、ほんの少し。「送迎」＝車やバスで送ったり、迎えたりすること。
+      en: Thursday night, eight o'clock. I've decided to go to Yukino Onsen on my own this weekend. On the Yamayuri inn's website, Saturday says "only a few left". It also says "pick-up available". I wonder if there's a room free. I'll call.
+    teach: { words: [わずか, 送迎], grammar: [g-koto-ni-suru] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 木曜日の夜、八時。昨日、ハルトと決めた旅館「やまゆり」に、予約の電話をする約束だ。ホームページを見ると、土曜日は「残りわずか」。「送迎あり」とも書いてある。空いている部屋はないかな。急いで電話しよう。
+        hints:
+          ja: 昨日ハルトと話して、わたしが旅館に電話することになりました。ホームページを見ると、土曜日の部屋はもう少ししか残っていません。急いで電話します。
+          note: 「約束」＝人と「こうする」と決めること。「残りわずか」＝残っているのは、ほんの少し。「送迎」＝車やバスで送ったり、迎えたりすること。
+          en: Thursday night, eight o'clock. I promised Haruto yesterday that I'd call the Yamayuri inn we chose. On the website, Saturday says "only a few left". It also says "pick-up available". I hope there's a room free. I'd better call quickly.
+        teach: { words: [わずか, 送迎] }
+    next: staff_hello
+
+  staff_hello:
+    type: line
+    speaker: ryokan-staff
+    text: お電話ありがとうございます。旅館やまゆりでございます。
+    source: authored
+    hints:
+      ja: 旅館の人が電話に出ました。
+      note: 「〜でございます」＝〜です、のとてもていねいな言い方（店や会社が電話に出る時の言葉）。
+      en: Thank you for calling. This is the Yamayuri inn.
+    next: intro
+
+  # Option 3 is the etiquette slip (its en is literal).
+  intro:
+    type: choice
+    text: 用件を言おう。
+    source: authored
+    hints:
+      ja: 予約をしたいと、ていねいに伝えましょう。
+      note: 「用件」＝電話や訪問の目的。「〜たいのですが」＝〜したいです、とやわらかく言って、相手の返事を待つ言い方。「宿泊」＝ホテルや旅館に泊まること。
+      en: I'll say what I'm calling about.
+    options:
+      - { text: もしもし。予約をお願いしたいのですが。, en: "Hello. I'd like to make a reservation, please.", next: staff_date }
+      - { text: すみません、宿泊の予約をしたいんですが。, en: "Excuse me, I'd like to book a stay.", next: staff_date }
+      - text: あ、二十三日、空いてる？
+        en: "Oh, got anything on the 23rd?"
+        next: intro_again
+        etiquette:
+          ja: はじめて電話する店や旅館に、友だちのような話し方で聞くと、失礼に聞こえることがあります。まず「予約をお願いしたいのですが」のように、ていねいに用件を言うことが多いです。
+          en: Asking a shop or inn you've never called before in casual, friend-style speech can sound rude. People usually start by stating their business politely, e.g. 予約をお願いしたいのですが.
+
+  # After the slip: only the two polite openings.
+  intro_again:
+    type: choice
+    text: ……電話の向こうが、一瞬静かになった。言い直そう。
+    source: authored
+    hints:
+      ja: お店の人には、ていねいに話しましょう。
+      note: 「一瞬」＝とても短い時間。「言い直す」＝もう一度、別の言い方で言う。
+      en: "...The line goes quiet for a moment. I'll start again."
+    options:
+      - { text: 失礼しました。予約をお願いしたいのですが。, en: "Sorry. I'd like to make a reservation, please.", next: staff_date }
+      - { text: すみません、宿泊の予約をしたいんですが。, en: "Excuse me, I'd like to book a stay.", next: staff_date }
+
+  staff_date:
+    type: line
+    speaker: ryokan-staff
+    text: ありがとうございます。ご希望の日にちは、いつでしょうか。
+    source: authored
+    hints:
+      ja: 旅館の人は、泊まりたい日を聞いています。
+      note: 「ご希望」＝相手がしたいこと、ほしいこと（ていねいな言い方）。「日にち」＝日。
+      en: Thank you. Which date would you like?
+    teach: { words: [希望] }
+    next: arimasen_q
+
+  # The Nはありませんか target: 二十三日（の土曜日）に、空いている部屋はありませんか (also お部屋, ございませんか, 空室／空き部屋,
+  # 一泊で, 部屋は空いていませんか). The same with ありますか is correct and accepted too (the hint steers to ありませんか).
+  # Without a date it doesn't answer the question and is in no list.
+  arimasen_q:
+    type: input
+    text: 二十三日の土曜日に、泊まりたい。部屋があるか、ていねいに聞こう。
+    source: authored
+    hints:
+      ja: 「二十三日に、空いている部屋はありませんか」と聞きましょう。
+      note: 「Nはありませんか」＝Nはありますか、のひかえめで、ていねいな聞き方（ないかもしれない時）。「空いている」＝だれも使っていない。
+      en: I want to stay on Saturday the 23rd. I'll ask politely whether there's a room.
+    accept:
+      - prefix: [二十三日に、, 二十三日に, 二十三日の土曜日に、, 今週の土曜日、, 今度の土曜日、, 一月二十三日に、, 今度の土曜日に、, 今週の土曜日に、, 二十三日の土曜日、, 二十三日、, 二十三日の土曜日に一泊で、, 二十三日に一泊で、, 二十三日から一泊で、, 二十三日の土曜日から一泊で、]
+        core: [空いている部屋はありませんか, 空いているお部屋はありませんか, 空いているお部屋はございませんか, 空いている部屋はございませんか,
+          空いている部屋はないでしょうか, 空いている部屋はありますか, 空いているお部屋はありますか, 空いている部屋はございますか, 部屋は空いていませんか,
+          お部屋は空いていませんか, 部屋は空いていますか, お部屋は空いていますか, 空室はありませんか, 空室はありますか, 空き部屋はありませんか,
+          泊まれる部屋はありませんか, 泊まれるお部屋はありませんか, 泊まれる部屋はありますか, 空いている部屋はありませんでしょうか]
+    next: staff_guests
+
+  staff_guests:
+    type: line
+    speaker: ryokan-staff
+    text: 二十三日、土曜日から一泊でございますね。何名様でしょうか。
+    source: authored
+    hints:
+      ja: 旅館の人は、二十三日に一泊することを確認して、何人で泊まるか聞いています。
+      note: 「一泊」＝一晩泊まること。「何名様」＝何人、のていねいな言い方（お客様の人数）。
+      en: The 23rd, Saturday, for one night. How many guests?
+    teach: { words: [一泊], grammar: [g-wa-arimasen-ka] }
+    next: guests
+
+  guests:
+    type: choice
+    text: 人数を答えよう。
+    source: authored
+    hints:
+      ja: 一人で泊まります。
+      note: 「一名」＝一人（ていねいな言い方）。「〜でお願いします」＝〜にしてください。
+      en: I'll say how many.
+    options:
+      - { text: 一人です。, en: "Just me.", next: staff_last }
+      - { text: 一名でお願いします。, en: "One person, please.", next: staff_last }
+    variants:
+      - when: { player: female, partner: male }
+        hints:
+          ja: ハルトと二人で泊まります。
+          note: 「二名」＝二人（ていねいな言い方）。「〜でお願いします」＝〜にしてください。
+          en: I'll say how many.
+        options:
+          - { text: 二人です。, en: "Two.", next: staff_last }
+          - { text: 二名でお願いします。, en: "Two people, please.", next: staff_last }
+
+  staff_last:
+    type: line
+    speaker: ryokan-staff
+    text: 少々お待ちください。……お待たせいたしました。週末は混み合っておりまして、ちょうど一部屋だけ、空いております。
+    source: authored
+    hints:
+      ja: 週末は込んでいますが、部屋が一つだけ残っていました。
+      note: 「混み合う」＝人が多くて、込んでいる。「ちょうど一部屋だけ」＝残っているのは一部屋しかない。「空いております」＝空いています、のていねいな言い方。
+      en: One moment, please. ...Thank you for waiting. Weekends are very busy, but we have exactly one room left.
+    teach: { words: [混む] }
+    next: staff_plan
+
+  staff_plan:
+    type: line
+    speaker: ryokan-staff
+    text: お一人でご利用の場合は、一泊、夕食と朝食付きで、一万九千八百円でございます。
+    source: authored
+    hints:
+      ja: 一人で泊まると、夜と朝のごはんがついて、一万九千八百円です。
+      note: 「〜場合は」＝もし〜なら、その時は。「ご利用」＝使うこと（ていねいな言い方）。「〜付き」＝〜がついている。
+      en: For one guest, one night with dinner and breakfast is 19,800 yen.
+    teach: { words: [夕食, 朝食, 付き], grammar: [g-baai-wa] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 二名様ですと、一泊、夕食と朝食付きで、お一人様一万六千五百円、お二人で三万三千円でございます。
+        hints:
+          ja: 二人で泊まると、夜と朝のごはんがついて、一人一万六千五百円、二人で三万三千円です。
+          note: 「〜ですと」＝〜なら。「お一人様」＝一人につき（ていねいな言い方）。「〜付き」＝〜がついている。
+          en: For two guests, one night with dinner and breakfast is 16,500 yen each, 33,000 yen for the two of you.
+        teach: { words: [夕食, 朝食, 付き] }
+    next: ok_choice
+
+  # Both fine.
+  ok_choice:
+    type: choice
+    text: 最後の一部屋だ。
+    source: authored
+    hints:
+      ja: その部屋を予約しましょう。どちらでも大丈夫です。
+      note: 「それで」＝その条件で。「〜でお願いします」＝〜にしてください（ていねいなお願い）。
+      en: The very last room.
+    options:
+      - { text: はい、それでお願いします。, en: "Yes, that's fine, please.", next: staff_name }
+      - { text: では、そのお部屋でお願いします。, en: "Then I'll take that room, please.", next: staff_name }
+
+  staff_name:
+    type: line
+    speaker: ryokan-staff
+    text: ありがとうございます。それでは、お名前とお電話番号、メールアドレスをお願いいたします。
+    source: authored
+    hints:
+      ja: 旅館の人は、名前と電話番号とメールアドレスを聞いています。
+      note: 「お名前」「お電話番号」＝相手の名前や電話番号に「お」をつけた、ていねいな言い方。
+      en: Thank you. May I have your name, phone number and email address?
+    next: staff_times
+
+  staff_times:
+    type: line
+    speaker: ryokan-staff
+    text: "{player}様ですね。ありがとうございます。チェックインは午後三時から、チェックアウトは午前十時でございます。ご夕食は、六時半ごろからご用意いたします。"
+    source: authored
+    hints:
+      ja: 旅館に入れるのは三時から、出るのは十時までです。夜ごはんは、六時半ごろからです。
+      note: 「チェックイン」＝ホテルや旅館に着いて、手続きをすること。「チェックアウト」＝帰る時の手続き。「ご用意いたします」＝用意します、の謙譲語。
+      en: (Your name), thank you. Check-in is from 3 p.m., and check-out is at 10 a.m. Dinner will be ready from about half past six.
+    teach: { words: [チェックイン, 用意] }
+    next: bus_q
+
+  # って (topic) for all profiles (ruling 6): 駅からの送迎バスって、ありますか (also 送迎って／駅までの送迎って, ございますか,
+  # 送迎バスって、お願いできますか). The same with は／も is correct and accepted too (the hint steers to って). A bare バス is
+  # in no list.
+  bus_q:
+    type: input
+    text: ホームページに「送迎あり」と書いてあった。駅からのバスのことを聞いてみよう。
+    source: authored
+    hints:
+      ja: 「駅からの送迎バスって、ありますか」と聞きましょう。
+      note: 「Nって」＝「Nは」の話し言葉。です・ますの文の中でも、話す時はよく使います。「送迎」＝車やバスで送ったり迎えたりすること。
+      en: The website said "pick-up available". I'll ask about a bus from the station.
+    accept:
+      - prefix: ['', あの、それから、, それから、, あと、, もう一つ、, 雪野駅からの, 駅からの, 雪野駅から旅館までの, 駅から旅館までの]
+        core: [送迎バスって、ありますか, 送迎バスってありますか, 送迎って、ありますか, 送迎ってありますか, 送迎バスって、ございますか, 送迎バスはありますか,
+          送迎はありますか, 送迎バスもありますか, 送迎バスってお願いできますか, 送迎ってお願いできますか, 送迎バスはお願いできますか, 送迎をお願いできますか,
+          送迎バスって何時ですか, 送迎バスって出ていますか, 送迎バスは出ていますか, バスってありますか, バスはありますか,
+          送迎バスはございますか, 送迎バスってあるんですか, 送迎バスはあるんですか]
+      - prefix: ['']
+        core: [それから、駅からの送迎バスってありますか, 駅から送迎バスってありますか, 駅から送迎バスはありますか, 駅まで迎えに来ていただけますか, 駅まで迎えに来てもらえますか, 駅から旅館まで、バスってありますか, 駅から旅館までバスはありますか]
+    next: staff_bus
+
+  staff_bus:
+    type: line
+    speaker: ryokan-staff
+    text: はい、ございます。雪野駅から旅館まで、無料の送迎バスが、毎時三十分に出ております。何時のバスになさいますか。
+    source: authored
+    hints:
+      ja: 雪野駅から旅館まで、お金のいらないバスがあります。毎時三十分に出ます。何時のバスに乗るか、聞いています。
+      note: 「無料」＝お金がいらない。「毎時三十分」＝一時半、二時半…のように、毎時間の三十分。「なさいますか」＝しますか、の尊敬語。
+      en: Yes, we do. A free shuttle bus runs from Yukino Station to the inn at half past every hour. Which bus would you like?
+    teach: { words: [無料] }
+    next: bus_choice
+
+  # Both: the 二時半 bus (the train arrives a little after two; canon for day 54/55).
+  bus_choice:
+    type: choice
+    text: 特急で雪野駅に着くのは、二時過ぎだ。二時半のバスがちょうどいい。
+    source: authored
+    hints:
+      ja: 二時半のバスに乗りたいと伝えましょう。どちらでも大丈夫です。
+      note: 「〜過ぎ」＝その時間を少しあと。「ちょうどいい」＝ぴったり合っている。
+      en: The limited express gets to Yukino Station a little after two. The half-past-two bus will be just right.
+    options:
+      - { text: 二時半のバスでお願いします。, en: "The half past two bus, please.", next: staff_bus_ok }
+      - { text: 二時半のバスに乗りたいんですが。, en: "I'd like to take the half past two bus.", next: staff_bus_ok }
+
+  staff_bus_ok:
+    type: line
+    speaker: ryokan-staff
+    text: かしこまりました。二時半に、雪野駅の前でお待ちしております。ほかに、何かご質問はございませんか。
+    source: authored
+    hints:
+      ja: 旅館の人は、二時半に駅の前で待っていると言いました。ほかに聞きたいことがあるか、聞いています。
+      note: 「お待ちしております」＝待っています、の謙譲語（お＋ます形＋する）。「Nはございませんか」＝Nはありませんか、のもっとていねいな言い方。
+      en: Certainly. We'll be waiting for you in front of Yukino Station at half past two. Is there anything else you'd like to ask?
+    teach: { grammar: [g-o-suru, g-wa-arimasen-ka] }
+    next: snow_q
+
+  # 場合は (review): 雪で電車が止まった場合は、どうなりますか (also キャンセル料はかかりますか, どうすればいいですか,
+  # 来られなくなった場合は, 大雪で). The same with たら／時は is correct and accepted too, and so are general cancellation
+  # questions (キャンセル料はいくらですか), which staff_cancel answers as well. A bare 雪 is in no list.
+  snow_q:
+    type: input
+    text: 雪の多いところだから、電車が止まるかもしれない。その時のことを聞いておこう。
+    source: authored
+    hints:
+      ja: 「雪で電車が止まった場合は、どうなりますか」と聞きましょう。
+      note: 「普通形＋場合は」＝もし〜なら、その時は。「止まった場合は」のように、た形にもつけます。
+      en: It's a snowy place, so the trains might stop. I'll ask what happens then.
+    accept:
+      - prefix: ['', もし, はい、, あの、もし, 一つだけ、, はい、もし]
+        core: [雪で電車が止まった場合は、どうなりますか, 雪で電車が止まった場合は、どうすればいいですか, 雪で電車が止まった場合は、キャンセル料はかかりますか,
+          大雪で電車が止まった場合は、どうなりますか, 電車が止まった場合は、どうなりますか, 電車が止まった場合は、どうすればいいですか,
+          電車が止まった場合は、キャンセル料はかかりますか, 雪で行けなくなった場合は、どうなりますか, 雪で行けなくなった場合は、どうすればいいですか,
+          雪で行けなくなった場合は、キャンセル料はかかりますか, 雪で来られなくなった場合は、どうなりますか, 雪で電車が止まった場合は、キャンセルできますか,
+          電車が止まった場合は、キャンセルできますか, 雪で電車が止まったら、どうなりますか, 雪で電車が止まったら、どうすればいいですか,
+          雪で電車が止まったら、キャンセル料はかかりますか, 電車が止まったら、どうなりますか, 雪で行けなくなったら、どうなりますか,
+          雪で電車が止まった時は、どうなりますか, キャンセルの場合は、どうなりますか, キャンセルの場合は、キャンセル料はかかりますか,
+          キャンセルする場合は、どうなりますか, 雪で電車が止まった場合は、どうなるんですか,
+          雪で電車が止まった場合は、どうしたらいいですか, 雪で電車が止まった場合、どうなりますか, 電車が止まった場合、どうなりますか, 電車が止まったら、キャンセルできますか,
+          雪で行けなかった場合は、どうなりますか, 雪で行けない場合は、どうなりますか, キャンセル料はいくらですか, キャンセル料はかかりますか, キャンセルはいつまでできますか]
+    next: staff_cancel
+
+  staff_cancel:
+    type: line
+    speaker: ryokan-staff
+    text: 大雪で電車が止まった場合は、キャンセル料はいただきません。お電話だけ、お願いいたします。それ以外の場合は、前日は半額、当日は全額のキャンセル料をいただいております。
+    source: authored
+    hints:
+      ja: 大雪で電車が止まったら、お金はいりません。電話だけしてください。ほかの理由のキャンセルは、前の日は半分、その日は全部払います。
+      note: 「キャンセル料」＝予約をやめる時に払うお金。「前日」＝その前の日。「当日」＝その日。「半額」＝半分の値段。「全額」＝全部の値段。
+      en: If the trains stop because of heavy snow, there's no cancellation fee; just give us a call. Otherwise, the cancellation fee is half the price the day before, and the full price on the day.
+    teach: { words: [前日, 当日, 半額, 全額], grammar: [g-baai-wa] }
+    next: staff_end
+
+  staff_end:
+    type: line
+    speaker: ryokan-staff
+    text: ご予約の確認は、メールでお送りいたします。それでは、二十三日に、お待ちしております。
+    source: authored
+    hints:
+      ja: 予約の内容は、メールで送ってくれます。二十三日に会えるのを待っている、と言っています。
+      note: 「お送りいたします」＝送ります、の謙譲語（お＋ます形＋いたす）。「お待ちしております」＝待っています、の謙譲語。
+      en: We'll send you a confirmation by email. We look forward to seeing you on the 23rd.
+    teach: { grammar: [g-o-suru] }
+    next: close
+
+  close:
+    type: line
+    text: 電話を切って、ほっとした。最後の一部屋だった。ホームページをもう一度見ると、「やまゆり」って、山に咲く百合の名前らしい。週末が楽しみだ。
+    source: authored
+    hints:
+      ja: 予約ができて、安心しました。旅館の名前の「やまゆり」は、山に咲く花の名前だそうです。
+      note: 「ほっとする」＝心配がなくなって、安心する。「Nって」＝「Nは」「Nというのは」の話し言葉。「咲く」＝花が開く。
+      en: I hang up, relieved. It was the very last room. Looking at the website again, "Yamayuri" seems to be the name of a lily that grows in the mountains. I can't wait for the weekend.
+    teach: { words: [ほっと, 咲く], grammar: [g-tte] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 電話を切って、ほっとした。ハルトに「予約できたよ！ 最後の一部屋だった」と送ると、すぐに「さすが！ ありがとな」と返ってきた。「やまゆり」って、山に咲く百合の名前らしい。週末が楽しみだ。
+        hints:
+          ja: 予約ができて、安心しました。ハルトに知らせると、すぐ喜んで返事をくれました。旅館の名前は、山に咲く花の名前だそうです。
+          note: 「ほっとする」＝心配がなくなって、安心する。「Nって」＝「Nは」「Nというのは」の話し言葉。「咲く」＝花が開く。
+          en: "I hang up, relieved. When I message Haruto, \"Booked it! It was the very last room\", he replies straight away: \"Nice one! Thanks.\" Yamayuri seems to be the name of a lily that grows in the mountains. I can't wait for the weekend."
+        teach: { words: [ほっと, 咲く], grammar: [g-tte] }
+    next: done
+
+  done:
+    type: end
