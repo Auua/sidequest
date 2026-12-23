@@ -1,0 +1,449 @@
+# Day 45, 昼 at 駅前のクリニック (Wednesday 13 January 2027; station away slot `clinic`, all profiles).
+# She worked the morning at the office and took the afternoon off (午後半休, asked 部長 the day before). The clinic by the
+# station (day 11) has an orthopaedics day: on Wednesday afternoons an orthopaedist (整形外科の先生, `seikei`) sees
+# patients there (story ruling 4). Her lower back has hurt since last week (the 大川商事 kickoff and requirements week:
+# long hours at the desk); her office chair is old and its backrest hard. This morning even putting on socks was hard,
+# and at night it is hard to sleep. Day 45 news: flu at its peak, so the waiting room is full of people in masks.
+# Flow: arrive (一時五十分, 二時 is when the afternoon clinic opens) → reception (typed: 腰が痛くて…) → monshin (診察券,
+#   マイナ保険証 as on day 11, the 問診票) → form (document: ①どこ ②いつから ③どんな時 ④お仕事; she circles 座り仕事) →
+#   form_when (typed: 先週から) → waiting (flu, masks) → phone (choice; 鈴木さん calls: going outside, or a message saying
+#   she'll call back; answering in the waiting room is the etiquette slip → phone_again with the two good options) →
+#   phone_out | phone_msg → called → doc_where (point, body-back: lower-back) → doc_hard (typed, target やすい／にくい／づらい:
+#   靴下がはきにくいです／座りづらいです／寝づらいです…) → doc_hard_reply → exam → diag (no problem with the bones; the
+#   muscles are tired from sitting in one posture; 運動不足気味) → doc_busy (typed, target 気味: 最近、ちょっと疲れ気味
+#   です; plain 忙しいです is correct too) → busy_reply (疲れ気味の時は…かたくなりやすい; 運動は？) → gym_check (reads
+#   `gym_member`: true → gym_yes, false/unset → gym_no) → chair_q (typed: いいえ、ちょっと座りにくいです…) → advice
+#   (座りやすい椅子 or a cushion; stand once an hour; stretch before bed, many videos online) → rx (湿布 once a day after
+#   the bath; come back in two weeks if it is no better) → leave (thanks, the pharmacy next door for the 湿布; tonight a
+#   stretching video: day45-stretch) → end.
+# Grammar (coverage map rows for day 45, status new):
+#   g-yasui-nikui (new note, vault "Vやすい・Vにくい (helppo, vaikea)"): doc_hard_reply (曲げにくい), busy_reply
+#     (かたくなりやすい), chair_q (座りやすい), advice (座りやすい椅子); typed by the player in doc_hard and chair_q.
+#   g-zurai (new note, vault "Vづらい (vaikea, epamukava)"): arrive (寝づらい), doc_hard_reply (座りづらい); typed in doc_hard.
+#   g-gimi (new note, vault "～気味 (hieman, taipumus)"): diag (運動不足気味), busy_reply (疲れ気味); typed in doc_busy.
+#   Review: g-toki (form ③どんな時), g-te-shimau is not drilled.
+# Carried over: 受付, 問診票, 保険証, 記入, 症状 (day11-clinic), 診察券 (new: she got one on day 11), 処方箋 (day11).
+# Registers: 受付 接客敬語; 整形外科の先生 polite and calm (です／ます, 〜ね, 〜でしょう); the player polite.
+# Reads: gym_member (day37-gym; unset → gym_no). Flags set: none.
+# Etiquette point: in a clinic waiting room people usually don't talk on the phone; they step outside or call back later
+#   (hedged: many clinics put up a sign asking for this). The slip option's en does not give it away.
+# New canon (docs/canon.md "Day 45 back pain").
+# validate warnings kept: 一時五十分, 二、三分, 一時間に一回, 一日一回 (merged clock time / amounts, read いちじごじゅっぷん,
+#   にさんぷん, いちじかんにいっかい, いちにちいっかい), ①–④ (form numbering, as day11-clinic), 座り仕事／立ち仕事 (merged, with
+#   an authored gloss; 座り仕事 is a teach word), せる (reception's accepts), させる (上げさせたり in exam: the causative) and
+#   座れる (a potential form in advice's hints); JMdict has no entries for these. Furigana checked in the export.
+# Pins: 腰 1288340 s1, 湿布 1320510, ストレッチ s2 (exercise), はやる 流行る s2 (a disease spreading), はく 履く s1 (also
+#   credits 履く in typed answers), 押す s2 (to press).
+# Typed answers in full forms; fillers (あの、すみません、) are stripped by the engine. A bare はい／いいえ is in no list.
+id: day45-back-pain
+title: 昼・整形外科
+review: unreviewed
+start: arrive
+readings:
+  一時五十分: いちじごじゅっぷん
+  二時: にじ
+  二週間: にしゅうかん
+  一週間: いっしゅうかん
+  三十分: さんじゅっぷん
+  二、三分: にさんぷん
+  一日一回: いちにちいっかい
+  白髪: しらが
+  何て: なんて
+  一時間に一回: いちじかんにいっかい
+  腰: こし
+  整形外科: せいけいげか
+  半休: はんきゅう
+  診察券: しんさつけん
+  保険証: ほけんしょう
+  問診票: もんしんひょう
+  待合室: まちあいしつ
+  診察室: しんさつしつ
+  靴下: くつした
+  座り仕事: すわりしごと
+  立ち仕事: たちしごと
+  運動不足: うんどうぶそく
+  気味: ぎみ
+  湿布: しっぷ
+  処方箋: しょほうせん
+  背もたれ: せもたれ
+  鈴木: すずき
+  ①: いち
+  ②: に
+  ③: さん
+  ④: よん
+senses:
+  腰: { id: 1288340, sense: 1 }     # "lower back; waist; hips"
+  湿布: 1320510                     # "(wet) compress; poultice"
+  ストレッチ: { id: 1071500, sense: 2 }   # "stretch (exercise)"
+  はやる: { id: 1552310, sense: 2 }       # インフルエンザがはやる: "to spread widely (disease)"
+  はく: { id: 1607260, sense: 1 }         # 靴下をはく: "to put on (footwear)"; also credits 履く in typed answers
+  押す: { id: 1180470, sense: 2 }         # 腰を押す: "to press (down)"
+  座り仕事: { gloss: "desk job, sedentary work (work done sitting down)" }
+  立ち仕事: { gloss: "work done standing up" }
+nodes:
+  arrive:
+    type: line
+    text: 水曜日の一時五十分。午前中は会社で働いて、午後は半休をもらった。駅前のクリニックは、水曜日の午後が整形外科の日だ。先週から、腰が痛い。長い時間座っていると痛くなるし、今朝は靴下をはくのも大変だった。夜も痛くて、寝づらい。会社の椅子は古くて、背もたれも硬いからかな。
+    source: authored
+    hints:
+      ja: 午後、仕事を休んで、駅の近くの病院に来ました。水曜日の午後は、骨や筋肉を見る先生がいます。腰が痛くて、座っている時も、寝る時もつらいです。
+      note: 「半休」＝半日の休み。「整形外科」＝骨や筋肉、関節のけがや痛みを見る科。「〜し」＝理由を一つずつ言う。「寝づらい」＝痛くて、寝るのがつらい（「ます」の形＋づらい）。「背もたれ」＝椅子の、背中が当たるところ。
+      en: Wednesday, ten to two. I worked at the office this morning and took the afternoon off. At the clinic by the station, Wednesday afternoon is orthopaedics day. My lower back has hurt since last week. It starts hurting when I sit for a long time, and this morning even putting on my socks was hard. At night it hurts too, so it's hard to sleep. Maybe it's because my office chair is old and the backrest is hard.
+    teach: { words: [半休, 整形外科, 腰, 靴下, 硬い], grammar: [g-zurai] }
+    next: reception
+
+  # Why she has come: 腰が痛くて／腰が痛いんです (+ 先週から), 腰痛で, 整形外科をお願いします, 診ていただけますか.
+  # Rejected: こんにちは, はい (they say nothing), 熱があって (wrong complaint).
+  reception:
+    type: input
+    speaker: 受付
+    text: こんにちは。今日は、どうされましたか？
+    source: authored
+    hints:
+      ja: どうして来たのか、受付の人に言いましょう。「腰が痛くて……」と言えます。
+      note: 「どうされましたか」＝「どうしましたか」のていねいな言い方。病院でよく聞きます。「〜くて」で文を終わらせると、やわらかい言い方になります。
+      en: Hello. What brings you in today?
+    accept:
+      - prefix: ['', こんにちは。, 先週から, こんにちは。先週から, 先週からずっと, 先週からちょっと]
+        core: [腰が痛くて, 腰が痛いんです, 腰が痛いです, 腰が痛いんですが, 腰が痛いんですけど, 腰が痛くて来ました, 腰が痛くて来たんですが,
+          腰が痛いので、診ていただけますか, 腰が痛いので、診てもらえますか, 腰が痛くて、診ていただきたいんですが, 腰が痛いんですが、診ていただけますか,
+          腰が痛いんですけど、診ていただけますか, 腰が痛いので、見ていただけますか, 腰を痛めてしまって, 腰を痛めたみたいで, 腰を痛めたみたいなんです, 腰が痛くて、整形外科に来ました,
+          腰の痛みで来ました, 腰痛で来ました, 腰痛がひどくて, 腰が痛くて、つらいんです]
+      - prefix: ['', こんにちは。]
+        core: [整形外科をお願いします, 整形外科の診察をお願いします, 整形外科をお願いしたいんですが, 整形外科を受診したいんですが,
+          整形外科で診ていただきたいんですが, 腰を診ていただきたいんですが, 腰を診ていただけますか, 腰を見ていただけますか, 腰を診てもらえますか,
+          腰が痛いので、整形外科をお願いします, 腰が痛くて、整形外科をお願いしたいんですが]
+    next: monshin
+
+  monshin:
+    type: line
+    speaker: 受付
+    text: 整形外科ですね。診察券と保険証をお願いします。それから、こちらの問診票にご記入ください。
+    source: authored
+    hints:
+      ja: 整形外科の先生に見てもらいたいんですね。前にもらったカードと、保険証を出してください。この紙に、体のことを書いてください。
+      note: 「診察券」＝その病院でもらう、自分のカード。二回目からは、これを出します。「保険証」＝健康保険の証明（マイナ保険証）。「ご記入ください」＝書いてください。
+      en: Orthopaedics, then. Your patient card and insurance card, please. And please fill in this questionnaire.
+    teach: { words: [診察券, 問診票] }
+    next: form
+
+  form:
+    type: line
+    style: document
+    text: |-
+      問診票（整形外科）
+      ①どこが痛みますか。
+      ②いつから痛みますか。
+      ③どんな時に痛みますか。
+      ④お仕事　座り仕事　・　立ち仕事　・　その他
+    source: authored
+    hints:
+      ja: ①痛いところ、②痛くなった時、③痛くなる時、④仕事の種類を書きます。④は、一日中パソコンの前に座っているので、「座り仕事」に丸をつけます。①は「腰」、③は「長く座っている時、朝」です。
+      note: 「痛む」＝痛い。「座り仕事」＝座ってする仕事（デスクワーク）。「立ち仕事」＝立ってする仕事（お店の人など）。「その他」＝ほか。
+      en: "Questionnaire (orthopaedics): 1. Where does it hurt? 2. Since when? 3. When does it hurt? 4. Your work: sitting / standing / other"
+    teach: { words: [痛む, 座り仕事], grammar: [g-toki] }
+    next: form_when
+
+  # ② since when: 先週から (shown in arrive) or about a week ago, with or without です／痛いです. Rejected: 昨日から,
+  # 今日から (arrive says last week), 腰 (that is ①).
+  form_when:
+    type: input
+    text: ①に「腰」、③に「長く座っている時」と書いて、④の「座り仕事」に丸をつけた。②には、何て書こう？
+    source: authored
+    hints:
+      ja: 腰が痛くなったのは、先週からです。「先週から」と書きましょう。
+      note: 「〜から」＝始まった時を言う。「一週間ぐらい前から」と書いてもいいです。「丸をつける」＝〇を書く。
+      en: I wrote "lower back" under 1 and "when I sit for a long time" under 3, and circled "sitting" under 4. What should I write under 2?
+    accept:
+      - prefix: [先週から, 一週間ぐらい前から, 一週間くらい前から, 一週間前から, 約一週間前から, 一週間ほど前から, 先週の初めから]
+        core: [です, 痛いです, 痛みます, ずっと痛いです, ずっと]
+      - 先週から
+      - 一週間ぐらい前から
+      - 一週間くらい前から
+      - 一週間前から
+      - 約一週間前から
+      - 一週間ほど前から
+      - 先週の初めから
+      - 先週
+      - 先週ごろから
+      - 一週間ぐらい
+      - 一週間くらい
+      - 一週間
+    next: waiting
+
+  waiting:
+    type: line
+    text: 問診票を出して、待合室で待つ。インフルエンザがはやっているからか、待合室はマスクをした人でいっぱいだ。咳をしている人も多い。
+    source: authored
+    hints:
+      ja: 書いた紙を受付に出して、待ちます。病気の人がたくさんいて、みんなマスクをしています。
+      note: 「待合室」＝病院で、順番を待つ部屋。「はやる」＝病気などが、たくさんの人に広がる。「〜からか」＝はっきりしないけれど、たぶん〜から。
+      en: I hand in the questionnaire and wait in the waiting room. Maybe because flu is going around, it's full of people in masks. A lot of them are coughing.
+    teach: { words: [待合室, はやる] }
+    next: phone
+
+  phone:
+    type: choice
+    text: その時、スマホが震えた。鈴木さんからの電話だ。午後の仕事で、何か聞きたいことがあるのかな。どうしよう。
+    source: authored
+    hints:
+      ja: 会社の後輩から電話が来ました。今は病院の待合室にいます。周りには、たくさん人がいます。
+      note: 「震える」＝ぶるぶる動く（マナーモードのスマホ）。「〜のかな」＝自分に聞く言い方。
+      en: Just then my phone buzzes. A call from Suzuki-san. Maybe he has a question about this afternoon's work. What should I do?
+    teach: { words: [震える] }
+    options:
+      - text: いったん外に出てから、電話に出よう。
+        en: I'll step outside first, then answer.
+        next: phone_out
+      - text: 今は出ないで、「あとでかけ直します」とメッセージを送ろう。
+        en: I won't answer now; I'll message "I'll call you back later."
+        next: phone_msg
+      - text: 小さい声なら大丈夫かな。ここで出よう。
+        en: It should be fine if I keep my voice down. I'll answer here.
+        next: phone_again
+        etiquette:
+          ja: 病院の待合室では、電話で話さないで、外に出てから話したり、あとでかけ直したりする人がほとんどです。具合の悪い人が静かに待っているので、「待合室での通話はご遠慮ください」と書いてある病院も多いです。
+          en: In a clinic waiting room, most people don't talk on the phone; they step outside or call back later. People who feel unwell are waiting quietly, and many clinics put up a sign asking patients not to take calls there.
+
+  phone_again:
+    type: choice
+    text: 周りの人が、ちらっとこっちを見た。やっぱり、ここで話すのはよくない。どうしよう。
+    source: authored
+    hints:
+      ja: 待合室では、電話で話さないほうがいいです。外に出るか、あとでかけ直しましょう。
+      note: 「ちらっと」＝少しだけ。「かけ直す」＝もう一度電話をかける。
+      en: The people around me glance over. Talking here isn't a good idea after all. What should I do?
+    options:
+      - text: いったん外に出てから、電話に出よう。
+        en: I'll step outside first, then answer.
+        next: phone_out
+      - text: 今は出ないで、「あとでかけ直します」とメッセージを送ろう。
+        en: I won't answer now; I'll message "I'll call you back later."
+        next: phone_msg
+
+  phone_out:
+    type: line
+    text: クリニックの外に出て、電話に出た。鈴木さんは、テストの手順を一つ確認したかっただけだった。二、三分で話が終わって、また待合室に戻った。
+    source: authored
+    hints:
+      ja: 外で電話に出ました。鈴木さんの質問は簡単で、すぐに終わりました。
+      note: 「手順」＝仕事をする順番。「〜ただけ」＝それ以外はない。「戻る」＝前にいた所に帰る。
+      en: I stepped outside the clinic and answered. Suzuki-san only wanted to check one step of the test procedure. We were done in two or three minutes, and I went back to the waiting room.
+    next: called
+
+  phone_msg:
+    type: line
+    text: 「今、病院なので、あとでかけ直します」と送った。すぐに鈴木さんから「了解です！急ぎではないので、大丈夫です」と返事が来た。
+    source: authored
+    hints:
+      ja: 鈴木さんにメッセージを送りました。急ぎの用事ではなかったので、安心しました。
+      note: 「かけ直す」＝もう一度電話をかける。「急ぎ」＝すぐにしなければならないこと。
+      en: 'I sent: "I''m at the doctor''s right now, so I''ll call you back later." Suzuki-san replied at once: "Got it! It''s not urgent, so no problem."'
+    next: called
+
+  called:
+    type: line
+    text: 三十分ぐらいして、名前を呼ばれた。診察室に入ると、白髪の先生が、問診票を見ながら「どうぞ」と椅子をすすめてくれた。
+    source: authored
+    hints:
+      ja: 待っていたら、自分の名前が呼ばれました。先生のいる部屋に入りました。
+      note: 「診察室」＝医者が病気を見る部屋。「白髪」＝白くなった髪。「椅子をすすめる」＝「座ってください」と言う。「〜ながら」＝二つのことを同時にする。
+      en: After about half an hour, my name was called. When I went into the consulting room, a grey-haired doctor, looking at my questionnaire, offered me a chair with a "Please."
+    teach: { words: [診察室], grammar: [g-nagara] }
+    next: doc_where
+
+  doc_where:
+    type: point
+    map: body-back
+    speaker: seikei
+    text: 腰が痛いんですね。どのあたりですか？指でさしてください。
+    source: authored
+    hints:
+      ja: 腰が痛いです。体の絵（後ろ）の、腰のところをさしましょう。
+      note: 「どのあたり」＝どこのへん。「指でさす」＝指で、その場所を見せる。
+      en: So it's your lower back. Whereabouts? Please point to it.
+    accept: [lower-back]
+    next: doc_hard
+
+  # A thing that is hard to do because of the pain (shown in arrive): socks (はきにくい／はきづらい, 曲げにくい), sitting
+  # long (座りづらい／座りにくい), sleeping (寝づらい／寝にくい), standing up (立ち上がりにくい); also plain correct forms
+  # without the target (靴下をはくのが大変です, 長く座っているのがつらいです), which R15 accepts. Rejected: はい, 腰です.
+  doc_hard:
+    type: input
+    speaker: seikei
+    text: 先週からですね。痛くて、何かしにくいことはありますか？
+    source: authored
+    hints:
+      ja: 今朝、靴下をはくのが大変でした。夜も寝るのがつらいです。「靴下がはきにくいです」「夜、寝づらいです」と言いましょう。
+      note: 「〜にくい」「〜づらい」＝するのが難しい（「ます」の形＋にくい／づらい）。はきます→はきにくい、寝ます→寝づらい。「靴下をはく」＝足に靴下をつける。
+      en: Since last week, then. Is there anything that's hard to do because of the pain?
+    accept:
+      - prefix: ['', はい、, 朝、, 今朝、, はい、朝、, はい、今朝、]
+        core: [靴下がはきにくいです, 靴下をはきにくいです, 靴下がはきづらいです, 靴下をはきづらいです, 靴下をはくのが大変です,
+          靴下をはくのがつらいです, 靴下をはく時に痛いです, 腰が曲げにくいです, 腰を曲げにくいです, 腰を曲げるのがつらいです,
+          前にかがみにくいです, 靴下がはきにくくて, 靴下をはくのも大変でした, 靴下をはくのが大変でした]
+      - prefix: ['', はい、, 会社で, はい、会社で, 仕事で]
+        core: [座りづらいです, 長く座りづらいです, 座りにくいです, 長く座りにくいです, 長く座っているのがつらいです, 長い時間座っているのがつらいです,
+          長く座っていると痛いです, 長く座っていると痛くなります, 長い時間座っていると痛くなります, 長く座っていられません]
+      - prefix: ['', はい、, 夜、, 夜も, 夜は, はい、夜も, はい、夜は]
+        core: [寝づらいです, 寝にくいです, よく眠れません, 痛くて眠れません, 眠りにくいです, 眠りづらいです, 痛くて寝づらいです]
+      - prefix: ['', はい、, 椅子から]
+        core: [立ち上がりにくいです, 立ち上がりづらいです, 立ち上がる時に痛いです, 立ち上がるのがつらいです]
+      - 靴下がはきにくいし、夜も寝づらいです
+      - 靴下がはきにくくて、夜も寝づらいです
+      - 長く座りづらいし、夜も寝づらいです
+      - 長く座っていると痛くて、夜も寝づらいです
+      - 座りづらいし、寝づらいです
+    next: doc_hard_reply
+
+  doc_hard_reply:
+    type: line
+    speaker: seikei
+    text: なるほど。前に腰を曲げにくくて、長く座りづらいんですね。夜も、痛くて寝づらいと書いてありますね。
+    source: authored
+    hints:
+      ja: 前に体を曲げるのが難しいんですね。長い時間座るのも、寝るのもつらいんですね。
+      note: 「曲げにくい」＝曲げるのが難しい。「座りづらい」＝座るのがつらい。「にくい」は、することが難しい時。「づらい」は、体や気持ちがつらい時によく使います。
+      en: I see. It's hard to bend forward, and hard to sit for long. And you've written that the pain makes it hard to sleep at night too.
+    teach: { words: [曲げる], grammar: [g-yasui-nikui, g-zurai] }
+    next: exam
+
+  exam:
+    type: line
+    text: 先生は、腰のあちこちを押したり、足を上げさせたりして、ゆっくり調べた。押されると、少し痛い。
+    source: authored
+    hints:
+      ja: 先生は、腰を手で押して、足を動かして、どこが痛いか見ました。
+      note: 「あちこち」＝いろいろな所。「押す」＝手で力を入れる。「上げさせる」＝上げるように言う（使役形）。「押される」＝押す人がいて、自分がそれを受ける（受身形）。
+      en: The doctor pressed here and there on my back, had me lift my legs, and examined me slowly. It hurts a little where he presses.
+    teach: { words: [押す] }
+    next: diag
+
+  diag:
+    type: line
+    speaker: seikei
+    text: 骨には問題はなさそうですね。長い時間、同じ姿勢で座っているので、腰の筋肉が疲れているんでしょう。それに、少し運動不足気味ですね。
+    source: authored
+    hints:
+      ja: 骨は大丈夫です。ずっと同じ形で座っているので、腰の筋肉が疲れています。あまり体を動かしていないようです。
+      note: 「姿勢」＝体の形（座り方、立ち方）。「筋肉」＝体を動かす肉。「運動不足気味」＝少し運動が足りない感じ（名詞＋気味＝少しそういう感じがある）。
+      en: Your bones look fine. You sit in the same posture for long stretches, so the muscles in your lower back are probably tired. And you seem to be getting a bit too little exercise.
+    teach: { words: [骨, 姿勢, 筋肉, 運動不足], grammar: [g-gimi] }
+    next: doc_busy
+
+  # 最近、ちょっと疲れ気味です (the target, hinted) or a plain はい、忙しいです (correct too; same next, R15). Both with or
+  # without はい／最近／新しいプロジェクトが始まって. Rejected: はい (says nothing), いいえ／暇です (the scene shows a busy week).
+  doc_busy:
+    type: input
+    speaker: seikei
+    text: 座り仕事ですね。最近、お仕事は忙しいですか？
+    source: authored
+    hints:
+      ja: 新しいプロジェクトが始まって、毎日長い時間パソコンの前にいます。少し疲れています。「最近、ちょっと疲れ気味です」と言いましょう。
+      note: 「疲れ気味」＝少し疲れている感じ（「ます」の形＋気味：疲れます→疲れ気味）。よくないことによく使います。
+      en: You have a desk job. Has work been busy lately?
+    accept:
+      - prefix: ['', はい、, 最近、, はい、最近、, 最近は, はい、最近は]
+        core: [疲れ気味です, ちょっと疲れ気味です, 少し疲れ気味です, 忙しくて、疲れ気味です, 忙しくて、ちょっと疲れ気味です, 忙しくて、少し疲れ気味です,
+          忙しいです, ちょっと忙しいです, とても忙しいです, すごく忙しいです, 忙しくて、少し疲れています, 少し疲れています, ちょっと疲れています, 忙しくて、疲れています, 疲れています]
+      - prefix: [新しいプロジェクトが始まって、, はい、新しいプロジェクトが始まって、, 仕事が忙しくて、, はい、仕事が忙しくて、, 残業が多くて、]
+        core: [疲れ気味です, ちょっと疲れ気味です, 少し疲れ気味です, 少し疲れています, ちょっと疲れています, 疲れています]
+      - prefix: ['', はい、]
+        core: [新しいプロジェクトが始まって、忙しいです, 新しいプロジェクトが始まって、ちょっと忙しいです, 新しいプロジェクトが始まったので、忙しいです]
+    next: busy_reply
+
+  busy_reply:
+    type: line
+    speaker: seikei
+    text: そうですか。疲れ気味の時は、筋肉もかたくなりやすいんですよ。何か、運動はしていますか？
+    source: authored
+    hints:
+      ja: 疲れている時は、筋肉がかたくなることが多いです。体を動かすことをしていますか、と聞いています。
+      note: 「かたくなりやすい」＝かたくなることが多い（「ます」の形＋やすい：なります→なりやすい）。「運動」＝体を動かすこと（スポーツ、散歩など）。
+      en: I see. When you're a bit worn out, your muscles tend to stiffen up too. Are you doing any exercise?
+    teach: { grammar: [g-gimi, g-yasui-nikui] }
+    next: gym_check
+
+  gym_check:
+    type: branch
+    if: { flag: gym_member }
+    then: gym_yes
+    else: gym_no
+
+  gym_yes:
+    type: line
+    text: 先週、駅前のジムに入ったと話すと、先生はうなずいた。「いいですね。でも、腰が治るまでは無理をしないで、最初は自転車ぐらいにしておきましょう」
+    source: authored
+    hints:
+      ja: ジムに入ったことを言いました。先生は「いいですね。でも、腰がよくなるまでは、軽い運動にしてください」と言いました。
+      note: 「うなずく」＝「そうですね」と頭を下に動かす。「治る」＝病気やけががよくなる。「無理をする」＝できないことを、がんばってする。
+      en: 'When I told him I joined the gym by the station last week, he nodded. "Good. But don''t overdo it until your back is better. Stick to the exercise bike at first."'
+    teach: { words: [治る] }
+    next: chair_q
+
+  gym_no:
+    type: line
+    text: 最近、運動はあまりしていないと話すと、先生はうなずいた。「まずは、毎日少し歩くだけでもいいですよ。無理をしないで、できることから始めましょう」
+    source: authored
+    hints:
+      ja: あまり運動をしていないと言いました。先生は「毎日少し歩くだけでもいいです」と言いました。
+      note: 「うなずく」＝「そうですね」と頭を下に動かす。「〜だけでもいい」＝それだけでも十分。「無理をする」＝できないことを、がんばってする。
+      en: 'When I told him I haven''t been doing much exercise lately, he nodded. "Just walking a little every day is a good start. Don''t overdo it; begin with what you can manage."'
+    next: chair_q
+
+  # The chair is old with a hard backrest (arrive): いいえ、ちょっと座りにくいです (target), 座りづらいです, あまり座り
+  # やすくないです, 古くて硬いです…, with or without いいえ／いえ／実は. Rejected: はい、座りやすいです (arrive rules it out),
+  # はい, いいえ alone.
+  chair_q:
+    type: input
+    speaker: seikei
+    text: 会社の椅子は、座りやすいですか？
+    source: authored
+    hints:
+      ja: 会社の椅子は古くて、背もたれが硬いです。「いいえ、ちょっと座りにくいです」と言いましょう。
+      note: 「座りやすい」＝座るのが楽。反対は「座りにくい」「座りづらい」。「あまり〜やすくない」とも言えます。
+      en: Is your office chair comfortable to sit on?
+    accept:
+      - prefix: ['', いいえ、, いえ、, 実は, いいえ、実は]
+        core: [ちょっと座りにくいです, 少し座りにくいです, 座りにくいです, あまり座りやすくないです, 座りやすくないです, あまり座りやすくありません,
+          座りやすくありません, ちょっと座りづらいです, 少し座りづらいです, 座りづらいです, 古くて、座りにくいです, 古くて、ちょっと座りにくいです,
+          古くて、座りづらいです, 古くて硬いです, 古くて、背もたれも硬いです, 硬くて、座りにくいです, 硬くて、座りづらいです,
+          ちょっと古いです, 古いです, 古くて、座ると腰が痛いです, 座ると腰が痛いです]
+    next: advice
+
+  advice:
+    type: line
+    speaker: seikei
+    text: できれば、座りやすい椅子にするか、クッションを使ってください。それから、一時間に一回は立って、少し歩くこと。寝る前のストレッチもいいですよ。ネットに、腰のストレッチの動画がたくさんあります。
+    source: authored
+    hints:
+      ja: 楽に座れる椅子を使うか、クッションを置きましょう。一時間ごとに立って歩きましょう。寝る前に体をのばしましょう。
+      note: 「できれば」＝もしできたら。「〜こと」＝しなければならないことを短く言う言い方。「ストレッチ」＝筋肉をのばす運動。「動画」＝インターネットなどで見る映像。
+      en: If you can, switch to a chair that's comfortable to sit on, or use a cushion. And stand up and walk around a little once an hour. Stretching before bed is good too. There are lots of lower-back stretching videos online.
+    teach: { words: [ストレッチ, 動画], grammar: [g-yasui-nikui] }
+    next: rx
+
+  rx:
+    type: line
+    speaker: seikei
+    text: 湿布を出しておきますね。一日一回、お風呂のあとに貼ってください。二週間たってもよくならなかったら、また来てください。お大事に。
+    source: authored
+    hints:
+      ja: 痛いところに貼る薬を出します。お風呂に入ったあと、一日一回貼ります。二週間でよくならなかったら、もう一度来ます。
+      note: 「湿布」＝痛いところに貼る、薬のついた布。「貼る」＝紙や布を、物の上にぴったりつける。「たつ」＝時間が過ぎる。「お大事に」＝病院の人が、帰る人に言うあいさつ。
+      en: I'll prescribe some medicated patches. Put one on once a day, after your bath. If it's no better after two weeks, come back. Take care.
+    teach: { words: [湿布, 貼る] }
+    next: leave
+
+  leave:
+    type: line
+    text: 「ありがとうございました」とお礼を言って、受付で会計をした。処方箋を持って、隣の薬局で湿布をもらおう。今夜は、先生が言っていたストレッチの動画を探してみよう。
+    source: authored
+    hints:
+      ja: お礼を言って、お金を払いました。となりの薬局で薬をもらいます。夜は、ストレッチの動画を見るつもりです。
+      note: 「会計」＝お金を払うこと。「処方箋」＝医者が書く、薬の紙。薬局に出します。「〜てみよう」＝ためしにする。
+      en: I said "Thank you very much" and paid at reception. I'll take the prescription to the pharmacy next door for the patches. Tonight I'll look for one of those stretching videos the doctor mentioned.
+    next: end
+
+  end:
+    type: end
