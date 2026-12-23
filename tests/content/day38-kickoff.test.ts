@@ -85,7 +85,7 @@ describe('day38-kickoff playthrough', () => {
     expect(words.length).toBeLessThanOrEqual(22)
     expect(taught).toEqual(
       expect.arrayContaining(['word:名刺', 'word:交換', 'word:召し上がる', 'word:ご覧', 'word:予約', 'word:担当',
-        'grammar:g-o-ni-naru', 'grammar:g-ukemi-sonkei', 'grammar:g-tokubetsu-sonkeigo', 'grammar:g-gozaimasu']),
+        'grammar:g-o-ni-naru', 'grammar:g-ukemi-sonkei', 'grammar:g-tokubetsu-sonkeigo']),
     )
     expect(r.state.flags).toEqual({})
   })
@@ -205,6 +205,6 @@ describe('day38-kickoff playthrough', () => {
     const ids = day.slots.map((s) => ('quest' in s ? s.quest : 'review'))
     expect(ids.indexOf('day38-kickoff')).toBe(0)
     expect(ids.indexOf('day38-kickoff')).toBeLessThan(ids.indexOf('review'))
-    expect(day.slots.find((s) => 'quest' in s && s.quest === 'day38-kickoff')).toMatchObject({ location: 'office', time: '昼' })
+    expect(day.slots.find((s) => 'quest' in s && s.quest === 'day38-kickoff')).toMatchObject({ location: 'office', time: '朝' })
   })
 })

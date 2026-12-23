@@ -11,3 +11,10 @@ Written by the implementer (Claude, Opus), 2026-12-23. No Gemini in Build 6; the
 - Probe (real JMdict, /tmp/sidequest-day38-kickoff, f-m and m-m): 114/114 as intended after one round (added お世話になっています, 今後ともどうぞ…, 今日はありがとうございました). Rejected on purpose: はい, こんにちは, いらっしゃいませ, お待たせしました, 待っていました (greet); 食べてください, いただきます, 拝見してください, 召し上がります (serve); お疲れ様でした, さようなら, じゃあね, お先に失礼します (bye). Branch: お茶をどうぞ／どうぞ／飲んでください → tea_plain, where 部長 models 召し上がってください.
 - validate warnings kept: 九時半, 九時五十五分, 二月二十六日 (merged times/date), お気 (in bye's answers).
 - Length: 30 nodes (incl. end); 21 teach words on the main path.
+
+## Claude review (2026-12-23)
+
+- `mori_hello`: 「森と申します」 (a client introducing himself; でございます sounded stiff), teaching 申す instead of g-gozaimasu; test follows.
+- Slot time 朝 (the meeting runs 十時–十一時); test follows.
+- Kept: respectful forms in her narration (出された, 飲まれた) teach 受身形 as 尊敬語 and are normal in business-style narration.
+Set `review: ai-checked`.

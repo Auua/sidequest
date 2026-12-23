@@ -12,3 +12,7 @@ Written by the implementer (Claude, Opus), 2026-12-23. No Gemini in Build 6; the
 - Probe (real JMdict, /tmp/sidequest-day39-requirements, f-m and m-m): 78/78 after one round (added 場合 without は, どうすればよいでしょうか／どうしたらよろしいですか, って書いてあります). Rejected on purpose: はい, 表示します, 満席です, 予約できません, 空いている時間を見せる (q_baai); はい, どうしますか, メールアドレスがありません (ask_mail); はい, 要望が来ました, 春からお客様が増えそうです (the appearance そう: wrong meaning), お客様が増えます, 特にありません (relay).
 - validate warnings kept: 午前十時, 午後六時, 午後五時 (merged), 送れる, せる (potential, causative).
 - Length: 19 nodes; 12 teach words.
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Set `review: ai-checked`.

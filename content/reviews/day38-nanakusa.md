@@ -11,3 +11,7 @@ Written by the implementer (Claude, Opus), 2026-12-23. No Gemini in Build 6; the
 - Probe (real JMdict, /tmp/sidequest-day38-nanakusa, f-m and m-f): 74/74 after one round (added 作ってみる／作る, 作ったことないです, 一個／二個). Rejected on purpose: はい, いいえ, 食べます, 召し上がります (her own action), わかりました (cook_q); はい, ください, 三つください, いくつですか (how_many). いいえ alone is in neither list (see the YAML note).
 - validate warnings kept: 一月七日, 三百九十八円, 一パック (merged), 過ごせる／せる (potential).
 - Length: 17 nodes; 11 teach words on the main path, 13 in all.
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Set `review: ai-checked`.

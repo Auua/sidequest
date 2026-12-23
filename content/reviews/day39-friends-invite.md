@@ -12,3 +12,7 @@ Written by the implementer (Claude, Opus), 2026-12-23. No Gemini in Build 6; the
 - Probe (real JMdict, /tmp/sidequest-day39-friends-invite, f-m): 99/99 after one round (added 空いている。 prefix, 行ったことある without が). Rejected on purpose: うん, 作ったよ (no reason), わからない, おいしいから, 病気をしそうだよ (the appearance そう) (nanakusa_q); はい, うん, まるや, 七時 (free_q); うん, はい, 居酒屋, 駅前 (maruya_q). A bare うん is in no list on purpose (each YAML note says why).
 - validate warnings kept: ハルト, 彩 (names), LINE (らいん), 過ごせる (potential).
 - Length: 23 nodes; 8 teach words on the main path, 10 in all; partner +1 for a polite first reply.
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Set `review: ai-checked`.
