@@ -54,12 +54,30 @@ function mergeKanaNouns(toks: Token[]): Token[] {
   return out
 }
 
+/**
+ * kuromoji reads kana 〜ていただけませんか as 〜て＋い(いる)＋た＋だけ＋ませ…; after て／で, い＋た＋だけ followed by the
+ * polite ます／ませ is the potential verb いただける (as 頂ける tokenizes), so merge it. (〜ていただけです stays split.)
+ */
+function mergeItadake(toks: Token[]): Token[] {
+  const out: Token[] = []
+  for (let i = 0; i < toks.length; i++) {
+    const [a, b, c, d] = [toks[i], toks[i + 1], toks[i + 2], toks[i + 3]]
+    const prev = out[out.length - 1]
+    if (a?.surface === 'い' && a.pos === '動詞' && b?.surface === 'た' && c?.surface === 'だけ' && d?.pos === '助動詞' && (d.base === 'ます')
+      && (prev?.surface === 'て' || prev?.surface === 'で')) {
+      out.push(makeToken('いただけ', 'いただけ', 'いただける', '動詞', '自立'))
+      i += 2
+    } else out.push(a!)
+  }
+  return out
+}
+
 export function tokenize(t: Tokenizer<IpadicFeatures>, text: string, overrides: Record<string, string | { reading: string; pos?: string }> = {}): Token[] {
-  const toks = mergeKanaNouns(t.tokenize(text).map((k) => {
+  const toks = mergeItadake(mergeKanaNouns(t.tokenize(text).map((k) => {
     const r = hira(k.reading && k.reading !== '*' ? k.reading : k.surface_form)
     const base = k.basic_form && k.basic_form !== '*' ? k.basic_form : k.surface_form
     return makeToken(k.surface_form, r, base, k.pos, k.pos_detail_1)
-  }))
+  })))
   const keys = Object.keys(overrides)
   if (keys.length === 0) return toks
   const maxLen = Math.max(...keys.map((k) => k.length))

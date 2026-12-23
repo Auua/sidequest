@@ -88,6 +88,33 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     expect((await typed('山頂です'))('山いただきです')).toBe(false)
   })
 
+  it('kana いただけませんか／いただけないでしょうか／いただきたい／お越しいただき ⇄ 頂 spellings, both ways', async () => {
+    for (const [kana, kanji] of [
+      ['見ていただけませんか', '見て頂けませんか'],
+      ['見ていただけないでしょうか', '見て頂けないでしょうか'],
+      ['見ていただきたいです', '見て頂きたいです'],
+      ['お越しいただき、ありがとうございます', 'お越し頂き、ありがとうございます'],
+    ] as const) {
+      expect((await typed(kana))(kanji), kanji).toBe(true)
+      expect((await typed(kanji))(kana), kana).toBe(true)
+      expect((await typed(kana))(kana), kana).toBe(true)
+    }
+    const m = await typed('見ていただけませんか')
+    expect(m('見てくれませんか')).toBe(false)
+    expect(m('見て頂けますか')).toBe(false)
+  })
+
+  it('kana いただけませんか tokenizes as the same verb as 頂けませんか', async () => {
+    const kana = await compiled('見ていただけませんか')
+    const kanji = await compiled('見て頂けませんか')
+    const v = (a: CompiledAnswer) => a.tokens.find((k) => k.pos === '動詞' && k.base !== '見る')
+    expect(v(kana)?.base).toBe('いただける')
+    expect(v(kana)?.dictId).toBe(v(kanji)?.dictId)
+    expect(kana.tokens.map((k) => k.surface).join('')).toBe('見ていただけませんか')
+    // 〜ていただけです (was only watching) is not the verb
+    expect((await compiled('見ていただけです')).tokens.some((k) => k.base === 'いただける')).toBe(false)
+  })
+
   it('何 takes なに and なん; 暖かい／温かい take あったかい', async () => {
     const m = await typed('それは何ですか')
     expect(m('それはなんですか')).toBe(true)
