@@ -20,3 +20,7 @@ Written by the implementer (Claude, agent G), 2026-12-23. All lines `source: aut
 ## Decisions
 
 (controller's language review)
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Matches the day-49 news (中央公園, 九時, the 119 practice call). The 110 slip as a line (one option left) is fine. Set `review: ai-checked`.
