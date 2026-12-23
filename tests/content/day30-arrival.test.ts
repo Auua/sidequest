@@ -89,7 +89,7 @@ describe('day30-arrival playthrough', () => {
   })
 
   it('no pickup (false or unset): the local bus; both reach the house at 三時半', () => {
-    for (const flags of [{ dad_pickup: false }, {}]) {
+    for (const flags of <StoryState['flags'][]>[{ dad_pickup: false }, {}]) {
       const r = new QuestRunner(quest, fresh(flags))
       expect(nodeOf(r), JSON.stringify(flags)).toBe('arrive_bus')
     }
@@ -135,7 +135,7 @@ describe('day30-arrival playthrough', () => {
   })
 
   it('homecoming_dinner nabe or unset → 鍋', () => {
-    for (const flags of [{ homecoming_dinner: 'nabe' }, {}]) {
+    for (const flags of <StoryState['flags'][]>[{ homecoming_dinner: 'nabe' }, {}]) {
       const r = start('dinner', flags)
       expect(nodeOf(r), JSON.stringify(flags)).toBe('dinner_nabe')
     }
