@@ -16,3 +16,7 @@ Written by the implementer (Claude, agent B), 2026-12-23. Fictional, `source: au
 ## Decisions
 
 (controller's language review)
+
+## Claude review (2026-12-23)
+
+Read in full for naturalness, level and canon (snow in 北日本 easing, then stopping, after the day-27 forecast; her reserved seats). No changes needed. Set `review: ai-checked`.
