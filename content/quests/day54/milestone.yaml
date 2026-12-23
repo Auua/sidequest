@@ -1,0 +1,380 @@
+# Day 54, 昼 at the office (Friday 22 January 2027): the milestone. After the demo (Wed 20 Jan, day 52: it went well, one
+#   change request, the holiday booking rule from day 44), she fixed the rule on Thursday and asked 小林さん to check the
+#   screen again this morning. After lunch his mail arrives: no problems, please go ahead with this screen. 部長 is
+#   pleased (森課長 phoned him too); she credits the team (おかげ); 鈴木さん's part follows `kohai_home` (day 51); she
+#   replies to 小林さん and leaves at 定時 (六時) as agreed with 部長 on Mon 18 Jan (day 50). All profiles.
+# Canon before today: 青葉システム (her company); day 38/39 schedule (January 画面の設計, early February 開発,
+#   mid-February テスト with 大川商事 checking too, 納品 二月二十六日（金）); day 44 祝日 bookings; day 47 鈴木さん's
+#   test items for the booking screens; 定時 is 六時 (day 25); 小林さん calls his boss 森 (no 課長) to outsiders.
+#   Story ruling 1 (demo Wed 20 Jan, went well, one change request; milestone = the screen passing 小林さん's check);
+#   ruling 3 (`kohai_home` = sent | stayed, day 51).
+# Flow: open → mail_in → kobayashi_mail (document: 問題は何もありませんでした) → ok_line → tanaka_ask → report (choice,
+#   both fine) → tanaka_glad → bucho (受身の尊敬語: 喜ばれていた, 来られる) → praise → okage_q (typed おかげ target:
+#   皆さんのおかげです; おかげさまで branches to okagesama, a plain thanks to thanks, where 部長 models おかげだ) →
+#   bucho_team (main path) → kohai1/kohai2 (kohai_home: sent → kohai_sent, stayed → kohai_stayed, unset → kohai_plain)
+#   → bucho_suzuki → reply_choice (etiquette: 了解です！ to a client → reply_again with the two others) → reply_sent →
+#   teiji → leave_choice (both fine) → leave → end.
+# Grammar (coverage map, day 54): new target g-okage-de (vault "おかげで・おかげだ (myonteinen syy)"): okagesama,
+#   thanks, bucho_team, kohai_sent, bucho_suzuki, leave; her typed okage_q. Review: g-ukemi-sonkei (bucho: 喜ばれて
+#   いた, 来られる), g-gimonshi-mo-nai (kobayashi_mail 何もありませんでした, okagesama 何もしていない; the packing
+#   quest's target, same day).
+# Registers: 小林さん's mail business keigo; 部長 casual and kind; 田中先輩 casual-polite; 鈴木さん polite to her; the
+#   player です／ます to 部長, polite-light to 田中先輩.
+# Etiquette point: 了解です is handy among colleagues, but in a mail to a client it can read as light; thanks plus
+#   引き続き、よろしくお願いいたします is the usual close (hedged).
+# Reads: kohai_home (sent | stayed; unset → kohai_plain). Flags set: none.
+# New canon (docs/canon.md "Day 54 milestone"): see there; 森課長 phoned 部長 (pleased with the demo) and will come to
+#   the February test himself; 開発 continues from next week toward February.
+# validate warnings: see the comments next to the nodes.
+# Typed answers in full forms; the engine strips fillers. A plain おかげだ (casual to 部長) is in no list.
+id: day54-milestone
+title: 昼・小林さんのOK
+review: unreviewed
+start: open
+readings:
+  田中: たなか
+  小林: こばやし
+  森: もり
+  鈴木: すずき
+  大川商事: おおかわしょうじ
+  青葉: あおば
+  様: さま
+  六時: ろくじ
+  早速: さっそく
+  一人: ひとり            # read いちにん otherwise
+  何て: なんて            # 小林さん、何て？ (なにて otherwise)
+  来られる: { reading: こられる, base: 来る }   # read きたられる otherwise
+  OK: おーけー
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  通る: { id: 1433030, sense: 8 }    # テストが全部通りました: "to pass (an exam, inspection)"
+  抜ける: 1478200                   # 抜けていたところ: "to be omitted, to be missing" (first sense)
+  進める: { id: 1365990, sense: 2 }  # 開発を進める: "to proceed with (work)"
+  無理: { id: 1530970, sense: 5 }    # 無理はしないで: "to work too hard"
+  # validate warnings kept: OK (ok_line, report: the English loan as written in office talk; not taught), お忙しい
+  # (honorific お + 忙しい in the reply options; JMdict lists 忙しい; not taught).
+nodes:
+  open:
+    type: line
+    text: 金曜日の昼。水曜日のデモは、うまくいった。森課長から出た修正は、祝日の予約のルールの一つだけ。昨日のうちに直して、今朝、小林さんにもう一度確認をお願いした。
+    source: authored
+    hints:
+      ja: 水曜日に、お客さんの前で予約画面を見せました。直すところは、祝日の予約の一つだけでした。昨日直して、今朝、小林さんにもう一回見てもらうようにお願いしました。
+      note: 「修正」＝まちがいや、よくないところを直すこと。「〜のうちに」＝その時間が終わる前に。
+      en: Friday lunchtime. Wednesday's demo went well. The only change Section Chief Mori asked for was the holiday booking rule. I fixed it yesterday and this morning asked Kobayashi-san to check once more.
+    teach: { words: [修正, ルール] }
+    next: mail_in
+
+  mail_in:
+    type: line
+    text: 昼休みが終わる少し前に、小林さんからメールが届いた。どきどきしながら開く。
+    source: authored
+    hints:
+      ja: お昼休みのあと少しで、小林さんのメールが来ました。心配しながら読みます。
+      note: 「どきどき」＝心臓が速く動く様子（心配な時や、うれしい時）。「〜ながら」＝二つのことを同時にする。
+      en: Just before the end of the lunch break, a mail from Kobayashi-san arrives. I open it, heart pounding.
+    teach: { words: [どきどき] }
+    next: kobayashi_mail
+
+  kobayashi_mail:
+    type: line
+    style: document
+    text: |-
+      青葉システム株式会社　{player}様
+      いつもお世話になっております。大川商事の小林です。
+      祝日の予約の件、早速修正していただき、ありがとうございました。
+      予約画面を確認いたしましたが、問題は何もありませんでした。
+      この画面で、開発を進めていただけますでしょうか。
+      引き続き、よろしくお願いいたします。
+    source: authored
+    hints:
+      ja: 小林さんは、祝日の予約をすぐ直してくれたお礼を言っています。画面には問題がひとつもなかったので、この画面で開発を続けてほしいそうです。
+      note: 「早速」＝すぐに。「何も〜ない」＝ひとつも〜ない。「引き続き」＝今までと同じように、これからも続けて。
+      en: "Aoba Systems Co., Ltd., (my name). Thank you for your continued support. This is Kobayashi from Ōkawa Trading. Thank you for correcting the holiday booking so quickly. I have checked the booking screen and found no problems at all. Could you go ahead with development using this screen? Kind regards, and we look forward to continuing to work with you."
+    teach: { words: [早速, 進める, 引き続き], grammar: [g-gimonshi-mo-nai] }
+    next: ok_line
+
+  ok_line:
+    type: line
+    text: やった。小林さんのOKが出た。予約画面は、これで完成だ。
+    source: authored
+    hints:
+      ja: 小林さんが「この画面でいい」と言ってくれました。予約画面ができあがりました。
+      note: 「OKが出る」＝「いいです」と言ってもらえる。「完成」＝全部できあがること。
+      en: Yes! Kobayashi-san has given the OK. The booking screen is finished.
+    teach: { words: [完成] }
+    next: tanaka_ask
+
+  tanaka_ask:
+    type: line
+    speaker: tanaka
+    text: その顔は、いいメールだったんだね。小林さん、何て？
+    source: authored
+    hints:
+      ja: 田中先輩は、{player}さんのうれしそうな顔を見て、小林さんのメールに何と書いてあったか聞いています。
+      note: 「何て？」＝何と言っていた？（話し言葉）。「その顔は」＝その顔を見ればわかる。
+      en: That face says it was a good mail. What did Kobayashi-san say?
+    next: report
+
+  report:
+    type: choice
+    text: 田中先輩に伝えよう。
+    source: authored
+    hints:
+      ja: 小林さんのメールの内容を、田中先輩に話しましょう。どちらでも大丈夫です。
+      note: 「〜そうです」＝人から聞いたことを伝える言い方。
+      en: I'll tell Tanaka-san.
+    options:
+      - { text: 小林さんのOKが出ました！ 問題は何もなかったそうです。, en: "Kobayashi-san gave the OK! He says there were no problems at all.", next: tanaka_glad }
+      - { text: 画面、通りました！ この画面で開発を進めてほしいそうです。, en: "The screen passed! He wants us to go ahead with development on it.", next: tanaka_glad }
+
+  tanaka_glad:
+    type: line
+    speaker: tanaka
+    text: やったね！ 部長にも、すぐ報告しよう。
+    source: authored
+    hints:
+      ja: 田中先輩も喜んでいます。部長にも、すぐに知らせに行こう、と言っています。
+      note: 「報告」＝した仕事や、わかったことを、上の人に知らせること。
+      en: We did it! Let's report to the boss right away.
+    teach: { words: [報告] }
+    next: bucho
+
+  # 受身形の尊敬語 (review): 喜ばれていた (森課長 was pleased), 来られる (森課長 will come). 森課長 is the client, so 部長
+  # raises what he does when speaking of him.
+  bucho:
+    type: line
+    speaker: yamamoto
+    text: そうか、よかった。さっき森課長からも電話があってね。水曜日のデモを、とても喜ばれていたよ。二月のテストには、森課長も来られるそうだ。
+    source: authored
+    hints:
+      ja: 部長は喜んでいます。森課長からも電話があって、デモをとても気に入ったそうです。二月のテストの時は、森課長も会社に来ます。
+      note: 「喜ばれる」「来られる」＝喜ぶ、来る、の尊敬語（受け身と同じ形）。ここでは「できる」の意味ではありません。
+      en: I see, good. Section Chief Mori phoned me earlier too. He was very pleased with Wednesday's demo. He'll come to the February test himself, apparently.
+    teach: { words: [喜ぶ], grammar: [g-ukemi-sonkei] }
+    next: praise
+
+  praise:
+    type: line
+    speaker: yamamoto
+    text: "{player}さん、急なデモだったのに、よくやってくれたね。"
+    source: authored
+    hints:
+      ja: デモの日が急に早くなったのに、よく頑張った、と部長がほめています。
+      note: 「急な」＝思っていたより早く、いきなり来る。「〜のに」＝〜だけれど（思ったのとちがう結果）。
+      en: The demo came at short notice, but you did a fine job.
+    teach: { words: [急] }
+    next: okage_q
+
+  # The おかげ target: 皆さんのおかげです (or the team, 田中さんと鈴木さん, 手伝ってくれたおかげ), with or without
+  # ありがとうございます／いえ／とんでもないです in front. おかげさまで (or crediting 部長 himself: 部長のおかげです) is a
+  # correct reply and branches to okagesama, where 部長 laughs it off with おかげだ. A plain thanks (ありがとうございます／恐れ入ります) is correct too and branches
+  # to thanks, where 部長 credits the team with おかげ. A casual おかげだ to 部長 is in no list.
+  okage_q:
+    type: input
+    text: 部長にほめられた。でも、一人でやったわけじゃない。
+    source: authored
+    hints:
+      ja: 「皆さんのおかげです」と、チームのみんなの力だと答えましょう。
+      note: 「〜のおかげです」＝〜が助けてくれたから、いい結果になった（感謝の気持ち）。名詞には「の」をつけます。
+      en: The boss praised me. But I didn't do it alone.
+    accept:
+      - prefix: ['', ありがとうございます。, ありがとうございます。でも、, いえ、, いいえ、, とんでもないです。, 恐れ入ります。]
+        core: [皆さんのおかげです, みんなのおかげです, チームのみんなのおかげです, チームの皆さんのおかげです, チームのおかげです,
+          田中さんと鈴木さんのおかげです, 田中先輩と鈴木さんのおかげです, 田中さんのおかげです, 鈴木さんのテストのおかげです,
+          皆さんが手伝ってくれたおかげです, 皆さんが手伝ってくださったおかげです, 田中さんと鈴木さんが手伝ってくれたおかげです,
+          皆さんのおかげで、うまくいきました, 皆さんのおかげでできました, 皆さんのおかげです。ありがとうございます]
+    next: bucho_team
+    branches:
+      - accept:
+          - prefix: ['', ありがとうございます。, いえ、]
+            core: [おかげさまで, お陰様で, おかげさまで、うまくいきました, おかげさまで、無事に終わりました, おかげさまで、なんとかなりました,
+              部長のおかげです, 部長のおかげでもあります]
+        next: okagesama
+      - accept: [ありがとうございます, 恐れ入ります, ありがとうございます。うれしいです, ありがとうございます。頑張りました, 恐縮です]
+        next: thanks
+
+  okagesama:
+    type: line
+    speaker: yamamoto
+    text: いやいや、私は何もしていないよ。田中さんと鈴木さん、それから{player}さんが頑張ったおかげだ。
+    source: authored
+    hints:
+      ja: 部長は、自分は手伝っていない、田中さんと鈴木さんと{player}さんが頑張ったからうまくいったんだ、と言っています。
+      note: 「何もしていない」＝ひとつもしていない。「〜たおかげだ」＝〜したから、いい結果になった。
+      en: No, no, I didn't do anything. It's thanks to Tanaka-san, Suzuki-san, and your own hard work.
+    teach: { grammar: [g-okage-de, g-gimonshi-mo-nai] }
+    next: kohai1
+
+  thanks:
+    type: line
+    speaker: yamamoto
+    text: うん。田中さんも鈴木さんも、よく頑張ってくれた。チームのおかげだね。
+    source: authored
+    hints:
+      ja: 部長は、田中さんと鈴木さんも頑張った、チームのみんなの力だ、と言っています。
+      note: 「〜のおかげだ」＝〜が助けてくれたから、いい結果になった。
+      en: Yes. Tanaka-san and Suzuki-san both worked hard too. It's thanks to the team.
+    teach: { grammar: [g-okage-de] }
+    next: kohai1
+
+  bucho_team:
+    type: line
+    speaker: yamamoto
+    text: そうだね。田中さんが一緒に画面を設計してくれたおかげで、早く進んだ。
+    source: authored
+    hints:
+      ja: 部長も、田中さんが画面を一緒に考えてくれたから、仕事が早くできた、と言っています。
+      note: 「設計」＝作る前に、形や仕組みを考えて決めること。「〜てくれたおかげで」＝〜してくれたから（いい結果）。
+      en: That's right. Thanks to Tanaka-san designing the screens with you, it went quickly.
+    teach: { words: [設計], grammar: [g-okage-de] }
+    next: kohai1
+
+  kohai1:
+    type: branch
+    if: { flag: kohai_home, equals: sent }
+    then: kohai_sent
+    else: kohai2
+
+  kohai2:
+    type: branch
+    if: { flag: kohai_home, equals: stayed }
+    then: kohai_stayed
+    else: kohai_plain
+
+  kohai_sent:
+    type: line
+    speaker: suzuki
+    text: 僕のテストの項目も、田中さんに見ていただいたおかげで、抜けていたところが見つかりました。あの日、早く帰ってよかったです。
+    source: authored
+    hints:
+      ja: 鈴木さんは、田中先輩にリストを見てもらったから、足りないテストがわかった、と言っています。あの夜、早く帰ってよかったそうです。
+      note: 「項目」＝リストの一つ一つ。「抜ける」＝あるはずのものが入っていない。「〜ていただいたおかげで」＝〜してもらったから。
+      en: Thanks to Tanaka-san looking at my test items, we found the ones I'd missed. I'm glad I went home early that day.
+    teach: { words: [項目, 抜ける], grammar: [g-okage-de] }
+    next: bucho_suzuki
+
+  kohai_stayed:
+    type: line
+    speaker: suzuki
+    text: よかったです……。僕、今週は毎晩遅くまで残っていたので、ほっとしました。
+    source: authored
+    hints:
+      ja: 鈴木さんは、今週は毎日夜遅くまで会社にいたので、安心したと言っています。少しつかれた顔です。
+      note: 「残る」＝ほかの人が帰っても、そこにいる。「ほっとする」＝心配がなくなって、楽になる。
+      en: I'm so glad... I stayed late every night this week, so this is a relief.
+    teach: { words: [残る, ほっと] }
+    next: bucho_suzuki
+
+  kohai_plain:
+    type: line
+    speaker: suzuki
+    text: よかったです！ 僕のテストも、昨日、全部通りました。
+    source: authored
+    hints:
+      ja: 鈴木さんもうれしそうです。鈴木さんが作ったテストも、昨日、全部うまくいったそうです。
+      note: 「テストが通る」＝テストでまちがいが出ない（合格する）。
+      en: That's great! My tests all passed yesterday, too.
+    teach: { words: [通る] }
+    next: bucho_suzuki
+
+  bucho_suzuki:
+    type: line
+    speaker: yamamoto
+    text: 鈴木さんのテストのおかげで、デモも安心して見せられたよ。でも、無理はしないで、困ったら早めに相談するように。
+    source: authored
+    hints:
+      ja: 鈴木さんのテストがあったから、デモを心配しないで見せられた、と部長が言っています。でも、がんばりすぎないで、困った時は早く話すように言っています。
+      note: 「安心する」＝心配がない。「無理をする」＝できる以上にがんばる。「〜ように」＝そうしてほしい、と伝える言い方。
+      en: Thanks to your tests, Suzuki-san, we could show the demo without worrying. But don't overdo it, and talk to someone early if you're stuck.
+    teach: { words: [安心, 無理], grammar: [g-okage-de] }
+    next: reply_choice
+
+  # Option 3 is the etiquette slip (its en is literal).
+  reply_choice:
+    type: choice
+    text: 席に戻って、小林さんに返事を書こう。
+    source: authored
+    hints:
+      ja: 小林さんに、確認してくれたお礼を書きましょう。取引先へのメールなので、ていねいに。
+      note: 「ご確認いただき」＝確認してもらって（謙譲語）。「引き続き」＝これからも続けて。
+      en: Back at my desk, I'll write a reply to Kobayashi-san.
+    options:
+      - text: お忙しいところ、ご確認いただき、ありがとうございました。引き続き、よろしくお願いいたします。
+        en: "Thank you for checking it despite your busy schedule. We look forward to continuing to work with you."
+        next: reply_sent
+      - text: ご確認いただき、ありがとうございます。二月からの開発も、どうぞよろしくお願いいたします。
+        en: "Thank you for checking it. We look forward to working with you on the development from February too."
+        next: reply_sent
+      - text: 了解です！ ありがとうございました。
+        en: "Got it! Thanks."
+        next: reply_again
+        etiquette:
+          ja: 「了解です」は、同じ会社の人どうしでは便利ですが、取引先へのメールでは、軽く聞こえることがあります。お礼のあとに「引き続き、よろしくお願いいたします」のように書くのが、ふつうです。
+          en: 了解です ("got it") is handy between colleagues, but in a mail to a client it can come across as light. Thanks followed by something like 引き続き、よろしくお願いいたします is the usual close.
+
+  # After the slip: only the two polite replies.
+  reply_again:
+    type: choice
+    text: ……お客様に「了解です」は、軽すぎるかな。書き直そう。
+    source: authored
+    hints:
+      ja: 取引先なので、お礼とあいさつを、ていねいに書き直しましょう。
+      note: 「軽い」＝ここでは、ていねいさが足りない感じ。「書き直す」＝もう一度書く。
+      en: "...\"Got it\" might be too light for a client. I'll rewrite it."
+    options:
+      - text: お忙しいところ、ご確認いただき、ありがとうございました。引き続き、よろしくお願いいたします。
+        en: "Thank you for checking it despite your busy schedule. We look forward to continuing to work with you."
+        next: reply_sent
+      - text: ご確認いただき、ありがとうございます。二月からの開発も、どうぞよろしくお願いいたします。
+        en: "Thank you for checking it. We look forward to working with you on the development from February too."
+        next: reply_sent
+
+  reply_sent:
+    type: line
+    text: 返事を送って、来週からの開発の準備をしているうちに、あっという間に六時になった。
+    source: authored
+    hints:
+      ja: メールを送ったあと、来週の仕事の用意をしていたら、すぐに六時になりました。
+      note: 「〜ているうちに」＝〜している間に（気づかないうちに）。「あっという間に」＝とても短い時間で。
+      en: I send the reply and start preparing for next week's development, and before I know it, it's six o'clock.
+    teach: { words: [準備] }
+    next: teiji
+
+  teiji:
+    type: line
+    speaker: yamamoto
+    text: "{player}さん、今日は定時で帰るんだったね。月曜日の約束だ。いい週末を。"
+    source: authored
+    hints:
+      ja: 月曜日に「金曜日は定時で帰りたい」とお願いしたのを、部長はおぼえていました。今日は六時に帰っていいそうです。
+      note: 「定時」＝会社で決まっている、仕事が終わる時間。「〜んだったね」＝前に聞いたことを思い出して確かめる言い方。
+      en: You're leaving on time today, aren't you? That was our deal on Monday. Have a good weekend.
+    teach: { words: [定時, 約束] }
+    next: leave_choice
+
+  leave_choice:
+    type: choice
+    text: 帰る前に、あいさつをしよう。
+    source: authored
+    hints:
+      ja: 先に帰る時のあいさつをしましょう。どちらでも大丈夫です。
+      note: 「お先に失礼します」＝ほかの人より先に帰る時のあいさつ。
+      en: I'll say goodbye before I go.
+    options:
+      - { text: ありがとうございます。お先に失礼します。, en: "Thank you. I'll be off, then.", next: leave }
+      - { text: はい。皆さん、お先に失礼します。, en: "Yes. Goodnight, everyone, I'm heading off first.", next: leave }
+
+  leave:
+    type: line
+    text: 外に出ると、冷たい風が気持ちいい。みんなのおかげで、いい週末になりそうだ。
+    source: authored
+    hints:
+      ja: 会社を出ました。風は冷たいですが、気分がいいです。チームのみんなが助けてくれたから、楽しい週末になりそうです。
+      note: 「気持ちいい」＝体や心に、いい感じがする。「〜のおかげで」＝〜が助けてくれたから。
+      en: Outside, the cold wind feels good. Thanks to everyone, it looks like it'll be a good weekend.
+    teach: { words: [気持ちいい], grammar: [g-okage-de] }
+    next: done
+
+  done:
+    type: end
