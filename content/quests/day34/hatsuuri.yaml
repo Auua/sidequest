@@ -1,0 +1,326 @@
+# Day 34, 昼 (after lunch) at 実家の近くのスーパー (Saturday 2 January 2027): the 初売り and 福袋 with 理沙ちゃん (no-walk
+#   slot, away jikka-shop).
+# All profiles. 理沙ちゃん (`risa`) speaks casually; the 店員 uses 接客敬語. Follows day34-cousin (she invited the player to
+#   the 初売り after lunch; her winter internship).
+# Canon before today: おばあちゃん (`obaachan`, 父's mother) lives at the 実家; 陽太くん and さくらちゃん visited on 元日.
+# Flow: open (the entrance: 新春初売り, 福袋 piled up) → clerk (本日から; 残りわずか) → board (document: three bags, prices,
+#   相当, お一人様各一点まで) → risa_inside (中身が見えないのが楽しい) → pick (choice; sets `fukubukuro`; etiquette: opening a
+#   bag to look inside → pick_again with the two remaining) → risa_pick (日用品; 一人暮らし) → manjuu (おまんじゅうでも: Nでも)
+#   → queue (列) → card (typed: ポイントカードは持っていません) → paid → tired (疲れたね) → ocha (typed target: お茶でも飲もうか;
+#   without でも branches to ocha_echo, then rejoins) → bench (自動販売機, 休憩コーナー) → which (branch on `fukubukuro`)
+#   → open_okashi | open_coffee → risa_open (得した) → risa_bye (インターン) → home → end.
+# Grammar: new g-demo-rei (manjuu, ocha_echo, home; typed ocha). Review: g-te-miru (bench 開けてみる, risa_bye 応募してみる),
+#   g-kankeisetsu (queue: 福袋を持った人の長い列).
+# Flags: sets `fukubukuro` = okashi | coffee (the bag the player bought; read in this quest only so far).
+# New canon (docs/canon.md "Day 34 hatsuuri"): the supermarket's 新春初売り from 2 Jan; 福袋 お菓子 千円 (二千円相当), コーヒー 二千円
+#   (四千円相当), 日用品 三千円 (六千円相当), one of each per person; 理沙ちゃん bought the 日用品 bag (for when she lives alone);
+#   おまんじゅう for おばあちゃん (she likes them); the player has no point card for this supermarket.
+# Etiquette point: 福袋 are not opened before buying (hedged: a shop rule almost everywhere).
+# validate warnings kept: "三千円" (merged so it reads さんぜんえん), "陽太くん" (merged so it reads ようたくん), "買える"
+#   (in hints.ja, read correctly), "N" (pattern letter in notes), "せる" (お待たせ in card's text). None is a teach word.
+# Typed answers in full forms; the engine strips leading fillers and a final ね／よ, and expands contractions.
+id: day34-hatsuuri
+title: 昼・初売りと福袋
+review: unreviewed
+start: open
+readings:
+  理沙: りさ
+  初売り: はつうり
+  福袋: ふくぶくろ
+  新春: しんしゅん
+  日用品: にちようひん
+  一人暮らし: ひとりぐらし
+  一点: いってん
+  一人: ひとり
+  三千円: さんぜんえん   # さんせんえん otherwise (merged; no headword, not taught)
+  陽太くん: ようたくん
+  自動販売機: じどうはんばいき
+senses:
+  相当: 1401240                 # 二千円相当: "corresponding to; equivalent to"
+  一点: { id: 1165090, sense: 4 } # 各一点まで: "one item; one article"
+  わずか: { id: 1240750, sense: 1 } # 残りわずか: "a little; a few"
+  会計: { id: 1198430, sense: 4 }  # お会計をして: "settlement (of a bill), payment"
+nodes:
+  open:
+    type: line
+    text: お昼ご飯のあと、理沙ちゃんと近くのスーパーに来た。入口には「新春初売り」と大きく書いてあって、その下に福袋がたくさん並んでいる。
+    source: authored
+    hints:
+      ja: スーパーに来ました。今日は、新しい年の最初のセールです。入口に、福袋がたくさんあります。
+      note: 「初売り」＝新しい年の、最初の売り出し。「新春」＝新しい年（お正月）。「福袋」＝中身が見えない袋に、いろいろな品物を入れて、安く売るもの。「並ぶ」＝たくさんのものが、順に置いてある。
+      en: After lunch, I came to the supermarket nearby with Risa. At the entrance a big sign says "New Year Sale", and below it lots of lucky bags are lined up.
+    teach: { words: [新春, 初売り, 福袋, 並ぶ] }
+    next: clerk
+
+  clerk:
+    type: line
+    speaker: 店員
+    text: いらっしゃいませ！ 本日から初売りです！ 福袋、残りわずかとなっております！
+    source: authored
+    hints:
+      ja: お店の人が、「今日からセールです。福袋は、もう少ししかありません」と言っています。
+      note: 「本日」＝今日（ていねいな言い方）。「残り」＝のこっているもの。「わずか」＝とても少し。「〜となっております」＝お店の人の、ていねいな言い方。
+      en: Welcome! Our New Year sale starts today! Only a few lucky bags left!
+    teach: { words: [残り, わずか] }
+    next: board
+
+  board:
+    type: line
+    style: document
+    text: |-
+      【新春福袋】
+      お菓子福袋　千円（二千円相当）
+      コーヒー福袋　二千円（四千円相当）
+      日用品福袋　三千円（六千円相当）
+      お一人様、各一点まで
+    source: authored
+    hints:
+      ja: 福袋は三つあります。どれも、値段の二倍の品物が入っています。一人一つずつ買えます。
+      note: 「二千円相当」＝二千円と同じぐらいの値段の品物。「日用品」＝毎日使うもの（洗剤、タオルなど）。「各一点まで」＝それぞれ一つまで。
+      en: "[New Year lucky bags] Sweets bag ¥1,000 (worth ¥2,000) · Coffee bag ¥2,000 (worth ¥4,000) · Household goods bag ¥3,000 (worth ¥6,000) · One of each per customer"
+    teach: { words: [相当, 日用品, 一点] }
+    next: risa_inside
+
+  risa_inside:
+    type: line
+    speaker: risa
+    text: どれも、値段の倍ぐらい入ってるんだって。中身が見えないのが、楽しいんだよね。
+    source: authored
+    hints:
+      ja: 福袋には、払うお金の二倍ぐらいの品物が入っています。何が入っているか分からないのが、楽しいです。
+      note: 「倍」＝二つ分（二倍）。「中身」＝中に入っているもの。「〜んだって」＝〜だそうだ（人から聞いた話）。
+      en: They say every one has about double its price inside. Not being able to see what's in it is the fun part.
+    teach: { words: [中身] }
+    next: pick
+
+  # Option 3 is the etiquette slip (opening a bag to look inside before buying); its en does not give it away.
+  pick:
+    type: choice
+    speaker: risa
+    text: どれにする？
+    source: authored
+    hints:
+      ja: どの福袋を買うか、選びましょう。
+      note: 「どれにする？」＝どれを選ぶ？
+      en: Which one are you getting?
+    options:
+      - text: お菓子のにしよう。陽太くんとさくらちゃんにも、分けてあげられるし。
+        en: "I'll get the sweets one. I can share some with Yota and Sakura too."
+        next: risa_pick
+        effects: { flags: { fukubukuro: okashi } }
+      - text: コーヒーのにしよう。毎朝飲むから、うれしい。
+        en: "I'll get the coffee one. I drink it every morning, so that'd be nice."
+        next: risa_pick
+        effects: { flags: { fukubukuro: coffee } }
+      - text: 決められないなあ。ちょっと開けて、中を見てみようか。
+        en: "I can't decide. Shall we open one a little and have a look inside?"
+        next: pick_again
+        etiquette:
+          ja: 福袋は、買う前に開けて中を見ないのが、どの店でもふつうのルールです。中身が分からないのが福袋の楽しみで、開けてしまうと、売り物にならなくなることもあります。最近は、中身が見える福袋を売っている店もあります。
+          en: Almost everywhere, the rule is that you don't open a lucky bag to look inside before you buy it. Not knowing what's inside is the point, and an opened bag may no longer be sellable. Some shops now sell bags with the contents shown.
+
+  # After the slip: only the two remaining options.
+  pick_again:
+    type: choice
+    speaker: risa
+    text: だめだめ、開けちゃだめだよ！ 何が入ってるか分からないのが、福袋なんだから。で、どれにする？
+    source: authored
+    hints:
+      ja: 福袋は、買う前に開けてはいけません。二つから選びましょう。
+      note: 「開けちゃだめ」＝開けてはだめ（開けてはいけない）。
+      en: No, no, you can't open it! Not knowing what's inside is what a lucky bag is all about. So, which one?
+    options:
+      - text: じゃあ、お菓子のにしよう。陽太くんとさくらちゃんにも、分けてあげられるし。
+        en: "Then I'll get the sweets one. I can share some with Yota and Sakura too."
+        next: risa_pick
+        effects: { flags: { fukubukuro: okashi } }
+      - text: じゃあ、コーヒーのにしよう。毎朝飲むから、うれしい。
+        en: "Then I'll get the coffee one. I drink it every morning, so that'd be nice."
+        next: risa_pick
+        effects: { flags: { fukubukuro: coffee } }
+
+  risa_pick:
+    type: line
+    speaker: risa
+    text: 私は日用品のにする。就職したら、一人暮らしをするかもしれないし、タオルとか洗剤とか、絶対使うもん。
+    source: authored
+    hints:
+      ja: 理沙ちゃんは、毎日使う品物の福袋を買います。仕事を始めたら、一人で住むかもしれないからです。
+      note: 「一人暮らし」＝一人で住むこと。「就職する」＝会社などに入って、働き始める。「〜もん」＝「〜もの」のくだけた言い方（理由）。
+      en: I'll take the household one. I might live on my own once I get a job, and I'll definitely use towels and detergent and stuff.
+    teach: { words: [就職, 一人暮らし, 洗剤] }
+    next: manjuu
+
+  manjuu:
+    type: line
+    speaker: risa
+    text: あ、そうだ。おばあちゃんに、おまんじゅうでも買っていこうか。好きだよね。
+    source: authored
+    hints:
+      ja: おばあちゃんに、何かおみやげを買いましょう。たとえば、おまんじゅうです。
+      note: 「Nでも」＝たとえばN（ほかのものでもいい、というやわらかい言い方）。「おまんじゅう」＝中にあんこが入った、和菓子。
+      en: Oh, I know. Shall we get Grandma some manjū or something? She likes them, right?
+    teach: { words: [まんじゅう], grammar: [g-demo-rei] }
+    next: queue
+
+  queue:
+    type: line
+    text: レジには、福袋を持った人の長い列ができていた。二人で、いちばん後ろに並んだ。
+    source: authored
+    hints:
+      ja: お金を払う所に、たくさんの人が待っています。二人も、最後に待ちます。
+      note: 「列」＝順番を待つ人が、一列に並んだもの。「列ができる」＝人が並んで待っている。「並ぶ」＝順番に立って待つ。
+      en: At the tills there was a long queue of people holding lucky bags. The two of us joined the very end of it.
+    teach: { words: [列], grammar: [g-kankeisetsu] }
+    next: card
+
+  # The player has no card for this supermarket (she lives in another town). Every natural "no" is accepted; はい is not
+  # possible (no card in the scene), so there is no branch.
+  card:
+    type: input
+    speaker: 店員
+    text: お待たせいたしました。ポイントカードはお持ちですか？
+    source: authored
+    hints:
+      ja: 「持っていません」と言いましょう。この町のスーパーのカードは、持っていません。
+      note: 「お持ちですか」＝持っていますか（ていねいな言い方）。「持っていません」＝ない。
+      en: Thank you for waiting. Do you have a point card? (You don't have one for this supermarket.)
+    accept:
+      - prefix: ['', いいえ、, いえ、, すみません、, いいえ、すみません、]
+        core: [持っていません, 持っていないです, 持ってないです, ありません, ないです, 持っていません、大丈夫です, 大丈夫です, 結構です, 作っていません, 今日は持っていません, 持っていないので、大丈夫です, ないので大丈夫です]
+      - prefix: [いいえ、, いえ、]
+        core: [ない, 持っていない]
+    next: paid
+
+  paid:
+    type: line
+    text: お会計をして、福袋とおまんじゅうを受け取った。理沙ちゃんの日用品の福袋は、思ったより重そうだ。
+    source: authored
+    hints:
+      ja: お金を払って、品物をもらいました。理沙ちゃんの福袋は重いです。
+      note: 「お会計」＝お金を払うこと。「受け取る」＝わたされたものを、もらう。「重そう」＝見て、重いと思う。
+      en: I paid and took the lucky bag and the manjū. Risa's household bag looks heavier than I expected.
+    teach: { words: [会計] }
+    next: tired
+
+  tired:
+    type: line
+    speaker: risa
+    text: はあ、人が多くて、ちょっと疲れたね。
+    source: authored
+    hints:
+      ja: お店に人がたくさんいて、疲れました。
+      note: 「疲れた」＝体を使って、元気がなくなった。
+      en: Phew, so many people. I'm a bit worn out.
+    next: ocha
+
+  # The target: Nでも (お茶でも飲もうか; cf. tatoeba:11582986). The same offer without でも (お茶を飲もう, ちょっと休もう) is correct
+  # too: it branches to ocha_echo, where 理沙ちゃん answers with でも, then rejoins.
+  ocha:
+    type: input
+    text: 出口の近くに、休憩コーナーがある。少し休んでいこう。
+    source: authored
+    hints:
+      ja: 「お茶でも飲もうか」と言いましょう。「でも」で、やわらかくさそいます。
+      note: 「Nでも」＝たとえばN。「お茶でも」＝お茶か何か。「〜ようか」＝〜しようか（さそう言い方）。
+      en: There's a rest area near the exit. Let's take a little break. (Suggest "Shall we have some tea or something?", with でも.)
+    accept:
+      - prefix: ['', じゃあ、, ちょっと, ちょっと休んで, 少し休んで, 休憩コーナーで, あそこで, 理沙ちゃん、]
+        core: [お茶でも飲もうか, お茶でも飲もう, お茶でも飲まない, お茶でも飲んでいこうか, お茶でも飲んでいこう, お茶でも飲んでいかない, コーヒーでも飲もうか, コーヒーでも飲もう, コーヒーでも飲まない, お茶でもどう, コーヒーでもどう, 温かいお茶でも飲もうか, 温かいお茶でも飲もう, 温かいものでも飲もうか, 何か温かいものでも飲もう, ジュースでも飲もうか, お茶でも飲みませんか, お茶でも買おうか, 飲み物でも買おうか, 何か飲み物でも買おうか]
+      - お茶でも飲んでかない
+      - お茶でも飲んでこうか
+    next: bench
+    branches:
+      - accept:
+          - prefix: ['', じゃあ、, ちょっと, 少し, 休憩コーナーで, あそこで]
+            core: [お茶を飲もう, お茶を飲もうか, お茶を飲まない, お茶飲もう, お茶飲もうか, お茶飲まない, 休もう, 休もうか, 休まない, 休憩しよう, 休憩しようか, 休んでいこう, 休んでいこうか, 座ろう, 座ろうか, コーヒーを飲もう, 何か飲もう, 何か飲もうか, 何か飲まない, 休憩しない]
+        next: ocha_echo
+
+  ocha_echo:
+    type: line
+    speaker: risa
+    text: うん、そうしよう。お茶でも飲もう。
+    source: authored
+    hints:
+      ja: 理沙ちゃんも、休みたいです。お茶を飲みます。
+      note: 「お茶でも」＝お茶か何か。「でも」があると、さそい方がやわらかくなります。
+      en: Yeah, let's. Let's have some tea or something.
+    teach: { grammar: [g-demo-rei] }
+    next: bench
+
+  bench:
+    type: line
+    text: 自動販売機で温かいお茶を二本買って、休憩コーナーのベンチに座った。さっそく、福袋を開けてみる。
+    source: authored
+    hints:
+      ja: 機械で飲み物を買って、いすに座りました。買った福袋を開けます。
+      note: 「自動販売機」＝お金を入れると、飲み物などが出てくる機械。「休憩」＝少し休むこと。「さっそく」＝すぐに。「開けてみる」＝何が入っているか、ためしに開ける。
+      en: I bought two hot teas from the vending machine and we sat on a bench in the rest area. Straight away, I open my lucky bag to see what's inside.
+    teach: { words: [自動販売機, 休憩], grammar: [g-te-miru] }
+    next: which
+
+  which:
+    type: branch
+    if: { flag: fukubukuro, equals: coffee }
+    then: open_coffee
+    else: open_okashi
+
+  open_okashi:
+    type: line
+    text: チョコレートやおせんべい、クッキーが、袋にぎっしり入っていた。千円とは思えない。陽太くんとさくらちゃんも、きっと喜ぶ。
+    source: authored
+    hints:
+      ja: お菓子がたくさん入っていました。千円より、ずっと多いです。子どもたちも喜びます。
+      note: 「ぎっしり」＝すきまがないほど、たくさん。「〜とは思えない」＝そう思えないほど、すごい。
+      en: The bag was packed tight with chocolate, rice crackers and cookies. Hard to believe it was only ¥1,000. Yota and Sakura will love it.
+    teach: { words: [ぎっしり] }
+    next: risa_open
+
+  open_coffee:
+    type: line
+    text: コーヒー豆が三つと、マグカップが一つ入っていた。二千円とは思えない。しばらく、毎朝のコーヒーには困らない。
+    source: authored
+    hints:
+      ja: コーヒーとカップが入っていました。二千円より、ずっと多いです。毎朝コーヒーが飲めます。
+      note: 「コーヒー豆」＝コーヒーを作るための豆。「〜とは思えない」＝そう思えないほど、すごい。「しばらく」＝少しの間。
+      en: There were three packs of coffee beans and a mug. Hard to believe it was only ¥2,000. I won't run out of morning coffee for a while.
+    teach: { words: [豆] }
+    next: risa_open
+
+  risa_open:
+    type: line
+    speaker: risa
+    text: 見て、タオルが五枚と、洗剤と、ラップも！ 三千円で、こんなに入ってるなんて、得しちゃった。
+    source: authored
+    hints:
+      ja: 理沙ちゃんの福袋にも、たくさん入っていました。安く買えて、うれしいです。
+      note: 「得する」＝お金や時間の面で、よいことがある（反対は「損する」）。「〜なんて」＝おどろいた気持ち。
+      en: Look, five towels, detergent, and cling film too! All this for ¥3,000, what a bargain.
+    teach: { words: [得] }
+    next: risa_bye
+
+  risa_bye:
+    type: line
+    speaker: risa
+    text: 今日は、話も聞いてもらえて、本当によかった。帰ったら、インターン、がんばって応募してみるね。
+    source: authored
+    hints:
+      ja: 今日は、相談できてよかったです。家に帰ったら、インターンに申し込みます。
+      note: 「話を聞いてもらえて」＝（あなたが）話を聞いてくれて。「応募してみる」＝ためしに申し込む。
+      en: I'm really glad I got to talk to you today. When I get home, I'll give the internship application my best shot.
+    teach: { grammar: [g-te-miru] }
+    next: home
+
+  home:
+    type: line
+    text: 帰り道、おばあちゃんの好きなおまんじゅうを持って、二人で家まで歩いた。お茶でも入れて、みんなで食べよう。
+    source: authored
+    hints:
+      ja: おまんじゅうを持って、家に帰りました。お茶と一緒に、家族で食べます。
+      note: 「帰り道」＝帰る時に通る道。「お茶でも入れて」＝お茶か何かを作って（Nでも）。「お茶を入れる」＝お茶を作る。
+      en: On the way back, the two of us walked home with Grandma's favourite manjū. I'll make some tea or something, and we'll all have them together.
+    teach: { grammar: [g-demo-rei] }
+    next: done
+
+  done:
+    type: end
