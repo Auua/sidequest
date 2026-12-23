@@ -1,0 +1,391 @@
+# Day 55, 夜 (Saturday 23 January 2027): dinner with ハルト in their room at 旅館「やまゆり」 (plan rulings 2, 6).
+#   No-walk slot (`location: away, away: ryokan`). `profiles: [f-m]` (romance). ハルト casual; the 旅館の人
+#   (`ryokan-staff`) 接客敬語.
+# Canon before tonight: day55-ryokan (dinner in the room at `dinner_time` = 1800 | 1830 | 1900, unset → 1830; rice in a
+#   土鍋 served 炊きたて; the futon is laid after dinner; the 露天風呂 in the snow); day55-train (the trip); days 50–54
+#   (the crunch: the demo on Wed 20 Jan, the milestone on Fri 22 Jan); day41-friends／day48-cafe (大輔 suggested a hot
+#   spring with all four of them; ハルト's idea was just the two of them; 彩 wants tea with her); ハルト's grandma
+#   (day48-cafe: うちのばあちゃん).
+# New canon: the dinner (山菜の小鉢, 川魚の塩焼き, a small hot pot of 雪野牛, 揚げたての天ぷら brought later, お吸い物,
+#   the 土鍋 rice, ゆずのシャーベット). Drinks not tracked (地酒, ウーロン茶 or ビール). ハルト asked about her week (the
+#   demo). 大輔 messaged ハルト: in spring, a trip for all four of them (no date or place); 彩 wants to see her too.
+#   ハルト: glad the two of them came this time. After dinner: another bath, then early to bed (skiing tomorrow).
+# Flow: dt_18 → dt_19 → knock_18 | knock_19 | knock (dinner_time) → served → table → staff_explain (揚げたてをお持ち
+#   します) → drink (choice, all fine) → kanpai → week_talk (choice, all fine) → tempura (揚げたて) → why_q (typed:
+#   揚げたてだから) → why_ok → soup (choice; etiquette: the lid turned over) → soup_again → soup_ask → soup_ok →
+#   rice_staff (炊きたて) → rice_haruto (tatoeba: できたて) → spring (大輔's four-person idea) → spring_choice →
+#   spring_reply → dessert → night → end.
+# Grammar: new target g-tate (must-teach; the note was created in day55-ryokan, which carries たて for all profiles,
+#   ruling 6): staff_explain, tempura, why_q's typed answer, why_ok, rice_staff, rice_haruto.
+# Etiquette point: after the soup, the lid goes back on the bowl as it was; putting it on upside down (or stacking it
+#   turned over) can scratch lacquerware and is commonly listed as poor table manners (hedged). Option en is literal.
+# Reads: dinner_time. Flags set: none. Relationship partner +1 on spring_choice.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ／だよ.
+# validate warnings kept: "十八時半" (merged reading), "せる" (お待たせ; こおらせた in a hint: kuromoji splits the causative)
+#   and "ハルト". 揚げたて／炊きたて have authored glosses (JMdict has できたて but not these two).
+id: day55-kaiseki
+title: 夜・ハルトと旅館の夕食
+review: unreviewed
+profiles: [f-m]
+start: dt_18
+readings:
+  十八時半: じゅうはちじはん
+  十八時: じゅうはちじ
+  十九時: じゅうくじ
+  雪野牛: ゆきのぎゅう
+  川魚: かわざかな
+  小鉢: こばち
+  塩焼き: しおやき
+  地酒: じざけ
+  お吸い物: おすいもの
+  土鍋: どなべ
+  揚げたて: あげたて
+  炊きたて: たきたて
+  お椀: おわん
+  この辺: このへん
+  二人: ふたり
+  来られ: { reading: こられ, base: 来る }
+  その間: そのあいだ
+  一回: いっかい
+  できたて: できたて
+  戻せ: { reading: もどせ, base: 戻す }
+  そういえば: そういえば
+  すげえ: すげえ
+senses:
+  お椀: 2858079
+  消える: { id: 1350040, sense: 2 }   # 火が消える: "to go out (of a fire)"
+  傷: { id: 1580260, sense: 2 }      # 傷がつく on a bowl: "chip, crack, scratch"
+  お吸い物: 1228390                 # 吸い物
+  すげえ: { gloss: "wow, amazing (casual すごい)" }
+  サクサク: { id: 1005130, sense: 1 }
+  揚げたて: { gloss: "freshly fried, straight from the fryer" }
+  炊きたて: { gloss: "freshly cooked (rice), straight from the pot" }
+nodes:
+  dt_18:
+    type: branch
+    if: { flag: dinner_time, equals: 1800 }
+    then: knock_18
+    else: dt_19
+
+  dt_19:
+    type: branch
+    if: { flag: dinner_time, equals: 1900 }
+    then: knock_19
+    else: knock
+
+  knock_18:
+    type: line
+    text: 十八時。露天風呂から戻ったばかりで、髪がまだ少しぬれている。その時、ドアをノックする音がした。
+    source: authored
+    hints:
+      ja: 六時です。外のお風呂から部屋に帰ってきたところで、髪がまだかわいていません。だれかがドアをたたきました。
+      note: 「戻ったばかり」＝戻って、少ししかたっていない。「ぬれる」＝水がついている。「ノックする」＝ドアを軽くたたく。
+      en: Six o'clock. I've only just got back from the open-air bath and my hair's still a little damp. Just then, there's a knock at the door.
+    teach: { words: [ぬれる] }
+    next: served
+
+  knock_19:
+    type: line
+    text: 十九時。ハルトが三回目の「腹減った……」を言った時、やっとドアをノックする音がした。
+    source: authored
+    hints:
+      ja: 七時です。ハルトが「おなかがすいた」と三回言った時、やっとだれかがドアをたたきました。
+      note: 「腹減った」＝「おなかがすいた」のくだけた言い方（男の人がよく使う）。「やっと」＝長く待って、ついに。
+      en: Seven o'clock. Just as Haruto said "I'm starving..." for the third time, there was finally a knock at the door.
+    teach: { words: [やっと] }
+    next: served
+
+  knock:
+    type: line
+    text: 十八時半。浴衣でテレビを見ていると、ドアをノックする音がした。ハルトが「来た来た」と座り直した。
+    source: authored
+    hints:
+      ja: 六時半です。浴衣を着て、テレビを見ていたら、だれかがドアをたたきました。ハルトがうれしそうに、ちゃんと座りました。
+      note: 「〜ていると」＝〜している時に。「ノックする」＝ドアを軽くたたく。「座り直す」＝もう一度、きちんと座る。
+      en: Half past six. We're watching TV in our yukata when there's a knock at the door. "Here it comes," Haruto says, sitting up properly.
+    next: served
+
+  served:
+    type: line
+    speaker: ryokan-staff
+    text: 失礼いたします。お食事をお持ちしました。
+    source: authored
+    hints:
+      ja: 旅館の人が、晩ご飯を持って部屋に入ってきました。
+      note: 「失礼いたします」＝部屋に入る時のていねいなあいさつ。「お持ちしました」＝「持ってきました」の謙譲語。
+      en: Excuse me. I've brought your dinner.
+    next: table
+
+  table:
+    type: line
+    text: テーブルに、料理がどんどん並んでいく。山菜の小鉢、川魚の塩焼き、雪野牛の小さい鍋。ハルトが「すげえ……」と目を丸くした。
+    source: authored
+    hints:
+      ja: テーブルの上に、料理がたくさん置かれていきます。山の野菜の小さい皿、川の魚を塩で焼いたもの、この町の牛肉の小さい鍋。ハルトはおどろいて、目を大きくしました。
+      note: 「並ぶ」＝ものが順番に置かれる。「山菜」＝山でとれる、食べられる植物。「塩焼き」＝塩をつけて焼いた魚など。「目を丸くする」＝おどろいて、目を大きく開ける。
+      en: Dish after dish appears on the table. A little bowl of mountain vegetables, salt-grilled river fish, a small hot pot of Yukino beef. "Wow..." Haruto says, wide-eyed.
+    teach: { words: [並ぶ, 山菜, 塩焼き, 鍋] }
+    next: staff_explain
+
+  staff_explain:
+    type: line
+    speaker: ryokan-staff
+    text: お鍋は、火が消えましたら、お召し上がりください。天ぷらは、あとで揚げたてをお持ちいたします。
+    source: authored
+    hints:
+      ja: 鍋の下の火が消えたら、食べてください。天ぷらは、あとで、揚げたばかりのものを持ってきます、と言っています。
+      note: 「消える」＝火や明かりがなくなる。「揚げたて」＝揚げたばかり（「揚げる」のます形「揚げ」＋「たて」）。「お召し上がりください」＝「食べてください」の尊敬語。
+      en: Please start on the hot pot once the flame has gone out. We'll bring the tempura later, fresh from the fryer.
+    teach: { words: [消える, 天ぷら, 揚げたて], grammar: [g-tate] }
+    next: drink
+
+  # All fine; the drink is not tracked.
+  drink:
+    type: choice
+    speaker: partner
+    text: 飲み物、どうする？ この辺の地酒、うまいらしいよ。
+    source: authored
+    hints:
+      ja: ハルトが、何を飲むか聞いています。この町のお酒がおいしいそうです。選びましょう。
+      note: 「地酒」＝その土地で作ったお酒（日本酒）。「〜らしい」＝人から聞いて、そう思う。「うまい」＝「おいしい」のくだけた言い方（男の人がよく使う）。
+      en: What do you want to drink? The local sake here is supposed to be good.
+    teach: { words: [地酒] }
+    options:
+      - text: じゃあ、地酒を飲んでみたい。
+        en: Then I'd like to try the local sake.
+        next: kanpai
+      - text: 私はウーロン茶にする。
+        en: I'll have oolong tea.
+        next: kanpai
+      - text: 最初はビールにしよう。
+        en: Let's start with beer.
+        next: kanpai
+
+  kanpai:
+    type: line
+    speaker: partner
+    text: じゃあ……乾杯。今週、お疲れ。デモとか、大変だったんだろ？
+    source: authored
+    hints:
+      ja: グラスを合わせて、乾杯しました。ハルトは、今週は仕事のデモなどで大変だったでしょう、と言っています。
+      note: 「乾杯」＝お酒などを飲む前に、グラスを上げて言う言葉。「お疲れ」＝「お疲れさま」のくだけた言い方。「〜んだろ？」＝「〜んでしょう？」のくだけた言い方（男の人がよく使う）。
+      en: Well then... cheers. Good work this week. The demo and everything, it was rough, right?
+    teach: { words: [乾杯] }
+    next: week_talk
+
+  # All fine.
+  week_talk:
+    type: choice
+    source: authored
+    hints:
+      ja: ハルトに、今週のことを話しましょう。
+      note: 「うまくいく」＝思ったとおりに、いい結果になる。「落ち着く」＝忙しさがなくなって、静かになる。
+      en: Tell Haruto about your week.
+    options:
+      - text: うん、大変だった。でも、デモはうまくいったよ。
+        en: Yeah, it was rough. But the demo went well.
+        next: tempura
+      - text: ハルトこそ、お疲れさま。仕事、少しは落ち着いた？
+        en: You too, Haruto. Has work calmed down a bit?
+        next: tempura
+      - text: 今日は、仕事の話はなし！
+        en: No work talk today!
+        next: tempura
+
+  tempura:
+    type: line
+    speaker: ryokan-staff
+    text: お待たせいたしました。天ぷらでございます。揚げたてですので、熱いうちにどうぞ。
+    source: authored
+    hints:
+      ja: 旅館の人が天ぷらを持ってきました。揚げたばかりなので、熱いうちに食べてください、と言っています。
+      note: 「揚げたて」＝揚げたばかり。「〜うちに」＝〜の間に（熱いうちに＝冷めない間に）。「お待たせいたしました」＝待たせた時のていねいなあいさつ。
+      en: Sorry to keep you waiting. Here's the tempura. It's straight from the fryer, so please have it while it's hot.
+    teach: { words: [揚げたて], grammar: [g-tate] }
+    next: why_q
+
+  # The drilled answer uses たて: 揚げたてだから. 揚げたばかりだから／今揚げたところだから say the same and are
+  # accepted. おいしいから does not answer "why so crisp" and is in no list.
+  why_q:
+    type: input
+    speaker: partner
+    text: うまっ！ なんでこんなにサクサクなんだ？
+    source: authored
+    hints:
+      ja: ハルトは、天ぷらがどうしてこんなにサクサクしているのか、聞いています。旅館の人の言葉を思い出して、「揚げたてだから」と答えましょう。
+      note: 「サクサク」＝揚げ物などが軽く、かむと音がする様子。理由を言う時は「〜から」。「揚げたて」＝揚げたばかり（たて＝〜したばかり）。
+      en: So good! How is it this crispy?
+    teach: { grammar: [g-tate] }
+    accept:
+      - prefix: ['', だって、, それは, 今、]
+        core: [揚げたてだから, 揚げたてだからだよ, 揚げたてだからじゃない, 揚げたてだからでしょう, 揚げたてなんだって, 揚げたてだもん, 揚げたてだし, できたてだから, できたてだからだよ, 揚げたばかりだから, 揚げたばかりだからだよ, 今揚げたばかりだから, 揚げたところだから, 揚げたてだからおいしいんだよ, 揚げたてだからサクサクなんだよ, 揚げたてだって言ってたよ, 揚げたてって言ってたよ, 揚げたてだからかな, 揚げたてだからかも, 揚げたてだからじゃないかな]
+    next: why_ok
+
+  why_ok:
+    type: line
+    speaker: partner
+    text: そっか、揚げたてか。コンビニの弁当の天ぷらとは、全然違うな。
+    source: authored
+    hints:
+      ja: そうか、揚げたばかりだからか。コンビニのお弁当の天ぷらとは、まったく違う、とハルトは言っています。
+      note: 「〜か」＝わかった時の、ひとりごとのような言い方。「全然違う」＝まったく同じではない。「弁当」＝箱に入れて持っていくご飯。
+      en: Right, fresh from the fryer. Totally different from the tempura in a convenience-store bento.
+    teach: { words: [弁当], grammar: [g-tate] }
+    next: soup
+
+  # Etiquette point (hedged): the lid goes back on as it was; turned over it can scratch lacquer. Asking ハルト is the
+  # neutral third way, so soup_again still offers two.
+  soup:
+    type: choice
+    text: お吸い物を飲み終わった。手に持ったお椀のふた、どうしよう。
+    source: authored
+    hints:
+      ja: スープを飲みました。お椀（木のおわん）のふたを、どうするか選びましょう。
+      note: 「お吸い物」＝だしのきいた、すんだ汁。「お椀」＝汁を入れる、木のうつわ。「飲み終わる」＝飲むのが終わる。
+      en: I've finished the clear soup. The lid of the bowl's in my hand. What do I do with it?
+    teach: { words: [お吸い物, お椀, ふた] }
+    options:
+      - text: ふたを、元のようにお椀にかぶせる。
+        en: Put the lid back on the bowl the way it was.
+        next: soup_ok
+      - text: ふたを裏返して、お椀の上に重ねる。
+        en: Turn the lid upside down and stack it on the bowl.
+        next: soup_again
+        etiquette:
+          ja: 食べ終わったら、お椀のふたは元のようにかぶせるのが一般的です。裏返して重ねると、漆のお椀に傷がつくことがあるので、よくないと言われています（気にしない人もいますが、旅館や和食の店では元に戻すと安心です）。
+          en: When you've finished, the lid usually goes back on the bowl as it was. Turning it over and stacking it can scratch lacquerware, so it's often called poor manners (not everyone minds, but at a ryokan or a Japanese restaurant putting it back is the safe choice).
+      - text: 「これ、どうするんだっけ」とハルトに聞く。
+        en: Ask Haruto, "What do you do with this again?"
+        next: soup_ask
+
+  soup_again:
+    type: choice
+    text: やっぱり、ふたの置き方を考え直そう。
+    source: authored
+    hints:
+      ja: 元のようにかぶせるか、ハルトに聞くか、選びましょう。
+      note: 「考え直す」＝もう一度考える。「置き方」＝置く方法。
+      en: On second thoughts, I'll rethink where the lid goes.
+    options:
+      - text: ふたを、元のようにお椀にかぶせる。
+        en: Put the lid back on the bowl the way it was.
+        next: soup_ok
+      - text: 「これ、どうするんだっけ」とハルトに聞く。
+        en: Ask Haruto, "What do you do with this again?"
+        next: soup_ask
+
+  soup_ask:
+    type: line
+    speaker: partner
+    text: 元に戻せばいいんじゃない？ 裏返すと、お椀に傷がつくって、うちのばあちゃんがよく言ってた。
+    source: authored
+    hints:
+      ja: 前と同じようにすればいいと思う。反対にすると、お椀にきずができる、とハルトのおばあさんがよく言っていた、と言っています。
+      note: 「元に戻す」＝前の形や場所にする。「裏返す」＝表と裏を反対にする。「傷がつく」＝表面がこすれて、線や穴ができる。「〜って」＝〜と（人の言葉を伝える）。
+      en: Just put it back how it was, I think? My grandma always said turning it over scratches the bowl.
+    teach: { words: [戻す, 裏返す, 傷] }
+    next: soup_ok
+
+  soup_ok:
+    type: line
+    text: ふたを元のようにお椀にかぶせた。ちょうどその時、旅館の人が土鍋を運んできた。
+    source: authored
+    hints:
+      ja: お椀にふたを、前と同じようにのせました。その時、旅館の人がご飯の土鍋を持ってきました。
+      note: 「かぶせる」＝上からおおう。「運ぶ」＝ものを持って、ほかの場所へ行く。
+      en: I put the lid back on the bowl the way it was. Just then, the staff brought in an earthenware rice pot.
+    teach: { words: [かぶせる] }
+    next: rice_staff
+
+  rice_staff:
+    type: line
+    speaker: ryokan-staff
+    text: 最後に、土鍋のご飯でございます。炊きたてですので、どうぞ。
+    source: authored
+    hints:
+      ja: 最後は、土鍋で炊いたご飯です。炊いたばかりです、と言っています。ふたを開けると、湯気が上がりました。
+      note: 「炊きたて」＝炊いたばかり（「炊く」のます形「炊き」＋「たて」）。「最後に」＝いちばんあとに。
+      en: And to finish, rice from the earthenware pot. It's freshly cooked, so please enjoy.
+    teach: { words: [炊きたて], grammar: [g-tate] }
+    next: rice_haruto
+
+  rice_haruto:
+    type: line
+    speaker: partner
+    text: さあ、できたての温かいうちに食べてください。
+    source: tatoeba:1071236
+    hints:
+      ja: ハルトは、旅館の人のまねをして、ていねいな言葉で、ご飯をよそってくれました。作ったばかりで温かいうちに食べて、と言っています。
+      note: 「できたて」＝できたばかり。「〜うちに」＝〜の間に（温かいうちに＝冷めない間に）。ハルトはふざけて、旅館の人のようにていねいに話しています。
+      en: Now then, please eat it while it's fresh and warm.
+    teach: { words: [できたて], grammar: [g-tate] }
+    next: spring
+
+  spring:
+    type: line
+    speaker: partner
+    text: そういえば、大輔から連絡があった。春になったら、四人でどこか行こうって。彩さんも、{player}にまた会いたがってるって。
+    source: authored
+    hints:
+      ja: ハルトは思い出しました。大輔から、春に四人で旅行に行こう、というメッセージが来ました。彩さんも、また会いたいと思っているそうです。
+      note: 「そういえば」＝話の途中で、何かを思い出した時の言葉。「〜って」＝〜と言っていた。「会いたがっている」＝ほかの人が会いたいと思っている様子。
+      en: Oh, that reminds me, Daisuke got in touch. He says when spring comes, the four of us should go somewhere. Aya wants to see you again too, apparently.
+    teach: { words: [そういえば, 連絡, 春] }
+    next: spring_choice
+
+  spring_choice:
+    type: choice
+    source: authored
+    hints:
+      ja: 春の四人の旅行について、ハルトに返事をしましょう。
+      note: 「花見」＝春に、桜の花を見に行くこと。「楽しみ」＝これからのことを考えて、うれしい気持ち。
+      en: Answer Haruto about the spring trip for four.
+    options:
+      - text: 行きたい！ 春なら、お花見とか、いいね。
+        en: I'd love to! In spring, maybe cherry-blossom viewing?
+        next: spring_reply
+        effects: { relationships: { partner: 1 } }
+      - text: 楽しそう。でも、今回は二人で来られてよかった。
+        en: Sounds fun. But I'm glad it's just the two of us this time.
+        next: spring_reply
+        effects: { relationships: { partner: 1 } }
+      - text: 彩さんとも、お茶する約束をしてるんだ。楽しみ。
+        en: I've promised Aya tea as well. I'm looking forward to it.
+        next: spring_reply
+        effects: { relationships: { partner: 1 } }
+
+  spring_reply:
+    type: line
+    speaker: partner
+    text: 春か。いいな、大輔に言っとく。……でもさ、今回、二人で来られて、本当によかった。
+    source: authored
+    hints:
+      ja: 春の旅行はいいね、大輔に伝えておく、とハルトは言いました。それから、今回二人で来られて本当によかった、と言いました。
+      note: 「言っとく」＝「言っておく」の話し言葉。「来られて」＝来ることができて。「〜てよかった」＝〜して、うれしい・安心した。
+      en: Spring, huh. Sounds good, I'll tell Daisuke. ...But you know, I'm really glad the two of us came this time.
+    next: dessert
+
+  dessert:
+    type: line
+    text: デザートは、ゆずのシャーベットだった。おなかがいっぱいで、もう動けない。
+    source: authored
+    hints:
+      ja: 最後のあまいものは、ゆずの冷たいお菓子でした。たくさん食べて、おなかがいっぱいです。
+      note: 「シャーベット」＝果物の汁などをこおらせた、冷たいデザート。「動けない」＝動くことができない（「動く」の可能形の否定）。
+      en: Dessert was yuzu sherbet. I'm so full I can't move.
+    teach: { words: [シャーベット] }
+    next: night
+
+  night:
+    type: line
+    speaker: partner
+    text: 明日はスキーだし、もう一回風呂行って、早めに寝るか。その間に、布団も敷いてもらえるし。
+    source: authored
+    hints:
+      ja: 明日はスキーをするので、もう一度お風呂に入って、早く寝よう、とハルトは言っています。お風呂に行っている間に、旅館の人が布団を用意してくれます。
+      note: 「〜し」＝理由をならべる言い方。「早めに」＝いつもより少し早く。「敷いてもらえる」＝ほかの人が敷いてくれる。窓の外では、まだ雪が降っています。
+      en: We're skiing tomorrow, so how about another bath and an early night? They can lay out the futons while we're gone, too.
+    next: done
+
+  done:
+    type: end
