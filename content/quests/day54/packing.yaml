@@ -1,0 +1,401 @@
+# Day 54, 夜 at home (Friday 22 January 2027): packing for tomorrow's one-night trip to 雪野温泉 (ruling 2). The
+#   confirmation mail from 旅館「やまゆり」 (booked by phone on Thu 21 Jan, day53-ryokan-call) is a document; a LINE
+#   asks what time check-in is (と書いてある review); she replies to the ryokan with her arrival time (ごろ target);
+#   what to do if the train is late (etiquette); the packing list, a typed check (何も忘れていない target); lights out.
+#   All profiles; f-m variants (story ruling 2): she travels with ハルト, the mail says お二人様, and the LINE is from
+#   ハルト (明日、駅に八時な); other profiles travel alone and the LINE is from 母.
+# Canon before today: ruling 2 (雪野温泉, two hours by 特急 with one change at 北川駅; 旅館「やまゆり」, 女将さん;
+#   Sat 23 – Sun 24 Jan, one night with dinner and breakfast; 雪野スキー場 ten minutes by bus); day 54 milestone (she left
+#   the office at 定時, 六時); day 28 packing (荷造り). Day 55's train and ryokan quests come after: this quest fixes
+#   only the mail's times and the 八時 meeting at the town station.
+# Flow: open (variant) → mail_in → mail (document; variant お二人様) → line_in (variant: 母 / ハルト) → ask_q (typed
+#   と書いてある review: 三時からって書いてある; speaker mama, variant partner) → ask_reply (variant: ハルト 明日、駅に
+#   八時な) → bus (二時半のバスなら、三時ごろ着く) → reply_q (typed ごろ target: 三時ごろ着く予定です; without ごろ →
+#   reply_ni, where she changes it to ごろ, then rejoins) → reply_doc (document) → late_choice (etiquette: not phoning if
+#   late → late_again with the two others) → late_ok → list (document) → towel (どこにも書いていない) → check_q (typed
+#   何も忘れていない target; 忘れ物はない／大丈夫 → check_plain, which models 何も, then rejoins) → lock (何も残って
+#   いない, 誰もいない) → close (十時ごろ寝よう; variant: ハルトと待ち合わせ) → end.
+# Grammar (coverage map, day 54): new targets g-gimonshi-mo-nai (vault "疑問詞＋も＋ない (ei mitaan, ei kukaan)"):
+#   towel, check_plain, lock, her typed check_q; g-goro (vault "N（aika）ごろ (noin, aikoihin)"): mail, bus, reply_ni,
+#   reply_doc, close, her typed reply_q. Review: g-to-kaite-aru (late_choice; her typed ask_q).
+# Registers: the ryokan's mail 接客敬語 (ご〜いただく, お〜いたします); her reply polite (〜予定です); 母 casual and
+#   warm; ハルト casual male (〜な).
+# Etiquette point: ryokans often plan the shuttle bus and dinner around the guest's arrival; if you may be late, phone
+#   early (the mail asks for it) (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 54 packing"): see there.
+# validate warnings: see the comment under senses.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ. reply_q is a mail to the ryokan, so plain
+#   forms (三時ごろ着く) are in no list.
+id: day54-packing
+title: 夜・荷造りと旅館のメール
+review: unreviewed
+start: open
+readings:
+  雪野温泉: ゆきのおんせん
+  雪野駅: ゆきのえき
+  雪野: ゆきの
+  北川駅: きたがわえき
+  一泊二日: いっぱくふつか
+  一泊: いっぱく
+  一月二十三日: いちがつにじゅうさんにち
+  十五時: じゅうごじ
+  十時: じゅうじ
+  十八時半: じゅうはちじはん
+  十四時半: じゅうよじはん
+  十五時半: じゅうごじはん
+  二十分: にじゅっぷん
+  三時: さんじ
+  二時半: にじはん
+  三時半: さんじはん
+  六時半: ろくじはん
+  八時: はちじ
+  五十パーセント: ごじゅっぱーせんと
+  百パーセント: ひゃくぱーせんと
+  様: さま
+  一日分: いちにちぶん
+  一枚: いちまい
+  一人: ひとり            # お一人様 (いちにん otherwise)
+  二人: ふたり            # お二人様 (ににん otherwise)
+  LINE: らいん            # read ぃね otherwise (as in day1-line)
+  キャンセル料: きゃんせるりょう
+  充電器: じゅうでんき
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  キャンセル料: 2403260             # merged key: "cancellation fee"
+  # validate warnings kept: the merged dates, times and durations (一月二十三日, 十八時半, 十四時半, 十五時半, 二時半,
+  # 三時半, 六時半, 二十分, 五十パーセント, 一日分, 一泊二日: pinned readings, not JMdict headwords; none taught; the
+  # typed answers' times are probed), お送り (honorific お + 送る in the mail), ハルト and LINE (names).
+nodes:
+  open:
+    type: line
+    text: 金曜日の夜。明日から一泊二日で、雪野温泉に行く。定時で帰れたから、荷造りの時間はたっぷりある。
+    variants:
+      - when: { player: female, partner: male }
+        text: 金曜日の夜。明日から一泊二日で、ハルトと雪野温泉に行く。定時で帰れたから、荷造りの時間はたっぷりある。
+        hints:
+          ja: 明日と明後日、ハルトと二人で温泉に旅行します。今日は早く帰れたので、ゆっくり用意ができます。
+          note: 「一泊二日」＝一晩泊まって、二日目に帰る旅行。「荷造り」＝旅行などの荷物をかばんに入れること。「たっぷり」＝十分に、たくさん。
+          en: Friday night. Tomorrow Haruto and I are off to Yukino Onsen for one night. I got home on time, so there's plenty of time to pack.
+    source: authored
+    hints:
+      ja: 明日と明後日、温泉に旅行します。今日は早く帰れたので、ゆっくり用意ができます。
+      note: 「一泊二日」＝一晩泊まって、二日目に帰る旅行。「荷造り」＝旅行などの荷物をかばんに入れること。「たっぷり」＝十分に、たくさん。
+      en: Friday night. Tomorrow I'm off to Yukino Onsen for one night. I got home on time, so there's plenty of time to pack.
+    teach: { words: [荷造り, たっぷり] }
+    next: mail_in
+
+  mail_in:
+    type: line
+    text: スマホを見ると、旅館「やまゆり」から、予約の確認のメールが届いていた。昨日、電話で予約した旅館だ。
+    source: authored
+    hints:
+      ja: 昨日電話で予約した旅館から、予約の内容を知らせるメールが来ていました。
+      note: 「予約の確認」＝予約が正しくできているか、たしかめること。「届く」＝送ったものが着く。
+      en: When I check my phone, there's a confirmation mail from the ryokan Yamayuri. It's the inn I booked by phone yesterday.
+    teach: { words: [旅館] }
+    next: mail
+
+  mail:
+    type: line
+    style: document
+    text: |-
+      {player}様
+      このたびは、旅館「やまゆり」をご予約いただき、ありがとうございます。ご予約の内容をお送りいたします。
+      ご宿泊：一月二十三日（土）から一泊、夕食・朝食つき、お一人様
+      チェックイン：十五時から　チェックアウト：十時まで
+      ご夕食：十八時半ごろ（チェックインの時に、お時間を変えることもできます）
+      送迎バス：雪野駅前から、十四時半と十五時半に出ます（約二十分）
+      キャンセル料：前日は宿泊料金の五十パーセント、当日は百パーセントをいただきます。
+      ご到着のお時間を、ご返信いただけますと幸いです。ご到着が遅れる場合は、お電話でご連絡ください。
+    variants:
+      - when: { player: female, partner: male }
+        text: |-
+          {player}様
+          このたびは、旅館「やまゆり」をご予約いただき、ありがとうございます。ご予約の内容をお送りいたします。
+          ご宿泊：一月二十三日（土）から一泊、夕食・朝食つき、お二人様
+          チェックイン：十五時から　チェックアウト：十時まで
+          ご夕食：十八時半ごろ（チェックインの時に、お時間を変えることもできます）
+          送迎バス：雪野駅前から、十四時半と十五時半に出ます（約二十分）
+          キャンセル料：前日は宿泊料金の五十パーセント、当日は百パーセントをいただきます。
+          ご到着のお時間を、ご返信いただけますと幸いです。ご到着が遅れる場合は、お電話でご連絡ください。
+        hints:
+          ja: 予約の内容です。二十三日から一晩、二人です。チェックインは午後三時から、夕ご飯は六時半ごろです。駅から旅館まで、無料のバスがあります。着く時間を返事してほしい、遅れる時は電話してほしい、と書いてあります。
+          note: 「送迎バス」＝駅と旅館の間を、お客さんを乗せて走るバス。「キャンセル料」＝予約をやめる時に払うお金。「前日」＝その前の日。「当日」＝その日。「〜ごろ」＝だいたいその時間。
+          en: "(My name). Thank you for booking with Ryokan Yamayuri. Here are the details of your booking. Stay: one night from 23 January (Sat.), dinner and breakfast included, two guests. Check-in from 15:00, check-out by 10:00. Dinner: around 18:30 (the time can be changed at check-in). Shuttle bus: leaves from in front of Yukino Station at 14:30 and 15:30 (about 20 minutes). Cancellation fee: 50% of the room charge the day before, 100% on the day. We would be grateful if you could reply with your arrival time. If your arrival will be late, please let us know by phone."
+    source: authored
+    hints:
+      ja: 予約の内容です。二十三日から一晩、一人です。チェックインは午後三時から、夕ご飯は六時半ごろです。駅から旅館まで、無料のバスがあります。着く時間を返事してほしい、遅れる時は電話してほしい、と書いてあります。
+      note: 「送迎バス」＝駅と旅館の間を、お客さんを乗せて走るバス。「キャンセル料」＝予約をやめる時に払うお金。「前日」＝その前の日。「当日」＝その日。「〜ごろ」＝だいたいその時間。
+      en: "(My name). Thank you for booking with Ryokan Yamayuri. Here are the details of your booking. Stay: one night from 23 January (Sat.), dinner and breakfast included, one guest. Check-in from 15:00, check-out by 10:00. Dinner: around 18:30 (the time can be changed at check-in). Shuttle bus: leaves from in front of Yukino Station at 14:30 and 15:30 (about 20 minutes). Cancellation fee: 50% of the room charge the day before, 100% on the day. We would be grateful if you could reply with your arrival time. If your arrival will be late, please let us know by phone."
+    teach: { words: [宿泊, 送迎, キャンセル料, 前日, 当日, 到着], grammar: [g-goro] }
+    next: line_in
+
+  line_in:
+    type: line
+    text: 読んでいると、スマホが鳴った。母からのLINEだ。
+    variants:
+      - when: { player: female, partner: male }
+        text: 読んでいると、スマホが鳴った。ハルトからのLINEだ。
+        hints:
+          ja: メールを読んでいる時に、ハルトからメッセージが来ました。
+          note: 「〜ていると」＝〜している時に。「鳴る」＝音が出る。
+          en: While I'm reading, my phone buzzes. A LINE from Haruto.
+    source: authored
+    hints:
+      ja: メールを読んでいる時に、母からメッセージが来ました。
+      note: 「〜ていると」＝〜している時に。「鳴る」＝音が出る。
+      en: While I'm reading, my phone buzzes. A LINE from Mum.
+    next: ask_q
+
+  # と書いてある (review): (チェックインは) 三時から／十五時から／午後三時から + って／と書いてある (present or past,
+  # casual or polite), だって, or the bare time (三時から: a natural short reply that must not be rejected). Accepted
+  # with メールには／来たよ in front. 十時から (check-out) and 六時半 (dinner) are wrong.
+  ask_q:
+    type: input
+    speaker: mama
+    text: 旅館のメール、来た？ チェックインは何時からって書いてある？
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: 旅館からメール来た？ チェックイン、何時からって書いてある？
+        hints:
+          ja: ハルトは、チェックインが何時からか聞いています。「三時からって書いてある」と答えましょう。
+          note: 「〜って書いてある」＝「〜と書いてある」の話し言葉。メールの「十五時」は午後三時です。
+          en: Did the ryokan mail come? What time does it say check-in is?
+    source: authored
+    hints:
+      ja: 母は、チェックインが何時からか聞いています。「三時からって書いてある」と答えましょう。
+      note: 「〜って書いてある」＝「〜と書いてある」の話し言葉。メールの「十五時」は午後三時です。
+      en: Did the ryokan's mail come? What time does it say check-in is?
+    accept:
+      - prefix: ['', チェックインは, メールには, メールには、チェックインは, 来たよ。, 来たよ。チェックインは, 来た。チェックインは, うん、, うん、チェックインは]
+        core: [三時からって書いてある, 三時からと書いてある, 三時からって書いてあった, 三時からと書いてあった, 三時からって書いてあります, 三時からと書いてあります,
+          三時からって書いてありました, 三時からと書いてありました, 三時からって書いてる, 三時からって書いてた, 三時からだってさ,
+          三時からだって, 三時からって, 三時から, 三時からです, 三時からみたい, 十五時からって書いてある, 十五時からと書いてある, 十五時からって書いてあった,
+          十五時からと書いてあります, 十五時からだって, 十五時から, 十五時からです, 午後三時からって書いてある, 午後三時からと書いてある, 午後三時から, 午後三時からだって]
+    next: ask_reply
+
+  ask_reply:
+    type: line
+    speaker: mama
+    text: 三時ね。雪の中の温泉なんて、いいわねえ。気をつけて行ってらっしゃい。
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: 了解。じゃあ、明日、駅に八時な。寝坊すんなよ。
+        hints:
+          ja: ハルトは「わかった」と言って、明日の朝八時に駅で会おう、と言っています。「寝坊しないでね」と、からかっています。
+          note: 「〜な」＝男の人のくだけた言い方（ここでは「〜ね」「〜だよ」）。「寝坊すんな」＝「寝坊するな」の話し言葉。「寝坊」＝朝、起きるのが遅くなること。
+          en: Got it. So, the station at eight tomorrow. Don't oversleep.
+        teach: { words: [寝坊] }
+    source: authored
+    hints:
+      ja: 母は、雪の中の温泉はいいね、と言っています。気をつけて行ってきてね、と言っています。
+      note: 「〜なんて」＝ここでは、「〜は」を少しおどろいたり、うらやましく思ったりして言う言い方。「行ってらっしゃい」＝出かける人へのあいさつ。
+      en: Three, then. A hot spring in the snow, how lovely. Take care, and have a good trip.
+    next: bus
+
+  bus:
+    type: line
+    text: 送迎バスは、二時半と三時半。二時半のバスに乗れば、旅館には三時ごろ着く。チェックインにちょうどいい。
+    source: authored
+    hints:
+      ja: 駅から旅館までのバスは、二時半と三時半にあります。二時半のバスなら、だいたい三時に旅館に着きます。
+      note: 「〜ごろ」＝だいたいその時間（少し前か、少しあと）。「〜ば」＝そうすると。「ちょうどいい」＝ぴったり合っている。
+      en: The shuttle buses are at half past two and half past three. If I take the 2:30 bus, I'll get to the ryokan around three. Just right for check-in.
+    teach: { words: [ちょうど], grammar: [g-goro] }
+    next: reply_q
+
+  # The ごろ target, in the polite register of a mail: 三時ごろ（に）着く予定です／着きます／到着します／伺います (also
+  # 十五時ごろ, 午後三時ごろ, ぐらい／くらいに), with 当日は／明日は／二時半のバスで in front. The same reply without ごろ
+  # (三時に着きます) is correct and branches to reply_ni, where she changes it to ごろ (the bus or snow may make it a little
+  # late), then rejoins. 三時半 or 四時 is not the 2:30 bus the scene picked (bus): no list.
+  reply_q:
+    type: input
+    text: 旅館に、着く時間を返信しよう。
+    source: authored
+    hints:
+      ja: 「三時ごろ着く予定です」と、ていねいに書きましょう。
+      note: 「〜ごろ」＝だいたいその時間。「着く予定です」＝着くつもりです（メールなので、ていねいに）。
+      en: I'll reply to the ryokan with my arrival time.
+    accept:
+      - prefix: ['', 当日は、, 明日は、, 二時半のバスで、, 二時半の送迎バスで、, 当日は、二時半のバスで、, 当日は、二時半の送迎バスで、, 送迎バスで、]
+        core: [三時ごろ着く予定です, 三時ごろに着く予定です, 三時ごろ着きます, 三時ごろに着きます, 三時ごろ到着します, 三時ごろに到着します, 三時ごろ到着する予定です,
+          三時ごろ到着の予定です, 三時ごろ伺います, 三時ごろに伺います, 三時ごろ伺う予定です, 三時ごろ着くと思います, 三時ごろになると思います, 三時ごろになります,
+          十五時ごろ着く予定です, 十五時ごろに着く予定です, 十五時ごろ着きます, 十五時ごろ到着します, 十五時ごろ到着の予定です, 十五時ごろ伺います,
+          午後三時ごろ着く予定です, 午後三時ごろ到着の予定です, 三時ぐらいに着く予定です, 三時ぐらいに着きます, 三時くらいに着きます, 三時くらいに着く予定です, 三時ぐらいに伺います,
+          三時ごろ到着予定です, 十五時ごろ到着予定です, 三時ごろには着く予定です, 三時ごろには着くと思います,
+          三時ごろ着く予定です。よろしくお願いいたします, 三時ごろ着く予定です。よろしくお願いします]
+    next: reply_doc
+    branches:
+      - accept:
+          - prefix: ['', 当日は、, 明日は、, 二時半のバスで、, 二時半の送迎バスで、, 送迎バスで、]
+            core: [三時に着く予定です, 三時に着きます, 三時に到着します, 三時に到着の予定です, 三時に到着する予定です, 三時に伺います,
+              十五時に着く予定です, 十五時に着きます, 十五時に到着します, 十五時に伺います]
+        next: reply_ni
+
+  reply_ni:
+    type: line
+    text: ……でも、雪でバスが少し遅れるかもしれない。「三時に」じゃなくて、「三時ごろ」と書いておこう。
+    source: authored
+    hints:
+      ja: 雪の日は、バスの時間がずれることがあります。ぴったりの時間ではなく、「三時ごろ」と書くことにしました。
+      note: 「三時に」＝ちょうど三時。「三時ごろ」＝だいたい三時。時間がはっきりしない時は「ごろ」が便利です。
+      en: "...But the bus might be a little late in the snow. Instead of \"at three\", I'll write \"around three\"."
+    teach: { grammar: [g-goro] }
+    next: reply_doc
+
+  reply_doc:
+    type: line
+    style: document
+    text: |-
+      旅館「やまゆり」様
+      ご連絡ありがとうございます。
+      当日は、二時半の送迎バスで、三時ごろ着く予定です。
+      どうぞよろしくお願いいたします。
+      {player}
+    source: authored
+    hints:
+      ja: 旅館への返事です。二時半のバスで、だいたい三時に着く、と書きました。
+      note: 「当日」＝その日（ここでは明日）。「〜予定です」＝そうするつもりです。
+      en: "Ryokan Yamayuri. Thank you for your mail. On the day, I plan to arrive around three on the 2:30 shuttle bus. Kind regards, (my name)"
+    teach: { words: [予定], grammar: [g-goro] }
+    next: late_choice
+
+  # Option 3 is the etiquette slip (its en is literal).
+  late_choice:
+    type: choice
+    text: 送信。……待って。もし雪で電車が遅れたら？ メールには「遅れる場合は、お電話でご連絡ください」と書いてある。
+    source: authored
+    hints:
+      ja: 雪で電車が遅れるかもしれません。旅館のメールには、遅れる時は電話してください、と書いてあります。どうするか決めましょう。
+      note: 「〜と書いてある」＝メールなどに、その言葉がある。「〜場合は」＝〜時は。
+      en: Sent. ...Wait. What if the train is late because of the snow? The mail says "If your arrival will be late, please let us know by phone."
+    teach: { grammar: [g-to-kaite-aru] }
+    options:
+      - { text: 旅館の電話番号を、スマホに入れておこう。, en: "I'll save the ryokan's number in my phone.", next: late_ok }
+      - { text: 北川駅で乗り換える時に、時間を見て、遅れそうなら電話しよう。, en: "When I change trains at Kitagawa, I'll check the time and call if I'm running late.", next: late_ok }
+      - text: 夕食は六時半ごろだから、少しぐらい遅れても、連絡しなくていいか。
+        en: "Dinner's around half six, so even if I'm a bit late, I don't need to tell them."
+        next: late_again
+        etiquette:
+          ja: 旅館では、お客さんが着く時間に合わせて、送迎バスや夕食の準備をしていることが多いです。遅れそうな時は、早めに電話で知らせると安心です（メールにも、そう書いてあります）。
+          en: Ryokans often arrange the shuttle bus and dinner around when guests arrive. If you might be late, it's best to phone early (the mail asks for that too).
+
+  # After the slip: only the two that keep the ryokan informed.
+  late_again:
+    type: choice
+    text: ……バスも夕食も、着く時間に合わせて準備してくれるんだ。ちゃんと連絡しよう。
+    source: authored
+    hints:
+      ja: 旅館の人は、着く時間を考えて準備しています。遅れる時は、電話で知らせましょう。
+      note: 「〜に合わせて」＝〜にちょうどいいように。「ちゃんと」＝きちんと、正しく。
+      en: "...They get the bus and dinner ready around when guests arrive. I should let them know properly."
+    options:
+      - { text: 旅館の電話番号を、スマホに入れておこう。, en: "I'll save the ryokan's number in my phone.", next: late_ok }
+      - { text: 北川駅で乗り換える時に、時間を見て、遅れそうなら電話しよう。, en: "When I change trains at Kitagawa, I'll check the time and call if I'm running late.", next: late_ok }
+
+  late_ok:
+    type: line
+    text: 旅館の電話番号を、スマホに登録しておいた。これで、何かあっても大丈夫。
+    source: authored
+    hints:
+      ja: 旅館の電話番号を、スマホに入れました。もし遅れても、すぐ電話できます。
+      note: 「登録する」＝あとで使えるように、名前や番号を入れておくこと。「何かあっても」＝もし困ったことが起きても。
+      en: I save the ryokan's number in my phone. Now I'm fine whatever happens.
+    teach: { words: [登録] }
+    next: list
+
+  list:
+    type: line
+    style: document
+    text: |-
+      持ち物リスト
+      着替え（一日分）・下着
+      歯ブラシ
+      スマホの充電器
+      手袋とニット帽（雪とスキー用）
+      いつもの薬
+      タオル？
+    source: authored
+    hints:
+      ja: 旅行に持っていくもののリストです。服、歯ブラシ、充電器、手袋と帽子、薬。タオルには「？」がついています。
+      note: 「持ち物」＝持っていくもの。「着替え」＝着がえる服。「一日分」＝一日に使うだけの量。「〜用」＝〜のための。
+      en: "Packing list: a change of clothes (one day) and underwear, toothbrush, phone charger, gloves and a knit hat (for the snow and skiing), my usual medicine, towel?"
+    teach: { words: [持ち物, 着替え, 下着, 歯ブラシ, 充電器] }
+    next: towel
+
+  towel:
+    type: line
+    text: タオルは……メールのどこにも書いていない。でも、旅館には、たいていタオルも浴衣もある。小さいのを一枚だけ入れよう。
+    source: authored
+    hints:
+      ja: タオルのことは、メールに書いてありませんでした。でも、旅館にはふつうタオルと浴衣があります。小さいタオルを一枚だけ持っていきます。
+      note: 「どこにも〜ない」＝どの場所にも〜ない。「たいてい」＝ほとんどいつも。「浴衣」＝温泉や夏祭りで着る、うすい着物。
+      en: The towel... it isn't mentioned anywhere in the mail. But ryokans usually have towels and yukata. I'll pack just one small one.
+    teach: { words: [たいてい, 浴衣], grammar: [g-gimonshi-mo-nai] }
+    next: check_q
+
+  # The 疑問詞＋も＋ない target: 何も忘れていない (also ません, はず, 忘れ物は何もない／ありません, 何もない), with
+  # うん／よし／大丈夫／全部入れた in front. A correct answer without 何も (忘れ物はない, 大丈夫, 全部ある, 全部入っている)
+  # branches to check_plain, which models 何も, then rejoins.
+  check_q:
+    type: input
+    text: 全部、スーツケースに入れた。もう一度リストを見る。忘れ物は……？
+    source: authored
+    hints:
+      ja: 「何も忘れていない」と、自分に言いましょう。
+      note: 「何も〜ない」＝ひとつも〜ない。「忘れていない」＝忘れたものがない状態。
+      en: Everything's in the suitcase. I look over the list once more. Anything forgotten...?
+    accept:
+      - prefix: ['', うん、, よし、, 大丈夫、, 全部入れた。, 全部ある。]
+        core: [何も忘れていない, 何も忘れていません, 何も忘れていないはず, 何も忘れてはいない, 忘れ物は何もない, 忘れ物は何もありません, 何もない, 何もありません, 忘れたものは何もない]
+    next: lock
+    branches:
+      - accept: [忘れ物はない, 忘れ物ない, 忘れ物はありません, 忘れ物なし, 大丈夫, 全部ある, 全部あります, 全部入っている, 全部入れた, よし、大丈夫, うん、大丈夫, ない, 忘れていない]
+        next: check_plain
+
+  check_plain:
+    type: line
+    text: うん。リストのものは全部入っている。何も忘れていない。
+    source: authored
+    hints:
+      ja: リストのものは、全部スーツケースに入っています。忘れたものはひとつもありません。
+      note: 「何も〜ない」＝ひとつも〜ない。「入っている」＝中にある状態。
+      en: Yes. Everything on the list is in. I haven't forgotten anything.
+    teach: { grammar: [g-gimonshi-mo-nai] }
+    next: lock
+
+  lock:
+    type: line
+    text: 窓の鍵とガスも確認した。冷蔵庫には、もう何も残っていない。明日の夜は、この部屋には誰もいない。
+    source: authored
+    hints:
+      ja: 窓が閉まっているか、ガスが止まっているか、見ました。冷蔵庫は空っぽです。明日の夜、部屋にはだれもいません。
+      note: 「何も〜ない」＝ひとつも〜ない。「誰も〜ない」＝ひとりも〜ない。「残る」＝使わないで、まだある。
+      en: I check the window locks and the gas too. There's nothing left in the fridge. Tomorrow night, nobody will be in this room.
+    teach: { words: [鍵, 冷蔵庫], grammar: [g-gimonshi-mo-nai] }
+    next: close
+
+  close:
+    type: line
+    text: 明日は八時に駅だ。今日は十時ごろ寝よう。目覚ましを六時半にかけて、電気を消した。
+    variants:
+      - when: { player: female, partner: male }
+        text: 明日は八時に、駅でハルトと待ち合わせだ。今日は十時ごろ寝よう。目覚ましを六時半にかけて、電気を消した。
+        hints:
+          ja: 明日の朝八時に、駅でハルトと会います。今日は早めに、だいたい十時に寝ます。六時半に起きるように時計をセットしました。
+          note: 「待ち合わせ」＝時間と場所を決めて会うこと。「〜ごろ」＝だいたいその時間。「目覚まし」＝起きるための時計。
+          en: Tomorrow I'm meeting Haruto at the station at eight. I'll go to bed around ten tonight. I set the alarm for half past six and turn off the light.
+        teach: { words: [待ち合わせ, 目覚まし], grammar: [g-goro] }
+    source: authored
+    hints:
+      ja: 明日の朝は八時に駅に行きます。今日は早めに、だいたい十時に寝ます。六時半に起きるように時計をセットしました。
+      note: 「〜ごろ」＝だいたいその時間。「目覚まし」＝起きるための時計。「かける」＝ここでは、時間をセットする。
+      en: Tomorrow it's the station at eight. I'll go to bed around ten tonight. I set the alarm for half past six and turn off the light.
+    teach: { words: [目覚まし], grammar: [g-goro] }
+    next: done
+
+  done:
+    type: end
