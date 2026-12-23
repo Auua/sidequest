@@ -1,0 +1,333 @@
+# Day 51, 夜 at the office (Tuesday 19 January 2027), all profiles. Story ruling 3: 鈴木さん has stayed late every night
+#   (Friday, Monday, tonight) on the demo's test items (day 47: 部長 had him think them up; day 50: he presented them and
+#   is sorting them out for Wednesday's demo). At 九時 she is about to go home (back from the 眼科 at 六時半, day51-eyes);
+#   部長 and 田中先輩 have left (田中先輩 comes in early tomorrow to set up the demo). 鈴木さん has been stuck for an hour
+#   on one case: two customers booking the last free slot at the same moment. She tells him this is no time to apologise
+#   or worry alone (場合じゃない) and has him send his list to 田中先輩, who built the booking logic (使役 NにNを; to his face
+#   she asks: 送ってもらえますか). Flag `kohai_home` = sent (he sent the list and went home) | stayed (he sent it and stayed
+#   thirty minutes more with her).
+# Flow: open → look (部長が鈴木さんにテストの項目を考えさせた; every night alone) → ask_him (choice, etiquette: まだ終わら
+#   ないんですか？ sounds like blaming his speed → ask_again) → suzuki_stuck (the simultaneous booking of the last slot; an
+#   hour alone) → suzuki_sorry (すみません…僕が帰っている場合じゃないですよね) → tell (typed target: 一人で悩んでいる場合
+#   じゃないですよ／謝っている場合じゃないですよ; a plain 一人で悩まないでください／謝らなくていいですよ branches to
+#   tell_plain, where she thinks it with 場合じゃない) → idea (田中先輩 built the booking logic) → request (choice, both
+#   fine: お願い forms to his face) → suzuki_send → tanaka_chat (document: 田中先輩 asks about the test items) → reply
+#   (typed target: 鈴木さんにリストを送らせます; 送ってもらいます／鈴木さんから送ります go on too) → tanaka_ok → sent_done
+#   (鈴木さん: 送りました; あと三十分だけ、やらせてもらえませんか) → home_choice (choice, both fine: go home now → kohai_home
+#   = sent; stay with him thirty minutes → stayed) → go_home | stay_late → close (鈴木さんにリストを送らせてよかった;
+#   一人で抱えないで) → end.
+# Grammar (coverage map rows for day 51, status new; notes created here):
+#   g-shieki-ni-wo (vault "NにNを V(さ)せる (kausatiivi transitiiviverbillä)"): look (部長が鈴木さんにテストの項目を考え
+#     させた), tanaka_ok (鈴木さんに送らせてくれて), close (鈴木さんにリストを送らせて); the player types it in reply.
+#   g-baai-ja-nai (vault "Vている場合じゃない (nyt ei ole aika)"): suzuki_sorry (僕が帰っている場合じゃない), tell_plain,
+#     stay_late (遠慮している場合じゃない); the player types it in tell.
+#   Review: g-sasete-moraemasen-ka (sent_done: やらせてもらえませんか), g-nakucha-nakya (suzuki_sorry).
+# Registers: 鈴木さん polite to her; she speaks polite but light to him (〜ですよ, 〜ましょう); 田中先輩's chat casual.
+# Etiquette point: asking a junior who is still working "まだ終わらないんですか？" can sound like criticism of his speed;
+#   asking what he is stuck on is kinder (hedged).
+# Reads: none. Flags set: kohai_home = sent | stayed (later quests: unset → treat as sent).
+# New canon (docs/canon.md "Day 51 kohai overwork").
+id: day51-kohai-overwork
+title: 夜・残る後輩
+review: unreviewed
+start: open
+readings:
+  九時: くじ
+  鈴木: すずき
+  田中: たなか
+  一時間: いちじかん
+  三十分: さんじゅっぷん
+  満席: まんせき
+  毎晩: まいばん
+  仕組み: しくみ
+  二人: ふたり
+  一人: ひとり
+senses:
+  枠: { gloss: "slot (a bookable time slot)" }
+  止まる: { id: 1310620, sense: 2 }     # 僕のところで止まっている: "to stop (working); to come to a halt"
+  助かる: { id: 1344380, sense: 3 }     # 助かる: "to be helped; to be saved trouble"
+  正直: { id: 1377590, sense: 2 }       # 正直、ほっとしました: "honestly; frankly"
+  しょぼしょぼ: { id: 1983100, sense: 2 }   # 目がしょぼしょぼ: "blearily (blinking)"
+  抱える: { id: 1516310, sense: 2 }     # 一人で抱える: "to take on (a responsibility)"
+  番: { id: 2022640, sense: 2 }         # 私が言う番: "(one's) turn"
+nodes:
+  open:
+    type: line
+    text: 夜の九時。そろそろ帰ろうと思って、パソコンを閉じた。部長と田中先輩は、もう帰った。田中先輩は、明日の朝早く来て、デモの準備をするそうだ。フロアに残っているのは、私と鈴木さんだけ。
+    source: authored
+    hints:
+      ja: 夜九時です。もう帰ります。部長と田中先輩はいません。会社には、私と鈴木さんの二人だけです。
+      note: 「そろそろ」＝もうすぐ、その時間だ。「準備」＝前もって用意すること。「〜そうだ」＝人から聞いたことを伝える。
+      en: Nine at night. Thinking it's about time to go home, I close my laptop. The department head and Tanaka-san have already left. Tanaka-san is coming in early tomorrow to set up for the demo. The only ones left on the floor are Suzuki-san and me.
+    teach: { words: [そろそろ, 準備] }
+    next: look
+
+  look:
+    type: line
+    text: 鈴木さんは、画面をじっと見ている。金曜日も昨日も、最後まで残っていた。部長が鈴木さんにテストの項目を考えさせたのは、勉強のためでもある。でも、毎晩一人で遅くまで……。
+    source: authored
+    hints:
+      ja: 鈴木さんは、パソコンを見たまま動きません。毎日、いちばん遅くまで会社にいます。テストの項目は、部長が鈴木さんに頼んだ仕事です。
+      note: 「じっと」＝動かないで。「人に〜を〜させる」＝その人が〜するように言って、してもらう（考える → 考えさせる）。「毎晩」＝毎日の夜。
+      en: Suzuki-san is staring at his screen. On Friday and yesterday too, he was the last to leave. The department head had him think up the test items partly so he would learn. But alone, late, every night...
+    teach: { words: [じっと, 毎晩], grammar: [g-shieki-ni-wo] }
+    next: ask_him
+
+  ask_him:
+    type: choice
+    text: 声をかけてみよう。何と言おう？
+    source: authored
+    hints:
+      ja: 鈴木さんに、やさしく話しかけましょう。困っていることがないか、聞くといいです。
+      note: 「声をかける」＝人に話しかける。
+      en: I'll say something to him. What should I say?
+    options:
+      - text: 鈴木さん、何か困っていることがありますか？
+        en: Suzuki-san, is something giving you trouble?
+        next: suzuki_stuck
+      - text: 鈴木さん、まだ帰らないんですか？ 少し休みませんか。
+        en: Suzuki-san, aren't you going home yet? Why not take a break?
+        next: suzuki_stuck
+      - text: 鈴木さん、まだ終わらないんですか？
+        en: Suzuki-san, still not done?
+        next: ask_again
+        etiquette:
+          ja: 遅くまで仕事をしている後輩に「まだ終わらないんですか」と聞くと、「仕事が遅い」と言っているように聞こえることがあります。何に困っているか聞くほうが、相手も話しやすいです。
+          en: Asking a junior who is working late "still not done?" can sound like you're saying he's slow. Asking what he's stuck on makes it easier for him to talk.
+
+  ask_again:
+    type: choice
+    text: 鈴木さんの肩が、少しびくっとした。言い方を変えよう。
+    source: authored
+    hints:
+      ja: 鈴木さんは少し驚いて、困った顔をしました。やさしく聞き直しましょう。
+      note: 「びくっとする」＝急なことに、体が少し動く。「言い方」＝言う方法。
+      en: Suzuki-san's shoulders twitch a little. I'll put it differently.
+    options:
+      - text: 鈴木さん、何か困っていることがありますか？
+        en: Suzuki-san, is something giving you trouble?
+        next: suzuki_stuck
+      - text: 鈴木さん、まだ帰らないんですか？ 少し休みませんか。
+        en: Suzuki-san, aren't you going home yet? Why not take a break?
+        next: suzuki_stuck
+
+  suzuki_stuck:
+    type: line
+    speaker: suzuki
+    text: あ、{player}さん……。満席のテストで、二人のお客さんが同時に最後の枠を予約したら、どうなるか分からなくて。一時間ぐらい、ずっと考えているんです。
+    source: authored
+    hints:
+      ja: 空いている時間が一つだけの時、二人が同じ時に予約したら、どうなるか分かりません。鈴木さんは、一時間一人で考えています。
+      note: 「満席」＝席が全部うまっていること。「同時に」＝同じ時に。「枠」＝ここでは、予約できる時間の一つ分。
+      en: Oh, {player}-san... It's the fully-booked test. If two customers book the last slot at the same moment, I don't know what happens. I've been thinking about it for about an hour.
+    teach: { words: [満席, 同時に, 枠] }
+    next: suzuki_sorry
+
+  suzuki_sorry:
+    type: line
+    speaker: suzuki
+    text: 水曜日がデモなのに、僕のところで止まっていて、すみません。明日までに終わらせなきゃ……。僕が帰っている場合じゃないですよね。
+    source: authored
+    hints:
+      ja: 鈴木さんは、自分の仕事が進まないので、謝っています。帰ってはいけないと思っています。
+      note: 「止まる」＝動かなくなる。ここでは、仕事が進まない。「〜ている場合じゃない」＝今は〜している時ではない。「終わらせなきゃ」＝「終わらせなければ（いけない）」。
+      en: The demo is on Wednesday, and things are stuck with me. I'm sorry. I have to finish it by tomorrow... I can't go home at a time like this, can I.
+    teach: { words: [止まる], grammar: [g-baai-ja-nai, g-nakucha-nakya] }
+    next: tell
+
+  # The target: 一人で悩んでいる場合じゃないですよ／謝っている場合じゃないですよ (also ではありません, plain じゃない, and
+  # 考えている). A plain encouragement (一人で悩まないでください, 謝らなくていいですよ, 謝らないでください, 気にしないで
+  # ください) is natural too and branches to tell_plain, where she thinks it with 場合じゃない. Rejected: はい, 帰りましょう
+  # (doesn't answer him yet), 頑張ってください (pushes him on alone), 帰っている場合じゃないですね (agrees with him).
+  tell:
+    type: input
+    text: 鈴木さんは、また謝っている。一人で悩んでいても、デモには間に合わない。何と言おう？
+    source: authored
+    hints:
+      ja: 「一人で悩んでいる場合じゃないですよ」「謝っている場合じゃないですよ」と言いましょう。
+      note: 「〜ている場合じゃない」＝今は〜している時ではない。もっと大事なことがある時に使う。悩む → 悩んでいる場合じゃない。
+      en: Suzuki-san is apologising again. Worrying over it on his own won't get it done in time for the demo. What should I say?
+    teach: { words: [謝る, 悩む, 間に合う] }
+    accept:
+      - 一人で悩んでいる場合じゃないですよ
+      - prefix: ['', 鈴木さん、, いえ、, 今は, 鈴木さん、今は, 謝らないでください。, 大丈夫ですよ。]
+        core: [一人で悩んでいる場合じゃないですよ, 一人で悩んでいる場合じゃありません, 一人で悩んでいる場合ではありません, 一人で悩んでいる場合じゃない, 一人で悩んでいる場合ではないです, 一人で悩んでいる場合じゃないです,
+          悩んでいる場合じゃないですよ, 悩んでいる場合じゃありません, 一人で考えている場合じゃないですよ, 一人で考えている場合じゃありません,
+          謝っている場合じゃないですよ, 謝っている場合じゃありません, 謝っている場合ではありません, 謝っている場合じゃない, 謝っている場合ではないです, 謝っている場合じゃないです, 悩んでいる場合じゃないです]
+      - prefix: ['', 鈴木さん、, 今は]
+        core: [謝っている場合じゃないですよ。一人で悩んでいる場合でもありません, 謝っている場合じゃないですよ。誰かに相談しましょう, 一人で悩んでいる場合じゃないですよ。誰かに相談しましょう,
+          一人で悩んでいる場合じゃないですよ。田中先輩に聞きましょう, 一人で悩んでいる場合じゃないですよ。みんなで考えましょう]
+    next: idea
+    branches:
+      - accept:
+          - prefix: ['', 鈴木さん、, いえ、]
+            core: [一人で悩まないでください, 一人で悩まなくていいですよ, 謝らなくていいですよ, 謝らないでください, 気にしないでください, 一人で抱えないでください,
+              謝らなくていいですよ。一人で悩まないでください, 一人で悩まないで、誰かに相談しましょう, 一人で悩まないで、相談してください]
+        next: tell_plain
+
+  tell_plain:
+    type: line
+    text: 鈴木さんは、少し顔を上げた。そう、今は一人で悩んでいる場合じゃない。誰かに聞けば、すぐ分かるかもしれない。
+    source: authored
+    hints:
+      ja: 鈴木さんは、こちらを見ました。今は、一人で考えている時ではありません。人に聞いたほうが、早いかもしれません。
+      note: 「顔を上げる」＝下を向いていた顔を、前に向ける。「〜ている場合じゃない」＝今は〜している時ではない。
+      en: Suzuki-san looks up a little. Right, this is no time to worry over it alone. If he asks someone, he might work it out right away.
+    teach: { grammar: [g-baai-ja-nai] }
+    next: idea
+
+  idea:
+    type: line
+    text: そうだ。予約の仕組みを作ったのは、田中先輩だ。同時に予約された時のことも、きっと知っている。
+    source: authored
+    hints:
+      ja: 予約のシステムは、田中先輩が作りました。田中先輩なら、答えが分かるはずです。
+      note: 「仕組み」＝ものが動く方法や、作り方。「同時に予約される」＝同じ時に予約する（受け身）。
+      en: That's it. Tanaka-san built the booking logic. She's bound to know what happens when two bookings come in at the same time.
+    teach: { words: [仕組み] }
+    next: request
+
+  # Both requests are fine (no slip): to his face she asks rather than orders.
+  request:
+    type: choice
+    text: 鈴木さんに、お願いしよう。
+    source: authored
+    hints:
+      ja: 鈴木さんに、リストを田中先輩に送るように、ていねいにお願いしましょう。
+      note: 本人には「〜させる」ではなく、「〜てもらえますか」とお願いの形で言うのがふつうです。
+      en: I'll ask Suzuki-san.
+    options:
+      - text: 今日の分のリストを、田中先輩に送ってもらえますか？ 同時予約のことも書いて。
+        en: Could you send today's list to Tanaka-san? Put the simultaneous-booking question in too.
+        next: suzuki_send
+      - text: 田中先輩が予約の仕組みを作ったから、リストを送って聞いてみましょう。
+        en: Tanaka-san built the booking logic, so let's send her the list and ask.
+        next: suzuki_send
+
+  suzuki_send:
+    type: line
+    speaker: suzuki
+    text: はい！ 田中さんに聞けばよかったんですね……。すぐ送ります。
+    source: authored
+    hints:
+      ja: 鈴木さんは、田中先輩に聞けばよかったと思いました。今からリストを送ります。
+      note: 「〜ばよかった」＝そうしなかったことを、残念に思う。
+      en: Okay! I should have just asked Tanaka-san... I'll send it right away.
+    next: tanaka_chat
+
+  tanaka_chat:
+    type: line
+    style: document
+    text: |-
+      【チャット】田中先輩
+      お疲れ様。テストの項目、どうなってる？ 明日の朝、デモの前に見ておきたいんだけど。
+    source: authored
+    hints:
+      ja: ちょうどその時、田中先輩からメッセージが来ました。テストのリストを、明日の朝に見たいそうです。
+      note: 「どうなってる」＝今、どんな様子か。「見ておきたい」＝前もって見たい（〜ておく）。
+      en: "[Chat] Tanaka-san: Good work today. How are the test items coming along? I'd like to look them over tomorrow morning before the demo."
+    next: reply
+
+  # The target: 鈴木さんにリストを送らせます (talking to a senior about having the junior do it). Also correct and going on:
+  # 送ってもらいます (the softer もらう form) and 鈴木さんから送ります／鈴木さんが送ります. Rejected: はい, 了解です (no
+  # answer to どうなってる), 私が送ります (she isn't sending it), 鈴木さんに送ります (to 鈴木さん: the wrong person),
+  # 鈴木さんにリストを送ります. 送らせました goes on too (he is sending it as she types).
+  reply:
+    type: input
+    text: 田中先輩に返事をしよう。鈴木さんのリストは、今から送る。
+    source: authored
+    hints:
+      ja: 「今、鈴木さんにリストを送らせます」と返事をしましょう。
+      note: 人に何かをさせる時は「人に〜を〜させる」（送る → 鈴木さんにリストを送らせる）。先輩に話す時は使えますが、鈴木さん本人には「送ってもらえますか」と言います。
+      en: I'll reply to Tanaka-san. Suzuki-san's list is going out now.
+    accept:
+      - 今、鈴木さんにリストを送らせます
+      - prefix: ['', お疲れ様です。, はい、, お疲れ様です。今, 今, 今から, お疲れ様です。今から, はい、今から]
+        core: [鈴木さんにリストを送らせます, 鈴木さんにテストの項目のリストを送らせます, 鈴木さんに項目のリストを送らせます, 鈴木さんにテストの項目を送らせます, 鈴木さんに送らせます,
+          鈴木さんにリストを送らせますね, 鈴木さんにリスト送らせます, 鈴木さんにリストを送らせました, 鈴木さんに送らせました, 鈴木さんにリストを送らせますので、よろしくお願いします, 鈴木さんに送らせますので、見ていただけますか,
+          鈴木さんにリストを送ってもらいます, 鈴木さんに送ってもらいます, 鈴木さんにテストの項目を送ってもらいます,
+          鈴木さんからリストを送ります, 鈴木さんから送ります, 鈴木さんがリストを送ります, 鈴木さんが送ります, 鈴木さんからリストを送ってもらいます]
+    next: tanaka_ok
+
+  tanaka_ok:
+    type: line
+    style: document
+    text: |-
+      【チャット】田中先輩
+      了解！ 鈴木さんに送らせてくれて、助かる。同時予約のところは私が作ったから、明日の朝、三人で見よう。二人とも、今日は早く帰ってね。
+    source: authored
+    hints:
+      ja: 田中先輩は「分かった」と言いました。同時の予約のところは、明日の朝、三人で見ます。今日は早く帰ってほしいと言っています。
+      note: 「了解」＝分かった。「送らせてくれる」＝鈴木さんに送るように言ってくれる（使役＋てくれる）。「助かる」＝手伝ってもらって、楽になる。
+      en: "[Chat] Tanaka-san: Got it! Thanks for having Suzuki-san send it, that helps. I built the simultaneous-booking part, so let's look at it together tomorrow morning, the three of us. And both of you, go home early tonight."
+    teach: { words: [了解, 助かる], grammar: [g-shieki-ni-wo] }
+    next: sent_done
+
+  sent_done:
+    type: line
+    speaker: suzuki
+    text: 送りました。……あの、{player}さん。あと三十分だけ、ほかの項目をやらせてもらえませんか？
+    source: authored
+    hints:
+      ja: 鈴木さんはリストを送りました。でも、あと三十分、仕事を続けたいと言っています。
+      note: 「やらせてもらえませんか」＝私がやることを、許してもらえませんか（使役＋てもらえませんか）。
+      en: Sent. ...Um, {player}-san. Could you let me work on the other items for just thirty more minutes?
+    teach: { grammar: [g-sasete-moraemasen-ka] }
+    next: home_choice
+
+  # Both answers are fine (no slip); kohai_home records which.
+  home_choice:
+    type: choice
+    text: 田中先輩は、早く帰ってと言っていた。でも、鈴木さんの気持ちも分かる。どうしよう。
+    source: authored
+    hints:
+      ja: 鈴木さんを帰らせるか、三十分だけ一緒に残るか、決めましょう。
+      note: 「気持ちが分かる」＝その人がどう思っているか、分かる。
+      en: Tanaka-san said to go home early. But I understand how Suzuki-san feels. What should I do?
+    options:
+      - text: 今日はもう帰りましょう。明日の朝、田中先輩と三人で見ましょう。
+        en: Let's call it a night. We'll look at it with Tanaka-san tomorrow morning, the three of us.
+        next: go_home
+        effects: { flags: { kohai_home: sent } }
+      - text: じゃあ、三十分だけ。私も一緒に残ります。
+        en: All right, thirty minutes. I'll stay with you.
+        next: stay_late
+        effects: { flags: { kohai_home: stayed } }
+
+  go_home:
+    type: line
+    speaker: suzuki
+    text: ……はい。正直、ちょっとほっとしました。目も、もうしょぼしょぼで。
+    source: authored
+    hints:
+      ja: 鈴木さんは帰ることにしました。本当は、とても疲れていました。
+      note: 「正直」＝本当のことを言うと。「ほっとする」＝心配がなくなって、安心する。「しょぼしょぼ」＝目が疲れて、よく開かない様子。
+      en: ...Okay. Honestly, I'm a bit relieved. My eyes are already all bleary.
+    teach: { words: [正直, ほっと, しょぼしょぼ] }
+    next: close
+
+  stay_late:
+    type: line
+    speaker: suzuki
+    text: え、{player}さんもですか？ ……すみません。いえ、遠慮している場合じゃないですね。ありがとうございます！
+    source: authored
+    hints:
+      ja: 鈴木さんは、私が一緒に残ることにおどろきました。でも、断らないで、お礼を言いました。
+      note: 「遠慮する」＝相手のことを考えて、したいことをしない。「〜ている場合じゃない」＝今は〜している時ではない。
+      en: What, you too? ...Sorry. No, this is no time to be polite about it. Thank you!
+    teach: { words: [遠慮], grammar: [g-baai-ja-nai] }
+    next: close
+
+  close:
+    type: line
+    text: 今日は、鈴木さんにリストを送らせてよかった。「一人で抱えないで」と、部長に言われたのは先週だ。今度は、私がそれを鈴木さんに言う番だった。
+    source: authored
+    hints:
+      ja: 鈴木さんにリストを送ってもらって、よかったです。先週、部長が私に「一人でがんばりすぎないで」と言いました。今日は、私が鈴木さんに同じことを言いました。
+      note: 「人に〜を送らせる」＝その人が送るようにする（使役）。「抱える」＝ここでは、仕事を自分だけで持つ。「番」＝順番で、自分がする時。
+      en: I'm glad I had Suzuki-san send the list today. It was only last week that the department head told me not to carry everything alone. This time it was my turn to say that to Suzuki-san.
+    teach: { words: [抱える, 番], grammar: [g-shieki-ni-wo] }
+    next: done
+
+  done:
+    type: end
