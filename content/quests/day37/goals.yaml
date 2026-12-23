@@ -1,0 +1,335 @@
+# Day 37, 昼 at the office (Tuesday 5 January 2027). After lunch, her turn for the one-on-one with 部長 about this
+# year's goals (announced in day36-shigoto-hajime).
+# Flow: open → 部長 thanks her for the 年賀状 (her day-20 一言: 今年は、もっとお役に立てるように頑張ります) → the work goal
+#   (choice, etiquette; flag `work_goal`): tests (test automation: easier checks before a release, after December's
+#   outage) | speed (the search screen from 三秒 to 一秒, day 22) | mentoring (teaching 鈴木さん so he can work alone);
+#   特にありません is the slip, and goal_again offers only the three goals. 部長's reply per goal, then decide: それを今年の
+#   目標にすることにしよう, and 鈴木さん will do a small task alone this week (ことにした; day40-kohai-solo). 部長's own
+#   decision: 朝会 finished in 十五分 (ことにした; last year's were a bit long) → her reaction (choice, both fine). Outside
+#   work: private_goal (typed, the ことにする target: 今年は毎週ジムに行くことにしました; other correct forms such as
+#   ジムに行こうと思っています／行くつもりです branch to private_plain, where 部長 echoes 行くことにしたんだね). 部長's
+#   habit: 毎朝一つ前の駅で降りて歩くことにしている (ことにしている) → her own habit (choice, both fine: 毎朝コーヒーを飲む
+#   ことにしています | 寝る前にスマホを見ないことにしています, each echoed by 部長), the close (tonight: the gym, day37-gym).
+# Grammar (coverage map row for day 37, status new):
+#   g-koto-ni-suru (new note, vault "ことにする・ことにしている (oma paatos)"): decide, buchou_own, buchou_gym,
+#     private_plain, buchou_habit, habit_coffee, habit_phone.
+# Registers: 部長 casual and kind to her; the player polite (です／ます) to 部長.
+# Reads: none. Flags later quests may read: `work_goal` = tests | speed | mentoring (her work goal for the year; the
+#   appraisal in week 7 can read it).
+# New canon (docs/canon.md): 部長's one-on-ones on Tue 5 Jan; her goal per `work_goal`; 鈴木さん does a small task
+#   alone this week; 部長 decided to keep the 朝会 to 十五分; 部長 has got off one station early and walked every
+#   morning for ten years; she decided to go to the gym every week (tonight she goes to 駅前のジム); her habit (coffee
+#   every morning or no phone before bed; not tracked).
+# validate warnings kept: 一月五日 (merged date), 十五分 (a duration; read じゅうごふん), せる in 終わらせる and 指導係
+#   (merged, authored gloss); none of these is taught except 指導係.
+# Etiquette point: in a goals talk with your boss, 特にありません can sound unmotivated; giving one concrete goal is
+#   usual (hedged).
+id: day37-goals
+title: 今年の目標
+review: ai-checked
+start: open
+readings:
+  山本: やまもと
+  鈴木: すずき
+  一月五日: いちがついつか   # merged date; not taught
+  一対一: いったいいち
+  朝会: ちょうかい
+  十五分: じゅうごふん
+  十年: じゅうねん
+  一人: ひとり
+  一杯: いっぱい
+  具体的: ぐたいてき
+  自動化: じどうか
+  指導係: しどうがかり
+  行っ: { reading: いっ, base: 行く }
+senses:
+  番: { id: 2022640, sense: 2 }      # 私の番: "(one's) turn"
+  表示: { id: 1489610, sense: 2 }    # 画面の表示: "display"
+  降りる: { id: 1589500, sense: 2 }  # 駅で降りる: "to get off"
+  指導係: { gloss: "trainer, mentor (the person who teaches a new employee the job)" }   # no JMdict headword
+nodes:
+  open:
+    type: line
+    text: 一月五日、火曜日。お昼休みのあと、私の番が来た。会議室で、部長と一対一で、今年の目標について話す。少し緊張する。
+    source: authored
+    hints:
+      ja: 部長と二人だけで、今年の目標を話します。私の順番になりました。
+      note: 「番」＝順番。「一対一」＝一人と一人で。「緊張する」＝心配で、体や気持ちがかたくなる。
+      en: Tuesday, 5 January. After lunch, it was my turn. In the meeting room, I'll talk one-on-one with the department head about this year's goals. I'm a little nervous.
+    teach: { words: [番, 一対一, 緊張] }
+    next: buchou_open
+
+  buchou_open:
+    type: line
+    speaker: yamamoto
+    text: どうぞ、座って。年賀状、ありがとう。「今年は、もっとお役に立てるように頑張ります」って書いてくれたね。うれしかったよ。
+    source: authored
+    hints:
+      ja: 部長は、年賀状に書いてあった言葉をおぼえていて、うれしかったと言いました。
+      note: 「お役に立つ」＝人のためになる、助けになる（「役に立つ」のていねいな言い方）。
+      en: Come in, have a seat. Thank you for your New Year's card. You wrote, "This year I'll work hard to be more useful." That made me happy.
+    next: goal
+
+  goal:
+    type: choice
+    speaker: yamamoto
+    text: じゃあ、早速だけど、今年の仕事の目標は何にする？
+    source: authored
+    hints:
+      ja: 部長が、今年の仕事で何をしたいか聞いています。一つ、はっきりした目標を言いましょう。
+      note: 「早速」＝すぐに。「何にする」＝どれに決めるか。
+      en: Right, let's get straight to it. What will your work goal be this year?
+    teach: { words: [早速] }
+    options:
+      - text: テストを自動化して、リリースの前の確認を楽にしたいです。
+        en: I'd like to automate our tests and make the checks before a release easier.
+        next: goal_tests
+        effects: { flags: { work_goal: tests } }
+      - text: 検索の画面を、一秒で表示できるようにしたいです。
+        en: I'd like to get the search screen to display in one second.
+        next: goal_speed
+        effects: { flags: { work_goal: speed } }
+      - text: 鈴木さんが一人で仕事ができるように、しっかり教えたいです。
+        en: I'd like to teach Suzuki-san properly, so he can work on his own.
+        next: goal_mentor
+        effects: { flags: { work_goal: mentoring } }
+      - text: 特にありません。今まで通り、頑張ります。
+        en: Nothing in particular. I'll keep working hard as before.
+        next: goal_again
+        etiquette:
+          ja: 目標を話す面談で「特にありません」と言うと、やる気がないように聞こえることがあります。小さくてもいいので、具体的な目標を一つ言うのがふつうです。
+          en: In a goals meeting, 特にありません can sound as if you aren't motivated. It's usual to give one concrete goal, even a small one.
+
+  goal_again:
+    type: choice
+    speaker: yamamoto
+    text: うーん、何か一つ、具体的なのがあるといいな。
+    source: authored
+    hints:
+      ja: 部長は、はっきりした目標を一つ聞きたいです。
+      note: 「具体的」＝はっきりしていて、何をするかわかる。
+      en: Hmm, it would be good to have one concrete thing.
+    teach: { words: [具体的] }
+    options:
+      - text: では、テストを自動化して、リリースの前の確認を楽にしたいです。
+        en: Then I'd like to automate our tests and make the checks before a release easier.
+        next: goal_tests
+        effects: { flags: { work_goal: tests } }
+      - text: では、検索の画面を、一秒で表示できるようにしたいです。
+        en: Then I'd like to get the search screen to display in one second.
+        next: goal_speed
+        effects: { flags: { work_goal: speed } }
+      - text: では、鈴木さんが一人で仕事ができるように、しっかり教えたいです。
+        en: Then I'd like to teach Suzuki-san properly, so he can work on his own.
+        next: goal_mentor
+        effects: { flags: { work_goal: mentoring } }
+
+  goal_tests:
+    type: line
+    speaker: yamamoto
+    text: テストの自動化か、いいね。十二月の障害も、確認が足りなかったのが原因だったからね。少しずつ進めよう。
+    source: authored
+    hints:
+      ja: 部長は、いい目標だと思いました。去年の障害は、確認が少なかったからです。
+      note: 「自動化」＝人がしないで、機械やプログラムが自動でするようにすること。「足りない」＝必要な分より少ない。「原因」＝何かが起きた理由。
+      en: Test automation, good. December's outage happened because our checks weren't enough. Let's move it forward bit by bit.
+    teach: { words: [自動化, 足りる, 原因] }
+    next: decide
+
+  goal_speed:
+    type: line
+    speaker: yamamoto
+    text: 検索の画面か、いいね。今は三秒ぐらいだったかな。一秒になったら、お客さんも喜ぶよ。
+    source: authored
+    hints:
+      ja: 部長は、いい目標だと思いました。今の検索画面は三秒かかります。
+      note: 「検索」＝調べて、さがすこと。「秒」＝時間の単位（一分は六十秒）。「喜ぶ」＝うれしいと思う。
+      en: The search screen, good. It's about three seconds now, isn't it? If it gets to one second, our customers will be happy too.
+    teach: { words: [検索, 秒, 喜ぶ] }
+    next: decide
+
+  goal_mentor:
+    type: line
+    speaker: yamamoto
+    text: 鈴木さんのことか、いいね。{player}さんが指導係で、本当によかった。彼も、もう二年目が近いしね。
+    source: authored
+    hints:
+      ja: 部長は、いい目標だと思いました。鈴木さんの指導係が{player}さんでよかったです。
+      note: 「指導係」＝新しい人に仕事を教える係。「二年目」＝会社に入って二番目の年。
+      en: Suzuki-san, good. I'm really glad you're the one training him. He's nearly into his second year, too.
+    teach: { words: [指導係] }
+    next: decide
+
+  decide:
+    type: line
+    speaker: yamamoto
+    text: じゃあ、それを今年の目標にすることにしよう。それから、鈴木さんには、今週から小さい仕事を一人でやってもらうことにしたよ。困っていたら、助けてあげて。
+    source: authored
+    hints:
+      ja: 部長は、その目標に決めました。鈴木さんは、今週から一人で小さい仕事をします。
+      note: 「〜ことにする」＝自分で〜と決める。「〜ことにした」＝そう決めた（決めたことを伝える）。
+      en: Then let's make that your goal for this year. Also, I've decided to have Suzuki-san do a small task on his own from this week. If he's stuck, help him out.
+    teach: { grammar: [g-koto-ni-suru] }
+    next: buchou_own
+
+  buchou_own:
+    type: line
+    speaker: yamamoto
+    text: 僕も今年は、朝会を十五分で終わらせることにしたんだ。……去年は、ちょっと長かったからね。
+    source: authored
+    hints:
+      ja: 部長は、今年から朝の会議を短くすると決めました。去年は長かったと思っています。
+      note: 「朝会」＝朝の短い会議。「終わらせる」＝終わるようにする。
+      en: I've decided to finish the morning meetings in fifteen minutes this year too. ...They were a bit long last year.
+    teach: { words: [朝会], grammar: [g-koto-ni-suru] }
+    next: react
+
+  # Both reactions are fine (no slip); both go on to the private question.
+  react:
+    type: choice
+    text: 部長は、少し照れたように笑った。何と言おう？
+    source: authored
+    hints:
+      ja: 部長の新しい決まりについて、返事をしましょう。
+      note: 「照れる」＝ほめられたりして、少しはずかしくなる。
+      en: The department head laughed, a little embarrassed. What should I say?
+    teach: { words: [照れる] }
+    options:
+      - { text: それは、みんな喜ぶと思います。, en: "I think everyone will be glad.", next: buchou_private }
+      - { text: 十五分ですね。私も、報告は短くするようにします。, en: "Fifteen minutes. I'll try to keep my reports short too.", next: buchou_private }
+
+  buchou_private:
+    type: line
+    speaker: yamamoto
+    text: ありがとう。ところで、仕事以外で、何か今年決めたことはある？
+    source: authored
+    hints:
+      ja: 部長は、仕事ではないことで、今年何かすると決めたか聞いています。
+      note: 「以外」＝それではないもの。「ところで」＝話を変える時の言葉。
+      en: Thanks. By the way, have you decided anything for this year outside work?
+    teach: { words: [以外] }
+    next: private_goal
+
+  # The ことにする target: (今年は／実は、／お正月に食べすぎたので、) × (毎週／週に一回) ジムに行く／通う／入る、運動する
+  # + ことにしました／ことにします. The other correct ways to say a plan (〜ようと思っています, 〜つもりです, 〜と決めました,
+  # 毎週ジムに行きます) branch to private_plain, where 部長 echoes it with ことにした. A bare はい／いいえ answers nothing;
+  # いいえ／特にありません contradicts the shown decision: no list.
+  private_goal:
+    type: input
+    text: そういえば、お正月に食べすぎたので、今年は毎週ジムに行こうと決めたんだった。駅前のジムに、今夜行ってみるつもりだ。部長に話そう。
+    source: authored
+    hints:
+      ja: 自分で決めたことを話します。「今年は毎週ジムに行くことにしました」。
+      note: 自分で決めたことを人に言う時は「辞書形＋ことにしました」がよく使われます。
+      en: Come to think of it, I ate too much over New Year, so I decided to go to the gym every week this year. I'm going to try the gym by the station tonight. I'll tell the department head.
+    accept:
+      - prefix: ['', はい、, 今年は, はい、今年は, 実は、, 実は、今年は, お正月に食べすぎたので、, お正月に食べすぎたので、今年は, はい、実は、今年は]
+        core: [毎週ジムに行くことにしました, ジムに行くことにしました, 毎週ジムに通うことにしました, ジムに通うことにしました, 週に一回ジムに行くことにしました, 週に一回ジムに通うことにしました,
+          毎週ジムに行くことにします, ジムに行くことにします, ジムに通うことにします, 運動することにしました, 毎週運動することにしました, ジムに入ることにしました, ジムに入会することにしました,
+          駅前のジムに通うことにしました, 駅前のジムに行くことにしました, 毎週ジムで運動することにしました, ジムで運動することにしました,
+          毎週ジムに行くことにしたんです, ジムに行くことにしたんです, ジムに通うことにしたんです, 運動することにしたんです, 週一回ジムに行くことにしました, 週一回ジムに通うことにしました]
+    next: buchou_gym
+    branches:
+      - accept:
+          - prefix: ['', はい、, 今年は, はい、今年は, 実は、, 実は、今年は, お正月に食べすぎたので、, お正月に食べすぎたので、今年は]
+            core: [毎週ジムに行こうと思っています, ジムに行こうと思っています, ジムに行こうと思います, 毎週ジムに行こうと思います, ジムに通おうと思っています, 毎週ジムに通おうと思っています,
+              運動しようと思っています, 毎週運動しようと思っています, ジムに行くつもりです, 毎週ジムに行くつもりです, ジムに通うつもりです, 毎週ジムに行くと決めました, ジムに行くと決めました,
+              ジムに通うと決めました, 毎週ジムに行きます, ジムに通います, 毎週ジムに通います, ジムに行こうと決めました, 毎週ジムに行こうと決めました, 運動します, 毎週運動します]
+        next: private_plain
+
+  buchou_gym:
+    type: line
+    speaker: yamamoto
+    text: ジムか、いいね。毎週行くことにしたなら、まず三か月続けてみるといいよ。
+    source: authored
+    hints:
+      ja: 部長は、ジムはいい考えだと思います。三か月続けるといいと言いました。
+      note: 「〜ことにした」＝自分でそう決めた。「続ける」＝やめないで、ずっとする。
+      en: The gym, good idea. If you've decided to go every week, try keeping it up for three months first.
+    teach: { words: [続ける], grammar: [g-koto-ni-suru] }
+    next: buchou_habit
+
+  private_plain:
+    type: line
+    speaker: yamamoto
+    text: へえ、毎週ジムに行くことにしたんだね。いいね。まず三か月続けてみるといいよ。
+    source: authored
+    hints:
+      ja: 部長は、「毎週ジムに行くと決めたんだね」と言いました。三か月続けるといいです。
+      note: 「〜ことにしたんだね」＝そう決めたんだね（相手の決めたことを確かめる）。
+      en: Oh, so you've decided to go to the gym every week. Good. Try keeping it up for three months first.
+    teach: { words: [続ける], grammar: [g-koto-ni-suru] }
+    next: buchou_habit
+
+  buchou_habit:
+    type: line
+    speaker: yamamoto
+    text: 僕は毎朝、一つ前の駅で降りて、歩くことにしているんだ。もう十年続けている習慣だよ。{player}さんは、毎日続けていることはある？
+    source: authored
+    hints:
+      ja: 部長は、十年前から毎朝、一駅歩いています。{player}さんにも、毎日していることを聞いています。
+      note: 「〜ことにしている」＝前に決めて、今も習慣として続けていること。「降りる」＝電車やバスから外に出る。「習慣」＝いつもすること。
+      en: Every morning I get off one station early and walk. It's a habit I've kept up for ten years now. Is there anything you keep up every day?
+    teach: { words: [降りる, 習慣], grammar: [g-koto-ni-suru] }
+    next: habit
+
+  # Both habits are fine (no slip); each gets 部長's echo, then the close.
+  habit:
+    type: choice
+    text: 毎日続けていること……。何と答えよう？
+    source: authored
+    hints:
+      ja: 毎日していることを、「〜ことにしています」で言いましょう。
+      note: 「〜ないことにしている」＝しないと決めて、続けている。
+      en: Something I keep up every day... What should I say?
+    options:
+      - { text: 毎朝、コーヒーを一杯飲むことにしています。, en: "I make a point of having a cup of coffee every morning.", next: habit_coffee }
+      - { text: 寝る前に、スマホを見ないことにしています。, en: "I make a point of not looking at my phone before bed.", next: habit_phone }
+
+  habit_coffee:
+    type: line
+    speaker: yamamoto
+    text: 毎朝コーヒーを飲むことにしているのか。それなら、僕と同じだ。朝の一杯は、大事だよね。
+    source: authored
+    hints:
+      ja: 部長も、毎朝コーヒーを飲みます。
+      note: 「一杯」＝コップやカップ一つ分。
+      en: So you have a coffee every morning. Same as me, then. That first cup in the morning matters.
+    teach: { grammar: [g-koto-ni-suru] }
+    next: buchou_close
+
+  habit_phone:
+    type: line
+    speaker: yamamoto
+    text: 寝る前は、スマホを見ないことにしているのか。えらいなあ。僕は、つい見ちゃうよ。
+    source: authored
+    hints:
+      ja: 部長は、寝る前にスマホを見てしまいます。{player}さんはえらいと思っています。
+      note: 「えらい」＝ここでは、よくがんばっていて、りっぱだ。「つい」＝そうするつもりはないのに。
+      en: So you don't look at your phone before bed. Good for you. I always end up looking at mine.
+    teach: { grammar: [g-koto-ni-suru] }
+    next: buchou_close
+
+  buchou_close:
+    type: line
+    speaker: yamamoto
+    text: 今日はありがとう。今年もよろしく。ジム、頑張ってね。
+    source: authored
+    hints:
+      ja: 部長と話が終わりました。
+      note: 「頑張ってね」＝応援する言葉。
+      en: Thanks for today. I'm counting on you again this year. Good luck at the gym.
+    next: close
+
+  close:
+    type: line
+    text: 会議室を出ると、次は鈴木さんの番だった。緊張した顔で立っている。「大丈夫ですよ」と小さく言って、席に戻った。今夜は、仕事のあと、駅前のジムに行ってみよう。
+    source: authored
+    hints:
+      ja: 次は鈴木さんが部長と話します。鈴木さんは緊張しています。仕事のあと、ジムに行きます。
+      note: 「立っている」＝座らないで、立ったままでいる。
+      en: When I came out of the meeting room, it was Suzuki-san's turn next. He was standing there looking nervous. I whispered "You'll be fine" and went back to my desk. Tonight, after work, I'll try the gym by the station.
+    next: done
+
+  done:
+    type: end
