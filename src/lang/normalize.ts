@@ -435,6 +435,8 @@ export type CounterLimit =
   | { keepCounter: true }
 
 const KANJI_NUMERALS = /^[〇一二三四五六七八九十百千万]+$/
+/** A date fused into one token by a `readings:` merge (一月一日 いちがつついたち, 十二月二十四日). */
+const FUSED_KANJI_DATE = /^([〇一二三四五六七八九十]+)月([〇一二三四五六七八九十]+)日$/
 /** A number fused with what follows it into one token (一番, or a `readings:` merge: 二十四日, 七時半, 四十五リットル). */
 const FUSED_KANJI_NUMBER = /^([〇一二三四五六七八九十百千万]+)(\D)(半?)$|^([〇一二三四五六七八九十百千万]+)([゠-ヿ]+)$/
 
@@ -456,6 +458,28 @@ export function withDigitNumerals(tokens: NumeralToken[]): { raw: string; parts:
     let run = ''
     let j = i
     for (; isNumeral(tokens[j]); j++) run += tokens[j]!.surface
+    const date = run === '' && tokens[i] ? FUSED_KANJI_DATE.exec(tokens[i]!.surface) : null
+    if (date) {
+      const month = kanjiNumberValue(date[1]!)
+      const day = kanjiNumberValue(date[2]!)
+      const reading = tokens[i]!.reading
+      const monthRule = COUNTER_RULES['月']!
+      const dayRule = COUNTER_RULES['日']!
+      const monthForms = month === undefined ? [] : counterForms(monthRule, month, false).filter((f) => reading.startsWith(f.reading))
+      const dayForms = day === undefined || month === undefined ? [] : counterForms(dayRule, day, false).filter((f) => reading.endsWith(f.reading))
+      // only a reading the counter rules give (一月一日 いちがつついたち, 一日 as ついたち or いちにち); anything else stays as written
+      if (month !== undefined && day !== undefined && monthForms.length && dayForms.some((f) => reading === monthForms[0]!.reading + f.reading)) {
+        const dayLimit: CounterLimit = dayForms.some((f) => f.unit === '') ? { readings: dayForms.map((f) => f.reading) } : { keepCounter: true }
+        parts.push(
+          { surface: String(month), reading: '', limit: { keepCounter: true } },
+          { surface: '月', reading: monthRule.reads[0]!, ...(tokens[i]!.pos ? { pos: tokens[i]!.pos } : {}) },
+          { surface: String(day), reading: '', limit: dayLimit },
+          { surface: '日', reading: dayRule.reads[0]!, ...(tokens[i]!.pos ? { pos: tokens[i]!.pos } : {}) },
+        )
+        converted = true
+        continue
+      }
+    }
     // a number fused with its counter, maybe after more numerals (十 + 九時 くじ, with 九時 merged by readings:)
     const fusedTok = tokens[j]
     const fused = fusedTok ? FUSED_KANJI_NUMBER.exec(fusedTok.surface) : null
