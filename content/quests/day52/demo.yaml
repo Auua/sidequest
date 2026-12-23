@@ -1,0 +1,458 @@
+# Day 52, 昼 at the office (Wednesday 20 January 2027, 大寒): the client demo of the booking screen (story ruling 1). On
+#   Mon 18 Jan 森課長 asked to see a working demo today, a week earlier than planned (day50-crunch). 森課長 and 小林さん
+#   come to 青葉システム at 一時 (in person, the 会議室, as at the day-38 kickoff); 部長 and 田中先輩 attend. The demo
+#   works; one change request: the holiday booking hours (day 44 made 祝日 bookable; nobody said the showroom keeps
+#   shorter hours on holidays). All profiles.
+# Canon before today: day 38 (kickoff; 小林さん calls his boss 森 to outsiders), day 39 (the 要望: bookings every 三十分,
+#   十時 to 六時; Wednesdays closed (定休日); a full slot shows other free times; a confirmation mail; customers without
+#   an email address enter a phone number), day 44 (祝日 bookable unless a Wednesday), day 47/51 (鈴木さん's test items).
+# Flow: open (一時前, laptop on the big screen; the demo moved up a week) → tanaka_calm (見せるだけだよ) → kobayashi_hello
+#   → mori_ready → ready_choice (both fine; ところです review: 映しているところです／準備ができたところです) → demo_top (the
+#   calendar, 枠 every 三十分, Wednesdays grey; choosing a time opens the entry screen: 名前, 電話番号, mail optional) →
+#   tanaka_color (仮の色: あとは色を変えるだけです) → mori_q (what do customers have to do?) → dake_q (typed, the だけでいい
+#   target: 名前と電話番号を入れるだけでいいです; a correct 〜ればいいです／入れてください without だけ branches to dake_plain,
+#   where 田中先輩 models だけでいい) → mori_easy (それだけでいいんですね) → booking (a test booking: the mail arrives on
+#   小林さん's phone; a 満席 time shows the free ones) → mori_holiday (祝日の予約はどうでしょうか: the target) → holiday_show
+#   (11 Feb, 建国記念の日, bookable 十時–六時) → mori_request (the showroom opens 十一時–五時 on holidays) → reply (choice;
+#   etiquette: でも、ご要望に書いてありませんでしたよね → reply_again with the two remaining) → tanaka_fix (設定を変える
+#   だけ) → kobayashi_when → when_q (typed, the Nはどうでしょうか target: 金曜日はどうでしょうか／いかがでしょうか; another
+#   day branches to when_other, where 小林さん asks for Friday) → kobayashi_fri → mori_close → bucho_close (ことにする
+#   review) → after → after_choice (both fine) → tanaka_end → close → done.
+# Grammar (coverage map, day 52): new targets g-dake-da (vault "～だけだ・ただ～だけでいい (vain se riittää)"): tanaka_calm,
+#   tanaka_color, dake_plain, mori_easy, tanaka_fix; her typed dake_q. g-wa-dou-deshou-ka (vault "Nはどうでしょうか
+#   (kohtelias tiedustelu)"): mori_holiday, when_other; her typed when_q. Review: g-tokoro-desu (ready_choice, both
+#   options), g-koto-ni-suru (bucho_close).
+# Carried over: 要望, 定休日, 祝日, 画面, 予約, 小林さん (`client`), 森課長 (`mori`), テスト環境.
+# Registers: 森課長 and 小林さん business keigo (小林さん: 森 without title; 申し訳ございません); the player and 部長
+#   business keigo to the clients; 田中先輩 to the clients polite (ですから), to her casual-polite.
+# Etiquette point: when a client asks for a change in a meeting, answering "but that wasn't in your requirements" can
+#   sound like blaming them; people usually accept the request first and settle the details (and any effect on cost or
+#   schedule) calmly afterwards (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 52 demo"): the demo at 一時 in the 会議室, in person; it worked (calendar, 三十分 枠, grey
+#   Wednesdays, entry of 名前 and 電話番号 only, mail optional; the confirmation mail arrived on 小林さん's phone; 満席
+#   shows other times; works on smartphones). The colours are provisional (仮): 大川商事's green to come. Change request:
+#   on 祝日 the showroom opens 十一時–五時, so holiday bookings 十一時–五時 (a setting; she fixes it by Thursday 21 Jan);
+#   小林さん checks it in the test environment on Friday 22 Jan in the morning (森課長 can join on Friday; day 54's
+#   milestone). 森課長: much easier to use than expected; it looks in time for the March 新商品の発表.
+# validate warnings kept: お待ち／お伝え (honorific お + stem in set phrases; kuromoji splits them, JMdict lists 待つ／伝える),
+#   させる (始めさせていただきます), 二月十一日 (merged date, read right, not taught), 直せる (potential of 直す), 枠 (authored
+#   gloss "(booking) slot": JMdict's time-slot sense is broadcasting).
+# Typed answers in full forms; the engine strips fillers and a final ね／よ.
+id: day52-demo
+title: 昼・デモ
+review: unreviewed
+start: open
+readings:
+  小林: こばやし
+  森: もり
+  山本: やまもと
+  田中: たなか
+  一時: いちじ
+  十時: じゅうじ
+  六時: ろくじ
+  十一時: じゅういちじ
+  五時: ごじ
+  三十分: さんじゅっぷん
+  二月十一日: にがつじゅういちにち
+  建国記念の日: けんこくきねんのひ
+  午前中: ごぜんちゅう
+  御社: おんしゃ
+  仮: かり
+  枠: わく
+  灰色: はいいろ
+  年配: ねんぱい
+  定休日: ていきゅうび
+  映し: { reading: うつし, base: 映す }
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  映す: 1588330                       # 画面を映す: "to project"
+  デモ: { id: 1084000, sense: 2 }    # "(giving a) demo"
+  枠: { gloss: "(booking) slot" }    # 予約の枠; JMdict's "time slot" is broadcasting
+  入力: { id: 1466850, sense: 2 }    # "input, (data) entry"
+  年配: { id: 1469090, sense: 2 }    # 年配のお客様: "elderly"
+  設定: { id: 1386060, sense: 2 }    # "settings, configuration"
+nodes:
+  open:
+    type: line
+    text: 水曜日、一時前。会議室の大きい画面に、ノートパソコンをつないだ。今日は、森課長と小林さんに、予約画面のデモを見せる日だ。予定より一週間早くなったけど、なんとか間に合った。
+    source: authored
+    hints:
+      ja: お客様の森課長と小林さんに、作っている予約の画面を、動かして見せます。予定より早くなりましたが、準備ができました。
+      note: 「デモ」＝実際に動かして見せること。「なんとか」＝大変だったけれど、どうにか。「間に合う」＝決まった時までにできる。
+      en: Wednesday, just before one. I've connected my laptop to the big screen in the meeting room. Today I show Mori-kachō and Kobayashi-san a demo of the booking screen. It came a week earlier than planned, but I've somehow made it in time.
+    teach: { words: [デモ, 間に合う] }
+    next: tanaka_calm
+
+  tanaka_calm:
+    type: line
+    speaker: tanaka
+    text: 緊張してる？ 大丈夫。いつもテスト環境で動かしているとおりに、見せるだけだよ。
+    source: authored
+    hints:
+      ja: 田中先輩は、むずかしく考えなくていい、いつもと同じように見せればいい、と言っています。
+      note: 「〜だけだよ」＝それ一つしかない、ほかに何もしなくていい（気持ちを楽にする言い方）。「〜とおりに」＝〜と同じように。
+      en: Nervous? It's fine. All you have to do is show it the way you always run it in the test environment.
+    teach: { words: [緊張], grammar: [g-dake-da] }
+    next: kobayashi_hello
+
+  kobayashi_hello:
+    type: line
+    speaker: client
+    text: 本日は、お時間をいただきありがとうございます。森と二人で、楽しみにしてまいりました。
+    source: authored
+    hints:
+      ja: 一時に、小林さんと森課長が来ました。今日のデモを楽しみにしていた、と言っています。
+      note: 「本日」＝今日（ていねいな言葉）。「まいりました」＝来ました、の謙譲語。社外の人には、自分の上司を「森」と呼びます。
+      en: Thank you for your time today. Mori and I have been looking forward to this.
+    teach: { words: [本日] }
+    next: mori_ready
+
+  mori_ready:
+    type: line
+    speaker: mori
+    text: では、さっそく見せていただけますか。
+    source: authored
+    hints:
+      ja: 森課長は、すぐにデモを見たいと言っています。
+      note: 「さっそく」＝すぐに、待たないで。「見せていただけますか」＝見せてもらえますか、のていねいな言い方。
+      en: Well then, could you show us right away?
+    teach: { words: [さっそく] }
+    next: ready_choice
+
+  # Both fine; both use ところです (review): ている＋ところ (in the middle of it), た＋ところ (just done).
+  ready_choice:
+    type: choice
+    text: 今、ちょうど画面を映している。
+    source: authored
+    hints:
+      ja: 準備がどこまでできたか、ていねいに答えましょう。どちらでも大丈夫です。
+      note: 「映しているところです」＝今、映している最中です。「準備ができたところです」＝ちょうど今、準備が終わりました。「映す」＝画面に出す。
+      en: I'm just putting it up on the screen now.
+    teach: { words: [映す], grammar: [g-tokoro-desu] }
+    options:
+      - { text: はい。今、画面を映しているところです。少々お待ちください。, en: "Yes. I'm putting it on the screen right now. One moment, please.", next: demo_top }
+      - { text: はい。ちょうど準備ができたところです。では、始めさせていただきます。, en: "Yes. I've just finished getting ready. Let me begin.", next: demo_top }
+
+  demo_top:
+    type: line
+    text: 最初の画面は、カレンダーだ。三十分ごとに予約の枠があって、定休日の水曜日は灰色になっている。時間を一つ選ぶと、入力の画面が出る。名前と電話番号、それからメールアドレス。メールアドレスは、なくても予約できる。
+    source: authored
+    hints:
+      ja: カレンダーに、三十分ずつ予約できる時間が並んでいます。時間を選んだら、名前と電話番号を書きます。メールアドレスは書かなくてもいいです。
+      note: 「〜ごとに」＝〜ずつ、〜のたびに。「枠」＝予約できる一つ一つの時間（決まった場所）。「灰色」＝グレー。「入力」＝パソコンやスマホに文字を入れること。
+      en: "The first screen is a calendar. There's a booking slot every thirty minutes, and Wednesdays, the closing day, are grey. Choose a time and the entry screen appears: name and phone number, and then an email address. You can book without an email address."
+    teach: { words: [枠, 灰色, 入力] }
+    next: tanaka_color
+
+  tanaka_color:
+    type: line
+    speaker: tanaka
+    text: 色はまだ仮ですが、御社の緑をいただいていますので、あとは色を変えるだけです。
+    source: authored
+    hints:
+      ja: 今の色は、本当の色ではありません。大川商事の緑の色をもらったので、残っているのは色を変えることだけです。
+      note: 「仮」＝本当に決まる前の、とりあえずのもの。「御社」＝相手の会社のていねいな言い方（話す時）。「あとは〜だけです」＝残っていることは、それ一つです。
+      en: The colours are only provisional for now, but we've received your company's green, so all that's left is to change the colours.
+    teach: { words: [仮, 御社], grammar: [g-dake-da] }
+    next: mori_q
+
+  mori_q:
+    type: line
+    speaker: mori
+    text: なるほど。お客様は、この画面で何をすればいいんですか。
+    source: authored
+    hints:
+      ja: 森課長は、お客様がこの画面ですることを聞いています。
+      note: 「なるほど」＝わかりました、そうですね（相手の話に納得した時）。「何をすればいいんですか」＝何をしなければならないですか。
+      en: I see. And what do customers have to do on this screen?
+    teach: { words: [なるほど] }
+    next: dake_q
+
+  # The だけでいい target, also だけです (the same note) and ただ／お名前とお電話番号, with 入れる／入力する, and the
+  # politer 入れていただく. A correct answer without だけ (〜ればいいです／入れてください) branches to dake_plain, where
+  # 田中先輩 models だけでいい. A bare 名前と電話番号です names nothing to do and is in no list; plain だけ／だけだ／だけでいい
+  # (casual, to a client) are in no list either.
+  dake_q:
+    type: input
+    text: 簡単だと伝えよう。お客様がするのは、名前と電話番号を入れることだけだ。
+    source: authored
+    hints:
+      ja: 「名前と電話番号を入れるだけでいいです」と答えましょう。
+      note: 「〜だけでいい」＝それ一つで十分で、ほかのことはしなくていい。動詞の辞書形につけます（入れる＋だけでいい）。
+      en: I'll tell him it's simple. All customers do is enter their name and phone number.
+    accept:
+      - prefix: ['', お客様は, お客様は、, 時間を選んで、, 時間を選んだら、, お客様は時間を選んで、, ただ, お客様は、ただ]
+        core: [名前と電話番号を入れるだけでいいです, 名前と電話番号を入力するだけでいいです, お名前とお電話番号を入れるだけでいいです,
+          お名前とお電話番号を入力するだけでいいです, 名前と電話番号を入れていただくだけでいいです, お名前とお電話番号を入力していただくだけでいいです,
+          お名前とお電話番号を入れていただくだけでいいです, 名前と電話番号を入力していただくだけでいいです, 名前と電話番号を入れるだけです,
+          名前と電話番号を入力するだけです, お名前とお電話番号を入れるだけです, お名前とお電話番号を入力するだけです, お名前とお電話番号を入力していただくだけです,
+          名前と電話番号を入れていただくだけです, 名前と電話番号を入れるだけでいいんです, 名前と電話番号を入力するだけでいいんです,
+          名前と電話番号を入れるだけで大丈夫です, 名前と電話番号を入力するだけで大丈夫です, お名前とお電話番号を入力するだけで大丈夫です,
+          名前と電話番号を書くだけでいいです, 名前と電話番号だけでいいです, お名前とお電話番号だけでいいです, 名前と電話番号だけです,
+          電話番号と名前を入れるだけでいいです, 電話番号と名前を入力するだけでいいです, 名前と電話番号を入れるだけでよろしいです,
+          名前と電話番号を入力するだけでけっこうです, お名前とお電話番号を入力していただくだけで結構です]
+    next: mori_easy
+    branches:
+      - accept:
+          - prefix: ['', お客様は, お客様は、, 時間を選んで、, 時間を選んだら、]
+            core: [名前と電話番号を入れればいいです, 名前と電話番号を入力すればいいです, お名前とお電話番号を入力すればいいです,
+              名前と電話番号を入れてください, 名前と電話番号を入力してください, 名前と電話番号を入れていただきます, お名前とお電話番号を入力していただきます,
+              名前と電話番号を入力していただければいいです, 名前と電話番号を入れます, 名前と電話番号を入力します, 名前と電話番号を書きます,
+              名前と電話番号を入れればいいんです, 名前と電話番号を入れたらいいです, 名前と電話番号を入力したら終わりです, 名前と電話番号を入力すれば予約できます,
+              名前と電話番号を入力していただきます, 名前と電話番号を入れたらいいんです, 名前と電話番号を入力したらいいです]
+        next: dake_plain
+
+  dake_plain:
+    type: line
+    speaker: tanaka
+    text: はい。お客様は、名前と電話番号を入れるだけでいいんです。メールアドレスは、なくても大丈夫です。
+    source: authored
+    hints:
+      ja: 田中先輩が、お客様がすることは名前と電話番号を入れることだけだ、ともう一度説明しました。
+      note: 「〜だけでいい」＝それだけで十分です。「なくても大丈夫」＝なくても問題ありません。
+      en: That's right. Customers only need to enter their name and phone number. They don't need an email address.
+    teach: { grammar: [g-dake-da] }
+    next: mori_easy
+
+  mori_easy:
+    type: line
+    speaker: mori
+    text: それだけでいいんですね。これなら、年配のお客様にも簡単ですね。
+    source: authored
+    hints:
+      ja: 森課長は、名前と電話番号だけなら、年を取ったお客様にもやさしい、と喜んでいます。
+      note: 「それだけでいい」＝それで十分、ほかには何もいらない。「年配」＝年を取った人（ていねいな言い方）。「これなら」＝これだったら。
+      en: That's all they need? Then even our older customers will find it easy.
+    teach: { words: [年配], grammar: [g-dake-da] }
+    next: booking
+
+  booking:
+    type: line
+    text: 小林さんのメールアドレスで、テストの予約を入れてみた。すぐに、小林さんのスマホに確認のメールが届いた。満席の時間を選ぶと、ほかの空いている時間が出る。小林さんが「スマホでも見やすいですね」とうなずいた。
+    source: authored
+    hints:
+      ja: ためしに予約をすると、小林さんのスマホにメールが来ました。いっぱいの時間を選ぶと、空いている時間を教えてくれます。
+      note: 「満席」＝席が全部うまっていること。「空いている」＝まだ使える、だれも入っていない。「うなずく」＝「はい」という意味で頭を下に動かす。
+      en: I put in a test booking with Kobayashi-san's email address. The confirmation mail arrived on his phone at once. Choose a fully booked time and the free times appear. Kobayashi-san nodded. "It's easy to read on a phone, too."
+    teach: { words: [満席] }
+    next: mori_holiday
+
+  mori_holiday:
+    type: line
+    speaker: mori
+    text: いいですね。ところで、祝日の予約はどうでしょうか。
+    source: authored
+    hints:
+      ja: 森課長は、祝日の予約がどうなっているか、ていねいに聞いています。
+      note: 「Nはどうでしょうか」＝Nはどうなっていますか、のていねいな聞き方。「ところで」＝話を変える時の言葉。
+      en: Very nice. By the way, how about bookings on public holidays?
+    teach: { grammar: [g-wa-dou-deshou-ka] }
+    next: holiday_show
+
+  holiday_show:
+    type: line
+    text: 二月十一日、建国記念の日を開いてみせた。一月に小林さんから聞いたとおり、祝日も、いつもと同じ十時から六時まで予約できるようになっている。
+    source: authored
+    hints:
+      ja: 祝日の二月十一日を見せました。祝日も、ふつうの日と同じ時間に予約できます。
+      note: 「建国記念の日」＝二月十一日の祝日。「〜てみせる」＝人に見えるように、してあげる。「〜ようになっている」＝そういうしくみに作ってある。
+      en: I open 11 February, National Foundation Day. As Kobayashi-san told us in January, holidays can be booked from ten to six, the same as usual.
+    next: mori_request
+
+  mori_request:
+    type: line
+    speaker: mori
+    text: ああ、それなんですが……。実は、祝日は、ショールームを十一時から五時までにしているんです。こちらからお伝えしていなかったようで、申し訳ない。祝日だけ、その時間にしていただけますか。
+    source: authored
+    hints:
+      ja: 祝日は、ショールームが開いている時間が短くて、十一時から五時までです。森課長は、前に伝えていなかったことをあやまって、祝日だけ時間を変えてほしいと言っています。
+      note: 「実は」＝本当のことを言うと。「申し訳ない」＝すみません（目上の人が使う、少し短い言い方）。「祝日だけ」＝祝日の時だけ。
+      en: Ah, about that... Actually, on holidays the showroom is open from eleven to five. It seems we never told you, I'm sorry. Could you set holidays alone to those hours?
+    teach: { words: [ショールーム] }
+    next: reply
+
+  # Option 3 is the etiquette slip (its en is literal).
+  reply:
+    type: choice
+    text: 変更のお願いだ。どう答えよう？
+    source: authored
+    hints:
+      ja: お客様から、変えてほしいと言われました。ていねいに受けましょう。
+      note: 「変更」＝変えること。「承知いたしました」＝わかりました、のとてもていねいな言い方。「よろしいでしょうか」＝いいですか、のていねいな言い方。
+      en: A change request. How should I answer?
+    teach: { words: [変更] }
+    options:
+      - { text: 承知いたしました。祝日は、十一時から五時までに変更いたします。, en: "Certainly. We'll change holidays to eleven to five.", next: tanaka_fix }
+      - { text: かしこまりました。祝日だけ、予約の時間を変えればよろしいでしょうか。, en: "Of course. So it's only the booking hours on holidays that should change?", next: tanaka_fix }
+      - text: でも、それはご要望に書いてありませんでしたよね。
+        en: "But that wasn't in your requirements, was it?"
+        next: reply_again
+        etiquette:
+          ja: 打ち合わせの席で、お客様に「要望に書いてありませんでした」と言うと、相手のせいにしているように聞こえることがあります。変更のお願いは、まず「承知いたしました」と受けて、細かいこと（時間や費用など）は、あとで落ち着いて相談することが多いです。
+          en: Telling a client in the meeting "that wasn't in your requirements" can sound as if you're blaming them. A change request is usually accepted first (承知いたしました), and the details, such as time or cost, are discussed calmly afterwards.
+
+  # After the slip: only the two polite answers.
+  reply_again:
+    type: choice
+    text: ……森課長が、少し困った顔をした。言い方を変えよう。
+    source: authored
+    hints:
+      ja: お客様のせいにするような言い方でした。ていねいに、お願いを受けましょう。
+      note: 「困った顔」＝どうしたらいいか、わからない顔。「言い方を変える」＝別の言葉で言う。
+      en: "...Mori-kachō looks a little uncomfortable. I'll put it another way."
+    options:
+      - { text: 失礼いたしました。承知いたしました。祝日は、十一時から五時までに変更いたします。, en: "I beg your pardon. Certainly. We'll change holidays to eleven to five.", next: tanaka_fix }
+      - { text: 失礼いたしました。祝日だけ、予約の時間を変えればよろしいでしょうか。, en: "I beg your pardon. So it's only the booking hours on holidays that should change?", next: tanaka_fix }
+
+  tanaka_fix:
+    type: line
+    speaker: tanaka
+    text: はい、祝日の時間は、設定を一つ変えるだけですから、すぐにできます。
+    source: authored
+    hints:
+      ja: 田中先輩は、祝日の時間を変えるのは簡単で、すぐにできると言っています。
+      note: 「設定」＝機械やソフトの決まり（時間や数など）を決めておくこと。「〜だけですから」＝それ一つしかしないので（簡単です）。
+      en: Yes, the holiday hours are just one setting to change, so we can do it right away.
+    teach: { words: [設定], grammar: [g-dake-da] }
+    next: kobayashi_when
+
+  kobayashi_when:
+    type: line
+    speaker: client
+    text: ありがとうございます。直りましたら、こちらでも確認したいのですが……。
+    source: authored
+    hints:
+      ja: 小林さんは、直ったあとで、自分でも確認したいと言っています。いつがいいか、聞きたいようです。
+      note: 「直りましたら」＝直ったら、のていねいな言い方。「〜たいのですが……」＝最後まで言わないで、やわらかくお願いする言い方。
+      en: Thank you. Once it's fixed, we'd like to check it on our side too...
+    next: when_q
+
+  # The Nはどうでしょうか target: 金曜日はどうでしょうか, with いかが, 今週の／二十二日の, 午前中, and a lead-in (木曜日までに
+  # 直しますので、). The plain 金曜日はどうですか／いかがですか is not wrong to a client and is accepted too. Another day
+  # (木曜日, 明日, 来週, 月曜日) is a realistic reply the scene does not forbid: it branches to when_other, where 小林さん
+  # asks for Friday (森課長 is free then). A bare 金曜日 (no question) is in no list.
+  when_q:
+    type: input
+    text: 木曜日までには直せる。小林さんの確認は、金曜日にしてもらうのがいい。ていねいに聞こう。
+    source: authored
+    hints:
+      ja: 「金曜日はどうでしょうか」と聞きましょう。
+      note: 「Nはどうでしょうか」＝Nはどうですか、のていねいな言い方。日にちを提案する時に使います。もっとていねいに言う時は「いかがでしょうか」。
+      en: I can fix it by Thursday. It would be best for Kobayashi-san to check it on Friday. I'll ask politely.
+    accept:
+      - prefix: ['', では、, それでは、, 木曜日までに直しますので、, 木曜日までに直しておきますので、, ご確認は, 小林さんのご確認は, 確認は, 木曜日までに直しますので、ご確認は]
+        core: [金曜日はどうでしょうか, 金曜日はいかがでしょうか, 金曜日でどうでしょうか, 金曜日でいかがでしょうか, 今週の金曜日はどうでしょうか,
+          今週の金曜日はいかがでしょうか, 金曜日の午前中はどうでしょうか, 金曜日の午前中はいかがでしょうか, 二十二日の金曜日はどうでしょうか,
+          二十二日の金曜日はいかがでしょうか, 二十二日はどうでしょうか, 二十二日はいかがでしょうか, 金曜日はいかがですか, 金曜日はどうですか,
+          金曜日でよろしいでしょうか, 金曜日はご都合いかがでしょうか, 金曜日のご都合はいかがでしょうか, 金曜日のご都合はどうでしょうか,
+          金曜日の午後はどうでしょうか, 金曜日の午後はいかがでしょうか, 金曜日の朝はいかがでしょうか, 金曜はどうでしょうか, 金曜はいかがでしょうか,
+          金曜日にご確認いただけますでしょうか, 金曜日にご確認いただけますか, 金曜日にお願いできますでしょうか, 金曜日にお願いできますか, 金曜日はどうでしょう, 金曜日はいかがでしょう]
+    next: kobayashi_fri
+    branches:
+      - accept:
+          - prefix: ['', では、, それでは、, ご確認は, 確認は]
+            core: [木曜日はどうでしょうか, 木曜日はいかがでしょうか, 明日はどうでしょうか, 明日はいかがでしょうか, 来週はどうでしょうか,
+              来週はいかがでしょうか, 来週の月曜日はどうでしょうか, 来週の月曜日はいかがでしょうか, 月曜日はどうでしょうか, 月曜日はいかがでしょうか,
+              来週の火曜日はどうでしょうか, 来週の火曜日はいかがでしょうか, 木曜日の午後はどうでしょうか, 木曜日の夕方はいかがでしょうか,
+              木曜日はどうですか, 来週はどうですか, 月曜日はどうですか]
+        next: when_other
+
+  when_other:
+    type: line
+    speaker: client
+    text: ありがとうございます。ただ、森が金曜日なら一緒に見られると申しておりまして……。金曜日の午前中はどうでしょうか。
+    source: authored
+    hints:
+      ja: 小林さんは、森課長も一緒に見られる金曜日の午前中がいい、と提案しています。
+      note: 「申しておりまして」＝言っていて、の謙譲語（自分の会社の人のことを、社外の人に言う時）。「Nはどうでしょうか」＝ていねいな提案。
+      en: Thank you. Only, Mori says he could look at it with me on Friday... How would Friday morning be?
+    teach: { grammar: [g-wa-dou-deshou-ka] }
+    next: kobayashi_fri
+
+  kobayashi_fri:
+    type: line
+    speaker: client
+    text: 金曜日ですね。では、金曜日の午前中に、テスト環境で確認いたします。
+    source: authored
+    hints:
+      ja: 小林さんは、金曜日の午前中に確認すると言いました。
+      note: 「午前中」＝朝から昼の十二時までの間。「確認いたします」＝確認します、の謙譲語。
+      en: Friday, then. I'll check it in the test environment on Friday morning.
+    teach: { words: [午前中] }
+    next: mori_close
+
+  mori_close:
+    type: line
+    speaker: mori
+    text: 今日はありがとうございました。思っていたより、ずっと使いやすいです。これなら、三月の新商品の発表に間に合いそうですね。
+    source: authored
+    hints:
+      ja: 森課長は、予約の画面がとても使いやすいと喜んでいます。三月の発表に間に合いそうだ、と言っています。
+      note: 「思っていたより」＝考えていたよりも。「ずっと」＝とても（比べる時）。「〜そうですね」＝そうなると思います。
+      en: Thank you very much for today. It's far easier to use than I'd expected. At this rate it looks as if it'll be ready in time for our new product launch in March.
+    next: bucho_close
+
+  bucho_close:
+    type: line
+    speaker: yamamoto
+    text: ありがとうございます。それでは、祝日の時間を直して、金曜日に小林様にご確認いただくことにいたしましょう。
+    source: authored
+    hints:
+      ja: 部長は、今日決まったことをまとめました。祝日の時間を直して、金曜日に小林さんが確認します。
+      note: 「〜ことにする」＝みんなで、こうしようと決める。「ご確認いただく」＝確認してもらう、の謙譲語。
+      en: Thank you. Then we'll fix the holiday hours and have Mr Kobayashi check it on Friday.
+    teach: { grammar: [g-koto-ni-suru] }
+    next: after
+
+  after:
+    type: line
+    text: エレベーターの前で、二人を見送った。ドアが閉まると、肩の力が抜けた。田中先輩が「お疲れ様！ うまくいったね」と笑った。
+    source: authored
+    hints:
+      ja: お客様が帰りました。緊張がなくなって、楽になりました。田中先輩が、デモが成功したと喜んでいます。
+      note: 「見送る」＝帰る人と一緒に出口まで行って、別れる。「肩の力が抜ける」＝緊張がなくなって、楽になる。
+      en: I saw the two of them off at the lift. When the doors closed, the tension went out of my shoulders. Tanaka-san smiled. "Good work! That went well."
+    teach: { words: [見送る] }
+    next: after_choice
+
+  # Both fine.
+  after_choice:
+    type: choice
+    text: 何て言おう？
+    source: authored
+    hints:
+      ja: 田中先輩に返事をしましょう。どちらでも大丈夫です。
+      note: 「〜のおかげです」＝〜が助けてくれたから、いい結果になりました。「〜ばよかった」＝しなかったことを、少し残念に思う言い方。
+      en: What should I say?
+    options:
+      - { text: 田中さんのおかげです。ありがとうございました。, en: "It's thanks to you, Tanaka-san. Thank you.", next: tanaka_end }
+      - { text: 祝日の時間のこと、一月に聞いておけばよかったです。, en: "I wish I'd asked about the holiday hours back in January.", next: tanaka_end }
+
+  tanaka_end:
+    type: line
+    speaker: tanaka
+    text: ううん。祝日のことを一月に聞いておいたから、今日の変更も設定だけで済んだんだよ。いいデモだった。
+    source: authored
+    hints:
+      ja: 一月に祝日のことを聞いておいたので、今日の変更は簡単だった、と田中先輩がほめています。
+      note: 「〜で済む」＝それだけで終わる、大変なことにならない。「聞いておいた」＝前もって聞いた（〜ておく）。
+      en: No, no. Because you asked about holidays in January, today's change only needed a setting. It was a good demo.
+    teach: { words: [済む] }
+    next: close
+
+  close:
+    type: line
+    style: document
+    text: |-
+      祝日：十一時〜五時（木曜日までに直す）
+      金曜日の午前中：小林さんが確認
+    source: authored
+    hints:
+      ja: 席に戻って、手帳に今日決まったことを書きました。
+      note: 「〜まで」「〜までに」：「までに」は、その時より前に一回すること（木曜日までに直す）。
+      en: "Holidays: 11:00–17:00 (fix by Thursday). Friday morning: Kobayashi-san checks."
+    next: done
+
+  done:
+    type: end
