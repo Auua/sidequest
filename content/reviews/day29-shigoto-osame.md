@@ -21,3 +21,13 @@ Written by the implementer (Claude, agent G), 2026-12-23. All lines `source: aut
 ## Decisions
 
 (controller's language review)
+
+## Controller language review (Claude, 2026-12-23; no Gemini)
+
+Read every line, option, accept grid and hint. Keigo is right throughout: でございます／さようでございますか, お～ください (お待ち・お伝え・お迎え・お過ごし), ご＋漢語 (ご挨拶・ご連絡・ご指導・ご協力), よろしいでしょうか; the uchi/soto slip (山本部長…いらっしゃいます → 山本は) is a good `_again`-style lesson. Accept grids cover the natural replies (probes 241/241).
+
+**Decisions:**
+- buchou_reply: 部長 now says he saw the memo before 「来年もよろしく、と言っていたんだね」, so the line also fits a player who only said it was a year-end call. Applied.
+- nakamura: she spoke polite Japanese to the player on day 18; her line is now polite (毎日巻いています／寒くないんです, 皆さんにもらった). Applied.
+- Accepted without branching: 少々お待ちください as the first reply, a bare 失礼いたします, お先に失礼します to 部長: all correct things to say there. Kept.
+- New canon names 青葉システム (her company) and 大川商事 (client): kept.
