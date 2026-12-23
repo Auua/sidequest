@@ -11,3 +11,7 @@ Written by the implementer (Claude, Opus, agent E), 2026-12-23. No Gemini in Bui
 - Probe (real JMdict, /tmp/sidequest-day47-dondo, f-m): 42/42 after one round (added うれしい prefixes). Rejected on purpose: はい, いいえ, ごちそうさまでした, おいしいです, お餅をください, こんばんは, すみません, いいです (ambiguous), ありがとう (too casual to the older neighbour, as in day27-sato-mochi).
 - validate warnings kept: しめ飾り (authored gloss), お気 (お気をつけください; reading right, not taught).
 - Length: 25 nodes; 27 teach words in the quest, 25 on a path with the おみくじ line (offer_insist adds 遠慮 on the decline path).
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. New canon kept: a small しめ飾り on her door at the year end. Set `review: ai-checked`.

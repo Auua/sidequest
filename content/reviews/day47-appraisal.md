@@ -12,3 +12,8 @@ Written by the implementer (Claude, Opus, agent E), 2026-12-23. No Gemini in Bui
 - Relay accepts: 部長が／'' × (time × object × verb, both orders) × ように言っていました／ようにと／ように言っています／ようにって／ように言いました; 部長から × とのことです／言われました; 部長に × 言われました／頼まれました; quotes with 部長 (〜てくださいと言っていました, 〜てほしいそうです); the same plus 無理はしないようにとも言っていました. About 2,300 answers in the node. A bare request without 部長 (〜ておいてください) branches to relay_plain, where 鈴木さん asks 部長からですか.
 - validate warnings kept: 一月十五日 (merged date), 指導係 (merged, gloss).
 - Length: 29 nodes; 25 teach words in the quest, 23 per path (one goal line each).
+
+## Claude review (2026-12-23)
+
+- `buchou_young`: the joke now reads 「……でも、去年の朝会は長かったから、まだ直っていなかったみたいだね。」 (the old 「そのせいかな」 did not follow from the advice); hints follow.
+Set `review: ai-checked`.
