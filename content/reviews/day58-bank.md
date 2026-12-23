@@ -20,3 +20,8 @@ Written by the implementer (Claude, agent C), 2026-12-24. All lines `source: aut
 ## Decisions
 
 (controller's language review)
+
+## Claude review (2026-12-24)
+
+- `staff_card`: 「印鑑とマイナンバーカードはございますが」 → 「…はお持ちですが」 (ございます is humble/polite for the speaker's side; the customer's things take お持ちです).
+Set `review: ai-checked`.
