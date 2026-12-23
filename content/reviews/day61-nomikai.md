@@ -16,3 +16,8 @@ No Gemini in Build 9 (Anna): the controller does the language review and records
 - Etiquette: drinking before the 乾杯 at work drinks (hedged); drinks_again offers the two good options.
 - Pins/readings: 生 s7 (draught beer, as day 41), 通る s8 "to pass (a test); to be approved", 以上 s5 "that's all", おかげ s2, ごまかす s3 "to dodge" (f-m variant only: the f-f／m-f／m-m "matches no word" warning is expected), 真っ青 s2 "white as a sheet", 会計 s2 "bill", ずつ 2006560; 行った いった (base 行く; read おこなった), 一人／二人 ひとり／ふたり.
 - 29 nodes, 23 words (f-f／m-f／m-m 22: no ごまかす). Probes 57/57 in /tmp/sidequest-day61-nomikai.
+
+## Claude review (2026-12-24)
+
+- `suzuki_review`: 修正 → コード, to match day59-kohai-thanks (his first solo code passed review first time).
+Set `review: ai-checked`.

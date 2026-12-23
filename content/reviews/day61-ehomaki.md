@@ -15,3 +15,7 @@ No Gemini in Build 9 (Anna): the controller does the language review and records
 - f-m: one extra wish option (ハルトと、ずっと仲良くいられますように); other profiles get three.
 - Pins/readings: 迎える s4 "to reach (a certain time)", 控え s3 "duplicate, copy, stub", 定番 ていばん (not じょうばん), 生もの 1379440; readings 一人 ひとり, 三日 みっか, 水 すい (（水） = 水曜日), merged dates 二月三日／二月一日 and clock times 十一時／十九時.
 - 22 nodes, 22 words. Probes 85/86 in /tmp/sidequest-day61-ehomaki; the one miss is 取って置いて下さいませんか (置く in kanji as a helper verb is not credited by the engine; rare spelling, not added).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`. Move "last autumn" matches day58 city-hall/bank.
