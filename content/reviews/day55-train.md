@@ -15,6 +15,6 @@ Written by the implementer (Claude, agent F), 2026-12-23. One Tatoeba line (cond
 - 母's f-m mama_reply echoes day35-goodbye's teasing about "the person on the phone on New Year's night". Her call has no errand ("急ぎの用事じゃない"), so nothing is left open for day 56.
 - Pins: 向かう s2 (head towards), 抜ける s8 (go through), しばらく s2 (for a while), すげえ gloss (f-m only; the pin warns on other profiles). Merged readings: place names, times, 三号車, 十二番, 四番線, 二両, 指定席, 一人旅.
 - Probes (real JMdict, /tmp/sidequest-day55, not committed): 123 probes over the three inputs (seat_q 42, ask_transfer 40, mama_where 41; f-f and f-m runs), wrong ones included (どいてください, 私の席です, 何番線, 雪の中で走ってる, トンネルに入った, 川を渡ってる). 123/123 as intended on the first run after writing the lists. 川を渡ったところ is not accepted: the river was crossed on the 特急, before 北川.
-- Length: 23 nodes; 22 teach words on the alone path, 22 on f-m (振る, 並ぶ, 見合わせる replace 一人旅, 窓側).
+- Length: 23 nodes; 23 teach words on the alone path, 24 on f-m (振る, 並ぶ, 見合わせる replace 一人旅, 窓側).
 
 ## Decisions
