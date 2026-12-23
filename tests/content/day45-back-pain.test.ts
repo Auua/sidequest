@@ -88,7 +88,7 @@ describe('day45-back-pain playthrough', () => {
     if (again?.type !== 'choice') throw new Error('phone_again')
     expect(again.options.map((o) => o.text.raw)).toEqual(c.options.slice(0, 2).map((o) => o.text.raw))
     expect(again.options.some((o) => o.etiquette)).toBe(false)
-    for (const flags of [{}, { gym_member: false }]) {
+    for (const flags of [{}, { gym_member: false }] as StoryState['flags'][]) {
       const g = start('busy_reply', flags)
       walk(g, ['busy_reply', 'gym_no'])
       expect(nodeOf(g)).toBe('chair_q')
