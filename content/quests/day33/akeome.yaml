@@ -1,0 +1,364 @@
+# Day 33, 夜 at the 実家 (Friday 1 January 2027, 元日): ハルト's New Year phone call (f-m only; a voice call, so the
+# default dialogue presentation, as day21-haruto-call). Other profiles skip this slot (romance is f-m only, ruling 5).
+# Canon before tonight: day33-osechi (おせち, 陽太くん and さくらちゃん, their お年玉) and day33-hatsumode (陽太くん's 大吉
+#   bought with his お年玉; her 吉: 待ち人 来る、遅くなる; `omikuji_kept`). Day 27: they won't meet until she is back; she
+#   promised to message him when she is back. She returns on Sun 3 Jan (day28-sato-away). Day 32 (day32-yoi-otoshi):
+#   ハルト spends New Year at his own parents' home (実家); his last LINE on 大晦日 was 「明日、また連絡する」, so he calls
+#   as promised. Tonight he says he saw the 初日の出 with his 親父 and drew a fortune at the shrine near his 実家.
+# Flow: ring (九時すぎ; she goes to her old room) → greet (typed: あけましておめでとう、今年もよろしく) → haruto_greet
+#   (今年もよろしくな) → room (choice) → haruto_day (choice: おせち／初詣) → kids_q (typed: the children's names with
+#   くん／ちゃん; bare names branch to kids_plain) → kids_reply | kids_plain → yota_story (choice) → omikuji_q (typed: 吉
+#   だった) → haruto_omikuji (俺も吉: Nも; 初日の出) → machibito (choice) → machi_reply | machi_secret → kept_check
+#   (omikuji_kept true → kept_line) → back (choice: 三日に帰る; 帰ったら連絡する) → haruto_meet → bye (choice; etiquette:
+#   良いお年を after New Year) → bye_again → close (back in the 居間, 母 smiles at her: she may have heard the call; day 35
+#   has 母 tease her about 「元日の夜に電話してた人」) → end.
+# Grammar (review, no new target; the day's targets are in day33-osechi／day33-hatsumode): g-mo (haruto_greet 今年も,
+#   haruto_omikuji 俺も吉, her typed 今年も), g-chan-kun (kids_q, kids_reply, kids_plain), g-to-kaite-aru (machibito
+#   なんて書いてあった？), g-to-yomimasu is not drilled again (he knows how to read おみくじ).
+# Speech: ハルト casual male (俺, 〜な, 〜わ, 〜だろ), the player casual.
+# Etiquette point: 良いお年を is the farewell before the year ends; from 元日 on people say 今年もよろしく instead
+#   (hedged: a slip people laugh off). The slip's en is literal.
+# Relationships: partner +1 for a warm goodbye.
+# Reads: omikuji_kept. Flags set: none.
+# validate warnings kept: ハルト (the partner's name), 陽太／陽太くん (name; merged reading), LINE (らいん), お年 (良いお年を in
+#   the slip option, not a teach word).
+# Typed answers in full forms; the engine strips fillers and a final ね／よ. A bare うん is in no list.
+id: day33-akeome
+title: 夜・新年の電話
+review: unreviewed
+profiles: [f-m]
+start: ring
+readings:
+  九時: くじ
+  何: なん               # 何だった: なん
+  居間: いま
+  画面: がめん
+  陽太くん: ようたくん
+  陽太: ようた
+  お年玉: おとしだま
+  おみくじ: おみくじ
+  大吉: だいきち
+  吉: きち
+  待ち人: まちびと
+  初日の出: はつひので
+  早起き: はやおき
+  一緒: いっしょ
+  三日: みっか
+  お土産話: おみやげばなし
+  元日: がんじつ
+  親父: おやじ
+  実家: じっか
+  近所: きんじょ
+  LINE: らいん
+senses:
+  吉: { id: 2230960, sense: 1 }
+  待ち人: { id: 1769860, sense: 1 }
+  切る: { id: 1384830, sense: 4 }      # そろそろ切るわ: "to hang up (the phone)", as in day21-haruto-call
+  おみくじ: 1270440
+  戻る: { id: 1535880, sense: 2 }     # 居間に戻る: "to return, to go back"
+  お年玉: 1270580
+  お土産話: 2427920
+nodes:
+  ring:
+    type: line
+    text: 夜九時すぎ、みんなが居間でテレビを見ていると、スマホが鳴った。画面に「ハルト」と出ている。昨日、「明日、また連絡する」と言っていたとおりだ。自分の部屋に行って、電話に出た。
+    source: authored
+    hints:
+      ja: 夜、家族がテレビを見ている時に、ハルトから電話がかかってきました。大晦日に、今日また連絡すると言っていました。自分の部屋に行ってから、話します。
+      note: 「画面」＝スマホの、字や絵が出るところ。「〜とおり」＝言ったのと同じに。「電話に出る」＝かかってきた電話をとって話す。
+      en: 'A little after nine, while everyone was watching TV in the living room, my phone rang. The screen says "Haruto". Just as he said yesterday ("I''ll be in touch tomorrow"). I went to my room and answered.'
+    teach: { words: [画面] }
+    next: greet
+
+  # The New Year greeting, casual to him: あけましておめでとう alone is fine, so is 今年もよろしく after it, and the
+  # slang あけおめ／ことよろ that friends and couples use. Polite forms are correct too and are in the list.
+  greet:
+    type: input
+    speaker: partner
+    text: もしもし、俺。あけましておめでとう！
+    source: authored
+    hints:
+      ja: ハルトが新年の挨拶をしました。同じ挨拶を返しましょう。「あけましておめでとう。今年もよろしくね」
+      note: 「今年も」＝去年と同じように、今年も（Nも）。親しい人には「今年もよろしく（ね）」、若い人どうしでは「あけおめ」「ことよろ」とも言います。
+      en: Hey, it's me. Happy New Year!
+    accept:
+      - prefix: ['', もしもし、, ハルト、, もしもし、ハルト、, うん、]
+        core: [明けましておめでとう, 明けましておめでとう。今年もよろしく, 明けましておめでとう。今年もよろしくお願いします, 明けましておめでとうございます, 明けましておめでとうございます。今年もよろしくお願いします, おめでとう。今年もよろしく, 明けましておめでとう。こちらこそ今年もよろしく, あけおめ, あけおめ、ことよろ, あけおめ。今年もよろしく, 今年もよろしく, こちらこそ今年もよろしく, ことよろ]
+    next: haruto_greet
+
+  haruto_greet:
+    type: line
+    speaker: partner
+    text: 今年もよろしくな。……今、大丈夫？ 家族と一緒なんじゃない？
+    source: authored
+    hints:
+      ja: ハルトも「今年もよろしく」と言いました。家族と一緒にいるので、今話してもいいか、気にしています。
+      note: 「今年も」＝今年も、去年と同じように（Nも）。「一緒」＝同じ所にいること。「〜んじゃない？」＝〜ではないか、と思って聞く言い方。
+      en: Here's to another year. ...Is now okay? Aren't you with your family?
+    teach: { words: [一緒], grammar: [g-mo] }
+    next: room
+
+  room:
+    type: choice
+    source: authored
+    hints:
+      ja: 今、話しても大丈夫だと伝えましょう。
+      note: 「部屋」＝自分の部屋。「〜から」＝理由を言う形。
+      en: Tell him it's fine to talk now.
+    options:
+      - { text: 大丈夫。自分の部屋に来たから。, en: "It's fine. I came to my room.", next: haruto_day }
+      - { text: うん、みんなテレビ見てるから、大丈夫だよ。, en: "Yeah, everyone's watching TV, so it's fine.", next: haruto_day }
+
+  haruto_day:
+    type: choice
+    speaker: partner
+    text: よかった。そっちの元日は、どうだった？
+    source: authored
+    hints:
+      ja: 一月一日、どんなことをしたか聞いています。朝はおせちを食べて、お昼にはいとこの家族が来て、午後は初詣に行きました。
+      note: 「そっち」＝あなたのいる所。「元日」＝一月一日。
+      en: Good. How was New Year's Day over there?
+    teach: { words: [元日] }
+    options:
+      - { text: おせちを食べて、いとこの子どもたちに、お年玉をあげたよ。, en: "We had the New Year food, and I gave my cousin's kids their New Year money.", next: kids_q }
+      - { text: 朝はおせちで、午後はみんなで初詣に行ってきた。, en: "New Year food in the morning, and in the afternoon we all went to the shrine.", next: kids_q }
+
+  # Review of 名前＋くん／ちゃん: the children's names. Bare names are what their father says and are fine Japanese
+  # between adults too; they branch to kids_plain, where he repeats them with くん／ちゃん. Either order; with だよ.
+  kids_q:
+    type: input
+    speaker: partner
+    text: いとこの子どもって、小さい子だっけ？ 名前、なんていうの？
+    source: authored
+    hints:
+      ja: 健太さんの子どもは、七歳の男の子と、四歳の女の子です。名前に「くん」「ちゃん」をつけて言いましょう。「陽太くんとさくらちゃん」
+      note: 「〜っけ？」＝思い出そうとして聞く言い方。男の子は「〜くん」、女の子は「〜ちゃん」と呼ぶことが多いです。
+      en: Your cousin's kids are little, right? What are their names?
+    accept:
+      - prefix: [男の子が陽太くんで、女の子が, 七歳の陽太くんと、四歳の]
+        core: [さくらちゃん]
+      - prefix: [陽太くんとさくらちゃん, さくらちゃんと陽太くん, 陽太くんと、さくらちゃん, 七歳の陽太くんと四歳のさくらちゃん]
+        core: [だよ, です, っていうの, っていうんだ, っていうんだよ, って言うの, かわいいよ]
+      - 陽太くんとさくらちゃん
+      - さくらちゃんと陽太くん
+      - 陽太くんと、さくらちゃん
+      - 七歳の陽太くんと四歳のさくらちゃん
+    next: kids_reply
+    branches:
+      - accept:
+          - 陽太とさくら
+          - さくらと陽太
+          - prefix: [陽太とさくら, さくらと陽太, 男の子が陽太で、女の子がさくら]
+            core: [だよ, です, っていうの, っていうんだ, っていうんだよ]
+          - 男の子が陽太で、女の子がさくら
+        next: kids_plain
+
+  kids_reply:
+    type: line
+    speaker: partner
+    text: 陽太くんとさくらちゃんか。お年玉もらって、喜んでただろ？
+    source: authored
+    hints:
+      ja: ハルトは子どもたちの名前をくり返して、お年玉をもらってうれしそうだったか聞いています。
+      note: 「〜くん」「〜ちゃん」＝子どもを親しく呼ぶ言い方。「喜んでた」＝「喜んでいた」の話し言葉。「〜だろ？」＝そうだよね、と確かめる言い方（男性に多い）。
+      en: Yota and Sakura, huh. I bet they were thrilled with their New Year money?
+    teach: { grammar: [g-chan-kun] }
+    next: yota_story
+
+  kids_plain:
+    type: line
+    speaker: partner
+    text: 陽太くんと、さくらちゃんね。お年玉もらって、喜んでただろ？
+    source: authored
+    hints:
+      ja: ハルトは、子どもたちの名前に「くん」「ちゃん」をつけて言いました。お年玉をもらってうれしそうだったか聞いています。
+      note: 人の子どもの話をする時は、「陽太くん」「さくらちゃん」のように、名前に「くん」「ちゃん」をつけることが多いです。
+      en: Yota and Sakura. I bet they were thrilled with their New Year money?
+    teach: { grammar: [g-chan-kun] }
+    next: yota_story
+
+  yota_story:
+    type: choice
+    source: authored
+    hints:
+      ja: 陽太くんのことを話しましょう。お年玉でおみくじを引いて、大吉でした。
+      note: 「さっそく」＝すぐに。「大吉」＝おみくじで、いちばんいい結果。
+      en: Tell him about Yota.
+    options:
+      - { text: うん。陽太くん、そのお年玉で、さっそくおみくじを引いたの。大吉だったよ。, en: "Yeah. Yota went straight off and paid for a fortune with it. He got excellent luck.", next: omikuji_q }
+      - { text: すごく喜んでた。陽太くんなんて、おみくじで大吉を引いたんだよ。, en: "They were so happy. And Yota drew excellent luck in his fortune.", next: omikuji_q }
+
+  # Her fortune is 吉 (day33-hatsumode). Another result is against canon and is in no list; the hint names 吉.
+  omikuji_q:
+    type: input
+    speaker: partner
+    text: 大吉か、すごいな。で、そっちは？ おみくじ、何だった？
+    source: authored
+    hints:
+      ja: 自分のおみくじは「吉」でした。「吉だった」と答えましょう。
+      note: 「大吉」＝いちばんいい結果。「吉」＝いい運。「何だった？」＝何という結果だった？
+      en: Excellent luck, wow. And you? What did your fortune say?
+    teach: { words: [おみくじ, 大吉] }
+    accept:
+      - prefix: ['', 私は, 私は、, 私のは, 私のは、, うーん、, 普通の]
+        core: [吉, 吉だった, 吉だったよ, 吉です, 吉でした, 吉だったの, 吉だったんだ, 吉だよ]
+      - 大吉じゃなくて、吉だった
+      - 大吉じゃなかった。吉だった
+      - 吉。まあまあかな
+      - 吉だった。まあまあかな
+    next: haruto_omikuji
+
+  haruto_omikuji:
+    type: line
+    speaker: partner
+    text: 俺も吉！ 一緒だな。今朝、早起きして親父と初日の出を見に行って、帰りに実家の近所の神社で引いたんだ。
+    source: authored
+    hints:
+      ja: ハルトのおみくじも吉でした。朝早く起きて、お父さんと新年最初の日の出を見に行き、そのあと実家の近くの神社でおみくじを引いたそうです。
+      note: 「俺も」＝君と同じで、俺も（Nも）。「早起き」＝朝早く起きること。「親父」＝男の人が、自分の父親をくだけて言う言葉。「初日の出」＝一月一日の朝の、最初の日の出。
+      en: Mine was good luck too! Same as you. I got up early this morning and went to see the first sunrise with my dad, and drew one at the shrine near my parents' place on the way back.
+    teach: { words: [吉, 早起き, 初日の出], grammar: [g-mo] }
+    next: machibito
+
+  machibito:
+    type: choice
+    speaker: partner
+    text: 待ち人は？ なんて書いてあった？
+    source: authored
+    hints:
+      ja: おみくじの「待ち人」の所に、何と書いてあったか聞いています。「来る、遅くなる」でした。
+      note: 「待ち人」＝来るのを待っている人、会いたい人。「なんて書いてあった？」＝何と書いてあった？（〜と書いてある）
+      en: What about "the one you wait for"? What did it say?
+    teach: { words: [待ち人], grammar: [g-to-kaite-aru] }
+    options:
+      - { text: 「来る、遅くなる」って書いてあった。, en: "It said \"will come, but late.\"", next: machi_reply }
+      - { text: えー、それは内緒。, en: "Hmm, that's a secret.", next: machi_secret }
+
+  machi_reply:
+    type: line
+    speaker: partner
+    text: 遅くなる、か……。じゃあ俺、今年は待ち合わせに遅れないように気をつけるわ。
+    source: authored
+    hints:
+      ja: ハルトは、自分が「待ち人」だと思って、今年は約束の時間に遅れないようにする、と冗談を言っています。
+      note: 「待ち合わせ」＝時間と場所を決めて会うこと。「〜ないように気をつける」＝そうならないように注意する。
+      en: Late, huh... Then this year I'll make sure I'm not late when we meet.
+    teach: { words: [遅れる] }
+    effects: { relationships: { partner: 1 } }
+    next: kept_check
+
+  machi_secret:
+    type: line
+    speaker: partner
+    text: 内緒か。気になるなあ。……まあ、いいことが書いてあったなら、いいけど。
+    source: authored
+    hints:
+      ja: ハルトは、教えてもらえなかったので、知りたくて気になっています。でも、いいことならそれでいい、と言っています。
+      note: 「内緒」＝人に言わないこと、秘密。「気になる」＝知りたくて、心に残る。
+      en: A secret, huh. Now I'm curious... Well, as long as it said something good.
+    teach: { words: [内緒] }
+    next: kept_check
+
+  # omikuji_kept (day33-hatsumode): true → she has it in her wallet; false or unset → no line.
+  kept_check:
+    type: branch
+    if: { flag: omikuji_kept, equals: true }
+    then: kept_line
+    else: back
+
+  kept_line:
+    type: line
+    text: 財布を開けてみた。小さくたたんだおみくじが、ちゃんと入っている。
+    source: authored
+    hints:
+      ja: 神社で持って帰ったおみくじは、財布の中にあります。
+      note: 「たたむ」＝折って小さくする。「ちゃんと」＝しっかり、まちがいなく。
+      en: I opened my wallet. The fortune slip is in there, folded small.
+    next: back
+
+  back:
+    type: choice
+    speaker: partner
+    text: 帰ってくるのは、三日だっけ？
+    source: authored
+    hints:
+      ja: いつ帰るか、確かめています。一月三日に帰ります。
+      note: 「三日」＝その月の三番目の日（みっか）。「〜だっけ？」＝思い出そうとして確かめる言い方。
+      en: You're coming back on the third, right?
+    teach: { words: [三日] }
+    options:
+      - { text: うん、三日。帰ったら、連絡するね。, en: "Yeah, the third. I'll message you when I'm back.", next: haruto_meet }
+      - { text: そう、三日の日曜日。着いたら、LINEするね。, en: "Right, Sunday the third. I'll LINE you when I get in.", next: haruto_meet }
+
+  haruto_meet:
+    type: line
+    speaker: partner
+    text: おう、待ってる。帰ってきたら、また会おうな。お土産話、楽しみにしてるから。
+    source: authored
+    hints:
+      ja: ハルトは連絡を待っています。帰ってきたら会って、実家での話を聞くのを楽しみにしています。
+      note: 「お土産話」＝旅行や帰省から帰った人が話す、向こうでの話。「楽しみにしてる」＝「楽しみにしている」の話し言葉。
+      en: Okay, I'll be waiting. Let's meet once you're back. I'm looking forward to hearing all about it.
+    teach: { words: [お土産話] }
+    next: bye
+
+  # Option 3 is the etiquette slip (良いお年を on New Year's Day). Its en is literal.
+  bye:
+    type: choice
+    speaker: partner
+    text: じゃあ、そろそろ切るわ。家族と、ゆっくりしてな。
+    source: authored
+    hints:
+      ja: ハルトは電話を終わろうとしています。お礼と、最後の挨拶を言いましょう。
+      note: 「切る」＝ここでは、電話を終える。「ゆっくりする」＝のんびり過ごす。
+      en: Well, I'll hang up soon. Have a relaxing time with your family.
+    teach: { words: [切る] }
+    options:
+      - text: 電話ありがとう。今年もよろしくね。おやすみ。
+        en: Thanks for calling. Here's to this year. Good night.
+        next: close
+        effects: { relationships: { partner: 1 } }
+      - text: うん、ありがとう。ハルトも、ゆっくりしてね。おやすみ。
+        en: Yeah, thanks. You have a relaxing time too. Good night.
+        next: close
+        effects: { relationships: { partner: 1 } }
+      - text: うん、ありがとう。じゃあ、良いお年を！
+        en: Yeah, thanks. Well, have a good new year!
+        next: bye_again
+        etiquette:
+          ja: 「良いお年を」は、年が明ける前（十二月の終わりごろ）に言う別れの挨拶です。新しい年になってからは、「今年もよろしく（お願いします）」などと言うのが普通です（親しい人なら、笑ってくれるでしょう）。
+          en: 良いお年を is the farewell you say before the year ends (late December). Once the new year has begun, people usually say 今年もよろしく（お願いします） instead (someone close will probably just laugh).
+
+  # After the slip: only the two good goodbyes.
+  bye_again:
+    type: choice
+    speaker: partner
+    text: はは、もう年は明けたぞ。
+    source: authored
+    hints:
+      ja: もう新しい年になっているので、ちがう挨拶で電話を終えましょう。
+      note: 「年が明ける」＝新しい年になる。新年には「今年もよろしく」と言います。
+      en: Ha, the new year's already here.
+    options:
+      - text: あ、そうだった。電話ありがとう。今年もよろしくね。おやすみ。
+        en: Oh, right. Thanks for calling. Here's to this year. Good night.
+        next: close
+        effects: { relationships: { partner: 1 } }
+      - text: あ、そうだった。ハルトも、ゆっくりしてね。おやすみ。
+        en: Oh, right. You have a relaxing time too. Good night.
+        next: close
+        effects: { relationships: { partner: 1 } }
+
+  close:
+    type: line
+    text: 電話を切って居間に戻ると、お母さんがこっちを見て、にこにこしている。……電話の声、聞こえてたのかな。
+    source: authored
+    hints:
+      ja: 電話を終えて家族のいる部屋に戻ると、お母さんがうれしそうに、こちらを見ています。話していた声が、聞こえていたのかもしれません。
+      note: 「戻る」＝前にいた所へ帰る。「にこにこ」＝うれしそうに笑う様子。「聞こえてた」＝「聞こえていた」の話し言葉。「〜のかな」＝自分に問いかける言い方。
+      en: When I hung up and went back to the living room, Mum looked over at me, all smiles. ...Could she hear me on the phone?
+    teach: { words: [戻る, 聞こえる] }
+    next: done
+
+  done:
+    type: end
