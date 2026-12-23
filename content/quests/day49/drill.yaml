@@ -1,0 +1,363 @@
+# Day 49, 朝 at 中央公園 (Sunday 17 January 2027): the town's disaster drill (町の防災訓練; the day-49 news covers it).
+#   An away place from the station (`park`). All profiles (C D T). Plan ruling 7: 119 is fire and ambulance, 110 the
+#   police; the 非常持ち出し袋 she put together after the day-8 earthquake.
+# Canon before today: day8-earthquake (the quake at 5時; 山口さん downstairs, polite with soft endings; the bag from her
+#   move held two bottles of water and a torch with flat batteries; she planned to buy batteries and the rest on the
+#   way home and finish the bag that night). 中央公園 (week 3 market; day-38 出初式).
+# Flow: arrive (九時前; the bag in her rucksack) → program (document: the drill's timetable; 避難所：中央小学校) →
+#   yamaguchi_hi (山口さん came too; her first drill) → reception (受付の人: 消火器の体験はテントの前です; トイレは入口の
+#   横です) → ext1 (消防署の人: pin, hose, lever) → ext2 (火が天井に届くまでに消す; 消防車が来るまで外で待つ) → try (the
+#   water extinguisher hits the target) → quiz (choice: fire → which number? 110 is the slip → quiz_wrong) → quiz_right
+#   (119 = fire and ambulance) → call_fire (typed: the practice 119 call, 火事です) → call_ok (then the address; a big
+#   building nearby if you don't know it) → police_q (typed: a stolen bike → 110番です; 警察です is correct Japanese and
+#   branches to police_named, which gives the number) → police_ok → bag_check (助けが来るまで三日; three days of water and
+#   food) → bag_mine (her bag: batteries, water, food since day 8) → shelter_ask (typed: 山口さん forgot where the
+#   shelter is → 中央小学校です) → shelter_ok → walk (the school gym; 非常食 handed out) → home (解散 at 十一時) → end.
+# Grammar: g-basho-desu (new note, vault "N1はN2（場所）です (sijainti)"): reception, shelter_ok, walk, and her typed
+#   shelter_ask answer. g-made-madeni (new note, vault "V辞書形まで・までに (verbilause aikarajana)"): ext2 (届くまでに
+#   消す／来るまで待つ), bag_check (助けが来るまで), home (お昼になるまでに). Review: g-te-oku (bag_check), g-noni
+#   (shelter_ask), g-te-yokatta (bag_mine).
+# Carried over: 非常持ち出し袋, 電池 (day 8), 地震 (day-8 news), 中央公園.
+# Speech: 受付の人 and 消防署の人 (walk-ons, no gender) polite です／ます, clear and friendly as at a drill; 山口さん polite
+#   with soft endings; the player answers in です／ます.
+# Etiquette point (quiz): 110 is the police; for a fire (and an ambulance) it is 119. Mixing them up costs time.
+# Flags: none set, none read.
+# New canon (docs/canon.md "Day 49 drill").
+# validate warnings kept: 九時前, 九時半, 十時半, 一月十七日, 三日分 (merged so they read right), 119番／110番 (numbers,
+#   merged for their readings), 消せる (a potential), シューッ (a sound word). Furigana checked in the export.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ. 119番／110番 are written with digits (as on
+#   every sign) and read いちいちきゅうばん (as in the day-49 news)／ひゃくとおばん (readings:).
+id: day49-drill
+title: 朝・防災訓練
+review: ai-checked
+start: arrive
+readings:
+  九時前: くじまえ
+  九時: くじ
+  九時半: くじはん
+  十時: じゅうじ
+  十時半: じゅうじはん
+  十一時: じゅういちじ
+  一月十七日: いちがつじゅうしちにち
+  119番: いちいちきゅうばん   # as the day-49 news reads it
+  的: まと
+  一本: いっぽん
+  110番: ひゃくとおばん
+  非常持ち出し袋: ひじょうもちだしぶくろ
+  避難所: ひなんじょ
+  消火器: しょうかき
+  救急車: きゅうきゅうしゃ
+  非常食: ひじょうしょく
+  三日分: みっかぶん
+  三日: みっか
+  十分: じゅっぷん   # 歩いて十分: ten minutes, not じゅうぶん
+  入口: いりぐち
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  抜く: { id: 1478190, sense: 1 }     # ピンを抜く: "to pull out, to extract"
+  握る: { id: 1152720, sense: 1 }     # レバーを握る: "to clasp, to grip"
+  届く: { id: 1457200, sense: 1 }     # 天井に届く: "to reach"
+  的: { id: 1437270, sense: 1 }      # 火の絵の的: "mark, target" (まと, not the suffix てき)
+  非常食: { gloss: "emergency food (kept for disasters)" }   # not in JMdict
+nodes:
+  arrive:
+    type: line
+    text: 日曜日の朝、九時前。今日は中央公園で、町の防災訓練がある。空気は冷たいけど、いい天気だ。リュックの中には、あの地震のあとでそろえた非常持ち出し袋が入っている。
+    source: authored
+    hints:
+      ja: 公園で、地震や火事の時の練習があります。地震の日のあとで用意した袋を持ってきました。
+      note: 「防災」＝地震や火事などの災害を防ぐこと。「訓練」＝本当の時のために、練習すること。「そろえる」＝必要な物を全部用意する。
+      en: Sunday morning, just before nine. Today there's the town's disaster drill in Chuo Park. The air is cold, but it's a lovely day. In my rucksack is the emergency bag I put together after that earthquake.
+    teach: { words: [防災, 訓練, 非常持ち出し袋] }
+    next: program
+
+  program:
+    type: line
+    style: document
+    text: |-
+      【町の防災訓練】一月十七日（日曜日）　中央公園
+      九時　　受付
+      九時半　消火器の使い方
+      十時　　119番の練習
+      十時半　避難所まで歩く
+      十一時　終わり
+      ※この地区の避難所：中央小学校（公園の北）
+    source: authored
+    hints:
+      ja: 訓練の予定です。受付、消火器、電話の練習、それから避難所まで歩きます。
+      note: 「受付」＝来た人が名前を書くところ。「避難所」＝地震などの時に、みんなが逃げて行って、いる場所。「地区」＝町の中の、ある部分。
+      en: "[Town disaster drill] Sun 17 January, Chuo Park / 9:00 Registration / 9:30 How to use a fire extinguisher / 10:00 Practising a 119 call / 10:30 Walk to the evacuation shelter / 11:00 End / * This district's evacuation shelter: Chuo Primary School (north of the park)"
+    teach: { words: [受付, 避難所] }
+    next: yamaguchi_hi
+
+  yamaguchi_hi:
+    type: line
+    speaker: yamaguchi
+    text: あ、{player}さん、おはようございます。{player}さんも来たんですね。わたし、防災訓練は初めてなんです。地震の時から、一度来てみたかったんですよ。
+    source: authored
+    hints:
+      ja: 下の階の山口さんも来ていました。訓練に来るのは、初めてです。
+      note: 「〜んです」＝理由や気持ちを話す言い方。「〜てみたかった」＝ためしに、したかった。
+      en: Oh, good morning. You came too! It's my first disaster drill. I've wanted to come to one ever since that earthquake.
+    next: reception
+
+  reception:
+    type: line
+    speaker: 受付の人
+    text: おはようございます。こちらにお名前をお願いします。消火器の体験は、あちらのテントの前です。トイレは公園の入口の横です。
+    source: authored
+    hints:
+      ja: ここに名前を書いてください。消火器を使ってみる練習は、テントの前でします。
+      note: 「〜は（場所）です」＝どこにあるかを言う、簡単な言い方（「〜にあります」と同じ）。「体験」＝自分で実際にやってみること。
+      en: Good morning. Your names here, please. The fire extinguisher practice is in front of that tent over there. The toilets are beside the park entrance.
+    teach: { words: [体験], grammar: [g-basho-desu] }
+    next: ext1
+
+  ext1:
+    type: line
+    speaker: 消防署の人
+    text: では、消火器の使い方を説明します。まず、黄色いピンを抜きます。次に、ホースを火に向けて、レバーを強く握ってください。
+    source: authored
+    hints:
+      ja: ピンをとって、ホースを火の方に向けて、レバーをぎゅっとおします。
+      note: 「抜く」＝中に入っている物を、引いて外に出す。「向ける」＝そちらの方にする。「握る」＝手で強くつかむ。
+      en: Right, I'll explain how to use a fire extinguisher. First, pull out the yellow pin. Next, point the hose at the fire and squeeze the lever hard.
+    teach: { words: [消火器, 抜く, 握る] }
+    next: ext2
+
+  ext2:
+    type: line
+    speaker: 消防署の人
+    text: 消火器で消せるのは、小さい火だけです。火が天井に届くまでに、消してください。天井まで燃えてしまったら、すぐに逃げて、消防車が来るまで、外の安全な所で待ちましょう。
+    source: authored
+    hints:
+      ja: 火が上まで大きくなる前に、消してください。大きくなったら、逃げて、外で消防車を待ちます。
+      note: 「〜までに」＝その前のどこかで一回する（届く前に、消す）。「〜まで」＝その時まで、ずっと続ける（来る時まで、待つ）。「天井」＝部屋のいちばん上。「届く」＝そこまで行く。
+      en: An extinguisher can only put out a small fire. Put it out before the flames reach the ceiling. If it's burning up to the ceiling, get out at once and wait somewhere safe outside until the fire engines come.
+    teach: { words: [天井, 届く, 逃げる, 消防車, 安全], grammar: [g-made-madeni] }
+    next: try
+
+  try:
+    type: line
+    text: わたしの番だ。訓練用の消火器は、中身が水だ。ピンを抜いて、ホースを向けて、レバーを握る。……シューッ！ 火の絵の的に、水がまっすぐ当たった。
+    source: authored
+    hints:
+      ja: 練習の消火器を使いました。ピン、ホース、レバーの順番です。水が絵に当たりました。
+      note: 「番」＝自分がする順番。「〜用」＝〜のために使う。「中身」＝中に入っている物。「的」＝ねらう物。「当たる」＝ぶつかる。
+      en: My turn. The practice extinguisher has water in it. Pull the pin, point the hose, squeeze the lever... Whoosh! The water hits the painted flames on the target dead on.
+    teach: { words: [的] }
+    next: quiz
+
+  quiz:
+    type: choice
+    speaker: 消防署の人
+    text: 上手ですね。では、問題です。家が火事になりました。何番に電話しますか？
+    source: authored
+    hints:
+      ja: 火事の時に電話する番号を選びましょう。
+      note: 「火事」＝家や建物が燃えること。「何番」＝どの番号。日本では、火事と救急車、警察で、電話の番号が違います。
+      en: Nicely done. Now, a question. Your home is on fire. Which number do you call?
+    teach: { words: [火事] }
+    options:
+      - { text: 119番です。, en: "119.", next: quiz_right }
+      - text: 110番です。
+        en: "110."
+        next: quiz_wrong
+        etiquette:
+          ja: 110番は警察の番号です。火事と救急車は119番です。本当の火事の時に間違えると、つながり直すまで時間がかかってしまいます（110番にかけても、消防に連絡してもらえることが多いですが、最初から119番にかけましょう）。
+          en: "110 is the police. For a fire, and for an ambulance, the number is 119. Getting it wrong in a real fire costs time while you are put through (the police will usually pass it on, but call 119 straight away)."
+
+  quiz_wrong:
+    type: line
+    speaker: 消防署の人
+    text: 残念！ 110番は警察です。火事も救急車も、119番です。間違える人、けっこう多いんですよ。
+    source: authored
+    hints:
+      ja: 110番は警察です。火事と救急車は119番です。
+      note: 「残念」＝思ったようにならなくて、がっかりする時の言葉。「間違える」＝正しくないほうを選ぶ。
+      en: Not quite! 110 is the police. Fires and ambulances are both 119. Quite a lot of people mix them up, you know.
+    teach: { words: [警察, 救急車, 間違える] }
+    next: call_fire
+
+  quiz_right:
+    type: line
+    speaker: 消防署の人
+    text: 正解です。火事も救急車も、119番です。警察の110番と間違えないでくださいね。
+    source: authored
+    hints:
+      ja: そうです。火事と救急車は119番です。110番は警察です。
+      note: 「正解」＝正しい答え。「間違える」＝正しくないほうを選ぶ。「〜ないでください」＝しないように頼む言い方。
+      en: Correct. Fires and ambulances are both 119. Please don't mix it up with 110, the police.
+    teach: { words: [救急車, 警察, 間違える], grammar: [g-naide-kudasai] }
+    next: call_fire
+
+  # Practice call, scripted as a fire (the line says so): 火事です, alone or with what is burning (台所から火が出ました／
+  # 台所が燃えています). 火事です、お願いします is heard too. 救急です is in no list: the scene is a fire. A bare はい too.
+  call_fire:
+    type: input
+    speaker: 消防署の人
+    text: では、電話の練習です。台所から火が出た、という練習ですよ。……はい、119番です。火事ですか、救急ですか。
+    source: authored
+    hints:
+      ja: 台所から火が出ました。まず、「火事です」と言いましょう。
+      note: 「救急」＝けがや病気で、救急車が必要なこと。119番では、最初に「火事ですか、救急ですか」と聞かれます。
+      en: Now let's practise the call. Pretend a fire has started in your kitchen. ...Hello, this is 119. Is it a fire or an ambulance?
+    # grid 1: 火事です (with or without はい) + an optional second sentence; grid 2: what is burning, alone.
+    accept:
+      - prefix: ['', はい、]
+        core: [火事です, 火事なんです, 火事だ, 火事]
+      - prefix: [火事です。, はい、火事です。, 火事なんです。]
+        core: [台所から火が出ました, 台所から火が出ています, 台所から火が出たんです, 台所で火が出ました, 台所が燃えています, 台所が火事です,
+          キッチンから火が出ました, キッチンが燃えています, 家の台所から火が出ました, お願いします, すぐ来てください, すぐに来てください,
+          早く来てください, 助けてください, 来てください]
+      - prefix: ['', 家の]
+        core: [台所から火が出ました, 台所から火が出ています, 台所から火が出たんです, 台所で火が出ました, 台所が燃えています, 台所が火事です,
+          台所で火事です, キッチンから火が出ました, キッチンから火が出ています, キッチンが燃えています, キッチンが火事です]
+      - 家が火事です
+    next: call_ok
+
+  call_ok:
+    type: line
+    speaker: 消防署の人
+    text: はい、そうです。最初に「火事です」、次に住所を言います。住所が分からない時は、近くの大きな建物を教えてください。
+    source: authored
+    hints:
+      ja: まず「火事です」と言って、それから、どこか（住所）を言います。わからなければ、近くの建物の名前を言います。
+      note: 「住所」＝住んでいる所の、町の名前や番号。「建物」＝家やビルなど。
+      en: That's right. First say "It's a fire", then give the address. If you don't know the address, tell them a big building nearby.
+    teach: { words: [住所] }
+    next: police_q
+
+  # Which number for a stolen bike: 110番です (the target), also 110番, 110番に電話します／かけます, 警察の110番です.
+  # 警察です／警察に電話します is correct Japanese (the police are the answer) but gives no number: it branches to
+  # police_named, which says the number. 119番 is in no list (rejected, tested). Known misses (engine limits, see the
+  # review file): kanji 百十番 against the digit accept, the reading いちいちぜろばん, and 110 without 番.
+  police_q:
+    type: input
+    speaker: 消防署の人
+    text: では、もう一つ。自転車を盗まれた時は、何番ですか？
+    source: authored
+    hints:
+      ja: 自転車をとられた時は、警察に電話します。警察の番号を言いましょう。「110番です」
+      note: 「盗まれる」＝人に、物をとられる（「盗む」の受身形）。警察の番号は、さっき聞きました。
+      en: Right, one more. If your bike is stolen, which number is it?
+    accept:
+      - prefix: ['', 警察の, それは]
+        core: [110番です, 110番, 110番ですね, 110番だと思います, 110番ですか, 110番だ, 110番かな, 110番でしょうか]
+      - prefix: ['', 警察の]
+        core: [110番に電話します, 110番に電話をします, 110番にかけます, 110番に電話する, 110番にかける, 110番に連絡します, 110番に通報します]
+    next: police_ok
+    branches:
+      - accept:
+          - prefix: ['', それは]
+            core: [警察です, 警察, 警察に電話します, 警察に電話をします, 警察に電話する, 警察に連絡します, 警察に通報します, 警察ですね, 警察だと思います]
+        next: police_named
+
+  police_named:
+    type: line
+    speaker: 消防署の人
+    text: そう、警察ですね。警察は何番でしたか？……そうです、110番です。
+    source: authored
+    hints:
+      ja: 警察に電話します。番号は110番です。
+      note: 「〜でしたか」＝もう聞いたことを、もう一度たしかめる言い方。
+      en: Yes, the police. And what number were the police? ...That's it, 110.
+    teach: { words: [警察] }
+    next: police_ok
+
+  police_ok:
+    type: line
+    speaker: 消防署の人
+    text: 物を盗まれた時や泥棒を見た時は、警察の110番。火事やけが、急な病気の時は、119番。この二つは覚えておいてくださいね。
+    source: authored
+    hints:
+      ja: 物がとられた時は110番、火事やけがの時は119番です。
+      note: 「盗む」＝人の物を、だまってとる。「泥棒」＝人の物を盗む人。「急な」＝思っていない時に、急に起きる。
+      en: When something's been stolen or you've seen a burglar, it's 110, the police. For a fire, an injury or sudden illness, it's 119. Please remember those two.
+    teach: { words: [盗む, 泥棒] }
+    next: bag_check
+
+  bag_check:
+    type: line
+    speaker: 消防署の人
+    text: 非常持ち出し袋を持ってきた方、いますか？……ああ、いいですね。大きな地震のあと、助けが来るまで三日ぐらいかかることもあります。水と食べ物は、三日分入れておきましょう。
+    source: authored
+    hints:
+      ja: 大きな地震のあと、助けが来るのは三日あとのこともあります。だから、水と食べ物は三日分、袋に入れてください。
+      note: 「〜まで」＝その時まで、ずっと（助けが来る時まで、三日）。「三日分」＝三日間に必要な量。「〜ておきましょう」＝前もってしておこう。
+      en: Has anyone brought an emergency bag? ...Ah, good. After a big earthquake, it can take about three days until help arrives. Keep three days' worth of water and food in it.
+    teach: { words: [助け], grammar: [g-made-madeni, g-te-oku] }
+    next: bag_mine
+
+  bag_mine:
+    type: line
+    text: わたしの袋には、あの日に買った電池と、水と食べ物が入っている。三日分には少し足りないかもしれない。でも、あの時に中を見ておいてよかった。
+    source: authored
+    hints:
+      ja: 地震の日のあとで、電池や水、食べ物を買って、袋に入れました。少し足りないかもしれませんが、確認しておいて、よかったです。
+      note: 「足りない」＝必要な量より少ない。「〜ておいてよかった」＝前もってしたことが、あとで役に立って、うれしい。
+      en: My bag has the batteries I bought that day, plus water and food. It might be a bit short of three days' worth. But I'm glad I checked what was in it back then.
+    teach: { grammar: [g-te-yokatta] }
+    next: shelter_ask
+
+  # Where the shelter is (the program said: 中央小学校, north of the park): the place alone or with です, 避難所は〜です
+  # (the target), and 〜って書いてありました／〜だそうです. A bare 小学校です is enough here (the only school named).
+  shelter_ask:
+    type: input
+    speaker: yamaguchi
+    text: "{player}さん、避難所って、どこでしたっけ？ さっき紙を見たのに、忘れちゃって。"
+    source: authored
+    hints:
+      ja: 予定の紙に、避難所の名前が書いてありました。「中央小学校です」
+      note: 「〜でしたっけ」＝前に聞いたことを、もう一度たしかめる話し言葉。「〜のに」＝〜けれど（残念な気持ち）。
+      en: Where was the shelter again? I looked at the sheet just now, but I've forgotten.
+    accept:
+      - prefix: ['', 避難所は, ここの避難所は, この地区の避難所は]
+        core: [中央小学校です, 小学校です, 中央小学校ですね, 公園の北の中央小学校です, 公園の北の小学校です, 公園の北にある小学校です,
+          中央小学校にあります, 中央小学校の体育館です, 中央小学校だと思います]
+      - prefix: [中央小学校, 小学校]
+        core: [だそうです, ですって, だって, って書いてありました, と書いてありました, って書いてあります, と書いてあります, みたいです, だったと思います, でした]
+      - 中央小学校
+      - 小学校
+      - 中央小です
+      - 公園の北です
+      - 公園の北の方です
+    next: shelter_ok
+
+  shelter_ok:
+    type: line
+    speaker: yamaguchi
+    text: あ、そうそう、中央小学校でした。うちから歩いても近いですね。覚えておかなきゃ。
+    source: authored
+    hints:
+      ja: 山口さんも思い出しました。避難所は中央小学校です。家からも近いです。
+      note: 「〜は（場所）です」＝どこにあるかを言う、簡単な言い方。「〜なきゃ」＝「〜なければ（いけない）」の話し言葉。
+      en: Oh, that's right, Chuo Primary School. It's close enough to walk to from our building. I'd better remember that.
+    teach: { grammar: [g-basho-desu] }
+    next: walk
+
+  walk:
+    type: line
+    text: みんなで歩いて十分。この地区の避難所は、中央小学校の体育館だ。入口で、非常食のクラッカーと水を一本ずつもらった。
+    source: authored
+    hints:
+      ja: 十分歩いて、小学校に着きました。避難所は体育館です。食べ物と水をもらいました。
+      note: 「〜は（場所）です」＝どこにあるかを言う言い方。「体育館」＝運動をする、大きな建物。「非常食」＝地震などの時のための、長く置いておける食べ物。
+      en: Ten minutes' walk all together. This district's evacuation shelter is the gym at Chuo Primary School. At the entrance we were each given emergency crackers and a bottle of water.
+    teach: { words: [体育館, 非常食], grammar: [g-basho-desu] }
+    next: home
+
+  home:
+    type: line
+    speaker: yamaguchi
+    text: 来てよかったですね。わたしも、帰ったら袋の中を見てみます。……もうすぐ十一時。お昼になるまでに、うちに帰れそうですね。
+    source: authored
+    hints:
+      ja: 山口さんも、家に帰ったら、自分の袋を見ます。もうすぐ終わりです。昼の前に、家に帰れます。
+      note: 「〜までに」＝その前に（昼になる前に、帰る）。「〜てよかった」＝そうして、うれしい。「〜そう」＝たぶん、そうなる。
+      en: I'm glad we came. When I get home, I'll have a look inside my bag too. ...It's nearly eleven. Looks like we'll be home before lunchtime.
+    teach: { grammar: [g-made-madeni, g-te-yokatta] }
+    next: done
+
+  done:
+    type: end
