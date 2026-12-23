@@ -1,0 +1,401 @@
+# Day 24, 朝 at the office (Wednesday 23 December): the 朝会 (10時 daily, day 1) the day before イブ. All profiles.
+# Canon before today (docs/canon.md): 山本部長 leads the 朝会; 鈴木さん is the player's first-year junior (she is his
+#   指導係); 取引先の小林さん is a client (character `client`; day 29's caller). 定時 is 六時 (story ruling 1).
+# Flow: 九時, at her desk; her memo of 小林さん's call yesterday (Tue 22 Dec, 午後四時): 「新しい画面は、年明けに確認します。」
+#   「テスト環境のURLを送ってください。」 → 鈴木さん's chat: the train is late, he arrives about 十時半 → her chat reply
+#   (choice) → the 朝会 → client_ask (typed target): 小林さんから何か連絡はありましたか？ → 「年明けに確認します」と言い
+#   ました (direct quote) or 年明けに確認すると言っていました (plain form, reported); a report without と言う (〜そうです,
+#   〜とのことです, the bare content) is correct Japanese and branches to client_plain, where 部長 models the quote, then
+#   rejoins → the URL (choice: today, before noon) → suzuki_ask (choice; etiquette: guessing that 鈴木さん overslept instead
+#   of passing on what he said is the slip; suzuki_again offers only the two good reports) → 部長's last word: 明日はイブ
+#   ですから、残業しないで、みんな定時で帰りましょう → after the 朝会 鈴木さん arrives → suzuki_report (typed target): 部長は
+#   何か言っていましたか？ → 「明日は定時で帰りましょう」と言っていました (or plain 帰ろうと); without と言う it branches to
+#   suzuki_plain (he models it back) → he is glad → end.
+# Grammar: g-to-iimasu (new note, vault "普通形と言います (lainaus)"): memo, client_ask, client_plain, buchou_client,
+#   suzuki_report, suzuki_plain. Review: g-to-itte-imashita (鈴木さん's message passed on in suzuki_ask's options and
+#   suzuki_again). 朝会 (day 1) carried over.
+# Etiquette point: when you pass on why someone is late, report what they told you; a guess about a junior's fault in
+#   front of the boss can be unfair to them (hedged: a joke among close colleagues is common enough).
+# Relationships: buchou +1 for a straight report at suzuki_ask (as day1-office's 朝会 report).
+# Flags set: none. Reads: none.
+# New canon (docs/canon.md "Day 24 standup"): 小林さん phoned Tue 22 Dec at 4時: the new screen is checked after New Year
+#   (年明け); she sends him the test-environment URL that morning (before noon). 鈴木さん's train was late; he came at about
+#   10時半. 部長 at the 朝会: 明日はイブですから、残業しないで、みんな定時で帰りましょう (day25-leave-on-time can quote it).
+# Typed answers in full forms (言っていました; the engine expands 言ってました, って is listed where it differs). Quotes need
+#   no 「」 (punctuation is ignored). 鈴木さん is male and uses 僕.
+# validate warnings kept: "午後四時" and "十時半" (merged so they read ごごよじ／じゅうじはん, as 十一時半 in day19-after); "9" and
+#   "12" (the chat timestamp 9:12, digits left as written); "URL" (no JMdict entry; reading pinned to ゆーあーるえる). None is a teach word.
+id: day24-standup
+title: 朝・朝会
+review: unreviewed
+start: arrive
+readings:
+  朝会: ちょうかい      # as in day1-office (many IT companies say あさかい)
+  取引先: とりひきさき   # one JMdict word (取引＋先 otherwise)
+  年明け: としあけ
+  火: か                # （火）= 火曜日 in the memo date
+  URL: ゆーあーるえる
+  九時: くじ
+  十時: じゅうじ
+  十時半: じゅうじはん
+  午後四時: ごごよじ
+  午前中: ごぜんちゅう
+  今日中: きょうじゅう
+  二十二日: にじゅうににち
+  今年: ことし
+  一つ: ひとつ
+  明日: あした
+nodes:
+  arrive:
+    type: line
+    text: 水曜日の朝、九時。席に着いて、パソコンをつけた。今日も十時から、いつもどおり朝会がある。その前に、昨日のメモを見ておこう。
+    source: authored
+    hints:
+      ja: 会社に来ました。十時から、毎朝の短い会議があります。昨日、自分で書いたメモを読みます。
+      note: 「朝会」＝毎朝、チームで短く話す会議（あさかい、とも言います）。「いつもどおり」＝いつもと同じように。
+      en: Wednesday morning, nine o'clock. I sit down at my desk and turn on my computer. As always, there's the morning meeting at ten today. Before that, I'll look over my notes from yesterday.
+    teach: { words: [朝会, メモ] }
+    next: memo
+
+  memo:
+    type: line
+    style: document
+    text: |-
+      【メモ】十二月二十二日（火）午後四時　取引先の小林さんから電話
+      ・「新しい画面は、年明けに確認します。」
+      ・「テスト環境のURLを送ってください。」
+    source: authored
+    hints:
+      ja: 昨日の四時に、小林さんから電話がありました。新しい画面を見るのは、来年になってからです。それから、テスト用のURLがほしいそうです。
+      note: 「取引先」＝いっしょに仕事をする、ほかの会社。「年明け」＝新しい年が始まったころ。「確認」＝正しいかどうか見ること。「 」の中は、小林さんが言ったとおりの言葉です。
+      en: "[Note] Tue 22 December, 4 p.m.: call from Kobayashi-san (client). · \"We'll check the new screen after New Year.\" · \"Please send us the URL of the test environment.\""
+    teach: { words: [取引先, 年明け, 確認, 画面, 環境], grammar: [g-to-iimasu] }
+    next: chat
+
+  chat:
+    type: line
+    style: document
+    text: |-
+      【チャット】鈴木さん　9:12
+      おはようございます。すみません、電車が遅れていて、十時半ごろ着きます。
+    source: authored
+    hints:
+      ja: 鈴木さんから、メッセージが来ました。電車が時間どおりに来なかったので、会社に来るのが遅くなります。
+      note: 「遅れる」＝決まった時間より、あとになる。「着く」＝行きたい場所に来る。「〜ごろ」＝だいたいその時間。
+      en: "[Chat] Suzuki-san, 9:12: Good morning. Sorry, my train is running late, so I'll get in around ten thirty."
+    teach: { words: [遅れる, 着く] }
+    next: chat_reply
+
+  chat_reply:
+    type: choice
+    text: 鈴木さんに、返事をしよう。
+    source: authored
+    hints:
+      ja: 鈴木さんは、遅れることを連絡してくれました。短く返事をしましょう。
+      note: 「返事」＝もらったメッセージに答えること。電車が遅れるのは、鈴木さんのせいではありません。
+      en: I'll reply to Suzuki-san.
+    options:
+      - text: 了解です。気をつけて来てください。
+        en: Got it. Take care on the way in.
+        next: chokai
+      - text: わかりました。朝会で、部長に伝えておきますね。
+        en: Okay. I'll let the department head know at the morning meeting.
+        next: chokai
+
+  chokai:
+    type: line
+    speaker: yamamoto
+    text: おはようございます。今年も、あと少しですね。では、朝会を始めましょう。まず、{player}さん、お願いします。
+    source: authored
+    hints:
+      ja: 部長が、朝会を始めました。最初に話すのは、あなたです。
+      note: 「今年もあと少し」＝今年が終わるまで、もうあまり時間がない。「始める」＝何かをスタートする。
+      en: Good morning. Not much of the year left, is there? Well, let's start the morning meeting. First, could you go ahead?
+    teach: { words: [今年, 始める] }
+    next: client_ask
+
+  # Target: 小林さん's words quoted with と言いました／言っていました (おっしゃいました／おっしゃっていました too, for a client),
+  #   either as written in the memo (です／ます inside the quote) or in the plain form (確認する). The subject is optional.
+  #   Without と言う (〜そうです, 〜とのことです, the bare content) it branches to client_plain. ありません (no call) contradicts
+  #   the memo and is in no list; the URL alone does not answer what 小林さん said about the check, and is in no list.
+  client_ask:
+    type: input
+    speaker: yamamoto
+    text: 取引先の小林さんから、何か連絡はありましたか？
+    source: authored
+    hints:
+      ja: 昨日のメモを見ましょう。小林さんの言葉を、そのまま部長に伝えます。「小林さんは『年明けに確認します』と言いました。」
+      note: 「連絡」＝電話やメールで知らせること。だれかの言葉を伝える時は「〜と言いました」。「 」の中は、言ったとおりの言葉（確認します）、または普通形（確認する）にします。
+      en: Has there been any word from Kobayashi-san at the client?
+    teach: { words: [連絡] }
+    accept:
+      - prefix: ['', はい、, 小林さんは、, はい、小林さんは、, 小林さんが、, 昨日、小林さんから電話があって、, はい、昨日、小林さんから電話があって、, 小林さんから電話があって、, 昨日電話があって、, はい、昨日電話があって、, 昨日の電話で、小林さんは、, 電話があって、]
+        core:
+          - 年明けに確認しますと言いました
+          - 年明けに確認しますと言っていました
+          - 年明けに確認しますとおっしゃいました
+          - 年明けに確認しますとおっしゃっていました
+          - 新しい画面は年明けに確認しますと言いました
+          - 新しい画面は年明けに確認しますと言っていました
+          - 新しい画面は年明けに確認しますとおっしゃいました
+          - 新しい画面は年明けに確認しますとおっしゃっていました
+          - 年明けに確認すると言いました
+          - 年明けに確認すると言っていました
+          - 年明けに確認するとおっしゃいました
+          - 年明けに確認するとおっしゃっていました
+          - 新しい画面は年明けに確認すると言いました
+          - 新しい画面は年明けに確認すると言っていました
+          - 新しい画面は年明けに確認するとおっしゃいました
+          - 新しい画面は年明けに確認するとおっしゃっていました
+          - 新しい画面を年明けに確認すると言っていました
+          - 新しい画面を年明けに確認するとおっしゃっていました
+          - 年明けに確認しますって言っていました
+          - 年明けに確認するって言っていました
+          - 年明けに確認するって言いました
+          - 確認は年明けにすると言っていました
+          - 確認は年明けにしますと言っていました
+          - 確認は年明けにすると言いました
+          - 確認は年明けになると言っていました
+          - 年明けに見ると言っていました
+          - 年明けに見ますと言っていました
+          - 年明けに見ると言いました
+    next: buchou_client
+    branches:
+      - accept:
+          - prefix: ['', はい、, 小林さんは、, はい、小林さんは、, 昨日、小林さんから電話があって、, はい、昨日、小林さんから電話があって、, 小林さんから電話があって、, 昨日電話があって、, 電話があって、]
+            core:
+              - 年明けに確認するそうです
+              - 新しい画面は年明けに確認するそうです
+              - 確認は年明けだそうです
+              - 確認は年明けになるそうです
+              - 年明けに確認するとのことです
+              - 新しい画面は年明けに確認するとのことです
+              - 確認は年明けとのことです
+              - 年明けに確認します
+              - 新しい画面は年明けに確認します
+              - 確認は年明けです
+              - 確認は年明けになります
+              - 年明けに見るそうです
+          - 年明けです
+          - はい、年明けです
+          - 年明けだそうです
+        next: client_plain
+
+  client_plain:
+    type: line
+    speaker: yamamoto
+    text: なるほど。小林さんは「年明けに確認します」と言ったんですね。
+    source: authored
+    hints:
+      ja: 部長は、小林さんの言葉を「 」に入れて、もう一度言いました。
+      note: 「〜と言ったんですね」＝相手の話を、確かめる言い方。だれかの言葉は「 」に入れて、「と言いました」で伝えられます。
+      en: I see. So Kobayashi-san said, "We'll check it after New Year."
+    teach: { grammar: [g-to-iimasu] }
+    next: buchou_client
+
+  buchou_client:
+    type: choice
+    speaker: yamamoto
+    text: 年明けですね、わかりました。小林さんは、テスト環境のURLを送ってくださいと言っていませんでしたか？ もう送りましたか？
+    source: authored
+    hints:
+      ja: 部長は、URLのことも聞いています。まだ送っていません。いつ送るか、答えましょう。
+      note: 「〜と言っていませんでしたか？」＝「〜と言っていたと思いますが、どうですか」と確かめる言い方。「送る」＝メールなどで、相手に届ける。
+      en: After New Year, all right. Didn't Kobayashi-san also ask us to send the URL of the test environment? Have you sent it yet?
+    teach: { words: [送る], grammar: [g-to-iimasu] }
+    options:
+      - text: いえ、まだです。今日の午前中に送ります。
+        en: No, not yet. I'll send it this morning.
+        next: url_reply
+      - text: まだです。朝会のあとで、すぐ送ります。
+        en: Not yet. I'll send it right after the meeting.
+        next: url_reply
+
+  url_reply:
+    type: line
+    speaker: yamamoto
+    text: お願いします。年内に送っておくと、小林さんも安心でしょう。
+    source: authored
+    hints:
+      ja: 部長は「お願いします」と言いました。今年のうちに送ると、小林さんもうれしいです。
+      note: 「年内」＝今年のうち。「安心」＝心配がない気持ち。「〜でしょう」＝たぶんそうだと思う。
+      en: Please do. If we send it before the end of the year, Kobayashi-san will feel reassured too.
+    teach: { words: [年内, 安心] }
+    next: suzuki_ask
+
+  suzuki_ask:
+    type: choice
+    speaker: yamamoto
+    text: あれ、鈴木さんがいませんね。何か聞いていますか？
+    source: authored
+    hints:
+      ja: 鈴木さんは、まだ会社に来ていません。鈴木さんからのメッセージの内容を、部長に伝えましょう。
+      note: 「何か聞いていますか？」＝あなたは、何か知らされていますか。鈴木さんの言葉は「〜と言っていました」で伝えられます。
+      en: Hm, Suzuki-san isn't here. Have you heard anything?
+    options:
+      - text: はい。電車が遅れていて、十時半ごろ着くと言っていました。
+        en: Yes. He said his train is running late and he'll get in around ten thirty.
+        next: buchou_close
+        effects: { relationships: { buchou: 1 } }
+      - text: はい、さっき連絡がありました。「電車が遅れていて、十時半ごろ着きます」と言っていました。
+        en: "Yes, he messaged a little while ago. He said, \"My train is running late, I'll get in around ten thirty.\""
+        next: buchou_close
+        effects: { relationships: { buchou: 1 } }
+      - text: さあ……。また寝坊じゃないでしょうか。
+        en: Who knows... Overslept again, maybe?
+        next: suzuki_again
+        etiquette:
+          ja: だれかが遅れる理由は、その人が言ったとおりに伝えるのがいいでしょう。後輩のミスを、部長の前で想像で言うと、その人に不公平になることがあります（仲のいい同僚どうしの冗談なら、よくあります）。
+          en: When you pass on why someone is late, it's best to report what they actually told you. Guessing at a junior's mistake in front of the boss can be unfair to them (though between close colleagues, a joke like that is common enough).
+
+  # After the slip: only the two good reports.
+  suzuki_again:
+    type: choice
+    text: ……寝坊なんて、だれも言っていない。鈴木さんが連絡してくれたとおりに、伝えよう。
+    source: authored
+    hints:
+      ja: 鈴木さんは、電車のことを書いていました。そのとおりに話しましょう。
+      note: 「寝坊」＝寝すぎて、起きるのが遅くなること。「〜とおりに」＝〜と同じように。
+      en: ...Nobody said anything about oversleeping. I'll pass on exactly what Suzuki-san told me.
+    teach: { words: [寝坊, 伝える] }
+    options:
+      - text: すみません、冗談です。電車が遅れていて、十時半ごろ着くと言っていました。
+        en: Sorry, just joking. He said his train is running late and he'll get in around ten thirty.
+        next: buchou_close
+      - text: いえ、さっき連絡がありました。「電車が遅れていて、十時半ごろ着きます」と言っていました。
+        en: "No, actually, he messaged a little while ago. He said, \"My train is running late, I'll get in around ten thirty.\""
+        next: buchou_close
+
+  buchou_close:
+    type: line
+    speaker: yamamoto
+    text: そうですか、わかりました。では、最後に一つ。明日はイブですから、残業しないで、みんな定時で帰りましょう。
+    source: authored
+    hints:
+      ja: 部長は、明日はクリスマスイブなので、みんな仕事が終わる時間に帰ってほしいと言っています。
+      note: 「残業」＝決まった時間のあとも働くこと。「定時」＝会社で決まっている、仕事が終わる時間（この会社は六時）。「〜しないで」＝〜をしない状態で。
+      en: "I see, all right. Then one last thing. Tomorrow is Christmas Eve, so no overtime: let's all go home at the regular time."
+    teach: { words: [最後, イブ, 残業, 定時] }
+    next: suzuki_comes
+
+  suzuki_comes:
+    type: line
+    speaker: suzuki
+    text: おはようございます！ すみません、遅くなりました。電車の中で、ずっと時計を見ていました……。
+    source: authored
+    hints:
+      ja: 朝会のあと、十時半ごろ、鈴木さんが会社に着きました。走ってきたようです。
+      note: 「遅くなりました」＝来るのが、遅い時間になりました。「ずっと」＝長い間、続けて。
+      en: Good morning! Sorry I'm late. I was staring at my watch the whole time on the train...
+    next: suzuki_report
+
+  # Target: 部長's words with と言いました／言っていました (おっしゃっていました too), the quote as he said it (帰りましょう)
+  #   or plain (帰ろう／帰る). Without と言う it branches to suzuki_plain. 定時 without 帰る (定時でいい) and 残業しない alone
+  #   are in the plain list; bare 特にない contradicts the scene and is in no list.
+  suzuki_report:
+    type: input
+    speaker: suzuki
+    text: 朝会、出られなくてすみませんでした。部長は、何か言っていましたか？
+    source: authored
+    hints:
+      ja: 部長の最後の言葉を、鈴木さんに伝えましょう。「部長は『明日は定時で帰りましょう』と言っていました。」
+      note: 部長の言葉は「 」に入れて、そのまま伝えられます（帰りましょう）。普通形にしても大丈夫です（帰ろう）。最後に「と言っていました」をつけます。
+      en: Sorry I couldn't make the meeting. Did the department head say anything?
+    accept:
+      - prefix: ['', はい、, 部長は、, はい、部長は、, 部長が、, 最後に、, 部長は最後に、, はい、部長は最後に、]
+        core:
+          - 明日は定時で帰りましょうと言っていました
+          - 明日は定時で帰りましょうと言いました
+          - 明日は定時で帰りましょうとおっしゃっていました
+          - 明日は定時で帰りましょうとおっしゃいました
+          - 明日はみんな定時で帰りましょうと言っていました
+          - 明日はみんな定時で帰りましょうと言いました
+          - 明日はみんな定時で帰りましょうとおっしゃっていました
+          - みんな定時で帰りましょうと言っていました
+          - みんな定時で帰りましょうとおっしゃっていました
+          - 定時で帰りましょうと言っていました
+          - 定時で帰りましょうと言いました
+          - 定時で帰りましょうとおっしゃっていました
+          - 明日はイブだから定時で帰りましょうと言っていました
+          - 明日はイブですから定時で帰りましょうと言っていました
+          - 明日はイブですから、みんな定時で帰りましょうと言っていました
+          - 明日は残業しないで定時で帰りましょうと言っていました
+          - 明日は残業しないで、みんな定時で帰りましょうと言っていました
+          - 残業しないで定時で帰りましょうと言っていました
+          - 明日は定時で帰ろうと言っていました
+          - 明日は定時で帰ろうと言いました
+          - 明日はみんな定時で帰ろうと言っていました
+          - 明日はみんな定時で帰ろうとおっしゃっていました
+          - 定時で帰ろうと言っていました
+          - 明日は残業しないで定時で帰ろうと言っていました
+          - 明日は定時で帰るようにと言っていました
+          - 明日は定時で帰ってくださいと言っていました
+          - 明日は残業しないでくださいと言っていました
+          - 明日は残業しないようにと言っていました
+          - 明日は定時で帰りましょうって言っていました
+          - 明日は定時で帰ろうって言っていました
+          - 明日は定時で帰りましょうって言いました
+          - 明日は残業しないと言っていました
+          - 明日は残業なしと言っていました
+          - 明日は早く帰りましょうと言っていました
+          - 明日はみんな早く帰りましょうと言っていました
+          - 明日は早く帰ろうと言っていました
+    next: suzuki_glad
+    branches:
+      - accept:
+          - prefix: ['', はい、, 部長は、, はい、部長は、]
+            core:
+              - 明日は定時で帰りましょう
+              - 明日はみんな定時で帰りましょう
+              - 明日は定時で帰ろう
+              - 明日は定時で帰るそうです
+              - 明日はみんな定時で帰るそうです
+              - 明日は残業しないで定時で帰るそうです
+              - 明日は残業なしだそうです
+              - 明日は残業しないそうです
+              - 明日は定時で帰るとのことです
+              - 明日は定時に帰ってほしいそうです
+              - 明日は定時で帰ってくださいとのことです
+              - 明日は定時で帰っていいそうです
+              - 明日は残業しないでください
+              - 明日は定時で帰ってください
+          - 明日は定時です
+          - 明日は残業なしです
+        next: suzuki_plain
+
+  suzuki_plain:
+    type: line
+    speaker: suzuki
+    text: え、部長が「定時で帰りましょう」と言ったんですか？ 本当ですか？
+    source: authored
+    hints:
+      ja: 鈴木さんはびっくりして、部長の言葉を「 」に入れて、もう一度言いました。
+      note: 「〜と言ったんですか？」＝だれかの言葉を、確かめる言い方。
+      en: Wait, the department head said, "Let's go home on time"? Really?
+    teach: { grammar: [g-to-iimasu] }
+    next: suzuki_glad
+
+  suzuki_glad:
+    type: line
+    speaker: suzuki
+    text: よかった！ じゃあ、僕も明日は定時で帰ります。イブですからね。
+    source: authored
+    hints:
+      ja: 鈴木さんは、うれしそうです。鈴木さんも、明日は六時に帰るつもりです。
+      note: 「よかった」＝安心した、うれしい気持ち。「〜ですからね」＝理由を、相手にも確かめるように言う。
+      en: Great! Then I'll go home on time tomorrow too. It's Christmas Eve, after all.
+    next: url_send
+
+  url_send:
+    type: line
+    text: さて、まずは小林さんにURLを送ろう。明日は、絶対に定時で帰るんだから。
+    source: authored
+    hints:
+      ja: 午前中に、小林さんへメールを送ります。明日は六時に帰りたいので、今日の仕事をちゃんとやります。
+      note: 「さて」＝話や仕事を、次に進める時の言葉。「絶対に」＝必ず。「〜んだから」＝理由を強く言う言い方。
+      en: Right, first I'll send Kobayashi-san the URL. Tomorrow I'm going home on time, no matter what.
+    teach: { words: [絶対] }
+    next: done
+
+  done:
+    type: end
