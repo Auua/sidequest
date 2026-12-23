@@ -1,0 +1,395 @@
+# Day 58, 昼, 駅前の銀行 (station away slot `away: bank`; Tuesday 26 January 2027). All profiles.
+# Story ruling 2: the second errand of her 午後休 (after day58-city-hall, out at 一時半): changing her registered address
+#   at the bank. Why: she moved to グリーンハイツ last autumn (3 Oct 2026, day58-city-hall) and never updated the bank;
+#   last week a letter from the bank came forwarded (転送) from her old address. Her phone number has not changed (day 48
+#   changed only the plan), so the form's phone line stays blank. The bank counter is open until 三時.
+# Flow: open (一時四十五分, the forwarded letter) → machine (document: the ticket machine) → purpose_q (typed: 住所の変更を
+#   お願いしたいんですが…) → staff_items (通帳とお届け印、ご本人様を確認できるもの) → items_q (typed N1は〜が、N2は〜 target:
+#   印鑑は持ってきましたが、通帳は忘れてしまいました…; a reply without the contrast (通帳を忘れました) branches to
+#   items_plain, where the staff asks for the seal and ID → items_show) → staff_card (restates with は〜が、は; キャッシュ
+#   カードは？) → card_choice (both fine) → staff_check (変更できるかどうか、確認してまいります) → staff_ok (通帳は今日は
+#   なくても大丈夫ですが、お届け印は必要です) → form (document) → hanko_doubt (two seals; which is registered?) → ask_q (typed
+#   てもらえませんか／ていただけませんか target: どちらがお届け印か、確認していただけませんか…; a plain request (確認して
+#   ください) branches to ask_plain) → ask_ok / ask_plain → staff_hanko (黒い方) → stamp → staff_done → upsell (積み立て)
+#   → decline (choice; etiquette: 興味ないです) → decline_again → staff_bye → close → done.
+# Grammar (coverage map, day 58): new target g-wa-ga-wa (vault "Nは～が、Nは～ (kontrastin は)"): staff_card, staff_ok,
+#   close; typed items_q. Review (outline): g-te-moraemasen-ka (ask_ok, ask_plain; typed ask_q), g-kadouka
+#   (staff_check 変更できるかどうか, ask_plain お届け印かどうか; ask_ok uses どちらが〜か, as the note says).
+# Registers: the bank staff (`bank-staff`) 接客敬語 (かしこまりました, お持ちでしょうか, 確認してまいります, ございます);
+#   the player polite; her own thoughts plain.
+# Etiquette point: a flat 興味ないです to a salesperson's offer can sound cold; a soft decline with thanks (今日は大丈夫
+#   です、ありがとうございます／また今度、考えます) is the usual way (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 58 bank"): see there.
+# validate warnings kept: 一時四十五分／二時半 (merged clock times; readings pinned, not taught), お待ち and せる (お待たせ;
+#   set phrases), "B" and "ATM" (the hint notes), 思い出せる (a potential in a hint).
+# Typed answers in full forms; the engine strips fillers and a final ね／よ.
+id: day58-bank
+title: 昼・銀行で住所の変更
+review: unreviewed
+start: open
+readings:
+  銀行: ぎんこう
+  一時四十五分: いちじよんじゅうごふん
+  二時半: にじはん
+  三時: さんじ
+  午後休: ごごきゅう
+  預け入れ: あずけいれ      # お預け入れ (あづけいれ otherwise)
+  通帳: つうちょう
+  印鑑: いんかん
+  届け印: とどけいん
+  お届け印: おとどけいん
+  キャッシュカード: きゃっしゅかーど
+  マイナンバーカード: まいなんばーかーど
+  手続き: てつづき
+  一つ: ひとつ
+  二つ: ふたつ
+  方: { reading: ほう, pos: noun }   # 黒い方 (かた otherwise)
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  届け印: 2849442                    # お届け印: "registered seal (bank)"
+  お届け印: 2849442
+  転送: { id: 1441250, sense: 1 }    # 前の住所から転送されてきた: "forwarding (a letter)"
+  押す: { id: 1180470, sense: 3 }    # 印鑑を押す: "to stamp, to affix"
+  用紙: { id: 1546290, sense: 1 }    # こちらの用紙: "blank form"
+  積み立てる: 1382960                # 毎月少しずつ積み立てる: "to accumulate, to save"
+nodes:
+  open:
+    type: line
+    text: 一時四十五分、駅前の銀行。先週、銀行からの手紙が、前の住所から転送されてきた。去年の秋に引っ越したのに、銀行の住所を変えるのを忘れていたのだ。
+    source: authored
+    hints:
+      ja: 銀行に来ました。先週、銀行の手紙が前の家に届いて、郵便局が今の家に送ってくれました。引っ越しのあと、銀行に新しい住所を知らせていませんでした。
+      note: 「転送」＝届いたものを、ほかの所へ送ること。「〜のを忘れていた」＝しなければいけないことを、しないでいた。
+      en: A quarter to two, the bank by the station. Last week a letter from the bank was forwarded from my old address. I moved last autumn, but I'd forgotten to change my address with the bank.
+    teach: { words: [転送] }
+    next: machine
+
+  machine:
+    type: line
+    style: document
+    text: |-
+      ご用件をお選びください
+      お預け入れ・お引き出し
+      お振り込み
+      住所・お名前などの変更
+      ご相談
+    source: authored
+    hints:
+      ja: 番号札の機械です。住所を変えたいので、「住所・お名前などの変更」のボタンを押します。
+      note: 「お預け入れ」＝銀行にお金を入れること。「お引き出し」＝銀行からお金を出すこと。「お振り込み」＝ほかの人の口座にお金を送ること。
+      en: "Please choose what you need: deposits and withdrawals / transfers / changes of address, name, etc. / consultations."
+    teach: { words: [変更] }
+    next: purpose_q
+
+  # Her request at the counter: 住所の変更／住所変更 + をお願いしたいんですが／をお願いします, 住所を変えたいんですが／変更
+  # したいんですが, with or without 引っ越したので. A bare すみません is in no list.
+  purpose_q:
+    type: input
+    speaker: bank-staff
+    text: お待たせいたしました。本日は、どのようなご用件でしょうか。
+    source: authored
+    hints:
+      ja: 住所を変えたいことを伝えましょう。「住所の変更をお願いしたいんですが」のように言います。
+      note: 「変更」＝変えること。「〜たいんですが」＝お願いをやわらかく始める言い方。
+      en: Sorry to keep you waiting. How can I help you today?
+    accept:
+      - prefix: ['', 引っ越したので、, 引っ越したので, 去年引っ越したので、]
+        core: [住所の変更をお願いしたいんですが, 住所の変更をお願いします, 住所変更をお願いしたいんですが, 住所変更をお願いします,
+          住所を変えたいんですが, 住所を変更したいんですが, 住所を変えたいです, 住所を変更したいです, 住所の変更をしたいんですが,
+          住所変更をしたいんですが, 住所の変更に来ました, 住所変更に来ました, 住所を変えに来ました, 住所の変更をお願いしたいのですが,
+          住所を変更したいのですが, 住所を変えたいのですが, 住所の変更をしたいです, 住所変更したいんですが, 住所を変えたいんですけど,
+          住所の変更をお願いしたいんですけど, 住所変更したいんですけど, 住所変更をしたいです, 住所変更したいです, 住所の変更をお願いできますか,
+          住所変更をお願いできますか, 住所を変更したいんですけど, 住所変更をお願いしたいのですが]
+    next: staff_items
+
+  staff_items:
+    type: line
+    speaker: bank-staff
+    text: ご住所の変更ですね。かしこまりました。通帳とお届け印、それから、ご本人様を確認できるものはお持ちでしょうか。
+    source: authored
+    hints:
+      ja: 住所を変えるには、通帳と、銀行に登録した印鑑と、本人だとわかるカードなどが必要だそうです。
+      note: 「通帳」＝銀行のお金の出し入れが書いてある小さいノート。「お届け印」＝銀行に届けてある印鑑。
+      en: A change of address. Certainly. Do you have your passbook, your registered seal, and something to confirm your identity?
+    teach: { words: [通帳, お届け印] }
+    next: items_q
+
+  # The は〜が、は target: (印鑑／印鑑とマイナンバーカード) は持ってきました／あります＋が、通帳は＋忘れました／家に
+  # あります／持ってきていません／ありません (or trailing off: 通帳は……). A reply without the contrast (通帳を忘れました,
+  # 通帳がありません) is correct and branches to items_plain.
+  items_q:
+    type: input
+    text: かばんの中を見た。印鑑と、マイナンバーカード……。あれ、通帳がない。家に置いてきてしまった。
+    source: authored
+    hints:
+      ja: 印鑑はありますが、通帳はありません。「印鑑は持ってきましたが、通帳は……」のように、二つを「は」でくらべて言いましょう。
+      note: 「AはVが、Bは〜」＝AとBをくらべる言い方。「を」は「は」に変わります（印鑑を持ってきた → 印鑑は持ってきました）。
+      en: I look in my bag. My seal, my My Number card... Huh, no passbook. I've left it at home.
+    accept:
+      - prefix: [印鑑は持ってきましたが、, 印鑑はありますが、, 印鑑とマイナンバーカードは持ってきましたが、, 印鑑とマイナンバーカードはありますが、,
+          マイナンバーカードと印鑑は持ってきましたが、, マイナンバーカードと印鑑はありますが、, 印鑑とカードは持ってきましたが、, 印鑑は持ってきたんですが、,
+          印鑑はあるんですが、, 印鑑とマイナンバーカードはあるんですが、, 印鑑とマイナンバーカードは持ってきたんですが、, 印鑑は持ってきましたけど、,
+          印鑑はありますけど、, 印鑑は持ってきていますが、, はんこは持ってきましたが、, はんこはありますが、, 印鑑と本人確認書類は持ってきましたが、,
+          印鑑とマイナンバーカードは持ってきていますが、]
+        core: [通帳は忘れてしまいました, 通帳は忘れました, 通帳は家に忘れてしまいました, 通帳は家に忘れました, 通帳は家にあります,
+          通帳は持ってきていません, 通帳は持ってくるのを忘れました, 通帳はありません, 通帳は家に置いてきてしまいました, 通帳は家に置いてきました,
+          通帳は, 通帳はないです, 通帳は忘れてしまって, 通帳は忘れちゃいました, 通帳は忘れてきました, 通帳は忘れてきてしまいました]
+    next: staff_card
+    branches:
+      - accept:
+          - prefix: ['', すみません。, すみません、]
+            core: [通帳を忘れてしまいました, 通帳を忘れました, 通帳がありません, 通帳を家に忘れました, 通帳を家に忘れてしまいました,
+              通帳を持ってくるのを忘れました, 通帳だけ忘れてしまいました, 通帳がないんです, 通帳を家に置いてきてしまいました, 通帳を持ってきていません,
+              通帳は忘れてしまいました, 通帳は忘れました, 通帳は家にあります, 通帳は持ってきていません, 通帳を忘れてしまって]
+        next: items_plain
+
+  items_plain:
+    type: line
+    speaker: bank-staff
+    text: 通帳はお持ちでないんですね。では、お届け印と、ご本人様を確認できるものはございますか。
+    source: authored
+    hints:
+      ja: 通帳がないことはわかりました。印鑑と、本人だとわかるものはあるか、聞いています。
+      note: 「お持ちでない」＝持っていない（ていねい）。「ございますか」＝ありますか（ていねい）。
+      en: So you don't have your passbook with you. In that case, do you have your registered seal and something to confirm your identity?
+    next: items_show
+
+  items_show:
+    type: line
+    text: 印鑑とマイナンバーカードを、カウンターに出した。
+    source: authored
+    hints:
+      ja: 持ってきた印鑑と、マイナンバーカードを見せました。
+      note: 「カウンター」＝銀行や店の、受付の台。
+      en: I put my seal and my My Number card on the counter.
+    next: staff_card
+
+  staff_card:
+    type: line
+    speaker: bank-staff
+    text: 印鑑とマイナンバーカードはございますが、通帳はお持ちでない、ということですね。キャッシュカードはお持ちでしょうか。
+    source: authored
+    hints:
+      ja: 印鑑とカードはあるけれど、通帳はない、と確かめています。そして、キャッシュカードを持っているか、聞いています。
+      note: 「AはVが、Bは〜」＝AとBをくらべる言い方。「キャッシュカード」＝ATMでお金を出す時に使うカード。
+      en: So you have your seal and your My Number card, but not your passbook. Do you have your cash card?
+    teach: { words: [キャッシュカード], grammar: [g-wa-ga-wa] }
+    next: card_choice
+
+  card_choice:
+    type: choice
+    text: キャッシュカードなら、財布に入っている。
+    source: authored
+    hints:
+      ja: キャッシュカードはある、と答えましょう。どちらでも大丈夫です。
+      note: 「財布」＝お金やカードを入れるもの。「〜なら」＝それについて言うと。
+      en: My cash card is in my wallet.
+    options:
+      - { text: はい、キャッシュカードはあります。, en: "Yes, I have my cash card.", next: staff_check }
+      - { text: はい、これです。, en: "Yes, here it is.", next: staff_check }
+
+  staff_check:
+    type: line
+    speaker: bank-staff
+    text: ありがとうございます。通帳がなくても、キャッシュカードで変更できるかどうか、確認してまいります。少々お待ちください。
+    source: authored
+    hints:
+      ja: 通帳がない時でも、キャッシュカードで住所を変えられるか、まだわからないので、確かめてくるそうです。
+      note: 「〜かどうか」＝〜か、〜ないか（まだわからない）。「確認してまいります」＝確認してきます（ていねい）。
+      en: Thank you. I'll go and check whether we can make the change with your cash card, without the passbook. One moment, please.
+    teach: { grammar: [g-kadouka] }
+    next: staff_ok
+
+  staff_ok:
+    type: line
+    speaker: bank-staff
+    text: お待たせいたしました。通帳は今日はなくても大丈夫ですが、お届け印は必要です。こちらの用紙にご記入ください。
+    source: authored
+    hints:
+      ja: 今日は通帳がなくても大丈夫だそうです。でも、銀行に届けた印鑑は必要です。紙に書いてください、と言っています。
+      note: 「AはVが、Bは〜」＝AとBをくらべる言い方。「用紙」＝書くための紙。「ご記入ください」＝書いてください（ていねい）。
+      en: Thank you for waiting. You don't need your passbook today, but we do need your registered seal. Please fill in this form.
+    teach: { words: [用紙, 記入], grammar: [g-wa-ga-wa] }
+    next: form
+
+  form:
+    type: line
+    style: document
+    text: |-
+      住所変更届
+      新しいご住所
+      お電話番号（変更がある場合のみ）
+      お届け印
+    source: authored
+    hints:
+      ja: 住所を変える紙です。新しい住所を書いて、印鑑を押します。電話番号は変わっていないので、書かなくていいです。
+      note: 「届」＝役所や会社などに出す書類。「〜のみ」＝〜だけ。
+      en: "Change of address form. New address. Phone number (only if it has changed). Registered seal."
+    teach: { words: [届] }
+    next: hanko_doubt
+
+  hanko_doubt:
+    type: line
+    text: 新しい住所を書いて、電話番号は空けておいた。印鑑を出して、手が止まった。印鑑は二つある。黒いのと、赤いの。どちらを銀行に登録したか、覚えていない。
+    source: authored
+    hints:
+      ja: 印鑑を二つ持ってきました。でも、銀行に届けたのがどちらか、思い出せません。
+      note: 「手が止まる」＝していたことを、急にやめる。「登録」＝名前や物を、役所や会社に届けて、記録してもらうこと。
+      en: I write my new address and leave the phone number blank. I take out my seals, and my hand stops. I have two, a black one and a red one. I can't remember which one I registered with the bank.
+    teach: { words: [登録] }
+    next: ask_q
+
+  # The polite-request target: (どちらがお届け印か／どちらの印鑑か／お届け印かどうか、) + 確認して／調べて／見て +
+  # いただけませんか／もらえませんか／いただけないでしょうか／もらえないでしょうか. A plain request (確認してください,
+  # 確認をお願いします, 調べてください) is correct and branches to ask_plain. A bare どちらですか is in no list.
+  ask_q:
+    type: input
+    text: 窓口の人に、どちらがお届け印か、確かめてもらおう。
+    source: authored
+    hints:
+      ja: 「どちらがお届け印か、確認していただけませんか」のように、ていねいにお願いしましょう。
+      note: 「〜ていただけませんか」＝〜てください、よりやわらかくて、ていねいなお願い。「〜てもらえませんか」も使えます。
+      en: I'll ask the person at the counter to check which one is the registered seal.
+    accept:
+      - prefix: ['', どちらがお届け印か、, どちらがお届け印か, どちらの印鑑か、, どちらの印鑑か, どっちの印鑑か、, どちらが届け印か、, お届け印かどうか、,
+          どちらが登録した印鑑か、, 登録した印鑑かどうか、, すみませんが、, どちらがお届け印なのか、, 届出印かどうか、, 届け出印かどうか、,
+          どちらか、, どちらが届出印か、]
+        core: [確認していただけませんか, 確認してもらえませんか, 確認していただけないでしょうか, 確認してもらえないでしょうか, 調べていただけませんか,
+          調べてもらえませんか, 調べていただけないでしょうか, 見ていただけませんか, 見てもらえませんか, 見ていただけないでしょうか,
+          確認していただけますか, 確認してもらえますか, 調べていただけますか, 見ていただけますか, 確かめていただけませんか, 確かめてもらえませんか,
+          確認していただけませんでしょうか, 教えていただけませんか, 教えてもらえませんか, 教えていただけないでしょうか]
+    next: ask_ok
+    branches:
+      - accept:
+          - prefix: ['', どちらがお届け印か、, どちらの印鑑か、, お届け印かどうか、]
+            core: [確認してください, 確認をお願いします, 調べてください, 見てください, 確認してくださいませんか, 確かめてください,
+              確認をお願いできますか, 確認をお願いできませんか]
+        next: ask_plain
+
+  ask_ok:
+    type: line
+    speaker: bank-staff
+    text: かしこまりました。どちらがお届け印か、お調べいたしますね。印鑑を二つとも、お預かりしてもよろしいでしょうか。
+    source: authored
+    hints:
+      ja: 窓口の人は、どちらが銀行に届けた印鑑か、調べてくれるそうです。二つとも、少しの間あずかります。
+      note: 「どちらが〜か」＝疑問の言葉があるので「かどうか」ではなく「か」。「お預かりする」＝あずかる（ていねい）。
+      en: Certainly. I'll check which one is the registered seal. May I take both seals for a moment?
+    teach: { grammar: [g-te-moraemasen-ka] }
+    next: staff_hanko
+
+  ask_plain:
+    type: line
+    speaker: bank-staff
+    text: はい、お届け印かどうか、お調べいたしますね。印鑑を二つとも、お預かりしてもよろしいでしょうか。
+    source: authored
+    hints:
+      ja: 窓口の人は、調べてくれるそうです。お願いする時は「確認していただけませんか」と言うと、もっとやわらかく聞こえます。
+      note: 「〜かどうか」＝〜か、〜ないか。お店や銀行でのお願いは「〜ていただけませんか」もよく使います。
+      en: Of course, I'll check which is the registered seal. May I take both seals for a moment?
+    teach: { grammar: [g-kadouka, g-te-moraemasen-ka] }
+    next: staff_hanko
+
+  staff_hanko:
+    type: line
+    speaker: bank-staff
+    text: お待たせいたしました。こちらの黒い方が、お届け印でございます。
+    source: authored
+    hints:
+      ja: 黒い印鑑が、銀行に届けてある印鑑でした。
+      note: 「黒い方」＝二つのうち、黒いもの。「〜でございます」＝〜です（とてもていねい）。
+      en: Thank you for waiting. This black one is your registered seal.
+    next: stamp
+
+  stamp:
+    type: line
+    text: 黒い印鑑を、まっすぐ押した。これで、銀行の住所も新しくなる。
+    source: authored
+    hints:
+      ja: 黒い印鑑を用紙に押しました。これで、銀行の住所が今の住所になります。
+      note: 「押す」＝ここでは、印鑑を紙につける。「まっすぐ」＝曲がらないで。
+      en: I press the black seal down, nice and straight. Now my address at the bank will be up to date too.
+    teach: { words: [押す] }
+    next: staff_done
+
+  staff_done:
+    type: line
+    speaker: bank-staff
+    text: ありがとうございます。これで、お手続きは完了です。明日から、新しいご住所に変わります。
+    source: authored
+    hints:
+      ja: 住所を変える仕事は、全部終わりました。明日から新しい住所になるそうです。
+      note: 「手続き」＝何かをするために必要な、決まったやり方や書類。「完了」＝全部終わること。
+      en: Thank you. That completes the procedure. Your new address will take effect from tomorrow.
+    teach: { words: [手続き, 完了] }
+    next: upsell
+
+  upsell:
+    type: line
+    speaker: bank-staff
+    text: それから、よろしければ、こちらのパンフレットもご覧ください。毎月少しずつ積み立てる、新しいプランがございまして……。
+    source: authored
+    hints:
+      ja: 窓口の人が、毎月少しずつお金をためる、新しいサービスをすすめています。
+      note: 「積み立てる」＝お金などを、少しずつためていく。「よろしければ」＝よかったら（ていねい）。
+      en: Also, if you like, please have a look at this brochure. We have a new plan where you put a little aside every month...
+    teach: { words: [パンフレット, 積み立てる] }
+    next: decline
+
+  # Option 3 is the etiquette slip (its en is literal).
+  decline:
+    type: choice
+    text: 今日は、住所の変更だけでいい。
+    source: authored
+    hints:
+      ja: 今日は、ほかの話は聞かなくていいです。ていねいに断りましょう。
+      note: 「断る」＝すすめられたことを「しません」と言う。「また今度」＝別の時に。
+      en: Just the change of address is enough for today.
+    options:
+      - { text: 今日は大丈夫です。ありがとうございます。, en: "I'm fine for today. Thank you.", next: staff_bye }
+      - { text: また今度、ゆっくり考えます。, en: "I'll think about it properly another time.", next: staff_bye }
+      - text: 興味ないです。
+        en: "Not interested."
+        next: decline_again
+        etiquette:
+          ja: すすめられた時に「興味ないです」とだけ言うと、冷たく聞こえることがあります。「今日は大丈夫です、ありがとうございます」「また今度、考えます」のように、お礼をつけて、やわらかく断る人が多いです。
+          en: Answering an offer with only 興味ないです ("not interested") can sound cold. Many people decline softly with thanks, like 今日は大丈夫です、ありがとうございます or また今度、考えます.
+
+  # After the slip: only the two soft declines.
+  decline_again:
+    type: choice
+    text: ……今の言い方は、ちょっと冷たかったかな。言い直そう。
+    source: authored
+    hints:
+      ja: 窓口の人は親切にすすめてくれました。お礼を言って、やわらかく断り直しましょう。
+      note: 「冷たい」＝ここでは、やさしくない感じ。「言い直す」＝もう一度言う。
+      en: "...That might have sounded a bit cold. I'll say it again."
+    options:
+      - { text: 今日は大丈夫です。ありがとうございます。, en: "I'm fine for today. Thank you.", next: staff_bye }
+      - { text: また今度、ゆっくり考えます。, en: "I'll think about it properly another time.", next: staff_bye }
+
+  staff_bye:
+    type: line
+    speaker: bank-staff
+    text: かしこまりました。パンフレットは、よろしければお持ちください。本日は、ありがとうございました。
+    source: authored
+    hints:
+      ja: 窓口の人は、パンフレットは持って帰っていい、と言っています。最後のあいさつです。
+      note: 「お持ちください」＝持っていってください（ていねい）。
+      en: Of course. Please take the brochure if you like. Thank you for coming in today.
+    next: close
+
+  close:
+    type: line
+    text: 銀行を出ると、二時半。住民票はかばんの中にあるが、通帳はまだ家だ。午後休の用事は、二つとも終わった。
+    source: authored
+    hints:
+      ja: 二時半に銀行を出ました。住民票は持っていますが、通帳は家にあります。午後休にしたかったことは、全部できました。
+      note: 「AはVが、Bは〜」＝AとBをくらべる言い方。「二つとも」＝二つ全部。
+      en: I leave the bank at half past two. The residence certificate is in my bag, but the passbook is still at home. Both of my afternoon-off errands are done.
+    teach: { grammar: [g-wa-ga-wa] }
+    next: done
+
+  done:
+    type: end
