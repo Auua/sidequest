@@ -18,3 +18,8 @@ Written by the implementer (Claude, agent F), 2026-12-23. One Tatoeba line (cond
 - Length: 23 nodes; 23 teach words on the alone path, 24 on f-m (振る, 並ぶ, 見合わせる replace 一人旅, 窓側).
 
 ## Decisions
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Set `review: ai-checked`.
+Times (特急 八時半, 北川 九時四十五分, 雪野線 十時, 雪野駅 十時四十分) are canon; they fit day 54 (bus 二時半).

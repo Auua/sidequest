@@ -18,3 +18,8 @@ Written by the implementer (Claude, agent F), 2026-12-23. One Tatoeba line, verb
 - Length: 26 nodes; 20 teach words on the 1830 path (+1 on the 1800／1900 openers, +3 on the ask-ハルト path).
 
 ## Decisions
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Set `review: ai-checked`.
+Kept: ハルト's polite 「さあ、できたての温かいうちに食べてください。」 (tatoeba) is him mimicking the staff, as the hint says.

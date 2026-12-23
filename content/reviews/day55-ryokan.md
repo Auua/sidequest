@@ -19,3 +19,7 @@ Written by the implementer (Claude, agent F), 2026-12-23. All lines `source: aut
 - Length: 21 nodes; 20 teach words on the main path (22 via the instructions sheet).
 
 ## Decisions
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Set `review: ai-checked`.
