@@ -1,0 +1,484 @@
+# Day 56, 昼 at 雪野スキー場 (Sunday 24 January 2027): a no-walk slot (`location: away, away: ski-slope`). All profiles
+#   (story ruling 2): she travels alone; in f-m (`when: { player: female, partner: male }`) ハルト is with her.
+# Canon before today: the trip (ruling 2): 雪野温泉, one night at 旅館「やまゆり」 (Sat 23 – Sun 24 Jan); 雪野スキー場 is ten
+#   minutes by bus from the ryokan. Day-54 news: スキー場、積雪十分. She has never skied.
+# New canon: after breakfast she checked out and left her bag at the ryokan (荷物を預けて), took the bus; the rental counter
+#   (`rental-staff`): skis, boots, poles, ski wear and goggles; her form: height and shoe size (female players 百五十八センチ／
+#   二十四センチ; male players 百七十二センチ／二十七センチ), skiing experience 初めて. The beginner lesson (初心者レッスン)
+#   十時–十二時 with `ski-teacher` (no gender). f-m: **ハルト skis well** (he went skiing every winter as a student); he
+#   went up to the upper course during the lesson, watched her last run from the lift and met her at the レストハウス.
+# Flow: arrive → rental_hi → form (document) → boots_q (typed: the shoe size on the form) → boots_try → boots_fit (choice,
+#   both fine; tight → boots_bigger) → wear (似合う; f-m: ハルト says it) → to_lesson → teacher_hi → hanoji → slide_out
+#   (板が急に滑り出した) → fall_q (typed target 滑り出す: 急に滑り出しました; a plain 止まれませんでした／転びました branches
+#   to fall_plain, where the teacher says it with 滑り出す) → wasure (言い忘れていました: how to fall, how to stop) → rest
+#   (choice; etiquette: sitting in the middle of the slope) → rest_again → stop_q (typed: ハの字を大きくします; ハの字にします
+#   → stop_half, 転びます → stop_fall, both rejoin) → lift (滑り始める, 滑り終わる) → run (滑り続ける) → finish → praise
+#   (choice, both fine) → lesson_end (乗り換える, 慣れる) → meet (f-m: ハルト) → close → done.
+# Grammar: new target g-fukugou-doushi (vault "Vます-vartalo＋出す・始める・終わる・続ける・忘れる・合う (yhdysverbit)"):
+#   slide_out 滑り出す, fall_plain, wasure 言い忘れる, lift 滑り始める／滑り終わる, run 滑り続ける, lesson_end 乗り換える,
+#   wear 似合う (taught as a word; the note mentions it). Review: g-yasui-nikui (rest's etiquette note 見えにくい, boots_try
+#   歩きにくい), g-te-miru (lift 滑ってみましょう).
+# Etiquette point: stopping or sitting in the middle of a slope is dangerous (people skiing down can't see you well);
+#   resting at the edge of the course is the usual slope manners (hedged). The slip's en does not give it away.
+# Speech: rental staff 接客敬語; the teacher polite and friendly; ハルト casual (f-m variants only).
+# Reads: none. Flags set: none.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ, and expands てしまう contractions.
+# validate warnings kept: ハルト (a name, f-m variants); 板 and ハの字 (authored glosses: JMdict has no ski sense of 板 and
+#   no ハの字 entry; furigana いた／はのじ are right); the sizes 二十四センチ etc. (readings pinned); 一つ上 (reading pinned
+#   ひとつうえ); せる／選べる in hints (JMdict lists only the base verbs).
+# Known limit: a typed 滑り出し mixed kana-kanji (すべり出し) is not credited, because the merged word matches as a whole
+#   (all kanji or all kana works).
+id: day56-ski
+title: 昼・初めてのスキー
+review: unreviewed
+start: arrive
+readings:
+  雪野: ゆきの
+  十分: じゅっぷん          # バスで十分 (ten minutes), not じゅうぶん
+  預け: { reading: あずけ, base: 預ける }
+  一つ上: ひとつうえ
+  何て: なんて
+  ハの字: はのじ
+  初心者: しょしんしゃ
+  滑り出し: { reading: すべりだし, base: 滑り出す }
+  言い忘れ: { reading: いいわすれ, base: 言い忘れる }
+  乗り換える: のりかえる
+  二十四センチ: にじゅうよんせんち
+  二十七センチ: にじゅうななせんち
+  百五十八センチ: ひゃくごじゅうはっせんち
+  百七十二センチ: ひゃくななじゅうにせんち
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  ハの字: { gloss: "snowplough (skis in a V, tips together; the shape of katakana ハ)" }
+  板: { gloss: "ski (one of a pair); 板 is skiers' everyday word for skis" }
+  端: { id: 1442740, sense: 1 }
+  きつい: { id: 1003450, sense: 4 }   # ブーツがきつい: "(too) tight"
+nodes:
+  arrive:
+    type: line
+    text: 旅館に荷物を預けて、バスで十分。雪野スキー場は、雪がたくさん積もっていて、空はよく晴れている。スキーは、生まれて初めてだ。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: 旅館に荷物を預けて、ハルトとバスで十分。雪野スキー場は、雪がたくさん積もっていて、空はよく晴れている。スキーは、生まれて初めてだ。
+    hints:
+      ja: 旅館に荷物を置かせてもらって、バスでスキー場に来ました。雪が多くて、いい天気です。スキーをするのは、今日が初めてです。
+      note: 「預ける」＝人や店に、物をしばらく持っていてもらう。「積もる」＝雪などが重なって、高くなる。「生まれて初めて」＝今までに一度もしたことがない。
+      en: I leave my bag at the ryokan and take the bus, ten minutes. There's lots of snow at Yukino Ski Resort and the sky is clear. I've never skied in my life.
+    teach: { words: [預ける, 積もる] }
+    next: rental_hi
+
+  rental_hi:
+    type: line
+    speaker: rental-staff
+    text: いらっしゃいませ。スキーのレンタルですね。こちらの用紙に、身長と靴のサイズをご記入ください。
+    source: authored
+    hints:
+      ja: 店の人が、スキーを借りるなら、この紙に背の高さと足の大きさを書いてください、と言っています。
+      note: 「レンタル」＝お金を払って、しばらく借りること。「身長」＝背の高さ。「ご記入ください」＝書いてください（ていねいな言い方）。
+      en: Welcome. Ski rental, is it? Please fill in your height and shoe size on this form.
+    teach: { words: [レンタル, 身長] }
+    next: form
+
+  form:
+    type: line
+    style: document
+    text: |-
+      レンタル申込書
+      身長：百五十八センチ
+      靴のサイズ：二十四センチ
+      スキーの経験：初めて
+    source: authored
+    variants:
+      - when: { player: male }
+        text: |-
+          レンタル申込書
+          身長：百七十二センチ
+          靴のサイズ：二十七センチ
+          スキーの経験：初めて
+    hints:
+      ja: 書いた用紙です。背の高さ、足の大きさ、スキーをしたことがあるかどうかを書きました。
+      note: 「申込書」＝申し込むための紙。「経験」＝前にしたことがあること。「初めて」＝今までしたことがない。
+      en: "Rental form. Height: (as written). Shoe size: (as written). Skiing experience: first time."
+    next: boots_q
+
+  # The size on her form: 二十四センチ (male players 二十七センチ, in the variant), with です／でお願いします, or the number
+  # alone. Another size is not what she wrote and is in no list.
+  boots_q:
+    type: input
+    speaker: rental-staff
+    text: ありがとうございます。スキーブーツは、何センチになさいますか？
+    source: authored
+    hints:
+      ja: 用紙に書いた靴のサイズを言いましょう。「二十四センチでお願いします」
+      note: 「〜になさいますか」＝〜にしますか（店の人のていねいな言い方）。答えは「〜センチです」「〜センチでお願いします」。
+      en: Thank you. What size ski boots would you like? (Say the size on your form.)
+    accept:
+      - prefix: ['', 靴は, ブーツは, 靴のサイズは]
+        core: [二十四センチです, 二十四センチでお願いします, 二十四です, 二十四でお願いします, 二十四センチ, 二十四センチになります, 二十四センチにします, 二十四センチで, 二十四センチでお願いいたします, 二十四センチをお願いします, 二十四センチください, 二十四センチでいいです, 二十四センチがいいです, 二十四センチでよろしくお願いします]
+    variants:
+      - when: { player: male }
+        hints:
+          ja: 用紙に書いた靴のサイズを言いましょう。「二十七センチでお願いします」
+          note: 「〜になさいますか」＝〜にしますか（店の人のていねいな言い方）。答えは「〜センチです」「〜センチでお願いします」。
+          en: Thank you. What size ski boots would you like? (Say the size on your form.)
+        accept:
+          - prefix: ['', 靴は, ブーツは, 靴のサイズは]
+            core: [二十七センチです, 二十七センチでお願いします, 二十七です, 二十七でお願いします, 二十七センチ, 二十七センチになります, 二十七センチにします, 二十七センチで, 二十七センチでお願いいたします, 二十七センチをお願いします, 二十七センチください, 二十七センチでいいです, 二十七センチがいいです, 二十七センチでよろしくお願いします]
+    next: boots_try
+
+  boots_try:
+    type: line
+    speaker: rental-staff
+    text: こちらです。一度はいて、少し歩いてみてください。つま先が当たったり、きつかったりしませんか？ スキーブーツは、もともと歩きにくいですけどね。
+    source: authored
+    hints:
+      ja: ブーツをはいて歩いてみて、足の先が中にぶつかったり、小さすぎたりしないか、聞いています。
+      note: 「つま先」＝足の指の先。「当たる」＝ぶつかる。「きつい」＝小さくて、体が押される感じ。「歩きにくい」＝歩くのが難しい（〜にくい）。
+      en: Here you are. Try them on and walk a little. Do your toes touch the end, or do they feel tight? Ski boots are hard to walk in anyway, mind you.
+    teach: { words: [つま先, きつい], grammar: [g-yasui-nikui] }
+    next: boots_fit
+
+  boots_fit:
+    type: choice
+    text: 少し歩いてみた。どうだろう？
+    source: authored
+    hints:
+      ja: ブーツの大きさがちょうどいいか、少し小さいか、答えましょう。
+      note: 「ちょうどいい」＝大きすぎず、小さすぎない。「一つ上」＝一つ大きいサイズ。
+      en: I walk a few steps. How do they feel?
+    options:
+      - text: ちょうどいいです。これでお願いします。
+        en: They're just right. I'll take these.
+        next: wear
+      - text: 少しきついです。一つ上のサイズはありますか？
+        en: A little tight. Do you have the next size up?
+        next: boots_bigger
+
+  boots_bigger:
+    type: line
+    speaker: rental-staff
+    text: かしこまりました。では、半センチ大きいものをお持ちします。……こちらはいかがですか？ はい、ちょうどよさそうですね。
+    source: authored
+    hints:
+      ja: 店の人は、少しだけ大きいブーツを持ってきてくれました。今度はちょうどいいようです。
+      note: 「半センチ」＝〇・五センチ。「お持ちします」＝持ってきます（謙譲語）。「〜よさそう」＝見て、いいと思う。
+      en: Certainly. I'll bring you half a size up... How are these? Yes, they look just right.
+    next: wear
+
+  wear:
+    type: line
+    speaker: rental-staff
+    text: ウェアとゴーグルも、こちらでお選びください。……あ、その赤いウェア、よく似合っていますね。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: 赤いウェアにした？ ゴーグルもつけてみてよ。……おっ、似合ってるじゃん。
+        hints:
+          ja: ハルトは、赤い服とゴーグルが、よく合っている、と言っています。
+          note: 「ウェア」＝スキーの時に着る服。「ゴーグル」＝雪や風から目を守る大きなめがね。「似合う」＝その人によく合っている。
+          en: You went for the red jacket? Put the goggles on too... Oh, that suits you.
+    hints:
+      ja: スキーの服とめがねも、ここで選べます。店の人は、赤い服がよく合っている、と言っています。
+      note: 「ウェア」＝スキーの時に着る服。「ゴーグル」＝雪や風から目を守る大きなめがね。「似合う」＝その人によく合っている。店の人は「よくお似合いです」とも言います。
+      en: Please choose your ski wear and goggles here too... Oh, that red jacket really suits you.
+    teach: { words: [ゴーグル, 似合う] }
+    next: to_lesson
+
+  to_lesson:
+    type: line
+    text: 初心者レッスンは、十時から十二時まで。板とストックを持って、集合場所の看板の前に行った。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: じゃあ俺、上のコースで滑ってくる。学生のころは、毎年冬に来てたんだ。初心者レッスン、十二時までだよね？ 終わったら、下のレストハウスで会おう。
+        hints:
+          ja: ハルトはスキーが得意です。レッスンの間、ハルトは上のコースで滑って、十二時のあと、休むところで会うことにしました。
+          note: 「初心者」＝始めたばかりの人。「レストハウス」＝スキー場の、休んだり食べたりする建物。「〜てくる」＝行って、〜して、もどってくる。
+          en: Right, I'll go and ski the upper course. I came every winter when I was a student. The beginners' lesson ends at twelve, right? Let's meet at the rest house at the bottom afterwards.
+        teach: { words: [初心者] }
+    hints:
+      ja: 始めたばかりの人のための教室は、十時から二時間です。スキーと棒を持って、集まる場所に行きました。
+      note: 「初心者」＝始めたばかりの人。「板」＝ここではスキーのこと。「ストック」＝スキーで使う二本の棒。「集合場所」＝みんなが集まるところ。
+      en: The beginners' lesson runs from ten to twelve. I carry my skis and poles to the sign at the meeting point.
+    teach: { words: [初心者] }
+    next: teacher_hi
+
+  teacher_hi:
+    type: line
+    speaker: ski-teacher
+    text: おはようございます！ 今日は、よろしくお願いします。まずは平らなところで、板をはいて歩く練習から始めましょう。
+    source: authored
+    hints:
+      ja: 先生があいさつをしました。最初は、坂ではないところで、スキーをつけて歩く練習をします。
+      note: 「平ら」＝坂や山がなく、まっすぐなこと。「板をはく」＝スキーを足につける（靴と同じで「はく」と言います）。
+      en: Good morning! Nice to have you today. First, let's practise putting the skis on and walking on the flat.
+    teach: { words: [平ら, 板] }
+    next: hanoji
+
+  hanoji:
+    type: line
+    speaker: ski-teacher
+    text: 次は、少しだけ坂になっているところです。板の先をくっつけて、後ろを開いて、ハの字にしてください。ハの字にすると、スピードが出ません。
+    source: authored
+    hints:
+      ja: 二本のスキーの前を近くに、後ろを広くして、カタカナの「ハ」の形にします。こうすると、速くなりません。
+      note: 「ハの字」＝カタカナの「ハ」の形。「くっつける」＝二つの物をぴったり合わせる。「スピードが出る」＝速くなる。
+      en: Next, a place with a slight slope. Put the tips of your skis together and open the backs, in a ハ shape. Like that you won't pick up speed.
+    teach: { words: [ハの字, スピード] }
+    next: slide_out
+
+  slide_out:
+    type: line
+    text: 言われたとおりに立った、その時。板が急に滑り出した。ハの字、ハの字……と思っているうちに、どんどん速くなって、しりもちをついた。
+    source: authored
+    hints:
+      ja: 立ったとたんに、スキーが急に動き始めました。速くなって止まれず、おしりから雪の上に転びました。
+      note: 「滑り出す」＝急に滑り始める（〜出す：急に〜し始める）。「しりもちをつく」＝おしりから下に落ちる。
+      en: I stand the way I was told, and just then my skis suddenly start sliding. "ハ shape, ハ shape..." I think, but I go faster and faster and land on my bottom.
+    teach: { words: [滑り出す], grammar: [g-fukugou-doushi] }
+    next: fall_q
+
+  # The 滑り出す target, polite to the teacher: 急に滑り出しました (+ 板が／勝手に, 〜て止まれませんでした, 〜てしまいました).
+  # A plain account without 滑り出す (止まれませんでした, 急に滑りました, 転びました, 速くなりました) is correct Japanese and
+  # branches to fall_plain, where the teacher says it with 滑り出す. 大丈夫です answers only 大丈夫ですか and is in no list.
+  fall_q:
+    type: input
+    speaker: ski-teacher
+    text: 大丈夫ですか？ けがはありませんね。今、どうしたんですか？
+    source: authored
+    hints:
+      ja: 何があったか、先生に話しましょう。「板が急に滑り出しました」
+      note: 「〜出す」＝急に〜し始める。「滑り出しました」＝急に滑り始めました。「勝手に」＝自分がしようと思わないのに。
+      en: Are you all right? No injuries, good. What happened just now? (Say the skis suddenly started sliding.)
+    accept:
+      - prefix: ['', 板が, 板が急に, 急に, 勝手に, 板が勝手に, 立ったら, 立ったら急に, 立ったら板が急に]
+        core: [滑り出しました, 滑り出して止まれませんでした, 滑り出してしまいました, 滑り出して、止まれませんでした, 滑り出して転びました, 滑り出して、転んでしまいました, 滑り出した, 滑り出して止まれなかった, 滑り出して止まれなかったです]
+      - スキーが急に滑り出しました
+      - スキーが勝手に滑り出しました
+      - 急に動き出しました
+      - 板が急に動き出しました
+    next: wasure
+    branches:
+      - accept:
+          - prefix: ['', 急に, 板が, 板が急に, 立ったら, 立ったら急に, スキーが, スキーが急に]
+            core: [滑りました, 滑って止まれませんでした, 止まれませんでした, 速くなりました, 速くなって止まれませんでした, 滑って転びました, 転びました, 転んでしまいました, 動きました, 止まりませんでした, 止まらなかったです, 止まれなかったです, 滑ってしまいました]
+          - 止まり方がわかりませんでした
+          - 怖かったです
+        next: fall_plain
+
+  fall_plain:
+    type: line
+    speaker: ski-teacher
+    text: 急に滑り出したんですね。大丈夫、最初はみんなそうですよ。
+    source: authored
+    hints:
+      ja: 先生は、スキーが急に動き始めたんですね、始めたばかりの人はみんな同じです、と言っています。
+      note: 「滑り出した」＝急に滑り始めた（〜出す）。「みんなそうです」＝ほかの人も同じです。
+      en: So they suddenly started sliding. Don't worry, everyone does that at first.
+    teach: { grammar: [g-fukugou-doushi] }
+    next: wasure
+
+  wasure:
+    type: line
+    speaker: ski-teacher
+    text: あ、ごめんなさい、言い忘れていました。止まりたい時は、ハの字を大きくすれば止まれます。それから、転ぶ時は、横に座るように転ぶと、痛くないですよ。
+    source: authored
+    hints:
+      ja: 先生は、大事なことを言うのを忘れていました。止まる時は「ハ」の形を大きくします。転ぶ時は、横に座るようにします。
+      note: 「言い忘れる」＝言うのを忘れる（〜忘れる）。「〜ば止まれます」＝〜すれば、止まることができます。「横」＝右か左。
+      en: Oh, sorry, I forgot to tell you. When you want to stop, make the ハ bigger and you'll stop. And when you fall, fall sideways as if sitting down. Then it doesn't hurt.
+    teach: { words: [言い忘れる, 転ぶ], grammar: [g-fukugou-doushi] }
+    next: rest
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  rest:
+    type: choice
+    text: 立ち上がったけど、少し休みたい。どうしよう？
+    source: authored
+    hints:
+      ja: 少し休む場所を選びましょう。上から滑ってくる人もいます。
+      note: 「端」＝真ん中から一番遠いところ。「寄る」＝近くへ行く。「真ん中」＝中心。
+      en: I'm back on my feet, but I'd like a short rest. What should I do?
+    options:
+      - text: コースの端に寄って、休む。
+        en: Move to the edge of the run and rest.
+        next: stop_q
+      - text: 先生のいるところまで、ゆっくり歩いて戻る。
+        en: Walk slowly back to where the teacher is.
+        next: stop_q
+      - text: 転んだところに、そのまま座って休む。
+        en: Sit and rest right where I fell.
+        next: rest_again
+        etiquette:
+          ja: コースの真ん中で止まったり座ったりすると、上から滑ってくる人から見えにくく、ぶつかる危険があります。多くのスキー場では、休む時はコースの端に寄るのがマナーだとされています。
+          en: Stopping or sitting in the middle of a run is dangerous, because people skiing down can't easily see you. At most ski resorts the etiquette is to move to the edge of the run before resting.
+
+  # After the slip: only the two remaining options (she hasn't sat down yet).
+  rest_again:
+    type: choice
+    speaker: ski-teacher
+    text: あ、ここで座ると危ないですよ。上から人が来ますから。
+    source: authored
+    hints:
+      ja: 先生が、コースの真ん中は危ないと言っています。別の場所で休みましょう。
+      note: 「危ない」＝けがをするかもしれない。「上から人が来る」＝上から滑ってくる人がいる。
+      en: Oh, it's dangerous to sit here. People come down from above.
+    options:
+      - text: コースの端に寄って、休む。
+        en: Move to the edge of the run and rest.
+        next: stop_q
+      - text: 先生のいるところまで、ゆっくり歩いて戻る。
+        en: Walk slowly back to where the teacher is.
+        next: stop_q
+
+  # The teacher's quiz (wasure showed the answer): ハの字を大きくします (+ 大きく開きます／広げます, plain forms, すれば
+  # 止まれます). ハの字にします is half right → stop_half; 転びます／座ります (the joke answer) → stop_fall; both rejoin.
+  stop_q:
+    type: input
+    speaker: ski-teacher
+    text: じゃあ、問題です。止まりたい時は、どうしますか？
+    source: authored
+    hints:
+      ja: さっき先生が言ったことを思い出しましょう。「ハの字を大きくします」
+      note: 「大きくする」＝い形容詞の「い」を「く」にして「する」。「ハの字」は「はのじ」と読みます。
+      en: Now, a question. What do you do when you want to stop?
+    accept:
+      - prefix: ['', 止まりたい時は, 板を, スキーを]
+        core: [ハの字を大きくします, ハの字を大きくする, ハの字を大きくすれば止まれます, ハの字を大きくすればいいです, ハの字を大きくすると止まります, ハの字を大きく開きます, ハの字を広げます, ハの字を広くします, ハの字を大きくして止まります, ハの字を大きくしてください, ハの字を大きくすればいい, ハの字をもっと大きくします, ハの字を大きくするんです, ハの字を大きくすればいいんです]
+      - 後ろを大きく開きます
+      - 板の後ろを大きく開きます
+      - 板の後ろを広げます
+      - ハの字を大きく
+    next: lift
+    branches:
+      - accept:
+          - prefix: ['', 板を, スキーを]
+            core: [ハの字にします, ハの字にする, ハの字にすれば止まれます, ハの字にすると止まります, ハの字です, ハの字]
+        next: stop_half
+      - accept: [転びます, 横に転びます, 座ります, 横に座ります, 転ぶ, 座るように転びます]
+        next: stop_fall
+
+  stop_half:
+    type: line
+    speaker: ski-teacher
+    text: そうです！ そして、止まりたい時は、そのハの字を大きくするんです。
+    source: authored
+    hints:
+      ja: 半分正解です。止まる時は、「ハ」の形をもっと大きくします。
+      note: 「そして」＝それから。「〜んです」＝説明する言い方。
+      en: That's it! And when you want to stop, you make that ハ bigger.
+    next: lift
+
+  stop_fall:
+    type: line
+    speaker: ski-teacher
+    text: あはは、それは最後の方法ですね。止まりたい時は、ハの字を大きくする。覚えてくださいね。
+    source: authored
+    hints:
+      ja: 先生は笑っています。転ぶのは最後の方法で、止まる時は「ハ」の形を大きくします。
+      note: 「方法」＝やり方。「最後の方法」＝ほかに何もできない時の、やり方。
+      en: Ha ha, that's the last resort. To stop, make the ハ bigger. Remember that.
+    next: lift
+
+  lift:
+    type: line
+    speaker: ski-teacher
+    text: では、リフトで少し上まで行って、滑ってみましょう。ゆっくり滑り始めて、ハの字のまま下まで来てください。滑り終わったら、リフトの横で待っていてくださいね。
+    source: authored
+    hints:
+      ja: いすのような乗り物で上に行ってから、滑ります。ゆっくり滑ってきて、下に着いたら、乗り物の横で待ちます。
+      note: 「リフト」＝スキー場で、人を上に運ぶいす。「滑り始める」＝滑ることを始める（〜始める）。「滑り終わる」＝最後まで滑る（〜終わる）。
+      en: Now let's take the lift up a little way and ski down. Start off slowly and come down in the ハ shape all the way. When you've finished, wait by the lift.
+    teach: { words: [リフト], grammar: [g-fukugou-doushi, g-te-miru] }
+    next: run
+
+  run:
+    type: line
+    text: 深呼吸して、ゆっくり滑り始めた。速くなりそうになったら、ハの字を大きくする。風が冷たくて、気持ちいい。一度も転ばないで、下まで滑り続けた。
+    source: authored
+    hints:
+      ja: 大きく息をして、ゆっくり滑り出しました。速くなる前に「ハ」の形を大きくして、転ばずに一番下まで滑りました。
+      note: 「深呼吸」＝大きく、ゆっくり息をすること。「滑り続ける」＝止まらないで、ずっと滑る（〜続ける）。「〜ないで」＝〜しないで。
+      en: I take a deep breath and slowly start off. Whenever I'm about to speed up, I make the ハ bigger. The wind is cold and feels good. I ski all the way down without falling once.
+    teach: { words: [深呼吸], grammar: [g-fukugou-doushi] }
+    next: finish
+
+  finish:
+    type: line
+    speaker: ski-teacher
+    text: すごい！ 上手ですよ。初めてで一度も転ばなかった人は、なかなかいません。
+    source: authored
+    hints:
+      ja: 先生がほめています。初めての日に一回も転ばない人は、少ないそうです。
+      note: 「上手」＝うまい、よくできる。「なかなかいません」＝あまりいません、少ないです。
+      en: Brilliant! You're good. Not many people get through their first time without falling once.
+    teach: { words: [上手] }
+    next: praise
+
+  praise:
+    type: choice
+    text: 先生にほめられた。何て言おう？
+    source: authored
+    hints:
+      ja: ほめてくれた先生に、返事をしましょう。
+      note: 「教え方」＝教えるやり方。「おかげです」＝あなたが助けてくれたから、いいことがありました。
+      en: The teacher praised me. What should I say?
+    options:
+      - text: ありがとうございます。先生の教え方がわかりやすかったおかげです。
+        en: Thank you. It's thanks to your clear teaching.
+        next: lesson_end
+      - text: ありがとうございます。でも、まだちょっと怖いです。
+        en: Thank you. But I'm still a bit scared.
+        next: lesson_end
+
+  lesson_end:
+    type: line
+    speaker: ski-teacher
+    text: 今日のレッスンはここまでです。午後は、このコースで練習を続けてください。上のリフトに乗り換えて、長いコースに行くのは、もう少し慣れてからにしましょうね。
+    source: authored
+    hints:
+      ja: レッスンは終わりです。午後も同じところで練習します。上の長いコースに行くのは、もっと上手になってからです。
+      note: 「乗り換える」＝乗っている物をおりて、別の物に乗る（〜換える）。「慣れる」＝何回もして、ふつうにできるようになる。
+      en: That's all for today's lesson. This afternoon, keep practising on this run. Changing to the upper lift for the long runs can wait until you're a bit more used to it.
+    teach: { words: [乗り換える, 慣れる], grammar: [g-fukugou-doushi] }
+    next: meet
+
+  meet:
+    type: line
+    text: 先生にお礼を言って、レストハウスに入った。窓の外では、上手な人たちが、上のコースをすごいスピードで滑っている。いつか、あそこまで行けるかな。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: お疲れ！ 最後の一本、リフトの上から見てたよ。一度も転ばないで、ずっと滑り続けてたじゃん。すごいよ、初めてなのに。
+        hints:
+          ja: ハルトが、上からずっと見ていました。一回も転ばずに最後まで滑ったので、ほめています。
+          note: 「一本」＝ここでは、上から下まで一回滑ること。「滑り続ける」＝止まらないで、ずっと滑る。「〜のに」＝思っていたことと違って、おどろく気持ち。
+          en: Well done! I watched your last run from the lift. You kept going the whole way without falling once. That's great, for a first time.
+        teach: { grammar: [g-fukugou-doushi] }
+    hints:
+      ja: お礼を言って、休むための建物に入りました。外では、上手な人が速く滑っています。いつか自分も上のコースに行きたいです。
+      note: 「レストハウス」＝スキー場の、休んだり食べたりする建物。「いつか」＝いつかわからないけれど、これからのある時。
+      en: I thank the teacher and go into the rest house. Outside the window, good skiers fly down the upper runs. I wonder if I'll get up there one day.
+    teach: { words: [レストハウス] }
+    next: close
+
+  close:
+    type: line
+    text: 温かいカレーを食べて、午後も同じコースで二時まで練習した。足はもうがくがくだ。でも、スキーって、こんなに楽しかったんだ。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: レストハウスで温かいカレーを食べて、午後はハルトと同じコースで二時まで練習した。足はもうがくがくだ。でも、スキーって、こんなに楽しかったんだ。
+    hints:
+      ja: 昼ご飯にカレーを食べて、午後も二時まで練習しました。足がとても疲れましたが、スキーはとても楽しかったです。
+      note: 「がくがく」＝疲れて、足などがふるえる様子。「〜って」＝〜は（話し言葉）。「こんなに楽しかったんだ」＝初めて知って、おどろく気持ち。
+      en: I have a hot curry and practise on the same run until two. My legs are like jelly. But who knew skiing was this much fun.
+    teach: { words: [がくがく] }
+    next: done
+
+  done:
+    type: end
