@@ -14,3 +14,8 @@ Written by the implementer (Claude, agent B), 2026-12-24. Fictional, `source: au
 ## Decisions
 
 (controller's language review)
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
+Checked: 恵方 北北西 is the real 2027 direction (丁 year).
