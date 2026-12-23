@@ -1,0 +1,416 @@
+# Day 27, 昼 at the ファミレス (Saturday 26 December): lunch with ハルト as a break from the 大掃除 (f-m only). Other profiles
+# skip this slot (romance is f-m only, story ruling 6).
+# Canon before today (docs/canon.md "Day 21 haruto call (f-m)", "Day 26 thanks (f-m)", "Day 27 osoji"): on day 21 they agreed
+#   on lunch together this Saturday as a cleaning break; on day 26 they fixed 十二時 at 駅前のファミレス. This morning she
+#   cleaned from 七時 to 十一時半 and found the spare key behind the shelf. His room still has a year's dust (day 21). The
+#   cleaning 重曹 was in the supermarket's 大掃除コーナー near the entrance (day21-supermarket). She goes home to her family at
+#   the end of the year (return_day; not named here). Day 3 was their first dinner here (dinner menu); today is the weekend
+#   lunch menu.
+# Flow: arrive (ハルト was already waiting at the entrance: 待っていた) → hi (choice, both fine: how the cleaning went) →
+#   hi_reply → want (choice; etiquette: 何でもいい leaves him to decide alone → want_again with the two remaining) →
+#   want_reply → menu (document: weekend lunch, desserts) → what_q (typed, the Nにする target, casual): 俺は日替わりにする。
+#   {player}は？ → ハンバーグランチにする; a plain answer (ハンバーグがいい／カレーで／パスタ) is correct Japanese and branches to
+#   what_plain, where he models 〜にする, then rejoins → order_q (typed, polite to the 店員: 〜にします／〜をお願いします) →
+#   staff_ok → talk (choice: where she bought the 重曹) → haruto_buy → new_year (choice) → new_year_reply → dessert_q (typed,
+#   Nにする again: 俺はプリンにしようかな → アイスにする; plain → dessert_plain; no dessert → dessert_no) → dessert_ok → bill
+#   (choice, both fine: he treats, or 割り勘) → bye → end.
+# Grammar: g-ni-suru (new note, vault "Nにします (valinta, paatos)"): what_q's text (俺は日替わりにする), what_plain,
+#   dessert_q, dessert_ok and her typed answers. Review: g-te-ita (待っていた, arrive), g-ku-suru (ピカピカにした, hi option).
+# Carried over: ファミレス, 注文, ドリンクバー, 割り勘 (day3-date), 休憩 (day21-haruto-call), 重曹 (day21), 合鍵 (day27-osoji).
+# Speech: ハルト casual male (俺, 〜な, 〜わ, 〜じゃん); the player casual to him, polite to the 店員; the 店員 接客敬語.
+# Etiquette point: answering "what do you feel like eating?" with 何でもいい can leave the other person to decide alone;
+#   many people give at least a hint (温かいもの, 〜の気分) (hedged).
+# Relationships: partner +1 for a helpful answer at want on the first try.
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 27 haruto lunch (f-m)"): 十二時 at 駅前のファミレス, busy with families; the weekend lunch
+#   menu (11時–15時: 日替わりランチ (today チキン南蛮) 850円, ハンバーグランチ 950円, カレーライス 750円, きのこの和風パスタ 800円,
+#   all with soup and salad; ドリンクバー ＋200円; プリン 300円, バニラアイス 250円); ハルト had the 日替わり; he will buy 重曹
+#   on the way home and clean tomorrow; they won't meet again until the new year (she goes home); he paid, or they split it.
+# Typed answers in full forms; the engine strips fillers (じゃあ、えっと、) and a final ね／よ. A bare うん／はい names no dish
+#   and is in no list; dishes not on the menu (ラーメン) are rejected. 大丈夫 at dessert_q is ambiguous (yes or no) and in no list.
+# validate warnings kept: "ハルト" (the partner's name; names have no JMdict entry); 日替わり (the authored gloss pin "daily
+#   special": JMdict's entry has only "changing every day"); 会える (the potential of 会う, as in day3-date); せる (the
+#   causative お待たせいたしました, as in day3-date); the menu's bare digits. Furigana is right for all of them (export);
+#   日替わり is a teach word and its card shows the gloss.
+id: day27-haruto-lunch
+title: 昼・掃除の休憩
+review: ai-checked
+profiles: [f-m]
+start: arrive
+readings:
+  ファミレス: ふぁみれす
+  ドリンクバー: どりんくばー
+  十二時: じゅうにじ
+  十一時: じゅういちじ
+  十五時: じゅうごじ
+  家族連れ: かぞくづれ
+  日替わり: ひがわり
+  チキン南蛮: ちきんなんばん
+  和風: わふう
+  大掃除: おおそうじ
+  割り勘: わりかん
+  一人: ひとり
+  一口: ひとくち
+  ご褒美: ごほうび
+  笑: わら              # （笑） is read わら
+  二人: ふたり          # 二人とも: ふたり, not ににん
+  寄っ: { reading: よっ, base: 寄る }
+  二名様: にめいさま
+  合鍵: あいかぎ
+  大掃除コーナー: おおそうじこーなー
+  入口: いりぐち
+  来年: らいねん
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  大掃除: 1414390                    # "major cleanup", as in day21-osoji-plan
+  気分: { id: 1222590, sense: 1 }    # ハンバーグの気分: "feeling, mood"
+  日替わり: { gloss: "daily special (a dish that changes every day)" }   # JMdict 1611310 has only "changing every day"
+  ご褒美: { id: 2211980, sense: 2 }  # 掃除のご褒美: "treat, small joy"
+  進む: { id: 1365980, sense: 3 }    # 掃除、進んだ？: "to make progress"
+  寄る: { id: 1219680, sense: 3 }    # 帰りに寄る: "to stop by, to drop by"
+  無理: { id: 1530970, sense: 5 }    # 無理するな: "to work too hard, to try too hard"
+  一口: { id: 1162370, sense: 1 }    # 一口食べる？: "mouthful, bite"
+nodes:
+  arrive:
+    type: line
+    text: 十二時少し前、駅前のファミレス。土曜日の昼で、店の中は家族連れでいっぱいだ。ハルトは、もう入口の前で待っていた。
+    source: authored
+    hints:
+      ja: お昼の十二時ごろ、ファミレスに着きました。家族がたくさん来ています。ハルトが先に来ていました。
+      note: 「家族連れ」＝家族といっしょに来た人たち。「待っていた」＝私が着いた時、もう待っている最中だった（〜ていた）。
+      en: A little before twelve, the family restaurant by the station. It's Saturday lunchtime and the place is full of families. Haruto was already waiting in front of the entrance.
+    teach: { words: [家族連れ, 入口], grammar: [g-te-ita] }
+    next: hi
+
+  hi:
+    type: choice
+    speaker: partner
+    text: おつかれ！ 掃除、どう？ 進んだ？
+    source: authored
+    hints:
+      ja: ハルトは、大掃除がどのくらい終わったか、聞いています。
+      note: 「進む」＝ここでは、仕事が先へ行く、終わりに近づく。
+      en: Hey, good work! How's the cleaning? Getting anywhere?
+    teach: { words: [進む] }
+    options:
+      - { text: ほとんど終わったよ！ 棚の後ろから、なくした合鍵も出てきたの。, en: "Almost done! And I found my lost spare key behind the shelf.", next: hi_reply }
+      - { text: うん、キッチンもお風呂も、ピカピカにした！, en: "Yeah, I got the kitchen and the bath sparkling!", next: hi_reply }
+
+  hi_reply:
+    type: line
+    speaker: partner
+    text: すごいじゃん。朝から、ずっとやってたんだな。俺なんか、まだ何もしてないわ（笑）。
+    source: authored
+    hints:
+      ja: ハルトは、ほめています。自分の部屋の掃除は、まだ始めていません。
+      note: 「〜じゃん」＝「〜じゃないか」のくだけた言い方。「俺なんか」＝自分を低く言う言い方。
+      en: That's great. You've been at it since the morning, huh. Me, I haven't done a thing yet (lol).
+    next: want
+
+  want:
+    type: choice
+    speaker: partner
+    text: 腹減ったな。何食べたい？
+    source: authored
+    hints:
+      ja: ハルトは、何を食べたいか聞いています。食べたいものの、ヒントだけでも言いましょう。
+      note: 「腹減った」＝「おなかがすいた」の男性のくだけた言い方。「〜の気分」＝〜が食べたい感じ。
+      en: I'm starving. What do you feel like eating?
+    options:
+      - text: 温かいものが食べたいな。外、寒かったし。
+        en: Something warm. It was cold outside.
+        next: want_reply
+        effects: { relationships: { partner: 1 } }
+      - text: 掃除でいっぱい動いたから、ハンバーグの気分！
+        en: I've been moving around so much cleaning, I'm in a hamburg steak mood!
+        next: want_reply
+        effects: { relationships: { partner: 1 } }
+      - text: 何でもいいよ。
+        en: Anything's fine.
+        next: want_again
+        etiquette:
+          ja: 「何食べたい？」に「何でもいい」と答えると、相手が一人で決めなければならず、こまることがあります。「温かいもの」「〜の気分」のように、ヒントだけでも言う人が多いです（気にしない人もいます）。
+          en: Answering "what do you feel like eating?" with "anything's fine" can leave the other person to decide alone. Many people give at least a hint, like "something warm" or "I'm in the mood for…" (some people don't mind).
+
+  # After the slip: only the two helpful answers.
+  want_again:
+    type: choice
+    text: ……ハルトが、少しこまった顔をしている。ヒントくらい言おう。
+    source: authored
+    hints:
+      ja: 何が食べたいか、少しでも言いましょう。
+      note: 「ヒント」＝答えを見つけるための、小さな手がかり。「〜くらい」＝少なくとも〜は。
+      en: ...Haruto looks a bit stuck. I should at least give him a hint.
+    options:
+      - { text: 温かいものが食べたいな。外、寒かったし。, en: Something warm. It was cold outside., next: want_reply }
+      - { text: 掃除でいっぱい動いたから、ハンバーグの気分！, en: "I've been moving around so much cleaning, I'm in a hamburg steak mood!", next: want_reply }
+
+  want_reply:
+    type: line
+    speaker: 店員
+    text: お待たせいたしました。二名様ですね。こちらのお席へどうぞ。こちら、週末のランチメニューでございます。
+    source: authored
+    hints:
+      ja: 店員さんが来て、席へ案内してくれました。週末のお昼のメニューをくれました。
+      note: 「二名様」＝二人のお客様。「週末」＝土曜日と日曜日。「〜でございます」＝「〜です」のとてもていねいな言い方。
+      en: Thank you for waiting. Two people? This way, please. Here is our weekend lunch menu.
+    teach: { words: [週末] }
+    next: menu
+
+  menu:
+    type: line
+    style: document
+    text: |-
+      【週末ランチ】11時～15時
+      日替わりランチ（今日はチキン南蛮）　850円
+      ハンバーグランチ　950円
+      カレーライス　750円
+      きのこの和風パスタ　800円
+      ※ランチは、すべてスープとサラダ付き
+      ［デザート］
+      プリン　300円
+      バニラアイス　250円
+    source: authored
+    hints:
+      ja: 四つのランチがあります。どれも、スープとサラダがついています。デザートは、プリンとアイスです。
+      note: 「日替わり」＝毎日、ちがうものになること。「和風」＝日本のやり方。「〜付き」＝〜がついている。
+      en: "[Weekend lunch] 11:00–15:00. Daily lunch special (today: chicken nanban) ¥850 / Hamburg steak lunch ¥950 / Curry rice ¥750 / Mushroom pasta, Japanese style ¥800 / * All lunches come with soup and salad / [Desserts] Pudding ¥300 / Vanilla ice cream ¥250"
+    teach: { words: [日替わり, 和風] }
+    next: what_q
+
+  # The Nにする target (casual, to ハルト): every lunch on the menu + にする／にしよう／にしようかな; 私も日替わり／同じの too.
+  # A plain answer (〜がいい／〜で／〜かな／a bare dish) is correct Japanese and branches to what_plain, which models it.
+  what_q:
+    type: input
+    speaker: partner
+    text: 俺は日替わりにする。チキン南蛮、好きなんだ。{player}は？
+    source: authored
+    hints:
+      ja: どのランチを食べるか決めて、言いましょう。「ハンバーグランチにする」
+      note: 「名詞＋にする」＝いくつかの中から、えらんで決める。友だちには「〜にする」「〜にしようかな」と言います。
+      en: I'm getting the daily special. I love chicken nanban. What about you?
+    teach: { grammar: [g-ni-suru] }
+    accept:
+      - prefix: [日替わりランチ, 日替わり, チキン南蛮, ハンバーグランチ, ハンバーグ, カレーライス, カレー, きのこの和風パスタ, きのこのパスタ, 和風パスタ,
+          パスタ, 私は日替わりランチ, 私は日替わり, 私はチキン南蛮, 私はハンバーグランチ, 私はハンバーグ, 私はカレーライス, 私はカレー,
+          私はきのこの和風パスタ, 私はきのこのパスタ, 私は和風パスタ, 私はパスタ, 私も日替わりランチ, 私も日替わり, 私もチキン南蛮, 私も同じの,
+          私も同じもの, 私もそれ, 同じの]
+        core: [にする, にしよう, にしようかな, にしよっかな, にします, にするね, にしようと思う, とドリンクバーにする, にする。ドリンクバーも]
+    next: order_q
+    branches:
+      - accept:
+          - prefix: [日替わりランチ, 日替わり, チキン南蛮, ハンバーグランチ, ハンバーグ, カレーライス, カレー, きのこの和風パスタ, きのこのパスタ, 和風パスタ,
+              パスタ, 私はハンバーグ, 私はカレー, 私はパスタ, 私は日替わり, 私も日替わり, 私も同じの]
+            core: [がいい, がいいな, で, かな, を食べる, が食べたい, を食べようかな, がいいかな, です, だね]
+          - 日替わりランチ
+          - 日替わり
+          - チキン南蛮
+          - ハンバーグランチ
+          - ハンバーグ
+          - カレーライス
+          - カレー
+          - きのこの和風パスタ
+          - きのこのパスタ
+          - 和風パスタ
+          - パスタ
+          - 私も日替わり
+          - 私もチキン南蛮
+          - 私も同じの
+          - 同じの
+        next: what_plain
+
+  what_plain:
+    type: line
+    speaker: partner
+    text: お、決まったな。じゃあ、それにしよう。ボタン押すぞ。
+    source: authored
+    hints:
+      ja: ハルトは、何にするか決まったとわかりました。店員さんを呼びます。
+      note: 「名詞（それ）＋にする」＝えらんで決める。「〜ぞ」＝男性の、強めのくだけた言い方。
+      en: Oh, decided? Then that's what we'll get. I'm pressing the button.
+    teach: { grammar: [g-ni-suru] }
+    next: order_q
+
+  # Polite, to the 店員: every lunch + にします／をお願いします／をください／で. All are one direction here (the Nにする
+  # drill was what_q), so no branch.
+  order_q:
+    type: input
+    speaker: 店員
+    text: お待たせいたしました。ご注文をお伺いします。……日替わりランチがお一つですね。お客様は、いかがなさいますか？
+    source: authored
+    hints:
+      ja: ハルトが先に注文しました。あなたの食べたいものを、ていねいに言いましょう。「ハンバーグランチにします」
+      note: 「お伺いします」＝聞きます（店員の謙譲語）。店員さんには「〜にします」「〜をお願いします」と、です・ますで言います。
+      en: Thank you for waiting. May I take your order? ... One daily lunch special. And what would you like?
+    teach: { words: [注文] }
+    accept:
+      - prefix: [日替わりランチ, 日替わり, チキン南蛮, ハンバーグランチ, ハンバーグ, カレーライス, カレー, きのこの和風パスタ, きのこのパスタ, 和風パスタ,
+          パスタ, 私は日替わりランチ, 私はハンバーグランチ, 私はハンバーグ, 私はカレーライス, 私はカレー, 私はきのこの和風パスタ, 私はパスタ,
+          私も日替わりランチ, 私も同じもの, 私も同じの]
+        core: [にします, をお願いします, でお願いします, お願いします, をください, ください, を一つお願いします, 一つお願いします, を一つ, 一つ, で,
+          にしてください, とドリンクバーをお願いします, とドリンクバーにします, をお願いできますか]
+      - 私もお願いします
+      - ハンバーグランチ
+      - カレーライス
+      - きのこの和風パスタ
+      - 日替わりランチ
+    next: staff_ok
+
+  staff_ok:
+    type: line
+    speaker: 店員
+    text: かしこまりました。スープとサラダは、あちらのコーナーから、ご自由にお取りください。
+    source: authored
+    hints:
+      ja: わかりました。スープとサラダは、あそこにあります。自分で好きなだけ取ってください。
+      note: 「かしこまりました」＝わかりました（お店のていねいな言い方）。「ご自由に」＝好きなように。
+      en: Certainly. Please help yourselves to soup and salad from the corner over there.
+    next: talk
+
+  talk:
+    type: choice
+    speaker: partner
+    text: そうだ、俺も明日、掃除しようかな。ほこりがすごいんだ。重曹って、どこで買った？
+    source: authored
+    hints:
+      ja: ハルトも、明日、部屋の掃除をするつもりです。重曹をどこで買ったか、教えましょう。
+      note: 「重曹」＝掃除や料理に使う白い粉。「〜しようかな」＝まだ少し迷いながら、そうするつもり。
+      en: Oh yeah, maybe I'll clean tomorrow too. The dust is terrible. Where did you buy the baking soda?
+    teach: { words: [重曹] }
+    options:
+      - { text: 駅前のスーパー。入口の近くに、大掃除コーナーがあったよ。, en: "The supermarket by the station. There was a big-clean corner near the entrance.", next: haruto_buy }
+      - { text: スーパーの大掃除コーナー！ 掃除用のほうが、料理用より安いよ。, en: "The big-clean corner at the supermarket! The cleaning kind is cheaper than the cooking kind.", next: haruto_buy }
+
+  haruto_buy:
+    type: line
+    speaker: partner
+    text: 了解。じゃあ、帰りに寄って買ってくわ。年末は実家に帰るんだろ？ その前に会えて、よかった。
+    source: authored
+    hints:
+      ja: ハルトは、帰る時にスーパーで重曹を買います。年の終わりに家族の家へ帰る前に、会えてうれしいと言っています。
+      note: 「寄る」＝ほかの場所へ行く途中で、ちょっと行く。「買ってく」＝「買っていく」の短い言い方。「実家」＝親の家。
+      en: Got it. I'll drop in and buy some on the way home, then. You're going home to your family at the end of the year, right? I'm glad we got to meet before that.
+    teach: { words: [寄る, 実家] }
+    next: new_year
+
+  new_year:
+    type: choice
+    text: 次に会えるのは、来年になる。
+    source: authored
+    hints:
+      ja: 年が変わるまで、ハルトとは会えません。気持ちを伝えましょう。
+      note: 「来年」＝次の年。
+      en: The next time we see each other will be next year.
+    options:
+      - { text: うん。来年も、よろしくね。, en: "Yeah. Here's to next year, too.", next: new_year_reply }
+      - { text: 帰ったら、すぐ連絡するね。年明けに、また会おう。, en: "I'll message you as soon as I'm back. Let's meet again in the new year.", next: new_year_reply }
+
+  new_year_reply:
+    type: line
+    speaker: partner
+    text: おう。……あ、来た来た。うまそう！
+    source: authored
+    hints:
+      ja: ハルトは「うん」と答えました。そこへ、料理が来ました。おいしそうです。
+      note: 「おう」＝「うん」の男性のくだけた言い方。「うまそう」＝「おいしそう」のくだけた言い方。
+      en: Yeah. ...Oh, here it comes. Looks great!
+    next: dessert_q
+
+  # Nにする again (casual): a dessert + にする／にしよう; plain (〜がいい／bare) → dessert_plain; no dessert → dessert_no.
+  dessert_q:
+    type: input
+    speaker: partner
+    text: ごちそうさま。デザートも食べる？ 俺は、プリンにしようかな。
+    source: authored
+    hints:
+      ja: デザートを食べるなら、どれにするか言いましょう。「アイスにする」。食べないなら「私はいい」と言えます。
+      note: 「名詞＋にしようかな」＝少し迷いながら、それに決める言い方。
+      en: That was good. Want dessert too? I think I'll go for the pudding.
+    teach: { words: [デザート, プリン], grammar: [g-ni-suru] }
+    accept:
+      - prefix: [プリン, アイス, バニラアイス, 私はプリン, 私はアイス, 私はバニラアイス, 私もプリン, 私も同じの, 同じの]
+        core: [にする, にしよう, にしようかな, にします, にするね]
+    next: dessert_ok
+    branches:
+      - accept:
+          - prefix: [プリン, アイス, バニラアイス, 私はアイス, 私もプリン]
+            core: [がいい, がいいな, で, かな, 食べる, が食べたい, を食べる, です]
+          - プリン
+          - アイス
+          - バニラアイス
+          - 私もプリン
+          - 食べる
+          - 食べたい
+          - うん、食べる
+        next: dessert_plain
+      - accept:
+          - prefix: ['', 私は, 今日は, デザートは, 私はデザートは]
+            core: [いい, いいや, いらない, やめておく, 遠慮しておく, お腹いっぱい, もうお腹いっぱい, 食べない, 今日はいい, いいかな]
+          - ううん、いい
+          - ううん、お腹いっぱい
+        next: dessert_no
+
+  dessert_plain:
+    type: line
+    speaker: partner
+    text: よし、それにしよう。掃除のご褒美だな。
+    source: authored
+    hints:
+      ja: デザートが決まりました。ハルトは、がんばって掃除したお礼だと言っています。
+      note: 「名詞（それ）＋にする」＝えらんで決める。「ご褒美」＝よくやった人に、あげるもの。
+      en: Right, that's settled. A reward for all the cleaning.
+    teach: { words: [ご褒美], grammar: [g-ni-suru] }
+    next: bill
+
+  dessert_no:
+    type: line
+    speaker: partner
+    text: そっか。じゃあ、俺だけプリンにするわ。一口、食べる？
+    source: authored
+    hints:
+      ja: あなたはデザートを食べません。ハルトだけ、プリンを食べます。少しあげようかと聞いています。
+      note: 「名詞＋にする」＝えらんで決める。「一口」＝口に一回入れるくらいの量。
+      en: Okay. Then I'll just get the pudding for myself. Want a bite?
+    teach: { words: [一口], grammar: [g-ni-suru] }
+    next: bill
+
+  dessert_ok:
+    type: line
+    speaker: partner
+    text: いいね。じゃあ、デザートは二人とも決まり。掃除のご褒美だな。
+    source: authored
+    hints:
+      ja: 二人とも、デザートを食べます。ハルトは、がんばって掃除したお礼だと言っています。
+      note: 「決まり」＝決まったこと。「ご褒美」＝よくやった人に、あげるもの。
+      en: Nice. Desserts decided for both of us, then. A reward for all the cleaning.
+    teach: { words: [ご褒美] }
+    next: bill
+
+  bill:
+    type: choice
+    speaker: partner
+    text: （伝票を取って）今日は俺が出すよ。この前、手袋もらったし。
+    source: authored
+    hints:
+      ja: ハルトが、お金を払うと言っています。お礼を言っても、半分ずつにしようと言っても、いいです。
+      note: 「伝票」＝注文したものと値段が書いてある紙。「出す」＝ここでは、お金を払う。
+      en: (Picking up the bill) I'll get this today. You gave me gloves the other day, after all.
+    teach: { words: [伝票] }
+    options:
+      - { text: ありがとう。じゃあ、ごちそうになるね。, en: "Thank you. I'll let you treat me, then.", next: bye }
+      - { text: ううん、今日は割り勘にしよう。プレゼントは、お互いさまだし。, en: "No, let's split it today. We both gave presents.", next: bye }
+
+  bye:
+    type: line
+    speaker: partner
+    text: じゃ、俺はスーパーに寄ってくわ。残りの掃除、無理するなよ。
+    source: authored
+    hints:
+      ja: ハルトは、スーパーへ行きます。掃除をがんばりすぎないで、と言っています。
+      note: 「残り」＝まだ終わっていないもの。「無理するな」＝がんばりすぎないで（男性のくだけた言い方）。
+      en: Well, I'll drop by the supermarket. Don't overdo the rest of the cleaning.
+    teach: { words: [残り, 無理] }
+    next: done
+
+  done:
+    type: end
