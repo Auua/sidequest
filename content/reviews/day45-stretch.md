@@ -22,3 +22,7 @@ Written by the implementer (Claude, agent D), 2026-12-23. All lines `source: aut
 ## Decisions
 
 (controller's language review)
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Set `review: ai-checked`.

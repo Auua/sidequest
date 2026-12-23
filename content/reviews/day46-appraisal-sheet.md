@@ -20,3 +20,8 @@ Written by the implementer (Claude, agent D), 2026-12-23. All lines `source: aut
 ## Decisions
 
 (controller's language review)
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Set `review: ai-checked`.
+Checked: the 反省点 (staging settings file) matches day 15 canon; ruling 6 met here (ばよかった, ばのに for all profiles).
