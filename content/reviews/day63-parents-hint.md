@@ -14,3 +14,7 @@ No Gemini in Build 9 (Anna): the controller does the language review and records
 - answer_q sets the flag on the next line: yes (会いたい, 会いたいって伝えて, 楽しみにしてるって伝えて, よろしくお伝えください, 喜んで; partner +1) or think (少し考えさせて, 時間をちょうだい, ちょっと待って). Bare うん／いいよ／大丈夫 are in neither list.
 - Pins: 送る sense 2 (see off), 楽しみ sense 2, 胸 sense 3 (heart), 明るい sense 3 (cheerful); readings 二人 ふたり, 四時 よじ, 五時 ごじ, 母さん, 親父, そういえば and どきっと merged.
 - Probe (real JMdict, /tmp/sidequest-day63/probe.mts): you_q 42 answers, answer_q 36; 78/78 as intended.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

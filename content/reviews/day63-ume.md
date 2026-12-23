@@ -15,3 +15,7 @@ No Gemini in Build 9 (Anna): the controller does the language review and records
 - Pins: 梅 1473460, 反対 sense 2 (opposite), 句 sense 4 (haiku), 格好 sense 2, せっかく authored gloss (JMdict's senses miss "while I'm here"), ひか → 引く sense 6 (風邪をひかない; warns "matches no word" in f-m, where the line is ハルト's).
 - Probe (real JMdict, /tmp/sidequest-day63/probe.mts): samui_q 46 answers × alone and f-m, order_q 21 alone / 8 f-m; all as intended after adding うん、私も／はい、私も prefixes (うん、私も寒がり first missed).
 - 佐藤さん's part line (alone) says the red plum's 見ごろ is mid-February (news); day63-sunday recalls it with と聞いた.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

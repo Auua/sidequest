@@ -13,3 +13,8 @@ No Gemini in Build 9 (Anna): the controller does the language review and records
 - reply_q: と聞いた forms → tanaka_yes; a plain はい、聞きました／知っています → tanaka_plain, where 先輩 says 合格したと聞いて. いいえ is in no list (she heard it from him).
 - The calendar writes weekdays as 月曜日… (the short （月） read つき in the tokenizer). Pins: いよいよ sense 2, おかげ sense 2, セット sense 2, 届く sense 2; merged 誕生日, 宅配便, 天気予報, the dates.
 - Probe (real JMdict, /tmp/sidequest-day63/probe.mts): reply_q 31 answers, 31/31 as intended.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
+Checked: the gloves are her day-20 Christmas present (f-m). Sunday recap lines (鈴木さん told her Wed, the present sent Thu, the 恵方巻 reserved) to be matched against days 59–61 at merge.
