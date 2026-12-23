@@ -93,7 +93,7 @@ describe('day33-akeome playthrough', () => {
     expect(lineText('haruto_omikuji')).toContain('親父')
     expect(lineText('haruto_omikuji')).toContain('実家')
     expect(lineText('haruto_omikuji')).toContain('俺も吉')
-    expect(lineText('close')).toContain('お母さん')
+    expect(lineText('close')).toContain('母がこっちを見て')
   })
 
   it('omikuji_kept true shows the wallet line; false and unset skip it', () => {

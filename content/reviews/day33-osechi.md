@@ -13,3 +13,9 @@ Written by the implementer (Claude, Opus), 2026-12-23. No Gemini in Build 5; the
 - Probe (real JMdict, /tmp/sidequest-day33-osechi, f-m and m-f): 125/125 as intended after adding bare N1もN2も pairs, 食べたいな, X と Y (plain), 本年もよろしく and 久しぶりだね.
 - validate warnings kept: 陽太／陽太くん (name), いとこ (authored gloss), 働ける (potential), せる (hint).
 - Length: 28 nodes; 22 teach words on the unset path (23–25 with the dish line or kids_bare).
+
+## Claude review (2026-12-23)
+
+- `greet_reply`: 父 now says 「明けましておめでとうございます。今年もよろしくお願いします。」 (his stiff polite speech, canon; day 35 has him polite to her too).
+- Engine: kuromoji splits おせちの as おせ＋ちの; the tokenizer now splits a glued particle back off (おせち＋の), with a test.
+Set `review: ai-checked`.

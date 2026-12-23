@@ -12,3 +12,9 @@ Written by the implementer (Claude, Opus), 2026-12-23. No Gemini in Build 5; the
 - Probe (real JMdict, /tmp/sidequest-day33-akeome, f-m): 120/120 as intended after removing a bare さくらちゃん that a grid let through and adding こちらこそ今年もよろしく／ことよろ.
 - validate warnings kept: ハルト, 陽太／陽太くん (names), LINE (らいん), お年 (良いお年を in the slip option).
 - Length: 23 nodes; 16 teach words (15 on most paths).
+
+## Claude review (2026-12-23)
+
+- `close`: the narration says 母 (uchi), not お母さん; the test follows.
+- Consistent with day 32 (he calls as promised) and day 35 (母's tease about the call).
+Set `review: ai-checked`.

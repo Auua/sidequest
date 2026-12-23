@@ -12,3 +12,7 @@ Written by the implementer (Claude, Opus), 2026-12-23. No Gemini in Build 5; the
 - Probe (real JMdict, /tmp/sidequest-day33-hatsumode, f-m and m-m): 83/83 as intended on the first run.
 - validate warnings kept: 陽太／陽太くん (name), ハルト (f-m option).
 - Length: 25 nodes; 24 teach words on the keep path (22 on the tie path).
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. 手水 order, 二礼二拍手一礼, 五円玉 (ご縁) and the おみくじ wording are right. Set `review: ai-checked`.

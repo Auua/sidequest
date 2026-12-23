@@ -163,6 +163,15 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     expect(matchAnswer('おせちを作ります', [bag.branches![0]!.accept[0]!])).toBe(true)
   })
 
+  it('おせち stays one noun when kuromoji glues a particle onto it (おせちの)', async () => {
+    const result = await compileFixtureResult(valid.replace('    next: pick\n', '    next: pick\n    branches:\n      - { accept: [おせちの黒豆を食べます], next: done }\n'), 'f-m', { dict })
+    const bag = result.quest.nodes.bag
+    if (bag?.type !== 'input') throw new Error('bag is not an input')
+    const toks = bag.branches![0]!.accept[0]!.tokens
+    expect(toks.map((t) => t.surface).slice(0, 2)).toEqual(['おせち', 'の'])
+    expect(toks[1]).toMatchObject({ pos: '助詞' })
+  })
+
   it('a readings:-pinned kanji date takes digits', async () => {
     const ny = await typed('一月一日は休みです', 'readings: { 一月一日: いちがつついたち }\n')
     expect(ny('1月1日は休みです')).toBe(true)
