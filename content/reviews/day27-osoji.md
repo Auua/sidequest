@@ -19,3 +19,9 @@ Written by the implementer (Claude, agent E), 2026-12-23. All lines `source: aut
 ## Decisions
 
 (controller's language review)
+
+## Controller language review (Claude, 2026-12-23; no Gemini)
+
+Read every line, option, accept grid, variant and hint; checked flags and canon.
+
+**Decisions:** none needed. Dates are right (4th Wed = 23 Dec, next 13 Jan); the recycling-box line on the calendar realises ruling 2.

@@ -20,3 +20,9 @@ Written by the implementer (Claude, agent E), 2026-12-23. All lines `source: aut
 ## Decisions
 
 (controller's language review)
+
+## Controller language review (Claude, 2026-12-23; no Gemini)
+
+Read every line, option, accept grid, variant and hint; checked flags and canon.
+
+**Decisions:** none needed.

@@ -19,3 +19,9 @@ Written by the implementer (Claude, agent E), 2026-12-23. All lines `source: aut
 ## Decisions
 
 (controller's language review)
+
+## Controller language review (Claude, 2026-12-23; no Gemini)
+
+Read every line, option, accept grid, variant and hint; checked flags and canon.
+
+**Decisions:** none needed. A bare ありがとう to the older neighbour stays rejected (the input asks for a proper thank-you): kept.

@@ -19,3 +19,9 @@ Written by the implementer (Claude, agent E), 2026-12-23. All lines `source: aut
 ## Decisions
 
 (controller's language review)
+
+## Controller language review (Claude, 2026-12-23; no Gemini)
+
+Read every line, option, accept grid, variant and hint; checked flags and canon.
+
+**Decisions:** The bug's arithmetic did not hold: adding nine hours to Japan time moves every order after 15:00, not 21:00, to the next day, yet the tables showed 20:50 and 18:05 orders on the same day. Now: rule 「午後三時よりあとの注文」, rows 1021 14:50 and 0785 10:05, and the reason nobody noticed is that the date is only one day off and few customers check their order history (hints and canon updated). Applied. Vていた and V辞書形のに are drilled well.

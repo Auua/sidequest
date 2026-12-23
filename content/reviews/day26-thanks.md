@@ -20,3 +20,9 @@ Written by the implementer (Claude, agent E), 2026-12-23. All lines `source: aut
 ## Decisions
 
 (controller's language review)
+
+## Controller language review (Claude, 2026-12-23; no Gemini)
+
+Read every line, option, accept grid, variant and hint; checked flags and canon.
+
+**Decisions:** Commute: she left at 6 and 「七時に家に着いた」 conflicted with day 24 (office to the station is under 30 minutes); now 六時半. Applied. The hand cream, gloves, and the 12時 famires lunch match days 21, 25 and 27.
