@@ -87,7 +87,7 @@ describe('day36-shigoto-hajime playthrough', () => {
 
   it('the お～する lines and the document', () => {
     expect(lineText('carried')).toContain('お持ちします')
-    expect(lineText('hand_done')).toContain('お配りした')
+    expect(lineText('hand_done')).toContain('一部ずつ配った')
     expect(lineText('room_booked')).toContain('お取りしました')
     const doc = quest.nodes.speech_doc
     if (doc?.type !== 'line') throw new Error('speech_doc is not a line')
