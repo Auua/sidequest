@@ -1,0 +1,367 @@
+# Day 28, 昼 at home (Sunday 27 December 2026): packing the suitcase for the trip home, with the weather forecast on TV.
+# A solo scene (narration, typed thoughts, one choice). All profiles; one node (gift) has an f-m variant.
+# Canon before today: the day-27 news (heavy snow in 北日本 from today until about the 29th, trains may be delayed;
+#   check the weather and train information before you leave); the day-28 news (the homecoming rush began yesterday);
+#   the 実家 is a little over three hours by shinkansen and she is back on 一月三日 (day28-sato-away); the outbound
+#   ticket is a reserved seat, booked (days 3, 7, 16); the black down coat (day 14); on profiles other than f-m the
+#   day-20 gloves are a present for 母; the outline's day 33 has a cousin's child and お年玉 at New Year.
+# return_day (ruling 5; 28|29|30|31, unset → 29) names the train: 28 → tomorrow, the evening train after 仕事納め
+#   (七時半発, 十時四十分着); 29 (and unset) → 十二月二十九日 十一時発, 二時十分着; 30／31 → the same train on that date.
+# Flow: open (suitcase, TV forecast) → tv_north (北日本 大雪が続くでしょう) → tv_other (tatoeba: 所によって、雪が降るかも
+#   しれません) → ticket per return_day → train_q (typed: たぶん大丈夫; "may be late" → train_maybe, checks the
+#   運行情報 on the day; both rejoin) → train_ok (きっと混んでいる) → app (document: the weather app for her 実家's town)
+#   → snow_q (typed: もしかしたら降るかもしれない; たぶん降らない → snow_no; both rejoin) → cold (きっと寒い) → clothes →
+#   gift (non-f-m: 母's gloves; f-m variant: the phone charger) → otoshidama (the cousin's child; ポチ袋 bought at the
+#   百円ショップ) → envelope (choice; etiquette) → envelope_again → envelope_done → close → end.
+# Grammar: new target g-kitto-tabun (きっと／たぶん／もしかしたら: train_q, train_ok, train_maybe, snow_q, snow_no,
+#   cold, and her typed answers). Review: g-deshou (tv_north 続くでしょう), g-kamoshiremasen (tv_other, train_maybe,
+#   snow_q), g-te-oku (otoshidama 買っておいた／用意しておかないと).
+# Etiquette point: お年玉 goes in a ポチ袋 (ideally with clean notes, folded); handing bare notes can seem careless
+#   (hedged: some close families don't mind). The slip's en is literal.
+# Reads: return_day. Flags set: none.
+# validate warnings kept: the merged times, dates and counts (七時半, 十時四十分, 二時十分, 十二月二十九日 etc., 七号車,
+#   四十パーセント: pinned readings, not JMdict headwords) and いとこ (kana; it carries an authored gloss). None is typed.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ and handles たぶん／多分.
+id: day28-packing
+title: 昼・荷造りと天気予報
+review: unreviewed
+start: open
+readings:
+  天気予報: てんきよほう
+  仕事納め: しごとおさめ
+  指定席: していせき
+  念のため: ねんのため
+  充電器: じゅうでんき
+  北日本: きたにほん
+  所: ところ             # 所によって: ところ (kuromoji reads しょ)
+  大雪: おおゆき
+  帰省ラッシュ: きせいらっしゅ
+  降水確率: こうすいかくりつ
+  最低気温: さいていきおん
+  四十パーセント: よんじゅうぱーせんと
+  ポチ袋: ぽちぶくろ
+  お年玉: おとしだま
+  百円ショップ: ひゃくえんしょっぷ
+  三つ折り: みつおり
+  運行情報: うんこうじょうほう
+  一番上: いちばんうえ
+  十二月二十八日: じゅうにがつにじゅうはちにち
+  十二月二十九日: じゅうにがつにじゅうくにち
+  十二月三十日: じゅうにがつさんじゅうにち
+  十二月三十一日: じゅうにがつさんじゅういちにち
+  十一時: じゅういちじ
+  二時十分: にじじゅっぷん
+  七時半: しちじはん
+  十時四十分: じゅうじよんじゅっぷん
+  七号車: ななごうしゃ
+  一度: いちど
+  三度: さんど
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  大雪: { id: 1414350, sense: 1 }     # "heavy snow", not the solar term
+  お札: 1001920                       # "banknote", not a shrine talisman
+  いとこ: { gloss: "cousin" }         # JMdict splits いとこ by age and sex; the scene does not say which
+  厚い: { id: 1275320, sense: 1 }     # 厚い靴下: "thick"
+nodes:
+  open:
+    type: line
+    text: 昼ごはんのあと、床にスーツケースを広げた。テレビでは、天気予報をやっている。
+    source: authored
+    hints:
+      ja: お昼を食べてから、旅行用の大きなかばんを開けて、床に置きました。テレビで、これからの天気のニュースを見ています。
+      note: 「スーツケース」＝旅行に持っていく、車輪のついた大きなかばん。「広げる」＝閉じていたものを開いて置く。「天気予報」＝これからの天気を知らせること。
+      en: After lunch I opened my suitcase out on the floor. The weather forecast is on TV.
+    teach: { words: [スーツケース, 天気予報] }
+    next: tv_north
+
+  tv_north:
+    type: line
+    speaker: テレビ
+    text: 北日本では、あさってごろまで、大雪が続くでしょう。
+    source: authored
+    hints:
+      ja: 日本の北のほうでは、あさってぐらいまで、たくさんの雪が降り続けるだろう、と言っています。
+      note: 「北日本」＝日本の北のほう（東北や北海道）。「大雪」＝たくさん降る雪。「続くでしょう」＝たぶん続く、という予報の言い方（〜でしょう↘）。
+      en: In northern Japan, the heavy snow will probably continue until around the day after tomorrow.
+    teach: { words: [北日本, 大雪], grammar: [g-deshou] }
+    next: tv_other
+
+  tv_other:
+    type: line
+    speaker: テレビ
+    text: 所によって、雪が降るかもしれません。
+    source: tatoeba:1602152
+    hints:
+      ja: ほかの地方でも、場所によっては、雪が降るかもしれない、と言っています。
+      note: 「所によって」＝場所によって（ある所では）。「〜かもしれません」＝そうなる可能性がある。
+      en: Snow may fall in some places.
+    teach: { words: [降る], grammar: [g-kamoshiremasen] }
+    next: rd_28
+
+  # return_day (ruling 5): 28 → tomorrow's evening train after 仕事納め; 30／31 → that date; 29 and unset → the 29th.
+  rd_28:
+    type: branch
+    if: { flag: return_day, equals: 28 }
+    then: ticket_28
+    else: rd_30
+
+  rd_30:
+    type: branch
+    if: { flag: return_day, equals: 30 }
+    then: ticket_30
+    else: rd_31
+
+  rd_31:
+    type: branch
+    if: { flag: return_day, equals: 31 }
+    then: ticket_31
+    else: ticket_29
+
+  ticket_28:
+    type: line
+    text: スマホで切符を確かめた。明日、仕事納めのあとの、七時半の新幹線。指定席は七号車。着くのは、夜の十時四十分だ。
+    source: authored
+    hints:
+      ja: 明日、今年最後の仕事が終わってから、夜七時半の新幹線に乗ります。席が決まっている切符です。向こうに着くのは夜十時四十分です。
+      note: 「仕事納め」＝その年の最後の仕事の日。「指定席」＝自分の席が決まっている切符。「七号車」＝七番目の車両。
+      en: I checked my ticket on my phone. Tomorrow, after the last day of work, the 7:30 shinkansen. My reserved seat is in car 7. It gets in at 10:40 at night.
+    teach: { words: [切符, 仕事納め, 指定席] }
+    next: train_q
+
+  ticket_29:
+    type: line
+    text: スマホで切符を確かめた。十二月二十九日、十一時の新幹線。指定席は七号車。着くのは、二時十分だ。
+    source: authored
+    hints:
+      ja: 十二月二十九日の十一時に出る新幹線に乗ります。席が決まっている切符です。向こうに着くのは二時十分です。
+      note: 「指定席」＝自分の席が決まっている切符。「七号車」＝七番目の車両。「着く」＝目的の場所に行き着く。
+      en: I checked my ticket on my phone. The 11:00 shinkansen on 29 December. My reserved seat is in car 7. It gets in at 2:10.
+    teach: { words: [切符, 指定席] }
+    next: train_q
+
+  ticket_30:
+    type: line
+    text: スマホで切符を確かめた。十二月三十日、十一時の新幹線。指定席は七号車。着くのは、二時十分だ。
+    source: authored
+    hints:
+      ja: 十二月三十日の十一時に出る新幹線に乗ります。席が決まっている切符です。向こうに着くのは二時十分です。
+      note: 「指定席」＝自分の席が決まっている切符。「七号車」＝七番目の車両。「着く」＝目的の場所に行き着く。
+      en: I checked my ticket on my phone. The 11:00 shinkansen on 30 December. My reserved seat is in car 7. It gets in at 2:10.
+    teach: { words: [切符, 指定席] }
+    next: train_q
+
+  ticket_31:
+    type: line
+    text: スマホで切符を確かめた。十二月三十一日、十一時の新幹線。指定席は七号車。着くのは、二時十分だ。
+    source: authored
+    hints:
+      ja: 十二月三十一日の十一時に出る新幹線に乗ります。席が決まっている切符です。向こうに着くのは二時十分です。
+      note: 「指定席」＝自分の席が決まっている切符。「七号車」＝七番目の車両。「着く」＝目的の場所に行き着く。
+      en: I checked my ticket on my phone. The 11:00 shinkansen on 31 December. My reserved seat is in car 7. It gets in at 2:10.
+    teach: { words: [切符, 指定席] }
+    next: train_q
+
+  # Two natural directions, both accepted: probably fine (main; her line doesn't go north) or it may be late
+  # (branch, incl. the pessimistic たぶん／きっと遅れる). A bare 大丈夫 is in the main list; a bare うん is in none.
+  train_q:
+    type: input
+    text: 私の乗る新幹線は、北のほうへは行かない。雪で遅れたりしないかな。
+    source: authored
+    hints:
+      ja: 新幹線は雪の多い北へは行きません。遅れるかどうか、自分で考えましょう。「たぶん大丈夫」と言いましょう。
+      note: 「〜たりしないかな」＝〜するようなことはないだろうか、と心配する言い方。「たぶん」＝はっきりではないが、そうだと思う（半分より多い）。「きっと」＝もっと強く、そうだと思う。
+      en: My shinkansen doesn't go up north. I hope the snow won't make it late. (Say it's probably fine, with たぶん.)
+    teach: { words: [遅れる], grammar: [g-kitto-tabun] }
+    accept:
+      - prefix: ['', うーん、, まあ、, うん、, 北には行かないから、, 北へは行かないから、, 北のほうへは行かないから、, 北のほうには行かないから、]
+        core: [たぶん大丈夫, たぶん大丈夫だ, たぶん大丈夫だろう, たぶん大丈夫でしょう, たぶん大丈夫だと思う, たぶん大丈夫かな, たぶん遅れない, たぶん遅れないだろう, たぶん遅れないでしょう, たぶん遅れないと思う, たぶん平気, たぶん平気だろう, たぶん心配ない, たぶん心配ないだろう, きっと大丈夫, きっと大丈夫だ, きっと大丈夫だろう, きっと大丈夫でしょう, きっと遅れない, 大丈夫, 大丈夫だろう, 大丈夫でしょう, 大丈夫だと思う, 大丈夫かな, 遅れないと思う, 遅れないだろう, 遅れないでしょう, 平気だと思う, 心配ないと思う]
+    next: train_ok
+    branches:
+      - accept:
+          - prefix: ['', でも、, うーん、, 雪だから、, でも雪だから、]
+            core: [もしかしたら遅れるかもしれない, もしかしたら遅れるかも, もしかしたら少し遅れるかもしれない, もしかしたら少し遅れるかも, もしかしたらちょっと遅れるかもしれない, もしかしたらちょっと遅れるかも, もしかすると遅れるかもしれない, 遅れるかもしれない, 遅れるかも, 少し遅れるかもしれない, 少し遅れるかも, ちょっと遅れるかもしれない, ちょっと遅れるかも, たぶん遅れる, たぶん遅れるだろう, きっと遅れる, 遅れると思う, 遅れそう, ちょっと心配, 少し心配, たぶん大丈夫だけど、もしかしたら遅れるかも, たぶん大丈夫だけど、遅れるかもしれない]
+        next: train_maybe
+
+  train_maybe:
+    type: line
+    text: もしかしたら、少し遅れるかもしれない。念のため、出かける前に運行情報を確かめよう。
+    source: authored
+    hints:
+      ja: 新幹線が少し遅れる可能性もあります。心配なので、出発の前に、電車が普通に動いているか調べます。
+      note: 「もしかしたら〜かもしれない」＝可能性は低いが、そうなることもある。「念のため」＝心配がないように、一応。「運行情報」＝電車がちゃんと動いているかの知らせ。
+      en: It might be a little late. Just in case, I'll check the service status before I leave.
+    teach: { words: [念のため, 運行情報, 確かめる], grammar: [g-kitto-tabun, g-kamoshiremasen] }
+    next: train_ok
+
+  train_ok:
+    type: line
+    text: でも、帰省ラッシュだから、新幹線はきっと混んでいる。駅には早めに行こう。
+    source: authored
+    hints:
+      ja: お正月に実家へ帰る人がとても多い時期なので、新幹線は混んでいるはずです。早く駅へ行きます。
+      note: 「帰省ラッシュ」＝年末やお盆に、ふるさとへ帰る人で、電車や道がとても混むこと。「きっと」＝強く「そうだ」と思う時の言葉。
+      en: But it's the homecoming rush, so the shinkansen is sure to be crowded. I'll get to the station early.
+    teach: { words: [帰省ラッシュ], grammar: [g-kitto-tabun] }
+    next: app
+
+  app:
+    type: line
+    style: document
+    text: 実家の町の天気　あした：くもり　最低気温　マイナス一度　／　あさって：くもりのち雪　降水確率　四十パーセント　最低気温　マイナス三度
+    source: authored
+    hints:
+      ja: 天気のアプリで、実家のある町の天気を見ています。あしたはくもり、あさってはくもりのあと雪で、雪や雨が降る確率は四十パーセントです。とても寒いです。
+      note: 「のち」＝そのあと。「降水確率」＝雨や雪が降る可能性を、パーセントで言ったもの。「最低気温」＝一日でいちばん低い気温。
+      en: "Weather in my parents' town. Tomorrow: cloudy, low −1°C. / Day after tomorrow: cloudy, then snow; chance of precipitation 40%; low −3°C."
+    teach: { words: [最低気温, 降水確率] }
+    next: snow_q
+
+  # 40%: もしかしたら降るかもしれない is the drilled answer; たぶん／きっと降る go there too. たぶん降らない is
+  # natural for 40% as well and branches to snow_no, which rejoins.
+  snow_q:
+    type: input
+    text: 四十パーセントか。雪、降るかな。
+    source: authored
+    hints:
+      ja: 雪が降る確率は四十パーセントです。半分より少ないけれど、降ることもありそうです。「もしかしたら降るかもしれない」と言いましょう。
+      note: 「もしかしたら〜かもしれない」＝可能性はあまり高くないが、そうなるかもしれない。「たぶん」より自信がない時に使います。話し言葉では「〜かも」とも言います。
+      en: Forty percent, huh. Will it snow? (Say it might, with もしかしたら.)
+    teach: { grammar: [g-kitto-tabun, g-kamoshiremasen] }
+    accept:
+      - prefix: ['', うーん、, もしかしたら, もしかしたら、, もしかすると, もしかすると、, ひょっとしたら, あさっては、もしかしたら]
+        core: [降るかもしれない, 降るかも, 雪が降るかもしれない, 雪が降るかも, 少し降るかもしれない, 少し降るかも, ちょっと降るかもしれない, ちょっと降るかも, 雪になるかもしれない, 雪になるかも]
+      - prefix: ['', うーん、]
+        core: [たぶん降る, たぶん降るだろう, たぶん降ると思う, たぶん雪が降る, きっと降る, きっと雪が降る, 降ると思う, 降りそう, 降るだろう]
+    next: cold
+    branches:
+      - accept:
+          - prefix: ['', うーん、, 四十パーセントだから、, 半分より少ないから、]
+            core: [たぶん降らない, たぶん降らないだろう, たぶん降らないと思う, たぶん大丈夫, 降らないと思う, 降らないかも, 降らないかもしれない, 降らないだろう, たぶん降らないかな]
+        next: snow_no
+
+  snow_no:
+    type: line
+    text: でも、四十パーセントだから、もしかしたら降るかもしれない。
+    source: authored
+    hints:
+      ja: 降らない可能性のほうが高いですが、四十パーセントなので、降ることもあります。
+      note: 「もしかしたら〜かもしれない」＝そうなる可能性も少しある。
+      en: Still, at forty percent, it might snow.
+    teach: { grammar: [g-kitto-tabun] }
+    next: cold
+
+  cold:
+    type: line
+    text: どっちにしても、実家はきっとこっちよりずっと寒い。暖かい服を多めに持っていこう。
+    source: authored
+    hints:
+      ja: 雪が降っても降らなくても、実家のほうがここよりもっと寒いはずです。暖かい服を、いつもより多く入れます。
+      note: 「どっちにしても」＝どちらでも。「きっと」＝強くそう思う。「ずっと寒い」の「ずっと」は、くらべて大きくちがうこと。「多め」＝少し多いぐらい。
+      en: Either way, it's bound to be much colder there than here. I'll take plenty of warm clothes.
+    teach: { grammar: [g-kitto-tabun] }
+    next: clothes
+
+  clothes:
+    type: line
+    text: セーターを二枚と、厚い靴下、マフラー。それから、着替え。黒いダウンコートは、着ていけばいい。
+    source: authored
+    hints:
+      ja: セーター二枚、あたたかい靴下、マフラーを入れます。毎日着る服も入れます。黒いダウンのコートは、かばんに入れないで、着て行きます。
+      note: 「厚い」＝うすくない。「着替え」＝着かえるための服。「着ていけばいい」＝着て行けば、それでいい。
+      en: Two jumpers, thick socks and a scarf. And changes of clothes. I can just wear the black down coat.
+    teach: { words: [セーター, 厚い, 着替え] }
+    next: gift
+
+  # Day 20: on f-m the gloves were ハルトの (given on Christmas Eve); on other profiles they are 母's present.
+  gift:
+    type: line
+    text: それから、お母さんに買った手袋。忘れないように、一番上に入れておこう。
+    source: authored
+    hints:
+      ja: 母へのプレゼントに買った手袋も入れます。忘れないように、スーツケースのいちばん上に置きます。
+      note: 「一番上」＝いちばん高い所。「〜ないように」＝そうならないために。「入れておこう」＝前もって入れよう（〜ておく）。
+      en: And the gloves I bought for Mum. I'll put them right on top so I don't forget them.
+    teach: { words: [一番上], grammar: [g-te-oku] }
+    variants:
+      - when: { player: female, partner: male }
+        text: それから、スマホの充電器。忘れないように、一番上に入れておこう。
+        hints:
+          ja: スマホに電気を入れる道具も入れます。忘れないように、スーツケースのいちばん上に置きます。
+          note: 「充電器」＝スマホなどに電気をためる道具。「一番上」＝いちばん高い所。「〜ないように」＝そうならないために。「入れておこう」＝前もって入れよう（〜ておく）。
+          en: And my phone charger. I'll put it right on top so I don't forget it.
+        teach: { words: [充電器, 一番上], grammar: [g-te-oku] }
+    next: otoshidama
+
+  otoshidama:
+    type: line
+    text: お正月には、いとこの子どもも来るから、お年玉を用意しておかないと。ポチ袋は、この前、百円ショップで買っておいた。
+    source: authored
+    hints:
+      ja: お正月に、いとこの子どもが来ます。子どもにあげるお金を準備します。お金を入れる小さい袋は、もう買ってあります。
+      note: 「いとこ」＝おじやおばの子ども。「お年玉」＝お正月に、大人が子どもにあげるお金。「ポチ袋」＝お年玉を入れる小さな袋。「用意しておかないと」＝前もって準備しなければ。
+      en: My cousin's kids are coming at New Year, so I'd better get the New Year money ready. I bought the little envelopes at the 100-yen shop the other day.
+    teach: { words: [いとこ, お年玉, ポチ袋], grammar: [g-te-oku] }
+    next: envelope
+
+  # Option 3 is the etiquette slip (bare notes). Its en is literal.
+  envelope:
+    type: choice
+    source: authored
+    hints:
+      ja: お年玉を、どうやって準備しますか。
+      note: お年玉は、ふつうポチ袋に入れて渡します。お札はきれいなものを、三つ折りにして入れることが多いです。
+      en: How will you get the New Year money ready?
+    options:
+      - text: ポチ袋に、なるべくきれいなお札を入れておこう。
+        en: I'll put the cleanest notes I have in the envelopes.
+        next: envelope_done
+      - text: お札を三つ折りにして、ポチ袋に入れておこう。
+        en: I'll fold the notes in three and put them in the envelopes.
+        next: envelope_done
+      - text: ポチ袋はいいか。お札を、そのまま渡せばいい。
+        en: Never mind the envelopes. I'll just hand them the notes as they are.
+        next: envelope_again
+        etiquette:
+          ja: お年玉は、ポチ袋に入れて渡すのが普通です。お札をそのまま渡すと、気持ちがこもっていないように見えて、よく思わない人もいます（親しい家族なら、気にしないこともあります）。
+          en: お年玉 is usually given in a small envelope (ポチ袋). Handing over bare notes can look careless, and some people would not think well of it (in a close family it may not matter).
+
+  # After the slip: only the two ways with the envelopes.
+  envelope_again:
+    type: choice
+    source: authored
+    hints:
+      ja: もう一度考えましょう。せっかく買ったポチ袋を使います。
+      note: きれいなお札を三つ折りにして、ポチ袋に入れるのが一般的です。
+      en: Think again. Use the envelopes you bought.
+    options:
+      - text: ポチ袋に、なるべくきれいなお札を入れておこう。
+        en: I'll put the cleanest notes I have in the envelopes.
+        next: envelope_done
+      - text: お札を三つ折りにして、ポチ袋に入れておこう。
+        en: I'll fold the notes in three and put them in the envelopes.
+        next: envelope_done
+
+  envelope_done:
+    type: line
+    text: きれいなお札を三つ折りにして、ポチ袋に入れた。これで、よし。
+    source: authored
+    hints:
+      ja: 新しく見えるお金を三回に折って、小さな袋に入れました。準備ができました。
+      note: 「お札」＝紙のお金。「三つ折り」＝三つに折ること。「これでよし」＝これで大丈夫、という一人言。
+      en: I folded clean notes in three and put them in the envelopes. That's that.
+    teach: { words: [お札, 三つ折り] }
+    next: close
+
+  close:
+    type: line
+    text: スーツケースが閉まった。あとは、当日、天気と電車の情報を確かめるだけだ。
+    source: authored
+    hints:
+      ja: かばんが閉まりました。出発の日に、天気と電車のニュースを見れば、準備は終わりです。
+      note: 「閉まる」＝閉じた状態になる（自動詞）。「当日」＝その日（出発の日）。「情報」＝知らせ。「〜だけだ」＝ほかにはもうない。
+      en: The suitcase is shut. All that's left is to check the weather and train information on the day.
+    teach: { words: [当日] }
+    next: done
+
+  done:
+    type: end
