@@ -14,3 +14,7 @@ No Gemini in Build 8 (Anna): the controller does the language review and records
 - Etiquette: resting in the middle of the run (hedged: most resorts' manners).
 - Ski canon: lesson 十時–十二時 (the news left the times to me); she practised until 二時.
 - 28 nodes, 23 words (22 on f-m: the f-m meet has no レストハウス). Probes 131/131 (f-m) + 6/6 (m-f boots), in /tmp/sidequest-day56-ski. Known misses: `24cmです` (Latin unit) and mixed kana-kanji すべり出し (the merged word).
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Set `review: ai-checked`.
