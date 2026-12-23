@@ -1,6 +1,6 @@
 // Builds public/maps/town.json (Tiled JSON) from the ASCII layout below.
-// Legend: . grass, # path, H/K/O/S/R/F walls (home/konbini/office/super/ramen/famires),
-// h/k/o/s/r/f door = trigger (door tile sits in `ground`, so it is walkable), @ spawn.
+// Legend: . grass, # path, H/K/O/S/R/F/B walls (home/konbini/office/super/ramen/famires/sento),
+// h/k/o/s/r/f/b door = trigger (door tile sits in `ground`, so it is walkable), @ spawn.
 // Layers: ground, buildings (collision), outline (2px frame on building outer edges), triggers, labels (roof names).
 import { mkdirSync, writeFileSync } from 'node:fs'
 
@@ -13,12 +13,12 @@ const LAYOUT = [
   '....#........#........#.......',
   '..##########################..',
   '........#.....................',
-  '........#.............RRRRR...',
-  '........#....SSSSSSS..RRRRR...',
-  '........#....SSSSSSS..RRRRR...',
-  '........#....SSSSSSS..RRrRR...',
-  '........#....SSSsSSS....#.....',
-  '........#.......#.......#.....',
+  '..BBBBB.#.............RRRRR...',
+  '..BBBBB.#....SSSSSSS..RRRRR...',
+  '..BBBBB.#....SSSSSSS..RRRRR...',
+  '..BBbBB.#....SSSSSSS..RRrRR...',
+  '....#...#....SSSsSSS....#.....',
+  '....#...#.......#.......#.....',
   '..##########################..',
   '....#.FFFFF........#..EEEEE...',
   '....#.FFFFF........@..EEEEE...',
@@ -29,17 +29,17 @@ const LAYOUT = [
 const W = 30, H = LAYOUT.length
 // GIDs = tileset index + 1 (see gen-placeholder-tiles.ts for the tileset layout).
 const GRASS = 1, PATH = 2
-const BUILDING = ['H', 'K', 'O', 'S', 'R', 'F', 'E'] as const
+const BUILDING = ['H', 'K', 'O', 'S', 'R', 'F', 'E', 'B'] as const
 /** Tileset colour set per building (index into the 4 wall/roof/door sets); R and F reuse the home and super colours. */
-const STYLE: Record<string, number> = { H: 0, K: 1, O: 2, S: 3, R: 0, F: 3, E: 2 }
+const STYLE: Record<string, number> = { H: 0, K: 1, O: 2, S: 3, R: 0, F: 3, E: 2, B: 1 }
 const DOOR = 3, WALL = 9, WINDOW = 13, ROOF = 17, SIGN = 21, OUTLINE = 25
 /** Konbini shop-sign row, counted from the roof row. */
 const SIGN_ROW: Record<string, number> = { K: 1 }
 // Window rows, counted from the roof row (0); windows sit on every other column (1, 3, 5, …).
-const WINDOW_ROWS: Record<string, number[]> = { H: [2], K: [2], O: [1, 2], S: [2], R: [2], F: [2], E: [1] }
-const LOC: Record<string, string> = { h: 'home', k: 'konbini', o: 'office', s: 'super', r: 'ramen', f: 'famires', e: 'station' }
+const WINDOW_ROWS: Record<string, number[]> = { H: [2], K: [2], O: [1, 2], S: [2], R: [2], F: [2], E: [1], B: [2] }
+const LOC: Record<string, string> = { h: 'home', k: 'konbini', o: 'office', s: 'super', r: 'ramen', f: 'famires', e: 'station', b: 'sento' }
 /** Name shown on each building's roof (labels layer). */
-const NAME: Record<string, string> = { H: 'アパート', K: 'コンビニ', O: '会社', S: 'スーパー', R: 'ラーメン屋', F: 'ファミレス', E: '駅' }
+const NAME: Record<string, string> = { H: 'アパート', K: 'コンビニ', O: '会社', S: 'スーパー', R: 'ラーメン屋', F: 'ファミレス', E: '駅', B: '銭湯' }
 
 /** Building letter owning a cell (its walls/roof or its door), or undefined for open ground. */
 const owner = (x: number, y: number): string | undefined => {
