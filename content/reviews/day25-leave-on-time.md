@@ -11,3 +11,9 @@ No Gemini in Build 4: the controller adds the language review and its decisions 
 - Readings/pins (export checked): 五時五十分 ごじごじゅっぷん (merged), あと十分 じゅっぷん (pinned; no じゅうぶん in the quest), 一人 ひとり, 今日中 きょうじゅう, 気にし merged to 気にする (card "to mind, to care about, to worry"), 片付く s3 "to be finished" (as day2-leaving), 立ち上がっ base 立ち上がる.
 - Probes (real JMdict, f-m and m-m, /tmp/sidequest-day25-leave-on-time, not committed): 44/44 as intended per profile after one fix (お疲れ様です and 先に帰ります alone moved from rejected to the plain branch: both are natural goodbyes).
 - Length: 15 nodes, 20 teach words.
+
+## Controller language review (Claude, 2026-12-23; no Gemini)
+
+Read every line, option, accept grid and hint; checked flags (gift_item, gift_wrapped) and canon.
+
+**Decisions:** none needed. Vてすみません is drilled with a plain お先に失礼します branch that 田中先輩 answers kindly; the f-m variant (約束, the over-sharing slip about ディナー) keeps the date private as the brief asked. 鈴木さん's 遅くなってすみません models the pattern.

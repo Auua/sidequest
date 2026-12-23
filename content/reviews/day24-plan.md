@@ -11,3 +11,9 @@ No Gemini in Build 4: the controller adds the language review and its decisions 
 - Pins (export checked): いよいよ s2 "at last, finally", ずつ "apiece, each", 頼む s2 "to order" (頼める pinned to base 頼む), コース s6 "full-course meal", そういえば merged ("now that you mention it"), 覚える authored gloss "to remember…" (JMdict has only memorize／learn), 待ち合わせ authored gloss as day21-haruto-call. なんだろうな written in kana (kuromoji reads 何だろう as なにだろう).
 - Probes (real JMdict, f-m, /tmp/sidequest-day24-plan, not committed): 104/104 as intended (time_answer 40, after_ask 40, goodnight 24), after one fix round (会社出れば without を, 寄ってかない, イルミネーション見… without を, more good-night prefixes).
 - Length: 21 nodes, 25 teach words (the main path teaches 21).
+
+## Controller language review (Claude, 2026-12-23; no Gemini)
+
+Read every line, option, accept grid and hint; checked flags (gift_item, gift_wrapped) and canon.
+
+**Decisions:** none needed. ルーチェ, 7時半 booking, 7時 at 駅前の広場 and the illuminations until 11時 match canon and the day-24 news; ～ば and どこか／なにか are drilled naturally.

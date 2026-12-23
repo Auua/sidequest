@@ -12,3 +12,9 @@ No Gemini in Build 4: the controller adds the language review and its decisions 
 - Readings checked in the export: 朝会 ちょうかい, 取引先 とりひきさき (merged), 年明け としあけ, （火） か, 午後四時 ごごよじ, 十時半 じゅうじはん, URL ゆーあーるえる, 今年 ことし, 明日 あした. Cards: 確認 "confirmation, verification", 着く "to arrive at", イブ "eve (esp. Christmas Eve)", 定時 "fixed time, regular time".
 - Probes (real JMdict, f-m, /tmp/sidequest-day24-standup, not committed): 80/80 as intended (40 per typed node, incl. wrong dates, the URL alone, ありません, 何も言っていませんでした, 今日は定時で…). One fix round: 明日は早く帰りましょう／帰ろうと言っていました added to suzuki_report.
 - Length: 19 nodes, 22 teach words.
+
+## Controller language review (Claude, 2026-12-23; no Gemini)
+
+Read every line, option, accept grid and hint; checked flags (gift_item, gift_wrapped) and canon.
+
+**Decisions:** none needed. 小林さん (`client`) and the 年明け check line up with day29-shigoto-osame; 普通形と言っていました is drilled twice with a plain-quote branch; the 寝坊 slip is fair.

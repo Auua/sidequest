@@ -11,3 +11,9 @@ No Gemini in Build 4: the controller adds the language review and its decisions 
 - Readings/pins (export checked): 二人 ふたり, 来られ こられ (base 来る), 七時半／九時半 merged, ハンドクリーム merged (JMdict "hand cream"), 会え base 会う, いっぱい s3 "full" (kana surface only), のぞく 覗く "to peek", 荒れる s3 "to become rough (of skin)".
 - Probes (real JMdict, f-m, /tmp/sidequest-day25-christmas, not committed): 119/119 as intended (taste 40, gift_out 39, walk_ask 40) after one fix round (このお店にしてよかった; 持って来た with kanji 来; 持ってきてしまった; 歩いてこう; 歩いて行こう with kanji 行 counted as the target, not the plain branch).
 - Length: 28 nodes; 21 teach words in all (the gift branches split some: one path teaches about 17).
+
+## Controller language review (Claude, 2026-12-23; no Gemini)
+
+Read every line, option, accept grid and hint; checked flags (gift_item, gift_wrapped) and canon.
+
+**Decisions:** order_food option 2 (also order soup) did not match what the waiter brings (pasta and pizza only): now 「うん。ピザは、マルゲリータがいいな。」. Applied. The taxi／train answers at walk_ask stay rejected (the scene steers to walking; hint says so): kept. The ゆず湯 line fits day23-sento (all profiles).
