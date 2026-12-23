@@ -2,6 +2,7 @@ import Phaser from 'phaser'
 import { bus } from './bus'
 import { shouldHandleKey, shouldPreventDefault } from './keys'
 import { dirDelta, stepTarget, type Dir, type Pos } from './grid'
+import { spawnTile } from './spawn'
 import { coverZoom } from './viewport'
 
 const TILE = 16
@@ -35,6 +36,18 @@ export class TownScene extends Phaser.Scene {
   private keyCodes = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Enter', 'Space'])
   private onMarkers = ({ active }: { active: string | null }) => {
     this.marks.forEach((t, loc) => t.setVisible(loc === active))
+  }
+
+  private onTeleport = ({ location }: { location: string }) => {
+    const door = [...this.triggers].find(([, loc]) => loc === location)?.[0]
+    if (!door) return
+    const [dx, dy] = door.split(',').map(Number) as [number, number]
+    const m = this.buildings.tilemap
+    const to = spawnTile({ x: dx, y: dy }, (x, y) => x < 0 || y < 0 || x >= m.width || y >= m.height || this.buildings.hasTileAt(x, y))
+    this.tweens.killTweensOf(this.player)
+    this.moving = false
+    this.pos = to
+    this.player.setPosition(to.x * TILE + 8, to.y * TILE + 8)
   }
 
   constructor() { super('town') }
@@ -129,12 +142,14 @@ export class TownScene extends Phaser.Scene {
     bus.on('ui-open', this.onOpen)
     bus.on('ui-close', this.onClose)
     bus.on('markers', this.onMarkers)
+    bus.on('teleport', this.onTeleport)
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       window.removeEventListener('keydown', this.onKeyDown)
       this.scale.off(Phaser.Scale.Events.RESIZE, fit)
       bus.off('ui-open', this.onOpen)
       bus.off('ui-close', this.onClose)
       bus.off('markers', this.onMarkers)
+      bus.off('teleport', this.onTeleport)
     })
     bus.emit('town-ready')
   }

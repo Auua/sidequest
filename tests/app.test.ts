@@ -280,6 +280,39 @@ describe('App', () => {
       await run
     })
 
+    describe('spawn slots', () => {
+      const spawnDay: CompiledDay = {
+        ...day1,
+        slots: [
+          { quest: 'app-a', location: 'konbini', time: '昼', profiles: [...ALL_PROFILES] },
+          { quest: 'app-b', location: 'home', time: '夕方', profiles: [...ALL_PROFILES], spawn: 'station' },
+          day1.slots[1]!,
+        ],
+      }
+      it('sends teleport once, when the spawn slot becomes next', async () => {
+        dayData = spawnDay
+        await seed()
+        const sent: string[] = []
+        const onTeleport = ({ location }: { location: string }) => sent.push(location)
+        bus.on('teleport', onTeleport)
+        const { app, els } = make()
+        try {
+          await app.start()
+          expect(sent).toEqual([])
+          const run = app.handleInteract('konbini')
+          await playA(els.ui)
+          await run
+          await vi.waitFor(() => expect(sent).toEqual(['station']))
+          bus.emit('town-ready') // a rebuilt scene is placed again
+          expect(sent).toEqual(['station', 'station'])
+          bus.emit('markers', { active: null })
+          expect(sent).toHaveLength(2)
+        } finally {
+          bus.off('teleport', onTeleport)
+        }
+      })
+    })
+
     describe('no-walk slots', () => {
       const noWalkDay: CompiledDay = {
         ...day1,

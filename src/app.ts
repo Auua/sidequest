@@ -423,6 +423,14 @@ export class App {
     }
     this.hud?.setNews(this.news !== null && profile !== null, this.save.news?.[String(this.story.day)]?.read ?? false)
     bus.emit('markers', { active: slot && !this.busy && !noWalk ? slot.location : null })
+    // a slot with `spawn` puts the player at that door once, when it becomes next
+    if (slot && !this.busy && !noWalk && 'spawn' in slot && slot.spawn && 'quest' in slot) {
+      const key = `${this.story.day}:${slot.quest}`
+      if (this.spawnedFor !== key) {
+        this.spawnedFor = key
+        bus.emit('teleport', { location: slot.spawn })
+      }
+    }
   }
 
   /** HUD status line; `away` is the place id of a running away quest. */
@@ -451,7 +459,11 @@ export class App {
     })
   }
 
+  /** `day:quest` of the slot whose spawn was already sent. */
+  private spawnedFor: string | null = null
+
   private readonly onTownReady = (): void => {
+    this.spawnedFor = null // a fresh scene has not been placed yet
     if (this.busy || this.hud?.isOpen || this.noWalk) bus.emit('ui-open')
     this.refresh()
   }

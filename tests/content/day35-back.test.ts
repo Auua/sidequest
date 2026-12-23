@@ -183,7 +183,7 @@ describe('day35-back playthrough', () => {
   it('day35.yaml: goodbye at the 実家, then this town slot at home 夕方, then the review', () => {
     const day = parseDayYaml(readFileSync('content/days/day35.yaml', 'utf8'))
     expect(day.slots[0]).toEqual({ quest: 'day35-goodbye', location: 'away', away: 'jikka', time: '朝' })
-    expect(day.slots[1]).toEqual({ quest: 'day35-back', location: 'home', time: '夕方' })
+    expect(day.slots[1]).toEqual({ quest: 'day35-back', location: 'home', time: '夕方', spawn: 'station' })
     expect(day.slots.at(-1)).toEqual({ review: true, location: 'home', time: '夜' })
   })
 })

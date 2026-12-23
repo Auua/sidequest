@@ -1,0 +1,274 @@
+# Day 38, 夕方 at the supermarket (Wednesday 6 January 2027). On the way home from the kickoff day she stops at 駅前の
+# スーパー (day1-super, day21-supermarket, day23-yuzu): by the entrance, packs of 春の七草 for tomorrow's 七草がゆ (Thu 7 Jan;
+# day 39's news). She remembers 母 making it when she was a child but not what is in it or why. A clerk (店員, 接客敬語)
+# who is putting out the packs explains: eaten on the morning of the 7th for a year of good health (無病息災) and to rest a
+# stomach tired from New Year feasting; the seven names; how to make it from cooked rice.
+# Flow: open → pop (the shop's sign, document) → think → ask (choice, etiquette: a casual ねえ、これ何？ to a clerk she doesn't
+#   know is the slip; ask_again offers only the two polite openers) → clerk_why (召し上がる, 無病息災) → clerk_stomach (胃を休める)
+#   → names (the seven herbs; すずな＝かぶ, すずしろ＝大根) → cook_q (typed: ご自分で作られますか → はい、作ります／作ってみます…;
+#   a correct "I've never made it" (作ったことがありません／初めてです) branches to first_time, where the clerk reassures her, then
+#   rejoins) → recipe → how_many (typed: いくつになさいますか → 一つください…; 二つ is correct too and branches to two_packs: one
+#   for 佐藤さん next door) → pay → home → done.
+# Grammar: no must-teach target in the coverage map for this quest. Review: g-tokubetsu-sonkeigo (clerk_why: 召し上がる;
+#   how_many: なさいますか), g-ukemi-sonkei (cook_q: 作られますか; clerk_stomach: と言われています is the ordinary passive and
+#   is not linked), g-te-kara (recipe: ゆでてから).
+# Carried over: スーパー, 寄る (day23-yuzu), おかゆ (day11 cold), 大根, 母's cooking (days 30–33).
+# Registers: the clerk 接客敬語 (召し上がる, なさいますか, 作られますか, でございます); the player polite です／ます.
+# Etiquette point: with shop staff you don't know, people usually start with すみません and polite です／ます; a casual ねえ、
+#   これ何？ can sound rude (hedged: some friendly local shops are relaxed about it).
+# Reads: none. Flags set: none (one or two packs is not tracked).
+# New canon (docs/canon.md "Day 38 nanakusa"): the 春の七草セット 三百九十八円 (two or three servings); she buys one (or two,
+#   one for 佐藤さん, not tracked) and plans to get up a little earlier on Thu 7 Jan to make 七草がゆ from cooked rice.
+# validate warnings kept: 一月七日, 三百九十八円, 一パック (merged so they read right; not taught); 過ごせる／せる (the
+#   potential of 過ごす; JMdict lists the base verb).
+id: day38-nanakusa
+title: 夕方・春の七草
+review: ai-checked
+start: open
+readings:
+  七草がゆ: ななくさがゆ
+  春の七草: はるのななくさ
+  無病息災: むびょうそくさい
+  佐藤: さとう
+  せり: { reading: せり, base: 芹 }   # kuromoji takes it as せる
+  一月七日: いちがつなのか   # ななにち otherwise
+  三百九十八円: さんびゃくきゅうじゅうはちえん
+  一パック: ひとぱっく
+  方: かた   # 召し上がる方: "people", not ほう
+  なずな: なずな
+  ごぎょう: ごぎょう
+  はこべら: はこべら
+  ほとけのざ: ほとけのざ
+  すずな: すずな
+  すずしろ: すずしろ
+  駅前: えきまえ
+  大根: だいこん
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  七草: { id: 1319400, sense: 1 }       # "the seven spring flowers"
+  休める: { id: 1227570, sense: 1 }     # 胃を休める: "to rest; to give relief"
+  かぶ: 1499280                         # 蕪 "turnip", not 株 "stock; share"
+  すずな: 2188770
+  すずしろ: 2186230
+  せり: 1637170
+  なずな: 1637180
+  ごぎょう: 2520190
+  はこべら: 2188730
+  ほとけのざ: { id: 1637190, sense: 2 }   # the 七草 one: "Japanese nipplewort"
+  刻む: { id: 1285890, sense: 1 }       # "to mince; to cut fine; to chop up"
+  寄る: { id: 1219680, sense: 3 }       # スーパーに寄った: "to stop by", as in day23-yuzu
+nodes:
+  open:
+    type: line
+    text: 仕事の帰りに、駅前のスーパーに寄った。入口の近くに、緑の葉っぱが入った小さいパックが並んでいる。「春の七草」と書いてある。
+    source: authored
+    hints:
+      ja: 会社から帰る時に、スーパーに行きました。入口に、緑の葉っぱのパックがたくさんあります。
+      note: 「寄る」＝どこかへ行く途中で、ほかの所に行く。「春の七草」＝春の七つの草。お正月のあとに食べます。
+      en: On my way home from work I stopped at the supermarket by the station. Near the entrance, small packs of green leaves are lined up. They say "the seven herbs of spring".
+    teach: { words: [葉っぱ, 春の七草] }
+    next: pop
+
+  pop:
+    type: line
+    style: document
+    text: |-
+      一月七日は七草がゆ
+      春の七草セット　三百九十八円
+      二、三人分
+    source: authored
+    hints:
+      ja: 店のお知らせです。一月七日は、七草のおかゆを食べる日です。セットは三百九十八円で、二人か三人で食べられます。
+      note: 「七草がゆ」＝七つの草を入れたおかゆ。「〜人分」＝その人数が食べられる量。
+      en: "January 7th is nanakusa-gayu day. Seven Spring Herbs set: 398 yen. Serves two or three."
+    teach: { words: [七草がゆ] }
+    next: think
+
+  think:
+    type: line
+    text: そうか、明日は一月七日だ。子どものころ、毎年母が七草がゆを作ってくれた。でも、何が入っているのか、どうして食べるのか、よく覚えていない。
+    source: authored
+    hints:
+      ja: 明日は一月七日です。小さい時、母が作ってくれました。でも、中に何があるか、なぜ食べるか、わかりません。
+      note: 「〜てくれた」＝ほかの人が自分のためにしてくれた。「のか」＝わからないことを言う時の形。
+      en: Of course, tomorrow is January 7th. When I was a child, my mother made nanakusa-gayu every year. But I don't really remember what goes in it or why we eat it.
+    next: ask
+
+  ask:
+    type: choice
+    text: 店員さんが、パックを並べている。聞いてみよう。
+    source: authored
+    hints:
+      ja: お店の人に、七草のことを聞きます。知らない人なので、ていねいに話しかけましょう。
+      note: 店の人に話しかける時は、「すみません」から始めることが多いです。
+      en: A shop assistant is setting out the packs. I'll ask.
+    options:
+      - text: すみません、ちょっとよろしいですか。
+        en: Excuse me, do you have a moment?
+        next: clerk_why
+      - text: すみません、これは七草がゆ用ですか。
+        en: Excuse me, is this for nanakusa-gayu?
+        next: clerk_why
+      - text: ねえ、これ何？
+        en: Hey, what's this?
+        next: ask_again
+        etiquette:
+          ja: 知らないお店の人には、「すみません」から始めて、です・ます形で話すのがふつうです。友だちのような「ねえ、これ何？」は、失礼に聞こえることがあります（気にしない、気さくなお店もあります）。
+          en: With shop staff you don't know, people usually start with すみません and speak in です／ます. A friend-style ねえ、これ何？ can sound rude (some friendly local shops don't mind).
+
+  # After the slip: only the two polite openers.
+  ask_again:
+    type: choice
+    text: ……あ、お店の人だから、ていねいに聞こう。
+    source: authored
+    hints:
+      ja: 「すみません」と言ってから、です・ます形で聞きましょう。
+      note: 「ていねいに」＝相手を大切にした言い方で。
+      en: "...Ah, she works here. I should ask politely."
+    options:
+      - { text: すみません、ちょっとよろしいですか。, en: "Excuse me, do you have a moment?", next: clerk_why }
+      - { text: すみません、これは七草がゆ用ですか。, en: "Excuse me, is this for nanakusa-gayu?", next: clerk_why }
+
+  clerk_why:
+    type: line
+    speaker: 店員
+    text: はい、いらっしゃいませ。明日の朝、七草がゆにして召し上がる方が多いですね。一年間、病気をしないで元気に過ごせるように、という意味があるんですよ。無病息災ですね。
+    source: authored
+    hints:
+      ja: 明日の朝、七草のおかゆを食べる人が多いです。一年間、病気にならないように食べます。
+      note: 「召し上がる」＝「食べる」の尊敬語（お客様が食べること）。「無病息災」＝病気をしないで、元気でいること。
+      en: Yes, welcome. Many people make it into nanakusa-gayu and have it tomorrow morning. It's meant to help you get through the year healthy, without falling ill. Good health, as the saying goes.
+    teach: { words: [無病息災], grammar: [g-tokubetsu-sonkeigo] }
+    next: clerk_stomach
+
+  clerk_stomach:
+    type: line
+    speaker: 店員
+    text: それに、お正月はごちそうが続きますよね。疲れた胃を休める、という意味もあると言われています。
+    source: authored
+    hints:
+      ja: お正月は、おいしい物をたくさん食べます。おなかが疲れているので、やさしいおかゆで休ませます。
+      note: 「胃」＝食べた物が入る、おなかの中の所。「休める」＝休ませる。「と言われています」＝多くの人がそう言っています。
+      en: Besides, at New Year it's one feast after another, isn't it? It's also said to give your tired stomach a rest.
+    teach: { words: [胃, 休める] }
+    next: names
+
+  names:
+    type: line
+    speaker: 店員
+    text: 中身は、せり、なずな、ごぎょう、はこべら、ほとけのざ、すずな、すずしろ。すずなはかぶ、すずしろは大根のことなんです。
+    source: authored
+    hints:
+      ja: パックに入っている七つの草の名前です。すずなは「かぶ」、すずしろは「大根」の、昔の名前です。
+      note: 「中身」＝中に入っている物。「かぶ」＝白くて丸い野菜。昔からの、七草を覚えるための言い方です。
+      en: "Inside there's seri, nazuna, gogyō, hakobera, hotokenoza, suzuna and suzushiro. Suzuna is turnip and suzushiro is daikon."
+    teach: { words: [中身, かぶ] }
+    next: cook_q
+
+  # The clerk asks whether she makes it herself (作られますか, 受身形 as 尊敬語). Yes (はい、作ります／作ってみます／自分で作り
+  # ます／明日の朝作ります…) goes on to the recipe; "I've never made it / it's my first time / I don't know how" is a correct
+  # answer too and branches to first_time, where the clerk reassures her. A bare はい／いいえ answers too little: はい is
+  # rejected (the drill is the verb); いいえ alone is in neither list (it would mean she won't make it, which the scene can't
+  # follow), with a YAML note here.
+  cook_q:
+    type: input
+    speaker: 店員
+    text: おかゆは、ご自分で作られますか。
+    source: authored
+    hints:
+      ja: 店員さんは「自分で作りますか」と聞いています。「はい、作ります」「作ってみます」と答えましょう。
+      note: 「作られますか」＝「作りますか」の尊敬語（受け身の形）。お客様のすることなので、尊敬語を使っています。
+      en: Will you be making the rice porridge yourself?
+    accept:
+      - prefix: ['', はい、, はい、明日の朝、, 明日の朝、, はい、自分で, 自分で, はい、一人で, 一人で]
+        core: [作ります, 作ってみます, 作ってみる, 作る, 作ろうと思います, 作ってみようと思います, 作るつもりです, 作ってみたいです, 作りたいです]
+      - prefix: ['', はい、]
+        core: [たぶん作ります, 作ってみようかな, 作ろうかな, 久しぶりに作ってみます, 母に聞いて作ってみます]
+    next: recipe
+    branches:
+      - accept:
+          - prefix: ['', いいえ、, いえ、, 実は、, いいえ、実は]
+            core: [作ったことがありません, 作ったことがないです, 作ったことないです, 一度も作ったことがありません, 初めてです, 作るのは初めてです, 作り方がわかりません, 作り方を知りません, 作り方がよくわかりません,
+              あまり作りません, 作ったことがないんです, 作り方がわからないんです]
+        next: first_time
+
+  first_time:
+    type: line
+    speaker: 店員
+    text: 大丈夫ですよ、初めてでも簡単ですから。炊いたご飯から作れば、十五分ぐらいでできます。
+    source: authored
+    hints:
+      ja: 初めてでも、むずかしくありません。ご飯から作ると、十五分ぐらいでできます。
+      note: 「炊く」＝お米を水で煮て、ご飯にする。「〜ぐらい」＝だいたい。
+      en: Don't worry, it's easy even the first time. If you make it from cooked rice, it takes about fifteen minutes.
+    teach: { words: [炊く] }
+    next: recipe
+
+  recipe:
+    type: line
+    speaker: 店員
+    text: ご飯に水を入れて、柔らかくなるまで煮ます。七草はさっとゆでてから細かく刻んで、最後に入れて、塩で味をつけるだけです。
+    source: authored
+    hints:
+      ja: ご飯と水を、やわらかくなるまで煮ます。七草は少しゆでて、小さく切って、最後に入れます。塩を入れたら、できあがりです。
+      note: 「煮る」＝水やスープの中で、火を通す。「ゆでる」＝お湯の中で火を通す。「さっと」＝短い時間で。「刻む」＝小さく切る。
+      en: Put water in the rice and simmer it until it's soft. Blanch the herbs quickly, chop them finely, add them at the end and season with salt. That's all.
+    teach: { words: [煮る, ゆでる, 刻む], grammar: [g-te-kara] }
+    next: how_many
+
+  # How many packs: one (一つください／一つお願いします／一パックください／これを一つ／一つにします…). Two (for sharing: 佐藤さん
+  # next door) is correct Japanese and branches to two_packs. Both go to pay. A bare はい names no number: no list.
+  how_many:
+    type: input
+    speaker: 店員
+    text: 一パックで二、三人分ですが、いくつになさいますか。
+    source: authored
+    hints:
+      ja: いくつ買いますか。「一つください」と答えましょう。
+      note: 「なさいますか」＝「しますか」の尊敬語。「一つください」「一つお願いします」と答えます。
+      en: One pack serves two or three. How many would you like?
+    accept:
+      - prefix: ['', じゃあ、, では、, それでは、, はい、, 一人なので、, 一人暮らしなので、]
+        core: [一つください, 一つお願いします, 一パックください, 一パックお願いします, これを一つください, これを一つお願いします, 一つにします, 一パックにします, 一つで, 一つでお願いします,
+          一つで大丈夫です, 一つでいいです, 一つ, 一パック, 一つもらいます, 一つ買います, 一個ください, 一個お願いします, 一個で]
+    next: pay
+    branches:
+      - accept:
+          - prefix: ['', じゃあ、, では、, はい、]
+            core: [二つください, 二つお願いします, 二パックください, 二パックお願いします, 二つにします, 二つで, 二つ, 二パック, 二つでお願いします, 二つ買います, 二個ください, 二個お願いします]
+        next: two_packs
+
+  two_packs:
+    type: line
+    text: 一つは、隣の佐藤さんに持って行こう。いつもお世話になっているし、きっと喜んでくれる。
+    source: authored
+    hints:
+      ja: もう一つは、となりの佐藤さんにあげます。佐藤さんは、きっとうれしいと思います。
+      note: 「隣」＝すぐ横の家。「喜ぶ」＝うれしく思う。
+      en: I'll take one to Sato-san next door. She's always so kind to me, and I'm sure she'll be pleased.
+    teach: { words: [隣] }
+    next: pay
+
+  pay:
+    type: line
+    speaker: 店員
+    text: ありがとうございます。残った七草は、お味噌汁に入れてもおいしいですよ。どうぞ、良い一年を。
+    source: authored
+    hints:
+      ja: 七草が残ったら、味噌汁に入れてもいいです。店員さんが「いい一年になりますように」と言いました。
+      note: 「残る」＝使わなかった分が、あとにある。「良い一年を」＝いい一年になりますように、というあいさつ。
+      en: Thank you very much. Any leftover herbs are nice in miso soup, too. Have a good year.
+    next: home
+
+  home:
+    type: line
+    text: レジでお金を払って、外に出た。家に帰ったら、七草を冷蔵庫に入れて、明日はいつもより少し早く起きよう。
+    source: authored
+    hints:
+      ja: お金を払って、店を出ました。七草を冷蔵庫に入れて、明日は早く起きるつもりです。
+      note: 「払う」＝お金を出す。「いつもより」＝ふだんと比べて。
+      en: I paid at the till and went outside. When I get home I'll put the herbs in the fridge, and tomorrow I'll get up a little earlier than usual.
+    next: done
+
+  done:
+    type: end

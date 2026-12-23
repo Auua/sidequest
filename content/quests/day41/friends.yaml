@@ -1,0 +1,429 @@
+# Day 41, 夜 at 居酒屋「まるや」 by the station (Saturday 9 January): meeting ハルト's friends 大輔 and 彩 (plan ruling 3;
+# f-m only, romance is f-m). An away slot from the station (`izakaya`).
+# Canon before tonight: the 忘年会 was at まるや (day 19); on Thu 7 Jan (day39-friends-invite) ハルト told her by LINE that
+#   大輔 and 彩 want to meet her: Sat 9 Jan, 七時, まるや. She is not strong with alcohol (day 19: ウーロン茶). Today she
+#   washed her 毛布 at the coin laundry (day41-laundry; not mentioned here).
+# Characters (ruling 3): 大輔 (`daisuke`), ハルト's university friend, loud and kind, works at a travel agency; casual male
+#   (俺, お前 to ハルト, 〜ぜ, 〜よな), calls her {player}ちゃん. 彩 (`aya`), 大輔's girlfriend, a nurse, calm; casual female
+#   (〜ね, 〜の). ハルト casual. The player polite at first, then casual once 大輔 says タメ口でいい.
+# Flow: arrive (七時少し前; ハルト waves from the back) → nervous → intro (ハルト introduces them) → greet (choice;
+#   etiquette: a too-casual どうもー、よろしくー at a first meeting is the slip; greet_again offers the two polite ones) →
+#   daisuke_hi (やっと会えた; タメ口でいいよ) → aya_hi (声が大きくて) → order (typed: ビールでいい？ それともウーロン茶？;
+#   ウーロン茶 → drink_oolong (flag friends_drink = oolong); ビール branches to drink_beer (beer)) → kanpai → daisuke_care
+#   (大輔 fusses over ハルト's food) → brother (大輔さん、ハルトのお兄さんみたい) → aya_brother (兄弟みたいでしょ) →
+#   ask_haruto (typed target: ハルト、最近仕事どう？ → 忙しいようです／忙しいみたい(です)／疲れているみたい; a plain 忙しい
+#   (です)／忙しいって言ってた／忙しいらしい is correct and branches to daisuke_plain) → aya_nurse (彩 the nurse:
+#   少し疲れているようね) → haruto_ok (年明けからプロジェクトが重なってるだけ: foreshadows day 42's short replies) → travel
+#   (大輔: 温泉, 旅行会社) → travel_reply (choice, both fine) → aya_tea (彩 wants to meet again) → aya_reply (choice, both
+#   fine; they swap LINE) → time_up (九時半) → walk (ハルト sees her to the station) → walk_reply (choice, both fine) →
+#   bye → end.
+# Grammar: g-you-desu (vault "普通形ようです (havaintoon perustuva paattely)", note from day41-laundry): aya_nurse,
+#   daisuke_plain (hint), her typed ask_haruto answer. g-mitai (vault "～みたいだ・～みたいな・～みたいに (puhekielinen
+#   vertailu)", note from day41-laundry): nervous (顔に出ているみたい: the guess), daisuke_hi (毎日みたいに), brother
+#   (お兄さんみたい), aya_brother (兄弟みたい), her typed ask_haruto answer. Ruling 5: both are also taught for every
+#   profile in day41-laundry. Review: g-te-miru (aya_tea: 会ってみたかった).
+# Etiquette point: at a first meeting, even with a partner's friends, many people start politely (初めまして、〜です。
+#   よろしくお願いします) and switch to casual speech when the others suggest it (タメ口でいいよ). Hedged.
+# Relationships: partner +1 for a polite greeting on the first try (greet).
+# Flags: sets friends_drink = oolong | beer, met_friends = true. Reads none.
+# New canon (docs/canon.md "Day 41 friends (f-m)"): see there.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ／だよ and expands contractions (てる). An
+#   ambiguous いいよ／大丈夫 (to "beer OK?") is in no list: it doesn't say which drink.
+id: day41-friends
+title: 夜・ハルトの友達
+review: ai-checked
+profiles: [f-m]
+start: arrive
+readings:
+  二人: ふたり
+  何て: なんて
+  LINE: らいん          # as in day19-after
+  居酒屋: いざかや
+  七時: しちじ
+  九時半: くじはん
+  大輔: だいすけ
+  彩: あや
+  忘年会: ぼうねんかい
+  奥: おく
+  紹介: しょうかい
+  敬語: けいご
+  タメ口: ためぐち
+  生: なま
+  枝豆: えだまめ
+  唐揚げ: からあげ
+  兄弟: きょうだい
+  お兄さん: おにいさん
+  看護師: かんごし
+  顔色: かおいろ
+  年明け: としあけ
+  旅行会社: りょこうがいしゃ
+  温泉: おんせん
+  お前: おまえ
+  一杯: いっぱい
+  改札: かいさつ
+  駅: えき
+  四人: よにん
+  大学: だいがく
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  彼女: { id: 1483150, sense: 2 }      # 大輔の彼女: "girlfriend"
+  生: { id: 1378450, sense: 7 }        # 生（ビール）: "draught beer"
+  重なる: { id: 1335800, sense: 3 }    # プロジェクトが重なる: "to occur at the same time"
+  送る: { id: 1402730, sense: 2 }      # 駅まで送る: "to see off, to escort"
+  振る: { id: 1361330, sense: 1 }      # 手を振る: "to wave"
+  どんどん: { id: 1009320, sense: 3 }  # どんどん注文する: "one after the other"
+  残す: { id: 1600260, sense: 2 }      # 料理を残す: "to leave (undone), to not finish"
+  顔色: { id: 1217820, sense: 1 }      # 顔色がよくない: "complexion"
+  別れる: { id: 1606590, sense: 1 }    # 改札で別れる: "to part"
+  世話: { id: 1374300, sense: 1 }      # 人の世話をする: "looking after"
+  お兄さん: { id: 1001830, sense: 1 }  # ハルトのお兄さん: "older brother"
+  兄弟: { id: 1249960, sense: 1 }      # 本当の兄弟: "siblings, brothers"
+nodes:
+  arrive:
+    type: line
+    text: 土曜日の夜、七時少し前。居酒屋「まるや」は、忘年会の夜以来だ。のれんをくぐると、奥の席からハルトが手を振った。隣に、男の人と女の人が座っている。
+    source: authored
+    hints:
+      ja: 夜、居酒屋に来ました。ハルトが店の奥にいて、手を上げて合図しました。ハルトの隣に、二人います。
+      note: 「〜以来」＝〜からはじめて。「くぐる」＝下を通る。「手を振る」＝手を左右に動かして合図する。
+      en: Saturday evening, a little before seven. I haven't been to Maruya since the year-end party. As I duck under the curtain, Haruto waves from a table at the back. A man and a woman are sitting next to him.
+    teach: { words: [振る] }
+    next: nervous
+
+  nervous:
+    type: line
+    text: あの二人が、ハルトの大学の友達の大輔さんと、彼女の彩さん。……ちょっと緊張する。ハルトが笑っている。私、緊張しているのが顔に出ているみたい。
+    source: authored
+    hints:
+      ja: ハルトの友達に、はじめて会います。少しドキドキしています。ハルトが見て笑っています。
+      note: 「緊張する」＝ドキドキして、体や心がかたくなる。「顔に出る」＝気持ちが顔で分かる。「〜みたい」＝見たことからの考え（話し言葉）。
+      en: Those two must be Haruto's university friend Daisuke and his girlfriend Aya. ...I'm a bit nervous. Haruto is grinning. It seems my nerves are showing on my face.
+    teach: { words: [緊張, 彼女], grammar: [g-mitai] }
+    next: intro
+
+  intro:
+    type: line
+    speaker: partner
+    text: お、来た来た。紹介するよ。こっちが大輔。大学の時からの友達。で、こっちが彩ちゃん。大輔の彼女。
+    source: authored
+    hints:
+      ja: ハルトが二人を教えてくれます。大輔は大学の友達で、彩は大輔の恋人です。
+      note: 「紹介する」＝知らない人どうしに、名前などを教える。「こっち」＝「こちら」のくだけた言い方。
+      en: Oh, there she is. Let me introduce you. This is Daisuke, a friend since university. And this is Aya. Daisuke's girlfriend.
+    teach: { words: [紹介] }
+    next: greet
+
+  greet:
+    type: choice
+    text: 二人がこっちを見ている。最初のあいさつ、何て言おう？
+    source: authored
+    hints:
+      ja: はじめて会う人です。ハルトの友達でも、最初はていねいにあいさつしましょう。
+      note: 「何て」＝「何と」のくだけた言い方。はじめて会う時は「初めまして」から始めることが多いです。
+      en: They're both looking at me. What should I say first?
+    options:
+      - text: 初めまして、{player}です。よろしくお願いします。
+        en: Nice to meet you, I'm (my name). Pleased to meet you.
+        next: daisuke_hi
+        effects: { relationships: { partner: 1 } }
+      - text: 初めまして。{player}です。今日は誘ってくれて、ありがとうございます。
+        en: Nice to meet you. I'm (my name). Thank you for inviting me today.
+        next: daisuke_hi
+        effects: { relationships: { partner: 1 } }
+      - text: どうもー。よろしくー。
+        en: Heyyy. Nice to meet ya.
+        next: greet_again
+        etiquette:
+          ja: はじめて会う時は、恋人の友達でも、まず「初めまして、〜です。よろしくお願いします」とていねいに言う人が多いです。相手が「タメ口でいいよ」と言ってから、くだけた話し方にすることがよくあります（グループによっては、最初からくだけた話し方でも気にしません）。
+          en: At a first meeting, even with a partner's friends, many people start politely (初めまして、〜です。よろしくお願いします) and switch to casual speech once the others suggest it (タメ口でいいよ). Some groups don't mind casual speech from the start.
+
+  # After the slip: only the two polite greetings.
+  greet_again:
+    type: choice
+    text: ……あ、二人とも、ちょっとびっくりしている。初めて会うんだから、ちゃんとあいさつしよう。
+    source: authored
+    hints:
+      ja: はじめて会う人には、ていねいにあいさつしましょう。
+      note: 「びっくりする」＝おどろく。「ちゃんと」＝きちんと、正しく。
+      en: ...Oh, they both look a little taken aback. It's our first meeting, so I should greet them properly.
+    options:
+      - { text: "初めまして、{player}です。よろしくお願いします。", en: "Nice to meet you, I'm (my name). Pleased to meet you.", next: daisuke_hi }
+      - { text: "初めまして。{player}です。今日は誘ってくれて、ありがとうございます。", en: "Nice to meet you. I'm (my name). Thank you for inviting me today.", next: daisuke_hi }
+
+  daisuke_hi:
+    type: line
+    speaker: daisuke
+    text: おー、やっと会えた！ ハルトから、話はいろいろ聞いてるよ。こいつ、毎日みたいに{player}ちゃんの話するんだぜ。あ、敬語なんかいらないって。タメ口でいいよ！
+    source: authored
+    hints:
+      ja: 大輔は、会えてとてもうれしいです。ハルトはほとんど毎日、あなたの話をします。ていねいな話し方ではなく、友達の話し方でいいと言っています。
+      note: 「やっと」＝長く待って、とうとう。「毎日みたいに」＝毎日のように、ほとんど毎日（Nみたいに）。「敬語」＝ていねいな言葉。「タメ口」＝友達どうしの話し方。
+      en: Hey, we finally get to meet! Haruto's told us all sorts about you. He talks about you practically every day. Oh, and forget the polite talk. Just talk normally with us!
+    teach: { words: [やっと, 敬語, タメ口], grammar: [g-mitai] }
+    next: aya_hi
+
+  aya_hi:
+    type: line
+    speaker: aya
+    text: ごめんね、この人、声が大きくて。彩です。よろしくね。
+    source: authored
+    hints:
+      ja: 彩は、大輔の声が大きいことを、すまなそうに言いました。それから、名前を言いました。
+      note: 「この人」＝ここでは、大輔のこと。「声が大きい」＝話す音が大きい。
+      en: Sorry, he's so loud. I'm Aya. Nice to meet you.
+    next: order
+
+  # Two natural answers: ウーロン茶 (she isn't strong with alcohol, day 19) → drink_oolong; ビール (accepting his
+  # suggestion) branches to drink_beer. 大輔 offers only these two. いいよ／大丈夫 is in no list: it names no drink.
+  order:
+    type: input
+    speaker: daisuke
+    text: よし、まずは飲み物だな。俺たちは生！ {player}ちゃんも、ビールでいい？ それとも、ウーロン茶？
+    source: authored
+    hints:
+      ja: 飲み物を決めます。お酒が強くなければ「ウーロン茶にする」と言いましょう。ビールでもいいです。
+      note: 「生」＝生ビール。「〜でいい？」＝〜でかまわない？　飲み物を決める時は「〜にする」「〜で」「〜がいい」。
+      en: Right, drinks first. We're having draught beer! Beer OK for you too? Or oolong tea?
+    accept:
+      - prefix: ['', じゃあ、, 私は、, 私は, うーん、]
+        core: [ウーロン茶, ウーロン茶で, ウーロン茶でいい, ウーロン茶がいい, ウーロン茶にする, ウーロン茶にします, ウーロン茶でお願いします, ウーロン茶をお願いします, ウーロン茶お願いします, ウーロン茶をください, ウーロン茶ください, ウーロン茶にしようかな, ウーロン茶でお願い, ウーロン茶をお願い, ウーロン茶にしておく, ウーロン茶でいいです, ウーロン茶がいいです, ウーロン茶がいいな]
+      - prefix: ['', ごめん、, ごめんね、]
+        core: [お酒はあまり強くないから、ウーロン茶にする, お酒はあまり強くないから、ウーロン茶で, お酒はあまり強くないので、ウーロン茶にします, お酒、弱いから、ウーロン茶にする, お酒、弱いから、ウーロン茶で, お酒は弱いから、ウーロン茶にする, お酒は弱いので、ウーロン茶にします, お酒はあまり飲めないから、ウーロン茶にする, お酒はあまり飲めないので、ウーロン茶にします]
+    next: drink_oolong
+    branches:
+      - accept:
+          - prefix: ['', じゃあ、, うん、, 私も、, 私も]
+            core: [ビール, ビールで, ビールでいい, ビールがいい, ビールにする, ビールにします, ビールでお願いします, ビールをお願いします, ビールお願いします, ビールください, 生, 生で, 生ビール, 生ビールで, 生にする, 生がいい, 最初の一杯だけビールにする, 一杯だけビールにする, 一杯だけビール, ビールにしようかな, ビールでいいです, ビールがいいです, ビールがいいな]
+        next: drink_beer
+
+  drink_oolong:
+    type: line
+    speaker: daisuke
+    text: オッケー、ウーロン茶ね！ すみませーん！ 生三つと、ウーロン茶一つ！ あと、枝豆と唐揚げも！
+    source: authored
+    hints:
+      ja: 大輔が店の人を呼んで、ビール三つとウーロン茶一つを頼みました。食べ物も頼みました。
+      note: 「枝豆」＝ゆでた若い大豆。「唐揚げ」＝油であげた鶏肉。
+      en: OK, oolong it is! Excuse me! Three draughts and one oolong tea! Oh, and edamame and karaage too!
+    effects: { flags: { friends_drink: oolong } }
+    next: kanpai
+
+  drink_beer:
+    type: line
+    speaker: daisuke
+    text: お、いいね！ すみませーん！ 生四つ！ あと、枝豆と唐揚げも！
+    source: authored
+    hints:
+      ja: 大輔が店の人を呼んで、ビールを四つ頼みました。食べ物も頼みました。
+      note: 「生」＝生ビール。「枝豆」＝ゆでた若い大豆。「唐揚げ」＝油であげた鶏肉。
+      en: Oh, nice! Excuse me! Four draughts! Oh, and edamame and karaage too!
+    teach: { words: [生] }
+    effects: { flags: { friends_drink: beer } }
+    next: kanpai
+
+  kanpai:
+    type: line
+    text: 飲み物が来て、四人で「乾杯！」。大輔さんは、メニューを見ながら、どんどん料理を注文している。
+    source: authored
+    hints:
+      ja: みんなで乾杯しました。大輔は、たくさん食べ物を頼んでいます。
+      note: 「どんどん」＝次から次へと、たくさん。「注文する」＝店で、ほしい物を頼む。
+      en: The drinks arrive and the four of us say "Cheers!" Daisuke keeps ordering one dish after another off the menu.
+    teach: { words: [どんどん, 注文] }
+    next: daisuke_care
+
+  daisuke_care:
+    type: line
+    speaker: daisuke
+    text: ほら、ハルト、唐揚げ食え。お前、ちゃんと食べてるか？ 野菜も頼んだからな。残すなよ。
+    source: authored
+    hints:
+      ja: 大輔はハルトに、ちゃんと食べるように言っています。野菜も頼みました。
+      note: 「食え」＝「食べろ」のくだけた言い方（男の人どうし）。「残す」＝全部食べないで、少しそのままにする。
+      en: Here, Haruto, eat some karaage. Are you eating properly? I ordered vegetables too. Don't leave any.
+    teach: { words: [残す] }
+    next: brother
+
+  brother:
+    type: line
+    text: ハルトの皿に、どんどん料理をのせている。大輔さん、なんだかハルトのお兄さんみたい。
+    source: authored
+    hints:
+      ja: 大輔はハルトの世話をしています。本当の兄ではありませんが、兄のように見えます。
+      note: 「Nみたい」＝Nに似ている（話し言葉）。「なんだか」＝なぜか分からないけど。
+      en: He keeps piling food onto Haruto's plate. Somehow Daisuke is just like Haruto's big brother.
+    teach: { words: [お兄さん], grammar: [g-mitai] }
+    next: aya_brother
+
+  aya_brother:
+    type: line
+    speaker: aya
+    text: 大学の時から、ずっとこうなの。本当の兄弟みたいでしょ？ 大輔、旅行会社で働いてるから、人の世話をするのが好きなのかもね。
+    source: authored
+    hints:
+      ja: 二人は大学の時から、こんな感じです。兄と弟のようです。大輔は旅行の会社で働いています。
+      note: 「兄弟みたい」＝兄弟に似ている。「世話をする」＝人のために、いろいろしてあげる。
+      en: He's been like this since university. They're like real brothers, aren't they? Daisuke works at a travel agency, so maybe he just likes looking after people.
+    teach: { words: [兄弟, 旅行会社, 世話], grammar: [g-mitai] }
+    next: ask_haruto
+
+  # The target: 忙しいようです／忙しいみたい(です)／疲れているみたい (with 最近、 ちょっと, 仕事が). A plain answer (忙しい
+  # (です), 忙しいって言ってた, 忙しいらしい, 忙しいそうです) is correct Japanese and branches to daisuke_plain, where 彩
+  # models ようね. Casual and polite are both fine (大輔 said タメ口でいい).
+  ask_haruto:
+    type: input
+    speaker: daisuke
+    text: なあ、{player}ちゃん。ハルト、最近、仕事どう？ こいつ、自分のことは何も言わないからさ。
+    source: authored
+    hints:
+      ja: ハルトの様子を見て、思ったことを言いましょう。「最近、忙しいみたい」「忙しいようです」。
+      note: 見たことから考える時は「普通形＋ようです」、話し言葉では「〜みたい」。「忙しい」「疲れている」につけます。
+      en: Hey. How's Haruto's work lately? This guy never says anything about himself. (Say he seems busy.)
+    accept:
+      - prefix: ['', 最近、, 最近、ちょっと, 最近、仕事が, ちょっと, 仕事が, 最近は, 最近は仕事が, 最近、すごく, すごく]
+        core: [忙しいようです, 忙しいみたいです, 忙しいみたい, 忙しいようだ]
+      - prefix: ['', 最近、, 最近、ちょっと, ちょっと, 最近は, 最近、すごく, すごく, 仕事で]
+        core: [疲れているようです, 疲れているみたいです, 疲れているみたい]
+      - prefix: ['', 最近、]
+        core: [仕事が大変なようです, 仕事が大変みたいです, 仕事が大変みたい, 大変みたい, 大変なようです, 大変みたいです, 忙しくて疲れているみたい, 忙しくて疲れているようです, 忙しくて疲れているみたいです]
+    next: aya_nurse
+    branches:
+      - accept:
+          - prefix: ['', 最近、, 最近、ちょっと, ちょっと, 最近は, 仕事が, 最近、仕事が, すごく, 最近、すごく]
+            core: [忙しい, 忙しいです, 忙しいって, 忙しいって言ってた, 忙しいって言っていました, 忙しいらしい, 忙しいらしいです, 忙しいそうです, 忙しいそう, 忙しいと言っていました, 忙しそう, 忙しそうです]
+          - prefix: ['', 最近、]
+            core: [疲れている, 疲れています, 大変そう, 大変そうです, 仕事が大変, 仕事が大変です, 仕事が大変そう, 仕事が大変そうです]
+        next: daisuke_plain
+
+  daisuke_plain:
+    type: line
+    speaker: daisuke
+    text: やっぱりな。顔に出てるもん。
+    source: authored
+    hints:
+      ja: 大輔も、ハルトは忙しいと思っていました。顔を見ると分かります。
+      note: 「やっぱり」＝思っていたとおり。「〜もん」＝理由を言うくだけた言い方。見たことから考える時は「〜ようだ」「〜みたい」。
+      en: Thought so. It's written all over his face.
+    next: aya_nurse
+
+  aya_nurse:
+    type: line
+    speaker: aya
+    text: 看護師の目で見ても、ハルトくん、少し疲れているようね。顔色があまりよくないもの。ちゃんと寝てる？
+    source: authored
+    hints:
+      ja: 彩は看護師です。ハルトの顔を見て、少し疲れていると思いました。よく寝ているか聞いています。
+      note: 「看護師」＝病院で、医者を手伝って病人の世話をする人。「〜ようね」＝見たことから考える（女の人のやわらかい言い方）。「顔色」＝顔の色、元気かどうかが分かる。
+      en: Even with a nurse's eye, Haruto, you look a little tired. Your colour isn't great. Are you sleeping properly?
+    teach: { words: [看護師, 顔色], grammar: [g-you-desu] }
+    next: haruto_ok
+
+  haruto_ok:
+    type: line
+    speaker: partner
+    text: 大丈夫だって。年明けから、プロジェクトがいくつか重なってるだけ。そのうち落ち着くよ。
+    source: authored
+    hints:
+      ja: ハルトは「心配しないで」と言っています。今年に入ってから、仕事がいくつも同時にあるだけです。
+      note: 「〜だって」＝自分の言うことを強く言う、くだけた言い方。「年明け」＝新しい年の始め。「重なる」＝同じ時にある。「落ち着く」＝静かな、いつもの状態になる。
+      en: I'm fine, I said. A few projects have just piled up since the new year. It'll calm down soon.
+    teach: { words: [年明け, 重なる, 落ち着く] }
+    next: travel
+
+  travel:
+    type: line
+    speaker: daisuke
+    text: 疲れてるなら、温泉だよ、温泉！ 俺、仕事柄、いい温泉いっぱい知ってるからさ。今度、四人で行こうぜ！
+    source: authored
+    hints:
+      ja: 大輔は、疲れているなら温泉がいいと言っています。旅行の仕事をしているので、いい温泉を知っています。みんなで行こうと言っています。
+      note: 「温泉」＝地面から出るお湯のお風呂。「仕事柄」＝仕事のために、自然に。「〜ぜ」＝男の人のくだけた言い方。
+      en: If you're tired, it's a hot spring you need, a hot spring! With my job, I know loads of great ones. Let's all four of us go sometime!
+    teach: { words: [温泉] }
+    next: travel_reply
+
+  travel_reply:
+    type: choice
+    text: 温泉か……。
+    source: authored
+    hints:
+      ja: 大輔は、四人で温泉に行こうと言いました。返事をしましょう。
+      note: 「〜か」＝ここでは、ひとりで考える言い方。
+      en: A hot spring, huh...
+    options:
+      - { text: いいね！ 温泉、行きたい！, en: "Sounds great! I'd love to go to a hot spring!", next: aya_tea }
+      - { text: 冬の温泉、ずっと行ってみたかったんだ。, en: "I've always wanted to go to a hot spring in winter.", next: aya_tea }
+
+  aya_tea:
+    type: line
+    speaker: aya
+    text: また大輔が勝手に決めてる。……でも、{player}ちゃんとは、また会いたいな。ずっと会ってみたかったの。今度、二人でお茶でもしない？
+    source: authored
+    hints:
+      ja: 大輔がひとりで決めていると、彩が笑っています。彩は、また会いたいと思っています。二人でカフェに行こうと言っています。
+      note: 「勝手に」＝ほかの人に聞かないで、自分だけで。「会ってみたかった」＝一度会いたいと思っていた（〜てみる）。「お茶する」＝カフェなどで話す。
+      en: Daisuke's deciding things on his own again. ...But I'd like to see you again. I've wanted to meet you for ages. Shall we go for tea sometime, just the two of us?
+    teach: { grammar: [g-te-miru] }
+    next: aya_reply
+
+  aya_reply:
+    type: choice
+    text: 彩さんが、スマホを出した。
+    source: authored
+    hints:
+      ja: 彩はまた会いたいと思っています。うれしい気持ちを伝えましょう。
+      note: 「交換する」＝おたがいにあげる。
+      en: Aya takes out her phone.
+    options:
+      - { text: うん、ぜひ！ LINE、交換しよう。, en: "Yes, I'd love to! Let's swap LINE.", next: time_up }
+      - { text: うれしい！ 私も、彩さんともっと話したい。, en: "I'm so happy! I want to talk with you more too, Aya.", next: time_up }
+
+  time_up:
+    type: line
+    text: 彩さんとLINEを交換して、いろいろ話した。気がつくと、もう九時半。大輔さんが「楽しかった！」と大きい声で言って、店の人に笑われた。
+    source: authored
+    hints:
+      ja: 彩と連絡先を交換しました。時間がすぐに過ぎて、九時半になりました。
+      note: 「交換する」＝おたがいに相手にあげる。「気がつく」＝分かる、思い出す。「笑われた」＝笑う（受身）。
+      en: Aya and I swapped LINE and talked about all sorts of things. Before I knew it, it was half past nine. Daisuke said "That was fun!" so loudly that the staff laughed at him.
+    teach: { words: [交換] }
+    next: walk
+
+  walk:
+    type: line
+    speaker: partner
+    text: 今日は来てくれて、ありがとな。駅まで送るよ。……あいつら、うるさかっただろ？
+    source: authored
+    hints:
+      ja: ハルトは駅まで一緒に歩いてくれます。大輔と彩はうるさかったか、聞いています。
+      note: 「ありがとな」＝「ありがとう」の男の人のくだけた言い方。「送る」＝一緒に行って、見送る。「あいつら」＝あの人たち（親しい友達に使う）。
+      en: Thanks for coming tonight. I'll walk you to the station. ...They were loud, weren't they?
+    teach: { words: [送る] }
+    next: walk_reply
+
+  walk_reply:
+    type: choice
+    text: 外は寒いけど、まだ顔が温かい。
+    source: authored
+    hints:
+      ja: 楽しかったことを、ハルトに伝えましょう。
+      note: 「まだ〜」＝今も続いている。
+      en: It's cold outside, but my face is still warm.
+    options:
+      - { text: ううん、すごく楽しかった。二人とも、いい人だね。, en: "Not at all, it was so much fun. They're both lovely.", next: bye }
+      - { text: 楽しかった！ 誘ってくれて、ありがとう。, en: "That was fun! Thanks for inviting me.", next: bye }
+
+  bye:
+    type: line
+    text: ハルトは「よかった」と、ほっとしたように笑った。改札で手を振って別れた。少し疲れた顔だったけど、今日のハルトは、ずっと楽しそうだった。
+    source: authored
+    hints:
+      ja: ハルトは安心して笑いました。駅で「バイバイ」をしました。ハルトは少し疲れていましたが、楽しそうでした。
+      note: 「ほっとする」＝心配がなくなって、安心する。「別れる」＝一緒にいた人と、はなれる。
+      en: Haruto smiled, looking relieved, and said "Good." We waved goodbye at the ticket gate. He looked a bit tired, but all evening he seemed to be having fun.
+    teach: { words: [別れる] }
+    effects: { flags: { met_friends: true } }
+    next: end
+
+  end:
+    type: end

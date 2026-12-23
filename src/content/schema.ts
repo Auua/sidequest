@@ -234,9 +234,10 @@ export type SlotConditionSource = z.infer<typeof SlotCondition>
  * `away`: the quest happens at this place (a places.yaml id). `location: station` starts it from the station door;
  * `location: away` is a no-walk slot, started from the HUD's 続ける button (a review slot may omit `away`: it shows
  * the previous away slot's backdrop). `if`: skip the slot unless the story flag condition holds.
+ * `spawn: station`: when this town slot becomes next, the player is placed at the station's door.
  */
 const QuestSlot = z
-  .object({ quest: z.string().min(1), location: z.string().min(1), time: TimeOfDay, away: placeId.optional(), if: SlotCondition.optional() })
+  .object({ quest: z.string().min(1), location: z.string().min(1), time: TimeOfDay, away: placeId.optional(), if: SlotCondition.optional(), spawn: z.literal('station').optional() })
   .strict()
 const ReviewSlot = z.object({ review: z.literal(true), location: z.string().min(1), time: TimeOfDay, away: placeId.optional() }).strict()
 
