@@ -84,6 +84,8 @@ const FILLERS = [
   'それでは', 'すみません', 'すいません', 'それじゃあ', 'それじゃ', 'あのう', 'ええと', 'えっと', 'えーと', 'うーん', 'じゃあ', 'では', 'あの', 'あっ', 'えと', 'じゃ', 'あ',
 ]
 const MAX_FILLERS = 3
+/** What follows the copula's じゃ／では in a negative: ない, ありません, なかった (and the forms of ない). */
+const NEGATIVE = /^(ない|なきゃ|なかっ|なく|なけれ|ありません|ありませんでした)/
 
 /** Every remainder after stripping one to three leading fillers, longest filler first; never empty. */
 function strippedRemainders(n: string): string[] {
@@ -93,6 +95,8 @@ function strippedRemainders(n: string): string[] {
     for (const f of FILLERS) {
       if (rest.startsWith(f) && rest.length > f.length) {
         const r = rest.slice(f.length)
+        // じゃ／では opens じゃない／ではありません: the negative is the answer, not a filler plus ない.
+        if ((f === 'じゃ' || f === 'では') && NEGATIVE.test(r)) continue
         if (!out.includes(r)) out.push(r)
         walk(r, depth + 1)
       }
@@ -102,20 +106,87 @@ function strippedRemainders(n: string): string[] {
   return out
 }
 
+/** Exact match, then with leading fillers stripped. */
+function matchWithFillers(n: string, accepted: AcceptedAnswer[]): boolean {
+  if (matchNormalized(n, accepted)) return true
+  return strippedRemainders(n).some((r) => matchNormalized(r, accepted))
+}
+
+/** Sentence-final particles a learner may add (normalized input). な is left out: 食べるな is a different sentence. */
+const ENDINGS = ['よね', 'ね', 'よ']
+
+/** The input without one final ね／よ／よね (and the copula だ it leaves: 大丈夫だよ → 大丈夫); each one that applies, never leaving an empty remainder. */
+function withoutEnding(n: string): string[] {
+  const out: string[] = []
+  for (const e of ENDINGS) {
+    if (!n.endsWith(e) || n.length <= e.length) continue
+    const r = n.slice(0, -e.length)
+    out.push(r)
+    if (r.endsWith('だ') && r.length > 1) out.push(r.slice(0, -1))
+  }
+  return out
+}
+
+/** Spoken contractions and the full forms they stand for (normalized). A wrong expansion simply fails to match. */
+const CONTRACTIONS: [string, string][] = [
+  ['てる', 'ている'], ['てた', 'ていた'], ['てます', 'ています'], ['てました', 'ていました'], ['てません', 'ていません'], ['てない', 'ていない'],
+  ['でる', 'でいる'], ['でた', 'でいた'], ['でます', 'でいます'], ['でました', 'でいました'], ['でません', 'でいません'], ['でない', 'でいない'],
+  ['てて', 'ていて'], ['でて', 'でいて'], ['てなかった', 'ていなかった'], ['でなかった', 'でいなかった'], ['てなくて', 'ていなくて'], ['でなくて', 'でいなくて'],
+  ['ちゃって', 'てしまって'], ['じゃって', 'でしまって'],
+  ['といて', 'ておいて'], ['どいて', 'でおいて'], ['といた', 'ておいた'], ['どいた', 'でおいた'],
+  ['ときます', 'ておきます'], ['どきます', 'でおきます'], ['ときました', 'ておきました'], ['どきました', 'でおきました'],
+  ['ときません', 'ておきません'], ['どきません', 'でおきません'], ['ときましょう', 'ておきましょう'], ['どきましょう', 'でおきましょう'],
+  ['とこう', 'ておこう'], ['どこう', 'でおこう'],
+  ['なきゃ', 'なければ'], ['なけりゃ', 'なければ'], ['なくちゃ', 'なくては'],
+  ['とく', 'ておく'], ['どく', 'でおく'], ['ちゃう', 'てしまう'], ['じゃう', 'でしまう'],
+  ['ちゃった', 'てしまった'], ['じゃった', 'でしまった'], ['ちゃいます', 'てしまいます'], ['じゃいます', 'でしまいます'],
+  ['ちゃいました', 'てしまいました'], ['じゃいました', 'でしまいました'], ['ちゃいません', 'てしまいません'], ['じゃいません', 'でしまいません'],
+]
+
+/** What a final なきゃ／なくちゃ leaves unsaid. */
+const DROPPED_AFTER_NAKYA = ['いけない', 'ならない', 'いけません', 'なりません']
+
+/** The input with each contraction that occurs expanded on its own, and with all of them expanded together. */
+function expandContractions(n: string): string[] {
+  const out: string[] = []
+  let all = n
+  for (const [from, to] of CONTRACTIONS) {
+    if (!n.includes(from)) continue
+    const one = n.split(from).join(to)
+    if (!out.includes(one)) out.push(one)
+    all = all.split(from).join(to)
+  }
+  if (all !== n && !out.includes(all)) out.push(all)
+  // 買わなきゃ／買わなくちゃ at the end: the speaker drops いけない／ならない
+  if (/(なきゃ|なけりゃ|なくちゃ)$/.test(n)) {
+    const stem = n.replace(/(なきゃ|なけりゃ|なくちゃ)$/, '')
+    for (const end of ['なければ', 'なくては']) for (const tail of DROPPED_AFTER_NAKYA) if (!out.includes(stem + end + tail)) out.push(stem + end + tail)
+  }
+  return out
+}
+
 /**
  * Exact match first; when nothing matches, retry with leading fillers stripped (あ、 えっと、 じゃあ、 すみません、),
- * and with a long-vowel mark after hiragana dropped (お願いしまーす). Only ever adds acceptances.
+ * and with a long-vowel mark after hiragana dropped (お願いしまーす); then with one final ね／よ／よね (and a copula だ before it) dropped and
+ * spoken contractions expanded (てる, とく, ちゃう), each through the same filler retry. Only ever adds acceptances.
  */
 export function matchAnswer(input: string, accepted: AcceptedAnswer[]): boolean {
   const n = normalizeAnswer(input)
   if (!n) return false
-  if (matchNormalized(n, accepted)) return true
-  for (const r of strippedRemainders(n)) if (matchNormalized(r, accepted)) return true
+  if (matchWithFillers(n, accepted)) return true
   // ー after a hiragana in the raw input (しまーす), never after katakana (ビール) or う (うーん)
-  const nm = normalizeAnswer(input.normalize('NFKC').replace(/(?<=[ぁ-ゖ])(?<!う)ー+/g, ''))
-  if (nm && nm !== n) {
-    if (matchNormalized(nm, accepted)) return true
-    for (const r of strippedRemainders(nm)) if (matchNormalized(r, accepted)) return true
+  const nm = normalizeAnswer(input.normalize('NFKC').replace(/(?<=[ぁ-ゖ])(?<!う)ー+/g, '').replace(/(?<![ぁ-ゖ])はあ+い/g, 'はい'))
+  const bases = nm && nm !== n ? [n, nm] : [n]
+  if (nm && nm !== n && matchWithFillers(nm, accepted)) return true
+  const tried = new Set(bases)
+  for (const b of bases) {
+    for (const e of [b, ...withoutEnding(b)]) {
+      for (const c of [e, ...expandContractions(e)]) {
+        if (tried.has(c)) continue
+        tried.add(c)
+        if (matchWithFillers(c, accepted)) return true
+      }
+    }
   }
   return false
 }
@@ -287,7 +358,8 @@ const COUNTER_RULES: Record<string, CounterRule> = {
   度: { reads: ['ど'], forms: plain('ど') },
 }
 
-type FormPart = { surface: string; reading: string; pos?: string }
+/** `limit`: on a run's first digit part, which counter forms the run may take (see `withDigitNumerals`). */
+type FormPart = { surface: string; reading: string; pos?: string; limit?: CounterLimit }
 const MAX_FORMS = 32
 
 /** Cartesian product of per-segment spellings, joined; capped. */
@@ -297,14 +369,165 @@ function product(segs: string[][]): string[] {
   return out
 }
 
+/** A number fused with its counter by a `readings:` merge (2枚, 3時半): digits, one counter character, optional 半. */
+const MERGED_NUMBER = /^(\d+)(\D)(半?)$/
+
+/** True when a token surface is a number fused with its counter by a `readings:` merge (2枚 にまい). */
+export const isMergedNumber = (surface: string): boolean => MERGED_NUMBER.test(surface.normalize('NFKC'))
+
+/**
+ * A `readings:` merge can fuse a number and its counter into one token (surface 2枚, reading にまい). Split it back
+ * into a digit token and a counter token so the counter rule applies; the counter keeps only its own reading.
+ */
+function splitMergedNumber(p: FormPart): FormPart[] {
+  const m = MERGED_NUMBER.exec(p.surface.normalize('NFKC'))
+  const rule = m ? COUNTER_RULES[m[2]!] : undefined
+  const half = m?.[3] ? 'はん' : ''
+  const read = p.reading.endsWith(half) ? rule?.reads.find((r) => p.reading.slice(0, p.reading.length - half.length).endsWith(r)) : undefined
+  if (!m || !rule || read === undefined) return [p]
+  // only when the author's reading is one the rule itself produces for this number (2月 ふたつき stays unsplit)
+  const n = m[1]!.length <= 8 && !/^0/.test(m[1]!) ? Number(m[1]) : NaN
+  const forms = n >= 1 ? rule.forms(n, false) : null
+  const body = p.reading.slice(0, p.reading.length - half.length)
+  if (!forms?.some((f) => (f.num ?? numberToKana(n)) + f.unit === body)) return [p]
+  const num = p.reading.slice(0, p.reading.length - half.length - read.length)
+  return [
+    { surface: m[1]!, reading: num },
+    { surface: m[2]!, reading: read, ...(p.pos ? { pos: p.pos } : {}) },
+    ...(half ? [{ surface: '半', reading: half }] : []),
+  ]
+}
+
+const KANJI_DIGITS: Record<string, number> = { 〇: 0, 一: 1, 二: 2, 三: 3, 四: 4, 五: 5, 六: 6, 七: 7, 八: 8, 九: 9 }
+const KANJI_UNITS: Record<string, number> = { 十: 10, 百: 100, 千: 1000 }
+
+/** The value of a run of kanji numerals below 100 million (二十, 四十五, 千二百, 三万五千), or undefined. */
+function kanjiNumberValue(run: string): number | undefined {
+  let total = 0
+  let section = 0
+  let digit: number | undefined
+  let any = false
+  for (const ch of run) {
+    if (ch in KANJI_DIGITS) {
+      if (digit !== undefined) return undefined // 二五 and other positional spellings are left alone
+      digit = KANJI_DIGITS[ch]!
+    } else if (ch in KANJI_UNITS) {
+      section += (digit ?? 1) * KANJI_UNITS[ch]!
+      digit = undefined
+    } else if (ch === '万') {
+      total += (section + (digit ?? 0) || 1) * 10000
+      section = 0
+      digit = undefined
+    } else return undefined
+    any = true
+  }
+  const n = total + section + (digit ?? 0)
+  return any && n >= 1 && n < 1e8 ? n : undefined
+}
+
+type NumeralToken = FormPart & { posDetail?: string }
+
+/** Which counter forms a number written in kanji may take in digits (from `withDigitNumerals`). */
+export type CounterLimit =
+  /** Only these readings of the number and its counter, from a `readings:` merge read as a whole word (一日 ついたち). */
+  | { readings: string[] }
+  /** Only forms that keep the counter: 一日 read いちにち takes 1日 (いちにち) but not ついたち. */
+  | { keepCounter: true }
+
+const KANJI_NUMERALS = /^[〇一二三四五六七八九十百千万]+$/
+/** A number fused with what follows it into one token (一番, or a `readings:` merge: 二十四日, 七時半, 四十五リットル). */
+const FUSED_KANJI_NUMBER = /^([〇一二三四五六七八九十百千万]+)(\D)(半?)$|^([〇一二三四五六七八九十百千万]+)([゠-ヿ]+)$/
+
+/**
+ * The answer with each kanji-numeral number written in digits (二十枚 → 20枚), as `numberForms` parts built from its
+ * tokens: only a run of number tokens (名詞・数: 二 十, 四 十 五) or a number fused with its counter (一番, or a
+ * `readings:` merge such as 二十四日 にじゅうよっか) is converted, so words that merely contain a numeral (十分
+ * じゅうぶん, 精一杯, 二日酔い) stay as written. Each converted number carries a `limit` when its reading rules
+ * out some counter forms: 一日 read いちにち (kuromoji) does not take ついたち, which is another word. kuromoji's
+ * plain reading of a run (さんじゅうふん) is corrected by the counter rule. A fused token whose reading the counter
+ * rule does not give (十分 じゅうぶん) stays as written. Undefined when nothing is converted, or when numerals run into
+ * such a token.
+ */
+export function withDigitNumerals(tokens: NumeralToken[]): { raw: string; parts: FormPart[] } | undefined {
+  const isNumeral = (t: NumeralToken | undefined): boolean => t?.pos === '名詞' && t.posDetail === '数' && KANJI_NUMERALS.test(t.surface)
+  const parts: FormPart[] = []
+  let converted = false
+  for (let i = 0; i < tokens.length; i++) {
+    let run = ''
+    let j = i
+    for (; isNumeral(tokens[j]); j++) run += tokens[j]!.surface
+    // a number fused with its counter, maybe after more numerals (十 + 九時 くじ, with 九時 merged by readings:)
+    const fusedTok = tokens[j]
+    const fused = fusedTok ? FUSED_KANJI_NUMBER.exec(fusedTok.surface) : null
+    if (fusedTok && fused) {
+      const n = kanjiNumberValue(run + (fused[1] ?? fused[4]!))
+      const counter = fused[2]
+      if (n !== undefined && counter === undefined) {
+        // a number and a katakana unit (四十五リットル よんじゅうごりっとる)
+        const unit = toHiragana(fused[5]!, { convertLongVowelMark: false })
+        if (!fusedTok.reading.endsWith(unit)) {
+          if (run) return undefined
+          parts.push(fusedTok)
+          continue
+        }
+        parts.push({ surface: String(n), reading: numberToKana(n) }, { surface: fused[5]!, reading: unit, ...(fusedTok.pos ? { pos: fusedTok.pos } : {}) })
+        converted = true
+        i = j
+        continue
+      }
+      const rule = counter ? COUNTER_RULES[counter] : undefined
+      const half = fused[3] ? 'はん' : ''
+      if (n !== undefined && rule && fusedTok.reading.endsWith(half)) {
+        const body = fusedTok.reading.slice(0, fusedTok.reading.length - half.length)
+        const forms = counterForms(rule, n, false).filter((f) => (run ? f.reading.endsWith(body) : f.reading === body))
+        // not a reading the rule gives: another word (十分 じゅうぶん, not じゅっぷん) stays as written
+        if (forms.length === 0) {
+          if (run) return undefined
+          parts.push(fusedTok)
+          continue
+        }
+        // a whole-word reading (ついたち, ひとり) allows only itself; a counter reading allows every counter form
+        const limit: CounterLimit = forms.some((f) => f.unit === '') ? { readings: forms.map((f) => f.reading) } : { keepCounter: true }
+        parts.push({ surface: String(n), reading: '', limit }, { surface: counter!, reading: rule.reads[0]!, ...(fusedTok.pos ? { pos: fusedTok.pos } : {}) })
+        if (half) parts.push({ surface: '半', reading: half })
+        converted = true
+        i = j
+        continue
+      }
+    }
+    const n = run ? kanjiNumberValue(run) : undefined
+    if (n === undefined) {
+      for (let k = i; k < Math.max(j, i + 1); k++) parts.push(tokens[k]!)
+      i = Math.max(j, i + 1) - 1
+      continue
+    }
+    const next = tokens[j]
+    const rule = next ? COUNTER_RULES[next.surface[0]!] : undefined
+    const prefix = rule?.reads.find((r) => next!.reading.startsWith(r))
+    // kuromoji reads a run digit by digit (三百 さんひゃく), so only the counter's reading tells which word it is
+    const plain = rule && prefix !== undefined && counterForms(rule, n, next!.surface.length > 1).some((f) => f.reading === numberToKana(n) + prefix)
+    parts.push({ surface: String(n), reading: '', ...(plain ? { limit: { keepCounter: true } as const } : {}) })
+    converted = true
+    i = j - 1
+  }
+  return converted ? { raw: parts.map((p) => p.surface).join(''), parts } : undefined
+}
+
+/** The forms the counter rule gives for the number and its counter, with their readings (1日 ついたち, いちにち). */
+function counterForms(rule: CounterRule, n: number, hasRest: boolean): (CounterForm & { reading: string })[] {
+  return (rule.forms(n, hasRest) ?? []).map((f) => ({ ...f, reading: (f.num ?? numberToKana(n)) + f.unit }))
+}
+
 /**
  * Build-time alternates for an answer, from its token surface/reading pairs: the reading with each run of digits kept
  * (430えん) and with each run spelled out in kana (よんひゃくさんじゅうえん). kuromoji reads a counter the same
  * after every number (3本 さんほん), so a counter's reading is built from a per-counter rule table instead (3本 さんぼん,
  * 4時 よじ, 1日 ついたち, 20歳 はたち). The whole answer gets no alternates when a number is followed by something
  * the table does not cover, rather than risk a wrong reading. Forms equal to nothing new are dropped by the caller.
+ * A run's `limit` (from `withDigitNumerals`) keeps only some of its counter forms.
  */
-export function numberForms(parts: FormPart[]): string[] {
+export function numberForms(tokens: FormPart[]): string[] {
+  const parts = tokens.flatMap(splitMergedNumber)
   const kept: string[][] = []
   const spoken: string[][] = []
   let keptOk = true
@@ -319,6 +542,7 @@ export function numberForms(parts: FormPart[]): string[] {
     }
     hasDigits = true
     const before = parts[i - 1]
+    const limit = parts[i]!.limit
     let run = ''
     while (i < parts.length && digitsAt(i)) run += parts[i++]!.surface.normalize('NFKC')
     const next = parts[i]
@@ -331,8 +555,9 @@ export function numberForms(parts: FormPart[]): string[] {
     if (rule) {
       const prefix = rule.reads.find((r) => next!.reading.startsWith(r))
       const rest = prefix === undefined ? undefined : next!.reading.slice(prefix.length)
-      const forms = valid && n >= 1 && rest !== undefined ? rule.forms(n, next!.surface.length > 1) : null
-      if (!forms || rest === undefined) return []
+      const all = valid && n >= 1 && rest !== undefined ? rule.forms(n, next!.surface.length > 1) : null
+      const forms = !limit ? all : all?.filter((f) => ('keepCounter' in limit ? f.unit !== '' : limit.readings.includes((f.num ?? numberToKana(n)) + f.unit)))
+      if (!forms?.length || rest === undefined) return []
       spoken.push(forms.map((f) => (f.num ?? numberToKana(n)) + f.unit + rest))
       const keptForms = forms.filter((f) => f.keep ?? f.num === undefined).map((f) => run + f.unit + rest)
       if (keptForms.length) kept.push(keptForms)

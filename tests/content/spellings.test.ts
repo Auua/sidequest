@@ -68,6 +68,93 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     expect((await typed('本をよみました'))('本を読みました')).toBe(true)
   })
 
+  it('ください／くださる take 下さい／下さる', async () => {
+    const m = await typed('りんごパンを一つください')
+    expect(m('りんごパンを一つ下さい')).toBe(true)
+    expect(m('りんごパンを一つください')).toBe(true)
+    expect((await typed('見てくださいます'))('見て下さいます')).toBe(true)
+    expect((await typed('見てくださって'))('見て下さって')).toBe(true)
+    expect((await typed('くださる'))('下さる')).toBe(true)
+    expect(m('りんごパンを一つ呉さい')).toBe(false)
+  })
+
+  it('いただく takes 頂く', async () => {
+    const m = await typed('僭越ながら、乾杯の音頭を取らせていただきます')
+    expect(m('僭越ながら、乾杯の音頭を取らせて頂きます')).toBe(true)
+    expect(m('僭越ながら、乾杯の音頭を取らせていただきます')).toBe(true)
+    expect((await typed('お気持ちだけいただきます'))('お気持ちだけ頂きます')).toBe(true)
+    expect((await typed('見ていただけますか'))('見て頂けますか')).toBe(true)
+    expect((await typed('見ていただいて'))('見て頂いて')).toBe(true)
+    expect((await typed('山頂です'))('山いただきです')).toBe(false)
+  })
+
+  it('何 takes なに and なん; 暖かい／温かい take あったかい', async () => {
+    const m = await typed('それは何ですか')
+    expect(m('それはなんですか')).toBe(true)
+    expect(m('それはなにですか')).toBe(true)
+    expect(m('それは何ですか')).toBe(true)
+    expect(m('それはなぜですか')).toBe(false)
+    // なんで／なにで are both accepted for 何で (chosen: no context check)
+    expect((await typed('何で行きますか'))('なんで行きますか')).toBe(true)
+    expect((await typed('暖かいのがいいです'))('あったかいのがいいです')).toBe(true)
+    expect((await typed('暖かいのがいいです'))('あたたかいのがいいです')).toBe(true)
+    expect((await typed('温かいのがいいです'))('あったかいのがいいです')).toBe(true)
+    expect((await typed('暖かくなりました'))('あったかくなりました')).toBe(true)
+    expect((await typed('暖かいのがいいです'))('あついのがいいです')).toBe(false)
+  })
+
+  it('何 takes the other of なに／なん only where it fits', async () => {
+    const days = await typed('何日ぐらい休んだらいいですか')
+    expect(days('なんにちぐらい休んだらいいですか')).toBe(true)
+    expect(days('なににちぐらい休んだらいいですか')).toBe(false)
+    const times = await typed('消しても何回でも戻せます')
+    expect(times('消してもなんかいでも戻せます')).toBe(true)
+    expect(times('消してもなにかいでも戻せます')).toBe(false)
+    const what = await typed('何を買いますか')
+    expect(what('なにを買いますか')).toBe(true)
+    expect(what('何を買いますか')).toBe(true)
+    expect(what('なんを買いますか')).toBe(false)
+    expect((await typed('何もないです'))('なんもないです')).toBe(true) // colloquial なんも
+    expect((await typed('何線に乗るの'))('なんせんに乗るの')).toBe(false)
+  })
+
+  it('kanji numerals also take digits and kana', async () => {
+    const m = await typed('二十枚ぐらい要ります')
+    expect(m('20枚ぐらい要ります')).toBe(true)
+    expect(m('２０枚ぐらい要ります')).toBe(true)
+    expect(m('にじゅうまいぐらい要ります')).toBe(true)
+    expect(m('二十枚ぐらい要ります')).toBe(true)
+    expect(m('21枚ぐらい要ります')).toBe(false)
+    const l = await typed('四十五リットルのごみ袋')
+    expect(l('45リットルのごみ袋')).toBe(true)
+    expect(l('４５リットルのごみ袋')).toBe(true)
+    expect(l('44リットルのごみ袋')).toBe(false)
+    expect((await typed('一つください'))('1つください')).toBe(true)
+    expect((await typed('一つください'))('ひとつください')).toBe(true)
+    expect((await typed('一人で行きます'))('ひとりでいきます')).toBe(true) // readings of 一つ／一人 unaffected
+  })
+
+  it('kanji numerals become digits only as numbers: not inside 十分, not as another reading of 一日', async () => {
+    const enough = await typed('お酒はあまり強くないので、もう十分です')
+    expect(enough('お酒はあまり強くないので、もう十分です')).toBe(true)
+    expect(enough('おさけはあまりつよくないので、もうじゅうぶんです')).toBe(true)
+    expect(enough('お酒はあまり強くないので、もう10分です')).toBe(false)
+    expect(enough('おさけはあまりつよくないので、もうじゅっぷんです')).toBe(false)
+    const day = await typed('土曜日一日でやろうと思っている')
+    expect(day('どようびいちにちでやろうとおもっている')).toBe(true)
+    expect(day('土曜日1日でやろうと思っている')).toBe(true)
+    expect(day('どようびついたちでやろうとおもっている')).toBe(false)
+    expect((await typed('精一杯がんばります'))('精1杯がんばります')).toBe(false)
+    // 十分 read じゅうぶん (readings:) stays as written; another number in the answer still takes digits
+    const both = await typed('三時なら十分です', 'readings: { 十分: じゅうぶん }\n')
+    expect(both('3時なら十分です')).toBe(true)
+    expect(both('3時なら10分です')).toBe(false)
+    // kuromoji's plain さんじゅうふん is still corrected by the counter rule
+    const half = await typed('三十分ぐらいかかります')
+    expect(half('30分ぐらいかかります')).toBe(true)
+    expect(half('さんじゅっぷんぐらいかかります')).toBe(true)
+  })
+
   it('a kana word with common homophones gets no kanji spelling unless pinned with senses:', async () => {
     expect((await typed('すきです'))('好きです')).toBe(false) // すき: 好き, 隙, 鋤 ...
     expect((await typed('すきです'))('隙です')).toBe(false)
@@ -77,6 +164,22 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     const hashi = await typed('はしです')
     expect(hashi('橋です')).toBe(false)
     expect(hashi('箸です')).toBe(false)
+  })
+
+  it('skips the listed wrong-word kanji forms (甘い for うまい, 臭い for におい)', async () => {
+    const umaku = await typed('うまく言えた')
+    expect(umaku('上手く言えた')).toBe(true)
+    expect(umaku('甘く言えた')).toBe(false)
+    const nioi = await typed('シナモンのいい匂いがします')
+    expect(nioi('シナモンのいいにおいがします')).toBe(true)
+    expect(nioi('シナモンのいい臭いがします')).toBe(false)
+    expect((await typed('ほかにありますか'))('他にありますか')).toBe(true)
+    // only the listed wrong-word forms: real spellings still match
+    expect((await typed('熱があって体がだるいです'))('熱があって身体がだるいです')).toBe(true)
+    expect((await typed('来年はもっといい年になります'))('来年はもっといい歳になります')).toBe(true)
+    expect((await typed('税込みで330円です'))('税込で330円です')).toBe(true)
+    expect((await typed('着払いでお願いします'))('着払でお願いします')).toBe(true)
+    expect((await typed('定時で上がる'))('定時で上る')).toBe(false)
   })
 
   it('does not accept a different word with the same reading', async () => {
@@ -122,14 +225,14 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     expect((await typed('こっちのほうがいい'))('こっちの方がいい')).toBe(true)
   })
 
-  it('いただく and いたす take 頂く and 致す (not the rare 戴く); after て they stay in kana', async () => {
+  it('いただく and いたす take 頂く and 致す (not the rare 戴く), also after て', async () => {
     expect((await typed('いただきます'))('頂きます')).toBe(true)
     expect((await typed('いただきます'))('戴きます')).toBe(false)
     expect((await typed('いただけますか'))('頂けますか')).toBe(true)
     expect((await typed('いたします'))('致します')).toBe(true)
     expect((await typed('失礼いたします'))('失礼致します')).toBe(true)
     expect((await typed('よろしくお願いいたします'))('宜しくお願い致します')).toBe(true)
-    expect((await typed('おしえていただけますか'))('教えて頂けますか')).toBe(false)
+    expect((await typed('おしえていただけますか'))('教えて頂けますか')).toBe(true) // いただく is exempt like くださる
   })
 
   it('full-width brackets in the typed answer are ignored', async () => {

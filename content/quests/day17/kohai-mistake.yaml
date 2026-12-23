@@ -1,0 +1,491 @@
+# Day 17, 昼 at the office (Wednesday 16 December): after lunch 鈴木さん, the player's junior since day9-kohai-intro (she
+# is his 指導係), sits pale and frozen at the next desk. 部長 had asked him to add Monday's countermeasure (day15-report: a
+# check item for staging files before deploying) to the shared 手順書; while editing he deleted the whole page of
+# backup-restore steps by mistake and spent about an hour trying to fix it alone, afraid to bother anyone after
+# Monday's incident.
+# Flow: she speaks to him (typed: 大丈夫ですか／どうしたんですか) → he confesses → her first reaction (choice, etiquette):
+#   reassuring him or asking to see it are right; どうしてすぐ言わなかったんですか, a "why" question straight after he owns up,
+#   is the slip, and respond_again offers only the two good options. She opens the document's 変更履歴 and restores the
+#   morning version in a moment. He worries about deleting something again → ask_temo (typed, the Vても target: 消しても
+#   大丈夫です／消しても履歴から戻せます; a plain reassurance without ても is correct Japanese and branches to temo_side, where
+#   he repeats it with ても). He says he held back from asking because everyone was busy → ask_moshi (typed, the もし〜たら
+#   target: もし分からなかったら、すぐ聞いてください; いつでも聞いてください／遠慮しないでください without a condition branch
+#   to moshi_side, where he says it back with もし〜たら). 田中先輩 comes over and says she once deleted a whole test database
+#   in her first year; 鈴木さん asks whether the player has made mistakes too (choice, both fine: the day-8 mail server, or
+#   いくら気をつけても…); 田中先輩: いくら気をつけても、失敗する時はする; what matters is not hiding it. He re-adds the item
+#   (document), thanks her, and the closing thought reads toast_topic.
+# Grammar (docs/superpowers/specs/2026-12-19-grammar-coverage-map.md: day17-kohai-mistake is the home of Vても／もし～たら／
+#   いくら～ても, vault "Vても (vaikka)", shaky; new note g-temo): temo_ok, temo_side, ask_temo / ask_moshi (her answers),
+#   moshi_ok, moshi_side, tanaka_ikura, ask_you (option 2).
+#   Review: g-te-shimau (消してしまいました), g-kureru (戻してくれました), g-kadouka (the new 手順書 item).
+# Carried over: 指導係 (day9-kohai-intro), 手順書 and 項目 (day10-pair, day15-report), 履歴 (注文履歴, day15-incident and
+#   day15-report; taught here on its own in the "edit history" sense), 共有 (day15-report), 間違える (day10-pair), 挨拶
+#   (day16-speech-ask), the day-8 mail server (canon).
+# Registers: 鈴木さん polite and earnest (僕, です／ます); the player polite-soft to him (です／ます with 〜よ／〜ね, as in day9 and
+#   day10; casual replies are accepted too); 田中先輩 casual-polite (〜よ, 〜の, 私).
+# Reads: toast_topic (day16-speech-ask): suzuki → toast_suzuki (she decides to leave today out of Friday's toast); any
+#   other value or unset → close.
+# Flags later quests may read: none new. New canon (docs/canon.md): the 手順書 is a shared document with a 変更履歴; 鈴木さん
+#   added Monday's staging-file check item to it on Wed 16 Dec (after deleting and restoring the restore page);
+#   田中先輩 deleted a whole test database in her first year.
+# Etiquette point: when a junior has just owned up to a mistake, asking "why didn't you say so straight away" first can
+#   sound like blame and makes the next report harder; many seniors fix the problem first and talk it over calmly later
+#   (hedged; the question itself is fair later on).
+# validate warnings kept: 変更履歴, 一年目 and 指導係 (merged by readings pins, no JMdict entry; each carries an authored gloss
+#   under senses:); 10時半 (merged time reading; bare digits stay as written, as in day15-report); ステージング (no
+#   JMdict entry, as in day8-release and day15-report); 本当は (kuromoji's one-token adverb; furigana ほんとうは is right);
+#   せる (from 安心させる in tanaka_story's note; the causative is read correctly). Furigana checked in the export.
+id: day17-kohai-mistake
+title: 昼・後輩の失敗
+review: unreviewed
+start: after_lunch
+readings:
+  鈴木: すずき
+  指導係: しどうがかり
+  手順書: てじゅんしょ
+  変更履歴: へんこうりれき
+  一時間: いちじかん
+  一年目: いちねんめ
+  一瞬: いっしゅん
+  10時半: じゅうじはん
+  先週: せんしゅう
+  二人: ふたり
+  一人: ひとり
+  版: はん                 # 今朝10時半の版 (ばん otherwise)
+  戻せる: { reading: もどせる, base: 戻す }   # potential form; card shows 戻す
+  戻せ: { reading: もどせ, base: 戻す }      # 戻せます
+  書き足し: { reading: かきたし, base: 書き足す }   # 書き足します
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  指導係: { gloss: "mentor; the person in charge of training a newcomer" }   # as in day9-kohai-intro
+  変更履歴: { gloss: "edit history; version history (of a document)" }
+  一年目: { gloss: "first year (at a job, school, etc.)" }   # no JMdict entry for the merged form
+  共有: { id: 1235240, sense: 2 }        # 共有の手順書: "sharing (files, posts)", as in day15-report
+  版: { id: 1481480, sense: 1 }          # 今朝10時半の版: "edition; version"
+  元: { id: 2219590, sense: 2 }          # 元に戻る: "previous state", not "origin"
+  真っ青: { id: 1604080, sense: 2 }      # 顔が真っ青: "ghastly pale", not "deep blue"
+  申し訳: 1363050                        # 申し訳ありません
+  挨拶: { id: 1151120, sense: 2 }        # 乾杯の挨拶: "speech; address", as in day16-speech-ask
+nodes:
+  after_lunch:
+    type: line
+    text: 昼休みが終わって席に戻ると、隣の鈴木さんの顔が真っ青だった。画面を見つめたまま、ぜんぜん動かない。
+    source: authored
+    hints:
+      ja: 昼ごはんのあと、自分の机に戻りました。となりの鈴木さんは、顔色がとても悪くて、パソコンの画面をじっと見ています。
+      note: 「真っ青」＝顔の色がとても悪い様子（びっくりした時、こわい時）。「見つめたまま」＝見つめて、そのままの状態で。
+      en: When lunch was over and I got back to my desk, Suzuki-san at the next desk had gone white as a sheet. He was staring at his screen, not moving at all.
+    teach: { words: [真っ青, 見つめる] }
+    next: ask_wrong
+
+  # Speaking to him: 大丈夫ですか／どうしたんですか／何があったんですか／具合が悪いんですか, with 鈴木さん、 before or after and
+  # a 顔色が悪いですよ／顔が真っ青ですけど opener, polite or casual
+  # (she is his 指導係). A bare はい／うん says nothing: no list.
+  ask_wrong:
+    type: input
+    text: 鈴木さんに、声をかけよう。
+    source: authored
+    hints:
+      ja: 鈴木さんの様子がおかしいです。「大丈夫ですか」「どうしたんですか」と聞きましょう。
+      note: 「声をかける」＝話しかける。心配な時は「大丈夫ですか」「どうしたんですか」「何かありましたか」と聞きます。
+      en: I'll speak to Suzuki-san.
+    accept:
+      - prefix: ['', 鈴木さん、, 顔色が悪いですけど、, 顔が真っ青ですけど、, 顔が青いですけど、, 顔色が悪いですよ。, 顔が真っ青ですよ。, 鈴木さん、顔が真っ青ですよ。, 鈴木さん、顔色が悪いですよ。]
+        core: [大丈夫ですか, どうしたんですか, どうしましたか, どうしました, 何かありましたか, 何かありました, 何かあったんですか, どうかしましたか, どうかしたんですか, 大丈夫, どうしたの, どうした,
+          何かあった, 何かあったの, どうかした, 何があったんですか, 何がありましたか, 何があったの, 具合が悪いんですか, 気分が悪いんですか, 何か困っているんですか, 何か困ったことがありましたか,
+          何か問題がありましたか, 大丈夫ですか。何かありましたか, 大丈夫ですか。どうしたんですか, 大丈夫ですか。何かあったんですか, 何かあったんですか。大丈夫ですか, 何かトラブルですか, トラブルですか]
+      # the vocative after the question
+      - prefix: [大丈夫ですか、, どうしたんですか、, どうしましたか、, 何かあったんですか、, 何かありましたか、, 大丈夫、, どうしたの、]
+        core: [鈴木さん]
+      - prefix: ['', 鈴木さん、]
+        core: [顔が真っ青ですよ, 顔色が悪いですよ, 顔が青いですよ, 大丈夫ですか。顔が真っ青ですよ, どうしたんですか。顔が真っ青ですよ, 大丈夫ですか。顔色が悪いですよ, 大丈夫ですか。顔が青いですよ]
+    next: confess
+
+  confess:
+    type: line
+    speaker: suzuki
+    text: '{player}さん……すみません。部長に頼まれて、手順書に月曜日の障害の対策の項目を追加していたんですが、間違えて、バックアップから戻す手順のページを全部消してしまいました。'
+    source: authored
+    hints:
+      ja: 鈴木さんは手順書に新しいことを書いていました。でも、まちがえて、バックアップを戻すやり方のページを消してしまいました。
+      note: 「項目」＝表や書類の中の、一つ一つのこと。「間違えて」＝まちがって、そのつもりではなく。「消してしまいました」＝してはいけないことをして、困っている気持ち（〜てしまう）。
+      en: "...I'm sorry. The department head asked me to add Monday's countermeasure to the procedure document, and while I was doing it, I deleted the whole page of steps for restoring from backup by mistake."
+    teach: { words: [項目, 間違える], grammar: [g-te-shimau] }
+    next: tried
+
+  tried:
+    type: line
+    speaker: suzuki
+    text: 一時間ぐらい自分で直そうとしたんですが、どうしても元に戻らなくて……。今週あんなことがあったばかりなのに、本当に申し訳ありません。
+    source: authored
+    hints:
+      ja: 一時間、一人で直してみましたが、だめでした。月曜日に大きな問題があったばかりなので、鈴木さんはとても悪いと思っています。
+      note: 「どうしても〜ない」＝何をしても〜できない。「元に戻る」＝前の様子になる。「〜たばかりなのに」＝〜してから少ししかたっていないのに。「申し訳ありません」＝「すみません」のとてもていねいな言い方。
+      en: I tried to fix it myself for about an hour, but no matter what I did it wouldn't go back to how it was... And right after what happened this week, too. I'm really sorry.
+    teach: { words: [どうしても, 元, 申し訳] }
+    next: respond
+
+  respond:
+    type: choice
+    text: 鈴木さんは、何度も頭を下げて謝っている。最初に、何と言おう？
+    source: authored
+    hints:
+      ja: 鈴木さんは、とても悪いと思っています。まず、何と言いますか。
+      note: 「謝る」＝「すみません」「ごめんなさい」と言う。「頭を下げる」＝おじぎをする。
+      en: Suzuki-san keeps bowing and apologising. What should I say first?
+    teach: { words: [謝る] }
+    options:
+      - text: 大丈夫ですよ。まず、一緒に見てみましょう。
+        en: It's all right. First, let's take a look together.
+        next: history
+      - text: 謝らなくていいですよ。どのページか、見せてもらえますか。
+        en: You don't need to apologise. Can you show me which page it is?
+        next: history
+      - text: どうしてすぐ言わなかったんですか？ 障害があったばかりなのに。
+        en: Why didn't you tell me straight away? We've only just had an outage.
+        next: respond_again
+        etiquette:
+          ja: 間違いを正直に言ったばかりの後輩に、最初に「どうして」と聞くと、責められているように聞こえることがあります。「〜ばかりなのに」も、相手を責める響きがあります。次に何かあった時、言いにくくなるかもしれません。まず一緒に直して、理由はあとで落ち着いて話す先輩が多いようです。
+          en: Asking "why" first, to a junior who has just owned up to a mistake, can sound like blame (and 〜ばかりなのに adds reproach too), and it may make the next report harder. Many seniors fix the problem together first and talk about what happened later, calmly.
+
+  respond_again:
+    type: choice
+    text: ……あ、今は責めるより、まず一緒に直すほうが先だ。言い直そう。
+    source: authored
+    hints:
+      ja: 今は、理由を聞くより、問題を直すことが大切です。やさしく言い直しましょう。
+      note: 「責める」＝相手の悪いところを強く言う。「〜より、〜ほうが先だ」＝〜の前に、〜をしたほうがいい。
+      en: "...Ah, rather than blaming him, fixing it together comes first right now. I'll say it again."
+    teach: { words: [責める] }
+    options:
+      - { text: ごめんなさい、きつい言い方でした。大丈夫ですよ。一緒に見てみましょう。, en: "Sorry, that came out harsh. It's all right. Let's take a look together.", next: history }
+      - { text: ごめんなさい。まず、どのページか見せてもらえますか。, en: "Sorry. First, can you show me which page it is?", next: history }
+
+  history:
+    type: line
+    text: 共有の手順書を開いて、「変更履歴」を見た。今朝10時半の版が、ちゃんと残っている。
+    source: authored
+    hints:
+      ja: みんなで使う手順書の、前に保存された記録を見ました。今朝10時半に保存されたものがあります。
+      note: 「共有」＝ほかの人と同じものを使うこと。「変更履歴」＝いつ、だれが、どこを変えたかの記録。「版」＝書類などの、ある時の形（前の版＝前のバージョン）。
+      en: I opened the shared procedure document and looked at its edit history. The version from ten this morning is still there, safe and sound.
+    teach: { words: [共有, 変更履歴, 版] }
+    next: restore
+
+  restore:
+    type: line
+    text: 「この版に戻す」を押すと、消えたページが、一瞬で元に戻った。
+    source: authored
+    hints:
+      ja: ボタンを押したら、なくなったページが、すぐに前のように戻りました。
+      note: 「一瞬」＝とても短い時間。「一瞬で」＝あっという間に、すぐに。
+      en: I clicked "Restore this version", and the deleted page was back in an instant.
+    teach: { words: [一瞬] }
+    next: suzuki_relief
+
+  suzuki_relief:
+    type: line
+    speaker: suzuki
+    text: えっ……戻った……！ よかった……。一時間も悩んでいたのに、こんなに簡単だったんですね。
+    source: authored
+    hints:
+      ja: ページが戻りました。鈴木さんは安心しました。一時間も困っていたのに、直すのはとても簡単でした。
+      note: 「悩む」＝どうしたらいいかわからなくて、ずっと考えて苦しむこと。「一時間も」＝「も」で、時間が長いと感じている気持ちを表します。
+      en: Huh... it's back...! Thank goodness... I agonised over it for a whole hour, and it was this easy.
+    teach: { words: [悩む] }
+    next: ask_temo
+
+  # The Vても target: 消しても大丈夫です／消しても（履歴から）戻せます／間違えても大丈夫です, with もし, 何回, a reassuring
+  # opener (大丈夫ですよ。／心配しないでください。) and casual forms, as grids: opener or adverb (もし, また, 何か, 間違えて, 何回) ×
+  # 消しても／消してしまっても + a tail (the engine expands 消しちゃっても). 大丈夫だ is listed as the full form of casual 大丈夫だよ
+  # (the engine strips the final よ).
+  # A plain reassurance without ても (大丈夫です, 履歴から戻せます, 心配しないでください) is correct Japanese: it branches to
+  # temo_side, where he says it back with ても, and rejoins at ask_moshi. A bare はい says nothing: no list.
+  ask_temo:
+    type: input
+    speaker: suzuki
+    text: でも、僕、また何か消してしまったら、どうしよう……。
+    source: authored
+    hints:
+      ja: また消してしまっても、問題ありません。履歴から戻せます。「消しても大丈夫です」「消しても、履歴から戻せます」と言いましょう。
+      note: 「〜ても」＝〜する場合でも、あとのことは変わらない。「消す」→「消しても」、「間違える」→「間違えても」。
+      en: "But what if I delete something again..."
+    accept:
+      - prefix: ['', もし, また, もしまた, 何か, また何か, 間違えて, もし間違えて, 何回, 何度, 大丈夫ですよ。, 大丈夫です。, 大丈夫。, 心配しないでください。, 心配しないで。, 大丈夫ですよ。また,
+          大丈夫ですよ。もし]
+        core: [消しても大丈夫です, 消しても大丈夫, 消しても大丈夫だ, 消してもまた戻せばいい, 消しても戻せばいい, 消しても戻せます, 消しても戻せる, 消しても履歴から戻せます, 消しても履歴から戻せる,
+          消しても変更履歴から戻せます, 消してもすぐ戻せます, 消してもすぐ戻せる, 消してもすぐに戻せます, 消しても簡単に戻せます, 消しても元に戻せます, 消しても履歴から元に戻せます, 消してもまた戻せます,
+          消してもまたすぐ戻せます, 消しても何回でも戻せます, 消してもまた戻せばいいです, 消しても戻せばいいです, 消しても戻せるから大丈夫です, 消しても戻せるから大丈夫, 消しても戻せるので大丈夫です,
+          消しても履歴があるから大丈夫です, 消しても履歴があるので大丈夫です, 消しても変更履歴があるから大丈夫です, 消しても心配しなくていいです, 消しても心配ないです, 消しても心配いりません,
+          消しても気にしなくていいです, 消しても問題ありません, 消しても平気です, 消しても私が戻します, 消しても戻せますから, 消しても戻せるから, 消してしまっても大丈夫です, 消してしまっても大丈夫,
+          消してしまっても大丈夫だ, 消してしまってもまた戻せばいい, 消してしまっても戻せばいい, 消してしまっても戻せます, 消してしまっても戻せる, 消してしまっても履歴から戻せます, 消してしまっても履歴から戻せる,
+          消してしまっても変更履歴から戻せます, 消してしまってもすぐ戻せます, 消してしまってもすぐ戻せる, 消してしまってもすぐに戻せます, 消してしまっても簡単に戻せます, 消してしまっても元に戻せます,
+          消してしまっても履歴から元に戻せます, 消してしまってもまた戻せます, 消してしまってもまたすぐ戻せます, 消してしまっても何回でも戻せます, 消してしまってもまた戻せばいいです, 消してしまっても戻せばいいです,
+          消してしまっても戻せるから大丈夫です, 消してしまっても戻せるから大丈夫, 消してしまっても戻せるので大丈夫です, 消してしまっても履歴があるから大丈夫です, 消してしまっても履歴があるので大丈夫です,
+          消してしまっても変更履歴があるから大丈夫です, 消してしまっても心配しなくていいです, 消してしまっても心配ないです, 消してしまっても心配いりません, 消してしまっても気にしなくていいです,
+          消してしまっても問題ありません, 消してしまっても平気です, 消してしまっても私が戻します, 消してしまっても戻せますから, 消してしまっても戻せるから]
+      # 間違えても／失敗しても without the 間違えて／何か openers (no 間違えて間違えても)
+      - prefix: ['', 大丈夫ですよ。, 大丈夫。, 心配しないでください。, もし]
+        core: [間違えても大丈夫です, 間違えても大丈夫, 間違えても大丈夫だ, 間違えても戻せます, 間違えても履歴から戻せます, 間違えてもすぐ戻せます, 間違えてもすぐ戻せる, 間違えても戻せる, 間違えても平気です,
+          間違えても問題ありません, 間違えても心配いりません, 失敗しても大丈夫です, 失敗しても大丈夫, 失敗しても大丈夫だ, 失敗しても戻せます, 失敗しても履歴から戻せます, 失敗してもすぐ戻せます,
+          失敗してもすぐ戻せる, 失敗しても戻せる, 失敗しても平気です, 失敗しても問題ありません, 失敗しても心配いりません]
+    next: temo_ok
+    branches:
+      - accept:
+          - prefix: ['', はい、, うん、, 大丈夫。, 大丈夫です。, 大丈夫ですよ。, その時は、, 心配しないで。, 心配しないでください。]
+            core: [履歴から戻せます, 履歴から戻せる, 変更履歴から戻せます, すぐ戻せます, すぐ戻せる, 簡単に戻せます, 何回でも戻せます, また戻せます, また戻せる, 戻せます, また戻せばいいです, 戻せばいいです,
+              戻せるから大丈夫です, 戻せるから大丈夫, 戻せるので大丈夫です, 履歴があるから大丈夫です, 履歴があるので大丈夫です, 心配しなくていいです, 心配ないです, 心配いりません, 問題ありません, 私が戻します,
+              戻せるから, また戻せばいい, 戻せばいい]
+          - prefix: ['', はい、, うん、]
+            core: [大丈夫です, 大丈夫, 大丈夫だ, 心配しないでください, 心配しないで]
+        next: temo_side
+
+  temo_ok:
+    type: line
+    speaker: suzuki
+    text: あ……、消しても、履歴から戻せるんですね。少し安心しました。
+    source: authored
+    hints:
+      ja: まちがえて消しても、前の版に戻せるとわかって、鈴木さんは少しほっとしました。
+      note: 「消しても、戻せる」＝消す場合でも、戻すことができる（〜ても）。「安心する」＝心配がなくなること。
+      en: Oh... even if I delete something, it can be restored from the history. That's a bit of a relief.
+    teach: { words: [安心], grammar: [g-temo] }
+    next: ask_moshi
+
+  temo_side:
+    type: line
+    speaker: suzuki
+    text: あ……、もし消しても、履歴から戻せるんですね。じゃあ、間違えても、あまり慌てなくていいんだ。
+    source: authored
+    hints:
+      ja: 消してしまった時も、前の版に戻せます。だから、まちがえても、急いで心配しなくていいと、鈴木さんはわかりました。
+      note: 「もし消しても」＝消す場合でも（もし＋〜ても）。「慌てる」＝びっくりして、落ち着かなくなること。「〜なくていい」＝〜しなくても大丈夫。
+      en: Oh... even if I do delete something, it can be restored from the history. So even if I make a mistake, I don't need to panic so much.
+    teach: { words: [慌てる], grammar: [g-temo] }
+    next: ask_moshi
+
+  # The もし〜たら target: (opener) × (もし) × condition as the prefix (分からなかったら, 困ったら,
+  # 迷ったら, 何かあったら…), × a request as the core (すぐ／いつでも／遠慮なく／私に + 聞いて／言って／相談して／声をかけて, polite
+  # or casual): もし分からなかったら、すぐ聞いてください. Openers answer his worry (もちろん, 遠慮しないでください, 次からは). 忙しくても聞いてください (ても again) is accepted too. A request without a condition
+  # (いつでも／遠慮なく／何でも聞いてください, 遠慮しないでください, 分からない時は聞いてください) is correct Japanese: it branches to moshi_side,
+  # where he says it back with もし〜たら, and rejoins. A bare はい／いいえ answers nothing: no list.
+  ask_moshi:
+    type: input
+    speaker: suzuki
+    text: 本当は、すぐ{player}さんに聞けばよかったんですけど……。今週は皆さん忙しそうだったので、遠慮してしまって。
+    source: authored
+    hints:
+      ja: 分からない時は、一人で悩まないで、すぐ聞いてほしいです。「もし分からなかったら、すぐ聞いてください」と言いましょう。
+      note: 「遠慮する」＝相手のことを考えて、したいことをしないでおくこと。「もし〜たら」＝まだ起きていないことを考えて、「その時は」と言う形。「分からない」→「分からなかったら」。
+      en: I really should have asked you straight away... but everyone looked so busy this week, so I held back.
+    teach: { words: [遠慮] }
+    accept:
+      - prefix: [分からなかったら、, 分からないことがあったら、, 何か分からなかったら、, 困ったら、, 困ったことがあったら、, 迷ったら、, 何かあったら、, もし分からなかったら、, もし分からないことがあったら、,
+          もし何か分からなかったら、, もし困ったら、, もし困ったことがあったら、, もし迷ったら、, もし何かあったら、, もちろんです。分からなかったら、, もちろんです。分からないことがあったら、,
+          もちろんです。何か分からなかったら、, もちろんです。困ったら、, もちろんです。困ったことがあったら、, もちろんです。迷ったら、, もちろんです。何かあったら、, もちろんです。もし分からなかったら、,
+          もちろんです。もし分からないことがあったら、, もちろんです。もし何か分からなかったら、, もちろんです。もし困ったら、, もちろんです。もし困ったことがあったら、, もちろんです。もし迷ったら、,
+          もちろんです。もし何かあったら、, もちろん。分からなかったら、, もちろん。分からないことがあったら、, もちろん。何か分からなかったら、, もちろん。困ったら、, もちろん。困ったことがあったら、,
+          もちろん。迷ったら、, もちろん。何かあったら、, もちろん。もし分からなかったら、, もちろん。もし分からないことがあったら、, もちろん。もし何か分からなかったら、, もちろん。もし困ったら、,
+          もちろん。もし困ったことがあったら、, もちろん。もし迷ったら、, もちろん。もし何かあったら、, 遠慮しないでください。分からなかったら、, 遠慮しないでください。分からないことがあったら、,
+          遠慮しないでください。何か分からなかったら、, 遠慮しないでください。困ったら、, 遠慮しないでください。困ったことがあったら、, 遠慮しないでください。迷ったら、, 遠慮しないでください。何かあったら、,
+          遠慮しないでください。もし分からなかったら、, 遠慮しないでください。もし分からないことがあったら、, 遠慮しないでください。もし何か分からなかったら、, 遠慮しないでください。もし困ったら、,
+          遠慮しないでください。もし困ったことがあったら、, 遠慮しないでください。もし迷ったら、, 遠慮しないでください。もし何かあったら、, 次からは分からなかったら、, 次からは分からないことがあったら、,
+          次からは何か分からなかったら、, 次からは困ったら、, 次からは困ったことがあったら、, 次からは迷ったら、, 次からは何かあったら、, 次からはもし分からなかったら、, 次からはもし分からないことがあったら、,
+          次からはもし何か分からなかったら、, 次からはもし困ったら、, 次からはもし困ったことがあったら、, 次からはもし迷ったら、, 次からはもし何かあったら、, 次から分からなかったら、,
+          次から分からないことがあったら、, 次から何か分からなかったら、, 次から困ったら、, 次から困ったことがあったら、, 次から迷ったら、, 次から何かあったら、, 次からもし分からなかったら、,
+          次からもし分からないことがあったら、, 次からもし何か分からなかったら、, 次からもし困ったら、, 次からもし困ったことがあったら、, 次からもし迷ったら、, 次からもし何かあったら、, これからは分からなかったら、,
+          これからは分からないことがあったら、, これからは何か分からなかったら、, これからは困ったら、, これからは困ったことがあったら、, これからは迷ったら、, これからは何かあったら、,
+          これからはもし分からなかったら、, これからはもし分からないことがあったら、, これからはもし何か分からなかったら、, これからはもし困ったら、, これからはもし困ったことがあったら、, これからはもし迷ったら、,
+          これからはもし何かあったら、]
+        core: [すぐ聞いてください, 聞いてください, いつでも聞いてください, 遠慮なく聞いてください, 遠慮しないで聞いてください, 一人で悩まないで聞いてください, 私に聞いてください, すぐ私に聞いてください,
+          私に言ってください, すぐ私に言ってください, 聞いていいんです, 何でも聞いてください, 聞いてもいいです, 聞いていいです, すぐ聞いて大丈夫です, すぐ言ってください, 言ってください, いつでも言ってください,
+          遠慮なく言ってください, 相談してください, すぐ相談してください, いつでも相談してください, 声をかけてください, すぐ聞いて, 聞いて, いつでも聞いて, 遠慮なく聞いて, 言って, すぐ言って,
+          いつでも言って, 相談して, すぐ相談して, 声をかけて]
+      # ても again: even if people look busy
+      - prefix: ['', もちろんです。, 遠慮しないでください。]
+        core: [忙しくても、聞いてください, 忙しくても、すぐ聞いてください, 忙しくても、遠慮しないで聞いてください, 忙しくても、遠慮なく聞いてください, 忙しくても、聞いていいです, 忙しくても、聞いてもいいです,
+          忙しくても、大丈夫です, 忙しくても、聞いて, 忙しそうでも、聞いてください, 忙しそうでも、すぐ聞いてください, 忙しそうでも、遠慮しないで聞いてください, 忙しそうでも、遠慮なく聞いてください,
+          忙しそうでも、聞いていいです, 忙しそうでも、聞いてもいいです, 忙しそうでも、大丈夫です, 忙しそうでも、聞いて, 私が忙しくても、聞いてください, 私が忙しくても、すぐ聞いてください,
+          私が忙しくても、遠慮しないで聞いてください, 私が忙しくても、遠慮なく聞いてください, 私が忙しくても、聞いていいです, 私が忙しくても、聞いてもいいです, 私が忙しくても、大丈夫です, 私が忙しくても、聞いて,
+          みんなが忙しくても、聞いてください, みんなが忙しくても、すぐ聞いてください, みんなが忙しくても、遠慮しないで聞いてください, みんなが忙しくても、遠慮なく聞いてください, みんなが忙しくても、聞いていいです,
+          みんなが忙しくても、聞いてもいいです, みんなが忙しくても、大丈夫です, みんなが忙しくても、聞いて, みんなが忙しそうでも、聞いてください, みんなが忙しそうでも、すぐ聞いてください,
+          みんなが忙しそうでも、遠慮しないで聞いてください, みんなが忙しそうでも、遠慮なく聞いてください, みんなが忙しそうでも、聞いていいです, みんなが忙しそうでも、聞いてもいいです, みんなが忙しそうでも、大丈夫です,
+          みんなが忙しそうでも、聞いて]
+    next: moshi_ok
+    branches:
+      - accept:
+          - prefix: ['', もちろんです。, もちろん。, 大丈夫ですよ。]
+            core: [いつでも聞いてください, いつでも聞いて, いつでも聞いていいです, いつでも聞いてもいいです, いつでも相談してください, いつでも言ってください, 遠慮なく聞いてください, 遠慮なく聞いて,
+              遠慮なく聞いていいです, 遠慮なく聞いてもいいです, 遠慮なく相談してください, 遠慮なく言ってください, 遠慮しないで聞いてください, 遠慮しないで聞いて, 遠慮しないで聞いていいです,
+              遠慮しないで聞いてもいいです, 遠慮しないで相談してください, 遠慮しないで言ってください, 遠慮しないで、いつでも聞いてください, 遠慮しないで、いつでも聞いて, 遠慮しないで、いつでも聞いていいです,
+              遠慮しないで、いつでも聞いてもいいです, 遠慮しないで、いつでも相談してください, 遠慮しないで、いつでも言ってください, 何でも聞いてください, 何でも聞いて, 何でも聞いていいです, 何でも聞いてもいいです,
+              何でも相談してください, 何でも言ってください, 気にしないで聞いてください, 気にしないで聞いて, 気にしないで聞いていいです, 気にしないで聞いてもいいです, 気にしないで相談してください,
+              気にしないで言ってください, 次は聞いてください, 次は聞いて, 次は聞いていいです, 次は聞いてもいいです, 次は相談してください, 次は言ってください, 次からは聞いてください, 次からは聞いて,
+              次からは聞いていいです, 次からは聞いてもいいです, 次からは相談してください, 次からは言ってください, 次からはすぐ聞いてください, 次からはすぐ聞いて, 次からはすぐ聞いていいです,
+              次からはすぐ聞いてもいいです, 次からはすぐ相談してください, 次からはすぐ言ってください, すぐ聞いてください, すぐ聞いて, すぐ聞いていいです, すぐ聞いてもいいです, すぐ相談してください,
+              すぐ言ってください, 分からない時は聞いてください, 分からない時は聞いて, 分からない時は聞いていいです, 分からない時は聞いてもいいです, 分からない時は相談してください, 分からない時は言ってください,
+              分からない時は、すぐ聞いてください, 分からない時は、すぐ聞いて, 分からない時は、すぐ聞いていいです, 分からない時は、すぐ聞いてもいいです, 分からない時は、すぐ相談してください,
+              分からない時は、すぐ言ってください, 困った時は聞いてください, 困った時は聞いて, 困った時は聞いていいです, 困った時は聞いてもいいです, 困った時は相談してください, 困った時は言ってください,
+              困った時は、すぐ聞いてください, 困った時は、すぐ聞いて, 困った時は、すぐ聞いていいです, 困った時は、すぐ聞いてもいいです, 困った時は、すぐ相談してください, 困った時は、すぐ言ってください,
+              一人で悩まないで聞いてください, 一人で悩まないで聞いて, 一人で悩まないで聞いていいです, 一人で悩まないで聞いてもいいです, 一人で悩まないで相談してください, 一人で悩まないで言ってください]
+          - prefix: ['', もちろんです。, 大丈夫ですよ。]
+            core: [遠慮しないでください, 遠慮しないで, 遠慮しなくていいです, 気にしなくていいです, 一人で悩まないでください]
+        next: moshi_side
+
+  moshi_ok:
+    type: line
+    speaker: suzuki
+    text: はい！ 次からは、もし分からなかったら、すぐ聞きます。
+    source: authored
+    hints:
+      ja: これからは、分からない時に、すぐ聞くと鈴木さんは言いました。
+      note: 「もし分からなかったら」＝分からない時が来たら、その時は（もし〜たら）。
+      en: Yes! From now on, if there's anything I don't get, I'll ask right away.
+    teach: { grammar: [g-temo] }
+    next: tanaka_comes
+
+  moshi_side:
+    type: line
+    speaker: suzuki
+    text: ありがとうございます。じゃあ、もし困ったら、一人で悩まないで、すぐ聞きますね。
+    source: authored
+    hints:
+      ja: これからは、困った時に一人で考えないで、すぐ聞くと鈴木さんは言いました。
+      note: 「もし困ったら」＝困った時が来たら（もし〜たら）。「〜ないで」＝〜しない状態で。
+      en: Thank you. Then if I get stuck, I won't agonise alone; I'll ask right away.
+    teach: { grammar: [g-temo] }
+    next: tanaka_comes
+
+  tanaka_comes:
+    type: line
+    speaker: tanaka
+    text: 二人とも、どうしたの？ 鈴木さん、さっきから元気がないみたいだったけど。
+    source: authored
+    hints:
+      ja: 田中さんが来ました。鈴木さんが少し前から元気がないことに、気がついていました。
+      note: 「さっきから」＝少し前から、今まで。「元気がない」＝楽しくなさそう、つかれていそう。「〜みたいだった」＝〜のように見えた。
+      en: What's up, you two? Suzuki-san, you've seemed a bit down for a while.
+    next: suzuki_tells
+
+  suzuki_tells:
+    type: line
+    speaker: suzuki
+    text: 実は、手順書のページを一つ消してしまって……。でも、{player}さんが変更履歴から戻してくれました。
+    source: authored
+    hints:
+      ja: 鈴木さんは、手順書のページを消しましたが、先輩が前の版に戻してくれたと話しました。
+      note: 「〜てくれました」＝相手が自分のためにしてくれたことを、ありがたく思う言い方。
+      en: Actually, I deleted a page of the procedure document... but my mentor here got it back from the edit history for me.
+    teach: { grammar: [g-kureru] }
+    next: tanaka_story
+
+  tanaka_story:
+    type: line
+    speaker: tanaka
+    text: なんだ、それならよかった。私なんて一年目の時、テスト環境のデータベースを丸ごと消したことがあるよ。
+    source: authored
+    hints:
+      ja: もう直ったなら、問題ありません。田中さんは、会社に入った最初の年に、テスト用のデータベースを全部消したことがあります。
+      note: 「一年目」＝仕事などを始めて、最初の年。「丸ごと」＝分けないで、全部。「私なんて」＝自分のことを低く言って、相手を安心させる言い方。
+      en: Oh, well, that's fine then. Me, in my first year I once deleted an entire test-environment database.
+    teach: { words: [一年目, 丸ごと] }
+    next: ask_you
+
+  # Both options are fine (no slip): the day-8 mail server (canon) or the いくら〜ても line; both go to tanaka_ikura.
+  ask_you:
+    type: choice
+    speaker: suzuki
+    text: えっ、田中さんも？ {player}さんも、失敗したことがあるんですか？
+    source: authored
+    hints:
+      ja: 先輩たちも、まちがえたことがあるのか、と鈴木さんはびっくりしています。
+      note: 「〜たことがある」＝前に一回でも〜した経験がある。
+      en: What, you too, Tanaka-san? Have you made mistakes too?
+    options:
+      - text: ありますよ。先週のリリースでも、メールのサーバーを再起動するのを忘れました。
+        en: Sure I have. In last week's release, too, I forgot to restart the mail server.
+        next: tanaka_ikura
+      - text: もちろんありますよ。いくら気をつけても、間違えることはあります。
+        en: Of course I have. However careful you are, you still make mistakes.
+        next: tanaka_ikura
+
+  tanaka_ikura:
+    type: line
+    speaker: tanaka
+    text: そうそう。いくら気をつけても、失敗する時はするの。大事なのは、隠さないで、すぐ言うこと。ね、鈴木さん。
+    source: authored
+    hints:
+      ja: どんなに気をつけても、まちがえることはあります。大切なのは、まちがいをかくさないで、すぐ話すことです。
+      note: 「いくら〜ても」＝どんなに〜しても、何回〜しても（結果は変わらない）。「隠す」＝ほかの人に見えないように、知られないようにすること。
+      en: Exactly. However careful you are, mistakes happen. What matters is not hiding them and saying so right away. Right, Suzuki-san?
+    teach: { words: [隠す], grammar: [g-temo] }
+    next: suzuki_redo
+
+  suzuki_redo:
+    type: line
+    speaker: suzuki
+    text: はい！ じゃあ、もう一度やってみます。今度は、新しい項目だけを書き足します。
+    source: authored
+    hints:
+      ja: 鈴木さんは、もう一度手順書を直します。今度は、新しいところだけを書きます。
+      note: 「書き足す」＝もう書いてあるものに、新しく書いて加えること。「だけ」＝ほかはしないで、それだけ。
+      en: Right! Then I'll try again. This time I'll only add the new item.
+    teach: { words: [書き足す] }
+    next: new_item
+
+  new_item:
+    type: line
+    style: document
+    text: |-
+      【手順書】リリースの手順
+      デプロイの前の確認（追加）：デプロイするファイルの中に、ステージング用のファイルが入っていないかどうか確認する。
+    source: authored
+    hints:
+      ja: 手順書に、新しいチェックが入りました。デプロイの前に、テスト用のファイルがないか見ます。
+      note: 「追加」＝あとから足すこと。「入っていないかどうか」＝入っているか、入っていないか（〜かどうか）。
+      en: "[Procedure] Release steps. Check before deploying (added): check whether any staging files are among the files being deployed."
+    teach: { grammar: [g-kadouka] }
+    next: thanks
+
+  thanks:
+    type: line
+    speaker: suzuki
+    text: '{player}さん、今日は本当にありがとうございました。指導係が{player}さんで、よかったです。'
+    source: authored
+    hints:
+      ja: 鈴木さんは、教えてくれる人が{player}さんでうれしいと言いました。
+      note: 「指導係」＝新しい人に仕事を教える担当の人。「〜でよかった」＝〜で、うれしい・ありがたい。
+      en: Thank you so much for today. I'm glad you're my mentor.
+    teach: { words: [指導係] }
+    next: toast_gate
+
+  # Reads toast_topic (day16-speech-ask): suzuki → she will talk about training him in Friday's toast.
+  toast_gate:
+    type: branch
+    if: { flag: toast_topic, equals: suzuki }
+    then: toast_suzuki
+    else: close
+
+  toast_suzuki:
+    type: line
+    text: 金曜日の乾杯の挨拶では、鈴木さんの話をするつもりだ。……でも、今日のことは、言わないでおこう。
+    source: authored
+    hints:
+      ja: 金曜日のパーティーで、鈴木さんのことを話す予定です。でも、今日の失敗の話はしません。
+      note: 「挨拶」＝ここでは、みんなの前で話す短い言葉（乾杯の挨拶）。「〜ないでおこう」＝〜しないことに決めた。
+      en: In Friday's toast I'm planning to talk about Suzuki-san. ...But I'll leave today out of it.
+    teach: { words: [挨拶] }
+    next: close
+
+  close:
+    type: line
+    text: 鈴木さんの顔に、やっと色が戻ってきた。私も、午後の仕事に戻ろう。
+    source: authored
+    hints:
+      ja: 鈴木さんは、もう元気になってきました。私も午後の仕事を始めます。
+      note: 「色が戻る」＝ここでは、真っ青だった顔が、ふつうの色になること。「〜てきた」＝少しずつ変わってきた。
+      en: At last the colour was coming back to Suzuki-san's face. I'll get back to my afternoon's work too.
+    next: done
+
+  done:
+    type: end

@@ -207,11 +207,25 @@ export const FUNCTION_NOUNS: Readonly<Record<string, { id: string; senseBeforeGa
 export const KANA_VERB_ENTRIES: Readonly<Record<string, string>> = { いう: '1587040' }
 
 /**
+ * Entries a kana token should never link to in this game: homophone picks that were wrong in earlier quests. The
+ * `popup-suspect` validator warning fires when a kana-only token links to one (a pin with `senses:` or a `readings:`
+ * fix removes the hit). `sense` (counted from 1): only that sense is suspect; absent means the whole entry.
+ */
+export const SUSPECT_ENTRIES: Readonly<Record<string, { sense?: number; reason: string }>> = {
+  '1234050': { reason: 'to compete; the せる of 食べさせる／行かせる is the causative' },
+  '1612920': { reason: 'to run over; the ひく of 風邪をひく is 引く sense 6' },
+  '1254600': { reason: 'to do up hair; the いう of ということ／〜といい is 言う' },
+  '1588760': { reason: 'to get; the え of ええ／〜え is not 得る' },
+  '1454500': { reason: 'to be able to; not meant for kana うる' },
+  '1049630': { sense: 1, reason: 'コーン sense 1 is the ice-cream cone; corn is another entry' },
+}
+
+/**
  * Other standard spellings of one (possibly inflected) token: each kanji form of entry `id` that belongs to the
  * token's dictionary-form reading `lemma`, rewritten for the inflection. The kana ending the form shares with the
  * reading is cut off (分かる／わかる → 分 + わ), and the rest of the token's `reading` after that stem reading is kept
  * (わかり → 分かり). Empty when `lemma` is not one of the entry's readings. Irregular, out-dated, rare and search-only
- * forms are skipped.
+ * forms are skipped, and so are the wrong-word forms in `WRONG_WORD_KANJI` (うまい: not 甘い).
  */
 export function kanjiSpellings(ix: DictIndex, id: string, reading: string, lemma: string): string[] {
   const w = ix.byId.get(id)
@@ -226,6 +240,7 @@ export function kanjiSpellings(ix: DictIndex, id: string, reading: string, lemma
   for (const k of forms) {
     if (k.tags?.some((t) => ODD_KANJI.has(t))) continue
     if (!applies.has('*') && !applies.has(k.text)) continue
+    if (WRONG_WORD_KANJI[lr]?.includes(k.text)) continue
     const hk = hira(k.text)
     let i = 0
     while (i < hk.length && i < lr.length && hk[hk.length - 1 - i] === lr[lr.length - 1 - i]) i++
@@ -242,6 +257,17 @@ export function kanjiSpellings(ix: DictIndex, id: string, reading: string, lemma
 }
 
 const KURU_ID = '1547720'
+
+/**
+ * Kanji forms JMdict files under a word (by its dictionary-form reading) that a learner typing them almost surely means
+ * as another everyday word, so they are not credited: 甘い is あまい, 臭い くさい, 前 まえ, 外 そと, 極める きわめる,
+ * 上る のぼる, 下る くだる, 一 いち, 刻 こく, 秋 あき. Kept narrow on purpose: a learner marked wrong for a real
+ * spelling (身体 からだ, 歳 とし, 税込 ぜいこみ) costs more than accepting a rare wrong IME kanji.
+ */
+const WRONG_WORD_KANJI: Readonly<Record<string, readonly string[]>> = {
+  うまい: ['甘い'], におい: ['臭い'], さき: ['前'], ほか: ['外'], きめる: ['極める'], あがる: ['上る'], さがる: ['下る'],
+  ひとつ: ['一'], とき: ['刻', '秋'],
+}
 
 /**
  * Everyday verbs whose kana dictionary form almost always means one word, so a kana-written answer can take its

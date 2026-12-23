@@ -9,8 +9,9 @@ beforeAll(async () => {
 }, 60000)
 
 /** Compiles `raw` as an accepted answer (real kuromoji, real compiler) and returns a matcher against it. */
-async function typed(raw: string): Promise<(input: string) => boolean> {
-  const yaml = valid.replace('    next: pick\n', `    next: pick\n    branches:\n      - { accept: [${raw}], next: done }\n`)
+async function typed(raw: string, readings = ''): Promise<(input: string) => boolean> {
+  let yaml = valid.replace('    next: pick\n', `    next: pick\n    branches:\n      - { accept: [${raw}], next: done }\n`)
+  if (readings) yaml = yaml.replace('review: unreviewed\n', `review: unreviewed\nreadings: { ${readings} }\n`)
   const bag = (await compileFixture(yaml)).nodes.bag
   if (bag?.type !== 'input') throw new Error('bag is not an input')
   const accept = bag.branches?.[0]?.accept
@@ -57,5 +58,62 @@ describe('typed number answers: counter sound changes', () => {
     const m = await typed('300本')
     expect(m('さんびゃっぽん')).toBe(false) // not covered: nothing rather than a guess
     expect(m('300本')).toBe(true)
+  })
+})
+
+describe('numbers merged with their counter by readings:', () => {
+  it('2枚 accepts 2まい and にまい', async () => {
+    const m = await typed('大人2枚お願いします', '2枚: にまい')
+    for (const y of ['大人2枚お願いします', '大人2まいお願いします', '大人にまいお願いします']) expect(m(y), y).toBe(true)
+    expect(m('大人3まいお願いします')).toBe(false)
+  })
+  it('430円 accepts 430えん and the spelled-out form', async () => {
+    const m = await typed('430円', '430円: よんひゃくさんじゅうえん')
+    for (const y of ['430円', '430えん', 'よんひゃくさんじゅうえん']) expect(m(y), y).toBe(true)
+    expect(m('440えん')).toBe(false)
+  })
+  it('10時 accepts 10じ', async () => {
+    const m = await typed('10時', '10時: じゅうじ')
+    for (const y of ['10時', '10じ', 'じゅうじ']) expect(m(y), y).toBe(true)
+    expect(m('11じ')).toBe(false)
+  })
+  it('８時半 accepts 8じはん and はちじはん, not 9じはん', async () => {
+    const m = await typed('８時半です', '８時半: はちじはん')
+    for (const y of ['８時半です', '8じはんです', 'はちじはんです', '8時半です']) expect(m(y), y).toBe(true)
+    expect(m('9じはんです')).toBe(false)
+  })
+  it('4時半 accepts よじはん and 4じはん', async () => {
+    const m = await typed('4時半', '4時半: よじはん')
+    for (const y of ['よじはん', '4じはん']) expect(m(y), y).toBe(true)
+    expect(m('よんじはん')).toBe(false)
+  })
+})
+
+describe('１１時半 merged by readings:', () => {
+  it('accepts 11じはん, not 12じはん', async () => {
+    const m = await typed('１１時半に出ます', '１１時半: じゅういちじはん')
+    for (const y of ['11じはんに出ます', 'じゅういちじはんにでます']) expect(m(y), y).toBe(true)
+    expect(m('12じはんに出ます')).toBe(false)
+  })
+})
+
+describe('merged numbers whose reading the rule does not produce stay unsplit', () => {
+  const cases: [string, string, string[], string[]][] = [
+    ['2月', 'ふたつき', ['2月', 'ふたつき'], ['にがつ', '2がつ']],
+    ['1月', 'ひとつき', ['1月', 'ひとつき'], ['いちがつ', '1がつ']],
+    ['1日', 'ついたち', ['1日', 'ついたち'], ['1にち', 'いちにち']],
+    ['20日', 'はつか', ['20日', 'はつか'], ['にじゅうにち', '20にち']],
+  ]
+  for (const [raw, reading, yes, no] of cases) {
+    it(`${raw}: ${reading}`, async () => {
+      const m = await typed(raw, `${raw}: ${reading}`)
+      for (const y of yes) expect(m(y), y).toBe(true)
+      for (const n of no) expect(m(n), n).toBe(false)
+    })
+  }
+  it('20歳: はたち accepts only readings of 20歳', async () => {
+    const m = await typed('20歳', '20歳: はたち')
+    for (const y of ['20歳', 'はたち']) expect(m(y), y).toBe(true)
+    expect(m('20ごう')).toBe(false)
   })
 })

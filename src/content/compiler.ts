@@ -1,7 +1,7 @@
 // Build-time only (node): YAML source → compiled JSON. Do not import from browser code.
 import type { IpadicFeatures, Tokenizer } from 'kuromoji'
 import { entryById, EVERYDAY_KANA_VERBS, FUNCTION_NOUNS, hasBorrowedKanji, KANA_VERB_ENTRIES, hasPos, hira, kanjiSpellings, lemmaReading, lookup, soleKanaEntry, type DictIndex, type LookupOptions } from '../lang/dict'
-import { normalizeAnswer, numberForms } from '../lang/normalize'
+import { isMergedNumber, normalizeAnswer, numberForms, withDigitNumerals } from '../lang/normalize'
 import { tokenize } from '../lang/tokenizer'
 import type {
   CompiledAnswer,
@@ -111,6 +111,41 @@ type Effect = { kind: 'entry'; entry: DictEntry } | { kind: 'pin'; key: string }
  */
 type TextCache = Map<string, { value: Token[] | CompiledAnswer; effects: Effect[] }>
 
+/** Helper verbs still typed in kanji: いたす (致す), くださる (下さい), いただく／いただける (頂く). */
+const HELPER_KANJI = new Set(['いたす', 'くださる', 'いただく', 'いただける'])
+
+/** Other everyday readings of a token, as [surface or base, reading prefix, spoken prefix]: 何 なに／なん, 暖かい あったかい. */
+const SPOKEN_READINGS: [string, string, string][] = [
+  ['何', 'なに', 'なん'], ['何', 'なん', 'なに'], ['暖かい', 'あたたか', 'あったか'], ['温かい', 'あたたか', 'あったか'],
+]
+
+/** Particles 何 may be read なに before (何を, 何が, 何か); なに is also fine at the end. */
+const NANI_BEFORE = new Set(['を', 'が', 'も', 'に', 'か', 'へ'])
+/** What 何 may be read なん before (何だ, 何で, 何です, 何でも, 何でしょう, 何の, 何なの, 何て, 何って, 何か, colloquial 何も なんも); also any と (何と, 何という, 何とか). */
+const NAN_BEFORE = new Set(['だ', 'で', 'です', 'でも', 'でしょ', 'の', 'な', 'て', 'って', 'か', 'も'])
+
+/**
+ * Whether 何 read `to` fits before the next token: never before a counter (何日 なんにち, not なににち); なん before
+ * NAN_BEFORE and before a noun (何曜日), なに before NANI_BEFORE or at the end.
+ */
+function nanContext(to: string, next: Token | undefined): boolean {
+  if (next?.pos === '名詞' && next.posDetail === '接尾') return false
+  if (to === 'なに') return next === undefined || next.pos === '記号' || (next.pos === '助詞' && NANI_BEFORE.has(next.surface))
+  return next !== undefined && (NAN_BEFORE.has(next.surface) || next.surface.startsWith('と') || (next.pos === '名詞' && next.posDetail !== '数'))
+}
+
+/** The token's reading with each spoken alternative applied (何 なに／なん in context, 暖かい あったかい). */
+function spokenReadings(t: Token, next: Token | undefined): string[] {
+  const out: string[] = []
+  for (const [key, from, to] of SPOKEN_READINGS) {
+    if ((t.surface === key || t.base === key || (key.endsWith('い') && t.surface.startsWith(key.slice(0, -1)))) && t.reading.startsWith(from)) {
+      if (key === '何' && !nanContext(to, next)) continue
+      out.push(to + t.reading.slice(from.length))
+    }
+  }
+  return out
+}
+
 class TextCompiler {
   readonly dict: QuestDict = {}
   /** `senses:` keys that matched some token. */
@@ -192,7 +227,11 @@ class TextCompiler {
     const tokens = this.tokens(raw)
     const readingNorm = normalizeAnswer(tokens.map((t) => t.reading).join(''))
     const norm = normalizeAnswer(raw)
-    const altNorms = [...new Set(numberForms(tokens))].filter((f) => f !== norm && f !== readingNorm)
+    // an answer written with kanji numerals (二十枚) also takes the number in digits (20枚) and in kana
+    const digits = withDigitNumerals(tokens)
+    const digitForms = digits === undefined ? [] : numberForms(digits.parts)
+    if (digitForms.length && digits !== undefined) digitForms.push(normalizeAnswer(digits.raw))
+    const altNorms = [...new Set([...numberForms(tokens), ...digitForms])].filter((f) => f !== norm && f !== readingNorm)
     const segs = this.spellings(tokens)
     return { raw, norm, readingNorm, ...(altNorms.length ? { altNorms } : {}), ...(segs ? { segs } : {}), tokens }
   }
@@ -212,7 +251,9 @@ class TextCompiler {
       const lemma = t.baseReading ?? lemmaReading(t.surface, t.reading, t.base)
       const id = lemma !== undefined ? this.spellingEntry(t, lemma, tokens[i - 1]) : undefined
       const fromDict = id !== undefined ? kanjiSpellings(this.ctx.dict, id, t.reading, lemma!) : []
-      const seg = [...new Set([surface, reading, ...fromDict.map(normalizeAnswer)])].filter((x) => x !== '')
+      // a number merged with its counter by `readings:` (2枚 にまい) may be typed 2まい
+      const merged = isMergedNumber(t.surface) ? numberForms([t]) : []
+      const seg = [...new Set([surface, reading, ...fromDict.map(normalizeAnswer), ...merged, ...spokenReadings(t, tokens[i + 1]).map(normalizeAnswer)])].filter((x) => x !== '')
       if (seg.length === 0) continue
       if (seg.length > 1) multi++
       if (seg.some((x) => x !== surface && x !== reading)) beyondTwo = true
@@ -225,14 +266,13 @@ class TextCompiler {
    * The entry whose other spellings the token may be typed in, when it is certain enough: the token is written with
    * kanji, pinned with `senses:`, an everyday verb in kana (`EVERYDAY_KANA_VERBS`), a kana function noun
    * (`FUNCTION_NOUNS`: ほう 方), いい (良い), or a kana word with no common homophone (`soleKanaEntry`). A kana verb
-   * after て／で gets none, nor does a helper verb other than the humble いたす (失礼いたします 失礼致します).
+   * after て／で gets none, nor does a helper verb other than the humble いたす (失礼いたします 失礼致します) くださる (ください 下さい) and いただく／いただける (いただきます 頂きます).
    */
   private spellingEntry(t: Token, lemma: string, prev: Token | undefined): string | undefined {
     if (KANJI.test(t.surface) || KANJI.test(t.base) || this.pinFor(t)) return t.dictId
     const l = hira(lemma)
     // A helper verb after て／で (〜てみる, 〜てくる, 〜ていく) is written in kana.
-    if (t.pos === '動詞' && (prev?.surface === 'て' || prev?.surface === 'で')) return undefined
-    if (t.pos === '動詞' && t.posDetail === '非自立' && l !== 'いたす') return undefined
+    if (t.pos === '動詞' && !HELPER_KANJI.has(l) && (t.posDetail === '非自立' || prev?.surface === 'て' || prev?.surface === 'で')) return undefined
     if (t.pos === '動詞' && Object.hasOwn(EVERYDAY_KANA_VERBS, l)) return EVERYDAY_KANA_VERBS[l]
     if (t.pos === '名詞' && t.posDetail === '非自立' && Object.hasOwn(FUNCTION_NOUNS, l)) return FUNCTION_NOUNS[l]!.id
     if (t.dictId === undefined) return undefined
@@ -266,6 +306,8 @@ class TextCompiler {
     else if (t.content && t.surface !== t.base && spec !== undefined) this.apply({ kind: 'inflected', key: t.surface, base: t.base })
     const pin = this.pinFor(t)
     if (!t.content && !pin) return t
+    // The causative せる／させる (食べさせて, 行かせる) is an ending, not 競る (to compete); only a pin links it.
+    if (!pin && t.pos === '動詞' && t.posDetail === '接尾' && CAUSATIVES.has(t.base)) return t
     const given = typeof spec === 'object' ? spec.baseReading : undefined
     const lemma = given !== undefined ? hira(given) : lemmaReading(t.surface, t.reading, t.base)
     let out: Token = t
@@ -298,6 +340,8 @@ class TextCompiler {
     return { ...out, dictId: e.id }
   }
 }
+
+const CAUSATIVES = new Set(['せる', 'させる'])
 
 /** What may follow the adjective いい but not the verb stem いい (言い): the end, a symbol, the copula, ね／よ／か, そう. */
 const AFTER_ADJ_II = new Set(['です', 'でしょ', 'だ', 'よ', 'ね', 'か', 'より', 'そう', 'けど'])
