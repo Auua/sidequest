@@ -11,3 +11,9 @@ No Gemini in Build 4 (Anna, 2026-12-23): the controller's language review goes b
 - Pins: ゆず 1605750, かぼちゃ 1582580, ゆず湯 2775800 (merged), 寄る s3, 越す s3, 芯 s2, 浮く s1, ひく 1169250 s6; readings 一人 ひとり, 行っ いっ (base 行く) for the etiquette note.
 - Probes (real JMdict, f-m and m-f, /tmp/sidequest-day23-yuzu): 61/62 as intended; the one "miss" is こんばんわ (a common non-standard spelling; left out, no precedent in earlier quests — controller's call). Intended misses: はい, おはようございます, お疲れ様です (work greeting), ありがとう (casual to an older neighbour; arguable), 行きます, わかりました.
 - 17 nodes; 25 teach words (24 on the main path; 十分, 丸ごと, 払う dropped toward the ~20 target).
+
+## Controller language review (Claude, 2026-12-23; no Gemini)
+
+Read every line, option, accept grid, variant and hint; checked flags and canon.
+
+**Decisions:** none needed. 佐藤さん's ～なら／～たら tips are natural; the 汚そう slip is fair. ありがとう (casual to an older neighbour) and こんばんわ stay rejected: kept.

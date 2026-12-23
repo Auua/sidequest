@@ -11,3 +11,9 @@ No Gemini in Build 4 (Anna, 2026-12-23): the controller's language review goes b
 - Pins: 引き継ぎ 1601670, 切れる 1384860 s6 "to expire", 更新 1279370, 画面 1197610, 障害 gloss (as day15), 一年目 gloss (as day17); readings 止め とめ (base 止める), 二人 ふたり, 一週間 いっしゅうかん, 間 あいだ, 一番上 いちばんうえ, merged dates.
 - Probes (real JMdict, f-m and m-f, /tmp/sidequest-day22-handover): 129/129 as intended after one fix (added 更新しとかないといけません: the engine expands とく but not the negative とかない — possible engine gap). Intended misses: はい, もう消しました, 止めました, bare 残っています (no まだ), 遅いです, 一秒です, そうですね, 二十九日までに…, 更新しなくてもいいです.
 - 25 nodes; 28 teach words (26 on the main path; trimmed from 33 toward the ~20 target, dropping 昼休み, 今日中, 動かす, お客様, 忘れる).
+
+## Controller language review (Claude, 2026-12-23; no Gemini)
+
+Read every line, option, accept grid, variant and hint; checked flags and canon.
+
+**Decisions:** none needed. まだ＋肯定 (まだ残っています／まだ遅いです) is contrasted with まだ〜ていない; なくてはならない sits on real deadlines (証明書 期限 1月2日, holidays 29日–3日); the 鈴木さん slip is fair. Teach count 28: accepted.

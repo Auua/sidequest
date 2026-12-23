@@ -11,3 +11,9 @@ No Gemini in Build 4 (Anna, 2026-12-23): the controller's language review goes b
 - Pins: 持つ 1315720 s4 "to last, keep" (so 持つ is used only in that sense in this quest), 伊達巻 s2, 焼く s2, 急に s2, 代わり s3, ひく 1169250 s6, 切る s4, おせち 2122790 + おせち料理 merge (kuromoji splits おせ＋ち as a verb).
 - Probes (real JMdict, f-m and m-f, /tmp/sidequest-day22-mama-call): 85/85 as intended after one fix round (added すごい寒い, めっちゃ寒い, 本当に寒いの, どのくらい持つの, 何日持つの in the branch, ねえ、 prefix). Intended misses: うん, はい, 寒くない (against the cold spell), 寒いです (polite to her mother; arguably fine — controller's call), bare 夜になると, 冷蔵庫に入れると alone, 冷凍できる？.
 - 23 nodes; 26 teach words (21 on the main path).
+
+## Controller language review (Claude, 2026-12-23; no Gemini)
+
+Read every line, option, accept grid, variant and hint; checked flags and canon.
+
+**Decisions:** none needed. ～と (夜になると, 冷蔵庫に入れると, 置いておくと) is natural in 母's voice; return_day 31 path handled. Rejecting 寒いです (too polite to her mother) and 寒くない (contradicts the cold wave) is intended: kept.

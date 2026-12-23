@@ -12,3 +12,9 @@ No Gemini in Build 4 (Anna, 2026-12-23): the controller's language review goes b
 - Pins: 札 1298970 s2 (ふだ), のれん s1, 脱衣所 s2, 洗い場 s2, 湯船 s1, かけ湯 2738790, 上がる s4 "to get out (of water)", まとめる gloss "to tie up (hair)", 女湯 1345390, 男湯 2573900, 貸しタオル gloss, おつり 1270550, 先に 1387280 s2, 渡す s3, 合わせる s2, 横 s4, 流す s3, ひく 1169250 s6.
 - Probes (real JMdict, f-m and m-f, /tmp/sidequest-day23-sento): 127/127 as intended after one fix (added タオルを忘れたので／持っていないので、貸して（もらえますか／ください） to the no-count branch). Intended misses: はい, bare タオル／一枚／コーヒー牛乳 (fragments), タオルを一枚 (no verb), タオルを三枚, 石けんをください, 牛乳をください (which one?), コーヒーをください, ビール, タオルを返します.
 - 30 nodes (the limit); 31 teach words (trimmed from 50: everyday words such as 鍵, 椅子, 熱い, 笑う, 返す and the money words are left untaught; the popup pins stay).
+
+## Controller language review (Claude, 2026-12-23; no Gemini)
+
+Read every line, option, accept grid, variant and hint; checked flags and canon.
+
+**Decisions:** none needed. Prices add up (550＋200＝750, change 250; milk 160); rules use ～なら／～たら naturally; the 女湯／男湯 and regular (おばあさん／おじいさん) variants are right; Nを［数］ください with a count retry. 30 nodes, teach count 31: accepted (the bath is a new place with its own vocabulary).
