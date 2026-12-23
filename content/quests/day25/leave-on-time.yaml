@@ -1,0 +1,332 @@
+# Day 25, 夕方 at the office (Thursday 24 December, Christmas Eve, a weekday): leaving at 定時 (六時, story ruling 1).
+# All profiles. The reason she gives: on f-m, a short 約束／用事 (the dinner with ハルト, not explained to coworkers); on every
+#   other profile, a friends' Christmas party (variants with when: { player: female, partner: male }; romance stays f-m).
+# Canon before today (docs/canon.md "Day 24 standup", "Day 24 plan (f-m)"): 部長 said yesterday 明日はイブですから、残業しないで、
+#   みんな定時で帰りましょう; 鈴木さん will leave on time too. f-m: meeting ハルト 七時 in front of the station.
+# Flow: 五時五十分, her work is done → 鈴木さん brings the test results late (遅くなってすみません: the Vてすみません model) →
+#   her reply (choice) → 田中先輩 at the next desk is still fixing a bug she can't help with → 六時 → tanaka_ask (choice;
+#   etiquette: over-explaining her evening's private plans at length is the slip; tanaka_again offers only the two short
+#   reasons) → tanaka_reply → apology (typed target): 先に帰ってすみません／手伝えなくてすみません (+ お先に失礼します); a plain
+#   お先に失礼します (correct, polite Japanese) branches to tanaka_plain, where 田中先輩 names the apology (「先に帰ってすみません」
+#   なんて、思わなくていいよ), then rejoins → 部長 (choice: お先に失礼します) → 鈴木さん → outside, cold (f-m: 七時 at the
+#   station; others: the party at 七時) → end.
+# Grammar: g-te-sumimasen (new note, vault "Vてすみません (anteeksi etta)"): suzuki_late, apology (her typed answer),
+#   tanaka_plain. Review: お先に失礼します and お疲れ様 (day2-leaving), g-to-itte-imashita (定時で帰ろうって言ってた).
+# Speech: 田中先輩 casual-polite to the player (a junior), as in day1-office; gender-neutral (no 私／僕). 鈴木さん uses 僕.
+# Etiquette point: at work, a short reason (約束, 用事, 友だちと〜) is usually enough when you leave on time; telling everyone
+#   the details of a private evening can make it awkward (hedged: some teams chat freely about plans).
+# Relationships: tanaka +1 for a short reason at tanaka_ask on the first try.
+# Flags set: none. Reads: none.
+# New canon (docs/canon.md "Day 25 leave on time"): 定時 is 六時; she left at 六時 on the 24th; 鈴木さん sent the test results at
+#   about 五時五十分 (she reads them on the 25th, Friday morning); 田中先輩 stayed to fix a bug and said 気にしないで; 鈴木さん left
+#   soon after her. f-m: she said only 約束／用事 to coworkers; other profiles: a friends' Christmas party at 七時.
+# Typed answers in full forms; the engine strips leading fillers (すみません、 too) and a final ね／よ.
+# validate warnings kept: "五時五十分" (merged so it reads ごじごじゅっぷん); "ハルト" (f-m
+#   variants); "せる" (終わらせたい in tanaka_busy's hint, the causative); "手伝える"／"お忙しい" (in apology's accepts, which
+#   match: probe). None is a teach word.
+id: day25-leave-on-time
+title: 夕方・お先に失礼します
+review: unreviewed
+start: clock
+readings:
+  お先に失礼します: おさきにしつれいします   # as in day2-leaving
+  お疲れ様: おつかれさま
+  五時五十分: ごじごじゅっぷん
+  六時: ろくじ
+  七時: しちじ
+  十分: じゅっぷん          # あと十分: ten minutes, not じゅうぶん
+  今日中: きょうじゅう
+  立ち上がっ: { reading: たちあがっ, base: 立ち上がる }
+  明日: あした
+  一人: ひとり              # read いちにん otherwise
+  気にし: { reading: きにし, base: 気にする }   # 気にしないで／気にしなくて: one word 気にする
+senses:
+  片付く: { id: 1511770, sense: 3 }   # 仕事が片付いた: "to be finished", as in day2-leaving
+nodes:
+  clock:
+    type: line
+    text: 木曜日、クリスマスイブ。時計は五時五十分。今日の仕事は、もう片付いた。定時の六時まで、あと十分だ。
+    source: authored
+    hints:
+      ja: 今日は十二月二十四日です。仕事はぜんぶ終わりました。あと十分で、帰る時間です。
+      note: 「片付く」＝ここでは、やることが終わる。「定時」＝会社で決まっている、仕事が終わる時間（この会社は六時）。
+      en: Thursday, Christmas Eve. The clock says five fifty. Today's work is all done. Ten more minutes until quitting time at six.
+    teach: { words: [時計, 片付く, 定時] }
+    next: suzuki_late
+
+  suzuki_late:
+    type: line
+    speaker: suzuki
+    text: "{player}さん、遅くなってすみません！ 昨日お願いされていたテストの結果、今送りました。"
+    source: authored
+    hints:
+      ja: 鈴木さんが、テストの結果を送りました。もっと早く送りたかったので、謝っています。
+      note: 「遅くなってすみません」＝遅くなったことを謝る言い方（「て」の形＋すみません）。「結果」＝何かをして、最後にわかったこと。
+      en: Sorry this is so late! I just sent you the results of the tests you asked me for yesterday.
+    teach: { words: [結果], grammar: [g-te-sumimasen] }
+    next: suzuki_reply
+
+  suzuki_reply:
+    type: choice
+    text: もうすぐ六時だ。結果は、明日ゆっくり見よう。
+    source: authored
+    hints:
+      ja: 今日はもう時間がありません。鈴木さんにお礼を言って、明日見ることを伝えましょう。
+      note: 「ゆっくり」＝急がないで、時間をかけて。後輩には「です／ます」で、やさしく答えます。
+      en: It's almost six. I'll take a proper look at the results tomorrow.
+    teach: { words: [ゆっくり] }
+    options:
+      - text: ありがとう。明日の朝、ちゃんと見ますね。
+        en: Thanks. I'll go through them properly tomorrow morning.
+        next: tanaka_busy
+      - text: 大丈夫ですよ、ありがとう。今日はもう時間がないので、明日見ます。
+        en: That's fine, thanks. I'm out of time today, so I'll look tomorrow.
+        next: tanaka_busy
+
+  tanaka_busy:
+    type: line
+    speaker: tanaka
+    text: うーん、このバグ、今日中に直したいんだけどなあ……。まだ、かかりそう。
+    source: authored
+    hints:
+      ja: となりの席の田中先輩は、まだ問題を直しています。今日のうちに終わらせたいですが、時間がかかりそうです。
+      note: 「今日中に」＝今日が終わるまでに。「直す」＝こわれたものを、正しく動くようにする。「かかりそう」＝時間がかかると思う。
+      en: Hmm, I'd really like to fix this bug today... It's going to take a while yet.
+    teach: { words: [バグ, 今日中, 直す] }
+    next: six
+
+  six:
+    type: line
+    text: 六時になった。先輩を手伝いたいけど、このバグのことは、よくわからない。昨日、部長も定時で帰りましょうと言っていたし……。パソコンを閉じて、立ち上がった。
+    source: authored
+    hints:
+      ja: 帰る時間になりました。田中先輩を助けたいですが、そのバグはむずかしいです。部長も、今日は早く帰っていいと言いました。
+      note: 「手伝う」＝人の仕事を、いっしょにする。「閉じる」＝開いているものを、しめる。「立ち上がる」＝座っていて、立つ。
+      en: Six o'clock. I'd like to help Tanaka-san, but I don't know much about this bug. And yesterday the department head did say we should leave on time... I close my laptop and stand up.
+    teach: { words: [手伝う, 閉じる, 立ち上がる] }
+    next: tanaka_ask
+
+  tanaka_ask:
+    type: choice
+    speaker: tanaka
+    text: お、もう帰るの？ 今日、何かあるの？
+    source: authored
+    hints:
+      ja: 田中先輩が、今日の夜の予定を聞いています。会社の人には、短く答えれば十分です。
+      note: 「何かあるの？」＝何か予定があるの？ 会社では「ちょっと約束があって」「用事があって」など、短い理由がよく使われます。
+      en: Oh, heading off already? Got something on tonight?
+    options:
+      - text: はい、今日は友だちとクリスマスパーティーがあって。
+        en: Yes, I've got a Christmas party with friends tonight.
+        next: tanaka_reply
+        effects: { relationships: { tanaka: 1 } }
+      - text: はい、今日はちょっと用事があるんです。
+        en: Yes, I've got something on this evening.
+        next: tanaka_reply
+        effects: { relationships: { tanaka: 1 } }
+      - text: はい！ 友だちの家でクリスマスパーティーなんです。ケーキを作って、プレゼント交換もして、そのあとカラオケで、たぶん朝まで……
+        en: Yes! There's a Christmas party at a friend's place. We're making a cake, doing a present exchange, then karaoke, probably till morning...
+        next: tanaka_again
+        etiquette:
+          ja: 会社の人に予定を聞かれた時は、「約束があって」「友だちとパーティーがあって」のような、短い答えで十分なことが多いです。プライベートの予定をくわしく話しすぎると、相手が困ることもあります（予定の話をよくするチームもあります）。
+          en: When a coworker asks about your plans, a short answer like "I've got plans" or "a party with friends" is usually enough. Going into a lot of detail about a private evening can leave the other person not knowing what to say (though some teams chat freely about plans).
+    variants:
+      - when: { player: female, partner: male }
+        options:
+          - text: はい、今日はちょっと約束があって。
+            en: Yes, I've got plans tonight.
+            next: tanaka_reply
+            effects: { relationships: { tanaka: 1 } }
+          - text: はい、今日はちょっと用事があるんです。
+            en: Yes, I've got something on this evening.
+            next: tanaka_reply
+            effects: { relationships: { tanaka: 1 } }
+          - text: はい！ 今日は彼とイタリアンでディナーなんです。七時に駅前で待ち合わせで、プレゼントも用意して、そのあとイルミネーションも……
+            en: Yes! I'm having dinner at an Italian place with my boyfriend tonight. We're meeting at seven by the station, I've got his present ready, and afterwards the illuminations...
+            next: tanaka_again
+            etiquette:
+              ja: 会社の人に予定を聞かれた時は、「約束があって」「用事があって」のような、短い答えで十分なことが多いです。プライベートの予定をくわしく話しすぎると、相手が困ることもあります（予定の話をよくするチームもあります）。
+              en: When a coworker asks about your plans, a short answer like "I've got plans" is usually enough. Going into a lot of detail about a private evening can leave the other person not knowing what to say (though some teams chat freely about plans).
+
+  # After the slip: only the two short reasons.
+  tanaka_again:
+    type: choice
+    text: ……先輩は、困ったように笑っている。少し、話しすぎた。短く言い直そう。
+    source: authored
+    hints:
+      ja: 田中先輩は、何と言ったらいいか、わからないようです。理由は、短く言いましょう。
+      note: 「話しすぎる」＝たくさん話しすぎる（〜すぎる）。「言い直す」＝もう一度、ちがう言い方で言う。
+      en: ...Tanaka-san is smiling awkwardly. I said too much. I'll put it more briefly.
+    teach: { words: [言い直す] }
+    options:
+      - text: すみません、つい。今日は友だちとクリスマスパーティーがあって。
+        en: Sorry, got carried away. I've got a Christmas party with friends tonight.
+        next: tanaka_reply
+      - text: すみません、話しすぎました。今日はちょっと用事があるんです。
+        en: Sorry, too much information. I've just got something on this evening.
+        next: tanaka_reply
+    variants:
+      - when: { player: female, partner: male }
+        options:
+          - text: すみません、つい。今日はちょっと約束があって。
+            en: Sorry, got carried away. I've just got plans tonight.
+            next: tanaka_reply
+          - text: すみません、話しすぎました。今日はちょっと用事があるんです。
+            en: Sorry, too much information. I've just got something on this evening.
+            next: tanaka_reply
+
+  tanaka_reply:
+    type: line
+    speaker: tanaka
+    text: そっか、イブだもんね。こっちは、このバグが直るまで残るから。気にしないで、帰って帰って。
+    source: authored
+    hints:
+      ja: 田中先輩は、バグが終わるまで会社にいます。あなたが先に帰っても、大丈夫だと言っています。
+      note: 「残る」＝ほかの人が行っても、その場所にいる。「気にしないで」＝心配しないで。「帰って帰って」＝早く帰ってと、やさしくすすめる言い方。
+      en: Right, it's Christmas Eve. I'm staying until this bug's fixed. Don't worry about it, off you go.
+    teach: { words: [残る, 気にする] }
+    next: apology
+
+  # Target Vてすみません: 先に帰ってすみません／手伝えなくてすみません (ごめんなさい, 申し訳ありません too), alone or with お先に
+  #   失礼します. A plain お先に失礼します (also with お疲れ様です; すみません、 is stripped as a filler) is correct and polite, and
+  #   branches to tanaka_plain. お疲れ様です and 先に帰ります (also natural goodbyes) branch there too. A bare
+#   すみません is a filler only and is in no list; ありがとうございます alone skips the goodbye.
+  apology:
+    type: input
+    text: 先輩は一人で残るのに、自分だけ先に帰る。一言、謝ってから帰ろう。
+    source: authored
+    hints:
+      ja: 先に帰ることや、手伝えないことを謝りましょう。「〜て、すみません」を使います。「先に帰って、すみません。お先に失礼します。」
+      note: 「謝る」＝ごめんなさいと言う。何について謝るかは「て」の形で言います（帰って、すみません）。できないことは「〜なくて」（手伝えなくて、すみません）。
+      en: Tanaka-san is staying on alone while I go home first. I'll apologise before I leave.
+    teach: { words: [謝る] }
+    accept:
+      - prefix: ['', 田中さん、, 田中さん、今日は, 今日は, お忙しいところ, 忙しいのに, お忙しいのに]
+        core:
+          - 先に帰ってすみません
+          - 先に帰ってすみません。お先に失礼します
+          - 先に帰ってごめんなさい
+          - 先に帰って申し訳ありません
+          - 先に帰って申し訳ないです
+          - 先に失礼してすみません
+          - お先に失礼してすみません
+          - 先に帰ってしまってすみません
+          - 手伝えなくてすみません
+          - 手伝えなくてすみません。お先に失礼します
+          - 手伝えなくてごめんなさい
+          - 手伝えなくて申し訳ありません
+          - 手伝えなくて申し訳ないです
+          - 何も手伝えなくてすみません
+          - 何も手伝えなくてすみません。お先に失礼します
+          - お手伝いできなくてすみません
+          - お手伝いできなくてすみません。お先に失礼します
+          - 手伝えなくてすみません。先に帰ります
+          - 一人で残してすみません
+          - 先に帰ってすみません。お疲れ様です
+          - 手伝えなくてすみません。お疲れ様です
+      - prefix: [お先に失礼します。, お疲れ様です。お先に失礼します。, お疲れ様です。]
+        core:
+          - 先に帰ってすみません
+          - 手伝えなくてすみません
+          - 何も手伝えなくてすみません
+          - お手伝いできなくてすみません
+          - 先に帰ってごめんなさい
+          - 手伝えなくてごめんなさい
+          - 手伝えなくて申し訳ありません
+          - 先に帰って申し訳ありません
+    next: tanaka_bye
+    branches:
+      - accept:
+          - お先に失礼します
+          - お先に失礼します。お疲れ様です
+          - お疲れ様です。お先に失礼します
+          - お先に失礼します。お疲れ様でした
+          - お先に失礼いたします
+          - 先に失礼します
+          - お先です
+          - お先に失礼します。頑張ってください
+          - お先に失礼します。無理しないでください
+          - お疲れ様です。無理しないでくださいね
+          - じゃあ、お先に失礼します
+          - では、お先に失礼します
+          - 今日はお先に失礼します
+          - お先に失礼します。メリークリスマス
+          - お疲れ様です
+          - お疲れ様でした
+          - 先に帰ります
+          - 先に帰ります。お疲れ様です
+          - じゃあ、先に帰ります
+        next: tanaka_plain
+
+  tanaka_plain:
+    type: line
+    speaker: tanaka
+    text: お疲れ様！ ……あ、もしかして「先に帰ってすみません」なんて思ってる？ そんなの、全然気にしなくていいよ。
+    source: authored
+    hints:
+      ja: 田中先輩は、あなたが先に帰ることを、少し悪いと思っているのに気がつきました。気にしなくていいと言っています。
+      note: 「先に帰ってすみません」＝先に帰ることを謝る言い方（「て」の形＋すみません）。「全然〜ない」＝少しも〜ない。
+      en: Good work today! ...Oh, are you thinking "sorry for leaving first" or something? Don't worry about that at all.
+    teach: { words: [全然], grammar: [g-te-sumimasen] }
+    next: tanaka_bye
+
+  tanaka_bye:
+    type: line
+    speaker: tanaka
+    text: 部長も、今日は定時で帰ろうって言ってたしね。お疲れ様。いいイブを！
+    source: authored
+    hints:
+      ja: 部長も、今日はみんな六時に帰っていいと言いました。田中先輩は、楽しいクリスマスイブを、と言っています。
+      note: 「〜って言ってた」＝「〜と言っていました」のくだけた言い方。「お疲れ様」＝仕事のあとのあいさつ。
+      en: The department head said we should all leave on time today, after all. Good work today. Have a nice Christmas Eve!
+    teach: { words: [お疲れ様] }
+    next: buchou
+
+  buchou:
+    type: choice
+    speaker: yamamoto
+    text: "{player}さん、お疲れ様です。今日は定時ですね。"
+    source: authored
+    hints:
+      ja: 部長の席の前を通ります。部長があいさつしました。帰る時のあいさつを返しましょう。
+      note: 会社を先に出る時は「お先に失礼します」。目上の人には「お疲れ様です」がよく使われます。
+      en: Good work today. Leaving on time today, I see.
+    options:
+      - text: はい。お先に失礼します。
+        en: Yes. I'll be heading off now.
+        next: suzuki_bye
+      - text: お疲れ様です。お先に失礼します。
+        en: Good work today. I'll be heading off now.
+        next: suzuki_bye
+
+  suzuki_bye:
+    type: line
+    speaker: suzuki
+    text: お疲れ様です！ 僕も、あと五分で出ます。メリークリスマス！
+    source: authored
+    hints:
+      ja: 鈴木さんも、もうすぐ会社を出ます。
+      note: 「あと五分で」＝五分たったら。「メリークリスマス」＝クリスマスのあいさつ。
+      en: Good work today! I'm heading out in five minutes too. Merry Christmas!
+    next: outside
+
+  outside:
+    type: line
+    text: 外に出ると、空気が冷たい。友だちのパーティーは七時から。急がなくても、間に合う。
+    source: authored
+    hints:
+      ja: 会社の外は寒いです。パーティーは七時に始まります。時間はまだあります。
+      note: 「空気」＝まわりの、目に見えない気体。「間に合う」＝決まった時間に、遅れない。
+      en: When I step outside, the air is cold. My friend's party starts at seven. No need to hurry, I'll make it.
+    teach: { words: [空気, 冷たい, 間に合う] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 外に出ると、空気が冷たい。ハルトとの待ち合わせは、七時に駅前。急がなくても、間に合う。
+        hints:
+          ja: 会社の外は寒いです。七時に、駅の前でハルトと会います。時間はまだあります。
+          note: 「空気」＝まわりの、目に見えない気体。「待ち合わせ」＝時間と場所を決めて、会うこと。「間に合う」＝決まった時間に、遅れない。
+          en: When I step outside, the air is cold. I'm meeting Haruto at seven in front of the station. No need to hurry, I'll make it.
+    next: done
+
+  done:
+    type: end
