@@ -12,3 +12,7 @@ No Gemini in Build 6: the controller adds the language review and its decisions 
 - Slip: how option 3 (taking the keyboard: 私がやったほうが早い) → hedged etiquette note → how_again with two good options.
 - Probes (real JMdict, f-m, /tmp/sidequest-day40-kohai-solo, not committed): 85/85 as intended after one fix round (でも、 prefix, particle-less テスト書いて…, the 頂けませんか spelling).
 - Length: 22 nodes, 20 teach words. validate warnings kept: 九時間／九時半 (merged readings), OK (hints), お忙しい (in an accept prefix).
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Consistent with day 26 (fix deferred to 年明け, after 3 p.m. cutoff; the 九時半 order). Engine carry-over: kana いただけませんか tokenizes as い＋た＋だけ, so kana accepts miss 頂けませんか; this quest writes 頂けませんか (matches both). Set `review: ai-checked`.

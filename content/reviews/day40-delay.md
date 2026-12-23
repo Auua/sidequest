@@ -11,3 +11,7 @@ No Gemini in Build 6: the controller adds the language review and its decisions 
 - Slip: call_when option 3 (it's the snow's fault, explain on arrival) → hedged etiquette note (tell work before the start time; 遅延証明書; some teams just chat) → call_again with the two good options.
 - Probes (real JMdict, f-m, /tmp/sidequest-day40-delay, not committed): 123/123 as intended after one fix round (added short plain 〜そう forms and 〜って書いてあります).
 - Length: 23 nodes, 21 teach words.
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. She commutes by train (Month 2 outline, day 40); the town map is schematic. Keigo to 部長 on the phone is right. Set `review: ai-checked`.
