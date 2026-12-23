@@ -1,0 +1,376 @@
+# Day 53, 朝 at home (Thursday 21 January 2027): leaving for work, she sees 佐藤さん slip on the frozen path in front of
+#   グリーンハイツ and fall onto her hand (story ruling 4; the day-53 news: many falls on icy roads this morning, many hurt
+#   wrists). A sprained right wrist, not serious; 佐藤さん doesn't want an ambulance. The player helps her home (lift to the
+#   third floor, her flat next door), cools the wrist, and is asked to feed her goldfish (and water the balcony plants)
+#   on Thursday and Friday mornings (her daughter comes on Saturday). All profiles.
+# Canon before today: 佐藤さん is the warm older next-door neighbour (お互い様; plasters on day 42; her flat has a stove and
+#   a こたつ, day 42); day 14 (the shady path at the entrance freezes); day 49 (the drill: 119 is fire and ambulance, 110
+#   the police; written 119番 and read いちいちきゅうばん); 駅前のクリニック (days 11, 45, 51). Work starts at 九時.
+# Flow: open (七時四十五分, the path frozen) → fall (佐藤さん slips and falls on her hand) → rush (choice, both fine) →
+#   sato_pain (右の手首をついただけ) → q119 (typed, 119 review: 救急車を呼びましょうか／119番に電話しましょうか; 病院に…
+#   is accepted too; 110番 branches to wrong_110, her own correction) → sato_no (大げさにしないで) → wrist (already a little
+#   red: it may swell) → home (肩を貸して, the lift, her flat) → cool_q (typed, the ないうちに target: 腫れないうちに冷やした
+#   ほうがいいです; a correct 早く冷やしましょう without ないうちに branches to cool_plain, where 佐藤さん models it) → sato_ice
+#   (保冷剤 in the freezer, wrap it in a towel) → sato_clinic (the clinic this morning, by taxi) → request (忘れないうちに:
+#   金魚にえさをやって, ベランダの花に水を) → yaru_q (typed, the N1にN2をやる target: 金魚にえさをやればいいんですね; the
+#   same with あげる is correct and branches to yaru_ageru, where 佐藤さん says both are fine and uses やる) → sato_amount
+#   (once a day, a pinch; this morning's now, tomorrow before work; her daughter comes on Saturday) → sato_late (電車に遅れないうちに) → sato_sorry → reply (choice; etiquette:
+#   遅刻しそうですけど → reply_again with the two remaining) → close (a message to 田中先輩; sato_helped) → done.
+# Grammar (coverage map, day 53): new targets g-nai-uchi-ni (vault "～ないうちに (ennen kuin)"): wrist, cool_plain,
+#   request (忘れないうちに), sato_late (遅れないうちに); her typed cool_q. g-ni-wo-yaru (vault "N1にN2をやります (antaa
+#   alaspäin)"): request, yaru_ageru, sato_amount; her typed yaru_q. Review: 119 (day 49) in q119／wrong_110; g-dake-da
+#   (sato_pain ついちゃっただけ).
+# Carried over: 佐藤さん, 救急車, 119番／110番 (day 49), クリニック, お互い様.
+# Registers: 佐藤さん polite and warm, older-woman endings (〜わ, 〜のよ, ちょうだい, ありがとうね); the player polite
+#   です／ます to her.
+# Etiquette point: when someone apologises for taking up your time, mentioning your own trouble (遅刻しそう) can make them
+#   feel worse; people usually reassure first (お互い様です／気にしないでください) and deal with being late themselves
+#   (hedged).
+# Relationships: sato +1 on a kind first reply. Reads: none.
+# Flags set: sato_helped = true (every path; she helped 佐藤さん home and feeds the goldfish Thu and Fri mornings; 佐藤さん's
+#   daughter (娘, new, unnamed) comes on Saturday and takes over, so nothing is needed while she is away at the weekend).
+# New canon (docs/canon.md "Day 53 sato slip").
+# validate warnings kept: 七時四十五分 (merged clock time), 119番／110番 (numbers merged for their readings, as in day49-drill),
+#   歩ける (potential of 歩く), せる (causative splits in hints: 座らせ／安心させ), N／1／2 (the N1にN2 pattern in notes).
+# Typed answers in full forms; the engine strips fillers and a final ね／よ and expands contractions.
+id: day53-sato-slip
+title: 朝・凍った道
+review: unreviewed
+start: open
+readings:
+  七時四十五分: しちじよんじゅうごふん
+  119番: いちいちきゅうばん   # as in day49-drill
+  110番: ひゃくとおばん
+  手首: てくび
+  保冷剤: ほれいざい
+  金魚: きんぎょ
+  三階: さんがい
+  田中: たなか
+  十分: じゅっぷん
+  念のため: ねんのため
+  一歩: いっぽ
+  二日: ふつか
+  何て: なんて
+  今朝: けさ
+  娘: むすめ
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  すべる: { id: 1208640, sense: 2 }   # 足がすべる: "to slip"
+  つるつる: { id: 1008220, sense: 2 } # "slippery"
+  貸す: { id: 1411160, sense: 1 }     # 肩を貸す: "to lend" (one's shoulder)
+  寄る: { id: 1219680, sense: 3 }     # "to drop by"
+  汚れる: 1179005                     # よごれる "to get dirty"
+  ふた: 1204540                       # "lid"
+  えさ: 1173340                       # "(animal) feed"
+  包む: 1584060                       # つつむ "to wrap up"
+  骨: 1288550                         # ほね "bone"
+nodes:
+  open:
+    type: line
+    text: 木曜日の朝、七時四十五分。玄関を出ると、空気が痛いほど冷たかった。グリーンハイツの前の道は、夜のうちに凍って、つるつるになっている。
+    source: authored
+    hints:
+      ja: とても寒い朝です。アパートの前の道が凍っていて、すべりやすくなっています。
+      note: 「凍る」＝水が冷えて、氷になる。「つるつる」＝表面がなめらかで、すべりやすい様子。「〜ほど」＝それくらい。
+      en: Thursday morning, quarter to eight. When I step out, the air is so cold it hurts. The road in front of Green Heights froze overnight and it's slick as glass.
+    teach: { words: [凍る, つるつる] }
+    next: fall
+
+  fall:
+    type: line
+    text: 少し先を、佐藤さんが歩いていた。「おはようございます」と声をかけようとした時、佐藤さんの足がすべって、手をついて転んでしまった。
+    source: authored
+    hints:
+      ja: 前を歩いていた佐藤さんが、すべって転びました。手を道についてしまいました。
+      note: 「すべる」＝氷の上などで、足が思わない方向に動く。「手をつく」＝体を支えるために、手を下につける。「転ぶ」＝立っていられなくて、倒れる。
+      en: Satō-san was walking a little ahead. Just as I was about to call out "good morning", her feet slipped and she fell, landing on her hand.
+    teach: { words: [すべる, 転ぶ] }
+    next: rush
+
+  # Both fine.
+  rush:
+    type: choice
+    text: 大変だ！
+    source: authored
+    hints:
+      ja: すぐに佐藤さんのところに行って、声をかけましょう。どちらでも大丈夫です。
+      note: 「動かないでください」＝けがをした時は、急に動かないほうがいいことがあります。
+      en: Oh no!
+    options:
+      - { text: 佐藤さん！ 大丈夫ですか！, en: "Satō-san! Are you all right?", next: sato_pain }
+      - { text: 佐藤さん、動かないでください！ 今、行きます！, en: "Satō-san, don't move! I'm coming!", next: sato_pain }
+
+  sato_pain:
+    type: line
+    speaker: sato
+    text: いたた……。大丈夫、大丈夫。右の手首をついちゃっただけ。
+    source: authored
+    hints:
+      ja: 佐藤さんは、転んだ時に右の手首を道について、痛めたようです。
+      note: 「いたた」＝痛い時に思わず出る声。「手首」＝手と腕の間の部分。「〜ちゃった」＝〜てしまった。「〜だけ」＝それしかない（大したことはない）。
+      en: Ouch... I'm fine, I'm fine. I just landed on my right wrist.
+    teach: { words: [手首], grammar: [g-dake-da] }
+    next: q119
+
+  # 119 review (day 49): 救急車を呼びましょうか／119番に電話しましょうか (also 〜ますか／〜たほうがいいですか, 救急車、呼びましょう
+  # か). 病院に行きましょうか is a natural offer too and is accepted (sato_no answers both: no fuss). 110番 is the police:
+  # it branches to wrong_110, where she corrects herself, then rejoins. A bare 大丈夫ですか is in no list.
+  q119:
+    type: input
+    text: 手首を押さえて、顔をしかめている。救急車を呼んだほうがいいかな。聞いてみよう。
+    source: authored
+    hints:
+      ja: 「救急車を呼びましょうか」と聞きましょう。救急車は、何番だったでしょう？
+      note: 「〜ましょうか」＝相手のために何かをしようと申し出る言い方。救急車と火事は119番、警察は110番。
+      en: She's holding her wrist and wincing. Should I call an ambulance? I'll ask.
+    accept:
+      - prefix: ['', 佐藤さん、, すぐ, 今、]
+        core: [救急車を呼びましょうか, 救急車呼びましょうか, 救急車を呼びますか, 救急車を呼んだほうがいいですか, 救急車を呼んだほうがいいですよね,
+          119番に電話しましょうか, 119番しましょうか, 119番に電話しますか, 119番に電話したほうがいいですか, 119番に電話しましょう, 救急車を呼びましょう,
+          救急車を呼んだほうがいいですか, 救急車を呼んでもいいですか, 救急車、呼びましょうか, 救急車、呼びますか, 救急車は呼ばなくて大丈夫ですか,
+          病院に行きましょうか, 病院に行ったほうがいいですか, 病院に連れていきましょうか, 一緒に病院に行きましょうか]
+    next: sato_no
+    branches:
+      - accept:
+          - prefix: ['', 佐藤さん、, すぐ]
+            core: [110番に電話しましょうか, 110番しましょうか, 110番に電話しますか, 110番に電話したほうがいいですか, 警察を呼びましょうか]
+        next: wrong_110
+
+  wrong_110:
+    type: line
+    text: ……あ、違う。110番は警察だ。救急車は119番。この前の防災訓練で、習ったばかりなのに。
+    source: authored
+    hints:
+      ja: 間違えました。警察は110番、救急車は119番です。日曜日の訓練で習いました。
+      note: 「警察」＝事件や事故の時に来る人たち（110番）。「〜たばかりなのに」＝少し前にしたのに（残念な気持ち）。
+      en: "...No, wait. 110 is the police. An ambulance is 119. I only just learned that at the disaster drill."
+    teach: { words: [警察] }
+    next: sato_no
+
+  sato_no:
+    type: line
+    speaker: sato
+    text: ありがとう。でも、そんなに大げさにしないで。骨は折れていないと思うし、ちゃんと歩けるから。
+    source: authored
+    hints:
+      ja: 佐藤さんは、救急車はいらない、と言っています。骨は折れていないと思うし、歩けるそうです。
+      note: 「大げさ」＝本当よりも大きく、大変そうにすること。「骨が折れる」＝骨が割れる（骨折）。「歩ける」＝歩くことができる。
+      en: Thank you. But let's not make a big fuss. I don't think anything's broken, and I can walk just fine.
+    teach: { words: [大げさ, 骨] }
+    next: wrist
+
+  wrist:
+    type: line
+    text: 佐藤さんの右の手首は、もう少し赤くなっている。腫れないうちに、早く冷やしたほうがいい。
+    source: authored
+    hints:
+      ja: 手首が赤くなってきました。大きくふくらむ前に、冷たくしたほうがいいです。
+      note: 「腫れる」＝けがなどで、体の一部がふくらむ。「〜ないうちに」＝〜になる前に、今のうちに。「冷やす」＝冷たくする。
+      en: Satō-san's right wrist is already a little red. It should be cooled quickly, before it swells.
+    teach: { words: [腫れる, 冷やす], grammar: [g-nai-uchi-ni] }
+    next: home
+
+  home:
+    type: line
+    text: 肩を貸して、ゆっくり立ってもらった。一歩ずつ歩いて、エレベーターで三階まで上がり、隣の佐藤さんの部屋に入った。
+    source: authored
+    hints:
+      ja: 佐藤さんを支えて、立たせてあげました。一緒にゆっくり歩いて、佐藤さんの部屋まで行きました。
+      note: 「肩を貸す」＝人がつかまれるように、自分の肩を使わせる。「一歩ずつ」＝足を一回ずつ、ゆっくり。
+      en: I lent her my shoulder and helped her up slowly. Step by step we walked, took the lift up to the third floor, and went into Satō-san's flat next door.
+    teach: { words: [貸す] }
+    next: cool_q
+
+  # The ないうちに target: 腫れないうちに冷やしたほうがいいです (also 冷やしましょう／冷やしてください／冷やさないと, with 手首を,
+  # 早く, 氷で／保冷剤で). The same advice without ないうちに (早く冷やしたほうがいいです／冷やしましょう) is correct and branches
+  # to cool_plain, where 佐藤さん models 腫れないうちに (so does 腫れる前に, the near-synonym). A bare 冷やして is too curt and is in no list.
+  cool_q:
+    type: input
+    text: 佐藤さんを座らせた。手首を冷やすように言おう。
+    source: authored
+    hints:
+      ja: 「腫れないうちに、冷やしたほうがいいです」と言いましょう。
+      note: 「V(ない形)＋うちに」＝そうなる前に、今のうちに。「〜たほうがいいです」＝〜するのがいいです（アドバイス）。
+      en: I sit Satō-san down. I'll tell her to cool her wrist.
+    accept:
+      - prefix: ['', 佐藤さん、, 手首を, 手首が, 早く, 佐藤さん、早く, 手首が腫れないうちに、, 佐藤さん、手首が腫れないうちに、]
+        core: [腫れないうちに冷やしたほうがいいです, 腫れないうちに冷やしましょう, 腫れないうちに冷やしてください, 腫れないうちに冷やさないと,
+          腫れないうちに冷やしたほうがいいと思います, 腫れないうちに冷やさなければ, 腫れないうちに氷で冷やしましょう, 腫れないうちに保冷剤で冷やしましょう,
+          腫れないうちに早く冷やしましょう, 腫れないうちに早く冷やしたほうがいいです, 腫れないうちに冷やしておきましょう, 腫れないうちに冷やしませんか,
+          腫れないうちに冷やしたほうがいいですよ, 腫れないうちに冷やしてくださいね, 腫れないうちに冷やした方がいいです, 腫れないうちに冷やしておいたほうがいいです]
+    next: sato_ice
+    branches:
+      - accept:
+          - prefix: ['', 佐藤さん、, 手首を, 早く, すぐ, すぐに]
+            core: [冷やしたほうがいいです, 冷やしましょう, 冷やしてください, 冷やしたほうがいいと思います, 氷で冷やしましょう, 保冷剤で冷やしましょう,
+              冷やさないと, 冷やさなければ, 冷やしませんか, 冷やした方がいいです, 冷やしておきましょう, 氷で冷やしたほうがいいです,
+              腫れる前に冷やしたほうがいいです, 腫れる前に冷やしましょう, 腫れる前に冷やしてください]
+        next: cool_plain
+
+  cool_plain:
+    type: line
+    speaker: sato
+    text: そうね。腫れないうちに、冷やさなきゃね。
+    source: authored
+    hints:
+      ja: 佐藤さんも、手首がふくらむ前に冷やしたほうがいい、と思っています。
+      note: 「〜ないうちに」＝〜になる前に。「冷やさなきゃ」＝冷やさなければ（いけない）、の話し言葉。
+      en: You're right. I'd better cool it before it swells.
+    teach: { grammar: [g-nai-uchi-ni] }
+    next: sato_ice
+
+  sato_ice:
+    type: line
+    speaker: sato
+    text: 冷凍庫に保冷剤があるの。悪いけど、タオルに包んでくれる？
+    source: authored
+    hints:
+      ja: 冷凍庫の中に、冷たい保冷剤があります。それをタオルで包んでほしい、と佐藤さんが言っています。
+      note: 「保冷剤」＝冷やすために使う、凍らせたもの。「包む」＝布や紙で、まわりをおおう。「悪いけど」＝すみませんが（親しい人へのお願い）。
+      en: There are ice packs in the freezer. Sorry, but could you wrap one in a towel for me?
+    teach: { words: [保冷剤, 包む] }
+    next: sato_clinic
+
+  sato_clinic:
+    type: line
+    speaker: sato
+    text: ああ、冷たくて気持ちいい。念のため、午前中に駅前のクリニックで診てもらうわ。タクシーで行くから、心配しないでね。
+    source: authored
+    hints:
+      ja: 佐藤さんは、今日の午前中に、駅前のクリニックに行くそうです。タクシーで行くので、大丈夫だと言っています。
+      note: 「念のため」＝たぶん大丈夫だけれど、もしものために。「診てもらう」＝お医者さんに体を調べてもらう。
+      en: Ah, that's lovely and cold. Just in case, I'll have it looked at at the clinic by the station this morning. I'll take a taxi, so don't worry.
+    teach: { words: [念のため, 診る] }
+    next: request
+
+  request:
+    type: line
+    speaker: sato
+    text: あ、忘れないうちに、一つ頼んでもいい？ 今朝と明日の朝、金魚にえさをやってほしいの。この手じゃ、えさの入れ物のふたが開けられなくて。土曜日には娘が来てくれるから、二日だけ。それから、ベランダの花にも、水をやってくれると助かるわ。
+    source: authored
+    hints:
+      ja: 佐藤さんは、今日と明日の朝、金魚にえさをあげて、ベランダの花に水をあげてほしい、とお願いしています。手が痛くて、ふたを開けられないからです。土曜日からは、娘さんが来ます。
+      note: 「忘れないうちに」＝忘れてしまう前に、今。「N1（動物・植物）にN2をやる」＝N1にN2をあげる、のふつうの言い方（金魚にえさをやる、花に水をやる）。「えさ」＝動物の食べ物。
+      en: Oh, before I forget, can I ask you something? Could you feed my goldfish this morning and tomorrow morning? With this hand I can't open the lid of the food. My daughter's coming on Saturday, so it's just two days. And if you could water the flowers on the balcony too, that would help.
+    teach: { words: [金魚, えさ, ふた], grammar: [g-nai-uchi-ni, g-ni-wo-yaru] }
+    next: yaru_q
+
+  # The N1にN2をやる target: 金魚にえさをやればいいんですね (also 〜やります／やっておきます, 毎朝, with 花に水をやる too).
+  # The same with あげる (金魚にえさをあげればいいんですね) is just as correct today and branches to yaru_ageru, where 佐藤さん
+  # says both are fine and uses やる. A bare はい／わかりました is in no list (the scene drills the phrase).
+  yaru_q:
+    type: input
+    text: もちろん、引き受けよう。何をするか、確認しよう。
+    source: authored
+    hints:
+      ja: 「金魚にえさをやればいいんですね」と確認しましょう。
+      note: 「N1にN2をやる」＝動物や植物にN2を与える。「〜ばいいんですね」＝〜すればいいんですね、と確認する言い方。
+      en: Of course I'll do it. I'll check what she needs.
+    accept:
+      - prefix: ['', はい、, わかりました、, もちろんです、, 毎朝、, はい、毎朝, わかりました。毎朝]
+        core: [金魚にえさをやればいいんですね, 金魚にえさをやればいいんですよね, 明日の朝も金魚にえさをやります, 明日も金魚にえさをやりに来ます, 金魚にえさをやります, 金魚にえさをやっておきます, 金魚にえさをやりますね, 金魚にえさをやればいいですか,
+          金魚にえさをやればいいですね, 金魚にえさをやって、花に水をやればいいんですね, 金魚にえさをやって、花に水をやります, 金魚にえさと、花に水をやります,
+          金魚にえさをやって、花にも水をやります, 花に水をやって、金魚にえさをやります, 金魚にえさをやればいいんですか, 金魚にえさをやったらいいんですね,
+          金魚にえさをやりに来ます, 金魚にえさをやりに来ますね]
+    next: sato_amount
+    branches:
+      - accept:
+          - prefix: ['', はい、, わかりました、, もちろんです、, 毎朝、, はい、毎朝]
+            core: [金魚にえさをあげればいいんですね, 金魚にえさをあげます, 金魚にえさをあげておきます, 金魚にえさをあげればいいですか,
+              金魚にえさをあげて、花に水をあげればいいんですね, 金魚にえさをあげて、花に水をあげます, 金魚にえさと、花に水をあげます,
+              金魚にえさをあげて、花にも水をあげます, 金魚にえさをあげればいいんですか, 金魚にえさをあげたらいいんですね, 金魚にえさをあげに来ます]
+        next: yaru_ageru
+
+  yaru_ageru:
+    type: line
+    speaker: sato
+    text: ええ、お願い。「あげる」でも「やる」でもいいのよ。わたしは昔から「金魚にえさをやる」って言うけどね。
+    source: authored
+    hints:
+      ja: 佐藤さんは、「あげる」でも「やる」でも、どちらでもいいと言っています。佐藤さんは「やる」を使います。
+      note: 動物や植物には「やる」も「あげる」も使います。「やる」はふつうの言い方、「あげる」はやわらかい言い方です。
+      en: Yes, please. "Ageru" or "yaru", either's fine. I've always said "kingyo ni esa o yaru" myself.
+    teach: { grammar: [g-ni-wo-yaru] }
+    next: sato_amount
+
+  sato_amount:
+    type: line
+    speaker: sato
+    text: えさは一日一回、朝にほんの少しだけ。やりすぎると、水が汚れちゃうから。じゃあ、今朝の分をお願い。明日も、会社に行く前に、ちょっと寄ってくれる？
+    source: authored
+    hints:
+      ja: えさは一日に一回、朝に少しだけです。たくさんあげると、水が汚くなります。今朝の分を今あげて、明日の朝も、会社に行く前に来てほしいそうです。
+      note: 「ほんの少し」＝とても少し。「やりすぎる」＝あげる量が多すぎる。「汚れる」＝きたなくなる。「寄る」＝どこかへ行く途中で、ちょっと行く。
+      en: Just a pinch of food once a day, in the morning. If you give them too much, the water gets dirty. So, this morning's, please. And could you drop by tomorrow too, before you go to work?
+    teach: { words: [汚れる, 寄る], grammar: [g-ni-wo-yaru] }
+    next: sato_late
+
+  sato_late:
+    type: line
+    speaker: sato
+    text: ありがとう。金魚も喜んでるわ。さあ、わたしはもう大丈夫だから。電車に遅れないうちに、行ってちょうだい。
+    source: authored
+    hints:
+      ja: えさと水をあげました。佐藤さんは、もう大丈夫だから、電車に間に合うように、早く出かけてほしいと言っています。
+      note: 「遅れないうちに」＝遅れる前に、まだ間に合う今のうちに。「〜てちょうだい」＝〜てください、のやわらかい言い方（年上の人がよく使う）。
+      en: Thank you. The goldfish are happy too. Now, I'm fine. Off you go before you miss your train.
+    teach: { grammar: [g-nai-uchi-ni] }
+    next: sato_sorry
+
+  sato_sorry:
+    type: line
+    speaker: sato
+    text: 朝の忙しい時に、本当にごめんなさいね。
+    source: authored
+    hints:
+      ja: 佐藤さんは、忙しい朝に手伝ってもらったことを、あやまっています。
+      note: 「〜時に」＝〜の時なのに。「ごめんなさいね」＝すみません、の親しい言い方。
+      en: I'm so sorry, on a busy morning like this.
+    next: reply
+
+  # Option 3 is the etiquette slip (its en is literal).
+  reply:
+    type: choice
+    text: 何て言おう？
+    source: authored
+    hints:
+      ja: 佐藤さんが気にしないように、やさしく答えましょう。
+      note: 「お互い様」＝同じように助け合う関係だから、気にしなくていい。「いつでも」＝どんな時でも。
+      en: What should I say?
+    options:
+      - { text: お互い様です。気にしないでください。, en: "We look out for each other. Please don't worry about it.", next: close, effects: { relationships: { sato: 1 } } }
+      - { text: いいえ。何かあったら、いつでも呼んでください。, en: "Not at all. If anything happens, call me any time.", next: close, effects: { relationships: { sato: 1 } } }
+      - text: ちょっと遅刻しそうですけど、大丈夫です。
+        en: "I'll probably be a bit late, but it's fine."
+        next: reply_again
+        etiquette:
+          ja: あやまっている人に「遅刻しそう」と自分の困ったことを言うと、相手はもっと申し訳なく思ってしまうことがあります。まず「お互い様です」「気にしないでください」と安心させて、遅れることは自分で会社に連絡することが多いです。
+          en: Telling someone who is apologising that you'll probably be late can make them feel even worse. People usually reassure them first (お互い様です, 気にしないでください) and let work know about being late themselves.
+
+  # After the slip: only the two kind replies.
+  reply_again:
+    type: choice
+    text: ……佐藤さんが、もっと申し訳なさそうな顔になった。言い直そう。
+    source: authored
+    hints:
+      ja: 佐藤さんが気にしてしまいました。安心させる言葉を言いましょう。
+      note: 「申し訳なさそう」＝すまないと思っているように見える。「言い直す」＝もう一度、別の言葉で言う。
+      en: "...Satō-san looks even more apologetic. I'll put it another way."
+    options:
+      - { text: あ、本当に大丈夫です。お互い様ですから、気にしないでください。, en: "Oh, it's really fine. We look out for each other, so please don't worry.", next: close }
+      - { text: あ、会社には連絡しますから。何かあったら、いつでも呼んでください。, en: "Oh, I'll let work know. If anything happens, call me any time.", next: close }
+
+  close:
+    type: line
+    text: 駅に向かいながら、田中先輩に「近所の人がけがをして、十分ぐらい遅れます」とメッセージを送った。凍った道は、一歩ずつ、ゆっくり歩いた。
+    source: authored
+    hints:
+      ja: 田中先輩に、少し遅れると連絡しました。道が凍っているので、ゆっくり歩いて駅に行きました。
+      note: 「〜に向かう」＝〜のほうへ行く。「近所」＝家の近く。「〜ながら」＝二つのことを同時にする。
+      en: "On the way to the station I message Tanaka-san: \"A neighbour got hurt, I'll be about ten minutes late.\" I walk the frozen road slowly, one step at a time."
+    teach: { words: [近所] }
+    effects: { flags: { sato_helped: true } }
+    next: done
+
+  done:
+    type: end
