@@ -1,0 +1,460 @@
+# Day 33, 朝 at the 実家 (Friday 1 January 2027, 元日): the New Year greeting, the おせち and what each dish means,
+# then 健太さん's family at lunchtime and the お年玉. A no-walk slot (location away, away: jikka). All profiles; the
+# children's line has a male-player variant ({player}くん instead of {player}ちゃん).
+# Canon before today: she is at the 実家 with 父 (`chichi`, stiff polite speech), 母 (`mama`) and おばあちゃん
+#   (`obaachan`, 父's mother) since 29 Dec (ruling 1); 母 packs the おせち into the 重箱 on 大晦日's night (day22-mama-call);
+#   `osechi_dish` = datemaki (母 makes two rolls) | nishime (父 likes it too) (day22-mama-call; day31-kaidashi may touch it);
+#   her cousin's family comes on 元日 at lunchtime (day28-mama-line); she prepared お年玉 in ポチ袋 (clean notes, folded
+#   in three; day28-packing); いとこの健太さん (`kenta`, 30s), 陽太くん (`yota`, 7), さくらちゃん (`sakura`, 4) (ruling 3).
+# Flow: open (元日, the 重箱) → greet (typed: あけましておめでとう) → greet_reply (父, tatoeba 明けましておめでとう。 + 今年も…)
+#   → obaachan_greet → box (母: 黒豆も、数の子も、伊達巻も) → osechi_dish (datemaki → dish_datemaki | nishime →
+#   dish_nishime | unset → meaning) → meaning (choice, おばあちゃん) → mame (黒豆 まめに, 数の子 子孫繁栄) →
+#   datemaki_mean (伊達巻 学問, 海老 長生き) → kinton (栗きんとん 金運) → hashi (choice; etiquette: the other end of the
+#   祝い箸) → hashi_again → hashi_done → mo_q (typed: Xも…; a plain "X" / "Xを…" branches to mo_plain) → mo_yes
+#   (お雑煮も) | mo_plain → lunch (お昼ごろ, 健太さん's family) → kenta (陽太、さくら、ご挨拶は？) → yota → kids_q (typed:
+#   陽太くん、さくらちゃん、あけましておめでとう; bare names branch to kids_bare) → otoshidama (choice) → thanks (さくらちゃん)
+#   → close (初詣 after lunch) → end.
+# Grammar: new targets g-mo (box, mo_q, mo_yes, mo_plain; her typed Xも) and g-chan-kun (kenta, yota, kids_q, kids_bare,
+#   thanks). Review: g-te-oku (box 詰めておいた), g-you-ni-mokuteki (mame, datemaki_mean, kinton), g-to-kaite-aru
+#   (kinton 〜という意味), g-ageru-morau (otoshidama あげる).
+# Etiquette point: 祝い箸 are tapered at both ends; one end is said to be for the gods, so many people avoid turning them
+#   round to serve from the 重箱 (hedged); use the 取り箸. The slip's en is literal.
+# Reads: osechi_dish. Flags set: none.
+# New canon (docs/canon.md "Day 33 osechi"): see the canon line.
+# validate warnings kept: 陽太／陽太くん (a name; merged so it reads ようた(くん)), いとこ (kana; authored gloss, as in
+#   day28-packing), 働ける (the potential of 働く in mame), せる (させよう in a hint). Furigana is right for all of them.
+# Engine gap: おせち followed by の is split おせ＋ちの by kuromoji and the KANA_NOUNS merge misses it, so the text says
+#   おせち料理／重箱に入ったおせち instead of おせちの〜.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ. A bare うん／はい is in no list.
+id: day33-osechi
+title: 朝・あけましておめでとう
+review: ai-checked
+start: open
+readings:
+  元日: がんじつ
+  今朝: けさ             # kuromoji: あけさ
+  二人: ふたり           # not ににん
+  居間: いま
+  重箱: じゅうばこ
+  明けましておめでとう: あけましておめでとう
+  黒豆: くろまめ
+  数の子: かずのこ
+  伊達巻: だてまき
+  煮しめ: にしめ          # kuromoji splits 煮＋しめ
+  一つ一つ: ひとつひとつ
+  一年中: いちねんじゅう
+  子孫繁栄: しそんはんえい
+  巻物: まきもの
+  学問: がくもん
+  海老: えび
+  長生き: ながいき
+  栗きんとん: くりきんとん  # kuromoji splits 栗＋きん＋と＋ん
+  金色: きんいろ
+  金運: きんうん          # kuromoji reads 金 キム ＋ 運
+  祝い箸: いわいばし
+  取り箸: とりばし
+  反対側: はんたいがわ
+  神様: かみさま
+  お雑煮: おぞうに
+  玄関: げんかん
+  健太さん: けんたさん
+  陽太くん: ようたくん     # kuromoji splits 陽＋太く＋ん
+  陽太: ようた
+  挨拶: あいさつ
+  呼び捨て: よびすて
+  お年玉: おとしだま
+  ポチ袋: ぽちぶくろ
+  初詣: はつもうで
+senses:
+  まめ: { id: 2827450, sense: 2 }       # まめに働ける: "healthy, well" (and hard-working), not the bean
+  伊達巻: { id: 1667710, sense: 2 }     # the rolled omelette, not the undersash
+  巻物: { id: 1603900, sense: 1 }       # "handscroll"
+  いとこ: { gloss: "cousin" }           # as in day28-packing
+  お年玉: 1270580
+  明けましておめでとう: 1532270          # "Happy New Year" (the entry is the ございます form; the short form is the same greeting)
+  お雑煮: 1001930
+nodes:
+  open:
+    type: line
+    text: 一月一日、元日の朝。顔を洗って居間に行くと、テーブルの上に、重箱に入ったおせちが置いてあった。
+    source: authored
+    hints:
+      ja: 今日は新しい年の最初の日です。朝、家族のいる部屋に行くと、おせち料理の入った箱がテーブルにありました。
+      note: 「元日」＝一月一日。「重箱」＝何段も重ねられる、四角い箱。おせちを入れます。「置いてあった」＝だれかが置いて、そのままになっていた。
+      en: January the first, New Year's Day. I washed my face and went to the living room; the New Year food was on the table in its tiered boxes.
+    teach: { words: [元日, 重箱] }
+    next: greet
+
+  # The target is the New Year greeting. Casual (to her mother) and polite forms are both fine; with 今年もよろしく added
+  # too. A bare おはよう is what 母 just ruled out; it is in no list.
+  greet:
+    type: input
+    speaker: mama
+    text: おはよう。……あ、今朝は「おはよう」じゃなかったね。
+    source: authored
+    hints:
+      ja: 今日は一月一日です。新しい年の最初に言う挨拶を言いましょう。「あけましておめでとう」
+      note: 新年の挨拶は「あけましておめでとう（ございます）」です。そのあとに「今年もよろしく（お願いします）」をつけることが多いです。
+      en: Morning. ...Oh, it isn't "good morning" this morning, is it? (Say the New Year greeting.)
+    accept:
+      - prefix: ['', お母さん、, お母さん、お父さん、おばあちゃん、, みんな、]
+        core: [明けましておめでとう, 明けましておめでとうございます, 明けましておめでとう。今年もよろしく, 明けましておめでとう。今年もよろしくお願いします, 明けましておめでとうございます。今年もよろしくお願いします, 明けましておめでとうございます。今年もよろしくお願いいたします, 明けましておめでとう。今年もよろしくお願いいたします, 明けましておめでとうございます。本年もよろしくお願いします, 明けましておめでとうございます。本年もよろしくお願いいたします, 新年明けましておめでとうございます, 新年おめでとう, 新年おめでとうございます, おめでとう。今年もよろしく, おめでとうございます]
+    next: greet_reply
+
+  greet_reply:
+    type: line
+    speaker: chichi
+    text: 明けましておめでとうございます。今年もよろしくお願いします。
+    source: authored  # tatoeba:80729 base, in 父's stiff polite speech (canon)
+    hints:
+      ja: お父さんも、新しい年の挨拶をしました。父は家族にも丁寧に話します。
+      note: 「明けまして」＝年が明けて（新しい年になって）。「おめでとうございます」＝「おめでとう」の丁寧な形。
+      en: Happy New Year. I look forward to another good year with you.
+    teach: { words: [明けましておめでとう] }
+    next: obaachan_greet
+
+  obaachan_greet:
+    type: line
+    speaker: obaachan
+    text: はい、おめでとう。今年も、みんな元気でいられますように。さあ、おせちをいただきましょう。
+    source: authored
+    hints:
+      ja: おばあちゃんも挨拶をして、今年も家族が元気でいることを願っています。それから、おせちを食べよう、と言っています。
+      note: 「〜ますように」＝そうなってほしい、と願う言い方。「いただきましょう」＝「食べましょう」のていねいな言い方。
+      en: Yes, Happy New Year. May we all stay well this year too. Now, let's have the New Year food.
+    next: box
+
+  box:
+    type: line
+    speaker: mama
+    text: 昨日の夜、重箱に詰めておいたのよ。黒豆も、数の子も、伊達巻もあるからね。
+    source: authored
+    hints:
+      ja: お母さんは、大晦日の夜に、おせち料理を箱に入れました。黒い豆、魚の卵、甘い卵焼きなどが入っています。
+      note: 「詰めておいた」＝前もって、すき間なく入れた（〜ておく）。「黒豆も、数の子も」＝あれもこれも全部ある（〜も〜も）。「黒豆」＝甘く煮た黒い大豆。「数の子」＝ニシンの卵。
+      en: I packed it into the boxes last night. There are black beans, herring roe and datemaki too.
+    teach: { words: [黒豆, 数の子], grammar: [g-mo, g-te-oku] }
+    next: dish_check
+
+  # osechi_dish (day22-mama-call): the dish she asked for. Unset → no extra line.
+  dish_check:
+    type: branch
+    if: { flag: osechi_dish, equals: datemaki }
+    then: dish_datemaki
+    else: dish_check2
+
+  dish_check2:
+    type: branch
+    if: { flag: osechi_dish, equals: nishime }
+    then: dish_nishime
+    else: meaning
+
+  dish_datemaki:
+    type: line
+    speaker: mama
+    text: あなたが食べたいって言ったから、伊達巻は今年、二本作ったのよ。
+    source: authored
+    hints:
+      ja: 電話で、伊達巻が食べたいと言いましたね。お母さんは、今年は二本作りました。
+      note: 「伊達巻」＝魚のすり身と卵で作る、甘い卵焼きを巻いたもの。「〜って言った」＝「〜と言った」の話し言葉。
+      en: You said you wanted some, so I made two rolls of datemaki this year.
+    teach: { words: [伊達巻] }
+    next: meaning
+
+  dish_nishime:
+    type: line
+    speaker: mama
+    text: 煮しめも、たくさん作ったからね。お父さんも好きだから。
+    source: authored
+    hints:
+      ja: 電話で頼んだ煮しめを、お母さんはたくさん作りました。お父さんも煮しめが好きです。
+      note: 「煮しめ」＝野菜などを、しょうゆで、汁が少なくなるまで煮た料理。「お父さんも」＝わたしだけでなく、お父さんも（Nも）。
+      en: I made plenty of nishime too. Your father likes it as well.
+    teach: { words: [煮しめ], grammar: [g-mo] }
+    next: meaning
+
+  meaning:
+    type: choice
+    speaker: obaachan
+    text: おせち料理には、一つ一つ意味があるのよ。知ってる？
+    source: authored
+    hints:
+      ja: おせち料理の一つ一つに、どんな願いがこめられているか、知っているかと聞いています。
+      note: 「一つ一つ」＝全部のそれぞれ。「意味」＝その料理にこめられた気持ち、願い。
+      en: Each of the New Year dishes has a meaning, you know. Do you know them?
+    teach: { words: [意味] }
+    options:
+      - { text: ううん、あんまり知らない。教えて。, en: "No, not really. Tell me.", next: mame }
+      - { text: 少しだけ。でも、ちゃんと聞きたいな。, en: "A little. But I'd like to hear it properly.", next: mame }
+
+  mame:
+    type: line
+    speaker: obaachan
+    text: 黒豆は、一年中まめに働けるように。数の子は、卵がたくさんあるから、子孫繁栄。
+    source: authored
+    hints:
+      ja: 黒豆を食べるのは、一年間、元気によく働けるように。数の子は卵がたくさんあるので、子どもや孫がたくさん生まれるように、という願いです。
+      note: 「まめに」＝元気に、よく体を動かして。「豆（まめ）」と同じ音です。「〜ように」＝そうなるために、と願う形。「子孫繁栄」＝子どもや孫が増えて、家が続くこと。
+      en: Black beans, so you can work hard and stay well all year. Herring roe has lots of eggs, so it's for many descendants.
+    teach: { words: [まめ, 子孫繁栄], grammar: [g-you-ni-mokuteki] }
+    next: datemaki_mean
+
+  datemaki_mean:
+    type: line
+    speaker: obaachan
+    text: 伊達巻は、昔の巻物に似ているから、学問ができるように。海老は、腰が曲がるまで長生きできるように。
+    source: authored
+    hints:
+      ja: 伊達巻は、昔の巻いた本の形なので、勉強ができるように。海老は、腰が曲がったお年寄りのように見えるので、長く生きられるように、という願いです。
+      note: 「巻物」＝昔の、横に長くて、巻いてある本や絵。「学問」＝勉強。「腰が曲がる」＝年を取って、背中が丸くなる。「長生き」＝長く生きること。
+      en: Datemaki looks like the scrolls of old, so it's for learning. Prawns are so you live long, until your back is bent like theirs.
+    teach: { words: [伊達巻, 学問, 海老, 長生き], grammar: [g-you-ni-mokuteki] }
+    next: kinton
+
+  kinton:
+    type: line
+    speaker: obaachan
+    text: それから、栗きんとんは金色でしょう。だから、金運がよくなるように、という意味なのよ。
+    source: authored
+    hints:
+      ja: 栗きんとんは金のような色なので、お金に恵まれるように、という願いがこめられています。
+      note: 「栗きんとん」＝さつまいもと栗で作る、甘い黄色い料理。「金色」＝金のような色。「金運」＝お金についての運。「〜という意味」＝そういうことを表している。
+      en: And kurikinton is golden, you see. So it means good luck with money.
+    teach: { words: [栗きんとん, 金運], grammar: [g-you-ni-mokuteki, g-to-kaite-aru] }
+    next: hashi
+
+  # Option 3 is the etiquette slip (serving with the other end of the 祝い箸). Its en is literal.
+  hashi:
+    type: choice
+    text: 箸袋から、お正月の祝い箸を出した。両方の先が細くなっている。重箱から、どうやって取ろう。
+    source: authored
+    hints:
+      ja: お正月に使う、両方の先が細い箸を出しました。重箱の料理を、自分のお皿に取ります。
+      note: 「祝い箸」＝お正月などに使う、両方の先が細い箸。「取り箸」＝大きいお皿から料理を取るための箸。
+      en: I took the New Year chopsticks out of their paper sleeve. Both ends are tapered. How shall I take food from the boxes?
+    teach: { words: [祝い箸] }
+    options:
+      - text: 取り箸を使って、自分のお皿に取ろう。
+        en: I'll use the serving chopsticks and put some on my plate.
+        next: hashi_done
+      - text: お母さん、取り箸ある？
+        en: Mum, are there serving chopsticks?
+        next: hashi_done
+      - text: 祝い箸をひっくり返して、反対側で取ろう。
+        en: I'll turn the chopsticks round and take food with the other end.
+        next: hashi_again
+        etiquette:
+          ja: 祝い箸は両方の先が細くなっていて、片方は自分が、もう片方は神様が使う、と言われています。だから、反対側で料理を取るのはよくない、と考える人が多いです（ふだんの箸でも、ひっくり返して取るのは、あまりきれいではないと言われます）。取り箸を使うといいでしょう。
+          en: 祝い箸 are tapered at both ends; one end is said to be yours and the other the gods'. So many people feel you shouldn't serve with the other end (even with everyday chopsticks, turning them round is often thought not very nice). Using the serving chopsticks is the safe way.
+
+  # After the slip: only the two good options.
+  hashi_again:
+    type: choice
+    source: authored
+    hints:
+      ja: もう一度考えましょう。料理を取るための箸があります。
+      note: 大きいお皿や重箱から取る時は、「取り箸」を使います。
+      en: Think again. There are chopsticks for serving.
+    options:
+      - text: 取り箸を使って、自分のお皿に取ろう。
+        en: I'll use the serving chopsticks and put some on my plate.
+        next: hashi_done
+      - text: お母さん、取り箸ある？
+        en: Mum, are there serving chopsticks?
+        next: hashi_done
+
+  hashi_done:
+    type: line
+    speaker: obaachan
+    text: そうそう。祝い箸の反対側は、神様が使う側なのよ。はい、取り箸。
+    source: authored
+    hints:
+      ja: おばあちゃんは、祝い箸のもう一方の先は神様のためのものだと教えて、料理を取る箸を渡してくれました。
+      note: 「反対側」＝向こうの側、もう一方。「神様」＝神。「側」＝ほう。
+      en: That's right. The other end of the festive chopsticks is the side the gods use. Here, the serving chopsticks.
+    teach: { words: [反対側, 神様] }
+    next: mo_q
+
+  # The target is Nも ("…too"): 伊達巻 is already on her plate. Xも alone, Xも＋verb, and N1もN2も are the main list.
+  # Without も (X／Xを…／Xがいい) is correct Japanese and branches to mo_plain, where 母 models も; both rejoin.
+  mo_q:
+    type: input
+    speaker: mama
+    text: さあ、食べて。伊達巻は、もう取ったね。ほかには？
+    source: authored
+    hints:
+      ja: 伊達巻はもうお皿にあります。ほかに食べたいものを、「も」を使って言いましょう。「黒豆も食べたい」
+      note: 「も」＝それに加えて、これも。「黒豆を食べたい」の「を」が「も」になります（黒豆も食べたい）。二つなら「黒豆も数の子も」。
+      en: Go on, eat. You've taken the datemaki already. What else? (Use も, "too".)
+    accept:
+      - 黒豆も
+      - 数の子も
+      - 海老も
+      - 栗きんとんも
+      - 煮しめも
+      - prefix: [黒豆も, 数の子も, 海老も, 栗きんとんも]
+        core: [黒豆も, 数の子も, 海老も, 栗きんとんも]   # pairs; the doubled ones (黒豆も黒豆も) never come up
+      - prefix: [黒豆も, 数の子も, 海老も, 栗きんとんも, 煮しめも, 黒豆も数の子も, 数の子も黒豆も, 海老も栗きんとんも, 栗きんとんも海老も, 黒豆も栗きんとんも, 栗きんとんも黒豆も, 数の子も海老も, 海老も数の子も, 黒豆も海老も, 海老も黒豆も, 数の子も栗きんとんも, 栗きんとんも数の子も, 黒豆も数の子も海老も, じゃあ、黒豆も, じゃあ、数の子も]
+        core: [食べたい, 食べたいな, 食べる, 食べます, 食べようかな, ください, ちょうだい, もらう, もらおうかな, もらいます, 取る, 取ろう, 取って, 取ります, いただきます, お願い, 欲しい, 少し, 少し食べたい, 少しください, ちょっと食べたい, 全部食べたい]
+    next: mo_yes
+    branches:
+      - accept:
+          - 黒豆
+          - 数の子
+          - 海老
+          - 栗きんとん
+          - 煮しめ
+          - 黒豆と数の子
+          - 数の子と黒豆
+          - 海老と栗きんとん
+          - 黒豆と栗きんとん
+          - 数の子と海老
+          - prefix: [黒豆, 数の子, 海老, 栗きんとん, 煮しめ, 黒豆と数の子, 海老と栗きんとん, 黒豆と栗きんとん, 数の子と海老]
+            core: [を食べたい, が食べたい, を食べる, を食べます, をください, をちょうだい, をもらう, をもらおうかな, を取る, を取ろう, を取って, がいい, がいいな, にする, にしようかな, をお願い, が欲しい, を少し, を少しください, ください, ちょうだい, かな]
+        next: mo_plain
+
+  mo_yes:
+    type: line
+    speaker: mama
+    text: はい、どうぞ。お雑煮も、すぐできるからね。
+    source: authored
+    hints:
+      ja: お母さんが料理をお皿に取ってくれました。おもちの入ったスープも、もうすぐできます。
+      note: 「お雑煮」＝お正月に食べる、おもちの入った汁。「お雑煮も」＝おせちに加えて、お雑煮も（Nも）。
+      en: Here you go. The ozoni will be ready soon too.
+    teach: { words: [お雑煮], grammar: [g-mo] }
+    next: lunch
+
+  mo_plain:
+    type: line
+    speaker: mama
+    text: はい、どうぞ。ほかの料理も、少しずつ食べてね。お雑煮も、すぐできるから。
+    source: authored
+    hints:
+      ja: お母さんは、ほかの料理も少しずつ食べてほしいと言っています。おもちの入ったスープも、もうすぐできます。
+      note: 「ほかの料理も」「お雑煮も」＝それに加えて、これも（Nも）。「少しずつ」＝少しを何回も。「お雑煮」＝お正月に食べる、おもちの入った汁。
+      en: Here you go. Have a little of the other dishes too. The ozoni will be ready soon as well.
+    teach: { words: [お雑煮], grammar: [g-mo] }
+    next: lunch
+
+  lunch:
+    type: line
+    text: お昼ごろ、玄関のチャイムが鳴った。いとこの健太さんの家族が来たのだ。
+    source: authored
+    hints:
+      ja: お昼の時間に、家の入り口のベルが鳴りました。いとこの健太さんが、家族と一緒に来ました。
+      note: 「玄関」＝家の入り口。「いとこ」＝おじやおばの子ども。「来たのだ」＝来たのだった（理由を説明する言い方）。
+      en: Around noon the doorbell rang. My cousin Kenta's family had arrived.
+    teach: { words: [玄関] }
+    next: kenta
+
+  kenta:
+    type: line
+    speaker: kenta
+    text: あけましておめでとう！ 今年もよろしく。……ほら、陽太、さくら、ご挨拶は？
+    source: authored
+    hints:
+      ja: 健太さんが新年の挨拶をして、自分の子ども二人にも挨拶をさせようとしています。
+      note: 「ご挨拶は？」＝挨拶をしなさい、とやさしく言う言い方。親は自分の子どもを、名前だけで呼ぶことが多いです（呼び捨て）。
+      en: Happy New Year! Here's to another year. ...Come on, Yota, Sakura, what do you say?
+    teach: { words: [挨拶], grammar: [g-chan-kun] }
+    next: yota
+
+  yota:
+    type: line
+    speaker: yota
+    text: あけましておめでとうございます！ {player}ちゃん、お年玉ある？
+    source: authored
+    hints:
+      ja: 陽太くんは元気に挨拶をして、すぐにお年玉のことを聞きました。
+      note: 子どもは、親しい大人を「名前＋ちゃん」で呼ぶことがあります。「お年玉」＝お正月に、大人が子どもにあげるお金。
+      en: Happy New Year! Do you have New Year money for us?
+    teach: { words: [お年玉], grammar: [g-chan-kun] }
+    variants:
+      - when: { player: male }
+        text: あけましておめでとうございます！ {player}くん、お年玉ある？
+        hints:
+          ja: 陽太くんは元気に挨拶をして、すぐにお年玉のことを聞きました。
+          note: 子どもは、親しい大人の男の人を「名前＋くん」で呼ぶことがあります。「お年玉」＝お正月に、大人が子どもにあげるお金。
+          en: Happy New Year! Do you have New Year money for us?
+    next: kids_q
+
+  # The target: name + くん／ちゃん for the children. Both names, either order, with the greeting or 大きくなったね.
+  # 陽太ちゃん is also used for small boys and is in the list. Bare names (呼び捨て, as their father says) are correct in
+  # many families and branch to kids_bare, which models the target; one name only or no names miss the instruction.
+  kids_q:
+    type: input
+    text: さくらちゃんは、健太さんの後ろに隠れている。二人の名前を呼んで、挨拶しよう。
+    source: authored
+    hints:
+      ja: 男の子の名前には「くん」、女の子の名前には「ちゃん」をつけて呼びます。「陽太くん、さくらちゃん、あけましておめでとう」
+      note: 「〜くん」＝男の子を親しく呼ぶ言い方。「〜ちゃん」＝小さい子や女の子を親しく呼ぶ言い方。「隠れる」＝見えない所に入る。
+      en: Sakura is hiding behind Kenta. Greet them both by name (with くん and ちゃん).
+    teach: { grammar: [g-chan-kun] }
+    accept:
+      - prefix: [陽太くん、さくらちゃん、, さくらちゃん、陽太くん、, 陽太くんもさくらちゃんも、, 陽太ちゃん、さくらちゃん、, さくらちゃん、陽太ちゃん、]
+        core: [明けましておめでとう, 明けましておめでとう。今年もよろしく, 明けましておめでとう。大きくなったね, 明けましておめでとうございます, おめでとう, 久しぶり, 久しぶり。大きくなったね, 大きくなったね, 明けましておめでとう。久しぶり, 明けましておめでとう。元気だった, 明けましておめでとうございます。今年もよろしくお願いします, 久しぶりだね]
+    next: otoshidama
+    branches:
+      - accept:
+          - prefix: [陽太、さくら、, さくら、陽太、, 陽太もさくらも、]
+            core: [明けましておめでとう, 明けましておめでとう。今年もよろしく, 明けましておめでとう。大きくなったね, 明けましておめでとうございます, おめでとう, 久しぶり, 久しぶり。大きくなったね, 大きくなったね, 明けましておめでとう。久しぶり, 明けましておめでとう。元気だった]
+        next: kids_bare
+
+  kids_bare:
+    type: line
+    speaker: kenta
+    text: はは、呼び捨てか。二人とも、「陽太くん」「さくらちゃん」って呼ばれると、喜ぶんだよ。
+    source: authored
+    hints:
+      ja: 名前だけで呼んでも大丈夫ですが、子どもたちは「くん」「ちゃん」をつけて呼ばれるのが好きだそうです。
+      note: 「呼び捨て」＝「さん」「ちゃん」「くん」をつけないで、名前だけで呼ぶこと。家族やとても親しい人どうしの呼び方です。「喜ぶ」＝うれしく思う。
+      en: Ha, just their names? They both love being called "Yota-kun" and "Sakura-chan", you know.
+    teach: { words: [呼び捨て, 喜ぶ], grammar: [g-chan-kun] }
+    next: otoshidama
+
+  otoshidama:
+    type: choice
+    text: スーツケースに入れてきたポチ袋を、二つ出した。お年玉をあげよう。
+    source: authored
+    hints:
+      ja: 前に用意した、お年玉の入った小さな袋を出しました。子どもたちに渡します。
+      note: 「ポチ袋」＝お年玉を入れる小さな袋。「あげる」＝自分から相手にものを渡す。
+      en: I took out the two little envelopes I'd brought in my suitcase. Time to give them their New Year money.
+    teach: { grammar: [g-ageru-morau] }
+    options:
+      - { text: はい、陽太くんにお年玉。さくらちゃんにも。, en: "Here, Yota, your New Year money. And one for Sakura too.", next: thanks }
+      - { text: 二人に、お年玉。大事に使ってね。, en: "New Year money for you both. Spend it wisely.", next: thanks }
+
+  thanks:
+    type: line
+    speaker: sakura
+    text: ……ありがとう、{player}ちゃん。
+    source: authored
+    hints:
+      ja: はずかしがっていたさくらちゃんも、小さい声でお礼を言いました。
+      note: 「ありがとう」＝お礼の言葉。小さい子どもは、親しい大人を「名前＋ちゃん」で呼ぶことがあります。
+      en: ...Thank you.
+    teach: { grammar: [g-chan-kun] }
+    variants:
+      - when: { player: male }
+        text: ……ありがとう、{player}くん。
+        hints:
+          ja: はずかしがっていたさくらちゃんも、小さい声でお礼を言いました。
+          note: 「ありがとう」＝お礼の言葉。小さい子どもは、親しい大人の男の人を「名前＋くん」で呼ぶことがあります。
+          en: ...Thank you.
+    next: close
+
+  close:
+    type: line
+    text: 陽太くんは、さっそくポチ袋の中をのぞいている。お昼ごはんを食べたら、みんなで近所の神社へ初詣だ。
+    source: authored
+    hints:
+      ja: 陽太くんはすぐに袋の中を見ています。お昼ごはんのあと、家族みんなで、近くの神社に新年のお参りに行きます。
+      note: 「さっそく」＝すぐに。「のぞく」＝すき間や穴から中を見る。「初詣」＝新しい年に初めて神社やお寺にお参りすること。
+      en: Yota is already peeking inside his envelope. After lunch, we're all going to the shrine nearby for the first visit of the year.
+    teach: { words: [初詣], grammar: [g-chan-kun] }
+    next: done
+
+  done:
+    type: end
