@@ -1,0 +1,332 @@
+# Day 39, 昼 at the office (Thursday 7 January 2027, 七草: the morning news is 七草がゆ). The 要望 mail 小林さん promised at
+# yesterday's kickoff (day38-kickoff) has arrived: the requirements for 大川商事's showroom booking screen. She reads it
+# with 田中先輩 (the project's other 担当), writes back with a question, gets 小林さん's answer, and passes the news on to
+# 部長. All profiles: this quest also carries 伝聞そうです (story ruling 5; the f-m day39-friends-invite drills it too).
+# Flow: open (she made the 七草がゆ this morning; the mail is in) → mail (document: について／についての, 場合は, 森によると…
+#   そうです) → tanaka_read → q_baai (typed: 満席の場合は、どうするって？ → ほかの空いている時間を表示する…, also with
+#   そうです／と書いてあります) → tanaka_ok → tanaka_question (no mail address?) → reply_open (choice, etiquette: opening a
+#   client mail with 小林さん、メール見ました！ is the slip; reply_again offers only the two business openings) → ask_mail
+#   (typed, the 場合は target: メールアドレスがない場合は、どうすればよろしいでしょうか; a correct たら／plain question without
+#   場合は branches to ask_plain, where 田中先輩 models 場合は, then rejoins) → sent → kobayashi_reply (document: the
+#   answer, 場合は) → relay (typed, the 伝聞 target: 部長 asks what the mail said → 春から来店のお客様が増えるそうです…; a
+#   correct と書いてありました／とのことです／らしいです branches to relay_plain, where 部長 says it back with そうだ) →
+#   buchou_reply → tanaka_plan (要望について) → close → done.
+# Grammar (docs/superpowers/specs/2026-12-19-grammar-coverage-map.md, day 39, all new):
+#   g-baai-wa (vault "〜場合は (siina tapauksessa etta)"): mail, tanaka_question, ask_plain, kobayashi_reply; her typed
+#     ask_mail answer.
+#   g-ni-tsuite (vault "～について (aiheesta)"): mail (件名: ご要望について; 予約画面についてのご要望), tanaka_plan.
+#   g-sou-desu-denbun (vault "普通形そうです (kuulopuhe)", ruling 5 for all profiles): mail (森によると…増えるそうです),
+#     relay_plain, buchou_reply; her typed relay answer. f-m also gets it in day39-friends-invite.
+#   Review: g-tokubetsu-sonkeigo／g-o-ni-naru (kobayashi_reply: お持ちでない, ご入力いただき is humble), g-to-kaite-aru (q_baai
+#     answers: 〜と書いてあります).
+# Carried over: 要望, 予約, 画面, 来店, 納品, 担当 (day38-kickoff), 小林さん／森課長 (`client`, `mori`), 取引先 (day29).
+# Registers: 小林さん's mail business keigo (〜様, お世話になっております, ご確認のほど); her reply business keigo; 田中先輩
+#   casual-polite to her (〜ね, 〜よ); 部長 casual to his team.
+# Etiquette point: work mail to a client usually opens with the company and greeting (大川商事 小林様／いつもお世話になって
+#   おります／青葉システムの〜です) and thanks for their mail; a chatty 小林さん、メール見ました！ reads as too casual (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 39 requirements"): the 要望 (bookings every 三十分, 午前十時 to 午後六時; when fully booked,
+#   show other free times; a confirmation mail when a booking is complete; changes and cancellations on the web until
+#   午後五時 the day before; no bookings on Wednesdays, the showroom's 定休日); 森課長: more visitors from spring, and they want
+#   it ready for the new-product launch in March; customers without an email address enter a phone number and the
+#   showroom confirms by phone.
+# validate warnings kept: 午前十時, 午後六時, 午後五時 (merged clock times; read right, not taught); 送れる, せる
+#   (potential 送れる and causative 間に合わせる; JMdict lists the base verbs).
+id: day39-requirements
+title: 昼・お客様のご要望
+review: unreviewed
+start: open
+readings:
+  大川: おおかわ
+  大川商事: おおかわしょうじ
+  小林: こばやし
+  山本: やまもと
+  田中: たなか
+  青葉: あおば
+  森: もり
+  七草がゆ: ななくさがゆ
+  三十分: さんじゅっぷん
+  午前十時: ごぜんじゅうじ
+  午後六時: ごごろくじ
+  午後五時: ごごごじ
+  前日: ぜんじつ
+  新商品: しんしょうひん
+  定休日: ていきゅうび
+  様: さま
+  二人: ふたり
+  形: かたち
+  お送り: { reading: おおくり, base: 送る }
+  お持ち: { reading: おもち, base: 持つ }
+  空い: { reading: あい, base: 空く, baseReading: あく }
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  件名: { id: 1255960, sense: 2 }    # "subject (of an email)"
+  表示: { id: 1489610, sense: 2 }    # 画面に表示する: "display; displaying"
+  入力: { id: 1466850, sense: 2 }    # 電話番号を入力: "input; (data) entry"
+  以下: { id: 1155060, sense: 3 }    # 以下にまとめました: "the following"
+  完了: { id: 1211630, sense: 1 }    # 予約が完了した: "completion"
+  案: { id: 1154770, sense: 1 }      # 画面の案: "idea; plan; proposal"
+  新商品: 2840724                    # "new product"
+  空き: { id: 1609010, sense: 3 }    # 空き時間: "free time; time to spare"
+  集中: { id: 1333750, sense: 2 }    # 予約が集中する: "concentration (of ...); convergence"
+nodes:
+  open:
+    type: line
+    text: 木曜日。今朝は、少し早く起きて七草がゆを作った。会社に着くと、小林さんからメールが来ていた。件名は「ショールーム予約画面のご要望について」だ。
+    source: authored
+    hints:
+      ja: 今朝、七草がゆを作って食べました。会社に来ると、取引先の小林さんからメールが届いていました。
+      note: 「件名」＝メールの題名。「〜について」＝〜のことを。
+      en: "Thursday. This morning I got up a little early and made nanakusa-gayu. When I got to the office, there was an email from Kobayashi-san. The subject line: \"Requirements for the showroom booking screen\"."
+    teach: { words: [件名], grammar: [g-ni-tsuite] }
+    next: mail
+
+  mail:
+    type: line
+    style: document
+    text: |-
+      青葉システム株式会社　{player}様
+      いつもお世話になっております。大川商事の小林です。昨日はありがとうございました。
+      予約画面についてのご要望を、以下にまとめました。
+      一、予約は三十分ごと、午前十時から午後六時まで。
+      二、予約が満席の場合は、ほかの空いている時間を表示する。
+      三、予約が完了した場合は、お客様に確認のメールを送る。
+      四、予約の変更やキャンセルは、前日の午後五時までウェブからできる。
+      五、水曜日はショールームの定休日のため、予約できない。
+      なお、森によると、春から来店のお客様が増えるそうです。三月の新商品の発表に間に合わせたいとのことです。
+      ご確認のほど、よろしくお願いいたします。
+    source: authored
+    hints:
+      ja: 小林さんのメールです。予約画面でしてほしいことが、五つ書いてあります。森課長の話では、春からお客様が多くなります。
+      note: 「以下」＝この下に書いたこと。「満席」＝席が全部うまっていること。「〜場合は」＝もし〜なら、その時は。「表示する」＝画面に出す。「定休日」＝毎週決まっている休みの日。「〜そうです」＝人から聞いたことを伝える言い方（伝聞）。
+      en: "Aoba Systems Co., Ltd., (my name). Thank you for your continued support. This is Kobayashi from Ōkawa Trading. Thank you for yesterday. Below are our requirements for the booking screen. 1. Bookings every 30 minutes, 10 a.m. to 6 p.m. 2. When a slot is fully booked, show other free times. 3. When a booking is complete, send the customer a confirmation email. 4. Bookings can be changed or cancelled on the web until 5 p.m. the day before. 5. No bookings on Wednesdays, the showroom's regular closing day. Also, according to Mori, more customers will be visiting from spring. He'd like it ready in time for the new-product launch in March. Please take a look."
+    teach: { words: [以下, 満席, 表示, 完了, 定休日, 新商品], grammar: [g-ni-tsuite, g-baai-wa, g-sou-desu-denbun] }
+    next: tanaka_read
+
+  tanaka_read:
+    type: line
+    speaker: tanaka
+    text: 小林さんのメール、読んだ？ 要望、思ったより細かいね。二番、ちょっと大事そう。
+    source: authored
+    hints:
+      ja: 田中先輩もメールを読みました。してほしいことが、くわしく書いてあります。二番が大切です。
+      note: 「細かい」＝ここでは、小さいことまでくわしい。「大事そう」＝大事だと思う（見た感じ）。
+      en: Did you read Kobayashi-san's mail? The requirements are more detailed than I expected. Number two looks important.
+    next: q_baai
+
+  # What the mail says for 満席: show other free times (表示する／出す), plain or polite, or relayed with そうです (the day's
+  # target) or と書いてあります／ありました (g-to-kaite-aru), with or without 満席の場合は in front. A bare 表示します without
+  # what is shown, or はい, answers nothing: no list.
+  q_baai:
+    type: input
+    speaker: tanaka
+    text: 予約が満席の場合は、どうするって書いてある？
+    source: authored
+    hints:
+      ja: メールの二番を見ましょう。「ほかの空いている時間を表示する」と書いてあります。
+      note: 「満席の場合は」＝もし満席なら。答えは「〜を表示します」や、メールに書いてあることを伝える「〜そうです」「〜と書いてあります」で言えます。
+      en: What does it say we do when a booking slot is full?
+    accept:
+      - prefix: ['', 満席の場合は、, 満席だったら、, 二番は、]
+        core: [空いているほかの時間を表示する, 空いているほかの時間を表示します, 空いているほかの時間を表示するそうです, 空いているほかの時間を表示すると書いてあります, 空いているほかの時間を表示すると書いてありました, 空いているほかの時間を表示するって書いてあります, 空いているほかの時間を表示してほしいそうです, 空いているほかの時間を表示してほしいと書いてあります, ほかの空いている時間を表示する, ほかの空いている時間を表示します, ほかの空いている時間を表示するそうです, ほかの空いている時間を表示すると書いてあります, ほかの空いている時間を表示すると書いてありました, ほかの空いている時間を表示するって書いてあります, ほかの空いている時間を表示してほしいそうです, ほかの空いている時間を表示してほしいと書いてあります, 空いている時間を表示する, 空いている時間を表示します, 空いている時間を表示するそうです, 空いている時間を表示すると書いてあります, 空いている時間を表示すると書いてありました, 空いている時間を表示するって書いてあります, 空いている時間を表示してほしいそうです, 空いている時間を表示してほしいと書いてあります, ほかの時間を表示する, ほかの時間を表示します, ほかの時間を表示するそうです, ほかの時間を表示すると書いてあります, ほかの時間を表示すると書いてありました, ほかの時間を表示するって書いてあります, ほかの時間を表示してほしいそうです, ほかの時間を表示してほしいと書いてあります, 空いているほかの時間を出す, 空いているほかの時間を出します, 空いているほかの時間を出すそうです, 空いているほかの時間を出すと書いてあります, 空いているほかの時間を出してほしいそうです, ほかの空いている時間を出す, ほかの空いている時間を出します, ほかの空いている時間を出すそうです, ほかの空いている時間を出すと書いてあります, ほかの空いている時間を出してほしいそうです, 空いている時間を出す, 空いている時間を出します, 空いている時間を出すそうです, 空いている時間を出すと書いてあります, 空いている時間を出してほしいそうです, ほかの時間を出す, ほかの時間を出します, ほかの時間を出すそうです, ほかの時間を出すと書いてあります, ほかの時間を出してほしいそうです]
+    next: tanaka_ok
+
+  tanaka_ok:
+    type: line
+    speaker: tanaka
+    text: そうそう。じゃあ、カレンダーの画面に、空き時間がすぐ見えるようにしないとね。
+    source: authored
+    hints:
+      ja: 田中先輩は「そのとおり」と言っています。空いている時間が、すぐわかる画面にします。
+      note: 「空き時間」＝あいている時間。「〜ないとね」＝〜なければならないね。
+      en: Exactly. So we'll need the calendar screen to show the free times at a glance.
+    teach: { words: [空き] }
+    next: tanaka_question
+
+  tanaka_question:
+    type: line
+    speaker: tanaka
+    text: でも、三番の確認メール、メールアドレスを持っていないお客様の場合は、送れないよね。小林さんに聞いてみてくれる？
+    source: authored
+    hints:
+      ja: メールアドレスがないお客様には、確認のメールを送れません。どうするか、小林さんに聞いてください。
+      note: 「お客様の場合は」＝名詞＋の＋場合は。
+      en: "But the confirmation mail in number three: we can't send it to customers who don't have an email address, can we? Could you ask Kobayashi-san?"
+    teach: { grammar: [g-baai-wa] }
+    next: reply_open
+
+  reply_open:
+    type: choice
+    text: 小林さんに返信しよう。最初は、何と書こう？
+    source: authored
+    hints:
+      ja: 取引先の人へのメールです。最初に、ていねいなあいさつを書きましょう。
+      note: 「返信」＝メールに答えて送るメール。仕事のメールは「〜様」「いつもお世話になっております」から始めることが多いです。
+      en: I'll reply to Kobayashi-san. What should I write first?
+    options:
+      - text: 大川商事　小林様　いつもお世話になっております。青葉システムの{player}です。ご要望をお送りいただき、ありがとうございます。
+        en: "Ōkawa Trading, Mr Kobayashi. Thank you for your continued support. This is (my name) from Aoba Systems. Thank you for sending your requirements."
+        next: ask_mail
+      - text: 小林様　お世話になっております。青葉システムの{player}です。昨日はありがとうございました。
+        en: "Mr Kobayashi. Thank you for your support. This is (my name) from Aoba Systems. Thank you for yesterday."
+        next: ask_mail
+      - text: 小林さん、メール見ました！　一つ質問です。
+        en: "Kobayashi-san, saw your mail! One question."
+        next: reply_again
+        etiquette:
+          ja: 取引先への仕事のメールは、「会社名・名前＋様」「いつもお世話になっております」「自分の会社と名前」から始めて、メールのお礼を書くことが多いです。「メール見ました！」のような書き方は、くだけすぎていると思われることがあります。
+          en: Work mail to a client usually opens with their company and name + 様, いつもお世話になっております and your own company and name, then thanks for their mail. Something like メール見ました！ can come across as too casual.
+
+  # After the slip: only the two business openings.
+  reply_again:
+    type: choice
+    text: ……取引先へのメールだから、ちゃんとあいさつから書こう。
+    source: authored
+    hints:
+      ja: 仕事のメールは、ていねいなあいさつから始めます。
+      note: 「ちゃんと」＝きちんと、正しく。
+      en: "...It's mail to a client, so I'll start properly, with a greeting."
+    options:
+      - { text: "大川商事　小林様　いつもお世話になっております。青葉システムの{player}です。ご要望をお送りいただき、ありがとうございます。", en: "Ōkawa Trading, Mr Kobayashi. Thank you for your continued support. This is (my name) from Aoba Systems. Thank you for sending your requirements.", next: ask_mail }
+      - { text: "小林様　お世話になっております。青葉システムの{player}です。昨日はありがとうございました。", en: "Mr Kobayashi. Thank you for your support. This is (my name) from Aoba Systems. Thank you for yesterday.", next: ask_mail }
+
+  # The 場合は target: (お客様が)メールアドレスがない／をお持ちでない (お客様の) 場合は + どうすれば（よろしい）でしょうか and
+  # the other natural endings. The same question with たら or with a plain お客様は (メールアドレスがなかったら、どうすれば
+  # いいですか／メールアドレスがないお客様は、どうしますか) is correct Japanese and branches to ask_plain, where 田中先輩
+  # suggests 場合は for the mail. A bare どうしますか names no case: no list.
+  ask_mail:
+    type: input
+    text: 次に、三番について質問を書こう。メールアドレスがないお客様は、どうするのか。
+    source: authored
+    hints:
+      ja: 「もしメールアドレスがなかったら、どうしますか」を、メールのていねいな言い方で書きましょう。「メールアドレスがない場合は、どうすればよろしいでしょうか」。
+      note: 「〜場合は」＝もし〜なら（書き言葉でよく使う）。「よろしいでしょうか」＝「いいですか」のとてもていねいな言い方。
+      en: Next, I'll write my question about number three. What happens with customers who have no email address?
+    accept:
+      - prefix: ['', 三番ですが、, 一つ質問ですが、, 恐れ入りますが、, 三番の確認メールですが、, 質問ですが、]
+        core: [メールアドレスがない場合は、どうすればよろしいでしょうか, メールアドレスがない場合は、どうすればいいでしょうか, メールアドレスがない場合は、どうすればよいでしょうか, メールアドレスがない場合は、どうすればいいですか, メールアドレスがない場合は、どうすればよろしいですか, メールアドレスがない場合は、どうしましょうか, メールアドレスがない場合は、どうしたらよろしいでしょうか, メールアドレスがない場合は、どうしたらいいでしょうか, メールアドレスがない場合は、どうしたらいいですか, メールアドレスがない場合は、どうしたらよろしいですか, メールアドレスがない場合は、どうなりますか, メールアドレスがない場合は、どうなるでしょうか, メールアドレスがない場合は、どういたしましょうか, メールアドレスがない場合は、どのようにすればよろしいでしょうか, メールアドレスがない場合、どうすればよろしいでしょうか, メールアドレスがない場合、どうすればいいでしょうか, メールアドレスがない場合、どうすればよいでしょうか, メールアドレスがない場合、どうすればいいですか, メールアドレスがない場合、どうすればよろしいですか, メールアドレスがない場合、どうしましょうか, メールアドレスがない場合、どうしたらよろしいでしょうか, メールアドレスがない場合、どうしたらいいでしょうか, メールアドレスがない場合、どうしたらいいですか, メールアドレスがない場合、どうしたらよろしいですか, メールアドレスがない場合、どうなりますか, メールアドレスがない場合、どうなるでしょうか, メールアドレスがない場合、どういたしましょうか, メールアドレスがない場合、どのようにすればよろしいでしょうか, メールアドレスをお持ちでない場合は、どうすればよろしいでしょうか, メールアドレスをお持ちでない場合は、どうすればいいでしょうか, メールアドレスをお持ちでない場合は、どうすればよいでしょうか, メールアドレスをお持ちでない場合は、どうすればいいですか, メールアドレスをお持ちでない場合は、どうすればよろしいですか, メールアドレスをお持ちでない場合は、どうしましょうか, メールアドレスをお持ちでない場合は、どうしたらよろしいでしょうか, メールアドレスをお持ちでない場合は、どうしたらいいでしょうか, メールアドレスをお持ちでない場合は、どうしたらいいですか, メールアドレスをお持ちでない場合は、どうしたらよろしいですか, メールアドレスをお持ちでない場合は、どうなりますか, メールアドレスをお持ちでない場合は、どうなるでしょうか, メールアドレスをお持ちでない場合は、どういたしましょうか, メールアドレスをお持ちでない場合は、どのようにすればよろしいでしょうか, メールアドレスをお持ちでない場合、どうすればよろしいでしょうか, メールアドレスをお持ちでない場合、どうすればいいでしょうか, メールアドレスをお持ちでない場合、どうすればよいでしょうか, メールアドレスをお持ちでない場合、どうすればいいですか, メールアドレスをお持ちでない場合、どうすればよろしいですか, メールアドレスをお持ちでない場合、どうしましょうか, メールアドレスをお持ちでない場合、どうしたらよろしいでしょうか, メールアドレスをお持ちでない場合、どうしたらいいでしょうか, メールアドレスをお持ちでない場合、どうしたらいいですか, メールアドレスをお持ちでない場合、どうしたらよろしいですか, メールアドレスをお持ちでない場合、どうなりますか, メールアドレスをお持ちでない場合、どうなるでしょうか, メールアドレスをお持ちでない場合、どういたしましょうか, メールアドレスをお持ちでない場合、どのようにすればよろしいでしょうか, お客様がメールアドレスをお持ちでない場合は、どうすればよろしいでしょうか, お客様がメールアドレスをお持ちでない場合は、どうすればいいでしょうか, お客様がメールアドレスをお持ちでない場合は、どうすればよいでしょうか, お客様がメールアドレスをお持ちでない場合は、どうすればいいですか, お客様がメールアドレスをお持ちでない場合は、どうすればよろしいですか, お客様がメールアドレスをお持ちでない場合は、どうしましょうか, お客様がメールアドレスをお持ちでない場合は、どうしたらよろしいでしょうか, お客様がメールアドレスをお持ちでない場合は、どうしたらいいでしょうか, お客様がメールアドレスをお持ちでない場合は、どうしたらいいですか, お客様がメールアドレスをお持ちでない場合は、どうしたらよろしいですか, お客様がメールアドレスをお持ちでない場合は、どうなりますか, お客様がメールアドレスをお持ちでない場合は、どうなるでしょうか, お客様がメールアドレスをお持ちでない場合は、どういたしましょうか, お客様がメールアドレスをお持ちでない場合は、どのようにすればよろしいでしょうか, お客様がメールアドレスをお持ちでない場合、どうすればよろしいでしょうか, お客様がメールアドレスをお持ちでない場合、どうすればいいでしょうか, お客様がメールアドレスをお持ちでない場合、どうすればよいでしょうか, お客様がメールアドレスをお持ちでない場合、どうすればいいですか, お客様がメールアドレスをお持ちでない場合、どうすればよろしいですか, お客様がメールアドレスをお持ちでない場合、どうしましょうか, お客様がメールアドレスをお持ちでない場合、どうしたらよろしいでしょうか, お客様がメールアドレスをお持ちでない場合、どうしたらいいでしょうか, お客様がメールアドレスをお持ちでない場合、どうしたらいいですか, お客様がメールアドレスをお持ちでない場合、どうしたらよろしいですか, お客様がメールアドレスをお持ちでない場合、どうなりますか, お客様がメールアドレスをお持ちでない場合、どうなるでしょうか, お客様がメールアドレスをお持ちでない場合、どういたしましょうか, お客様がメールアドレスをお持ちでない場合、どのようにすればよろしいでしょうか, お客様にメールアドレスがない場合は、どうすればよろしいでしょうか, お客様にメールアドレスがない場合は、どうすればいいでしょうか, お客様にメールアドレスがない場合は、どうすればよいでしょうか, お客様にメールアドレスがない場合は、どうすればいいですか, お客様にメールアドレスがない場合は、どうすればよろしいですか, お客様にメールアドレスがない場合は、どうしましょうか, お客様にメールアドレスがない場合は、どうしたらよろしいでしょうか, お客様にメールアドレスがない場合は、どうしたらいいでしょうか, お客様にメールアドレスがない場合は、どうしたらいいですか, お客様にメールアドレスがない場合は、どうしたらよろしいですか, お客様にメールアドレスがない場合は、どうなりますか, お客様にメールアドレスがない場合は、どうなるでしょうか, お客様にメールアドレスがない場合は、どういたしましょうか, お客様にメールアドレスがない場合は、どのようにすればよろしいでしょうか, お客様にメールアドレスがない場合、どうすればよろしいでしょうか, お客様にメールアドレスがない場合、どうすればいいでしょうか, お客様にメールアドレスがない場合、どうすればよいでしょうか, お客様にメールアドレスがない場合、どうすればいいですか, お客様にメールアドレスがない場合、どうすればよろしいですか, お客様にメールアドレスがない場合、どうしましょうか, お客様にメールアドレスがない場合、どうしたらよろしいでしょうか, お客様にメールアドレスがない場合、どうしたらいいでしょうか, お客様にメールアドレスがない場合、どうしたらいいですか, お客様にメールアドレスがない場合、どうしたらよろしいですか, お客様にメールアドレスがない場合、どうなりますか, お客様にメールアドレスがない場合、どうなるでしょうか, お客様にメールアドレスがない場合、どういたしましょうか, お客様にメールアドレスがない場合、どのようにすればよろしいでしょうか, メールアドレスを持っていないお客様の場合は、どうすればよろしいでしょうか, メールアドレスを持っていないお客様の場合は、どうすればいいでしょうか, メールアドレスを持っていないお客様の場合は、どうすればよいでしょうか, メールアドレスを持っていないお客様の場合は、どうすればいいですか, メールアドレスを持っていないお客様の場合は、どうすればよろしいですか, メールアドレスを持っていないお客様の場合は、どうしましょうか, メールアドレスを持っていないお客様の場合は、どうしたらよろしいでしょうか, メールアドレスを持っていないお客様の場合は、どうしたらいいでしょうか, メールアドレスを持っていないお客様の場合は、どうしたらいいですか, メールアドレスを持っていないお客様の場合は、どうしたらよろしいですか, メールアドレスを持っていないお客様の場合は、どうなりますか, メールアドレスを持っていないお客様の場合は、どうなるでしょうか, メールアドレスを持っていないお客様の場合は、どういたしましょうか, メールアドレスを持っていないお客様の場合は、どのようにすればよろしいでしょうか, メールアドレスを持っていないお客様の場合、どうすればよろしいでしょうか, メールアドレスを持っていないお客様の場合、どうすればいいでしょうか, メールアドレスを持っていないお客様の場合、どうすればよいでしょうか, メールアドレスを持っていないお客様の場合、どうすればいいですか, メールアドレスを持っていないお客様の場合、どうすればよろしいですか, メールアドレスを持っていないお客様の場合、どうしましょうか, メールアドレスを持っていないお客様の場合、どうしたらよろしいでしょうか, メールアドレスを持っていないお客様の場合、どうしたらいいでしょうか, メールアドレスを持っていないお客様の場合、どうしたらいいですか, メールアドレスを持っていないお客様の場合、どうしたらよろしいですか, メールアドレスを持っていないお客様の場合、どうなりますか, メールアドレスを持っていないお客様の場合、どうなるでしょうか, メールアドレスを持っていないお客様の場合、どういたしましょうか, メールアドレスを持っていないお客様の場合、どのようにすればよろしいでしょうか, メールアドレスがないお客様の場合は、どうすればよろしいでしょうか, メールアドレスがないお客様の場合は、どうすればいいでしょうか, メールアドレスがないお客様の場合は、どうすればよいでしょうか, メールアドレスがないお客様の場合は、どうすればいいですか, メールアドレスがないお客様の場合は、どうすればよろしいですか, メールアドレスがないお客様の場合は、どうしましょうか, メールアドレスがないお客様の場合は、どうしたらよろしいでしょうか, メールアドレスがないお客様の場合は、どうしたらいいでしょうか, メールアドレスがないお客様の場合は、どうしたらいいですか, メールアドレスがないお客様の場合は、どうしたらよろしいですか, メールアドレスがないお客様の場合は、どうなりますか, メールアドレスがないお客様の場合は、どうなるでしょうか, メールアドレスがないお客様の場合は、どういたしましょうか, メールアドレスがないお客様の場合は、どのようにすればよろしいでしょうか, メールアドレスがないお客様の場合、どうすればよろしいでしょうか, メールアドレスがないお客様の場合、どうすればいいでしょうか, メールアドレスがないお客様の場合、どうすればよいでしょうか, メールアドレスがないお客様の場合、どうすればいいですか, メールアドレスがないお客様の場合、どうすればよろしいですか, メールアドレスがないお客様の場合、どうしましょうか, メールアドレスがないお客様の場合、どうしたらよろしいでしょうか, メールアドレスがないお客様の場合、どうしたらいいでしょうか, メールアドレスがないお客様の場合、どうしたらいいですか, メールアドレスがないお客様の場合、どうしたらよろしいですか, メールアドレスがないお客様の場合、どうなりますか, メールアドレスがないお客様の場合、どうなるでしょうか, メールアドレスがないお客様の場合、どういたしましょうか, メールアドレスがないお客様の場合、どのようにすればよろしいでしょうか, メールアドレスを持っていない場合は、どうすればよろしいでしょうか, メールアドレスを持っていない場合は、どうすればいいでしょうか, メールアドレスを持っていない場合は、どうすればよいでしょうか, メールアドレスを持っていない場合は、どうすればいいですか, メールアドレスを持っていない場合は、どうすればよろしいですか, メールアドレスを持っていない場合は、どうしましょうか, メールアドレスを持っていない場合は、どうしたらよろしいでしょうか, メールアドレスを持っていない場合は、どうしたらいいでしょうか, メールアドレスを持っていない場合は、どうしたらいいですか, メールアドレスを持っていない場合は、どうしたらよろしいですか, メールアドレスを持っていない場合は、どうなりますか, メールアドレスを持っていない場合は、どうなるでしょうか, メールアドレスを持っていない場合は、どういたしましょうか, メールアドレスを持っていない場合は、どのようにすればよろしいでしょうか, メールアドレスを持っていない場合、どうすればよろしいでしょうか, メールアドレスを持っていない場合、どうすればいいでしょうか, メールアドレスを持っていない場合、どうすればよいでしょうか, メールアドレスを持っていない場合、どうすればいいですか, メールアドレスを持っていない場合、どうすればよろしいですか, メールアドレスを持っていない場合、どうしましょうか, メールアドレスを持っていない場合、どうしたらよろしいでしょうか, メールアドレスを持っていない場合、どうしたらいいでしょうか, メールアドレスを持っていない場合、どうしたらいいですか, メールアドレスを持っていない場合、どうしたらよろしいですか, メールアドレスを持っていない場合、どうなりますか, メールアドレスを持っていない場合、どうなるでしょうか, メールアドレスを持っていない場合、どういたしましょうか, メールアドレスを持っていない場合、どのようにすればよろしいでしょうか, メールアドレスをお持ちでないお客様の場合は、どうすればよろしいでしょうか, メールアドレスをお持ちでないお客様の場合は、どうすればいいでしょうか, メールアドレスをお持ちでないお客様の場合は、どうすればよいでしょうか, メールアドレスをお持ちでないお客様の場合は、どうすればいいですか, メールアドレスをお持ちでないお客様の場合は、どうすればよろしいですか, メールアドレスをお持ちでないお客様の場合は、どうしましょうか, メールアドレスをお持ちでないお客様の場合は、どうしたらよろしいでしょうか, メールアドレスをお持ちでないお客様の場合は、どうしたらいいでしょうか, メールアドレスをお持ちでないお客様の場合は、どうしたらいいですか, メールアドレスをお持ちでないお客様の場合は、どうしたらよろしいですか, メールアドレスをお持ちでないお客様の場合は、どうなりますか, メールアドレスをお持ちでないお客様の場合は、どうなるでしょうか, メールアドレスをお持ちでないお客様の場合は、どういたしましょうか, メールアドレスをお持ちでないお客様の場合は、どのようにすればよろしいでしょうか, メールアドレスをお持ちでないお客様の場合、どうすればよろしいでしょうか, メールアドレスをお持ちでないお客様の場合、どうすればいいでしょうか, メールアドレスをお持ちでないお客様の場合、どうすればよいでしょうか, メールアドレスをお持ちでないお客様の場合、どうすればいいですか, メールアドレスをお持ちでないお客様の場合、どうすればよろしいですか, メールアドレスをお持ちでないお客様の場合、どうしましょうか, メールアドレスをお持ちでないお客様の場合、どうしたらよろしいでしょうか, メールアドレスをお持ちでないお客様の場合、どうしたらいいでしょうか, メールアドレスをお持ちでないお客様の場合、どうしたらいいですか, メールアドレスをお持ちでないお客様の場合、どうしたらよろしいですか, メールアドレスをお持ちでないお客様の場合、どうなりますか, メールアドレスをお持ちでないお客様の場合、どうなるでしょうか, メールアドレスをお持ちでないお客様の場合、どういたしましょうか, メールアドレスをお持ちでないお客様の場合、どのようにすればよろしいでしょうか]
+    next: sent
+    branches:
+      - accept:
+          - prefix: ['', 三番ですが、, 一つ質問ですが、, 恐れ入りますが、, 質問ですが、]
+            core: [メールアドレスがなかったら、どうすればいいですか, メールアドレスがなかったら、どうすればよろしいでしょうか, メールアドレスがなかったら、どうしますか, メールアドレスがなかったら、どうしたらいいですか,
+              メールアドレスがないお客様は、どうしますか, メールアドレスがないお客様は、どうすればいいですか, メールアドレスがないお客様は、どうすればよろしいでしょうか, メールアドレスを持っていないお客様は、どうしますか,
+              メールアドレスを持っていないお客様は、どうすればいいですか, メールアドレスをお持ちでないお客様は、どうすればよろしいでしょうか, メールアドレスがない時は、どうすればいいですか, メールアドレスがない時は、どうすればよろしいでしょうか]
+        next: ask_plain
+
+  ask_plain:
+    type: line
+    speaker: tanaka
+    text: うん、いいと思う。メールだったら、「メールアドレスがない場合は」って書くと、もっとかたくて、わかりやすいよ。
+    source: authored
+    hints:
+      ja: 田中先輩は、メールでは「〜場合は」を使うといいと言っています。
+      note: 「〜場合は」は「〜たら」より少しかたい言い方で、仕事のメールや決まりによく使います。
+      en: Yes, that works. In an email, if you write メールアドレスがない場合は, it's a bit more formal and clearer.
+    teach: { grammar: [g-baai-wa] }
+    next: sent
+
+  sent:
+    type: line
+    text: 質問を書いて、小林さんに返信した。お昼を食べて戻ると、もう返事が来ていた。
+    source: authored
+    hints:
+      ja: メールを送りました。昼ごはんのあと、小林さんから答えのメールが来ていました。
+      note: 「返信する」＝メールに答えて送る。「返事」＝答え。
+      en: I wrote my question and replied to Kobayashi-san. When I got back from lunch, his answer had already arrived.
+    teach: { words: [返信] }
+    next: kobayashi_reply
+
+  kobayashi_reply:
+    type: line
+    style: document
+    text: |-
+      {player}様
+      ご質問ありがとうございます。
+      メールアドレスをお持ちでないお客様の場合は、電話番号をご入力いただき、ショールームからお電話で確認いたします。
+      よろしくお願いいたします。
+    source: authored
+    hints:
+      ja: 小林さんの答えです。メールアドレスがないお客様は、電話番号を書きます。ショールームの人が、電話で確認します。
+      note: 「お持ちでない」＝「持っていない」の尊敬語。「入力する」＝パソコンやスマホに文字や数字を入れる。
+      en: "Dear (my name), Thank you for your question. For customers who have no email address, we'll ask them to enter a phone number, and the showroom will confirm by phone. Best regards."
+    teach: { words: [入力], grammar: [g-baai-wa] }
+    next: relay
+
+  # 部長 asks what the mail said. The 伝聞 target: what 森課長 said, passed on with そうです (春から来店のお客様が増えるそうです;
+  # 三月の新商品の発表に間に合わせたいそうです; both; with 森課長によると／森課長の話では／小林さんのメールによると). The same news with
+  # と書いてありました／とのことです／と言っていました／とおっしゃっていました／らしいです is correct Japanese and branches to
+  # relay_plain, where 部長 says it back with そうだ. A bare はい or 要望が来ました names no news: no list.
+  relay:
+    type: input
+    speaker: yamamoto
+    text: 大川商事から要望のメールが来たんだって？ 何か大事なこと、書いてあった？
+    source: authored
+    hints:
+      ja: メールの最後に、森課長の話が書いてありました。春から、ショールームのお客様が多くなります。聞いたことを伝える「〜そうです」で言いましょう。
+      note: 「〜そうです」＝人から聞いたこと、読んだことを伝える言い方（普通形＋そうです）。「〜によると」＝だれから聞いたか。「来たんだって」＝来たと聞いたけど（くだけた伝聞）。
+      en: I hear the requirements mail came in from Ōkawa Trading? Did it say anything important?
+    accept:
+      - prefix: ['', はい、, 森課長によると、, はい、森課長によると、, 森課長の話では、, 小林さんのメールによると、, メールによると、, 大川商事の森課長によると、]
+        core: [春から来店のお客様が増えるそうです, 春からお客様が増えるそうです, 春から来店のお客さんが増えるそうです, 春からお客さんが増えるそうです, 春から来店が増えるそうです,
+          春からショールームのお客様が増えるそうです, 三月の新商品の発表に間に合わせたいそうです, 三月に新商品の発表があるそうです,
+          春から来店のお客様が増えるそうです。三月の新商品の発表に間に合わせたいそうです, 春からお客様が増えるので、三月の新商品の発表に間に合わせたいそうです]
+    next: buchou_reply
+    branches:
+      - accept:
+          - prefix: ['', はい、, 森課長が、, 小林さんのメールに、, メールに、]
+            core: [春から来店のお客様が増えると書いてありました, 春からお客様が増えると書いてありました, 春から来店のお客様が増えるとのことです, 春からお客様が増えるとのことです,
+              三月の新商品の発表に間に合わせたいとのことです, 三月の新商品の発表に間に合わせたいと書いてありました, 春から来店のお客様が増えると書いてあります, 春からお客様が増えると書いてあります]
+          - prefix: ['', はい、, 森課長が、]
+            core: [春からお客様が増えると言っていました, 春からお客様が増えるとおっしゃっていました, 春から来店のお客様が増えるとおっしゃっていました, 春からお客様が増えるらしいです,
+              春から来店のお客様が増えるらしいです, 三月の新商品の発表に間に合わせたいらしいです, 三月の新商品の発表に間に合わせたいとおっしゃっていました]
+        next: relay_plain
+
+  relay_plain:
+    type: line
+    speaker: yamamoto
+    text: へえ、春から来店のお客さんが増えるそうだね。三月に新商品の発表もあるそうだし。
+    source: authored
+    hints:
+      ja: 部長は、聞いたことをくり返しています。春からお客さんが多くなって、三月には新しい商品の発表があります。
+      note: 「増えるそうだ」＝増えると聞いた（普通形＋そうだ、伝聞）。「〜そうだし」＝〜とも聞いたし。
+      en: Huh, so I hear more customers will be coming in from spring. And there's a new-product launch in March, apparently.
+    teach: { grammar: [g-sou-desu-denbun] }
+    next: buchou_reply
+
+  buchou_reply:
+    type: line
+    speaker: yamamoto
+    text: 森課長がそうおっしゃっているなら、二月末の納品は動かせないな。お客さんが増えるそうだから、予約が集中しても止まらないように、テストもしっかりやろう。
+    source: authored
+    hints:
+      ja: 二月の終わりにわたす日は、変えられません。お客さんが多くなるので、たくさん予約が来ても大丈夫か、よくテストします。
+      note: 「動かせない」＝変えられない。「集中する」＝一つの時や所に、たくさん集まる。「〜そうだから」＝〜と聞いたから。
+      en: If Section Chief Mori says so, the end-of-February delivery can't move. Since more customers are coming, let's test properly too, so it doesn't go down when bookings pile up.
+    teach: { words: [集中], grammar: [g-sou-desu-denbun] }
+    next: tanaka_plan
+
+  tanaka_plan:
+    type: line
+    speaker: tanaka
+    text: じゃあ、今日の要望について、明日までに、画面の案を二人で作ろうか。
+    source: authored
+    hints:
+      ja: 今日のメールに書いてあったことを考えて、明日までに画面の形を作ります。
+      note: 「〜について」＝〜のことを。「案」＝こうしようという考え。まだ決まっていないもの。
+      en: Right, shall the two of us make a draft of the screens for today's requirements by tomorrow?
+    teach: { words: [案], grammar: [g-ni-tsuite] }
+    next: close
+
+  close:
+    type: line
+    text: 「はい、お願いします」と答えて、ノートを開いた。予約、満席、キャンセル、定休日。二月末までに、全部形にしなければ。
+    source: authored
+    hints:
+      ja: 田中先輩といっしょに、画面を考え始めました。二月の終わりまでに、全部作らなければなりません。
+      note: 「形にする」＝考えを、本当に作って見えるようにする。
+      en: '"Yes, let''s," I said, and opened my notebook. Bookings, full slots, cancellations, closing days. I have to turn all of it into something real by the end of February.'
+    next: done
+
+  done:
+    type: end
