@@ -3,7 +3,7 @@
 import { existsSync } from 'node:fs'
 import { beforeAll, describe, expect, it } from 'vitest'
 import type { CompiledAnswer } from '../../src/content/compiled'
-import { loadDictIndex, type DictIndex } from '../../src/lang/dict'
+import { loadDictIndex, lookup, type DictIndex } from '../../src/lang/dict'
 import { matchAnswer } from '../../src/lang/normalize'
 import { compileFixtureResult, readFixture } from '../helpers/compile'
 
@@ -134,6 +134,33 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     expect((await typed('何に乗りますか'))('なんに乗りますか')).toBe(false)
     expect((await typed('何日ぐらい休みますか'))('なににちぐらい休みますか')).toBe(false)
     expect((await typed('何線に乗るの'))('なんせんに乗るの')).toBe(false)
+  })
+
+  it('a readings:-pinned kanji clock time or duration takes digits', async () => {
+    const t = await typed('二時十分に着きます', 'readings: { 二時十分: にじじゅっぷん }\n')
+    expect(t('2時10分に着きます')).toBe(true)
+    expect(t('二時十分に着きます')).toBe(true)
+    expect(t('にじじゅっぷんにつきます')).toBe(true)
+    expect(t('2時11分に着きます')).toBe(false)
+    expect(t('3時10分に着きます')).toBe(false)
+    const h = await typed('四時間かかります', 'readings: { 四時間: よじかん }\n')
+    expect(h('4時間かかります')).toBe(true)
+    expect(h('四時間かかります')).toBe(true)
+    expect(h('よじかんかかります')).toBe(true)
+    expect(h('5時間かかります')).toBe(false)
+    const plain = await typed('三時なら十分です', 'readings: { 十分: じゅうぶん }\n')
+    expect(plain('3時なら10分です')).toBe(false)
+  })
+
+  it('おせち is one noun with a dictionary sense', async () => {
+    const result = await compileFixtureResult(valid.replace('review: unreviewed\n', 'review: unreviewed\n').replace('    next: pick\n', '    next: pick\n    branches:\n      - { accept: [おせちを作ります], next: done }\n'), 'f-m', { dict })
+    const bag = result.quest.nodes.bag
+    if (bag?.type !== 'input') throw new Error('bag is not an input')
+    const toks = bag.branches![0]!.accept[0]!.tokens
+    expect(toks.map((t) => t.surface)).toContain('おせち')
+    expect(toks.find((t) => t.surface === 'おせち')).toMatchObject({ base: 'おせち', pos: '名詞' })
+    expect(lookup(dict, 'おせち', 'おせち')?.senses.length).toBeGreaterThan(0)
+    expect(matchAnswer('おせちを作ります', [bag.branches![0]!.accept[0]!])).toBe(true)
   })
 
   it('a readings:-pinned kanji date takes digits', async () => {

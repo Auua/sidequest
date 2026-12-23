@@ -137,6 +137,7 @@ const CONTRACTIONS: [string, string][] = [
   ['ときます', 'ておきます'], ['どきます', 'でおきます'], ['ときました', 'ておきました'], ['どきました', 'でおきました'],
   ['ときません', 'ておきません'], ['どきません', 'でおきません'], ['ときましょう', 'ておきましょう'], ['どきましょう', 'でおきましょう'],
   ['とこう', 'ておこう'], ['どこう', 'でおこう'],
+  ['とかな', 'ておかな'], ['どかな', 'でおかな'],
   ['なきゃ', 'なければ'], ['なけりゃ', 'なければ'], ['なくちゃ', 'なくては'],
   ['とく', 'ておく'], ['どく', 'でおく'], ['ちゃう', 'てしまう'], ['じゃう', 'でしまう'],
   ['ちゃった', 'てしまった'], ['じゃった', 'でしまった'], ['ちゃいます', 'てしまいます'], ['じゃいます', 'でしまいます'],
@@ -160,7 +161,9 @@ function expandContractions(n: string): string[] {
   // 買わなきゃ／買わなくちゃ at the end: the speaker drops いけない／ならない
   if (/(なきゃ|なけりゃ|なくちゃ)$/.test(n)) {
     const stem = n.replace(/(なきゃ|なけりゃ|なくちゃ)$/, '')
-    for (const end of ['なければ', 'なくては']) for (const tail of DROPPED_AFTER_NAKYA) if (!out.includes(stem + end + tail)) out.push(stem + end + tail)
+    // the stem may hold a contraction too (しとかなきゃ: しとか → しておか)
+    const stems = [stem, ...expandContractions(`${stem}な`).slice(-1).map((x) => x.slice(0, -1))]
+    for (const st of stems) for (const end of ['なければ', 'なくては']) for (const tail of DROPPED_AFTER_NAKYA) if (!out.includes(st + end + tail)) out.push(st + end + tail)
   }
   return out
 }
@@ -437,6 +440,8 @@ export type CounterLimit =
 const KANJI_NUMERALS = /^[〇一二三四五六七八九十百千万]+$/
 /** A date fused into one token by a `readings:` merge (一月一日 いちがつついたち, 十二月二十四日). */
 const FUSED_KANJI_DATE = /^([〇一二三四五六七八九十]+)月([〇一二三四五六七八九十]+)日$/
+/** A clock time (二時十分 にじじゅっぷん) or a duration in hours (四時間 よじかん) fused into one token by a `readings:` merge. */
+const FUSED_KANJI_CLOCK = /^([〇一二三四五六七八九十]+)時(?:([〇一二三四五六七八九十]+)分|(間))$/
 /** A number fused with what follows it into one token (一番, or a `readings:` merge: 二十四日, 七時半, 四十五リットル). */
 const FUSED_KANJI_NUMBER = /^([〇一二三四五六七八九十百千万]+)(\D)(半?)$|^([〇一二三四五六七八九十百千万]+)([゠-ヿ]+)$/
 
@@ -475,6 +480,34 @@ export function withDigitNumerals(tokens: NumeralToken[]): { raw: string; parts:
           { surface: '月', reading: monthRule.reads[0]!, ...(tokens[i]!.pos ? { pos: tokens[i]!.pos } : {}) },
           { surface: String(day), reading: '', limit: dayLimit },
           { surface: '日', reading: dayRule.reads[0]!, ...(tokens[i]!.pos ? { pos: tokens[i]!.pos } : {}) },
+        )
+        converted = true
+        continue
+      }
+    }
+    const clock = run === '' && tokens[i] ? FUSED_KANJI_CLOCK.exec(tokens[i]!.surface) : null
+    if (clock) {
+      const hour = kanjiNumberValue(clock[1]!)
+      const minute = clock[2] === undefined ? undefined : kanjiNumberValue(clock[2])
+      const reading = tokens[i]!.reading
+      const hourRule = COUNTER_RULES['時']!
+      const minRule = COUNTER_RULES['分']!
+      const pos = tokens[i]!.pos ? { pos: tokens[i]!.pos } : {}
+      const hourForms = hour === undefined ? [] : counterForms(hourRule, hour, false).filter((f) => reading.startsWith(f.reading))
+      // 二時十分: the hour's and the minute's own readings; 四時間: the hour's reading and かん
+      const rest = hourForms[0] ? reading.slice(hourForms[0].reading.length) : ''
+      if (hourForms.length && clock[3] && rest === 'かん') {
+        parts.push({ surface: String(hour), reading: '', limit: { keepCounter: true } }, { surface: '時', reading: hourRule.reads[0]!, ...pos }, { surface: '間', reading: 'かん' })
+        converted = true
+        continue
+      }
+      const minForms = minute === undefined ? [] : counterForms(minRule, minute, false).filter((f) => f.reading === rest)
+      if (hourForms.length && minForms.length) {
+        parts.push(
+          { surface: String(hour), reading: '', limit: { keepCounter: true } },
+          { surface: '時', reading: hourRule.reads[0]!, ...pos },
+          { surface: String(minute), reading: '', limit: { keepCounter: true } },
+          { surface: '分', reading: minRule.reads[0]!, ...pos },
         )
         converted = true
         continue

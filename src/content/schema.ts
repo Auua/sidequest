@@ -223,9 +223,22 @@ export const QuestSchema = z.object({
 
 export const TimeOfDay = z.enum(['朝', '昼', '夕方', '夜'])
 
-/** `away`: the quest happens at this place (a places.yaml id); it is started from the station. */
-const QuestSlot = z.object({ quest: z.string().min(1), location: z.string().min(1), time: TimeOfDay, away: placeId.optional() }).strict()
-const ReviewSlot = z.object({ review: z.literal(true), location: z.string().min(1), time: TimeOfDay }).strict()
+/** A slot runs only when this holds: the flag equals `equals`, or differs from `notEquals` (an unset flag passes `notEquals` only). */
+export const SlotCondition = z
+  .object({ flag: z.string().min(1), equals: flagValue.optional(), notEquals: flagValue.optional() })
+  .strict()
+  .refine((c) => (c.equals === undefined) !== (c.notEquals === undefined), 'give exactly one of equals, notEquals')
+export type SlotConditionSource = z.infer<typeof SlotCondition>
+
+/**
+ * `away`: the quest happens at this place (a places.yaml id). `location: station` starts it from the station door;
+ * `location: away` is a no-walk slot, started from the HUD's 続ける button (a review slot may omit `away`: it shows
+ * the previous away slot's backdrop). `if`: skip the slot unless the story flag condition holds.
+ */
+const QuestSlot = z
+  .object({ quest: z.string().min(1), location: z.string().min(1), time: TimeOfDay, away: placeId.optional(), if: SlotCondition.optional() })
+  .strict()
+const ReviewSlot = z.object({ review: z.literal(true), location: z.string().min(1), time: TimeOfDay, away: placeId.optional() }).strict()
 
 const isRealDate = (s: string): boolean => {
   const d = new Date(`${s}T00:00:00Z`)
@@ -247,8 +260,14 @@ export const DaySchema = z.object({
     .min(1)
     .superRefine((slots, ctx) => {
       slots.forEach((s, i) => {
-        if ('away' in s && s.away !== undefined && s.location !== 'station') {
-          ctx.addIssue({ code: 'custom', path: [i, 'location'], message: `an away slot must have location: station (got "${s.location}")` })
+        if ('away' in s && s.away !== undefined && s.location !== 'station' && s.location !== 'away') {
+          ctx.addIssue({ code: 'custom', path: [i, 'location'], message: `an away slot must have location: station or away (got "${s.location}")` })
+        }
+        if ('quest' in s && s.location === 'away' && s.away === undefined) {
+          ctx.addIssue({ code: 'custom', path: [i, 'away'], message: 'a quest slot with location: away needs an away place' })
+        }
+        if ('review' in s && s.away !== undefined && s.location !== 'away') {
+          ctx.addIssue({ code: 'custom', path: [i, 'location'], message: `a review slot with an away place must have location: away (got "${s.location}")` })
         }
       })
     }),

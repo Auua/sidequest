@@ -4,7 +4,7 @@ import { loadCharacters, loadDay, loadGrammar, loadGrammarDict, loadNews, loadPl
 import { buildVaultExport, vaultExportFileName } from './save/vaultExport'
 import { profileParts, type CharactersSource, type Profile } from './content/schema'
 import { QuestRunner, type RunnerEvent } from './engine/runner'
-import { commitQuestResult, endDay, nextSlot, startSandbox, type StoryState } from './engine/story'
+import { commitQuestResult, endDay, isNoWalk, nextSlot, slotPlace, startSandbox, type Slot, type StoryState } from './engine/story'
 import { devClock } from './dev/clock'
 import { bus } from './game/bus'
 import { defaultSave, loadSave, StorageUnavailableError, writeSave, type SaveData, type Settings } from './save/storage'
@@ -44,6 +44,8 @@ export class App {
   private hud: Hud | undefined
   private review: ReviewScreen | undefined
   private busy = false
+  /** A no-walk slot is next: its backdrop is up and the town ignores the keys until 続ける starts it. */
+  private noWalk = false
   /** IndexedDB is unavailable: play on in memory, never write. */
   private memoryOnly = false
   private writes: Promise<void> = Promise.resolve()
@@ -84,6 +86,7 @@ export class App {
       onOpen: () => bus.emit('ui-open'),
       onClose: () => {
         bus.emit('ui-close')
+        if (this.noWalk) bus.emit('ui-open')
         this.refocus()
       },
       onSettings: (patch) => {
@@ -93,6 +96,11 @@ export class App {
       onProfile: (c) => this.applyProfile(c),
       onNews: () =>
         void this.openNews().catch((e: unknown) => {
+          console.error(e)
+          this.hud?.notify(LOAD_FAILED, 'alert')
+        }),
+      onContinue: () =>
+        void this.handleContinue().catch((e: unknown) => {
           console.error(e)
           this.hud?.notify(LOAD_FAILED, 'alert')
         }),
@@ -128,7 +136,20 @@ export class App {
     const profile = this.settings.profile
     if (this.busy || this.hud?.isOpen || !profile) return
     const slot = nextSlot(this.story, this.day, profile)
-    if (!slot || slot.location !== location) return
+    if (!slot || isNoWalk(slot) || slot.location !== location) return
+    await this.runSlot(slot, profile)
+  }
+
+  /** The 続ける button: starts the next slot when it is a no-walk one. */
+  async handleContinue(): Promise<void> {
+    const profile = this.settings.profile
+    if (this.busy || this.hud?.isOpen || !profile) return
+    const slot = nextSlot(this.story, this.day, profile)
+    if (!slot || !isNoWalk(slot)) return
+    await this.runSlot(slot, profile)
+  }
+
+  private async runSlot(slot: Slot, profile: Profile): Promise<void> {
     await this.withUi(async () => {
       if ('review' in slot) {
         // Each grade is saved at once: closing the tab mid-review must not lose the cards already graded.
@@ -372,6 +393,7 @@ export class App {
 
   private async withUi(fn: () => Promise<void>): Promise<void> {
     this.busy = true
+    this.hud?.setContinue(false)
     bus.emit('ui-open')
     try {
       await fn()
@@ -379,6 +401,7 @@ export class App {
       this.busy = false
       this.refresh()
       bus.emit('ui-close')
+      if (this.noWalk) bus.emit('ui-open')
       this.refocus()
     }
   }
@@ -386,9 +409,20 @@ export class App {
   private refresh(): void {
     const profile = this.settings.profile
     const slot = profile ? nextSlot(this.story, this.day, profile) : null
-    this.setStatus(slot?.time)
+    const noWalk = !this.busy && slot !== null && this.day !== null && isNoWalk(slot)
+    this.noWalk = noWalk
+    this.hud?.setContinue(noWalk)
+    if (noWalk && slot && this.day) {
+      // the place of the next no-walk scene is already up, so the 続ける button starts a scene the player can see
+      const place = slotPlace(this.day, slot)
+      showBackdrop(this.els.ui, place ?? null)
+      this.setStatus(slot.time, place ? { place, time: slot.time, day: this.story.day, weekday: this.day.weekday } : undefined)
+    } else {
+      if (!this.busy) showBackdrop(this.els.ui, null)
+      this.setStatus(slot?.time)
+    }
     this.hud?.setNews(this.news !== null && profile !== null, this.save.news?.[String(this.story.day)]?.read ?? false)
-    bus.emit('markers', { active: slot && !this.busy ? slot.location : null })
+    bus.emit('markers', { active: slot && !this.busy && !noWalk ? slot.location : null })
   }
 
   /** HUD status line; `away` is the place id of a running away quest. */
@@ -418,7 +452,7 @@ export class App {
   }
 
   private readonly onTownReady = (): void => {
-    if (this.busy || this.hud?.isOpen) bus.emit('ui-open')
+    if (this.busy || this.hud?.isOpen || this.noWalk) bus.emit('ui-open')
     this.refresh()
   }
 }

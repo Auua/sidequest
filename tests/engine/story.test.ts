@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { newStory, nextSlot, completeQuest, endDay, startSandbox, commitQuestResult } from '../../src/engine/story'
+import { newStory, nextSlot, slotPlace, completeQuest, endDay, startSandbox, commitQuestResult } from '../../src/engine/story'
 import type { CompiledDay } from '../../src/content/compiled'
 
 const day = {
@@ -27,6 +27,34 @@ describe('story', () => {
   it('skips quest slots excluding the profile', () => {
     const s = completeQuest(newStory(), 'q1')
     expect(id(nextSlot(s, day, 'm-m'))).toBe('q3')
+  })
+  it('a slot if skips the slot unless the flag condition holds (unset: equals fails, notEquals passes)', () => {
+    const d = {
+      slots: [
+        { quest: 'a', location: 'away', away: 'jikka', time: '朝', profiles: ['f-m'], if: { flag: 'return_day', notEquals: 28 } },
+        { quest: 'b', location: 'away', away: 'jikka', time: '昼', profiles: ['f-m'], if: { flag: 'return_day', equals: 28 } },
+        { review: true, location: 'home', time: '夜' },
+      ],
+    } as unknown as CompiledDay
+    const flags = (f: Record<string, number>) => ({ ...newStory(), flags: f })
+    expect(id(nextSlot(newStory(), d, 'f-m'))).toBe('a')
+    expect(id(nextSlot(flags({ return_day: 29 }), d, 'f-m'))).toBe('a')
+    expect(id(nextSlot(flags({ return_day: 28 }), d, 'f-m'))).toBe('b')
+    expect(id(nextSlot(completeQuest(newStory(), 'a'), d, 'f-m'))).toBe('#review')
+    expect(nextSlot(completeQuest(flags({ return_day: 28 }), 'b'), d, 'f-m')).toMatchObject({ review: true })
+  })
+  it('slotPlace: a review takes the closest earlier away place', () => {
+    const d = {
+      slots: [
+        { quest: 'a', location: 'away', away: 'jikka', time: '朝', profiles: ['f-m'] },
+        { quest: 'b', location: 'away', away: 'shrine', time: '昼', profiles: ['f-m'] },
+        { review: true, location: 'away', time: '夜' },
+        { review: true, location: 'away', away: 'jikka', time: '夜' },
+      ],
+    } as unknown as CompiledDay
+    expect(slotPlace(d, d.slots[2]!)).toBe('shrine')
+    expect(slotPlace(d, d.slots[3]!)).toBe('jikka')
+    expect(slotPlace(d, d.slots[0]!)).toBe('jikka')
   })
   it('null day gives null', () => {
     expect(nextSlot(newStory(), null, 'f-m')).toBeNull()

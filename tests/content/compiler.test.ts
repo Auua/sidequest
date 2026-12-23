@@ -1,6 +1,6 @@
 import { beforeAll, describe, expect, it } from 'vitest'
-import { compileQuest } from '../../src/content/compiler'
-import { parseQuestYaml } from '../../src/content/schema'
+import { compileDay, compileQuest } from '../../src/content/compiler'
+import { parseDayYaml, parseQuestYaml } from '../../src/content/schema'
 import { compileFixture, compileFixtureResult, fixtureCtx, fixtureDictWithout, readFixture } from '../helpers/compile'
 
 const valid = readFixture('valid')
@@ -130,5 +130,13 @@ describe('profiles share compiled texts', () => {
       expect(unusedPin(fm)).toBe(false)
       expect(unusedPin(mm)).toBe(true)
     }
+  })
+})
+
+describe('compileDay', () => {
+  it('keeps a slot if and the no-walk location in the compiled day', () => {
+    const day = parseDayYaml('day: 30\ntitle: x\nslots:\n  - { quest: a, location: away, time: 朝, away: jikka, if: { flag: return_day, notEquals: 28 } }\n  - { review: true, location: away, time: 夜 }\n')
+    const compiled = compileDay(day, new Map([['a', ['f-m']]]))
+    expect(compiled.slots[0]).toMatchObject({ quest: 'a', location: 'away', away: 'jikka', if: { flag: 'return_day', notEquals: 28 }, profiles: ['f-m'] })
   })
 })

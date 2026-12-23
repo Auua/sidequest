@@ -186,6 +186,14 @@ describe('matchAnswer final particles and contractions', () => {
     expect(matchAnswer('買わなきゃ', [a('買わない')])).toBe(false)
     expect(matchAnswer('じゃあ行く', [a('ではあ行く')])).toBe(false)
   })
+  it('expands しとかない／しとかなきゃ (negative とく)', () => {
+    expect(matchAnswer('今のうちにしとかない', [a('今のうちにしておかない')])).toBe(true)
+    expect(matchAnswer('しとかなきゃ', [a('しておかなければ')])).toBe(true)
+    expect(matchAnswer('しとかなきゃ', [a('しておかなければいけない')])).toBe(true)
+    expect(matchAnswer('しとかなきゃ', [a('しておかなければならない')])).toBe(true)
+    expect(matchAnswer('読んどかなきゃ', [a('読んでおかなければ')])).toBe(true)
+    expect(matchAnswer('しとかない', [a('しておく')])).toBe(false)
+  })
   it('expands ちゃって／じゃって', () => {
     expect(matchAnswer('消しちゃっても', [a('消してしまっても')])).toBe(true)
     expect(matchAnswer('飲んじゃって', [a('飲んでしまって')])).toBe(true)
