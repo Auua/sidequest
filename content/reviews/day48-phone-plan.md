@@ -11,3 +11,7 @@ Written by the implementer (Claude, Opus, agent F), 2026-12-23. No Gemini in Bui
 - Probe (real JMdict, /tmp/sidequest-day48-phone-plan, f-m): 105/105 as intended after one round (added 安いプランに変えたいです, 料金プランの相談です, particle-less プラン変えたい…, いや、 before the declines). Rejected on purpose: はい, こんにちは, スマホを買いたいです, 解約したいです, プランです (say_why); はい, たっぷりプランにします, 今のままでいいです, お願いします, どちらでもいいです (pick); はい, いいです, はい、結構です, 考えます (insure).
 - validate warnings kept: number + ギガ tokens and merged prices (not taught), Wi-Fi, せる (お待たせ), お気 (お気をつけて).
 - Length: 25 nodes; 21 teach words, all 21 on every path.
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Set `review: ai-checked`.

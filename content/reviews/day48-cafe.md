@@ -11,3 +11,8 @@ Written by the implementer (Claude, Opus, agent F), 2026-12-23. No Gemini in Bui
 - Probe (real JMdict, /tmp/sidequest-day48-cafe, f-m): 84/84 as intended after one round (added the prefix 電話で話したし、もう). Rejected on purpose: はい, ありがとう, 水, ビール, 何でもいい, ケーキ (order); うん, はい, 許さない, そうだね, ごめん (forgive_q); うん, はい, 行かない, 寒いから嫌だ (onsen_q).
 - validate warnings kept: ハルト, せる／させる, 手伝える／会える.
 - Length: 26 nodes (incl. end); 18 teach words, all 18 on every path (talk_light／talk_standard and haruto_yes／haruto_soon share their words).
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Set `review: ai-checked`.
+Checked: ハルト wears the day-20 gloves; the cafe lines haruto_work and haruto_monday must match day46-make-up (a senior left at New Year, he took over).

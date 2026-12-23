@@ -11,3 +11,7 @@ Written by the implementer (Claude, Opus, agent F), 2026-12-23. No Gemini in Bui
 - Probe (real JMdict, /tmp/sidequest-day48-grandma-video, f-m): 94/94 as intended after one round (added 大きなクマみたい, particle-less 赤いボタン押して). Rejected on purpose: はい, まだまだだね, 下手だね, ありがとう (praise_q); はい, うん, 暑いね, 犬みたい (garden_q); はい, うん, 来ないで, わかった (spring_q); はい, 青いボタンを押して, 電源を切って, 切って (hangup_q).
 - validate warnings kept: せる (近づけすぎ／させて split by kuromoji).
 - Length: 21 nodes (incl. end); 17 teach words, all on every path.
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Set `review: ai-checked`.
