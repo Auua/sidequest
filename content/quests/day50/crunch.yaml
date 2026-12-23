@@ -1,0 +1,401 @@
+# Day 50, 昼 at the office (Monday 18 January 2027). All profiles. Story ruling 1 (the crunch): 森課長 wants to see a
+#   working demo of the booking screen on Wednesday 20 January, a week earlier than the team planned (before 大川商事's
+#   March launch planning); 部長 agreed. The 納品 stays Friday 26 February. She asks 部長 to let her leave on time on
+#   Friday 22 January (f-m: she and ハルト have plans for the weekend, place not yet decided; other profiles: she is going
+#   away alone for the weekend). To 部長 she says only 週末に予定があって on every profile.
+# Canon before today: day 38 kickoff (納品 二月二十六日（金）, January 要望・画面の設計, early February 開発, mid-February
+#   テスト); day 39 森課長 wants it ready for the new-product launch in March; day 47 部長 asked 鈴木さん to think up the
+#   test items for the booking screens by this morning's 朝会 (he presented them today); 定時 is 六時 (day 24); the 朝会
+#   ends in 十五分 (day 37).
+# Flow: open (the morning 朝会: 鈴木さん's test items) → gather (after lunch 部長 calls the three of them) → buchou_news
+#   (森課長 phoned: a demo on Wednesday, a week early; 部長 agreed) → tanaka_shock (あと二日; 今週は残業しなくちゃ) →
+#   react (choice, etiquette: どうして断らなかったんですか questions 部長's decision in front of the team → react_again) →
+#   buchou_scope (the demo needn't be everything: book, then the confirmation mail; 納品 stays 二月二十六日) → suzuki_worry
+#   (テストの項目も、今日中にまとめなきゃ) → team_q (typed, なきゃ／なければ: 今週は残業しなきゃ／頑張らなきゃ; a reassuring
+#   大丈夫です、間に合いますよ branches to team_calm) → suzuki_ok → afternoon (work; the weekend plan: variant f-m) →
+#   decide (choice: ask now at his desk / wait until his phone call ends; both fine) → buchou_desk → ask (typed target
+#   金曜日は定時で帰らせていただけないでしょうか; a permission question 帰ってもいいですか branches to ask_plain, where 部長
+#   echoes 帰らせてほしい) → buchou_why → reason (choice, both fine, all profiles: 週末に予定があって…) → buchou_ok
+#   (水曜日のデモが終われば…その代わり、今週は頼むよ) → thanks (choice, both fine) → tanaka_joke (私も金曜日は早く帰らせて
+#   もらえませんか) → buchou_laugh → close (今週は残業しなくちゃ。でも、金曜日までがんばろう) → end.
+# Grammar (coverage map rows for day 50, status new; notes created here):
+#   g-sasete-moraemasen-ka (vault "させてもらえませんか family (kausatiivinen kohtelias pyynto)"): afternoon (帰らせて
+#     もらえないか), ask_plain, tanaka_joke; the player types it in ask.
+#   g-nakucha-nakya (vault "～なくちゃ・～なきゃ (puhekielinen pakko)"): tanaka_shock, suzuki_worry, close; the player types
+#     it in team_q (なきゃ／なくちゃ input matches the なければ／なくては accepts).
+#   Review: g-te-moraemasen-ka (polite requests) only in hints.
+# Registers: 部長 casual and kind to his team; 田中先輩 casual to her, polite to 部長; 鈴木さん polite; the player
+#   です／ます to 部長, polite but light to 鈴木さん.
+# Etiquette point: questioning the boss's decision in front of the whole team (どうして断らなかったんですか) can sound like
+#   blame; many people accept it first and raise worries later, one-on-one (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 50 crunch").
+id: day50-crunch
+title: デモが早まった
+review: unreviewed
+start: open
+readings:
+  一月十八日: いちがつじゅうはちにち
+  二月二十六日: にがつにじゅうろくにち
+  森: もり
+  山本: やまもと
+  鈴木: すずき
+  田中: たなか
+  大川商事: おおかわしょうじ
+  朝会: ちょうかい
+  定時: ていじ
+  納品: のうひん
+  一週間: いっしゅうかん
+  二日: ふつか
+  六時: ろくじ
+  今日中: きょうじゅう
+  気になる: きになる   # merged set phrase (teach word)
+senses:
+  デモ: { id: 1084000, sense: 2 }        # 予約画面のデモ: "(giving a) demo; presentation"
+  引き受ける: { id: 1601520, sense: 1 }   # 森課長の頼みを引き受ける: "to take on; to accept"
+  代わり: { id: 1590770, sense: 3 }      # その代わり: "compensation; exchange; (in) return"
+nodes:
+  open:
+    type: line
+    text: 一月十八日、月曜日。今朝の朝会で、鈴木さんが予約画面のテストの項目を発表した。金曜日に部長に頼まれていたものだ。少し緊張していたけれど、分かりやすかった。
+    source: authored
+    hints:
+      ja: 月曜日の朝の会で、鈴木さんがテストのリストをみんなに見せて、説明しました。
+      note: 「発表する」＝考えたことや決まったことを、みんなの前で話す。「項目」＝リストの一つ一つ。「緊張する」＝心配で、体や気持ちがかたくなる。
+      en: Monday, 18 January. At this morning's meeting, Suzuki-san presented the test items for the booking screens, the ones the department head asked him for on Friday. He was a little nervous, but it was easy to follow.
+    teach: { words: [発表, 項目, 緊張] }
+    next: gather
+
+  gather:
+    type: line
+    text: お昼休みのあと、部長が電話を切って、私と田中先輩と鈴木さんを席の近くに集めた。いつもより、少し難しい顔をしている。
+    source: authored
+    hints:
+      ja: 昼ご飯のあと、部長は電話で話していました。そのあと、三人を呼びました。
+      note: 「集める」＝人や物を、一つの所に来させる。「難しい顔」＝困ったような、真面目な顔。
+      en: After lunch, the department head hung up the phone and called Tanaka-san, Suzuki-san and me over to his desk. He looks a little more serious than usual.
+    teach: { words: [集める] }
+    next: buchou_news
+
+  buchou_news:
+    type: line
+    speaker: yamamoto
+    text: 今、大川商事の森課長から電話があってね。予約画面のデモを、水曜日に見たいそうだ。三月の新商品の発表の準備を始める前に、動くものを見ておきたいって。予定より一週間早いけど、引き受けたよ。
+    source: authored
+    hints:
+      ja: 大川商事の森課長は、水曜日に予約画面を見たいです。予定より一週間早いですが、部長は「はい」と言いました。
+      note: 「デモ」＝作ったものを動かして見せること。「〜そうだ」＝人から聞いたことを伝える。「引き受ける」＝頼まれた仕事を、「やります」と受ける。
+      en: I just had a call from Mori-kachō at Ōkawa Shōji. He'd like to see a demo of the booking screens on Wednesday. He wants to see something that works before they start preparing for their new-product launch in March. It's a week earlier than we planned, but I said yes.
+    teach: { words: [デモ, 予定, 引き受ける] }
+    next: tanaka_shock
+
+  tanaka_shock:
+    type: line
+    speaker: tanaka
+    text: 水曜日って、あさってじゃないですか！ あと二日しかない……。今週は残業しなくちゃ。
+    source: authored
+    hints:
+      ja: 田中先輩はびっくりしています。水曜日まで二日しかないので、今週は遅くまで仕事をしなければなりません。
+      note: 「あさって」＝明日の次の日。「残業」＝決まった時間のあとも、会社で仕事をすること。「しなくちゃ」＝「しなくては（いけない）」の話し言葉。
+      en: Wednesday? That's the day after tomorrow! We've only got two days... We'll have to work overtime this week.
+    teach: { words: [残業], grammar: [g-nakucha-nakya] }
+    next: react
+
+  react:
+    type: choice
+    text: 一週間早くなるなんて、思っていなかった。部長に、何と言おう？
+    source: authored
+    hints:
+      ja: 予定が早くなりました。部長に返事をしましょう。
+      note: 「〜なんて」＝おどろいた気持ちを表す。「早くなる」＝前の日に変わる。
+      en: I never expected it to come a week early. What should I say to the department head?
+    options:
+      - text: 分かりました。できることから、すぐに始めます。
+        en: Understood. I'll start right away with what we can do.
+        next: buchou_scope
+      - text: 水曜日ですね。間に合うように、頑張ります。
+        en: Wednesday, then. I'll do my best to have it ready in time.
+        next: buchou_scope
+      - text: えっ、どうして断らなかったんですか？
+        en: What? Why didn't you say no?
+        next: react_again
+        etiquette:
+          ja: みんなの前で上司の決めたことに「どうして」と聞くと、責めているように聞こえることがあります。まず受けて、心配なことは、あとで一対一で相談する人が多いです。
+          en: Asking your boss "why" about a decision in front of the whole team can sound like blame. Many people accept it first and bring up their worries later, one-on-one.
+
+  react_again:
+    type: choice
+    text: 部長は「まあ、お客さんの大事な発表だからね」と、少し困った顔をした。もう一度、返事をしよう。
+    source: authored
+    hints:
+      ja: 部長は少し困っています。「分かりました」と、前向きに返事をしましょう。
+      note: 「困った顔」＝どうしたらいいか分からない顔。「前向き」＝これからのことを、よく考える気持ち。
+      en: '"Well, it''s an important launch for the client," the department head says, looking a little awkward. I''ll answer again.'
+    options:
+      - text: 分かりました。できることから、すぐに始めます。
+        en: Understood. I'll start right away with what we can do.
+        next: buchou_scope
+      - text: 水曜日ですね。間に合うように、頑張ります。
+        en: Wednesday, then. I'll do my best to have it ready in time.
+        next: buchou_scope
+
+  buchou_scope:
+    type: line
+    speaker: yamamoto
+    text: ありがとう。デモは、全部できていなくてもいいんだ。予約をして、確認のメールが届くところまで見せられれば十分だよ。納品は、二月二十六日のままだから。
+    source: authored
+    hints:
+      ja: 水曜日には、全部できていなくてもいいです。予約をして、メールが来るところまで見せます。最後に渡す日は、二月二十六日で変わりません。
+      note: 「確認のメール」＝予約ができたことを知らせるメール。「十分」＝それで足りる。「納品」＝できたものを、お客さんに渡すこと。「〜のまま」＝変わらない。
+      en: Thanks. The demo doesn't have to be finished. It's enough if we can show booking up to the point where the confirmation mail arrives. The delivery stays on 26 February.
+    teach: { words: [十分, 納品] }
+    next: suzuki_worry
+
+  suzuki_worry:
+    type: line
+    speaker: suzuki
+    text: じゃあ、今朝のテストの項目も、今日中にまとめなきゃ……。デモで動かすところを、先にテストしないと。
+    source: authored
+    hints:
+      ja: 鈴木さんは、テストのリストを今日、まとめなければならないと思っています。
+      note: 「今日中に」＝今日が終わるまでに。「まとめる」＝ばらばらのものを、一つに整理する。「まとめなきゃ」＝「まとめなければ（いけない）」の話し言葉。
+      en: Then I need to sort out this morning's test items today... We have to test the parts we'll show in the demo first.
+    teach: { words: [今日中, まとめる], grammar: [g-nakucha-nakya] }
+    next: team_q
+
+  # The なきゃ／なくちゃ target: 今週は残業しなきゃ／頑張らなきゃ／急がなきゃ. Accepts are in the full forms
+  # (なければ／なくては／ないと…); the engine matches なきゃ／なくちゃ input against them. A reassuring 大丈夫です、
+  # 間に合いますよ is a natural reply too and branches to team_calm. Rejected: はい, そうですね alone, 残業します (no
+  # obligation; plain statement — kept out so the drill shows なきゃ), 帰りたいです.
+  team_q:
+    type: input
+    speaker: suzuki
+    text: '{player}さん、今週は大変になりそうですね……。'
+    source: authored
+    hints:
+      ja: 「今週は残業しなきゃ」「頑張らなきゃ」と言いましょう。
+      note: 「〜なきゃ」＝「〜なければ（いけない）」、「〜なくちゃ」＝「〜なくては（いけない）」の話し言葉。残業します → 残業しなきゃ、頑張ります → 頑張らなきゃ。
+      en: Looks like this week's going to be tough...
+    accept:
+      - 今週は残業しなければいけませんね
+      - prefix: ['', そうですね、, 本当に、, そうですね、今週は, 今週は, 今日から, 今週はみんなで, みんなで, そうですね、みんなで]
+        core: [残業しなければいけませんね, 残業しなければいけません, 残業しなければなりませんね, 残業しなくてはいけませんね, 残業しなくてはいけません,
+          残業しないといけませんね, 残業しないといけません, 残業しなければいけない, 残業しなければ, 残業しなくては,
+          頑張らなければいけませんね, 頑張らなければいけません, 頑張らなくてはいけませんね, 頑張らないといけませんね, 頑張らなければいけない, 頑張らなければ, 頑張らなくては,
+          急がなければいけませんね, 急がなければいけません, 急がなくてはいけませんね, 急がないといけませんね, 急がなければいけない, 急がなければ, 急がなくては]
+    next: suzuki_ok
+    branches:
+      - accept:
+          - prefix: ['', そうですね。でも、, でも、]
+            core: [大丈夫です、間に合いますよ, 大丈夫ですよ、間に合います, 大丈夫、間に合いますよ, 間に合いますよ, きっと間に合いますよ, みんなでやれば間に合いますよ, 大丈夫です、みんなでやれば間に合います]
+        next: team_calm
+
+  team_calm:
+    type: line
+    speaker: suzuki
+    text: はい……。でも、やっぱり今週は残業しなきゃいけないですよね。僕も頑張ります。
+    source: authored
+    hints:
+      ja: 鈴木さんは少し安心しました。でも、今週は遅くまで仕事をすると思っています。
+      note: 「しなきゃいけない」＝「しなければいけない」の話し言葉。「やっぱり」＝思ったとおり。
+      en: Okay... But we'll still have to work overtime this week, won't we. I'll do my best too.
+    teach: { grammar: [g-nakucha-nakya] }
+    next: afternoon
+
+  suzuki_ok:
+    type: line
+    speaker: suzuki
+    text: ですよね。僕も頑張ります！ 分からないことがあったら、すぐ聞きます。
+    source: authored
+    hints:
+      ja: 鈴木さんも、がんばると言っています。分からない時は、すぐに聞きます。
+      note: 「ですよね」＝「そうですよね」。相手の言ったことに賛成する。
+      en: Right. I'll do my best too! If there's anything I don't understand, I'll ask straight away.
+    next: afternoon
+
+  afternoon:
+    type: line
+    text: 席に戻って、画面の作業を始めた。……でも、金曜日のことが気になる。週末は、出かける予定がある。金曜日の夜は、早く帰って準備をしたい。定時で帰らせてもらえないか、部長に聞いてみよう。
+    source: authored
+    hints:
+      ja: 週末に出かけるので、金曜日は六時に帰りたいです。部長にお願いしてみます。
+      note: 「気になる」＝心配で、忘れられない。「定時」＝会社で決まった、仕事が終わる時間（六時）。「帰らせてもらえないか」＝「帰らせてもらえませんか」とお願いできるか（使役＋てもらう）。
+      en: I go back to my desk and start on the screens. ...But Friday is on my mind. I have plans to go away this weekend, and on Friday night I want to get home early and get ready. I'll ask the department head whether he'd let me leave on time.
+    teach: { words: [作業, 気になる, 定時, 準備], grammar: [g-sasete-moraemasen-ka] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 席に戻って、画面の作業を始めた。……でも、金曜日のことが気になる。週末は、ハルトと出かける約束がある。行き先は、まだ決めていないけれど。金曜日の夜は、早く帰って準備をしたい。定時で帰らせてもらえないか、部長に聞いてみよう。
+        hints:
+          ja: 週末はハルトと出かけるので、金曜日は六時に帰りたいです。部長にお願いしてみます。
+          note: 「気になる」＝心配で、忘れられない。「行き先」＝行く所。「定時」＝会社で決まった、仕事が終わる時間（六時）。「帰らせてもらえないか」＝「帰らせてもらえませんか」とお願いできるか（使役＋てもらう）。
+          en: I go back to my desk and start on the screens. ...But Friday is on my mind. Haruto and I have plans to go somewhere this weekend, though we haven't decided where yet. On Friday night I want to get home early and get ready. I'll ask the department head whether he'd let me leave on time.
+        teach: { words: [作業, 気になる, 定時, 準備], grammar: [g-sasete-moraemasen-ka] }
+    next: decide
+
+  # Both options are fine (no slip): two ways of picking the moment.
+  decide:
+    type: choice
+    text: 部長は、席で資料を読んでいる。今、話しかけてもいいかな。
+    source: authored
+    hints:
+      ja: 部長に話しかけるタイミングを選びましょう。
+      note: 「資料」＝仕事で使う書類やデータ。「話しかける」＝こちらから、人に話を始める。
+      en: The department head is reading some documents at his desk. Is it okay to talk to him now?
+    options:
+      - text: 今、聞いてみよう。デモの前に、早く言ったほうがいい。
+        en: I'll ask now. Better to say it early, before the demo.
+        next: buchou_desk
+      - text: 資料を読み終わるまで、少し待とう。
+        en: I'll wait a bit until he's finished reading.
+        next: wait_line
+
+  wait_line:
+    type: line
+    text: 五分ぐらいして、部長が資料を閉じて、お茶を飲んだ。今なら、大丈夫そうだ。
+    source: authored
+    hints:
+      ja: 部長は資料を読み終わりました。今、話しかけましょう。
+      note: 「閉じる」＝開いていたものを閉める。「〜そうだ」＝見て、そう思う。
+      en: After about five minutes, the department head closes the documents and drinks some tea. Now looks like a good time.
+    next: buchou_desk
+
+  buchou_desk:
+    type: line
+    text: 部長の席に行って、「部長、今、少しよろしいでしょうか」と声をかけた。
+    source: authored
+    hints:
+      ja: 部長に「少し話してもいいですか」と、ていねいに聞きました。
+      note: 「よろしいでしょうか」＝「いいですか」のとてもていねいな言い方。「声をかける」＝人に話しかける。
+      en: I go to the department head's desk and say, "Excuse me, do you have a moment?"
+    next: ask
+
+  # The target: 金曜日は定時で帰らせていただけないでしょうか (and the もらえませんか／いただけませんか family, also 上がらせて).
+  # Openers (週末に予定があって、 実は、 申し訳ないんですが、) × the day × time × ending. A permission question (帰ってもいい
+  # ですか／帰りたいんですが) is correct too and branches to ask_plain, where 部長 echoes 帰らせてほしい. Rejected: はい,
+  # 金曜日は定時で帰ります (announcing, not asking), 金曜日は休ませてください (a day off: the scene says leaving on time),
+  # answers without 金曜日 (部長 can't know which day).
+  ask:
+    type: input
+    speaker: yamamoto
+    text: ん？ どうしたの？
+    source: authored
+    hints:
+      ja: 「金曜日は定時で帰らせていただけないでしょうか」と、ていねいにお願いしましょう。
+      note: 自分がしたいことを上の人にお願いする時は、「使役形＋ていただけないでしょうか」（帰る → 帰らせて → 帰らせていただけないでしょうか）。「帰ってもいいですか」より、遠慮した感じになります。
+      en: Hm? What is it?
+    accept:
+      - 金曜日は定時で帰らせていただけないでしょうか
+      - prefix: [金曜日は, 今週の金曜日は, 金曜日だけは, 金曜日, 部長、金曜日は, 部長、今週の金曜日は, 部長、金曜日だけは, 部長、金曜日, 実は、金曜日は, 実は、今週の金曜日は, 実は、金曜日だけは, 実は、金曜日, 部長、実は、金曜日は, 部長、実は、今週の金曜日は, 部長、実は、金曜日だけは, 部長、実は、金曜日, 週末に予定があって、金曜日は, 週末に予定があって、今週の金曜日は, 週末に予定があって、金曜日だけは, 週末に予定があって、金曜日, 週末に予定があるので、金曜日は, 週末に予定があるので、今週の金曜日は, 週末に予定があるので、金曜日だけは, 週末に予定があるので、金曜日, 実は、週末に予定があって、金曜日は, 実は、週末に予定があって、今週の金曜日は, 実は、週末に予定があって、金曜日だけは, 実は、週末に予定があって、金曜日, 実は、週末に予定があるので、金曜日は, 実は、週末に予定があるので、今週の金曜日は, 実は、週末に予定があるので、金曜日だけは, 実は、週末に予定があるので、金曜日, 週末にちょっと予定があって、金曜日は, 週末にちょっと予定があって、今週の金曜日は, 週末にちょっと予定があって、金曜日だけは, 週末にちょっと予定があって、金曜日, 部長、週末に予定があって、金曜日は, 部長、週末に予定があって、今週の金曜日は, 部長、週末に予定があって、金曜日だけは, 部長、週末に予定があって、金曜日, 急で申し訳ないんですが、金曜日は, 急で申し訳ないんですが、今週の金曜日は, 急で申し訳ないんですが、金曜日だけは, 急で申し訳ないんですが、金曜日, 申し訳ないんですが、金曜日は, 申し訳ないんですが、今週の金曜日は, 申し訳ないんですが、金曜日だけは, 申し訳ないんですが、金曜日, 一つお願いがあるんですが、金曜日は, 一つお願いがあるんですが、今週の金曜日は, 一つお願いがあるんですが、金曜日だけは, 一つお願いがあるんですが、金曜日, お願いがあるんですが、金曜日は, お願いがあるんですが、今週の金曜日は, お願いがあるんですが、金曜日だけは, お願いがあるんですが、金曜日]
+        core: [定時で帰らせていただけないでしょうか, 定時で帰らせていただけませんか, 定時で帰らせてもらえないでしょうか, 定時で帰らせてもらえませんか, 定時で帰らせていただきたいんですが, 定時で帰らせていただけますか, 定時で帰らせてもらえますか, 定時で帰らせてください, 定時で上がらせていただけないでしょうか, 定時で上がらせていただけませんか, 定時で上がらせてもらえませんか, 定時に帰らせていただけないでしょうか, 定時に帰らせていただけませんか, 定時に帰らせてもらえないでしょうか, 定時に帰らせてもらえませんか, 定時に帰らせていただきたいんですが, 定時に帰らせていただけますか, 定時に帰らせてもらえますか, 定時に帰らせてください, 定時に上がらせていただけないでしょうか, 定時に上がらせていただけませんか, 定時に上がらせてもらえませんか, 六時に帰らせていただけないでしょうか, 六時に帰らせていただけませんか, 六時に帰らせてもらえないでしょうか, 六時に帰らせてもらえませんか, 六時に帰らせていただきたいんですが, 六時に帰らせていただけますか, 六時に帰らせてもらえますか, 六時に帰らせてください, 六時に上がらせていただけないでしょうか, 六時に上がらせていただけませんか, 六時に上がらせてもらえませんか, 早めに帰らせていただけないでしょうか, 早めに帰らせていただけませんか, 早めに帰らせてもらえないでしょうか, 早めに帰らせてもらえませんか, 早めに帰らせていただきたいんですが, 早めに帰らせていただけますか, 早めに帰らせてもらえますか, 早めに帰らせてください, 早めに上がらせていただけないでしょうか, 早めに上がらせていただけませんか, 早めに上がらせてもらえませんか]
+    next: buchou_why
+    branches:
+      - accept:
+          - prefix: [金曜日は, 今週の金曜日は, 金曜日だけは, 金曜日, 部長、金曜日は, 部長、今週の金曜日は, 部長、金曜日だけは, 部長、金曜日, 実は、金曜日は, 実は、今週の金曜日は, 実は、金曜日だけは, 実は、金曜日, 部長、実は、金曜日は, 部長、実は、今週の金曜日は, 部長、実は、金曜日だけは, 部長、実は、金曜日, 週末に予定があって、金曜日は, 週末に予定があって、今週の金曜日は, 週末に予定があって、金曜日だけは, 週末に予定があって、金曜日, 週末に予定があるので、金曜日は, 週末に予定があるので、今週の金曜日は, 週末に予定があるので、金曜日だけは, 週末に予定があるので、金曜日, 実は、週末に予定があって、金曜日は, 実は、週末に予定があって、今週の金曜日は, 実は、週末に予定があって、金曜日だけは, 実は、週末に予定があって、金曜日, 実は、週末に予定があるので、金曜日は, 実は、週末に予定があるので、今週の金曜日は, 実は、週末に予定があるので、金曜日だけは, 実は、週末に予定があるので、金曜日, 週末にちょっと予定があって、金曜日は, 週末にちょっと予定があって、今週の金曜日は, 週末にちょっと予定があって、金曜日だけは, 週末にちょっと予定があって、金曜日, 部長、週末に予定があって、金曜日は, 部長、週末に予定があって、今週の金曜日は, 部長、週末に予定があって、金曜日だけは, 部長、週末に予定があって、金曜日, 急で申し訳ないんですが、金曜日は, 急で申し訳ないんですが、今週の金曜日は, 急で申し訳ないんですが、金曜日だけは, 急で申し訳ないんですが、金曜日, 申し訳ないんですが、金曜日は, 申し訳ないんですが、今週の金曜日は, 申し訳ないんですが、金曜日だけは, 申し訳ないんですが、金曜日, 一つお願いがあるんですが、金曜日は, 一つお願いがあるんですが、今週の金曜日は, 一つお願いがあるんですが、金曜日だけは, 一つお願いがあるんですが、金曜日, お願いがあるんですが、金曜日は, お願いがあるんですが、今週の金曜日は, お願いがあるんですが、金曜日だけは, お願いがあるんですが、金曜日]
+            core: [定時で帰ってもいいですか, 定時で帰ってもよろしいでしょうか, 定時で帰ってもいいでしょうか, 定時で帰っても大丈夫ですか, 定時で帰りたいんですが, 定時で帰りたいんですけど, 定時で上がってもいいですか, 定時で上がってもよろしいでしょうか, 定時に帰ってもいいですか, 定時に帰ってもよろしいでしょうか, 定時に帰ってもいいでしょうか, 定時に帰っても大丈夫ですか, 定時に帰りたいんですが, 定時に帰りたいんですけど, 定時に上がってもいいですか, 定時に上がってもよろしいでしょうか, 六時に帰ってもいいですか, 六時に帰ってもよろしいでしょうか, 六時に帰ってもいいでしょうか, 六時に帰っても大丈夫ですか, 六時に帰りたいんですが, 六時に帰りたいんですけど, 六時に上がってもいいですか, 六時に上がってもよろしいでしょうか, 早めに帰ってもいいですか, 早めに帰ってもよろしいでしょうか, 早めに帰ってもいいでしょうか, 早めに帰っても大丈夫ですか, 早めに帰りたいんですが, 早めに帰りたいんですけど, 早めに上がってもいいですか, 早めに上がってもよろしいでしょうか]
+        next: ask_plain
+
+  ask_plain:
+    type: line
+    speaker: yamamoto
+    text: ああ、金曜日は定時で帰らせてほしい、ということだね。
+    source: authored
+    hints:
+      ja: 部長は、「金曜日は六時に帰りたい」ということが分かりました。
+      note: 「帰らせてほしい」＝私が帰ることを許してほしい（使役＋てほしい）。上の人には「帰らせていただけないでしょうか」と言うと、もっとていねいです。
+      en: Ah, so you'd like me to let you leave on time on Friday.
+    teach: { grammar: [g-sasete-moraemasen-ka] }
+    next: buchou_why
+
+  buchou_why:
+    type: line
+    speaker: yamamoto
+    text: 金曜日か。デモのあとだね。何か予定があるの？
+    source: authored
+    hints:
+      ja: 部長は、金曜日に何があるか聞いています。
+      note: 「デモのあと」＝水曜日のデモが終わったあと。「予定」＝する、と決めていること。
+      en: Friday, hm. That's after the demo. Got something planned?
+    next: reason
+
+  # Both replies are fine on every profile (the weekend plan stays private: story ruling 1).
+  reason:
+    type: choice
+    text: 週末の予定を、どこまで話そう。
+    source: authored
+    hints:
+      ja: 部長に、理由を簡単に話しましょう。くわしく話さなくても大丈夫です。
+      note: 「どこまで」＝どのぐらいくわしく。
+      en: How much should I say about my weekend plans?
+    options:
+      - text: はい、週末に予定があって、金曜日の夜に準備をしたいんです。
+        en: Yes, I have plans this weekend, and I'd like to get ready on Friday night.
+        next: buchou_ok
+      - text: 週末に、ちょっと出かける予定があるんです。
+        en: I'm going away for the weekend.
+        next: buchou_ok
+
+  buchou_ok:
+    type: line
+    speaker: yamamoto
+    text: いいよ。水曜日のデモが終われば、少し落ち着くだろうから。金曜日は定時で帰っていい。その代わり、今週の前半は頼むよ。
+    source: authored
+    hints:
+      ja: 部長は「いいよ」と言いました。デモのあとは、少し忙しくなくなります。でも、月曜日から水曜日までは、がんばってほしいです。
+      note: 「落ち着く」＝忙しさなどが終わって、静かになる。「その代わり」＝その分、別のことをする。「前半」＝前の半分。
+      en: Sure. Once Wednesday's demo is over, things should calm down a bit. You can leave on time on Friday. In return, I'm counting on you for the first half of the week.
+    teach: { words: [落ち着く, 代わり, 前半] }
+    next: thanks
+
+  # Both replies are fine (no slip).
+  thanks:
+    type: choice
+    text: よかった。お礼を言おう。
+    source: authored
+    hints:
+      ja: 部長に、ていねいにお礼を言いましょう。
+      note: 「お礼」＝「ありがとう」の気持ちを言うこと。
+      en: Good. I'll thank him.
+    options:
+      - text: ありがとうございます。デモまで、精一杯頑張ります。
+        en: Thank you. I'll give it everything until the demo.
+        next: tanaka_joke
+      - text: 助かります。水曜日まで、よろしくお願いします。
+        en: That's a big help. I'm in your hands until Wednesday.
+        next: tanaka_joke
+
+  tanaka_joke:
+    type: line
+    speaker: tanaka
+    text: いいなあ。部長、私も金曜日は早く帰らせてもらえませんか？ ……なんて、冗談です。デモ、がんばろうね。
+    source: authored
+    hints:
+      ja: 田中先輩も「金曜日は早く帰りたい」と言いましたが、本当ではありません。冗談です。
+      note: 「帰らせてもらえませんか」＝私が帰ることを、許してもらえませんか（使役＋てもらえませんか）。「冗談」＝本当ではない、笑わせるための話。
+      en: Lucky you. Department head, could I leave early on Friday too? ...Just kidding. Let's nail the demo.
+    teach: { words: [冗談], grammar: [g-sasete-moraemasen-ka] }
+    next: buchou_laugh
+
+  buchou_laugh:
+    type: line
+    speaker: yamamoto
+    text: 田中さんも、デモがうまくいったら考えるよ。
+    source: authored
+    hints:
+      ja: 部長は笑って、「デモがよかったら、田中さんのことも考える」と言いました。
+      note: 「うまくいく」＝よくできる、成功する。
+      en: If the demo goes well, I'll think about it for you too, Tanaka-san.
+    next: close
+
+  close:
+    type: line
+    text: 席に戻ると、もう二時だった。水曜日まで、あと二日。今週は残業しなくちゃ。でも、金曜日までがんばろう。
+    source: authored
+    hints:
+      ja: もう午後二時です。水曜日のデモまで時間がありません。遅くまで仕事をしますが、金曜日までがんばります。
+      note: 「しなくちゃ」＝「しなくては（いけない）」の話し言葉。ひとりごとでよく使う。
+      en: Back at my desk, it's already two o'clock. Two days until Wednesday. I'll have to work overtime this week. But I'll keep going until Friday.
+    teach: { grammar: [g-nakucha-nakya] }
+    next: done
+
+  done:
+    type: end
