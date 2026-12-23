@@ -1,0 +1,431 @@
+# Day 55, 朝 (Saturday 23 January 2027): the trip to 雪野温泉 (plan ruling 2). Station away slot (`away: express`).
+# All profiles: alone on most, with ハルト on f-m (`variants: when: { player: female, partner: male }` on every node
+#   where he is present; he speaks casually, as in day48-cafe). No flags read or set.
+# Canon before today: ruling 2 (雪野温泉, about two hours: 特急 from the town station, one transfer at 北川駅; ryokan
+#   旅館「やまゆり」, check-in from 十五時); f-m: they meet at the station at 八時 (day-54 LINE); day30-shinkansen (号車,
+#   窓側, 棚, トンネルに入る, 駅を出る; her mother's LINE habits); day35-goodbye (母 teased her about "the person on the
+#   phone on New Year's night": the f-m variant of mama_reply echoes it).
+# New canon: the 八時半 特急 (指定席, 三号車, 十二番, window seat; f-m: ハルト gives her the window), a man sat in her seat
+#   by mistake (he had 十三番); the 車掌さん checked tickets and told her the 雪野線 leaves 北川駅's 四番線 at 十時ちょうど
+#   (fifteen minutes to change); 母 phoned on the train (no urgent errand): she took it in the デッキ or LINEd back; arrived
+#   北川 九時四十五分; the 雪野線 is a two-car train with push-button doors; 十時 北川駅を出た, through snowy rice fields,
+#   over a small bridge, a long tunnel, then deep snow (about a metre on roofs); she sent 母 a photo of the snow;
+#   arrived 雪野駅 十時四十分 (the smell of the hot springs).
+# Flow: platform → ticket → board → seat_q (typed: そこは私の席だと思うんですが…) → seat_ok → luggage → depart (町の中を
+#   走って、川を渡った) → conductor (tatoeba: 切符を拝見いたします。) → ask_transfer (typed: 雪野線は何番線ですか) →
+#   transfer_answer → phone (choice; etiquette: talking in the seat) → phone_again → deck_call | line_later → kitagawa
+#   (特急を降りて) → local (push-button doors) → local_depart (北川駅を出た。田んぼの中を走って、橋を渡る) → tunnel
+#   (トンネルを抜けると) → photo → mama_where (typed: 雪の中を走ってる) → mama_reply → arrive → end.
+# Grammar: new target g-wo-tsuuka (depart, local_depart, tunnel, mama_where and its typed answer). Review:
+#   g-ni-noru-wo-oriru (kitagawa: 特急を降りて; local_depart: 北川駅を出た).
+# Etiquette point: on Japanese trains many people avoid phone calls in the seat and step out to the デッキ (or reply by
+#   message); even quietly, a call carries in a quiet car (hedged: a very short "I'll call back" is common).
+# Typed answers in full forms; the engine strips fillers (すみません、 あの、), a final ね／よ, and expands 走ってる.
+# validate warnings kept: merged times and numbers (八時半, 九時四十五分, 十時四十分, 三号車, 十二番, 十三番, 四番線,
+#   十五分, 二両: pinned readings, not JMdict headwords), place names (北川駅, 雪野線, 雪野駅) and "LINE".
+id: day55-train
+title: 朝・特急で雪野温泉へ
+review: ai-checked
+start: platform
+readings:
+  北川駅: きたがわえき
+  北川: きたがわ
+  雪野駅: ゆきのえき
+  雪野温泉: ゆきのおんせん
+  雪野線: ゆきのせん
+  一人旅: ひとりたび
+  八時半: はちじはん
+  九時四十五分: くじよんじゅうごふん
+  十時四十分: じゅうじよんじゅっぷん
+  十時: じゅうじ
+  三号車: さんごうしゃ
+  十二番: じゅうにばん
+  十三番: じゅうさんばん
+  四番線: よんばんせん
+  番線: ばんせん
+  十五分: じゅうごふん
+  二両: にりょう
+  窓側: まどがわ
+  田んぼ: たんぼ
+  指定席: していせき
+  すげえ: すげえ
+  LINE: らいん
+senses:
+  # すげえ is only in the f-m variants, so validate warns "matches no word" on the other profiles (kept).
+  すげえ: { gloss: "wow, amazing (casual すごい)" }
+  向かう: { id: 1604800, sense: 2 }   # 四番線へ向かう: "to head towards", not "to face"
+  抜ける: { id: 1478200, sense: 8 }   # トンネルを抜ける: "to go through, to pass through"
+  しばらく: { id: 1304420, sense: 2 } # しばらく町の中を走って: "for a while"
+nodes:
+  platform:
+    type: line
+    text: 土曜日の朝、八時。今日は雪野温泉まで一人旅だ。八時半の特急に乗って、北川駅で雪野線に乗り換える。
+    source: authored
+    hints:
+      ja: 今日は土曜日です。一人で雪野温泉へ旅行に行きます。八時半の特急に乗って、北川駅でほかの電車（雪野線）に変えます。
+      note: 「一人旅」＝一人でする旅行。「特急」＝止まる駅が少なくて、速い電車。特急券が要ります。「乗り換える」＝ある電車を降りて、別の電車に乗る。「〜で乗り換える」の「で」は、乗り換える駅です。
+      en: Saturday morning, eight o'clock. Today I'm off to Yukino Onsen on my own. I take the 8:30 limited express and change to the Yukino Line at Kitagawa.
+    teach: { words: [一人旅, 特急, 乗り換える] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 土曜日の朝、八時。改札の前で、ハルトが手を振っている。今日は二人で雪野温泉だ。八時半の特急に乗って、北川駅で雪野線に乗り換える。
+        hints:
+          ja: 今日は土曜日です。駅の改札で、ハルトが待っていて、手を上げています。二人で雪野温泉へ旅行に行きます。八時半の特急に乗って、北川駅でほかの電車（雪野線）に変えます。
+          note: 「手を振る」＝手を左右に動かして、あいさつする。「特急」＝止まる駅が少なくて、速い電車。特急券が要ります。「乗り換える」＝ある電車を降りて、別の電車に乗る。「〜で乗り換える」の「で」は、乗り換える駅です。
+          en: Saturday morning, eight o'clock. Haruto is waving in front of the ticket gates. Today it's the two of us, off to Yukino Onsen. We take the 8:30 limited express and change to the Yukino Line at Kitagawa.
+        teach: { words: [振る, 特急, 乗り換える] }
+    next: ticket
+
+  ticket:
+    type: line
+    text: 切符をもう一度見る。特急の指定席で、三号車の十二番、窓側の席だ。北川駅には九時四十五分に着く。
+    source: authored
+    hints:
+      ja: 切符を確かめます。座る席が決まっている切符です。三号車の十二番で、窓のそばの席です。北川駅に着くのは九時四十五分です。
+      note: 「指定席」＝座る席が決まっている席。反対は「自由席」（空いている席に座る）。「号車」＝電車の車両の番号。「窓側」＝窓のほう。反対は「通路側」。
+      en: I check my ticket again. A reserved seat on the limited express, car 3, seat 12, by the window. We get to Kitagawa at 9:45.
+    teach: { words: [指定席, 窓側] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 切符をもう一度見る。特急の指定席で、三号車の十二番、二人並んだ席だ。北川駅には九時四十五分に着く。
+        hints:
+          ja: 切符を確かめます。座る席が決まっている切符です。三号車の十二番で、二人がとなりに座れる席です。北川駅に着くのは九時四十五分です。
+          note: 「指定席」＝座る席が決まっている席。反対は「自由席」（空いている席に座る）。「号車」＝電車の車両の番号。「並ぶ」＝となりどうしにある。
+          en: I check our tickets again. Reserved seats on the limited express, car 3, row 12, side by side. We get to Kitagawa at 9:45.
+        teach: { words: [指定席, 並ぶ] }
+    next: board
+
+  board:
+    type: line
+    text: 特急がホームに入ってきた。三号車に乗って、十二番の席へ行くと……あれ？ 私の席に、知らない男の人が座っている。
+    source: authored
+    hints:
+      ja: 特急が来ました。三号車に乗って、自分の席に行きました。でも、そこに知らない男の人が座っています。
+      note: 「ホームに入ってくる」＝電車がホームまで来る。「〜と」＝〜したら（その時、気がついたこと）。「あれ？」＝おかしいと思った時の声。
+      en: The limited express pulled in. I got on car 3 and went to seat 12... huh? A man I don't know is sitting in my seat.
+    variants:
+      - when: { player: female, partner: male }
+        text: 特急がホームに入ってきた。三号車に乗って、十二番の席へ行くと……あれ？ 私たちの席に、知らない男の人が座っている。ハルトと顔を見合わせた。
+        hints:
+          ja: 特急が来ました。三号車に乗って、二人の席に行きました。でも、そこに知らない男の人が座っています。ハルトと、目と目を合わせました。
+          note: 「ホームに入ってくる」＝電車がホームまで来る。「〜と」＝〜したら（その時、気がついたこと）。「顔を見合わせる」＝おどろいて、おたがいの顔を見る。
+          en: The limited express pulled in. We got on car 3 and went to row 12... huh? A man we don't know is sitting in our seats. Haruto and I looked at each other.
+        teach: { words: [見合わせる] }
+    next: seat_q
+
+  # She tells the stranger politely that it's her seat; a soft question (席を間違えていませんか) or asking him to check
+  # his ticket works too. A blunt どいてください／私の席です! with no softener is in no list (register with a stranger).
+  seat_q:
+    type: input
+    text: 男の人は、窓の外を見ている。ていねいに声をかけよう。
+    source: authored
+    hints:
+      ja: 知らない人なので、ていねいに言いましょう。「すみません、そこは私の席だと思うんですが」のように、少しやわらかく言うといいです。
+      note: 「〜だと思うんですが」「〜なんですが」＝はっきり言わないで、やわらかく伝える言い方。「席を間違えていませんか」と聞いてもいいです。
+      en: The man is looking out of the window. I'll speak to him politely.
+    accept:
+      - &seat_grid
+        prefix: ['', 失礼ですが、, あのう、すみません、]
+        core: [そこは私の席だと思うんですが, そこ、私の席だと思うんですが, そこは私の席だと思います, そこは私の席なんですが, そこ、私の席なんですが, ここは私の席だと思うんですが, ここ、私の席だと思うんですが, ここは私の席なんですが, ここ、私の席なんですが, 私の席だと思うんですが, 私の席なんですが, 十二番は私の席なんですが, 十二番は私の席だと思うんですが, そこは十二番ですか, 席を間違えていませんか, 席、間違えていませんか, 席をお間違えではないですか, 席をお間違えではないでしょうか, 席をお間違えじゃないですか, 切符を確認していただけますか, 切符を確認してもらえますか, 切符を見ていただけますか, 席の番号を確認していただけますか, そこは私の席ではないでしょうか, 私の席だと思うんですけど, そこ、私の席だと思うんですけど]
+    variants:
+      - when: { player: female, partner: male }
+        accept:
+          - *seat_grid
+          - prefix: ['', 失礼ですが、]
+            core: [そこは私たちの席だと思うんですが, そこ、私たちの席だと思うんですが, そこは私たちの席なんですが, そこ、私たちの席なんですが, ここは私たちの席なんですが, 私たちの席だと思うんですが, 私たちの席なんですが, そこは私たちの席ではないでしょうか, そこは私たちの席だと思います]
+    next: seat_ok
+
+  seat_ok:
+    type: line
+    speaker: 男の人
+    text: えっ？ ……あっ、すみません！ 席を間違えました。十三番でした。
+    source: authored
+    hints:
+      ja: 男の人は切符を見て、自分の席は十三番だったとわかりました。あやまって、席を移りました。
+      note: 「間違える」＝正しくないほうをしてしまう。「席を間違える」＝自分の席ではない席に座る。「〜でした」＝本当は〜だった。
+      en: Eh? ...Oh, I'm sorry! I got the wrong seat. Mine was 13.
+    teach: { words: [間違える] }
+    next: luggage
+
+  luggage:
+    type: line
+    text: スーツケースを上の棚に上げて、窓側の席に座った。
+    source: authored
+    hints:
+      ja: 大きなかばんを、座席の上の、物を置く所に置きました。それから、窓のそばの席に座りました。
+      note: 「棚」＝物を置く板。電車では座席の上にあります。「上げる」＝下から上へ動かす。
+      en: I lifted my suitcase onto the rack overhead and sat down in the window seat.
+    teach: { words: [棚] }
+    variants:
+      - when: { player: female, partner: male }
+        text: ハルトが、二人のかばんを上の棚に上げてくれた。「窓側、どうぞ」と言われて、窓側の席に座った。
+        hints:
+          ja: ハルトが、二人の大きなかばんを、座席の上の、物を置く所に置いてくれました。「窓のそばに座って」と言ったので、窓のそばの席に座りました。
+          note: 「棚」＝物を置く板。電車では座席の上にあります。「〜てくれた」＝ハルトが私のためにしてくれた。「〜と言われて」＝相手にそう言われたので。
+          en: Haruto lifted both our bags onto the rack overhead. "Window seat's yours," he said, so I sat by the window.
+        teach: { words: [棚] }
+    next: depart
+
+  depart:
+    type: line
+    text: 八時半、特急は駅を出た。しばらく町の中を走って、それから大きな川を渡った。窓の外に、白い山が見えてきた。
+    source: authored
+    hints:
+      ja: 八時半に特急が出発しました。少しの間、町を走りました。それから、大きな川の上を通って、向こう側へ行きました。白い山が見えはじめました。
+      note: 「町の中を走る」「川を渡る」の「を」は、通っていく所です。「渡る」＝川や橋や道の、こちら側から向こう側へ行く。「しばらく」＝少しの間。「見えてくる」＝だんだん見えるようになる。
+      en: At half past eight the limited express left the station. For a while it ran through the town, and then it crossed a big river. White mountains came into view outside the window.
+    teach: { words: [しばらく, 渡る], grammar: [g-wo-tsuuka] }
+    next: conductor
+
+  conductor:
+    type: line
+    speaker: conductor
+    text: 切符を拝見いたします。
+    source: tatoeba:142084
+    hints:
+      ja: 車掌さんが来て、切符を見せてください、と言いました。
+      note: 「拝見する」＝「見る」の謙譲語。お客さんの切符を見る時、車掌さんがよく使います。「いたします」＝「します」の謙譲語。
+      en: May I see your ticket, please?
+    teach: { words: [拝見] }
+    next: ask_transfer
+
+  # The drilled question asks which platform the 雪野線 leaves from at 北川; saying she wants to change there, or asking
+  # how to get to 雪野温泉, is a fine opener too (the 車掌さん answers with the platform either way).
+  ask_transfer:
+    type: input
+    text: 切符を見せた。そうだ、北川駅での乗り換えを聞いてみよう。雪野線は、何番線から出るんだろう。
+    source: authored
+    hints:
+      ja: 車掌さんに、北川駅で乗る雪野線のホームの番号を聞きましょう。「すみません、雪野線は何番線ですか」と言います。
+      note: 「何番線」＝何番のホーム（線路）。駅でホームを聞く時の言い方です。「〜行き」＝〜へ行く電車（雪野行き）。「〜に乗り換えたいんですが」と始めてもいいです。
+      en: I show my ticket. Right, I'll ask about the change at Kitagawa. Which platform does the Yukino Line leave from?
+    accept:
+      - prefix: ['', 北川駅で、, 北川で、, 北川駅の]
+        core: [雪野線は何番線ですか, 雪野線は何番線から出ますか, 雪野線は何番線でしょうか, 雪野温泉行きは何番線ですか, 雪野温泉行きは何番線から出ますか, 雪野行きは何番線ですか, 雪野線のホームは何番線ですか, 乗り換えは何番線ですか, 雪野線の乗り場は何番線ですか, 雪野線は何番線か教えていただけますか, 雪野線に乗り換えたいんですが, 雪野線に乗り換えたいんですが、何番線ですか, 雪野線に乗り換えるんですが、何番線ですか, 雪野温泉に行きたいんですが, 雪野温泉に行きたいんですが、何番線ですか, 雪野線はどこから出ますか, 雪野線のホームはどこですか]
+      - 乗り場は何番線ですか
+      - 雪野温泉へはどう行けばいいですか
+      - 雪野温泉まではどう行けばいいですか
+    variants:
+      - when: { player: female, partner: male }
+        text: 切符を見せた。ハルトが「北川の乗り換え、何番線だっけ」とつぶやいた。車掌さんに聞いてみよう。
+        hints:
+          ja: 車掌さんに、北川駅で乗る雪野線のホームの番号を聞きましょう。「すみません、雪野線は何番線ですか」と言います。
+          note: 「何番線」＝何番のホーム（線路）。駅でホームを聞く時の言い方です。「〜だっけ」＝忘れたことを思い出そうとする言い方。「〜に乗り換えたいんですが」と始めてもいいです。
+          en: I show our tickets. Haruto mutters, "Which platform was the change at Kitagawa again?" I'll ask the conductor.
+    next: transfer_answer
+
+  transfer_answer:
+    type: line
+    speaker: conductor
+    text: 雪野線ですね。北川駅の四番線から、十時ちょうどに出ます。乗り換えの時間は十五分ありますので、ゆっくりで大丈夫ですよ。
+    source: authored
+    hints:
+      ja: 雪野線は、北川駅の四番のホームから、十時に出ます。北川駅に着いてから十五分あるので、急がなくてもいいです。
+      note: 「番線」＝駅のホームの番号。「ちょうど」＝ぴったり（十時ちょうど＝十時〇分）。「乗り換え」＝「乗り換える」の名詞の形。
+      en: The Yukino Line? It leaves from platform 4 at Kitagawa at ten o'clock sharp. You have fifteen minutes to change, so there's no need to hurry.
+    teach: { words: [乗り換え] }
+    next: phone
+
+  # Etiquette point (hedged): many people don't take calls in the seat and step out to the デッキ, or reply by message.
+  phone:
+    type: choice
+    text: その時、ポケットのスマホが震えた。母から電話だ。
+    source: authored
+    hints:
+      ja: 電車の中で、母から電話がかかってきました。どうしますか。
+      note: 「震える」＝小さく速く動く。ここでは、マナーモードのスマホが鳴っていること。「デッキ」＝電車の、ドアの近くの、席がない所。
+      en: Just then, the phone in my pocket buzzes. It's Mum calling.
+    teach: { words: [震える] }
+    options:
+      - text: 席を立って、デッキで電話に出る。
+        en: Get up and take the call in the vestibule.
+        next: deck_call
+      - text: 出ないで、「今、特急で雪野温泉に向かってる。あとでかけるね」とLINEを送る。
+        en: "Don't answer; send a LINE: \"On the express to Yukino Onsen right now. I'll call you later.\""
+        next: line_later
+      - text: 席に座ったまま、小さい声で電話に出る。
+        en: Stay in my seat and answer quietly.
+        next: phone_again
+        etiquette:
+          ja: 日本の電車、特に特急や新幹線では、席で電話で話さないで、デッキに出て話す人が多いです。小さい声でも、静かな車内ではまわりの人によく聞こえます（「あとでかけ直す」とだけ短く言う人もいますが、席を立つか、メッセージで返すほうが安心です）。
+          en: On Japanese trains, especially limited expresses and the shinkansen, many people don't talk on the phone in their seat but step out to the vestibule. Even quietly, a call carries in a quiet car (some just say a quick "I'll call back", but stepping out or replying by message is the safe choice).
+
+  phone_again:
+    type: choice
+    text: 電話は、まだ鳴っている。どうしよう。
+    source: authored
+    hints:
+      ja: デッキで電話に出るか、LINEで返事をするか、選びましょう。
+      note: 「鳴る」＝音が出る。「デッキ」＝電車の、ドアの近くの、席がない所。
+      en: The phone's still ringing. What shall I do?
+    options:
+      - text: 席を立って、デッキで電話に出る。
+        en: Get up and take the call in the vestibule.
+        next: deck_call
+      - text: 出ないで、「今、特急で雪野温泉に向かってる。あとでかけるね」とLINEを送る。
+        en: "Don't answer; send a LINE: \"On the express to Yukino Onsen right now. I'll call you later.\""
+        next: line_later
+
+  deck_call:
+    type: line
+    speaker: mama
+    text: もしもし？ あら、電車の中なの？ 雪野温泉？ いいわね！ 急ぎの用事じゃないから、またあとでね。写真、送ってね。
+    source: authored
+    hints:
+      ja: デッキで電話に出ると、母は、電車の音に気がつきました。温泉に行くと聞いて、喜んでいます。急がない話なので、あとでいいそうです。写真を送ってほしいと言っています。
+      note: 「あら」＝おどろいた時の声（女の人がよく使う）。「急ぎの用事」＝すぐしなければならないこと。「〜じゃないから」＝〜ではないので。
+      en: Hello? Oh, you're on a train? Yukino Onsen? How lovely! It's nothing urgent, so later is fine. Send me some photos!
+    teach: { words: [用事] }
+    next: kitagawa
+
+  line_later:
+    type: line
+    speaker: mama
+    text: 了解！ 温泉、いいわね。急ぎの用事じゃないから、あとでいいよ。写真、送ってね。
+    source: authored
+    hints:
+      ja: 母からすぐ返事が来ました。温泉に行くのをいいと思っています。急がない話なので、あとでいいそうです。写真を送ってほしいと言っています。
+      note: 「了解」＝わかった。「急ぎの用事」＝すぐしなければならないこと。「〜じゃないから」＝〜ではないので。
+      en: Got it! A hot spring, how lovely. It's nothing urgent, so later is fine. Send me some photos!
+    teach: { words: [用事] }
+    next: kitagawa
+
+  kitagawa:
+    type: line
+    text: 九時四十五分、北川駅に着いた。特急を降りて、四番線へ向かう。
+    source: authored
+    hints:
+      ja: 九時四十五分に北川駅に着きました。特急から外に出て、四番のホームへ行きます。
+      note: 「特急を降りる」＝特急から外に出る。乗り物から出る時は「を」です。「向かう」＝そちらのほうへ行く。
+      en: At 9:45 we got into Kitagawa. I get off the limited express and head for platform 4.
+    teach: { words: [向かう], grammar: [g-ni-noru-wo-oriru] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 九時四十五分、北川駅に着いた。特急を降りて、ハルトと四番線へ向かう。
+        hints:
+          ja: 九時四十五分に北川駅に着きました。特急から外に出て、ハルトと一緒に四番のホームへ行きます。
+          note: 「特急を降りる」＝特急から外に出る。乗り物から出る時は「を」です。「向かう」＝そちらのほうへ行く。
+          en: At 9:45 we got into Kitagawa. We get off the limited express and head for platform 4 together.
+    next: local
+
+  local:
+    type: line
+    text: 雪野線は、二両だけの小さい電車だった。ドアの横に、「ボタンを押して、ドアを開けてください」と書いてある。
+    source: authored
+    hints:
+      ja: 雪野線の電車は、車両が二つしかない、小さい電車でした。ドアは自分でボタンを押して開けます、と書いてあります。
+      note: 「両」＝電車の車両を数える言葉（一両、二両）。「押す」＝手で前へ力を入れる。雪の多い所では、寒い空気が入らないように、乗る人が自分でドアを開ける電車があります。
+      en: The Yukino Line train was a little thing, just two cars. By the door it says, "Press the button to open the door."
+    teach: { words: [押す] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 雪野線は、二両だけの小さい電車だった。ドアの横に、「ボタンを押して、ドアを開けてください」と書いてある。ハルトが「へえ、自分で開けるんだ」と、楽しそうにボタンを押した。
+        hints:
+          ja: 雪野線の電車は、車両が二つしかない、小さい電車でした。ドアは自分でボタンを押して開けます、と書いてあります。ハルトがおもしろがって、ボタンを押しました。
+          note: 「両」＝電車の車両を数える言葉（一両、二両）。「押す」＝手で前へ力を入れる。雪の多い所では、寒い空気が入らないように、乗る人が自分でドアを開ける電車があります。「へえ」＝少しおどろいた時の声。
+          en: The Yukino Line train was a little thing, just two cars. By the door it says, "Press the button to open the door." "Huh, you open it yourself," Haruto said, and pressed the button, enjoying himself.
+    next: local_depart
+
+  local_depart:
+    type: line
+    text: 十時ちょうど、電車は北川駅を出た。雪の田んぼの中を走って、小さい橋を渡る。どこを見ても、真っ白だ。
+    source: authored
+    hints:
+      ja: 十時に電車が北川駅から出発しました。雪がつもった田んぼの間を走って、小さい橋の上を通ります。どこも白いです。
+      note: 「駅を出る」の「を」ははなれる所、「田んぼの中を走る」「橋を渡る」の「を」は通っていく所です。「田んぼ」＝米を作る所。「真っ白」＝とても白い、白しかない。
+      en: At ten on the dot the train left Kitagawa. It runs through snowy rice fields and over a small bridge. Everywhere I look, it's pure white.
+    teach: { words: [田んぼ, 橋, 真っ白], grammar: [g-wo-tsuuka, g-ni-noru-wo-oriru] }
+    next: tunnel
+
+  tunnel:
+    type: line
+    text: 長いトンネルを抜けると、雪がもっと深くなった。家の屋根にも、一メートルぐらい積もっている。
+    source: authored
+    hints:
+      ja: 長いトンネルの中を通って、外に出ると、雪がもっと多くなりました。家の屋根の上にも、雪が一メートルぐらいあります。
+      note: 「トンネルを抜ける」＝トンネルの中を通って、向こう側に出る（「トンネルに入る」は中へ行くこと）。「〜と」＝〜したら、その時。「積もる」＝雪などが上に重なって、高くなる。
+      en: We came out of a long tunnel, and the snow got deeper. Even on the roofs it's piled up about a metre.
+    teach: { words: [抜ける, 積もる], grammar: [g-wo-tsuuka] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 長いトンネルを抜けると、雪がもっと深くなった。家の屋根にも、一メートルぐらい積もっている。ハルトが「すげえ……」と、窓に顔を近づけた。
+        hints:
+          ja: 長いトンネルの中を通って、外に出ると、雪がもっと多くなりました。家の屋根の上にも、雪が一メートルぐらいあります。ハルトはおどろいて、窓の近くで外を見ています。
+          note: 「トンネルを抜ける」＝トンネルの中を通って、向こう側に出る（「トンネルに入る」は中へ行くこと）。「積もる」＝雪などが上に重なって、高くなる。「すげえ」＝「すごい」のくだけた言い方（男の人がよく使う）。
+          en: We came out of a long tunnel, and the snow got deeper. Even on the roofs it's piled up about a metre. "Wow..." Haruto said, leaning close to the window.
+    next: photo
+
+  photo:
+    type: line
+    text: 窓の外の雪景色を写真に撮って、母に送った。
+    source: authored
+    hints:
+      ja: 窓から見える雪の景色を、スマホで写真にしました。それを母にLINEで送りました。
+      note: 「雪景色」＝雪がつもった景色。「写真に撮る」＝カメラやスマホで写真をとる。
+      en: I took a photo of the snowy scenery out of the window and sent it to Mum.
+    teach: { words: [雪景色] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 窓の外の雪景色を写真に撮って、母に送った。ハルトと二人の写真も一枚撮ったけど、それは送らないでおこう。
+        hints:
+          ja: 窓から見える雪の景色を、スマホで写真にして、母に送りました。ハルトと一緒の写真も撮りましたが、それは母には送りません。
+          note: 「雪景色」＝雪がつもった景色。「写真に撮る」＝カメラやスマホで写真をとる。「〜ないでおこう」＝〜しないことにしよう。
+          en: I took a photo of the snowy scenery out of the window and sent it to Mum. I took one of Haruto and me as well, but I think I'll keep that one to myself.
+    next: mama_where
+
+  # The drilled answer says where the train is going through: 雪の中を走ってる／トンネルを抜けたところ (both shown). The
+  # river and bridge (already behind them) and 北川駅を出た are true too, so they are accepted. 雪の中で走ってる (で for
+  # a route) is in no list.
+  mama_where:
+    type: input
+    speaker: mama
+    text: きれい！ 今、どこを走ってるの？
+    source: authored
+    hints:
+      ja: 母は、電車が今どのあたりを走っているか聞いています。家族なので、くだけた言い方で「雪の中を走ってる」や「トンネルを抜けたところ」のように答えましょう。
+      note: 通っていく所は「を」で言います（雪の中を走る、トンネルを抜ける、橋を渡る）。「〜たところ」＝〜したばかり。「走ってる」＝「走っている」の話し言葉。
+      en: Gorgeous! Where are you now?
+    teach: { grammar: [g-wo-tsuuka] }
+    accept:
+      - prefix: ['', 今、, 今は, うん、今、]
+        core: [雪の中を走ってる, 雪の中を走っている, 雪の中を走ってるところ, 雪の中を走っています, 真っ白な雪の中を走ってる, 雪の田んぼの中を走ってる, 田んぼの中を走ってる, 山の中を走ってる, トンネルを抜けたところ, 長いトンネルを抜けたところ, トンネルを抜けたところ。雪がすごい, トンネルを抜けて、雪の中を走ってる, 北川駅を出たところ, 北川を出たところ, 北川で乗り換えて、雪の中を走ってる, 小さい橋を渡ったところ, 橋を渡ったところ, 雪野線で雪の中を走ってる, 雪野温泉の近くを走ってる, もうすぐ雪野温泉, もうすぐ着く, 雪野線に乗ってる, 雪野線に乗ってるところ, 北川を過ぎたところ]
+    next: mama_reply
+
+  mama_reply:
+    type: line
+    speaker: mama
+    text: いいなあ。雪がすごいのね。気をつけて、楽しんできてね。
+    source: authored
+    hints:
+      ja: 母はうらやましいと思っています。雪が多いので、気をつけて、楽しい旅行にしてね、と言っています。
+      note: 「いいなあ」＝うらやましい気持ち。「楽しんでくる」＝楽しんで、それから帰ってくる。
+      en: Lucky you. That's a lot of snow. Take care, and have fun!
+    variants:
+      - when: { player: female, partner: male }
+        text: いいなあ。……もしかして、元日の夜に電話してた人と一緒？ ふふ。気をつけて、楽しんできてね。
+        hints:
+          ja: 母はうらやましいと思っています。それから、お正月に電話で話していた人と一緒に行っているのか、とからかっています。気をつけて、楽しい旅行にしてね、と言っています。
+          note: 「もしかして」＝ひょっとしたら（そうではないかと思って聞く）。「ふふ」＝小さく笑う声。ここでは、からかっている。「楽しんでくる」＝楽しんで、それから帰ってくる。
+          en: Lucky you. ...Are you with the person you were on the phone with on New Year's night, by any chance? Hehe. Take care, and have fun!
+    next: arrive
+
+  arrive:
+    type: line
+    text: 十時四十分、雪野駅に着いた。電車を降りると、冷たい空気の中に、温泉のにおいがした。
+    source: authored
+    hints:
+      ja: 十時四十分に雪野駅に着きました。外に出ると、空気はとても冷たくて、温泉のにおいがしました。
+      note: 「においがする」＝鼻でにおいを感じる。温泉の町では、温泉のお湯のにおいがすることがあります。「〜と」＝〜したら、その時。
+      en: At 10:40 we pulled into Yukino station. As I got off, there was the smell of hot springs in the cold air.
+    teach: { words: [温泉, におい] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 十時四十分、雪野駅に着いた。電車を降りると、冷たい空気の中に、温泉のにおいがした。ハルトが「着いたー！」と、大きく伸びをした。
+        hints:
+          ja: 十時四十分に雪野駅に着きました。外に出ると、空気はとても冷たくて、温泉のにおいがしました。ハルトは「着いた」と言って、うでを上にのばしました。
+          note: 「においがする」＝鼻でにおいを感じる。温泉の町では、温泉のお湯のにおいがすることがあります。「伸びをする」＝うでや体を上にのばす。
+          en: At 10:40 we pulled into Yukino station. As we got off, there was the smell of hot springs in the cold air. "We're here!" Haruto said, with a big stretch.
+    next: done
+
+  done:
+    type: end
