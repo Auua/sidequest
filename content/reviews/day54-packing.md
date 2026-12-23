@@ -20,3 +20,7 @@ Written by the implementer (Claude, agent E), 2026-12-23. All lines `source: aut
 ## Decisions
 
 (controller's language review)
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Booking details (十五時, 十八時半ごろ, 十時, buses 十四時半／十五時半, cancellation 50%／100%) are canon for days 53 and 55. Set `review: ai-checked`.

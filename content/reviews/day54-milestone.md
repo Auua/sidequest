@@ -20,3 +20,9 @@ Written by the implementer (Claude, agent E), 2026-12-23. All lines `source: aut
 ## Decisions
 
 (controller's language review)
+
+## Claude review (2026-12-23)
+
+- `ok_line`: 「予約画面の設計は、これで完成だ。」 (the design is approved; development starts in February); hints follow.
+- `okagesama`: 部長 says 僕 (as on days 37 and 47), not 私.
+Set `review: ai-checked`.
