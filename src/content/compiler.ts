@@ -260,7 +260,9 @@ class TextCompiler {
       const fromDict = id !== undefined ? kanjiSpellings(this.ctx.dict, id, t.reading, lemma!) : []
       // a number merged with its counter by `readings:` (2枚 にまい) may be typed 2まい
       const merged = isMergedNumber(t.surface) ? numberForms([t]) : []
-      const seg = [...new Set([surface, reading, ...fromDict.map(normalizeAnswer), ...merged, ...spokenReadings(t, tokens[i + 1]).map(normalizeAnswer)])].filter((x) => x !== '')
+      // the pronoun わたし may be typed 私 (kana わたし has homophones, so it has no entry of its own); あたし and 僕 are other words
+      const watashi = t.surface === 'わたし' && t.pos === '名詞' && t.posDetail === '代名詞' ? ['私'] : []
+      const seg = [...new Set([surface, reading, ...fromDict.map(normalizeAnswer), ...merged, ...watashi, ...spokenReadings(t, tokens[i + 1]).map(normalizeAnswer)])].filter((x) => x !== '')
       if (seg.length === 0) continue
       if (seg.length > 1) multi++
       if (seg.some((x) => x !== surface && x !== reading)) beyondTwo = true

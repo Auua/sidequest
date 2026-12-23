@@ -139,10 +139,17 @@ const CONTRACTIONS: [string, string][] = [
   ['とこう', 'ておこう'], ['どこう', 'でおこう'],
   ['とかな', 'ておかな'], ['どかな', 'でおかな'],
   ['なきゃ', 'なければ'], ['なけりゃ', 'なければ'], ['なくちゃ', 'なくては'],
-  ['とく', 'ておく'], ['どく', 'でおく'], ['ちゃう', 'てしまう'], ['じゃう', 'でしまう'],
+  ['とけば', 'ておけば'], ['どけば', 'でおけば'], ['とく', 'ておく'], ['どく', 'でおく'], ['ちゃう', 'てしまう'], ['じゃう', 'でしまう'],
   ['ちゃった', 'てしまった'], ['じゃった', 'でしまった'], ['ちゃいます', 'てしまいます'], ['じゃいます', 'でしまいます'],
   ['ちゃいました', 'てしまいました'], ['じゃいました', 'でしまいました'], ['ちゃいません', 'てしまいません'], ['じゃいません', 'でしまいません'],
 ]
+
+/** The ておく family the other way round (ておく → とく), for an answer written in the contracted form. */
+const REVERSE_CONTRACTIONS: [string, string][] = CONTRACTIONS.filter(([from, to]) => /^[とど]/.test(from) && /^[てで]お/.test(to)).map(([from, to]) => [to, from])
+
+/** でしょ／でしょう at the end of a sentence or before か／ね／よ, each turned into the other; the long form wins when both are there. */
+const DESHO_SHORT = /でしょ(?!う)(?=か|ね|よ|$)/g
+const DESHO_LONG = /でしょう(?=か|ね|よ|$)/g
 
 /** What a final なきゃ／なくちゃ leaves unsaid. */
 const DROPPED_AFTER_NAKYA = ['いけない', 'ならない', 'いけません', 'なりません']
@@ -158,6 +165,15 @@ function expandContractions(n: string): string[] {
     all = all.split(from).join(to)
   }
   if (all !== n && !out.includes(all)) out.push(all)
+  for (const [from, to] of REVERSE_CONTRACTIONS) {
+    if (!n.includes(from)) continue
+    const one = n.split(from).join(to)
+    if (!out.includes(one)) out.push(one)
+  }
+  const long = n.replace(DESHO_SHORT, 'でしょう')
+  if (long !== n && !out.includes(long)) out.push(long)
+  const short = n.replace(DESHO_LONG, 'でしょ')
+  if (short !== n && !out.includes(short)) out.push(short)
   // 買わなきゃ／買わなくちゃ at the end: the speaker drops いけない／ならない
   if (/(なきゃ|なけりゃ|なくちゃ)$/.test(n)) {
     const stem = n.replace(/(なきゃ|なけりゃ|なくちゃ)$/, '')
