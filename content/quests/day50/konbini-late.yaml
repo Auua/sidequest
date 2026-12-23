@@ -1,0 +1,333 @@
+# Day 50, 夜 at the konbini (Monday 18 January 2027), all profiles. After overtime on the first night of the crunch
+#   (day50-crunch: the demo on Wednesday), about 九時半, she stops at the town konbini (the regular clerk, 店員) for a late
+#   dinner. A high-school student asks to use the toilet (トイレを使わせてください) just before she needs it too; a sign on the
+#   toilet door asks customers not to take unpaid goods inside. She asks the clerk (target 使役形＋ていただけませんか), the
+#   clerk offers to keep her basket at the till, then the bento is heated (温めますか, as on day 1).
+# Flow: arrive → shelf (choice of bento, not tracked) → student (学生: トイレを使わせてください) → clerk_student → need (she
+#   needs the toilet too; the basket) → sign (document: 未精算の商品を持って、トイレに入らないでください) → basket (choice,
+#   etiquette: taking the basket into the toilet → basket_again) → ask (typed target: お手洗いを使わせていただけませんか;
+#   借りてもいいですか／貸していただけませんか also go on) → clerk_ok (offers to keep the basket) → keep (choice, both fine;
+#   one option says ここに置かせてください) → back → scan (the clerk: 最近、遅い時間によくいらっしゃいますね) → chat (choice,
+#   both fine) → clerk_kind → warm (typed, day-1 review: お願いします; 大丈夫です／そのままで branches to no_warm) →
+#   warm_yes → warm_done → outside | no_warm → outside → end.
+# Grammar (coverage map row for day 50, status new; note created here):
+#   g-sasete-kudasai (vault "させてください・させていただけませんか (lupa itselle)"): student (トイレを使わせてください), back
+#     (使わせてもらえて), keep's option (置かせてください); the player types it in ask.
+#   Review: g-nakucha-nakya (outside: 明日も早く起きなきゃ), g-sasete-moraemasen-ka (back: 使わせてもらえて).
+# Carried over: 温める, 少々, かしこまる (day1-konbini), 残業 (day 2, day50-crunch), 会計 (day 1).
+# Registers: 店員 接客敬語 (お預かりしましょうか, いらっしゃいますね); the regular clerk adds a friendly word; the student
+#   polite; the player polite.
+# Etiquette point: taking unpaid goods into a shop's toilet is widely asked against (it can look like shoplifting); people
+#   leave the basket at the till or pay first (hedged; the sign shows it).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 50 konbini late").
+id: day50-konbini-late
+title: 夜・残業のあとのコンビニ
+review: ai-checked
+start: arrive
+readings:
+  九時半: くじはん
+  一言: ひとこと
+  貼り紙: はりがみ
+  唐揚げ: からあげ
+  鮭: さけ
+  右側: みぎがわ
+  入ろう: { reading: はいろう, base: 入る }   # kuromoji reads にゅうろう
+senses:
+  会計: { id: 1198430, sense: 2 }     # お会計: "bill, check"
+  寄る: { id: 1219680, sense: 3 }     # コンビニに寄る: "to drop in; to stop by"
+  奥: { id: 1179320, sense: 1 }       # お店の奥: "inner part; back"
+  貼り紙: { id: 1427820, sense: 2 }   # トイレのドアの貼り紙: "notice; poster"
+nodes:
+  arrive:
+    type: line
+    text: 夜の九時半。残業のあと、家の近くのコンビニに寄った。お腹がぺこぺこだ。今から晩ご飯を作る元気はない。
+    source: authored
+    hints:
+      ja: 遅くまで仕事をしたあと、コンビニに来ました。とてもお腹がすいていて、料理をする力がありません。
+      note: 「寄る」＝どこかへ行く途中で、ちょっと入る。「ぺこぺこ」＝とてもお腹がすいている様子。「元気」＝ここでは、何かをする力。
+      en: Half past nine at night. After overtime, I stopped at the konbini near home. I'm starving. I don't have the energy to cook dinner now.
+    teach: { words: [残業, 寄る, ぺこぺこ, 元気] }
+    next: shelf
+
+  # Not tracked: any bento is fine.
+  shelf:
+    type: choice
+    text: お弁当の棚は、もうあまり残っていない。どれにしよう。
+    source: authored
+    hints:
+      ja: 夜遅いので、お弁当は少ししかありません。好きなものを選びましょう。
+      note: 「棚」＝物を並べて置く台。「残る」＝まだある。
+      en: There isn't much left on the bento shelf. Which one shall I get?
+    teach: { words: [棚, 残る] }
+    options:
+      - { text: 唐揚げ弁当にしよう。, en: "I'll get the fried chicken bento.", next: student }
+      - { text: 鮭弁当にしよう。, en: "I'll get the salmon bento.", next: student }
+      - { text: 温かいうどんにしよう。, en: "I'll get the hot udon.", next: student }
+
+  student:
+    type: line
+    speaker: 高校生
+    text: すみません、トイレを使わせてください。
+    source: authored
+    hints:
+      ja: 高校生が、お店の人に「トイレを使いたいです」とお願いしています。
+      note: 「使わせてください」＝私が使うことを、許してください（使役形＋てください）。自分がしたいことをお願いする時の言い方。
+      en: Excuse me, may I use the toilet?
+    teach: { grammar: [g-sasete-kudasai] }
+    next: clerk_student
+
+  clerk_student:
+    type: line
+    speaker: 店員
+    text: はい、どうぞ。奥の右側です。
+    source: authored
+    hints:
+      ja: お店の人は「いいですよ」と言いました。トイレは、お店の中の、入り口から遠いところの右です。
+      note: 「奥」＝入り口から遠い、中のほう。「右側」＝右のほう。
+      en: Sure, go ahead. It's at the back on the right.
+    teach: { words: [奥, 右側] }
+    next: need
+
+  need:
+    type: line
+    text: そういえば、私も会社を出てから、ずっと我慢していた。かごにはお弁当とお茶が入っている。高校生が出てきたら、私もトイレに行こう。トイレのドアに、貼り紙がある。
+    source: authored
+    hints:
+      ja: 私もトイレに行きたいです。でも、まだお金を払っていないお弁当とお茶を、かごに入れて持っています。
+      note: 「我慢する」＝したいことを、しないで待つ。「貼り紙」＝かべやドアに貼ってある紙。
+      en: Come to think of it, I've been holding it since I left the office. My basket has the bento and a bottle of tea in it. When the student comes out, I'll go too. There's a notice on the toilet door.
+    teach: { words: [我慢, 貼り紙] }
+    next: sign
+
+  sign:
+    type: line
+    style: document
+    text: |-
+      お客様へ
+      お会計前の商品を持って、トイレに入らないでください。
+      トイレをご利用の際は、店員に一言お声がけください。
+      店長
+    source: authored
+    hints:
+      ja: まだお金を払っていない物を、トイレに持って入らないでください。トイレを使う時は、お店の人に一言言ってください。
+      note: 「会計」＝お金を払うこと。「商品」＝お店で売っている物。「〜の際は」＝〜の時は（かたい言い方）。「お声がけ」＝声をかけること。
+      en: "To our customers: please do not take goods you haven't paid for into the toilet. If you'd like to use the toilet, please let a member of staff know. — The manager"
+    teach: { words: [会計, 商品, 利用] }
+    next: basket
+
+  basket:
+    type: choice
+    text: 高校生が「ありがとうございました」と言って、お店を出ていった。かごを持ったまま、どうしよう。
+    source: authored
+    hints:
+      ja: 貼り紙には、お金を払う前の物を持って、トイレに入らないでくださいと書いてあります。お店の人に声をかけましょう。
+      note: 「〜たまま」＝その様子が変わらないで。「声をかける」＝話しかける。
+      en: The student says thank you and leaves the shop. I've still got the basket. What should I do?
+    options:
+      - text: レジに行って、店員さんに声をかけよう。
+        en: I'll go to the till and have a word with the clerk.
+        next: ask
+      - text: かごを持って、レジでトイレを借りたいと言おう。
+        en: I'll take the basket to the till and say I'd like to use the toilet.
+        next: ask
+      - text: すぐ終わるから、かごを持ったままトイレに入ろう。
+        en: It'll only take a minute. I'll go in with the basket.
+        next: basket_again
+        etiquette:
+          ja: お金を払う前の商品をトイレに持って入ると、万引きとまちがえられることがあるので、やめてほしいと書いてあるお店が多いです。かごはレジに預けるか、先にお会計をする人がほとんどです。
+          en: Taking goods you haven't paid for into a shop's toilet can be mistaken for shoplifting, so many shops ask customers not to. Most people leave the basket at the till or pay first.
+
+  basket_again:
+    type: choice
+    text: ドアの前で、もう一度貼り紙を見た。やっぱり、これはよくない。どうしよう。
+    source: authored
+    hints:
+      ja: 貼り紙のとおりにしましょう。お店の人に声をかけます。
+      note: 「〜のとおりに」＝〜に書いてあるように。
+      en: At the door, I look at the notice again. No, this isn't right. What should I do?
+    options:
+      - text: レジに行って、店員さんに声をかけよう。
+        en: I'll go to the till and have a word with the clerk.
+        next: ask
+      - text: かごを持って、レジでトイレを借りたいと言おう。
+        en: I'll take the basket to the till and say I'd like to use the toilet.
+        next: ask
+
+  # The target: お手洗い／トイレを使わせていただけませんか (and ください／もらえませんか／いただけますか…), with or without
+  # を. Asking to borrow it (お借りしてもいいですか, 貸していただけませんか, 使ってもいいですか, お借りします) is as natural
+  # and goes on too (same direction; the hints steer to the target). Rejected: はい, こんばんは, トイレはどこですか (asks
+  # nothing of the clerk; she already heard 奥の右側), トイレに行きます (announcing), トイレを使ってください (asks the clerk to
+  # use it), トイレを使わせます.
+  ask:
+    type: input
+    speaker: 店員
+    text: いらっしゃいませ。
+    source: authored
+    hints:
+      ja: 「お手洗いを使わせていただけませんか」と、ていねいにお願いしましょう。
+      note: 自分がしたいことをお願いする時は「使役形＋てください／ていただけませんか」（使う → 使わせて → 使わせていただけませんか）。「お手洗い」＝トイレのていねいな言い方。
+      en: Good evening.
+    accept:
+      - お手洗いを使わせていただけませんか
+      - prefix: [お手洗いを, トイレを, お手洗い, トイレ, ちょっとお手洗いを, ちょっとトイレを, ちょっとトイレ]
+        core: [使わせていただけませんか, 使わせてください, 使わせてもらえませんか, 使わせていただけますか, 使わせてもらえますか, 使わせていただいてもいいですか,
+          使わせてもらってもいいですか, 使わせていただきたいんですが, 使わせていただけないでしょうか,
+          お借りしてもいいですか, お借りしてもよろしいですか, お借りできますか, お借りしたいんですが, お借りします, 借りてもいいですか,
+          貸していただけませんか, 貸していただけますか, 貸してもらえますか, 貸してください, 使ってもいいですか]
+    next: clerk_ok
+
+  clerk_ok:
+    type: line
+    speaker: 店員
+    text: はい、どうぞ。奥の右側です。……そのかご、レジでお預かりしましょうか？
+    source: authored
+    hints:
+      ja: お店の人は「いいですよ」と言いました。かごをレジに置いておいてもいいと言っています。
+      note: 「お預かりしましょうか」＝私が持っていましょうか（ていねいな申し出）。「預かる」＝人の物を、少しの間持っている。
+      en: Sure, go ahead. At the back on the right. ...Shall I keep that basket for you at the till?
+    teach: { words: [預かる] }
+    next: keep
+
+  # Both replies are fine (no slip).
+  keep:
+    type: choice
+    text: 店員さんが、かごに手を伸ばした。
+    source: authored
+    hints:
+      ja: お店の人に、かごを預けましょう。
+      note: 「手を伸ばす」＝何かを取ろうとして、手を前に出す。
+      en: The clerk reaches out for the basket.
+    options:
+      - text: すみません、お願いします。
+        en: Thank you, please.
+        next: back
+      - text: ありがとうございます。じゃあ、ここに置かせてください。
+        en: Thanks. I'll leave it here, then.
+        next: back
+
+  back:
+    type: line
+    text: トイレから戻ると、かごはレジの横に置いてあった。お店の人にお願いしてから使わせてもらえて、よかった。
+    source: authored
+    hints:
+      ja: トイレから帰ってきました。かごは、レジの横にあります。お店の人にお願いしてから使って、よかったです。
+      note: 「使わせてもらえる」＝使うことを許してもらえる（使役＋てもらう）。「〜てある」＝だれかがして、その状態になっている。
+      en: When I came back from the toilet, the basket was sitting next to the till. I'm glad I asked first.
+    teach: { grammar: [g-sasete-kudasai, g-sasete-moraemasen-ka] }
+    next: scan
+
+  scan:
+    type: line
+    speaker: 店員
+    text: 最近、遅い時間によくいらっしゃいますね。お仕事、お忙しいんですか？
+    source: authored
+    hints:
+      ja: お店の人は、最近、私が夜遅く来ることを知っています。仕事が忙しいのか、聞いています。
+      note: 「いらっしゃる」＝「来る」の尊敬語。「お忙しい」＝「忙しい」のていねいな言い方。
+      en: You've often been coming in late lately. Is work busy?
+    teach: { words: [最近, いらっしゃる] }
+    next: chat
+
+  # Both replies are fine (no slip).
+  chat:
+    type: choice
+    text: いつもの店員さんだ。覚えていてくれたんだ。
+    source: authored
+    hints:
+      ja: いつも会うお店の人が、話しかけてくれました。返事をしましょう。
+      note: 「覚えていてくれた」＝私のことを、忘れないでいてくれた。
+      en: It's the usual clerk. They remembered me.
+    options:
+      - text: はい、今週はずっと残業なんです。
+        en: Yes, I'm working overtime all week.
+        next: clerk_kind
+      - text: ええ、水曜日まで、ちょっと忙しくて。
+        en: Yes, things are a bit busy until Wednesday.
+        next: clerk_kind
+
+  clerk_kind:
+    type: line
+    speaker: 店員
+    text: それは大変ですね。お体に気をつけてくださいね。
+    source: authored
+    hints:
+      ja: お店の人は、私の体のことを心配してくれています。
+      note: 「お体に気をつけて」＝病気にならないように、注意してください。
+      en: That must be tough. Please take care of yourself.
+    teach: { words: [体] }
+    next: warm
+
+  # Day-1 review: お願いします (heat it: she eats as soon as she gets home); a bare はい goes on too (a natural yes to
+  # 温めますか, as on day 1). 大丈夫です／そのままで is natural too and branches to no_warm (she heats it at home).
+  # Rejected: いいえ alone, 温めます (the clerk's word, not a reply), 熱いです, 結構 (bare).
+  warm:
+    type: input
+    speaker: 店員
+    text: お弁当は温めますか？
+    source: authored
+    hints:
+      ja: 家に帰ったら、すぐ食べたいです。「お願いします」と言いましょう。
+      note: 「温める」＝あたたかくする。温めてほしい時は「お願いします」「はい、お願いします」。いらない時は「大丈夫です」「そのままで」。
+      en: Would you like your bento heated?
+    teach: { words: [温める] }
+    accept:
+      - お願いします
+      - prefix: ['', はい、]
+        core: [お願いします, 温めてください, 温めてもらえますか, 温めていただけますか, お願いします、温めてください, 温めてお願いします]
+      - はい
+    next: warm_yes
+    branches:
+      - accept:
+          - prefix: ['', いいえ、, いえ、]
+            core: [大丈夫です, そのままで, そのままでいいです, そのままで大丈夫です, そのままでお願いします, 温めなくていいです, 温めなくて大丈夫です, 結構です,
+              家で温めるので大丈夫です, 家で温めます, 家で温めるので、そのままで]
+        next: no_warm
+
+  warm_yes:
+    type: line
+    speaker: 店員
+    text: かしこまりました。少々お待ちください。
+    source: authored
+    hints:
+      ja: わかりました。少し待ってください。
+      note: 「かしこまりました」＝「わかりました」のとてもていねいな言い方。「少々」＝少し。
+      en: Certainly. Just a moment, please.
+    next: warm_done
+
+  warm_done:
+    type: line
+    speaker: 店員
+    text: お待たせしました。熱くなっていますので、お気をつけてお持ちください。
+    source: authored
+    hints:
+      ja: お弁当が温かくなりました。熱いので、気をつけて持ってください。
+      note: 「お待たせしました」＝待ってくれて、ありがとう。「お持ちください」＝持ってください（ていねい）。
+      en: Thank you for waiting. It's hot, so please carry it carefully.
+    teach: { words: [熱い] }
+    next: outside
+
+  no_warm:
+    type: line
+    speaker: 店員
+    text: かしこまりました。お箸はお付けしますね。ありがとうございました。
+    source: authored
+    hints:
+      ja: わかりました。お箸を入れておきます。
+      note: 「お付けします」＝つけます（ていねい）。
+      en: Certainly. I'll put chopsticks in. Thank you very much.
+    next: outside
+
+  outside:
+    type: line
+    text: 外に出ると、風が冷たい。早く帰って、食べて、お風呂に入って寝よう。明日も、早く起きなきゃ。
+    source: authored
+    hints:
+      ja: 外は寒いです。家に帰ったら、ご飯を食べて、すぐ寝ます。明日も朝早く起きなければなりません。
+      note: 「冷たい」＝さわったり、風が当たったりして、温度が低いと感じる。「起きなきゃ」＝「起きなければ（いけない）」の話し言葉。
+      en: Outside, the wind is cold. I'll hurry home, eat, have a bath and go to bed. I have to get up early tomorrow too.
+    teach: { words: [冷たい], grammar: [g-nakucha-nakya] }
+    next: done
+
+  done:
+    type: end
