@@ -1,0 +1,366 @@
+# Day 57, 昼 at the office (Monday 25 January 2027): the January retrospective (振り返り) 部長 called at this morning's
+#   souvenir round (day57-souvenirs-office). After lunch in the 会議室: 部長, 田中先輩, 鈴木さん and the player, who
+#   writes on the whiteboard. All profiles. Story ruling 1: it looks back at January (the demo moved a week earlier,
+#   the holiday hours, the junior's late nights).
+# Canon before today: day 44 she asked 小林さん about 祝日 bookings early in January; day 50 森課長 moved the demo a week
+#   earlier (Wed 20 Jan), overtime that week; day 51 鈴木さん stayed last every night, stuck alone on the
+#   simultaneous-booking case (`kohai_home` = sent | stayed; unset → sent per canon); day 52 the demo worked, the holiday
+#   change was only a setting (田中先輩 credited her early question); day 54 小林さん's OK, 森課長 comes to the February
+#   test; 納品 Fri 26 Feb.
+# Flow: open → bucho_rules → tanaka_good (デモに間に合った) → why_q (typed のは〜から target: (間に合ったのは、)早く
+#   相談したからです…; a reason without から (チームワークです／皆さんのおかげです) branches to why_plain, where 部長
+#   says it with のは〜からだ) → bucho_why / why_plain → holiday (田中先輩: 祝日の修正が設定だけで済んだのは…聞いておいた
+#   からだよ) → her_reply (choice, both fine) → bucho_bad → kohai (kohai_home: stayed → suzuki_stayed, else →
+#   suzuki_sent; both 残業ばかりしていました) → bucho_kohai (謝ってばかりいないで) → write_q (typed てばかり target for the
+#   board: 一人で悩んでばかりいた／残業ばかりしていた; a plain 残業が多かった branches to write_plain, where 鈴木さん
+#   asks for ばかり) → write_ok / write_plain → tanaka_test → her_point (choice; etiquette: blaming the client's date
+#   change) → her_again (only the two others) → bucho_point (のは〜からだ) → board (document) → bucho_close → close → done.
+# Grammar (coverage map, day 57; both status new):
+#   g-te-bakari-iru (vault "～てばかりいる・～ばかり～ている (liiallinen keskittyminen)"): suzuki_sent, suzuki_stayed,
+#     bucho_kohai, write_ok, write_plain, board, close; typed write_q.
+#   g-no-wa-kara-da (vault "～のは～からだ (syy predikaattina)"): bucho_why, why_plain, holiday, bucho_point, board;
+#     typed why_q.
+# Registers: 部長 casual and kind; 田中先輩 casual; 鈴木さん polite; the player です／ます.
+# Etiquette point: in a team retrospective people usually talk about what the team could do differently rather than
+#   blaming someone else, least of all the client; a sudden change becomes "how do we prepare next time" (hedged).
+# Reads: kohai_home (stayed → suzuki_stayed; sent／unset → suzuki_sent). Flags set: none.
+# New canon (docs/canon.md "Day 57 retro"): see there; the whiteboard's points.
+# validate warnings kept: 振り返り (the noun; JMdict has only the verb 振り返る; reading and an authored gloss pinned),
+#   二月二十六日 (a merged date, not taught), "B" (why_q's hint note: AのはBからです).
+# Typed answers in full forms; the engine strips fillers and a final ね／よ.
+id: day57-retro
+title: 昼・一月の振り返り
+review: unreviewed
+start: open
+readings:
+  田中: たなか
+  鈴木: すずき
+  小林: こばやし
+  森: もり
+  一人: ひとり
+  会議室: かいぎしつ
+  ホワイトボード: ほわいとぼーど
+  一週間: いっしゅうかん
+  二月二十六日: にがつにじゅうろくにち
+  振り返り: { reading: ふりかえり, base: 振り返り }   # the noun; JMdict lacks it (gloss pinned below)
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  振り返り: { gloss: "looking back (over past work), a retrospective" }   # JMdict has only the verb 振り返る
+  済む: { id: 1295070, sense: 1 }    # 設定だけで済んだ: "to finish, to be completed"
+  余裕: 1544590                     # 予定に余裕: "surplus, margin, leeway"
+  抱える: { id: 1516310, sense: 2 }  # 一人で抱えないで: "to have (problems), to be burdened with"
+  足りる: 1404740                   # テストの時間が足りなかった: "to be sufficient"
+  設定: { id: 1386060, sense: 2 }    # 設定だけで済んだ: "settings, configuration"
+  いよいよ: { id: 1587670, sense: 2 } # いよいよ開発の本番だ: "at last, finally"
+  早め: { id: 2078850, sense: 1 }    # 早めに声をかける: "early, a little earlier than usual"
+  本番: { id: 1523150, sense: 3 }    # 開発の本番: "actual event"
+nodes:
+  open:
+    type: line
+    text: 昼休みのあと、会議室。ホワイトボードの前に、部長と田中先輩と鈴木さんが集まった。一月の振り返りだ。
+    source: authored
+    hints:
+      ja: お昼のあと、会議をする部屋に、チームの四人が集まりました。一月にしたことを、みんなで見直します。
+      note: 「会議室」＝会議をする部屋。「振り返り」＝したことを、あとで見直すこと。
+      en: After lunch, in the meeting room. The boss, Tanaka-san and Suzuki-san gather in front of the whiteboard. It's the look back at January.
+    teach: { words: [会議室, ホワイトボード, 振り返り] }
+    next: bucho_rules
+
+  bucho_rules:
+    type: line
+    speaker: yamamoto
+    text: 一月は、デモが一週間早くなったり、祝日の修正があったり、大変だったね。よかったことと、次に直したいことを、みんなで出そう。{player}さん、書いてくれる？
+    source: authored
+    hints:
+      ja: 部長は、一月の、よかったことと、次はこうしたいということを、みんなで言おう、と言っています。{player}さんは、ホワイトボードに書く係です。
+      note: 「〜たり、〜たり」＝いくつかのことを例として言う。「出す」＝ここでは、意見を言う。
+      en: January was tough, with the demo moved a week earlier and the holiday fix. Let's put up what went well and what we want to do better next time. Could you write, please?
+    teach: { words: [修正] }
+    next: tanaka_good
+
+  tanaka_good:
+    type: line
+    speaker: tanaka
+    text: じゃあ、よかったことから。一番は、やっぱりデモかな。急に一週間早くなったのに、ちゃんと間に合った。
+    source: authored
+    hints:
+      ja: 田中先輩は、一番よかったのは、デモの日が早くなっても、準備が終わったことだ、と言っています。
+      note: 「間に合う」＝決まった時間に、遅れないでできる。「ちゃんと」＝しっかり、きちんと。
+      en: Then let's start with what went well. Number one has to be the demo. It was suddenly a week earlier, but we made it in time.
+    teach: { words: [間に合う] }
+    next: why_q
+
+  # The のは〜から target: (間に合ったのは／うまくいったのは、) + a reason + からです／からだと思います. Any true reason
+  # (早く相談した, みんなで協力した, 鈴木さんのテスト, 田中さんの仕組み) is fine. A reason without から (チームワークです,
+  # 皆さんのおかげです, 相談です) is correct and branches to why_plain, where 部長 says it with のは〜からだ.
+  why_q:
+    type: input
+    speaker: yamamoto
+    text: うん。間に合ったのは、どうしてだと思う？
+    source: authored
+    hints:
+      ja: 鈴木さんが困った時も、すぐ田中さんに相談しましたね。「早く相談したからです」のように、「〜からです」で理由を言いましょう。
+      note: 「AのはBからです」＝Aの理由はBです。理由を文の最後に言います。
+      en: Right. Why do you think we made it?
+    accept:
+      # reasons × endings; the lead (間に合ったのは、／うまくいったのは、) is part of the reason list
+      - prefix: [早く相談した, みんなで早く相談した, 困った時にすぐ相談した, すぐ相談した, すぐに相談した, 早めに相談した, みんなで相談した, みんなで協力した, チームで協力した, みんなで助け合った, チームで助け合った, 皆さんが協力してくれた, 皆さんが手伝ってくれた, 鈴木さんがテストしてくれた, 鈴木さんのテストがあった, 田中さんが予約の仕組みを作ってくれた, みんなで頑張った, 一人で悩まなかった, チームワークがよかった, 間に合ったのは、早く相談した, 間に合ったのは、みんなで早く相談した, 間に合ったのは、困った時にすぐ相談した, 間に合ったのは、すぐ相談した, 間に合ったのは、すぐに相談した, 間に合ったのは、早めに相談した, 間に合ったのは、みんなで相談した, 間に合ったのは、みんなで協力した, 間に合ったのは、チームで協力した, 間に合ったのは、みんなで助け合った, 間に合ったのは、チームで助け合った, 間に合ったのは、皆さんが協力してくれた, 間に合ったのは、皆さんが手伝ってくれた, 間に合ったのは、鈴木さんがテストしてくれた, 間に合ったのは、鈴木さんのテストがあった, 間に合ったのは、田中さんが予約の仕組みを作ってくれた, 間に合ったのは、みんなで頑張った, 間に合ったのは、一人で悩まなかった, 間に合ったのは、チームワークがよかった, うまくいったのは、早く相談した, うまくいったのは、みんなで早く相談した, うまくいったのは、困った時にすぐ相談した, うまくいったのは、すぐ相談した, うまくいったのは、すぐに相談した, うまくいったのは、早めに相談した, うまくいったのは、みんなで相談した, うまくいったのは、みんなで協力した, うまくいったのは、チームで協力した, うまくいったのは、みんなで助け合った, うまくいったのは、チームで助け合った, うまくいったのは、皆さんが協力してくれた, うまくいったのは、皆さんが手伝ってくれた, うまくいったのは、鈴木さんがテストしてくれた, うまくいったのは、鈴木さんのテストがあった, うまくいったのは、田中さんが予約の仕組みを作ってくれた, うまくいったのは、みんなで頑張った, うまくいったのは、一人で悩まなかった, うまくいったのは、チームワークがよかった]
+        core: [からです, からだと思います, からだと思う, から, からだ]
+    next: bucho_why
+    branches:
+      - accept:
+          - prefix: ['', やっぱり]
+            core: [チームワークです, チームワークだと思います, 皆さんのおかげです, みんなのおかげです, チームのおかげです, 相談です,
+              早めの相談です, みんなで協力したので, 早く相談したので, みんなで頑張ったので, 皆さんが協力してくれたおかげです]
+        next: why_plain
+
+  bucho_why:
+    type: line
+    speaker: yamamoto
+    text: そうだね。間に合ったのは、困った時に一人で抱えないで、すぐ相談したからだ。これは、二月も続けよう。
+    source: authored
+    hints:
+      ja: 部長も、デモに間に合った理由は、困った時にすぐ話し合ったことだ、と言っています。二月も同じようにしたいそうです。
+      note: 「〜のは、〜からだ」＝理由を文の最後で言う形。「抱える」＝問題などを自分だけで持っている。
+      en: That's right. We made it because whenever we got stuck, nobody kept it to themselves; we talked right away. Let's keep that up in February.
+    teach: { words: [抱える], grammar: [g-no-wa-kara-da] }
+    next: holiday
+
+  why_plain:
+    type: line
+    speaker: yamamoto
+    text: うん、そうだね。間に合ったのは、困った時に一人で抱えないで、みんなですぐ相談したからだ。これは、二月も続けよう。
+    source: authored
+    hints:
+      ja: 部長は、デモに間に合った理由を「〜のは、〜からだ」の形で言い直しています。困った時に、すぐ話し合ったからです。
+      note: 「〜のは、〜からだ」＝理由を文の最後で言う形。「抱える」＝問題などを自分だけで持っている。
+      en: Yes, quite. We made it because whenever we got stuck, nobody kept it to themselves; we all talked right away. Let's keep that up in February.
+    teach: { words: [抱える], grammar: [g-no-wa-kara-da] }
+    next: holiday
+
+  holiday:
+    type: line
+    speaker: tanaka
+    text: それから、祝日の修正が設定だけで済んだのは、{player}さんが一月の初めに、祝日のことを小林さんに聞いておいたからだよ。
+    source: authored
+    hints:
+      ja: 祝日の予約の直しが、すぐに終わった理由は、{player}さんが一月の初めに、祝日のことを確かめておいたことだ、と田中先輩は言っています。
+      note: 「設定」＝機械やソフトの使い方を決めておくこと。「済む」＝それだけで終わる。「〜ておく」＝前もってする。
+      en: And the holiday fix only took a setting because you asked Kobayashi-san about holidays at the start of January.
+    teach: { words: [設定, 済む], grammar: [g-no-wa-kara-da] }
+    next: her_reply
+
+  her_reply:
+    type: choice
+    text: 田中先輩にほめられた。
+    source: authored
+    hints:
+      ja: 田中先輩に答えましょう。どちらでも大丈夫です。
+      note: 「たまたま」＝特に理由はなく、その時そうなった。「〜ておいてよかった」＝前もってして、いい結果になった。
+      en: Tanaka-san praised me.
+    options:
+      - { text: いえ、たまたま気になっただけです。, en: "Oh no, it just happened to catch my eye.", next: bucho_bad }
+      - { text: ありがとうございます。聞いておいて、よかったです。, en: "Thank you. I'm glad I asked.", next: bucho_bad }
+
+  bucho_bad:
+    type: line
+    speaker: yamamoto
+    text: じゃあ、次は、直したいこと。鈴木さん、どうかな。
+    source: authored
+    hints:
+      ja: 部長は、次に、うまくいかなかったことを話そう、と言っています。最初に、鈴木さんに聞いています。
+      note: 「直したいこと」＝次はよくしたいこと。「どうかな」＝どう思う？（やさしい聞き方）。
+      en: Next, what we want to do better. Suzuki-san, what do you think?
+    next: kohai
+
+  kohai:
+    type: branch
+    if: { flag: kohai_home, equals: stayed }
+    then: suzuki_stayed
+    else: suzuki_sent
+
+  suzuki_sent:
+    type: line
+    speaker: suzuki
+    text: 僕は、一月は残業ばかりしていました。一人で悩んでばかりいないで、もっと早く聞けばよかったです。あの夜、田中さんにリストを送ったら、すぐ解決しましたから。
+    source: authored
+    hints:
+      ja: 鈴木さんは、一月は毎晩遅くまで働いた、と言っています。一人で考えないで、早く聞けばよかったそうです。田中さんに見てもらったら、すぐ問題がなくなりました。
+      note: 「名詞＋ばかりしている」「て形＋ばかりいる」＝そればかりで、ほかのことをしない。「解決する」＝問題がなくなる。
+      en: In January I did nothing but overtime. Instead of just worrying on my own, I should have asked sooner. That night, as soon as I sent my list to Tanaka-san, it got solved.
+    teach: { words: [残業, 悩む, 解決], grammar: [g-te-bakari-iru] }
+    next: bucho_kohai
+
+  suzuki_stayed:
+    type: line
+    speaker: suzuki
+    text: 僕は、一月は残業ばかりしていました。あの夜も、{player}さんに残ってもらって……。一人で悩んでばかりいて、すみませんでした。
+    source: authored
+    hints:
+      ja: 鈴木さんは、一月は毎晩遅くまで働いた、と言っています。あの夜は{player}さんも一緒に残ってくれたので、申し訳ないと思っています。
+      note: 「名詞＋ばかりしている」「て形＋ばかりいる」＝そればかりで、ほかのことをしない。「悩む」＝どうしたらいいか、ずっと考えて苦しむ。
+      en: In January I did nothing but overtime. That night you stayed with me too... I'm sorry I kept worrying on my own.
+    teach: { words: [残業, 悩む], grammar: [g-te-bakari-iru] }
+    next: bucho_kohai
+
+  bucho_kohai:
+    type: line
+    speaker: yamamoto
+    text: 鈴木さん、謝ってばかりいないで、困ったら早めに声をかけていいんだよ。それも仕事のうちだ。
+    source: authored
+    hints:
+      ja: 部長は、鈴木さんに、あやまらなくていい、困った時は早く話していい、それも大切な仕事だ、と言っています。
+      note: 「謝ってばかりいないで」＝謝ることばかりしないで。「声をかける」＝話しかける。「〜のうち」＝〜の一部。
+      en: Suzuki-san, don't just keep apologising; it's fine to speak up early when you're stuck. That's part of the job too.
+    teach: { words: [謝る, 早め], grammar: [g-te-bakari-iru] }
+    next: write_q
+
+  # The てばかり target, as a short board note in plain past: (一人で)悩んでばかりいた, 残業ばかりしていた, 謝ってばかり
+  # いた, 遅くまで残ってばかりいた (also です／ます and ている). A plain note without ばかり (残業が多かった, 一人で悩んで
+  # いた) is correct and branches to write_plain, where 鈴木さん asks for ばかり.
+  write_q:
+    type: input
+    text: 鈴木さんの話を、ホワイトボードに短く書こう。
+    source: authored
+    hints:
+      ja: 鈴木さんは、一月は残業をたくさんして、一人で考えてばかりいました。「残業ばかりしていた」のように書きましょう。
+      note: 「名詞＋ばかりしていた」「て形＋ばかりいた」＝そればかりして、ほかのことをしなかった。
+      en: I'll write Suzuki-san's point on the whiteboard, briefly.
+    accept:
+      - prefix: ['', 一月は]
+        core: [残業ばかりしていた, 残業ばかりしていました, 残業ばかりしている, 一人で悩んでばかりいた, 一人で悩んでばかりいました,
+          悩んでばかりいた, 悩んでばかりいました, 一人で悩んでばかりいる, 謝ってばかりいた, 謝ってばかりいました, 遅くまで残ってばかりいた,
+          遅くまで残ってばかりいました, 残ってばかりいた, 残業ばかり, 一人で悩んでばかり, 悩んでばかり, 残業ばかりだった,
+          残業ばっかりしていた, 一人で悩んでばっかりいた, 悩んでばっかりいた, 残業ばっかり]
+    next: write_ok
+    branches:
+      - accept:
+          - prefix: ['', 一月は]
+            core: [残業が多かった, 残業が多かったです, 残業が多すぎた, 一人で悩んでいた, 一人で悩んだ, 一人で悩んでいました, 毎晩遅くまで残っていた,
+              毎晩残業した, 毎晩残業していた, 遅くまで残業した, 相談が遅かった, 相談が遅れた, 早く相談しなかった, もっと早く聞けばよかった]
+        next: write_plain
+
+  write_ok:
+    type: line
+    speaker: suzuki
+    text: はい、それです……。二月は、悩んでばかりいないで、すぐ聞くようにします。
+    source: authored
+    hints:
+      ja: 鈴木さんは、そのとおりだと言っています。二月は、一人で考えこまないで、すぐに質問するそうです。
+      note: 「〜てばかりいないで」＝そればかりしないで。「〜ようにします」＝そうできるように、気をつける。
+      en: Yes, that's it... In February I'll ask right away instead of just worrying.
+    teach: { grammar: [g-te-bakari-iru] }
+    next: tanaka_test
+
+  write_plain:
+    type: line
+    speaker: suzuki
+    text: あの、「残業ばかりしていた」って書いてください。本当に、そればかりだったので……。二月は、すぐ聞くようにします。
+    source: authored
+    hints:
+      ja: 鈴木さんは、残業がとても多かったので、「残業ばかりしていた」と書いてほしい、と言っています。
+      note: 「名詞＋ばかりしていた」＝そればかりして、ほかのことをしなかった。「〜ようにします」＝そうできるように、気をつける。
+      en: Um, please write "did nothing but overtime". That's really all it was... In February I'll ask right away.
+    teach: { grammar: [g-te-bakari-iru] }
+    next: tanaka_test
+
+  tanaka_test:
+    type: line
+    speaker: tanaka
+    text: 私は、テストの時間がもう少しほしかったな。二月のテストには森課長も来るし、今度は早めに始めたいね。
+    source: authored
+    hints:
+      ja: 田中先輩は、一月はテストをする時間が足りなかった、と言っています。二月は、お客さんの森課長も来るので、テストを早く始めたいそうです。
+      note: 「もう少し」＝あと少し。「早めに」＝いつもより少し早く。
+      en: For me, I wish we'd had a bit more time for testing. Section Chief Mori is coming to the February test, so let's start earlier this time.
+    next: her_point
+
+  # Option 3 is the etiquette slip (its en is literal).
+  her_point:
+    type: choice
+    text: 部長がこっちを見た。わたしの「次に直したいこと」は……。
+    source: authored
+    hints:
+      ja: 自分が次によくしたいことを言いましょう。チームで、次にどうするかを考えるのが大切です。
+      note: 「予定を立てる」＝いつ何をするか、先に決める。「順番」＝どれを先にして、どれをあとにするか。
+      en: The boss looks at me. What I want to do better next time is...
+    options:
+      - { text: わたしも、一月は残業ばかりしていました。二月は、早めに予定を立てたいです。, en: "I did nothing but overtime in January too. In February I want to plan ahead earlier.", next: bucho_point }
+      - { text: デモの準備ばかりで、ほかの仕事が遅れてしまいました。二月は、仕事の順番を先に決めたいです。, en: "It was all demo preparation, so my other work fell behind. In February I want to decide the order of tasks first.", next: bucho_point }
+      - text: 森課長が急に日にちを変えたのが、一番の問題だったと思います。
+        en: "I think the biggest problem was Section Chief Mori suddenly changing the date."
+        next: her_again
+        etiquette:
+          ja: 振り返りでは、ほかの人、特にお客様のせいにしないで、自分たちに何ができたかを話すことが多いです。急な変更は、「次はどう準備するか」の話にするといいかもしれません。
+          en: In a retrospective, people usually talk about what the team itself could do, rather than blaming someone else, least of all the client. A sudden change is better turned into "how do we prepare next time".
+
+  # After the slip: only the two other points.
+  her_again:
+    type: choice
+    text: ……お客様のせいにしても、次はよくならないか。自分たちにできることを言おう。
+    source: authored
+    hints:
+      ja: 森課長のせいにするのではなく、チームや自分が次にできることを言いましょう。
+      note: 「〜のせいにする」＝悪いことの理由を、人に向ける。「自分たち」＝自分と、同じチームの人。
+      en: "...Blaming the client won't make next time any better. I'll say what we can do ourselves."
+    options:
+      - { text: わたしも、一月は残業ばかりしていました。二月は、早めに予定を立てたいです。, en: "I did nothing but overtime in January too. In February I want to plan ahead earlier.", next: bucho_point }
+      - { text: デモの準備ばかりで、ほかの仕事が遅れてしまいました。二月は、仕事の順番を先に決めたいです。, en: "It was all demo preparation, so my other work fell behind. In February I want to decide the order of tasks first.", next: bucho_point }
+
+  bucho_point:
+    type: line
+    speaker: yamamoto
+    text: うん。一月が大変だったのは、急な変更に対して、予定に余裕がなかったからだね。二月は、少し余裕を持って進めよう。
+    source: authored
+    hints:
+      ja: 部長は、一月が大変だった理由は、予定がぎりぎりで、急な変更に対応できる時間がなかったことだ、と言っています。
+      note: 「〜のは、〜からだ」＝理由を文の最後で言う形。「余裕」＝時間やお金などが、まだ足りていて、残っていること。
+      en: Right. January was hard because our schedule had no slack for sudden changes. In February let's move forward with a little room to spare.
+    teach: { words: [余裕], grammar: [g-no-wa-kara-da] }
+    next: board
+
+  board:
+    type: line
+    style: document
+    text: |-
+      一月の振り返り
+      【よかったこと】
+      ・デモに間に合った（困った時に、すぐ相談したから）
+      ・祝日の修正が、設定だけで済んだ（一月の初めに確認したから）
+      【次に直したいこと】
+      ・残業ばかりしていた → 予定に余裕を持つ
+      ・一人で悩んでばかりいた → 早めに声をかける
+      ・テストの時間が足りなかった → 二月は早めにテストを始める
+    source: authored
+    hints:
+      ja: ホワイトボードに、一月のよかったことと、次に直したいことが書いてあります。（）の中は理由です。
+      note: 「→」のあとは、次にすること。「足りない」＝必要な量より少ない。
+      en: "January look-back. What went well: we made the demo in time (because we talked right away when stuck); the holiday fix took only a setting (because we checked at the start of January). To do better: did nothing but overtime → leave room in the schedule; kept worrying alone → speak up early; not enough time for testing → start testing earlier in February."
+    teach: { words: [足りる], grammar: [g-te-bakari-iru, g-no-wa-kara-da] }
+    next: bucho_close
+
+  bucho_close:
+    type: line
+    speaker: yamamoto
+    text: よし。二月は、いよいよ開発の本番だ。二月二十六日の納品まで、このチームなら大丈夫。よろしく頼むよ。
+    source: authored
+    hints:
+      ja: 部長は、二月はプログラムを作る大切な月だ、と言っています。二十六日に完成したものを渡すまで、このチームならできる、と信じています。
+      note: 「いよいよ」＝とうとう、その時が来た。「本番」＝練習ではない、本当の時。「納品」＝作ったものをお客さんに渡すこと。
+      en: All right. February is the real thing for development. With this team, we'll be fine all the way to the delivery on 26 February. I'm counting on you.
+    teach: { words: [いよいよ, 本番, 納品] }
+    next: close
+
+  close:
+    type: line
+    text: ホワイトボードをスマホで撮って、チームのチャットに送った。一月は残業ばかりしていたけれど、悪い一か月じゃなかった。
+    source: authored
+    hints:
+      ja: ホワイトボードの写真を撮って、チームのみんなに送りました。一月は忙しかったけれど、いい一か月だった、と思っています。
+      note: 「撮る」＝写真を作る。「名詞＋ばかりしていた」＝そればかりしていた。「〜けれど」＝〜が（反対のことを続ける）。
+      en: I take a photo of the whiteboard on my phone and send it to the team chat. January was nothing but overtime, but it wasn't a bad month.
+    teach: { grammar: [g-te-bakari-iru] }
+    next: done
+
+  done:
+    type: end
