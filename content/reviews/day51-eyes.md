@@ -25,3 +25,8 @@ Written by the implementer (Claude, agent C), 2026-12-23. All lines `source: aut
 ## Decisions
 
 (controller's language review)
+
+## Claude review (2026-12-23)
+
+Read in full; no changes. Set `review: ai-checked`.
+Checked: the 加湿器 is the one she ordered on day 13 (her cold). Slot order eyes (夕方) before kohai (夜) accepted.
