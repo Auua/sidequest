@@ -93,7 +93,7 @@ describe('day35-back playthrough', () => {
   })
 
   it('no sato_keeps_parcels (false or unset): no parcel, straight to the gift', () => {
-    for (const flags of [{}, { sato_keeps_parcels: false }]) {
+    for (const flags of [{}, { sato_keeps_parcels: false }] as StoryState['flags'][]) {
       const r = start('parcels', flags)
       walk(r, ['parcel_no'])
       expect(nodeOf(r)).toBe('gift')

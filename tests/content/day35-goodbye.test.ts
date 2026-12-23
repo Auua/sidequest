@@ -94,7 +94,7 @@ describe('day35-goodbye playthrough', () => {
   })
 
   it('osechi_dish nishime or unset → box_nishime', () => {
-    for (const flags of [{ osechi_dish: 'nishime' }, {}]) {
+    for (const flags of [{ osechi_dish: 'nishime' }, {}] as StoryState['flags'][]) {
       const r = start('osechi', flags)
       expect(nodeOf(r)).toBe('box_nishime')
       r.advance()
