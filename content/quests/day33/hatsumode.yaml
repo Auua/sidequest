@@ -1,0 +1,415 @@
+# Day 33, 昼 at the 近所の神社 (Friday 1 January 2027, 元日): 初詣 with the family and 健太さん's children after lunch.
+# A no-walk slot (location away, away: shrine). All profiles; 陽太くん's line has a male-player variant ({player}くん), and
+# the wish choice has an f-m variant with a wish about ハルト (romance stays f-m).
+# Canon before today (day33-osechi): 父, 母, おばあちゃん, 健太さん, 陽太くん (7) and さくらちゃん (4, shy) go to the
+#   近所の神社 after lunch; the children got their お年玉 at lunchtime; 父 speaks stiff です／ます; 健太さん calls his
+#   children by bare name.
+# Flow: open (鳥居, 行列) → sando (おばあちゃん: walk at the side of the 参道) → temizu_intro (手水舎) → temizu (choice;
+#   etiquette: drinking from the 柄杓) → temizu_again → temizu_done (the order) → saisen (父: 五円玉, ご縁) → sanpai
+#   (父: 二礼二拍手一礼) → wish (choice) → omikuji_intro (陽太くん pays with his own お年玉) → yota_slip (document: 大吉)
+#   → kichi_q (typed: 大吉と読みます; a bare 大吉 branches to kichi_plain) → kichi_done (健太さん) → my_slip (document:
+#   her 吉) → kaku_q (typed: 大きいの大と書きます; a bare 大きいの大 branches to kaku_plain) → kaku_done (陽太くん knows 大)
+#   → machibito (父: 待ち人は「まちびと」と読みます) → mama_tease → tie (choice: tie it or keep it) → tie_done | keep_done
+#   → close (さくらちゃん asleep on 健太さん's back) → end.
+# Grammar: new target g-to-yomimasu (kichi_q, kichi_plain, kaku_q, kaku_plain, machibito; her typed answers). Review:
+#   g-to-kaite-aru (machibito 〜と書いてありますね, kinton-style 〜という意味: saisen), g-chan-kun (omikuji_intro,
+#   machibito: 父 calls her by bare name), g-mo (kaku_done 大吉もいいけど).
+# Etiquette point: at the 手水舎 you don't put your lips to the 柄杓 or drink the water: you pour water into your left hand
+#   and rinse your mouth from it (hedged; some shrines now have running water and no ladles). The slip's en is literal.
+# Reads: none. Flags set: omikuji_kept = true (she kept her 吉 in her wallet) | false (she tied it to the rope by the 手水舎).
+# validate warnings kept: see the comments next to the readings (merged names and numbers; 陽太くん as in day33-osechi).
+# Typed answers in full forms; the engine strips fillers and a final ね／よ and expands って.
+id: day33-hatsumode
+title: 昼・初詣とおみくじ
+review: unreviewed
+start: open
+readings:
+  初詣: はつもうで
+  鳥居: とりい
+  行列: ぎょうれつ
+  参道: さんどう
+  真ん中: まんなか
+  通り道: とおりみち
+  端: はし
+  手水舎: ちょうずや      # kuromoji splits 手水＋舎
+  清める: きよめる
+  柄杓: ひしゃく
+  柄: え
+  お賽銭: おさいせん
+  五円玉: ごえんだま
+  ご縁: ごえん
+  二礼二拍手一礼: にれいにはくしゅいちれい
+  お辞儀: おじぎ
+  一回: いっかい
+  二回: にかい
+  おみくじ: おみくじ     # kuromoji splits お＋み＋くじ
+  陽太くん: ようたくん
+  陽太: ようた
+  健太さん: けんたさん
+  お年玉: おとしだま
+  第三番: だいさんばん
+  第十二番: だいじゅうにばん
+  大吉: だいきち
+  吉: きち
+  願望: がんぼう
+  待ち人: まちびと
+  学問: がくもん
+  大: だい
+  一番: いちばん
+  境内: けいだい
+  背中: せなか
+  手: て                 # 二回手をたたいて: kuromoji reads しゅ
+  上: うえ               # いちばん上の: kuromoji reads じょう
+  行っ: { reading: いっ, base: 行く }   # 行ってよし: not おこなっ
+  二人: ふたり
+senses:
+  引く: { id: 1169250, sense: 4 }      # おみくじを引く: "to draw (a lot)"
+  すすぐ: 2827411                      # "to rinse (one's mouth)"
+  ご縁: { id: 2803760, sense: 2 }       # "relationship, tie" (the 五円 pun)
+  吉: { id: 2230960, sense: 1 }         # the omikuji result
+  待ち人: { id: 1769860, sense: 1 }     # "person being waited for"
+  端: { id: 1581610, sense: 1 }
+  お賽銭: 1573140                       # 賽銭 "monetary offering"
+  おみくじ: 1270440
+nodes:
+  open:
+    type: line
+    text: お昼ごはんのあと、みんなで近所の神社へ初詣に来た。鳥居の前には、もう行列ができている。
+    source: authored
+    hints:
+      ja: 昼ごはんを食べてから、家族みんなで近くの神社に、新年のお参りに来ました。入り口の門の前に、人がたくさん並んでいます。
+      note: 「鳥居」＝神社の入り口にある、赤い門のようなもの。「行列」＝人が長く並んでいること。「できている」＝もうある状態。
+      en: After lunch we all came to the shrine nearby for the first visit of the year. There's already a queue in front of the torii.
+    teach: { words: [鳥居, 行列] }
+    next: sando
+
+  sando:
+    type: line
+    speaker: obaachan
+    text: 参道の真ん中は、神様の通り道なのよ。少し端を歩きましょうね。
+    source: authored
+    hints:
+      ja: 神社の中の道のまん中は、神様が通る所だと言われています。だから、道の横のほうを歩きます。
+      note: 「参道」＝神社に行くための道。「真ん中」＝ちょうど中心。「通り道」＝通る道。「端」＝はしっこ、横のほう。
+      en: The middle of the approach is the gods' path, you know. Let's walk a little to the side.
+    teach: { words: [参道, 端] }
+    next: temizu_intro
+
+  temizu_intro:
+    type: line
+    speaker: obaachan
+    text: お参りの前に、手水舎で手と口を清めるのよ。
+    source: authored
+    hints:
+      ja: 神様にお願いをする前に、水のある所で、手と口をきれいにします。
+      note: 「お参り」＝神社やお寺に行って、手を合わせること。「手水舎」＝手や口を洗う水がある所（てみずや、とも読みます）。「清める」＝きれいにする。
+      en: Before we pray, we purify our hands and mouth at the water basin.
+    teach: { words: [お参り, 手水舎, 清める] }
+    next: temizu
+
+  # Option 3 is the etiquette slip (drinking straight from the ladle). Its en is literal.
+  temizu:
+    type: choice
+    text: 水の上に、柄杓がいくつも並んでいる。まず、どうしよう。
+    source: authored
+    hints:
+      ja: 水をくむための、長い持つ所のある道具が並んでいます。最初に何をしますか。
+      note: 「柄杓」＝水をくむ、長い柄のついた道具。手水では、ふつう右手で柄杓を持って、左手から洗います。
+      en: There are several ladles laid over the water. What shall I do first?
+    teach: { words: [柄杓] }
+    options:
+      - text: 右手で柄杓を持って、左手に水をかけよう。
+        en: I'll take a ladle in my right hand and pour water over my left hand.
+        next: temizu_done
+      - text: おばあちゃんのやり方を見て、まねしよう。
+        en: I'll watch how Grandma does it and copy her.
+        next: temizu_done
+      - text: のどがかわいたし、柄杓に直接口をつけて、水を飲もう。
+        en: I'm thirsty, so I'll put my lips to the ladle and drink the water.
+        next: temizu_again
+        etiquette:
+          ja: 手水の水は、飲むためのものではありません。柄杓に直接口をつけるのも、よくないとされています。口をすすぐ時は、左手に水を受けて、その水ですすぎます（最近は、柄杓を置かずに、流れる水で清める神社もあります）。
+          en: The water at the 手水舎 is not for drinking, and putting your lips to the ladle is considered bad form. To rinse your mouth, pour water into your left hand and rinse from that (some shrines now have running water and no ladles).
+
+  # After the slip: only the two good options.
+  temizu_again:
+    type: choice
+    source: authored
+    hints:
+      ja: もう一度考えましょう。手水の水は、手と口を清めるためのものです。
+      note: 右手で柄杓を持って、まず左手を洗います。わからない時は、ほかの人のやり方を見ましょう。
+      en: Think again. The water is for purifying your hands and mouth.
+    options:
+      - text: 右手で柄杓を持って、左手に水をかけよう。
+        en: I'll take a ladle in my right hand and pour water over my left hand.
+        next: temizu_done
+      - text: おばあちゃんのやり方を見て、まねしよう。
+        en: I'll watch how Grandma does it and copy her.
+        next: temizu_done
+
+  temizu_done:
+    type: line
+    speaker: obaachan
+    text: そうそう。左手、右手の順に洗って、左手に受けた水で口をすすぐ。最後に、柄杓を立てて、柄を流すのよ。
+    source: authored
+    hints:
+      ja: 左手を洗い、次に右手を洗います。左手に水をためて、その水で口をきれいにします。最後に、柄杓をたてにして、持つ所に水を流します。
+      note: 「順に」＝決まった順番で。「すすぐ」＝水で口の中をきれいにする。「柄」＝柄杓の、手で持つ長い所。
+      en: That's it. Wash your left hand, then your right, and rinse your mouth with water poured into your left hand. Last of all, stand the ladle up and let the water run down the handle.
+    teach: { words: [すすぐ] }
+    next: saisen
+
+  saisen:
+    type: line
+    speaker: chichi
+    text: お賽銭は、五円玉がいいと言われています。「ご縁」がありますように、という意味です。
+    source: authored
+    hints:
+      ja: 神様にあげるお金は、五円の硬貨がいいそうです。「ごえん」は、人とのいいつながり、という言葉と同じ音です。
+      note: 「お賽銭」＝お参りの時に、神様にあげるお金。「ご縁」＝人とのつながり。「五円（ごえん）」と同じ音です。「〜という意味です」＝そういうことを表している。
+      en: They say a five-yen coin is good for the offering. It means "may you have good ties" (go-en).
+    teach: { words: [お賽銭, ご縁], grammar: [g-to-kaite-aru] }
+    next: sanpai
+
+  sanpai:
+    type: line
+    speaker: chichi
+    text: お参りは、二礼二拍手一礼です。二回お辞儀をして、二回手をたたいて、最後にもう一回お辞儀をします。
+    source: authored
+    hints:
+      ja: 神社でのお参りのしかたです。二回頭を下げて、手を二回鳴らして、最後にもう一回頭を下げます。
+      note: 「二礼二拍手一礼」＝二回礼をして、二回手をたたき、一回礼をすること。「お辞儀」＝頭を下げてする挨拶。
+      en: At a shrine you pray with two bows, two claps and one bow. Bow twice, clap twice, and bow once more at the end.
+    teach: { words: [二礼二拍手一礼, お辞儀] }
+    next: wish
+
+  wish:
+    type: choice
+    text: お賽銭を入れて、二回お辞儀をして、手を二回たたいた。心の中で、何をお願いしよう。
+    source: authored
+    hints:
+      ja: お参りのしかたのとおりにしました。神様に、心の中で何をお願いしますか。
+      note: 「〜ますように」＝そうなってほしい、と願う言い方。お願いのあとで、最後にもう一回お辞儀をします。
+      en: I put in my coin, bowed twice and clapped twice. What shall I wish for?
+    options:
+      - { text: 家族みんなが、今年も元気でいられますように。, en: May all my family stay well this year too., next: omikuji_intro }
+      - { text: 今年も、仕事がうまくいきますように。, en: May work go well this year too., next: omikuji_intro }
+    variants:
+      - when: { player: female, partner: male }
+        options:
+          - { text: 家族みんなが、今年も元気でいられますように。, en: May all my family stay well this year too., next: omikuji_intro }
+          - { text: 今年も、仕事がうまくいきますように。, en: May work go well this year too., next: omikuji_intro }
+          - { text: ハルトと、今年もいい一年になりますように。, en: May this be another good year with Haruto., next: omikuji_intro }
+
+  omikuji_intro:
+    type: line
+    speaker: yota
+    text: '{player}ちゃん、おみくじ引こう！ ぼく、自分のお年玉で引く！'
+    source: authored
+    hints:
+      ja: お参りが終わると、陽太くんが、運を占う紙を引こうと誘いました。もらったばかりのお年玉で、お金を払うそうです。
+      note: 「おみくじ」＝神社で引く、運を占う紙。「引く」＝ここでは、たくさんの中から一つ取ること。
+      en: Let's get our fortunes! I'm paying with my own New Year money!
+    teach: { words: [おみくじ, 引く], grammar: [g-chan-kun] }
+    variants:
+      - when: { player: male }
+        text: '{player}くん、おみくじ引こう！ ぼく、自分のお年玉で引く！'
+    next: yota_slip
+
+  yota_slip:
+    type: line
+    style: document
+    text: 陽太くんのおみくじ　第三番　大吉　願望　かなう　学問　よくできる
+    source: authored
+    hints:
+      ja: 陽太くんのおみくじです。いちばんいい結果が出ました。願いがかない、勉強もよくできる、と書いてあります。
+      note: 「大吉」＝おみくじで、いちばんいい結果。「願望」＝願い。「かなう」＝願ったとおりになる。
+      en: "Yota's fortune. No. 3. Excellent luck. Wishes: will come true. Study: will go well."
+    teach: { words: [大吉, 願望] }
+    next: kichi_q
+
+  # The target: 〜と読みます (or casual 〜って読むんだよ) to a child. A bare 大吉／だいきちだよ is a natural reply and branches
+  # to kichi_plain, where 父 models the target; both rejoin at my_slip.
+  kichi_q:
+    type: input
+    speaker: yota
+    text: ねえ、いちばん上の、この字。なんて読むの？
+    source: authored
+    hints:
+      ja: 陽太くんに、「大吉」の読み方を教えましょう。「〜と読みます」を使います。「だいきちと読みます」
+      note: 読み方を説明する時は「Nは〜と読みます」と言います。子どもや家族には「〜って読むんだよ」とも言います。
+      en: Hey, this word at the top. How do you read it?
+    accept:
+      - prefix: ['', これは、, それは、, この字は、, 大吉は、, これは「だいきち」, 陽太くん、, 陽太くん、これは、]
+        core: [大吉と読みます, 大吉と読む, 大吉と読むんだよ, 大吉と読むの, 大吉って読む, 大吉って読むんだよ, 大吉って読むの, 大吉と読むんです, 大吉と読みますよ]
+    next: kichi_done
+    branches:
+      - accept:
+          - prefix: ['', これは、, それは、, 陽太くん、]
+            core: [大吉, 大吉だよ, 大吉です, 大吉だね, 大吉じゃん, 大吉だ]
+        next: kichi_plain
+
+  kichi_plain:
+    type: line
+    speaker: chichi
+    text: そうですね。これは「だいきち」と読みます。いちばんいい、という意味ですよ。
+    source: authored
+    hints:
+      ja: お父さんが、大吉の読み方と意味を、陽太くんにもう一度教えています。
+      note: 「〜と読みます」＝読み方を説明する言い方。「〜という意味です」＝そういうことを表している。
+      en: That's right. It's read "daikichi". It means the very best.
+    teach: { grammar: [g-to-yomimasu] }
+    next: kichi_done
+
+  kichi_done:
+    type: line
+    speaker: kenta
+    text: 大吉か！ すごいな、陽太。いちばんいいやつだぞ。
+    source: authored
+    hints:
+      ja: 健太さんは、陽太くんのおみくじがいちばんいい結果で、よろこんでいます。
+      note: 「〜か！」＝おどろいた時の言い方。「やつ」＝ここでは「もの」の話し言葉。親は自分の子を名前だけで呼びます（呼び捨て）。
+      en: Daikichi! Great, Yota. That's the best one there is.
+    teach: { grammar: [g-chan-kun] }
+    next: my_slip
+
+  my_slip:
+    type: line
+    style: document
+    text: 第十二番　吉　願望　思うようになる　待ち人　来る　遅くなる　旅行　行ってよし
+    source: authored
+    hints:
+      ja: 自分のおみくじです。いい結果です。願いはかないそうです。会いたい人は来るけれど、少し遅くなるそうです。旅行はいいそうです。
+      note: 「吉」＝いい運。「思うようになる」＝思ったとおりになる。「待ち人」＝来るのを待っている人。「行ってよし」＝行ってもいい、行くといい。
+      en: "No. 12. Good luck. Wishes: will turn out as you hope. The one you wait for: will come, but late. Travel: good to go."
+    teach: { words: [吉, 待ち人] }
+    next: kaku_q
+
+  # The target: 〜と書きます, explaining a kanji with a known word (大きいの大). Casual って書くんだよ too. A bare
+  # 大きいの大 is natural and branches to kaku_plain (父 models the full sentence); both rejoin at kaku_done.
+  kaku_q:
+    type: input
+    speaker: yota
+    text: '{player}ちゃんのは「吉」だけだね。じゃあ、「だいきち」の「だい」って、どう書くの？'
+    source: authored
+    hints:
+      ja: 「大吉」の「大」は、「大きい」の「大」と同じ字です。「〜と書きます」を使って教えましょう。「大きいの大と書きます」
+      note: 漢字の書き方は、よく知っている言葉を使って「大きいの『大』と書きます」のように説明します。子どもには「〜って書くんだよ」とも言います。
+      en: Yours is only "kichi". So how do you write the "dai" of daikichi?
+    variants:
+      - when: { player: male }
+        text: '{player}くんのは「吉」だけだね。じゃあ、「だいきち」の「だい」って、どう書くの？'
+    accept:
+      - prefix: ['', 大吉の大は、, だいは、, 「だい」は、, それは、, 陽太くん、]
+        core: [大きいの大と書きます, 大きいの大と書く, 大きいの大と書くんだよ, 大きいの大って書く, 大きいの大って書くんだよ, 大きいの大と書くの, 大きいという字と書きます, 大きいという字を書くんだよ, 大人の大と書きます, 大人の大と書く, 大人の大って書くんだよ, 大きいの大の字と書きます]
+    next: kaku_done
+    branches:
+      - accept:
+          - prefix: ['', 大吉の大は、, だいは、, 「だい」は、, それは、, 陽太くん、]
+            core: [大きいの大, 大きいの大だよ, 大きいの大です, 大きいの大の字, 大きいの大の字だよ, 大人の大, 大人の大だよ, 大きいっていう字, 大きいっていう字だよ, 大きいの大と同じ, 大きいの大と同じだよ]
+        next: kaku_plain
+
+  kaku_plain:
+    type: line
+    speaker: chichi
+    text: そうですね。「大きい」の「大」と書きます。
+    source: authored
+    hints:
+      ja: お父さんが、「〜と書きます」を使って、もう一度ていねいに説明しました。
+      note: 「〜と書きます」＝書き方を説明する言い方。
+      en: Quite right. It's written with the 大 of 大きい ("big").
+    teach: { grammar: [g-to-yomimasu] }
+    next: kaku_done
+
+  kaku_done:
+    type: line
+    speaker: yota
+    text: あ、知ってる！ 学校で習った！ でも、{player}ちゃんの「吉」もいいね。
+    source: authored
+    hints:
+      ja: 陽太くんは、「大」の字を学校で習ったので知っていました。「吉」も、いい結果だと言っています。
+      note: 「習う」＝教えてもらって覚える。「吉もいいね」＝大吉だけでなく、吉も（Nも）。
+      en: Oh, I know that one! We learned it at school! Your "kichi" is good too, though.
+    teach: { grammar: [g-mo, g-chan-kun] }
+    variants:
+      - when: { player: male }
+        text: あ、知ってる！ 学校で習った！ でも、{player}くんの「吉」もいいね。
+    next: machibito
+
+  machibito:
+    type: line
+    speaker: chichi
+    text: '{player}、ここの「待ち人」は「まちびと」と読みます。「来る、遅くなる」と書いてありますね。'
+    source: authored
+    hints:
+      ja: お父さんが、おみくじの「待ち人」という言葉の読み方を教えてくれました。会いたい人は来るけれど、遅くなる、と書いてあります。
+      note: 「〜と読みます」＝読み方の説明。「〜と書いてあります」＝紙に書かれていることを伝える形（別の使い方）。親は子どもを名前だけで呼びます。
+      en: This "待ち人" here is read "machibito". It says "will come, but late".
+    teach: { words: [待ち人], grammar: [g-to-yomimasu, g-to-kaite-aru, g-chan-kun] }
+    next: mama_tease
+
+  mama_tease:
+    type: line
+    speaker: mama
+    text: 待ち人は、会いたい人のことよ。いい人が来るってことかもね。ちょっと遅くなるみたいだけど。
+    source: authored
+    hints:
+      ja: お母さんは、「待ち人」は会いたい人のことだと言って、少しからかっています。
+      note: 「〜ってこと」＝「〜ということ」の話し言葉。「〜みたい」＝〜のようだ。
+      en: The "one you wait for" means someone you want to see. Maybe it means someone nice is coming. A bit late, it seems.
+    next: tie
+
+  tie:
+    type: choice
+    text: 手水舎の近くに、おみくじを結ぶ所がある。このおみくじは、どうしよう。
+    source: authored
+    hints:
+      ja: 神社には、引いたおみくじを結んでいく所があります。持って帰ってもかまいません。
+      note: 「結ぶ」＝ひもなどを、ほどけないようにつなぐ。おみくじは、結んでいく人も、持って帰る人もいます。
+      en: Near the water basin there's a place to tie your fortune. What shall I do with mine?
+    teach: { words: [結ぶ] }
+    options:
+      - text: 吉だから、財布に入れて持って帰ろう。
+        en: It's good luck, so I'll take it home in my wallet.
+        next: keep_done
+        effects: { flags: { omikuji_kept: true } }
+      - text: みんなと同じように、ここに結んでいこう。
+        en: I'll tie it here like everyone else.
+        next: tie_done
+        effects: { flags: { omikuji_kept: false } }
+
+  keep_done:
+    type: line
+    text: おみくじを小さくたたんで、財布に入れた。今年一年、お守りのかわりだ。
+    source: authored
+    hints:
+      ja: おみくじを折って、お金を入れるものの中にしまいました。今年はずっと持っています。
+      note: 「たたむ」＝折って小さくする。「お守り」＝神社でもらう、自分を守ってくれるもの。「〜のかわり」＝〜の代わりになるもの。
+      en: I folded the slip small and put it in my wallet. It'll be my lucky charm for the year.
+    teach: { words: [財布, お守り] }
+    next: close
+
+  tie_done:
+    type: line
+    text: 白いおみくじが、たくさん結んである。その中に、自分のおみくじも結んだ。
+    source: authored
+    hints:
+      ja: たくさんの人が、白いおみくじを結んでいます。自分のものも、そこに結びました。
+      note: 「結んである」＝だれかが結んで、そのままになっている（〜てある）。「自分のおみくじも」＝ほかの人と同じように（Nも）。
+      en: Lots of white fortune slips are tied there. I tied mine among them.
+    teach: { grammar: [g-mo] }
+    next: close
+
+  close:
+    type: line
+    text: 帰り道、さくらちゃんは健太さんの背中で眠ってしまった。陽太くんは、大吉のおみくじを大事そうに持っている。
+    source: authored
+    hints:
+      ja: 家に帰る道で、さくらちゃんはお父さんにおんぶされて寝てしまいました。陽太くんは、いちばんいいおみくじを、大切に持っています。
+      note: 「帰り道」＝帰る時の道。「背中」＝体のうしろ側。「眠ってしまった」＝寝てしまった。「大事そうに」＝大切にしている様子で。
+      en: On the way home, Sakura fell asleep on Kenta's back. Yota is holding his "excellent luck" fortune as if it were treasure.
+    teach: { words: [背中, 眠る] }
+    next: done
+
+  done:
+    type: end
