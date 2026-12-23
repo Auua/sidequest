@@ -15,3 +15,9 @@ Written by the implementer (Claude, agent B), 2026-12-23. Fictional, `source: au
 ## Decisions
 
 (controller's language review)
+
+## Controller language review (Claude, 2026-12-23; no Gemini)
+
+- Read the article, headline, English summary, readings and senses.
+
+**Decisions:** no changes: きのう = 26 Dec matches day 22's 26日から混む; pins checked.

@@ -17,3 +17,9 @@ Written by the implementer (Claude, agent B), 2026-12-23. Fictional, `source: au
 ## Decisions
 
 (controller's language review)
+
+## Controller language review (Claude, 2026-12-23; no Gemini)
+
+- Read the article, headline, English summary, readings and senses.
+
+**Decisions:** headline shortened to 北日本で大雪に注意 (a request form reads oddly as a headline); body unchanged.

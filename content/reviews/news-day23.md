@@ -15,3 +15,9 @@ Written by the implementer (Claude, agent B), 2026-12-23. Fictional, `source: au
 ## Decisions
 
 (controller's language review)
+
+## Controller language review (Claude, 2026-12-23; no Gemini)
+
+- Read the article, headline, English summary, readings and senses.
+
+**Decisions:** no changes: 冬至 2026 falls on 22 Dec in Japan (matches day 23); readings and pins checked.
