@@ -1,0 +1,351 @@
+# Day 44, 昼 at the ラーメン屋 (Tuesday 12 January 2027, the day after the 成人の日 holiday): lunch with 田中先輩 (all
+#   profiles). She asks advice about the 大川商事 project (小林さん has not answered the 画面の案 yet, and 森課長 wants the
+#   screens fixed this month) and, if she chooses, vaguely about "a friend" who has gone quiet (f-m: she means ハルト but
+#   says 友だち; other profiles: just a friend). 田中先輩's advice: mail again this afternoon (day44-client-mail).
+# Canon before today: day 3 (the ramen shop: 食券 first; the player speaks です／ます and calls her 田中さん); day 38–39 (the
+#   kickoff; the 要望; she and 田中先輩 drafted the 画面の案 by Fri 8 Jan; schedule: January 要望 and 画面の設計, early February
+#   開発, 納品 二月二十六日; 部長: the end-of-February delivery can't move). New today: they sent the 画面の案 to 小林さん on
+#   Friday afternoon (8 Jan) and asked for comments; no answer yet (Monday was a holiday); 森課長 said at the kickoff he
+#   wants the screens decided within January (今月中).
+# Flow: open (食券, counter) → t_start (連休明け; has 小林さん answered?) → reply_q (typed: まだ来ていません) → worry (choice;
+#   etiquette: complaining about the client by name in a shop → worry_again with the two remaining) → t_hazu (もう見ている
+#   はずだよ) → t_wake (必ずしも問題があるわけじゃない) → t_tara (もう一度メールしてみたらどう？) → plan_q (typed: そうして
+#   みます／夕方に送ってみます) → t_tarai (締め切りを一言書いておいたらいいよ) → ramen (店員) → eat → ask (choice: ask about
+#   the friend, or not) → friend_intro (f-m variant: she says 友だち for ハルト) → tell (choice, both fine) → t_friend1 (嫌われた
+#   わけじゃない) → t_friend2 (待ってみたら？ 元気になるといいね) → thanks → leave | no_ask → t_small → leave (うまくいくと
+#   いいね) → close → done.
+# Grammar (coverage map, day 44, both new):
+#   g-tara-dou (vault "Vたら［どう］？ (ehdotus)"): t_tara (メールしてみたらどう？), t_friend2 (待ってみたら？).
+#   g-to-ii-tara-ii (vault "Vといい・Vたらいい (toivottavasti, kannattaisi)"): t_tarai (書いておいたらいいよ), t_friend2 (元気に
+#     なるといいね), leave (うまくいくといいね).
+#   Ruling 6 (day 43's f-m-only targets for all profiles): g-hazu-desu (t_hazu もう見ているはずだよ), g-wake-dewa-nai (t_wake
+#     必ずしも…わけじゃない; t_friend1 嫌われたわけじゃない). Both are on the main path.
+#   Review: g-go-itadaku (t_tara ご確認いただけましたでしょうか, quoted).
+# Carried over: 食券 (day 3), 画面, 案 (day 39), 締め切り, 取引先 (day 29), 小林さん／森課長.
+# Speech: 田中先輩 casual-polite to the player (私, 〜よ, 〜ね); the player です／ます, calls her 田中さん; the 店員 接客敬語.
+# Etiquette point: talking about a client by name, or complaining about them, in a shop or on the train can be overheard;
+#   many companies ask staff not to (hedged).
+# Reads: none. Flags set: none (asking about the friend is not tracked).
+# New canon (docs/canon.md "Day 44 tanaka lunch").
+# validate warnings kept: 今月中／今週中 (merged readings こんげつちゅう／こんしゅうちゅう, not JMdict headwords; not taught),
+#   せる (causative お待たせ), しみる (authored gloss), ハルト (f-m variant of tell).
+# Typed answers in full forms; the engine strips fillers and a final ね／よ. A bare はい is in no list at reply_q (it would
+#   mean "yes, it came").
+id: day44-tanaka-lunch
+title: 昼・田中先輩のアドバイス
+review: unreviewed
+start: open
+readings:
+  田中: たなか
+  小林: こばやし
+  森: もり
+  大川商事: おおかわしょうじ
+  食券: しょっけん
+  連休明け: れんきゅうあけ
+  今月中: こんげつちゅう
+  今週中: こんしゅうちゅう
+  醤油: しょうゆ
+  案: あん
+  一言: ひとこと
+  二人: ふたり
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  案: { id: 1154770, sense: 1 }      # 画面の案: "plan; proposal", as in day39-requirements
+  しみる: { gloss: "to soak in; (of warmth) to spread through (a cold body)" }
+  無理: { id: 1530970, sense: 3 }    # 無理に聞かないで: "forcible, forced"
+  出す: { id: 1338180, sense: 2 }    # 名前を出す: "to put out, to reveal" (to mention a name)
+nodes:
+  open:
+    type: line
+    text: 火曜日の昼。田中先輩と、会社の近くのラーメン屋に来た。先に食券を買って、カウンターに並んで座る。
+    source: authored
+    hints:
+      ja: 田中先輩と、昼ご飯にラーメン屋に来ました。食券を買ってから、カウンター席に座りました。
+      note: 「食券」＝店で先に買う、料理のチケット。「カウンター」＝店の人の前にある、長いテーブルの席。
+      en: Tuesday lunchtime. I've come to the ramen shop near the office with Tanaka-senpai. We buy our meal tickets first and sit side by side at the counter.
+    teach: { words: [食券, カウンター] }
+    next: t_start
+
+  t_start:
+    type: line
+    speaker: tanaka
+    text: 連休明けって、なんだか体が重いね。……そうだ、画面の案、小林さんから返事来た？
+    source: authored
+    hints:
+      ja: 休みのあとで、体がつかれている感じがする、と田中先輩が言っています。それから、金曜日に送った画面の案に、小林さんが返事をしたか聞いています。
+      note: 「連休明け」＝続いた休みが終わったあと。「体が重い」＝つかれていて、動きたくない感じ。「案」＝考えて作った、まだ決まっていないもの。
+      en: The day after a long weekend, my body always feels so heavy. ...Oh, right, did Kobayashi-san get back to you about the screen proposal?
+    teach: { words: [連休明け, 重い, 案] }
+    next: reply_q
+
+  # No answer yet: まだ (です／来ていません／返事がありません), with or without いいえ. A bare はい would mean it came: no list.
+  reply_q:
+    type: input
+    text: まだ、何も来ていない。
+    source: authored
+    hints:
+      ja: まだ返事は来ていません。「まだ来ていません」と答えましょう。
+      note: 「まだ〜ていません」＝今までにしていない（これからするかもしれない）。「まだです」だけでも大丈夫です。
+      en: Nothing's come yet.
+    accept:
+      - prefix: ['', いいえ、, いえ、, それが、, それが、まだ, 実は、]
+        core: [まだです, まだ来ていません, まだ返事が来ていません, 返事はまだです, 返事はまだ来ていません, まだ返事がありません, まだ何も来ていません, まだありません, 来ていません, まだなんです, まだ来ていないんです, まだ返事がないんです, まだ連絡がありません, まだ来てないです, まだ何もないです, まだ]
+    next: worry
+
+  # Option 3 is the etiquette slip: naming and complaining about the client in a shop. Its en is literal.
+  worry:
+    type: choice
+    text: 少し心配なことを、田中さんに話そう。
+    source: authored
+    hints:
+      ja: 森課長は、画面を今月中に決めたいと言っていました。心配なことを、田中先輩に話しましょう。
+      note: 「今月中に」＝今月が終わる前に。「間に合う」＝決まった時までにできる。「おっしゃる」＝「言う」の尊敬語。
+      en: I'll tell Tanaka-san what's worrying me.
+    options:
+      - text: 金曜日に送ったんですけど……。森課長は、画面を今月中に決めたいとおっしゃっていたので、少し心配です。
+        en: "I sent it on Friday... Mori-kachō said he wants the screens decided this month, so I'm a bit worried."
+        next: t_hazu
+      - text: 今月中に画面を決めないと、二月の開発に間に合わないので、ちょっと気になっています。
+        en: "If we don't settle the screens this month, we won't make February's development, so it's on my mind."
+        next: t_hazu
+      - text: 大川商事の小林さん、返事が遅いですよね。ちょっと困ります。
+        en: "Kobayashi-san at Ōkawa Trading is slow to reply, isn't he? It's a bit of a problem."
+        next: worry_again
+        etiquette:
+          ja: 店や電車の中で、取引先の会社の名前や担当者の名前を出して、不満を言うと、ほかの人に聞こえてしまうことがあります。外では名前を出さない、悪く言わない、という会社も多いです。
+          en: Naming a client company or contact and complaining about them in a shop or on the train can be overheard. Many companies ask staff not to name clients or speak badly of them in public.
+
+  # After the slip: only the two remaining options.
+  worry_again:
+    type: choice
+    speaker: tanaka
+    text: しーっ。外で、お客さんの名前を出すのはやめておこう。誰が聞いてるかわからないからね。
+    source: authored
+    hints:
+      ja: 田中先輩は、店の中では取引先の名前を言わないように、と小さい声で言いました。名前を出さないで、心配なことを話しましょう。
+      note: 「しーっ」＝静かに、という合図。「名前を出す」＝名前を言う。「誰が聞いてるかわからない」＝知らない人が聞いているかもしれない。
+      en: Shh. Let's not use the client's name out here. You never know who's listening.
+    teach: { words: [出す] }
+    options:
+      - text: すみません。金曜日に送ったんですけど……。森課長は、画面を今月中に決めたいとおっしゃっていたので、少し心配です。
+        en: "Sorry. I sent it on Friday... Mori-kachō said he wants the screens decided this month, so I'm a bit worried."
+        next: t_hazu
+      - text: すみません。今月中に画面を決めないと、二月の開発に間に合わないので、ちょっと気になっています。
+        en: "Sorry. If we don't settle the screens this month, we won't make February's development, so it's on my mind."
+        next: t_hazu
+
+  t_hazu:
+    type: line
+    speaker: tanaka
+    text: 金曜日に送ったなら、もう見ているはずだよ。昨日は祝日だったし、今日は返事が溜まっていて忙しいんだと思う。
+    source: authored
+    hints:
+      ja: 金曜日に送ったので、小林さんはきっともう見ています。昨日は休みだったので、今日はメールがたくさんあって忙しいのだろう、と田中先輩は考えています。
+      note: 「見ているはずだ」＝理由があって、きっと見ていると思う（普通形＋はず）。「祝日」＝国の決めた休みの日。「溜まる」＝少しずつ増えて、たくさんになる。
+      en: If you sent it on Friday, he should have seen it by now. Yesterday was a holiday, so I expect he's busy today with replies piling up.
+    teach: { words: [祝日, 溜まる], grammar: [g-hazu-desu] }
+    next: t_wake
+
+  t_wake:
+    type: line
+    speaker: tanaka
+    text: 返事が遅いからって、必ずしも何か問題があるわけじゃないよ。年明けは、どこも忙しいから。
+    source: authored
+    hints:
+      ja: 返事が遅くても、いつも問題があるとは言えません。新しい年の始まりは、どの会社も忙しいです。
+      note: 「〜からって」＝「〜からといって」の話し言葉（それだけの理由で）。「必ずしも〜わけじゃない」＝いつも〜とは言えない。「年明け」＝新しい年になったばかりのころ。
+      en: Just because a reply is slow doesn't necessarily mean there's a problem. Everyone's busy at the start of the year.
+    teach: { words: [必ずしも, 年明け], grammar: [g-wake-dewa-nai] }
+    next: t_tara
+
+  t_tara:
+    type: line
+    speaker: tanaka
+    text: でも、気になるなら、夕方にもう一度メールしてみたらどう？ 「ご確認いただけましたでしょうか」って、やわらかく。
+    source: authored
+    hints:
+      ja: 心配なら、夕方にもう一回メールを送ってみては、と田中先輩が提案しています。ていねいに、やわらかい言い方で書くといいそうです。
+      note: 「〜てみたらどう？」＝ためしに〜するのはどう？（やわらかい提案）。「ご確認いただけましたでしょうか」＝見てもらえましたか、のとてもていねいな言い方。
+      en: But if it's bothering you, why not mail him once more this afternoon? Gently, like "Have you had a chance to look at it?"
+    teach: { words: [夕方], grammar: [g-tara-dou, g-go-itadaku] }
+    next: plan_q
+
+  # Taking the advice, polite to a senior: そうしてみます／夕方に送ってみます／メールしてみます (+ ありがとうございます).
+  # A bare はい is in no list (the hint asks for what she will do).
+  plan_q:
+    type: input
+    text: いい考えだ。田中さんに、そうすると伝えよう。
+    source: authored
+    hints:
+      ja: 「そうしてみます」「夕方にメールしてみます」と答えましょう。
+      note: 「〜てみます」＝ためしに〜します。先輩には「です・ます」で答えます。
+      en: Good idea. I'll tell Tanaka-san I'll do that.
+    accept:
+      - prefix: ['', はい、, そうですね。, ありがとうございます。, なるほど。, はい、ありがとうございます。, わかりました。]
+        core: [そうしてみます, そうします, 夕方にメールしてみます, 夕方にもう一度メールしてみます, もう一度メールしてみます, メールしてみます, 夕方に送ってみます, 送ってみます, 夕方に連絡してみます, 夕方にメールします, もう一度送ってみます, 確認のメールを送ってみます, そうしてみますね, やってみます, 書いてみます, 夕方に書いてみます, メールを送ってみます]
+      - prefix: [そうしてみます。, 夕方にメールしてみます。]
+        core: [ありがとうございます]
+    next: t_tarai
+
+  t_tarai:
+    type: line
+    speaker: tanaka
+    text: うん。それから、いつまでに返事がほしいか、一言書いておいたらいいよ。「今週中に」とか。
+    source: authored
+    hints:
+      ja: 返事がほしい日を、メールに短く書いておくといい、とアドバイスしています。
+      note: 「〜たらいいよ」＝〜するといい（アドバイス）。「一言」＝短い言葉。「今週中に」＝今週が終わる前に。
+      en: Yes. And it's a good idea to add a line saying when you'd like an answer by. "Within this week," say.
+    teach: { words: [一言], grammar: [g-to-ii-tara-ii] }
+    next: ramen
+
+  ramen:
+    type: line
+    speaker: 店員
+    text: お待たせしました。醤油ラーメン、二つです。
+    source: authored
+    hints:
+      ja: 店の人が、ラーメンを二つ持ってきました。
+      note: 「お待たせしました」＝待たせてすみません（料理を出す時のあいさつ）。「醤油」＝しょうゆ。
+      en: Sorry to keep you waiting. Two soy-sauce ramen.
+    teach: { words: [醤油] }
+    next: eat
+
+  eat:
+    type: line
+    text: 二人で「いただきます」。熱いスープが、冷えた体にしみる。……仕事の話はできた。でも、もう一つ、気になっていることがある。
+    source: authored
+    hints:
+      ja: 温かいスープを飲んで、冷たかった体が温まりました。仕事のほかにも、心配なことがあります。
+      note: 「冷える」＝冷たくなる。「しみる」＝ここでは、温かさが体の中に入っていく。「もう一つ」＝ほかにひとつ。
+      en: We both say "itadakimasu". The hot soup seeps into my chilled body. ...I've talked about work. But there's one more thing on my mind.
+    teach: { words: [冷える, しみる] }
+    next: ask
+
+  ask:
+    type: choice
+    text: 田中さんに、聞いてみようか。
+    source: authored
+    hints:
+      ja: 仕事ではないことを、田中先輩に相談するか、やめておくか、決めましょう。どちらでも大丈夫です。
+      note: 「相談する」＝どうしたらいいか、人に話して意見を聞く。「やめておく」＝しないことにする。
+      en: Should I ask Tanaka-san?
+    options:
+      - text: あの、田中さん。仕事の話じゃないんですけど、ちょっと聞いてもいいですか。
+        en: "Um, Tanaka-san. It's not about work, but can I ask you something?"
+        next: friend_intro
+      - text: （やっぱり、やめておこう）……おいしいですね。
+        en: "(No, I'll leave it.) ...This is good, isn't it?"
+        next: t_small
+
+  # f-m: she means ハルト but says 友だち. Other profiles: just a friend.
+  friend_intro:
+    type: line
+    speaker: tanaka
+    text: うん、どうしたの？ 私でよければ。
+    source: authored
+    hints:
+      ja: 田中先輩は、話を聞いてくれるそうです。
+      note: 「私でよければ」＝わたしが相手でいいなら（話を聞きますよ、というやさしい言い方）。
+      en: Sure, what's up? If I can help.
+    next: tell
+
+  tell:
+    type: choice
+    text: 最近、友だちの一人が、なんだか元気がない。
+    variants:
+      - when: { player: female, partner: male }
+        text: ハルトのこととは言えなくて、「友だち」と言った。
+        hints:
+          ja: ハルトのことだとは言わないで、友だちの話として相談します。
+          note: 「〜とは言えない」＝〜と言うことができない。
+          en: I can't bring myself to say it's Haruto, so I say "a friend".
+    source: authored
+    hints:
+      ja: 友だちの一人が、最近元気がありません。どんな様子か、話しましょう。
+      note: 「元気がない」＝いつもより明るくない、つかれている。「〜としか言わない」＝〜だけを言って、ほかは言わない。
+      en: One of my friends hasn't been themselves lately.
+    options:
+      - text: 友だちが、最近ちょっと元気がなくて。返事も短いし、聞いても「大丈夫」としか言わないんです。
+        en: "A friend of mine has been a bit down lately. Short replies, and when I ask, all they say is \"I'm fine\"."
+        next: t_friend1
+      - text: 友だちが、最近忙しそうで、あまり話してくれないんです。わたし、何かしたのかなって。
+        en: "A friend seems busy lately and doesn't really talk to me. I wonder if I did something."
+        next: t_friend1
+
+  t_friend1:
+    type: line
+    speaker: tanaka
+    text: そっか。でも、返事が短いからって、嫌われたわけじゃないと思うよ。疲れているだけかもしれないし。
+    source: authored
+    hints:
+      ja: 返事が短くても、あなたが嫌いになったのではないと思う、と田中先輩は言っています。ただ、つかれているのかもしれません。
+      note: 「嫌われたわけじゃない」＝嫌われたのではない（相手の心配をやわらかく打ち消す）。「〜だけかもしれない」＝それだけの理由かもしれない。
+      en: I see. But just because their replies are short, I don't think it means they've gone off you. They might just be tired.
+    teach: { words: [嫌う], grammar: [g-wake-dewa-nai] }
+    next: t_friend2
+
+  t_friend2:
+    type: line
+    speaker: tanaka
+    text: 無理に聞かないで、少し待ってみたら？ 話したくなったら、きっと話してくれるよ。早く元気になるといいね。
+    source: authored
+    hints:
+      ja: 何回も聞かないで、少し待ってみては、と田中先輩は言っています。話したい時に、話してくれるはずです。友だちが早く元気になってほしい、と言っています。
+      note: 「〜てみたら？」＝「〜てみたらどう？」の短い形（やわらかい提案）。「〜といいね」＝そうなってほしい、という願い。「無理に」＝相手の気持ちを考えないで、強く。
+      en: Don't push them. Why not wait a little? When they feel like talking, I'm sure they'll tell you. I hope they cheer up soon.
+    teach: { words: [無理], grammar: [g-tara-dou, g-to-ii-tara-ii] }
+    next: thanks
+
+  thanks:
+    type: choice
+    text: 少し、気持ちが軽くなった。
+    source: authored
+    hints:
+      ja: 田中先輩にお礼を言いましょう。
+      note: 「気持ちが軽くなる」＝心配が少なくなる。「そうしてみます」＝ためしにそうします。
+      en: I feel a little lighter.
+    options:
+      - text: ありがとうございます。少し、待ってみます。
+        en: "Thank you. I'll wait a bit."
+        next: leave
+      - text: 聞いてもらって、すっきりしました。ありがとうございます。
+        en: "It helped to talk. Thank you."
+        next: leave
+
+  t_small:
+    type: line
+    speaker: tanaka
+    text: でしょ？ 寒い日は、やっぱりラーメンだね。
+    source: authored
+    hints:
+      ja: 田中先輩も、寒い日のラーメンはいちばんだ、と言っています。
+      note: 「でしょ？」＝そうでしょう？（同意を求める）。「やっぱり」＝思っていたとおり。
+      en: Right? On a cold day, it has to be ramen.
+    next: leave
+
+  leave:
+    type: line
+    speaker: tanaka
+    text: うまくいくといいね。
+    source: tatoeba:10612399
+    hints:
+      ja: 店を出る時、田中先輩は、夕方のメールがうまくいってほしい、と言いました。
+      note: 「うまくいく」＝思ったとおりに、よくできる。「〜といいね」＝そうなってほしい、という願い。
+      en: I hope it goes well.
+    teach: { grammar: [g-to-ii-tara-ii] }
+    next: close
+
+  close:
+    type: line
+    text: 店を出ると、空は青く晴れていた。さあ、午後もがんばろう。夕方、小林さんにメールを書こう。
+    source: authored
+    hints:
+      ja: 外は晴れています。午後の仕事をがんばって、夕方に小林さんへメールを書くつもりです。
+      note: 「晴れる」＝雲がなく、天気がいい。「さあ」＝何かを始める時の言葉。
+      en: Outside, the sky is clear and blue. Right, back to work for the afternoon. This evening I'll write to Kobayashi-san.
+    teach: { words: [晴れる] }
+    next: done
+
+  done:
+    type: end
