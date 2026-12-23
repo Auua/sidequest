@@ -1,0 +1,396 @@
+# Day 55, 夕方 (Saturday 23 January 2027): check-in at 旅館「やまゆり」 in 雪野温泉 (plan rulings 2, 6, 7). No-walk slot
+#   (`location: away, away: ryokan`). All profiles: alone on most, with ハルト on f-m (`variants: when: { player:
+#   female, partner: male }`; he speaks casually). The 女将さん (`okami`) speaks 接客敬語 throughout.
+# Canon before today: day55-train (arrived 雪野温泉駅 十時四十分); ruling 2 (the booking is in her name, Sat 23 – Sun 24
+#   Jan, one night with dinner and breakfast; two people on f-m, one otherwise); the confirmation email (day 54, not yet
+#   written: check-in from 十五時, dinner 十八時半 by default); the week-8 news (雪野温泉's 雪まつり on 6–7 Feb: work on
+#   the snow sculptures, including a five-metre castle, started today; weekends busy with winter visitors); day23-sento
+#   (the bath rules: wash first, no towels in the 湯船).
+# New canon: lunch (soba) by the station and a walk through the snowy 温泉街, where people were starting on the 雪まつり
+#   sculptures (a big snow castle); the ryokan's 送迎バス from 雪野駅 at 二時半; at the ryokan about 三時 (day54-packing). A tatami room on the first floor up (二階) with a
+#   view of snowy mountains; 浴衣 and towels on the shelf. Tea and 温泉まんじゅう, 蒸したて. Dinner in the room at the
+#   time she chose (flag `dinner_time`); rice cooked in a 土鍋 with local rice, served 炊きたて; breakfast 七時から九時,
+#   in the 一階の食事処 (炊きたてのご飯 and 焼きたての魚). 大浴場 at the back of the ground floor: 十五時–二十四時 and
+#   五時–十時; 男湯 and 女湯 swap at midnight; a 露天風呂. Towels are at the 大浴場 (no need to bring them). A 貸切風呂: no
+#   booking, lock it from inside when free. The futon is laid after dinner (no need to do it yourself); 浴衣 may be
+#   worn anywhere in the inn. Under the 浴衣 a 丹前 for the cold. She soaked in the 露天風呂 in the falling snow.
+# Flow: arrive (雪まつりの準備) → genkan → room → manju (蒸したて) → dinner_q (typed; 十八時半 keeps; 十八時／十九時
+#   branch) → dinner_keep | dinner_18 | dinner_19 (flag dinner_time) → rice (炊きたて／焼きたて) → bath → bath_rules →
+#   towel_q (typed: タオルは持っていかなくてもいいですか) → towel_ans (お持ちにならなくてもかまいません) → kashikiri
+#   (予約はしなくてもかまいません) → futon (敷かなくてもかまいません; 浴衣で歩いてもかまいません) → yukata (choice;
+#   etiquette: right over left) → yukata_again → yukata_paper (document) → yukata_ok → rotenburo → end.
+# Grammar: new target g-nakutemo-kamawanai (towel_ans, kashikiri, futon; the typed towel_q may ask with
+#   なくてもいいですか／なくてもかまいませんか). g-tate (ruling 6: たて for all profiles; the must-teach note is
+#   day55-kaiseki's, created here because this quest comes first): manju (蒸したて), rice (炊きたて, 焼きたて).
+#   Review: g-temo-kamawanai (futon), g-naide-kudasai (bath_rules).
+# Etiquette point: a 浴衣 is worn with the left side over the right (as seen by the wearer); right over left is how the
+#   dead are dressed, so many people find it unlucky (hedged). The option en is literal.
+# Flags: sets dinner_time = 1800 | 1830 | 1900 (read by day55-kaiseki). Reads none.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ, and takes digits for the merged times.
+# validate warnings kept: "二時半", "雪野駅" and "温泉まんじゅう" (merged readings, not headwords; neither taught), the ①② of the
+#   instruction sheet, and "ハルト".
+id: day55-ryokan
+title: 夕方・旅館「やまゆり」
+review: ai-checked
+start: arrive
+readings:
+  雪野温泉: ゆきのおんせん
+  温泉街: おんせんがい
+  雪まつり: ゆきまつり
+  三時: さんじ
+  二時半: にじはん
+  雪野駅: ゆきのえき
+  送迎バス: そうげいばす
+  十八時半: じゅうはちじはん
+  十八時: じゅうはちじ
+  十九時: じゅうくじ
+  六時半: ろくじはん
+  六時: ろくじ
+  七時: しちじ
+  十五時: じゅうごじ
+  二十四時: にじゅうよじ
+  五時: ごじ
+  十時: じゅうじ
+  九時: くじ
+  様: さま
+  お二人様: おふたりさま
+  お二人: おふたり
+  この辺: このへん
+  帯: おび
+  夜十二時: よるじゅうにじ
+  二階: にかい
+  一階: いっかい
+  大浴場: だいよくじょう
+  露天風呂: ろてんぶろ
+  貸切風呂: かしきりぶろ
+  食事処: しょくじどころ
+  温泉まんじゅう: おんせんまんじゅう
+  土鍋: どなべ
+  館内: かんない
+  丹前: たんぜん
+  湯船: ゆぶね
+senses:
+  蒸す: { id: 1356900, sense: 1 }   # 蒸したて: "to steam (food)", not ふかす
+  送迎バス: 2836391                 # shuttle bus
+  大浴場: 2114910                   # not found by the lookup on its own
+  帯: 1410410                        # 帯を結ぶ: おび, the kimono sash (not たい)
+  城: 1355710                        # 雪の城: しろ, "castle"
+nodes:
+  arrive:
+    type: line
+    text: 駅前の店でそばを食べてから、雪の温泉街を歩いた。広場では、雪まつりの準備が始まっていて、大きな雪の城を作っている。二時半に雪野駅から旅館の送迎バスに乗って、「やまゆり」に着いたのは、三時ごろだった。
+    source: authored
+    hints:
+      ja: 駅の前の店でお昼にそばを食べました。それから、温泉のある町を歩きました。広場では、雪まつりのために、雪で大きな城を作っていました。二時半に、駅から旅館のバスに乗って、三時ごろ旅館に着きました。
+      note: 「温泉街」＝温泉の旅館や店が集まっている所。「準備」＝何かのために、前もってすること。「送迎バス」＝お客さんを駅などから乗せていく、旅館やホテルのバス。「〜のは、三時ごろだった」＝着いた時間を強く言う言い方。
+      en: After soba at a place by the station, I walked through the snowy hot-spring streets. In the square, work for the snow festival had started, and people were building a big snow castle. At half past two I took the ryokan's shuttle bus from Yukino station, and it was about three when I got to Yamayuri.
+    teach: { words: [温泉街, 準備, 城, 送迎バス] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 駅前の店でハルトとそばを食べてから、雪の温泉街を歩いた。広場では、雪まつりの準備が始まっていて、大きな雪の城を作っている。二時半に雪野駅から旅館の送迎バスに乗って、「やまゆり」に着いたのは、三時ごろだった。
+        hints:
+          ja: 駅の前の店で、ハルトとお昼にそばを食べました。それから、温泉のある町を歩きました。広場では、雪まつりのために、雪で大きな城を作っていました。二時半に、駅から旅館のバスに乗って、三時ごろ旅館に着きました。
+          note: 「温泉街」＝温泉の旅館や店が集まっている所。「準備」＝何かのために、前もってすること。「送迎バス」＝お客さんを駅などから乗せていく、旅館やホテルのバス。「〜のは、三時ごろだった」＝着いた時間を強く言う言い方。
+          en: After soba with Haruto at a place by the station, we walked through the snowy hot-spring streets. In the square, work for the snow festival had started, and people were building a big snow castle. At half past two we took the ryokan's shuttle bus from Yukino station, and it was about three when we got to Yamayuri.
+    next: genkan
+
+  genkan:
+    type: line
+    speaker: okami
+    text: いらっしゃいませ。雪の中、遠いところをようこそお越しくださいました。{player}様でいらっしゃいますね。お待ちしておりました。
+    source: authored
+    hints:
+      ja: 女将さんが玄関で迎えてくれました。雪の中、遠くから来てくれてありがとうございます、待っていました、と言っています。
+      note: 「ようこそ」＝来てくれた人を喜んで迎える言葉。「お越しくださいました」＝「来てくれました」のとてもていねいな言い方。「〜様でいらっしゃいますね」＝「〜さんですね」の尊敬語。
+      en: Welcome. Thank you for coming all this way through the snow. You must be {player}. We've been expecting you.
+    variants:
+      - when: { player: female, partner: male }
+        text: いらっしゃいませ。雪の中、遠いところをようこそお越しくださいました。{player}様、お二人様でいらっしゃいますね。お待ちしておりました。
+        hints:
+          ja: 女将さんが玄関で迎えてくれました。雪の中、遠くから来てくれてありがとうございます、二人で予約した方ですね、待っていました、と言っています。
+          note: 「ようこそ」＝来てくれた人を喜んで迎える言葉。「お越しくださいました」＝「来てくれました」のとてもていねいな言い方。「お二人様」＝「二人」のお客さんへのていねいな言い方。
+          en: Welcome. Thank you for coming all this way through the snow. {player}, a party of two, isn't it? We've been expecting you.
+    next: room
+
+  room:
+    type: line
+    text: 玄関で靴を脱いで、女将さんについて二階の部屋へ。畳の和室で、窓の外には雪の山が見える。棚の上に、浴衣とタオルが置いてある。
+    source: authored
+    hints:
+      ja: 入口で靴を取って、女将さんのあとから二階の部屋に行きました。床が畳の部屋です。窓から雪の山が見えます。棚に、浴衣とタオルがあります。
+      note: 「和室」＝畳の部屋、日本式の部屋。「浴衣」＝温泉や夏に着る、うすい着物。旅館では部屋に置いてあります。「置いてある」＝だれかが置いて、今もそこにある。
+      en: I take off my shoes in the entrance and follow the okami up to a room on the first floor. A tatami room, with snowy mountains outside the window. On the shelf, a yukata and towels are laid out.
+    teach: { words: [和室, 浴衣] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 玄関で靴を脱いで、女将さんについて二階の部屋へ。畳の和室で、窓の外には雪の山が見える。ハルトが「おお、いい部屋」と小さく言った。棚の上に、浴衣とタオルが置いてある。
+        hints:
+          ja: 入口で靴を取って、女将さんのあとから二階の部屋に行きました。床が畳の部屋です。窓から雪の山が見えます。ハルトはうれしそうです。棚に、二人の浴衣とタオルがあります。
+          note: 「和室」＝畳の部屋、日本式の部屋。「浴衣」＝温泉や夏に着る、うすい着物。旅館では部屋に置いてあります。「置いてある」＝だれかが置いて、今もそこにある。
+          en: We take off our shoes in the entrance and follow the okami up to a room on the first floor. A tatami room, with snowy mountains outside the window. "Oh, nice room," Haruto says quietly. On the shelf, yukata and towels are laid out.
+    next: manju
+
+  manju:
+    type: line
+    speaker: okami
+    text: お茶をどうぞ。こちらは、この辺の名物の温泉まんじゅうです。蒸したてですので、温かいうちに召し上がってください。
+    source: authored
+    hints:
+      ja: 女将さんがお茶をいれてくれました。この町で有名なおまんじゅうです。今、蒸したばかりなので、温かいうちに食べてください、と言っています。
+      note: 「名物」＝その土地で有名なもの。「蒸したて」＝蒸したばかり（「蒸す」のます形「蒸し」＋「たて」）。「召し上がる」＝「食べる・飲む」の尊敬語。
+      en: Please have some tea. And this is the local speciality, onsen manju. They're fresh from the steamer, so do have them while they're warm.
+    teach: { words: [名物, 蒸す], grammar: [g-tate] }
+    next: dinner_q
+
+  # The booking says 十八時半 (the day-54 email). Keeping it goes to dinner_keep; 十八時 and 十九時 are just as correct
+  # and branch (R15). Each sets dinner_time. A bare はい／大丈夫です does not say which time and is in no list.
+  dinner_q:
+    type: input
+    speaker: okami
+    text: お夕食は、お部屋に十八時半でご予約いただいております。十八時か十九時にも変えられますが、いかがなさいますか。
+    source: authored
+    hints:
+      ja: 晩ご飯は六時半に部屋で食べる予約です。六時か七時にもできます。どうしますか、と聞いています。「十八時半でお願いします」のように、時間を言って答えましょう。
+      note: 「十八時半」＝夕方の六時半。「いかがなさいますか」＝「どうしますか」のていねいな言い方。答える時は「〜でお願いします」「〜にします」「そのままでお願いします」。
+      en: Dinner is booked in your room for half past six. We can change it to six or seven as well. What would you like?
+    accept:
+      - prefix: ['', はい、, じゃあ、]
+        core: [十八時半でお願いします, 十八時半でお願いいたします, 十八時半で大丈夫です, 十八時半でいいです, 十八時半にします, 十八時半のままでお願いします, 十八時半で, 六時半でお願いします, 六時半で大丈夫です, 六時半でいいです, 六時半にします, 六時半で, そのままでお願いします, そのままで大丈夫です, そのままでいいです, そのままで, 予約どおりでお願いします, 予約のままでお願いします, 変えなくて大丈夫です, 変えなくてもいいです, 変えなくてもかまいません]
+    next: dinner_keep
+    branches:
+      - accept:
+          - prefix: ['', はい、, じゃあ、]
+            core: [十八時でお願いします, 十八時でお願いいたします, 十八時にします, 十八時にしてください, 十八時に変えてください, 十八時に変えていただけますか, 十八時でもいいですか, 十八時で, 六時でお願いします, 六時にします, 六時にしてください, 六時に変えてください, 六時に変えていただけますか, 六時でもいいですか, 六時で, 早いほうでお願いします]
+        next: dinner_18
+      - accept:
+          - prefix: ['', はい、, じゃあ、]
+            core: [十九時でお願いします, 十九時でお願いいたします, 十九時にします, 十九時にしてください, 十九時に変えてください, 十九時に変えていただけますか, 十九時でもいいですか, 十九時で, 七時でお願いします, 七時にします, 七時にしてください, 七時に変えてください, 七時に変えていただけますか, 七時でもいいですか, 七時で, 遅いほうでお願いします]
+        next: dinner_19
+
+  dinner_keep:
+    type: line
+    speaker: okami
+    text: かしこまりました。では、十八時半に、お部屋にお持ちいたします。
+    source: authored
+    hints:
+      ja: わかりました。六時半に、晩ご飯を部屋に持ってきます、と言っています。
+      note: 「かしこまりました」＝「わかりました」のとてもていねいな言い方（店や旅館の人がよく使う）。「お持ちいたします」＝「持ってきます」の謙譲語。
+      en: Certainly. We'll bring it to your room at half past six, then.
+    effects: { flags: { dinner_time: 1830 } }
+    next: rice
+
+  dinner_18:
+    type: line
+    speaker: okami
+    text: かしこまりました。では、十八時に、お部屋にお持ちいたします。
+    source: authored
+    hints:
+      ja: わかりました。六時に、晩ご飯を部屋に持ってきます、と言っています。
+      note: 「かしこまりました」＝「わかりました」のとてもていねいな言い方（店や旅館の人がよく使う）。「お持ちいたします」＝「持ってきます」の謙譲語。
+      en: Certainly. We'll bring it to your room at six, then.
+    effects: { flags: { dinner_time: 1800 } }
+    next: rice
+
+  dinner_19:
+    type: line
+    speaker: okami
+    text: かしこまりました。では、十九時に、お部屋にお持ちいたします。
+    source: authored
+    hints:
+      ja: わかりました。七時に、晩ご飯を部屋に持ってきます、と言っています。
+      note: 「かしこまりました」＝「わかりました」のとてもていねいな言い方（店や旅館の人がよく使う）。「お持ちいたします」＝「持ってきます」の謙譲語。
+      en: Certainly. We'll bring it to your room at seven, then.
+    effects: { flags: { dinner_time: 1900 } }
+    next: rice
+
+  rice:
+    type: line
+    speaker: okami
+    text: うちのご飯は、地元のお米を土鍋で炊いて、炊きたてをお出ししております。朝食は七時から九時まで、一階の食事処で。朝も、炊きたてのご飯と焼きたてのお魚ですよ。
+    source: authored
+    hints:
+      ja: この旅館では、この土地のお米を土鍋で炊いて、炊いたばかりのご飯を出します。朝ご飯は七時から九時まで、一階で食べます。朝も、炊いたばかりのご飯と、焼いたばかりの魚が出ます。
+      note: 「炊く」＝お米を水で煮て、ご飯にする。「炊きたて」＝炊いたばかり、「焼きたて」＝焼いたばかり（ます形＋たて）。名詞の前では「炊きたてのご飯」のように「の」を使います。「地元」＝その土地、この辺。
+      en: Our rice is local rice cooked in an earthenware pot, and we serve it fresh from the pot. Breakfast is from seven to nine in the dining room on the ground floor. In the morning, too, it's freshly cooked rice and fish straight off the grill.
+    teach: { words: [地元, 土鍋, 炊く], grammar: [g-tate] }
+    next: bath
+
+  bath:
+    type: line
+    speaker: okami
+    text: 大浴場は、一階の奥でございます。十五時から二十四時まで、朝は五時から十時までご利用いただけます。夜十二時に、男湯と女湯が入れ替わります。
+    source: authored
+    hints:
+      ja: 大きなお風呂は一階のいちばん向こうにあります。午後三時から夜十二時まで、朝は五時から十時まで入れます。夜十二時に、男の人のお風呂と女の人のお風呂が反対になります。
+      note: 「大浴場」＝旅館やホテルの、大きなお風呂。「ご利用いただけます」＝「使えます」のていねいな言い方。「入れ替わる」＝場所が反対になる、かわる。
+      en: The main bath is at the back of the ground floor. You can use it from three in the afternoon until midnight, and from five to ten in the morning. At midnight, the men's and women's baths swap over.
+    teach: { words: [大浴場, 入れ替わる] }
+    next: bath_rules
+
+  bath_rules:
+    type: line
+    speaker: okami
+    text: 町の銭湯と同じで、お湯に入る前に、体を洗ってくださいね。タオルは、湯船に入れないでください。外には、露天風呂もございます。
+    source: authored
+    hints:
+      ja: 銭湯と同じルールです。お湯に入る前に体を洗います。タオルはお風呂のお湯の中に入れません。外にもお風呂があります。
+      note: 「〜ないでください」＝しないように頼む言い方。「湯船」＝お湯が入っている大きなお風呂。「露天風呂」＝外にあるお風呂。空や雪を見ながら入れます。
+      en: Just like a town bathhouse, please wash before you get in. And please don't put towels in the bath. There's an open-air bath outside, too.
+    teach: { words: [露天風呂], grammar: [g-naide-kudasai] }
+    next: towel_q
+
+  # The drilled question asks whether she needs to take the room's towels (〜なくてもいいですか／かまいませんか); asking
+  # whether she has to (なければなりませんか), or whether the bath has towels, gets the same answer.
+  towel_q:
+    type: input
+    text: 棚のタオルは、大浴場に持っていくのかな。女将さんに聞いてみよう。
+    source: authored
+    hints:
+      ja: 部屋のタオルを大浴場に持っていく必要があるか、女将さんに聞きましょう。「タオルは持っていかなくてもいいですか」のように聞きます。
+      note: 「〜なくてもいいですか」「〜なくてもかまいませんか」＝しなくても問題がないか、聞く言い方。「〜なければなりませんか」＝する必要があるか、聞く言い方。
+      en: Do I take the towels on the shelf down to the bath? I'll ask the okami.
+    accept:
+      - prefix: ['', タオルは, タオルを, タオル、, 部屋のタオルは, このタオルは]
+        core: [持っていかなくてもいいですか, 持っていかなくてもかまいませんか, 持っていかなくても大丈夫ですか, 持っていかなければなりませんか, 持っていかなければいけませんか, 持っていかないといけませんか, 持っていったほうがいいですか, 持っていくんですか, 持っていきますか, 持っていくんでしょうか, 大浴場に持っていくんですか, 大浴場に持っていきますか, 大浴場に持っていかなくてもいいですか, 大浴場に持っていかなければなりませんか]
+      - タオルは持ってかなくてもいいですか   # spoken 〜てく is not expanded by the engine
+      - タオルは大浴場にありますか
+      - 大浴場にタオルはありますか
+      - 大浴場にタオルはありますか。それとも、持っていきますか
+      - タオルは要りますか
+      - タオルは必要ですか
+    next: towel_ans
+
+  towel_ans:
+    type: line
+    speaker: okami
+    text: 大浴場にもタオルがございますので、お持ちにならなくてもかまいません。お部屋のタオルは、お部屋でお使いください。
+    source: authored
+    hints:
+      ja: 大浴場にもタオルがあるので、持っていかなくても大丈夫です。部屋のタオルは部屋で使ってください、と言っています。
+      note: 「お持ちにならなくてもかまいません」＝「持っていかなくてもいいです」のていねいな言い方。「〜なくてもかまいません」＝しなくても問題ない。「お使いください」＝「使ってください」のていねいな言い方。
+      en: There are towels at the bath, so you needn't bring any. Please use the ones in the room here.
+    teach: { grammar: [g-nakutemo-kamawanai] }
+    next: kashikiri
+
+  kashikiri:
+    type: line
+    speaker: okami
+    text: それから、貸切風呂もございます。予約はしなくてもかまいません。空いていれば、中から鍵をかけて、お入りください。
+    source: authored
+    hints:
+      ja: 一人や家族だけで使えるお風呂もあります。予約はいりません。だれも使っていなければ、中で鍵をかけて入ってください、と言っています。
+      note: 「貸切風呂」＝ほかの人が入らないで、自分たちだけで使えるお風呂。「予約はしなくてもかまいません」＝予約しなくてもいいです。「鍵をかける」＝鍵でドアを開かないようにする。
+      en: We also have a private bath. You don't need to book it. If it's free, just lock it from inside and go in.
+    teach: { words: [貸切風呂, 鍵], grammar: [g-nakutemo-kamawanai] }
+    variants:
+      - when: { player: female, partner: male }
+        text: それから、貸切風呂もございます。予約はしなくてもかまいません。空いていれば、中から鍵をかけて、お二人でごゆっくりどうぞ。
+        hints:
+          ja: 自分たちだけで使えるお風呂もあります。予約はいりません。だれも使っていなければ、中で鍵をかけて、二人でゆっくり入ってください、と言っています。
+          note: 「貸切風呂」＝ほかの人が入らないで、自分たちだけで使えるお風呂。「予約はしなくてもかまいません」＝予約しなくてもいいです。「鍵をかける」＝鍵でドアを開かないようにする。「ごゆっくりどうぞ」＝ゆっくりしてください。
+          en: We also have a private bath. You don't need to book it. If it's free, lock it from inside and take your time, the two of you.
+    next: futon
+
+  futon:
+    type: line
+    speaker: okami
+    text: お布団は、お食事のあとで敷きに参りますので、ご自分で敷かなくてもかまいません。浴衣のままで、館内を歩いていただいてもかまいませんよ。では、ごゆっくりおくつろぎください。
+    source: authored
+    hints:
+      ja: 晩ご飯のあとで、旅館の人が布団を用意するので、自分でしなくてもいいです。浴衣を着たまま、旅館の中を歩いてもいいです。ゆっくり休んでください、と言っています。
+      note: 「敷く」＝布団などを床に広げる。「〜なくてもかまいません」＝しなくてもいい。「〜てもかまいません」＝してもいい。「館内」＝建物の中。「くつろぐ」＝体と心を楽にして休む。
+      en: We'll come and lay out the futons after dinner, so there's no need to do it yourself. You're welcome to walk around the inn in your yukata. Now, do make yourself at home.
+    teach: { words: [布団, 敷く], grammar: [g-nakutemo-kamawanai, g-temo-kamawanai] }
+    next: yukata
+
+  # Etiquette point (hedged): left over right as the wearer sees it; right over left is how the dead are dressed. The
+  # instructions sheet (yukata_paper) is the third, neutral way, so yukata_again still has two options.
+  yukata:
+    type: choice
+    text: 女将さんが出ていった。さっそく浴衣に着替えよう。前を合わせる時、どちらを上にしようかな。
+    source: authored
+    hints:
+      ja: 浴衣を着ます。前で、左と右の布を重ねます。どちらを上にするか、選びましょう。わからない時は、部屋の説明の紙を見てもいいです。
+      note: 「着替える」＝ちがう服を着る。「前を合わせる」＝着物の左と右の布を、体の前で重ねる。「さっそく」＝すぐに。
+      en: The okami leaves. I'll change into the yukata straight away. When I wrap the front, which side goes on top?
+    teach: { words: [着替える] }
+    options:
+      - text: 自分から見て、左側を上にして重ねる。
+        en: Lap the left side over the right, as I look down.
+        next: yukata_ok
+      - text: 自分から見て、右側を上にして重ねる。
+        en: Lap the right side over the left, as I look down.
+        next: yukata_again
+        etiquette:
+          ja: 浴衣や着物は、男の人も女の人も、自分から見て左側を上にして着ます（「右前」と言います）。右側を上にする着方は、亡くなった人に着せる着方なので、縁起が悪いと気にする人が多いです。わからない時は、旅館の説明の紙を見るか、旅館の人に聞くと安心です。
+          en: Yukata and kimono are worn with the left side on top as the wearer looks down, for men and women alike (called migimae). Right over left is how the dead are dressed, so many people see it as bad luck. If you're unsure, check the inn's instruction sheet or ask the staff.
+      - text: 部屋に置いてある「浴衣の着方」の紙を見る。
+        en: Look at the "How to wear a yukata" sheet in the room.
+        next: yukata_paper
+
+  yukata_again:
+    type: choice
+    text: もう一度、前を合わせ直そう。
+    source: authored
+    hints:
+      ja: 左側を上にして重ねるか、説明の紙を見るか、選びましょう。
+      note: 「合わせ直す」＝もう一度、合わせる（「〜直す」＝もう一度する）。
+      en: I'll wrap the front again.
+    options:
+      - text: 自分から見て、左側を上にして重ねる。
+        en: Lap the left side over the right, as I look down.
+        next: yukata_ok
+      - text: 部屋に置いてある「浴衣の着方」の紙を見る。
+        en: Look at the "How to wear a yukata" sheet in the room.
+        next: yukata_paper
+
+  yukata_paper:
+    type: line
+    style: document
+    text: 浴衣の着方：①右側を先に体に合わせて、その上に左側を重ねます（自分から見て、左が上）。②帯を結びます。③寒い時は、上に丹前をお召しください。
+    source: authored
+    hints:
+      ja: 浴衣の着方の説明です。まず右の布、その上に左の布を重ねます。それから帯を結びます。寒かったら、浴衣の上に丹前を着ます。
+      note: 「重ねる」＝ものの上に、もう一つのものをのせる。「帯」＝着物や浴衣の、腰に巻く長い布。「丹前」＝浴衣の上に着る、厚い着物。冬の旅館でよく使います。「お召しください」＝「着てください」の尊敬語。
+      en: "How to wear a yukata: 1. Wrap the right side against your body first, then lay the left side over it (left on top, as you look down). 2. Tie the sash. 3. If it's cold, please wear the tanzen jacket over it."
+    teach: { words: [重ねる, 帯] }
+    next: yukata_ok
+
+  yukata_ok:
+    type: line
+    text: 左を上にして、帯を結んだ。上に丹前を着ると、とても温かい。
+    source: authored
+    hints:
+      ja: 左の布を上にして、帯をしめました。浴衣の上に厚い丹前を着たら、とても温かくなりました。
+      note: 「結ぶ」＝ひもなどをからめて、はなれないようにする。「丹前」＝浴衣の上に着る、厚い着物。
+      en: Left side on top, I tied the sash. With the tanzen over it, I'm nice and warm.
+    teach: { words: [丹前] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 左を上にして、帯を結んだ。上に丹前を着ると、とても温かい。浴衣に着替えたハルトが、「似合うじゃん」と笑った。
+        hints:
+          ja: 左の布を上にして、帯をしめました。浴衣の上に厚い丹前を着たら、とても温かくなりました。ハルトも浴衣を着て、「よく合っているね」と笑いました。
+          note: 「結ぶ」＝ひもなどをからめて、はなれないようにする。「丹前」＝浴衣の上に着る、厚い着物。「似合う」＝その服がその人によく合っている。「〜じゃん」＝「〜じゃないか」のくだけた言い方。
+          en: Left side on top, I tied the sash. With the tanzen over it, I'm nice and warm. Haruto, in his yukata too, grinned. "It suits you."
+    next: rotenburo
+
+  rotenburo:
+    type: line
+    text: 大浴場で体を洗ってから、外の露天風呂に入った。雪が静かに降っている。湯気の向こうに、白い山が見える。……最高だ。
+    source: authored
+    hints:
+      ja: 大きなお風呂で先に体を洗いました。それから、外のお風呂に入りました。雪が降っています。お湯から上がる白い煙の向こうに、雪の山が見えます。とても気持ちがいいです。
+      note: 「〜てから」＝〜したあとで。「湯気」＝お湯から上がる、白い煙のようなもの。「最高」＝いちばんいい。とても気持ちがいい時にも言います。
+      en: After washing in the main bath, I got into the open-air bath outside. Snow is falling quietly. Beyond the steam, I can see white mountains. ...This is the best.
+    teach: { words: [湯気] }
+    variants:
+      - when: { player: female, partner: male }
+        text: ハルトとは大浴場の前で「じゃあ、あとで」と別れた。体を洗ってから、外の露天風呂に入った。雪が静かに降っている。湯気の向こうに、白い山が見える。……最高だ。
+        hints:
+          ja: 大浴場の前で、ハルトと「またあとで」と言って、男湯と女湯に分かれました。先に体を洗って、外のお風呂に入りました。雪が降っています。お湯の白い煙の向こうに、雪の山が見えます。とても気持ちがいいです。
+          note: 「別れる」＝一緒にいた人と、はなれる。「〜てから」＝〜したあとで。「湯気」＝お湯から上がる、白い煙のようなもの。「最高」＝いちばんいい。
+          en: Haruto and I split up outside the main bath with a "See you later." After washing, I got into the open-air bath outside. Snow is falling quietly. Beyond the steam, I can see white mountains. ...This is the best.
+    next: done
+
+  done:
+    type: end

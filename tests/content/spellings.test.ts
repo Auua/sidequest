@@ -115,6 +115,54 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     expect((await compiled('見ていただけです')).tokens.some((k) => k.base === 'いただける')).toBe(false)
   })
 
+  it('でしょ ⇄ でしょう, both ways, sentence-final and before か／ね', async () => {
+    for (const [full, short] of [
+      ['これでいいでしょう', 'これでいいでしょ'],
+      ['明日は雨でしょうか', '明日は雨でしょか'],
+      ['寒いでしょうね', '寒いでしょね'],
+    ] as const) {
+      expect((await typed(full))(short), short).toBe(true)
+      expect((await typed(short))(full), full).toBe(true)
+      expect((await typed(full))(full), full).toBe(true)
+    }
+    const m = await typed('これでいいでしょう')
+    expect(m('これでいいだろう')).toBe(false)
+    expect(m('これでいいだろ')).toBe(false)
+    expect((await typed('これでいいでしょ'))('これでいいだろう')).toBe(false)
+    expect((await typed('これでいいでしょう'))('これでいいです')).toBe(false)
+  })
+
+  it('私 ⇄ わたし only (not あたし／僕)', async () => {
+    const m = await typed('私は会社員です')
+    expect(m('わたしは会社員です')).toBe(true)
+    expect(m('私は会社員です')).toBe(true)
+    expect(m('あたしは会社員です')).toBe(false)
+    expect(m('僕は会社員です')).toBe(false)
+    const k = await typed('わたしは会社員です')
+    expect(k('私は会社員です')).toBe(true)
+    expect(k('あたしは会社員です')).toBe(false)
+    expect((await typed('私の本です'))('わたしの本です')).toBe(true)
+    expect((await typed('私立の学校です'))('わたしりつの学校です')).toBe(false)
+  })
+
+  it('〜とく／〜とけば／〜といて ⇄ 〜ておく forms, both ways; どく ⇄ でおく', async () => {
+    for (const [full, short] of [
+      ['先に書いておく', '先に書いとく'],
+      ['先に書いておけば', '先に書いとけば'],
+      ['先に書いておいて', '先に書いといて'],
+      ['先に読んでおく', '先に読んどく'],
+      ['先に読んでおけば', '先に読んどけば'],
+      ['先に読んでおいて', '先に読んどいて'],
+      ['資料を送っておきます', '資料を送っときます'],
+    ] as const) {
+      expect((await typed(full))(short), `${short} for ${full}`).toBe(true)
+      expect((await typed(short))(full), `${full} for ${short}`).toBe(true)
+      expect((await typed(full))(full), full).toBe(true)
+    }
+    expect((await typed('先に読んでおく'))('先に読みとく')).toBe(false)
+    expect((await typed('先に書いておけば'))('先に書いてしまえば')).toBe(false)
+  })
+
   it('何 takes なに and なん; 暖かい／温かい take あったかい', async () => {
     const m = await typed('それは何ですか')
     expect(m('それはなんですか')).toBe(true)
