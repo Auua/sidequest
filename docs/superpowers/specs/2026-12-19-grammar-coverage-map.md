@@ -55,6 +55,9 @@ Tasks 6–21 teach these; each needs a grammar note with the `vault:` link so `v
 
 Carry-over grammar already in the outline rows (普通形と思います on day 18, 他動詞Vて-form あります on day 21) stays as review.
 
+## Days 22–29: built (Build 4)
+All 24 targets are taught (linked) by the planned quests. Six of them are taught only in romance quests (`profiles: [f-m]`), so the f-f, m-f and m-m profiles do not get them this week: ～ば and どこか／なにか (day24-plan), Vてくる／Vていく（suunta） and Vてよかった (day25-christmas), Vように (day26-thanks), Nにします (day27-haruto-lunch). A later all-profile scene should reuse each as a target.
+
 ## Drill in review
 | Point | Level | Vault id | Reason |
 |---|---|---|---|
