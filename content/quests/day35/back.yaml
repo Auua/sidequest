@@ -1,0 +1,372 @@
+# Day 35, 夕方 at home in town (Sunday 3 January 2027): back from the 実家. A town slot (location home): she walks from
+# the station and enters her home door. All profiles; one node (message) has an f-m variant.
+# Canon before today: day35-goodbye (the 十二時 train back; 母's お饅頭 for 佐藤さん and 佐藤さんによろしく; the おせち
+#   leftovers keep 二、三日; she promised to message 母 on arrival). 佐藤さん next door (polite です／ます with 〜ね):
+#   day28-sato-away (she is back on 一月三日; parcels: sato_keeps_parcels from day2-parcel or offered then; the 空き巣
+#   warning; 良いお年を, ご家族によろしく). f-m: she promised ハルト to message him when she is back (day27-haruto-lunch).
+#   Work starts tomorrow, Mon 4 Jan.
+# Flow: intro (the crowded 新幹線, one line; walked home from the station) → sato_hi (佐藤さん: おかえりなさい、あけまして…)
+#   → greet (typed: あけましておめでとうございます／今年もよろしくお願いします) → how_was (佐藤さん: ご実家は、どうでした？;
+#   typed target Vてきました: ゆっくりしてきました; a correct reply without てきます (楽しかったです, ゆっくりできました)
+#   branches to how_plain, where 佐藤さん says it with てきた) → how_ok → parcels: sato_keeps_parcels → parcel_yes (a
+#   宅配便 came on the 30th) → parcel_box (her planner) → parcel_thanks (choice, both fine) | else parcel_no → gift (choice,
+#   both fine: つまらないものですが／ほんの気持ちですが) → gift_sato → regards (choice; etiquette) → regards_again →
+#   sato_regards (お母様にも、よろしく) → sato_fast (typed target: そうですね) → sato_agree → bye (choice, both fine) → room
+#   → message (to 母; f-m also ハルト) → month_end (closing line of Month 1) → end.
+# Grammar: new targets g-te-kimasu (Vてきます: intro, how_plain, message, her typed answer) and g-sou-desune (sato_fast,
+#   sato_agree and her typed answer). Review: g-uchi-soto-family and g-to-itte-imashita (regards → sato_regards),
+#   g-te-oku (parcel_yes 預かっておきました).
+# Etiquette point (uchi/soto, day 3): to a neighbour, her own mother is 母, not お母さん (hedged: お母さん to outsiders
+#   sounds childish or overly familiar in adult polite talk). The slip's en is the same as the right option's.
+# Note on つまらないものですが: still used with a gift, but many people now find it old-fashioned and prefer ほんの気持ちですが
+#   or a positive word about the gift (gift node hints; both options fine).
+# Reads: sato_keeps_parcels (true → parcel_yes; false or unset → parcel_no). Flags set: none.
+# validate warnings kept: the potentials 座れる／楽しめる and おかけ／せる (お手数をおかけしました, させる in hints): JMdict
+#   lists only the base verbs; ハルト (a name, f-m variant). Furigana is correct.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ (so そうです also matches そうですね: noted in
+#   the review file).
+id: day35-back
+title: 夕方・町に帰ってきた
+review: unreviewed
+start: intro
+readings:
+  あけましておめでとうございます: あけましておめでとうございます
+  おかえりなさい: おかえりなさい
+  宅配便: たくはいびん
+  三十日: さんじゅうにち
+  お母様: おかあさま
+  あっという間: あっというま
+  一か月: いっかげつ
+  お正月: おしょうがつ
+  今年: ことし
+  手帳: てちょう
+  実家: じっか
+  饅頭: まんじゅう
+  ご丁寧に: ごていねいに
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  預かる: { id: 1544970, sense: 1 }    # 荷物を預かる: "to look after, to keep"
+  届く: { id: 1457200, sense: 2 }      # 宅配便が届く: "to be delivered"
+  渡す: { id: 1444610, sense: 3 }      # お饅頭を渡す: "to hand over"
+  ご丁寧に: { gloss: "how kind of you (said on receiving a gift or a courtesy)" }
+  饅頭: 1574480                      # "manjū", not the Chinese mantou
+  よろしく: 2835139                  # よろしくお伝えください: "best regards"
+nodes:
+  intro:
+    type: line
+    text: 新幹線は混んでいたけど、予約した席に座れた。駅からスーツケースを引いて、歩いてアパートに帰ってきた。
+    source: authored
+    hints:
+      ja: 新幹線は人が多かったですが、取っておいた席に座ることができました。駅からアパートまで、スーツケースを持って歩いて帰りました。
+      note: 「帰ってきた」＝出かけた所から、いつもの所（ここでは自分のアパート）に戻った（〜てくる）。「予約」＝前もって席などを取っておくこと。「引く」＝自分のほうへ動かす。
+      en: The shinkansen was crowded, but I got my reserved seat. From the station I pulled my suitcase and walked back to the flat.
+    teach: { words: [予約, 席], grammar: [g-te-kimasu] }
+    next: sato_hi
+
+  sato_hi:
+    type: line
+    speaker: sato
+    text: あら、{player}さん！ おかえりなさい。あけましておめでとうございます。
+    source: authored
+    hints:
+      ja: 廊下で佐藤さんに会いました。戻ってきたことを喜んで、新しい年のあいさつをしています。
+      note: 「おかえりなさい」＝帰ってきた人に言うあいさつ。「あけましておめでとうございます」＝新しい年になって、初めて会った人に言うあいさつ（一月一日から）。
+      en: Oh, welcome back! Happy New Year.
+    teach: { words: [おかえりなさい, あけましておめでとうございます] }
+    next: greet
+
+  # The New Year greeting back (day 28: it is said from 1 January on). 今年もよろしくお願いします alone is also
+  # accepted. A bare ただいま skips the greeting and is in no list.
+  greet:
+    type: input
+    text: 新しい年になって、初めて会った。新年のあいさつを返そう。
+    source: authored
+    hints:
+      ja: 佐藤さんと同じ、新しい年のあいさつを言いましょう。「あけましておめでとうございます。今年もよろしくお願いします」。
+      note: 新しい年に初めて会った人には「あけましておめでとうございます」。そのあと「今年もよろしくお願いします」（もっと丁寧に「本年もよろしくお願いいたします」）と続けるのが普通です。
+      en: It's the first time you've met this year. Return the New Year greeting.
+    accept:
+      - prefix: ['', ただいま戻りました。, ただいま。, はい、, 佐藤さん、]
+        core: [あけましておめでとうございます, あけましておめでとうございます。今年もよろしくお願いします, あけましておめでとうございます。今年もよろしくお願いいたします, あけましておめでとうございます。本年もよろしくお願いいたします, あけましておめでとうございます。今年もどうぞよろしくお願いします, あけましておめでとうございます。今年もどうぞよろしくお願いいたします, あけましておめでとうございます。今年もよろしくお願いします。, 今年もよろしくお願いします, 今年もよろしくお願いいたします, 本年もよろしくお願いいたします, 今年もどうぞよろしくお願いします]
+    next: how_was
+
+  # The target: Vてきました (what she did while away). A correct reply without てきます (楽しかったです, ゆっくりできました)
+  # branches to how_plain, where 佐藤さん puts it with てきた, then rejoins. A bare はい is in no list.
+  how_was:
+    type: input
+    speaker: sato
+    text: こちらこそ、今年もよろしくお願いしますね。ご実家は、どうでした？
+    source: authored
+    hints:
+      ja: 実家でどう過ごしたか、佐藤さんが聞いています。実家でしたことを「〜てきました」で言いましょう。「家族とゆっくりしてきました」のように。
+      note: 「〜てきました」＝どこかへ行って何かをして、戻ってきた。旅行や帰省のあと、そこでしたことを話す時によく使います（ゆっくりしてきました、初詣に行ってきました）。
+      en: Likewise, all the best for this year. How was it at your parents'?
+    accept:
+      - prefix: ['', はい、, おかげさまで、, はい、おかげさまで、, 楽しかったです。, とても楽しかったです。, 久しぶりに, はい、久しぶりに]
+        core: [ゆっくりしてきました, のんびりしてきました, 家族とゆっくりしてきました, 家族とのんびりしてきました, 実家でゆっくりしてきました, ゆっくり休んできました, 楽しんできました, 楽しく過ごしてきました, ゆっくり過ごしてきました, 家族とゆっくり過ごしてきました, 初詣にも行ってきました, 家族と初詣に行ってきました, 初詣に行ってきました, おせちをたくさん食べてきました, たくさん食べてきました, いっぱい食べてきました]
+      - prefix: [ゆっくりしてきました。, 家族とゆっくりしてきました。, のんびりしてきました。]
+        core: [初詣にも行ってきました, 楽しかったです, おせちもたくさん食べてきました]
+    next: how_ok
+    branches:
+      - accept:
+          - prefix: ['', はい、, おかげさまで、, はい、おかげさまで、, 久しぶりに, 家族と, 実家で]
+            core: [楽しかったです, とても楽しかったです, すごく楽しかったです, ゆっくりできました, のんびりできました, よかったです, とてもよかったです, 楽しく過ごしました, ゆっくり過ごしました, ゆっくりしました, のんびりしました, ゆっくり休めました, 楽しめました]
+        next: how_plain
+
+  how_ok:
+    type: line
+    speaker: sato
+    text: それはよかった。久しぶりのご実家ですものね。
+    source: authored
+    hints:
+      ja: よかったですね。長い間帰っていなかった実家ですからね、と佐藤さんが言っています。
+      note: 「久しぶり」＝長い間なかったことが、また起きること。「〜ですものね」＝「〜ですからね」の、やわらかい言い方。
+      en: That's nice. It had been a while since you'd been home, after all.
+    teach: { words: [久しぶり] }
+    next: parcels
+
+  how_plain:
+    type: line
+    speaker: sato
+    text: それはよかった。ご家族と、ゆっくりしてきたんですね。
+    source: authored
+    hints:
+      ja: よかったですね。家族と一緒に、のんびりした時間を過ごして戻ってきたのですね、と佐藤さんが言っています。
+      note: 「ゆっくりしてきた」＝向こうでゆっくりして、ここに戻ってきた（〜てくる）。帰省のあとの話でよく使う形です。
+      en: That's nice. So you had a relaxing time with your family.
+    teach: { grammar: [g-te-kimasu] }
+    next: parcels
+
+  # sato_keeps_parcels (day2-parcel or day28-sato-away): a parcel came on the 30th. False or unset: nothing came
+  # (on day 28's "no" she had arranged for nothing to be delivered).
+  parcels:
+    type: branch
+    if: { flag: sato_keeps_parcels }
+    then: parcel_yes
+    else: parcel_no
+
+  parcel_yes:
+    type: line
+    speaker: sato
+    text: そうそう、三十日に宅配便が一つ届いたので、うちで預かっておきましたよ。ちょっと待っていてくださいね。
+    source: authored
+    hints:
+      ja: 十二月三十日に荷物が来たので、佐藤さんが家でもらっておいてくれました。今、持ってきてくれます。
+      note: 「宅配便」＝家まで荷物を届けるサービス。「預かっておきました」＝あとで渡すために、持っていた（〜ておく）。「待っていてください」＝ここで待っていて。
+      en: Oh yes, a parcel came on the 30th, so I kept it for you. Wait just a moment.
+    teach: { words: [宅配便, 届く, 預かる], grammar: [g-te-oku] }
+    next: parcel_box
+
+  parcel_box:
+    type: line
+    text: 佐藤さんが、小さな箱を持ってきてくれた。年末に注文した、新しい手帳だ。
+    source: authored
+    hints:
+      ja: 佐藤さんが箱を持ってきました。中身は、年末にインターネットで買った、今年の手帳です。
+      note: 「注文」＝ものを買うために、たのむこと。「手帳」＝予定などを書く、小さなノート。
+      en: Mrs Sato brought out a small box. It's the new planner I ordered at the end of the year.
+    teach: { words: [注文, 手帳] }
+    next: parcel_thanks
+
+  # Both options are fine.
+  parcel_thanks:
+    type: choice
+    source: authored
+    hints:
+      ja: 荷物を預かってくれた佐藤さんに、お礼を言いましょう。
+      note: 「助かりました」＝手伝ってもらって、とてもよかった。「お手数をおかけしました」＝面倒なことをさせてしまって、すみません（丁寧なお礼）。
+      en: Thank Mrs Sato for keeping the parcel.
+    options:
+      - text: ありがとうございます。本当に助かりました。
+        en: Thank you. That was a real help.
+        next: gift
+      - text: すみません、お手数をおかけしました。ありがとうございます。
+        en: Sorry for the trouble. Thank you.
+        next: gift
+
+  parcel_no:
+    type: line
+    speaker: sato
+    text: 留守の間、この辺は特に何もありませんでしたよ。安心してくださいね。
+    source: authored
+    hints:
+      ja: あなたがいない間、近所で困ったことは何も起きませんでした、と佐藤さんが言っています。
+      note: 「留守」＝家にいないこと。「特に」＝とりわけ。「特に何もない」＝言うほどのことは何もない。
+      en: Nothing in particular happened around here while you were away. Don't worry.
+    teach: { words: [留守, 特に] }
+    next: gift
+
+  # Both options are fine: つまらないものですが is still heard with a gift; many now prefer ほんの気持ちですが.
+  gift:
+    type: choice
+    text: そうだ、母のお饅頭を渡そう。
+    source: authored
+    hints:
+      ja: 実家から持ってきた、母がくれたお菓子を、佐藤さんにあげましょう。
+      note: 「つまらないものですが」＝贈り物を渡す時の、へりくだった決まり文句。今でも使いますが、少し古いと感じる人も多く、「ほんの気持ちですが」や「〜の名物なんです」のように言う人が増えています。
+      en: "Oh, right: I'll give her Mum's manju."
+    teach: { words: [饅頭, 渡す] }
+    options:
+      - text: これ、実家のほうのお饅頭なんです。つまらないものですが、どうぞ。
+        en: These are manju from my parents' area. It's only something small, but please.
+        next: gift_sato
+      - text: ほんの気持ちですが、どうぞ。実家のほうの名物なんです。
+        en: Just a small token, please. It's a local speciality where my parents live.
+        next: gift_sato
+
+  gift_sato:
+    type: line
+    speaker: sato
+    text: まあ、ご丁寧にありがとうございます。お饅頭、大好きなんですよ。
+    source: authored
+    hints:
+      ja: わざわざありがとうございます。このお菓子が、とても好きです、と佐藤さんが喜んでいます。
+      note: 「ご丁寧に」＝気をつかってくれて、という、お礼の言い方。「大好き」＝とても好き。
+      en: Oh, how thoughtful of you, thank you. I love manju.
+    teach: { words: [ご丁寧に] }
+    next: regards
+
+  # Option 3 is the etiquette slip (uchi/soto: お母さん to a neighbour). Its en is the same as option 1's.
+  regards:
+    type: choice
+    source: authored
+    hints:
+      ja: 母からのあいさつを、佐藤さんに伝えましょう。
+      note: 外の人に自分の母親のことを話す時は「母」と言います。人から聞いたことを伝える時は「〜と言っていました」。
+      en: Pass on your mother's regards to Mrs Sato.
+    options:
+      - text: 母も、佐藤さんによろしくと言っていました。
+        en: My mother sends you her regards too.
+        next: sato_regards
+      - text: 母が、佐藤さんによろしくお伝えくださいと言っていました。
+        en: My mother asked me to give you her best regards.
+        next: sato_regards
+      - text: お母さんも、佐藤さんによろしくって言ってました。
+        en: My mother sends you her regards too.
+        next: regards_again
+        etiquette:
+          ja: 近所の人や会社の人など、家族の外の人に自分の母親のことを話す時は、ふつう「母」と言います。大人が外の人に「お母さん」と言うと、子どもっぽく聞こえることがあります（親しい友だちとの気楽な話では言う人もいます）。
+          en: Talking to people outside the family, such as neighbours or colleagues, you usually call your own mother 母. An adult saying お母さん to an outsider can sound childish (some people do say it casually with close friends).
+
+  regards_again:
+    type: choice
+    source: authored
+    hints:
+      ja: 外の人には「母」と言って、もう一度伝えましょう。
+      note: 自分の家族を外の人に話す時は「母」「父」。
+      en: Pass on the regards again, calling your mother 母.
+    options:
+      - text: 母も、佐藤さんによろしくと言っていました。
+        en: My mother sends you her regards too.
+        next: sato_regards
+      - text: 母が、佐藤さんによろしくお伝えくださいと言っていました。
+        en: My mother asked me to give you her best regards.
+        next: sato_regards
+
+  sato_regards:
+    type: line
+    speaker: sato
+    text: あら、うれしい。お母様にも、よろしくお伝えくださいね。
+    source: authored
+    hints:
+      ja: うれしいです。あなたのお母さんにも、私からのあいさつを伝えてください、と佐藤さんが言っています。
+      note: 「お母様」＝ほかの人の母親を、丁寧に言う言葉。「よろしくお伝えください」＝「よろしく伝えてください」の丁寧な言い方。
+      en: Oh, how nice. Please give my regards to your mother too.
+    teach: { words: [お母様, よろしく], grammar: [g-uchi-soto-family, g-to-itte-imashita] }
+    next: sato_fast
+
+  # The target: そうですね (agreeing with what she says). そうですよね／本当にそうですね agree too and are in accept.
+  # 本当に早かったです etc. without そうですね are correct and branch to the same reply. A bare はい is in no list.
+  sato_fast:
+    type: input
+    speaker: sato
+    text: それにしても、お正月休みは、あっという間ですね。
+    source: authored
+    hints:
+      ja: お正月の休みは、とても早く終わりますね、と佐藤さんが言っています。同じ気持ちなら「そうですね」と答えましょう。
+      note: 「あっという間」＝とても短い時間。「そうですね」＝相手の言ったことに「私もそう思います」と同意する言い方。そのあとに「本当に早かったです」などを続けてもいいです。
+      en: All the same, the New Year holiday goes by in a flash, doesn't it.
+    teach: { words: [あっという間], grammar: [g-sou-desune] }
+    accept:
+      - prefix: ['', ええ、, はい、, 本当に]
+        core: [そうですね, そうですよね, そうですねえ]
+      - prefix: [そうですね。, ええ、そうですね。, そうですよね。, 本当にそうですね。]
+        core: [あっという間でした, 本当にあっという間でした, 本当に早かったです, 早かったです, もう終わりですね, もう明日から仕事です, 明日からもう仕事です, 一週間なんて、すぐですね, 休みはすぐ終わりますね]
+      - 本当にそうですね
+    next: sato_agree
+    branches:
+      - accept:
+          - prefix: ['', ええ、, はい、, 本当に、, ほんとに、, 本当に]
+            core: [あっという間でした, 本当にあっという間でした, 早かったです, 本当に早かったです, あっという間でしたね, 早かったですね]
+        next: sato_agree
+
+  sato_agree:
+    type: line
+    speaker: sato
+    text: そうですねえ。毎年そう思うんですよ。明日からお仕事でしょう？ 今日は早めに休んでくださいね。
+    source: authored
+    hints:
+      ja: 本当にそうですね。毎年同じように思います。明日から仕事ですね。今日は早く寝てください、と佐藤さんが言っています。
+      note: 「そうですねえ」＝「そうですね」を、しみじみと言う形。「毎年」＝年ごとに。「早めに」＝少し早く。
+      en: Isn't it, though. I think so every year. You're back at work tomorrow, aren't you? Get some rest early today.
+    teach: { words: [毎年], grammar: [g-sou-desune] }
+    next: bye
+
+  # Both options are fine.
+  bye:
+    type: choice
+    source: authored
+    hints:
+      ja: お礼を言って、部屋に入りましょう。
+      note: 「失礼します」＝その場を離れる時の、丁寧なあいさつ。
+      en: Thank her and go into your flat.
+    options:
+      - text: はい、ありがとうございます。今年もよろしくお願いします。
+        en: Yes, thank you. All the best for this year.
+        next: room
+      - text: ありがとうございます。じゃあ、失礼します。
+        en: Thank you. Well, I'll be going in.
+        next: room
+
+  room:
+    type: line
+    text: 部屋の中は、すっかり冷えていた。暖房をつけて、母のおせちを冷蔵庫に入れた。二、三日で食べよう。
+    source: authored
+    hints:
+      ja: 部屋はとても寒くなっていました。部屋を暖める機械をつけて、母の料理を冷蔵庫にしまいました。二日か三日で食べます。
+      note: 「すっかり」＝全部、完全に。「冷える」＝冷たくなる。「暖房」＝部屋を暖めること、その機械。
+      en: The flat had gone completely cold. I put the heating on and put Mum's osechi in the fridge. I'll eat it in two or three days.
+    teach: { words: [冷える, 暖房] }
+    next: message
+
+  message:
+    type: line
+    text: スマホで、母に「無事に帰ってきたよ。お饅頭、佐藤さんに渡したよ」と送った。すぐに「おかえり」と返事が来た。
+    source: authored
+    hints:
+      ja: 母に、ちゃんと帰ったこと、お菓子を佐藤さんにあげたことを、スマホで知らせました。すぐに返事が来ました。
+      note: 「無事に」＝何も問題なく。「帰ってきた」＝出かけた所から、ここに戻った（〜てくる）。「返事」＝答えのメッセージ。
+      en: 'On my phone I messaged Mum: "Got back safely. Gave the manju to Mrs Sato." She replied straight away: "Welcome home."'
+    teach: { words: [無事, 返事], grammar: [g-te-kimasu] }
+    variants:
+      - when: { player: female, partner: male }
+        text: スマホで、母に「無事に帰ってきたよ」と送った。それから、ハルトにも「ただいま。帰ってきたよ」と送ると、すぐに「おかえり！」と返事が来た。
+        hints:
+          ja: 母に、ちゃんと帰ったことをスマホで知らせました。ハルトにも、戻ったことを知らせると、すぐに返事が来ました。
+          note: 「無事に」＝何も問題なく。「帰ってきた」＝出かけた所から、ここに戻った（〜てくる）。「返事」＝答えのメッセージ。
+          en: 'On my phone I messaged Mum that I''d got back safely. Then I messaged Haruto too, "I''m home. I''m back." He replied straight away: "Welcome back!"'
+    next: month_end
+
+  month_end:
+    type: line
+    text: 長いようで短い一か月だった。明日からは、また仕事だ。今年も、頑張ろう。
+    source: authored
+    hints:
+      ja: 長いと思ったけれど、すぐに終わった一か月でした。明日から仕事が始まります。今年もがんばります。
+      note: 「長いようで短い」＝長いように感じるが、終わってみると短い。「頑張ろう」＝「頑張る」の、自分に言う形。
+      en: It was a month that felt long and short at once. Tomorrow it's back to work. Let's give this year my best, too.
+    teach: { words: [一か月, 頑張る] }
+    next: done
+
+  done:
+    type: end
