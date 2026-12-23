@@ -12,3 +12,7 @@ Written by the implementer (Claude, Opus), 2026-12-23. No Gemini in Build 5; the
 - Probe (real JMdict, /tmp/sidequest-day35-back, f-m and m-m): 70/70 as intended after one round (added そうですねえ and a ほんとに／本当に prefix). Rejected on purpose: あけおめ, ただいま, はい, 良いお年を, こんにちは (greet); はい, 寒かったです, 大丈夫です, 行ってきます, ただいま (how_was); はい, そうですか, いいえ, 長かったです, わかりました (sato_fast).
 - validate warnings kept: 座れる, 楽しめる, おかけ／せる (potentials and お手数をおかけしました; JMdict lists the base verbs), ハルト (a name).
 - Length: 25 nodes; 25 teach words in the quest, 22 on the parcel path.
+
+## Claude review (2026-12-23)
+
+Read in full. No changes. Checked: work restarts Mon 4 Jan (Month 2 outline); uchi/soto slips (お母さん to 佐藤さん; お世話になりました to her own family) go to retry nodes; 父 keeps his stiff polite speech. Open: the f-m 母 tease names a phone call on 元日 night; confirm against day33-akeome when it merges. Set `review: ai-checked`.

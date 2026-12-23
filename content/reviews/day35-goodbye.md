@@ -12,3 +12,7 @@ Written by the implementer (Claude, Opus), 2026-12-23. No Gemini in Build 5; the
 - Pins: 戻る s2, 休む s2 (rest), 送る s2 (see off), 積む s2 (load), 振る s1 (wave), 持つ s4 (keep), 伊達巻 s2, 詰める s1, 土産 1445360 s1, 饅頭 1574480 (not mantou), よろしく 2835139, おせち 2122790. Readings: この辺 このへん, 二、三日 にさんにち, 四日 よっか, 三人, 保冷剤.
 - Probe (real JMdict, /tmp/sidequest-day35-goodbye, f-m and m-m): 85/85 as intended after one round (added でしょ beside でしょう — the engine does not expand it —, 月曜から, 一月四日から, 2、3日, 早めに出ます). Rejected on purpose: 一週間, 三日, 五日ぐらい, うん (keep_q); 五日から, 来週から, 今日から, うん (dad_work); はい, わかりました, ありがとうございます, 気をつけます, 大丈夫です, そうです, 本当ですか (neighbor).
 - Length: 25 nodes; 26 teach words in the quest, about 24 on one path.
+
+## Claude review (2026-12-23)
+
+Read in full. No changes. Checked: work restarts Mon 4 Jan (Month 2 outline); uchi/soto slips (お母さん to 佐藤さん; お世話になりました to her own family) go to retry nodes; 父 keeps his stiff polite speech. Open: the f-m 母 tease names a phone call on 元日 night; confirm against day33-akeome when it merges. Set `review: ai-checked`.
