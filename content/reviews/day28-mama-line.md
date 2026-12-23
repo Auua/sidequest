@@ -12,3 +12,9 @@ Written by the implementer (Claude, Opus), 2026-12-23. No Gemini in Build 4; the
 - Probe (real JMdict, /tmp/sidequest-day28-mama-line, f-m and m-m): 89/89 as intended after one fix round (digit times added).
 - validate warnings kept: "LINE" in hints (reading pinned らいん), 二時十分／十時四十分 (merged readings), いとこ (authored gloss).
 - Length: 26 nodes; 24 teach words across all paths (about 18 on one path).
+
+## Controller language review (Claude, 2026-12-23; no Gemini)
+
+Read every line, option, accept grid and hint. 母's casual LINE voice and 父's stiff polite one match day 3／day 16; いつ is drilled twice (father's question, the cousins); return_day and dad_pickup paths and the homecoming_dinner flag are right. No changes.
+
+**Decisions:** none needed.

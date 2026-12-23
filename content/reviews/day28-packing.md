@@ -12,3 +12,9 @@ Written by the implementer (Claude, Opus), 2026-12-23. No Gemini in Build 4; the
 - Probe (real JMdict, /tmp/sidequest-day28-packing, f-m and m-f): 76/76 as intended on the first run.
 - validate warnings kept: the merged times, dates, 七号車 and 四十パーセント (not JMdict headwords), いとこ (authored gloss).
 - Length: 25 nodes; 26 teach words across all paths (21–22 on one path).
+
+## Controller language review (Claude, 2026-12-23; no Gemini)
+
+Read every line, accept grid and hint. The forecast matches day 27's news (あさって = 29日); きっと／たぶん／もしかしたら are drilled in sensible contexts (train delay, 40% snow, colder at home); per-return_day ticket lines are consistent with canon. No changes.
+
+**Decisions:** none needed. Note for Build 5: arrival 二時十分 (or 22:40 on 28) at the 実家's station; day30-arrival (夕方 in the outline) should include the trip home from the station.

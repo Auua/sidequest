@@ -12,3 +12,12 @@ Written by the implementer (Claude, Opus), 2026-12-23. No Gemini in Build 4; the
 - Probe (real JMdict, /tmp/sidequest-day28-sato-away, f-m and m-m): 96/96 as intended after one fix round (added 電話ください／連絡ください without を; switched 四時間 → 三時間 for digits). Rejected on purpose: はい, 長いです, 二週間, 一か月, 三時間 (how_long); 遠いです, other hour counts (travel_q); はい, 大丈夫です, 電話します (moshi).
 - validate warnings kept: 一月三日 (merged reading, not a headword), 過ごせる (hint) and 狙われる (note): potentials/passives JMdict lists only under the base verbs.
 - Length: 21 nodes; 25 teach words (22–23 on one path).
+
+## Controller language review (Claude, 2026-12-23; no Gemini)
+
+Read every line, option, accept grid and hint; flags (sato_keeps_parcels both ways) and the 良いお年を／あけまして slip are right; 佐藤さん's register (polite with ね／よ, あら) matches earlier days.
+
+**Decisions:**
+- moshi: the line began 「はい、わかりました。」, which is the player's word, not 佐藤さん's; now 「それから、もし留守の間に…」 (hint en adjusted). Applied.
+- how_long: dropped 三日間 and 三、四日 (too short for any return_day: she is away 4–7 days). Applied.
+- Teach count above ~20 across all paths (about 18–23 on one path): accepted.
