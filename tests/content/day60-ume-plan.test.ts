@@ -6,7 +6,7 @@ import { beforeAll, describe, expect, it } from 'vitest'
 import { QuestRunner } from '../../src/engine/runner'
 import type { StoryState } from '../../src/engine/story'
 import type { CompiledQuest } from '../../src/content/compiled'
-import { ALL_PROFILES, parseDayYaml } from '../../src/content/schema'
+import { parseDayYaml } from '../../src/content/schema'
 import { compileFixture } from '../helpers/compile'
 
 const SRC = readFileSync('content/quests/day60/ume-plan.yaml', 'utf8')
