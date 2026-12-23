@@ -1,0 +1,397 @@
+# Day 62, 夜 at home (Saturday 30 January 2027): 母 (`mama`) phones; 父 (`chichi`) takes the phone for a moment. A voice
+#   call (default presentation, as day22-mama-call). Town slot with `spawn: station` (back from the salon). All profiles;
+#   f-m variants for 母's teasing about the skis.
+# Canon before tonight: day56-home (the trip photos in the family LINE: the ryokan in snow, a snowscape, her skiing in
+#   the red jacket; 母 will show them to おばあちゃん; 父 skied a lot when young; f-m: 母 noticed two pairs of skis and
+#   asked who she went with, she dodged: the family has not been told about ハルト). Ruling 5: 母's birthday is Tue 2 Feb
+#   (day 65); on Thu 28 Jan (day60-gift-mama) she bought a present at the 駅ビル and sent it by 宅配便 to arrive on the 2nd.
+#   母 does not know. Today she had her hair cut (day62-haircut).
+# Speech: 母 warm plain casual (〜のよ, 〜わね, 〜なさいね, calls herself お母さん); 父 stiff polite です／ます even to
+#   his daughter (day 16, 28, 43, 56); the player plain casual.
+# New canon: 母 showed the trip photos to おばあちゃん; おばあちゃん kept looking at the inn in the snow and wants to go to
+#   a hot spring in the snow once herself. 父 (who fell many times his first time skiing) got his old skis out of the
+#   物置 after seeing the photos (all profiles; f-m hears the tease instead). 父 is taking 母 out for sushi on her
+#   birthday (Tue 2 Feb, evening). The player may have asked whether 母 is home on Tuesday daytime (the delivery) and
+#   covered it (ちょっと聞いただけ): 母 is home all day. 父 knows about the present now (she told him; he keeps it 内緒
+#   from 母). f-m: 母 teased again about the two pairs of skis; she said she'd tell her properly next time (or 友だち;
+#   not tracked): still not told. She made 鍋 on Fri 29 Jan (one option; not tracked).
+# Flow: ring (narration: drying her new haircut) → hello (choice, both fine) → mama_hi (photos shown to おばあちゃん) →
+#   obaachan → trip_q (choice, both fine) → trip_reply → tease (f-m: the skis again; others: 父 got his skis out) →
+#   tease_reply (choice, both fine; f-m options differ) → tease_after → eat (choice; etiquette: brushing off her worry;
+#   eat_again offers the two others) → eat_ok → birthday (父 is taking her for sushi on Tuesday) → home_q (choice, both
+#   fine; one asks if she's home on Tuesday) → bday_reply | home_reply → chichi (父 takes the phone) → chichi_secret
+#   (choice, both fine) → chichi_ok → mama_back (choice, both fine) → bye → after → end.
+# Grammar: no new target (ruling 5 scene, C only). Review: g-te-oku (chichi_ok: 内緒にしておきます), g-joshi-mo
+#   (mama_hi: おばあちゃんにも).
+# Etiquette point: snapping at a parent's routine worry (ちゃんと食べてる？) with "stop asking, I'm not a child" can hurt;
+#   a short reassurance is kinder (hedged: a very common exchange, and many grown children find it tiresome).
+# Reads: none. Flags set: none.
+# validate warnings kept: せる (the causatives 悲しくさせる／安心させる in eat's etiquette note).
+id: day62-mama-call
+title: 夜・母からの電話
+review: ai-checked
+start: ring
+readings:
+  火曜日: かようび
+  一回: いっかい
+  何回: なんかい
+  何て: なんて
+  一日中: いちにちじゅう
+  二組: ふたくみ
+  何で: なんで
+  一人: ひとり
+  二人: ふたり
+  行っ: { reading: いっ, base: 行く }   # 行ったの: read おこなっ otherwise
+  誕生日: たんじょうび   # one JMdict entry; 誕生＋日 otherwise
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  代わる: { id: 1590820, sense: 2 }   # 電話を代わる: "to take the place of, to take over for"
+  内緒: { id: 1458510, sense: 1 }     # "secrecy"
+  転ぶ: { id: 1582130, sense: 1 }     # "to fall down"
+  切る: { id: 1384830, sense: 4 }     # そろそろ切るわね: "to hang up (the phone)", as in day22-mama-call
+  ひく: { id: 1169250, sense: 6 }     # 風邪ひかない: 引く "to catch (a cold)"
+  戻る: { id: 1535880, sense: 2 }     # 戻ってきました: "to return, to go back"
+  年: { id: 1468060, sense: 2 }       # この年になると: "age, years"
+  楽しみ: { id: 1207250, sense: 2 }   # 楽しみに待つ: "looking forward to"
+nodes:
+  ring:
+    type: line
+    text: 夜、切ったばかりの髪をドライヤーで乾かしていると、スマホが鳴った。母からの電話だ。
+    source: authored
+    hints:
+      ja: 夜、髪を乾かしている時に、お母さんから電話が来ました。
+      note: 「切ったばかり」＝切って、まだ時間がたっていない。「鳴る」＝音が出る。
+      en: In the evening, while I'm blow-drying my freshly cut hair, my phone rings. It's Mum.
+    teach: { words: [鳴る, ドライヤー] }
+    next: hello
+
+  # Both options are fine.
+  hello:
+    type: choice
+    text: ドライヤーを止めて、電話に出よう。
+    source: authored
+    hints:
+      ja: お母さんの電話に出ます。家族なので、くだけた言葉で話します。
+      note: 「止める」＝動かないようにする。「電話に出る」＝かかってきた電話をとる。
+      en: I'll switch off the dryer and answer.
+    teach: { words: [止める] }
+    options:
+      - text: もしもし、お母さん？ どうしたの？
+        en: Hello, Mum? What's up?
+        next: mama_hi
+      - text: もしもし。ごめん、ドライヤーの音で、すぐ気づかなかった。
+        en: Hello. Sorry, I didn't hear it straight away over the dryer.
+        next: mama_hi
+
+  mama_hi:
+    type: line
+    speaker: mama
+    text: もしもし。この前の旅行の写真ね、おばあちゃんにも見せたのよ。すごく喜んでたわ。
+    source: authored
+    hints:
+      ja: お母さんは、旅行の写真をおばあちゃんに見せました。おばあちゃんは、とてもうれしそうでした。
+      note: 「おばあちゃんにも」＝お母さんたちだけでなく、おばあちゃんに（に＋も）。「喜ぶ」＝うれしい気持ちになる。
+      en: Hello. Those photos from your trip — I showed them to Grandma too. She was so pleased.
+    teach: { words: [旅行, 喜ぶ], grammar: [g-joshi-mo] }
+    next: obaachan
+
+  obaachan:
+    type: line
+    speaker: mama
+    text: 雪の中の旅館の写真、何回も見てたわよ。「一回でいいから、雪の温泉に行ってみたい」って。
+    source: authored
+    hints:
+      ja: おばあちゃんは、雪の旅館の写真を何回も見ました。おばあちゃんも、雪の温泉に行ってみたいそうです。
+      note: 「何回も」＝たくさん。「一回でいいから」＝たくさんでなくていい、一回だけでも。「〜って」＝〜と言っていた。
+      en: "She kept looking at the photo of the inn in the snow. She said, 'Just once, I'd love to go to a hot spring in the snow.'"
+    teach: { words: [旅館, 何回] }
+    next: trip_q
+
+  # Both options are fine.
+  trip_q:
+    type: choice
+    speaker: mama
+    text: スキー、初めてだったんでしょう？ 大丈夫だったの？
+    source: authored
+    hints:
+      ja: お母さんは、初めてのスキーが大丈夫だったか、聞いています。
+      note: 「〜んでしょう？」＝〜ですよね？と、確かめる言い方。「転ぶ」＝立っていられなくて、たおれる。
+      en: It was your first time skiing, wasn't it? Were you all right?
+    options:
+      - text: うん、最初に一回転んだけど、そのあとは一回も転ばなかったよ。
+        en: Yeah, I fell over once at the start, but not once after that.
+        next: trip_reply
+      - text: すごく楽しかった！ 足が疲れたけど、また行きたい。
+        en: It was so much fun! My legs got tired, but I want to go again.
+        next: trip_reply
+
+  trip_reply:
+    type: line
+    speaker: mama
+    text: よかったわね。お父さんなんて、初めての時は、何回も転んだって言ってたわよ。
+    source: authored
+    hints:
+      ja: よかったです。お父さんは、初めてスキーをした時、たくさんたおれたそうです。
+      note: 「〜なんて」＝〜は（少し笑いながら、例に出す言い方）。「転んだって」＝転んだと（言っていた）。
+      en: Good for you. Your father says he fell over again and again his first time.
+    teach: { words: [転ぶ] }
+    next: tease
+
+  tease:
+    type: line
+    speaker: mama
+    text: お父さんね、あの写真を見てから、また滑りたくなったみたい。古いスキーの板を、物置から出してきたのよ。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: それで……あの写真のスキーの板、やっぱり二組あったわよね？ そろそろ、誰と行ったのか、教えてくれてもいいんじゃない？
+        hints:
+          ja: お母さんは、写真にスキーが二人分写っていたので、だれと行ったのか、また聞いています。
+          note: 「二組」＝二つのセット（ここでは二人分のスキー）。「そろそろ」＝もうすぐ、その時だ。「〜てもいいんじゃない？」＝〜てもいいでしょう？
+          en: So... there were two pairs of skis in that photo, weren't there? Isn't it about time you told me who you went with?
+        teach: { words: [二組, そろそろ] }
+    hints:
+      ja: お父さんは、写真を見て、またスキーをしたくなりました。古いスキーを出してきました。
+      note: 「滑る」＝雪や氷の上を、すっと動く。「物置」＝使わないものを入れておく所。
+      en: Ever since he saw that photo, your father seems to want to ski again. He's dug his old skis out of the shed.
+    teach: { words: [滑る, 物置] }
+    next: tease_reply
+
+  # Both options are fine (f-m: neither tells; 母 laughs in tease_after).
+  tease_reply:
+    type: choice
+    text: 何て返そう？
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        options:
+          - text: もう……今度ちゃんと話すから、もうちょっと待って。
+            en: Mum... I'll tell you properly next time, so just wait a bit longer.
+            next: tease_after
+          - text: だから、友だちだって言ったでしょ！
+            en: I told you, a friend!
+            next: tease_after
+    hints:
+      ja: お母さんに返事をしましょう。
+      note: 「今度」＝次の時。「無理しない」＝できないことを、がんばってしない。
+      en: What should I say?
+    options:
+      - text: えっ、本当に？ じゃあ今度、お父さんと一緒に滑りに行こうかな。
+        en: What, really? Maybe I'll go skiing with Dad next time, then.
+        next: tease_after
+      - text: お父さんに、無理しないでって言っておいてね。
+        en: Tell Dad not to overdo it.
+        next: tease_after
+
+  tease_after:
+    type: line
+    speaker: mama
+    text: ふふ、伝えておくわ。お父さん、きっと喜ぶわよ。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: ふふ、はいはい。じゃあ、楽しみに待ってるわね。
+        hints:
+          ja: お母さんは笑っています。その話を聞く日を、待っています。
+          note: 「はいはい」＝分かった分かった（少しからかう言い方）。「楽しみに待つ」＝うれしい気持ちで待つ。
+          en: Heh, all right, all right. I'll look forward to it, then.
+        teach: { words: [楽しみ] }
+    hints:
+      ja: お母さんは笑っています。お父さんに話します。お父さんはうれしいでしょう。
+      note: 「伝える」＝ほかの人の話を、その人に言う。「きっと」＝たぶん、そうなる（強い気持ち）。
+      en: Heh, I'll pass it on. I'm sure he'll be pleased.
+    teach: { words: [伝える, きっと] }
+    next: eat
+
+  # Options 1 and 2 are fine; option 3 is the slip (its en does not give it away).
+  eat:
+    type: choice
+    speaker: mama
+    text: それより、ちゃんと食べてるの？ 寒いんだから、温かいものを食べなさいね。
+    source: authored
+    hints:
+      ja: お母さんは、毎日きちんとご飯を食べているか、心配しています。
+      note: 「ちゃんと」＝きちんと、しっかり。「〜なさいね」＝〜してね（母のやさしい言い方）。
+      en: More importantly, are you eating properly? It's cold, so eat something warm.
+    options:
+      - text: うん、食べてるよ。昨日は、鍋にしたんだ。
+        en: Yes, I'm eating. I made hot pot yesterday.
+        next: eat_ok
+      - text: 大丈夫。ちゃんと自分で作ってるよ。
+        en: I'm fine. I'm cooking for myself properly.
+        next: eat_ok
+      - text: もう、毎回それ聞かないでよ。子どもじゃないんだから。
+        en: Mum, you ask that every time. I'm not a kid.
+        next: eat_again
+        etiquette:
+          ja: 「ちゃんと食べてる？」は、家族がよく言う、心配の言葉です。何度も聞かれると、うるさいと思う人も多いですが、強く言い返すと、相手を悲しくさせることがあります。「うん、食べてるよ」と短く安心させると、気持ちよく話が続きます。
+          en: "\"Are you eating properly?\" is a family's everyday way of worrying. Lots of people find it tiresome, but snapping back can hurt. A short reassurance (\"yes, I'm eating\") keeps things warm."
+
+  eat_again:
+    type: choice
+    text: ……電話の向こうが、静かになった。心配してくれているだけなのに。言い直そう。
+    source: authored
+    hints:
+      ja: お母さんは、何も言わなくなりました。心配しているだけです。もう一度、やさしく答えましょう。
+      note: 「向こう」＝相手のいる所。「〜だけなのに」＝それだけで、悪い気持ちはないのに。
+      en: "...It's gone quiet on the other end. She's only worried about me. Let me say it again."
+    teach: { words: [向こう, 心配] }
+    options:
+      - text: ごめん、言い方が悪かった。うん、食べてるよ。昨日は、鍋にしたんだ。
+        en: Sorry, that came out wrong. Yes, I'm eating. I made hot pot yesterday.
+        next: eat_ok
+      - text: ごめん。大丈夫、ちゃんと自分で作ってるよ。
+        en: Sorry. I'm fine, I'm cooking for myself properly.
+        next: eat_ok
+
+  eat_ok:
+    type: line
+    speaker: mama
+    text: それなら安心したわ。一人だと、ついコンビニのお弁当ばかりになるでしょう。
+    source: authored
+    hints:
+      ja: それを聞いて、安心しました。一人で住んでいると、コンビニのお弁当が多くなりますから。
+      note: 「安心する」＝心配がなくなる。「つい」＝そのつもりはないのに。「〜ばかり」＝〜だけ。
+      en: That's a relief. When you live alone, it's so easy to end up living on convenience-store bento.
+    teach: { words: [安心, 弁当] }
+    next: birthday
+
+  birthday:
+    type: line
+    speaker: mama
+    text: そうそう、火曜日はお母さんの誕生日でしょう。お父さんがね、夜、お寿司を食べに連れていってくれるんですって。
+    source: authored
+    hints:
+      ja: 火曜日は、お母さんの誕生日です。お父さんが、夜、お寿司の店に連れていってくれます。
+      note: 「連れていく」＝いっしょに行く（人を案内して）。「〜んですって」＝〜そうです（人から聞いた話）。
+      en: Oh, and Tuesday's my birthday, isn't it. Your father says he's taking me out for sushi in the evening.
+    teach: { words: [誕生日, 連れる] }
+    next: home_q
+
+  # Both options are fine and keep the present a secret (ruling 5). Option 2 checks she'll be home for the delivery.
+  home_q:
+    type: choice
+    text: プレゼントは、火曜日に届くように送ってある。でも、まだ内緒だ。
+    source: authored
+    hints:
+      ja: プレゼントのことは、まだお母さんに言いません。お祝いの言葉を言いましょう。
+      note: 「届く」＝送ったものが着く。「内緒」＝ほかの人に言わないこと。
+      en: The present is on its way to arrive on Tuesday. But it's still a secret.
+    teach: { words: [届く, 内緒] }
+    options:
+      - text: いいね！ お寿司、楽しんできてね。
+        en: Lovely! Enjoy the sushi.
+        next: bday_reply
+      - text: いいね。……ねえ、火曜日って、昼間は家にいる？
+        en: Nice. ...Hey, will you be home on Tuesday during the day?
+        next: home_reply
+
+  bday_reply:
+    type: line
+    speaker: mama
+    text: ありがとう。この年になると、誕生日もあんまりうれしくないんだけどね。
+    source: authored
+    hints:
+      ja: ありがとう。年をとると、誕生日があまりうれしくなくなります、と笑って言っています。
+      note: 「この年になると」＝年をとると（〜と、いつも…になる）。「あんまり」＝「あまり」の話し言葉。
+      en: Thanks. At my age, birthdays aren't so exciting any more, though.
+    teach: { words: [年] }
+    next: chichi
+
+  home_reply:
+    type: line
+    speaker: mama
+    text: 火曜日？ 一日中いるわよ。何で？ ……え、ちょっと聞いただけ？ 変な子ねえ。
+    source: authored
+    hints:
+      ja: お母さんは、火曜日、ずっと家にいます。どうして聞いたのか、ふしぎに思っています。
+      note: 「一日中」＝朝から夜まで、ずっと。「変な」＝ふつうとちがう、おかしい。
+      en: Tuesday? I'm home all day. Why? ...Oh, you were just asking? You're a funny one.
+    teach: { words: [一日中, 変] }
+    next: chichi
+
+  chichi:
+    type: line
+    speaker: chichi
+    text: もしもし、お父さんです。お母さんが台所へ行ったので、少し代わりました。
+    source: authored
+    hints:
+      ja: お父さんが電話に出ました。お母さんは台所にいます。
+      note: 「代わる」＝ほかの人の代わりに、電話に出る。お父さんは、娘にも丁寧な言葉で話します。
+      en: Hello, it's your father. Your mother's gone to the kitchen, so I've taken over for a moment.
+    teach: { words: [台所, 代わる] }
+    next: chichi_secret
+
+  # Both options are fine: 父 is told about the present; neither tells 母.
+  chichi_secret:
+    type: choice
+    speaker: chichi
+    text: 火曜日のことですが……お母さんの誕生日、覚えていますか。
+    source: authored
+    hints:
+      ja: お父さんは、お母さんの誕生日のことを、小さい声で聞いています。プレゼントのことを話しましょう。
+      note: 「〜のことですが」＝〜について話したいのですが。お父さんには、普通形で話します。
+      en: About Tuesday... you remember it's your mother's birthday?
+    options:
+      - text: もちろん。もうプレゼントを送ったの。火曜日に届くから、お母さんには内緒にしてね。
+        en: Of course. I've already sent a present. It arrives on Tuesday, so keep it a secret from Mum.
+        next: chichi_ok
+      - text: 覚えてるよ。火曜日に届くように、宅配便で送ったんだ。まだ言わないでね。
+        en: I remember. I sent something by courier to arrive on Tuesday. Don't tell her yet.
+        next: chichi_ok
+
+  chichi_ok:
+    type: line
+    speaker: chichi
+    text: そうですか。安心しました。では、お母さんには内緒にしておきます。……あ、戻ってきました。代わります。
+    source: authored
+    hints:
+      ja: お父さんは安心しました。お母さんには言いません。お母さんが戻ってきたので、電話を代わります。
+      note: 「内緒にしておく」＝言わないで、そのままにしておく（〜ておく）。「戻る」＝前にいた所に帰る。
+      en: I see. That's a relief. Then I'll keep it from your mother. ...Ah, she's back. I'll hand you over.
+    teach: { words: [戻る], grammar: [g-te-oku] }
+    next: mama_back
+
+  # Both options are fine.
+  mama_back:
+    type: choice
+    speaker: mama
+    text: お父さんと、何話してたの？ 二人で、こそこそして。
+    source: authored
+    hints:
+      ja: お母さんは、二人が何を話していたのか知りたがっています。でも、プレゼントのことは言いません。
+      note: 「こそこそ」＝ほかの人に分からないように、小さくすること。
+      en: What were you and your father talking about? All hush-hush.
+    options:
+      - text: ううん、何でもない！ スキーの話。
+        en: Nothing! Just skiing.
+        next: bye
+      - text: 内緒！ お父さんと私の話。
+        en: Secret! Between me and Dad.
+        next: bye
+
+  bye:
+    type: line
+    speaker: mama
+    text: ふうん……まあ、いいわ。じゃあ、そろそろ切るわね。風邪ひかないようにね。
+    source: authored
+    hints:
+      ja: お母さんは、それ以上聞きません。電話を終わります。風邪に気をつけてね、と言っています。
+      note: 「まあ、いいわ」＝それでいい、もう聞かない。「切る」＝電話を終わる。
+      en: Hmm... well, never mind. I'll hang up now, then. Don't catch a cold.
+    teach: { words: [切る] }
+    next: after
+
+  after:
+    type: line
+    text: 電話を切って、またドライヤーをつけた。火曜日、箱を開けた母は、どんな顔をするだろう。今から楽しみだ。
+    source: authored
+    hints:
+      ja: 電話が終わりました。火曜日にプレゼントを見たお母さんは、どんな顔をするでしょう。早く見たいです。
+      note: 「箱を開けた母」＝箱を開けた時のお母さん。「〜だろう」＝〜かな（自分に聞く）。
+      en: I hang up and switch the dryer back on. On Tuesday, what face will Mum make when she opens the box? I can't wait.
+    teach: { words: [箱, 開ける] }
+    next: end
+
+  end:
+    type: end
