@@ -1,0 +1,476 @@
+# Day 96, 夜 at 居酒屋「まるや」's 個室 by the station (Friday 5 March 2027; station away slot `izakaya`; all profiles; C T).
+#   Story ruling 5: 田中先輩's 送別会. Facts from canon days 85–90: 十三人 (開発部's twelve counting 田中先輩 + 総務's
+#   西村さん), 19:00, the 飲み放題付き ¥4,500 course (two hours), the player is 幹事 with 中村さん helping; 中村さん collected
+#   the pink and yellow 花束 at the デパート at 六時 (day 90); the gift per farewell_gift (meishi: the brown leather 名刺入れ in a
+#   white box | pen: the ボールペン in a long slim box; unset → meishi); the 寄せ書き from everyone (部長's idea, day 87;
+#   written secretly this week); 田中先輩 said on day 87 she'd pretend not to know what they were plotting. 部長 (day 16/19)
+#   says only a few words and likes them short; this time he gives the 乾杯 himself. The player gives the farewell speech
+#   (asked on day 93, drafted on day 95): she speaks without her notes or reads them (choice, both fine); the speech here is
+#   self-contained. Tomorrow she takes the 七時 新幹線 home for おじいちゃん's 米寿, so she skips the 二次会.
+# Flow: arrive (七時少し前, the 個室 set for 十三人) → n_flowers (中村さん, the bouquet) → n_yosegaki (the 寄せ書き, びっしり
+#   書き込む) → seat (choice; etiquette: offering the 主役 the seat by the door is the slip → seat_again with the two good
+#   options) → t_seat → buchou_open (やり通す; 部長's 乾杯) → suzuki_q → t_busy (予定を詰め込む) → speech_intro → notes
+#   (choice) → speech_free | speech_read → speech_memory (choice, both fine) → speech_main (と言っても過言ではない review,
+#   寂しいながらも) → speech_last (typed: the closing thanks) → applause (緊張しながらも) → gift (branch farewell_gift) →
+#   gift_pen | gift_meishi (お渡しした) → n_bouquet (気持ちを込めて) → t_reply (走り通せた; family reasons) → secret (branch
+#   tanaka_knows) → t_smile (f-m yes only) → suzuki_promise (やり通します) → ohiraki (九時, お開き; 中村さん: 二次会) →
+#   nijikai_q (typed: a polite decline, early train tomorrow) → t_bye → close.
+# Grammar: g-toosu (new, vault "Vます-vartalo＋通す (loppuun asti)"): buchou_open (最後までやり通してくれました), t_reply
+#   (走り通せた), suzuki_promise (最後までやり通します). g-komu (new, vault "Vます-vartalo＋込む (sisaan, perusteellisesti)"):
+#   n_yosegaki (びっしり書き込んでくれて), t_busy (予定をぎっしり詰め込んじゃった); related 込める on speech_last and
+#   n_bouquet (気持ちを込めて). Review: g-o-suru (seat options お荷物、お預かりします／お席にご案内します; gift_* お渡しした),
+#   g-nagaramo (speech_main 寂しいながらも; applause 緊張しながらも).
+# Register: 部長 です／ます in his words to the room; 田中先輩 casual to the team (her reply to the room in です／ます mixed
+#   with casual); 中村さん polite-casual; 鈴木さん polite; the player's speech in polite keigo (くださいました, 行かれる).
+# Partner: none (all profiles, gender-neutral narration). f-m with tanaka_knows = yes: 田中先輩 tells the room only "family
+#   reasons" (as canon allows) and smiles at the player, who knows the real reason (day 82).
+# Etiquette point: at a Japanese party the 主役 or the most senior guest usually gets the 上座, the seat furthest from the
+#   door; the seat by the door is the 幹事's (orders, the bill). Many people still take care over this (hedged).
+# Relationships: tanaka +1 (a good seat offer). Reads: farewell_gift (pen → ボールペン; meishi／unset → 名刺入れ), tanaka_knows
+#   (yes → t_smile). Flags set: none.
+# New canon (docs/canon.md "Day 96 farewell").
+# validate warnings kept: 十三人 (merged for the reading じゅうさんにん; a counter phrase, no JMdict entry), お待ち (お待ちして
+#   いました in a seat option; the humble お＋ます形 has no entry of its own), 走り通す (no JMdict entry; pinned with an
+#   authored gloss and merged with base 走り通す), 書き込む (warns because its pin is an authored gloss: JMdict's senses are
+#   forms, posts and data). Furigana is right for all (export); 走り通す and 書き込む are teach words, with their glosses.
+id: day96-farewell
+title: 夜・田中先輩の送別会
+review: ai-checked
+start: arrive
+readings:
+  七時: しちじ
+  九時: くじ
+  六時: ろくじ
+  十三人: じゅうさんにん
+  田中: たなか
+  中村: なかむら
+  鈴木: すずき
+  西村: にしむら
+  横浜: よこはま
+  開発部: かいはつぶ
+  一言: ひとこと
+  一行: いちぎょう   # 一行ずつ: いちぎょう, not いっこう
+  二次会: にじかい
+  走り通せ: { reading: はしりとおせ, base: 走り通す }
+  やり通し: { reading: やりとおし, base: やり通す }   # kuromoji splits やり／通し
+senses:
+  個室: { id: 1264750, sense: 2 }        # "private room (in a restaurant)"
+  主役: { id: 1326290, sense: 2 }        # "central figure (of an event)", not "leading actor"
+  走り通す: { gloss: "to run the whole way; to keep going to the end" }   # no JMdict entry (走る＋通す)
+  込める: { id: 1288790, sense: 2 }      # 気持ちを込めて: "to put (feeling) into"
+  書き込む: { gloss: "to write in (a card, a notebook); to fill in" }   # JMdict sense 1 is only forms and fields
+  応援: { id: 1179840, sense: 2 }        # 心から応援しています: "cheering on, support"
+nodes:
+  arrive:
+    type: line
+    text: 金曜日の夜、七時少し前。幹事なので、早めにまるやに来た。奥の個室には、十三人分の席が用意してある。
+    source: authored
+    hints:
+      ja: 今日は田中先輩の送別会です。あなたは会の準備をする人なので、早く店に来ました。部屋には、十三人の席があります。
+      note: 「幹事」＝飲み会などの準備をする人。「個室」＝店の中の、ほかの客と分かれた部屋。「〜てある」＝だれかが準備した結果が残っている。
+      en: Friday night, a little before seven. As the organiser, I came to Maruya early. In the private room at the back, places are set for thirteen.
+    teach: { words: [幹事, 個室] }
+    next: n_flowers
+
+  n_flowers:
+    type: line
+    speaker: nakamura
+    text: お疲れ様です！ 花束、六時にちゃんと受け取ってきました。ピンクと黄色で、かわいいでしょう？ 田中さんが来るまで、ここに隠しておきますね。
+    source: authored
+    hints:
+      ja: 中村さんが、デパートで花束をもらってきました。田中さんに見えないように、しまっておきます。
+      note: 「花束」＝何本かの花をまとめたもの。「隠す」＝ほかの人に見えないようにする。
+      en: Hi! I picked up the bouquet at six, no problem. Pink and yellow. Pretty, right? I'll hide it here until Tanaka-san arrives.
+    teach: { words: [花束] }
+    next: n_yosegaki
+
+  n_yosegaki:
+    type: line
+    speaker: nakamura
+    text: 寄せ書きも、ほら。月曜日からこっそり回したら、みんなびっしり書き込んでくれて、もう余白がないくらいです。
+    source: authored
+    hints:
+      ja: 中村さんが、みんなが書いたカードを見せています。たくさん書いてあって、空いている所がありません。
+      note: 「書き込む」＝紙などの中に書く（ます形の語幹＋込む）。「びっしり」＝すき間がないほど、いっぱい。「余白」＝何も書いていない所。
+      en: And here's the message card. I passed it round on the quiet from Monday, and everyone wrote so much there's hardly any space left.
+    teach: { words: [寄せ書き, 書き込む, 余白], grammar: [g-komu] }
+    next: seat
+
+  seat:
+    type: choice
+    text: 七時。部長と一緒に、田中先輩が入ってきた。今日の主役だ。どの席を勧めよう。
+    source: authored
+    hints:
+      ja: 田中先輩は、今日いちばん大事な人です。いい席に案内しましょう。
+      note: 「主役」＝その会の、いちばん中心の人。「勧める」＝「どうぞ」と相手にすすめる。和室の飲み会では、入口からいちばん遠い奥の席が、ふつう大事な人の席です。
+      en: Seven o'clock. Tanaka-san comes in with the department head. She's tonight's guest of honour. Which seat should I offer her?
+    teach: { words: [主役] }
+    options:
+      - text: 田中さん、今日の主役ですから、どうぞ奥の席へ。お荷物、お預かりします。
+        en: Tanaka-san, you're the guest of honour tonight, so please take the seat at the back. I'll take your bag.
+        next: t_seat
+        effects: { relationships: { tanaka: 1 } }
+      - text: 田中さん、お待ちしていました。奥のお席にご案内します。
+        en: Tanaka-san, we've been waiting for you. Let me show you to the seat at the back.
+        next: t_seat
+        effects: { relationships: { tanaka: 1 } }
+      - text: 田中さん、入口の近くの席でいいですか？ 出たり入ったりしやすいですよ。
+        en: Tanaka-san, is the seat by the entrance OK? It's easy to get in and out.
+        next: seat_again
+        etiquette:
+          ja: 日本の飲み会では、主役や目上の人に、入口からいちばん遠い「上座」を勧めることが多いです。入口の近くの「下座」は、注文や会計をする幹事などが座る席だと考える人が多いので、主役に勧めると、少し失礼に聞こえることがあります。
+          en: At Japanese parties the guest of honour or the most senior person is usually offered the 上座, the seat furthest from the door. Many people see the seat by the door as the organiser's (ordering, paying), so offering it to the guest of honour can come across as a little careless.
+
+  seat_again:
+    type: choice
+    text: 中村さんが、小さく首を振った。……そうだ、入口の近くは幹事の席だ。言い直そう。
+    source: authored
+    hints:
+      ja: 主役には、入口から遠い奥の席を勧めましょう。
+      note: 「首を振る」＝「いいえ」と頭を横に動かす。「言い直す」＝もう一度、違う言い方で言う。
+      en: Nakamura-san gives a tiny shake of her head. ...Right, the seat by the door is the organiser's. I'll try again.
+    options:
+      - text: すみません、田中さんは、どうぞ奥の席へ。お荷物、お預かりします。
+        en: Sorry, Tanaka-san, please take the seat at the back. I'll take your bag.
+        next: t_seat
+      - text: いえ、やっぱり奥のお席にご案内します。主役ですから。
+        en: No, actually, let me show you to the seat at the back. You're the guest of honour.
+        next: t_seat
+
+  t_seat:
+    type: line
+    speaker: tanaka
+    text: 奥の席なんて、なんだか照れるなあ。……でも、やっぱりまるやの個室は落ち着くね。{player}さん、幹事ありがとう。
+    source: authored
+    hints:
+      ja: 田中さんは、いい席で少し恥ずかしいですが、うれしそうです。この店は、田中さんが好きな店です。
+      note: 「照れる」＝ほめられたりして、少し恥ずかしくなる。「落ち着く」＝気持ちが静かになって、安心する。
+      en: The seat at the back, huh? That's a bit embarrassing... But Maruya's private room is always so relaxing. Thanks for organising this.
+    teach: { words: [照れる, 落ち着く] }
+    next: buchou_open
+
+  buchou_open:
+    type: line
+    speaker: yamamoto
+    text: では、私から一言だけ。田中さんは、うちの予約システムを一から作って、大変な時も、最後までやり通してくれました。いつもチームを支えてくれて、ありがとう。横浜でも頑張ってください。……では、乾杯！
+    source: authored
+    hints:
+      ja: 部長が短く話しています。田中さんは、システムを作る仕事を、やめないで終わりまでやりました。部長はお礼を言って、乾杯をしました。
+      note: 「やり通す」＝途中でやめないで、最後までやる（ます形の語幹＋通す）。「一から」＝何もない、最初から。「支える」＝助けて、だめにならないようにする。
+      en: Just a few words from me. Tanaka-san built our booking system from scratch, and even when things were hard, she saw it through to the end. Thank you for always holding the team together. Good luck in Yokohama. ...Now, cheers!
+    teach: { words: [やり通す, 支える], grammar: [g-toosu] }
+    next: suzuki_q
+
+  suzuki_q:
+    type: line
+    speaker: suzuki
+    text: 田中さん、引っ越しの準備は、もう始まってるんですか？
+    source: authored
+    hints:
+      ja: 鈴木さんは、田中さんが横浜に引っ越す準備をしているか聞いています。
+      note: 「引っ越し」＝住む所を変えること。「〜てる」＝「〜ている」の話し言葉。
+      en: Tanaka-san, have you started getting ready for the move already?
+    next: t_busy
+
+  t_busy:
+    type: line
+    speaker: tanaka
+    text: うん、週末はずっと荷造り。平日は引き継ぎだし、三月は予定をぎっしり詰め込んじゃった。でも、今夜だけは何も考えないで楽しむね。
+    source: authored
+    hints:
+      ja: 田中さんは、三月はとても忙しいです。休みの日は引っ越しの準備、会社では仕事を渡す準備があります。でも、今日は楽しみます。
+      note: 「荷造り」＝引っ越しや旅行のために、物を箱やかばんに入れること。「詰め込む」＝すき間がないほど、たくさん入れる（ます形の語幹＋込む）。「〜ちゃった」＝「〜てしまった」の話し言葉。
+      en: Yeah, packing all weekend. Weekdays it's the handover, so I've crammed March full of plans. But tonight I'm not thinking about any of it. I'm just going to enjoy myself.
+    teach: { words: [荷造り, 詰め込む], grammar: [g-komu] }
+    next: speech_intro
+
+  speech_intro:
+    type: line
+    speaker: yamamoto
+    text: 皆さん、少しいいですか。では、ここで、{player}さんから送別の言葉をお願いします。
+    source: authored
+    hints:
+      ja: 部長が、あなたに、田中さんへのお別れの話をお願いしています。
+      note: 「送別」＝別れて行く人を送ること。「送別の言葉」＝送別会で、行く人に向けて話す言葉。
+      en: Everyone, may I have a moment? Now I'd like to ask for a few farewell words.
+    teach: { words: [送別] }
+    next: notes
+
+  # Both fine (no slip).
+  notes:
+    type: choice
+    text: 立ち上がって、ポケットのメモに手を伸ばした。昨日の夜、何度も書き直したメモだ。
+    source: authored
+    hints:
+      ja: 昨日書いたメモを見て話しますか。それとも、見ないで話しますか。
+      note: 「手を伸ばす」＝物を取るために、手を前に出す。「書き直す」＝もう一度書く。
+      en: I stand up and reach for the notes in my pocket, the notes I rewrote again and again last night.
+    options:
+      - text: メモは見ないで、田中さんの顔を見て話そう。
+        en: I'll leave the notes and speak looking at Tanaka-san.
+        next: speech_free
+      - text: メモを見ながら、ゆっくり読もう。
+        en: I'll read from my notes, slowly.
+        next: speech_read
+
+  speech_free:
+    type: line
+    text: メモはポケットに戻して、何も見ずに話し始めた。「田中さん、今まで本当にお疲れ様でした。」声が、少し震えた。
+    source: authored
+    hints:
+      ja: メモを見ないで話しています。少し緊張しています。
+      note: 「何も見ずに」＝何も見ないで。「震える」＝小さく、何度も動く（声や手が）。
+      en: I put the notes back in my pocket and start speaking without looking at anything. "Tanaka-san, thank you for all your hard work." My voice trembles a little.
+    next: speech_memory
+
+  speech_read:
+    type: line
+    text: メモを開いて、一行ずつ、ゆっくり読み始めた。「田中さん、今まで本当にお疲れ様でした。」声が、少し震えた。
+    source: authored
+    hints:
+      ja: メモを見ながら、ゆっくり話しています。少し緊張しています。
+      note: 「一行ずつ」＝一つの行のあと、また一つの行と、順番に。「震える」＝小さく、何度も動く（声や手が）。
+      en: I open my notes and start reading, slowly, one line at a time. "Tanaka-san, thank you for all your hard work." My voice trembles a little.
+    next: speech_memory
+
+  # Both fine (no slip): two memories from canon (day 2: her first PR review; day 18: the toast tip).
+  speech_memory:
+    type: choice
+    text: 田中さんとの思い出を、一つ話そう。
+    source: authored
+    hints:
+      ja: 田中先輩に助けてもらったことを、一つ話しましょう。
+      note: 「思い出」＝前にあったことで、心に残っていること。
+      en: I'll share one memory of Tanaka-san.
+    options:
+      - text: 私のプルリクを初めて見てくださった時、一つ一つ、丁寧にコメントを書いてくださいました。
+        en: The first time you looked at my pull request, you wrote careful comments on every single point.
+        next: speech_main
+      - text: 忘年会の乾杯の前に、「ゆっくり話せば大丈夫」と教えてくださいました。今日も、その言葉を思い出しています。
+        en: Before my toast at the year-end party, you told me, "If you speak slowly, you'll be fine." I'm remembering those words today too.
+        next: speech_main
+
+  speech_main:
+    type: line
+    text: 「田中さんがいなかったら、今の私はいない、と言っても過言ではありません。お別れするのは寂しいながらも、今は、田中さんの横浜での新しい出発を、心から応援しています。」
+    source: authored
+    hints:
+      ja: 田中さんのおかげで、今の自分があります。別れるのは寂しいけれど、田中さんの新しい生活をがんばってほしい、という気持ちです。
+      note: 「〜と言っても過言ではない」＝そう言っても、言いすぎではない。「寂しいながらも」＝寂しいけれど、それでも。「出発」＝新しく始めること。「応援」＝がんばってほしいと思って、力を送ること。
+      en: '"It''s no exaggeration to say that without you, I wouldn''t be who I am today. Sad as I am to say goodbye, right now I''m cheering you on with all my heart as you make a new start in Yokohama."'
+    teach: { words: [出発, 応援], grammar: [g-nagaramo] }
+    next: speech_last
+
+  # The closing thanks. Any natural farewell thanks goes on (お世話になりました／ありがとうございました／お疲れ様でした,
+  # with 今まで／これまで／長い間, and the 横浜でも… wishes). A bare はい or a plain greeting (こんばんは) is a miss.
+  speech_last:
+    type: input
+    text: 最後の一言だ。今までの感謝の気持ちを込めて、田中さんに、まっすぐ言おう。
+    source: authored
+    hints:
+      ja: 「今まで、本当にお世話になりました」のように、お礼を言いましょう。
+      note: 「感謝」＝ありがたいと思う気持ち。「込める」＝気持ちなどを中に入れる。「お世話になりました」＝長い間、助けてもらった人に言うお礼。
+      en: The last line. I'll say it straight to Tanaka-san, with all my thanks for everything.
+    teach: { words: [感謝, 込める] }
+    accept:
+      - prefix: ['', 田中さん、, 今まで, 今まで、, これまで, 長い間, 田中さん、今まで, 田中さん、長い間, 田中さん、これまで]
+        core:
+          - 本当にお世話になりました
+          - お世話になりました
+          - 大変お世話になりました
+          - いろいろとお世話になりました
+          - 本当にお世話になりました。ありがとうございました
+          - お世話になりました。ありがとうございました
+          - 本当にありがとうございました
+          - ありがとうございました
+          - 本当にありがとうございます
+          - ありがとうございます
+          - いろいろお世話になりました
+          - 本当にお疲れ様でした
+          - お疲れ様でした
+          - 本当にお世話になりました。横浜でも頑張ってください
+          - 本当にありがとうございました。横浜でも頑張ってください
+      - prefix: ['', 田中さん、]
+        core:
+          - 横浜でも頑張ってください
+          - 横浜でも、お体に気をつけて頑張ってください
+          - 横浜でもお元気で
+          - お元気で
+          - これからもよろしくお願いします
+          - これからもよろしくお願いいたします
+          - 今までありがとうございました。これからもよろしくお願いします
+    next: applause
+
+  applause:
+    type: line
+    text: 緊張しながらも、最後まで言えた。顔を上げると、大きな拍手が起きた。中村さんは、もう泣いている。
+    source: authored
+    hints:
+      ja: とても緊張していましたが、最後まで話せました。みんなが手をたたいています。中村さんは泣いています。
+      note: 「緊張しながらも」＝緊張していたけれど、それでも。「拍手」＝みんなで手をたたくこと。
+      en: Nervous as I was, I got all the way to the end. When I look up, there's a big round of applause. Nakamura-san is already crying.
+    teach: { words: [拍手], grammar: [g-nagaramo] }
+    next: gift
+
+  gift:
+    type: branch
+    if: { flag: farewell_gift, equals: pen }
+    then: gift_pen
+    else: gift_meishi
+
+  gift_pen:
+    type: line
+    text: 土曜日から預かっていたプレゼントを、田中先輩にお渡しした。「開発部のみんなと、西村さんからです。」細長い箱の中は、ボールペンだ。「手帳に書く時に、使ってください。」
+    source: authored
+    hints:
+      ja: みんなからのプレゼントを、田中先輩にあげました。中には、ボールペンが入っています。
+      note: 「お渡しする」＝「渡す」のへりくだった言い方（お＋ます形＋する）。「預かる」＝人の物を、しばらく持っている。「細長い」＝細くて長い。
+      en: I hand Tanaka-san the present I've been keeping since Saturday. "This is from everyone in development, and Nishimura-san." In the long slim box is a ballpoint pen. "For writing in your planner."
+    teach: { words: [預かる], grammar: [g-o-suru] }
+    next: n_bouquet
+
+  gift_meishi:
+    type: line
+    text: 土曜日から預かっていたプレゼントを、田中先輩にお渡しした。「開発部のみんなと、西村さんからです。」白い箱の中は、茶色い革の名刺入れだ。「横浜の新しい職場で、使ってください。」
+    source: authored
+    hints:
+      ja: みんなからのプレゼントを、田中先輩にあげました。中には、名刺入れが入っています。
+      note: 「お渡しする」＝「渡す」のへりくだった言い方（お＋ます形＋する）。「預かる」＝人の物を、しばらく持っている。「職場」＝働いている所。
+      en: I hand Tanaka-san the present I've been keeping since Saturday. "This is from everyone in development, and Nishimura-san." In the white box is a brown leather business-card holder. "For your new workplace in Yokohama."
+    teach: { words: [預かる], grammar: [g-o-suru] }
+    next: n_bouquet
+
+  n_bouquet:
+    type: line
+    speaker: nakamura
+    text: それから、花束と寄せ書きです！ みんなで、気持ちを込めて書きました。……もう、今日は泣かないつもりだったのに。
+    source: authored
+    hints:
+      ja: 中村さんが、花束とみんなのカードを渡しています。中村さんは泣いてしまいました。
+      note: 「気持ちを込めて」＝心から、気持ちを中に入れて。「〜つもりだったのに」＝そうするはずだったけれど、できなかった。
+      en: And here are the flowers and the message card! We all put our hearts into writing it. ...Honestly, I wasn't going to cry today.
+    teach: { words: [込める] }
+    next: t_reply
+
+  t_reply:
+    type: line
+    speaker: tanaka
+    text: みんな、本当にありがとう。……実は、何かあるなって気づいてたけど、知らないふりしてたの。横浜に行くのは、家族のこともあって、自分で決めたことです。忙しい時も最後まで走り通せたのは、このチームのおかげ。
+    source: authored
+    hints:
+      ja: 田中さんがお礼を言っています。プレゼントのことは、少し気づいていました。横浜には、家族の理由もあって、自分で決めて行きます。チームのおかげで、がんばれました。
+      note: 「知らないふりをする」＝知っているのに、知らない様子をする。「走り通す」＝止まらないで、最後まで走る。ここでは「休まないで、最後までがんばる」（ます形の語幹＋通す）。
+      en: Thank you all so much. ...Actually, I had a feeling something was up, but I pretended not to know. I'm going to Yokohama partly for family reasons; it was my own decision. If I kept going right to the end, even in the busy times, it's thanks to this team.
+    teach: { words: [走り通す], grammar: [g-toosu] }
+    next: secret
+
+  secret:
+    type: branch
+    if: { flag: tanaka_knows, equals: yes }
+    then: t_smile
+    else: suzuki_promise
+
+  # f-m with tanaka_knows = yes only (day 82: her boyfriend in 横浜; the team hasn't been told).
+  t_smile:
+    type: line
+    text: 田中先輩が、ちらっとこちらを見て、小さく笑った。本当の理由を知っているのは、この部屋では私だけだ。
+    source: authored
+    hints:
+      ja: 田中先輩は、あなたを見て笑いました。横浜に行く本当の理由は、あなたしか知りません。
+      note: 「ちらっと」＝短い時間、少しだけ（見る）。「理由」＝どうしてそうするか、のわけ。
+      en: Tanaka-san glances my way and gives a small smile. In this room, I'm the only one who knows the real reason.
+    next: suzuki_promise
+
+  suzuki_promise:
+    type: line
+    speaker: suzuki
+    text: 田中さん、教えていただいたこと、絶対に忘れません。四月からも、任された仕事は最後までやり通します！
+    source: authored
+    hints:
+      ja: 鈴木さんは、田中さんに習ったことを忘れないで、仕事を終わりまでがんばると言っています。
+      note: 「任せる」＝仕事などを、ほかの人にしてもらう。「任された仕事」＝自分がするように頼まれた仕事。「やり通す」＝最後までやる。
+      en: Tanaka-san, I'll never forget what you taught me. From April too, I'll see every job I'm given through to the end!
+    teach: { grammar: [g-toosu] }
+    next: ohiraki
+
+  ohiraki:
+    type: line
+    text: 九時。二時間の飲み放題が終わって、送別会はお開きになった。店の前で、中村さんが手を挙げた。「二次会、駅前のカラオケに行く人！」
+    source: authored
+    hints:
+      ja: 九時に送別会が終わりました。中村さんが、次の会に行く人をさがしています。
+      note: 「お開き」＝会が終わること（「終わり」と言わないための言い方）。「飲み放題」＝決まった時間、好きなだけ飲めること。「二次会」＝一つ目の会のあとの、二つ目の会。
+      en: Nine o'clock. The two-hour all-you-can-drink is over, and the farewell party breaks up. Outside the restaurant, Nakamura-san raises her hand. "Who's coming to karaoke by the station for round two?"
+    teach: { words: [お開き] }
+    next: nijikai_q
+
+  # A polite decline: the narration says she has already decided (the 七時 新幹線 tomorrow), so 行きます is not an answer
+  # to this prompt. Ambiguous replies (大丈夫です, いいです) are in no list: they could mean yes or no.
+  nijikai_q:
+    type: input
+    text: 明日は朝七時の新幹線で、実家に帰る。おじいちゃんの米寿のお祝いだ。今日は、ここで帰ろう。中村さんに、ていねいに断ろう。
+    source: authored
+    hints:
+      ja: 「明日は朝が早いので、今日はこれで失礼します」のように断りましょう。
+      note: 「断る」＝「しません」と言う。「失礼します」＝ここで帰ります、のていねいな言い方。「米寿」＝八十八歳のお祝い。
+      en: Tomorrow I'm taking the seven o'clock shinkansen home for Grandpa's 88th birthday celebration. I'll head home from here tonight. I'll turn Nakamura-san down politely.
+    accept:
+      - prefix: ['', 明日は早いので、, 明日は朝が早いので、, 明日は朝早いので、, 明日の朝が早いので、, 明日、朝が早いので、, 明日は早い新幹線なので、, 明日は朝の新幹線なので、, 明日、実家に帰るので、, 明日は実家に帰るので、, 明日は早いから、, 明日は朝が早いから、, 明日は朝早い新幹線なので、, 明日は新幹線なので、, 明日は新幹線が早いので、, 申し訳ないんですが、, ごめんなさい、]
+        core:
+          - 今日はこれで失礼します
+          - 今日はこれで失礼いたします
+          - お先に失礼いたします
+          - 今日はここで失礼します
+          - これで失礼します
+          - 今日は失礼します
+          - お先に失礼します
+          - 先に失礼します
+          - 失礼します
+          - 今日は帰ります
+          - 先に帰ります
+          - 帰ります
+          - 今日は遠慮しておきます
+          - 遠慮しておきます
+          - 今日はやめておきます
+          - やめておきます
+          - 二次会は遠慮しておきます
+          - 今日は行けません
+          - 行けません
+          - 今日は行けないです
+          - 行けないです
+          - 今日はやめておこうかな
+          - また今度お願いします
+          - また今度誘ってください
+      - prefix: ['', ごめんなさい、]
+        core: [今日はちょっと, 今日はちょっと、すみません]
+      # Giving only the reason is a natural decline too.
+      - prefix: ['', ごめんなさい、]
+        core: [明日は朝が早いので, 明日は早いので, 明日は朝早いので, 明日早いので, 明日は朝の新幹線なので]
+      - 明日早いので、今日はこれで失礼します
+      - 明日早いので、帰ります
+      - 明日早いので、遠慮しておきます
+    next: t_bye
+
+  t_bye:
+    type: line
+    speaker: tanaka
+    text: そっか、明日は朝早いんだね。気をつけて帰ってね。{player}さん、いい幹事だったよ。今日は本当にありがとう。
+    source: authored
+    hints:
+      ja: 田中さんは、気をつけて帰って、と言っています。あなたの準備がよかったと、お礼を言っています。
+      note: 「そっか」＝「そうか」の話し言葉。「気をつけて」＝事故などがないように、注意して。
+      en: Oh right, you've got an early start tomorrow. Get home safe. You were a great organiser. Thank you so much for today.
+    next: close
+
+  close:
+    type: line
+    text: 駅までの道は、どの店も送別会の人たちでにぎやかだった。三月の夜の風は、もうそんなに冷たくない。帰ったら、すぐ寝よう。
+    source: authored
+    hints:
+      ja: 駅の近くの店は、どこも送別会をしている人がたくさんいます。夜の風は、あまり寒くありません。
+      note: 「にぎやか」＝人や声が多くて、元気な様子。「そんなに〜ない」＝思ったほど〜ない。
+      en: All along the way to the station, every restaurant is lively with farewell parties. The March night wind isn't that cold any more. When I get home, I'll go straight to bed.
+    next: done
+
+  done:
+    type: end
