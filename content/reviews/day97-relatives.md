@@ -14,3 +14,7 @@ No Gemini in Build 14: the controller does the language review and records it wi
 - Flags: none read or set.
 - Pins: 一杯 1165670/2, しっかり 1594400/4, 振る 1361330, 大事 1413940/2, つい 1008030/3, 運転 1172830/2, 気が利く 1221640/2, にぎやか 1463480/2.
 - validate warnings kept: ハルト (f-m), 集まれる／会える (potential forms), the しっかり pin unmatched in f-m (its node is 母's line there).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

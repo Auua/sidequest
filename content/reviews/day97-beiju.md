@@ -16,3 +16,7 @@ No Gemini in Build 14: the controller does the language review and records it wi
 - Probe (real JMdict, 81 answers): greet_q 41, wish_q 40, all as intended after adding はい、 and ご無沙汰しておりました. Not credited: こんにちは, はじめまして, お疲れ様です, ただいま, お久しぶりでございます, ありがとう, 乾杯, 誕生日おめでとう, 百まで生きてね, おじいちゃん大好き.
 - Pins: 具合 1592500/1, ふすま 1181720 (merged), 落ち着く 1589220/6, 個室 1264750/2, 乗せる 1600270/2, ためる 1427160 (貯める); 乗せ → 乗せる.
 - validate warnings kept: 十分前 (merged), お待ち, LINE.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

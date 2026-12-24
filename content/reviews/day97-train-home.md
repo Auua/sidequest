@@ -15,3 +15,7 @@ No Gemini in Build 14: the controller does the language review and records it wi
 - Probe (real JMdict, 82 answers): seat_q 43, arrive_q 39; all as intended after adding ここは／その席、 prefixes, 失礼ですが、 before 席を間違えていませんか, and 十一時三十分 (merged reading, takes 11時30分). Not credited: どいてください, 起きてください, 私の席 alone, 席を替わってください, 十二時／十時半／十一時に着く, お昼前に着く (doesn't answer 何時), うん.
 - Pins: 間に合う 1215260/1, ネット 1093020/2 (Internet), デッキ 1083270/3 (vestibule), 改札 1200840/2 (ticket gate), 向かう 1604800/2, 家族連れ authored gloss; 寝ぼけ → 寝ぼける.
 - validate warnings kept: merged numbers (六時半, 十一時半, 四時間半, 二十分, 三月六日, 五号車, 六号車, 八番Ａ), LINE, 乗れる.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
