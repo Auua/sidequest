@@ -1,0 +1,329 @@
+# Day 106, 朝 at the office (Monday 15 March 2027; all profiles; C). Story ruling 2: the new senior is announced. Her
+#   first commute on the new 八時十分 train (day 103). At the 十時 朝会 山本部長 reads from HR's mail: from 1 April
+#   高橋さん (`takahashi`, male, about 35) transfers from the 大阪支社 at his own request (his wife's family lives in this
+#   town). He has over ten years as an engineer; 田中さん knows him from a training years ago and says nobody knows servers
+#   better. He takes over 田中先輩's other job, the servers and the team's technical lead (技術のまとめ役), and becomes the
+#   team's most senior engineer. The player stays 大川商事's 担当 and leads the 予約システム (day 99); she meets him on
+#   1 April. 中村さん asks when he starts (typed: 四月一日から; によると invited); 鈴木さん asks if he may still ask her
+#   about the booking system.
+# Canon before today: day 99 (she is 大川商事's 担当 and leads the 予約システム from April; a new hire joins in April and
+#   she mentors them with 鈴木さん); day 103 (田中先輩's last office day Fri 12 Mar; desk cleared; on 有給 until she starts
+#   at the 横浜支社 on 1 Apr; the 八時十分 train from Mon 15 Mar); canon "Calendar" (朝会 daily at 十時).
+# Flow: open → asakai → bucho_news (人事からのメールによると…ことになったそうだ) → stir → bucho_who (田中さんの話に
+#   よれば…詳しいそうだ) → bucho_why (本人の希望で…ことになった) → bucho_role → worry → ask (choice; etiquette: a
+#   hometown stereotype about 大阪の人 → ask_slip → ask_again with the two others) → bucho_answer (会うことになる) →
+#   bucho_end → after → nakamura_q (typed: 四月一日から; with によると too) → nakamura_react → suzuki → suzuki_reply
+#   (choice, both fine) → suzuki_glad → nakamura_tanaka → close → done.
+# Grammar:
+#   g-ni-yoru-to (new; vault "～によると・によれば (jonkin mukaan)"): bucho_news (人事からのメールによると),
+#     bucho_who (田中さんの話によれば); nakamura_q accepts (人事のメールによると、四月一日からだそうです).
+#   Review: g-koto-ni-natte-iru (vault "ことになる・ことになっている"): bucho_news (来ることになったそうだ), bucho_why
+#     (来ることになった), bucho_answer (会うことになる).
+# Speech: 部長 plain and calm to the team (as days 82, 99); 中村さん casual to the player; 鈴木さん polite; the player
+#   です／ます (keigo to 部長).
+# Etiquette point: guessing what someone is like from where they come from (大阪の人だから面白い), even as a joke, can
+#   sound like a stereotype; it is kinder to let a new colleague show who they are (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 106 new senior"): HR's mail came this morning; 高橋さん has over ten years as an engineer;
+#   田中先輩 and he were on the same training years ago (details in day106-tanaka-line); he takes over the servers and the
+#   technical lead; 中村さん: April will be lively (高橋さん and the new hire).
+id: day106-new-senior
+title: 朝・新しい先輩
+review: unreviewed
+start: open
+readings:
+  八時十分: はちじじゅっぷん
+  十時: じゅうじ
+  四月一日: しがつついたち
+  四月: しがつ
+  朝会: ちょうかい
+  山本: やまもと
+  中村: なかむら
+  鈴木: すずき
+  田中: たなか
+  高橋: たかはし
+  大阪: おおさか
+  横浜: よこはま
+  大川商事: おおかわしょうじ
+  人事: じんじ
+  支社: ししゃ
+  体制: たいせい
+  まとめ役: まとめやく
+  今まで通り: いままでどおり
+  十年: じゅうねん
+  二人: ふたり
+  一日: いちにち
+  空っぽ: からっぽ
+  新入社員: しんにゅうしゃいん
+senses:
+  人事: { id: 1367870, sense: 2 }        # 人事からのメール: "personnel affairs; human resources"
+  体制: { id: 1409550, sense: 1 }        # 四月からの体制: "order; system; structure"
+  見合わせる: { id: 1259570, sense: 1 }  # 顔を見合わせる: "to exchange glances"
+  まとめ役: { gloss: "coordinator; the person who pulls a group's work together (技術のまとめ役: technical lead)" }
+  決めつける: { id: 1254210, sense: 1 }
+  詳しい: { id: 1351730, sense: 2 }      # サーバーのことなら詳しい: "knowledgeable (about)"
+nodes:
+  open:
+    type: line
+    text: 月曜日の朝。新しい時刻表の八時十分の電車で、初めて会社に来た。田中先輩の机は、金曜日に片付けたまま、空っぽだ。
+    source: authored
+    hints:
+      ja: 新しい時間の電車で、会社に来ました。田中先輩の机には、もう何もありません。
+      note: 「〜たまま」＝その時の様子が、ずっと変わらない。「空っぽ」＝中に何もないこと。
+      en: Monday morning. I came in on the 8:10 for the first time, on the new timetable. Tanaka-senpai's desk is still empty, just as she cleared it on Friday.
+    teach: { words: [空っぽ] }
+    next: asakai
+
+  asakai:
+    type: line
+    text: 十時の朝会。山本部長が、印刷したメールを一枚持って、みんなの前に立った。
+    source: authored
+    hints:
+      ja: 毎朝十時に、チームの短い会があります。部長が、紙を一枚持っています。
+      note: 「朝会」＝朝、みんなで集まって、その日の予定やお知らせを話す短い会。「印刷」＝プリンターで紙に出すこと。
+      en: The ten o'clock morning meeting. Yamamoto-buchou stands in front of everyone holding a printed email.
+    teach: { words: [朝会] }
+    next: bucho_news
+
+  bucho_news:
+    type: line
+    speaker: yamamoto
+    text: おはよう。今日は、四月からの体制について、お知らせがある。人事からのメールによると、四月一日から、大阪支社の高橋さんが、うちの部に来ることになったそうだ。
+    source: authored
+    hints:
+      ja: 人事のメールに書いてありました。四月一日から、大阪の会社にいる高橋さんが、この部で働きます。
+      note: 「〜によると」＝だれが言ったか、何に書いてあったかを言う。文の終わりは「〜そうだ」などになる。「〜ことになった」＝自分ではなく、会社などが決めた。「支社」＝本社とは別の町にある、会社の事務所。
+      en: Morning. I have an announcement today about how we'll be set up from April. According to the mail from HR, Takahashi from the Osaka branch is joining our department from 1 April.
+    teach: { words: [体制, 人事, 支社], grammar: [g-ni-yoru-to, g-koto-ni-natte-iru] }
+    next: stir
+
+  stir:
+    type: line
+    text: 部屋が少しざわついた。中村さんと鈴木さんが、顔を見合わせている。
+    source: authored
+    hints:
+      ja: みんなが小さい声で話し始めました。中村さんと鈴木さんは、お互いの顔を見ています。
+      note: 「ざわつく」＝たくさんの人が小さい声で話して、静かではなくなる。「顔を見合わせる」＝おどろいて、お互いの顔を見る。
+      en: A murmur goes round the room. Nakamura-san and Suzuki-san exchange glances.
+    teach: { words: [見合わせる] }
+    next: bucho_who
+
+  bucho_who:
+    type: line
+    speaker: yamamoto
+    text: 高橋さんは、エンジニアとして十年以上の経験がある。田中さんの話によれば、サーバーのことなら、だれよりも詳しいそうだ。田中さんとは、何年か前に研修で一緒だったらしい。
+    source: authored
+    hints:
+      ja: 高橋さんは、十年より長くエンジニアの仕事をしています。田中さんが言うには、サーバーのことをいちばんよく知っている人です。
+      note: 「〜の話によれば」＝その人が言ったことでは。「によると」とほとんど同じ意味。「〜そうだ」＝聞いた話。「研修」＝仕事のための勉強の会。
+      en: Takahashi has over ten years' experience as an engineer. According to Tanaka, when it comes to servers, nobody knows more than he does. Apparently the two of them were on a training course together a few years ago.
+    teach: { words: [経験, 詳しい, 研修], grammar: [g-ni-yoru-to] }
+    next: bucho_why
+
+  bucho_why:
+    type: line
+    speaker: yamamoto
+    text: 奥さんのご家族がこの町に住んでいて、本人の希望で、こっちに来ることになった。
+    source: authored
+    hints:
+      ja: 高橋さんの奥さんの家族が、この町にいます。高橋さんが、自分から「この町で働きたい」と言いました。
+      note: 「本人」＝その人自身（ここでは高橋さん）。「希望」＝こうしたい、という気持ち。「〜ことになった」＝そう決まった。
+      en: His wife's family lives in this town, and he asked for the move himself, so he's coming here.
+    teach: { words: [本人, 希望], grammar: [g-koto-ni-natte-iru] }
+    next: bucho_role
+
+  bucho_role:
+    type: line
+    speaker: yamamoto
+    text: 田中さんがしていたサーバーの管理と、チームの技術のまとめ役は、高橋さんにお願いする。チームでいちばん経験のある先輩になるな。
+    source: authored
+    hints:
+      ja: 田中さんがしていたサーバーの仕事と、技術のリーダーの仕事は、高橋さんがします。
+      note: 「管理」＝ちゃんと動くように、見たり直したりすること。「技術」＝ものを作ったり動かしたりする力や方法。「まとめ役」＝みんなの仕事をまとめる人。
+      en: Takahashi will take over the server administration Tanaka used to do, and be the team's technical lead. He'll be the most experienced senior in the team.
+    teach: { words: [管理, 技術, まとめ役] }
+    next: worry
+
+  worry:
+    type: line
+    text: サーバーは、高橋さん。……じゃあ、予約システムや大川商事の仕事は、どうなるんだろう。
+    source: authored
+    hints:
+      ja: サーバーの仕事は高橋さんがします。予約システムと大川商事の仕事はどうなるか、心配です。
+      note: 「どうなるんだろう」＝どうなるのか、わからなくて考えている。
+      en: Servers go to Takahashi. ...Then what happens to the booking system and the Okawa Shoji work?
+    next: ask
+
+  # The slip: guessing what he's like from his hometown. ask_again offers the other two.
+  ask:
+    type: choice
+    text: 部長が「何か質問は？」と、みんなを見回した。
+    source: authored
+    hints:
+      ja: 部長が、質問があるかどうか聞いています。仕事のことを、ていねいに聞きましょう。
+      note: 「見回す」＝まわりを、ぐるっと見る。部長には「よろしいでしょうか」「お会いできますか」など、ていねいな形で聞きます。
+      en: Buchou looks round at everyone. "Any questions?"
+    teach: { words: [見回す] }
+    options:
+      - text: 予約システムと大川商事は、今まで通り私が担当してよろしいでしょうか。
+        en: May I stay in charge of the booking system and Okawa Shoji, as before?
+        next: bucho_answer
+      - text: 高橋さんには、いつごろお会いできますか。
+        en: When will we be able to meet Takahashi-san?
+        next: bucho_answer
+      - text: 大阪の方なら、やっぱり話が面白い方なんでしょうか。
+        en: If he's from Osaka, I suppose he's a funny talker?
+        next: ask_slip
+        etiquette:
+          ja: 会ったことがない人のことを、出身地だけで「〜な人だろう」と言うと、冗談でも決めつけているように聞こえることがあります。新しい同僚がどんな人かは、会ってから知るのがいいでしょう。
+          en: Guessing what someone you haven't met is like from where they come from can sound like a stereotype, even as a joke. It's kinder to find out what a new colleague is like once you meet them.
+
+  ask_slip:
+    type: line
+    speaker: yamamoto
+    text: はは、それは人によるだろう。会う前から決めつけないほうがいいな。
+    source: authored
+    hints:
+      ja: 部長は笑いましたが、「会う前に、どんな人か決めないほうがいい」と言っています。
+      note: 「人による」＝人によって違う。「決めつける」＝よく知らないのに、「そうだ」と決めてしまう。
+      en: Ha, that depends on the person. Better not to decide what he's like before you've met him.
+    teach: { words: [決めつける] }
+    next: ask_again
+
+  ask_again:
+    type: choice
+    text: 少し恥ずかしくなった。……仕事のことを、ちゃんと聞いておこう。
+    source: authored
+    hints:
+      ja: 仕事について、ていねいに聞きましょう。
+      note: 「恥ずかしい」＝人の前で、自分のしたことがよくなかったと感じる。
+      en: I feel a bit embarrassed. ...I'd better ask about the work properly.
+    options:
+      - { text: 予約システムと大川商事は、今まで通り私が担当してよろしいでしょうか。, en: "May I stay in charge of the booking system and Okawa Shoji, as before?", next: bucho_answer }
+      - { text: 高橋さんには、いつごろお会いできますか。, en: "When will we be able to meet Takahashi-san?", next: bucho_answer }
+
+  bucho_answer:
+    type: line
+    speaker: yamamoto
+    text: 予約システムと大川商事は、今まで通り{player}さんが中心だ。高橋さんとは、四月一日に初めて会うことになる。サーバーのことで困ったら、四月からは高橋さんに相談すればいい。
+    source: authored
+    hints:
+      ja: 予約システムと大川商事の仕事は、今までと同じで、{player}さんがします。高橋さんには、四月一日に会います。
+      note: 「今まで通り」＝今までと同じように。「中心」＝いちばん大切な場所・人。「〜ことになる」＝予定として、そう決まっている。
+      en: The booking system and Okawa Shoji stay with you, as before. You'll meet Takahashi for the first time on 1 April. From April, if you're stuck on anything server-related, talk to him.
+    teach: { words: [今まで通り, 中心, 相談], grammar: [g-koto-ni-natte-iru] }
+    next: bucho_end
+
+  bucho_end:
+    type: line
+    speaker: yamamoto
+    text: 以上。四月から、新入社員も入る。みんな、よろしく頼む。
+    source: authored
+    hints:
+      ja: お知らせは終わりです。四月には、新しく入社する人も来ます。
+      note: 「以上」＝話はこれで終わり。「新入社員」＝その年に新しく会社に入った人。「頼む」＝お願いする（目上の人が使うことが多い）。
+      en: That's all. A new hire is joining in April too. I'm counting on all of you.
+    teach: { words: [新入社員] }
+    next: after
+
+  after:
+    type: line
+    text: 朝会のあと、中村さんが、いすに座ったまま、こっちに転がってきた。
+    source: authored
+    hints:
+      ja: 朝会が終わると、中村さんが、いすに座ったまま近くに来ました。
+      note: 「転がる」＝丸いものが回りながら動く。ここでは、いすの車輪で動いてくる様子。
+      en: After the meeting, Nakamura-san rolls over to me on her chair, still sitting in it.
+    next: nakamura_q
+
+  # Target: 四月一日から(です), with 人事のメールによると／部長の話によると…だそうです invited by the hints. 来月の一日
+  # and 四月から are correct too. Rejected: はい, 来週から, 三月一日から, 大阪から (where from, not when).
+  nakamura_q:
+    type: input
+    speaker: nakamura
+    text: ねえ、高橋さんって、いつから来るんだっけ？ 名前のところで、ちょっと聞き逃しちゃった。
+    source: authored
+    hints:
+      ja: 部長は、人事のメールの話をしました。「人事のメールによると、四月一日からだそうです」と答えましょう。「四月一日からです」でもいいです。
+      note: 「〜っけ？」＝忘れたことを、もう一度聞く話し言葉。「聞き逃す」＝聞くはずのことを、聞かないでしまう。「〜によると、〜そうです」＝聞いたことを伝える。
+      en: Hey, when is Takahashi-san starting again? I missed it around the bit with his name.
+    accept:
+      - prefix: ['', 人事のメールによると、, 人事からのメールによると、, 部長の話によると、, 部長の話によれば、, 人事のメールによれば、]
+        core: [四月一日からだそうです, 四月一日からだそうですよ, 四月一日から来るそうです, 四月一日からだって, 四月一日からだそうだ]
+      - prefix: ['', 四月です。, 来月です。]
+        core: [四月一日からです, 四月一日から, 四月一日です, 四月一日, 来月の一日からです, 来月の一日から, 四月の一日からです]
+      - prefix: ['']
+        core: [四月からです, 四月から, 四月一日からって言っていました, 四月一日からと言っていました, 四月一日からって部長が言っていました]
+    next: nakamura_react
+
+  nakamura_react:
+    type: line
+    speaker: nakamura
+    text: 四月一日かあ。新入社員の子も来るし、四月はにぎやかになるね。田中さんがいないのは、やっぱり寂しいけど。
+    source: authored
+    hints:
+      ja: 四月には新しい人が二人来るので、にぎやかになります。でも、田中さんがいないので、寂しいです。
+      note: 「にぎやか」＝人が多くて、明るく元気な様子。「寂しい」＝大切な人がいなくて、心が冷たい感じ。
+      en: The first of April, huh. With the new hire coming too, April's going to be lively. Still, it's lonely without Tanaka-san.
+    teach: { words: [にぎやか] }
+    next: suzuki
+
+  suzuki:
+    type: line
+    speaker: suzuki
+    text: サーバーのことは、高橋さんに聞けばいいんですね。……でも、予約のことは、これからも{player}さんに聞いてもいいですか？
+    source: authored
+    hints:
+      ja: 鈴木さんは、予約システムのことは、これからも{player}さんに質問したいと思っています。
+      note: 「〜ばいい」＝そうすれば大丈夫。「〜てもいいですか」＝許可をもらう聞き方。
+      en: So for servers, I should ask Takahashi-san. ...But can I still come to you about the booking system?
+    next: suzuki_reply
+
+  # Both fine (no slip).
+  suzuki_reply:
+    type: choice
+    text: 鈴木さんに、答えよう。
+    source: authored
+    hints:
+      ja: どちらも、いい答えです。
+      note: 「いつでも」＝どんな時でも。「一緒に」＝二人で、同じことをする。
+      en: I'll answer Suzuki-san.
+    options:
+      - { text: もちろんです。いつでも聞いてください。, en: "Of course. Ask me any time.", next: suzuki_glad }
+      - { text: もちろん。四月からは、新しい人にも一緒に教えましょうね。, en: "Of course. And from April, let's teach the new person together.", next: suzuki_glad }
+
+  suzuki_glad:
+    type: line
+    speaker: suzuki
+    text: はい！ 二年目になるので、僕もしっかりします。
+    source: authored
+    hints:
+      ja: 鈴木さんは、四月から会社に入って二年目です。がんばると言っています。
+      note: 「二年目」＝二回目の年。「しっかりする」＝人に頼らないで、ちゃんとできるようになる。
+      en: Yes! I'll be in my second year, so I'll pull my weight too.
+    next: nakamura_tanaka
+
+  nakamura_tanaka:
+    type: line
+    speaker: nakamura
+    text: 田中さん、高橋さんのこと知ってるんだね。今ごろ横浜で、段ボールに囲まれてるのかな。
+    source: authored
+    hints:
+      ja: 田中さんは、高橋さんを知っています。今は、横浜の新しい部屋で、荷物を片付けているでしょう。
+      note: 「今ごろ」＝今この時間に（どうしているか、想像する）。「段ボール」＝荷物を入れる、茶色い紙の箱。「囲まれる」＝まわりにたくさんある。
+      en: So Tanaka-san knows Takahashi-san. I bet right now she's in Yokohama, surrounded by cardboard boxes.
+    teach: { words: [段ボール] }
+    next: close
+
+  close:
+    type: line
+    text: 席に戻って、手帳に書いた。「四月一日：高橋さん（大阪支社から）」。四月から、新しい人が二人。でも、予約システムは、これからも自分が中心だ。
+    source: authored
+    hints:
+      ja: 手帳に、高橋さんが来る日を書きました。四月から新しい人が二人来ます。予約システムの仕事は、自分がします。
+      note: 「席」＝座るところ。ここでは会社の自分の机。「これからも」＝今までと同じで、この先も。
+      en: "Back at my desk, I write in my planner: '1 April: Takahashi-san (from the Osaka branch)'. Two new people from April. But the booking system is still mine to lead."
+    next: done
+
+  done:
+    type: end
