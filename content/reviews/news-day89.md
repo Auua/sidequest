@@ -14,3 +14,7 @@ Written by the implementer (Claude, agent B), 2026-12-24. Fictional, `source: au
 ## Decisions
 
 (controller's language review)
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
