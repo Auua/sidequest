@@ -1,0 +1,421 @@
+# Day 80, 朝 at the station (Wednesday 17 February 2027, 春一番; all profiles; D T). Story ruling 4: on the way to
+#   work the first strong spring wind takes her scarf at the station; she reports it at the 駅の忘れ物センター (away
+#   `lost-found`), and it has been handed in.
+# Canon before today: day 60 (she still wears, every winter, a scarf 母 gave her as a child). This quest makes that the
+#   lost scarf and gives it a colour: grey wool, two thin white lines near each end. Week-12 news for today: 春一番, a
+#   strong, warm south wind.
+# Flow: open (北口の階段を上がったところで the wind takes the scarf) → chase (it flies over the crowd towards the
+#   concourse; 母's scarf) → sign (document: the 忘れ物センター is 改札を入ったところ, right) → counter (the 駅員 is on
+#   the phone) → wait (choice; etiquette: rapping on the window and hurrying him → wait_again with the two remaining)
+#   → staff_hi → explain_q (typed: マフラーを落としてしまったんですが, many forms) → staff_where → place_q (typed:
+#   北口の階段を上がったところです) → staff_form → form (document: the lost-property form) → colour_q (typed: グレー
+#   です) → staff_feature → feature (choice, both fine) → staff_check → first_one (a darker scarf with fringe) →
+#   not_it (choice, both fine) → second_one → atta (あ、あった！) → staff_found (南口の階段を下りたところに落ちていた;
+#   a high-school student handed it in) → id_check (choice, both fine: show the ID, sign) → thanks_q (typed:
+#   ありがとうございました／助かりました) → staff_bye → close → done.
+# Grammar:
+#   g-ta-tokoro-ni (new; vault "Vたところに・で (juuri siina kohdassa)"): open (上がったところで), sign (入ったところ),
+#     staff_found (下りたところに).
+#   g-atta (new; vault "あった (loytamisen huudahdus)"): atta (あ、あった！), staff_bye (ありましたね).
+#   Not linked: the passive マフラーが飛ばされた (g-ukemi-mono is day 80's review point in day80-yamaguchi-wind).
+# Registers: the 駅員 in polite service Japanese (お待たせいたしました, 〜でしょうか); the player polite.
+# Etiquette point: when the clerk is on the phone, waiting (or a quiet すみません once he looks up) is the norm; rapping
+#   on the window and hurrying him is rude even when you are in a hurry (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 80 lost property"): the scarf from 母 is grey wool with two white lines near each end;
+#   it blew off at about 八時十分 at the top of the 北口 stairs and was found at the bottom of the 南口 stairs by a
+#   high-school student; she showed her ID and signed for it; she still made it to work.
+# Typed answers in full forms (the engine strips fillers such as すみません、 and a final ね／よ).
+id: day80-lost-property
+title: 朝・春一番とマフラー
+review: unreviewed
+start: open
+readings:
+  二月十七日: にがつじゅうしちにち
+  春一番: はるいちばん
+  北口: きたぐち
+  南口: みなみぐち
+  八時十分: はちじじゅっぷん
+  八時半: はちじはん
+  七時: しちじ
+  二十時: にじゅうじ
+  二本: にほん
+  一枚: いちまい
+  上がった: { reading: あがった, base: 上がる }
+  下りた: { reading: おりた, base: 下りる }
+  身分証明書: みぶんしょうめいしょ
+  遺失物届: いしつぶつとどけ
+  高校生: こうこうせい
+  少々: しょうしょう
+  何色: なにいろ
+  端: はし
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  巻く: { id: 1211200, sense: 1 }      # マフラーを巻く: "to wind, to coil"
+  端: { id: 1581610, sense: 1 }        # 端に白い線: "end (e.g. of a scarf)"
+  線: { id: 1391780, sense: 1 }        # 白い線: "line; stripe"
+  届ける: { id: 1457210, sense: 1 }    # 届けてくださった: "to deliver; to hand in"
+  特徴: 1455170
+  あたり: { id: 1512080, sense: 1 }    # どのあたり: "vicinity, whereabouts" (not 当たり "hit")
+  届く: { id: 1457200, sense: 2 }      # 届いたマフラー: "to be delivered, to arrive"                        # "feature; characteristic"
+  遺失物届: { gloss: "lost-property report (form)" }
+nodes:
+  open:
+    type: line
+    text: 二月十七日、水曜日。駅の北口の階段を上がったところで、強い風が吹いてきた。首に巻いていたマフラーが、ふわっと飛ばされた。
+    source: authored
+    hints:
+      ja: 駅の階段を上がると、すぐ強い風が来ました。マフラーが風で飛んでいきました。
+      note: 「〜たところで」＝〜したすぐの場所で。「巻く」＝首などのまわりに長い物をまわす。「飛ばされる」＝風などに飛ばされる（受け身）。
+      en: Wednesday, 17 February. Right at the top of the north-exit stairs, a strong wind blows up. The scarf around my neck is whisked away.
+    teach: { words: [北口, 階段, 巻く, 吹く], grammar: [g-ta-tokoro-ni] }
+    next: chase
+
+  chase:
+    type: line
+    text: 春一番だ。追いかけたけれど、マフラーは人の頭の上を飛んでいって、見えなくなってしまった。子どものころに母がくれた、グレーのマフラー。毎年、冬になると巻いている、大切なものなのに。
+    source: authored
+    hints:
+      ja: 春の初めの強い風です。マフラーを追いかけましたが、見つかりませんでした。お母さんにもらった、大事なマフラーです。
+      note: 「春一番」＝春の初めに吹く、強くて暖かい南の風。「追いかける」＝後ろから走って、つかまえようとする。「〜のに」＝残念な気持ち。
+      en: It's the first spring gale. I run after it, but the scarf sails over people's heads and disappears. The grey scarf Mum gave me when I was a child. I wear it every winter; it means a lot to me.
+    teach: { words: [春一番, 追いかける, 大切] }
+    next: sign
+
+  sign:
+    type: line
+    style: document
+    text: |-
+      忘れ物センター
+      改札を入ったところ、すぐ右にあります。
+      駅の中や電車の中の忘れ物・落とし物のお問い合わせは、こちらへ。
+      受付　七時～二十時
+    source: authored
+    hints:
+      ja: 駅の中や電車でなくした物は、忘れ物センターで聞きます。改札を入ると、すぐ右にあります。
+      note: 「忘れ物」＝どこかに置いてきてしまった物。「落とし物」＝落としてなくした物。「お問い合わせ」＝わからないことを聞くこと。
+      en: "Lost Property Office. Just inside the ticket gates, on the right. Enquiries about things left or dropped in the station or on trains: here. Open 7:00–20:00."
+    teach: { words: [忘れ物, 落とし物, 問い合わせ], grammar: [g-ta-tokoro-ni] }
+    next: counter
+
+  counter:
+    type: line
+    text: 改札を入ると、小さな窓口があった。中の駅員さんは、電話で話している。時計を見ると、八時十分。会社には、まだ間に合う。
+    source: authored
+    hints:
+      ja: 忘れ物センターに着きました。駅員さんは電話中です。まだ時間はあります。
+      note: 「窓口」＝お客さんの相手をする小さな受付。「間に合う」＝決まった時間におくれない。
+      en: "Inside the gates there's a small counter. The station attendant inside is on the phone. I check the time: ten past eight. I can still make it to work."
+    teach: { words: [窓口] }
+    next: wait
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  wait:
+    type: choice
+    text: どうしよう？
+    source: authored
+    hints:
+      ja: 駅員さんは電話中です。どうするか選びましょう。
+      note: 「電話が終わる」＝電話で話すのをやめる。「声をかける」＝話しかける。
+      en: What should I do?
+    options:
+      - text: 電話が終わるまで、窓口の前で待つ。
+        en: Wait in front of the counter until the call ends.
+        next: staff_hi
+      - text: 駅員さんがこちらを見たら、「すみません」と小さく声をかける。
+        en: When he looks my way, say a quiet "excuse me".
+        next: staff_hi
+      - text: 窓をトントンとたたいて、「急いでいるんですけど」と言う。
+        en: Tap on the window and say, "I'm in a hurry."
+        next: wait_again
+        etiquette:
+          ja: 窓口の人が電話中の時は、終わるまで待つのがふつうです。窓をたたいたり、急がせたりすると、失礼に聞こえます。急いでいる時も、電話が終わってから「急いでいるので」と言えば、たいてい気をつけてくれます。
+          en: When the clerk is on the phone, people usually wait until the call ends. Tapping on the window or hurrying them comes across as rude. Even when you're in a hurry, saying so once the call is over usually gets you help.
+
+  wait_again:
+    type: choice
+    text: ……いや、電話が終わるまで待とう。まだ時間はある。
+    source: authored
+    hints:
+      ja: 電話中の人を急がせるのは、よくないです。待ちましょう。
+      note: 「〜まで」＝その時になるまで、ずっと。
+      en: "...No, I'll wait until the call's over. There's still time."
+    options:
+      - text: 電話が終わるまで、窓口の前で待つ。
+        en: Wait in front of the counter until the call ends.
+        next: staff_hi
+      - text: 駅員さんがこちらを見たら、「すみません」と小さく声をかける。
+        en: When he looks my way, say a quiet "excuse me".
+        next: staff_hi
+
+  staff_hi:
+    type: line
+    speaker: 駅員
+    text: お待たせいたしました。どうされましたか？
+    source: authored
+    hints:
+      ja: 駅員さんの電話が終わりました。何があったのか聞いています。
+      note: 「お待たせいたしました」＝待たせてしまいました（ていねい）。「どうされましたか」＝どうしましたか（ていねい）。
+      en: Sorry to keep you waiting. How can I help?
+    next: explain_q
+
+  # Say what happened: the scarf is lost (落とした／なくした／風で飛ばされた／飛んでいった), or ask whether it has been
+  # handed in (マフラーの落とし物は届いていませんか). なくす is written 無くす so the kana matches; 失くす (a common
+  # non-JMdict spelling) is not credited. Rejected: a bare マフラー, はい, the wrong thing (傘を落としました), and casual
+  # plain forms to the staff (マフラー落としちゃった).
+  explain_q:
+    type: input
+    text: マフラーをなくしたことを、駅員さんに話そう。
+    source: authored
+    hints:
+      ja: 「マフラーを落としてしまったんですが」
+      note: 「〜てしまったんですが」＝困ったことを話して、相手に助けてもらいたい時の言い方。「風で飛ばされた」とも言えます。
+      en: I'll tell the station attendant I've lost my scarf.
+    accept:
+      - prefix: [マフラーを, マフラー, グレーのマフラーを, 実はマフラーを, さっきマフラーを, 今朝マフラーを]
+        core: [落としてしまったんですが, 落としてしまったんですけど, 落としてしまったのですが, 落としたんですが, 落としたんですけど, 落としてしまったんです, 落としたんです, 落としてしまいました, 落としました, 落としてしまって, 無くしてしまったんですが, 無くしてしまったんですけど, 無くしてしまったのですが, 無くしたんですが, 無くしたんですけど, 無くしてしまったんです, 無くしたんです, 無くしてしまいました, 無くしました, 無くしてしまって, 探しているんですが, 探しているんですけど, 探しています]
+      - prefix: [風でマフラーが, マフラーが風で, マフラーが, 実は風でマフラーが, さっき風でマフラーが]
+        core: [飛ばされてしまったんですが, 飛ばされてしまったんですけど, 飛ばされたんですが, 飛ばされたんですけど, 飛ばされてしまったんです, 飛ばされたんです, 飛ばされてしまいました, 飛ばされました, 飛ばされてしまって, 飛んでいってしまったんですが, 飛んでいってしまったんです, 飛んでいってしまいました, 飛んでいきました, 無くなってしまったんですが, 無くなってしまったんです, 無くなってしまいました, 無くなりました]
+      - prefix: ['', 風で]
+        core: [マフラーを飛ばされてしまったんですが, マフラーを飛ばされたんですが, マフラーを飛ばされてしまいました, マフラーを飛ばされました]
+      - prefix: ['', 実は, すみません、]
+        core: [マフラーの落とし物はありませんか, マフラーの落とし物は届いていませんか, マフラーの落とし物、届いていませんか, マフラーが届いていませんか, マフラーは届いていませんか, マフラーが届いていないでしょうか, 落とし物をしてしまったんですが, 落とし物をしたんですが, 落とし物をしてしまいました, 落とし物をしました]
+    next: staff_where
+
+  staff_where:
+    type: line
+    speaker: 駅員
+    text: マフラーですね。今朝の風は強いですからね。どのあたりでなくされましたか？
+    source: authored
+    hints:
+      ja: 駅員さんは、どこでマフラーをなくしたのか聞いています。
+      note: 「どのあたり」＝だいたいどこ。「なくされましたか」＝なくしましたか（ていねい）。
+      en: A scarf, I see. The wind's strong this morning. Whereabouts did you lose it?
+    teach: { words: [あたり] }
+    next: place_q
+
+  # The place shown in open: the top of the 北口 stairs (上がった or 上った; 上 read うえ). Also the short 北口です
+  # and 北口の階段です, with or without the verb (落としました／飛ばされました). Rejected: 南口 (wrong place), 電車の中.
+  place_q:
+    type: input
+    text: マフラーが飛ばされた場所を答えよう。
+    source: authored
+    hints:
+      ja: 「北口の階段を上がったところです」
+      note: 「〜を上がったところ」＝上がってすぐの場所。
+      en: I'll tell him where the scarf blew away.
+    accept:
+      - prefix: ['', 駅の, えっと、駅の]
+        core: [北口の階段を上がったところです, 北口の階段を上ったところです, 北口の階段の一番上です, 北口の階段の一番上で, 北口の階段を上がったところでした, 北口の階段を上ったところで, 北口の階段の上あたりです, 北口の階段のあたりです, 北口の改札の前です, 北口の改札の近くです, 北口の階段を上がったところで, 北口の階段を上がったところで落としました, 北口の階段を上がったところで飛ばされました, 北口の階段を上がったところで飛ばされてしまいました, 北口の階段を上がったところでなくしました, 北口の階段の上です, 北口の階段の上で, 北口の階段の上で飛ばされました, 北口の階段の上で落としました, 北口の階段です, 北口の階段のところです, 北口の階段で, 北口の階段で飛ばされました, 北口の階段で落としました, 北口です, 北口で, 北口で飛ばされました, 北口で落としました, 北口の階段を上がったところ, 北口の階段の上, 北口の階段, 北口]
+    next: staff_form
+
+  staff_form:
+    type: line
+    speaker: 駅員
+    text: 北口の階段の上ですね。八時十分ごろ……。では、こちらに書いていきますね。
+    source: authored
+    hints:
+      ja: 駅員さんは、なくした物の紙に書いています。
+      note: 「〜ごろ」＝だいたいその時間。「書いていきます」＝これから順番に書きます。
+      en: The top of the north-exit stairs. Around ten past eight... Right, I'll fill this in as we go.
+    next: form
+
+  form:
+    type: line
+    style: document
+    text: |-
+      遺失物届
+      品名：マフラー
+      日時：二月十七日　八時十分ごろ
+      場所：北口の階段を上がったところ
+      色：
+      特徴：
+    source: authored
+    hints:
+      ja: なくした物について書く紙です。色と特徴は、まだ書いていません。
+      note: 「遺失物届」＝なくした物について、駅や警察に出す紙。「品名」＝物の名前。「特徴」＝ほかの物とちがうところ。
+      en: "Lost property report. Item: scarf. Date and time: 17 February, around 8:10. Place: top of the north-exit stairs. Colour: — Features: —"
+    teach: { words: [遺失物届, 特徴] }
+    next: colour_q
+
+  # The colour shown in chase: グレー (灰色 too). Rejected: other colours.
+  colour_q:
+    type: input
+    text: 駅員さんに「何色ですか？」と聞かれた。答えよう。
+    source: authored
+    hints:
+      ja: 「グレーです」
+      note: 「グレー」＝灰色。白と黒の間の色。
+      en: He asks, "What colour is it?" I'll answer.
+    accept:
+      - prefix: ['', 色は]
+        core: [グレーです, グレー, グレーのです, グレーのマフラーです, 灰色です, 灰色, 灰色のです, 灰色のマフラーです, 明るいグレーです, 明るいグレー, 明るいグレーのです, 明るいグレーのマフラーです, 薄いグレーです, 薄いグレー, 薄いグレーのです, 薄いグレーのマフラーです, ライトグレーです, ライトグレー, ライトグレーのです, ライトグレーのマフラーです, ねずみ色です, ねずみ色, ねずみ色のです, ねずみ色のマフラーです, グレーと白です, グレーで、白い線が入っています, グレーです。白い線が入っています]
+    next: staff_feature
+
+  staff_feature:
+    type: line
+    speaker: 駅員
+    text: グレーですね。何か特徴はありますか？　ほかのマフラーと見分けられるような。
+    source: authored
+    hints:
+      ja: 駅員さんは、そのマフラーにしかないところを聞いています。
+      note: 「見分ける」＝見て、ちがいがわかる。「〜ような」＝例えば〜のような。
+      en: Grey, I see. Any distinguishing features? Something to tell it apart from other scarves.
+    teach: { words: [見分ける] }
+    next: feature
+
+  feature:
+    type: choice
+    text: 特徴を話そう。
+    source: authored
+    hints:
+      ja: マフラーの、ほかとちがうところを話しましょう。
+      note: 「端」＝長い物の、いちばん終わりのところ。「線」＝細く長いしるし。「毛糸」＝セーターなどを作る、ウールの糸。
+      en: I'll describe it.
+    options:
+      - text: 両方の端に、白い細い線が二本入っています。
+        en: There are two thin white lines near both ends.
+        next: staff_check
+      - text: 毛糸のマフラーで、少し古いです。端に白い線が二本あります。
+        en: It's a wool scarf, a bit old. There are two white lines at the ends.
+        next: staff_check
+
+  staff_check:
+    type: line
+    speaker: 駅員
+    text: 白い線が二本……。実は、さっき届いたマフラーが何枚かあるんです。少々お待ちください。
+    source: authored
+    hints:
+      ja: さっき、だれかがマフラーを持ってきたそうです。駅員さんは、それを見に行きます。
+      note: 「届く」＝送った物や、だれかが持ってきた物が来る。「少々お待ちください」＝少し待ってください（ていねい）。
+      en: Two white lines... Actually, a few scarves have been handed in just now. One moment, please.
+    teach: { words: [届く, 少々] }
+    next: first_one
+
+  first_one:
+    type: line
+    speaker: 駅員
+    text: こちらでしょうか？
+    source: authored
+    hints:
+      ja: 駅員さんが、黒に近いグレーのマフラーを見せています。長い房がついています。
+      note: 「こちらでしょうか」＝これですか（ていねい）。
+      en: Would it be this one? (He holds up a charcoal scarf with long tassels.)
+    next: not_it
+
+  not_it:
+    type: choice
+    text: 色が暗いし、線もない。私のじゃない。
+    source: authored
+    hints:
+      ja: 駅員さんが見せたマフラーは、ちがいます。ていねいに、ちがうと言いましょう。
+      note: 「暗い」＝黒に近い。「明るい」＝白に近い。
+      en: The colour's too dark, and there are no lines. It's not mine.
+    options:
+      - text: いえ、違います。もう少し明るいグレーなんです。
+        en: No, that's not it. Mine is a lighter grey.
+        next: second_one
+      - text: すみません、それではないです。線が入っていないので。
+        en: Sorry, it's not that one. It doesn't have the lines.
+        next: second_one
+
+  second_one:
+    type: line
+    speaker: 駅員
+    text: では、こちらはいかがですか？
+    source: authored
+    hints:
+      ja: 駅員さんが、もう一枚のマフラーを出しました。
+      note: 「いかがですか」＝どうですか（ていねい）。
+      en: Then how about this one?
+    next: atta
+
+  atta:
+    type: line
+    text: 明るいグレー。端に、白い線が二本。「あ、あった！　これです、私のマフラーです！」
+    source: authored
+    hints:
+      ja: 自分のマフラーが見つかりました。うれしくて、声が出ました。
+      note: 「あった！」＝探していた物を見つけた時の声（今「ある」という意味）。人や動物には「いた！」。
+      en: "Light grey. Two white lines at the end. \"Oh, there it is! That's it, that's my scarf!\""
+    teach: { grammar: [g-atta] }
+    next: staff_found
+
+  staff_found:
+    type: line
+    speaker: 駅員
+    text: よかったです。南口の階段を下りたところに落ちていたそうで、高校生の方が届けてくださったんですよ。
+    source: authored
+    hints:
+      ja: マフラーは、駅の反対側の階段の下にありました。高校生が拾って、ここに持ってきてくれました。
+      note: 「〜たところに」＝〜したすぐの場所に。「〜そうで」＝〜と聞きました（伝聞）。「届ける」＝見つけた物を、駅や交番に持っていく。
+      en: I'm glad. Apparently it was lying at the bottom of the south-exit stairs, and a high-school student kindly handed it in.
+    teach: { words: [南口, 下りる, 届ける], grammar: [g-ta-tokoro-ni] }
+    next: id_check
+
+  id_check:
+    type: choice
+    text: マフラーを受け取る前に、駅員さんに「身分証明書を見せていただけますか。こちらにサインもお願いします」と言われた。
+    source: authored
+    hints:
+      ja: マフラーをもらう前に、だれかわかるカードを見せて、紙に名前を書きます。
+      note: 「受け取る」＝わたされた物をもらう。「身分証明書」＝名前や住所がわかるカード（運転免許証、マイナンバーカードなど）。
+      en: "Before I take the scarf, he says, \"Could I see some ID? And your signature here, please.\""
+    teach: { words: [受け取る, 身分証明書] }
+    options:
+      - text: はい。マイナンバーカードでいいですか？
+        en: Sure. Is my My Number card all right?
+        next: thanks_q
+      - text: はい、こちらです。サインは、ここですね。
+        en: Yes, here you are. And I sign here, right?
+        next: thanks_q
+
+  # Thanks to the 駅員 (and through him to the student): ありがとうございました／ございます, 助かりました, お世話に
+  # なりました, with 本当に or a short clause. Rejected: a bare どうも, はい, すみません, casual ありがとう.
+  thanks_q:
+    type: input
+    text: 確認が終わった。駅員さんにお礼を言おう。
+    source: authored
+    hints:
+      ja: 「ありがとうございました。本当に助かりました」
+      note: 「助かる」＝困っていた時に、手伝ってもらえて、ありがたい。
+      en: The checks are done. I'll thank him.
+    accept:
+      - prefix: ['', 本当に, どうも]
+        core: [ありがとうございました, ありがとうございます]
+      - prefix: ['', 本当に, 本当にありがとうございました。, ありがとうございました。, ありがとうございます。, ありがとうございました、]
+        core: [助かりました, 助かります, 本当に助かりました]
+      - prefix: [ありがとうございました。, ありがとうございます。, 本当にありがとうございました。]
+        core: [大切なマフラーなんです, 見つかってよかったです, 高校生の方にも、よろしくお伝えください]
+      - prefix: [助かりました。, 本当に助かりました。]
+        core: [ありがとうございました, ありがとうございます]
+      - お世話になりました
+      - 本当に本当にありがとうございました
+      - ありがとうございました。お世話になりました
+    next: staff_bye
+
+  staff_bye:
+    type: line
+    speaker: 駅員
+    text: ありましたね、本当によかった。今日は一日、強い風が吹くそうですから、お気をつけて。
+    source: authored
+    hints:
+      ja: 駅員さんも、喜んでいます。今日は風が強いので、気をつけてと言っています。
+      note: 「ありましたね」＝見つかりましたね（「あった」のていねいな形）。「お気をつけて」＝気をつけてください。
+      en: You found it. I'm really glad. They say the wind will be strong all day, so take care.
+    teach: { grammar: [g-atta] }
+    next: close
+
+  close:
+    type: line
+    text: マフラーを首にしっかり巻いて、結んだ。八時半の電車に乗れば、会社には間に合う。心の中で、その高校生にもう一度「ありがとう」と言った。
+    source: authored
+    hints:
+      ja: もう飛ばされないように、マフラーをきつく巻きました。電車に乗って会社に行きます。
+      note: 「しっかり」＝強く、きちんと。「結ぶ」＝ひもなどの両方の端をからめて、はなれないようにする。「心の中で」＝声に出さないで。
+      en: I wrap the scarf firmly around my neck and tie it. If I catch the 8:30 train, I'll make it to work. In my head, I say "thank you" once more to that high-school student.
+    teach: { words: [しっかり, 結ぶ] }
+    next: done
+
+  done:
+    type: end
