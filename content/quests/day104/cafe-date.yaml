@@ -1,0 +1,464 @@
+# Day 104, 昼, 駅前のカフェ (station away slot `away: cafe`; Saturday 13 March 2027). f-m only (story ruling 7): a
+#   quiet Saturday date with ハルト the day after 田中先輩's last day, the day before White Day.
+# Canon before today: day 13 / day 48 (the cafe is self-service: order at the counter; ブレンドコーヒー／カフェラテ／紅茶;
+#   on day 48 ハルト bought the drinks); day 77 (her 本命 生チョコ; he promised a proper return on White Day: 期待してて);
+#   day 90 (from April the 大川商事 work is hers); ruling 1 (田中先輩's last office day was Fri 12 Mar, the movers come
+#   Sat 13 Mar morning, she starts at the 横浜支社 Mon 15 Mar); ruling 6 (day 103: 中村さん cried; 部長 handed out the
+#   White Day sweets; the new timetable 春のダイヤ改正 from today, Sat 13 Mar, day103-timetable).
+# Flow: open (窓際の席; the new timetable started today) → h_late (五分遅れ: his usual train is gone; 怒ってる？) →
+#   late_reply (choice, both fine) → h_relief_betsu (「別に」って言われると、ちょっと怖い) | h_relief_ok → drinks (choice,
+#   both fine: he buys | she buys this time) → h_cups | h_thanks → h_tanaka (昨日、最後の日だったんだろ？) → tanaka_talk
+#   (choice, both fine) → h_moving (今日、引っ越しなんだよな) → movers (narration: the movers this morning; 横浜支社 from
+#   Monday) → h_april (不安？) → april_reply (choice, both fine; partner +1) → h_cheer → buchou (narration: 部長's White
+#   Day sweets) → h_remember (期待してて、って言っただろ) → expect_q (typed: 別に期待してないよ, teasing; an honest
+#   楽しみにしてる／期待してる branches to h_honest; 期待してない without 別に to h_smile_plain) → h_smile | h_honest |
+#   h_smile_plain → ask (choice, both fine) → h_hide (別に何も
+#   隠してないよ？) → h_tomorrow (明日の昼、空けといて) → tomorrow_reply (choice, both fine) → cups (choice; etiquette:
+#   leaving the cups on the table in a self-service cafe is the slip → cups_again with the two others) → outside → h_bye
+#   → end.
+# Grammar: g-betsuni-nai (new note; vault "別に～ない (ei erityisesti)"; ruling 9: also taught in day104-laundry, which
+#   every profile plays): h_relief_betsu (別に怒ってない), h_smile (別に期待してない), h_hide (別に何も隠してない; every
+#   path). Review: none required.
+# Speech: ハルト casual male (俺, 〜な, 〜だろ, 〜よな, 〜ぞ, （笑）) as in day90-haruto-walk; the player casual to him.
+# Etiquette point: in self-service cafes in Japan customers usually take their cups and trays back to the return counter
+#   (返却口) when they leave; leaving them on the table makes work for the staff (hedged: in table-service cafes the staff
+#   clear up).
+# Relationships: partner +1 (april_reply). Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 104 cafe date (f-m)"): the new timetable made ハルト five minutes late (his usual train
+#   is gone); she bought the drinks or he did (not tracked); he still says 期待してて about tomorrow and keeps the White
+#   Day gift a secret; he asked her to keep tomorrow's 昼 free (time and place not named: he will message her).
+#   She is doing the laundry this 夕方 (day104-laundry).
+# validate warnings kept: ハルト (the partner's name, as in earlier f-m quests); 本当は (in hints.ja only; furigana right).
+# Typed answers in full forms; the engine strips fillers and a final ね／よ and expands contractions (してない).
+id: day104-cafe-date
+title: 昼・カフェでハルトと
+review: unreviewed
+profiles: [f-m]
+start: open
+readings:
+  窓際: まどぎわ
+  田中: たなか
+  中村: なかむら
+  横浜: よこはま
+  五分: ごふん
+  月曜日: げつようび
+  返却口: へんきゃくぐち
+  引っ越し屋: ひっこしや
+  支社: ししゃ
+  何て: なんて
+  笑: わら               # （笑） in speech is read わら
+  時刻表: じこくひょう   # kuromoji splits 時刻＋表
+  お楽しみ: おたのしみ   # one JMdict entry
+  空け: { reading: あけ, base: 空ける, baseReading: あける }
+senses:
+  甘える: { id: 1213440, sense: 2 }    # お言葉に甘えて: "to take advantage of (another's kindness)"
+  返却口: { gloss: "return counter (for used cups and trays)" }   # JMdict: coin return slot only
+  お楽しみ: { id: 2453510, sense: 2 }   # 明日のお楽しみ: "something to look forward to"
+  ダイヤ: { id: 2855660, sense: 1 }     # 電車のダイヤ: "(railway) schedule", not "diamond"
+  空ける: { id: 1202450, sense: 9 }      # 明日の昼、空けといて: "to make time (for)"
+nodes:
+  open:
+    type: line
+    text: 土曜日の昼。駅前のカフェの窓際の席で、ハルトを待っている。今日から、電車のダイヤが変わったらしい。
+    source: authored
+    hints:
+      ja: 土曜日に、駅の前のカフェで、ハルトを待っています。今日から、電車の時間が新しくなりました。
+      note: 「窓際」＝窓のそば。「ダイヤ」＝電車が何時に来るか、何時に出るかの計画。「〜らしい」＝聞いた話では〜。
+      en: Saturday lunchtime. I'm waiting for Haruto at a window seat in the café by the station. The train timetable changed today, apparently.
+    teach: { words: [窓際, ダイヤ] }
+    next: h_late
+
+  h_late:
+    type: line
+    speaker: partner
+    text: 悪い、五分遅れた！ ダイヤが変わって、いつも乗ってる電車がなくなっててさ。……もしかして、怒ってる？
+    source: authored
+    hints:
+      ja: ハルトは五分遅れて来ました。電車の時間が変わったからです。あなたが怒っていないか、心配しています。
+      note: 「悪い」＝ごめん（男の人のくだけた言い方）。「もしかして」＝たぶん〜かもしれないと思って聞く時の言葉。
+      en: Sorry, I'm five minutes late! The timetable's changed and the train I always take is gone. ...You're not angry, are you?
+    teach: { words: [遅れる, もしかして] }
+    next: late_reply
+
+  # Both options are fine.
+  late_reply:
+    type: choice
+    text: ハルトは、少し心配そうな顔をしている。何て言おう？
+    source: authored
+    hints:
+      ja: ハルトに、怒っていないと伝えましょう。
+      note: 「別に〜ない」＝特に〜ない。「全然」＝少しも（話し言葉では、後ろがない形でなくても使う人がいます）。
+      en: Haruto looks a little worried. What should I say?
+    options:
+      - text: 別に怒ってないよ。私も、駅で新しい時刻表のポスター、見たし。
+        en: I'm not angry. I saw the poster with the new timetable at the station too.
+        next: h_relief_betsu
+      - text: ううん、全然。五分なんて、待ったうちに入らないよ。
+        en: No, not at all. Five minutes doesn't even count as waiting.
+        next: h_relief_ok
+
+  h_relief_betsu:
+    type: line
+    speaker: partner
+    text: そっか、よかった。でも、「別に怒ってない」って言われると、ちょっと怖いんだよな（笑）
+    source: authored
+    hints:
+      ja: ハルトは安心しました。でも、「別に」と言われると、本当は怒っているのかもと思ってしまう、と笑っています。
+      note: 「別に怒ってない」＝特に怒っていない。「〜と言われると」＝人にそう言われた時は、いつも。
+      en: Phew, good. Though when someone says "I'm not angry or anything", it's a bit scary (lol).
+    teach: { words: [怖い], grammar: [g-betsuni-nai] }
+    next: drinks
+
+  h_relief_ok:
+    type: line
+    speaker: partner
+    text: よかった。俺、新しい時刻表、まだ全然覚えてないんだよな。来週から、気をつけないと。
+    source: authored
+    hints:
+      ja: ハルトは安心しました。新しい電車の時間を、まだ覚えていません。
+      note: 「時刻表」＝電車やバスの時間を書いた表。「気をつけないと」＝気をつけなければいけない。
+      en: Good. I haven't learned the new timetable at all yet. I'd better watch out from next week.
+    teach: { words: [時刻表] }
+    next: drinks
+
+  # Both options are fine (who pays is not tracked).
+  drinks:
+    type: choice
+    speaker: partner
+    text: お詫びに、何か買ってくるよ。何がいい？
+    source: authored
+    hints:
+      ja: ハルトは、遅れたおわびに、飲み物を買ってくれると言っています。飲み物を決めるか、自分で買うと言いましょう。
+      note: 「お詫び」＝悪いことをしたので、すみませんという気持ち。セルフサービスの店なので、カウンターで買います。
+      en: To make up for it, I'll get you something. What would you like?
+    options:
+      - text: ありがとう。じゃあ、ホットのカフェラテ。
+        en: Thanks. A hot caffè latte, then.
+        next: h_cups
+      - text: いいよ、今日は私が買ってくる。この前、買ってもらったし。
+        en: It's fine, I'll get them today. You bought last time.
+        next: h_thanks
+
+  h_cups:
+    type: line
+    text: ハルトがカウンターから、カップを二つ持って戻ってきた。自分のは、いつものブレンドコーヒーだ。
+    source: authored
+    hints:
+      ja: ハルトが飲み物を二つ買って、席に戻ってきました。ハルトはブレンドコーヒーです。
+      note: 「戻ってくる」＝元の場所に帰ってくる。「いつもの」＝いつも同じように選ぶもの。
+      en: Haruto comes back from the counter with two cups. His own is his usual blend coffee.
+    next: h_tanaka
+
+  h_thanks:
+    type: line
+    speaker: partner
+    text: マジで？ じゃあ、お言葉に甘えて。いつものブレンド、ホットで。
+    source: authored
+    hints:
+      ja: ハルトは、あなたが飲み物を買うことを、ありがたく受けています。ブレンドコーヒーのホットがいいそうです。
+      note: 「お言葉に甘えて」＝相手がそう言ってくれるので、遠慮しないで、そうします。「マジで」＝本当に（くだけた言い方）。
+      en: Seriously? Then I'll take you up on that. My usual blend, hot.
+    teach: { words: [甘える] }
+    next: h_tanaka
+
+  h_tanaka:
+    type: line
+    speaker: partner
+    text: で、昨日だったんだろ？ 田中さんの、最後の日。どうだった？
+    source: authored
+    hints:
+      ja: ハルトは、昨日の田中さんの最後の日がどうだったか、聞いています。
+      note: 「〜んだろ？」＝〜でしょう？（くだけた男の人の言い方）。「最後」＝いちばん終わり。
+      en: So it was yesterday, wasn't it? Tanaka-san's last day. How did it go?
+    next: tanaka_talk
+
+  # Both options are fine.
+  tanaka_talk:
+    type: choice
+    text: 昨日のことを思い出す。ハルトに話そう。
+    source: authored
+    hints:
+      ja: 田中さんの最後の日のことを、ハルトに話しましょう。
+      note: 「挨拶」＝みんなの前で話す、ていねいな言葉。「片付ける」＝ものをきれいに、元の所にしまう。
+      en: I think back to yesterday. I'll tell Haruto.
+    options:
+      - text: みんなの前で挨拶して、中村さんがまた泣いちゃった。田中さんは笑ってたけど。
+        en: She said goodbye in front of everyone, and Nakamura-san cried again. Tanaka-san was smiling, though.
+        next: h_moving
+      - text: 田中さんの机が、すっかり片付いてて……見たら、急に寂しくなった。
+        en: Tanaka-san's desk was completely cleared... When I saw it, I suddenly felt lonely.
+        next: h_moving
+
+  h_moving:
+    type: line
+    speaker: partner
+    text: そっか……。じゃあ今日は、引っ越しなんだよな。横浜に。
+    source: authored
+    hints:
+      ja: 田中さんは、今日、横浜に引っ越します。
+      note: 「引っ越し」＝住む所を変えること。「〜んだよな」＝〜だったよね（確かめる言い方）。
+      en: I see... So today's the move, right? To Yokohama.
+    teach: { words: [引っ越し] }
+    next: movers
+
+  movers:
+    type: line
+    text: 今朝、引っ越し屋さんが来ると言っていた。月曜日からは、横浜の支社だ。もう、会社で会うことはない。
+    source: authored
+    hints:
+      ja: 今朝、田中さんの家に引っ越しの会社の人が来ました。月曜日から、田中さんは横浜の会社で働きます。
+      note: 「引っ越し屋さん」＝引っ越しの荷物を運ぶ会社の人。「支社」＝会社の、ほかの町にある事務所。
+      en: She said the movers were coming this morning. From Monday she's at the Yokohama branch. We won't see each other at the office any more.
+    teach: { words: [引っ越し屋, 支社] }
+    next: h_april
+
+  h_april:
+    type: line
+    speaker: partner
+    text: 四月からは、{player}が担当なんだよな。……不安？
+    source: authored
+    hints:
+      ja: 四月から、あなたが大川商事の仕事の担当です。ハルトは、心配じゃないか聞いています。
+      note: 「担当」＝その仕事をする役目の人。「不安」＝これからのことが心配な気持ち。
+      en: From April, you're in charge, aren't you. ...Nervous?
+    teach: { words: [担当, 不安] }
+    next: april_reply
+
+  # Both options are fine (partner +1 on both).
+  april_reply:
+    type: choice
+    text: 少し考えてから、正直に答えよう。
+    source: authored
+    hints:
+      ja: 四月からの仕事について、今の気持ちを話しましょう。
+      note: 「うそになる」＝本当のことではなくなる。「たくさん教えてもらった」＝田中さんが、たくさん教えてくれた。
+      en: I think for a moment, then answer honestly.
+    options:
+      - text: 不安じゃないって言ったら、うそになるけど……がんばる。
+        en: I'd be lying if I said I wasn't nervous... but I'll do my best.
+        next: h_cheer
+        effects: { relationships: { partner: 1 } }
+      - text: ちょっとね。でも、田中さんにたくさん教えてもらったから、大丈夫だと思う。
+        en: A little. But Tanaka-san taught me so much, so I think I'll be fine.
+        next: h_cheer
+        effects: { relationships: { partner: 1 } }
+
+  h_cheer:
+    type: line
+    speaker: partner
+    text: "{player}なら、大丈夫だって。何かあったら、いつでも話聞くからな。"
+    source: authored
+    hints:
+      ja: ハルトは、あなたなら大丈夫だと言っています。困ったら、いつでも話を聞いてくれます。
+      note: 「〜なら」＝〜だったら（その人のことを言う）。「〜だって」＝〜だよ（強く言う、くだけた言い方）。
+      en: You'll be fine, I'm telling you. If anything comes up, I'll always listen.
+    next: buchou
+
+  buchou:
+    type: line
+    text: 昨日は、部長がチームのみんなに、ホワイトデーのお菓子を配ってくれた。その話をすると、ハルトがにやっと笑った。
+    source: authored
+    hints:
+      ja: 昨日、部長がみんなにホワイトデーのお菓子をくれました。その話を聞いて、ハルトは何か思っている顔で笑いました。
+      note: 「配る」＝一人一人に渡す。「にやっと」＝何か考えがあって、少し笑う様子。
+      en: Yesterday the department head handed out White Day sweets to everyone on the team. When I tell Haruto, he grins.
+    teach: { words: [配る] }
+    next: h_remember
+
+  h_remember:
+    type: line
+    speaker: partner
+    text: 明日はホワイトデーだな。バレンタインの時、「期待してて」って言ったの、覚えてる？
+    source: authored
+    hints:
+      ja: 明日はホワイトデーです。バレンタインの日に、ハルトは「楽しみに待っていて」と言いました。
+      note: 「期待する」＝いいことがあると思って待つ。「〜てて」＝「〜ていて」の話し言葉。
+      en: Tomorrow's White Day, huh. Remember how I said "look forward to it" on Valentine's Day?
+    teach: { words: [期待] }
+    next: expect_q
+
+  # The tease (別に期待してない) goes to h_smile; an honest 楽しみにしてる／期待してる is right too and goes to h_honest.
+  # A bare うん／覚えてる says nothing about tomorrow and is in neither list.
+  expect_q:
+    type: input
+    text: もちろん覚えている。でも、ちょっとからかってみよう。「特に期待していない」と、くだけた言い方で言おう。
+    source: authored
+    hints:
+      ja: 「別に期待してないよ」と言いましょう。「別に」のあとは、ない形です。
+      note: 「別に〜ない」＝特に〜ない。友だちや恋人には、くだけた形（〜てない）で話します。
+      en: Of course I remember. But let's tease him a little. Say, casually, that you're not expecting anything in particular.
+    accept:
+      - prefix: ['', ええ、, えー、, ふーん、, 覚えてるけど、, 覚えているけど、, うん、でも、]
+        core: [別に期待していない, 別に何も期待していない, 別にそんなに期待していない, 別に期待なんかしていない, 別に期待してないけど, 別に期待していないけど, 別に何も期待していないけど, 別に何もいらない, 別に何もいらないけど, 別に期待していません, 別に何も期待していません]
+    next: h_smile
+    branches:
+      - accept:
+          - prefix: ['', うん、, 覚えている、, 覚えているよ、, もちろん、, うん、すごく, すごく, ちょっと]
+            core: [期待している, 楽しみにしている, 楽しみ, 楽しみだよ]
+          - prefix: ['', うん、, もちろん、]
+            core: [ちょっと期待している, すごく期待している, 実は期待している, すごく楽しみ, 楽しみにしてる]
+        next: h_honest
+      # Without 別に the tease is still right; ハルト quotes it without 別に (the note is taught on h_hide on every path).
+      - accept:
+          - prefix: ['', ええ、, えー、, ふーん、, 覚えているけど、, うん、でも、]
+            core: [期待していない, 何も期待していない, そんなに期待していない, 期待なんかしていない, 期待していないけど, 何もいらない, 期待していません]
+        next: h_smile_plain
+
+  h_smile_plain:
+    type: line
+    speaker: partner
+    text: 「期待してない」って言いながら、顔が笑ってるぞ（笑）。まあ、明日のお楽しみってことで。
+    source: authored
+    hints:
+      ja: あなたは「期待していない」と言いましたが、顔は笑っています。ハルトは、明日まで待って、と言っています。
+      note: 「〜ながら」＝〜と同時に。「お楽しみ」＝あとで分かる、楽しいこと。
+      en: You say "I'm not expecting anything", but you're smiling (lol). Well, let's just say it's a surprise for tomorrow.
+    teach: { words: [お楽しみ] }
+    next: ask
+
+  h_smile:
+    type: line
+    speaker: partner
+    text: 「別に期待してない」って言いながら、顔が笑ってるぞ（笑）。まあ、明日のお楽しみってことで。
+    source: authored
+    hints:
+      ja: あなたは「期待していない」と言いましたが、顔は笑っています。ハルトは、明日まで待って、と言っています。
+      note: 「〜ながら」＝〜と同時に。「お楽しみ」＝あとで分かる、楽しいこと。
+      en: You say "I'm not expecting anything", but you're smiling (lol). Well, let's just say it's a surprise for tomorrow.
+    teach: { words: [お楽しみ], grammar: [g-betsuni-nai] }
+    next: ask
+
+  h_honest:
+    type: line
+    speaker: partner
+    text: 正直だな（笑）。じゃあ、ちゃんと期待してて。明日のお楽しみってことで。
+    source: authored
+    hints:
+      ja: ハルトは、あなたが正直に言ったので笑っています。明日まで待って、と言っています。
+      note: 「正直」＝うそを言わないこと。「お楽しみ」＝あとで分かる、楽しいこと。
+      en: You're honest (lol). Then go ahead and look forward to it. Let's just say it's a surprise for tomorrow.
+    teach: { words: [正直, お楽しみ] }
+    next: ask
+
+  # Both options are fine.
+  ask:
+    type: choice
+    text: 明日のことが気になる。もう少し聞いてみよう。
+    source: authored
+    hints:
+      ja: 明日、何があるのか、ハルトにもう少し聞いてみましょう。
+      note: 「気になる」＝知りたくて、考えてしまう。「隠す」＝ほかの人に見えないように、知られないようにする。
+      en: I'm curious about tomorrow. Let me ask a bit more.
+    options:
+      - text: えー、何？ ヒントだけでいいから。
+        en: Aw, what is it? Just a hint.
+        next: h_hide
+      - text: 何か隠してるでしょ。顔に書いてあるよ。
+        en: You're hiding something. It's written all over your face.
+        next: h_hide
+
+  h_hide:
+    type: line
+    speaker: partner
+    text: 別に、何も隠してないよ？ ……明日まで、内緒。
+    source: authored
+    hints:
+      ja: ハルトは、何も隠していないと言っていますが、本当は明日まで話さないつもりです。
+      note: 「別に何も〜ない」＝特に何も〜ない（ここでは、からかって、うそを言っています）。「内緒」＝ほかの人に言わないこと。
+      en: I'm not hiding anything? ...It's a secret till tomorrow.
+    teach: { words: [隠す, 内緒], grammar: [g-betsuni-nai] }
+    next: h_tomorrow
+
+  h_tomorrow:
+    type: line
+    speaker: partner
+    text: 明日の昼、空けといて。時間と場所は、あとで連絡する。
+    source: authored
+    hints:
+      ja: 明日の昼は、ほかの予定を入れないで、とハルトは言っています。時間と場所は、あとでメッセージをくれます。
+      note: 「空けとく」＝「空けておく」の話し言葉。予定を入れないでおくこと。「連絡する」＝電話やメッセージで知らせる。
+      en: Keep tomorrow lunchtime free. I'll let you know the time and place later.
+    teach: { words: [空ける, 連絡] }
+    next: tomorrow_reply
+
+  # Both options are fine.
+  tomorrow_reply:
+    type: choice
+    text: 明日の昼は、もう何も予定を入れていない。
+    source: authored
+    hints:
+      ja: ハルトに、明日の昼は大丈夫だと答えましょう。
+      note: 「予定を入れる」＝その時間にすることを決める。「空けてある」＝もう、予定を入れないでおいた（〜てある）。
+      en: I've got nothing planned for tomorrow lunchtime anyway.
+    options:
+      - text: うん、空けてあるよ。楽しみにしてる。
+        en: Yeah, it's free. I'm looking forward to it.
+        next: cups
+      - text: 分かった。連絡、待ってるね。
+        en: OK. I'll wait for your message.
+        next: cups
+
+  # Options 1 and 2 are fine; option 3 is the slip (its en does not give it away).
+  cups:
+    type: choice
+    text: カップが空になった。そろそろ出よう。この店は、セルフサービスだ。
+    source: authored
+    hints:
+      ja: 飲み物を飲み終わりました。店を出ます。自分でカウンターで買う店です。
+      note: 「空になる」＝中に何もなくなる。「返却口」＝使ったカップやトレーを返す所。
+      en: Our cups are empty. Time to go. This place is self-service.
+    options:
+      - text: カップ、返却口に返してくるね。
+        en: I'll take the cups back to the return counter.
+        next: outside
+      - text: 一緒に返しに行こう。
+        en: Let's take them back together.
+        next: outside
+      - text: このままでいいよね。行こう。
+        en: We can leave them like this, right? Let's go.
+        next: cups_again
+        etiquette:
+          ja: セルフサービスのカフェでは、帰る時に、自分でカップやトレーを返却口に返す人がほとんどです。テーブルにそのまま置いていくと、お店の人の仕事が増えてしまいます。店員さんが席まで運んでくれる店では、片付けもしてくれることが多いです。
+          en: In self-service cafés, almost everyone takes their own cups and tray back to the return counter when they leave; leaving them on the table makes extra work for the staff. In cafés where staff bring the order to your table, they usually clear up too.
+
+  cups_again:
+    type: choice
+    text: ハルトが、カウンターの横の「返却口」を見た。そうだ、ここは自分で返す店だった。
+    source: authored
+    hints:
+      ja: この店では、使ったカップを自分で返却口に返します。
+      note: 「返却口」＝使ったものを返す所。「自分で返す」＝店の人ではなく、自分で持っていく。
+      en: Haruto glances at the return counter beside the till. Right, this is a place where you take them back yourself.
+    teach: { words: [返却口] }
+    options:
+      - text: あ、ごめん。カップ、返してくるね。
+        en: Oh, sorry. I'll take the cups back.
+        next: outside
+      - text: そうだった。一緒に返しに行こう。
+        en: Oh, right. Let's take them back together.
+        next: outside
+
+  outside:
+    type: line
+    text: カップを返して、店を出た。風はまだ少し冷たいけれど、日差しは春だ。夕方は、コインランドリーに行くつもりだ。
+    source: authored
+    hints:
+      ja: カップを返して、店を出ました。風は少し冷たいですが、太陽は暖かいです。夕方は、コインランドリーに行きます。
+      note: 「日差し」＝太陽の光。「〜つもりだ」＝〜しようと思っている。
+      en: We take the cups back and leave. The wind is still a little cold, but the sunshine feels like spring. This evening I'm going to the coin laundry.
+    teach: { words: [日差し] }
+    next: h_bye
+
+  h_bye:
+    type: line
+    speaker: partner
+    text: じゃあ、また明日な。ちゃんと空けとけよ。
+    source: authored
+    hints:
+      ja: ハルトは、明日また会おう、明日の昼はほかの予定を入れないで、と言っています。
+      note: 「〜とけよ」＝「〜ておけよ」の話し言葉（男の人の言い方）。「また明日」＝明日また会おう。
+      en: See you tomorrow, then. Make sure you keep it free.
+    next: end
+
+  end:
+    type: end
