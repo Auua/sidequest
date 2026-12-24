@@ -1,0 +1,275 @@
+# Day 81, 夕方 at the office (Thursday 18 February 2027; all profiles; C). Story ruling 5: the day before the April
+#   transfers are announced (Fri 19 Feb, day82-transfer), 田中先輩 seems quiet; 中村さん notices too; the player doesn't
+#   push, only lets her know she's there. 田中先輩 hints that tomorrow she will explain, and praises how 鈴木さん is
+#   coming along (a hint at the player becoming his mentor; ruling 6).
+# Canon before today: day 78 rumour (the office hums with rumours that someone in the team will move in April; 田中先輩
+#   laughed it off); day 75 (田中先輩 casual and warm with the team, calls him 鈴木さん; the 三時 break); 鈴木さん joined
+#   on day 9 (Dec) and the player is his 指導係; today at lunch the player went to the 税務署 (day81-tax-office).
+# Flow: open (田中先輩 quiet; no snacks at three) → look (sighs, looks out of the window) → naka_ask (ような気がしない？)
+#   → reply_q (typed: agree → naka_agree; 気のせいじゃないですか／そうですか？ branches to naka_doubt) → think (don't
+#   force it) → approach (choice; etiquette: asking her straight out whether it's the transfer → approach_again with the
+#   two remaining) → tanaka_thanks (考えごと) → tanaka_suzuki (鈴木さん's progress) → about_suzuki (choice, both fine)
+#   → tanaka_time (ついこの間のような気がする) → tanaka_tomorrow (明日、ちゃんと話す; not bad news) → answer (choice,
+#   both fine) → close (明日、何かが変わるような気がした) → done.
+# Grammar:
+#   g-you-na-ki-ga-suru (new; vault "普通形ような気がする (tuntuu silta etta)"): open (静かなような気がする), naka_ask,
+#     naka_doubt (気のせい), tanaka_time, close.
+# Registers: 田中先輩 casual and warm to the player; 中村さん polite です／ます (as days 67–75); the player polite.
+# Etiquette point: when a colleague is clearly preoccupied but hasn't said why, pressing her for details (especially
+#   about a transfer or private matters) can put her on the spot; many people wait until she is ready (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 81 tanaka quiet"): 田中先輩 skipped the three o'clock snacks, sighed, looked out of the
+#   window; said she has a lot on her mind and will tell the player properly tomorrow ("not bad news, don't worry");
+#   praised 鈴木さん's progress (thanks to the player); left a little before six (お先に).
+# Typed answers in full forms (the engine strips fillers and a final ね／よ).
+id: day81-tanaka-quiet
+title: 夕方・静かな田中先輩
+review: unreviewed
+start: open
+readings:
+  田中: たなか
+  鈴木: すずき
+  中村: なかむら
+  三時: さんじ
+  六時: ろくじ
+  気のせい: きのせい
+  ため息: ためいき
+  この間: このあいだ
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  気のせい: 1221750                   # "(just) one's imagination"
+  しっかり: { id: 1594400, sense: 4 }  # しっかりしてきた: "reliably, dependably"
+  無理: { id: 1530970, sense: 3 }      # 無理に聞く: "forcible, forced"
+  考え事: { id: 1281040, sense: 1 }  # 考え事が多い: "something to think about, one's thoughts"
+nodes:
+  open:
+    type: line
+    text: 二月十八日、木曜日の夕方。今日の田中先輩は、いつもより静かなような気がする。三時の休憩にも「お菓子あるよ」と声をかけてくれなかったし、ずっと画面を見ている。
+    source: authored
+    hints:
+      ja: 今日の田中先輩は、あまり話しません。いつもとちがう感じがします。
+      note: 「〜ような気がする」＝はっきりしないけれど、そう感じる。「休憩」＝仕事の途中の休み。「画面」＝パソコンのモニター。
+      en: Thursday evening, 18 February. Tanaka-san seems quieter than usual today. At the three o'clock break she didn't call out "there are snacks" either, and she's been staring at her screen all day.
+    teach: { words: [静か, 休憩, 画面], grammar: [g-you-na-ki-ga-suru] }
+    next: look
+
+  look:
+    type: line
+    text: ときどき手を止めて、窓の外を見ている。小さなため息が聞こえた。
+    source: authored
+    hints:
+      ja: 田中先輩は、仕事の手を止めて、外を見ています。「はあ」という声が聞こえました。
+      note: 「手を止める」＝していることを少しやめる。「ため息」＝心配や疲れで、長く出す息。
+      en: Now and then she stops and looks out of the window. I hear a small sigh.
+    teach: { words: [ため息] }
+    next: naka_ask
+
+  naka_ask:
+    type: line
+    speaker: nakamura
+    text: "{player}さん……。田中さん、今日ちょっと元気がないような気がしませんか？"
+    source: authored
+    hints:
+      ja: 中村さんも、田中先輩がいつもとちがうと思っています。{player}さんにも、そう思うか聞いています。
+      note: 「〜ような気がしませんか」＝あなたもそう感じませんか。「元気がない」＝元気ではない。
+      en: "{player}-san... Don't you think Tanaka-san seems a bit down today?"
+    teach: { words: [元気], grammar: [g-you-na-ki-ga-suru] }
+    next: reply_q
+
+  # Agreeing: そうですね, 私もそんな気がします, 確かに静かですね, ちょっと元気がないですね, そうかもしれません, …
+  # Doubting is a natural answer too: そうですか？／気のせいじゃないですか／いつもと同じだと思います branch to
+  # naka_doubt, then rejoin. はい／はい、そうですね agree and pass (she asked a yes/no question). Rejected: いいえ alone
+  # (too curt), 元気です, 異動ですか (guessing aloud is not an answer).
+  reply_q:
+    type: input
+    text: 中村さんに答えよう。
+    source: authored
+    hints:
+      ja: 「そうですね。私も、そんな気がします」
+      note: 「そんな気がする」＝そういうふうに感じる。「確かに」＝本当に、そのとおり。
+      en: I'll answer Nakamura-san.
+    accept:
+      - prefix: ['', はい、, そうですね。, はい、そうですね。, 確かに]
+        core: [私もそんな気がします, 私もそう思います, そんな気がします, 静かな気がします, 静かですね, ちょっと静かですね, いつもより静かですね, 元気がないような気がします, 元気がない気がします, ちょっと元気がないですね, 元気がないですね, そうかもしれませんね, そうかもしれません, 私も気になっていました, 何かあったんでしょうか]
+      - そうですね
+      - はい
+      - はい、そうですね
+      - 確かに
+      - 確かにそうですね
+    next: naka_agree
+    branches:
+      - accept:
+          - prefix: ['', そうですか。, うーん、]
+            core: [気のせいじゃないですか, 気のせいだと思います, いつもと同じだと思います, いつもと同じですよ, 疲れているだけじゃないですか, 疲れているだけかもしれません, そんなことないと思います, わかりません]
+          - そうですか
+          - そうですか？
+          - そうでしょうか
+        next: naka_doubt
+
+  naka_agree:
+    type: line
+    speaker: nakamura
+    text: やっぱり。……月曜日の、異動のうわさもありますし。まさか、ですよね。
+    source: authored
+    hints:
+      ja: 中村さんは、月曜日に聞いた、だれかが四月にほかの所に行くという話を思い出しています。
+      note: 「やっぱり」＝思ったとおり。「異動」＝会社の中で、仕事や場所が変わること。「うわさ」＝本当かどうかわからない話。「まさか」＝そんなことはないと思うけれど。
+      en: I thought so. ...With Monday's transfer rumours and all. Surely not, though.
+    teach: { words: [異動, うわさ, まさか] }
+    next: think
+
+  naka_doubt:
+    type: line
+    speaker: nakamura
+    text: そうですか？ 私の気のせいかな……。でも、月曜日の異動のうわさもありますし、ちょっと気になって。
+    source: authored
+    hints:
+      ja: 中村さんは、自分の思いちがいかもしれない、と言っています。でも、月曜日の話が心配です。
+      note: 「気のせい」＝そうではないのに、そう感じること。「異動」＝会社の中で、仕事や場所が変わること。「うわさ」＝本当かどうかわからない話。
+      en: You think so? Maybe it's just me... But with Monday's transfer rumours, I can't help wondering.
+    teach: { words: [気のせい, 異動, うわさ], grammar: [g-you-na-ki-ga-suru] }
+    next: think
+
+  think:
+    type: line
+    text: 気になる。でも、本人が話さないことを、無理に聞くのはよくない。何か、できることはないかな。
+    source: authored
+    hints:
+      ja: 田中先輩のことが心配です。でも、話したくないことを聞くのは、よくないと思います。
+      note: 「本人」＝その人自身。「無理に」＝相手がいやでも、むりやり。「気になる」＝心配で、考えてしまう。
+      en: It bothers me. But pressing someone about something they haven't brought up isn't right. Is there anything I can do?
+    teach: { words: [本人, 無理] }
+    next: approach
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  approach:
+    type: choice
+    text: 田中先輩に、どうしよう？
+    source: authored
+    hints:
+      ja: 田中先輩に、どんなふうに声をかけるか選びましょう。
+      note: 「一言」＝短い言葉。「お茶を入れる」＝お茶を作る。
+      en: What should I do about Tanaka-san?
+    options:
+      - text: お茶を入れて、「お疲れ様です。よかったら、どうぞ」と持っていく。
+        en: 'Make her a cup of tea and take it over: "Good work today. Here, if you''d like."'
+        next: tanaka_thanks
+      - text: 「何かあったら、いつでも言ってくださいね」と、一言だけ声をかける。
+        en: 'Just say one thing: "If anything''s up, tell me any time."'
+        next: tanaka_thanks
+      - text: 「もしかして、異動の話ですか？ 何があったのか、教えてください」と聞く。
+        en: 'Ask her: "Is it about the transfers, by any chance? Tell me what happened."'
+        next: approach_again
+        etiquette:
+          ja: 相手が自分から話さないことを、くわしく聞きすぎると、相手を困らせることがあります。特に、異動や家族のことのような話は、本人が話したくなるまで待つのがやさしい、と考える人が多いです。「何かあったら言ってね」と、いつでも話せる気持ちを伝えるだけでも十分です。
+          en: Asking for details about something a colleague hasn't raised can put them on the spot. With things like transfers or family matters especially, many people feel it's kinder to wait until the person wants to talk. Just letting them know you're there ("tell me if anything's up") is often enough.
+
+  approach_again:
+    type: choice
+    text: ……いや、田中先輩が自分から話すまで、待とう。
+    source: authored
+    hints:
+      ja: 田中先輩が話したくなるまで、待ちましょう。
+      note: 「自分から」＝だれかに言われないで、自分で。
+      en: "...No, I'll wait until she tells me herself."
+    options:
+      - text: お茶を入れて、「お疲れ様です。よかったら、どうぞ」と持っていく。
+        en: 'Make her a cup of tea and take it over: "Good work today. Here, if you''d like."'
+        next: tanaka_thanks
+      - text: 「何かあったら、いつでも言ってくださいね」と、一言だけ声をかける。
+        en: 'Just say one thing: "If anything''s up, tell me any time."'
+        next: tanaka_thanks
+
+  tanaka_thanks:
+    type: line
+    speaker: tanaka
+    text: あ……ありがとう。ごめんね、気を使わせちゃって。今日はちょっと、考え事が多くて。
+    source: authored
+    hints:
+      ja: 田中先輩はお礼を言いました。今日は、考えることがたくさんあるそうです。
+      note: 「気を使わせる」＝相手に心配させる、気をくばらせる。「考え事」＝いろいろ考えること。「〜ちゃって」＝「〜てしまって」。
+      en: Oh... thanks. Sorry for making you worry. I've just got a lot on my mind today.
+    teach: { words: [考え事] }
+    next: tanaka_suzuki
+
+  tanaka_suzuki:
+    type: line
+    speaker: tanaka
+    text: ねえ、鈴木さん、最近しっかりしてきたと思わない？ 質問の仕方も上手になったし。{player}さんが、ちゃんと見てくれているからだね。
+    source: authored
+    hints:
+      ja: 田中先輩は、鈴木さんが前より仕事ができるようになったと言っています。{player}さんが教えているおかげだそうです。
+      note: 「しっかりする」＝たよりになる、きちんとする。「仕方」＝やり方。「〜からだね」＝理由を言う形。
+      en: Hey, don't you think Suzuki-san's really grown up lately? He's got better at asking questions, too. It's because you keep such a good eye on him.
+    teach: { words: [しっかり, 仕方] }
+    next: about_suzuki
+
+  about_suzuki:
+    type: choice
+    text: 田中先輩に答えよう。
+    source: authored
+    hints:
+      ja: 鈴木さんのことを、ほめられました。返事をしましょう。
+      note: 「そのまま」＝変えないで。「伝える」＝ほかの人に話して、知らせる。
+      en: I'll answer Tanaka-san.
+    options:
+      - text: いえ、鈴木さんががんばっているからです。
+        en: Oh no, it's because Suzuki-san works hard.
+        next: tanaka_time
+      - text: 田中先輩に教えてもらったことを、そのまま伝えているだけです。
+        en: I'm only passing on what you taught me.
+        next: tanaka_time
+
+  tanaka_time:
+    type: line
+    speaker: tanaka
+    text: ふふ、そう？ ……最近、時間がたつのが早いような気がする。鈴木さんが入ってきたのも、ついこの間のような気がするのに。
+    source: authored
+    hints:
+      ja: 田中先輩は、時間が早くすぎると感じています。鈴木さんが会社に来たのは、少し前だと思っています。
+      note: 「時間がたつ」＝時間がすぎる。「ついこの間」＝ほんの少し前。「〜のような気がする」＝名詞のあとは「の」。
+      en: Heh, you think? ...Lately time seems to fly. It feels like only the other day that Suzuki-san joined.
+    teach: { words: [たつ, この間], grammar: [g-you-na-ki-ga-suru] }
+    next: tanaka_tomorrow
+
+  tanaka_tomorrow:
+    type: line
+    speaker: tanaka
+    text: 明日になったら、ちゃんと話すね。……悪い話じゃないから、心配しないで。
+    source: authored
+    hints:
+      ja: 田中先輩は、明日、何か話してくれるそうです。悪いことではないそうです。
+      note: 「ちゃんと」＝きちんと。「心配しないで」＝心配しなくていい。
+      en: I'll tell you properly tomorrow. ...It's not bad news, so don't worry.
+    teach: { words: [心配] }
+    next: answer
+
+  answer:
+    type: choice
+    text: 田中先輩に、返事をしよう。
+    source: authored
+    hints:
+      ja: 明日まで待つことを伝えましょう。
+      note: 「待っています」＝話してくれるのを待つ。
+      en: I'll answer her.
+    options:
+      - text: はい。明日、聞かせてください。
+        en: Okay. Tell me tomorrow, then.
+        next: close
+      - text: わかりました。じゃあ、明日まで待っています。
+        en: All right. I'll wait until tomorrow, then.
+        next: close
+
+  close:
+    type: line
+    text: 六時。田中先輩は「お先に」と、いつもより少し早く帰っていった。その背中を見ていると、明日、何かが変わるような気がした。
+    source: authored
+    hints:
+      ja: 田中先輩は、早めに帰りました。明日、何か大きなことがあるかもしれない、と感じました。
+      note: 「お先に」＝お先に失礼します（短い言い方）。「背中」＝体の後ろ。「〜ような気がした」＝そう感じた。
+      en: Six o'clock. Tanaka-san says "I'm off" and leaves a little earlier than usual. Watching her go, I have a feeling something is going to change tomorrow.
+    teach: { words: [背中], grammar: [g-you-na-ki-ga-suru] }
+    next: done
+
+  done:
+    type: end
