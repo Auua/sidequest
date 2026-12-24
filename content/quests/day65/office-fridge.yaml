@@ -1,0 +1,326 @@
+# Day 65, 昼 at the office (Tuesday 2 February 2027): clearing the shared fridge. All profiles. Story ruling 3: day 65
+#   gets this quest instead of the outline's 恵方巻 pickup (moved to day 66); no 恵方巻 today.
+# Canon before today: 総務's 西村さん (day 58; mail only); 田中先輩 is on a diet (day 57: 温泉まんじゅうは別); 中村さん
+#   (female coworker, same team); 部長 casual and kind; day64-new-project (development started yesterday).
+# New canon: 西村さん's mail: the shared fridge in the 給湯室 is cleaned on **Fri 5 Feb in the evening**; anything without
+#   a name is thrown away; check your own things by Thursday. At lunch 田中先輩 and the player went through it: a yogurt
+#   with 「鈴木」 on the lid (鈴木さん's), a carton of milk with no name (**部長's**: for his morning coffee; he forgot to
+#   write his name and wrote 「山本」 on it), a bottle of tea (**中村さん's**), and a small cake box (**田中先輩's**: hidden
+#   at the back because of her diet; four cakes, shared by 田中先輩, the player, 鈴木さん and 中村さん: "the diet starts
+#   tomorrow"). The player had nothing in the fridge today. Asking before throwing anything away (the slip: throwing out
+#   the unnamed milk).
+# Flow: open → mail (document) → tanaka_go → fridge → yog_q (typed target: 鈴木さんのです; 鈴木さんのヨーグルトです／
+#   鈴木さんです branch to yog_plain, where 田中先輩 says 鈴木さんの) → yog_ok | yog_plain → suzuki_in (この牛乳は誰の
+#   ですか) → milk (choice; etiquette: throwing it out → milk_again with the two others) → bucho_milk (それは私のだ) →
+#   pen → tea_q (typed target: いいえ、私のじゃありません; a plain いいえ、違います branches to tea_plain, where 田中先輩
+#   says {player}さんのじゃない) → tea_ok | tea_plain → nakamura (私のです) → cake (実はこれ、私の) → cake_reply (choice,
+#   both fine) → tanaka_end → close → done.
+# Grammar (coverage map row "Nの（＝Nのもの）", planned in day65-ehomaki-pickup; moved here per the brief):
+#   g-no-mono (vault "Nの (omistuspronomini, kenen oma)"): tanaka_go, yog_ok, yog_plain, suzuki_in, bucho_milk,
+#     tea_ok, tea_plain, nakamura, cake; typed in yog_q (鈴木さんのです) and tea_q (私のじゃありません).
+# Registers: 田中先輩 casual; 部長 casual; 鈴木さん and 中村さん polite; the player です／ます.
+# Etiquette point: in a shared fridge, an unnamed item may still be someone's; ask around before throwing it out
+#   (hedged).
+# Reads: none. Flags set: none.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ.
+id: day65-office-fridge
+title: 昼・冷蔵庫の片付け
+review: unreviewed
+start: open
+readings:
+  田中: たなか
+  鈴木: すずき
+  中村: なかむら
+  西村: にしむら
+  山本: やまもと
+  給湯室: きゅうとうしつ
+  金曜日: きんようび
+  木曜日: もくようび
+  火曜日: かようび
+  四つ: よっつ
+  お二人: おふたり
+  一つ: ひとつ
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  渡す: { id: 1444610, sense: 3 }   # ペンを渡す: "to hand over, to pass"
+nodes:
+  open:
+    type: line
+    text: 火曜日の昼休み。お弁当を食べ終わったころ、総務の西村さんから、全員にメールが来た。
+    source: authored
+    hints:
+      ja: 昼休みに、会社の総務の西村さんから、みんなにメールが来ました。
+      note: 「総務」＝会社の中の、いろいろな事務をする部署。「全員」＝みんな。
+      en: Tuesday lunch break. Just as I finish my packed lunch, a mail to everyone comes from Nishimura-san in General Affairs.
+    teach: { words: [総務, 全員] }
+    next: mail
+
+  mail:
+    type: line
+    style: document
+    text: |-
+      件名：冷蔵庫の掃除について
+      金曜日の夕方に、給湯室の共用の冷蔵庫を掃除します。
+      名前が書いていないものは、捨てさせていただきます。
+      木曜日までに、自分のものを確認してください。
+      総務　西村
+    source: authored
+    hints:
+      ja: 金曜日に、みんなで使う冷蔵庫をきれいにします。名前がないものは捨てます。木曜日までに見てください、というメールです。
+      note: 「共用」＝みんなで一緒に使うこと。「給湯室」＝会社で、お茶を入れたりする小さな部屋。「捨てさせていただきます」＝捨てます（ていねいな言い方）。
+      en: "Subject: Cleaning the fridge. On Friday evening we will clean the shared fridge in the kitchenette. Anything without a name on it will be thrown away. Please check your own things by Thursday. General Affairs, Nishimura"
+    teach: { words: [冷蔵庫, 共用, 給湯室, 捨てる] }
+    next: tanaka_go
+
+  tanaka_go:
+    type: line
+    speaker: tanaka
+    text: "{player}さん、今のうちに冷蔵庫を見ておこう。毎回、誰のか分からないものが入ってるのよ。"
+    source: authored
+    hints:
+      ja: 田中先輩が、今、冷蔵庫を見ておこうと言っています。いつも、だれのものか分からないものがあるそうです。
+      note: 「誰の」＝誰のもの。「毎回」＝その時はいつも。「今のうちに」＝時間がある今。
+      en: Let's check the fridge now while we can. Every time, there's stuff in there and nobody knows whose it is.
+    teach: { words: [毎回], grammar: [g-no-mono] }
+    next: fridge
+
+  fridge:
+    type: line
+    text: 給湯室の冷蔵庫を開けた。ふたに「鈴木」と書いたヨーグルト、名前のない牛乳、お茶のペットボトル、それに、奥に小さなケーキの箱。私のものは、今日は何も入っていない。
+    source: authored
+    hints:
+      ja: 冷蔵庫の中に、名前が書いてあるヨーグルト、名前がない牛乳、お茶、ケーキの箱がありました。私のものはありません。
+      note: 「ふた」＝入れ物の上をふさぐもの。「奥」＝入り口から遠い、中のほう。「ペットボトル」＝プラスチックのびん。
+      en: I open the kitchenette fridge. A yogurt with "Suzuki" written on the lid, a carton of milk with no name, a bottle of tea, and at the back, a small cake box. There's nothing of mine in there today.
+    teach: { words: [ふた, 牛乳, 奥, 箱] }
+    next: yog_q
+
+  # Target: 鈴木さんのです (Nの). 鈴木さんのヨーグルトです and 鈴木さんです are fair answers too → yog_plain.
+  yog_q:
+    type: input
+    speaker: tanaka
+    text: このヨーグルトは誰のかな？
+    source: authored
+    hints:
+      ja: ふたに書いてある名前を見て、「〜のです」と答えましょう。「鈴木さんのです」
+      note: 「Nの」＝Nのもの。「誰の」には「鈴木さんのです」と答えます（「もの」を言わない）。
+      en: Whose is this yogurt, I wonder? (Say it's Suzuki-san's.)
+    accept:
+      - prefix: ['', あ、, それは, これは, ふたに名前があります。]
+        core: [鈴木さんのです, 鈴木さんの, 鈴木さんのだと思います, 鈴木さんのみたいです, 鈴木さんのですね, 鈴木さんのでしょう, 鈴木さんのじゃないですか, 鈴木さんのものです]
+    next: yog_ok
+    branches:
+      - accept:
+          - prefix: ['', あ、, それは, これは]
+            core: [鈴木さんのヨーグルトです, 鈴木さんのヨーグルトだと思います, 鈴木さんです, 鈴木さんだと思います]
+        next: yog_plain
+
+  yog_ok:
+    type: line
+    speaker: tanaka
+    text: うん、鈴木さんのだね。名前があるから、これはそのままでいい。
+    source: authored
+    hints:
+      ja: 鈴木さんのものです。名前が書いてあるので、捨てなくていいです。
+      note: 「鈴木さんの」＝鈴木さんのもの。「そのまま」＝今の様子を変えないで。
+      en: Yep, it's Suzuki-san's. It's got a name on it, so we can leave it as it is.
+    teach: { words: [そのまま], grammar: [g-no-mono] }
+    next: suzuki_in
+
+  yog_plain:
+    type: line
+    speaker: tanaka
+    text: そう、鈴木さんの。名前があるから、これはそのままでいい。
+    source: authored
+    hints:
+      ja: 田中先輩は「鈴木さんの」と、「もの」を言わないで言いました。名前があるので、捨てなくていいです。
+      note: 「鈴木さんの」＝鈴木さんのもの（Nの）。「鈴木さんのヨーグルト」の「ヨーグルト」を言わない言い方です。
+      en: Right, Suzuki-san's. It's got a name on it, so we can leave it as it is.
+    teach: { words: [そのまま], grammar: [g-no-mono] }
+    next: suzuki_in
+
+  suzuki_in:
+    type: line
+    speaker: suzuki
+    text: あ、お二人とも、冷蔵庫の片付けですか。……この牛乳は誰のですか？ 名前がありませんね。
+    source: authored
+    hints:
+      ja: 鈴木さんが来て、名前のない牛乳を持って、だれのものか聞いています。
+      note: 「誰のですか」＝誰のものですか（Nの）。「片付け」＝片付けること（「片付ける」のます形から）。
+      en: Oh, are you two clearing out the fridge? ...Whose is this milk? There's no name on it.
+    teach: { words: [片付け], grammar: [g-no-mono] }
+    next: milk
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  milk:
+    type: choice
+    text: 名前のない牛乳だ。どうしよう？
+    source: authored
+    hints:
+      ja: 名前がない牛乳をどうするか、選びましょう。だれかのものかもしれません。
+      note: 「聞いてみる」＝ためしに聞く。「チャット」＝ネットで短いメッセージを送り合うもの。
+      en: Milk with no name. What should we do?
+    options:
+      - text: 部長に聞いてみましょう。毎朝、コーヒーに牛乳を入れていますから。
+        en: Let's ask the department head. He puts milk in his coffee every morning.
+        next: bucho_milk
+      - text: チームのチャットで、聞いてみましょうか。
+        en: Shall we ask in the team chat?
+        next: bucho_milk
+      - text: 名前がないから、捨ててしまいましょう。
+        en: There's no name on it, so let's throw it out.
+        next: milk_again
+        etiquette:
+          ja: 名前がなくても、だれかのものかもしれません。すぐに捨てないで、まず周りの人に聞いてみるほうがいいことが多いです。
+          en: Even without a name, it may well be someone's. It's usually better to ask around first rather than throw it out straight away.
+
+  # After the slip: only the two remaining options.
+  milk_again:
+    type: choice
+    speaker: tanaka
+    text: 待って待って。まだ金曜日じゃないし、誰かのかもしれないよ。
+    source: authored
+    hints:
+      ja: 田中先輩が止めました。まだ捨てる日ではないし、だれかのものかもしれません。ほかの方法を選びましょう。
+      note: 「誰かの」＝誰かのもの。「〜かもしれない」＝たぶん、そうだ。
+      en: Wait, wait. It isn't Friday yet, and it might be somebody's.
+    options:
+      - text: 部長に聞いてみましょう。毎朝、コーヒーに牛乳を入れていますから。
+        en: Let's ask the department head. He puts milk in his coffee every morning.
+        next: bucho_milk
+      - text: チームのチャットで、聞いてみましょうか。
+        en: Shall we ask in the team chat?
+        next: bucho_milk
+
+  bucho_milk:
+    type: line
+    speaker: yamamoto
+    text: おっ、冷蔵庫の片付けか。……あ、その牛乳は私のだ。名前を書くのを忘れていた。すまんすまん。
+    source: authored
+    hints:
+      ja: 部長が給湯室に来ました。牛乳は部長のものでした。名前を書くのを忘れたそうです。
+      note: 「私の」＝私のもの（Nの）。「すまん」＝すみません（男性の、くだけた言い方）。
+      en: Oh, clearing out the fridge? ...Ah, that milk's mine. I forgot to write my name on it. Sorry, sorry.
+    teach: { words: [忘れる], grammar: [g-no-mono] }
+    next: pen
+
+  pen:
+    type: line
+    text: ペンを渡すと、部長は牛乳のパックに「山本」と大きく書いた。
+    source: authored
+    hints:
+      ja: 私がペンをあげて、部長は牛乳に自分の名前を書きました。
+      note: 「渡す」＝手から手へ、物をあげる。「パック」＝牛乳などが入っている紙の入れ物。
+      en: I hand him a pen, and he writes "Yamamoto" in big letters on the milk carton.
+    teach: { words: [渡す, パック] }
+    next: tea_q
+
+  # Target: いいえ、私のじゃありません (Nの negative). A plain いいえ、違います is a fair answer → tea_plain.
+  tea_q:
+    type: input
+    speaker: tanaka
+    text: で、このお茶は？ {player}さんの？
+    source: authored
+    hints:
+      ja: 今日、冷蔵庫に私のものは入っていません。「いいえ、私のじゃありません」と答えましょう。
+      note: 「私のじゃありません」＝私のものではありません（Nの＋じゃありません）。
+      en: And this tea? Is it yours? (Say it isn't yours.)
+    accept:
+      - prefix: ['', いいえ、, いえ、, いいえ、違います。, 違います。]
+        core: [私のじゃありません, 私のではありません, 私のじゃないです, 私のではないです, 私のじゃない, 私のじゃありませんよ, 私のものじゃありません, 私のものではありません]
+    next: tea_ok
+    branches:
+      - accept:
+          - prefix: ['', いいえ、, いえ、]
+            core: [違います, 違う, 私は今日何も入れていません, 今日は何も入れていません]
+        next: tea_plain
+
+  tea_ok:
+    type: line
+    speaker: tanaka
+    text: そっか、{player}さんのじゃないんだ。じゃあ、誰のだろう。
+    source: authored
+    hints:
+      ja: 田中先輩は、お茶は私のものではないと分かりました。ほかの人のものです。
+      note: 「{player}さんのじゃない」＝{player}さんのものではない。「誰のだろう」＝誰のものだろう。
+      en: Oh, it's not yours. Then whose is it, I wonder?
+    teach: { grammar: [g-no-mono] }
+    next: nakamura
+
+  tea_plain:
+    type: line
+    speaker: tanaka
+    text: そっか、{player}さんのじゃないんだ。じゃあ、誰のだろう。
+    source: authored
+    hints:
+      ja: 田中先輩は「{player}さんのじゃない」と言いました。お茶はほかの人のものです。
+      note: 「{player}さんのじゃない」＝{player}さんのものではない（Nの）。自分のことなら「私のじゃありません」と言えます。
+      en: Oh, it's not yours. Then whose is it, I wonder?
+    teach: { grammar: [g-no-mono] }
+    next: nakamura
+
+  nakamura:
+    type: line
+    speaker: nakamura
+    text: あ、そのお茶、私のです！ すみません、今すぐ名前を書きます。
+    source: authored
+    hints:
+      ja: 中村さんが来て、お茶は自分のものだと言いました。名前を書くそうです。
+      note: 「私のです」＝私のものです（Nの）。「今すぐ」＝今、すぐに。
+      en: Oh, that tea's mine! Sorry, I'll write my name on it right now.
+    teach: { grammar: [g-no-mono] }
+    next: cake
+
+  cake:
+    type: line
+    speaker: tanaka
+    text: 最後は、このケーキの箱。……実はこれ、私の。ダイエット中だから、見えないように奥に入れておいたの。
+    source: authored
+    hints:
+      ja: ケーキの箱は田中先輩のものでした。ダイエットをしているので、見えないところに入れたそうです。
+      note: 「私の」＝私のもの（Nの）。「実は」＝本当のことを言うと。「ダイエット中」＝やせるために、食べる物に気をつけている。
+      en: Last, this cake box. ...Actually, it's mine. I'm on a diet, so I put it at the back where I wouldn't see it.
+    teach: { words: [実は, ダイエット], grammar: [g-no-mono] }
+    next: cake_reply
+
+  # Both replies are fine (no slip).
+  cake_reply:
+    type: choice
+    text: 田中先輩のケーキだった。何て言おう？
+    source: authored
+    hints:
+      ja: 田中先輩に、何か言いましょう。先輩にはていねいな言葉で話します。
+      note: 「続く」＝やめないで、まだしている。
+      en: It was Tanaka-senpai's cake. What should I say?
+    options:
+      - text: ダイエット、まだ続いているんですね。
+        en: So you're still keeping up the diet.
+        next: tanaka_end
+      - text: 名前を書いておけば、大丈夫ですよ。
+        en: If you write your name on it, it'll be fine.
+        next: tanaka_end
+
+  tanaka_end:
+    type: line
+    speaker: tanaka
+    text: ダイエットは、明日から！ ……ねえ、四つ入ってるから、みんなで一つずつ食べない？
+    source: authored
+    hints:
+      ja: 田中先輩は、ダイエットは明日からにして、ケーキをみんなで食べよう、と言っています。
+      note: 「一つずつ」＝一人に一つ。「〜ない？」＝〜しませんか（さそう言い方）。
+      en: The diet starts tomorrow! ...Hey, there are four in here, so shall we all have one each?
+    next: close
+
+  close:
+    type: line
+    text: 鈴木さんと中村さんと、四人でケーキを食べた。冷蔵庫には、名前の書いてあるものだけが残った。
+    source: authored
+    hints:
+      ja: 四人でケーキを食べました。冷蔵庫の中は、名前があるものだけになりました。
+      note: 「残る」＝なくならないで、そこにある。「〜だけ」＝それ以外はない。
+      en: Four of us, with Suzuki-san and Nakamura-san, eat the cakes. Only things with names on them are left in the fridge.
+    teach: { words: [残る] }
+    next: done
+
+  done:
+    type: end
