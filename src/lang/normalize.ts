@@ -27,7 +27,7 @@ export function normalizeAnswer(s: string): string {
 const COUNTERS: Record<string, string[]> = {
   円: ['えん'], 時: ['じ'], 分: ['ふん', 'ぷん'], 半: ['はん'], 枚: ['まい'], 個: ['こ'], 本: ['ほん', 'ぼん', 'ぽん'],
   人: ['にん'], 回: ['かい'], 日: ['にち'], 月: ['がつ'], 度: ['ど'], 番: ['ばん'], 階: ['かい'], 歳: ['さい'],
-  杯: ['はい', 'ばい', 'ぱい'], 号: ['ごう'], 線: ['せん'], 口: ['ぐち'],
+  杯: ['はい', 'ばい', 'ぱい'], 号: ['ごう'], 線: ['せん'], 口: ['ぐち'], 名: ['めい'],
 }
 const MAX_VARIANTS = 64
 
@@ -371,6 +371,7 @@ const COUNTER_RULES: Record<string, CounterRule> = {
     },
   },
   枚: { reads: ['まい'], forms: plain('まい') },
+  名: { reads: ['めい'], forms: plain('めい') },
   通: {
     reads: ['つう'],
     forms: changing((n) => {
