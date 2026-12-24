@@ -23,7 +23,7 @@ Day N's date = 29 November + N. Types: **C** choices, **T** typed, **D** documen
 
 | Day | Date | News | Quests (place · time · scene · type) | Target grammar | Carry-over |
 |---|---|---|---|---|---|
-| 106 | Mon 15 Mar | 桜、街で開花 (good news) | `day106-new-senior` office 朝: 部長 announces who replaces 田中先輩 (C) · `day106-tanaka-line` home 夜: LINE from 田中先輩 at his new office (P) | **N＋によると／によれば** · **普通形の？（kysymys/selitys）** · V辞書形／ないことになる・ことになっている · 普通形そうです（伝聞） | `tanaka` (months 1–3) |
+| 106 | Mon 15 Mar | 桜、街で開花 (good news) | `day106-new-senior` office 朝: 部長 announces who replaces 田中先輩 (C) · `day106-tanaka-line` home 夜: LINE from 田中先輩 in her new flat in 横浜 (on paid leave until 1 Apr) (P) | **N＋によると／によれば** · **普通形の？（kysymys/selitys）** · V辞書形／ないことになる・ことになっている · 普通形そうです（伝聞） | `tanaka` (months 1–3) |
 | 107 | Tue 16 Mar | 年度末、道路工事が増える | `day107-detour` station 朝: a road closure, a detour sign (D T) · `day107-wedding-gift` department store *(away)* 夕方: what to bring to a wedding — ご祝儀 envelopes (D C) | **V(て-muoto)＋からでないと／からでなければ** · **V(て)＋はいけないから／といけないから** · V普通形／Nの＋ように（、〜） · 〜と書いてあります | the invitation (day 101); のし (day 71) |
 | 108 | Wed 17 Mar | 卒業式、ピーク | `day108-year-end-report` office 昼: the year-end project report (D T) · `day108-junior-graduation` home 夜: LINE — the cousin graduates (P) | **V(た形)結果・Nの結果** · **N＋を中心に（して）／を中心とした** · **普通形＋可能性がある・可能性もある** · N＋に対して · V(た形)ほうがいいです | the client (months 2–3); the cousin |
 | 109 | Thu 18 Mar | 花見の場所取り、ルールを守って | `day109-hanami-plan` office 昼: the team's 花見 plan, who takes the spot (C T) · `day109-rules` park *(away)* 夕方: reading the park's 花見 rules (D) | **V辞書形＋しかない** · **N＋に反して／に反する** · V(辞書形/ない形)ようにしています · Vないでください | the 花見 plan (day 100) |
