@@ -1,0 +1,284 @@
+# Day 70, 夜 at home (Sunday 7 February 2027): LINE with ハルト; Saturday is decided (f-m only; presentation: phone;
+#   P). The last evening of Month 2: a warm, slightly nervous close. Other profiles skip this slot (romance is f-m only).
+# Canon before tonight: day70-visit-plan (lunch at 駅前のファミレス: his mother proposed Sat 13 Feb, lunch at his parents'
+#   home, about 四十分 by train; 十一時 at いつもの改札; ハルト tells his mother tonight and LINEs when it is settled; he
+#   left the 手土産 to her); day70-sato-temiyage (佐藤さん's advice; flag temiyage). His mother is "like a friend", his
+#   親父 quiet (day 63). His dog sticker after おやすみ (day 60).
+# New canon: ハルト told his mother; **Saturday 13 Feb is decided** (土曜に来てもらうことになった); she was overjoyed; his
+#   親父 said only 「そうか」, which ハルト says is his happy そうか. His mother asked whether there is anything she can't
+#   eat; she has no dislikes (she said she eats anything, or asked him to say thanks and not to go to trouble). His
+#   mother will probably cook too much: come hungry. She wrote 「ハルトの実家　十一時　改札」 on the 13th in her calendar.
+#   The 手土産 per temiyage (wagashi: the department store's どら焼き; fruit: fruit jellies; local: the bakery's baked
+#   sweets; unset: chosen, not named); she buys it on the way home this week.
+# Flow: home → h_msg (来てもらうことになった) → h_dad (「そうか」) → reply (choice, both fine; partner +1) → h_food (何か
+#   食べられないものある？) → food (choice; etiquette: naming a dish she'd like (お寿司) → food_again with the two
+#   remaining) → h_food_ok (お腹空かせてきて) → br_wagashi → br_fruit → br_local → t_wagashi | t_fruit | t_local | t_none
+#   → decided (会うことになった) → h_night → night (choice, both fine) → close → done.
+# Grammar: review g-koto-ni-natte-iru (vault "ことになる・ことになっている"): h_msg (来てもらうことになったって),
+#   decided (会うことになった). No new targets (the plan's P row).
+# Speech: ハルト casual male (俺, 〜な, 〜って); the player casual to him.
+# Etiquette point: on a first visit, asking the host for a particular dish (especially an expensive one like sushi) can
+#   put pressure on them; thanking them and saying you eat anything (or naming a real allergy) is the usual safe reply
+#   (hedged).
+# Relationships: partner +1 on reply. Reads: temiyage (wagashi | fruit | local; unset → t_none, the gift is not named).
+#   Flags set: none.
+# validate warnings kept: ハルト (the partner's name), LINE (reading pinned; no JMdict entry), せる (お腹空かせて in
+#   h_food_ok, the causative; JMdict lists the base verb).
+id: day70-end
+title: 夜・土曜日に決まった
+review: unreviewed
+presentation: phone
+profiles: [f-m]
+start: home
+readings:
+  母さん: かあさん
+  親父: おやじ
+  十時: じゅうじ
+  十一時: じゅういちじ
+  十三日: じゅうさんにち
+  手土産: てみやげ
+  LINE: らいん
+  焼き菓子: やきがし
+  どら焼き: どらやき
+  笑: わら              # （笑） is read わら (えみ otherwise)
+  一回: いっかい        # もう一回: read いちかい otherwise
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  スタンプ: { id: 1070030, sense: 2 }   # LINE sticker, as day60-ume-plan
+  めちゃくちゃ: { id: 1533000, sense: 4 }   # めちゃくちゃ喜んでた: "incredibly, really, so"
+  なかなか: { id: 1599420, sense: 2 }   # なかなか眠れない: "by no means, not readily"
+  眠れる: { id: 2866713, sense: 2 }     # 眠れない: "to be able to sleep"
+  過ぎる: { id: 1195970, sense: 2 }     # 一週間が過ぎた: "to pass (of time)"
+nodes:
+  home:
+    type: line
+    text: 夜十時。お風呂から出ると、ハルトからLINEが来ていた。
+    source: authored
+    hints:
+      ja: お風呂のあと、スマホを見ると、ハルトからメッセージが来ていました。
+      note: 「お風呂から出る」＝お風呂が終わる。
+      en: Ten at night. When I get out of the bath, there's a LINE from Haruto.
+    teach: { words: [風呂] }
+    next: h_msg
+
+  h_msg:
+    type: line
+    speaker: partner
+    text: 母さんに言った。土曜に来てもらうことになったって言ったら、めちゃくちゃ喜んでた。
+    source: authored
+    hints:
+      ja: ハルトはお母さんに話しました。土曜日に来ることが決まって、お母さんはとても喜んでいます。
+      note: 「〜ことになった」＝話し合って、そう決まった。「めちゃくちゃ」＝とても（くだけた言い方）。「喜ぶ」＝うれしい気持ちを表す。
+      en: Told Mum. When I said you'd be coming on Saturday, she was over the moon.
+    teach: { words: [喜ぶ, めちゃくちゃ], grammar: [g-koto-ni-natte-iru] }
+    next: h_dad
+
+  h_dad:
+    type: line
+    speaker: partner
+    text: 親父は「そうか」だけ。でも、あれはかなり喜んでる時の「そうか」だから（笑）
+    source: authored
+    hints:
+      ja: お父さんは短く答えただけです。でも、ハルトには、お父さんがうれしいことがわかります。
+      note: 「かなり」＝とても、思ったより。「〜だけ」＝それ以外にない。
+      en: Dad just said "I see." But that's his really-pleased "I see" (lol).
+    teach: { words: [かなり] }
+    next: reply
+
+  # Both are fine.
+  reply:
+    type: choice
+    text: お父さんの「そうか」を想像して、少し笑ってしまった。
+    source: authored
+    hints:
+      ja: うれしい気持ちを返しましょう。
+      note: 「想像する」＝見ていないことを、頭の中で考える。
+      en: Picturing his dad's "I see", I can't help smiling.
+    options:
+      - text: よかった！ 私も楽しみ。
+        en: That's great! I'm looking forward to it too.
+        next: h_food
+        effects: { relationships: { partner: 1 } }
+      - text: ちょっと緊張するけど、うれしい。
+        en: I'm a bit nervous, but I'm happy.
+        next: h_food
+        effects: { relationships: { partner: 1 } }
+
+  h_food:
+    type: line
+    speaker: partner
+    text: で、母さんが、何か食べられないものはあるかって。何を作るか、もう悩んでるよ。
+    source: authored
+    hints:
+      ja: お母さんは、あなたが食べられないものを知りたいそうです。料理を考えています。
+      note: 「食べられないもの」＝きらいなもの、アレルギーのあるもの。「悩む」＝どうしたらいいか、たくさん考える。
+      en: So, Mum wants to know if there's anything you can't eat. She's already agonising over what to make.
+    teach: { words: [悩む] }
+    next: food
+
+  food:
+    type: choice
+    text: 嫌いなものも、アレルギーも、特にない。
+    source: authored
+    hints:
+      ja: 何でも食べられると答えましょう。お礼も伝えるといいです。
+      note: 「特に」＝とりわけ。「特にない」＝これと言うものはない。
+      en: I don't dislike anything in particular, and I've no allergies.
+    teach: { words: [嫌い, アレルギー, 特に] }
+    options:
+      - text: 特にないよ。何でも食べられるって伝えて。
+        en: Nothing in particular. Tell her I can eat anything.
+        next: h_food_ok
+      - text: ありがとう。苦手なものはないから、気を遣わないでって伝えて。
+        en: Thank you. There's nothing I don't like, so tell her not to go to any trouble.
+        next: h_food_ok
+      - text: じゃあ、お寿司がいいな！
+        en: Then sushi would be great!
+        next: food_again
+        etiquette:
+          ja: 初めて家に行く時に、食べたい料理（特にお寿司のような高いもの）をお願いすると、相手の負担になることがあります。お礼を言って、何でも食べられると伝えるのが無難です（アレルギーがあれば、はっきり伝えましょう）。
+          en: On a first visit, asking for a particular dish (especially something expensive like sushi) can put pressure on the host. Thanking them and saying you eat anything is the safe reply (do mention a real allergy, though).
+
+  food_again:
+    type: choice
+    text: 「お寿司か（笑）。母さん、本気で考えちゃうから、それはやめとこ」と返ってきた。もう一回。
+    source: authored
+    hints:
+      ja: お母さんが大変になります。何でも食べられると答えましょう。
+      note: 「本気で」＝冗談ではなく。「やめとこ」＝やめておこう。
+      en: '"Sushi, huh (lol). Mum''ll take that seriously, so let''s not." comes back. Once more.'
+    options:
+      - text: ごめん、冗談。特にないよ。何でも食べられるって伝えて。
+        en: Sorry, just joking. Nothing in particular. Tell her I can eat anything.
+        next: h_food_ok
+      - text: そうだよね。苦手なものはないから、気を遣わないでって伝えて。
+        en: You're right. There's nothing I don't like, so tell her not to go to any trouble.
+        next: h_food_ok
+
+  h_food_ok:
+    type: line
+    speaker: partner
+    text: 了解、伝えとく。母さん、たぶん作りすぎるから、お腹空かせてきて（笑）
+    source: authored
+    hints:
+      ja: お母さんは料理をたくさん作るはずです。お腹をすかせて来てください、と言っています。
+      note: 「伝えとく」＝伝えておく。「作りすぎる」＝必要より多く作る。「お腹（を）空かせる」＝お腹がすいた状態にする。
+      en: Got it, I'll pass it on. Mum'll probably make way too much, so come hungry (lol).
+    teach: { words: [伝える, お腹] }
+    next: br_wagashi
+
+  br_wagashi:
+    type: branch
+    if: { flag: temiyage, equals: wagashi }
+    then: t_wagashi
+    else: br_fruit
+
+  br_fruit:
+    type: branch
+    if: { flag: temiyage, equals: fruit }
+    then: t_fruit
+    else: br_local
+
+  br_local:
+    type: branch
+    if: { flag: temiyage, equals: local }
+    then: t_local
+    else: t_none
+
+  t_wagashi:
+    type: line
+    text: 手土産は、デパートのどら焼きに決めてある。ご両親、喜んでくれるといいな。
+    source: authored
+    hints:
+      ja: お土産は、もう決めました。デパートのどら焼きです。
+      note: 「決めてある」＝もう決めた（その状態が続いている）。「〜といいな」＝そうなってほしい。
+      en: "I've already decided on the gift: dorayaki from the department store. I hope his parents like them."
+    teach: { words: [どら焼き] }
+    next: decided
+
+  t_fruit:
+    type: line
+    text: 手土産は、果物のゼリーに決めてある。ご両親、喜んでくれるといいな。
+    source: authored
+    hints:
+      ja: お土産は、もう決めました。果物のゼリーです。
+      note: 「決めてある」＝もう決めた（その状態が続いている）。「〜といいな」＝そうなってほしい。
+      en: "I've already decided on the gift: fruit jellies. I hope his parents like them."
+    teach: { words: [果物] }
+    next: decided
+
+  t_local:
+    type: line
+    text: 手土産は、駅前のパン屋さんの焼き菓子に決めてある。ご両親、喜んでくれるといいな。
+    source: authored
+    hints:
+      ja: お土産は、もう決めました。駅前のパン屋さんのお菓子です。
+      note: 「決めてある」＝もう決めた（その状態が続いている）。「焼き菓子」＝焼いて作るお菓子。
+      en: "I've already decided on the gift: baked sweets from the bakery by the station. I hope his parents like them."
+    teach: { words: [焼き菓子] }
+    next: decided
+
+  t_none:
+    type: line
+    text: 手土産も、もう決めてある。ご両親、喜んでくれるといいな。
+    source: authored
+    hints:
+      ja: お土産は、もう決めました。
+      note: 「決めてある」＝もう決めた（その状態が続いている）。「〜といいな」＝そうなってほしい。
+      en: I've already decided on the gift too. I hope his parents like it.
+    next: decided
+
+  decided:
+    type: line
+    text: カレンダーの十三日に、「ハルトの実家　十一時　改札」と書いた。来週の土曜日、ハルトのご両親に会うことになった。二月も、もう一週間が過ぎた。
+    source: authored
+    hints:
+      ja: カレンダーに、土曜日の予定を書きました。ハルトの両親に会うことが決まりました。
+      note: 「〜ことになった」＝そう決まった。「過ぎる」＝時間がたつ。
+      en: On the 13th on my calendar I write "Haruto's parents, 11:00, gates". Next Saturday I'm meeting Haruto's parents. A week of February has already gone by.
+    teach: { words: [カレンダー, 過ぎる], grammar: [g-koto-ni-natte-iru] }
+    next: h_night
+
+  h_night:
+    type: line
+    speaker: partner
+    text: じゃ、おやすみ。土曜、よろしくな。俺もちょっと緊張してるけど。
+    source: authored
+    hints:
+      ja: ハルトはおやすみと言いました。ハルトも少し緊張しています。
+      note: 「よろしく」＝よろしくお願いします（くだけた言い方）。「緊張」＝心配で、体や心が固くなること。
+      en: Well, night. See you Saturday. I'm a bit nervous too, though.
+    teach: { words: [緊張] }
+    next: night
+
+  # Both are fine.
+  night:
+    type: choice
+    text: ハルトも緊張しているんだ。なんだか、少しほっとした。
+    source: authored
+    hints:
+      ja: おやすみと返しましょう。
+      note: 「ほっとする」＝心配がなくなって、安心する。
+      en: So Haruto's nervous too. Somehow that's a bit of a relief.
+    teach: { words: [ほっと] }
+    options:
+      - text: おやすみ。こちらこそ、よろしくね。
+        en: Night. Likewise, see you then.
+        next: close
+      - text: おやすみ。二人で緊張しよう（笑）。
+        en: Night. Let's be nervous together (lol).
+        next: close
+
+  close:
+    type: line
+    text: いつもの犬のスタンプが来た。電気を消しても、なかなか眠れない。来週の土曜日。ドキドキするけど、きっと大丈夫。
+    source: authored
+    hints:
+      ja: ハルトからスタンプが来ました。寝ようとしても、すぐには眠れません。でも、きっと大丈夫だと思っています。
+      note: 「なかなか〜ない」＝簡単には〜ない。「ドキドキする」＝心臓が速くなる（緊張や楽しみで）。「きっと」＝たぶん、強く思う。
+      en: His usual dog sticker arrives. Even after I switch off the light, I can't get to sleep. Next Saturday. My heart's racing, but it'll be fine, I'm sure.
+    teach: { words: [スタンプ, なかなか, 眠れる] }
+    next: done
+
+  done:
+    type: end
