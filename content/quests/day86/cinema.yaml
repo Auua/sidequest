@@ -1,0 +1,383 @@
+# Day 86, 夕方 at the 映画館 (Tuesday 23 February 2027, 天皇誕生日, a national holiday; all profiles; D T). Story ruling 3:
+#   f-m: a film date with ハルト; other profiles: with 中村さん (a film both wanted to see). The base text is the 中村さん
+#   version; `when: { player: female, partner: male }` variants swap in ハルト (speaker partner, casual speech). One shared
+#   cast and node graph, so every target is taught in every profile.
+# Canon before today: day 86 昼 she booked まるや for the farewell party (day86-booking). f-m: いつもの駅の改札 is their
+#   meeting place (canon, days 1–14). 中村さん speaks polite です／ます to the player (days 67–82).
+# New canon: the cinema is in the shopping mall by the bus terminal, fifteen minutes by bus from the town station; they met
+#   at 四時 at the station's bus stop and took the bus. The film they both wanted, the animated 『ほしぞら郵便局』
+#   (子ども向け, dubbed), was sold out at every showing (holiday: families); they hadn't booked online. They chose, typed:
+#   『最後の目撃者』 (a 大人向け mystery, subtitled, 十六時四十五分, few seats left) or 『雨の日の約束』 (a drama,
+#   十六時五十分) — flag `day86_film` = mystery | drama. Tickets from the 券売機 (一般 二千円 each; each paid her / his own
+#   by IC card); two seats side by side, the back row on the aisle or near the front (not tracked). Phone switched off or
+#   on silent in the bag (checking the time on it during the film was the slip). They came out a little before 七時; it was
+#   pouring and neither had an umbrella (day86-taxi follows).
+# Flow: arrive → board (document: today's showtimes) → full (満席; 子ども向け) → muke_note → pick (typed: ミステリーにしよう／
+#   しましょう → film_mystery; ドラマ → film_drama, both set day86_film) → machine (document: the 券売機's steps) →
+#   staff → seats (choice, both fine) → seated → notice (document: 上映中のお願い) → phone (choice; etiquette: keep it
+#   on to check the time → phone_again with the two remaining) → film → after (向け review) → outside → done.
+# Grammar: new target g-muke (vault "N向け (jollekin suunnattu)"): full (子ども向けのアニメ), muke_note, film_mystery
+#   (大人向けのミステリー), after.
+# Etiquette point: in a cinema the light of a phone screen bothers the people around you, so you switch it off or keep it
+#   in your bag on silent; most cinemas ask this before the film (hedged).
+# Speech: 中村さん polite (です／ます, 〜ですね); ハルト casual male (俺, 〜な, 〜だろ); the 映画館のスタッフ polite service
+#   Japanese; the player polite to 中村さん, casual to ハルト (both registers accepted in the typed answer).
+# Typed answers in full forms (the engine strips fillers and a final ね／よ).
+# Relationships: partner +1 (f-m) on the seats choice; none for 中村さん. Reads: none. Flags set: `day86_film` (mystery | drama).
+id: day86-cinema
+title: 夕方・祝日の映画館
+review: unreviewed
+start: arrive
+readings:
+  四時: よじ
+  十四時十分: じゅうよじじゅっぷん
+  十六時半: じゅうろくじはん
+  十八時五十分: じゅうはちじごじゅっぷん
+  十六時四十五分: じゅうろくじよんじゅうごふん
+  十六時五十分: じゅうろくじごじゅっぷん
+  十九時十分: じゅうくじじゅっぷん
+  十五分: じゅうごふん
+  二月二十三日: にがつにじゅうさんにち
+  二千円: にせんえん
+  二枚: にまい
+  二人: ふたり
+  七時: しちじ
+  天皇誕生日: てんのうたんじょうび
+  家族連れ: かぞくづれ
+  吹き替え: ふきかえ
+  目撃者: もくげきしゃ
+  券売機: けんばいき
+  映画館: えいがかん
+  天気予報: てんきよほう
+  一般: いっぱん
+  ほしぞら郵便局: ほしぞらゆうびんきょく
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  ずつ: 2006560                       # 二千円ずつ: "apiece, each"
+  予告: { id: 1542990, sense: 2 }      # 予告が終わって: "trailer (for a film)"
+  埋まる: { id: 1584340, sense: 4 }    # 席が埋まっている: "to be filled (seats)"
+nodes:
+  arrive:
+    type: line
+    text: 火曜日の夕方。今日は天皇誕生日で、会社は休みだ。四時に駅前のバス停で中村さんと待ち合わせて、バスで十五分ほどのショッピングモールに来た。前から二人で見たかったアニメ映画が、先週から始まったのだ。モールの中の映画館は、祝日なので、とても混んでいる。
+    source: authored
+    hints:
+      ja: 今日は祝日で、休みです。中村さんと、ショッピングモールの映画館に来ました。人がたくさんいます。
+      note: 「祝日」＝国が決めた休みの日。「待ち合わせる」＝時間と場所を決めて会う。「混む」＝人がたくさんいる。
+      en: Tuesday evening. Today is the Emperor's Birthday, so work is off. I met Nakamura-san at four at the bus stop in front of the station, and we took the bus fifteen minutes to the shopping mall. The animated film we've both wanted to see started last week. The cinema in the mall is packed, as it's a holiday.
+    teach: { words: [祝日, 映画館, 混む] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 火曜日の夕方。今日は天皇誕生日で、会社は休みだ。四時にいつもの駅でハルトと待ち合わせて、バスで十五分ほどのショッピングモールに来た。前から二人で見たかったアニメ映画が、先週から始まったのだ。今日は映画デート。モールの中の映画館は、祝日なので、とても混んでいる。
+        hints:
+          ja: 今日は祝日で、休みです。ハルトと、ショッピングモールの映画館に来ました。デートです。人がたくさんいます。
+          note: 「祝日」＝国が決めた休みの日。「待ち合わせる」＝時間と場所を決めて会う。「混む」＝人がたくさんいる。
+          en: Tuesday evening. Today is the Emperor's Birthday, so work is off. I met Haruto at four at our usual station, and we took the bus fifteen minutes to the shopping mall. The animated film we've both wanted to see started last week. It's a film date. The cinema in the mall is packed, as it's a holiday.
+        teach: { words: [祝日, 映画館, 混む] }
+    next: board
+
+  board:
+    type: line
+    style: document
+    text: |-
+      【本日の上映】二月二十三日（火・祝）
+      『ほしぞら郵便局』（アニメ・吹き替え）
+      　十四時十分　満席
+      　十六時半　満席
+      　十八時五十分　満席
+      『最後の目撃者』（ミステリー・字幕）
+      　十六時四十五分　残りわずか
+      　十九時十分
+      『雨の日の約束』（ドラマ）
+      　十六時五十分
+    source: authored
+    hints:
+      ja: 今日の映画の時間です。見たかったアニメは、どの時間も「満席」です。ほかの二つの映画は、まだ席があります。
+      note: 「上映」＝映画を見せること。「満席」＝席が全部うまっている。「吹き替え」＝外国の映画などを、日本語の声にしたもの。「字幕」＝画面に出る言葉。「残りわずか」＝あと少ししかない。
+      en: "Today's showings, 23 February (Tue, holiday). 'The Starry Sky Post Office' (animated, dubbed): 14:10 sold out; 16:30 sold out; 18:50 sold out. 'The Last Witness' (mystery, subtitled): 16:45 few seats left; 19:10. 'A Promise on a Rainy Day' (drama): 16:50."
+    teach: { words: [上映, 満席, 吹き替え, 字幕] }
+    next: full
+
+  full:
+    type: line
+    speaker: nakamura
+    text: えっ、全部満席……。子ども向けのアニメだから、祝日は家族連れでいっぱいなんですね。ネットで予約しておけばよかったですね。
+    source: authored
+    hints:
+      ja: アニメは、子どもが見るために作られた映画です。今日は休みなので、家族で来た人が多くて、席がありません。
+      note: 「子ども向け」＝子どものために作った。「家族連れ」＝家族と一緒に来た人たち。「〜ておけばよかった」＝しなかったことを、少し残念に思う。
+      en: What, all sold out... It's an animated film for children, so on a holiday it's full of families. We should have booked online.
+    teach: { words: [家族連れ], grammar: [g-muke] }
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: うわ、全部満席だって。子ども向けのアニメだから、祝日は家族連れでいっぱいなんだな。ネットで予約しとけばよかった。
+        hints:
+          ja: アニメは、子どもが見るために作られた映画です。今日は休みなので、家族で来た人が多くて、席がありません。
+          note: 「子ども向け」＝子どものために作った。「家族連れ」＝家族と一緒に来た人たち。「〜とけば」＝「〜ておけば」の話し言葉。
+          en: Wow, they're all sold out. It's an animated film for kids, so on a holiday it's full of families. Should've booked online.
+        teach: { words: [家族連れ], grammar: [g-muke] }
+    next: muke_note
+
+  muke_note:
+    type: line
+    text: 子ども向けの映画。子どもが見るために作った映画だ。でも、大人が見てもおもしろいと、評判がいい。二人で見たかったけど、今日はしかたがない。ほかの映画にしよう。
+    source: authored
+    hints:
+      ja: 子どものための映画ですが、大人にも人気があります。今日は見られないので、ほかの映画を選びます。
+      note: 「〜向け」＝〜のために作った。「評判がいい」＝みんながよく言っている。「しかたがない」＝ほかにできることがない。
+      en: A film for children. A film made for kids to watch. But people say it's good even for grown-ups. We wanted to see it together, but there's nothing for it today. We'll pick another film.
+    teach: { words: [評判], grammar: [g-muke] }
+    next: pick
+
+  # Two natural answers: the mystery (accept → film_mystery) or the drama (branch → film_drama); both registers accepted.
+  pick:
+    type: input
+    speaker: nakamura
+    text: ミステリーか、ドラマか……。{player}さん、どっちにしますか？
+    source: authored
+    hints:
+      ja: 「ミステリーにしましょう」か、「ドラマにしましょう」と言いましょう。どちらでもいいです。
+      note: 「〜にする」＝〜に決める。「〜にしましょう」＝いっしょに決める時の言い方。
+      en: The mystery or the drama... Which shall we go for?
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: ミステリーか、ドラマか……。{player}、どっちにする？
+        hints:
+          ja: 「ミステリーにしよう」か、「ドラマにしよう」と言いましょう。どちらでもいいです。
+          note: 「〜にする」＝〜に決める。「〜にしよう」＝いっしょに決める時の、くだけた言い方。
+          en: The mystery or the drama... Which one?
+    accept:
+      - prefix: ['', じゃあ、, うーん、]
+        core: [ミステリーにしましょう, ミステリーがいいな, ミステリーが見たいです, ミステリーが見たい, ミステリーを見たいです, ミステリーを見たい, ミステリーを見ましょう, ミステリーを見よう, ミステリーにしようか, ミステリーにしよっか, 最後の目撃者を見ましょう, 最後の目撃者を見よう, 最後の目撃者が見たいです, ミステリーにしよう, ミステリーにします, ミステリーにする, ミステリーがいいです, ミステリーがいい, ミステリーにしませんか, ミステリーはどうですか, ミステリーはどう, ミステリーかな, ミステリーにしようかな, ミステリーで, ミステリーでいいです, ミステリーでいい, ミステリー, 最後の目撃者にしましょう, 最後の目撃者にしよう, 最後の目撃者がいいです, 最後の目撃者がいい, 最後の目撃者]
+    next: film_mystery
+    branches:
+      - accept:
+          - prefix: ['', じゃあ、, うーん、]
+            core: [ドラマにしましょう, ドラマがいいな, ドラマが見たいです, ドラマが見たい, ドラマを見たいです, ドラマを見たい, ドラマを見ましょう, ドラマを見よう, ドラマにしようか, ドラマにしよっか, 雨の日の約束を見ましょう, 雨の日の約束を見よう, 雨の日の約束が見たいです, ドラマにしよう, ドラマにします, ドラマにする, ドラマがいいです, ドラマがいい, ドラマにしませんか, ドラマはどうですか, ドラマはどう, ドラマかな, ドラマにしようかな, ドラマで, ドラマでいいです, ドラマでいい, ドラマ, 雨の日の約束にしましょう, 雨の日の約束にしよう, 雨の日の約束がいいです, 雨の日の約束がいい, 雨の日の約束]
+        next: film_drama
+
+  film_mystery:
+    type: line
+    speaker: nakamura
+    text: いいですね。『最後の目撃者』は、大人向けのミステリーで、最後まで犯人が分からないらしいですよ。残りわずかだから、急ぎましょう。
+    source: authored
+    effects: { flags: { day86_film: mystery } }
+    hints:
+      ja: 大人のために作られたミステリー映画です。最後まで、悪い人がだれか分からないそうです。席が少ないので、早く買います。
+      note: 「大人向け」＝大人のために作った。「犯人」＝悪いことをした人。「〜らしい」＝〜と聞いた。
+      en: Good idea. 'The Last Witness' is a mystery for grown-ups; apparently you don't know who did it until the very end. There are only a few seats left, so let's hurry.
+    teach: { words: [犯人], grammar: [g-muke] }
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: いいね。『最後の目撃者』って、大人向けのミステリーで、最後まで犯人が分からないらしいぞ。残りわずかだから、急ごう。
+        hints:
+          ja: 大人のために作られたミステリー映画です。最後まで、悪い人がだれか分からないそうです。席が少ないので、早く買います。
+          note: 「大人向け」＝大人のために作った。「犯人」＝悪いことをした人。「〜ぞ」＝男性の、強く言う話し言葉。
+          en: Nice. 'The Last Witness' is a grown-up mystery; apparently you don't know who did it till the very end. Only a few seats left, let's hurry.
+        teach: { words: [犯人], grammar: [g-muke] }
+    next: machine
+
+  film_drama:
+    type: line
+    speaker: nakamura
+    text: いいですね。『雨の日の約束』、泣けるって評判なんですよ。ハンカチ、持ってきてよかった。
+    source: authored
+    effects: { flags: { day86_film: drama } }
+    hints:
+      ja: 中村さんは、ドラマがいいと言っています。みんなが「泣ける映画だ」と言っているそうです。
+      note: 「泣ける」＝思わず泣いてしまうほど、心が動く。「〜てよかった」＝〜して、うれしい。
+      en: Good idea. People say 'A Promise on a Rainy Day' is a real tear-jerker. Glad I brought a hanky.
+    teach: { words: [泣ける] }
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: いいね。『雨の日の約束』、泣けるって評判なんだよな。……俺、泣いたらごめん。
+        hints:
+          ja: ハルトは、ドラマがいいと言っています。みんなが「泣ける映画だ」と言っているそうです。自分も泣くかもしれない、と笑っています。
+          note: 「泣ける」＝思わず泣いてしまうほど、心が動く。「〜たらごめん」＝もし〜しても、許して。
+          en: Nice. Everyone says 'A Promise on a Rainy Day' is a real tear-jerker... Sorry in advance if I cry.
+        teach: { words: [泣ける] }
+    next: machine
+
+  machine:
+    type: line
+    style: document
+    text: |-
+      【券売機】
+      一、作品と時間を選んでください
+      二、枚数を選んでください（一般　二千円）
+      三、座席を選んでください
+      四、お支払い（現金・クレジットカード・交通系ＩＣ）
+    source: authored
+    hints:
+      ja: チケットを買う機械です。映画と時間、人数、席を選んで、お金を払います。
+      note: 「券売機」＝チケットを買う機械。「作品」＝映画のこと。「枚数」＝何枚か。「座席」＝座るところ。「一般」＝大人のふつうの値段。
+      en: "Ticket machine. 1. Choose the film and time. 2. Choose the number of tickets (General: ¥2,000). 3. Choose your seats. 4. Payment (cash, credit card, transit IC card)."
+    teach: { words: [券売機, 作品, 座席] }
+    next: staff
+
+  staff:
+    type: line
+    speaker: cinema-staff
+    text: お次のお客様、こちらの券売機へどうぞ。お席は、画面の青いところからお選びいただけます。
+    source: authored
+    hints:
+      ja: スタッフの人が、空いている機械に案内してくれました。青いところが、まだ空いている席です。
+      note: 「お次のお客様」＝次の人（ていねい）。「お選びいただけます」＝選ぶことができます（ていねい）。
+      en: Next customers, this machine, please. You can choose your seats from the blue squares on the screen.
+    teach: { words: [画面] }
+    next: seats
+
+  # Both fine; the f-m partner +1 is on either pick.
+  seats:
+    type: choice
+    text: 真ん中の席は、もうほとんど埋まっている。空いている二人並びの席は、いちばん後ろの通路側か、前から三列目だ。
+    source: authored
+    hints:
+      ja: 真ん中は人がいっぱいです。二人で並んで座れるのは、後ろの通路のそばか、前のほうです。
+      note: 「埋まる」＝人やものでいっぱいになる。「通路」＝人が歩くところ。「列」＝席の横の並び。
+      en: The middle seats are almost all taken. The free pairs side by side are in the back row on the aisle, or the third row from the front.
+    teach: { words: [埋まる, 通路, 列] }
+    options:
+      - text: 後ろの通路側にしましょうか。全体がよく見えますし。
+        en: Shall we go for the back row on the aisle? You can see the whole screen.
+        next: seated
+      - text: 前から三列目はどうですか？ 大きく見えますよ。
+        en: How about the third row from the front? It'll look really big.
+        next: seated
+    variants:
+      - when: { player: female, partner: male }
+        options:
+          - text: 後ろの通路側にしよう。全体がよく見えるし。
+            en: Let's go for the back row on the aisle. You can see the whole screen.
+            next: seated
+            effects: { relationships: { partner: 1 } }
+          - text: 前から三列目はどう？ 大きく見えるよ。
+            en: How about the third row from the front? It'll look really big.
+            next: seated
+            effects: { relationships: { partner: 1 } }
+
+  seated:
+    type: line
+    speaker: nakamura
+    text: そうしましょう。……はい、二枚、取れました。二千円ずつですね。私、交通系ＩＣで払います。
+    source: authored
+    hints:
+      ja: 中村さんが席を決めました。一人二千円です。それぞれ、自分の分を払います。
+      note: 「〜ずつ」＝一人に同じだけ。「交通系ＩＣ」＝電車やバスに乗る時に使うカード。
+      en: Let's do that. ...There, two tickets. Two thousand yen each. I'll pay with my transit card.
+    teach: { words: [ずつ] }
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: よし、そこにしよう。……はい、二枚取れた。二千円ずつな。俺、交通系ＩＣで払うわ。
+        hints:
+          ja: ハルトが席を決めました。一人二千円です。それぞれ、自分の分を払います。
+          note: 「〜ずつ」＝一人に同じだけ。「交通系ＩＣ」＝電車やバスに乗る時に使うカード。「〜わ」＝男性も使う、軽い言い方。
+          en: Right, that's the one. ...There, two tickets. Two thousand each. I'll pay with my transit card.
+        teach: { words: [ずつ] }
+    next: notice
+
+  notice:
+    type: line
+    style: document
+    text: |-
+      【上映中のお願い】
+      ・携帯電話の電源はお切りください。
+      ・上映中の撮影・録音は禁止されています。
+      ・前の座席を、足でけらないでください。
+    source: authored
+    hints:
+      ja: 映画が始まる前に、画面にお願いが出ました。スマホは切ります。写真や録音はだめです。前の席をけってはいけません。
+      note: 「上映中」＝映画をやっている間。「電源を切る」＝スイッチを消す。「撮影」＝写真やビデオをとること。「禁止」＝してはいけない。
+      en: "Please note during the film: switch off your mobile phone. Filming and recording during the film are prohibited. Please don't kick the seat in front."
+    teach: { words: [電源, 撮影, 禁止] }
+    next: phone
+
+  phone:
+    type: choice
+    text: 予告が終わって、館内が暗くなった。スマホ、どうしよう。
+    source: authored
+    hints:
+      ja: もうすぐ映画が始まります。スマホをどうするか、決めましょう。
+      note: 「予告」＝これから始まる映画を、少し見せるもの。「館内」＝建物の中。
+      en: The trailers have finished and the lights have gone down. What shall I do with my phone?
+    teach: { words: [予告] }
+    options:
+      - text: （電源を切って、かばんに入れる）
+        en: (Switch it off and put it in my bag)
+        next: film
+      - text: （マナーモードにして、かばんの奥にしまう）
+        en: (Put it on silent and tuck it deep in my bag)
+        next: film
+      - text: （時間が分かるように、ひざの上に置いておく）
+        en: (Keep it on my lap so I can check the time)
+        next: phone_again
+        etiquette:
+          ja: 暗い映画館では、スマホの画面の光がとても目立って、まわりの人の迷惑になることがあります。多くの映画館では、上映中は電源を切るか、かばんにしまうようにお願いしています。
+          en: In a dark cinema the light of a phone screen stands out and can bother the people around you. Most cinemas ask you to switch phones off, or keep them put away, during the film.
+
+  phone_again:
+    type: choice
+    text: 画面をちらっと見ただけで、隣の人がこっちを見た。……暗いと、スマホの光はすごく目立つ。
+    source: authored
+    hints:
+      ja: スマホの光で、隣の人が気にしました。スマホをしまいましょう。
+      note: 「ちらっと」＝少しだけ、短い間。「目立つ」＝よく見えて、気がつく。
+      en: I only glanced at the screen, and the person next to me looked over. ...In the dark, a phone's light really stands out.
+    options:
+      - text: （電源を切って、かばんに入れる）
+        en: (Switch it off and put it in my bag)
+        next: film
+      - text: （マナーモードにして、かばんの奥にしまう）
+        en: (Put it on silent and tuck it deep in my bag)
+        next: film
+
+  film:
+    type: line
+    text: 映画が始まった。二時間、あっという間だった。明かりがついても、しばらく二人とも立てなかった。
+    source: authored
+    hints:
+      ja: 映画はとてもおもしろくて、二時間がすぐに終わりました。終わったあとも、少し座ったままでした。
+      note: 「あっという間」＝とても短く感じる時間。「明かりがつく」＝電気がついて明るくなる。「しばらく」＝少しの間。
+      en: The film begins. Two hours pass in no time. Even when the lights come up, neither of us can get up for a while.
+    teach: { words: [あっという間, しばらく] }
+    next: after
+
+  after:
+    type: line
+    speaker: nakamura
+    text: おもしろかったですね！ アニメは見られなかったけど、今日はこれでよかったです。『ほしぞら郵便局』は、平日に、また来ましょうよ。子ども向けでも、大人が泣けるって聞きましたし。
+    source: authored
+    hints:
+      ja: 中村さんは、映画を楽しみました。アニメは、人が少ない平日に、また見に来たいそうです。
+      note: 「平日」＝土曜日、日曜日、祝日ではない日。「子ども向けでも」＝子どものための映画だけど。
+      en: That was great! We didn't get to see the animated one, but this was good for today. Let's come back for 'The Starry Sky Post Office' on a weekday. I hear it makes grown-ups cry, even though it's made for kids.
+    teach: { words: [平日], grammar: [g-muke] }
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: おもしろかったな！ アニメは見られなかったけど、今日はこれでよかった。『ほしぞら郵便局』は、平日の夜にまた来ようぜ。子ども向けでも、大人が泣けるらしいし。
+        hints:
+          ja: ハルトは、映画を楽しみました。アニメは、人が少ない平日に、また二人で見に来たいそうです。
+          note: 「平日」＝土曜日、日曜日、祝日ではない日。「子ども向けでも」＝子どものための映画だけど。「〜ぜ」＝男性の、くだけた誘い方。
+          en: That was great! We missed the animated one, but this was good for today. Let's come back for 'The Starry Sky Post Office' some weekday evening. Apparently it makes grown-ups cry, even though it's for kids.
+        teach: { words: [平日], grammar: [g-muke] }
+    next: outside
+
+  outside:
+    type: line
+    text: 映画館を出ると、七時少し前。モールの出口のガラスの向こうで、雨がザーザー降っている。天気予報では、夜遅くからのはずだったのに。……傘、持ってきていない。
+    source: authored
+    hints:
+      ja: 外は、強い雨です。予報より早く降り始めました。傘がありません。
+      note: 「ザーザー」＝雨が強く降る音。「天気予報」＝明日や今日の天気を前に知らせること。「〜はずだったのに」＝そうなると思っていたけど、違った。
+      en: When we come out of the cinema it's just before seven. Beyond the glass doors of the mall the rain is pouring down. The forecast said it wouldn't start till late tonight. ...And I haven't brought an umbrella.
+    teach: { words: [天気予報, 傘] }
+    next: done
+
+  done:
+    type: end
