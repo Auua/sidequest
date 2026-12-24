@@ -104,7 +104,7 @@ describe('day93-chirashi-shopping playthrough', () => {
     expect(text(fm, 'staff_sorry')).toContain('仕入れるようにしている')
     expect(text(fm, 'habit')).toContain('二本')
     expect(text(fm, 'basket')).toContain('一パック')
-    expect(text(fm, 'basket')).toContain('一袋')
+    expect(text(fm, 'basket')).toContain('一本')
     expect(text(fm, 'basket')).toContain('一本')
     expect(text(fm, 'receipt')).toContain('1,756円')
   })

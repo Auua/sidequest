@@ -15,3 +15,7 @@ No Gemini in Build 14: the controller does the language review and records it wi
 - Pins: 年度末 2012740, 締め切り 1594590/1, 請求書 1381330/1, 予定表 1639030, 報告書 1515690, 色紙 1357760 (しきし, not いろがみ), 寄せ書き 1778260, 内緒 1458510/1, 真ん中 1604350, うるっと 2868923/1 (merged by readings:; kuromoji split it into 得る + っと). Readings: 水／金 → すい／きん (the mail's weekday abbreviations), 何て なんて, 何でも なんでも, 端 はし, 二人 ふたり.
 - Probe (real JMdict, 82 answers): deadline_q 43, intro_q 39; all as intended except two misses kept on purpose: 請求書かな (hesitant, not an answer) and じゅうにちです (wrong reading of 十日).
 - validate warnings kept: the dates merged by readings: (三月一日, 三月十日, 三月十九日, 三月二十六日, 三月三十一日, 二月二十六日; read correctly), お待ち and 本当は (hint/text tokens without an entry), せる (causatives in hints, split by kuromoji).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

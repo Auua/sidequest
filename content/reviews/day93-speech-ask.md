@@ -13,3 +13,7 @@ No Gemini in Build 14: the controller does the language review and records it wi
 - Etiquette: a 送別の言葉 is prepared without asking the person (hedged); reply_again offers the two good replies.
 - Pins: 送別 1402850, 言葉 1264540/4, ぴったり 1010900/4, 隣 1555830/1, 構う 1279680/1, こもる 1593430/2. Readings: 打ち合わせ merged, 何の なんの, ちらし寿司 ちらしずし, 三分 さんぷん.
 - validate warnings kept: せる (causatives in hints/options, split by kuromoji).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

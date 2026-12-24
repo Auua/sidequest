@@ -16,3 +16,7 @@ No Gemini in Build 14: the controller does the language review and records it wi
 - Pins: 記入例 2870139, 所見 1343200, 人事 1367870/2 (HR), 取り組む 1326820/2, 姿勢 1307740/2, 課題 1195820/3, 素直 1397340/2, 指導係 authored gloss. Readings: 積極的／基本的 merged (kuromoji split 的), 的 てき (quoted alone it read まと), 〇〇 まるまる, 一人 ひとり, 取り組み with base 取り組む.
 - Probe (real JMdict, 123 answers): de_aru_q 42, renyou_q 40, teki_q 41, all as intended. Not credited on purpose: です／であります／であった forms, the unchanged 取って sentence, ます forms in renyou_q, bare 積極的, 基本的／具体的 answers. Known gap: こと typed as kanji 事 is not credited.
 - validate warnings kept: 一年目, 三か月, 予約一覧, 指導担当者, 指導係 (merged by readings:, read correctly; 指導係 has a gloss), ①②③ (section marks), 書ける (potential, no own entry).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

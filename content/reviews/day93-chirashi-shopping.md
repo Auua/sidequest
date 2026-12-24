@@ -15,3 +15,8 @@ No Gemini in Build 14: the controller does the language review and records it wi
 - Pins: 錦糸卵 2828199, 絹さや 1258800, すし酢 2848842, 水煮 1371590, 品出し 2741890/1, 空っぽ 1245380, 仕入れる 1305310/1, 解凍 1199150/1, ゆでる 1571470/1, 余る 1543910/1.
 - Probe (real JMdict, 81 answers): ask_ebi 41, use_q 40, all as intended. Not credited on purpose: エビ alone, エビをください, casual エビはもうないの (to a 店員), 料理です／使います (no "what for"), ちらし寿司 alone, ちらし寿司を作るためにです, ちらし寿司を作りたいです.
 - validate warnings kept: 十個入り, 一パック (merged by readings:), 買える (potential), お待ち, the receipt's digits, N (in a hint note), せる.
+
+## Claude review (2026-12-24)
+
+- `basket`: fresh レンコン (一本) instead of レンコン水煮, because day 94 peels and soaks raw lotus root; teach word 水煮 → レンコン; receipt and canon updated.
+Set `review: ai-checked`.
