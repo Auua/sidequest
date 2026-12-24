@@ -14,3 +14,7 @@ No Gemini in Build 14: the controller does the language review and records it wi
 - Canon used: day 87 (母 makes ちらし寿司 every 3 Mar; 父's かにかま; female: 母 puts the dolls away on the 4th; male: 健太さん's photo of さくらちゃん's dolls). Day 93's shopping is written in parallel: the ingredient list is the brief's generic one and **she uses えび** (the recipe allows かにかま); the controller should check this against day93-chirashi-shopping.
 - Pins: 予約 sense 3 (setting a timer), あおぐ 1609000 (扇ぐ), 具 sense 2 (ingredients), しみる sense 1, 絹さや 1258800, れんこん 1559220 (merged; not 漣痕), しゃもじ 1324170; 錦糸卵 glossed.
 - Warnings kept (commented in the YAML): 三合, 回しかける, 意外と, ピーッ, 七時半.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

@@ -14,3 +14,7 @@ No Gemini in Build 14: the controller does the language review and records it wi
 - Flags read: hina_doll (bought → mine_doll; looked／unset → mine_shelf). Flags set: none. sato +1 on thanks (both options).
 - Pins: さわる 1357980 (触る, not 障る), 蛤 1478350 (written in kanji: kana はまぐり splits), おいとま 2016850 (merged), お吸い物 1228390, 一組 1576230; 桃の節句, お内裏様, おひな様, 三人官女 glossed.
 - Warnings kept (commented in the YAML): 七時半, 桃の節句, 三人官女, 思い出せる, せる, N／B.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

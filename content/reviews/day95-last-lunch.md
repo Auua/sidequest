@@ -15,3 +15,7 @@ No Gemini in Build 14: the controller does the language review and records it wi
 - Flags read: tanaka_knows (yes → tanaka_whisper; f-m only in practice). Flags set: none.
 - Pins: たくらむ 1218140 (企む), かむ sense 3 (fumble one's words), 裏 sense 2, ふり sense 3, いよいよ sense 2, 主役 sense 2, 会計 sense 2; 送別会 merged; 啓蟄 glossed.
 - Warnings kept (commented in the YAML): 本当は, 啓蟄.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

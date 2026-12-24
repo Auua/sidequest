@@ -16,3 +16,7 @@ No Gemini in Build 14: the controller does the language review and records it wi
 - Flags: none read or set (the message is a profile variant: f-m ハルト, others 中村さん).
 - Pins: 過言 1196080 sense 1, 一行 1576020 (いちぎょう), 番 sense 2, 自然 sense 3, 迷う sense 2, はさむ sense 2. Readings: お祈り (merged, the card shows お祈り).
 - Warnings kept: 予約システム, 一年目, 二分半, 十一時半 (merged readings); せる (causative in させていただきます／聞かせて); 書ける (potential); ハルト (f-m variant).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
