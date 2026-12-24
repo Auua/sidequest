@@ -13,3 +13,7 @@ No Gemini in Build 15: the controller does the language review and records it wi
 - Choices for the reviewer: 母 using とのことです in a casual LINE (ruling 4 asks for it; the note says family use it when relaying a message properly); 書いてる accepted for 書いてある (colloquial).
 - New canon: 父 put the parents' invitation away; 母 and 父 attend; 拓也さん works in 名古屋, kind; おばあちゃん finds phone photos hard to see (so the printed photos).
 - Pins: いとこ (gloss "cousin"; JMdict splits by gender), 行 (gloss, noun only, reading いき), 二重線 (gloss), 囲む 1155980/1, 表 1489340/2 (reading おもて). 何 read なん (何て書こう).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

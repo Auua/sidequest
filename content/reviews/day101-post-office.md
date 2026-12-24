@@ -11,3 +11,7 @@ No Gemini in Build 15: the controller does the language review and records it wi
 - Facts chosen: 定形郵便 up to 50 g is 110 yen (current tariff); ten L-size photos + a letter + envelope ≈ 38 g; ordinary mail posted Wednesday evening arrives Friday (no Saturday delivery since 2021, so Friday is plausible).
 - Typed nodes probed with the real JMdict: 59/59. window_q 20 (送りたい／出したい／お願いします with この封筒・これ・手紙・はがき objects, のですが; misses: はい, こんにちは, 切手をください, 封筒). hagaki_q 21 (お願いします family → clerk_contents; 自分でポストに入れます family → post_self; misses: はい, 大丈夫です and いいです (ambiguous), ポスト). clerk_contents 18 (写真と手紙／手紙と写真, 十枚／10枚, 米寿の・家族の, 入ってます; misses: はい, 手紙です, お金です, 写真, 本です).
 - Pins: 量る 1600650/1, 定形 1598250/2 ("standard-size mail"), 折れる 1385920/2, 写真在中 (gloss). Readings: 表 おもて, 何 なん, 重さ, 念のため, numbers.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
