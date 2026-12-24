@@ -14,3 +14,7 @@ No Gemini in Build 12: the controller does the language review and records it wi
 - New canon: the player's summer-2026 sprained ankle (整形外科), used by day78-receipts; 田中先輩 went to the dentist last year.
 - Pins: 真っ青 sense 2 (pale), 超える sense 2 (exceed), 迎える sense 4 (reach a time), 引き出し noun "drawer", ひく → 引く sense 6. Card note: ひそひそ話 shows the JMdict kana ヒソヒソばなし (the readings override does not change it).
 - Probe (real JMdict): tell_q 40 answers: 29 natural correct answers accepted (with/without はい／中村さんによると／西村さんの話では, 今週の, 金曜 for 金曜日, 発表がある, らしいです, 誰／だれ, kana); 9 wrong ones rejected (はい, 異動です, 月曜日, 田中先輩が異動する, past 発表されました, no hearsay ending…). Casual 〜そうだ／〜んだって to 田中先輩 are not accepted on purpose (the player speaks です／ます to her throughout).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

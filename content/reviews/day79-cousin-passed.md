@@ -12,3 +12,7 @@ No Gemini in Build 12: the controller does the language review and records it wi
 - Etiquette: asking whether it was his first-choice school (just congratulate; hedged).
 - Pins: 当たる → 1448810 sense 4 (prediction right), 代わる sense 3 (handing the phone over), スタンプ sense 2 (as day 16); 受験番号, 大人っぽく, 手を合わせ merged via readings.
 - Probe (real JMdict): msg_q 40 answers: 30 congratulations accepted (with or without 陽太くん／ようたくん／陽太君, 合格／中学合格, ございます, a praise or wish after it, 合格したんだね。おめでとう), 10 non-congratulations rejected (すごい, よかった, 中学でも頑張ってね alone, 残念だったね…); 合格おめでと (dropped う) is not matched.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

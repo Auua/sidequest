@@ -12,3 +12,7 @@ No Gemini in Build 12: the controller does the language review and records it wi
 - Etiquette: a blunt "why did you…" review comment (say where and how to change it; hedged).
 - Pins: 一覧 sense 2 (as day 64), どんどん sense 2, 本番 sense 5 (production environment), ちゃんと sense 2; 出しっぱなし／開けっぱなし merged via readings with base 出しっ放し／開けっ放し; 電話番号 merged. 消し忘れる has no JMdict entry, so it is not taught.
 - Probe (real JMdict): ask_q 43 answers: 33 natural requests accepted (ここ／この部分／接続のところ × 書き直す／直す／修正 × てください／てもらえますか／ていただけますか／ほしい, をお願いします, kana, 下さい／頂けますか, the fix itself 接続を閉じる（処理を追加する）), 10 wrong ones rejected (すみません, はい, ログを消してください (the other issue), 書き直します, 直しました, なぜですか…). 書きなおす (mixed okurigana) is not matched.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

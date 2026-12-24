@@ -14,3 +14,7 @@ No Gemini in Build 12: the controller does the language review and records it wi
 - Etiquette: asking a neighbour how much she spent on doctors (health and money; hedged). sort_q's wrong option is a knowledge slip (sort_fix, no etiquette).
 - Pins: 医療費控除 (authored gloss, not in JMdict), 細かい (authored gloss: JMdict has no "detailed" sense).
 - Probe (real JMdict): sum_q 42 answers: 22 correct forms accepted (kanji, digits, full-width, 38,000円, kana, 3万8千円 mixed, with 全部で／合計（で）／です／fillers); 20 wrong ones rejected (other totals, single amounts, 三十八万円, ぐらい／約 hedges, わかりません). 三万八千円ぐらい is rejected on purpose: the sum is exact.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
