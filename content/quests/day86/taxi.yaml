@@ -1,0 +1,431 @@
+# Day 86, 夜, the taxi home in the rain (Tuesday 23 February 2027, 天皇誕生日; all profiles; T C). Story ruling 3:
+#   straight after day86-cinema. f-m with ハルト (speaker partner, casual), other profiles with 中村さん (polite); the base
+#   text is the 中村さん version, `when: { player: female, partner: male }` variants swap in ハルト.
+# Canon before today: day86-cinema (the mall's cinema fifteen minutes by bus from the town station; out a little before
+#   七時; pouring rain, no umbrella; flag `day86_film` = mystery | drama).
+# New canon: the rain came hours earlier than forecast (forecast: from late at night). At the mall's bus stop a long queue
+#   and a notice: buses badly delayed by the heavy rain, next bus time unknown (バスが来そうもない). Umbrellas sold out at
+#   the mall's konbini on one path; on another they waited ten more minutes. About fifteen minutes in the taxi queue. Her
+#   flat is nearer, so the taxi goes to グリーンハイツ first and the companion rides on home. The driver (taxi-driver):
+#   rain won't stop tonight (やみそうにない), the holiday and the rain mean long queues and slow roads. On the meter at
+#   グリーンハイツ: 千八百円. 中村さん took the player's 千円 (ありがたく); ハルト refused it (今度コーヒーおごって).
+#   Opening the rear door herself was the slip (the driver opens it).
+# Flow: exit → bus_notice (document) → no_bus (そうもない) → decide (choice, all fine: taxi now | wait → waited | umbrella
+#   → no_umbrella) → rank → door (choice; etiquette: pulling the door open → door_again) → who_first → dest (typed:
+#   グリーンハイツまでお願いします) → driver_ok (そうにない) → reply (choice, both fine) → driver_road → film_talk
+#   (branch on day86_film = mystery → talk_mystery, else → talk_film) → stop (choice, both fine) → fare → pay (choice,
+#   both fine) → thanks → getoff → close → done.
+# Grammar: new target g-sou-mo-nai (vault "Vそうもない・そうにない (tuskin)"): no_bus, waited, driver_ok, close.
+# Etiquette point: in Japan the taxi's rear door usually opens and closes automatically, worked by the driver; pulling it
+#   yourself can strain the mechanism (hedged).
+# Speech: 中村さん polite; ハルト casual male; the 運転手 polite service Japanese, a little chatty; the player polite to the
+#   driver and 中村さん, casual to ハルト.
+# Typed answers in full forms (the engine strips fillers and a final ね／よ).
+# Relationships: partner +1 (f-m) on pay. Reads: `day86_film` (mystery → talk_mystery; drama or unset → talk_film).
+#   Flags set: none.
+id: day86-taxi
+title: 夜・雨のタクシー
+review: unreviewed
+start: exit
+readings:
+  七時: しちじ
+  十分: じゅっぷん
+  十五分: じゅうごふん
+  千円: せんえん
+  千八百円: せんはっぴゃくえん
+  天気予報: てんきよほう
+  大雨: おおあめ
+  運転手: うんてんしゅ
+  足元: あしもと
+  目撃者: もくげきしゃ
+  一人: ひとり
+  二人: ふたり
+  日本: にほん
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  ふり: { id: 1361130, sense: 3 }   # 目撃者のふり: "pretence"
+  番: { id: 2022640, sense: 2 }      # わたしたちの番: "(one's) turn"
+  ひく: { id: 1169250, sense: 6 }   # 風邪ひくなよ (f-m only): "to catch (a cold)"
+nodes:
+  exit:
+    type: line
+    text: 夜七時。モールの前のバス停には、長い列ができている。雨は、さっきよりもっと強くなった。二人とも、傘を持っていない。
+    source: authored
+    hints:
+      ja: バスを待つ人が、たくさん並んでいます。雨がとても強いです。傘がありません。
+      note: 「列ができる」＝人が並んで、長くなる。「さっき」＝少し前。
+      en: Seven in the evening. There's a long queue at the bus stop in front of the mall. The rain is even heavier than before. Neither of us has an umbrella.
+    teach: { words: [バス停] }
+    next: bus_notice
+
+  bus_notice:
+    type: line
+    style: document
+    text: |-
+      【お知らせ】
+      大雨のため、バスが大幅に遅れています。
+      次のバスの到着時刻は、分かりません。
+      ご迷惑をおかけして、申し訳ありません。
+    source: authored
+    hints:
+      ja: 強い雨で、バスがとても遅れています。次のバスがいつ来るか、分かりません。
+      note: 「大雨」＝強い、たくさんの雨。「大幅に」＝とても大きく。「到着」＝着くこと。「時刻」＝時間。
+      en: "Notice: Because of heavy rain, buses are running very late. We don't know when the next bus will arrive. We apologise for the inconvenience."
+    teach: { words: [大雨, 大幅, 到着, 時刻] }
+    next: no_bus
+
+  no_bus:
+    type: line
+    speaker: nakamura
+    text: これじゃ、バスは来そうもないですね……。前の人たち、もう三十分も待っているそうですよ。
+    source: authored
+    hints:
+      ja: 中村さんは、バスはたぶん来ないだろうと思っています。前に並んでいる人は、三十分待っているそうです。
+      note: 「来そうもない」＝来る様子がまったくない。たぶん来ない。「〜も待つ」＝そんなに長く待つ。
+      en: At this rate the bus isn't going to come... Apparently the people at the front have been waiting thirty minutes already.
+    teach: { grammar: [g-sou-mo-nai] }
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: これじゃ、バスは来そうもないな……。前の人、もう三十分も待ってるって。
+        hints:
+          ja: ハルトは、バスはたぶん来ないだろうと思っています。前に並んでいる人は、三十分待っているそうです。
+          note: 「来そうもない」＝来る様子がまったくない。たぶん来ない。「〜って」＝〜と言っている（話し言葉）。
+          en: At this rate the bus isn't going to come... The people at the front have been waiting thirty minutes already, they say.
+        teach: { grammar: [g-sou-mo-nai] }
+    next: decide
+
+  # All three are fine; each path ends at the taxi rank.
+  decide:
+    type: choice
+    text: どうしよう。
+    source: authored
+    hints:
+      ja: タクシーに乗るか、もう少し待つか、傘を買いに行くか、決めましょう。
+      note: 「どうしよう」＝どうしたらいいか、迷っている。
+      en: What shall we do?
+    options:
+      - text: タクシーにしましょうか。乗り場は、あそこですよね。
+        en: Shall we get a taxi? The rank's over there, isn't it?
+        next: rank
+      - text: もう少しだけ、待ってみませんか？
+        en: Shall we wait just a little longer?
+        next: waited
+      - text: モールのコンビニで、傘を買ってきます。
+        en: I'll go and buy umbrellas at the mall's convenience store.
+        next: no_umbrella
+    variants:
+      - when: { player: female, partner: male }
+        options:
+          - text: タクシーにしようか。乗り場、あそこだよね。
+            en: Shall we get a taxi? The rank's over there, right?
+            next: rank
+          - text: もう少しだけ、待ってみない？
+            en: Shall we wait just a little longer?
+            next: waited
+          - text: モールのコンビニで、傘買ってくる。
+            en: I'll go and buy umbrellas at the mall's convenience store.
+            next: no_umbrella
+
+  waited:
+    type: line
+    text: 十分待った。バスは来ない。列はもっと長くなった。……これは、今夜はバスに乗れそうにない。タクシー乗り場へ行こう。
+    source: authored
+    hints:
+      ja: 十分待ちましたが、バスは来ません。たぶん乗れないので、タクシーにします。
+      note: 「乗れそうにない」＝乗ることができる様子がない。
+      en: We wait ten minutes. No bus. The queue's even longer. ...There's no way we're getting on a bus tonight. Let's go to the taxi rank.
+    teach: { grammar: [g-sou-mo-nai] }
+    next: rank
+
+  no_umbrella:
+    type: line
+    text: コンビニのかさ立ての前に、「ビニール傘　売り切れ」の紙。同じことを考えた人が、たくさんいたらしい。しかたがない、タクシー乗り場へ行こう。
+    source: authored
+    hints:
+      ja: コンビニの傘は、もう全部売れてしまいました。タクシーにします。
+      note: 「売り切れ」＝全部売れて、もうない。「ビニール傘」＝安い、透明な傘。
+      en: 'In front of the convenience store''s umbrella stand there''s a sign: "Plastic umbrellas — sold out." Plenty of people had the same idea, it seems. Nothing for it; let''s go to the taxi rank.'
+    teach: { words: [売り切れ] }
+    next: rank
+
+  rank:
+    type: line
+    text: タクシー乗り場にも、十人ぐらい並んでいる。でも、タクシーは次々に来る。十五分ほどで、わたしたちの番になった。
+    source: authored
+    hints:
+      ja: タクシーを待つ人も並んでいますが、タクシーはどんどん来ます。十五分ぐらいで、乗れる番になりました。
+      note: 「乗り場」＝乗り物に乗るところ。「次々に」＝一つのあとに、また一つ、と続いて。「番」＝順番。
+      en: There are about ten people queuing at the taxi rank too. But the taxis keep coming one after another. In about fifteen minutes it's our turn.
+    teach: { words: [乗り場, 次々, 番] }
+    next: door
+
+  door:
+    type: choice
+    text: タクシーが、目の前に止まった。
+    source: authored
+    hints:
+      ja: タクシーが来ました。乗りましょう。
+      note: 「目の前」＝すぐ前。
+      en: A taxi pulls up right in front of us.
+    options:
+      - text: （ドアが開くのを待つ）
+        en: (Wait for the door to open)
+        next: who_first
+      - text: （ドアが開いてから、頭に気をつけて乗る）
+        en: (Once the door opens, mind my head and get in)
+        next: who_first
+      - text: （急いで、自分で後ろのドアを引いて開ける）
+        en: (Quickly pull the rear door open myself)
+        next: door_again
+        etiquette:
+          ja: 日本のタクシーの後ろのドアは、たいてい運転手さんが開け閉めする自動ドアです。自分で引いて開けると、ドアの仕組みに無理な力がかかることがあります。開くのを待って乗るのがふつうです。
+          en: In Japan a taxi's rear door is usually automatic, opened and closed by the driver. Pulling it yourself can strain the mechanism; people usually wait for it to open.
+
+  door_again:
+    type: choice
+    text: 手をかけたとたん、ドアが勝手に動いた。運転手さんが「ドアは自動で開きますので」と笑っている。……そうだった。
+    source: authored
+    hints:
+      ja: ドアは運転手さんが自動で開けてくれます。待ってから乗りましょう。
+      note: 「勝手に」＝自分で何もしないのに。「自動」＝機械が自分で動くこと。
+      en: 'The moment I put my hand on it, the door moves by itself. The driver laughs: "The door opens automatically." ...Right, of course.'
+    options:
+      - text: （手を離して、ドアが開くのを待つ）
+        en: (Let go and wait for the door to open)
+        next: who_first
+      - text: （「すみません」と言って、開いてから乗る）
+        en: (Say sorry, and get in once it's open)
+        next: who_first
+
+  who_first:
+    type: line
+    speaker: nakamura
+    text: "{player}さんの家のほうが近いから、先に{player}さんのところへ行ってもらいましょう。私は、そのまま乗っていきます。"
+    source: authored
+    hints:
+      ja: あなたの家のほうが近いので、先にあなたの家に行きます。中村さんは、そのあと自分の家まで乗ります。
+      note: 「先に」＝ほかより前に。「そのまま」＝降りないで、続けて。
+      en: Your place is nearer, so let's have them go to yours first. I'll stay on after that.
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: "{player}の家のほうが近いから、先にそっち行ってもらおう。俺は、そのまま乗ってくから。"
+        hints:
+          ja: あなたの家のほうが近いので、先にあなたの家に行きます。ハルトは、そのあと自分の家まで乗ります。
+          note: 「先に」＝ほかより前に。「そっち」＝そちら（話し言葉）。「乗ってく」＝「乗っていく」の話し言葉。
+          en: Your place is nearer, so let's go there first. I'll just stay on after.
+    next: dest
+
+  dest:
+    type: input
+    speaker: taxi-driver
+    text: どちらまで行かれますか？
+    source: authored
+    hints:
+      ja: 「グリーンハイツまでお願いします」
+      note: 「どちらまで」＝どこまで（ていねい）。「行かれる」＝「行く」の尊敬語。行き先の名前に「まで、お願いします」をつけます。
+      en: Where to?
+    accept:
+      - prefix: ['', 先に, 駅の近くの, 先に駅の近くの]
+        core: [グリーンハイツまでお願いします, グリーンハイツまでお願いいたします, グリーンハイツまでよろしくお願いします, グリーンハイツまでお願い, グリーンハイツへお願いします, グリーンハイツへ行ってください, グリーンハイツまで行ってもらえませんか, グリーンハイツまで行っていただけませんか, グリーンハイツまでいいですか, グリーンハイツまでお願いできますか, グリーンハイツまで行ってください, グリーンハイツまで行ってもらえますか, グリーンハイツまで行っていただけますか, グリーンハイツにお願いします, グリーンハイツに行ってください, グリーンハイツまで, グリーンハイツです, グリーンハイツというアパートまでお願いします, グリーンハイツというアパートです, グリーンハイツというアパートまで]
+    next: driver_ok
+
+  driver_ok:
+    type: line
+    speaker: taxi-driver
+    text: グリーンハイツですね、駅の近くの。かしこまりました。……それにしても、すごい雨ですね。この様子だと、今夜は、やみそうにないですね。
+    source: authored
+    hints:
+      ja: 運転手さんは、行き先が分かりました。雨は、今夜はたぶんやまないだろうと言っています。
+      note: 「かしこまりました」＝分かりました（とてもていねい）。「この様子だと」＝今の様子を見ると。「やみそうにない」＝やむ様子がない。
+      en: Green Heights, near the station. Certainly. ...My, what rain. The way it looks, it won't let up tonight.
+    teach: { words: [様子], grammar: [g-sou-mo-nai] }
+    next: reply
+
+  # Both fine.
+  reply:
+    type: choice
+    text: 運転手さんに答えよう。
+    source: authored
+    hints:
+      ja: 雨のことを、運転手さんに話しましょう。
+      note: 「予報」＝天気予報。「〜はずだった」＝そうなると思っていた。
+      en: I'll answer the driver.
+    options:
+      - text: 本当ですね。予報では、夜遅くからのはずだったんですけど。
+        en: It really is. The forecast said it'd start late at night.
+        next: driver_road
+      - text: そうですね。傘を持ってこなかったので、助かりました。
+        en: Yes. We didn't bring umbrellas, so this is a real help.
+        next: driver_road
+
+  driver_road:
+    type: line
+    speaker: taxi-driver
+    text: 今日は祝日で、この雨でしょう。どこの乗り場も、お客さんが並んでいましてね。道も混んでいますから、少し時間がかかるかもしれません。
+    source: authored
+    hints:
+      ja: 休みの日で雨なので、タクシーに乗りたい人がたくさんいます。道も車が多いので、少し遅くなるかもしれません。
+      note: 「〜でしょう」＝ここでは「〜ですよね」。「〜ていましてね」＝話を続ける、少し親しい言い方。
+      en: It's a holiday, and then this rain. There are customers queuing at every rank. The roads are busy too, so it may take a little while.
+    next: film_talk
+
+  film_talk:
+    type: branch
+    if: { flag: day86_film, equals: mystery }
+    then: talk_mystery
+    else: talk_film
+
+  talk_mystery:
+    type: line
+    speaker: nakamura
+    text: ワイパーの音を聞きながら、ずっと考えていたんですけど……。犯人、最初から目撃者のふりをしていたんですね。全然気がつきませんでした。
+    source: authored
+    hints:
+      ja: 中村さんは、映画の犯人のことを話しています。犯人は、見ていた人のふりをしていました。
+      note: 「〜ふりをする」＝本当は違うのに、そう見せる。「気がつく」＝分かる。
+      en: I've been thinking it over, listening to the wipers... The culprit was pretending to be a witness from the start. I never noticed at all.
+    teach: { words: [ワイパー, ふり] }
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: ワイパーの音聞きながら、ずっと考えてたんだけど……。犯人、最初から目撃者のふりしてたんだな。全然気がつかなかった。
+        hints:
+          ja: ハルトは、映画の犯人のことを話しています。犯人は、見ていた人のふりをしていました。
+          note: 「〜ふりをする」＝本当は違うのに、そう見せる。「気がつく」＝分かる。
+          en: I've been thinking it over, listening to the wipers... The culprit was pretending to be a witness from the start. I never noticed.
+        teach: { words: [ワイパー, ふり] }
+    next: stop
+
+  talk_film:
+    type: line
+    speaker: nakamura
+    text: ワイパーの音を聞いていると、さっきの映画を思い出しますね。雨のシーン、本当にきれいでした。今日は、誘ってくれてありがとうございました。
+    source: authored
+    hints:
+      ja: 中村さんは、映画の雨の場面を思い出しています。今日、一緒に映画に来られてうれしかったそうです。
+      note: 「思い出す」＝前のことを、また頭に浮かべる。「シーン」＝映画の場面。「誘う」＝一緒にしようと言う。
+      en: Listening to the wipers reminds me of the film. The rain scenes were really beautiful. Thanks for asking me along today.
+    teach: { words: [ワイパー, 思い出す, 誘う] }
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: ワイパーの音聞いてると、さっきの映画思い出すな。雨のシーン、すごくきれいだった。……今日、一緒に見られてよかった。
+        hints:
+          ja: ハルトは、映画の雨の場面を思い出しています。今日、一緒に映画に来られてうれしかったそうです。
+          note: 「思い出す」＝前のことを、また頭に浮かべる。「シーン」＝映画の場面。「見られて」＝見ることができて。
+          en: Listening to the wipers reminds me of the film. The rain scenes were so beautiful. ...I'm glad we got to see it together today.
+        teach: { words: [ワイパー, 思い出す] }
+    next: stop
+
+  # Both fine.
+  stop:
+    type: choice
+    text: 二十分ほどで、グリーンハイツが見えてきた。「お客さん、どのあたりで止めましょうか？」
+    source: authored
+    hints:
+      ja: どこでタクシーを止めてほしいか、運転手さんに言いましょう。
+      note: 「どのあたり」＝どのへん。「止める」＝車を動かないようにする。
+      en: After about twenty minutes Green Heights comes into view. "Where would you like me to stop?"
+    options:
+      - text: 入り口の前で、お願いします。
+        en: In front of the entrance, please.
+        next: fare
+      - text: あの白い建物の前で、大丈夫です。
+        en: In front of that white building is fine.
+        next: fare
+
+  fare:
+    type: line
+    text: メーターは、千八百円。財布を出すと、中村さんが「ここは私がまとめて払いますから」と言った。
+    source: authored
+    hints:
+      ja: タクシー代は千八百円です。中村さんが、あとで全部払うと言っています。
+      note: 「メーター」＝タクシーの料金を出す機械。「まとめて」＝一つにして、全部。
+      en: The meter says ¥1,800. When I take out my purse, Nakamura-san says, "I'll pay for it all together."
+    teach: { words: [メーター, まとめる] }
+    variants:
+      - when: { player: female, partner: male }
+        text: メーターは、千八百円。財布を出すと、ハルトが「いいよ、俺がまとめて払うから」と言った。
+        hints:
+          ja: タクシー代は千八百円です。ハルトが、あとで全部払うと言っています。
+          note: 「メーター」＝タクシーの料金を出す機械。「まとめて」＝一つにして、全部。
+          en: The meter says ¥1,800. When I take out my purse, Haruto says, "It's fine, I'll pay for it all together."
+        teach: { words: [メーター, まとめる] }
+    next: pay
+
+  # Both fine; the f-m partner +1 is on either.
+  pay:
+    type: choice
+    text: でも、わたしの分もある。
+    source: authored
+    hints:
+      ja: 自分が乗った分のお金を、渡しましょう。
+      note: 「〜の分」＝〜が使った、〜のための部分。
+      en: But part of it is mine.
+    options:
+      - text: （千円を出して）少ないですけど、これ、わたしの分です。
+        en: (Hold out ¥1,000) It's not much, but this is my share.
+        next: thanks
+      - text: （千円を出して）半分、払わせてください。
+        en: (Hold out ¥1,000) Please let me pay half.
+        next: thanks
+    variants:
+      - when: { player: female, partner: male }
+        options:
+          - text: （千円を出して）少ないけど、これ、わたしの分。
+            en: (Hold out ¥1,000) It's not much, but this is my share.
+            next: thanks
+            effects: { relationships: { partner: 1 } }
+          - text: （千円を出して）半分、払わせて。
+            en: (Hold out ¥1,000) Let me pay half.
+            next: thanks
+            effects: { relationships: { partner: 1 } }
+
+  thanks:
+    type: line
+    speaker: nakamura
+    text: すみません、じゃあ、ありがたくいただきます。今日は、本当に楽しかったです。また明日、会社で。
+    source: authored
+    hints:
+      ja: 中村さんは、お金を受け取りました。今日はとても楽しかったそうです。明日、会社で会います。
+      note: 「ありがたく」＝感謝して。「いただく」＝もらう（ていねい）。
+      en: Sorry — well then, thank you, I'll take it. I really enjoyed today. See you at work tomorrow.
+    teach: { words: [ありがたい] }
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: いいって。……じゃあ、今度コーヒーおごって。それでいいだろ？ 今日は楽しかった。風邪ひくなよ。
+        hints:
+          ja: ハルトは、お金を受け取りませんでした。代わりに、今度コーヒーを買ってほしいそうです。
+          note: 「おごる」＝ほかの人の分も、お金を払う。「〜なよ」＝〜しないで（男性の、くだけた言い方）。
+          en: It's fine. ...Then buy me a coffee next time. Deal? Today was fun. Don't catch a cold.
+        teach: { words: [おごる] }
+    next: getoff
+
+  getoff:
+    type: line
+    speaker: taxi-driver
+    text: ありがとうございました。足元が濡れていますので、お気をつけください。お忘れ物のないように。
+    source: authored
+    hints:
+      ja: 運転手さんは、地面がぬれているので気をつけて、忘れ物をしないで、と言っています。
+      note: 「足元」＝足の下のところ。「濡れる」＝水がついている。「お忘れ物」＝忘れたもの（ていねい）。
+      en: Thank you very much. It's wet underfoot, so please be careful. Make sure you haven't left anything.
+    teach: { words: [足元, 濡れる, 忘れ物] }
+    next: close
+
+  close:
+    type: line
+    text: 入り口まで走って、振り返った。赤いテールランプが、雨の中を遠くなっていく。雨は、まだまだやみそうもない。
+    source: authored
+    hints:
+      ja: 入り口まで走って、うしろを見ました。タクシーが遠くへ行きます。雨は、まだ止まらないようです。
+      note: 「振り返る」＝うしろを見る。「テールランプ」＝車のうしろの赤いライト。「まだまだ」＝まだ長く。
+      en: I run to the entrance and look back. The red tail lights grow smaller in the rain. The rain shows no sign of stopping yet.
+    teach: { words: [振り返る], grammar: [g-sou-mo-nai] }
+    next: done
+
+  done:
+    type: end
