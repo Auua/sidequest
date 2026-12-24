@@ -1,0 +1,238 @@
+# Day 103, 夜 at the town station (Friday 12 March 2027), all profiles (D; story ruling 6; the day's news: 春のダイヤ改正
+#   from Sat 13 Mar, some morning trains every five minutes). Coming home after 田中先輩's last day, she sees a poster at
+#   the 改札: from tomorrow, 七時〜九時 trains every five minutes (until now every eight); daytime and evening unchanged,
+#   every fifteen minutes. Stopping dead in front of the gate to read it is the slip (people behind her); stepping aside
+#   or asking the 駅員 is fine. The 駅員 hands out pocket timetables (時刻表は駅ごとに違います). Her usual weekday train,
+#   八時十二分 上り, goes; the nearest is 八時十分. Typed: which train she takes from Monday (八時十分; 八時五分 branches to a
+#   short "an earlier one is fine"; 八時十五分 branches to "too close to nine" and back). Spring changes everything.
+# Canon before today: day 40 (she commutes by train with a 定期券 from the town station; 九時 start); day 103 last day
+#   (田中先輩 left by taxi at 六時). New canon: her weekday train was the 八時十二分 上り (中央駅方面); from Mon 15 Mar she
+#   takes the 八時十分. The station's line: 朝のラッシュ 七時〜九時 every five minutes from 13 Mar (before: eight); 昼・夜
+#   every fifteen minutes (unchanged).
+# Flow: open → poster (document) → where (choice; etiquette: 改札の前で立ち止まる → where_slip → where_again) → ekiin
+#   (駅ごとに) → table (document) → think → which_q (typed; branches early_ok, late_hmm) → plan → ekiin_bye (五分ごとに) →
+#   close → done.
+# Grammar: g-goto-ni (new; vault "～ごとに (joka, kunkin)"): poster 五分ごとに／八分ごと／十五分ごと, ekiin 駅ごとに,
+#   ekiin_bye 五分ごとに.
+# Speech: the 駅員 polite (です／ます, お〜ください); the player's thoughts plain.
+# Etiquette point: stopping right in front of the ticket gates at a busy time blocks people behind; step out of the flow
+#   first (hedged).
+# Reads: none. Flags set: none.
+id: day103-timetable
+title: 夜・春のダイヤ改正
+review: ai-checked
+# validate warnings kept: the merged clock times (八時十分, 八時十分の …), 八時台 and 三月十三日 (readings: merges, read
+#   right); 8／10／5／15 (digit accepts listed on purpose before 分の); 一本 (merged, authored gloss); お気, 乗れる, 通れる and
+#   the causative せる in hints (split by kuromoji; furigana right).
+start: open
+readings:
+  八時十二分: はちじじゅうにふん
+  八時十分: はちじじゅっぷん
+  八時五分: はちじごふん
+  八時十五分: はちじじゅうごふん
+  八時十二分の: はちじじゅうにふんの   # kuromoji makes 分の one token; merged so it reads ふん／ぷん
+  八時十分の: はちじじゅっぷんの
+  八時五分の: はちじごふんの
+  八時十五分の: はちじじゅうごふんの
+  三月十三日: さんがつじゅうさんにち
+  八時台: はちじだい
+  八分: はっぷん
+  八時五十五分: はちじごじゅうごふん
+  上り: のぼり
+  時刻表: じこくひょう
+  一本: いっぽん
+senses:
+  ダイヤ: { id: 2855660 }              # ダイヤ改正: "(railway) schedule"
+  上り: { id: 1352510, sense: 2 }     # 上り（中央駅方面）: "up-train"
+  一本: { gloss: "one (train, bus): counted with 本" }
+  改札: { id: 1200840, sense: 2 }     # "ticket gate"
+nodes:
+  open:
+    type: line
+    text: 田中先輩を見送ったあと、電車で町に帰ってきた。改札を出ると、壁に大きなポスターが貼ってあった。
+    source: authored
+    hints:
+      ja: 駅に着いて、改札を出ました。壁に、大きなお知らせがあります。
+      note: 「見送る」＝出かける人を、その場所で見ながら送る。「改札」＝駅で切符や定期券を通すところ。
+      en: After seeing Tanaka-senpai off, I came back to town by train. Coming out of the ticket gates, I see a big poster on the wall.
+    teach: { words: [見送る, 改札, 壁] }
+    next: poster
+
+  poster:
+    type: line
+    style: document
+    text: 春のダイヤ改正のお知らせ　三月十三日（土）から、時刻表が変わります。朝のラッシュ（七時〜九時）は、五分ごとに運転します（今までは八分ごと）。昼と夜は、今までと同じ十五分ごとです。
+    source: authored
+    hints:
+      ja: 明日から、電車の時間が変わります。朝は、電車が五分に一本来ます。昼と夜は、変わりません。
+      note: 「ダイヤ改正」＝電車の時刻表を新しくすること。「〜ごとに」＝〜に一回（五分ごとに＝五分に一本）。「運転」＝電車を走らせること。
+      en: "Spring timetable change: from Saturday 13 March the timetable changes. In the morning rush (7–9) trains run every five minutes (until now every eight). Daytime and evening trains stay every fifteen minutes."
+    teach: { words: [ダイヤ, 改正, 時刻表, ラッシュ, 運転], grammar: [g-goto-ni] }
+    next: where
+
+  # The slip: stopping right in front of the gates. where_again offers the other two.
+  where:
+    type: choice
+    text: 金曜日の夜で、改札から人がどんどん出てくる。横で、駅員さんが何か配っている。ゆっくり読みたいけど……。
+    source: authored
+    hints:
+      ja: たくさんの人が改札から出てきます。どこで読むか、選びましょう。
+      note: 「どんどん」＝続けて、たくさん。「立ち止まる」＝歩いていて、止まる。「柱」＝建物を支える、太くて長いもの。
+      en: It's Friday night and people keep pouring out of the gates. Beside them, a station attendant is handing something out. I'd like to read it properly, but...
+    teach: { words: [駅員] }
+    options:
+      - text: 人の流れから離れて、柱の横で読む。
+        en: Step out of the flow of people and read it beside a pillar.
+        next: ekiin
+      - text: 駅員さんに、新しい時刻表があるか聞いてみる。
+        en: Ask the station attendant whether there's a new timetable.
+        next: ekiin
+      - text: 改札を出たところで、立ち止まって読む。
+        en: Stop right outside the gates and read it.
+        next: where_slip
+        etiquette:
+          ja: 人が多い時間に、改札のすぐ前で立ち止まると、後ろの人が通れなくなってしまいます。まず、人の流れから少し離れるのがいいでしょう。
+          en: Stopping right in front of the gates at a busy time blocks the people behind you. It's better to step out of the flow first.
+
+  where_slip:
+    type: line
+    speaker: 会社員
+    text: あっ……すみません、ちょっと通ります。
+    source: authored
+    hints:
+      ja: 後ろの人が、あなたにぶつかりそうになりました。
+      note: 「通ります」＝ここを通らせてください、という意味でよく使う言い方。
+      en: Oh... excuse me, coming through.
+    next: where_again
+
+  where_again:
+    type: choice
+    text: 後ろの人に、ぶつかりそうになった。……ここにいたら、邪魔だ。
+    source: authored
+    hints:
+      ja: 人の通るところから、離れましょう。
+      note: 「ぶつかる」＝人や物に強く当たる。「邪魔」＝ほかの人がしたいことの、さまたげになること。
+      en: I nearly bumped into the person behind me. ...I'm in the way here.
+    teach: { words: [ぶつかる, 邪魔] }
+    options:
+      - { text: 人の流れから離れて、柱の横で読む。, en: "Step out of the flow of people and read it beside a pillar.", next: ekiin }
+      - { text: 駅員さんに、新しい時刻表があるか聞いてみる。, en: "Ask the station attendant whether there's a new timetable.", next: ekiin }
+
+  ekiin:
+    type: line
+    speaker: 駅員
+    text: 新しい時刻表、こちらでお配りしています。時刻は駅ごとに違いますので、この駅のものをお持ちください。
+    source: authored
+    hints:
+      ja: 駅員さんが、新しい時刻表をくれます。駅によって時間が違うので、この駅の時刻表を持っていってください。
+      note: 「駅ごとに違う」＝一つ一つの駅で、それぞれ違う。「お配りしています」＝「配っています」の謙譲語。
+      en: We're handing out the new timetables here. The times are different at each station, so please take the one for this station.
+    teach: { words: [時刻], grammar: [g-goto-ni] }
+    next: table
+
+  table:
+    type: line
+    style: document
+    text: 平日・上り（中央駅方面）　八時台：八時ちょうどから五分ごと（八時、八時五分、八時十分、八時十五分……八時五十五分）
+    source: authored
+    hints:
+      ja: 平日の朝八時台の電車は、五分に一本です。〇分、五分、十分……と続きます。
+      note: 「平日」＝月曜日から金曜日。「上り」＝ここでは、大きな駅（中央駅）のほうへ行く電車。「方面」＝その方向。「八時台」＝八時から八時五十九分まで。
+      en: "Weekdays, up trains (towards Chuo Station), 8 o'clock hour: every five minutes from 8:00 (8:00, 8:05, 8:10, 8:15 ... 8:55)"
+    teach: { words: [平日, 上り, 方面], grammar: [g-goto-ni] }
+    next: think
+
+  think:
+    type: line
+    text: いつも乗っている八時十二分の電車は、もうない。いちばん近いのは、八時十分か八時十五分だ。会社には、九時までに着かなければならない。
+    source: authored
+    hints:
+      ja: いつもの電車の時間が、なくなりました。近い時間の電車を選びましょう。
+      note: 「いちばん近い」＝ここでは、時間がいちばん近い。「〜までに」＝その時間より前に。
+      en: The 8:12 train I always take is gone. The nearest ones are 8:10 and 8:15. I have to be at the office by nine.
+    next: which_q
+
+  which_q:
+    type: input
+    text: 月曜日からは、何時の電車に乗ろう？
+    source: authored
+    hints:
+      ja: 今までの電車より二分早い電車がいいです。「八時十分の電車に乗る」と答えましょう。
+      note: 「何時の電車」＝何時何分に出る電車。答えは「八時十分」「八時十分の電車にする」などと言えます。
+      en: Which train shall I take from Monday?
+    accept:
+      - prefix: ['', 月曜日からは、, 月曜日から、, これからは、, 二分早い, 二分早くなるけど、]
+        core: [八時十分, 八時十分です, 八時十分の電車, 八時十分の電車です, 八時十分の電車に乗る, 八時十分の電車に乗ります, 八時十分の電車に乗ろう, 八時十分のに乗る, 八時十分に乗る, 八時十分に乗ります, 八時十分にする, 八時十分にします, 八時十分の電車にする, 八時十分の電車にします, 八時十分のにする, 八時十分の電車がいい, 八時十分の電車がいいです, 八時十分がいい, 八時十分がいいです, 八時十分にしよう, 八時十分の電車にしよう, 八時十分のにしよう, 八時十分のにします, 八時十分に乗ろう, 八時十分にしようかな, 八時十分の電車にしようかな]
+      # 分の is one kuromoji token: the 八時十分の merge reads right in kana, but loses the digit forms, so the
+      # digit spellings before の are listed too.
+      - prefix: ['', 月曜日からは、, 月曜日から、]
+        core: [8時10分の電車, 8時10分の電車です, 8時10分の電車に乗る, 8時10分の電車に乗ります, 8時10分の電車にする, 8時10分の電車にします, 8時10分の電車にしよう, 8時10分のにする, 8時10分のに乗る]
+    next: plan
+    branches:
+      - accept:
+          - prefix: ['', 月曜日からは、, 月曜日から、, 少し早いけど、]
+            core: [8時5分の電車, 8時5分の電車に乗ります, 8時5分の電車にします, 八時五分, 八時五分の電車, 八時五分の電車に乗る, 八時五分の電車に乗ります, 八時五分に乗る, 八時五分に乗ります, 八時五分にする, 八時五分にします, 八時五分にしよう, 八時五分の電車にする, 八時五分の電車にします, 八時五分の電車にしよう]
+        next: early_ok
+      - accept:
+          - prefix: ['', 月曜日からは、, 月曜日から、]
+            core: [8時15分の電車, 8時15分の電車に乗ります, 8時15分の電車にします, 八時十五分, 八時十五分の電車, 八時十五分の電車に乗る, 八時十五分の電車に乗ります, 八時十五分に乗る, 八時十五分に乗ります, 八時十五分にする, 八時十五分にします, 八時十五分にしよう, 八時十五分の電車にする, 八時十五分の電車にします, 八時十五分の電車にしよう]
+        next: late_hmm
+
+  early_ok:
+    type: line
+    text: 八時五分なら、余裕を持って着ける。でも、毎朝七分早く起きるのは、ちょっとつらいかな。……いつもより二分早いだけの、八時十分にしよう。
+    source: authored
+    hints:
+      ja: 早い電車でもいいですが、結局、八時十分の電車にします。
+      note: 「余裕」＝時間などが十分にあって、あわてなくていいこと。「〜なら」＝もし〜だったら。
+      en: With the 8:05 I'd arrive with time to spare. But getting up seven minutes earlier every morning is a bit hard. ...I'll go for the 8:10, just two minutes earlier than usual.
+    teach: { words: [余裕] }
+    next: plan
+
+  late_hmm:
+    type: line
+    text: 八時十五分だと、会社に着くのが九時ぎりぎりになってしまう。電車が少し遅れたら、遅刻だ。……やっぱり、八時十分にしよう。
+    source: authored
+    hints:
+      ja: 遅い電車だと、九時に間に合わないかもしれません。八時十分の電車にします。
+      note: 「ぎりぎり」＝時間が、もう少しも残っていないこと。「遅刻」＝決まった時間に遅れること。
+      en: With the 8:15 I'd get to the office right at nine. If the train were even a little late, I'd be late. ...I'll take the 8:10 after all.
+    teach: { words: [ぎりぎり, 遅刻] }
+    next: plan
+
+  plan:
+    type: line
+    text: 時刻表の八時十分のところに、ペンで丸を付けた。二分早いだけだけど、なんだか新しい毎日が始まる気がする。
+    source: authored
+    hints:
+      ja: 八時十分の電車に決めて、時刻表に印を付けました。
+      note: 「丸を付ける」＝〇を書く。「なんだか」＝はっきりした理由はないけれど。「〜気がする」＝〜と感じる。
+      en: I circle 8:10 on the timetable with a pen. It's only two minutes earlier, but somehow it feels like a new daily life is starting.
+    teach: { words: [丸] }
+    next: ekiin_bye
+
+  ekiin_bye:
+    type: line
+    speaker: 駅員
+    text: 朝は五分ごとに来ますから、一本乗り遅れても、すぐ次が来ますよ。お気をつけてお帰りください。
+    source: authored
+    hints:
+      ja: 朝は電車がたくさん来るので、一つ乗れなくても大丈夫です、と駅員さんが言っています。
+      note: 「乗り遅れる」＝電車などの時間に遅れて、乗れない。「一本」＝電車一つ。「お〜ください」＝ていねいなお願い。
+      en: In the morning they come every five minutes, so even if you miss one, the next comes straight away. Have a safe trip home.
+    teach: { words: [乗り遅れる, 一本], grammar: [g-goto-ni] }
+    next: close
+
+  close:
+    type: line
+    text: 駅を出ると、夜の風が少し暖かかった。田中先輩は横浜へ、電車は新しい時刻表へ。春は、いろいろなことが変わる季節だ。
+    source: authored
+    hints:
+      ja: 外は暖かい夜です。春は、たくさんのことが新しくなります。
+      note: 「〜へ」＝〜のほうに（ここでは「変わっていく」が省かれています）。「季節」＝春、夏、秋、冬。
+      en: Outside the station, the night wind is a little warm. Tanaka-senpai off to Yokohama, the trains onto a new timetable. Spring is the season when all sorts of things change.
+    teach: { words: [季節] }
+    next: done
+
+  done:
+    type: end
