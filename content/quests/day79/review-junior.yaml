@@ -1,0 +1,311 @@
+# Day 79, 昼 at the office (Tuesday 16 February 2027; all profiles; C T). Story ruling 3: she reviews 鈴木さん's
+#   プルリク for the 予約一覧's 三十分 rows before 森課長's test (Wed 24 Feb). Two problems: a debug log left on that
+#   writes customers' names and phone numbers (ログが出しっぱなし) and a database connection opened and never closed
+#   (接続を開けっぱなし). She writes a kind comment (a blunt one is the slip), asks him to rewrite that part (typed),
+#   he keeps apologising (田中先輩: 謝ってばかりいないで), 田中先輩 tells of her own first-year mistake, he rethinks and
+#   rewrites it (考え直して、書き直します); at three she looks it over again and approves.
+# Canon before today: day 2 (she got 田中先輩's review on her own プルリク: comments, 再レビュー, 承認, マージ); day 9
+#   (鈴木さん joined; she is his 指導係); day 64 (she does the search box, he the list display and its tests); day 71
+#   (三十分 rows by him, the 当日キャンセル mark by her; he rewrote his tests); day 72 (the rows finished; his first mail);
+#   day 78 (the rumours; he said he'd focus on work).
+# Flow: open (見直す) → suzuki_ask (書き直した) → pr (document) → find1 (出しっぱなし) → comment (choice; etiquette: a blunt
+#   "why did you do this" comment → comment_again with the two others) → find2 (開けっぱなし) → ask_q (typed: ここを
+#   書き直してください) → suzuki_sorry → tanaka_bakari (謝ってばかりいないで) → tanaka_story (出しっぱなしにしたことが
+#   ある) → suzuki_rewrite (考え直して、書き直します) → later (見直した) → approve (choice, both fine) → suzuki_thanks
+#   (自分で見直します) → close → done.
+# Grammar:
+#   g-naosu (new; vault "Vます-vartalo＋直す (tehda uudelleen)"): open (見直す), suzuki_ask (書き直しました), suzuki_rewrite
+#     (考え直して、書き直します), later (書き直した、見直した), suzuki_thanks (見直します).
+#   g-ppanashi (new; vault "～っぱなし (huolimattomuus, unohdus)"): find1 (出しっぱなし), find2 (開けっぱなし), tanaka_story
+#     (出しっぱなしにして).
+#   Review: g-te-bakari-iru (tanaka_bakari 謝ってばかりいないで).
+# Registers: 鈴木さん polite to her; 田中先輩 casual; the player です／ます to 鈴木さん.
+# Etiquette point: in a code review, point at the code and say what to change, not "why did you do this?"; a blunt
+#   comment in writing can feel like blame (hedged).
+# Reads: none. Flags set: none.
+# New canon: the review is on Tue 16 Feb; the プルリク also logs customers' names and phone numbers in the debug log
+#   (removed); 田中先輩 once left a debug log on in production in her first year and filled the server's disk.
+id: day79-review-junior
+title: 昼・鈴木さんのプルリク
+review: ai-checked
+start: open
+readings:
+  鈴木: すずき
+  田中: たなか
+  森: もり
+  二月十六日: にがつじゅうろくにち
+  火曜日: かようび
+  三十分: さんじゅっぷん
+  三時: さんじ
+  一年目: いちねんめ
+  一覧: いちらん
+  森課長: もりかちょう
+  プルリク: ぷるりく
+  電話番号: でんわばんごう
+  開けっぱなし: { reading: あけっぱなし, base: 開けっ放し }
+  出しっぱなし: { reading: だしっぱなし, base: 出しっ放し }
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  一覧: { id: 1167180, sense: 2 }      # 予約一覧: "summary, list, table" (as day64-new-project)
+  どんどん: { id: 1009320, sense: 2 }  # 接続がどんどん増える: "rapidly, steadily"
+  本番: { id: 1523150, sense: 5 }      # 本番のサーバー: "production environment"
+  ちゃんと: { id: 1007720, sense: 2 }  # ちゃんと閉じる: "properly"
+nodes:
+  open:
+    type: line
+    text: 二月十六日、火曜日。来週は、森課長のテストだ。昼休みのあと、鈴木さんが作った予約一覧のコードを、もう一度見直すことにした。
+    source: authored
+    hints:
+      ja: 来週、お客さんの会社でテストがあります。その前に、鈴木さんのプログラムを、もう一回よく見ます。
+      note: 「見直す」＝もう一度よく見て、まちがいがないか確かめる。「〜ことにする」＝〜と決める。
+      en: Tuesday, the sixteenth of February. Next week is Section Chief Mori's test. After lunch I've decided to look over the booking-list code Suzuki-san wrote once more.
+    teach: { words: [見直す], grammar: [g-naosu] }
+    next: suzuki_ask
+
+  suzuki_ask:
+    type: line
+    speaker: suzuki
+    text: プルリク、出しました。三十分ごとの表示に合わせて、テストも全部書き直しました。よろしくお願いします！
+    source: authored
+    hints:
+      ja: 鈴木さんは、プログラムを見てもらうために出しました。テストも新しく書いたそうです。
+      note: 「プルリク」＝プルリクエスト。書いたコードを、ほかの人に見てもらうためのもの。「書き直す」＝もう一度、新しく書く。「〜に合わせて」＝〜と同じになるように。
+      en: I've opened the pull request. I rewrote all the tests too, to match the thirty-minute rows. Thank you in advance!
+    teach: { words: [プルリク, 書き直す], grammar: [g-naosu] }
+    next: pr
+
+  pr:
+    type: line
+    style: document
+    text: |-
+      プルリク：予約一覧を三十分ごとに表示する
+      ・予約を三十分ずつに分けて表示
+      ・テストを三十分ごとの表示に合わせて修正
+      ・確認のため、ログを追加
+    source: authored
+    hints:
+      ja: 鈴木さんのプルリクの説明です。三つのことをしました。最後の「ログ」が少し気になります。
+      note: 「修正」＝まちがいや足りないところを直すこと。「ログ」＝プログラムが動いた記録。「追加」＝あとから加えること。
+      en: "Pull request: show the booking list in thirty-minute rows / Split the bookings into thirty-minute slots / Updated the tests for the thirty-minute rows / Added logging for checking"
+    teach: { words: [修正, ログ, 追加] }
+    next: find1
+
+  find1:
+    type: line
+    text: 一つ目。確認用のログが、出しっぱなしになっている。お客様の名前や電話番号まで、全部ログに書かれている。
+    source: authored
+    hints:
+      ja: 確かめるためのログを、消さないで、そのままにしています。お客さんの情報が、ログに出ています。
+      note: 「〜っぱなし」＝〜したまま、元に戻していない（よくない様子）。「出しっぱなし」＝出したまま。「電話番号」＝電話をかける時の数字。
+      en: Number one. The logging he added for checking has been left on. Customers' names and even their phone numbers are all being written to the log.
+    teach: { words: [出しっぱなし, 電話番号], grammar: [g-ppanashi] }
+    next: comment
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  comment:
+    type: choice
+    text: プルリクに、コメントを書こう。
+    source: authored
+    hints:
+      ja: 何がよくないか、どうしてほしいかを、ていねいに書きましょう。
+      note: 「個人情報」＝名前や電話番号など、その人がわかる情報。「〜ておきましょう」＝前もって〜しよう。
+      en: I'll write a comment on the pull request.
+    options:
+      - text: 確認用のログが出しっぱなしになっています。お客様の個人情報なので、消しておきましょう。
+        en: The logging for checking has been left on. It's customers' personal information, so let's remove it.
+        next: find2
+      - text: ここのログ、もう必要ないと思います。名前と電話番号が出ているので、削除をお願いします。
+        en: I don't think this log is needed any more. Names and phone numbers are showing, so please delete it.
+        next: find2
+      - text: なぜ、お客様の個人情報をログに出したんですか？
+        en: Why did you write customers' personal information to the log?
+        next: comment_again
+        etiquette:
+          ja: コードレビューでは、「なぜ〜したんですか」と人に聞くより、コードのどこを、どう直すかを書くほうが伝わりやすいです。文字だけのコメントは、責めているように読まれることがあります。
+          en: In a code review, saying where the code is and how to change it usually comes across better than asking the person "why did you do this?". A comment in writing alone can read as blame.
+
+  # After the slip: only the two remaining options.
+  comment_again:
+    type: choice
+    text: ……これだと、鈴木さんを責めているみたいだ。書き直そう。
+    source: authored
+    hints:
+      ja: 鈴木さんが悲しくならないように、どこをどう直すかを書きましょう。
+      note: 「責める」＝人の悪いところを強く言う。「〜みたいだ」＝〜のように見える。
+      en: ...This sounds like I'm blaming Suzuki-san. I'll rewrite it.
+    teach: { words: [責める] }
+    options:
+      - text: 確認用のログが出しっぱなしになっています。お客様の個人情報なので、消しておきましょう。
+        en: The logging for checking has been left on. It's customers' personal information, so let's remove it.
+        next: find2
+      - text: ここのログ、もう必要ないと思います。名前と電話番号が出ているので、削除をお願いします。
+        en: I don't think this log is needed any more. Names and phone numbers are showing, so please delete it.
+        next: find2
+
+  find2:
+    type: line
+    text: 二つ目。データベースへの接続を開けっぱなしにしている。開いたあとで、閉じる処理がない。一覧を何回も開くと、接続がどんどん増えてしまう。
+    source: authored
+    hints:
+      ja: データベースにつないだあと、切っていません。このままだと、つなぎ方がどんどん多くなります。
+      note: 「接続」＝つなぐこと。「開けっぱなし」＝開けたまま、閉めていない。「処理」＝プログラムがする仕事。「どんどん」＝早く、たくさん。
+      en: Number two. He opens a connection to the database and leaves it open. There's no code to close it afterwards. Open the list enough times and the connections will just keep piling up.
+    teach: { words: [接続, 開けっぱなし, 処理, どんどん], grammar: [g-ppanashi] }
+    next: ask_q
+
+  # She asks him, at his desk, to rewrite that part: (ここ／この部分／接続のところ)を + 書き直す／直す／修正する as a
+  # request (てください／てもらえますか／ていただけますか／てほしい), or the fix itself (接続を閉じる（処理を追加する）
+#   ようにしてください). 書きなおす (mixed okurigana) is not matched.
+  ask_q:
+    type: input
+    text: 鈴木さんの席に行って、接続の部分を書き直してほしいと頼もう。
+    source: authored
+    hints:
+      ja: 「ここを、書き直してください」
+      note: 「書き直す」＝もう一度、新しく書く。「〜てもらえますか」＝ていねいなお願い。
+      en: I'll go to Suzuki-san's desk and ask him to rewrite the connection part.
+    accept:
+      - prefix: ['', 鈴木さん、, すみません、鈴木さん、, 鈴木さん、ここ、]
+        core:
+          - ここを書き直してください
+          - ここを書き直してもらえますか
+          - ここを書き直してもらえませんか
+          - ここを書き直していただけますか
+          - ここを書き直してほしいです
+          - ここを直してください
+          - ここを直してもらえますか
+          - ここを修正してください
+          - ここを修正してもらえますか
+          - この部分を書き直してください
+          - この部分を書き直してもらえますか
+          - この部分を直してください
+          - この部分を直してもらえますか
+          - 接続のところを書き直してください
+          - 接続のところを書き直してもらえますか
+          - 接続のところを直してください
+          - 接続の部分を書き直してください
+          - 接続の部分を書き直してもらえますか
+          - 接続の部分を直してください
+          - 書き直してください
+          - 書き直してもらえますか
+          - 書き直してもらえませんか
+          - 書き直していただけますか
+          - 直してください
+          - 直してもらえますか
+          - 修正してください
+          - 修正をお願いします
+          - 書き直しをお願いします
+          - ここの書き直しをお願いします
+          - ここ、書き直してください
+          - ここ、書き直してもらえますか
+          - ここ、直してください
+          - ここを直していただけますか
+          - 直していただけますか
+          - 接続を閉じるようにしてください
+          - 接続を閉じてください
+          - 接続を閉じる処理を追加してください
+          - 閉じる処理を追加してください
+          - 閉じる処理を入れてください
+    next: suzuki_sorry
+
+  suzuki_sorry:
+    type: line
+    speaker: suzuki
+    text: あっ……すみません！ 本当にすみません！ ログも消し忘れて、接続も……。すみません！
+    source: authored
+    hints:
+      ja: 鈴木さんは、何回も謝っています。
+      note: 「消し忘れる」＝消すのを忘れる。「謝る」＝「すみません」と言う。
+      en: Ah... I'm sorry! I'm really sorry! I forgot to remove the log, and the connection too... I'm sorry!
+    next: tanaka_bakari
+
+  tanaka_bakari:
+    type: line
+    speaker: tanaka
+    text: 鈴木さん、謝ってばかりいないで。レビューで見つかって、よかったじゃない。そのためのレビューなんだから。
+    source: authored
+    hints:
+      ja: 隣の席の田中先輩が、鈴木さんに声をかけました。謝らなくていい、レビューで見つかってよかった、と言っています。
+      note: 「〜てばかりいる」＝そればかりして、ほかのことをしない。「〜ないで」＝〜しないで。「見つかる」＝探していたものが出てくる。
+      en: Suzuki-san, stop apologising. It's a good thing the review caught it. That's what reviews are for.
+    teach: { words: [謝る, 見つかる], grammar: [g-te-bakari-iru] }
+    next: tanaka_story
+
+  tanaka_story:
+    type: line
+    speaker: tanaka
+    text: 私なんか一年目の時、本番のサーバーでログを出しっぱなしにして、ディスクをいっぱいにしたことがあるんだから。
+    source: authored
+    hints:
+      ja: 田中先輩も、一年目の時に、ログを止めないで、サーバーをいっぱいにしてしまったそうです。
+      note: 「〜なんか」＝〜なんて（自分を低く言う）。「本番」＝本当にお客さんが使っているところ。「〜たことがある」＝前にした経験。
+      en: Why, in my first year I left logging on on the production server and filled the whole disk.
+    teach: { words: [本番, ディスク], grammar: [g-ppanashi] }
+    next: suzuki_rewrite
+
+  suzuki_rewrite:
+    type: line
+    speaker: suzuki
+    text: 田中さんも、ですか……。わかりました。接続のところは、もう一度考え直して、書き直します！
+    source: authored
+    hints:
+      ja: 鈴木さんは元気になりました。もう一度よく考えて、新しく書くそうです。
+      note: 「考え直す」＝もう一度考えて、決め直す。「書き直す」＝もう一度、新しく書く。
+      en: You too, Tanaka-san... Understood. I'll think the connection part through again and rewrite it!
+    teach: { words: [考え直す], grammar: [g-naosu] }
+    next: later
+
+  later:
+    type: line
+    text: 三時。鈴木さんが書き直したコードを、もう一度見直した。ログは消えて、接続も使い終わったら、ちゃんと閉じるようになっている。
+    source: authored
+    hints:
+      ja: 三時に、新しいコードを見ました。問題は二つとも直っています。
+      note: 「見直す」＝もう一度よく見て、確かめる。「〜終わる」＝〜し終わる、全部〜する。「ちゃんと」＝きちんと、正しく。
+      en: Three o'clock. I look over the code Suzuki-san rewrote. The log is gone, and the connection now closes properly once it's done.
+    teach: { words: [ちゃんと], grammar: [g-naosu] }
+    next: approve
+
+  # Both options are fine (not tracked).
+  approve:
+    type: choice
+    text: プルリクを承認しよう。鈴木さんに、何と言おうか。
+    source: authored
+    hints:
+      ja: 鈴木さんの直したコードは大丈夫です。声をかけましょう。
+      note: 「承認」＝いいと認めること。「マージ」＝コードを一つにまとめること。
+      en: I'll approve the pull request. What shall I say to Suzuki-san?
+    teach: { words: [承認] }
+    options:
+      - text: よくなりましたね。承認したので、マージしていいですよ。
+        en: That's much better. I've approved it, so you can merge.
+        next: suzuki_thanks
+      - text: ありがとうございます。すごく読みやすくなりました。
+        en: Thank you. It's much easier to read now.
+        next: suzuki_thanks
+
+  suzuki_thanks:
+    type: line
+    speaker: suzuki
+    text: ありがとうございます！ 次からは、プルリクを出す前に、自分でもう一度見直します。
+    source: authored
+    hints:
+      ja: 鈴木さんは、これからはプルリクを出す前に、自分でよく見るそうです。
+      note: 「見直す」＝もう一度よく見て、確かめる。「次から」＝これからは。
+      en: Thank you! From now on I'll look over my own code again before I open a pull request.
+    teach: { grammar: [g-naosu] }
+    next: close
+
+  close:
+    type: line
+    text: 席に戻りながら、十二月の初めのころの自分を思い出した。田中先輩のレビューを受けていた私が、今はレビューをしている。
+    source: authored
+    hints:
+      ja: 前は、田中先輩にプログラムを見てもらっていました。今は自分が、鈴木さんのプログラムを見ています。
+      note: 「〜ながら」＝二つのことを同時にする。「レビューを受ける」＝人にレビューしてもらう。
+      en: On the way back to my desk I think back to myself at the start of December. I used to get Tanaka-senpai's reviews; now I'm the one doing the reviewing.
+    teach: { words: [受ける] }
+    next: done
+
+  done:
+    type: end
