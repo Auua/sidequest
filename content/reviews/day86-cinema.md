@@ -14,3 +14,8 @@ No Gemini in Build 13: the controller does the language review and records it wi
 - Pins: ずつ 2006560, 予告 sense 2 (trailer), 埋まる sense 4 (seats filled); readings merged for 映画館, 天気予報, 家族連れ, 吹き替え, 券売機, clock times on the board.
 - validate warnings kept: ハルト (name; f-m variants); 二月二十三日, the merged clock times, 二千円 and ほしぞら郵便局 (merged readings / invented title, no entry); 座れる (potential in a hint).
 - Flag set: `day86_film` (mystery | drama), read in day86-taxi (fallback for unset).
+
+## Claude review (2026-12-24)
+
+- `outside`: the rain now matches the day-86 news (forecast: rain from the evening); she forgot her umbrella.
+Set `review: ai-checked`.

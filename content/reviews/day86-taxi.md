@@ -16,3 +16,8 @@ No Gemini in Build 13: the controller does the language review and records it wi
 - Pins: ふり sense 3 (pretence), 番 sense 2 (turn), ひく 1169250 sense 6 (風邪ひくなよ, f-m only); readings 二人 ふたり, 日本 にほん (etiquette note), 足元, 大雨, 千八百円.
 - validate warnings kept: ハルト; おかけ／お気 (honorific prefixes); 千八百円, 十五分 (merged readings); せる (させて in an option); 本当は (hint); 乗れる (potential); senses.ひく matches no word in f-f/m-f/m-m.
 - Reads `day86_film` (mystery → talk_mystery; drama or unset → talk_film). Flags set: none.
+
+## Claude review (2026-12-24)
+
+- `reply` option 1: 「本当ですね。予報で聞いていたのに、傘を忘れてしまって。」 to match the day-86 news.
+Set `review: ai-checked`.

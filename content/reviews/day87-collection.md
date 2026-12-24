@@ -16,3 +16,7 @@ No Gemini in Build 13: the controller does the language review and records it wi
 - Pins: 無事 sense 2, 励まし 1901610 (with a base override so the card isn't 励ます); readings 午前中, 笑 わら, 十二人分, 寄せ書き.
 - validate warnings kept: お忙しい (honorific), せる (させて), 七千円／十二人 (merged readings), 本当は (hint).
 - Flags: none.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

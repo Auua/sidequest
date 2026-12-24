@@ -16,3 +16,7 @@ No Gemini in Build 13: the controller does the language review and records it wi
 - Pins: 届く sense 2, 回る 1604300 sense 3, 過ぎる sense 3, ひか (風邪をひかない) sense 6; authored glosses for おひな様 and お内裏様; readings 何て なんて, 三日 みっか, 四日 よっか, 笑 わら.
 - validate warnings kept: LINE (no entry), 八十八歳 (merged reading), the female-only nodes unreachable in m-f/m-m.
 - Flags: none.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
