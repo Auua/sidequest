@@ -519,10 +519,37 @@ export function digitSpellings(tokens: NumeralToken[], i: number): { end: number
   let end = runEnd > i ? runEnd : i + 1
   const next = tokens[end]
   if (next && COUNTER_RULES[next.surface[0]!]) end++
-  const digits = withDigitNumerals(tokens.slice(i, end))
-  if (!digits) return undefined
+  const forms = digitAnswerForms(tokens.slice(i, end))
+  return forms.length ? { end, forms } : undefined
+}
+
+/**
+ * The normalized ways to type, in digits, the kanji numbers in `tokens`: as `numberForms` gives them, and with numbers
+ * of 10000 and up also in the mixed digit and 万 spelling (三万円: 30000円, 3万円; 二万五千円: 2万5000円, 2万5千円).
+ * Empty when nothing is converted.
+ */
+export function digitAnswerForms(tokens: NumeralToken[]): string[] {
+  const digits = withDigitNumerals(tokens)
+  if (!digits) return []
   const forms = numberForms(digits.parts)
-  return forms.length ? { end, forms: [...new Set([normalizeAnswer(digits.raw), ...forms])] } : undefined
+  if (!forms.length) return []
+  let out = [...new Set([normalizeAnswer(digits.raw), ...forms])]
+  for (const p of digits.parts) {
+    const n = /^\d+$/.test(p.surface) ? Number(p.surface) : 0
+    if (n < 10000) continue
+    const whole = new RegExp(`(?<!\\d)${n}(?!\\d)`, 'g')
+    out = [...new Set([...out, ...out.flatMap((f) => manSpellings(n).map((m) => f.replace(whole, m)))])]
+  }
+  return out
+}
+
+/** 30000 → 3万; 25000 → 2万5000 and 2万5千; 25500 → 2万5500 and 2万5千500. */
+function manSpellings(n: number): string[] {
+  const man = `${Math.floor(n / 10000)}万`
+  const rest = n % 10000
+  if (rest === 0) return [man]
+  const thousands = Math.floor(rest / 1000)
+  return thousands ? [`${man}${rest}`, `${man}${thousands}千${rest % 1000 || ''}`] : [`${man}${rest}`]
 }
 
 /**
@@ -633,7 +660,9 @@ export function withDigitNumerals(input: NumeralToken[]): { raw: string; parts: 
         continue
       }
     }
-    const n = run ? kanjiNumberValue(run) : undefined
+    // 万 or 千 after digits (3万, 2万5千) is part of that number: converting it alone would read 3万 as 310000
+    const afterDigits = /^\d+$/.test(tokens[i - 1]?.surface.normalize('NFKC') ?? '')
+    const n = run && !afterDigits ? kanjiNumberValue(run) : undefined
     if (n === undefined) {
       for (let k = i; k < Math.max(j, i + 1); k++) parts.push(tokens[k]!)
       i = Math.max(j, i + 1) - 1
