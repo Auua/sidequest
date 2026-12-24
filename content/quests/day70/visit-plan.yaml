@@ -1,0 +1,352 @@
+# Day 70, 昼 at 駅前のファミレス (Sunday 7 February 2027): lunch with ハルト, planning the visit to his parents (f-m only;
+#   story ruling 6; C T). Other profiles skip this slot (romance is f-m only).
+# Canon before today: day63-parents-hint (his mother saw the 雪野 photos and wants to meet her; his mother is "like a
+#   friend", his 親父 quiet (無口) but kind; a visit in February or March, not fixed); day 64 LINE (a visit proposed);
+#   day 68 ramen (田中先輩's tips; not referred to here, so this quest does not depend on its details). The ファミレス is
+#   駅前のファミレス (days 3, 6, 27, 43); the couple's meeting place is いつもの駅の改札. Day-70 news: the white plums at
+#   中央公園 are in full bloom.
+# New canon (ruling 6): his mother proposes **Sat 13 Feb, lunch at his parents' home**; they live **about 四十分 by
+#   train**; the plan is **十一時 at いつもの改札**, travelling together, arriving just before 十二時 (on time, not early:
+#   his mother will be cooking until the last minute). ハルト first said to come empty-handed (手ぶらでいい); she insisted
+#   on bringing something; he left the 手土産 to her and said both his parents like sweet things. She practised her
+#   greeting (本日はお招きいただいて、ありがとうございます。お邪魔します); he teased her for being stiff (お荷物、お持ち
+#   しましょうか？). His 親父 is quiet but not angry: she shouldn't worry if he says little. ハルト tells his mother tonight
+#   and LINEs when it is settled (day70-end).
+# Flow: arrive → h_hi → h_date (来週の土曜、十三日、うちで昼ごはん) → date_reply (choice, both fine; partner +1) → h_glad
+#   (四十分) → how_go (choice, both fine: meet at the usual gates and go together) → h_sore (それ、いいね) → h_time (それなら)
+#   → early (choice; etiquette: arriving half an hour early to help → early_again with the two remaining) → h_ontime →
+#   h_temi (手ぶらでいいよ) → temi_q (typed target: 手ぶらで行っちゃいけないよ) → h_ok_temi (それは任せる) → practice
+#   (お招きいただいて; お邪魔します) → h_tease (お持ちしましょうか) → laugh (choice, both fine) → h_dad (気にしちゃいけない)
+#   → h_mom → close → done.
+# Grammar (coverage map row for day 70, both new; notes created here):
+#   g-cha-ikenai (vault "～ちゃいけない・じゃいけない (puhekielinen kielto)"): early (遅れちゃいけない), h_dad
+#     (気にしちゃいけない); typed in temi_q (手ぶらで行っちゃいけない). Ruling 8: also in day70-sato-temiyage (all profiles).
+#   g-sore-bunmyaku (vault "それ (viittaus juuri sanottuun)"): h_sore (それ、いいね, tatoeba), h_time (それなら),
+#     h_ok_temi (それは任せる). Ruling 8: also in day70-sato-temiyage.
+#   Review: g-go-itadaku (practice: お招きいただいて; the note covers お＋ます形＋いただく), g-o-suru (h_tease
+#     お持ちしましょうか; practice お邪魔します).
+# Speech: ハルト casual male (俺, 〜な, 〜って) as in day60/63; the player casual to him.
+# Etiquette point: when invited to someone's home, arriving well before the agreed time can fluster a host who is still
+#   preparing; on time or a few minutes after is what many people aim for (hedged; offering to help can wait until you
+#   are there).
+# Relationships: partner +1 on date_reply. Reads: none (the visit itself was proposed on day 64; this quest does not
+#   read parents_answer). Flags set: none.
+# Typed answers in full forms (ちゃいけない is listed with てはいけない, ちゃだめ and the decision forms; the engine
+#   strips fillers and a final ね／よ). Agreeing to come empty-handed (わかった／手ぶらで行く) is in no list: the prompt
+#   says she won't (そういうわけにはいかない).
+# validate warnings kept: ハルト (the partner's name), LINE (reading pinned; no JMdict entry), 四十分 (a merged duration
+#   reading; not a teach word), させる／せる (causatives in early's etiquette note and laugh's hints; JMdict lists the
+#   base verbs).
+id: day70-visit-plan
+title: 昼・ご両親に会う日
+review: unreviewed
+profiles: [f-m]
+start: arrive
+readings:
+  母さん: かあさん
+  親父: おやじ
+  十三日: じゅうさんにち
+  四十分: よんじゅっぷん
+  十一時: じゅういちじ
+  十二時: じゅうにじ
+  三十分: さんじゅっぷん
+  窓側: まどがわ
+  白梅: はくばい
+  手ぶら: てぶら
+  手土産: てみやげ
+  本日: ほんじつ
+  時間どおり: じかんどおり
+  LINE: らいん
+  昼ごはん: ひるごはん
+  行っ: { reading: いっ, base: 行く, baseReading: いく }   # 行っちゃ is 行く, not 行う (kana input いっちゃ)
+  気にし: { reading: きにし, base: 気にする, baseReading: きにする }
+  笑: わら              # （笑） is read わら (えみ otherwise)
+  一回: いっかい        # もう一回: read いちかい otherwise
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  張り切る: 1427870                   # "to be in high spirits, to be enthusiastic"
+  楽しみ: { id: 1207250, sense: 2 }    # 楽しみだ: "anticipation; looking forward to"
+  固い: { id: 1257110, sense: 7 }      # 固すぎ (her greeting): "bookish, formal, stuffy"
+  ちゃんと: { id: 1007720, sense: 2 }  # ちゃんと言っとく: "properly"
+nodes:
+  arrive:
+    type: line
+    text: 日曜日の昼。駅前のファミレスに入ると、ハルトはもう窓側の席に座っていた。今朝のニュースによると、中央公園の白梅が満開だそうだ。
+    source: authored
+    hints:
+      ja: 日曜日のお昼に、ファミレスに来ました。ハルトは先に来て、窓の近くの席にいます。
+      note: 「窓側」＝窓に近いほう。「〜によると〜そうだ」＝聞いたこと、読んだことを伝える言い方。「満開」＝花が全部咲いていること。
+      en: Sunday lunchtime. When I walk into the family restaurant by the station, Haruto is already sitting at a window seat. According to this morning's news, the white plums in Chuo Park are in full bloom.
+    teach: { words: [窓側, 白梅] }
+    next: h_hi
+
+  h_hi:
+    type: line
+    speaker: partner
+    text: お疲れ。先に注文しよっか。……で、この前話した、うちの親のことなんだけど。
+    source: authored
+    hints:
+      ja: ハルトは、注文のあとで、自分の両親の話をしたいようです。
+      note: 「しよっか」＝しようか。「親」＝お父さんとお母さん。「この前話した」＝少し前に話した。
+      en: Hey. Let's order first. ...So, about my parents, what we talked about the other day.
+    teach: { words: [親] }
+    next: h_date
+
+  h_date:
+    type: line
+    speaker: partner
+    text: 母さんが、来週の土曜日はどうかって。十三日。うちで、昼ごはんを一緒に食べようって。
+    source: authored
+    hints:
+      ja: ハルトのお母さんが、来週の土曜日（十三日）に、家でお昼ごはんを食べに来てほしいと言っています。
+      note: 「〜はどうかって」＝〜はどうか、と言っていた。「〜ようって」＝〜よう、と言っていた。「母さん」＝自分のお母さん（男性の話し言葉）。
+      en: My mum's asking if next Saturday works. The thirteenth. She says to come and have lunch together at our place.
+    teach: { words: [土曜日, 昼ごはん] }
+    next: date_reply
+
+  # Both are fine (she is free on the 13th).
+  date_reply:
+    type: choice
+    text: 来週の土曜日。手帳を見た。何も予定はない。
+    source: authored
+    hints:
+      ja: 十三日は空いています。行けると答えましょう。
+      note: 「手帳」＝予定を書く、小さいノート。「予定」＝する予定のこと。
+      en: Next Saturday. I check my planner. Nothing on.
+    teach: { words: [手帳] }
+    options:
+      - text: 十三日、空いてるよ。行きたい。
+        en: I'm free on the thirteenth. I'd like to go.
+        next: h_glad
+        effects: { relationships: { partner: 1 } }
+      - text: うん、大丈夫。お昼、楽しみにしてるって伝えて。
+        en: Yeah, that's fine. Tell her I'm looking forward to lunch.
+        next: h_glad
+        effects: { relationships: { partner: 1 } }
+
+  h_glad:
+    type: line
+    speaker: partner
+    text: よかった。母さん、もう張り切ってるよ。実家は、ここから電車で四十分くらいかな。
+    source: authored
+    hints:
+      ja: ハルトは安心しました。お母さんは、とても元気に準備するつもりです。実家までは、電車で四十分ぐらいです。
+      note: 「張り切る」＝やる気でいっぱいになる。「実家」＝親が住んでいる家。「〜かな」＝たぶん〜だと思う。
+      en: Great. Mum's already all fired up. My parents' place is about forty minutes from here by train, I think.
+    teach: { words: [張り切る, 実家] }
+    next: how_go
+
+  # Both are fine and lead to the same plan (meet at the usual gates and go together).
+  how_go:
+    type: choice
+    text: 電車で四十分。行ったことのない町だ。
+    source: authored
+    hints:
+      ja: 一人で行くより、ハルトと一緒に行くほうが安心です。待ち合わせを提案しましょう。
+      note: 「待ち合わせる」＝時間と場所を決めて会う。「提案」＝こうしようと言うこと。
+      en: Forty minutes by train. A town I've never been to.
+    options:
+      - text: いつもの改札で待ち合わせて、一緒に行かない？
+        en: Shall we meet at the usual ticket gates and go together?
+        next: h_sore
+      - text: 一人だと迷いそうだから、一緒に行ってくれる？
+        en: I think I'd get lost on my own, so will you go with me?
+        next: h_sore
+
+  h_sore:
+    type: line
+    speaker: partner
+    text: それ、いいね。
+    source: tatoeba:3488361
+    hints:
+      ja: ハルトは、あなたが今言った考えに賛成しています。
+      note: 「それ」＝相手が今言ったこと（ここでは、一緒に行く考え）。
+      en: That's a good idea.
+    teach: { grammar: [g-sore-bunmyaku] }
+    next: h_time
+
+  h_time:
+    type: line
+    speaker: partner
+    text: じゃあ、十一時にいつもの改札で。それなら、十二時前には着くよ。
+    source: authored
+    hints:
+      ja: 十一時に、いつもの駅の改札で会います。そうすれば、十二時より前に着きます。
+      note: 「それなら」＝もしそうするなら（十一時に会うなら）。「着く」＝目的の場所に行って、そこにいる。
+      en: Then eleven at the usual gates. That way we'll get there before twelve.
+    teach: { words: [改札, 着く], grammar: [g-sore-bunmyaku] }
+    next: early
+
+  early:
+    type: choice
+    text: 初めて会うんだから、遅れちゃいけない。何時に着くようにしよう？
+    source: authored
+    hints:
+      ja: 初めて会う人の家です。遅れてはだめです。でも、早すぎるのもよくないかもしれません。
+      note: 「遅れちゃいけない」＝遅れてはいけない（話し言葉）。「〜ちゃいけない」＝「〜てはいけない」のくだけた形。
+      en: It's the first time we're meeting, so I mustn't be late. What time should I aim to get there?
+    teach: { words: [初めて, 遅れる], grammar: [g-cha-ikenai] }
+    options:
+      - text: 十二時ちょうどに着けばいいよね。
+        en: Getting there at twelve on the dot should be good, right?
+        next: h_ontime
+      - text: 遅れちゃいけないから、時間どおりに着くようにしよう。
+        en: We mustn't be late, so let's make sure we're there on time.
+        next: h_ontime
+      - text: 準備を手伝いたいから、三十分くらい早く行こうかな。
+        en: I'd like to help get things ready, so maybe we should go about half an hour early.
+        next: early_again
+        etiquette:
+          ja: 家に招かれた時、約束の時間よりかなり早く着くと、まだ準備をしている相手をあわてさせることがあります。時間ちょうどか、少しあとに着くようにする人が多いです（手伝いは、着いてから聞けば大丈夫です）。
+          en: When you're invited to someone's home, arriving well before the agreed time can fluster a host who is still getting ready. Many people aim to arrive on time or a few minutes after (you can offer to help once you're there).
+
+  early_again:
+    type: choice
+    text: 「三十分前はやめとこ。母さん、ぎりぎりまで料理してて、慌てると思う」とハルトが笑った。もう一回。
+    source: authored
+    hints:
+      ja: 早く着きすぎると、お母さんが困ります。時間どおりに着くようにしましょう。
+      note: 「やめとこ」＝やめておこう。「ぎりぎり」＝もう時間がない、その時まで。「慌てる」＝急いで、落ち着かなくなる。
+      en: '"Let''s not go half an hour early. Mum''ll be cooking right up to the last minute, she''d be flustered," Haruto laughs. Once more.'
+    options:
+      - text: そっか。じゃあ、十二時ちょうどに着けばいいよね。
+        en: I see. Then getting there at twelve on the dot should be good, right?
+        next: h_ontime
+      - text: わかった。遅れちゃいけないから、時間どおりに着くようにしよう。
+        en: Got it. We mustn't be late, so let's make sure we're there on time.
+        next: h_ontime
+
+  h_ontime:
+    type: line
+    speaker: partner
+    text: うん、時間どおりがいちばん。母さん、たぶんぎりぎりまで台所にいるから。
+    source: authored
+    hints:
+      ja: 約束の時間に着くのがいいです。お母さんは、最後まで料理をしているはずです。
+      note: 「時間どおり」＝決めた時間と同じ。「台所」＝料理をする部屋。
+      en: Yeah, on time is best. Mum'll probably be in the kitchen till the last minute.
+    teach: { words: [時間どおり, ぎりぎり, 台所] }
+    next: h_temi
+
+  h_temi:
+    type: line
+    speaker: partner
+    text: あ、それと、何も持ってこなくていいからな。手ぶらでいいよ。
+    source: authored
+    hints:
+      ja: ハルトは、何も持ってこなくていい、と言っています。
+      note: 「手ぶら」＝手に何も持っていないこと。ここでは、お土産を持たないで行くこと。
+      en: Oh, and you don't need to bring anything. Just come empty-handed.
+    teach: { words: [手ぶら] }
+    next: temi_q
+
+  # Target: 手ぶらで行っちゃいけないよ (the ちゃいけない target; h_temi showed 手ぶら). てはいけない, ちゃだめ, 手ぶらじゃだめ,
+  # わけにはいかない and "I'll bring something" (何か持っていかないと／手土産は持っていく) say the same and go on.
+  # Rejected: わかった, 手ぶらで行く, ありがとう (the prompt says she won't come empty-handed).
+  temi_q:
+    type: input
+    text: 手ぶら？ 初めてご両親に会うのに、そういうわけにはいかない。
+    source: authored
+    hints:
+      ja: 「手ぶらで行っちゃいけないよ」と言いましょう。
+      note: 「〜ちゃいけない」＝「〜てはいけない」の話し言葉。「行っては」→「行っちゃ」。「そういうわけにはいかない」＝そうすることはできない。
+      en: Empty-handed? Meeting his parents for the first time, I can't do that. (Say you mustn't go empty-handed.)
+    accept:
+      - 手ぶらで行っちゃいけない
+      - prefix: ['', いや、, ううん、, だめだよ、, 初めてなのに, 初めて会うのに, 初めて会うんだから]
+        core: [手ぶらで行っちゃいけない, 手ぶらで行ってはいけない, 手ぶらで行っちゃだめ, 手ぶらで行ってはだめ, 手ぶらで行っちゃいけないでしょ, 手ぶらで行っちゃだめでしょ, 手ぶらで行っちゃいけないって,
+          手ぶらじゃいけない, 手ぶらじゃだめ, 手ぶらではいけない, 手ぶらはだめ, 手ぶらはいけない, 手ぶらじゃだめでしょ, 手ぶらで行くわけにはいかない, 手ぶらでは行けない, 手ぶらじゃ行けない,
+          何か持っていかなければいけない, 何か持っていかないと, 何か持っていかなければ, 何か持っていく, 何か持っていきたい, 何か持っていきたいな, 何か持っていったほうがいい, 何か持ってかないと, 何か持ってく,
+          何か持って行かなければ, 何か持って行かないと, 何か持って行く, 何か持って行ったほうがいい,
+          手土産は持っていく, 手土産を持っていく, 手土産くらい持っていかないと, 手土産を持っていきたい, そういうわけにはいかない]
+    next: h_ok_temi
+
+  h_ok_temi:
+    type: line
+    speaker: partner
+    text: そう？ じゃあ、それは任せる。母さんも親父も、甘いものは好きだよ。
+    source: authored
+    hints:
+      ja: ハルトは、お土産のことはあなたに決めてもらう、と言いました。両親は甘いものが好きです。
+      note: 「それ」＝今言ったこと（お土産を持っていくこと）。「任せる」＝ほかの人に決めてもらう。「親父」＝自分のお父さん（男性の話し言葉）。
+      en: Really? Then I'll leave that to you. Mum and Dad both like sweet things.
+    teach: { words: [任せる, 甘い], grammar: [g-sore-bunmyaku] }
+    next: practice
+
+  practice:
+    type: line
+    text: 挨拶も、考えておかないと。「本日はお招きいただいて、ありがとうございます。お邪魔します」……小さい声で練習してみた。
+    source: authored
+    hints:
+      ja: 家に着いた時に言うことを、練習しました。「呼んでくれて、ありがとうございます。入ります」という意味です。
+      note: 「お招きいただく」＝招いてもらう（とてもていねい）。「招く」＝家などに来てくださいと呼ぶ。「お邪魔します」＝人の家に入る時の挨拶。
+      en: I'd better think about my greeting too. "Thank you very much for inviting me today. Excuse me for intruding..." I try it out under my breath.
+    teach: { words: [挨拶, 本日, 招く, 邪魔], grammar: [g-go-itadaku, g-o-suru] }
+    next: h_tease
+
+  h_tease:
+    type: line
+    speaker: partner
+    text: 固すぎだって（笑）。じゃあ、俺も。お荷物、お持ちしましょうか？
+    source: authored
+    hints:
+      ja: ハルトは、ていねいすぎると笑っています。そして、店の人のように、ていねいな言葉でからかいました。
+      note: 「固い」＝ここでは、ていねいすぎて、やわらかくない。「お持ちしましょうか」＝持ちましょうか（自分がすることを低くして言う、ていねいな申し出）。
+      en: Way too stiff (lol). OK, my turn. May I carry your luggage, madam?
+    teach: { words: [固い, 荷物], grammar: [g-o-suru] }
+    next: laugh
+
+  # Both are fine.
+  laugh:
+    type: choice
+    text: ハルトが、ホテルの人みたいな顔をしている。
+    source: authored
+    hints:
+      ja: ハルトは冗談を言っています。笑って返しましょう。
+      note: 「冗談」＝本当ではない、笑わせるための話。「〜みたいな」＝〜のような。
+      en: Haruto's putting on a face like a hotel porter.
+    options:
+      - text: もう、からかわないで！ 緊張してるんだから。
+        en: Hey, don't tease me! I'm nervous, you know.
+        next: h_dad
+      - text: じゃあ、お願いしようかな（笑）。
+        en: Well then, maybe I'll take you up on that (lol).
+        next: h_dad
+
+  h_dad:
+    type: line
+    speaker: partner
+    text: ごめんごめん。親父は無口だけど、怒ってるわけじゃないから。あんまりしゃべらなくても、気にしちゃいけないよ。
+    source: authored
+    hints:
+      ja: お父さんは、あまり話しませんが、怒っていません。話さなくても、心配しなくていいです。
+      note: 「無口」＝あまり話さない。「気にしちゃいけない」＝気にしてはいけない（話し言葉）。「〜わけじゃない」＝〜ということではない。
+      en: Sorry, sorry. My dad doesn't say much, but it doesn't mean he's angry. If he hardly talks, don't let it bother you.
+    teach: { words: [無口, 怒る, 気にする], grammar: [g-cha-ikenai] }
+    next: h_mom
+
+  h_mom:
+    type: line
+    speaker: partner
+    text: 母さんには、今夜ちゃんと言っとく。決まったら、LINEするな。
+    source: authored
+    hints:
+      ja: ハルトは今夜、お母さんに話します。決まったら、メッセージを送ります。
+      note: 「ちゃんと」＝しっかり、きちんと。「言っとく」＝言っておく。「決まる」＝はっきりそうなる。
+      en: I'll tell Mum properly tonight. I'll LINE you once it's settled.
+    teach: { words: [ちゃんと, 決まる] }
+    next: close
+
+  close:
+    type: line
+    text: ハンバーグを食べながら、ハルトは子どものころの話をしてくれた。来週の土曜日、この話をしてくれた家に行く。少し怖いけど、楽しみだ。
+    source: authored
+    hints:
+      ja: 食事をしながら、ハルトの子どもの時の話を聞きました。来週、ハルトの実家に行きます。こわい気持ちと、楽しみな気持ちがあります。
+      note: 「〜ながら」＝二つのことを同時にする。「子どものころ」＝子どもだった時。
+      en: Over his hamburg steak, Haruto tells me about when he was little. Next Saturday I'll go to the house where all that happened. It's a little scary, but I'm looking forward to it.
+    teach: { words: [怖い, 楽しみ] }
+    next: done
+
+  done:
+    type: end
