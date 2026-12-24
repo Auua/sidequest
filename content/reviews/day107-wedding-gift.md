@@ -14,3 +14,7 @@ No Gemini in Build 16: the controller does the language review and records it wi
 - Typed: amount_q (三万円です and decision forms; 30000円 via the digit rule; 3万円 listed separately because the digit rule makes 30000, not 3万; other sums rejected: the amount is shown in `decided`). read_q (表に金額、裏に住所と名前って／と書いてある(ります／あった), the three items in any order, 〜を書くって…; incomplete 金額と名前 and the swapped sides rejected). Probe (real JMdict): 48 answers; three misses on the first run (3万円です, 〜を書くって as a bare core, 〜って書いてた) were added; now 48/48.
 - Pins/readings: 祝儀袋, 水引 sense 1, 結び切り (authored gloss; JMdict's "ribbon fastening" is vague), 蝶結び, 中袋 and 金参萬円 (authored glosses), ふくさ (merged as one noun with base ふくさ; authored gloss — JMdict's lists tea-ceremony senses first), 寿 sense 1 (ことぶき), 表 sense 2 (おもて), 割り切れる sense 1, 折れる sense 2 (to be folded/bent), 替える sense 2 (exchange), 新札, 旧字体.
 - validate warnings kept: 五階, 三週間, 三万円, 二十五日 (numbers with counters), 結び切り／中袋／ふくさ (glossed), 直せる／買える (potentials in hints), せる.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

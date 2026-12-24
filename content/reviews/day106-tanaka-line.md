@@ -15,3 +15,8 @@ No Gemini in Build 16: the controller does the language review and records it wi
 - Plans (not tracked): the wedding outfit (day 104: over the long weekend) | a day trip somewhere near (fits day 111 without naming 月見町 or ハルト).
 - Pins/readings: 有給 sense 2 (paid leave), 頼り, 写る, 港 (みなと), 丁寧 sense 2 (careful), 抱え込む sense 2 (take upon oneself); 少しずつ and 年度末 merged.
 - validate warnings kept: 四月一日 (merged date), 五年 (number + counter), 頼れる (a hint token, potential of 頼る), せる (causative in the etiquette note).
+
+## Claude review (2026-12-24)
+
+- `kind_first` → `t_know`: the branch said 「私、高橋さんのこと知ってるの」 and the next line again 「うん、知ってるよ」. Now `kind_first` is 「どんな人か？ それがね……。」 and `t_know` opens 「実はね、知ってるの。」 (fits both paths); g-no-question moved to `t_know`.
+Set `review: ai-checked`.

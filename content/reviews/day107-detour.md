@@ -14,3 +14,7 @@ No Gemini in Build 16: the controller does the language review and records it wi
 - Typed: tomorrow_q (いいえ、工事が終わってからでないと通れません; からでなければ／からじゃないと; 三十一日までは通れません; 今月いっぱい; 年度末まで工事です; 工事が終わるまで通れません; 通れません…). Bare いいえ rejected (skips "until when"); はい／通れます／十六日まで rejected. Probe (real JMdict): 44 answers; two misses on the first run (三十一日まで通れないそうです, 工事終わってからでないと…) were added together with 工事が終わるまで／終わらないと通れません; now 44/44.
 - Pins/readings: 角 sense 2 (street corner, かど), 柵 sense 1 (さく), 合図, 旗 sense 1, すき間 sense 1, 出入り sense 1; dates, 迂回路, 通行止め, 終日, 横断歩道, 川沿い merged/read.
 - validate warnings kept: merged dates/times (三月十六日, 三月三十一日, 八時五十分), potentials 通れる／渡れる, お待ち／おかけ (keigo split by kuromoji), the station slot without away.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

@@ -14,3 +14,7 @@ No Gemini in Build 16: the controller does the language review and records it wi
 - Typed: nakamura_q (四月一日から, 四月から, 来月の一日から, …によると…だそうです, …って言っていました). Probe (real JMdict, scratch probe.ts): 40 answers, 39 as intended on the first run; the one miss (来月から、四月一日からです, an unnatural grid product) was removed from the grid. Rejected as intended: はい, 来週から, 三月一日から, 大阪から, 四月二日から, 明日から, 一日から.
 - Pins/readings: 人事 sense 2 (personnel), 体制 sense 1, 見合わせる sense 1 (exchange glances), 詳しい sense 2 (knowledgeable), 決めつける sense 1, まとめ役 authored gloss (JMdict's "mediator" is the wrong sense; validate warns "not in dictionary" for the merged token, glossed), 新入社員 and 今まで通り merged.
 - validate warnings kept: 四月一日 (a date merged by readings:, read しがつついたち), まとめ役 (glossed).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
