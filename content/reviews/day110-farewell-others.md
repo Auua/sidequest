@@ -13,3 +13,7 @@ No Gemini in Build 16: the controller does the language review and records it wi
 - Sources: all authored.
 - Pins: 寄る 1219680/3 (to stop by), まとまる 1611640/3 (well arranged). Readings: 新しい方 あたらしいかた (merged), 行っ いっ/行く, 来る くる, 開発部 (merged), 一日 ついたち, 焼き菓子, 予定表, 締め切り, names.
 - Open points: (1) 西村さん's move "to the 本社" makes this office not the 本社 (the plan's wording); the 本社's city is not named. (2) 交通費 in greet option 2 (canon day 58 calls it 通勤手当; 交通費 is the wider everyday word).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

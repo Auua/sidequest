@@ -13,3 +13,9 @@ No Gemini in Build 16: the controller does the language review and records it wi
 - Sources: all authored.
 - Pins: 改札 1200840/2 (ticket gate), 任せる 1467150/1, 咲き具合 (gloss, as day 100). Readings: 九時十二分の (merged, ふん), 乗り換え のりかえ (noun), 三日, 四日, 二日, 二十四日, 場所取り.
 - Open points: the meeting time (九時, 改札) is my choice; day111-day-trip (agent F) must match it. 七時半 reads ななじはん (kuromoji); fine.
+
+## Claude review (2026-12-24)
+
+- `h_weather`: 「一日晴れだって。…晴れるんじゃないかな」 repeated itself; now the guess is about the cold morning in 月見町 (寒いんじゃないかな).
+- `h_team`: 「二日続けて花見」 only fits 3 Apr; now 「金曜も週末も花見か。いいな」 (teach 続ける dropped).
+Set `review: ai-checked`.

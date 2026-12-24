@@ -13,3 +13,7 @@ No Gemini in Build 16: the controller does the language review and records it wi
 - Sources: sato_proverb 「暑さ寒さも彼岸まで。」 is tatoeba:147441 verbatim; the rest authored.
 - Pins: 主人 1579780/2 (husband), 彼岸 1483100/1, 崩れる 1516270/2, あんこ 1610570, おはぎ 2075920, 甘さ gloss. Readings merged: おはぎ, あんこ, ぼたもち, 暑さ, 寒さ, 甘さ; 行っ いっ/行く; 中日 is read ちゅうにち by kuromoji (right for 彼岸の中日).
 - Open point: the trip choice says she went to 月見町／月見寺 (ruling 7: all profiles go); if day 111 changes, adjust.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

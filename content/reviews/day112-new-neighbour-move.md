@@ -13,3 +13,7 @@ No Gemini in Build 16: the controller does the language review and records it wi
 - Sources: all authored. The notice is `style: document`.
 - Pins: 背 2147990/3 (height), 角 1206110/2 (street corner). Readings: 二〇六 にまるろく and 二〇六号室 (as day58's 三〇五号 さんまるごごう), 方 かた (every 方 here is "person"), お二人／二人, 角 かど, 四月三日, 長野, 石井.
 - Open points: (1) the student's name 石井 and hometown 長野 are my choices (the plan left him unnamed); (2) the notice's date is written 四月三日（土曜日） to avoid a bare （土）.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

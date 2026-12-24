@@ -1,6 +1,6 @@
 // Scripted playthrough of the real day110-haruto-plan quest (content/quests/day110/haruto-plan.yaml).
 // Day 110, 夜 at home (Fri 19 Mar; f-m only, LINE): tomorrow's day trip (九時 at the 改札, the 九時十二分 各駅停車) and
-// their own 花見 on 3 or 4 April; ハルト: 晴れるんじゃないかな, まだ咲いてないんじゃない？ ("leave it to you" is the slip).
+// their own 花見 on 3 or 4 April; ハルト: 寒いんじゃないかな, まだ咲いてないんじゃない？ ("leave it to you" is the slip).
 import { readFileSync } from 'node:fs'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { QuestRunner } from '../../src/engine/runner'
@@ -87,7 +87,7 @@ describe('day110-haruto-plan playthrough', () => {
     expect(lineOf('h_tomorrow').text.raw).toContain('九時にいつもの改札')
     expect(lineOf('h_tomorrow').text.raw).toContain('九時十二分の各駅停車')
     expect(lineOf('h_date').text.raw).toContain('四月三日か四日')
-    expect(lineOf('h_weather').text.raw).toContain('晴れるんじゃないかな')
+    expect(lineOf('h_weather').text.raw).toContain('寒いんじゃないかな')
     for (const id of ['h_mada', 'h_same']) expect(lineOf(id).text.raw).toContain('まだ咲いてないんじゃない？')
   })
 
