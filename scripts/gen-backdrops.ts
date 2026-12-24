@@ -29,6 +29,8 @@ const GRADIENTS: Record<string, [string, string]> = {
   dentist: ['#e2f3f6', '#ffffff'],
   'hair-salon': ['#f6dde6', '#e7a9bd'],
   depato: ['#f3e4ec', '#d9b8c8'],
+  'train-local': ['#dbe9f3', '#b9c9a7'],
+  'haruto-home': ['#f5e8d3', '#c9a47a'],
 }
 const FALLBACK: [string, string] = ['#d3f0eb', '#f4f1fa']
 
