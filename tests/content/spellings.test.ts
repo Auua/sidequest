@@ -495,6 +495,21 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     expect(m('【はい】')).toBe(true)
   })
 
+  it('digits combine with other spellings in one answer (5月5日は子供の日)', async () => {
+    const pinned = 'readings:\n  五月五日: ごがついつか\n  子どもの日: こどものひ\n'
+    for (const top of [pinned, '']) {
+      const m = await typed('五月五日は子どもの日', top)
+      for (const y of ['5月5日は子供の日', '5月5日はこどもの日', '5月5日は子どもの日', '５月５日は子供の日', '五月五日は子供の日', 'ごがついつかは子供の日']) expect(m(y), `${top ? 'pinned ' : ''}${y}`).toBe(true)
+      for (const n of ['5月6日は子供の日', '6月5日は子供の日', '5月5日は大人の日', '55は子供の日']) expect(m(n), n).toBe(false)
+    }
+    const people = await typed('三人の子どもがいます')
+    for (const y of ['3人の子供がいます', '3にんの子供がいます', '三人の子供がいます']) expect(people(y), y).toBe(true)
+    expect(people('4人の子供がいます')).toBe(false)
+    const bottles = await typed('三本ください')
+    expect(bottles('3本下さい')).toBe(true)
+    expect(bottles('4本下さい')).toBe(false)
+  })
+
   it('stores no segs when the whole answer has one spelling', async () => {
     expect((await compiled('はい')).segs).toBeUndefined()
   })

@@ -509,6 +509,22 @@ export function kanjiNumberRunEnd(tokens: NumeralToken[], i: number): number {
 }
 
 /**
+ * The number that starts at token `i`, with its counter when the next token is one (三 本, 五月五日): where it ends
+ * (exclusive) and the normalized ways to type it in digits (3本, 3ぼん, さんぼん). Undefined when `withDigitNumerals`
+ * converts nothing there. For `segs`, so digits combine with other spellings in one answer (5月5日は子供の日).
+ */
+export function digitSpellings(tokens: NumeralToken[], i: number): { end: number; forms: string[] } | undefined {
+  const runEnd = kanjiNumberRunEnd(tokens, i)
+  let end = runEnd > i ? runEnd : i + 1
+  const next = tokens[end]
+  if (next && COUNTER_RULES[next.surface[0]!]) end++
+  const digits = withDigitNumerals(tokens.slice(i, end))
+  if (!digits) return undefined
+  const forms = numberForms(digits.parts)
+  return forms.length ? { end, forms: [...new Set([normalizeAnswer(digits.raw), ...forms])] } : undefined
+}
+
+/**
  * The answer with each kanji-numeral number written in digits (二十枚 → 20枚), as `numberForms` parts built from its
  * tokens: only a run of number tokens (名詞・数: 二 十, 四 十 五) or a number fused with its counter (一番, or a
  * `readings:` merge such as 二十四日 にじゅうよっか) is converted, so words that merely contain a numeral (十分

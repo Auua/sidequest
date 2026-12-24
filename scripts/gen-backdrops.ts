@@ -33,6 +33,9 @@ const GRADIENTS: Record<string, [string, string]> = {
   'haruto-home': ['#f5e8d3', '#c9a47a'],
   'lost-found': ['#e8eef5', '#b3bfd0'],
   zeimusho: ['#e9e6dc', '#b5ae98'],
+  cinema: ['#4a4368', '#c9b6d9'],
+  taxi: ['#c9d3e0', '#f2d675'],
+  'miwa-flat': ['#f7efdc', '#cfe0c3'],
 }
 const FALLBACK: [string, string] = ['#d3f0eb', '#f4f1fa']
 

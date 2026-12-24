@@ -1,7 +1,7 @@
 // Build-time only (node): YAML source → compiled JSON. Do not import from browser code.
 import type { IpadicFeatures, Tokenizer } from 'kuromoji'
 import { entryById, EVERYDAY_KANA_VERBS, FUNCTION_NOUNS, hasBorrowedKanji, KANA_VERB_ENTRIES, hasPos, hira, kanjiSpellings, lemmaReading, lookup, soleKanaEntry, type DictIndex, type LookupOptions } from '../lang/dict'
-import { isMergedNumber, kanjiNumberRunEnd, normalizeAnswer, numberForms, withDigitNumerals } from '../lang/normalize'
+import { digitSpellings, isMergedNumber, kanjiNumberRunEnd, normalizeAnswer, numberForms, withDigitNumerals } from '../lang/normalize'
 import { tokenize } from '../lang/tokenizer'
 import type {
   CompiledAnswer,
@@ -239,7 +239,7 @@ class TextCompiler {
     const digitForms = digits === undefined ? [] : numberForms(digits.parts)
     if (digitForms.length && digits !== undefined) digitForms.push(normalizeAnswer(digits.raw))
     const altNorms = [...new Set([...numberForms(tokens), ...digitForms])].filter((f) => f !== norm && f !== readingNorm)
-    const segs = this.spellings(tokens)
+    const segs = this.spellings(tokens, digitForms.length > 0)
     return { raw, norm, readingNorm, ...(altNorms.length ? { altNorms } : {}), ...(segs ? { segs } : {}), tokens }
   }
 
@@ -248,13 +248,26 @@ class TextCompiler {
    * of its JMdict entry (`kanjiSpellings`). Undefined when that allows nothing beyond the whole answer as written or
    * in kana.
    */
-  private spellings(tokens: Token[]): string[][] | undefined {
+  private spellings(tokens: Token[], inDigits: boolean): string[][] | undefined {
     const segs: string[][] = []
+    // a number and its counter, made one segment once their own tokens are done, so its digit forms can be added
+    let chunk: { from: number; end: number; forms: string[] } | undefined
+    const closeChunk = (i: number): void => {
+      if (!chunk || i < chunk.end) return
+      const own = segs.splice(chunk.from).reduce((a, seg) => a.flatMap((x) => seg.map((y) => x + y)), [''])
+      const seg = [...new Set([...own, ...chunk.forms])]
+      if (own.length === 1 && seg.length > 1) multi++
+      segs.push(seg)
+      chunk = undefined
+    }
     let multi = 0
     let beyondTwo = false
     let runEnd = 0
     for (const [i, t] of tokens.entries()) {
       if (i < runEnd) continue
+      closeChunk(i)
+      const digit = inDigits && !chunk ? digitSpellings(tokens, i) : undefined
+      if (digit) chunk = { from: segs.length, ...digit }
       // a kanji number (二十一, 十 + 一時間) is typed as a whole: its tokens' spellings never mix (10 + 1 is not 十一)
       const end = kanjiNumberRunEnd(tokens, i)
       if (end > i) {
@@ -280,6 +293,7 @@ class TextCompiler {
       if (seg.some((x) => x !== surface && x !== reading)) beyondTwo = true
       segs.push(seg)
     }
+    closeChunk(tokens.length)
     return multi > 1 || beyondTwo ? segs : undefined
   }
 
