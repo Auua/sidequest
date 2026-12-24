@@ -131,7 +131,7 @@ describe.skipIf(!hasData)('week 15 news', () => {
   })
   it('day 105: the first 開花 in the south, four days early; this 市 still about 三月二十四日; buds in 中央公園; pins', () => {
     const { headline, text } = item(105).src
-    expect(headline).toBe('南の地方で桜が開花、市内は来週後半か')
+    expect(headline).toBe('南の地方で桜が開花、市内は二十四日ごろ')
     expect(text).toContain('南の地方の気象台が、今年初めて桜の開花を発表しました')
     expect(text).toContain('予想どおり、三月二十四日ごろに咲き始める見込みです')
     expect(text).toContain('中央公園の桜も、つぼみが少しずつ大きくなってきました')
