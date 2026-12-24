@@ -15,3 +15,7 @@ No Gemini in Build 15: the controller does the language review and records it wi
 - when_q: Fri 2 Apr in date, weekday, 夜 and decision forms (incl. plain forms to a colleague); 一日／木曜日／満開の日 → nakamura_thu (the 入社式), the weekend → nakamura_weekend, 三十一日／水曜日 → nakamura_early (年度末); all rejoin nakamura_fri. Rejected: はい, いつでもいいです, other days.
 - Pins: 開花 1202550/1, 日当たり 1601420/1, 花見 1194660, 夜桜 1536760, 見ごろ 1259590, 場所取り 2838793, ブルーシート 2088690 (merged by readings:), とりあえず 1598980/2 (for now), 仮決定 authored gloss (JMdict's is a legal "provisional ruling"). Readings: the dates, 一日 ついたち, 二日 ふつか, 三日 みっか, 四日 よっか.
 - Probe (real JMdict, 51 answers): 51/51 as intended (31 to nakamura_fri incl. digits 4月2日／2日, 6 nakamura_thu, 5 nakamura_weekend, 2 nakamura_early, 7 misses incl. 二日の金曜日かな, にちです, いちにちがいいです).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

@@ -14,3 +14,7 @@ No Gemini in Build 15: the controller does the language review and records it wi
 - beki_q: the 相談 family (するべき／すべき, です／だ／だと思います, 相談します, ほうがいい, たらいい; with すぐ, 誰かに, 周りの人に, 一人で抱え込まないで…) and 誰かに聞く／話す／助けを求める go on; 報告 (a real answer, 部長's line follows) branches to tanaka_houkoku; naming 田中先輩 branches to tanaka_me. がんばります／大丈夫です／はい are rejected (they don't answer a どうする question). はい、相談するべきです is a miss on purpose (はい does not answer a wh-question).
 - Pins: やりとり 1012940, 中心 1424550/1, 抱え込む 1633980/2 (take upon oneself), 今後とも 2133820 (merged by readings:), 起きる 1223640/3 (to occur). Readings: 一人 ひとり (kuromoji gave いちにん), 弊社, 御社, 大役, 欄.
 - Probe (real JMdict, 50 answers): 50/50 as intended (33 to tanaka_yes, 5 to tanaka_houkoku, 4 to tanaka_me, 8 misses incl. 相談するべきではありません and 一人で抱え込むべきです).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

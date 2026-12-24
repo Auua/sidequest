@@ -12,3 +12,7 @@ No Gemini in Build 15: the controller does the language review and records it wi
 - Etiquette: the 上座 in a meeting room (hedged: some offices don't mind). seat_again offers only the two others (move near the door, or stand up). After the slip 部長 comes in first (お、もう来てたか), and buchou_enter's 待たせたね／さあ、座って follows on every path; after moving to the door seat, 座って is a little redundant but harmless.
 - No typed input (C). Pins: 待たせる 1641100 (待たせ merged with base 待たせる), 二年目 authored gloss (no JMdict entry). Readings: 会議室 merged (kuromoji split 会議／室 inside the quote), 上座 かみざ, 窓側 まどがわ, 精一杯 せいいっぱい, 一人 ひとり.
 - validate warnings kept: 二年目 (gloss pin), せる／させる (causatives split by kuromoji).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

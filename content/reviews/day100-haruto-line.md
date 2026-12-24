@@ -12,3 +12,7 @@ No Gemini in Build 15: the controller does the language review and records it wi
 - Continuity: the team 花見 (tentatively Fri 2 Apr) and going with 鈴木さん to keep the spot (day100-hanami-plan); 田中先輩's last office day is this Friday, 12 Mar (ruling 1; h_tanaka).
 - Etiquette: answering his two-person invitation by asking to invite the coworkers (hedged); ask_again offers only the two others. Relationship partner +1 in reply (both options).
 - No typed input. Pins: 辺 1512070/1, 初め 1342540/1, ほっと 1011660/1, 桜並木 2839403, 咲き具合 authored gloss (merged by readings:). Readings: 二人 ふたり, 金曜 きんよう, 川沿い, 場所取り, 夜桜.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
