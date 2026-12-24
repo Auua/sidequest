@@ -1,0 +1,332 @@
+# Day 78, 昼 at the office 休憩室 (Monday 15 February 2027; all profiles; C T). Story ruling 1: the April 人事異動 is
+#   announced on Fri 19 Feb; today the office hums with rumours. 中村さん heard from 総務's 西村さん that someone in the team
+#   will move; 鈴木さん fears it is him; 田中先輩 comes back with coffee, overhears (だれか異動するんだって？) and laughs it
+#   off (毎年この時期になると、そういううわさが出るのよ). Then 中村さん: 確定申告 starts tomorrow (the day-78 news), and
+#   医療費が十万円を超えると、税金が戻ってくるらしい; 田中先輩: 薬局の分も入るんだって; she decides to gather her receipts
+#   tonight (day78-receipts).
+# Canon before today: day 65 (総務's 西村さん mails everyone); day 66 (鈴木さん is 二十三, first-year); day 71–72 (大川商事's
+#   change; 森課長's test Wed 24 Feb); 中村さん speaks です／ます to the player (〜んですって, day 73); 田中先輩 casual.
+# Flow: open → nakamura_rumour (らしい) → suzuki_ask → nakamura_explain (らしい) → suzuki_worry → react (choice; etiquette:
+#   offering to ask 部長 directly who is moving → react_again with the two others) → nakamura_who → tanaka_in →
+#   tanaka_ask (んだって？) → tell_q (typed: 金曜日に人事異動が発表されるそうです) → tanaka_laugh → suzuki_relief →
+#   nakamura_tax (そうです, らしい) → tanaka_receipts (んだって) → think (choice, both fine) → tanaka_end → close → done.
+# Grammar:
+#   g-rashii (new; vault "普通形らしい (kuulopuhe, paattely)"): nakamura_rumour (発表されるらしい), nakamura_explain (異動する
+#     らしい), nakamura_tax (戻ってくるらしい).
+#   g-n-datte (new; vault "普通形んだって？ (puhekielinen kuulopuhe)"): tanaka_ask (異動するんだって？), tanaka_receipts
+#     (入るんだって; the falling statement form).
+#   Review: g-sou-desu-denbun (nakamura_tax 明日からだそうですね; tell_q's expected answer 〜そうです).
+# Registers: 中村さん and 鈴木さん polite to the player; 田中先輩 casual; the player です／ます to all three.
+# Etiquette point: personnel decisions are confidential until announced; asking the boss directly who is moving can put
+#   him in an awkward spot (hedged).
+# Tax line: 中村さん only passes on what she heard (らしい); the real rule is explained at the 税務署 on day 81.
+# Reads: none. Flags set: none.
+# validate warnings kept: 二月十五日, 一年目, 十万円 (dates and counters, read via readings:); せる in react_again (from
+#   困らせる in a hint note, split by kuromoji).
+# New canon: 田中先輩 went to the dentist last year (she will add up her own receipts too); the player's medical visits in
+#   2026 are the cold in December (canon day 11) and, new, a sprained ankle in the summer (整形外科, see day78-receipts).
+id: day78-rumour
+title: 昼・異動のうわさ
+review: unreviewed
+start: open
+readings:
+  中村: なかむら
+  鈴木: すずき
+  田中: たなか
+  西村: にしむら
+  二月十五日: にがつじゅうごにち
+  月曜日: げつようび
+  金曜日: きんようび
+  人事異動: じんじいどう
+  一年目: いちねんめ
+  十万円: じゅうまんえん
+  確定申告: かくていしんこく
+  医療費: いりょうひ
+  整形外科: せいけいげか
+  暮れ: くれ
+  領収書: りょうしゅうしょ
+  ひそひそ話: ひそひそばなし
+  引き出し: { reading: ひきだし, base: 引き出し }
+  困らせ: { reading: こまらせ, base: 困らせる }
+  気になり: { reading: きになり, base: 気になる }
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  ひく: { id: 1169250, sense: 6 }    # 風邪をひいて: "to catch (a cold)" (AUTHORING pin)
+  真っ青: { id: 1604080, sense: 2 }  # 顔が真っ青: "ghastly pale, white as a sheet"
+  超える: { id: 1593070, sense: 2 }  # 十万円を超える: "to exceed"
+  迎える: { id: 1253190, sense: 4 }  # 春を迎える: "to reach (a certain time)"
+  引き出し: { id: 1601650, sense: 1 }  # 引き出しの中: "drawer" (kuromoji reads it as the verb 引き出す)
+nodes:
+  open:
+    type: line
+    text: 二月十五日、月曜日。昼休みに休憩室でお弁当を食べていると、中村さんが少し声を小さくして話しかけてきた。
+    source: authored
+    hints:
+      ja: お昼休みです。休む部屋でお弁当を食べています。中村さんが、小さい声で話しはじめました。
+      note: 「休憩室」＝会社で休むための部屋。「話しかける」＝人に話しはじめる。
+      en: Monday, the fifteenth of February. I'm eating my packed lunch in the break room when Nakamura-san leans in and speaks a little more quietly.
+    teach: { words: [話しかける] }
+    next: nakamura_rumour
+
+  nakamura_rumour:
+    type: line
+    speaker: nakamura
+    text: ねえ、聞きました？ 四月の人事異動、今週の金曜日に発表されるらしいですよ。
+    source: authored
+    hints:
+      ja: 中村さんは、四月に仕事の場所が変わる人が、金曜日にわかると聞いたそうです。
+      note: 「人事異動」＝会社の中で、仕事や働く場所が変わること。「発表」＝みんなに知らせること。「〜らしい」＝人から聞いた話（自分では確かめていない）。
+      en: Hey, have you heard? Apparently the April transfers will be announced this Friday.
+    teach: { words: [人事異動, 発表], grammar: [g-rashii] }
+    next: suzuki_ask
+
+  suzuki_ask:
+    type: line
+    speaker: suzuki
+    text: 人事異動って、毎年あるんですか？ 僕、会社で春を迎えるのは初めてなので……。
+    source: authored
+    hints:
+      ja: 鈴木さんは一年目なので、人事異動のことをよく知りません。
+      note: 「〜って」＝〜は（話し言葉）。「迎える」＝ある時が来るのを待って、その時になる。
+      en: Do transfers happen every year? It's my first spring at the company, so...
+    teach: { words: [迎える] }
+    next: nakamura_explain
+
+  nakamura_explain:
+    type: line
+    speaker: nakamura
+    text: 春は、だいたいありますね。それで、総務の西村さんの話だと、うちのチームからも、だれか異動するらしいんです。
+    source: authored
+    hints:
+      ja: 西村さんから聞いた話では、このチームの中にも、ほかの所に行く人がいるそうです。
+      note: 「総務」＝会社の中の、いろいろな事務をする部署。「異動」＝仕事や場所が変わること。「〜の話だと」＝〜から聞いたことでは。
+      en: Most springs, yes. And according to Nishimura-san in General Affairs, someone from our team is apparently being transferred too.
+    teach: { words: [総務, 異動], grammar: [g-rashii] }
+    next: suzuki_worry
+
+  suzuki_worry:
+    type: line
+    speaker: suzuki
+    text: えっ、まさか僕ですか？ まだ一年目なのに……。
+    source: authored
+    hints:
+      ja: 鈴木さんは、自分が異動するのではないかと心配しています。
+      note: 「まさか」＝そんなことはないと思うけれど、もしかして。「一年目」＝会社に入って最初の一年。
+      en: What, surely not me? I'm only in my first year...
+    teach: { words: [まさか] }
+    next: react
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  react:
+    type: choice
+    text: 鈴木さんの顔が、真っ青になっている。
+    source: authored
+    hints:
+      ja: 鈴木さんは、とても心配しています。何と言いましょうか。
+      note: 「真っ青」＝（心配やこわさで）顔の色がとても悪いこと。「うわさ」＝本当かどうかわからない、人の話。
+      en: Suzuki-san has gone white as a sheet.
+    teach: { words: [真っ青] }
+    options:
+      - text: 一年目で異動することは、あまりないと思いますよ。
+        en: I don't think people get transferred much in their first year.
+        next: nakamura_who
+      - text: 大丈夫ですよ。まだ、ただのうわさですから。
+        en: It's fine. It's only a rumour for now.
+        next: nakamura_who
+      - text: じゃあ、部長に、だれが異動するのか直接聞いてみましょうか。
+        en: Then shall I ask the department head directly who's being transferred?
+        next: react_again
+        etiquette:
+          ja: 人事異動は、発表されるまで、ふつうは秘密です。上司に「だれが異動するのか」と直接聞くと、上司を困らせてしまうことがあります。発表を待つのが一般的です。
+          en: Personnel moves are usually confidential until they are announced. Asking your boss directly who is moving can put them in an awkward spot; most people simply wait for the announcement.
+
+  # After the slip: only the two remaining options.
+  react_again:
+    type: choice
+    speaker: nakamura
+    text: えっ、それはだめですよ！ 部長も、発表までは言えないんですから。困らせちゃいます。
+    source: authored
+    hints:
+      ja: 中村さんは、部長に聞かないほうがいいと言っています。鈴木さんに、ほかの言葉をかけましょう。
+      note: 「発表までは」＝発表の日になるまでは。「困らせる」＝人を困った気持ちにする。
+      en: Oh, no, you can't do that! The department head can't say anything before the announcement. You'd put him on the spot.
+    teach: { words: [困らせる] }
+    options:
+      - text: そうですね、すみません。……鈴木さん、一年目で異動することは、あまりないと思いますよ。
+        en: You're right, sorry. ...Suzuki-san, I don't think people get transferred much in their first year.
+        next: nakamura_who
+      - text: そうですね。……鈴木さん、大丈夫ですよ。まだ、ただのうわさですから。
+        en: True. ...Suzuki-san, it's fine. It's only a rumour for now.
+        next: nakamura_who
+
+  nakamura_who:
+    type: line
+    speaker: nakamura
+    text: そうですよね。でも、だれなんだろう……。気になりますね。
+    source: authored
+    hints:
+      ja: 中村さんも、だれが異動するのか知りたいと思っています。
+      note: 「気になる」＝そのことが心から離れない、知りたい。
+      en: That's true. But who could it be... I can't stop wondering.
+    teach: { words: [気になる] }
+    next: tanaka_in
+
+  tanaka_in:
+    type: line
+    text: そこへ、コーヒーを買いに行っていた田中先輩が戻ってきた。三人の顔を見て、首をかしげている。
+    source: authored
+    hints:
+      ja: 田中先輩が帰ってきました。三人の様子が少し変なので、不思議に思っています。
+      note: 「そこへ」＝ちょうどその時に。「首をかしげる」＝わからない時に、頭を少し横に曲げる。
+      en: Just then Tanaka-senpai comes back from buying coffee. She looks at the three of us and tilts her head.
+    teach: { words: [かしげる] }
+    next: tanaka_ask
+
+  tanaka_ask:
+    type: line
+    speaker: tanaka
+    text: なになに？ 三人でひそひそ話？ ……あ、聞こえちゃった。だれか異動するんだって？
+    source: authored
+    hints:
+      ja: 田中先輩は、だれかが異動すると聞いて、本当かどうか聞いています。
+      note: 「ひそひそ」＝小さい声で話す様子。「〜んだって？」＝〜と聞いたけど、本当？（くだけた言い方）。
+      en: What's this? A secret huddle, the three of you? ...Oh, I heard. Someone's being transferred, is that it?
+    teach: { words: [ひそひそ話], grammar: [g-n-datte] }
+    next: tell_q
+
+  # The hearsay そうです (review) with the news: 金曜日に人事異動が発表される, with or without 四月の, に／は, らしいです as
+  # the other hearsay form, and the team half (うちのチームからも誰か異動する). A bare はい or 異動です says nothing. Casual
+#   forms (〜そうだ, 〜んだって) are left out: the player speaks です／ます to 田中先輩 throughout.
+  tell_q:
+    type: input
+    text: 田中先輩に、中村さんから聞いたことを伝えよう。
+    source: authored
+    hints:
+      ja: 「金曜日に、人事異動が発表されるそうです」
+      note: 「〜そうです」＝人から聞いたことを伝える言い方。「発表される」＝発表する、の受け身。
+      en: I'll tell Tanaka-senpai what I heard from Nakamura-san.
+    accept:
+      - prefix: ['', はい、, 中村さんによると、, 中村さんの話では、, 中村さんの話だと、, 西村さんの話では、]
+        core:
+          - 金曜日に人事異動が発表されるそうです
+          - 金曜日に四月の人事異動が発表されるそうです
+          - 四月の人事異動が金曜日に発表されるそうです
+          - 今週の金曜日に人事異動が発表されるそうです
+          - 人事異動が金曜日に発表されるそうです
+          - 人事異動は金曜日に発表されるそうです
+          - 人事異動が今週の金曜日に発表されるそうです
+          - 人事異動は今週の金曜日に発表されるそうです
+          - 金曜に人事異動が発表されるそうです
+          - 人事異動が金曜に発表されるそうです
+          - 金曜日に異動が発表されるそうです
+          - 異動は金曜日に発表されるそうです
+          - 金曜日に発表されるそうです
+          - 金曜日に人事異動の発表があるそうです
+          - 金曜日に異動の発表があるそうです
+          - 金曜日に人事異動が発表されるらしいです
+          - 人事異動が金曜日に発表されるらしいです
+          - 人事異動は金曜日に発表されるらしいです
+          - 金曜日に発表されるらしいです
+          - 金曜日に人事異動が発表されるんですって
+      - prefix: ['', はい、, 中村さんによると、, 中村さんの話では、, 中村さんの話だと、, 西村さんの話では、]
+        core:
+          - うちのチームからも誰か異動するそうです
+          - うちのチームから誰か異動するそうです
+          - うちのチームからも誰か異動するらしいです
+          - うちのチームから誰か異動するらしいです
+          - チームの誰かが異動するそうです
+          - 誰かが異動するそうです
+          - 誰か異動するそうです
+          - 誰かが異動するらしいです
+    next: tanaka_laugh
+
+  tanaka_laugh:
+    type: line
+    speaker: tanaka
+    text: あはは、毎年この時期になると、そういううわさが出るのよ。うわさは、うわさ。金曜日になれば、わかるって。
+    source: authored
+    hints:
+      ja: 田中先輩は笑っています。毎年この季節には、同じような話が出るそうです。金曜日まで待てばいい、と言っています。
+      note: 「時期」＝一年の中の、ある時。「うわさ」＝本当かどうかわからない、人の話。「〜ば、わかるって」＝〜ばわかるよ（くだけた言い方）。
+      en: Ha ha, every year around this time rumours like that go round. A rumour's just a rumour. Come Friday, we'll know.
+    teach: { words: [時期, うわさ] }
+    next: suzuki_relief
+
+  suzuki_relief:
+    type: line
+    speaker: suzuki
+    text: そうですよね……。じゃあ、金曜日まで、気にしないで仕事に集中します！
+    source: authored
+    hints:
+      ja: 鈴木さんは、少し安心しました。仕事をがんばるそうです。
+      note: 「気にしない」＝心配しない、考えない。「集中する」＝一つのことだけに心を向ける。
+      en: You're right... Then until Friday I'll stop worrying and focus on my work!
+    teach: { words: [集中] }
+    next: nakamura_tax
+
+  nakamura_tax:
+    type: line
+    speaker: nakamura
+    text: そういえば、確定申告って、明日からだそうですね。医療費が十万円を超えると、税金が戻ってくるらしいですよ。
+    source: authored
+    hints:
+      ja: 中村さんは、税金の話を始めました。病院に十万円より多く払った人は、お金が少し返ってくると聞いたそうです。
+      note: 「確定申告」＝一年の収入や税金を、税務署に知らせる手続き。「医療費」＝病院や薬に払ったお金。「超える」＝ある数より多くなる。「〜そうです」「〜らしい」＝聞いた話。
+      en: Speaking of which, I hear tax returns open tomorrow. Apparently if your medical costs go over a hundred thousand yen, you get some tax back.
+    teach: { words: [確定申告, 医療費, 超える, 税金], grammar: [g-sou-desu-denbun, g-rashii] }
+    next: tanaka_receipts
+
+  tanaka_receipts:
+    type: line
+    speaker: tanaka
+    text: 薬局で払った分も入るんだって。私も去年は歯医者に通ったから、計算してみようかな。
+    source: authored
+    hints:
+      ja: 田中先輩は、薬局のお金も入ると聞いたそうです。先輩も、去年のお金を足してみるそうです。
+      note: 「〜んだって」＝〜そうだよ（聞いた話を伝える、くだけた言い方）。「通う」＝何度も行く。「計算する」＝数を足したりして答えを出す。
+      en: Apparently what you pay at the pharmacy counts too. I went to the dentist a lot last year, so maybe I'll add mine up.
+    teach: { words: [計算], grammar: [g-n-datte] }
+    next: think
+
+  # Both options are fine (not tracked); either way the evening quest collects every 2026 receipt.
+  think:
+    type: choice
+    text: 去年、病院に行ったのは……。
+    source: authored
+    hints:
+      ja: 去年、病院に行ったことを思い出しましょう。
+      note: 「暮れ」＝年の終わり。「足をくじく」＝足首を変に曲げて、けがをする。「整形外科」＝骨や関節を見る病院。
+      en: Last year, the times I went to a doctor were...
+    options:
+      - text: 私も、去年の暮れに風邪をひいて、病院と薬局に行きました。
+        en: I caught a cold at the end of last year too, and went to the clinic and the pharmacy.
+        next: tanaka_end
+      - text: 私も、夏に足をくじいて、しばらく整形外科に通っていたんです。
+        en: I sprained my ankle in the summer, too, and went to an orthopaedic clinic for a while.
+        next: tanaka_end
+
+  tanaka_end:
+    type: line
+    speaker: tanaka
+    text: じゃあ、今夜、領収書を集めてみたら？ 思ったより、たまってるかもよ。
+    source: authored
+    hints:
+      ja: 田中先輩は、今夜、病院や薬局の紙を全部出してみたらいい、と言っています。
+      note: 「領収書」＝お金を払ったことを書いた紙。「思ったより」＝考えていたより。「たまる」＝少しずつ多くなる。
+      en: Then why not gather your receipts tonight? You might have more than you think.
+    teach: { words: [領収書, たまる] }
+    next: close
+
+  close:
+    type: line
+    text: 人事異動のうわさと、医療費の領収書。今夜は、引き出しの中を探してみよう。
+    source: authored
+    hints:
+      ja: 今日の昼は、異動の話と、税金の話を聞きました。夜、家で領収書を探します。
+      note: 「引き出し」＝机やたんすの、手前に引いて開ける箱。「探す」＝見つけようとする。
+      en: Rumours of transfers, and medical receipts. Tonight I'll go through my drawers.
+    teach: { words: [引き出し] }
+    next: done
+
+  done:
+    type: end
