@@ -1,0 +1,374 @@
+# Day 85, 昼 at the office (Monday 22 February 2027; all profiles; story ruling 1; C T).
+#   山本部長 asks her to be 幹事 of 田中先輩's 送別会 (田中先輩 organised the 忘年会 in December; now it's her turn);
+#   中村さん helps. They pick the date (Fri 5 Mar, 19:00: the 26th is the 納品, 部長 is away on the 12th, and 田中先輩
+#   spends her weekends on the 横浜 move), the place (居酒屋「まるや」's 個室, as in the 忘年会) and who comes (開発部's
+#   eleven, 田中先輩 included, plus 総務's 西村さん: twelve), 会費 ¥5,000 (the 主役 doesn't pay), the gift (¥1,000 each,
+#   flowers or a card case, details later) kept secret from 田中先輩. まるや is closed on Mondays: she phones tomorrow.
+# Canon before today: day 5 (the 忘年会 sign-up sheet: 開発部, まるや, 幹事 田中), day 19 (忘年会 at まるや), day 61
+#   (nomikai at まるや), day 64 (森課長's test Wed 24 Feb; 納品 Fri 26 Feb), day 65 (総務's 西村さん), day 82 (田中先輩 moves
+#   to the 横浜支社 on 1 April; she is here until March; the handover starts this week).
+# Flow: open (昼休み明け、部長に呼ばれた) → bucho_ask (幹事を頼めないかな) → accept (choice; etiquette: grumbling
+#   面倒だなあ → accept_again with the two good answers) → bucho_help (中村さん helps; weekends 田中さん is busy with the
+#   move; decide with 中村さん) → nakamura_hi → calendar (document: the Fridays) → date_q (typed: 三月五日の金曜日はどう
+#   ですか) → nakamura_shop (居酒屋とか、イタリアンとか; …にしますか？ それとも…？) → shop_choice (both fine; the nicer
+#   place → shop_nice → maruya) → maruya (個室, 会費) → invite_q (typed, それとも: 開発部だけにしますか、それとも、西村さん
+#   も呼びますか; "just 開発部" branches to nakamura_only) → nakamura_yes | nakamura_only → nakamura_count (十二人) →
+#   nakamura_gift (花とか、名刺入れとか) → secret (言わないことにしましょう) → tanaka_back → tanaka_choice (both fine) →
+#   tanaka_reply → close (定休日; she'll call tomorrow; a sneeze: masks after work) → done.
+# Grammar (coverage map rows for day 85, status new; notes created here):
+#   g-toka-toka (vault "～とか～とか (epamuodollinen esimerkkilista)"): nakamura_shop (居酒屋とか、イタリアンとか),
+#     nakamura_gift (花とか、名刺入れとか、新しい職場で使える物).
+#   g-soretomo (vault "AそれともB (vai)"): nakamura_shop (いつもの居酒屋にしますか？ それとも…), nakamura_yes and
+#     nakamura_only (after her typed それとも question in invite_q).
+#   Review: g-koto-ni-suru (secret 言わないことにしましょう; close 明日電話することにした).
+# Carried over: 幹事, 会費 (day 5), 送別会 is new; 納品 (day 64), 引き継ぎ (day 82).
+# Registers: 部長 plain and warm to her (〜かな, 〜てくれ); she answers in polite keigo (やらせていただきます). 中村さん
+#   polite です／ます (as day 78); 田中先輩 soft casual.
+# Etiquette point: when a superior asks you to take on a job such as 幹事, openly grumbling (面倒だなあ) sounds rude;
+#   people usually accept (やらせていただきます), or accept and ask for help if worried (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 85 farewell organiser"): the twelve; 会費 ¥5,000 (主役 free); まるや closed on Mondays.
+# validate warnings kept: the merged dates and counts (三月五日, 二月二十六日, 十二人, 千円…; read right by readings:).
+id: day85-farewell-organiser
+title: 昼・送別会の幹事
+review: unreviewed
+start: open
+readings:
+  三月五日: さんがついつか
+  二月二十六日: にがつにじゅうろくにち
+  三月十二日: さんがつじゅうににち
+  五日: いつか
+  十二日: じゅうににち
+  七時: しちじ
+  十一人: じゅういちにん
+  十二人: じゅうににん
+  五千円: ごせんえん
+  千円: せんえん
+  一人: ひとり
+  開発部: かいはつぶ
+  名刺入れ: めいしいれ
+  定休日: ていきゅうび
+  送別会: そうべつかい
+  引っ越し: ひっこし
+  土日: どにち
+  二人: ふたり
+  何の: なんの
+  忘年会: ぼうねんかい
+  頼め: { reading: たのめ, base: 頼む }   # 頼めないかな: the potential of 頼む
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  個室: { id: 1264750, sense: 2 }   # まるやの個室: "private room (in a restaurant)"
+  主役: { id: 1326290, sense: 2 }   # 田中さんは主役: "central figure (of an event)"
+  日にち: { id: 1611370, sense: 1 } # 日にちを決める: "date (of a planned event)"
+  呼ぶ: { id: 1266440, sense: 3 }   # 西村さんも呼ぶ: "to invite"
+nodes:
+  open:
+    type: line
+    text: 二月二十二日、月曜日。昼休みが終わって席に戻ると、山本部長に「ちょっといいかな」と呼ばれた。
+    source: authored
+    hints:
+      ja: 月曜日の昼休みのあと、部長が{player}さんを呼びました。話があるようです。
+      note: 「昼休み」＝昼ご飯を食べる、休みの時間。「ちょっといいかな」＝少し話してもいいか、という言い方。「呼ばれる」＝人に「来て」と言われる。
+      en: "Monday, 22 February. When I get back to my desk after lunch, Mr Yamamoto calls me over: \"Have you got a minute?\""
+    next: bucho_ask
+
+  bucho_ask:
+    type: line
+    speaker: yamamoto
+    text: 田中さんの送別会のことなんだが、{player}さんに幹事を頼めないかな。忘年会の時は田中さんが幹事だったから、今度はだれかが田中さんのためにやってあげないとね。
+    source: authored
+    hints:
+      ja: 部長は、田中さんの送別会の準備をする係を、{player}さんにお願いしたいと言っています。忘年会は田中さんが準備しました。
+      note: 「送別会」＝遠くへ行く人や、やめる人のための会。「幹事」＝会の準備をする係の人。「頼めないかな」＝お願いできないか（やわらかい頼み方）。
+      en: "It's about Ms Tanaka's farewell party. Could I ask you to organise it? She was the organiser for the year-end party, so this time someone ought to do it for her."
+    teach: { words: [送別会, 幹事, 頼む] }
+    next: accept
+
+  # Options 1 and 2 are fine; option 3 is the etiquette slip (grumbling to 部長); its en is literal.
+  accept:
+    type: choice
+    text: 幹事は初めてだ。部長に返事をしよう。
+    source: authored
+    hints:
+      ja: 部長に、ていねいに返事をしましょう。
+      note: 「やらせていただきます」＝やります、のとてもていねいな言い方（自分がすることを、へりくだって言う）。「手伝う」＝人の仕事を一緒にする。
+      en: I've never organised a party before. I'll give Mr Yamamoto my answer.
+    options:
+      - { text: はい、ぜひやらせていただきます。, en: "Yes, I'd be glad to.", next: bucho_help }
+      - { text: わかりました。初めてなので、だれかに手伝ってもらってもいいですか。, en: "All right. It's my first time, so could someone help me?", next: bucho_help }
+      - text: えー、幹事ですか……。面倒だなあ。
+        en: "Oh, organiser? …What a pain."
+        next: accept_again
+        etiquette:
+          ja: 上の人に仕事や係を頼まれた時、「面倒だ」と顔や言葉に出すと、失礼に聞こえることがあります。引き受ける時は「やらせていただきます」、心配な時は「手伝ってもらってもいいですか」のように、引き受けてから相談することが多いです。
+          en: When someone above you asks you to take on a job or a role, letting "what a pain" show in your face or words can sound rude. People usually accept (やらせていただきます), or accept first and then ask for help if they are worried (手伝ってもらってもいいですか).
+
+  # After the slip: only the two good answers.
+  accept_again:
+    type: choice
+    text: ……部長が、困ったように笑っている。田中さんには、いつもお世話になっているのに。言い直そう。
+    source: authored
+    hints:
+      ja: 田中さんのための会です。部長に、ちゃんと返事をしましょう。
+      note: 「困ったように」＝困っている様子で。「お世話になる」＝助けてもらう。「言い直す」＝もう一度、別の言い方で言う。
+      en: …Mr Yamamoto gives an awkward smile. And Ms Tanaka always looks after me. I'll start again.
+    options:
+      - { text: すみません、冗談です。ぜひやらせていただきます。, en: "Sorry, I was joking. I'd be glad to.", next: bucho_help }
+      - { text: 失礼しました。初めてなので、だれかに手伝ってもらってもいいですか。, en: "Sorry. It's my first time, so could someone help me?", next: bucho_help }
+
+  bucho_help:
+    type: line
+    speaker: yamamoto
+    text: ありがとう。中村さんも手伝ってくれるそうだ。田中さんは、週末は横浜への引っ越しの準備で忙しいらしい。日にちやお店は、二人で相談して決めてくれ。
+    source: authored
+    hints:
+      ja: 中村さんも一緒に準備します。田中さんは、土曜日と日曜日は引っ越しの準備があります。日にちとお店は、中村さんと話して決めます。
+      note: 「引っ越し」＝住む所を変えること。「準備」＝前もって用意すること。「日にち」＝何日か、ということ。「相談する」＝人と話して、一緒に考える。
+      en: "Thanks. Ms Nakamura says she'll help too. Ms Tanaka is busy at weekends getting ready for her move to Yokohama, it seems. Talk it over between you and decide the date and the place."
+    teach: { words: [引っ越し, 準備, 日にち, 相談] }
+    next: nakamura_hi
+
+  nakamura_hi:
+    type: line
+    speaker: nakamura
+    text: "{player}さん、よろしくお願いします！ 二人でがんばりましょう。まず、日にちから決めませんか。週末はだめだから、金曜日の夜がいいと思うんです。"
+    source: authored
+    hints:
+      ja: 中村さんが来ました。最初に日にちを決めます。土曜日と日曜日はだめなので、金曜日の夜にしたいです。
+      note: 「まず」＝最初に。「〜ませんか」＝一緒にしようと、やわらかく誘う言い方。
+      en: "Let's do this together! Shall we start with the date? Weekends are out, so I think a Friday evening would be good."
+    next: calendar
+
+  calendar:
+    type: line
+    style: document
+    text: |-
+      【チームの予定】
+      二月二十六日（金）　大川商事に納品
+      三月五日（金）　（予定なし）
+      三月十二日（金）　山本部長、大阪に出張
+      ※田中さん：土日は、引っ越しの準備
+    source: authored
+    hints:
+      ja: 二十六日は納品の日です。十二日は部長がいません。五日の金曜日は、何も予定がありません。
+      note: 「納品」＝作った物を、お客さんに渡すこと。「出張」＝仕事で、ほかの町へ行くこと。「土日」＝土曜日と日曜日。
+      en: "[Team schedule] Fri 26 Feb: delivery to Okawa Shoji / Fri 5 Mar: (nothing planned) / Fri 12 Mar: Mr Yamamoto on a business trip to Osaka / *Ms Tanaka: weekends, getting ready for the move"
+    teach: { words: [納品, 出張] }
+    next: date_q
+
+  # Fri 5 Mar is the only free Friday on the calendar (today is Mon 22 Feb, so 来週の金曜日 is the 5th too). Proposals
+  # (〜はどうですか／〜にしませんか／〜がいいと思います／〜にしましょう) with 三月五日, 五日, 来週の金曜日, plain 五日で.
+  # Rejected: 二十六日 (the 納品), 十二日 (部長 away), はい (tested).
+  date_q:
+    type: input
+    text: 予定を見ると、空いている金曜日は一日だけだ。中村さんに言おう。
+    source: authored
+    hints:
+      ja: 何も予定がない金曜日は、三月五日です。「三月五日の金曜日はどうですか」と言いましょう。
+      note: 「空いている」＝予定がない。「〜はどうですか」＝相手の考えを聞きながら、すすめる言い方。
+      en: Looking at the schedule, there's only one free Friday. I'll tell Ms Nakamura.
+    accept:
+      - 三月五日の金曜日はどうですか
+      - prefix: [三月五日の金曜日, 三月五日, 五日の金曜日, 五日, 来週の金曜日, 来週の金曜日の五日]
+        core: [はどうですか, はどうでしょうか, がいいと思います, がいいです, にしませんか, にしましょう, でどうですか, はいかがですか, ならみんな大丈夫ですね, しかないですね, がよさそうですね, でいいですか, はどうですかね, がいい, はどう, にしよう, にしましょうか,
+          がいいんじゃないですか, はどうでしょう, はいかがでしょうか, でどうでしょうか]
+    next: nakamura_shop
+
+  nakamura_shop:
+    type: line
+    speaker: nakamura
+    text: 五日ですね。じゃあ、三月五日の金曜日、七時からにしましょう。次はお店ですね。居酒屋とか、イタリアンとか、いろいろありますけど……。いつもの居酒屋にしますか？ それとも、ちょっといいお店にしますか？
+    source: authored
+    hints:
+      ja: 日にちは三月五日の七時からです。お店は、居酒屋やイタリア料理の店などがあります。いつもの居酒屋か、少し高いお店か、どちらがいいか聞いています。
+      note: 「〜とか、〜とか」＝例をいくつか言う、くだけた言い方。「〜にしますか？ それとも〜にしますか？」＝二つのうち、どちらにするか聞く言い方。「イタリアン」＝イタリア料理の店。
+      en: "The fifth, then. Let's make it Friday 5 March, from seven. Next, the place. There are izakayas, Italian places, all sorts… Shall we go with the usual izakaya? Or somewhere a bit nicer?"
+    teach: { grammar: [g-toka-toka, g-soretomo] }
+    next: shop_choice
+
+  # Both fine: the usual まるや, or the nicer place first (then 中村さん names the 会費 and 田中さん's love of まるや).
+  shop_choice:
+    type: choice
+    text: 田中さんは、まるやが好きだ。忘年会も、一月の飲み会も、まるやだった。
+    source: authored
+    hints:
+      ja: どちらでもいいです。自分の考えを言いましょう。
+      note: 「個室」＝ほかの客から分かれた、自分たちだけの部屋。「せっかく」＝特別な時だから。
+      en: Ms Tanaka loves Maruya. The year-end party and the drinks in January were both at Maruya.
+    options:
+      - { text: いつものまるやがいいと思います。個室もありますし。, en: "I think the usual place, Maruya, would be good. They've got private rooms too.", next: maruya }
+      - { text: せっかくだから、ちょっといいお店もいいですね。, en: "Since it's a special occasion, somewhere nicer would be nice too.", next: shop_nice }
+
+  shop_nice:
+    type: line
+    speaker: nakamura
+    text: いいですね。でも、いいお店だと、会費が一万円ぐらいになっちゃうかも。それに田中さん、「やっぱりまるやが一番落ち着く」って、いつも言ってますよ。
+    source: authored
+    hints:
+      ja: 高いお店だと、一人のお金が一万円ぐらいになります。田中さんは、まるやが一番好きだと言っています。
+      note: 「会費」＝会に出る人が払うお金。「〜ちゃう」＝〜てしまう（話し言葉）。「落ち着く」＝心が静かで、気持ちがいい。
+      en: "Sounds nice. But a nice place might make it about ten thousand yen each. And Ms Tanaka always says, 'Maruya's still the most relaxing place.'"
+    teach: { words: [落ち着く] }
+    next: maruya
+
+  maruya:
+    type: line
+    speaker: nakamura
+    text: まるやの個室なら、忘年会と同じで、みんなでゆっくり話せますね。会費は五千円ぐらいでどうでしょう。田中さんは主役だから、払わなくていいことにして。
+    source: authored
+    hints:
+      ja: まるやの、自分たちだけの部屋にします。お金は一人五千円です。田中さんの送別会なので、田中さんは払いません。
+      note: 「個室」＝ほかの客から分かれた部屋。「主役」＝その会の、いちばん大事な人。「払わなくていい」＝払う必要がない。
+      en: "In Maruya's private room we can all talk at leisure, like at the year-end party. How about about five thousand yen each? Ms Tanaka's the guest of honour, so let's say she doesn't pay."
+    teach: { words: [個室, 主役] }
+    next: invite_think
+
+  invite_think:
+    type: line
+    text: 次は、だれを呼ぶかだ。開発部のみんなは、もちろん来る。でも田中さんは、総務の西村さんとも仲がいい。よくお昼を一緒に食べている。
+    source: authored
+    hints:
+      ja: 開発部の人は、みんな呼びます。総務の西村さんは、田中さんの友だちです。西村さんも呼ぶか、考えます。
+      note: 「呼ぶ」＝会に来てもらう。「総務」＝会社の中の、事務や人の仕事をする部。「仲がいい」＝友だちのように親しい。
+      en: Next is who to invite. Everyone in the development department will come, of course. But Ms Tanaka is close to Ms Nishimura in General Affairs too. They often have lunch together.
+    teach: { words: [呼ぶ, 総務] }
+    next: invite_q
+
+  # The それとも target: 開発部だけにしますか、それとも、西村さんも呼びますか (誘いますか, 総務の西村さんも, 声をかけますか,
+  # 呼びましょうか). The plain question 西村さんも呼びますか／呼びませんか is correct too and accepted. "Just 開発部" as a
+  # proposal (開発部だけにしましょうか) branches to nakamura_only, where 中村さん suggests 西村さん. Rejected: はい,
+  # 開発部 (tested).
+  invite_q:
+    type: input
+    text: 開発部だけにするか、西村さんも呼ぶか。中村さんに聞いてみよう。
+    source: authored
+    hints:
+      ja: 「開発部だけにしますか。それとも、西村さんも呼びますか」と、二つのうちどちらか聞きましょう。
+      note: 「〜にしますか、それとも〜ますか」＝二つのうち、どちらにするか聞く言い方。「誘う」＝一緒に行こうと言う。
+      en: Just the development department, or invite Ms Nishimura too? I'll ask Ms Nakamura.
+    accept:
+      - 開発部だけにしますか、それとも、西村さんも呼びますか
+      - prefix: [開発部だけにしますか、, 開発部の人だけにしますか、, 開発部だけですか、, 開発部のみんなだけにしますか、, 開発部だけで呼びますか、, 開発部だけで、, '']
+        core: [それとも、西村さんも呼びますか, それとも、西村さんも誘いますか, それとも、総務の西村さんも呼びますか, それとも、総務の西村さんも誘いますか,
+          それとも、西村さんにも声をかけますか, それとも、西村さんも呼びましょうか, それとも、西村さんも誘いましょうか, それとも、西村さんにも来てもらいますか,
+          それとも、西村さんも呼んだほうがいいですか]
+      - prefix: ['', 総務の]
+        core: [西村さんも呼びますか, 西村さんも呼びませんか, 西村さんも誘いますか, 西村さんも誘いませんか, 西村さんも呼びましょうか, 西村さんにも声をかけますか,
+          西村さんにも声をかけませんか, 西村さんも呼んだほうがいいですか, 西村さんはどうしますか, 西村さんも呼んでいいですか,
+          西村さんも誘いましょうか]
+      - prefix: [開発部だけにする、, 開発部だけ、]
+        core: [それとも、西村さんも呼ぶ, それとも、西村さんも誘う, それとも、西村さんにも声をかける]
+    next: nakamura_yes
+    branches:
+      - accept:
+          - prefix: ['', 今回は, 今回は、]
+            core: [開発部だけにしましょうか, 開発部だけにしましょう, 開発部だけでいいですか, 開発部だけでいいと思います, 開発部の人だけにしましょう, 開発部だけにしませんか]
+        next: nakamura_only
+
+  nakamura_yes:
+    type: line
+    speaker: nakamura
+    text: 開発部だけか、それとも西村さんもか……。うん、西村さんも呼びましょう！ 田中さん、きっと喜びますよ。
+    source: authored
+    hints:
+      ja: 中村さんも、西村さんを呼びたいと言っています。田中さんがうれしいと思うからです。
+      note: 「〜か、それとも〜か」＝二つのうちの、どちらか。「喜ぶ」＝うれしいと思う。
+      en: "Just development, or Ms Nishimura too… Yes, let's invite her! Ms Tanaka will be really pleased."
+    teach: { words: [喜ぶ], grammar: [g-soretomo] }
+    next: nakamura_count
+
+  nakamura_only:
+    type: line
+    speaker: nakamura
+    text: 開発部だけでもいいですけど……。西村さんも呼びますか？ それとも、やめておきますか？ 田中さん、西村さんとは仲がいいから、わたしは呼びたいな。
+    source: authored
+    hints:
+      ja: 中村さんは、西村さんも呼びたいと思っています。田中さんと西村さんは友だちだからです。
+      note: 「〜ますか？ それとも〜ますか？」＝二つのうち、どちらか聞く言い方。「やめておく」＝しないことにする。
+      en: "We could do just development, but… Shall we invite Ms Nishimura? Or leave it? She and Ms Tanaka are close, so I'd like to ask her."
+    teach: { grammar: [g-soretomo] }
+    next: nakamura_count
+
+  nakamura_count:
+    type: line
+    speaker: nakamura
+    text: 開発部は田中さんを入れて十一人だから、西村さんと合わせて、ちょうど十二人ですね。
+    source: authored
+    hints:
+      ja: 開発部の人は、田中さんもいれて十一人です。西村さんを入れると、十二人になります。
+      note: 「〜を入れて」＝〜も数に入れて。「合わせて」＝全部いっしょにして。「ちょうど」＝多くも少なくもなく、ぴったり。
+      en: "Development is eleven people counting Ms Tanaka, so with Ms Nishimura that makes exactly twelve."
+    next: nakamura_gift
+
+  nakamura_gift:
+    type: line
+    speaker: nakamura
+    text: それから、プレゼントも。一人千円ずつ集めて、花とか、名刺入れとか、新しい職場で使える物がいいかなって思ってるんです。
+    source: authored
+    hints:
+      ja: みんなから千円ずつお金を集めて、プレゼントを買います。花や名刺入れなど、横浜の会社で使える物がいいと思っています。
+      note: 「集める」＝あちこちから一つに持ってくる。「名刺入れ」＝名刺を入れておく小さいケース。「職場」＝働く所。「〜とか、〜とか」＝例をいくつか言う言い方。
+      en: "And a present too. I'm thinking we collect a thousand yen from each person and get something she can use at her new workplace, like flowers or a business card case."
+    teach: { words: [集める, 名刺入れ, 職場], grammar: [g-toka-toka] }
+    next: secret
+
+  secret:
+    type: line
+    speaker: nakamura
+    text: プレゼントのことは、当日まで田中さんには言わないことにしましょう。びっくりさせたいから、内緒ですよ。
+    source: authored
+    hints:
+      ja: プレゼントのことは、送別会の日まで、田中さんに話しません。二人で決めました。
+      note: 「当日」＝その日。「〜ないことにする」＝しないと決める。「びっくりさせる」＝人をおどろかせる。「内緒」＝人に言わないこと。
+      en: "Let's not tell Ms Tanaka about the present until the day. I want to surprise her, so it's a secret."
+    teach: { words: [当日, 内緒], grammar: [g-koto-ni-suru] }
+    next: tanaka_back
+
+  tanaka_back:
+    type: line
+    speaker: tanaka
+    text: ただいま。……あれ、二人で何の相談？ 楽しそうじゃない。
+    source: authored
+    hints:
+      ja: 田中さんが、外から席に戻ってきました。二人が何を話しているのか聞いています。
+      note: 「ただいま」＝戻った時のあいさつ。「〜じゃない」＝ここでは「〜ね」と同じ（楽しそうだね）。
+      en: "I'm back. …Oh, what are you two plotting? You look like you're having fun."
+    next: tanaka_choice
+
+  # Both fine (the date asked plainly, or with ご都合); the present stays a secret on both.
+  tanaka_choice:
+    type: choice
+    text: 送別会の日にちを、田中さんに聞いてみよう。プレゼントのことは内緒だ。
+    source: authored
+    hints:
+      ja: 三月五日の夜に来られるか、田中さんに聞きましょう。
+      note: 「ご都合はいかがですか」＝その日は大丈夫ですか、のていねいな言い方。「空いている」＝予定がない。
+      en: I'll ask Ms Tanaka about the date for the farewell party. The present is a secret.
+    options:
+      - { text: 田中さん、三月五日の金曜日の夜、空いていますか。送別会をしたいんです。, en: "Ms Tanaka, are you free on the evening of Friday 5 March? We'd like to hold your farewell party.", next: tanaka_reply }
+      - { text: 田中さんの送別会を三月五日にしたいんですが、ご都合はいかがですか。, en: "We'd like to hold your farewell party on 5 March. Would that suit you?", next: tanaka_reply }
+
+  tanaka_reply:
+    type: line
+    speaker: tanaka
+    text: え、私の送別会？ ありがとう……。五日なら大丈夫よ。土日は引っ越しの準備があるから、金曜日でうれしい。お店は、もしかして、まるや？ ……やっぱり！ {player}さんが幹事なら、安心ね。
+    source: authored
+    hints:
+      ja: 田中さんは喜んでいます。三月五日は大丈夫です。お店がまるやなので、もっとうれしそうです。
+      note: 「もしかして」＝たぶん〜かな、と思って聞く言い方。「やっぱり」＝思ったとおり。「安心」＝心配がないこと。
+      en: "What, a farewell party for me? Thank you… The fifth is fine. I've got the move to get ready for at weekends, so a Friday's perfect. And the place… is it Maruya, by any chance? …I knew it! With you organising it, I'm not worried at all."
+    next: close
+
+  close:
+    type: line
+    text: まるやは月曜日が定休日なので、明日、予約の電話をすることにした。三月五日、七時、十二人、個室、会費五千円。メモをしていると、また、くしゃみが止まらない。……帰りに、薬局でマスクを買っておこう。
+    source: authored
+    hints:
+      ja: まるやは月曜日が休みなので、明日電話します。会の日にち、時間、人数、お金をメモしました。花粉症のくしゃみが出ます。帰りにマスクを買います。
+      note: 「定休日」＝店が毎週休む日。「〜ことにした」＝自分で決めた。「〜ておこう」＝あとのために、前もってしよう。
+      en: Maruya is closed on Mondays, so I've decided to call tomorrow to book. 5 March, seven o'clock, twelve people, a private room, five thousand yen each. While I'm writing it down, the sneezing starts again… I'll pick up some masks at the pharmacy on the way home.
+    teach: { words: [定休日], grammar: [g-koto-ni-suru] }
+    next: done
+
+  done:
+    type: end
