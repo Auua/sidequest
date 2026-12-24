@@ -1,0 +1,361 @@
+# Day 76, 朝 (just before 十一時–十一時四十分), the local train to ハルト's parents' town (Saturday 13 February 2027; f-m
+#   only; story ruling 6; D T). Away `train-local` (電車の中) from the station. Other profiles skip this slot.
+# Canon before today: day70-visit-plan (lunch at his parents' home; 十一時 at いつもの改札, travelling together, about
+#   四十分 by train, arriving just before 十二時; both his parents like sweet things; her practised greeting 本日はお招き
+#   いただいて…); day70-end (no dislikes; come hungry; her calendar 「ハルトの実家　十一時　改札」); day70-sato-temiyage
+#   (temiyage; take it out of the paper bag and hand it over facing them); day68 (田中先輩's tips: you're bound to be
+#   nervous). His mother is "like a friend", his 親父 quiet but kind (day 63).
+# New canon: the train is a 各駅停車 (no change), about 四十分; his parents' station is **若葉台** (わかばだい; new canon),
+#   the doors open on the right; the house is **十分 on foot** from the station. She brought the 手土産 in its paper bag
+#   and kept it **on her lap** the whole way (putting it on the empty seat next to her as the train filled up was the
+#   slip). Her phone memo with the greeting and the line for the gift (心ばかりのものですが、皆さんで召し上がって
+#   ください). ハルト: his mother has been cooking since last night, his 親父 swept the garden from the morning; いくら
+#   練習しても緊張するのはみんな同じ. He squeezed her hand for a moment before they got off.
+# Flow: gate → h_hi (その袋、手土産？) → br_wagashi → br_fruit → br_local → g_wagashi | g_fruit | g_local | g_none →
+#   seat → bag (choice; etiquette: the empty seat next to her as the train fills up → bag_again with the two remaining)
+#   → lap → memo (document) → h_memo → nerves (choice, both fine) → h_calm (いくら〜ても) → quiz (typed: 召し上がって
+#   ください; branch 食べてください → h_eat) → h_perfect → window → announce (document) → h_next → close → done.
+# Grammar: g-ikura-temo (new today; h_calm いくら練習しても; the note is created here, day76-parents teaches it again);
+#   review g-tokubetsu-sonkeigo (召し上がる in memo and quiz), g-go-itadaku (お招きいただき in memo).
+#   申す appears in the memo (と申します) but g-tokubetsu-kenjougo is written in parallel (agent C), so not linked here.
+# Speech: ハルト casual male (俺, 〜って, 〜な); the player casual to him.
+# Etiquette point: on a train that is filling up, a bag on the seat next to you keeps someone from sitting; keep it on
+#   your lap or on the rack (hedged).
+# Relationships: partner +1 on nerves. Reads: temiyage (wagashi | fruit | local; unset → g_none, the gift not named).
+#   Flags set: none.
+# validate warnings kept: ハルト (the partner's name), 座れる (the potential in bag's etiquette note; JMdict lists
+#   座る).
+id: day76-train
+title: 朝・若葉台への電車
+review: unreviewed
+profiles: [f-m]
+start: gate
+readings:
+  十一時: じゅういちじ
+  四十分: よんじゅっぷん
+  十分: じゅっぷん     # 歩いて十分 (minutes) only; h_perfect avoids 十分 (enough)
+  二人: ふたり
+  若葉台: わかばだい
+  手土産: てみやげ
+  紙袋: かみぶくろ
+  各駅停車: かくえきていしゃ
+  網棚: あみだな
+  膝: ひざ
+  母さん: かあさん
+  親父: おやじ
+  どら焼き: どらやき
+  焼き菓子: やきがし
+  心ばかり: こころばかり
+  皆さん: みなさん
+  一回: いっかい        # もう一回: read いちかい otherwise
+  昨日: きのう
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  渡す: { id: 1444610, sense: 3 }      # 手土産を渡す: "to hand over"
+  通じる: { id: 1432880, sense: 3 }    # うん、通じる: "to be understood"
+  降りる: { id: 1589500, sense: 2 }    # 次で降りる: "to get off"
+nodes:
+  gate:
+    type: line
+    text: 土曜日、十一時少し前。いつもの改札に着くと、ハルトはもう来ていた。手には、手土産の入った紙袋。
+    source: authored
+    hints:
+      ja: 約束の時間の少し前に、駅に来ました。ハルトは先に来ていました。お土産の袋を持っています。
+      note: 「改札」＝駅で切符やカードを通すところ。「紙袋」＝紙でできた袋。「手土産」＝人の家に行く時に持っていくお土産。
+      en: Saturday, a little before eleven. When I get to the usual ticket gates, Haruto's already there. In my hand, the paper bag with the gift.
+    teach: { words: [手土産, 紙袋] }
+    next: h_hi
+
+  h_hi:
+    type: line
+    speaker: partner
+    text: おはよう。その袋、もしかして手土産？ ……ほんとに持ってきたんだ。ありがとな。
+    source: authored
+    hints:
+      ja: ハルトは、あなたがお土産を持ってきたことに気がつきました。お礼を言っています。
+      note: 「もしかして」＝ひょっとして、たぶん〜かな。「ほんとに」＝本当に（話し言葉）。
+      en: Morning. Is that bag the gift, by any chance? ...You really brought something. Thanks.
+    next: br_wagashi
+
+  br_wagashi:
+    type: branch
+    if: { flag: temiyage, equals: wagashi }
+    then: g_wagashi
+    else: br_fruit
+  br_fruit:
+    type: branch
+    if: { flag: temiyage, equals: fruit }
+    then: g_fruit
+    else: br_local
+  br_local:
+    type: branch
+    if: { flag: temiyage, equals: local }
+    then: g_local
+    else: g_none
+
+  g_wagashi:
+    type: line
+    text: 中身は、デパートの和菓子屋さんのどら焼きだ。甘いものが好きなご両親に、喜んでもらえるといいな。
+    source: authored
+    hints:
+      ja: 袋の中は、デパートで買ったどら焼きです。ハルトの両親は甘いものが好きです。
+      note: 「中身」＝中に入っているもの。「和菓子屋」＝日本のお菓子を売る店。「〜てもらえるといいな」＝そうなってほしい。
+      en: Inside are dorayaki from the Japanese sweet shop at the department store. I hope his parents, who like sweet things, will be pleased.
+    teach: { words: [中身, 和菓子] }
+    next: seat
+  g_fruit:
+    type: line
+    text: 中身は、デパートの果物屋さんのゼリーだ。甘いものが好きなご両親に、喜んでもらえるといいな。
+    source: authored
+    hints:
+      ja: 袋の中は、デパートで買った果物のゼリーです。ハルトの両親は甘いものが好きです。
+      note: 「中身」＝中に入っているもの。「果物屋」＝果物を売る店。「〜てもらえるといいな」＝そうなってほしい。
+      en: Inside are jellies from the fruit shop at the department store. I hope his parents, who like sweet things, will be pleased.
+    teach: { words: [中身, 果物] }
+    next: seat
+  g_local:
+    type: line
+    text: 中身は、駅前のパン屋さんの焼き菓子だ。甘いものが好きなご両親に、喜んでもらえるといいな。
+    source: authored
+    hints:
+      ja: 袋の中は、駅前のパン屋さんで買ったお菓子です。ハルトの両親は甘いものが好きです。
+      note: 「中身」＝中に入っているもの。「焼き菓子」＝焼いて作るお菓子（マドレーヌなど）。「〜てもらえるといいな」＝そうなってほしい。
+      en: Inside are baked sweets from the bakery by the station. I hope his parents, who like sweet things, will be pleased.
+    teach: { words: [中身, 焼き菓子] }
+    next: seat
+  g_none:
+    type: line
+    text: 中身は、何日も考えて選んだお菓子だ。甘いものが好きなご両親に、喜んでもらえるといいな。
+    source: authored
+    hints:
+      ja: 袋の中は、よく考えて選んだお菓子です。ハルトの両親は甘いものが好きです。
+      note: 「中身」＝中に入っているもの。「何日も」＝たくさんの日。「〜てもらえるといいな」＝そうなってほしい。
+      en: Inside are sweets I spent days choosing. I hope his parents, who like sweet things, will be pleased.
+    teach: { words: [中身] }
+    next: seat
+
+  seat:
+    type: line
+    text: 各駅停車に乗って、二人で並んで座った。最初はすいていたけど、駅に止まるたびに、少しずつ混んできた。
+    source: authored
+    hints:
+      ja: ゆっくりの電車に乗って、隣どうしで座りました。駅に止まるたびに、人が増えてきました。
+      note: 「各駅停車」＝全部の駅に止まる電車。「並んで」＝横に一緒に。「混む」＝人が多くなる。
+      en: We get on a local train and sit side by side. It's empty at first, but at every stop it gets a little more crowded.
+    teach: { words: [各駅停車, 混む] }
+    next: bag
+
+  bag:
+    type: choice
+    text: 紙袋を、どこに置こう？ 中のお菓子、つぶしたくない。
+    source: authored
+    hints:
+      ja: 電車が混んできました。ほかの人のじゃまにならない場所に置きましょう。
+      note: 「つぶす」＝強く押して、形を悪くする。「置く」＝ものをどこかにのせる。
+      en: Where should I put the paper bag? I don't want to squash the sweets inside.
+    options:
+      - text: 膝の上に、そっと置いておこう。
+        en: I'll rest it gently on my lap.
+        next: lap
+      - text: 網棚にのせようかな。……でも、忘れそうだから、やっぱり膝の上に。
+        en: Maybe the luggage rack... but I might forget it, so on my lap after all.
+        next: lap
+      - text: 隣の空いている席に置こう。
+        en: I'll put it on the empty seat next to me.
+        next: bag_again
+        etiquette:
+          ja: 混んできた電車で、荷物を隣の席に置くと、座りたい人が座れなくなります。荷物は膝の上か網棚に置く人が多いです。
+          en: On a train that is filling up, a bag on the seat next to you keeps someone from sitting down. Most people keep bags on their lap or on the rack.
+
+  bag_again:
+    type: choice
+    text: 次の駅で、おばあさんが乗ってきて、席を探している。あわてて紙袋を取った。もう一回。
+    source: authored
+    hints:
+      ja: 席に座りたい人がいます。袋は、自分の体の近くに置きましょう。
+      note: 「探す」＝見つけようとする。「あわてて」＝急いで。
+      en: At the next stop an elderly woman gets on, looking for a seat. I hastily pick up the bag. Once more.
+    options:
+      - text: すみません、どうぞ。……紙袋は、膝の上に置こう。
+        en: Sorry, please go ahead. ...I'll keep the bag on my lap.
+        next: lap
+      - text: どうぞ。……網棚は忘れそうだから、膝の上にしよう。
+        en: Please. ...I'd forget it on the rack, so my lap it is.
+        next: lap
+
+  lap:
+    type: line
+    text: 膝の上の紙袋を、両手で持った。なんだか、手が冷たい。
+    source: authored
+    hints:
+      ja: 袋を膝にのせて、両方の手で持っています。緊張して、手が冷たくなっています。
+      note: 「膝」＝足の、曲がるところ。座ると上が平らになる。「両手」＝右の手と左の手。
+      en: I hold the paper bag on my lap with both hands. Somehow my hands are cold.
+    teach: { words: [膝] }
+    next: memo
+
+  memo:
+    type: line
+    style: document
+    text: |-
+      スマホのメモ
+      ・玄関で：はじめまして。{player}と申します。本日はお招きいただき、ありがとうございます。
+      ・手土産を渡す時：心ばかりのものですが、皆さんで召し上がってください。
+    source: authored
+    hints:
+      ja: 言うことを、スマホに書いておきました。家に入る時のあいさつと、お土産を渡す時の言葉です。
+      note: 「申す」＝「言う」のへりくだった言い方。「心ばかりのもの」＝小さい気持ちのもの（お土産を渡す時のていねいな言い方）。「召し上がる」＝「食べる」の尊敬語。
+      en: "Phone memo. At the door: How do you do. My name is (my name). Thank you very much for inviting me today. Handing over the gift: It's just a small token, but please enjoy it together."
+    teach: { words: [心ばかり, 皆さん, 召し上がる, 渡す], grammar: [g-tokubetsu-sonkeigo, g-go-itadaku] }
+    next: h_memo
+
+  h_memo:
+    type: line
+    speaker: partner
+    text: え、メモまで作ったの？ まじめだなあ。
+    source: authored
+    hints:
+      ja: ハルトは、メモを見て、少しおどろいて笑っています。
+      note: 「〜まで」＝そんなことも。「まじめ」＝何でもきちんと、一生けんめいにする。
+      en: What, you even made notes? You're so conscientious.
+    next: nerves
+
+  # Both are fine.
+  nerves:
+    type: choice
+    text: 窓に映った自分の顔が、少し固い。
+    source: authored
+    hints:
+      ja: 緊張していることを、ハルトに正直に言いましょう。
+      note: 「映る」＝窓や鏡に、形が見える。「固い」＝ここでは、緊張してやわらかくない。
+      en: My face reflected in the window looks a little stiff.
+    options:
+      - text: だって、緊張してるんだもん。手、こんなに冷たいよ。
+        en: Well, I'm nervous. Feel how cold my hands are.
+        next: h_calm
+        effects: { relationships: { partner: 1 } }
+      - text: 昨日、何回も練習したのに、もう忘れそう。
+        en: I practised it so many times yesterday, and I already feel like I'll forget it.
+        next: h_calm
+        effects: { relationships: { partner: 1 } }
+
+  h_calm:
+    type: line
+    speaker: partner
+    text: 大丈夫だって。いくら練習しても、緊張するのはみんな同じ。母さんは昨日から料理してるし、親父も朝から庭を掃除してたって。二人とも、楽しみにしてるよ。
+    source: authored
+    hints:
+      ja: 練習をたくさんしても、だれでも緊張します。ハルトの両親は、あなたが来るのを楽しみに待っています。
+      note: 「いくら〜ても」＝どんなにたくさん〜ても（結果は変わらない）。「庭」＝家の前や後ろの、木や花のある場所。
+      en: You'll be fine. However much you practise, everyone gets nervous. Mum's been cooking since yesterday, and Dad's been sweeping the garden since this morning, apparently. They're both looking forward to it.
+    teach: { words: [庭, 掃除], grammar: [g-ikura-temo] }
+    next: quiz
+
+  # Target: the gift line from her memo (召し上がってください, h_memo showed it). The short forms (どうぞ召し上がって
+  # ください, 皆さんで召し上がってください, 心ばかりのものですが…) all go on. Plain 食べてください is correct Japanese but
+  # too casual for the line she practised: it is a branch (ハルト nudges her to 召し上がって) and rejoins. お口に合うと
+  # いいのですが alone is a natural thing to say with a gift and goes on. Rejected: はじめまして (the wrong line),
+  # いただきます (what she would say when eating). The gift openers alone (心ばかりのものですが, つまらないものですが,
+  # ほんの気持ちですが) are what many people say as they hand a gift over, so they go on too.
+  quiz:
+    type: input
+    speaker: partner
+    text: じゃあ、練習。お菓子を渡す時、何て言うんだっけ？
+    source: authored
+    hints:
+      ja: メモの二つ目の言葉です。「〜で召し上がってください」と言いましょう。
+      note: 「召し上がってください」＝「食べてください」の尊敬語。目上の人に食べ物をすすめる時に使う。
+      en: OK, practice. What do you say when you hand over the sweets? (Use the line from your memo.)
+    accept:
+      - 心ばかりのものですが、皆さんで召し上がってください
+      - prefix: ['', 心ばかりのものですが、, 心ばかりですが、, つまらないものですが、, ほんの気持ちですが、, 少しですが、, よろしければ、, お口に合うといいのですが、, お口に合うかわかりませんが、]
+        core: [皆さんで召し上がってください, 召し上がってください, どうぞ召し上がってください, よろしければ召し上がってください, よろしかったら召し上がってください, 皆さんでどうぞ, よろしければ皆さんで召し上がってください,
+          皆様で召し上がってください, ご家族で召し上がってください, 皆さんで召し上がってくださいませ]
+      - お口に合うといいのですが
+      - お口に合うといいんですが
+      - お口に合えばうれしいです
+      - 心ばかりのものですが
+      - 心ばかりのものですが、どうぞ
+      - 心ばかりのものですが、皆さんでどうぞ
+      - つまらないものですが
+      - ほんの気持ちですが
+      - 心ばかりですが
+    next: h_perfect
+    branches:
+      - accept:
+          - prefix: ['', 心ばかりのものですが、, つまらないものですが、, よろしければ、]
+            core: [皆さんで食べてください, 食べてください, どうぞ食べてください, 皆さんで食べて, 食べて]
+        next: h_eat
+
+  h_eat:
+    type: line
+    speaker: partner
+    text: うん、通じる。でも、せっかくメモに書いたんだから、「召し上がって」のほうがいいかもな。
+    source: authored
+    hints:
+      ja: 意味はわかりますが、目上の人には「召し上がってください」のほうがていねいです。
+      note: 「通じる」＝意味がわかってもらえる。「せっかく」＝わざわざしたのだから。
+      en: Yeah, that works. But since you wrote it in your memo, "meshiagatte" might be better.
+    teach: { words: [通じる, せっかく] }
+    next: h_perfect
+
+  h_perfect:
+    type: line
+    speaker: partner
+    text: 完璧。それだけ言えれば、もう大丈夫。
+    source: authored
+    hints:
+      ja: ハルトは、よくできたとほめています。それで足ります。
+      note: 「完璧」＝悪いところが何もない。「それだけ」＝そのくらい。
+      en: Perfect. If you can say that much, you're all set.
+    teach: { words: [完璧] }
+    next: window
+
+  window:
+    type: line
+    text: 窓の外の景色が、少しずつ変わっていく。ビルが少なくなって、畑や低い山が見えてきた。
+    source: authored
+    hints:
+      ja: 電車の窓から見えるものが変わってきました。町から田舎のような景色になりました。
+      note: 「景色」＝目に見える、外の様子。「畑」＝野菜などを作る土地。
+      en: The view outside the window changes little by little. Fewer buildings, and now fields and low hills come into view.
+    teach: { words: [景色, 畑] }
+    next: announce
+
+  announce:
+    type: line
+    style: document
+    text: 次は、若葉台です。お出口は、右側です。
+    source: authored
+    hints:
+      ja: 次の駅は若葉台です。右のドアが開きます。
+      note: 「お出口」＝出るところ（電車の放送のていねいな言い方）。「右側」＝右のほう。
+      en: "Next stop: Wakabadai. The doors on the right side will open."
+    teach: { words: [出口] }
+    next: h_next
+
+  h_next:
+    type: line
+    speaker: partner
+    text: 次で降りるよ。駅から歩いて十分くらい。……よし、行こう。
+    source: authored
+    hints:
+      ja: 次の駅で電車を出ます。駅から家までは、歩いて十分ぐらいです。
+      note: 「降りる」＝電車やバスから出る。「歩いて十分」＝歩くと十分かかる。
+      en: We get off at the next one. It's about ten minutes on foot from the station. ...Right, let's go.
+    teach: { words: [降りる] }
+    next: close
+
+  close:
+    type: line
+    text: 電車が止まる前に、ハルトが一瞬だけ、私の手を握った。冷たかった手が、少し温かくなった。紙袋を持って、立ち上がった。
+    source: authored
+    hints:
+      ja: ハルトが少しの間、手を持ってくれました。あなたの手は少し温かくなりました。
+      note: 「一瞬」＝とても短い時間。「握る」＝手でしっかり持つ。「立ち上がる」＝座っていた人が立つ。
+      en: Just before the train stops, Haruto squeezes my hand for a moment. My cold hands warm up a little. I pick up the paper bag and stand up.
+    teach: { words: [握る] }
+    next: done
+
+  done:
+    type: end
