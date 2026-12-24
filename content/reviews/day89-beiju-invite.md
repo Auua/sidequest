@@ -15,3 +15,7 @@ No Gemini in Build 13: the controller does the language review and records it wi
 - Probe (real JMdict, 47 answers): plan_q 24, reply_q 23, all as intended. Not credited: 金曜の夜（に行く） (ruled out by `think`), 日曜に行く, 行けない, うん, 元気だよ, ありがとう alone.
 - Pins: 米 1508750 (こめ), 字 1315130/1, 間に合う 1215260/1, 楽しみ 1207250/2; ひざ掛け merged; 迎え → 迎える.
 - validate warnings kept: LINE, 三月六日, 八十八／八十八歳 (merged by readings:), 集まれる／会える (potential forms).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

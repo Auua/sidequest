@@ -14,3 +14,7 @@ No Gemini in Build 13: the controller does the language review and records it wi
 - Pins: いよいよ 1587670/2 (at last), 途中 1582200/2, 期限 1220560/2, 窓口 1401420/2 (point of contact), 仕組み 1594180 (merged by readings: as the noun; kuromoji read the verb 仕組む), 障害 authored gloss (JMdict has no IT-failure sense). 書きかけ／読みかけ／言いかけ merged with base forms; 書けた → 書く.
 - Probe (real JMdict, 61 answers): read_q 30, suzuki_q 31, all as intended. Not credited on purpose: はい／いいえ alone, 読みます, bare 読みかけ／読みかけだ (plain to 先輩), 私 alone, 部長に聞いてください, 私が担当しました.
 - validate warnings kept: 二月二十五日, 毎月一日, 四番／五番 (merged by readings:), 障害 (gloss pin), せる (hint causatives split by kuromoji).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

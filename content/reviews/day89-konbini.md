@@ -15,3 +15,7 @@ No Gemini in Build 13: the controller does the language review and records it wi
 - Probe (real JMdict, 40 answers): ask_q 20, pay_q 20, all as intended. Not credited: カード alone, すみません alone, カードをください (doesn't ask where), はい, こんにちは.
 - Pins: 無事 1530030/2, 寄る 1219680/3, 期限 1220560/2, 過ぎる 1195970/3, 札 1298970/3, 袴 1267440, 鶴 1434130; 今月中, 休止中 and 払込票 authored glosses (no JMdict entries).
 - validate warnings kept: see the YAML header (dates, amounts, 交通系／IC, gloss-pinned words, 払える in hints).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
