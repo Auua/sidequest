@@ -371,6 +371,13 @@ const COUNTER_RULES: Record<string, CounterRule> = {
     },
   },
   枚: { reads: ['まい'], forms: plain('まい') },
+  通: {
+    reads: ['つう'],
+    forms: changing((n) => {
+      const g = geminate(n)
+      return g ? [{ num: g, unit: 'つう' }] : [{ unit: 'つう' }]
+    }),
+  },
   番: { reads: ['ばん'], forms: plain('ばん') },
   号: { reads: ['ごう'], forms: plain('ごう') },
   線: { reads: ['せん'], forms: plain('せん') },

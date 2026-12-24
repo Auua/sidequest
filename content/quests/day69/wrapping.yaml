@@ -1,0 +1,346 @@
+# Day 69, 夕方 at 駅前の商店街 (Saturday 6 February 2027; station away slot `station-shops`, all profiles; T). Story ruling
+#   9: the wrapping is bought at the small 雑貨屋 from day60-gift-mama, and the same clerk (店員, 接客敬語) remembers her
+#   and asks whether the scarf for 母 arrived in time (ruling 2: it came on Tue 2 Feb 午前中 and 母 was delighted; the
+#   colour is not named, so `mama_gift_color` is not read). After day69-handmade she brings a few truffles in a container
+#   to see which box fits. All profiles: two window boxes (六個入り) for 佐藤さん and the 中島 family; f-m: a third box for
+#   ハルト's 本命, which she makes again nearer the 14th (day69-handmade).
+# Flow: open → corner (document: prices) → clerk_hi (did the scarf arrive?) → mama (choice, both fine) → clerk_glad → size
+#   (choice, etiquette: opening a box on the shelf to put chocolate in is the slip → size_again) → clerk_sample (the
+#   display sample) → big (a big box: the truffles look small) → clerk_small (すき間; the six-piece window box) → put →
+#   look_q (typed target: お店のチョコに見えます／おいしそうに見えます…; a plain いいですね／かわいいです branches to look_echo,
+#   where the clerk says お店のチョコに見えますよね) → clerk_agree → ribbon (choice: red or brown; sets choco_ribbon; the
+#   clerk: 赤だとかわいく見えますし、茶色だと大人っぽく見えます) → tie (十字に結ぶと、きれいに見える) → boxes (f-m variant)
+#   → pay (f-m variant) → close (f-m variant) → end.
+# Grammar (coverage map row for day 69, status new; note created here):
+#   g-ni-mieru (vault "Nに見える・Adjく見える (nayttaa joltakin)"): big (小さく見える), clerk_small (小さく見えてしまう),
+#     look_echo (お店のチョコに見えます), clerk_agree (おいしそうに見えます; 手作りには見えません), ribbon (かわいく見えます,
+#     大人っぽく見えます), tie (きれいに見える), close (きれいに見える); typed in look_q.
+#   Review: g-mieru-kikoeru (look_q: 中のチョコが見える, the "can be seen" 見える, contrasted in the note).
+# Registers: 店員 接客敬語 (でございます, いかがなさいますか, お使いください); the player polite.
+# Etiquette point: goods on the shelf belong to the shop until paid for; opening a box to try it (with food, too) can
+#   spoil it for sale, so people ask and use a display sample (hedged; as in day7-100yen).
+# Reads: none. Flags set: choco_ribbon = red | brown (the ribbon on the boxes; f-m also on ハルト's box).
+# Prices: 窓つきの箱（六個入り）二百二十円, リボン 百六十五円; two boxes and a ribbon 六百五円; f-m three boxes 八百二十五円.
+# New canon (docs/canon.md "Day 69 wrapping").
+# validate warnings kept: the merged time and amounts (五時半, 二百二十円, 百十円, 百六十五円, 六百五円, 八百二十五円, 六個(入り),
+#   五枚入り), the merged 窓つき (pinned to JMdict); せる (使わせて in the etiquette note); N (the pattern in hint notes); ハルト (f-m name);
+#   senses.本命 matches no word outside f-m (it is only in the f-m variants).
+id: day69-wrapping
+title: 夕方・ラッピング
+review: ai-checked
+start: open
+readings:
+  五時半: ごじはん
+  雑貨屋: ざっかや
+  商店街: しょうてんがい
+  二百二十円: にひゃくにじゅうえん
+  百六十五円: ひゃくろくじゅうごえん
+  百十円: ひゃくじゅうえん
+  六百五円: ろっぴゃくごえん
+  八百二十五円: はっぴゃくにじゅうごえん
+  六個入り: ろっこいり
+  五枚入り: ごまいいり
+  六個: ろっこ
+  窓つき: まどつき
+  十字: じゅうじ
+  中島: なかじま
+  佐藤: さとう
+  本命: ほんめい
+  大人っぽく: { reading: おとなっぽく, base: 大人っぽい }
+senses:
+  本命: { id: 1523250, sense: 3 }       # "chocolate given to a man on Valentine's day out of genuine sentiment"
+  窓つき: 2275380
+  見本: { id: 1260100, sense: 1 }
+  すき間: { id: 1253790, sense: 1 }
+  ふた: { id: 1204540, sense: 1 }
+  結ぶ: { id: 1254670, sense: 1 }
+  ぴったり: { id: 1010900, sense: 4 }   # ぴったりの箱: "perfectly (suited)"
+nodes:
+  open:
+    type: line
+    text: 五時半。外は、もう暗くなり始めている。先週、母のプレゼントを買った商店街の雑貨屋に、また来た。箱の大きさが分からないので、トリュフを少し、容器に入れて持ってきた。
+    source: authored
+    hints:
+      ja: 前に来た店に、また来ました。どの箱がいいか分からないので、チョコを少し持ってきました。
+      note: 「〜始める」＝〜することが始まる。「容器」＝物を入れる入れ物。
+      en: Half past five. It's already starting to get dark. I've come back to the gift shop in the shopping street where I bought Mum's present last week. I don't know what size box I need, so I've brought a few truffles in a container.
+    teach: { words: [容器] }
+    next: corner
+
+  corner:
+    type: line
+    style: document
+    text: |-
+      バレンタイン　ラッピング用品
+      窓つきの箱（六個入り）　二百二十円
+      透明の袋（五枚入り）　百十円
+      リボン　百六十五円
+    source: authored
+    hints:
+      ja: プレゼントを包む物の値段です。窓がある箱は二百二十円、袋は五枚で百十円、リボンは百六十五円です。
+      note: 「ラッピング」＝プレゼントを包むこと。「用品」＝そのために使う物。「透明」＝向こうが見える、色がない。「〜入り」＝中に〜入っている。
+      en: "Valentine's wrapping supplies. Window box (holds 6): 220 yen. Clear bags (pack of 5): 110 yen. Ribbon: 165 yen."
+    teach: { words: [ラッピング, 用品, 透明, 袋] }
+    next: clerk_hi
+
+  clerk_hi:
+    type: line
+    speaker: 店員
+    text: いらっしゃいませ。あ、先週はありがとうございました。お母様のお誕生日に、スカーフは間に合いましたか？
+    source: authored
+    hints:
+      ja: 前の店員さんです。お母さんの誕生日に、プレゼントが届いたか聞いています。
+      note: 「間に合う」＝その時までに、できる・届く。「お母様」＝相手のお母さん（ていねい）。
+      en: Welcome. Oh, thank you for last week. Did the scarf make it in time for your mother's birthday?
+    teach: { words: [間に合う] }
+    next: mama
+
+  # Both are fine; the clerk is glad either way.
+  mama:
+    type: choice
+    text: 覚えていてくれたんだ。
+    source: authored
+    hints:
+      ja: 店員さんは、あなたを覚えていました。お母さんが喜んだことを伝えましょう。
+      note: 「覚えていてくれた」＝自分のことを、忘れないでいてくれた。
+      en: She remembered me.
+    options:
+      - text: はい、誕生日の午前中に届きました。母がとても喜んでくれました。
+        en: Yes, it arrived on the morning of her birthday. My mother was really pleased.
+        next: clerk_glad
+      - text: はい、おかげさまで。母が電話で、すごく喜んでいました。
+        en: Yes, thanks to you. Mum sounded so happy on the phone.
+        next: clerk_glad
+
+  clerk_glad:
+    type: line
+    speaker: 店員
+    text: それはよかったです。今日は、バレンタインのラッピングですか？ 今週は、箱や袋がよく売れているんですよ。ごゆっくりどうぞ。
+    source: authored
+    hints:
+      ja: 店員さんは、よかったと言いました。今日はバレンタインのプレゼントを包む物を買いに来たのか、聞いています。今週は、ラッピングの物がたくさん売れています。
+      note: 「ごゆっくりどうぞ」＝急がないで、見てください。
+      en: I'm so glad. Wrapping for Valentine's today? Boxes and bags have been selling well this week. Take your time.
+    next: size
+
+  # Options 1 and 2 are fine; opening a box on the shelf is the slip (size_again offers only the other two).
+  size:
+    type: choice
+    text: どの箱がいいか、チョコを入れて確かめたい。
+    source: authored
+    hints:
+      ja: 箱にチョコを入れてみたいです。お店の物なので、どうしたらいいか考えましょう。
+      note: 「確かめる」＝本当にそうか、見て調べる。
+      en: I want to put the chocolates in and see which box works.
+    options:
+      - text: すみません、チョコを箱に入れてみてもいいですか。
+        en: Excuse me, may I try putting my chocolates in a box?
+        next: clerk_sample
+      - text: すみません、見本の箱はありますか。
+        en: Excuse me, do you have a sample box?
+        next: clerk_sample
+      - text: （棚の箱を一つ開けて、チョコを入れてみる）
+        en: (Open one of the boxes on the shelf and put the chocolates in)
+        next: size_again
+        etiquette:
+          ja: 店の棚の商品は、お金を払うまではお店の物です。買う前に箱を開けて、食べ物を入れたりすると、汚れて売れなくなることがあります。試したい時は、店員さんに聞くと、見本を使わせてくれることが多いです。
+          en: Goods on the shelf belong to the shop until you pay. Opening a box before buying, let alone putting food in it, can soil it so it can't be sold. If you want to try one, ask a clerk; they will often let you use a display sample.
+
+  size_again:
+    type: choice
+    text: ……あ、まだ買っていない箱だ。店員さんに聞こう。
+    source: authored
+    hints:
+      ja: お店の人に聞いてから、箱を使いましょう。
+      note: 「まだ〜ていない」＝今まで〜しなかった（これからするかもしれない）。
+      en: "...Oh, I haven't bought that box yet. I'll ask the clerk."
+    options:
+      - { text: すみません、チョコを箱に入れてみてもいいですか。, en: "Excuse me, may I try putting my chocolates in a box?", next: clerk_sample }
+      - { text: すみません、見本の箱はありますか。, en: "Excuse me, do you have a sample box?", next: clerk_sample }
+
+  clerk_sample:
+    type: line
+    speaker: 店員
+    text: もちろんです。こちらの見本をお使いください。チョコは、この紙の上でどうぞ。
+    source: authored
+    hints:
+      ja: 店員さんが、試すための箱を出してくれました。
+      note: 「見本」＝お客さんが見たり試したりするための品物。「お使いください」＝使ってください（ていねい）。
+      en: Of course. Please use these samples. You can put the chocolates out on this paper.
+    teach: { words: [見本] }
+    next: big
+
+  big:
+    type: line
+    text: まず、大きい箱に入れてみた。……箱が大きすぎて、チョコがなんだか小さく見える。
+    source: authored
+    hints:
+      ja: 大きい箱に入れたら、チョコが小さいように見えました。
+      note: 「い形容詞（〜い→〜く）＋見える」＝見た感じが、そうだ（小さい→小さく見える）。「なんだか」＝なぜか、はっきりしないが。
+      en: First I try a big box. ...The box is too big, and somehow the chocolates look small.
+    teach: { words: [なんだか], grammar: [g-ni-mieru] }
+    next: clerk_small
+
+  clerk_small:
+    type: line
+    speaker: 店員
+    text: 大きい箱だと、すき間ができて、小さく見えてしまうんですよね。六個でしたら、こちらの窓つきの箱がぴったりですよ。
+    source: authored
+    hints:
+      ja: 箱が大きいと、空いている所ができて、チョコが小さく見えます。六個なら、窓のある小さい箱がちょうどいいです。
+      note: 「すき間」＝物と物の間の、空いている所。「窓つき」＝窓（中が見える所）がある。「ぴったり」＝ちょうど合う。
+      en: With a big box there are gaps, so they end up looking small. For six, this window box is just right.
+    teach: { words: [すき間, 窓つき, ぴったり], grammar: [g-ni-mieru] }
+    next: put
+
+  put:
+    type: line
+    text: 窓つきの箱に六個並べて、ふたをした。……全然違う！
+    source: authored
+    hints:
+      ja: 小さい箱にチョコを入れました。とてもいい感じです。
+      note: 「並べる」＝順番に置く。「ふた」＝箱の上を閉じる物。「全然違う」＝まったく違う。
+      en: I line up six in the window box and put the lid on. ...What a difference!
+    teach: { words: [ふた] }
+    next: look_q
+
+  # The target says how it looks with Nに／Adjく見える: お店のチョコに見えます (高級なチョコに, 売り物に, 本物のトリュフに,
+  # おいしそうに, きれいに, かわいく, 高く; 手作りに見えません; with チョコが／すごく in front). A plain いいですね／かわいいです／
+  # きれいです／すてきです／これにします is correct too and branches to look_echo, where the clerk says お店のチョコに見えます.
+  # Rejected: はい, 見えます (no how), 小さく見えます (the box is the right size now).
+  look_q:
+    type: input
+    speaker: 店員
+    text: ふたが透明なので、中のチョコが見えるんです。いかがですか？
+    source: authored
+    hints:
+      ja: 「お店のチョコに見えます」と言いましょう。
+      note: 「Nに見える」＝見た感じが、Nのようだ（お店のチョコに見える）。「な形容詞＋に見える」（きれいに見える）、「い形容詞（〜く）＋見える」（かわいく見える）。ここの「中が見える」は「目に入る」の意味。
+      en: The lid is clear, so you can see the chocolates inside. What do you think?
+    accept:
+      - お店のチョコに見えます
+      - prefix: ['', わあ、, すごい、, 本当に]
+        core: [お店のチョコに見えます, お店で買ったチョコに見えます, 高級なチョコに見えます, 売り物に見えます, 本物のトリュフに見えます, お店のトリュフに見えます, 高級なトリュフに見えます,
+          おいしそうに見えます, すごくおいしそうに見えます, チョコがおいしそうに見えます, きれいに見えます, チョコがきれいに見えます, かわいく見えます, すごくかわいく見えます, 高く見えます, 高そうに見えます,
+          手作りに見えません, 手作りには見えません, 手作りじゃないみたいに見えます, お店のチョコみたいに見えます, プロが作ったように見えます, お店のチョコに見えますね]
+    next: clerk_agree
+    branches:
+      - accept:
+          - prefix: ['', わあ、, すごい、, 本当に]
+            core: [いいですね, かわいいです, かわいいですね, きれいです, きれいですね, すてきです, すてきですね, いい感じです, これにします, これがいいです, ぴったりです, おいしそうです, 高級そうです]
+        next: look_echo
+
+  look_echo:
+    type: line
+    speaker: 店員
+    text: ね。手作りなのに、お店のチョコに見えますよね。
+    source: authored
+    hints:
+      ja: 店員さんも、自分で作ったのに、店で売っているチョコのようだと言っています。
+      note: 「Nに見える」＝見た感じが、Nのようだ。「〜なのに」＝〜だけれど（意外な気持ち）。
+      en: Doesn't it? They're homemade, but they look like chocolates from a shop.
+    teach: { grammar: [g-ni-mieru] }
+    next: ribbon
+
+  clerk_agree:
+    type: line
+    speaker: 店員
+    text: 本当に。ココアがかかっていて、おいしそうに見えます。手作りには見えませんよ。
+    source: authored
+    hints:
+      ja: 店員さんも、おいしそうで、お店のチョコのようだと言っています。
+      note: 「〜そうに見える」＝見た感じが〜そうだ（おいしそう→おいしそうに見える）。「Nには見えない」＝Nのようではない。
+      en: Truly. With the cocoa on them, they look delicious. They don't look homemade at all.
+    teach: { grammar: [g-ni-mieru] }
+    next: ribbon
+
+  # Both are fine; the flag records the ribbon colour for later Valentine's quests.
+  ribbon:
+    type: choice
+    speaker: 店員
+    text: リボンは、いかがなさいますか。赤だとかわいく見えますし、茶色だと大人っぽく見えますよ。
+    source: authored
+    hints:
+      ja: 赤いリボンか、茶色いリボンを選びましょう。
+      note: 「いかがなさいますか」＝どうしますか（とてもていねい）。「大人っぽい」＝大人のような感じ。「い形容詞（〜く）＋見える」。
+      en: What about the ribbon? Red looks cute, and brown looks more grown-up.
+    teach: { words: [大人っぽい], grammar: [g-ni-mieru] }
+    options:
+      - text: 赤にします。
+        en: I'll go with red.
+        next: tie
+        effects: { flags: { choco_ribbon: red } }
+      - text: 茶色にします。
+        en: I'll go with brown.
+        next: tie
+        effects: { flags: { choco_ribbon: brown } }
+
+  tie:
+    type: line
+    speaker: 店員
+    text: リボンは、箱に十字にかけて、上で結ぶと、きれいに見えるんですよ。こう、ちょうちょの形にして……。
+    source: authored
+    hints:
+      ja: 店員さんが、リボンのきれいな結び方を見せてくれます。
+      note: 「十字」＝「十」の字の形。「結ぶ」＝ひもなどを、ほどけないようにつなぐ。「な形容詞＋に見える」（きれいに見える）。「ちょうちょ」＝チョウ（虫）。
+      en: If you put the ribbon round the box in a cross and tie it on top, it looks lovely. Like this, in a bow...
+    teach: { words: [十字, 結ぶ], grammar: [g-ni-mieru] }
+    next: boxes
+
+  boxes:
+    type: line
+    text: 佐藤さんの分と、中島さんたちの分で、箱は二つ。リボンは一つで足りそうだ。
+    source: authored
+    hints:
+      ja: 箱を二つ買います。リボンは一つで十分です。
+      note: 「〜の分」＝その人のための量。「足りそうだ」＝足りると思う。
+      en: One for Sato-san and one for the Nakajimas, so two boxes. One ribbon should be enough.
+    variants:
+      - when: { player: female, partner: male }
+        text: 佐藤さんの分と、中島さんたちの分で、箱は二つ。それから、ハルトの本命用に、もう一つ。リボンは一つで足りそうだ。
+        hints:
+          ja: 近所の人の分で箱を二つ、ハルトの分でもう一つ買います。リボンは一つで十分です。
+          note: 「〜の分」＝その人のための量。「本命」＝本当に好きな人にあげるチョコ。「〜用」＝〜に使うための。
+          en: One for Sato-san and one for the Nakajimas, so two boxes. And one more, for Haruto's real one. One ribbon should be enough.
+        teach: { words: [本命] }
+    next: pay
+
+  pay:
+    type: line
+    speaker: 店員
+    text: 箱が二つと、リボンで、六百五円でございます。ありがとうございます。
+    source: authored
+    hints:
+      ja: 全部で六百五円です。
+      note: 「〜でございます」＝「〜です」のとてもていねいな言い方。
+      en: Two boxes and a ribbon, that's 605 yen. Thank you very much.
+    variants:
+      - when: { player: female, partner: male }
+        text: 箱が三つと、リボンで、八百二十五円でございます。ありがとうございます。
+        hints:
+          ja: 全部で八百二十五円です。
+          note: 「〜でございます」＝「〜です」のとてもていねいな言い方。
+          en: Three boxes and a ribbon, that's 825 yen. Thank you very much.
+    next: close
+
+  close:
+    type: line
+    text: 店を出ると、外はもう真っ暗だった。商店街の明かりが、いつもよりきれいに見える。明日、佐藤さんと中島さんたちに渡しに行こう。
+    source: authored
+    hints:
+      ja: 外は暗いです。商店街の明かりがきれいです。明日、チョコを近所の人にあげます。
+      note: 「真っ暗」＝とても暗い。「明かり」＝電気などの光。「な形容詞＋に見える」（きれいに見える）。
+      en: When I leave the shop it's already pitch dark. The lights of the shopping street look prettier than usual. Tomorrow I'll take the chocolates to Sato-san and the Nakajimas.
+    teach: { words: [真っ暗, 明かり], grammar: [g-ni-mieru] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 店を出ると、外はもう真っ暗だった。商店街の明かりが、いつもよりきれいに見える。ハルトの箱は、本番まで大事に取っておこう。
+        hints:
+          ja: 外は暗いです。商店街の明かりがきれいです。ハルトのチョコの箱は、使う日まで大切に置いておきます。
+          note: 「真っ暗」＝とても暗い。「明かり」＝電気などの光。「取っておく」＝使う時まで、大切に残しておく。「本番」＝練習ではない、本当の時。
+          en: When I leave the shop it's already pitch dark. The lights of the shopping street look prettier than usual. I'll keep Haruto's box safe until the real thing.
+        teach: { words: [真っ暗, 明かり], grammar: [g-ni-mieru] }
+    next: done
+
+  done:
+    type: end

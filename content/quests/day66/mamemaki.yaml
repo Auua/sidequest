@@ -1,0 +1,459 @@
+# Day 66, 夜 at home (Wednesday 3 February 2027, 節分), all profiles (C; story ruling 4). At 八時 she goes next door to
+#   ３０４ for the 豆まき with 中島さん and 蓮くん (day 49). She plays the 鬼 or throws beans with 蓮くん (choice, flag
+#   mamemaki_role); either way 蓮くん, who had looked forward to it all day, bursts into tears at the 鬼 mask (ところが),
+#   and she helps him get brave. Then everyone throws: 「鬼は外！福は内！」 (typed). 佐藤さん (３０６) comes out and joins
+#   if sato_helped (her wrist is fine now, day 63).
+# Canon before today: day49-new-neighbour (３０４ 中島さん, thirties, polite; 蓮くん five, shy, plain speech; the player in
+#   ３０５, 佐藤さん next door on the other side); day53-sato-slip (sato_helped; right wrist); day63-ume (the wrist is
+#   completely better); day66-setsubun-office (中島さん invited her this morning when she took out the 資源ゴミ; 福豆 at
+#   work); day66-ehomaki-pickup (she ate her 恵方巻 just before eight).
+# Flow: recall (the invitation: 豆まきをします; Nをします) → door (中島さん) → enter (choice, both fine: お邪魔します) →
+#   ren_hi (蓮くん with his paper 鬼 mask made at kindergarten) → nakajima_role (who plays the 鬼? 鬼をします) → role
+#   (choice, both fine; flag mamemaki_role) → oni_mask | beans_mask (ところが: he bursts into tears at the mask) →
+#   oni_react | beans_react (choice; etiquette: carrying on scaring him / teasing him → *_again) → oni_calm |
+#   beans_calm → brave (蓮くん: now he's brave) → nakajima_where (where to throw: the front door opens onto the shared
+#   corridor) → where (choice; etiquette: throwing hard into the shared corridor → where_again) → chant_q (typed:
+#   鬼は外！福は内！) → thrown → br_sato (sato_helped) → sato (佐藤さん comes out) → sato_join → eat_beans (年の数; 蓮くん
+#   eats five; と言われている review) → bye (中島さん's thanks) → bye_reply (choice, both fine) → home (ところが again:
+#   she expected a quiet 節分 alone) → end.
+# Grammar: g-tokoroga (new note, vault "ところが (mutta yllattaen)"): oni_mask, beans_mask, home (narration).
+#   g-n-wo-shimasu (new note, vault "Nをします (substantiivi + します)"): recall (豆まきをします), nakajima_role (鬼をします),
+#   oni_calm / beans_calm. Review: g-to-iwarete-iru (eat_beans; created in day66-setsubun-office), g-masu-you-ni.
+# Carried over: 豆まき, 福豆, 鬼, 年の数, 誘う (day66-setsubun-office), お邪魔します (day 7), 廊下 (day 8), お互い様.
+# Speech: 中島さん polite です／ます; 蓮くん plain, a five-year-old (お姉ちゃん／お兄ちゃん by player gender); 佐藤さん polite
+#   with warm endings (〜わね／〜のよ); the player です／ます to the adults, plain to 蓮くん.
+# Etiquette points: (oni_react) when a small child is really frightened, carrying on the scary act in someone else's home
+#   goes against the parent; calm him first, hedged (some families do play it scary); (beans_react) laughing at a scared
+#   child in front of his parent, hedged; (where) beans thrown hard into an apartment's shared corridor are a nuisance for
+#   the neighbours: throw a few, or from the balcony, and pick them up, hedged.
+# Flags set: mamemaki_role = oni | beans. Reads: sato_helped (true → 佐藤さん joins; unset → she doesn't appear).
+# New canon (docs/canon.md "Day 66 mamemaki"): 蓮くん made the mask at kindergarten (保育園); 中島さん bought small
+#   wrapped bags of beans (小袋) so they are easy to pick up.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ.
+id: day66-mamemaki
+title: 夜・豆まき
+review: ai-checked
+start: recall
+# Warnings left: ３０４号室, 五個 (merged for the reading, not taught); お隣 (お＋隣 merged, as in day 49); 年の数, 鬼は外, 福は内
+#   (merged set phrases with authored glosses under senses:); せる (causative させ in 安心させる, 輝かせる: furigana right).
+readings:
+  豆まき: まめまき
+  福豆: ふくまめ
+  鬼は外: おにはそと
+  福は内: ふくはうち
+  八時: はちじ
+  ３０４号室: さんまるよんごうしつ
+  お隣: おとなり
+  お邪魔します: おじゃまします
+  保育園: ほいくえん
+  お面: おめん
+  年の数: としのかず
+  五個: ごこ
+  小袋: こぶくろ
+  資源ゴミ: しげんごみ
+  共用: きょうよう
+  一人: ひとり
+  泣き出し: { reading: なきだし, base: 泣き出す }
+senses:
+  豆まき: { id: 1450040, sense: 2 }   # "scattering parched beans (to drive out evil spirits)"
+  上がる: { id: 1352290, sense: 2 }   # 上がってください: "to enter (esp. from outdoors)"
+  お面: 2853876                     # "mask"
+  年の数: { gloss: "as many as one's age (one for each year)" }
+  鬼は外: { gloss: "\"Out with the demons!\" (shouted when throwing beans on Setsubun)" }
+  福は内: { gloss: "\"In with good luck!\" (shouted when throwing beans on Setsubun)" }
+nodes:
+  recall:
+    type: line
+    text: 八時。今朝、資源ゴミを出しに行った時、中島さんに「今夜、うちで豆まきをします。よかったら一緒にしませんか」と誘われた。福豆を持って、隣の３０４号室へ行こう。
+    source: authored
+    hints:
+      ja: 朝、となりの中島さんが、今夜の豆まきに誘ってくれました。これから、となりの部屋へ行きます。
+      note: 「豆まきをします」＝豆まきという行事をする（名詞＋をします）。「誘う」＝一緒にしようと声をかける。
+      en: Eight o'clock. This morning when I took out the recycling, Nakajima-san said, "We're doing the bean-throwing at our place tonight. Would you like to join us?" I'll take my lucky beans and go next door to 304.
+    teach: { words: [豆まき, 誘う], grammar: [g-n-wo-shimasu] }
+    next: door
+
+  door:
+    type: line
+    speaker: nakajima
+    text: こんばんは。来てくださって、ありがとうございます。蓮が、朝からずっと待っていたんですよ。どうぞ、上がってください。
+    source: authored
+    hints:
+      ja: 中島さんが、来てくれたお礼を言って、部屋に入るように言っています。
+      note: 「来てくださって」＝来てくれて（ていねい）。「上がる」＝ここでは、玄関から家の中に入る。
+      en: Good evening. Thank you for coming. Ren's been waiting since this morning. Please, come in.
+    teach: { words: [上がる] }
+    next: enter
+
+  # Both fine (no slip): two natural ways to come in.
+  enter:
+    type: choice
+    text: 玄関で靴をぬいだ。
+    source: authored
+    hints:
+      ja: 人の家に入る時のあいさつをしましょう。
+      note: 「お邪魔します」＝人の家に入る時のあいさつ。「玄関」＝家の入り口。
+      en: I take off my shoes in the entrance.
+    teach: { words: [玄関] }
+    options:
+      - { text: お邪魔します。, en: "Excuse me for intruding.", next: ren_hi }
+      - { text: こんばんは。お招きありがとうございます。お邪魔します。, en: "Good evening. Thank you for inviting me. Excuse me for intruding.", next: ren_hi }
+
+  ren_hi:
+    type: line
+    speaker: ren
+    text: お姉ちゃん、来た！見て、これ、保育園で作ったの。鬼のお面！
+    source: authored
+    hints:
+      ja: 蓮くんが、保育園で作った鬼のお面を見せてくれました。
+      note: 「保育園」＝小さい子どもが、親が働いている間に行く所。「お面」＝顔につける、動物や人の顔の形のもの。
+      en: You came! Look, I made this at nursery. An ogre mask!
+    variants:
+      - when: { player: male }
+        text: お兄ちゃん、来た！見て、これ、保育園で作ったの。鬼のお面！
+    teach: { words: [保育園, お面] }
+    next: nakajima_role
+
+  nakajima_role:
+    type: line
+    speaker: nakajima
+    text: 鬼は私がしようと思っていたんですけど、蓮は、お隣の人にも鬼をしてほしいって言っていて。鬼と、豆をまく役、どちらがいいですか？
+    source: authored
+    hints:
+      ja: 鬼の役と、豆を投げる役があります。どちらをしたいか、聞かれています。
+      note: 「鬼をする」＝鬼の役をする（名詞＋をする）。「役」＝劇や遊びで、その人がすること。「まく」＝豆などを、あちこちに投げる。
+      en: I was going to be the ogre, but Ren's been saying he wants the neighbour to be the ogre too. Which would you like, the ogre or throwing the beans?
+    teach: { words: [役, まく], grammar: [g-n-wo-shimasu] }
+    next: role
+
+  # Both fine (no slip): the player's choice (ruling 4); flag mamemaki_role.
+  role:
+    type: choice
+    text: 蓮くんが、目をきらきらさせて、こっちを見ている。
+    source: authored
+    hints:
+      ja: 鬼の役をするか、蓮くんと豆をまくか、選びましょう。
+      note: 「鬼をします」＝鬼の役をします。「きらきら」＝光っている様子。楽しみな目。
+      en: Ren is looking at me with shining eyes.
+    teach: { words: [きらきら] }
+    options:
+      - text: じゃあ、私が鬼をします。
+        en: "Then I'll be the ogre."
+        next: oni_mask
+        effects: { flags: { mamemaki_role: oni } }
+      - text: 私は、蓮くんと一緒に豆をまきます。
+        en: "I'll throw beans with Ren."
+        next: beans_mask
+        effects: { flags: { mamemaki_role: beans } }
+
+  oni_mask:
+    type: line
+    text: 蓮くんは、朝から豆まきを楽しみにしていたそうだ。ところが、私が鬼のお面をつけて「がおー」と言ったとたん、泣き出してしまった。
+    source: authored
+    hints:
+      ja: 蓮くんは豆まきを楽しみにしていました。でも、あなたが鬼のお面をつけたら、こわくて泣いてしまいました。
+      note: 「ところが」＝思っていたことと、ちがうことが起きた時に使う。「〜たとたん」＝〜したら、すぐに。「泣き出す」＝急に泣き始める。
+      en: Ren had apparently been looking forward to the bean-throwing since morning. But the moment I put on the mask and went "Grr!", he burst into tears.
+    teach: { words: [泣き出す], grammar: [g-tokoroga] }
+    next: oni_react
+
+  oni_react:
+    type: choice
+    text: 蓮くんは、中島さんの後ろに隠れてしまった。
+    source: authored
+    hints:
+      ja: 蓮くんは本当にこわがっています。安心させましょう。
+      note: 「隠れる」＝見えないところに入る。「後ろ」＝うしろ、背中のほう。
+      en: Ren has hidden behind Nakajima-san.
+    teach: { words: [隠れる] }
+    options:
+      - text: お面を外して、「大丈夫、私だよ」と顔を見せる。
+        en: "Take off the mask and show my face: \"It's OK, it's me.\""
+        next: oni_calm
+      - text: しゃがんで、「この鬼、すごく弱いよ。豆が当たったら、すぐ逃げるよ」と言う。
+        en: "Crouch down and say, \"This ogre's really weak. If a bean hits it, it'll run away.\""
+        next: oni_calm
+      - text: もっと怖い声で「悪い子はいないかー！」と言う。
+        en: "Say in an even scarier voice, \"Any naughty children here?!\""
+        next: oni_again
+        etiquette:
+          ja: 小さい子どもが本当に怖がっている時に、もっと怖くするのは、親の気持ちとちがうことがあります。人の家では、まず子どもを安心させるのがいいでしょう。家によっては、わざと怖い鬼をすることもあります。
+          en: When a small child is really scared, making it scarier may go against what the parent wants. In someone else's home, it's best to calm the child first. Some families do play the ogre scary on purpose.
+
+  oni_again:
+    type: choice
+    text: 蓮くんが、もっと大きな声で泣いてしまった。中島さんも、少し困った顔をしている。
+    source: authored
+    hints:
+      ja: 蓮くんを安心させる方法を選びましょう。
+      note: 「困る」＝どうしたらいいか、わからない。
+      en: Ren cries even louder. Nakajima-san looks a little troubled too.
+    options:
+      - text: お面を外して、「大丈夫、私だよ」と顔を見せる。
+        en: "Take off the mask and show my face: \"It's OK, it's me.\""
+        next: oni_calm
+      - text: しゃがんで、「この鬼、すごく弱いよ。豆が当たったら、すぐ逃げるよ」と言う。
+        en: "Crouch down and say, \"This ogre's really weak. If a bean hits it, it'll run away.\""
+        next: oni_calm
+
+  oni_calm:
+    type: line
+    speaker: ren
+    text: ……ほんとに、弱い？……じゃあ、僕、豆まきをする。お姉ちゃん、鬼をして！
+    source: authored
+    hints:
+      ja: 蓮くんは、こわくなくなりました。あなたに、もう一度鬼の役をしてほしいと言っています。
+      note: 「ほんとに」＝「本当に」の話し言葉。「豆まきをする」「鬼をする」＝名詞＋をする。
+      en: ...Really, it's weak? ...Then I'll do the bean-throwing. You be the ogre!
+    variants:
+      - when: { player: male }
+        text: ……ほんとに、弱い？……じゃあ、僕、豆まきをする。お兄ちゃん、鬼をして！
+    teach: { grammar: [g-n-wo-shimasu] }
+    next: brave
+
+  beans_mask:
+    type: line
+    text: 蓮くんは、朝から豆まきを楽しみにしていたそうだ。ところが、中島さんが鬼のお面をつけて出てきたとたん、私の後ろに隠れて、泣き出してしまった。
+    source: authored
+    hints:
+      ja: 蓮くんは豆まきを楽しみにしていました。でも、お母さんが鬼のお面をつけたら、こわくて泣いてしまいました。
+      note: 「ところが」＝思っていたことと、ちがうことが起きた時に使う。「〜たとたん」＝〜したら、すぐに。「隠れる」＝見えないところに入る。
+      en: Ren had apparently been looking forward to the bean-throwing since morning. But the moment Nakajima-san came out wearing the mask, he hid behind me and burst into tears.
+    teach: { words: [泣き出す, 隠れる], grammar: [g-tokoroga] }
+    next: beans_react
+
+  beans_react:
+    type: choice
+    text: 蓮くんが、私の服をぎゅっとつかんでいる。
+    source: authored
+    hints:
+      ja: 蓮くんは本当にこわがっています。安心させましょう。
+      note: 「ぎゅっと」＝強く。「つかむ」＝手でしっかり持つ。
+      en: Ren is clutching my clothes tight.
+    teach: { words: [つかむ] }
+    options:
+      - text: 「一緒に投げよう。鬼は、豆が大嫌いなんだよ」と言う。
+        en: "Say, \"Let's throw them together. Ogres hate beans.\""
+        next: beans_calm
+      - text: 「よく見て。あの鬼、蓮くんのお母さんだよ」と、小さい声で言う。
+        en: "Whisper, \"Look closely. That ogre is your mum.\""
+        next: beans_calm
+      - text: 笑って、「泣いてるの？弱いなあ」と言う。
+        en: "Laugh and say, \"Are you crying? What a wimp.\""
+        next: beans_again
+        etiquette:
+          ja: 怖がっている子どもを、親の前で笑ったり、からかったりすると、子どもも親も、いい気持ちはしません。まず安心させてあげるのがいいでしょう。
+          en: Laughing at or teasing a frightened child in front of their parent doesn't feel good for either of them. It's better to reassure the child first.
+
+  beans_again:
+    type: choice
+    text: 蓮くんが、もっと泣きそうな顔になった。中島さんが、お面の下から心配そうに見ている。
+    source: authored
+    hints:
+      ja: 蓮くんを安心させる方法を選びましょう。
+      note: 「泣きそう」＝もうすぐ泣きそう。「心配そう」＝心配しているように見える。
+      en: Ren looks like he's about to cry even harder. Nakajima-san is watching anxiously from under the mask.
+    options:
+      - text: 「一緒に投げよう。鬼は、豆が大嫌いなんだよ」と言う。
+        en: "Say, \"Let's throw them together. Ogres hate beans.\""
+        next: beans_calm
+      - text: 「よく見て。あの鬼、蓮くんのお母さんだよ」と、小さい声で言う。
+        en: "Whisper, \"Look closely. That ogre is your mum.\""
+        next: beans_calm
+
+  beans_calm:
+    type: line
+    speaker: ren
+    text: ……ほんと？……じゃあ、お姉ちゃんと一緒に豆まきをする。ママ、鬼をして！
+    source: authored
+    hints:
+      ja: 蓮くんは、こわくなくなりました。あなたと一緒に豆をまくことにしました。
+      note: 「ほんと」＝「本当」の話し言葉。「豆まきをする」「鬼をする」＝名詞＋をする。
+      en: ...Really? ...Then I'll do the bean-throwing with you. Mummy, you be the ogre!
+    variants:
+      - when: { player: male }
+        text: ……ほんと？……じゃあ、お兄ちゃんと一緒に豆まきをする。ママ、鬼をして！
+    teach: { grammar: [g-n-wo-shimasu] }
+    next: brave
+
+  brave:
+    type: line
+    text: 蓮くんは涙をふいて、小袋の福豆をぎゅっとにぎった。もう泣いていない。鬼は、豆が当たるたびに「いたい、いたい」と言って、玄関の方へ逃げていった。
+    source: authored
+    hints:
+      ja: 蓮くんは泣きやんで、豆を投げました。鬼は、豆が当たって、逃げていきました。
+      note: 「涙」＝泣く時に目から出る水。「〜たびに」＝〜する時はいつも。「逃げる」＝こわい物から、走って離れる。
+      en: Ren wipes his tears and grips a little bag of lucky beans. He isn't crying any more. Every time a bean hits the ogre, it cries "Ow, ow!" and runs off toward the front door.
+    teach: { words: [涙, 小袋, 逃げる] }
+    next: nakajima_where
+
+  nakajima_where:
+    type: line
+    speaker: nakajima
+    text: 最後は、みんなで外に豆をまいて、鬼を追い出しましょう。小袋の豆なので、あとで拾いやすいんです。
+    source: authored
+    hints:
+      ja: 最後に、みんなで外に豆を投げます。豆は小さい袋に入っているので、あとで拾いやすいです。
+      note: 「追い出す」＝外へ出す。「拾う」＝落ちている物を、手で取る。「〜やすい」＝かんたんに〜できる。
+      en: To finish, let's all throw beans outside and chase the ogre out. They're in little bags, so they're easy to pick up afterwards.
+    teach: { words: [追い出す, 拾う] }
+    next: where
+
+  where:
+    type: choice
+    text: 玄関のドアの外は、アパートの共用廊下だ。ベランダの窓もある。
+    source: authored
+    hints:
+      ja: 豆を外に投げます。ドアの外は、ほかの人も通る廊下です。どこに、どう投げましょうか。
+      note: 「共用」＝みんなで一緒に使う。「廊下」＝部屋と部屋の間の、通る所。「ベランダ」＝部屋の外の、洗濯物を干す所。
+      en: Outside the front door is the apartment's shared corridor. There's the balcony window too.
+    teach: { words: [共用, 廊下] }
+    options:
+      - text: ドアを少しだけ開けて、少しだけ投げよう。
+        en: I'll open the door just a little and throw just a few.
+        next: chant_q
+      - text: ベランダの窓を開けて、そこから投げよう。
+        en: I'll open the balcony window and throw them from there.
+        next: chant_q
+      - text: ドアを大きく開けて、廊下に思いきり投げよう。
+        en: I'll fling the door open and throw them into the corridor as hard as I can.
+        next: where_again
+        etiquette:
+          ja: アパートの共用廊下に豆をたくさん投げると、ほかの住人が通る時にじゃまになったり、すべったりします。少しだけ投げる、ベランダから投げる、あとで拾う、などが一般的です。
+          en: Throwing lots of beans into an apartment's shared corridor gets in other residents' way and can make it slippery. People usually throw just a few, throw from the balcony, or pick them up afterwards.
+
+  where_again:
+    type: choice
+    text: 中島さんが「廊下はほかの方も通るので、少しだけにしましょうね」と言った。そうだった。
+    source: authored
+    hints:
+      ja: 廊下はみんなが使います。少しだけ投げるか、ベランダから投げましょう。
+      note: 「ほかの方」＝ほかの人（ていねい）。
+      en: "Nakajima-san says, \"Other people use the corridor too, so let's throw just a few.\" Of course."
+    options:
+      - text: ドアを少しだけ開けて、少しだけ投げよう。
+        en: I'll open the door just a little and throw just a few.
+        next: chant_q
+      - text: ベランダの窓を開けて、そこから投げよう。
+        en: I'll open the balcony window and throw them from there.
+        next: chant_q
+
+  # Target: 鬼は外！福は内！ (both halves, in either order; one half alone is still the chant and goes on; kana そと／うち with
+#   kanji 鬼／福 listed, since the merged set phrase is matched as one word).
+  # Rejected: はい, 豆まき, 鬼 alone, 福は外 / 鬼は内 (the wrong way round).
+  chant_q:
+    type: input
+    speaker: ren
+    text: いっしょに言って！せーの！
+    source: authored
+    hints:
+      ja: 豆を投げながら、「鬼は外！福は内！」と大きな声で言いましょう。
+      note: 「鬼は外」＝悪いもの（鬼）は外へ出ていけ。「福は内」＝いいこと（福）は家の中へ来い。「内」はここでは「うち」と読みます。
+      en: Say it with me! Ready, go!
+    accept:
+      - 鬼は外！福は内！
+      - 鬼は外、福は内
+      - 福は内、鬼は外
+      - 鬼は外
+      - 鬼は外、鬼は外、福は内、福は内
+      - 鬼は外！鬼は外！福は内！
+      - 福は内
+      - 鬼は外、福は内、鬼は外
+      - 鬼はそと、福はうち
+      - 鬼はそと
+      - 鬼はそと、福は内
+      - 鬼は外、福はうち
+    next: thrown
+
+  thrown:
+    type: line
+    text: 「鬼は外！福は内！」三人の声が、廊下まで響いた。蓮くんは、うれしそうに何回も叫んでいる。
+    source: authored
+    hints:
+      ja: みんなで「鬼は外！福は内！」と言いました。声が大きくて、廊下まで聞こえました。
+      note: 「響く」＝音や声が遠くまで聞こえる。「叫ぶ」＝大きな声で言う。
+      en: "\"Out with the ogres! In with good luck!\" Our three voices ring out into the corridor. Ren shouts it again and again, delighted."
+    teach: { words: [鬼は外, 福は内, 響く, 叫ぶ] }
+    next: br_sato
+
+  br_sato:
+    type: branch
+    if: { flag: sato_helped, equals: true }
+    then: sato
+    else: eat_beans
+
+  sato:
+    type: line
+    speaker: sato
+    text: あら、豆まき？いい声が聞こえたから、出てきちゃったわ。懐かしいわね。
+    source: authored
+    hints:
+      ja: となりの佐藤さんが、声を聞いて部屋から出てきました。豆まきを、昔を思い出して、いいなと思っています。
+      note: 「出てきちゃった」＝「出てきてしまった」の話し言葉。「懐かしい」＝昔のことを思い出して、いい気持ちになる。
+      en: Oh, bean-throwing? I heard such lovely voices that I came out. How nostalgic.
+    teach: { words: [懐かしい] }
+    next: sato_join
+
+  sato_join:
+    type: line
+    speaker: sato
+    text: 手首も、もうすっかりよくなったのよ。私も一つ、投げてもいいかしら。鬼は外！
+    source: authored
+    hints:
+      ja: 佐藤さんの手首は、もう治りました。佐藤さんも、豆を一つ投げました。
+      note: 「手首」＝手と腕の間。「すっかり」＝全部、完全に。「〜かしら」＝「〜かな」の、やわらかい言い方。
+      en: My wrist's completely better now, you know. May I throw one too? Out with the ogres!
+    teach: { words: [手首, すっかり] }
+    next: eat_beans
+
+  eat_beans:
+    type: line
+    speaker: nakajima
+    text: さあ、最後は福豆を食べましょう。年の数だけ食べると、一年元気でいられると言われていますから。蓮は五個ね。
+    source: authored
+    hints:
+      ja: 最後に、自分の年と同じ数の豆を食べます。蓮くんは五歳なので、五個です。
+      note: 「年の数」＝その人の年と同じ数。「〜と言われています」＝昔から、みんながそう言っている。
+      en: Now, to finish, let's eat the lucky beans. They say if you eat as many as your age, you'll stay well all year. Ren, five for you.
+    teach: { words: [年の数], grammar: [g-to-iwarete-iru] }
+    next: bye
+
+  bye:
+    type: line
+    speaker: nakajima
+    text: 今日は本当にありがとうございました。引っ越してきたばかりで、蓮がこんなに笑ったのは、久しぶりなんです。
+    source: authored
+    hints:
+      ja: 中島さんがお礼を言っています。引っ越してから、蓮くんがこんなに笑ったのは、久しぶりだそうです。
+      note: 「〜たばかり」＝〜してから、まだ少ししかたっていない。「久しぶり」＝長い間なかったこと。
+      en: Thank you so much for today. We've only just moved here, and it's been a long time since Ren laughed this much.
+    teach: { words: [久しぶり] }
+    next: bye_reply
+
+  # Both fine (no slip).
+  bye_reply:
+    type: choice
+    text: 蓮くんは、福豆を一つずつ数えながら、もう眠そうな顔をしている。
+    source: authored
+    hints:
+      ja: 中島さんに、あいさつをして帰りましょう。
+      note: 「眠そう」＝眠いように見える。「お互い様」＝おたがいに同じ。
+      en: Ren is counting his beans one by one, already looking sleepy.
+    teach: { words: [眠い] }
+    options:
+      - { text: こちらこそ、楽しかったです。誘ってくださって、ありがとうございました。, en: "I'm the one who should thank you. It was fun. Thank you for inviting me.", next: home }
+      - { text: いえいえ、お互い様です。また何かあったら、声をかけてくださいね。, en: "Not at all, we're neighbours. If anything comes up, just let me know.", next: home }
+
+  home:
+    type: line
+    text: 部屋に戻ると、ポケットに福豆の小袋が一つ残っていた。今年の節分は、一人で静かに過ごすと思っていた。ところが、こんなににぎやかな夜になった。
+    source: authored
+    hints:
+      ja: 自分の部屋に帰りました。今年の節分は一人だと思っていましたが、みんなと楽しく過ごしました。
+      note: 「ところが」＝思っていたことと、ちがうことが起きた時に使う。「にぎやか」＝人や声が多くて、楽しい様子。「過ごす」＝時間を使う。
+      en: Back in my room, I find one little bag of lucky beans left in my pocket. I'd thought I'd spend this Setsubun quietly on my own. Instead, it turned into such a lively evening.
+    teach: { words: [残る, にぎやか, 過ごす], grammar: [g-tokoroga] }
+    next: done
+
+  done:
+    type: end
