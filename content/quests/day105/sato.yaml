@@ -1,0 +1,357 @@
+# Day 105, 夕方 at home (Sunday 14 March 2027, White Day): 佐藤さん brings a slice of the りんごのケーキ she baked with
+#   美和 today. All profiles (C; story ruling 8); one node (sato_wink) has an f-m variant.
+# Canon before today: day53-sato-slip (21 Jan: 佐藤さん fell on the ice and sprained her right wrist; the player helped),
+#   day69/day77 (the player gave 佐藤さん handmade truffles as 友チョコ; on Valentine's Day 佐藤さん and 美和 brought
+#   chocolate cookies and a card), day70 (f-m: 佐藤さん knows the player has someone), day91-moving-help / sato-tea (美和
+#   lives five minutes away now; 佐藤さん's りんごのケーキ, her own mother's recipe and 美和's favourite: 美和 tried it in
+#   東京 many times and it never tasted the same; 佐藤さん was lonely while 美和 was in 東京 but never told her; f-m: 美和
+#   met ハルト, 「優しそうな人だった」), day98-back (美和 came for dinner on Saturday 6 Mar). 佐藤さん speaks plain and warm
+#   to the player (わ／の／のよ／かしら).
+# New canon (docs/canon.md "Day 105 sato"): 美和 baked the りんごのケーキ today at her mother's with 佐藤さん beside her,
+#   and for the first time it tasted like her grandmother's (she had thought the same ingredients would be enough; the
+#   way of baking was different). 佐藤さん brings a slice on her own plate (with cling film), as a White Day return for
+#   the truffles even though they exchanged on Valentine's Day (美和's idea). Her wrist is completely better; she now
+#   walks about thirty minutes every morning with 美和 around the neighbourhood (her doctor: as long as she keeps walking
+#   every day, her legs won't weaken). She means to see the cherry blossom with 美和 this year. 美和さえ近くにいてくれれば
+#   (she won't say it to 美和). The plate goes back washed tomorrow.
+# Flow: home → sato_hello → sato_cake (たら) → sato_sae (材料さえ同じなら) → sato_wd → thanks (typed; a polite
+#   "you shouldn't have" branches to sato_enryo) → look → ask (choice; etiquette: mentioning her age → ask_again with
+#   the two others) → sato_walk → sato_doctor (歩いてさえいれば) → sato_genki (体さえ元気なら) → sato_ask (typed: are
+#   you well? "a bit tired" branches to sato_tired: 寝さえすれば) → sato_good | sato_tired → sato_miwa (美和さえ近くに
+#   いてくれれば) → reply (choice, both fine; sato +1) → sato_wink (f-m variant: 彼から何かもらった？) → plate → done.
+# Grammar: g-sae-ba (note created in day105-white-day, f-m; ruling 9 needs it in an all-profile quest, so it is taught
+#   here on the main path: sato_sae, sato_doctor (the て形＋さえ＋いれば form), sato_genki, sato_miwa; and sato_tired
+#   (寝さえすれば) on its branch). Review: g-tara (sato_cake 見ていたら).
+# Etiquette point: reminding an older person of their age (もうお年なんですから) can sound hurtful even when meant
+#   kindly; 無理しないでくださいね on its own carries the care (hedged).
+# Reads: none. Flags set: none. Relationship sato +1 on reply.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ／だよ.
+# validate warnings kept: お年 (ask option 3, the slip; kuromoji's お＋年 reads おとし, right) and お気 (お気を使わないで in an
+#   accept). Neither is taught; furigana is right (export).
+id: day105-sato
+title: 夕方・佐藤さんのりんごのケーキ
+review: unreviewed
+start: home
+readings:
+  美和: みわ
+  洗濯物: せんたくもの
+  急に: きゅうに
+  そういえば: そういえば
+  お互い様: おたがいさま
+  三十分: さんじゅっぷん
+  手首: てくび
+  顔色: かおいろ
+  一月: いちがつ
+  年寄り: としより
+  材料: ざいりょう
+  お医者さん: おいしゃさん
+senses:
+  お返し: { id: 1002640, sense: 1 }     # ホワイトデーのお返し: "return gift"
+  焼く: { id: 1350600, sense: 4 }       # ケーキを焼く: "to bake", not "to burn"
+  取り込む: { id: 1326720, sense: 1 }   # 洗濯物を取り込む: "to take in"
+  弱る: { id: 1324650, sense: 1 }       # 足が弱る: "to weaken"
+  無理: { id: 1530970, sense: 5 }       # 無理しちゃだめ: "to work too hard"
+  急に: { id: 2269050, sense: 2 }       # 急にごめんなさい: "suddenly, unexpectedly"
+nodes:
+  home:
+    type: line
+    text: 夕方、ベランダの洗濯物を取り込んでいると、チャイムが鳴った。ドアを開けると、佐藤さんがお皿を持って立っていた。
+    source: authored
+    hints:
+      ja: 夕方、外にほしていた服を部屋に入れていました。だれかが来ました。佐藤さんが、お皿を持っています。
+      note: 「洗濯物」＝洗った服など。「取り込む」＝外に出していたものを、中に入れる。「チャイム」＝玄関の、人が来たことを知らせる音。
+      en: In the evening, as I'm taking the washing in from the balcony, the doorbell rings. I open the door and there's Mrs Sato, holding a plate.
+    teach: { words: [洗濯物, 取り込む] }
+    next: sato_hello
+
+  sato_hello:
+    type: line
+    speaker: sato
+    text: こんばんは。急にごめんなさいね。これ、今日、美和と一緒に焼いたの。りんごのケーキよ。
+    source: authored
+    hints:
+      ja: 佐藤さんが、娘の美和さんと一緒に作ったりんごのケーキを、持ってきてくれました。
+      note: 「急に」＝前もって言わないで、とつぜん。「焼く」＝ここでは、オーブンでケーキを作ること。
+      en: Good evening. Sorry to drop by out of the blue. Here, Miwa and I baked this today. It's the apple cake.
+    teach: { words: [急に, 焼く] }
+    next: sato_cake
+
+  sato_cake:
+    type: line
+    speaker: sato
+    text: 美和はね、東京で何回作っても、うまくいかなかったでしょう。今日は、私が隣で見ていたら、ちゃんと母の味になったのよ。
+    source: authored
+    hints:
+      ja: 美和さんは、東京で何回作っても、同じ味になりませんでした。今日は、佐藤さんが隣で見ていて、昔の味になりました。
+      note: 「うまくいく」＝思ったとおりに、よくできる。「見ていたら」＝見ていた時に（〜たら）。「母の味」＝ここでは、佐藤さんのお母さんの作った味。
+      en: You know how Miwa made it so many times in Tokyo and it never came out right. Today I watched beside her, and it tasted just like my mother's.
+    teach: { words: [味], grammar: [g-tara] }
+    next: sato_sae
+
+  sato_sae:
+    type: line
+    speaker: sato
+    text: 材料さえ同じなら、同じ味になると思っていたみたい。でも、焼き方がね、ちょっと違ったの。
+    source: authored
+    hints:
+      ja: 美和さんは、同じものを使えば、それだけで同じ味になると思っていました。でも、焼く時のやり方が違いました。
+      note: 「材料さえ同じなら」＝材料が同じなら、それだけで（名詞＋さえ＋なら／〜ば）。「材料」＝料理に使うもの。「焼き方」＝焼くやり方。
+      en: She seems to have thought that as long as the ingredients were the same, it would taste the same. But the way she baked it was a little different.
+    teach: { words: [材料], grammar: [g-sae-ba] }
+    next: sato_wd
+
+  sato_wd:
+    type: line
+    speaker: sato
+    text: それに、今日はホワイトデーでしょう。バレンタインに、おいしいトリュフをいただいたから、そのお返し。交換したのに変かしらって言ったら、美和が「いいの、いいの」って。
+    source: authored
+    hints:
+      ja: 今日は三月十四日、ホワイトデーです。バレンタインにあなたがあげたチョコのお返しだそうです。美和さんの考えです。
+      note: 「お返し」＝もらったものに対してあげるもの。「交換」＝ものをあげて、ほかのものをもらうこと。「〜かしら」＝〜だろうか（やわらかい言い方）。
+      en: Besides, it's White Day today, isn't it. You gave us those lovely truffles for Valentine's, so this is our return. I said wasn't it odd, since we'd already swapped, but Miwa said never mind.
+    teach: { words: [お返し] }
+    next: thanks
+
+  # Receiving the cake. Thanks and いただきます go on; a polite "you shouldn't have" (気を使わないでください／そんな、いいん
+  # ですか) branches to sato_enryo (お互い様), then rejoins. A bare はい or casual ありがとう is in no list (the player is
+  # polite with 佐藤さん, as in day98-back).
+  thanks:
+    type: input
+    text: 佐藤さんが、お皿を差し出してくれた。受け取って、お礼を言おう。
+    source: authored
+    hints:
+      ja: ケーキをもらいました。「ありがとうございます。いただきます」のように、お礼を言いましょう。
+      note: 「差し出す」＝相手のほうへ、手で出す。「受け取る」＝渡されたものを、もらう。「いただきます」＝もらう時や食べる時の丁寧な言葉。
+      en: Mrs Sato holds the plate out to you. Take it and thank her.
+    accept:
+      - prefix: ['', わあ、, うれしいです。, わあ、うれしいです。, 佐藤さん、]
+        core:
+          - ありがとうございます
+          - 本当にありがとうございます
+          - ありがとうございます。いただきます
+          - ありがとうございます。うれしいです
+          - ありがとうございます。おいしそうです
+          - おいしそうです。ありがとうございます
+          - いただきます
+          - じゃあ、いただきます
+          - 遠慮なくいただきます
+          - ありがとうございます。遠慮なくいただきます
+          - すみません、ありがとうございます
+          - わざわざありがとうございます
+          - わざわざすみません
+          - 美和さんにも、ありがとうございますと伝えてください
+          - ありがとうございます。美和さんにもよろしく伝えてください
+    next: look
+    branches:
+      - accept:
+          - prefix: ['', そんな、, すみません、, いえいえ、]
+            core: [気を使わないでください, お気を使わないでください, いいんですか, 悪いです, 申し訳ないです, かえってすみません]
+        next: sato_enryo
+
+  sato_enryo:
+    type: line
+    speaker: sato
+    text: いいのよ、お互い様。もらってくれたほうが、うれしいんだから。
+    source: authored
+    hints:
+      ja: 気にしなくていい、と佐藤さんが言っています。もらってくれると、うれしいそうです。
+      note: 「お互い様」＝どちらも同じように、助けたり助けられたりする。「〜たほうが」＝〜するほうが、もっと。
+      en: Don't be silly, we help each other. I'm happier if you just take it.
+    teach: { words: [お互い様] }
+    next: look
+
+  look:
+    type: line
+    text: 佐藤さんは、顔色がいい。一月に転んで痛めた手首も、もうすっかりよくなったようだ。
+    source: authored
+    hints:
+      ja: 佐藤さんは、元気そうな顔をしています。一月にけがをした手も、もう治ったようです。
+      note: 「顔色」＝顔の色。体の調子がわかる。「手首」＝手と腕の間のところ。「すっかり」＝全部、完全に。
+      en: Mrs Sato looks well. The wrist she hurt when she fell in January seems to be completely better.
+    teach: { words: [顔色, 手首, すっかり] }
+    next: ask
+
+  # Option 3 is the etiquette slip (mentioning her age). → ask_again with the two kind questions.
+  ask:
+    type: choice
+    text: 手首のこと、聞いてみよう。
+    source: authored
+    hints:
+      ja: 佐藤さんの手首が、今どうか聞きましょう。
+      note: 「〜てみよう」＝ためしに〜しよう。
+      en: I'll ask about her wrist.
+    options:
+      - text: 手首は、もう大丈夫ですか。
+        en: Is your wrist all right now?
+        next: sato_walk
+      - text: お元気そうで、よかったです。手首は、もう痛くないですか。
+        en: You look so well, I'm glad. Does your wrist not hurt any more?
+        next: sato_walk
+      - text: 手首、よくなりましたか。もうお年なんですから、無理しないでくださいね。
+        en: Is your wrist better? You're not as young as you were, so don't overdo it.
+        next: ask_again
+        etiquette:
+          ja: 年上の人に「もうお年なんですから」と言うと、心配する気持ちで言っても、年のことを言われたようで、さびしく思う人もいます。「無理しないでくださいね」だけでも、気持ちは十分に伝わります。
+          en: Telling an older person "you're not young any more" can sting, even when it's said out of concern. "Don't overdo it" on its own gets the care across.
+
+  ask_again:
+    type: choice
+    text: 佐藤さんは「あら、お年寄り扱い？」と笑ったけれど、少しさびしそうだった。言い方を変えよう。
+    source: authored
+    hints:
+      ja: 佐藤さんは笑いましたが、年のことを言われて、少しさびしそうです。年のことは言わないで、もう一度聞きましょう。
+      note: 「お年寄り」＝年をとった人。「扱い」＝人やものに対する、やり方。「〜扱い」＝〜のように見て、そうすること。
+      en: Mrs Sato laughed, "Oh, treating me like an old lady?", but she looked a little sad. I'll put it another way.
+    options:
+      - text: すみません。手首は、もう大丈夫ですか。
+        en: Sorry. Is your wrist all right now?
+        next: sato_walk
+      - text: すみません。お元気そうで、よかったです。手首は、もう痛くないですか。
+        en: Sorry. You look so well, I'm glad. Does your wrist not hurt any more?
+        next: sato_walk
+
+  sato_walk:
+    type: line
+    speaker: sato
+    text: おかげさまで、もうすっかり。最近はね、毎朝、美和と近所を三十分ぐらい散歩しているのよ。
+    source: authored
+    hints:
+      ja: 手首は、もう治りました。今は、毎朝、美和さんと一緒に、家の近くを三十分ぐらい歩いているそうです。
+      note: 「おかげさまで」＝みんなのおかげで（元気です）、という丁寧な言葉。「近所」＝家の近く。「散歩」＝楽しみや体のために、歩くこと。
+      en: Thanks to you, it's completely better. These days Miwa and I go for a walk round the neighbourhood every morning, about thirty minutes.
+    teach: { words: [近所, 散歩] }
+    next: sato_doctor
+
+  sato_doctor:
+    type: line
+    speaker: sato
+    text: お医者さんにね、毎日少しずつ歩いてさえいれば、足は弱らないって言われたの。
+    source: authored
+    hints:
+      ja: 毎日少し歩くことを続ければ、それだけで足は弱くならない、と医者に言われました。
+      note: 「歩いてさえいれば」＝歩くことを続けていれば、それだけで（「て」の形＋さえ＋いれば）。「弱る」＝力がなくなって、弱くなる。
+      en: The doctor told me that as long as I keep walking a little every day, my legs won't get weak.
+    teach: { words: [弱る], grammar: [g-sae-ba] }
+    next: sato_genki
+
+  sato_genki:
+    type: line
+    speaker: sato
+    text: 体さえ元気なら、どこへでも行けるわ。今年は、美和と桜を見に行くつもりなの。
+    source: authored
+    hints:
+      ja: 体が元気なら、それだけで、どこにでも行けます。今年は、美和さんと桜を見に行く予定です。
+      note: 「体さえ元気なら」＝体が元気なら、ほかは大丈夫（名詞＋さえ＋なら）。「どこへでも」＝どんな所にも。「つもり」＝しようと思っていること。
+      en: As long as I'm healthy, I can go anywhere. This year I'm planning to go and see the cherry blossom with Miwa.
+    teach: { grammar: [g-sae-ba] }
+    next: sato_ask
+
+  # Are you well? Both directions are natural: "well / fine" → sato_good; "a bit tired" → sato_tired (寝さえすれば), then
+  # both rejoin. A bare はい is in no list (it doesn't say which). 大丈夫です is "I'm fine" here (no invitation), so main.
+  sato_ask:
+    type: input
+    speaker: sato
+    text: "{player}さんは？ 最近、帰りが遅いみたいだけど、体は大丈夫？"
+    source: authored
+    hints:
+      ja: 佐藤さんが、あなたの体のことを心配しています。「元気です」「大丈夫です」、または「ちょっと疲れています」と答えましょう。
+      note: 「帰り」＝家に帰ること、帰る時間。「〜みたい」＝〜ようだ（話し言葉）。「疲れる」＝体や心の力がなくなる。
+      en: And you? You seem to be getting home late lately. Are you keeping well?
+    accept:
+      - prefix: ['', はい、, はい。, ええ、, おかげさまで、, はい、おかげさまで、, ありがとうございます。, ありがとうございます。おかげさまで、]
+        core: [元気です, 大丈夫です, とても元気です, 何とか元気です, 何とか大丈夫です, 元気にしています, 元気でやっています, 忙しいですけど、元気です, 忙しいけど、元気です, 忙しいですが、元気です, 忙しいですけど、大丈夫です]
+    next: sato_good
+    branches:
+      - accept:
+          - prefix: ['', はい、, ええ、, 実は、, 正直、, 元気ですけど、, 大丈夫ですけど、]
+            core: [ちょっと疲れています, 少し疲れています, ちょっと疲れました, 少し疲れました, ちょっと疲れてます, 疲れています, 疲れました, 少し疲れ気味です, ちょっと疲れ気味です, 仕事が忙しくて、ちょっと疲れています, 仕事が忙しくて、少し疲れています, あまり寝ていません, あまり寝られていません]
+        next: sato_tired
+
+  sato_good:
+    type: line
+    speaker: sato
+    text: そう、よかった。でも、若いからって、無理しちゃだめよ。
+    source: authored
+    hints:
+      ja: 元気でよかった、と佐藤さんが言っています。でも、若くても、がんばりすぎないように、と言っています。
+      note: 「〜からって」＝〜からといって（話し言葉）。「無理する」＝できる以上のことを、がんばってする。「〜ちゃだめ」＝〜てはいけない。
+      en: Oh, good. But don't push yourself just because you're young.
+    teach: { words: [無理] }
+    next: sato_miwa
+
+  sato_tired:
+    type: line
+    speaker: sato
+    text: そうでしょう。ちゃんと食べて、よく寝さえすれば、疲れなんてすぐ取れるわよ。甘いものも、疲れにいいの。
+    source: authored
+    hints:
+      ja: よく食べて、よく寝れば、それだけで疲れはなくなる、と佐藤さんが言っています。甘いものも、疲れた時にいいそうです。
+      note: 「寝さえすれば」＝寝ることだけすれば、それで（ます形＋さえ＋すれば）。「疲れが取れる」＝疲れがなくなる。「〜なんて」＝〜など（軽く言う）。
+      en: I thought so. Eat properly and just get a good sleep, and the tiredness will go in no time. Sweet things help with tiredness too.
+    teach: { words: [疲れ], grammar: [g-sae-ba] }
+    next: sato_miwa
+
+  sato_miwa:
+    type: line
+    speaker: sato
+    text: 私はね、美和さえ近くにいてくれれば、もう何も心配ないの。……なんて、本人には言わないけどね。
+    source: authored
+    hints:
+      ja: 佐藤さんは、娘の美和さんが近くにいれば、それだけで安心だと思っています。でも、美和さんには言いません。
+      note: 「美和さえ近くにいてくれれば」＝美和が近くにいてくれれば、それだけで（名詞＋さえ＋〜ば）。「本人」＝その人自身。ここでは、美和さん。
+      en: As for me, as long as Miwa's close by, I've nothing left to worry about. ...Not that I'd ever say so to her face.
+    teach: { words: [心配, 本人], grammar: [g-sae-ba] }
+    next: reply
+
+  # Both are fine; sato +1 on either.
+  reply:
+    type: choice
+    text: 佐藤さんが、照れたように笑った。
+    source: authored
+    hints:
+      ja: 佐藤さんに答えましょう。どちらでも大丈夫です。
+      note: 「照れる」＝はずかしそうにする。「内緒」＝ほかの人に言わないこと。
+      en: Mrs Sato laughs, looking a little embarrassed.
+    options:
+      - text: ふふ、美和さんには、内緒にしておきます。
+        en: Heh, I'll keep it a secret from Miwa.
+        next: sato_wink
+        effects: { relationships: { sato: 1 } }
+      - text: 美和さんも、きっと同じ気持ちだと思います。
+        en: I'm sure Miwa feels the same way.
+        next: sato_wink
+        effects: { relationships: { sato: 1 } }
+
+  sato_wink:
+    type: line
+    speaker: sato
+    text: あら、もうこんな時間。お夕飯の支度をしなくちゃ。お皿は、いつでもいいからね。
+    source: authored
+    hints:
+      ja: 夜ご飯を作る時間になったので、佐藤さんは帰ります。お皿は、急いで返さなくてもいいそうです。
+      note: 「支度」＝準備。「〜なくちゃ」＝〜なければならない（話し言葉）。「いつでもいい」＝何時でも、何日でもいい。
+      en: Oh, look at the time. I must get dinner on. No hurry with the plate.
+    teach: { words: [支度] }
+    variants:
+      - when: { player: female, partner: male }
+        text: そういえば、今日はホワイトデーね。{player}さんも、彼から何かもらったんじゃない？……ふふ、顔に書いてあるわよ。お皿は、いつでもいいからね。
+        hints:
+          ja: 佐藤さんは、あなたが恋人からホワイトデーのお返しをもらったと思っています。顔を見て、わかったそうです。
+          note: 「そういえば」＝話していて、思い出した時の言葉。「彼」＝ここでは、付き合っている男の人。「顔に書いてある」＝顔を見ればわかる。
+          en: Come to think of it, it's White Day. Did you get something from your boyfriend too? ...Heh, it's written all over your face. No hurry with the plate.
+        teach: { words: [そういえば, 彼] }
+    next: plate
+
+  plate:
+    type: line
+    text: ドアを閉めて、ケーキを自分のお皿に移した。りんごの甘い香りがする。佐藤さんのお皿は、明日、洗って返しに行こう。
+    source: authored
+    hints:
+      ja: 部屋に戻って、ケーキを自分の皿に置きました。佐藤さんの皿は、洗ってから、明日返します。
+      note: 「移す」＝ほかの場所に動かす。「香り」＝いいにおい。「返す」＝もらったり借りたりしたものを、元の人に戻す。
+      en: I close the door and move the cake onto a plate of my own. It smells sweetly of apple. I'll wash Mrs Sato's plate and take it back tomorrow.
+    teach: { words: [移す, 返す] }
+    next: done
+
+  done:
+    type: end
