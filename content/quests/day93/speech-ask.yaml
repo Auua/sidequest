@@ -1,0 +1,321 @@
+# Day 93, 昼 at the office (Tuesday 2 March 2027; all profiles; C). Story ruling 2: after lunch, while 田中先輩 is in an
+#   online meeting with the 横浜支社, 山本部長 asks the player to give the farewell speech (送別の言葉) at Friday's party,
+#   as on day 16 he asked her for the 忘年会's 乾杯の挨拶. He tells her what is enough (三分ぐらい話せばいい) and that
+#   there is no need to talk long (長く話したりしなくていい); 中村さん overhears and teases (泣いたりしないでね).
+# Canon used: day 16 (部長 asked her for the 乾杯の挨拶; he likes speeches short); day 19 (her toast at the 忘年会); day 85
+#   (the 送別会 Fri 5 Mar 19:00 at まるや's 個室; she is 幹事, 中村さん helps); day 87 (the gift is a secret; 田中先輩 pretends
+#   not to know); day 90 (the bouquet, collected by 中村さん at 六時); day 92 (the 寄せ書き passed round). Shared facts:
+#   she drafts the speech on Thu 4 Mar.
+# Order of the party, as 部長 sets it (new canon): 部長's opening words, 乾杯, the meal, then near the end her 送別の言葉,
+#   then the bouquet and the gift, then 田中先輩's reply.
+# Flow: open (田中先輩 in an online meeting) → buchou_ask (送別の言葉) → buchou_why → reply (choice; etiquette slip: offering
+#   to ask 田中先輩 what she would like to hear → reply_again with the two others) → ask (choice: 何を話せばいいですか／
+#   どのくらい話せばいいですか, both fine) → buchou_answer (三分ぐらい話せばいい; 思い出を一つか二つ話せばいい) →
+#   buchou_long (長く話したりしなくていい) → nakamura_hear → nakamura_tease (泣いたりしないでね) → tease_reply (choice,
+#   both fine) → nakamura_flowers → buchou_paper (心がこもっていればいい) → plan (choice, both fine: Thursday night) →
+#   tanaka_back → cover (choice, both fine) → tanaka_smile → close → done.
+# Grammar (coverage map, day 93, new):
+#   g-ba-ii (vault "Vばいい (riittaa kun, pitaisi)"): buchou_answer (三分ぐらい話せばいい; 一つか二つ話せばいい), buchou_paper
+#     (気持ちがこもっていればいい).
+#   g-tari-shinai (vault "Vたりしない (varovainen kielto)"): buchou_long (長く話したりしなくていい), nakamura_tease
+#     (泣いたりしないでね), tanaka_smile (泣いたりしないように).
+#   Review g-ba-ii-desuka (疑問詞＋ばいいですか): ask (何を話せばいいですか／どのくらい話せばいいですか, shown in the
+#     choice text's narration).
+# Registers: 部長 casual-polite (〜かな, 〜よ; the favour itself softened into お願いしたいんだ); 中村さん casual; 田中先輩
+#   casual; the player です／ます.
+# Etiquette point: a 送別の言葉 is usually prepared without asking the person it is for: it is a gift from the team, and
+#   asking her can spoil the surprise and make her uncomfortable (hedged).
+# Reads: none. Flags set: none.
+# New canon: 部長 asked her on Tue 2 Mar after lunch; about three minutes, one or two memories of 田中先輩; no need to be
+#   long (everyone will have been drinking); speaking from notes is fine if it comes from the heart; she writes it on
+#   Thursday night (tonight the ちらし寿司 shopping, tomorrow ひな祭り); 中村さん will cry from the moment she hands over the
+#   bouquet; 田中先輩 (back from her meeting) noticed them talking, was told it was about Friday, and said she must try not
+#   to cry herself.
+id: day93-speech-ask
+title: 昼・送別の言葉
+review: ai-checked
+start: open
+readings:
+  田中: たなか
+  中村: なかむら
+  山本: やまもと
+  三月二日: さんがつふつか
+  横浜: よこはま
+  支社: ししゃ
+  金曜日: きんようび
+  木曜日: もくようび
+  三分: さんぷん
+  一つ: ひとつ
+  二つ: ふたつ
+  送別会: そうべつかい
+  送別: そうべつ
+  忘年会: ぼうねんかい
+  乾杯: かんぱい
+  挨拶: あいさつ
+  花束: はなたば
+  原稿: げんこう
+  今夜: こんや
+  明日: あした
+  何て: なんて
+  何の: なんの
+  ちらし寿司: ちらしずし
+  ひな祭り: ひなまつり
+  打ち合わせ: うちあわせ
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  送別: 1402850
+  構う: { id: 1279680, sense: 1 }   # 構わない: "it doesn't matter, it's fine"
+  こもる: { id: 1593430, sense: 2 } # 気持ちがこもる: "to be filled with (feeling)"
+  隣: { id: 1555830, sense: 1 }
+  言葉: { id: 1264540, sense: 4 }   # 送別の言葉: words, remarks (a speech)
+  ぴったり: { id: 1010900, sense: 4 } # perfectly suited
+nodes:
+  open:
+    type: line
+    text: 三月二日、火曜日。昼休みのあと、山本部長に呼ばれた。田中先輩は、会議室で、横浜支社とオンラインで打ち合わせをしている。
+    source: authored
+    hints:
+      ja: 昼休みのあと、部長が{player}さんを呼びました。田中先輩は、会議室にいて、横浜の会社の人とインターネットで話しています。
+      note: 「打ち合わせ」＝仕事のことを、前もって話し合うこと。「支社」＝会社の、本社とはちがう場所にある事務所。「〜中」＝今、〜しているところ。
+      en: Tuesday, the second of March. After the lunch break, Department Head Yamamoto called me over. Tanaka-senpai is in the meeting room, in an online meeting with the Yokohama branch.
+    teach: { words: [打ち合わせ, 支社] }
+    next: buchou_ask
+
+  buchou_ask:
+    type: line
+    speaker: yamamoto
+    text: 金曜日の送別会のことなんだけど。実は、{player}さんに、送別の言葉をお願いしたいんだ。
+    source: authored
+    hints:
+      ja: 部長は、金曜日の会で、田中先輩へのお別れのスピーチをしてほしいと言っています。
+      note: 「送別」＝遠くへ行く人や、やめる人を送ること。「送別の言葉」＝その人に、みんなの前で言うお別れの言葉。「実は」＝本当のことを言う前の言葉。
+      en: It's about Friday's farewell party. Actually, I'd like to ask you to give the farewell speech.
+    teach: { words: [送別, 言葉] }
+    next: buchou_why
+
+  buchou_why:
+    type: line
+    speaker: yamamoto
+    text: 忘年会の乾杯の挨拶も、よかったからね。それに、いつも田中さんの隣で仕事をしてきたのは、{player}さんだろう？
+    source: authored
+    hints:
+      ja: 十二月の会の、{player}さんのあいさつがよかったからです。それに、{player}さんはいつも田中先輩の近くで仕事をしていました。
+      note: 「乾杯の挨拶」＝会の始めに、乾杯の前に言う短い話。「隣」＝すぐ横。「〜てきた」＝前から今まで、ずっと〜した。
+      en: Your toast at the year-end party was good, after all. And you're the one who's always worked right next to Tanaka-san, aren't you?
+    teach: { words: [挨拶, 隣] }
+    next: reply
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  reply:
+    type: choice
+    text: 部長に答えよう。
+    source: authored
+    hints:
+      ja: 部長のお願いに答えましょう。送別の言葉は、みんなから田中先輩へのプレゼントのようなものです。
+      note: 「私でよろしければ」＝私でいいなら（ていねいに引き受ける言い方）。「喜んで」＝うれしい気持ちで、する。「やらせていただく」＝「やる」のていねいな言い方。
+      en: I'll answer the department head.
+    options:
+      - text: 私でよろしければ、喜んで。
+        en: If I'll do, I'd be glad to.
+        next: ask
+      - text: 私でいいんでしょうか……。でも、やらせていただきます。
+        en: Am I really the right person...? But I'll do it.
+        next: ask
+      - text: わかりました。じゃあ、田中さんに、何を話してほしいか聞いてみます。
+        en: Understood. Then I'll ask Tanaka-san what she'd like me to talk about.
+        next: reply_again
+        etiquette:
+          ja: 送別の言葉は、ふつう、本人には聞かないで準備します。チームからのプレゼントのようなものなので、本人に聞くと、楽しみがなくなったり、本人が困ったりすることがあります。
+          en: A farewell speech is usually prepared without asking the person it is for. It is something like a gift from the team; asking her can spoil the surprise or put her in an awkward spot.
+
+  # After the slip: only the two remaining options.
+  reply_again:
+    type: choice
+    speaker: yamamoto
+    text: いやいや、本人に聞いたら、楽しみがなくなっちゃうよ。金曜日まで、田中さんには内緒にしておこう。
+    source: authored
+    hints:
+      ja: 部長は、田中先輩に聞かないで、金曜日まで秘密にしようと言っています。もう一度、部長に答えましょう。
+      note: 「本人」＝その人自身。ここでは田中先輩。「内緒」＝秘密。「〜ておこう」＝前もって、そうしておこう。
+      en: No, no, if you ask her, it'll spoil the fun. Let's keep it a secret from Tanaka-san until Friday.
+    teach: { words: [本人, 内緒] }
+    options:
+      - text: そうですね。私でよろしければ、喜んで。
+        en: You're right. If I'll do, I'd be glad to.
+        next: ask
+      - text: そうですね。私でいいんでしょうか……。でも、やらせていただきます。
+        en: You're right. Am I really the right person...? But I'll do it.
+        next: ask
+
+  ask:
+    type: choice
+    text: 送別の言葉なんて、初めてだ。部長に聞いてみよう。
+    source: authored
+    hints:
+      ja: どう話したらいいか、部長に聞きましょう。どちらでも大丈夫です。
+      note: 「何を話せばいいですか」「どのくらい話せばいいですか」＝どうしたらいいか、相手に聞く言い方（疑問詞＋ば形＋いいですか）。「〜なんて」＝〜のようなもの（気持ちをこめて言う）。
+      en: I've never given a farewell speech before. I'll ask the department head.
+    options:
+      - text: 何を話せばいいですか。
+        en: What should I talk about?
+        next: buchou_answer
+      - text: どのくらい話せばいいですか。
+        en: How long should I speak for?
+        next: buchou_answer
+
+  buchou_answer:
+    type: line
+    speaker: yamamoto
+    text: 難しく考えなくていいよ。三分ぐらい話せばいい。田中さんとの思い出を、一つか二つ話せばいいんだ。
+    source: authored
+    hints:
+      ja: 三分ぐらいで十分です。田中先輩との思い出を、一つか二つ話すだけで大丈夫です。
+      note: 「〜ばいい」＝それをすれば、それで十分だ。「思い出」＝前にあったことで、心に残っていること。
+      en: Don't overthink it. About three minutes is enough. Just talk about one or two memories with Tanaka-san.
+    teach: { words: [思い出], grammar: [g-ba-ii] }
+    next: buchou_long
+
+  buchou_long:
+    type: line
+    speaker: yamamoto
+    text: 最後の花束の前に話してもらうけど、みんなお酒が入っているからね。長く話したりしなくていいから。
+    source: authored
+    hints:
+      ja: スピーチは、会の終わりに、花をわたす前です。みんなお酒を飲んでいるので、長く話さなくても大丈夫です。
+      note: 「〜たりしなくていい」＝〜のようなことは、しなくてもいい（やわらかい言い方）。「お酒が入る」＝お酒を飲んで、少し酔っている。「花束」＝花をたくさん集めて、まとめたもの。
+      en: You'll speak at the end, before the bouquet, but everyone will have had a few drinks. So there's no need to go on for long.
+    teach: { words: [花束], grammar: [g-tari-shinai] }
+    next: nakamura_hear
+
+  nakamura_hear:
+    type: line
+    speaker: nakamura
+    text: え、{player}さんがスピーチ？ いいなあ、ぴったり。
+    source: authored
+    hints:
+      ja: 中村さんが、話を聞いていました。{player}さんがスピーチをするのは、とてもいいと思っています。
+      note: 「ぴったり」＝ちょうどよく合っている様子。
+      en: Oh, you're giving the speech? That's great, you're perfect for it.
+    teach: { words: [ぴったり] }
+    next: nakamura_tease
+
+  nakamura_tease:
+    type: line
+    speaker: nakamura
+    text: でも、話しながら泣いたりしないでね。{player}さんが泣いたら、私も絶対泣いちゃうから。
+    source: authored
+    hints:
+      ja: 中村さんは、{player}さんがスピーチ中に泣かないように、と冗談で言っています。{player}さんが泣くと、中村さんも泣くそうです。
+      note: 「〜たりしないで」＝〜のようなことはしないで（やわらかいお願い）。「〜ちゃう」＝〜てしまう（話し言葉）。「絶対」＝必ず。
+      en: But don't go crying in the middle of it, okay? If you cry, I'll definitely cry too.
+    teach: { words: [絶対], grammar: [g-tari-shinai] }
+    next: tease_reply
+
+  tease_reply:
+    type: choice
+    text: 中村さんに答えよう。
+    source: authored
+    hints:
+      ja: 中村さんの冗談に答えましょう。どちらでも大丈夫です。
+      note: 「たぶん」＝はっきりしないが、そうだと思う。「〜こそ」＝ほかの人ではなく、その人が。
+      en: I'll answer Nakamura-san.
+    options:
+      - text: 泣いたりしませんよ！……たぶん。
+        en: I won't cry! ...Probably.
+        next: nakamura_flowers
+      - text: 中村さんこそ、泣いたりしないでくださいね。
+        en: You're the one who'd better not cry, Nakamura-san.
+        next: nakamura_flowers
+
+  nakamura_flowers:
+    type: line
+    speaker: nakamura
+    text: 私は無理。花束を受け取る時から、もう泣く自信があるもん。
+    source: authored
+    hints:
+      ja: 中村さんは、金曜日に花をお店で受け取る時から泣いてしまうと思っています。
+      note: 「無理」＝できない。「受け取る」＝わたされた物をもらう。「自信がある」＝きっとできると思う（ここでは冗談）。「〜もん」＝理由を言う話し言葉。
+      en: Me, no chance. I'm pretty sure I'll be crying from the moment I pick up the bouquet.
+    teach: { words: [受け取る, 自信] }
+    next: buchou_paper
+
+  buchou_paper:
+    type: line
+    speaker: yamamoto
+    text: 原稿は、書いておくといいよ。紙を見ながらでも構わない。気持ちがこもっていればいいんだ。
+    source: authored
+    hints:
+      ja: 話すことを紙に書いておくといいです。紙を見て話してもいいです。気持ちが入っていれば、それで十分です。
+      note: 「原稿」＝話す前に、話すことを書いた紙。「構わない」＝してもいい。「気持ちがこもる」＝言葉に心が入っている。「〜ばいい」＝それで十分だ。
+      en: It's a good idea to write a draft. It's fine to read from the paper, too. As long as it comes from the heart, that's all that matters.
+    teach: { words: [原稿, 構う, こもる], grammar: [g-ba-ii] }
+    next: plan
+
+  plan:
+    type: choice
+    text: 今夜はちらし寿司の買い物、明日はひな祭り。原稿は、木曜日の夜に書こう。
+    source: authored
+    hints:
+      ja: 今日と明日は予定があります。スピーチの原稿は、木曜日の夜に書くことにしました。部長に伝えましょう。どちらでも大丈夫です。
+      note: 「ちらし寿司」＝ご飯の上に、いろいろな具をのせたお寿司。「ひな祭り」＝三月三日の、女の子のお祭り。
+      en: Tonight it's shopping for chirashi-zushi, tomorrow is the Doll Festival. I'll write the draft on Thursday night.
+    options:
+      - text: 木曜日の夜に、原稿を書いてみます。
+        en: I'll try writing a draft on Thursday night.
+        next: tanaka_back
+      - text: わかりました。三分ぐらいで、まとめてみます。
+        en: Understood. I'll try to keep it to about three minutes.
+        next: tanaka_back
+
+  tanaka_back:
+    type: line
+    speaker: tanaka
+    text: ただいま。横浜の打ち合わせ、長かった……。ん？ 三人で、何の話？
+    source: authored
+    hints:
+      ja: 田中先輩が会議室から戻ってきました。三人が話しているのを見て、何の話か聞いています。
+      note: 「ただいま」＝出かけた所から戻った時のあいさつ（会社でも使う）。
+      en: I'm back. That Yokohama meeting went on forever... Hm? What are you three talking about?
+    next: cover
+
+  cover:
+    type: choice
+    text: 送別の言葉のことは、まだ内緒だ。
+    source: authored
+    hints:
+      ja: スピーチのことは、田中先輩にはまだ言いません。金曜日の会の話をしましょう。どちらでも大丈夫です。
+      note: 「内緒」＝秘密。「楽しみ」＝これからのことを、うれしく待つ気持ち。
+      en: The farewell speech is still a secret.
+    options:
+      - text: 金曜日の送別会の話です。楽しみですね。
+        en: We were talking about Friday's farewell party. I'm looking forward to it.
+        next: tanaka_smile
+      - text: 金曜日、まるやの料理、楽しみだなって。
+        en: Just that we're looking forward to Maruya's food on Friday.
+        next: tanaka_smile
+
+  tanaka_smile:
+    type: line
+    speaker: tanaka
+    text: 金曜日かあ。私、泣いたりしないように、気をつけなきゃ。
+    source: authored
+    hints:
+      ja: 田中先輩は、金曜日の会で泣かないように、気をつけようと思っています。
+      note: 「〜たりしないように」＝〜のようなことをしないように。「〜なきゃ」＝〜なければ（ならない）の話し言葉。
+      en: Friday, huh. I'd better be careful not to go crying.
+    teach: { grammar: [g-tari-shinai] }
+    next: close
+
+  close:
+    type: line
+    text: 三分。たった三分で、先輩に「ありがとう」をちゃんと伝えられるだろうか。
+    source: authored
+    hints:
+      ja: スピーチは三分だけです。三分で、田中先輩に感謝の気持ちを伝えられるか、少し心配です。
+      note: 「たった」＝少ないことを強く言う言葉。「伝える」＝気持ちや話を、相手にわかるように言う。「〜だろうか」＝そうなるか、自分に聞く言い方。
+      en: Three minutes. Can I really get my "thank you" across to Senpai in just three minutes?
+    teach: { words: [伝える] }
+    next: done
+
+  done:
+    type: end

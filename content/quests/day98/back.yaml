@@ -1,0 +1,359 @@
+# Day 98, 夕方 at home in town (Sunday 7 March 2027): back from the 米寿 weekend at the 実家. A town slot (location
+#   home, spawn: station): she walks from the station and enters her home door. All profiles (T; story ruling 8); one
+#   node (photo) has an f-m variant.
+# Canon before today: day91-sato-tea (佐藤さん will take in any parcel while she is away on 6–7 Mar; 佐藤さん plain and
+#   warm with わ／の／のよ to the player; 美和 lives five minutes away now and the three of them can have tea together),
+#   day35-back (the shape: 佐藤さん in the corridor, the お饅頭 from 母, 佐藤さん loves お饅頭, お母様によろしく),
+#   day98-grandma-morning (the train back at 十二時; 母 bought お饅頭 for 佐藤さん again), shared facts: the 米寿 lunch
+#   on Sat 6 Mar, おじいちゃん in a yellow ちゃんちゃんこ; 田中先輩's party was Fri 5 Mar and she moves to 横浜 at the end
+#   of March (after the party she still has about two weeks at the office).
+# New canon (docs/canon.md "Day 98 back"): the 十二時 新幹線 was less crowded than on the way there; she dozed; in town
+#   at 四時半. A parcel came on Saturday afternoon and 佐藤さん kept it: the work book she ordered last week (a book on
+#   project management, for April). 美和 came to 佐藤さん's for dinner on Saturday. 母 posted a family photo from the
+#   米寿 in the family group (おじいちゃん in the middle in the yellow ちゃんちゃんこ). f-m: ハルト replied おかえり.
+# Flow: train → walk → sato_door → sato_parcel (預かっておいた) → parcel_thanks (typed: thanks for keeping it) →
+#   sato_box → book → sato_ask (typed: how was the 米寿) → sato_glad (or sato_yellow via the ちゃんちゃんこ branch) →
+#   omiyage (choice; etiquette: 余ったので → omiyage_again) → sato_manju → regards (choice, both fine) → sato_miwa →
+#   bye (choice, both fine) → room → photo (f-m variant: ハルト) → week → done.
+# Grammar: no new target (plan row T only). Review: g-te-oku (sato_parcel), g-te-kimasu (walk, sato_ask accepts,
+#   sato_glad), g-uchi-soto-family (regards: 母 to a neighbour).
+# Etiquette point: handing over a gift with 「余ったので」 makes it sound like getting rid of leftovers; say who it is
+#   from or what it is (hedged: between close friends, sharing extra food with 余ったから is common).
+# Reads: none. Flags set: none. Relationship sato +1 on bye.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ／だよ.
+# validate warnings kept: 四時半 (merged clock time; reading pinned), おかけ (お手数をおかけしました: JMdict lists かける), 会える and
+#   働ける (potentials of 会う／働く), LINE (in a hint), ハルト (a name; the f-m variant). Furigana is correct.
+id: day98-back
+title: 夕方・町に戻って
+review: ai-checked
+start: train
+readings:
+  十二時: じゅうにじ
+  四時半: よじはん
+  米寿: べいじゅ
+  饅頭: まんじゅう
+  お母様: おかあさま
+  美和: みわ
+  一緒に: いっしょに
+  お互い様: おたがいさま
+  晩ご飯: ばんごはん
+  二日: ふつか
+senses:
+  饅頭: 1574480                      # "manjū", not the Chinese mantou (as in day35-back)
+  預かる: { id: 1544970, sense: 1 }    # 荷物を預かる: "to look after, to keep" (as in day35-back)
+  届く: { id: 1457200, sense: 2 }      # 荷物が届く: "to be delivered"
+  渡す: { id: 1444610, sense: 3 }      # お饅頭を渡す: "to hand over"
+nodes:
+  train:
+    type: line
+    text: 十二時の新幹線は、行きほど混んでいなかった。窓の外を見ているうちに、いつの間にか眠ってしまった。
+    source: authored
+    hints:
+      ja: 帰りの新幹線は、土曜日の朝ほど人が多くありませんでした。外を見ていたら、知らないうちに寝ていました。
+      note: 「行きほど〜ない」＝行きの時と比べて、そんなに〜ない。「いつの間にか」＝気がつかないうちに。「眠る」＝寝る。
+      en: The twelve o'clock shinkansen wasn't as crowded as on the way there. Watching the view out of the window, I dozed off before I knew it.
+    teach: { words: [混む, 眠る] }
+    next: walk
+
+  walk:
+    type: line
+    text: 町の駅に着いたのは四時半。スーツケースを引いて、グリーンハイツまで歩いて帰ってきた。
+    source: authored
+    hints:
+      ja: 四時半に、いつもの町の駅に着きました。駅からアパートまで、スーツケースを持って歩きました。
+      note: 「引く」＝自分のほうへ動かす。「帰ってきた」＝出かけた所から、いつもの所に戻った（〜てくる）。
+      en: I got to the town station at half past four. Pulling my suitcase, I walked back to Green Heights.
+    teach: { words: [引く], grammar: [g-te-kimasu] }
+    next: sato_door
+
+  sato_door:
+    type: line
+    text: エレベーターを降りると、隣のドアが開いて、佐藤さんが顔を出した。
+    source: authored
+    hints:
+      ja: エレベーターから出たら、隣の佐藤さんが、ドアを開けて出てきました。
+      note: 「降りる」＝乗り物などから出る。「顔を出す」＝ちょっと出てきて、姿を見せる。
+      en: When I got out of the lift, the door next to mine opened and Mrs Sato looked out.
+    teach: { words: [降りる] }
+    next: sato_parcel
+
+  sato_parcel:
+    type: line
+    speaker: sato
+    text: あら、{player}さん、おかえりなさい！ ちょうどよかった。昨日の午後、荷物が届いたから、うちで預かっておいたのよ。
+    source: authored
+    hints:
+      ja: 佐藤さんが、お帰りと言っています。土曜日の午後に荷物が来たので、佐藤さんがもらって、家に置いておいてくれました。
+      note: 「届く」＝送ったものが、相手の所に着く。「預かっておいた」＝あとで渡すために、持っていた（〜ておく）。
+      en: Oh, welcome back! Perfect timing. A parcel came yesterday afternoon, so I kept it for you at mine.
+    teach: { words: [届く, 預かる], grammar: [g-te-oku] }
+    next: parcel_thanks
+
+  # Thanks for keeping the parcel. All the natural thank-you forms go on; a bare はい or ただいま skips the thanks and is
+  # in no list. 預かってくれて (casual) is accepted too: the player is polite with 佐藤さん, but it is not wrong.
+  parcel_thanks:
+    type: input
+    text: 佐藤さんが、荷物を預かってくれた。お礼を言おう。
+    source: authored
+    hints:
+      ja: 荷物をもらっておいてくれた佐藤さんに、ありがとうと言いましょう。「預かってくださって、ありがとうございます」。
+      note: 「〜てくださって、ありがとうございます」＝相手がしてくれたことへの、丁寧なお礼。「助かりました」＝手伝ってもらって、とてもよかった。
+      en: Mrs Sato kept the parcel for you. Thank her.
+    accept:
+      - prefix: ['', ただいま。, ただいま戻りました。, ただいま帰りました。, すみません、, いつもすみません。, わあ、, 佐藤さん、]
+        core:
+          - ありがとうございます
+          - 本当にありがとうございます
+          - ありがとうございました
+          - 預かってくださって、ありがとうございます
+          - 預かっていただいて、ありがとうございます
+          - 預かってくれて、ありがとうございます
+          - 預かってくださって、ありがとうございました
+          - 預かっていただき、ありがとうございます
+          - 荷物を預かってくださって、ありがとうございます
+          - 荷物、ありがとうございます
+          - 助かりました
+          - 本当に助かりました
+          - 助かります
+          - ありがとうございます。助かりました
+          - ありがとうございます。助かります
+          - お手数をおかけしました
+          - ありがとうございます。お手数をおかけしました
+          - すみません、ありがとうございます
+    next: sato_box
+
+  sato_box:
+    type: line
+    speaker: sato
+    text: いいのよ、お互い様。はい、これ。わりと重いわよ。
+    source: authored
+    hints:
+      ja: 気にしなくていいですよ、と佐藤さんが言って、荷物を渡してくれました。少し重いです。
+      note: 「お互い様」＝どちらも同じように助けたり助けられたりする。「わりと」＝思ったより、けっこう。
+      en: Not at all, we help each other. Here you are. It's rather heavy.
+    teach: { words: [お互い様, 重い] }
+    next: book
+
+  book:
+    type: line
+    text: 箱の中身は、先週注文した仕事の本だ。四月から、プロジェクトの担当になるから、勉強しておきたい。
+    source: authored
+    hints:
+      ja: 箱に入っていたのは、先週インターネットで買った、仕事のための本でした。四月から新しい仕事をするので、勉強します。
+      note: 「中身」＝中に入っているもの。「注文」＝ものを買うために、たのむこと。「担当」＝その仕事をする人。
+      en: In the box is the work book I ordered last week. From April I'll be in charge of the project, so I want to study up.
+    teach: { words: [中身, 注文, 担当] }
+    next: sato_ask
+
+  # How was the 米寿. Every natural report goes on to sato_glad; a reply about the yellow ちゃんちゃんこ branches to
+  # sato_yellow (her own short line), then rejoins. A bare はい or よかったです alone is in no list (it does not answer).
+  # おじいちゃん (instead of 祖父) is accepted: casual to a neighbour but common and not wrong; the hints teach 祖父.
+  sato_ask:
+    type: input
+    speaker: sato
+    text: それで、おじいさまの米寿のお祝いは、どうだった？
+    source: authored
+    hints:
+      ja: 佐藤さんが、おじいちゃんの八十八歳のお祝いがどうだったか聞いています。「みんなでお祝いしてきました」「祖父がとても喜んでくれました」のように答えましょう。
+      note: 「おじいさま」＝ほかの人のおじいさんを、丁寧に言う言葉。外の人には、自分のおじいちゃんを「祖父」と言います。「〜てきました」＝行って〜して、戻ってきた。
+      en: So, how was your grandfather's 88th-birthday party?
+    accept:
+      - prefix: ['', はい、, おかげさまで、, はい、おかげさまで、, とても楽しかったです。, 楽しかったです。]
+        core:
+          - みんなでお祝いしてきました
+          - 家族みんなでお祝いしてきました
+          - 家族でお祝いしてきました
+          - 祖父がとても喜んでくれました
+          - 祖父がすごく喜んでくれました
+          - 祖父が喜んでくれました
+          - 祖父がとても喜んでいました
+          - 祖父も喜んでいました
+          - 祖父はとても元気でした
+          - 祖父も元気でした
+          - とても喜んでくれました
+          - すごく喜んでくれました
+          - 喜んでくれました
+          - とても喜んでいました
+          - 楽しかったです
+          - とても楽しかったです
+          - すごく楽しかったです
+          - 楽しんできました
+          - とてもいいお祝いになりました
+          - おじいちゃんがとても喜んでくれました
+          - おじいちゃんが喜んでくれました
+          - おじいちゃんも喜んでいました
+          - おじいちゃんはとても元気でした
+      - prefix: [楽しかったです。, みんなでお祝いしてきました。, とても楽しかったです。]
+        core: [祖父がとても喜んでくれました, 祖父も喜んでいました, 祖父はとても元気でした]
+    next: sato_glad
+    branches:
+      - accept:
+          - prefix: ['', はい、, 楽しかったです。, 祖父が, 祖父は, 楽しかったです。祖父が, おじいちゃんが, おじいちゃんは]
+            core: [黄色いちゃんちゃんこを着てくれました, 黄色いちゃんちゃんこを着ていました, 黄色いちゃんちゃんこを着て、喜んでいました, 黄色いちゃんちゃんこを着て、とても喜んでいました]
+        next: sato_yellow
+
+  sato_glad:
+    type: line
+    speaker: sato
+    text: よかったわねえ。八十八歳でお元気なのは、本当にすごいわ。いいお祝いをしてきたのね。
+    source: authored
+    hints:
+      ja: よかったですね。八十八歳で元気なのは、すごいです。いいお祝いでしたね、と佐藤さんが喜んでいます。
+      note: 「お元気」＝「元気」の丁寧な言い方。「してきた」＝向こうでして、戻ってきた（〜てくる）。
+      en: How lovely. Still so healthy at eighty-eight, that's really wonderful. You had a good celebration, then.
+    teach: { words: [元気], grammar: [g-te-kimasu] }
+    next: omiyage
+
+  sato_yellow:
+    type: line
+    speaker: sato
+    text: まあ、黄色いちゃんちゃんこ！ 米寿の色ね。きっと、よく似合っていたでしょう。
+    source: authored
+    hints:
+      ja: 佐藤さんは、米寿のお祝いの色が黄色だと知っています。おじいちゃんに似合っていたでしょうね、と言っています。
+      note: 「ちゃんちゃんこ」＝そでのない短い上着。お祝いの年で色が決まっていて、米寿は黄色。「似合う」＝その人にちょうどよく合う。
+      en: Oh, a yellow chanchanko! That's the colour for an 88th. I'm sure it suited him beautifully.
+    teach: { words: [ちゃんちゃんこ, 似合う] }
+    next: omiyage
+
+  # Option 3 is the etiquette slip (余ったので: sounds like leftovers; and 母 bought it for her). → omiyage_again.
+  omiyage:
+    type: choice
+    text: そうだ、母が買ってくれたお饅頭を渡そう。
+    source: authored
+    hints:
+      ja: 母が佐藤さんのために買ったお菓子を、渡しましょう。
+      note: 「渡す」＝手から手へ、ものをあげる。おみやげを渡す時は、だれからか、何かを言うといいです。
+      en: "Oh, right: I'll give her the manju Mum bought."
+    teach: { words: [饅頭, 渡す] }
+    options:
+      - text: これ、母からです。佐藤さんに、って。実家のほうのお饅頭なんです。
+        en: This is from my mother. She said it's for you. It's manju from back home.
+        next: sato_manju
+      - text: ほんの気持ちですが、どうぞ。また実家のほうのお饅頭なんです。
+        en: Just a small token, please. It's manju from back home again.
+        next: sato_manju
+      - text: お饅頭が余ったので、よかったら、どうぞ。
+        en: We had some manju left over, so please have them if you like.
+        next: omiyage_again
+        etiquette:
+          ja: おみやげを渡す時に「余ったので」と言うと、いらないものをあげるように聞こえることがあります。だれからのものか、どんなものかを言って渡すほうが、相手も喜ぶでしょう（親しい友だちの間なら、「余ったから」と食べ物を分けるのは、よくあることです）。
+          en: Handing over a gift with "we had some left over" can sound like you're getting rid of something you didn't want. Saying who it's from or what it is usually goes down better (between close friends, sharing extra food that way is common).
+
+  omiyage_again:
+    type: choice
+    text: 母は、佐藤さんのためにわざわざ買ってくれたんだった。言い直そう。
+    source: authored
+    hints:
+      ja: 母は佐藤さんのために、このお菓子を買いました。それがわかるように、もう一度言いましょう。
+      note: 「わざわざ」＝そのために、特別に。「言い直す」＝もう一度、ちがう言い方で言う。
+      en: Mum actually bought these specially for Mrs Sato. Let me say that again.
+    options:
+      - text: あ、すみません。これ、母からです。佐藤さんに、って。
+        en: Oh, sorry. These are from my mother. She said they're for you.
+        next: sato_manju
+      - text: あ、いえ、ほんの気持ちです。実家のほうのお饅頭なんです。どうぞ。
+        en: Oh, I mean, it's just a small token. Manju from back home. Please.
+        next: sato_manju
+
+  sato_manju:
+    type: line
+    speaker: sato
+    text: まあ、またお饅頭！ 覚えていてくださったのね。大好きなのよ。お母様に、よろしく伝えてね。
+    source: authored
+    hints:
+      ja: 佐藤さんは、自分がこのお菓子が好きなことを、母が覚えていたので喜んでいます。母によろしく、と言っています。
+      note: 「覚えていてくださった」＝忘れないでいてくれた（ていねいな言い方）。「お母様」＝ほかの人のお母さんを丁寧に言う言葉。
+      en: Oh, manju again! She remembered. I love them. Do give your mother my regards.
+    teach: { words: [覚える, お母様], grammar: [g-uchi-soto-family] }
+    next: regards
+
+  # Both fine (no slip): 母 to a neighbour (uchi/soto review).
+  regards:
+    type: choice
+    source: authored
+    hints:
+      ja: 佐藤さんに答えましょう。外の人には、自分の母親を「母」と言います。どちらでも大丈夫です。
+      note: 「伝える」＝人の言ったことや気持ちを、ほかの人に知らせる。
+      en: Answer Mrs Sato.
+    options:
+      - text: はい、伝えます。母も、佐藤さんによろしくと言っていました。
+        en: Yes, I'll tell her. My mother sends you her regards too.
+        next: sato_miwa
+      - text: はい、ありがとうございます。母に伝えておきます。
+        en: Yes, thank you. I'll pass that on to my mother.
+        next: sato_miwa
+
+  sato_miwa:
+    type: line
+    speaker: sato
+    text: そうそう、昨日は美和が来て、一緒に晩ご飯を食べたのよ。近くに住んでいると、本当に楽ねえ。
+    source: authored
+    hints:
+      ja: 土曜日の夜、娘の美和さんが来て、二人で夜ご飯を食べました。近くに住んでいるので、簡単に会えます。
+      note: 「晩ご飯」＝夜のご飯。「楽」＝ここでは、大変ではないこと、簡単なこと。
+      en: Oh yes, Miwa came over yesterday and we had dinner together. It's so easy now that she lives nearby.
+    teach: { words: [晩ご飯, 楽] }
+    next: bye
+
+  # Both fine (no slip); sato +1 on either.
+  bye:
+    type: choice
+    text: 佐藤さんは、うれしそうに笑っている。
+    source: authored
+    hints:
+      ja: 佐藤さんに答えて、部屋に入りましょう。どちらでも大丈夫です。
+      note: 「よかったですね」＝相手のいいことを、一緒に喜ぶ言い方。「失礼します」＝その場を離れる時の、丁寧なあいさつ。
+      en: Mrs Sato is smiling happily.
+    options:
+      - text: よかったですね。また三人で、お茶をしましょう。
+        en: That's lovely. Let's have tea again, the three of us.
+        next: room
+        effects: { relationships: { sato: 1 } }
+      - text: よかったですね。荷物、ありがとうございました。じゃあ、失礼します。
+        en: That's lovely. Thanks again for the parcel. Well, I'll be going in.
+        next: room
+        effects: { relationships: { sato: 1 } }
+
+  room:
+    type: line
+    text: 部屋に入って、窓を開けた。二日いなかっただけなのに、空気が少しこもっている。外の風は、もう春のにおいがした。
+    source: authored
+    hints:
+      ja: 部屋に入って、窓を開けました。部屋の空気は、少し悪くなっていました。外の風は、春のようでした。
+      note: 「〜だけなのに」＝それだけなのに、思ったより。「こもる」＝空気が外に出ないで、中にたまる。
+      en: I went into my flat and opened the window. I'd only been away two days, but the air was a bit stuffy. The breeze outside already smelled of spring.
+    teach: { words: [空気, 風] }
+    next: photo
+
+  photo:
+    type: line
+    text: スマホが鳴った。家族のグループに、母が昨日の写真を送ってきた。真ん中で、黄色いちゃんちゃんこのおじいちゃんが笑っている。「無事に着いたよ」と返した。
+    source: authored
+    hints:
+      ja: 母が、家族のLINEに、米寿のお祝いの写真を送りました。おじいちゃんが黄色い服を着て、真ん中で笑っています。あなたは、ちゃんと着いたと返事をしました。
+      note: 「真ん中」＝いちばん中の所。「無事に」＝何も問題なく。「返す」＝ここでは、返事を送る。
+      en: "My phone pinged. In the family group, Mum had sent yesterday's photo. Grandpa is in the middle in his yellow chanchanko, smiling. I replied: \"Got back safely.\""
+    teach: { words: [真ん中, 無事] }
+    variants:
+      - when: { player: female, partner: male }
+        text: スマホが鳴った。家族のグループに、母が昨日の写真を送ってきた。真ん中で、黄色いちゃんちゃんこのおじいちゃんが笑っている。「無事に着いたよ」と返すと、ハルトからも「おかえり！」と来た。
+        hints:
+          ja: 母が、家族のLINEに、米寿のお祝いの写真を送りました。あなたが、ちゃんと着いたと返事をすると、ハルトからもメッセージが来ました。
+          note: 「真ん中」＝いちばん中の所。「無事に」＝何も問題なく。「おかえり」＝帰ってきた人に言う言葉。
+          en: "My phone pinged. In the family group, Mum had sent yesterday's photo. Grandpa is in the middle in his yellow chanchanko, smiling. I replied \"Got back safely\", and a message came from Haruto too: \"Welcome back!\""
+    next: week
+
+  week:
+    type: line
+    text: 明日から、また仕事だ。田中先輩と一緒に働けるのも、あと少しだ。一日一日を、大切にしよう。
+    source: authored
+    hints:
+      ja: 明日から仕事です。田中先輩は、もうすぐ横浜に行くので、一緒に働けるのは、あと少しです。毎日を大事にします。
+      note: 「あと少し」＝残りの時間が少ない。「一日一日」＝毎日、一日ずつ。「大切にする」＝大事にする。
+      en: Back to work tomorrow. I don't have much time left working with Ms Tanaka. I'll make every day count.
+    teach: { words: [大切] }
+    next: done
+
+  done:
+    type: end

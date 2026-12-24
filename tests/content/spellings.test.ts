@@ -510,6 +510,17 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     expect(bottles('4本下さい')).toBe(false)
   })
 
+  it('13名 is credited for 十三名, alone and beside a date and a time (3月5日、19時から13名)', async () => {
+    const alone = await typed('十三名です')
+    for (const y of ['13名です', '１３名です', 'じゅうさん名です', 'じゅうさんめいです', '十三名です']) expect(alone(y), y).toBe(true)
+    for (const n of ['12名です', '13人です']) expect(alone(n), n).toBe(false)
+    for (const top of ['', 'readings:\n  三月五日: さんがついつか\n  十三名: じゅうさんめい\n']) {
+      const m = await typed('三月五日、十九時から十三名でお願いします', top)
+      for (const y of ['3月5日、19時から13名でお願いします', '三月五日、十九時から13名でお願いします', '3月5日、19時から十三名でお願いします']) expect(m(y), `${top ? 'pinned ' : ''}${y}`).toBe(true)
+      for (const n of ['3月5日、19時から12名でお願いします', '3月6日、19時から13名でお願いします', '3月5日、18時から13名でお願いします']) expect(m(n), n).toBe(false)
+    }
+  })
+
   it('stores no segs when the whole answer has one spelling', async () => {
     expect((await compiled('はい')).segs).toBeUndefined()
   })
