@@ -77,7 +77,6 @@ const slipOf = (id: string, q: CompiledQuest = quest) => {
   expect(c.options.filter((o) => o.etiquette).length).toBe(1)
   return c.options.findIndex((o) => o.etiquette)
 }
-const dayIds = (day: number) => parseDayYaml(readFileSync(`content/days/day${day}.yaml`, 'utf8')).slots.map((s) => ('quest' in s ? s.quest : 'review'))
 
 describe('day74-errands playthrough', () => {
   it('main path (f-m): one 試食 cup, one of each, the tofu, the chocolate ingredients', () => {

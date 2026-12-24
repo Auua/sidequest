@@ -39,11 +39,6 @@ const choiceOf = (id: string, q: CompiledQuest = quest) => {
   if (n.type !== 'choice') throw new Error(`${id} is not a choice`)
   return n
 }
-const inputOf = (id: string, q: CompiledQuest = quest) => {
-  const n = node(id, q)
-  if (n.type !== 'input') throw new Error(`${id} is not an input`)
-  return n
-}
 const lineText = (id: string, q: CompiledQuest = quest) => {
   const n = node(id, q)
   if (n.type !== 'line') throw new Error(`${id} is not a line`)
@@ -57,21 +52,6 @@ const walk = (r: QuestRunner, ids: string[]) => {
   }
 }
 /** Every accepted answer (raw and reading) goes to next; every branch answer to its branch. */
-const everyAnswer = (id: string, q: CompiledQuest) => {
-  const n = inputOf(id, q)
-  for (const a of n.accept) {
-    for (const typed of [a.raw, a.readingNorm]) {
-      const r = start(id, q)
-      expect(r.submit(typed), typed).toEqual({ correct: true })
-      expect(nodeOf(r), typed).toBe(n.next)
-    }
-  }
-  for (const b of n.branches ?? []) for (const a of b.accept) {
-    const r = start(id, q)
-    expect(r.submit(a.raw), a.raw).toEqual({ correct: true })
-    expect(nodeOf(r), a.raw).toBe(b.next)
-  }
-}
 const slipOf = (id: string, q: CompiledQuest = quest) => {
   const c = choiceOf(id, q)
   expect(c.options.filter((o) => o.etiquette).length).toBe(1)

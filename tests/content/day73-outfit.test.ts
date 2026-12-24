@@ -77,7 +77,6 @@ const slipOf = (id: string, q: CompiledQuest = quest) => {
   expect(c.options.filter((o) => o.etiquette).length).toBe(1)
   return c.options.findIndex((o) => o.etiquette)
 }
-const dayIds = (day: number) => parseDayYaml(readFileSync(`content/days/day${day}.yaml`, 'utf8')).slots.map((s) => ('quest' in s ? s.quest : 'review'))
 
 describe('day73-outfit playthrough', () => {
   it('f-m main path: a dress for his parents, face cover used, これにします', () => {
