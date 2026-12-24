@@ -18,3 +18,8 @@ Written by the implementer (Claude, agent E), 2026-12-24. All quest lines `sourc
 ## Decisions
 
 (controller's language review)
+
+## Claude review (2026-12-24)
+
+- f-m `close` variant: 「ハルトのチョコは、土曜日に作ろう」 → 「ハルトのチョコは、手作りにしよう。土曜日に、まず練習だ」 (day 69: Saturday is a practice batch; 生チョコ keeps ~3 days, so the 本命 is made nearer the 14th).
+Set `review: ai-checked`.

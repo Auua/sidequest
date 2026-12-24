@@ -144,7 +144,7 @@ describe('day67-chocolate playthrough', () => {
     expect(lineText('close', ff)).not.toContain('ハルト')
     expect(lineText('corner', male)).toContain('逆チョコ')
     expect(lineText('close', male)).toContain('中島さんち')
-    for (const q of [quest, ff, male]) expect(lineText('close', q)).toContain('土曜日に作ろう')
+    for (const q of [quest, ff, male]) expect(lineText('close', q)).toContain('土曜日に')
   })
 
   it.each([
