@@ -118,7 +118,7 @@ describe('day104-laundry playthrough', () => {
     expect(nodes.length).toBeLessThanOrEqual(30)
     for (const n of nodes) {
       if (n.type === 'line' || n.type === 'choice' || n.type === 'input') expect(n.hints.ja.raw && n.hints.note.raw && n.hints.en).toBeTruthy()
-      if (n.type === 'line' || n.type === 'choice') expect(n.text.raw).not.toContain('ハルト')
+      if (n.type === 'line' || n.type === 'choice') expect(n.text?.raw ?? '').not.toContain('ハルト')
     }
   }, 120000)
 })
