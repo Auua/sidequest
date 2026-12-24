@@ -15,3 +15,7 @@ No Gemini in Build 13: the controller does the language review and records it wi
 - Typed: book_q (date × time × 十三人／十三名 × 予約したい／お願いしたい, a prefix × core grid); course_q (確認して…お電話します family; R15 branches: the ¥4,500 course → course_now, the other two → course_think → staff_hold); change_q (場合は／たら／時は, 減った／増えた, いつまでに). Probe: 78/79 as intended. **Engine gap:** a typed 13名 is not credited against 十三名 when mixed with other digits (3月5日、19時から13名で…), even without the readings merge; I listed some 13名 cores explicitly (they work with kanji dates) and left the all-digits form as a known miss.
 - Pins: 人数 1580700 (にんずう), 承る sense 2, 個室 sense 2, 少々 sense 2, 案内 sense 2; readings 様 さま, 先ほど, お待ち／お取り (bases), 書き足し (base 書き足す), prices/times/counts.
 - Kept warnings: merged prices/times/counts (二時間 etc., read right), "12" (the digit cores in book_q).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

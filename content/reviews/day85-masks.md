@@ -15,3 +15,7 @@ No Gemini in Build 13: the controller does the language review and records it wi
 - Prices (new canon): masks 三十枚入り ¥980 (regular) / 七枚入り ¥398 (small), pollen glasses ¥1,980; the till total is not spoken (it depends on the mask and tablet choices).
 - Pins: ピーク 1106180 (not "peek"), ほこり 埃, すき間 sense 1, ひも sense 1, 外す sense 1, 寄る sense 3 (stop by), 会計 sense 4, お年寄り 2859199; readings 一箱 ひとはこ, お年寄り, 耳鼻科, お待ち (base 待つ), prices and counts.
 - Kept warnings: merged prices/dates/counts (read right), せる (causative splits in hints).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

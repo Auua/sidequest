@@ -14,3 +14,7 @@ No Gemini in Build 13: the controller does the language review and records it wi
 - Typed: date_q (五日 / 三月五日 / 来週の金曜日 × proposal forms; casual はどう／にしよう too); invite_q (the それとも question, plain 西村さんも呼びますか／呼びませんか also accepted; "just 開発部" proposals branch to nakamura_only). Probe: 80/80 as intended with the real JMdict (rejects 二十六日, 十二日, はい, bare 開発部／西村さん, 西村さんを呼びます).
 - Pins: 個室 sense 2, 主役 sense 2, 日にち sense 1, 呼ぶ sense 3 (invite); readings 二人 ふたり, 何の なんの, 頼め (base 頼む), dates and counts.
 - Kept warnings: merged dates/counts/prices (read right), せる (causative splits).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
