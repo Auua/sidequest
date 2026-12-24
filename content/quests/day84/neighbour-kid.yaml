@@ -1,0 +1,446 @@
+# Day 84, 夕方 at home (Sunday 21 February 2027), all profiles (C T; story ruling 8). She takes the ひなあられ she bought
+#   at the デパート at noon (day84-hina-dolls) next door to ３０４. 蓮くん (five) sulks: ひなあられ are for girls, girls at
+#   保育園 sang the ひな祭り song, why don't boys have ひな祭り? She tells him about 子どもの日 on 5 May (typed); 中島さん adds
+#   that it used to be the boys' festival and is now every child's day, and promises a small こいのぼり on the balcony
+#   (てやります). Then she folds an origami お内裏様 and おひな様 with him (てごらん: 中島さん to 蓮, and her own words to him);
+#   taking the paper and folding it all for him is the slip. 蓮くん gives her his crooked お内裏様.
+# Canon before today: day49-new-neighbour (３０４ 中島さん, thirties, polite; 蓮くん five, shy, plain speech; no partner or
+#   father mentioned), day66-mamemaki (蓮くん calls her お姉ちゃん, male player お兄ちゃん; 中島さん is ママ; 保育園;
+#   flag mamemaki_role), day76-ichigo (non-f-m: strawberries for the 中島 family), day84-hina-dolls (one bag of
+#   ひなあられ for 蓮くん on every path; flag hina_doll).
+# Flow: recall → door (中島さん) → br_oni → br_beans → ren_oni | ren_beans (callbacks; unset → straight on) → ren_why
+#   (ずるい) → answer_q (typed, 中島さん: 蓮に教えてやってください; target 五月五日の子どもの日／子どもの日がある; a vague
+#   男の子の日もある branches to answer_vague) → ren_kodomo → nakajima_kodomo (今は子どもみんなの日; こいのぼりを出して
+#   やります) → fold_offer (choice, both fine) → nakajima_paper (保育園の折り紙) → fold_show (見てごらん) → ren_stuck →
+#   help (choice; etiquette: folding it all for him → help_again with the two others; 折ってごらん／やってごらん) → fold_ok →
+#   ren_done → nakajima_thanks (オムライスを作ってやります) → reply (choice, both fine; と思います) → nakajima_remember
+#   (覚えていると思います) → ren_gift → br_hina → home_doll | home → done.
+# Grammar: g-te-yaru (new note, vault "Vてやります (alaspain tehty teko)"): answer_q (教えてやってください), nakajima_kodomo
+#   (出してやります), nakajima_thanks (作ってやります). g-te-goran (new note, vault "Vてごらん (kokeilepa)"): fold_show
+#   (中島さん: よく見てごらん), fold_ok (her 折ってごらん, in the narration). Review: g-to-omou (nakajima_remember; the reply
+#   options).
+# Speech: 中島さん polite です／ます to the player, plain to 蓮; 蓮くん plain, a five-year-old; the player plain to 蓮くん,
+#   polite to 中島さん.
+# Etiquette point: when a small child wants to make something himself, taking it over and finishing it for him takes the
+#   fun (and the pride) away; show him and let him try (hedged).
+# Facts kept simple: 5 May is こどもの日 (a national holiday); it was the boys' festival (端午の節句) and is now for all
+#   children. No father is mentioned (day 49).
+# Reads: mamemaki_role (oni | beans; unset → no callback), hina_doll (bought → his お内裏様 goes next to the ceramic pair;
+#   looked／unset → on the shelf by the TV). Flags set: none.
+# New canon (docs/canon.md "Day 84 neighbour kid"): 中島さん will put up a small こいのぼり on the balcony in May; 蓮くん's
+#   origami お内裏様 is in her room.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ／だよ.
+id: day84-neighbour-kid
+title: 夕方・蓮くんとひな祭り
+review: unreviewed
+start: recall
+# Warnings left: ３０４号室, 五月五日 (merged for the reading, not taught); お隣 (お＋隣 merged, as in day 49); せる (causative
+#   やらせて in the etiquette note: furigana right).
+readings:
+  ３０４号室: さんまるよんごうしつ
+  蓮: れん
+  中島: なかじま
+  ひなあられ: ひなあられ
+  保育園: ほいくえん
+  お内裏様: おだいりさま
+  おひな様: おひなさま
+  ひな人形: ひなにんぎょう
+  五月五日: ごがついつか
+  子どもの日: こどものひ
+  一枚: いちまい
+  一回: いっかい
+  一つ: ひとつ
+  お隣: おとなり
+  こいのぼり: こいのぼり
+  えらそう: えらそう
+  描い: { reading: かい, base: 描く, baseReading: かく }
+senses:
+  お内裏様: { gloss: "the Emperor doll (popular name for the male doll on the top tier)" }
+  おひな様: { gloss: "the Empress doll (popular name for the female doll on the top tier)" }
+  角: { id: 1206110, sense: 1 }       # かど "corner, edge" (of the paper)
+  こいのぼり: 1592910                # merged (こい＋のぼり otherwise)
+  えらそう: 2036550                  # merged (えら＋そう otherwise)
+  ずるい: { id: 1569240, sense: 1 }   # a child's "not fair!"
+  ぐちゃぐちゃ: { id: 1004050, sense: 2 }   # "sloppy, in a disarray" (crumpled paper)
+nodes:
+  recall:
+    type: line
+    text: 夕方。昼にデパートで買ったひなあられを持って、隣の３０４号室のチャイムを鳴らした。
+    source: authored
+    hints:
+      ja: デパートで買ったお菓子を持って、となりの中島さんの家に行きました。
+      note: 「チャイム」＝ドアの横の、人が来たことを知らせるベル。「鳴らす」＝音を出す。
+      en: Evening. I took the hina-arare I bought at the department store at lunchtime and rang the bell at 304 next door.
+    teach: { words: [チャイム, 鳴らす] }
+    next: door
+
+  door:
+    type: line
+    speaker: nakajima
+    text: まあ、ひなあられ！わざわざ、ありがとうございます。蓮、お隣のお姉ちゃんが来てくれたよ。どうぞ、上がってください。
+    source: authored
+    hints:
+      ja: 中島さんがお礼を言って、家に入るように言っています。
+      note: 「わざわざ」＝そのために、手間をかけて。「上がる」＝ここでは、玄関から家の中に入る。
+      en: Oh, hina-arare! How kind of you to bring them. Ren, the lady from next door is here. Please, come in.
+    variants:
+      - when: { player: male }
+        text: まあ、ひなあられ！わざわざ、ありがとうございます。蓮、お隣のお兄ちゃんが来てくれたよ。どうぞ、上がってください。
+        hints:
+          ja: 中島さんがお礼を言って、家に入るように言っています。
+          note: 「わざわざ」＝そのために、手間をかけて。「上がる」＝ここでは、玄関から家の中に入る。
+          en: Oh, hina-arare! How kind of you to bring them. Ren, the young man from next door is here. Please, come in.
+    teach: { words: [わざわざ] }
+    next: br_oni
+
+  br_oni:
+    type: branch
+    if: { flag: mamemaki_role, equals: oni }
+    then: ren_oni
+    else: br_beans
+
+  br_beans:
+    type: branch
+    if: { flag: mamemaki_role, equals: beans }
+    then: ren_beans
+    else: ren_why
+
+  ren_oni:
+    type: line
+    speaker: ren
+    text: あ、鬼のお姉ちゃんだ！……今日は、お面、持ってない？
+    source: authored
+    hints:
+      ja: 蓮くんは、節分の時にあなたが鬼をしたことを、覚えています。
+      note: 「お面」＝顔につける、動物や人の顔の形のもの。節分の豆まきで、あなたは鬼の役をしました。
+      en: Oh, it's the ogre lady! ...You haven't got the mask today, have you?
+    variants:
+      - when: { player: male }
+        text: あ、鬼のお兄ちゃんだ！……今日は、お面、持ってない？
+        hints:
+          ja: 蓮くんは、節分の時にあなたが鬼をしたことを、覚えています。
+          note: 「お面」＝顔につける、動物や人の顔の形のもの。節分の豆まきで、あなたは鬼の役をしました。
+          en: Oh, it's the ogre man! ...You haven't got the mask today, have you?
+    next: ren_why
+
+  ren_beans:
+    type: line
+    speaker: ren
+    text: あ、お姉ちゃん！豆まきのとき、いっしょに鬼をやっつけたよね！
+    source: authored
+    hints:
+      ja: 蓮くんは、節分の時に一緒に豆をまいたことを、覚えています。
+      note: 「やっつける」＝相手をまかす。節分の豆まきで、あなたは蓮くんと一緒に豆を投げました。
+      en: Oh, it's you! We beat the ogre together at the bean-throwing, didn't we!
+    variants:
+      - when: { player: male }
+        text: あ、お兄ちゃん！豆まきのとき、いっしょに鬼をやっつけたよね！
+    next: ren_why
+
+  ren_why:
+    type: line
+    speaker: ren
+    text: ひなあられって、女の子のおやつでしょ？保育園で、女の子たちがひな祭りの歌をうたってた。……ねえ、なんで男の子には、ひな祭りがないの？ずるい。
+    source: authored
+    hints:
+      ja: 蓮くんは、ひな祭りは女の子だけのお祭りなので、少しさびしいです。
+      note: 「なんで」＝どうして（話し言葉）。「ずるい」＝ここでは、子どもが「不公平だ」と言う時の言葉。
+      en: Hina-arare are a girls' snack, aren't they? The girls at nursery were singing the Hinamatsuri song. ...Hey, why don't boys get a Hinamatsuri? That's not fair.
+    teach: { words: [ずるい] }
+    next: answer_q
+
+  # Target: 男の子には、五月五日の子どもの日がある (plain to a five-year-old; polite forms too, since she may answer
+  #   中島さん). A vague "boys have a day too" without saying which branches to answer_vague, where 中島さん names it.
+  # Rejected: ひな祭り, 三月三日, わからない, ない, はい (tested).
+  answer_q:
+    type: input
+    speaker: nakajima
+    text: 蓮ったら……。男の子にも、ちゃんとお祝いの日がありますよね。{player}さん、蓮に教えてやってください。
+    source: authored
+    hints:
+      ja: 男の子のお祝いの日は、五月五日です。「男の子には、子どもの日があるよ」と教えましょう。
+      note: 「子どもの日」＝五月五日。「教えてやって」＝（私の子どもに）教えてあげて。親が自分の子どものことを言う時の「〜てやる」。
+      en: Oh, Ren... Boys have their own day to celebrate too, don't they? Could you tell Ren?
+    teach: { grammar: [g-te-yaru] }
+    accept:
+      - prefix: ['', 男の子には、, 男の子にも、, 蓮くんには、, 蓮くんにも、, 大丈夫、]
+        core: [五月五日の子どもの日がある, 子どもの日がある, 五月五日に子どもの日がある, 五月五日の子どもの日があります, 子どもの日があります, 五月五日に子どもの日があります, 端午の節句がある, 端午の節句があります, 五月五日の子供の日がある, 五月五日に子供の日がある, 五月五日の子供の日があります, 五月五日に子供の日があります]
+      - prefix: ['', 男の子は、, 男の子の日は、, 男の子のお祭りは、, 男の子のお祝いは、]
+        core: [五月五日, 子どもの日, 五月五日の子どもの日, 五月五日です, 子どもの日です, 五月五日の子どもの日です, 五月五日の子供の日, 五月五日の子供の日です]
+      - prefix: ['', 男の子には、]
+        core: [五月五日は子どもの日, 五月五日は子どもの日です, 子どもの日は五月五日, 子どもの日は五月五日です, 五月五日は子供の日, 五月五日は子供の日です, 子供の日は五月五日, 子供の日は五月五日です]
+      - 五月五日は男の子の日
+      - 五月五日は男の子の日です
+      - 五月五日が男の子の日
+      - 子どもの日があるでしょう
+      - 子どもの日があるじゃない
+      - 五月五日の子どもの日は男の子の日
+      # 子供の日 copies of the cores with 五月五日: a typed digit date (5月5日) with the kanji 子供 is not credited
+      #   through 子ども otherwise (digits and another spelling in one answer).
+    next: ren_kodomo
+    branches:
+      - accept:
+          - prefix: ['', 大丈夫、]
+            core: [男の子の日もある, 男の子の日もあります, 男の子のお祭りもある, 男の子のお祭りもあります, 男の子にもある, 男の子にもあります, 男の子の日がある, 男の子の日があります, 男の子にもお祝いの日がある, 男の子にもお祝いの日があります]
+        next: answer_vague
+
+  answer_vague:
+    type: line
+    speaker: nakajima
+    text: そうそう。五月五日の、子どもの日ね。
+    source: authored
+    hints:
+      ja: 中島さんが、男の子の日は五月五日の子どもの日だと、言いました。
+      note: 「子どもの日」＝五月五日。「そうそう」＝「そのとおり」の話し言葉。
+      en: That's right. The 5th of May, Children's Day.
+    teach: { words: [子どもの日] }
+    next: ren_kodomo
+
+  ren_kodomo:
+    type: line
+    speaker: ren
+    text: 子どもの日！知ってる！こいのぼりの日だ！
+    source: authored
+    hints:
+      ja: 蓮くんは、子どもの日を知っていました。こいのぼりを思い出しました。
+      note: 「こいのぼり」＝子どもの日に外に上げる、魚（こい）の形の大きな布。
+      en: Children's Day! I know that! It's the carp streamer day!
+    teach: { words: [子どもの日, こいのぼり] }
+    next: nakajima_kodomo
+
+  nakajima_kodomo:
+    type: line
+    speaker: nakajima
+    text: 昔は、男の子のお祝いの日だったんですけど、今は子どもみんなの日なんですよ。……蓮、五月になったら、ベランダに小さいこいのぼりを出してやるからね。
+    source: authored
+    hints:
+      ja: 子どもの日は、前は男の子の日でしたが、今は子ども全員の日です。中島さんは五月に、こいのぼりを出すと約束しました。
+      note: 「昔は〜だった」＝前はそうだった。「出してやる」＝（自分の子どものために）出してあげる。親が子どもに言う「〜てやる」。
+      en: It used to be the boys' festival, but now it's a day for all children. ...Ren, when it's May, I'll put a little carp streamer out on the balcony for you.
+    teach: { words: [昔], grammar: [g-te-yaru] }
+    next: fold_offer
+
+  # Both fine (no slip).
+  fold_offer:
+    type: choice
+    text: 蓮くんは「やったー」と言ったけれど、まだ少しさびしそうに、ひなあられの袋を見ている。
+    source: authored
+    hints:
+      ja: 蓮くんと一緒に、何かしましょう。
+      note: 「さびしそう」＝さびしいように見える。「折り紙」＝紙を折って、動物や花などを作ること。
+      en: Ren said "Yay!", but he's still looking at the bag of hina-arare a little sadly.
+    options:
+      - text: 蓮くん、折り紙ある？ひな人形、一緒に折ろうか。
+        en: Ren, have you got any origami paper? Shall we fold some hina dolls together?
+        next: nakajima_paper
+      - text: 折り紙で、お内裏様を作ってみない？紙が一枚あればできるよ。
+        en: Want to try making an emperor doll out of origami? All you need is one sheet of paper.
+        next: nakajima_paper
+
+  nakajima_paper:
+    type: line
+    speaker: nakajima
+    text: 保育園で使う折り紙なら、たくさんありますよ。蓮、持ってきて。
+    source: authored
+    hints:
+      ja: 中島さんの家には、保育園で使う折り紙がたくさんあります。
+      note: 「折り紙」＝紙を折って、いろいろな形を作ること。また、そのための四角い色の紙。「〜なら」＝それについて言えば。
+      en: If it's origami paper, we've got lots for nursery. Ren, go and get it.
+    teach: { words: [折り紙] }
+    next: fold_show
+
+  fold_show:
+    type: line
+    speaker: nakajima
+    text: 赤い紙で、おひな様。青い紙で、お内裏様。お姉ちゃんが、一回ずつ折って見せてくれるって。蓮、お姉ちゃんの手を、よく見てごらん。
+    source: authored
+    hints:
+      ja: あなたが、ゆっくり折って見せます。中島さんは蓮くんに、よく見るように言っています。
+      note: 「〜てごらん」＝「〜てみて」のやさしい言い方。親や大人が子どもに使う。「一回ずつ」＝一回、一回、分けて。
+      en: A red sheet for the empress, a blue sheet for the emperor. She's going to show you one fold at a time. Ren, watch her hands carefully.
+    variants:
+      - when: { player: male }
+        text: 赤い紙で、おひな様。青い紙で、お内裏様。お兄ちゃんが、一回ずつ折って見せてくれるって。蓮、お兄ちゃんの手を、よく見てごらん。
+        hints:
+          ja: あなたが、ゆっくり折って見せます。中島さんは蓮くんに、よく見るように言っています。
+          note: 「〜てごらん」＝「〜てみて」のやさしい言い方。親や大人が子どもに使う。「一回ずつ」＝一回、一回、分けて。
+          en: A red sheet for the empress, a blue sheet for the emperor. He's going to show you one fold at a time. Ren, watch his hands carefully.
+    teach: { words: [お内裏様, おひな様], grammar: [g-te-goran] }
+    next: ren_stuck
+
+  ren_stuck:
+    type: line
+    speaker: ren
+    text: ……できない。ぐちゃぐちゃになっちゃった。
+    source: authored
+    hints:
+      ja: 蓮くんは、うまく折れなくて、紙がきたなくなってしまいました。
+      note: 「ぐちゃぐちゃ」＝形がくずれて、めちゃくちゃな様子。「〜ちゃった」＝「〜てしまった」の話し言葉。
+      en: ...I can't do it. It's gone all scrunched up.
+    teach: { words: [ぐちゃぐちゃ] }
+    next: help
+
+  # Etiquette: folding it all for him → help_again with the two others (one note, no loop).
+  help:
+    type: choice
+    text: 蓮くんの青い紙は、しわだらけだ。でも、まだお内裏様の形が少し見える。
+    source: authored
+    hints:
+      ja: 蓮くんが自分で作ることができるように、手伝いましょう。
+      note: 「しわ」＝紙や布の、細い線のような折れ目。「〜だらけ」＝たくさんある（よくない物に使う）。
+      en: Ren's blue paper is all creased. But you can still just about see the emperor's shape.
+    options:
+      - text: 「大丈夫。ここの角を、こうやって折ってごらん」と、指で角を押さえてあげる。
+        en: "Say, \"It's OK. Fold this corner like this,\" and hold the corner down with my finger for him."
+        next: fold_ok
+      - text: 「失敗したら、もう一度やってごらん。紙は、まだたくさんあるよ」と、新しい紙を渡す。
+        en: "Say, \"If it goes wrong, try again. There's still lots of paper,\" and hand him a new sheet."
+        next: fold_ok
+      - text: 「貸して。私が折ってあげる」と、紙を取って全部折ってしまう。
+        en: "Say, \"Give it here, I'll fold it for you,\" take the paper and fold the whole thing."
+        next: help_again
+        etiquette:
+          ja: 小さい子どもが自分で作りたい時に、大人が全部作ってしまうと、子どもは楽しさや「できた！」といううれしさをなくしてしまうことがあります。やり方を見せて、自分でやらせてあげるのがいいでしょう。
+          en: When a small child wants to make something himself, an adult finishing it for him can take away the fun and the pride of "I did it!". It's usually better to show him how and let him try.
+    variants:
+      - when: { player: male }
+        options:
+          - text: 「大丈夫。ここの角を、こうやって折ってごらん」と、指で角を押さえてあげる。
+            en: "Say, \"It's OK. Fold this corner like this,\" and hold the corner down with my finger for him."
+            next: fold_ok
+          - text: 「失敗したら、もう一度やってごらん。紙は、まだたくさんあるよ」と、新しい紙を渡す。
+            en: "Say, \"If it goes wrong, try again. There's still lots of paper,\" and hand him a new sheet."
+            next: fold_ok
+          - text: 「貸して。僕が折ってあげる」と、紙を取って全部折ってしまう。
+            en: "Say, \"Give it here, I'll fold it for you,\" take the paper and fold the whole thing."
+            next: help_again
+            etiquette:
+              ja: 小さい子どもが自分で作りたい時に、大人が全部作ってしまうと、子どもは楽しさや「できた！」といううれしさをなくしてしまうことがあります。やり方を見せて、自分でやらせてあげるのがいいでしょう。
+              en: When a small child wants to make something himself, an adult finishing it for him can take away the fun and the pride of "I did it!". It's usually better to show him how and let him try.
+
+  help_again:
+    type: choice
+    speaker: ren
+    text: ……ぼくが作りたかったのに。
+    source: authored
+    hints:
+      ja: 蓮くんは、自分で作りたかったのです。紙を返して、やり方を教えましょう。
+      note: 「〜たかったのに」＝したかったけれど、できなかった（残念な気持ち）。
+      en: ...But I wanted to make it.
+    options:
+      - text: 「ごめんね。じゃあ、ここの角を、こうやって折ってごらん」と、紙を返して、指で角を押さえてあげる。
+        en: "Say, \"Sorry. Then fold this corner like this,\" give the paper back, and hold the corner down with my finger for him."
+        next: fold_ok
+      - text: 「ごめんね。新しい紙で、もう一度やってごらん。今度は見てるだけにするね」と言う。
+        en: "Say, \"Sorry. Try again with a new sheet. This time I'll just watch.\""
+        next: fold_ok
+
+  fold_ok:
+    type: line
+    text: 「そう、そこ。次は、半分に折ってごらん」蓮くんは舌を出しながら、ゆっくり折った。少し曲がっているけれど、ちゃんとお内裏様の形になった。
+    source: authored
+    hints:
+      ja: 蓮くんは、ゆっくり折って、お内裏様を作ることができました。
+      note: 「〜てごらん」＝「〜てみて」のやさしい言い方。「舌」＝口の中の、味がわかる所。「曲がる」＝まっすぐでなくなる。
+      en: "\"That's it, right there. Now fold it in half.\" Ren folded it slowly, his tongue poking out. It's a bit crooked, but it's turned into a proper emperor doll."
+    teach: { words: [舌, 曲がる], grammar: [g-te-goran] }
+    next: ren_done
+
+  ren_done:
+    type: line
+    speaker: ren
+    text: できた！見て見て、ママ！ぼくのお内裏様！顔も描いていい？
+    source: authored
+    hints:
+      ja: 蓮くんは、お内裏様ができて、とてもうれしいです。
+      note: 「見て見て」＝子どもが、見てほしい時によく言う。「描く」＝ペンなどで、絵をかく。
+      en: I did it! Look, look, Mummy! My emperor! Can I draw a face on it too?
+    teach: { words: [描く] }
+    next: nakajima_thanks
+
+  nakajima_thanks:
+    type: line
+    speaker: nakajima
+    text: 上手にできたね。……ありがとうございます。この子、男の子だからって、朝からちょっとすねていたんです。今夜は、蓮の好きなオムライスを作ってやります。
+    source: authored
+    hints:
+      ja: 中島さんがお礼を言っています。蓮くんは、朝から少し機嫌が悪かったそうです。夜は、蓮くんの好きな料理を作ります。
+      note: 「すねる」＝思うようにならなくて、機嫌が悪くなる。「作ってやる」＝（自分の子どものために）作ってあげる。
+      en: You made it so well. ...Thank you. He's been sulking a bit since this morning because he's a boy. Tonight I'll make him his favourite, omurice.
+    teach: { words: [すねる], grammar: [g-te-yaru] }
+    next: reply
+
+  # Both fine (no slip); と思います review.
+  reply:
+    type: choice
+    text: 蓮くんは、ペンでお内裏様に顔を描いている。
+    source: authored
+    hints:
+      ja: 中島さんに、蓮くんのことを言いましょう。「〜と思います」を使います。
+      note: 「〜と思います」＝自分の考えを、ていねいに言う言い方。
+      en: Ren is drawing a face on his emperor with a pen.
+    options:
+      - text: 蓮くんのお内裏様、私のより上手だと思います。
+        en: I think Ren's emperor is better than mine.
+        next: nakajima_remember
+      - text: 蓮くん、きっと五月のこいのぼりを楽しみにしていると思います。
+        en: I think Ren will be really looking forward to the carp streamer in May.
+        next: nakajima_remember
+
+  nakajima_remember:
+    type: line
+    speaker: nakajima
+    text: ふふ、ありがとうございます。蓮は、きっと今日のことを、ずっと覚えていると思います。
+    source: authored
+    hints:
+      ja: 中島さんは、蓮くんが今日のことを忘れないだろうと言っています。
+      note: 「〜と思います」＝自分の考えを、ていねいに言う。「覚えている」＝忘れていない。
+      en: Heh, thank you. I think Ren will remember today for a long time.
+    teach: { grammar: [g-to-omou] }
+    next: ren_gift
+
+  ren_gift:
+    type: line
+    speaker: ren
+    text: これ、お姉ちゃんにあげる。お姉ちゃんのおひな様と、ならべてね！
+    source: authored
+    hints:
+      ja: 蓮くんが、自分で作ったお内裏様をくれました。あなたが作ったおひな様と、ならべてほしいそうです。
+      note: 「ならべる」＝横に、いくつか置く。
+      en: This is for you. Put it next to your empress doll!
+    variants:
+      - when: { player: male }
+        text: これ、お兄ちゃんにあげる。お兄ちゃんのおひな様と、ならべてね！
+    teach: { words: [ならべる] }
+    next: br_hina
+
+  br_hina:
+    type: branch
+    if: { flag: hina_doll, equals: bought }
+    then: home_doll
+    else: home
+
+  home_doll:
+    type: line
+    text: 部屋に戻って、蓮くんのお内裏様と私のおひな様を、昼に買った小さな陶器のひな人形の隣にならべた。少し曲がった紙のお内裏様のほうが、なんだか、えらそうに見える。
+    source: authored
+    hints:
+      ja: 部屋に帰って、蓮くんが作ったお内裏様を、デパートで買った人形の横に置きました。
+      note: 「陶器」＝土を焼いて作った物。「えらそう」＝自分がえらいという顔をしている様子。
+      en: Back in my room, I put Ren's emperor and my empress next to the little ceramic hina dolls I bought at lunchtime. Somehow the slightly crooked paper emperor looks the most important.
+    teach: { words: [えらそう] }
+    next: done
+
+  home:
+    type: line
+    text: 部屋に戻って、蓮くんのお内裏様と私のおひな様を、テレビの横の棚にならべた。少し曲がった紙のお内裏様が、なんだか、えらそうに見える。小さな、私のひな祭りだ。
+    source: authored
+    hints:
+      ja: 部屋に帰って、二つの紙の人形を、テレビの横に置きました。
+      note: 「棚」＝物を置くための板。「えらそう」＝自分がえらいという顔をしている様子。
+      en: Back in my room, I put Ren's emperor and my empress on the shelf by the TV. Somehow the slightly crooked paper emperor looks very important. My own little Hinamatsuri.
+    teach: { words: [えらそう] }
+    next: done
+
+  done:
+    type: end
