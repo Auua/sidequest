@@ -12,3 +12,7 @@ No Gemini in Build 17: the controller does the language review and records it wi
 - Etiquette: arrive option 3 (十一時ちょうどに着けばいい) → arrive_slip → arrive_again (the 受付 needs about thirty minutes).
 - Typed node and probe (real JMdict, f-m): wear_q 43 probes as intended (まだ, まだ買ってない, 今日見に行く, 今日の夕方、駅ビルに見に行く, これから買いに行く, 今日見てくるよ, 今日見に行こうと思う／かな, with ううん／まだ／実は prefixes; misses: はい, うん, ううん alone, 買った, もう買った, 明日行く, 来週見に行く, polite まだです／見に行きます (to her mother), 駅ビルに行く alone).
 - Sources: all authored. Pins: 当日, 式 sense 3 (wedding), 運転 sense 2 (driving), 迎える 1, 低い 2, 片づけ (the noun 1511780), 上品 じょうひん, 磨く, 祝儀 2.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

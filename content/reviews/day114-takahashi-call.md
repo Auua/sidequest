@@ -14,3 +14,7 @@ No Gemini in Build 17: the controller does the language review and records it wi
 - Typed nodes and probe (real JMdict, f-m): intro_q 22 (はじめまして。よろしくお願いいたします, こちらこそ…, 四月から…, お世話になります, bare はじめまして／よろしくお願いします, 宜しく／致します spellings; misses はい, こんにちは, よろしく, お疲れ様です); nouhin_q 18 (二月二十六日です／でした, 2月26日, ２月２６日, kana, 先月の二十六日です, 二月の二十六日です, …だったと思います; misses 26日です, 二月です, 三月二十六日, 二月二十五日, 先月です, はい).
 - Sources: all authored. Pins: まとまる 3 (well arranged), 兼ねる 2; gloss for 障害 (system failure).
 - Open points: (1) the move date (above); (2) the contest is "社内の技術コンテスト" (my wording of the ruling's 社内のコンテスト).
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

@@ -12,3 +12,7 @@ No Gemini in Build 17: the controller does the language review and records it wi
 - Etiquette: encourage option 3 (座っているだけで楽そう) → yama_slip → encourage_again.
 - Typed nodes and probe (real JMdict, f-m): when_q 22 (いつからですか, お仕事は／図書館は…, いつから始まるんですか／始まりますか, いつ始まりますか, 四月のいつから／何日からですか, kana; misses はい, casual いつから？, 何時からですか, いつまでですか, 何曜日ですか); card_q 25 (持っていません／持ってないです／持っていないんです, まだ作っていません, ないです, ありません → yama_make; 持っています, あります, 一応…, …けど最近行っていません → branch yama_use; misses bare はい／いいえ, 持っていました, なくしました, casual 持ってない／ある).
 - Sources: all authored. Pins: パート 3 (part-time work), 採用 2 (employment). Readings: 月曜／水曜／金曜 (written so; 月・水・金 read つき・みず), 方 かた, 二〇六 にまるろく.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

@@ -12,3 +12,8 @@ No Gemini in Build 17: the controller does the language review and records it wi
 - Typed nodes and probe (real JMdict): look_q 31 (f-m 24 + m-f 7: 結婚式に着ていく服を探しています and variants, ワンピース／ドレス (female) or スーツ (male), …んですが／けど; 見ているだけです → branch; misses はい, 結婚式, 服をください, the other gender's item); try_q 21 (試着してもいいですか, 試着できますか, 試着させていただけますか, 着てみたいんですが, 試着お願いします…; misses はい, 着てもいいですか, 試着室はどこですか, casual 試着してもいい？); decide 31 (これにします, これください, 両方ください, ボレロ／ネクタイも一緒にお願いします; もう少し考えます → branch; misses はい, いいです, 大丈夫です, いりません, the other gender's item).
 - Sources: all authored (the note examples cite tatoeba:86355, 91918, 92966, 123606). Pins: 丈 2 (length of clothing), 手頃 2, 隠れる 2, 細身 2, きつい 4 (tight), ぴったり 4; glosses for お呼ばれ, お似合い.
 - Open point: the slim-cut / "size" line for male players is my choice; the dress plan said "a dress", so male players buy a suit (day 104's colour advice).
+
+## Claude review (2026-12-25)
+
+- `rack`: 「明るい色は白っぽいものしかない」 contradicted the bright pink dress shown next → 「白っぽいものばかり目に入る」.
+Set `review: ai-checked`.
