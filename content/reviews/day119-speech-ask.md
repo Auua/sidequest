@@ -13,3 +13,9 @@ No Gemini in Build 17: the controller does the language review and records it wi
 - No typed node (P).
 - Pins: 一言 1575990, 人前 1368490 (ひとまえ), 代表 1412170/1, 司会 1306640/2, 引き受ける 1601520/1, 迷う 1532710/2 (hesitate), 一行 1576020 (いちぎょう). Readings: 年 とし (年が近い), 笑 わら, LINE, 三十秒, names.
 - Validate warnings kept: LINE, 三十秒 (merged), がんばれる／会える (potentials), せる (聞かせて, f-m).
+
+## Claude review (2026-12-25)
+
+- `nervous`: 「三月の送別会」 while it is still March → 「この前の、田中さんの送別会」.
+- `m_more`: 「名古屋からだと、すごく久しぶりだもん」 was unclear → 「米寿の時も会えなかったし、本当に久しぶりだもんね」 (canon: she missed the 米寿).
+Set `review: ai-checked`.

@@ -13,3 +13,7 @@ No Gemini in Build 17: the controller does the language review and records it wi
 - Typed `mama_q` (母 can't read the photo): amount × ending grid (金参萬円／三万円／3万円／参萬円 × って書いた, と書いた, て書いた, 書きました, を書いた, って書いてある(ります), って書いている, だよ, です, って) + with 表に／中袋に／中袋の表に + front-and-back answers. 3万円 listed explicitly until Task 16 lands (harmless after). Probe with the real JMdict: 46 inputs; all 33 natural answers accepted (incl. kana, full-width digits, 30000円, 30,000円, 三万円って書いてる); 13 rejected as intended (はい, うん, 二万円, 五万円, 一万円, 三千円, 金額, 住所と名前, 裏に住所と名前を書いた, 名前を書いた, わからない).
 - Pins: 避ける 1583260/2 (avoid a situation), そろえる 1406120/3 (make uniform), 表 1489340/2, 寿 1330170/1; glosses for 筆ペン, 薄墨, 中袋, 金参萬円, ふくさ. Readings: LINE らいん, 笑 わら, 既読 きどく, 川沿い かわぞい, merged numbers.
 - Validate warnings kept (in the YAML header): merged numbers, the digit 3, glossed words without JMdict entries, 書ける (potential), せる (hint), LINE.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.
