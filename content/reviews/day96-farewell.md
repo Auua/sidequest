@@ -15,3 +15,7 @@ No Gemini in Build 14: the controller does the language review and records it wi
 - Typed: speech_last (closing thanks: 今まで／これまで／長い間／田中さん、 × お世話になりました／ありがとうございました／ありがとうございます／お疲れ様でした family, and 横浜でも頑張ってください／お元気で／これからもよろしく). nijikai_q (polite decline: reason prefixes × 失礼します／帰ります／遠慮しておきます／やめておきます／行けません／また今度…, plus reason-only and 今日はちょっと). 行きます and ambiguous 大丈夫です／いいです are misses (the narration says she has decided).
 - Probe (real JMdict, /tmp/sidequest-day96-farewell): 88 answers; after widening the lists all intended ones go on. Left as misses on purpose: casual 今まで本当にありがとう and 今日は帰る (formal speech / ていねいに in the prompt).
 - Pins: 個室 sense 2, 主役 sense 2, 込める sense 2, 応援 sense 2, 書き込む and 走り通す authored glosses; readings 一行 いちぎょう, やり通し／走り通せ merged with their base.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
