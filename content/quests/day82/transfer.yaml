@@ -1,0 +1,335 @@
+# Day 82, 昼 at the office (Friday 19 February 2027; all profiles; C). Story ruling 6: the April 人事異動 is announced
+#   today. Right after lunch 山本部長 gathers the team: 田中先輩 moves to the 横浜支社 from 1 April. She asked for it
+#   herself (希望); she will tell them more another time. The team reacts: 中村さん (the rumour on Monday was about her;
+#   teary), 鈴木さん (frozen; who will he ask about the 予約の仕組み?), 部長 calm (worrying now is pointless; the handover
+#   starts next week, first the 24th and the 26th). The player says something to 田中先輩, then speaks to 鈴木さん. In the
+#   afternoon the company mail confirms it, and 田中先輩 asks her out for ramen tonight (day82-ramen).
+# Canon before today: day 64 (田中先輩 built the 予約の仕組み; she does the search box, 鈴木さん the list); day 71 (森課長's
+#   test Wed 24 Feb, 納品 Fri 26 Feb); ruling 1 / day 78 (the transfers are announced on Fri 19 Feb; on Monday 中村さん
+#   heard that someone in the team will move; 田中先輩 laughed it off); ruling 5 / day 81 (田中先輩 seemed quiet; the
+#   player didn't push). The week-12 news for today: the city's April transfers (city hall, not her company).
+# Flow: open → bucho_news → bucho_tanaka (異動することになった) → hush → tanaka_bow (私から希望を出していた) →
+#   nakamura_rumour (異動するという話) → frozen → suzuki_worry → tanaka_shouganai (心配してもしょうがない) → bucho_calm
+#   (悩んでもしょうがない; 引き継ぎ) → react (choice; etiquette slip: asking why 横浜 in front of everyone → react_again
+#   with the two remaining) → t_thanks → nakamura_smile (泣いてもしょうがない) → suzuki_talk (choice, both fine) →
+#   suzuki_ok → tanaka_nod → mail (異動するという知らせ) → invite → go (choice, both fine) → close → done.
+# Grammar (coverage map rows for day 82, status new; notes created here):
+#   g-to-iu-naiyou (vault "普通形という～ (raportoitu sisalto)"): nakamura_rumour (異動するという話), mail (横浜支社へ
+#     異動するという知らせ).
+#   g-temo-shouganai (vault "Vてもしょうがない・ても仕方がない (turhaa, ei auta)"): tanaka_shouganai (心配しても
+#     しょうがない), bucho_calm (悩んでもしょうがない), nakamura_smile (泣いてもしょうがない).
+#   Review: g-koto-ni-natte-iru (vault "ことになる・ことになっている"): bucho_tanaka (異動することになった).
+# Registers: 部長 plain and calm to the team (as days 71 and 75); 田中先輩 casual; 中村さん and 鈴木さん polite; the
+#   player です／ます. 鈴木さん calls her 田中さん; 田中先輩 calls him 鈴木さん.
+# Etiquette point: the reasons for a transfer can be personal; asking for them in front of the whole team may put the
+#   person on the spot, so it is kinder to ask later, one to one, if at all (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 82 transfer"): announced right after lunch; 田中先輩 to the 横浜支社 from 1 April, at her
+#   own request (希望を出していた); handover from next week, little by little; the company mail in the afternoon; she
+#   invited the player to their usual ramen shop tonight (話したいことがある).
+# validate warnings kept: 四月一日 (a date merged by readings:, read correctly; not a teach word), 固まる (authored gloss
+#   pinned: JMdict's "to freeze" sense is about computers hanging), せる (the causative helper in go's ご一緒させて).
+id: day82-transfer
+title: 昼・四月の異動
+review: ai-checked
+start: open
+readings:
+  田中: たなか
+  鈴木: すずき
+  中村: なかむら
+  山本: やまもと
+  横浜: よこはま
+  四月一日: しがつついたち
+  二十四日: にじゅうよっか
+  二十六日: にじゅうろくにち
+  一か月: いっかげつ
+  森: もり
+  引き継ぎ: ひきつぎ
+  人事: じんじ
+  一瞬: いっしゅん
+  二人: ふたり
+  いつも通り: いつもどおり
+  今のうち: いまのうち
+  手につかなかっ: { reading: てにつかなかっ, base: 手につかない, baseReading: てにつかない }
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  人事: { id: 1367870, sense: 2 }    # 人事異動: "personnel affairs"
+  固まる: { gloss: "to freeze (stand stock-still, e.g. from shock); to harden" }   # JMdict's freeze sense is about computers
+  空く: { id: 1586270, sense: 4 }    # 今夜、空いてる？: "to be free, to be available"
+  届く: { id: 1457200, sense: 2 }    # 知らせが届いた: "to be delivered, to arrive"
+nodes:
+  open:
+    type: line
+    text: 二月十九日、金曜日。昼休みが終わってすぐ、山本部長が「みんな、ちょっといいかな」と、チームを机の前に集めた。
+    source: authored
+    hints:
+      ja: 金曜日の昼休みのあと、部長がチームの人たちを呼びました。
+      note: 「集める」＝人や物を、一つの所に来るようにする。「ちょっといいかな」＝少し時間をもらえますか（話し言葉）。
+      en: Friday, 19 February. Right after the lunch break, Yamamoto-buchō says, "Everyone, have you got a minute?" and gathers the team in front of his desk.
+    teach: { words: [集める] }
+    next: bucho_news
+
+  bucho_news:
+    type: line
+    speaker: yamamoto
+    text: 今朝、四月の人事異動が発表になった。みんなにも、私から先に話しておきたいと思ってね。
+    source: authored
+    hints:
+      ja: 今朝、四月にだれがどこの部署に移るか、会社が発表しました。部長が、それをチームに話します。
+      note: 「人事異動」＝会社で、仕事の場所や役目が変わること。「発表」＝みんなに知らせること。
+      en: This morning the April personnel transfers were announced. I wanted to tell you all myself first.
+    teach: { words: [人事, 発表] }
+    next: bucho_tanaka
+
+  bucho_tanaka:
+    type: line
+    speaker: yamamoto
+    text: うちのチームからは、田中さんが、四月一日から横浜支社に異動することになった。
+    source: authored
+    hints:
+      ja: 田中先輩が、四月から横浜の支社に移ります。会社が決めたことです。
+      note: 「支社」＝本社とは別の場所にある、会社の事務所。「〜ことになった」＝（会社などが決めて）そう決まった。
+      en: From our team, Tanaka-san is being transferred to the Yokohama branch from 1 April.
+    teach: { words: [異動, 支社], grammar: [g-koto-ni-natte-iru] }
+    next: hush
+
+  hush:
+    type: line
+    text: 一瞬、部屋が静かになった。田中先輩は、少し照れたように笑って、みんなに頭を下げた。
+    source: authored
+    hints:
+      ja: 少しの間、だれも話しませんでした。田中先輩は笑って、おじぎをしました。
+      note: 「一瞬」＝とても短い時間。「頭を下げる」＝おじぎをする。
+      en: For a moment the room goes quiet. Tanaka-senpai smiles a little sheepishly and bows to everyone.
+    teach: { words: [一瞬] }
+    next: tanaka_bow
+
+  tanaka_bow:
+    type: line
+    speaker: tanaka
+    text: 急な話でごめんね。実は、私から希望を出していたの。詳しいことは、また今度ゆっくり話すね。
+    source: authored
+    hints:
+      ja: 田中先輩は、自分で横浜に行きたいと会社に言っていました。くわしい話は、あとでします。
+      note: 「希望を出す」＝こうしたい、と会社などに伝える。「詳しい」＝細かいところまで分かる。
+      en: Sorry it's so sudden. Actually, I asked for it myself. I'll tell you more about it properly another time.
+    teach: { words: [希望, 詳しい] }
+    next: nakamura_rumour
+
+  nakamura_rumour:
+    type: line
+    speaker: nakamura
+    text: チームのだれかが異動するという話、田中さんのことだったんですね……。
+    source: authored
+    hints:
+      ja: 月曜日に中村さんが聞いたうわさは、田中先輩のことでした。
+      note: 「〜という話」＝〜という中身の話。「〜ことだった」＝〜についての話だった。
+      en: So the talk about someone on the team moving… it was about you, Tanaka-san…
+    teach: { grammar: [g-to-iu-naiyou] }
+    next: frozen
+
+  frozen:
+    type: line
+    text: 中村さんの目が、少し赤くなっていた。鈴木さんは、ノートを持ったまま固まっている。
+    source: authored
+    hints:
+      ja: 中村さんは、泣きそうです。鈴木さんは、びっくりして動きません。
+      note: 「〜たまま」＝その様子を変えないで。「固まる」＝ここでは、びっくりして、体が動かなくなる。
+      en: Nakamura-san's eyes have gone a little red. Suzuki-san stands frozen, still holding his notebook.
+    teach: { words: [固まる] }
+    next: suzuki_worry
+
+  suzuki_worry:
+    type: line
+    speaker: suzuki
+    text: 田中さんがいなくなったら、予約の仕組みのこと、だれに聞けばいいんですか……。僕、まだ分からないことばかりで……。
+    source: authored
+    hints:
+      ja: 鈴木さんは心配しています。予約のシステムを作ったのは田中先輩なので、だれに聞けばいいか分かりません。
+      note: 「仕組み」＝物がどう動くか、という作り。「〜ばかり」＝〜がとても多い。
+      en: If you're gone, Tanaka-san, who do I ask about the booking system… There's still so much I don't understand…
+    teach: { words: [仕組み] }
+    next: tanaka_shouganai
+
+  tanaka_shouganai:
+    type: line
+    speaker: tanaka
+    text: 鈴木さん、今から心配してもしょうがないよ。異動まで、まだ一か月以上あるんだから。分からないことは、私がいるうちに全部聞いて。
+    source: authored
+    hints:
+      ja: 今心配しても、何も変わりません。まだ時間があるので、田中先輩がいる間に何でも聞いてください。
+      note: 「〜てもしょうがない」＝〜しても意味がない、何も変わらない。「以上」＝それより多い。
+      en: Suzuki-san, there's no point worrying about it now. There's still more than a month until the move. Ask me everything you don't know while I'm still here.
+    teach: { words: [以上], grammar: [g-temo-shouganai] }
+    next: bucho_calm
+
+  bucho_calm:
+    type: line
+    speaker: yamamoto
+    text: そうだな。今から悩んでもしょうがない。引き継ぎは、来週から少しずつ始めよう。まずは二十四日の森課長のテストと、二十六日の納品だ。
+    source: authored
+    hints:
+      ja: 部長は落ち着いています。仕事を渡す準備は来週から始めます。その前に、来週のテストと納品があります。
+      note: 「悩む」＝どうしたらいいか、ずっと考えて苦しむ。「引き継ぎ」＝自分の仕事を、次の人に渡すこと。
+      en: That's right. No use agonising over it now. We'll start the handover little by little from next week. First come Mori-kachō's test on the 24th and the delivery on the 26th.
+    teach: { words: [悩む, 引き継ぎ], grammar: [g-temo-shouganai] }
+    next: react
+
+  # Options 1 and 2 are fine; option 3 is the etiquette slip (asking her reasons in front of everyone; its en is literal).
+  # react_again offers only the two good options.
+  react:
+    type: choice
+    text: 田中先輩に、何か言おう。
+    source: authored
+    hints:
+      ja: 田中先輩に、今の気持ちを伝えましょう。
+      note: 「何か言おう」＝何か言うことにしよう（ひとりごと）。
+      en: I'll say something to Tanaka-senpai.
+    options:
+      - text: おめでとうございます。横浜でも、頑張ってください。
+        en: Congratulations. Good luck in Yokohama too.
+        next: t_thanks
+      - text: 寂しくなります。でも、応援しています。
+        en: I'll miss you. But I'm rooting for you.
+        next: t_thanks
+      - text: どうして横浜なんですか？ 何かあったんですか？
+        en: Why Yokohama? Did something happen?
+        next: react_again
+        etiquette:
+          ja: 異動の理由は、その人の家族や生活のことなど、個人的な場合もあります。みんなの前で聞くと、相手が答えにくいかもしれません。聞きたい時は、あとで二人だけの時にするほうがいいでしょう。
+          en: The reasons for a transfer can be personal, to do with family or private life. Asking in front of everyone may put the person on the spot; if you want to ask, it's usually kinder to do it later, just the two of you.
+
+  react_again:
+    type: choice
+    speaker: tanaka
+    text: うーん、それはね……ここでは、ちょっと。また今度ね。
+    source: authored
+    hints:
+      ja: 田中先輩は、みんなの前では理由を話したくないようです。別のことを言いましょう。
+      note: 「ここでは、ちょっと」＝ここでは言いにくい（はっきり断らない言い方）。「また今度」＝またいつか。
+      en: Hmm, well… not here, if you don't mind. Another time.
+    options:
+      - text: すみません。……おめでとうございます。横浜でも、頑張ってください。
+        en: Sorry. …Congratulations. Good luck in Yokohama too.
+        next: t_thanks
+      - text: すみません。……寂しくなります。でも、応援しています。
+        en: Sorry. …I'll miss you. But I'm rooting for you.
+        next: t_thanks
+
+  t_thanks:
+    type: line
+    speaker: tanaka
+    text: ありがとう。でも、三月まではまだここにいるんだから、いつも通りよろしくね。
+    source: authored
+    hints:
+      ja: 田中先輩は、三月まではこの会社にいます。それまで、今までと同じように仕事をします。
+      note: 「いつも通り」＝いつもと同じように。「〜んだから」＝理由を強く言う。
+      en: Thanks. But I'm still here until March, so business as usual, OK?
+    teach: { words: [いつも通り] }
+    next: nakamura_smile
+
+  nakamura_smile:
+    type: line
+    speaker: nakamura
+    text: そうですよね。今から泣いてもしょうがないですよね。……三月まで、たくさん一緒にお昼を食べましょうね。
+    source: authored
+    hints:
+      ja: 中村さんは、泣くのをやめて、笑いました。三月まで、田中先輩と一緒に昼ご飯を食べたいです。
+      note: 「〜てもしょうがない」＝〜しても意味がない。ここでは、自分に「泣くのはやめよう」と言っています。
+      en: You're right. There's no point crying about it now. …Let's have lots of lunches together until March.
+    teach: { grammar: [g-temo-shouganai] }
+    next: suzuki_talk
+
+  # Both fine (no slip).
+  suzuki_talk:
+    type: choice
+    text: 鈴木さんは、まだ下を向いている。声をかけよう。
+    source: authored
+    hints:
+      ja: 鈴木さんは元気がありません。何か言ってあげましょう。
+      note: 「下を向く」＝顔を下に向ける（元気がない様子）。「声をかける」＝話しかける。
+      en: Suzuki-san is still looking down. I'll say something to him.
+    options:
+      - text: 鈴木さん、分からないこと、今のうちにリストにしておきましょう。私も手伝います。
+        en: Suzuki-san, let's make a list of what you don't know while there's still time. I'll help.
+        next: suzuki_ok
+      - text: 鈴木さん、引き継ぎのメモ、一緒に作りましょう。
+        en: Suzuki-san, let's write the handover notes together.
+        next: suzuki_ok
+
+  suzuki_ok:
+    type: line
+    speaker: suzuki
+    text: ……はい。そうですね。今のうちに、ちゃんと聞いておきます。
+    source: authored
+    hints:
+      ja: 鈴木さんは少し元気になりました。時間があるうちに、田中先輩に聞いておきます。
+      note: 「今のうちに」＝今、できる時に（あとではできなくなるから）。「〜ておく」＝前もってする。
+      en: …Yes. You're right. I'll make sure to ask while I still can.
+    teach: { words: [今のうち] }
+    next: tanaka_nod
+
+  tanaka_nod:
+    type: line
+    text: 田中先輩が、こっちを見て、小さくうなずいた。何か言いたそうな顔だった。
+    source: authored
+    hints:
+      ja: 田中先輩は、あなたを見て、「うん」と頭を動かしました。何か話したいようです。
+      note: 「うなずく」＝「はい」と頭を下げる。「言いたそう」＝言いたいように見える。
+      en: Tanaka-senpai looks over at me and gives a small nod. She looks as if she wants to say something.
+    teach: { words: [うなずく] }
+    next: mail
+
+  mail:
+    type: line
+    text: 午後、社内メールにも、田中先輩が四月一日から横浜支社へ異動するという知らせが届いた。
+    source: authored
+    hints:
+      ja: 午後、会社のメールでも、田中先輩の異動がみんなに知らされました。
+      note: 「〜という知らせ」＝〜という中身の連絡。「届く」＝送ったものが相手の所に着く。
+      en: In the afternoon, the notice that Tanaka-senpai is transferring to the Yokohama branch from 1 April arrives by company mail too.
+    teach: { words: [知らせ, 届く], grammar: [g-to-iu-naiyou] }
+    next: invite
+
+  invite:
+    type: line
+    speaker: tanaka
+    text: '{player}さん、今夜、空いてる？ いつものラーメン、行かない？ ちょっと話したいことがあるの。'
+    source: authored
+    hints:
+      ja: 田中先輩が、今夜一緒にラーメンを食べに行こうと言っています。話があるそうです。
+      note: 「空いてる？」＝予定がない？（「空いている」の話し言葉）。「いつもの」＝いつも行く。
+      en: Are you free tonight? Shall we go to the usual ramen place? There's something I want to talk to you about.
+    teach: { words: [空く] }
+    next: go
+
+  # Both fine (no slip).
+  go:
+    type: choice
+    text: 田中先輩とラーメン……。行こう。
+    source: authored
+    hints:
+      ja: 田中先輩と一緒に行くと答えましょう。
+      note: 「行こう」＝行くことにしよう（ひとりごと）。
+      en: Ramen with Tanaka-senpai… I'll go.
+    options:
+      - text: はい、行きます。
+        en: Yes, I'll come.
+        next: close
+      - text: ぜひ、ご一緒させてください。
+        en: I'd love to come along.
+        next: close
+
+  close:
+    type: line
+    text: 席に戻って、画面を見た。でも、午後の仕事は、なかなか手につかなかった。
+    source: authored
+    hints:
+      ja: 自分の机に戻りましたが、田中先輩のことを考えて、仕事がうまくできませんでした。
+      note: 「手につかない」＝ほかのことが気になって、仕事などができない。
+      en: I go back to my desk and look at the screen. But I can't really put my mind to work all afternoon.
+    teach: { words: [手につかない] }
+    next: done
+
+  done:
+    type: end
