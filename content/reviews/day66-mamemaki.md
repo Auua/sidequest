@@ -16,3 +16,7 @@ No Gemini in Build 10: the controller does the language review and records it wi
 - chant_q: both halves in either order, one half alone, repeated forms, and kana そと／うち with kanji 鬼／福 (listed: the merged set phrase is matched as one word). Rejected: はい, 豆まき, 鬼, 福は外、鬼は内, 鬼は内, がおー.
 - Pins: 豆まき sense 2, 上がる sense 2 (to come in), お面; 鬼は外 / 福は内 / 年の数 authored glosses.
 - Probe (real JMdict): chant_q 39 answers, 39/39 as intended.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

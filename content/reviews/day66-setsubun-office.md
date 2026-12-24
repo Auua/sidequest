@@ -14,3 +14,8 @@ No Gemini in Build 10: the controller does the language review and records it wi
 - explain_q: the target (…と言われています) plus plain how-to replies (恵方を向いて、黙って食べるんです) in one list — both answer 鈴木さん's question, so no branch. Rejected: はい, 北北西です, 予約してあります, 今夜食べます, 恵方巻を食べます, 切って食べるんです.
 - Pins: 豆まき sense 2 (the Setsubun ceremony, not sowing), いっぱい sense 3 (full); 年の数 authored gloss.
 - Probe (real JMdict, /tmp/sidequest-w10d/probe.mts): explain_q 44 answers, 44/44 as intended.
+
+## Claude review (2026-12-24)
+
+- `tanaka_no`: dropped the closing 「{player}さんは、今夜恵方巻？」 — the player never answers it (鈴木さん speaks next).
+Set `review: ai-checked`.

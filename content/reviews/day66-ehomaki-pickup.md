@@ -13,3 +13,7 @@ No Gemini in Build 10: the controller does the language review and records it wi
 - pickup_q: target 予約していた恵方巻を受け取りに来ました, with 取りに来ました／もらいに来ました／の受け取りをお願いします／予約していた者です, and with 控えです before or after. Rejected: はい, 恵方巻をください, 恵方巻を予約したいです／予約します, 控えです alone, こんばんは.
 - Pins: 控え sense 3, 定番, のぼり (幟), 戻る sense 2, 消す sense 2, 一息 sense 3.
 - Probe (real JMdict): pickup_q 40 answers, 40/40 as intended.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
