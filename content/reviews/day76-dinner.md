@@ -14,3 +14,9 @@ No Gemini in Build 11: the controller does the language review and records it wi
 - Reads `temiyage` for the tea line (t_wagashi / t_fruit / t_local / t_none). Relationships: partner +1 on tired.
 - Readings: 四時 よじ, 五時, 六月, 紅梅, 梅酒, 口下手, 二人 ふたり. Pins: 実 1320810 (fruit), 漬ける sense 1 (steep), 伸ばす sense 3 (reach out), はめる sense 2 (put on gloves), 手伝い sense 2 (help).
 - Probe (real JMdict): ume_q 38 (30 accepted, 8 wrong): 38/38 as intended.
+
+## Claude review (2026-12-24)
+
+- `dad_tired`: 「お疲れでしょうね。」 → 「今日は朝から気を遣って、お疲れでしょう。」 (the bare line, with ね, jarred with his plain だろう; adapted from Tatoeba).
+- New canon accepted: 若葉台; the 紅梅 planted the year ハルト was born; she promised to help make 梅酒 in June (carry-over).
+Set `review: ai-checked`.

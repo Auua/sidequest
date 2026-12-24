@@ -164,9 +164,9 @@ describe('day76-parents playthrough', () => {
   })
 
   it('the grammar lines: いくら食べても, いくら言っても (tatoeba), 作ってくださって, お気遣いいただいて, と申します', () => {
-    expect(lineOf('mom_ikura').text.raw).toBe('いくら食べても、太らないのよ。')
+    expect(lineOf('mom_ikura').text.raw).toBe('この子、いくら食べても、太らないのよ。')
     expect(lineOf('mom_ikura').source).toBe('tatoeba:10100878')
-    expect(lineOf('mom_iuk').text.raw).toBe('私がいくら言っても、聞こうとしないのよ。')
+    expect(lineOf('mom_iuk').text.raw).toBe('「たまには電話して」って、私がいくら言っても、聞こうとしないのよ。')
     expect(lineOf('lunch').text.raw).toContain('作ってくださって')
     expect(lineOf('kizukai').text.raw).toContain('お気遣いいただいて')
     expect(choiceOf('greet').options.every((o) => o.text.raw.includes('と申します'))).toBe(true)

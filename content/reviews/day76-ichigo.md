@@ -12,3 +12,7 @@ No Gemini in Build 11: the controller does the language review and records it wi
 - No player gender in the text; market-staff (店の人) in 接客敬語.
 - Readings: 土曜市, 地元産, 大粒, 九時, 試食, 売り切れ, 千三百八十円 (kuromoji: さんひゃく), 摘ん → 摘む つむ (not つまむ). Pin 摘む 1437060.
 - Probe (real JMdict): buy 33 (25 accepted, 8 wrong), bag 32 (17 accepted, 12 branch, 3 wrong): 65/65 as intended. (The test fixture dictionary does not know 下さい, so the 下さい spellings are probed only.)
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

@@ -146,8 +146,8 @@ describe('day76-dinner playthrough', () => {
   })
 
   it('the grammar lines: お疲れでしょうね (tatoeba), もうお帰りですか, 手袋はお持ちですか', () => {
-    expect(lineOf('dad_tired').text.raw).toBe('お疲れでしょうね。')
-    expect(lineOf('dad_tired').source).toBe('tatoeba:226770')
+    expect(lineOf('dad_tired').text.raw).toBe('今日は朝から気を遣って、お疲れでしょう。')
+    expect(lineOf('dad_tired').source).toBe('authored')
     expect(lineOf('mom_okaeri').text.raw).toContain('もうお帰りですか')
     expect(lineOf('mom_bye').text.raw).toContain('手袋はお持ちですか')
     expect(lineOf('dad_bye').text.raw).not.toContain('また来なさい')

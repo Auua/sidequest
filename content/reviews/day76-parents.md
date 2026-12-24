@@ -14,3 +14,8 @@ No Gemini in Build 11: the controller does the language review and records it wi
 - Node count 30 (the maximum): the three branch nodes and four reactions for temiyage take seven.
 - Readings: 紅梅, 座布団, 座卓, 和室, 正座, 唐揚げ, 煮物, 茶碗蒸し, 炊き込みご飯, お気遣い (merged; pin 気遣い 1222140). Pins: 上がる sense 2 (enter a house), 崩す sense 3 (sit at ease), 通す sense 6 (show in), 寄せる sense 2 (bring near).
 - Probe (real JMdict): ojama 24 (14 accepted, 10 wrong), mom_q 33 (25 accepted, 8 wrong): 57/57 as intended.
+
+## Claude review (2026-12-24)
+
+- `mom_ikura`: 「この子、いくら食べても、太らないのよ。」 and `mom_iuk`: 「「たまには電話して」って、私がいくら言っても、聞こうとしないのよ。」 — the bare Tatoeba lines had no subject in context; now `source: authored` (adapted from Tatoeba).
+Set `review: ai-checked`.
