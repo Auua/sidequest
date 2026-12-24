@@ -1,0 +1,359 @@
+# Day 86, 昼 at home (Tuesday 23 February 2027, 天皇誕生日, a national holiday; all profiles; story ruling 2; T C).
+#   She phones 居酒屋「まるや」 to book the 個室 for 田中先輩's 送別会 (day85-farewell-organiser: Fri 5 Mar, 19:00, twelve,
+#   会費 ¥5,000, 田中先輩 doesn't pay; まるや is closed on Mondays, so she calls today). The staff: `izakaya-staff`.
+# Canon before today: day 53 (her ryokan booking call: the polite opening, お待ちしております, 場合は); day 85 (the twelve:
+#   開発部's eleven counting 田中先輩 + 総務's 西村さん; 中村さん helps; 西村さん hasn't been asked yet).
+# The party courses (new canon; まるや's website): 料理だけのコース 三千五百円, 飲み放題付きコース（二時間） 四千五百円
+#   (soft drinks too), 特選コース（飲み放題付き） 六千円; 個室 for groups of ten or more. The final course is the 四千五百円
+#   one on every path: 12 × 4,500 = 54,000 yen; eleven paying 5,000 = 55,000 yen (¥1,000 over).
+# Flow: open (holiday; her memo) → menu (document: the courses) → staff_hello → book_q (typed: 三月五日の金曜日、七時から
+#   十二人で、個室を予約したいのですが) → staff_check (個室、ご用意できます; コースは？) → course_q (typed, お〜する review:
+#   確認して、またお電話します → staff_hold (flag maruya_course_call later); deciding now on 飲み放題付き branches to
+#   course_now (flag now); the other two courses branch to course_think → staff_hold) → change_q (typed, 場合は review:
+#   人数が変わった場合は、どうすればいいですか) → staff_rules (二日前まで; キャンセルの場合は、前日までに) → name (choice,
+#   both fine) → staff_end (お待ちしております) → hangup (choice; etiquette: hanging up without a word → hangup_after, her own note) →
+#   br_course (later → line_nakamura → callback → staff_back → close; now → close) → close (her memo) → done.
+# Grammar (coverage map, day 86; this quest has review points only; the day's targets are in day86-cinema / day86-taxi):
+#   Review: g-o-suru (her typed course_q 確認して、またお電話します; staff_hold お取りしておきます; staff_end お待ちして
+#     おります; callback 先ほどお電話した), g-baai-wa (her typed change_q 人数が変わった場合は; staff_rules キャンセルの
+#     場合は、前日までに).
+# Carried over: 予約, 個室, 会費, 送別会 (day 85), 名様 (day 53 何名様).
+# Registers: the まるやの店員 接客敬語 (でございます, かしこまりました, 承りました, 〜いただけますか); the player polite
+#   phone Japanese (〜たいのですが, 申します, 先ほどお電話した).
+# Etiquette point: ending a phone call by hanging up straight away without a closing word can sound abrupt; people usually
+#   say 失礼します and put the phone down gently, a moment later (hedged).
+# Reads: none (maruya_course_call is set and read here). Flags set: maruya_course_call = later | now (whether she checked
+#   with 中村さん and called back; nothing later needs it).
+# New canon (docs/canon.md "Day 86 booking").
+# validate warnings kept: the merged prices, dates, times and counts (read right by readings:).
+id: day86-booking
+title: 昼・送別会の予約
+review: unreviewed
+start: open
+readings:
+  天皇誕生日: てんのうたんじょうび
+  三月五日: さんがついつか
+  七時: しちじ
+  十九時: じゅうくじ
+  十二人: じゅうににん
+  十二名: じゅうにめい
+  十二名様: じゅうにめいさま
+  十名様: じゅうめいさま
+  十一人: じゅういちにん
+  三千五百円: さんぜんごひゃくえん
+  四千五百円: よんせんごひゃくえん
+  六千円: ろくせんえん
+  五千円: ごせんえん
+  五万四千円: ごまんよんせんえん
+  五万五千円: ごまんごせんえん
+  二時間: にじかん
+  二日前: ふつかまえ
+  三日前: みっかまえ
+  前日: ぜんじつ
+  当日: とうじつ
+  人数: にんずう
+  飲み放題: のみほうだい
+  特選: とくせん
+  少々: しょうしょう
+  先ほど: さきほど
+  お待ち: { reading: おまち, base: 待つ }
+  お取り: { reading: おとり, base: 取る }
+  お電話: おでんわ
+  一人: ひとり
+  様: さま
+  書き足し: { reading: かきたし, base: 書き足す }
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  人数: 1580700                       # 十二人の人数: にんずう "the number of people" (not ひとかず)
+  承る: { id: 1349440, sense: 2 }     # ご予約、承りました: "to receive (an order), to undertake"
+  個室: { id: 1264750, sense: 2 }     # as in day85-farewell-organiser
+  案内: { id: 1154860, sense: 2 }     # 案内のメール: "information, notice"
+  少々: { id: 1594930, sense: 2 }     # 少々お待ちください: "a moment"
+nodes:
+  open:
+    type: line
+    text: 二月二十三日、火曜日。今日は天皇誕生日で、会社は休みだ。昼、まるやのホームページを開いた。「ご予約のお電話は、十一時から承ります」。メモを見ながら、電話をかけよう。
+    source: authored
+    hints:
+      ja: 今日は祝日で、仕事は休みです。まるやのホームページには、予約の電話は十一時からと書いてあります。メモを見て、電話します。
+      note: 「天皇誕生日」＝二月二十三日の祝日。「承ります」＝受けます（店のていねいな言い方）。「〜ながら」＝二つのことを同時にする。
+      en: Tuesday, 23 February. It's the Emperor's Birthday today, so the office is closed. At midday I open Maruya's website. "Reservations by phone from 11 a.m." I'll call, looking at my memo.
+    teach: { words: [天皇誕生日, 承る] }
+    next: menu
+
+  menu:
+    type: line
+    style: document
+    text: |-
+      【居酒屋まるや　宴会コース】（個室は十名様から）
+      料理だけのコース　三千五百円
+      飲み放題付きコース（二時間）　四千五百円　※ソフトドリンクも飲み放題
+      特選コース（飲み放題付き）　六千円
+    source: authored
+    hints:
+      ja: グループのためのコースが三つあります。飲み物が好きなだけ飲めるコースは、四千五百円です。十人以上なら、個室を使えます。
+      note: 「宴会」＝大勢で食べたり飲んだりする会。「飲み放題」＝決まった時間、好きなだけ飲める。「〜付き」＝〜も一緒についている。「特選」＝特別に選んだ。
+      en: "[Maruya izakaya: party courses] (private rooms for 10 or more) Food only: ¥3,500 / With all-you-can-drink (2 hours): ¥4,500 *soft drinks included / Special course (all-you-can-drink): ¥6,000"
+    teach: { words: [宴会, 飲み放題] }
+    next: staff_hello
+
+  staff_hello:
+    type: line
+    speaker: izakaya-staff
+    text: お電話ありがとうございます。居酒屋まるやでございます。
+    source: authored
+    hints:
+      ja: まるやの店員が、電話に出ました。
+      note: 「〜でございます」＝〜です、のとてもていねいな言い方（店が電話に出る時の言葉）。
+      en: Thank you for calling. This is the Maruya izakaya.
+    next: book_q
+
+  # The booking request: date (三月五日（の金曜日）／来週の金曜日の五日), time (七時から／十九時から), twelve (十二人／十二名),
+  # the private room, and 予約したいのですが／お願いしたいんですが. A prefix × core grid: the date in front, the rest in the
+  # core. Without the date or the number it doesn't book anything and is in no list. Rejected: はい, 予約したいです (no
+  # details; tested), 三月五日 (bare).
+  book_q:
+    type: input
+    text: 日にち、時間、人数、個室。メモのとおりに、予約をお願いしよう。
+    source: authored
+    hints:
+      ja: 「三月五日の金曜日、七時から十二人で、個室を予約したいのですが」と言いましょう。
+      note: 「〜たいのですが」＝〜したいです、とやわらかく言って、相手の返事を待つ言い方。「〜で」＝人数を言う時（十二人で）。
+      en: Date, time, number of people, private room. I'll ask for the booking just as it says on my memo.
+    accept:
+      - 三月五日の金曜日、七時から十二人で、個室を予約したいのですが
+      - prefix: [三月五日の金曜日、, 三月五日、, 三月五日の金曜日に、, 三月五日に、, 来週の金曜日、, 五日の金曜日、, 予約をお願いしたいのですが、三月五日の金曜日、, すみません、三月五日の金曜日、]
+        core: [七時から十二人で、個室を予約したいのですが, 七時から十二人で、個室を予約したいんですが, 七時から十二名で、個室を予約したいのですが, 七時から十二名で、個室を予約したいんですが,
+          十九時から十二人で、個室を予約したいのですが, 十九時から十二名で、個室をお願いしたいのですが, 十九時から十二名で、個室を予約したいのですが,
+          十九時から十二人で、個室をお願いしたいのですが, 七時から十二人で、個室をお願いしたいのですが, 七時から十二人で、個室をお願いしたいんですが,
+          七時から十二名で、個室をお願いしたいんですが, 七時から十二人で個室を予約できますか, 七時から十二人で個室は空いていますか, 七時から十二名で個室を予約したいです,
+          七時から十二人で、個室を予約したいです, 十二人で、七時から個室を予約したいのですが, 十二人で七時から個室をお願いしたいんですが, 夜七時から十二人で、個室を予約したいのですが,
+          七時から十二人で、個室をお願いします, 七時から十二名で、個室をお願いします, 七時から十二人で個室を予約したいと思うのですが, 七時から十二人で、個室を予約させていただきたいのですが,
+          十二人で個室を予約したいのですが、七時から空いていますか]
+      # 12名 typed with digits is not credited against 十二名 (the 名 counter; engine gap noted in the report): listed here.
+      - prefix: [三月五日の金曜日、, 三月五日、, 三月五日に、, 来週の金曜日、, 五日の金曜日、]
+        core: [七時から12名で、個室を予約したいのですが, 七時から12名で、個室をお願いしたいのですが, 十九時から12名で、個室を予約したいのですが,
+          十九時から12名で、個室をお願いしたいのですが, 七時から12名で、個室をお願いします, 十九時から12名で、個室をお願いします]
+    next: staff_check
+
+  staff_check:
+    type: line
+    speaker: izakaya-staff
+    text: ありがとうございます。少々お待ちください。……三月五日、金曜日の十九時から、十二名様ですね。個室、ご用意できます。コースは、もうお決まりでしょうか。
+    source: authored
+    hints:
+      ja: 店員が調べました。三月五日の七時から、十二人の個室があります。どのコースにするか、聞いています。
+      note: 「少々お待ちください」＝少し待ってください（ていねいな言い方）。「名様」＝人、のていねいな言い方（お客様の数）。「ご用意できます」＝準備できます。「お決まりでしょうか」＝決まりましたか（ていねいな言い方）。
+      en: Thank you. One moment, please. …Friday 5 March, from seven p.m., twelve people. We can give you a private room. Have you decided on a course yet?
+    teach: { words: [少々, 用意] }
+    next: course_q
+
+  # The お〜する review: 確認して、またお電話します (also 折り返しお電話します, ご連絡します, 相談してから, いたします). Deciding now
+  # on the 四千五百円 飲み放題付き course is a correct answer too and branches to course_now; the 料理だけ or 特選 course
+  # branches to course_think (the 会費 is ¥5,000, so she holds back and checks). Rejected: はい, まだです (tested; it doesn't
+  # say what happens next).
+  course_q:
+    type: input
+    text: 中村さんには、まだコースのことを聞いていない。勝手に決めないで、確認してから電話しよう。
+    source: authored
+    hints:
+      ja: 中村さんと話してから決めます。「確認して、またお電話します」と言いましょう。
+      note: 「勝手に」＝人に聞かないで、自分だけで。「お電話します」＝電話します（自分がすることを、へりくだって言う）。「折り返し」＝すぐにこちらから、もう一度。
+      en: I haven't asked Ms Nakamura about the course yet. Rather than decide on my own, I'll check and then call back.
+    accept:
+      - 確認して、またお電話します
+      - prefix: ['', すみません、, まだ決めていないので、, すみません、まだ決めていないので、, 一度, 一度、, ほかの人と, 一緒に準備している人と, 同僚と]
+        core: [確認して、またお電話します, 確認してから、お電話します, 確認してから、またお電話します, 確認して、折り返しお電話します, 確認して、またご連絡します,
+          確認してから、ご連絡します, 確認して、またお電話いたします, 確認してから、またお電話いたします, 確認して、またご連絡いたします, 相談して、またお電話します,
+          相談してから、お電話します, 相談してから、またご連絡します, 確認してからでもいいですか, 確認して、また電話します, 確認してから、また電話します, 確認してから、またご連絡いたします]
+    next: staff_hold
+    branches:
+      - accept:
+          - prefix: ['', じゃあ、, では、]
+            core: [飲み放題付きのコースでお願いします, 飲み放題付きのコースにします, 飲み放題付きでお願いします, 飲み放題付きにします, 四千五百円のコースでお願いします,
+              四千五百円のコースにします, 飲み放題付きのコースをお願いします, 四千五百円のコースをお願いします, 飲み放題のコースでお願いします, 飲み放題のコースにします]
+        next: course_now
+      - accept:
+          - prefix: ['', じゃあ、, では、]
+            core: [料理だけのコースでお願いします, 料理だけのコースにします, 三千五百円のコースでお願いします, 三千五百円のコースにします, 特選コースでお願いします,
+              特選コースにします, 六千円のコースでお願いします, 六千円のコースにします]
+        next: course_think
+
+  course_think:
+    type: line
+    text: ……待って。会費は五千円と決めた。飲み物のことも、中村さんと相談しなければ。「すみません、やっぱり確認して、またお電話します」
+    source: authored
+    hints:
+      ja: 会費は五千円です。一人で決めないで、中村さんと話してから電話することにしました。
+      note: 「やっぱり」＝考えて、前と違うほうに決める時の言葉。「〜なければ」＝〜しなければならない（後ろを言わない形）。
+      en: "…Wait. We set the fee at five thousand yen. And I need to talk to Ms Nakamura about drinks too. \"Sorry, I'll check and call you back after all.\""
+    next: staff_hold
+
+  staff_hold:
+    type: line
+    speaker: izakaya-staff
+    text: かしこまりました。では、お部屋だけ先にお取りしておきますね。コースは、三日前までにお知らせいただけますか。
+    source: authored
+    hints:
+      ja: 個室だけ先に予約してくれます。コースは、三日前までに伝えます。
+      note: 「お取りしておく」＝予約しておく（自分がすることを、へりくだって言う）。「お知らせいただけますか」＝知らせてもらえますか（ていねいな頼み方）。
+      en: Certainly. Then I'll hold the room for you first. Could you let us know the course by three days before?
+    effects: { flags: { maruya_course_call: later } }
+    teach: { grammar: [g-o-suru] }
+    next: change_q
+
+  course_now:
+    type: line
+    speaker: izakaya-staff
+    text: 飲み放題付きのコースを、十二名様ですね。かしこまりました。お飲み物は、二時間飲み放題でございます。
+    source: authored
+    hints:
+      ja: 四千五百円のコースを、十二人で予約しました。二時間、飲み物が好きなだけ飲めます。
+      note: 「かしこまりました」＝わかりました（店のていねいな言い方）。「お飲み物」＝飲み物（ていねいな言い方）。
+      en: The all-you-can-drink course for twelve. Certainly. Drinks are all-you-can-drink for two hours.
+    effects: { flags: { maruya_course_call: now } }
+    next: change_q
+
+  # The 場合は review: 人数が変わった場合は、どうすればいいですか (also 変わる場合は, 減った場合は, いつまでに連絡すれば, たら／時は
+  # forms, 人数の変更はできますか). Rejected: はい, 大丈夫です (tested): the scene sets up the question.
+  change_q:
+    type: input
+    text: そういえば、西村さんには、まだ聞いていない。人数が変わるかもしれない。どうすればいいか、聞いておこう。
+    source: authored
+    hints:
+      ja: 人数が変わるかもしれません。「人数が変わった場合は、どうすればいいですか」と聞きましょう。
+      note: 「〜場合は」＝もし〜なら、その時は（少しかたい言い方）。「人数」＝人の数。
+      en: Come to think of it, I haven't asked Ms Nishimura yet. The numbers might change. I'll ask what to do.
+    accept:
+      - 人数が変わった場合は、どうすればいいですか
+      - prefix: ['', あの、, それから、, すみません、, もし, あの、もし, それから、もし]
+        core: [人数が変わった場合は、どうすればいいですか, 人数が変わる場合は、どうすればいいですか, 人数が変わった場合は、どうしたらいいですか, 人数が変わった場合は、どうなりますか,
+          人数が減った場合は、どうすればいいですか, 人数が減った場合は、どうなりますか, 人数が増えた場合は、どうすればいいですか, 人数が変わった場合は、いつまでに連絡すればいいですか,
+          人数が変わる場合は、いつまでに連絡すればいいですか, 人数が変わったら、どうすればいいですか, 人数が変わったら、どうしたらいいですか, 人数が変わる時は、どうすればいいですか,
+          人数が変わったら、いつまでに連絡すればいいですか, 人数が変わったら、連絡すればいいですか, 人数の変更はできますか, 人数の変更は、いつまでですか, 人数が変わっても大丈夫ですか,
+          人数が変わった場合は、どうすればよろしいですか, 人数が変わった場合は、ご連絡すればいいですか, 人数が変わったら、どうなりますか]
+    next: staff_rules
+
+  staff_rules:
+    type: line
+    speaker: izakaya-staff
+    text: 人数の変更は、二日前までにお電話ください。キャンセルの場合は、前日までにご連絡ください。当日のキャンセルは、コースの料金をいただくことになります。
+    source: authored
+    hints:
+      ja: 人数が変わる時は、二日前までに電話します。行かない時は、前の日までに連絡します。その日に行かないと、お金を払います。
+      note: 「変更」＝変えること。「〜場合は」＝もし〜なら、その時は。「前日」＝前の日。「当日」＝その日。「料金」＝使うために払うお金。
+      en: For changes to the number of people, please call by two days before. In case of cancellation, please let us know by the day before. Cancelling on the day means we charge the course price.
+    teach: { words: [人数, 変更, 前日, 料金], grammar: [g-baai-wa] }
+    next: name
+
+  # Both fine (with the company name, or her name alone).
+  name:
+    type: choice
+    speaker: izakaya-staff
+    text: 承知いたしました。では、お名前とお電話番号をお願いいたします。
+    source: authored
+    hints:
+      ja: 名前と電話番号を言いましょう。
+      note: 「承知いたしました」＝わかりました（とてもていねいな言い方）。「申します」＝言います（謙譲語）。名前を言う時に使います。
+      en: Understood. Then may I have your name and phone number?
+    options:
+      - { text: "青葉システムの{player}と申します。電話番号は、この番号です。", en: "My name is (my name), from Aoba Systems. My number is the one I'm calling from.", next: staff_end }
+      - { text: "{player}と申します。番号は、この携帯でお願いします。", en: "My name is (my name). Please use this mobile number.", next: staff_end }
+
+  staff_end:
+    type: line
+    speaker: izakaya-staff
+    text: "{player}様ですね。三月五日の十九時から、個室で十二名様。ご予約、承りました。当日、お待ちしております。"
+    source: authored
+    hints:
+      ja: 店員が、予約の名前と内容を確認しました。予約ができました。
+      note: 「承りました」＝受けました（ていねいな言い方）。「お待ちしております」＝待っています（自分がすることを、へりくだって言う）。
+      en: That's (my name), then. Friday 5 March from 7 p.m., a private room for twelve. Your booking is confirmed. We look forward to seeing you on the day.
+    teach: { grammar: [g-o-suru] }
+    next: hangup
+
+  # Options 1 and 2 are fine; option 3 is the etiquette slip (hanging up straight away without a word); its en is literal.
+  hangup:
+    type: choice
+    text: 電話を終えよう。
+    source: authored
+    hints:
+      ja: お礼を言って、電話を切りましょう。
+      note: 「失礼いたします」＝電話を切る時の、ていねいなあいさつ。「切る」＝電話を終える。
+      en: I'll finish the call.
+    options:
+      - { text: よろしくお願いします。失礼いたします。, en: "Thank you very much. Goodbye.", next: br_course }
+      - { text: ありがとうございました。失礼します。, en: "Thank you. Goodbye.", next: br_course }
+      - text: 何も言わないで、すぐに切る。
+        en: Hang up straight away without saying anything.
+        next: hangup_after
+        etiquette:
+          ja: 電話の最後に、何も言わないですぐに切ると、相手に冷たく感じられることがあります。「失礼します」と言って、少し待ってから、静かに切ることが多いです。
+          en: Hanging up straight away at the end of a call, without a word, can feel cold to the other person. People usually say 失礼します, wait a moment, and put the phone down gently.
+
+  # After the slip the call is over: she notes it to herself and the scene moves on (the etiquette note is the lesson).
+  hangup_after:
+    type: line
+    text: ……あ、「失礼します」も言わないで切ってしまった。店員さん、びっくりしたかもしれない。次からは、ちゃんとあいさつしてから切ろう。
+    source: authored
+    hints:
+      ja: あいさつしないで電話を切ってしまいました。次は「失礼します」と言ってから切ります。
+      note: 「〜てしまった」＝しないほうがよかったことをした。「ちゃんと」＝しっかり、正しく。
+      en: …Oh, I hung up without even saying goodbye. The staff member might have been startled. Next time I'll say a proper goodbye before hanging up.
+    next: br_course
+
+  br_course:
+    type: branch
+    if: { flag: maruya_course_call, equals: later }
+    then: line_nakamura
+    else: close
+
+  line_nakamura:
+    type: line
+    speaker: nakamura
+    text: 予約ありがとうございます！ コースは、飲み放題付きの四千五百円がいいと思います。ソフトドリンクも飲み放題だから、お酒を飲まない人も安心ですね。十二人で五万四千円、会費が五千円で十一人だから、五万五千円。大丈夫です！
+    source: authored
+    hints:
+      ja: 中村さんからLINEが来ました。四千五百円のコースがいいと言っています。会費で、お金は足ります。
+      note: 「安心」＝心配がないこと。「〜だから」＝理由を言う言い方。「大丈夫」＝問題がない。
+      en: "Thanks for booking! For the course, I think the all-you-can-drink one at 4,500 yen is good. Soft drinks are included, so people who don't drink will be fine too. Twelve people is 54,000 yen; eleven of us paying the 5,000 fee is 55,000. We're fine!"
+    teach: { words: [安心] }
+    next: callback
+
+  callback:
+    type: choice
+    text: もう一度、まるやに電話をかけよう。
+    source: authored
+    hints:
+      ja: さっき電話したことを言って、コースを伝えましょう。どちらでもいいです。
+      note: 「先ほど」＝さっき（ていねいな言い方）。「お電話した」＝電話した（自分がすることを、へりくだって言う）。
+      en: I'll call Maruya again.
+    options:
+      - { text: "先ほどお電話した{player}です。コースは、飲み放題付きでお願いします。", en: "This is (my name); I called a little while ago. We'll have the all-you-can-drink course, please.", next: staff_back }
+      - { text: "先ほど予約をお願いした{player}ですが、四千五百円のコースにします。", en: "It's (my name), who booked a little while ago. We'll go with the 4,500-yen course.", next: staff_back }
+
+  staff_back:
+    type: line
+    speaker: izakaya-staff
+    text: "{player}様、先ほどはありがとうございました。飲み放題付きのコースを、十二名様ですね。かしこまりました。では、三月五日、お待ちしております。"
+    source: authored
+    hints:
+      ja: 店員はさっきの電話を覚えていました。コースが決まりました。
+      note: 「先ほどは」＝さっきは（ていねいな言い方）。「お待ちしております」＝待っています（謙譲語）。
+      en: Thank you for earlier. The all-you-can-drink course for twelve, then. Certainly. We look forward to seeing you on 5 March.
+    teach: { words: [先ほど], grammar: [g-o-suru] }
+    next: close
+
+  close:
+    type: line
+    text: 電話を切って、メモに書き足した。「まるや　個室　三月五日（金）十九時　十二名　飲み放題付き四千五百円。人数の変更は二日前まで、キャンセルは前日まで」。明日、会社でみんなに案内のメールを送ろう。
+    source: authored
+    hints:
+      ja: 予約のことを、メモに書きました。人数を変える時やキャンセルの時の決まりも書きました。明日、会社の人にメールを送ります。
+      note: 「書き足す」＝あとから、書いて加える。「案内」＝人に知らせること。「キャンセル」＝予約をやめること。
+      en: "I hang up and add to my memo: \"Maruya, private room, Fri 5 Mar 19:00, 12 people, all-you-can-drink ¥4,500. Changes to numbers by two days before, cancellations by the day before.\" Tomorrow at work I'll send everyone the invitation email."
+    teach: { words: [書き足す, 案内] }
+    next: done
+
+  done:
+    type: end
