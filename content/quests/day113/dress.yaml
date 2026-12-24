@@ -1,0 +1,503 @@
+# Day 113, 夕方 at 駅ビルの服屋 (away `clothes-shop`, from the station; Monday 22 March 2027, 振替休日); all profiles
+#   (story ruling 3, C T). After 母's call at noon (day113-mama-call: no white, not all black, shoulders covered in the
+#   挙式, low heels / male: a black or navy suit, a white or bright tie; send her a photo), she chooses what to wear to
+#   美咲ちゃん's wedding (Sat 10 Apr) at the shop where she bought her down coat (day 14) and her day-73 outfit.
+#   Female players: a dress; male players (variants): a suit.
+# Flow: arrive (spring 「お呼ばれ」 display) → look_q (typed: 結婚式に着ていく服を探しています; "just looking" branches to
+#   just_look, then she asks after all) → corner → rack (どんなに探しても) → show1 → look1 (かわいいことはかわいいけど
+#   ／かっこいいことはかっこいいけど) → longer (choice, both fine; variants) → show2 → look2 (安いことは安いが) → show3
+#   (お手頃な上に／しわになりにくい上に) → try_q (typed: 試着してもいいですか) → fit_room → in_room (色もきれいな上に
+#   ／生地も軽い上に) → clerk_check (ボレロ／ネクタイ) → photo (choice; etiquette: photographing the racks without
+#   asking → photo_slip → photo_again) → clerk_photo | mirror_photo → mama_reply → decide (typed: これにします; もう少し
+#   考えます branches to think_more, back to decide) → price → close → done.
+# Grammar (coverage map day 113, new notes):
+#   g-koto-wa-ga (vault "～ことは～が (kylla mutta)"): look1 (〜ことは〜けど), look2 (安いことは安いが).
+#   g-ue-ni (vault "～上に (lisaksi, paalle paatteeksi)"): show3 (〜上に、ご自宅で洗える), in_room (〜上に、〜まである).
+#   Review: g-donna-ni-temo (rack: どんなに探しても).
+# Registers: the clerk (店員) 接客敬語 (ございます, 〜でしょうか, お〜いただく); the player です／ます to the clerk, plain
+#   thoughts in narration.
+# Etiquette point: many shops don't want their goods photographed without asking (designs, prices); a word to the staff
+#   first is safest, and a photo of yourself trying something on is usually fine (hedged: rules differ by shop).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 113 dress"): female — a navy (紺) knee-length dress with pockets, washable at home, and a
+#   matching navy bolero, 二万四千八百円 together; male — a navy suit, washable at home, hard to crease, with an inside
+#   pocket, and a light silver tie, 三万六千円 together. 母 replied to the photo on LINE (それにしなさい).
+id: day113-dress
+title: 夕方・結婚式に着ていく服
+review: unreviewed
+# validate warnings kept: お呼ばれ／お似合い (merged; authored glosses), prices and 三週間 (merged for their readings; not
+#   taught), 選べる／洗える (potentials), せる／させる (試着させて, 考えさせて in accepts); pins that match no word in one
+#   profile (丈 female only; 細身／きつい／ぴったり male only). Furigana right (export).
+start: arrive
+readings:
+  駅ビル: えきびる
+  服屋: ふくや
+  お呼ばれ: およばれ
+  試着室: しちゃくしつ
+  試着: しちゃく
+  丈: たけ
+  紺: こん
+  膝: ひざ
+  生地: きじ
+  自宅: じたく
+  細身: ほそみ
+  内ポケット: うちぽけっと
+  銀色: ぎんいろ
+  お似合い: おにあい
+  花嫁: はなよめ
+  九千八百円: きゅうせんはっぴゃくえん
+  一万九千八百円: いちまんきゅうせんはっぴゃくえん
+  二万四千八百円: にまんよんせんはっぴゃくえん
+  三万六千円: さんまんろくせんえん
+  三週間: さんしゅうかん
+  一枚: いちまい
+  撮影: さつえい
+senses:
+  お似合い: { gloss: "(it) suits you, becoming" }
+  お呼ばれ: { gloss: "being invited (e.g. as a wedding guest)" }
+  丈: { id: 1354600, sense: 2 }         # 丈も長め: "length (of clothing)"
+  手頃: { id: 1327660, sense: 2 }       # お手頃: "reasonable (price)"
+  隠れる: { id: 1170660, sense: 2 }     # 膝が隠れる: "to be covered"
+  細身: { id: 1295660, sense: 2 }       # 細身のスーツ: "slender, slim (cut)"
+  きつい: { id: 1003450, sense: 4 }     # "(too) tight"
+  ぴったり: { id: 1010900, sense: 4 }   # お祝いの席にぴったり: "perfectly suited"
+nodes:
+  arrive:
+    type: line
+    text: 夕方、駅ビルの服屋に来た。入り口に、「春のお呼ばれ特集」というポスターが貼ってある。結婚式の季節だ。
+    source: authored
+    hints:
+      ja: 駅の建物の中にある服の店に来ました。入り口に、結婚式などに着ていく服のポスターがあります。
+      note: 「お呼ばれ」＝結婚式などに招待されること。「特集」＝一つのテーマで集めたもの。「季節」＝春・夏・秋・冬のような、一年の中の時期。
+      en: In the evening I come to the clothes shop in the station building. By the entrance there's a poster saying "Spring Wedding-Guest Special". It's wedding season.
+    teach: { words: [特集] }
+    next: look_q
+
+  # Typed. What she's looking for; "just looking" is correct Japanese and branches to just_look (she asks after all).
+  look_q:
+    type: input
+    speaker: 店員
+    text: いらっしゃいませ。何かお探しですか？
+    source: authored
+    hints:
+      ja: 店員さんが、何を探しているか聞いています。「結婚式に着ていく服を探しています」のように答えましょう。
+      note: 「お探しですか」＝「探していますか」のていねいな言い方。「着ていく」＝それを着て、出かける。
+      en: Good evening. Are you looking for anything in particular?
+    accept:
+      - prefix: ['', はい、, 実は、, はい、実は、]
+        core: [結婚式に着ていく服を探しています, 結婚式に着る服を探しています, 結婚式の服を探しています, 結婚式用の服を探しています, いとこの結婚式に着ていく服を探しています, いとこの結婚式に着る服を探しています, 結婚式に呼ばれたので、服を探しています, 服を探しています, 結婚式に着ていく服を探しているんですが, 結婚式に着ていく服を探しているんですけど, 結婚式の服を探しているんですが]
+    variants:
+      - when: { player: female }
+        accept:
+          - prefix: ['', はい、, 実は、, はい、実は、]
+            core: [結婚式に着ていく服を探しています, 結婚式に着る服を探しています, 結婚式の服を探しています, 結婚式用の服を探しています, いとこの結婚式に着ていく服を探しています, いとこの結婚式に着る服を探しています, 結婚式に呼ばれたので、服を探しています, 服を探しています, 結婚式に着ていく服を探しているんですが, 結婚式に着ていく服を探しているんですけど, 結婚式の服を探しているんですが, ワンピースを探しています, 結婚式に着ていくワンピースを探しています, 結婚式用のワンピースを探しています, ドレスを探しています, 結婚式に着ていくドレスを探しています]
+      - when: { player: male }
+        accept:
+          - prefix: ['', はい、, 実は、, はい、実は、]
+            core: [結婚式に着ていく服を探しています, 結婚式に着る服を探しています, 結婚式の服を探しています, 結婚式用の服を探しています, いとこの結婚式に着ていく服を探しています, いとこの結婚式に着る服を探しています, 結婚式に呼ばれたので、服を探しています, 服を探しています, 結婚式に着ていく服を探しているんですが, 結婚式に着ていく服を探しているんですけど, 結婚式の服を探しているんですが, スーツを探しています, 結婚式に着ていくスーツを探しています, 結婚式用のスーツを探しています]
+    branches:
+      - { accept: [見ているだけです, ちょっと見ているだけです, 大丈夫です、見ているだけです, 見ているだけなので大丈夫です], next: just_look }
+    next: corner
+
+  just_look:
+    type: line
+    text: 「どうぞ、ごゆっくり」と言われた。……でも、白い服ばかりで、どれがいいのか、一人ではわからない。やっぱり聞いてみよう。
+    variants:
+      - when: { player: male }
+        text: 「どうぞ、ごゆっくり」と言われた。……でも、スーツはどれも同じに見えて、一人ではわからない。やっぱり聞いてみよう。
+        hints:
+          ja: 店員さんは、ゆっくり見てくださいと言いました。でも、自分では選べないので、もう一度聞くことにしました。
+          note: 「ごゆっくり」＝急がないで、どうぞ。「やっぱり」＝考えたけれど、結局。
+          en: "\"Please take your time,\" I'm told. …But the suits all look the same to me, and I can't tell on my own. I'd better ask after all."
+    source: authored
+    hints:
+      ja: 店員さんは、ゆっくり見てくださいと言いました。でも、自分では選べないので、もう一度聞くことにしました。
+      note: 「ごゆっくり」＝急がないで、どうぞ。「やっぱり」＝考えたけれど、結局。
+      en: "\"Please take your time,\" I'm told. …But there's so much white, and I can't tell what's right on my own. I'd better ask after all."
+    next: corner
+
+  corner:
+    type: line
+    speaker: 店員
+    text: 結婚式のお呼ばれですね。それでしたら、こちらのコーナーにございます。
+    variants:
+      - when: { player: male }
+        text: 結婚式のお呼ばれですね。スーツでしたら、こちらのコーナーにございます。
+        hints:
+          ja: 結婚式に着ていくスーツは、こちらにあります、と店員さんが案内しています。
+          note: 「ございます」＝「あります」のとてもていねいな言い方。「コーナー」＝店の中の、ある物を集めた場所。
+          en: For a wedding, then. Suits are over here in this section.
+    source: authored
+    hints:
+      ja: 結婚式に着ていく服は、こちらにあります、と店員さんが案内しています。
+      note: 「ございます」＝「あります」のとてもていねいな言い方。「コーナー」＝店の中の、ある物を集めた場所。
+      en: For a wedding, then. Those are over here in this section.
+    next: rack
+
+  rack:
+    type: line
+    text: 春の新しい服は、白やクリーム色のものが多い。どんなに探しても、明るい色は白っぽいものしかない。
+    variants:
+      - when: { player: male }
+        text: 並んでいるのは、細身のスーツばかりだ。どんなに探しても、ちょうどいいサイズが見つからない。
+        hints:
+          ja: 店にあるのは、細いスーツが多いです。たくさん探しましたが、体に合う大きさがありません。
+          note: 「どんなに〜ても」＝どれだけ〜しても（結果は同じ）。「細身」＝体に合わせて細く作った形。
+          en: All that's on the rail is slim-cut suits. However hard I look, I can't find one in quite my size.
+        teach: { words: [細身], grammar: [g-donna-ni-temo] }
+    source: authored
+    hints:
+      ja: 春の服は、白やうすい黄色のものがたくさんあります。たくさん探しましたが、明るい色は、白に近いものだけです。
+      note: 「どんなに〜ても」＝どれだけ〜しても（結果は同じ）。「白っぽい」＝白に近い。
+      en: Lots of the new spring clothes are white or cream. However hard I look, the light colours are all nearly white.
+    teach: { words: [白っぽい], grammar: [g-donna-ni-temo] }
+    next: show1
+
+  show1:
+    type: line
+    speaker: 店員
+    text: 白は花嫁さんの色ですので、こちらはいかがでしょう。今年人気の、明るいピンクのワンピースです。
+    variants:
+      - when: { player: male }
+        text: こちらはいかがでしょう。今年人気の、細身のブラックスーツです。
+        hints:
+          ja: 店員さんが、今年よく売れている、細い形の黒いスーツを見せてくれました。
+          note: 「いかがでしょう」＝「どうですか」のていねいな言い方。「人気」＝たくさんの人が好きなこと。
+          en: How about this? A slim black suit, very popular this year.
+    source: authored
+    hints:
+      ja: 白は花嫁が着る色なので、店員さんは、今年よく売れているピンクのワンピースを見せてくれました。
+      note: 「いかがでしょう」＝「どうですか」のていねいな言い方。「人気」＝たくさんの人が好きなこと。
+      en: White is the bride's colour, so how about this? A bright pink dress, very popular this year.
+    next: look1
+
+  look1:
+    type: line
+    text: かわいいことはかわいいけど、ちょっと短い。座ったら、膝が出てしまいそうだ。
+    variants:
+      - when: { player: male }
+        text: かっこいいことはかっこいいけど、ちょっと細すぎる。座ったら、きつそうだ。
+        hints:
+          ja: かっこいいです。でも、細すぎます。座ると、体が苦しそうです。
+          note: 「〜ことは〜けど」＝〜のは本当だが（よくない点がある）。「きつい」＝服が小さくて、体が苦しい。
+          en: It looks sharp, sure, but it's a bit too slim. I'd feel squeezed sitting down.
+        teach: { words: [きつい], grammar: [g-koto-wa-ga] }
+    source: authored
+    hints:
+      ja: かわいいです。でも、少し短いです。座ると、膝が見えてしまいそうです。
+      note: 「〜ことは〜けど」＝〜のは本当だが（よくない点がある）。「膝」＝足のまん中の、曲がる所。
+      en: It's cute, sure, but it's a bit short. If I sat down, my knees would show.
+    teach: { words: [膝], grammar: [g-koto-wa-ga] }
+    next: longer
+
+  # Both fine.
+  longer:
+    type: choice
+    text: 店員さんに、別のを見せてもらおう。
+    source: authored
+    hints:
+      ja: ほかの服を見たいと、店員さんに言いましょう。どちらでも大丈夫です。
+      note: 「隠れる」＝見えなくなる。「ゆったり」＝服が大きめで、楽な様子。
+      en: I'll ask the assistant to show me something else.
+    options:
+      - text: もう少し長いのはありますか。
+        en: Do you have anything a little longer?
+        next: show2
+      - text: 膝が隠れるぐらいのはありますか。
+        en: Do you have one that covers the knee?
+        next: show2
+    variants:
+      - when: { player: male }
+        options:
+          - text: もう少しゆったりしたのはありますか。
+            en: Do you have anything a little roomier?
+            next: show2
+          - text: もう一つ大きいサイズはありますか。
+            en: Do you have it one size up?
+            next: show2
+
+  show2:
+    type: line
+    speaker: 店員
+    text: でしたら、こちらの黒のワンピースはいかがでしょう。丈も長めで、九千八百円とお手頃です。
+    variants:
+      - when: { player: male }
+        text: でしたら、こちらはいかがでしょう。形もゆったりしていて、一万九千八百円とお手頃です。
+        hints:
+          ja: 店員さんは、もう少し大きい形のスーツを見せてくれました。値段も高くありません。
+          note: 「ゆったり」＝服が大きめで、楽な様子。「お手頃」＝値段がちょうどよく、高くない。
+          en: Then how about this one? It's a roomier cut, and very reasonable at nineteen thousand eight hundred yen.
+        teach: { words: [手頃] }
+    source: authored
+    hints:
+      ja: 店員さんは、長い黒のワンピースを見せてくれました。値段も高くありません。
+      note: 「丈」＝服の長さ。「長め」＝少し長い。「お手頃」＝値段がちょうどよく、高くない。
+      en: Then how about this black dress? It's longer, and very reasonable at nine thousand eight hundred yen.
+    teach: { words: [丈, 手頃] }
+    next: look2
+
+  look2:
+    type: line
+    text: 安いことは安いが、生地が薄い。それに、全部黒だと暗くなると、母も言っていた。
+    variants:
+      - when: { player: male }
+        text: 安いことは安いが、生地が薄い。何回か着たら、すぐしわだらけになりそうだ。
+        hints:
+          ja: 安いです。でも、布が薄いです。何回か着ると、しわがたくさんできそうです。
+          note: 「〜ことは〜が」＝〜のは本当だが（よくない点がある）。「生地」＝服を作る布。「〜だらけ」＝〜がたくさんある。
+          en: It's cheap all right, but the fabric is thin. After a few wears it'd be covered in creases.
+        teach: { words: [生地, 薄い, しわ], grammar: [g-koto-wa-ga] }
+    source: authored
+    hints:
+      ja: 安いです。でも、布が薄いです。それに、お母さんが、黒ばかりの服は暗く見えると言っていました。
+      note: 「〜ことは〜が」＝〜のは本当だが（よくない点がある）。「生地」＝服を作る布。
+      en: It's cheap all right, but the fabric is thin. And Mum did say that all black looks gloomy.
+    teach: { words: [生地, 薄い], grammar: [g-koto-wa-ga] }
+    next: show3
+
+  show3:
+    type: line
+    speaker: 店員
+    text: それでしたら、こちらの紺はいかがでしょう。膝が隠れる丈で、お値段もお手頃な上に、ご自宅で洗えるんですよ。
+    variants:
+      - when: { player: male }
+        text: それでしたら、こちらの紺のスーツはいかがでしょう。しわになりにくい上に、ご自宅で洗えるんですよ。
+        hints:
+          ja: 店員さんは、こい青のスーツを見せてくれました。しわができにくいし、家でも洗えます。
+          note: 「〜上に」＝〜だけでなく、さらに。「〜にくい」＝〜するのがむずかしい。「自宅」＝自分の家。
+          en: In that case, how about this navy suit? It hardly creases, and on top of that you can wash it at home.
+        teach: { words: [紺, 自宅], grammar: [g-ue-ni] }
+    source: authored
+    hints:
+      ja: 店員さんは、こい青のワンピースを見せてくれました。膝が見えない長さで、高くないし、家でも洗えます。
+      note: 「〜上に」＝〜だけでなく、さらに。「紺」＝こい青色。「自宅」＝自分の家。
+      en: In that case, how about this navy one? It comes down over the knee, it's reasonably priced, and on top of that you can wash it at home.
+    teach: { words: [紺, 隠れる, 自宅], grammar: [g-ue-ni] }
+    next: try_q
+
+  # Typed. Asking to try it on. Requests and plain wishes (着てみたいんですが) all go on.
+  try_q:
+    type: input
+    text: 紺なら、母の言っていた色だ。着てみたい。店員さんに聞こう。
+    source: authored
+    hints:
+      ja: 服を着てみてもいいか、店員さんに聞きましょう。「試着してもいいですか」と言えます。
+      note: 「試着」＝買う前に、店で服を着てみること。「〜てもいいですか」＝許可をもらう言い方。
+      en: Navy is the colour Mum mentioned. I'd like to try it on. I'll ask the assistant.
+    accept:
+      - prefix: ['', これ、, これを, こちら、, こちらを]
+        core: [試着してもいいですか, 試着してもいいでしょうか, 試着してもよろしいですか, 試着できますか, 試着させてください, 試着させてもらえますか, 試着させていただけますか, 試着したいんですが, 試着したいです, 試着していいですか, 試着をお願いします, 試着お願いします, 着てみてもいいですか, 着てみたいんですが, 着てみてもいいでしょうか]
+    next: fit_room
+
+  fit_room:
+    type: line
+    speaker: 店員
+    text: はい、どうぞ。こちらの試着室をお使いください。
+    source: authored
+    hints:
+      ja: 店員さんが、服を着てみる部屋に案内してくれました。
+      note: 「試着室」＝服を着てみるための小さい部屋。「お使いください」＝「使ってください」のていねいな言い方。
+      en: Of course. Please use this fitting room.
+    teach: { words: [試着室] }
+    next: in_room
+
+  in_room:
+    type: line
+    text: 着てみると、膝がちょうど隠れる。色もきれいな上に、ポケットまである。ハンカチが入れられて便利そうだ。
+    variants:
+      - when: { player: male }
+        text: 着てみると、肩も腰もちょうどいい。生地も軽い上に、内ポケットまである。ご祝儀袋が入れられて便利そうだ。
+        hints:
+          ja: 着ると、体にちょうど合います。布が軽いし、それに、内側にポケットもあります。お祝いの袋を入れられます。
+          note: 「〜上に」＝〜だけでなく、さらに。「腰」＝体のまん中の、ベルトをする所。「ご祝儀袋」＝お祝いのお金を入れる袋。
+          en: When I try it on, it fits just right at the shoulders and waist. The fabric's light, and it even has an inside pocket. Handy for the gift envelope.
+        teach: { words: [腰], grammar: [g-ue-ni] }
+    source: authored
+    hints:
+      ja: 着ると、膝がちょうど見えません。色がきれいだし、それに、ポケットもあります。ハンカチを入れられて便利です。
+      note: 「〜上に」＝〜だけでなく、さらに。「〜まである」＝そんなものもある（おどろき）。
+      en: When I try it on, it just covers my knees. The colour's lovely, and it even has pockets. Handy for a handkerchief.
+    teach: { grammar: [g-ue-ni] }
+    next: clerk_check
+
+  clerk_check:
+    type: line
+    speaker: 店員
+    text: とてもお似合いです。挙式の間は肩を隠される方が多いので、同じ紺のボレロを合わせてみてはいかがでしょう。
+    variants:
+      - when: { player: male }
+        text: とてもお似合いです。ネクタイは、こちらの明るい銀色を合わせてみてはいかがでしょう。お祝いの席にぴったりです。
+        hints:
+          ja: 店員さんは、スーツがよく合っていると言いました。明るい銀色のネクタイも、すすめてくれました。
+          note: 「お似合い」＝よく合っている。「合わせる」＝いっしょに着て、合うようにする。「ぴったり」＝ちょうどよく合う。
+          en: It suits you very well. How about trying it with this bright silver tie? It's just right for a celebration.
+        teach: { words: [お似合い, 銀色, ぴったり] }
+    source: authored
+    hints:
+      ja: 店員さんは、ワンピースがよく合っていると言いました。結婚式では肩を見せない人が多いので、上に着るボレロもすすめてくれました。
+      note: 「お似合い」＝よく合っている。「隠される」＝「隠す」の尊敬の形。「合わせる」＝いっしょに着て、合うようにする。
+      en: It suits you beautifully. Many guests cover their shoulders during the ceremony, so why not try it with this bolero in the same navy?
+    teach: { words: [お似合い, 合わせる] }
+    next: photo
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong). → photo_slip → photo_again.
+  photo:
+    type: choice
+    text: 母に、写真を送る約束だった。
+    source: authored
+    hints:
+      ja: お母さんに服の写真を見せたいです。どうやって写真を撮りましょうか。
+      note: 「約束」＝必ずすると決めたこと。「比べる」＝二つ以上を並べて、ちがいを見る。
+      en: I promised to send Mum a photo.
+    options:
+      - text: すみません、写真を撮ってもいいですか。母に見せたくて。
+        en: Excuse me, may I take a photo? I'd like to show my mother.
+        next: clerk_photo
+      - text: 試着室の鏡で、自分の姿を一枚撮ろう。
+        en: I'll take one of myself in the fitting-room mirror.
+        next: mirror_photo
+      - text: 比べるために、さっきの服も、棚のを全部撮っておこう。
+        en: To compare, I'll take pictures of the earlier ones too — everything on the rail.
+        next: photo_slip
+        etiquette:
+          ja: お店の商品を、断らずに写真に撮るのは、やめてほしいと思うお店が少なくありません。デザインや値段が外に出るのを心配するからです。撮りたい時は、店員さんに一言聞くのが安心です。試着した自分の写真なら、たいてい大丈夫です。
+          en: Quite a few shops would rather you didn't photograph their goods without asking, since designs and prices end up elsewhere. A quick word to the staff first is the safe way. A photo of yourself trying something on is usually fine.
+
+  photo_slip:
+    type: line
+    speaker: 店員
+    text: あ、お客様、申し訳ございません。店内の商品の撮影は、ご遠慮いただいておりまして……。
+    source: authored
+    hints:
+      ja: 店員さんは、店の服の写真は撮らないでください、とていねいに言いました。
+      note: 「撮影」＝写真やビデオをとること。「ご遠慮いただく」＝しないでもらう（とてもていねい）。
+      en: Oh — I'm terribly sorry, but we ask customers not to photograph the merchandise in the store…
+    teach: { words: [撮影] }
+    next: photo_again
+
+  photo_again:
+    type: choice
+    text: しまった。先に聞けばよかった。
+    source: authored
+    hints:
+      ja: 聞かないで写真を撮ってしまいました。あやまって、ほかの方法にしましょう。
+      note: 「しまった」＝失敗した時に言う言葉。「〜ばよかった」＝そうしなかったのを残念に思う。
+      en: Oops. I should have asked first.
+    options:
+      - text: すみません。自分が着ているところなら、撮ってもいいですか。
+        en: Sorry. Would it be all right to take one of myself wearing it?
+        next: clerk_photo
+      - text: すみません、消します。……試着室の鏡で、自分を撮ろう。
+        en: Sorry, I'll delete them. …I'll take one of myself in the fitting-room mirror.
+        next: mirror_photo
+
+  clerk_photo:
+    type: line
+    speaker: 店員
+    text: ご試着のお姿でしたら、どうぞ。よろしければ、お撮りしましょうか。
+    source: authored
+    hints:
+      ja: 着ている自分の写真なら大丈夫です。店員さんが、写真を撮ってくれると言っています。
+      note: 「お姿」＝「姿」のていねいな言い方。「お撮りしましょうか」＝私が撮りましょうか（ていねい）。
+      en: A photo of yourself in it is fine, please go ahead. If you like, shall I take it for you?
+    next: mama_reply
+
+  mirror_photo:
+    type: line
+    text: 試着室に戻って、鏡に向かって一枚撮った。少し斜めになったが、色はよくわかる。
+    source: authored
+    hints:
+      ja: 服を着る部屋の鏡で、自分の写真を一枚撮りました。少しまっすぐではありませんが、色は見えます。
+      note: 「鏡」＝顔や姿をうつすガラス。「斜め」＝まっすぐでなく、かたむいている。
+      en: I go back into the fitting room and take one shot in the mirror. It's a bit crooked, but you can see the colour.
+    teach: { words: [鏡, 斜め] }
+    next: mama_reply
+
+  mama_reply:
+    type: line
+    text: 写真を送ると、すぐに母から返事が来た。「いい色じゃない！ それにしなさい。」
+    source: authored
+    hints:
+      ja: お母さんに写真を送りました。お母さんは、いい色だと言って、それを買うようにすすめました。
+      note: 「返事」＝答え。「〜じゃない！」＝ここでは「〜だね！」と、いいと思う気持ち。
+      en: "I send the photo, and Mum replies straight away: \"What a nice colour! Get that one.\""
+    next: decide
+
+  # Typed. Decision forms → price; "I'll think about it" is correct Japanese and branches to think_more (back here).
+  decide:
+    type: input
+    speaker: 店員
+    text: ボレロと合わせて、いかがでしょうか。
+    variants:
+      - when: { player: male }
+        text: ネクタイと合わせて、いかがでしょうか。
+        hints:
+          ja: 店員さんが、どうするか聞いています。買うなら「これにします」と言いましょう。
+          note: 「〜にします」＝〜を選んで、決める言い方。「両方」＝二つとも。
+          en: How do you like it with the tie?
+        accept:
+          - prefix: ['', じゃあ、, はい、, ネクタイも、, 両方、, ネクタイと一緒に、]
+            core: [これにします, これをください, これください, これでお願いします, これを買います, こちらにします, こちらをください, こちらでお願いします, これにしようと思います, 両方ください, 両方お願いします, 両方買います]
+          - ネクタイも一緒にお願いします
+          - ネクタイも一緒にください
+          - スーツとネクタイ、両方ください
+          - スーツとネクタイにします
+          - じゃあ、これにします
+        branches:
+          - { accept: [もう少し考えます, ちょっと考えます, 少し考えてもいいですか, もう少し考えさせてください], next: think_more }
+    source: authored
+    hints:
+      ja: 店員さんが、どうするか聞いています。買うなら「これにします」と言いましょう。
+      note: 「〜にします」＝〜を選んで、決める言い方。「両方」＝二つとも。
+      en: How do you like it with the bolero?
+    accept:
+      - prefix: ['', じゃあ、, はい、, ボレロも、, 両方、, ボレロと一緒に、]
+        core: [これにします, これをください, これください, これでお願いします, これを買います, こちらにします, こちらをください, こちらでお願いします, これにしようと思います, 両方ください, 両方お願いします, 両方買います]
+      - ボレロも一緒にお願いします
+      - ボレロも一緒にください
+      - ワンピースとボレロ、両方ください
+      - ワンピースとボレロにします
+    branches:
+      - { accept: [もう少し考えます, ちょっと考えます, 少し考えてもいいですか, もう少し考えさせてください], next: think_more }
+    next: price
+
+  think_more:
+    type: line
+    text: 「ごゆっくりどうぞ」と言われて、もう一度鏡を見た。……母の返事も、もう来ている。やっぱり、これがいい。
+    source: authored
+    hints:
+      ja: もう一度よく考えました。お母さんもいいと言っています。やっぱり、これを買いたいです。
+      note: 「やっぱり」＝考えたけれど、結局。「もう一度」＝またもう一回。
+      en: "\"Take your time,\" I'm told, and I look in the mirror once more. …Mum has already replied too. This is the one after all."
+    next: decide
+
+  price:
+    type: line
+    speaker: 店員
+    text: ありがとうございます。ワンピースとボレロで、合わせて二万四千八百円でございます。
+    variants:
+      - when: { player: male }
+        text: ありがとうございます。スーツとネクタイで、合わせて三万六千円でございます。
+        hints:
+          ja: スーツとネクタイの値段は、二つで三万六千円です。
+          note: 「合わせて」＝全部いっしょにして。「〜でございます」＝「〜です」のとてもていねいな言い方。
+          en: Thank you very much. The suit and tie together come to thirty-six thousand yen.
+    source: authored
+    hints:
+      ja: ワンピースとボレロの値段は、二つで二万四千八百円です。
+      note: 「合わせて」＝全部いっしょにして。「〜でございます」＝「〜です」のとてもていねいな言い方。
+      en: Thank you very much. The dress and bolero together come to twenty-four thousand eight hundred yen.
+    next: close
+
+  close:
+    type: line
+    text: 紙袋を下げて駅ビルを出ると、空はまだ少し明るかった。美咲ちゃんの結婚式まで、あと三週間もない。
+    source: authored
+    hints:
+      ja: 服の入った袋を持って、駅の建物を出ました。外はまだ少し明るいです。結婚式まで、三週間より少ないです。
+      note: 「紙袋」＝紙でできた袋。「下げる」＝手に持って、下にぶら下げる。「〜もない」＝〜より少ない。
+      en: When I leave the station building with the paper bag in my hand, the sky is still a little light. Less than three weeks to Misaki's wedding.
+    next: done
+
+  done:
+    type: end
