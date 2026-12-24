@@ -14,3 +14,8 @@ No Gemini in Build 15: the controller does the language review and records it wi
 - Pins: 消す 1350110/2 (turn off), 抱え込む 1633980/2 (take upon oneself), 回す 1192440/1. Teach 任す (kuromoji's base for 任された) rather than 任せる. Readings: 一人 ひとり, 送別会 (merged), 四月十日 しがつとおか, 十日 とおか, 三月十四日, 一か月／三か月, 年度末, 報告書, 洗濯機, 段ボール, 花嫁, 挙式, 抱え込ま (base 抱え込む).
 - Warnings kept: 三月十四日, 四月十日, 三か月 (merged for readings), 書ける (potential, in an option). Day labels use （日曜日）／（土曜日） in full: kuromoji reads a bare （日） as ひ.
 - Open point: wedding_q shows the date on the invitation and asks for it back; it drills the 十日 reading more than recall. The reviewer may prefer a choice.
+
+## Claude review (2026-12-24)
+
+- `reread`: male variant (二月の初めの僕), as elsewhere in narration.
+Set `review: ai-checked`.

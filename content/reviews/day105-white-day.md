@@ -13,3 +13,7 @@ No Gemini in Build 15: the controller does the language review and records it wi
 - Sources: all authored (Tatoeba has no fitting さえ〜ば dialogue lines; the grammar note uses tatoeba:177855, 177667, 12453472 verbatim).
 - Pins: お返し 1002640/1, 焼く 1350600/4 (bake), しまう 1305380/3 (put away), 端 1581610/1 read はし; glosses for すげえ, さくっと. Readings: 十日 とおか, もう一回 いっかい, この辺 このへん, 二十四日, 三月十四日, 四月二日, ふぞろい (merged), 夜桜, 日にち.
 - New canon facts for later quests: the cookie tin (round, with a ribbon); ハルトのお母さん gave the recipe; ハルト offered to make the 花見 bento.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

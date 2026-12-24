@@ -13,3 +13,7 @@ No Gemini in Build 15: the controller does the language review and records it wi
 - Sources: all authored (no fitting Tatoeba lines).
 - Pins: お返し 1002640/1, 焼く 1350600/4, 取り込む 1326720/1, 弱る 1324650/1, 無理 1530970/5 (to work too hard), 急に 2269050/2 (suddenly). Readings: 洗濯物, 急に, そういえば (merged), 三十分 さんじゅっぷん, 手首, 顔色, 年寄り, 材料, お医者さん, 美和, お互い様.
 - Small open point: 夕方 with こんばんは (she is taking the washing in; it is getting dark in mid-March around six). The reviewer may prefer こんにちは.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
