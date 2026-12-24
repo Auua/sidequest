@@ -14,3 +14,8 @@ No Gemini in Build 12: the controller does the language review and records it wi
 - Pins: 応援 sense 2 (cheering), 空 1245280 (から, empty). Readings: 一人 ひとり, 公園中 こうえんじゅう, 通っ→通る とおって, 空 から, 係 かかり, 東門 ひがしもん, 給水所, merged numbers and times.
 - 23 teach words (trimmed from 39).
 - Flag `marathon_next_year` = volunteer | run (not read yet; for later weeks).
+
+## Claude review (2026-12-24)
+
+- `crowd`: 「負けるな。」 → 「負けるな！ あと少しだ！」 (a cheering crowd, not a calm statement); adapted from Tatoeba.
+Set `review: ai-checked`.

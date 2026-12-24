@@ -13,3 +13,7 @@ No Gemini in Build 12: the controller does the language review and records it wi
 - Typed h_how (how does it taste?): taste shows it good and a little sweet. Accept: two grids (うん／わあ／すごい × おいしい・最高・うまい・(まるで)お店(の味)みたい・プロみたい…; '' ／うん × です forms, 味がしみてる, 出てる, お母さんの味（がする）…). Branch: 甘い, ちょっと／少し甘い, 甘め, with おいしいけど／おいしい。でも, and 甘くておいしい → h_sweet (he explains his mother's is sweet), rejoins at eat. Probe with the real dictionary: 49/49 as intended (33 accepts incl. kana, 美味しい, ね／よ endings; 8 to the branch; 8 rejects: まずい, しょっぱい, 辛い, からい, いただきます, はい, ごちそうさま, ありがとう).
 - Pins: しみる 1391120 sense 1 (to soak in), 番 sense 2 (turn; 番 is not taught but in h_watch). 22 teach words (trimmed from 30).
 - Partner speech casual male (俺, だろ, 〜ぞ, いいって, おう).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

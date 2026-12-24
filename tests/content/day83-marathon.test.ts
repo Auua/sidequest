@@ -147,7 +147,7 @@ describe('day83-marathon playthrough', () => {
   it('the target lines: 辞書形＋な, まるで, だけでなく', () => {
     expect(lineOf('coach').text.raw).toContain('止まるな')
     expect(lineOf('coach').text.raw).toContain('歩くな')
-    expect(lineOf('crowd').text.raw).toBe('負けるな。')
+    expect(lineOf('crowd').text.raw).toBe('負けるな！ あと少しだ！')
     expect(lineOf('festival').text.raw).toContain('まるでお祭りのようだ')
     expect(lineOf('y_course').text.raw).toContain('走る人だけでなく、応援する人も')
     expect(lineOf('close').text.raw).toMatch(/だけでなく.*まるで/)

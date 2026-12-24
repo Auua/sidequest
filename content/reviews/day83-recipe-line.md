@@ -13,3 +13,7 @@ No Gemini in Build 12: the controller does the language review and records it wi
 - The day's must-teach grammar is in day83-marathon (all profiles); this quest has no typed node (P).
 - Pins: しみる 1391120 s1, えらい 1155780 s1 (praise), 横 s4 (beside), 字 1315130 s2 (handwriting), コトコト s2 (at a simmer). Readings: 連絡先 merged, 四人分 よにんぶん, 梅酒, 一番, 笑 わら.
 - Teach words: f-m path 15, other path 12 (22 in total).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
