@@ -128,7 +128,7 @@ describe.skipIf(!hasData)('week 16 news', () => {
     expect(text).not.toMatch(/朝の電車を増やす|臨時/u) // day111-day-trip: one direct 各駅停車 in the morning
     expect(all(111, '三連休').every((t) => t.reading === 'さんれんきゅう' && t.dictId === '2660600')).toBe(true)
     expect(word(111, '行楽地')).toMatchObject({ reading: 'こうらくち', dictId: '1631380' })
-    expect(all(111, '月見町').every((t) => t.reading === 'つきみまち')).toBe(true)
+    expect(all(111, '月見町').every((t) => t.reading === 'つきみちょう')).toBe(true)
     expect(word(111, '月見寺')?.reading).toBe('つきみでら')
     expect(word(111, '三日間')?.reading).toBe('みっかかん')
     expect(word(111, '間')).toMatchObject({ reading: 'あいだ', dictId: '1215230', sense: 1 })
