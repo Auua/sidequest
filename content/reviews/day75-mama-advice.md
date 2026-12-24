@@ -13,3 +13,7 @@ No Gemini in Build 11: the controller does the language review and records it wi
 - New small canon: snow flurries at her parents' town today; the PIN reset is done (other profiles).
 - Pins: ちらつく sense 2, 既読, ご両親, 再設定, 固まる sense 1, 付き合う sense 2, ひく → 引く sense 6 (風邪ひかないで), いよいよ sense 2, 相手 sense 2, 迷う sense 2, 無事 sense 2; 生チョコ authored gloss.
 - Probe (real JMdict): work_q 21 (15 accepted incl. digits, kana, 再来週, 大川商事; 6 rejected: 忙しい, うん, wrong date, 取引先 alone…), tell_q 20 (14 accepted incl. あのね、 opener; 6 rejected: 友だち, 違うよ, 彼氏がいない…): all as intended after adding あのね、 and 〜ことになったの. 付きあってる (non-standard okurigana) is not matched; left out.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
