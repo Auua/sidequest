@@ -13,3 +13,9 @@ No Gemini in Build 10 (Anna): the controller does the language review and record
 - 佐藤さん comes with the 回覧板 while it chills; register polite with 〜わね. Her farewell (誰にあげるのかは、聞かないでおくわね) fits all profiles: she is one of the recipients, and in f-m she doesn't know about ハルト.
 - Pins: 本命 1523250 sense 3 (Valentine's chocolate), 元 2219590 sense 2, 足す sense 2, 伝わる sense 4, 刻む sense 1; readings 十四日 じゅうよっか, 間 あいだ (その間に).
 - Probe: sato_q 41 answers, 41/41 as intended (rejected: はい、楽です, 大変です, 作るより買うほうが楽です).
+
+## Claude review (2026-12-24)
+
+- `sato_q`: 「回覧板、持ってきました」 → 「持ってきたわよ」 (佐藤さん speaks plain to her).
+- Shelf-life ruling accepted: today's truffles are 友チョコ handed over Sun 7 Feb (day70-sato-temiyage now shows 佐藤さん getting hers); f-m remakes the 本命 nearer the 14th (week 11).
+Set `review: ai-checked`.

@@ -14,3 +14,7 @@ No Gemini in Build 10 (Anna): the controller does the language review and record
 - Pins: 友チョコ 2534820, 板チョコ 1954440, ココアパウダー 2810440 (merged with hiragana readings, like レジ袋 elsewhere, so the card reading is hiragana); 当たる glossed "to fall on (a day of the week, a date)" (JMdict 1448810 has no such sense); 製菓用, お入り用, 生チョコトリュフ glossed; 棚 1416700.
 - Probe (real JMdict, /tmp/sidequest-day69/probe.mts): ask_left 40 and need 40 answers, 79/80 as intended; the one miss is casual あといくつ残ってる？ to a clerk (left out on purpose: register).
 - Open: the f-m line mentions the department-store chocolate of day 67 only as デパートのチョコもすてきだった; check against day67-chocolate at merge.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

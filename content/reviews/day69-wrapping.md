@@ -13,3 +13,7 @@ No Gemini in Build 10 (Anna): the controller does the language review and record
 - Sets `choco_ribbon` = red | brown (for later Valentine's quests). Prices add up: 220×2+165 = 605; f-m 220×3+165 = 825.
 - f-m close originally used しまっておく; changed to 取っておく so the てしまう in clerk_small doesn't need a conflicting pin.
 - Probe: look_q 44 answers, 44/44 as intended (rejected: はい, 見えます, 小さく／大きく見えます, わあ、かわいい without です is in no list).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
