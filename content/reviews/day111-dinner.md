@@ -13,3 +13,7 @@ No Gemini in Build 16: the controller does the language review and records it wi
 - No typed node (C). Sources: all authored. Moon: full moon 22 Mar 2027, so 20 Mar is "もうすぐ満月".
 - Pins: 打つ 1408810/8 (make noodles), 器 1218880/1, つゆ 1335520/3 (dipping sauce), 立てる 1551530/3 (make a noise), 中日 1425210/3 (day of an equinox); glosses for 品書き, 天ざる, 打ちたて, 咲き具合, やっぱ. Readings: うまっ (base うまい), 七時四十分(の), 中日 ちゅうにち, 陽太くん.
 - New canon: see docs/canon.md "Day 111 dinner" (prices, the 七時四十分 各駅停車 home).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes (月見町 stays つきみちょう; the day-111 news reading was aligned to it). Set `review: ai-checked`.

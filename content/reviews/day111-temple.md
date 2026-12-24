@@ -14,3 +14,7 @@ No Gemini in Build 16: the controller does the language review and records it wi
 - Sources: all authored; the grammar note uses tatoeba:191030, 10970671, 218276 verbatim.
 - Pins: 急 1228560/3 (steep), 合わせる 1284480/3, 柄 1508290/1 (え), 納める 1589090/7 (to offer to a shrine/temple); glosses for 常香炉, 授与所, 縁結び. Readings: 十分 じゅっぷん, 仏様 ほとけさま, 手水舎 ちょうずや, 柄杓, 一束 ひとたば.
 - New canon: see docs/canon.md "Day 111 temple".
+
+## Claude review (2026-12-24)
+
+Read in full; no changes (月見町 stays つきみちょう; the day-111 news reading was aligned to it). Set `review: ai-checked`.

@@ -14,3 +14,7 @@ No Gemini in Build 16: the controller does the language review and records it wi
 - Sources: lady_higan 「暑さ寒さも彼岸まで。」 is tatoeba:147441 verbatim (the おばあさん says the proverb); the rest authored. The grammar note uses tatoeba:900042, 179074, 121505 verbatim.
 - Pins: 下り 1184370/1 (down-train), 快速 1200080/2 (rapid train), 通う 1432850/2; gloss for すげえ. Readings: 月見町 つきみちょう (my choice; the news is written in parallel), 月見寺 つきみでら, さくら台, 月見町着 ちゃく (merged, else 着 read ぎ), the clock times (merged), 陽太くん, LINE.
 - New canon: see docs/canon.md "Day 111 day trip" (the timetable, the おばあさん and her そば屋, 母's お守り errand).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes (月見町 stays つきみちょう; the day-111 news reading was aligned to it). Set `review: ai-checked`.
