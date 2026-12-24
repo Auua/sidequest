@@ -14,3 +14,8 @@ No Gemini in Build 11: the controller does the language review and records it wi
 - Pins: 張り切る 1427870, 付き合う sense 3 (go along with); readings 真似 まね, ばっちり merged.
 - Probe: work_q 41 (20 → h_work_ok, 12 → h_work_plain, 9 wrong incl. いらっしゃいます), help_q 35 (25 right incl. 頂けない, お皿を運びましょうか; 10 wrong incl. 手伝ってください, お手伝いしてください), bye_q 32 (20 right incl. 参ります, お邪魔します; 3 → h_bye_plain; 9 wrong incl. また行きます, またいらっしゃいます, お邪魔しました). 108/108 after adding 片付けを手伝わせていただけませんか, はい、ぜひ and the また来ます branch.
 - validate warnings kept: ハルト, せる.
+
+## Claude review (2026-12-24)
+
+- `worry` option 2: 「彼のご両親は初めてだから」 → 「ハルトのご両親に会うのは初めてだから」 (she is talking to ハルト himself).
+Set `review: ai-checked`.

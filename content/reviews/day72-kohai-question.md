@@ -14,3 +14,7 @@ No Gemini in Build 11: the controller does the language review and records it wi
 - Pins: 一覧 sense 2, 存じる sense 2 (think); readings ノートパソコン, 尊敬語, 謙譲語 merged.
 - No probe (no input node).
 - validate warnings kept: 二月九日, 三十分後 (merged), お送り, 青葉システム, 歩ける／書ける in hints.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`. Accepted: the 地元の名店 corner in the デパート (one place for all three gifts); in non-f-m the gift is reserved and collected Tue 23 Feb; 鈴木さん also goes on 24 Feb.

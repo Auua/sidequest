@@ -14,3 +14,7 @@ No Gemini in Build 11: the controller does the language review and records it wi
 - Etiquette: the 一万円 桐箱 assortment (too expensive makes the other side feel obliged; hedged), echoing 佐藤さん (size_again quotes her).
 - Probe: when_q f-m 30 (20 right incl. 13日, 2月13日, 週末, 持って行きます; 10 wrong), f-f 26 (16 right incl. 再来週の水曜日; 10 wrong), noshi_q 35 (18 right incl. ご挨拶 kana-prefix and それでお願いします; 7 お任せ branch; 10 wrong incl. 御礼, 寿, 御祝, bare はい). 持って行きます needed explicit cores (kanji 行く after て is not credited from いく).
 - validate warnings kept: 六時半, 六個入り／十二個入り, おかけ／お受け取り／お待ち (お＋stem), 書き, 青葉システム, ハルト.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`. Accepted: the 地元の名店 corner in the デパート (one place for all three gifts); in non-f-m the gift is reserved and collected Tue 23 Feb; 鈴木さん also goes on 24 Feb.

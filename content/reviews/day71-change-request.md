@@ -13,3 +13,7 @@ No Gemini in Build 11: the controller does the language review and records it wi
 - Pins: 一覧 sense 2, 助かる sense 3; readings 行 ぎょう (noun only), 一行 いちぎょう, 者 もの, 当日 とうじつ, merged dates and times.
 - Probe (real JMdict, /tmp/sidequest-w11c): report_q 40 (27 right incl. digits, kana, the cancel mark alone, って言っていました; 13 wrong incl. 一時間ごと, 二十分ごと, 三十分です), callback 40 (26 right incl. はい／お世話になっております openers; 14 wrong). 80/80 after adding って言っていました, 当日キャンセルの印をつけてほしいとのことです and the はい／お世話になっております prefixes.
 - validate warnings kept: merged dates/times, お＋stem forms, せる, N in hint notes (as earlier quests).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`. Accepted: the 地元の名店 corner in the デパート (one place for all three gifts); in non-f-m the gift is reserved and collected Tue 23 Feb; 鈴木さん also goes on 24 Feb.
