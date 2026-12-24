@@ -14,3 +14,7 @@ No Gemini in Build 17: the controller does the language review and records it wi
 - Typed: late_q (中村さん: 何かあったの？): 鈴木さんが桜を見たり写真を撮ったりしていたんです and the family (桜が咲いていたんです, 写真を撮っていました, お花見をしていました, 桜を見ながら来ました…). The road works are also true, so 工事で遠回りなんです／迂回路を通ってきました… branch to nakamura_detour (she knows they leave five minutes early; 鈴木さん owns up), then rejoin. Rejected: bare すみません (no reason), 寝坊しました, 電車が遅れました, bare 桜. Probe (real JMdict): 42 answers incl. 11 wrong ones; three misses on the first run (桜を見たりしていました, 桜が咲いたんです, 写真撮ってました) were added; now 42/42.
 - Pins/readings: 平年 sense 2 (average year, not "non-leap year"); 見ごろ 1259590; 標本木 authored gloss (not in JMdict); 端 はし, 一本 いっぽん, 五分 ごふん; 八時五分発 (kuromoji fuses 分の, so the train is 八時五分発の電車 to keep the merged reading).
 - validate warnings kept: 標本木 (gloss), merged times (八時四十五分, 八時五十五分, 四月二日), potentials 歩ける／通れる in hints and accepts, カシャ (onomatopoeia), the station slot without away.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

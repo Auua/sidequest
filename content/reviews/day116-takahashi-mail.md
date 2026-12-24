@@ -15,3 +15,7 @@ No Gemini in Build 17: the controller does the language review and records it wi
 - Typed: chat_q (a chat message to 中村さん): 高橋さんが四月一日の朝九時に来るそうです and family: subject ±(は／が／、／中村さん、…), time (四月一日／一日, ±朝, 午前), verb (来ます, 来るそうです, 来るということです, 来るとのことです, 来られます, いらっしゃいます, 出社します, 来るって, 来るらしいです, + 席の準備をお願いします). Without the time, a wrong time or a wrong date is rejected. Probe (real JMdict): 42 answers incl. 12 wrong ones; seven misses on the first run (高橋さん、…, 中村さん、…, 午前九時, 四月一日朝九時, らしいです, 四月一日、朝九時) were added; now 42/42.
 - Pins/readings: くだける sense 3 (become less formal), 件名 sense 2 (mail subject), 承知 sense 2, 代表／担当／丁寧 sense 1; 一通 いっつう, 一行 いちぎょう, 十分 じゅっぷん, 二か月 にかげつ, dates merged.
 - validate warnings kept: merged dates and 八年間／二か月, せる (聞かせて), potentials 書ける／通れる, お待ち (keigo split), V (a grammar note in hints), CC.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

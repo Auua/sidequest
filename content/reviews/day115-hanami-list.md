@@ -13,3 +13,7 @@ No Gemini in Build 17: the controller does the language review and records it wi
 - Etiquette: taking 部長's offer as the cue for the dearest beer → thanks_slip (部長: ほどほどに頼むよ) → thanks_again.
 - Pins/readings: 差し入れ sense 3, 甘える sense 2, 回す sense 4 (turn to a use), 格好 sense 2, 細かい sense 1, おつまみ 1694810, ほどほど 1011680, 紙コップ 2800300; 会費 authored gloss as in day109; merged メモ帳, 紙コップ, 一番上／一番下, 一人／二人, 何でも, 何て.
 - validate warnings kept: merged 四月二日／二千円, 会費 (gloss), the potential 買える in an option, "N" in two grammar notes of hints.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.
