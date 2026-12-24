@@ -12,3 +12,7 @@ No Gemini in Build 10 (Anna): the controller does the language review and record
 - Reads `temiyage` through a branch chain (wagashi → t_wagashi, fruit → t_fruit, local → t_local, unset → t_none, which does not name the gift).
 - Pins: めちゃくちゃ sense 4 (really), なかなか sense 2 (not readily), 眠れる sense 2, 過ぎる sense 2 (time passes), スタンプ sense 2; readings 笑 わら, 一回 いっかい. お風呂 is taught as 風呂 (kuromoji splits お＋風呂).
 - No probe needed (no input node).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

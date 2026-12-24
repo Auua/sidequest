@@ -13,3 +13,7 @@ No Gemini in Build 10 (Anna): the controller does the language review and record
 - Flag `temiyage` = wagashi (デパートの和菓子屋さんのどら焼き) | fruit (果物屋さんのゼリー) | local (駅前のパン屋さんの焼き菓子); every path sets one. All three keep (fits 佐藤さん's 日持ち advice) and suit both an office and a home.
 - No typed node (the plan's row is C). Pins: 渡す sense 3 (hand over), さっぱり sense 7 (light food), 難しい sense 4 (難しい顔, glum); merged readings どら焼き, 取引先, 気を遣う, 一回 いっかい.
 - No probe needed (no input node).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

@@ -13,3 +13,7 @@ No Gemini in Build 10 (Anna): the controller does the language review and record
 - temi_q accepts ちゃいけない／てはいけない／ちゃだめ／じゃだめ／わけにはいかない and "I'll bring something" (何か持っていかないと, 手土産は持っていく, 持って行く spellings, 持ってかないと) with the prefixes いや、／ううん、／だめだよ、／初めてなのに／初めて会うのに／初めて会うんだから. Agreeing to go empty-handed is in no list (the prompt says she won't).
 - Readings: 行っ pinned to 行く (kana いっちゃいけない otherwise failed: read as 行う); 笑 わら, 一回 いっかい, 昼ごはん and 気にし (→ 気にする) merged. Pins: 張り切る, 楽しみ sense 2, 固い sense 7 (formal, stiff), ちゃんと sense 2.
 - Probe (real JMdict, /tmp/sidequest-day70-visit-plan/probe.mts): temi_q 31 natural answers and 10 wrong ones; 41/41 as intended after the fixes above.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
