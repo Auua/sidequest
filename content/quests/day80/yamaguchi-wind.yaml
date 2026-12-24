@@ -1,0 +1,318 @@
+# Day 80, 夕方 at home (Wednesday 17 February 2027, 春一番; all profiles; C). Story ruling 4: the wind has blown 山口さん's
+#   laundry and a small plant pot off her balcony; the player, back from work, helps her pick it up.
+# Canon before today: 山口さん lives on the floor below (day 21: the balcony; days 3, 14, 20, 42, 49), female, polite
+#   です／ます with a friendly tone (day 49). This morning (day80-lost-property) the wind took the player's scarf at the
+#   station; it was handed in and found. Week-12 news for today: 春一番, strong warm south wind; take in the laundry.
+# Flow: open (laundry by the bicycle park; 山口さん picking it up) → yama_hi (洗濯物が風に飛ばされた: thing passive
+#   review) → yama_why (干したまま出かけた; スリッパのまま) → help_q (typed: 手伝いましょうか; 大丈夫ですか branches to
+#   yama_ok) → pick → yama_pot (植木鉢も落とされた; 置いたままだった) → yama_sock (片方、見つからないまま) → find
+#   (in a bicycle basket) → sock_q (typed: ありました！) → yama_found → mess (choice; etiquette: leaving the spilt soil
+#   on the shared path for the management company → mess_again with the two remaining) → sweep → yama_thanks → own
+#   (choice, both fine; one mentions this morning's scarf) → yama_tea → tea_reply (choice, both fine; yamaguchi +1) →
+#   close (窓を開けたまま出かけなくてよかった) → done.
+# Grammar:
+#   g-mama (new; vault "～まま・～のまま (muuttumaton tila)"): yama_why (干したまま, スリッパのまま), yama_pot (置いた
+#     まま), yama_sock (見つからないまま), mess (こぼれたまま), close (開けたまま).
+#   Review: g-ukemi-mono (yama_hi 洗濯物が風に飛ばされた; yama_pot 植木鉢も落とされた), g-atta (find → sock_q).
+# Registers: 山口さん polite です／ます, warm, a little flustered; the player polite.
+# Etiquette point: the path and bicycle park are shared; residents usually clean up a mess they (or the wind) made
+#   rather than leave it for the management company (hedged).
+# Reads: none. Flags set: none. Relationships: yamaguchi +1 on tea_reply.
+# New canon (docs/canon.md "Day 80 yamaguchi wind"): 山口さん hung her washing out and went out; the wind blew it into
+#   the bicycle park; she ran down in her slippers. A small pot from beside her balcony rail fell into the shrubbery
+#   (the flower, not broken). One sock was in a bicycle basket. 山口さん suggested tea some time as thanks.
+# Typed answers in full forms (the engine strips fillers such as あ、 and a final ね／よ).
+id: day80-yamaguchi-wind
+title: 夕方・山口さんの洗濯物
+review: unreviewed
+start: open
+readings:
+  七時: しちじ
+  駐輪場: ちゅうりんじょう
+  植木鉢: うえきばち
+  植え込み: うえこみ
+  手すり: てすり
+  片方: かたほう
+  天気予報: てんきよほう
+  一つ: ひとつ
+  二人: ふたり
+  洗濯物: せんたくもの
+  風: かぜ
+  土: つち
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  かご: 1590200                      # 自転車のかご: "basket"
+  片方: { id: 1511810, sense: 2 }    # 靴下が片方: "one (of a pair)"
+  干す: { id: 1603510, sense: 1 }    # 洗濯物を干す: "to air, to dry"
+  こぼれる: { id: 1557650, sense: 1 }  # 土がこぼれる: "to spill"
+  倒れる: { id: 1445790, sense: 1 }  # 植木鉢が倒れる: "to fall over"
+  折れる: { id: 1385920, sense: 1 }  # 花が折れる: "to break, to snap"
+  土: { id: 1445270, sense: 1 }      # 植木鉢の土: "soil" (not ど, Saturday)
+  助かる: { id: 1344380, sense: 3 }  # 手伝ってもらえると助かる: "to be helped, to be saved trouble"
+nodes:
+  open:
+    type: line
+    text: 七時前。風は、まだ強い。グリーンハイツの前まで来ると、駐輪場のあたりに、タオルやシャツが落ちていた。だれかが、しゃがんで拾っている。……山口さんだ。
+    source: authored
+    hints:
+      ja: アパートに帰ってきました。自転車を置く場所に、服が落ちています。山口さんが拾っています。
+      note: 「駐輪場」＝自転車を置く場所。「しゃがむ」＝ひざを曲げて、低くなる。「拾う」＝下に落ちている物を取る。
+      en: Just before seven. The wind is still strong. As I reach Green Heights, there are towels and shirts lying around the bicycle park. Someone is crouching, picking them up. ...It's Yamaguchi-san.
+    teach: { words: [駐輪場, 拾う] }
+    next: yama_hi
+
+  yama_hi:
+    type: line
+    speaker: yamaguchi
+    text: あ、{player}さん、お帰りなさい。見てください、これ……。うちの洗濯物が、みんな風に飛ばされちゃったんです。
+    source: authored
+    hints:
+      ja: 山口さんの洗濯物が、強い風で、外に飛んでいってしまいました。
+      note: 「洗濯物」＝洗った服やタオル。「風に飛ばされる」＝風が物を飛ばす（物が主語の受け身）。「〜ちゃった」＝「〜てしまった」。
+      en: Oh, welcome back, {player}-san. Look at this... The wind's blown all my washing away.
+    teach: { words: [洗濯物], grammar: [g-ukemi-mono] }
+    next: yama_why
+
+  yama_why:
+    type: line
+    speaker: yamaguchi
+    text: 朝、洗濯物を干したまま出かけちゃって。春一番が来るって、天気予報で言ってたのに……。窓から見えたので、スリッパのまま飛び出してきちゃいました。
+    source: authored
+    hints:
+      ja: 山口さんは、洗濯物を外に出して、そのまま出かけました。帰って、窓から見て、急いで外に出てきました。
+      note: 「干したまま」＝干して、中に入れないで。「スリッパのまま」＝スリッパをはきかえないで。「天気予報」＝明日や今日の天気を知らせること。「飛び出す」＝急いで外に出る。
+      en: I hung my washing out this morning and went out and left it. The forecast said the first spring gale was coming, too... I saw it from the window and ran out in my slippers.
+    teach: { words: [干す, 天気予報, スリッパ, 飛び出す], grammar: [g-mama] }
+    next: help_q
+
+  # Offering help: 手伝いましょうか／手伝います／お手伝いします／一緒に拾いましょう and close forms. 大丈夫ですか is a
+  # natural first reply too: it branches to yama_ok, where 山口さん says help would be welcome. Rejected: a bare はい,
+  # 大変ですね alone (sympathy without the offer), casual 手伝おうか to a neighbour she speaks politely with.
+  help_q:
+    type: input
+    text: 山口さんを手伝おう。
+    source: authored
+    hints:
+      ja: 「手伝いましょうか」
+      note: 「手伝う」＝人の仕事を一緒にして、助ける。「〜ましょうか」＝相手のために何かをする、と言う時の形。
+      en: I'll help Yamaguchi-san.
+    accept:
+      - prefix: ['', 私も, 何か, 大丈夫ですか。, 大変でしたね。, 大変ですね。, 山口さん、]
+        core: [手伝いましょうか, 手伝います, 手伝いましょう, お手伝いしましょうか, お手伝いします, 手伝わせてください, お手伝いさせてください]
+      - prefix: ['', 大丈夫ですか。, 大変でしたね。, 大変ですね。, 私も]
+        core: [一緒に拾いましょう, 一緒に拾います, 拾うのを手伝います, 拾いましょうか, 拾います, 私も拾います]
+    next: pick
+    branches:
+      - accept: [大丈夫ですか, 大丈夫でしたか, 山口さん、大丈夫ですか, 大丈夫ですか、山口さん]
+        next: yama_ok
+
+  yama_ok:
+    type: line
+    speaker: yamaguchi
+    text: ええ、なんとか……。あ、でも、もし時間があったら、手伝ってもらえると助かります。
+    source: authored
+    hints:
+      ja: 山口さんは大丈夫だと言いましたが、手伝ってもらいたいようです。
+      note: 「なんとか」＝大変だけれど、どうにか。「助かる」＝手伝ってもらって、ありがたい。
+      en: Yes, I'm managing... Oh, but if you've got a moment, a hand would be a real help.
+    teach: { words: [助かる] }
+    next: pick
+
+  pick:
+    type: line
+    text: 二人で、タオルやシャツを拾い集めた。駐輪場の横の植え込みには、小さな植木鉢が倒れていて、土がこぼれている。
+    source: authored
+    hints:
+      ja: 山口さんと一緒に、洗濯物を拾いました。木の間に、花の入った小さい入れ物が倒れています。
+      note: 「植え込み」＝木や花を植えてあるところ。「植木鉢」＝花や木を植える入れ物。「倒れる」＝立っていた物が横になる。「こぼれる」＝中の物が外に出てしまう。
+      en: Together we gather up the towels and shirts. In the shrubbery beside the bicycle park, a small plant pot has toppled over and the soil has spilled out.
+    teach: { words: [植え込み, 植木鉢, 倒れる, 土, こぼれる] }
+    next: yama_pot
+
+  yama_pot:
+    type: line
+    speaker: yamaguchi
+    text: あら、植木鉢まで！ ベランダの手すりのそばに置いたままだったんです。あれも風に落とされたのね。……よかった、花は折れていないみたい。
+    source: authored
+    hints:
+      ja: 山口さんの花も、ベランダから落ちていました。でも、花は大丈夫でした。
+      note: 「手すり」＝ベランダや階段で、手でつかむところ。「置いたまま」＝置いて、中に入れないで。「落とされた」＝風が落とした（受け身）。「折れる」＝細い物が二つになる。
+      en: Oh, the plant pot too! I'd left it by the balcony rail. The wind must have knocked that off as well. ...Thank goodness, the flower doesn't look broken.
+    teach: { words: [手すり, 折れる], grammar: [g-mama, g-ukemi-mono] }
+    next: yama_sock
+
+  yama_sock:
+    type: line
+    speaker: yamaguchi
+    text: でも、靴下が片方、見つからないままなんです。どこまで飛んでいっちゃったのかしら。
+    source: authored
+    hints:
+      ja: 靴下が一つだけ、まだ見つかりません。
+      note: 「片方」＝二つで一組の物の、一つ。「見つからないまま」＝まだ見つからない状態が続いている。「〜かしら」＝「〜かな」（女性の話し言葉）。
+      en: But one sock still hasn't turned up. I wonder how far it blew.
+    teach: { words: [靴下, 片方], grammar: [g-mama] }
+    next: find
+
+  find:
+    type: line
+    text: 周りを見ると、だれかの自転車のかごの中に、白い靴下が一つ入っていた。
+    source: authored
+    hints:
+      ja: 自転車の前の、物を入れるところに、靴下がありました。山口さんに教えましょう。
+      note: 「かご」＝物を入れる入れ物。自転車の前についている。「周り」＝近くのところ。
+      en: Looking around, I spot a white sock sitting in someone's bicycle basket.
+    teach: { words: [かご] }
+    next: sock_q
+
+  # The find: ありました（よ）, ここにありました, 自転車のかごにありました, 見つかりました, also the plain cry あった;
+  # with or without 山口さん or 靴下 in front. Rejected: ありません, いました (people and animals), a bare はい.
+  sock_q:
+    type: input
+    text: 見つけた！ 山口さんに知らせよう。
+    source: authored
+    hints:
+      ja: 「山口さん、ありましたよ！」
+      note: 「ありました」＝見つけた時の言葉（「あった！」のていねいな形）。
+      en: Found it! I'll tell Yamaguchi-san.
+    accept:
+      - prefix: ['', 山口さん、, 靴下、, 山口さん、靴下, 山口さん、靴下が, 靴下が]
+        core: [ありました, ここにありました, 自転車のかごにありました, 自転車のかごの中にありました, 見つかりました, ありました、ここです, かごの中にありました, かごにありました]
+      - prefix: ['', 山口さん、, 靴下、]
+        core: [あった, あった、あった, ここにあった, ありました、ありました, 自転車のかごに入っていました, ありました。自転車のかごの中です, ありました。かごの中です]
+      - ありましたよ、山口さん
+      - ありました、山口さん
+    next: yama_found
+
+  yama_found:
+    type: line
+    speaker: yamaguchi
+    text: わあ、ありがとう！ 自転車のかごの中に？ 風って、すごいですね。
+    source: authored
+    hints:
+      ja: 山口さんは靴下が見つかって、喜んでいます。風の強さにびっくりしています。
+      note: 「すごい」＝とても強い・びっくりするほど。
+      en: Oh, thank you! In a bicycle basket? The wind's really something, isn't it?
+    next: mess
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  mess:
+    type: choice
+    text: 通路に、植木鉢の土がこぼれたままだ。どうしよう？
+    source: authored
+    hints:
+      ja: みんなが通る道に、土が落ちています。どうするか選びましょう。
+      note: 「通路」＝人が通る道。「こぼれたまま」＝こぼれて、そのまま。「ちりとり」＝ほうきで集めたごみを入れる道具。
+      en: The soil from the pot is still spilt across the path. What should I do?
+    teach: { words: [通路], grammar: [g-mama] }
+    options:
+      - text: 部屋から、ほうきとちりとりを持ってくる。
+        en: Fetch a broom and dustpan from my flat.
+        next: sweep
+      - text: 山口さんと手で集めて、植木鉢に戻す。
+        en: Gather it up by hand with Yamaguchi-san and put it back in the pot.
+        next: sweep
+      - text: 管理会社が掃除するだろうから、そのままにしておく。
+        en: The management company will probably clean it, so leave it as it is.
+        next: mess_again
+        etiquette:
+          ja: アパートの通路や駐輪場は、住んでいる人みんなが使う場所です。自分たちのところから出たよごれは、風のせいでも、できるだけ自分たちで片付ける人が多いです。管理会社の掃除は決まった日だけのことが多いので、そのままにすると、ほかの人が困るかもしれません。
+          en: The path and the bicycle park are shared by everyone in the building. Most residents tidy up mess that came from their own place, even when the wind caused it. The management company often cleans only on set days, so leaving it may bother the other residents.
+
+  mess_again:
+    type: choice
+    text: ……いや、みんなが通る場所だ。今、片付けよう。
+    source: authored
+    hints:
+      ja: ほかの人も通る道です。自分たちで片付けましょう。
+      note: 「片付ける」＝散らかった物を、きれいにする。
+      en: "...No, everyone uses this path. Let's clear it up now."
+    options:
+      - text: 部屋から、ほうきとちりとりを持ってくる。
+        en: Fetch a broom and dustpan from my flat.
+        next: sweep
+      - text: 山口さんと手で集めて、植木鉢に戻す。
+        en: Gather it up by hand with Yamaguchi-san and put it back in the pot.
+        next: sweep
+
+  sweep:
+    type: line
+    text: 土を集めて植木鉢に戻し、残りはほうきで掃いた。通路は、すっかりきれいになった。
+    source: authored
+    hints:
+      ja: 土を全部集めて、道をきれいにしました。
+      note: 「掃く」＝ほうきでごみを集める。「すっかり」＝全部、完全に。
+      en: We put the soil back in the pot and swept up the rest. The path is completely clean again.
+    teach: { words: [ほうき, 掃く] }
+    next: yama_thanks
+
+  yama_thanks:
+    type: line
+    speaker: yamaguchi
+    text: 本当に助かりました。お仕事の帰りで疲れているのに、ごめんなさいね。{player}さんのところは、大丈夫でした？
+    source: authored
+    hints:
+      ja: 山口さんがお礼を言っています。そして、自分の部屋は大丈夫だったか聞いています。
+      note: 「助かる」＝手伝ってもらって、ありがたい。「〜のに」＝〜なのに（相手に悪いと思う気持ち）。
+      en: You've been a real help. And you're tired, just back from work. Sorry about this. Was everything all right at your place?
+    teach: { words: [助かる] }
+    next: own
+
+  own:
+    type: choice
+    text: 山口さんに答えよう。
+    source: authored
+    hints:
+      ja: 自分の部屋のことを話しましょう。
+      note: 「部屋干し」＝洗濯物を部屋の中に干すこと。「届けてもらう」＝見つけた人が、持っていってくれる。
+      en: I'll answer her.
+    options:
+      - text: はい。今朝ニュースを見たので、洗濯物は部屋の中に干してきました。
+        en: Yes. I saw the news this morning, so I hung my washing up indoors.
+        next: yama_tea
+      - text: うちは大丈夫でした。でも今朝、駅でマフラーを飛ばされちゃって……。届けてくれた人がいて、見つかったんです。
+        en: We were fine. But this morning the wind took my scarf at the station... Someone handed it in, and I got it back.
+        next: yama_tea
+
+  yama_tea:
+    type: line
+    speaker: yamaguchi
+    text: 今日は、本当にすごい風ですね。私も、これからは天気予報をちゃんと見ます。……今度、お礼にお茶でもいかがですか？
+    source: authored
+    hints:
+      ja: 山口さんは、今日の風にびっくりしています。お礼に、お茶に呼びたいと言っています。
+      note: 「ちゃんと」＝きちんと。「お礼に」＝ありがとうの気持ちで。「〜でもいかがですか」＝〜はどうですか（ていねいなさそい）。
+      en: It really is some wind today. From now on I'll check the forecast properly. ...Would you come round for tea some time, as a thank-you?
+    teach: { words: [お礼] }
+    next: tea_reply
+
+  tea_reply:
+    type: choice
+    text: 山口さんに返事をしよう。
+    source: authored
+    hints:
+      ja: お茶にさそわれました。返事をしましょう。
+      note: 「お互い様」＝困った時に助け合うのは、どちらも同じ、という気持ち。「ぜひ」＝本当にそうしたい。
+      en: I'll answer Yamaguchi-san.
+    options:
+      - text: ありがとうございます。ぜひ、お邪魔させてください。
+        en: Thank you. I'd love to come round.
+        next: close
+        effects: { relationships: { yamaguchi: 1 } }
+      - text: いえいえ、お互い様ですから。でも、お茶はうれしいです。
+        en: Oh, not at all, we all help each other. But tea would be lovely.
+        next: close
+        effects: { relationships: { yamaguchi: 1 } }
+
+  close:
+    type: line
+    text: 部屋に戻って、ベランダの窓を見た。ちゃんと閉まっている。窓を開けたまま出かけなくて、よかった。外では、まだ強い風が吹いている。
+    source: authored
+    hints:
+      ja: 自分の部屋の窓は閉まっていました。安心しました。外は、まだ風が強いです。
+      note: 「開けたまま」＝開けて、閉めないで。「ちゃんと」＝きちんと。
+      en: Back in my flat, I check the balcony window. It's firmly shut. Good thing I didn't go out and leave it open. Outside, the strong wind is still blowing.
+    teach: { grammar: [g-mama] }
+    next: done
+
+  done:
+    type: end
