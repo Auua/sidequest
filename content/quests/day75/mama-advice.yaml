@@ -1,0 +1,484 @@
+# Day 75, 夜 at home (Friday 12 February 2027; all profiles; P). Presentation phone: the family group LINE (母 `mama`,
+#   父 `chichi`), as in day56-home. Story ruling 5: f-m: the night before the visit to ハルト's parents, while the real
+#   生チョコ sets in the fridge, she finally tells 母 about ハルト (the family has not been told: 母 teased about the two
+#   pairs of skis on day 56 and again on day 62); 母 is delighted, 父 is quiet, then writes a short 「よかったな」. Other
+#   profiles: 母 asks about work and gives advice for the client visit on Wed 24 Feb (大川商事 with 部長), 父 too.
+# Canon before today: day75-leave-early (f-m: she left at 五時 to make the 生チョコ; others: city hall before 五時十五分 for
+#   the マイナンバーカード PIN), day 56 and 62 (母's teasing: 誰と行ったの？; she said 今度ちゃんと話す or 友だち),
+#   day 65 (父 checks the weather; 父 writes stiff です／ます in the chat and sends stickers), day 70 (the visit: Sat 13
+#   Feb, lunch at his parents' home, 十一時 at いつもの改札). Week-11 news: 寒の戻り today; Saturday dry and cold.
+# Flow: home → mama_hi (寒の戻り; snow flurries at home) → reply (choice, both fine; the f-m variant's options open the
+#   talk and lead to mama_what, the others' to mama_work).
+#   Others: mama_work → work_q (typed: 二十四日に部長と取引先に行く) → mama_advice (心配することはない) → nervous (choice,
+#   both fine) → papa_advice (急ぐことはありません。ゆっくり話すといい) → card (choice; etiquette: sliding the business
+#   card across the table → card_again with the two remaining) → papa_card_ok → mama_luck (うまくいくといいね) → close.
+#   f-m: mama_what (スキーの写真の？) → tell_q (typed: お付き合いしている人がいる) → mama_yatta → about_him (choice, both
+#   fine) → visit → mama_wow (心配することはない) → mama_rush (急ぐことはない) → greet (choice; etiquette: 「ハルトの彼女
+#   です！」 → greet_again with the two remaining) → mama_greet_ok (うまくいくといいね) → papa_silent → papa_yokatta →
+#   mama_laugh → papa_reply (choice, both fine) → close → done.
+# Grammar:
+#   g-koto-wa-nai (new; vault "Vことはない (ei tarvitse)"): others mama_advice (心配することはない), papa_advice (急ぐこと
+#     はありません); f-m mama_wow (心配することはない), mama_rush (急ぐことはない). Taught on both paths (ruling 8).
+#   Review: g-to-ii-tara-ii (others papa_advice ゆっくり話すといい (advice), mama_luck; f-m mama_greet_ok うまくいくといいね).
+# Speech: 母 casual (〜わよ, 〜のよ); 父 stiff です／ます as always, except f-m papa_yokatta (a short casual よかったな,
+#   which is the point); the player casual to family.
+# Etiquette points: others: a business card is usually handed over with both hands, facing the receiver, not slid across
+#   the table (hedged); f-m: at a first meeting with a partner's parents, introducing yourself politely by your own name
+#   rather than only "I'm Haruto's girlfriend!" (hedged: some families are relaxed).
+# Reads: none (profile variants only). Flags set: none.
+# New canon (docs/canon.md "Day 75 mama advice"): others: the PIN reset at city hall is done; 母 knows about the client
+#   visit on the 24th. f-m: **the family now knows about ハルト** and the visit tomorrow; 母 had suspected since the ski
+#   photos; 父 wrote 「よかったな」 after a long silence (母: he sat in front of his phone thinking what to write); she
+#   promised to introduce him properly sometime, or thanked 父 (not tracked). The 生チョコ set by about 十時.
+# Typed answers in full forms (casual to family; the engine strips fillers and a final ね／よ／だよ).
+# validate warnings kept: the other path's nodes are unreachable per profile (mama_work…mama_luck in f-m; mama_what…
+#   papa_reply in the others), as in day68-tanaka-tips: reply's f-m variant options route the f-m path; LINE (reading
+#   pinned); 既 (from 既読 in a hint); per-profile pins (生チョコ, 固まる, いよいよ f-m only; 再設定, 無事, ひく others only).
+id: day75-mama-advice
+title: 夜・家族のLINE
+review: ai-checked
+presentation: phone
+start: home
+readings:
+  LINE: らいん          # as in day56-home
+  九時: くじ
+  十時: じゅうじ
+  寒の戻り: かんのもどり
+  二十四日: にじゅうよっか
+  十二日: じゅうににち
+  市役所: しやくしょ
+  二階: にかい
+  暗証番号: あんしょうばんごう
+  再設定: さいせってい
+  生チョコ: なまちょこ
+  笑: わら              # （笑） in chat is read わら
+  既読: きどく
+  ご両親: ごりょうしん
+  何て: なんて
+  名刺入れ: めいしいれ
+  気が早い: きがはやい
+  取引先: とりひきさき
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  ちらつく: { id: 1632110, sense: 2 }  # 雪がちらつく: "to fall lightly (snow)"
+  既読: 2056830                      # as in day56-home
+  ご両親: 1878110                    # "(someone else's) parents"
+  再設定: 2357490                    # "reset (a password)"
+  生チョコ: { gloss: "nama choco: soft ganache chocolate (chocolate and fresh cream)" }   # JMdict 2738300 mentions liquor
+  固まる: { id: 1266550, sense: 1 }  # 生チョコが固まる: "to harden, to set"
+  付き合う: { id: 1597790, sense: 2 }  # "to date, to go out with"
+  いよいよ: { id: 1587670, sense: 2 }  # 明日は、いよいよだ: "at last"
+  相手: { id: 1401000, sense: 2 }    # 相手の話: "the other party"
+  迷う: { id: 1532710, sense: 2 }    # 少し迷ってから: "to hesitate"
+  無事: { id: 1530030, sense: 2 }    # 無事に終わった: "without incident"
+  ひく: { id: 1169250, sense: 6 }    # 風邪ひかないで: "to catch (a cold)" (AUTHORING pin)
+nodes:
+  home:
+    type: line
+    text: 夜九時。市役所の二階で、暗証番号の再設定は無事に終わった。家族のグループLINEを開くと、母からメッセージが来ていた。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: 夜九時。冷蔵庫の中で、生チョコを冷やしている。固まるまで、あと一時間。家族のグループLINEを開くと、母からメッセージが来ていた。
+        hints:
+          ja: 作ったチョコを、冷蔵庫に入れています。待っている間に、家族のLINEを見ました。
+          note: 「冷やす」＝冷たくする。「固まる」＝やわらかいものが、かたくなる。「〜まで、あと〜」＝その時まで、残りの時間。
+          en: Nine at night. The ganache chocolates are chilling in the fridge. One more hour until they set. When I open the family group chat, there's a message from Mum.
+        teach: { words: [冷やす, 固まる] }
+    hints:
+      ja: 市役所で、カードの番号を新しくできました。家族のLINEに、母からメッセージがあります。
+      note: 「再設定」＝もう一度決め直すこと。「無事に」＝問題なく。「グループ」＝何人かの集まり。
+      en: Nine at night. At city hall, on the second floor, my PIN reset went without a hitch. When I open the family group chat, there's a message from Mum.
+    teach: { words: [再設定, 無事] }
+    next: mama_hi
+
+  mama_hi:
+    type: line
+    speaker: mama
+    text: 今日は寒の戻りだって。こっちは、昼間に雪がちらついたよ。そっちは寒くない？
+    source: authored
+    hints:
+      ja: 今日はまた寒くなりました。母のところでは、少し雪が降りました。
+      note: 「寒の戻り」＝春の近くに、また冬のように寒くなること。「ちらつく」＝雪が少しだけ降る。「〜だって」＝〜そうだ（人から聞いたこと）。
+      en: They say winter's come back today. Here, a few snowflakes fell in the afternoon. Isn't it cold where you are?
+    teach: { words: [寒の戻り, ちらつく] }
+    next: reply
+
+  # Both options are fine. Their next differs by profile: f-m opens the talk about ハルト (mama_what), the others answer
+  # and 母 asks about work (mama_work).
+  reply:
+    type: choice
+    text: 何て返そう？
+    source: authored
+    hints:
+      ja: 母に返事をしましょう。
+      note: 「風邪をひく」＝体の具合が悪くなって、せきや熱が出る。
+      en: What should I reply?
+    options:
+      - text: 寒かったよ。でも、元気！
+        en: It was cold. But I'm fine!
+        next: mama_work
+      - text: 風が冷たかった。お母さんたちも、風邪ひかないでね。
+        en: The wind was cold. Don't you two catch a cold, either.
+        next: mama_work
+    variants:
+      - when: { player: female, partner: male }
+        hints:
+          ja: 母に返事をしましょう。今夜は、大事なことを話したいです。
+          note: 「話がある」＝話したい大事なことがある。「あのね」＝話を始める時の言葉（家族や友だちに）。
+          en: What should I reply? Tonight there's something important I want to say.
+        options:
+          - text: 寒かったけど、元気。……あのね、お母さん。話したいことがあるの。
+            en: It was cold, but I'm fine. ...Um, Mum. There's something I want to tell you.
+            next: mama_what
+          - text: うん、寒かった。……ねえ、ちょっと話があるんだけど。
+            en: Yeah, it was cold. ...Hey, there's something I want to talk about.
+            next: mama_what
+
+  # ── Other profiles: the client visit ──
+  mama_work:
+    type: line
+    speaker: mama
+    text: 元気ならよかった。最近、仕事はどう？ 忙しいの？
+    source: authored
+    hints:
+      ja: 母は、仕事が忙しいか聞いています。
+      note: 「最近」＝少し前から今まで。
+      en: Good, as long as you're well. How's work lately? Busy?
+    next: work_q
+
+  # 二十四日に部長と取引先に行く (+ の／んだ／ことになった), with or without the date, 部長と, or 大川商事 for 取引先;
+  # 再来週（の水曜日）に for the date. Polite です／ます forms are fine too. A bare 忙しい is true but says nothing about
+  # the visit and is in no list.
+  work_q:
+    type: input
+    text: 母に、二十四日に部長と取引先に行くことを話そう。
+    source: authored
+    hints:
+      ja: 「二十四日に、部長と取引先に行くんだ」
+      note: 「取引先」＝仕事で、いっしょに商売をしている会社。家族なので、くだけた形で大丈夫です。
+      en: I'll tell Mum I'm going to a client with my department head on the 24th.
+    accept:
+      - prefix: ['', うん、, 忙しいよ。, うん、忙しいよ。, ちょっと忙しい。, 実は、, そうなの。]
+        core: [二十四日に部長と取引先に行く, 二十四日に部長と取引先に行くの, 二十四日に部長と取引先に行くんだ, 二十四日に部長と取引先に行くことになった, 二十四日に部長と取引先に行くことになったの, 二十四日に取引先に行く, 二十四日に取引先に行くんだ, 二十四日に取引先に行くの, 二十四日に取引先に行くことになった, 二十四日に部長と大川商事に行く, 二十四日に部長と大川商事に行くんだ, 二十四日に大川商事に行く, 部長と取引先に行く, 部長と取引先に行くんだ, 部長と取引先に行くの, 部長と取引先に行くことになった, 部長と取引先に行くことになったの, 取引先に行く, 取引先に行くんだ, 取引先に行くことになった, 部長と一緒に取引先に行く, 二十四日に部長と一緒に取引先に行くんだ, 二十四日に部長と取引先に行きます, 二十四日に部長と取引先に行くんです, 二十四日は部長と取引先に行く, 二十四日、部長と取引先に行くんだ]
+      - prefix: [再来週の水曜日に, 再来週, 再来週の水曜日、, 二十四日の水曜日に]
+        core: [部長と取引先に行く, 部長と取引先に行くんだ, 部長と取引先に行くの, 部長と取引先に行くことになった, 取引先に行く, 取引先に行くんだ, 取引先に行くことになった, 部長と大川商事に行く, 部長と一緒に取引先に行く]
+    next: mama_advice
+
+  mama_advice:
+    type: line
+    speaker: mama
+    text: 取引先！ すごいじゃない。緊張する？ でも、心配することはないわよ。部長さんも一緒なんでしょう？
+    source: authored
+    hints:
+      ja: 母は、すごいと思っています。部長も一緒なので、心配しなくていいと言っています。
+      note: 「取引先」＝仕事の相手の会社。「〜ことはない」＝〜する必要はない。「〜でしょう？」＝そうだよね、と確かめる言い方。
+      en: A client! That's great. Are you nervous? But there's nothing to worry about. Your department head's going with you, isn't he?
+    teach: { words: [取引先, 緊張], grammar: [g-koto-wa-nai] }
+    next: nervous
+
+  nervous:
+    type: choice
+    text: 何て返そう？
+    source: authored
+    hints:
+      ja: 何が心配か、母に話しましょう。
+      note: 「間違える」＝正しくないことをする。「早口」＝話すのが速いこと。
+      en: What should I reply?
+    options:
+      - text: うん。でも、敬語を間違えないか心配で。
+        en: Yeah. But I'm worried I'll get my keigo wrong.
+        next: papa_advice
+      - text: 緊張すると、早口になっちゃうんだよね。
+        en: When I'm nervous, I end up talking too fast.
+        next: papa_advice
+
+  papa_advice:
+    type: line
+    speaker: chichi
+    text: 急ぐことはありません。ゆっくり話すといいですよ。相手の話をよく聞くことも大事です。
+    source: authored
+    hints:
+      ja: 父のアドバイスです。急がないで、ゆっくり話せばいいです。相手の話をよく聞くことも大切です。
+      note: 「〜ことはありません」＝〜する必要はありません。「〜といいですよ」＝〜するのがいい（アドバイス）。「相手」＝話している人。
+      en: There's no need to hurry. It's best to speak slowly. Listening carefully to the other person matters too.
+    teach: { words: [相手], grammar: [g-koto-wa-nai, g-to-ii-tara-ii] }
+    next: card
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  card:
+    type: choice
+    speaker: chichi
+    text: 名刺は、どうやって渡しますか。
+    source: authored
+    hints:
+      ja: 父は、名刺の渡し方を聞いています。答えを選びましょう。
+      note: 「名刺」＝名前や会社が書いてある、小さいカード。「両手」＝右と左の手。「向き」＝どちらの方を向いているか。
+      en: How will you hand over your business card?
+    options:
+      - text: 立って、両手で、相手が読める向きにして渡す。
+        en: Standing, with both hands, turned so they can read it.
+        next: papa_card_ok
+      - text: 名前を言いながら、両手で渡す。
+        en: With both hands, saying my name.
+        next: papa_card_ok
+      - text: 座ったまま、テーブルの上をすべらせて渡す。
+        en: Stay seated and slide it across the table.
+        next: card_again
+        etiquette:
+          ja: 日本の仕事の場では、名刺はふつう立って、両手で、相手が読める向きにして渡します。テーブルの上をすべらせると、ていねいではないように見えることがあります（会社や場面によって、少し違うこともあります）。
+          en: In Japanese business settings a card is usually handed over standing, with both hands, turned so the other person can read it. Sliding it across the table can look careless (customs vary a little by company and situation).
+
+  card_again:
+    type: choice
+    speaker: chichi
+    text: それは、少し失礼に見えるかもしれませんね。もう一度、考えてみてください。
+    source: authored
+    hints:
+      ja: 父は、それではていねいではないと言っています。ほかの渡し方を選びましょう。
+      note: 「失礼」＝ていねいではないこと。「〜かもしれません」＝そうである可能性がある。
+      en: That might look a little rude. Think about it once more.
+    options:
+      - text: 立って、両手で、相手が読める向きにして渡す。
+        en: Standing, with both hands, turned so they can read it.
+        next: papa_card_ok
+      - text: 名前を言いながら、両手で渡す。
+        en: With both hands, saying my name.
+        next: papa_card_ok
+
+  papa_card_ok:
+    type: line
+    speaker: chichi
+    text: そのとおりです。それなら、大丈夫です。
+    source: authored
+    hints:
+      ja: 父は、その渡し方でいいと言っています。
+      note: 「そのとおり」＝言ったことが正しい。
+      en: That's right. Then you'll be fine.
+    next: mama_luck
+
+  mama_luck:
+    type: line
+    speaker: mama
+    text: お父さん、名刺の話になると先生みたい（笑）。うまくいくといいね。終わったら、また教えてね。
+    source: authored
+    hints:
+      ja: 母は笑っています。取引先の訪問がうまくいってほしいと思っています。
+      note: 「〜みたい」＝〜のようだ。「〜といいね」＝そうなってほしい、という気持ち。
+      en: Your dad turns into a teacher whenever business cards come up (lol). I hope it goes well. Tell me about it afterwards.
+    teach: { grammar: [g-to-ii-tara-ii] }
+    next: close
+
+  # ── f-m: telling 母 about ハルト ──
+  mama_what:
+    type: line
+    speaker: mama
+    text: なになに？ もしかして……スキーの写真の？（笑）
+    source: authored
+    hints:
+      ja: 母は、スキーの写真に写っていた人のことだと思っています。
+      note: 「なになに？」＝何？（知りたい気持ち）。「もしかして」＝ひょっとして、たぶん。
+      en: What is it? Could it be... about the ski photo? (lol)
+    next: tell_q
+
+  # The confession, casual to 母: お付き合いしている人がいる (+ の／んだ), 付き合っている人がいる, 彼氏がいる／できた,
+  # 恋人がいる, with or without うん／実は／そう; also naming him (ハルトっていう人と付き合っている). Polite forms are
+  # fine too. A denial (友だち) does not fit tonight: she opened the talk herself; it is in no list.
+  tell_q:
+    type: input
+    text: 母に、お付き合いしている人がいると話そう。
+    source: authored
+    hints:
+      ja: 「うん。実は、お付き合いしている人がいるの」
+      note: 「お付き合いしている人」＝恋人（少していねいな言い方）。家族なので「付き合ってる人がいるの」でも大丈夫です。
+      en: I'll tell Mum I'm seeing someone.
+    accept:
+      - prefix: ['', うん、, うん。, 実は、, うん、実は, うん。実は、, そう、, そうなの。, 実はね、, うん、そうなの。実は, あのね、, あのね、実は]
+        core: [お付き合いしている人がいる, お付き合いしている人がいるの, お付き合いしている人がいるんだ, お付き合いしている人がいます, 付き合っている人がいる, 付き合っている人がいるの, 付き合っている人がいるんだ, 彼氏がいる, 彼氏がいるの, 彼氏がいるんだ, 彼氏ができた, 彼氏ができたの, 彼氏ができたんだ, 恋人がいる, 恋人がいるの, 恋人がいるんだ, その人と付き合っている, その人と付き合っているの, その人と付き合っているんだ, 一緒に行った人と付き合っている, 一緒に行った人と付き合っているの, ハルトっていう人と付き合っている, ハルトっていう人と付き合っているの, お付き合いしている人がいて]
+    next: mama_yatta
+
+  mama_yatta:
+    type: line
+    speaker: mama
+    text: やっぱり！ お母さん、ずっとそうじゃないかと思ってたのよ。どんな人？
+    source: authored
+    hints:
+      ja: 母は、前からそう思っていました。とても喜んで、どんな人か聞いています。
+      note: 「やっぱり」＝思っていたとおり。「〜じゃないかと思う」＝たぶん〜だと思う。
+      en: I knew it! I've been thinking so all along. What's he like?
+    next: about_him
+
+  about_him:
+    type: choice
+    text: 何て返そう？
+    source: authored
+    hints:
+      ja: ハルトがどんな人か、母に話しましょう。
+      note: 「〜っていう人」＝〜という名前の人（話し言葉）。「優しい」＝人に親切で、あたたかい。
+      en: What should I reply?
+    options:
+      - text: ハルトっていう人。優しくて、よく笑う人だよ。
+        en: His name's Haruto. He's kind, and he laughs a lot.
+        next: visit
+      - text: ハルトっていう人。スキーがすごく上手なの。
+        en: His name's Haruto. He's really good at skiing.
+        next: visit
+
+  visit:
+    type: line
+    text: 少し迷ってから、明日、ハルトのご両親の家にお昼を食べに行くことも書いた。既読が二つ、すぐについた。
+    source: authored
+    hints:
+      ja: 明日、ハルトのお父さんとお母さんに会いに行くことも、家族に伝えました。二人ともすぐ読みました。
+      note: 「迷う」＝どうするか、なかなか決められない。「ご両親」＝相手のお父さんとお母さん（ていねい）。「既読」＝LINEで、相手が読んだしるし。
+      en: After hesitating a little, I also write that tomorrow I'm going to Haruto's parents' home for lunch. Two "read" marks appear at once.
+    teach: { words: [迷う, ご両親, 既読] }
+    next: mama_wow
+
+  mama_wow:
+    type: line
+    speaker: mama
+    text: 明日！？ ご両親に！？ まあ……。でも、心配することはないわよ。いつものあなたでいいの。
+    source: authored
+    hints:
+      ja: 母はおどろきました。でも、心配しなくていい、いつものままでいいと言っています。
+      note: 「まあ」＝おどろいた時の言葉。「〜ことはない」＝〜する必要はない。「いつもの〜」＝ふだんの〜。
+      en: Tomorrow?! His parents?! My goodness... But there's nothing to worry about. Just be your usual self.
+    teach: { grammar: [g-koto-wa-nai] }
+    next: mama_rush
+
+  mama_rush:
+    type: line
+    speaker: mama
+    text: 結婚とか、そういうのは急ぐことはないんだからね。……あ、お母さん、気が早いね（笑）
+    source: authored
+    hints:
+      ja: 母は、結婚のことは急がなくていいと言いました。でも、話が早すぎたと笑っています。
+      note: 「〜ことはない」＝〜する必要はない。「気が早い」＝まだ早いことを、もう考えてしまう。
+      en: Marriage and all that, there's no need to rush, you know. ...Oh, listen to me, getting ahead of myself (lol).
+    teach: { words: [結婚, 気が早い], grammar: [g-koto-wa-nai] }
+    next: greet
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  greet:
+    type: choice
+    speaker: mama
+    text: それで、最初に何て挨拶するの？
+    source: authored
+    hints:
+      ja: 母は、ハルトのご両親に、最初に何と言うか聞いています。
+      note: 「挨拶」＝人に会った時の言葉。「〜と申します」＝「〜です」のていねいな言い方。「お招きいただく」＝呼んでもらう（ていねい）。
+      en: So, what will you say when you first greet them?
+    options:
+      - text: はじめまして、{player}と申します。本日はお招きいただき、ありがとうございます。
+        en: How do you do, my name is {player}. Thank you very much for inviting me today.
+        next: mama_greet_ok
+      - text: はじめまして、{player}です。今日は、よろしくお願いします。
+        en: How do you do, I'm {player}. I'm glad to be here today.
+        next: mama_greet_ok
+      - text: こんにちは！ ハルトの彼女です！
+        en: Hi! I'm Haruto's girlfriend!
+        next: greet_again
+        etiquette:
+          ja: 相手のご両親に初めて会う時は、まず自分の名前を言って、ていねいに挨拶する人が多いです。「彼女です」だけだと、少しくだけすぎて聞こえるかもしれません（気にしない家族もいます）。
+          en: When meeting a partner's parents for the first time, most people first give their own name and greet them politely. Just "I'm his girlfriend!" may sound a little too casual (some families don't mind).
+
+  greet_again:
+    type: choice
+    speaker: mama
+    text: ちょっと、それじゃ友だちみたいよ（笑）。名前も言わないと。
+    source: authored
+    hints:
+      ja: 母は、それではくだけすぎだと言っています。名前を言う挨拶を選びましょう。
+      note: 「〜みたい」＝〜のようだ。「〜ないと」＝〜なければならない（話し言葉）。
+      en: Come on, that sounds like you're talking to a friend (lol). You need to give your name, too.
+    options:
+      - text: はじめまして、{player}と申します。本日はお招きいただき、ありがとうございます。
+        en: How do you do, my name is {player}. Thank you very much for inviting me today.
+        next: mama_greet_ok
+      - text: はじめまして、{player}です。今日は、よろしくお願いします。
+        en: How do you do, I'm {player}. I'm glad to be here today.
+        next: mama_greet_ok
+
+  mama_greet_ok:
+    type: line
+    speaker: mama
+    text: うん、それなら大丈夫。明日、うまくいくといいね。
+    source: authored
+    hints:
+      ja: 母は、その挨拶でいいと言っています。明日がうまくいってほしいと思っています。
+      note: 「〜といいね」＝そうなってほしい、という気持ち。
+      en: Yes, that'll do. I hope tomorrow goes well.
+    teach: { grammar: [g-to-ii-tara-ii] }
+    next: papa_silent
+
+  papa_silent:
+    type: line
+    text: 父の既読もついているのに、返事が来ない。……お父さん、どう思っているんだろう。
+    source: authored
+    hints:
+      ja: 父もメッセージを読みました。でも、何も書いてきません。
+      note: 「〜のに」＝〜けれど（思ったことと違う）。「返事」＝答えのメッセージ。
+      en: Dad's read it too, but there's no reply. ...I wonder what he's thinking.
+    teach: { words: [返事] }
+    next: papa_yokatta
+
+  papa_yokatta:
+    type: line
+    speaker: chichi
+    text: よかったな。
+    source: authored
+    hints:
+      ja: 父は、よかったと思っています。いつもより短い言葉です。
+      note: 「よかったな」＝よかったね（男性の話し言葉）。いつも「です・ます」で書く父が、短く書きました。
+      en: Good for you.
+    next: mama_laugh
+
+  mama_laugh:
+    type: line
+    speaker: mama
+    text: お父さん、さっきからずっと、スマホの前で何て書くか考えてたのよ（笑）
+    source: authored
+    hints:
+      ja: 父は、何と書くか長い時間考えていたそうです。母は笑っています。
+      note: 「さっき」＝少し前。「〜てたのよ」＝〜ていたのよ（母の話し言葉）。
+      en: Your dad's been sitting in front of his phone all this time, thinking what to write (lol).
+    next: papa_reply
+
+  papa_reply:
+    type: choice
+    text: 何て返そう？
+    source: authored
+    hints:
+      ja: 父に返事をしましょう。
+      note: 「紹介する」＝人に、ほかの人のことを知らせて、会わせる。
+      en: What should I reply?
+    options:
+      - text: ありがとう、お父さん。
+        en: Thanks, Dad.
+        next: close
+      - text: 今度、ちゃんと紹介するね。
+        en: I'll introduce him properly sometime.
+        next: close
+
+  close:
+    type: line
+    text: スマホを置いて、かばんの名刺入れを確かめた。名刺は、たっぷり入っている。二十四日まで、あと十二日。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: 気がつくと、十時を過ぎていた。冷蔵庫を開けると、生チョコはちょうど固まっていた。明日は、いよいよだ。
+        hints:
+          ja: 話していたら、もう十時を過ぎていました。チョコはかたくなりました。明日は、大事な日です。
+          note: 「気がつくと」＝ふと見ると。「いよいよ」＝待っていた時が、とうとう来る。
+          en: Before I know it, it's past ten. When I open the fridge, the chocolates have set just right. Tomorrow's the day.
+        teach: { words: [いよいよ] }
+    hints:
+      ja: かばんの中の名刺を見ました。取引先に行く日まで、あと十二日です。
+      note: 「名刺入れ」＝名刺を入れておくケース。「確かめる」＝本当にそうか、見て調べる。「たっぷり」＝たくさん。
+      en: I put my phone down and check the card case in my bag. Plenty of cards. Twelve more days until the 24th.
+    teach: { words: [名刺入れ, 確かめる] }
+    next: done
+
+  done:
+    type: end

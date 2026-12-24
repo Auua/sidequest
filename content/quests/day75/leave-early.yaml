@@ -1,0 +1,472 @@
+# Day 75, 夕方 at the office (Friday 12 February 2027; all profiles; C T). Story ruling 5: the team's shared chocolate
+#   box (bought by the player on day 67, kept cool at home) is opened at the 三時 break; then she asks 山本部長 to let
+#   her leave at 五時: f-m to make ハルト's 本命 (生チョコ, for Sunday; tomorrow she visits his parents, so tonight is the
+#   only chance); other profiles to reach city hall's 二階 counter before 五時十五分 and reset her マイナンバーカード PIN
+#   (canon carry-over from day 58).
+# Canon before today: day 67 giri talk (one box from the four of them, 五百円 each; 部長 doesn't pay and said
+#   ホワイトデーは私に任せなさい; 田中先輩 on a diet: 一個ぐらいならいいよね), day 67 chocolate (`office_choco` = assorted:
+#   a 二十個入りの詰め合わせ, each piece wrapped | bar: three big 板チョコ to break up; kept cool at home in the デパート's
+#   paper bag), day 58 city hall (二階: マイナンバーカード; she forgot the card's 暗証番号), day 68 (`tanaka_knows`, f-m
+#   only), day 69 (the practice batch; ハルト's 本命 made again nearer the 14th), day 70 (the visit is Sat 13 Feb). 定時 is
+#   六時 (day 25). Ruling 1: this week's 大川商事 change request. Week-11 news: 寒の戻り, the cold returns today.
+# Flow: open → tanaka_call → choco_kind (branch on office_choco: bar → open_bar; assorted or unset → open_assorted) →
+#   suzuki_wow (甘いものに目がないもんだから) → tanaka_diet (目の前にあるもんだから) → bucho_come → offer (choice, both
+#   fine) → bucho_white (ホワイトデーは私に任せなさい) → suzuki_yay (おいしいもんだから、もう三つも) → think (帰らせて
+#   もらえないか; f-m: the 生チョコ; others: city hall) → how_ask (choice; etiquette: only posting 本日は五時で失礼します in
+#   the team chat → how_again with the two remaining) → at_desk → ask_q (typed review: 五時に帰らせてもらえませんか; a
+#   request without a time branches to ask_when → when_five) → bucho_ok → reason (choice, both fine, もので; f-m options
+#   differ) → bucho_reason → tanaka_branch (tanaka_knows = yes → tanaka_wink; else five) → five → bye_q (typed: お先に
+#   失礼します) → suzuki_bye → close → done.
+# Grammar:
+#   g-mon-dakara (new; vault "もの・もんだから (perusteleva syy)"): suzuki_wow, tanaka_diet, suzuki_yay (もんだから, casual);
+#     the reason options use the polite もので to 部長 (平日しか開いていないもので, 外せない用事があるもので). All profiles.
+#   Review: g-sasete-moraemasen-ka (think: 帰らせてもらえないか; typed in ask_q).
+# Registers: 部長 casual and warm to the team (as day 67); 田中先輩 casual; 鈴木さん polite; the player polite to 部長.
+# Etiquette point: when you want to leave early, asking the manager in person first is more courteous than only
+#   announcing it in the team chat (hedged: some workplaces do it through chat or an attendance system).
+# Reads: office_choco (unset → assorted), tanaka_knows (f-m only; unset or no → no whisper). Flags set: none.
+# New canon (docs/canon.md "Day 75 leave early"): the box opened at 三時; 部長 had one piece and promised ホワイトデー again
+#   (期待していていいよ); 鈴木さん ate three; she left at 五時 with 部長's blessing (残りは月曜日でいい). f-m: she buys
+#   chocolate and cream at the スーパー on the way home and makes the real 生チョコ tonight. Others: off to city hall.
+# Typed answers in full forms (the engine strips fillers such as すみません、 and a final ね／よ).
+# validate warnings kept: 二月十二日／二十個／三時半／五時十五分 (dates, counts and times merged by readings:, read
+#   correctly; not teach words), せる (the causative helper in think, ask_q and bye_q; JMdict lists the base verbs),
+#   作れる／外せる (potential forms; JMdict lists 作る／外す), ハルト (a name, f-m variants), and the per-profile pins
+#   (生チョコ, ご両親, 本番 occur only in f-m variants, 再設定 only in the other profiles' text).
+id: day75-leave-early
+title: 夕方・五時に帰りたい
+review: ai-checked
+start: open
+readings:
+  田中: たなか
+  鈴木: すずき
+  二月十二日: にがつじゅうににち
+  三時: さんじ
+  三時半: さんじはん
+  五時: ごじ
+  五時十五分: ごじじゅうごふん
+  二十個: にじゅっこ
+  三枚: さんまい
+  一個: いっこ
+  三つ: みっつ
+  寒の戻り: かんのもどり
+  目がない: めがない
+  板チョコ: いたちょこ
+  生チョコ: なまちょこ
+  ホワイトデー: ほわいとでー
+  暗証番号: あんしょうばんごう
+  再設定: さいせってい
+  市役所: しやくしょ
+  二階: にかい
+  大川商事: おおかわしょうじ
+  例の: れいの
+  空っぽ: からっぽ
+  お先に: おさきに
+  目の前: めのまえ
+  ご両親: ごりょうしん
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  包む: { id: 1584060, sense: 1 }    # 包まれたチョコ: "to wrap up" (not くるむ)
+  割る: { id: 1208000, sense: 3 }    # 板チョコを割る: "to break"
+  目がない: { id: 1535080, sense: 1 }  # 甘いものに目がない: "to be extremely fond of"
+  楽しみ: { id: 1207250, sense: 2 }  # 楽しみにしてた: "looking forward to"
+  任せる: { id: 1467150, sense: 1 }  # 私に任せなさい, as in day67-giri-talk
+  例の: { id: 2176410, sense: 2 }    # 例の件: "the aforementioned"
+  応援: { id: 1179840, sense: 2 }    # 応援してる: "cheering, rooting for"
+  本番: { id: 1523150, sense: 1 }    # 今夜が本番: "the real thing (as opposed to practice)"
+  生チョコ: { gloss: "nama choco: soft ganache chocolate (chocolate and fresh cream)" }   # JMdict 2738300 mentions liquor
+  ご両親: 1878110                    # "(someone else's) parents"
+  再設定: 2357490                    # "reset (a password)"
+  紙袋: 1311580                      # かみぶくろ, "paper bag"
+nodes:
+  open:
+    type: line
+    text: 二月十二日、金曜日。朝から寒の戻りで、窓の外では冷たい風が吹いている。三時の休憩の前に、今朝、家から持ってきたチョコを、デパートの紙袋から出した。
+    source: authored
+    hints:
+      ja: 今日は金曜日で、また寒くなりました。三時の休みに、みんなで食べるチョコを出しました。
+      note: 「寒の戻り」＝春の近くに、また冬のように寒くなること。「休憩」＝仕事の途中の休み。「紙袋」＝紙でできた袋。
+      en: Friday, 12 February. Since this morning winter has come back, and a cold wind is blowing outside the window. Before the three o'clock break, I take the chocolate I brought from home this morning out of the department store's paper bag.
+    teach: { words: [寒の戻り, 休憩, 紙袋] }
+    next: tanaka_call
+
+  tanaka_call:
+    type: line
+    speaker: tanaka
+    text: みんな、三時だよ！ 今日はチョコの日。{player}さん、買ってきてくれてありがとうね。
+    source: authored
+    hints:
+      ja: 田中先輩が、みんなを呼んでいます。チョコを買ってきたことに、お礼を言っています。
+      note: 「〜てくれて、ありがとう」＝相手がしてくれたことへのお礼。
+      en: Everyone, it's three o'clock! Today's chocolate day. {player}-san, thanks for going to buy it.
+    next: choco_kind
+
+  choco_kind:
+    type: branch
+    if: { flag: office_choco, equals: bar }
+    then: open_bar
+    else: open_assorted
+
+  # office_choco = assorted, or unset (fallback: the assorted box).
+  open_assorted:
+    type: line
+    text: 箱を開けると、一つずつ包まれたチョコが二十個、きれいに並んでいた。中村さんが「わあ、宝石みたい」と小さな声を上げた。
+    source: authored
+    hints:
+      ja: 箱の中に、紙に包まれた小さいチョコが二十個あります。中村さんは、きれいだと思っています。
+      note: 「包む」＝紙などで外をおおう。「並ぶ」＝一列や、きちんとした形になっている。「宝石」＝ダイヤなど、きれいで高い石。
+      en: When I open the box, there are twenty individually wrapped chocolates, neatly lined up. Nakamura-san lets out a little "Wow, they look like jewels."
+    teach: { words: [包む, 並ぶ, 宝石] }
+    next: suzuki_wow
+
+  open_bar:
+    type: line
+    text: 箱の中には、大きな板チョコが三枚。田中先輩が、みんなで食べやすいように、小さく割ってくれた。
+    source: authored
+    hints:
+      ja: 大きいチョコが三枚あります。田中先輩が、食べやすい大きさにしてくれました。
+      note: 「板チョコ」＝板のように平たいチョコ。「割る」＝かたいものを、力を入れていくつかに分ける。「〜やすい」＝簡単に〜できる。
+      en: In the box are three big chocolate bars. Tanaka-san breaks them into small pieces so we can all eat them easily.
+    teach: { words: [板チョコ, 割る] }
+    next: suzuki_wow
+
+  suzuki_wow:
+    type: line
+    speaker: suzuki
+    text: うわあ、おいしそう！ 僕、甘いものに目がないもんだから、朝からずっと楽しみにしてたんです。
+    source: authored
+    hints:
+      ja: 鈴木さんは、甘いものが大好きです。だから、朝からチョコを待っていました。
+      note: 「〜に目がない」＝〜が大好きで、がまんできない。「〜もんだから」＝理由を言う話し言葉（「〜ものだから」）。「楽しみにする」＝いいことを待つ。
+      en: Wow, they look delicious! I'm such a sucker for sweets, I've been looking forward to this all morning.
+    teach: { words: [目がない, 楽しみ], grammar: [g-mon-dakara] }
+    next: tanaka_diet
+
+  tanaka_diet:
+    type: line
+    speaker: tanaka
+    text: 私はダイエット中なんだけど……目の前にあるもんだから、つい手が出ちゃう。一個ぐらいならいいよね。
+    source: authored
+    hints:
+      ja: 田中先輩は、ダイエットをしています。でも、チョコが前にあるので、食べたくなってしまいます。
+      note: 「目の前」＝すぐ前。「〜もんだから」＝理由（しかたがない、という気持ち）。「手が出る」＝思わず取ってしまう。「〜ちゃう」＝「〜てしまう」。
+      en: I'm on a diet, but... it's right in front of me, so my hand just reaches for it. One piece is fine, right?
+    teach: { words: [目の前], grammar: [g-mon-dakara] }
+    next: bucho_come
+
+  bucho_come:
+    type: line
+    speaker: yamamoto
+    text: お、いい匂いがすると思ったら、チョコか。みんな、楽しそうだね。
+    source: authored
+    hints:
+      ja: 部長が来ました。チョコのにおいに気がつきました。
+      note: 「匂いがする」＝においを感じる。「〜と思ったら」＝〜と思っていたら、やっぱり。
+      en: Oh, I thought I smelled something nice. Chocolate, is it? You all look like you're having fun.
+    teach: { words: [匂い] }
+    next: offer
+
+  offer:
+    type: choice
+    text: 部長にも、すすめよう。
+    source: authored
+    hints:
+      ja: 部長にも、チョコを食べてもらいましょう。
+      note: 「すすめる」＝「どうぞ」と言って、相手にしてもらおうとする。「お一つ」＝一つ（ていねいな言い方）。
+      en: I'll offer the department head some too.
+    options:
+      - text: 部長もどうぞ。たくさんありますから。
+        en: Please have some too. There's plenty.
+        next: bucho_white
+      - text: 部長の分もありますよ。お一つどうぞ。
+        en: There's some for you too. Please, take one.
+        next: bucho_white
+
+  bucho_white:
+    type: line
+    speaker: yamamoto
+    text: ありがとう。じゃあ、一つだけいただこう。……うん、うまい。この前も言ったけど、ホワイトデーは私に任せなさい。期待していていいよ。
+    source: authored
+    hints:
+      ja: 部長はチョコを一つ食べました。三月十四日のお返しは、部長がするそうです。
+      note: 「いただこう」＝「もらおう」のていねいな言い方。「任せる」＝ほかの人に、してもらうことにする。「期待する」＝いいことを待つ。
+      en: Thanks. I'll just have one, then. ...Mm, that's good. As I said before, leave White Day to me. You can look forward to it.
+    teach: { words: [任せる, 期待] }
+    next: suzuki_yay
+
+  suzuki_yay:
+    type: line
+    speaker: suzuki
+    text: 本当ですか！ やった！ ……あ、すみません。おいしいもんだから、もう三つも食べちゃいました。
+    source: authored
+    hints:
+      ja: 鈴木さんは、とても喜んでいます。チョコがおいしいので、もう三つ食べてしまいました。
+      note: 「〜もんだから」＝理由（言いわけのような気持ち）。「三つも」＝「も」は、多いという気持ち。「〜ちゃいました」＝「〜てしまいました」。
+      en: Really? Yes! ...Oh, sorry. They're so good, I've already eaten three.
+    teach: { grammar: [g-mon-dakara] }
+    next: think
+
+  think:
+    type: line
+    text: チョコを食べながら、時計を見た。三時半。今日こそ、市役所の二階で、マイナンバーカードの暗証番号を再設定してもらいたい。窓口は五時十五分まで。部長に、五時に帰らせてもらえないか、お願いしないと。
+    source: authored
+    hints:
+      ja: 今日は、市役所でカードの番号を新しくしたいです。市役所は五時十五分に閉まります。部長に、五時に帰っていいか、ていねいに聞きます。
+      note: 「暗証番号」＝自分だけが知っている、カードの番号。「再設定」＝もう一度決め直すこと。「窓口」＝役所などで、受付をする所。「帰らせてもらう」＝帰ることを許してもらう。
+      en: Eating my chocolate, I glance at the clock. Half past three. Today, at last, I want to get my My Number card's PIN reset on the second floor of city hall. The counter is open until 5:15. I need to ask the department head if he'd let me go at five.
+    teach: { words: [暗証番号, 再設定, 窓口], grammar: [g-sasete-moraemasen-ka] }
+    variants:
+      - when: { player: female, partner: male }
+        text: チョコを食べながら、時計を見た。三時半。今夜は、日曜日にハルトに渡す生チョコを作る。明日はハルトのご両親に会いに行くから、作れるのは今夜だけ。部長に、五時に帰らせてもらえないか、お願いしないと。
+        hints:
+          ja: 日曜日のバレンタインに、ハルトにチョコをあげます。明日は出かけるので、今夜作ります。部長に、五時に帰っていいか、ていねいに聞きます。
+          note: 「生チョコ」＝チョコと生クリームで作る、やわらかいチョコ。「ご両親」＝相手のお父さんとお母さん（ていねい）。「帰らせてもらう」＝帰ることを許してもらう。
+          en: Eating my chocolate, I glance at the clock. Half past three. Tonight I'm making the ganache chocolates I'll give Haruto on Sunday. Tomorrow I'm going to meet his parents, so tonight's my only chance. I need to ask the department head if he'd let me go at five.
+        teach: { words: [生チョコ, ご両親], grammar: [g-sasete-moraemasen-ka] }
+    next: how_ask
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  how_ask:
+    type: choice
+    text: どうやってお願いしよう？
+    source: authored
+    hints:
+      ja: 早く帰りたい時、どうやって部長に言うか選びましょう。
+      note: 「直接」＝間に人やものを入れないで。「声をかける」＝話しかける。
+      en: How should I ask?
+    options:
+      - text: 部長の席に行って、直接お願いする。
+        en: Go to his desk and ask him in person.
+        next: at_desk
+      - text: 部長が一人になった時に、声をかける。
+        en: Speak to him when he's on his own.
+        next: at_desk
+      - text: チームのチャットに「本日は五時で失礼します」とだけ書いておく。
+        en: Just post "I'll be leaving at five today" in the team chat.
+        next: how_again
+        etiquette:
+          ja: 早く帰りたい時は、チャットで「帰ります」と知らせるだけより、先に上司に直接お願いするほうがていねいです。上司が仕事の予定を考えられるように、早めに相談する人が多いです（職場によっては、チャットや勤怠システムで申請するところもあります）。
+          en: When you want to leave early, asking your manager in person first is more courteous than just announcing it in the chat. Many people ask early so the manager can plan around it (some workplaces handle it through the chat or an attendance system).
+
+  how_again:
+    type: choice
+    text: ……いや、書いておくだけでは、お願いになっていない。ちゃんと部長に話そう。
+    source: authored
+    hints:
+      ja: チャットに書くだけでは、部長にお願いしたことになりません。部長に話しましょう。
+      note: 「〜だけでは」＝それだけでは足りない。「ちゃんと」＝きちんと。
+      en: "...No, just posting it isn't asking. I'll talk to him properly."
+    options:
+      - text: 部長の席に行って、直接お願いする。
+        en: Go to his desk and ask him in person.
+        next: at_desk
+      - text: 部長が一人になった時に、声をかける。
+        en: Speak to him when he's on his own.
+        next: at_desk
+
+  at_desk:
+    type: line
+    speaker: yamamoto
+    text: ん？ どうした、{player}さん。何かあった？
+    source: authored
+    hints:
+      ja: 部長が、何の用か聞いています。
+      note: 「どうした」＝どうしたの？（部長の話し言葉）。
+      en: Hm? What is it, {player}-san? Something up?
+    next: ask_q
+
+  # The review target: 五時に（で）帰らせてもらえませんか and its politer forms (もらえないでしょうか, いただけませんか,
+  # いただけないでしょうか, いただいてもよろしいでしょうか), also 上がらせて／早退させて／失礼させて, with or without 今日は／
+  # 本日は and an apology opener. The plain permission forms (帰ってもいいですか, 帰ってもよろしいでしょうか, 帰りたいん
+  # ですが) are correct and polite enough, so they are accepted too. A request without the time (早めに帰らせてもらえ
+  # ませんか, 早退させていただけないでしょうか) branches to ask_when, where 部長 asks what time. Rejected: 五時に帰ります
+  # (an announcement, not a request), casual 帰らせて／帰っていい？ to 部長, and a bare はい.
+  ask_q:
+    type: input
+    text: 部長に、五時に帰らせてもらえないか、お願いしよう。
+    source: authored
+    hints:
+      ja: 「今日は、五時に帰らせてもらえませんか」
+      note: 「帰らせてもらえませんか」＝帰ることを許してもらえませんか（ていねいなお願い）。もっとていねいに「帰らせていただけないでしょうか」。
+      en: I'll ask him if he'd let me go home at five.
+    accept:
+      - prefix: [五時に帰らせて, 今日は五時に帰らせて, 本日は五時に帰らせて, 五時で帰らせて, 今日は五時で帰らせて, 本日は五時で帰らせて, 五時に上がらせて, 今日は五時に上がらせて, 五時で上がらせて, 今日は五時で上がらせて, 五時に早退させて, 今日は五時に早退させて, 本日は五時に早退させて, 五時で失礼させて, 今日は五時で失礼させて, 本日は五時で失礼させて, 五時に失礼させて]
+        core: [もらえませんか, もらえないでしょうか, いただけませんか, いただけないでしょうか, いただけますか, もらえますか, いただいてもよろしいでしょうか, いただいてもいいですか, もらってもいいですか, ください, いただきたいのですが, いただきたいんですが, もらいたいんですが, もらえないでしょうか]
+      - prefix: [申し訳ないんですが、, 申し訳ありませんが、, 急で申し訳ないんですが、, 急ですみませんが、, 実は、]
+        core: [今日は五時に帰らせてもらえませんか, 五時に帰らせてもらえませんか, 今日は五時に帰らせていただけませんか, 五時に帰らせていただけませんか, 今日は五時に帰らせていただけないでしょうか, 五時に帰らせていただけないでしょうか, 今日は五時に帰らせてもらえないでしょうか, 五時に帰らせてもらえないでしょうか, 今日は五時で帰らせていただけないでしょうか, 今日は五時に上がらせてもらえませんか, 今日は五時に帰ってもよろしいでしょうか, 今日は五時に帰ってもいいですか]
+      - prefix: ['', 今日は, 本日は]
+        core: [五時に帰ってもいいですか, 五時に帰ってもいいでしょうか, 五時に帰ってもよろしいでしょうか, 五時に帰ってもよろしいですか, 五時で帰ってもいいですか, 五時で帰ってもよろしいでしょうか, 五時に帰りたいんですが, 五時に帰りたいのですが, 五時で失礼してもよろしいでしょうか, 五時に失礼してもよろしいでしょうか, 五時に早退してもいいですか, 五時に早退してもよろしいでしょうか, 五時に上がってもいいですか, 五時に上がってもよろしいでしょうか, 五時で上がってもいいですか, 五時に帰ってもかまいませんか, 五時に帰ってもいいですか、お願いします]
+    next: bucho_ok
+    branches:
+      - accept:
+          - prefix: ['', 今日は, 本日は, 申し訳ないんですが、, 申し訳ありませんが、]
+            core: [少し早く帰らせてもらえませんか, 少し早く帰らせていただけませんか, 少し早く帰らせていただけないでしょうか, 早めに帰らせてもらえませんか, 早めに帰らせていただけないでしょうか, 早く帰らせてもらえませんか, 早く帰らせていただけませんか, 早退させてもらえませんか, 早退させていただけませんか, 早退させていただけないでしょうか, 早めに上がらせてもらえませんか, 少し早く帰ってもいいですか, 少し早く帰ってもよろしいでしょうか, 早めに帰ってもいいですか, 早退してもいいですか, 早退してもよろしいでしょうか, 定時より早く帰らせていただけないでしょうか]
+        next: ask_when
+
+  ask_when:
+    type: line
+    speaker: yamamoto
+    text: 早めに？ いいけど、何時ごろ？
+    source: authored
+    hints:
+      ja: 部長は、何時に帰りたいのか聞いています。
+      note: 「早めに」＝いつもより少し早く。「何時ごろ」＝だいたい何時。
+      en: Early? Sure, but around what time?
+    next: when_five
+
+  when_five:
+    type: line
+    text: 「五時に出られると、助かります」と答えると、部長はうなずいた。
+    source: authored
+    hints:
+      ja: 五時に会社を出たい、と言いました。部長は「いい」という顔をしました。
+      note: 「出られる」＝出ることができる。「助かる」＝困らなくなって、ありがたい。「うなずく」＝「はい」と頭を下げる。
+      en: When I answer "If I could leave at five, that would really help," he nods.
+    teach: { words: [うなずく] }
+    next: bucho_ok
+
+  bucho_ok:
+    type: line
+    speaker: yamamoto
+    text: 五時ね。いいよ。今週は大川商事の変更で、よく頑張ってくれたし。急ぎの仕事は大丈夫？
+    source: authored
+    hints:
+      ja: 部長は、五時に帰ってもいいと言いました。今週よく働いたからです。急いでしなければいけない仕事がないか聞いています。
+      note: 「変更」＝変えること。「〜てくれたし」＝「〜てくれた。それに」（理由の一つ）。「急ぎ」＝急いでしなければならないこと。
+      en: Five, then. That's fine. You've worked hard this week on Okawa Shoji's change. Nothing urgent left?
+    teach: { words: [変更, 急ぎ] }
+    next: reason
+
+  reason:
+    type: choice
+    text: 部長に、返事をしよう。
+    source: authored
+    hints:
+      ja: 仕事は大丈夫だと言って、帰りたい理由を少し話しましょう。
+      note: 「〜もので」＝理由を言う、ていねいな言い方（上司に）。「平日」＝土曜日・日曜日・休みの日ではない日。
+      en: I'll answer him.
+    options:
+      - text: はい、今日の分は終わっています。市役所の窓口が五時十五分までなもので、どうしても今日行きたくて。
+        en: Yes, today's work is done. The city hall counter is only open until 5:15, you see, and I really want to go today.
+        next: bucho_reason
+      - text: はい、大丈夫です。市役所は平日しか開いていないもので、今日のうちに行っておきたいんです。
+        en: Yes, it's all fine. City hall is only open on weekdays, you see, so I'd like to get there today.
+        next: bucho_reason
+    variants:
+      - when: { player: female, partner: male }
+        hints:
+          ja: 仕事は大丈夫だと言って、用事があることを少し話しましょう。くわしく話さなくてもいいです。
+          note: 「〜もので」＝理由を言う、ていねいな言い方（上司に）。「外せない」＝やめることができない。
+          en: I'll answer him.
+        options:
+          - text: はい、今日の分は終わっています。今日はどうしても外せない用事があるもので。
+            en: Yes, today's work is done. It's just that I have something today I really can't miss.
+            next: bucho_reason
+          - text: はい、大丈夫です。明日、大事な用事があるもので、今夜のうちに準備しておきたいんです。
+            en: Yes, it's all fine. I have something important tomorrow, you see, and I'd like to get ready for it tonight.
+            next: bucho_reason
+
+  bucho_reason:
+    type: line
+    speaker: yamamoto
+    text: ああ、市役所か。あそこは早く閉まるからね。じゃあ、五時になったら、気にしないで帰りなさい。残りは月曜日でいいから。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: そうか、わかった。じゃあ、五時になったら、気にしないで帰りなさい。残りは月曜日でいいから。
+        hints:
+          ja: 部長は、くわしく聞きませんでした。五時に帰っていいそうです。残った仕事は月曜日にすればいいです。
+          note: 「気にしないで」＝心配しないで。「残り」＝まだ終わっていない分。
+          en: I see, all right. Then when five comes, go home and don't worry about it. The rest can wait until Monday.
+    hints:
+      ja: 市役所は早く閉まるので、部長は、五時に帰っていいと言いました。残った仕事は月曜日にすればいいです。
+      note: 「閉まる」＝開いていない状態になる。「気にしないで」＝心配しないで。「残り」＝まだ終わっていない分。
+      en: Ah, city hall. They close early there. Then when five comes, go home and don't worry about it. The rest can wait until Monday.
+    teach: { words: [残り] }
+    next: tanaka_branch
+
+  # tanaka_knows is only ever set for f-m players (day 68); unset or no → no whisper.
+  tanaka_branch:
+    type: branch
+    if: { flag: tanaka_knows, equals: yes }
+    then: tanaka_wink
+    else: five
+
+  tanaka_wink:
+    type: line
+    speaker: tanaka
+    text: ……ねえ、もしかして、例の件って明日？ うまくいくといいね。応援してる。
+    source: authored
+    hints:
+      ja: 席に戻ると、田中先輩が小さい声で話しかけてきました。前に話した、相手のご両親に会うことです。
+      note: 「例の件」＝前に話した、あのこと。「〜といいね」＝そうなってほしい、という気持ち。「応援する」＝がんばれ、と思って助ける。
+      en: "...Hey, is that thing you mentioned tomorrow, by any chance? I hope it goes well. I'm rooting for you."
+    teach: { words: [例の, 応援], grammar: [g-to-ii-tara-ii] }
+    next: five
+
+  five:
+    type: line
+    text: 五時。パソコンを閉じて、コートを着た。チョコの箱は、もうほとんど空っぽだ。
+    source: authored
+    hints:
+      ja: 五時になりました。帰る準備をしています。チョコはほとんど残っていません。
+      note: 「閉じる」＝開いていたものを閉める。「空っぽ」＝中に何もない。
+      en: Five o'clock. I close my laptop and put on my coat. The chocolate box is almost empty.
+    teach: { words: [空っぽ] }
+    next: bye_q
+
+  # Leaving before the others: お先に失礼します (いたします, させていただきます), with or without お疲れ様です before or
+  # after it; a casual お先です; お疲れ様です alone is common too. Rejected: さようなら, 帰ります, バイバイ, お疲れ様でした
+  # alone (what the ones staying say; it is in no list).
+  bye_q:
+    type: input
+    text: みんなに、先に帰るあいさつをしよう。
+    source: authored
+    hints:
+      ja: 「お先に失礼します」
+      note: 「お先に失礼します」＝ほかの人より先に帰る時のあいさつ。
+      en: I'll say goodbye to everyone before leaving first.
+    accept:
+      - prefix: ['', 今日は, 本日は, お疲れ様です。, お疲れ様です、, 部長、, ありがとうございました。, 今日はありがとうございました。]
+        core: [お先に失礼します, お先に失礼いたします, お先に失礼させていただきます, お先に失礼します。お疲れ様です, お先に失礼します。お疲れ様でした, お先に失礼します。月曜日もよろしくお願いします, お先に失礼します。良い週末を]
+      - お先です
+      - お先に
+      - お疲れ様です
+      - お疲れ様です。お先です
+      - 失礼します
+      - お先に帰らせていただきます
+      - お先に帰ります。お疲れ様です
+    next: suzuki_bye
+
+  suzuki_bye:
+    type: line
+    speaker: suzuki
+    text: お疲れ様です！ チョコ、ごちそうさまでした！ 月曜日も、よろしくお願いします。
+    source: authored
+    hints:
+      ja: 鈴木さんが「お疲れ様です」と返しました。チョコのお礼も言っています。
+      note: 「お疲れ様です」＝仕事のあいさつ。「ごちそうさまでした」＝食べたあとのお礼。
+      en: Have a good evening! Thanks for the chocolate! See you on Monday.
+    next: close
+
+  close:
+    type: line
+    text: 外に出ると、風がまた冷たくなっていた。市役所まで急ごう。五時十五分には、きっと間に合う。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: 外に出ると、風がまた冷たくなっていた。チョコと生クリームは、木曜日に買ってある。まっすぐ帰ろう。この前は練習。今夜が本番だ。
+        hints:
+          ja: 外はまた寒くなりました。材料はもう買ってあるので、家に帰って、ハルトのチョコを作ります。
+          note: 「生クリーム」＝牛乳から作る、白いクリーム。「練習」＝上手になるために、何回もすること。「本番」＝練習ではない、本当の時。
+          en: Outside, the wind has turned cold again. The chocolate and cream are already at home from Thursday. Straight home. Last time was practice. Tonight's the real thing.
+        teach: { words: [練習, 本番] }
+    hints:
+      ja: 外はまた寒くなりました。急いで市役所に行けば、五時十五分の前に着きます。
+      note: 「急ぐ」＝早く行こうとする。「間に合う」＝決まった時間におくれない。
+      en: Outside, the wind has turned cold again. I'll hurry to city hall. I'll surely make it by 5:15.
+    teach: { words: [間に合う] }
+    next: done
+
+  done:
+    type: end
