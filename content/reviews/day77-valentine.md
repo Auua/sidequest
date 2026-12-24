@@ -13,3 +13,7 @@ No Gemini in Build 11: the controller does the language review and records it wi
 - Typed h_when (when did you make it?): Friday night is shown in `bag`; 金曜日（の夜）, 金曜（の夜）, おととい（の夜）, 十二日（の夜）, 二日前, with or without うん and 作った／作ったの／作ったんだ／作りました／作っておいた, or a 仕事のあとに clause. Two grids (times that take に × endings; おととい／二日前 × endings without に) plus the bare times as plain answers (a grid core cannot be empty). Probe with the real dictionary: 45/45 as intended (35 natural accepts incl. kana, digits 12日 and contractions 作っといた; 10 rejects: 昨日, 昨日の夜, 今朝, 土曜日, 先週, 木曜日, 日曜日, はい, 十一日, きのう).
 - Pins: 本命 sense 3 (Valentine chocolate of genuine feeling), お返し sense 1 (return gift), 口数 1578670 (くちかず, not こうすう), うまい sense 2 (tasty), 期待 sense 1, 生チョコ 2738300, すげえ authored gloss; readings 二人 ふたり, 二月十四日 merged date, 笑 わら.
 - New canon facts I chose (the day-76 quests were written in parallel): his mother's LINE wording; his father said 「いい子だな」 three times after she left; the meeting time is not named; ハルト promises a proper White Day return.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

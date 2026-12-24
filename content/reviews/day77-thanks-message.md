@@ -14,3 +14,7 @@ No Gemini in Build 11: the controller does the language review and records it wi
 - Pins: 眺める sense 1, 寄る sense 3 (drop by), 合う sense 2 (suit), しっかり sense 4 (level-headed), そういえば 1982210 (merged), お招き authored gloss; readings お父様／お母様 merged, 手料理, 何回 なんかい, 二人 ふたり, 一人 ひとり.
 - Day 76 was written in parallel: the father's "asked about her work" follows ruling 6; his mother's reply (「しっかりした子だな」, read it many times) and the gift reactions are my new canon.
 - No probe needed (no input node).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

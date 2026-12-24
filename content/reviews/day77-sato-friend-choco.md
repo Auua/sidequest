@@ -13,3 +13,7 @@ No Gemini in Build 11: the controller does the language review and records it wi
 - New canon I chose: the daughter's name 美和 (みわ) (she signs the card); they made chocolate cookies together (a little lopsided); 佐藤さん and her daughter ate the truffles one a day; the card goes on the fridge next to the recipe card.
 - Pins: 友チョコ 2534820, お宅 sense 1, 改まる sense 3 (formal), 大事 sense 2, 失礼 sense 3 (to leave), 意外と authored gloss; readings 美和 みわ, お宅 merged, 改まった with base 改まる, 二人 ふたり, 一月 いちがつ.
 - No probe needed (no input node).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
