@@ -1,0 +1,398 @@
+# Day 104, 夕方, the コインランドリー by the station (station away slot `away: coin-laundry`; Saturday 13 March 2027). All
+#   profiles (story ruling 7, T). Spring is coming: she washes the winter 毛布 and her 布団カバー before putting them away.
+# Canon before today: day 41 (the same コインランドリー: 標準コース 八百円 約六十分, 毛布コース 千円 約七十分, only one machine
+#   big enough for a blanket; 百円玉 only, 両替機 by the entrance; usually unmanned, the owner, an older woman, comes out
+#   to clean; someone's forgotten washing; flags laundry_done = true, laundry_wait). Week 15 news: 99 moving and the new
+#   fiscal year, 102 graduations this week.
+# Flow: arrive → why (暖かくなってきた; しまう前に洗っておく) → busy (the big machine: 残り十二分; a young man on the bench)
+#   → man_sorry (あと十分ちょっと) → wait_reply (choice; etiquette: offering to take his washing out for him is the slip →
+#   wait_again with the two others) → owner_appear → owner_in (別に謝らなくていいのよ) → owner_who (branch on laundry_done: true →
+#   owner_knows; unset → owner_new) → what_q (typed: 毛布と布団カバーです; one of the two branches to owner_blanket |
+#   owner_cover) → owner_season → man_moving (来週引っ越す; 別に大変じゃない) → man_job (graduated last week; work in 大阪 from
+#   April) → congrats_q (typed: 卒業おめでとうございます／就職おめでとうございます…) → man_worry (母には「別に心配いらない」)
+#   → advice (choice, both fine) → man_relief → beep → man_done → start (毛布コース, 千円, 七十分) → owner_tip (干してから
+#   しまう) → man_leave → bench → end.
+# Grammar: g-betsuni-nai (note created in day104-cafe-date; ruling 9: taught here for every profile): owner_in (別に謝ら
+#   なくていい), man_moving (別に大変じゃない), man_worry (別に心配いらない), the wait_reply option. Review: g-te-oku (why:
+#   洗っておきたい).
+# Speech: the 店の人 (the owner from day 41) friendly plain-polite to customers (〜ね, 〜わよ, 〜のよ); the young man (a
+#   walk-on, 男の人) polite です／ます; the player polite to both.
+# Etiquette point: many people do not like strangers handling their clothes; when the owner of the washing is right
+#   there and within his time, you wait rather than offer to take it out for him (hedged: if washing is left for a long
+#   time, asking the staff is the usual way, as on day 41).
+# Reads: laundry_done (day41-laundry; true → the owner remembers her; unset → she greets a customer). Flags set: none.
+# New canon (docs/canon.md "Day 104 laundry").
+# validate warnings kept: 布団カバー (merged; authored gloss), 洗える (the potential of 洗う), せる (申し訳なさそう／お待たせ
+#   split), ピーッ (a sound), 十枚 and 七十分 (merged for their readings). Furigana right for all (export).
+# Typed answers in full forms; the engine strips fillers and a final ね／よ.
+id: day104-laundry
+title: 夕方・春の前のコインランドリー
+review: ai-checked
+start: arrive
+readings:
+  コインランドリー: こいんらんどりー   # one word; kuromoji splits it
+  毛布: もうふ
+  布団カバー: ふとんかばー             # one compound here
+  押し入れ: おしいれ
+  十二分: じゅうにふん
+  十分: じっぷん                       # あと十分ちょっと: ten minutes (not じゅうぶん)
+  七十分: ななじゅっぷん
+  千円: せんえん
+  百円玉: ひゃくえんだま
+  十枚: じゅうまい
+  一月: いちがつ
+  大阪: おおさか
+  卒業式: そつぎょうしき
+  一台: いちだい
+  方: かた                             # 持ってきてくれた方: polite "person" (ほう otherwise)
+  時間どおり: じかんどおり             # kuromoji splits 時間＋どおり
+senses:
+  正直: { id: 1377590, sense: 2 }       # 正直、ちょっと不安で: "honestly; frankly"
+  布団カバー: { gloss: "duvet cover, futon cover" }
+  時間どおり: { id: 2103620 }           # "on time"
+  しまう: { id: 1305380, sense: 3 }     # 押し入れにしまう: "to put away; to put back; to keep; to store"
+  残り: { id: 1304480, sense: 1 }       # 残り十二分: "remainder; rest"
+  干す: { id: 1603510, sense: 1 }       # 外に干す: "to air; to dry"
+nodes:
+  arrive:
+    type: line
+    text: 夕方、大きな袋を持って、駅のそばのコインランドリーに来た。袋の中は、冬の間使っていた毛布と布団カバーだ。
+    source: authored
+    hints:
+      ja: 夕方、駅の近くのコインランドリーに来ました。冬に使った毛布と布団カバーを洗います。
+      note: 「冬の間」＝冬のあいだずっと。「布団カバー」＝布団の上にかける布。
+      en: In the early evening I come to the coin laundry by the station with a big bag. Inside are the blanket and the duvet cover I've used all winter.
+    teach: { words: [袋, 布団カバー] }
+    next: why
+
+  why:
+    type: line
+    text: 最近、すっかり暖かくなってきた。押し入れにしまう前に、一度きれいに洗っておきたい。
+    source: authored
+    hints:
+      ja: もう暖かくなりました。毛布を片付ける前に、洗いたいです。
+      note: 「暖かくなってきた」＝だんだん暖かくなった（〜てくる）。「しまう」＝使わないものを、決まった所に入れる。「洗っておく」＝あとのために、前に洗う。
+      en: It's got properly warm lately. Before I put them away in the cupboard, I want to give them one good wash.
+    teach: { words: [押し入れ, しまう], grammar: [g-te-oku] }
+    next: busy
+
+  busy:
+    type: line
+    text: でも、大きい洗濯機は一台だけだ。見ると、「残り十二分」と出ている。ベンチでは、若い男の人がスマホを見ている。
+    source: authored
+    hints:
+      ja: 毛布が洗える大きい洗濯機は一つしかありません。あと十二分で終わります。ベンチに若い男の人がいます。
+      note: 「一台」＝機械を一つ、二つと数える言い方。「残り」＝あと、残っている分。
+      en: But there's only one big machine. It says "12 minutes remaining". A young man is on the bench looking at his phone.
+    teach: { words: [残り] }
+    next: man_sorry
+
+  man_sorry:
+    type: line
+    speaker: 男の人
+    text: あ、それ、僕のです。すみません、あと十分ちょっとで終わります。
+    source: authored
+    hints:
+      ja: 男の人は、その洗濯機は自分が使っていると言っています。あと十分ぐらいで終わります。
+      note: 「〜ちょっと」＝〜より少し多い（十分ちょっと＝十分と少し）。
+      en: Oh, that one's mine. Sorry, it'll be done in ten minutes or so.
+    next: wait_reply
+
+  # Options 1 and 2 are fine; option 3 is the slip (its en does not give it away).
+  wait_reply:
+    type: choice
+    text: 男の人は、申し訳なさそうな顔をしている。何て言おう？
+    source: authored
+    hints:
+      ja: 男の人は、待たせてしまうことを、すまないと思っています。返事をしましょう。
+      note: 「申し訳なさそう」＝すまないと思っている様子。「別に〜ない」＝特に〜ない。
+      en: The young man looks apologetic. What should I say?
+    options:
+      - text: 別に急いでいないので、大丈夫ですよ。
+        en: I'm not in any hurry, so it's fine.
+        next: owner_appear
+      - text: いいえ、ゆっくりどうぞ。待ちますから。
+        en: Not at all, take your time. I'll wait.
+        next: owner_appear
+      - text: じゃあ、終わったら、私が出しておきますね。
+        en: Then I'll take it out for you when it's done.
+        next: wait_again
+        etiquette:
+          ja: 知らない人に自分の服をさわられるのは、いやだと思う人が多いです。洗濯物の持ち主がそこにいて、時間どおりに使っている時は、終わるまで待つのが普通です。長い時間そのままになっている時は、お店の人に聞くといいでしょう。
+          en: Many people don't like strangers handling their clothes. When the owner of the washing is right there and within his time, people usually just wait until it finishes. If washing has been left for a long time, asking the staff is the usual way.
+
+  wait_again:
+    type: choice
+    text: 男の人は、少し困った顔で「あ、いえ、自分で出しますので……」と言った。そうか、自分の服だもんね。言い直そう。
+    source: authored
+    hints:
+      ja: 男の人は、自分で洗濯物を出したいです。急いでいないと、もう一度言いましょう。
+      note: 「困った顔」＝どうしようと思っている顔。「言い直す」＝もう一度、ちがう言い方で言う。
+      en: "He looks a little awkward and says, \"Oh, no, I'll take it out myself...\" Of course, they're his clothes. Let me put it another way."
+    options:
+      - text: あ、そうですよね。別に急いでいないので、大丈夫です。
+        en: Oh, of course. I'm not in any hurry, so it's fine.
+        next: owner_appear
+      - text: すみません。ゆっくりどうぞ。待ちますから。
+        en: Sorry. Take your time. I'll wait.
+        next: owner_appear
+
+  owner_appear:
+    type: line
+    text: その時、奥から、モップを持ったお店の人が出てきた。年配の女の人だ。
+    source: authored
+    hints:
+      ja: お店のうしろから、そうじの道具を持ったお店の人が来ました。
+      note: 「奥」＝店のうしろのほう、中のほう。「モップ」＝床をそうじする道具。
+      en: Just then the owner comes out from the back with a mop.
+    teach: { words: [奥] }
+    next: owner_in
+
+  owner_in:
+    type: line
+    speaker: 店の人
+    text: そうよ、別に謝らなくていいのよ。ちゃんと時間どおりに使ってるんだから。
+    source: authored
+    hints:
+      ja: お店の人が来て、男の人に「謝らなくていい」と言っています。時間を守って使っているからです。
+      note: 「別に〜なくていい」＝特に〜する必要はない。「時間どおり」＝決まった時間のとおり。
+      en: That's right, there's no need to apologise. You're using it right on time.
+    teach: { words: [謝る, 時間どおり], grammar: [g-betsuni-nai] }
+    next: owner_who
+
+  owner_who:
+    type: branch
+    if: { flag: laundry_done, equals: true }
+    then: owner_knows
+    else: owner_new
+
+  owner_knows:
+    type: line
+    speaker: 店の人
+    text: あら、一月に毛布を持ってきてくれた方ね。今日は何を洗うの？
+    source: authored
+    hints:
+      ja: お店の人は、一月にもあなたが来たことを覚えています。今日は何を洗うか聞いています。
+      note: 「方」＝「人」のていねいな言い方。「〜てくれた」＝わたしのために〜した。
+      en: Oh, you're the one who brought a blanket in January, aren't you? What are you washing today?
+    next: what_q
+
+  owner_new:
+    type: line
+    speaker: 店の人
+    text: いらっしゃい。今日は何を洗うの？
+    source: authored
+    hints:
+      ja: お店の人が出てきました。今日は何を洗うか聞いています。
+      note: 「いらっしゃい」＝「いらっしゃいませ」のくだけた言い方。「何を」＝どんなものを。
+      en: Welcome. What are you washing today?
+    next: what_q
+
+  # Both items → owner_season; one of the two is right as far as it goes and branches to a line naming the other.
+  what_q:
+    type: input
+    text: 袋を少し開けて、中を見せながら答えよう。
+    source: authored
+    hints:
+      ja: 「毛布と布団カバーです」と答えましょう。
+      note: 「AとB」＝二つのものを、ならべて言う。「〜を洗いに来ました」＝洗うために来ました。
+      en: I'll open the bag a little and answer while showing her. (A blanket and a duvet cover.)
+    accept:
+      - prefix: ['', 冬の, 冬に使った, 冬の間使っていた]
+        core: [毛布と布団カバーです, 布団カバーと毛布です, 毛布と布団カバー, 布団カバーと毛布, 毛布と布団カバーを洗いに来ました, 布団カバーと毛布を洗いに来ました, 毛布と布団カバーを洗います, 毛布と布団カバーを洗いたいんです, 毛布と布団カバーを洗いたくて, 毛布と布団のカバーです, 毛布とカバーです, 毛布と布団カバーなんです]
+      - prefix: ['', 今日は、, しまう前に、]
+        core: [毛布と布団カバーです, 毛布と布団カバーを洗いに来ました, 毛布と布団カバーを洗います]
+    next: owner_season
+    branches:
+      - accept:
+          - prefix: ['', 冬の, 冬に使った, 今日は、]
+            core: [毛布です, 毛布, 毛布を洗いに来ました, 毛布を洗います, 毛布を洗いたいんです]
+        next: owner_blanket
+      - accept:
+          - prefix: ['', 冬の, 今日は、]
+            core: [布団カバーです, 布団カバー, 布団カバーを洗いに来ました, 布団カバーを洗います]
+        next: owner_cover
+
+  owner_blanket:
+    type: line
+    speaker: 店の人
+    text: 毛布ね。……あら、布団カバーも入ってるわね。一緒に洗えるわよ。
+    source: authored
+    hints:
+      ja: お店の人は、袋の中に布団カバーもあるのを見ました。毛布といっしょに洗えます。
+      note: 「〜も入ってる」＝ほかに、〜も中にある。「一緒に」＝同じ時に、同じ所で。
+      en: A blanket, then. ...Oh, there's a duvet cover in there too. You can wash them together.
+    next: owner_season
+
+  owner_cover:
+    type: line
+    speaker: 店の人
+    text: 布団カバーね。……あら、毛布も入ってるわね。一緒に洗えるわよ。
+    source: authored
+    hints:
+      ja: お店の人は、袋の中に毛布もあるのを見ました。布団カバーといっしょに洗えます。
+      note: 「〜も入ってる」＝ほかに、〜も中にある。「一緒に」＝同じ時に、同じ所で。
+      en: A duvet cover, then. ...Oh, there's a blanket in there too. You can wash them together.
+    next: owner_season
+
+  owner_season:
+    type: line
+    speaker: 店の人
+    text: もう冬も終わりね。この時期は、しまう前に洗いに来る人が多いのよ。
+    source: authored
+    hints:
+      ja: 冬が終わります。今ごろは、冬のものを片付ける前に洗いに来る人がたくさんいます。
+      note: 「この時期」＝今ごろ、この季節。「〜に来る」＝〜するために来る。
+      en: Winter's nearly over. This time of year lots of people come in to wash things before putting them away.
+    teach: { words: [時期] }
+    next: man_moving
+
+  man_moving:
+    type: line
+    speaker: 男の人
+    text: 僕、来週引っ越すんです。布団もカーテンも、全部洗ってから出ようと思って。荷物は少ないので、別に大変じゃないんですけど。
+    source: authored
+    hints:
+      ja: 男の人は、来週引っ越します。部屋を出る前に、布団とカーテンを洗っています。荷物が少ないので、大変ではありません。
+      note: 「引っ越す」＝住む所を変える。「〜てから」＝〜したあとで。「別に〜ない」＝特に〜ない（別に大変じゃない＝そんなに大変ではない）。
+      en: I'm moving next week. I thought I'd wash everything, futon and curtains too, before I move out. I haven't got much stuff, so it's not really hard work.
+    teach: { words: [引っ越す, カーテン], grammar: [g-betsuni-nai] }
+    next: man_job
+
+  man_job:
+    type: line
+    speaker: 男の人
+    text: この前、卒業式があって。四月から、大阪で働くんです。
+    source: authored
+    hints:
+      ja: 男の人は、少し前に大学を卒業しました。四月から、大阪の会社で働きます。
+      note: 「卒業式」＝学校が終わる時のお祝いの会。「〜があって」＝〜があったので（話し言葉で、文の途中で止める）。
+      en: We had our graduation ceremony the other day. I start work in Osaka in April.
+    teach: { words: [卒業式] }
+    next: congrats_q
+
+  # Congratulations on the graduation, the new job or both are all right.
+  congrats_q:
+    type: input
+    text: 卒業して、四月から社会人だ。お祝いを言おう。
+    source: authored
+    hints:
+      ja: 「ご卒業、おめでとうございます」と言いましょう。
+      note: 知らない人や目上の人には「ご卒業」「ご就職」のように「ご」をつけると、ていねいです。
+      en: He's graduated and starts working in April. Congratulate him.
+    accept:
+      - prefix: ['', そうなんですか、, それは、, わあ、, 本当に]
+        core: [ご卒業おめでとうございます, 卒業おめでとうございます, おめでとうございます, ご就職おめでとうございます, 就職おめでとうございます, ご卒業とご就職おめでとうございます, 卒業と就職おめでとうございます, ご卒業おめでとうございます。お仕事、頑張ってください, おめでとうございます。頑張ってください, ご卒業おめでとうございます。頑張ってください]
+      - 卒業おめでとう        # casual from an older stranger: still a warm congratulation
+      - おめでとう
+    next: man_worry
+
+  man_worry:
+    type: line
+    speaker: 男の人
+    text: ありがとうございます。でも、正直、ちょっと不安で。母には「別に心配いらない」って言ってるんですけど。
+    source: authored
+    hints:
+      ja: 男の人は、新しい仕事が少し心配です。でも、お母さんには「心配しなくていい」と言っています。
+      note: 「別に心配いらない」＝特に心配する必要はない。「〜って言ってる」＝〜と言っている。
+      en: Thank you. But honestly, I'm a bit nervous. I keep telling my mum there's nothing to worry about, though.
+    teach: { words: [正直, 心配], grammar: [g-betsuni-nai] }
+    next: advice
+
+  # Both options are fine.
+  advice:
+    type: choice
+    text: 私も、最初の年はそうだった。何て言おう？
+    source: authored
+    hints:
+      ja: あなたも、仕事を始めた時は不安でした。男の人に、やさしく話しましょう。
+      note: 「最初」＝いちばん初め。「〜ばいい」＝〜したら、それでいい。
+      en: I was the same in my first year. What should I say?
+    options:
+      - text: 最初は、みんな不安ですよ。私もそうでした。
+        en: Everyone's nervous at first. I was too.
+        next: man_relief
+      - text: 大丈夫ですよ。分からないことは、先輩に聞けばいいんです。
+        en: You'll be fine. Anything you don't know, you can just ask your seniors.
+        next: man_relief
+
+  man_relief:
+    type: line
+    speaker: 男の人
+    text: そう言ってもらえると、ちょっと安心します。
+    source: authored
+    hints:
+      ja: あなたの言葉を聞いて、男の人は少し安心しました。
+      note: 「〜てもらえると」＝人に〜してもらった時は。「安心する」＝心配がなくなる。
+      en: It helps to hear you say that.
+    teach: { words: [安心] }
+    next: beep
+
+  beep:
+    type: line
+    text: ピーッと音がして、大きい洗濯機が止まった。男の人はすぐに立ち上がって、乾いた洗濯物を袋に入れた。
+    source: authored
+    hints:
+      ja: 洗濯機が終わりました。男の人は、すぐに洗濯物を出しました。
+      note: 「ピーッ」＝機械の音。「立ち上がる」＝座っていた人が立つ。「乾く」＝水がなくなる。
+      en: There's a beep and the big machine stops. He gets up at once and puts his dry washing in his bag.
+    teach: { words: [乾く] }
+    next: man_done
+
+  man_done:
+    type: line
+    speaker: 男の人
+    text: お待たせしました。どうぞ。
+    source: authored
+    hints:
+      ja: 待ってくれてありがとう、どうぞ使ってください、と言っています。
+      note: 「お待たせしました」＝待たせてすみません、という言い方。
+      en: Sorry to keep you waiting. Go ahead.
+    next: start
+
+  start:
+    type: line
+    text: 毛布と布団カバーを入れて、毛布コースを選んだ。百円玉を十枚入れて、スタートを押す。七十分だ。
+    source: authored
+    hints:
+      ja: 洗濯機に毛布とカバーを入れて、千円を入れて、スタートしました。七十分かかります。
+      note: 「選ぶ」＝いくつかの中から決める。「百円玉」＝百円のお金（コイン）。
+      en: I put in the blanket and the duvet cover and choose the blanket course. Ten 100-yen coins, then Start. Seventy minutes.
+    next: owner_tip
+
+  owner_tip:
+    type: line
+    speaker: 店の人
+    text: 乾燥まで入ってるけど、しまう前に、天気のいい日に少し外に干すといいわよ。
+    source: authored
+    hints:
+      ja: 機械で乾かしますが、片付ける前に、晴れた日に外で少し干すのもいいそうです。
+      note: 「乾燥」＝かわかすこと。「干す」＝洗ったものを、日や風に当てて乾かす。「〜といい」＝〜したほうがいい。
+      en: Drying's included, but before you put them away, it's good to air them outside a bit on a sunny day.
+    teach: { words: [乾燥, 干す] }
+    next: man_leave
+
+  man_leave:
+    type: line
+    text: 男の人は「お先に失礼します」と頭を下げて、大きな袋を持って帰っていった。がんばってください、と見送った。
+    source: authored
+    hints:
+      ja: 男の人は、あいさつをして帰りました。あなたは「がんばってください」と言いました。
+      note: 「お先に失礼します」＝先に帰ります、というていねいな言い方。「見送る」＝帰っていく人を見ている。
+      en: He bows, says "Excuse me for leaving first", and heads off with his big bag. I see him off with a "good luck".
+    teach: { words: [見送る] }
+    next: bench
+
+  bench:
+    type: line
+    text: ベンチに座って、ゆっくり回る毛布を眺める。窓の外は、まだ明るい。春は、もうすぐそこだ。
+    source: authored
+    hints:
+      ja: ベンチに座って、洗濯機の中の毛布を見ています。外はまだ明るいです。もうすぐ春です。
+      note: 「眺める」＝しばらく、ゆっくり見る。「もうすぐそこだ」＝とても近くまで来ている。
+      en: I sit on the bench and watch the blanket turning slowly. Outside, it's still light. Spring's just around the corner.
+    teach: { words: [眺める] }
+    next: end
+
+  end:
+    type: end

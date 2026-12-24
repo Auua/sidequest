@@ -1,0 +1,410 @@
+# Day 100, 昼 at the office (Tuesday 9 March 2027; all profiles; C T). Story ruling 3: the team 花見. This morning's news
+#   gave the first 開花予想 (this town: 開花 about 24 Mar, 満開 about 1 Apr). In the lunch break 中村さん, this year's 幹事,
+#   plans the team's 花見 in 中央公園: 鈴木さん asks whether the cherry trees all flower on the same day (場所によって／
+#   日当たりによって／年によって違う); 満開が四月一日だとすれば the player picks the day (typed; Fri 2 Apr after work, 夜桜);
+#   田中先輩 will be in 横浜 by then; the plan is tentative (仮); 鈴木さん, the youngest, keeps the spot and the player goes
+#   with him.
+# Canon before today: day 82 (田中先輩 to the 横浜支社 from 1 April); ruling 1 (her last office day Fri 12 Mar, in 横浜 from
+#   Sat 13 Mar); day 63 (the 梅まつり in 中央公園); day 85 (中村さん helped the 幹事 of the 送別会); day 99 (the new hire
+#   joins in April). Calendar: Thu 1 Apr (the new fiscal year, the 入社式, Month 4 day 123), Fri 2 Apr, Sat 3 Apr, Wed 31 Mar
+#   (年度末). The news (day 100): 開花予想 good news.
+# Flow: open (開花予想) → forecast (document) → nakamura_plan (幹事) → suzuki_q → tanaka_place (場所によって／日当たりに
+#   よって違う) → nakamura_year (年によっても) → nakamura_cond (満開が四月一日だとすれば) → when_q (typed: 二日の金曜日が
+#   いいです; 一日 branches to nakamura_thu, the weekend to nakamura_weekend, 三十一日 to nakamura_early) → nakamura_fri
+#   (だとすると; 見ごろのはず) → tanaka_yokohama → nakamura_invite → tanaka_reply (来るとしたら) → nakamura_rain (仮) →
+#   nakamura_basho (場所取り) → suzuki_me → spot (choice; etiquette: leaving it all to the youngest is the slip →
+#   spot_again with the two others) → suzuki_relief → tanaka_tip (持っていくといい; 寒いはず) → nakamura_close → close.
+# Grammar (coverage map, day 100; must-teach):
+#   g-ni-yotte-chigau (new; vault "～によって (riippuen, vaihtelu)"): tanaka_place (場所によって、…日当たりによって違う),
+#     nakamura_year (年によっても違う).
+#   g-to-sureba (new; vault "～とすれば・としたら・とすると (oletetaan etta)"): nakamura_cond (だとすれば), nakamura_fri
+#     (だとすると), tanaka_reply (来るとしたら), nakamura_rain (降ったとしたら).
+#   Review g-to-ii-tara-ii (といい): tanaka_tip (持っていくといいよ). Review g-hazu-desu (はずです): nakamura_fri (見ごろの
+#     はず), tanaka_tip (寒いはず).
+# Registers: 中村さん casual and bubbly; 田中先輩 casual; 鈴木さん polite; the player です／ます to 田中先輩, polite-casual to
+#   中村さん and 鈴木さん.
+# Etiquette point: at many workplaces the youngest keeps the 花見 spot, but seniors often help rather than leave it all to
+#   one person (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 100 hanami plan"): the team holds a 花見 every year; 幹事 this year 中村さん; place 中央公園;
+#   **tentatively (仮) Fri 2 Apr after work (夜桜)**, next week if it rains; 中村さん asks 部長; 鈴木さん keeps the spot with
+#   the player; 田中先輩 will be in 横浜 (send her photos); last year the trees were in full bloom by the end of March.
+# validate warnings kept: the dates merged by readings: (三月九日, 三月二十四日, 四月一日, 四月二日; read correctly), 中央公園
+#   (merged place name), だとすれば (だ＋とすれば, the target form; split as one token by kuromoji, no entry).
+id: day100-hanami-plan
+title: 昼・お花見の計画
+review: ai-checked
+start: open
+readings:
+  田中: たなか
+  鈴木: すずき
+  中村: なかむら
+  横浜: よこはま
+  三月九日: さんがつここのか
+  三月二十四日: さんがつにじゅうよっか
+  四月一日: しがつついたち
+  四月二日: しがつふつか
+  一日: ついたち
+  二日: ふつか
+  三日: みっか
+  四日: よっか
+  三十一日: さんじゅういちにち
+  四月: しがつ
+  ブルーシート: ぶるーしーと   # merged: kuromoji splits ブルー＋シート
+  中央公園: ちゅうおうこうえん
+  日当たり: ひあたり
+  夜桜: よざくら
+  場所取り: ばしょとり
+  見ごろ: みごろ
+  入社式: にゅうしゃしき
+  年度末: ねんどまつ
+  一人: ひとり
+  仮決定: かりけってい
+  何て: なんて
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  開花: { id: 1202550, sense: 1 }
+  日当たり: { id: 1601420, sense: 1 }
+  花見: 1194660
+  夜桜: 1536760
+  見ごろ: 1259590
+  場所取り: 2838793
+  仮決定: { gloss: "provisional decision (decided for now; may change)" }
+  とりあえず: { id: 1598980, sense: 2 }   # for now, for the time being
+  ブルーシート: 2088690
+nodes:
+  open:
+    type: line
+    text: 三月九日、火曜日。昼休み、中村さんがスマホを見せてくれた。今朝のニュースで、今年初めての桜の開花予想が出たのだ。
+    source: authored
+    hints:
+      ja: 中村さんが、スマホでニュースを見せてくれました。桜がいつ咲くか、今年初めての予想が出ました。
+      note: 「開花」＝花が咲き始めること。「予想」＝これからどうなるか、前もって考えること。「〜のだ」＝理由や事情を説明する。
+      en: Tuesday, the ninth of March. In the lunch break, Nakamura-san showed me her phone. This morning's news had the year's first cherry blossom forecast.
+    teach: { words: [開花, 予想] }
+    next: forecast
+
+  forecast:
+    type: line
+    style: document
+    text: |-
+      桜の開花予想（この町）
+      開花　三月二十四日ごろ
+      満開　四月一日ごろ
+    source: authored
+    hints:
+      ja: この町の桜は、三月二十四日ごろに咲き始めて、四月一日ごろに、全部の花が咲くそうです。
+      note: 「満開」＝花が全部咲いている状態。「〜ごろ」＝だいたいその日、その時。
+      en: "Cherry blossom forecast (this town) / First blossoms: around 24 March / Full bloom: around 1 April"
+    teach: { words: [満開] }
+    next: nakamura_plan
+
+  nakamura_plan:
+    type: line
+    speaker: nakamura
+    text: うちのチーム、毎年お花見をするの。今年の幹事は私！ 場所は、いつもの中央公園ね。
+    source: authored
+    hints:
+      ja: 中村さんのチームは、毎年みんなで桜を見に行きます。今年は中村さんが準備をします。
+      note: 「お花見」＝桜の花を見ながら、食べたり飲んだりして楽しむこと。「幹事」＝会の準備をして、まとめる人。
+      en: Our team goes cherry blossom viewing every year. This year I'm the organiser! The place is Chuo Park, as usual.
+    teach: { words: [花見, 幹事] }
+    next: suzuki_q
+
+  suzuki_q:
+    type: line
+    speaker: suzuki
+    text: 桜って、どこでも同じ日に咲くんじゃないんですか？
+    source: authored
+    hints:
+      ja: 鈴木さんは、桜はどこでも同じ日に咲くと思っていました。
+      note: 「〜って」＝「〜は」の話し言葉。「〜んじゃないんですか」＝〜だと思っていたけど、ちがいますか。
+      en: Don't cherry trees flower on the same day everywhere?
+    teach: { words: [桜, 咲く] }
+    next: tanaka_place
+
+  tanaka_place:
+    type: line
+    speaker: tanaka
+    text: 場所によって、咲く時期が違うのよ。南のほうが早いし、同じ公園の中でも、日当たりによって違うの。
+    source: authored
+    hints:
+      ja: 場所が違うと、咲く日も違います。南は早く咲きます。同じ公園でも、日がよく当たる木は早く咲きます。
+      note: 「Nによって違う」＝Nが違うと、それに合わせて違う。「時期」＝何かが起きるころ。「日当たり」＝日の光がよく当たるかどうか。
+      en: It depends on the place. They flower earlier in the south, and even in the same park it depends on how much sun a tree gets.
+    teach: { words: [時期, 南, 日当たり], grammar: [g-ni-yotte-chigau] }
+    next: nakamura_year
+
+  nakamura_year:
+    type: line
+    speaker: nakamura
+    text: 年によっても違うしね。去年は、三月の終わりに、もう満開だったよ。
+    source: authored
+    hints:
+      ja: 毎年、同じ日ではありません。去年は、三月の終わりに全部咲いていました。
+      note: 「年によっても」＝年が違うと、それも違う。「もう」＝思ったより早く。
+      en: It varies from year to year, too. Last year they were already in full bloom at the end of March.
+    teach: { words: [去年], grammar: [g-ni-yotte-chigau] }
+    next: nakamura_cond
+
+  nakamura_cond:
+    type: line
+    speaker: nakamura
+    text: 平日の、仕事のあとがいいな。夜桜！ ……満開が四月一日だとすれば、いつがいいと思う？
+    source: authored
+    hints:
+      ja: 中村さんは、仕事のある日の夜に、桜を見たいと思っています。満開が四月一日なら、どの日がいいでしょう。
+      note: 「〜だとすれば」＝本当にそうかはわからないけれど、そうだと考えると。「平日」＝土曜・日曜・祝日ではない日。「夜桜」＝夜に見る桜。
+      en: A weekday, after work, would be nice. Cherry blossoms at night! ...If full bloom is on 1 April, when do you think would be good?
+    teach: { words: [平日, 夜桜], grammar: [g-to-sureba] }
+    next: when_q
+
+  # The target: the day after full bloom, Fri 2 April after work (二日の金曜日がいいです and the like: the date, the weekday,
+  # 夜, decision forms). Other real answers branch to a short reply and rejoin: 一日 (Thu; the 入社式) → nakamura_thu, the
+  # weekend → nakamura_weekend, 三十一日 (Wed; 年度末) → nakamura_early. A bare はい does not name a day.
+  when_q:
+    type: input
+    text: スマホのカレンダーを見る。四月一日は、木曜日だ。
+    source: authored
+    hints:
+      ja: 満開の次の日は、四月二日の金曜日です。仕事のあとに行けます。日にちか曜日で答えましょう。
+      note: 「二日」＝ふつか。「〜がいいです」「〜にしましょう」で、自分の考えを言えます。
+      en: I look at the calendar on my phone. 1 April is a Thursday.
+    accept:
+      - prefix: ['', 四月, 満開の次の日の, 次の日の]
+        core: [二日の金曜日がいいです, 二日の金曜日です, 二日の金曜日, 二日の金曜日の夜がいいです, 二日の金曜日の夜, 二日の金曜日にしましょう, 二日の金曜日はどうですか, 二日がいいです, 二日です, 二日, 二日の夜がいいです, 二日の夜, 二日にしましょう, 二日はどうですか, 二日の金曜日がいいと思います, 二日がいいと思います, 二日がいい, 二日の金曜日がいい, 二日にしよう]
+      - prefix: ['', 次の, 次の日の, 満開の次の日の, 二日の]
+        core: [金曜日がいいです, 金曜日です, 金曜日, 金曜日の夜がいいです, 金曜日の夜, 金曜日にしましょう, 金曜日はどうですか, 金曜日がいいと思います, 金曜日の仕事のあとがいいです, 金曜日がいい, 金曜日にしよう, 金曜, 金曜がいいです, 金曜の夜がいいです]
+      - 満開の次の日がいいです
+      - 次の日がいいです
+    next: nakamura_fri
+    branches:
+      - accept:
+          - prefix: ['', 四月, 満開の]
+            core: [一日の木曜日がいいです, 一日の木曜日, 一日がいいです, 一日です, 一日, 一日にしましょう, 一日の夜がいいです]
+          - prefix: ['', 一日の]
+            core: [木曜日がいいです, 木曜日です, 木曜日, 木曜日の夜がいいです, 木曜日にしましょう]
+          - 満開の日がいいです
+        next: nakamura_thu
+      - accept:
+          - prefix: ['', 三日の, 四月三日の, 四日の, 四月四日の]
+            core: [土曜日がいいです, 土曜日, 日曜日がいいです, 日曜日]
+          - prefix: ['', 四月]
+            core: [三日がいいです, 三日, 四日がいいです, 四日]
+          - prefix: ['', 次の]
+            core: [週末がいいです, 週末, 土日がいいです, 土曜日か日曜日がいいです]
+        next: nakamura_weekend
+      - accept:
+          - prefix: ['', 三月]
+            core: [三十一日の水曜日がいいです, 三十一日がいいです, 三十一日]
+          - prefix: ['', 三十一日の]
+            core: [水曜日がいいです, 水曜日]
+        next: nakamura_early
+
+  nakamura_thu:
+    type: line
+    speaker: nakamura
+    text: 一日は、入社式があって、部長も忙しいんだよね。満開の日じゃなくても、次の日の二日なら、大丈夫でしょ。
+    source: authored
+    hints:
+      ja: 四月一日は、新しい社員が会社に入る日なので、忙しいです。次の日の二日の金曜日にします。
+      note: 「入社式」＝新しい社員が会社に入る時の式。「〜でしょ」＝「〜でしょう」の話し言葉。
+      en: The first is the welcome ceremony for new hires, so the department head's busy. Even if it's not full bloom day itself, the next day, the second, should be fine.
+    teach: { words: [入社式] }
+    next: nakamura_fri
+
+  nakamura_weekend:
+    type: line
+    speaker: nakamura
+    text: 週末だと、家族と過ごす人も多いからね。やっぱり、平日の仕事のあとにしよう。次の日の、二日の金曜日でどう？
+    source: authored
+    hints:
+      ja: 土曜日や日曜日は、家族と過ごしたい人がいます。仕事のある日の夜にします。四月二日の金曜日です。
+      note: 「過ごす」＝時間を使って、そこにいる。「〜でどう？」＝〜にするのは、どうですか。
+      en: At the weekend a lot of people spend time with their families. Let's do it after work on a weekday after all. How about the next day, Friday the second?
+    teach: { words: [週末, 過ごす] }
+    next: nakamura_fri
+
+  nakamura_early:
+    type: line
+    speaker: nakamura
+    text: 三十一日は年度末だから、みんな忙しいよ（笑）。それに、まだ満開じゃないかも。満開の次の日の、二日の金曜日でどう？
+    source: authored
+    hints:
+      ja: 三月三十一日は、会社の一年の最後の日なので、とても忙しいです。四月二日の金曜日にします。
+      note: 「年度末」＝会社の一年（年度）の終わり。「〜かも」＝「〜かもしれない」の話し言葉。
+      en: The thirty-first is the end of the fiscal year, so everyone's swamped (lol). And they might not be in full bloom yet. How about Friday the second, the day after?
+    teach: { words: [年度末] }
+    next: nakamura_fri
+
+  nakamura_fri:
+    type: line
+    speaker: nakamura
+    text: よし。満開が一日だとすると、二日の金曜日の夜は、ちょうど見ごろのはず！
+    source: authored
+    hints:
+      ja: 満開が四月一日なら、二日の夜は、桜がいちばんきれいな時だと思います。
+      note: 「〜とすると」＝そうだと考えると。「見ごろ」＝見るのにいちばんいい時。「〜はず」＝理由があって、きっとそうだと思う。
+      en: Right. If full bloom is on the first, then Friday night, the second, should be just the best time to see them!
+    teach: { words: [見ごろ], grammar: [g-to-sureba, g-hazu-desu] }
+    next: tanaka_yokohama
+
+  tanaka_yokohama:
+    type: line
+    speaker: tanaka
+    text: 二日かあ。……その頃、私はもう横浜だね。
+    source: authored
+    hints:
+      ja: 四月二日には、田中先輩はもう横浜で働いています。少し寂しそうです。
+      note: 「〜かあ」＝考えながら言う時の、のばした言い方。「その頃」＝その時。
+      en: The second, huh. ...By then I'll already be in Yokohama.
+    teach: { words: [頃] }
+    next: nakamura_invite
+
+  nakamura_invite:
+    type: line
+    speaker: nakamura
+    text: 田中さんも、来られたら来てくださいよ！ みんな、待ってますから。
+    source: authored
+    hints:
+      ja: 中村さんは、田中先輩もできれば来てほしいと思っています。
+      note: 「来られる」＝「来る」の可能形（来ることができる）。「待ってます」＝「待っています」の話し言葉。
+      en: Tanaka-san, come if you can! Everyone will be waiting for you.
+    next: tanaka_reply
+
+  tanaka_reply:
+    type: line
+    speaker: tanaka
+    text: ありがとう。でも、金曜日の夜に横浜から来るとしたら、帰りが大変かな。写真、たくさん送ってね。
+    source: authored
+    hints:
+      ja: 田中先輩は、横浜から来ると、帰るのが大変だと思っています。だから、写真を送ってほしいそうです。
+      note: 「〜としたら」＝もしそうするなら、と考えると。「帰り」＝帰る時、帰る道。
+      en: Thanks. But if I came from Yokohama on a Friday night, getting home would be hard. Send me lots of photos, okay?
+    teach: { words: [帰り], grammar: [g-to-sureba] }
+    next: nakamura_rain
+
+  nakamura_rain:
+    type: line
+    speaker: nakamura
+    text: もちろん！ 雨が降ったとしたら、次の週にしようか。とりあえず、四月二日の金曜日で、仮決定！
+    source: authored
+    hints:
+      ja: 雨の時は、次の週にします。今は、四月二日の金曜日に、とりあえず決めました。まだ本当に決まったわけではありません。
+      note: 「〜たとしたら」＝もし〜たら。「とりあえず」＝今はひとまず。「仮決定」＝あとで変わるかもしれないけれど、今はそう決めること。
+      en: Of course! If it rains, shall we make it the week after? For now, Friday 2 April, provisionally decided!
+    teach: { words: [とりあえず, 仮決定], grammar: [g-to-sureba] }
+    next: nakamura_basho
+
+  nakamura_basho:
+    type: line
+    speaker: nakamura
+    text: それで、場所取りなんだけど……。うちでは毎年、いちばん若い人の仕事なんだよね。
+    source: authored
+    hints:
+      ja: お花見の場所を、先に行って取っておく人が必要です。このチームでは、いちばん若い人がします。
+      note: 「場所取り」＝花見などで、早く行って、みんなの場所を取っておくこと。「若い」＝年が少ない。
+      en: And about keeping the spot... In our team it's always the youngest person's job.
+    teach: { words: [場所取り, 若い] }
+    next: suzuki_me
+
+  suzuki_me:
+    type: line
+    speaker: suzuki
+    text: えっ、僕ですか？ 場所取りって、何をすればいいんですか？
+    source: authored
+    hints:
+      ja: 鈴木さんは、チームでいちばん若いです。場所取りをしたことがないので、困っています。
+      note: 「〜ればいい」＝どうするのがいいか聞く言い方（何をすればいいですか）。
+      en: Huh, me? What do you actually do when you keep the spot?
+    next: spot
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  spot:
+    type: choice
+    text: 鈴木さんの指導係として、何て言おう。
+    source: authored
+    hints:
+      ja: 鈴木さんは、場所取りをしたことがなくて、心配しています。何と言うか選びましょう。
+      note: 「指導係」＝新しい人に仕事を教える係。「〜として」＝〜の立場で。
+      en: As Suzuki-san's mentor, what should I say?
+    options:
+      - text: 鈴木さん、私も一緒に行きますよ。
+        en: I'll come with you, Suzuki-san.
+        next: suzuki_relief
+      - text: 一人だと大変だから、二人で行きましょう。
+        en: It's a lot for one person, so let's go together.
+        next: suzuki_relief
+      - text: 若い人の仕事だもんね。がんばってね。
+        en: It's the young one's job, after all. Good luck.
+        next: spot_again
+        etiquette:
+          ja: 場所取りは若い人の仕事、という職場もあります。でも、一人に全部まかせないで、先輩が手伝ったり、一緒に行ったりすることも多いです。初めての人なら、なおさら喜ばれるでしょう。
+          en: At some workplaces keeping the spot is the youngest person's job. But seniors often help or go along rather than leave it all to one person, all the more when it's the person's first time.
+
+  # After the slip: only the two remaining options.
+  spot_again:
+    type: choice
+    speaker: tanaka
+    text: 鈴木さん、場所取りは初めてでしょう？ 一人だと、ちょっとかわいそうかな。
+    source: authored
+    hints:
+      ja: 田中先輩は、初めての鈴木さんが一人で行くのは大変だと思っています。
+      note: 「かわいそう」＝その人が大変で、気の毒だと思う気持ち。
+      en: It's Suzuki-san's first time keeping a spot, isn't it? Leaving him on his own seems a bit harsh.
+    options:
+      - text: そうですね。鈴木さん、私も一緒に行きますよ。
+        en: You're right. I'll come with you, Suzuki-san.
+        next: suzuki_relief
+      - text: そうですね。一人だと大変だから、二人で行きましょう。
+        en: You're right. It's a lot for one person, so let's go together.
+        next: suzuki_relief
+
+  suzuki_relief:
+    type: line
+    speaker: suzuki
+    text: ありがとうございます！ 一人だと、どこに座ればいいかも、わからなくて。
+    source: authored
+    hints:
+      ja: 鈴木さんは、とても安心しました。一人だと、どの場所がいいかわかりません。
+      note: 「〜かも」＝〜ということも（ここでは「わからない」に続く）。「〜なくて」＝〜ないので（理由）。
+      en: Thank you! On my own I wouldn't even know where to sit.
+    next: tanaka_tip
+
+  tanaka_tip:
+    type: line
+    speaker: tanaka
+    text: 場所取りの時は、ブルーシートと、温かい飲み物を持っていくといいよ。夜は、まだ寒いはずだから。
+    source: authored
+    hints:
+      ja: 場所取りには、地面にしく青いシートと、温かい飲み物を持っていきましょう。四月の夜は、まだ寒いです。
+      note: 「〜といいよ」＝そうするのがいい（アドバイス）。「ブルーシート」＝地面にしく、青いビニールのシート。「〜はず」＝きっとそうだ。
+      en: When you keep the spot, take a blue tarp and something warm to drink. The evenings should still be cold.
+    teach: { words: [ブルーシート, 温かい], grammar: [g-to-ii-tara-ii, g-hazu-desu] }
+    next: nakamura_close
+
+  nakamura_close:
+    type: line
+    speaker: nakamura
+    text: さすが田中さん。部長には、私から聞いておくね。あー、楽しみ！
+    source: authored
+    hints:
+      ja: 中村さんは、田中先輩のアドバイスに感心しています。部長には中村さんが話します。
+      note: 「さすが」＝思っていたとおり、すばらしい。「〜ておく」＝前もってする。
+      en: That's Tanaka-san for you. I'll ask the department head myself. Ahh, I can't wait!
+    teach: { words: [さすが] }
+    next: close
+
+  close:
+    type: line
+    text: 開花まで、あと二週間ぐらい。今年の春は、いつもより、待ち遠しい。
+    source: authored
+    hints:
+      ja: 桜が咲くまで、あと二週間ぐらいです。今年は、春が来るのが楽しみです。
+      note: 「待ち遠しい」＝早く来てほしいと、楽しみに待つ気持ち。「〜より」＝くらべる時に使う。
+      en: About two weeks until the first blossoms. This year I'm looking forward to spring more than usual.
+    teach: { words: [待ち遠しい] }
+    next: done
+
+  done:
+    type: end
