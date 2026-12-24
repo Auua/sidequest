@@ -31,6 +31,8 @@ const GRADIENTS: Record<string, [string, string]> = {
   depato: ['#f3e4ec', '#d9b8c8'],
   'train-local': ['#dbe9f3', '#b9c9a7'],
   'haruto-home': ['#f5e8d3', '#c9a47a'],
+  'lost-found': ['#e8eef5', '#b3bfd0'],
+  zeimusho: ['#e9e6dc', '#b5ae98'],
 }
 const FALLBACK: [string, string] = ['#d3f0eb', '#f4f1fa']
 

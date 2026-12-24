@@ -462,9 +462,9 @@ export type CounterLimit =
 
 const KANJI_NUMERALS = /^[〇一二三四五六七八九十百千万]+$/
 /** A date fused into one token by a `readings:` merge (一月一日 いちがつついたち, 十二月二十四日). */
-const FUSED_KANJI_DATE = /^([〇一二三四五六七八九十]+)月([〇一二三四五六七八九十]+)日$/
+const FUSED_KANJI_DATE = /^([〇一二三四五六七八九十百千]+)月([〇一二三四五六七八九十百千]+)日$/
 /** A clock time (二時十分 にじじゅっぷん) or a duration in hours (四時間 よじかん) fused into one token by a `readings:` merge. */
-const FUSED_KANJI_CLOCK = /^([〇一二三四五六七八九十]+)時(?:([〇一二三四五六七八九十]+)分|(間))$/
+const FUSED_KANJI_CLOCK = /^([〇一二三四五六七八九十百千]+)時(?:([〇一二三四五六七八九十百千]+)分|(間))$/
 /** A number fused with what follows it into one token (一番, or a `readings:` merge: 二十四日, 七時半, 四十五リットル). */
 const FUSED_KANJI_NUMBER = /^([〇一二三四五六七八九十百千万]+)(\D)(半?)$|^([〇一二三四五六七八九十百千万]+)([゠-ヿ]+)$/
 

@@ -290,6 +290,26 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     expect((await typed('二十一枚あります'))('21枚あります')).toBe(true)
   })
 
+  it('百一時間 with readings: 一時間 is 101時間 and ひゃくいちじかん; 千一時間 is 1001時間', async () => {
+    const top = 'readings: { 一時間: いちじかん }\n'
+    const h = await typed('百一時間かかります', top)
+    expect(h('101時間かかります')).toBe(true)
+    expect(h('１０１時間かかります')).toBe(true)
+    expect(h('百一時間かかります')).toBe(true)
+    expect(h('ひゃくいちじかんかかります')).toBe(true)
+    expect(h('1001時間かかります')).toBe(false)
+    expect(h('せんいちじかんかかります')).toBe(false)
+    expect(h('100一時間かかります')).toBe(false)
+    const k = await typed('千一時間かかります', top)
+    expect(k('1001時間かかります')).toBe(true)
+    expect(k('せんいちじかんかかります')).toBe(true)
+    expect(k('101時間かかります')).toBe(false)
+    const n = await typed('二百一時間かかります', top)
+    expect(n('201時間かかります')).toBe(true)
+    expect(n('にひゃくいちじかんかかります')).toBe(true)
+    expect(n('2001時間かかります')).toBe(false)
+  })
+
   it('十一 to 十九 and 二十一 take digits with every counter (11時間, 11人, 11月, 11日)', async () => {
     const h = await typed('十一時間かかります')
     expect(h('11時間かかります')).toBe(true)
