@@ -13,3 +13,7 @@ No Gemini in Build 10 (Anna): the controller does the language review and record
 - Readings merged: 昼ごはん, 考えすぎる, 気にし (base 気にする), 手土産, 手ぶら, 初日.
 - validate warnings kept: ハルト (name), 九時半, 四十分 (not taught), せる／V in hint notes.
 - Probe: worry_q 44 answers incl. 5 wrong ones; 44/44 as intended (added なければならない and ないといけません after the first run).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

@@ -15,3 +15,7 @@ No Gemini in Build 10 (Anna): the controller does the language review and record
 - Pins: 届く sense 2, 薄い sense 2, 無理 sense 5, ひく (catch a cold), 切る (hang up); 柄 read がら.
 - validate warnings kept: 三千八百円, 千百円 (the slip option's amounts, merged readings).
 - Probe: where_q 33 answers incl. 7 wrong ones; 33/33 as intended.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

@@ -13,3 +13,7 @@ No Gemini in Build 10 (Anna): the controller does the language review and record
 - Pin: 渡す sense 3 (hand over).
 - validate warnings kept: させる (捨てさせていただきます in the mail).
 - Probe: yog_q 28, tea_q 27 answers incl. wrong ones; 55/55 as intended.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

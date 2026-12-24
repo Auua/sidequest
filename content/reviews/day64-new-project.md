@@ -13,3 +13,7 @@ No Gemini in Build 10 (Anna): the controller does the language review and record
 - Pins: 一覧 sense 2 (list), 引っ張る sense 5 (lead), 伸びる sense 6 (make progress), 休み sense 2 (day off), 手伝い sense 2 (help); 描い read かい (base 描く かく). Readings for the dates and 三件.
 - validate warnings kept: 二月一日, 二月二十四日, 三件 (merged dates and a counter, not taught); せる／N／V and digits in hint notes.
 - Probe (real JMdict, scratchpad probe.mts): bucho_q 42 answers incl. 10 wrong ones; 42/42 as intended.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
