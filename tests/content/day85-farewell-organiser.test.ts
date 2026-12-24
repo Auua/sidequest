@@ -1,6 +1,6 @@
 // Scripted playthrough of the real day85-farewell-organiser quest (content/quests/day85/farewell-organiser.yaml).
 // Day 85, 昼 at the office (Mon 22 Feb, all profiles): 部長 asks her to be 幹事 of 田中先輩's 送別会; with 中村さん she
-// picks Fri 5 Mar 19:00, まるや's 個室, twelve people, 会費 ¥5,000; とか〜とか, それとも; ないことにする review.
+// picks Fri 5 Mar 19:00, まるや's 個室, thirteen people, 会費 ¥5,000; とか〜とか, それとも; ないことにする review.
 // Grumbling 面倒だなあ to 部長 is the slip. No flags.
 import { readFileSync } from 'node:fs'
 import { beforeAll, describe, expect, it } from 'vitest'
@@ -76,11 +76,11 @@ describe('day85-farewell-organiser playthrough', () => {
     expect(r.state.taughtToday).toContain('word:名刺入れ')
   })
 
-  it('the nicer place first, then "just 開発部" branches to nakamura_only; still twelve at まるや', () => {
+  it('the nicer place first, then "just 開発部" branches to nakamura_only; now thirteen at まるや', () => {
     const { r, via } = play(1, 1, '開発部だけにしましょうか', 1)
     expect(via).toBe('nakamura_only')
     expect(r.state.taughtToday).toContain('grammar:g-soretomo')
-    expect(lineOf('nakamura_count').text.raw).toContain('十二人')
+    expect(lineOf('nakamura_count').text.raw).toContain('十三人')
   })
 
   it('slip: grumbling to 部長 gets a note, then only the two good answers', () => {

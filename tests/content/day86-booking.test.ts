@@ -1,5 +1,5 @@
 // Scripted playthrough of the real day86-booking quest (content/quests/day86/booking.yaml) with QuestRunner.
-// Day 86, 昼 at home (Tue 23 Feb, 天皇誕生日; all profiles): she phones まるや to book the 個室 for twelve on Fri 5 Mar
+// Day 86, 昼 at home (Tue 23 Feb, 天皇誕生日; all profiles): she phones まるや to book the 個室 for thirteen on Fri 5 Mar
 // 19:00; お〜する and 場合は review. Hanging up without a word is the slip. Flag maruya_course_call = later | now
 // (set and read here: the later path checks with 中村さん on LINE and calls back).
 import { readFileSync } from 'node:fs'
@@ -51,7 +51,7 @@ const walk = (r: QuestRunner, ids: string[]) => {
 const play = (course: string, namePick: number, hangPick: number) => {
   const r = new QuestRunner(quest, fresh())
   walk(r, ['open', 'menu', 'staff_hello'])
-  expect(r.submit('三月五日の金曜日、七時から十二人で、個室を予約したいのですが')).toEqual({ correct: true })
+  expect(r.submit('三月五日の金曜日、七時から十三人で、個室を予約したいのですが')).toEqual({ correct: true })
   walk(r, ['staff_check'])
   expect(r.submit(course)).toEqual({ correct: true })
   const via = nodeOf(r)
@@ -118,8 +118,8 @@ describe('day86-booking playthrough', () => {
     expect(lineOf('menu').text.raw).toContain('四千五百円')
     expect(lineOf('staff_rules').text.raw).toContain('キャンセルの場合は、前日までに')
     expect(lineOf('staff_rules').text.raw).toContain('二日前まで')
-    expect(lineOf('line_nakamura').text.raw).toContain('五万四千円')
-    expect(lineOf('line_nakamura').text.raw).toContain('五万五千円')
+    expect(lineOf('line_nakamura').text.raw).toContain('五万八千五百円')
+    expect(lineOf('line_nakamura').text.raw).toContain('六万円')
     expect(lineOf('staff_end').text.raw).toContain('お待ちしております')
   })
 
