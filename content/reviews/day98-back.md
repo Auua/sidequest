@@ -13,3 +13,8 @@ No Gemini in Build 14: the controller does the language review and records it wi
 - Canon used: day91-sato-tea (parcel offer; 佐藤さん's plain warm speech; 美和 nearby), day35-back (お饅頭, お母様によろしく), day98-grandma-morning (十二時 train; 母's お饅頭). New: arrival 四時半, the parcel (a work book ordered last week, for April), 美和's Saturday dinner, 母's family photo.
 - Pins: 饅頭 1574480, 預かる 1544970/1, 届く 1457200/2, 渡す 1444610/3. Readings: 十二時, 四時半, 二日 ふつか, 晩ご飯 (merged), お母様, 美和, お互い様, 米寿.
 - Warnings kept (commented): 四時半, おかけ, 会える, 働ける, LINE (hint), ハルト.
+
+## Claude review (2026-12-24)
+
+- `week`: 「あと二週間ぐらい」 → 「あと少しだ」 (the last day is set later; the outline puts it on day 103).
+Set `review: ai-checked`.

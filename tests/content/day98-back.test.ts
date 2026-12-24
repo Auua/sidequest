@@ -107,7 +107,7 @@ describe('day98-back playthrough', () => {
     expect(lineOf(quest, 'train').text.raw).toContain('十二時の新幹線')
     expect(lineOf(quest, 'walk').text.raw).toContain('四時半')
     expect(lineOf(quest, 'sato_parcel').text.raw).toContain('預かっておいた')
-    expect(lineOf(quest, 'week').text.raw).toContain('あと二週間')
+    expect(lineOf(quest, 'week').text.raw).toContain('あと少し')
   })
 
   it('f-m: ハルト replies to the photo; other profiles: no partner', async () => {

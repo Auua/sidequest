@@ -14,3 +14,7 @@ No Gemini in Build 14: the controller does the language review and records it wi
 - Pins: 遅い sense 2 "late", しっかり 1594400 sense 4 "reliably", 饅頭 1574480. Readings: 縁側, 日なた, 田んぼ, ガラス戸 がらすど, 辺 へん, 二人 ふたり, 何でも なんでも, 一軒, 内緒, 商店街 (merged), 十二時.
 - 閉める for the shop that closed for good (店を閉める, the owner's act); hints say お店をやめること.
 - Warnings kept (commented): せる (聞かせて, させて, 困らせる in options/notes).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
