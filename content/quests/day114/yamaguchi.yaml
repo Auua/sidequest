@@ -1,0 +1,315 @@
+# Day 114, 夕方 at home (Tuesday 23 March 2027); all profiles (story ruling 4, C). Coming home, the player meets 山口さん
+#   (downstairs, right below her) at the postboxes with an envelope: from April she starts working part-time at the 市立
+#   図書館 — her first job in years; she is nervous. Mornings, three days a week. She also mentions the newcomer to room
+#   206 on Sat 3 Apr (day 112).
+# Canon before today: day 3/8 (山口さん lives right below), day 80/88 (her plants; strawberries and tea; she noticed the
+#   player comes home late), day 83 (she volunteers at the marathon's 給水所), day 112 (石井くん left 206; みどり管理's
+#   notice: a new resident on Sat 3 Apr), day 44 news (the 市立図書館 has a 自習室).
+# Flow: home → yama_hi → yama_news (市立図書館でパート) → react (choice, both fine: 図書館と言うと…ですか／おめでとう) →
+#   yama_toiuto (図書館と言うと、静かで楽な仕事だと思うでしょう？) → yama_nervous (採用の通知; 何年ぶり) → encourage
+#   (choice; etiquette: 「座っているだけで楽そう」 → yama_slip → encourage_again) → yama_thanks → when_q (typed: いつから
+#   ですか) → yama_schedule (四月五日の月曜日から; 月曜・水曜・金曜、九時〜一時) → yama_soon (四月と言うと、もうすぐ) → yama_206
+#   (三日と言うと、二〇六に新しい方が来る日) → reply_206 (choice, both fine; yamaguchi +1) → card_q (typed: 図書館の
+#   カード、持っていません; 持っています branches) → yama_make | yama_use → close → done.
+# Grammar: g-to-iu-to (new; vault "～と言うと (kun puhutaan, tarkoitatko)"): yama_toiuto (association), yama_soon (moving
+#   the talk on), yama_206 (picking up the date) — all paths; also the react option 図書館と言うと…ですか？ (checking).
+# Speech: 山口さん polite です／ます with soft endings (〜ね, 〜んです, 〜かしら, 〜わ), as in day112.
+# Etiquette point: calling someone's new job easy (楽そう), especially when they are nervous about it, can sound as if you
+#   take the work or their feelings lightly (hedged).
+# Reads: none. Flags set: none. Relationships: yamaguchi +1 (reply_206).
+# New canon (docs/canon.md "Day 114 yamaguchi"): 山口さん starts part-time at the 市立図書館 (past the station) on Mon
+#   5 Apr: Mon, Wed, Fri, 九時〜一時 (mornings, three days a week); the 採用 letter came today; her first job outside the
+#   home in years (number not given); she has always liked books; the work involves carrying books and shelving, issuing
+#   at the counter. She wants to greet the 206 newcomer on Sat 3 Apr before she starts. The player has / has no library
+#   card (not tracked).
+id: day114-yamaguchi
+title: 夕方・山口さんのお知らせ
+review: ai-checked
+# validate warnings kept: 六時半／四月五日／二〇六 (merged for their readings; not taught). Furigana right (export).
+start: home
+readings:
+  山口: やまぐち
+  市立: しりつ
+  六時半: ろくじはん
+  四月五日: しがついつか
+  九時: くじ
+  一時: いちじ
+  三日: みっか
+  二〇六: にまるろく
+  方: かた   # 新しい方: "person" (every 方 in this quest)
+  何年: なんねん
+  月曜: げつよう
+  水曜: すいよう
+  金曜: きんよう
+senses:
+  パート: { id: 1100810, sense: 3 }     # "part-time (work)"
+  採用: { id: 1294890, sense: 2 }       # 採用の通知: "employment, appointment"
+nodes:
+  home:
+    type: line
+    text: 六時半ごろ、グリーンハイツに帰ると、郵便受けの前で、山口さんが封筒を持って、にこにこしていた。
+    source: authored
+    hints:
+      ja: アパートに帰ると、手紙を入れる箱の前に、山口さんがいました。手に封筒を持って、うれしそうに笑っています。
+      note: 「郵便受け」＝手紙などが届く箱。「封筒」＝手紙を入れる紙の袋。「にこにこ」＝うれしそうに笑う様子。
+      en: When I get back to Green Heights around half past six, Yamaguchi-san is standing by the postboxes with an envelope, beaming.
+    teach: { words: [郵便受け, 封筒, にこにこ] }
+    next: yama_hi
+
+  yama_hi:
+    type: line
+    speaker: yamaguchi
+    text: あ、{player}さん、お帰りなさい。ちょっと聞いてくれます？ いいことがあったんです。
+    source: authored
+    hints:
+      ja: 山口さんは、うれしいことがあったので、話を聞いてほしいと言っています。
+      note: 「お帰りなさい」＝帰ってきた人へのあいさつ。「〜てくれます？」＝〜してくれますか（やわらかいお願い）。
+      en: Oh, welcome home. Have you got a minute? Something nice has happened.
+    next: yama_news
+
+  yama_news:
+    type: line
+    speaker: yamaguchi
+    text: 私、四月から、市立図書館で働くことになったんです。パートですけどね。昔から、本が好きで。
+    source: authored
+    hints:
+      ja: 山口さんは、四月から、市の図書館で働きます。毎日ではない、短い時間の仕事です。本が大好きだそうです。
+      note: 「市立」＝市が作って、運営している。「パート」＝短い時間だけ働く仕事。「〜ことになる」＝そう決まる。
+      en: From April, I'm going to be working at the city library. Only part-time, mind you. I've always loved books.
+    teach: { words: [市立, パート] }
+    next: react
+
+  # Both fine. Option 1 checks with と言うと (the target, untagged here: the teach is on 山口さん's lines).
+  react:
+    type: choice
+    text: 図書館は、駅の向こうにある。
+    source: authored
+    hints:
+      ja: 山口さんに答えましょう。どちらでも大丈夫です。
+      note: 「〜と言うと」＝相手の言葉をくり返して、「それは〜のことですか」と確かめる言い方。「向こう」＝反対の側。
+      en: The library is on the other side of the station.
+    options:
+      - text: 図書館と言うと、駅の向こうの、あの大きな図書館ですか？
+        en: By "the library", you mean that big one past the station?
+        next: yama_toiuto
+      - text: えっ、そうなんですか！ おめでとうございます。
+        en: Oh, really? Congratulations!
+        next: yama_toiuto
+
+  yama_toiuto:
+    type: line
+    speaker: yamaguchi
+    text: そう、駅の向こうの。図書館と言うと、静かで楽な仕事だと思うでしょう？ でも、本を運んだり、棚に戻したり、けっこう力がいるんですって。
+    source: authored
+    hints:
+      ja: 駅の向こうの図書館です。図書館の仕事は、静かで大変ではないと思う人が多いですが、本を運んだりするので、力が必要です。
+      note: 「図書館と言うと」＝「図書館」と聞くと、ふつう思いうかぶのは。「棚」＝物をのせる板。「力がいる」＝力が必要だ。
+      en: That's the one, past the station. When people hear "library", they think it's quiet, easy work, don't they? But apparently you carry books around and put them back on the shelves — it takes quite a bit of strength.
+    teach: { words: [運ぶ, 棚], grammar: [g-to-iu-to] }
+    next: yama_nervous
+
+  yama_nervous:
+    type: line
+    speaker: yamaguchi
+    text: この封筒、今日届いた採用の通知なんです。外で働くのなんて、何年ぶりかしら。うれしいけど、ちょっと緊張しちゃって。
+    source: authored
+    hints:
+      ja: 封筒の中は、仕事が決まったという知らせです。山口さんが外で働くのは、とても久しぶりです。うれしいけれど、少し緊張しています。
+      note: 「採用」＝人を仕事に使うと決めること。「通知」＝知らせ。「〜ぶり」＝その時間がたって、もう一度すること。
+      en: This envelope came today — it's the letter saying they're taking me on. How many years has it been since I worked outside the home? I'm happy, but a little nervous.
+    teach: { words: [採用, 通知, 緊張] }
+    next: encourage
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong). → yama_slip → encourage_again.
+  encourage:
+    type: choice
+    text: 山口さんは、封筒をぎゅっと持っている。
+    source: authored
+    hints:
+      ja: 緊張している山口さんに、声をかけましょう。
+      note: 「ぎゅっと」＝強く。「ぴったり」＝ちょうどよく合う。
+      en: Yamaguchi-san is holding the envelope tight.
+    options:
+      - text: 山口さんなら、きっと大丈夫ですよ。
+        en: You'll be fine, Yamaguchi-san, I'm sure.
+        next: yama_thanks
+      - text: 本が好きな山口さんに、ぴったりの仕事ですね。
+        en: It's the perfect job for someone who loves books.
+        next: yama_thanks
+      - text: 図書館なら、座っているだけで楽そうですね。
+        en: At a library you just sit there, so it sounds easy.
+        next: yama_slip
+        etiquette:
+          ja: 相手が緊張している新しい仕事を「楽そう」と言うと、その仕事や、相手の気持ちを、軽く見ているように聞こえることがあります。はげます言葉のほうがいいでしょう。
+          en: Calling a new job "easy" when the other person is nervous about it can sound as if you're taking the work, or their feelings, lightly. Words of encouragement go down better.
+
+  yama_slip:
+    type: line
+    speaker: yamaguchi
+    text: あら……。さっきも言ったけど、けっこう大変なのよ。
+    source: authored
+    hints:
+      ja: 山口さんは、少しさびしそうに、図書館の仕事は大変だと、もう一度言いました。
+      note: 「さっき」＝少し前。「けっこう」＝思ったより、かなり。
+      en: Oh... Like I said, it's actually quite hard work.
+    next: encourage_again
+
+  encourage_again:
+    type: choice
+    text: しまった。言い直そう。
+    source: authored
+    hints:
+      ja: 失礼なことを言ってしまいました。あやまって、はげます言葉を言いましょう。
+      note: 「言い直す」＝もう一度、ちがう言い方で言う。
+      en: Oops. I'll put that another way.
+    options:
+      - text: すみません。山口さんなら、きっと大丈夫ですよ。
+        en: Sorry. You'll be fine, Yamaguchi-san, I'm sure.
+        next: yama_thanks
+      - text: すみません。本が好きな山口さんに、ぴったりの仕事ですね。
+        en: Sorry. It's the perfect job for someone who loves books.
+        next: yama_thanks
+
+  yama_thanks:
+    type: line
+    speaker: yamaguchi
+    text: ありがとう。そう言ってもらえると、元気が出ます。
+    source: authored
+    hints:
+      ja: あなたの言葉を聞いて、山口さんは元気になりました。
+      note: 「元気が出る」＝気持ちが明るくなる。
+      en: Thank you. Hearing that really cheers me up.
+    next: when_q
+
+  # Typed. Asking when she starts. いつからですか and the like (with 仕事／図書館／お仕事は in front) → yama_schedule.
+  #   A bare はい is in no list.
+  when_q:
+    type: input
+    text: いつから始まるのか、聞いてみよう。
+    source: authored
+    hints:
+      ja: 仕事がいつ始まるか、山口さんに聞きましょう。「いつからですか」と言えます。
+      note: 「いつから」＝始まる時を聞く言葉。
+      en: I'll ask when she starts.
+    accept:
+      - prefix: ['', お仕事は、, 仕事は、, 図書館は、, それで、, 四月の]
+        core: [いつからですか, いつから始まるんですか, いつから始まりますか, いつ始まりますか, いつ始まるんですか, いつから働くんですか, いつから行くんですか, 何日からですか, いつからなんですか]
+      - 四月のいつからですか
+      - 四月の何日からですか
+      - いつから働き始めるんですか
+    next: yama_schedule
+
+  yama_schedule:
+    type: line
+    speaker: yamaguchi
+    text: 四月五日の月曜日からです。月曜と水曜と金曜の週三日で、朝九時から一時まで。
+    source: authored
+    hints:
+      ja: 四月五日、月曜日に始まります。月曜日、水曜日、金曜日の三日、朝九時から午後一時まで働きます。
+      note: 「週三日」＝一週間に三日。「月曜」＝「月曜日」の短い言い方。
+      en: From Monday the 5th of April. Three days a week — Monday, Wednesday and Friday — from nine in the morning until one.
+    teach: { words: [週] }
+    next: yama_soon
+
+  yama_soon:
+    type: line
+    speaker: yamaguchi
+    text: 四月と言うと、もうすぐなんですよね。それまでに、早起きの練習をしなくちゃ。
+    source: authored
+    hints:
+      ja: 四月は、もうすぐです。山口さんは、それまでに、朝早く起きる練習をしなければならないと思っています。
+      note: 「四月と言うと」＝「四月」という言葉から、話を進める言い方。「早起き」＝朝早く起きること。「〜なくちゃ」＝〜なければならない。
+      en: April — that's just round the corner, isn't it. I'll have to practise getting up early before then.
+    teach: { words: [早起き], grammar: [g-to-iu-to] }
+    next: yama_206
+
+  yama_206:
+    type: line
+    speaker: yamaguchi
+    text: そうそう、三日と言うと、二〇六に新しい方が来る日でしょう？ 働き始める前に、ちゃんとごあいさつしておきたいわ。
+    source: authored
+    hints:
+      ja: 四月三日は、山口さんの隣の部屋に、新しい人が来る日です。仕事が始まる前に、あいさつしたいと思っています。
+      note: 「三日と言うと」＝「三日」という言葉を取り上げて、話を広げる言い方。「〜ておきたい」＝前もって〜したい。
+      en: Oh yes, the 3rd — that's the day the new person moves into 206, isn't it? I'd like to say hello properly before I start work.
+    teach: { grammar: [g-to-iu-to] }
+    next: reply_206
+
+  # Both fine; yamaguchi +1 on either.
+  reply_206:
+    type: choice
+    text: 二〇六は、山口さんの隣の部屋だ。
+    source: authored
+    hints:
+      ja: 山口さんに答えましょう。どちらでも大丈夫です。
+      note: 「楽しみ」＝そうなるのを待つ、うれしい気持ち。
+      en: Room 206 is the one next to Yamaguchi-san's.
+    options:
+      - text: 一緒に、ごあいさつに行きましょうか。
+        en: Shall we go and say hello together?
+        next: card_q
+        effects: { relationships: { yamaguchi: 1 } }
+      - text: どんな方か、楽しみですね。
+        en: I wonder what they'll be like. Something to look forward to.
+        next: card_q
+        effects: { relationships: { yamaguchi: 1 } }
+
+  # Typed. 持っていません (and the like) → yama_make; 持っています is correct too and branches to yama_use.
+  #   Ambiguous はい／いいえ alone are in no list.
+  card_q:
+    type: input
+    speaker: yamaguchi
+    text: ところで、{player}さんは、図書館のカード、持ってます？
+    source: authored
+    hints:
+      ja: 図書館で本を借りるためのカードを持っているか、山口さんが聞いています。「持っていません」か「持っています」で答えましょう。
+      note: 「図書館のカード」＝図書館で本を借りるための、名前が書いてあるカード。「持ってます」＝「持っています」の話し言葉。
+      en: By the way, do you have a library card?
+    accept:
+      - prefix: ['', いいえ、, いえ、, 実は、, いいえ、まだ, まだ]
+        core: [持っていません, 持っていないんです, 持っていないです, 作っていません, 作っていないんです]
+      - prefix: ['', いいえ、, いえ、]
+        core: [ないです, ありません]
+    branches:
+      - accept:
+          - prefix: ['', はい、, ええ、, 一応、, はい、一応、]
+            core: [持っています, あります, 持っていますけど、あまり使っていません, 持っていますけど、最近行っていません]
+        next: yama_use
+    next: yama_make
+
+  yama_make:
+    type: line
+    speaker: yamaguchi
+    text: じゃあ、四月になったら、ぜひ来てくださいね。カードを作るところから、私がお手伝いしますから。
+    source: authored
+    hints:
+      ja: カードがないなら、四月に図書館に来てください。山口さんが、カードを作るのを手伝ってくれるそうです。
+      note: 「〜ところから」＝はじめの段階から。「お手伝いする」＝「手伝う」のていねいな言い方（自分がする）。
+      en: Then do come along in April. I'll help you, right from making the card.
+    next: close
+
+  yama_use:
+    type: line
+    speaker: yamaguchi
+    text: じゃあ、四月になったら、本を借りに来てくださいね。月曜と水曜と金曜の朝なら、カウンターにいるかもしれないわ。
+    source: authored
+    hints:
+      ja: カードがあるなら、四月に本を借りに来てください。月曜日、水曜日、金曜日の朝なら、山口さんがいるかもしれません。
+      note: 「借りる」＝人の物を、あとで返す約束で使う。「カウンター」＝図書館で、本を借りたり返したりする所。
+      en: Then come and borrow some books in April. If it's a Monday, Wednesday or Friday morning, I might be at the counter.
+    teach: { words: [借りる] }
+    next: close
+
+  close:
+    type: line
+    text: 階段を上がりながら、駅の向こうの図書館を思い浮かべた。最後に行ったのは、いつだっただろう。
+    source: authored
+    hints:
+      ja: 階段を上がる時、駅の向こうの図書館のことを考えました。前に行ったのは、ずっと昔のような気がします。
+      note: 「〜ながら」＝〜するのと同時に。「思い浮かべる」＝頭の中に、その様子をえがく。
+      en: Climbing the stairs, I picture the library past the station. When was the last time I went?
+    teach: { words: [思い浮かべる] }
+    next: done
+
+  done:
+    type: end
