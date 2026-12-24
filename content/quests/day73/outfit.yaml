@@ -1,0 +1,424 @@
+# Day 73, 夕方 at 駅ビルの服屋 (away `clothes-shop`, from the station; Wednesday 10 February 2027; all profiles; C T).
+#   Story ruling 4: after the dentist (canon day 59: Wed 10 Feb 四時半, 歯石 removal and cleaning) she goes to the
+#   clothes shop in the station building, where she bought her black down coat on day 14. f-m: what to wear to meet
+#   ハルト's parents on Sat 13 Feb (lunch at their home; day 64 ハルト said いつもの{player}でいい); other profiles: what
+#   to wear to 大川商事 on Wed 24 Feb (森課長's test; she goes with 部長).
+# Flow: open (teeth scaled; the dentist: どんなに疲れていても…) → think (どんなに考えても) → look_for (typed: 服を探して
+#   います; "just looking" branches to just_look, then she asks after all) → explain (choice, both fine; variants) →
+#   clerk_react (f-m: a longer length for sitting on the floor; others: a jacket) → show1 (f-m: pink with ribbons;
+#   others: a casual hooded jacket) → first_look (子どもっぽい／学生っぽい) → adult (typed: もう少し大人っぽいのは
+#   ありますか; "anything else" / f-m "a longer one" branch to clerk_other) → show2 (f-m: a light-blue knit dress
+#   that covers the knee, 春っぽい; others: a navy jacket with a beige knit to try underneath) → cover (choice;
+#   etiquette slip: refusing the face cover → cover_again) → in_room (どんなに寒くても) → clerk_check (お似合い,
+#   大人っぽい) → decide (typed: これにします; もう少し考えます branches to think_more) → price → close → done.
+# Grammar (coverage map day 73, new notes):
+#   g-donna-ni-temo (vault "どんなに～ても (kuinka paljon tahansa)"): open (どんなに疲れていても), think (どんなに考え
+#     ても), in_room (どんなに寒くても).
+#   g-ppoi (vault "～っぽい (-mainen, taipuvainen)"): first_look (子どもっぽい／学生っぽい), show2 (春っぽい, 大人っぽい),
+#     clerk_check (大人っぽくて); typed in adult (大人っぽいのはありますか).
+# Registers: the clerk (店員, 接客敬語: お召しになる, ございます, 〜でしょうか); the player です／ます.
+# Etiquette point: in many Japanese shops you use a face cover (フェイスカバー) when trying on tops that go over the
+#   head, so make-up, hair products or sweat don't mark the clothes; staff offer one to every customer (hedged: not
+#   every shop has them).
+# Profiles: f-m (the visit) via variants; the others (f-f, m-f, m-m) share the base text (the client visit; neutral for
+#   male players: a jacket and a knit). English hints don't assume the player's gender.
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 73 outfit"): teeth scaled at 四時半, smooth; the dentist repeated: brush before bed
+#   however tired. f-m: a light-blue (水色) long-sleeved knit dress that covers the knee (座っても大丈夫), 一万二千九百円,
+#   worn with her black down coat; others: a navy (紺) jacket, 一万四千九百円 (the beige knit was only tried on with it).
+# validate warnings kept: pins that match no word in one profile (each profile's own variant words); just_look／clerk_other are side branches (reachable); prices merged by readings: and read
+#   correctly (not JMdict words); フェイスカバー (merged, authored gloss).
+id: day73-outfit
+title: 夕方・何を着ていこう
+review: unreviewed
+start: open
+readings:
+  歯石: しせき
+  歯医者: はいしゃ
+  四時半: よじはん
+  駅ビル: えきびる
+  服屋: ふくや
+  試着室: しちゃくしつ
+  試着: しちゃく
+  丈: たけ
+  長め: ながめ
+  紺: こん
+  水色: みずいろ
+  膝: ひざ
+  お似合い: おにあい
+  お召し: おめし
+  フェイスカバー: ふぇいすかばー
+  二十四日: にじゅうよっか
+  大川商事: おおかわしょうじ
+  一万二千九百円: いちまんにせんきゅうひゃくえん
+  一万四千九百円: いちまんよんせんきゅうひゃくえん
+  子どもっぽい: こどもっぽい
+  大人っぽい: おとなっぽい
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  歯石: 1313390
+  つるつる: { id: 1008220, sense: 1 }      # 歯がつるつる: "smooth"
+  丈: { id: 1354600, sense: 2 }            # 丈は長め: "length (of clothing)"
+  長め: 1633730
+  子どもっぽい: 2103380
+  大人っぽい: 1414200
+  紺: 1290590
+  水色: 1371670
+  隠れる: { id: 1170660, sense: 2 }        # 膝が隠れる: "to be hidden, covered"
+  膝: { id: 1487320, sense: 1 }
+  化粧: { id: 1577040, sense: 1 }
+  フェイスカバー: { gloss: "face cover (a thin hood worn when trying on tops, to keep make-up off the clothes)" }
+  お似合い: { gloss: "(it) suits you, becoming" }   # JMdict leads with "well-matched (of a couple)"
+  鏡: { id: 1238550, sense: 1 }
+  明るい: { id: 1532350, sense: 2 }        # 明るい色: "bright (colour)"
+  合わせる: { id: 1284480, sense: 1 }      # ニットを合わせる: "to match (clothes)"
+  迷う: { id: 1532710, sense: 2 }
+  落ち着く: { id: 1589220, sense: 6 }      # 落ち着いたもの: "unobtrusive, subdued"
+  離れる: { id: 1550840, sense: 2 }        # 離れていった: "to leave, to go away"
+nodes:
+  open:
+    type: line
+    text: 四時半から、駅前の歯医者で歯石を取ってもらった。舌でさわると、歯がつるつるだ。帰りに「どんなに疲れていても、寝る前の歯みがきは忘れないでくださいね」と、また言われてしまった。
+    source: authored
+    hints:
+      ja: 歯医者で、歯についたかたいよごれを取ってもらいました。歯がきれいです。歯医者さんに、疲れている日も、寝る前に歯をみがいてくださいと言われました。
+      note: 「歯石」＝歯についた、かたいよごれ。「つるつる」＝表面がなめらかな様子。「どんなに〜ても」＝どれだけ〜しても。
+      en: "From half past four I had my teeth scaled at the dentist by the station. When I run my tongue over them, they're perfectly smooth. On the way out I was told again: \"However tired you are, don't forget to brush before bed.\""
+    teach: { words: [歯石, つるつる], grammar: [g-donna-ni-temo] }
+    next: think
+
+  think:
+    type: line
+    text: そのまま駅ビルの服屋に来た。二十四日は、部長と大川商事に行く。いつもの服で大丈夫かな。……どんなに考えても、何を着ていけばいいか決められない。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: そのまま駅ビルの服屋に来た。土曜日は、ハルトのご両親に会う。ハルトは「いつもの{player}でいい」と言っていた。でも、どんなに考えても、何を着ていけばいいか決められない。
+        hints:
+          ja: 土曜日に、ハルトの両親に会います。ハルトは、いつもの服でいいと言いました。でも、たくさん考えても、何を着ればいいかわかりません。
+          note: 「どんなに〜ても」＝どれだけ〜しても（結果は同じ）。「そのまま」＝ほかの所に行かないで、すぐ。
+          en: I've come straight to the clothes shop in the station building. On Saturday I'm meeting Haruto's parents. Haruto said "Just come as you always are." But however much I think about it, I can't decide what to wear.
+        teach: { words: [服屋], grammar: [g-donna-ni-temo] }
+    hints:
+      ja: 二十四日に、部長と取引先の会社に行きます。いつもの服でいいか、わかりません。たくさん考えても、決められません。
+      note: 「どんなに〜ても」＝どれだけ〜しても（結果は同じ）。「そのまま」＝ほかの所に行かないで、すぐ。
+      en: I've come straight to the clothes shop in the station building. On the 24th I'm going to Okawa Shoji with the manager. Will my usual clothes do? …However much I think about it, I can't decide what to wear.
+    teach: { words: [服屋], grammar: [g-donna-ni-temo] }
+    next: look_for
+
+  # Typed. What she's looking for; "just looking" is correct Japanese and branches to just_look (she asks after all).
+  look_for:
+    type: input
+    speaker: 店員
+    text: いらっしゃいませ。何かお探しですか？
+    source: authored
+    hints:
+      ja: 店員さんが、何を探しているか聞いています。「〜を探しています」と答えましょう。
+      note: 「お探しですか」＝「探していますか」のていねいな言い方。答えは「服を探しています」など。
+      en: Welcome. Are you looking for anything in particular?
+    accept:
+      - prefix: ['', はい、, ちょっと, 実は、]
+        core: [服を探しています, 仕事で着る服を探しています, 仕事で着ていく服を探しています, 仕事用の服を探しています, ジャケットを探しています, 仕事用のジャケットを探しています, 二十四日に着る服を探しています, 二十四日に着ていく服を探しています, 何を着ていけばいいか迷っています, 何を着ればいいか迷っています]
+    variants:
+      - when: { player: female, partner: male }
+        accept:
+          - prefix: ['', はい、, ちょっと, 実は、]
+            core: [服を探しています, ワンピースを探しています, 土曜日に着る服を探しています, 土曜日に着ていく服を探しています, 週末に着る服を探しています, 何を着ていけばいいか迷っています, 何を着ればいいか迷っています]
+    branches:
+      - { accept: [見ているだけです, 見てるだけです, ちょっと見ているだけです, 大丈夫です、見ているだけです], next: just_look }
+    next: explain
+
+  just_look:
+    type: line
+    text: 店員さんは「ごゆっくりどうぞ」と離れていった。……でも、一人では、やっぱり決められない。「すみません」と、もう一度声をかけた。
+    source: authored
+    hints:
+      ja: 店員さんは、ほかの所へ行きました。でも、自分では決められないので、もう一度店員さんを呼びました。
+      note: 「ごゆっくりどうぞ」＝急がないで見てください。「声をかける」＝話しかける。
+      en: "The assistant says \"Take your time\" and moves away. …But I really can't decide on my own. \"Excuse me,\" I call again."
+    teach: { words: [離れる] }
+    next: explain
+
+  # Both are fine; f-m: the visit, others: the client.
+  explain:
+    type: choice
+    text: 店員さんに、どんな時に着るか話そう。
+    source: authored
+    hints:
+      ja: いつ、どこで着る服か、店員さんに説明しましょう。
+      note: 「どんな時に」＝どういう場面で。
+      en: I'll tell the assistant what it's for.
+    variants:
+      - when: { player: female, partner: male }
+        options:
+          - text: 土曜日に、お付き合いしている人のご両親に会うんです。
+            en: On Saturday I'm meeting the parents of the person I'm seeing.
+            next: clerk_react
+          - text: 彼の実家に、お昼に呼ばれていて……。何を着ていけばいいか迷っているんです。
+            en: I've been invited to lunch at my boyfriend's parents'… I can't decide what to wear.
+            next: clerk_react
+    options:
+      - text: 仕事で、二十四日に取引先の会社に伺うんです。
+        en: For work, I'm visiting a client's office on the 24th.
+        next: clerk_react
+      - text: 来週、部長とお客様の会社に行くことになって……。何を着ていけばいいか迷っているんです。
+        en: I'm going to a client's office with my manager soon… I can't decide what to wear.
+        next: clerk_react
+
+  clerk_react:
+    type: line
+    speaker: 店員
+    text: それでしたら、ジャケットが一枚あると安心ですね。きちんと見えますし、中に着るものを替えれば、普段の日にもお召しになれますよ。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: まあ、それは大切な日ですね。お家に上がられるなら、床にお座りになることもありますから、丈は長めがおすすめです。
+        hints:
+          ja: 大事な日です。家の中では床に座るかもしれないので、長い服がいいと、店員さんは言っています。
+          note: 「丈」＝服の長さ。「長め」＝少し長い。「お家に上がる」＝人の家の中に入る。
+          en: Oh, that's an important day. If you'll be going into their home, you may sit on the floor, so I'd recommend something on the long side.
+        teach: { words: [丈, 長め, 床] }
+    hints:
+      ja: 店員さんは、ジャケットがいいと言っています。中の服を変えれば、ほかの日にも着られます。
+      note: 「きちんと」＝ちゃんとして、だらしなくない様子。「お召しになる」＝「着る」の尊敬語。
+      en: In that case, a jacket would be reassuring. It looks smart, and if you change what you wear under it, you can wear it on ordinary days too.
+    teach: { words: [ジャケット, きちんと, 普段] }
+    next: show1
+
+  show1:
+    type: line
+    speaker: 店員
+    text: こちらはいかがですか。フードがついた、軽いジャケットです。動きやすくて、人気なんですよ。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: こちらはいかがですか。リボンがたくさんついた、ピンクのワンピースです。今、とても人気なんですよ。
+        hints:
+          ja: 店員さんが、リボンがついたピンクの服を見せています。
+          note: 「ワンピース」＝上と下が一つになった服。「人気」＝たくさんの人が好き。
+          en: How about this one? A pink dress with lots of ribbons. It's very popular right now.
+        teach: { words: [ワンピース, 人気] }
+    hints:
+      ja: 店員さんが、フードがついた軽いジャケットを見せています。
+      note: 「フード」＝頭にかぶる部分。「動きやすい」＝体を動かすのが楽。
+      en: How about this one? A light jacket with a hood. It's easy to move in, and very popular.
+    teach: { words: [人気] }
+    next: first_look
+
+  first_look:
+    type: line
+    text: 楽そうだけど、ちょっと学生っぽいかな。取引先に着ていくなら、もう少し落ち着いたものがいい。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: かわいいけど、ちょっと子どもっぽいかな。ご両親に会うなら、もう少し落ち着いたものがいい。
+        hints:
+          ja: かわいい服ですが、子どもの服のように見えます。もう少し静かな感じの服がいいです。
+          note: 「〜っぽい」＝〜のような感じがする。「子どもっぽい」＝子どものような感じ。「落ち着いた」＝はでではない、静かな感じ。
+          en: It's cute, but a bit childish maybe. For meeting his parents, something a little more subdued would be better.
+        teach: { words: [子どもっぽい, 落ち着く], grammar: [g-ppoi] }
+    hints:
+      ja: 楽な服ですが、学生の服のように見えます。もう少し静かな感じの服がいいです。
+      note: 「〜っぽい」＝〜のような感じがする。「学生っぽい」＝学生のような感じ。「落ち着いた」＝はでではない、静かな感じ。
+      en: It looks comfortable, but a bit studenty maybe. For a client visit, something a little more subdued would be better.
+    teach: { words: [学生, 落ち着く], grammar: [g-ppoi] }
+    next: adult
+
+  # Typed: the っぽい target. 落ち着いた／シンプルな are correct too and accepted; "anything else" (and f-m "a longer
+  # one") branch to clerk_other, which leads to the same show2.
+  adult:
+    type: input
+    text: もう少し大人っぽいものがないか、店員さんに聞いてみよう。
+    source: authored
+    hints:
+      ja: 「もう少し大人っぽいのはありますか」と聞きましょう。
+      note: 「大人っぽい」＝大人のような感じ。「〜のはありますか」＝〜のものはありますか。
+      en: I'll ask the assistant whether there's anything a bit more grown-up.
+    accept:
+      - prefix: ['', もう少し, もうちょっと, もっと, すみません、もう少し]
+        core: [大人っぽいのはありますか, 大人っぽい服はありますか, 大人っぽいものはありますか, 大人っぽいのはありませんか, 大人っぽい服はありませんか, 大人っぽいものはありませんか, 大人っぽいのを見せてください, 大人っぽいものを見せてください, 大人っぽいのがいいです, 大人っぽいのありますか, 大人っぽい服ありますか, 落ち着いたのはありますか, 落ち着いた服はありますか, 落ち着いたものはありますか, 落ち着いた色のはありますか, 落ち着いた感じのはありますか, シンプルなのはありますか]
+    branches:
+      - { accept: [ほかのはありますか, ほかのもありますか, ほかの服はありますか, 別のはありますか, 別のもありますか, ほかのも見せてください, ほかのを見せてください], next: clerk_other }
+    variants:
+      - when: { player: female, partner: male }
+        branches:
+          - { accept: [ほかのはありますか, ほかのもありますか, ほかの服はありますか, 別のはありますか, 別のもありますか, ほかのも見せてください, ほかのを見せてください, もう少し長いのはありますか, 長いのはありますか, もう少し丈が長いのはありますか], next: clerk_other }
+    next: show2
+
+  clerk_other:
+    type: line
+    speaker: 店員
+    text: かしこまりました。では、もう少し大人っぽいものをお持ちしますね。
+    source: authored
+    hints:
+      ja: 店員さんは、もう少し大人のような感じの服を持ってきます。
+      note: 「お持ちします」＝「持ってきます」の謙譲語。「大人っぽい」＝大人のような感じ。
+      en: Certainly. Then I'll bring you something a little more grown-up.
+    teach: { words: [大人っぽい] }
+    next: show2
+
+  show2:
+    type: line
+    speaker: 店員
+    text: それでしたら、こちらはいかがでしょう。紺のジャケットです。大人っぽい感じで、きちんと見えますよ。中に、こちらの春っぽいベージュのニットを合わせてみてはいかがですか。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: それでしたら、こちらはいかがでしょう。膝が隠れる丈の、ニットのワンピースです。薄い水色で、春っぽいですし、大人っぽい雰囲気ですよ。
+        hints:
+          ja: 店員さんは、膝まで長さがある、うすい青のワンピースを見せています。春のような色で、大人のように見えます。
+          note: 「膝が隠れる」＝膝が見えない。「水色」＝うすい青。「春っぽい」＝春のような感じ。
+          en: In that case, how about this? A knitted dress that comes below the knee. It's a pale light blue, so it's springlike, and it looks grown-up.
+        teach: { words: [膝, 隠れる, 水色, 大人っぽい], grammar: [g-ppoi] }
+    hints:
+      ja: 店員さんは、こい青のジャケットを見せています。中に、春のような色のニットを着てみることをすすめています。
+      note: 「紺」＝こい青。「春っぽい」＝春のような感じ。「合わせる」＝いっしょに着て、合うようにする。
+      en: In that case, how about this? A navy jacket. It looks grown-up and smart. Why not try it with this springlike beige knit underneath?
+    teach: { words: [紺, 大人っぽい, 合わせる], grammar: [g-ppoi] }
+    next: cover
+
+  # Options 1 and 2 are fine. Option 3 is the etiquette slip (refusing the face cover); its en is literal.
+  # cover_again offers only the two good options.
+  cover:
+    type: choice
+    speaker: 店員
+    text: 試着室はこちらです。ニットは頭からお召しになるので、お化粧や髪がつかないように、こちらのフェイスカバーをお使いください。
+    source: authored
+    hints:
+      ja: 試着する部屋で、顔にかぶる薄い布をもらいました。服によごれがつかないように使います。
+      note: 「試着室」＝服を着てみる部屋。「化粧」＝顔につける物（ファンデーションなど）。「フェイスカバー」＝試着の時に顔にかぶる、薄い布の袋。
+      en: The fitting room is this way. The knit goes on over your head, so please use this face cover to keep make-up and hair off it.
+    teach: { words: [試着室, 化粧, フェイスカバー] }
+    options:
+      - text: はい、ありがとうございます。
+        en: Yes, thank you.
+        next: in_room
+      - text: わかりました。お借りします。
+        en: All right. I'll borrow it.
+        next: in_room
+      - text: 大丈夫です。すぐ脱ぎますから。
+        en: That's all right. I'll take it straight off again.
+        next: cover_again
+        etiquette:
+          ja: 多くの店では、頭からかぶる服を試着する時に、フェイスカバーを使うようにお願いしています。お化粧をしていなくても、髪のワックスや汗が服につくことがあるので、だれにでも渡します（カバーがない店もあります）。
+          en: Many shops ask you to wear a face cover when trying on tops that go over your head. Even without make-up, hair wax or sweat can mark the clothes, so it's offered to everyone (not every shop has them).
+
+  cover_again:
+    type: choice
+    speaker: 店員
+    text: 申し訳ございません。お化粧をされていない方にも、皆様にお願いしておりまして……。
+    source: authored
+    hints:
+      ja: 店員さんは、みんなに使ってもらっていると言っています。使いましょう。
+      note: 「皆様」＝「みんな」のていねいな言い方。「〜ておりまして」＝「〜ていて」の謙譲語（理由）。
+      en: I'm very sorry. We ask all our customers, even those not wearing make-up…
+    options:
+      - text: あ、すみません。使います。
+        en: Oh, sorry. I'll use it.
+        next: in_room
+      - text: そうなんですね。お借りします。
+        en: I see. I'll borrow it, then.
+        next: in_room
+
+  in_room:
+    type: line
+    text: 鏡の前に立つと、急に大人っぽく見える。これなら、仕事の日にも着られる。二十四日がどんなに寒くても、上にあの黒いダウンコートを着れば大丈夫だ。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: 鏡の前に立つと、明るい色で顔が明るく見える。膝が隠れる丈だから、床に座っても大丈夫そうだ。土曜日がどんなに寒くても、上にあの黒いダウンコートを着れば大丈夫だ。
+        hints:
+          ja: 鏡を見ると、服の色で顔が明るく見えます。長い服なので、床に座っても困りません。寒い日でも、黒いコートを上に着れば大丈夫です。
+          note: 「鏡」＝自分の顔や体を見るガラス。「どんなに寒くても」＝とても寒くても。
+          en: Standing in front of the mirror, the bright colour makes my face look brighter. It comes below the knee, so sitting on the floor should be fine. However cold Saturday is, I'll be fine with my black down coat over it.
+        teach: { words: [鏡, 明るい], grammar: [g-donna-ni-temo] }
+    hints:
+      ja: 鏡を見ると、大人のように見えます。仕事の日にも着られます。寒い日でも、黒いコートを上に着れば大丈夫です。
+      note: 「鏡」＝自分の顔や体を見るガラス。「どんなに寒くても」＝とても寒くても。
+      en: Standing in front of the mirror, I suddenly look grown-up. I could wear this on work days too. However cold the 24th is, I'll be fine with my black down coat over it.
+    teach: { words: [鏡], grammar: [g-donna-ni-temo] }
+    next: clerk_check
+
+  clerk_check:
+    type: line
+    speaker: 店員
+    text: いかがですか？ ……まあ、とてもよくお似合いです。大人っぽくて、でも明るい感じで、すてきですよ。
+    source: authored
+    hints:
+      ja: 店員さんは、その服があなたにとても合っていると言っています。
+      note: 「お似合いです」＝よく似合っています（ていねい）。「大人っぽくて」＝大人のような感じで。
+      en: How is it? …Oh, it really suits you. Grown-up, but bright too. Lovely.
+    teach: { words: [お似合い], grammar: [g-ppoi] }
+    next: decide
+
+  # Typed: a decision form. "I'll think about it" is correct Japanese and branches to think_more (she decides after all).
+  decide:
+    type: input
+    text: これに決めよう。店員さんに伝えよう。
+    source: authored
+    hints:
+      ja: 「これにします」と言いましょう。
+      note: 「〜にします」＝〜に決めます。
+      en: I'll go with this. I'll tell the assistant.
+    accept:
+      - prefix: ['', じゃあ、, はい、, では、, それでは、]
+        core: [これにします, これをください, これください, これを買います, これでお願いします, これをお願いします, これがいいです, これにしようかな, このジャケットにします, このジャケットをください]
+    variants:
+      - when: { player: female, partner: male }
+        accept:
+          - prefix: ['', じゃあ、, はい、, では、, それでは、]
+            core: [これにします, これをください, これください, これを買います, これでお願いします, これをお願いします, これがいいです, これにしようかな, このワンピースにします, このワンピースをください]
+    branches:
+      - { accept: [もう少し考えます, ちょっと考えます, 少し考えてもいいですか, もう一度考えます], next: think_more }
+    next: price
+
+  think_more:
+    type: line
+    text: もう一度、鏡の中の自分を見た。……うん、やっぱりこれがいい。「すみません、やっぱりこれにします」
+    source: authored
+    hints:
+      ja: もう一度よく見て、やはりこの服に決めました。
+      note: 「やっぱり」＝考えたあとで、はじめと同じ答えになる時の言葉。
+      en: "I look at myself in the mirror once more. …Yes, this is the one after all. \"Sorry, I'll take this after all.\""
+    teach: { words: [やっぱり] }
+    next: price
+
+  price:
+    type: line
+    speaker: 店員
+    text: ありがとうございます。ジャケットが一万四千九百円でございます。ニットは、こちらでお預かりしますね。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: ありがとうございます。こちらのワンピース、一万二千九百円でございます。
+        hints:
+          ja: ワンピースは一万二千九百円です。
+          note: 「〜でございます」＝「〜です」のとてもていねいな言い方。
+          en: Thank you very much. That dress is twelve thousand nine hundred yen.
+    hints:
+      ja: ジャケットは一万四千九百円です。ニットは買いません。店員さんが返してもらいます。
+      note: 「〜でございます」＝「〜です」のとてもていねいな言い方。「お預かりします」＝ここでは、受け取ります。
+      en: Thank you very much. The jacket is fourteen thousand nine hundred yen. I'll take the knit back from you.
+    next: close
+
+  close:
+    type: line
+    text: 紙袋を持って駅ビルを出ると、外はもう暗かった。これで、二十四日の服は決まり。明日は祝日だから、家でゆっくりしよう。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: 紙袋を持って駅ビルを出ると、外はもう暗かった。これで、土曜日の服は決まり。……ハルト、なんて言うかな。明日は祝日だから、家で挨拶の練習をしよう。
+        hints:
+          ja: 買い物が終わりました。土曜日の服が決まりました。明日は休みなので、家であいさつを練習します。
+          note: 「祝日」＝国が決めた休みの日。「決まり」＝決まった、ということ。
+          en: When I leave the station building with my paper bag, it's already dark outside. That settles Saturday's outfit. …I wonder what Haruto will say. Tomorrow's a holiday, so I'll practise my greetings at home.
+        teach: { words: [祝日] }
+    hints:
+      ja: 買い物が終わりました。二十四日の服が決まりました。明日は休みなので、家でゆっくりします。
+      note: 「祝日」＝国が決めた休みの日。「決まり」＝決まった、ということ。
+      en: When I leave the station building with my paper bag, it's already dark outside. That settles what I'll wear on the 24th. Tomorrow's a holiday, so I'll take it easy at home.
+    teach: { words: [祝日] }
+    next: done
+
+  done:
+    type: end
