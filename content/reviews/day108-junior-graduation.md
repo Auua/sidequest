@@ -13,3 +13,7 @@ No Gemini in Build 16: the controller does the language review and records it wi
 - No typed node (P). Closing is narration (the report quest ends on narration too, but with a different scene).
 - Readings: 陽太くん merged (陽太 alone before くん is misread ひふと; **day79-cousin-passed has this misreading today: its export shows ひふとくん**), この間 このあいだ, the school words. Pins: 筒 1449590, 似合う 1314680, 照れくさい 1350900, やわらかい 1605630/2 (gentle, mild: the night air).
 - Validate warnings kept: LINE, 陽太くん (names), 乗れる／作れる (potential forms in hint notes).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

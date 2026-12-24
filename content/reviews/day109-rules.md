@@ -14,3 +14,7 @@ No Gemini in Build 16: the controller does the language review and records it wi
 - No typed node (D). Choices ask and spot are both fine (not tracked).
 - Pins: 予想 1543130, 火気厳禁 1724330, 持ち帰る 1658430, 枝 1310530, 折る 1385910/1, 勝手 1346190/1, つぼみ 1571800/1, 四隅 1307160/1, 開花 1202550/1, 見ごろ 1259590, 助かる 1344380/3, ブルーシート 2088690, 管理事務所 authored gloss (not taught). Readings: 天気予報, その場, ちょうちん, ブルーシート merged; 木の下 きのした, 一人 ひとり, 間 あいだ, 行っ (行く), the dates.
 - Validate warnings kept: 中央公園, 管理事務所 (merged names; the latter has a gloss for the popup), 四月二日, 本当は and N in hint notes.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

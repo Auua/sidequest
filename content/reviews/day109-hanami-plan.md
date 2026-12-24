@@ -15,3 +15,7 @@ No Gemini in Build 16: the controller does the language review and records it wi
 - Pins: 兼ねる 1256520/2, 会費 authored gloss (as day 5), 主役 1326290/2, そば 1403830 (near; not the noodles), 番 2022640/3 (watch, guard), 定時 1435590/1, 下見 1184830/1, 看板 1213990/1, 離れる 1550840/2. Readings: 二日 ふつか, 一日 ついたち, OK おーけー, 笑 わら, the times.
 - Validate warnings kept: merged dates, times and names (三月十八日, 四月二日, 中央公園, 三時間半, 六時半, 二千円), 会費 (authored gloss), 休 (午後休 in accepts).
 - Probe (real JMdict, 44 answers): 44/44 as intended (26 to buchou_hear incl. kana and final ね／よね, 9 to nakamura_agree, 9 misses: はい, わかりました, 行くしかない (no plan), 朝六時に行くしかない, しかたないですね, 仕事を休みます …).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

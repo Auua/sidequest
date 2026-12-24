@@ -16,3 +16,7 @@ No Gemini in Build 16: the controller does the language review and records it wi
 - Pins: 障害 authored gloss (as day 15), 対応 1409840/3, 表示 1489610/2, 集中 1333750/2, 重ねる 1335830/2, 確認 1205900, 下書き 1185370, 仕上げる 1305140. Readings: 年度末, 予約一覧, 予約システム, 利用者 and 卒業式 merged, the dates.
 - Validate warnings kept: the merged dates and names (三月十七日, 二月二十六日, 予約一覧, 予約システム), 障害 (authored gloss), せる (待たせたく, 完成させ), 書ける (よく書けている), N/V in hint notes.
 - Probe (real JMdict, 76 answers): 76/76 as intended (kekka_q 19 in / 10 out; chuushin_q 13 in, 3 branch, 6 out; kanousei_q 16 in, 4 branch, 6 out; misses include the unjoined two sentences, ので instead of 結果, a bare 可能性がある and 減る).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
