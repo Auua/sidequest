@@ -93,7 +93,7 @@ describe('day64-parents-line playthrough', () => {
   })
 
   it('parents_answer think or unset → h_mama_think; agreeing sets parents_answer yes', () => {
-    for (const flags of [{ parents_answer: 'think' }, {}]) {
+    for (const flags of [{ parents_answer: 'think' }, {}] as Record<string, string>[]) {
       const r = new QuestRunner({ ...quest, start: 'h_hi' }, fresh(flags))
       r.advance()
       r.choose(1)
