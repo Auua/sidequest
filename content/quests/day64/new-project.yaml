@@ -1,0 +1,382 @@
+# Day 64, 昼 at the office (Monday 1 February 2027): development of the 大川商事 booking system starts. All profiles.
+#   Story ruling 1: 部長 gives her one part of the booking screens, the **予約一覧** (the admin list the showroom's
+#   受付 staff use to see the day's bookings), and asks her to lead 鈴木さん on it.
+# Canon before today: day 38 kickoff (showroom bookings every 三十分, 十時〜六時; no bookings on Wednesdays, the
+#   showroom's 定休日; 納品 Fri 26 Feb); day 47 鈴木さん thought up the test items; day 50–52 田中先輩 built the booking
+#   logic (予約の仕組み); day 57 retro (予定に余裕を持つ, 早めに声をかける; 鈴木さん did nothing but overtime in January;
+#   部長: February is development for real); day 59 鈴木さん's first solo code passed review first time; he asks after
+#   thirty minutes stuck; day 63 her 手帳: Mon 1 Feb 開発スタート.
+# New canon: her part is the 予約一覧 screen (so the 受付 can find a customer at once and never keep them waiting; 小林さん
+#   cared most about that). She leads 鈴木さん (部長: 中心になって引っ張って). She lets him work alone on the list display
+#   while she does the search box at the top; 鈴木さん writes the tests for the screen (his own January test items).
+#   **森課長's test is fixed: Wed 24 Feb at 大川商事** (the showroom's closing day; she goes along with 部長); the team's own tests must be finished
+#   before then. On the list: time, name, number of people; Wednesdays not shown (the showroom's 休み). 田中先輩 offers
+#   help (she built the 予約の仕組み). At six 鈴木さん showed three test bookings in his list.
+# Flow: open → bucho_part → bucho_why (お客様を待たせない) → bucho_lead → lead_reply (choice, both fine) → suzuki_worry
+#   (部長を心配させてしまった) → encourage (choice; etiquette: raking up his January late nights in front of 部長 →
+#   encourage_again with the two others) → bucho_q (typed target: 鈴木さんを一人で作業させてみます; てもらう／任せる
+#   branches to morau_ok, 一緒にやります to together_ok, each answered with 一人で作業させる) → shieki_ok | morau_ok |
+#   together_ok → bucho_test (鈴木さんにテストを書かせて: Nに他動詞の使役 review) → suzuki_yes → bucho_date (二十四日、
+#   ショールームが休みの水曜日; テストを終わらせないといけない) → desk → suzuki_kangae (考えを聞かせてください) →
+#   list_choice (choice, both fine) → suzuki_idea (水曜日はショールームの休み) → tanaka_help (手伝い) → split (一人で作業
+#   させて、見守る) → evening (帰り) → close → done.
+# Grammar (coverage map rows for day 64, status new; notes created here):
+#   g-jidoushi-shieki (vault "Nを V(さ)せる (kausatiivi intransitiiviverbillä)"): bucho_why, suzuki_worry, shieki_ok,
+#     morau_ok, together_ok, split; typed in bucho_q.
+#   g-renyoukei-meishi (vault "ます-vartalo substantiivina (連用形名詞)"): open (始まり), bucho_date (休み),
+#     suzuki_kangae (考え), suzuki_idea (休み), tanaka_help (手伝い), evening (帰り).
+#   g-nai-to-ikenai (vault "Vないといけない (taytyy)"; ruling 8: the f-m day64-parents-line teaches it too):
+#     bucho_date.
+#   Review: g-shieki-ni-wo (bucho_test: 鈴木さんにテストを書かせて), g-te-ageru (shieki_ok: 助けてあげて).
+# Registers: 部長 casual and kind; 田中先輩 casual; 鈴木さん polite; the player keigo to 部長, です／ます to 鈴木さん.
+# Etiquette point: bringing up a junior's past trouble in front of the boss can embarrass them; when they are anxious,
+#   naming what they can do now reassures them (hedged).
+# Reads: none. Flags set: none.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ.
+id: day64-new-project
+title: 昼・開発スタート
+review: ai-checked
+start: open
+readings:
+  田中: たなか
+  鈴木: すずき
+  小林: こばやし
+  森: もり
+  大川商事: おおかわしょうじ
+  一人: ひとり
+  二人: ふたり
+  二月一日: にがつついたち
+  二月二十四日: にがつにじゅうよっか
+  水曜日: すいようび
+  月曜日: げつようび
+  六時: ろくじ
+  三件: さんけん
+  三十分: さんじゅっぷん
+  昼休み: ひるやすみ
+  一覧: いちらん
+  描い: { reading: かい, base: 描く, baseReading: かく }   # 絵を描いてみる: かく, not えがく
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  一覧: { id: 1167180, sense: 2 }      # 予約一覧: "summary, list, table"
+  引っ張る: { id: 1601900, sense: 5 }  # 鈴木さんを引っ張って: "to lead (e.g. one's followers)"
+  伸びる: { id: 1358870, sense: 6 }    # そのほうが伸びる: "to make progress, to develop"
+  休み: { id: 1227500, sense: 2 }      # ショールームの休み: "holiday, day off"
+  手伝い: { id: 1328170, sense: 2 }    # 手伝いが要る時: "help, assistance"
+nodes:
+  open:
+    type: line
+    text: 二月一日、月曜日。今日は二月の始まりで、大川商事の予約システムの開発が、いよいよ始まる。昼休みが終わると、部長に呼ばれた。鈴木さんも一緒だ。
+    source: authored
+    hints:
+      ja: 今日から二月です。お客さんの会社の予約システムを作る仕事が始まります。部長が、私と鈴木さんを呼びました。
+      note: 「始まり」＝始まること（「始まる」のます形「始まり」が名詞になった言葉）。「開発」＝新しいシステムなどを作ること。「呼ぶ」＝来てください、と声をかける。
+      en: Monday, the first of February. It's the start of February, and development of Okawa Shoji's booking system finally begins. When lunch break is over, the department head calls me over. Suzuki-san too.
+    teach: { words: [始まり, 開発], grammar: [g-renyoukei-meishi] }
+    next: bucho_part
+
+  bucho_part:
+    type: line
+    speaker: yamamoto
+    text: 今日から開発だな。{player}さんには、予約一覧の画面をお願いしたい。ショールームの受付の人が、その日の予約を見る画面だ。
+    source: authored
+    hints:
+      ja: 部長は、予約のリストを見る画面を作ってほしい、と言っています。ショールームの入り口にいる人が使います。
+      note: 「一覧」＝たくさんのものを、一度に見られるように並べたもの（リスト）。「受付」＝会社や店の入り口で、来た人の用事を聞くところ。
+      en: Development starts today. I'd like you to take the booking list screen. It's the screen the showroom's reception staff use to see that day's bookings.
+    teach: { words: [一覧, 受付] }
+    next: bucho_why
+
+  bucho_why:
+    type: line
+    speaker: yamamoto
+    text: お客様が来た時に、受付で名前を探して、お客様を待たせることがないように。小林さんも、そこを一番気にしていた。
+    source: authored
+    hints:
+      ja: お客様が来た時、すぐに予約が見つかるようにしたいです。お客様が待つことがないように、という意味です。
+      note: 「Nを＋自動詞の使役形」＝その人がそうなるようにする。「待つ→待たせる」：「お客様を待たせる」＝こちらのせいで、お客様が待つ。「探す」＝見つけようとする。
+      en: So that when a customer arrives, reception never keeps them waiting while they look for the name. That's what Kobayashi-san cared about most, too.
+    teach: { words: [探す], grammar: [g-jidoushi-shieki] }
+    next: bucho_lead
+
+  bucho_lead:
+    type: line
+    speaker: yamamoto
+    text: それから、この画面は鈴木さんと二人でやってほしい。{player}さんが中心になって、鈴木さんを引っ張ってくれないか。
+    source: authored
+    hints:
+      ja: 部長は、鈴木さんと二人で作ってほしい、私がリーダーになってほしい、と言っています。
+      note: 「中心」＝真ん中。ここでは、いちばん大事な役の人。「引っ張る」＝ここでは、先に立って、ほかの人を連れていく（リードする）。
+      en: And I'd like the two of you to do this screen together. Could you take the lead and bring Suzuki-san along?
+    teach: { words: [中心, 引っ張る] }
+    next: lead_reply
+
+  # Both answers are fine (no slip).
+  lead_reply:
+    type: choice
+    text: 部長に、何て答えよう？
+    source: authored
+    hints:
+      ja: 部長に、引き受けると答えましょう。部長にはていねいな言葉で話します。
+      note: 「やらせていただきます」＝やります（「やる」の使役形＋いただく、ていねいでへりくだった言い方）。
+      en: What should I say to the department head?
+    options:
+      - text: はい、やらせていただきます。
+        en: Yes, I'd be glad to.
+        next: suzuki_worry
+      - text: はい、頑張ります。鈴木さん、よろしくお願いします。
+        en: Yes, I'll do my best. Suzuki-san, I look forward to working with you.
+        next: suzuki_worry
+
+  suzuki_worry:
+    type: line
+    speaker: suzuki
+    text: よろしくお願いします！ ……でも正直、ちょっと不安です。一月は残業ばかりで、部長を心配させてしまいましたから。
+    source: authored
+    hints:
+      ja: 鈴木さんは、少し心配しています。一月に遅くまで仕事をして、部長が心配したからです。
+      note: 「部長を心配させる」＝自分のせいで、部長が心配する（「心配する→心配させる」）。「不安」＝これからのことが心配な気持ち。
+      en: I look forward to it! ...But honestly, I'm a bit nervous. In January I did nothing but overtime, and I worried the department head.
+    teach: { words: [不安], grammar: [g-jidoushi-shieki] }
+    next: encourage
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  encourage:
+    type: choice
+    text: 部長の前で、鈴木さんが不安そうだ。何て言おう？
+    source: authored
+    hints:
+      ja: 鈴木さんが安心できるように、声をかけましょう。部長も聞いています。
+      note: 「増える」＝数や量が多くなる。「悩む」＝どうすればいいか、ずっと考えて苦しむ。
+      en: Suzuki-san looks nervous, right in front of the department head. What should I say?
+    options:
+      - text: 大丈夫ですよ。一月より、一人でできることがずっと増えましたから。
+        en: You'll be fine. You can do far more on your own than in January.
+        next: bucho_q
+      - text: 三十分悩んだら、すぐ聞いてくださいね。今もそうしていますよね。
+        en: If you're stuck for thirty minutes, just ask me right away. You already do that now, don't you?
+        next: bucho_q
+      - text: 本当ですよね。毎晩遅くまで残っていたし、今回もちょっと心配です。
+        en: That's true. You stayed late every night, and I'm a bit worried this time too.
+        next: encourage_again
+        etiquette:
+          ja: 上司の前で、後輩の前の失敗をもう一度言うと、後輩が恥ずかしい思いをすることがあります。不安そうな時は、今できるようになったことを言うと、安心させることができることが多いです。
+          en: Bringing up a junior's past trouble in front of the boss can embarrass them. When they look anxious, mentioning what they can do now usually reassures them more.
+
+  # After the slip: only the two remaining options.
+  encourage_again:
+    type: choice
+    speaker: suzuki
+    text: ……はい。すみません、今回は気をつけます。
+    source: authored
+    hints:
+      ja: 鈴木さんは、少し元気がなくなりました。安心できることを言いましょう。
+      note: 「気をつける」＝失敗しないように、注意する。
+      en: ...Yes. Sorry, I'll be careful this time.
+    options:
+      - text: 大丈夫ですよ。一月より、一人でできることがずっと増えましたから。
+        en: You'll be fine. You can do far more on your own than in January.
+        next: bucho_q
+      - text: 三十分悩んだら、すぐ聞いてくださいね。今もそうしていますよね。
+        en: If you're stuck for thirty minutes, just ask me right away. You already do that now, don't you?
+        next: bucho_q
+
+  # Target: 鈴木さんを一人で作業させてみます (Nを＋自動詞の使役形; に is natural too with 一人で). Two other true answers
+  # branch: てもらう／任せる (morau_ok) and doing it all together (together_ok); 部長 answers each with 一人で作業させる.
+  bucho_q:
+    type: input
+    speaker: yamamoto
+    text: うん。で、{player}さんは、どう進めるつもり？ 鈴木さんには、どこまで任せる？
+    source: authored
+    hints:
+      ja: 鈴木さんに、一人でやってみるようにさせたい、と答えましょう。「鈴木さんを一人で作業させてみます」
+      note: 「Nを＋自動詞の使役形」：「作業する→作業させる」。「鈴木さんを一人で作業させる」＝鈴木さんが一人で作業するようにする。「やる→やらせる」も使えます。
+      en: Right. So how are you planning to go about it? How much will you leave to Suzuki-san? (Say you'll have him work on his own.)
+    accept:
+      - prefix: ['', まず, 最初から, 少しずつ, できるだけ]
+        core: [鈴木さんを一人で作業させてみます, 鈴木さんを一人で作業させます, 鈴木さんを一人で作業させたいです, 鈴木さんを一人で作業させようと思います, 一人で作業させてみます, 一人で作業させます, 一人で作業させたいです, 一人で作業させようと思います, 鈴木さんに一人で作業させてみます, 鈴木さんに一人で作業させます, 鈴木さんに一人でやらせてみます, 鈴木さんに一人でやらせます, 一人でやらせてみます, 一人でやらせます, 一人でやらせたいです, 一人でやらせてみようと思います, 鈴木さんに一人で作らせてみます, 一人で作らせてみます]
+      - 一覧の表示は、鈴木さんを一人で作業させてみます
+      - 一覧の表示は、鈴木さんに一人でやらせてみます
+      - 最初は一緒にやって、慣れたら一人で作業させます
+      - 最初は一緒にやって、慣れたら一人でやらせます
+    next: shieki_ok
+    branches:
+      - accept:
+          - prefix: ['', まず, 少しずつ, できるだけ]
+            core: [鈴木さんに一人でやってもらいます, 一人でやってもらいます, 一人でやってもらおうと思います, 鈴木さんに一人で作業してもらいます, 一人で作業してもらいます, 鈴木さんに一人で作ってもらいます, 一人で作ってもらいます, 鈴木さんに任せます, 鈴木さんに任せてみます, 任せてみます, 一人でやってみてもらいます]
+          - 最初は一緒にやって、慣れたら一人でやってもらいます
+          - 一覧の表示は、鈴木さんに任せます
+        next: morau_ok
+      - accept:
+          - prefix: ['', 最初は, まず, 全部]
+            core: [一緒にやります, 二人で一緒にやります, 二人でやります, 一緒に進めます, 一緒にやろうと思います, 一緒に作ります]
+        next: together_ok
+
+  shieki_ok:
+    type: line
+    speaker: yamamoto
+    text: いいね。最初から全部教えるより、一人で作業させたほうが伸びる。困った時だけ、助けてあげて。
+    source: authored
+    hints:
+      ja: 部長は賛成しました。全部教えるより、一人でやらせたほうが上手になる、と言っています。
+      note: 「一人で作業させる」＝一人で作業するようにする（使役）。「伸びる」＝ここでは、力が上がる、上手になる。「〜てあげて」＝〜してください（後輩のために）。
+      en: Good. Rather than teaching him everything from the start, letting him work on his own is how he'll grow. Just help him out when he gets stuck.
+    teach: { words: [伸びる], grammar: [g-jidoushi-shieki, g-te-ageru] }
+    next: bucho_test
+
+  morau_ok:
+    type: line
+    speaker: yamamoto
+    text: うん、鈴木さんを一人で作業させてみよう。そのほうが伸びる。困った時だけ、{player}さんが助ければいい。
+    source: authored
+    hints:
+      ja: 部長も、鈴木さんが一人でやるようにしよう、と言っています。そのほうが上手になるそうです。
+      note: 「一人でやってもらう」は、「鈴木さんを一人で作業させる」（使役）とも言えます。「伸びる」＝ここでは、力が上がる、上手になる。
+      en: Yes, let's have Suzuki-san work on his own. He'll grow more that way. You just help when he gets stuck.
+    teach: { words: [伸びる], grammar: [g-jidoushi-shieki] }
+    next: bucho_test
+
+  together_ok:
+    type: line
+    speaker: yamamoto
+    text: 最初は一緒でいい。でも、慣れてきたら、少しずつ鈴木さんを一人で作業させてみて。そのほうが伸びるから。
+    source: authored
+    hints:
+      ja: 部長は、最初は一緒でいいけど、だんだん鈴木さんが一人でやるようにして、と言っています。
+      note: 「鈴木さんを一人で作業させる」＝鈴木さんが一人で作業するようにする（使役）。「慣れる」＝何回もして、ふつうにできるようになる。「伸びる」＝ここでは、上手になる。
+      en: Together is fine at first. But once he's used to it, little by little let Suzuki-san work on his own. That's how he'll grow.
+    teach: { words: [伸びる], grammar: [g-jidoushi-shieki] }
+    next: bucho_test
+
+  bucho_test:
+    type: line
+    speaker: yamamoto
+    text: それから、この画面のテストは、鈴木さんに書かせてみたらどうかな。先月、テストの項目を考えたのは鈴木さんだから。
+    source: authored
+    hints:
+      ja: 部長は、テストを書く仕事を鈴木さんにさせたらどうか、と言っています。テストで確かめることを考えたのは鈴木さんです。
+      note: 「N1（人）にN2を＋使役形」：「鈴木さんにテストを書かせる」＝鈴木さんがテストを書くようにする。「項目」＝リストの一つ一つ。
+      en: Also, how about having Suzuki-san write the tests for this screen? He's the one who thought up the test items last month.
+    teach: { words: [項目], grammar: [g-shieki-ni-wo] }
+    next: suzuki_yes
+
+  suzuki_yes:
+    type: line
+    speaker: suzuki
+    text: はい、ぜひ書かせてください！ 自分で考えた項目なので、最後まで自分でやりたいです。
+    source: authored
+    hints:
+      ja: 鈴木さんは、テストを書きたいと言っています。自分で考えた項目だからです。
+      note: 「書かせてください」＝私に書かせてください（自分がしたいことを、お願いする言い方）。「最後まで」＝終わるまで全部。
+      en: Yes, please let me write them! They're items I came up with, so I'd like to see them through myself.
+    next: bucho_date
+
+  bucho_date:
+    type: line
+    speaker: yamamoto
+    text: 日にちも決まった。森課長のテストは、ショールームが休みの水曜日、二月二十四日だ。大川商事に伺って、見ていただく。{player}さんも一緒に来てくれ。それまでに、うちのテストを全部終わらせないといけない。
+    source: authored
+    hints:
+      ja: お客さんの会社でテストをする日が、二月二十四日に決まりました。私も一緒に行きます。その前に、自分たちのテストを終えなければいけません。
+      note: 「Vないといけない」＝しなければいけない（「終わらせない」＋といけない）。「休み」＝休むこと、休む日（「休む」のます形から）。「伺う」＝行く、訪ねる（謙譲語）。
+      en: The date's set too. Section Chief Mori's test is on Wednesday the twenty-fourth of February, the showroom's day off. We'll go to Okawa Shoji and have them look at it. I'd like you to come along. Before then, we have to finish all our own testing.
+    teach: { words: [伺う, 休み], grammar: [g-nai-to-ikenai, g-renyoukei-meishi] }
+    next: desk
+
+  desk:
+    type: line
+    text: 席に戻って、鈴木さんとホワイトボードの前に立った。一覧の画面の絵を、簡単に描いてみる。
+    source: authored
+    hints:
+      ja: 自分の席の近くで、鈴木さんと一緒に、画面の形を白いボードに書きました。
+      note: 「戻る」＝前にいたところへ帰る。「描く」＝絵や形をかく。「簡単に」＝くわしくなく、少しだけ。
+      en: Back at my desk, I stand at the whiteboard with Suzuki-san and sketch a rough drawing of the list screen.
+    teach: { words: [描く] }
+    next: suzuki_kangae
+
+  suzuki_kangae:
+    type: line
+    speaker: suzuki
+    text: "{player}さんの考えを聞かせてください。一覧には、何を出せばいいでしょうか。"
+    source: authored
+    hints:
+      ja: 鈴木さんは、私がどう思っているか知りたいです。リストに何を入れるか聞いています。
+      note: 「考え」＝考えたこと、意見（「考える」のます形から）。「聞かせてください」＝教えてください。
+      en: Please tell me what you think. What should we show in the list?
+    teach: { words: [考え], grammar: [g-renyoukei-meishi] }
+    next: list_choice
+
+  # Both are fine (no slip): asking his view first, or naming the basics first.
+  list_choice:
+    type: choice
+    text: 一覧に何を出そう？
+    source: authored
+    hints:
+      ja: 鈴木さんに、どう答えるか選びましょう。
+      note: 「人数」＝人の数。「要る」＝ないと困る、必要だ。
+      en: What should the list show?
+    options:
+      - text: まず、鈴木さんの考えを聞かせてください。
+        en: First, tell me what you think.
+        next: suzuki_idea
+      - text: 時間と、お客様の名前と、人数は要りますね。
+        en: We need the time, the customer's name and the number of people.
+        next: suzuki_idea
+
+  suzuki_idea:
+    type: line
+    speaker: suzuki
+    text: 時間、お名前、人数……。あと、水曜日はショールームの休みなので、一覧にも出さなくていいですよね。
+    source: authored
+    hints:
+      ja: 鈴木さんは、時間と名前と人の数を出したいと言っています。水曜日はお店が休みなので、出さなくていいと考えています。
+      note: 「休み」＝休む日（「休む」のます形が名詞になった言葉）。「人数」＝人の数。「〜なくていい」＝しなくても大丈夫。
+      en: Time, name, number of people... And since Wednesday is the showroom's day off, we don't need to show it in the list either, right?
+    teach: { words: [人数], grammar: [g-renyoukei-meishi] }
+    next: tanaka_help
+
+  tanaka_help:
+    type: line
+    speaker: tanaka
+    text: いい感じじゃない。手伝いが要る時は言ってね。予約の仕組みを作ったのは私だから。
+    source: authored
+    hints:
+      ja: 田中先輩が見て、いいと言っています。助けが必要な時は、言ってほしいそうです。
+      note: 「手伝い」＝手伝うこと（「手伝う」のます形から）。「仕組み」＝物が動くための作り、システム。
+      en: Looking good. Tell me if you need a hand. I'm the one who built the booking logic, after all.
+    teach: { words: [手伝い, 仕組み], grammar: [g-renyoukei-meishi] }
+    next: split
+
+  split:
+    type: line
+    text: 仕事を二つに分けた。上の検索は私、下の一覧の表示は鈴木さん。鈴木さんを一人で作業させて、私は横で見守る。
+    source: authored
+    hints:
+      ja: 仕事を分けました。鈴木さんには一人でやってもらって、私は近くで様子を見ます。
+      note: 「鈴木さんを一人で作業させる」＝鈴木さんが一人で作業するようにする（使役）。「分ける」＝いくつかにする。「見守る」＝手を出さないで、そばで見ている。
+      en: I split the work in two. The search at the top is mine; the list display below is Suzuki-san's. I let him work on his own and keep an eye on him from beside him.
+    teach: { words: [見守る], grammar: [g-jidoushi-shieki] }
+    next: evening
+
+  evening:
+    type: line
+    text: 六時。帰りの準備をしていると、鈴木さんが画面を見せに来た。一覧に、テストの予約が三件並んでいる。「まだ途中ですけど、ちゃんと出ました！」
+    source: authored
+    hints:
+      ja: 夕方、帰る準備をしている時、鈴木さんが画面を見せてくれました。テストの予約が三つ出ています。
+      note: 「帰り」＝帰ること（「帰る」のます形から）。「並ぶ」＝ここでは、順番に並んで出ている。「途中」＝まだ終わっていない。
+      en: Six o'clock. As I'm getting ready to go home, Suzuki-san comes to show me his screen. Three test bookings are lined up in the list. "It's not finished yet, but they showed up properly!"
+    teach: { words: [帰り, 並ぶ], grammar: [g-renyoukei-meishi] }
+    next: close
+
+  close:
+    type: line
+    text: 帰りの電車で、去年のことを思い出した。前の私なら、自分でやったほうが早い、と思ったかもしれない。でも今は、待つのも私の仕事だ。
+    source: authored
+    hints:
+      ja: 電車の中で考えています。前は自分で全部やりたかったけれど、今は後輩を待つことも大事だと思っています。
+      note: 「思い出す」＝前のことを、また頭に浮かべる。「〜かもしれない」＝たぶん、そうだった。
+      en: On the train home I think back to last year. The old me might have thought it was quicker to do it myself. But now, waiting is part of my job too.
+    next: done
+
+  done:
+    type: end

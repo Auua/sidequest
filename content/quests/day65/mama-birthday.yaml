@@ -1,0 +1,383 @@
+# Day 65, 夜 at home (Tuesday 2 February 2027): 母's birthday; the player phones after 父 and 母 are back from sushi. A
+#   voice call (default presentation, as day62-mama-call). All profiles. Story ruling 2.
+# Canon before tonight: day60-gift-mama (a thin wool scarf with a plum-blossom pattern from a small 雑貨屋 in 駅前の商店街;
+#   `mama_gift_color` = pink (the large one, pale pink) | navy (the small one, 紺); unset → don't name the colour; sent
+#   by 宅配便 to arrive Tue 2 Feb 午前中; scarf 三千八百円 + delivery 千百円); day62-mama-call (父 takes 母 for sushi on
+#   her birthday evening; 父 knows about the present and keeps it 内緒; 母 home all day Tuesday). day63-sunday: the TV
+#   said it would turn cold from Wednesday, maybe snow on 節分.
+# Speech: 母 warm plain casual (〜のよ, 〜わね, calls herself お母さん); 父 stiff polite です／ます even to his daughter
+#   (as on days 16, 28, 43, 56, 62); the player plain casual.
+# New canon: she phoned at 九時. The scarf arrived in the morning; 母 was surprised and nearly cried ("泣きそうに
+#   なっちゃった"); 母 asked where she bought it (the 雑貨屋 by the station; 母: she always liked shops like that) and
+#   whether it was expensive (she didn't name the price; on the slip path she first told the price and 母 laughed it off);
+#   母 will wear it from tomorrow. The sushi was at a place near the station at home that 父 had booked. 父 confessed he
+#   had known since last week (Saturday's call) and kept it secret; he had wanted to buy 母 something but didn't know
+#   what, so he chose sushi. 母 passed on that 父 had checked: **her town will be very cold tomorrow, on 節分, with a few snowflakes**
+#   (お父さんが言ってたけど、そっちは明日、すごく寒くて、雪がちらつくそうよ; matches the day-65 news). 母: いい誕生日になった.
+# Flow: open → hello (choice, both fine) → mama_thanks (午前中に届いた) → color_pink? (branch on mama_gift_color: pink →
+#   mama_pink; else color_navy? navy → mama_navy; else mama_plain) → teary → where_q (typed target: 駅前の雑貨屋で
+#   買った (普通形); polite 買いました branches to where_polite, where 母 asks for plain speech) → shop_ok | where_polite →
+#   price (高かったでしょう) → price_choice (choice; etiquette: telling her the price → price_again with the two others)
+#   → wear → sushi (お父さんが予約してくれてたの) → chichi (父 takes the phone: knew since last week) → chichi_choice
+#   (choice, both fine) → chichi_reply (何か買ってあげたかった) → mama_back (雪がちらつくそうよ) → snow_choice (choice,
+#   both fine) → bye → close → done.
+# Grammar (coverage map row for day 65: 普通形, status learning; note created here):
+#   g-futsuukei (vault "普通形 (puhekielinen perusmuoto)"): mama_thanks, mama_pink, mama_navy, mama_plain, teary,
+#     where_polite, bye; typed in where_q (買った).
+#   Review: g-sou-desu-denbun (mama_back: 雪がちらつくそうよ), g-te-ageru (chichi_reply: 買ってあげたかった), g-kureru
+#     (sushi: 予約してくれてた).
+# Etiquette point: people usually don't tell the receiver what a present cost; it can make them feel they owe you
+#   (hedged).
+# Reads: mama_gift_color (pink | navy; unset → no colour named). Flags set: none.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ.
+id: day65-mama-birthday
+title: 夜・お母さんの誕生日
+review: ai-checked
+start: open
+readings:
+  九時: くじ
+  誕生日: たんじょうび
+  午前中: ごぜんちゅう
+  雑貨屋: ざっかや
+  一人: ひとり
+  二人: ふたり
+  柄: がら
+  紺: こん
+  何て: なんて
+  何で: なんで
+  三千八百円: さんぜんはっぴゃくえん
+  千百円: せんひゃくえん
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  届く: { id: 1457200, sense: 2 }     # スカーフが届いた: "to be delivered, to arrive"
+  薄い: { id: 1475480, sense: 2 }     # 薄いピンク: "pale, light"
+  無理: { id: 1530970, sense: 5 }     # 無理しなくていいのに: "to work too hard, to try too hard"
+  ひく: { id: 1169250, sense: 6 }     # 風邪ひかない: 引く "to catch (a cold)"
+  切る: { id: 1384830, sense: 4 }     # 電話を切る: "to hang up"
+nodes:
+  open:
+    type: line
+    text: 夜九時。今日は母の誕生日だ。父と母は、もうお寿司から帰ってきたころだろう。電話をかけてみよう。
+    source: authored
+    hints:
+      ja: 今日はお母さんの誕生日です。お父さんとお母さんは、お寿司を食べに行って、もう家にいると思います。電話します。
+      note: 「〜ころだろう」＝たぶん、その時間ぐらいだ。「電話をかける」＝電話をする。
+      en: Nine at night. Today is Mum's birthday. Dad and Mum should be back from sushi by now. I'll give them a call.
+    teach: { words: [誕生日, 寿司] }
+    next: hello
+
+  # Both openers are fine (no slip).
+  hello:
+    type: choice
+    text: 母が出た。何て言おう？
+    source: authored
+    hints:
+      ja: お母さんにお祝いを言いましょう。家族なので、くだけた言葉（普通形）で話します。
+      note: 「おめでとう」＝お祝いの言葉。家族や友だちには「おめでとうございます」より「おめでとう」がふつうです。
+      en: Mum answers. What should I say?
+    options:
+      - text: もしもし、お母さん？ お誕生日おめでとう！
+        en: Hello, Mum? Happy birthday!
+        next: mama_thanks
+      - text: お母さん、誕生日おめでとう。お寿司、どうだった？
+        en: Mum, happy birthday. How was the sushi?
+        next: mama_thanks
+
+  mama_thanks:
+    type: line
+    speaker: mama
+    text: ありがとう！ ……ねえ、スカーフ、午前中に届いたのよ。もう、びっくりした。
+    source: authored
+    hints:
+      ja: お母さんはお礼を言いました。プレゼントのスカーフが、朝のうちに届いて、とても驚いたそうです。
+      note: 「届いた」「びっくりした」＝普通形（です・ますを使わない形）。家族とはこの形で話します。「届く」＝送ったものが着く。
+      en: Thank you! ...Listen, the scarf came this morning. I was so surprised.
+    teach: { words: [届く, びっくり], grammar: [g-futsuukei] }
+    next: color_pink
+
+  color_pink:
+    type: branch
+    if: { flag: mama_gift_color, equals: pink }
+    then: mama_pink
+    else: color_navy
+
+  color_navy:
+    type: branch
+    if: { flag: mama_gift_color, equals: navy }
+    then: mama_navy
+    else: mama_plain
+
+  mama_pink:
+    type: line
+    speaker: mama
+    text: 薄いピンクで、梅の柄なのね。春みたいで、すごくきれい。
+    source: authored
+    hints:
+      ja: お母さんは、うすいピンク色で梅の絵があるスカーフを、春のようできれいだと言っています。
+      note: 「きれい」＝「きれいだ」の「だ」を取った話し言葉（普通形）。「柄」＝布などの模様。「薄い」＝ここでは、色が強くない。
+      en: Pale pink, with a plum-blossom pattern. It's like spring, so pretty.
+    teach: { words: [薄い, 柄], grammar: [g-futsuukei] }
+    next: teary
+
+  mama_navy:
+    type: line
+    speaker: mama
+    text: 紺で、梅の柄が小さくて、上品なのね。どんな服にも合いそう。
+    source: authored
+    hints:
+      ja: お母さんは、紺色で小さい梅の絵があるスカーフを、上品で、どの服にも合いそうだと言っています。
+      note: 「合いそう」＝合うように見える（普通形で話しています）。「柄」＝布などの模様。「上品」＝落ち着いていて、きれい。
+      en: Navy, with a small plum-blossom pattern. So elegant. It looks like it'll go with anything.
+    teach: { words: [紺, 柄, 上品], grammar: [g-futsuukei] }
+    next: teary
+
+  mama_plain:
+    type: line
+    speaker: mama
+    text: 梅の柄なのね。やわらかくて、すごくきれい。
+    source: authored
+    hints:
+      ja: お母さんは、梅の絵があるスカーフが、やわらかくてきれいだと言っています。
+      note: 「きれい」＝「きれいだ」の「だ」を取った話し言葉（普通形）。「柄」＝布などの模様。「やわらかい」＝さわると、かたくない。
+      en: A plum-blossom pattern. It's so soft, and so pretty.
+    teach: { words: [柄, やわらかい], grammar: [g-futsuukei] }
+    next: teary
+
+  teary:
+    type: line
+    speaker: mama
+    text: あなたが一人で選んでくれたと思ったら、なんだか泣きそうになっちゃった。
+    source: authored
+    hints:
+      ja: お母さんは、私がスカーフを選んでくれたことを考えて、少し泣きそうになったそうです。
+      note: 「なっちゃった」＝なってしまった（普通形の話し言葉）。「泣きそう」＝もう少しで泣く。「なんだか」＝どうしてか分からないけど。
+      en: When I thought of you choosing it all by yourself, I somehow almost cried.
+    teach: { words: [泣く, なんだか], grammar: [g-futsuukei] }
+    next: where_q
+
+  # Target: 駅前の雑貨屋で買った (普通形 past). The polite 買いました is correct too → where_polite (母 asks for plain).
+  where_q:
+    type: input
+    speaker: mama
+    text: どこで買ったの？
+    source: tatoeba:11609989
+    hints:
+      ja: 家族なので、普通形で答えましょう。「駅前の雑貨屋で買った」
+      note: 「買った」＝「買いました」の普通形。家族とは「です・ます」を使わないで話すのがふつうです。
+      en: Where did you buy it? (Answer in the plain form, e.g. at a little shop by the station.)
+    accept:
+      - prefix: ['', 駅前の, 駅前の商店街の, 商店街の, 近くの]
+        core: [雑貨屋で買った, 雑貨屋さんで買った, 小さい雑貨屋で買った, 小さいお店で買った, 雑貨屋で買ったの, 雑貨屋で買ったんだ, 雑貨屋で見つけた, 雑貨屋で選んだ]
+      - 駅前で買った
+      - 商店街で買った
+      - 駅前の商店街で買った
+      - 駅前のお店で買った
+      - 商店街のお店で買った
+      - 駅前の商店街のお店で買った
+      - 駅前のお店で買ったの
+      - 駅前のお店で買ったんだ
+    next: shop_ok
+    branches:
+      - accept:
+          - prefix: ['', 駅前の, 駅前の商店街の, 商店街の, 近くの]
+            core: [雑貨屋で買いました, 雑貨屋さんで買いました, 小さいお店で買いました, お店で買いました, 雑貨屋で選びました]
+          - 駅前で買いました
+          - 商店街で買いました
+        next: where_polite
+
+  shop_ok:
+    type: line
+    speaker: mama
+    text: へえ、駅前の雑貨屋さん。あなた、昔からそういうお店、好きだったわね。
+    source: authored
+    hints:
+      ja: お母さんは、私が子どものころから、小さいお店が好きだったことを思い出しています。
+      note: 「雑貨屋」＝生活で使う小さな物を売る店。「昔から」＝ずっと前から。
+      en: Oh, a little shop by the station. You've always liked shops like that.
+    teach: { words: [雑貨屋, 昔] }
+    next: price
+
+  where_polite:
+    type: line
+    speaker: mama
+    text: なに、急に敬語なんて。家族なんだから、普通に話してよ。……駅前の雑貨屋さんね。あなた、昔からそういうお店、好きだったわね。
+    source: authored
+    hints:
+      ja: お母さんは笑って、家族だから「です・ます」はいらない、と言っています。それから、お店のことを話しています。
+      note: 家族には普通形（買った）で話すのがふつうです。「買いました」は、ていねいすぎて少し他人のように聞こえます。「雑貨屋」＝生活で使う小さな物を売る店。
+      en: What, suddenly so polite? We're family, talk normally. ...A little shop by the station. You've always liked shops like that.
+    teach: { words: [雑貨屋, 昔], grammar: [g-futsuukei] }
+    next: price
+
+  price:
+    type: line
+    speaker: mama
+    text: でも、高かったでしょう？ 無理しなくていいのに。
+    source: authored
+    hints:
+      ja: お母さんは、プレゼントが高かったのではないかと心配しています。
+      note: 「高かったでしょう？」＝高かったよね？と確かめる言い方。「無理する」＝できる以上のことをする。「〜のに」＝〜でいいのに（残念な気持ち）。
+      en: But it must have been expensive, wasn't it? You didn't have to go to such trouble.
+    teach: { words: [無理] }
+    next: price_choice
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  price_choice:
+    type: choice
+    text: 何て答えよう？
+    source: authored
+    hints:
+      ja: プレゼントをもらったお母さんが、気を使わないように答えましょう。
+      note: 「似合う」＝その人によく合う。「値段」＝物の売る時のお金。「送料」＝物を送るためのお金。
+      en: What should I say?
+    options:
+      - text: ううん、全然。お母さんに似合うと思ったから。
+        en: No, not at all. I just thought it would suit you.
+        next: wear
+      - text: 値段は気にしないで。いつもありがとうの気持ち。
+        en: Don't worry about the price. It's a thank-you for everything.
+        next: wear
+      - text: スカーフが三千八百円で、送料が千百円だった。
+        en: The scarf was 3,800 yen and the delivery 1,100 yen.
+        next: price_again
+        etiquette:
+          ja: プレゼントの値段を、もらった人に言うことは、あまりしないことが多いです。もらった人が気を使ってしまうことがあります。
+          en: People usually don't tell the receiver what a present cost. It can make them feel they owe you.
+
+  # After the slip: only the two remaining options.
+  price_again:
+    type: choice
+    speaker: mama
+    text: もう、値段なんて言わなくていいのよ。……お母さん、何か返さなきゃって思っちゃうじゃない。
+    source: authored
+    hints:
+      ja: お母さんは笑って、値段は言わなくていいと言っています。お返しをしなければ、と思ってしまうそうです。ほかの答えを選びましょう。
+      note: 「返さなきゃ」＝返さなければ（くだけた言い方）。「〜じゃない」＝〜でしょう（女性の話し言葉で、相手に言う）。
+      en: Oh, you don't need to tell me the price. ...It makes me feel I have to give you something back.
+    options:
+      - text: ううん、全然。お母さんに似合うと思ったから。
+        en: No, not at all. I just thought it would suit you.
+        next: wear
+      - text: 値段は気にしないで。いつもありがとうの気持ち。
+        en: Don't worry about the price. It's a thank-you for everything.
+        next: wear
+
+  wear:
+    type: line
+    speaker: mama
+    text: ありがとう。お母さんに似合うと思って選んでくれたのね。明日から、さっそく使うわ。
+    source: authored
+    hints:
+      ja: お母さんは、明日からすぐスカーフを使うと言っています。
+      note: 「似合う」＝その人によく合う。「さっそく」＝すぐに。
+      en: Thank you. You chose it thinking it would suit me. I'll start wearing it tomorrow.
+    teach: { words: [似合う, さっそく] }
+    next: sushi
+
+  sushi:
+    type: line
+    speaker: mama
+    text: お寿司もおいしかったのよ。お父さんが、駅前のお店を予約してくれてたの。
+    source: authored
+    hints:
+      ja: お寿司もおいしかったです。お父さんが前もってお店を予約しておいてくれたそうです。
+      note: 「予約してくれてた」＝予約してくれていた（話し言葉）。お父さんがお母さんのためにしたことです（〜てくれる）。
+      en: The sushi was lovely too. Your father had booked a place by the station.
+    teach: { words: [予約], grammar: [g-kureru] }
+    next: chichi
+
+  chichi:
+    type: line
+    speaker: chichi
+    text: もしもし、お父さんです。……実は、プレゼントのことは、先週から知っていました。お母さんには、ずっと内緒にしていたんです。
+    source: authored
+    hints:
+      ja: お父さんが電話に出ました。お父さんは、プレゼントのことを先週から知っていて、お母さんに言わなかったそうです。
+      note: 「実は」＝本当のことを言うと。「内緒」＝ほかの人に言わないこと。お父さんは家族にも「です・ます」で話す人です。
+      en: Hello, it's Dad. ...Actually, I've known about the present since last week. I kept it a secret from your mother the whole time.
+    teach: { words: [実は, 内緒] }
+    next: chichi_choice
+
+  # Both replies are fine (no slip).
+  chichi_choice:
+    type: choice
+    text: お父さんに、何て言おう？
+    source: authored
+    hints:
+      ja: お父さんに、くだけた言葉で返事をしましょう。
+      note: 「内緒にする」＝ほかの人に言わない。「連れていく」＝一緒に行く。
+      en: What should I say to Dad?
+    options:
+      - text: お父さん、内緒にしてくれて、ありがとう。
+        en: Dad, thanks for keeping it a secret.
+        next: chichi_reply
+      - text: お寿司、連れていってあげたんだね。お母さん、喜んでたよ。
+        en: So you took her out for sushi. Mum sounded really happy.
+        next: chichi_reply
+
+  chichi_reply:
+    type: line
+    speaker: chichi
+    text: いえいえ。私も、お母さんに何か買ってあげたかったんですが、何がいいか分からなくて。それで、お寿司にしました。
+    source: authored
+    hints:
+      ja: お父さんも、お母さんのために何か買いたかったけれど、何を買えばいいか分からなかったので、お寿司にしたそうです。
+      note: 「買ってあげたい」＝ほかの人のために買いたい（〜てあげる）。「〜にする」＝〜に決める。
+      en: Not at all. I wanted to buy your mother something too, but I didn't know what would be good. So I went with sushi.
+    teach: { grammar: [g-te-ageru] }
+    next: mama_back
+
+  mama_back:
+    type: line
+    speaker: mama
+    text: ちょっと、二人で何話してるの。……そうそう、お父さんが言ってたけど、そっちは明日、すごく寒くて、雪がちらつくそうよ。節分なのにね。
+    source: authored
+    hints:
+      ja: お母さんが電話に戻りました。お父さんが天気を調べて、私の町は明日とても寒くて、雪が少し降ると言っていたそうです。
+      note: 「普通形＋そうだ」＝人から聞いたことを伝える言い方（伝聞）。「雪がちらつくそうよ」＝雪が少し降ると聞いた。「ちらつく」＝雪などが、少しずつ舞うように降る。「節分」＝春の前の日。豆をまく日。
+      en: Hey, what are you two talking about? ...Oh yes, your father was saying it's going to be very cold where you are tomorrow, with a few snowflakes. On Setsubun, of all days.
+    teach: { words: [節分, ちらつく], grammar: [g-sou-desu-denbun] }
+    next: snow_choice
+
+  # Both replies are fine (no slip).
+  snow_choice:
+    type: choice
+    text: 明日は雪がちらつくって。何て返そう？
+    source: authored
+    hints:
+      ja: お母さんに、くだけた言葉で返事をしましょう。
+      note: 「傘」＝雨や雪の時にさすもの。「暖かくする」＝寒くないようにする。
+      en: A few snowflakes tomorrow, apparently. What should I say?
+    options:
+      - text: ほんと？ じゃあ、明日は傘を持っていかないと。
+        en: Really? Then I'll have to take an umbrella tomorrow.
+        next: bye
+      - text: えー、寒そう。暖かくして行くね。
+        en: Ugh, sounds cold. I'll dress warmly.
+        next: bye
+
+  bye:
+    type: line
+    speaker: mama
+    text: 風邪ひかないようにね。……本当に、ありがとう。いい誕生日になった。
+    source: authored
+    hints:
+      ja: お母さんは、風邪に気をつけて、と言いました。そして、いい誕生日だった、とお礼を言いました。
+      note: 「なった」＝「なりました」の普通形。「ひく」＝風邪になる。
+      en: Don't catch a cold. ...Really, thank you. It turned into a lovely birthday.
+    teach: { grammar: [g-futsuukei] }
+    next: close
+
+  close:
+    type: line
+    text: 電話を切ると、部屋が急に静かになった。窓の外では、冷たい風が吹いている。
+    source: authored
+    hints:
+      ja: 電話が終わって、部屋に音がなくなりました。外は寒い風が吹いています。
+      note: 「切る」＝ここでは、電話を終える。「静か」＝音がない。「吹く」＝風が動く。
+      en: When I hang up, the room is suddenly quiet. Outside the window, a cold wind is blowing.
+    teach: { words: [静か, 吹く] }
+    next: done
+
+  done:
+    type: end
