@@ -1,0 +1,339 @@
+# Day 89, 夜 at home (Friday 26 February 2027; all profiles; P). Story ruling 6: the family group LINE (母, 父, おばあちゃん).
+#   母 posts the details of おじいちゃん's 米寿 party: Sat 6 Mar, 十二時, a 和食屋 near the 実家. おばあちゃん explains the
+#   name (米 looks like 八十八). The player reacts ("he's getting old" is the slip). She hasn't seen him since New Year 2026
+#   (一年ちょっとぶり). She can't come on Friday night (田中先輩's 送別会, she is 幹事), so she comes Saturday morning and
+#   goes back Sunday (typed). 母: 土曜の朝の新幹線なら, in time for lunch; 父 will pick her up; 父: book early. The family
+#   gift; her card per `beiju_card` (カードなら、今日買ってきたよ). 恵子おばさん recorded a voice message from おじいちゃん;
+#   the player answers him (typed).
+# Canon before today: おばあちゃん is 父's mother (day 32), in the family group since day 79, old-fashioned casual; 父 stiff
+#   です／ます in the chat (days 65, 75, 79); 母 casual; 母's sister (おばさん, day 43: 翔太くん's mother), here named 恵子
+#   おばさん (ruling 6); New Year at the 実家 (days 30–35): おじいちゃん was not there (ruling 6: he spent it at 恵子おばさん's);
+#   day 85 (the 送別会 Fri 5 Mar 19:00, she is 幹事); day 87 (母 said the 米寿 party was being planned, details Friday);
+#   day89-konbini (the card; flag `beiju_card`).
+# Flow: home → mama_date → obaachan (米寿の名前) → reply1 (choice; etiquette: もう年だね → reply1_again with the two
+#   others) → mama_ojii → buri (一年ちょっとぶり) → think (金曜日は送別会) → plan_q (typed: 土曜の朝に行くね) → mama_nara
+#   (〜なら、間に合う) → papa → mama_gift → br_tsuru / br_flowers (`beiju_card` set → gift_card choice: カードなら; unset →
+#   straight on) → mama_good → ojii_intro → ojii_voice (久しぶりに) → reply_q (typed: 楽しみにしてるね) → mama_close →
+#   close → done.
+# Grammar:
+#   g-buri-ni (new; vault "期間＋ぶりに (pitkasta aikaa)"): buri (一年ちょっとぶりだ), ojii_voice (久しぶりに会える),
+#     close (一年ぶりの…; 久しぶり).
+#   Review: g-nara (vault "～なら (jos kerran)"): mama_nara (土曜の朝の新幹線なら), the gift_card options (カードなら).
+# Speech: 母 casual (〜よ, 〜って); 父 stiff です／ます; おばあちゃん old-fashioned casual (〜のよ, 〜ねえ); おじいちゃん an old
+#   man's plain speech (〜か, 〜ぞ, じいちゃん); the player casual to family.
+# Etiquette point: at a 長寿 celebration, people usually celebrate the person's health; remarks like 「もう年だね」 can
+#   sound as if you are treating them as old and frail (hedged).
+# Reads: `beiju_card` (tsuru | flowers; unset → no card talk). Flags set: none.
+# New canon: the 米寿 party is Sat 6 Mar from 十二時 at a 和食屋 near the 実家 (unnamed); she takes the Saturday-morning
+#   新幹線 (in time for lunch) and goes back Sun 7 Mar; 父 picks her up at the station; she will book her ticket early.
+#   The family's present: a warm ひざかけ from everyone (母 and 恵子おばさん chose it). The player last saw おじいちゃん at
+#   New Year 2026; at お盆 2026 he stayed home in the heat (恵子おばさん didn't want him going out). He turned 88 this month.
+#   He calls himself じいちゃん and calls the player by name. 恵子おばさん recorded his voice message and sent it to 母.
+# validate warnings kept: LINE (read らいん, as in day79-cousin-passed), 三月六日 (a date merged by readings:), 恵子 (a
+#   name read by readings:), 八十八／八十八歳 (numbers merged by readings:), 集まれる／会える (potential forms of 集まる／会う).
+id: day89-beiju-invite
+title: 夜・おじいちゃんの米寿
+review: unreviewed
+presentation: phone
+start: home
+readings:
+  LINE: らいん
+  九時: くじ
+  米寿: べいじゅ
+  三月六日: さんがつむいか
+  土曜日: どようび
+  十二時: じゅうにじ
+  実家: じっか
+  八十八歳: はちじゅうはっさい
+  八十八: はちじゅうはち
+  米: こめ
+  恵子: けいこ
+  お盆: おぼん
+  一年: いちねん
+  送別会: そうべつかい
+  幹事: かんじ
+  新幹線: しんかんせん
+  間に合う: まにあう
+  迎え: { reading: むかえ, base: 迎える, baseReading: むかえる }
+  早め: はやめ
+  ひざ掛け: ひざかけ
+  笑: わら
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  米: 1508750                          # 米という字: こめ "rice" (the character), not べい America
+  字: { id: 1315130, sense: 1 }        # 米という字: "character (e.g. kanji), letter"
+  間に合う: { id: 1215260, sense: 1 }  # お昼に間に合う: "to be in time for"
+  楽しみ: { id: 1207250, sense: 2 }    # 楽しみにしてる: "anticipation, looking forward to"
+nodes:
+  home:
+    type: line
+    text: 夜九時。お風呂から出ると、家族のグループLINEに、母からメッセージが来ていた。
+    source: authored
+    hints:
+      ja: お風呂のあと、スマホを見ました。家族のLINEに、母がメッセージを送っていました。
+      note: 「グループ」＝何人かの集まり。「〜ていた」＝気がついた時には、もうそうなっていた。
+      en: Nine at night. When I get out of the bath, there's a message from Mum in the family group chat.
+    next: mama_date
+
+  mama_date:
+    type: line
+    speaker: mama
+    text: おじいちゃんの米寿のお祝い、決まったよ！ 三月六日の土曜日、お昼の十二時から。実家の近くの和食屋さんでね。
+    source: authored
+    hints:
+      ja: おじいちゃんのお祝いの日が決まりました。三月六日の土曜日の昼です。実家の近くの店です。
+      note: 「決まる」＝どうするか、はっきりする。「和食」＝日本の料理。「〜屋さん」＝〜を売る店、〜の店。
+      en: Grandpa's beiju celebration is all set! Saturday the sixth of March, from twelve noon. At the Japanese restaurant near home.
+    teach: { words: [決まる, 和食] }
+    next: obaachan
+
+  obaachan:
+    type: line
+    speaker: obaachan
+    text: まあ、おめでたいねえ。八十八は、「米」という字に見えるでしょう。だから、米寿って言うのよ。
+    source: authored
+    hints:
+      ja: 「米」という字を分けると、「八」「十」「八」に見えます。それで、八十八歳のお祝いを「米寿」と言います。
+      note: 「おめでたい」＝お祝いしたい、いいことだ。「字」＝漢字やひらがなの一つ一つ。「米寿」＝八十八歳のお祝い。
+      en: Oh, how wonderful. You know how eighty-eight looks like the character 米, "rice"? That's why it's called beiju.
+    teach: { words: [おめでたい, 字, 米寿] }
+    next: reply1
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  reply1:
+    type: choice
+    text: 何て送ろう？
+    source: authored
+    hints:
+      ja: おじいちゃんのお祝いについて、グループに返事をしましょう。
+      note: 「集まる」＝人が一つの所に来る。「年」＝ここでは、年をとっていること。
+      en: What should I send?
+    options:
+      - text: おじいちゃん、八十八歳か！ おめでとう！
+        en: Grandpa's eighty-eight! Congratulations!
+        next: mama_ojii
+      - text: いいね！ 久しぶりに、みんなで集まれるね。
+        en: Great! We'll all get together for the first time in ages.
+        next: mama_ojii
+      - text: 八十八歳かあ。おじいちゃんも、もう年だね。
+        en: Eighty-eight, huh. Grandpa's getting on now.
+        next: reply1_again
+        etiquette:
+          ja: 長生きのお祝いでは、元気でいることをよろこぶのがふつうです。「もう年だね」と言うと、弱くなった人のように言っているように聞こえることがあります。
+          en: At a celebration of a long life, people usually celebrate the person's good health. Saying "he's getting on now" can sound as if you see him as old and frail.
+
+  # After the slip: only the two remaining options.
+  reply1_again:
+    type: choice
+    speaker: mama
+    text: 「もう年」なんて言わないの（笑）。おじいちゃん、まだまだ元気なんだから。
+    source: authored
+    hints:
+      ja: 母は、おじいちゃんはまだ元気だから、そんなことは言わないで、と言っています。
+      note: 「〜なんて言わないの」＝そんなことを言ってはだめ（やさしく注意する）。「まだまだ」＝まだ十分に。
+      en: Don't say "getting on" (lol). Grandpa's still going strong.
+    teach: { words: [まだまだ] }
+    options:
+      - text: ごめん、そうだね。おじいちゃん、八十八歳か！ おめでとう！
+        en: Sorry, you're right. Grandpa's eighty-eight! Congratulations!
+        next: mama_ojii
+      - text: そうだね。久しぶりに、みんなで集まれるね。
+        en: True. We'll all get together for the first time in ages.
+        next: mama_ojii
+
+  mama_ojii:
+    type: line
+    speaker: mama
+    text: おじいちゃん、お正月は恵子おばさんのところだったでしょう。{player}に会えなくて、残念だって言ってたよ。
+    source: authored
+    hints:
+      ja: おじいちゃんは、お正月に恵子おばさんの家にいました。だから、{player}に会えませんでした。
+      note: 「恵子おばさん」＝母の姉妹。「〜のところ」＝〜の家。「残念」＝そうならなくて、悲しい、くやしい。
+      en: Grandpa spent New Year at Aunt Keiko's, didn't he. He said it was a shame he didn't get to see you.
+    teach: { words: [残念] }
+    next: buri
+
+  buri:
+    type: line
+    text: 最後におじいちゃんに会ったのは、去年のお正月だ。去年のお盆は暑すぎて、おじいちゃんは家から出なかった。会うのは、一年ちょっとぶりだ。
+    source: authored
+    hints:
+      ja: おじいちゃんに会ったのは、去年のお正月が最後です。夏は会いませんでした。一年と少し、会っていません。
+      note: 「〜ぶり」＝その間なかったことが、またあること（一年ぶりに会う＝一年会わなかった人に会う）。「ちょっと」＝少し（一年と少し）。「お盆」＝夏に家族が集まる行事。
+      en: The last time I saw Grandpa was New Year last year. Last summer at Obon it was far too hot, and he didn't leave the house. It'll be a little over a year since I last saw him.
+    teach: { words: [お盆], grammar: [g-buri-ni] }
+    next: think
+
+  think:
+    type: line
+    text: 三月五日の金曜日は、田中先輩の送別会だ。私は幹事だから、金曜の夜には帰れない。
+    source: authored
+    hints:
+      ja: 三月五日の夜は、会社の会があります。{player}はその会の準備をする係です。
+      note: 「送別会」＝遠くへ行く人や、やめる人のための会。「幹事」＝会の準備をする係の人。
+      en: Friday the fifth of March is Tanaka-senpai's farewell party. I'm the organiser, so I can't go home on Friday night.
+    teach: { words: [送別会, 幹事] }
+    next: plan_q
+
+  # The target: 土曜の朝に行くね (帰る is natural too: she goes home), with the Friday reason optional. 母 asks casually,
+  # so the player answers casually; polite 行きます is odd to 母 but in. 金曜の夜 is ruled out by the line before
+  # (think) and is in no list.
+  plan_q:
+    type: input
+    speaker: mama
+    text: 金曜の夜に来られる？ それとも、土曜の朝？
+    source: authored
+    hints:
+      ja: 金曜日の夜は送別会です。だから、土曜日の朝に行きます。「土曜の朝に行くね」と送りましょう。
+      note: 「来られる」＝「来る」の可能形。「それとも」＝二つのうち、どちらか聞く時の言葉。家族には普通形で答えます。
+      en: Can you come on Friday night? Or Saturday morning?
+    accept:
+      - prefix: ['', 土曜の朝！, 金曜の夜は送別会だから、, 金曜日は送別会があるから、, 金曜は送別会だから、, 金曜の夜は無理だから、]
+        core: [土曜の朝に行く, 土曜の朝に帰る, 土曜日の朝に行く, 土曜日の朝に帰る, 土曜の朝にする, 土曜の朝の新幹線で行く, 土曜の朝の新幹線で帰る, 土曜の朝に行きます]
+      - prefix: ['', うん、]
+        core: [土曜の朝, 土曜日の朝, 土曜の朝で, 土曜の朝がいい, 土曜の朝にする, 土曜の朝かな]
+    next: mama_nara
+
+  mama_nara:
+    type: line
+    speaker: mama
+    text: 土曜の朝の新幹線なら、お昼に間に合うね。お父さんが、駅まで迎えに行くって。日曜日に帰ればいいよ。
+    source: authored
+    hints:
+      ja: 土曜日の朝の新幹線に乗れば、昼のお祝いの時間に着きます。父が駅に来てくれます。日曜日に帰ります。
+      note: 「〜なら」＝相手の話を受けて、それについて言う（土曜の朝の新幹線に乗るなら）。「間に合う」＝その時間までに着く。「迎えに行く」＝人を連れて帰るために、その場所へ行く。
+      en: If you take the Saturday-morning shinkansen, you'll be in time for lunch. Dad says he'll pick you up at the station. Then you can go back on Sunday.
+    teach: { words: [間に合う, 迎える], grammar: [g-nara] }
+    next: papa
+
+  papa:
+    type: line
+    speaker: chichi
+    text: 新幹線の切符は、早めに取ってください。土曜日の朝は、混みますから。
+    source: authored
+    hints:
+      ja: 父は、切符を早く買ってくださいと言っています。土曜日の朝は、人が多いからです。
+      note: 「早め」＝いつもより少し早く。「切符を取る」＝切符を買う、予約する。「混む」＝人がたくさんいる。
+      en: Please get your shinkansen ticket early. Saturday mornings are crowded.
+    teach: { words: [早め, 混む] }
+    next: mama_gift
+
+  mama_gift:
+    type: line
+    speaker: mama
+    text: プレゼントは、恵子おばさんと相談して、みんなからあったかいひざ掛けを贈ることにしたよ。
+    source: authored
+    hints:
+      ja: 母と恵子おばさんが話して、家族みんなから、ひざにかける温かい布をあげることに決めました。
+      note: 「相談する」＝どうするか、人と話して考える。「ひざかけ」＝すわった時に、ひざにかける布。「贈る」＝お祝いなどで、物をあげる。
+      en: For the present, Aunt Keiko and I talked it over and decided on a nice warm lap blanket from all of us.
+    teach: { words: [相談, ひざ掛け, 贈る] }
+    next: br_tsuru
+
+  br_tsuru:
+    type: branch
+    if: { flag: beiju_card, equals: tsuru }
+    then: gift_card
+    else: br_flowers
+
+  br_flowers:
+    type: branch
+    if: { flag: beiju_card, equals: flowers }
+    then: gift_card
+    else: ojii_intro
+
+  gift_card:
+    type: choice
+    text: 今日コンビニで買ったカードのことを、母に伝えよう。
+    source: authored
+    hints:
+      ja: お祝いのカードを、もう買いました。そのことを母に送りましょう。どちらでも大丈夫です。
+      note: 「カードなら」＝カードのことなら（相手の話を受ける「なら」）。「当日」＝その日。
+      en: I'll tell Mum about the card I bought at the konbini today.
+    options:
+      - text: カードなら、今日コンビニで買ってきたよ。当日までに書いておくね。
+        en: As for a card, I bought one at the konbini today. I'll have it written before the day.
+        next: mama_good
+      - text: カードなら、もう買ってあるよ。みんなにも一言ずつ書いてもらおうよ。
+        en: As for a card, I've already got one. Let's have everyone write a line in it.
+        next: mama_good
+
+  mama_good:
+    type: line
+    speaker: mama
+    text: ありがとう。おじいちゃん、きっと喜ぶよ。
+    source: authored
+    hints:
+      ja: 母は、おじいちゃんがうれしいと思うだろう、と言っています。
+      note: 「きっと」＝強くそう思う。「喜ぶ」＝うれしいと思う。
+      en: Thanks. Grandpa will be so pleased.
+    teach: { words: [喜ぶ] }
+    next: ojii_intro
+
+  ojii_intro:
+    type: line
+    speaker: mama
+    text: あ、そうだ。恵子おばさんが、おじいちゃんの声を録音して送ってくれたの。聞いてみて。
+    source: authored
+    hints:
+      ja: 恵子おばさんが、おじいちゃんの話す声をスマホで取って、送ってくれました。
+      note: 「録音する」＝声や音を、あとで聞けるように取っておく。「〜てみて」＝ためしに〜して。
+      en: Oh, that's right. Aunt Keiko recorded Grandpa's voice and sent it over. Have a listen.
+    teach: { words: [録音] }
+    next: ojii_voice
+
+  ojii_voice:
+    type: line
+    speaker: ojiichan
+    text: "{player}、元気でやってるか。じいちゃんは元気だぞ。久しぶりに会えるのを、楽しみにしてるからな。"
+    source: authored
+    hints:
+      ja: おじいちゃんは元気だそうです。{player}に会えるのを、とても待っています。
+      note: 「久しぶりに」＝長い間なかったことが、またある時に言う。「楽しみにする」＝いいことが来るのを、うれしい気持ちで待つ。「じいちゃん」＝おじいちゃんが自分のことを言う言い方。
+      en: How are you getting on? Grandpa's keeping well. I'm looking forward to seeing you, after all this time.
+    teach: { words: [久しぶり, 楽しみ], grammar: [g-buri-ni] }
+    next: reply_q
+
+  # The reply to おじいちゃん (on 母's phone): (おじいちゃん、)(私も)楽しみにしてるね, with おめでとう／久しぶりに会えるの
+  # in front, or 米寿おめでとう alone. Casual to a grandparent. A bare うん or 元気だよ doesn't answer his message and is in
+  # no list.
+  reply_q:
+    type: input
+    text: おじいちゃんに返事を送ろう。
+    source: authored
+    hints:
+      ja: おじいちゃんに、会えるのを楽しみにしていると送りましょう。「私も楽しみにしてるね」と言います。
+      note: 「楽しみにしている」（話し言葉で「楽しみにしてる」）＝待つのがうれしい。家族には普通形で。
+      en: I'll send Grandpa a reply.
+    accept:
+      - prefix: ['', おじいちゃん、, 米寿おめでとう！, おじいちゃん、米寿おめでとう！, おじいちゃん、おめでとう！, 私も元気だよ。, おじいちゃん、私も元気だよ。]
+        core: [私も楽しみにしている, 楽しみにしている, 私も楽しみにしています, 楽しみにしています, 早く会いたいな, 私も会えるのを楽しみにしている, 会えるのを楽しみにしている, 久しぶりに会えるのを楽しみにしている, 私も楽しみ, 楽しみ, 早く会いたい, 私も早く会いたい]
+      - prefix: ['', おじいちゃん、]
+        core: [米寿おめでとう, おめでとう, 米寿おめでとうございます]
+    next: mama_close
+
+  mama_close:
+    type: line
+    speaker: mama
+    text: おじいちゃんに見せたら、にこにこしてたって。恵子おばさんから、今来たよ。
+    source: authored
+    hints:
+      ja: 恵子おばさんが、おじいちゃんに{player}のメッセージを見せました。おじいちゃんは笑っていたそうです。
+      note: 「にこにこする」＝うれしそうに、ずっと笑っている。「〜って」＝〜そうだ（人から聞いた）。
+      en: Aunt Keiko says she showed it to Grandpa and he was all smiles. Just heard from her now.
+    teach: { words: [にこにこ] }
+    next: close
+
+  close:
+    type: line
+    text: 手帳を開いて、書いた。「三月五日（金）送別会　三月六日（土）おじいちゃんの米寿」。来週は、忙しくなりそうだ。おじいちゃんに会うのは、本当に久しぶりだ。
+    source: authored
+    hints:
+      ja: スケジュールのノートに、送別会とおじいちゃんのお祝いを書きました。来週は忙しいです。
+      note: 「手帳」＝予定を書く小さいノート。「〜そうだ」＝そうなると思う（見て思う）。「久しぶり」＝長い間なかった。
+      en: "I open my planner and write: 'Fri 5 Mar: farewell party. Sat 6 Mar: Grandpa's beiju.' Next week looks like it'll be busy. It really has been ages since I last saw Grandpa."
+    teach: { words: [手帳], grammar: [g-buri-ni] }
+    next: done
+
+  done:
+    type: end
