@@ -1,0 +1,390 @@
+# Day 73, 昼 at the office (Wednesday 10 February 2027; all profiles; C). Lunch in the 休憩室 with 中村さん, 田中先輩 and
+#   鈴木さん. The day-73 news: the department stores' Valentine's fairs are in their last week, and crowded. The team's
+#   shared box (day67-chocolate, `office_choco`) waits somewhere cool at her flat until Friday's three o'clock break
+#   (day 75). 鈴木さん asks what it is; she says it's a surprise; 田中先輩 (still on her diet) says Friday at three is
+#   different; 中村さん tells 鈴木さん no return gift is needed. Then 中村さん asks the player about Sunday (Valentine's Day).
+#   Today she leaves at 四時 for the dentist (四時半, cleaning: day 59 canon) and goes home from there (day73-outfit).
+# Canon before today: day 67 (one box for the whole team, 五百円 × 4 = 二千円, handed round at 三時 on Fri 12 Feb; 部長
+#   covers ホワイトデー); day67-chocolate (`office_choco` = assorted: a 二十個入りの詰め合わせ, each piece wrapped |
+#   bar: a box of three big 板チョコ to break up; kept cool at home in the デパート's paper bag); day 67's slip was asking
+#   中村さん about her own 本命 (she said 内緒です); day 68: 田中先輩 told her, over ramen, about her boyfriend and her
+#   second visit to his parents on Sun 7 Feb; f-m `tanaka_knows` = yes | no (unset elsewhere); day 69: she made
+#   truffles (alone profiles: 友チョコ for 佐藤さん and the 中島 family, handed over on Sun 7 Feb; f-m: practice, the 本命
+#   for ハルト is still to be made, on Friday per ruling 5).
+# Flow: open → nakamura_news (the fairs' last week) → tanaka_box → suzuki_q (どんなチョコなんですか) → box (branch on
+#   office_choco: bar → box_bar, else box_assorted; unset → assorted) → answer (choice, both fine) → tanaka_diet
+#   (ダイエット中といっても) → suzuki_return → nakamura_ans (チョコといっても) → nakamura_plans (choice; etiquette slip:
+#   bringing up 田中先輩's visit to her boyfriend's parents in front of everyone → plans_again with the two remaining)
+#   → tezukuri (f-m: 簡単といっても → honmei choice → tanaka_check: branch on tanaka_knows) | yuujin (others) |
+#   nonbiri → dentist → close → done.
+# Grammar: g-to-ittemo (vault "～といっても (vaikka sanotaankin)", new; coverage map day 73): tanaka_diet, nakamura_ans,
+#   tezukuri (f-m) / yuujin (others); the player's own option says 手作りといっても、簡単なものですけど (not taught:
+#   options carry no teach).
+# Registers: 田中先輩 casual (〜よね, 〜だからね); 中村さん and 鈴木さん polite; the player です／ます.
+# Etiquette point: something a colleague told you one-to-one (here her private visit) is hers to share; raising it in
+#   front of others can embarrass her (hedged).
+# Reads: office_choco (assorted | bar; unset → assorted), tanaka_knows (f-m honmei path only: yes → 田中先輩 smiles,
+#   in on it; no／unset → she only reins 中村さん in). Flags set: none.
+# validate warnings kept: 上がる, 広げる (authored glosses pinned: JMdict lacks the sense); tezukuri, honmei, tanaka_check, tanaka_smile, tanaka_stop unreachable in f-f／m-f／m-m and
+#   yuujin in f-m (each profile's own path from nakamura_plans' option variants); 二月十日, 二十個入り, 四時半 (merged by
+#   readings:, read correctly; not JMdict words); 友チョコ (authored gloss pinned; JMdict lacks it).
+# New canon (docs/canon.md "Day 73 team chocolate"): today she leaves at 四時 (the rest of the day off, 時間休) and goes
+#   home after the dentist; f-m: 中村さん guesses a 本命 (not confirmed unless the player says so; not tracked).
+id: day73-team-chocolate
+title: 昼・金曜日のチョコ
+review: ai-checked
+start: open
+readings:
+  中村: なかむら
+  田中: たなか
+  鈴木: すずき
+  休憩室: きゅうけいしつ
+  二月十日: にがつとおか
+  二十個入り: にじゅっこいり
+  詰め合わせ: つめあわせ
+  一つ: ひとつ
+  三枚: さんまい
+  板チョコ: いたちょこ
+  一個: いっこ
+  三時: さんじ
+  四時: よじ
+  四時半: よじはん
+  義理チョコ: ぎりちょこ
+  手作り: てづくり
+  本命: ほんめい
+  歯石: しせき
+  先週: せんしゅう
+  おやつ: おやつ            # split お＋やつ otherwise
+  友チョコ: ともちょこ
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  最後: { id: 1293810, sense: 2 }     # 今週が最後: "last, final"
+  混む: 2849867                       # どこも混んでいる: "to be crowded"
+  詰め合わせ: 1656210                 # 二十個入りの詰め合わせ: "assorted box (of chocolates)"
+  板チョコ: 1954440
+  割る: { id: 1208000, sense: 3 }     # 割って食べる: "to break"
+  涼しい: { id: 1554370, sense: 1 }
+  楽しみ: { id: 1207250, sense: 2 }   # 金曜日の楽しみ: "something to look forward to"
+  別: { id: 1509430, sense: 3 }       # 金曜日の三時は別: "exception"
+  本命: { id: 1523250, sense: 3 }     # 本命チョコ: "chocolate given out of genuine sentiment"
+  内緒: { id: 1458510, sense: 1 }
+  詮索: 1392130
+  歯石: 1313390
+  上がる: { gloss: "to finish (the day's work), to knock off" }   # 四時で上がる; JMdict's senses miss it
+  寄る: { id: 1219680, sense: 3 }     # 駅ビルに寄る: "to stop by"
+  広げる: { gloss: "to spread out, to open (a packed lunch)" }   # お弁当を広げる
+  友チョコ: { gloss: "chocolate given to friends on Valentine's Day" }
+  おやつ: { id: 1589430, sense: 2 }  # 三時のおやつ: "mid-afternoon snack"
+nodes:
+  open:
+    type: line
+    text: 二月十日、水曜日の昼休み。休憩室でお弁当を広げていると、中村さんがスマホのニュースを見ながら言った。
+    source: authored
+    hints:
+      ja: 水曜日の昼休みです。会社の休む部屋で、お弁当を食べます。中村さんがニュースを見ています。
+      note: 「休憩室」＝会社で休むための部屋。「お弁当を広げる」＝お弁当のふたを開けて、食べる準備をする。
+      en: Wednesday 10 February, lunch break. As I'm opening my packed lunch in the break room, Nakamura-san says something while reading the news on her phone.
+    teach: { words: [休憩室, 広げる] }
+    next: nakamura_news
+
+  nakamura_news:
+    type: line
+    speaker: nakamura
+    text: デパートのバレンタインフェア、今週が最後なんですって。どこもすごく混んでいるみたいですよ。
+    source: authored
+    hints:
+      ja: デパートのバレンタインの売り場は、今週で終わりです。人がとても多いそうです。
+      note: 「〜んですって」＝「〜そうです」の話し言葉（ニュースで聞いた）。「混む」＝人がたくさんいる。
+      en: The department stores' Valentine's fairs end this week, apparently. They all seem to be really crowded.
+    teach: { words: [最後, 混む] }
+    next: tanaka_box
+
+  tanaka_box:
+    type: line
+    speaker: tanaka
+    text: うちのチームは、もう{player}さんが買ってきてくれたから安心ね。金曜日の三時が楽しみ！
+    source: authored
+    hints:
+      ja: チームのチョコは、あなたがもう買いました。田中先輩は、金曜日の午後三時を楽しみにしています。
+      note: 「安心」＝心配がない。「楽しみ」＝早くその時が来てほしいと思うこと。
+      en: Our team's sorted, since you already bought ours. I'm looking forward to three o'clock on Friday!
+    teach: { words: [安心, 楽しみ] }
+    next: suzuki_q
+
+  suzuki_q:
+    type: line
+    speaker: suzuki
+    text: どんなチョコなんですか？ 僕、会社でチョコをもらうの、初めてなので……。
+    source: authored
+    hints:
+      ja: 鈴木さんは、どんなチョコか知りたいです。会社でチョコをもらうのは初めてです。
+      note: 「どんな〜」＝どういう種類の〜。「もらうの」＝もらうこと。
+      en: What kind of chocolate is it? It's my first time getting chocolate at work, so…
+    next: box
+
+  box:
+    type: branch
+    if: { flag: office_choco, equals: bar }
+    then: box_bar
+    else: box_assorted
+
+  box_assorted:
+    type: line
+    text: デパートで買ったのは、二十個入りの詰め合わせだ。一つずつ包んであるから、配りやすい。今は、家の涼しいところに置いてある。
+    source: authored
+    hints:
+      ja: 買ったチョコは、二十個入っている箱です。一個ずつ紙で包んであります。今は家の、あまり暖かくない場所にあります。
+      note: 「詰め合わせ」＝いろいろな物を一つの箱に入れたもの。「包む」＝紙などで外を全部おおう。「涼しい」＝少し冷たくて気持ちがいい。
+      en: What I bought at the department store is an assorted box of twenty. Each piece is wrapped, so they're easy to hand round. It's in a cool spot at home for now.
+    teach: { words: [詰め合わせ, 包む, 涼しい] }
+    next: answer
+
+  box_bar:
+    type: line
+    text: デパートで買ったのは、大きい板チョコが三枚入った箱だ。みんなで割って食べるつもりだ。今は、家の涼しいところに置いてある。
+    source: authored
+    hints:
+      ja: 買ったチョコは、大きい板のようなチョコが三枚入った箱です。みんなで小さくして食べます。今は家の、あまり暖かくない場所にあります。
+      note: 「板チョコ」＝板のように平たいチョコ。「割る」＝かたい物を力で小さく分ける。「涼しい」＝少し冷たくて気持ちがいい。
+      en: What I bought at the department store is a box of three big chocolate bars. We'll break them up and share them. It's in a cool spot at home for now.
+    teach: { words: [板チョコ, 割る, 涼しい] }
+    next: answer
+
+  # Both are fine.
+  answer:
+    type: choice
+    text: 鈴木さんが、わくわくした顔でこっちを見ている。
+    source: authored
+    hints:
+      ja: 鈴木さんに、チョコのことを答えましょう。
+      note: 「わくわく」＝楽しいことを待って、気持ちが高くなっている様子。
+      en: Suzuki-san is looking at me, all excited.
+    teach: { words: [わくわく] }
+    options:
+      - text: 金曜日まで、内緒です。見てのお楽しみ、ということで。
+        en: It's a secret until Friday. You'll have to wait and see.
+        next: tanaka_diet
+      - text: みんなで食べやすいものにしました。金曜日に持ってきますね。
+        en: I picked something easy for everyone to share. I'll bring it in on Friday.
+        next: tanaka_diet
+
+  tanaka_diet:
+    type: line
+    speaker: tanaka
+    text: 楽しみだなあ。私、ダイエット中といっても、金曜日の三時は別だからね。
+    source: authored
+    hints:
+      ja: 田中先輩はダイエットをしています。でも、金曜日の三時のチョコは食べます。
+      note: 「〜といっても」＝〜と言うけれど、実際はそれほどではない。「別」＝ほかとは違う、特別なもの。
+      en: Can't wait. I may be on a diet, but three o'clock on Friday doesn't count.
+    teach: { words: [ダイエット, 別], grammar: [g-to-ittemo] }
+    next: suzuki_return
+
+  suzuki_return:
+    type: line
+    speaker: suzuki
+    text: あの、本当にお返しはしなくていいんですよね？ 僕、まだ心配で……。
+    source: authored
+    hints:
+      ja: 鈴木さんは、チョコのお礼に何かをあげなくていいか、まだ心配しています。
+      note: 「お返し」＝もらった物のお礼に、あげる物。「〜なくていい」＝しなくても大丈夫。
+      en: Um, I really don't have to give anything back, right? I'm still a bit worried…
+    teach: { words: [お返し] }
+    next: nakamura_ans
+
+  nakamura_ans:
+    type: line
+    speaker: nakamura
+    text: 大丈夫ですよ。チョコといっても、義理チョコじゃなくて、チームみんなで食べるおやつですから。それに、ホワイトデーは部長がやってくださるそうですし。
+    source: authored
+    hints:
+      ja: お返しはいりません。このチョコは、一人一人にあげる物ではなく、みんなで食べるお菓子です。ホワイトデーは部長が買います。
+      note: 「〜といっても」＝〜と言うけれど、実際は。「おやつ」＝午後に食べる、軽いお菓子。「〜てくださる」＝目上の人が、してくれる。
+      en: It's fine. It may be chocolate, but it's not obligation chocolate, just a snack for the whole team. Besides, I hear the manager is doing White Day for us.
+    teach: { words: [義理チョコ, おやつ], grammar: [g-to-ittemo] }
+    next: nakamura_plans
+
+  # Options 1 and 2 are fine. Option 3 is the etiquette slip: 田中先輩 told the player about her visit to her
+  # boyfriend's parents over ramen (day 68), one-to-one. plans_again offers only the two good options.
+  nakamura_plans:
+    type: choice
+    speaker: nakamura
+    text: ところで、{player}さんは、日曜日のバレンタイン、何か予定あるんですか？
+    source: authored
+    hints:
+      ja: 中村さんは、日曜日（バレンタインデー）に何をするか聞いています。答えましょう。
+      note: 「ところで」＝話を変える時の言葉。「予定」＝これからすること。
+      en: By the way, do you have any plans for Valentine's Day on Sunday?
+    teach: { words: [予定] }
+    variants:
+      - when: { player: female, partner: male }
+        options:
+          - text: 実は、チョコを作ろうと思っていて……。手作りといっても、簡単なものですけど。
+            en: Actually, I'm thinking of making chocolate… It's homemade, but nothing fancy.
+            next: tezukuri
+          - text: うーん、特に予定はないです。家でのんびりします。
+            en: Hmm, nothing special. I'll take it easy at home.
+            next: nonbiri
+          - text: 私より、田中先輩に聞いてください。先輩、日曜日に彼のご実家に行ったんですよね？
+            en: Ask Tanaka-senpai, not me. Senpai, you went to your boyfriend's parents' on Sunday, didn't you?
+            next: plans_again
+            etiquette:
+              ja: 二人だけの時に聞いた話（ここでは、田中先輩の個人的な話）を、ほかの人の前で出すと、相手が困ることがあります。話すかどうかは、本人が決めることが多いです。
+              en: Bringing up something a colleague told you one-to-one (here, Tanaka-senpai's private visit) in front of others can embarrass her. Whether to share it is usually hers to decide.
+    options:
+      - text: 先週、近所の人に友チョコを作りました。手作りといっても、簡単なトリュフですけど。
+        en: Last week I made friendship chocolates for my neighbours. Homemade, but just simple truffles.
+        next: yuujin
+      - text: うーん、特に予定はないです。家でのんびりします。
+        en: Hmm, nothing special. I'll take it easy at home.
+        next: nonbiri
+      - text: 私より、田中先輩に聞いてください。先輩、日曜日に彼のご実家に行ったんですよね？
+        en: Ask Tanaka-senpai, not me. Senpai, you went to your boyfriend's parents' on Sunday, didn't you?
+        next: plans_again
+        etiquette:
+          ja: 二人だけの時に聞いた話（ここでは、田中先輩の個人的な話）を、ほかの人の前で出すと、相手が困ることがあります。話すかどうかは、本人が決めることが多いです。
+          en: Bringing up something a colleague told you one-to-one (here, Tanaka-senpai's private visit) in front of others can embarrass her. Whether to share it is usually hers to decide.
+
+  plans_again:
+    type: choice
+    speaker: tanaka
+    text: ちょ、ちょっと、{player}さん！ その話は、また今度ね。……で、{player}さんは？
+    source: authored
+    hints:
+      ja: 田中先輩は、その話をみんなの前でしたくありません。自分の日曜日の予定を答えましょう。
+      note: 「また今度」＝今ではなく、別の時に。
+      en: H-hey! Let's save that for another time. …So, what about you?
+    variants:
+      - when: { player: female, partner: male }
+        options:
+          - text: すみません……。実は、チョコを作ろうと思っていて。手作りといっても、簡単なものですけど。
+            en: Sorry… Actually, I'm thinking of making chocolate. It's homemade, but nothing fancy.
+            next: tezukuri
+          - text: すみません……。特に予定はないです。家でのんびりします。
+            en: Sorry… Nothing special. I'll take it easy at home.
+            next: nonbiri
+    options:
+      - text: すみません……。先週、近所の人に友チョコを作りました。手作りといっても、簡単なトリュフですけど。
+        en: Sorry… Last week I made friendship chocolates for my neighbours. Homemade, but just simple truffles.
+        next: yuujin
+      - text: すみません……。特に予定はないです。家でのんびりします。
+        en: Sorry… Nothing special. I'll take it easy at home.
+        next: nonbiri
+
+  # f-m only (reached from the f-m options).
+  tezukuri:
+    type: line
+    speaker: nakamura
+    text: 簡単といっても、手作りなんてすごいですよ！ ……もしかして、本命ですか？
+    source: authored
+    hints:
+      ja: 中村さんは、手作りのチョコはすごいと言っています。好きな人にあげるチョコか、聞いています。
+      note: 「〜といっても」＝〜と言うけれど。「本命」＝本当に好きな人。「本命チョコ」＝好きな人にあげるチョコ。
+      en: Simple or not, homemade is amazing! …Could it be for someone special?
+    teach: { words: [手作り, 本命], grammar: [g-to-ittemo] }
+    next: honmei
+
+  # Both are fine (f-m only).
+  honmei:
+    type: choice
+    text: 中村さんの目が、きらきらしている。
+    source: authored
+    hints:
+      ja: 中村さんに、どう答えますか。言いたくなければ、言わなくても大丈夫です。
+      note: 「きらきら」＝光っている様子。ここでは、とても知りたそうな様子。
+      en: Nakamura-san's eyes are sparkling.
+    options:
+      - text: それは……内緒です。
+        en: That's… a secret.
+        next: tanaka_check
+      - text: えっと……はい、ちょっと。
+        en: Um… yes, sort of.
+        next: tanaka_check
+
+  tanaka_check:
+    type: branch
+    if: { flag: tanaka_knows, equals: yes }
+    then: tanaka_smile
+    else: tanaka_stop
+
+  tanaka_smile:
+    type: line
+    text: 田中先輩は何も言わずに、こっちを見てにっこり笑った。先輩は、土曜日のことも知っている。「中村さん、詮索はそのくらいにしておこう」と、助けてくれた。
+    source: authored
+    hints:
+      ja: 田中先輩は、あなたの土曜日の予定を知っています。中村さんに、もう聞かないように言ってくれました。
+      note: 「にっこり」＝うれしそうに笑う様子。「詮索」＝人のことを、細かく知ろうとすること。
+      en: "Tanaka-senpai says nothing, just looks at me and smiles. She knows about Saturday too. \"Nakamura-san, that's enough prying,\" she says, coming to my rescue."
+    teach: { words: [詮索] }
+    next: dentist
+
+  tanaka_stop:
+    type: line
+    speaker: tanaka
+    text: 中村さん、詮索はそのくらいにしておこう。この前、自分も「内緒です」って言ってたでしょ？
+    source: authored
+    hints:
+      ja: 田中先輩は、中村さんにもう聞かないように言っています。中村さんも、前に自分のことは言いませんでした。
+      note: 「詮索」＝人のことを、細かく知ろうとすること。「この前」＝少し前（バレンタインの話をした日）。
+      en: Nakamura-san, that's enough prying. You said "It's a secret" yourself the other day, remember?
+    teach: { words: [詮索, 内緒] }
+    next: dentist
+
+  # Other profiles (reached from the base options).
+  yuujin:
+    type: line
+    speaker: nakamura
+    text: 簡単といっても、手作りなんてすごいですよ！ 友チョコかあ。もらった人、きっと喜んだでしょうね。
+    source: authored
+    hints:
+      ja: 中村さんは、手作りのチョコはすごいと言っています。もらった人は、うれしかったと思います。
+      note: 「〜といっても」＝〜と言うけれど。「友チョコ」＝友だちや近所の人にあげるチョコ。
+      en: Simple or not, homemade is amazing! Friendship chocolate, huh. I bet they were thrilled.
+    teach: { words: [手作り, 友チョコ], grammar: [g-to-ittemo] }
+    next: dentist
+
+  nonbiri:
+    type: line
+    speaker: nakamura
+    text: 私もです。寒いし、家でのんびりがいちばんですよね。
+    source: authored
+    hints:
+      ja: 中村さんも、日曜日は家でゆっくりします。
+      note: 「のんびり」＝急がないで、ゆっくり、楽にする様子。
+      en: Same here. It's cold, so taking it easy at home is best, isn't it?
+    teach: { words: [のんびり] }
+    next: dentist
+
+  dentist:
+    type: line
+    speaker: tanaka
+    text: そうだ、{player}さん、今日は四時で上がるんだっけ？ 歯医者さん、がんばってね。
+    source: authored
+    hints:
+      ja: あなたは今日、午後四時に仕事を終わって、歯医者に行きます。田中先輩が覚えていました。
+      note: 「上がる」＝ここでは、その日の仕事を終わる。「〜んだっけ？」＝そうだったか、確かめる言い方。
+      en: Oh, right, you're finishing at four today, aren't you? Good luck at the dentist.
+    teach: { words: [上がる, 歯医者] }
+    next: close
+
+  close:
+    type: line
+    text: 今日は四時半に、駅前の歯医者で歯石を取ってもらう。そのあとは、会社に戻らないで、駅ビルに寄ってから帰るつもりだ。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: 今日は四時半に、駅前の歯医者で歯石を取ってもらう。そのあとは、会社に戻らないで、駅ビルの服屋に寄るつもりだ。土曜日に着ていく服を、まだ決めていない。
+        hints:
+          ja: 今日は四時半に歯医者に行きます。そのあと、駅ビルの服の店に行きます。土曜日に着る服が、まだ決まっていません。
+          note: 「歯石」＝歯についた、かたいよごれ。「寄る」＝行く途中で、ほかの所に行く。
+          en: At half past four I'm having my teeth scaled at the dentist by the station. After that I won't go back to the office; I'll stop by the clothes shop in the station building. I still haven't decided what to wear on Saturday.
+        teach: { words: [歯石, 寄る] }
+    hints:
+      ja: 今日は四時半に歯医者に行きます。そのあと、会社には戻りません。駅ビルに行ってから、家に帰ります。
+      note: 「歯石」＝歯についた、かたいよごれ。「寄る」＝行く途中で、ほかの所に行く。
+      en: At half past four I'm having my teeth scaled at the dentist by the station. After that I won't go back to the office; I'll stop by the station building before heading home.
+    teach: { words: [歯石, 寄る] }
+    next: done
+
+  done:
+    type: end
