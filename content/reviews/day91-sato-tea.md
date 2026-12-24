@@ -14,3 +14,7 @@ No Gemini in Build 13: the controller does the language review and records it wi
 - Flags read: miwa_rest (help → sato_rest: don't overdo it; call／unset → straight on). sato_keeps_parcels is not read: the parcel offer stands without a また. Flags set: none. sato +1 on thanks.
 - Pins: 焼く sense 4 "to bake", 戻る 2, 上がる 2, 先に 1387280 sense 2 (merged), 急に 2269050 sense 2 (merged), 包む 1584060, ちゃんと 2, 無理 5, 届く 2, 助かる 3. Readings: 二人 ふたり, 一杯 いっぱい, 米寿, お互い様, 一口.
 - Warnings kept (commented in the YAML): ハルト (f-m variant), 会える, 本当は.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

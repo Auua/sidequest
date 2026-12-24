@@ -15,3 +15,7 @@ No Gemini in Build 13: the controller does the language review and records it wi
 - Typed: where_q, reading the box label 「台所・割れ物」 shown on the previous line. Probe (real JMdict, scratch script outside the repo): 52 answers, all as intended: 割れ物／台所／台所の割れ物／台所と割れ物／キッチン forms, bare, です, って／と書いてある(ます／ました), kana, fillers, a final よ／ね; rejected 寝室, お皿です, 食器です, 読めません, はい, わかりません, 本です, 割れ物注意です (not on the label), 引っ越しです. 割れもの (mixed kana) is not credited; left out.
 - Pins: 引っ越し屋 2601070 (merged in readings; さん separate), 頼ん sense 2 "to order" (surface pin, so ハルト's 軽いのを頼む keeps "request"), おかげ sense 2, 助かる sense 3. Readings: 二人 ふたり, 五分 ごふん (arrive says 五分ほどの: 五分の tokenizes as 五＋分の read ぶん), 何て なんて, 十個 じゅっこ, Lサイズ, 拭い (base 拭く).
 - Warnings kept (commented in the YAML): ハルト, 会える, 本当は, 十個.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
