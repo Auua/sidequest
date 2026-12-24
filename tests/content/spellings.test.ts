@@ -276,6 +276,20 @@ describe.skipIf(!hasData)('typed answers: other spellings of the same words', ()
     expect((await typed('一人で行きます'))('ひとりでいきます')).toBe(true) // readings of 一つ／一人 unaffected
   })
 
+  it('a run of kanji numerals takes only its whole number: 101時間 and 10一時間 are not 十一時間', async () => {
+    for (const top of ['', 'readings: { 一時間: いちじかん }\n']) {
+      const h = await typed('十一時間かかります', top)
+      expect(h('101時間かかります'), top).toBe(false)
+      expect(h('10一時間かかります'), top).toBe(false)
+      expect(h('十1時間かかります'), top).toBe(false)
+      expect(h('11時間かかります'), top).toBe(true)
+      expect(h('十一時間かかります'), top).toBe(true)
+      expect(h('じゅういちじかんかかります'), top).toBe(true)
+    }
+    expect((await typed('二十一枚あります'))('201枚あります')).toBe(false)
+    expect((await typed('二十一枚あります'))('21枚あります')).toBe(true)
+  })
+
   it('十一 to 十九 and 二十一 take digits with every counter (11時間, 11人, 11月, 11日)', async () => {
     const h = await typed('十一時間かかります')
     expect(h('11時間かかります')).toBe(true)
