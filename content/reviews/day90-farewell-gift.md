@@ -16,3 +16,7 @@ No Gemini in Build 13: the controller does the language review and records it wi
 - Typed answers: wrap_q (gift use; 自宅用 is a miss, the scene is a present; "include a wrap request" forms are in); pickup_q (date × time grid: 三月五日／五日／来週の金曜日／金曜日 and combinations × 六時／六時ごろ／十八時／夕方六時／午後六時 with にお願いします／に取りに来ます／です). 七時 (the party) and date-only or time-only answers are misses; the hint names both.
 - Probe (real JMdict, /tmp/sidequest-day90): 82 answers, 81 as intended. The one miss is 金よう日の6時 (mixed kana/kanji 曜, not a standard spelling).
 - Pins: 革 1483805 (leather), こもる sense 2 (気持ちがこもる). readings: 面倒見 (merged), 送別会, 卒業式, 混み合い (base 混み合う), 小物 こもの, money and the date merged for their readings.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

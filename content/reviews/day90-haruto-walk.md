@@ -15,3 +15,7 @@ No Gemini in Build 13: the controller does the language review and records it wi
 - Relationship partner +1 on last (both options). Flags set: none.
 - No probe (no input node).
 - Pins: けっこう sense 4 (quite), 傾く sense 2 (the sun going down), 散る sense 1, つなぐ authored gloss (手をつなぐ); readings 待て (base 待つ; kuromoji read it as 待てる).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

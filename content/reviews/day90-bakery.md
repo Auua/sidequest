@@ -14,3 +14,7 @@ No Gemini in Build 13: the controller does the language review and records it wi
 - Typed answers: weather_q (the scene shows "not as cold as last week": ほど forms, あまり／そんなに寒くない, 暖かい, 大丈夫です → baker_warm; still a little cold is natural in February → branch baker_cold, also "先週ほどではないですが、少し寒いです"). order (one of each, pinned by order_think: both orders, 一つずつ／一個ずつ, 一つと〜一つ, with or without ください／お願いします; other counts are misses).
 - Probe (real JMdict): 78 answers, 77 as intended. Miss: 苺パン (kanji いちご inside the bread name; rare).
 - Pins: とれる 2228260 (穫れる, harvested), 生 sense 1 (raw/fresh), 甘さ authored gloss "sweetness" (no JMdict entry).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
