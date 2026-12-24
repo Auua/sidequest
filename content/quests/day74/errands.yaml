@@ -1,0 +1,308 @@
+# Day 74, 夕方 at 駅前のスーパー (town slot `super`; Thursday 11 February 2027, 建国記念の日; all profiles; T).
+#   Groceries for the next few days. The day-71 news: many people take Fri 12 Feb off for a long weekend (the 連休), so
+#   the shop is crowded; the day-75 forecast: the cold returns on Friday (寒の戻り). Days are getting longer (five
+#   o'clock and still a little light). A 試食 of soy-milk 鍋 soup (one cup each); the 惣菜 counter's fresh croquettes;
+#   she asks where the tofu is. f-m: she also buys the ingredients for ハルト's 本命 (four 板チョコ, 生クリーム; cocoa
+#   left from day 69), to make on Friday evening (ruling 5).
+# Flow: open (日が少しずつ長くなってきた) → memo (document; f-m variant adds the chocolate) → tasting (明日からまた寒く
+#   なる) → take (choice; etiquette slip: taking a second cup "for later" → take_again) → taste (typed: おいしいです…)
+#   → basket → deli → deli_order (typed: コロッケとメンチカツを一つずつください; one item / 二つずつ branch) → deli_pack
+#   → tofu (typed: 豆腐はどこですか) → tofu_ans → shelf (f-m: 板チョコ四枚, 生クリーム) → till → close (暗くなるのが
+#   遅くなった; 春になる) → done.
+# Grammar: g-zutsu (vault "Nずつ (kukin, kerrallaan)", new; coverage map day 74): open (少しずつ), take (一つずつ),
+#   deli (一つずつ), deli_pack, two_each (二つずつ); typed in deli_order. Review g-naru (〜くなる／〜になる): open
+#   (長くなってきた), tasting (寒くなる), close (遅くなった, 春になる).
+# Registers: shop staff 接客敬語 (店員); the player です／ます.
+# Etiquette point: a 試食 offered as お一人様一つずつ is one per person; taking extra, even "for later", leaves less for
+#   others (hedged: some stands say take as many as you like).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 74 errands"): 鍋 (soy-milk soup, 白菜, 豚肉, 豆腐) tonight; one croquette and one
+#   メンチカツ from the 惣菜 counter (or two each; not tracked); f-m: 板チョコ ×4 and 生クリーム bought today for Friday.
+# validate warnings kept: 四枚, 四分の一 (merged by readings:, read correctly); 豆乳鍋, 揚げたて (merged, authored
+#   glosses: JMdict lacks them).
+id: day74-errands
+title: 夕方・連休前のスーパー
+review: unreviewed
+start: open
+readings:
+  建国記念の日: けんこくきねんのひ
+  連休: れんきゅう
+  試食: ししょく
+  豆乳: とうにゅう
+  豆乳鍋: とうにゅうなべ
+  惣菜: そうざい
+  揚げたて: あげたて
+  一つずつ: ひとつずつ
+  二つずつ: ふたつずつ
+  四分の一: よんぶんのいち
+  生クリーム: なまくりーむ
+  板チョコ: いたちょこ
+  四枚: よんまい
+  一つ: ひとつ
+  白菜: はくさい
+  豚肉: ぶたにく
+  奥: おく
+  メンチカツ: めんちかつ   # merged so the card is the JMdict word
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  連休: 1559380
+  試食: 1312490
+  豆乳: 1450060
+  豆乳鍋: { gloss: "soy-milk hot pot" }
+  惣菜: 1399580
+  揚げたて: { gloss: "freshly fried, hot from the fryer" }
+  メンチカツ: 1134300
+  白菜: 1475170
+  豆腐: 1450070
+  奥: { id: 1179320, sense: 1 }
+  材料: { id: 1296670, sense: 1 }
+  残り: 1304480
+  列: { id: 1558330, sense: 1 }
+  温まる: 1586430
+  ずつ: { gloss: "each; at a time (after a number or amount)" }
+nodes:
+  open:
+    type: line
+    text: 建国記念の日の夕方。駅前のスーパーは、とても混んでいる。金曜日も休んで、連休にする人が多いらしい。五時を過ぎたのに、外はまだ少し明るい。日が少しずつ長くなってきた。
+    source: authored
+    hints:
+      ja: 祝日の夕方、スーパーに人がたくさんいます。金曜日も休む人が多いです。五時でも、まだ少し明るいです。日が長くなりました。
+      note: 「連休」＝休みが続くこと。「少しずつ」＝一度にではなく、だんだん。「長くなってきた」＝前より長くなった。
+      en: The evening of National Foundation Day. The supermarket by the station is packed. Lots of people seem to be taking Friday off too and making a long weekend of it. It's past five, but outside it's still a little light. The days are getting longer, little by little.
+    teach: { words: [連休, ずつ], grammar: [g-zutsu, g-naru] }
+    next: memo
+
+  memo:
+    type: line
+    style: document
+    text: 買い物メモ：卵、牛乳、食パン、白菜、豚肉、豆腐
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: 買い物メモ：卵、牛乳、食パン、白菜、豚肉、豆腐。板チョコ四枚、生クリーム（金曜日のチョコ用）
+        hints:
+          ja: 買う物のメモです。金曜日に作るチョコの材料も書いてあります。
+          note: 「〜用」＝〜のために使う。
+          en: "Shopping list: eggs, milk, sliced bread, Chinese cabbage, pork, tofu. Four chocolate bars, fresh cream (for Friday's chocolate)."
+        teach: { words: [白菜, 豆腐] }
+    hints:
+      ja: 買う物のメモです。
+      note: 「白菜」＝鍋によく入れる、大きい葉の野菜。
+      en: "Shopping list: eggs, milk, sliced bread, Chinese cabbage, pork, tofu."
+    teach: { words: [白菜, 豆腐] }
+    next: tasting
+
+  tasting:
+    type: line
+    speaker: 店員
+    text: 試食はいかがですか。明日から、また寒くなるそうですよ。今夜は、豆乳鍋はいかがでしょう。
+    source: authored
+    hints:
+      ja: 店の人が、食べてみてくださいと言っています。明日からまた寒いので、鍋がいいと言っています。
+      note: 「試食」＝買う前に少し食べてみること。「豆乳」＝大豆から作る、牛乳のような白い飲み物。
+      en: Would you like a taste? They say it's turning cold again from tomorrow. How about a soy-milk hot pot tonight?
+    teach: { words: [試食, 豆乳鍋], grammar: [g-naru] }
+    next: take
+
+  # Options 1 and 2 are fine. Option 3 is the etiquette slip; its en is literal. take_again offers the two good ones.
+  take:
+    type: choice
+    text: 小さいカップに入ったスープが並んでいる。「お一人様、一つずつどうぞ」と書いてある。
+    source: authored
+    hints:
+      ja: 一人一つ、もらえます。
+      note: 「お一人様」＝一人の、ていねいな言い方。「一つずつ」＝一人に一つ。
+      en: "Little cups of soup are lined up. A sign says: \"One per person, please.\""
+    teach: { grammar: [g-zutsu] }
+    options:
+      - text: ありがとうございます。いただきます。
+        en: Thank you. I'll have one.
+        next: taste
+      - text: じゃあ、一つだけいただきます。
+        en: Then I'll just take one.
+        next: taste
+      - text: おいしそう。あとで飲む分も、もう一つもらっていいですか？
+        en: Looks good. Can I take another one for later too?
+        next: take_again
+        etiquette:
+          ja: 「お一人様一つずつ」と書いてある試食は、一人一つです。あとで食べる分を取ると、ほかのお客さんの分が少なくなります（「ご自由にどうぞ」の試食もあります）。
+          en: A sample marked "one per person" means one each. Taking extra for later leaves less for other shoppers (some stands do say "help yourself").
+
+  take_again:
+    type: choice
+    speaker: 店員
+    text: すみません、お一人様一つずつでお願いしているんです……。
+    source: authored
+    hints:
+      ja: 一人一つだけです。一つもらいましょう。
+      note: 「〜でお願いしている」＝そうしてもらうように、みんなに頼んでいる。
+      en: I'm sorry, we're asking for one per person…
+    options:
+      - text: あ、すみません。じゃあ、一つだけいただきます。
+        en: Oh, sorry. Then just the one.
+        next: taste
+      - text: 失礼しました。一つ、いただきます。
+        en: Excuse me. I'll take one.
+        next: taste
+
+  # Typed: how it tastes.
+  taste:
+    type: input
+    speaker: 店員
+    text: いかがですか？ 豆乳のスープなので、体が温まりますよ。
+    source: authored
+    hints:
+      ja: 味について答えましょう。「おいしいです」など。
+      note: 「温まる」＝体が温かくなる。
+      en: How is it? It's a soy-milk soup, so it warms you up.
+    teach: { words: [温まる] }
+    accept:
+      - prefix: ['', はい、, あ、, うん、]
+        core: [おいしいです, おいしいですね, とてもおいしいです, すごくおいしいです, 温かくておいしいです, 体が温まります, 温まりますね, 優しい味ですね, 優しい味です, まろやかですね, まろやかでおいしいです]
+    next: basket
+
+  basket:
+    type: line
+    text: 今夜は鍋にしよう。スープを一つかごに入れて、白菜は一人分の四分の一を選んだ。豚肉も。
+    source: authored
+    hints:
+      ja: 今日の夜は鍋を作ります。スープ、白菜、豚肉をかごに入れました。
+      note: 「四分の一」＝四つに分けた一つ。「一人分」＝一人のための量。
+      en: Hot pot tonight, then. I put a pack of the soup in my basket and pick a quarter cabbage, enough for one. Pork too.
+    next: deli
+
+  deli:
+    type: line
+    text: 惣菜のコーナーで、店員さんが揚げたてのコロッケとメンチカツを売っている。一つずつ袋に入れてくれるらしい。明日のお昼にもいいな。
+    source: authored
+    hints:
+      ja: できたばかりの、あげた食べ物を売っています。一つずつでも買うことができます。
+      note: 「惣菜」＝家で食べる、できあがったおかず。「揚げたて」＝あげたばかり。
+      en: At the ready-meal counter, an assistant is selling freshly fried croquettes and minced-meat cutlets. They'll bag them one at a time, it seems. They'd be good for tomorrow's lunch too.
+    teach: { words: [惣菜, 揚げたて, メンチカツ], grammar: [g-zutsu] }
+    next: deli_order
+
+  # Typed: the ずつ target (one of each). Only one item, or two of each, are correct Japanese and branch.
+  deli_order:
+    type: input
+    speaker: 店員
+    text: いらっしゃいませ！ 揚げたてですよ。いかがですか？
+    source: authored
+    hints:
+      ja: コロッケを一つと、メンチカツを一つ、買いたいです。「〜を一つずつください」と言いましょう。
+      note: 「一つずつ」＝それぞれ一つ。「コロッケとメンチカツを一つずつ」＝コロッケを一つ、メンチカツを一つ。
+      en: Welcome! Fresh from the fryer. Can I get you anything?
+    accept:
+      - prefix: ['', じゃあ、, すみません、]
+        core: [コロッケとメンチカツを一つずつください, メンチカツとコロッケを一つずつください, コロッケとメンチカツを一つずつお願いします, メンチカツとコロッケを一つずつお願いします, コロッケとメンチカツ一つずつください, メンチカツとコロッケ一つずつください, コロッケとメンチカツを一個ずつください, コロッケとメンチカツを一つずつもらえますか, コロッケを一つとメンチカツを一つください, コロッケ一つとメンチカツ一つください, メンチカツを一つとコロッケを一つください, コロッケとメンチカツを1つずつください, コロッケとメンチカツを1つずつお願いします]  # digit forms listed: 一つずつ (つ counter + ずつ) gets no digits from the engine
+    branches:
+      - accept:
+          - prefix: ['', じゃあ、, すみません、]
+            core: [コロッケとメンチカツを二つずつください, メンチカツとコロッケを二つずつください, コロッケとメンチカツを二つずつお願いします, コロッケとメンチカツ二つずつください, コロッケとメンチカツを二個ずつください, コロッケとメンチカツを2つずつください]
+        next: two_each
+      - { accept: [コロッケを一つください, メンチカツを一つください, コロッケをください, メンチカツをください, コロッケを一つお願いします, メンチカツを一つお願いします], next: only_one }
+    next: deli_pack
+
+  two_each:
+    type: line
+    speaker: 店員
+    text: 二つずつですね。ありがとうございます！ 明日の分も、ですね。
+    source: authored
+    hints:
+      ja: コロッケを二つ、メンチカツを二つ、買いました。
+      note: 「二つずつ」＝それぞれ二つ。
+      en: Two of each? Thank you! Some for tomorrow too, I take it.
+    teach: { grammar: [g-zutsu] }
+    next: tofu
+
+  only_one:
+    type: line
+    text: 「……あ、やっぱり、もう一つのほうも一つください」。どちらもおいしそうで、決められなかった。
+    source: authored
+    hints:
+      ja: やはり両方買うことにしました。
+      note: 「やっぱり」＝考えを変えて、もう一度言う時の言葉。
+      en: "\"…Oh, actually, one of the other kind too, please.\" They both looked so good, I couldn't choose."
+    next: deli_pack
+
+  deli_pack:
+    type: line
+    speaker: 店員
+    text: コロッケとメンチカツ、一つずつですね。熱いので、気をつけてお持ちください。
+    source: authored
+    hints:
+      ja: コロッケを一つ、メンチカツを一つ、袋に入れてくれました。熱いです。
+      note: 「一つずつ」＝それぞれ一つ。「お持ちください」＝「持ってください」のていねいな言い方。
+      en: One croquette and one minced-meat cutlet. They're hot, so please carry them carefully.
+    teach: { words: [コロッケ], grammar: [g-zutsu] }
+    next: tofu
+
+  # Typed: asking where the tofu is.
+  tofu:
+    type: input
+    text: あとは豆腐。……でも、いつもの場所にない。店員さんに聞いてみよう。
+    source: authored
+    hints:
+      ja: 「豆腐はどこですか」と聞きましょう。
+      note: 「〜はどこですか」＝場所を聞く言い方。「どちら」は、もっとていねい。
+      en: Just the tofu left. …But it's not in its usual place. I'll ask an assistant.
+    accept:
+      - prefix: ['', すみません、]
+        core: [豆腐はどこですか, 豆腐はどこにありますか, 豆腐はどちらですか, 豆腐はどちらにありますか, 豆腐はどこに置いてありますか, 豆腐売り場はどこですか, 豆腐はどこに移りましたか, 豆腐はどこに移動しましたか]
+    next: tofu_ans
+
+  tofu_ans:
+    type: line
+    speaker: 店員
+    text: 申し訳ございません。今週はバレンタインの売り場を広げたので、豆腐は奥の冷蔵ケースに移したんです。納豆の隣でございます。
+    source: authored
+    hints:
+      ja: 豆腐は、店の奥の冷たい棚に移りました。納豆のとなりです。
+      note: 「奥」＝入り口から遠い、中のほう。「冷蔵ケース」＝冷たくしておく棚。「移す」＝場所を変える。
+      en: I'm very sorry. We made the Valentine's section bigger this week, so we've moved the tofu to the chiller at the back. It's next to the natto.
+    teach: { words: [奥, 冷蔵, 移す] }
+    next: shelf
+
+  shelf:
+    type: line
+    text: 豆腐を取って、レジに向かう。バレンタインの棚は、もうほとんど空っぽだった。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: 豆腐を取って、バレンタインの売り場へ。板チョコは、今日はまだたくさんある。四枚と、生クリームを一つ。ココアは、この前の残りがある。材料はこれで全部。金曜日の夜に作ろう。
+        hints:
+          ja: チョコを作るための物を買いました。ココアは前に使ったものが、まだあります。
+          note: 「材料」＝料理を作るのに使う物。「残り」＝使ったあとに、まだある分。
+          en: I grab the tofu and head to the Valentine's section. There are still plenty of chocolate bars today. Four of them, and one carton of fresh cream. I've still got cocoa left over from last time. That's all the ingredients. I'll make it on Friday night.
+        teach: { words: [材料, 残り] }
+    hints:
+      ja: 豆腐を取りました。バレンタインの棚には、もうほとんど何もありません。
+      note: 「空っぽ」＝中に何もない。
+      en: I grab the tofu and head for the tills. The Valentine's shelves are almost empty already.
+    teach: { words: [空っぽ] }
+    next: till
+
+  till:
+    type: line
+    text: レジには長い列ができていた。みんな、かごがいっぱいだ。
+    source: authored
+    hints:
+      ja: レジで待っている人がたくさんいます。
+      note: 「列」＝人がならんで待っている線。「列ができる」＝人がならぶ。
+      en: There's a long queue at the tills. Everyone's basket is full.
+    teach: { words: [列] }
+    next: close
+
+  close:
+    type: line
+    text: 外に出ると、空はもう暗い。でも、一月より、暗くなるのがずっと遅くなった。寒い日はまだ続くけど、春になるまで、もう少しだ。
+    source: authored
+    hints:
+      ja: 外は暗いです。でも、一月より、夜が来るのが遅いです。もうすぐ春です。
+      note: 「遅くなった」＝前より遅い時間になった。「春になる」＝春が来る。
+      en: When I step outside, the sky's already dark. But it gets dark much later than in January. There are more cold days to come, but it's not long now till spring.
+    teach: { grammar: [g-naru] }
+    next: done
+
+  done:
+    type: end
