@@ -46,7 +46,6 @@ const text = (q: CompiledQuest, id: string): string => {
   const n = node(q, id)
   return 'text' in n && n.text ? n.text.raw : ''
 }
-const start = (q: CompiledQuest, id: string) => new QuestRunner({ ...q, start: id }, fresh())
 
 function play(q: CompiledQuest, pick: number, slip: boolean) {
   const r = new QuestRunner(q, fresh())
