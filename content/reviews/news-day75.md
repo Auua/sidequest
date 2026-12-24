@@ -18,3 +18,5 @@ Written by the implementer (Claude, agent B), 2026-12-24. Fictional, `source: au
 ## Claude review (2026-12-24)
 
 Read in full; no changes. Set `review: ai-checked`.
+
+- Controller: the cold returns on Friday (day 74 errands and day 75 quests say so): 「あしたはまた寒くなります」 → 「きょうからまた寒くなります」; headline 「寒の戻り、あしたの朝は氷点下に」.

@@ -18,3 +18,5 @@ No Gemini in Build 11: the controller does the language review and records it wi
 
 - `open`: 「家の冷蔵庫に入れておいたチョコを、デパートの紙袋から出した」 → 「今朝、家から持ってきたチョコを、…」 (the box was kept at home; it is taken out of its bag at the office).
 Set `review: ai-checked`.
+
+- Controller (after merging days 73–74): f-m `close` — the ingredients were bought Thursday (day74-errands), so 「スーパーで…買って帰ろう」 → 「チョコと生クリームは、木曜日に買ってある。まっすぐ帰ろう。」
