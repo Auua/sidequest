@@ -37,6 +37,8 @@ const GRADIENTS: Record<string, [string, string]> = {
   taxi: ['#c9d3e0', '#f2d675'],
   'miwa-flat': ['#f7efdc', '#cfe0c3'],
   washokuya: ['#f1e6d2', '#a9845c'],
+  temple: ['#e4e9dc', '#8d7b62'],
+  'soba-ya': ['#efe5d3', '#6f5a43'],
 }
 const FALLBACK: [string, string] = ['#d3f0eb', '#f4f1fa']
 
