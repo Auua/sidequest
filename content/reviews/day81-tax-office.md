@@ -14,3 +14,8 @@ No Gemini in Build 12: the controller does the language review and records it wi
 - Pins/readings: 医療費, 領収書, 医療費控除 (authored gloss), 総所得金額等 (authored gloss), 約 1538100/1, 超える 1593070/2 (to exceed), 何の read なんの, 確定申告, 番号札 merged; money, times and dates merged by readings:.
 - Probe (real JMdict, 80 answers): purpose_q 40, check_q 40, all as intended. Not credited on purpose: 見てください (the drill is the いただけませんか family; hint says so), casual 見てくれる？, a bare はい.
 - validate warnings kept: merged numbers and times (三万八千円, 十万円, 二百万円, 二十三番, 十五番, 二十分, 十二時十五分, 十二時四十分, 一月一日, 十二月三十一日, 五年間, 五パーセント), 医療費控除 (authored gloss), ①② (list markers), お待ち, せる.
+
+## Claude review (2026-12-24)
+
+- `crowd`: added 「昼ごろは一時間以上待つ人もいるらしい」 and the staff line 「さっきまでは、もっと混んでいたんですよ」 so her 20-minute wait fits the day-81 news (waits over an hour around noon).
+Set `review: ai-checked`.

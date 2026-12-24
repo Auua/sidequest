@@ -14,3 +14,7 @@ No Gemini in Build 12: the controller does the language review and records it wi
 - Pins: 土 1445270/1 with reading つち (kuromoji read ど, Saturday), 風 read かぜ (it read ふう in 風に), 助かる 1344380/3, かご 1590200, 片方 1511810/2, 干す/1, こぼれる 1557650/1, 倒れる/1, 折れる/1; 洗濯物 merged.
 - Probe (real JMdict, 82 answers): help_q 42, sock_q 40, all as intended. Not credited on purpose: casual 手伝おうか to a neighbour she speaks politely with, 大変ですね alone, いました (people/animals), ありません.
 - validate warnings kept: せる (手伝わせて, お邪魔させて: tokenizer artefact).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

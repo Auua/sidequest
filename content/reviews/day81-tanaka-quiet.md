@@ -15,3 +15,7 @@ No Gemini in Build 12: the controller does the language review and records it wi
 - Pins: 考え事 1281040/1, 気のせい 1221750, しっかり 1594400/4 (しっかりしてきた), 無理 1530970/3 (無理に聞く); この間 read このあいだ.
 - Probe (real JMdict, 40 answers on reply_q): all as intended. Not credited on purpose: いいえ alone, 元気です, 異動ですか.
 - validate warnings kept: せる (気を使わせ, 聞かせて: tokenizer artefact).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

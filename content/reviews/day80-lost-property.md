@@ -15,3 +15,7 @@ No Gemini in Build 12: the controller does the language review and records it wi
 - Pins: 巻く 1211200/1, 端 1581610/1 (reading はし), 線 1391780/1, 届ける 1457210/1, 届く 1457200/2, あたり 1512080/1 (not 当たり), 特徴 1455170, 遺失物届 authored gloss; readings 何色 なにいろ, 上がった／下りた with base.
 - Probe (real JMdict, 166 answers over four inputs, all as intended): explain_q 45, place_q 41, colour_q 40, thanks_q 40 (incl. wrong ones). Not credited on purpose: 失くす (not a JMdict spelling of なくす), casual マフラー落としちゃった to the staff, 南口, other colours, casual ありがとう.
 - validate warnings kept: 二月十七日／八時十分／八時半 (dates and times merged by readings:), 遺失物届 (authored gloss), せる (お待たせ, 待とう tokenizer artefact), お待ち／お気 (set phrases).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`. Accepted: the lost scarf is the one 母 gave her as a child (day 60 canon wins over the plan).
