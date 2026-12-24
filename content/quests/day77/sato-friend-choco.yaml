@@ -1,0 +1,427 @@
+# Day 77, 夕方 at home (Sunday 14 February 2027, Valentine's Day): 佐藤さん and her daughter bring 友チョコ and a card
+#   (story ruling 7; all profiles; C). Ruling 8: carries day 77's two targets (ながらも, まして) for every profile.
+# Canon before today: day53-sato-slip (佐藤さん slipped on the ice on Thu 21 Jan, sprained her right wrist; the player
+#   helped her home and cooled it; her daughter came on Sat 23 Jan); day63-ume (alone profiles met the daughter at the
+#   梅まつり: she thanked the player for helping her mother; f-m players never met her); day69 (truffles from the
+#   スーパー's recipe card, which is stuck on her fridge); day70-sato-temiyage (she gave 佐藤さん six truffles on Sun 7
+#   Feb; 佐藤さん had been to the 梅まつり with her daughter that day). f-m: 佐藤さん knows about the visit to his parents
+#   (day 70). Other profiles: day76-ichigo (yesterday she bought local strawberries for 佐藤さん and the 中島 family).
+# New canon: the daughter is visiting her mother today; her name is **美和** (みわ; she signs the card 「美和」). They
+#   made 友チョコ together (chocolate cookies, a little lopsided) and brought them with a card: thanks for the truffles
+#   (佐藤さん and her daughter shared them, one at a time) and, again, for helping her mother when she fell in January;
+#   "please keep looking after my mother". 佐藤さん calls it 友チョコ because the player is her friend. The daughter
+#   is no good at baking and asked how the truffles were made. f-m: she meets the daughter for the first time
+#   (はじめまして); 佐藤さん asks how yesterday's visit went (she says it went well; 佐藤さん: I told you there was nothing
+#   to worry about). Other profiles: 佐藤さん thanks her for yesterday's strawberries (sweet; she shared them with her
+#   daughter). The card goes on the fridge next to the recipe card.
+# Flow: bell → sato_intro → musume_hi (いつも母がお世話になっております) → reply (choice; etiquette: どういたしまして →
+#   reply_again with the two remaining) → musume_choco → sato_tomo → receive (choice, both fine) → card_intro → card1
+#   (document; まして) → card2 (document; ながらも) → card_feel → thanks (choice, both fine) → sato_truffle → musume_ask
+#   → recipe (choice, both fine) → musume_recipe → sato_ask (variants) → ask_reply (choice, both fine; variants) →
+#   sato_glad → musume_bye → bye (choice, both fine; sato +1) → close → done.
+# Grammar (coverage map row for day 77; notes created by this build):
+#   g-mashite (vault "～まして (kohtelias て-muoto)"): card1, card_feel. (Its main quest is day77-thanks-message, f-m.)
+#   g-nagaramo (vault "～ながらも (vaikka, kirjallinen myonnytys)"): card2 (不器用ながらも), close (いびつながらも).
+# Speech: 佐藤さん polite with 〜わね／〜のよ; her daughter polite です／ます; the card written, careful (まして, ながらも).
+# Etiquette point: いつも母がお世話になっております is a set greeting; answering どういたしまして can sound as if you
+#   really are doing them a favour; こちらこそ（お世話になっています） is the usual reply (hedged).
+# validate warnings kept: senses.お宅 matches no word in f-f/m-f/m-m (it is only in the f-m variant of sato_ask);
+#   意外と (one adverb token; authored gloss under senses); せる (f-m sato_glad, a tokenizer artefact JMdict lacks).
+# Relationships: sato +1 on bye. Reads: none (profile variants only). Flags set: none.
+id: day77-sato-friend-choco
+title: 夕方・友チョコとカード
+review: unreviewed
+start: bell
+readings:
+  友チョコ: ともちょこ
+  美和: みわ
+  先日: せんじつ
+  不器用: ぶきよう
+  手作り: てづくり
+  一月: いちがつ
+  改まった: { reading: あらたまった, base: 改まる }
+  二人: ふたり
+  苺: いちご
+  お宅: おたく          # お＋宅 otherwise
+  お菓子作り: おかしづくり
+  生クリーム: なまくりーむ
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  友チョコ: 2534820
+  改まる: { id: 1200730, sense: 3 }    # 改まった字: "to stand on ceremony, to be formal"
+  大事: { id: 1413940, sense: 2 }      # 大事に食べた: "valuable, precious" (with care)
+  失礼: { id: 1320230, sense: 3 }      # そろそろ失礼します: "to leave"
+  お宅: { id: 1002400, sense: 1 }      # "your house, your home" (here: his parents' home)
+  意外と: { gloss: "surprisingly, unexpectedly" }   # kuromoji keeps 意外と as one adverb; JMdict lists 意外
+nodes:
+  bell:
+    type: line
+    text: 日曜日の夕方。チャイムが鳴った。ドアを開けると、佐藤さんと、梅まつりで会った娘さんが立っていた。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: 日曜日の夕方。チャイムが鳴った。ドアを開けると、佐藤さんと、初めて見る女の人が立っていた。
+        hints:
+          ja: 夕方、佐藤さんが来ました。知らない女の人も一緒です。
+          note: 「チャイム」＝ドアの横のベル。「初めて見る」＝今まで一度も見たことがない。
+          en: Sunday evening. The doorbell rings. When I open the door, there's Mrs Sato with a woman I've never seen before.
+        teach: { words: [初めて] }
+    hints:
+      ja: 夕方、佐藤さんが来ました。梅まつりで会った娘さんも一緒です。
+      note: 「チャイム」＝ドアの横のベル。「娘さん」＝ほかの人の娘（ていねい）。
+      en: Sunday evening. The doorbell rings. When I open the door, there's Mrs Sato with the daughter I met at the plum festival.
+    teach: { words: [娘] }
+    next: sato_intro
+
+  sato_intro:
+    type: line
+    speaker: sato
+    text: こんにちは。今日は娘が来ているの。{player}さんに、また会いたいって。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: こんにちは。今日は娘が来ているの。{player}さんに、どうしても会いたいって。
+        hints:
+          ja: 佐藤さんの娘さんが来ています。娘さんは、あなたにとても会いたかったそうです。
+          note: 「どうしても」＝何があっても、とても強く。
+          en: Hello. My daughter's visiting today. She was set on meeting you.
+        teach: { words: [どうしても] }
+    hints:
+      ja: 佐藤さんの娘さんが来ています。娘さんは、あなたにもう一度会いたかったそうです。
+      note: 「〜って」＝〜と言っている（話し言葉）。
+      en: Hello. My daughter's visiting today. She wanted to see you again.
+    next: musume_hi
+
+  musume_hi:
+    type: line
+    speaker: sato-musume
+    text: 梅まつりでは、ありがとうございました。いつも母がお世話になっております。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: はじめまして、娘です。いつも母がお世話になっております。
+        hints:
+          ja: 娘さんは、初めて会ったあいさつをしています。お母さんがいつも助けてもらっている、と言っています。
+          note: 「お世話になる」＝助けてもらう、親切にしてもらう。「〜ております」＝〜ています（ていねい）。
+          en: How do you do, I'm her daughter. Thank you for always being so good to my mother.
+        teach: { words: [お世話] }
+    hints:
+      ja: 娘さんは、梅まつりのお礼を言っています。お母さんがいつも助けてもらっている、と言っています。
+      note: 「お世話になる」＝助けてもらう、親切にしてもらう。「〜ております」＝〜ています（ていねい）。
+      en: Thank you for the other day at the plum festival. And thank you for always being so good to my mother.
+    teach: { words: [お世話] }
+    next: reply
+
+  reply:
+    type: choice
+    text: なんと答えよう？
+    source: authored
+    hints:
+      ja: 決まったあいさつで返しましょう。あなたも佐藤さんに助けてもらっています。
+      note: 「こちらこそ」＝わたしのほうこそ（相手と同じことを返す時）。
+      en: How shall I answer?
+    options:
+      - text: いえ、こちらこそ、いつもお世話になっています。
+        en: Not at all, I'm the one who's always being looked after.
+        next: musume_choco
+      - text: こちらこそ。佐藤さんには、いつも助けていただいています。
+        en: Likewise. Mrs Sato is always helping me out.
+        next: musume_choco
+      - text: いえいえ、どういたしまして。
+        en: Oh, not at all, you're welcome.
+        next: reply_again
+        etiquette:
+          ja: 「いつも〜がお世話になっております」は、決まったあいさつです。「どういたしまして」と答えると、本当に世話をしてあげているように聞こえることがあります。「こちらこそ（お世話になっています）」と返すのが一般的です。
+          en: "\"いつも〜がお世話になっております\" is a set greeting. Answering \"どういたしまして\" can sound as if you really are doing them a favour; the usual reply is \"こちらこそ (お世話になっています)\", I'm the one who's looked after."
+
+  reply_again:
+    type: choice
+    text: 佐藤さんが「あら、どういたしましてって」と、くすっと笑った。そうだ、お世話になっているのは、私のほうだ。
+    source: authored
+    hints:
+      ja: 佐藤さんに助けてもらっているのは、あなたです。「こちらこそ」と返しましょう。
+      note: 「くすっと」＝小さく笑う様子。「〜のほう」＝二つのうちの片方。
+      en: '"My, \"you''re welcome\"," Mrs Sato says with a little laugh. Right: I''m the one being looked after.'
+    options:
+      - text: あ、すみません。こちらこそ、いつもお世話になっています。
+        en: Oh, sorry. I'm the one who's always being looked after.
+        next: musume_choco
+      - text: いえ、こちらこそ。佐藤さんには、いつも助けていただいています。
+        en: No, likewise. Mrs Sato is always helping me out.
+        next: musume_choco
+
+  musume_choco:
+    type: line
+    speaker: sato-musume
+    text: 今日はバレンタインなので、母と二人で友チョコを作ってきました。よかったら、どうぞ。
+    source: authored
+    hints:
+      ja: バレンタインデーなので、娘さんとお母さんがチョコを作って持ってきてくれました。
+      note: 「友チョコ」＝友だちにあげるチョコ。「〜てくる」＝〜してから、ここに来る。
+      en: It's Valentine's Day, so Mum and I made some friendship chocolate. Please, if you'd like.
+    teach: { words: [友チョコ] }
+    next: sato_tomo
+
+  sato_tomo:
+    type: line
+    speaker: sato
+    text: '{player}さんは、私のお友だちだもの。だから、友チョコよ。ふふ。'
+    source: authored
+    hints:
+      ja: 佐藤さんは、あなたのことを友だちだと思っています。だから「友チョコ」だそうです。
+      note: 「〜だもの」＝〜だから（理由を言う、やわらかい言い方）。
+      en: You're my friend, after all. So it's friendship chocolate. Heh.
+    teach: { words: [友だち] }
+    next: receive
+
+  # Both are fine.
+  receive:
+    type: choice
+    text: きれいな袋を、両手で渡された。
+    source: authored
+    hints:
+      ja: お礼を言って、受け取りましょう。
+      note: 「両手」＝右と左、二つの手。
+      en: I'm handed a pretty bag with both hands.
+    teach: { words: [両手] }
+    options:
+      - text: わあ、うれしいです。ありがとうございます。
+        en: Oh, how lovely. Thank you so much.
+        next: card_intro
+      - text: いいんですか？ 私まで。ありがとうございます。
+        en: Really? For me too? Thank you so much.
+        next: card_intro
+
+  card_intro:
+    type: line
+    text: 袋の中には、チョコのクッキーと、小さなカード。「読んでもいいですか？」と聞くと、娘さんは恥ずかしそうにうなずいた。
+    source: authored
+    hints:
+      ja: 袋に、クッキーとカードが入っていました。カードを読んでもいいか聞くと、娘さんは「はい」という顔をしました。
+      note: 「恥ずかしい」＝人に見られて、顔が赤くなるような気持ち。「うなずく」＝「はい」と言うように、頭を下に動かす。
+      en: In the bag, chocolate cookies and a little card. When I ask "May I read it?", the daughter nods, looking shy.
+    teach: { words: [恥ずかしい, うなずく] }
+    next: card1
+
+  card1:
+    type: line
+    style: document
+    text: |-
+      {player}さんへ
+      先日は、手作りのトリュフをいただきまして、ありがとうございました。母と二人で、一つずつ大切にいただきました。
+      一月に母が転んだ時には、すぐに助けていただきまして、本当にありがとうございました。
+    source: authored
+    hints:
+      ja: カードには、トリュフのお礼と、一月にお母さんを助けてもらったお礼が書いてあります。
+      note: 「〜まして」＝「〜て」のていねいな形（いただいて→いただきまして）。お礼の手紙やカードでよく使います。「先日」＝この間。
+      en: "Dear —. Thank you for the handmade truffles the other day. Mum and I enjoyed them together, one at a time. And thank you so much for helping Mum straight away when she fell in January."
+    teach: { words: [先日, 転ぶ], grammar: [g-mashite] }
+    next: card2
+
+  card2:
+    type: line
+    style: document
+    text: |-
+      不器用ながらも、母と一緒に作ってみました。お口に合うとうれしいです。
+      これからも、母をどうぞよろしくお願いいたします。
+      美和
+    source: authored
+    hints:
+      ja: 上手ではないけれど、お母さんと一緒に作ったチョコです。これからもお母さんをよろしく、と書いてあります。
+      note: 「不器用」＝手を使うことが上手ではない。「〜ながらも」＝〜けれど、それでも（書き言葉）。「お口に合う」＝食べて、おいしいと思う（ていねい）。
+      en: "Clumsy as I am, I tried making these with Mum. I hope you like them. Please keep looking after Mum. Miwa"
+    teach: { words: [不器用, 一緒], grammar: [g-nagaramo] }
+    next: card_feel
+
+  card_feel:
+    type: line
+    text: 「いただきまして」「助けていただきまして」。改まった、ていねいな字。読んでいるうちに、胸が温かくなった。
+    source: authored
+    hints:
+      ja: カードの言葉は、とてもていねいです。読んで、うれしい気持ちになりました。
+      note: 「〜まして」＝「〜て」のていねいな形。「改まった」＝ふだんと違って、きちんとした。「〜うちに」＝〜している間に。
+      en: '"Itadakimashite", "tasukete itadakimashite". Careful, formal handwriting. As I read, a warmth spreads through my chest.'
+    teach: { words: [改まった, 字], grammar: [g-mashite] }
+    next: thanks
+
+  # Both are fine.
+  thanks:
+    type: choice
+    text: 娘さんが、少し心配そうにこっちを見ている。
+    source: authored
+    hints:
+      ja: カードの感想とお礼を伝えましょう。
+      note: 「心配そう」＝心配しているように見える。
+      en: The daughter is watching me, looking a little anxious.
+    options:
+      - text: すてきなカード、ありがとうございます。大切にします。
+        en: What a lovely card, thank you. I'll treasure it.
+        next: sato_truffle
+      - text: こちらこそ、ありがとうございます。クッキー、大切に食べますね。
+        en: Thank you too. I'll enjoy the cookies, bit by bit.
+        next: sato_truffle
+
+  sato_truffle:
+    type: line
+    speaker: sato
+    text: トリュフ、本当においしかったわ。娘と、毎日一つずつ、大事に食べたのよ。
+    source: authored
+    hints:
+      ja: 佐藤さんは、トリュフがとてもおいしかったと言っています。娘さんと毎日一つ食べました。
+      note: 「〜ずつ」＝同じ数を、くり返して。「大事に」＝大切に。
+      en: The truffles were really delicious. My daughter and I had one each a day, savouring them.
+    teach: { words: [大事] }
+    next: musume_ask
+
+  musume_ask:
+    type: line
+    speaker: sato-musume
+    text: あの、トリュフって、どうやって作るんですか？ 私、お菓子作りは苦手で……。
+    source: authored
+    hints:
+      ja: 娘さんは、トリュフの作り方を知りたいです。お菓子を作るのが上手ではないそうです。
+      note: 「どうやって」＝どんなやり方で。「苦手」＝上手ではない、好きではない。
+      en: Um, how do you make truffles? I'm hopeless at baking...
+    teach: { words: [苦手, お菓子作り] }
+    next: recipe
+
+  # Both are fine.
+  recipe:
+    type: choice
+    text: 作り方は、意外と簡単だった。
+    source: authored
+    hints:
+      ja: 作り方を簡単に説明しましょう。
+      note: 「意外と」＝思っていたより。
+      en: The method was surprisingly simple.
+    teach: { words: [意外と] }
+    options:
+      - text: スーパーのレシピカードのとおりに作っただけなんです。
+        en: I just followed the recipe card from the supermarket.
+        next: musume_recipe
+      - text: チョコと生クリームだけで、意外と簡単なんですよ。
+        en: It's just chocolate and fresh cream; it's surprisingly easy.
+        next: musume_recipe
+
+  musume_recipe:
+    type: line
+    speaker: sato-musume
+    text: えっ、そうなんですか。じゃあ、今度は私も挑戦してみます。
+    source: authored
+    hints:
+      ja: 娘さんは、次は自分も作ってみたいと言っています。
+      note: 「挑戦する」＝難しいことを、やってみる。
+      en: Oh, really? Then next time I'll have a go too.
+    teach: { words: [挑戦] }
+    next: sato_ask
+
+  sato_ask:
+    type: line
+    speaker: sato
+    text: そうそう、昨日の苺、ありがとうね。とっても甘くて、娘と二人でいただいたのよ。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: そうそう、昨日だったでしょう？ 彼のご両親のお宅。どうだった？
+        hints:
+          ja: 佐藤さんは、昨日ハルトの家族に会ったことを覚えています。どうだったか聞いています。
+          note: 「お宅」＝ほかの人の家（ていねい）。「〜でしょう？」＝〜ですよね（確かめる言い方）。
+          en: Oh, that's right, it was yesterday, wasn't it? At his parents' home. How did it go?
+        teach: { words: [お宅] }
+    hints:
+      ja: 佐藤さんは、昨日もらった苺のお礼を言っています。とても甘かったそうです。
+      note: 「苺」＝赤い、甘い果物。「いただく」＝食べる（ていねい）。
+      en: Oh yes, thank you for the strawberries yesterday. So sweet; my daughter and I had them together.
+    teach: { words: [苺] }
+    next: ask_reply
+
+  # Both are fine.
+  ask_reply:
+    type: choice
+    text: 佐藤さんに、話そう。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        options:
+          - text: すごく緊張しましたけど、温かいご家族でした。
+            en: I was terribly nervous, but they're a warm family.
+            next: sato_glad
+          - text: お母様がとても優しくて、楽しかったです。
+            en: His mother was so kind; I had a lovely time.
+            next: sato_glad
+    hints:
+      ja: 佐藤さんの話に答えましょう。
+      note: 「〜けど」＝〜けれど（話し言葉）。
+      en: I'll tell Mrs Sato.
+    options:
+      - text: よかったです。商店街の朝市で、地元の苺を見つけたんです。
+        en: I'm glad. I found local strawberries at the shopping street's morning market.
+        next: sato_glad
+      - text: 喜んでもらえて、うれしいです。
+        en: I'm so glad you enjoyed them.
+        next: sato_glad
+
+  sato_glad:
+    type: line
+    speaker: sato
+    text: あんなに甘い苺、久しぶりだったわ。また教えてちょうだいね。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: まあ、よかったわね。ほら、心配することなかったでしょう。
+        hints:
+          ja: 佐藤さんは、うまくいってよかったと喜んでいます。心配しなくてよかった、と言っています。
+          note: 「〜ことなかった」＝〜する必要はなかった（話し言葉）。「ほら」＝相手に気づかせる言葉。
+          en: Oh, I'm so glad. See? There was nothing to worry about.
+        teach: { words: [心配] }
+    hints:
+      ja: 佐藤さんは、とても甘い苺を久しぶりに食べました。また苺の店を教えてほしいそうです。
+      note: 「久しぶり」＝長い間なかったこと。「〜てちょうだい」＝〜てください（親しい言い方）。
+      en: I haven't had strawberries that sweet in ages. Do tell me again next time.
+    teach: { words: [久しぶり] }
+    next: musume_bye
+
+  musume_bye:
+    type: line
+    speaker: sato-musume
+    text: 寒いところ、すみませんでした。では、そろそろ失礼します。
+    source: authored
+    hints:
+      ja: 娘さんは、もう帰ると言っています。寒い玄関で話したことを、すまなく思っています。
+      note: 「そろそろ」＝もうすぐ、その時間。「失礼します」＝帰る時のていねいなあいさつ。
+      en: Sorry to keep you standing in the cold. Well, we'll be off.
+    teach: { words: [そろそろ, 失礼] }
+    next: bye
+
+  # Both are fine.
+  bye:
+    type: choice
+    text: 二人とも、にこにこしている。
+    source: authored
+    hints:
+      ja: お礼を言って、見送りましょう。
+      note: 「見送る」＝帰る人を、出て行くまで見ている。
+      en: They're both smiling.
+    options:
+      - text: わざわざ、ありがとうございました。
+        en: Thank you for coming all this way.
+        next: close
+        effects: { relationships: { sato: 1 } }
+      - text: ありがとうございました。また、いつでも来てくださいね。
+        en: Thank you so much. Come round any time.
+        next: close
+        effects: { relationships: { sato: 1 } }
+
+  close:
+    type: line
+    text: カードは、冷蔵庫のレシピカードの隣に貼った。クッキーを一つ食べてみる。形はいびつながらも、やさしい味がした。
+    source: authored
+    hints:
+      ja: カードを冷蔵庫に貼りました。クッキーは形がきれいではないけれど、やさしい味でした。
+      note: 「貼る」＝紙などを、のりやテープでつける。「いびつ」＝形が正しくない、ゆがんでいる。「〜ながらも」＝〜けれど、それでも。
+      en: I stick the card on the fridge next to the recipe card. I try one of the cookies. Lopsided as it is, it tastes gentle and sweet.
+    teach: { words: [貼る, いびつ], grammar: [g-nagaramo] }
+    next: done
+
+  done:
+    type: end
