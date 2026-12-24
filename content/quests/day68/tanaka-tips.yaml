@@ -1,0 +1,400 @@
+# Day 68, 夜 at the ラーメン屋 (Friday 5 February 2027; all profiles with f-m variants; C). Story ruling 6: 田中先輩's
+#   tips for meeting a partner's parents. After some overtime 田中先輩 takes her for ramen. She notices the hay fever
+#   (day68-hay-fever: the non-drowsy medicine → それ、いいじゃない！). 田中先輩 tells her she is going to her boyfriend's
+#   family home again on Sunday (7 Feb); the first time, last year, she was very nervous. Her tips (all profiles): don't
+#   arrive early (a few minutes after the time is fine: the hosts are still getting ready), a 手土産 matters (think about
+#   what they like; what to take is left to day 70's 佐藤さん), offer to help and say the food is good. Her own story: she
+#   brought a cake and his mother had baked one too; his quiet father said また来なさい at the door.
+#   f-m: she asks seriously and 田中先輩 guesses (もしかして、{player}さんも？); she admits it or says it's "someday"
+#   (flag tanaka_knows). Other profiles: the tips are for "someday".
+# Canon before today: day 3 / day 44 (the ramen shop: 食券 first; the player calls her 田中さん, です／ます); 田中先輩 is on
+#   a diet since New Year; f-m: 田中先輩 suspects since day 57 (雪野 trip) and day 61 (she dodged); day 63 ハルト's mother
+#   wants to meet her, day 64 a visit is proposed (date fixed on day 70: Sat 13 Feb, lunch at his parents').
+# Flow: open (誘われて、ラーメン屋) → t_sneeze (花粉症？) → med (choice, both fine) → t_ii (いいじゃない！) → ramen →
+#   t_story (日曜日に彼の実家に; 去年は緊張した) → ask (choice; f-m variant: the serious question → t_guess → admit
+#   (choice, f-m only: sets tanaka_knows yes | no) → t_guess_yes | t_guess_no → t_tips1; others → t_tips1) → t_tips1
+#   (緊張するよね) → quiz (choice: 十二時の約束なら何時に着く？; etiquette slip: half an hour early to help → quiz_again with
+#   the two others) → t_time (早く着きすぎないほうがいい; 近くで時間をつぶすといいよ) → t_temiyage (手土産は大事よね;
+#   ゆっくり考えるといいよ) → idea (choice, both fine) → t_good (それ、いいじゃない！) → t_cake → t_father → t_close (f-m: 大丈夫
+#   じゃない？ うまくいくといいね; others: いつか…大丈夫じゃない？) → close (f-m: 手土産、何にしよう; others: 田中さんの日曜日)
+#   → done.
+# Grammar (coverage map rows for day 68, status new; notes created here):
+#   g-ja-nai-ka (vault "普通形じゃないか (eiko olekin, huomautus)"): t_ii (いいじゃない！), t_good (それ、いいじゃない！),
+#     t_close (大丈夫じゃない？).
+#   g-yo-ne (vault "普通形よね (varmistava loppupartikkeli)"): t_sneeze (つらいよね), t_tips1 (緊張するよね), t_temiyage
+#     (手土産は大事よね).
+#   Review: g-to-ii-tara-ii (t_time 時間をつぶすといいよ, t_temiyage 考えるといいよ, t_close f-m うまくいくといいね, close
+#     others うまくいくといいな).
+# Registers: 田中先輩 casual (〜よね, 〜の, 〜じゃない), female speech without わ; the player です／ます, calls her 田中さん.
+# Etiquette point: when visiting someone's home, arriving early can catch the hosts still getting ready; on time or a
+#   few minutes after is usually considered considerate, and if you are early you pass the time nearby (hedged; many
+#   people also find exactly on time best).
+# Ruling 8 / review focus 4: all three targets are on the all-profile path (t_ii, t_good, t_close base; t_sneeze,
+#   t_tips1, t_temiyage).
+# Reads: none. Flags set: tanaka_knows = yes | no (f-m only; others unset; unset → 田中先輩 only suspects).
+# validate warnings kept: t_guess, admit, t_guess_yes, t_guess_no are unreachable in f-f／m-f／m-m (f-m-only path from
+#   ask's f-m options; by design), 二、三分 (merged by readings:), 隠せる (potential form), ハルト (f-m variants).
+# New canon (docs/canon.md "Day 68 tanaka tips").
+id: day68-tanaka-tips
+title: 夜・田中先輩のアドバイス
+review: unreviewed
+start: open
+readings:
+  田中: たなか
+  食券: しょっけん
+  十二時: じゅうにじ
+  二、三分: にさんぷん
+  三十分: さんじゅっぷん
+  醤油: しょうゆ
+  実家: じっか
+  手土産: てみやげ
+  一言: ひとこと
+  二つ: ふたつ
+  雪野: ゆきの
+  一回: いっかい
+  行っ: { reading: いっ, base: 行く }   # 行ってよかった (read おこなっ otherwise)
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  誘う: { id: 1541900, sense: 1 }    # 田中先輩に誘われて: "to invite, to ask (someone to do)"
+  真剣: { id: 1363650, sense: 1 }    # 真剣な顔: "serious, earnest"
+  つぶす: { id: 1433820, sense: 5 }  # 時間をつぶす: "to kill (time)"
+  噛む: { id: 1209240, sense: 3 }    # 名前を噛んじゃった: "to fumble one's words"
+  無口: 1529940                     # 無口な人: "taciturn, reticent, quiet"
+  焼く: { gloss: "to bake (a cake); to roast, to grill" }   # JMdict's first sense is "to burn"; ケーキを焼く
+  怪しい: { id: 1586700, sense: 1 }  # 怪しいと思ってた: "suspicious, dubious"
+nodes:
+  open:
+    type: line
+    text: 金曜日の夜。少し残業したあと、田中先輩に誘われて、会社の近くのラーメン屋に来た。食券を買って、カウンターに並んで座る。
+    source: authored
+    hints:
+      ja: 金曜日の夜、田中先輩と、ラーメン屋で晩ご飯を食べます。
+      note: 「誘う」＝一緒に何かしようと声をかける。「誘われる」＝誘う（受け身）。「食券」＝店で先に買う、料理のチケット。
+      en: Friday night. After a bit of overtime, Tanaka-senpai invited me to the ramen shop near the office. We buy our meal tickets and sit side by side at the counter.
+    teach: { words: [誘う] }
+    next: t_sneeze
+
+  t_sneeze:
+    type: line
+    speaker: tanaka
+    text: 午後、ずっとマスクしてたね。花粉症？ この時期、つらいよね。
+    source: authored
+    hints:
+      ja: 田中先輩は、あなたが午後マスクをしていたのを見ていました。花粉症かどうか聞いています。
+      note: 「この時期」＝今のころ。「〜よね」＝自分もそう思う、と相手に確かめる言い方。
+      en: You had a mask on all afternoon. Hay fever? This time of year is rough, isn't it?
+    teach: { words: [時期], grammar: [g-yo-ne] }
+    next: med
+
+  # Both fine (no slip): she bought the non-drowsy medicine at lunch (day68-hay-fever).
+  med:
+    type: choice
+    text: 昼休みに、薬局に行ったことを話そう。
+    source: authored
+    hints:
+      ja: 昼に、眠くなりにくい薬を買いました。そのことを話しましょう。
+      note: 「眠くなりにくい」＝あまり眠くならない。
+      en: I'll tell her about going to the pharmacy at lunch.
+    options:
+      - text: はい。昼休みに薬局で、眠くなりにくい薬を買ってきました。
+        en: Yes. At lunch I went to the pharmacy and bought a medicine that doesn't make you sleepy.
+        next: t_ii
+      - text: そうなんです。午後も仕事なので、眠くならない薬を選んだんです。
+        en: That's right. I had work in the afternoon, so I chose a medicine that won't make me sleepy.
+        next: t_ii
+
+  t_ii:
+    type: line
+    speaker: tanaka
+    text: 眠くならないのを選んだの？ いいじゃない！ だから午後も、会議でちゃんと起きてたんだ。私も毎年、春は同じ薬。
+    source: authored
+    hints:
+      ja: 田中先輩は、それはいい、とほめています。午後の会議でも、あなたは眠そうではありませんでした。
+      note: 「いいじゃない！」＝いいね！（相手のしたことに気づいて、ほめる言い方。否定ではありません）。「ちゃんと」＝しっかり。
+      en: You picked a non-drowsy one? Good for you! That's why you were wide awake in the meeting this afternoon. I take the same medicine every spring.
+    teach: { grammar: [g-ja-nai-ka] }
+    next: ramen
+
+  ramen:
+    type: line
+    text: 醤油ラーメンが来た。田中先輩は「ダイエット中だけど、金曜日だから今日はいいの」と言って、おいしそうにスープを飲んだ。それから、少し照れたように話し始めた。
+    source: authored
+    hints:
+      ja: ラーメンが来ました。田中先輩はダイエットをしていますが、今日は食べます。それから、少し恥ずかしそうに話しました。
+      note: 「照れる」＝ほめられたりして、少し恥ずかしくなる。「〜ように」＝〜な様子で。
+      en: The soy-sauce ramen arrives. Tanaka-senpai says, "I'm on a diet, but it's Friday, so today's fine," and drinks the soup with relish. Then she starts talking, looking a little bashful.
+    teach: { words: [照れる] }
+    next: t_story
+
+  t_story:
+    type: line
+    speaker: tanaka
+    text: 実はね、日曜日に、彼の実家にまた行くの。ご両親に会うのは二回目。去年、初めて行った時は、本当に緊張したなあ。
+    source: authored
+    hints:
+      ja: 田中先輩は、日曜日に、恋人の両親の家に行きます。二回目です。一回目は、とても緊張しました。
+      note: 「彼」＝ここでは、恋人の男の人。「実家」＝生まれ育った家、両親の家。「緊張する」＝心配で、体や心がかたくなる。
+      en: Actually, on Sunday I'm going to my boyfriend's family home again. It'll be the second time I meet his parents. When I went for the first time last year, I was so nervous.
+    teach: { words: [実家, 緊張] }
+    next: ask
+
+  # Base (alone profiles): both questions are fine and go to t_tips1. f-m: both go to t_guess (田中先輩 notices how
+  # seriously she asks); the first is the earnest question.
+  ask:
+    type: choice
+    text: 田中先輩の彼の、ご両親……。聞いてみよう。
+    source: authored
+    hints:
+      ja: 田中先輩の話について、何か聞きましょう。
+      note: 「ご両親」＝相手の両親（ていねい）。
+      en: Her boyfriend's parents… I'll ask about it.
+    options:
+      - text: 初めての時、どうでしたか？ いつか私にもそういう日が来たら、参考にしたいです。
+        en: How was the first time? If that day ever comes for me, I'd like to learn from it.
+        next: t_tips1
+      - text: 何か、気をつけたことはありますか？
+        en: Was there anything you were careful about?
+        next: t_tips1
+    variants:
+      - when: { player: female, partner: male }
+        text: 相手のご両親に会う時……。私も、聞いておきたい。
+        hints:
+          ja: ハルトの両親に会うかもしれません。田中先輩に、気をつけることを聞きましょう。
+          note: 「相手のご両親」＝恋人の両親（ていねい）。「聞いておく」＝前もって聞く。
+          en: Meeting a partner's parents… I'd like to ask about it too.
+        options:
+          - text: あの……初めて相手のご両親に会う時って、何に気をつけたらいいですか？
+            en: Um… when you meet your partner's parents for the first time, what should you be careful about?
+            next: t_guess
+          - text: 初めての時、どうでしたか？ 何か、気をつけたことはありますか？
+            en: How was the first time? Was there anything you were careful about?
+            next: t_guess
+
+  # f-m only (reached from ask's f-m options).
+  t_guess:
+    type: line
+    speaker: tanaka
+    text: ……ん？ ずいぶん真剣な顔ね。もしかして、{player}さんも、そういう予定があるの？ 雪野温泉の時から、怪しいと思ってたんだ。
+    source: authored
+    hints:
+      ja: 田中先輩は、あなたの顔がまじめなので、あなたも恋人の両親に会う予定があるのか、と思いました。
+      note: 「真剣」＝とてもまじめ。「予定」＝これからすることに決めたこと。「怪しい」＝何かかくしているようで、変だ。
+      en: …Hm? That's a very serious face. Don't tell me you've got plans like that too? I've had my suspicions ever since the Yukino hot-spring trip.
+    teach: { words: [真剣, 怪しい] }
+    next: admit
+
+  # f-m only. Both fine; the flag records whether 田中先輩 now knows (later quests: unset → she only suspects).
+  admit:
+    type: choice
+    text: 田中先輩には、もう隠せないかも。どうしよう？
+    source: authored
+    hints:
+      ja: 本当のことを言いますか。それとも、まだ言いませんか。どちらでも大丈夫です。
+      note: 「隠す」＝人に見せない、知らせない。「〜かも」＝〜かもしれない。
+      en: I might not be able to hide it from Tanaka-senpai any more. What shall I do?
+    options:
+      - text: 実は……そうなんです。まだ、日にちは決まっていないんですけど。
+        en: Actually… yes. The date isn't fixed yet, though.
+        next: t_guess_yes
+        effects: { flags: { tanaka_knows: yes } }
+      - text: えっと……いつか、の話です。
+        en: Um… it's for "someday".
+        next: t_guess_no
+        effects: { flags: { tanaka_knows: no } }
+
+  t_guess_yes:
+    type: line
+    speaker: tanaka
+    text: やっぱり！ おめでとう……じゃなくて、よかったね。大丈夫、会社の人には言わないから。
+    source: authored
+    hints:
+      ja: 田中先輩は、思ったとおりだと喜んでいます。会社のほかの人には言いません。
+      note: 「やっぱり」＝思っていたとおり。「〜から」＝約束をやさしく言う。
+      en: I knew it! Congratu… I mean, that's great. Don't worry, I won't tell anyone at work.
+    next: t_tips1
+
+  t_guess_no:
+    type: line
+    speaker: tanaka
+    text: ふうん、いつか、ね。……まあ、そういうことにしておく。じゃあ、その「いつか」のために教えてあげる。
+    source: authored
+    hints:
+      ja: 田中先輩は、本当かな、と思っていますが、それ以上は聞きません。教えてくれます。
+      note: 「そういうことにしておく」＝本当かどうか分からないが、そう考えておく。
+      en: Hmm, someday, huh. …Well, I'll leave it at that. Then let me tell you, for that "someday".
+    next: t_tips1
+
+  t_tips1:
+    type: line
+    speaker: tanaka
+    text: 初めての時は、緊張するよね。私なんか、最初のあいさつで、自分の名前を噛んじゃったの。
+    source: authored
+    hints:
+      ja: 初めて会う時は、だれでも緊張します。田中先輩は、あいさつの時に、名前をうまく言えませんでした。
+      note: 「〜よね」＝自分もそう思う、と相手に確かめる言い方。「噛む」＝ここでは、話す時に言葉をうまく言えないこと。「〜なんか」＝例えば〜は（自分のことを低く言う）。
+      en: You get nervous the first time, don't you? Me, I fumbled my own name in the very first greeting.
+    teach: { words: [噛む], grammar: [g-yo-ne] }
+    next: quiz
+
+  # Options 1 and 2 are fine; option 3 is the etiquette slip (arriving half an hour early to help); its en is literal.
+  # quiz_again offers only the two good options.
+  quiz:
+    type: choice
+    speaker: tanaka
+    text: じゃあ、問題。お昼の十二時に約束したら、何時に着くのがいいと思う？
+    source: authored
+    hints:
+      ja: 相手の家に、十二時に行く約束です。何時に着くのがいいか、考えましょう。
+      note: 「問題」＝ここでは、クイズ。「約束」＝会う時間などを決めること。
+      en: OK, a quiz. If you've arranged to come at twelve noon, what time do you think is best to arrive?
+    teach: { words: [約束] }
+    options:
+      - text: 十二時ちょうどです。
+        en: Twelve on the dot.
+        next: t_time
+      - text: 十二時を、二、三分過ぎたころです。
+        en: Two or three minutes past twelve.
+        next: t_time
+      - text: 三十分早く着いて、準備を手伝います。
+        en: Arrive half an hour early and help get things ready.
+        next: quiz_again
+        etiquette:
+          ja: 人の家を訪ねる時、早く着きすぎると、相手がまだ準備をしている途中かもしれません。時間ちょうどか、数分過ぎたころに着くのがいい、と考える人が多いです。早く着いたら、近くで時間をつぶすといいでしょう。
+          en: When you visit someone's home, arriving too early may catch them still getting ready. Many people think it best to arrive on time or a few minutes after; if you're early, pass the time nearby.
+
+  quiz_again:
+    type: choice
+    speaker: tanaka
+    text: うーん、それだと、向こうはまだ準備中かもね。早く行けばいい、ってわけじゃないの。もう一回考えてみて。
+    source: authored
+    hints:
+      ja: 早すぎると、相手の家の人はまだ準備をしているかもしれません。もう一度選びましょう。
+      note: 「準備中」＝準備をしているところ。「〜ってわけじゃない」＝いつもそうだ、とは言えない。
+      en: Hmm, then they might still be getting ready. Earlier isn't always better. Think again.
+    teach: { words: [準備] }
+    options:
+      - text: じゃあ、十二時ちょうどですか？
+        en: Then twelve on the dot?
+        next: t_time
+      - text: じゃあ、十二時を二、三分過ぎたころですか？
+        en: Then two or three minutes past twelve?
+        next: t_time
+
+  t_time:
+    type: line
+    speaker: tanaka
+    text: うん、それでいいと思う。向こうも準備があるから、早すぎないほうがいいの。早く着いちゃったら、駅の近くで時間をつぶすといいよ。
+    source: authored
+    hints:
+      ja: 時間ちょうどか、少し過ぎたころがいいです。早く着いたら、駅の近くで待ちましょう。
+      note: 「時間をつぶす」＝何かをして、時間がたつのを待つ。「〜といいよ」＝そうするのがいい、というアドバイス。
+      en: Yes, I think that's fine. They have things to get ready too, so it's better not to be too early. If you do get there early, kill some time near the station.
+    teach: { words: [つぶす], grammar: [g-to-ii-tara-ii] }
+    next: t_temiyage
+
+  t_temiyage:
+    type: line
+    speaker: tanaka
+    text: それから、手土産は大事よね。何を持っていくかは、相手の好きな物を聞いて、ゆっくり考えるといいよ。
+    source: authored
+    hints:
+      ja: 人の家に行く時の、おみやげは大切です。相手が好きな物を聞いて、時間をかけて決めましょう。
+      note: 「手土産」＝人の家に行く時に持っていく、おみやげ。「大事よね」＝大事だよね（女の人の話し言葉）。「〜といいよ」＝そうするのがいい。
+      en: And a gift to take with you matters, right? Find out what they like and take your time deciding what to bring.
+    teach: { words: [手土産], grammar: [g-yo-ne, g-to-ii-tara-ii] }
+    next: idea
+
+  # Both fine (no slip); 田中先輩 praises either.
+  idea:
+    type: choice
+    text: ほかに、私にもできそうなこと……。
+    source: authored
+    hints:
+      ja: 相手の家で、自分にできることを言いましょう。
+      note: 「できそう」＝できると思う。
+      en: Something else I could manage too…
+    options:
+      - text: ご飯のあと、「お皿を運ぶの、手伝いましょうか」って聞くのはどうですか？
+        en: How about asking after the meal, "Shall I help carry the dishes?"
+        next: t_good
+      - text: おいしかったら、ちゃんと「おいしいです」って言います。
+        en: If the food is good, I'll make sure to say "It's delicious."
+        next: t_good
+
+  t_good:
+    type: line
+    speaker: tanaka
+    text: それ、いいじゃない！ そういう一言が、うれしいのよ。
+    source: authored
+    hints:
+      ja: 田中先輩は、その考えをほめています。ちょっとした言葉が、相手をうれしくします。
+      note: 「いいじゃない！」＝いいね！（相手の考えに気づいて、ほめる言い方）。「一言」＝短い言葉。
+      en: That's a great idea! A little word like that makes people happy.
+    teach: { words: [一言], grammar: [g-ja-nai-ka] }
+    next: t_cake
+
+  t_cake:
+    type: line
+    speaker: tanaka
+    text: 私の時はね、手土産にケーキを買っていったら、彼のお母さんも、ケーキを焼いて待っててくれたの。テーブルにケーキが二つ。みんなで笑っちゃった。
+    source: authored
+    hints:
+      ja: 田中先輩はケーキを持っていきました。恋人のお母さんも、ケーキを作って待っていました。ケーキが二つになって、みんなで笑いました。
+      note: 「焼く」＝オーブンなどで、熱くして作る。「待っててくれた」＝待っていてくれた（話し言葉）。
+      en: In my case, I bought a cake to take along, and his mother had baked a cake too and was waiting with it. Two cakes on the table. We all burst out laughing.
+    teach: { words: [焼く] }
+    next: t_father
+
+  t_father:
+    type: line
+    speaker: tanaka
+    text: お父さんは無口な人で、最初はちょっと怖かったんだけど、帰る時、玄関で「また来なさい」って言ってくれて。……行ってよかったなあ。
+    source: authored
+    hints:
+      ja: 恋人のお父さんは、あまり話さない人でした。でも、帰る時に「また来てください」と言ってくれました。
+      note: 「無口」＝あまり話さない。「玄関」＝家の入り口。「来なさい」＝来てください（目上の人の言い方）。
+      en: His father is a man of few words, and he scared me a little at first, but when I was leaving he said at the door, "Come again." …I'm so glad I went.
+    teach: { words: [無口, 玄関] }
+    next: t_close
+
+  t_close:
+    type: line
+    speaker: tanaka
+    text: いつか{player}さんにそういう日が来ても、きっと大丈夫じゃない？ 今日の話、思い出してね。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        speaker: tanaka
+        text: '{player}さんなら、きっと大丈夫じゃない？ うまくいくといいね。'
+        hints:
+          ja: 田中先輩は、あなたなら大丈夫だと思っています。うまくいくことを願っています。
+          note: 「大丈夫じゃない？」＝大丈夫だと思うよ（上がる調子で、やわらかく意見を言う）。「〜といいね」＝そうなってほしい。
+          en: You'll be fine, don't you think? I hope it goes well.
+        teach: { grammar: [g-ja-nai-ka, g-to-ii-tara-ii] }
+    hints:
+      ja: いつか恋人の両親に会う日が来ても、あなたなら大丈夫だと、田中先輩は思っています。
+      note: 「大丈夫じゃない？」＝大丈夫だと思うよ（上がる調子で、やわらかく意見を言う）。「思い出す」＝前のことを、また考える。
+      en: If that day ever comes for you, you'll be fine, don't you think? Just remember what I told you today.
+    teach: { words: [思い出す], grammar: [g-ja-nai-ka] }
+    next: close
+
+  close:
+    type: line
+    text: ラーメンを食べ終わって、外に出ると、風が冷たかった。田中先輩の日曜日、うまくいくといいな。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: ラーメンを食べ終わって、外に出ると、風が冷たかった。ハルトのご両親……。手土産、何がいいかな。
+        hints:
+          ja: ラーメンを食べて、店を出ました。ハルトの両親に持っていく手土産のことを考えています。
+          note: 「食べ終わる」＝全部食べる。「何がいいかな」＝何がいいか考えるひとりごと。
+          en: When we've finished our ramen and step outside, the wind is cold. Haruto's parents… I wonder what would make a good gift.
+    hints:
+      ja: ラーメンを食べて、店を出ました。田中先輩の日曜日が、うまくいってほしいと思います。
+      note: 「食べ終わる」＝全部食べる。「〜といいな」＝そうなってほしい、という気持ち（ひとりごと）。
+      en: When we've finished our ramen and step outside, the wind is cold. I hope Tanaka-senpai's Sunday goes well.
+    teach: { grammar: [g-to-ii-tara-ii] }
+    next: done
+
+  done:
+    type: end
