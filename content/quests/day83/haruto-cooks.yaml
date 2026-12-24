@@ -1,0 +1,355 @@
+# Day 83, 夕方 at home (Saturday 20 February 2027): ハルト cooks 肉じゃが at her place with his mother's recipe (story
+#   ruling 7; f-m only; C). Other profiles skip this slot (romance is f-m only).
+# Canon before today: day1-cooking (all profiles: her 肉じゃが from a recipe card, 豚肉こま切れ, しょうゆ大さじ３);
+#   day7-nikujaga (f-m: she cooked it for ハルト; he set the plates out); day 76 (lunch at his parents' home: his
+#   mother's 煮物); day 77 (she has no LINE contact for his parents; ハルト forwarded her thank-you).
+# New canon: on Friday night she told ハルト on LINE the week had been tiring, and he said he'd cook on Saturday (not
+#   played). He came at 五時 with two supermarket bags. He rarely cooks; he phoned his mother for the recipe and keeps
+#   it in a phone memo. **His family's 肉じゃが uses 牛肉 (hers uses 豚肉) and 糸こんにゃく; his mother's secret: fry the
+#   meat with the sugar first, soy sauce later.** It came out a little sweet, the potatoes soft and well soaked ("まるで
+#   お店の味みたい"); it was his birthday dish as a child. After the meal he washed up and she dried: his mother always
+#   says 料理だけでなく、片付けまでが料理 (leaving the washing-up to him was the slip). **His mother wants to send her
+#   the recipe; with her OK, ハルト passes her LINE contact to his mother tonight** (day83-recipe-line).
+# Flow: arrive → h_menu → h_beef → help (choice, both fine) → h_help | h_watch → cook → h_secret → simmer → h_done →
+#   taste → h_how (input; branch 甘い → h_sweet) → h_proud | h_sweet → eat → wash (choice; etiquette: leaving the
+#   washing-up to him → wash_again with the two remaining) → h_wash → wash_note → h_line → line_ok (choice, both
+#   fine; partner +1) → h_line_ok → close → done.
+# Grammar (coverage map rows for day 83; notes created in day83-marathon, which teaches both for every profile):
+#   g-maru-de: simmer (まるでハルトの実家の台所みたい), taste (まるでお店の味みたいだ); g-dake-de-naku: h_wash
+#   (料理だけでなく、片付けまでが料理), wash_note (料理だけでなく、洗い物も).
+# Speech: ハルト casual male (俺, 〜だろ, 〜ぞ, 〜って); the player casual to him.
+# Etiquette point: when someone has cooked for you, offering to wash up (or to help) is the usual courtesy (hedged).
+# Typed answers: how it tastes; 甘い (it is shown as a little sweet) is natural too and branches to h_sweet.
+# validate warnings kept: ハルト (the partner's name) and LINE (no JMdict entry), as in earlier f-m quests; 本当は (in
+#   the まるで hint notes of simmer, taste and h_how; kuromoji's compound, no entry).
+# Relationships: partner +1 on line_ok. Reads: none. Flags set: none.
+id: day83-haruto-cooks
+title: 夕方・ハルトの肉じゃが
+review: ai-checked
+profiles: [f-m]
+start: arrive
+readings:
+  肉じゃが: にくじゃが
+  五時: ごじ
+  母さん: かあさん
+  糸こんにゃく: いとこんにゃく
+  牛肉: ぎゅうにく
+  豚肉: ぶたにく
+  洗い物: あらいもの
+  手際: てぎわ
+  甘め: あまめ
+  LINE: らいん
+  一口: ひとくち
+  誕生日: たんじょうび
+  笑: わら              # （笑） is read わら (えみ otherwise)
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  しみる: { id: 1391120, sense: 1 }   # 味がしみる: "to soak (into)", not しみる "to freeze"
+  番: { id: 2022640, sense: 2 }      # 俺の番: "(one's) turn"
+nodes:
+  arrive:
+    type: line
+    text: 夕方五時。ハルトが、スーパーの袋を両手に持ってやって来た。昨日の夜、「今週は疲れた」とLINEしたら、「じゃあ、土曜は俺が作る」と言ってくれたのだ。
+    source: authored
+    hints:
+      ja: ハルトが、買い物の袋を持って来ました。きのう、疲れたと送ったら、ハルトが料理をすると言いました。
+      note: 「両手」＝右の手と左の手。「やって来る」＝こちらへ来る。「〜のだ」＝理由やわけを説明する言い方。
+      en: Five in the evening. Haruto turns up with a supermarket bag in each hand. Last night I'd sent him a LINE saying this week had worn me out, and he said, "Then I'll cook on Saturday."
+    teach: { words: [やって来る] }
+    next: h_menu
+
+  h_menu:
+    type: line
+    speaker: partner
+    text: 今日は肉じゃが。母さんの作り方、電話でちゃんと聞いてきたから。
+    source: authored
+    hints:
+      ja: ハルトは、肉じゃがを作ります。お母さんに、電話で作り方を聞きました。
+      note: 「作り方」＝作るやり方。「〜てきた」＝ここへ来る前にした。
+      en: Tonight it's nikujaga. I phoned Mum and got her recipe properly.
+    teach: { words: [作り方] }
+    next: h_beef
+
+  h_beef:
+    type: line
+    speaker: partner
+    text: うちのは牛肉なんだ。{player}のは豚肉だろ？ あと、糸こんにゃくも入れる。家によって、けっこう違うよな。
+    source: authored
+    hints:
+      ja: ハルトの家の肉じゃがは、牛肉を使います。あなたの肉じゃがは豚肉です。家によって作り方が違います。
+      note: 「牛肉」＝牛の肉。「豚肉」＝豚の肉。「糸こんにゃく」＝糸のように細い、こんにゃく。「〜によって」＝〜が違うと、ちがう。
+      en: Ours uses beef. Yours is pork, right? And I put shirataki noodles in too. It really varies from family to family.
+    teach: { words: [牛肉, 豚肉, 糸こんにゃく] }
+    next: help
+
+  # Both are fine.
+  help:
+    type: choice
+    text: ハルトが、台所で袋から材料を出し始めた。
+    source: authored
+    hints:
+      ja: 手伝うか、見ているか、決めましょう。
+      note: 「材料」＝料理に使うもの。「〜始める」＝〜することを始める。
+      en: Haruto starts taking the ingredients out of the bags in the kitchen.
+    options:
+      - text: 何か手伝おうか？
+        en: Can I help with anything?
+        next: h_help
+      - text: じゃあ、座って見てるね。
+        en: Then I'll sit and watch.
+        next: h_watch
+
+  h_help:
+    type: line
+    speaker: partner
+    text: いいって。今日は全部俺がやるから、座ってて。
+    source: authored
+    hints:
+      ja: 手伝わなくていいと言っています。今日はハルトが全部します。
+      note: 「いいって」＝しなくていいよ（くだけた言い方）。「座ってて」＝座っていて。
+      en: It's fine. I'm doing everything today, so sit down.
+    next: cook
+
+  h_watch:
+    type: line
+    speaker: partner
+    text: おう、座ってて。今日は全部、俺の番だから。
+    source: authored
+    hints:
+      ja: 座っていてください、今日はハルトが全部します、と言っています。
+      note: 「おう」＝うん（男性のくだけた言い方）。「番」＝順番に何かをする時の、その人の時。
+      en: Yeah, sit down. Today it's all my turn.
+    next: cook
+
+  cook:
+    type: line
+    text: ハルトは、スマホのメモを見ながら、じゃがいもの皮をむき始めた。手つきは少しあやしいけど、一生懸命だ。
+    source: authored
+    hints:
+      ja: ハルトは、作り方を見て、じゃがいもの皮を取っています。まだ上手ではありませんが、とてもがんばっています。
+      note: 「皮をむく」＝野菜などの外の部分を取る。「手つき」＝手の動かし方。「あやしい」＝（ここでは）大丈夫かどうか、少し心配だ。「一生懸命」＝力を全部出して。
+      en: Checking the memo on his phone, Haruto starts peeling the potatoes. His hands look a bit unsure, but he's giving it his all.
+    teach: { words: [むく, 一生懸命] }
+    next: h_secret
+
+  h_secret:
+    type: line
+    speaker: partner
+    text: 母さんの秘密はこれ。最初に、肉と砂糖だけで炒めるんだって。しょうゆは、あとから。
+    source: authored
+    hints:
+      ja: お母さんの作り方では、最初に肉と砂糖を一緒に炒めます。しょうゆは、あとで入れます。
+      note: 「秘密」＝ほかの人が知らないこと。「炒める」＝油を使って、なべやフライパンで焼くように混ぜる。「〜んだって」＝〜だそうだ（聞いた話）。
+      en: Here's Mum's secret. First you fry the meat with just the sugar. The soy sauce goes in later.
+    teach: { words: [秘密, 砂糖, 炒める] }
+    next: simmer
+
+  simmer:
+    type: line
+    text: 鍋から、甘いしょうゆのいい匂いがしてくる。わたしの部屋が、まるでハルトの実家の台所になったみたいだ。
+    source: authored
+    hints:
+      ja: なべから、おいしそうなにおいがします。あなたの部屋が、ハルトの両親の家の台所と同じように感じます。
+      note: 「まるで〜みたいだ」＝本当はそうではないが、とても似ている。「実家」＝親が住んでいる家。「台所」＝料理をする部屋。
+      en: The lovely smell of sweet soy sauce rises from the pot. It's as if my flat has turned into the kitchen at Haruto's parents' house.
+    teach: { words: [匂い, 台所], grammar: [g-maru-de] }
+    next: h_done
+
+  h_done:
+    type: line
+    speaker: partner
+    text: ……よし、できた！ 食べてみて。
+    source: authored
+    hints:
+      ja: 肉じゃがができました。ハルトが、食べてみてと言っています。
+      note: 「よし」＝うまくいった時や、何かを始める時の言葉。「〜てみて」＝ためしに〜して。
+      en: ...Right, done! Try it.
+    next: taste
+
+  taste:
+    type: line
+    text: 一口食べて、びっくりした。少し甘めの味が、じゃがいもにしっかりしみている。まるでお店の味みたいだ。
+    source: authored
+    hints:
+      ja: 食べてみて、驚きました。少し甘い味で、じゃがいもに味がよく入っています。店で食べるのと同じぐらいおいしいです。
+      note: 「一口」＝口に一回入れる量。「甘め」＝少し甘い。「しみる」＝味が中まで入る。「まるで〜みたいだ」＝本当はそうではないが、とても似ている。
+      en: One mouthful and I'm amazed. The slightly sweet flavour has soaked right into the potatoes. It tastes just like something from a restaurant.
+    teach: { words: [しみる], grammar: [g-maru-de] }
+    next: h_how
+
+  # Typed: how it tastes. It is shown as good and a little sweet; 甘い (natural) branches to h_sweet, which rejoins at eat.
+  h_how:
+    type: input
+    speaker: partner
+    text: どう？ 母さんの味、出てる？
+    source: authored
+    hints:
+      ja: 味を伝えましょう。「おいしい！」「まるでお店の味みたい」などが言えます。
+      note: 「まるで〜みたい」＝本当はそうではないが、とても似ている。家族や恋人には、くだけた言い方で答えます。
+      en: "How is it? Does it taste like Mum's? (Tell him how it tastes: it's really good.)"
+    # Grids: only pairs that read naturally (no すごい、出てる). 甘い in any form branches to h_sweet (shown in taste).
+    accept:
+      - prefix: ['', うん、, わあ、, すごい、]
+        core: [おいしい, すごくおいしい, とてもおいしい, めっちゃおいしい, 本当においしい, 最高, うまい, まるでお店の味みたい, お店の味みたい, まるでお店みたい, お店みたい, プロみたい, まるでプロみたい, おいしい、お店の味みたい, おいしい、まるでお店の味みたい, おいしい、お店みたい, 味がしみてておいしい]
+      - prefix: ['', うん、]
+        core: [おいしいです, すごくおいしいです, とてもおいしいです, 味がしみてる, よく味がしみてる, よくしみてる, じゃがいもに味がしみてる, おいしくできてる, 上手, 出てる, ちゃんと出てる, お母さんの味, お母さんの味がする, おいしい、お母さんの味がする, 出てる、おいしい]
+    branches:
+      - accept:
+          - prefix: ['', うん、, おいしいけど、, おいしい。でも、]
+            core: [甘い, ちょっと甘い, 少し甘い, 甘め, ちょっと甘め, 少し甘め]
+          - prefix: ['', うん、]
+            core: [甘くておいしい, ちょっと甘くておいしい, 甘めでおいしい]
+        next: h_sweet
+    next: h_proud
+
+  h_proud:
+    type: line
+    speaker: partner
+    text: だろ？ 母さんの味。……実は、子どもの頃、誕生日には必ずこれだったんだ。
+    source: authored
+    hints:
+      ja: ハルトはうれしそうです。子どもの時、誕生日にはいつも、この肉じゃがだったそうです。
+      note: 「だろ？」＝そうでしょう？（男性のくだけた言い方）。「必ず」＝いつも、一回も変わらずに。
+      en: Right? Mum's flavour. ...Actually, when I was a kid, I always had this on my birthday.
+    teach: { words: [誕生日, 必ず] }
+    next: eat
+
+  h_sweet:
+    type: line
+    speaker: partner
+    text: あ、甘い？ 母さんの、ちょっと甘めなんだよ。子どもの頃から、誕生日には必ずこれでさ。
+    source: authored
+    hints:
+      ja: お母さんの肉じゃがは、少し甘い味です。子どもの時、誕生日にはいつも、この肉じゃがだったそうです。
+      note: 「甘め」＝少し甘い。「必ず」＝いつも、一回も変わらずに。「〜でさ」＝話を続ける時の、くだけた言い方。
+      en: Oh, sweet? Mum's is on the sweet side. Ever since I was a kid, I always had this on my birthday.
+    teach: { words: [誕生日, 必ず] }
+    next: eat
+
+  eat:
+    type: line
+    text: 二人で「いただきます」をして、あっという間にお皿が空になった。
+    source: authored
+    hints:
+      ja: 二人で食べ始めて、すぐに全部食べました。
+      note: 「あっという間に」＝とても短い時間で。「空」＝中に何もない。
+      en: We say itadakimasu together, and in no time the plates are empty.
+    teach: { words: [あっという間に] }
+    next: wash
+
+  wash:
+    type: choice
+    text: 流しには、鍋やボウルがたくさん。
+    source: authored
+    hints:
+      ja: 食べ終わりました。洗うものがたくさんあります。どうしますか。
+      note: 「流し」＝台所で、ものを洗うところ。
+      en: The sink is full of pots and bowls.
+    options:
+      - text: 作ってくれたから、片付けはわたしがやるね。
+        en: You cooked, so I'll do the clearing up.
+        next: h_wash
+      - text: 一緒にやろう。わたしが拭くね。
+        en: Let's do it together. I'll dry.
+        next: h_wash
+      - text: ごちそうさま！ じゃあ、片付けもよろしくね。
+        en: Thanks for the meal! Leave the clearing up to you too, then.
+        next: wash_again
+        etiquette:
+          ja: 料理を作ってもらった時は、「片付けはわたしがやるね」「一緒にやろう」と言うのが、ふつうの気づかいです。全部まかせると、相手が少しさびしく思うこともあります。
+          en: When someone has cooked for you, offering to clear up, or to do it together, is the usual courtesy. Leaving all of it to them can leave them feeling a little taken for granted.
+
+  wash_again:
+    type: choice
+    text: 「え、片付けも俺？」ハルトが笑いながら、肩をすくめた。……作ってもらったんだから、せめて手伝わなきゃ。
+    source: authored
+    hints:
+      ja: ハルトは料理をしてくれました。片付けは、あなたがするか、一緒にしましょう。
+      note: 「肩をすくめる」＝困った時などに、肩を少し上げる。「せめて」＝少なくとも、これだけは。
+      en: '"Huh, the clearing up''s on me too?" Haruto laughs and shrugs. ...He cooked for me, so the least I can do is help.'
+    options:
+      - text: ごめん、冗談。片付けはわたしがやるね。
+        en: Sorry, just kidding. I'll do the clearing up.
+        next: h_wash
+      - text: うそうそ。一緒にやろう。わたしが拭くね。
+        en: Kidding, kidding. Let's do it together. I'll dry.
+        next: h_wash
+
+  h_wash:
+    type: line
+    speaker: partner
+    text: いや、母さんにいつも言われてたんだ。「料理だけでなく、片付けまでが料理」って。だから、俺が洗う。{player}は拭いて。
+    source: authored
+    hints:
+      ja: お母さんは、料理を作るだけではなく、片付けもするのが料理だと言っていました。ハルトが洗って、あなたが拭きます。
+      note: 「〜だけでなく」＝それだけではなく、ほかにも。「片付け」＝使ったものを洗ったり、元のところに戻したりすること。「拭く」＝布などで水をとる。
+      en: "Nah, Mum always used to tell me: cooking isn't just the cooking, clearing up is part of it. So I'll wash. You dry."
+    teach: { words: [片付け, 拭く], grammar: [g-dake-de-naku] }
+    next: wash_note
+
+  wash_note:
+    type: line
+    text: ハルトは、料理だけでなく、洗い物も手際がいい。きっと、お母さんの教えだ。
+    source: authored
+    hints:
+      ja: ハルトは、料理も洗うのも、上手で速いです。お母さんに教えてもらったのだと思います。
+      note: 「洗い物」＝食器や鍋などを洗うこと。「手際がいい」＝仕事が上手で速い。「教え」＝教えられたこと。
+      en: "Not just the cooking: Haruto is quick and neat with the washing-up too. That must be his mother's teaching."
+    teach: { words: [洗い物, 手際], grammar: [g-dake-de-naku] }
+    next: h_line
+
+  h_line:
+    type: line
+    speaker: partner
+    text: あ、そうだ。母さんが、{player}にレシピを送りたいって。{player}のLINE、母さんに教えてもいい？
+    source: authored
+    hints:
+      ja: ハルトのお母さんが、あなたに作り方を送りたいそうです。あなたの連絡先を、お母さんに教えてもいいか聞いています。
+      note: 「レシピ」＝料理の作り方。「〜たいって」＝〜たいと言っていた。
+      en: Oh, right. Mum says she wants to send you the recipe. Is it OK if I give her your LINE?
+    teach: { words: [レシピ] }
+    next: line_ok
+
+  # Both are fine.
+  line_ok:
+    type: choice
+    text: ハルトのお母さんから、直接……！
+    source: authored
+    hints:
+      ja: お母さんに、連絡先を教えてもいいと答えましょう。
+      note: 「直接」＝間にだれも入らないで。
+      en: From Haruto's mother, directly...!
+    options:
+      - text: うん、もちろん。うれしい！
+        en: Yes, of course. I'd love that!
+        next: h_line_ok
+        effects: { relationships: { partner: 1 } }
+      - text: いいよ。わたしからも、お礼を言いたいし。
+        en: Sure. I'd like to thank her myself too.
+        next: h_line_ok
+        effects: { relationships: { partner: 1 } }
+
+  h_line_ok:
+    type: line
+    speaker: partner
+    text: じゃあ、送っとく。母さんのことだから、たぶん今夜すぐ来るぞ（笑）
+    source: authored
+    hints:
+      ja: ハルトは、お母さんにあなたの連絡先を送ります。お母さんは、今夜すぐにメッセージを送ってくると思っています。
+      note: 「送っとく」＝送っておく（話し言葉）。「〜のことだから」＝その人はいつもそうだから。
+      en: Then I'll send it to her. Knowing Mum, it'll probably come tonight, straight away (lol).
+    next: close
+
+  close:
+    type: line
+    text: 窓の外は、もう暗い。部屋には、肉じゃがの甘い匂いが、まだ残っている。
+    source: authored
+    hints:
+      ja: 外は暗くなりました。部屋には、まだ肉じゃがのにおいがあります。
+      note: 「残る」＝なくならないで、まだある。
+      en: It's already dark outside. The sweet smell of nikujaga still lingers in the room.
+    teach: { words: [残る] }
+    next: done
+
+  done:
+    type: end
