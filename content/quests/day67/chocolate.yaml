@@ -1,0 +1,373 @@
+# Day 67, 夕方 at 駅前のデパート (Thursday 4 February 2027; station away slot `depato`, all profiles; C T). Story ruling 5:
+#   after work she buys the team's shared Valentine's box (decided at lunch, day67-giri-talk: 四人 × 五百円, budget
+#   二千円, handed round at the three o'clock break on Fri 12 Feb) at the 八階 催事場's バレンタインフェア. Then she looks
+#   at chocolate for herself to give: f-m 本命チョコ for ハルト; other profiles 友チョコ for 佐藤さん and the 中島 family
+#   (male players: the staff mention 逆チョコ). Everything nice costs over 四千円, so she decides to make it herself on
+#   Saturday (day 69: day69-ingredients, day69-handmade).
+# Flow: arrive (バレンタインらしい) → sign (document: 本命・友・義理チョコ; 早く売り切れる) → staff_hi (typed どれ target:
+#   (会社で配るなら、)どれがいいですか; a plain おすすめはありますか／会社で配るチョコを探しているんですが branches to
+#   staff_echo, where the staff says どれがいいか) → staff_show (どれも人気) → staff_wrapped (きれいに包んである) →
+#   staff_bar (小さく割って) → staff_tin (早く売り切れてしまう) → pick (choice; どれになさいますか; the tin is over budget →
+#   tin_over → pick_again with the two others; sets office_choco) → receipt (choice; etiquette: throwing away the receipt
+#   for pooled money → receipt_again with the two others) → cold_q (typed: 二十分ぐらいです; 保冷剤) → wrapped_up →
+#   corner (f-m: 本命チョコ for ハルト; male players: 逆チョコ; others: 友チョコ for 佐藤さん and 中島さんち) → price
+#   (どれも四千円以上) → close (手作りにしよう; Saturday) → done.
+# Grammar (coverage map rows for day 67, status new; notes created here):
+#   g-dore (vault "どれ (mikä niistä)"): staff_echo (どれがいいか), staff_show (どれも), pick / pick_again (どれになさいますか),
+#     corner (どれがいいかな); typed in staff_hi (どれがいいですか).
+#   g-adj-adverb (vault "Adjく・Adjに＋V (adjektiivi adverbina)"): sign (早く売り切れる), staff_wrapped (きれいに包んで),
+#     staff_bar (小さく割って), staff_tin (早く売り切れて), arrive (楽しそうに選んで).
+#   Review: g-rashii-tenkei (arrive: いかにもバレンタインらしい).
+# Registers: デパートの店員 接客敬語 (ございます, 〜でよろしいでしょうか, 承知いたしました); the player polite.
+# Etiquette point: when you buy something with money collected from others, people usually keep the receipt so they can
+#   show what it cost (hedged: many teams don't ask, but it is the considerate thing).
+# Reads: none. Flags set: office_choco = assorted (二十個入りの詰め合わせ, 二千円) | bar (板チョコ三枚の箱, 千八百円).
+# New canon (docs/canon.md "Day 67 chocolate").
+# Day 67 news (立春) is not needed here.
+id: day67-chocolate
+title: 夕方・デパートのバレンタインフェア
+review: unreviewed
+start: arrive
+readings:
+  六時半: ろくじはん
+  八階: はちかい
+  催事場: さいじじょう
+  二月一日: にがつついたち
+  十四日: じゅうよっか
+  本命チョコ: ほんめいちょこ
+  友チョコ: ともちょこ
+  義理チョコ: ぎりちょこ
+  逆チョコ: ぎゃくちょこ
+  板チョコ: いたちょこ
+  二十個入り: にじゅっこいり
+  二千円: にせんえん
+  千八百円: せんはっぴゃくえん
+  二千百円: にせんひゃくえん
+  四千円: よんせんえん
+  三枚: さんまい
+  二十分: にじゅっぷん
+  三十分: さんじゅっぷん
+  十五分: じゅうごふん
+  十分: じゅっぷん          # only in cold_q's accepts (ten minutes, not じゅうぶん)
+  四十分: よんじゅっぷん
+  一時間: いちじかん
+  中島: なかじま
+  一つ: ひとつ
+  お持ち歩き: おもちあるき
+  ごほうび: ごほうび        # split ご＋ほうび otherwise
+  保冷剤: ほれいざい        # split 保冷＋剤 otherwise
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  飾る: { id: 1357210, sense: 1 }       # ハートが飾ってある: "to decorate"
+  割る: { id: 1208000, sense: 3 }       # 小さく割って: "to break, to crack"
+  ごほうび: { id: 2211980, sense: 2 }    # ご自分へのごほうび: "treat, small joy"
+  逆チョコ: 2534840                      # chocolate given by a man (merged by readings:)
+  残り: 1304480                          # 残りはあと少し: "remnant, remainder"
+  伝わる: { id: 1441900, sense: 4 }      # 気持ちが伝わる: "to be conveyed (of a feeling)"
+  お持ち歩き: { gloss: "carrying (it) around; time spent carrying (shop talk for how long until you get home)" }
+nodes:
+  arrive:
+    type: line
+    text: 六時半。仕事のあと、駅前のデパートに来た。八階の催事場は、バレンタインフェアだ。ピンクや赤のハートがたくさん飾ってあって、いかにもバレンタインらしい。みんな、楽しそうにチョコを選んでいる。
+    source: authored
+    hints:
+      ja: 会社のあと、駅の前のデパートに来ました。八階で、バレンタインのチョコを売っています。ハートの飾りがたくさんあります。
+      note: 「催事場」＝デパートで、特別な売り場をする広い所。「飾る」＝きれいに見えるように置く。「いかにも〜らしい」＝本当に〜という感じがする。「楽しそうに選ぶ」＝楽しそうな様子で選ぶ。
+      en: Half past six. After work, I've come to the department store by the station. The eighth-floor event hall is having a Valentine's fair. There are pink and red hearts everywhere; it's every bit a Valentine's scene. Everyone's happily choosing chocolate.
+    teach: { words: [催事場, 飾る], grammar: [g-rashii-tenkei, g-adj-adverb] }
+    next: sign
+
+  sign:
+    type: line
+    style: document
+    text: |-
+      バレンタインフェア　八階　催事場
+      二月一日〜十四日
+      本命チョコ・友チョコ・義理チョコ　ご自分へのごほうびにも
+      ※人気の商品は、早く売り切れることがございます。
+    source: authored
+    hints:
+      ja: 二月一日から十四日まで、バレンタインのチョコを売っています。人気のチョコは、すぐなくなるかもしれません。
+      note: 「本命チョコ」＝本当に好きな人にあげるチョコ。「友チョコ」＝友だちにあげるチョコ。「ごほうび」＝がんばった時の、いい物。「早く売り切れる」＝すぐに全部売れて、なくなる。
+      en: "Valentine's Fair, 8F event hall. 1–14 February. Chocolate for your true love, for friends, for obligation, and as a treat for yourself. *Popular items may sell out early."
+    teach: { words: [本命チョコ, 友チョコ, ごほうび, 売り切れる], grammar: [g-adj-adverb] }
+    next: staff_hi
+
+  # The どれ target: (会社で配るなら、)どれがいいですか／どれがおすすめですか, with a short context in front. A plain request
+  # without どれ (おすすめはありますか, 何がいいですか, 会社で配るチョコを探しているんですが) is correct too and branches to
+  # staff_echo, where the staff says どれがいいか. Rejected: はい, これをください (nothing chosen yet), どっちがいいですか
+  # (out of many: どれ; tested).
+  staff_hi:
+    type: input
+    speaker: depato-staff
+    text: いらっしゃいませ。何かお探しですか？
+    source: authored
+    hints:
+      ja: 会社のみんなで食べるチョコを、二千円ぐらいで買いたいです。「会社で配るなら、どれがいいですか」と聞きましょう。
+      note: 「どれ」＝三つ以上の中の、どの一つ。「どれがいいですか」＝いちばんいいのはどれか聞く言い方。「〜なら」＝〜という場合は。
+      en: Welcome. Are you looking for something?
+    accept:
+      - 会社で配るなら、どれがいいですか
+      - prefix: ['', すみません、, 会社で配るなら、, 会社のみんなで食べるなら、, みんなで分けるなら、, 職場で配るなら、, 二千円ぐらいだと、,
+          会社で配るチョコを探しているんですが、, 会社のみんなで食べるチョコを探しているんですが、, 職場で配るチョコを探しているんですが、,
+          二千円ぐらいで、会社で配るなら、]
+        core: [どれがいいですか, どれがおすすめですか, どれがいいでしょうか, どれがいいと思いますか, どれがおすすめでしょうか, どれが人気ですか]
+    next: staff_show
+    branches:
+      - accept:
+          - prefix: ['', すみません、, 会社で配るなら、, 会社のみんなで食べるなら、]
+            core: [おすすめはありますか, おすすめは何ですか, 何がいいですか, 何がおすすめですか, おすすめはどれですか]
+          - prefix: ['', はい、, すみません、, 実は、]
+            core: [会社で配るチョコを探しているんですが, 会社で配るチョコを探しています, 会社のみんなで食べるチョコを探しているんですが, 会社のみんなで食べるチョコを探しています,
+              職場で配るチョコを探しているんですが, 義理チョコを探しているんですが, みんなで分けられるチョコを探しているんですが, 二千円ぐらいのチョコを探しているんですが]
+        next: staff_echo
+
+  staff_echo:
+    type: line
+    speaker: depato-staff
+    text: 会社の皆さんで召し上がるチョコですね。どれがいいか、ご案内いたします。
+    source: authored
+    hints:
+      ja: 店員さんは、会社で食べるならどのチョコがいいか、教えてくれます。
+      note: 「どれがいいか」＝「どれがいいですか」という質問が、文の中に入った形。「召し上がる」＝食べる（尊敬語）。「ご案内いたします」＝案内します（謙譲語）。
+      en: Chocolate for everyone at your office to share, then. Let me show you which ones would be good.
+    teach: { grammar: [g-dore] }
+    next: staff_show
+
+  staff_show:
+    type: line
+    speaker: depato-staff
+    text: 会社で配られるのでしたら、こちらの三つが人気です。どれも、二千円ぐらいでございます。
+    source: authored
+    hints:
+      ja: 会社で配るなら、この三つが人気です。三つとも、二千円ぐらいです。
+      note: 「どれも」＝三つ以上の、全部。「配られる」＝配る（尊敬語）。「ございます」＝です（ていねい）。
+      en: If you're handing them out at work, these three are popular. They're all about two thousand yen.
+    teach: { grammar: [g-dore] }
+    next: staff_wrapped
+
+  staff_wrapped:
+    type: line
+    speaker: depato-staff
+    text: こちらは、二十個入りの詰め合わせです。一つずつきれいに包んでありますので、会社で配りやすいですよ。二千円です。
+    source: authored
+    hints:
+      ja: 一つ目：二十個のチョコが入った箱。一つずつ紙で包んであるので、配りやすいです。二千円です。
+      note: 「詰め合わせ」＝いろいろな物を、一つの箱に入れたもの。「きれいに包む」＝きれいな様子で包む（な形容詞＋に＋動詞）。「〜やすい」＝簡単に〜できる。
+      en: This is an assorted box of twenty. Each one is neatly wrapped, so it's easy to hand round at the office. It's two thousand yen.
+    teach: { words: [詰め合わせ], grammar: [g-adj-adverb] }
+    next: staff_bar
+
+  staff_bar:
+    type: line
+    speaker: depato-staff
+    text: こちらは、大きい板チョコが三枚入った箱です。ご自分で小さく割って、皆さんで召し上がっていただけます。千八百円です。
+    source: authored
+    hints:
+      ja: 二つ目：大きい板チョコが三枚の箱。自分で小さくして、みんなで食べます。千八百円です。
+      note: 「板チョコ」＝平らで四角いチョコ。「小さく割る」＝小さくなるように割る（い形容詞〜く＋動詞）。「割る」＝力を入れて、いくつかに分ける。
+      en: This is a box with three big chocolate bars. You break them into small pieces yourselves and everyone shares. It's one thousand eight hundred yen.
+    teach: { words: [板チョコ, 割る], grammar: [g-adj-adverb] }
+    next: staff_tin
+
+  staff_tin:
+    type: line
+    speaker: depato-staff
+    text: そしてこちらが、有名なお店の缶入りです。毎年、早く売り切れてしまうので、残りはあと少しなんです。二千百円でございます。
+    source: authored
+    hints:
+      ja: 三つ目：有名な店のチョコで、きれいな缶に入っています。人気で、もう少ししか残っていません。二千百円です。
+      note: 「缶」＝金属の入れ物。「早く売り切れる」＝すぐに全部売れる（い形容詞〜く＋動詞）。「残り」＝まだ残っている物。
+      en: And this is a tin from a famous shop. It sells out early every year, so there are only a few left. It's two thousand one hundred yen.
+    teach: { words: [缶, 残り], grammar: [g-adj-adverb] }
+    next: pick
+
+  # The tin costs 二千百円, over the 二千円 budget from day67-giri-talk: tin_over, then only the two others. Both of
+  # those are fine and set office_choco.
+  pick:
+    type: choice
+    speaker: depato-staff
+    text: どれになさいますか？
+    source: authored
+    hints:
+      ja: 予算は二千円です。どのチョコにするか、選びましょう。
+      note: 「どれになさいますか」＝どれにしますか（尊敬語）。「〜にします」＝〜に決めます。
+      en: Which one would you like?
+    teach: { grammar: [g-dore] }
+    options:
+      - text: 二十個入りの詰め合わせにします。
+        en: I'll take the assorted box of twenty.
+        next: receipt
+        effects: { flags: { office_choco: assorted } }
+      - text: 板チョコの箱にします。
+        en: I'll take the box of chocolate bars.
+        next: receipt
+        effects: { flags: { office_choco: bar } }
+      - text: 缶のにします。
+        en: I'll take the tin.
+        next: tin_over
+
+  tin_over:
+    type: line
+    text: ……あ、待って。予算は二千円だった。缶のは二千百円。百円足りない。
+    source: authored
+    hints:
+      ja: みんなのお金は二千円です。缶のチョコは二千百円なので、買えません。
+      note: 「予算」＝使っていいお金。「足りない」＝必要な数や量より少ない。
+      en: …Oh, wait. The budget was two thousand yen. The tin is two thousand one hundred. I'm a hundred yen short.
+    teach: { words: [足りる] }
+    next: pick_again
+
+  pick_again:
+    type: choice
+    text: 缶はやめて、ほかのにしよう。どれにしようかな。
+    source: authored
+    hints:
+      ja: 予算に合う、ほかの二つから選びましょう。
+      note: 「どれにしようかな」＝どれに決めようか、と迷う時のひとりごと。
+      en: I'll skip the tin and go for another one. Which shall I choose?
+    teach: { grammar: [g-dore] }
+    options:
+      - text: すみません、やっぱり二十個入りの詰め合わせにします。
+        en: Sorry, I'll take the assorted box of twenty after all.
+        next: receipt
+        effects: { flags: { office_choco: assorted } }
+      - text: すみません、やっぱり板チョコの箱にします。
+        en: Sorry, I'll take the box of chocolate bars after all.
+        next: receipt
+        effects: { flags: { office_choco: bar } }
+
+  # Options 1 and 2 are fine; option 3 is the etiquette slip (throwing away the receipt for pooled money); its en is
+  # literal. receipt_again offers only the two good options.
+  receipt:
+    type: choice
+    speaker: depato-staff
+    text: ありがとうございます。お会計のあと、レシートはお入れしますか？
+    source: authored
+    hints:
+      ja: 店員さんが、レシートがほしいか聞いています。みんなから集めたお金で買います。
+      note: 「レシート」＝買った物と値段が書いてある紙。「お入れしますか」＝（袋に）入れますか（謙譲語）。
+      en: Thank you. After payment, shall I put the receipt in for you?
+    teach: { words: [レシート] }
+    options:
+      - text: はい、お願いします。会社のみんなのお金なので。
+        en: Yes, please. It's everyone's money from work.
+        next: cold_q
+      - text: はい、ください。
+        en: Yes, please.
+        next: cold_q
+      - text: いえ、いらないので、捨ててください。
+        en: No, I don't need it, so please throw it away.
+        next: receipt_again
+        etiquette:
+          ja: みんなから集めたお金で買い物をした時は、レシートを取っておく人が多いです。何にいくら使ったか、あとで見せられるからです。聞かれないことも多いですが、そのほうが、みんなが安心します。
+          en: When you shop with money collected from others, most people keep the receipt so they can show what it was spent on. Often nobody asks, but it puts everyone at ease.
+
+  receipt_again:
+    type: choice
+    text: ……あ、でも、みんなから集めたお金だ。レシートは、取っておいたほうがいいかな。
+    source: authored
+    hints:
+      ja: みんなのお金で買ったので、レシートをもらっておきましょう。
+      note: 「取っておく」＝あとで使うために、持っておく。「〜たほうがいい」＝そうするのがいい。
+      en: …Oh, but it's money from everyone. Maybe I'd better keep the receipt.
+    options:
+      - text: すみません、やっぱりレシートをください。
+        en: Sorry, I'd like the receipt after all.
+        next: cold_q
+      - text: すみません、会社のお金なので、やっぱりお願いします。
+        en: Sorry, it's work money, so yes please, after all.
+        next: cold_q
+
+  # How long she carries it is not pinned by the scene, so any realistic time is accepted (the hint suggests twenty
+  # minutes, the train ride home): すぐです／近いです, 十分〜一時間 with ぐらい／くらい／ほど／です, 家まで／電車で in front. Rejected: はい,
+  # 大丈夫です (tested): no time given.
+  cold_q:
+    type: input
+    speaker: depato-staff
+    text: 保冷剤をお入れしますね。お持ち歩きのお時間は、どのくらいですか？
+    source: authored
+    hints:
+      ja: 家まで、電車でだいたい二十分です。「二十分ぐらいです」と答えましょう。
+      note: 「保冷剤」＝物を冷たくしておくために、一緒に入れる冷たいパック。「お持ち歩きのお時間」＝持って歩く時間、家までの時間。「〜ぐらい」＝だいたい。
+      en: I'll put in an ice pack. How long will you be carrying it?
+    teach: { words: [保冷剤] }
+    accept:
+      - 二十分ぐらいです
+      - prefix: ['', 家まで, 家までは, 電車で, 家まで電車で, だいたい, 家までだいたい]
+        core: [二十分ぐらいです, 二十分くらいです, 二十分ほどです, 二十分です, 二十分ぐらい, 二十分くらい, 二十分, 二十分ぐらいかかります,
+          三十分ぐらいです, 三十分くらいです, 三十分ほどです, 三十分です, 三十分ぐらい, 二十分から三十分です, 二十分から三十分ぐらいです, 三十分以内です, 三十分はかからないです,
+          十分ぐらいです, 十分くらいです, 十五分ぐらいです, 十五分くらいです, 十五分です, 四十分ぐらいです, 四十分くらいです, 四十分です,
+          一時間ぐらいです, 一時間くらいです, 一時間です, 一時間以内です, 三十分ぐらいかかります, 一時間ぐらいかかります,
+          二十分ぐらいだと思います, 三十分ぐらいだと思います, 一時間ぐらいだと思います, すぐです, 近いです, すぐ近くです]
+    next: wrapped_up
+
+  wrapped_up:
+    type: line
+    text: 箱は、デパートの紙袋に入れてもらった。来週の金曜日まで、家の涼しい所に置いておこう。
+    source: authored
+    hints:
+      ja: チョコの箱を、紙の袋に入れてもらいました。十二日まで、家の冷たい所に置いておきます。
+      note: 「紙袋」＝紙でできた袋。「涼しい」＝少し冷たくて、気持ちがいい。「置いておく」＝あとのために、置いたままにする。
+      en: The box went into a department-store paper bag. I'll keep it somewhere cool at home until next Friday.
+    teach: { words: [紙袋, 涼しい] }
+    next: corner
+
+  corner:
+    type: line
+    text: チームのチョコは買えた。帰る前に、友チョコのコーナーも見ていこう。佐藤さんと、中島さんちにも、何かあげたいな。どれがいいかな。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: チームのチョコは買えた。帰る前に、本命チョコのコーナーも見ていこう。ハルトには、どれがいいかな。
+        hints:
+          ja: 会社のチョコは買いました。次は、ハルトにあげるチョコを見ます。
+          note: 「本命チョコのコーナー」＝本当に好きな人にあげるチョコを売っている所。「どれがいいかな」＝どれがいいか考える時のひとりごと。
+          en: I've got the team's chocolate. Before going home, I'll look at the true-love chocolate corner too. Which one would be good for Haruto?
+        teach: { words: [本命チョコ], grammar: [g-dore] }
+      - when: { player: male }
+        text: チームのチョコは買えた。店員さんの話では、最近は男の人から贈る逆チョコも多いそうだ。友チョコのコーナーも見ていこう。佐藤さんと、中島さんちにも、何かあげたいな。どれがいいかな。
+        hints:
+          ja: 会社のチョコは買いました。今は、男の人が女の人にチョコをあげることも多いです。佐藤さんと中島さんの家にあげるチョコを見ます。
+          note: 「逆チョコ」＝男の人から女の人にあげるチョコ。「贈る」＝プレゼントをあげる。「〜そうだ」＝人から聞いた話を伝える言い方。
+          en: I've got the team's chocolate. According to the staff, these days a lot of men give chocolate too, "reverse chocolate". I'll look at the friends' chocolate corner as well. I'd like to give something to Satō-san and the Nakajimas too. Which would be good?
+        teach: { words: [逆チョコ, 贈る], grammar: [g-dore] }
+    hints:
+      ja: 会社のチョコは買いました。次は、佐藤さんと中島さんの家にあげるチョコを見ます。
+      note: 「友チョコ」＝友だちや近所の人などにあげるチョコ。「中島さんち」＝中島さんの家（話し言葉）。「どれがいいかな」＝どれがいいか考える時のひとりごと。
+      en: I've got the team's chocolate. Before going home, I'll look at the friends' chocolate corner too. I'd like to give something to Satō-san and the Nakajimas. Which would be good?
+    teach: { words: [友チョコ], grammar: [g-dore] }
+    next: price
+
+  price:
+    type: line
+    text: どれもかわいい。でも、値段を見ると、きれいな箱のチョコは、どれも四千円以上する。……そうだ、自分で作ってみようかな。
+    source: authored
+    hints:
+      ja: かわいいチョコばかりですが、全部四千円より高いです。自分で作ろうかと思いました。
+      note: 「どれも」＝全部。「以上」＝その数と、それより多い。「〜てみようかな」＝ためしに〜しようか、と考える。
+      en: They're all lovely. But when I look at the prices, the ones in pretty boxes all cost over four thousand yen. …I know, maybe I'll try making some myself.
+    teach: { words: [以上] }
+    next: close
+
+  close:
+    type: line
+    text: 手作りなら、気持ちも伝わるはず。佐藤さんと中島さんちの分は、土曜日に作ろう。チームのチョコの紙袋を持って、デパートを出た。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: 手作りなら、気持ちも伝わるはず。ハルトのチョコは、土曜日に作ろう。チームのチョコの紙袋を持って、デパートを出た。
+        hints:
+          ja: 自分で作ったチョコなら、気持ちが伝わると思います。土曜日に、ハルトにあげるチョコを作ります。
+          note: 「手作り」＝自分の手で作ること、作ったもの。「伝わる」＝相手に分かってもらえる。「〜はず」＝きっとそうだ、と思う。
+          en: If it's handmade, my feelings should come across too. I'll make Haruto's chocolate on Saturday. Holding the bag with the team's chocolate, I leave the department store.
+        teach: { words: [手作り, 伝わる] }
+    hints:
+      ja: 自分で作ったチョコなら、気持ちが伝わると思います。土曜日に、佐藤さんと中島さんの家にあげるチョコを作ります。
+      note: 「手作り」＝自分の手で作ること、作ったもの。「伝わる」＝相手に分かってもらえる。「〜分」＝〜のための量。
+      en: If it's handmade, my feelings should come across too. I'll make the ones for Satō-san and the Nakajimas on Saturday. Holding the bag with the team's chocolate, I leave the department store.
+    teach: { words: [手作り, 伝わる] }
+    next: done
+
+  done:
+    type: end
