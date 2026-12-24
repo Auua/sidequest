@@ -15,3 +15,7 @@ No Gemini in Build 12: the controller does the language review and records it wi
 - I chose a ceramic pair at 五千五百円 (the brief floated a small 木目込み; those cost much more, so ceramic keeps it light). The buy option is the same for male players (the staff's "大人の方がご自分用に" is neutral).
 - Pins: ひな壇 sense 1, 陶器 1450610 (not 須恵器), 描く 1583460 read かい (readings with base), しまう sense 3 (put away), ずらりと 2008600 (kuromoji keeps it one token); authored glosses for お内裏様, おひな様, 三人官女; readings 二人 ふたり, 蓮 れん, 男びな おびな, 女びな めびな, 健やか すこやか.
 - No probe needed (no input node).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`. Accepted: no father line (day 49 canon names none); flag `hina_doll` (bought|looked).

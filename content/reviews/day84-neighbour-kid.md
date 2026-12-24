@@ -14,3 +14,7 @@ No Gemini in Build 12: the controller does the language review and records it wi
 - Flags read: mamemaki_role (oni → 鬼のお姉ちゃん, beans → 一緒に鬼をやっつけた, unset → no callback); hina_doll (bought → next to the ceramic pair; looked／unset → the shelf by the TV). Flags set: none.
 - Probe (real JMdict, scratch script outside the repo): 51 answers for answer_q, all as intended: kanji／kana／digits (5月5日, ５月５日), 子ども／子供／こども, plain and polite, with 男の子には／男の子は／蓮くんには, 端午の節句, ～があるじゃない／でしょ; vague 男の子の日もあるよ etc. → answer_vague; rejected ひな祭り, 三月三日, わからない, ないよ, はい, 男の子にはない, 五月三日, こいのぼり, 女の子の日. Engine gap found: digits plus the 子供 spelling in one answer (5月5日は子供の日) were not credited through 子ども, so the cores with 五月五日 also list 子供の日 copies (commented in the YAML).
 - Pins: 角 かど sense 1 (option only), ずるい sense 1, ぐちゃぐちゃ sense 2, こいのぼり 1592910 and えらそう 2036550 (both merged in readings), authored glosses for お内裏様／おひな様; readings 五月五日 ごがついつか, 蓮 れん, 描い with base 描く.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`. Accepted: no father line (day 49 canon names none); flag `hina_doll` (bought|looked).
