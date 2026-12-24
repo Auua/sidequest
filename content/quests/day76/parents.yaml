@@ -1,0 +1,436 @@
+# Day 76, 昼 (十二時の五分前 →), ハルトの実家 in 若葉台 (Saturday 13 February 2027; f-m only; story ruling 6; C T). Away
+#   `haruto-home` from the station. Other profiles skip this slot.
+# Canon before today: day76-train (若葉台, ten minutes on foot; the gift on her lap; her memo: はじめまして。{player}と申し
+#   ます。本日はお招きいただき…／心ばかりのものですが、皆さんで召し上がってください); day70-visit-plan (lunch is the
+#   meal; on time; both parents like sweet things; ハルト told her about his childhood); day70-end (no dislikes; his mother
+#   will cook too much); day63 (his mother "like a friend", talkative and cheerful; his 親父 quiet but kind; the mother
+#   saw the 雪野 photos); day70-sato-temiyage (take the gift out of the bag and hand it over facing them). She has heard
+#   about them from ハルト (typed: いろいろ伺っています).
+# New canon: a house with a small garden and a **red plum (紅梅) in flower**; she took her coat off before the bell. His
+#   mother greeted her at the door (待ってたのよ; そんなに固くならないで). A 和室 with a 座卓; she sat 正座 on a
+#   座布団; his mother told her to sit at ease (足、崩してね); she thanked her and either eased her legs a little or
+#   stayed 正座 a while (not tracked; stretching her legs out towards his father was the slip). She handed over the gift
+#   facing them after the greetings, in the room (per temiyage: どら焼き — his father has a weakness for sweets
+#   (甘いものに目がない); fruit jellies — chilled for later; the bakery's baked sweets — for tea; unset → not named); his
+#   father looked at it and gave a small nod. Lunch: 唐揚げ, 煮物, 茶碗蒸し and 炊き込みご飯; ハルト ate three 唐揚げ
+#   at once (いくら食べても、太らないのよ); his mother: he hardly phones home however often she asks, but he showed her
+#   the 雪野 photos of his own accord; she asked about skiing (her first time). His father, quiet, pushed the 煮物
+#   towards her. Tea comes later (day76-dinner).
+# Flow: arrive → mom_door → greet (choice, both fine) → mom_greet → ojama (typed: お邪魔します) → room → dad_hi →
+#   mom_kuzushi → legs (choice; etiquette: stretching her legs straight out towards his father → legs_again with the two
+#   remaining) → kizukai (お気遣いいただいて) → give (choice, both fine) → br_wagashi → br_fruit → br_local → r_wagashi | r_fruit | r_local | r_none →
+#   dad_nod → lunch (てくださって) → karaage → mom_ikura (tatoeba) → mom_q (typed: 伺っています) → mom_phone → mom_iuk
+#   (tatoeba) → mom_photo → ski (choice, both fine; partner +1) → close → done.
+# Grammar (coverage map row for day 76; notes created in this branch):
+#   g-ikura-temo (vault "いくら～ても (vaikka kuinka paljon)"): mom_ikura (いくら食べても, tatoeba), mom_iuk (いくら言っても,
+#     tatoeba). Also in day76-train and day76-ichigo (ruling 8).
+#   g-te-kudasaimasu (vault "てくださいます (kunnioittava anto)"): r_* (選んでくださって), lunch (作ってくださって). Also in
+#     day76-ichigo.
+#   Review: g-go-itadaku (kizukai: お気遣いいただいて; greet's お招きいただき is in an option), いただく in r_* (あとで
+#     いただきましょう). 伺う is typed in mom_q; 申す in greet; g-tokubetsu-kenjougo is written in parallel (agent C), so
+#     not linked here.
+# Speech: his mother friendly polite with soft endings (〜のよ, 〜わね, 〜ね) to a guest; his father short and plain
+#   (……いらっしゃい); the player in keigo to them; ハルト casual.
+# Etiquette point: when the host says to sit at ease you may (many women slide their legs to one side), but stretching
+#   your legs out straight so the soles point at someone feels rude to many people (hedged).
+# Relationships: partner +1 on ski. Reads: temiyage (wagashi | fruit | local; unset → r_none). Flags set: none.
+# validate warnings kept: ハルト (the partner's name), 五分前 (a merged time reading; not a teach word), せる (the
+#   causative in 崩させていただきます, legs_again; JMdict lists the base verb).
+id: day76-parents
+title: 昼・はじめまして
+review: unreviewed
+profiles: [f-m]
+start: arrive
+readings:
+  十二時: じゅうにじ
+  五分前: ごふんまえ
+  十分: じゅっぷん
+  紅梅: こうばい
+  座布団: ざぶとん
+  座卓: ざたく
+  和室: わしつ
+  正座: せいざ
+  唐揚げ: からあげ
+  煮物: にもの
+  茶碗蒸し: ちゃわんむし
+  炊き込みご飯: たきこみごはん
+  本日: ほんじつ
+  手土産: てみやげ
+  紙袋: かみぶくろ
+  どら焼き: どらやき
+  焼き菓子: やきがし
+  母さん: かあさん
+  一言: ひとこと
+  お気遣い: おきづかい   # one word (kuromoji splits お気＋遣い)
+  三つ: みっつ
+  一回: いっかい        # もう一回: read いちかい otherwise
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  上がる: { id: 1352290, sense: 2 }   # 上がって (a house): "to enter (esp. from outdoors)"
+  崩す: { id: 1516260, sense: 3 }     # 足を崩す: "to relax (one's pose), to make oneself at ease"
+  通す: { id: 1432900, sense: 6 }     # 和室に通される: "to show in"
+  寄せる: { id: 1219560, sense: 2 }   # 皿を寄せる: "to bring near"
+  お気遣い: 1222140                    # お気遣いいただいて (merged): 気遣い "consideration"
+nodes:
+  arrive:
+    type: line
+    text: 十二時の五分前。駅から十分歩くと、ハルトの実家に着いた。小さい庭で、紅梅が咲いている。チャイムを押す前に、コートを脱いだ。
+    source: authored
+    hints:
+      ja: 約束の少し前に、ハルトの両親の家に着きました。庭に赤い梅の花があります。家に入る前に、コートを脱ぎました。
+      note: 「紅梅」＝赤い花の咲く梅。「チャイム」＝玄関のベル。「脱ぐ」＝着ているものを体から取る。
+      en: Five to twelve. After a ten-minute walk from the station, we reach Haruto's parents' house. In the little garden a red plum is in flower. Before ringing the bell, I take off my coat.
+    teach: { words: [紅梅, 脱ぐ] }
+    next: mom_door
+
+  mom_door:
+    type: line
+    speaker: haruto-mother
+    text: いらっしゃい！ 待ってたのよ。寒かったでしょう？
+    source: authored
+    hints:
+      ja: ハルトのお母さんが、うれしそうに玄関に出てきました。
+      note: 「いらっしゃい」＝来てくれてうれしい、というあいさつ。「〜でしょう？」＝〜だったと思うけど、どう？
+      en: Welcome! We've been waiting for you. You must have been cold?
+    next: greet
+
+  # Both are fine (her practised greeting, or the shorter one).
+  greet:
+    type: choice
+    text: 頭を下げて、練習したとおりに挨拶した。
+    source: authored
+    hints:
+      ja: 初めて会う人へのていねいなあいさつをしましょう。
+      note: 「頭を下げる」＝おじぎをする。「〜と申します」＝「〜と言います」のへりくだった言い方。
+      en: I bow and give the greeting I practised.
+    options:
+      - text: はじめまして。{player}と申します。本日はお招きいただき、ありがとうございます。
+        en: How do you do. My name is (my name). Thank you very much for inviting me today.
+        next: mom_greet
+      - text: はじめまして、{player}と申します。本日は、よろしくお願いいたします。
+        en: How do you do, my name is (my name). I'm very pleased to be here today.
+        next: mom_greet
+
+  mom_greet:
+    type: line
+    speaker: haruto-mother
+    text: まあ、ご丁寧に。ハルトの母です。そんなに固くならないで、友だちの家だと思ってね。さあ、上がって上がって。
+    source: authored
+    hints:
+      ja: お母さんは、あいさつを喜んでいます。緊張しないで、と言っています。家の中に入るように言いました。
+      note: 「ご丁寧に」＝ていねいにしてくれて、ありがとう。「固くなる」＝緊張する。「上がる」＝玄関から家の中に入る。
+      en: Oh, how polite. I'm Haruto's mother. Don't be so stiff, think of it as a friend's house. Come on, come in, come in.
+    teach: { words: [丁寧, 上がる] }
+    next: ojama
+
+  # Target: お邪魔します (the greeting for stepping into someone's home). お邪魔いたします and 失礼します／失礼いたします
+  # are said too and go on. Rejected: ただいま (her own home), いただきます, こんにちは (said already), ありがとう
+  # ございます alone (no greeting for entering).
+  ojama:
+    type: input
+    text: スリッパが並べてある。靴を脱いで上がる前に、一言。
+    source: authored
+    hints:
+      ja: 人の家に入る時のあいさつを言いましょう。「お邪魔します」です。
+      note: 「お邪魔します」＝人の家や部屋に入る時のあいさつ。「並べてある」＝だれかが並べて、そのままになっている。
+      en: Slippers have been set out. Before I take off my shoes and step up, a word. (Say the greeting for entering someone's home.)
+    teach: { words: [スリッパ] }
+    accept:
+      - お邪魔します
+      - prefix: ['', はい、, ありがとうございます。, では、, それでは、]
+        core: [お邪魔します, お邪魔いたします, 失礼します, 失礼いたします]
+    next: room
+
+  room:
+    type: line
+    text: 和室に通されて、座布団の上に正座した。座卓の向こうに、ハルトのお父さんが座っている。
+    source: authored
+    hints:
+      ja: 畳の部屋に入って、座布団に座りました。足をたたんで、背中をまっすぐにして座っています。テーブルの向こうに、お父さんがいます。
+      note: 「和室」＝畳の部屋。「通す」＝客を部屋に入れる。「正座」＝ひざをそろえて、足を体の下にたたんで座ること。「座卓」＝畳の上で使う低いテーブル。
+      en: I'm shown into the tatami room and sit formally (seiza) on a cushion. Across the low table sits Haruto's father.
+    teach: { words: [和室, 通す, 座布団, 正座, 座卓] }
+    next: dad_hi
+
+  dad_hi:
+    type: line
+    speaker: haruto-father
+    text: ……いらっしゃい。遠いところ、よく来てくれたね。
+    source: authored
+    hints:
+      ja: お父さんは、短く、静かにあいさつしました。遠くから来てくれてありがとう、という意味です。
+      note: 「遠いところ」＝遠い所から。「よく来てくれた」＝来てくれて、うれしい。
+      en: ...Welcome. Good of you to come all this way.
+    next: mom_kuzushi
+
+  mom_kuzushi:
+    type: line
+    speaker: haruto-mother
+    text: あら、正座なんてしなくていいのよ。足、崩してね。
+    source: authored
+    hints:
+      ja: お母さんは、楽に座っていいと言っています。
+      note: 「〜なんて」＝そんなこと（軽く言う）。「足を崩す」＝正座をやめて、楽に座る。
+      en: Oh, you don't need to sit formally. Make yourself comfortable.
+    teach: { words: [崩す] }
+    next: legs
+
+  legs:
+    type: choice
+    text: お母さんが、にこにこしている。
+    source: authored
+    hints:
+      ja: お礼を言ってから、楽にするか、もう少し正座を続けるか、ていねいに答えましょう。
+      note: 「楽にする」＝体を休めて、自由にする。「しびれる」＝長く座って、足の感じがなくなる。
+      en: His mother is beaming.
+    options:
+      - text: ありがとうございます。では、少しだけ失礼して……。
+        en: Thank you. Then, if you'll excuse me, just a little...
+        next: kizukai
+      - text: ありがとうございます。でも、もう少しこのままで大丈夫です。
+        en: Thank you. But I'm fine like this for a little while.
+        next: kizukai
+      - text: よかった、足がしびれそうだったんです！（座卓の下で、足を前にのばす）
+        en: Oh good, my legs were about to go numb! (I stretch them out under the table.)
+        next: legs_again
+        etiquette:
+          ja: 「足を崩して」と言われたら、崩しても大丈夫です。ただ、足をまっすぐ前にのばして、足の裏を人のほうに向けるのは、失礼だと感じる人が多いです。足を横に流す座り方などが、よく見られます。
+          en: When the host says to sit at ease, you can. But stretching your legs straight out so the soles of your feet point at someone feels rude to many people. Sliding your legs to one side is a common way to sit.
+
+  legs_again:
+    type: choice
+    text: 足の先が、お父さんのほうを向いてしまった。あわてて、足を引っこめた。もう一回。
+    source: authored
+    hints:
+      ja: 足を前にのばすのはやめましょう。お礼を言って、ていねいに答えましょう。
+      note: 「足の先」＝足のいちばん前。「引っこめる」＝前に出したものを、もとに戻す。
+      en: The tips of my feet ended up pointing at his father. I hastily draw them back. Once more.
+    options:
+      - text: すみません。ありがとうございます。少しだけ、足を横に崩させていただきます。
+        en: Sorry. Thank you. I'll just ease my legs to the side a little, if I may.
+        next: kizukai
+      - text: 失礼しました。ありがとうございます。もう少し、このままで大丈夫です。
+        en: Excuse me. Thank you. I'm fine like this for a little while longer.
+        next: kizukai
+
+  kizukai:
+    type: line
+    text: 「お気遣いいただいて、すみません」と頭を下げると、お母さんは「いいのいいの」と笑って、手を振った。
+    source: authored
+    hints:
+      ja: 気をつかってくれたことに、ていねいにお礼を言いました。お母さんは、気にしないで、と笑っています。
+      note: 「お気遣いいただく」＝気をつかってもらう（とてもていねい）。「手を振る」＝手を左右に動かす（ここでは「いいのよ」の意味）。
+      en: '"Thank you for being so considerate," I say with a bow, and his mother laughs, "Never mind, never mind," and waves her hand.'
+    teach: { words: [お気遣い], grammar: [g-go-itadaku] }
+    next: give
+
+  # Both are fine (the line from her memo, or a variant of it).
+  give:
+    type: choice
+    text: 少し落ち着いてから、紙袋から手土産を出して、正面を向けて差し出した。
+    source: authored
+    hints:
+      ja: お土産を袋から出して、相手のほうに向けて渡します。渡す時の言葉を言いましょう。
+      note: 「正面」＝前の面。「差し出す」＝手を前に出して、相手に渡す。「召し上がる」＝「食べる」の尊敬語。
+      en: Once I've settled a little, I take the gift out of the paper bag and hold it out, facing them.
+    teach: { words: [正面, 差し出す] }
+    options:
+      - text: 心ばかりのものですが、皆さんで召し上がってください。
+        en: It's just a small token, but please enjoy it together.
+        next: br_wagashi
+      - text: お口に合うといいのですが。よろしければ、皆さんでどうぞ。
+        en: I hope you'll like it. Please enjoy it together, if you'd like.
+        next: br_wagashi
+
+  br_wagashi:
+    type: branch
+    if: { flag: temiyage, equals: wagashi }
+    then: r_wagashi
+    else: br_fruit
+  br_fruit:
+    type: branch
+    if: { flag: temiyage, equals: fruit }
+    then: r_fruit
+    else: br_local
+  br_local:
+    type: branch
+    if: { flag: temiyage, equals: local }
+    then: r_local
+    else: r_none
+
+  r_wagashi:
+    type: line
+    speaker: haruto-mother
+    text: まあ、どら焼き！ お父さん、甘いものに目がないのよ。わざわざ選んでくださって、ありがとう。あとで、お茶の時にいただきましょうね。
+    source: authored
+    hints:
+      ja: お母さんは、お土産を喜んでいます。お父さんは甘いものが大好きです。お茶の時間に食べるそうです。
+      note: 「目がない」＝とても好き。「選んでくださって」＝選んでくれて（相手を高める言い方）。「いただく」＝「食べる」のへりくだった言い方。
+      en: Oh, dorayaki! Dad has a real weakness for sweet things. Thank you for going to the trouble of choosing them. Let's have them later with tea.
+    teach: { words: [わざわざ, 選ぶ], grammar: [g-te-kudasaimasu] }
+    next: dad_nod
+  r_fruit:
+    type: line
+    speaker: haruto-mother
+    text: まあ、きれいなゼリー！ 冷蔵庫で冷やしておくわね。わざわざ選んでくださって、ありがとう。あとで、お茶の時にいただきましょうね。
+    source: authored
+    hints:
+      ja: お母さんは、お土産を喜んでいます。冷たくして、お茶の時間に食べるそうです。
+      note: 「冷やす」＝冷たくする。「選んでくださって」＝選んでくれて（相手を高める言い方）。「いただく」＝「食べる」のへりくだった言い方。
+      en: Oh, what pretty jellies! I'll chill them in the fridge. Thank you for going to the trouble of choosing them. Let's have them later with tea.
+    teach: { words: [わざわざ, 選ぶ], grammar: [g-te-kudasaimasu] }
+    next: dad_nod
+  r_local:
+    type: line
+    speaker: haruto-mother
+    text: まあ、{player}さんの町のパン屋さんの？ うれしいわ。わざわざ選んでくださって、ありがとう。あとで、お茶の時にいただきましょうね。
+    source: authored
+    hints:
+      ja: お母さんは、あなたの町のお店のお菓子を喜んでいます。お茶の時間に食べるそうです。
+      note: 「選んでくださって」＝選んでくれて（相手を高める言い方）。「いただく」＝「食べる」のへりくだった言い方。
+      en: Oh, from the bakery in your town? How lovely. Thank you for going to the trouble of choosing them. Let's have them later with tea.
+    teach: { words: [わざわざ, 選ぶ], grammar: [g-te-kudasaimasu] }
+    next: dad_nod
+  r_none:
+    type: line
+    speaker: haruto-mother
+    text: まあ、ありがとう！ わざわざ選んでくださって。あとで、お茶の時にいただきましょうね。
+    source: authored
+    hints:
+      ja: お母さんは、お土産を喜んでいます。お茶の時間に食べるそうです。
+      note: 「選んでくださって」＝選んでくれて（相手を高める言い方）。「いただく」＝「食べる」のへりくだった言い方。
+      en: Oh, thank you! Going to the trouble of choosing something. Let's have it later with tea.
+    teach: { words: [わざわざ, 選ぶ], grammar: [g-te-kudasaimasu] }
+    next: dad_nod
+
+  dad_nod:
+    type: line
+    text: お父さんは、手土産をじっと見て、小さくうなずいた。……喜んでくれた、のかな。
+    source: authored
+    hints:
+      ja: お父さんは何も言いませんでしたが、お土産を見て、頭を小さく下げました。
+      note: 「じっと」＝動かないで、よく。「うなずく」＝「はい」の意味で、頭を下に動かす。
+      en: His father looks at the gift for a long moment and gives a small nod. ...Did that mean he's pleased?
+    teach: { words: [うなずく] }
+    next: lunch
+
+  lunch:
+    type: line
+    text: お昼ごはんは、座卓いっぱいの料理だった。唐揚げ、煮物、茶碗蒸し、それに炊き込みご飯。「こんなにたくさん作ってくださって、ありがとうございます。いただきます」
+    source: authored
+    hints:
+      ja: テーブルの上に、料理がたくさんあります。作ってくれたお母さんに、お礼を言いました。
+      note: 「作ってくださって」＝作ってくれて（相手を高める言い方）。「煮物」＝しょうゆなどで煮た料理。「炊き込みご飯」＝野菜などと一緒に炊いたご飯。
+      en: "Lunch is a table full of dishes: fried chicken, simmered vegetables, savoury egg custard, and rice cooked with vegetables. \"Thank you so much for making all this. Itadakimasu.\""
+    teach: { words: [唐揚げ, 煮物, 茶碗蒸し, 炊き込みご飯], grammar: [g-te-kudasaimasu] }
+    next: karaage
+
+  karaage:
+    type: line
+    text: 気がつくと、ハルトはもう唐揚げを三つも食べている。お母さんが笑った。
+    source: authored
+    hints:
+      ja: ハルトは、もう唐揚げを三個食べました。お母さんは笑っています。
+      note: 「気がつく」＝わかる、見て知る。「三つも」＝三つは多い、という気持ち。
+      en: Before I know it, Haruto's already eaten three pieces of fried chicken. His mother laughs.
+    next: mom_ikura
+
+  mom_ikura:
+    type: line
+    speaker: haruto-mother
+    text: いくら食べても、太らないのよ。
+    source: tatoeba:10100878
+    hints:
+      ja: ハルトは、たくさん食べても、体が大きくならないそうです。
+      note: 「いくら〜ても」＝どんなにたくさん〜ても。「太る」＝体が大きく、重くなる。
+      en: However much he eats, he never puts on weight.
+    teach: { words: [太る], grammar: [g-ikura-temo] }
+    next: mom_q
+
+  # Target: 伺っています (伺う, humble 聞く: g-tokubetsu-kenjougo, written in parallel; not linked). 聞いています is correct
+  # Japanese and goes on too. 少しだけ伺っています and the past forms (伺いました) also go on. Rejected: はい alone (no
+  # answer), いいえ (she has heard a lot: day70-visit-plan), 伺います (future: "I'll visit").
+  mom_q:
+    type: input
+    speaker: haruto-mother
+    text: ねえ、{player}さん。ハルトから、うちのこと、何か聞いてる？
+    source: authored
+    hints:
+      ja: ハルトから、家族の話を聞いています。ていねいに「いろいろ伺っています」と答えましょう。
+      note: 「伺う」＝「聞く」のへりくだった言い方。「伺っています」＝聞いています（ていねい）。
+      en: Say, have you heard anything about us from Haruto? (Say humbly that you've heard a lot.)
+    accept:
+      - はい、いろいろ伺っています
+      - prefix: ['', はい、, ええ、, はい、ハルトさんから, ハルトさんから]
+        core: [いろいろ伺っています, 伺っています, お話は伺っています, お話を伺っています, いろいろお話を伺っています, お話はいろいろ伺っています, 少しだけ伺っています, 少し伺っています,
+          いろいろ伺いました, 伺いました, お話は伺いました,
+          いろいろ聞いています, 聞いています, お話は聞いています, いろいろ聞きました, 少し聞いています,
+          いろいろ伺っております, 伺っております, お話は伺っております]
+    next: mom_phone
+
+  mom_phone:
+    type: line
+    speaker: haruto-mother
+    text: あら、よかった。この子、うちには電話もあまりしてこないのに。
+    source: authored
+    hints:
+      ja: お母さんは安心しました。ハルトは、家にあまり電話をしないそうです。
+      note: 「〜のに」＝思っていたことと違う、という気持ち。「してこない」＝こちらにしない。
+      en: Oh, good. And he hardly ever even phones home.
+    next: mom_iuk
+
+  mom_iuk:
+    type: line
+    speaker: haruto-mother
+    text: 私がいくら言っても、聞こうとしないのよ。
+    source: tatoeba:168061
+    hints:
+      ja: お母さんが何回言っても、ハルトは電話をしないそうです。
+      note: 「いくら言っても」＝何回言っても。「聞こうとしない」＝聞くつもりがない。
+      en: However often I tell him, he just won't listen.
+    teach: { grammar: [g-ikura-temo] }
+    next: mom_photo
+
+  mom_photo:
+    type: line
+    speaker: haruto-mother
+    text: でもね、雪野の写真だけは、自分から見せてくれたのよ。スキー、初めてだったんですって？
+    source: authored
+    hints:
+      ja: ハルトは、雪野で撮った写真を、自分からお母さんに見せたそうです。お母さんは、スキーのことを聞いています。
+      note: 「自分から」＝言われる前に、自分で。「〜んですって？」＝〜と聞いたけど、本当？
+      en: But the Yukino photos, he showed me those all by himself. It was your first time skiing, I hear?
+    next: ski
+
+  # Both are fine.
+  ski:
+    type: choice
+    text: あの写真を見られたんだ。少し顔が赤くなった。
+    source: authored
+    hints:
+      ja: スキーのことを、ていねいに答えましょう。
+      note: 「見られた」＝見られてしまった（受身）。「顔が赤くなる」＝はずかしくなる。
+      en: So she saw that photo. My face goes a little red.
+    options:
+      - text: はい。何回も転びましたけど、とても楽しかったです。
+        en: Yes. I fell over lots of times, but it was really fun.
+        next: close
+        effects: { relationships: { partner: 1 } }
+      - text: はい。ハルトさんが、何回も教えてくださいました。
+        en: Yes. Haruto taught me over and over.
+        next: close
+        effects: { relationships: { partner: 1 } }
+
+  close:
+    type: line
+    text: お母さんの話は、それからも止まらなかった。お父さんは静かに食べていたけれど、煮物のお皿を、そっと私のほうに寄せてくれた。気がつくと、緊張していたことを忘れていた。
+    source: authored
+    hints:
+      ja: お母さんはずっと楽しそうに話しました。お父さんは話しませんでしたが、料理をあなたの近くに動かしてくれました。もう緊張していません。
+      note: 「そっと」＝静かに、目立たないように。「寄せる」＝近くに動かす。「〜ていたことを忘れる」＝そうだったことを、もう思っていない。
+      en: His mother's stories didn't stop after that. His father ate quietly, but he gently slid the dish of simmered vegetables towards me. Before I knew it, I'd forgotten I was nervous.
+    teach: { words: [寄せる] }
+    next: done
+
+  done:
+    type: end
