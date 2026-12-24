@@ -1,0 +1,397 @@
+# Day 88, 昼 at the office (Thursday 25 February 2027; all profiles; C T). Story ruling 5: 田中先輩 starts handing her
+#   work over to the player: the 予約システム's 運用マニュアル (still half-written: 書きかけ), the server notes, and the
+#   大川商事 client contact (小林さん's 窓口) from April. Yesterday's 森課長 test went well; tomorrow is the 納品.
+# Canon before today: day 1/8 (backups on two servers at 三時); day 22 (田中先輩's year-end handover memo; 鈴木さん renewed
+#   the server certificate with the player before it expired on 2 Jan); day 64 (田中先輩 built the 予約の仕組み); day 71
+#   (the player already phones 小林さん about the list; 納品 Fri 26 Feb); day 82 (田中先輩 to the 横浜支社 on 1 April; the
+#   handover starts this week, little by little; she hinted the player will look after 鈴木さん); ruling 4 / day 87 (森課長's
+#   test Wed 24 Feb went well). 鈴木さん calls her 田中さん.
+# Flow: open (納品 tomorrow) → tanaka_start (引き継ぎ) → manual (document; 書きかけ) → tanaka_kake (まだ書きかけなの) →
+#   read_q (typed: まだ読みかけです／途中まで読みました; まだです branches to tanaka_later, 全部読みました to tanaka_done)
+#   → tanaka_read → memo (メモが貼ってある) → tanaka_memo (passwords: 書いてない, 入れてある) → client (担当することに
+#   なる) → react (choice, both fine) → tanaka_trust → tanaka_iikake → stop (choice; 言いかけて、やめた; etiquette: pressing
+#   her to finish → stop_again with the two others) → tanaka_smile → suzuki_q (typed: 私に聞いてください／私が担当すること
+#   になりました; 田中さんに聞いて branches to tanaka_ask_me) → suzuki_relief → tanaka_kake2 (書きかけのまま) → close → done.
+# Grammar:
+#   g-kakeru (new; vault "Vます-vartalo＋かける・かけ (keskeneraista)"): manual (書きかけ), tanaka_kake (まだ書きかけなの:
+#     かけだ), tanaka_read (読みかけ), stop (言いかけて、やめた), tanaka_kake2 (書きかけのまま).
+#   Review: g-koto-ni-natte-iru (vault "ことになる・ことになっている"): client (担当することになる), typed in suzuki_q.
+#   Review: g-te-aru (memo 貼ってある; tanaka_memo 貼ってある, 書いてない, 入れてある).
+# Registers: 田中先輩 casual and warm; 鈴木さん polite; the player です／ます to both.
+# Etiquette point: when someone starts to say something and stops, they may not want to say it now; pressing them to
+#   finish can put them on the spot (hedged).
+# Reads: none. Flags set: none.
+# New canon: the 予約システム 運用マニュアル (five sections; 4 障害の時の連絡先 was half-written and finished this
+#   afternoon; 5 よくある問い合わせ not started); the 設計書 田中先輩 gave her last week; a yellow note on 田中先輩's monitor
+#   「毎月一日　証明書の期限を確認！」 since the December renewal; passwords are only in the パスワード管理ツール, never in the
+#   manual; from April the player is 大川商事's 窓口 (小林さん); 田中先輩 will introduce her to 小林さん on a three-way call next
+#   week (no day); 田中先輩 started to say something about 横浜 and stopped (she will miss the system she built from scratch).
+# validate warnings kept: 二月二十五日 and 毎月一日 (dates merged by readings:, read correctly), 四番／五番 (section numbers
+#   merged by readings: so they read よんばん／ごばん), 障害 (authored gloss pin: JMdict has no IT "failure" sense, so the
+#   token has no dictId), せる (the causative in the hints' 困らせて／会わせて, split by kuromoji).
+id: day88-handover
+title: 昼・田中先輩の引き継ぎ
+review: ai-checked
+start: open
+readings:
+  田中: たなか
+  鈴木: すずき
+  小林: こばやし
+  大川商事: おおかわしょうじ
+  二月二十五日: にがつにじゅうごにち
+  木曜日: もくようび
+  森課長: もりかちょう
+  納品: のうひん
+  運用: うんよう
+  一覧: いちらん
+  障害: しょうがい
+  連絡先: れんらくさき
+  設計書: せっけいしょ
+  付箋: ふせん
+  証明書: しょうめいしょ
+  毎月一日: まいつきついたち
+  管理: かんり
+  窓口: まどぐち
+  三人: さんにん
+  四番: よんばん
+  五番: ごばん
+  四月: しがつ
+  書きかけ: { reading: かきかけ, base: 書きかけ }
+  読みかけ: { reading: よみかけ, base: 読みかけ }
+  言いかけ: { reading: いいかけ, base: 言いかける, baseReading: いいかける }
+  仕組み: { reading: しくみ, base: 仕組み }   # read as the verb 仕組む otherwise
+  書けた: { reading: かけた, base: 書く, baseReading: かく }   # 書けた: potential past of 書く
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  一覧: { id: 1167180, sense: 2 }      # サーバーの一覧: "summary, list, table" (as day64-new-project)
+  障害: { gloss: "fault, failure (of a computer system); outage" }   # 障害の時: JMdict lacks the IT sense
+  いよいよ: { id: 1587670, sense: 2 }  # いよいよ納品だ: "at last, finally"
+  途中: { id: 1582200, sense: 2 }      # 四番の途中で: "in the middle of, midway"
+  期限: { id: 1220560, sense: 2 }      # 証明書の期限: "time limit, deadline" (as day13-konbini-bills)
+  仕組み: 1594180                      # この仕組み: "structure, arrangement" (the system), not the verb 仕組む
+  窓口: { id: 1401420, sense: 2 }      # 小林さんとの窓口: "contact person; point of contact"
+nodes:
+  open:
+    type: line
+    text: 二月二十五日、木曜日。昨日の森課長のテストは、うまくいった。明日は、いよいよ大川商事への納品だ。昼休みのあと、田中先輩に呼ばれた。
+    source: authored
+    hints:
+      ja: きのう、お客さんのテストがありました。うまくいきました。あしたは、作ったシステムをお客さんに渡す日です。
+      note: 「納品」＝作った物を、お客さんに渡すこと。「いよいよ」＝待っていたことが、とうとう近くなった時に言う。「呼ばれる」＝「呼ぶ」の受け身。
+      en: Thursday, the twenty-fifth of February. Yesterday's test with Section Chief Mori went well. Tomorrow is finally the delivery to Okawa Shoji. After the lunch break, Tanaka-senpai calls me over.
+    teach: { words: [納品, いよいよ] }
+    next: tanaka_start
+
+  tanaka_start:
+    type: line
+    speaker: tanaka
+    text: 今日から、少しずつ引き継ぎをしようね。まずは、予約システムの運用マニュアル。
+    source: authored
+    hints:
+      ja: 田中先輩は、今日から自分の仕事を少しずつ{player}さんに渡すと言っています。まず、システムの説明書です。
+      note: 「引き継ぎ」＝自分の仕事を、ほかの人に渡して、続けてもらうこと。「運用」＝システムを毎日動かして、使えるようにしておくこと。
+      en: Let's start the handover today, little by little. First, the booking system's operations manual.
+    teach: { words: [引き継ぎ, 運用] }
+    next: manual
+
+  manual:
+    type: line
+    style: document
+    text: |-
+      予約システム　運用マニュアル（書きかけ）
+      ・サーバーの一覧
+      ・毎日のバックアップ
+      ・証明書の更新
+      ・障害の時の連絡先　←途中
+      ・よくある問い合わせ　←まだ
+    source: authored
+    hints:
+      ja: マニュアルの目次です。五つのうち、四番は途中まで、五番はまだ書いていません。
+      note: 「書きかけ」＝書き始めたけれど、まだ終わっていない。「障害」＝システムが止まったり、動かなくなったりすること。「連絡先」＝連絡する相手や電話番号。
+      en: "Booking system operations manual (half-written) / Server list / Daily backups / Certificate renewal / Contacts in case of a failure ← partway / Frequently asked questions ← not yet"
+    teach: { words: [書きかけ, 障害, 連絡先], grammar: [g-kakeru] }
+    next: tanaka_kake
+
+  tanaka_kake:
+    type: line
+    speaker: tanaka
+    text: ごめんね、まだ書きかけなの。四番の途中で、止まっちゃってる。三月までには、全部書くから。
+    source: authored
+    hints:
+      ja: マニュアルは、まだ終わっていません。四番の真ん中で止まっています。三月に全部書くそうです。
+      note: 「書きかけだ」＝まだ書いている途中だ（「なの」は話し言葉）。「途中」＝始めと終わりの間。「〜ちゃってる」＝〜てしまっている。
+      en: Sorry, it's still only half-written. I've got stuck partway through section four. I'll have it all written by March.
+    teach: { words: [途中], grammar: [g-kakeru] }
+    next: read_q
+
+  # 先週の設計書: the target is まだ読みかけです (or 途中まで読みました, the same meaning without かけ). Not read at all
+  # (まだです) and read it all (全部読みました) are natural too, so they branch to short replies and rejoin at memo.
+  # The player is です／ます to 田中先輩. A bare はい is ambiguous (read? started?) and is in no list.
+  read_q:
+    type: input
+    speaker: tanaka
+    text: それから、先週渡した設計書。もう読んだ？
+    source: authored
+    hints:
+      ja: まだ全部は読んでいません。半分ぐらいです。「まだ読みかけです」と答えましょう。
+      note: 「設計書」＝システムをどう作るかを書いた書類。「読みかけ」＝読み始めたけれど、まだ最後まで読んでいない。「途中まで」でも言えます。
+      en: And the design document I gave you last week. Have you read it yet?
+    accept:
+      - prefix: ['', いえ、, いいえ、, すみません、まだ, まだ]
+        core: [読みかけです, 半分ぐらい読みました, 半分まで読みました, 途中まで読みました, 途中です, 半分ぐらいです]
+      - prefix: ['', いえ、, いいえ、]
+        core: [まだ読みかけです, まだ途中です, まだ途中までです, まだ全部は読んでいません, まだ全部は読んでいないです, まだ最後まで読んでいません, まだ半分です]
+      - prefix: ['', はい、]
+        core: [途中まで読みました, 半分ぐらい読みました, 少し読みました]
+    next: tanaka_read
+    branches:
+      - accept:
+          - prefix: ['', いえ、, いいえ、, すみません、]
+            core: [まだです, まだ読んでいません, まだ読んでいないです, まだ読めていません, まだ読めていないです, まだ見ていません]
+        next: tanaka_later
+      - accept:
+          - prefix: ['', はい、]
+            core: [読みました, 全部読みました, 最後まで読みました, もう読みました, 読み終わりました]
+        next: tanaka_done
+
+  tanaka_read:
+    type: line
+    speaker: tanaka
+    text: 読みかけで大丈夫。わからないところに付箋を貼っておいて。あとで、まとめて説明するから。
+    source: authored
+    hints:
+      ja: 全部読んでいなくてもいいです。わからないところに、小さい紙をはってください。あとで田中先輩が説明します。
+      note: 「読みかけ」＝途中まで読んだ状態。「付箋」＝本や書類にはる、小さい紙。「まとめて」＝一回で、全部いっしょに。
+      en: Half-read is fine. Stick a sticky note wherever you don't understand something. I'll explain them all together later.
+    teach: { words: [読みかけ, 付箋], grammar: [g-kakeru] }
+    next: memo
+
+  tanaka_later:
+    type: line
+    speaker: tanaka
+    text: 明日の納品の準備で、それどころじゃなかったよね。来週でいいよ。わからないところに、付箋を貼っておいて。
+    source: authored
+    hints:
+      ja: 納品の準備で忙しかったから、しかたないです。来週読んで、わからないところに小さい紙をはってください。
+      note: 「それどころじゃない」＝ほかのことで忙しくて、そのことをする時間がない。「付箋」＝書類にはる小さい紙。
+      en: You've had your hands full getting ready for tomorrow's delivery, haven't you. Next week is fine. Stick a sticky note wherever you don't understand something.
+    teach: { words: [付箋] }
+    next: memo
+
+  tanaka_done:
+    type: line
+    speaker: tanaka
+    text: えっ、もう？ さすが！ じゃあ、わからなかったところに、付箋を貼っておいて。あとで、まとめて説明するね。
+    source: authored
+    hints:
+      ja: 田中先輩は、もう読んだことにおどろいています。わからなかったところに、小さい紙をはってください。
+      note: 「さすが」＝やっぱりすごい、と思った時に言う。「付箋」＝書類にはる小さい紙。「まとめて」＝一回で、全部いっしょに。
+      en: What, already? Impressive! Then stick a sticky note wherever you didn't understand something. I'll explain them all together later.
+    teach: { words: [付箋] }
+    next: memo
+
+  memo:
+    type: line
+    text: 先輩のモニターの横に、黄色いメモが貼ってある。「毎月一日　証明書の期限を確認！」
+    source: authored
+    hints:
+      ja: 先輩のパソコンの画面の横に、黄色い紙があります。毎月一日に、証明書がいつまで使えるか確かめる、と書いてあります。
+      note: 「貼ってある」＝だれかが貼って、今もそのままになっている（他動詞＋てある）。「証明書」＝ここでは、サーバーの安全のための電子の証明書。「期限」＝いつまで、という終わりの日。
+      en: "There's a yellow note stuck beside Senpai's monitor: 'The 1st of every month: check the certificate expiry date!'"
+    teach: { words: [貼る, 証明書, 期限], grammar: [g-te-aru] }
+    next: tanaka_memo
+
+  tanaka_memo:
+    type: line
+    speaker: tanaka
+    text: 年末に、鈴木さんと証明書を更新したでしょう？ あれから、忘れないように貼ってあるの。あ、パスワードはマニュアルには書いてないよ。全部、管理ツールに入れてあるから。
+    source: authored
+    hints:
+      ja: 十二月に証明書を新しくしました。そのあと、忘れないように、田中先輩がメモをはりました。パスワードはマニュアルではなく、パスワードを入れておくツールにあります。
+      note: 「更新」＝古いものを新しくすること。「書いてない」＝「書いてあるの」の反対（だれも書いていない）。「入れてある」＝入れて、今もそこにある。「管理」＝きちんと見て、まとめておくこと。
+      en: You renewed the certificate with Suzuki-san at the end of the year, remember? I've had that stuck up ever since so I don't forget. Oh, and the passwords aren't written in the manual. They're all kept in the management tool.
+    teach: { words: [更新, 管理], grammar: [g-te-aru] }
+    next: client
+
+  client:
+    type: line
+    speaker: tanaka
+    text: それから、大川商事さんのこと。今までは、私が小林さんとの窓口だったけど……四月からは、{player}さんが担当することになる。
+    source: authored
+    hints:
+      ja: 今まで、田中先輩がお客さんの小林さんと話す係でした。四月から、その仕事は{player}さんの仕事になります。
+      note: 「窓口」＝ここでは、会社の外の人と話す係の人。「担当する」＝その仕事を受け持つ。「〜ことになる」＝自分だけで決めたのではなく、そう決まる。
+      en: And then there's Okawa Shoji. Until now I've been the point of contact for Kobayashi-san... but from April, you'll be the one in charge.
+    teach: { words: [窓口, 担当], grammar: [g-koto-ni-natte-iru] }
+    next: react
+
+  react:
+    type: choice
+    text: 先輩に答えよう。
+    source: authored
+    hints:
+      ja: 新しい仕事について、田中先輩に返事をしましょう。どちらでも大丈夫です。
+      note: 「しっかり」＝ちゃんと、まじめに。「〜でしょうか」＝「〜ですか」より、ていねいで、少し心配な気持ち。
+      en: I'll answer Senpai.
+    options:
+      - text: わかりました。しっかり引き継ぎます。
+        en: Understood. I'll take it over properly.
+        next: tanaka_trust
+      - text: 私で大丈夫でしょうか……。でも、頑張ります。
+        en: Will I really be all right...? But I'll do my best.
+        next: tanaka_trust
+
+  tanaka_trust:
+    type: line
+    speaker: tanaka
+    text: 大丈夫。小林さんも、{player}さんのこと、「話が早くて助かる」って言ってたよ。来週、三人で電話して、ちゃんと紹介するね。
+    source: authored
+    hints:
+      ja: 小林さんは、{player}さんと話すと、すぐわかってもらえるので、うれしいそうです。来週、三人で電話をします。
+      note: 「話が早い」＝説明がすぐ伝わって、時間がかからない。「助かる」＝手伝ってもらったようで、ありがたい。「紹介する」＝知らない人どうしを、会わせて、名前などを伝える。
+      en: You'll be fine. Kobayashi-san said it too, that you "get things straight away, which is a big help". Next week the three of us will have a call, and I'll introduce you properly.
+    teach: { words: [紹介] }
+    next: tanaka_iikake
+
+  tanaka_iikake:
+    type: line
+    speaker: tanaka
+    text: ……ねえ、{player}さん。私ね、横浜に行ったら……。ううん、やっぱり、なんでもない。
+    source: authored
+    hints:
+      ja: 田中先輩は、何か話そうとしましたが、最後まで言いませんでした。
+      note: 「やっぱり」＝考えて、前と同じ気持ちに戻る時に言う。「なんでもない」＝言うほどのことではない、と話をやめる言葉。
+      en: ...Hey, you know, when I go to Yokohama, I... No, never mind. It's nothing.
+    next: stop
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  stop:
+    type: choice
+    text: 先輩は、何か言いかけて、やめた。どうしよう？
+    source: authored
+    hints:
+      ja: 田中先輩は、言おうとして、途中でやめました。先輩の気持ちを考えて、話しましょう。
+      note: 「言いかける」＝言い始めて、途中でやめる（ます形の語幹＋かける）。「続き」＝そのあとの部分。
+      en: Senpai started to say something and stopped. What should I do?
+    teach: { words: [言いかける], grammar: [g-kakeru] }
+    options:
+      - text: じゃあ、四番の続き、教えてもらえますか？
+        en: Then could you show me the rest of section four?
+        next: tanaka_smile
+      - text: 何かあったら、いつでも言ってくださいね。
+        en: If there's ever anything, just tell me any time.
+        next: tanaka_smile
+      - text: え、何ですか？ 最後まで言ってくださいよ。
+        en: Huh, what is it? Go on, finish what you were saying.
+        next: stop_again
+        etiquette:
+          ja: 何か言いかけてやめた時は、今は話したくないのかもしれません。最後まで言うように強く聞くと、相手を困らせてしまうことがあります。相手が話したくなるまで待つほうが、いいことが多いです。
+          en: When someone starts to say something and stops, they may not want to say it right now. Pressing them to finish can put them on the spot; it is often kinder to wait until they want to tell you.
+
+  # After the slip: only the two remaining options.
+  stop_again:
+    type: choice
+    text: ……先輩が、困った顔で笑っている。聞かないほうがよかったかな。
+    source: authored
+    hints:
+      ja: 田中先輩は、言いたくないようです。あやまって、ほかの話をするか、やさしい言葉をかけましょう。
+      note: 「困った顔」＝どうしたらいいかわからない時の顔。「〜ほうがよかった」＝そうしたら、もっとよかった。
+      en: ...Senpai is smiling, looking awkward. Maybe I shouldn't have asked.
+    options:
+      - text: すみません。じゃあ、四番の続き、教えてもらえますか？
+        en: Sorry. Then could you show me the rest of section four?
+        next: tanaka_smile
+      - text: すみません。何かあったら、いつでも言ってくださいね。
+        en: Sorry. If there's ever anything, just tell me any time.
+        next: tanaka_smile
+
+  tanaka_smile:
+    type: line
+    speaker: tanaka
+    text: ……ありがとう。この仕組み、私が一から作ったでしょう？ 手を離すのが、ちょっとさびしいなって思っただけ。
+    source: authored
+    hints:
+      ja: 田中先輩は、自分で最初から作ったシステムを人に渡すのが、少しさびしいそうです。
+      note: 「仕組み」＝物がどう動くかの作り。ここではシステム。「一から」＝何もないところから、最初から。「手を離す」＝持っていた物や仕事を、自分から放す。
+      en: ...Thanks. I built this system from scratch, you know? I was just thinking it's a bit sad to let go of it.
+    teach: { words: [仕組み] }
+    next: suzuki_q
+
+  # 鈴木さん comes over with his notebook. The target: 私に聞いてください／私が担当することになりました (ことになる review),
+  # with 四月からは、 or 大丈夫です。 in front. 田中さんに聞いて (she did say "contact me any time") is natural too and
+  # branches to tanaka_ask_me. Casual 私に聞いて (to a junior) is in too. A bare 私 or はい is in no list.
+  suzuki_q:
+    type: input
+    speaker: suzuki
+    text: あの、すみません……。田中さんが横浜に行ったら、サーバーのことは、だれに聞けばいいですか？
+    source: authored
+    hints:
+      ja: 四月から、サーバーのことは{player}さんの仕事になりました。「私に聞いてください」と答えましょう。
+      note: 「〜ことになりました」＝そう決まりました。「担当する」＝その仕事を受け持つ。後輩にも、会社ではです・ます形で話します。
+      en: Um, excuse me... Once Tanaka-san goes to Yokohama, who should I ask about the servers?
+    accept:
+      - prefix: ['', 四月からは、, 四月から、, これからは、, 四月からは私が担当するので、, 私が担当することになったので、, 大丈夫です。, 大丈夫です。四月からは、]
+        core: [私に聞いてください, 私に聞いてくださいね, 私に聞いて大丈夫です, 私に聞けば大丈夫です, 私に聞いて]
+      - prefix: ['', 四月からは、, 四月から、, これからは、, 大丈夫です。, 大丈夫です。四月からは、]
+        core: [私が担当することになりました, 私が担当します, 私が引き継ぐことになりました, 私が引き継ぎます, 私が担当になります, 私です]
+    next: suzuki_relief
+    branches:
+      - accept:
+          - prefix: ['', 横浜の]
+            core: [田中さんに聞いてください, 田中さんにメールしてください, 田中さんに連絡してください]
+        next: tanaka_ask_me
+
+  suzuki_relief:
+    type: line
+    speaker: suzuki
+    text: よかった……。{player}さんが担当なら、安心です。
+    source: authored
+    hints:
+      ja: 鈴木さんは、{player}さんがサーバーの仕事をするので、ほっとしています。
+      note: 「安心」＝心配がなくなって、落ち着いた気持ち。「〜なら」＝そういうことなら。
+      en: What a relief... If you're in charge, I'm not worried.
+    teach: { words: [安心] }
+    next: tanaka_kake2
+
+  tanaka_ask_me:
+    type: line
+    speaker: tanaka
+    text: もちろん、横浜からでも、いつでも連絡していいよ。でも、まずは{player}さんに聞いてね。四月からは、{player}さんが担当することになったから。
+    source: authored
+    hints:
+      ja: 田中先輩に連絡してもいいです。でも、四月からは、最初に{player}さんに聞いてください。
+      note: 「〜からでも」＝そこにいても。「まずは」＝最初に。「〜ことになった」＝そう決まった。
+      en: Of course, you can contact me any time, even in Yokohama. But ask her first. From April, she's the one in charge.
+    variants:
+      - when: { player: male }
+        hints:
+          ja: 田中先輩に連絡してもいいです。でも、四月からは、最初に{player}さんに聞いてください。
+          note: 「〜からでも」＝そこにいても。「まずは」＝最初に。「〜ことになった」＝そう決まった。
+          en: Of course, you can contact me any time, even in Yokohama. But ask him first. From April, he's the one in charge.
+    teach: { grammar: [g-koto-ni-natte-iru] }
+    next: tanaka_kake2
+
+  tanaka_kake2:
+    type: line
+    speaker: tanaka
+    text: じゃあ、鈴木さんも一緒に、マニュアルの続きを書こうか。書きかけのままじゃ、横浜に行けないからね。
+    source: authored
+    hints:
+      ja: 鈴木さんもいっしょに、マニュアルの残りを書きます。途中のままでは、田中先輩は横浜に行けません。
+      note: 「書きかけのまま」＝書き終わっていない状態で。「〜じゃ」＝「〜では」の話し言葉。
+      en: Right, let's write the rest of the manual, Suzuki-san too. I can't go off to Yokohama leaving it half-written.
+    teach: { grammar: [g-kakeru] }
+    next: close
+
+  close:
+    type: line
+    text: 夕方まで、三人でマニュアルを読んだ。四番の「障害の時の連絡先」は、やっと最後まで書けた。明日は、いよいよ納品だ。
+    source: authored
+    hints:
+      ja: 三人で、夕方までマニュアルを読みました。四番は、最後まで書き終わりました。あしたは納品です。
+      note: 「やっと」＝長い時間がかかって、とうとう。「書けた」＝「書く」の可能形の過去。
+      en: The three of us went through the manual until the evening. Section four, "contacts in case of a failure", was finally written to the end. Tomorrow is the delivery at last.
+    next: done
+
+  done:
+    type: end
