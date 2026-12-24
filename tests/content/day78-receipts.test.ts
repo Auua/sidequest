@@ -108,7 +108,7 @@ describe('day78-receipts playthrough', () => {
     expect(7400 + 26400 + 4200).toBe(38000)
     expect(text(fm, 'total')).toContain('三万八千円')
     expect(text(fm, 'sato_lose')).toContain('なくすこともある')
-    expect(text(fm, 'sato_tips')).toContain('入っていないこともある')
+    expect(text(fm, 'sato_tips')).toContain('混ざっていることもある')
     expect(text(fm, 'memo')).toContain('通うこともあった')
     expect(text(fm, 'notice')).toContain('五年間')
     expect(text(fm, 'plan')).toContain('木曜日の昼休み')
