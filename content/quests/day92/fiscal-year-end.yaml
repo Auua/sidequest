@@ -1,0 +1,448 @@
+# Day 92, 昼 at the office (Monday 1 March 2027; all profiles; C T). Story ruling 1: 年度末. 部長 mails the team the
+#   deadlines before 31 March (the 請求書 for the 26 Feb 納品, the April 予定表, the 年度末報告書 for 大川商事); the
+#   three-way call with 小林さん (the carry-over from day 88: 田中先輩 introduces the player as the contact from April);
+#   while 田中先輩 is at 総務 handing in her transfer papers, 中村さん secretly passes round the 寄せ書き (部長's idea, day 87)
+#   in a folder and the player writes her line.
+# Canon before today: day 29 (青葉システム); day 82 (田中先輩 to the 横浜支社 from 1 April; promised ramen when she visits);
+#   day 85 (the 送別会 Fri 5 Mar, 中村さん helps the 幹事); day 87 (部長 suggested a 寄せ書き; 田中先輩 pretends not to know
+#   what they are plotting); day 88 (from April the player is 大川商事's 窓口; a three-way call "next week"); day 89 (the
+#   納品 Fri 26 Feb went off without a hitch). 小林さん is a man (character `client`); 鈴木さん calls her 田中さん.
+# Flow: open (三月一日; 年度末) → mail (document: the deadlines) → tanaka_busy → deadline_q (typed: 請求書です／三月十日です)
+#   → buchou_seikyu (納品に対する請求書) → tanaka_call → call_open → tanaka_intro (to an outsider: {player} without さん)
+#   → intro_q (typed: 四月から担当させていただきます。よろしくお願いいたします) → kobayashi_ok → tokoroga (ところが) →
+#   kobayashi_memory (急なお願いに対しても) → tanaka_thanks → kobayashi_bye → tanaka_soumu → nakamura_folder → card
+#   (document: the 色紙) → where (choice; etiquette slip: writing big in the middle → where_again with the two others) →
+#   what (choice, both fine) → nakamura_done → tanaka_back → cover (choice, both fine) → tanaka_pretend → close → done.
+# Grammar (coverage map, day 92; review points):
+#   Review g-ni-taishite (vault "～に対して (kohtaan, vastakohtana)"): buchou_seikyu (納品に対する請求書),
+#     kobayashi_memory (急なお願いに対しても).
+#   Review g-tokoroga (vault "ところが (mutta yllattaen)"): tokoroga (十分ぐらいで終わるはずだった。ところが、…).
+# Registers: 部長 plain and kind; 田中先輩 casual to the player, business keigo to 小林さん (青葉システムの田中でございます;
+#   the player named without さん to an outsider); 小林さん business keigo; 中村さん casual, whispering; the player です／ます.
+# Etiquette point: on a 寄せ書き the middle is usually kept for the person's name, and everyone leaves room for the
+#   others; writing big across the centre can crowd them out (hedged).
+# Reads: none. Flags set: none.
+# New canon: the 年度末 deadlines (部長's mail): 大川商事への請求書 三月十日（水）, 四月の予定表 三月十九日（金）,
+#   大川商事への年度末報告書 三月二十六日（金）; 年度末 is 三月三十一日（水）. The player and 田中先輩 write the 年度末報告書
+#   together (from April it is hers). The call: 二時, the meeting room, on speaker from 田中先輩's laptop, about ten minutes
+#   planned; 小林さん has worked with 田中先輩 for years and thanked her; he looks forward to the 年度末報告書. 田中先輩 went
+#   to 総務 with her transfer papers (異動の書類). The 寄せ書き: a 色紙 in a blue folder; 「田中さんへ」 in the middle;
+#   lines already there from 部長 (横浜でも、田中さんらしく), 鈴木さん (教えていただいたことは、忘れません) and 中村さん
+#   (ランチ、また行こうね); the player's line is thanks or the ramen promise (not tracked); everyone else writes by
+#   Thursday (中村さん keeps the folder in her drawer). 田中先輩 saw them whispering and said she'd pretend not to have seen.
+id: day92-fiscal-year-end
+title: 昼・年度末と寄せ書き
+review: unreviewed
+start: open
+readings:
+  田中: たなか
+  鈴木: すずき
+  中村: なかむら
+  小林: こばやし
+  山本: やまもと
+  大川商事: おおかわしょうじ
+  青葉: あおば
+  三月一日: さんがつついたち
+  三月十日: さんがつとおか
+  三月十九日: さんがつじゅうくにち
+  三月二十六日: さんがつにじゅうろくにち
+  三月三十一日: さんがつさんじゅういちにち
+  二月二十六日: にがつにじゅうろくにち
+  十日: とおか
+  年度末: ねんどまつ
+  請求書: せいきゅうしょ
+  予定表: よていひょう
+  報告書: ほうこくしょ
+  締め切り: しめきり
+  納品: のうひん
+  四月: しがつ
+  二時: にじ
+  十分: じゅっぷん
+  三人: さんにん
+  寄せ書き: よせがき
+  色紙: しきし        # read いろがみ (origami paper) otherwise
+  総務: そうむ
+  書類: しょるい
+  異動: いどう
+  横浜: よこはま
+  会議室: かいぎしつ
+  何年: なんねん
+  一言: ひとこと
+  木曜日: もくようび
+  水: すい   # （水）（金）: weekday abbreviations in the mail (水 and 金 occur nowhere else here)
+  金: きん
+  何て: なんて
+  何でも: なんでも
+  端: はし
+  二人: ふたり
+  うるっと: うるっと   # merged: kuromoji splits it into うる (得る) + っと
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  年度末: 2012740
+  締め切り: { id: 1594590, sense: 1 }
+  請求書: { id: 1381330, sense: 1 }
+  予定表: 1639030
+  報告書: 1515690
+  色紙: 1357760                        # しきし: square card for autographs and messages (not いろがみ)
+  寄せ書き: 1778260
+  内緒: { id: 1458510, sense: 1 }
+  真ん中: 1604350
+  うるっと: { id: 2868923, sense: 1 }
+nodes:
+  open:
+    type: line
+    text: 三月一日、月曜日。今日から三月だ。年度末の三月は、一年でいちばん忙しい月だ。昼休みのあと、山本部長から全員にメールが来た。
+    source: authored
+    hints:
+      ja: 今日から三月です。日本の会社は三月で一年が終わるので、とても忙しいです。部長から、みんなにメールが来ました。
+      note: 「年度末」＝会社や学校の一年（年度）の終わり。日本では三月三十一日が多い。「全員」＝みんな、一人も残らず。
+      en: Monday, the first of March. It's March from today. March, the end of the fiscal year, is the busiest month of the year. After the lunch break, Department Head Yamamoto sent a mail to everyone.
+    teach: { words: [年度末] }
+    next: mail
+
+  mail:
+    type: line
+    style: document
+    text: |-
+      件名：年度末までの締め切りについて
+      ・大川商事への請求書　三月十日（水）まで
+      ・四月の予定表　三月十九日（金）まで
+      ・大川商事への年度末報告書　三月二十六日（金）まで
+      三月三十一日（水）が年度末です。よろしくお願いします。山本
+    source: authored
+    hints:
+      ja: 三月の終わりまでに、三つの仕事を終わらせます。いちばん早いのは三月十日の請求書です。
+      note: 「締め切り」＝いつまでに終わらせるか、という最後の日。「請求書」＝お金を払ってください、とお客さんに出す書類。「予定表」＝予定を書いた表。「報告書」＝したことをまとめて伝える書類。
+      en: "Subject: Deadlines before the end of the fiscal year / Invoice to Okawa Shoji: by Wed 10 March / April schedule: by Fri 19 March / Year-end report to Okawa Shoji: by Fri 26 March / The fiscal year ends on Wed 31 March. Thank you. Yamamoto"
+    teach: { words: [締め切り, 請求書, 予定表, 報告書] }
+    next: tanaka_busy
+
+  tanaka_busy:
+    type: line
+    speaker: tanaka
+    text: 年度末は、毎年こうなの。報告書は、四月から{player}さんが書くことになるから、今年は一緒に書こうね。
+    source: authored
+    hints:
+      ja: 三月は、毎年忙しいです。大川商事への報告書は、来年から{player}さんの仕事になるので、今年は田中先輩といっしょに書きます。
+      note: 「こうなの」＝こんなふうになる（話し言葉）。「〜ことになる」＝自分だけで決めたのではなく、そう決まる。
+      en: The fiscal year-end is like this every year. From April you'll be the one writing the report, so let's write it together this year.
+    next: deadline_q
+
+  # The mail is on screen, so the first deadline is shown: the invoice, 三月十日. Naming it by the document (請求書です),
+  # by the date (三月十日です) or both is right; 予定表 and 報告書 are later and in no list. A bare はい is ambiguous.
+  deadline_q:
+    type: input
+    speaker: yamamoto
+    text: みんな、メールは見たかな。いちばん早い締め切りは、何だった？
+    source: authored
+    hints:
+      ja: メールを見ましょう。いちばん早い日は、三月十日です。その日までの仕事は何でしょう。
+      note: 「いちばん早い」＝ほかのどれより前。書類の名前でも、日にちでも答えられます（請求書です／三月十日です）。
+      en: Has everyone seen the mail? What was the earliest deadline?
+    accept:
+      - prefix: ['', 大川商事への, 大川商事の, 三月十日までの, 十日までの, 三月十日の, 十日の]
+        core: [請求書です, 請求書]
+      - prefix: ['', 請求書です。, 請求書で、, 請求書の締め切りは、, 請求書は、]
+        core: [三月十日です, 三月十日の水曜日です, 十日です, 十日の水曜日です, 三月十日までです, 十日までです, 三月十日まで, 十日まで, 水曜日です, 今度の水曜日です]
+      - prefix: ['', 三月十日までに、, 十日までに、]
+        core: [請求書を出すことです, 大川商事に請求書を出すことです]
+    next: buchou_seikyu
+
+  buchou_seikyu:
+    type: line
+    speaker: yamamoto
+    text: そう。先週の納品に対する請求書だからね。少し早いけど、頼むよ。
+    source: authored
+    hints:
+      ja: 請求書は、二月二十六日に大川商事に渡したシステムのお金のためのものです。早めにお願いします、と言っています。
+      note: 「Nに対するN」＝「Nに対して」が名詞の前に来た形。ここでは、何のための請求書か（納品の分）を言っています。「頼む」＝お願いする。
+      en: That's right. It's the invoice for last week's delivery. It's a little early, but I'm counting on you.
+    teach: { words: [納品], grammar: [g-ni-taishite] }
+    next: tanaka_call
+
+  tanaka_call:
+    type: line
+    speaker: tanaka
+    text: それから、二時から小林さんと三人で電話するよ。先週言ったでしょう？ 四月からの担当として、ちゃんと紹介するね。
+    source: authored
+    hints:
+      ja: 二時に、田中先輩と{player}さんと小林さんの三人で電話をします。田中先輩が、四月からの係として{player}さんを紹介します。
+      note: 「担当」＝その仕事を受け持つ人。「〜として」＝〜の立場で。「紹介する」＝知らない人どうしに、名前などを伝える。
+      en: And from two o'clock the three of us, with Kobayashi-san, are having a call. I told you last week, remember? I'll introduce you properly as the person in charge from April.
+    teach: { words: [担当] }
+    next: call_open
+
+  call_open:
+    type: line
+    text: 二時。会議室で、先輩のパソコンから小林さんに電話をかけた。スピーカーにして、三人で話す。
+    source: authored
+    hints:
+      ja: 二時になりました。会議室で、田中先輩のパソコンを使って電話をしました。みんなに聞こえるようにしています。
+      note: 「スピーカーにする」＝電話の声を、まわりの人にも聞こえるようにする。「会議室」＝会議をする部屋。
+      en: Two o'clock. In the meeting room, we called Kobayashi-san from Senpai's laptop. We put it on speaker so the three of us can talk.
+    next: tanaka_intro
+
+  tanaka_intro:
+    type: line
+    speaker: tanaka
+    text: いつもお世話になっております。青葉システムの田中でございます。今日は、四月から御社を担当いたします、{player}も一緒です。
+    source: authored
+    hints:
+      ja: 田中先輩は、会社の外の人に話しているので、{player}さんの名前に「さん」をつけていません。
+      note: 「御社」＝相手の会社を、話す時に言うていねいな言い方。会社の外の人には、自分の会社の人の名前に「さん」をつけない。「〜でございます」＝「〜です」のとてもていねいな言い方。
+      en: Thank you as always for your business. This is Tanaka from Aoba System. Today I'm joined by my colleague, who will be in charge of your company from April.
+    teach: { words: [御社] }
+    next: intro_q
+
+  # The target: 四月から担当させていただきます。よろしくお願いいたします (and its family: 担当いたします, 担当する
+  # ことになりました, a bare よろしくお願いいたします). 田中先輩 has just said her name, so the answers do not repeat it
+  # ({player} cannot be in accept; the hints say the name is not needed). A bare はい skips the greeting and is rejected.
+  intro_q:
+    type: input
+    speaker: client
+    text: ああ、{player}さん。いつもお世話になっております。四月からは、{player}さんがご担当なんですね。
+    source: authored
+    hints:
+      ja: 名前は、田中先輩がもう言いました。四月から担当すること、そして「よろしくお願いいたします」と言いましょう。
+      note: 「担当させていただきます」＝「担当します」のていねいな言い方（謙譲）。「担当いたします」でも言えます。お客さんには「よろしくお願いいたします」。
+      en: Ah, it's you. Thank you as always. So you'll be in charge of our account from April.
+    accept:
+      - prefix: ['', はい、, はい。, こちらこそ、, こちらこそ、いつもお世話になっております。, いつもお世話になっております。, はい。いつもお世話になっております。]
+        core:
+          - 四月から担当させていただきます。よろしくお願いいたします
+          - 四月から担当させていただきます。どうぞよろしくお願いいたします
+          - 四月から担当させていただきます。よろしくお願いします
+          - 四月から担当させていただきます
+          - 担当させていただきます。よろしくお願いいたします
+          - 担当させていただきます
+          - 四月から担当いたします。よろしくお願いいたします
+          - 四月から担当いたします。どうぞよろしくお願いいたします
+          - 四月から担当いたします
+          - 担当いたします。よろしくお願いいたします
+          - 四月から担当することになりました。よろしくお願いいたします
+          - 四月から担当することになりました。どうぞよろしくお願いいたします
+          - 担当することになりました。よろしくお願いいたします
+          - 四月からよろしくお願いいたします
+          - よろしくお願いいたします
+          - どうぞよろしくお願いいたします
+          - よろしくお願いします
+    next: kobayashi_ok
+
+  kobayashi_ok:
+    type: line
+    speaker: client
+    text: こちらこそ、よろしくお願いいたします。{player}さんなら、安心です。
+    source: authored
+    hints:
+      ja: 小林さんは、{player}さんが担当になるので、心配していません。
+      note: 「こちらこそ」＝自分のほうこそ（同じ気持ちを返す言葉）。「安心」＝心配がない気持ち。
+      en: Likewise, I look forward to working with you. With you in charge, I'm not worried.
+    next: tokoroga
+
+  tokoroga:
+    type: line
+    text: 電話は、十分ぐらいで終わるはずだった。ところが、小林さんは、田中先輩との思い出を話し始めた。
+    source: authored
+    hints:
+      ja: 短い電話のつもりでした。でも、思っていたのとちがって、小林さんは田中先輩との昔の話を始めました。
+      note: 「ところが」＝思っていたことと、ちがうことが起きた時に使う。「〜はずだった」＝そうなると思っていた（でも、ならなかった）。「思い出」＝前にあったことで、心に残っていること。
+      en: The call was supposed to be over in about ten minutes. But then Kobayashi-san started talking about his memories of Tanaka-senpai.
+    teach: { words: [思い出], grammar: [g-tokoroga] }
+    next: kobayashi_memory
+
+  kobayashi_memory:
+    type: line
+    speaker: client
+    text: 田中さんには、何年も本当にお世話になりました。急なお願いに対しても、いつも丁寧に答えてくださって。横浜でも、どうかお元気で。
+    source: authored
+    hints:
+      ja: 小林さんは、長い間ありがとう、と言っています。急にお願いしても、田中先輩はいつもていねいに答えてくれました。
+      note: 「Nに対して」＝気持ちや行動が向かう相手・もの（急なお願い→それに答える）。「丁寧に」＝気をつけて、きちんと。「どうか」＝心から願う時の言葉。
+      en: Tanaka-san, you've really looked after us for years. Even to sudden requests, you always answered so carefully. Please take good care of yourself in Yokohama.
+    teach: { words: [丁寧], grammar: [g-ni-taishite] }
+    next: tanaka_thanks
+
+  tanaka_thanks:
+    type: line
+    speaker: tanaka
+    text: こちらこそ、ありがとうございました。……すみません、ちょっと、うるっときてしまいました。
+    source: authored
+    hints:
+      ja: 田中先輩も、お礼を言いました。そして、少し涙が出そうになったと言っています。
+      note: 「うるっとくる」＝少し涙が出そうになる（話し言葉）。「〜てしまいました」＝そうなるつもりはなかったのに、なった。
+      en: Thank you too, for everything. ...I'm sorry, I got a little teary there.
+    teach: { words: [うるっと] }
+    next: kobayashi_bye
+
+  kobayashi_bye:
+    type: line
+    speaker: client
+    text: では、年度末の報告書、お待ちしております。失礼いたします。
+    source: authored
+    hints:
+      ja: 小林さんは、報告書を待っていると言って、電話を終わりました。
+      note: 「お待ちしております」＝「待っています」の謙譲語。「失礼いたします」＝電話やメールの終わりのあいさつ。
+      en: Well then, we'll be looking forward to the year-end report. Goodbye.
+    next: tanaka_soumu
+
+  tanaka_soumu:
+    type: line
+    speaker: tanaka
+    text: 小林さん、ああいう優しい人なの。四月からも、よろしくね。……さてと、総務に異動の書類を出してくるね。
+    source: authored
+    hints:
+      ja: 田中先輩は、小林さんは優しい人だと言いました。それから、異動のための書類を総務に持っていきます。
+      note: 「総務」＝会社の中の仕事（書類、建物、行事など）をまとめてする部署。「異動」＝会社の中で、仕事や働く場所が変わること。「〜てくる」＝行って、また戻ってくる。
+      en: That's Kobayashi-san, a kind man. Keep it up with him from April too. ...Right, I'm off to hand in my transfer papers at General Affairs.
+    teach: { words: [総務, 異動, 書類] }
+    next: nakamura_folder
+
+  nakamura_folder:
+    type: line
+    speaker: nakamura
+    text: （小声で）今のうちに。これ、部長が言ってた寄せ書き。田中さんには、絶対に内緒ね。
+    source: authored
+    hints:
+      ja: 中村さんが小さい声で話しています。田中先輩がいない間に、みんなのメッセージを書くカードを渡してくれました。田中先輩には言いません。
+      note: 「今のうちに」＝今、できる間に。「寄せ書き」＝一枚の紙に、何人もがメッセージを書いたもの。「内緒」＝ほかの人に言わないこと、秘密。
+      en: (Whispering) While we can. This is the message card the department head mentioned. Not a word to Tanaka-san, okay?
+    teach: { words: [寄せ書き, 内緒] }
+    next: card
+
+  card:
+    type: line
+    style: document
+    text: |-
+      青いファイルの中に、色紙が一枚。真ん中に「田中さんへ」。
+      「横浜でも、田中さんらしく。山本」
+      「田中さんに教えていただいたことは、忘れません。鈴木」
+      「ランチ、また一緒に行こうね！　中村」
+    source: authored
+    hints:
+      ja: カードの真ん中に「田中さんへ」と書いてあります。部長と鈴木さんと中村さんが、もう書いています。
+      note: 「色紙」＝寄せ書きやサインに使う、四角いかたい紙。「真ん中」＝まんなか、中心。「〜らしく」＝その人らしいやり方で。
+      en: "In a blue folder, one square card. In the middle: 'To Tanaka-san'. / 'In Yokohama too, stay true to yourself. Yamamoto' / 'I'll never forget what you taught me. Suzuki' / 'Let's go for lunch again! Nakamura'"
+    teach: { words: [色紙, 真ん中] }
+    next: where
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  where:
+    type: choice
+    text: どこに書こうかな。まだ九人が書いていない。
+    source: authored
+    hints:
+      ja: カードには、まだたくさんの人が書きます。どこに書くか考えましょう。
+      note: 「空いている」＝まだ何もない、使われていない。「端」＝真ん中から遠い、外のほう。
+      en: Where should I write? Nine people still haven't written anything.
+    options:
+      - text: 鈴木さんの横の、空いている所に書こう。
+        en: I'll write in the free space next to Suzuki-san's.
+        next: what
+      - text: 端のほうに、小さめに書こう。
+        en: I'll write fairly small, near the edge.
+        next: what
+      - text: 真ん中の近くに、大きく書こう。
+        en: I'll write big, close to the middle.
+        next: where_again
+        etiquette:
+          ja: 寄せ書きの真ん中は、ふつう、もらう人の名前（「田中さんへ」）のための場所です。何人もが書くので、ほかの人の場所を残しておくことが大切だと考える人が多いです。
+          en: The middle of a message card is usually kept for the person's name ("To Tanaka-san"). Since many people write on it, most people take care to leave room for the others.
+
+  # After the slip: only the two remaining options.
+  where_again:
+    type: choice
+    speaker: nakamura
+    text: あ、待って。真ん中は「田中さんへ」の所だし、あと八人書くから、みんなの分も残しておいてね。
+    source: authored
+    hints:
+      ja: 中村さんは、真ん中は田中先輩の名前の場所で、ほかの人の場所も必要だと言っています。
+      note: 「残しておく」＝使わないで、あとのためにそのままにしておく。「〜の分」＝その人のための量や場所。
+      en: Oh, wait. The middle is where "To Tanaka-san" goes, and eight more people still have to write, so leave room for everyone.
+    teach: { words: [残す] }
+    options:
+      - text: すみません。じゃあ、鈴木さんの横の、空いている所に書きます。
+        en: Sorry. Then I'll write in the free space next to Suzuki-san's.
+        next: what
+      - text: すみません。じゃあ、端のほうに、小さめに書きます。
+        en: Sorry. Then I'll write fairly small, near the edge.
+        next: what
+
+  what:
+    type: choice
+    text: 何て書こう。田中先輩の顔を思い浮かべて、ペンを持った。
+    source: authored
+    hints:
+      ja: 田中先輩に、どんなメッセージを書くか選びましょう。どちらでも大丈夫です。
+      note: 「思い浮かべる」＝心の中で、その人の顔や様子を見る。「何て」＝「何と」の話し言葉。
+      en: What should I write? I picture Tanaka-senpai's face and pick up the pen.
+    options:
+      - text: 「いつも助けていただいて、本当にありがとうございました。横浜でもお元気で！」
+        en: "'Thank you so much for always helping me. Take care in Yokohama!'"
+        next: nakamura_done
+      - text: 「横浜に遊びに行ったら、また一緒にラーメンを食べましょう！」
+        en: "'When I come to visit Yokohama, let's have ramen together again!'"
+        next: nakamura_done
+
+  nakamura_done:
+    type: line
+    speaker: nakamura
+    text: いいね。木曜日までに、みんなに書いてもらうね。……あっ、田中さん、戻ってきた！
+    source: authored
+    hints:
+      ja: 中村さんは、ほかの人にも木曜日までに書いてもらうそうです。そこへ田中先輩が帰ってきました。
+      note: 「〜までに」＝その時より前に。「〜てもらう」＝ほかの人にしてもらう。「戻ってくる」＝出かけた所から帰ってくる。
+      en: Nice. I'll get everyone to write by Thursday. ...Oh! Tanaka-san's back!
+    next: tanaka_back
+
+  tanaka_back:
+    type: line
+    speaker: tanaka
+    text: ん？ 二人で、何をこそこそしてるの？
+    source: authored
+    hints:
+      ja: 田中先輩は、二人が小さい声で何か話しているのを見ました。
+      note: 「こそこそ」＝ほかの人に知られないように、かくれてする様子。
+      en: Hm? What are you two whispering about?
+    teach: { words: [こそこそ] }
+    next: cover
+
+  cover:
+    type: choice
+    text: ファイルを、そっと中村さんの引き出しに戻した。
+    source: authored
+    hints:
+      ja: カードは中村さんの机の引き出しに入れました。田中先輩に、ほかの話をしましょう。どちらでも大丈夫です。
+      note: 「そっと」＝音を立てないで、静かに。「引き出し」＝机の、引いて開ける入れ物。
+      en: I quietly put the folder back in Nakamura-san's drawer.
+    teach: { words: [引き出し] }
+    options:
+      - text: 年度末の締め切りの話です。忙しくなりそうですね。
+        en: We were talking about the year-end deadlines. Looks like it's going to get busy.
+        next: tanaka_pretend
+      - text: な、何でもないです！
+        en: N-nothing!
+        next: tanaka_pretend
+
+  tanaka_pretend:
+    type: line
+    speaker: tanaka
+    text: ふうん。……まあ、いいわ。何も見なかったことにしておくね。
+    source: authored
+    hints:
+      ja: 田中先輩は、何かあると気づいていますが、知らないふりをしてくれるそうです。
+      note: 「〜ことにしておく」＝本当はちがうけれど、そういうことにする。「ふうん」＝あまり信じていない時の返事。
+      en: Hmm. ...Well, fine. I'll pretend I didn't see anything.
+    next: close
+
+  close:
+    type: line
+    text: 年度末の締め切りに、送別会の準備。今年の三月は、いつもの年より、もっと忙しくなりそうだ。
+    source: authored
+    hints:
+      ja: 仕事の締め切りと、送別会の準備があります。今年の三月は、とても忙しくなりそうです。
+      note: 「準備」＝前もって、用意すること。「〜より」＝くらべる時に使う。「〜そうだ」＝見て、そう思う。
+      en: Year-end deadlines, and getting the farewell party ready. This March looks set to be even busier than usual.
+    next: done
+
+  done:
+    type: end
