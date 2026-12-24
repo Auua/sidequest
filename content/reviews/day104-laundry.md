@@ -13,3 +13,7 @@ No Gemini in Build 15: the controller does the language review and records it wi
 - Reads laundry_done (day41-laundry; true → owner_knows remembers January; unset → owner_new).
 - Pins: しまう 1305380/3 (put away), 残り 1304480, 干す 1603510/1, 正直 1377590/2 (honestly), 時間どおり 2103620 (merged); authored gloss 布団カバー. Readings: 十分 じっぷん, 方 かた, 布団カバー, 押し入れ, 卒業式, 一月, prices.
 - Warnings kept (commented): 布団カバー, 洗える, せる, ピーッ, 十枚, 七十分.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

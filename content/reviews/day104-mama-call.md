@@ -14,3 +14,7 @@ No Gemini in Build 15: the controller does the language review and records it wi
 - Pins: 式 1319060/3 (wedding ceremony), たたむ 1356780/1, 楽しみ 1207250/2, 切る 1384830/4; authored gloss ホテルさくら坂. Readings: 何て なんて, 何色 なにいろ, 日本 にほん, 笑 わら, 三連休, 四週間, names.
 - Canon assumed from parallel day 101 (ruling 4): card filled in at breakfast Wed 10 Mar and handed in at the post office after work; 母's LINE that day. New canon in docs/canon.md "Day 104 mama call".
 - Warnings kept (commented): ホテルさくら坂, 四週間, ハルト, せる, 会える.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

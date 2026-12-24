@@ -114,7 +114,7 @@ describe('day104-cafe-date playthrough', () => {
   it('canon: the new timetable, 田中先輩 moves today and starts in 横浜 on Monday, White Day tomorrow', () => {
     expect(lineOf('open').text.raw).toContain('ダイヤが変わった')
     expect(lineOf('h_moving').text.raw).toContain('横浜')
-    expect(lineOf('movers').text.raw).toContain('月曜日からは、横浜の支社')
+    expect(lineOf('movers').text.raw).toContain('四月からは、横浜の支社')
     expect(lineOf('h_remember').text.raw).toContain('明日はホワイトデー')
     expect(lineOf('h_hide').text.raw).toContain('別に、何も隠してない')
   })

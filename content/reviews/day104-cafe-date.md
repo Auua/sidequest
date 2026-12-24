@@ -13,3 +13,8 @@ No Gemini in Build 15: the controller does the language review and records it wi
 - Pins: ダイヤ 2855660/1 (railway schedule, not diamond), 空ける 1202450/9 (make time), 甘える 1213440/2 (お言葉に甘えて), お楽しみ 2453510/2; authored gloss 返却口 (JMdict has only the coin-return slot). Readings: 時刻表 and お楽しみ merged, 返却口, 引っ越し屋, 支社, 何て なんて, 笑 わら.
 - Canon used: day 13/48 (self-service cafe, menu), day 77 (期待してて), day 90 (担当 from April), rulings 1 and 6. Assumed from parallel quests: day 103 (中村さん cried at the 挨拶; her desk cleared; 部長's White Day sweets; the timetable poster). New canon in docs/canon.md "Day 104 cafe date (f-m)".
 - Warnings kept (commented): ハルト; 本当は (hints only).
+
+## Claude review (2026-12-24)
+
+- `movers`: 月曜日から → 四月から (canon day 82: 田中先輩 is at the 横浜支社 from 1 April); test and canon updated.
+Set `review: ai-checked`.
