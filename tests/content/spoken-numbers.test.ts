@@ -117,3 +117,28 @@ describe('merged numbers whose reading the rule does not produce stay unsplit', 
     expect(m('20ごう')).toBe(false)
   })
 })
+
+describe('mixed digit and 万 numbers', () => {
+  it('三万円 takes 3万円, ３万円 and 30000円, not 3円', async () => {
+    const m = await typed('三万円')
+    for (const y of ['三万円', '3万円', '３万円', '30000円', '3万えん', 'さんまんえん']) expect(m(y), y).toBe(true)
+    for (const n of ['3円', '30万円', '31万円', '3000円']) expect(m(n), n).toBe(false)
+  })
+
+  it('二万五千円 takes 2万5千円, 2万5000円 and 25000円', async () => {
+    const m = await typed('二万五千円')
+    for (const y of ['2万5千円', '２万５千円', '2万5000円', '25000円']) expect(m(y), y).toBe(true)
+    for (const n of ['2万5円', '2万円', '25千円']) expect(m(n), n).toBe(false)
+  })
+
+  it('combines with the rest of a sentence', async () => {
+    const m = await typed('三万円を包みます')
+    expect(m('3万円をつつみます')).toBe(true)
+  })
+
+  it('an accept written 3万円 does not take 310000円 or 31万円', async () => {
+    const m = await typed('3万円')
+    expect(m('3万円')).toBe(true)
+    for (const n of ['310000円', '31万円', '1万円']) expect(m(n), n).toBe(false)
+  })
+})

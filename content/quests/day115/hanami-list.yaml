@@ -1,0 +1,341 @@
+# Day 115, 昼 (lunch break) at the office (Wednesday 24 March 2027; all profiles; C). Story ruling 5: 中村さん (幹事)
+#   writes the shopping list for the team 花見 on Fri 2 Apr while eating (ながら review) and asks the player to help.
+#   The list (document): sheets, paper plates and cups, chopsticks, rubbish bags, snacks, drinks, wet wipes; food bought on
+#   the day; 会費 二千円 (高橋さん none). Ten people including 高橋さん. 中村さん to 鈴木さん: お酒あんまり飲めないでしょ？
+#   (でしょ target), so more tea and juice. Who buys the small things (choice, both fine: she buys them on the way home |
+#   one of them shops at the konbini while the other keeps the spot — 場所取りしながら). 部長 comes by: 高橋さんの歓迎会でも
+#   あるんだろ？ (だろ target); families are welcome (連れてきてもかまわないよ, review); the drinks are his 差し入れ. Taking
+#   it as a cue for the dearest beer is the slip. 鈴木さん: 田中先輩 answered this morning's photo. 中村さん adds the line.
+# Canon before today: day 100/109 (the 花見: Fri 2 Apr, 夜桜, 中央公園, 幹事 中村さん, 高橋さん's welcome too, 会費 about 二千円,
+#   高橋さん pays nothing, 中村さん brings extra rubbish bags, the spot from 三時 by 鈴木さん and the player, the others at
+#   六時半; 田中先輩's tip: ブルーシート, something warm to drink); day 109-rules (no fire, rubbish home); day 115-kaika (this
+#   morning's blossoms; 鈴木さん sent 田中先輩 a photo).
+# Flow: open (ながら) → nakamura_help → list (document) → nakamura_count → nakamura_suzuki (でしょ) → suzuki_drink →
+#   nakamura_small → small (choice, both fine) → nakamura_small_ok → buchou (だろ) → nakamura_yes → buchou_family
+#   (てもかまわない) → nakamura_kids → buchou_drinks (差し入れ) → thanks (choice; etiquette: the dearest beer → thanks_slip →
+#   thanks_again with the two others) → buchou_ok → nakamura_happy → suzuki_tanaka → close → done.
+# Grammar (coverage map, day 115; must-teach):
+#   g-desho-daro (new; vault "でしょ・だろ (puhekielinen varmistus)"): nakamura_suzuki (飲めないでしょ？), buchou (歓迎会でも
+#     あるんだろ？); both on lines every profile sees.
+#   Review g-temo-kamawanai: buchou_family (連れてきてもかまわないよ). Review g-nagara: open (食べながら), small option 2
+#     (場所取りしながら), close (飲みながら).
+# Registers: 中村さん casual and bubbly (鈴木くん); 鈴木さん polite; 部長 plain and kind (だろ, かまわないよ); the player
+#   polite-casual to 中村さん and 鈴木さん, polite to 部長.
+# Etiquette point: a boss's 差し入れ is a kindness; thank him first and don't treat it as a blank cheque (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 115 hanami list"): ten people including 高橋さん; the list; the team's ブルーシート (two,
+#   large) from the office 倉庫, carried by the spot-keepers; 部長 gives the drinks as a 差し入れ; families welcome;
+#   田中先輩's reply to the photo.
+id: day115-hanami-list
+title: 昼・お花見の買い物リスト
+review: ai-checked
+start: open
+readings:
+  鈴木: すずき
+  中村: なかむら
+  高橋: たかはし
+  田中: たなか
+  四月二日: しがつふつか
+  二日: ふつか
+  二千円: にせんえん
+  十人: じゅうにん
+  二枚: にまい
+  一杯: いっぱい
+  三時: さんじ
+  場所取り: ばしょとり
+  買い出し: かいだし
+  紙皿: かみざら
+  割りばし: わりばし
+  歓迎会: かんげいかい
+  会費: かいひ
+  差し入れ: さしいれ
+  手作り: てづくり
+  メモ帳: めもちょう
+  一番上: いちばんうえ
+  一番下: いちばんした
+  一人: ひとり
+  二人: ふたり
+  何でも: なんでも
+  何て: なんて
+  紙コップ: かみこっぷ
+  おつまみ: おつまみ
+  ほどほど: ほどほど
+senses:
+  会費: { gloss: "fee (for a party or meeting); membership fee" }   # as in day109
+  差し入れ: { id: 1789470, sense: 3 }   # 飲み物は差し入れ: "refreshments given to people at work or an event"
+  甘える: { id: 1213440, sense: 2 }      # お言葉に甘えて: "to take up (someone's kindness)"
+  真っ赤: { id: 1363250, sense: 1 }
+  多め: 1953410
+  倉庫: 1399120
+  おつまみ: 1694810
+  ほどほど: 1011680
+  紙コップ: 2800300
+  回す: { id: 1199350, sense: 4 }      # 会費を食べ物に回す: "to turn (to a new use)"
+  格好: { id: 1590480, sense: 2 }      # 暖かい格好: "appearance; style (of dress)"
+  細かい: { id: 1295530, sense: 1 }    # 細かいもの: "small (items)"
+  買い出し: { id: 1473670, sense: 1 }
+nodes:
+  open:
+    type: line
+    text: 昼休み。隣の席で、中村さんがおにぎりを食べながら、メモ帳に何か書いている。一番上に「お花見　買い物リスト」とある。
+    source: authored
+    hints:
+      ja: 中村さんは、昼ごはんを食べています。同時に、お花見で買う物のリストを書いています。
+      note: 「〜ながら」＝二つのことを同時にする。「メモ帳」＝メモを書くための小さいノート。
+      en: "Lunch break. At the next desk, Nakamura-san is writing something in a notepad while eating a rice ball. At the top it says 'Cherry-blossom party: shopping list'."
+    teach: { words: [メモ帳], grammar: [g-nagara] }
+    next: nakamura_help
+
+  nakamura_help:
+    type: line
+    speaker: nakamura
+    text: あ、{player}さん、ちょうどよかった。来週の金曜日の買い出しリスト、作ってるの。足りないもの、ないか見てくれる？
+    source: authored
+    hints:
+      ja: 中村さんは、お花見で買う物のリストを作っています。足りない物がないか、見てほしいと言っています。
+      note: 「買い出し」＝必要な物を、まとめて買いに行くこと。「足りない」＝少なくて、十分ではない。
+      en: Oh, perfect timing. I'm making the shopping list for next Friday. Can you check if anything's missing?
+    teach: { words: [買い出し, 足りる] }
+    next: list
+
+  list:
+    type: line
+    style: document
+    text: お花見（四月二日・中央公園）買い物リスト　ブルーシート（大）二枚…会社の倉庫　紙皿・紙コップ・割りばし　ゴミ袋（多め）　おつまみ・お菓子　飲み物（ビール・お茶・ジュース）　ウェットティッシュ　※おにぎり・サンドイッチは当日買う　会費：一人二千円（高橋さんはなし）
+    source: authored
+    hints:
+      ja: シートは会社にあります。お皿、コップ、はし、ゴミ袋、食べ物、飲み物を買います。おにぎりなどは、その日に買います。お金は一人二千円です。
+      note: 「倉庫」＝物をしまっておく部屋や建物。「割りばし」＝一回使って捨てる、木のはし。「多め」＝ふつうより少し多く。「おつまみ」＝お酒と一緒に食べる、軽い食べ物。
+      en: "Cherry-blossom party (2 April, Chuo Park) shopping list. Blue sheets (large) x2: office storeroom. Paper plates, paper cups, disposable chopsticks. Rubbish bags (plenty). Snacks and sweets. Drinks (beer, tea, juice). Wet wipes. Note: rice balls and sandwiches bought on the day. Fee: 2,000 yen each (none for Takahashi-san)."
+    teach: { words: [倉庫, 紙皿, 紙コップ, 割りばし, 多め, おつまみ] }
+    next: nakamura_count
+
+  nakamura_count:
+    type: line
+    speaker: nakamura
+    text: 参加は、高橋さんを入れて十人。紙皿とかは、少し余るくらい買っておくね。
+    source: authored
+    hints:
+      ja: お花見に来るのは、高橋さんも入れて十人です。お皿などは、少し多めに買います。
+      note: 「参加」＝会などに加わること。「Nを入れて」＝Nも数に入れて。「余る」＝使ったあと、残る。
+      en: Ten people are coming, counting Takahashi-san. I'll buy enough paper plates and things to have a few left over.
+    teach: { words: [参加, 余る] }
+    next: nakamura_suzuki
+
+  nakamura_suzuki:
+    type: line
+    speaker: nakamura
+    text: 飲み物は……。鈴木くん、お酒あんまり飲めないでしょ？ お茶とジュース、多めにしとくね。
+    source: authored
+    hints:
+      ja: 中村さんは、鈴木さんがお酒に弱いことを知っています。だから、お酒じゃない飲み物を多く買います。
+      note: 「〜でしょ？」＝「そうだよね？」と、相手も知っていることを確かめる、くだけた言い方。「しとく」＝「しておく」の話し言葉。
+      en: Drinks... Suzuki, you can't really drink, can you? I'll get plenty of tea and juice.
+    teach: { grammar: [g-desho-daro] }
+    next: suzuki_drink
+
+  suzuki_drink:
+    type: line
+    speaker: suzuki
+    text: はい……。ビール一杯で、顔が真っ赤になっちゃうんです。ありがとうございます。
+    source: authored
+    hints:
+      ja: 鈴木さんは、ビールを少し飲んだだけで、顔がとても赤くなります。
+      note: 「一杯」＝コップ一つ分。「真っ赤」＝とても赤い。「〜ちゃう」＝「〜てしまう」の話し言葉。
+      en: Yes... One glass of beer and my face goes bright red. Thank you.
+    teach: { words: [真っ赤] }
+    next: nakamura_small
+
+  nakamura_small:
+    type: line
+    speaker: nakamura
+    text: シートは、場所取りの二人に持っていってもらっていい？ あと、紙皿とかの細かいもの、だれが買うか決めなきゃ。
+    source: authored
+    hints:
+      ja: シートは、場所を取る二人が持っていきます。お皿などの小さい物を、だれが買うか、決めなければいけません。
+      note: 「細かい」＝小さい、こまごました。「決めなきゃ」＝「決めなければ（いけない）」の話し言葉。
+      en: Can the two of you keeping the spot take the sheets? And we need to decide who buys the small stuff, like the paper plates.
+    teach: { words: [細かい] }
+    next: small
+
+  small:
+    type: choice
+    text: どうしよう？
+    source: authored
+    hints:
+      ja: 小さい物を、いつ、だれが買うか、言いましょう。
+      note: 「百円ショップ」＝ほとんどの物が百円の店。
+      en: What shall I say?
+    options:
+      - text: 紙皿とかは、私が帰りに百円ショップで買ってきますね。
+        en: I'll pick up the paper plates and things at the hundred-yen shop on my way home.
+        next: nakamura_small_ok
+      - text: 当日、一人が場所取りしながら、もう一人が近くのコンビニで買えますよ。
+        en: On the day, one of us can keep the spot while the other shops at the konbini nearby.
+        next: nakamura_small_ok
+
+  nakamura_small_ok:
+    type: line
+    speaker: nakamura
+    text: 助かる！ じゃあ、そこは{player}さんにお願いね。ゴミ袋は、いつもどおり私が持っていくから。
+    source: authored
+    hints:
+      ja: 中村さんは、喜んでいます。小さい物はあなたが買います。ゴミ袋は中村さんが持ってきます。
+      note: 「助かる」＝手伝ってもらって、楽になる。「いつもどおり」＝いつもと同じように。
+      en: That's a big help! Then I'll leave that to you. I'll bring the rubbish bags as usual.
+    next: buchou
+
+  buchou:
+    type: line
+    speaker: yamamoto
+    text: お、花見の相談か。高橋さんの歓迎会でもあるんだろ？ 楽しみにしてるよ。
+    source: authored
+    hints:
+      ja: 部長が来ました。お花見は、高橋さんを迎える会でもありますね、と確かめています。
+      note: 「〜んだろ？」＝「〜んでしょう？」のくだけた言い方。上の人が下の人に使うことが多い。「Nでもある」＝Nという役目も持っている。
+      en: Oh, planning the cherry-blossom party? It's Takahashi-san's welcome party too, isn't it? I'm looking forward to it.
+    teach: { grammar: [g-desho-daro] }
+    next: nakamura_yes
+
+  nakamura_yes:
+    type: line
+    speaker: nakamura
+    text: はい！ 高橋さんは主役なので、会費はなしです。部長は、何か食べたいもの、ありますか？
+    source: authored
+    hints:
+      ja: 高橋さんはお金を払いません。中村さんは、部長に食べたい物を聞いています。
+      note: 「主役」＝会の中心になる人。
+      en: Yes! Takahashi-san's the guest of honour, so he doesn't pay. Is there anything you'd like to eat?
+    next: buchou_family
+
+  buchou_family:
+    type: line
+    speaker: yamamoto
+    text: 私は何でもいいよ。そうだ、家族を連れてきてもかまわないよ。毎年、子どもを連れてくる人もいるし、にぎやかなほうがいい。
+    source: authored
+    hints:
+      ja: 部長は、家族と一緒に来てもいいと言っています。毎年、子どもと来る人もいます。
+      note: 「〜てもかまわない」＝「〜てもいい」の、少し改まった言い方。「連れてくる」＝人と一緒に来る。
+      en: Anything's fine for me. Oh, and people are welcome to bring their families. Every year someone brings their kids, and the livelier the better.
+    teach: { words: [連れる], grammar: [g-temo-kamawanai] }
+    next: nakamura_kids
+
+  nakamura_kids:
+    type: line
+    speaker: nakamura
+    text: じゃあ、子ども用にジュースとお菓子、もう少し増やしますね。
+    source: authored
+    hints:
+      ja: 子どもが来るかもしれないので、ジュースとお菓子を多く買います。
+      note: 「〜用」＝〜のための。「増やす」＝数や量を多くする。
+      en: Then I'll add a bit more juice and sweets for the kids.
+    teach: { words: [増やす] }
+    next: buchou_drinks
+
+  buchou_drinks:
+    type: line
+    speaker: yamamoto
+    text: それなら、飲み物は私から差し入れするよ。みんなの会費は、食べ物のほうに回してくれ。
+    source: authored
+    hints:
+      ja: 部長が、飲み物を買ってくれると言っています。会費は食べ物に使ってください。
+      note: 「差し入れ」＝がんばっている人に、食べ物や飲み物を持っていくこと。「Nに回す」＝お金などを、Nのために使う。
+      en: In that case, I'll provide the drinks myself. Put everyone's fees towards the food.
+    teach: { words: [差し入れ, 回す] }
+    next: thanks
+
+  # The slip: taking 部長's offer as a cue for the dearest beer. thanks_again offers the other two.
+  thanks:
+    type: choice
+    text: 部長に、何て言おう？
+    source: authored
+    hints:
+      ja: 部長が飲み物を買ってくれます。まず、お礼を言いましょう。
+      note: 「お言葉に甘えて」＝相手の親切を、ありがたく受けるという言い方。
+      en: What shall I say to the department head?
+    options:
+      - text: ありがとうございます。では、お言葉に甘えて。
+        en: Thank you very much. Then we'll gladly accept.
+        next: buchou_ok
+      - text: えっ、いいんですか？ ありがとうございます！
+        en: Oh, are you sure? Thank you so much!
+        next: buchou_ok
+      - text: やった！ じゃあ、ビールは一番高いのにしましょう。
+        en: Yay! Then let's get the most expensive beer.
+        next: thanks_slip
+        etiquette:
+          ja: 上の人の差し入れは、好意です。まずお礼を言うのが自然で、すぐに高い物を選ぶと、遠慮がないと思われることがあります。
+          en: A boss's treat is a kindness. Thanking him first comes naturally; jumping straight to the dearest option can come across as presuming on it.
+
+  thanks_slip:
+    type: line
+    speaker: yamamoto
+    text: はは、ほどほどに頼むよ。高橋さんの好みも、まだわからないしな。
+    source: authored
+    hints:
+      ja: 部長は笑っていますが、高すぎる物は困るようです。
+      note: 「ほどほど」＝多すぎず、ちょうどいいくらい。「好み」＝好きなもの。
+      en: Ha, within reason, please. We don't even know what Takahashi-san likes yet.
+    teach: { words: [ほどほど, 好み] }
+    next: thanks_again
+
+  thanks_again:
+    type: choice
+    text: しまった。……ちゃんとお礼を言わなきゃ。
+    source: authored
+    hints:
+      ja: まだ、お礼を言っていません。お礼を言いましょう。
+      note: 「しまった」＝失敗に気づいた時の言い方。
+      en: Oops. ...I should thank him properly.
+    options:
+      - { text: すみません。ありがとうございます。では、お言葉に甘えて。, en: "Sorry. Thank you very much. Then we'll gladly accept.", next: buchou_ok }
+      - { text: すみません、調子に乗りました。ありがとうございます！, en: "Sorry, I got carried away. Thank you so much!", next: buchou_ok }
+
+  buchou_ok:
+    type: line
+    speaker: yamamoto
+    text: いいんだよ。場所取り、三時からだったな。二人とも、暖かい格好で行けよ。
+    source: authored
+    hints:
+      ja: 部長は、場所取りに行く二人に、暖かい服で行くように言っています。
+      note: 「格好」＝着ている服の様子。「〜だったな」＝前に聞いたことを、思い出して確かめる言い方。
+      en: Don't mention it. You're keeping the spot from three, weren't you? Both of you dress warmly.
+    teach: { words: [格好] }
+    next: nakamura_happy
+
+  nakamura_happy:
+    type: line
+    speaker: nakamura
+    text: 部長、太っ腹！ 飲み物の分、おつまみをちょっと豪華にできるね。
+    source: authored
+    hints:
+      ja: 中村さんは喜んでいます。飲み物のお金がいらないので、食べ物を少しいい物にできます。
+      note: 「太っ腹」＝お金のことで、気前がいい。「豪華」＝お金をかけて、立派な様子。
+      en: How generous of you! With the drinks covered, we can make the snacks a bit fancier.
+    teach: { words: [太っ腹, 豪華] }
+    next: suzuki_tanaka
+
+  suzuki_tanaka:
+    type: line
+    speaker: suzuki
+    text: あ、そういえば、今朝の桜の写真に、田中さんから返事が来ました。「きれい！ お花見の写真も待ってるね」って。
+    source: authored
+    hints:
+      ja: 朝、鈴木さんが送った桜の写真に、田中さんが返事をしました。お花見の写真も見たいそうです。
+      note: 「そういえば」＝話の途中で、何かを思い出した時の言い方。
+      en: Oh, that reminds me, Tanaka-san replied to this morning's cherry-blossom photo. 'Lovely! I'm waiting for the party photos too.'
+    next: close
+
+  close:
+    type: line
+    text: お茶を飲みながら、中村さんのリストの一番下に、書き足した。「飲み物…部長（差し入れ）」。お花見まで、あと九日だ。
+    source: authored
+    hints:
+      ja: お茶を飲んで、同時にリストに一行書きました。飲み物は部長が持ってきます。お花見は九日後です。
+      note: 「書き足す」＝あとから書いて加える。「あと〜日」＝その日まで、残りが〜日。
+      en: "Sipping my tea, I add a line at the bottom of Nakamura-san's list: 'Drinks: the department head (his treat).' Nine days to go until the party."
+    teach: { grammar: [g-nagara] }
+    next: done
+
+  done:
+    type: end
