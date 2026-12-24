@@ -59,7 +59,7 @@ describe('day70-sato-temiyage playthrough', () => {
       const r = new QuestRunner(quest, fresh())
       walk(r, ['bell', 'sato_hi'])
       r.choose(0)
-      walk(r, ['sato_look'])
+      walk(r, ['choco', 'sato_look'])
       r.choose(0)
       walk(r, ['sato_react', 'sato_kashira'])
       r.choose(0)
@@ -79,7 +79,7 @@ describe('day70-sato-temiyage playthrough', () => {
 
   it('the other options of the fine choices lead on the same way', () => {
     for (const [id, i, next] of [
-      ['thanks', 1, 'sato_look'],
+      ['thanks', 1, 'choco'],
       ['explain', 1, 'sato_react'],
       ['sweet', 1, 'sato_rules'],
       ['give', 1, 'sato_paper'],
@@ -124,7 +124,7 @@ describe('day70-sato-temiyage playthrough', () => {
     const r = new QuestRunner(other, fresh())
     walk(r, ['bell', 'sato_hi'])
     r.choose(0)
-    walk(r, ['sato_look'])
+    walk(r, ['choco', 'sato_look'])
     r.choose(0)
     walk(r, ['sato_react', 'sato_kashira'])
     r.choose(0)

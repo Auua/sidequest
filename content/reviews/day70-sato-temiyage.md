@@ -17,3 +17,4 @@ No Gemini in Build 10 (Anna): the controller does the language review and record
 ## Claude review (2026-12-24)
 
 Read in full; no changes. Set `review: ai-checked`.
+- Merge fix: new line node `choco` after `thanks`: she hands 佐藤さん the truffles made on day 69 (生チョコ keep ~3 days).
