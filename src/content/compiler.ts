@@ -1,7 +1,7 @@
 // Build-time only (node): YAML source → compiled JSON. Do not import from browser code.
 import type { IpadicFeatures, Tokenizer } from 'kuromoji'
 import { entryById, EVERYDAY_KANA_VERBS, FUNCTION_NOUNS, hasBorrowedKanji, KANA_VERB_ENTRIES, hasPos, hira, kanjiSpellings, lemmaReading, lookup, soleKanaEntry, type DictIndex, type LookupOptions } from '../lang/dict'
-import { isMergedNumber, normalizeAnswer, numberForms, withDigitNumerals } from '../lang/normalize'
+import { isMergedNumber, kanjiNumberRunEnd, normalizeAnswer, numberForms, withDigitNumerals } from '../lang/normalize'
 import { tokenize } from '../lang/tokenizer'
 import type {
   CompiledAnswer,
@@ -252,7 +252,19 @@ class TextCompiler {
     const segs: string[][] = []
     let multi = 0
     let beyondTwo = false
+    let runEnd = 0
     for (const [i, t] of tokens.entries()) {
+      if (i < runEnd) continue
+      // a kanji number (二十一, 十 + 一時間) is typed as a whole: its tokens' spellings never mix (10 + 1 is not 十一)
+      const end = kanjiNumberRunEnd(tokens, i)
+      if (end > i) {
+        runEnd = end
+        const run = tokens.slice(i, end)
+        const whole = [...new Set([normalizeAnswer(run.map((x) => x.surface).join('')), normalizeAnswer(run.map((x) => x.reading).join(''))])]
+        if (whole.length > 1) multi++
+        segs.push(whole)
+        continue
+      }
       const surface = normalizeAnswer(t.surface)
       const reading = normalizeAnswer(t.reading)
       const lemma = t.baseReading ?? lemmaReading(t.surface, t.reading, t.base)

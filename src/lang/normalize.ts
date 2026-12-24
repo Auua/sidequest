@@ -493,6 +493,22 @@ function mergeNumeralsIntoFusedTime(tokens: NumeralToken[], isNumeral: (t: Numer
 }
 
 /**
+ * Where a kanji-numeral number starting at token `i` ends (exclusive), or `i` when it is not one to treat as a unit: a
+ * run of two or more number tokens (二 十 一), or number tokens fused with what follows by a `readings:` merge (十 + 一時間).
+ * Spellings of the tokens inside such a run must not be mixed (十→10 with 一→1 would read 101).
+ */
+export function kanjiNumberRunEnd(tokens: NumeralToken[], i: number): number {
+  const isNumeral = (t: NumeralToken | undefined): boolean => t?.pos === '名詞' && t.posDetail === '数' && KANJI_NUMERALS.test(t.surface)
+  let j = i
+  while (isNumeral(tokens[j])) j++
+  if (j === i) return i
+  const next = tokens[j]
+  const fused = next !== undefined && /^[〇一二三四五六七八九十]/.test(next.surface) && (FUSED_KANJI_CLOCK.test(tokens.slice(i, j).map((t) => t.surface).join('') + next.surface) || FUSED_KANJI_DATE.test(tokens.slice(i, j).map((t) => t.surface).join('') + next.surface))
+  if (fused) return j + 1
+  return j - i >= 2 ? j : i
+}
+
+/**
  * The answer with each kanji-numeral number written in digits (二十枚 → 20枚), as `numberForms` parts built from its
  * tokens: only a run of number tokens (名詞・数: 二 十, 四 十 五) or a number fused with its counter (一番, or a
  * `readings:` merge such as 二十四日 にじゅうよっか) is converted, so words that merely contain a numeral (十分
