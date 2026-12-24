@@ -97,7 +97,7 @@ describe('day95-last-lunch playthrough', () => {
   })
 
   it('canon lines: two weeks after the party, the toast, 啓蟄, no speech mentioned', () => {
-    expect(lineText('tanaka_weeks')).toContain('二週間ぐらいはこっちにいる')
+    expect(lineText('tanaka_weeks')).toContain('来週の金曜日までは会社にいる')
     expect(lineText('tanaka_toast')).toContain('僭越ながら')
     expect(lineText('walk_back')).toContain('啓蟄')
     for (const n of Object.values(quest.nodes)) if (n?.type === 'line') expect(n.text.raw).not.toContain('スピーチ」')
