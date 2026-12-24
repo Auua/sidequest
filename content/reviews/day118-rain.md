@@ -12,3 +12,7 @@ No Gemini in Build 17: the controller does the language review and records it wi
 - Etiquette: gomi option 3 (taking the bag down now) → gomi_slip (山口さん) → gomi_again.
 - Typed: until_q (dates, 水曜日まで, 今月いっぱい…), why_q (ため／から reasons, or 資源ゴミの日じゃないから). Probe: 78/78 as expected.
 - Pins: 散る 1303490/1, 張り紙 1427820/2 (notice), 見込み 1604480/2 (forecast). The news text paraphrases agent B's day-118 news as the player reads it on her phone; check it agrees.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

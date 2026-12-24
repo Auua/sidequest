@@ -11,3 +11,7 @@ No Gemini in Build 17: the controller does the language review and records it wi
 - Etiquette: umbrella option 3 (carrying the dripping umbrella in) → umbrella_slip (店員) → umbrella_again.
 - No typed node. Partner +1 on the birthday reply.
 - Pins: 決まり 1609660/2, 迷う 1532710/2, さす 1291330/6 (umbrella), 無理 1530970/5; gloss for 傘袋.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

@@ -12,3 +12,7 @@ No Gemini in Build 17: the controller does the language review and records it wi
 - Typed: wedding_q (うん、行くよ／もちろん行きます／出席する…; asking おばあちゃんも行くの？ branches to the same reply). Probe: 41 answers, all as expected (行くよー is accepted, fine).
 - Why おばあちゃん (父's mother) attends 母's niece's wedding: explained in oba_wedding. The mine choice assumes day113-dress: she bought her outfit on Monday at the 駅ビル (agent C).
 - Pins: タブレット 1076410/2, 設定 1386060/2, 寝かせる 1359970/2, 映る, 押す, 迷う 1532710/2.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.
