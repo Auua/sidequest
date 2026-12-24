@@ -14,3 +14,7 @@ No Gemini in Build 15: the controller does the language review and records it wi
 - Typed: which_q (八時十分 forms → plan; 八時五分 → early_ok; 八時十五分 → late_hmm; both rejoin at plan). kuromoji makes 分の one token, so 八時十分の etc. are merged by readings: (the kana then reads じゅっぷんの); that loses the digit expansion before の, so digit spellings before の are listed as plain accepts.
 - Probe (real JMdict, /tmp/sidequest-e): 49 answers, all as intended (incl. 8時10分, ８時１０分の電車に乗ります, はちじじゅっぷんのでんしゃにのります; 八時十二分, 八時, 九時 rejected).
 - Pins/readings: ダイヤ 2855660 (railway schedule), 上り sense 2 (up-train), 改札 sense 2 (ticket gate), 一本 authored gloss, 時刻表 and 一本 merged, 八分 はっぷん.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

@@ -17,3 +17,8 @@ No Gemini in Build 15: the controller does the language review and records it wi
 - Typed: reply_q (こちらこそ／田中さん／今まで本当に … × お世話になりました／ありがとうございました, plus お疲れ様でした and 横浜でも頑張ってください／お元気で); carry_q (私が／僕が／下まで／タクシーまで … × お持ちします／お持ちいたします／持ちましょうか／運びます …, and 手伝いましょうか). Misses on purpose: お世話になります, こちらこそ alone, 俺が持ちます (to a senior at work).
 - Probe (real JMdict, /tmp/sidequest-e): 69 answers; 68 as intended, 俺が持ちます a miss on purpose.
 - Pins/readings: 甘える sense 2, 乗せる sense 3, 角 かど (sense 2, street corner), 曲がる sense 2, お世話 merged, 一人一箱 ひとり／ひとはこ, 二人 ふたり, 長い間 ながいあいだ.
+
+## Claude review (2026-12-24)
+
+- `gift_meishi`, `tanaka_bow`: 月曜日から → 四月から; canon day 82 has 田中先輩 at the 横浜支社 from 1 April (she moves on Sat 13 Mar and takes her remaining paid leave). Test and canon line updated.
+Set `review: ai-checked`.

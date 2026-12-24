@@ -149,7 +149,7 @@ describe('day103-last-day playthrough', () => {
     expect(lineOf('buchou_back').text.raw).toContain('約束のホワイトデー')
     expect(lineOf('suzuki_candy').text.raw).toContain('お返しはいらないって言われた')
     expect(lineOf('six').text.raw).toContain('六時')
-    expect(lineOf('tanaka_bow').text.raw).toContain('月曜日から横浜支社')
+    expect(lineOf('tanaka_bow').text.raw).toContain('四月から横浜支社')
     expect(lineOf('tanaka_bow').text.raw).toContain('お送りします')
     expect(lineOf('tanaka_kuse').text.raw).toContain('泣かないって言ってたくせに')
     expect(lineOf('nakamura_kuse').text.raw).toContain('赤いくせに')

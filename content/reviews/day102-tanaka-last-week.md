@@ -14,3 +14,7 @@ No Gemini in Build 15: the controller does the language review and records it wi
 - Etiquette: 「どうして今まで、だれも直さなかったんですか？」 (blame in her last week) → idea_slip → idea_again with the two next-step options.
 - No typed input (the row is C only); three choices are free (both fine).
 - Pins/readings: 一覧 sense 2 (list), 続き as the noun (readings base 続き; pinned 1894690), 再起動 merged and pinned 1292490, 二号機 merged with an authored gloss, 二人 ふたり, 一行 いちぎょう, 午前中 merged.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
