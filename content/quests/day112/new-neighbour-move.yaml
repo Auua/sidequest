@@ -1,0 +1,402 @@
+# Day 112, 夕方 at home (Sunday 21 March 2027, 春分の日), all profiles (C; story ruling 8). The university student in
+#   room 206 (the floor below, next to 山口さん) moves out: 石井くん, a fourth-year who has graduated and goes back to his
+#   hometown 長野 to work for a local company from April. A small truck at the entrance; 山口さん and the player say
+#   goodbye. Afterwards, みどり管理's notice on the entrance board: a new resident moves into 206 on Sat 3 April.
+# Canon before today: day 1 (グリーンハイツ room 305; 管理会社 みどり管理); day 3/8 (山口さん lives downstairs, right
+#   below the player; the day-8 quake at about 五時 on a December morning: the player went down to check on her); day 104
+#   (graduation season: a graduate at the coin laundry moving to 大阪 — a different young man); ruling 8 (山口さん stays;
+#   her own news is Month 4 day 114, not hinted here).
+# Flow: home (truck) → yama_hello (引っ越す) → who (choice, both fine) → yama_ano (ほら、あの子) → yama_info (卒業、長野) →
+#   yama_quake (あの時の地震) → remember (choice, both fine) → ishii_come → ishii_hello → greet (choice; etiquette: asking
+#   about his salary → greet_slip → greet_again) → ishii_sono (その話) → ishii_room (一人暮らし) → wish_q (typed: お元気で
+#   …) → ishii_bye → truck_go (見送る) → notice → notice_doc (document) → yama_toiu (掲示によると…ということです) →
+#   yama_akibeya (空き部屋ということね) → yama_who (あの子みたいに) → reply (choice, both fine; yamaguchi +1) → close → done.
+# Grammar: g-a-so-bunmyaku (new; vault "あ～・そ～ (tekstin sisainen viittaus)"): yama_ano あの子, yama_quake あの時の
+#   地震, ishii_sono その話, yama_who あの子みたいに. g-to-iu-koto-da (new; vault "普通形ということだ (muodollinen
+#   kuulopuhe, vahvistus)"): yama_toiu (relaying the notice), yama_akibeya (summing up). Both on every path.
+# Speech: 山口さん polite です／ます with soft endings (〜ね, 〜んです), plain asides to herself; 石井くん polite (僕).
+# Etiquette point: asking someone you barely know how much they will earn is usually avoided in Japan, even as a friendly
+#   question (hedged).
+# Reads: none. Flags set: none. Relationships: yamaguchi +1 (reply).
+# New canon (docs/canon.md "Day 112 new neighbour move"): 206's student was 石井くん (male, university fourth-year,
+#   tall, cycled to the university, always greeted people); he graduated and goes back to 長野 (his parents' home) to work
+#   for a local company from April; he lived in 206 four years, his first time living alone; after the day-8 quake he
+#   knocked on 山口さん's door to ask if she was all right (after the player had gone back up). Moved out on Sun 21 Mar by
+#   small truck. The notice: 206 gets a new resident on Sat 3 Apr; the lift may be busy that day; 206 is empty until then.
+id: day112-new-neighbour-move
+title: 夕方・二〇六号室の引っ越し
+review: ai-checked
+# validate warnings kept: 二〇六, 二〇六号室, 四月三日 (merged for their readings; not taught), お隣 (kuromoji's お＋隣
+#   merge; reading right), せる (お給料 option), お気 (お気をつけて in an accept).
+start: home
+readings:
+  二〇六号室: にまるろくごうしつ   # as day58's 三〇五号 さんまるごごう
+  二〇六: にまるろく
+  石井: いしい
+  山口: やまぐち
+  長野: ながの
+  四年生: よねんせい
+  四年: よねん
+  四月三日: しがつみっか
+  十二月: じゅうにがつ
+  五時: ごじ
+  三階: さんがい
+  一人暮らし: ひとりぐらし
+  入居: にゅうきょ
+  空き部屋: あきべや
+  掲示板: けいじばん
+  名札: なふだ
+  二週間: にしゅうかん
+  地元: じもと
+  背: せ
+  方: かた   # 三階の方, お隣の方, 新しい方: "person" (kuromoji reads ほう); every 方 in this quest is かた
+  お二人: おふたり
+  二人: ふたり
+  角: かど
+senses:
+  背: { id: 2147990, sense: 3 }       # 背の高い: "height, stature"
+  角: { id: 1206110, sense: 2 }       # 角を曲がって: "(street) corner"
+nodes:
+  home:
+    type: line
+    text: 夕方、スーパーから帰ると、グリーンハイツの前に小さなトラックが止まっていた。段ボール箱が積んである。
+    source: authored
+    hints:
+      ja: 買い物から帰ると、アパートの前に小さいトラックがありました。荷物の箱がのせてあります。
+      note: 「段ボール箱」＝厚い紙でできた箱。「積む」＝物を重ねてのせる。「〜てある」＝だれかがそうして、その様子が残っている。
+      en: In the evening, when I get back from the supermarket, there's a small truck parked in front of Green Heights, loaded with cardboard boxes.
+    teach: { words: [段ボール, 積む] }
+    next: yama_hello
+
+  yama_hello:
+    type: line
+    speaker: yamaguchi
+    text: あ、{player}さん、お帰りなさい。二〇六の石井くん、今日引っ越すんですって。
+    source: authored
+    hints:
+      ja: 山口さんがいます。二〇六号室の石井さんが、今日、引っ越しをするそうです。
+      note: 「お帰りなさい」＝帰ってきた人へのあいさつ。「引っ越す」＝住む所を変える。「〜んですって」＝〜そうです（聞いた話）。
+      en: Oh, welcome back. Ishii-kun in 206 is moving out today, apparently.
+    teach: { words: [引っ越す] }
+    next: who
+
+  # Both fine (no slip).
+  who:
+    type: choice
+    text: 二〇六は、山口さんの隣の部屋だ。
+    source: authored
+    hints:
+      ja: 二〇六号室に住んでいる人のことを、山口さんに聞きましょう。どちらでも大丈夫です。
+      note: 「隣」＝すぐ横。「どなた」＝「だれ」のていねいな言い方。
+      en: 206 is the flat next to Yamaguchi-san's.
+    teach: { words: [隣] }
+    options:
+      - text: 石井さん……。山口さんのお隣の方ですよね。
+        en: Ishii-san... That's your next-door neighbour, isn't it?
+        next: yama_ano
+      - text: 二〇六の方ですか。お名前は知らなかったです。
+        en: The person in 206? I didn't know his name.
+        next: yama_ano
+
+  yama_ano:
+    type: line
+    speaker: yamaguchi
+    text: ほら、あの子ですよ。背の高い、いつも自転車で大学に行っていた男の子。会うと、必ずあいさつしてくれる。
+    source: authored
+    hints:
+      ja: 二人とも知っている、背の高い大学生のことです。会うと、いつもあいさつをしてくれました。
+      note: 「あの子」＝話す人も聞く人も知っている人を指す「あの」。「背」＝ここでは、体の高さ。「必ず」＝いつも、まちがいなく。
+      en: You know, that boy. The tall one who always cycled to the university. He always says hello when you see him.
+    teach: { words: [背], grammar: [g-a-so-bunmyaku] }
+    next: yama_info
+
+  yama_info:
+    type: line
+    speaker: yamaguchi
+    text: 四年生で、この春卒業したんです。長野の実家に帰って、四月から地元の会社で働くんですって。
+    source: authored
+    hints:
+      ja: 石井さんは大学を卒業しました。長野の家族の家に帰って、四月から、その町の会社で働きます。
+      note: 「卒業」＝学校を全部終えること。「実家」＝親の家。「地元」＝自分が生まれ育った所。
+      en: He was a fourth-year, and he graduated this spring. He's going back to his parents' place in Nagano and starting at a local company in April.
+    teach: { words: [卒業, 地元] }
+    next: yama_quake
+
+  yama_quake:
+    type: line
+    speaker: yamaguchi
+    text: あの時の地震、覚えてます？ 十二月の朝の。{player}さんが帰ったあと、石井くんも「大丈夫ですか」って、うちに来てくれたんですよ。
+    source: authored
+    hints:
+      ja: 十二月の朝の地震のことです。あなたが山口さんの部屋に行ったあと、石井さんも山口さんの様子を見に来ました。
+      note: 「あの時の〜」＝二人とも覚えている昔のことを指す。「地震」＝地面がゆれること。「覚える」＝忘れないで、頭に入れておく。
+      en: Remember that earthquake? The one in December, in the morning. After you went back up, Ishii-kun came to my door too, asking if I was all right.
+    teach: { words: [地震], grammar: [g-a-so-bunmyaku] }
+    next: remember
+
+  # Both fine (no slip).
+  remember:
+    type: choice
+    text: 十二月の、まだ暗い朝のことだ。
+    source: authored
+    hints:
+      ja: 地震のことを覚えているか、答えましょう。どちらでも大丈夫です。
+      note: 「びっくりする」＝急なことに、とてもおどろく。「優しい」＝人に親切な気持ちがある。
+      en: That was a December morning, still dark.
+    options:
+      - text: 覚えています。あの時は、本当にびっくりしましたね。
+        en: I remember. That really gave us a fright, didn't it.
+        next: ishii_come
+      - text: そうだったんですか。優しい人なんですね。
+        en: Is that so? He sounds like a kind person.
+        next: ishii_come
+
+  ishii_come:
+    type: line
+    text: その時、階段から、最後の段ボール箱を抱えた石井さんが下りてきた。
+    source: authored
+    hints:
+      ja: ちょうどその時、石井さんが、箱を持って階段から来ました。
+      note: 「抱える」＝両手で持つ。「下りる」＝上から下へ行く。
+      en: Just then, Ishii-san comes down the stairs carrying the last cardboard box.
+    teach: { words: [抱える, 下りる] }
+    next: ishii_hello
+
+  ishii_hello:
+    type: line
+    speaker: 石井さん
+    text: あ、山口さん。……三階の方ですよね。いつもあいさつしてくださって、ありがとうございました。
+    source: authored
+    hints:
+      ja: 石井さんは、あなたが三階に住んでいることを知っていました。いつものあいさつのお礼を言っています。
+      note: 「三階」＝下から三つ目の階。「〜てくださって」＝〜てくれて（ていねい）。
+      en: Oh, Yamaguchi-san. ...You're the person on the third floor, aren't you? Thank you for always saying hello.
+    next: greet
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong). → greet_slip → greet_again.
+  greet:
+    type: choice
+    text: 石井さんに、声をかけよう。
+    source: authored
+    hints:
+      ja: 引っ越していく石井さんに、何か言いましょう。
+      note: 「声をかける」＝話しかける。「ご卒業」＝「卒業」のていねいな言い方。
+      en: I'll say something to Ishii-san.
+    options:
+      - text: こちらこそ。ご卒業、おめでとうございます。
+        en: Likewise. Congratulations on graduating.
+        next: ishii_sono
+      - text: お引っ越し、お疲れ様です。長野に帰られるんですね。
+        en: Moving day, you must be tired. You're going back to Nagano, I hear.
+        next: ishii_sono
+      - text: 地元の会社って、どこですか？ お給料はいいんですか？
+        en: Which local company is it? Is the pay good?
+        next: greet_slip
+        etiquette:
+          ja: あまりよく知らない人に、給料のことを聞くのは、日本ではふつう避けます。親しい気持ちからでも、困らせてしまうことがあります。お祝いや、ねぎらいの言葉のほうがいいでしょう。
+          en: In Japan, people usually avoid asking someone they don't know well how much they earn. Even if it's meant in a friendly way, it can put them on the spot. Congratulations or a kind word suit the moment better.
+
+  greet_slip:
+    type: line
+    speaker: 石井さん
+    text: え……。えっと、まあ、普通だと思います。
+    source: authored
+    hints:
+      ja: 石井さんは困って、はっきり答えませんでした。
+      note: 「普通」＝特別ではない、ほかと同じくらい。
+      en: Er... Um, well, it's about average, I think.
+    next: greet_again
+
+  greet_again:
+    type: choice
+    text: 山口さんが、横でそっと首を振った。……言い直そう。
+    source: authored
+    hints:
+      ja: 聞かないほうがいいことを聞いてしまいました。別のことを言いましょう。
+      note: 「そっと」＝静かに、目立たないように。「首を振る」＝頭を左右に動かす。ここでは「だめ」という意味。
+      en: Beside me, Yamaguchi-san gives a small shake of her head. ...I'll try again.
+    options:
+      - text: すみません、変なことを聞いて。ご卒業、おめでとうございます。
+        en: Sorry, that was an odd question. Congratulations on graduating.
+        next: ishii_sono
+      - text: すみません。お引っ越し、お疲れ様です。長野に帰られるんですね。
+        en: Sorry. Moving day, you must be tired. You're going back to Nagano, I hear.
+        next: ishii_sono
+
+  ishii_sono:
+    type: line
+    speaker: 石井さん
+    text: ありがとうございます。あ、その話、山口さんから聞いたんですね。
+    source: authored
+    hints:
+      ja: 石井さんは、あなたが自分の卒業や引っ越しのことを、山口さんから聞いたと気づきました。
+      note: 「その話」＝今、話に出たこと（卒業や、長野に帰ること）を指す「その」。
+      en: Thank you. Oh, you heard about that from Yamaguchi-san, then.
+    teach: { grammar: [g-a-so-bunmyaku] }
+    next: ishii_room
+
+  ishii_room:
+    type: line
+    speaker: 石井さん
+    text: この部屋には、四年住みました。初めての一人暮らしだったので、出ていくとなると、やっぱりちょっとさびしいです。
+    source: authored
+    hints:
+      ja: 石井さんは四年間ここに住みました。家族と離れて住んだのは初めてだったので、少しさびしいそうです。
+      note: 「一人暮らし」＝家族と別に、一人で住むこと。「〜となると」＝いよいよ〜する時になると。「やっぱり」＝思ったとおり。
+      en: I lived in this flat for four years. It was my first time living on my own, so now that I'm actually leaving, it's a bit sad after all.
+    teach: { words: [一人暮らし] }
+    next: wish_q
+
+  # A parting word to a younger neighbour. お元気で／がんばってください and the like → ishii_bye. A casual 元気でね is in no
+  # list (the player keeps です／ます with a neighbour she barely knows, as in day8-earthquake). A bare はい is in no list.
+  wish_q:
+    type: input
+    text: 石井さんが、トラックのほうを見た。最後に、ひとこと言おう。
+    source: authored
+    hints:
+      ja: 別れのあいさつをしましょう。「お元気で」「お仕事、がんばってください」のように言えます。
+      note: 「ひとこと」＝短い言葉。「お元気で」＝別れる時に、相手の健康を願う言葉。
+      en: Ishii-san glances towards the truck. Say a last word to him.
+    accept:
+      - prefix: ['', 長野でも、, 四月から、, 新しい場所でも、, それでは、, じゃあ、, ありがとうございました。, こちらこそ、ありがとうございました。]
+        core:
+          - お元気で
+          - どうぞお元気で
+          - お元気でいてください
+          - がんばってください
+          - がんばってくださいね
+          - お仕事、がんばってください
+          - お仕事がんばってください
+          - 新しいお仕事、がんばってください
+          - 体に気をつけてください
+          - 体に気をつけて、がんばってください
+          - お体に気をつけてください
+          - 応援しています
+          - お気をつけて
+          - 気をつけて帰ってください
+          - お元気で。がんばってください
+          - お世話になりました
+          - お世話になりました。お元気で
+          - さようなら
+          - さようなら。お元気で
+          - 改めて、ご卒業おめでとうございます
+    next: ishii_bye
+
+  ishii_bye:
+    type: line
+    speaker: 石井さん
+    text: ありがとうございます。お二人も、お元気で。お世話になりました。
+    source: authored
+    hints:
+      ja: 石井さんは、山口さんとあなたにお礼を言いました。
+      note: 「お二人」＝二人の人をていねいに言う言葉。「お世話になりました」＝今まで助けてもらったお礼の言葉。
+      en: Thank you. You both take care too. Thank you for everything.
+    next: truck_go
+
+  truck_go:
+    type: line
+    text: 石井さんは頭を下げて、トラックに乗った。角を曲がって見えなくなるまで、山口さんと二人で見送った。
+    source: authored
+    hints:
+      ja: 石井さんはおじぎをして、トラックで行ってしまいました。見えなくなるまで、二人で見ていました。
+      note: 「頭を下げる」＝おじぎをする。「角」＝道が曲がる所。「見送る」＝行く人を、そこに立って見ている。
+      en: Ishii-san bows and gets into the truck. Yamaguchi-san and I watch it go until it turns the corner and disappears.
+    teach: { words: [見送る] }
+    next: notice
+
+  notice:
+    type: line
+    text: 中に入ると、エントランスの掲示板に、みどり管理のお知らせが新しく貼ってあった。
+    source: authored
+    hints:
+      ja: アパートの入り口の掲示板に、管理会社からの新しい紙が貼ってありました。
+      note: 「掲示板」＝お知らせの紙を貼る板。「お知らせ」＝知らせるための文。「貼る」＝紙などを、のりなどでつける。
+      en: Inside, there's a new notice from Midori Kanri on the entrance noticeboard.
+    teach: { words: [掲示板] }
+    next: notice_doc
+
+  notice_doc:
+    type: line
+    style: document
+    text: |-
+      入居者の皆様へ
+      四月三日（土曜日）、二〇六号室に新しい方が入居される予定です。
+      当日は、引っ越し作業のため、エレベーターが混み合うことがあります。
+      ご協力をお願いいたします。
+      みどり管理
+    source: authored
+    hints:
+      ja: 四月三日に、二〇六号室に新しい人が住み始めます。その日は、エレベーターが込むかもしれません。
+      note: 「入居」＝その部屋に住み始めること。「作業」＝体を使ってする仕事。「混み合う」＝人がたくさんいて、込む。「協力」＝力を合わせること。
+      en: "To all residents: on Saturday 3 April, a new resident is due to move into room 206. On the day, the lift may be busy because of the move. Thank you for your cooperation. Midori Kanri"
+    teach: { words: [入居, 作業, 協力] }
+    next: yama_toiu
+
+  yama_toiu:
+    type: line
+    speaker: yamaguchi
+    text: 掲示によると、四月三日に新しい方が入居されるということです。
+    source: authored
+    hints:
+      ja: 山口さんが、掲示に書いてあることを、声に出して伝えています。四月三日に、新しい人が来ます。
+      note: 「掲示」＝みんなに知らせるために貼った紙。「〜によると」＝〜で知ったことでは。「〜ということです」＝聞いたことや読んだことを、改まって伝える言い方。
+      en: According to the notice, a new resident is moving in on 3 April.
+    teach: { words: [掲示], grammar: [g-to-iu-koto-da] }
+    next: yama_akibeya
+
+  yama_akibeya:
+    type: line
+    speaker: yamaguchi
+    text: じゃあ、それまでの二週間ぐらいは、お隣は空き部屋ということね。ちょっと静かすぎるかも。
+    source: authored
+    hints:
+      ja: 四月三日まで、二週間ぐらい、山口さんの隣の部屋にはだれもいません。静かすぎるかもしれない、と思っています。
+      note: 「空き部屋」＝だれも住んでいない部屋。「〜ということね」＝つまり〜だ、とまとめる言い方。「〜すぎる」＝〜が多すぎる。
+      en: So for the two weeks or so until then, the flat next door will be empty. It might be a bit too quiet.
+    teach: { words: [空き部屋], grammar: [g-to-iu-koto-da] }
+    next: yama_who
+
+  yama_who:
+    type: line
+    speaker: yamaguchi
+    text: どんな人かしら。あの子みたいに、あいさつしてくれる人だといいな。
+    source: authored
+    hints:
+      ja: 山口さんは、新しい人が、石井さんのようにあいさつしてくれる人だといい、と思っています。
+      note: 「あの子」＝二人とも知っている石井さんを指す「あの」。「〜みたいに」＝〜と同じように。「〜といいな」＝そうなってほしい。
+      en: I wonder what they'll be like. I hope it's someone who says hello, like that boy did.
+    teach: { grammar: [g-a-so-bunmyaku] }
+    next: reply
+
+  # Both fine; yamaguchi +1 on either.
+  reply:
+    type: choice
+    text: 山口さんは、二〇六のドアのほうを見上げた。
+    source: authored
+    hints:
+      ja: 山口さんに答えましょう。どちらでも大丈夫です。
+      note: 「見上げる」＝下から上を見る。「〜たら」＝その時になったら。
+      en: Yamaguchi-san glances up towards the door of 206.
+    options:
+      - text: きっと、いい人が来ますよ。
+        en: I'm sure someone nice will come.
+        next: close
+        effects: { relationships: { yamaguchi: 1 } }
+      - text: 新しい方が来たら、こちらからあいさつしましょう。
+        en: When the new person comes, let's go and say hello first.
+        next: close
+        effects: { relationships: { yamaguchi: 1 } }
+
+  close:
+    type: line
+    text: 階段で三階に上がる途中、二〇六号室の前を通った。ドアの名札は、もう外されていた。
+    source: authored
+    hints:
+      ja: 階段を上がる時、二〇六号室の前を通りました。ドアの名前の札は、もうありませんでした。
+      note: 「途中」＝行く間。「名札」＝名前を書いた札。「外す」＝ついているものを取る。
+      en: On my way up the stairs to the third floor, I pass room 206. The name plate on the door has already been taken down.
+    teach: { words: [途中, 名札, 外す] }
+    next: done
+
+  done:
+    type: end
