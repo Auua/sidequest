@@ -1,0 +1,383 @@
+# Day 90, 昼 at 駅前のデパート (Saturday 27 February 2027; station away slot `depato`, all profiles; C T). Story ruling 7:
+#   春の嵐 in the early morning (news: strong wind and rain, some trains delayed, calm by midday). She meets 中村さん at
+#   the デパート's entrance at 十二時 to choose 田中先輩's farewell gift with the ¥12,000 collected on day 87 (¥1,000 each,
+#   twelve people). They choose a leather 名刺入れ (九千円) or a ボールペン (八千円) on the 三階 革小物 floor (flag
+#   farewell_gift = meishi | pen), have it gift-wrapped, and order a 花束 with the rest (三千円 / 四千円) at the 一階
+#   花屋, to be collected by 中村さん on Fri 5 Mar at 六時 on her way to the party (まるや, 19:00).
+# Canon before today: day 38 (名刺入れ; the company is 青葉システム); day 67 / 71 / 84 (the デパート: 八階 催事場, 地下一階;
+#   depato-staff); day 82 (田中先輩 to the 横浜支社 from 1 April); ruling 1 (day 85: she is 幹事, 中村さん helps; ideas
+#   花とか、名刺入れとか); ruling 4 (day 87: she collected ¥1,000 each); the day-87 news (卒業式 season, flower shops busy).
+# Flow: arrive → n_hello → n_ideas → n_hodo (田中さんほど優しい先輩は、いませんよね) → reply (choice, both fine) → my_hodo
+#   (her thought: ほど〜いない) → floor → n_ask (この中で、どれがいちばん人気ですか) → staff_popular → n_pen → decide
+#   (choice; etiquette: deciding alone without asking 中村さん → decide_again with the two others) → n_opinion → pick
+#   (choice, both fine; flag farewell_gift) → pick_meishi | pick_pen → wrap_q (input: プレゼント用です) → paid (branch on
+#   farewell_gift) → rest_meishi | rest_pen → florist → n_pickup → pickup_q (input: 三月五日の六時) → florist_ok →
+#   close → done.
+# Grammar: g-hodo-wa-nai (new note, vault "～ほど～はない・いない (superlatiivi)"): n_hodo, my_hodo, staff_popular,
+#   close. Review: g-ichiban (n_ask: この中で、どれがいちばん人気ですか; outline review point).
+# Registers: 中村さん polite です／ます with friendly endings (calls 田中先輩 田中さん); depato-staff and the florist
+#   接客敬語; the player polite to both; narration plain.
+# Etiquette point: when you choose a group gift with someone, it is usual to ask their view before deciding (hedged).
+# Money: ¥12,000 = 名刺入れ ¥9,000 + 花束 ¥3,000, or ボールペン ¥8,000 + 花束 ¥4,000 (prices tax included; nothing left).
+# Flags set: farewell_gift = meishi | pen (later quests: unset → treat as meishi). Reads: none.
+# Typed answers: wrap_q (gift use; 自宅用 is not offered: the scene is a gift); pickup_q (the date and time 中村さん
+#   named: 来週の金曜日 / 三月五日 / 五日, 六時).
+# New canon (docs/canon.md "Day 90 farewell gift").
+id: day90-farewell-gift
+title: 昼・田中先輩へのプレゼント
+review: unreviewed
+start: arrive
+# Warnings left: 一万二千円, 九千円, 八千円, 三月五日 (merged for the reading, not taught); せる (the causative helper in
+#   待たせる／聞かせる; JMdict lists the base verbs); お受け取り, お待ち (honorific お＋stem, not taught).
+readings:
+  十二時: じゅうにじ
+  一万二千円: いちまんにせんえん
+  三階: さんがい
+  一階: いっかい
+  小物: こもの
+  面倒見: めんどうみ
+  送別会: そうべつかい
+  卒業式: そつぎょうしき
+  混み合っ: { reading: こみあっ, base: 混み合う }
+  名刺入れ: めいしいれ
+  九千円: きゅうせんえん
+  八千円: はっせんえん
+  三千円: さんぜんえん
+  四千円: よんせんえん
+  三月五日: さんがついつか
+  五日: いつか
+  六時: ろくじ
+  七時: しちじ
+  田中: たなか
+  中村: なかむら
+  横浜: よこはま
+  花束: はなたば
+  紺: こん
+  一本: いっぽん
+senses:
+  革: 1483805                      # "leather"
+  こもる: { id: 1593430, sense: 2 } # 気持ちがこもる: "to be filled with (emotion)"
+nodes:
+  arrive:
+    type: line
+    text: 土曜日の昼。朝はすごい嵐だったが、昼には空がうそのように晴れた。十二時に、デパートの入り口で中村さんと待ち合わせだ。かばんには、みんなから集めた一万二千円の封筒が入っている。
+    source: authored
+    hints:
+      ja: 朝は強い風と雨でしたが、昼は晴れました。中村さんと、デパートで会います。みんなのお金、一万二千円を持っています。
+      note: 「嵐」＝とても強い風と雨。「うそのように」＝本当とは思えないほど。「待ち合わせ」＝時間と場所を決めて会うこと。「封筒」＝手紙やお金を入れる紙の袋。
+      en: Saturday lunchtime. There was a terrible storm this morning, but by midday the sky had cleared as if it had never happened. I'm meeting Nakamura-san at twelve at the department store entrance. In my bag is the envelope with the 12,000 yen we collected from everyone.
+    teach: { words: [嵐, 待ち合わせ, 封筒] }
+    next: n_hello
+
+  n_hello:
+    type: line
+    speaker: nakamura
+    text: お待たせしました！ 朝は電車が遅れていて、どうなるかと思いましたけど、もう大丈夫みたいです。
+    source: authored
+    hints:
+      ja: 中村さんが来ました。朝は電車が遅れていましたが、今はもう大丈夫だそうです。
+      note: 「お待たせしました」＝待たせてごめんなさい。「遅れる」＝決まった時間より、あとになる。
+      en: Sorry to keep you waiting! The trains were running late this morning and I wondered what would happen, but it all seems fine now.
+    teach: { words: [遅れる] }
+    next: n_ideas
+
+  n_ideas:
+    type: line
+    speaker: nakamura
+    text: 月曜日に話した名刺入れ、やっぱりいいと思うんです。横浜の新しい職場で、毎日使えますし。
+    source: authored
+    hints:
+      ja: 中村さんは、名刺入れがいいと思っています。新しい会社で、毎日使えるからです。
+      note: 「名刺入れ」＝名刺を入れておくケース。「やっぱり」＝考えたけれど、前と同じで。「職場」＝働いている所。
+      en: The business-card holder we talked about on Monday, I still think it's a good idea. She could use it every day at her new workplace in Yokohama.
+    teach: { words: [職場] }
+    next: n_hodo
+
+  n_hodo:
+    type: line
+    speaker: nakamura
+    text: 田中さんほど優しい先輩は、いませんよね。私も入社した時から、ずっと助けてもらってきたんです。
+    source: authored
+    hints:
+      ja: 田中さんは、一番優しい先輩だと、中村さんは思っています。中村さんも、ずっと助けてもらいました。
+      note: 「〜ほど〜はいない」＝それと同じくらいの人は、ほかにいない（それが一番）。人には「いない」、物には「ない」を使います。「入社」＝会社に入ること。
+      en: There's no senior as kind as Tanaka-san, is there? She's been helping me ever since I joined the company.
+    teach: { words: [入社], grammar: [g-hodo-wa-nai] }
+    next: reply
+
+  # Both fine (no slip).
+  reply:
+    type: choice
+    text: 中村さんが、少しさびしそうに笑った。
+    source: authored
+    hints:
+      ja: 中村さんに、返事をしましょう。
+      note: 「さびしそう」＝さびしいように見える。
+      en: Nakamura-san smiles, a little sadly.
+    options:
+      - text: 本当にそうですね。私も、田中さんにはたくさん教えてもらいました。
+        en: That's so true. Tanaka-san taught me so much too.
+        next: my_hodo
+      - text: だから、いいプレゼントを選びたいですね。
+        en: That's why we want to choose a good present.
+        next: my_hodo
+
+  my_hodo:
+    type: line
+    text: 仕事で困った時、いつも最初に声をかけてくれたのは田中先輩だった。田中先輩ほど面倒見のいい人は、ほかにいない。
+    source: authored
+    hints:
+      ja: 仕事で困った時、田中先輩はいつも助けてくれました。田中先輩は、一番よく人の世話をしてくれる人です。
+      note: 「声をかける」＝人に話しかける。「面倒見がいい」＝人の世話をよくしてくれる。「〜ほど〜はいない」＝それが一番だ。
+      en: Whenever I was stuck at work, Tanaka-san was always the first to speak up and help. There's nobody else who looks after people the way she does.
+    teach: { words: [面倒見], grammar: [g-hodo-wa-nai] }
+    next: floor
+
+  floor:
+    type: line
+    text: 三階の革小物の売り場に上がった。ガラスのケースの中に、名刺入れや財布、ボールペンがきれいに並んでいる。
+    source: authored
+    hints:
+      ja: 三階に行きました。革で作った小さい物を売っています。名刺入れ、財布、ペンがあります。
+      note: 「革」＝動物の皮から作った、かたくて強い材料。「小物」＝小さい物。「売り場」＝店の中で、物を売っている所。
+      en: We go up to the leather goods section on the third floor. In the glass cases, business-card holders, wallets and ballpoint pens are neatly laid out.
+    teach: { words: [革, 小物, 売り場] }
+    next: n_ask
+
+  n_ask:
+    type: line
+    speaker: nakamura
+    text: すみません。プレゼントを探しているんですが、この中で、どれがいちばん人気ですか。
+    source: authored
+    hints:
+      ja: 中村さんが店員さんに、どれが一番よく売れているか聞いています。
+      note: 「この中で、どれがいちばん〜ですか」＝いくつかの中から、一番の物を聞く言い方。「人気」＝たくさんの人が好きなこと。
+      en: Excuse me. We're looking for a present. Which of these is the most popular?
+    teach: { words: [人気], grammar: [g-ichiban] }
+    next: staff_popular
+
+  staff_popular:
+    type: line
+    speaker: depato-staff
+    text: いらっしゃいませ。こちらの革の名刺入れが、いちばん人気でございます。長くお使いになると色が深くなりますので、毎日使う物として、これほど喜ばれる物はございません。
+    source: authored
+    hints:
+      ja: 店員さんによると、この名刺入れが一番人気です。長く使うと、色が少しずつ変わります。毎日使う物なので、もらった人はとても喜ぶそうです。
+      note: 「これほど〜物はない」＝これが一番〜だ。「喜ばれる」＝人に喜んでもらえる。「ございません」＝ありません（ていねい）。
+      en: Good afternoon. This leather business-card holder is our most popular. The longer you use it, the deeper its colour becomes, so as something for everyday use, nothing is more appreciated.
+    teach: { words: [喜ぶ], grammar: [g-hodo-wa-nai] }
+    next: n_pen
+
+  n_pen:
+    type: line
+    speaker: nakamura
+    text: 茶色と紺があって、九千円ですね。……あ、でも、隣のボールペンもすてき。八千円か。田中さん、いつも手帳にメモしてますもんね。
+    source: authored
+    hints:
+      ja: 名刺入れは、茶色と紺の二つの色で、九千円です。となりのボールペンは八千円です。田中さんは、よく手帳に書いています。
+      note: 「紺」＝暗い青。「手帳」＝予定などを書く小さいノート。「〜もんね」＝〜ものね（理由を言う、くだけた言い方）。
+      en: It comes in brown and navy, nine thousand yen. ...Oh, but the ballpoint pen next to it is lovely too. Eight thousand. Tanaka-san's always making notes in her planner, isn't she?
+    teach: { words: [紺, 手帳] }
+    next: decide
+
+  # Etiquette: deciding for both of them without asking 中村さん → decide_again with the two others (one note, no loop).
+  decide:
+    type: choice
+    text: 名刺入れか、ボールペンか。予算は一万二千円で、残りで花束も頼みたい。
+    source: authored
+    hints:
+      ja: どちらにするか、中村さんと決めましょう。お金は一万二千円です。花束も買います。
+      note: 「予算」＝使えるお金の量。「残り」＝使ったあとに、残ったもの。「花束」＝花をたくさん集めて、まとめた物。
+      en: The business-card holder or the ballpoint pen? The budget is 12,000 yen, and with what's left I want to order a bouquet too.
+    options:
+      - text: 中村さんは、どっちがいいと思いますか。
+        en: Which do you think is better, Nakamura-san?
+        next: n_opinion
+      - text: どっちもいいですね。中村さんの意見も聞かせてください。
+        en: They're both nice. Tell me what you think too.
+        next: n_opinion
+      - text: じゃあ、私が決めます。幹事ですから。
+        en: Right, I'll decide. I'm the organiser.
+        next: decide_again
+        etiquette:
+          ja: 何人かで出し合うプレゼントを一緒に選ぶ時は、決める前に、相手の意見も聞くのがふつうです。幹事でも、一人で決めてしまうと、手伝ってくれている人が少しさびしく思うこともあります。
+          en: When you choose a gift that several people are paying for together, it's usual to ask the other person's view before deciding. Even as the organiser, deciding on your own can leave the person helping you feeling a little left out.
+
+  decide_again:
+    type: choice
+    text: 「あ……はい」中村さんの声が、少し小さくなった。……せっかく一緒に来てくれたのに。
+    source: authored
+    hints:
+      ja: 中村さんは、少しさびしそうです。中村さんの考えも聞きましょう。
+      note: 「せっかく」＝わざわざ、何かをしてくれたのに。
+      en: '"Oh... right." Nakamura-san''s voice goes a little quiet. ...And she came all this way with me.'
+    options:
+      - text: すみません、やっぱり一緒に決めましょう。中村さんは、どっちがいいと思いますか。
+        en: Sorry, let's decide together after all. Which do you think is better?
+        next: n_opinion
+      - text: ごめんなさい。中村さんの意見も聞かせてください。
+        en: I'm sorry. Tell me what you think too.
+        next: n_opinion
+
+  n_opinion:
+    type: line
+    speaker: nakamura
+    text: うーん、私は名刺入れかなあ。でも、ペンも田中さんらしいし……。{player}さんが選んだほうで、きっと大丈夫ですよ。
+    source: authored
+    hints:
+      ja: 中村さんは名刺入れが少しいいと思っていますが、ペンもいいと思っています。あなたが決めていいと言っています。
+      note: 「〜かなあ」＝はっきりではなく、自分の考えを言う時の言い方。「〜らしい」（田中さんらしい）＝いかにも田中さんという感じ。
+      en: Hmm, I'd go for the card holder, I think. But a pen is very Tanaka-san too... Whichever you choose will be fine, I'm sure.
+    next: pick
+
+  # Both fine (no slip); flag farewell_gift (later quests: unset → meishi).
+  pick:
+    type: choice
+    text: 田中先輩が、横浜で使っているところを想像してみる。
+    source: authored
+    hints:
+      ja: 名刺入れとボールペン、どちらにするか決めましょう。
+      note: 「想像する」＝頭の中で、見えるように考える。
+      en: I try to picture Tanaka-san using it in Yokohama.
+    options:
+      - text: 名刺入れにしましょう。茶色がいいと思います。
+        en: Let's go with the card holder. I think the brown one.
+        next: pick_meishi
+        effects: { flags: { farewell_gift: meishi } }
+      - text: ボールペンにしましょう。手帳と一緒に使ってほしいです。
+        en: Let's go with the pen. I'd like her to use it with her planner.
+        next: pick_pen
+        effects: { flags: { farewell_gift: pen } }
+
+  pick_meishi:
+    type: line
+    speaker: depato-staff
+    text: ありがとうございます。茶色の名刺入れでございますね。九千円でございます。
+    source: authored
+    hints:
+      ja: 茶色の名刺入れを買います。九千円です。
+      note: 「〜でございます」＝〜です（とてもていねい）。
+      en: Thank you very much. The brown card holder, then. That will be nine thousand yen.
+    next: wrap_q
+
+  pick_pen:
+    type: line
+    speaker: depato-staff
+    text: ありがとうございます。こちらのボールペンでございますね。八千円でございます。
+    source: authored
+    hints:
+      ja: ボールペンを買います。八千円です。
+      note: 「〜でございます」＝〜です（とてもていねい）。
+      en: Thank you very much. This ballpoint pen, then. That will be eight thousand yen.
+    next: wrap_q
+
+  # Typed: it is a present. All profiles. 自宅用 is not offered (the scene is a gift). Gift-wrap requests count too.
+  wrap_q:
+    type: input
+    speaker: depato-staff
+    text: ご贈答用でしょうか。ご自宅用でしょうか。
+    source: authored
+    hints:
+      ja: プレゼントだと答えましょう。「プレゼント用です」「贈答用でお願いします」などが言えます。
+      note: 「ご贈答用」＝人にあげるための物（ていねい）。「ご自宅用」＝自分の家で使うための物。「〜用」＝〜のための。
+      en: "Is it a gift, or for your own use? (Say it's a present.)"
+    accept:
+      - prefix: ['', はい、]
+        core: [プレゼント用です, プレゼント用でお願いします, プレゼント用にお願いします, プレゼントです, プレゼント用, 贈答用です, 贈答用でお願いします, 贈り物です, 贈り物用です, プレゼントなので、包んでください, プレゼントなので、包んでいただけますか, プレゼント用に包んでください, プレゼント用に包んでいただけますか, 贈答用で, プレゼントで, プレゼント用で]
+      - prefix: [贈答用です。, プレゼント用です。, プレゼントです。]
+        core: [包んでください, 包んでいただけますか, お願いします, 包装をお願いします, ラッピングをお願いします]
+      - 贈答用でお願いいたします
+      - プレゼント用でお願いいたします
+    next: paid
+
+  paid:
+    type: branch
+    if: { flag: farewell_gift, equals: pen }
+    then: rest_pen
+    else: rest_meishi
+
+  rest_meishi:
+    type: line
+    text: 名刺入れは、白い箱に入れて、きれいに包んでもらった。封筒から九千円を払う。残りは三千円。これで、一階の花屋に花束を頼もう。
+    source: authored
+    hints:
+      ja: 名刺入れを包んでもらいました。九千円を払って、三千円が残りました。三千円で花束を頼みます。
+      note: 「包む」＝紙などで、物の外を全部おおう。「払う」＝お金を出す。「残り」＝使ったあとに、残ったもの。
+      en: The card holder was put in a white box and beautifully wrapped. I pay nine thousand yen from the envelope. Three thousand left. We'll order a bouquet with that at the florist on the ground floor.
+    teach: { words: [包む, 残り, 花束] }
+    next: florist
+
+  rest_pen:
+    type: line
+    text: ボールペンは、細長い箱に入れて、きれいに包んでもらった。封筒から八千円を払う。残りは四千円。これで、一階の花屋に花束を頼もう。
+    source: authored
+    hints:
+      ja: ボールペンを包んでもらいました。八千円を払って、四千円が残りました。四千円で花束を頼みます。
+      note: 「包む」＝紙などで、物の外を全部おおう。「細長い」＝細くて長い。「残り」＝使ったあとに、残ったもの。
+      en: The pen was put in a long, slim box and beautifully wrapped. I pay eight thousand yen from the envelope. Four thousand left. We'll order a bouquet with that at the florist on the ground floor.
+    teach: { words: [包む, 残り, 花束] }
+    next: florist
+
+  florist:
+    type: line
+    speaker: 花屋の店員
+    text: かしこまりました。送別会用の花束ですね。卒業式のシーズンで、このところ毎日混み合っておりますので、早めにご予約いただけて助かります。
+    source: authored
+    hints:
+      ja: 一階の花屋さんです。卒業式の季節で、毎日とても忙しいので、早く予約してもらえてうれしいと言っています。
+      note: 「送別会」＝どこかへ行く人のために開く会。「卒業式」＝学校を終える時の式。「このところ」＝最近。「混み合う」＝人がたくさんいる。「早め」＝いつもより少し早く。
+      en: Certainly. A bouquet for a farewell party, then. It's graduation season and we've been busy every day lately, so it really helps that you're booking early.
+    teach: { words: [送別会, 卒業式, 混み合う, 早め] }
+    next: n_pickup
+
+  n_pickup:
+    type: line
+    speaker: nakamura
+    text: 送別会は来週の金曜日、三月五日の七時ですよね。その日は六時に会社を出られるから、私が取りに来ます。
+    source: authored
+    hints:
+      ja: 送別会は三月五日の七時です。中村さんが、六時に花束を取りに来ます。
+      note: 「取りに来る」＝物をもらうために来る。「〜られる」（出られる）＝〜できる。
+      en: The party's next Friday, the fifth of March, at seven, isn't it? I can leave the office at six that day, so I'll come and pick it up.
+    next: pickup_q
+
+  # Typed: the pickup date and time 中村さん just named (三月五日 / 来週の金曜日 / 五日, 六時). 七時 is the party, not
+  #   the pickup: neither list (a miss; the hint names 六時).
+  pickup_q:
+    type: input
+    speaker: 花屋の店員
+    text: かしこまりました。お受け取りは、何日の何時ごろになさいますか。
+    source: authored
+    hints:
+      ja: 中村さんが取りに来る日と時間を言いましょう。「三月五日の六時にお願いします」などが言えます。
+      note: 「お受け取り」＝物をもらうこと（ていねい）。「〜になさいますか」＝〜にしますか（尊敬語）。
+      en: "Certainly. On what date, and at about what time, would you like to collect it? (Tell her the day and time Nakamura-san said.)"
+    accept:
+      - prefix: [三月五日の, 五日の, 来週の金曜日の, 金曜日の, 三月五日、金曜日の, 来週の金曜日、三月五日の, 三月五日の金曜日の, 五日の金曜日の, 金曜日、三月五日の, 来週金曜日の]
+        core: [六時, 六時ごろ, 十八時, 十八時にお願いします, 十八時ごろにお願いします, 六時にお願いします, 六時ごろにお願いします, 六時でお願いします, 六時ごろでお願いします, 六時に取りに来ます, 六時ごろに取りに来ます, 六時です, 六時ごろです, 夕方六時にお願いします, 夕方の六時にお願いします, 夕方六時, 夕方六時ごろ, 午後六時, 午後六時にお願いします, 午後六時ごろにお願いします]
+    next: florist_ok
+
+  florist_ok:
+    type: line
+    speaker: 花屋の店員
+    text: 三月五日、金曜日の六時ですね。春らしく、ピンクと黄色でお作りします。お待ちしております。
+    source: authored
+    hints:
+      ja: 三月五日の六時に、花束ができています。ピンクと黄色の花です。
+      note: 「春らしく」＝いかにも春という感じに。「お作りします」＝作ります（謙譲語）。「お待ちしております」＝待っています（謙譲語）。
+      en: The fifth of March, Friday, at six. We'll make it pink and yellow, nice and springlike. We look forward to seeing you.
+    next: close
+
+  close:
+    type: line
+    text: デパートを出ると、嵐のあとの空が青く光っていた。中村さんが「喜んでくれるといいですね」と言う。みんなの気持ちがこもったプレゼントほど、うれしいものはない。きっと喜んでくれる。
+    source: authored
+    hints:
+      ja: 外は、きれいな青い空です。みんなの気持ちが入ったプレゼントは、一番うれしい物です。田中先輩は、きっと喜びます。
+      note: 「気持ちがこもる」＝心が入っている。「〜ほど〜ものはない」＝それが一番だ。
+      en: When we come out of the department store, the sky after the storm is shining blue. Nakamura-san says, "I hope she likes it." Nothing makes you happier than a present with everyone's feelings in it. I'm sure she'll love it.
+    teach: { words: [こもる], grammar: [g-hodo-wa-nai] }
+    next: done
+
+  done:
+    type: end
