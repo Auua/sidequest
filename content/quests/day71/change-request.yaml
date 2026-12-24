@@ -1,0 +1,384 @@
+# Day 71, 昼 at the office (Monday 8 February 2027): 大川商事's change request (story ruling 1; all profiles; C T).
+#   小林さん asks by mail and then by phone: the 予約一覧 should show the time in 三十分 rows instead of one-hour rows,
+#   and mark 当日キャンセル. It is small and lands in her and 鈴木さん's part.
+# Canon before today: day 38 kickoff (bookings every 三十分; 納品 Fri 26 Feb); day 52 demo (the holiday-hours change,
+#   one setting); day 57 retro (鈴木さん did nothing but overtime in January; 予定に余裕を持つ, 早めに声をかける); day 64
+#   (her part is the 予約一覧 for the showroom's 受付: she does the search box at the top, 鈴木さん the list display and
+#   the screen's tests; the list shows time, name, number of people; 森課長's test Wed 24 Feb at 大川商事).
+# New canon: **on Fri 5 Feb she sent 小林さん an image of the 予約一覧 screen**; he showed it to the showroom's 受付 staff.
+#   His mail (Mon 8 Feb, read after lunch): the slots are every 三十分 whereas the list has one row per hour (十時 and
+#   十時半 land in one row), so please show 三十分 rows instead; and mark customers who cancel on the day (当日キャンセル).
+#   He phoned right after (about 一時半): the 受付 want to keep the time they say 「少々お待ちください」 to customers as short
+#   as possible. She said she would check in-house and call back today (promising "both by tomorrow" was the slip). 部長:
+#   consideration for the customers, like 小林さん. 田中先輩: instead of a new screen it only splits the list's rows, a
+#   small change. **鈴木さん does the 三十分 rows (his list display) and rewrites his tests to match; she does the
+#   当日キャンセル mark.** 部長: 森課長's test stays Wed 24 Feb, 納品 Fri 26 Feb; no change to the schedule. 鈴木さん: this
+#   week, instead of overtime like January, he comes in 三十分 early every morning. She phoned 小林さん back: both can be
+#   done in time for the 納品 on the 26th; he was relieved (受付の者も喜びます). Her 手帳: 「一覧：三十分ごと（鈴木さん）
+#   ／当日キャンセルの印（私）」.
+# Flow: open → mail_1 → mail_2 (なのに対して; 一時間ごとの代わりに) → mail_3 (お客様に対して) → think (一時間に対して枠が二つ)
+#   → call → seen (choice, both fine) → why (お客様に対して) → promise (choice; etiquette: promising both by tomorrow
+#   before checking → promise_again with the two others) → hang_up → report_q (typed: 一時間ごとの代わりに三十分ごとに
+#   表示してほしいそうです; the cancel mark alone, or both, are accepted too) → bucho_react (お客様に対する気配り) →
+#   tanaka_size (新しく作る代わりに) → suzuki_take → split (choice, both fine) → bucho_schedule → suzuki_plan (残業する
+#   代わりに) → suzuki_reply (choice, both fine; その代わり) → callback (typed: 二十六日の納品に間に合います and the like)
+#   → kobayashi_thanks → close (お客様に対しては) → done.
+# Grammar (coverage map rows for day 71, status new; notes created here):
+#   g-ni-taishite (vault "～に対して (kohtaan, vastakohtana)"): mail_2 (なのに対して), mail_3 (お客様に対して), think
+#     (一時間に対して, ratio), why, bucho_react (お客様に対する), close.
+#   g-kawari-ni (vault "～代わりに (sen sijaan, vastineeksi)"): mail_2 (一時間ごとの代わりに), tanaka_size (新しく作る代わりに),
+#     suzuki_plan (残業する代わりに); typed in report_q (hint model 一時間ごとの代わりに…); suzuki_reply's option says
+#     その代わり (options carry no teach).
+# Registers: 小林さん business keigo (mail and phone); 部長 casual and kind; 田中先輩 casual; 鈴木さん polite; the player
+#   keigo to 小林さん and 部長, です／ます to 鈴木さん.
+# Etiquette point: promising a client a date before checking with your team can cause trouble later; saying you'll check
+#   in-house and call back is the usual reply (hedged).
+# Reads: none. Flags set: none.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ.
+# validate warnings kept: merged dates and times (二月八日, 十時半), お送り／お待ち／お忙しい (お＋stem, as earlier quests),
+#   せる (the causative in させていただきます), and N／V in hint notes (grammar patterns), as earlier quests.
+id: day71-change-request
+title: 昼・小林さんからの相談
+review: ai-checked
+start: open
+readings:
+  小林: こばやし
+  鈴木: すずき
+  田中: たなか
+  森: もり
+  大川商事: おおかわしょうじ
+  青葉システム: あおばしすてむ
+  二月八日: にがつようか
+  月曜日: げつようび
+  金曜日: きんようび
+  水曜日: すいようび
+  一時間: いちじかん
+  三十分: さんじゅっぷん
+  十時: じゅうじ
+  十時半: じゅうじはん
+  一時半: いちじはん
+  一行: いちぎょう
+  二十四日: にじゅうよっか
+  二十六日: にじゅうろくにち
+  今日中: きょうじゅう
+  当日: とうじつ
+  先ほど: さきほど
+  少々: しょうしょう
+  毎朝: まいあさ
+  者: もの
+  行: { reading: ぎょう, pos: noun }
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  一覧: { id: 1167180, sense: 2 }      # 予約一覧: "summary, list, table" (as day64-new-project)
+  助かる: { id: 1344380, sense: 3 }    # 助かります: "to be helped, to be saved trouble"
+nodes:
+  open:
+    type: line
+    text: 二月八日、月曜日。昼休みから戻ると、大川商事の小林さんからメールが届いていた。先週の金曜日に送った、予約一覧の画面の画像についてだ。
+    source: authored
+    hints:
+      ja: お昼のあと、お客さんの会社の小林さんからメールが来ていました。金曜日に送った画面の写真のことです。
+      note: 「届く」＝送ったものが、相手のところに着く。「画像」＝コンピューターで見る絵や写真。「〜について」＝〜のことで。
+      en: Monday, the eighth of February. When I get back from lunch, there's a mail from Kobayashi-san at Okawa Shoji. It's about the image of the booking list screen I sent last Friday.
+    teach: { words: [届く, 画像] }
+    next: mail_1
+
+  mail_1:
+    type: line
+    style: document
+    text: いつもお世話になっております。大川商事の小林です。先日お送りいただいた予約一覧の画面を、ショールームの受付の者にも見てもらいました。一つ、ご相談があります。
+    source: authored
+    hints:
+      ja: 小林さんは、画面をショールームの受付の人に見せました。それで、一つ相談したいことがあるそうです。
+      note: 「先日」＝この前（少し前の日）。「受付の者」＝受付の人（自分の会社の人のことは、へりくだって「者」と言います）。「相談」＝どうしたらいいか、ほかの人と話すこと。
+      en: Thank you as always for your help. This is Kobayashi of Okawa Shoji. I showed the booking list screen you sent the other day to our showroom reception staff as well. There's one thing I'd like to consult you about.
+    teach: { words: [者, 相談] }
+    next: mail_2
+
+  mail_2:
+    type: line
+    style: document
+    text: 予約の枠は三十分ごとなのに対して、一覧は一時間ごとの表示なので、十時と十時半の予約が同じ行に並んでしまいます。一時間ごとの代わりに、三十分ごとに表示していただくことはできますでしょうか。
+    source: authored
+    hints:
+      ja: 予約は三十分ずつですが、リストは一時間ずつです。だから、十時の予約と十時半の予約がいっしょに出ます。三十分ずつにしてほしい、というお願いです。
+      note: 「〜なのに対して」＝二つをくらべて、ちがいを言う（予約は三十分、一覧は一時間）。「Nの代わりに」＝Nではなく、ほかのもので。「枠」＝予約できる時間の一つ一つ。「表示」＝画面に出すこと。「行（ぎょう）」＝表の横の一列。
+      en: The booking slots are every thirty minutes, whereas the list shows one row per hour, so the ten o'clock and ten-thirty bookings end up in the same row. Would it be possible to show them in thirty-minute rows instead of hourly ones?
+    teach: { words: [枠, 表示, 行], grammar: [g-ni-taishite, g-kawari-ni] }
+    next: mail_3
+
+  mail_3:
+    type: line
+    style: document
+    text: また、当日キャンセルのお客様に対して、一覧に印をつけていただけると助かります。お忙しいところ申し訳ありませんが、ご検討をよろしくお願いいたします。
+    source: authored
+    hints:
+      ja: もう一つのお願いです。その日に予約をやめたお客さんがわかるように、リストにマークをつけてほしいそうです。
+      note: 「Nに対して」＝Nに向けて（ここでは、そのお客様のところに）。「当日」＝その日。「印」＝マーク。「検討」＝よく考えること。
+      en: Also, it would help if you could put a mark in the list for customers who cancel on the day. I'm sorry to trouble you when you're busy, but I'd be grateful if you could consider it.
+    teach: { words: [当日, 印, 検討], grammar: [g-ni-taishite] }
+    next: think
+
+  think:
+    type: line
+    text: 三十分ごと……。確かに、一時間に対して枠が二つあるのに、一覧では一行しかない。読み終わったところで、机の電話が鳴った。
+    source: authored
+    hints:
+      ja: 本当にそうです。一時間に予約の枠が二つあるのに、リストには一つの行しかありません。その時、電話が鳴りました。
+      note: 「一時間に対して枠が二つ」＝一時間のあいだに枠が二つ（数と数をくらべる「に対して」）。「確かに」＝本当に、そのとおり。「鳴る」＝音が出る。
+      en: Every thirty minutes... It's true, there are two slots per hour, but only one row in the list. Just as I finish reading, the phone on my desk rings.
+    teach: { grammar: [g-ni-taishite] }
+    next: call
+
+  call:
+    type: line
+    speaker: client
+    text: お世話になっております。大川商事の小林です。先ほどメールをお送りしたのですが、ご覧いただけましたでしょうか。
+    source: authored
+    hints:
+      ja: 小林さんです。少し前にメールを送ったので、読んだかどうか聞いています。
+      note: 「先ほど」＝少し前に（「さっき」のていねいな言い方）。「ご覧いただく」＝見てもらう（尊敬語＋いただく）。
+      en: Thank you for your help as always. This is Kobayashi of Okawa Shoji. I sent you a mail a little while ago; have you had a chance to look at it?
+    next: seen
+
+  # Both are fine (no slip).
+  seen:
+    type: choice
+    text: 小林さんに、何て答えよう？
+    source: authored
+    hints:
+      ja: メールを読んだと答えましょう。お客さんなので、ていねいに話します。
+      note: 「拝見しました」＝見ました、読みました（謙譲語）。「〜たところです」＝ちょうど〜が終わった。
+      en: What should I say to Kobayashi-san?
+    options:
+      - text: はい、拝見しました。三十分ごとの表示と、当日キャンセルの印ですね。
+        en: Yes, I've read it. Thirty-minute rows, and a mark for same-day cancellations.
+        next: why
+      - text: はい、ちょうど今、読み終わったところです。
+        en: Yes, I've just finished reading it.
+        next: why
+
+  why:
+    type: line
+    speaker: client
+    text: 急なお願いで、すみません。受付の者が、お客様に対して「少々お待ちください」と言う時間を、できるだけ短くしたいんです。
+    source: authored
+    hints:
+      ja: 突然のお願いで、ごめんなさい、と言っています。受付の人がお客さんを待たせる時間を、短くしたいそうです。
+      note: 「お客様に対して」＝お客様に向けて。「急」＝思っていなかった時に、とつぜん。「少々」＝少し（ていねいな言い方）。
+      en: Sorry for the sudden request. Our reception staff want to keep the time they spend saying "One moment, please" to customers as short as they can.
+    teach: { grammar: [g-ni-taishite] }
+    next: promise
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  promise:
+    type: choice
+    text: 小林さんは、どのくらいでできるか知りたそうだ。
+    source: authored
+    hints:
+      ja: お客さんへの返事です。チームのみんなと話す前に、どう答えるのがいいでしょうか。
+      note: 「折り返し」＝あとで、こちらからもう一度電話すること。「社内」＝会社の中。「今日中に」＝今日が終わるまでに。
+      en: Kobayashi-san seems to want to know how long it will take.
+    options:
+      - text: 承知いたしました。社内で確認して、今日中に折り返しご連絡いたします。
+        en: Certainly. I'll check in-house and call you back today.
+        next: hang_up
+      - text: ありがとうございます。部長と相談して、今日中にお返事いたします。
+        en: Thank you. I'll talk it over with the department head and get back to you today.
+        next: hang_up
+      - text: 大丈夫です！ 二つとも、明日までにやります。
+        en: No problem! I'll have both done by tomorrow.
+        next: promise_again
+        etiquette:
+          ja: チームと確認する前に、お客様に「いつまでにできます」と約束すると、あとで困ることがあります。「社内で確認して、折り返しご連絡します」と答えるのが、ふつうです。
+          en: Promising a client a date before you have checked with your team can cause trouble later. Saying you'll check in-house and get back to them is the usual reply.
+
+  # After the slip: only the two remaining options, with an apology.
+  promise_again:
+    type: choice
+    speaker: client
+    text: 明日まで、ですか？ ありがたいですが……本当に大丈夫でしょうか。
+    source: authored
+    hints:
+      ja: 小林さんは少し心配しています。会社で確かめてから返事をする、と言いましょう。
+      note: 「失礼いたしました」＝すみませんでした（ていねいな言い方）。「確認する」＝本当にそうか、確かめる。
+      en: By tomorrow? That's kind of you, but... are you sure that's all right?
+    options:
+      - text: 失礼いたしました。社内で確認して、今日中に折り返しご連絡いたします。
+        en: I'm sorry. I'll check in-house and call you back today.
+        next: hang_up
+      - text: すみません、部長と相談して、今日中にお返事いたします。
+        en: I'm sorry, I'll talk it over with the department head and get back to you today.
+        next: hang_up
+
+  hang_up:
+    type: line
+    text: 電話を切って、すぐに部長の席へ行った。田中先輩と鈴木さんも呼んで、四人で画面を見る。
+    source: authored
+    hints:
+      ja: 電話が終わって、部長のところへ行きました。田中先輩と鈴木さんも来て、みんなで画面を見ます。
+      note: 「電話を切る」＝電話を終わりにする。「席」＝会社で、自分が座って仕事をするところ。「呼ぶ」＝来てください、と声をかける。
+      en: I hang up and go straight to the department head's desk. I call Tanaka-senpai and Suzuki-san over too, and the four of us look at the screen.
+    next: report_q
+
+  # Target: 一時間ごとの代わりに、三十分ごとに表示してほしいそうです (Nの代わりに). Saying only the thirty-minute rows,
+  # only the cancel mark, or both is a true report too, so all of them go to next (部長 then names both).
+  report_q:
+    type: input
+    speaker: yamamoto
+    text: 小林さんから電話？ 何だって？
+    source: authored
+    hints:
+      ja: 小林さんのお願いを、部長に伝えましょう。「一時間ごとの代わりに、三十分ごとに表示してほしいそうです」
+      note: 「Nの代わりに」＝Nではなく。「〜てほしいそうです」＝（小林さんが）〜てほしいと言っていました（伝聞）。「とのことです」も使えます。
+      en: A call from Kobayashi-san? What did he say? (Report his request, e.g. thirty-minute rows instead of hourly ones.)
+    accept:
+      - prefix: ['', 一覧を, 予約一覧を, 一覧の表示を, 予約一覧の表示を]
+        core: [一時間ごとの代わりに三十分ごとに表示してほしいそうです, 一時間ごとの代わりに三十分ごとにしてほしいそうです, 三十分ごとに表示してほしいそうです, 三十分ごとにしてほしいそうです, 三十分ごとに変えてほしいそうです, 一時間ごとの代わりに三十分ごとに表示してほしいとのことです, 三十分ごとに表示してほしいとのことです, 三十分ごとにしてほしいとのことです, 三十分ごとに表示してほしいと言っていました, 三十分ごとにしてほしいと言っていました, 三十分ごとに表示してほしいって言っていました, 三十分ごとにしてほしいって言っていました, 三十分ごとに表示してほしいということです, 三十分ごとに表示できないかということです, 三十分ごとにできないかというご相談です, 一時間ごとじゃなくて三十分ごとにしてほしいそうです, 一時間ごとではなく三十分ごとにしてほしいそうです, 一時間ごとではなく三十分ごとに表示してほしいそうです]
+      - prefix: ['', 一覧を三十分ごとにして、, 三十分ごとの表示と、, 一覧を三十分ごとに表示して、]
+        core: [当日キャンセルに印をつけてほしいそうです, 当日キャンセルの印をつけてほしいそうです, 当日キャンセルのお客様に印をつけてほしいそうです, 当日キャンセルに印をつけてほしいとのことです, 当日キャンセルの印をつけてほしいとのことです, 当日キャンセルの印もほしいそうです, 当日キャンセルにも印をつけてほしいそうです, 当日キャンセルのお客様に印をつけてほしいと言っていました]
+      - 三十分ごとの表示と、当日キャンセルの印です
+      - 三十分ごとの表示と当日キャンセルの印をお願いしたいそうです
+      - 予約一覧の変更のご相談です
+      - 予約一覧を変更してほしいそうです
+      - 一覧を変えてほしいそうです
+    next: bucho_react
+
+  bucho_react:
+    type: line
+    speaker: yamamoto
+    text: 三十分ごとの表示と、当日キャンセルの印か。お客様に対する気配りだな。小林さんらしい。
+    source: authored
+    hints:
+      ja: 部長は、お願いの内容をまとめて言いました。お客さんのことをよく考えていて、小林さんらしいと思っています。
+      note: 「Nに対するN」＝Nに向けたN（「お客様に対する気配り」）。「気配り」＝ほかの人のために、いろいろ気をつけること。「〜らしい」＝いかにも〜という感じ。
+      en: Thirty-minute rows and a mark for same-day cancellations, eh. That's consideration for the customers. Very like Kobayashi-san.
+    teach: { words: [気配り], grammar: [g-ni-taishite] }
+    next: tanaka_size
+
+  tanaka_size:
+    type: line
+    speaker: tanaka
+    text: 画面を新しく作る代わりに、今の一覧の行を三十分ごとに分けるだけだから、そんなに大きな変更じゃないと思う。
+    source: authored
+    hints:
+      ja: 新しい画面はいりません。今のリストの行を分けるだけなので、小さい変更だ、と田中先輩は思っています。
+      note: 「V（普通形）＋代わりに」＝そうしないで、ほかのことをする。「分ける」＝一つのものを、いくつかにする。「変更」＝変えること。
+      en: Instead of building a new screen, it's just splitting the current list's rows into thirty minutes, so I don't think it's that big a change.
+    teach: { words: [分ける, 変更], grammar: [g-kawari-ni] }
+    next: suzuki_take
+
+  suzuki_take:
+    type: line
+    speaker: suzuki
+    text: 一覧の表示は僕の担当なので、三十分ごとの行は僕がやります。テストも、新しい行に合わせて書き直します。
+    source: authored
+    hints:
+      ja: リストの表示は鈴木さんの仕事なので、鈴木さんがやります。テストも直します。
+      note: 「担当」＝その仕事をする役（の人）。「Nに合わせる」＝Nと合うようにする。「書き直す」＝もう一度書く、書いて直す。
+      en: The list display is my part, so I'll do the thirty-minute rows. I'll rewrite the tests to match the new rows, too.
+    teach: { words: [担当, 合わせる, 書き直す] }
+    next: split
+
+  # Both are fine (no slip): either way she takes the cancel mark.
+  split:
+    type: choice
+    text: 当日キャンセルの印は、どうしよう？
+    source: authored
+    hints:
+      ja: もう一つの仕事を、だれがするか決めましょう。
+      note: 「担当する」＝その仕事をする役になる。「分ける」＝いくつかにする。
+      en: What about the mark for same-day cancellations?
+    options:
+      - text: じゃあ、キャンセルの印は私がやります。
+        en: Then I'll do the cancellation mark.
+        next: bucho_schedule
+      - text: 二人で分けましょう。印のほうは、私が担当します。
+        en: Let's split it between us. I'll take the mark.
+        next: bucho_schedule
+
+  bucho_schedule:
+    type: line
+    speaker: yamamoto
+    text: よし。森課長のテストは二十四日、納品は二十六日のまま。予定は変えないで行こう。
+    source: authored
+    hints:
+      ja: お客さんのテストの日も、システムを渡す日も、変わりません。
+      note: 「納品」＝作ったものを、お客様に渡すこと。「〜のまま」＝変わらないで、そのとおり。「予定」＝これからすること、その日。
+      en: Right. Section Chief Mori's test stays on the twenty-fourth, and the delivery on the twenty-sixth. We'll go ahead without changing the schedule.
+    teach: { words: [納品, 予定] }
+    next: suzuki_plan
+
+  suzuki_plan:
+    type: line
+    speaker: suzuki
+    text: 一月みたいに夜遅くまで残業する代わりに、今週は毎朝、三十分早く来ます。
+    source: authored
+    hints:
+      ja: 鈴木さんは、一月のように夜遅くまで働かないで、朝早く来ることにしました。
+      note: 「V（普通形）＋代わりに」＝そうしないで、ほかのことをする。「残業」＝決まった時間のあとも仕事をすること。「毎朝」＝毎日の朝。
+      en: Instead of staying late doing overtime like in January, I'll come in thirty minutes early every morning this week.
+    teach: { words: [残業], grammar: [g-kawari-ni] }
+    next: suzuki_reply
+
+  # Both are fine (no slip).
+  suzuki_reply:
+    type: choice
+    text: 鈴木さん、一月より、ずっと落ち着いている。
+    source: authored
+    hints:
+      ja: 鈴木さんに、声をかけましょう。
+      note: 「その代わり」＝そのかわりに（こちらからもお願いがある）。「無理をする」＝できないほど、がんばりすぎる。
+      en: Suzuki-san is much calmer than in January.
+    options:
+      - text: いいですね。でも、無理はしないでくださいね。
+        en: Sounds good. But don't overdo it.
+        next: callback
+      - text: いいですね。その代わり、困ったらすぐ聞いてくださいね。
+        en: Sounds good. In return, ask me right away if you get stuck.
+        next: callback
+
+  # Typed: her reply to 小林さん on the callback. Any true report that it can be done in time goes to next.
+  callback:
+    type: input
+    speaker: client
+    text: はい、大川商事の小林です。……お電話ありがとうございます。それで、いかがでしたか。
+    source: authored
+    hints:
+      ja: 席に戻って、小林さんに電話しました。二つとも、予定どおりできると伝えましょう。「二十六日の納品に間に合います」
+      note: 「間に合う」＝決まった時間までに終わる。「対応する」＝相手の言うことに合わせて、必要なことをする。「予定どおり」＝予定と同じに。
+      en: Yes, Kobayashi of Okawa Shoji speaking. ...Thank you for calling. So, how did it go? (Tell him both can be done in time for the delivery on the 26th.)
+    accept:
+      - prefix: ['', 二つとも, 両方とも, 両方, どちらも, 三十分ごとの表示も当日キャンセルの印も, はい、, はい、二つとも, はい、両方とも, お世話になっております。, お世話になっております。二つとも]
+        core: [二十六日の納品に間に合います, 納品に間に合います, 間に合います, 対応できます, 対応いたします, 対応させていただきます, 予定どおり納品できます, 二十六日に納品できます, 二十六日の納品までにできます, 大丈夫です, できます, 予定どおりできます, 納品までに対応できます, 納品までに対応いたします]
+      - 納品は二十六日のままで大丈夫です
+      - 予定は変わりません
+      - 予定どおり二十六日に納品いたします
+      - 二十六日の納品に間に合わせます
+    next: kobayashi_thanks
+
+  kobayashi_thanks:
+    type: line
+    speaker: client
+    text: 本当ですか。助かります。受付の者も喜びます。では、二十四日、よろしくお願いいたします。
+    source: authored
+    hints:
+      ja: 小林さんは安心しました。受付の人もうれしいはずです、と言っています。
+      note: 「助かる」＝困っていたのが、楽になる（ありがたい）。「喜ぶ」＝うれしい気持ちを表す。
+      en: Really? That's a great help. The reception staff will be delighted. Well then, I look forward to the twenty-fourth.
+    teach: { words: [助かる] }
+    next: close
+
+  close:
+    type: line
+    text: 手帳に書いた。「一覧：三十分ごと（鈴木さん）／当日キャンセルの印（私）」。小さな変更だけど、受付で待つお客様に対しては、大きな違いかもしれない。
+    source: authored
+    hints:
+      ja: やることを手帳に書きました。変更は小さいけれど、お客さんにとっては大きく変わるかもしれない、と思いました。
+      note: 「Nに対しては」＝Nにとっては、Nから見ると。「違い」＝同じではないところ。「手帳」＝予定などを書く小さいノート。
+      en: "I write in my planner: \"List: 30-minute rows (Suzuki-san) / same-day cancellation mark (me).\" It's a small change, but for the customers waiting at reception it might make a big difference."
+    teach: { words: [手帳, 違い], grammar: [g-ni-taishite] }
+    next: done
+
+  done:
+    type: end
