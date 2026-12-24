@@ -1,0 +1,326 @@
+# Day 64, 夜 at home (Monday 1 February 2027): LINE with ハルト (f-m only; presentation: phone; C T). Ruling 6: his
+#   mother proposes a visit. Ruling 8: this quest's ないといけない is taught for all profiles the same day in
+#   day64-new-project (テストを全部終わらせないといけない).
+# Canon before tonight: day63-parents-hint (his mother saw the 雪野 photos and wants to meet her; his 親父 is quiet but
+#   kind; no date, February or March; she is nervous about clothes and a 手土産; flag `parents_answer` = yes | think,
+#   unset → think); day64-new-project (development started; she leads 鈴木さん on the 予約一覧 screen).
+# New canon: ハルト told his mother her answer (yes: she wants to meet them; think: he told her not to rush, and his
+#   mother said she'd wait any time). **His mother invites her for lunch on a Saturday in February at his parents' home,
+#   about 四十分 by train from here.** She says she'd like to go (both choices; on the think path this is her answer
+#   now): flag `parents_answer` = yes is set here for every f-m player, so later quests can count on it. **They will
+#   fix the date when they meet on Sunday** (ハルト asks his mother which Saturday first; day 70). ハルト: no need to
+#   worry about a 手土産 (she brings a small one anyway; on the slip path she first said she'd come empty-handed) and
+#   ordinary clothes are fine. Her list before the visit: decide the clothes, think of a 手土産, practise her 敬語.
+# Flow: home → h_hi → day_reply (choice, both fine) → mama_branch (parents_answer = yes → h_mama_yes, else
+#   h_mama_think) → h_invite (土曜日に昼ごはん; 電車で四十分) → invite_reply (choice, both fine; sets parents_answer
+#   yes) → h_glad (日曜に会った時に決めよう) → many (考えないといけないことがたくさん) → worry_q (typed target:
+#   手土産を考えないといけない／服を決めないといけない; a worry without ないと branches to worry_plain, 大丈夫 to
+#   worry_none, each answered by ハルト with ないといけない) → h_temiyage (気にしなくていい) → temiyage (choice;
+#   etiquette: coming empty-handed → temiyage_again with the two others) → h_normal (普通でいい) → list (her list,
+#   ないといけない) → h_night → close → done.
+# Grammar (coverage map row for day 64, status new; note g-nai-to-ikenai created in day64-new-project):
+#   g-nai-to-ikenai (vault "Vないといけない (taytyy)"): many, worry_plain, worry_none, list; typed in worry_q.
+#   Review: none (C T scene).
+# Speech: ハルト casual male (〜な, 〜じゃん, 〜だろ, 母さん, 親父); the player plain casual.
+# Etiquette point: even when told not to bother, many people bring a small 手土産 when visiting someone's family home
+#   for the first time (hedged: what is expected varies by family).
+# Reads: parents_answer (yes → h_mama_yes; think／unset → h_mama_think). Flags set: parents_answer = yes.
+# Relationships: partner +1 on invite_reply.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ, and expands なきゃ／なくちゃ.
+id: day64-parents-line
+title: 夜・ハルトのお母さんから
+review: unreviewed
+presentation: phone
+profiles: [f-m]
+start: home
+readings:
+  LINE: らいん
+  母さん: かあさん
+  親父: おやじ
+  九時半: くじはん
+  四十分: よんじゅっぷん
+  日曜: にちよう
+  初日: しょにち
+  手土産: てみやげ
+  手ぶら: てぶら
+  何て: なんて
+  二人: ふたり
+  昼ごはん: ひるごはん
+  考えすぎる: かんがえすぎる   # merged (teach word)
+  気にし: { reading: きにし, base: 気にする }   # 気にしなくていい／気にしない: merged (teach word)
+senses: {}
+nodes:
+  home:
+    type: line
+    text: 夜九時半。開発の初日で、少し疲れた。お風呂から出ると、ハルトからLINEが来ていた。
+    source: authored
+    hints:
+      ja: 新しい仕事が始まった最初の日で、疲れました。お風呂のあと、ハルトからメッセージが来ていました。
+      note: 「初日」＝始まった最初の日。「お風呂から出る」＝お風呂が終わる。
+      en: Half past nine at night. The first day of development, and I'm a little tired. When I get out of the bath, there's a LINE from Haruto.
+    teach: { words: [初日, 疲れる] }
+    next: h_hi
+
+  h_hi:
+    type: line
+    speaker: partner
+    text: お疲れ。開発、今日からだったよな。どうだった？
+    source: authored
+    hints:
+      ja: ハルトは、新しい仕事の一日目がどうだったか、聞いています。
+      note: 「お疲れ」＝お疲れさま（くだけた言い方）。「〜だったよな」＝〜だったね（男性の話し言葉）。
+      en: Hey, good work today. Development started today, right? How did it go?
+    next: day_reply
+
+  # Both replies are fine (no slip).
+  day_reply:
+    type: choice
+    text: 何て返そう？
+    source: authored
+    hints:
+      ja: 今日の仕事のことを、くだけた言葉で返しましょう。
+      note: 「任される」＝ほかの人から、仕事をまかせてもらう。「後輩」＝自分より後から入った人。
+      en: What should I reply?
+    options:
+      - text: 疲れたけど、楽しかった。後輩と二人で、新しい画面を作ることになったの。
+        en: Tiring, but fun. I'm making a new screen together with my junior.
+        next: mama_branch
+      - text: 新しい画面を任されたよ！ 後輩を引っ張ってくれって。
+        en: I've been given a new screen! I'm supposed to lead my junior.
+        next: mama_branch
+
+  mama_branch:
+    type: branch
+    if: { flag: parents_answer, equals: yes }
+    then: h_mama_yes
+    else: h_mama_think
+
+  h_mama_yes:
+    type: line
+    speaker: partner
+    text: すごいじゃん。……それでさ、この前のこと。会いたいって言ってくれたって、母さんに伝えたんだ。そしたら、すごく喜んでた。
+    source: authored
+    hints:
+      ja: ハルトは、私が会いたいと言ったことを、お母さんに話しました。お母さんはとてもうれしそうだったそうです。
+      note: 「伝える」＝ほかの人の話を、相手に言う。「喜ぶ」＝うれしく思う。「そしたら」＝そうしたら。
+      en: That's great. ...So, about the other day. I told Mum you said you'd like to meet her. She was really happy.
+    teach: { words: [伝える, 喜ぶ] }
+    next: h_invite
+
+  h_mama_think:
+    type: line
+    speaker: partner
+    text: すごいじゃん。……それでさ、この前のこと。急がなくていいって、母さんに伝えたんだ。そしたら母さん、「いつでも待ってる」って喜んでた。
+    source: authored
+    hints:
+      ja: ハルトは、急がなくていいとお母さんに話しました。お母さんは、いつでも待っていると言って、うれしそうだったそうです。
+      note: 「伝える」＝ほかの人の話を、相手に言う。「喜ぶ」＝うれしく思う。「いつでも」＝どんな時でも。
+      en: That's great. ...So, about the other day. I told Mum there's no rush. And she said, "I'll be waiting, any time," and she was happy.
+    teach: { words: [伝える, 喜ぶ] }
+    next: h_invite
+
+  h_invite:
+    type: line
+    speaker: partner
+    text: で、母さんが、二月のどこかの土曜日に、うちに昼ごはんを食べに来ないかって。実家は、ここから電車で四十分ぐらいなんだ。
+    source: authored
+    hints:
+      ja: ハルトのお母さんが、二月の土曜日に、お昼ごはんを食べに来てほしいと言っています。ハルトの親の家は、電車で四十分です。
+      note: 「〜に来ないか」＝来ませんか（さそう言い方）。「実家」＝親が住んでいる家。「〜ぐらい」＝だいたい。
+      en: And Mum's asking if you'd like to come over for lunch on a Saturday sometime in February. My parents' place is about forty minutes from here by train.
+    teach: { words: [昼ごはん, 実家] }
+    next: invite_reply
+
+  # Both answers say yes (no slip); this is her answer to his mother now, so both set parents_answer yes.
+  invite_reply:
+    type: choice
+    text: ハルトのお母さんが、うちに来てって。どう返そう？
+    source: authored
+    hints:
+      ja: さそわれました。行きたい気持ちを、くだけた言葉で伝えましょう。
+      note: 「誘う」＝一緒に何かしよう、と声をかける。「行かせて」＝行かせてください（くだけた言い方）。
+      en: His mother wants me to come over. How should I reply?
+    options:
+      - text: 行きたい！ 誘ってくれて、うれしい。
+        en: I'd love to! I'm so happy she invited me.
+        next: h_glad
+        effects: { flags: { parents_answer: yes }, relationships: { partner: 1 } }
+      - text: うん、ぜひ行かせて。すごく緊張するけど。
+        en: Yes, please let me come. I'm really nervous, though.
+        next: h_glad
+        effects: { flags: { parents_answer: yes }, relationships: { partner: 1 } }
+
+  h_glad:
+    type: line
+    speaker: partner
+    text: ほんと？ よかった。どの土曜日がいいか、母さんに聞いておく。日にちは、日曜に会った時に一緒に決めよう。
+    source: authored
+    hints:
+      ja: ハルトはうれしそうです。お母さんに都合のいい土曜日を聞いて、日曜日に二人で日を決めるつもりです。
+      note: 「聞いておく」＝前もって聞く（〜ておく）。「日にち」＝何日か、ということ。「決める」＝どれにするか、はっきりさせる。
+      en: Really? Great. I'll ask Mum which Saturday works. Let's decide the date together when we meet on Sunday.
+    teach: { words: [日にち, 決める] }
+    next: many
+
+  many:
+    type: line
+    text: うれしい。でも、ハルトのご両親に会うんだ。考えないといけないことが、たくさんある。
+    source: authored
+    hints:
+      ja: うれしいですが、ハルトのお父さんとお母さんに会う前に、準備することがたくさんあります。
+      note: 「Vないといけない」＝しなければいけない（「考えない」＋といけない）。「ご両親」＝相手のお父さんとお母さん（ていねいな言い方）。
+      en: I'm happy. But I'm going to meet Haruto's parents. There's so much I have to think about.
+    teach: { words: [両親], grammar: [g-nai-to-ikenai] }
+    next: worry_q
+
+  # Target: 手土産を考えないといけない／服を決めないといけない (ないといけない). A worry said without ないと goes to
+  # worry_plain; "nothing / fine" to worry_none; ハルト answers both with ないといけない.
+  worry_q:
+    type: input
+    speaker: partner
+    text: なんか、心配なことある？
+    source: authored
+    hints:
+      ja: しなければならないことを言いましょう。「手土産を考えないといけない」「服を決めないといけない」
+      note: 「Vないといけない」＝しなければいけない。「考えない」「決めない」（ない形）＋といけない。くだけて「〜ないと」だけでも言います。
+      en: Anything you're worried about? (Say what you have to do, e.g. think of a gift or decide what to wear.)
+    accept:
+      - prefix: ['', うん、, うーん、, まず, とりあえず]
+        core: [手土産を考えないといけない, 手土産を決めないといけない, 手土産を選ばないといけない, 手土産を買わないといけない, 服を決めないといけない, 何を着ていくか決めないといけない, 着ていく服を決めないといけない, 服を選ばないといけない, 服を買わないといけない, 敬語を練習しないといけない, 手土産と服を決めないといけない, 服と手土産を決めないといけない, 手土産も服も決めないといけない, 手土産を考えないと, 服を決めないと, 手土産を考えなければいけない, 服を決めなければいけない, 手土産を考えなければならない, 服を決めなければならない, 手土産を考えないといけません, 服を決めないといけません, 手土産を考えないといけないんだ, 服を決めないといけないんだ, 手土産を考えないといけないから]
+    next: h_temiyage
+    branches:
+      - accept:
+          - prefix: ['', うん、, うーん、]
+            core: [何を着ていけばいいか分からない, 何を着ていけばいいかな, 何を着ていこう, 手土産は何がいいかな, 手土産、何がいい, 服が心配, 手土産が心配, 緊張する, すごく緊張する, ちゃんと話せるか心配, 敬語が心配, 気に入ってもらえるか心配]
+        next: worry_plain
+      - accept:
+          - prefix: ['', うん、, ううん、]
+            core: [大丈夫, 特にない, 何もない, ない, 今は大丈夫]
+        next: worry_none
+
+  worry_plain:
+    type: line
+    speaker: partner
+    text: だよな。服とか手土産とか、考えないといけないことが多いよな。
+    source: authored
+    hints:
+      ja: ハルトも、服やお土産のことを考える必要があると思っています。
+      note: 「Vないといけない」＝しなければいけない。「〜とか〜とか」＝例をいくつか言う言い方。
+      en: Right. Clothes, a gift... there's a lot you have to think about.
+    teach: { words: [服], grammar: [g-nai-to-ikenai] }
+    next: h_temiyage
+
+  worry_none:
+    type: line
+    speaker: partner
+    text: ほんとに？ 俺なら、服も手土産も考えないといけなくて、もう緊張してるけど。
+    source: authored
+    hints:
+      ja: ハルトは、自分だったら服やお土産のことを考える必要があって、緊張すると言っています。
+      note: 「Vないといけない」＝しなければいけない。「俺なら」＝もし私だったら（男性の言い方）。
+      en: Really? If it were me, I'd have to think about clothes and a gift, and I'd already be nervous.
+    teach: { words: [服], grammar: [g-nai-to-ikenai] }
+    next: h_temiyage
+
+  h_temiyage:
+    type: line
+    speaker: partner
+    text: でも、手土産なんて気にしなくていいって。母さん、そういうの気にしないから。
+    source: authored
+    hints:
+      ja: ハルトは、お土産のことは心配しなくていい、お母さんは気にしない人だ、と言っています。
+      note: 「手土産」＝人の家に行く時に持っていくお菓子など。「気にする」＝心配する、大事なことだと思う。「〜なんて」＝〜など（軽く言う言い方）。
+      en: But you don't have to worry about a gift. Mum doesn't care about that kind of thing.
+    teach: { words: [手土産, 気にする] }
+    next: temiyage
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  temiyage:
+    type: choice
+    text: 手土産は気にしなくていい、と言われた。何て返そう？
+    source: authored
+    hints:
+      ja: 初めて人の家に行く時のことを考えて、返事を選びましょう。
+      note: 「手ぶら」＝何も持たないこと。「好きなもの」＝好きな食べ物など。
+      en: He says not to worry about a gift. What should I reply?
+    options:
+      - text: ありがとう。でも初めてだから、小さいものを持っていくね。
+        en: Thanks. But it's my first visit, so I'll bring something small.
+        next: h_normal
+      - text: じゃあ、お母さんとお父さんの好きなもの、今度教えて。
+        en: Then tell me what your mum and dad like sometime.
+        next: h_normal
+      - text: そっか、じゃあ手ぶらで行くね。
+        en: Oh, OK, then I'll come empty-handed.
+        next: temiyage_again
+        etiquette:
+          ja: 「気にしなくていい」と言われても、初めて相手の家に行く時は、小さな手土産を持っていくのがふつうだと考える人が多いです（家によって考え方はちがいます）。
+          en: Even when told not to worry, many people consider it normal to bring a small gift when visiting someone's family home for the first time (families differ).
+
+  # After the slip: only the two remaining options.
+  temiyage_again:
+    type: choice
+    speaker: partner
+    text: ……あ、でも、手ぶらはさすがに母さんも気にするかも。
+    source: authored
+    hints:
+      ja: ハルトは、何も持っていかないのは、お母さんも気にするかもしれない、と言い直しました。ほかの返事を選びましょう。
+      note: 「手ぶら」＝何も持たないこと。「さすがに」＝いくら〜でも、やはり。
+      en: ...Ah, but empty-handed, even Mum might mind that.
+    teach: { words: [手ぶら] }
+    options:
+      - text: ありがとう。でも初めてだから、小さいものを持っていくね。
+        en: Thanks. But it's my first visit, so I'll bring something small.
+        next: h_normal
+      - text: じゃあ、お母さんとお父さんの好きなもの、今度教えて。
+        en: Then tell me what your mum and dad like sometime.
+        next: h_normal
+
+  h_normal:
+    type: line
+    speaker: partner
+    text: わかった、聞いとく。服も、普通でいいからな。いつもの{player}で来てくれれば、それでいい。
+    source: authored
+    hints:
+      ja: ハルトは、お母さんたちに聞いておくと言いました。服も特別じゃなくていい、いつもの私でいい、と言っています。
+      note: 「聞いとく」＝聞いておく（話し言葉）。「普通」＝特別ではない、いつもと同じ。
+      en: Got it, I'll ask them. And ordinary clothes are fine. Just come as the usual you, that's all.
+    teach: { words: [普通] }
+    next: list
+
+  list:
+    type: line
+    text: 普通って、なんだろう。それまでに、服を決めないといけない。手土産も考えないといけない。敬語も、ちゃんと練習しておかないと。
+    source: authored
+    hints:
+      ja: その日までに、着る服を決める必要があります。お土産も考えて、ていねいな話し方の練習もします。
+      note: 「Vないといけない」＝しなければいけない。「〜ないと」＝〜ないといけない（くだけた言い方）。「敬語」＝目上の人に使う、ていねいな言葉。「練習」＝上手になるために、何回もすること。
+      en: What does "ordinary" even mean? Before then I have to decide what to wear. And I have to think of a gift. I should practise my polite Japanese properly, too.
+    teach: { words: [敬語, 練習], grammar: [g-nai-to-ikenai] }
+    next: h_night
+
+  h_night:
+    type: line
+    speaker: partner
+    text: あんまり考えすぎるなよ。明日も仕事だろ。おやすみ。
+    source: authored
+    hints:
+      ja: ハルトは、考えすぎないで、と言っています。明日も仕事なので、もう寝よう、と言っています。
+      note: 「考えすぎる」＝考えることが多すぎる（〜すぎる）。「〜なよ」＝〜しないで（男性の話し言葉）。
+      en: Don't overthink it. You've got work tomorrow too, right? Good night.
+    teach: { words: [考えすぎる] }
+    next: close
+
+  close:
+    type: line
+    text: 「おやすみ」と返して、スマホを置いた。それから、クローゼットを開けてみた。……やっぱり、今夜はもう寝よう。
+    source: authored
+    hints:
+      ja: おやすみと返事をしました。服を入れる場所を開けてみましたが、今日はもう寝ることにしました。
+      note: 「クローゼット」＝服を入れておく所。「置く」＝物をどこかに下ろす。「やっぱり」＝考えたけれど、やはり。
+      en: I reply "Good night" and put my phone down. Then I open my wardrobe... No, I'll go to bed tonight after all.
+    teach: { words: [クローゼット] }
+    next: done
+
+  done:
+    type: end
