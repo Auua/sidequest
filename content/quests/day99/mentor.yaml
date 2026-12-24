@@ -1,0 +1,385 @@
+# Day 99, 昼 at the office (Monday 8 March 2027; all profiles; C T). Story ruling 2: a new role. At this morning's 朝会
+#   山本部長 made it official: from April the player is 大川商事's 担当 and leads the 予約システム, 田中さんに代わって.
+#   After lunch 中村さん congratulates her; 田中先輩 shows her the 担当者変更 mail to 小林さん (私に代わり、弊社の{player}が…)
+#   and gives her one piece of advice (一人で抱え込むべきではない); 部長, passing, adds 報告は早くするべきだ; 鈴木さん asks
+#   her to go on mentoring him.
+# Canon before today: day 9 (she is 鈴木さん's 指導係); day 82 (田中先輩 to the 横浜支社 from 1 April); day 88 (from April
+#   she is 大川商事's 窓口, 担当することになる); day 92 (the three-way call with 小林さん, introduced as the contact from
+#   April; the 年度末報告書 due Fri 26 Mar, written together); day 95 (田中先輩's tip for her first year: 一人で悩まないで、
+#   すぐ聞くこと; her last office day is Fri 12 Mar). 鈴木さん calls her 田中さん; 小林さん is a man.
+# Flow: open (朝会: 部長 announced it) → announce (部長's words, に代わって) → applause → nakamura_congrats (大役) → praise
+#   (choice; etiquette: answering a congratulation boastfully is the slip → praise_again with the two others) → tanaka_hears
+#   (私に代わって) → mail_intro → mail (document: に代わり) → tanaka_mail → tanaka_advice (抱え込むべきではない) →
+#   tanaka_story → beki_q (typed: すぐ相談するべきです and family; 報告 branches to tanaka_houkoku, 田中さんに… to
+#   tanaka_me) → tanaka_yes → buchou_comes → buchou_pass (報告は早くするべきだ) → reply_buchou (choice, both fine) →
+#   buchou_ok → suzuki → tanaka_suzuki → close → done.
+# Grammar (coverage map, day 99; must-teach):
+#   g-ni-kawatte (new; vault "～にかわって・にかわり (jonkun puolesta, sijaan)"): announce (田中さんに代わって),
+#     tanaka_hears (私に代わって), mail (私に代わり: the written form).
+#   g-beki (new; vault "Vべきだ (pitaisi tehda, velvollisuus)"): tanaka_advice (抱え込むべきではない), beki_q (typed:
+#     相談するべきです), buchou_pass (報告は早くするべきだ).
+# Registers: 部長 plain and kind; 田中先輩 casual and warm, business mail style in the document; 中村さん casual; 鈴木さん
+#   polite; the player です／ます to all.
+# Etiquette point: when colleagues congratulate you on a new role, many people thank them and answer a little modestly;
+#   sounding too sure of yourself can come across as boastful (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 99 mentor"): 部長 announced it at the 朝会; 田中先輩 sent 小林さん the 担当者変更のお知らせ
+#   at 二時 with the player in CC (replies from 小林さん: the player answers them from now); 田中先輩's first-year story: she
+#   tried to fix a mistake alone and made it worse; 部長: 田中さんと同じようにやれ、とは言わない; her own way is fine.
+# validate warnings kept: 三月八日 and 四月一日 (dates merged by readings:, read correctly), 一年目 and 三週間 (merged for
+#   their readings), CC (no entry; explained in the hint), 本当は and N and せる (hint/option tokens: 言わせて is the causative).
+id: day99-mentor
+title: 昼・新しい役目
+review: ai-checked
+start: open
+readings:
+  田中: たなか
+  鈴木: すずき
+  中村: なかむら
+  小林: こばやし
+  山本: やまもと
+  大川商事: おおかわしょうじ
+  青葉: あおば
+  四月: しがつ
+  四月一日: しがつついたち
+  三月八日: さんがつようか
+  二時: にじ
+  一年目: いちねんめ
+  三週間: さんしゅうかん
+  抱え込む: かかえこむ
+  抱え込ま: { reading: かかえこま, base: 抱え込む }
+  担当者: たんとうしゃ
+  何て: なんて
+  弊社: へいしゃ
+  御社: おんしゃ
+  大役: たいやく
+  欄: らん
+  一人: ひとり
+  今後とも: こんごとも   # merged: kuromoji splits 今後＋とも
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  やりとり: 1012940                  # giving and taking, exchange (of mails and calls)
+  中心: { id: 1424550, sense: 1 }     # 中心になる: be at the centre (lead)
+  抱え込む: { id: 1633980, sense: 2 } # to take upon oneself (not "hold in one's arms")
+  今後とも: 2133820
+  起きる: { id: 1223640, sense: 3 }  # 問題が起きる: to occur, to happen
+nodes:
+  open:
+    type: line
+    text: 三月八日、月曜日。今朝の朝会で、山本部長が、四月からの新しい担当を、みんなの前で正式に発表した。
+    source: authored
+    hints:
+      ja: 今日の朝の会議で、部長が、四月からだれが何の仕事をするか、みんなに言いました。
+      note: 「朝会」＝朝の短い会議。「正式に」＝きちんと決まったこととして。「発表する」＝みんなに知らせる。
+      en: Monday, the eighth of March. At this morning's meeting, Department Head Yamamoto officially announced the new roles from April in front of everyone.
+    teach: { words: [正式, 発表] }
+    next: announce
+
+  announce:
+    type: line
+    speaker: yamamoto
+    text: 四月から、田中さんに代わって、{player}さんが大川商事の担当になります。予約システムも、{player}さんが中心になって進めてください。
+    source: authored
+    hints:
+      ja: 四月から、田中先輩がしていた大川商事の仕事を、{player}さんがします。予約システムの仕事も、{player}さんがリーダーです。
+      note: 「Nに代わって」＝Nがしていたことを、ほかの人がかわりにする。「中心になる」＝いちばん大事な役をする、まとめる。
+      en: From April, you'll take over Okawa Shoji from Tanaka-san. Please lead the booking system too.
+    teach: { words: [担当, 中心], grammar: [g-ni-kawatte] }
+    next: applause
+
+  applause:
+    type: line
+    text: みんなが拍手してくれた。うれしい。でも、本当に大丈夫かな。……昼休みのあと、中村さんが席に来た。
+    source: authored
+    hints:
+      ja: みんなが手をたたいてくれました。うれしいけれど、少し心配です。お昼のあと、中村さんが来ました。
+      note: 「拍手」＝手をたたくこと。「〜かな」＝自分に聞くような、ひとりごとの言い方。
+      en: Everyone clapped. I'm happy. But will I really be all right? ...After the lunch break, Nakamura-san came over to my desk.
+    teach: { words: [拍手] }
+    next: nakamura_congrats
+
+  nakamura_congrats:
+    type: line
+    speaker: nakamura
+    text: 改めて、おめでとう！ 田中さんの後なんて、大役だよね。
+    source: authored
+    hints:
+      ja: 中村さんが、もう一度「おめでとう」と言いました。田中先輩の後の仕事は、大事な仕事だと言っています。
+      note: 「改めて」＝もう一度、あらためて。「大役」＝大事で、責任の重い役目。「〜なんて」＝おどろきや気持ちを強く言う。
+      en: Congratulations, again! Following Tanaka-san, that's a big role, isn't it?
+    teach: { words: [改めて, 大役] }
+    next: praise
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  praise:
+    type: choice
+    text: 中村さんに、何て答えよう。
+    source: authored
+    hints:
+      ja: 「おめでとう」と言われました。どう答えるか選びましょう。
+      note: 「〜おかげです」＝その人が助けてくれたので、いい結果になった。「不安」＝心配で、落ち着かない気持ち。
+      en: What should I say to Nakamura-san?
+    options:
+      - text: ありがとうございます。まだ不安ですけど、がんばります。
+        en: Thank you. I'm still nervous, but I'll do my best.
+        next: tanaka_hears
+      - text: ありがとうございます。田中さんが、いろいろ教えてくださったおかげです。
+        en: Thank you. It's all thanks to everything Tanaka-san taught me.
+        next: tanaka_hears
+      - text: まあ、私ならできると思っていました。
+        en: Well, I always thought I could do it.
+        next: praise_again
+        etiquette:
+          ja: 職場で新しい役目を「おめでとう」と言われた時は、お礼を言って、「まだ不安です」「〇〇さんのおかげです」のように、少しひかえめに答える人が多いです。自信がありすぎるように聞こえると、えらそうだと思われることがあります。
+          en: When colleagues congratulate you on a new role, many people thank them and answer a little modestly ("I'm still nervous", "it's thanks to so-and-so"). Sounding too sure of yourself can come across as boastful.
+
+  # After the slip: only the two remaining options, as a joke taken back.
+  praise_again:
+    type: choice
+    speaker: nakamura
+    text: お、すごい自信だね……（笑）。
+    source: authored
+    hints:
+      ja: 中村さんは、少し笑っています。もう一度、答え直しましょう。
+      note: 「冗談です」＝本気ではありません。言ったことを笑って取り消す時に使う。
+      en: Oh, that's confidence for you... (lol)
+    options:
+      - text: ……なんて、冗談です。本当は、まだ不安です。がんばります。
+        en: ...Just kidding. Honestly, I'm still nervous. I'll do my best.
+        next: tanaka_hears
+      - text: ……冗談です。田中さんが、いろいろ教えてくださったおかげです。
+        en: ...I'm joking. It's all thanks to everything Tanaka-san taught me.
+        next: tanaka_hears
+
+  tanaka_hears:
+    type: line
+    speaker: tanaka
+    text: 聞こえたよ。……{player}さんなら大丈夫。今日から少しずつ、私に代わって、小林さんとのやりとりもお願いね。
+    source: authored
+    hints:
+      ja: 田中先輩は、{player}さんなら大丈夫だと言いました。今日から、小林さんとの連絡を、田中先輩のかわりに{player}さんがします。
+      note: 「私に代わって」＝私のかわりに、私がしていたことを。「やりとり」＝メールや電話などで、話を送ったり受けたりすること。
+      en: I heard that. ...You'll be fine. From today, little by little, please take over the back-and-forth with Kobayashi-san from me, too.
+    teach: { words: [やりとり], grammar: [g-ni-kawatte] }
+    next: mail_intro
+
+  mail_intro:
+    type: line
+    text: 田中先輩が、小林さんに送るメールの下書きを見せてくれた。
+    source: authored
+    hints:
+      ja: 田中先輩は、小林さんに送るつもりのメールを見せてくれました。まだ送っていません。
+      note: 「下書き」＝本番の前に、ためしに書いたもの。「見せてくれる」＝自分に見せてくれる。
+      en: Tanaka-senpai showed me the draft of a mail to Kobayashi-san.
+    teach: { words: [下書き] }
+    next: mail
+
+  mail:
+    type: line
+    style: document
+    text: |-
+      件名：担当者変更のお知らせ
+      大川商事株式会社　小林様
+      いつもお世話になっております。青葉システムの田中です。
+      四月一日より、私に代わり、弊社の{player}が御社を担当いたします。
+      今後とも、どうぞよろしくお願いいたします。
+    source: authored
+    hints:
+      ja: 四月一日から、田中先輩ではなく{player}さんが、大川商事の担当になります、と知らせるメールです。
+      note: 「私に代わり」＝「私に代わって」のかたい言い方で、メールやお知らせでよく使う。「弊社」＝自分の会社のていねいな言い方。「今後とも」＝これからも。
+      en: "Subject: Notice of a change of contact / Mr Kobayashi, Okawa Shoji Co., Ltd. / Thank you as always for your business. This is Tanaka of Aoba System. / From 1 April, my colleague will take over from me as your company's contact. / We look forward to your continued support."
+    teach: { words: [担当者, 変更, 株式会社, 今後とも], grammar: [g-ni-kawatte] }
+    next: tanaka_mail
+
+  tanaka_mail:
+    type: line
+    speaker: tanaka
+    text: 二時に、私から送るね。CCに{player}さんも入れておくから、小林さんから返事が来たら、{player}さんが答えてみて。
+    source: authored
+    hints:
+      ja: 田中先輩が二時にメールを送ります。{player}さんにも同じメールが届きます。小林さんの返事には、{player}さんが答えます。
+      note: 「CC」＝同じメールを、ほかの人にも送ること。「入れておく」＝前もって入れる。「返事」＝もらった手紙やメールへの答え。
+      en: I'll send it at two. I'll put you in CC, so when Kobayashi-san replies, you try answering him.
+    teach: { words: [返事] }
+    next: tanaka_advice
+
+  tanaka_advice:
+    type: line
+    speaker: tanaka
+    text: それから、一つだけ言わせて。困った時は、一人で抱え込むべきではないよ。
+    source: authored
+    hints:
+      ja: 田中先輩から一つアドバイスがあります。困った時、一人だけで悩まないで、と言っています。
+      note: 「〜べきではない」＝そうするのは正しくない（はっきりした意見）。「抱え込む」＝問題や仕事を、ほかの人に話さないで、自分だけで持つ。
+      en: And let me say just one thing. When you're in trouble, you shouldn't carry it all by yourself.
+    teach: { words: [抱え込む], grammar: [g-beki] }
+    next: tanaka_story
+
+  tanaka_story:
+    type: line
+    speaker: tanaka
+    text: 私も一年目の時、自分のミスを一人で直そうとして、かえって問題を大きくしちゃったの。
+    source: authored
+    hints:
+      ja: 田中先輩も、一年目にミスをしました。一人で直そうとして、もっと悪くなってしまいました。
+      note: 「かえって」＝思っていたのと反対に、もっと悪く。「〜ちゃった」＝「〜てしまった」の話し言葉。
+      en: In my first year, I tried to fix my own mistake alone too, and only made the problem bigger.
+    teach: { words: [かえって] }
+    next: beki_q
+
+  # The target: 相談するべきです and its family (すべき, 相談します, 相談したほうがいい, with or without すぐ／誰かに／一人で
+  # 抱え込まないで…). Two other natural answers branch: 報告 (tanaka_houkoku; 部長's line follows) and naming 田中先輩
+  # herself (tanaka_me: she is in 横浜 from April). Ambiguous replies (がんばります, 大丈夫です) are in no list: they don't
+  # answer the question.
+  beki_q:
+    type: input
+    speaker: tanaka
+    text: じゃあ、困った時は、どうするべきだと思う？
+    source: authored
+    hints:
+      ja: 一人で抱え込まないで、だれかに話します。「相談する」を使って、「〜べきです」で答えましょう。
+      note: 「相談する」＝困った時に、ほかの人に話して、考えを聞く。「〜べきです」で答えられます（すぐ相談するべきです）。
+      en: So what do you think you should do when you're in trouble?
+    accept:
+      - prefix: ['', すぐ, すぐに, 早く, 早めに, 誰かに, すぐ誰かに, 早めに誰かに, 周りの人に, 周りに, すぐ周りの人に, 先輩に, 部長に, チームの人に, 一人で抱え込まないで, 一人で抱え込まないで、すぐ, 一人で抱え込まないで、誰かに]
+        core: [相談するべきです, 相談すべきです, 相談するべきだと思います, 相談すべきだと思います, 相談するべきだ, 相談すべきだ, 相談するべき, 相談すべき, 相談します, 相談したほうがいいです, 相談したほうがいいと思います, 相談したらいいです, 相談したらいいと思います]
+      - prefix: [誰かに, すぐ誰かに, 周りの人に, 先輩に, 一人で抱え込まないで、誰かに]
+        core: [聞くべきです, 聞くべきだと思います, 聞きます, 聞いたほうがいいです]
+      - prefix: ['', すぐ, 早めに]
+        core: [誰かに話すべきです, 誰かに話します, 誰かに助けを求めるべきです, 助けを求めるべきです]
+    next: tanaka_yes
+    branches:
+      - accept:
+          - prefix: ['', すぐ, すぐに, 早く, 早めに, 部長に, すぐ部長に, すぐに部長に, 早めに部長に]
+            core: [報告するべきです, 報告すべきです, 報告するべきだと思います, 報告すべきだと思います, 報告するべきだ, 報告します, 報告したほうがいいです]
+        next: tanaka_houkoku
+      - accept:
+          - prefix: [田中さんに, すぐ田中さんに]
+            core: [相談します, 相談するべきです, 聞きます, 連絡します, 電話します]
+        next: tanaka_me
+
+  tanaka_yes:
+    type: line
+    speaker: tanaka
+    text: そう。相談すれば、だれかが一緒に考えてくれる。それだけで、ずいぶん楽になるから。
+    source: authored
+    hints:
+      ja: だれかに話せば、その人もいっしょに考えてくれます。それで、気持ちが楽になります。
+      note: 「〜ば」＝そうすると。「ずいぶん」＝思ったより、とても。「楽になる」＝大変ではなくなる。
+      en: Right. If you talk to someone, they'll think it through with you. That alone makes things a lot easier.
+    teach: { words: [相談] }
+    next: buchou_comes
+
+  tanaka_houkoku:
+    type: line
+    speaker: tanaka
+    text: うん、報告も大事。それに、どうしたらいいか迷った時は、相談もしてね。
+    source: authored
+    hints:
+      ja: 報告することも大事です。でも、どうするか決められない時は、だれかに相談しましょう。
+      note: 「報告」＝あったこと、したことを、上の人などに伝えること。「迷う」＝どちらにするか決められない。
+      en: Yes, reporting matters too. And when you can't decide what to do, talk it over with someone as well.
+    teach: { words: [相談] }
+    next: buchou_comes
+
+  tanaka_me:
+    type: line
+    speaker: tanaka
+    text: うれしいけど、四月から私は横浜だよ（笑）。もちろん連絡はしてほしいけど、まずは近くの人に相談してね。
+    source: authored
+    hints:
+      ja: 田中先輩は、四月からは横浜にいます。連絡してもいいけれど、まず会社の近くの人に相談して、と言っています。
+      note: 「〜てほしい」＝相手にそうしてもらいたい。「まずは」＝最初に、何よりも先に。
+      en: That's sweet, but from April I'll be in Yokohama (lol). Of course I want you to keep in touch, but talk it over with the people nearby first.
+    teach: { words: [相談] }
+    next: buchou_comes
+
+  buchou_comes:
+    type: line
+    text: その時、後ろから声がした。山本部長が、コーヒーを持って通りかかったところだった。
+    source: authored
+    hints:
+      ja: 部長が、コーヒーを持って、近くを歩いていました。
+      note: 「通りかかる」＝ちょうどその近くを通る。「〜たところだった」＝ちょうどその時だった。
+      en: Just then, a voice came from behind me. Department Head Yamamoto happened to be passing with a coffee.
+    teach: { words: [通りかかる] }
+    next: buchou_pass
+
+  buchou_pass:
+    type: line
+    speaker: yamamoto
+    text: いい話をしているね。それから、問題が起きたら、報告は早くするべきだ。小さいことでもね。
+    source: authored
+    hints:
+      ja: 部長も、問題があったら、早く部長に伝えてほしい、と言っています。小さな問題でもです。
+      note: 「〜べきだ」＝そうするのが正しい（強い意見）。「起きる」＝問題などが始まる、出てくる。「〜でも」＝〜であっても。
+      en: That's good advice. And if a problem comes up, you should report it early. Even small things.
+    teach: { words: [報告, 起きる], grammar: [g-beki] }
+    next: reply_buchou
+
+  # Both fine (no slip).
+  reply_buchou:
+    type: choice
+    text: 部長に、返事をしよう。
+    source: authored
+    hints:
+      ja: 部長に、わかったと答えましょう。どちらでも大丈夫です。
+      note: 「承知しました」＝「わかりました」のていねいな言い方。「気をつける」＝注意する。
+      en: I'll answer the department head.
+    options:
+      - text: はい、承知しました。小さいことでも、すぐにご報告します。
+        en: Yes, understood. I'll report to you straight away, even about small things.
+        next: buchou_ok
+      - text: はい、気をつけます。よろしくお願いします。
+        en: Yes, I'll keep it in mind. Thank you.
+        next: buchou_ok
+
+  buchou_ok:
+    type: line
+    speaker: yamamoto
+    text: 頼むよ。田中さんと同じようにやれ、とは言わない。{player}さんのやり方で、いいからね。
+    source: authored
+    hints:
+      ja: 部長は、田中先輩と同じようにしなくていい、自分のやり方でいい、と言っています。
+      note: 「やれ」＝「やる」の命令の形。「〜とは言わない」＝そこまでは求めない。「やり方」＝する方法。
+      en: I'm counting on you. I'm not telling you to do it exactly the way Tanaka-san did. Your own way is fine.
+    teach: { words: [やり方] }
+    next: suzuki
+
+  suzuki:
+    type: line
+    speaker: suzuki
+    text: "{player}さん、おめでとうございます！ 四月からも、ご指導よろしくお願いします。"
+    source: authored
+    hints:
+      ja: 鈴木さんも、「おめでとう」と言いました。四月からも、いろいろ教えてください、と言っています。
+      note: 「ご指導」＝「指導」（教えること）のていねいな言い方。上の人に教えてもらう時の決まった言い方。
+      en: Congratulations! Please keep teaching me from April too.
+    teach: { words: [指導] }
+    next: tanaka_suzuki
+
+  tanaka_suzuki:
+    type: line
+    speaker: tanaka
+    text: 鈴木さんのことも、引き続きよろしくね。……あ、もうこんな時間。二時だ。
+    source: authored
+    hints:
+      ja: 田中先輩は、これからも鈴木さんを見てあげてね、と言いました。もうすぐ二時です。
+      note: 「引き続き」＝今までと同じように、続けて。「こんな時間」＝思ったより遅い時間。
+      en: And keep looking after Suzuki-san, okay? ...Oh, look at the time. It's two.
+    teach: { words: [引き続き] }
+    next: close
+
+  close:
+    type: line
+    text: 二時、田中先輩のメールが、小林さんに送られた。CCの欄に、自分の名前がある。四月まで、あと三週間ちょっとだ。
+    source: authored
+    hints:
+      ja: 田中先輩が小林さんにメールを送りました。{player}さんの名前もあります。四月まで、あと三週間ちょっとです。
+      note: 「欄」＝紙や画面で、何かを書くために区切った所。「あと〜」＝残りは〜。
+      en: At two, Tanaka-senpai's mail went to Kobayashi-san. My name is in the CC field. A little over three weeks to go until April.
+    teach: { words: [欄] }
+    next: done
+
+  done:
+    type: end

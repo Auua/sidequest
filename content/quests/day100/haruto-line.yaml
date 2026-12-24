@@ -1,0 +1,271 @@
+# Day 100, 夜 at home (Tuesday 9 March 2027): a LINE chat with ハルト (f-m only; presentation: phone; story ruling 3).
+#   Other profiles skip this slot. ハルト saw the 開花予想 too; she tells him about the team 花見 and keeping the spot with
+#   鈴木さん; ハルト suggests their own 花見, just the two of them, a weekend in early April — no date fixed: 咲き具合によって.
+# Canon before tonight: day100-hanami-plan (the team 花見 tentatively Fri 2 Apr after work in 中央公園; she keeps the spot
+#   with 鈴木さん); the news (day 100: 開花 about 24 Mar, 満開 about 1 Apr); day 90 (peach blossom walk in 中央公園;
+#   ハルト: 桃が咲いているうちに、また来よう); day 82 (田中先輩 to 横浜; her last office day is Fri 12 Mar, ruling 1).
+#   ハルト knows about 田中先輩 and 鈴木さん from earlier chats (he calls 鈴木さん その後輩).
+# Flow: home → h_news (桜、二十四日ごろ) → reply (choice, both fine; partner +1) → h_team → told (場所取り) → h_kind →
+#   h_ask (二人で花見しない？ 四月の初めの週末とか) → ask (choice; etiquette: inviting the coworkers to his two-person plan is
+#   the slip → ask_again with the two others) → h_bento | h_where → h_date (咲き具合によって決めよう) → reply2 (choice, both
+#   fine) → h_tanaka (今週の金曜で最後) → h_bye → close → done.
+# Grammar: no must-teach point (the day's targets are in day100-hanami-plan, which every profile plays). Review:
+#   g-ni-yotte-chigau (h_date: 咲き具合によって決めよう, "depending on").
+# Speech: ハルト casual male (俺, 〜な, 〜だろ, 〜じゃん, 〜ぞ) as in day90-haruto-walk and day96-after; the player casual.
+# Etiquette point: when your partner suggests something for just the two of you, inviting others straight away can sound
+#   as if you'd rather not spend the time alone with him (hedged).
+# Relationships: partner +1 (reply). Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 100 haruto line"): ハルト suggested their own 花見, the two of them, a weekend in early April;
+#   no date: by how the blossoms come on, maybe earlier; on one path she makes the お弁当 and he brings drinks and a sheet,
+#   on the other he suggested the 川沿いの桜並木 (中央公園 is the team's); neither is fixed.
+# validate warnings kept: ハルト (the partner's name in the hints), 四月二日 and 中央公園 (merged for their readings),
+#   咲き具合 (merged; authored gloss), 決め方 (a hint token).
+id: day100-haruto-line
+title: 夜・ハルトと花見の話
+review: ai-checked
+presentation: phone
+profiles: [f-m]
+start: home
+readings:
+  LINE: らいん
+  十時: じゅうじ
+  二十四日: にじゅうよっか
+  四月: しがつ
+  四月二日: しがつふつか
+  中央公園: ちゅうおうこうえん
+  鈴木: すずき
+  田中: たなか
+  場所取り: ばしょとり
+  夜桜: よざくら
+  咲き具合: さきぐあい   # merged: 咲き＋具合
+  桜並木: さくらなみき
+  川沿い: かわぞい
+  辺: へん
+  初め: はじめ
+  弁当: べんとう
+  金曜: きんよう
+  二人: ふたり
+senses:
+  辺: { id: 1512070, sense: 1 }          # この辺: area, vicinity
+  初め: { id: 1342540, sense: 1 }        # 四月の初め: beginning
+  ほっと: { id: 1011660, sense: 1 }
+  桜並木: 2839403
+  咲き具合: { gloss: "how far the flowers have come out (how the blossoms are coming on)" }
+nodes:
+  home:
+    type: line
+    text: 夜十時。お風呂から出ると、ハルトからLINEが来ていた。
+    source: authored
+    hints:
+      ja: お風呂のあと、スマホを見ると、ハルトからメッセージが来ていました。
+      note: 「〜と」＝〜したら、その時（気づいたこと）。「来ていた」＝もう届いていた。
+      en: Ten at night. When I get out of the bath, there's a LINE message from Haruto.
+    next: h_news
+
+  h_news:
+    type: line
+    speaker: partner
+    text: ニュース見た？ 桜、この辺は二十四日ごろ咲くって。
+    source: authored
+    hints:
+      ja: ハルトも、桜の開花予想のニュースを見ました。この町では、三月二十四日ごろに咲くそうです。
+      note: 「この辺」＝このあたり、この近く。「〜って」＝〜そうだ（聞いた話）。
+      en: Did you see the news? The cherry blossoms around here are supposed to open around the 24th.
+    teach: { words: [辺] }
+    next: reply
+
+  # Both fine (no slip).
+  reply:
+    type: choice
+    text: ハルトに、返事をしよう。
+    source: authored
+    hints:
+      ja: 今日、会社で花見の話があったことを、ハルトに話しましょう。
+      note: 「仮」＝本当に決まる前の、とりあえずの決め方。「〜そう」＝〜になりそうだ。
+      en: I'll reply to Haruto.
+    options:
+      - text: 見た！ 今日、会社でもお花見の話になったよ。
+        en: I saw! We talked about cherry blossom viewing at work today too.
+        next: h_team
+        effects: { relationships: { partner: 1 } }
+      - text: 見た見た。チームのお花見、四月二日の金曜日になりそう。まだ仮だけど。
+        en: Yep, saw it. The team's blossom viewing looks like Friday 2 April. Still provisional, though.
+        next: h_team
+        effects: { relationships: { partner: 1 } }
+
+  h_team:
+    type: line
+    speaker: partner
+    text: 会社の花見か、いいな。仕事のあとだと、夜桜だろ？ 場所取りとか、大変そう。
+    source: authored
+    hints:
+      ja: ハルトは、会社の花見はいいね、と言っています。夜の桜を見るのだろう、場所取りは大変そうだ、と思っています。
+      note: 「夜桜」＝夜に見る桜。「場所取り」＝花見の場所を、早く行って取っておくこと。「〜そう」＝見たり聞いたりして、そう思う。
+      en: Blossom viewing with work, nice. If it's after work, it's night-time blossoms, right? Keeping a spot and all sounds like hard work.
+    teach: { words: [夜桜, 場所取り] }
+    next: told
+
+  told:
+    type: line
+    text: 場所取りは、いちばん若い鈴木さんの仕事だけど、初めてだから、一緒に行くことにした、と書いた。
+    source: authored
+    hints:
+      ja: 場所取りは鈴木さんの仕事です。でも、鈴木さんは初めてなので、{player}さんもいっしょに行きます。そうハルトに書きました。
+      note: 「〜ことにした」＝自分でそう決めた。「若い」＝年が少ない。
+      en: I write that keeping the spot is Suzuki-san's job, as the youngest, but since it's his first time, I've decided to go with him.
+    next: h_kind
+
+  h_kind:
+    type: line
+    speaker: partner
+    text: そういうとこ、{player}らしいな。その後輩、絶対ほっとしたと思うぞ。
+    source: authored
+    hints:
+      ja: ハルトは、人を助けるのが{player}さんらしい、と言っています。鈴木さんも安心したと思っています。
+      note: 「〜らしい」＝その人によく合っている、その人がいつもするような。「後輩」＝自分より後に入った人。「ほっとする」＝心配がなくなって、安心する。
+      en: That's so like you. I bet that junior of yours was really relieved.
+    teach: { words: [後輩, ほっと] }
+    next: h_ask
+
+  h_ask:
+    type: line
+    speaker: partner
+    text: ……でさ。俺たちも、二人で花見しない？ 四月の初めの週末とか。
+    source: authored
+    hints:
+      ja: ハルトは、二人だけで花見に行こう、とさそっています。四月の最初のほうの土曜日か日曜日です。
+      note: 「〜しない？」＝いっしょにしようとさそう、くだけた言い方。「初め」＝最初のころ。「〜とか」＝例を一つあげる言い方。
+      en: ...So, hey. Want to go blossom viewing too, just the two of us? A weekend in early April, say.
+    teach: { words: [二人, 初め] }
+    next: ask
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  ask:
+    type: choice
+    text: 二人で、お花見。
+    source: authored
+    hints:
+      ja: ハルトのさそいに、どう答えるか選びましょう。
+      note: 「お弁当」＝家で作って、外に持っていく食事。「誘う」＝いっしょに何かしようと声をかける。
+      en: Blossom viewing, the two of us.
+    options:
+      - text: 行きたい！ お弁当、作ろうか。
+        en: I want to go! Shall I make a packed lunch?
+        next: h_bento
+      - text: いいね！ どこに行こうか。
+        en: Sounds great! Where shall we go?
+        next: h_where
+      - text: いいね！ 会社の人たちも誘っていい？
+        en: Sounds great! Can I invite people from work too?
+        next: ask_again
+        etiquette:
+          ja: 相手が「二人で」とさそってくれた時に、すぐにほかの人も呼ぼうとすると、二人で過ごしたくないように聞こえることがあります。
+          en: When someone invites you to do something just the two of you, immediately asking to bring others can sound as if you'd rather not spend the time alone together.
+
+  # After the slip: only the two remaining options.
+  ask_again:
+    type: choice
+    speaker: partner
+    text: え……。俺は、二人で行きたかったんだけど。
+    source: authored
+    hints:
+      ja: ハルトは、二人だけで行きたいと思っていました。少しがっかりしています。
+      note: 「〜たかったんだけど」＝〜したいと思っていたのに（少し残念な気持ち）。
+      en: Oh... I was hoping it'd be just the two of us.
+    options:
+      - text: ごめん、そうだよね。二人で行こう！ お弁当、作ろうか。
+        en: Sorry, of course. Let's go, just us! Shall I make a packed lunch?
+        next: h_bento
+      - text: ごめん！ 二人がいい。どこに行こうか。
+        en: Sorry! Just us is better. Where shall we go?
+        next: h_where
+
+  h_bento:
+    type: line
+    speaker: partner
+    text: マジで？ やった。{player}の弁当、楽しみ。じゃあ俺、飲み物とシート持ってく。
+    source: authored
+    hints:
+      ja: ハルトはとても喜んでいます。お弁当が楽しみです。ハルトは、飲み物と、下にしくシートを持っていきます。
+      note: 「マジで？」＝本当に？（くだけた言い方）。「持ってく」＝「持っていく」の話し言葉。
+      en: Seriously? Yes! Can't wait for your packed lunch. Then I'll bring drinks and a sheet to sit on.
+    teach: { words: [弁当] }
+    next: h_date
+
+  h_where:
+    type: line
+    speaker: partner
+    text: 中央公園は、会社の花見で行くだろ？ 川沿いの桜並木とか、どう？ 歩きながら見られるし。
+    source: authored
+    hints:
+      ja: 中央公園は会社の人と行くので、ハルトは、川のそばの桜の道はどうかと言っています。
+      note: 「川沿い」＝川にそったところ。「桜並木」＝道にそって、桜の木がならんでいる所。「〜ながら」＝二つのことを同時にする。
+      en: You're going to Chuo Park with work, right? How about the cherry trees along the river? We could look at them while we walk.
+    teach: { words: [川沿い, 桜並木] }
+    next: h_date
+
+  h_date:
+    type: line
+    speaker: partner
+    text: 日にちは、咲き具合によって決めよう。早く咲いたら、もっと早くなるかもな。
+    source: authored
+    hints:
+      ja: 桜がどのくらい咲いているかを見て、日を決めます。早く咲いたら、三月になるかもしれません。
+      note: 「〜によって決める」＝それを見て、それに合わせて決める。「咲き具合」＝花がどのくらい咲いているか。
+      en: Let's decide the day depending on how the blossoms are coming on. If they open early, it might be sooner.
+    teach: { words: [日にち, 咲き具合], grammar: [g-ni-yotte-chigau] }
+    next: reply2
+
+  # Both fine (no slip).
+  reply2:
+    type: choice
+    text: カレンダーの四月を見ながら、返事を打つ。
+    source: authored
+    hints:
+      ja: ハルトに返事をしましょう。どちらでも大丈夫です。
+      note: 「打つ」＝ここでは、スマホやパソコンで文字を入れる。「〜ないかな」＝そうなってほしいなあ、という気持ち。
+      en: Looking at April on the calendar, I type a reply.
+    options:
+      - text: うん、天気もあるしね。決まったら、すぐ教えて！
+        en: Yeah, there's the weather too. Tell me as soon as it's decided!
+        next: h_tanaka
+      - text: 楽しみ！ 早く咲かないかな。
+        en: Can't wait! I hope they open soon.
+        next: h_tanaka
+
+  h_tanaka:
+    type: line
+    speaker: partner
+    text: だな。……そういえば、田中さん、今週の金曜で最後なんだよな。寂しくなるけど、がんばれよ。
+    source: authored
+    hints:
+      ja: 田中先輩が会社に来るのは、今週の金曜日が最後です。ハルトは、それを覚えていました。
+      note: 「そういえば」＝話しているうちに、思い出した時の言葉。「金曜」＝金曜日。「寂しい」＝人がいなくなって、心が満たされない気持ち。
+      en: Yeah. ...By the way, this Friday's Tanaka-san's last day, isn't it? It'll be lonely, but hang in there.
+    teach: { words: [最後, 寂しい] }
+    next: h_bye
+
+  h_bye:
+    type: line
+    speaker: partner
+    text: じゃ、おやすみ。あったかくして寝ろよ。
+    source: authored
+    hints:
+      ja: ハルトが「おやすみ」と言いました。体を温かくして寝てね、と言っています。
+      note: 「あったかく」＝「あたたかく」の話し言葉。「寝ろ」＝「寝る」の命令形（親しい人に、やさしく言っている）。
+      en: Well, good night. Keep warm when you sleep.
+    next: close
+
+  close:
+    type: line
+    text: スマホを置いて、手帳の四月のページを開いた。まだ何も書いていない週末が、なんだか楽しみに見えた。
+    source: authored
+    hints:
+      ja: 手帳の四月を見ました。週末の予定はまだありませんが、楽しみな気持ちです。
+      note: 「手帳」＝予定などを書く小さいノート。「なんだか」＝はっきりした理由はないけれど、なんとなく。
+      en: I put down my phone and open my planner to April. The weekends with nothing written in them yet somehow look like something to look forward to.
+    teach: { words: [手帳, なんだか] }
+    next: done
+
+  done:
+    type: end
