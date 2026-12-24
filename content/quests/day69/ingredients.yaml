@@ -1,0 +1,312 @@
+# Day 69, 昼 at 駅前のスーパー (Saturday 6 February 2027; town slot `super`, all profiles; T). Story ruling 5: Valentine's
+#   Day (Sun 14 Feb). On day 67 she bought the office chocolate at the department store; today she buys what she needs to
+#   make chocolate herself. All profiles make 友チョコ for 佐藤さん (３０６) and the 中島 family (３０４: 中島さん and 蓮くん);
+#   f-m: she wants to give ハルト a handmade 本命, and today's batch doubles as a practice run (練習も兼ねて).
+# The day-69 news: shops are short of baking chocolate before Valentine's (手作りチョコの材料、品薄). Here: the baking
+#   chocolate (製菓用) sold out this morning; the black 板チョコ in the sweets aisle is down to the last six (a clerk checks
+#   the back; new stock comes every morning); 生クリーム is running low too (news: baking chocolate and 生クリーム short,
+#   some sold out by the afternoon, restocked every morning). The recipe card from the shop's Valentine corner: 生チョコトリュフ, chocolate 二百グラム (板チョコなら四枚,
+#   五十グラム each), 生クリーム 百ミリリットル, cocoa powder.
+# Flow: open (f-m variant) → valentine (tatoeba: 今年のバレンタインデーは日曜日に当たる) → corner (document: the sign) → card
+#   (いくつ要るかな) → shelf (空っぽ; 品薄 in the news) → staff (製菓用 sold out) → ask_left (typed target: あといくつありますか／
+#   いくつ残っていますか; a plain 何枚 question branches to ask_echo, where the clerk echoes いくつ残っているか) → staff_left (six,
+#   the last) → mother (a mother and a girl, for the girl's 友チョコ) → think (choice, etiquette: buying all six "to be safe" is
+#   the slip → think_again; asking the girl first → ask_girl) → need (typed: いくつお入り用ですか → 四枚お願いします) → split (the
+#   mother takes the other two) → cream (生クリーム, ココアパウダー) → close (f-m variant) → end.
+# Grammar (coverage map row for day 69, status new; note created here):
+#   g-ikutsu (vault "いくつ (kuinka monta)"): card (いくつ要るかな), ask_echo (いくつ残っているか), ask_girl (いくつ要るの？),
+#     need (いくつお入り用ですか, input text); typed in ask_left (いくつありますか).
+#   Review: g-toori-ni (think_again: レシピのとおりに; the handmade quest uses it again).
+# Registers: 店員 接客敬語 (申し訳ございません, お入り用, でございます); the mother polite to a stranger; the girl plain; the player
+#   polite (plain to the girl).
+# Etiquette point: when something is in short supply, many people buy only what they need so that others can get some
+#   (hedged: nobody is obliged to; shops sometimes set a limit per customer).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 69 ingredients").
+# validate warnings kept: the merged date and amounts (二月六日, 二百グラム, 五十グラム, 百／二百ミリリットル, 四枚, 六枚, 一パック)
+#   and the merged 友チョコ, 板チョコ, ココアパウダー (pinned to their JMdict entries) and the glossed 製菓用, 当たる; お待ち／せる (お待たせ), 買える
+#   (potential of 買う); ハルト (f-m name).
+id: day69-ingredients
+title: 昼・チョコの材料
+review: unreviewed
+start: open
+readings:
+  二月六日: にがつむいか
+  友チョコ: ともちょこ
+  板チョコ: いたちょこ
+  手作り: てづくり
+  製菓用: せいかよう
+  生クリーム: なまくりーむ
+  生チョコトリュフ: なまちょことりゅふ
+  二百グラム: にひゃくぐらむ
+  五十グラム: ごじゅうぐらむ
+  百ミリリットル: ひゃくみりりっとる
+  二百ミリリットル: にひゃくみりりっとる
+  四枚: よんまい
+  六枚: ろくまい
+  二枚: にまい
+  一パック: ひとぱっく
+  お入り用: おいりよう
+  空っぽ: からっぽ
+  品薄: しなうす
+  中島: なかじま
+  佐藤: さとう
+  駅前: えきまえ
+  ココアパウダー: ここあぱうだー
+  兼ねて: { reading: かねて, base: 兼ねる }
+senses:
+  友チョコ: 2534820
+  板チョコ: 1954440
+  製菓用: { gloss: "for baking (confectionery use)" }
+  生チョコトリュフ: { gloss: "ganache truffles (soft chocolate truffles)" }
+  当たる: { gloss: "to fall on (a day of the week, a date)" }   # JMdict 1448810 has no such sense
+  お入り用: { gloss: "needed (polite: how many do you need?)" }
+  棚: { id: 1416700, sense: 1 }
+  ココアパウダー: 2810440
+nodes:
+  open:
+    type: line
+    text: 二月六日、土曜日の昼。駅前のスーパーに来た。今年は、佐藤さんと中島さんたちに、手作りの友チョコをあげることにした。
+    source: authored
+    hints:
+      ja: 土曜日です。スーパーに来ました。近所の佐藤さんと中島さんたちに、自分で作ったチョコをあげるつもりです。
+      note: 「手作り」＝自分の手で作ること。「友チョコ」＝バレンタインに、友だちにあげるチョコ。「〜ことにした」＝そう決めた。
+      en: Saturday 6 February, midday. I've come to the supermarket by the station. This year I've decided to give Sato-san and the Nakajimas some handmade chocolates, as friends.
+    teach: { words: [手作り, 友チョコ] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 二月六日、土曜日の昼。駅前のスーパーに来た。デパートのチョコもすてきだったけど、ハルトには、手作りのチョコをあげたい。今日は練習も兼ねて、佐藤さんと中島さんたちに友チョコを作ろう。
+        hints:
+          ja: 土曜日にスーパーに来ました。ハルトには自分で作ったチョコをあげたいです。今日は練習として、近所の人たちにあげるチョコを作ります。
+          note: 「手作り」＝自分の手で作ること。「友チョコ」＝友だちにあげるチョコ。「練習も兼ねて」＝練習の意味もあって。
+          en: Saturday 6 February, midday. I've come to the supermarket by the station. The department-store chocolates were lovely, but for Haruto I want to give something handmade. Today, as practice too, I'll make friend chocolates for Sato-san and the Nakajimas.
+        teach: { words: [手作り, 友チョコ, 練習] }
+    next: valentine
+
+  valentine:
+    type: line
+    text: 今年のバレンタインデーは日曜日に当たる。
+    source: tatoeba:171399
+    hints:
+      ja: 今年の二月十四日は、日曜日です。
+      note: 「（日）に当たる」＝その日が、ちょうど〜曜日になる。
+      en: This year, Valentine's Day falls on a Sunday.
+    teach: { words: [バレンタインデー, 当たる] }
+    next: corner
+
+  corner:
+    type: line
+    style: document
+    text: |-
+      バレンタイン　手作りコーナー
+      製菓用チョコレート　ミルク・ブラック　本日分　売り切れ
+      生クリーム・ココアパウダーは　冷蔵の棚へ
+      レシピカード　ご自由にお取りください
+    source: authored
+    hints:
+      ja: お菓子作り用のチョコは、今日はもうありません。生クリームとココアは、冷たい棚にあります。レシピのカードは、もらってもいいです。
+      note: 「製菓用」＝お菓子を作るための。「売り切れ」＝全部売れて、もうない。「冷蔵」＝冷やしておくこと。「ご自由にお取りください」＝自由に持っていっていい。
+      en: "Valentine's homemade corner. Baking chocolate, milk and dark: sold out for today. Fresh cream and cocoa powder: chilled shelves. Recipe cards: please help yourself."
+    teach: { words: [製菓用, 売り切れ, 生クリーム] }
+    next: card
+
+  card:
+    type: line
+    text: レシピカードを一枚取った。「生チョコトリュフ」。チョコレートは二百グラム。製菓用がなければ、板チョコでもいいらしい。板チョコは一枚五十グラムだから……いくつ要るかな。
+    source: authored
+    hints:
+      ja: レシピでは、チョコが二百グラム必要です。板チョコ一枚は五十グラムです。何枚必要か、考えています。
+      note: 「いくつ」＝数を聞く言葉（何個、何枚など）。「〜らしい」＝そう書いてある、そう聞いた。「要る」＝必要だ。
+      en: I take a recipe card. "Ganache truffles". 200 grams of chocolate. If there's no baking chocolate, a plain chocolate bar will do, apparently. A bar is 50 grams, so... how many do I need?
+    teach: { words: [板チョコ, 要る], grammar: [g-ikutsu] }
+    next: shelf
+
+  shelf:
+    type: line
+    text: お菓子の棚に行くと、板チョコのところも、ほとんど空っぽだった。そういえば、今朝のニュースで、手作りチョコの材料が品薄だと言っていた。
+    source: authored
+    hints:
+      ja: 板チョコの棚にも、ほとんど何もありません。朝のニュースで、チョコの材料が少ないと言っていました。
+      note: 「空っぽ」＝中に何もないこと。「品薄」＝売る物が少ししかないこと。「そういえば」＝ふと思い出した時の言葉。
+      en: When I get to the sweets aisle, the chocolate-bar shelf is almost empty too. Come to think of it, the morning news said ingredients for homemade chocolate were in short supply.
+    teach: { words: [棚, 空っぽ, 品薄, 材料] }
+    next: staff
+
+  staff:
+    type: line
+    speaker: 店員
+    text: 申し訳ございません。製菓用のチョコは、午前中に売り切れてしまいまして……。板チョコのブラックも、今、棚にあるだけなんです。
+    source: authored
+    hints:
+      ja: お菓子作りのチョコは、朝のうちに全部売れました。黒い板チョコも、棚にある分だけです。
+      note: 「申し訳ございません」＝「すみません」のとてもていねいな言い方。「〜てしまいまして」＝残念なことが起きた（ていねい）。
+      en: I'm very sorry. The baking chocolate sold out this morning... And the dark chocolate bars, there are only the ones on the shelf now.
+    next: ask_left
+
+  # The target asks how many are left with いくつ: あといくつありますか／いくつ残っていますか (also with ブラックは／板チョコは,
+  # いくつあるか分かりますか). A 何枚 question is correct too and branches to ask_echo, where the clerk echoes いくつ.
+  # Rejected: ありますか, まだありますか (no number asked), 四枚ください (she doesn't know yet if there are four).
+  ask_left:
+    type: input
+    text: 棚の奥に、ブラックの板チョコが少しだけ見える。でも、何枚あるか、よく分からない。あといくつあるか、聞いてみよう。
+    source: authored
+    hints:
+      ja: 「あといくつありますか」と聞きましょう。
+      note: 「いくつ」＝数を聞く言葉。「あと」＝残りは。「残る」＝なくならないで、まだある。
+      en: Far back on the shelf I can see a few dark chocolate bars. But I can't tell how many there are. I'll ask how many are left.
+    accept:
+      - あといくつありますか
+      - prefix: ['', ブラックは, 板チョコは, ブラックの板チョコは]
+        core: [あといくつありますか, いくつありますか, あといくつ残っていますか, いくつ残っていますか, あといくつあるか分かりますか, いくつ残っているか分かりますか, あといくつありますか？,
+          いくつあるか教えてもらえますか, あといくつ残っているか分かりますか, あといくつですか]
+    next: staff_left
+    branches:
+      - accept:
+          - prefix: ['', ブラックは, 板チョコは, ブラックの板チョコは]
+            core: [あと何枚ありますか, 何枚ありますか, あと何枚残っていますか, 何枚残っていますか, 何枚あるか分かりますか, 何枚残っているか分かりますか, あと何枚ですか, 何個ありますか, あと何個ありますか]
+        next: ask_echo
+
+  ask_echo:
+    type: line
+    speaker: 店員
+    text: いくつ残っているか、ですね。少々お待ちください。
+    source: authored
+    hints:
+      ja: お店の人が、残っている数を見てくれます。
+      note: 「いくつ」＝何枚、何個などと同じように、数を聞く言葉。「少々」＝少し（ていねい）。
+      en: How many are left? Just a moment, please.
+    teach: { grammar: [g-ikutsu] }
+    next: staff_left
+
+  staff_left:
+    type: line
+    speaker: 店員
+    text: お待たせいたしました。裏の在庫も確認しましたが、ブラックは、棚にある六枚で最後でございます。新しい商品は、毎朝入るんですが……。
+    source: authored
+    hints:
+      ja: お店の後ろの倉庫も見ましたが、黒い板チョコは、棚の六枚しかありません。新しいチョコは、毎朝お店に来ます。
+      note: 「在庫」＝店にある、まだ売っていない品物。「確認する」＝本当かどうか見る。「最後」＝これで終わり。
+      en: Sorry to keep you waiting. I checked the stock in the back too, but the six dark bars on the shelf are the last ones. New stock comes in every morning, but...
+    teach: { words: [在庫, 確認] }
+    next: mother
+
+  mother:
+    type: line
+    text: その時、小学生ぐらいの女の子とお母さんが来た。「ママ、ブラックの板チョコ、あった！」 女の子も、友だちにあげるチョコを作るらしい。
+    source: authored
+    hints:
+      ja: 女の子とお母さんが来ました。女の子も、友だちにチョコを作りたいようです。
+      note: 「小学生」＝小学校に行っている子ども（六〜十二歳ぐらい）。「〜らしい」＝そのようだ。
+      en: Just then a girl of primary-school age comes up with her mother. "Mum, there are dark chocolate bars!" The girl is making chocolates for her friends too, it seems.
+    next: think
+
+  # Options 1 and 2 are fine; buying all six "in case it fails" is the slip (think_again offers only the other two).
+  think:
+    type: choice
+    text: 失敗するかもしれないし……。どうしよう？
+    source: authored
+    hints:
+      ja: 板チョコは六枚しかありません。女の子も欲しがっています。自分に必要なのは何枚か、考えましょう。
+      note: 「失敗する」＝うまくいかない。「〜かもしれない」＝そうなる可能性がある。
+      en: I might mess it up, though... What should I do?
+    options:
+      - text: レシピは二百グラムだから、四枚だけ買おう。
+        en: The recipe says 200 grams, so I'll buy just four.
+        next: need
+      - text: 女の子にも、いくつ要るか聞いてみよう。
+        en: I'll ask the girl how many she needs, too.
+        next: ask_girl
+      - text: 念のため、六枚全部買っておこう。
+        en: Just to be safe, I'll buy all six.
+        next: think_again
+        etiquette:
+          ja: 品薄の時に、残りを全部買ってしまうと、ほかに欲しい人が買えなくなります。そんな時は、自分に必要な分だけ買う人が多いです（決まりではありません。お店が「お一人様〜個まで」と決めることもあります）。
+          en: When stock is short, buying up everything that's left means others who want it can't get any. At times like that, many people buy only what they need (it isn't a rule; shops sometimes set a limit per customer).
+
+  think_again:
+    type: choice
+    text: ……あ、女の子が、こっちを心配そうに見ている。レシピのとおりに作れば、四枚で足りるはずだ。
+    source: authored
+    hints:
+      ja: レシピに書いてある量で、四枚あれば十分です。
+      note: 「〜のとおりに」＝〜と同じように。「足りる」＝必要な分がある。「〜はずだ」＝きっとそうだ。
+      en: "...Oh, the girl is looking over at me, worried. If I follow the recipe, four should be enough."
+    teach: { words: [足りる], grammar: [g-toori-ni] }
+    options:
+      - { text: レシピは二百グラムだから、四枚だけ買おう。, en: "The recipe says 200 grams, so I'll buy just four.", next: need }
+      - { text: 女の子にも、いくつ要るか聞いてみよう。, en: "I'll ask the girl how many she needs, too.", next: ask_girl }
+
+  ask_girl:
+    type: line
+    text: 「ねえ、いくつ要るの？」と聞くと、女の子は指を二本立てた。お母さんが「二枚あれば足りるんです。すみません」と笑った。
+    source: authored
+    hints:
+      ja: 女の子に、何枚必要か聞きました。女の子は二枚必要です。
+      note: 「いくつ要るの？」＝何枚（何個）必要？（子どもに話す、普通の言い方）。「指を立てる」＝指をまっすぐ上に出す。
+      en: '"Hey, how many do you need?" I ask, and the girl holds up two fingers. "Two will be enough. Sorry," her mother says with a smile.'
+    teach: { grammar: [g-ikutsu] }
+    next: need
+
+  # The recipe pins four (二百グラム, 五十グラム a bar): 四枚お願いします (四つ, 四枚ください／です／いただけますか, with
+  # ブラックを／板チョコを). Other numbers are rejected (the hints steer to the recipe): 六枚, 二枚, 三枚.
+  need:
+    type: input
+    speaker: 店員
+    text: では、お取りしますね。お客様は、いくつお入り用ですか？
+    source: authored
+    hints:
+      ja: 「四枚お願いします」と言いましょう。レシピは二百グラム、板チョコは一枚五十グラムです。
+      note: 「お入り用」＝必要（店の人のていねいな言い方）。板チョコは「一枚、二枚」と数えますが、「いくつ」と聞かれたら「四つ」でも答えられます。
+      en: Then I'll get them for you. How many would you like?
+    accept:
+      - 四枚お願いします
+      - prefix: ['', ブラックを, 板チョコを, じゃあ、]
+        core: [四枚お願いします, 四枚ください, 四枚でお願いします, 四枚いただけますか, 四枚もらえますか, 四枚だけお願いします, 四つお願いします, 四つください, 四ついただけますか]
+      - prefix: ['']
+        core: [四枚です, 四つです, 四枚, 四つ, 四枚あれば大丈夫です, 四枚あれば足ります, 四枚要ります, 四枚必要です, 四枚欲しいです, 四枚だけで大丈夫です, 二百グラム分お願いします]
+    next: split
+
+  split:
+    type: line
+    speaker: お母さん
+    text: よかった。じゃあ、残りの二枚は、うちがいただきますね。ありがとうございます。
+    source: authored
+    hints:
+      ja: お母さんは、残った二枚を買えて喜んでいます。
+      note: 「残り」＝残っている物。「うち」＝自分の家族（話し言葉）。「いただく」＝もらう（ていねい）。
+      en: Oh good. Then we'll take the other two. Thank you.
+    teach: { words: [残り] }
+    next: cream
+
+  cream:
+    type: line
+    text: 女の子に手を振って、冷蔵の棚へ。生クリームも、残りは少しだけだった。一パック二百ミリリットル。レシピは百ミリリットルだから、一パックで足りる。ココアパウダーも、かごに入れた。
+    source: authored
+    hints:
+      ja: 女の子とお母さんと別れて、生クリームとココアを買います。生クリームも少ししか残っていませんでしたが、一パックで十分です。
+      note: 「手を振る」＝さようならの合図に、手を動かす。「足りる」＝必要な分がある。「かご」＝店で品物を入れる入れ物。
+      en: I wave to the girl and head for the chilled shelves. There's only a little fresh cream left, too. It comes in 200-millilitre packs. The recipe needs 100, so one pack is enough. I put some cocoa powder in the basket too.
+    teach: { words: [ココアパウダー] }
+    next: close
+
+  close:
+    type: line
+    text: 板チョコ四枚、生クリーム、ココアパウダー。材料はそろった。家に帰ったら、さっそく作ってみよう。
+    source: authored
+    hints:
+      ja: 必要な材料が全部あります。家に帰って、すぐ作ります。
+      note: 「そろう」＝必要な物が全部ある。「さっそく」＝すぐに。
+      en: Four chocolate bars, fresh cream, cocoa powder. I have all the ingredients. When I get home, I'll start right away.
+    teach: { words: [そろう, さっそく] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 板チョコ四枚、生クリーム、ココアパウダー。材料はそろった。家に帰ったら、さっそく作ってみよう。うまくできたら、本番はハルトの分だ。
+        hints:
+          ja: 必要な材料が全部あります。家に帰って、すぐ作ります。うまくできたら、次はハルトのチョコを作ります。
+          note: 「そろう」＝必要な物が全部ある。「さっそく」＝すぐに。「本番」＝練習ではない、本当の時。
+          en: Four chocolate bars, fresh cream, cocoa powder. I have all the ingredients. When I get home, I'll start right away. If it goes well, the real thing will be Haruto's.
+        teach: { words: [そろう, さっそく, 本番] }
+    next: done
+
+  done:
+    type: end
