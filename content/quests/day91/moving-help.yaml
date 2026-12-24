@@ -1,0 +1,412 @@
+# Day 91, 昼 at 美和さんの新しい部屋 (Sunday 28 February 2027), all profiles (C T; story ruling 8). 佐藤さん's
+#   daughter 美和 moves into a flat near グリーンハイツ to be closer to her mother; the player helps unpack. f-m: ハルト
+#   comes too (variant lines only; no romance). The movers came at nine (she booked in February: movers get busy and
+#   dear in March, as the day-91 news says). The room is full of boxes (段ボールだらけ), the kitchen shelf thick with
+#   dust (ほこりだらけ); ten boxes of books she couldn't throw away (捨て切れなくて); you can't sort it all in a day
+#   (一日では片付け切れない); more pizza than they can eat (食べ切れないほど).
+# Canon before today: day53-sato-slip (佐藤さん fell on Thu 21 Jan; her daughter came on Sat 23 Jan, not at once),
+#   day63-ume / day70 / day77 (the daughter visits on weekends; day 77 named her 美和; f-m met her first on day 77),
+#   day78-receipts (美和 helped 佐藤さん file taxes), day70-sato-temiyage (f-m: 佐藤さん knows she has someone).
+# New canon (docs/canon.md "Day 91 moving help"): 美和 lived alone in 東京 for ten years (where she still works);
+#   after her mother's fall she decided to live near her. Her new flat: the second floor of an アパート five minutes'
+#   walk from グリーンハイツ; she commutes an hour by train and works from home three days a week. Kitchen and
+#   bookshelf done today; the rest she does little by little. 佐藤さん waited at home (no heavy lifting) and has tea
+#   ready for the evening (day91-sato-tea).
+# Flow: arrive → miwa_hi → sleeve (f-m: ハルト) → miwa_why → react (choice, both fine) → miwa_mother → start_q
+#   (choice; etiquette: unpacking into the shelves without asking → start_again with the two others) → label →
+#   where_q (typed: read the box label 台所・割れ物) → kitchen (ほこりだらけ) → two_hours → miwa_kirenai (片付け切れない,
+#   捨て切れなくて) → book_reply (choice, both fine) → pizza (食べ切れないかも) → pizza_eat (食べ切れないほど) →
+#   afternoon → miwa_end → offer (choice, both fine; flag) → miwa_thanks → leave → done.
+# Grammar: g-darake (new note, vault "Nだらけ (taynna, kauttaaltaan)"): arrive, miwa_hi, kitchen. g-kirenai (new note,
+#   vault "Vます-vartalo＋切れない (ei pysty kokonaan)"): miwa_kirenai, pizza, pizza_eat.
+# Speech: 美和 polite です／ます to the player (and to ハルト); ハルト casual to the player, polite to 美和.
+# Etiquette point: when helping someone unpack, where things go is theirs to decide; putting things away on your own
+#   can leave them hunting for it later; ask first (hedged).
+# Flags set: miwa_rest = help (she offered to help on a weekday evening) | call (call any time); every path sets one.
+#   Read by day91-sato-tea (help → 佐藤さん mentions it; call／unset → nothing).
+# Typed answers in full forms; the engine strips fillers and a final ね／よ.
+id: day91-moving-help
+title: 昼・美和さんの引っ越し
+review: unreviewed
+start: arrive
+# validate warnings kept: ハルト (a name; f-m variants); 会える (potential of 会う; furigana right);
+#   本当は (one token; furigana right); 十個 (merged for the じゅっこ reading, not taught).
+readings:
+  美和: みわ
+  段ボール: だんぼーる
+  引っ越し屋: ひっこしや
+  割れ物: われもの
+  一人暮らし: ひとりぐらし
+  一切れ: ひときれ
+  二階: にかい
+  十個: じゅっこ
+  二枚: にまい
+  二人: ふたり
+  五分: ごふん
+  何て: なんて
+  Lサイズ: えるさいず
+  拭い: { reading: ふい, base: 拭く, baseReading: ふく }
+senses:
+  引っ越し屋: 2601070               # "removalist, mover" (merged; さん stays separate)
+  頼ん: { id: 1548370, sense: 2 }    # ピザを頼んでおいた／頼んじゃった: "to order"; ハルト's 軽いのを頼む keeps sense 1
+  おかげ: { id: 1001640, sense: 2 }  # おかげで: "assistance, help", not "grace (of God)"
+  助かる: { id: 1344380, sense: 3 }  # 助かりました: "to be helped, to be saved trouble"
+nodes:
+  arrive:
+    type: line
+    text: 日曜日の昼。美和さんの新しい部屋は、グリーンハイツから歩いて五分ほどのアパートの二階だ。ドアを開けると、部屋の中は段ボールだらけだった。
+    source: authored
+    hints:
+      ja: 佐藤さんの娘の美和さんが、近くに引っ越してきました。部屋の中には、箱がたくさんあります。
+      note: 「段ボール」＝茶色い、厚い紙の箱。「〜だらけ」＝〜がいっぱいある（あまりよくない物に使う）。
+      en: Sunday, midday. Miwa's new flat is on the second floor of a block five minutes' walk from Green Heights. When the door opened, the room was full of cardboard boxes.
+    variants:
+      - when: { player: female, partner: male }
+        text: 日曜日の昼。手伝うと言ったら、ハルトも来てくれた。美和さんの新しい部屋は、グリーンハイツから歩いて五分ほどのアパートの二階だ。ドアを開けると、部屋の中は段ボールだらけだった。
+        hints:
+          ja: 佐藤さんの娘の美和さんが、近くに引っ越してきました。ハルトも手伝いに来ました。部屋の中には、箱がたくさんあります。
+          note: 「段ボール」＝茶色い、厚い紙の箱。「〜だらけ」＝〜がいっぱいある（あまりよくない物に使う）。
+          en: Sunday, midday. When I said I'd help, Haruto came too. Miwa's new flat is on the second floor of a block five minutes' walk from Green Heights. When the door opened, the room was full of cardboard boxes.
+    teach: { words: [段ボール], grammar: [g-darake] }
+    next: miwa_hi
+
+  miwa_hi:
+    type: line
+    speaker: sato-musume
+    text: 来てくださって、ありがとうございます。朝九時に引っ越し屋さんが来て、荷物は全部入ったんですけど……。見てのとおり、段ボールだらけで。
+    source: authored
+    hints:
+      ja: 美和さんがお礼を言っています。朝、荷物は全部運んでもらいましたが、箱がたくさんあります。
+      note: 「引っ越し屋さん」＝引っ越しの荷物を運ぶ会社。「見てのとおり」＝見て分かるように。
+      en: Thank you so much for coming. The movers came at nine this morning and everything's in, but... as you can see, it's boxes everywhere.
+    variants:
+      - when: { player: female, partner: male }
+        text: 来てくださって、ありがとうございます。ハルトさんも、お休みの日にすみません。朝九時に引っ越し屋さんが来て、荷物は全部入ったんですけど……。見てのとおり、段ボールだらけで。
+        hints:
+          ja: 美和さんが二人にお礼を言っています。朝、荷物は全部運んでもらいましたが、箱がたくさんあります。
+          note: 「引っ越し屋さん」＝引っ越しの荷物を運ぶ会社。「見てのとおり」＝見て分かるように。
+          en: Thank you so much for coming. And Haruto, sorry to take up your day off. The movers came at nine this morning and everything's in, but... as you can see, it's boxes everywhere.
+    teach: { words: [引っ越し屋, 荷物], grammar: [g-darake] }
+    next: sleeve
+
+  sleeve:
+    type: line
+    text: 重そうな箱が、玄関の横まで積んである。上着を脱いで、そでをまくった。
+    source: authored
+    hints:
+      ja: 重い箱がたくさん重ねてあります。働きやすいように、上着を脱ぎました。
+      note: 「積む」＝物の上に物を重ねて置く。「そでをまくる」＝服の手の部分を、上に上げる。
+      en: Heavy-looking boxes are stacked right up to the entrance. I took off my jacket and rolled up my sleeves.
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: いえいえ。重い箱は、俺が運びますから。{player}は、軽いのを頼む。
+        hints:
+          ja: ハルトは、重い箱を自分が運ぶと言っています。あなたには軽い箱をお願いしています。
+          note: 美和さんには「運びますから」とていねいに、あなたには「頼む」とふつうの言葉で話しています。
+          en: Not at all. I'll carry the heavy boxes. You take the light ones.
+        teach: { words: [運ぶ] }
+    teach: { words: [積む] }
+    next: miwa_why
+
+  miwa_why:
+    type: line
+    speaker: sato-musume
+    text: 東京で十年、一人暮らしをしていたんです。でも一月に母が転んだ時、すぐに来られなくて……。それで、母の近くに住むことにしました。会社までは電車で一時間かかりますけど、週に三日は家で仕事ができるので。
+    source: authored
+    hints:
+      ja: 美和さんは東京に一人で住んでいました。お母さんがけがをした時、すぐ来られなかったので、近くに引っ越しました。
+      note: 「一人暮らし」＝家族と住まないで、一人で生活すること。「〜ことにしました」＝自分で決めました。
+      en: I lived on my own in Tokyo for ten years. But when Mum fell in January, I couldn't come straight away... So I decided to live near her. It's an hour to the office by train, but I can work from home three days a week.
+    teach: { words: [一人暮らし, 近く] }
+    next: react
+
+  # Both fine (no slip).
+  react:
+    type: choice
+    text: 美和さんは、窓のほうを見て、少し照れくさそうに笑った。
+    source: authored
+    hints:
+      ja: 美和さんに、何か言いましょう。どちらでも大丈夫です。
+      note: 「照れくさい」＝人に見られたり、ほめられたりして、少しはずかしい。
+      en: Miwa glanced towards the window and gave a slightly embarrassed smile.
+    options:
+      - text: 佐藤さん、きっと喜んでいますね。
+        en: Your mother must be really pleased.
+        next: miwa_mother
+      - text: 歩いて五分なら、いつでも会えますね。
+        en: If it's five minutes' walk, you can see her any time.
+        next: miwa_mother
+
+  miwa_mother:
+    type: line
+    speaker: sato-musume
+    text: 母は「わざわざ来なくていいのに」って言ってたんですけど、昨日から三回も電話してきて。今日は、重い物を持たないように、家で待ってもらっています。夕方、お茶を用意して待ってるそうですよ。
+    source: authored
+    hints:
+      ja: お母さんは、本当はとてもうれしいようです。今日は家にいます。夕方、お茶を準備して待っています。
+      note: 「わざわざ」＝特別に、手間をかけて。「用意する」＝前もって準備する。
+      en: "Mum kept saying \"there's no need to come all this way\", but she's phoned me three times since yesterday. Today I've had her wait at home so she doesn't lift anything heavy. She says she'll have tea ready for us this evening."
+    teach: { words: [用意] }
+    next: start_q
+
+  # Etiquette: opening boxes and putting things away without asking → start_again with the two others (no loop).
+  start_q:
+    type: choice
+    speaker: sato-musume
+    text: さて、何から始めましょうか。
+    source: authored
+    hints:
+      ja: 人の家の片付けです。物をどこに置くか、だれが決めるといいでしょうか。
+      note: 「さて」＝話を変えて、次のことを始める時の言葉。
+      en: Right, where shall we start?
+    options:
+      - text: まず、どこに何を置くか、教えてください。
+        en: First, tell me where you want everything to go.
+        next: label
+      - text: 台所の箱から開けましょうか。お皿の場所は、美和さんが決めてください。
+        en: Shall we start with the kitchen boxes? You decide where the plates go.
+        next: label
+      - text: 何も聞かずに、近くの箱を開けて、中の物をどんどん棚に入れ始める。
+        en: Without asking, open the nearest box and start putting its contents onto the shelves.
+        next: start_again
+        etiquette:
+          ja: 引っ越しの片付けを手伝う時、物をどこに置くかは、ふつう、そこに住む人が決めます。手伝う人が自分で入れてしまうと、あとで住む人が探すのに困ることもあります。まず、どこに何を置くか、聞くといいでしょう。
+          en: When you help someone unpack, where things go is usually for the person who'll live there to decide. If the helper puts things away on their own, the owner may end up hunting for them later. It's best to ask first where everything goes.
+
+  start_again:
+    type: choice
+    speaker: sato-musume
+    text: あっ、ありがとうございます。……でも、それ、寝室の物なんです。
+    source: authored
+    hints:
+      ja: その箱は、ちがう部屋の物でした。どこに何を置くか、美和さんに聞きましょう。
+      note: 「寝室」＝寝るための部屋。
+      en: Oh, thank you... But those are things for the bedroom.
+    options:
+      - text: すみません。どこに何を置くか、教えてください。
+        en: Sorry. Tell me where you want everything to go.
+        next: label
+      - text: すみません。台所の箱から開けましょうか。お皿の場所は、美和さんが決めてください。
+        en: Sorry. Shall we start with the kitchen boxes? You decide where the plates go.
+        next: label
+
+  label:
+    type: line
+    text: 美和さんが、玄関の横の箱を指さした。上に、マジックで大きく「台所・割れ物」と書いてある。
+    source: authored
+    hints:
+      ja: 箱の上に、字が書いてあります。どの部屋の物か、何が入っているかが分かります。
+      note: 「割れ物」＝落とすと割れる物（お皿、コップなど）。「指さす」＝指で、その物を示す。
+      en: "Miwa pointed at a box by the entrance. On top, in big marker-pen letters, it says \"Kitchen / Fragile\"."
+    teach: { words: [割れ物] }
+    next: where_q
+
+  # Target: read the label: 台所の割れ物です／割れ物って書いてあります. The label was shown on `label`.
+  # Rejected: 寝室, お皿です (the contents, not the label), 読めません, はい (tested).
+  where_q:
+    type: input
+    speaker: sato-musume
+    text: その箱、何て書いてありますか？ 自分で書いたのに、もう何を入れたか覚えていなくて。
+    source: authored
+    hints:
+      ja: 箱の上の字を読みましょう。「台所の割れ物です」のように答えます。
+      note: 「割れ物」は「われもの」と読みます。「〜って書いてあります」＝〜と書いてあります。
+      en: What does that box say? I wrote it myself, but I already can't remember what I put in it.
+    # キッチン forms: the label says 台所, but キッチン names the same room. 割れ物注意 is not on the label (rejected).
+    accept:
+      - prefix: [割れ物, 台所, 台所、割れ物, 台所の割れ物, 台所と割れ物, 割れ物、台所, 割れ物と台所, キッチン, キッチンの割れ物]
+        core: [です, って書いてあります, と書いてあります, って書いてある, と書いてある, って書いてありました, と書いてありました]
+      - 割れ物
+      - 台所
+      - 台所、割れ物
+      - 台所の割れ物
+      - 台所と割れ物
+      - 割れ物、台所
+      - 割れ物と台所
+      - キッチン
+      - キッチンの割れ物
+      - 台所の物です
+      - 台所の箱です
+      - 割れ物の箱です
+      - 台所の割れ物の箱です
+      - キッチンの物です
+    next: kitchen
+
+  kitchen:
+    type: line
+    speaker: sato-musume
+    text: 割れ物なら、台所ですね。そっと運んでください。……あ、その棚、ほこりだらけ！ 前の人が出てから、しばらくだれも住んでいなかったみたいで。先に拭いちゃいましょう。
+    source: authored
+    hints:
+      ja: 箱は台所に運びます。台所の棚に、ほこりがたくさんあるので、先にきれいにします。
+      note: 「ほこり」＝物の上にたまる、細かいごみ。「拭く」＝布などで、よごれを取る。「拭いちゃいましょう」＝拭いてしまいましょう。
+      en: If they're breakables, they go in the kitchen. Carry it gently, please. ...Oh, that shelf is thick with dust! It looks like nobody lived here for a while after the last people moved out. Let's wipe it down first.
+    teach: { words: [ほこり, 拭く, 棚], grammar: [g-darake] }
+    next: two_hours
+
+  two_hours:
+    type: line
+    text: 二時間たった。台所はだいぶ片付いたけれど、部屋の段ボールは、まだ半分以上残っている。
+    source: authored
+    hints:
+      ja: 二時間、働きました。台所はきれいになりましたが、箱はまだたくさんあります。
+      note: 「片付く」＝きれいに整う。「半分以上」＝半分か、それより多い。
+      en: Two hours went by. The kitchen is mostly sorted, but more than half the boxes are still left in the room.
+    variants:
+      - when: { player: female, partner: male }
+        text: 二時間たった。ハルトは重い箱を次々に運んで、台所はだいぶ片付いたけれど、部屋の段ボールは、まだ半分以上残っている。
+        hints:
+          ja: 二時間、働きました。ハルトが重い箱をたくさん運びました。台所はきれいになりましたが、箱はまだたくさんあります。
+          note: 「次々に」＝一つ終わると、すぐまた次。「片付く」＝きれいに整う。
+          en: Two hours went by. Haruto carried heavy box after heavy box, and the kitchen is mostly sorted, but more than half the boxes are still left in the room.
+    teach: { words: [残る, 半分] }
+    next: miwa_kirenai
+
+  miwa_kirenai:
+    type: line
+    speaker: sato-musume
+    text: やっぱり、一日では片付け切れないですね。本の箱だけで、十個もあるんです。東京の部屋で、どうしても捨て切れなくて。
+    source: authored
+    hints:
+      ja: 箱が多すぎて、今日一日で全部は片付けられません。本が多いのは、東京で本を捨てられなかったからです。
+      note: 「片付け切れない」＝全部は片付けられない。「捨て切れない」＝全部は捨てられない。ます形＋「切れない」。
+      en: I knew it, you can't get it all sorted in one day. The books alone are ten boxes. I just couldn't bring myself to throw them out in my Tokyo flat.
+    teach: { words: [片付ける, 捨てる], grammar: [g-kirenai] }
+    next: book_reply
+
+  # Both fine (no slip).
+  book_reply:
+    type: choice
+    text: 美和さんは、本の箱を見て、ため息をついた。
+    source: authored
+    hints:
+      ja: 美和さんは、たくさんの本の箱を見て、少し困っています。やさしく答えましょう。
+      note: 「ため息をつく」＝困った時などに、長く息を出す。
+      en: Miwa looked at the book boxes and sighed.
+    options:
+      - text: 本は、少しずつ並べればいいですよ。
+        en: You can put the books out a little at a time.
+        next: pizza
+      - text: 好きな本は、なかなか捨てられないですよね。
+        en: It's hard to throw out books you love, isn't it.
+        next: pizza
+
+  pizza:
+    type: line
+    speaker: sato-musume
+    text: そろそろ、お昼にしましょう。ピザを頼んでおいたんです。……あ、来た。えっ、Lサイズを二枚も頼んじゃった。二人じゃ、食べ切れないかも。
+    source: authored
+    hints:
+      ja: 昼ごはんに、ピザが来ました。大きいピザが二枚で、多すぎるかもしれません。
+      note: 「食べ切れない」＝多すぎて、全部は食べられない。「頼んじゃった」＝頼んでしまった。
+      en: Let's have lunch soon. I ordered pizza earlier. ...Oh, it's here. What, I ordered two large ones? The two of us might not get through all that.
+    variants:
+      - when: { player: female, partner: male }
+        text: そろそろ、お昼にしましょう。ピザを頼んでおいたんです。……あ、来た。えっ、Lサイズを二枚も頼んじゃった。三人でも、食べ切れないかも。
+        hints:
+          ja: 昼ごはんに、ピザが来ました。大きいピザが二枚で、三人でも多すぎるかもしれません。
+          note: 「食べ切れない」＝多すぎて、全部は食べられない。「〜でも」＝〜であっても。「頼んじゃった」＝頼んでしまった。
+          en: Let's have lunch soon. I ordered pizza earlier. ...Oh, it's here. What, I ordered two large ones? Even the three of us might not get through all that.
+    teach: { words: [頼む], grammar: [g-kirenai] }
+    next: pizza_eat
+
+  pizza_eat:
+    type: line
+    text: 段ボールをテーブルの代わりにして、ピザを食べた。食べ切れないほどあったピザは、気がつくと、一切れだけになっていた。
+    source: authored
+    hints:
+      ja: 箱をテーブルにして、ピザを食べました。たくさんあったピザは、ほとんどなくなりました。
+      note: 「〜の代わりに」＝〜のかわりに使って。「食べ切れないほど」＝全部は食べられないぐらい、たくさん。「一切れ」＝切ったものの一つ。
+      en: We ate the pizza using a cardboard box as a table. There had been more pizza than anyone could eat, but before we knew it, only one slice was left.
+    variants:
+      - when: { player: female, partner: male }
+        text: 段ボールをテーブルの代わりにして、ピザを食べた。食べ切れないほどあったピザは、気がつくと、一切れだけになっていた。ハルトが「おいしくて、つい」と笑った。
+        hints:
+          ja: 箱をテーブルにして、ピザを食べました。たくさんあったピザは、ほとんどなくなりました。ハルトがたくさん食べたようです。
+          note: 「〜の代わりに」＝〜のかわりに使って。「食べ切れないほど」＝全部は食べられないぐらい、たくさん。「つい」＝そのつもりはなかったのに。
+          en: "We ate the pizza using a cardboard box as a table. There had been more pizza than anyone could eat, but before we knew it, only one slice was left. Haruto laughed: \"It was so good, I couldn't help it.\""
+    teach: { words: [代わり, 一切れ], grammar: [g-kirenai] }
+    next: afternoon
+
+  afternoon:
+    type: line
+    text: 午後は、カーテンを付けて、本棚に本を並べた。窓から、グリーンハイツの屋根が見える。
+    source: authored
+    hints:
+      ja: 午後も片付けをしました。窓から、自分のアパートが見えます。
+      note: 「並べる」＝いくつかの物を、横に順に置く。「屋根」＝家のいちばん上の部分。
+      en: In the afternoon we put up the curtains and lined the books up on the bookshelf. From the window you can see the roof of Green Heights.
+    teach: { words: [並べる, 屋根] }
+    next: miwa_end
+
+  miwa_end:
+    type: line
+    speaker: sato-musume
+    text: 今日は、ここまでにしましょう。おかげで、台所と本棚は片付きました。残りは、少しずつやります。
+    source: authored
+    hints:
+      ja: 美和さんは、今日の片付けを終わりにします。残りの箱は、これから自分で少しずつ片付けます。
+      note: 「ここまでにする」＝今日はここで終わる。「おかげで」＝あなたが手伝ってくれたので。
+      en: Let's stop here for today. Thanks to you, the kitchen and the bookshelf are done. I'll do the rest bit by bit.
+    teach: { words: [おかげ] }
+    next: offer
+
+  # Both fine (no slip); every path sets miwa_rest. Next Saturday she goes home (the 米寿, Sat 6 Mar), so the help
+  #   offer is a weekday evening.
+  offer:
+    type: choice
+    text: 部屋の隅には、まだ段ボールが積んである。
+    source: authored
+    hints:
+      ja: まだ箱が残っています。美和さんに、何か言いましょう。どちらでも大丈夫です。
+      note: 「隅」＝部屋のかど。「積んである」＝重ねて置いてある。
+      en: There are still boxes stacked in the corner of the room.
+    options:
+      - text: 平日の夜でよければ、残りも手伝いますよ。
+        en: If a weekday evening is all right, I'll help with the rest too.
+        next: miwa_thanks
+        effects: { flags: { miwa_rest: help } }
+      - text: 何かあったら、いつでも呼んでくださいね。
+        en: If anything comes up, call me any time.
+        next: miwa_thanks
+        effects: { flags: { miwa_rest: call } }
+
+  miwa_thanks:
+    type: line
+    speaker: sato-musume
+    text: 本当に助かりました。……あ、母がお茶を用意して待ってるんです。よかったら、このまま一緒に行きませんか。
+    source: authored
+    hints:
+      ja: 美和さんはお礼を言って、お母さんの家でお茶を飲もうと言っています。
+      note: 「助かる」＝手伝ってもらって、楽になる。「このまま」＝今の様子を変えないで、すぐに。
+      en: You've been such a help. ...Oh, Mum has tea ready and waiting. Would you like to come along with me now?
+    variants:
+      - when: { player: female, partner: male }
+        text: 本当に助かりました。……あ、母がお茶を用意して待ってるんです。よかったら、このまま一緒に行きませんか。ハルトさんも、ぜひ。
+        hints:
+          ja: 美和さんはお礼を言って、お母さんの家でお茶を飲もうと、二人に言っています。
+          note: 「助かる」＝手伝ってもらって、楽になる。「このまま」＝今の様子を変えないで、すぐに。
+          en: You've been such a help. ...Oh, Mum has tea ready and waiting. Would you like to come along with me now? You too, Haruto.
+    teach: { words: [助かる] }
+    next: leave
+
+  leave:
+    type: line
+    text: 手も服もほこりだらけのまま、美和さんと部屋を出た。夕方の風が、少し春のにおいがする。
+    source: authored
+    hints:
+      ja: 片付けが終わって、美和さんと一緒に、佐藤さんの家へ行きます。
+      note: 「〜のまま」＝その様子を変えないで。「におい」＝鼻で感じるもの。
+      en: Still dusty from head to toe, I left the flat with Miwa. The evening breeze smells a little of spring.
+    variants:
+      - when: { player: female, partner: male }
+        text: ハルトは「俺はここで。佐藤さんによろしく」と言って、駅のほうへ帰っていった。手も服もほこりだらけのまま、美和さんと部屋を出た。夕方の風が、少し春のにおいがする。
+        hints:
+          ja: ハルトは帰りました。あなたは美和さんと一緒に、佐藤さんの家へ行きます。
+          note: 「よろしく」＝ここでは「よろしく伝えて」。「〜のまま」＝その様子を変えないで。
+          en: "Haruto said, \"I'll head off here. Say hello to Mrs Sato for me,\" and went off towards the station. Still dusty from head to toe, I left the flat with Miwa. The evening breeze smells a little of spring."
+    next: done
+
+  done:
+    type: end
