@@ -14,3 +14,7 @@ No Gemini in Build 12: the controller does the language review and records it wi
 - Probe with the real dictionary (/tmp/sidequest-day82-ramen, not committed): 79/79 as intended. feel_q 40: 17 accepts incl. さみしく／さびしく kana, 淋しく, final ね, contraction 応援してます, filler えっと; 10 branch; 13 rejects (はい, ありがとうございます, 分かりました, 大丈夫です, 悲しいです, 寂しかったです, おめでとう, 寂しくなるな (plain, not her register to 先輩), …). help_q 39: 17 accepts incl. kana and 任せて下さい, 12 doubts, 10 rejects (大丈夫です, はい, 無理です, 自信がない (plain), 了解, …).
 - Pins: 平気 sense 2 (fine), のびる sense 5 (noodles go soggy), 並ぶ authored gloss (side by side). Readings: 言い出せ (base 言い出す), 来られる こられる (read きたられる otherwise), 餃子, 湯気, 内緒.
 - New canon I chose: she tried to tell the player on day 81 too (written in parallel); she will tell the team about the boyfriend herself; they promise ramen together on her days off.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

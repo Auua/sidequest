@@ -11,3 +11,7 @@ No Gemini in Build 12: the controller does the language review and records it wi
 - Etiquette: asking why 横浜 in front of the whole team (hedged: transfer reasons can be personal; ask later, one to one). react_again offers only the two good replies, each with すみません.
 - No typed node (plan: C). 20 teach words. Pins: 人事 sense 2 (personnel), 空く sense 4 (free), 届く sense 2 (delivered), 固まる authored gloss (JMdict's freeze sense is about computers). Readings: 四月一日 しがつついたち, 二十四日, 二十六日, 一か月, 二人 ふたり, いつも通り, 今のうち, 手につかなかっ (base 手につかない).
 - Continuity I relied on: day 78 (ruling 1: 中村さん heard someone on the team would move) and day 81 (田中先輩 quiet) are written in parallel; nakamura_rumour assumes that rumour. 田中先輩 says she is here "until March" (her last day is day 103 per the outline). No 送別会 seeded (85–96 belongs to later builds).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
