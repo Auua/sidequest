@@ -16,3 +16,7 @@ No Gemini in Build 11: the controller does the language review and records it wi
 - New canon: she leaves at 四時 today and goes home after the dentist (day73-outfit), unlike day 59 when she went back.
 - No typed nodes (C), so no probe.
 - Open: whether 四時で上がる (rest of the day off) suits the controller's view of her schedule this week.
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

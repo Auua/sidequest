@@ -13,3 +13,7 @@ No Gemini in Build 11: the controller does the language review and records it wi
 - Slips: f-m the bare name ハルト to his parents in a first formal greeting; others 山本部長 to a client (both hedged).
 - Typed {player} cannot be in accept, so the name node asks only for と申します (と言います／です branch to a short note).
 - Probe: name, work, thanks, yoroshiku — 50 (f-f) + 20 (f-m), all as intended. Intended misses: 〜っていう (casual for a formal intro), 予約一覧の画面を担当しました (correct but skips the target; it is rejected — consider whether to accept), ありがとうございました (past for a greeting at the start).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.

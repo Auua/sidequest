@@ -13,3 +13,7 @@ No Gemini in Build 11: the controller does the language review and records it wi
 - Slip: taking a second 試食 cup "for later" (hedged).
 - Engine note: an accept with 一つずつ does not get digit forms (1つずつ) from the engine, so 1つずつ／2つずつ are listed explicitly.
 - Probe: taste, deli_order, tofu — 64 answers, all as intended after listing the digit forms. Intended misses: bare おいしい (casual to staff; arguably fine — controller's call), コロッケとメンチカツを一つずつ without ください (no verb), 豆腐はありますか (a different question).
+
+## Claude review (2026-12-24)
+
+Read in full; no changes. Set `review: ai-checked`.
