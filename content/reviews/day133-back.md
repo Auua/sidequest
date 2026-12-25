@@ -14,3 +14,7 @@ No Gemini in Build 19: the controller does the language review and records it wi
 - Variants: スーツ (room) and 弟 (keiko_2) for male players; the f-m close takes the navy-ribbon present out of the wardrobe (canon day 125) for ルーチェ at 七時.
 - New facts a reviewer should check against agent E's wedding quests: the 引き出物 contents, 拓也さん bashful in the photos, 美咲ちゃん pleased with the speech (no claim about tears or its length).
 - Validate warnings kept: SNS, LINE (readings pinned), お送り (humble お＋stem; hint/answers), 選べる (potential, hint), ルーチェ／ハルト (names, f-m). Furigana right (export).
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

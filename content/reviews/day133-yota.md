@@ -13,3 +13,7 @@ No Gemini in Build 19: the controller does the language review and records it wi
 - Readings: 角 かど (kuromoji かく). Pins: 背 2147990/3 (height), 伸びる 1358870/1, 渡す 1444610/3, 曲がる 1239730/2, いとこ and お嫁さん authored glosses (JMdict お嫁さん has only "wife"). 何の written なんの (kuromoji reads なにの); 一言 pinned ひとこと.
 - Choices: 陽太くん calls the player {player}ちゃん／くん (day 33); 父 bare name, stiff です／ます. 健太さん knows about the wedding but was not there (父's side). Day 33 gave 陽太くん's age as 7; days 79/108 make him twelve, which this quest follows.
 - Validate warnings kept: 陽太／陽太くん, 月見寺, ハルト (names; readings pinned), 八百円 (merged reading; not taught), 結べる／乗れる (potentials; hint text), せる／させる (causative in hints). Furigana right (export).
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

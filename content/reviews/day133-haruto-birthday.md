@@ -13,3 +13,7 @@ No Gemini in Build 19: the controller does the language review and records it wi
 - Pins: 空ける 1202450/9 (leave the evening open), ふり 1361130/3 (pretence), 縁 1177490/2, 夜風 1537090 (reading よかぜ), すげえ and 曲げわっぱ authored glosses; readings 様 さま ({player}様 read よう otherwise), 角 かど.
 - Open point: how they met tonight is not in canon (day 130's LINE is another agent's); I wrote "met at the station" generically. The ruling's "back by noon" read as the noon train (in town about 四時, day133-back).
 - Validate warnings kept: ハルト, ルーチェ (names), トマトクリームパスタ, 二名, お待ち (keigo stem), 本当は (hint), すげえ／曲げわっぱ (merged; glosses), せる (させて). Furigana right (export).
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.
