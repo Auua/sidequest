@@ -1,0 +1,301 @@
+# Day 129, 夕方 at the 薬局 next to 駅前のクリニック (Wednesday 7 April 2027; station away slot `pharmacy`, all profiles;
+#   story ruling 7; T; review only). Today's news: the cedar pollen is over, ヒノキ peaks until early May. Since Monday her
+#   eyes itch and she sneezes again (she sneezed at the health check yesterday, day 128). The non-drowsy tablets ran out at
+#   the end of March and she didn't buy more (she thought the season was over). Saturday is 美咲ちゃん's wedding and her
+#   reception message: she doesn't want to sneeze in the middle of it or be in the photos with red eyes.
+# Canon before today: day 68 (this pharmacy; the non-drowsy tablets 千五百八十円, 一回一錠、一日二回（朝・夜）; anti-itch drops;
+#   don't rub; お薬手帳), day 85 (masks; the same drops again on 二月二十二日; tablets: a week left or a second box), day 120
+#   and 126 (her thirty-second message at the 披露宴 on Sat 10 Apr).
+# Flow: open (六時半; news: 杉 over, ヒノキ now; tablets finished end of March) → worry (土曜日) → pharm_hi (typed: her
+#   symptoms / the hay-fever medicine) → pharm_hinoki (ヒノキ; 杉の花粉症の方は、ヒノキにも反応することが多い; until
+#   ゴールデンウィーク) → techou (document: her お薬手帳) → pills_q (typed: もうありません) → pharm_same (the same non-drowsy
+#   tablets; the drops: half left) → ask (choice; etiquette: doubling the dose on Saturday → ask_slip → ask_again) →
+#   n_alcohol | n_sleepy → dose_q (typed: 一日二回、朝と夜) → pharm_dose → pharm_tip (don't rub; wash your face) → pay
+#   (千五百八十円) → close → done.
+# Grammar: review only (ruling 7). g-yasui-nikui (pharm_same 眠くなりにくい, n_sleepy), g-ta-hou-ga-ii (n_alcohol
+#   控えたほうが), g-wake-dewa-nai (ask_slip 早く効くわけではない), g-naide-kudasai (pharm_tip こすらないでください).
+# Carried over: 花粉, 花粉症, 目薬, かゆみ止め, お薬手帳, 飲み薬 (days 68, 85).
+# Registers: 薬剤師 接客敬語 (どうされましたか, ご用意します, 覚えていらっしゃいますか); the player polite.
+# Medical content stays at what a pharmacist says over the counter, hedged: many people with cedar hay fever also react
+#   to ヒノキ (と言われています); antihistamines and alcohol: drowsiness or a stronger effect can appear, so keep it to a
+#   sip at the toast (なるべく控えたほうが安心); keep to the dose (more doesn't work faster; side effects).
+# Etiquette point (the slip): asking to double the dose for one important day; medicine is taken at the set amount and
+#   times, and the pharmacist is the one to ask when worried (hedged).
+# Not repeated from days 68 and 85: no queue, no sneeze choice, no mask shelf, no bag choice.
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 129 pharmacy").
+id: day129-pharmacy
+title: 夕方・ヒノキの花粉
+review: unreviewed
+start: open
+readings:
+  六時半: ろくじはん
+  二月五日: にがついつか
+  二月二十二日: にがつにじゅうににち
+  三月: さんがつ
+  一日: いちにち
+  二回: にかい
+  一回: いっかい
+  一錠: いちじょう
+  二錠: にじょう
+  千五百八十円: せんごひゃくはちじゅうえん
+  お薬手帳: おくすりてちょう
+  花粉症: かふんしょう
+  飲み薬: のみぐすり
+  かゆみ止め: かゆみどめ
+  美咲ちゃん: みさきちゃん
+  美咲: みさき
+  半分: はんぶん
+  念のため: ねんのため
+  お大事に: おだいじに
+  一箱: ひとはこ
+  いつも通り: いつもどおり
+senses:
+  ヒノキ: 1568030                     # 檜 "hinoki cypress"
+  杉: 1373520
+  反応: { id: 1480210, sense: 2 }     # ヒノキにも反応する: "physical reaction (to a stimulus)"
+  控える: { id: 1279060, sense: 1 }   # お酒を控える: "to refrain, to hold back"
+  寄る: { id: 1219680, sense: 3 }     # 薬局に寄った: "to stop by"
+  守る: { id: 1327120, sense: 2 }     # 一回一錠を守る: "to abide by"
+  お大事に: 1002390
+  効き目: { id: 1591070, sense: 1 }   # "effect, efficacy"
+nodes:
+  open:
+    type: line
+    text: 夕方六時半。会社の帰りに、駅前の薬局に寄った。今朝のニュースでは、杉の花粉はもう終わって、今はヒノキの花粉が多いと言っていた。そのせいか、月曜日から、また目がかゆくて、くしゃみが止まらない。
+    source: authored
+    hints:
+      ja: 仕事のあとで、薬局に来ました。今は、ヒノキという木の花粉が多い時です。また花粉症のようです。
+      note: 「寄る」＝どこかへ行く途中で、ほかの所に行く。「杉」「ヒノキ」＝木の名前。「〜のせいか」＝たぶん〜が理由で。
+      en: Half past six in the evening. On my way home from work I stop at the pharmacy by the station. The morning news said the cedar pollen is over and now it's hinoki cypress pollen. Maybe that's why, since Monday, my eyes have been itching again and I can't stop sneezing.
+    teach: { words: [寄る, 杉, ヒノキ] }
+    next: worry
+
+  worry:
+    type: line
+    text: 飲み薬は、三月の終わりに飲み終わった。もう花粉の季節は終わったと思って、買わなかったのだ。でも、土曜日は美咲ちゃんの結婚式だ。スピーチの途中でくしゃみが出たら、困る。
+    source: authored
+    hints:
+      ja: 花粉症の飲み薬は、もうありません。土曜日に結婚式でスピーチをするので、くしゃみが出たら困ります。
+      note: 「飲み終わる」＝薬などを、全部飲んでしまう。「季節」＝春、夏のような、一年の中の時。「途中」＝始まってから終わるまでの間。
+      en: I finished the tablets at the end of March. I thought the pollen season was over, so I didn't buy any more. But Saturday is Misaki's wedding. It'd be awful to sneeze in the middle of my speech.
+    teach: { words: [季節, 途中] }
+    next: pharm_hi
+
+  # Target: the hay-fever medicine and/or her symptoms. Rejected: bare はい／こんばんは, 目薬をください (she has drops; the
+  #   scene is about the tablets), 風邪薬をください.
+  pharm_hi:
+    type: input
+    speaker: 薬剤師
+    text: こんばんは。今日は、どうされましたか？
+    source: authored
+    hints:
+      ja: また目がかゆくて、くしゃみが出ます。「花粉症の薬をください」と言いましょう。
+      note: 「どうされましたか」＝どうしましたか（尊敬語）。「〜んです」＝事情を説明する言い方。「〜が欲しいんですが」＝やわらかいお願い。
+      en: Good evening. What can I do for you today?
+    accept:
+      - 花粉症の薬をください
+      - prefix: ['', また, 実は、, また目がかゆくて、, 目がかゆくて、, くしゃみが止まらなくて、, 目がかゆくて、くしゃみが出るので、, また花粉症がひどくて、,
+          杉は終わったのに、くしゃみが止まらなくて、]
+        core: [花粉症の薬をください, 花粉症の薬が欲しいんですが, 花粉症の薬をお願いします, 花粉症の飲み薬をください, 花粉症の飲み薬が欲しいんですが,
+          花粉症の飲み薬をお願いします, 前と同じ飲み薬をください, 前と同じ飲み薬が欲しいんですが, 前と同じ飲み薬をお願いします, 前と同じ花粉症の薬をください,
+          前と同じ薬をください, 前と同じ薬が欲しいんですが, 前と同じ薬をお願いします, 飲み薬をください, 飲み薬が欲しいんですが, 花粉症の薬はありますか, 花粉症の薬が欲しいです,
+          花粉症の薬ください, 花粉症の薬が欲しいんですけど, 花粉症の薬を買いたいんですが, 花粉症の薬をもらえますか, 花粉症の薬ありますか, 花粉症の薬をいただけますか]
+      - prefix: ['', また, 月曜日から, 月曜日から、また, 実は、]
+        core: [目がかゆくて、くしゃみが出るんです, 目がかゆくて、くしゃみが止まらないんです, 目がかゆいんです, くしゃみが止まらないんです, くしゃみが出るんです,
+          目がかゆくて、くしゃみが出ます, 花粉症みたいなんです, 花粉症がひどいんです, 花粉症なんです, 花粉症がまたひどくなったんです,
+          目がかゆくて、くしゃみも出るんです, 花粉症がひどくて, 花粉症になりました, 花粉症になったみたいです, 花粉症がひどくなりました]
+    next: pharm_hinoki
+
+  pharm_hinoki:
+    type: line
+    speaker: 薬剤師
+    text: 杉の時期は終わりましたが、今はヒノキの花粉が多い時期なんです。杉の花粉症の方は、ヒノキにも反応することが多いと言われています。ゴールデンウィークのころまで続きますよ。
+    source: authored
+    hints:
+      ja: 杉の花粉は終わりましたが、今はヒノキの花粉が多いです。杉で花粉症になる人は、ヒノキでもなることが多いです。五月の初めごろまで続きます。
+      note: 「時期」＝何かがある時、季節。「反応する」＝何かを受けて、体に変化が出る。「〜と言われています」＝多くの人がそう言っている。
+      en: The cedar season is over, but now it's the time of year with lots of hinoki pollen. People with cedar hay fever are said to react to hinoki too, quite often. It goes on until around Golden Week.
+    teach: { words: [時期, 反応] }
+    next: techou
+
+  techou:
+    type: line
+    style: document
+    text: 二月五日　花粉症の飲み薬（眠くなりにくいもの）　一回一錠　一日二回（朝・夜）／かゆみ止めの目薬。二月二十二日　かゆみ止めの目薬。
+    source: authored
+    hints:
+      ja: お薬手帳です。二月五日に、飲み薬と目薬をもらいました。飲み薬は、朝と夜に一つずつ飲みます。二月二十二日に、また目薬をもらいました。
+      note: 「一錠」＝薬の一つ。「一日二回」＝一日に二回。「眠くなりにくい」＝あまり眠くならない。
+      en: "5 February: hay-fever tablets (non-drowsy), one tablet per dose, twice a day (morning and night) / anti-itch eye drops. 22 February: anti-itch eye drops."
+    next: pills_q
+
+  # Target: none left (worry: she finished them at the end of March). Rejected: まだあります (the scene rules it out), はい.
+  pills_q:
+    type: input
+    speaker: 薬剤師
+    text: お薬手帳を拝見しました。二月に出した飲み薬は、まだ残っていますか？
+    source: authored
+    hints:
+      ja: 飲み薬は、三月の終わりに全部飲みました。「もうありません」と答えましょう。
+      note: 「拝見する」＝見る（謙譲語）。「残る」＝使わないで、まだある。「飲み終わる」＝全部飲む。
+      en: I've had a look at your medication notebook. Do you still have any of the tablets from February?
+    accept:
+      - もうありません
+      - prefix: ['', いいえ、, いえ、, いいえ、もう, もう]
+        core: [ありません, 残っていません, ないです, 全部飲みました, 飲み終わりました, なくなりました, 三月の終わりに飲み終わりました,
+          三月の終わりになくなりました, 先月飲み終わりました, 先月なくなりました, 三月に飲み終わりました, 全部飲んでしまいました, 一つも残っていません, ない, 残っていないです, 残っていない]
+      - prefix: ['', いいえ、, いえ、]
+        core: [三月の終わりに飲み終わって、それから買っていません, 飲み終わって、それから飲んでいません, 杉が終わったと思って、買いませんでした,
+          もう終わったと思って、買っていません]
+    next: pharm_same
+
+  pharm_same:
+    type: line
+    speaker: 薬剤師
+    text: では、前と同じ、眠くなりにくいお薬をご用意しますね。目薬は、大丈夫ですか？……半分ぐらい残っている、承知しました。
+    source: authored
+    hints:
+      ja: 薬剤師は、前と同じ、あまり眠くならない薬を出してくれます。目薬は、まだ半分あります。
+      note: 「眠くなりにくい」＝あまり眠くならない（Vにくい）。「ご用意する」＝準備する（謙譲語）。「承知しました」＝わかりました（ていねい）。
+      en: Then I'll get you the same non-drowsy medicine as before. How about eye drops — are you all right? …About half left, understood.
+    teach: { words: [用意], grammar: [g-yasui-nikui] }
+    next: ask
+
+  # The slip: doubling the dose on Saturday. ask_again offers the other two. Both good questions rejoin at dose_q.
+  ask:
+    type: choice
+    text: 薬を待つ間に、土曜日のことを聞いておこう。
+    source: authored
+    hints:
+      ja: 土曜日の結婚式の日に、薬をどう飲んだらいいか、薬剤師に聞きましょう。
+      note: 「〜間に」＝その時間の中で。「〜ておこう」＝前もってしよう。
+      en: While I wait for the medicine, I'll ask about Saturday.
+    options:
+      - text: 土曜日に結婚式があるんですが、乾杯のお酒は飲んでも大丈夫ですか。
+        en: I've got a wedding on Saturday. Is it all right to drink at the toast?
+        next: n_alcohol
+      - text: 土曜日に、人前でスピーチをするんです。このお薬で、眠くなりませんか。
+        en: On Saturday I'm giving a speech in front of people. Will this medicine make me sleepy?
+        next: n_sleepy
+      - text: 土曜日だけは絶対に効いてほしいので、二錠飲んでもいいですか。
+        en: I really need it to work on Saturday, so could I take two tablets?
+        next: ask_slip
+        etiquette:
+          ja: 薬は、決められた量と回数を守って飲むのが基本です。たくさん飲んでも早く効くわけではなく、副作用が出やすくなることもあります。大事な日が心配な時は、量を変えないで、薬剤師に相談するのがいいでしょう。
+          en: Medicine is meant to be taken at the set amount and times. Taking more doesn't make it work faster and can make side effects more likely. If you're worried about an important day, it's best to talk it over with the pharmacist rather than change the dose yourself.
+
+  ask_slip:
+    type: line
+    speaker: 薬剤師
+    text: いえ、量を増やしても、早く効くわけではないんです。副作用が出やすくなることもありますので、一回一錠を守ってくださいね。
+    source: authored
+    hints:
+      ja: たくさん飲んでも、早くよくなりません。体に悪いこともあるので、一回に一錠だけ飲みます。
+      note: 「量」＝どのくらいか、多さ。「〜わけではない」＝そういうことではない。「副作用」＝薬の、よくない働き。「守る」＝決まりのとおりにする。
+      en: No — taking more doesn't make it work any faster. It can make side effects more likely, so please keep to one tablet at a time.
+    teach: { words: [量, 副作用, 守る], grammar: [g-wake-dewa-nai] }
+    next: ask_again
+
+  ask_again:
+    type: choice
+    text: そうか。大事な日だからこそ、決められた量を守らないと。じゃあ、土曜日のことは……
+    source: authored
+    hints:
+      ja: 薬の量は変えません。土曜日について、ほかのことを聞きましょう。
+      note: 「〜からこそ」＝〜だから、なおさら。「決められた」＝決まっている。
+      en: Of course. Precisely because it's an important day, I should stick to the set amount. So, about Saturday...
+    options:
+      - { text: 土曜日に結婚式があるんですが、乾杯のお酒は飲んでも大丈夫ですか。, en: "I've got a wedding on Saturday. Is it all right to drink at the toast?", next: n_alcohol }
+      - { text: 土曜日に、人前でスピーチをするんです。このお薬で、眠くなりませんか。, en: "On Saturday I'm giving a speech in front of people. Will this medicine make me sleepy?", next: n_sleepy }
+
+  n_alcohol:
+    type: line
+    speaker: 薬剤師
+    text: お酒と一緒だと、眠気が出たり、お薬の効き目が強く出たりすることがあるんです。乾杯は口をつけるくらいにして、なるべく控えたほうが安心ですね。
+    source: authored
+    hints:
+      ja: 薬とお酒を一緒に飲むと、眠くなることがあります。乾杯の時は少しだけにして、お酒はあまり飲まないほうがいいです。
+      note: 「眠気」＝眠い感じ。「効き目」＝薬の力。「口をつける」＝少しだけ飲む。「控える」＝多くしないようにする。「〜たほうが」＝そうするのがいい。
+      en: With alcohol you can get drowsy, or the medicine can act more strongly. Just touch your lips to the glass at the toast, and go easy on drinking as much as you can — that's the safe way.
+    teach: { words: [眠気, 効き目, 控える], grammar: [g-ta-hou-ga-ii] }
+    next: dose_q
+
+  n_sleepy:
+    type: line
+    speaker: 薬剤師
+    text: 眠くなりにくいお薬ですが、人によっては、少し眠気が出ることもあります。前にも飲まれているので、大丈夫だと思いますが、念のため、お酒は控えてくださいね。
+    source: authored
+    hints:
+      ja: あまり眠くならない薬ですが、少し眠くなる人もいます。前にも飲んだので、たぶん大丈夫です。お酒は飲まないほうがいいです。
+      note: 「人によっては」＝ある人は。「眠気」＝眠い感じ。「念のため」＝もしもの時のために。「控える」＝多くしないようにする。
+      en: It's a non-drowsy medicine, but some people do get a little sleepy. You've taken it before, so I think you'll be fine — but just in case, please go easy on alcohol.
+    teach: { words: [眠気, 念のため, 控える], grammar: [g-yasui-nikui] }
+    next: dose_q
+
+  # Target: 一日二回、朝と夜 (shown in techou). Rejected: 一日三回, 一日一回, 朝だけ, 食後, はい.
+  dose_q:
+    type: input
+    speaker: 薬剤師
+    text: 飲み方は、前と同じです。覚えていらっしゃいますか？
+    source: authored
+    hints:
+      ja: お薬手帳に書いてありました。「一日二回、朝と夜です」と答えましょう。
+      note: 「飲み方」＝薬の飲み方、どう飲むか。「覚えていらっしゃる」＝覚えている（尊敬語）。「一回一錠」＝一回に一つ。
+      en: It's taken the same way as before. Do you remember how?
+    accept:
+      - 一日二回、朝と夜です
+      - prefix: ['', はい、]
+        core: [一日二回、朝と夜です, 一日二回です, 一日二回、朝と夜, 朝と夜です, 朝と夜に一錠ずつです, 朝と夜に一錠ずつ飲みます, 一回一錠、一日二回です,
+          一日二回、朝と夜に一錠ずつです, 一日二回、朝と夜に飲みます, 朝と夜に飲みます, 一日二回飲みます, 一回一錠で、一日二回です, 一日二回、一回一錠です,
+          朝と夜、一錠ずつです, 朝晩一錠ずつです, 朝と晩です, 一日二回、朝と晩です, 覚えています。一日二回、朝と夜です, 一日に二回です, 一日に二回、朝と夜です, 朝と夜, 朝と夜に一錠ずつ]
+    next: pharm_dose
+
+  pharm_dose:
+    type: line
+    speaker: 薬剤師
+    text: はい、そのとおりです。結婚式の日も、朝の分を、いつも通り飲んでくださいね。
+    source: authored
+    hints:
+      ja: 答えは正しいです。結婚式の日も、朝にいつものように薬を飲みます。
+      note: 「そのとおり」＝言ったことが正しい。「朝の分」＝朝に飲む薬。「いつも通り」＝いつもと同じように。
+      en: Yes, that's right. On the day of the wedding too, take your morning dose as usual.
+    teach: { words: [いつも通り] }
+    next: pharm_tip
+
+  pharm_tip:
+    type: line
+    speaker: 薬剤師
+    text: それから、目がかゆくても、こすらないでください。外から帰ったら、顔を洗うと、だいぶ楽になりますよ。
+    source: authored
+    hints:
+      ja: 目がかゆい時も、手でこすってはいけません。家に帰ったら顔を洗うと、楽になります。
+      note: 「こする」＝手などで、何度も強くさわる。「〜ないでください」＝しないでください。「楽になる」＝苦しさが少なくなる。
+      en: And even if your eyes itch, please don't rub them. When you come in from outside, washing your face makes it a lot easier.
+    teach: { words: [こする, 楽], grammar: [g-naide-kudasai] }
+    next: pay
+
+  pay:
+    type: line
+    speaker: 薬剤師
+    text: お待たせいたしました。飲み薬が一箱で、千五百八十円です。お大事にどうぞ。
+    source: authored
+    hints:
+      ja: 薬の値段は、千五百八十円です。「お大事に」は、病気の人に言うあいさつです。
+      note: 「お待たせいたしました」＝待たせて、すみません（ていねい）。「一箱」＝箱一つ。「お大事に」＝体を大切にしてください。
+      en: Thank you for waiting. One box of tablets, that's 1,580 yen. Take care.
+    teach: { words: [お大事に] }
+    next: close
+
+  close:
+    type: line
+    text: 薬局を出て、すぐに一錠飲んだ。土曜日は晴れるらしい。花粉も多いだろう。薬とマスクと、ハンカチも忘れないようにしよう。泣いても、くしゃみが出ても大丈夫なように。
+    source: authored
+    hints:
+      ja: 薬局を出てから、すぐ薬を飲みました。土曜日は天気がよくて、花粉も多そうです。薬、マスク、ハンカチを持っていきます。
+      note: 「〜らしい」＝聞いた話では、〜そうだ。「〜ないようにしよう」＝しないように気をつけよう。「〜ように」＝〜ために。
+      en: Outside the pharmacy I take a tablet straight away. Saturday is supposed to be sunny. There'll be lots of pollen, too. I mustn't forget the medicine, a mask — and a handkerchief. So I'll be fine whether I cry or sneeze.
+    next: done
+
+  done:
+    type: end
