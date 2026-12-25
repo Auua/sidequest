@@ -1,0 +1,290 @@
+# Day 144, 昼 at the office (Thursday 22 April 2027; all profiles; story ruling 5; C T). 藤井さん's first code review
+#   of the player's code: the mail part of the キャンセル待ち (waiting-list) feature 大川商事 ordered on Monday (day 141):
+#   when a booking is cancelled, the next customer on the list gets a mail. 高橋さん's idea: juniors review too.
+#   藤井さん, shy and polite, ran it on staging (the manual's rule 一) and found a real bug: a customer who had taken
+#   themselves off the waiting list still got the mail. She also notes there is no test for an empty list.
+# Canon before today: day 120 (the 手順書's rule 一: never change the production database directly; check on staging),
+#   day 128–129 (藤井さん's first mistake; she now asks when stuck), day 138 (高橋さん's first senior: 「必ずテストを書け。
+#   なぜなら、未来の自分は他人だからだ」; 藤井さん wrote it down), day 141 (the waiting-list order; she leads it with
+#   藤井さん, 高橋さん advises).
+# Flow: open → f_come → f_rule (試してはいけない: target) → f_found (入れてみたら…届いていた: target) → look (見てみたら:
+#   target) → react (choice; etiquette: brushing the finding off → react_slip → react_again) → f_relief (なかなか: target)
+#   → f_comment (typed: permission, どうぞ／いいですよ／書いてください…) → f_write → f_empty → try (動かしてみたら、エラーが
+#   出た: target) → t_pass → fix (choice, both fine) → t_good (ぜひ: target) → f_bye (ぜひ) → close (なかなか通らなかった)
+#   → done.
+# Grammar (all three targets here, every path; the evening quests are profile-split):
+#   g-tewa-ikenai: f_rule (本番のデータで試してはいけない), f_comment (コメントを書いてもいいですか).
+#   g-tara-ta: f_found (キャンセルを一件入れてみたら、…メールが届いていた), look (画面を見てみたら、本当だった), try
+#     (空のリストで動かしてみたら、エラーが出た).
+#   g-nakanaka-zehi: f_relief (なかなか決められなくて), t_good (ぜひ見てあげてください), f_bye (ぜひ、もう一度見させて
+#     ください), close (なかなか通らなかった).
+#   Review: g-te-naide (look: 状態を確かめないで、メールを送っていた).
+# Speech: 藤井さん polite and shy; 高橋さん polite with light Kansai (ええ, やん, はる, ほんま, しましょ); the player polite
+#   to both (no first person in her lines).
+# Etiquette point (hedged): when a junior points out a real problem in a review, brushing it off makes them less likely
+#   to speak up next time; people thank them and take it seriously.
+# validate warnings kept: ステージング (loanword not in JMdict, as in earlier quests), 本当は (hint only),
+#   させる／せる (kuromoji splits 見させて; not taught).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 144 fujii review").
+id: day144-fujii-review
+title: 昼・藤井さんのコードレビュー
+review: ai-checked
+start: open
+readings:
+  三時: さんじ
+  一件: いっけん
+  本番: ほんばん
+  一番目: いちばんめ
+  取り消す: とりけす
+  空: から
+  試しに: ためしに
+  新人: しんじん
+  ほんま: ほんま
+senses:
+  本番: { id: 1523150, sense: 5 }     # 本番のデータ: "production environment"
+  試しに: 2826921
+  空: { id: 1245280, sense: 1 }       # リストが空: "empty"
+  通る: { id: 1433030, sense: 8 }     # テストが通る: "to pass (a test)"
+  外す: { id: 1203270, sense: 2 }     # リストから外す: "to exclude"
+nodes:
+  open:
+    type: line
+    text: 木曜日、昼休みのあと。今週から、高橋さんの考えで、新人もコードレビューをすることになった。藤井さんの最初のレビューは、私が書いた、キャンセル待ちのメールの機能だ。
+    source: authored
+    hints:
+      ja: 高橋さんが決めて、新しく入った人も、ほかの人のプログラムをチェックすることになりました。藤井さんは、あなたのプログラムを見ます。
+      note: 「コードレビュー」＝ほかの人が書いたプログラムを読んで、問題がないか見ること。「新人」＝新しく入った人。「キャンセル待ち」＝空くのを待つこと。
+      en: Thursday, after the lunch break. Since this week, on 高橋さん's idea, the new hires do code reviews too. 藤井さん's first review is the waiting-list mail feature I wrote.
+    teach: { words: [新人, レビュー, 機能] }
+    next: f_come
+
+  f_come:
+    type: line
+    speaker: fujii
+    text: '{player}さん、今、少しよろしいですか。あの……レビュー、終わりました。すごく緊張しました。'
+    source: authored
+    hints:
+      ja: 藤井さんが来ました。レビューが終わったそうです。とても緊張しました。
+      note: 「よろしいですか」＝「いいですか」のていねいな言い方。「緊張する」＝心配で、心や体がかたくなる。
+      en: Do you have a moment? Um... I've finished the review. I was really nervous.
+    next: f_rule
+
+  f_rule:
+    type: line
+    speaker: fujii
+    text: 手順書に、本番のデータで試してはいけない、と書いてあったので、ステージングで動かしてみました。
+    source: authored
+    hints:
+      ja: マニュアルに、本当のお客様のデータを使ってはだめだと書いてありました。だから、練習用のサーバーで試しました。
+      note: 「試してはいけない」＝試すのはだめ（〜てはいけない＝禁止）。「本番」＝本当に使っているシステム。「ステージング」＝本番の前に確かめる場所。
+      en: The manual says you mustn't try things with the production data, so I ran it on staging.
+    teach: { words: [本番, 試す], grammar: [g-tewa-ikenai] }
+    next: f_found
+
+  f_found:
+    type: line
+    speaker: fujii
+    text: それで、予約のキャンセルを一件入れてみたら……キャンセル待ちを取り消したお客様にも、メールが届いていたんです。
+    source: authored
+    hints:
+      ja: 予約を一つキャンセルしてみました。すると、キャンセル待ちをやめたお客様にも、メールが行っていました。
+      note: 「入れてみたら、…届いていた」＝してみて、思っていなかったことがわかった（〜たら、…た）。「取り消す」＝一度決めたことを、なかったことにする。
+      en: So I put in one cancellation, and... the mail had gone to a customer who'd taken themselves off the waiting list, too.
+    teach: { words: [取り消す, 届く], grammar: [g-tara-ta] }
+    next: look
+
+  look:
+    type: line
+    text: 画面を見てみたら、本当だった。リストの一番目の人の状態を確かめないで、そのままメールを送っている。
+    source: authored
+    hints:
+      ja: 確かめると、藤井さんの言うとおりでした。プログラムは、リストの最初の人がまだ待っているか見ないで、メールを送っていました。
+      note: 「見てみたら、本当だった」＝見て、わかった（〜たら、…た）。「確かめないで送る」＝確かめずに送る（Vないで）。「状態」＝今どうなっているか。
+      en: I looked at the screen, and she was right. It sends the mail straight to the first person on the list without checking their status.
+    teach: { words: [状態, 確かめる], grammar: [g-tara-ta, g-te-naide] }
+    next: react
+
+  # Options 1–2 fine; option 3 is the slip (its en is literal) → react_slip → react_again (the other two).
+  react:
+    type: choice
+    text: 藤井さんは、手をぎゅっとにぎって、こちらを見ている。
+    source: authored
+    hints:
+      ja: 藤井さんの見つけた問題に、返事をしましょう。新人が、また言いやすいようにしましょう。
+      note: 「ぎゅっと」＝強く。「にぎる」＝手の指を、しっかり曲げる。
+      en: 藤井さん is clenching her hands, watching me.
+    options:
+      - text: よく見つけてくれましたね。ありがとうございます。
+        en: Well spotted. Thank you.
+        next: f_relief
+      - text: なかなかいい指摘ですね。すぐ直します。
+        en: That's a really good catch. I'll fix it right away.
+        next: f_relief
+      - text: 取り消す人なんて、ほとんどいないから、大丈夫ですよ。
+        en: Hardly anyone takes themselves off the list, so it's fine.
+        next: react_slip
+        etiquette:
+          ja: 後輩がレビューで本当の問題を見つけた時に、「大丈夫」と流してしまうと、次から言いにくくなります。お礼を言って、きちんと受け止めるのが自然です。
+          en: When a junior finds a real problem in a review, brushing it off makes it harder for them to speak up next time. Thanking them and taking it seriously is the usual way.
+
+  react_slip:
+    type: line
+    speaker: fujii
+    text: あ……そう、ですよね。すみません、細かいことを……。
+    source: authored
+    hints:
+      ja: 藤井さんは、小さくなって、あやまりました。言わなければよかった、と思っているようです。
+      note: 「細かい」＝小さくて、大事ではないように見える。
+      en: Oh... right, of course. Sorry, it's such a small thing...
+    next: react_again
+
+  react_again:
+    type: choice
+    text: 違う。一人でも、取り消したお客様にメールが行ったら、大川商事の受付が困る。
+    source: authored
+    hints:
+      ja: 本当は、大事な問題です。藤井さんに、ちゃんとお礼を言いましょう。
+      note: 「一人でも」＝たった一人だけでも。「受付」＝お客様を迎えて、話を聞く所・人。
+      en: No. Even if it's just one customer who'd cancelled, a mail going to them would cause trouble for 大川商事's reception.
+    options:
+      - text: ごめんなさい、今のは違いました。よく見つけてくれましたね。ありがとうございます。
+        en: Sorry, I got that wrong. Well spotted. Thank you.
+        next: f_relief
+      - text: ごめんなさい、大事なことでした。なかなかいい指摘です。すぐ直します。
+        en: Sorry, that matters. That's a really good catch. I'll fix it right away.
+        next: f_relief
+
+  f_relief:
+    type: line
+    speaker: fujii
+    text: よかった……。先輩のコードなので、言っていいのか、なかなか決められなくて。
+    source: authored
+    hints:
+      ja: 藤井さんは安心しました。先輩のプログラムなので、問題を言うかどうか、すぐには決められませんでした。
+      note: 「なかなか決められない」＝決めたいのに、かんたんには決められない（なかなか＋否定）。「先輩」＝自分より前から会社にいる人。
+      en: Thank goodness... It's a senior's code, so I couldn't make up my mind whether to say anything.
+    teach: { words: [先輩], grammar: [g-nakanaka-zehi] }
+    next: f_comment
+
+  # Typed: giving permission. A bare はい is rejected (the drill is the permission reply).
+  # だめです／書かないでください are in no list: refusing a reviewer's comment makes no sense in the scene.
+  f_comment:
+    type: input
+    speaker: fujii
+    text: あの、このコードの、ここに、コメントを書いてもいいですか。直すところを、メモしておきたくて。
+    source: authored
+    hints:
+      ja: 藤井さんは、コメントを書いていいか聞いています。「どうぞ」「いいですよ」などと答えましょう。
+      note: 「書いてもいいですか」＝書くのは大丈夫か、と許しをもらう言い方（〜てもいい）。「メモする」＝忘れないように、書いておく。
+      en: Um, may I write a comment here in the code? I'd like to note down what needs fixing.
+    teach: { words: [コメント], grammar: [g-tewa-ikenai] }
+    accept:
+      - prefix: ['', はい、, もちろん、, はい、もちろん、, ええ、]
+        core: [どうぞ, いいですよ, いいです, 書いてもいいですよ, 書いてもいいです, 書いてください, ぜひ書いてください, どうぞ書いてください, 書いておいてください]
+      - prefix: ['', はい、]
+        core: [もちろんです, 大丈夫です, お願いします, ぜひお願いします, ぜひ, いい, どうぞどうぞ, お願いいたします, 助かります, 書いてもらえると助かります, お願いできますか, どうぞお願いします]
+      - ありがとうございます、お願いします
+      - ありがとうございます、助かります
+    next: f_write
+
+  f_write:
+    type: line
+    text: 藤井さんは、小さな声で読みながら、コメントを書いた。「送る前に、キャンセル待ちを取り消した方を外す」。
+    source: authored
+    hints:
+      ja: 藤井さんは、プログラムの中にメモを書きました。メールを送る前に、待つのをやめた人をリストから出します。
+      note: 「外す」＝その中から、取って出す。「方」＝「人」のていねいな言い方。
+      en: "Reading under her breath, 藤井さん wrote the comment: \"Before sending, remove people who have left the waiting list.\""
+    teach: { words: [外す] }
+    next: f_empty
+
+  f_empty:
+    type: line
+    speaker: fujii
+    text: それと、もう一つ……。キャンセル待ちが一人もいない時の、テストがないみたいです。リストが空の時、どうなるんでしょうか。
+    source: authored
+    hints:
+      ja: もう一つの問題です。待っている人がいない時のテストがありません。リストに何もない時、どうなるか、藤井さんは知りたいです。
+      note: 「一人もいない」＝一人もいない＝だれもいない。「空」＝中に何も入っていない。
+      en: And one more thing... There doesn't seem to be a test for when nobody's on the waiting list. What happens when the list is empty?
+    teach: { words: [空] }
+    next: try
+
+  try:
+    type: line
+    text: 試しに、空のリストで動かしてみたら、赤いエラーが出た。テストを書いていなかったのは、私だ。
+    source: authored
+    hints:
+      ja: 何も入っていないリストで、プログラムを動かしました。すると、エラーになりました。テストを書かなかったのは、自分です。
+      note: 「動かしてみたら、エラーが出た」＝してみて、思っていなかったことが起きた（〜たら、…た）。「試しに」＝どうなるか見るために。
+      en: I tried running it with an empty list, and a red error came up. The one who hadn't written that test was me.
+    teach: { words: [試しに, エラー], grammar: [g-tara-ta] }
+    next: t_pass
+
+  t_pass:
+    type: line
+    speaker: takahashi
+    text: お、ええレビューしてはるやん。……空のリストか。ほんま、「未来の自分は他人」ですね。
+    source: authored
+    hints:
+      ja: 高橋さんが通りかかって、いいレビューだとほめました。前に話した「未来の自分は他人」という言葉を思い出しています。
+      note: 「してはる」＝「していらっしゃる」（関西の、軽い尊敬の言い方）。「ほんま」＝本当に（関西の言い方）。
+      en: Oh, that's a good review going on. ...An empty list, huh. Really, "your future self is a stranger."
+    teach: { words: [未来, 他人] }
+    next: fix
+
+  # Both fine (not tracked).
+  fix:
+    type: choice
+    text: 高橋さんに、どうするか言おう。
+    source: authored
+    hints:
+      ja: これからどうやって直すか、高橋さんに言いましょう。どちらを選んでもいいです。
+      note: 「今日中に」＝今日が終わるまでに。「足す」＝新しく加える。
+      en: I'll tell 高橋さん what I'm going to do.
+    options:
+      - text: 今日中に直して、テストを二つ足します。
+        en: I'll fix it today and add two tests.
+        next: t_good
+      - text: 先にテストを二つ書いてから、直します。
+        en: I'll write the two tests first, then fix it.
+        next: t_good
+
+  t_good:
+    type: line
+    speaker: takahashi
+    text: そうしましょ。藤井さん、これからは、ほかの人のコードも、ぜひ見てあげてください。新しい目で見るのが、いちばん効くんです。
+    source: authored
+    hints:
+      ja: 高橋さんは、それがいいと言いました。藤井さんに、ほかの人のプログラムも見てほしいと、強く頼んでいます。
+      note: 「ぜひ〜てください」＝強く、そうしてほしい気持ち。「効く」＝よい結果が出る。
+      en: Let's do that. 藤井さん, from now on, please do look at other people's code too. Fresh eyes work best.
+    teach: { words: [効く], grammar: [g-nakanaka-zehi] }
+    next: f_bye
+
+  f_bye:
+    type: line
+    speaker: fujii
+    text: はい！ {player}さん、直ったら、ぜひ、もう一度見させてください。
+    source: authored
+    hints:
+      ja: 藤井さんは、元気に返事をしました。直したプログラムを、もう一度見たいそうです。
+      note: 「ぜひ〜させてください」＝ぜひ、そうしたい（強い気持ち）。「直る」＝問題がなくなる。
+      en: Yes! Once it's fixed, I'd really like to look at it again.
+    teach: { words: [直る], grammar: [g-nakanaka-zehi] }
+    next: close
+
+  close:
+    type: line
+    text: 空のリストのテストは、なかなか通らなかった。三時前、やっと全部通って、藤井さんに、もう一度レビューを頼んだ。
+    source: authored
+    hints:
+      ja: 新しいテストは、すぐには成功しませんでした。三時になる前に、やっと全部うまくいきました。藤井さんに、また見てもらいます。
+      note: 「なかなか通らない」＝通ってほしいのに、すぐには通らない（なかなか＋否定）。「通る」＝テストが成功する。「やっと」＝長く待って、ついに。
+      en: The empty-list test just wouldn't pass. A little before three it finally all passed, and I asked 藤井さん to review it again.
+    teach: { words: [通る, やっと], grammar: [g-nakanaka-zehi] }
+    next: done
+
+  done:
+    type: end
