@@ -1,0 +1,442 @@
+# Day 123, 朝 at the office (Thursday 1 April 2027, 入社式; all profiles; C T). Story rulings 2, 3, 7: at 九時 she meets
+#   高橋さん at the third-floor lift (first time in person; they had a video call on day 114); at 十時 the short 入社式 in
+#   the 会議室 (部長's welcome); 藤井さん's self-introduction (仙台, Python, first time living alone, likes sweets and
+#   walks); the player and 鈴木さん introduce themselves as her mentors; the welcome sweet (flag `welcome_sweet`); 藤井さん
+#   moves into グリーンハイツ room 206 on Saturday: the player's building (one floor below, next to 山口さん).
+# Canon before today: day 112 (206 empty until Sat 3 Apr; next to 山口さん, who lives right below the player's 305); day 114 (the video call with 高橋さん; ほんまに; he moved on Sun 28 Mar); day 116 (she waits at the lift
+#   where you get off, 九時, third floor; the road open from the 1st); day 117 (she and 鈴木さん mentor the new hire);
+#   day 121 (藤井さん's desk prepared); day122-fiscal-close (入社式 at 十時 in the 会議室; 鈴木さん's second year);
+#   day122-konbini (`welcome_sweet`). News day 123: 入社式 everywhere; 満開 announced.
+# Flow: open (満開, the usual road; the lift) → taka_hello → greet_q (typed: おはようございます／よろしくお願いします; branch:
+#   はじめまして → taka_hajime) → taka_road → guide (choice, both fine) → office (鈴木さん, ようだ) → ceremony → buchou_welcome
+#   → fujii_intro1 → fujii_intro2 → fujii_nervous (ようだ) → buchou_turn → self_intro (choice; etiquette: a chummy
+#   self-introduction at the ceremony → intro_again) → senpai_words (「…」と言っていました) → suzuki_intro →
+#   gift (branch on `welcome_sweet`) → gift_cookies | gift_choco | gift_plain → fujii_thanks → fujii_move → surprise →
+#   floor_q (typed: 三階です) → neighbour (choice, both fine; 一つ上の階, 偶然) → fujii_relief → close → done.
+# Grammar (review): g-to-iimasu (senpai_words: 先輩はいつも「…」と言っていました), g-you-desu (office, fujii_nervous).
+# Registers: 高橋さん polite with a light Kansai touch (ほんまに, 〜ですわ); 藤井さん polite and a little stiff; 部長 plain
+#   and warm; 鈴木さん polite and eager; the player keigo to 高橋さん, polite to 藤井さん.
+# Etiquette point: at a formal welcome in front of the manager, even a senior usually introduces herself politely to a
+#   new junior; the casual tone can come later (hedged).
+# New canon (docs/canon.md "Day 123 entrance"): 高橋さん came out of the lift at 九時 sharp; the road was open as her mail
+#   said; 藤井 葵 (仙台, Python at university, first time living alone, likes sweets and walks; a navy suit); 入社式 at
+#   十時 (部長: ask anything; 高橋さん is one of the team from today); the player quoted 田中先輩's 「わからない時は、一人で
+#   悩まないで、すぐ聞いて」; 鈴木さん: ask him about tests. 藤井さん moves into グリーンハイツ 二〇六号室 on Saturday (the
+#   company found the flat through みどり管理); the player lives on the third floor, one floor up; 山口さん is next door
+#   to 206.
+# Reads: `welcome_sweet` (cookies | sakura_choco; unset → a small sweet). Flags set: none.
+# validate warnings kept: 四月一日, 二年目, 二〇六, 二〇六号室, 上の階 (merged by readings:, read correctly); 指導係 (authored
+#   gloss pin, as in day37-goals); Python (read ぱいそん); 桜味 (merged さくらあじ; no JMdict entry); お待ち, お隣 (honorific
+#   お + noun); 本当は, 通れる (in the hints).
+id: day123-entrance
+title: 朝・四月一日、入社式
+review: unreviewed
+start: open
+readings:
+  四月一日: しがつついたち
+  木曜日: もくようび
+  九時: くじ
+  十時: じゅうじ
+  三階: さんがい
+  二階: にかい
+  高橋: たかはし
+  藤井: ふじい
+  葵: あおい
+  鈴木: すずき
+  山口: やまぐち
+  中村: なかむら
+  田中: たなか
+  仙台: せんだい
+  大阪: おおさか
+  開発部: かいはつぶ
+  会議室: かいぎしつ
+  入社式: にゅうしゃしき
+  一人暮らし: ひとりぐらし
+  二〇六号室: にまるろくごうしつ
+  二〇六: にまるろく
+  三〇五: さんまるご
+  土曜日: どようび
+  一年目: いちねんめ
+  二年目: にねんめ
+  指導係: しどうがかり
+  一言: ひとこと
+  桜味: さくらあじ
+  満開: まんかい
+  主に: おもに
+  Python: ぱいそん
+  おやつ: おやつ            # split お＋やつ otherwise
+  何でも: なんでも
+  二人: ふたり
+  一人: ひとり
+  上の階: うえのかい
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  扉: 1483380                          # とびら "door"
+  おやつ: { id: 1589430, sense: 1 }    # "between-meal snack"
+  渡す: { id: 1444610, sense: 3 }      # お菓子を渡した: "to hand over; to give"
+  空く: { id: 1586270, sense: 4 }   # 空いていた部屋: "to be vacant"
+  指導係: { gloss: "trainer, mentor (the person who teaches a new employee the job)" }   # no JMdict headword (as day37-goals)
+nodes:
+  open:
+    type: line
+    text: 四月一日、木曜日。工事が終わって、駅からはまたいつもの道。駅前の桜は満開だ。九時少し前、三階のエレベーターの前で待つ。九時ちょうど、扉が開いて、背の高い男の人が降りてきた。画面で見た顔だ。
+    source: authored
+    hints:
+      ja: 今日は四月一日です。桜が全部さいています。九時になる前に、三階のエレベーターの前で待っていました。九時に、ビデオ通話で見た男の人が出てきました。
+      note: 「満開」＝花が全部さいていること。「扉」＝ドア。「ちょうど」＝ぴったり。「画面」＝パソコンなどの、絵や字が出るところ。
+      en: Thursday, 1 April. The road works are over, so it's the usual road from the station again, and the cherry trees by the station are in full bloom. A little before nine, I wait in front of the lift on the third floor. At nine on the dot, the doors open and a tall man steps out. It's the face I saw on screen.
+    teach: { words: [扉] }
+    next: taka_hello
+
+  taka_hello:
+    type: line
+    speaker: takahashi
+    text: おはようございます。高橋です。ほんまに、エレベーターの前で待っていてくださったんですね。
+    source: authored
+    hints:
+      ja: 高橋さんが、あいさつをしています。メールのとおり待っていてくれたので、喜んでいます。
+      note: 「ほんまに」＝関西の言葉で「本当に」。「〜てくださる」＝「〜てくれる」のていねいな言い方。
+      en: Good morning. I'm Takahashi. You really did wait for me in front of the lift.
+    next: greet_q
+
+  # Target: a morning greeting / welcome (おはようございます。今日からよろしくお願いします, お待ちしていました, ようこそ).
+  # はじめまして is natural too (their first meeting in person) → taka_hajime (he laughs: they met on screen) → rejoin.
+  # A bare はい is rejected.
+  greet_q:
+    type: input
+    text: 今日から、同じ開発部の先輩だ。あいさつをしよう。
+    source: authored
+    hints:
+      ja: 高橋さんに、朝のあいさつをしましょう。「おはようございます。よろしくお願いいたします」と言えます。
+      note: 「お待ちしていました」＝「待っていました」のていねいな言い方。「ようこそ」＝来てくれた人を、喜んでむかえる言葉。
+      en: From today he's a senior colleague in Development. I'll greet him.
+    accept:
+      - prefix: ['', おはようございます。, おはようございます。今日から、, 今日から、, おはようございます。これから, これから, おはようございます。こちらこそ、, こちらこそ、, はい、, おはようございます。お待ちしていました。, お待ちしていました。]
+        core: [よろしくお願いします, よろしくお願いいたします, どうぞよろしくお願いします, どうぞよろしくお願いいたします]
+      - prefix: ['', おはようございます。]
+        core: [お待ちしていました, お待ちしておりました, ようこそ, ようこそいらっしゃいました, 開発部へようこそ, ようこそ開発部へ, 今日からよろしくお願いします, お疲れ様です]
+      - おはようございます
+    next: taka_road
+    branches:
+      - accept:
+          - prefix: ['', おはようございます。]
+            core: [はじめまして, はじめまして。よろしくお願いします, はじめまして。よろしくお願いいたします, はじめまして。お待ちしていました]
+        next: taka_hajime
+
+  taka_hajime:
+    type: line
+    speaker: takahashi
+    text: 画面では、もう会うてますけどね。でも、こうして会うのは、初めてですね。よろしくお願いします。
+    source: authored
+    hints:
+      ja: 高橋さんは笑っています。ビデオ通話で会ったけれど、本当に会うのは初めてです。
+      note: 「会うてます」＝関西の言葉で「会っています」。「こうして」＝このように。
+      en: We've already met on screen, mind you. But this is the first time in person, isn't it? Nice to meet you.
+    next: taka_road
+
+  taka_road:
+    type: line
+    speaker: takahashi
+    text: メールに書いてくれはったとおり、駅からの道、今日から通れましたわ。駅前の桜も、満開ですね。
+    source: authored
+    hints:
+      ja: メールに書いてあったように、駅からの道は今日から通れました。高橋さんは、桜がきれいだと言っています。
+      note: 「〜てくれはった」＝関西の言葉で「〜てくださった」。「〜とおり」＝それと同じように。
+      en: Just like you wrote in your email, the road from the station was open today. The cherry trees by the station are in full bloom too.
+    next: guide
+
+  # Both fine (not tracked).
+  guide:
+    type: choice
+    text: 開発部は、廊下のつきあたりだ。
+    source: authored
+    hints:
+      ja: 高橋さんを、開発部に連れていきましょう。どちらを選んでもいいです。
+      note: 「廊下」＝部屋と部屋をつなぐ、細長い通り道。「つきあたり」＝道や廊下の、いちばん奥。
+      en: Development is at the end of the corridor.
+    options:
+      - text: 開発部は、こちらです。ご案内します。
+        en: Development is this way. Let me show you.
+        next: office
+      - text: お荷物、お持ちしましょうか。
+        en: Shall I carry your bag?
+        next: office
+
+  office:
+    type: line
+    text: 席に案内すると、部長と中村さんが立ち上がって迎えた。鈴木さんも、急いで頭を下げている。まだ少し緊張しているようだ。
+    source: authored
+    hints:
+      ja: 高橋さんを席に連れていくと、部長と中村さんがあいさつしました。鈴木さんは、まだどきどきしているように見えます。
+      note: 「案内する」＝場所を教えながら、連れていく。「迎える」＝来た人を待っていて、会う。「〜ようだ」＝見て感じたことから考える言い方。
+      en: When I showed him to his desk, the manager and Nakamura-san stood up to welcome him. Suzuki hurriedly bowed too. He seems to be still a little nervous.
+    teach: { words: [案内], grammar: [g-you-desu] }
+    next: ceremony
+
+  ceremony:
+    type: line
+    text: 十時。会議室で、入社式が始まった。紺のスーツを着た若い女の人が、まっすぐに立っている。机の名札で見た、藤井さんだ。
+    source: authored
+    hints:
+      ja: 十時に、会議室で、新しく入った人を迎える式が始まりました。紺のスーツの女の人が藤井さんです。
+      note: 「紺」＝暗い青の色。「名札」＝名前が書いてある札。
+      en: Ten o'clock. The welcome ceremony began in the meeting room. A young woman in a navy suit stood very straight. It was Fujii-san, whose name I'd seen on the name plate on her desk.
+    teach: { words: [名札] }
+    next: buchou_welcome
+
+  buchou_welcome:
+    type: line
+    speaker: yamamoto
+    text: 藤井さん、入社おめでとう。わからないことは、遠慮しないで、何でも聞いてください。高橋さんも、今日から開発部の仲間だ。よろしく頼むよ。
+    source: authored
+    hints:
+      ja: 部長は、藤井さんに「おめでとう」と言いました。わからないことは何でも聞いていい、と言っています。高橋さんも今日から同じ部の人です。
+      note: 「入社」＝会社に入ること。「遠慮する」＝人のことを考えて、したいことをひかえる。「仲間」＝一緒に何かをする人たち。
+      en: Fujii-san, congratulations on joining us. If there's anything you don't understand, don't hold back, ask about anything. And Takahashi-san is one of the Development team from today too. I'm counting on you both.
+    teach: { words: [入社, 遠慮, 仲間] }
+    next: fujii_intro1
+
+  fujii_intro1:
+    type: line
+    speaker: fujii
+    text: はじめまして。藤井葵と申します。仙台の大学で、プログラミングを勉強しました。主にPythonを使っていました。
+    source: authored
+    hints:
+      ja: 藤井さんの自己紹介です。仙台の大学で、プログラミングを勉強しました。Pythonをよく使っていました。
+      note: 「〜と申します」＝「〜と言います」のていねいな言い方。「主に」＝いちばん多く。
+      en: How do you do. My name is Aoi Fujii. I studied programming at a university in Sendai. I mainly used Python.
+    teach: { words: [主に] }
+    next: fujii_intro2
+
+  fujii_intro2:
+    type: line
+    speaker: fujii
+    text: 一人暮らしは初めてで、少し緊張しています。好きなものは、甘いものと散歩です。どうぞよろしくお願いいたします。
+    source: authored
+    hints:
+      ja: 藤井さんは、一人で住むのは初めてです。甘いものと、散歩が好きです。
+      note: 「一人暮らし」＝家族と住まないで、一人で住むこと。「緊張する」＝心配で、気持ちがかたくなる。
+      en: This is my first time living on my own, and I'm a little nervous. I like sweet things and going for walks. I look forward to working with you all.
+    teach: { words: [一人暮らし, 緊張] }
+    next: fujii_nervous
+
+  fujii_nervous:
+    type: line
+    text: 藤井さんの声は、少し震えていた。手もぎゅっと握っている。かなり緊張しているようだ。
+    source: authored
+    hints:
+      ja: 藤井さんの声が、少しゆれていました。手にも力が入っています。とてもどきどきしているように見えます。
+      note: 「震える」＝小さく、何回もゆれる。「握る」＝手の指を曲げて、強く持つ。「〜ようだ」＝見て感じたことから考える言い方。
+      en: Fujii-san's voice was trembling a little. Her hands were clenched tight too. She seems pretty nervous.
+    teach: { words: [震える], grammar: [g-you-desu] }
+    next: buchou_turn
+
+  buchou_turn:
+    type: line
+    speaker: yamamoto
+    text: 藤井さんの指導係は、{player}さんと鈴木さんだ。二人から、一言ずつ。じゃあ、{player}さんから。
+    source: authored
+    hints:
+      ja: 藤井さんに仕事を教えるのは、あなたと鈴木さんです。部長が、短くあいさつをしてと言っています。
+      note: 「指導係」＝新しい人に、仕事を教える係。「一言」＝短い言葉。「〜ずつ」＝それぞれ同じだけ。
+      en: Fujii-san's mentors are you and Suzuki-san. A few words from each of you. You first, then.
+    teach: { words: [指導係] }
+    next: self_intro
+
+  # Option 3 is the slip (its en is literal and does not say it is wrong). intro_again offers the other two.
+  self_intro:
+    type: choice
+    text: みんなの前で、藤井さんに自己紹介をしよう。
+    source: authored
+    hints:
+      ja: 入社式で、藤井さんに自分のことを話しましょう。部長もいます。
+      note: 「自己紹介」＝自分の名前やすることを、初めて会う人に話すこと。
+      en: I'll introduce myself to Fujii-san in front of everyone.
+    options:
+      - text: '{player}と言います。予約システムを担当しています。これから、よろしくお願いします。'
+        en: My name is (your name). I look after the booking system. I look forward to working with you.
+        next: senpai_words
+      - text: '{player}と申します。鈴木さんと一緒に、藤井さんのお手伝いをします。よろしくお願いします。'
+        en: My name is (your name). Suzuki-san and I will be helping you. Nice to meet you.
+        next: senpai_words
+      - text: '{player}だよ！ よろしくね！ 敬語とか、いらないからね。'
+        en: I'm (your name)! Nice to meet you! No need for formal language with me, okay?
+        next: intro_again
+        etiquette:
+          ja: 入社式のような改まった場では、部長の前でもあり、先輩でも、ていねいな言葉で自己紹介をするのがふつうでしょう。くだけた話し方は、少し仲よくなってからでも遅くありません。
+          en: At a formal welcome, with the manager there, even a senior usually introduces herself politely to a new junior. The casual tone can wait until you know each other a little.
+
+  intro_again:
+    type: choice
+    text: 藤井さんは、どう答えていいかわからない顔をしている。部長が、小さくせきばらいをした。言い直そう。
+    source: authored
+    hints:
+      ja: 藤井さんは困っています。改まった式なので、ていねいに言い直しましょう。
+      note: 「せきばらい」＝人に何かを伝えるために、わざと小さくせきをすること。「言い直す」＝もう一度、違うように言う。
+      en: Fujii-san looks as if she doesn't know how to respond. The manager gives a little cough. Let me say that again.
+    options:
+      - { text: '失礼しました。改めて、{player}と申します。予約システムを担当しています。よろしくお願いします。', en: "Excuse me. Let me start again: my name is (your name). I look after the booking system. Nice to meet you.", next: senpai_words }
+      - { text: '失礼しました。{player}と言います。鈴木さんと一緒に、お手伝いします。よろしくお願いします。', en: "Excuse me. My name is (your name). Suzuki-san and I will be helping you. Nice to meet you.", next: senpai_words }
+
+  senpai_words:
+    type: line
+    text: それから、一言付け加えた。「私が入った時、先輩はいつも『わからない時は、一人で悩まないで、すぐ聞いて』と言っていました。藤井さんも、何でも聞いてくださいね。」
+    source: authored
+    hints:
+      ja: 先輩が昔、あなたに言った言葉を、そのまま藤井さんに伝えました。困った時は、すぐ聞いてほしいです。
+      note: 「付け加える」＝あとから、少し足す。「『…』と言っていました」＝人が言った言葉を、そのまま伝える言い方。「悩む」＝どうしたらいいか、ずっと考えて苦しむ。
+      en: "Then I added a few words: \"When I joined, my senior always used to say, 'When you don't understand something, don't struggle alone, ask right away.' So please ask me anything, Fujii-san.\""
+    teach: { words: [付け加える, 悩む], grammar: [g-to-iimasu] }
+    next: suzuki_intro
+
+  suzuki_intro:
+    type: line
+    speaker: suzuki
+    text: 鈴木です！ 去年の四月に入って、今日から二年目です。テストのことなら、僕に聞いてください！
+    source: authored
+    hints:
+      ja: 鈴木さんの自己紹介です。去年の四月に会社に入りました。テストのことは、鈴木さんに聞けます。
+      note: 「二年目」＝二回目の一年。「〜なら」＝そのことについては。
+      en: I'm Suzuki! I joined last April, and today I start my second year. If it's about testing, ask me!
+    next: gift
+
+  gift:
+    type: branch
+    if: { flag: welcome_sweet, equals: cookies }
+    then: gift_cookies
+    else: gift_check
+
+  gift_check:
+    type: branch
+    if: { flag: welcome_sweet, equals: sakura_choco }
+    then: gift_choco
+    else: gift_plain
+
+  gift_cookies:
+    type: line
+    text: 式のあと、席に戻った藤井さんに、昨日コンビニで買った個包装のクッキーを渡した。「よかったら、おやつにどうぞ。」
+    source: authored
+    hints:
+      ja: 式が終わってから、藤井さんに、昨日買ったクッキーをあげました。
+      note: 「渡す」＝手から手へ、物をあげる。「おやつ」＝食事と食事の間に食べる、軽いもの。
+      en: "After the ceremony, when Fujii-san was back at her desk, I gave her the individually wrapped cookies I'd bought at the konbini yesterday. \"Have some as a snack, if you like.\""
+    teach: { words: [渡す, おやつ] }
+    next: fujii_thanks
+
+  gift_choco:
+    type: line
+    text: 式のあと、席に戻った藤井さんに、昨日コンビニで買った桜味のチョコを渡した。「よかったら、おやつにどうぞ。」
+    source: authored
+    hints:
+      ja: 式が終わってから、藤井さんに、昨日買った桜の味のチョコをあげました。
+      note: 「渡す」＝手から手へ、物をあげる。「おやつ」＝食事と食事の間に食べる、軽いもの。
+      en: "After the ceremony, when Fujii-san was back at her desk, I gave her the sakura chocolates I'd bought at the konbini yesterday. \"Have some as a snack, if you like.\""
+    teach: { words: [渡す, おやつ] }
+    next: fujii_thanks
+
+  gift_plain:
+    type: line
+    text: 式のあと、席に戻った藤井さんに、小さなお菓子を渡した。「よかったら、おやつにどうぞ。」
+    source: authored
+    hints:
+      ja: 式が終わってから、藤井さんに、小さいお菓子をあげました。
+      note: 「渡す」＝手から手へ、物をあげる。「おやつ」＝食事と食事の間に食べる、軽いもの。
+      en: "After the ceremony, when Fujii-san was back at her desk, I gave her a small sweet. \"Have some as a snack, if you like.\""
+    teach: { words: [渡す, おやつ] }
+    next: fujii_thanks
+
+  fujii_thanks:
+    type: line
+    speaker: fujii
+    text: わあ、ありがとうございます！ 甘いもの、大好きなんです。……あの、{player}さんは、会社の近くにお住まいなんですか？
+    source: authored
+    hints:
+      ja: 藤井さんは喜んでいます。それから、あなたがどこに住んでいるか聞いています。
+      note: 「お住まい」＝住んでいる所（ていねい）。
+      en: Oh, thank you so much! I love sweet things. ...Um, do you live near the office?
+    next: fujii_move
+
+  fujii_move:
+    type: line
+    speaker: fujii
+    text: 私、土曜日に引っ越すんです。会社に紹介してもらった、グリーンハイツというアパートの、二〇六号室なんですけど……。
+    source: authored
+    hints:
+      ja: 藤井さんは、土曜日に、グリーンハイツの二〇六号室に引っ越します。会社がそのアパートを教えてくれました。
+      note: 「引っ越す」＝住む所を変える。「紹介する」＝知らない人や物を、教えてつなぐ。「号室」＝部屋の番号。
+      en: I'm moving on Saturday. To room 206 of an apartment building called Green Heights, which the company found for me...
+    teach: { words: [引っ越す, 紹介] }
+    next: surprise
+
+  surprise:
+    type: line
+    text: え、グリーンハイツ？ 私のアパートだ。二〇六は、ずっと空いていた、山口さんの隣の部屋だ。
+    source: authored
+    hints:
+      ja: グリーンハイツは、あなたが住んでいるアパートです。二〇六は、山口さんの隣の、空いていた部屋です。
+      note: 「空く」＝使う人がいなくなる。「隣」＝すぐ横。
+      en: What, Green Heights? That's my building. Room 206 is the one next to Yamaguchi-san's that's been empty all this time.
+    teach: { words: [空く, 隣] }
+    next: floor_q
+
+  # Target: the floor (三階です／三階に住んでいます／上の階です). The building is the player's; 206 is on the second floor,
+  # one floor below. A bare はい or 二階 is rejected.
+  floor_q:
+    type: input
+    speaker: fujii
+    text: え、{player}さんも、グリーンハイツなんですか？ 何階ですか？
+    source: authored
+    hints:
+      ja: あなたの部屋は、三階の三〇五号室です。「三階です」と答えましょう。
+      note: 「何階」＝建物の、どの高さの階か。「三階」は「さんがい」とも「さんかい」とも読みます。
+      en: What, you live in Green Heights too? Which floor?
+    accept:
+      - prefix: ['', はい、, そうなんです。, 実は、, 私は]
+        core: [三階です, 三階に住んでいます, 三階なんです, 一つ上の三階です, 上の三階です, 三階の部屋です]
+      - prefix: ['', はい、, そうなんです。, 実は、]
+        core: [上の階です, 一つ上の階です, 一つ上です, 藤井さんの一つ上の階です, 藤井さんの一つ上です, 三階, 三〇五号室です, 305号室です, 三〇五です, 305です, 三階の三〇五号室です, 三階の305号室です, 三階の三〇五です, 三階の305です]
+    next: neighbour
+
+  # Both fine (not tracked).
+  neighbour:
+    type: choice
+    speaker: fujii
+    text: じゃあ、一つ上の階なんですね！ すごい偶然……。
+    source: authored
+    hints:
+      ja: 藤井さんは驚いています。藤井さんに、アパートのことを話しましょう。どちらを選んでもいいです。
+      note: 「偶然」＝思ってもいなかったのに、たまたまそうなること。二〇六の隣の山口さんは、あなたのすぐ下の部屋の人です。
+      en: So you're just one floor up! What a coincidence...
+    teach: { words: [偶然] }
+    options:
+      - text: お隣は、山口さんという優しい方ですよ。土曜日を楽しみにしていました。
+        en: Your next-door neighbour is a kind lady called Yamaguchi-san. She's been looking forward to Saturday.
+        next: fujii_relief
+      - text: 何か困ったら、三階まで来てくださいね。
+        en: If you ever need anything, just come up to the third floor.
+        next: fujii_relief
+
+  fujii_relief:
+    type: line
+    speaker: fujii
+    text: よかった……。初めての一人暮らしで、本当は、ちょっと不安だったんです。心強いです。
+    source: authored
+    hints:
+      ja: 藤井さんは安心しました。一人で住むのが初めてで、心配でしたが、近くにあなたがいるので安心です。
+      note: 「不安」＝心配で、落ち着かない。「心強い」＝助けてくれる人がいて、安心できる。
+      en: What a relief... It's my first time living alone, and honestly I was a bit worried. That's reassuring.
+    teach: { words: [不安, 心強い] }
+    next: close
+
+  close:
+    type: line
+    text: 藤井さんが、今日初めて、にっこり笑った。窓の外の桜が、春の光の中で揺れている。
+    source: authored
+    hints:
+      ja: 藤井さんが、今日初めて、うれしそうに笑いました。外の桜が、風でゆれています。
+      note: 「にっこり」＝うれしそうに笑う様子。「揺れる」＝あちこちに動く。
+      en: Fujii-san gave her first real smile of the day. Outside the window, the cherry blossoms swayed in the spring light.
+    next: done
+
+  done:
+    type: end
