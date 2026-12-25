@@ -18,3 +18,9 @@ No Gemini in Build 21: the controller does the language review and records it wi
 - Pins: 前 1392580/2, 奥 1214600/1, 横 1180570/4 (beside), 決まり 1609660/2 (settlement), 降りる 1589500/2 (get off), にぎやか 1463480, 焼きたて 1350590, 福引き 1602540; glosses for 防犯登録 and 車体番号. Readings: クリーム色 くりーむいろ, 間 あいだ, the amounts and インチ sizes merged.
 - Validate warnings kept: the merged amounts, dates, sizes, 三段変速, 自転車屋さん, ずらりと (not taught), せる ×2 (乗らせて, こわがらせて; furigana right).
 - Male players: p_route has a male ending (あるんだ); the push choices have identical male variants (no first person; kept for symmetry, harmless).
+
+## Claude review (2026-12-25)
+
+- `f_ride`: 藤井さん reported her test rides in the past tense to the player standing beside her → narration (藤井さんは、三台とも…乗らせてもらった) and her verdict in quotes.
+- 31 teach words is over the ~20 guide; kept, as the walk introduces the shopping street once.
+Set `review: ai-checked`.

@@ -14,3 +14,7 @@ No Gemini in Build 21: the controller does the language review and records it wi
 - Pins: 粉 1504770/1 (こな), 米 1508750/1 with reading こめ (お米), 縁起 1177540/1, うつる 1158210/4 (scent seeping in; not taught), 葉っぱ 1611230/1, 助かる 1344380/3, こどもの日 and こいのぼり merged (1307860, 1592910), 作れる → base 作る.
 - Validate warnings kept: 二十枚, 五月五日 (merged, not taught), せる ×2 (手伝わせて, 聞かせて; furigana right).
 - Male players: the player is polite to 佐藤さん, no variants needed.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; no changes. Set `review: ai-checked`.

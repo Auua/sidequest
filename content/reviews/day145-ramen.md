@@ -14,3 +14,7 @@ No Gemini in Build 21: the controller does the language review and records it wi
 - Pins: 量 1554640/1, ごちそう 1593590/1 (treating someone to a meal). Readings: 笑 わら, 開いてる (base 開く あく), 券売機 (hint).
 - Validate warnings kept: 六時半, the machine's prices and 食券機 (as day 135), せる (払わせて; furigana right).
 - Male players: the offer choice has a 僕 variant.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; no changes. Set `review: ai-checked`.

@@ -15,3 +15,7 @@ No Gemini in Build 21: the controller does the language review and records it wi
 - Etiquette: support option 3 (みんなそうだから、気にしなくていいよ) → support_slip → support_again (the two kind options). Male variants (僕) on both choices.
 - Pins: ゆっくり 1013050/3 (comfortably), 楽しみ 1207250/2 (something to look forward to; reading override with base 楽しみ so the card is not 楽しむ), 無理 1530970/5 (to try too hard), 一年目 gloss. Readings: 間 あいだ, 二日 ふつか, 一日 ついたち, 遊べ／眠れ／帰れる with their base verbs.
 - Validate warnings kept: 五時半, 二か月 (time words, not taught), 一年目 (glossed), せる ×2 (tokenizer pieces of 入れすぎて／気に入ってもらえる; furigana right).
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; no changes. Set `review: ai-checked`.
