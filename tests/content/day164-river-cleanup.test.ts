@@ -98,12 +98,15 @@ describe('day164-river-cleanup playthrough', () => {
       'g-sei-de': ['kaichou_bbq', 'sato_wind'],
       'g-ta-bakari': ['yamaguchi', 'sign', 'naka_boots'],
     }
+    const src = SRC.split('\n')
     for (const [g, ids] of Object.entries(where))
-      for (const id of ids)
-        for (const q of [fm, ff, mm]) {
-          expect(teachIds(q, id), `${id} ${g}`).toContain(`grammar:${g}`)
-          expect(lineOf(q, id).variants ?? [], id).toHaveLength(0)
-        }
+      for (const id of ids) {
+        for (const q of [fm, ff, mm]) expect(teachIds(q, id), `${id} ${g}`).toContain(`grammar:${g}`)
+        expect(lineOf(fm, id).type).toBe('line')
+        const start = src.findIndex((l) => l === `  ${id}:`)
+        const block = src.slice(start + 1, src.findIndex((l, i) => i > start && /^ {2}\w+:$/.test(l)))
+        expect(block.some((l) => l.includes('variants:')), id).toBe(false)
+      }
   })
 
   it('蓮くん says お姉ちゃん to a female player and お兄ちゃん to a male one', () => {
