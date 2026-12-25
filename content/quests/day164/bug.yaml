@@ -1,0 +1,389 @@
+# Day 164, 昼 at the office (Wednesday 12 May 2027; all profiles; C T). Story ruling 4: 藤井さん, testing the same-day
+#   cancellation screen built yesterday at different times of day, finds a bug in the waiting list: a cancellation at
+#   朝八時 for an 十一時 slot the same day gets the normal 二時間 wait instead of the same-day 三十分 (canon days 148, 158).
+#   The log shows the cancellation dated the 11th. 高橋さん traces it: the server clock runs on 世界標準時 (UTC), nine
+#   hours behind Japan time, and the code takes "today" from the server clock, so every cancellation from midnight to
+#   九時 (Japan time) counts as the day before. The fix: compute "today" in 日本時間, in one place; 藤井さん adds tests at
+#   the boundaries (夜中の十二時すぎ, 八時五十九分, 九時ちょうど). The slip: blaming 高橋さん's server setting.
+# Canon before today: day 144 (藤井さん's first review; two bugs, fixed), day 148 (先着順, 二時間, back to a free slot and
+#   tell reception), day 152/158 (藤井さん tests each screen as it is done; until the 14th the booking screens and the
+#   mails; 17–19 May full testing; demo Thu 20 May), day 158 (same-day wait 三十分), day 159 (高橋さん's Kansai voice).
+# Flow: open → f_found → f_explain (たばかり) → record (document) → f_ask → wait_q (typed: 三十分) → f_yes → think →
+#   c_look (choice, both fine) → log (document) → odd → takahashi → takahashi_diff → gap_q (typed: 九時) → takahashi_yes
+#   (せいで) → fujii_aha (せいで) → c_fix (choice; etiquette: the server's fault → slip_reply → c_fix_again) →
+#   takahashi_tip → fix → fujii_test → takahashi_good → c_thanks (choice, both fine) → fujii_slides → close → done.
+# Grammar: day 164's targets also in day164-river-cleanup; here on all-profile lines with no variants:
+#   g-sei-de: takahashi_yes (時差のせいで、みんな「前の日」になってしまう), fujii_aha (時計のせいで…).
+#   g-ta-bakari: f_explain (昨日できたばかりなので).
+# Speech: 藤井さん polite to the player; the player plain to 藤井さん (her junior), polite to 高橋さん (her senior); no
+#   first person in her plain lines, 私 only in polite lines, so no male variants. 高橋さん Kansai (〜ですわ, ほな, せやから,
+#   〜へん, もろて).
+# Etiquette point (hedged): when a bug turns up, people usually look first at the part they can fix themselves rather
+#   than putting it on a colleague's part.
+# Typed: wait_q (三十分, with 当日だから and the like; casual and polite); gap_q (九時 / 朝の九時まで; 八時 is a
+#   near-miss: 八時台 still counts, so the boundary is 九時).
+# validate warnings kept: 一時半, 二時間, 九時間, 八時五十九分 (merged times and durations), 世界標準時 (merged; authored
+#   gloss), 本当は (hint), 直せる (etiquette note), せる (split causative).
+# Reads: none. Flags set: none.
+id: day164-bug
+title: 昼・朝のキャンセルのバグ
+review: ai-checked
+start: open
+readings:
+  一時半: いちじはん
+  八時: はちじ
+  十一時: じゅういちじ
+  九時: くじ
+  二時間: にじかん
+  三十分: さんじゅっぷん
+  九時間: くじかん
+  十一日: じゅういちにち
+  十二日: じゅうににち
+  四時: よじ
+  三時: さんじ
+  八時五十九分: はちじごじゅうきゅうふん
+  十二時: じゅうにじ
+  十四日: じゅうよっか
+  藤井: ふじい
+  高橋: たかはし
+  大阪: おおさか
+  世界標準時: せかいひょうじゅんじ
+  日本時間: にほんじかん
+  一か所: いっかしょ
+  待ち時間: まちじかん
+  発表会: はっぴょうかい
+  夜中: よなか
+  日本: にほん
+  二十分: にじゅっぷん
+senses:
+  足す: { id: 1404700, sense: 2 }       # テストを足す: "to add (something)"
+  世界標準時: { gloss: "Coordinated Universal Time (UTC); world standard time" }
+  設定: { id: 1386060, sense: 2 }       # サーバーの設定: "settings"
+  夜中: 1536930
+  進む: { id: 1365980, sense: 6 }       # 九時間進んでる: "to be ahead (of a clock)"
+  境目: 1236030
+  原因: 1261190
+  日付: 1464340
+  時差: 1316240
+nodes:
+  open:
+    type: line
+    text: 水曜日、昼休みのあとの一時半。藤井さんが、ノートパソコンを持って、少し困った顔で席に来た。
+    source: authored
+    hints:
+      ja: 昼ごはんのあと、藤井さんが、パソコンを持って来ました。何か困っているようです。
+      note: 「昼休み」＝昼ごはんを食べる休み時間。「困った顔」＝どうしたらいいか、わからない顔。
+      en: Wednesday, half past one, after the lunch break. Fujii-san comes over to my desk with her laptop, looking a little troubled.
+    next: f_found
+
+  f_found:
+    type: line
+    speaker: fujii
+    text: '{player}さん、ちょっと見ていただけますか。当日のキャンセルのテストで、おかしいところがあるんです。'
+    source: authored
+    hints:
+      ja: 藤井さんは、テストで変なところを見つけました。{player}さんに見てほしいです。
+      note: 「当日」＝その日。ここでは、予約と同じ日。「おかしい」＝ふつうとちがう、変だ。
+      en: Could you take a look at something? There's something odd in the test for same-day cancellations.
+    teach: { words: [当日] }
+    next: f_explain
+
+  f_explain:
+    type: line
+    speaker: fujii
+    text: この画面、昨日できたばかりなので、今日は、いろいろな時間にキャンセルしてみたんです。午後は、ちゃんと三十分なんですけど……朝が、おかしいんです。
+    source: authored
+    hints:
+      ja: 画面は昨日できました。藤井さんは、時間を変えて、キャンセルを試しました。朝の時間だけ、結果が変です。
+      note: 「〜たばかり」＝〜してから、まだ時間がたっていない。「ちゃんと」＝正しく、きちんと。
+      en: This screen was only finished yesterday, so today I tried cancelling at all sorts of times. In the afternoon it's properly thirty minutes, but... the morning is wrong.
+    teach: { grammar: [g-ta-bakari] }
+    next: record
+
+  record:
+    type: line
+    style: document
+    text: 【テストの記録】五月十二日、朝八時に、同じ日の十一時の予約をキャンセル。→待ち時間：二時間（×）
+    source: authored
+    hints:
+      ja: 朝八時に、その日の十一時の予約をキャンセルしました。待ち時間が二時間になりました。これは、まちがいです。
+      note: 「記録」＝あとでわかるように、書いておくこと。「待ち時間」＝返事を待つ時間。「×」＝まちがい、という印。
+      en: "[Test record] 12 May, 8 a.m.: cancelled an 11 o'clock booking for the same day. → Waiting time: two hours (✗)"
+    teach: { words: [記録, 待ち時間] }
+    next: f_ask
+
+  f_ask:
+    type: line
+    speaker: fujii
+    text: 当日のキャンセルは、待ち時間が短くなりますよね。朝八時のキャンセルなら、何分になるはずでしたっけ？
+    source: authored
+    hints:
+      ja: 当日のキャンセルの待ち時間は、何分ですか。藤井さんは、確かめたいです。
+      note: 「〜はず」＝そうなるのが当然だ、と考えること。「〜でしたっけ」＝前に聞いたことを、もう一度確かめる言い方。
+      en: With same-day cancellations, the waiting time gets shorter, right? For a cancellation at eight in the morning, how many minutes was it meant to be again?
+    next: wait_q
+
+  # Target: 三十分 (the same-day wait, canon day 158), plain to 藤井さん or polite. 二時間 (the normal wait, what the
+  # test showed) and other numbers are rejected.
+  wait_q:
+    type: input
+    text: 松田さんと井上さんが決めた、当日のキャンセルの待ち時間だ。藤井さんに答えよう。
+    source: authored
+    hints:
+      ja: 当日のキャンセルは、二時間ではありません。「三十分のはずだよ」と答えましょう。
+      note: 「はず」＝そうなるのが当然。後輩には、です／ます がなくてもいいです。
+      en: It's the same-day waiting time that Matsuda-san and Inoue-san decided on. I'll answer Fujii-san.
+    accept:
+      - prefix: ['', 当日だから、, 当日のキャンセルだから、, 同じ日だから、, 当日のキャンセルは、, 当日は、, 二時間じゃなくて、]
+        core: [三十分, 三十分です, 三十分のはずだ, 三十分のはずです, 三十分になるはずだ, 三十分になるはずです, 三十分のはず, 三十分になるはず, 三十分だった, 三十分でした, 三十分になる, 三十分になります, 三十分に決まった, 三十分に決まりました]
+    next: f_yes
+
+  f_yes:
+    type: line
+    speaker: fujii
+    text: そうですよね。でも、朝に試すと、二時間になってしまうんです。夕方の四時に試すと、ちゃんと三十分なのに。
+    source: authored
+    hints:
+      ja: 朝は二時間、夕方は三十分です。時間によって、結果が変わります。
+      note: 「試す」＝本当にうまくいくか、やってみる。「〜のに」＝思っていたこととちがう気持ち。
+      en: That's what I thought. But when I try it in the morning, it comes out as two hours. When I try it at four in the afternoon, it's thirty minutes, like it should be.
+    teach: { words: [試す] }
+    next: think
+
+  think:
+    type: line
+    text: 同じキャンセルなのに、時間によって、結果がちがう。キャンセル待ちのコードを書いたのは、私だ。原因は、どこにあるんだろう。
+    source: authored
+    hints:
+      ja: 時間で、結果が変わります。コードは自分が書きました。何が悪いのか、まだわかりません。
+      note: 「原因」＝何かが起きた、その元になったこと。「〜によって」＝〜がちがうと。
+      en: Same cancellation, different result depending on the time. I'm the one who wrote the waiting-list code. Where could the cause be?
+    teach: { words: [原因] }
+    next: c_look
+
+  # Both fine (not tracked).
+  c_look:
+    type: choice
+    text: まず、何が起きているのか、確かめよう。
+    source: authored
+    hints:
+      ja: 原因をさがしましょう。どちらを選んでもいいです。
+      note: 「ログ」＝システムが、したことを順番に書いておく記録。
+      en: First I need to see what's actually happening.
+    options:
+      - { text: 朝八時のテストのログ、一緒に見てみよう。, en: "Let's look at the log for the eight o'clock test together.", next: log }
+      - { text: 見せてくれてありがとう。ログから、順番に見ていこうか。, en: "Thanks for showing me. Shall we go through it step by step from the log?", next: log }
+
+  log:
+    type: line
+    style: document
+    text: 【ログ】キャンセルの日付：五月十一日／予約の日付：五月十二日 → 当日ではない → 待ち時間：二時間
+    source: authored
+    hints:
+      ja: ログでは、キャンセルの日が十一日になっています。予約は十二日です。それで、当日ではない、となっています。
+      note: 「日付」＝何年何月何日か、ということ。「ログ」＝システムの記録。
+      en: "[Log] Cancellation date: 11 May / booking date: 12 May → not same-day → waiting time: two hours"
+    teach: { words: [日付, ログ] }
+    next: odd
+
+  odd:
+    type: line
+    text: キャンセルしたのは、十二日の朝だ。なのに、ログでは、十一日になっている。一日、ずれている。
+    source: authored
+    hints:
+      ja: 本当は十二日にキャンセルしましたが、ログには十一日と書いてあります。日にちが、一日ちがいます。
+      note: 「なのに」＝それなのに。「ずれる」＝正しい所や時間から、少し外れる。
+      en: The cancellation was on the morning of the twelfth. And yet the log says the eleventh. It's out by a day.
+    teach: { words: [ずれる] }
+    next: takahashi
+
+  takahashi:
+    type: line
+    speaker: takahashi
+    text: どないしました？ ちょっと見せてもろてええですか。……ああ、これ、大阪でもやりましたわ。サーバーの時計、世界標準時で動いてるんです。
+    source: authored
+    hints:
+      ja: 高橋さんが来て、画面を見ました。前に大阪で、同じことがありました。サーバーの時計は、世界標準時です。
+      note: 関西の言い方：「どないしました」＝どうしました、「もろて」＝もらって、「やりましたわ」＝やりましたよ。「世界標準時」＝世界の時間の基準になる時刻。
+      en: What's up? Mind if I have a look? ...Ah, we did this one in Osaka too. The server clock runs on world standard time.
+    teach: { words: [時計, 世界標準時] }
+    next: takahashi_diff
+
+  takahashi_diff:
+    type: line
+    speaker: takahashi
+    text: 日本時間は、世界標準時より九時間進んでるんです。せやから、日本の朝八時は、サーバーでは、まだ前の日の夜十一時なんですわ。
+    source: authored
+    hints:
+      ja: 日本の時間は、世界標準時より九時間早いです。日本で朝八時の時、サーバーは前の日の夜十一時です。
+      note: 「進んでいる」＝時計が、ほかより先の時間を示している。「せやから」＝だから（関西の言い方）。「日本時間」＝日本で使う時刻。
+      en: Japan time is nine hours ahead of world standard time. So eight in the morning in Japan is still eleven at night the day before, as far as the server's concerned.
+    teach: { words: [日本時間, 進む] }
+    next: gap_q
+
+  # Target: 九時 (0:00–8:59 Japan time is still the previous day on UTC), with まで／前まで, 朝の, 午前. 八時 is a near miss
+  # (8:30 still counts) and is rejected; 十一時, 十二時 and 九時間 are rejected.
+  gap_q:
+    type: input
+    speaker: takahashi
+    text: ほな、日本時間で、夜中の十二時から、朝の何時までのキャンセルが、「前の日」になってしまうと思います？
+    source: authored
+    hints:
+      ja: 九時間の差です。夜中の十二時から、九時間たつと、何時ですか。「九時までです」と答えましょう。
+      note: 「ほな」＝では（関西の言い方）。「夜中」＝夜おそく、真夜中。「〜まで」＝そこで終わる時間。
+      en: Right then. In Japan time, from midnight until what time in the morning do cancellations end up as "the day before", do you reckon?
+    accept:
+      - prefix: ['', 朝の, 朝, 午前, 日本時間で、, 日本時間の朝の]
+        core: [九時, 九時です, 九時まで, 九時までです, 九時前まで, 九時前までです, 九時の前まで, 九時になるまで, 九時になるまでです, 九時までだと思います, 九時までだと思う, 九時前までだと思います, 八時五十九分まで, 八時五十九分までです]
+    next: takahashi_yes
+
+  takahashi_yes:
+    type: line
+    speaker: takahashi
+    text: そうです。九時間の時差のせいで、夜中から朝九時までのキャンセルは、みんな「前の日」のキャンセルになってしまうんです。
+    source: authored
+    hints:
+      ja: 時間の差があるので、夜中から朝九時までのキャンセルは、前の日のキャンセルになります。
+      note: 「時差」＝場所によって、時刻がちがうこと。「〜のせいで」＝よくないことの原因を言う言い方。
+      en: That's it. Because of the nine-hour time difference, every cancellation from midnight to nine in the morning turns into a cancellation "the day before".
+    teach: { words: [時差, 夜中], grammar: [g-sei-de] }
+    next: fujii_aha
+
+  fujii_aha:
+    type: line
+    speaker: fujii
+    text: だから、夕方に試した時は、ちゃんと三十分だったんですね。サーバーの時計のせいで、朝だけ「当日」じゃなくなるんだ……。
+    source: authored
+    hints:
+      ja: 夕方は、日本とサーバーの日付が同じです。朝は、日付がちがうので、当日になりません。
+      note: 「〜のせいで」＝よくない結果の原因。「〜じゃなくなる」＝〜ではなくなる。
+      en: So that's why it was thirty minutes when I tried it in the afternoon. Because of the server clock, only the morning stops counting as "same day"...
+    teach: { grammar: [g-sei-de] }
+    next: c_fix
+
+  # The slip: putting it on 高橋さん's server setting. c_fix_again offers the other two.
+  c_fix:
+    type: choice
+    text: 「今日」の日付を出しているのは、私のコードだ。
+    source: authored
+    hints:
+      ja: 高橋さんに、どうするか言いましょう。
+      note: 「日付を出す」＝何日か、を計算して出す。
+      en: It's my code that works out today's date.
+    options:
+      - { text: 私のコードで、日付を日本時間にしていなかったんですね。すぐ直します。, en: "So my code wasn't putting the date into Japan time. I'll fix it straight away.", next: takahashi_tip }
+      - { text: 「今日」を計算するところを、日本時間で見直します。, en: "I'll go over the part that works out \"today\" and redo it in Japan time.", next: takahashi_tip }
+      - text: それなら、サーバーの設定の問題ですね。サーバーの時計を、日本時間に変えてもらえませんか。
+        en: "In that case it's a server setting problem. Could you switch the server clock to Japan time?"
+        next: slip_reply
+        etiquette:
+          ja: バグが見つかった時は、人の担当の所より先に、自分で直せる所を見るのが、ふつうです。人の仕事のせいにすると、相手はいい気持ちがしません。
+          en: When a bug turns up, people usually look first at what they can fix themselves before pointing to a colleague's part. Putting it on someone else's work can sit badly with them.
+
+  slip_reply:
+    type: line
+    speaker: takahashi
+    text: いやいや、サーバーは、世界標準時で動かすのがふつうなんです。ほかのシステムも、この時計を使ってるんで、変えたら、そっちが困りますわ。日本時間に直すのは、コードのほうですね。
+    source: authored
+    hints:
+      ja: サーバーの時計は、変えないほうがいいです。ほかのシステムも使っています。コードで、日本時間に直します。
+      note: 「使ってるんで」＝使っているので。「設定」＝機械やシステムを、どう動かすか決めておくこと。
+      en: No, no, running servers on world standard time is the norm. Other systems use this clock too, so if we changed it, they'd be in trouble. It's the code that needs to convert to Japan time.
+    next: c_fix_again
+
+  c_fix_again:
+    type: choice
+    text: 高橋さんのサーバーのせいにしてしまった。直すのは、私のコードだ。
+    source: authored
+    hints:
+      ja: 自分のコードを直す、と言いましょう。
+      note: 「〜のせいにする」＝よくないことの原因を、〜だと言う。
+      en: I've gone and blamed Takahashi-san's server. It's my code that needs fixing.
+    options:
+      - { text: すみません。私のコードで、日付を日本時間にして、直します。, en: "Sorry. I'll fix it in my code by putting the date into Japan time.", next: takahashi_tip }
+      - { text: そうですね、失礼しました。「今日」を計算するところを、見直します。, en: "You're right, my apologies. I'll go over the part that works out \"today\".", next: takahashi_tip }
+
+  takahashi_tip:
+    type: line
+    speaker: takahashi
+    text: ほな、一つだけ。日付を出すところは、一か所にまとめといたほうが、ええですよ。あちこちで計算すると、また、どこかでずれますから。
+    source: authored
+    hints:
+      ja: 日付を計算するコードは、一つの場所にまとめましょう。いろいろな所で計算すると、またまちがえます。
+      note: 「一か所」＝一つの場所。「まとめとく」＝まとめておく。「あちこち」＝いろいろな所。
+      en: Just one thing, then. Better to keep the bit that works out the date in one place. If you calculate it all over the place, it'll go out somewhere again.
+    teach: { words: [一か所, 計算] }
+    next: fix
+
+  fix:
+    type: line
+    text: 日付を出す関数を一つにまとめて、「今日」を日本時間で計算するように直した。二十分ほどで、朝八時のテストも三十分になった。
+    source: authored
+    hints:
+      ja: 日付のコードを一つにまとめて、日本時間で計算するようにしました。朝のテストも、正しく三十分になりました。
+      note: 「関数」＝プログラムの中の、一つの仕事をするまとまり。「〜ほど」＝だいたい。
+      en: I gather the date code into a single function and change it to work out "today" in Japan time. In about twenty minutes, the eight o'clock test comes out at thirty minutes too.
+    next: fujii_test
+
+  fujii_test:
+    type: line
+    speaker: fujii
+    text: テストも足しておきます。夜中の十二時すぎ、朝の八時五十九分、それから九時ちょうど。境目の時間を試せば、もう見逃さないですよね。
+    source: authored
+    hints:
+      ja: 藤井さんは、テストを三つ足します。日付が変わる時間の、すぐ前とすぐあとを試します。
+      note: 「足す」＝ここでは、増やす。「境目」＝二つのものが分かれる所。「見逃す」＝見ていたのに、気がつかない。
+      en: I'll add tests too. Just after midnight, 8:59 in the morning, and nine on the dot. If we test the boundary times, we won't miss it again, will we?
+    teach: { words: [足す, 境目, 見逃す] }
+    next: takahashi_good
+
+  takahashi_good:
+    type: line
+    speaker: takahashi
+    text: ええテストやね。デモの前に見つかって、ほんまによかったですわ。藤井さんが、朝の時間で試してくれたおかげです。
+    source: authored
+    hints:
+      ja: いいテストです。デモの前にバグがわかって、よかったです。藤井さんのおかげです。
+      note: 「ええ」＝いい（関西の言い方）。「見つかる」＝さがしていた物や、わからなかったことが、わかる。「おかげ」＝いい結果の理由。
+      en: That's a good test. Really glad we caught this before the demo. It's thanks to Fujii-san trying it at morning times.
+    teach: { words: [見つかる] }
+    next: c_thanks
+
+  # Both fine (not tracked).
+  c_thanks:
+    type: choice
+    text: 藤井さんが、ほっとした顔をしている。
+    source: authored
+    hints:
+      ja: 藤井さんに、お礼を言いましょう。どちらを選んでもいいです。
+      note: 「ほっとする」＝心配がなくなって、安心する。
+      en: Fujii-san looks relieved.
+    options:
+      - { text: よく見つけてくれたね。ありがとう。, en: "Well spotted. Thank you.", next: fujii_slides }
+      - { text: いろいろな時間で試したのが、よかったね。, en: "Trying it at all those different times really paid off.", next: fujii_slides }
+
+  fujii_slides:
+    type: line
+    speaker: fujii
+    text: ありがとうございます。……あの、明日の発表会のスライドに、このバグのことも、少し書いてもいいですか？
+    source: authored
+    hints:
+      ja: 藤井さんは、明日の発表で、このバグのことも話したいです。
+      note: 「発表会」＝みんなの前で、調べたことや学んだことを話す会。「スライド」＝発表で見せる画面。
+      en: Thank you. ...Um, could I put a little about this bug on my slides for tomorrow's presentation?
+    teach: { words: [発表会] }
+    next: close
+
+  close:
+    type: line
+    text: もちろん、と答えた。三時、新しいテストも全部通った。十四日まで、あと二日。予約の画面とメールを、仕上げなくては。
+    source: authored
+    hints:
+      ja: いいよ、と言いました。三時に、テストは全部大丈夫でした。十四日まで二日です。画面とメールを、終わらせます。
+      note: 「通る」＝ここでは、テストが成功する。「仕上げる」＝最後まで作って、終わらせる。
+      en: Of course, I say. At three, all the new tests pass too. Two more days until the fourteenth. I need to finish off the booking screens and the mails.
+    teach: { words: [仕上げる] }
+    next: done
+
+  done:
+    type: end
