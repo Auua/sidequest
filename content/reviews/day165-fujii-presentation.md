@@ -18,3 +18,7 @@ No Gemini in Build 24: the controller does the language review and records it wi
 - Pins: 渡す 1444610/3 (hand over), 力 1554820/2 (ability), 新人, 研修, 担当, 早口. Readings: 新入社員, 名刺交換 merged, 一人 ひとり, 空 から (リストが空だと), 日本 にほん, 方 かた (受付の方; 後ろの方 rewritten as 後ろの席 to keep ほう out).
 - validate warnings kept: 本当は／直せる／並び方 (hints), せる.
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile it compiles for; 高橋さん's Kansai is right; checked against canon (田中先輩 at the 横浜支社 from 1 April, the waiting-list rules from days 158 and 162, 藤井さん's day 163 slides) and news 164–165 (wind-blown rubbish, rain late on the 13th); compatible with day166-izakaya. No changes. Set `review: ai-checked`.

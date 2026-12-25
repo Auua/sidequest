@@ -17,3 +17,7 @@ No Gemini in Build 24: the controller does the language review and records it wi
 - Pins: 缶 1214540, 拾う 1332570, 種類 1328890, 破れる 1471210 (やぶれる; the default lookup gave 破れる われる). Readings: 間 あいだ (草の間), 七時 しちじ, 中央公園 merged.
 - validate warnings kept: 中央公園, 二十人, 七時半, 十五袋 (merged names, numbers and times), せる (させて split).
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile it compiles for; 高橋さん's Kansai is right; checked against canon (田中先輩 at the 横浜支社 from 1 April, the waiting-list rules from days 158 and 162, 藤井さん's day 163 slides) and news 164–165 (wind-blown rubbish, rain late on the 13th); compatible with day166-izakaya. No changes. Set `review: ai-checked`.

@@ -12,3 +12,7 @@ No Gemini in Build 24: the controller does the language review and records it wi
 - Pins: 飛ばす 1485230/2 (skip), 職場 1357540, 港, 応援 1179840/2 (cheering), 足す 1404700/2; ハマる and 世界標準時 authored glosses. うっ rewritten as うう (kuromoji linked うっ to 得る).
 - validate warnings kept: LINE, 一か月半, 世界標準時／ハマる (glosses).
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile it compiles for; 高橋さん's Kansai is right; checked against canon (田中先輩 at the 横浜支社 from 1 April, the waiting-list rules from days 158 and 162, 藤井さん's day 163 slides) and news 164–165 (wind-blown rubbish, rain late on the 13th); compatible with day166-izakaya. No changes. Set `review: ai-checked`.

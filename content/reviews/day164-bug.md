@@ -14,3 +14,7 @@ No Gemini in Build 24: the controller does the language review and records it wi
 - Pins: 世界標準時 (authored gloss; not in JMdict), 設定 1386060/2, 進む 1365980/6 (a clock being ahead), 夜中 1536930, 境目, 原因, 日付, 時差. Readings: 日本 にほん, 二十分 にじゅっぷん, times.
 - validate warnings kept: 一時半, 二時間, 九時間, 八時五十九分, 世界標準時 (merged), 本当は (hint), 直せる (etiquette note), せる.
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile it compiles for; 高橋さん's Kansai is right; checked against canon (田中先輩 at the 横浜支社 from 1 April, the waiting-list rules from days 158 and 162, 藤井さん's day 163 slides) and news 164–165 (wind-blown rubbish, rain late on the 13th); compatible with day166-izakaya. No changes. Set `review: ai-checked`.

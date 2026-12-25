@@ -12,3 +12,7 @@ No Gemini in Build 24: the controller does the language review and records it wi
 - Pins: 外回り 1203420/2, 当たる 1448810/4 (a forecast being right), えらい 1155780/1, 手伝い 1328170/2, 覚める 1206070, 梅干し; パンパン authored gloss (JMdict has only the sound).
 - validate warnings kept: ハルト, パンパン (gloss), させる.
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile it compiles for; 高橋さん's Kansai is right; checked against canon (田中先輩 at the 横浜支社 from 1 April, the waiting-list rules from days 158 and 162, 藤井さん's day 163 slides) and news 164–165 (wind-blown rubbish, rain late on the 13th); compatible with day166-izakaya. No changes. Set `review: ai-checked`.
