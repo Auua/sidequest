@@ -1,0 +1,355 @@
+# Day 163, 夕方 at 駅前のジム (Tuesday 11 May 2027; station away slot `gym`, all profiles; story ruling 3; C T). After work.
+#   Reads `gym_member` (day37-gym): true → a member since January, her card at the desk, the usual staff member greets her
+#   by name | false or unset → she only looked round and tried the bike in January and never came back: today a paid
+#   一日体験 (one-day trial), and at the end she may join (sets `gym_member` true) or think it over again (false).
+# Canon: day 37 (open 七時〜十一時; ナイト会員 五千五百円, weekdays from five; the rules: indoor shoes, a towel, wipe the
+#   machines, no more than 三十分 on one machine when busy; she tried the exercise bike for 二十分), day 45 (her back; the
+#   doctor: the bike at first), day 143 on (she cycles to the station).
+# Flow: open → check (branch on `gym_member`) → m_hi → m_card | t_hi → t_card → crowd (the 三十分 sign) → bike_q (typed:
+#   minutes ≤ 三十分 → bike_ok; more → branch bike_rule → back to bike_q) → bike_ok → stretch (choice; etiquette: leaving
+#   the towel on the bike to keep it while stretching → stretch_slip → stretch_again) → s_staff → s_player (づらい:
+#   target) → s_tip (とか〜とか: target) → s_try → s_reply (つもりで: target) → end_check (branch on `gym_member`) → m_bye |
+#   t_join (choice: join → t_yes, sets gym_member true | think it over → t_no, sets false) → close → done.
+# Grammar (day-163 targets repeated, every profile, no variants): g-zurai (s_player: 腕が上がりづらくて、肩も回しづらい),
+#   g-toka-toka (s_tip: テレビを見ながらとか、お風呂のあととか), g-tsumori-de (s_reply: 毎日続けるつもりで、寝る前に五分
+#   だけ). All on shared nodes after the member/trial paths meet.
+# Speech: the staff member 接客敬語 (お客様, 〜ていただけますか, ございます); the player polite (no first person, no variants).
+# Etiquette point (hedged): when a gym is busy, leaving a towel or bag on a machine to keep it while you do something else
+#   is usually avoided; others are waiting for it.
+# New canon (chosen): a busy weekday evening (仕事帰り), the sign 「混雑時は、お一人様三十分まで」; 一日体験 千百円 (trial path);
+#   her shoulders stiff from desk work; the stretch: arms and shoulders, thirty seconds each, slowly, at home too (watching
+#   TV, after the bath); she means to keep it up every day, five minutes before bed.
+# Reads: gym_member (unset → the trial path). Flags set: gym_member = true | false (trial path only).
+# New canon (docs/canon.md "Day 163 gym").
+id: day163-gym
+title: 夕方・ジム
+review: ai-checked
+start: open
+readings:
+  六時半: ろくじはん
+  十五分: じゅうごふん
+  二十分: にじゅっぷん
+  二十五分: にじゅうごふん
+  三十分: さんじゅっぷん
+  四十分: よんじゅっぷん
+  二時間: にじかん
+  三十秒: さんじゅうびょう
+  五分: ごふん
+  四か月: よんかげつ
+  千百円: せんひゃくえん
+  一日: いちにち
+  お待ち: { reading: おまち, base: 待つ }
+  こい: { reading: こい, base: こぐ, pos: verb }
+  会員: かいいん
+  お一人様: おひとりさま
+  回し: { reading: まわし, base: 回す }
+senses:
+  込む: { id: 1593410, sense: 1 }     # "to be crowded"
+  こぐ: { id: 1400530, sense: 2 }     # 自転車をこぐ: "to pedal"
+  伸ばす: { id: 1600290, sense: 2 }   # 腕を伸ばす: "to stretch"
+  足: { id: 1404630, sense: 2 }       # 足が軽い: "leg"
+nodes:
+  open:
+    type: line
+    text: 火曜日、夕方六時半。仕事のあと、駅前のジムに来た。五月の夕方は、まだ外が明るい。
+    source: authored
+    hints:
+      ja: 仕事が終わって、駅の前にあるジムに来ました。外は、まだ明るいです。
+      note: 「ジム」＝体を動かす機械がある所。「明るい」＝光があって、よく見える。
+      en: Tuesday, half past six in the evening. After work I came to the gym by the station. On May evenings it's still light outside.
+    teach: { words: [ジム] }
+    next: check
+
+  check:
+    type: branch
+    if: { flag: gym_member }
+    then: m_hi
+    else: t_hi
+
+  m_hi:
+    type: line
+    speaker: gym-staff
+    text: "{player}さん、こんばんは。お仕事の帰りですか。今日も、お疲れ様です。"
+    source: authored
+    hints:
+      ja: いつものジムの人が、名前を呼んで、あいさつしてくれました。
+      note: 「お仕事の帰り」＝仕事が終わって、帰るところ。「お疲れ様です」＝働いた人へのあいさつ。
+      en: Good evening, {player}さん. On your way home from work? Thanks for coming again today.
+    next: m_card
+
+  m_card:
+    type: line
+    text: 会員カードを受付に出して、ロッカーのかぎを受け取った。一月に入会してから、もう四か月になる。
+    source: authored
+    hints:
+      ja: カードを見せて、ロッカーのかぎをもらいました。ジムに入ってから、四か月です。
+      note: 「会員」＝その会に入っている人。「入会する」＝会に入る。「受け取る」＝渡された物をもらう。
+      en: I showed my membership card at the desk and got a locker key. It's four months already since I joined in January.
+    teach: { words: [会員, 入会, 受け取る] }
+    next: crowd
+
+  t_hi:
+    type: line
+    speaker: gym-staff
+    text: こんばんは、いらっしゃいませ。本日は、一日体験でよろしいでしょうか。千百円でございます。
+    source: authored
+    hints:
+      ja: ジムの人が、今日は一日だけ試すのか、聞きました。千百円です。
+      note: 「一日体験」＝一日だけ、ためしに使ってみること。「よろしいでしょうか」＝「いいですか」のていねいな言い方。
+      en: Good evening, welcome. Is it a one-day trial for you today? That's 1,100 yen.
+    teach: { words: [体験] }
+    next: t_card
+
+  t_card:
+    type: line
+    text: 一月に見学に来たきり、ずっと来られなかった。今日は、タオルと室内用のシューズを持ってきた。
+    source: authored
+    hints:
+      ja: 一月に一回見に来たあと、一度も来ませんでした。今日は、必要な物を持ってきました。
+      note: 「〜たきり」＝それをしたあと、ずっとしていない。「見学」＝見て、知ること。「室内用」＝建物の中で使うための。
+      en: I came to look round in January and then never managed to come back. Today I've brought a towel and indoor shoes.
+    teach: { words: [見学, 室内] }
+    next: crowd
+
+  crowd:
+    type: line
+    text: 平日の夕方は、仕事帰りの人で込んでいる。自転車のマシンの横に、「混雑時は、お一人様三十分まで」と書いてある。
+    source: authored
+    hints:
+      ja: 仕事のあとの人が多くて、込んでいます。込んでいる時は、一人三十分までしか使えません。
+      note: 「込む」＝人がたくさんいる。「混雑時」＝込んでいる時。「お一人様」＝一人の、ていねいな言い方。
+      en: "On weekday evenings it's busy with people on their way home from work. Next to the exercise bikes a sign says: \"When busy, thirty minutes per person.\""
+    teach: { words: [込む, 混雑] }
+    next: bike_q
+
+  # Typed: up to 三十分 (the sign) → bike_ok: 十五分〜三十分, with くらい／ぐらい, です／にします／お願いします, 三十分まで.
+  #   Branch: more than the sign allows (四十分, 四十五分, 五十分, 一時間, 二時間) → bike_rule → back here. 十分 is left out (じゅっぷん／じゅうぶん
+  #   is ambiguous for the matcher); 10分 is listed. Bare はい rejected.
+  bike_q:
+    type: input
+    speaker: gym-staff
+    text: 自転車、一台空きましたよ。今日は込んでいますが、何分ぐらい乗られますか？
+    source: authored
+    hints:
+      ja: 込んでいる時は、三十分までです。例：「二十分ぐらいです」
+      note: 「空く」＝使っている人がいなくなる。「乗られる」＝「乗る」の尊敬語。「何分」＝時間の長さを聞く言葉。
+      en: One of the bikes has just come free. It's busy today; about how many minutes will you ride?
+    accept:
+      - 二十分ぐらいです
+      - prefix: [十五分, 二十分, 二十五分, 三十分, 10分]
+        core: [です, ぐらいです, くらいです, にします, ぐらいにします, くらいにします, でお願いします, ぐらい, くらい, 乗ります, ぐらい乗ります,
+          だけです, にしておきます, で, かな, ぐらいかな, くらいかな]
+      - prefix: ['', 今日は]
+        core: [十五分, 二十分, 二十五分, 三十分, 三十分まで, 三十分までにします, 三十分まで乗ります, 二十分だけ, 二十分にしておきます]
+    next: bike_ok
+    branches:
+      - accept:
+          - prefix: [四十分, 四十五分, 一時間, 五十分, 二時間]
+            core: [です, ぐらいです, くらいです, にします, ぐらい, くらい, 乗ります, 乗りたいです]
+          - 四十分
+          - 一時間
+          - 四十五分
+        next: bike_rule
+
+  bike_rule:
+    type: line
+    speaker: gym-staff
+    text: 申し訳ございません。込んでいる時は、お一人様三十分までになっているんです。
+    source: authored
+    hints:
+      ja: すみません、込んでいる時は、三十分より長く使えません。
+      note: 「申し訳ございません」＝「すみません」のとてもていねいな言い方。「〜になっている」＝そう決まっている。
+      en: I'm very sorry. When it's busy, it's thirty minutes per person.
+    next: bike_q
+
+  bike_ok:
+    type: line
+    text: 自転車をこいだ。毎朝、駅まで走っているおかげか、一月より足が軽い。終わったら、タオルでサドルとハンドルをふいた。
+    source: authored
+    hints:
+      ja: 自転車の機械をこぎました。毎朝自転車に乗っているので、足が楽です。使ったあと、ふきました。
+      note: 「こぐ」＝自転車のペダルを、足で回す。「〜おかげか」＝たぶん〜のおかげで。「ふく」＝布で、よごれや水を取る。
+      en: I pedalled away. Maybe thanks to riding to the station every morning, my legs feel lighter than in January. When I'd finished, I wiped the saddle and handlebars with my towel.
+    teach: { words: [こぐ, 足] }
+    next: stretch
+
+  # Options 1–2 fine; option 3 is the slip (its en is literal) → stretch_slip → stretch_again (the other two).
+  stretch:
+    type: choice
+    text: 次は、奥のマットでストレッチをしよう。自転車の後ろには、待っている人が二人いる。
+    source: authored
+    hints:
+      ja: ストレッチをしに行きます。自転車を待っている人がいます。どうしましょう。
+      note: 「マット」＝床にしく、やわらかい物。「待っている」＝順番が来るのを待つ。
+      en: Next, some stretching on the mats at the back. Two people are waiting behind the bikes.
+    options:
+      - text: 待っている人に「どうぞ」と言って、マットへ行く。
+        en: Say "go ahead" to the person waiting and head to the mats.
+        next: s_staff
+      - text: 荷物を全部持って、自転車を空けてから、マットへ行く。
+        en: Take all my things, leave the bike free, then head to the mats.
+        next: s_staff
+      - text: あとでもう一回乗りたいので、タオルを自転車にかけたまま、マットへ行く。
+        en: I want another go later, so leave my towel on the bike and head to the mats.
+        next: stretch_slip
+        etiquette:
+          ja: 込んでいるジムでは、ほかのことをする間、タオルや荷物をマシンに置いて、場所を取っておくのは、ひかえることが多いです。待っている人がいるからです。もう一回使いたい時は、また並ぶのがふつうです。
+          en: In a busy gym, people usually avoid leaving a towel or bag on a machine to keep it while they do something else, because others are waiting. If you want another go, you usually queue again.
+
+  stretch_slip:
+    type: line
+    speaker: gym-staff
+    text: あ、お客様、すみません。込んでいる時は、マシンに物を置いたままにしないでいただけますか。次の人が、お待ちなので。
+    source: authored
+    hints:
+      ja: ジムの人が、込んでいる時は、機械にタオルを置いて場所を取らないでください、と言いました。
+      note: 「〜たままにする」＝そのまま、変えないでおく。「〜ていただけますか」＝してください（ていねいなお願い）。
+      en: Oh, excuse me. When it's busy, could you not leave things on the machines? The next person is waiting.
+    next: stretch_again
+
+  stretch_again:
+    type: choice
+    text: 待っている人が、こちらを見ている。
+    source: authored
+    hints:
+      ja: タオルを取って、自転車を空けましょう。
+      note: 「こちら」＝ここ、自分のほう。
+      en: The person waiting is looking my way.
+    options:
+      - text: タオルを取って、待っている人に「どうぞ」と言う。
+        en: Take my towel and say "go ahead" to the person waiting.
+        next: s_staff
+      - text: 「すみません」と言って、荷物を全部持って、自転車を空ける。
+        en: Say "sorry", take all my things and leave the bike free.
+        next: s_staff
+
+  s_staff:
+    type: line
+    speaker: gym-staff
+    text: ストレッチですね。……お客様、肩が、少しかたそうですね。
+    source: authored
+    hints:
+      ja: ジムの人が、肩がかたいように見えると言いました。
+      note: 「肩」＝首と腕の間の所。「かたそう」＝かたいように見える。
+      en: Stretching, is it? ...Your shoulders look a little stiff.
+    teach: { words: [肩] }
+    next: s_player
+
+  s_player:
+    type: line
+    text: 「パソコンの仕事なので、夕方になると、腕が上がりづらくて。肩も、回しづらいんです」
+    source: authored
+    hints:
+      ja: 一日パソコンを使うので、夕方は、腕を上げたり、肩を回したりするのが大変です。
+      note: 「上がりづらい」「回しづらい」＝体がかたくて、そうするのがつらい（Vづらい）。「回す」＝丸く動かす。
+      en: "\"I work at a computer, so by the evening it's hard to lift my arms. It's hard to rotate my shoulders, too.\""
+    teach: { words: [回す], grammar: [g-zurai] }
+    next: s_tip
+
+  s_tip:
+    type: line
+    speaker: gym-staff
+    text: では、腕と肩を伸ばしましょう。一回三十秒、ゆっくりです。お家でも、テレビを見ながらとか、お風呂のあととか、少しずつやるといいですよ。
+    source: authored
+    hints:
+      ja: 腕と肩を、三十秒ずつ、ゆっくり伸ばします。家でも、テレビの時間やお風呂のあとに、少しずつやるといいです。
+      note: 「〜とか、〜とか」＝例をいくつかあげる言い方。「伸ばす」＝長くする、まっすぐにする。「少しずつ」＝少しを、何回も。
+      en: Then let's stretch your arms and shoulders. Thirty seconds each time, slowly. At home too, a little at a time is good, while you watch TV, or after your bath, that sort of thing.
+    teach: { words: [伸ばす], grammar: [g-toka-toka] }
+    next: s_try
+
+  s_try:
+    type: line
+    text: 教わったとおりに、腕を伸ばして、肩をゆっくり回した。ぽきっと小さな音がして、肩が少し軽くなった。
+    source: authored
+    hints:
+      ja: 習ったやり方で、ストレッチをしました。音がして、肩が楽になりました。
+      note: 「教わる」＝教えてもらう。「〜とおりに」＝〜と同じように。「ぽきっ」＝骨などが鳴る小さな音。
+      en: Just as I'd been shown, I stretched my arms and slowly rolled my shoulders. There was a little crack, and they felt a bit lighter.
+    teach: { words: [教わる] }
+    next: s_reply
+
+  s_reply:
+    type: line
+    text: 「気持ちいいですね。毎日続けるつもりで、寝る前に五分だけ、やってみます」
+    source: authored
+    hints:
+      ja: 毎日やろうと思って、寝る前に五分、ストレッチをすることにしました。
+      note: 「続けるつもりで」＝続けようと思って（V辞書形＋つもりで）。「続ける」＝止めないで、ずっとする。
+      en: "\"That feels good. I'll try five minutes before bed, meaning to keep it up every day.\""
+    teach: { words: [続ける], grammar: [g-tsumori-de] }
+    next: end_check
+
+  end_check:
+    type: branch
+    if: { flag: gym_member }
+    then: m_bye
+    else: t_join
+
+  m_bye:
+    type: line
+    speaker: gym-staff
+    text: いいですね。続けると、肩が楽になりますよ。また来週も、お待ちしております。
+    source: authored
+    hints:
+      ja: ジムの人は、続けるといいと言いました。また来週来るのを、待っています。
+      note: 「楽になる」＝痛くなくなる、楽になる。「お待ちしております」＝待っています（謙譲語）。
+      en: Good idea. Keep it up and your shoulders will feel easier. We look forward to seeing you again next week.
+    teach: { words: [楽] }
+    next: close
+
+  t_join:
+    type: choice
+    speaker: gym-staff
+    text: いいですね。今日、ご入会いただくこともできますが、いかがなさいますか？
+    source: authored
+    hints:
+      ja: ジムの人が、今日入るかどうか聞きました。入ってもいいし、もう少し考えてもいいです。
+      note: 「ご入会」＝入会（ていねいな言い方）。「いかがなさいますか」＝どうしますか（尊敬語）。
+      en: Good idea. You can also join today, if you like. What would you like to do?
+    options:
+      - text: 今日、入会します。今度こそ、続けます。
+        en: I'll join today. This time I'll keep it up.
+        next: t_yes
+        effects: { flags: { gym_member: true } }
+      - text: もう少し考えて、また来ます。
+        en: I'll think it over a little more and come again.
+        next: t_no
+        effects: { flags: { gym_member: false } }
+
+  t_yes:
+    type: line
+    speaker: gym-staff
+    text: ありがとうございます。では、こちらの申込書にご記入ください。カードは、来週お渡しできます。
+    source: authored
+    hints:
+      ja: 入会の紙に、名前などを書きます。会員のカードは、来週もらえます。
+      note: 「申込書」＝申し込むための紙。「ご記入ください」＝書いてください（ていねいな言い方）。
+      en: Thank you very much. Then please fill in this application form. Your card will be ready next week.
+    teach: { words: [記入] }
+    next: close
+
+  t_no:
+    type: line
+    speaker: gym-staff
+    text: かしこまりました。体験は、いつでもできますので、またお気軽にどうぞ。
+    source: authored
+    hints:
+      ja: わかりました。また試しに来ることができます、と言いました。
+      note: 「お気軽に」＝気をつかわないで、かんたんに。「いつでも」＝どの時でも。
+      en: Certainly. You can do a trial any time, so do drop by again.
+    teach: { words: [気軽] }
+    next: close
+
+  close:
+    type: line
+    text: ジムを出ると、空が少しだけ暗くなっていた。駐輪場まで歩きながら、肩をもう一回、ゆっくり回した。
+    source: authored
+    hints:
+      ja: ジムを出ました。少し暗くなっていました。歩きながら、また肩を回しました。
+      note: 「暗くなる」＝光が少なくなる。「〜ながら」＝二つのことを、同じ時にする。
+      en: When I left the gym, the sky had grown just a little darker. Walking to the bike park, I rolled my shoulders slowly once more.
+    next: done
+
+  done:
+    type: end
