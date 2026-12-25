@@ -1,0 +1,355 @@
+# Day 132, 昼 (before eleven) at ホテルさくら坂 (Saturday 10 April 2027; no-walk slot `location: away, away: wedding-hall`,
+#   all profiles; C T). Story ruling 10: the drive from the 実家 (十時; 母 drives, 父 drinks later, おばあちゃん in the back
+#   with her), arriving 十時半; 恵子おばさん at the entrance; the 受付 for the bride's side: the typed greeting (本日は
+#   おめでとうございます), her name (新婦のいとこの{player}と申します), the ご祝儀 out of the ふくさ, the 芳名帳, the
+#   receptionist's keigo (お預かりいたします, ご案内に参ります); the typed question about the cloakroom; the 席次表; 翔太くん.
+#   謙譲語 申す・参る・いたす review; どんなに〜ても review.
+# Canon before today: day 107/119 (the ご祝儀袋: 金銀 結び切り, 寿, 金参萬円 on the 中袋, three new 一万円札, wrapped in a
+#   ふくさ); day 101 (御芳名; 美咲ちゃん works in 名古屋; 拓也さん); day 113 (leave the 実家 at 十時, arrive by 十時半 for
+#   the 受付, about twenty minutes by car; 母 drives because 父 drinks; おばあちゃん comes; the dress: navy with a navy
+#   ボレロ for the 挙式 / male: navy suit, silver tie); day 118 (おばあちゃん invited by 恵子おばさん; what to wear not
+#   tracked); day 126 (sunny, chilly morning, a 上着); day 131 (the ticker: sunny warm weekend); day 97 (恵子おばさん casual,
+#   {player}ちゃん／くん; 翔太くん 20, 俺, calls 美咲ちゃん 姉ちゃん). The invitation: 挙式 十一時, 披露宴 正午.
+# Flow: car → mama_fukusa (どんなに混んでいても) → hotel → keiko → keiko_reply (choice, both fine; 参りました) → keiko_desk
+#   → desk → greet_q (typed: 本日はおめでとうございます) → uketsuke_name → name (申します) → fukusa (choice; etiquette:
+#   handing over the whole ふくさ bundle with one hand → fukusa_slip → fukusa_again) → azukari (いたします) → houmei
+#   (document) → sign (どんなに緊張していても) → seating (参ります) → cloak_q (typed: クロークはどちらですか; a branch for
+#   asking to leave the coat) → cloak → chart (席次表) → shota → close → done.
+# Grammar:
+#   Review: g-tokubetsu-kenjougo (keiko_reply options: 参りました; name: 申します; azukari: お預かりいたします; seating:
+#     ご案内に参ります), g-donna-ni-temo (mama_fukusa: どんなに混んでいても; sign: どんなに緊張していても).
+# Speech: 母 casual; 恵子おばさん casual, warm (〜わよ, 〜の); 受付の人 (a colleague of 美咲ちゃん's from 名古屋) formal
+#   receptionist keigo; 翔太くん casual (俺, 姉ちゃん); the player keigo at the desk, casual or formal with her aunt.
+# Etiquette point (hedged): at a wedding reception desk people usually take the ご祝儀袋 out of the ふくさ there, turn it so
+#   the receiver can read it, and hand it over with both hands (often on the folded ふくさ); handing over the bundle as it is
+#   with one hand can look careless.
+# New canon: おばあちゃん wears a pale purple kimono; 恵子おばさん in a black 留袖 at the entrance; 美咲ちゃん has been nervous
+#   since morning; the bride's-side desk on the second floor run by two colleagues of 美咲ちゃん's from 名古屋; the 挙式 at
+#   十一時 in the third-floor chapel, guests wait in the lobby until staff call them; the cloakroom next to the lift (she
+#   left her 上着, kept the ボレロ on); her seat at the family table next to 翔太くん; 翔太くん: 姉ちゃん said she'd
+#   absolutely not cry today (絶対泣かないって言ってた) but nearly cried three times this morning.
+# Reads: none. Flags set: none.
+# validate warnings kept: 十時半／十時五十分 (readings:-merged times), お待ち (honorific お + 待つ in お待ちください).
+id: day132-reception-desk
+title: 昼・結婚式の受付
+review: ai-checked
+start: car
+readings:
+  十時: じゅうじ
+  十時半: じゅうじはん
+  十時五十分: じゅうじごじゅっぷん
+  十一時: じゅういちじ
+  美咲: みさき
+  拓也: たくや
+  恵子: けいこ
+  翔太: しょうた
+  翔太くん: しょうたくん
+  名古屋: なごや
+  芳名帳: ほうめいちょう
+  席次表: せきじひょう
+  新婦: しんぷ
+  新郎: しんろう
+  挙式: きょしき
+  留袖: とめそで
+  三回: さんかい
+  二階: にかい
+  三階: さんがい
+  姉ちゃん: ねえちゃん
+  一万円札: いちまんえんさつ
+  助手席: じょしゅせき
+  札: ふだ
+  二人: ふたり
+  筆ペン: ふでぺん
+  ご祝儀: ごしゅうぎ
+senses:
+  混む: 2849867                        # 受付が混む: "to be crowded"
+  札: { id: 1298970, sense: 3 }       # 「新婦側」と書いた札: "sign, card, plate"
+  確か: { id: 1596930, sense: 1 }     # 確かにお預かりいたします: "sure, certain"
+  係: { id: 1589840, sense: 1 }       # 係の者: "person in charge"
+  薄い: { id: 1475480, sense: 2 }     # 薄い紫: "pale, light (colour)"
+  ご祝儀: { id: 1337420, sense: 2 }   # ご祝儀を渡す: "congratulatory gift (of money)"
+nodes:
+  car:
+    type: line
+    text: 十時、母の運転で家を出た。父は助手席、おばあちゃんと私は後ろの席だ。おばあちゃんは、薄い紫の着物を着ている。空には、雲一つない。
+    source: authored
+    hints:
+      ja: 母が車を運転して、家族で結婚式に行きます。おばあちゃんは着物です。とてもいい天気です。
+      note: 「助手席」＝車の、運転する人の隣の席。「薄い」＝ここでは、色が強くない。「雲一つない」＝雲が少しもない。
+      en: At ten we leave home with Mum driving. Dad's in the passenger seat; Grandma and I are in the back. Grandma's wearing a pale purple kimono. There isn't a single cloud in the sky.
+    teach: { words: [助手席, 薄い, 着物] }
+    next: mama_fukusa
+
+  mama_fukusa:
+    type: line
+    speaker: mama
+    text: ご祝儀、ちゃんと持った？ 受付では、どんなに混んでいても、ふくさから出して、両手で渡すのよ。
+    source: authored
+    hints:
+      ja: 母は、受付でご祝儀をていねいに渡すように言っています。人が多くても、ふくさから出して渡します。
+      note: 「どんなに〜ても」＝どれだけ〜しても。「混む」＝人がたくさんいる。「ふくさ」＝ご祝儀袋を包む布。
+      en: Have you got the gift money? At the reception desk, however busy it is, take it out of the fukusa and hand it over with both hands.
+    teach: { words: [ご祝儀, 混む], grammar: [g-donna-ni-temo] }
+    next: hotel
+
+  hotel:
+    type: line
+    text: 十時半、ホテルさくら坂に着いた。ロビーには白い花がたくさん飾られていて、いい香りがする。
+    source: authored
+    hints:
+      ja: ホテルに着きました。ロビーに白い花があります。
+      note: 「飾る」＝きれいに見えるように置く。「香り」＝いいにおい。
+      en: At half past ten we arrive at the Hotel Sakurazaka. The lobby is decorated with lots of white flowers, and it smells lovely.
+    teach: { words: [飾る] }
+    next: keiko
+
+  keiko:
+    type: line
+    speaker: keiko
+    text: '{player}ちゃん！ 遠いところ、ありがとうね。昨日の夜、新幹線で帰ってきたんでしょう？'
+    source: authored
+    hints:
+      ja: 恵子おばさんが、遠くから来てくれてありがとう、と言っています。
+      note: 「遠いところ」＝遠くから来てくれて（お礼の言葉）。「〜んでしょう？」＝そうですよね、と確かめる。
+      en: You made it! Thank you for coming all this way. You came back on the shinkansen last night, didn't you?
+    variants:
+      - when: { player: male }
+        text: '{player}くん！ 遠いところ、ありがとうね。昨日の夜、新幹線で帰ってきたんでしょう？'
+    next: keiko_reply
+
+  keiko_reply:
+    type: choice
+    text: 恵子おばさんに、あいさつしよう。
+    source: authored
+    hints:
+      ja: お祝いの言葉を言って、昨日来たことを話しましょう。今日は、ていねいに言ってもいいです。
+      note: 「参りました」＝「来ました」の謙譲語（自分のすることを低く言う）。「本日は」＝「今日は」の改まった言い方。
+      en: I'll greet Aunt Keiko.
+    options:
+      - text: 本日は、おめでとうございます。はい、昨日の夜の新幹線で参りました。
+        en: Congratulations on today. Yes, I came on last night's shinkansen.
+        next: keiko_desk
+      - text: おばさん、おめでとう！ うん、昨日の夜、着いたよ。
+        en: Congratulations, Auntie! Yes, I got in last night.
+        next: keiko_desk
+
+  keiko_desk:
+    type: line
+    speaker: keiko
+    text: ありがとう。美咲ったら、朝から緊張しっぱなしなのよ。受付は二階。美咲の会社の友だちが、名古屋から来てやってくれてるの。
+    source: authored
+    hints:
+      ja: 美咲ちゃんは朝からずっと緊張しています。受付は二階で、美咲ちゃんの会社の友だちがしています。
+      note: 「〜ったら」＝親しい人のことを、少しあきれて言う。「〜っぱなし」＝ずっと〜したまま。
+      en: Thank you. Misaki's been a bundle of nerves since this morning. Reception's on the second floor. Some friends from her office came from Nagoya to run it.
+    teach: { words: [緊張] }
+    next: desk
+
+  desk:
+    type: line
+    text: 二階に上がると、「新郎側」「新婦側」と書いた札が並んでいた。新婦側の机の前に、若い女の人が二人、立っている。
+    source: authored
+    hints:
+      ja: 受付の机が二つあります。結婚する男の人の側と、女の人の側です。美咲ちゃんの側の受付に行きます。
+      note: 「新郎」＝結婚する男の人。「新婦」＝結婚する女の人。「〜側」＝〜のほう。「札」＝字を書いた、小さな板や紙。
+      en: Upstairs on the second floor, there are signs saying "Groom's side" and "Bride's side". Two young women are standing at the bride's-side table.
+    teach: { words: [新郎, 新婦, 札] }
+    next: greet_q
+
+  # Target: the set greeting at the desk. Bare おめでとう is too casual for a stranger at the desk and is rejected.
+  greet_q:
+    type: input
+    text: 受付の人に、まずお祝いの言葉を言おう。
+    source: authored
+    hints:
+      ja: 「本日はおめでとうございます」
+      note: 「本日」＝「今日」の改まった言い方。結婚式の受付では、まずお祝いを言います。
+      en: First I'll offer my congratulations to the people at the desk.
+    accept:
+      - prefix: ['', 本日は, この度は, 本日は誠に, この度は誠に, 本日は本当に]
+        core: [おめでとうございます, ご結婚おめでとうございます, 御結婚おめでとうございます]
+      - prefix: [本日はおめでとうございます。, おめでとうございます。, 本日はご結婚おめでとうございます。]
+        core: [新婦のいとこです, 新婦のいとこでございます, よろしくお願いいたします, よろしくお願いします, 受付をお願いします, 受付をお願いいたします]
+    next: uketsuke_name
+
+  uketsuke_name:
+    type: line
+    speaker: 受付の人
+    text: ありがとうございます。恐れ入りますが、お名前を頂戴してもよろしいでしょうか。
+    source: authored
+    hints:
+      ja: 受付の人は、名前を教えてください、とていねいに言っています。
+      note: 「恐れ入りますが」＝すみませんが（とてもていねい）。「頂戴する」＝「もらう」の謙譲語。
+      en: Thank you very much. Excuse me, may I have your name, please?
+    teach: { words: [恐れ入る, 頂戴] }
+    next: name
+
+  name:
+    type: line
+    text: 「新婦のいとこの{player}と申します」と名乗って、小さくおじぎをした。
+    source: authored
+    hints:
+      ja: 自分の名前と、美咲ちゃんのいとこだということを、ていねいに言いました。
+      note: 「申す」＝「言う」の謙譲語。「〜と申します」＝ていねいに名前を言う形。「名乗る」＝自分の名前を言う。
+      en: Giving my name as the bride's cousin ("...to moushimasu"), I make a small bow.
+    teach: { words: [名乗る], grammar: [g-tokubetsu-kenjougo] }
+    next: fukusa
+
+  # The slip: handing over the whole ふくさ bundle with one hand. fukusa_again offers the other two.
+  fukusa:
+    type: choice
+    text: バッグから、ふくさに包んだご祝儀袋を出した。どう渡そう？
+    source: authored
+    hints:
+      ja: ふくさからご祝儀袋を出して、相手が字を読める向きにして、両手で渡しましょう。
+      note: 「包む」＝布や紙で、まわりを覆う。「向き」＝どちらに向いているか。
+      en: I take the gift envelope, wrapped in its fukusa, out of my bag. How shall I hand it over?
+    options:
+      - text: ふくさを開いて袋を出し、相手から字が読める向きにして、両手で渡す。
+        en: Open the fukusa, take out the envelope, turn it so they can read it, and hand it over with both hands.
+        next: azukari
+      - text: たたんだふくさの上に袋をのせ、相手の向きに回して、両手で差し出す。
+        en: Put the envelope on the folded fukusa, turn it to face them, and hold it out with both hands.
+        next: azukari
+      - text: ふくさに包んだまま、片手で「はい、どうぞ」と渡す。
+        en: 'Hand it over as it is, still in the fukusa, with one hand: "Here you go."'
+        next: fukusa_slip
+        etiquette:
+          ja: 結婚式の受付では、ふつう、その場でふくさからご祝儀袋を出して、相手が読める向きにして、両手で渡します（たたんだふくさの上にのせて渡すこともあります）。包んだまま片手で渡すと、少し失礼に見えることがあります。
+          en: At a wedding reception desk, people usually take the envelope out of the fukusa there, turn it so the receiver can read it, and hand it over with both hands (sometimes on the folded fukusa). Handing over the bundle as it is with one hand can look a little careless.
+
+  fukusa_slip:
+    type: line
+    text: 受付の人は、ふくさごと受け取っていいのか、少し困った顔をしている。……そうだ。母に言われたばかりだった。
+    source: authored
+    hints:
+      ja: 受付の人は、どうしたらいいかわからない顔です。母の言葉を思い出しました。
+      note: 「〜ごと」＝〜もいっしょに、全部。「〜たばかり」＝少し前に〜した。
+      en: The receptionist looks a little unsure whether to take the fukusa and all. ...Right. Mum had only just told me.
+    next: fukusa_again
+
+  fukusa_again:
+    type: choice
+    text: 「失礼しました」と言って、渡し直そう。
+    source: authored
+    hints:
+      ja: ふくさからご祝儀袋を出して、両手で渡しましょう。
+      note: 「渡し直す」＝もう一度、正しく渡す。
+      en: I'll say "Excuse me" and hand it over again properly.
+    options:
+      - { text: ふくさを開いて袋を出し、相手から字が読める向きにして、両手で渡す。, en: "Open the fukusa, take out the envelope, turn it so they can read it, and hand it over with both hands.", next: azukari }
+      - { text: たたんだふくさの上に袋をのせ、相手の向きに回して、両手で差し出す。, en: "Put the envelope on the folded fukusa, turn it to face them, and hold it out with both hands.", next: azukari }
+
+  azukari:
+    type: line
+    speaker: 受付の人
+    text: ありがとうございます。確かにお預かりいたします。こちらの芳名帳に、ご住所とお名前をお願いいたします。
+    source: authored
+    hints:
+      ja: 受付の人はご祝儀を受け取りました。この帳面に、住所と名前を書いてください、と言っています。
+      note: 「いたす」＝「する」の謙譲語。「お預かりする」＝人の物を、しばらく持っている（ていねい）。「芳名帳」＝来た人が名前を書く帳面。
+      en: Thank you very much. I'll take good care of it. Please write your address and name in the guest book here.
+    teach: { words: [確か, 預かる, 芳名帳], grammar: [g-tokubetsu-kenjougo] }
+    next: houmei
+
+  houmei:
+    type: line
+    style: document
+    text: ご芳名　　ご住所
+    source: authored
+    hints:
+      ja: 芳名帳の、名前と住所を書く所です。
+      note: 「ご芳名」＝「お名前」のとてもていねいな言い方。自分で書く時、返信はがきでは「ご芳」を消しましたが、芳名帳ではそのまま書きます。
+      en: "Name / Address"
+    teach: { words: [芳名] }
+    next: sign
+
+  sign:
+    type: line
+    text: 筆ペンを持つ手が、少し震えた。でも、どんなに緊張していても、名前だけはていねいに書こう。今住んでいる町の住所と、自分の名前を、ゆっくり書いた。それから、木曜日に書いたメッセージカードも渡した。
+    source: authored
+    hints:
+      ja: 緊張して手が震えましたが、ていねいに住所と名前を書きました。
+      note: 「震える」＝小さく、何度も動く。「〜だけは」＝ほかはともかく、これは。
+      en: My hand holding the brush pen trembles a little. But however nervous I am, I'll at least write my name neatly. Slowly, I write the address where I live now and my name. Then I hand over the message card I wrote on Thursday.
+    teach: { words: [筆ペン, 震える], grammar: [g-donna-ni-temo] }
+    next: seating
+
+  seating:
+    type: line
+    speaker: 受付の人
+    text: ありがとうございます。こちら、席次表でございます。挙式は十一時から、三階のチャペルで行われます。お時間になりましたら、係の者がご案内に参りますので、ロビーでお待ちください。
+    source: authored
+    hints:
+      ja: 席の表をもらいました。結婚式は十一時から三階です。時間になったら、ホテルの人が呼びに来ます。
+      note: 「席次表」＝だれがどの席に座るか書いた表。「挙式」＝結婚式をすること。「係の者」＝その仕事をする人。「参る」＝「来る」「行く」の謙譲語。
+      en: Thank you. Here is the seating chart. The ceremony begins at eleven in the chapel on the third floor. When it's time, a member of staff will come to show you the way, so please wait in the lobby.
+    teach: { words: [席次表, 挙式, 係, 案内], grammar: [g-tokubetsu-kenjougo] }
+    next: cloak_q
+
+  # Target: where the cloakroom is (クロークはどちらですか／どこですか…); asking to leave the coat (上着を預けたいんですが)
+  #   is just as natural and goes to the same reply.
+  cloak_q:
+    type: input
+    text: 上着は、どこかに預けたい。受付の人に聞いてみよう。
+    source: authored
+    hints:
+      ja: 「すみません、クロークはどちらですか」
+      note: 「クローク」＝コートや荷物を預ける所。「どちら」＝「どこ」のていねいな言い方。
+      en: I'd like to leave my jacket somewhere. I'll ask the receptionist.
+    accept:
+      - prefix: ['', すみません、, すみませんが、, 恐れ入りますが、, 上着を預けたいんですが、, 上着を預けたいのですが、]
+        core: [クロークはどちらですか, クロークはどちらでしょうか, クロークはどこですか, クロークどこですか, クロークはどこでしょうか, クロークはどこにありますか, クロークはありますか, クロークはございますか]
+      - prefix: ['', すみません、, すみませんが、, 恐れ入りますが、]
+        core: [上着を預けたいんですが, 上着を預けたいのですが, 上着を預けたいんですけど, 上着を預けたいんですけれど, 上着を預かっていただけますか, 上着を預かっていただけませんか, 上着を預かってもらえますか, 上着はどこに預ければいいですか, 上着はどこに預ければいいでしょうか, 上着をどこかに預けたいんですが, コートを預けたいんですが, コートを預けたいのですが, 上着を預けられる所はありますか, 上着を預ける所はどこですか, 上着を預ける所はどちらですか]
+    next: cloak
+
+  cloak:
+    type: line
+    speaker: 受付の人
+    text: クロークは、エレベーターの横でございます。お荷物も、お預かりできますので。
+    source: authored
+    hints:
+      ja: コートを預ける所は、エレベーターの横にあります。荷物も預けられます。
+      note: 「〜でございます」＝「〜です」のとてもていねいな言い方。「横」＝となり、そば。
+      en: The cloakroom is next to the lift. They can look after your bags as well.
+    next: chart
+
+  chart:
+    type: line
+    text: クロークに上着を預けて、ロビーで席次表を開いた。私の席は、親族のテーブルの、翔太くんの隣だ。
+    source: authored
+    hints:
+      ja: 上着を預けました。席の表を見ると、いとこの翔太くんの隣の席でした。
+      note: 「親族」＝親せき、家族。「隣」＝すぐ横。
+      en: I leave my jacket at the cloakroom and open the seating chart in the lobby. My seat is at the family table, next to Shota.
+    teach: { words: [親族] }
+    next: shota
+
+  shota:
+    type: line
+    speaker: shota
+    text: '{player}ちゃん、久しぶり。姉ちゃんさ、「今日は絶対泣かない」って言ってたくせに、朝から三回も泣きそうになってたらしいよ。'
+    source: authored
+    hints:
+      ja: 翔太くんは、美咲ちゃんが「泣かない」と言っていたのに、朝から何回も泣きそうだったと話しています。
+      note: 「絶対」＝必ず、どんなことがあっても。「〜くせに」＝〜なのに（少し責める、からかう気持ち）。「〜そうになる」＝もう少しで〜する。
+      en: Long time no see. My sister said "I'm absolutely not crying today", but apparently she's nearly cried three times since this morning.
+    teach: { words: [絶対] }
+    variants:
+      - when: { player: male }
+        text: '{player}くん、久しぶり。姉ちゃんさ、「今日は絶対泣かない」って言ってたくせに、朝から三回も泣きそうになってたらしいよ。'
+    next: close
+
+  close:
+    type: line
+    text: 十時五十分。ロビーの大きな窓から、春の光が入ってくる。係の人が、こちらに歩いてきた。もうすぐ、挙式が始まる。
+    source: authored
+    hints:
+      ja: もうすぐ十一時です。ホテルの人が呼びに来ました。結婚式が始まります。
+      note: 「光」＝明るいもの。「こちら」＝ここ、自分のいるほう。
+      en: Ten to eleven. Spring light pours in through the big lobby windows. A member of staff is walking our way. The ceremony is about to begin.
+    next: done
+
+  done:
+    type: end

@@ -1,0 +1,439 @@
+# Day 133, 夜, イタリアン「ルーチェ」 (station away slot `away: restaurant`; Sunday 11 April 2027). f-m only (story ruling
+#   11; C): ハルト's birthday dinner, a surprise (he only knew to keep the evening free), and his present. No target (f-m
+#   only, ruling 12); review g-te-ageru (his 作ってあげるよ on every present path) and g-o-suru (the staff's keigo).
+# Canon before today: day 24/25 (ルーチェ by the station; Christmas Eve: エビのトマトクリームパスタ and マルゲリータ,
+#   coats taken), day 121 (the booking: 四月十一日（日）十九時、二名; a surprise; 中村さん: write 毎日使ってほしい on a
+#   card; knife → the 五円玉 custom), day 125 (`haruto_gift` = knife 三徳包丁 | apron 紺のデニム | bento_box 曲げわっぱ,
+#   also players without the flag; wrapped with a navy ribbon), day 126 (ハルト: don't push yourself if tired from the
+#   trip; he knows about her 30-second message), day133-yota (the お守り for 陽太くん this morning), day133-back (the
+#   present out of the wardrobe; ルーチェ at 七時).
+# Flow: open → arrive → h_surprise → tell (choice, both fine) → h_moved → rsv_in (typed, 店員: 七時に二名で予約しています;
+#   はい、そうです branches to staff_time) → staff_ok (ご案内いたします, お預かりしましょうか) → bag (choice, both fine) →
+#   seat → order_call (choice; etiquette: shouting すみませーん across a quiet restaurant → order_again) → order →
+#   gift_give (choice, both fine) → h_open → gift_branch / gift_branch2 (haruto_gift: knife → knife_open → h_knife →
+#   coin; apron → h_apron; bento_box or unset → h_box) → card → h_thanks → reply (choice, both fine, partner +1) →
+#   wedding_talk → talk (choice, both fine) → close → done.
+# Speech: ハルト casual male; the staff 接客敬語; the player casual to him, polite to the staff.
+# Etiquette point: in a quiet restaurant people usually catch the staff's eye or raise a hand slightly rather than call
+#   out loudly from the table (in an izakaya or a family restaurant calling すみません is normal) (hedged).
+# Reads: haruto_gift (day 121 / day 125; unset → the bento box, as day 125's fallback). Flags set: none. Relationship
+#   partner +1 on reply.
+# New canon (docs/canon.md "Day 133 haruto birthday (f-m)"): see the canon line.
+id: day133-haruto-birthday
+title: 夜・ハルトの誕生日
+review: ai-checked
+profiles: [f-m]
+start: open
+readings:
+  七時: しちじ
+  二名: にめい
+  二人: ふたり
+  五円玉: ごえんだま
+  縁: えん
+  三徳包丁: さんとくぼうちょう
+  曲げわっぱ: まげわっぱ
+  弁当箱: べんとうばこ
+  刃物: はもの
+  窓際: まどぎわ
+  紺: こん
+  上着: うわぎ
+  今朝: けさ
+  陽太くん: ようたくん
+  美咲: みさき
+  見覚え: みおぼえ
+  一緒: いっしょ
+  角: かど
+  様: さま
+  夜風: よかぜ
+  すげえ: すげえ   # kuromoji splits すげ＋え, and え links to 得る (as in day126-haruto-hanami)
+senses:
+  縁: { id: 1177490, sense: 2 }       # 縁が切れる: "relationship; bond" (as in day125-gift-shop)
+  夜風: 1537090                       # "night wind; night breeze"
+  空ける: { id: 1202450, sense: 9 }   # 夜は空けておいて: "to leave (one's schedule) open"
+  ふり: { id: 1361130, sense: 3 }     # 聞かないふり: "pretence"
+  すげえ: { gloss: "amazing; wow (casual すごい)" }
+  曲げわっぱ: { gloss: "magewappa (a bento box of thin bent cedar or cypress)" }
+nodes:
+  open:
+    type: line
+    text: 七時少し前。駅で待ち合わせたハルトと、駅前の道を歩く。どこへ行くかは、まだ言っていない。
+    source: authored
+    hints:
+      ja: 七時の少し前に、駅でハルトと会いました。二人で歩いています。行く店のことは、まだ話していません。
+      note: 「待ち合わせる」＝時間と場所を決めて、会う。「〜かは」＝〜かということは。
+      en: A little before seven. I'm walking down the road by the station with Haruto, whom I met at the station. I still haven't told him where we're going.
+    teach: { words: [待ち合わせる] }
+    next: arrive
+
+  arrive:
+    type: line
+    text: 角を曲がると、見覚えのある看板が見えた。イタリアン「ルーチェ」。クリスマスイブに、二人で来た店だ。
+    source: authored
+    hints:
+      ja: 道を曲がると、知っている店の名前が見えました。クリスマスイブに、ハルトと一緒に食事をした店です。
+      note: 「見覚えがある」＝前に見たことがあって、覚えている。「看板」＝店の名前などを書いて、外に出しておく板。
+      en: Round the corner, a familiar sign came into view. The Italian place, Luce. The restaurant we came to together on Christmas Eve.
+    teach: { words: [見覚え, 看板] }
+    next: h_surprise
+
+  h_surprise:
+    type: line
+    speaker: partner
+    text: え、ルーチェ？ ……もしかして、予約してくれたの？
+    source: authored
+    hints:
+      ja: ハルトはびっくりしています。あなたが店を予約したのか、と聞いています。
+      note: 「もしかして」＝ひょっとして。そうかもしれないと思って聞く時の言葉。「予約」＝前もって、席などを取っておくこと。
+      en: Huh, Luce? ...Don't tell me you booked it?
+    teach: { words: [予約] }
+    next: tell
+
+  # Both fine (no slip).
+  tell:
+    type: choice
+    source: authored
+    hints:
+      ja: ハルトに、誕生日のお祝いだと伝えましょう。どちらでも大丈夫です。
+      note: 「お祝い」＝いいことを、一緒に喜ぶこと。「〜させて」＝「〜させてください」の親しい言い方。
+      en: Tell Haruto it's for his birthday.
+    options:
+      - text: うん。誕生日おめでとう！ 今日は、私にお祝いさせて。
+        en: Yep. Happy birthday! Let me celebrate you today.
+        next: h_moved
+      - text: 誕生日おめでとう。イブの時のお店、また二人で来たかったんだ。
+        en: Happy birthday. I wanted to come back to the Christmas Eve place with you.
+        next: h_moved
+
+  h_moved:
+    type: line
+    speaker: partner
+    text: まじか……。「夜は空けておいて」って言われたから、何かあるとは思ってたけど。……ありがとう。
+    source: authored
+    hints:
+      ja: ハルトは、とても驚いて、うれしそうです。夜の予定を空けておくように言われていたので、何かあると思っていました。
+      note: 「空ける」＝予定を入れないで、時間を作る。「まじか」＝「本当か」のくだけた言い方。
+      en: Seriously...? You told me to keep the evening free, so I figured something was up, but... thanks.
+    teach: { words: [空ける] }
+    next: rsv_in
+
+  # The booking at the door. Every natural statement of the booking goes on; はい、そうです (equally natural to
+  #   ご予約のお客様でしょうか) branches to staff_time, where the staff ask the time, then rejoins. A bare はい is in no list.
+  rsv_in:
+    type: input
+    speaker: 店員
+    text: いらっしゃいませ。ご予約のお客様でしょうか。
+    source: authored
+    hints:
+      ja: 店員さんが、予約しているか聞いています。「はい、七時に二名で予約しています」と答えましょう。
+      note: 「二名」＝二人（店などで使う、ていねいな数え方）。「予約しています」＝予約してある。
+      en: Good evening. Do you have a reservation?
+    accept:
+      - prefix: ['', はい、]
+        core:
+          - 七時に二名で予約しています
+          - 七時に二人で予約しています
+          - 七時から二名で予約しています
+          - 七時から二人で予約しています
+          - 七時に予約しています
+          - 七時から予約しています
+          - 二名で予約しています
+          - 二人で予約しています
+          - 予約しています
+          - 予約をしています
+          - 七時に予約をしています
+          - 予約してあります
+          - 七時に予約してあります
+          - 七時に二名で予約してあります
+          - 予約しました
+          - 七時に予約しました
+          - 七時に二名で予約しました
+          - 七時に予約した者です
+          - 予約した者です
+          - 七時に二名で予約している者です
+    next: staff_ok
+    branches:
+      - accept: [はい、そうです, そうです, はい、お願いします]
+        next: staff_time
+
+  staff_time:
+    type: line
+    speaker: 店員
+    text: かしこまりました。何時からのご予約でしょうか。……七時から、二名様ですね。
+    source: authored
+    hints:
+      ja: 店員さんが、予約の時間を聞いています。七時からの二人の予約だと、わかりました。
+      note: 「かしこまりました」＝「わかりました」のとてもていねいな言い方。「二名様」＝二人のお客さん（ていねいな言い方）。
+      en: Certainly. What time is your reservation for? ...Seven o'clock, for two. Thank you.
+    next: staff_ok
+
+  staff_ok:
+    type: line
+    speaker: 店員
+    text: '{player}様、お待ちしておりました。お席へご案内いたします。上着とお荷物、お預かりしましょうか。'
+    source: authored
+    hints:
+      ja: 店員さんが、席まで連れて行きます。上着と荷物を、店で持っていましょうかと聞いています。
+      note: 「ご案内いたします」＝「案内します」の謙譲語（ご＋漢語＋いたす）。「お預かりしましょうか」＝「預かりましょうか」のていねいな申し出（お＋ます形＋する）。
+      en: We've been expecting you. I'll show you to your table. May I take your jackets and bags?
+    teach: { words: [案内, 預かる], grammar: [g-o-suru] }
+    next: bag
+
+  # Both fine (no slip): the present is in her paper bag, so she keeps it with her.
+  bag:
+    type: choice
+    text: 紙袋の中には、ハルトのプレゼントが入っている。
+    source: authored
+    hints:
+      ja: プレゼントの入った袋は、自分で持っていたいです。店員さんに、そう伝えましょう。どちらでも大丈夫です。
+      note: 「紙袋」＝紙で作った袋。「自分で持つ」＝人にたのまないで、持つ。
+      en: Haruto's present is in my paper bag.
+    teach: { words: [紙袋] }
+    options:
+      - text: 上着だけ、お願いします。この紙袋は、自分で持ちます。
+        en: Just the jacket, please. I'll keep this paper bag with me.
+        next: seat
+      - text: すみません、この紙袋だけ、席に持って行ってもいいですか。
+        en: Sorry, may I take just this paper bag to the table?
+        next: seat
+
+  seat:
+    type: line
+    text: 窓際の席に座った。ハルトは紙袋をちらっと見たけど、何も聞かないふりをしてくれている。
+    source: authored
+    hints:
+      ja: 窓の近くの席に座りました。ハルトは袋を少し見ましたが、気がつかないようにしてくれています。
+      note: 「窓際」＝窓のすぐ近く。「ふりをする」＝本当はそうではないのに、そう見えるようにする。
+      en: We sat at a table by the window. Haruto glanced at the paper bag, but he's kindly pretending not to have noticed.
+    teach: { words: [窓際, ふり] }
+    next: order_call
+
+  # Option 3 is the etiquette slip (calling out loudly across a quiet restaurant) → order_again offers the other two.
+  order_call:
+    type: choice
+    text: 注文が決まった。店員さんを呼ぼう。
+    source: authored
+    hints:
+      ja: 静かなレストランです。店員さんを、どうやって呼びましょうか。
+      note: 「注文」＝店で、食べたい物をたのむこと。「呼ぶ」＝声や手で、人に来てもらう。
+      en: We've decided what to order. Let me call the waiter over.
+    teach: { words: [注文] }
+    options:
+      - text: 店員さんと目が合うのを待って、小さく手を上げる。
+        en: Wait to catch the waiter's eye and raise a hand slightly.
+        next: order
+      - text: 店員さんが近くを通った時に、「すみません」と声をかける。
+        en: Say "Excuse me" when the waiter passes nearby.
+        next: order
+      - text: 席から大きな声で、「すみませーん！」と呼ぶ。
+        en: Call out "Excuse me!" from the table.
+        next: order_again
+        etiquette:
+          ja: 静かなレストランでは、席から大きな声で呼ぶより、店員さんと目を合わせたり、小さく手を上げたりすることが多いです。近くに来た時に「すみません」と言えば十分です（居酒屋やファミレスでは、声をかけて呼ぶのもふつうです）。
+          en: In a quiet restaurant people usually catch the waiter's eye or raise a hand slightly rather than call out loudly from their table; a quiet "excuse me" when they come near is enough. (In an izakaya or a family restaurant, calling out is perfectly normal.)
+
+  order_again:
+    type: choice
+    text: まわりのお客さんが、少しこちらを見た。ここは、静かに呼ぼう。
+    source: authored
+    hints:
+      ja: 大きな声だったので、ほかのお客さんが見ました。静かな方法で、店員さんを呼びましょう。
+      note: 「まわり」＝近くの所や人。「静かに」＝大きな音を出さないで。
+      en: The other diners glanced our way. I'll call the waiter quietly here.
+    options:
+      - text: 店員さんと目が合うのを待って、小さく手を上げる。
+        en: Wait to catch the waiter's eye and raise a hand slightly.
+        next: order
+      - text: 店員さんが近くを通った時に、「すみません」と声をかける。
+        en: Say "Excuse me" when the waiter passes nearby.
+        next: order
+
+  order:
+    type: line
+    text: 頼んだのは、イブの時と同じ、エビのトマトクリームパスタとマルゲリータ。ハルトは「やっぱり、これだよな」と、うれしそうに笑った。
+    source: authored
+    hints:
+      ja: クリスマスイブと同じ料理を注文しました。ハルトはうれしそうです。
+      note: 「頼む」＝ここでは、注文する。「同じ」＝違わない。「やっぱり」＝思ったとおり。
+      en: We ordered the same as on Christmas Eve, the prawn tomato-cream pasta and a margherita. "This is the one, isn't it," Haruto said with a happy grin.
+    next: gift_give
+
+  # Both fine (no slip).
+  gift_give:
+    type: choice
+    text: 食事が終わって、コーヒーが来た。今だ。紙袋から、紺のリボンの箱を出した。
+    source: authored
+    hints:
+      ja: 食べ終わりました。プレゼントを渡す時です。どちらでも大丈夫です。
+      note: 「リボン」＝プレゼントなどに結ぶ、きれいな細い布。「箱」＝物を入れる入れ物。
+      en: The meal was over and the coffee came. Now's the moment. I took the box with the navy ribbon out of the paper bag.
+    teach: { words: [リボン] }
+    options:
+      - text: ハルト、誕生日おめでとう。これ、プレゼント。
+        en: Haruto, happy birthday. This is your present.
+        next: h_open
+      - text: 毎日使ってほしくて、選んだんだ。開けてみて。
+        en: I chose it because I want you to use it every day. Open it.
+        next: h_open
+
+  h_open:
+    type: line
+    speaker: partner
+    text: え、俺に？ ……開けていい？
+    source: authored
+    hints:
+      ja: ハルトは、プレゼントを開けてもいいか聞いています。
+      note: 「開けていい？」＝「開けてもいいですか」の親しい言い方。
+      en: For me? ...Can I open it?
+    next: gift_branch
+
+  gift_branch:
+    type: branch
+    if: { flag: haruto_gift, equals: knife }
+    then: knife_open
+    else: gift_branch2
+
+  gift_branch2:
+    type: branch
+    if: { flag: haruto_gift, equals: apron }
+    then: h_apron
+    else: h_box
+
+  knife_open:
+    type: line
+    text: リボンをほどくと、ステンレスの三徳包丁が出てきた。ハルトは、しばらく黙って刃を見ていた。
+    source: authored
+    hints:
+      ja: リボンを取ると、料理に使う包丁が出てきました。ハルトは、何も言わないで、包丁を見ています。
+      note: 「ほどく」＝結んであるものを、はなす。「刃」＝包丁などの、切る所。「黙る」＝何も言わない。
+      en: When he undid the ribbon, out came a stainless-steel santoku knife. For a while Haruto looked at the blade without a word.
+    teach: { words: [ほどく, 黙る] }
+    next: h_knife
+
+  h_knife:
+    type: line
+    speaker: partner
+    text: すげえ、いい包丁……。でも、刃物って、縁が切れるって言うだろ。だから、ほら。
+    source: authored
+    hints:
+      ja: ハルトはとても喜んでいます。でも、包丁などをもらうと、人との関係が切れると言う人もいるので、何かをします。
+      note: 「刃物」＝包丁やナイフなど、切る道具。「縁が切れる」＝人とのつながりがなくなる。
+      en: Wow, what a knife... But they say blades cut ties, right? So, here.
+    teach: { words: [包丁, 刃物, 縁] }
+    next: coin
+
+  coin:
+    type: line
+    text: ハルトは財布から五円玉を出して、私の手にのせた。「これで、俺が買ったことにしよう。ご縁がありますように。……この包丁で、今度うまいもの作ってあげるよ」
+    source: authored
+    hints:
+      ja: ハルトは、五円をあなたにくれました。お金をはらって買ったことにすれば、縁は切れません。そして、この包丁で料理をすると言っています。
+      note: 「五円玉」＝五円のお金。「ご縁」と同じ音なので、縁起がいい。「作ってあげる」＝あなたのために作る（〜てあげる）。
+      en: "Haruto took a five-yen coin from his wallet and put it in my hand. \"There, now I bought it. Here's to our bond. ...I'll make you something good with this knife soon.\""
+    teach: { words: [五円玉], grammar: [g-te-ageru] }
+    next: card
+
+  h_apron:
+    type: line
+    speaker: partner
+    text: おお、紺のデニムのエプロン！ ポケットもでかいし、かっこいいな。……今度これして、何か作ってあげるよ。
+    source: authored
+    hints:
+      ja: プレゼントは、紺色のエプロンでした。ハルトは気に入りました。これを着て、あなたのために料理をすると言っています。
+      note: 「エプロン」＝料理などの時に、服の前につける布。「作ってあげる」＝あなたのために作る（〜てあげる）。
+      en: Whoa, a navy denim apron! Big pockets too, looks great. ...I'll put it on and cook you something soon.
+    teach: { words: [エプロン], grammar: [g-te-ageru] }
+    next: card
+
+  h_box:
+    type: line
+    speaker: partner
+    text: これ、曲げわっぱの弁当箱じゃん！ 木のいいにおいがする……。今度これに、弁当作ってあげるよ。次の花見もな。
+    source: authored
+    hints:
+      ja: プレゼントは、木で作ったお弁当箱でした。ハルトは、これにお弁当を作ってくれると言っています。
+      note: 「弁当箱」＝お弁当を入れる箱。「作ってあげる」＝あなたのために作る（〜てあげる）。
+      en: This is a magewappa bento box! It smells lovely, the wood... I'll make you a bento in it soon. For the next picnic too.
+    teach: { words: [弁当箱, 曲げわっぱ], grammar: [g-te-ageru] }
+    next: card
+
+  card:
+    type: line
+    text: 箱の中には、小さなカードも入れておいた。「毎日使ってね」。ハルトは、カードを何回も読んでいた。
+    source: authored
+    hints:
+      ja: プレゼントの中に、短いメッセージのカードを入れました。ハルトは、それを何度も読みました。
+      note: 「カード」＝短い手紙を書く、小さな紙。「何回も」＝たくさんの回数。
+      en: "I had put a little card in the box too: \"Use it every day.\" Haruto read it over and over."
+    teach: { words: [カード] }
+    next: h_thanks
+
+  h_thanks:
+    type: line
+    speaker: partner
+    text: ……ありがとう。大事に使う。今までで、いちばんうれしい誕生日かもしれない。
+    source: authored
+    hints:
+      ja: ハルトは、プレゼントを大切に使うと言いました。今までの誕生日の中で、いちばんうれしいそうです。
+      note: 「大事に」＝大切に。「今までで」＝前から今までの中で。
+      en: ...Thank you. I'll take good care of it. This might be the happiest birthday I've ever had.
+    teach: { words: [大事] }
+    next: reply
+
+  # Both fine (no slip); partner +1 on either.
+  reply:
+    type: choice
+    source: authored
+    hints:
+      ja: ハルトに答えましょう。どちらでも大丈夫です。
+      note: 「喜んでくれて」＝相手がうれしく思ってくれて。「来年」＝次の年。
+      en: Answer Haruto.
+    options:
+      - text: よかった。喜んでくれて、私もうれしい。
+        en: I'm so glad. Seeing you happy makes me happy too.
+        next: wedding_talk
+        effects: { relationships: { partner: 1 } }
+      - text: 来年の誕生日も、一緒にお祝いさせてね。
+        en: Let me celebrate your birthday with you next year too.
+        next: wedding_talk
+        effects: { relationships: { partner: 1 } }
+
+  wedding_talk:
+    type: line
+    speaker: partner
+    text: そういえば、結婚式、どうだった？ 三十秒のあいさつ、ちゃんと言えた？
+    source: authored
+    hints:
+      ja: ハルトは、昨日の結婚式と、あなたの短いあいさつのことを聞いています。
+      note: 「そういえば」＝話を変える時や、思い出した時の言葉。「ちゃんと」＝しっかりと、問題なく。
+      en: By the way, how was the wedding? Did your thirty-second speech go okay?
+    next: talk
+
+  # Both fine (no slip).
+  talk:
+    type: choice
+    source: authored
+    hints:
+      ja: 結婚式やあいさつのこと、今朝のことを話しましょう。どちらでも大丈夫です。
+      note: 「緊張する」＝心配で、体や心がかたくなる。「渡せた」＝渡すことができた。
+      en: Tell him about the wedding.
+    options:
+      - text: すごく緊張したけど、最後まで言えたよ。美咲ちゃんも、喜んでくれた。
+        en: I was so nervous, but I got through to the end. Misaki was really pleased.
+        next: close
+      - text: うん、なんとか。それに今朝、陽太くんにお守りも渡せたよ。すごく喜んでくれた。
+        en: Yeah, just about. And this morning I managed to give Yota his charm. He was thrilled.
+        next: close
+
+  close:
+    type: line
+    text: 「がんばったな」とハルトが笑った。店を出ると、春の夜風が少し暖かい。紙袋を大事そうに持つハルトと、ゆっくり駅まで歩いた。
+    source: authored
+    hints:
+      ja: ハルトが、あなたをほめました。店を出ると、夜の風は暖かかったです。プレゼントを持ったハルトと、駅まで歩きました。
+      note: 「夜風」＝夜にふく風。「大事そうに」＝大切にしているように見える様子で。
+      en: "\"You did great,\" Haruto said with a smile. Outside, the spring night breeze was a little warm. I walked slowly to the station with Haruto, who held the paper bag as if it were precious."
+    teach: { words: [夜風] }
+    next: done
+
+  done:
+    type: end
