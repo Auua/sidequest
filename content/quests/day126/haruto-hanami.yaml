@@ -1,0 +1,416 @@
+# Day 126, 昼, 中央公園 (station away slot `away: park`; Sunday 4 April 2027, sunny and windy after the storm, 花吹雪).
+#   f-m only (story ruling 10; C): ハルト's 花見 at last, a day late because of the storm — his remade お弁当 (per
+#   `bento_request`, with a fallback), the petals blowing, a quiet talk about next weekend's wedding and her 30-second
+#   message, and his birthday (she gives nothing yet: the present is for the 11th). No target (f-m only, ruling 11).
+# Canon before today: day118-cafe (their 花見 Sat 3 Apr, Sun 4 if rain; `bento_request` = tamagoyaki | karaage | onigiri;
+#   his birthday Sun 11 Apr, the day after the wedding), day119-speech-ask (her 30-second message as いとこ代表; first
+#   line in her 手帳: 「美咲ちゃん、拓也さん、ご結婚おめでとうございます」), day 120 (忌み言葉: 切れる・別れる…), day 109
+#   (the park rules: rubbish home; no bins during the 花見 season), day121-haruto-birthday-plan (ルーチェ booked for Sun
+#   11 Apr 十九時, a surprise; ハルト only knows to keep the evening free), day125-gift-shop (花見 moved to today, 十一時
+#   at いつもの改札; he remade the bento this morning; yesterday's flour-covered kitchen photo), news day 126 (花吹雪).
+# Flow: open → fubuki → h_wow → react (choice, both fine) → sheet → h_bento → b_tama / b_kara / b_oni (bento_request)
+#   → bento_tama | bento_kara | bento_oni | bento_all (unset) → h_practice → eat (choice, both fine; partner +1) →
+#   h_wedding → tell → h_speech → speech (choice, both fine) → h_cheer → practice → h_birthday → bday (choice, both fine;
+#   partner +1) → h_shy → pack (choice; etiquette: leaving their rubbish bag with the pile someone left at the entrance →
+#   pack_slip → pack_again) → close → done.
+# Grammar: none taught (f-m only).
+# Speech: ハルト casual male (〜な, 〜だろ, すげえ, 〜わ); the player casual.
+# Etiquette point: during 花見 many parks put out no bins and ask people to take all rubbish home; adding your bag to a
+#   pile others have left still counts as leaving rubbish (hedged).
+# Reads: bento_request (tamagoyaki | karaage | onigiri; unset → a bit of everything). Flags set: none.
+# Relationships: partner +1 (eat), +1 (bday).
+# New canon (docs/canon.md "Day 126 haruto hanami (f-m)"): they met at 十一時 at いつもの改札 and walked to 中央公園;
+#   花吹雪 in the wind, petals carpeting the ground, still plenty of blossom left. A sheet under a big tree, the corners
+#   weighed down with shoes and bags. The bento (remade this morning, his third try): tamagoyaki → sweet rolled omelette,
+#   one piece a little burnt at the edge | karaage → packed tight, still warm | onigiri → six triangles, each wrapped a
+#   little differently | unset → a little of everything. She told him about her 30-second message at the reception;
+#   she worries her voice will shake, or that some words are taboo (not tracked); he says speak slowly and it will get
+#   across; she read the first line under the tree and he clapped quietly. The 11th: he told her not to push herself if
+#   she's tired from the trip; she said the evening is kept free | it's a secret (not tracked). Someone had left rubbish
+#   bags piled by the entrance; they took theirs home. Packed up just after 三時 as the wind turned cold; on the way to the
+#   station he picked a petal out of her hair: 来週、気をつけて行ってこいよ.
+id: day126-haruto-hanami
+title: 昼・花吹雪の花見
+review: ai-checked
+# validate warnings kept: ハルト (name), 中央公園／三回目／三十秒／一行目 (merged for their readings; not taught), すげえ
+#   (merged; authored gloss), 作れる (potential of 作る; hint text). Furigana right (export).
+profiles: [f-m]
+start: open
+readings:
+  十一時: じゅういちじ
+  改札: かいさつ
+  中央公園: ちゅうおうこうえん
+  四隅: よすみ
+  卵焼き: たまごやき
+  唐揚げ: からあげ
+  三角: さんかく
+  六つ: むっつ
+  三回目: さんかいめ
+  三十秒: さんじゅうびょう
+  披露宴: ひろうえん
+  代表: だいひょう
+  美咲: みさき
+  拓也: たくや
+  十一日: じゅういちにち
+  一行目: いちぎょうめ
+  一行: いちぎょう
+  三時: さんじ
+  手帳: てちょう
+  花びら: はなびら
+  花吹雪: はなふぶき
+  一枚: いちまい
+  髪: かみ
+  すげえ: すげえ   # kuromoji splits すげ＋え, and え links to 得る
+  少しずつ: すこしずつ
+
+  下: した   # 木の下, 桜の下
+  端: はし
+  粉: こな
+senses:
+  すげえ: { gloss: "wow, amazing (casual すごい)" }
+  うそ: { id: 1172400, sense: 1 }       # 嵐がうそのように: "lie; falsehood"
+  端: { id: 1581610, sense: 1 }         # はし: "end; tip"
+  粉: { id: 1504770, sense: 1 }         # こな: "flour"
+  勝手: { id: 1346190, sense: 1 }       # 勝手に置いていく: "one's own way; selfishness"
+nodes:
+  open:
+    type: line
+    text: 十一時、いつもの改札でハルトと会って、中央公園まで歩いた。昨日の嵐がうそのように、空は青く晴れている。
+    source: authored
+    hints:
+      ja: いつもの駅の改札でハルトと会い、公園に行きました。昨日はひどい天気でしたが、今日はとてもいい天気です。
+      note: 「〜がうそのように」＝〜があったとは思えないほど。「晴れる」＝雲がなくなって、いい天気になる。
+      en: At eleven I meet Haruto at the usual ticket gates and we walk to Central Park. As if yesterday's storm had never happened, the sky is clear and blue.
+    teach: { words: [うそ] }
+    next: fubuki
+
+  fubuki:
+    type: line
+    text: 公園に入ったとたん、強い風が吹いて、桜の花びらがいっせいに舞い上がった。花吹雪だ。足元は、ピンクのじゅうたんのようだ。
+    source: authored
+    hints:
+      ja: 公園に入ると、すぐに風が吹いて、たくさんの花びらが空に上がりました。下には、花びらがいっぱい落ちています。
+      note: 「〜たとたん」＝〜したら、すぐに。「いっせいに」＝みんな同時に。「舞い上がる」＝ひらひらと、空に上がる。「足元」＝足の下のあたり。
+      en: The moment we enter the park, a strong gust blows and the petals all fly up at once. A blizzard of blossom. Underfoot, it's like a pink carpet.
+    teach: { words: [いっせいに, 舞い上がる, 足元, じゅうたん] }
+    next: h_wow
+
+  h_wow:
+    type: line
+    speaker: partner
+    text: すげえ……。昨日の嵐で全部散ったかと思ったけど、まだけっこう残ってるな。
+    source: authored
+    hints:
+      ja: ハルトはおどろいています。嵐で花が全部落ちたと思ったけれど、まだたくさん残っています。
+      note: 「すげえ」＝「すごい」の、くだけた男性の言い方。「散る」＝花びらが落ちる。「残る」＝なくならないで、まだある。
+      en: Wow... I thought yesterday's storm would've stripped them bare, but there's still loads left.
+    next: react
+
+  # Both fine (not tracked).
+  react:
+    type: choice
+    text: 花びらが、ハルトの肩にも落ちてくる。
+    source: authored
+    hints:
+      ja: ハルトに答えましょう。どちらでもいいです。
+      note: 「肩」＝首と腕の間の、体の部分。
+      en: Petals are landing on Haruto's shoulders too.
+    options:
+      - text: 散る時の桜も、きれいだね。
+        en: The blossom's pretty even when it's falling.
+        next: sheet
+      - text: 昨日じゃなくて、今日でよかったね。
+        en: Good thing it was today and not yesterday.
+        next: sheet
+
+  sheet:
+    type: line
+    text: 大きな桜の下に、シートを広げた。風でめくれないように、ハルトが四隅に靴やかばんを置いていく。
+    source: authored
+    hints:
+      ja: 大きな桜の下に、シートを広げました。風でシートが上がらないように、ハルトが四つの角に、物を置きます。
+      note: 「めくれる」＝はしが上がって、うらが見える。「四隅」＝四つの角。
+      en: We spread the sheet under a big cherry tree. So the wind won't flip it up, Haruto puts shoes and bags on the four corners.
+    teach: { words: [めくれる, 四隅] }
+    next: h_bento
+
+  h_bento:
+    type: line
+    speaker: partner
+    text: さて……今朝、作り直した弁当です。どうぞ。
+    source: authored
+    hints:
+      ja: ハルトは、今朝もう一度作ったお弁当を出しました。
+      note: 「作り直す」＝もう一度、新しく作る。「さて」＝次のことを始める時の言葉。
+      en: Right... here's the lunch I remade this morning. Go ahead.
+    next: b_tama
+
+  # bento_request from day 118; unset → bento_all.
+  b_tama:
+    type: branch
+    if: { flag: bento_request, equals: tamagoyaki }
+    then: bento_tama
+    else: b_kara
+
+  b_kara:
+    type: branch
+    if: { flag: bento_request, equals: karaage }
+    then: bento_kara
+    else: b_oni
+
+  b_oni:
+    type: branch
+    if: { flag: bento_request, equals: onigiri }
+    then: bento_oni
+    else: bento_all
+
+  bento_tama:
+    type: line
+    text: ふたを開けると、黄色い卵焼きが、真ん中にきれいに並んでいた。一つだけ、端が少し焦げている。
+    source: authored
+    hints:
+      ja: お弁当の真ん中に、卵焼きがきれいに入っています。一つは、はしが少し黒くなっています。
+      note: 「端」＝物のいちばん外の部分。「焦げる」＝焼きすぎて、黒くなる。
+      en: When I lift the lid, yellow rolled omelette is neatly lined up in the middle. Just one piece is a little burnt at the edge.
+    teach: { words: [端, 焦げる] }
+    next: h_practice
+
+  bento_kara:
+    type: line
+    text: ふたを開けると、唐揚げがぎっしり詰まっていた。手に持つと、まだ少し温かい。
+    source: authored
+    hints:
+      ja: お弁当には、唐揚げがたくさん入っています。まだ少し温かいです。
+      note: 「ぎっしり」＝すき間がないほど、いっぱいに。「詰まる」＝中に、いっぱいに入る。
+      en: When I lift the lid, it's packed tight with fried chicken. It's still a little warm in my hands.
+    teach: { words: [ぎっしり, 詰まる] }
+    next: h_practice
+
+  bento_oni:
+    type: line
+    text: ふたを開けると、三角のおにぎりが六つ。のりの巻き方が、一つずつ少しずつ違う。
+    source: authored
+    hints:
+      ja: お弁当に、三角の形のおにぎりが六つ入っています。のりのつけ方が、それぞれ少し違います。
+      note: 「三角」＝角が三つある形。「巻く」＝まわりを包むように、ぐるりとつける。
+      en: When I lift the lid, there are six triangular rice balls. The way the nori is wrapped is a little different on each one.
+    teach: { words: [三角, 巻く] }
+    next: h_practice
+
+  bento_all:
+    type: line
+    text: ふたを開けると、卵焼きと唐揚げとおにぎりが、少しずつ全部入っていた。色もきれいだ。
+    source: authored
+    hints:
+      ja: お弁当には、卵焼き、唐揚げ、おにぎりが入っています。見た目もきれいです。
+      note: 「少しずつ」＝それぞれ、少しの量で。「色」＝赤、黄色などの見え方。
+      en: When I lift the lid, there's a little of everything — rolled omelette, fried chicken, rice balls. The colours look lovely too.
+    teach: { words: [少しずつ] }
+    next: h_practice
+
+  h_practice:
+    type: line
+    speaker: partner
+    text: 練習三回目で、やっとこれ。昨日は、台所が粉だらけになってさ。
+    source: authored
+    hints:
+      ja: ハルトは三回練習して、やっと上手に作れました。昨日は、台所が粉でいっぱいになりました。
+      note: 「〜回目」＝何回目かを数える言い方。「粉」＝小さな、さらさらしたつぶ。小麦粉など。「〜だらけ」＝〜がたくさんついている。
+      en: Third practice run, and this is finally it. Yesterday the kitchen ended up covered in flour.
+    teach: { words: [粉] }
+    next: eat
+
+  # Both fine; partner +1 on either.
+  eat:
+    type: choice
+    text: 一口食べて、思わず笑顔になった。
+    source: authored
+    hints:
+      ja: 食べてみて、おいしくて笑いました。ハルトに感想を言いましょう。どちらでもいいです。
+      note: 「思わず」＝考える前に、自然に。「笑顔」＝笑っている顔。
+      en: One bite, and I can't help smiling.
+    options:
+      - text: おいしい！ 練習したかいがあったね。
+        en: Delicious! All that practice paid off.
+        next: h_wedding
+        effects: { relationships: { partner: 1 } }
+      - text: すごい。お店のお弁当みたい。
+        en: Wow. It's like a shop-bought bento.
+        next: h_wedding
+        effects: { relationships: { partner: 1 } }
+
+  h_wedding:
+    type: line
+    speaker: partner
+    text: だろ？ ……なんてな。そう言ってもらえると、作ったかいがあるわ。そういえば、来週だよな、結婚式。準備、進んでる？
+    source: authored
+    hints:
+      ja: ハルトは、ほめられてうれしいです。それから、来週の結婚式の準備のことを聞いています。
+      note: 「かいがある」＝したことに、いい結果がある。「なんてな」＝今のは冗談だよ、という言い方。「進む」＝前に行く。ここでは、準備ができてくる。
+      en: Told you. ...Just kidding. Hearing that makes it worth it. By the way, the wedding's next week, right? How are the preparations going?
+    next: tell
+
+  tell:
+    type: line
+    text: 披露宴で、いとこ代表として、三十秒だけ話すことになったと話した。まだ、最初の一行しか決まっていない。
+    source: authored
+    hints:
+      ja: 結婚式のあとの食事会で、いとこを代表して、短いあいさつをすることになりました。でも、まだ最初の文しかできていません。
+      note: 「代表」＝みんなの代わりに、一人がすること。「〜しか〜ない」＝それだけで、ほかにはない。
+      en: I tell him I'm going to say a few words at the reception — just thirty seconds — on behalf of the cousins. So far I've only got the first line.
+    teach: { words: [代表] }
+    next: h_speech
+
+  h_speech:
+    type: line
+    speaker: partner
+    text: へえ、すごいじゃん。三十秒か。……でも、人の前で話すと、緊張するタイプだもんな。
+    source: authored
+    hints:
+      ja: ハルトは、すごいと言いました。でも、あなたが人の前で話すと、緊張することを知っています。
+      note: 「〜じゃん」＝「〜じゃないか」のくだけた言い方。「緊張」＝心配で、体や心がかたくなること。「〜もんな」＝〜だからね（理由）。
+      en: Hey, that's great. Thirty seconds, huh. ...Though you're the type who gets nervous speaking in front of people.
+    teach: { words: [緊張] }
+    next: speech
+
+  # Both fine (not tracked).
+  speech:
+    type: choice
+    text: 三月の送別会でも、声が震えた。
+    source: authored
+    hints:
+      ja: 前のスピーチでも、緊張しました。ハルトに、心配なことを話しましょう。どちらでもいいです。
+      note: 「送別会」＝どこかへ行く人のための会。「震える」＝小さく、何度もゆれる。
+      en: At the farewell party in March my voice shook, too.
+    options:
+      - text: うん。声が震えそうで、心配。
+        en: Yeah. I'm worried my voice will shake.
+        next: h_cheer
+      - text: 「切れる」とか「別れる」とか、使っちゃいけない言葉もあるんだって。
+        en: Apparently there are words you mustn't use, like "cut" or "part".
+        next: h_cheer
+
+  h_cheer:
+    type: line
+    speaker: partner
+    text: 大丈夫。ゆっくり話せば、ちゃんと伝わるって。……なんなら、ここで練習してみる？
+    source: authored
+    hints:
+      ja: ハルトは、ゆっくり話せば大丈夫だと言っています。今ここで練習してみるか、聞いています。
+      note: 「伝わる」＝気持ちや言葉が、相手にとどく。「なんなら」＝もしよければ。
+      en: You'll be fine. If you speak slowly, it'll get across, honest. ...Want to practise here, if you like?
+    next: practice
+
+  practice:
+    type: line
+    text: 桜の下で、小さな声で、手帳の一行目を読んでみた。「美咲ちゃん、拓也さん、ご結婚おめでとうございます」。ハルトは、黙って拍手してくれた。
+    source: authored
+    hints:
+      ja: 手帳に書いた最初の文を、小さい声で読みました。ハルトは、何も言わないで、手をたたいてくれました。
+      note: 「黙る」＝何も言わない。「拍手」＝手をたたいて、ほめたり、お祝いしたりすること。
+      en: Under the cherry tree, in a small voice, I read out the first line in my notebook. "Misaki, Takuya-san, congratulations on your marriage." Haruto claps quietly, without a word.
+    teach: { words: [黙る, 拍手] }
+    next: h_birthday
+
+  h_birthday:
+    type: line
+    speaker: partner
+    text: で、十一日のことだけど……。帰ってきたばっかで疲れてたら、ほんとに無理しなくていいからな。
+    source: authored
+    hints:
+      ja: ハルトの誕生日は十一日です。結婚式から帰ってすぐで疲れていたら、無理をしないでいい、と言っています。
+      note: 「〜たばっか」＝「〜たばかり」のくだけた言い方。「無理する」＝できないことを、がんばってする。
+      en: And about the 11th... If you're tired, having only just got back, you really don't have to push yourself.
+    next: bday
+
+  # Both fine; partner +1 on either. The ルーチェ booking (day 121) stays a surprise.
+  bday:
+    type: choice
+    text: プレゼントは、クローゼットの奥に隠してある。
+    source: authored
+    hints:
+      ja: プレゼントのことは、まだ言いません。ハルトに答えましょう。どちらでもいいです。
+      note: 「隠す」＝人に見えないようにする。「奥」＝中のほう。
+      en: The present is hidden at the back of the wardrobe.
+    options:
+      - text: 大丈夫。夜は、ちゃんと空けてあるから。
+        en: It's fine. I've kept the evening free.
+        next: h_shy
+        effects: { relationships: { partner: 1 } }
+      - text: 内緒。楽しみにしてて。
+        en: It's a secret. Look forward to it.
+        next: h_shy
+        effects: { relationships: { partner: 1 } }
+
+  h_shy:
+    type: line
+    speaker: partner
+    text: ……おう。じゃあ、楽しみにしとく。
+    source: authored
+    hints:
+      ja: ハルトは、少しはずかしそうに、楽しみにしていると言いました。
+      note: 「おう」＝男性の、くだけた「うん」。「しとく」＝「しておく」の話し言葉。
+      en: ...Yeah. I'll look forward to it, then.
+    next: pack
+
+  # Option 3 is the etiquette slip (its en is literal) → pack_slip → pack_again.
+  pack:
+    type: choice
+    text: 三時すぎ、風が冷たくなってきた。片づけよう。公園の入り口には、だれかが置いていったゴミ袋が、山になっていた。
+    source: authored
+    hints:
+      ja: 風が冷たくなったので、帰る準備をします。ゴミをどうするか選びましょう。
+      note: 「片づける」＝使った物を、元の所に戻す。「山になる」＝たくさん重なって、高くなる。
+      en: Just after three, the wind is turning cold. Time to pack up. By the park entrance, someone has left a pile of rubbish bags.
+    teach: { words: [片づける] }
+    options:
+      - text: ゴミを袋にまとめて、家に持って帰る。
+        en: Bag up our rubbish and take it home.
+        next: close
+      - text: 紙皿とコップを小さくたたんで、かばんに入れる。
+        en: Fold the paper plates and cups small and put them in my bag.
+        next: close
+      - text: 入り口にゴミ袋が置いてあるから、そこに一緒に置いていく。
+        en: There are rubbish bags by the entrance, so leave ours there with them.
+        next: pack_slip
+        etiquette:
+          ja: 花見の季節、ゴミ箱を置かないで、ゴミを全部持ち帰るように頼む公園は多いです。ほかの人が置いていったゴミの横でも、置いていけば、ゴミを捨てていくのと同じだと思われるでしょう。
+          en: In cherry-blossom season many parks put out no bins and ask people to take all their rubbish home. Leaving yours beside a pile someone else left still counts as leaving rubbish behind.
+
+  pack_slip:
+    type: line
+    speaker: partner
+    text: いや、それはまずいだろ。入り口の看板に「ゴミは必ず持ち帰ってください」って書いてあったし。あれ、だれかが勝手に置いていったやつだよ。
+    source: authored
+    hints:
+      ja: ハルトは、だめだと言いました。公園の入り口の看板に、ゴミは家に持って帰ると書いてありました。あのゴミは、だれかがルールを守らないで置いていった物です。
+      note: 「まずい」＝よくない。「看板」＝お知らせが書いてある板。「必ず」＝いつも、きっと。「勝手に」＝ルールを考えないで、自分の思うように。
+      en: Nah, that's not on. The sign at the entrance said "Please take all rubbish home." Someone just dumped those there.
+    teach: { words: [看板, 必ず, 勝手] }
+    next: pack_again
+
+  pack_again:
+    type: choice
+    text: そうだった。ルールを決めたのは、公園だ。ほかの人じゃない。
+    source: authored
+    hints:
+      ja: ゴミは持って帰るルールでした。あやまって、ゴミを持って帰りましょう。
+      note: 「ルール」＝みんなが守る決まり。
+      en: Right. It's the park that makes the rules, not other people.
+    options:
+      - { text: ごめん。ちゃんと持って帰ろう。, en: "Sorry. Let's take it home properly.", next: close }
+      - { text: そうだね。私のかばんに入れるね。, en: "You're right. I'll put it in my bag.", next: close }
+
+  close:
+    type: line
+    text: 駅までの道で、ハルトが、私の髪についた花びらを一枚、そっと取ってくれた。「来週、気をつけて行ってこいよ」。
+    source: authored
+    hints:
+      ja: 駅まで歩く時、ハルトが、あなたの髪の花びらを、やさしく取ってくれました。来週の結婚式に、気をつけて行くように言いました。
+      note: 「髪」＝頭に生えている毛。「そっと」＝静かに、やさしく。「行ってこい」＝「行ってきなさい」の、くだけた男性の言い方。
+      en: On the way to the station, Haruto gently picks a petal out of my hair. "Take care going home next week."
+    teach: { words: [髪, そっと] }
+    next: done
+
+  done:
+    type: end
