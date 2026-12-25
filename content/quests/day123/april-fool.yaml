@@ -1,0 +1,322 @@
+# Day 123, 昼 at the office (Thursday 1 April 2027; all profiles; D C). Story ruling 7: April Fool's Day on the team chat
+#   at lunch. 中村さん posts that 部長 is off abroad on business for a month (he is eating lunch at his desk); 鈴木さん
+#   pretends to be surprised; 高橋さん, on his first day, pretends not to know and plays along; 鈴木さん posts a fake
+#   lottery win. 藤井さん, also on her first day, takes it seriously and wonders whether such posts are allowed at work;
+#   the player explains kindly. 部長 pretends not to have seen anything; 藤井さん posts a small joke of her own.
+# Canon before today: day123-entrance (藤井さん's first day: 仙台, nervous; 高橋さん's first day; the 入社式 at 十時);
+#   day 114/116 (高橋さん: light Kansai, ほんまに); 中村さん loves fun and gossip (day 78, 115); 鈴木さん can't drink much,
+#   polite (day 115).
+# Flow: open (lunch, a chat notification) → chat_nakamura (document) → look (部長 eating lunch) → think_buchou (わけがない)
+#   → suzuki_fake (驚いたふり) → chat_takahashi (document) → taka_furi (知らないふり) → chat_suzuki (document: the
+#   lottery) → think_suzuki (わけはない) → fujii_worry → explain (choice; etiquette: laughing at her for believing it →
+#   explain_slip → explain_again) → fujii_relief → buchou_furi (見ていないふり) → nakamura_gozen → fujii_try (choice,
+#   both fine) → chat_fujii (document) → suzuki_walk (わけがない) → close → done.
+# Grammar:
+#   g-wake-ga-nai (new; vault "普通形わけがない (ei mitenkaan voi olla)"; coverage map day 123): think_buchou (行くわけが
+#     ない), think_suzuki (当たるわけはない), suzuki_walk (来られるわけがない).
+#   g-furi-wo-suru (new; vault "～ふりをする (teeskennella)"; coverage map day 123): suzuki_fake (驚いたふりをした),
+#     taka_furi (知らないふりをして), buchou_furi (見ていないふりをしておこう).
+# Registers: 中村さん casual and playful; 鈴木さん polite; 高橋さん polite with a light Kansai touch (ほんまですか, ほな);
+#   部長 plain, dry; 藤井さん polite, anxious; the player polite-casual to 藤井さん (her junior).
+# Etiquette point: when a newcomer takes a joke seriously, laughing at them (本気にしたの？) can embarrass them; explaining
+#   kindly works better (hedged).
+# New canon (docs/canon.md "Day 123 april fool"): the team chat jokes (部長's month abroad by 中村さん; 鈴木さん's
+#   一億円 lottery win and resignation); 鈴木さん has never bought a lottery ticket; 部長 pretended not to see; 中村さん:
+#   some say April Fool's jokes are for the morning only; 藤井さん's own joke: she walked from 仙台.
+# Reads: none. Flags set: none.
+# validate warnings kept: 十二時半, 四月一日, 一億円 (merged by readings:, read correctly); 本当は (in the hints); せる
+#   (causative helper in the hints and notes).
+id: day123-april-fool
+title: 昼・エイプリルフール
+review: ai-checked
+start: open
+readings:
+  十二時半: じゅうにじはん
+  一時: いちじ
+  中村: なかむら
+  鈴木: すずき
+  高橋: たかはし
+  藤井: ふじい
+  山本部長: やまもとぶちょう
+  仙台: せんだい
+  一か月: いっかげつ
+  四月一日: しがつついたち
+  一億円: いちおくえん
+  宝くじ: たからくじ
+  入社式: にゅうしゃしき
+  開発部: かいはつぶ
+  午前中: ごぜんちゅう
+  真っ青: まっさお
+  何も: なにも
+  一回: いっかい
+  端: はし
+  間: あいだ                   # いない間, 昼休みの間 (ま otherwise)
+  来られる: { reading: こられる, base: 来る, baseReading: くる }   # read きたられる otherwise
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  乗る: { id: 1355120, sense: 5 }    # 乗ってくれた (played along): "to take part; to join"
+  通知: { id: 1433470, sense: 2 }    # チャットの通知: "notification (on a smartphone, PC)"
+  端: { id: 1581610, sense: 1 }      # 口の端: "end; tip; edge"
+  当たる: { id: 1448810, sense: 5 }  # 宝くじに当たる: "to be selected (in a lottery); to win"
+  真っ青: { id: 1604080, sense: 2 }  # 真っ青な顔: "ghastly pale"
+nodes:
+  open:
+    type: line
+    text: 十二時半、昼休み。自分の席でお弁当を食べていると、パソコンに、開発部のチャットの通知が来た。
+    source: authored
+    hints:
+      ja: 昼ご飯の時間です。自分の机でお弁当を食べていると、会社のチャットに、新しいメッセージが来ました。
+      note: 「昼休み」＝昼ご飯のための休み時間。「通知」＝新しいことを知らせること。
+      en: Half past twelve, lunch break. While I was eating my bento at my desk, a notification from the Development team chat popped up on my computer.
+    teach: { words: [昼休み, 通知] }
+    next: chat_nakamura
+
+  chat_nakamura:
+    type: line
+    style: document
+    text: |-
+      中村：【大事なお知らせ】
+      山本部長が、今日から一か月、海外出張になりました。
+      四月の会議は、すべて中止です。
+    source: authored
+    hints:
+      ja: 中村さんのメッセージです。部長が今日から一か月、仕事で外国に行くので、四月の会議は全部なくなる、と書いてあります。
+      note: 「出張」＝仕事で、ほかの場所に行くこと。「中止」＝予定していたことを、やめること。
+      en: "Nakamura: [Important notice] Manager Yamamoto is away on a business trip abroad for a month from today. All April meetings are cancelled."
+    teach: { words: [出張, 中止] }
+    next: look
+
+  look:
+    type: line
+    text: 部長の席を見ると、部長は、のんびりお弁当を食べている。
+    source: authored
+    hints:
+      ja: 部長は、自分の机で、ゆっくりお弁当を食べています。外国には行っていません。
+      note: 「のんびり」＝急がないで、ゆっくり。
+      en: I looked over at the manager's desk. He was calmly eating his bento.
+    teach: { words: [のんびり] }
+    next: think_buchou
+
+  think_buchou:
+    type: line
+    text: 部長が、一か月も海外に行くわけがない。さっきまで、入社式で話していたのに。……そうか、今日は四月一日、エイプリルフールだ。
+    source: authored
+    hints:
+      ja: 部長が一か月も外国に行くことは、絶対にありません。今日は、うその話をして楽しむ日です。
+      note: 「〜わけがない」＝理由があって「絶対にそうではない」と強く思う言い方。「さっき」＝少し前。
+      en: There's no way the manager is going abroad for a whole month. He was speaking at the welcome ceremony just now. ...Of course, today's the first of April, April Fool's Day.
+    teach: { words: [海外], grammar: [g-wake-ga-nai] }
+    next: suzuki_fake
+
+  suzuki_fake:
+    type: line
+    text: 鈴木さんが「ええっ！ 本当ですか！」と大きな声を出した。でも、口の端が笑っている。鈴木さんは、驚いたふりをしたのだ。
+    source: authored
+    hints:
+      ja: 鈴木さんは「本当？」と大きな声で言いました。でも、本当は驚いていません。驚いているように見せただけです。
+      note: 「端」＝いちばん外の、へりのところ。「〜ふりをする」＝本当はそうではないのに、そう見せる。
+      en: "Suzuki cried out, \"Whaat! Really?!\" But the corners of his mouth were smiling. He was only pretending to be surprised."
+    teach: { words: [端, 驚く], grammar: [g-furi-wo-suru] }
+    next: chat_takahashi
+
+  chat_takahashi:
+    type: line
+    style: document
+    text: |-
+      高橋：ほんまですか。
+      ほな、部長がいない間、部長の席のお菓子は、僕が預かっておきます。
+    source: authored
+    hints:
+      ja: 高橋さんのメッセージです。「本当ですか。では、部長がいない間、部長の机のお菓子は、私が持っておきます」と書いてあります。
+      note: 「ほんま」「ほな」＝関西の言葉で「本当」「では」。「預かる」＝人の物を、しばらく持っていてあげる。
+      en: "Takahashi: Seriously? Well then, while the manager's away, I'll look after the sweets on his desk."
+    teach: { words: [預かる] }
+    next: taka_furi
+
+  taka_furi:
+    type: line
+    text: 今日来たばかりなのに、高橋さんは、知らないふりをして乗ってくれた。中村さんが、うれしそうに笑っている。
+    source: authored
+    hints:
+      ja: 高橋さんは今日が初めての日です。でも、うそだとわからないように見せて、中村さんの冗談に参加してくれました。
+      note: 「〜たばかり」＝少し前に〜した。「〜ふりをする」＝本当はそうではないのに、そう見せる。「乗る」＝ここでは、人の話や冗談に参加する。
+      en: Even though he only started today, Takahashi-san pretended not to know and played along. Nakamura-san was laughing happily.
+    teach: { words: [乗る], grammar: [g-furi-wo-suru] }
+    next: chat_suzuki
+
+  chat_suzuki:
+    type: line
+    style: document
+    text: |-
+      鈴木：【ご報告】
+      宝くじで、一億円が当たりました。
+      明日から、会社を辞めます。今までありがとうございました。
+    source: authored
+    hints:
+      ja: 鈴木さんのメッセージです。宝くじで一億円をもらったので、会社を辞める、と書いてあります。
+      note: 「宝くじ」＝番号の書いた券を買って、当たるとお金がもらえるもの。「当たる」＝ここでは、くじで選ばれる。「辞める」＝仕事や会社から離れる。
+      en: "Suzuki: [Announcement] I've won 100 million yen in the lottery. I'm quitting the company tomorrow. Thank you for everything."
+    teach: { words: [宝くじ, 当たる, 辞める] }
+    next: think_suzuki
+
+  think_suzuki:
+    type: line
+    text: 鈴木さんが宝くじに当たるわけはない。宝くじは一回も買ったことがないと、前に話していた。
+    source: authored
+    hints:
+      ja: 鈴木さんが宝くじでお金をもらうことは、絶対にありません。鈴木さんは、宝くじを買ったことがないからです。
+      note: 「〜わけはない」＝「〜わけがない」とほとんど同じ。理由があって「絶対にそうではない」と思う言い方。
+      en: There's no way Suzuki won the lottery. He told me once he's never bought a single ticket.
+    teach: { grammar: [g-wake-ga-nai] }
+    next: fujii_worry
+
+  fujii_worry:
+    type: line
+    speaker: fujii
+    text: '{player}さん、どうしましょう……。部長がいなくなって、鈴木さんも辞めたら……。それに、会社のチャットに、こういうことを書いてもいいんですか？'
+    source: authored
+    hints:
+      ja: 藤井さんは、メッセージを本当だと思って、心配しています。会社のチャットにこんなことを書いていいのか、わかりません。
+      note: 「どうしましょう」＝困って、どうしたらいいかわからない時の言葉。
+      en: What should I do...? If the manager's gone and Suzuki-san quits too... And are you even allowed to write things like this on the company chat?
+    next: explain
+
+  # Option 3 is the slip (its en is literal and does not say it is wrong). explain_again offers the other two.
+  explain:
+    type: choice
+    text: 藤井さんは、真っ青な顔をしている。本当だと思ったようだ。
+    source: authored
+    hints:
+      ja: 藤井さんは、メッセージを信じています。やさしく説明しましょう。
+      note: 「真っ青」＝ここでは、心配やこわさで、顔の色が白っぽくなること。
+      en: Fujii-san has gone pale. She seems to have believed it.
+    teach: { words: [真っ青] }
+    options:
+      - text: 大丈夫、全部冗談だよ。今日はエイプリルフールだから、小さなうそを楽しむ日なの。
+        en: It's all right, it's all a joke. Today's April Fool's Day, so it's a day for enjoying little lies.
+        next: fujii_relief
+      - text: 心配しないで。このチームは、毎年こういうのが好きなんだ。無理に乗らなくても大丈夫だからね。
+        en: Don't worry. This team loves this sort of thing every year. You don't have to join in if you don't want to.
+        next: fujii_relief
+      - text: え、本気にしたの？ と笑う。
+        en: "I laugh: \"What, you believed it?\""
+        next: explain_slip
+        etiquette:
+          ja: 新しく来た人が冗談を本気にした時に、笑ってしまうと、恥ずかしい思いをさせることがあります。まず「冗談だよ」と、やさしく説明するほうがいいでしょう。
+          en: When a newcomer takes a joke seriously, laughing at them can embarrass them. Gently explaining that it's a joke first usually works better.
+
+  explain_slip:
+    type: line
+    speaker: fujii
+    text: え……あ、すみません……。私、また何か、間違えましたか……。
+    source: authored
+    hints:
+      ja: 藤井さんは、恥ずかしくなって、謝っています。
+      note: 「また」＝もう一度、前と同じように。「間違える」＝正しくないことをする。
+      en: Oh... um, I'm sorry... Did I get something wrong again...?
+    next: explain_again
+
+  explain_again:
+    type: choice
+    text: しまった。初めての日で、緊張しているのに。ちゃんと説明しよう。
+    source: authored
+    hints:
+      ja: 藤井さんは、初めての日で、どきどきしています。やさしく説明しましょう。
+      note: 「しまった」＝失敗した時に言う言葉。「説明する」＝よくわかるように話す。
+      en: Oops. And it's her first day, she's nervous enough already. Let me explain properly.
+    options:
+      - { text: ごめん、笑ってごめんね。全部冗談なの。今日はエイプリルフールだから。, en: "Sorry, I shouldn't have laughed. It's all a joke. Today's April Fool's Day.", next: fujii_relief }
+      - { text: ごめんね、藤井さんは何も間違えてないよ。このチームの、毎年の遊びなんだ。, en: "Sorry, you haven't done anything wrong. It's just something this team does for fun every year.", next: fujii_relief }
+
+  fujii_relief:
+    type: line
+    speaker: fujii
+    text: 冗談……。よかった……。エイプリルフールは知っていましたけど、会社でもやるなんて、思いませんでした。
+    source: authored
+    hints:
+      ja: 藤井さんは安心しました。エイプリルフールは知っていましたが、会社でもすると思っていませんでした。
+      note: 「冗談」＝本当ではない、おもしろい話。「〜なんて」＝驚いた気持ちを表す。
+      en: A joke... Thank goodness... I knew about April Fool's, but I never imagined people did it at work too.
+    teach: { words: [冗談] }
+    next: buchou_furi
+
+  buchou_furi:
+    type: line
+    speaker: yamamoto
+    text: 私は、一か月どころか、どこにも行かないよ。……まあ、昼休みの間だけは、何も見ていないふりをしておこう。
+    source: authored
+    hints:
+      ja: 部長は、どこにも行きません。でも、昼休みの間は、チャットを見なかったように見せておく、と言っています。
+      note: 「〜どころか」＝〜はもちろん、もっと。「〜ふりをしておく」＝本当は見たけれど、見なかったように見せておく。
+      en: I'm not going anywhere, let alone abroad for a month. ...Well, just for the lunch break, I'll pretend I haven't seen a thing.
+    teach: { grammar: [g-furi-wo-suru] }
+    next: nakamura_gozen
+
+  nakamura_gozen:
+    type: line
+    speaker: nakamura
+    text: さすが部長！ ……あ、でも、エイプリルフールのうそは午前中だけ、って話もあるんだよね。もう午後だった。
+    source: authored
+    hints:
+      ja: 中村さんは、部長をほめました。でも、エイプリルフールのうそは、昼の十二時までという話もあります。もう十二時を過ぎています。
+      note: 「さすが」＝思ったとおり、すばらしい。「午前中」＝朝から昼の十二時まで。
+      en: That's our manager! ...Oh, but some people say April Fool's jokes are only for the morning. It's already afternoon.
+    teach: { words: [さすが, 午前中] }
+    next: fujii_try
+
+  # Both fine (not tracked).
+  fujii_try:
+    type: choice
+    speaker: fujii
+    text: あの……。私も、何か一つ、書いてみてもいいですか？
+    source: authored
+    hints:
+      ja: 藤井さんも、チャットに冗談を書いてみたいと言っています。答えましょう。どちらを選んでもいいです。
+      note: 「〜てみる」＝ためしに、〜する。
+      en: Um... Would it be all right if I wrote one too?
+    options:
+      - text: もちろん。みんな、きっと喜ぶよ。
+        en: Of course. Everyone will love it.
+        next: chat_fujii
+      - text: いいよ。でも、人を困らせるうそは、なしね。
+        en: Sure. Just nothing that would upset anyone.
+        next: chat_fujii
+
+  chat_fujii:
+    type: line
+    style: document
+    text: |-
+      藤井：実は私、仙台から、歩いて来ました。
+    source: authored
+    hints:
+      ja: 藤井さんのメッセージです。仙台から歩いて来た、と書いてあります。もちろん、うそです。
+      note: 「実は」＝本当のことを言うと。
+      en: "Fujii: Actually, I walked here all the way from Sendai."
+    teach: { words: [実は] }
+    next: suzuki_walk
+
+  suzuki_walk:
+    type: line
+    speaker: suzuki
+    text: 仙台から歩いて来られるわけがないですよ！ ……あ、エイプリルフールか。藤井さん、やりますね。
+    source: authored
+    hints:
+      ja: 鈴木さんは「仙台から歩いて来ることは、絶対にできない」と言ってから、冗談だと気づきました。
+      note: 「〜わけがない」＝絶対にそうではない。「やりますね」＝ここでは、なかなか上手ですね、という意味。
+      en: There's no way you could walk here from Sendai! ...Oh, April Fool's. Nice one, Fujii-san.
+    teach: { grammar: [g-wake-ga-nai] }
+    next: close
+
+  close:
+    type: line
+    text: 一時。チャイムが鳴って、午後の仕事が始まった。藤井さんの肩から、少し力が抜けたようだ。
+    source: authored
+    hints:
+      ja: 一時になって、午後の仕事が始まりました。藤井さんは、さっきより落ち着いているように見えます。
+      note: 「力が抜ける」＝体や気持ちのかたさが、なくなる。「〜ようだ」＝見て感じたことから考える言い方。
+      en: One o'clock. The chime rang and the afternoon's work began. Fujii-san's shoulders seemed to have relaxed a little.
+    teach: { words: [肩], grammar: [g-you-desu] }
+    next: done
+
+  done:
+    type: end
