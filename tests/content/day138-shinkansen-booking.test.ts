@@ -1,7 +1,7 @@
 // Scripted playthrough of the real day138-shinkansen-booking quest (content/quests/day138/shinkansen-booking.yaml).
-// Day 138, 夜 at home (Fri 16 Apr, all profiles): booking the Golden Week 新幹線 before the drink at まるや: the 九時半
+// Day 138, 夜 at home (Fri 16 Apr, all profiles): booking the Golden Week 新幹線 before the drink at まるや: the 七時
 // 指定席 (自由席 gets a reality check; holding two trains is the slip), the seat, the return 三日 十五時, 母 asks the
-// arrival time (typed; the departure time branches). f-m: two seats side by side, ハルト pays his own. No flags set.
+// arrival time (typed; the departure time branches). The popular trains are full: 七時 there, 十九時 back.. f-m: two seats side by side, ハルト pays his own. No flags set.
 import { readFileSync } from 'node:fs'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { QuestRunner } from '../../src/engine/runner'
@@ -51,9 +51,9 @@ const lineOf = (q: CompiledQuest, id: string) => {
 
 describe('day138-shinkansen-booking playthrough', () => {
   it.each([
-    [0, '十二時四十分に着く'],
-    [1, '九時半の新幹線'],
-    [2, 'うん、取れたよ。十二時四十分に着くよ'],
+    [0, '十時十分に着く'],
+    [1, '七時の新幹線'],
+    [2, 'うん、取れたよ。10時10分に着くよ'],
   ])('pick %i, arrival %s → the end; no flags, g-baai-wa and g-tame-ni taught', (pick, arrival) => {
     for (const q of [fm, mm]) {
       const r = new QuestRunner(q, fresh())
@@ -71,9 +71,9 @@ describe('day138-shinkansen-booking playthrough', () => {
       walk(r, ['ret', 'summary'])
       expect(nodeOf(r)).toBe('mama_q')
       expect(r.submit('うん')).toEqual({ correct: false })
-      expect(r.submit('十時')).toEqual({ correct: false })
+      expect(r.submit('十二時')).toEqual({ correct: false })
       expect(r.submit(arrival)).toEqual({ correct: true })
-      if (arrival.startsWith('九時半')) walk(r, ['mama_dep'])
+      if (arrival.startsWith('七時')) walk(r, ['mama_dep'])
       walk(r, ['mama_ok', 'after', 'close'])
       expect(r.view().kind).toBe('end')
       expect(r.state.flags).toEqual({})
@@ -88,12 +88,12 @@ describe('day138-shinkansen-booking playthrough', () => {
     expect(choiceOf(mm, 'pick_again').options.map((o) => o.text.raw)).toEqual(opts.slice(0, 2).map((o) => o.text.raw))
   })
 
-  it('canon: 九時半発 → 十二時四十分着, back 三日 十五時発; the notice says 満席の場合は', () => {
+  it('canon: 七時発 → 十時十分着, back 三日 十九時発 → 二十二時十分着; the notice says 満席の場合は', () => {
     expect(lineOf(mm, 'site').text.raw).toContain('満席の場合は')
     expect(lineOf(mm, 'think').text.raw).toContain('食べるために')
     for (const q of [fm, mm]) {
-      expect(lineOf(q, 'summary').text.raw).toContain('九時半発　十二時四十分着')
-      expect(lineOf(q, 'summary').text.raw).toContain('五月三日（月）十五時発')
+      expect(lineOf(q, 'summary').text.raw).toContain('七時発　十時十分着')
+      expect(lineOf(q, 'summary').text.raw).toContain('五月三日（月）十九時発　二十二時十分着')
     }
     expect(lineOf(mm, 'summary').text.raw).toContain('お一人様')
     expect(lineOf(fm, 'summary').text.raw).toContain('二名様')
@@ -103,6 +103,7 @@ describe('day138-shinkansen-booking playthrough', () => {
     expect(lineOf(fm, 'seatmap').text.raw).toContain('二人で並んで')
     expect(lineOf(fm, 'after').speaker).toBe('partner')
     expect(lineOf(fm, 'after').text.raw).toContain('自分で払う')
+    expect(lineOf(fm, 'after').text.raw).toContain('いつもの改札')
     expect(lineOf(fm, 'close').text.raw).toContain('二万九千八百円')
     for (const id of ['open', 'seatmap', 'mama_ok', 'after', 'close']) expect(lineOf(mm, id).text.raw).not.toContain('ハルト')
     expect(lineOf(mm, 'after').speaker).toBeUndefined()
