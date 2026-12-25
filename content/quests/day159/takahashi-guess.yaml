@@ -1,0 +1,360 @@
+# Day 159, 昼 at the office (Friday 7 May 2027; all profiles; C T). Story ruling 6: a short, polite mail from 松田さん that
+#   says more than it says, and 高橋さん reads it between the lines (the new point とみえる). After lunch the player mails
+#   松田さん the first finished screen (the キャンセル待ち button on the booking screen); 松田さん replies within ten
+#   minutes asking, very politely, whether the button's text could be a little bigger (many older customers; 井上さん
+#   agrees); grumbling aloud about the request is the slip; 高橋さん: the quick reply shows she cares a lot, 井上さん's
+#   view is in it, 「できますでしょうか」 is really a request; his 大阪 story of a 「急がなくてもいい」 mail; 藤井さん asks
+#   about 「改めてご相談させてください」; the player replies; 高橋さん: make the button the same size on every screen.
+# Canon before today: day158-back-to-work (松田さん's mail: 当日 三十分; Mon 10 May, 二時, the showroom, 井上さん sits in;
+#   until the 14th the booking screen and the mail first; 藤井さん tests each screen as it is finished); day158-gogatsubyou
+#   (this morning the player and 藤井さん cycled to the station together, 七時四十分); day 149 (many older customers,
+#   ご年配; customers without mail keep the notebook and phone); day 148/152 (高橋さん's 大阪 stories; his Kansai).
+# Flow: open → fujii_test (ごとに) → send → arrive → mail → grumble_pick (choice; etiquette: grumbling aloud → grumble_slip
+#   → grumble_again) → takahashi_fast (とみえる) → takahashi_inoue (とみえる) → takahashi_ask (input; 大きくしてほしい;
+#   branch: "she's asking whether it can be done" → takahashi_literal) → takahashi_explain (という) → takahashi_osaka
+#   (という) → fujii_q (という) → takahashi_monday (とみえる) → reply_pick (choice, both fine) → takahashi_size (ごとに)
+#   → fujii_note (とみえて, narration) → close (ごとに) → done.
+# Grammar (all on all-profile nodes with no variants, on every path):
+#   g-to-mieru (new): takahashi_fast (だいぶ気にしてはるとみえますね), takahashi_inoue (だいぶ入っているとみえますわ),
+#     takahashi_monday (話したいことがあるとみえますね), fujii_note (よほどおもしろかったとみえて; narration). Always a
+#     conclusion about someone else from what can be seen (ruling 6 / review focus 2).
+#   g-goto-ni: fujii_test (画面が一つできるごとに), takahashi_size (画面ごとに), close (一つ直すごとに).
+#   g-to-iu-naiyou: takahashi_explain (「大きくしてほしい」というお願い), takahashi_osaka (「急がなくてもいいです」というメール),
+#     fujii_q (「改めてご相談させてください」という一文).
+# Speech: 高橋さん polite with Kansai (〜はる, ええ, 〜へん, ほな, 〜て＝と, 言うて, やろ); 藤井さん polite; the player polite
+#   to 高橋さん, casual to 藤井さん (no first person; no male variant).
+# Etiquette point (hedged): grumbling aloud in the office about a client's request is best avoided; an early request is
+#   usually welcome, since it is easier to fix now than after the demo.
+# New canon: Fri 7 May, 昼 一時〜二時. Since this morning the player has built two screens and 藤井さん has tested both. At
+#   一時 the player mailed 松田さん a picture of the first screen (the 「キャンセル待ちに申し込む」 button) to look at before
+#   Monday; 松田さん replied at 一時十分: could the button's text be a little bigger (ご年配のお客様も多いので); 井上も、ぜひ、
+#   と申しております; 十日に、改めてご相談させてください. 高橋さん's reading: she cares a lot (the ten-minute reply), 井上さん's
+#   view is in it, 「できますでしょうか」 = a request, and on Monday they have more to raise. His 大阪 story: a client wrote
+#   「急がなくてもいいです」, he took it literally and left it two weeks; the client was upset. The player replied: bigger text
+#   shown on the 10th, other points welcome | the new screen sent before the 10th (not tracked). The buttons the same size
+#   on every screen; 藤井さん tests each fix as it is made. 藤井さん's notebook: 「メールは、書いてないことも読む」.
+# Reads: none. Flags set: none.
+id: day159-takahashi-guess
+title: 昼・メールの行間
+review: ai-checked
+start: open
+readings:
+  一時: いちじ
+  一時十分: いちじじゅっぷん
+  十分: じゅっぷん
+  二時: にじ
+  十日: とおか
+  二週間: にしゅうかん
+  一点: いってん
+  一文: いちぶん
+  二つ目: ふたつめ
+  年配: ねんぱい
+  拝見: はいけん
+  藤井: ふじい
+  高橋: たかはし
+  松田: まつだ
+  井上: いのうえ
+  大阪: おおさか
+  大川商事: おおかわしょうじ
+  青葉システム: あおばしすてむ
+  件名: けんめい
+  言うて: { reading: ゆうて, base: 言う }
+  キャンセル待ち: きゃんせるまち
+senses:
+  キャンセル待ち: { gloss: "waiting list (for a cancelled slot)" }
+  年配: { id: 1469090, sense: 2 }    # ご年配のお客様: "elderly"
+  一点: { id: 1165090, sense: 2 }    # 一点だけ、ご相談: "one matter"
+  ボタン: { id: 1123880, sense: 2 }  # a button on a screen: "push-button"
+  そろえる: { id: 1406120, sense: 3 } # 大きさをそろえる: "to make uniform"
+nodes:
+  open:
+    type: line
+    text: 金曜日の昼休みのあと。今朝は、藤井さんと自転車で駅まで行った。会社に着いてから、キャンセル待ちの画面を、二つ作った。
+    source: authored
+    hints:
+      ja: 今朝、藤井さんと一緒に自転車で駅に行きました。午前中に、画面を二つ作りました。
+      note: 「昼休み」＝昼ご飯を食べる、仕事の休み。「キャンセル待ち」＝予約が空いたら入れるように、待つこと。
+      en: Friday, after the lunch break. This morning I cycled to the station with 藤井さん. Since I got to the office I've made two of the waiting-list screens.
+    teach: { words: [昼休み, キャンセル待ち] }
+    next: fujii_test
+
+  fujii_test:
+    type: line
+    speaker: fujii
+    text: 二つ目の画面も、テストが終わりました。画面が一つできるごとにテストすると、まちがいがすぐ見つかって、いいですね。
+    source: authored
+    hints:
+      ja: 藤井さんは、画面が一つできたら、そのたびにテストしています。そうすると、まちがいが早く見つかります。
+      note: 「〜ごとに」＝〜するたびに（できるごとに＝一つできるたびに）。「見つかる」＝探していたものが、出てくる。
+      en: I've finished testing the second screen too. Testing each screen as soon as it's done means I find the mistakes straight away. It's good.
+    teach: { words: [見つかる], grammar: [g-goto-ni] }
+    next: send
+
+  send:
+    type: line
+    text: 一時、一つ目の画面の写真を、松田さんにメールで送った。「キャンセル待ちに申し込む」のボタンがある画面だ。月曜日の前に、見ておいてもらえると助かる。
+    source: authored
+    hints:
+      ja: 作った画面の写真を、お客さんの松田さんに送りました。月曜日に会う前に、見てもらいたいです。
+      note: 「申し込む」＝したいと言って、たのむ。「〜てもらえると助かる」＝〜してくれると、ありがたい。
+      en: At one I mail Matsuda-san a picture of the first screen. It's the one with the "Join the waiting list" button. It'd help if she could look at it before Monday.
+    teach: { words: [申し込む, ボタン] }
+    next: arrive
+
+  arrive:
+    type: line
+    text: 一時十分。もう、返事が来た。
+    source: authored
+    hints:
+      ja: 十分あとに、もう返事のメールが来ました。とても早いです。
+      note: 「もう」＝思ったより早く。
+      en: Ten past one. The reply's already here.
+    next: mail
+
+  mail:
+    type: line
+    style: document
+    text: |-
+      件名：Re: キャンセル待ちの画面について
+      青葉システム　{player}様
+      いつもお世話になっております。大川商事の松田です。
+      画面をお送りいただき、ありがとうございます。さっそく拝見しました。
+      一点だけ、ご相談させてください。「キャンセル待ちに申し込む」のボタンの文字を、もう少し大きくしていただくことは、できますでしょうか。ご年配のお客様も多いので……。井上も、ぜひ、と申しております。
+      十日に、改めてご相談させてください。
+      よろしくお願いいたします。
+    source: authored
+    hints:
+      ja: ボタンの文字を、もう少し大きくできないか、と聞いています。年をとったお客さんが多いからです。十日に、もう一度相談したいそうです。
+      note: 「拝見する」＝見る（謙譲語）。「一点」＝一つのこと。「年配」＝年をとっていること。「申す」＝言う（謙譲語）。「改めて」＝もう一度、別の時に。
+      en: "Subject: Re: The waiting-list screen. To {player}, Aoba System. Thank you as always for your support. This is Matsuda from Okawa Shoji. Thank you for sending the screen. I have had a look already. There is just one thing I would like to ask about. Would it be possible to make the text on the \"Join the waiting list\" button a little bigger? We have many older customers... Inoue also says she would very much like that. May I discuss it with you again on the 10th? With best regards."
+    teach: { words: [拝見, 一点, 年配, 改めて] }
+    next: grumble_pick
+
+  # The slip: grumbling aloud about the client's request. grumble_again offers the other two.
+  grumble_pick:
+    type: choice
+    text: 短くて、ていねいなメールだ。隣の席で、高橋さんも画面をのぞいている。
+    source: authored
+    hints:
+      ja: お客さんのお願いについて、何か言いましょう。文句を言うのは、やめましょう。
+      note: 「のぞく」＝少しだけ見る。「文句」＝いやだという気持ちを言う言葉。
+      en: It's a short, polite mail. At the next desk, 高橋さん is peering at my screen too.
+    options:
+      - text: 高橋さん、松田さんからです。ボタンの文字のことみたいです。
+        en: Takahashi-san, it's from Matsuda-san. It seems to be about the button text.
+        next: takahashi_fast
+      - text: もう返事が来ました。早いですね。
+        en: The reply's already here. That was quick.
+        next: takahashi_fast
+      - text: 「えー、ボタンの大きさなんて、今さら……」とつぶやく。
+        en: 'Mutter: "Oh no, the size of a button, at this stage..."'
+        next: grumble_slip
+        etiquette:
+          ja: お客さんのお願いに、会社の中で声に出して文句を言うのは、あまりよくないとされます。早く言ってもらえたほうが、デモのあとより直しやすいので、ありがたいと考える人が多いです。
+          en: Grumbling aloud in the office about a client's request is generally best avoided. Many people see an early request as welcome, since it is easier to change now than after the demo.
+
+  grumble_slip:
+    type: line
+    speaker: takahashi
+    text: まあまあ。デモのあとで言われるより、今、言うてもらえたほうが、ずっとありがたいですよ。
+    source: authored
+    hints:
+      ja: 高橋さんは、今、お願いしてもらえてよかった、と言っています。デモのあとだと、直すのが大変です。
+      note: 「まあまあ」＝相手を落ち着かせる時の言い方。「言うてもらえた」＝関西の言い方で「言ってもらえた」。
+      en: Now, now. It's much better to hear it now than after the demo.
+    next: grumble_again
+
+  grumble_again:
+    type: choice
+    text: そうだ。直すなら、今のほうがいい。
+    source: authored
+    hints:
+      ja: 高橋さんに、メールのことを話しましょう。
+      note: 「直す」＝よくなるように、変える。
+      en: He's right. If it's going to change, better now.
+    options:
+      - text: そうですね。すみません。ボタンの文字のことみたいです。
+        en: You're right. Sorry. It seems to be about the button text.
+        next: takahashi_fast
+      - text: たしかに。それに、返事がとても早かったです。
+        en: True. And the reply came very quickly.
+        next: takahashi_fast
+
+  takahashi_fast:
+    type: line
+    speaker: takahashi
+    text: 十分で返事が来たところを見ると、松田さん、このボタンのこと、だいぶ気にしてはるとみえますね。
+    source: authored
+    hints:
+      ja: 返事がとても早かったです。だから、高橋さんは、松田さんがボタンのことを、とても心配していると考えています。
+      note: 「〜とみえる」＝見た様子から、たぶんそうだと考える（気にしているとみえる）。「〜ところを見ると」＝〜という様子から考えると。「気にしてはる」＝関西の言い方で「気にしていらっしゃる」。
+      en: Judging by a reply in ten minutes, Matsuda-san must be quite worried about this button.
+    teach: { words: [だいぶ], grammar: [g-to-mieru] }
+    next: takahashi_inoue
+
+  takahashi_inoue:
+    type: line
+    speaker: takahashi
+    text: それに、「井上も、ぜひ、と申しております」。……これは、受付の井上さんの意見が、だいぶ入っているとみえますわ。
+    source: authored
+    hints:
+      ja: メールに、井上さんのことが書いてあります。だから、高橋さんは、このお願いは、井上さんの考えでもあると思っています。
+      note: 「〜とみえる」＝様子から、そうだと考える。「意見」＝その人の考え。「〜わ」＝関西の、やわらかい言い方（男性も使う）。
+      en: And "Inoue also says she would very much like that." ...It looks like a good deal of this is the receptionist Inoue-san's opinion.
+    teach: { words: [意見], grammar: [g-to-mieru] }
+    next: takahashi_ask
+
+  takahashi_ask:
+    type: input
+    speaker: takahashi
+    text: で、「できますでしょうか」て書いてあるけど、松田さんは、ほんまは何て言うてはると思います？
+    source: authored
+    hints:
+      ja: 「できますか」と聞いていますが、本当は、何をしてほしいのでしょう。「〜てほしい」で答えてみましょう。
+      note: 「〜て書いてある」＝関西の言い方で「〜と書いてある」。「ほんま」＝本当。「〜てほしい」＝人に、してもらいたい。
+      en: So it says "would it be possible", but what do you think Matsuda-san is really saying?
+    accept:
+      - 文字を大きくしてほしいんだと思います
+      - prefix: ['', 本当は, たぶん, ボタンの]
+        core: [文字を大きくしてほしいんだと思います, 文字を大きくしてほしい, 文字を大きくしてほしいんですね, 文字を大きくしてほしいということです,
+          文字を大きくしてほしいということだと思います, 文字を大きくしてほしいと言っています, 文字を大きくしてくださいということです,
+          文字を大きくしてくださいと言っています, 文字を大きくしてほしいという意味です, 文字を大きくしてほしいというお願いです,
+          文字を大きくしてくださいというお願いです, 字を大きくしてほしいんだと思います, 字を大きくしてほしい, 字を大きくしてほしいということです]
+      - prefix: ['', 本当は, たぶん]
+        core: [大きくしてほしいんだと思います, 大きくしてほしい, 大きくしてほしいんですね, 大きくしてほしいということです, 大きくしてほしいと言っています,
+          大きくしてくださいということです, 大きくしてくださいと言っています, 大きくしてほしいという意味です, 大きくしてほしいというお願いです,
+          大きくしてというお願いです, 大きくしてくださいというお願いです, ボタンを大きくしてほしいんだと思います, ボタンを大きくしてほしい,
+          ボタンを大きくしてほしいということです, 早く大きくしてほしいんだと思います, ぜひ大きくしてほしいんだと思います, お願いです, お願いだと思います,
+          お願いしています, 大きくしてほしいとお願いしています]
+      - prefix: ['', 文字を, ボタンの文字を, 本当は, 本当は文字を]
+        core: [大きくしてほしいと思っています, 大きくしてほしいと思っているんだと思います, 大きくしてもらいたい, 大きくしてもらいたいんだと思います,
+          大きくしてもらいたいということです, 大きくしてほしいんです, 大きくしてほしいのだと思います, 大きくしてほしいのでしょう,
+          大きくしてほしいんじゃないですか, 大きくしてほしいんでしょう, 大きくしてください, 大きくしてくださいと言っているんだと思います,
+          大きくしてほしいってことです, 大きくしてほしいってことですね, 大きくしてっていうお願いです, 大きくしてほしいっていうお願いです,
+          大きくしてほしいという気持ちです, 大きくしてほしいという気持ちだと思います, 大きくしてほしいと思っている]
+    # The literal reading ("she's asking whether it can be done") is a correct answer too: it goes to a short reply that
+    # rejoins at takahashi_explain.
+    branches:
+      - accept:
+          - prefix: ['', 文字を, ボタンの文字を, 字を]
+            core: [大きくできるかどうか聞いています, 大きくできるか聞いています, 大きくできるかどうか聞いているんだと思います, 大きくできるかどうか,
+              大きくできるか, 大きくできるかどうか知りたいんだと思います, 大きくできるか知りたいんだと思います, 大きくできるかどうか質問しています]
+          - できるかどうか聞いています
+          - できるかどうか聞いているんだと思います
+          - できるかどうか知りたいんだと思います
+          - できるか聞いています
+        next: takahashi_literal
+    next: takahashi_explain
+
+  takahashi_literal:
+    type: line
+    speaker: takahashi
+    text: 書いてあるとおりに読むと、そうですね。でも、それだけやないんです。
+    source: authored
+    hints:
+      ja: 文の意味としては、正しいです。でも、松田さんの本当の気持ちは、もう少しちがいます。
+      note: 「〜とおりに」＝〜と同じように。「〜やない」＝関西の言い方で「〜じゃない」。
+      en: Reading it just as it's written, yes. But that's not all it says.
+    next: takahashi_explain
+
+  takahashi_explain:
+    type: line
+    speaker: takahashi
+    text: 「できますか」て聞いてはるけど、中身は、「大きくしてほしい」というお願いです。お客さんは、はっきり「してください」とは、なかなか書かはらへんのです。
+    source: authored
+    hints:
+      ja: 聞いているように見えますが、本当は「大きくしてください」とたのんでいます。お客さんは、メールに、はっきり命令のようには書きません。
+      note: 「普通形＋という＋お願い」＝お願いの中身を言う形。「中身」＝中に入っているもの、本当の意味。「書かはらへん」＝関西の言い方で「お書きにならない」。
+      en: 'She''s asking "would it be possible", but what''s inside is a request: "please make it bigger". Clients hardly ever write "please do this" outright.'
+    teach: { words: [中身], grammar: [g-to-iu-naiyou] }
+    next: takahashi_osaka
+
+  takahashi_osaka:
+    type: line
+    speaker: takahashi
+    text: 大阪におった時、「急がなくてもいいです」というメールを、そのまま信じて、二週間ほっといたことがあるんです。えらい怒られましたわ。
+    source: authored
+    hints:
+      ja: 高橋さんは、前に、「急がなくていい」と書いてあったメールを信じて、二週間何もしませんでした。お客さんは、とても怒りました。
+      note: 「普通形＋という＋メール」＝メールの中身を言う形。「そのまま」＝変えないで、言われたとおりに。「ほっとく」＝何もしないで、そのままにしておく。「おった」＝関西の言い方で「いた」。
+      en: Back in Osaka, I once took a mail saying "there's no rush" at face value and left it for two weeks. I got a real telling-off.
+    teach: { words: [信じる, そのまま], grammar: [g-to-iu-naiyou] }
+    next: fujii_q
+
+  fujii_q:
+    type: line
+    speaker: fujii
+    text: メールって、書いてあることだけ読んでも、だめなんですね……。じゃあ、最後の「十日に、改めてご相談させてください」という一文にも、何かあるんでしょうか。
+    source: authored
+    hints:
+      ja: 藤井さんは、メールの最後の文にも、本当の意味があるか、聞いています。
+      note: 「普通形＋という＋一文」＝その文の中身を言う形。「一文」＝一つの文。
+      en: So with mails, it's no good just reading what's written... Then is there something in that last line too, "May I discuss it with you again on the 10th"?
+    teach: { words: [一文], grammar: [g-to-iu-naiyou] }
+    next: takahashi_monday
+
+  takahashi_monday:
+    type: line
+    speaker: takahashi
+    text: ありますね。ボタンのことだけやなくて、月曜日に、ほかにも話したいことがあるとみえますね。ほな、こっちも準備しときましょ。
+    source: authored
+    hints:
+      ja: 高橋さんは、松田さんには、月曜日に、ボタンのほかにも相談したいことがある、と考えています。だから、準備をしておきます。
+      note: 「〜とみえる」＝様子から、そうだと考える。「ほな」＝関西の言い方で「では」。「〜ときましょ」＝〜ておきましょう。
+      en: 'There is. Not just the button: it looks like she has other things she wants to talk about on Monday. Right, then let''s get ready on our side too.'
+    teach: { words: [準備], grammar: [g-to-mieru] }
+    next: reply_pick
+
+  # Both fine (not tracked).
+  reply_pick:
+    type: choice
+    text: 松田さんに、返事を書こう。
+    source: authored
+    hints:
+      ja: 文字を大きくする、と返事をしましょう。どちらでもいいです。
+      note: 「承知いたしました」＝わかりました（とてもていねいな言い方）。「お気づきの点」＝気がついたこと。
+      en: I'll write back to Matsuda-san.
+    options:
+      - text: 承知いたしました。ボタンの文字を大きくして、十日にお見せします。ほかにも、お気づきの点があれば、ぜひお聞かせください。
+        en: "Certainly. We'll make the button text bigger and show it to you on the 10th. If you've noticed anything else, please do let us know."
+        next: takahashi_size
+      - text: ご意見、ありがとうございます。文字を大きくした画面を、十日までにお送りいたします。
+        en: "Thank you for your comments. We'll send you the screen with bigger text before the 10th."
+        next: takahashi_size
+
+  takahashi_size:
+    type: line
+    speaker: takahashi
+    text: ええ返事やと思います。ほな、ボタンの大きさは、画面ごとにちがわへんように、全部そろえときましょか。
+    source: authored
+    hints:
+      ja: 高橋さんは、返事がいいと思っています。それから、どの画面でも、ボタンの大きさを同じにしよう、と言っています。
+      note: 「〜ごとに」＝その一つ一つで（画面ごとに＝それぞれの画面で）。「そろえる」＝同じにする。「ちがわへん」＝関西の言い方で「ちがわない」。
+      en: I think that's a good reply. Right then, let's make the buttons the same size everywhere, so they don't differ from screen to screen.
+    teach: { words: [そろえる], grammar: [g-goto-ni] }
+    next: fujii_note
+
+  fujii_note:
+    type: line
+    text: 藤井さんは、高橋さんの話が、よほどおもしろかったとみえて、まだ手帳に何か書いている。のぞくと、「メールは、書いてないことも読む」とあった。
+    source: authored
+    hints:
+      ja: 藤井さんは、高橋さんの話を、とてもおもしろいと思ったようです。手帳に、ずっとメモを書いています。
+      note: 「〜とみえて」＝様子から考えて、〜らしく（その理由で、あとのことが起きる）。「よほど」＝とても。「手帳」＝予定やメモを書く、小さいノート。
+      en: '藤井さん must have found 高橋さん''s talk really interesting: she''s still writing something in her notebook. When I peek, it says "With mails, read what isn''t written too."'
+    teach: { words: [よほど, 手帳], grammar: [g-to-mieru] }
+    next: close
+
+  close:
+    type: line
+    text: 二時。ボタンの文字を大きくして、ほかの画面も、一つずつ同じ大きさに直していく。藤井さんは、一つ直すごとに、テストをしてくれた。
+    source: authored
+    hints:
+      ja: ボタンの文字を大きくしました。ほかの画面も直しました。藤井さんは、一つ直したら、そのたびにテストしました。
+      note: 「〜ごとに」＝〜するたびに。「〜ていく」＝これから続けて〜する。「一つずつ」＝一つ、また一つ。
+      en: Two o'clock. I make the button text bigger and bring the other screens to the same size one by one. Each time I fix one, 藤井さん tests it.
+    teach: { words: [直す], grammar: [g-goto-ni] }
+    next: done
+
+  done:
+    type: end
