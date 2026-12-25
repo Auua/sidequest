@@ -18,3 +18,7 @@ No Gemini in Build 23: the controller does the language review and records it wi
 - Pins: 年配 1469090/2 (elderly), 一点 1165090/2 (one matter), ボタン 1123880/2 (push-button), そろえる 1406120/3 (to make uniform); gloss for キャンセル待ち (merged). Readings: 一時十分, 十分 じゅっぷん, 十日 とおか, 一文 いちぶん, 言うて ゆうて (base 言う).
 - Validate warnings kept: キャンセル待ち (merged, glossed), numbers, 青葉システム.
 - Open question: the new canon that the player mailed 松田さん a screen picture before Monday, and that 松田さん "has more to raise" on Monday, is for agent F's day161-matsuda-prep and next week's meeting to pick up (or ignore).
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; 高橋さん's Kansai and the new とみえる (conclusions about others from what is seen) are right; facts match days 149, 152 and news 158–159; no changes. Set `review: ai-checked`.

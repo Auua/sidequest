@@ -16,3 +16,7 @@ No Gemini in Build 23: the controller does the language review and records it wi
 - Pins: 地域 1420800, 承る 1349440/2 (to receive an order), 寄る 1219680/3 (to stop by), 控え 1279050/3 (stub, copy), しまう 1305380/3 (to put away), 合わせる 1284480/2 (to combine); glosses for 残りわずか (merged), お届け先. Readings: 九日 ここのか, 八日 ようか, the prices, 番号札, 花束, 承ります うけたまわります (base 承る).
 - Validate warnings kept: 残りわずか (merged, glossed), prices and counts (merged).
 - No male variants: the player's lines are polite and gender-neutral.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; 高橋さん's Kansai and the new とみえる (conclusions about others from what is seen) are right; facts match days 149, 152 and news 158–159; no changes. Set `review: ai-checked`.

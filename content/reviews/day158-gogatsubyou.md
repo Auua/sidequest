@@ -16,3 +16,7 @@ No Gemini in Build 23: the controller does the language review and records it wi
 - Pins: どんどん 1009320/2 (rapidly, steadily); glosses for 五月病, ざわざわ. Readings: the clock times, 五月病 ごがつびょう, 駐輪場, LINE らいん.
 - Validate warnings kept: clock times and counts (merged), LINE, ハルト (f-m), せる (びっくりさせた, tokenizer piece).
 - No male variants: the player's lines are gender-neutral casual; narration keeps 私 (allowed).
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; 高橋さん's Kansai and the new とみえる (conclusions about others from what is seen) are right; facts match days 149, 152 and news 158–159; no changes. Set `review: ai-checked`.

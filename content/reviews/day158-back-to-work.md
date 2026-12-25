@@ -18,3 +18,7 @@ No Gemini in Build 23: the controller does the language review and records it wi
 - Validate warnings kept: 八時四十五分／四十二件／三十件／二時間／一人一つ／十問 (merged numbers, not taught), 青葉システム (company name), 連休明け／つきましては (merged, glossed).
 - No male variants: the player never uses a first person; casual lines to 藤井さん are gender-neutral.
 - Open question: 藤井さん's office souvenir is "ずんだのお菓子" (generic); agent C's day156-souvenirs may name a specific 仙台 sweet for the player — the two can coexist (office vs neighbour gift).
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; 高橋さん's Kansai and the new とみえる (conclusions about others from what is seen) are right; facts match days 149, 152 and news 158–159; no changes. Set `review: ai-checked`.
