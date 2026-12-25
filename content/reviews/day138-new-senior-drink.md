@@ -16,3 +16,8 @@ No Gemini in Build 20: the controller does the language review and records it wi
 - Pins: ほんま 2001000 (本真), 一杯 1165670/2 (one drink), 生 1378450/7 noun (draught beer), 失礼 1320230/3 (to leave), 他人 1581400/3 (stranger). Readings: 一から, フリーマーケット (merged), 言うて (base 言う), 日本酒 にほんしゅ.
 - Validate warnings kept: せる (聞かせ／出させ causative stems), names.
 - Male players: the player is polite to all three, so no 僕 variants needed.
+
+## Claude review (2026-12-25)
+
+- `t_gw2` (base): day137-tea has 高橋さん going to 大阪 with his wife for GW → 「僕は、妻と大阪の実家に帰ります。切符、取るのに三十分も待ちましたわ。」; canon line updated.
+Set `review: ai-checked`.

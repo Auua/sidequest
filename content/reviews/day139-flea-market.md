@@ -15,3 +15,7 @@ No Gemini in Build 20: the controller does the language review and records it wi
 - Typed ask: the price question (いくらですか／おいくらですか／いくらでしょうか with これ／こちら／この一輪挿し…), or buying outright (これをください, same next); asking to pick it up first (手に取ってもいいですか, 見せてください…) branches to touch, then the price. Probe with the real dictionary: 39 answers (incl. 13 wrong: これ、いくら？, いくら, 高いですか, 安くしてください, 五百円ですか, これは何ですか, きれいですね, はい, いくらでしたか…), 0 mismatches after adding こちら／一輪挿しは and これください. Casual これ、いくら？ is kept out (an older stranger).
 - Pins: 人出 1368110, きらきら 1003500, 用 1546200/3 (お客さん用), フリマ gloss. Readings: 一輪挿し, 人出, 店番, フリーマーケット／フリマ (merged), 四百円.
 - Validate warnings kept: potential forms (歩ける, 買える, 運べる), price numbers, ずらりと (adverb form; not taught), 本当は (hint).
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

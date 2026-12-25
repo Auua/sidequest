@@ -14,3 +14,7 @@ No Gemini in Build 20: the controller does the language review and records it wi
 - Pins: かご 1590200 (籠, not 加護), 主人 1579780/2 (husband), 通う 1432850/2 (commute) with 通っ → base 通う, 引き出し 1601650/1 noun (drawer; the reading override with pos noun stops the verb card), しまう 1305380/3, 邪魔 1323500/2 (to visit), ぴったり 1010900/4, 前かご gloss. Readings: 二人 ふたり, 二台.
 - Validate warnings kept: 三十年, 二台 (counters), 受け取れる (potential, in a branch answer), せる (causative stems).
 - Male players: the player is polite to 佐藤さん, no variants needed.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

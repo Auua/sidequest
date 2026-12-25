@@ -15,3 +15,7 @@ No Gemini in Build 20: the controller does the language review and records it wi
 - Pins: 取る 1326980/10 (to reserve), わずか 1240750 (a little), 料金 1554280. Readings: the clock times, 改札, 一日 ついたち, 三日（月） with 月: げつ, the car numbers, 隣同士, LINE.
 - Validate warnings kept: the merged clock times and car numbers (not in JMdict; readings pinned), 乗れる／座れる (potential forms), ハルト (name, f-m).
 - No source sentence fits an online booking screen; all lines authored.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

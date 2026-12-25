@@ -14,3 +14,7 @@ No Gemini in Build 20: the controller does the language review and records it wi
 - No typed input (a short f-m scene; no target).
 - Pins: こぐ 1400530/2 (to pedal) with こい merged to base こぐ (kuromoji misses kana 漕ぐ), かざす 1634190/2, 上流 1354510/2, 沈む 1431670/2. Readings: 四時 よじ, 川面 かわも, 並んで (base 並ぶ).
 - Validate warnings kept: ハルト (name), カチッ (onomatopoeia), 百五十円.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.
