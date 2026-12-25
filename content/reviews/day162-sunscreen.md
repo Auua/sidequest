@@ -14,3 +14,7 @@ No Gemini in Build 24: the controller does the language review and records it wi
 - Pins: 防ぐ 1520190/1, 肌 1476450/1, 寄る 1219680/3 (stop by), 塗り直す authored gloss (JMdict only "repaint"). Readings: SPF えすぴーえふ, PA ぴーえー (kuromoji read PA as ぱ), 手の甲, 日焼け止め, prices.
 - validate warnings kept: 六時半, 二十分, the prices, 二、三時間 (merged numbers; not taught), SPF／PA (Latin letters, no entry).
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; checked against canon (days 37, 149, 158, 160, 161: the agenda, the gym visit in January) and news 162–163; `gym_member` has a fallback; no changes. Set `review: ai-checked`.

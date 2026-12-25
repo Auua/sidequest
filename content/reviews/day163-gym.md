@@ -14,3 +14,7 @@ No Gemini in Build 24: the controller does the language review and records it wi
 - Pins: 込む 1593410/1, こぐ 漕ぐ 1400530/2 (pedal), 伸ばす 1600290/2 (stretch), 足 1404630/2 (leg). Readings: こい → base こぐ (verb), お待ち → 待つ, 一日 いちにち, 回し → 回す.
 - validate warnings kept: 六時半, 四か月, 千百円, the minute counts, 三十秒, 10 (merged numbers; not taught).
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; checked against canon (days 37, 149, 158, 160, 161: the agenda, the gym visit in January) and news 162–163; `gym_member` has a fallback; no changes. Set `review: ai-checked`.

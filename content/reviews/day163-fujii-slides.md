@@ -17,3 +17,7 @@ No Gemini in Build 24: the controller does the language review and records it wi
 - Pins: 中身 1599430/2 (content), 細かい 1295530/3 (minor), 伝わる 1441900/4 (to come across). Readings: 一人 ひとり, 何でも なんでも, 四人, 大会議室, 新入社員, 発表会, 下書き. 発表会's gloss lists "class presentation" after "recital"; kept.
 - validate warnings kept: 受け方 (電話の受け方; not taught), 十二枚, 五枚 (merged counters).
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; checked against canon (days 37, 149, 158, 160, 161: the agenda, the gym visit in January) and news 162–163; `gym_member` has a fallback; no changes. Set `review: ai-checked`.

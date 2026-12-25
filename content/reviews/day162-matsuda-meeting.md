@@ -17,3 +17,7 @@ No Gemini in Build 24: the controller does the language review and records it wi
 - Pins: 番 2022640/2 (turn), 一回り 1161320/2 (one size), 年配 1469090/2, 助かる 1344380/3. Readings: 電話番号 merged, 眼鏡 めがね (card label shows JMdict's メガネ), お待ち／おかけ bases.
 - validate warnings kept: 一時五十分, 一時十五分, 二時五十分, 一時半, 九十分, 一時間半 (merged times; not taught), せる (させていただきます).
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; checked against canon (days 37, 149, 158, 160, 161: the agenda, the gym visit in January) and news 162–163; `gym_member` has a fallback; no changes. Set `review: ai-checked`.
