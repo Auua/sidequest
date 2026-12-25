@@ -1,0 +1,544 @@
+# Day 153, 夜 at the 実家 (Saturday 1 May 2027; no-walk slot `away: jikka`; all profiles; story ruling 7; C T). The first
+#   evening home for Golden Week (Sat 1 – Mon 3 May). Dinner in the 居間: 母's たけのこご飯 and 山菜の天ぷら (the bamboo
+#   shoots dug this morning by お隣のおばさん). The family gift per `gw_temiyage` (sake → 父 opens 「川霧」 at dinner;
+#   sweets or unset → the 最中 after dinner with tea). おばあちゃん asks about life in town; 父 asks the train time back;
+#   the player gives おばあちゃん her own gift per `gw_obaachan_gift` (yunomi → the blue 湯のみ; yokan or unset → 栗羊羹).
+#   f-m: lunch (唐揚げ, canon day 147) was such a rush that ハルト's proper greeting waited until tonight: before dinner he
+#   says his practised line (canon day 140, opened with 改めまして since he met 父 at the 改札 this morning), hands over
+#   the 手土産, slips (calls 父 「お父さん」 and corrects himself to お父様), and 父 answers in his polite way; 母 tells him to
+#   make himself at home; おばあちゃん's questions go to him (どこに住んでいるの, どんなお仕事をしているの) and he is good
+#   with her.
+# Canon before today: day 30 (父's car, 長旅、お疲れ様でした), day 35 (お隣のおばさん has known her since childhood), day 98
+#   (the river past the 実家, the 縁側), day 137 (母 airs her futon; f-m: the 客間), day 138 (the 十九時 train back on Mon
+#   3 May, arriving 二十二時十分), day 140 (ハルト's greeting: 「ハルトと申します。{player}さんと、お付き合いさせていただいて
+#   おります」), day 147 (川霧, 最中, 栗羊羹, 湯のみ; f-m lunch 唐揚げ; 父 meets them at the 改札 by car), day153-train-home
+#   (this morning: arrival 十時十分; the 下り crowded; f-m: ハルト met 父 briefly at the 改札).
+# New canon: 父 has worked at a printing company in the town (町の印刷会社) for thirty years and is off until 5 May; he has
+#   driven the road to the station every day for thirty years. おばあちゃん has lived in this house for sixty years. お隣の
+#   おばさん's bamboo shoots. Dinner after dark in the 居間 at the 座卓. 父 drives them to the station on Monday, leaving
+#   home at 六時. f-m: ハルト lives in the same town as the player; he is a 会社員 in sales (営業) at a company that makes
+#   machine parts, six years there. 父 told him 「お父さん」 is fine. ハルト LINEd from the 客間 at night.
+# Flow: open (f-m variant) → kitchen → cue (choice, both fine; f-m variant routes to h_greet) → [f-m: h_greet → h_fix →
+#   chichi_reply → mama_warm] → dinner → toast_br (gw_temiyage = sake → toast_sake, else toast_sweets) → father_work
+#   (ている経歴) → obaa_house (ている経歴) → obaa_q (choice; etiquette: base 「別に。ふつうだよ」, f-m: answering for ハルト →
+#   obaa_slip → obaa_again) → obaa_reply (f-m: ハルト answers, ている経歴) → warm → train_q (typed: 十九時; the arrival time
+#   branches to train_arr) → train_ok (ている経歴) → gift_give → gift_br (gw_obaachan_gift = yunomi → gift_cup, else
+#   gift_yokan) → close → done.
+# Grammar (bring-back target, every profile, nodes with no variant): g-te-iru-keireki on father_work (印刷会社に、もう三十年
+#   勤めています), obaa_house (この家にもう六十年住んでいる), train_ok (三十年、毎日走っています); f-m also on obaa_reply's
+#   variant (もう六年勤めています).
+# Speech: 父 polite to everyone (canon); 母 warm plain casual (〜のよ, 〜ね); おばあちゃん gentle (〜のよ, 〜のね, calls herself
+#   おばあちゃん); ハルト polite to the family (f-m only); the player plain casual to the family with no first person in her
+#   lines, so no male variants are needed (the family call the player by bare name).
+# Etiquette point (hedged): base — a short 「別に、ふつう」 to family who have waited to hear from you can sound as if you
+#   don't want to talk; f-m — a question put to your partner is usually his to answer.
+# Reads: gw_temiyage (sake | sweets; unset → sweets), gw_obaachan_gift (yokan | yunomi; unset → yokan). Flags set: none.
+# validate warnings kept: per profile, the f-m-only nodes (h_greet, h_fix, chichi_reply, mama_warm) are unreachable in
+#   f-f／m-f／m-m (cue's f-m variant routes there); ハルト (f-m variants; a name); merged times (二十二時十分, 十時十分 in
+#   train_q's branch; digits match); お隣, 改めまして, 付き合い (authored glosses); せる (させていただいて, not taught);
+#   陽太くん (merged for its reading; a name); senses.山ほど matches nothing in f-f／m-f／m-m (f-m variant only).
+id: day153-jikka-evening
+title: 夜・実家の夕ご飯
+review: unreviewed
+start: open
+readings:
+  実家: じっか
+  山ほど: やまほど
+  たけのこ: たけのこ
+  心ばかり: こころばかり
+  お隣: おとなり
+  昼寝: ひるね
+  唐揚げ: からあげ
+  客間: きゃくま
+  居間: いま
+  山菜: さんさい
+  天ぷら: てんぷら
+  座卓: ざたく
+  改めまして: あらためまして
+  お父様: おとうさま
+  川霧: かわぎり
+  辛口: からくち
+  最中: もなか
+  食後: しょくご
+  印刷: いんさつ
+  連休: れんきゅう
+  十九時: じゅうくじ
+  二十二時十分: にじゅうにじじゅっぷん
+  十時十分: じゅうじじゅっぷん
+  六時: ろくじ
+  月曜日: げつようび
+  栗羊羹: くりようかん
+  湯のみ: ゆのみ
+  紙袋: かみぶくろ
+  陽太くん: ようたくん
+  母さん: かあさん
+senses:
+  最中: { id: 1721230, sense: 1 }   # もなか: "wafer cake filled with bean jam" (not さいちゅう)
+  山ほど: 1755540
+  たけのこ: 1596900
+  心ばかり: 1793680
+  お父様: 2122780
+  向こう: { id: 1277140, sense: 3 }   # 向こうで: "there (somewhere distant)", where she lives now
+  しっかり: { id: 1594400, sense: 4 }  # しっかりしてきた: "reliably, levelheadedly"
+  寄せる: { id: 1219560, sense: 2 }    # お皿を寄せる: "to bring near"
+  送る: { id: 1402730, sense: 2 }      # 駅まで送る: "to see off, to escort"
+  営業: { id: 1173430, sense: 2 }      # 営業をしています: "sales"
+  お隣: { gloss: "next door; the people next door" }
+  改めまして: { gloss: "(greeting) let me introduce myself properly / once again (to someone met before)" }
+  付き合い: { gloss: "(お付き合い) going out together, a romantic relationship" }
+nodes:
+  open:
+    type: line
+    text: 実家に着いて、もう半日がたった。昼ご飯のあと、荷物を片づけて、少し昼寝をしてしまった。台所から、天ぷらを揚げる音が聞こえる。
+    variants:
+      - when: { player: female, partner: male }
+        text: 昼は、母が「冷めないうちに」と唐揚げを山ほど出したので、ハルトのちゃんとしたあいさつは、夜になってしまった。台所から、天ぷらを揚げる音が聞こえる。
+        hints:
+          ja: お昼は、すぐ唐揚げを食べたので、ハルトは家族にきちんとあいさつできませんでした。今、お母さんが天ぷらを作っています。
+          note: 「冷めないうちに」＝冷たくなる前に。「山ほど」＝とてもたくさん。「揚げる」＝熱い油で料理する。
+          en: 'At lunch Mum served a mountain of fried chicken "before it gets cold", so Haruto''s proper greeting had to wait until the evening. From the kitchen comes the sound of tempura frying.'
+        teach: { words: [山ほど, 揚げる] }
+    source: authored
+    hints:
+      ja: 実家に来て、半日です。お昼ご飯のあと、少し寝ました。お母さんが、台所で天ぷらを作っています。
+      note: 「半日がたつ」＝半日の時間が過ぎる。「昼寝」＝昼に少し寝ること。「〜てしまった」＝するつもりはなかったが、した。「揚げる」＝熱い油で料理する。
+      en: Half a day since I got home. After lunch I unpacked and ended up taking a little nap. From the kitchen comes the sound of tempura frying.
+    teach: { words: [昼寝, 揚げる] }
+    next: kitchen
+
+  kitchen:
+    type: line
+    speaker: mama
+    text: お隣のおばさんがね、今朝掘ったたけのこを持ってきてくれたのよ。今夜は、たけのこご飯と、山菜の天ぷら。
+    source: authored
+    hints:
+      ja: 隣の家の人が、たけのこをくれました。今日の夜ご飯は、たけのこのご飯と、山の野菜の天ぷらです。
+      note: 「お隣」＝隣の家（の人）。「掘る」＝土の中から取り出す。「たけのこ」＝竹の、若い芽。春に食べる。「山菜」＝山でとれる野菜。
+      en: The lady next door brought round some bamboo shoots she dug up this morning. Tonight it's bamboo-shoot rice and mountain-vegetable tempura.
+    teach: { words: [お隣, たけのこ, 山菜] }
+    next: cue
+
+  # Both fine. Base: to the table → dinner. f-m variant: ハルト before his greeting → the f-m path (h_greet).
+  cue:
+    type: choice
+    text: 「ご飯よー」と、母の声がした。居間に行くと、父とおばあちゃんが、もう座卓の前に座っていた。
+    source: authored
+    hints:
+      ja: お母さんが、ご飯ができたと呼びました。お父さんとおばあちゃんは、もうテーブルの前にいます。返事をしましょう。どちらでもいいです。
+      note: 「居間」＝家族がいっしょにいる部屋。「座卓」＝床に座って使う、低いテーブル。
+      en: '"Dinner!" Mum calls. In the living room, Dad and Grandma are already sitting at the low table.'
+    teach: { words: [居間, 座卓] }
+    options:
+      - text: はーい。何か運ぼうか？
+        en: Coming! Shall I carry something?
+        next: dinner
+      - text: うわあ、いいにおい。おなかすいた。
+        en: Wow, that smells good. I'm starving.
+        next: dinner
+    variants:
+      - when: { player: female, partner: male }
+        text: 居間に行く前に、客間からハルトが出てきた。シャツのボタンを、いちばん上までとめている。「……よし。ちゃんと、あいさつしてくる」
+        hints:
+          ja: ハルトが、きちんとした服で客間から出てきました。今から家族にあいさつします。ハルトに声をかけましょう。どちらでもいいです。
+          note: 「客間」＝お客さんが泊まったり、話したりする部屋。「ボタンをとめる」＝ボタンをかける。「よし」＝何かをすると決めた時の言葉。
+          en: 'Before we go in, Haruto comes out of the guest room, his shirt buttoned right up to the top. "...Right. I''m going to do this properly."'
+        teach: { words: [客間] }
+        options:
+          - text: 大丈夫。練習どおりで、いいからね。
+            en: You'll be fine. Just say it the way you practised.
+            next: h_greet
+          - text: 緊張してる？ でも、かっこいいよ。
+            en: Nervous? You look great, though.
+            next: h_greet
+
+  # f-m only (from cue's variant). His practised line from day 140, opened with 改めまして (he met 父 at the 改札).
+  h_greet:
+    type: line
+    speaker: partner
+    text: 改めまして、ハルトと申します。{player}さんと、お付き合いさせていただいております。こちら、心ばかりのものですが……お父さんに。
+    source: authored
+    hints:
+      ja: ハルトは、正座して、練習したあいさつをしました。そして、お土産をお父さんに渡します。
+      note: 「改めまして」＝もう一度、きちんと（前に会った人に、あいさつし直す時の言葉）。「付き合う」＝恋人として会う。「心ばかりのもの」＝小さな気持ちの物（贈り物を渡す時のていねいな言い方）。
+      en: Let me introduce myself properly. I'm Haruto. I've been seeing your daughter. This is just a small token... for you, Dad.
+    teach: { words: [改めまして, 付き合い, 心ばかり] }
+    next: h_fix
+
+  h_fix:
+    type: line
+    speaker: partner
+    text: ……あっ、すみません。{player}さんのお父様に、です。
+    source: authored
+    hints:
+      ja: ハルトは「お父さん」と言ってしまったので、あわてて「お父様」と言い直しました。
+      note: 「お父様」＝ほかの人のお父さん（とてもていねいな言い方）。恋人の親を、すぐ「お父さん」と呼ぶのは早いと思う人もいる。
+      en: "...Oh, I'm sorry. For your father, I mean."
+    teach: { words: [お父様] }
+    next: chichi_reply
+
+  chichi_reply:
+    type: line
+    speaker: chichi
+    text: ご丁寧に、ありがとうございます。「お父さん」で、かまいませんよ。遠いところ、よく来てくださいました。どうぞ、楽にしてください。
+    source: authored
+    hints:
+      ja: お父さんは、ていねいにお礼を言いました。「お父さん」と呼んでいいと言っています。そして、楽に座ってくださいと言いました。
+      note: 「ご丁寧に」＝ていねいにしてくれて（お礼の言葉）。「かまいません」＝問題ありません。「楽にする」＝体や気持ちを、固くしないでいる。
+      en: Thank you, that's very kind. "Dad" is perfectly fine. Thank you for coming all this way. Please, make yourself comfortable.
+    teach: { words: [丁寧, 楽] }
+    next: mama_warm
+
+  mama_warm:
+    type: line
+    speaker: mama
+    text: ハルトさん、そんなに固くならないで。自分の家だと思って、ゆっくりしていってね。さ、冷めないうちに食べましょう。
+    source: authored
+    hints:
+      ja: お母さんは、ハルトに、緊張しないで、自分の家のようにしてくださいと言っています。
+      note: 「固くなる」＝緊張して、体や話し方が固くなる。「〜だと思って」＝〜のつもりで。「冷めないうちに」＝冷たくなる前に。
+      en: Haruto, don't be so stiff. Think of this as your own home and take it easy. Now, let's eat before it gets cold.
+    next: dinner
+
+  dinner:
+    type: line
+    text: 座卓に、たけのこご飯と天ぷらが並んだ。四人で「いただきます」と手を合わせる。こうして家族で食べるのは、四月の結婚式のとき以来だ。
+    variants:
+      - when: { player: female, partner: male }
+        text: 座卓に、たけのこご飯と天ぷらが並んだ。五人で「いただきます」と手を合わせる。ハルトは、まだ正座のままだ。
+        hints:
+          ja: テーブルに料理があります。五人で、食べる前のあいさつをしました。ハルトは、まだきちんと座っています。
+          note: 「並ぶ」＝たくさんの物が、列になって置いてある。「手を合わせる」＝両手をつける。「正座」＝ひざを曲げて、足の上に座る、ていねいな座り方。「〜のまま」＝その形が変わらない。
+          en: Bamboo-shoot rice and tempura cover the low table. The five of us put our hands together and say "itadakimasu". Haruto is still sitting formally on his knees.
+        teach: { words: [正座] }
+    source: authored
+    hints:
+      ja: テーブルに料理があります。四人で、食べる前のあいさつをしました。家族でご飯を食べるのは、四月の結婚式から初めてです。
+      note: 「並ぶ」＝たくさんの物が、列になって置いてある。「手を合わせる」＝両手をつける。「〜以来」＝その時から、今まで。
+      en: Bamboo-shoot rice and tempura cover the low table. The four of us put our hands together and say "itadakimasu". It's the first time we've eaten together as a family since the wedding in April.
+    teach: { words: [以来] }
+    next: toast_br
+
+  # gw_temiyage = sake → 父 opens the 地酒 at dinner; sweets or unset → the 最中 after dinner (ruling 7).
+  toast_br:
+    type: branch
+    if: { flag: gw_temiyage, equals: sake }
+    then: toast_sake
+    else: toast_sweets
+
+  toast_sake:
+    type: line
+    speaker: chichi
+    text: '{player}が買ってきてくれた「川霧」、さっそく開けましょう。……うん、すっきりした辛口ですね。おいしい。'
+    variants:
+      - when: { player: female, partner: male }
+        text: ハルトさんにいただいた「川霧」、さっそく開けましょう。……うん、すっきりした辛口ですね。ハルトさんも、一杯いかがですか。
+        hints:
+          ja: お父さんは、ハルトからもらったお酒を、すぐに開けました。甘くない、おいしいお酒です。ハルトにも、すすめています。
+          note: 「いただく」＝もらう（謙譲語）。「さっそく」＝すぐに。「辛口」＝甘くない味。「一杯いかがですか」＝一杯飲みませんか（ていねいなすすめ方）。
+          en: Let's open the Kawagiri you brought us right away. ...Mm, a nice clean dry one. Will you have a glass too, Haruto?
+    source: authored
+    hints:
+      ja: お父さんは、あなたが買ってきたお酒を、すぐに開けました。甘くない、おいしいお酒です。
+      note: 「さっそく」＝すぐに。「すっきりした」＝さわやかで、後に残らない。「辛口」＝甘くない味。
+      en: Let's open the Kawagiri you brought right away. ...Mm, a nice clean dry one. Delicious.
+    teach: { words: [辛口] }
+    next: father_work
+
+  toast_sweets:
+    type: line
+    speaker: chichi
+    text: '{player}が買ってきてくれた最中は、食後に、お茶と一緒にいただきましょう。まずは、温かいうちに。'
+    variants:
+      - when: { player: female, partner: male }
+        text: ハルトさんにいただいた最中は、食後に、お茶と一緒にいただきましょう。まずは、温かいうちに。
+        hints:
+          ja: ハルトからもらったお菓子は、ご飯のあとで、お茶と一緒に食べます。今は、温かいご飯を食べましょう。
+          note: 「いただく」＝もらう／食べる（謙譲語）。「食後」＝食事のあと。「〜うちに」＝〜の間に（温かいうちに＝冷める前に）。
+          en: Let's have the monaka you brought us after dinner, with tea. First, let's eat while it's hot.
+    source: authored
+    hints:
+      ja: あなたが買ってきたお菓子は、ご飯のあとで、お茶と一緒に食べます。今は、温かいご飯を食べましょう。
+      note: 「食後」＝食事のあと。「いただく」＝食べる（謙譲語）。「〜うちに」＝〜の間に（温かいうちに＝冷める前に）。
+      en: Let's have the monaka you brought after dinner, with tea. First, let's eat while it's hot.
+    teach: { words: [最中, 食後] }
+    next: father_work
+
+  # Target g-te-iru-keireki (no variant: every profile sees this text).
+  father_work:
+    type: line
+    speaker: chichi
+    text: 会社は、五日まで休みです。町の印刷会社に、もう三十年勤めていますが、こんなにゆっくりできる連休は、久しぶりですね。
+    source: authored
+    hints:
+      ja: お父さんの会社は、五日まで休みです。お父さんは、三十年同じ会社で働いています。こんなに長い休みは、久しぶりです。
+      note: 「勤める」＝会社などで働く。「三十年勤めている」＝三十年前から今まで、その会社で働いてきた（その人の経歴を言う「〜ている」）。「連休」＝続いている休み。
+      en: The company's off until the fifth. I've been at the town's printing company thirty years now, but it's been a long time since I had a holiday this relaxed.
+    teach: { words: [印刷, 勤める, 連休], grammar: [g-te-iru-keireki] }
+    next: obaa_house
+
+  # Target g-te-iru-keireki (no variant).
+  obaa_house:
+    type: line
+    speaker: obaachan
+    text: たけのこを見ると、春だなあと思うのよ。おばあちゃんは、この家にもう六十年住んでいるけど、お隣のたけのこは、毎年本当においしいの。
+    source: authored
+    hints:
+      ja: おばあちゃんは、たけのこを見ると、春を感じます。おばあちゃんは、六十年この家にいます。隣の家のたけのこは、毎年おいしいです。
+      note: 「六十年住んでいる」＝六十年前から今まで、ここに住んできた（その人の経歴を言う「〜ている」）。「〜だなあと思う」＝心の中でそう感じる。
+      en: Whenever I see bamboo shoots, I think, ah, it's spring. I've lived in this house for sixty years now, and the bamboo shoots from next door are delicious every single year.
+    teach: { grammar: [g-te-iru-keireki] }
+    next: obaa_q
+
+  # Option 3 is the etiquette slip (its en is literal) → obaa_slip → obaa_again. Base: おばあちゃん asks the player;
+  #   f-m variant: she asks ハルト, and answering for him is the slip.
+  obaa_q:
+    type: choice
+    speaker: obaachan
+    text: '{player}は、向こうで毎日どうしているの？ ちゃんと食べているの？'
+    source: authored
+    hints:
+      ja: おばあちゃんは、町でのあなたの生活を聞いています。答えましょう。
+      note: 「向こう」＝ここでは、あなたが住んでいる町。「どうしているの」＝どんな生活をしているの。
+      en: How are you getting on over there, day to day? Are you eating properly?
+    teach: { words: [向こう] }
+    options:
+      - text: うん、ちゃんと自炊してるよ。最近は、自転車で通勤もしてるんだ。
+        en: Yes, I cook for myself. Lately I've been cycling to work, too.
+        next: obaa_reply
+      - text: うん。四月から、新しく入った後輩に、仕事を教えてるんだよ。
+        en: Yes. Since April I've been teaching a new junior at work.
+        next: obaa_reply
+      - text: 別に。ふつうだよ。
+        en: Nothing much. Just normal.
+        next: obaa_slip
+        etiquette:
+          ja: 「別に、ふつう」は短くて、話したくないように聞こえることがあります。会うのを楽しみに待っていた家族には、小さなことでも、一つ話すと喜ばれます。
+          en: A bare "nothing much, just normal" can sound as if you don't want to talk. Family who've been looking forward to seeing you are usually glad to hear even one small thing.
+    variants:
+      - when: { player: female, partner: male }
+        text: ハルトさんは、どこに住んでいるの？ どんなお仕事をしているの？
+        hints:
+          ja: おばあちゃんは、ハルトに、住んでいる所と仕事を聞いています。だれが答えるのがいいでしょうか。
+          note: 「どこに住んでいるの」＝住んでいる所はどこ。「どんなお仕事をしているの」＝仕事は何。「〜の？」＝やさしく聞く言い方。
+          en: Haruto, where do you live? And what kind of work do you do?
+        teach: {}
+        options:
+          - text: ハルト、おばあちゃんに教えてあげて。
+            en: Haruto, go on, tell Grandma.
+            next: obaa_reply
+          - text: おばあちゃん、ハルトの話、ゆっくり聞いてあげてね。
+            en: Grandma, take your time and hear Haruto out.
+            next: obaa_reply
+          - text: ハルトは、私と同じ町に住んでて、会社員だよ。
+            en: Haruto lives in the same town as me, and he works for a company.
+            next: obaa_slip
+            etiquette:
+              ja: おばあちゃんは、ハルトに聞いています。本人への質問に代わりに答えると、相手が話すチャンスがなくなってしまいます。恋人の家族は、本人の口から聞きたいことが多いです。
+              en: Grandma asked Haruto. Answering a question meant for someone else takes away their chance to speak, and a partner's family usually want to hear it from him.
+
+  obaa_slip:
+    type: line
+    speaker: obaachan
+    text: ……そう。ふつうが、いちばんね。
+    variants:
+      - when: { player: female, partner: male }
+        text: あらあら、{player}に聞いたんじゃないのよ。おばあちゃんは、ハルトさんの声が聞きたいの。
+        hints:
+          ja: おばあちゃんは笑っています。あなたではなく、ハルトに答えてほしかったのです。
+          note: 「あらあら」＝少しおどろいた時の、やさしい言い方。「〜んじゃない」＝〜したのではない。
+          en: Oh my, I wasn't asking you, dear. I want to hear Haruto's voice.
+    source: authored
+    hints:
+      ja: おばあちゃんは「そう」と言いましたが、少しさびしそうです。もっと話を聞きたかったようです。
+      note: 「ふつうが、いちばん」＝変わったことがないのが、いちばんいい。
+      en: "...I see. Normal is best, I suppose."
+    next: obaa_again
+
+  # After the slip: only the two remaining answers.
+  obaa_again:
+    type: choice
+    text: おばあちゃんは、カレンダーに丸をつけて、毎朝この日を待っていたのだ。もう少し、ちゃんと話そう。
+    source: authored
+    hints:
+      ja: おばあちゃんは、あなたが来る日を楽しみにしていました。何か一つ、話しましょう。
+      note: 「丸をつける」＝○を書く。「〜のだ」＝わかったことを、自分に言う言い方。
+      en: Grandma circled this day on her calendar and looked at it every morning. I should tell her properly.
+    options:
+      - text: ごめん。実はね、ちゃんと自炊してるし、最近は自転車で通勤もしてるんだ。
+        en: Sorry. Actually, I cook for myself, and lately I've been cycling to work, too.
+        next: obaa_reply
+      - text: ごめん。実はね、四月から、新しく入った後輩に、仕事を教えてるんだよ。
+        en: Sorry. Actually, since April I've been teaching a new junior at work.
+        next: obaa_reply
+    variants:
+      - when: { player: female, partner: male }
+        text: そうだった。おばあちゃんは、ハルトに聞いたんだ。ハルトの方を見ると、少し笑って、背中をのばした。
+        hints:
+          ja: 質問は、ハルトへのものでした。ハルトに答えてもらいましょう。
+          note: 「〜の方を見る」＝〜がいる所を見る。「背中をのばす」＝体をまっすぐにする。
+          en: Of course, Grandma asked Haruto. When I look at him, he smiles a little and straightens his back.
+        options:
+          - text: ごめん、ハルト。おばあちゃんに教えてあげて。
+            en: Sorry, Haruto. Go on, tell Grandma.
+            next: obaa_reply
+          - text: ごめんね。おばあちゃん、ハルトの話、聞いてあげて。
+            en: Sorry. Grandma, hear it from Haruto.
+            next: obaa_reply
+
+  obaa_reply:
+    type: line
+    speaker: obaachan
+    text: そう、がんばっているのね。顔を見たら、わかるわ。前より、しっかりしてきたもの。
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: '{player}さんと同じ町に住んでいます。仕事は会社員で、機械の部品を作る会社で営業をしています。もう六年勤めています。'
+        hints:
+          ja: ハルトは、あなたと同じ町に住んでいます。機械の部品の会社で、営業の仕事を六年しています。
+          note: 「部品」＝機械を作っている、小さなもの。「営業」＝お客さんに会って、物を売る仕事。「六年勤めている」＝六年前から今まで、その会社で働いてきた（経歴の「〜ている」）。
+          en: I live in the same town as your granddaughter. I'm a company employee, in sales at a firm that makes machine parts. I've been there six years now.
+        teach: { words: [部品, 営業, 勤める], grammar: [g-te-iru-keireki] }
+    source: authored
+    hints:
+      ja: おばあちゃんは、あなたががんばっていることが、顔を見てわかります。前より、大人になったと思っています。
+      note: 「しっかりする」＝考えや行動が、ちゃんとしている。「〜てきた」＝だんだんそうなった。「〜もの」＝理由を言う、やわらかい言い方。
+      en: I see, you're working hard. I can tell from your face. You've become more steady than before.
+    teach: { words: [しっかり] }
+    next: warm
+
+  warm:
+    type: line
+    text: おばあちゃんは、うれしそうにうなずいて、お茶をいれ直してくれた。父は黙って、天ぷらのお皿をこちらへ寄せた。
+    variants:
+      - when: { player: female, partner: male }
+        text: おばあちゃんは「営業なら、お話が上手なはずね」と笑った。ハルトは、おばあちゃんの昔の話にも、何度もうなずいている。いつの間にか、正座もくずしていた。
+        hints:
+          ja: おばあちゃんはハルトをほめました。ハルトは、おばあちゃんの話をよく聞いています。もう緊張していません。
+          note: 「〜はずね」＝きっと〜でしょう。「うなずく」＝「はい」の気持ちで、頭を下に動かす。「いつの間にか」＝気がつかないうちに。「正座をくずす」＝楽な座り方にする。
+          en: '"If you''re in sales, you must be a good talker," Grandma laughs. Haruto keeps nodding along to her old stories too. Before I knew it, he''d even stopped sitting on his knees.'
+        teach: { words: [いつの間にか] }
+    source: authored
+    hints:
+      ja: おばあちゃんは喜んで、お茶をもう一度いれてくれました。お父さんは何も言わないで、天ぷらをあなたの前に動かしました。
+      note: 「うなずく」＝「はい」の気持ちで、頭を下に動かす。「いれ直す」＝もう一度いれる。「黙る」＝何も言わない。「寄せる」＝近くに動かす。
+      en: Grandma nods happily and pours me fresh tea. Dad, without a word, slides the tempura plate my way.
+    teach: { words: [黙る, 寄せる] }
+    next: train_q
+
+  # Typed: the train back (canon day 138: Mon 3 May 十九時発 → 二十二時十分着). The arrival time is a natural answer
+  #   too and branches to train_arr. 七時 alone is accepted (the family know it is the evening train).
+  train_q:
+    type: input
+    speaker: chichi
+    text: '{player}、月曜日は、何時の新幹線ですか。駅まで、車で送ります。'
+    variants:
+      - when: { player: female, partner: male }
+        text: '{player}、月曜日は、何時の新幹線ですか。お二人とも、駅まで車で送ります。'
+        hints:
+          ja: 帰りの新幹線の時間を答えましょう。「十九時」
+          note: 「何時の新幹線」＝何時に出る新幹線。「お二人とも」＝二人とも（ていねいな言い方）。「送る」＝ここでは、車で一緒に行く。
+          en: What time is your shinkansen on Monday? I'll drive you both to the station.
+    source: authored
+    hints:
+      ja: 帰りの新幹線の時間を答えましょう。「十九時」
+      note: 「何時の新幹線」＝何時に出る新幹線。「送る」＝ここでは、車で一緒に行く。
+      en: What time is your shinkansen on Monday? I'll drive you to the station.
+    teach: { words: [送る] }
+    accept:
+      - prefix: ['', うん、, 夜の, 夜, 月曜日の, 月曜日は, 帰りは]
+        core: [十九時, 十九時です, 十九時だ, 十九時の新幹線, 十九時の新幹線です, 十九時発, 十九時発です, 十九時に出る, 十九時に出ます, 十九時に乗る, 十九時ちょうど, 十九時ちょうどです, 十九時の新幹線で帰る, 七時, 七時です, 七時の新幹線, 七時発, 七時に出る, 七時の新幹線で帰る]
+    next: train_ok
+    branches:
+      - accept:
+          - prefix: ['', 夜の, 月曜日の, 向こうに]
+            core: [二十二時十分に着く, 二十二時十分着, 二十二時十分に着きます, 十時十分に着く, 十時十分着, 十時過ぎに着く]
+          - 着くのは二十二時十分
+          - 向こうに着くのは二十二時十分
+        next: train_arr
+
+  train_arr:
+    type: line
+    speaker: chichi
+    text: 二十二時十分に着くのは、十九時の新幹線ですね。着いたら、母さんに連絡してください。
+    source: authored
+    hints:
+      ja: 着く時間が二十二時十分なら、出るのは十九時です。お父さんは、着いたら連絡してほしいと言っています。
+      note: 「着く」＝その場所に来る。「母さん」＝お父さんが、お母さんを呼ぶ言い方。
+      en: Arriving at 22:10, that's the seven o'clock train. Please let your mother know when you get in.
+    next: train_ok
+
+  # g-te-iru-keireki (no variant): the road 父 has driven every day for thirty years.
+  train_ok:
+    type: line
+    speaker: chichi
+    text: 十九時ですね。では、六時に家を出ましょう。駅までの道は、もう三十年、毎日走っていますから、任せてください。
+    source: authored
+    hints:
+      ja: 十九時の新幹線なので、六時に家を出ます。お父さんは三十年、毎日その道を運転しているので、安心です。
+      note: 「三十年、毎日走っている」＝三十年前から今まで、毎日その道を運転してきた（経歴の「〜ている」）。「任せる」＝人にしてもらう。
+      en: Seven in the evening, then. We'll leave the house at six. I've driven the road to the station every day for thirty years, so leave it to me.
+    teach: { words: [任せる], grammar: [g-te-iru-keireki] }
+    next: gift_give
+
+  gift_give:
+    type: line
+    text: 食後、自分の部屋から、デパートの紙袋を持ってきた。「おばあちゃん、これ、お土産」と渡すと、おばあちゃんは目を丸くした。
+    source: authored
+    hints:
+      ja: ご飯のあと、部屋からお土産を持ってきて、おばあちゃんに渡しました。おばあちゃんは、とてもおどろきました。
+      note: 「食後」＝食事のあと。「紙袋」＝紙でできた袋。「目を丸くする」＝おどろいて、目を大きく開ける。
+      en: After dinner I fetch the department-store bag from my room. "Grandma, this is for you," I say, and her eyes go round.
+    next: gift_br
+
+  # gw_obaachan_gift = yunomi → gift_cup; yokan or unset → gift_yokan.
+  gift_br:
+    type: branch
+    if: { flag: gw_obaachan_gift, equals: yunomi }
+    then: gift_cup
+    else: gift_yokan
+
+  gift_yokan:
+    type: line
+    speaker: obaachan
+    text: あら、栗羊羹！ おばあちゃんが甘い物が好きなの、ちゃんと覚えていてくれたのね。明日、試合から帰ったら、三時のお茶でいただくわ。
+    source: authored
+    hints:
+      ja: おばあちゃんは、栗の羊羹をもらって喜んでいます。明日、三時のお茶の時に食べます。
+      note: 「栗羊羹」＝栗の入った、あんこの和菓子。「覚えていてくれた」＝忘れないでいてくれた。「いただく」＝食べる（謙譲語）。
+      en: Oh, chestnut yokan! You remembered I love sweet things. I'll have it with my three o'clock tea tomorrow, after the match.
+    teach: { words: [栗羊羹] }
+    next: close
+
+  gift_cup:
+    type: line
+    speaker: obaachan
+    text: まあ、きれいな青。……明日から、毎朝この湯のみでお茶を飲むわ。{player}が選んでくれたんだもの、大事にしなくちゃね。
+    source: authored
+    hints:
+      ja: おばあちゃんは、青い湯のみをもらって喜んでいます。毎朝これでお茶を飲むと言っています。
+      note: 「湯のみ」＝お茶を飲む器。「〜んだもの」＝理由を言う、やわらかい言い方。「大事にする」＝大切に使う。
+      en: Oh, what a lovely blue. ...From tomorrow I'll drink my tea from this every morning. You chose it for me, so I must take good care of it.
+    teach: { words: [湯のみ] }
+    next: close
+
+  close:
+    type: line
+    text: 夜、自分の部屋に戻ると、母が干してくれた布団が、ふかふかだった。窓の外で、川の音がする。明日は、陽太くんの試合だ。
+    variants:
+      - when: { player: female, partner: male }
+        text: 夜、自分の部屋に戻ると、客間のハルトからLINEが来た。「今日の俺、大丈夫だった？ おばあちゃん、すごくいい人だな」。大丈夫だったよ、と返して、ふかふかの布団に入った。
+        hints:
+          ja: 部屋に戻ると、ハルトからメッセージが来ました。今日の自分は大丈夫だったか、聞いています。あなたは「大丈夫だった」と返事をして、寝ます。
+          note: 「戻る」＝前にいた所に帰る。「返す」＝ここでは、返事をする。「ふかふか」＝やわらかくて、ふくらんでいる。
+          en: 'Back in my room, a LINE comes from Haruto in the guest room. "Was I okay today? Your grandma''s really lovely." It was fine, I reply, and slip under my fluffy futon.'
+        teach: { words: [ふかふか] }
+    source: authored
+    hints:
+      ja: 部屋に戻ると、お母さんが干した布団が、やわらかかったです。外で川の音がします。明日は陽太くんの試合です。
+      note: 「戻る」＝前にいた所に帰る。「干す」＝日に当てて、かわかす。「ふかふか」＝やわらかくて、ふくらんでいる。
+      en: Back in my room at night, the futon Mum aired for me is soft and fluffy. Outside the window, the sound of the river. Tomorrow is Yota's match.
+    teach: { words: [干す, ふかふか] }
+    next: done
+
+  done:
+    type: end
