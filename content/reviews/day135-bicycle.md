@@ -14,3 +14,7 @@ No Gemini in Build 20: the controller does the language review and records it wi
 - No male variants needed: the player speaks polite です／ます throughout.
 - Pins: 防犯登録 authored gloss (no JMdict entry), 控え 1279050/3 (copy, stub), こぐ 1400530/2 (pedal), つぶれる 1433830/2 (go under). Readings: ２９，８００円 (merged), 二十七 にじゅうなな, prices, 三段変速, 車体番号, 努力義務.
 - Validate warnings kept: prices and 六時半 (merged readings), 三段変速／車体番号／防犯登録 (merged; not JMdict headwords), 本当は (hint), V (hint notes).
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

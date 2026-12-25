@@ -14,3 +14,8 @@ No Gemini in Build 20: the controller does the language review and records it wi
 - Variants: male {player}くん in m_thanks and m_which; 僕 in reply option 2; f-m: 美咲ちゃん asks to see her boyfriend's photo (彼氏さん; she knows of him from 恵子おばさん, canon day 104) — no partner line, nothing in other profiles.
 - Pins: 載せる 1600270/9 (SNSに載せる: publish), 式 1319060/3 (wedding ceremony), 寝ぐせ 1793060/1 (merged), お気に入り 1610620/1.
 - Validate warnings kept: SNS, LINE (readings pinned), 四枚.
+
+## Claude review (2026-12-25)
+
+- `chichi`: 父 speaks polite to everyone (canon) → 「いい式でした。」
+Set `review: ai-checked`.

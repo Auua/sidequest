@@ -15,3 +15,8 @@ No Gemini in Build 20: the controller does the language review and records it wi
 - Male variant: tell option 1 (僕 for 私).
 - Pins/readings: 再検査 1292620 (merged), とる 1326980/7 (朝食をとる), 方 かた (C判定の方は), 十分 じゅっぷん (十分早く起きる), 一人一人 ひとりひとり, １．０ いってんれい, ０．６ れいてんろく, A–D letters.
 - Validate warnings kept: １．０ (merged reading), 半年後 (merged), A／C letters, V (in hint notes).
+
+## Claude review (2026-12-25)
+
+- `close`: her hay-fever pills are 朝・夜 (canon day 129), not a midday tablet → only the eye drops.
+Set `review: ai-checked`.

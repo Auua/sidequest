@@ -15,3 +15,7 @@ No Gemini in Build 20: the controller does the language review and records it wi
 - Male variant: promise option 1 (僕).
 - Readings/pins: 辛い からい (kuromoji gave つらい; pinned 1365850/1), 何でも なんでも, 上 うえ (いちばん上の), 川沿い (merged, 1390040), 迷う 1532710/2 (hesitate), あっさり 1000360/2 (lightly seasoned), 上り (base 上る).
 - Validate warnings kept: machine prices (850 …), 選べる／買える (potentials), せる.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.
