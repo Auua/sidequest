@@ -1,0 +1,331 @@
+# Day 160, 夜 at home (Saturday 8 May 2027; profiles: [f-f, m-f, m-m]; story ruling 7; C T). 藤井さん comes at 六時 (as
+#   agreed on the ride this noon, day160-bike-ride) with the 油麩 she brought back from 仙台 and her mother's recipe in her
+#   notebook: 油麩丼 (fried wheat gluten simmered with onion in sweet-salty dashi and bound with egg, over rice). The player
+#   bought the eggs. She learned it in her mother's kitchen over Golden Week. Her mother's rule: don't rush, simmer it
+#   slowly so the taste soaks in. Seasoning it before she has tasted is the slip. She sends a photo to her mother and asks
+#   the player for a word for her (typed).
+# Canon before today: day 125 / 141 (藤井さん in 206, her first time living alone), day 145 (she went home to 仙台 1–4 May,
+#   looking forward to her mother's cooking; some nights she can't sleep well), day 150 (ずんだ餅, 牛タン),
+#   day160-bike-ride (油麩 from 仙台; 六時; the player gets the eggs).
+# Flow: open → f_hi → f_fu (油麩 explained) → recipe (document: 薄く切る: target) → egg_q (typed: 二個) → egg_ok → cut
+#   (薄く切った: target) → f_mama (ゆっくり煮る; 味がしみる) → simmer (においがする) → taste (choice; etiquette: adding soy
+#   sauce before she tastes → slip → again) → f_taste → egg (軽く混ぜて: target) → serve → eat (choice, both fine;
+#   fujii +1) → f_home → msg_q (typed: a word for her mother) → f_sent → close → done.
+# Grammar: g-adj-adverb (a day-160 target repeated here; this quest is not all-profile, so it does not count): recipe,
+#   cut, egg. Review: g-ga-suru (simmer), g-te-oku (open), g-to-iu-no-wa (f_fu: 油麩というのは…のことです).
+# Speech: 藤井さん polite (〜です／〜ます, 〜んです); the player plain to her (no first person in her lines, so no male
+#   variants); her mother quoted plain.
+# Etiquette point (hedged): when a guest is cooking a family recipe, changing the seasoning before she has tasted it can
+#   feel like correcting her mother's dish; people usually ask or let the cook taste first.
+# Reads: none. Flags set: none. Relationship fujii +1 on eat.
+# New canon (docs/canon.md "Day 160 cooking").
+# validate warnings kept: 油麩／油麩丼 (pinned with authored glosses; not in JMdict), 二個／二センチ (merged numbers),
+#   ①–⑤ (the recipe's step numbers), せる (しみこませる), ゅわっと (kuromoji splits じゅわっと; not taught).
+id: day160-cooking
+title: 夜・藤井さんの油麩丼
+review: unreviewed
+profiles: [f-f, m-f, m-m]
+start: open
+readings:
+  六時: ろくじ
+  藤井: ふじい
+  仙台: せんだい
+  宮城: みやぎ
+  油麩: あぶらふ
+  油麩丼: あぶらふどん
+  仙台麩: せんだいふ
+  二人分: ふたりぶん
+  二個: にこ
+  半分: はんぶん
+  一本: いっぽん
+  二センチ: にせんち
+  大さじ: おおさじ
+  弱火: よわび
+  一言: ひとこと
+  玉ねぎ: たまねぎ
+  甘辛い: あまからい
+senses:
+  油麩: { gloss: "aburafu (deep-fried wheat gluten, a Miyagi speciality; also called Sendai-fu)" }
+  油麩丼: { gloss: "aburafu-don (fried wheat gluten simmered with onion and egg, over rice)" }
+  しみる: { id: 1391120, sense: 1 }
+  吸う: { id: 1228260, sense: 3 }   # だしを吸う: "to absorb, to soak up"
+  できあがり: 1340600
+  甘辛い: 1790050
+nodes:
+  open:
+    type: line
+    text: 六時ちょうどに、チャイムが鳴った。卵は、昼のうちに買っておいた。
+    source: authored
+    hints:
+      ja: 六時に、藤井さんが来ました。卵は、もう買ってあります。
+      note: 「チャイム」＝玄関のベル。「昼のうちに」＝昼の間に。「買っておく」＝前もって買う（〜ておく）。
+      en: The doorbell rang at six on the dot. I'd bought the eggs earlier in the afternoon.
+    teach: { words: [チャイム], grammar: [g-te-oku] }
+    next: f_hi
+
+  f_hi:
+    type: line
+    speaker: fujii
+    text: こんばんは、お邪魔します！ 油麩と、玉ねぎと、母のレシピを持ってきました。今日は、油麩丼を作ります。
+    source: authored
+    hints:
+      ja: 藤井さんは、材料とお母さんの作り方のメモを持ってきました。油麩の料理を作ります。
+      note: 「お邪魔します」＝人の家に入る時のあいさつ。「レシピ」＝料理の作り方。「丼」＝大きい茶わんに、ご飯とおかずをのせた料理。
+      en: Good evening, sorry to barge in! I've brought the aburafu, an onion and my mum's recipe. Tonight we're making aburafu-don.
+    teach: { words: [レシピ, 油麩丼] }
+    next: f_fu
+
+  f_fu:
+    type: line
+    speaker: fujii
+    text: 油麩というのは、麩を油で揚げたもののことです。仙台では、「仙台麩」とも言うんですよ。
+    source: authored
+    hints:
+      ja: 藤井さんは、油麩が何か、説明しています。小麦から作る麩を、油で揚げたものです。
+      note: 「AというのはBのことです」＝Aという言葉の意味を説明する言い方。「揚げる」＝熱い油の中で料理する。
+      en: Aburafu is fu (wheat gluten) that's been deep-fried. In Sendai people call it "Sendai-fu" too.
+    teach: { words: [油麩, 揚げる], grammar: [g-to-iu-no-wa] }
+    next: recipe
+
+  recipe:
+    type: line
+    style: document
+    text: 母の油麩丼（二人分）　油麩　一本／玉ねぎ　半分／卵　二個／だし、しょうゆ、みりん、砂糖。①油麩を、二センチぐらいに切る。②玉ねぎを、薄く切る。③だしで玉ねぎを煮て、油麩を入れる。④弱火でゆっくり煮て、味をしみこませる。⑤卵を軽く混ぜて、回し入れる。ご飯にのせて、できあがり。
+    source: authored
+    hints:
+      ja: 藤井さんのお母さんの作り方です。二人分で、卵は二個使います。玉ねぎはうすく切ります。
+      note: 「薄く切る」「軽く混ぜる」＝い形容詞〜く＋動詞（どのように切るか、混ぜるか）。「弱火」＝小さい火。「回し入れる」＝円をかくように、入れる。「しみこむ」＝中まで入る。
+      en: "Mum's aburafu-don (for two): 1 stick of aburafu / half an onion / 2 eggs / dashi, soy sauce, mirin, sugar. 1. Cut the aburafu into pieces about 2 cm thick. 2. Slice the onion thinly. 3. Simmer the onion in the dashi and add the aburafu. 4. Simmer slowly on a low heat so the flavour soaks in. 5. Beat the eggs lightly and pour them round the pan. Put it on rice and it's done."
+    teach: { words: [二人分, 薄い, 弱火, 混ぜる], grammar: [g-adj-adverb] }
+    next: egg_q
+
+  # Typed: the eggs for two (the recipe: 卵 二個). Rejected: 三個, 一個, 四つ, bare はい.
+  egg_q:
+    type: input
+    speaker: fujii
+    text: えっと、卵は、いくつでしたっけ？ ノート、向こうに置いてきちゃいました。
+    source: authored
+    hints:
+      ja: レシピには、卵は二個と書いてありました。「二個だよ」と答えましょう。
+      note: 「いくつ」＝何個。「〜でしたっけ」＝忘れたことを確かめる言い方。
+      en: Um, how many eggs was it again? I've left the notebook over there.
+    accept:
+      - 二個
+      - prefix: ['', 卵は, 二人分で, 卵は二人分で, 二人分だから]
+        core: [二個, 二つ, 二個です, 二つです, 二個だった, 二つだった, 二個だったよ, 二個使う, 二つ使う, 二個使います, 二つ使います, 二個だって, 二個って書いてあった, 二個って書いてあったよ, 二個入れる, 二つ入れる, 二個入れます, 二個って書いてありました, 二個かな, 二個だと思う, 二つだと思う, 二個だったと思う, 二つだったと思う, 二個でした, 二つでした]
+      - prefix: ['', たぶん, 確か]
+        core: [二個, 二つ, 卵二個, 卵二つ]
+    next: egg_ok
+
+  egg_ok:
+    type: line
+    speaker: fujii
+    text: 二個ですね。ありがとうございます。じゃあ、私は油麩を切るので、玉ねぎをお願いしてもいいですか？
+    source: authored
+    hints:
+      ja: 藤井さんは油麩を切ります。玉ねぎを切ってほしいと言っています。
+      note: 「お願いしてもいいですか」＝頼む時のていねいな言い方。
+      en: Two, right. Thanks. Then I'll cut the aburafu, so could you do the onion?
+    next: cut
+
+  cut:
+    type: line
+    text: 言われたとおり、玉ねぎを薄く切った。横で藤井さんが、油麩を、同じ大きさに、ていねいに切っていく。
+    source: authored
+    hints:
+      ja: 玉ねぎをうすく切りました。藤井さんは、油麩をきれいに切っています。
+      note: 「薄く切る」＝うすい様子で切る（い形容詞〜く＋動詞）。「同じ大きさ」＝大きさが同じ。「ていねいに」＝気をつけて、きちんと。
+      en: As I was told, I sliced the onion thinly. Beside me, 藤井さん carefully cut the aburafu into pieces of the same size.
+    teach: { grammar: [g-adj-adverb] }
+    next: f_mama
+
+  f_mama:
+    type: line
+    speaker: fujii
+    text: 母が、台所でいつも言うんです。「あわてないで、弱火でゆっくり。味がしみるまで、待ちなさい」って。
+    source: authored
+    hints:
+      ja: お母さんは、急がないで、小さい火で長く煮るように、と言います。味が中まで入るまで、待ちます。
+      note: 「あわてる」＝急いで、落ち着かない。「しみる」＝水や味が、中まで入る。「〜なさい」＝親が子供に言う、命令の形。
+      en: "Mum always says it in the kitchen: \"Don't rush. Low heat, nice and slow. Wait till the flavour soaks in.\""
+    teach: { words: [あわてる, しみる] }
+    next: simmer
+
+  simmer:
+    type: line
+    text: 鍋の中で、油麩がだしを吸って、ふっくらしてきた。部屋中に、甘辛いにおいがする。
+    source: authored
+    hints:
+      ja: 油麩が、だしを中に入れて、やわらかくなりました。あまくて、しょっぱいにおいがします。
+      note: 「吸う」＝中に取り入れる。「ふっくら」＝やわらかく、ふくらんだ様子。「においがする」＝においを感じる。
+      en: In the pan, the aburafu soaked up the dashi and plumped up. The whole flat smelled sweet and salty.
+    teach: { words: [吸う], grammar: [g-ga-suru] }
+    next: taste
+
+  # Options 1–2 fine; option 3 is the slip (its en is literal) → slip → again (the other two).
+  taste:
+    type: choice
+    text: 藤井さんが、小皿を出して、味見をしようとしている。
+    source: authored
+    hints:
+      ja: 藤井さんが、味を確かめようとしています。どうしましょうか。
+      note: 「味見」＝料理の味を、少し食べてみること。「小皿」＝小さいお皿。
+      en: 藤井さん was getting out a little plate to taste it.
+    teach: { words: [味見] }
+    options:
+      - text: どう？ お母さんの味になってる？
+        en: How is it? Does it taste like your mum's?
+        next: f_taste
+      - text: いいにおい。味見、お願いね。
+        en: Smells great. You do the tasting.
+        next: f_taste
+      - text: ちょっと薄くない？ しょうゆ、足しておくね。
+        en: Isn't it a bit bland? I'll add some soy sauce.
+        next: slip
+        etiquette:
+          ja: 相手が家の料理を作っている時に、その人が味見をする前に、味を変えてしまうと、お母さんの味を直されたように感じることがあります。ふつうは、先に聞くか、作っている人に味見をしてもらいます。
+          en: When someone is cooking a family recipe, changing the seasoning before they've tasted it can feel as if you're correcting their mother's cooking. People usually ask first, or let the cook taste it.
+
+  slip:
+    type: line
+    speaker: fujii
+    text: あっ……。えっと、母は、いつもこのくらいなんです。卵を入れると、ちょうどよくなるので……。
+    source: authored
+    hints:
+      ja: 藤井さんは、少し困っています。お母さんは、この味で作ります。卵が入ると、ちょうどいい味になるそうです。
+      note: 「このくらい」＝この程度。「ちょうどよくなる」＝いい具合になる。
+      en: Oh... Um, Mum always makes it about like this. Once the egg goes in, it comes out just right, so...
+    next: again
+
+  again:
+    type: choice
+    text: しょうゆのびんを、そっと戻した。お母さんのレシピだった。
+    source: authored
+    hints:
+      ja: しょうゆを入れるのを、やめました。藤井さんに、ひとこと言いましょう。
+      note: 「びん」＝ガラスの入れ物。「戻す」＝元の所に置く。
+      en: I quietly put the soy sauce bottle back. It was her mum's recipe.
+    options:
+      - text: ごめん。お母さんの味が、いちばんだよね。味見、お願い。
+        en: Sorry. Your mum's way is best, of course. You taste it.
+        next: f_taste
+      - text: ごめんね。じゃあ、このままで。
+        en: Sorry. Let's leave it as it is, then.
+        next: f_taste
+
+  f_taste:
+    type: line
+    speaker: fujii
+    text: ……うん、母の味です。じゃあ、卵、いきますね。
+    source: authored
+    hints:
+      ja: 藤井さんは味見をしました。お母さんの料理と同じ味です。次は卵を入れます。
+      note: 「いきますね」＝ここでは、次のことを始めますね、という言い方。
+      en: ...Yep, that's Mum's taste. Right, here go the eggs.
+    next: egg
+
+  egg:
+    type: line
+    text: 藤井さんは、卵を軽く混ぜて、鍋に回し入れた。ふたをして、少し待つ。卵が、ちょうどよく固まった。
+    source: authored
+    hints:
+      ja: 藤井さんは卵を少しだけ混ぜて、鍋に入れました。ふたをして待つと、卵がいい具合にかたまりました。
+      note: 「軽く混ぜる」＝少しだけ混ぜる（い形容詞〜く＋動詞）。「固まる」＝やわらかい物が、かたくなる。「ふた」＝鍋の上をふさぐ物。
+      en: 藤井さん beat the eggs lightly and poured them round the pan. She put the lid on and we waited a little. The egg set just right.
+    teach: { words: [固まる, ふた], grammar: [g-adj-adverb] }
+    next: serve
+
+  serve:
+    type: line
+    text: 熱いご飯の上に、油麩と卵をのせて、油麩丼のできあがり。二人で手を合わせた。「いただきます」
+    source: authored
+    hints:
+      ja: ご飯の上に、料理をのせました。できました。二人で、食べる前のあいさつをしました。
+      note: 「のせる」＝上に置く。「できあがり」＝できたこと。「手を合わせる」＝両手を顔の前でつける。
+      en: We put the aburafu and egg over hot rice, and the aburafu-don was ready. We put our hands together. "Itadakimasu."
+    teach: { words: [できあがり] }
+    next: eat
+
+  # Both fine (fujii +1).
+  eat:
+    type: choice
+    text: 一口食べると、油麩から、甘辛いだしが、じゅわっと出てきた。
+    source: authored
+    hints:
+      ja: 食べると、油麩の中から、味のついただしが出てきました。感想を言いましょう。どちらを選んでもいいです。
+      note: 「甘辛い」＝甘くて、しょっぱい。「じゅわっと」＝中から、水分が出てくる様子。
+      en: When I took a bite, sweet-salty dashi came gushing out of the aburafu.
+    teach: { words: [甘辛い] }
+    options:
+      - text: おいしい！ お肉みたいなのに、軽いね。
+        en: Delicious! It's like meat, but light.
+        next: f_home
+        effects: { relationships: { fujii: 1 } }
+      - text: これ、ご飯が止まらない。お母さん、すごいね。
+        en: I can't stop eating the rice with this. Your mum's amazing.
+        next: f_home
+        effects: { relationships: { fujii: 1 } }
+
+  f_home:
+    type: line
+    speaker: fujii
+    text: よかったです！ ……一人で作ったら、ちょっと寂しくなりそうだったんです。写真を撮って、母に送ってもいいですか？
+    source: authored
+    hints:
+      ja: 藤井さんは、うれしいです。一人で作ると、家族を思い出して、さびしくなりそうでした。お母さんに写真を送りたいです。
+      note: 「寂しい」＝一人で、心が満たされない気持ち。「〜そうだった」＝そうなりそうだった。
+      en: I'm so glad! ...If I'd made it on my own, I think I'd have got a bit homesick. Can I take a photo and send it to Mum?
+    teach: { words: [寂しい] }
+    next: msg_q
+
+  # Typed: a word for her mother. Accepted: it was delicious / thanks for the food / thank you for the recipe, polite
+  #   or with a short addition; plain おいしかった／おいしい too (a natural short reply to 藤井さん, who writes it up).
+  #   Rejected: bare はい／いいよ／うん (no word for the mother), まずかった.
+  msg_q:
+    type: input
+    speaker: fujii
+    text: はい、撮りました！ {player}さんからも、母に一言、お願いします。そのまま書いて送ります。
+    source: authored
+    hints:
+      ja: 藤井さんのお母さんへの、短いメッセージを言いましょう。「とてもおいしかったです」「ごちそうさまでした」など。
+      note: 「一言」＝短い言葉。友だちのお母さんには、です・ますで言います。
+      en: Okay, got it! Could you say a word to my mum too? I'll write it just as you say it and send it.
+    teach: { words: [一言] }
+    accept:
+      - とてもおいしかったです
+      - prefix: ['', 油麩丼、, 油麩丼、とても, とても, すごく, 本当に, 本当に、とても]
+        core: [おいしかったです, おいしいです, おいしかったです。ごちそうさまでした, おいしかったです。ありがとうございました, おいしかったです。ありがとうございます]
+      - prefix: ['', 油麩丼、, とてもおいしかったです。, おいしかったです。]
+        core: [ごちそうさまでした, ごちそうさまです, ありがとうございました, ありがとうございます, レシピをありがとうございます, レシピをありがとうございました,
+          教えてくださって、ありがとうございます, 教えてくださって、ありがとうございました, また作ります, また作りたいです, 今度、また作ります, おいしくいただきました, とてもおいしくいただきました, レシピ、ありがとうございます]
+      - prefix: ['', とても, すごく]
+        core: [おいしかった, おいしい]
+      - prefix: ['', はじめまして。]
+        core: [とてもおいしかったです, ごちそうさまでした, ありがとうございました]
+    next: f_sent
+
+  f_sent:
+    type: line
+    speaker: fujii
+    text: 送りました！ ……あっ、もう返事が来ました。「お友だちと作ってくれたの？ うれしいわ。また作ってね」だそうです。
+    source: authored
+    hints:
+      ja: 藤井さんはメッセージを送りました。すぐ、お母さんから返事が来ました。とても喜んでいます。
+      note: 「返事」＝答えのメッセージ。「〜だそうです」＝聞いたことを伝える言い方。
+      en: Sent! ...Oh, she's already replied. She says, "You made it with a friend? I'm so happy. Make it again, won't you."
+    teach: { words: [返事] }
+    next: close
+
+  close:
+    type: line
+    text: 片付けのあと、藤井さんは、残りの油麩を一本、置いていってくれた。「今度は、{player}さんが作ってみてください」。窓の外は、もうすっかり暗くなっていた。
+    source: authored
+    hints:
+      ja: 藤井さんは、油麩を一本、くれました。次は自分で作ってみてほしい、と言いました。外は、もう暗いです。
+      note: 「残り」＝使わないで、残った物。「置いていく」＝置いて、帰る。「〜てみてください」＝ためしに〜してください。
+      en: After we'd washed up, 藤井さん left me the last stick of aburafu. "Next time, you try making it." Outside the window it had got completely dark.
+    teach: { words: [残り] }
+    next: done
+
+  done:
+    type: end
