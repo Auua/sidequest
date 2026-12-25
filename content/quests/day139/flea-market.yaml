@@ -1,0 +1,307 @@
+# Day 139, 昼, 中央公園 (station away slot `away: park`; Sat 17 April 2027, sunny; all profiles; story ruling 7; C T).
+#   The 中央公園 flea market (news 139: Sat–Sun, 120 stalls). She meets 藤井さん (day138-new-senior-drink: she left early
+#   to come here), who has looked since nine but bought nothing; at an older woman's stall the player buys a small blue
+#   glass 一輪挿し, 藤井さん two mugs for guests. Targets g-kurai-da (びっくりするくらいだ, まっすぐ歩けないくらい) and
+#   g-bakari-de (見るばかりで、何も買えていない; 孫は走り回るばかりで、ちっとも手伝ってくれない); review g-ikura-temo
+#   (いくら安くても、大きい物は持って帰れない) and g-mitai (水みたいな色).
+# Canon before today: day 125/127 (藤井さん in 206 since Sat 3 Apr; 佐藤さん's spare pot; first home-cooked meal at
+#   佐藤さん's), day 124/126 (中央公園), day138-new-senior-drink (藤井さん's flat is still bare), news 139.
+# Flow: open (くらい) → stalls (くらいだ) → f_hi (ばかりで) → f_why (いくら～ても) → help (choice, both fine) → stall →
+#   f_mitai (みたいだ) → lady (ばかりで) → ask (typed price question; asking to pick it up branches to touch) → price →
+#   haggle (choice: 五百円 | 四百円になりませんか | 百円 = the slip → haggle_again) → paid_full | paid_less → f_mugs → wrap
+#   → f_thanks → close → done.
+# Speech: 藤井さん polite; the stall woman (`market-staff`, older) friendly casual (〜わね, 〜のよ); the player polite to both.
+# Etiquette point: light bargaining is common at flea markets, but asking for a big cut on something already cheap can
+#   offend the seller; ask politely for a little off, or pay the price (hedged).
+# Reads: none. Flags set: none (the price paid is not tracked; she has the 一輪挿し either way).
+# New canon (docs/canon.md "Day 139 flea market"): see the canon line.
+id: day139-flea-market
+title: 昼・公園のフリーマーケット
+review: unreviewed
+start: open
+readings:
+  十一時: じゅういちじ
+  九時: くじ
+  一時: いちじ
+  百二十: ひゃくにじゅう
+  五百円: ごひゃくえん
+  四百円: よんひゃくえん
+  百円: ひゃくえん
+  二つ: ふたつ
+  一本: いっぽん
+  一輪挿し: いちりんざし
+  人出: ひとで
+  店番: みせばん
+  孫: まご
+  娘: むすめ
+  手作り: てづくり
+  食器: しょっき
+  窓辺: まどべ
+  フリーマーケット: ふりーまーけっと
+  フリマ: ふりま
+  マグカップ: まぐかっぷ
+senses:
+  人出: 1368110                        # "crowd; turnout"
+  きらきら: 1003500                     # "glittering; sparkling"
+  用: { id: 1546200, sense: 3 }        # お客さん用: "for the use of ..."
+  フリマ: { gloss: "flea market (short for フリーマーケット)" }
+nodes:
+  open:
+    type: line
+    text: 土曜日の十一時。中央公園は、今日もよく晴れている。フリーマーケットの人出は、まっすぐ歩けないくらいだ。
+    source: authored
+    hints:
+      ja: 土曜日の十一時に、公園に来ました。天気がいいです。フリーマーケットに来た人がとても多くて、まっすぐ歩けません。
+      note: 「人出」＝ある場所に、たくさんの人が出てくること。「歩けないくらいだ」＝歩けないほど、人が多い（普通形＋くらいだ）。
+      en: Saturday, eleven o'clock. It's sunny again today in Central Park. The flea market is so crowded you can hardly walk in a straight line.
+    teach: { words: [人出, フリーマーケット], grammar: [g-kurai-da] }
+    next: stalls
+
+  stalls:
+    type: line
+    text: 百二十の店が、ずらりと並んでいる。古い本、子どもの服、食器、手作りのアクセサリー……。どれも安くて、びっくりするくらいだ。
+    source: authored
+    hints:
+      ja: たくさんの店が、長く並んでいます。いろいろな物を売っています。どれもとても安くて、驚きます。
+      note: 「ずらりと」＝たくさんの物が、長く並ぶ様子。「びっくりするくらいだ」＝びっくりするほど（普通形＋くらいだ）。
+      en: A hundred and twenty stalls stand in long rows. Old books, children's clothes, tableware, handmade accessories... Everything is so cheap it's startling.
+    teach: { words: [食器, 手作り], grammar: [g-kurai-da] }
+    next: f_hi
+
+  f_hi:
+    type: line
+    speaker: fujii
+    text: あ、{player}さん！ 来てたんですね。……実は私、九時から来ているのに、見るばかりで、まだ何も買えていないんです。
+    source: authored
+    hints:
+      ja: 藤井さんに会いました。藤井さんは、九時から来ていますが、見ているだけで、まだ何も買っていません。
+      note: 「見るばかりで、〜ない」＝見るだけで、ほかのこと（買うこと）をしない（V辞書形＋ばかりで）。
+      en: Oh, {player}-san! You came too. ...Actually I've been here since nine, but all I've done is look. I still haven't bought a thing.
+    teach: { grammar: [g-bakari-de] }
+    next: f_why
+
+  f_why:
+    type: line
+    speaker: fujii
+    text: 欲しい物は、たくさんあるんですけど……。いくら安くても、棚や机みたいに大きい物は、一人で持って帰れなくて。
+    source: authored
+    hints:
+      ja: 藤井さんは、欲しい物がたくさんあります。でも、安くても、大きい家具は、一人で家まで運べません。
+      note: 「いくら〜ても」＝どんなに〜ても、結果は同じ（いくら安くても）。「持って帰る」＝持って、家に帰る。
+      en: There's loads I'd like... But however cheap they are, I can't carry big things like shelves or desks home on my own.
+    teach: { words: [棚], grammar: [g-ikura-temo] }
+    next: help
+
+  # Both fine (no slip).
+  help:
+    type: choice
+    source: authored
+    hints:
+      ja: 藤井さんに、何か言いましょう。どちらでも大丈夫です。
+      note: 「小さい物から」＝まず、小さい物を。「一緒に」＝二人で。
+      en: Say something to Fujii-san.
+    options:
+      - text: じゃあ、一緒に見て回りましょうか。小さい物なら、持って帰れますよ。
+        en: Shall we look round together, then? Small things you can carry home.
+        next: stall
+      - text: 大きい物は、また今度にして、今日は小さい物から探してみたらどうですか。
+        en: Why not leave big things for another time and start with small ones today?
+        next: stall
+
+  stall:
+    type: line
+    text: 二人で歩いていると、小さな店の前で、足が止まった。青いガラスの一輪挿しが、日の光を受けて、きらきらしている。
+    source: authored
+    hints:
+      ja: 歩いていると、ある店の前で止まりました。青いガラスの小さな花びんが、日の光で光っています。
+      note: 「一輪挿し」＝花を一本だけ入れる、小さな花びん。「きらきら」＝光って、きれいに見える様子。
+      en: As we walked, I stopped in front of a small stall. A little blue glass bud vase was sparkling in the sunlight.
+    teach: { words: [一輪挿し, ガラス, きらきら] }
+    next: f_mitai
+
+  f_mitai:
+    type: line
+    speaker: fujii
+    text: わあ、きれい……。光が当たると、水みたいな色ですね。
+    source: authored
+    hints:
+      ja: 藤井さんも、その花びんがきれいだと言っています。光が当たると、水のように見えます。
+      note: 「Nみたいな」＝Nのような（話し言葉）。「光が当たる」＝光が、物の上に来る。
+      en: Wow, it's lovely... When the light hits it, it's the colour of water.
+    teach: { words: [当たる], grammar: [g-mitai] }
+    next: lady
+
+  lady:
+    type: line
+    speaker: market-staff
+    text: いらっしゃい。ごめんなさいね、うるさくて。孫に店番を頼んだのに、走り回るばかりで、ちっとも手伝ってくれないのよ。
+    source: authored
+    hints:
+      ja: 店の人は、おばあさんです。孫に店の仕事を手伝ってもらうつもりでしたが、孫は走ってばかりで、手伝いません。
+      note: 「店番」＝店にいて、お客さんの相手をする仕事。「走り回るばかりで」＝走り回るだけで、ほかのことをしない。「ちっとも〜ない」＝少しも〜ない。
+      en: Welcome. Sorry about the noise. I asked my grandson to mind the stall, but all he does is run around. He's no help at all.
+    teach: { words: [孫, 店番, 走り回る, ちっとも], grammar: [g-bakari-de] }
+    next: ask
+
+  # Asking the price goes on. Asking first whether she may pick it up (good manners, equally natural) branches to touch,
+  #   then the price; asking to buy it outright (これください) goes on too. Casual これ、いくら？ is in no list (an older stranger; the hint asks for polite speech).
+  ask:
+    type: input
+    text: 一輪挿しの値段を、店の人に聞こう。
+    source: authored
+    hints:
+      ja: 店の人に、「これはいくらですか」と、ていねいに聞きましょう。
+      note: 「値段」＝物を買う時に払うお金の額。「おいくらですか」＝「いくらですか」の、もっとていねいな言い方。
+      en: Ask the stallholder the price of the bud vase.
+    accept:
+      - prefix: ['', あの、これ、, この一輪挿しは, この一輪挿し、, 一輪挿しは, これは, これ、, こちらは, こちら、, この青いのは, この花瓶は]
+        core: [いくらですか, おいくらですか, いくらでしょうか, おいくらでしょうか]
+      # Asking to buy it outright is natural too; the price line answers it the same way.
+      - prefix: [これを, これ, この一輪挿しを, こちらを, この青いのを]
+        core: [ください, 買います, 買いたいんですが, お願いします]
+      - 値段を教えてください
+      - これの値段を教えてください
+      - これはいくらになりますか
+    next: price
+    branches:
+      - accept:
+          - prefix: ['', これ、, これを, この一輪挿し、, この一輪挿しを]
+            core: [手に取ってもいいですか, 手に取ってみてもいいですか, 持ってみてもいいですか, 見てもいいですか, 見せてもらってもいいですか, 見せてください, 触ってもいいですか, 見せてもらえますか]
+        next: touch
+
+  touch:
+    type: line
+    speaker: market-staff
+    text: ええ、どうぞ、どうぞ。そっと持ってね。
+    source: authored
+    hints:
+      ja: 店の人は、手に取ってもいいと言っています。気をつけて持ってほしいそうです。
+      note: 「そっと」＝強くしないで、静かに、やさしく。
+      en: Yes, go ahead. Just hold it gently.
+    teach: { words: [そっと] }
+    next: price
+
+  price:
+    type: line
+    speaker: market-staff
+    text: それはね、五百円。娘が学生のころ、使っていた物なの。割れないように、新聞で包んであげるわね。
+    source: authored
+    hints:
+      ja: 一輪挿しは五百円です。店の人の娘さんが、昔使っていました。割れないように、紙で包んでくれるそうです。
+      note: 「〜ころ」＝その時期。「割れる」＝ガラスなどが、こわれて、いくつかに分かれる。「包む」＝紙などで、まわりをおおう。
+      en: That one's five hundred yen. My daughter used it when she was a student. I'll wrap it in newspaper for you so it doesn't break.
+    teach: { words: [娘, 割れる, 包む] }
+    next: haggle
+
+  # Options 1 and 2 are fine (a polite request for a little off is normal at a flea market). Option 3 is the slip
+  #   (a big cut on a 五百円 item) → haggle_again offers the other two.
+  haggle:
+    type: choice
+    text: 五百円。もう十分安いけれど、フリーマーケットでは、値段の相談をする人も多い。
+    source: authored
+    hints:
+      ja: どうしましょうか。そのまま買っても、少し安くしてもらうようにお願いしても、いいです。
+      note: 「相談」＝どうするか、人と話して決めること。「〜になりませんか」＝その値段にしてもらえないか、ていねいに聞く言い方。
+      en: Five hundred yen. It's already cheap, but plenty of people discuss the price at a flea market.
+    teach: { words: [相談] }
+    options:
+      - text: じゃあ、これをください。五百円です。
+        en: I'll take it, then. Here's five hundred yen.
+        next: paid_full
+      - text: すみません、四百円になりませんか。
+        en: Excuse me, could you do it for four hundred?
+        next: paid_less
+      - text: 百円にしてもらえませんか。
+        en: Could you make it a hundred yen?
+        next: haggle_again
+        etiquette:
+          ja: フリーマーケットでは、値段の相談をすることもよくあります。でも、もう安い物を、ずっと安くしてほしいと言うと、売る人がいやな気持ちになることがあります。少しだけ安くならないか、ていねいに聞くか、そのままの値段で買うのが、ふつうです。
+          en: Discussing the price is common at a flea market, but asking for a big cut on something that is already cheap can upset the seller. Usually you ask politely for a little off, or pay the price as it is.
+
+  haggle_again:
+    type: choice
+    text: 店の人の笑顔が、少しかたくなった。言い方を変えよう。
+    source: authored
+    hints:
+      ja: 店の人は、少しいやそうな顔をしました。もう一度、ほかの言い方をしましょう。
+      note: 「笑顔」＝笑っている顔。「かたくなる」＝ここでは、顔が自然でなくなる。
+      en: The stallholder's smile stiffened a little. I'll put it another way.
+    teach: { words: [笑顔] }
+    options:
+      - text: すみません、冗談です。これをください。五百円です。
+        en: Sorry, I was joking. I'll take it. Here's five hundred yen.
+        next: paid_full
+      - text: すみません、四百円になりませんか。
+        en: Sorry, could you do it for four hundred?
+        next: paid_less
+
+  paid_full:
+    type: line
+    speaker: market-staff
+    text: ありがとう。大事にしてもらえたら、娘も喜ぶわ。
+    source: authored
+    hints:
+      ja: 店の人は、お礼を言いました。大切に使ってくれたら、娘さんもうれしいだろうと言っています。
+      note: 「大事にする」＝大切に使う。「喜ぶ」＝うれしく思う。
+      en: Thank you. My daughter will be glad if it goes to someone who'll take care of it.
+    next: f_mugs
+
+  paid_less:
+    type: line
+    speaker: market-staff
+    text: うーん……。いいわよ、フリマだもの。四百円にしましょう。そのかわり、大事にしてね。
+    source: authored
+    hints:
+      ja: 店の人は、少し考えて、四百円にしてくれました。その代わりに、大切に使ってほしいそうです。
+      note: 「フリマ」＝フリーマーケットの短い言い方。「そのかわり」＝それと交換に。
+      en: Hmm... All right, it's a flea market. Four hundred it is. But look after it.
+    teach: { words: [フリマ] }
+    next: f_mugs
+
+  f_mugs:
+    type: line
+    speaker: fujii
+    text: 私も、決めました。このマグカップ、二つください。今度、佐藤さんを部屋に呼びたいので、お客さん用に。
+    source: authored
+    hints:
+      ja: 藤井さんも、同じ店で、カップを二つ買うことにしました。佐藤さんを家に招待する時に使うそうです。
+      note: 「マグカップ」＝取っ手のついた、大きめのカップ。「〜用」＝〜のために使う物。
+      en: I've made up my mind too. Two of these mugs, please. I'd like to have Sato-san round some time, so they're for guests.
+    teach: { words: [マグカップ, 用] }
+    next: wrap
+
+  wrap:
+    type: line
+    text: 店の人は、一輪挿しとマグカップを、ていねいに新聞で包んでくれた。そのあいだも、男の子は、シートのまわりを走り回っていた。
+    source: authored
+    hints:
+      ja: 店の人が、買った物を紙で包みました。孫の男の子は、まだ走っています。
+      note: 「ていねいに」＝気をつけて、きれいに。「シート」＝地面にしく、大きな布やビニール。
+      en: The stallholder wrapped the vase and the mugs carefully in newspaper. All the while, the little boy kept running round the mat.
+    next: f_thanks
+
+  f_thanks:
+    type: line
+    speaker: fujii
+    text: やっと買えました！ {player}さんに会わなかったら、今日も見るばかりで、手ぶらで帰っていたと思います。
+    source: authored
+    hints:
+      ja: 藤井さんは、やっと買い物ができて、うれしそうです。あなたに会わなかったら、何も買わないで帰っていたそうです。
+      note: 「手ぶら」＝手に何も持っていないこと。「〜なかったら、〜ていた」＝本当はそうではなかったが、もしそうだったら。
+      en: I finally bought something! If I hadn't run into you, I'd have just looked again today and gone home empty-handed.
+    teach: { words: [手ぶら] }
+    next: close
+
+  close:
+    type: line
+    text: 一時。ベンチで、藤井さんと缶のお茶を飲んだ。帰ったら、ベランダの花を一本、この一輪挿しに入れて、窓辺に置こう。
+    source: authored
+    hints:
+      ja: 一時になりました。藤井さんと、ベンチでお茶を飲みました。家に帰ったら、花を一本入れて、窓の近くに置くつもりです。
+      note: 「缶」＝金属でできた入れ物。「窓辺」＝窓のそば。
+      en: One o'clock. Fujii-san and I drank canned tea on a bench. When I get home, I'll put one of the balcony flowers in this bud vase and set it by the window.
+    teach: { words: [窓辺] }
+    next: done
+
+  done:
+    type: end
