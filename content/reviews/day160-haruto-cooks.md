@@ -15,3 +15,7 @@ No Gemini in Build 23: the controller does the language review and records it wi
 - Pins: こねる 1567410/1, しみる 1391120/2 (sting), ふくらむ 1519990, のぞく 1470840/6 (stick out), 得意 1454510/1.
 - validate warnings kept: ハルト, 六時半, じゃー (じゃーん), せる (causative), 勝てる.
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+The unset `haruto_gift` fallback (bento box) matches days 125 and 133; day156-haruto-after is changed to match. Read in full; no changes. Set `review: ai-checked`.

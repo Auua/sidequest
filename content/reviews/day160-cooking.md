@@ -14,3 +14,7 @@ No Gemini in Build 23: the controller does the language review and records it wi
 - Pins: しみる 1391120/1 (soak in), 吸う 1228260/3 (absorb), できあがり 1340600, 甘辛い 1790050, 油麩／油麩丼 authored glosses.
 - validate warnings kept: 油麩／油麩丼 (glosses), 二個／二センチ (merged numbers), ①–⑤, せる, ゅわっと.
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; checked against canon and news 160–161 and days 158–159 (the bouquet, the meeting); no changes. Set `review: ai-checked`.

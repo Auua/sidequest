@@ -17,3 +17,8 @@ No Gemini in Build 23: the controller does the language review and records it wi
 - Pins: 枠 1562610/5 (time slot), 仕様 1305500/2 (specification), 扱い 1153430/1, 空き 1609010/2.
 - validate warnings kept: 二時間 (merged duration).
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+- `f_line`: 27 Apr → 10 May is 13 days, so 「ちょうど二週間」 → 「もうすぐ二週間」 (hint and English too).
+Set `review: ai-checked`.

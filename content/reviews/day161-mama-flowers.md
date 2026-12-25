@@ -18,3 +18,7 @@ No Gemini in Build 23: the controller does the language review and records it wi
 - Pins: 嫁入り道具 1718580, 張り切る 1427870, 眺める 1428830/1, 切る 1384830/4, 窮屈 1230080/1, 応援 1179840/2, 肩たたき券 authored gloss.
 - validate warnings kept: 六十年, お隣, 陽太くん, ハルト, 肩たたき券, senses.応援 (f-m).
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; checked against canon and news 160–161 and days 158–159 (the bouquet, the meeting); no changes. Set `review: ai-checked`.

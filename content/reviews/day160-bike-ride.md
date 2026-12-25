@@ -18,3 +18,7 @@ No Gemini in Build 23: the controller does the language review and records it wi
 - Pins: 土手 1445370/1, 鳴らす 1532880/1, 分かれる 1606600/1, からから 1003000/1, 生き返る 1378600, 上流 1354510/2, 油麩 authored gloss.
 - validate warnings kept: 二十七度 (merged reading), せる (causative), 買える (hint), 油麩 (gloss), ハルト (variant).
 - Sources: all authored (Tatoeba searched for 熱中症, かぶり直す; nothing fit the scene unchanged).
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; checked against canon and news 160–161 and days 158–159 (the bouquet, the meeting); no changes. Set `review: ai-checked`.
