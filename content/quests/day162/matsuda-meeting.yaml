@@ -1,0 +1,400 @@
+# Day 162, 昼 at 大川商事's showroom (Monday 10 May 2027; station away slot `showroom`, all profiles; story ruling 2;
+#   C T). The meeting fixed on day 158 (二時, the showroom, 井上さん sitting in) and prepared on day 161 (the agenda:
+#   １．the same-day wait of 三十分 ２．how reception is told when nobody answers ３．the bigger button text ４．customers
+#   without mail ５．その他; her question for 井上さん: notebook and mail customers in one order by time of request). The
+#   player and 藤井さん left the office at 一時十五分.
+# Canon before today: day 149 (first visit; 井上さん's notebook; customers without mail don't register), day 158
+#   (松田さん's mail: same-day 三十分; reception told at once), day 159 (the button text; 高橋さん: she has more to raise),
+#   day 161 (the agenda, the question, 一時十五分).
+# Flow: open → m_hi → room → seat (choice; etiquette: sitting down before being invited → seat_slip → seat_again) →
+#   m_sit → p_open (について: target) → m_center (を中心に: target) → i_thanks → mins_q (typed: 九十分／一時間半) → i_mins →
+#   m_notice (か、それとも: target) → i_screen → p_question → i_answer (を中心に: target) → f_demo (か、それとも:
+#   target) → m_demo → button → i_button → m_other (について: target) → m_other2 → reply (choice, both fine) → out →
+#   f_bye → close → done.
+# Grammar (bring-back targets, every profile, no variants):
+#   g-ni-tsuite: p_open (キャンセル待ちについて、ご相談があって伺いました), m_other (デモについて、お願いが二つあります).
+#     New vs day39-requirements (a mail subject, 今日の要望について).
+#   g-wo-chuushin-ni: m_center (今日は、当日のキャンセルを中心に話しましょう), i_answer (ご年配の方を中心に、ノートで待って
+#     いらっしゃる). New vs day108-year-end-report (a report: 予約一覧の画面を中心に改善した).
+#   g-soretomo: m_notice (メールで知らせるか、それとも受付の画面に出すか), f_demo (ノートのお客様も見せたほうがいいですか。
+#     それとも、メールの方だけで大丈夫ですか). New vs day85-farewell-organiser (choosing a restaurant).
+# Speech: 松田さん formal (お越しいただき, 申しております; her own colleagues without さん to outsiders: 井上, 課長の森);
+#   井上さん polite and warm; 藤井さん polite; the player polite to the clients (no first person, so no variants).
+# Etiquette point (hedged): visiting another company, people usually wait until they are invited to sit (どうぞ、おかけ
+#   ください) and are shown which seat.
+# New canon (chosen): reception is told by a notice in red text at the top of reception's booking-list screen (not a mail,
+#   no sound); 井上さん: one order by time of request, yes — she will enter the notebook customers herself on the reception
+#   screen with the date and time they phoned, and phones them when it is their turn; this input screen is discussed after
+#   the demo; the demo shows mail customers only. 松田さん's その他: 森課長 would like to come to the demo on 20 May too
+#   (伺いたい: the demo is at 青葉システム), and the showroom's phone number at the bottom of the waiting-list mail.
+#   Usually about three people wait on the day: three without a reply → reception told after 九十分.
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 162 matsuda meeting").
+# validate warnings kept: 一時五十分, 一時十五分, 二時五十分, 一時半, 九十分, 一時間半 (merged clock times / durations; not
+#   taught).
+id: day162-matsuda-meeting
+title: 昼・ショールームで打ち合わせ
+review: unreviewed
+start: open
+readings:
+  一時五十分: いちじごじゅっぷん
+  一時十五分: いちじじゅうごふん
+  二時五十分: にじごじゅっぷん
+  二時: にじ
+  三時: さんじ
+  一時: いちじ
+  一時半: いちじはん
+  三十分: さんじゅっぷん
+  九十分: きゅうじゅっぷん
+  一時間半: いちじかんはん
+  二週間: にしゅうかん
+  三人: さんにん
+  二十日: はつか
+  当日: とうじつ
+  年配: ねんぱい
+  一回り: ひとまわり
+  今までどおり: いままでどおり
+  応接室: おうせつしつ
+  森: もり
+  井上: いのうえ
+  電話番号: でんわばんごう
+  眼鏡: めがね
+  お待ち: { reading: おまち, base: 待つ }
+  おかけ: { reading: おかけ, base: 掛ける }
+senses:
+  番: { id: 2022640, sense: 2 }       # ノートの方の番: "(one's) turn"
+  一回り: { id: 1161320, sense: 2 }   # 文字が一回り大きい: "one size (larger)"
+  年配: { id: 1469090, sense: 2 }     # ご年配の方: "elderly"
+  助かる: { id: 1344380, sense: 3 }   # 出していただけると助かります: "to be helped, to be saved trouble"
+nodes:
+  open:
+    type: line
+    text: 月曜日、一時五十分。一時十五分に会社を出て、藤井さんと、大川商事のショールームに着いた。二週間ぶりだ。平日の午後の受付は、今日も静かだった。
+    source: authored
+    hints:
+      ja: 会社を出て、藤井さんと、取引先のショールームに来ました。前に来てから、二週間たちました。
+      note: 「〜ぶり」＝その時間がたって、また。「平日」＝土曜日・日曜日・休みの日ではない日。
+      en: Monday, ten to two. We left the office at a quarter past one and got to 大川商事's showroom, 藤井さん and I. The first time in two weeks. On a weekday afternoon the reception was quiet again.
+    teach: { words: [平日] }
+    next: m_hi
+
+  m_hi:
+    type: line
+    speaker: matsuda
+    text: お待ちしておりました。本日も、お越しいただき、ありがとうございます。井上も、同席させていただきます。
+    source: authored
+    hints:
+      ja: 松田さんは、来てくれたお礼を言いました。今日も、受付の井上さんが一緒に話を聞きます。
+      note: 「お越しいただく」＝来てもらう（ていねいな言い方）。「同席させていただきます」＝一緒に席にいます（謙譲語）。社外の人には、自分の会社の人を「井上」と言う。
+      en: We've been expecting you. Thank you for coming again today. 井上 will be joining us as well.
+    next: room
+
+  room:
+    type: line
+    text: 受付の奥の、小さな応接室に案内された。テーブルの両側に、いすが二つずつ並んでいる。松田さんと井上さんは、まだ立ったままだ。
+    source: authored
+    hints:
+      ja: 受付のうしろにある、お客さんと話す小さい部屋に連れていってもらいました。松田さんと井上さんは、まだ座っていません。
+      note: 「応接室」＝会社で、お客さんと話す部屋。「案内する」＝人を目的の場所まで連れていく。「〜たまま」＝その様子が続いている。
+      en: We were shown to a small meeting room behind the reception. Two chairs stood on each side of the table. 松田さん and 井上さん were still standing.
+    teach: { words: [応接室, 案内] }
+    next: seat
+
+  # Options 1–2 fine; option 3 is the slip (its en is literal; it doesn't say "before being asked") → seat_slip →
+  #   seat_again (the other two).
+  seat:
+    type: choice
+    text: プリントの入ったかばんを持って、テーブルの横に立った。
+    source: authored
+    hints:
+      ja: ほかの会社の部屋に入りました。座る前に、どうしましょう。
+      note: 「プリント」＝紙に印刷したもの。「横」＝となり。
+      en: I stood beside the table, holding the bag with the printouts.
+    options:
+      - text: 松田さんが席をすすめてくれるのを、待つ。
+        en: Wait for 松田さん to offer us seats.
+        next: m_sit
+      - text: 「本日は、よろしくお願いいたします」と、立ったまま頭を下げる。
+        en: "Bow where I stand: \"Thank you for your time today.\""
+        next: m_sit
+      - text: 「失礼します」と言って、奥のいすに座る。
+        en: "Say \"Excuse me\" and take the chair at the far end."
+        next: seat_slip
+        etiquette:
+          ja: ほかの会社を訪問した時は、「どうぞ、おかけください」と言われてから座る人が多いです。どの席に座るかも、相手が案内してくれることが多いので、それを待つと安心です。
+          en: When visiting another company, most people wait until they are invited to sit (どうぞ、おかけください). The hosts usually show you which seat to take as well, so waiting for that is the safe choice.
+
+  seat_slip:
+    type: line
+    speaker: fujii
+    text: （小さな声で）あの……研修では、「どうぞ」と言われてから座る、と習いました。
+    source: authored
+    hints:
+      ja: 藤井さんが、小さい声で教えてくれました。研修で、すすめられてから座ると習ったそうです。
+      note: 「研修」＝仕事のために習う時間。「〜てから」＝それをしたあとで。
+      en: (Quietly) Um... in training we learned to sit down after they say "please".
+    next: seat_again
+
+  seat_again:
+    type: choice
+    text: いすを引きかけて、手を止めた。そうだった。ここは、お客様の会社だ。
+    source: authored
+    hints:
+      ja: 座りそうになって、やめました。相手がすすめてくれるのを待ちましょう。
+      note: 「引きかける」＝引こうとして、途中でやめる。「手を止める」＝していることを止める。
+      en: I'd started to pull out a chair, and stopped. Right. This is the client's office.
+    options:
+      - text: 松田さんが席をすすめてくれるのを、待つ。
+        en: Wait for 松田さん to offer us seats.
+        next: m_sit
+      - text: 「本日は、よろしくお願いいたします」と、立ったまま頭を下げる。
+        en: "Bow where I stand: \"Thank you for your time today.\""
+        next: m_sit
+
+  m_sit:
+    type: line
+    speaker: matsuda
+    text: どうぞ、奥の席におかけください。
+    source: authored
+    hints:
+      ja: 松田さんが、座る席をすすめてくれました。奥の席に座ってください、と言いました。
+      note: 「おかけください」＝座ってください（ていねいな言い方）。「奥」＝入り口から遠いほう。お客さんは、ふつう奥の席に座る。
+      en: Please, take the seats at the far end.
+    teach: { words: [奥] }
+    next: p_open
+
+  p_open:
+    type: line
+    text: 「失礼します」と座って、議題のプリントを一枚ずつ渡した。「本日は、キャンセル待ちについて、ご相談があって伺いました。議題は、こちらの五つです」
+    source: authored
+    hints:
+      ja: 座ってから、話すことを書いた紙を渡しました。キャンセル待ちのことで、相談をしに来た、と言いました。
+      note: 「〜について」＝話すことの中身を言う。「伺う」＝「行く・来る」の謙譲語。「議題」＝会議で話すこと。
+      en: "\"Excuse me,\" I said, sat down, and handed each of them a copy of the agenda. \"Today we've come to consult you about the waiting list. These are the five items.\""
+    teach: { words: [議題, 伺う], grammar: [g-ni-tsuite] }
+    next: m_center
+
+  m_center:
+    type: line
+    speaker: matsuda
+    text: ありがとうございます。時間も限られていますので、今日は、当日のキャンセルを中心に話しましょう。ボタンと、メールのない方の件は、短く確認できれば大丈夫です。
+    source: authored
+    hints:
+      ja: 時間があまりないので、その日のキャンセルのことを、いちばん多く話しましょう。ほかのことは、少しだけ確かめます。
+      note: 「〜を中心に」＝それをいちばん大事なこととして。「限られる」＝多くない。「件」＝こと、話。「確認」＝本当にそうか、確かめること。
+      en: Thank you. Time is limited, so today let's focus on same-day cancellations. For the buttons and the customers without mail, a quick check will be enough.
+    teach: { words: [限る, 確認], grammar: [g-wo-chuushin-ni] }
+    next: i_thanks
+
+  i_thanks:
+    type: line
+    speaker: inoue
+    text: 当日は三十分にしていただいて、ありがとうございます。一時にキャンセルが出ても、一時半には、次の方にメールが行くんですね。
+    source: authored
+    hints:
+      ja: その日のキャンセルは、返事を待つ時間が三十分です。一時にキャンセルがあったら、一時半に、次の人にメールが送られます。
+      note: 「〜ていただいて」＝してもらって（ていねいな言い方）。「当日」＝その日。「一時半」＝一時三十分。
+      en: Thank you for making it thirty minutes on the day itself. So even if a cancellation comes in at one, the next person gets a mail by half past one.
+    next: mins_q
+
+  # Typed: three people × 三十分 = 九十分 (一時間半, 一時間三十分). With 後／あと／ぐらい, です／だと思います. Rejected:
+  #   三十分 (one person), 六十分, 二時間 (the normal wait), 三時間, bare はい.
+  mins_q:
+    type: input
+    speaker: inoue
+    text: 当日は、ふつう三人ぐらい待っていらっしゃいます。三人とも返事がなかったら、受付にお知らせが来るのは、何分後でしょう？
+    source: authored
+    hints:
+      ja: 一人、三十分待ちます。三人なら、三十分が三回です。
+      note: 「〜後」＝その時間がたったあと。「三人とも」＝三人みんな。「返事」＝答え。
+      en: On the day, usually about three people are waiting. If none of the three replies, how many minutes later does reception get the notice?
+    teach: { words: [返事] }
+    accept:
+      - 九十分後です
+      - prefix: ['', 三人なら, 三人だと, 最長で, 一番長くて]
+        core: [九十分後です, 九十分です, 九十分後, 九十分, 九十分後になります, 九十分かかります, 九十分ぐらいです, 九十分くらいです, 九十分後だと思います,
+          一時間半後です, 一時間半です, 一時間半後, 一時間半, 一時間半かかります, 一時間半後になります, 一時間三十分後です, 一時間三十分です, 1時間半です, 1時間半後です, 1時間半,
+          一時間三十分]
+    next: i_mins
+
+  i_mins:
+    type: line
+    speaker: inoue
+    text: 一時間半……。それなら、三時のご予約にも、まだ間に合いますね。
+    source: authored
+    hints:
+      ja: 九十分なら、三時の予約の時間より前に、受付は知ることができます。
+      note: 「間に合う」＝決まった時間に、おくれない。「それなら」＝そうなら。
+      en: An hour and a half... Then there's still time for a three o'clock booking.
+    teach: { words: [間に合う] }
+    next: m_notice
+
+  m_notice:
+    type: line
+    speaker: matsuda
+    text: では、二番です。最後の方まで返事がない時、受付へのお知らせは、メールで送るか、それとも受付の画面に出すか……。井上さんは、どちらがいいですか？
+    source: authored
+    hints:
+      ja: だれも返事をしなかった時、受付に、メールで知らせますか、受付のパソコンの画面に出しますか。松田さんは、井上さんに聞きました。
+      note: 「〜か、それとも〜か」＝二つの中から、どちらか選んでもらう質問。「お知らせ」＝知らせること。「画面」＝パソコンの、絵や字が出るところ。
+      en: Next, item two. When nobody answers down to the last person, should reception be told by mail, or with a notice on the reception screen? Which would you prefer, 井上さん?
+    teach: { words: [画面], grammar: [g-soretomo] }
+    next: i_screen
+
+  i_screen:
+    type: line
+    speaker: inoue
+    text: 受付にいる時は、メールはなかなか見られないんです。いつも開いている予約一覧の画面の上に、赤い字で出していただけると、助かります。すぐに気がつきますから。
+    source: authored
+    hints:
+      ja: 受付の仕事をしている時は、メールを見る時間がありません。いつも見ている画面に、赤い字で出してほしいです。
+      note: 「なかなか〜ない」＝しようとしても、かんたんにできない。「助かる」＝助けられて、楽になる。「気がつく」＝わかる、見つける。
+      en: At the desk I hardly ever get to look at my mail. If you could show it in red at the top of the booking-list screen I always have open, that would really help. I'd notice it straight away.
+    teach: { words: [助かる, 気がつく] }
+    next: p_question
+
+  p_question:
+    type: line
+    text: メモをとってから、議題の下に書いてきた質問を読んだ。「ノートのお客様とメールのお客様を、申し込んだ順に、一つの順番にしてよろしいでしょうか」
+    source: authored
+    hints:
+      ja: 書いてきた質問を、井上さんに聞きました。ノートで待つ人とメールで待つ人を、申し込んだ時間の順に並べてもいいか、聞きました。
+      note: 「順番」＝先、次、と並ぶ順。「申し込む」＝何かをしたいと、相手に伝える。「よろしいでしょうか」＝「いいですか」のていねいな言い方。
+      en: "I took notes, then read out the question I'd written below the agenda: \"May we put the notebook customers and the mail customers in a single order, by when they signed up?\""
+    teach: { words: [順番, 申し込む] }
+    next: i_answer
+
+  i_answer:
+    type: line
+    speaker: inoue
+    text: はい、ぜひ。ノートで待っていらっしゃるのは、ご年配の方を中心に、今、十人ほどです。お電話の日と時間もノートにありますから、私が受付の画面で入れます。ノートの方の番になったら、私がお電話しますね。
+    source: authored
+    hints:
+      ja: 一つの順番でいいです。ノートで待っている人は、お年寄りが多くて、今は十人ぐらいです。井上さんが、その人たちを画面に入れて、順番が来たら電話します。
+      note: 「〜を中心に」＝いちばん多いのは〜。「番」＝順番が来ること（私の番）。「〜ほど」＝だいたい。
+      en: Yes, please. The people waiting in the notebook are mostly older customers, about ten at the moment. The notebook has the date and time they phoned, so I'll enter them on the reception screen. When it's a notebook customer's turn, I'll phone them.
+    teach: { words: [番, 年配], grammar: [g-wo-chuushin-ni] }
+    next: f_demo
+
+  f_demo:
+    type: line
+    speaker: fujii
+    text: あの……それでは、二十日のデモでは、ノートのお客様の番も見せたほうがいいですか。それとも、メールの方だけで大丈夫ですか？
+    source: authored
+    hints:
+      ja: 藤井さんが質問しました。デモの日に、ノートの人の番も見せるか、メールの人だけでいいか、聞きました。
+      note: 「それとも」＝二つのうち、どちらかを聞く時に使う。「デモ」＝作ったものを、動かして見せること。「〜たほうがいい」＝そうするのがいい。
+      en: Um... in that case, at the demo on the twentieth, should we show a notebook customer's turn too? Or will the mail customers be enough?
+    teach: { grammar: [g-soretomo] }
+    next: m_demo
+
+  m_demo:
+    type: line
+    speaker: matsuda
+    text: いい質問ですね。デモでは、メールの方だけで大丈夫です。受付で入れる画面は、デモのあとで、ゆっくり相談させてください。
+    source: authored
+    hints:
+      ja: デモでは、メールで待つ人だけを見せればいいです。井上さんが入れる画面は、デモが終わってから話しましょう。
+      note: 「相談させてください」＝相談したいです（ていねいな言い方）。「ゆっくり」＝急がないで。
+      en: Good question. For the demo, the mail customers will be fine. The screen for entering them at reception — let's discuss that properly after the demo.
+    teach: { words: [相談] }
+    next: button
+
+  button:
+    type: line
+    text: 三番のボタンは、ノートパソコンで新しい画面を見せた。どの画面のボタンも、文字が前より一回り大きい。四番のメールのないお客様は、今までどおり。確認は、すぐに終わった。
+    source: authored
+    hints:
+      ja: パソコンで、ボタンの字を大きくした新しい画面を見せました。メールがないお客様のことも、前と同じで、問題ありませんでした。
+      note: 「一回り」＝大きさが、少し（一つ上のサイズ）。「今までどおり」＝今までと同じように。
+      en: For item three, I showed the new screens on my laptop. On every screen the button text was a size bigger than before. Item four, customers without mail, stays as before. The check was over in no time.
+    teach: { words: [一回り] }
+    next: i_button
+
+  i_button:
+    type: line
+    speaker: inoue
+    text: これなら、眼鏡を忘れたお客様にも読めますね。ありがとうございます。
+    source: authored
+    hints:
+      ja: 字が大きくなったので、眼鏡がない人でも読めます。井上さんは、喜びました。
+      note: 「これなら」＝これだったら。「眼鏡」＝目がよく見えるように、顔にかける物。
+      en: With this, even customers who forgot their glasses can read it. Thank you.
+    teach: { words: [眼鏡] }
+    next: m_other
+
+  m_other:
+    type: line
+    speaker: matsuda
+    text: 最後に、その他ですが……。デモについて、お願いが二つあります。一つは、課長の森も、二十日のデモに伺いたいと申しております。
+    source: authored
+    hints:
+      ja: 最後の議題です。デモのことで、二つ頼みたいことがあります。一つ目は、松田さんの上司の森課長も、デモを見に来たいそうです。
+      note: 「〜について」＝そのことで。「課長の森」＝社外の人には、自分の会社の上司も「さん」や「課長」を名前のあとにつけない。「申しております」＝言っています（謙譲語）。
+      en: Finally, under "other"... We have two requests about the demo. The first is that 森, our section manager, would also like to come to the demo on the twentieth.
+    teach: { words: [課長], grammar: [g-ni-tsuite] }
+    next: m_other2
+
+  m_other2:
+    type: line
+    speaker: matsuda
+    text: もう一つは、キャンセル待ちのメールのいちばん下に、ショールームの電話番号を入れていただけないでしょうか。お電話で聞きたい、というお客様もいらっしゃいますので。
+    source: authored
+    hints:
+      ja: 二つ目は、キャンセル待ちのメールの最後に、ショールームの電話番号を書いてほしいです。電話で聞きたいお客様もいます。
+      note: 「〜ていただけないでしょうか」＝してほしい、というとてもていねいなお願い。「電話番号」＝電話をかける時の数字。
+      en: And the second, could you put the showroom's phone number at the very bottom of the waiting-list mail? Some customers would rather ask by phone.
+    teach: { words: [電話番号] }
+    next: reply
+
+  # Both fine (not tracked): both small requests change little before the demo.
+  reply:
+    type: choice
+    text: 高橋さんの言ったとおり、「その他」があった。でも、どちらも、デモの前でも大丈夫なお願いだ。
+    source: authored
+    hints:
+      ja: 二つのお願いに、返事をしましょう。どちらを選んでもいいです。
+      note: 「〜とおり」＝〜と同じように。「承知しました」＝わかりました（ていねいな言い方）。
+      en: Just as 高橋さん said, there was an "other". But both requests are fine even before the demo.
+    options:
+      - text: 承知しました。森課長にも見ていただけるのは、ありがたいです。電話番号も、メールに入れます。
+        en: Certainly. We're glad 森課長 can see it too. We'll add the phone number to the mail as well.
+        next: out
+      - text: かしこまりました。電話番号は、デモまでにメールに入れておきます。森課長にも、よろしくお伝えください。
+        en: Of course. We'll add the phone number to the mail before the demo. Please give 森課長 our regards.
+        next: out
+
+  out:
+    type: line
+    text: 二時五十分。打ち合わせは、一時間かからずに終わった。松田さんと井上さんに見送られて、ショールームを出た。
+    source: authored
+    hints:
+      ja: 打ち合わせは、一時間より短い時間で終わりました。二人が、出口まで送ってくれました。
+      note: 「かからずに」＝かからないで。「見送る」＝帰る人を、出口まで送る。
+      en: Ten to three. The meeting was over in under an hour. 松田さん and 井上さん saw us off, and we left the showroom.
+    next: f_bye
+
+  f_bye:
+    type: line
+    speaker: fujii
+    text: 今日は、私も質問できました！ 前は、名刺を出すだけで、手が震えていたのに。
+    source: authored
+    hints:
+      ja: 藤井さんは、うれしそうです。今日は自分から質問できました。前に来た時は、とても緊張していました。
+      note: 「〜のに」＝前と比べて、思っていたことと違う。「震える」＝こわさや寒さで、体が小さく動く。
+      en: I managed to ask a question today! Last time my hands were shaking just handing over my card.
+    next: close
+
+  close:
+    type: line
+    style: document
+    text: 手帳のメモ。「当日のキャンセル　三十分（三人なら一時間半）／受付へは、予約一覧の画面に赤い字で／ノートの方も一つの順番（井上さんが入れる画面は、デモのあと）／デモに森課長も／メールに電話番号」。デモまで、あと十日。
+    source: authored
+    hints:
+      ja: 今日決まったことを、手帳に書きました。デモの日まで、十日あります。
+      note: 「手帳」＝予定などを書く小さいノート。「デモのあと」＝デモが終わってから。
+      en: "The note in my planner: \"Same-day cancellations: 30 min (90 min for three) / reception: red text on the booking-list screen / notebook customers in the same order (井上さん's input screen after the demo) / 森課長 at the demo too / phone number in the mail.\" Ten days to the demo."
+    next: done
+
+  done:
+    type: end
