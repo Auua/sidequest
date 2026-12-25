@@ -1,0 +1,284 @@
+# Day 144, 夜 at home (Thursday 22 April 2027): a LINE chat with ハルト (f-m only; presentation: phone; story ruling 5;
+#   P; no target, ruling 9). Other profiles skip this slot. On day 140 he said he would look in the 駅ビル this week for
+#   the 手土産 for her parents and asked her to help choose. Tonight: he went round the whole 駅ビル after work and
+#   couldn't decide. Per `gw_temiyage` (sake → 父's sake | sweets or unset → sweets everyone, おばあちゃん included) she
+#   tells him what they like; she suggests the 駅前のデパート's 地下一階 「地元の名店」 corner (canon day 71: it sells
+#   local shops' goods; it carries a local sake and sweets). Saturday she shows 藤井さん the 商店街 (day 146), so they
+#   meet on Sunday 25 Apr at 十二時 at the デパート's 地下一階 (day147-temiyage opens there).
+# Canon before tonight: day 9 (父 likes 日本酒; here: dry 辛口 sake), day 70 (佐藤さん: not too expensive a 手土産),
+#   day 71 (the 地元の名店 corner), day 137 (おばあちゃん lives at the 実家, circles the date), day 140 (gw_temiyage;
+#   ハルト: 来週、駅ビルで探してみる).
+# Flow: open → h_ekibiru → kind (branch on gw_temiyage = sake) → h_sake → like_sake (choice, both fine) → h_sake_ok |
+#   h_sweets → like_sweets (choice, both fine) → h_sweets_ok → h_where → suggest (choice; etiquette: いちばん高いのに
+#   すれば → h_price → suggest_again) → h_good → sat (choice, both fine) → h_sun → confirm (choice, both fine; partner +1)
+#   → h_bye → close → done.
+# Grammar: none (ruling 9).
+# Speech: ハルト casual male (俺, 〜な, 〜だろ, 〜じゃん); the player casual (f-m: female, 私).
+# Etiquette point (hedged): a very expensive 手土産 can make the hosts feel they owe something back; something modest
+#   and chosen with care usually goes down better.
+# validate warnings kept: ハルト (the partner's name), 選べる／買える (potentials, hints), せる (気をつかわせ split).
+# Reads: gw_temiyage (sake | sweets; unset → sweets). Flags set: none. Relationships: partner +1 (confirm).
+# New canon (docs/canon.md "Day 144 haruto line (f-m)").
+id: day144-haruto-line
+title: 夜・ハルトと手土産の相談
+review: unreviewed
+presentation: phone
+profiles: [f-m]
+start: open
+readings:
+  LINE: らいん
+  十時: じゅうじ
+  十二時: じゅうにじ
+  駅ビル: えきびる
+  手土産: てみやげ
+  日本酒: にほんしゅ
+  辛口: からくち
+  和菓子: わがし
+  一階: いっかい
+  デパ地下: でぱちか
+  名店: めいてん
+  二十五日: にじゅうごにち
+  後輩: こうはい
+  笑: わら              # （笑） in chat is read わら
+senses:
+  地元: { id: 1421060, sense: 2 }    # 地元の名店: "local"
+nodes:
+  open:
+    type: line
+    text: 夜十時。お風呂から出たら、ハルトからLINEが来ていた。
+    source: authored
+    hints:
+      ja: 夜十時です。お風呂のあとで、ハルトからのメッセージに気がつきました。
+      note: 「出たら、来ていた」＝出て、気がついた。「LINE」＝スマホでメッセージを送るアプリ。
+      en: Ten at night. When I got out of the bath, there was a LINE from Haruto.
+    next: h_ekibiru
+
+  h_ekibiru:
+    type: line
+    speaker: partner
+    text: 今日、仕事の帰りに、駅ビル全部見てきた。手土産……でも、決められなかった。
+    source: authored
+    hints:
+      ja: ハルトは、駅の建物の店を全部見ました。でも、ご両親へのお土産を選べませんでした。
+      note: 「駅ビル」＝駅の上や横にある、店がたくさん入った建物。「手土産」＝人の家に行く時に持っていく物。
+      en: On my way home from work today I went round the whole station building. For the gift... but I couldn't decide.
+    teach: { words: [駅ビル, 手土産, 決める] }
+    next: kind
+
+  kind:
+    type: branch
+    if: { flag: gw_temiyage, equals: sake }
+    then: h_sake
+    else: h_sweets
+
+  h_sake:
+    type: line
+    speaker: partner
+    text: 酒屋はあったんだけど、種類が多すぎて。お父さんって、どんな日本酒が好きなんだっけ？
+    source: authored
+    hints:
+      ja: お酒の店はありましたが、いろいろありすぎて、選べませんでした。お父さんの好きなお酒を聞いています。
+      note: 「種類」＝同じ仲間の中の、いろいろな形・味。「〜んだっけ」＝前に聞いたことを、もう一度確かめる言い方。
+      en: There was a liquor shop, but way too many kinds. What sort of sake does your dad like, again?
+    teach: { words: [種類, 日本酒] }
+    next: like_sake
+
+  # Both fine (not tracked); both say 辛口.
+  like_sake:
+    type: choice
+    text: 父は、いつも同じようなお酒を飲んでいる。
+    source: authored
+    hints:
+      ja: お父さんの好きな日本酒を、ハルトに教えましょう。どちらを選んでもいいです。
+      note: 「辛口」＝お酒で、甘くない味。「冷やす」＝冷たくする。
+      en: Dad always drinks the same sort of sake.
+    options:
+      - { text: 辛口が好きだよ。甘いのは、あんまり飲まないかな。, en: "He likes it dry. He doesn't really drink the sweet kind.", next: h_sake_ok }
+      - { text: 父は辛口派。冷やして飲むのが好きみたい。, en: "Dad's a dry-sake man. He seems to like it chilled.", next: h_sake_ok }
+
+  h_sake_ok:
+    type: line
+    speaker: partner
+    text: 辛口か。メモした。でも、ラベル見ても、どれが辛口か、俺には全然わからないんだよな。
+    source: authored
+    hints:
+      ja: ハルトは、甘くないお酒だとメモしました。でも、お酒のびんの紙を見ても、味がわかりません。
+      note: 「辛口」＝甘くない味。「ラベル」＝びんなどにはってある、名前などを書いた紙。
+      en: Dry, huh. Noted. But even looking at the labels, I've got no idea which ones are dry.
+    teach: { words: [辛口, ラベル] }
+    next: h_where
+
+  h_sweets:
+    type: line
+    speaker: partner
+    text: お菓子の店はいっぱいあるんだけど、どこでも買えそうなのばっかりで。おばあちゃんって、どんなお菓子が好き？
+    source: authored
+    hints:
+      ja: お菓子の店はたくさんありますが、どの店にもありそうな物ばかりでした。おばあちゃんの好きなお菓子を聞いています。
+      note: 「〜そう」＝〜のように見える。「ばっかり」＝「ばかり」の話し言葉。それだけ、たくさん。
+      en: There are loads of sweet shops, but it all looked like stuff you can buy anywhere. What kind of sweets does your grandma like?
+    teach: { words: [お菓子] }
+    next: like_sweets
+
+  # Both fine (not tracked).
+  like_sweets:
+    type: choice
+    text: おばあちゃんは、お茶の時間を大事にしている。
+    source: authored
+    hints:
+      ja: おばあちゃんの好きなお菓子を、ハルトに教えましょう。どちらを選んでもいいです。
+      note: 「和菓子」＝日本の、昔からのお菓子。「やわらかい」＝かたくない。
+      en: Grandma makes a lot of her teatime.
+    options:
+      - { text: 和菓子が好きだよ。お茶と一緒に食べるのが楽しみなの。, en: "She likes Japanese sweets. She looks forward to having them with tea.", next: h_sweets_ok }
+      - { text: やわらかいお菓子がいいかな。かたいおせんべいは、最近ちょっと苦手みたい。, en: "Something soft would be good. Hard rice crackers are a bit tough for her lately.", next: h_sweets_ok }
+
+  h_sweets_ok:
+    type: line
+    speaker: partner
+    text: なるほど。メモした。お父さんとお母さんも、一緒に食べられるのがいいよな。
+    source: authored
+    hints:
+      ja: ハルトは、わかったと言って、メモしました。ご両親も一緒に食べられる物がいいと思っています。
+      note: 「なるほど」＝話を聞いて、よくわかった時の言葉。
+      en: I see. Noted. It'd be good if your mum and dad can have some too.
+    teach: { words: [なるほど] }
+    next: h_where
+
+  h_where:
+    type: line
+    speaker: partner
+    text: なあ、どこか、いい店知らない？ 選ぶの、やっぱり手伝ってほしい。
+    source: authored
+    hints:
+      ja: ハルトは、いい店を知っているか聞いています。一緒に選んでほしいです。
+      note: 「なあ」＝友だちなどに話しかける、くだけた言い方。「やっぱり」＝思ったとおり。
+      en: Hey, do you know any good shops? I'd really like you to help me choose after all.
+    teach: { words: [手伝う] }
+    next: suggest
+
+  # Options 1–2 fine; option 3 is the slip (its en is literal) → h_price → suggest_again (the other two).
+  suggest:
+    type: choice
+    text: 二月に、ハルトのご両親への手土産を買った所を思い出した。
+    source: authored
+    hints:
+      ja: 店の場所を、ハルトに教えましょう。高すぎる物は、もらう人が困ることもあります。
+      note: 「思い出す」＝前のことを、また頭に浮かべる。
+      en: I remember where I bought the gift for Haruto's parents in February.
+    options:
+      - { text: 駅前のデパートの地下一階に、「地元の名店」のコーナーがあるよ。, en: "The station-front department store has a 'local favourites' corner on the first basement floor.", next: h_good }
+      - { text: デパ地下なら、この町のお店のものがあるよ。一緒に見に行く？, en: "The department store basement has things from shops in this town. Shall we go and look together?", next: h_good }
+      - text: いちばん高いのにすれば、間違いないよ。
+        en: If you just get the most expensive one, you can't go wrong.
+        next: h_price
+        etiquette:
+          ja: 手土産が高すぎると、もらった人が「お返しをしなければ」と気をつかうことがあります。高くなくても、気持ちをこめて選んだ物のほうが、喜ばれることが多いです。
+          en: A very expensive gift can make the hosts feel they owe something back. Something modest but chosen with care usually goes down better.
+
+  h_price:
+    type: line
+    speaker: partner
+    text: いや、高すぎると、かえって気をつかわせない？ 初めて会うのに、それはちょっと。
+    source: authored
+    hints:
+      ja: ハルトは、高すぎる物は、ご両親に気を使わせてしまうと思っています。
+      note: 「かえって」＝思っていたのと反対に。「気をつかわせる」＝相手に心配や遠慮をさせる。
+      en: Nah, if it's too expensive, won't that just make them feel awkward? It's the first time I'm meeting them.
+    teach: { words: [かえって] }
+    next: suggest_again
+
+  suggest_again:
+    type: choice
+    text: そうだった。佐藤さんにも、二月に同じことを言われた。
+    source: authored
+    hints:
+      ja: 二月に、となりの佐藤さんも、高すぎる手土産はよくないと言っていました。いい店を教えましょう。
+      note: 「同じこと」＝前と変わらない話。
+      en: That's right. 佐藤さん told me the same thing in February.
+    options:
+      - { text: ごめん、そうだね。駅前のデパートの地下一階に、「地元の名店」のコーナーがあるよ。, en: "Sorry, you're right. The station-front department store has a 'local favourites' corner on the first basement floor.", next: h_good }
+      - { text: ごめん、そうだね。デパ地下なら、この町のお店のものがあるよ。一緒に見に行く？, en: "Sorry, you're right. The department store basement has things from shops in this town. Shall we go and look together?", next: h_good }
+
+  h_good:
+    type: line
+    speaker: partner
+    text: 地元の名店？ それ、いいじゃん。この町のものなら、話のきっかけにもなるし。一緒に行こう。今度の土曜とか、どう？
+    source: authored
+    hints:
+      ja: ハルトは、その店がいいと言っています。この町の物なら、話すきっかけになります。土曜日に一緒に行きたいです。
+      note: 「地元」＝自分の住んでいる町。「名店」＝有名で、いい店。「きっかけ」＝何かが始まる、もと。
+      en: Local favourites? That's great. Something from this town would give us something to talk about, too. Let's go together. How about this Saturday?
+    teach: { words: [地元, 名店, きっかけ] }
+    next: sat
+
+  # Both fine (not tracked): Saturday she shows 藤井さん the shopping street (day 146).
+  sat:
+    type: choice
+    text: 土曜日は、藤井さんに商店街を案内する約束がある。
+    source: authored
+    hints:
+      ja: 土曜日は、ほかの予定があります。日曜日にしようと言いましょう。どちらを選んでもいいです。
+      note: 「案内する」＝場所を見せながら、連れて行く。「約束」＝前から決めておいたこと。
+      en: On Saturday I've promised to show 藤井さん round the shopping street.
+    teach: { words: [案内, 約束] }
+    options:
+      - { text: 土曜は、後輩に町を案内する約束があるんだ。日曜はどう？, en: "Saturday I've promised to show my junior around town. How about Sunday?", next: h_sun }
+      - { text: ごめん、土曜はちょっと……。日曜なら空いてるよ。, en: "Sorry, Saturday's a bit... I'm free on Sunday.", next: h_sun }
+
+  h_sun:
+    type: line
+    speaker: partner
+    text: 了解、日曜な。じゃあ、十二時に、デパートの地下一階で。選んだら、どこかで昼ごはんも食べよう。
+    source: authored
+    hints:
+      ja: 日曜日の十二時に、デパートの地下で会います。お土産を選んだあとで、昼ごはんを食べます。
+      note: 「了解」＝わかった。「地下一階」＝建物の、地面の下の一つ目の階。
+      en: Got it, Sunday. So, twelve o'clock on the department store's first basement floor. Once we've chosen, let's get lunch somewhere too.
+    teach: { words: [地下] }
+    next: confirm
+
+  # Both fine (partner +1).
+  confirm:
+    type: choice
+    text: 何て返そう？
+    source: authored
+    hints:
+      ja: 日曜日の約束に、返事をしましょう。どちらを選んでもいいです。
+      note: 「〜ね」＝確かめる時の言い方。「考えておく」＝前もって考える。
+      en: How shall I reply?
+    options:
+      - text: うん、日曜の十二時に、地下一階ね。
+        en: Yep, Sunday at twelve, first basement floor.
+        next: h_bye
+        effects: { relationships: { partner: 1 } }
+      - text: うん。何食べたいか、考えておくね。
+        en: Yep. I'll think about what I want to eat.
+        next: h_bye
+        effects: { relationships: { partner: 1 } }
+
+  h_bye:
+    type: line
+    speaker: partner
+    text: ありがとな。{player}と一緒なら、心強いよ。……あと一週間ちょっとか。おやすみ。
+    source: authored
+    hints:
+      ja: ハルトは、一緒に選べるので安心しています。ゴールデンウィークまで、あと少しです。
+      note: 「心強い」＝だれかがいて、安心できる。「一週間ちょっと」＝一週間より少し長い間。
+      en: Thanks. With you there, I feel a lot better. ...Just over a week to go, huh. Good night.
+    teach: { words: [心強い] }
+    next: close
+
+  close:
+    type: line
+    text: カレンダーの二十五日に、「十二時　デパート地下（ハルト）」と書いた。五月一日まで、あと九日。
+    source: authored
+    hints:
+      ja: 日曜日の予定を、カレンダーに書きました。ゴールデンウィークに実家へ帰るまで、九日です。
+      note: 「カレンダー」＝日にちが書いてある表。「あと九日」＝九日のこる。
+      en: On the 25th in my calendar I wrote "12:00, department store basement (Haruto)". Nine days until the first of May.
+    teach: { words: [カレンダー] }
+    next: done
+
+  done:
+    type: end
