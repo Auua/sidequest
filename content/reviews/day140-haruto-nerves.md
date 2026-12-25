@@ -20,3 +20,7 @@ No Gemini in Build 20: the controller does the language review and records it wi
 
 - `gift_slip`: made the February exchange clear (あの時、…って言ったの、{player}じゃん).
 Set `review: ai-checked`.
+
+## Claude review, follow-up (2026-12-25)
+
+- `h_ticket`: day 138 has ハルト send his ¥29,800 that Friday → 「切符代、金曜日に払ったけど、ちゃんと届いてた？」 (was: he would pay next time they meet). Canon updated.
