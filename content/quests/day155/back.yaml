@@ -1,0 +1,326 @@
+# Day 155, 夜 in town (Monday 3 May 2027, 憲法記念日; town slot `location: home`, `spawn: station`; all profiles; story
+#   ruling 2; T). Back on the 十九時 新幹線, arriving 二十二時十分 (the 上り busy but not like the 下り on the 1st; the 上り
+#   peak is the afternoon of the 5th, news 153). She ate 母's おにぎり on the train. f-m: they part at いつもの改札; ハルト
+#   thanks her (the family were so good to him; he's glad he went) and will call tomorrow. Others: a long taxi queue, she
+#   walks. The bicycle waited in the グリーンハイツ 駐輪場 under 佐藤さん's cover (canon day 151). A note from 佐藤さん in the
+#   letterbox: the flowers were watered every morning and are fine. The third-floor corridor at half past ten: rolling
+#   the suitcase noisily past the neighbours' doors is the slip. The key under the 巾着 (どのポケットに入れたっけ). The
+#   pots by the partition, soil still damp. A LINE to 母 (typed: home), 母's reply (父 watched his phone from 十時十分),
+#   typed: yes, she ate the おにぎり. She starts to open the suitcase and stops (開けかけて); unpacking can wait.
+# Canon before today: day 138 / 153 (十九時 → 二十二時十分), day 151 (pots by the 仕切り; 佐藤さん waters them from her own
+#   balcony each morning; the bike in the 駐輪場 under 佐藤さん's basket cover, both locks; 美和さん stays at 佐藤さん's
+#   until the holidays end), day 152 (いつもの改札), day155-grandma-farewell (this morning: the 巾着).
+# New canon: the 上り was busy but people were not standing as on the 1st; 母 made おにぎり for the train; 佐藤さん's note;
+#   f-m: ハルト at いつもの改札: 「三日間、ありがとな」, he'll call tomorrow; 父 kept looking at his phone from 十時十分.
+# Flow: arrive (f-m variant) → gate (choice; base: walk, both fine; f-m variant → h_thanks, partner +1) → [f-m: h_thanks →
+#   h_call] → walk → letter → note (document) → corridor (choice; etiquette: rolling it fast → corridor_slip →
+#   corridor_again) → door (っけ) → room → line_mama (typed) → mama_reply → onigiri_in (typed) → mama_last → unpack
+#   (開けかけて) → close (f-m variant) → done.
+# Grammar (day-155 targets again, every profile, nodes with no variant): g-kke on door; g-kakeru on unpack.
+# Speech: 母 warm casual; ハルト casual male (俺, 〜な, 〜よ; f-m only); 佐藤さん's note polite and warm; the player casual to
+#   母 with no first person (no male variants needed).
+# Etiquette point (hedged): late at night in a block of flats, suitcase wheels in the corridor can be loud for the
+#   neighbours; lifting it or rolling it slowly is usually kinder.
+# Reads: none. Flags set: none.
+# validate warnings kept: per profile, h_thanks／h_call are unreachable in f-f／m-f／m-m (gate's f-m variant routes there);
+#   ハルト and LINE (a name and a brand).
+id: day155-back
+title: 夜・町に帰って
+review: ai-checked
+start: arrive
+readings:
+  二十二時十分: にじゅうにじじゅっぷん
+  十時十分: じゅうじじゅっぷん
+  十時半: じゅうじはん
+  三日間: みっかかん
+  改札: かいさつ
+  駐輪場: ちゅうりんじょう
+  郵便受け: ゆうびんうけ
+  仕切り: しきり
+  植木鉢: うえきばち
+  LINE: らいん
+  土産話: みやげばなし
+  巾着: きんちゃく
+senses:
+  改札: { id: 1200840, sense: 2 }      # いつもの改札: "ticket gate"
+nodes:
+  arrive:
+    type: line
+    text: 二十二時十分、町の駅に着いた。帰りの新幹線も混んでいたけれど、行きの朝のように、立っている人はいなかった。母のおにぎりは、車内で食べた。
+    variants:
+      - when: { player: female, partner: male }
+        text: 二十二時十分、ハルトと二人で、町の駅に着いた。帰りの新幹線も混んでいたけれど、行きの朝のように、立っている人はいなかった。母のおにぎりは、車内で二人で食べた。
+        hints:
+          ja: ハルトと一緒に、町の駅に帰ってきました。新幹線は、行きほど混んでいませんでした。
+          note: 「混む」＝人がたくさんいる。「車内」＝電車の中。「〜のように」＝〜と同じように。
+          en: At 22:10 Haruto and I get into the town station. The train back was busy too, but nobody was standing like on the way there. We ate Mum's rice balls on the train together.
+        teach: { words: [混む, 車内] }
+    source: authored
+    hints:
+      ja: 町の駅に帰ってきました。新幹線は、行きほど混んでいませんでした。
+      note: 「混む」＝人がたくさんいる。「車内」＝電車の中。「〜のように」＝〜と同じように。
+      en: At 22:10 I get into the town station. The train back was busy too, but nobody was standing like on the way there. I ate Mum's rice balls on the train.
+    teach: { words: [混む, 車内] }
+    next: gate
+
+  # Base: both options walk home. f-m variant: the parting at いつもの改札 (both kind, partner +1).
+  gate:
+    type: choice
+    text: 改札を出ると、夜の空気が少しあたたかい。タクシー乗り場には、長い列ができている。
+    source: authored
+    hints:
+      ja: タクシーは、待つ人が多いです。どうしますか。どちらでもいいです。
+      note: 「乗り場」＝乗る所。「列ができる」＝人が並んで、待っている。
+      en: Out through the gates, the night air is a little warm. There's a long queue at the taxi rank.
+    teach: { words: [乗り場, 列] }
+    options:
+      - text: 歩いて帰ろう。二十分くらいだし。
+        en: I'll walk home. It's only about twenty minutes.
+        next: walk
+      - text: 列に並ぶより、歩いたほうが早そうだ。
+        en: Walking looks quicker than queueing.
+        next: walk
+    variants:
+      - when: { player: female, partner: male }
+        text: いつもの改札を出たところで、ハルトが立ち止まった。ここからは、別々の道だ。
+        hints:
+          ja: ハルトとは、ここで別れます。声をかけましょう。どちらでもいいです。
+          note: 「立ち止まる」＝歩くのをやめて、止まる。「別々」＝一緒ではなく、それぞれ。
+          en: Just past our usual ticket gates, Haruto stops. From here we go our separate ways.
+        teach: { words: [改札, 立ち止まる, 別々] }
+        options:
+          - text: 三日間、お疲れさま。緊張したでしょ？
+            en: Three days, well done. You must have been nervous, right?
+            next: h_thanks
+            effects: { relationships: { partner: 1 } }
+          - text: 一緒に来てくれて、ありがとう。気をつけて帰ってね。
+            en: Thanks for coming with me. Get home safe.
+            next: h_thanks
+            effects: { relationships: { partner: 1 } }
+
+  # f-m only (gate's variant routes here).
+  h_thanks:
+    type: line
+    speaker: partner
+    text: こっちこそ、三日間、ありがとな。お父さんもお母さんも、おばあちゃんも、本当によくしてくれた。……俺、行ってよかった。
+    source: authored
+    hints:
+      ja: ハルトは、あなたの家族がやさしくしてくれたので、行ってよかったと思っています。
+      note: 「こっちこそ」＝自分のほうこそ（お礼を返す言い方）。「よくしてくれる」＝親切にしてくれる。
+      en: I should be thanking you, for the three days. Your dad and mum and your grandma were all so good to me. ...I'm glad I went.
+    next: h_call
+
+  h_call:
+    type: line
+    speaker: partner
+    text: 明日、電話する。今日はもう遅いし、ゆっくり寝ろよ。……おやすみ。
+    source: authored
+    hints:
+      ja: ハルトは、明日電話すると言っています。今日は早く寝てほしいそうです。
+      note: 「遅い」＝ここでは、時間がおそい（夜おそく）。「寝ろよ」＝寝てね（男の人の、くだけた言い方）。
+      en: I'll call you tomorrow. It's late, so get a good night's sleep. ...Night.
+    next: walk
+
+  walk:
+    type: line
+    text: スーツケースを引いて、夜の道を歩いた。グリーンハイツの駐輪場では、自転車が、佐藤さんのカバーをかけたまま待っていた。
+    source: authored
+    hints:
+      ja: 歩いて、アパートに帰りました。自転車は、三日間、カバーをかけて置いてありました。
+      note: 「引く」＝ここでは、後ろに持って歩く。「駐輪場」＝自転車を止めておく所。「〜たまま」＝その様子が変わらないで。
+      en: I walk through the night pulling my suitcase. In the Green Heights bike park, my bicycle is waiting, still under Mrs Sato's cover.
+    teach: { words: [引く, 駐輪場] }
+    next: letter
+
+  letter:
+    type: line
+    text: 郵便受けを開けると、小さなメモが一枚入っていた。佐藤さんの字だ。
+    source: authored
+    hints:
+      ja: 郵便受けに、佐藤さんが書いたメモがありました。
+      note: 「郵便受け」＝手紙などが入る、入り口の箱。「字」＝書いた文字。
+      en: When I open my letterbox there's a small note inside. It's Mrs Sato's handwriting.
+    teach: { words: [郵便受け, 字] }
+    next: note
+
+  note:
+    type: line
+    style: document
+    text: '{player}さん　お帰りなさい。お花には、毎朝お水をあげました。みんな元気ですよ。お土産話、楽しみにしています。　佐藤'
+    source: authored
+    hints:
+      ja: 佐藤さんは、毎朝、花に水をあげてくれました。花は元気です。旅行の話を、聞きたいそうです。
+      note: 「お土産話」＝旅行などから帰った人がする、楽しい話。「楽しみにする」＝その時が来るのを、うれしく待つ。
+      en: "Welcome home. I watered your flowers every morning. They're all doing well. I'm looking forward to hearing all about your trip. — Sato"
+    teach: { words: [土産話, 楽しみ] }
+    next: corridor
+
+  # Option 3 is the etiquette slip (its en is literal) → corridor_slip → corridor_again.
+  corridor:
+    type: choice
+    text: 三階の廊下は、しんとしている。もう十時半を過ぎた。スーツケースの車輪が、ガラガラと鳴りそうだ。
+    source: authored
+    hints:
+      ja: 夜おそく、廊下は静かです。スーツケースを、どう運びますか。
+      note: 「しんとする」＝音がなくて、とても静か。「車輪」＝回って、物を動かす丸い部分。「ガラガラ」＝車輪などの、大きな音。
+      en: The third-floor corridor is silent. It's already past half past ten. The suitcase wheels are bound to rattle.
+    teach: { words: [廊下, 車輪] }
+    options:
+      - text: （スーツケースを持ち上げて、静かに運ぶ）
+        en: (Lift the suitcase and carry it quietly.)
+        next: door
+      - text: （音を立てないように、ゆっくり引く）
+        en: (Pull it slowly so it doesn't make a noise.)
+        next: door
+      - text: （早く部屋に入りたいので、そのまま急いで引く）
+        en: (I want to get in quickly, so just pull it along fast.)
+        next: corridor_slip
+        etiquette:
+          ja: 夜おそくのアパートでは、廊下を通るスーツケースの車輪の音が、部屋の中まで大きく聞こえることがあります。持ち上げたり、ゆっくり引いたりすると、近所の人も気になりません。
+          en: Late at night in a block of flats, suitcase wheels in the corridor can sound loud inside people's rooms. Lifting it or pulling it slowly usually keeps the neighbours from being bothered.
+
+  corridor_slip:
+    type: line
+    text: ガラガラと大きな音が、廊下に響いた。隣の部屋で、何かが動く音がした。
+    source: authored
+    hints:
+      ja: スーツケースの音が、とても大きかったです。となりの人が、起きたかもしれません。
+      note: 「響く」＝音が広く、大きく聞こえる。「隣」＝すぐ横。
+      en: A loud rattle echoes down the corridor. Something stirs in the flat next door.
+    teach: { words: [響く] }
+    next: corridor_again
+
+  # After the slip: only the two quiet options.
+  corridor_again:
+    type: choice
+    text: もう遅い。佐藤さんも美和さんも、寝ているかもしれない。
+    source: authored
+    hints:
+      ja: となりの人は、寝ているかもしれません。静かに運びましょう。
+      note: 「〜かもしれない」＝そうかどうか、わからないが、そうだと思う。
+      en: It's late. Mrs Sato and Miwa may be asleep.
+    options:
+      - text: （あわてて、スーツケースを持ち上げる）
+        en: (Hurriedly lift the suitcase.)
+        next: door
+      - text: （止まって、それからゆっくり、静かに引く）
+        en: (Stop, then pull it slowly and quietly.)
+        next: door
+
+  # g-kke (no variant): to herself at the door.
+  door:
+    type: line
+    text: ドアの前で、かばんの中を探した。あれ、鍵、どのポケットに入れたっけ。……あった。おばあちゃんの巾着の下だ。
+    source: authored
+    hints:
+      ja: 家の鍵を探しています。かばんの中にありました。
+      note: 「どのポケットに入れたっけ」＝どこに入れたか、思い出そうとする言い方（〜たっけ）。「探す」＝見つけようとする。
+      en: At the door I rummage in my bag. Huh, which pocket did I put the key in? ...There. Under Grandma's pouch.
+    teach: { words: [探す, 鍵], grammar: [g-kke] }
+    next: room
+
+  room:
+    type: line
+    text: 部屋に入って、ベランダの窓を開けた。植木鉢は、仕切りのそばに並んだままだ。土は、まだしっとりしている。
+    source: authored
+    hints:
+      ja: 花は元気です。佐藤さんが、今朝も水をあげてくれたようです。
+      note: 「仕切り」＝となりのベランダとの間の板。「しっとり」＝少しぬれている様子。
+      en: In my room I open the balcony window. The plant pots are still lined up by the partition. The soil is still a little damp.
+    teach: { words: [しっとり] }
+    next: line_mama
+
+  # Typed: tell 母 she's home. Casual, polite and ただいま forms all fine; a bare はい／うん says nothing and is in no list.
+  line_mama:
+    type: input
+    text: 母に、LINEを送ろう。家に着いたことを、短く。
+    source: authored
+    hints:
+      ja: 家に着いたことを、お母さんに書きましょう。「今、家に着いた」。
+      note: 「着く」＝その場所に来る。「無事に」＝何も問題がなく。
+      en: Send Mum a LINE. Just say, briefly, that you're home.
+    accept:
+      - prefix: ['', 今、, 今, さっき, 無事に, 今、無事に, お母さん、, お母さん、今、, ただいま。, ただいま。今、]
+        core: [家に着いた, 着いた, 家に着きました, 着きました, うちに着いた, 帰ってきた, 家に帰ってきた, 家に帰った, 帰りました, アパートに着いた, 部屋に着いた]
+      - prefix: ['', 今、, 無事に, ただいま。]
+        core: [家に着いた。ありがとう, 着いた。三日間ありがとう, 家に着いた。三日間ありがとう, 着いた。いろいろありがとう]
+      - ただいま
+      - 無事に帰ってきました
+      - 無事、着いた
+      - 無事に家に着いたよ。ありがとう
+    next: mama_reply
+
+  mama_reply:
+    type: line
+    speaker: mama
+    text: お帰り！ よかった。お父さん、十時十分から、ずっとスマホを見てたのよ。それで、おにぎりは、ちゃんと食べた？
+    source: authored
+    hints:
+      ja: お母さんは安心しました。お父さんも、ずっと待っていました。おにぎりを食べたか、聞いています。
+      note: 「ずっと」＝その時から、今まで続けて。「ちゃんと」＝きちんと。
+      en: Welcome home! Good. Your father's been staring at his phone since ten past ten. So, did you eat the rice balls?
+    next: onigiri_in
+
+  # Typed: arrive showed she ate them on the train, so only "yes" answers; まだ would contradict the scene.
+  onigiri_in:
+    type: input
+    text: おにぎりは、新幹線の中で食べた。返事を書こう。
+    source: authored
+    hints:
+      ja: おにぎりを食べたと書きましょう。「食べた。おいしかった」。
+      note: 「食べた」＝「食べる」の過去の形。「全部」＝残らず。
+      en: You ate the rice balls on the train. Write back.
+    accept:
+      - prefix: ['', うん、, うん。, はい、, 新幹線で, 新幹線の中で, うん、新幹線で]
+        core: [食べた, 食べました, 全部食べた, 食べた。おいしかった, 全部食べた。おいしかった, 食べた。ありがとう, 食べた。おいしかった。ありがとう, 食べました。おいしかったです]
+      - prefix: ['', うん、, はい、, すごく, とても]
+        core: [おいしかった, おいしかったです, おいしかった。ありがとう, おいしかったよ。ありがとう]
+      - ごちそうさま
+      - ごちそうさまでした
+      - ごちそうさま。おいしかった
+    next: mama_last
+
+  mama_last:
+    type: line
+    speaker: mama
+    text: そう、よかった。じゃあ、今日は早く寝なさいね。おばあちゃんにも、着いたって言っておくから。
+    source: authored
+    hints:
+      ja: お母さんは、早く寝てほしいと言っています。おばあちゃんにも、伝えてくれます。
+      note: 「〜って言っておく」＝〜と伝えておく。
+      en: Oh good. Then get to bed early tonight. I'll tell Grandma you got home, too.
+    next: unpack
+
+  # g-kakeru (no variant): she starts to open the suitcase and stops.
+  unpack:
+    type: line
+    text: スーツケースを開けかけて、手を止めた。片づけは、明日にしよう。おばあちゃんの巾着だけ出して、机の上に置いた。
+    source: authored
+    hints:
+      ja: スーツケースを開けようとしましたが、やめました。片づけは、明日します。
+      note: 「開けかける」＝開け始めて、途中でやめる（Vます形＋かける）。「手を止める」＝していることを、やめる。
+      en: I start to open the suitcase, then stop. The unpacking can wait till tomorrow. I take out just Grandma's pouch and put it on the desk.
+    teach: { words: [片づけ], grammar: [g-kakeru] }
+    next: close
+
+  close:
+    type: line
+    text: 窓から、夜の風が入ってくる。三日ぶりの自分の布団に入ると、すぐに眠くなった。
+    variants:
+      - when: { player: female, partner: male }
+        text: 布団に入ったところで、ハルトから「着いた。おやすみ」とLINEが来た。三日ぶりの自分の布団で、すぐに眠くなった。
+        hints:
+          ja: ハルトも、家に着きました。あなたは、すぐ眠くなりました。
+          note: 「〜たところで」＝ちょうど〜した時に。「〜ぶり」＝その時間があいて、また。
+          en: "Just as I get into bed, a LINE comes from Haruto: \"Home. Night.\" Back in my own futon after three days, I'm soon sleepy."
+        teach: { words: [眠い] }
+    source: authored
+    hints:
+      ja: 三日ぶりに、自分の布団で寝ます。すぐ眠くなりました。
+      note: 「〜ぶり」＝その時間があいて、また。「眠い」＝寝たい。
+      en: The night breeze comes in through the window. Back in my own futon after three days, I'm soon sleepy.
+    teach: { words: [眠い] }
+    next: done
+
+  done:
+    type: end
