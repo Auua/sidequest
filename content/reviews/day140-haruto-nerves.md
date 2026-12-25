@@ -15,3 +15,8 @@ No Gemini in Build 20: the controller does the language review and records it wi
 - Pins: 硬い 1257110/7 (formal, stuffy), 番 2022640/2 (one's turn), 向かう 1604800/2, 改札 1200840/2. お付き合い not taught (JMdict 付き合い has no dating sense; a gloss pin warns).
 - Validate warnings kept: ハルト (name, in hints too), せる in h_greet (kuromoji splits お付き合いさせていただいて; not taught).
 - Relationship: partner +1 on both greet options.
+
+## Claude review (2026-12-25)
+
+- `gift_slip`: made the February exchange clear (あの時、…って言ったの、{player}じゃん).
+Set `review: ai-checked`.

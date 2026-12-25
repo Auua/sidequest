@@ -14,3 +14,7 @@ No Gemini in Build 20: the controller does the language review and records it wi
 - Pins: しまう 1305380/3 (to put away), すっきり 1006120/2 (neatly). Readings: 磨き上げ／編み上げ／仕上げ merged with base, 湿気 しっけ, 日陰, 防虫剤, 押し入れ and others.
 - Validate warnings kept: 四月四日, 四月十八日 (merged dates, not taught).
 - Relationship: sato +1 on both thanks options. Flags: none.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.
