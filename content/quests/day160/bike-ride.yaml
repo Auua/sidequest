@@ -1,0 +1,435 @@
+# Day 160, 昼, the river path (station away slot `away: riverside`; Saturday 8 May 2027; all profiles; story ruling 7; C).
+#   News 160: 初夏の陽気, up to about 二十七度; drink water, 熱中症 can happen in May too. The player and 藤井さん ride the
+#   river path (川沿いの土手) upstream to the bridge, 藤井さん on her クリーム色 bike (day 146). She only knows the way to the
+#   station and the office so far. Her helmet strap is loose (かぶり直す); walkers with a dog on the narrow path (the bell is
+#   the slip); the 鯉のぼり over the river are gone after こどもの日; a fork (the map checked again); a rest in the shade
+#   under the bridge; 藤井さん forgot water. She tells of 仙台 (a walk by the 広瀬川 with her mother; she learned a dish).
+#   Others: she asks to cook her mother's dish at the player's tonight with the 油麩 she brought from 仙台, six o'clock
+#   (day160-cooking). f-m: she promises it some other time; tonight ハルト comes to cook (day160-haruto-cooks).
+# Canon before today: day 139 (f-m: the ride with ハルト to the bridge upstream; 並進 was that slip), day 143 (the river
+#   path to the station), day 146 (藤井さん's クリーム色 bike; her helmet from 仙台), day 145 (藤井さん in 仙台 1–4 May),
+#   news 149 (about 二百 鯉のぼり over the river), news 157 (up until こどもの日).
+# Flow: open → f_hi (動詞の辞書形＋には: target) → how_long (choice, both fine) → strap → strap_c (choice, both fine) → f_strap
+#   (かぶり直す: target) → ride (涼しく感じる: target) → walkers (choice; etiquette: the bell → slip → again) → pass →
+#   f_quiet (静かに通る: target) → koinobori → fork (地図を見直した: target) → bridge → f_water → water_c (choice, both fine)
+#   → w_give | w_buy → news (熱中症を防ぐには: target) → f_town (道を覚えるには: target) → f_sendai → f_tonight (f-m variant)
+#   → tonight_c (f-m variant options) → f_six (f-m variant) → back (気持ちよく走った: target, base and variant) → done.
+# Grammar (bring-back targets, every profile; the variant of back teaches the same point):
+#   g-ru-ni-wa: f_hi (橋まで行くには、どのくらいかかりますか), news (熱中症を防ぐには、…のがいい), f_town (町の道を
+#     覚えるには、自転車がいちばん).
+#   g-naosu: f_strap (ちゃんとかぶり直しました), fork (スマホの地図を見直した).
+#   g-adj-adverb: ride (少し涼しく感じる), f_quiet (静かに通る), back (気持ちよく走った; f-m variant too).
+#   Review: g-kke (fork: 出るんだっけ), g-ga-suru (back: 草のにおいがする).
+# Speech: 藤井さん polite (〜です／〜ます, 〜んです); the player plain to her (her junior, canon day 148), with no first
+#   person in her lines (so no male variants). The walker (an older man) plain.
+# Etiquette point (hedged): on a narrow path shared with walkers, ringing the bell to make people step aside can startle
+#   them and feel rude; people usually slow down, say すみません、通ります, or wait to pass where it is wider.
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 160 bike ride").
+# validate warnings kept: 二十七度 (merged for its reading; not taught), せる (the causative in びっくりさせて／驚かせて),
+#   買える (kuromoji's base in water_c's hint), 油麩 (pinned with an authored gloss; JMdict lacks it), ハルト (f-m variant).
+id: day160-bike-ride
+title: 昼・川沿いをサイクリング
+review: unreviewed
+start: open
+readings:
+  十一時: じゅういちじ
+  十二時: じゅうにじ
+  六時: ろくじ
+  二十七度: にじゅうななど
+  三十分: さんじゅっぷん
+  川沿い: かわぞい
+  土手: どて
+  藤井: ふじい
+  仙台: せんだい
+  広瀬川: ひろせがわ
+  油麩: あぶらふ
+  あごひも: あごひも
+  上流: じょうりゅう
+  日陰: ひかげ
+  鯉のぼり: こいのぼり
+  自販機: じはんき
+  熱中症: ねっちゅうしょう
+  生き返り: { reading: いきかえり, base: 生き返る }
+senses:
+  土手: { id: 1445370, sense: 1 }
+  上流: { id: 1354510, sense: 2 }      # "upstream"
+  油麩: { gloss: "aburafu (deep-fried wheat gluten, a Miyagi speciality; also called Sendai-fu)" }
+  からから: { id: 1003000, sense: 1 }
+  生き返る: 1378600
+  分かれる: { id: 1606600, sense: 1 }
+  鳴らす: { id: 1532880, sense: 1 }
+nodes:
+  open:
+    type: line
+    text: 土曜日の十一時。藤井さんと二人で、自転車で川沿いの土手に出た。藤井さんは、この町に来てから、まだ駅と会社への道しか知らないそうだ。
+    source: authored
+    hints:
+      ja: 土曜日に、藤井さんと自転車で、川の近くの道に来ました。藤井さんは、まだ駅と会社の道しか知りません。
+      note: 「川沿い」＝川に沿った所。「土手」＝川の横の、土を高くした所。上が道になっていることが多い。「〜しか知らない」＝それだけ知っている。
+      en: Saturday, eleven o'clock. 藤井さん and I rode our bikes out onto the riverbank. Since she came to this town, she says, she only knows the way to the station and to the office.
+    teach: { words: [土手] }
+    next: f_hi
+
+  f_hi:
+    type: line
+    speaker: fujii
+    text: 今日は、よろしくお願いします！ 川の上のほうにある橋まで行くには、どのくらいかかりますか？
+    source: authored
+    hints:
+      ja: 藤井さんは、上のほうの橋まで、何分ぐらいかかるか、聞いています。
+      note: 「動詞の辞書形＋には」＝〜するために（そのための時間・方法を言う）。「どのくらい」＝どれぐらいの時間。
+      en: Thanks for today! How long does it take to get to the bridge further up the river?
+    teach: { grammar: [g-ru-ni-wa] }
+    next: how_long
+
+  # Both fine (not tracked).
+  how_long:
+    type: choice
+    text: 前に一度、橋まで走ったことがある。
+    source: authored
+    hints:
+      ja: 橋までの時間を、藤井さんに教えましょう。どちらを選んでもいいです。
+      note: 「急がなければ」＝急がない場合は。「途中」＝行く間。
+      en: I've ridden to the bridge once before.
+    options:
+      - text: ゆっくり走って、三十分くらいかな。
+        en: About thirty minutes if we take it easy.
+        next: strap
+      - text: 急がなければ、三十分ぐらい。途中で休もう。
+        en: About thirty minutes if we don't rush. Let's take a break on the way.
+        next: strap
+
+  strap:
+    type: line
+    text: 出発する前に見ると、藤井さんのヘルメットのあごひもが、ゆるくて、ぶらぶらしている。
+    source: authored
+    hints:
+      ja: 藤井さんのヘルメットの、あごの下のひもが、きつくなっていません。
+      note: 「あごひも」＝ヘルメットや帽子を、あごの下でとめるひも。「ゆるい」＝きつくない。「ぶらぶら」＝下がって、ゆれている様子。
+      en: Before we set off, I noticed the chin strap on 藤井さん's helmet was loose and dangling.
+    teach: { words: [あごひも, ゆるい] }
+    next: strap_c
+
+  # Both fine (not tracked).
+  strap_c:
+    type: choice
+    text: 言ってあげよう。
+    source: authored
+    hints:
+      ja: 藤井さんに、ひもがゆるいことを教えましょう。どちらを選んでもいいです。
+      note: 「きつくする」＝ゆるくないようにする。「〜たほうがいい」＝そうするのがいい、とすすめる言い方。
+      en: I'll tell her.
+    options:
+      - text: 藤井さん、ヘルメットのひも、ゆるいよ。
+        en: 藤井さん, your helmet strap's loose.
+        next: f_strap
+      - text: ちょっと待って。あごひも、もう少しきつくしたほうがいいよ。
+        en: Hang on. You'd better tighten your chin strap a bit.
+        next: f_strap
+
+  f_strap:
+    type: line
+    speaker: fujii
+    text: あっ、本当だ。ありがとうございます。……ちゃんとかぶり直しました。これで大丈夫です！
+    source: authored
+    hints:
+      ja: 藤井さんは、ヘルメットを一度取って、もう一度、きちんとかぶりました。
+      note: 「かぶり直す」＝もう一度、よくかぶる（動詞＋直す）。「ちゃんと」＝きちんと。
+      en: Oh, you're right. Thank you. ...There, I've put it back on properly. All good now!
+    teach: { grammar: [g-naosu] }
+    next: ride
+
+  ride:
+    type: line
+    text: 土手の上の道は、日差しが強くて、思ったより暑い。今日は、二十七度まで上がるらしい。でも、川からの風を受けて走ると、少し涼しく感じる。
+    source: authored
+    hints:
+      ja: 太陽の光が強くて、暑いです。でも、川の風が当たると、少しすずしいです。
+      note: 「日差し」＝太陽の光。「涼しく感じる」＝涼しいと感じる（い形容詞〜く＋動詞）。「風を受ける」＝風が体に当たる。
+      en: The path along the top of the bank was in strong sun and hotter than I'd expected. Apparently it'll reach twenty-seven degrees today. But riding into the breeze off the river, it feels a little cooler.
+    teach: { words: [日差し], grammar: [g-adj-adverb] }
+    next: walkers
+
+  # Options 1–2 fine; option 3 is the slip (its en is literal) → slip → again (the other two, with an apology).
+  walkers:
+    type: choice
+    text: 前のほうを、犬を連れた人たちが、横に並んで、ゆっくり歩いている。ここは、道が狭い。
+    source: authored
+    hints:
+      ja: 前に、犬といっしょに歩いている人がいます。道がせまいので、どうやって通るか考えましょう。
+      note: 「連れる」＝いっしょに行く。「狭い」＝広くない。「並ぶ」＝横や前後に、続いている。
+      en: Up ahead, some people walking a dog were strolling side by side. The path is narrow here.
+    teach: { words: [狭い] }
+    options:
+      - text: スピードを落として、「すみません、通ります」と声をかける。
+        en: Slow down and call out, "Excuse me, coming through."
+        next: pass
+      - text: 後ろについて、道が広くなった所で、そっと追い越す。
+        en: Stay behind them and pass quietly where the path gets wider.
+        next: pass
+      - text: ベルを何回か鳴らして、よけてもらう。
+        en: Ring the bell a few times so they move aside.
+        next: slip
+        etiquette:
+          ja: 歩いている人の多い道で、ベルを鳴らして道をあけてもらうと、相手をびっくりさせて、失礼に聞こえることがあります。ふつうは、スピードを落として「すみません、通ります」と言うか、広い所まで待って、追い越します。
+          en: On a path with lots of walkers, ringing your bell to get people out of the way can startle them and come across as rude. People usually slow down and say "Excuse me, coming through", or wait until it's wider to pass.
+
+  slip:
+    type: line
+    speaker: 犬を連れた男の人
+    text: わっ、びっくりした！ ……ベルなんか鳴らさなくても、言ってくれれば、よけるのに。
+    source: authored
+    hints:
+      ja: 男の人は、ベルの音におどろきました。言ってくれれば、道をあけるのに、と思っています。
+      note: 「鳴らす」＝音を出す。「よける」＝ぶつからないように、横に動く。「〜のに」＝そうすればいいのに、という気持ち。
+      en: Whoa, you made me jump! ...You don't need to ring a bell. If you'd just said something, I'd have moved.
+    teach: { words: [鳴らす] }
+    next: again
+
+  again:
+    type: choice
+    text: 犬も、おびえて、飼い主の足にくっついている。悪いことをしてしまった。
+    source: authored
+    hints:
+      ja: 犬もこわがっています。男の人に、あやまりましょう。
+      note: 「おびえる」＝こわがる。「飼い主」＝その動物を飼っている人。「くっつく」＝ぴったり、つく。
+      en: The dog was frightened too, pressed against its owner's legs. That was a bad thing to do.
+    options:
+      - text: すみません。驚かせてしまって。……通ります。
+        en: Sorry. I startled you. ...Coming through.
+        next: pass
+      - text: すみませんでした。（スピードを落として、そっと横を通る）
+        en: I'm sorry. (Slow down and pass quietly alongside.)
+        next: pass
+
+  pass:
+    type: line
+    text: 横を通る時、小さい犬が、しっぽを振った。後ろから、藤井さんも「すみません」と頭を下げながら、ついてくる。
+    source: authored
+    hints:
+      ja: 横を通る時、犬はしっぽを動かしました。藤井さんも、あいさつしながら、通りました。
+      note: 「しっぽを振る」＝犬が、うれしい時などに、しっぽを左右に動かす。「頭を下げる」＝おじぎをする。
+      en: As we passed, the little dog wagged its tail. Behind me, 藤井さん followed, saying "sorry" with a little bow.
+    teach: { words: [しっぽ] }
+    next: f_quiet
+
+  f_quiet:
+    type: line
+    speaker: fujii
+    text: 歩いている人の横は、ゆっくり、静かに通るんですね。仙台でも、自転車に乗り始めたころ、父によく言われました。
+    source: authored
+    hints:
+      ja: 藤井さんは、歩いている人の近くでは、ゆっくり、音を立てないで通る、と言っています。お父さんにも、そう言われました。
+      note: 「静かに通る」＝静かな様子で通る（な形容詞〜に＋動詞）。「乗り始める」＝乗ることを始める。
+      en: So you go past people on foot slowly and quietly. My dad used to tell me that a lot in Sendai, when I first started riding.
+    teach: { grammar: [g-adj-adverb] }
+    next: koinobori
+
+  koinobori:
+    type: line
+    text: こどもの日が終わって、川の上を泳いでいた鯉のぼりは、もう片付けられていた。川の上に、青い空だけが広がっている。
+    source: authored
+    hints:
+      ja: こどもの日のあと、川の上の鯉のぼりは、もうありませんでした。空だけが見えます。
+      note: 「片付けられる」＝片付ける（しまう）の受身形。「広がる」＝広く続いている。
+      en: Children's Day was over, and the carp streamers that had swum above the river had already been taken down. Over the river there was only blue sky.
+    teach: { words: [片付ける] }
+    next: fork
+
+  fork:
+    type: line
+    text: しばらく走ると、道が二つに分かれていた。どっちに行けば、橋に出るんだっけ。止まって、スマホの地図を見直した。……右だ。
+    source: authored
+    hints:
+      ja: 道が右と左に分かれていました。どちらか忘れたので、もう一度、地図をよく見ました。右の道です。
+      note: 「分かれる」＝一つの物が、二つ以上になる。「見直す」＝もう一度よく見る（動詞＋直す）。「〜んだっけ」＝よく覚えていないことを、確かめる言い方。
+      en: After riding a while, the path split in two. Which way was it to the bridge again? I stopped and checked the map on my phone again. ...Right.
+    teach: { words: [分かれる], grammar: [g-naosu] }
+    next: bridge
+
+  bridge:
+    type: line
+    text: 十二時少し前、上流の橋に着いた。橋の下の日陰に自転車を止めて、少し休憩することにした。汗が、首を流れていく。
+    source: authored
+    hints:
+      ja: 十二時前に、橋に着きました。橋の下の、日が当たらない所で休みます。とても暑くて、汗をかいています。
+      note: 「上流」＝川の、水が流れてくるほう。「日陰」＝日が当たらない所。「休憩」＝少し休むこと。「汗」＝暑い時に、体から出る水。
+      en: A little before twelve we reached the bridge upstream. We parked our bikes in the shade under the bridge and decided to take a short break. Sweat was running down my neck.
+    teach: { words: [上流, 日陰, 休憩, 汗] }
+    next: f_water
+
+  f_water:
+    type: line
+    speaker: fujii
+    text: あっ……。お水、持ってくるの、忘れちゃいました。のどが、からからです。
+    source: authored
+    hints:
+      ja: 藤井さんは、飲み物を持ってきませんでした。のどがかわいています。
+      note: 「忘れちゃう」＝忘れてしまう（話し言葉）。「からから」＝とてもかわいている様子。
+      en: Oh no... I forgot to bring water. My throat's parched.
+    teach: { words: [からから] }
+    next: water_c
+
+  # Both fine (not tracked).
+  water_c:
+    type: choice
+    text: かばんには、お茶のペットボトルが二本入っている。橋のそばには、自販機もある。
+    source: authored
+    hints:
+      ja: 藤井さんに、お茶をあげるか、自動販売機で買うか、選びましょう。どちらでもいいです。
+      note: 「自販機」＝自動販売機。お金を入れると、飲み物などが買える機械。
+      en: I have two bottles of tea in my bag. There's a vending machine by the bridge, too.
+    teach: { words: [自販機] }
+    options:
+      - text: 一本あげるよ。二本持ってきたから。
+        en: Have one. I brought two.
+        next: w_give
+      - text: そこの自販機で買おう。冷たいのがいいよね。
+        en: Let's get something from that vending machine. Something cold would be good, right?
+        next: w_buy
+
+  w_give:
+    type: line
+    speaker: fujii
+    text: いいんですか？ ありがとうございます！ ……あー、生き返りました。
+    source: authored
+    hints:
+      ja: 藤井さんは、お茶をもらって、飲みました。元気になりました。
+      note: 「生き返る」＝死んだものが、また生きる。ここでは「とても元気になった」という気持ちを言う。
+      en: Are you sure? Thank you! ...Ahh, that's brought me back to life.
+    teach: { words: [生き返る] }
+    next: news
+
+  w_buy:
+    type: line
+    text: 自販機で、藤井さんは冷たい水を買った。一気に半分飲んで、「あー、生き返りました」と笑った。
+    source: authored
+    hints:
+      ja: 藤井さんは、冷たい水を買って、すぐにたくさん飲みました。元気になって、笑いました。
+      note: 「一気に」＝休まないで、一回で。「生き返る」＝ここでは「とても元気になる」。
+      en: "藤井さん bought a cold water from the machine. She drank half of it in one go and laughed: \"Ahh, that's brought me back to life.\""
+    teach: { words: [生き返る] }
+    next: news
+
+  news:
+    type: line
+    text: 今朝のニュースによると、五月でも、熱中症になる人がいるそうだ。熱中症を防ぐには、のどがかわく前に、少しずつ水を飲むのがいいらしい。
+    source: authored
+    hints:
+      ja: 五月も、暑さで体の具合が悪くなる人がいます。それにならないために、早めに水を飲むのがいいです。
+      note: 「熱中症」＝暑さで、体の具合が悪くなること。「防ぐには」＝防ぐために（動詞の辞書形＋には）。「のどがかわく」＝水が飲みたくなる。
+      en: According to this morning's news, some people get heatstroke even in May. To prevent it, you should drink a little water at a time before you get thirsty.
+    teach: { words: [熱中症, 防ぐ], grammar: [g-ru-ni-wa] }
+    next: f_town
+
+  f_town:
+    type: line
+    speaker: fujii
+    text: ここまで来たの、初めてです。町の道を覚えるには、やっぱり自転車がいちばんですね。
+    source: authored
+    hints:
+      ja: 藤井さんは、町の道を知るために、自転車がいちばんいい、と思っています。
+      note: 「覚えるには」＝覚えるために（動詞の辞書形＋には）。「やっぱり」＝思ったとおり。
+      en: It's my first time this far. If you want to learn your way round a town, a bike really is the best.
+    teach: { grammar: [g-ru-ni-wa] }
+    next: f_sendai
+
+  f_sendai:
+    type: line
+    speaker: fujii
+    text: 仙台でも、連休中に、母と広瀬川の近くを歩いたんです。それから、台所で、母の料理を少し習いました。
+    source: authored
+    hints:
+      ja: 藤井さんは、休みの間、仙台でお母さんと川の近くを散歩しました。お母さんに、料理も教えてもらいました。
+      note: 「広瀬川」＝仙台の町を流れる川。「連休中」＝休みが続いている間。「習う」＝教えてもらう。
+      en: In Sendai over the holidays, I went for a walk with my mum near the Hirose River too. And I learned a bit of her cooking in the kitchen.
+    teach: { words: [習う] }
+    next: f_tonight
+
+  # Others: the invitation for tonight (day160-cooking). f-m: some other time (tonight ハルト cooks, day160-haruto-cooks).
+  f_tonight:
+    type: line
+    speaker: fujii
+    text: あの、よかったら今晩、{player}さんの部屋で、母に習った料理を作ってもいいですか？ 仙台から、油麩を持ってきたんです。
+    source: authored
+    hints:
+      ja: 藤井さんは、今日の夜、お母さんに習った料理を作りたいと思っています。仙台から材料を持ってきました。
+      note: 「今晩」＝今日の夜。「油麩」＝油であげた麩。宮城県の食べ物。「〜てもいいですか」＝許可をもらう言い方。
+      en: Um, if it's all right, could I come and cook the dish my mum taught me at your place tonight? I brought some aburafu back from Sendai.
+    teach: { words: [油麩] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 仙台から、油麩っていうのを持ってきたんです。今度、母に習った料理を、ごちそうしますね。
+        hints:
+          ja: 藤井さんは、仙台から材料を持ってきました。いつか、お母さんに習った料理を作ってくれます。
+          note: 「油麩」＝油であげた麩。宮城県の食べ物。「ごちそうする」＝食べ物を作ったり、お金を払ったりして、人に食べてもらう。
+          en: I brought something called aburafu back from Sendai. Some time I'll make you the dish my mum taught me.
+        teach: { words: [油麩] }
+    next: tonight_c
+
+  # Both fine (not tracked). f-m: tonight ハルト comes; she looks forward to it another day.
+  tonight_c:
+    type: choice
+    text: 藤井さんのお母さんの料理だ。
+    source: authored
+    hints:
+      ja: 藤井さんに、返事をしましょう。どちらを選んでもいいです。
+      note: 「炊く」＝ご飯を作る。「材料」＝料理に使う物。
+      en: Her mum's cooking.
+    options:
+      - text: うれしい！ じゃあ、ご飯を炊いておくね。
+        en: Lovely! I'll get the rice cooking, then.
+        next: f_six
+      - text: いいね。材料、何か買っておこうか。
+        en: Sounds good. Shall I buy anything for it?
+        next: f_six
+    variants:
+      - when: { player: female, partner: male }
+        options:
+          - text: ありがとう。楽しみにしてるね。
+            en: Thanks. I'll look forward to it.
+            next: f_six
+          - text: 油麩って、初めて聞いた。今度、教えてね。
+            en: I've never heard of aburafu. Show me some time.
+            next: f_six
+
+  f_six:
+    type: line
+    speaker: fujii
+    text: やった！ じゃあ、六時に行きますね。卵だけ、お願いしてもいいですか？ ほかの物は、私が持っていきます。
+    source: authored
+    hints:
+      ja: 藤井さんは、六時に来ます。卵を用意してほしいと言いました。ほかの材料は、藤井さんが持ってきます。
+      note: 「やった」＝うれしい時の言葉。「お願いしてもいいですか」＝頼む時のていねいな言い方。
+      en: Yay! I'll come at six, then. Could you just get the eggs? I'll bring everything else.
+    variants:
+      - when: { player: female, partner: male }
+        text: はい！ 甘じょっぱくて、ご飯に合うんですよ。楽しみにしていてください。
+        hints:
+          ja: 藤井さんは、その料理は甘くて、少ししょっぱくて、ご飯といっしょに食べるとおいしい、と言っています。
+          note: 「甘じょっぱい」＝甘くて、しょっぱい味。「ご飯に合う」＝ご飯といっしょに食べると、おいしい。
+          en: Okay! It's sweet and salty and goes really well with rice. Look forward to it.
+    next: back
+
+  back:
+    type: line
+    text: 帰りは、風を背中に受けて、気持ちよく走った。土手の草のにおいがする。帰ったら、シャワーを浴びて、卵を買いに行こう。
+    source: authored
+    hints:
+      ja: 帰りの道は、後ろから風が来て、気持ちがよかったです。家に帰ったら、シャワーをして、卵を買います。
+      note: 「気持ちよく走る」＝気持ちがいい様子で走る（い形容詞〜く＋動詞）。「においがする」＝においを感じる。「浴びる」＝体に水などをかける。
+      en: On the way back, with the wind at our backs, the ride felt great. The bank smelled of grass. When I get home I'll have a shower and go and buy eggs.
+    teach: { words: [背中, 浴びる], grammar: [g-adj-adverb] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 帰りは、風を背中に受けて、気持ちよく走った。土手の草のにおいがする。今夜は、ハルトが晩ご飯を作りに来てくれる。帰ったら、シャワーを浴びよう。
+        hints:
+          ja: 帰りの道は、後ろから風が来て、気持ちがよかったです。今日の夜は、ハルトが料理を作りに来ます。
+          note: 「気持ちよく走る」＝気持ちがいい様子で走る（い形容詞〜く＋動詞）。「においがする」＝においを感じる。「浴びる」＝体に水などをかける。
+          en: On the way back, with the wind at our backs, the ride felt great. The bank smelled of grass. Tonight Haruto's coming over to cook dinner. I'll have a shower when I get home.
+        teach: { words: [背中, 浴びる], grammar: [g-adj-adverb] }
+    next: done
+
+  done:
+    type: end
