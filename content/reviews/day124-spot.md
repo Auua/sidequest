@@ -11,3 +11,7 @@ No Gemini in Build 18: the controller does the language review and records it wi
 - Etiquette: thirsty option 3 (二人で行こう。すぐ戻れば、大丈夫だよ) → thirsty_slip (the board, day 109) → thirsty_again.
 - No typed node (C). Sources: authored.
 - Choices of mine: the konbini is "in front of the park" (not a place id; narration only); 中村さん's group buys the rice balls and sandwiches on the way (day 115 said "on the day").
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

@@ -13,3 +13,7 @@ No Gemini in Build 18: the controller does the language review and records it wi
 - Sources: all authored. Grammar-note examples: tatoeba:82300, tatoeba:80615 (にとって), tatoeba:199499 (ないことはない), unchanged.
 - Choices of mine: Git / VPN read ぎっと / ぶいぴーえぬ (pinned readings; no precedent in the game); 高橋さん forgot to hand over the VPN file on Thursday (a small, kind slip of his).
 - Validator warnings: Git/VPN/手順書/times not in the dictionary (readings pinned; 手順書 has an authored gloss), and words in the hint text.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.
