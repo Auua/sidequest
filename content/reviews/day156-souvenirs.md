@@ -13,3 +13,7 @@ No Gemini in Build 23: the controller does the language review and records it wi
 - Etiquette: asking to come in to 藤井さん, just back with her suitcase open (hedged); fujii_again offers the two short visits.
 - No typed node (plan: C). 24 teach words. Pins: お饅頭 1574480 (not the Chinese mantou), 作り方 1297430/2 (recipe); authored gloss ずんだ餅.
 - Validate warnings kept: ずんだ餅 (gloss), せる (聞かせて in options), LINE.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile (f-m variants with their own options); checked against canon (days 151–154, 父's printing company, 藤井さん in 206, 山口さん below) and news 155–156; no changes. Set `review: ai-checked`.

@@ -12,3 +12,7 @@ No Gemini in Build 23: the controller does the language review and records it wi
 - Etiquette: watering in one big pour so it drips onto 山口さん's balcony (hedged); water_again offers the two careful ways.
 - 18 teach words. Pins: 摘む 1437060/1 with readings つむ／つん (the card would otherwise read つまむ), のぞく 1470840/2 (look down into; not 除く); authored gloss 花がら.
 - Validate warnings kept: 咲き (咲き終わる split), 三日間, 花がら.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile (f-m variants with their own options); checked against canon (days 151–154, 父's printing company, 藤井さん in 206, 山口さん below) and news 155–156; no changes. Set `review: ai-checked`.

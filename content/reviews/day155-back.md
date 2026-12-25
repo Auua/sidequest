@@ -14,3 +14,7 @@ No Gemini in Build 23: the controller does the language review and records it wi
 - Typed (probed with the real JMdict, f-f): line_mama 41 answers — 家に着いた／着きました／うちに・アパートに・部屋に着いた／帰ってきた／帰りました／ただいま, with 今、 さっき 無事に お母さん、 ただいま。 prefixes and ありがとう／三日間ありがとう tails, kana いま、いえについた, final よ — all accepted; はい, うん, 着く, まだ駅, 今、駅に着いた, 明日帰る, おやすみ, 新幹線に乗った, 家に着いてない, ありがとう miss. onigiri_in 41 answers — 食べた／食べました／全部食べた／新幹線（の中）で食べた, おいしかった(です), ありがとう tails, ごちそうさま(でした) accepted; まだ, まだ食べてない, 食べてない, はい, うん, 食べる, おにぎり, 明日食べる, いいえ, 忘れた, おいしくなかった, 半分食べた miss (arrive shows she ate them, so no "not yet" branch).
 - 21 teach words. Pin: 改札 1200840/2.
 - Validate warnings kept: h_thanks／h_call unreachable in f-f／m-f／m-m; merged times (二十二時十分, 十時十分, 十時半) and 三日間; ハルト, LINE.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile (f-m variants with their own options); checked against canon (days 151–154, 父's printing company, 藤井さん in 206, 山口さん below) and news 155–156; no changes. Set `review: ai-checked`.

@@ -13,3 +13,7 @@ No Gemini in Build 23: the controller does the language review and records it wi
 - Etiquette: teasing him that 母 said nothing about him (hedged); h_again offers the two straight answers.
 - 16 teach words on the knife path (18 across all). No typed node.
 - Validate warnings kept: 三日間, 陽太くん (merged readings), ハルト.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile (f-m variants with their own options); checked against canon (days 151–154, 父's printing company, 藤井さん in 206, 山口さん below) and news 155–156; no changes. Set `review: ai-checked`.

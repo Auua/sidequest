@@ -13,3 +13,7 @@ No Gemini in Build 23: the controller does the language review and records it wi
 - Etiquette: 「わざわざ作らなくても、こういうの、お店で売ってるのに」 to a handmade gift (hedged); oba_again offers the two thanks.
 - No typed node (plan: C). 22 teach words. Pins: 迷う 1532710/2 (can't decide), 漬ける 1433680/2 (to pickle).
 - Validate warnings kept: ハルト and LINE (f-m variants).
+
+## Claude review (2026-12-25)
+
+Read in full in every profile (f-m variants with their own options); checked against canon (days 151–154, 父's printing company, 藤井さん in 206, 山口さん below) and news 155–156; no changes. Set `review: ai-checked`.
