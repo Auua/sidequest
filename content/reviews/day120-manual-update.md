@@ -13,3 +13,7 @@ No Gemini in Build 18: the controller does the language review and records it wi
 - Typed `suzuki_test` (鈴木さん role-plays the new hire: may I change production directly when in a hurry?): prefix {∅, いいえ、, いえ、, いや、} × 39 cores (決して…ないで(ください)／こと／てはいけません, 直接変更しないでください, てはいけません／てはだめ(です), ちゃだめ／ちゃいけません forms, 急いでいる時でもだめです, check on staging first, 絶対(に)だめです, だめ(です), いけません, ダメ(です)) + a second grid (だめです、／いけません。 + a 決して or staging sentence) + bare いいえ／いえ. Probe with the real JMdict: 49 inputs, 40 natural answers all accepted (incl. kana, 駄目です, だめだよ, 急いでる時でもだめです), 9 rejected as intended (はい, はい、いいです, いいですよ, 大丈夫です, いいです, 変更してもいいです, ちょっとだけなら, わかりません, はい、変更してください).
 - Pins: 本番 1523150/5 (production environment), 重なる 1335800/3 (occur at the same time), 守る 1327120/2 (abide by rules), 足す 1404700/2 (add something), 立場 1551710/2 (viewpoint). Readings: 二人 ふたり, 後から あとから, 方 かた (受付の方).
 - Validate warnings kept: ステージング (no JMdict entry, as in day 3), せる (causative in 読ませたかった), お送り, ＣＣ.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

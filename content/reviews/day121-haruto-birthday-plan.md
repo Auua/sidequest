@@ -14,3 +14,7 @@ No Gemini in Build 18: the controller does the language review and records it wi
 - No typed node (P quest; the plan asks for none).
 - Pins: 空く 1586270/4 (to be free), 承る 1349440/2 (take a reservation), 縁 1177490/2 (bond). Readings: 行っ → いっ base 行く (二人で行った), 一人 ひとり, 二人 ふたり, 十九時 じゅうくじ, 二名様, 包丁, 一生もの, 五円玉, 承る, 笑 わら, LINE.
 - Validate warnings kept: ハルト, ルーチェ, LINE, 四月十一日 (merged date), 選べる (potential), せる (causative in 予約させる), お待ち (honorific お＋stem).
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

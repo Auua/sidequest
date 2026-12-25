@@ -13,3 +13,7 @@ No Gemini in Build 18: the controller does the language review and records it wi
 - Typed `print_q` (print the 手順書 or hand it over as data?): accept = print forms (印刷しておいて(ください)／ておいてくれる／ておいてもらえますか／ておこう／ておきましょう／して(ください)／しよう／でお願いします／がいいです／にしよう, 紙でお願いします／紙で渡そう／紙がいいです, bare 印刷(で)／紙で) × {∅, はい、, うん、, じゃあ、}; branch → data_too: データで渡そう／データでいい(です)／データで送って(ください)／送っておいて／データでお願いします／データにしよう／データ(で), and both (両方(お願いします)／印刷もデータも／紙とデータの両方). お願いします／はい after an either-or question are in neither list (ambiguous). Probe with the real JMdict: 55 inputs: 29 print answers → printed (incl. 印刷しといて(ください), 印刷しとこう, kana), 18 data／both answers → data_too (データで送っといて, 両方用意しといてください), 8 rejected as intended (お願いします, はい, うん, いいえ, わかりません, どちらでもいいです, 捨ててください, メールで送ってください).
 - Pins: 横 1180570/4 (beside), 設定 1386060/2 (configuration). Readings: 藤井葵 ふじいあおい, 名札 なふだ, 窓側 まどがわ, 一人 ひとり, 二人 ふたり, 一部 いちぶ, 何て なんて, 笑 わら.
 - Validate warnings kept: せる (causative in させないで), 一年目 (merged reading, as in day117-junior-plan).
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

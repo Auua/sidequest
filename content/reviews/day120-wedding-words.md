@@ -14,3 +14,7 @@ No Gemini in Build 18: the controller does the language review and records it wi
 - Typed `find` (the 忌み言葉 in her draft): 離れて／離れる／離れ／離れて暮らす(ようになっても) with or without たぶん, × です／だ／かな／ですね／という言葉(です)／っていう言葉, plus 離れるが忌み言葉です. Probe with the real JMdict: 41 inputs; all 25 natural answers accepted (kana, brackets, fillers えっと／あの), 16 rejected as intended (引いて, 手を引いて, 遊んで, お姉さん, おめでとう, 結婚, 別れる, 切れる, 終わる, 暮らす, ずっと, わかりません, 子どものころ, また, たびたび, いつも).
 - Pins: 席 1382250/2 (location of a gathering), 避ける 1583260/2, つい 1008030/3 (unintentionally), 今度 1289370/2 (next time), 結ぶ glossed "to close, to conclude (a speech or letter)" (JMdict's sense 3 is about deals). Readings: 忌み言葉 いみことば, 重ね言葉 かさねことば, 重ね重ね かさねがさね, 名古屋, 九時 くじ, merged numbers.
 - Validate warnings kept: せる／させる (causatives in 思わせる, 行かせて, させていただきます), 結ぶ (glossed), 三十秒 (merged).
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.
