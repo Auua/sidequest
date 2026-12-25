@@ -16,3 +16,7 @@ No Gemini in Build 22: the controller does the language review and records it wi
 - Pins: 訪問, 出る 1338240/16 (answer the phone), 押す 1180470/2, ボタン 1123880/2 (push-button), 登録, 代わり 1590770/1, 年配 1469090/2, 息 1404320. Readings: 一人ずつ ひとりずつ (kuromoji read いちにんずつ), その間に written そのあいだに.
 - validate warnings kept: merged numbers and times (十二人, 二時間, 午後五時, 二時五分前, 五月一日; not taught), お待ち／お忙しい／せる (honorific splits; not taught).
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full; Kansai forms (怒らはって, 間に合わへん, 使えへん) are right; no changes. Set `review: ai-checked`.

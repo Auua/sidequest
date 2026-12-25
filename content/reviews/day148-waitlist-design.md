@@ -18,3 +18,7 @@ No Gemini in Build 22: the controller does the language review and records it wi
 - No typed node (D C), so no probe.
 - validate warnings kept: 枠 (authored gloss), 消せる (hint), 一人目 (kuromoji compound, not taught).
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full; Kansai forms (怒らはって, 間に合わへん, 使えへん) are right; no changes. Set `review: ai-checked`.

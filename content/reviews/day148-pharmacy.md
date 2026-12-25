@@ -13,3 +13,7 @@ No Gemini in Build 22: the controller does the language review and records it wi
 - Readings: 四日 よっか, 七日 なのか, 三日 みっか, 三日間 みっかかん, 何日 なんにち (kuromoji read よんにちぶん, ななにちぶん without them). Pins: 田舎 1442750/1, 乾燥 1209920/1, 渡す 1444610/3, ヒノキ, お大事に.
 - validate warnings kept: the counts and times (四日分, 八錠, 二泊三日, 七時十分, 二千三百六十円; not taught), せる (お待たせ／渡すと splits), お伝え.
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full; Kansai forms (怒らはって, 間に合わへん, 使えへん) are right; no changes. Set `review: ai-checked`.

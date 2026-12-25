@@ -15,3 +15,7 @@ No Gemini in Build 22: the controller does the language review and records it wi
 - Pins: パンク 1103110/1, 穴, 刺さる, 抜ける, 運, 固い, 空気 1245470/1, ただ 1538900/2 (free of charge). Readings: 川沿い かわぞい (merged), へこん → へこむ, クリーム色 くりーむいろ (kuromoji read くりーむしょく).
 - validate warnings kept: 六時半 (merged time), 乗れる (kuromoji's base of 乗れない; not taught).
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full; Kansai forms (怒らはって, 間に合わへん, 使えへん) are right; no changes. Set `review: ai-checked`.
