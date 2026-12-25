@@ -1,0 +1,375 @@
+# Day 160, 夜 at home (Saturday 8 May 2027; profiles: [f-m]; story ruling 7; C). ハルト comes to her flat at 六時半 and
+#   cooks dinner for her with his birthday present (`haruto_gift`, day 121 / 125 / 133): knife → he brought the 三徳包丁
+#   in its box (his own knife feels right) and chops the onion finely; apron → he wears the navy denim apron, a recipe
+#   note in its pocket; bento_box or unset → he makes extra and packs tomorrow's lunch in the 曲げわっぱ. The dish:
+#   ハンバーグ and 豆腐とわかめの味噌汁; he has practised for a month and rang his mother for the tip (the dent in the
+#   middle). Earlier today she rode the river path with 藤井さん (day160-bike-ride).
+# Canon before today: day 121 (he is practising cooking), day 125 (the gift: knife 三徳包丁 ¥12,000 | apron 紺のデニム ¥4,800
+#   | bento_box 曲げわっぱ ¥6,500; unset → the bento box, set there), day 133 (he opened it: knife → 五円玉, he'll cook her
+#   something good | apron → he'll wear it and cook for her | bento_box → he'll make her a bento; card 「毎日使ってね」),
+#   day 153 (母's 唐揚げ at the 実家; he ate plenty).
+# Fallback: unset `haruto_gift` → the bento box, as days 125 and 133 do (day 125 sets the flag on its fallback path).
+#   NOTE: the plan's ruling 7 says "unset → knife"; this quest follows the established fallback instead (see report).
+# Flow: open → h_hi → h_menu → gift (branch knife) → g_knife → g_knife2 | gift2 (branch apron) → g_apron → g_apron2 |
+#   g_box → g_box2 → onion → help (choice; etiquette: taking over → slip → again) → h_sit → h_tip → fry → h_burnt →
+#   eat → taste (choice, both fine; partner +1) → h_relief → h_mama → close (branch per gift) → c_knife | c_apron |
+#   c_box → done.
+# No target needed (f-m only, ruling 9). Review: g-te-oku (h_tip: へこませておくと), g-ga-suru (fry: いいにおいがする).
+# Speech: ハルト casual male (俺, 〜じゃん, 〜な, 〜だろ, 〜んだって); the player casual to him.
+# Etiquette point (hedged): when someone has offered to cook for you, taking the knife and saying you'd be faster can
+#   spoil what they wanted to do for you; offering small help (the plates, the table) is usually kinder.
+# Reads: haruto_gift (knife | apron | bento_box; unset → bento_box). Flags set: none. Relationship partner +1 on taste.
+# New canon (docs/canon.md "Day 160 haruto cooks (f-m)").
+# validate warnings kept: ハルト (a name), 六時半 (merged time), じゃー (じゃーん, an interjection), せる (causative in
+#   させている／へこませて), 勝てる (kuromoji's base of 勝てない; not taught).
+id: day160-haruto-cooks
+title: 夜・ハルトの手料理
+review: unreviewed
+profiles: [f-m]
+start: open
+readings:
+  六時半: ろくじはん
+  一か月: いっかげつ
+  三徳包丁: さんとくぼうちょう
+  弁当箱: べんとうばこ
+  曲げわっぱ: まげわっぱ
+  みじん切り: みじんぎり
+  手料理: てりょうり
+  玉ねぎ: たまねぎ
+  ひき肉: ひきにく
+  母さん: かあさん
+  唐揚げ: からあげ
+  焦げ: { reading: こげ, base: 焦げる }
+senses:
+  こねる: { id: 1567410, sense: 1 }
+  しみる: { id: 1391120, sense: 2 }   # 目にしみる: "to sting"
+  ふくらむ: 1519990
+  のぞく: { id: 1470840, sense: 6 }   # ポケットからのぞく: "to stick out"
+  得意: { id: 1454510, sense: 1 }
+nodes:
+  open:
+    type: line
+    text: 夜の六時半。ハルトが、スーパーの大きな袋を両手に持って、やって来た。今日は、ハルトが晩ご飯を作ってくれる約束だ。
+    source: authored
+    hints:
+      ja: 六時半に、ハルトが来ました。食べ物の入った袋を持っています。今日は、ハルトが料理を作ります。
+      note: 「両手」＝右の手と左の手。「やって来る」＝こちらに来る。「約束」＝前に決めておいたこと。
+      en: Half past six in the evening. Haruto turned up with a big supermarket bag in each hand. Tonight he'd promised to make me dinner.
+    teach: { words: [約束] }
+    next: h_hi
+
+  h_hi:
+    type: line
+    speaker: partner
+    text: おじゃまします。……今日は、俺が全部作るから。座って待ってて。
+    source: authored
+    hints:
+      ja: ハルトは、料理は全部自分がするので、座って待っていてほしい、と言っています。
+      note: 「おじゃまします」＝人の家に入る時のあいさつ。「待ってて」＝待っていて（話し言葉）。
+      en: Sorry to barge in. ...Tonight I'm making everything. Just sit down and wait.
+    next: h_menu
+
+  h_menu:
+    type: line
+    speaker: partner
+    text: 今日のメニューは、ハンバーグと、豆腐とわかめの味噌汁。この一か月、けっこう練習したんだ。
+    source: authored
+    hints:
+      ja: 料理は、ハンバーグと味噌汁です。ハルトは、一か月ぐらい練習しました。
+      note: 「メニュー」＝作る料理、食べる料理。「けっこう」＝思ったより、かなり。
+      en: Tonight's menu is hamburger steak, and miso soup with tofu and wakame. I've practised quite a bit this past month.
+    teach: { words: [わかめ] }
+    next: gift
+
+  # haruto_gift (days 121 / 125 / 133): knife → g_knife; apron → g_apron; bento_box or unset → g_box (as day 125/133).
+  gift:
+    type: branch
+    if: { flag: haruto_gift, equals: knife }
+    then: g_knife
+    else: gift2
+
+  gift2:
+    type: branch
+    if: { flag: haruto_gift, equals: apron }
+    then: g_apron
+    else: g_box
+
+  g_knife:
+    type: line
+    speaker: partner
+    text: 実はさ、これ、持ってきた。誕生日にもらった包丁。使い慣れた包丁じゃないと、なんか落ち着かなくて。
+    source: authored
+    hints:
+      ja: ハルトは、誕生日に彼女からもらった包丁を、箱に入れて持ってきました。いつも使っている包丁がいいそうです。
+      note: 「使い慣れる」＝何回も使って、慣れている。「落ち着かない」＝気持ちが、安心しない。
+      en: Thing is, I brought this. The knife you gave me for my birthday. If it's not the knife I'm used to, I just don't feel right.
+    teach: { words: [包丁, 使い慣れる] }
+    next: g_knife2
+
+  g_knife2:
+    type: line
+    text: 箱から出した三徳包丁で、ハルトは玉ねぎを、細かいみじん切りにしていく。トントンという音が、前よりずっと速い。
+    source: authored
+    hints:
+      ja: ハルトは、もらった包丁で、玉ねぎをとても小さく切っています。切るのが、前より速くなりました。
+      note: 「みじん切り」＝とても細かく切ること。「細かい」＝とても小さい。「トントン」＝包丁で切る音。
+      en: With the santoku knife out of its box, Haruto chopped the onion finely. The tap-tap of the blade was much faster than before.
+    teach: { words: [みじん切り] }
+    next: onion
+
+  g_apron:
+    type: line
+    speaker: partner
+    text: じゃーん。誕生日にもらったエプロン。これを着けると、やる気が出るんだよな。
+    source: authored
+    hints:
+      ja: ハルトは、誕生日にもらったエプロンを着けました。エプロンを着けると、がんばろうと思うそうです。
+      note: 「じゃーん」＝何かを見せる時の言葉。「着ける」＝体につける。「やる気が出る」＝したい気持ちになる。
+      en: Ta-da. The apron you gave me for my birthday. When I put this on, I get all fired up.
+    teach: { words: [エプロン, やる気] }
+    next: g_apron2
+
+  g_apron2:
+    type: line
+    text: 紺のエプロンのポケットから、レシピのメモが、少しのぞいている。ハルトは、それを何回も見ながら、玉ねぎを切り始めた。
+    source: authored
+    hints:
+      ja: エプロンのポケットに、作り方のメモが入っています。ハルトは、メモを見ながら、玉ねぎを切ります。
+      note: 「紺」＝暗い青。「のぞく」＝少しだけ見える。「切り始める」＝切ることを始める。
+      en: A recipe note was peeking out of the navy apron's pocket. Checking it again and again, Haruto started chopping the onion.
+    teach: { words: [紺, のぞく] }
+    next: onion
+
+  g_box:
+    type: line
+    speaker: partner
+    text: それから、これ。誕生日にもらった弁当箱。ハンバーグを多めに作って、明日の昼の弁当にするから。
+    source: authored
+    hints:
+      ja: ハルトは、誕生日にもらった弁当箱を持ってきました。ハンバーグをたくさん作って、明日のお昼のお弁当も作ります。
+      note: 「多めに」＝いつもより少し多く。「弁当箱」＝お弁当を入れる箱。
+      en: And this. The bento box you gave me for my birthday. I'll make extra hamburgers and do your lunch for tomorrow.
+    teach: { words: [弁当箱] }
+    next: g_box2
+
+  g_box2:
+    type: line
+    text: 木の曲げわっぱが、テーブルの上で、いいにおいをさせている。ハルトは、少し得意そうに、玉ねぎを切り始めた。
+    source: authored
+    hints:
+      ja: 木でできた弁当箱は、いいにおいがします。ハルトは、うれしそうに、料理を始めました。
+      note: 「曲げわっぱ」＝うすい木を曲げて作った弁当箱。「得意そう」＝自信があって、うれしそうな様子。
+      en: The wooden magewappa box gave off a lovely smell on the table. Looking a little proud of himself, Haruto started chopping the onion.
+    teach: { words: [得意] }
+    next: onion
+
+  onion:
+    type: line
+    speaker: partner
+    text: うわ、玉ねぎ、目にしみる……。いや、大丈夫。泣いてないから。
+    source: authored
+    hints:
+      ja: 玉ねぎを切ると、目が痛くなって、涙が出ます。ハルトは「大丈夫」と言っています。
+      note: 「しみる」＝目などが、ちくちく痛くなる。「泣いてない」＝泣いていない（話し言葉）。
+      en: Ugh, the onion's stinging my eyes... No, I'm fine. I'm not crying.
+    teach: { words: [玉ねぎ, しみる] }
+    next: help
+
+  # Options 1–2 fine; option 3 is the slip (its en is literal) → slip → again (the other two).
+  help:
+    type: choice
+    text: 台所で、ハルトが目をこすりながら、がんばっている。
+    source: authored
+    hints:
+      ja: ハルトは一人で料理をしています。何と言うか、考えましょう。
+      note: 「こする」＝何回も、強くなでる。「台所」＝料理をする所。
+      en: In the kitchen, Haruto was soldiering on, rubbing his eyes.
+    teach: { words: [こする] }
+    options:
+      - text: 何か手伝おうか？ お皿だけでも出すよ。
+        en: Shall I help with something? I can at least get the plates out.
+        next: h_sit
+      - text: じゃあ、テーブルの用意だけしておくね。
+        en: I'll just set the table, then.
+        next: h_sit
+      - text: ちょっと貸して。私がやったほうが早いよ。
+        en: Give it here. It'd be quicker if I did it.
+        next: slip
+        etiquette:
+          ja: 相手が「作ってあげたい」と思っている時に、包丁を取って「私がやったほうが早い」と言うと、その気持ちを、だめにしてしまうことがあります。お皿を出すなど、小さい手伝いを申し出るほうが、やさしく聞こえます。
+          en: When someone wants to cook for you, taking the knife and saying you'd be quicker can spoil what they meant to do. Offering a small bit of help, like getting the plates out, usually comes across as kinder.
+
+  slip:
+    type: line
+    speaker: partner
+    text: え……。今日は、俺が作るって言ったじゃん。……ちょっと、へこむなあ。
+    source: authored
+    hints:
+      ja: ハルトは、自分が作りたかったので、少し悲しくなりました。
+      note: 「〜って言ったじゃん」＝〜と言ったでしょう（話し言葉）。「へこむ」＝ここでは、元気がなくなる。
+      en: Huh... I said I was making it tonight, didn't I. ...That kind of knocks me down a bit.
+    next: again
+
+  again:
+    type: choice
+    text: しまった。今日は、ハルトの日だった。
+    source: authored
+    hints:
+      ja: ハルトが作りたい気持ちを、こわしてしまいました。あやまりましょう。
+      note: 「しまった」＝失敗した時の言葉。
+      en: Oops. Tonight was meant to be his.
+    options:
+      - text: ごめん。座って待ってるね。お皿だけ出しておく。
+        en: Sorry. I'll sit and wait. I'll just get the plates out.
+        next: h_sit
+      - text: ごめんね。ハルトのハンバーグ、楽しみにしてる。
+        en: Sorry. I'm looking forward to your hamburgers.
+        next: h_sit
+
+  h_sit:
+    type: line
+    speaker: partner
+    text: うん、それで十分。あとは、俺に任せて。
+    source: authored
+    hints:
+      ja: ハルトは、それでいい、ほかのことは自分がする、と言っています。
+      note: 「十分」＝足りている。「任せる」＝人にしてもらう。
+      en: Yeah, that's plenty. Leave the rest to me.
+    teach: { words: [任せる] }
+    next: h_tip
+
+  h_tip:
+    type: line
+    speaker: partner
+    text: ひき肉をよくこねて、丸くして……。真ん中を少しへこませておくと、焼いた時に、ふくらまないんだって。母さんに電話で聞いた。
+    source: authored
+    hints:
+      ja: ハルトは、肉をまぜて、丸い形にしました。真ん中を少しへこませると、焼いても、まん中が高くならないそうです。お母さんに聞きました。
+      note: 「こねる」＝手でよくまぜる。「へこませる」＝押して、低くする。「ふくらむ」＝中から大きくなる。「〜ておくと」＝前にしておくと。
+      en: Knead the mince well, shape it round... If you make a little dent in the middle, it won't puff up when you fry it, apparently. I asked my mum on the phone.
+    teach: { words: [ひき肉, こねる, ふくらむ], grammar: [g-te-oku] }
+    next: fry
+
+  fry:
+    type: line
+    text: フライパンの上で、ハンバーグがジューッと音を立てた。部屋中に、いいにおいがする。
+    source: authored
+    hints:
+      ja: ハンバーグを焼いています。いいにおいが、部屋の中に広がっています。
+      note: 「音を立てる」＝音を出す。「部屋中」＝部屋の中の全部。「においがする」＝においを感じる。
+      en: The hamburgers sizzled in the frying pan. The whole flat smelled wonderful.
+    teach: { words: [フライパン], grammar: [g-ga-suru] }
+    next: h_burnt
+
+  h_burnt:
+    type: line
+    speaker: partner
+    text: あっ、一個だけ、ちょっと焦げた……。これは、俺が食べるから。
+    source: authored
+    hints:
+      ja: ハンバーグが一つ、少し黒くなってしまいました。ハルトは、それを自分で食べると言っています。
+      note: 「焦げる」＝焼きすぎて、黒くなる。
+      en: Ah, just one's a bit burnt... I'll eat that one.
+    teach: { words: [焦げる] }
+    next: eat
+
+  eat:
+    type: line
+    text: テーブルに、ハンバーグと味噌汁とご飯が並んだ。二人で「いただきます」と手を合わせて、一口食べた。
+    source: authored
+    hints:
+      ja: 料理ができて、テーブルに出しました。二人であいさつをして、食べ始めました。
+      note: 「並ぶ」＝いくつかの物が、横に続いて置いてある。「手を合わせる」＝両手を顔の前でつける。「一口」＝一回、口に入れる量。
+      en: Hamburger, miso soup and rice were laid out on the table. We put our hands together, said "itadakimasu", and took a bite.
+    next: taste
+
+  # Both fine (partner +1).
+  taste:
+    type: choice
+    text: ハルトが、はしを持ったまま、じっとこっちを見ている。
+    source: authored
+    hints:
+      ja: ハルトは、味がどうか、知りたがっています。感想を言いましょう。どちらを選んでもいいです。
+      note: 「じっと」＝動かないで、ずっと。「〜たまま」＝その状態で。
+      en: Haruto was watching me intently, chopsticks still in his hand.
+    options:
+      - text: おいしい！ 中が、ふわふわ。お店のみたい。
+        en: Delicious! It's so fluffy inside. Like from a restaurant.
+        next: h_relief
+        effects: { relationships: { partner: 1 } }
+      - text: すごくおいしい。味噌汁も、ちょうどいい味だよ。
+        en: Really good. The miso soup's just right, too.
+        next: h_relief
+        effects: { relationships: { partner: 1 } }
+
+  h_relief:
+    type: line
+    speaker: partner
+    text: よかった……。実は、作ってる間、ずっと緊張してた。
+    source: authored
+    hints:
+      ja: ハルトは安心しました。料理をしている時、ずっとどきどきしていました。
+      note: 「作ってる間」＝作っている時ずっと。「緊張する」＝心配で、体や気持ちがかたくなる。
+      en: Phew... Honestly, I was nervous the whole time I was cooking.
+    teach: { words: [緊張] }
+    next: h_mama
+
+  h_mama:
+    type: line
+    speaker: partner
+    text: でも、お母さんの唐揚げには、まだまだ勝てないな。次は、あれを目指す。
+    source: authored
+    hints:
+      ja: ハルトは、実家で食べた、お母さんの唐揚げのほうが、まだおいしいと思っています。次は唐揚げを作りたいそうです。
+      note: 「まだまだ」＝まだ、ずっと。「勝てない」＝勝つことができない。「目指す」＝そこまで行こうとする。
+      en: Still, I'm nowhere near your mum's karaage yet. That's what I'm aiming for next.
+    teach: { words: [目指す] }
+    next: close
+
+  close:
+    type: branch
+    if: { flag: haruto_gift, equals: knife }
+    then: c_knife
+    else: close2
+
+  close2:
+    type: branch
+    if: { flag: haruto_gift, equals: apron }
+    then: c_apron
+    else: c_box
+
+  c_knife:
+    type: line
+    text: 片付けは二人でした。ハルトは、包丁をていねいにふいて、また箱にしまった。「毎日使ってね」のカードのとおり、毎日使っているらしい。
+    source: authored
+    hints:
+      ja: いっしょに片付けました。ハルトは包丁をきれいにして、箱に入れました。毎日使っているそうです。
+      note: 「片付け」＝使った物を、元の場所にもどすこと。「ふく」＝布などで、水やよごれを取る。「〜のとおり」＝そのままに。
+      en: We washed up together. Haruto wiped the knife carefully and put it back in its box. Just like the card said, "Use it every day", apparently he does.
+    teach: { words: [片付け] }
+    next: done
+
+  c_apron:
+    type: line
+    text: 片付けは二人でした。ハルトは、エプロンを外して、ていねいにたたんだ。「毎日使ってね」のカードのとおり、毎日着けているらしい。
+    source: authored
+    hints:
+      ja: いっしょに片付けました。ハルトはエプロンを外して、きれいにたたみました。毎日使っているそうです。
+      note: 「片付け」＝使った物を、元の場所にもどすこと。「外す」＝つけていた物を取る。「たたむ」＝布などを、小さく折る。
+      en: We washed up together. Haruto took off the apron and folded it neatly. Just like the card said, "Use it every day", apparently he wears it every day.
+    teach: { words: [片付け, たたむ] }
+    next: done
+
+  c_box:
+    type: line
+    text: 片付けのあと、ハルトは、残ったハンバーグを曲げわっぱに詰めて、ふたをした。「はい、明日の昼ご飯」。冷蔵庫に、木の弁当箱が一つ入った。
+    source: authored
+    hints:
+      ja: 片付けが終わると、ハルトは、明日のお弁当を作って、冷蔵庫に入れました。
+      note: 「詰める」＝すき間なく入れる。「ふた」＝箱などの上をふさぐ物。
+      en: After we'd washed up, Haruto packed the leftover hamburger into the magewappa and put the lid on. "Here, tomorrow's lunch." One wooden bento box went into the fridge.
+    teach: { words: [片付け, 詰める] }
+    next: done
+
+  done:
+    type: end
