@@ -1,0 +1,421 @@
+# Day 167, 昼, 駅の近くの神社 (station away slot `away: town-shrine`; Saturday 15 May 2027; all profiles; story ruling 7;
+#   C T). The shrine's 例大祭 (news 167: Sat–Sun; about 三十 屋台 in the grounds; on Saturday at 十一時 the お神輿
+#   leaves the shrine and goes round the 駅前 street to the drums; fine both days). The player and 藤井さん meet 佐藤さん,
+#   中島さん and 蓮くん at the shrine at 十時半; 金魚すくい (蓮くん scoops one red goldfish by himself); たこ焼き (typed
+#   order); at 十一時 the お神輿 sets off: crossing in front of it for a photo is the slip; 佐藤さん on the お神輿 and
+#   her father carrying it when young; 藤井さん remembers 仙台's festivals.
+# Canon before today: day 47 (どんど焼き at this shrine with 佐藤さん, who has come since childhood), day 46/66/157 (中島さん,
+#   thirties, polite; 蓮くん, five, plain speech, calls the player お姉ちゃん / お兄ちゃん; ３０４), day 126 (藤井さん in
+#   room 206 of グリーンハイツ), day 166 (last night's party; the night of Thu 13 May it rained, dry since Friday).
+# Flow: open → s_greet (上に) → f_first → s_count → ren_run (variant: お兄ちゃん) → n_tari (たり〜たり) → kingyo (たり〜たり,
+#   narration) → k_man → f_nante (なんて) → k_pick (choice, both fine) → s_nanka (なんか) → scoop → n_nante (なんて) →
+#   ren_got (variant) → tako_menu (document) → tako_man (上に) → tako_order (typed: 六個入り / 十個入り) → tako_eat →
+#   drums → mikoshi_pick (choice; etiquette: crossing in front of the お神輿 → mikoshi_slip → mikoshi_again) → mikoshi_go
+#   (たり〜たり, narration) → s_old → f_ue (上に) → close → done.
+# Grammar targets (all on all-profile nodes with no variants, on every path):
+#   g-tari-tari-henka: n_tari (玄関を行ったり来たり), kingyo (しゃがんだり立ったり), mikoshi_go (上がったり下がったり).
+#   g-nanka-nante: f_nante (金魚すくいなんて、小学生の時以来), s_nanka (私なんか、もう目が悪くて), n_nante (一人で金魚を
+#     とるなんて).
+#   g-ue-ni: s_greet (お天気がいい上に、風も気持ちいい), tako_man (大きい上に、中がとろとろ), f_ue (人が多い上に、暑い).
+#   ren_run and ren_got have a male-player variant (お兄ちゃん) and teach nothing.
+# Speech: 佐藤さん polite and warm (〜わね, 〜のよ); 中島さん polite; 蓮くん plain, a child; 藤井さん polite; 屋台の人 casual
+#   sales talk. The player's options have no first person.
+# Etiquette point (hedged): many people say not to cross in front of a お神輿 (the 神様 rides in it); step to the side.
+# New canon: see docs/canon.md "Day 167 shrine fest". Reads: none. Flags set: none.
+id: day167-shrine-fest
+title: 昼・神社のお祭り
+review: unreviewed
+start: open
+readings:
+  十時半: じゅうじはん
+  十一時: じゅういちじ
+  十二時半: じゅうにじはん
+  三十: さんじゅう
+  三百円: さんびゃくえん
+  五百円: ごひゃくえん
+  八百円: はっぴゃくえん
+  六個: ろっこ
+  十個: じゅっこ
+  一匹: いっぴき
+  二匹: にひき
+  例大祭: れいたいさい
+  参道: さんどう
+  屋台: やたい
+  太鼓: たいこ
+  お神輿: おみこし
+  金魚すくい: きんぎょすくい
+  玄関: げんかん
+  水槽: すいそう
+  鳥居: とりい
+  担い: { reading: かつい, base: 担ぐ }
+  破れる: やぶれる
+  一回: いっかい
+  一人: ひとり
+  行っ: { reading: いっ, base: 行く }
+  すくえ: { reading: すくえ, base: すくう }
+  破れ: { reading: やぶれ, base: 破れる }
+  仙台: せんだい
+  中島: なかじま
+  藤井: ふじい
+  佐藤: さとう
+  蓮: れん
+senses:
+  金魚すくい: { gloss: "goldfish scooping (a festival game)" }
+  ポイ: { gloss: "paper scoop (for goldfish scooping)" }   # not in JMdict: validate warns "ポイ" not in dictionary on every line with it (gloss shown)
+  破れる: { id: 1471210, sense: 1 }   # ポイが破れる: "to get torn" (not 割れる われる)
+  回る: { id: 1604300, sense: 3 }     # 駅前の通りを回る: "to make the rounds"
+  お神輿: { gloss: "portable shrine (carried at a festival)" }
+  例大祭: { gloss: "a shrine's annual grand festival" }
+nodes:
+  open:
+    type: line
+    text: 土曜日の十時半。駅の近くの神社は、今日から例大祭だ。参道の両側に屋台が並んで、どこかから太鼓の音が聞こえる。
+    source: authored
+    hints:
+      ja: 神社で、大きなお祭りが始まりました。神社までの道に、食べ物などの店がたくさんあります。
+      note: 「例大祭」＝その神社の、一年でいちばん大きなお祭り。「参道」＝神社に行くための道。「屋台」＝お祭りで出る、小さい店。「太鼓」＝たたいて音を出す、大きな楽器。
+      en: Saturday, half past ten. The shrine near the station starts its grand festival today. Stalls line both sides of the approach, and drums are sounding somewhere.
+    teach: { words: [例大祭, 参道, 屋台, 太鼓] }
+    next: s_greet
+
+  s_greet:
+    type: line
+    speaker: sato
+    text: '{player}さん、藤井さん、こっちよ。今日は、お天気がいい上に、風も気持ちいいわね。'
+    source: authored
+    hints:
+      ja: 佐藤さんが、二人を呼んでいます。天気がよくて、風も気持ちいいと言っています。
+      note: 「〜上に」＝〜だけでなく、さらに（天気がいい、それに風も気持ちいい）。
+      en: '{player}さん, 藤井さん, over here. The weather''s lovely today, and the breeze is nice too, isn''t it?'
+    teach: { words: [天気], grammar: [g-ue-ni] }
+    next: f_first
+
+  f_first:
+    type: line
+    speaker: fujii
+    text: こっちのお祭りは、初めてです。屋台が、こんなにたくさん……。
+    source: authored
+    hints:
+      ja: 藤井さんは、この町のお祭りに来るのは、初めてです。屋台の数に、びっくりしています。
+      note: 「こっち」＝ここでは、この町。「初めて」＝一回もしたことがない。
+      en: It's my first festival here. So many stalls...
+    teach: { words: [初めて] }
+    next: s_count
+
+  s_count:
+    type: line
+    speaker: sato
+    text: 三十ぐらい出ているのよ。お神輿は、十一時に神社を出て、駅前の通りを回るの。それまで、屋台を見ましょうか。
+    source: authored
+    hints:
+      ja: 屋台は三十ぐらいあります。お神輿は十一時に出ます。その前に、屋台を見ます。
+      note: 「お神輿」＝お祭りで、みんなで担いで町を回る、小さい神社のようなもの。「回る」＝ぐるっと動いて、いろいろな所に行く。
+      en: There are about thirty of them. The portable shrine leaves the shrine at eleven and goes round the street in front of the station. Shall we look at the stalls until then?
+    teach: { words: [お神輿, 回る] }
+    next: ren_run
+
+  ren_run:
+    type: line
+    speaker: ren
+    text: お姉ちゃん！ 金魚すくい、あっちにあったよ！
+    source: authored
+    hints:
+      ja: 蓮くんが走ってきました。金魚すくいの店を見つけました。
+      note: 「金魚すくい」＝小さい紙のあみで、水の中の金魚をすくう、お祭りの遊び。
+      en: Hey! There's goldfish scooping over there!
+    variants:
+      - when: { player: male }
+        text: お兄ちゃん！ 金魚すくい、あっちにあったよ！
+        hints:
+          ja: 蓮くんが走ってきました。金魚すくいの店を見つけました。
+          note: 「金魚すくい」＝小さい紙のあみで、水の中の金魚をすくう、お祭りの遊び。
+          en: Hey! There's goldfish scooping over there!
+    next: n_tari
+
+  n_tari:
+    type: line
+    speaker: nakajima
+    text: 蓮、走らないの。……おはようございます。この子、朝から玄関を行ったり来たりして、ちっとも落ち着かなくて。
+    source: authored
+    hints:
+      ja: 中島さんが、あいさつしました。蓮くんは、朝から、うれしくて、玄関に行って、もどって、また行って、を何回もしていました。
+      note: 「〜たり〜たり」＝二つのことを、かわるがわる、何度もする（行ったり来たり＝行って、来て、また行って）。「ちっとも〜ない」＝少しも〜ない。
+      en: Ren, no running. ...Good morning. He's been going back and forth to the front door since this morning. He just can't sit still.
+    teach: { words: [玄関, 落ち着く], grammar: [g-tari-tari-henka] }
+    next: kingyo
+
+  kingyo:
+    type: line
+    text: 金魚すくいの屋台。赤い金魚が、浅い水槽の中を泳いでいる。蓮くんは、その前で、しゃがんだり立ったりしている。
+    source: authored
+    hints:
+      ja: 金魚すくいの店に来ました。蓮くんは、うれしくて、すわったり、立ったりしています。
+      note: 「〜たり〜たり」＝かわるがわる、何度もする（しゃがんで、立って、またしゃがむ）。「しゃがむ」＝ひざを曲げて、低くなる。「浅い」＝深くない。
+      en: The goldfish stall. Red goldfish are swimming in a shallow tank. In front of it, 蓮くん keeps crouching down and standing up again.
+    teach: { words: [金魚すくい, 浅い, しゃがむ], grammar: [g-tari-tari-henka] }
+    next: k_man
+
+  k_man:
+    type: line
+    speaker: 屋台の人
+    text: いらっしゃい！ 一回、三百円。ポイが破れるまで、何匹すくってもいいよ！
+    source: authored
+    hints:
+      ja: 一回、三百円です。紙のあみが破れるまで、金魚をすくえます。
+      note: 「ポイ」＝金魚すくいで使う、紙をはった丸いあみ。「破れる」＝紙などが切れて、あなが開く。「すくう」＝水の中から、下からとり上げる。
+      en: Step right up! Three hundred yen a go. Scoop as many as you like till your paper scoop tears!
+    teach: { words: [ポイ, 破れる, すくう] }
+    next: f_nante
+
+  f_nante:
+    type: line
+    speaker: fujii
+    text: 金魚すくいなんて、小学生の時以来です。できるかなあ。
+    source: authored
+    hints:
+      ja: 藤井さんは、小学生の時から、金魚すくいをしたことがありません。とても久しぶりです。
+      note: 「Nなんて」＝話し言葉で、そのものを軽く言う言い方（金魚すくいなんて＝金魚すくいのようなことは）。「〜以来」＝その時から、ずっと。
+      en: Goldfish scooping? I haven't done it since primary school. I wonder if I still can.
+    teach: { words: [以来], grammar: [g-nanka-nante] }
+    next: k_pick
+
+  # Both fine (not tracked).
+  k_pick:
+    type: choice
+    text: 佐藤さんは、にこにこしながら、少し後ろに下がった。
+    source: authored
+    hints:
+      ja: だれと金魚すくいをするか、言いましょう。どちらでもいいです。
+      note: 「下がる」＝後ろに動く。
+      en: 佐藤さん steps back a little, smiling.
+    options:
+      - text: 蓮くん、一緒にやろうか。
+        en: Ren, shall we do it together?
+        next: s_nanka
+      - text: 佐藤さんも、一緒にどうですか。
+        en: Would you like to join us, Sato-san?
+        next: s_nanka
+
+  s_nanka:
+    type: line
+    speaker: sato
+    text: 私なんか、もう目が悪くて、金魚がよく見えないわ。みんなでやって。私は、ここで見てるから。
+    source: authored
+    hints:
+      ja: 佐藤さんは、目がよくないので、金魚すくいはしません。見ているそうです。
+      note: 「Nなんか」＝自分のことを、へりくだって軽く言う言い方（私なんか＝私のような者は）。「見てる」＝見ている。
+      en: Oh, me, my eyes are too far gone now, I can hardly see the fish. You all go ahead. I'll watch from here.
+    teach: { grammar: [g-nanka-nante] }
+    next: scoop
+
+  scoop:
+    type: line
+    text: 蓮くんは、真剣な顔で、ポイを水に入れた。……一匹。赤い金魚が、おわんに入った。私のポイは一匹もすくえないうちに破れ、藤井さんは二匹すくった。
+    source: authored
+    hints:
+      ja: 蓮くんは、金魚を一匹すくいました。私は、一匹もすくえませんでした。藤井さんは、二匹すくいました。
+      note: 「真剣」＝まじめに、一生けんめい。「おわん」＝ここでは、すくった金魚を入れる、小さい入れ物。「〜ないうちに」＝〜する前に。
+      en: 蓮くん dips his scoop in the water with a very serious face. ...One! A red goldfish lands in his bowl. My scoop tears before I catch a single one, and 藤井さん gets two.
+    teach: { words: [真剣] }
+    next: n_nante
+
+  n_nante:
+    type: line
+    speaker: nakajima
+    text: 蓮が、一人で金魚をすくうなんて！ 去年は、一匹もとれなくて、泣いて帰ったのに。
+    source: authored
+    hints:
+      ja: 中島さんは、蓮くんが一人で金魚をすくえて、とてもびっくりしています。去年は、できませんでした。
+      note: 「普通形＋なんて」＝思っていなかったことに、おどろく言い方（すくうなんて＝すくえるとは思わなかった）。
+      en: Ren, scooping a goldfish all by yourself! Last year you didn't catch a single one and went home in tears.
+    teach: { grammar: [g-nanka-nante] }
+    next: ren_got
+
+  ren_got:
+    type: line
+    speaker: ren
+    text: お姉ちゃん、見て！ ぼくの金魚！ 名前、つけるんだ。
+    source: authored
+    hints:
+      ja: 蓮くんは、すくった金魚を見せています。名前をつけるそうです。
+      note: 「名前をつける」＝新しく、呼ぶ名前を決める。
+      en: Look! My goldfish! I'm going to give it a name.
+    variants:
+      - when: { player: male }
+        text: お兄ちゃん、見て！ ぼくの金魚！ 名前、つけるんだ。
+        hints:
+          ja: 蓮くんは、すくった金魚を見せています。名前をつけるそうです。
+          note: 「名前をつける」＝新しく、呼ぶ名前を決める。
+          en: Look! My goldfish! I'm going to give it a name.
+    next: tako_menu
+
+  tako_menu:
+    type: line
+    style: document
+    text: |-
+      【たこ焼き】
+      六個入り　五百円
+      十個入り　八百円
+    source: authored
+    hints:
+      ja: たこ焼きの屋台です。六個と十個があります。
+      note: 「〜個入り」＝中に〜個入っているもの。
+      en: '[Takoyaki] Six for 500 yen, ten for 800 yen.'
+    teach: { words: [たこ焼き] }
+    next: tako_man
+
+  tako_man:
+    type: line
+    speaker: 屋台の人
+    text: いらっしゃい！ うちのたこ焼きは、大きい上に、中がとろとろだよ。
+    source: authored
+    hints:
+      ja: この店のたこ焼きは、大きいです。それに、中がやわらかいです。
+      note: 「〜上に」＝〜だけでなく、さらに（大きい、それに中もとろとろ）。「とろとろ」＝やわらかくて、とけるような様子。
+      en: Welcome! Our takoyaki are big, and soft and gooey inside on top of that!
+    teach: { words: [とろとろ], grammar: [g-ue-ni] }
+    next: tako_order
+
+  tako_order:
+    type: input
+    speaker: 屋台の人
+    text: どれにする？
+    source: authored
+    hints:
+      ja: 六個入りか、十個入りか、言いましょう。「六個入りを一つください」のように言います。
+      note: 「どれにする」＝どれを選ぶか（くだけた言い方）。「〜個入り」＝中に〜個入っているもの。
+      en: Which one'll it be?
+    # Both sizes go on (not tracked: 藤井さん and the player share it either way).
+    accept:
+      - prefix: [六個入り, 十個入り, 六個, 十個, たこ焼き六個入り, たこ焼き十個入り, たこ焼きの六個入り, たこ焼きの十個入り, たこ焼き六個, たこ焼き十個, 六個の, 十個の, 六個のやつ, 十個のやつ]
+        core: [を一つ, を一つください, を一つお願いします, をください, ください, をお願いします, お願いします, で, でお願いします, にします, 一つ, 一つください, 一つお願いします, がいいです, をもらえますか, を二つ, を二つください, 二つ, 二つください]
+      - 六個入り
+      - 十個入り
+      - 六個入りで
+      - 十個入りで
+      # kana-only 〜こいりください (no を) tokenizes いり as the verb いる and misses the kanji grids; listed as typed.
+      - ろっこいりください
+      - じゅっこいりください
+    next: tako_eat
+
+  tako_eat:
+    type: line
+    text: 熱々のたこ焼きを、藤井さんと分けて、はふはふ言いながら食べた。外はかりっとして、本当に、中がとろとろだ。
+    source: authored
+    hints:
+      ja: たこ焼きは、とても熱いです。藤井さんと一緒に食べました。おいしいです。
+      note: 「熱々」＝とても熱い。「分ける」＝一つのものを、いくつかにする。「はふはふ」＝熱いものを、口で息をしながら食べる様子。
+      en: I share the piping-hot takoyaki with 藤井さん, puffing and blowing as we eat. Crisp outside, and really gooey inside.
+    teach: { words: [熱々, 分ける] }
+    next: drums
+
+  drums:
+    type: line
+    text: 十一時。太鼓の音が、急に大きくなった。「わっしょい！ わっしょい！」お神輿が、鳥居のほうへ出てくる。
+    source: authored
+    hints:
+      ja: 十一時に、お神輿が出てきました。みんなが大きな声を出しています。
+      note: 「鳥居」＝神社の入り口にある、門のようなもの。「わっしょい」＝お神輿を担ぐ時の、かけ声。
+      en: Eleven o'clock. The drums suddenly get louder. "Wasshoi! Wasshoi!" The portable shrine comes out towards the torii gate.
+    teach: { words: [鳥居] }
+    next: mikoshi_pick
+
+  # The slip: crossing in front of the お神輿 for a photo. mikoshi_again offers the other two.
+  mikoshi_pick:
+    type: choice
+    text: お神輿は、すぐそこまで来ている。
+    source: authored
+    hints:
+      ja: お神輿が近くに来ました。どうしますか。
+      note: 「すぐそこ」＝とても近い所。
+      en: The portable shrine is almost on us.
+    options:
+      - text: 道の端に寄って、見る。
+        en: Step to the side of the path and watch.
+        next: mikoshi_go
+      - text: 蓮くんが見えるように、前をあける。
+        en: Make room at the front so 蓮くん can see.
+        next: mikoshi_go
+      - text: いい写真を撮りたいので、お神輿の前を横切って、反対側に行く。
+        en: I want a good photo, so I cut across in front of the portable shrine to the other side.
+        next: mikoshi_slip
+        etiquette:
+          ja: お神輿には神様が乗っている、と考えられているので、前を横切らないほうがいい、と言う人が多いです。危なくもあるので、道の端によけて見るのが安心です。
+          en: The kami is thought to ride in the portable shrine, so many people say it is better not to cross in front of it. It can be dangerous too, so stepping to the side to watch is the safe choice.
+
+  mikoshi_slip:
+    type: line
+    speaker: sato
+    text: あっ、{player}さん！ お神輿の前は、横切らないほうがいいわよ。神様が乗っていらっしゃるんだから。
+    source: authored
+    hints:
+      ja: 佐藤さんが、お神輿の前を通らないで、と言っています。中に神様がいると考えられているからです。
+      note: 「横切る」＝前を、横に通る。「乗っていらっしゃる」＝乗っている（尊敬語）。
+      en: Oh, {player}さん! Better not cross in front of the portable shrine. The kami is riding in it, you know.
+    teach: { words: [横切る] }
+    next: mikoshi_again
+
+  mikoshi_again:
+    type: choice
+    text: 足を止めて、急いで後ろに下がった。
+    source: authored
+    hints:
+      ja: 道の端で、お神輿を見ましょう。
+      note: 「足を止める」＝歩くのをやめる。
+      en: I stop in my tracks and hurry back.
+    options:
+      - text: すみません。……端に寄って、見る。
+        en: Sorry. ...I step to the side and watch.
+        next: mikoshi_go
+      - text: 知りませんでした。……蓮くんの後ろから見る。
+        en: I didn't know. ...I watch from behind 蓮くん.
+        next: mikoshi_go
+
+  mikoshi_go:
+    type: line
+    text: 「わっしょい、わっしょい」。お神輿は、上がったり下がったりしながら、ゆっくり駅前の通りへ進んでいく。蓮くんは、口を開けたまま見ている。
+    source: authored
+    hints:
+      ja: お神輿は、上に、下に、何度も動きながら、駅のほうへ行きました。蓮くんは、びっくりして見ています。
+      note: 「〜たり〜たり」＝二つのことが、かわるがわる起きる（上がって、下がって、また上がる）。「進む」＝前に動く。
+      en: '"Wasshoi, wasshoi." Rising and dipping, the portable shrine moves slowly off towards the station street. 蓮くん watches with his mouth open.'
+    teach: { words: [進む], grammar: [g-tari-tari-henka] }
+    next: s_old
+
+  s_old:
+    type: line
+    speaker: sato
+    text: お神輿には、動く神社のような意味があるのよ。神様が、町を見て回るの。うちの父も、若いころは、毎年担いでいたわ。
+    source: authored  # adapted from tatoeba:2353863
+    hints:
+      ja: お神輿は、神社が町を動くようなものです。佐藤さんのお父さんも、昔、お神輿を担いでいました。
+      note: 「〜のような」＝〜に似ている。「担ぐ」＝肩にのせて運ぶ。「見て回る」＝いろいろな所を見ながら歩く。
+      en: A portable shrine is a bit like a shrine that moves, you know. The kami goes round looking over the town. My father used to carry it every year when he was young.
+    teach: { words: [意味, 担ぐ] }
+    next: f_ue
+
+  f_ue:
+    type: line
+    speaker: fujii
+    text: 人が多い上に、暑いですけど……来てよかったです。仙台のお祭りを、思い出しました。
+    source: authored
+    hints:
+      ja: 人が多くて、それに暑いです。でも、藤井さんは、来てよかったと思っています。ふるさとのお祭りを思い出しました。
+      note: 「〜上に」＝〜だけでなく、さらに（人が多い、それに暑い）。同じ方向のこと（よくないこと＋よくないこと）を重ねます。「思い出す」＝前のことを、また頭に思う。
+      en: It's crowded, and hot on top of that, but... I'm glad I came. It reminds me of the festivals in Sendai.
+    teach: { words: [思い出す], grammar: [g-ue-ni] }
+    next: close
+
+  close:
+    type: line
+    text: 十二時半。佐藤さんは、もう少しお友だちと見ていくと言って、手をふった。蓮くんは、金魚の袋を大事そうに持って、何度も振り返った。
+    source: authored
+    hints:
+      ja: 佐藤さんは、まだ神社にいます。蓮くんは、金魚を大切に持って帰ります。
+      note: 「大事そう」＝とても大切にしている様子。「振り返る」＝後ろを見る。
+      en: Half past twelve. 佐藤さん says she'll stay a little longer with her friends and waves. 蓮くん holds his goldfish bag as if it were treasure and keeps looking back.
+    teach: { words: [大事, 振り返る] }
+    next: done
+
+  done:
+    type: end
