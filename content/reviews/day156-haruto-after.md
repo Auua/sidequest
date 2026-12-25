@@ -17,3 +17,5 @@ No Gemini in Build 23: the controller does the language review and records it wi
 ## Claude review (2026-12-25)
 
 Read in full in every profile (f-m variants with their own options); checked against canon (days 151–154, 父's printing company, 藤井さん in 206, 山口さん below) and news 155–156; no changes. Set `review: ai-checked`.
+
+- Controller (2026-12-25): unset `haruto_gift` now falls back to the bento box (h_bento), as days 125, 133 and 160; test updated.

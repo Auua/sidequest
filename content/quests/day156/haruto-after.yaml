@@ -5,7 +5,7 @@
 #   slip. 父 said little, but printed the match-day photo (ハルト with an arm round 陽太くん) large at his printing company
 #   and put it up in the 居間. ハルト will cook for her on Saturday as thanks, with her birthday present (`haruto_gift`:
 #   knife → the 包丁 he hasn't used properly yet; apron → he'll wear the navy apron; bento_box → he'll also pack Sunday's
-#   lunch in the 曲げわっぱ; unset → knife, ruling 7). What he'll cook is a surprise; where is left to day 160.
+#   lunch in the 曲げわっぱ; unset → bento_box, as days 125, 133 and 160). What he'll cook is a surprise; where is left to day 160.
 # Canon before tonight: day 98 / 153 (おばあちゃん retells stories; ハルト nodded through them), day 133 (`haruto_gift`), day
 #   153 (父 thirty years at 町の印刷会社), day 154 (the family photo: 陽太くん in the middle, ハルト's arm round his
 #   shoulders; 父: また、いつでも来てください), day155-back (「明日、電話する」).
@@ -14,12 +14,12 @@
 #   for her on Sat 8 May as thanks (what: a surprise).
 # Flow: open → h_hi → reply1 (choice, both fine) → h_relief → mama_call → tell (choice; etiquette: 「特に何も言ってなかった」
 #   → h_slip → h_again) → h_mama → h_react → dad → h_dad → reply2 (choice, both fine, partner +1) → h_next → gift_br
-#   (apron → h_apron) → gift_br2 (bento_box → h_bento, else h_knife) → plan (choice, both fine) → h_secret → close → done.
+#   (apron → h_apron) → gift_br2 (knife → h_knife, else h_bento) → plan (choice, both fine) → h_secret → close → done.
 # Speech: ハルト casual male (俺, 〜よ, 〜な, 〜さ, マジか); the player casual (female). 母 quoted, warm casual.
 # Etiquette point (hedged): teasing someone that their effort went unnoticed, when they are anxious about exactly that,
 #   can sting even as a joke; telling them the good news straight is usually kinder.
 # validate warnings kept: 三日間, 陽太くん (merged readings), ハルト (a name).
-# Relationships: partner +1 (tell's kind options, h_again, reply2). Reads: `haruto_gift` (unset → knife). Flags set: none.
+# Relationships: partner +1 (tell's kind options, h_again, reply2). Reads: `haruto_gift` (unset → bento_box). Flags set: none.
 id: day156-haruto-after
 title: 夜・ハルトの電話
 review: ai-checked
@@ -232,7 +232,7 @@ nodes:
     teach: { words: [お礼] }
     next: gift_br
 
-  # haruto_gift: apron → h_apron; bento_box → h_bento; knife or unset → h_knife (ruling 7).
+  # haruto_gift: apron → h_apron; knife → h_knife; bento_box or unset → h_bento (as days 125, 133, 160).
   gift_br:
     type: branch
     if: { flag: haruto_gift, equals: apron }
@@ -241,9 +241,9 @@ nodes:
 
   gift_br2:
     type: branch
-    if: { flag: haruto_gift, equals: bento_box }
-    then: h_bento
-    else: h_knife
+    if: { flag: haruto_gift, equals: knife }
+    then: h_knife
+    else: h_bento
 
   h_knife:
     type: line

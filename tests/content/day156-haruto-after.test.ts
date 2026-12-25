@@ -1,6 +1,6 @@
 // Scripted playthrough of the real day156-haruto-after quest (content/quests/day156/haruto-after.yaml).
 // Day 156, 夜 at home (Tue 4 May; f-m only): ハルト's call after the visit. 母's verdict (slip: teasing that she said
-// nothing), 父's printed match photo, Saturday's cooking per haruto_gift (knife / apron / bento_box; unset → knife).
+// nothing), 父's printed match photo, Saturday's cooking per haruto_gift (knife / apron / bento_box; unset → bento_box).
 import { readFileSync } from 'node:fs'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { QuestRunner } from '../../src/engine/runner'
@@ -78,7 +78,7 @@ describe('day156-haruto-after playthrough (f-m only)', () => {
     [{ haruto_gift: 'knife' }, 'h_knife'],
     [{ haruto_gift: 'apron' }, 'h_apron'],
     [{ haruto_gift: 'bento_box' }, 'h_bento'],
-    [{}, 'h_knife'],
+    [{}, 'h_bento'],
   ] as const)('haruto_gift %o → %s; partner +2 on the kind path; flags unchanged', (flags, gift) => {
     for (const tell of [0, 1, 2]) {
       const r = play({ ...flags }, tell, gift)
