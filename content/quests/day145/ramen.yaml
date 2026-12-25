@@ -1,0 +1,424 @@
+# Day 145, 夜 at the ramen shop near the office (Friday 23 April 2027; all profiles; C T). Story ruling 6: payday ramen
+#   with 高橋さん and 藤井さん (her 初任給; 鈴木さん went home to study, day145-gw-office). 高橋さん on the shop (安いし、量も
+#   多いし: target). At the ticket machine 藤井さん wants to pay for the two seniors with her first pay; the slip: taking her
+#   up on it (ほんと？ じゃあ、ごちそうさま！). Typed: the player's order (any item × topping/side; the spring special 辛味噌
+#   → b_spicy). At the counter: 藤井さん will buy a bicycle first (自転車があれば、買い物も楽だし、運動にもなるし); the
+#   player recommends 駅前の自転車屋 (親切だし、中古もあるし); 藤井さん doesn't know the 商店街 well yet → the player offers
+#   to go with her tomorrow (day146-town-tour): 十一時, グリーンハイツ's entrance. 高橋さん: many people do something for
+#   their parents with their first pay (he bought his mother a wallet; she still uses it). 藤井さん will treat her parents
+#   to dinner in 仙台 at Golden Week; 高橋さん: 牛タン? (ご両親も喜ぶし、藤井さんも食べられるし).
+# Canon before today: day 3/135 (the shop: 食券 first; 醤油 850, 味噌 900, つけ麺 950, 【春限定】辛味噌 980, 大盛り +100,
+#   味玉 +120, チャーシュー +250, 餃子 350, ライス 150; counter seats; a queue), day 135 (藤井さん's first visit: 醤油;
+#   she wants a light bicycle after her first pay; the big supermarket across the river; the player's shop promise),
+#   day 135 bicycle (the 店長: used bikes from 一万円, bring her after payday), day 138 (高橋さん paid for everyone at まるや),
+#   day 145 gw-office (the invitation).
+# Flow: open → t_shop (し) → machine → f_pay → pay (choice; etiquette: accepting her treat → pay_slip → pay_again) →
+#   t_feelings → order (typed; branch b_spicy) → s_order | b_spicy → counter → f_bike (し) → p_shop (し) → f_where (よく
+#   わからない) → offer (choice, both fine; male variant) → f_meet → t_parents → f_parents → t_gyutan (し) → close → done.
+# Grammar: g-shi (bring-back target; day14-clothes teaches it now, for choosing a coat): t_shop (安いし、量も多いし、遅く
+#   まで開いてるし), f_bike (買い物も楽だし、運動にもなるし), p_shop (親切だし、中古もあるし), t_gyutan (ご両親も喜ぶし、
+#   藤井さんも食べられるし) — all-profile lines on every path. Review g-yoku-amari: f_where (まだよくわからなくて).
+# Speech: 高橋さん polite with Kansai (ほな, ええ, やし, あかん, 〜わ, もろとく, おかん); 藤井さん polite; the player casual to
+#   藤井さん (male variant with 僕), polite to 高橋さん.
+# Etiquette point: when a new junior offers to treat seniors with her first pay, seniors usually thank her for the thought
+#   and decline; accepting outright can look as if you are taking advantage (hedged).
+# New canon: 高橋さん liked this shop first after moving from 大阪; he bought his mother a wallet with his first pay; 藤井さん
+#   will treat her parents to dinner in 仙台; tomorrow 十一時 at グリーンハイツ's entrance the player takes her to the
+#   商店街 and the 自転車屋.
+# Reads: none. Flags set: none.
+id: day145-ramen
+title: 夜・給料日のラーメン
+review: ai-checked
+start: open
+readings:
+  藤井: ふじい
+  高橋: たかはし
+  仙台: せんだい
+  大阪: おおさか
+  六時半: ろくじはん
+  ラーメン屋: らーめんや
+  食券: しょっけん
+  食券機: しょっけんき
+  大盛り: おおもり
+  味噌: みそ
+  辛味噌: からみそ
+  醤油: しょうゆ
+  味玉: あじたま
+  つけ麺: つけめん
+  餃子: ぎょうざ
+  初任給: しょにんきゅう
+  お二人: おふたり
+  三人: さんにん
+  十一時: じゅういちじ
+  自転車屋: じてんしゃや
+  商店街: しょうてんがい
+  一万円: いちまんえん
+  牛タン: ぎゅうたん
+  開いてる: { reading: あいてる, base: 開く, baseReading: あく }
+  量: りょう
+  笑: わら              # （笑） in speech is read わら
+  券売機: けんばいき
+senses:
+  量: { id: 1554640, sense: 1 }       # 量が多い: "quantity, amount"
+  ごちそう: { id: 1593590, sense: 1 }  # 晩ご飯をごちそうする: "treating someone (to a meal)"
+nodes:
+  open:
+    type: line
+    text: 六時半。会社の近くのラーメン屋の前には、もう三人並んでいた。金曜日の夜だ。高橋さんと藤井さんと、列の後ろについた。
+    source: authored
+    hints:
+      ja: ラーメン屋の前に、人が並んでいます。三人も、その後ろで待ちます。
+      note: 「並ぶ」＝一列になって待つ。「列」＝人が一つの線のように並んだもの。
+      en: Half past six. Three people are already queuing outside the ramen shop near the office. It's Friday night. Takahashi-san, Fujii-san and I join the end of the line.
+    teach: { words: [列] }
+    next: t_shop
+
+  t_shop:
+    type: line
+    speaker: takahashi
+    text: この店、ええですよね。安いし、量も多いし、遅くまで開いてるし。大阪から来て、最初に気に入った店なんですわ。
+    source: authored
+    hints:
+      ja: 高橋さんは、この店が好きです。値段が安くて、たくさん食べられて、夜遅くまで店が開いているからです。
+      note: 「〜し、〜し」＝いいところを、いくつか並べて言う言い方。「量」＝どのくらいあるか。「気に入る」＝好きになる。
+      en: This place is great, isn't it? It's cheap, the portions are big, and it's open late. It was the first shop I took a liking to after coming from Osaka.
+    teach: { words: [量, 気に入る], grammar: [g-shi] }
+    next: machine
+
+  machine:
+    type: line
+    style: document
+    text: |-
+      【食券機】
+      ラーメン（醤油）　850円
+      味噌ラーメン　900円
+      つけ麺　950円
+      【春限定】辛味噌ラーメン　980円
+      ［トッピング］大盛り　＋100円　味玉　＋120円　チャーシュー　＋250円
+      ［サイドメニュー］餃子（5個）　350円　ライス　150円
+    source: authored
+    hints:
+      ja: 券売機のメニューです。春だけの、辛い味噌ラーメンも、まだあります。
+      note: 「限定」＝その時だけ、その数だけ。「辛味噌」＝辛い味噌。
+      en: "[Ticket machine] Ramen (soy sauce) ¥850 / Miso ramen ¥900 / Tsukemen ¥950 / [Spring special] Spicy miso ramen ¥980 / [Toppings] Large +¥100, Seasoned egg +¥120, Chashu +¥250 / [Sides] Gyoza (5) ¥350, Rice ¥150"
+    next: f_pay
+
+  f_pay:
+    type: line
+    speaker: fujii
+    text: あの、今日は私に払わせてください！ 初任給が出たので、お二人に、お礼がしたいんです。
+    source: authored
+    hints:
+      ja: 藤井さんは、最初のお給料で、二人の分もお金を出したいと言っています。
+      note: 「払わせてください」＝私に払うことを、させてください。「お礼」＝ありがとうの気持ちを、何かで表すこと。
+      en: Um, please let me pay today! I got my first pay, so I want to thank you both.
+    teach: { words: [払う, お礼] }
+    next: pay
+
+  # The slip: taking her up on it. pay_again offers the other two.
+  pay:
+    type: choice
+    text: 藤井さんは、もう財布を出している。
+    source: authored
+    hints:
+      ja: 藤井さんの気持ちに、お礼を言いましょう。でも、新しく入った人の初任給です。
+      note: 「財布」＝お金を入れて持つ物。
+      en: Fujii-san already has her purse out.
+    teach: { words: [財布] }
+    options:
+      - { text: ありがとう。その気持ちだけで、すごくうれしいよ。でも、初任給は自分のために使って。, en: "Thank you. Just the thought makes me really happy. But spend your first pay on yourself.", next: t_feelings }
+      - { text: 気持ちはうれしいけど、今日は、それぞれ自分の分を買おう。, en: "I appreciate it, but today let's each buy our own.", next: t_feelings }
+      - text: ほんと？ じゃあ、ごちそうさま！ 大盛りにしちゃおうかな。
+        en: "Really? Well then, thanks for the treat! Maybe I'll go large."
+        next: pay_slip
+        etiquette:
+          ja: 新しく入った人が「初任給でごちそうします」と言った時、先輩は、ふつう、お礼を言って、気持ちだけ受け取ります。そのまま喜んでおごってもらうと、後輩に甘えすぎているように見えることがあります。
+          en: When a new junior offers to treat you with her first pay, seniors usually thank her and accept only the thought. Happily letting her pay can look as if you are taking advantage of a junior.
+
+  pay_slip:
+    type: line
+    speaker: takahashi
+    text: いやいや、{player}さん（笑）。それは、あかんわ。初任給は、自分と、ご家族のために使うもんですよ。
+    source: authored
+    hints:
+      ja: 高橋さんは、笑いながら、後輩におごってもらうのはよくないと言っています。
+      note: 「あかん」＝関西の言い方で「だめ」。「〜もんです」＝ふつう、そういうものだ。
+      en: Now, now, come on (laughs). That won't do. Your first pay is for yourself and your family.
+    next: pay_again
+
+  pay_again:
+    type: choice
+    text: 高橋さんの言うとおりだ。冗談でも、ちょっと甘えすぎた。
+    source: authored
+    hints:
+      ja: 藤井さんに、気持ちだけでうれしいと伝えましょう。
+      note: 「甘える」＝人のやさしさに、たよる。
+      en: Takahashi-san's right. Even as a joke, that was taking advantage.
+    options:
+      - { text: ごめん、冗談！ その気持ちだけで、すごくうれしいよ。初任給は自分のために使って。, en: "Sorry, just joking! Just the thought makes me really happy. Spend your first pay on yourself.", next: t_feelings }
+      - { text: ごめんね。気持ちはうれしいけど、今日は、それぞれ自分の分を買おう。, en: "Sorry. I appreciate it, but today let's each buy our own.", next: t_feelings }
+
+  t_feelings:
+    type: line
+    speaker: takahashi
+    text: そうそう。藤井さん、気持ちだけ、ありがたくもろときます。ほな、食券、買いましょか。
+    source: authored
+    hints:
+      ja: 高橋さんも、藤井さんの気持ちだけで、うれしいと言っています。それぞれ、自分の食券を買います。
+      note: 「もろとく」＝関西の言い方で「もらっておく」。「ありがたく」＝感謝して。
+      en: That's it. Fujii-san, we'll gratefully take the thought. Right then, let's get our tickets.
+    teach: { words: [気持ち] }
+    next: order
+
+  # Any item × topping/side on the machine goes to s_order; the spring special (辛味噌) branches to b_spicy. Grids:
+  #   prefix (none, 私は／僕は) × item (醤油ラーメン／醤油／ラーメン／味噌ラーメン／味噌／つけ麺, alone or + 大盛り／味玉／
+  #   チャーシュー／餃子／ライス) × decision ending (or none: the bare item). Rejected (probe): ラーメンください, はい, 何でもいい, 水, 塩ラーメン,
+  #   とんこつ, 餃子だけ, ライス, 藤井さんのおごりで.
+  order:
+    type: input
+    speaker: takahashi
+    text: '{player}さんは、何にします？'
+    source: authored
+    hints:
+      ja: 券売機のメニューから、一つ選んで言いましょう。たとえば「味噌ラーメンにします」。
+      note: 「〜にします」＝〜に決める。
+      en: What are you having?
+    accept:
+      - 味噌ラーメンにします
+      - prefix: ['', 私は, 僕は]
+        core: [醤油ラーメン, 醤油ラーメンにします, 醤油ラーメンにする, 醤油ラーメンにしようかな, 醤油ラーメンにしよう, 醤油ラーメンがいい, 醤油ラーメンがいいです, 醤油ラーメンかな, 醤油ラーメンで,
+          醤油ラーメンです, 醤油ラーメンの大盛り, 醤油ラーメンの大盛りにします, 醤油ラーメンの大盛りにする, 醤油ラーメンの大盛りにしようかな, 醤油ラーメンの大盛りにしよう, 醤油ラーメンの大盛りがいい,
+          醤油ラーメンの大盛りがいいです, 醤油ラーメンの大盛りかな, 醤油ラーメンの大盛りで, 醤油ラーメンの大盛りです, 大盛りの醤油ラーメン, 大盛りの醤油ラーメンにします, 大盛りの醤油ラーメンにする,
+          大盛りの醤油ラーメンにしようかな, 大盛りの醤油ラーメンにしよう, 大盛りの醤油ラーメンがいい, 大盛りの醤油ラーメンがいいです, 大盛りの醤油ラーメンかな, 大盛りの醤油ラーメンで, 大盛りの醤油ラーメンです,
+          醤油ラーメンに味玉, 醤油ラーメンに味玉にします, 醤油ラーメンに味玉にする, 醤油ラーメンに味玉にしようかな, 醤油ラーメンに味玉にしよう, 醤油ラーメンに味玉がいい, 醤油ラーメンに味玉がいいです,
+          醤油ラーメンに味玉かな, 醤油ラーメンに味玉で, 醤油ラーメンに味玉です, 醤油ラーメンにチャーシュー, 醤油ラーメンにチャーシューにします, 醤油ラーメンにチャーシューにする,
+          醤油ラーメンにチャーシューにしようかな, 醤油ラーメンにチャーシューにしよう, 醤油ラーメンにチャーシューがいい, 醤油ラーメンにチャーシューがいいです, 醤油ラーメンにチャーシューかな,
+          醤油ラーメンにチャーシューで, 醤油ラーメンにチャーシューです, 醤油ラーメンと餃子, 醤油ラーメンと餃子にします, 醤油ラーメンと餃子にする, 醤油ラーメンと餃子にしようかな, 醤油ラーメンと餃子にしよう,
+          醤油ラーメンと餃子がいい, 醤油ラーメンと餃子がいいです, 醤油ラーメンと餃子かな, 醤油ラーメンと餃子で, 醤油ラーメンと餃子です, 醤油ラーメンとライス, 醤油ラーメンとライスにします,
+          醤油ラーメンとライスにする, 醤油ラーメンとライスにしようかな, 醤油ラーメンとライスにしよう, 醤油ラーメンとライスがいい, 醤油ラーメンとライスがいいです, 醤油ラーメンとライスかな, 醤油ラーメンとライスで,
+          醤油ラーメンとライスです, 醤油ラーメンの大盛りと餃子, 醤油ラーメンの大盛りと餃子にします, 醤油ラーメンの大盛りと餃子にする, 醤油ラーメンの大盛りと餃子にしようかな, 醤油ラーメンの大盛りと餃子にしよう,
+          醤油ラーメンの大盛りと餃子がいい, 醤油ラーメンの大盛りと餃子がいいです, 醤油ラーメンの大盛りと餃子かな, 醤油ラーメンの大盛りと餃子で, 醤油ラーメンの大盛りと餃子です, 醤油, 醤油にします, 醤油にする,
+          醤油にしようかな, 醤油にしよう, 醤油がいい, 醤油がいいです, 醤油かな, 醤油で, 醤油です, 醤油の大盛り, 醤油の大盛りにします, 醤油の大盛りにする, 醤油の大盛りにしようかな, 醤油の大盛りにしよう,
+          醤油の大盛りがいい, 醤油の大盛りがいいです, 醤油の大盛りかな, 醤油の大盛りで, 醤油の大盛りです, 大盛りの醤油, 大盛りの醤油にします, 大盛りの醤油にする, 大盛りの醤油にしようかな,
+          大盛りの醤油にしよう, 大盛りの醤油がいい, 大盛りの醤油がいいです, 大盛りの醤油かな, 大盛りの醤油で, 大盛りの醤油です, 醤油に味玉, 醤油に味玉にします, 醤油に味玉にする, 醤油に味玉にしようかな,
+          醤油に味玉にしよう, 醤油に味玉がいい, 醤油に味玉がいいです, 醤油に味玉かな, 醤油に味玉で, 醤油に味玉です, 醤油にチャーシュー, 醤油にチャーシューにします, 醤油にチャーシューにする,
+          醤油にチャーシューにしようかな, 醤油にチャーシューにしよう, 醤油にチャーシューがいい, 醤油にチャーシューがいいです, 醤油にチャーシューかな, 醤油にチャーシューで, 醤油にチャーシューです, 醤油と餃子,
+          醤油と餃子にします, 醤油と餃子にする, 醤油と餃子にしようかな, 醤油と餃子にしよう, 醤油と餃子がいい, 醤油と餃子がいいです, 醤油と餃子かな, 醤油と餃子で, 醤油と餃子です, 醤油とライス,
+          醤油とライスにします, 醤油とライスにする, 醤油とライスにしようかな, 醤油とライスにしよう, 醤油とライスがいい, 醤油とライスがいいです, 醤油とライスかな, 醤油とライスで, 醤油とライスです,
+          醤油の大盛りと餃子, 醤油の大盛りと餃子にします, 醤油の大盛りと餃子にする, 醤油の大盛りと餃子にしようかな, 醤油の大盛りと餃子にしよう, 醤油の大盛りと餃子がいい, 醤油の大盛りと餃子がいいです,
+          醤油の大盛りと餃子かな, 醤油の大盛りと餃子で, 醤油の大盛りと餃子です, ラーメン, ラーメンにします, ラーメンにする, ラーメンにしようかな, ラーメンにしよう, ラーメンがいい, ラーメンがいいです,
+          ラーメンかな, ラーメンで, ラーメンです, ラーメンの大盛り, ラーメンの大盛りにします, ラーメンの大盛りにする, ラーメンの大盛りにしようかな, ラーメンの大盛りにしよう, ラーメンの大盛りがいい,
+          ラーメンの大盛りがいいです, ラーメンの大盛りかな, ラーメンの大盛りで, ラーメンの大盛りです, 大盛りのラーメン, 大盛りのラーメンにします, 大盛りのラーメンにする, 大盛りのラーメンにしようかな,
+          大盛りのラーメンにしよう, 大盛りのラーメンがいい, 大盛りのラーメンがいいです, 大盛りのラーメンかな, 大盛りのラーメンで, 大盛りのラーメンです, ラーメンに味玉, ラーメンに味玉にします,
+          ラーメンに味玉にする, ラーメンに味玉にしようかな, ラーメンに味玉にしよう, ラーメンに味玉がいい, ラーメンに味玉がいいです, ラーメンに味玉かな, ラーメンに味玉で, ラーメンに味玉です,
+          ラーメンにチャーシュー, ラーメンにチャーシューにします, ラーメンにチャーシューにする, ラーメンにチャーシューにしようかな, ラーメンにチャーシューにしよう, ラーメンにチャーシューがいい,
+          ラーメンにチャーシューがいいです, ラーメンにチャーシューかな, ラーメンにチャーシューで, ラーメンにチャーシューです, ラーメンと餃子, ラーメンと餃子にします, ラーメンと餃子にする,
+          ラーメンと餃子にしようかな, ラーメンと餃子にしよう, ラーメンと餃子がいい, ラーメンと餃子がいいです, ラーメンと餃子かな, ラーメンと餃子で, ラーメンと餃子です, ラーメンとライス,
+          ラーメンとライスにします, ラーメンとライスにする, ラーメンとライスにしようかな, ラーメンとライスにしよう, ラーメンとライスがいい, ラーメンとライスがいいです, ラーメンとライスかな, ラーメンとライスで,
+          ラーメンとライスです, ラーメンの大盛りと餃子, ラーメンの大盛りと餃子にします, ラーメンの大盛りと餃子にする, ラーメンの大盛りと餃子にしようかな, ラーメンの大盛りと餃子にしよう,
+          ラーメンの大盛りと餃子がいい, ラーメンの大盛りと餃子がいいです, ラーメンの大盛りと餃子かな, ラーメンの大盛りと餃子で, ラーメンの大盛りと餃子です, 味噌ラーメン, 味噌ラーメンにします,
+          味噌ラーメンにする, 味噌ラーメンにしようかな, 味噌ラーメンにしよう, 味噌ラーメンがいい, 味噌ラーメンがいいです, 味噌ラーメンかな, 味噌ラーメンで, 味噌ラーメンです, 味噌ラーメンの大盛り,
+          味噌ラーメンの大盛りにします, 味噌ラーメンの大盛りにする, 味噌ラーメンの大盛りにしようかな, 味噌ラーメンの大盛りにしよう, 味噌ラーメンの大盛りがいい, 味噌ラーメンの大盛りがいいです,
+          味噌ラーメンの大盛りかな, 味噌ラーメンの大盛りで, 味噌ラーメンの大盛りです, 大盛りの味噌ラーメン, 大盛りの味噌ラーメンにします, 大盛りの味噌ラーメンにする, 大盛りの味噌ラーメンにしようかな,
+          大盛りの味噌ラーメンにしよう, 大盛りの味噌ラーメンがいい, 大盛りの味噌ラーメンがいいです, 大盛りの味噌ラーメンかな, 大盛りの味噌ラーメンで, 大盛りの味噌ラーメンです, 味噌ラーメンに味玉,
+          味噌ラーメンに味玉にします, 味噌ラーメンに味玉にする, 味噌ラーメンに味玉にしようかな, 味噌ラーメンに味玉にしよう, 味噌ラーメンに味玉がいい, 味噌ラーメンに味玉がいいです, 味噌ラーメンに味玉かな,
+          味噌ラーメンに味玉で, 味噌ラーメンに味玉です, 味噌ラーメンにチャーシュー, 味噌ラーメンにチャーシューにします, 味噌ラーメンにチャーシューにする, 味噌ラーメンにチャーシューにしようかな,
+          味噌ラーメンにチャーシューにしよう, 味噌ラーメンにチャーシューがいい, 味噌ラーメンにチャーシューがいいです, 味噌ラーメンにチャーシューかな, 味噌ラーメンにチャーシューで, 味噌ラーメンにチャーシューです,
+          味噌ラーメンと餃子, 味噌ラーメンと餃子にします, 味噌ラーメンと餃子にする, 味噌ラーメンと餃子にしようかな, 味噌ラーメンと餃子にしよう, 味噌ラーメンと餃子がいい, 味噌ラーメンと餃子がいいです,
+          味噌ラーメンと餃子かな, 味噌ラーメンと餃子で, 味噌ラーメンと餃子です, 味噌ラーメンとライス, 味噌ラーメンとライスにします, 味噌ラーメンとライスにする, 味噌ラーメンとライスにしようかな,
+          味噌ラーメンとライスにしよう, 味噌ラーメンとライスがいい, 味噌ラーメンとライスがいいです, 味噌ラーメンとライスかな, 味噌ラーメンとライスで, 味噌ラーメンとライスです, 味噌ラーメンの大盛りと餃子,
+          味噌ラーメンの大盛りと餃子にします, 味噌ラーメンの大盛りと餃子にする, 味噌ラーメンの大盛りと餃子にしようかな, 味噌ラーメンの大盛りと餃子にしよう, 味噌ラーメンの大盛りと餃子がいい,
+          味噌ラーメンの大盛りと餃子がいいです, 味噌ラーメンの大盛りと餃子かな, 味噌ラーメンの大盛りと餃子で, 味噌ラーメンの大盛りと餃子です, 味噌, 味噌にします, 味噌にする, 味噌にしようかな, 味噌にしよう,
+          味噌がいい, 味噌がいいです, 味噌かな, 味噌で, 味噌です, 味噌の大盛り, 味噌の大盛りにします, 味噌の大盛りにする, 味噌の大盛りにしようかな, 味噌の大盛りにしよう, 味噌の大盛りがいい,
+          味噌の大盛りがいいです, 味噌の大盛りかな, 味噌の大盛りで, 味噌の大盛りです, 大盛りの味噌, 大盛りの味噌にします, 大盛りの味噌にする, 大盛りの味噌にしようかな, 大盛りの味噌にしよう,
+          大盛りの味噌がいい, 大盛りの味噌がいいです, 大盛りの味噌かな, 大盛りの味噌で, 大盛りの味噌です, 味噌に味玉, 味噌に味玉にします, 味噌に味玉にする, 味噌に味玉にしようかな, 味噌に味玉にしよう,
+          味噌に味玉がいい, 味噌に味玉がいいです, 味噌に味玉かな, 味噌に味玉で, 味噌に味玉です, 味噌にチャーシュー, 味噌にチャーシューにします, 味噌にチャーシューにする, 味噌にチャーシューにしようかな,
+          味噌にチャーシューにしよう, 味噌にチャーシューがいい, 味噌にチャーシューがいいです, 味噌にチャーシューかな, 味噌にチャーシューで, 味噌にチャーシューです, 味噌と餃子, 味噌と餃子にします,
+          味噌と餃子にする, 味噌と餃子にしようかな, 味噌と餃子にしよう, 味噌と餃子がいい, 味噌と餃子がいいです, 味噌と餃子かな, 味噌と餃子で, 味噌と餃子です, 味噌とライス, 味噌とライスにします,
+          味噌とライスにする, 味噌とライスにしようかな, 味噌とライスにしよう, 味噌とライスがいい, 味噌とライスがいいです, 味噌とライスかな, 味噌とライスで, 味噌とライスです, 味噌の大盛りと餃子,
+          味噌の大盛りと餃子にします, 味噌の大盛りと餃子にする, 味噌の大盛りと餃子にしようかな, 味噌の大盛りと餃子にしよう, 味噌の大盛りと餃子がいい, 味噌の大盛りと餃子がいいです, 味噌の大盛りと餃子かな,
+          味噌の大盛りと餃子で, 味噌の大盛りと餃子です, つけ麺, つけ麺にします, つけ麺にする, つけ麺にしようかな, つけ麺にしよう, つけ麺がいい, つけ麺がいいです, つけ麺かな, つけ麺で, つけ麺です,
+          つけ麺の大盛り, つけ麺の大盛りにします, つけ麺の大盛りにする, つけ麺の大盛りにしようかな, つけ麺の大盛りにしよう, つけ麺の大盛りがいい, つけ麺の大盛りがいいです, つけ麺の大盛りかな,
+          つけ麺の大盛りで, つけ麺の大盛りです, 大盛りのつけ麺, 大盛りのつけ麺にします, 大盛りのつけ麺にする, 大盛りのつけ麺にしようかな, 大盛りのつけ麺にしよう, 大盛りのつけ麺がいい,
+          大盛りのつけ麺がいいです, 大盛りのつけ麺かな, 大盛りのつけ麺で, 大盛りのつけ麺です, つけ麺に味玉, つけ麺に味玉にします, つけ麺に味玉にする, つけ麺に味玉にしようかな, つけ麺に味玉にしよう,
+          つけ麺に味玉がいい, つけ麺に味玉がいいです, つけ麺に味玉かな, つけ麺に味玉で, つけ麺に味玉です, つけ麺にチャーシュー, つけ麺にチャーシューにします, つけ麺にチャーシューにする,
+          つけ麺にチャーシューにしようかな, つけ麺にチャーシューにしよう, つけ麺にチャーシューがいい, つけ麺にチャーシューがいいです, つけ麺にチャーシューかな, つけ麺にチャーシューで, つけ麺にチャーシューです,
+          つけ麺と餃子, つけ麺と餃子にします, つけ麺と餃子にする, つけ麺と餃子にしようかな, つけ麺と餃子にしよう, つけ麺と餃子がいい, つけ麺と餃子がいいです, つけ麺と餃子かな, つけ麺と餃子で,
+          つけ麺と餃子です, つけ麺とライス, つけ麺とライスにします, つけ麺とライスにする, つけ麺とライスにしようかな, つけ麺とライスにしよう, つけ麺とライスがいい, つけ麺とライスがいいです,
+          つけ麺とライスかな, つけ麺とライスで, つけ麺とライスです, つけ麺の大盛りと餃子, つけ麺の大盛りと餃子にします, つけ麺の大盛りと餃子にする, つけ麺の大盛りと餃子にしようかな,
+          つけ麺の大盛りと餃子にしよう, つけ麺の大盛りと餃子がいい, つけ麺の大盛りと餃子がいいです, つけ麺の大盛りと餃子かな, つけ麺の大盛りと餃子で, つけ麺の大盛りと餃子です]
+    next: s_order
+    branches:
+      - accept:
+          - prefix: ['', 私は, 僕は]
+            core: [辛味噌ラーメン, 辛味噌ラーメンにします, 辛味噌ラーメンにする, 辛味噌ラーメンにしようかな, 辛味噌ラーメンにしよう, 辛味噌ラーメンがいい, 辛味噌ラーメンがいいです, 辛味噌ラーメンかな,
+              辛味噌ラーメンで, 辛味噌ラーメンです, 辛味噌ラーメンの大盛り, 辛味噌ラーメンの大盛りにします, 辛味噌ラーメンの大盛りにする, 辛味噌ラーメンの大盛りにしようかな, 辛味噌ラーメンの大盛りにしよう,
+              辛味噌ラーメンの大盛りがいい, 辛味噌ラーメンの大盛りがいいです, 辛味噌ラーメンの大盛りかな, 辛味噌ラーメンの大盛りで, 辛味噌ラーメンの大盛りです, 大盛りの辛味噌ラーメン,
+              大盛りの辛味噌ラーメンにします, 大盛りの辛味噌ラーメンにする, 大盛りの辛味噌ラーメンにしようかな, 大盛りの辛味噌ラーメンにしよう, 大盛りの辛味噌ラーメンがいい, 大盛りの辛味噌ラーメンがいいです,
+              大盛りの辛味噌ラーメンかな, 大盛りの辛味噌ラーメンで, 大盛りの辛味噌ラーメンです, 辛味噌ラーメンに味玉, 辛味噌ラーメンに味玉にします, 辛味噌ラーメンに味玉にする,
+              辛味噌ラーメンに味玉にしようかな, 辛味噌ラーメンに味玉にしよう, 辛味噌ラーメンに味玉がいい, 辛味噌ラーメンに味玉がいいです, 辛味噌ラーメンに味玉かな, 辛味噌ラーメンに味玉で,
+              辛味噌ラーメンに味玉です, 辛味噌ラーメンにチャーシュー, 辛味噌ラーメンにチャーシューにします, 辛味噌ラーメンにチャーシューにする, 辛味噌ラーメンにチャーシューにしようかな,
+              辛味噌ラーメンにチャーシューにしよう, 辛味噌ラーメンにチャーシューがいい, 辛味噌ラーメンにチャーシューがいいです, 辛味噌ラーメンにチャーシューかな, 辛味噌ラーメンにチャーシューで,
+              辛味噌ラーメンにチャーシューです, 辛味噌ラーメンと餃子, 辛味噌ラーメンと餃子にします, 辛味噌ラーメンと餃子にする, 辛味噌ラーメンと餃子にしようかな, 辛味噌ラーメンと餃子にしよう,
+              辛味噌ラーメンと餃子がいい, 辛味噌ラーメンと餃子がいいです, 辛味噌ラーメンと餃子かな, 辛味噌ラーメンと餃子で, 辛味噌ラーメンと餃子です, 辛味噌ラーメンとライス, 辛味噌ラーメンとライスにします,
+              辛味噌ラーメンとライスにする, 辛味噌ラーメンとライスにしようかな, 辛味噌ラーメンとライスにしよう, 辛味噌ラーメンとライスがいい, 辛味噌ラーメンとライスがいいです, 辛味噌ラーメンとライスかな,
+              辛味噌ラーメンとライスで, 辛味噌ラーメンとライスです, 辛味噌ラーメンの大盛りと餃子, 辛味噌ラーメンの大盛りと餃子にします, 辛味噌ラーメンの大盛りと餃子にする,
+              辛味噌ラーメンの大盛りと餃子にしようかな, 辛味噌ラーメンの大盛りと餃子にしよう, 辛味噌ラーメンの大盛りと餃子がいい, 辛味噌ラーメンの大盛りと餃子がいいです, 辛味噌ラーメンの大盛りと餃子かな,
+              辛味噌ラーメンの大盛りと餃子で, 辛味噌ラーメンの大盛りと餃子です, 辛味噌, 辛味噌にします, 辛味噌にする, 辛味噌にしようかな, 辛味噌にしよう, 辛味噌がいい, 辛味噌がいいです, 辛味噌かな,
+              辛味噌で, 辛味噌です, 辛味噌の大盛り, 辛味噌の大盛りにします, 辛味噌の大盛りにする, 辛味噌の大盛りにしようかな, 辛味噌の大盛りにしよう, 辛味噌の大盛りがいい, 辛味噌の大盛りがいいです,
+              辛味噌の大盛りかな, 辛味噌の大盛りで, 辛味噌の大盛りです, 大盛りの辛味噌, 大盛りの辛味噌にします, 大盛りの辛味噌にする, 大盛りの辛味噌にしようかな, 大盛りの辛味噌にしよう,
+              大盛りの辛味噌がいい, 大盛りの辛味噌がいいです, 大盛りの辛味噌かな, 大盛りの辛味噌で, 大盛りの辛味噌です, 辛味噌に味玉, 辛味噌に味玉にします, 辛味噌に味玉にする, 辛味噌に味玉にしようかな,
+              辛味噌に味玉にしよう, 辛味噌に味玉がいい, 辛味噌に味玉がいいです, 辛味噌に味玉かな, 辛味噌に味玉で, 辛味噌に味玉です, 辛味噌にチャーシュー, 辛味噌にチャーシューにします,
+              辛味噌にチャーシューにする, 辛味噌にチャーシューにしようかな, 辛味噌にチャーシューにしよう, 辛味噌にチャーシューがいい, 辛味噌にチャーシューがいいです, 辛味噌にチャーシューかな,
+              辛味噌にチャーシューで, 辛味噌にチャーシューです, 辛味噌と餃子, 辛味噌と餃子にします, 辛味噌と餃子にする, 辛味噌と餃子にしようかな, 辛味噌と餃子にしよう, 辛味噌と餃子がいい,
+              辛味噌と餃子がいいです, 辛味噌と餃子かな, 辛味噌と餃子で, 辛味噌と餃子です, 辛味噌とライス, 辛味噌とライスにします, 辛味噌とライスにする, 辛味噌とライスにしようかな, 辛味噌とライスにしよう,
+              辛味噌とライスがいい, 辛味噌とライスがいいです, 辛味噌とライスかな, 辛味噌とライスで, 辛味噌とライスです, 辛味噌の大盛りと餃子, 辛味噌の大盛りと餃子にします, 辛味噌の大盛りと餃子にする,
+              辛味噌の大盛りと餃子にしようかな, 辛味噌の大盛りと餃子にしよう, 辛味噌の大盛りと餃子がいい, 辛味噌の大盛りと餃子がいいです, 辛味噌の大盛りと餃子かな, 辛味噌の大盛りと餃子で,
+              辛味噌の大盛りと餃子です]
+        next: b_spicy
+
+  s_order:
+    type: line
+    speaker: takahashi
+    text: ええですね。僕は、つけ麺の大盛りにします。ここのつけ麺は、ほんまに量が多いんですよ。
+    source: authored
+    hints:
+      ja: 高橋さんは、つけ麺の多いのにします。藤井さんは、また醤油ラーメンです。
+      note: 「ほんまに」＝関西の言い方で「本当に」。
+      en: Nice. I'll have the large tsukemen. The tsukemen here really is a huge portion.
+    next: counter
+
+  b_spicy:
+    type: line
+    speaker: fujii
+    text: えっ、辛味噌ですか！ {player}さん、強いですね……。私は、また醤油にします。
+    source: authored
+    hints:
+      ja: 藤井さんは、辛いものが苦手なので、驚いています。藤井さんは、前と同じ醤油ラーメンにします。
+      note: 「強い」＝ここでは、辛いものに負けない。
+      en: Whoa, the spicy miso? You're tough... I'll have soy sauce again.
+    next: counter
+
+  counter:
+    type: line
+    text: 三人でカウンターに並んで座った。高橋さんのつけ麺が来ると、藤井さんが「わあ」と小さく声を出した。本当に、山みたいな量だ。
+    source: authored
+    hints:
+      ja: 三人は、店の長い机の前に座りました。高橋さんのつけ麺は、とても多いです。
+      note: 「カウンター」＝店の人の前の、長い机の席。「山みたいな」＝山のように高い。
+      en: The three of us sit side by side at the counter. When Takahashi-san's tsukemen arrives, Fujii-san gives a little "wow". It really is a mountain of noodles.
+    teach: { words: [山] }
+    next: f_bike
+
+  f_bike:
+    type: line
+    speaker: fujii
+    text: 初任給で、まず自転車を買おうと思っているんです。自転車があれば、買い物も楽だし、運動にもなるし。
+    source: authored
+    hints:
+      ja: 藤井さんは、最初のお給料で自転車を買います。買い物が楽になって、運動もできるからです。
+      note: 「〜し、〜し」＝理由を、いくつか並べる言い方。「運動になる」＝体を動かすことになる。
+      en: With my first pay, the first thing I want to buy is a bicycle. If I had a bike, shopping would be easier, and it'd be exercise too.
+    teach: { words: [自転車, 運動], grammar: [g-shi] }
+    next: p_shop
+
+  p_shop:
+    type: line
+    text: 「駅前の自転車屋なら、店長さんはちょっとこわいけど、親切だし、中古もあるし、いいと思うよ」と話した。
+    source: authored
+    hints:
+      ja: あなたは、駅前の自転車屋をすすめました。店長は親切で、古い自転車も安く売っています。
+      note: 「親切」＝人にやさしくすること。「中古」＝一度だれかが使ったもの。
+      en: "\"If you go to the bike shop by the station, the owner's a bit scary, but he's kind, and he has used ones too. I think it's a good place,\" I tell her."
+    teach: { words: [親切, 中古], grammar: [g-shi] }
+    next: f_where
+
+  f_where:
+    type: line
+    speaker: fujii
+    text: 中古なら、一万円ぐらいからでしたよね。明日、行ってみたいんですけど、商店街のほうは、まだよくわからなくて……。
+    source: authored
+    hints:
+      ja: 藤井さんは、明日、自転車屋に行きたいです。でも、商店街の道を、まだ知りません。
+      note: 「よくわからない」＝少ししかわからない。「商店街」＝店がたくさん並んでいる通り。
+      en: Used ones start at about ten thousand yen, didn't you say? I'd like to go tomorrow, but I still don't really know my way round the shopping street...
+    teach: { words: [商店街], grammar: [g-yoku-amari] }
+    next: offer
+
+  offer:
+    type: choice
+    text: 明日は土曜日だ。
+    source: authored
+    hints:
+      ja: 藤井さんと一緒に、商店街に行きましょう。どちらを選んでもいいです。
+      note: 「案内する」＝場所を教えながら、一緒に行く。
+      en: Tomorrow's Saturday.
+    options:
+      - { text: じゃあ、明日、一緒に行こうか。商店街も案内するよ。, en: "Then shall we go together tomorrow? I'll show you round the shopping street too.", next: f_meet }
+      - { text: 私も明日は買い物があるから、一緒に行こう。, en: "I've got shopping to do tomorrow too, so let's go together.", next: f_meet }
+    variants:
+      - when: { player: male }
+        options:
+          - { text: じゃあ、明日、一緒に行こうか。商店街も案内するよ。, en: "Then shall we go together tomorrow? I'll show you round the shopping street too.", next: f_meet }
+          - { text: 僕も明日は買い物があるから、一緒に行こう。, en: "I've got shopping to do tomorrow too, so let's go together.", next: f_meet }
+
+  f_meet:
+    type: line
+    speaker: fujii
+    text: いいんですか！ じゃあ、十一時に、アパートの入り口で待っています。
+    source: authored
+    hints:
+      ja: 藤井さんは、とても喜んでいます。明日の十一時に、アパートの入り口で会います。
+      note: 「入り口」＝中に入る所。
+      en: Really? Then I'll wait at the building entrance at eleven.
+    teach: { words: [入り口] }
+    next: t_parents
+
+  t_parents:
+    type: line
+    speaker: takahashi
+    text: ええなあ。それと、初任給で、親に何かする人も多いですよ。僕は、おかんに財布を買いましたわ。安いやつやったのに、今でも使ってくれてるんです。
+    source: authored
+    hints:
+      ja: 最初のお給料で、親にプレゼントをする人も多いです。高橋さんは、お母さんに財布を買いました。お母さんは、今もそれを使っています。
+      note: 「おかん」＝関西の言い方で「お母さん」。「やつ」＝もの（話し言葉）。
+      en: Nice. Also, lots of people do something for their parents with their first pay. I bought my mum a wallet. It was a cheap one, but she still uses it.
+    teach: { words: [親] }
+    next: f_parents
+
+  f_parents:
+    type: line
+    speaker: fujii
+    text: 両親に……。物もいいですけど、ゴールデンウィークに、仙台で晩ご飯をごちそうしたいです。いつも、ごちそうしてもらってばかりだったので。
+    source: authored
+    hints:
+      ja: 藤井さんは、休みに仙台で、両親に晩ご飯をごちそうしたいと思っています。今までは、いつも両親が払っていました。
+      note: 「ごちそうする」＝人のために、食事のお金を払う。「〜てばかり」＝いつもそれだけ。
+      en: For my parents... Something to keep would be nice, but I'd like to treat them to dinner in Sendai at Golden Week. They've always been the ones treating me.
+    teach: { words: [両親, ごちそう] }
+    next: t_gyutan
+
+  t_gyutan:
+    type: line
+    speaker: takahashi
+    text: ええやないですか。仙台やったら、牛タンですか。ご両親も喜ぶし、藤井さんも食べられるし、いちばんええ使い方ですわ。
+    source: authored
+    hints:
+      ja: 高橋さんは、とてもいい考えだと思っています。両親も喜んで、藤井さんもおいしい物が食べられます。
+      note: 「〜し、〜し」＝いいところを、いくつか並べる言い方。「牛タン」＝牛の舌の肉。仙台で有名な料理。
+      en: That's lovely. In Sendai it'd be beef tongue, would it? Your parents will be happy, and you get to eat it too. Best possible use of it.
+    teach: { words: [喜ぶ], grammar: [g-shi] }
+    next: close
+
+  close:
+    type: line
+    text: 店を出ると、外の列は、来た時より長くなっていた。明日は、十一時に入り口だ。
+    source: authored
+    hints:
+      ja: 三人が店を出た時、並んでいる人は、もっと多くなっていました。
+      note: 「〜より長い」＝くらべて、もっと長い。
+      en: "When we leave the shop, the queue outside is longer than when we arrived. Tomorrow, eleven o'clock at the entrance."
+    next: done
+
+  done:
+    type: end
