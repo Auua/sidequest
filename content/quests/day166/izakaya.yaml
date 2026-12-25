@@ -1,0 +1,384 @@
+# Day 166, 夜, 居酒屋「まるや」 (station away slot `away: izakaya`; Friday 14 May 2027; all profiles; story ruling 6; C T).
+#   A small party for 藤井さん at the end of her 新人研修, organised by 中村さん: 部長, 高橋さん, 鈴木さん, 中村さん,
+#   藤井さん and the player (six), in the 個室 at the back, a 飲み放題付きコース. The player types her drink order;
+#   部長 asks 藤井さん for a word; drinking before the toast is the slip; 藤井さん's toast; the food; 部長 on yesterday's
+#   presentation; 高橋さん on her tests and her 名刺; 鈴木さん red after one beer; 藤井さん thanks the player; 部長: the
+#   full testing from the 17th and the demo on the 20th; a group photo; walking home with 藤井さん.
+# Canon before today: day 61/96/138 (まるや: 生ビール, ハイボール, レモンサワー, ウーロン茶, オレンジジュース; the 個室 at the
+#   back; まるや is by the town station, near グリーンハイツ), day 115/124 (鈴木さん goes red after one beer; 藤井さん
+#   hardly drinks: orange juice), day 120–124 (藤井さん joined on 1 April), day 158 (17–19 May full testing; demo Thu 20
+#   May), day 165 (her 研修 presentation on Thu 13 May; nervous), day166-suzuki-mock-result (the 模試: 七十二点; tonight
+#   七時 at まるや, 中村さん's party).
+# Flow: open → staff → n_course → f_seat → menu (document) → order (typed drink) → drinks → b_word → toast_pick (choice;
+#   etiquette: drinking before the toast → toast_slip → toast_again) → f_toast (ほど〜ない, review) → kanpai → food →
+#   b_praise → t_wawa (は〜が、は〜, review) → s_red → s_mock → f_thanks (さえ, review) → reply (choice, both fine) →
+#   f_smile → b_next → n_photo → close → done.
+# Grammar (review of the day's targets, all-profile nodes, no variants): g-hodo-nai (f_toast), g-wa-ga-wa (t_wawa),
+#   g-sae-de-sae (f_thanks).
+# Speech: 部長 plain to his staff (〜かな, 〜だ, 頼んだよ); 高橋さん polite with Kansai (ほんま, まだまだ練習中やね, わ);
+#   中村さん and 鈴木さん polite; 藤井さん polite; staff 接客敬語. The player's options have no first person.
+# Etiquette point (hedged): at a party people usually wait for the 乾杯 before drinking, all the more when the 主役 is
+#   about to speak.
+# New canon: see docs/canon.md "Day 166 izakaya". Reads: none. Flags set: none.
+id: day166-izakaya
+title: 夜・まるやで藤井さんのお祝い
+review: ai-checked
+start: open
+readings:
+  七時: しちじ
+  九時: くじ
+  六名: ろくめい
+  六週間: ろくしゅうかん
+  一杯: いっぱい
+  一言: ひとこと
+  四千円: よんせんえん
+  十七日: じゅうしちにち
+  二十日: はつか
+  奥: おく
+  個室: こしつ
+  主役: しゅやく
+  飲み放題: のみほうだい
+  盛り合わせ: もりあわせ
+  会費: かいひ
+  夜風: よかぜ
+  名刺: めいし
+  部長: ぶちょう
+  中村: なかむら
+  藤井: ふじい
+  高橋: たかはし
+  鈴木: すずき
+  生ビール: なまびーる
+  唐揚げ: からあげ
+  日本酒: にほんしゅ
+  一人: ひとり
+  二人: ふたり
+senses:
+  奥: { id: 1179320, sense: 1 }       # 奥の個室: "back"
+  コース: { id: 1048830, sense: 6 }    # 飲み放題付きのコース: "multi-course meal"
+  いよいよ: { id: 1587670, sense: 2 }  # いよいよ来週は: "at last"
+  つい: { id: 1008030, sense: 3 }      # つい……: "unintentionally"
+  会費: { gloss: "fee (for a party or gathering)" }
+  生ビール: { gloss: "draught beer" }
+nodes:
+  open:
+    type: line
+    text: 七時少し前。駅前の居酒屋「まるや」。中村さんが予約してくれたのは、奥の個室だ。
+    source: authored
+    hints:
+      ja: 七時の前に、居酒屋のまるやに着きました。中村さんが、ほかの人が入らない部屋を予約してくれました。
+      note: 「奥」＝入り口から遠い所。「個室」＝ほかのお客さんと別の、小さい部屋。
+      en: A little before seven. まるや, the izakaya by the station. The room 中村さん booked is the private room at the back.
+    teach: { words: [奥, 個室] }
+    next: staff
+
+  staff:
+    type: line
+    speaker: izakaya-staff
+    text: いらっしゃいませ。中村様、六名様ですね。奥の個室へどうぞ。
+    source: authored
+    hints:
+      ja: 店員さんが、六人の予約を確認して、部屋に案内しています。
+      note: 「〜名様」＝人の数のていねいな言い方。「どうぞ」＝ここでは、入ってください。
+      en: Good evening. Nakamura-sama, a party of six? Please come through to the private room at the back.
+    next: n_course
+
+  n_course:
+    type: line
+    speaker: nakamura
+    text: 今日は、飲み放題付きのコースにしました。料理は、どんどん来ますからね。藤井さんは、今日の主役だから、いちばん奥の席ね。
+    source: authored
+    hints:
+      ja: 飲み物は、いくら飲んでも同じ値段です。料理は、決まったものが、次々に来ます。藤井さんは、いちばん大事な人なので、奥にすわります。
+      note: 「飲み放題」＝決まった時間、好きなだけ飲める。「コース」＝決まった料理が、順番に出てくるもの。「主役」＝その会の、いちばん大事な人。
+      en: Tonight I've gone for a course with all-you-can-drink. The food will keep coming. 藤井さん, you're the guest of honour, so you get the seat at the very back.
+    teach: { words: [飲み放題, コース, 主役] }
+    next: f_seat
+
+  f_seat:
+    type: line
+    speaker: fujii
+    text: えっ、私が奥ですか……。なんだか、はずかしいです。
+    source: authored
+    hints:
+      ja: 藤井さんは、いちばんいい席にすわるのが、少しはずかしいようです。
+      note: 「なんだか」＝理由ははっきりしないけれど、なんとなく。
+      en: Oh, me at the back...? That's a bit embarrassing.
+    teach: { words: [なんだか] }
+    next: menu
+
+  menu:
+    type: line
+    style: document
+    text: |-
+      【飲み放題メニュー】
+      生ビール　ハイボール　レモンサワー　日本酒
+      ウーロン茶　オレンジジュース　コーラ
+    source: authored
+    hints:
+      ja: 飲み放題で飲めるものです。お酒と、お酒ではない飲み物があります。
+      note: 「生ビール」＝びんや缶ではなく、店のたるから出すビール。「サワー」＝お酒に、くだものの味などを入れたもの。
+      en: '[All-you-can-drink menu] Draught beer, highball, lemon sour, sake. Oolong tea, orange juice, cola.'
+    teach: { words: [生ビール] }
+    next: order
+
+  order:
+    type: input
+    speaker: izakaya-staff
+    text: お飲み物は、何になさいますか。
+    source: authored
+    hints:
+      ja: 店員さんが、何を飲むか聞いています。メニューから選んで、「〜をお願いします」と答えましょう。
+      note: 「何になさいますか」＝「何にしますか」のていねいな言い方。
+      en: What would you like to drink?
+    accept:
+      - prefix: [生, 生ビール, ビール, ハイボール, レモンサワー, サワー, 日本酒, ウーロン茶, オレンジジュース, ジュース, コーラ, とりあえず生, とりあえずビール, 私も生, 私もビール, 私はウーロン茶, 私はオレンジジュース, 僕も生, 僕もビール, 僕はウーロン茶, 俺も生]
+        core: [で, でお願いします, をお願いします, お願いします, をください, ください, にします, を一つ, を一つお願いします, を一つください, 一つ, 一つお願いします, がいいです, をお願いできますか]
+      - 生ビール
+      - ビール
+      - ハイボール
+      - レモンサワー
+      - 日本酒
+      - ウーロン茶
+      - オレンジジュース
+      - コーラ
+      - とりあえず生
+      - とりあえずビール
+      - 私も生
+      - 私もビール
+      - 僕も生
+      - 僕もビール
+      - 俺も生
+      - prefix: ['', 私も, 僕も, 俺も]
+        core: [同じもので, 同じものをお願いします, 同じのをお願いします, 同じのでお願いします, 同じものでお願いします]
+    next: drinks
+
+  drinks:
+    type: line
+    text: 部長と鈴木さんは生ビール、高橋さんはハイボール、中村さんはレモンサワー。藤井さんは、いつものオレンジジュースだ。
+    source: authored
+    hints:
+      ja: みんなの飲み物が来ました。藤井さんは、お酒をあまり飲まないので、オレンジジュースです。
+      note: 「いつもの」＝いつも同じように選ぶ、その人の決まったもの。
+      en: 部長 and 鈴木さん have draught beer, 高橋さん a highball, 中村さん a lemon sour. 藤井さん has her usual orange juice.
+    teach: { words: [いつも] }
+    next: b_word
+
+  b_word:
+    type: line
+    speaker: yamamoto
+    text: 藤井さん、六週間の研修、お疲れ様でした。乾杯の前に、藤井さんから一言もらえるかな。
+    source: authored
+    hints:
+      ja: 部長は、研修が終わった藤井さんに、乾杯の前に、短く話してほしいと言っています。
+      note: 「一言」＝短い話。「もらえるかな」＝してくれるか（目下の人への、やわらかいお願い）。
+      en: 藤井さん, well done on six weeks of training. Before the toast, could we have a few words from you?
+    teach: { words: [一言, 乾杯] }
+    next: toast_pick
+
+  # The slip: drinking before the toast. toast_again offers the other two.
+  toast_pick:
+    type: choice
+    text: 藤井さんが、オレンジジュースのグラスを持って、立ち上がった。
+    source: authored
+    hints:
+      ja: 藤井さんが、これから話します。どうしますか。
+      note: 「立ち上がる」＝すわっていた人が、立つ。
+      en: 藤井さん stands up, holding her glass of orange juice.
+    options:
+      - text: グラスを持って、藤井さんの言葉を待つ。
+        en: Hold my glass and wait for her words.
+        next: f_toast
+      - text: 「藤井さん、がんばって」と小さく言う。
+        en: 'Whisper: "Go on, 藤井さん."'
+        next: f_toast
+      - text: のどがかわいたので、先に一口飲んでおく。
+        en: I'm thirsty, so I take a sip first.
+        next: toast_slip
+        etiquette:
+          ja: 飲み会では、ふつう、乾杯までは飲まずに待ちます。会の主役が話す前なら、なおさらです。
+          en: At a drinking party people usually wait for the toast before drinking, all the more when the guest of honour is about to speak.
+
+  toast_slip:
+    type: line
+    speaker: nakamura
+    text: あっ、{player}さん、まだですよ。乾杯は、藤井さんのあと。
+    source: authored
+    hints:
+      ja: 中村さんが、小さい声で、まだ飲まないで、と言っています。
+      note: 「まだ」＝その時になっていない。「あと」＝ここでは、藤井さんが話したあと。
+      en: Oh, {player}さん, not yet. The toast comes after 藤井さん.
+    next: toast_again
+
+  toast_again:
+    type: choice
+    text: あわてて、グラスをテーブルに置いた。
+    source: authored
+    hints:
+      ja: グラスを持って、藤井さんの話を待ちましょう。
+      note: 「あわてる」＝急いで、落ち着かない様子になる。
+      en: I hurriedly put my glass back on the table.
+    options:
+      - text: すみません。……グラスを持って、待つ。
+        en: Sorry. ...I hold my glass and wait.
+        next: f_toast
+      - text: 「失礼しました。藤井さん、どうぞ」と言う。
+        en: 'Say: "Sorry about that. Go ahead, 藤井さん."'
+        next: f_toast
+
+  f_toast:
+    type: line
+    speaker: fujii
+    text: あの……四月から、皆さんに本当にお世話になりました。研修は、思ったほど楽ではありませんでしたが、毎日が勉強で、楽しかったです。これからも、よろしくお願いします。乾杯！
+    source: authored
+    hints:
+      ja: 藤井さんは、みんなにお礼を言いました。研修は大変でしたが、楽しかったそうです。
+      note: 「思ったほど〜ない」＝思っていたより〜ない（思ったほど楽ではない＝思っていたより大変）。「お世話になる」＝助けてもらう。
+      en: Um... Thank you all so much for everything since April. Training wasn't as easy as I'd thought, but every day I learned something, and it was fun. I hope you'll keep looking after me. Cheers!
+    teach: { words: [お世話] , grammar: [g-hodo-nai] }
+    next: kanpai
+
+  kanpai:
+    type: line
+    text: 「乾杯！」六つのグラスが、テーブルの真ん中で鳴った。藤井さんは、ほっとしたように笑った。
+    source: authored
+    hints:
+      ja: みんなで乾杯しました。藤井さんは、話が終わって、安心しています。
+      note: 「鳴る」＝音が出る。「ほっとする」＝心配がなくなって、安心する。
+      en: '"Cheers!" Six glasses clink in the middle of the table. 藤井さん laughs, looking relieved.'
+    teach: { words: [真ん中, 鳴る, ほっと] }
+    next: food
+
+  food:
+    type: line
+    speaker: nakamura
+    text: 最初は、枝豆と、刺身の盛り合わせです。唐揚げも、すぐ来ますよ。
+    source: authored
+    hints:
+      ja: 最初の料理が来ました。枝豆と、いろいろな刺身です。
+      note: 「盛り合わせ」＝いろいろなものを、一つのお皿にのせたもの。「刺身」＝生の魚を切ったもの。
+      en: To start, edamame and an assorted sashimi plate. The fried chicken will be here soon too.
+    teach: { words: [枝豆, 刺身, 盛り合わせ, 唐揚げ] }
+    next: b_praise
+
+  b_praise:
+    type: line
+    speaker: yamamoto
+    text: 昨日の発表も、よかったよ。緊張していたようだが、最後まで、自分の言葉で話していた。
+    source: authored
+    hints:
+      ja: 部長は、昨日の藤井さんの発表をほめています。
+      note: 「発表」＝みんなの前で、調べたことや考えを話すこと。「緊張」＝心配で、体や心がかたくなること。
+      en: Your presentation yesterday was good too. You seemed nervous, but you spoke in your own words right to the end.
+    teach: { words: [発表, 緊張] }
+    next: t_wawa
+
+  t_wawa:
+    type: line
+    speaker: takahashi
+    text: ほんまに。テストは、もう安心して任せられますが、名刺の出し方は、まだまだ練習中やね。
+    source: authored
+    hints:
+      ja: 高橋さんは、藤井さんのテストはもう安心だと言っています。でも、名刺をわたすのは、まだ練習が必要だと、からかっています。
+      note: 「Nは〜が、Nは〜」＝二つをくらべる言い方（テストは大丈夫、でも名刺は練習中）。「任せる」＝人に、してもらう。「練習中やね」＝関西の言い方で「練習中だね」。
+      en: Absolutely. Tests I can leave to her without a worry now, but handing over a business card, that's still a work in progress.
+    teach: { words: [任せる, 名刺], grammar: [g-wa-ga-wa] }
+    next: s_red
+
+  s_red:
+    type: line
+    text: みんなが笑った。藤井さんも、赤くなって笑っている。でも、いちばん赤いのは、ビール一杯の鈴木さんだ。
+    source: authored
+    hints:
+      ja: 藤井さんは、はずかしくて、顔が赤くなりました。鈴木さんは、ビールを一杯飲んだだけで、もっと赤いです。
+      note: 「赤くなる」＝顔が赤い色になる。「一杯」＝コップやグラスに一つ分。
+      en: Everyone laughs. 藤井さん laughs too, turning red. But the reddest of all is 鈴木さん, after one beer.
+    next: s_mock
+
+  s_mock:
+    type: line
+    speaker: suzuki
+    text: 今日は、模試の結果がよかったので、つい……。あ、でも、月曜日から、またがんばります。
+    source: authored
+    hints:
+      ja: 鈴木さんは、模試がよかったので、少し飲みすぎました。月曜日から、また勉強します。
+      note: 「つい」＝そうするつもりはなかったのに。「模試」＝練習の試験。
+      en: The mock exam went well today, so I couldn't help it... Oh, but I'll get back to work from Monday.
+    teach: { words: [つい] }
+    next: f_thanks
+
+  f_thanks:
+    type: line
+    speaker: fujii
+    text: '{player}さん、四月から、ありがとうございました。最初の日は、パソコンの電源の場所さえ、わからなかったのに……。'
+    source: authored
+    hints:
+      ja: 藤井さんが、四月からのお礼を言っています。初めの日は、とても簡単なことも、わかりませんでした。
+      note: 「Nさえ」＝「Nも」を強くした言い方（いちばん簡単なことも、わからない）。「電源」＝電気を入れる所、スイッチ。
+      en: '{player}さん, thank you for everything since April. On my first day I didn''t even know where the power switch on the computer was...'
+    teach: { words: [電源], grammar: [g-sae-de-sae] }
+    next: reply
+
+  # Both fine (not tracked).
+  reply:
+    type: choice
+    text: 一か月半前の、緊張した顔を思い出す。
+    source: authored
+    hints:
+      ja: 藤井さんに、言葉をかけましょう。どちらでもいいです。
+      note: 「思い出す」＝前のことを、また頭に思う。
+      en: I remember her nervous face from a month and a half ago.
+    options:
+      - text: よくがんばったね。これからも、よろしくね。
+        en: You've worked really hard. Here's to more of it.
+        next: f_smile
+      - text: 藤井さんがテストしてくれて、すごく助かったよ。
+        en: Your testing has been a huge help.
+        next: f_smile
+
+  f_smile:
+    type: line
+    speaker: fujii
+    text: ……うれしいです。来週のデモも、がんばります！
+    source: authored
+    hints:
+      ja: 藤井さんは、うれしいと言っています。来週のデモも、がんばるそうです。
+      note: 「デモ」＝お客さんに、作ったものを動かして見せること。
+      en: ...That makes me happy. I'll do my best for next week's demo too!
+    next: b_next
+
+  b_next:
+    type: line
+    speaker: yamamoto
+    text: いよいよ来週は、二十日のデモだ。その前に、十七日から全体のテストがある。藤井さん、頼んだよ。
+    source: authored
+    hints:
+      ja: 来週の二十日に、デモがあります。その前、十七日から、全部をまとめてテストします。
+      note: 「いよいよ」＝待っていたことが、とうとう近くなった。「全体」＝全部。
+      en: Next week it's finally the demo on the 20th. Before that, the full testing starts on the 17th. 藤井さん, I'm counting on you.
+    teach: { words: [いよいよ, 全体] }
+    next: n_photo
+
+  n_photo:
+    type: line
+    speaker: nakamura
+    text: 最後に、みんなで写真を撮りましょう。店員さん、すみません、お願いできますか。
+    source: authored
+    hints:
+      ja: 中村さんが、店員さんに、みんなの写真を撮ってくれるように、たのんでいます。
+      note: 「お願いできますか」＝してもらえますか（ていねいなお願い）。
+      en: To finish, let's take a photo of everyone. Excuse me, could you take one for us?
+    next: close
+
+  close:
+    type: line
+    text: 九時。会費は一人四千円で、藤井さんの分は、部長が出してくれた。帰りは、藤井さんと二人で、グリーンハイツまで歩いた。夜風が気持ちいい。
+    source: authored
+    hints:
+      ja: 九時に終わりました。一人四千円でした。藤井さんは払いませんでした。二人で歩いて帰りました。
+      note: 「会費」＝会に出る人が、払うお金。「夜風」＝夜にふく風。
+      en: Nine o'clock. It's four thousand yen each, and 部長 covered 藤井さん's share. 藤井さん and I walk back to Green Heights together. The night breeze feels good.
+    teach: { words: [会費, 夜風] }
+    next: done
+
+  done:
+    type: end
