@@ -17,3 +17,4 @@ No Gemini in Build 19: the controller does the language review and records it wi
 
 - `sign`: she writes her own address (the town she lives in) in the 芳名帳, not the 実家 one → 「今住んでいる町の住所と」.
 Set `review: ai-checked`.
+- Controller (week19): reception-desk `sign` also hands in the day-130 メッセージカード (en fixed to her own address); wedding `speech_end` adds 拓也さんへの一言 and 簡単ではございますが to match the day-130 draft.

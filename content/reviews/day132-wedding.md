@@ -19,3 +19,4 @@ No Gemini in Build 19: the controller does the language review and records it wi
 
 - `close`: the diary line (tatoeba:11254026, kept unchanged) stood alone; `close` now says she wrote one line in her planner in the car home.
 Set `review: ai-checked`.
+- Controller (week19): reception-desk `sign` also hands in the day-130 メッセージカード (en fixed to her own address); wedding `speech_end` adds 拓也さんへの一言 and 簡単ではございますが to match the day-130 draft.
