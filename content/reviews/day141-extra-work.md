@@ -14,3 +14,9 @@ No Gemini in Build 21: the controller does the language review and records it wi
 - Speech: 部長 plain to his team; 高橋さん light Kansai (ですわ, ええ, ほな, 言うた, やったら, しましょか); the player's casual lines to 藤井さん have no first person, so no male variants.
 - Pins: 空く 1586270/4 (with readings base 空く あく), 正式 1377290, デモ 1084000/2 (demo, not protest). Readings: 五月二十日 (merged ごがつはつか), 二人 ふたり, 一回 いっかい, キャンセル待ち／午前中／予定表 (merged), 相談に乗って (base 相談に乗る), clock times, 六十四件／四十件.
 - Validate warnings kept: 六十四件, 四十件, 五月二十日, 三時半 (merged counts/dates/times, read correctly), お伝え (お＋stem in the etiquette note), 出せる (potential; not taught).
+
+## Claude review (2026-12-25)
+
+- `think_figures`: canon day 136 says forty rebooked, not "the same day" → 「予約を取り直していた」.
+- `takahashi_ok`, `takahashi_room`: 高橋さん moved from the company's own 大阪支社, not another company → 「大阪で」; canon line updated.
+Set `review: ai-checked`.

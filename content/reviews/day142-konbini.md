@@ -14,3 +14,7 @@ No Gemini in Build 21: the controller does the language review and records it wi
 - Speech: 店員 接客敬語 (お次のお客様、どうぞ; ご利用ですか; お一つずつですね); 鈴木さん polite; the player casual to 鈴木さん with no first person (no male variant needed).
 - Pins: からあげ 1590640 (kana surface merged), 会計 1198430/4 (as day122-konbini), ずつ 2006560, 大袋 gloss (no JMdict entry), 袋 1504350. Readings: 今 いま (今レジだから), 大袋 おおぶくろ, レジ袋, 期間限定, 一番茶, counts.
 - Validate warnings kept: お忙しい (お＋adjective; not taught).
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

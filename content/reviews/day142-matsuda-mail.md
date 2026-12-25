@@ -14,3 +14,7 @@ No Gemini in Build 21: the controller does the language review and records it wi
 - Mail register: いつもお世話になっております, 〜予定です, お話を伺えないでしょうか, 〜ば幸いです, ご都合のよい日時を教えていただけますでしょうか; the time line uses 貴社 (written; the note mentions 御社 for speech). 松田さん: stiff, careful (まだ不慣れで、失礼がございましたら申し訳ございません).
 - Pins: 扱い 1153430, 都合 1444980, 幸い gloss (the letter phrase; JMdict's senses are "happiness / fortunately"), 仕様 1305500/2 (specification). Readings: 件名 けんめい, 弊社, 貴社 きしゃ, 火 か (the （火） in dates), 様 さま, 一人 ひとり, 一回 いっかい, 一行目 いちぎょうめ, 十四時 じゅうよじ, 二十七日, 五月二十日.
 - Validate warnings kept: 青葉システム (company name, read あおばしすてむ), 五月二十日, 二時半, 一行目 (merged), 伺える／会える／送れる (potentials; not taught), 幸い (glossed teach word: the warning is the missing entry, the gloss covers the card), お待ち (お＋stem).
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

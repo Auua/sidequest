@@ -15,3 +15,8 @@ No Gemini in Build 21: the controller does the language review and records it wi
 - Pins: ネジ 1585010, 届く 1457200/2, ふた 1204540, 裏 1550190, 締める 1436570, 新生活 1952750. Readings: 組み立て (base 組み立て, the noun), 組み立て式, 横板 よこいた, 天板, 二人 ふたり, 一回 いっかい, 明後日 あさって, 出そう (base 出す), 空 から (noun), ゴミ置き場, counts.
 - No typed input (C quest).
 - Validate warnings kept: 206 (room number in digits, as in earlier quests), 五軒, 十六本, 四本目 (merged counts, read correctly), せる (終わらせる, causative; not taught).
+
+## Claude review (2026-12-25)
+
+- `boxes_slip`: on day 125 the player, not 山口さん, explained the rubbish days → the slip now recalls the Green Heights notice (day 118: 当日の朝八時までに); canon line updated.
+Set `review: ai-checked`.
