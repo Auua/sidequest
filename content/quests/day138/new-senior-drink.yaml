@@ -1,0 +1,379 @@
+# Day 138, 夜, 居酒屋「まるや」 (station away slot `away: izakaya`; Fri 16 April 2027; all profiles; story ruling 6; C).
+#   A Friday drink with 高橋さん, 鈴木さん and 藤井さん (she leaves early for tomorrow's flea market). 高橋さん on why he
+#   moved from 大阪, and his first senior's rule: 「必ずテストを書け。なぜなら、未来の自分は他人だからだ」 (target
+#   g-nazenara); いくら説明を書いたって (高橋さん) and 今さら後悔したって (鈴木さん) (target g-tatte). Kansai flavour.
+# Canon before today: day 106/116 (高橋さん, ~35, male, from the 大阪支社, eight years of servers, his wife's family lives
+#   in this town, came at his own request), day 123/124 (tall; ほんまに; the hanami welcome), day 115/124 (鈴木さん goes red
+#   after one beer; 藤井さん hardly drinks: orange juice), day 128 (藤井さん's push to main; 高橋さん protected it), day 129
+#   (藤井さん writes the tests for the booking-figures program; she now asks when stuck), day138-shinkansen-booking
+#   (booked 1–3 May at 七時; left for まるや at 七時半), news 139 (中央公園 flea market Sat–Sun).
+# Flow: open → t_hi → order (typed drink to the staff) → toast → s_ask → t_why → t_rule (なぜなら) → f_ask → explain
+#   (choice, both fine) → t_tatte (たって) → s_regret (たって) → f_memo → t_gw → gw_in (typed: 実家に帰ります…) → gw_tell
+#   → t_gw2 (f-m: いくら準備したって、緊張はする) → f_leave → leave (choice; etiquette: pressing her to stay → leave_again)
+#   → f_go → t_pay → pay (choice, both fine) → close → done.
+# Speech: 高橋さん polite with Kansai (ほんま, へん, やし, ほな, はる, わ); 鈴木さん and 藤井さん polite; the player polite to
+#   all three (no first person in her typed or chosen lines). Staff 接客敬語.
+# Etiquette point: when someone says they need to leave early, pressing them to stay (もう一杯だけ) puts them on the spot,
+#   most of all a new junior; see them off with a kind word (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 138 new senior drink"): see the canon line.
+id: day138-new-senior-drink
+title: 夜・まるやで高橋さんと
+review: unreviewed
+start: open
+readings:
+  八時: はちじ
+  九時: くじ
+  十時: じゅうじ
+  奥: おく
+  一杯: いっぱい
+  未来: みらい
+  他人: たにん
+  半年: はんとし
+  手帳: てちょう
+  一日: ついたち
+  三日: みっか
+  実家: じっか
+  妻: つま
+  去年: きょねん
+  今さら: いまさら
+  ほんま: ほんま
+  言うて: { reading: いうて, base: 言う }
+  生: { reading: なま, pos: noun }
+  お先に: おさきに
+  日本酒: にほんしゅ
+  一から: いちから
+  フリーマーケット: ふりーまーけっと
+senses:
+  ほんま: { id: 2001000 }              # 本真: "truth; reality" (Kansai ほんま = 本当)
+  一杯: { id: 1165670, sense: 2 }      # 軽く一杯: "one drink (of alcohol)"
+  生: { id: 1378450, sense: 7, pos: noun }   # 生ビール／生で: "draught beer"
+  失礼: { id: 1320230, sense: 3 }      # お先に失礼します: "to leave"
+  他人: { id: 1581400, sense: 3 }      # 未来の自分は他人: "outsider; stranger"
+nodes:
+  open:
+    type: line
+    text: 八時少し前、まるや。店員さんに案内されて奥の席へ行くと、高橋さんと鈴木さん、藤井さんが、もう座っていた。
+    source: authored
+    hints:
+      ja: 八時の少し前に、まるやに着きました。店の人と一緒に、店のいちばん中の席に行くと、三人がもう座っていました。
+      note: 「案内する」＝場所を教えながら、一緒に行く。「奥」＝入り口から遠い、中のほう。
+      en: A little before eight, at Maruya. The staff showed me to a table at the back, where Takahashi-san, Suzuki-san and Fujii-san were already sitting.
+    teach: { words: [案内, 奥] }
+    next: t_hi
+
+  t_hi:
+    type: line
+    speaker: takahashi
+    text: '{player}さん、お疲れさん。こっち、こっち。今週も、ようがんばりましたね。今日は、軽く一杯だけ。'
+    source: authored
+    hints:
+      ja: 高橋さんが、あなたを席に呼んでいます。今週もよく働いたので、少しだけ飲もうと言っています。
+      note: 「お疲れさん」＝「お疲れさま」の親しい言い方。「よう」＝関西の言い方で「よく」。「軽く一杯」＝たくさんではなく、少しだけ飲む。
+      en: Good work this week, over here. You worked hard again this week. Just a quick drink today.
+    teach: { words: [一杯] }
+    next: order
+
+  # Any drink, ordered politely, goes on (the scene doesn't care which). Grids: drink × ending, as day61-nomikai.
+  order:
+    type: input
+    speaker: izakaya-staff
+    text: いらっしゃいませ。お飲み物は、何になさいますか。
+    source: authored
+    hints:
+      ja: 店員さんが、何を飲むか聞いています。「生ビールをお願いします」や「ウーロン茶をお願いします」と答えましょう。
+      note: 「何になさいますか」＝「何にしますか」のていねいな言い方。「生」＝生ビール。
+      en: Good evening. What would you like to drink?
+    accept:
+      - prefix: [生, 生ビール, ビール, ウーロン茶, オレンジジュース, レモンサワー, ハイボール, お茶, 日本酒, とりあえず生, とりあえずビール, 私も生, 私もビール, 私はウーロン茶]
+        core: [で, でお願いします, をお願いします, お願いします, をください, ください, にします, を一つ, を一つお願いします, を一つください, 一つ, 一つお願いします, がいいです]
+      - 生ビール
+      - ビール
+      - ウーロン茶
+      - オレンジジュース
+      - レモンサワー
+      - ハイボール
+      - とりあえず生
+      - とりあえずビール
+      - prefix: ['', 私も]
+        core: [同じもので, 同じものをお願いします, 同じのをお願いします, 同じのでお願いします]
+    next: toast
+
+  toast:
+    type: line
+    speaker: takahashi
+    text: 飲み物、来ましたね。ほな、乾杯しましょか。一週間、お疲れさんでした。乾杯！
+    source: authored
+    hints:
+      ja: 飲み物が来ました。高橋さんが、一週間の仕事が終わったので、みんなで乾杯しようと言っています。
+      note: 「ほな」＝関西の言い方で「では」「それじゃ」。「乾杯」＝お祝いなどで、みんなでグラスを上げて飲むこと。
+      en: Here come the drinks. Right then, shall we have a toast? Well done this week, everyone. Cheers!
+    teach: { words: [乾杯] }
+    next: s_ask
+
+  s_ask:
+    type: line
+    speaker: suzuki
+    text: 高橋さん、前から聞きたかったんですけど……。どうして大阪から、こっちに来ようと思ったんですか？
+    source: authored
+    hints:
+      ja: 鈴木さんが、高橋さんに、大阪から来た理由を聞いています。
+      note: 「前から」＝ずっと前から。「来ようと思う」＝来るつもりになる（意向形＋と思う）。
+      en: Takahashi-san, I've been wanting to ask for a while... What made you decide to come here from Osaka?
+    next: t_why
+
+  t_why:
+    type: line
+    speaker: takahashi
+    text: 一つは、妻の実家がこっちやからです。妻の両親も年をとってきたし、近くにおったほうが安心やろって。もう一つは……正直に言うと、新しい所で、一から仕事してみたかったんですわ。
+    source: authored
+    hints:
+      ja: 理由は二つです。奥さんの家族がこの町にいて、近くに住むほうが安心です。それに、新しい場所で、はじめから仕事をしてみたかったそうです。
+      note: 「〜やから」＝関西の言い方で「〜だから」。「おった」＝関西の言い方で「いた」。「一から」＝はじめから、全部新しく。
+      en: One reason is that my wife's family is here. Her parents are getting on, and we thought it'd be reassuring to live nearby. The other... to be honest, I wanted to try working somewhere new, from scratch.
+    teach: { words: [妻, 正直, 一から] }
+    next: t_rule
+
+  t_rule:
+    type: line
+    speaker: takahashi
+    text: 大阪で最初についた先輩が、いつも言うてはったことがあるんです。「必ずテストを書け。なぜなら、未来の自分は他人だからだ」って。
+    source: authored
+    hints:
+      ja: 高橋さんの最初の先輩は、いつも「テストは必ず書きなさい。理由は、未来の自分は、知らない人と同じだから」と言っていました。
+      note: 「なぜなら、〜からだ」＝先に言いたいことを言って、あとで理由を言う、少しかたい言い方。「他人」＝自分ではない人、知らない人。「言うてはった」＝関西の言い方で「言っていらっしゃった」。
+      en: "The first senior I worked under in Osaka always used to say this: \"Always write tests. Because your future self is a stranger.\""
+    teach: { words: [未来, 他人, 必ず], grammar: [g-nazenara] }
+    next: f_ask
+
+  f_ask:
+    type: line
+    speaker: fujii
+    text: 未来の自分が、他人……ですか？ {player}さん、どういう意味なんでしょう。
+    source: authored
+    hints:
+      ja: 藤井さんは、先輩の言葉の意味がよくわかりません。あなたに聞いています。
+      note: 「どういう意味」＝どんなことを言いたいのか。「〜でしょう」＝ここでは、やわらかく質問する言い方。
+      en: Your future self is... a stranger? What does that mean, do you think?
+    next: explain
+
+  # Both fine (no slip).
+  explain:
+    type: choice
+    source: authored
+    hints:
+      ja: 藤井さんに、意味を説明しましょう。どちらでも大丈夫です。
+      note: 「半年たつ」＝六か月が過ぎる。「考え」＝思っていること。
+      en: Explain it to Fujii-san.
+    options:
+      - text: 半年たつと、自分で書いたコードでも、何をしたかったか忘れてしまう、ということですよ。
+        en: After six months you forget what you were trying to do, even in code you wrote yourself.
+        next: t_tatte
+      - text: 未来の自分は、今の自分の考えを知らない。だから、他人と同じ、ということだと思います。
+        en: Your future self won't know what you're thinking now. So it's the same as being someone else, I think.
+        next: t_tatte
+
+  t_tatte:
+    type: line
+    speaker: takahashi
+    text: そうそう、そういうことです。コードにいくら説明を書いたって、半年たったら、だれもちゃんと読まへん。でも、テストがあったら、何が正しいか、すぐわかるんです。
+    source: authored
+    hints:
+      ja: 高橋さんは、そのとおりだと言っています。説明をたくさん書いても、あとで読む人は少ないです。テストがあれば、正しいかどうか、すぐにわかります。
+      note: 「いくら〜たって」＝「いくら〜ても」の話し言葉（説明したって＝説明しても）。「読まへん」＝関西の言い方で「読まない」。
+      en: Exactly, that's it. However much explanation you write in the code, six months on nobody really reads it. But with tests, you can tell straight away what's right.
+    teach: { words: [説明, 正しい], grammar: [g-tatte] }
+    next: s_regret
+
+  s_regret:
+    type: line
+    speaker: suzuki
+    text: 去年の僕に、聞かせたいです……。テストを書かないで出したコード、まだいくつもあるんですよ。今さら後悔したって、遅いんですけど。
+    source: authored
+    hints:
+      ja: 鈴木さんは、去年の自分にこの話を聞かせたいと思っています。テストのないコードを、たくさん出してしまいました。後悔しても、もう遅いです。
+      note: 「今さら」＝もう遅くなった今になって。「〜たって」＝〜ても（後悔したって＝後悔しても）。「後悔」＝してしまったことを、あとで残念に思うこと。
+      en: I wish I could tell last year's me... There's still loads of code I shipped without tests. Not that regretting it now does any good.
+    teach: { words: [後悔], grammar: [g-tatte] }
+    next: f_memo
+
+  f_memo:
+    type: line
+    speaker: fujii
+    text: 私、今書いているテスト、もっとがんばります。……あの、今の言葉、メモしてもいいですか。
+    source: authored
+    hints:
+      ja: 藤井さんは、今書いているテストを、もっとがんばると言っています。そして、高橋さんの言葉を書いておきたいそうです。
+      note: 「メモする」＝忘れないように、短く書いておく。「〜てもいいですか」＝してもいいか、聞く言い方。
+      en: I'll work even harder on the tests I'm writing now. ...Um, may I write down what you just said?
+    teach: { words: [メモ] }
+    next: t_gw
+
+  t_gw:
+    type: line
+    speaker: takahashi
+    text: ほんま、まじめやなあ。どうぞ、どうぞ。……ところで{player}さん、ゴールデンウィークは、どこか行かはるんですか？
+    source: authored
+    hints:
+      ja: 高橋さんは、藤井さんはまじめだと笑っています。それから、あなたに、休みの予定を聞いています。
+      note: 「ほんま」＝関西の言い方で「本当」。「行かはる」＝関西の言い方で「行かれる」（軽い尊敬）。「ところで」＝話を変える時の言葉。
+      en: You really are conscientious. Go ahead. ...By the way, are you going anywhere for Golden Week?
+    teach: { words: [ほんま] }
+    next: gw_in
+
+  # Going home in any polite form; dates and the train are optional extras.
+  gw_in:
+    type: input
+    text: 高橋さんに、ゴールデンウィークの予定を答えよう。
+    source: authored
+    hints:
+      ja: 五月一日から三日まで、実家に帰ります。「実家に帰ります」と答えましょう。
+      note: 「実家」＝親の家、自分が育った家。「帰省する」＝実家に帰る。
+      en: Tell Takahashi-san your Golden Week plans.
+    accept:
+      - prefix: ['', はい、, 一日から三日まで、, 五月一日から三日まで、, はい、一日から三日まで、, 三日間、]
+        core: [実家に帰ります, 実家に帰る予定です, 実家に帰ることにしました, 実家へ帰ります, 帰省します, 帰省する予定です, 実家です, 実家に行きます, 実家に帰ろうと思っています, 家族の所に帰ります, 親の家に帰ります, 実家でゆっくりします]
+      - prefix: [新幹線で, はい、新幹線で, 一日から新幹線で]
+        core: [実家に帰ります, 実家に帰る予定です, 実家へ帰ります, 帰省します, 実家に行きます]
+    next: gw_tell
+
+  gw_tell:
+    type: line
+    text: 「一日から三日まで、実家です。さっき、新幹線も取れました」と話した。
+    source: authored
+    hints:
+      ja: 休みの間、実家に帰ることと、もう新幹線の切符を取ったことを話しました。
+      note: 「さっき」＝少し前。「取れる」＝ここでは、予約ができる。
+      en: "\"I'm at my parents' from the 1st to the 3rd. I got my train tickets just now,\" I told him."
+    variants:
+      - when: { player: female, partner: male }
+        text: 「一日から三日まで、実家です。……実は、彼も一緒に行って、両親に会うんです」と、つい話してしまった。
+        hints:
+          ja: 休みの間、実家に帰ります。そして、恋人も一緒に行って、あなたの両親に会うことを、話してしまいました。
+          note: 「実は」＝本当のことを言うと。「つい」＝そのつもりはなかったのに。
+          en: "\"I'm at my parents' from the 1st to the 3rd. ...Actually, my boyfriend's coming too, to meet my parents,\" I let slip."
+    next: t_gw2
+
+  t_gw2:
+    type: line
+    speaker: takahashi
+    text: ええなあ。この時期に取れたんは、ラッキーですよ。僕は、妻の実家がこっちやから、どこも行かへんのです。家で、ゆっくりします。
+    source: authored
+    hints:
+      ja: 高橋さんは、切符が取れてよかったと言っています。高橋さんの奥さんの家族はこの町にいるので、どこにも行かないで、家で休むそうです。
+      note: 「ええなあ」＝関西の言い方で「いいなあ」。「行かへん」＝関西の言い方で「行かない」。「ゆっくりする」＝急がないで、休む。
+      en: Nice. You were lucky to get seats at this time of year. My wife's family is here, so I'm not going anywhere. I'll just take it easy at home.
+    variants:
+      - when: { player: female, partner: male }
+        text: それは、緊張しますねえ。僕も、初めて妻の実家に行った時は、お茶をこぼしましたわ。いくら準備したって、緊張はするもんです。でも、大丈夫。笑ってたら、なんとかなります。
+        hints:
+          ja: 高橋さんも、初めて奥さんの家族に会った時は、とても緊張して、お茶をこぼしたそうです。準備をしても緊張しますが、笑っていれば大丈夫だと言っています。
+          note: 「いくら〜たって」＝「いくら〜ても」の話し言葉。「〜もんです」＝ふつう、そういうものだ。「なんとかなる」＝問題があっても、うまくいく。
+          en: That's nerve-racking, eh. The first time I went to my wife's parents' place, I spilt my tea. However much you prepare, you get nervous. But it'll be fine. Keep smiling and it'll work out.
+    next: f_leave
+
+  f_leave:
+    type: line
+    speaker: fujii
+    text: すみません、私、そろそろ……。明日の朝、中央公園のフリーマーケットに行きたいんです。部屋に、まだ物が少なくて。
+    source: authored
+    hints:
+      ja: 九時です。藤井さんは、もう帰りたいそうです。明日の朝、公園で、安く使える物を探したいと言っています。
+      note: 「フリーマーケット」＝使った物などを、安く売り買いする市。「そろそろ」＝もうすぐ、その時間になる様子。
+      en: Sorry, I'd better get going... I want to go to the flea market in Central Park tomorrow morning. My flat's still pretty bare.
+    teach: { words: [フリーマーケット] }
+    next: leave
+
+  # Option 3 is the etiquette slip (pressing her to stay) → leave_again offers the other two.
+  leave:
+    type: choice
+    text: 時計を見ると、九時だった。
+    source: authored
+    hints:
+      ja: 藤井さんが帰ると言っています。何と言いましょうか。
+      note: 「気をつけて」＝事故などがないように、注意して。「見つかる」＝探していた物が出てくる。
+      en: I looked at the clock. Nine o'clock.
+    options:
+      - text: いいですね。いい物が見つかるといいですね。気をつけて帰ってください。
+        en: Sounds good. I hope you find some nice things. Get home safely.
+        next: f_go
+      - text: フリーマーケット、楽しそうですね。また月曜日に、話を聞かせてください。
+        en: The flea market sounds fun. Tell me all about it on Monday.
+        next: f_go
+      - text: えー、まだ九時ですよ。もう一杯だけ、いいじゃないですか。
+        en: Aw, it's only nine. Just one more, why not?
+        next: leave_again
+        etiquette:
+          ja: 帰ると言った人を「もう一杯だけ」と引き止めると、相手は断りにくくなります。特に、新しく入った後輩は、先輩に「いいえ」と言いにくいものです。気持ちよく送り出すほうが、喜ばれることが多いです。
+          en: Pressing someone who has said they're leaving to have one more makes it hard for them to say no, especially a new junior with a senior. Seeing them off with a kind word usually goes down better.
+
+  leave_again:
+    type: choice
+    text: 藤井さんが、困ったように笑った。引き止めないで、送り出そう。
+    source: authored
+    hints:
+      ja: 藤井さんは、断りにくそうです。気持ちよく帰ってもらいましょう。
+      note: 「引き止める」＝帰ろうとする人を、帰らないようにする。「送り出す」＝出かける人を、気持ちよく行かせる。
+      en: Fujii-san gave an awkward smile. I won't hold her back; I'll see her off.
+    teach: { words: [引き止める] }
+    options:
+      - text: いいですね。いい物が見つかるといいですね。気をつけて帰ってください。
+        en: Sounds good. I hope you find some nice things. Get home safely.
+        next: f_go
+      - text: フリーマーケット、楽しそうですね。また月曜日に、話を聞かせてください。
+        en: The flea market sounds fun. Tell me all about it on Monday.
+        next: f_go
+
+  f_go:
+    type: line
+    speaker: fujii
+    text: ありがとうございます。今日は、本当に楽しかったです。お先に失礼します。
+    source: authored
+    hints:
+      ja: 藤井さんは、楽しかったとお礼を言って、先に帰ります。
+      note: 「お先に失礼します」＝ほかの人より先に帰る時の、ていねいなあいさつ。
+      en: Thank you. I really enjoyed tonight. I'll head off first, then.
+    teach: { words: [失礼] }
+    next: t_pay
+
+  t_pay:
+    type: line
+    speaker: takahashi
+    text: 十時か。ほな、僕らもそろそろ帰りましょか。今日は、僕に出させてください。こっちに来てから、まだ先輩らしいこと、何もしてへんし。
+    source: authored
+    hints:
+      ja: 十時になりました。高橋さんが、今日のお金は自分が払うと言っています。先輩として、まだ何もしていないからだそうです。
+      note: 「出させてください」＝ここでは、お金を払わせてください。「〜らしい」＝いかにも〜という様子。「してへん」＝関西の言い方で「していない」。
+      en: Ten o'clock, eh. Right, shall we call it a night too? Let me get this tonight. I've not done anything very senior-like since I got here.
+    teach: { words: [先輩] }
+    next: pay
+
+  # Both fine (no slip): accepting a senior's treat graciously.
+  pay:
+    type: choice
+    source: authored
+    hints:
+      ja: 高橋さんにお礼を言いましょう。どちらでも大丈夫です。
+      note: 「ごちそうになる」＝人にお金を払ってもらって、食べたり飲んだりする。「お言葉に甘える」＝相手の親切を、そのまま受ける。
+      en: Thank Takahashi-san.
+    options:
+      - text: ありがとうございます。ごちそうになります。
+        en: Thank you very much. That's very kind of you.
+        next: close
+      - text: すみません。では、お言葉に甘えて。ごちそうさまです。
+        en: Thank you. In that case, I'll gladly accept. Thanks for the treat.
+        next: close
+
+  close:
+    type: line
+    text: 外に出ると、夜の風が気持ちいい。駅に向かいながら、高橋さんの先輩の言葉を思い出した。未来の自分は、他人。……月曜日、テストを一つ増やそう。
+    source: authored
+    hints:
+      ja: 店の外は、風が気持ちよかったです。駅に行く時、高橋さんの話を思い出しました。月曜日に、テストを一つ多く書くつもりです。
+      note: 「向かう」＝その方へ行く。「増やす」＝数を多くする。
+      en: Outside, the night breeze felt lovely. Walking to the station, I thought back to Takahashi-san's senior's words. Your future self is a stranger. ...On Monday, I'll add one more test.
+    teach: { words: [増やす] }
+    next: done
+
+  done:
+    type: end
