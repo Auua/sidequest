@@ -13,3 +13,8 @@ No Gemini in Build 18: the controller does the language review and records it wi
 - Typed: greet_q (おはようございます／よろしくお願いします／お待ちしていました／ようこそ…; はじめまして → branch taka_hajime: they met on screen), floor_q (三階です／上の階です／三〇五号室です, digits too).
 - Probe (real JMdict): 50 answers, 0 mismatches after fixes. Added from the probe: こちらこそ、／これから／はい、 prefixes; 三〇五号室 forms (readings 三〇五: さんまるご so the kana works); 一つ上です. Rejected as intended: はい, こんにちは, 二階です, 四階です.
 - My choices: the 入社式 is only 藤井さん (高橋さん is a transfer, welcomed at the ceremony by 部長); the senior she quotes is unnamed 先輩 (田中先輩 in canon terms; kept general so it fits every past).
+
+## Claude review (2026-12-25)
+
+- `surprise`: 206 was not 「ずっと」 empty (石井くん left on 21 Mar) → 「石井くんが引っ越してから空いていた」.
+Set `review: ai-checked`.

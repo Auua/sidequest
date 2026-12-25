@@ -12,3 +12,7 @@ No Gemini in Build 18: the controller does the language review and records it wi
 - Etiquette: explain option 3 (laughing: 本気にしたの？) → explain_slip → explain_again.
 - No typed node (D C). Chat posts are style: document lines. Sources: authored; note examples are Tatoeba.
 - My choices: 鈴木さん has never bought a lottery ticket (new canon); 中村さん's "jokes only in the morning" aside; 藤井さん's joke.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

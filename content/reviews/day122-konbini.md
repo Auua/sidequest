@@ -12,3 +12,7 @@ No Gemini in Build 18: the controller does the language review and records it wi
 - Typed: split_q (別々にお願いします and variants; a bare お願いします → branch together → she asks to split), point_q (持っていません／ないです／大丈夫です; 作れますか → branch clerk_app: the point card is an app now). She has no point card for this shop (day 1, day 4).
 - Probe (real JMdict, scratch script, not committed): 58 answers, 0 mismatches after fixes. Added from the probe: 会計は／お会計は prefixes, 別々にお願いしたいんですが, bare 別々で／別々に, 持っていないんです, trailing 〜、すみません. Rejected as intended: はい, 一緒にお願いします, 別々 alone, 持っています, いいです (ambiguous).
 - Prices are my choice (198 + 158 + 128 = 484 yen, tax included). The price-change notice (some prices change from 1 April) is my plausible addition.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.
