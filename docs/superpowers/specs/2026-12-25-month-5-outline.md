@@ -17,7 +17,7 @@ By day 140 every N5–N3 point in Anna's vault has a quest (the grammar coverage
 Same as Months 1–4. News stays fictional. Reinforcement is never a drill dropped into a scene: if a point doesn't fit the scene, it moves to another day. Romance stays `f-m`; the other profiles get the same family visit without the partner.
 
 ## Arcs
-- **Golden Week at home (days 152–155):** she goes home Sat 1 – Mon 3 May (booked on day 138). **f-m:** ハルト comes on Sun 2 May for lunch and stays the afternoon (母 asked, day 137; his nerves, day 140): the 手土産, his keigo with 父 (who speaks polite to everyone, canon), おばあちゃん's questions, 父 and ハルト's quiet talk on the 縁側. Other profiles: the family day with おばあちゃん and 陽太くん.
+- **Golden Week at home (days 152–155):** she goes home Sat 1 – Mon 3 May (booked on day 138). **f-m:** ハルト travels with her both ways (side-by-side seats, canon day 140) and stays at the 実家; the meeting is on the evening of Sat 1 May (母 asked, day 137; his nerves, day 140): the 手土産, his keigo with 父 (who speaks polite to everyone, canon), おばあちゃん's questions, 父 and ハルト's quiet talk on the 縁側. Other profiles: the family day with おばあちゃん and 陽太くん.
 - **こどもの日 (day 157):** back in town; 柏餅 at 佐藤さん's; 蓮くん (canon day 84) and the 鯉のぼり.
 - **Work:** 大川商事's extra work is decided (day 141: a waiting-list feature for cancellations, キャンセル待ち), designed with 松田さん (days 142, 161, 169), demoed late May (day 172). 藤井さん: her first code review of the player's code (day 144), her 研修 presentation (day 165). 鈴木さん: the cloud exam in June; a study group (day 143), a mock exam (day 166).
 - **Neighbours:** 藤井さん's bed and desk (day 141), 佐藤さん, 山口さん's library job (canon day 114).
@@ -48,8 +48,8 @@ Types: **C** choices, **T** typed, **D** document, **P** phone/LINE, **B** body 
 | 150 | Wed 28 Apr | あすは昭和の日 | `day150-before-holiday` office 夕方: tidying before the holiday, 藤井さん's first week alone ahead (C) · `day150-haruto-call` home 夜 (f-m): ハルト rehearses his greeting (P) · `day150-miwa` home 夜 (others): 美和さん's news (C) | V(た形)まま・Nのまま · 普通形＋よね · N＋はもちろん |
 | 151 | Thu 29 Apr | 昭和の日、行楽日和 (good news) | `day151-packing` home 昼: packing, the bike locked up, the plants to 佐藤さん (C) · `day151-sento` sento 夕方 (C) | V(辞書形)＋必要がある／必要はない · V(ない-muoto)＋うちに · Nが必要だ・Nが要る |
 | 152 | Fri 30 Apr | 帰省ラッシュ始まる | `day152-office-gw` office 夕方: the last day before the break (C) · `day152-konbini` konbini 夜: snacks for tomorrow's train (C T) | 普通形＋んですが、～ · V(辞書形／た)／Nの＋ついでに · つい＋V(て)しまう |
-| 153 | Sat 1 May | 新幹線、乗車率百二十% | `day153-train-home` station *(away: shinkansen)* 朝 (D T) · `day153-jikka-evening` away `jikka` 夜: home, おばあちゃん, 陽太くん's school (C) | N（通過点）を＋移動動詞 · N（ajankohta）＋ごろ · …ている（elämänhistoria） |
-| 154 | Sun 2 May | 各地で晴れ | `day154-haruto-visit` away `jikka` 昼 (f-m): ハルト meets her parents (C T) · `day154-family-day` away `jikka` 昼 (others): the family picnic by the river (C T) · `day154-engawa` away `jikka` 夕方: 父's quiet talk (f-m with ハルト, others with 父 alone) (C) | お／ご＋V(ます-vartalo)＋ください · ご＋漢語 · Vて＋くださいませんか |
+| 153 | Sat 1 May | 新幹線、乗車率百二十% | `day153-train-home` station *(away: shinkansen)* 朝 (D T) · `day153-jikka-evening` away `jikka` 夜: home; f-m: ハルト meets her parents and おばあちゃん over dinner (C T) | N（通過点）を＋移動動詞 · N（ajankohta）＋ごろ · …ている（elämänhistoria） |
+| 154 | Sun 2 May | 各地で晴れ | `day154-haruto-visit` away `jikka` 昼 (f-m): the river walk with ハルト and 陽太くん (C T) · `day154-family-day` away `jikka` 昼 (others): the family picnic by the river (C T) · `day154-engawa` away `jikka` 夕方: 父's quiet talk (f-m with ハルト, others with 父 alone) (C) | お／ご＋V(ます-vartalo)＋ください · ご＋漢語 · Vて＋くださいませんか |
 
 ### Week 23 — 3–9 May: こどもの日 and 母の日
 
