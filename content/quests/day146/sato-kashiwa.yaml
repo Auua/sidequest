@@ -1,0 +1,282 @@
+# Day 146, 夕方 at グリーンハイツ (Saturday 24 April 2027; all profiles; C). Story ruling 7: on the third-floor corridor the
+#   player meets 佐藤さん back from shopping, a packet of 柏の葉 in her bag. She plans 柏餅 for こどもの日 (Wed 5 May) and
+#   will make them with 蓮くん (中島さん's son in 304); she invites the player for the 5th (the player is back in town from
+#   the night of the 3rd and rests on the 4th–5th, canon day 137). Target Nから作られます: the もち from 上新粉, 上新粉 from
+#   rice, the あんこ from 小豆. The leaf is not eaten (for the scent; the oak keeps its old leaves until the new buds come:
+#   a wish that the family line goes on). The slip: suggesting she just buy them at a 和菓子屋 (it's easier).
+# Canon before today: day 49/66/84 (中島さん and 蓮くん in 304; 蓮くん calls the player お姉ちゃん／お兄ちゃん; 中島さん
+#   promised a small こいのぼり on the balcony in May; 子どもの日 used to be the boys' festival, now every child's day), day 95
+#   (佐藤さん's ひな祭り dinner with 中島さん and 蓮くん), day 139 (佐藤さん's rain cover), day146-town-tour (藤井さん pushed
+#   her new bicycle home from the 商店街), day 137 (home 1–3 May, in town 4–5 May).
+# Flow: open → s_hello → bag (the leaves) → ask (choice, both fine) → s_kashiwa → react (choice; etiquette: "buying is
+#   easier" → react_slip → react_again) → s_made (から作られる ×2) → s_anko (から作られる) → leaf_q (choice, both fine) →
+#   s_leaf → s_meaning → s_invite → reply (choice, both fine) → s_bring | s_help → close → done.
+# Grammar: g-kara-tsukurareru (bring-back target; day17-bakery teaches it now, for bread from wheat): s_made (柏餅のおもち
+#   は、上新粉から作られるの; 上新粉は、お米から作られた粉), s_anko (あんこは、小豆から作られるでしょう) — all-profile lines
+#   on every path.
+# Speech: 佐藤さん polite and warm with friendly endings (〜のよ, 〜わね, 〜でしょう); the player polite to her.
+# Etiquette point: when someone tells you about something they are looking forward to making, suggesting the easier
+#   shop-bought option can sound as if you are brushing their plan aside (hedged).
+# New canon: 佐藤さん makes 柏餅 with 蓮くん on the morning of Wed 5 May (十時, her flat); tea and 柏餅 at three that day with
+#   中島さん and 蓮くん; the player is invited (helps in the morning | brings something; not tracked). She bought 二十枚 of
+#   柏の葉 at the supermarket and will cook the あんこ herself this year. 中島さん's こいのぼり goes up in May.
+# Reads: none. Flags set: none.
+id: day146-sato-kashiwa
+title: 夕方・佐藤さんの柏餅
+review: unreviewed
+start: open
+readings:
+  柏餅: かしわもち
+  柏の葉: かしわのは
+  柏: かしわ
+  上新粉: じょうしんこ
+  小豆: あずき
+  五月五日: ごがついつか
+  五日: いつか
+  三日: みっか
+  四日: よっか
+  蓮くん: れんくん
+  中島: なかじま
+  藤井: ふじい
+  二十枚: にじゅうまい
+  十時: じゅうじ
+  三時: さんじ
+  和菓子屋: わがしや
+  葉: は
+  芽: め
+  こどもの日: こどものひ
+  こいのぼり: こいのぼり
+  作れる: { reading: つくれる, base: 作る }
+  縁起: えんぎ
+  米: こめ
+senses:
+  粉: { id: 1504770, sense: 1 }       # お米から作られた粉: "flour"
+  縁起: { id: 1177540, sense: 1 }     # 縁起がいい: "omen, sign of luck"
+  うつる: { id: 1158210, sense: 4 }   # 香りがおもちにうつる: "to be permeated (by a scent)"
+  葉っぱ: { id: 1611230, sense: 1 }
+  こどもの日: 1307860
+  米: { id: 1508750, sense: 1 }       # お米: "rice"
+  助かる: { id: 1344380, sense: 3 }   # 助かるわ: "to be helped"
+  こいのぼり: 1592910
+nodes:
+  open:
+    type: line
+    text: 夕方の五時すぎ。一階の郵便受けを見に行って、戻ってくると、三階の廊下で、買い物袋をさげた佐藤さんに会った。
+    source: authored
+    hints:
+      ja: アパートの三階の廊下で、買い物から帰ってきた佐藤さんに会いました。
+      note: 「廊下」＝部屋と部屋の間の、細い通り道。「さげる」＝手に持って、下に下ろす。
+      en: A little after five in the evening. I went down to check my letterbox on the ground floor, and on my way back I meet Sato-san in the third-floor corridor, carrying a shopping bag.
+    teach: { words: [廊下] }
+    next: s_hello
+
+  s_hello:
+    type: line
+    speaker: sato
+    text: あら、{player}さん。お昼に、窓から見えたわよ。藤井さんが、新しい自転車を押して帰ってくるところ。うれしそうだったわね。
+    source: authored
+    hints:
+      ja: 佐藤さんは、藤井さんが新しい自転車を押して帰ってくるのを、窓から見ていました。
+      note: 「〜ところ」＝ちょうど〜している時。「押す」＝前に動かすように、力を入れる。
+      en: Oh, hello. I saw you from my window at lunchtime — Fujii-san wheeling her new bicycle home. She looked so happy.
+    teach: { words: [窓] }
+    next: bag
+
+  bag:
+    type: line
+    text: 佐藤さんの袋から、大きな緑の葉っぱが入った袋が見えている。ラベルには「柏の葉　二十枚」と書いてある。
+    source: authored
+    hints:
+      ja: 袋の中に、葉っぱがたくさん入った袋があります。「柏」という木の葉っぱです。
+      note: 「葉っぱ」＝木や草の葉。「ラベル」＝物にはってある、名前などを書いた紙。
+      en: Sticking out of Sato-san's bag is a packet of big green leaves. The label says "Kashiwa leaves, 20".
+    teach: { words: [葉っぱ] }
+    next: ask
+
+  ask:
+    type: choice
+    text: 葉っぱを、何に使うんだろう。
+    source: authored
+    hints:
+      ja: 佐藤さんに、葉っぱのことを聞いてみましょう。どちらを選んでもいいです。
+      note: 「〜んだろう」＝わからなくて、自分に聞くような言い方。
+      en: What would she use leaves for?
+    options:
+      - { text: その葉っぱ、何に使うんですか？, en: "What are those leaves for?", next: s_kashiwa }
+      - { text: 「柏の葉」……もしかして、柏餅ですか？, en: "\"Kashiwa leaves\"... are you by any chance making kashiwa-mochi?", next: s_kashiwa }
+
+  s_kashiwa:
+    type: line
+    speaker: sato
+    text: そう、柏餅よ。五月五日は、こどもの日でしょう。今年は、蓮くんと一緒に作ろうと思って。中島さんも、五月になったら、ベランダに小さいこいのぼりを出すんですって。
+    source: authored
+    hints:
+      ja: 佐藤さんは、こどもの日に、蓮くんと柏餅を作ります。中島さんは、五月にこいのぼりを出します。
+      note: 「柏餅」＝柏の葉で包んだ、あんこの入ったおもち。こどもの日に食べる。「こいのぼり」＝こどもの日にかざる、魚の形ののぼり。
+      en: That's right, kashiwa-mochi. The fifth of May is Children's Day, isn't it. This year I thought I'd make them with Ren-kun. And Nakajima-san says she'll put a little carp streamer out on the balcony once it's May.
+    teach: { words: [柏餅, こどもの日, こいのぼり] }
+    next: react
+
+  # The slip: suggesting she just buy them. react_again offers the other two.
+  react:
+    type: choice
+    text: 佐藤さんは、とても楽しそうだ。
+    source: authored
+    hints:
+      ja: 佐藤さんの計画を、聞いてあげましょう。
+      note: 「楽しそう」＝見ると、楽しい気持ちがわかる。
+      en: Sato-san looks really happy about it.
+    options:
+      - { text: いいですね！ 蓮くん、きっと喜びますね。, en: "How lovely! I'm sure Ren-kun will be thrilled.", next: s_made }
+      - { text: 柏餅って、家でも作れるんですか？, en: "You can make kashiwa-mochi at home?", next: s_made }
+      - text: 柏餅なら、和菓子屋さんで買ったほうが楽じゃないですか？
+        en: "Wouldn't it be easier to just buy kashiwa-mochi at a sweet shop?"
+        next: react_slip
+        etiquette:
+          ja: 楽しみにしている計画の話を聞いた時、「買ったほうが楽」と言うと、その計画を軽く見ているように聞こえることがあります。まず、その人の楽しみを一緒に喜ぶほうが、ふつうは気持ちよく伝わります。
+          en: When someone tells you about a plan they are looking forward to, saying "it'd be easier to buy them" can sound as if you are brushing the plan aside. Sharing their enthusiasm first usually goes down better.
+
+  react_slip:
+    type: line
+    speaker: sato
+    text: ……そうねえ。買ったほうが、早いわね。でも、蓮くんと一緒に、手で丸めたりするのが、楽しみだったんだけど……。
+    source: authored
+    hints:
+      ja: 佐藤さんは、少しさびしそうです。蓮くんと一緒に作ることを、楽しみにしていました。
+      note: 「丸める」＝手で、丸い形にする。「〜たりする」＝いくつかあることの、一つを言う言い方。
+      en: ...I suppose so. Buying them would be quicker. Only, I was looking forward to rolling them by hand with Ren-kun...
+    teach: { words: [丸める] }
+    next: react_again
+
+  react_again:
+    type: choice
+    text: しまった。佐藤さんは、作るのが楽しみなんだ。
+    source: authored
+    hints:
+      ja: 佐藤さんの楽しみを、一緒に喜びましょう。
+      note: 「しまった」＝失敗した時に言う言葉。
+      en: Oops. She's looking forward to making them herself.
+    options:
+      - { text: すみません！ 一緒に作るのが、いちばんですよね。蓮くん、きっと喜びますね。, en: "Sorry! Making them together is the best part, isn't it. I'm sure Ren-kun will be thrilled.", next: s_made }
+      - { text: すみません。柏餅って、家でも作れるんですか？, en: "Sorry. You can make kashiwa-mochi at home?", next: s_made }
+
+  s_made:
+    type: line
+    speaker: sato
+    text: そうなの。柏餅は、家でもちゃんと作れるのよ。おもちは、上新粉から作られるの。上新粉っていうのは、お米から作られた粉のことよ。
+    source: authored
+    hints:
+      ja: 柏餅のおもちの材料は、上新粉です。上新粉は、お米を細かくした粉です。
+      note: 「〜から作られる」＝それが材料で、形が変わって〜になる。「粉」＝とても細かくした物。
+      en: That's right. You can make kashiwa-mochi at home just fine. The mochi is made from joshinko. Joshinko is a flour made from rice.
+    teach: { words: [上新粉, 米, 粉], grammar: [g-kara-tsukurareru] }
+    next: s_anko
+
+  s_anko:
+    type: line
+    speaker: sato
+    text: 中のあんこは、小豆から作られるでしょう。いつもは買ってきたあんこを使うんだけど、今年は、自分で煮てみようと思って。
+    source: authored
+    hints:
+      ja: あんこの材料は、小豆という赤い豆です。佐藤さんは、今年は自分で小豆を煮て、あんこを作ります。
+      note: 「小豆」＝赤くて小さい豆。「煮る」＝水やスープの中で、火にかけて料理する。
+      en: And the bean paste inside is made from azuki beans, of course. Usually I use shop-bought paste, but this year I thought I'd try cooking it myself.
+    teach: { words: [小豆, 煮る], grammar: [g-kara-tsukurareru] }
+    next: leaf_q
+
+  leaf_q:
+    type: choice
+    text: 柏の葉っぱは、どうするんだろう。
+    source: authored
+    hints:
+      ja: 葉っぱのことを、佐藤さんに聞いてみましょう。どちらを選んでもいいです。
+      note: 「包む」＝物のまわりを、紙や葉などで覆う。
+      en: What happens to the kashiwa leaves?
+    options:
+      - { text: この葉っぱも、一緒に食べるんですか？, en: "Do you eat the leaves too?", next: s_leaf }
+      - { text: 葉っぱで、包むんですか？, en: "Do you wrap them in the leaves?", next: s_leaf }
+
+  s_leaf:
+    type: line
+    speaker: sato
+    text: 葉っぱで包むけど、葉っぱは食べないのよ。外して、中のおもちだけ食べるの。葉っぱのいい香りが、おもちにうつるのよ。
+    source: authored
+    hints:
+      ja: 柏の葉は、包むために使います。食べる時は、葉をとって、おもちだけ食べます。葉の香りが、おもちにつきます。
+      note: 「外す」＝ついている物を、とる。「香り」＝いいにおい。「うつる」＝ほかの物に、同じものがつく。
+      en: We wrap them in the leaf, but we don't eat the leaf. You take it off and eat just the mochi inside. The leaf's lovely scent passes into the mochi.
+    teach: { words: [包む, 外す, 香り] }
+    next: s_meaning
+
+  s_meaning:
+    type: line
+    speaker: sato
+    text: それにね、柏の木は、新しい芽が出るまで、古い葉っぱが落ちないの。だから、家が続くようにって、縁起がいいのよ。
+    source: authored
+    hints:
+      ja: 柏の木は、新しい葉が出るまで、古い葉が木に残ります。それで、家族がずっと続く、いいしるしだと言われています。
+      note: 「芽」＝植物の、これから葉や花になる小さい所。「縁起がいい」＝いいことが起こりそうな、しるしだ。
+      en: And you know, the kashiwa oak doesn't drop its old leaves until the new buds come. So it's lucky — a wish that the family line will carry on.
+    teach: { words: [芽, 縁起, 続く] }
+    next: s_invite
+
+  s_invite:
+    type: line
+    speaker: sato
+    text: それでね、五日の三時に、うちで柏餅を食べない？ 中島さんと蓮くんも来るの。{player}さんは、連休は実家でしょう？
+    source: authored
+    hints:
+      ja: 佐藤さんは、五日の三時に、柏餅を食べに来てほしいと言っています。中島さんと蓮くんも来ます。
+      note: 「連休」＝休みの日が、いくつか続くこと。「〜でしょう」＝そうだと思って、確かめる言い方。
+      en: So — would you like to come and have kashiwa-mochi at mine at three on the fifth? Nakajima-san and Ren-kun are coming too. You're at your parents' over the holidays, aren't you?
+    teach: { words: [連休] }
+    next: reply
+
+  reply:
+    type: choice
+    text: 実家から戻るのは、三日の夜だ。四日と五日は、こっちにいる。
+    source: authored
+    hints:
+      ja: 五日は、行けます。佐藤さんに、返事をしましょう。どちらを選んでもいいです。
+      note: 「戻る」＝前にいた所に、帰ってくる。
+      en: I'll be back from my parents' on the night of the 3rd. I'm here on the 4th and 5th.
+    options:
+      - { text: 三日の夜に戻ってくるので、五日は大丈夫です。ぜひ伺います！ 何か持っていきましょうか。, en: "I'm back on the night of the 3rd, so the 5th is fine. I'd love to come! Shall I bring something?", next: s_bring }
+      - { text: 五日は空いています。よかったら、作るのも手伝わせてください。, en: "I'm free on the 5th. If it's all right, please let me help make them too.", next: s_help }
+
+  s_bring:
+    type: line
+    speaker: sato
+    text: うれしいわ。何もいらないのよ。……あ、じゃあ、ご実家のお話を、お土産に聞かせてちょうだい。
+    source: authored
+    hints:
+      ja: 佐藤さんは、何も持ってこなくていいと言っています。実家の話を聞きたいそうです。
+      note: 「ちょうだい」＝ください（親しい言い方）。「お土産」＝ここでは、相手を喜ばせるもの。
+      en: How lovely. You needn't bring a thing. ...Oh, then bring me stories from your family home as a souvenir.
+    next: close
+
+  s_help:
+    type: line
+    speaker: sato
+    text: まあ、助かるわ。じゃあ、朝の十時に来てくれる？ 蓮くんと三人で、丸めましょう。
+    source: authored
+    hints:
+      ja: 佐藤さんは、手伝ってもらえて、うれしいです。五日の朝十時に、佐藤さんの家に行きます。
+      note: 「助かる」＝手伝ってもらって、楽になる。
+      en: Oh, that'd be a big help. Then could you come at ten in the morning? We'll roll them, the three of us with Ren-kun.
+    teach: { words: [助かる] }
+    next: close
+
+  close:
+    type: line
+    text: 部屋に戻って、手帳の五月のページを開いた。「五日　佐藤さん　柏餅」と書くと、連休が、もう一つ楽しみになった。
+    source: authored
+    hints:
+      ja: 手帳に、五日の予定を書きました。休みが、もっと楽しみになりました。
+      note: 「手帳」＝予定などを書く、小さいノート。
+      en: Back in my flat, I open my diary at May and write "5th — Sato-san — kashiwa-mochi". The holidays have one more thing to look forward to.
+    teach: { words: [手帳] }
+    next: done
+
+  done:
+    type: end
