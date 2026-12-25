@@ -16,3 +16,7 @@ No Gemini in Build 24: the controller does the language review and records it wi
 - Pins: 定期テスト and 映る authored glosses. Readings: ビデオ通話, 定期テスト, 手を合わせ (base 手を合わせる) merged.
 - validate warnings kept: 陽太くん／健太さん (names), ハルト (f-m), 二十個 and other merged numbers, 定期テスト (gloss).
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile (f-m variants have their own options); checked against canon (rooms 305/306, 山口さん below, 佐藤さん's late husband and 金魚, the navy 学業 お守り, the June match) and news 167–168; no changes. Set `review: ai-checked`.

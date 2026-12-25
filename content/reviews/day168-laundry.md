@@ -18,3 +18,7 @@ No Gemini in Build 24: the controller does the language review and records it wi
 - Readings: 洗濯日和 (authored gloss), 掛け布団, 押し入れ, 今日中 きょうじゅう, 縛っ／縛り／閉め／取り出し with base, 声をかけ merged (声をかける), merged numbers. Pin: 譲る 1357030/2.
 - validate warnings kept: merged numbers, 洗濯日和 (gloss), 洗える (hints only), せる (お待たせしました).
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile (f-m variants have their own options); checked against canon (rooms 305/306, 山口さん below, 佐藤さん's late husband and 金魚, the navy 学業 お守り, the June match) and news 167–168; no changes. Set `review: ai-checked`.

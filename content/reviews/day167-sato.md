@@ -16,3 +16,7 @@ No Gemini in Build 24: the controller does the language review and records it wi
 - Readings: 三〇六 さんまるろく, 一晩中 ひとばんじゅう, 一回 いっかい, 一人 ひとり, 開い（窓が開いて） あい／開く, 下 した, 気になる merged. Pins: 渡す 1444610/3, そっくり 1006790/2, しまう 1305380/3, 主人 1579780/2, 炭酸 1418530/2, 割る 1208000/4.
 - validate warnings kept: 七時半, 三〇六 (merged for their readings).
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile (f-m variants have their own options); checked against canon (rooms 305/306, 山口さん below, 佐藤さん's late husband and 金魚, the navy 学業 お守り, the June match) and news 167–168; no changes. Set `review: ai-checked`.
