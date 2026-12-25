@@ -1,0 +1,426 @@
+# Day 135, 夕方 at 駅前の自転車屋 (Tuesday 13 April 2027; station `away: bike-shop`; all profiles; D T). Story ruling 3: the
+#   player buys a bicycle (her own; she has walked everywhere so far: exercise after the health check, the 新緑 along the
+#   river, shopping across the river). The 店長 (`bike-staff`, an older man, plain and gruff: 〜かい, 〜だな, 〜なよ, 〜ぞ)
+#   — **ぞ on all-profile lines** (この自転車は丈夫だぞ; 鍵は二つつけたほうがいいぞ; 雨の日は滑るぞ). ことは／が／を (自転車に
+#   乗ることは好きだ; 防犯登録をすることが義務; 鍵をかけることを忘れるなよ; こぐことが楽しい). He has left his glasses at home:
+#   typed, the price tag (二万九千八百円と書いてあります: と書いてあります review; 三万円ぐらい → b_about). Choice: try it
+#   first | take it; the slip: asking ¥10,000 off (うちがつぶれちまうぞ). The wire lock (千五百円) and a helmet (努力義務; news
+#   134: the spring cycling accidents) bought too. 防犯登録: the form (住所・氏名・電話番号; 車体番号 by the shop), 六百円,
+#   her マイナンバーカード for the address (canon day 48), the sticker on the frame, the 控え (「大切に保管してください」と
+#   書いてある). The player asks about a light bicycle for 藤井さん (lunch today): used ones from 一万円; bring her after
+#   payday. She rides home along the river and parks at グリーンハイツ.
+# The bicycle (fixed canon for later quests): a 水色 シティサイクル (27インチ, 三段変速, front basket), 二万九千八百円 (税込);
+#   built-in ring lock + wire lock 千五百円; a white helmet 三千九百八十円; 防犯登録 六百円; total 三万五千八百八十円, paid by
+#   card. 藤井さん did not come.
+# Canon before today: day 48 (マイナンバーカード for ID), day 125 (藤井さん in 206), day 134 (health results), day 135 lunch
+#   (藤井さん wants a light bicycle after her first pay, Fri 23 Apr; the player promised to tell her about the shop).
+# Flow: open → t_hi → why (choice, both fine) → t_city (ぞ) → think (ことは) → t_glasses → tag → price (typed; branch
+#   b_about) → t_price | b_about → decide (choice; etiquette: ¥10,000 off → decide_slip (ぞ) → decide_again) → ride →
+#   t_good | t_good → t_lock (ぞ) → t_helmet (ぞ) → t_register (ことが) → form → t_id → id (choice, both fine) → t_sticker →
+#   note (と書いてある) → t_rain (ことを, ぞ) → fujii (choice, both fine) → t_used → pay → home (ことが) → done.
+# Grammar:
+#   g-zo (new; vault "Sぞ (voimakas tuttavallinen loppupartikkeli)"): t_city (丈夫だぞ), t_lock (つけたほうがいいぞ), t_helmet
+#     (努力義務だぞ), t_rain (滑るぞ); decide_slip (つぶれちまうぞ) on the slip path.
+#   g-koto-nominal (new; vault "～ことは・が・を (yleistys ja arvottaminen)"): think (乗ることは好きだ), t_register (防犯登録を
+#     することが義務), t_rain (鍵をかけることを忘れるな), home (こぐことが、こんなに楽しい).
+#   Review g-to-kaite-aru: price (typed: 〜と書いてあります), note (「…」と書いてある).
+# Speech: the 店長 plain and gruff to customers (an old-style shop); the player polite to him.
+# Etiquette point: in most Japanese shops, even small ones, prices are fixed; asking for a big discount can come across
+#   as rude, though asking politely about a small extra sometimes works (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 135 bicycle").
+id: day135-bicycle
+title: 夕方・自転車を買う
+review: unreviewed
+start: open
+readings:
+  六時半: ろくじはん
+  店長: てんちょう
+  自転車屋: じてんしゃや
+  水色: みずいろ
+  三段変速: さんだんへんそく
+  二十七: にじゅうなな
+  値札: ねふだ
+  眼鏡: めがね
+  二万九千八百円: にまんきゅうせんはっぴゃくえん
+  三万円: さんまんえん
+  一万円: いちまんえん
+  千五百円: せんごひゃくえん
+  三千九百八十円: さんぜんきゅうひゃくはちじゅうえん
+  六百円: ろっぴゃくえん
+  三万五千八百八十円: さんまんごせんはっぴゃくはちじゅうえん
+  二つ: ふたつ
+  一つ: ひとつ
+  防犯登録: ぼうはんとうろく
+  登録料: とうろくりょう
+  車体番号: しゃたいばんごう
+  控え: ひかえ
+  努力義務: どりょくぎむ
+  税込: ぜいこみ
+  藤井: ふじい
+  後輩: こうはい
+  中古: ちゅうこ
+  何て: なんて
+  川沿い: かわぞい
+  一人: ひとり
+  ２９，８００円: にまんきゅうせんはっぴゃくえん
+senses:
+  防犯登録: { gloss: "bicycle anti-theft registration (required by law when buying a bicycle in Japan)" }
+  控え: { id: 1279050, sense: 3 }      # 登録の控え: "duplicate; copy; stub; receipt"
+  こぐ: { id: 1400530, sense: 2 }      # ペダルをこぐ: "to pedal (a bicycle, etc.)"
+  つぶれる: { id: 1433830, sense: 2 }  # 店がつぶれる: "to go bankrupt; to go under"
+nodes:
+  open:
+    type: line
+    text: 六時半。駅前の自転車屋の前には、色とりどりの自転車が並んでいた。中から、エプロンをした年配の店長が出てきた。
+    source: authored
+    hints:
+      ja: 自転車屋に来ました。いろいろな色の自転車があります。お店の人が出てきました。
+      note: 「色とりどり」＝いろいろな色。「年配」＝年をとっている。「店長」＝店でいちばん上の人。
+      en: Half past six. In front of the bicycle shop by the station stands a row of bicycles in every colour. An older man in an apron — the owner — comes out.
+    next: t_hi
+
+  t_hi:
+    type: line
+    speaker: bike-staff
+    text: いらっしゃい。自転車かい？ 通勤用か、買い物用か、どっちだい。
+    source: authored
+    hints:
+      ja: 店長は、何のための自転車か、聞いています。
+      note: 「〜かい」＝「〜か」のくだけた言い方（年上の男の人がよく使う）。「通勤」＝仕事に行くこと。「〜用」＝〜のための。
+      en: Evening. After a bicycle, are you? For commuting, or for shopping — which?
+    teach: { words: [通勤] }
+    next: why
+
+  # Both fine (not tracked).
+  why:
+    type: choice
+    text: 何て答えよう？
+    source: authored
+    hints:
+      ja: 自転車を使う理由を、ていねいに言いましょう。どちらを選んでもいいです。
+      note: 「運動不足」＝体を動かすことが足りない。
+      en: What shall I say?
+    options:
+      - { text: 買い物用です。休みの日には、川沿いも走りたいです。, en: "For shopping. And on my days off I'd like to ride along the river too.", next: t_city }
+      - { text: 運動のためです。健康診断のあと、少し体を動かそうと思って。, en: "For exercise. After my health check, I thought I'd move a bit more.", next: t_city }
+
+  t_city:
+    type: line
+    speaker: bike-staff
+    text: それなら、これだな。シティサイクル。かごが大きいし、三段変速だから、坂も楽だ。この自転車は、丈夫だぞ。
+    source: authored
+    hints:
+      ja: 店長は、買い物に便利な自転車を見せています。ギアが三つあるので、坂も楽です。こわれにくい自転車です。
+      note: 「かご」＝物を入れる入れ物。「変速」＝ギアを変えること。「丈夫」＝強くて、こわれにくい。「〜ぞ」＝自分の考えを強く言う、くだけた文の終わり。
+      en: Then this is the one for you. A city bike. Big basket, three gears, so hills are easy. This bike's a sturdy one, I tell you.
+    teach: { words: [かご, 丈夫], grammar: [g-zo] }
+    next: think
+
+  think:
+    type: line
+    text: 店の前に、水色の一台があった。自転車に乗ることは、子どものころから好きだ。でも、自分で買うのは、初めてかもしれない。
+    source: authored
+    hints:
+      ja: きれいな水色の自転車がありました。あなたは、子どもの時から、自転車に乗るのが好きです。
+      note: 「一台」＝自転車や車を数える言い方。「Vことは」＝Vすること全体について、考えを言う。
+      en: Out front there's a pale-blue one. I've loved riding bicycles since I was a child. But this might be the first time I've bought one myself.
+    teach: { words: [水色], grammar: [g-koto-nominal] }
+    next: t_glasses
+
+  t_glasses:
+    type: line
+    speaker: bike-staff
+    text: 水色か、春らしくていいな。……おっと、眼鏡を家に忘れてきた。悪いが、値札に何て書いてあるか、読んでくれるかい？
+    source: authored
+    hints:
+      ja: 店長は、眼鏡がないので、小さい字が読めません。値札を読んでほしいと言っています。
+      note: 「春らしい」＝春の感じがする。「値札」＝値段を書いた札。「悪いが」＝すまないが（くだけた言い方）。
+      en: Pale blue, eh? Nice and springlike. ...Oops, I've left my glasses at home. Sorry, but could you read me what the price tag says?
+    teach: { words: [眼鏡, 値札] }
+    next: tag
+
+  tag:
+    type: line
+    style: document
+    text: シティサイクル　水色　二十七インチ　三段変速　２９，８００円（税込）
+    source: authored
+    hints:
+      ja: 値札です。この自転車は、税金を入れて、二万九千八百円です。
+      note: 「税込」＝税金が入った値段。
+      en: "City bike / pale blue / 27 inch / 3-speed / ¥29,800 (tax incl.)"
+    next: price
+
+  # Target: the price with と書いてあります (二万九千八百円と書いてあります; digits match the kanji numerals). A rounded
+  #   三万円ぐらい is natural too → b_about. Rejected: 二万円, 三万八百円, 水色です, わかりません, はい.
+  price:
+    type: input
+    speaker: bike-staff
+    text: いくらって書いてある？
+    source: authored
+    hints:
+      ja: 値札の値段を、店長に伝えましょう。「二万九千八百円と書いてあります」。
+      note: 「〜と書いてあります」＝そこに〜という字がある。
+      en: What price does it say?
+    accept:
+      - 二万九千八百円と書いてあります
+      - prefix: ['', 値札には, 値札に, ここに, ここには, 税込みで, 税込で]
+        core: [二万九千八百円と書いてあります, 二万九千八百円って書いてあります, 二万九千八百円と書いてありました, 二万九千八百円と書いてある,
+          二万九千八百円って書いてある, 二万九千八百円です, 二万九千八百円, 二万九千八百円だそうです, 二万九千八百円となっています,
+          二万九千八百円と書かれています]
+      - prefix: ['', 値札には, 値札に]
+        core: [税込みで二万九千八百円と書いてあります, 税込み二万九千八百円と書いてあります, 二万九千八百円、税込みと書いてあります,
+          税込みで二万九千八百円です, 二万九千八百円税込みです]
+    branches:
+      - accept:
+          - prefix: ['', だいたい, 約, ちょうど]
+            core: [三万円ぐらいです, 三万円くらいです, 三万円ぐらい, 三万円くらい, 三万円です, 三万円, 三万円ぐらいと書いてあります, 三万円弱です]
+        next: b_about
+    next: t_price
+
+  t_price:
+    type: line
+    speaker: bike-staff
+    text: 二万九千八百円か。うん、合ってる。防犯登録の料金は、別だからな。
+    source: authored
+    hints:
+      ja: 値段は正しいです。でも、防犯登録のお金は、この値段に入っていません。
+      note: 「合っている」＝正しい。「別」＝ほかのもの、入っていない。
+      en: Twenty-nine thousand eight hundred, right. That's correct. The registration fee is extra, mind.
+    next: decide
+
+  b_about:
+    type: line
+    speaker: bike-staff
+    text: ははは、だいたいな。細かく言うと、二万九千八百円だろう？ 防犯登録の料金は、別だからな。
+    source: authored
+    hints:
+      ja: だいたい三万円ですが、本当は二万九千八百円です。防犯登録のお金は、別に払います。
+      note: 「細かく言うと」＝小さい数まで、正しく言うと。
+      en: Ha ha, roughly. To be exact it's twenty-nine thousand eight hundred, isn't it? The registration fee is extra, mind.
+    next: decide
+
+  # The slip: asking ¥10,000 off. decide_again offers the other two.
+  decide:
+    type: choice
+    text: 色も値段も、ちょうどいい。
+    source: authored
+    hints:
+      ja: この自転車が気に入りました。買う前に乗ってみてもいいです。
+      note: 「試しに」＝どうか見るために、一度やってみる。
+      en: The colour and the price are both just right.
+    options:
+      - { text: 試しに、少し乗ってみてもいいですか。, en: "May I try riding it a little first?", next: ride }
+      - { text: これにします。お願いします。, en: "I'll take this one, please.", next: t_good }
+      - text: もう少し安くなりませんか？ 一万円ぐらい。
+        en: "Couldn't you make it a bit cheaper? By about ten thousand yen?"
+        next: decide_slip
+        etiquette:
+          ja: 日本の店では、小さい店でも、値段は決まっていることが多いです。大きく値引きを頼むと、失礼に聞こえることがあります。小さいおまけを、ていねいに聞くくらいなら、大丈夫なこともあります。
+          en: In most Japanese shops, even small ones, the price is fixed. Asking for a big discount can come across as rude, though politely asking about a small extra is sometimes fine.
+
+  decide_slip:
+    type: line
+    speaker: bike-staff
+    text: 一万円？ そんなに引いたら、うちの店がつぶれちまうぞ。ははは。
+    source: authored
+    hints:
+      ja: 店長は、笑っていますが、一万円安くするのは、無理です。
+      note: 「引く」＝ここでは、値段を安くする。「つぶれる」＝店や会社が続けられなくなる。「〜ちまう」＝〜てしまう（くだけた言い方）。
+      en: Ten thousand? Knock that much off and my shop'd go under, I tell you. Ha ha.
+    teach: { words: [つぶれる], grammar: [g-zo] }
+    next: decide_again
+
+  decide_again:
+    type: choice
+    text: そうだった。値段は、決まっているんだ。
+    source: authored
+    hints:
+      ja: 値段は変わりません。この自転車を買うか、まず乗ってみましょう。
+      note: 「決まっている」＝もう決めてあって、変わらない。
+      en: Of course. The price is the price.
+    options:
+      - { text: すみません、冗談です。試しに、少し乗ってみてもいいですか。, en: "Sorry, just joking. May I try riding it a little first?", next: ride }
+      - { text: すみません。これにします。お願いします。, en: "Sorry. I'll take this one, please.", next: t_good }
+
+  ride:
+    type: line
+    text: 店の前の広い所を、ゆっくり一周した。ペダルが軽い。三段目にすると、すいすい進む。
+    source: authored
+    hints:
+      ja: 店の前で、少し乗ってみました。ペダルが軽くて、速く進みます。
+      note: 「一周」＝ぐるっと一回まわること。「すいすい」＝軽く、気持ちよく進む様子。
+      en: I ride a slow lap of the open space in front of the shop. The pedals are light. In third gear it glides along.
+    next: t_good
+
+  t_good:
+    type: line
+    speaker: bike-staff
+    text: よし、決まりだな。鍵は、最初から一つついてる。
+    source: authored
+    hints:
+      ja: この自転車に決まりました。鍵は、もう一つついています。
+      note: 「決まり」＝決まったこと。「ついてる」＝ついている（話し言葉）。
+      en: Right, that's settled then. It comes with one lock already.
+    next: t_lock
+
+  t_lock:
+    type: line
+    speaker: bike-staff
+    text: でも、鍵は二つつけたほうがいいぞ。駅前は、盗まれる自転車が多いんだ。このワイヤーロックは、千五百円だ。
+    source: authored
+    hints:
+      ja: 駅の近くでは、自転車がよくとられます。もう一つ、鍵をつけたほうが安全です。
+      note: 「盗む」＝人の物を、だまって取る。「〜たほうがいいぞ」＝〜たほうがいいよ、と強く言う。
+      en: But you'd do well to put two locks on it, mind. Lots of bikes get stolen round the station. This wire lock's fifteen hundred yen.
+    teach: { words: [鍵, 盗む], grammar: [g-zo] }
+    next: t_helmet
+
+  t_helmet:
+    type: line
+    speaker: bike-staff
+    text: それから、ヘルメットもな。今は、大人もかぶる努力義務だぞ。ニュースでも、春は事故が増えるって言ってた。
+    source: authored
+    hints:
+      ja: 今は、大人もヘルメットをかぶるようにしなければいけません。春は、自転車の事故が多いです。
+      note: 「努力義務」＝できるだけ、そうしなければならないこと（罰はない）。「事故」＝思いがけなく起きる、悪いこと（車や自転車など）。
+      en: And a helmet too. These days adults are expected to wear one as well, you know. The news said accidents go up in spring.
+    teach: { words: [努力義務, 事故], grammar: [g-zo] }
+    next: t_register
+
+  t_register:
+    type: line
+    speaker: bike-staff
+    text: あとは、防犯登録だ。自転車を買ったら、防犯登録をすることが、法律で義務になってるんだ。
+    source: authored
+    hints:
+      ja: 自転車を買った人は、必ず防犯登録をします。法律で決まっています。
+      note: 「防犯登録」＝自転車がだれの物か、登録しておくこと（盗まれた時のため）。「義務」＝しなければならないこと。「Vことが」＝Vすること全体を、名詞のように使う。
+      en: And then there's the anti-theft registration. When you buy a bicycle, registering it is a legal obligation.
+    teach: { words: [防犯登録, 法律, 義務], grammar: [g-koto-nominal] }
+    next: form
+
+  form:
+    type: line
+    style: document
+    text: |-
+      自転車防犯登録カード
+      住所　　　　　氏名
+      電話番号
+      車体番号（店で記入）
+      登録料　六百円
+      ※登録の控えは、大切に保管してください。
+    source: authored
+    hints:
+      ja: 防犯登録の紙です。住所、名前、電話番号を書きます。自転車の番号は、店が書きます。お金は六百円です。
+      note: 「氏名」＝名前（書類の言い方）。「記入」＝書きこむこと。「控え」＝あとのために、手元に残す紙。「保管」＝大事にしまっておくこと。
+      en: "Bicycle Anti-Theft Registration Card / Address / Name / Phone number / Frame number (filled in by the shop) / Registration fee ¥600 / * Please keep your copy of the registration safe."
+    teach: { words: [氏名, 控え, 保管] }
+    next: t_id
+
+  t_id:
+    type: line
+    speaker: bike-staff
+    text: 住所がわかるものは、持ってるかい？
+    source: authored
+    hints:
+      ja: 住所が書いてある、カードなどを見せてください、と言っています。
+      note: 「住所がわかるもの」＝住所が書いてある物（カードなど）。
+      en: Got something with your address on it?
+    next: id
+
+  # Both fine (not tracked): her マイナンバーカード (canon day 48) or her 保険証 plus the form.
+  id:
+    type: choice
+    text: カードを出そう。
+    source: authored
+    hints:
+      ja: 住所が書いてあるカードを、店長に見せましょう。どちらを選んでもいいです。
+      note: 「マイナンバーカード」＝写真と住所がある、国のカード。
+      en: I'll get a card out.
+    options:
+      - { text: はい、マイナンバーカードでいいですか。, en: "Yes — is my My Number card all right?", next: t_sticker }
+      - { text: はい、これです。住所も、ここに書いてあります。, en: "Yes, here. My address is written here too.", next: t_sticker }
+
+  t_sticker:
+    type: line
+    text: 店長はカードを見て、車体番号を書いた。それから、銀色のシールを、うしろの泥よけに、ぴたっと貼った。
+    source: authored
+    hints:
+      ja: 店長は、登録の紙を書いて、自転車にシールを貼りました。
+      note: 「泥よけ」＝タイヤの上の、泥が飛ばないようにする所。「貼る」＝紙などを、くっつける。
+      en: The owner checks the card and writes in the frame number. Then he sticks a silver sticker firmly onto the rear mudguard.
+    teach: { words: [貼る] }
+    next: note
+
+  note:
+    type: line
+    text: 控えには、「大切に保管してください」と書いてある。財布の中に、ていねいに入れた。
+    source: authored
+    hints:
+      ja: 控えの紙には、大事にしまってください、と書いてあります。あなたは、財布に入れました。
+      note: 「〜と書いてある」＝そこに〜という字がある。「財布」＝お金を入れる物。
+      en: "The copy says \"Please keep this safe.\" I tuck it carefully into my purse."
+    teach: { grammar: [g-to-kaite-aru] }
+    next: t_rain
+
+  t_rain:
+    type: line
+    speaker: bike-staff
+    text: 控えは、なくすなよ。盗まれた時、それがないと探しにくい。それから、鍵を二つかけることを、忘れるな。雨の日は、滑るぞ。ブレーキは早めにな。
+    source: authored
+    hints:
+      ja: 控えは大事です。鍵は二つとも使いましょう。雨の日は、道がすべりやすいので、気をつけてください。
+      note: 「Vな」＝Vしてはいけない（強い言い方）。「Vことを忘れるな」＝Vするのを忘れてはいけない。「滑る」＝足やタイヤが、つるっと動く。
+      en: Don't lose that copy. If it gets stolen, it's hard to trace without it. And don't forget to use both locks. It's slippery on rainy days, mind. Brake early.
+    teach: { words: [滑る], grammar: [g-koto-nominal, g-zo] }
+    next: fujii
+
+  # Both fine (not tracked): the promise to 藤井さん at lunch (either option there).
+  fujii:
+    type: choice
+    text: そうだ、藤井さんのことも聞いておこう。
+    source: authored
+    hints:
+      ja: お昼に、藤井さんと約束しました。軽い自転車のことを、聞いてみましょう。どちらを選んでもいいです。
+      note: 「後輩」＝自分よりあとに会社に入った人。
+      en: Oh, right — I should ask on Fujii-san's behalf too.
+    options:
+      - { text: 会社の後輩も自転車を探しているんですが、軽いのはありますか。, en: "A junior colleague of mine is looking for a bicycle too — do you have light ones?", next: t_used }
+      - { text: 後輩が、給料が出たら買いたいと言っていて。安いのもありますか。, en: "A junior of mine wants to buy one after payday. Do you have cheaper ones too?", next: t_used }
+
+  t_used:
+    type: line
+    speaker: bike-staff
+    text: 軽いのも、中古もあるぞ。中古なら、一万円からだ。給料が出たら、連れておいで。乗って選ぶのがいちばんだ。
+    source: authored
+    hints:
+      ja: 軽い自転車も、前にだれかが使った自転車もあります。前に使った自転車は、一万円からです。その人と一緒に来てください。
+      note: 「中古」＝前にだれかが使った物。「連れておいで」＝連れて来なさい（やさしい、くだけた言い方）。
+      en: I've got light ones, and second-hand ones too. Second-hand starts at ten thousand. Bring her along after payday. Riding and choosing is best.
+    teach: { words: [中古] }
+    next: pay
+
+  pay:
+    type: line
+    text: 自転車と、ワイヤーロックと、白いヘルメット。防犯登録の六百円を入れて、三万五千八百八十円。カードで払った。
+    source: authored
+    hints:
+      ja: 全部で、三万五千八百八十円でした。カードでお金を払いました。
+      note: 「〜を入れて」＝〜もいっしょに数えて。
+      en: The bicycle, the wire lock and a white helmet. With the six-hundred-yen registration, thirty-five thousand eight hundred and eighty yen. I pay by card.
+    next: home
+
+  home:
+    type: line
+    text: 夕方の風の中、川沿いの道を、新しい自転車で帰った。ペダルをこぐことが、こんなに楽しいなんて。グリーンハイツの駐輪場に停めて、鍵を二つかけた。
+    source: authored
+    hints:
+      ja: 川の近くの道を、自転車で帰りました。とても楽しかったです。アパートの自転車を置く所に停めて、鍵を二つかけました。
+      note: 「こぐ」＝足でペダルを回す。「Vことが」＝Vすること全体を、名詞のように使う。「駐輪場」＝自転車を停めておく所。「停める」＝動いている物を止めて、置く。
+      en: Through the early-evening breeze, I ride home along the river on my new bicycle. Who knew pedalling could be such fun. I park it in the bike shelter at Green Heights and put both locks on.
+    teach: { words: [こぐ, 駐輪場], grammar: [g-koto-nominal] }
+    next: done
+
+  done:
+    type: end
