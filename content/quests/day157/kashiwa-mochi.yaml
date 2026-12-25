@@ -1,0 +1,445 @@
+# Day 157, 昼 at 佐藤さん's flat (Wednesday 5 May 2027, こどもの日; slot home; all profiles; C T). Story ruling 4: 柏餅
+#   at 佐藤さん's (３０６) with 中島さん, 蓮くん (five, shy, plain speech, calls the player お姉ちゃん／お兄ちゃん) and 美和さん
+#   (staying with her mother until today, canon day 150). The invitation was 三時 (day 146) or 十時 to help (not tracked):
+#   佐藤さん's LINE last night moved everyone to 十時 (蓮くん wants to start early); they eat when they're steamed.
+#   Recipe facts from day 146: the もち from 上新粉, 佐藤さん's own あんこ (cooked yesterday), the leaf is not eaten, the
+#   柏 keeps its old leaves until the new buds come (家が続く). 中島さん's small こいのぼり on the balcony of ３０４.
+# Canon before today: day 49/66/84 (中島さん and 蓮くん in ３０４ next door; ママ; 蓮くん's お姉ちゃん／お兄ちゃん), day 94
+#   (佐藤さん's ひな祭り with 美和, 中島さん and 蓮くん), day 146 (柏の葉 二十枚; 柏餅 with 蓮くん on the 5th), day 150 (美和
+#   will help roll them; her mother knows how clumsy she is), day 151 (佐藤さん wants お土産話), days 153–154 (the 実家:
+#   おばあちゃん's three o'clock tea; 陽太くん's match and his pass), news 157 (こどもの日; the 鯉のぼり over the river until
+#   today).
+# Flow: open → door → smell → sato_hi → ren_hi (variant) → naka_hi → knead (少しずつ) → wash (出しっぱなし) → c_task
+#   (choice, both fine) → steam1 (音がする) → sato_story → c_tell (choice, both fine) → fire (つけっぱなし; 不器用) →
+#   miwa_sorry → c_miwa (choice; etiquette: agreeing that 美和 is clumsy → miwa_slip → c_miwa_again) → knead2 (いくつ
+#   ずつ) → count (input: 四つずつ) → count_ok (四つずつ) → wrap → ren_leaf (variant) → c_leaf (choice, both fine) →
+#   steam2 (においがする) → eat → taste (香りがする) → invite → c_invite (choice, both fine) → close → done.
+# Grammar (bring-back targets, all on lines with no variant that every profile sees on every path):
+#   g-ga-suru (day20-market teaches it now): smell (あんこの甘いにおいがする), steam1 (蒸し器の音がする), steam2 (柏の葉
+#     のいいにおいがした), taste (葉っぱの香りがする).
+#   g-zutsu (day74-errands): knead (お湯は、少しずつ), knead2 (一人いくつずつ), count_ok (一人四つずつ).
+#   g-ppanashi (day79-review-junior): wash (お水、出しっぱなしよ), fire (蒸し器の火、つけっぱなし).
+# Speech: 佐藤さん polite and warm, casual to 美和 (her daughter) and to 蓮くん; 美和 polite to the player, casual to her
+#   mother; 中島さん polite to the player, casual to 蓮くん; 蓮くん plain; the player polite to the adults, casual to 蓮くん
+#   (no first person in her casual lines, so no male variants on her options).
+# Etiquette point (hedged): when a parent runs down their own child in front of you (うちの子は不器用で), it is usually
+#   modesty; agreeing out loud can hurt, and an outsider normally softens it or speaks up for the person.
+# New canon: 佐藤さん's LINE on the night of the 4th (everyone at 十時); 佐藤さん cooked the あんこ all day on the 4th; 蓮
+#   up since eight; the first steaming ran about ten minutes over because 美和 forgot the timer (talking), no harm done;
+#   twenty 柏餅, four each (typed); 蓮くん's あんこ squeezed out a little; they ate a little after twelve; 中島さん
+#   invited the player to see the 鯉のぼり over the river in the afternoon (the last day; → day157-koinobori), the player
+#   said yes (and mentioned the 菖蒲湯 tonight, or not; not tracked); the player took two 柏餅 home on a plate.
+# Reads: none. Flags set: none.
+id: day157-kashiwa-mochi
+title: 昼・佐藤さんの家で柏餅
+review: ai-checked
+start: open
+readings:
+  LINE: らいん            # read ぃね otherwise (as in day1-line)
+  間: あいだ              # 蒸している間に
+  柏餅: かしわもち
+  柏の葉: かしわのは
+  上新粉: じょうしんこ
+  蓮: れん
+  蓮くん: れんくん
+  中島: なかじま
+  美和: みわ
+  十時: じゅうじ
+  八時: はちじ
+  二十枚: にじゅうまい
+  二十分: にじっぷん
+  三十分: さんじゅっぷん
+  四つ: よっつ
+  一人: ひとり
+  五人: ごにん
+  三時: さんじ
+  蒸し器: むしき
+  蒸せ: { reading: むせ, base: 蒸す, baseReading: むす }
+  蒸し: { reading: むし, base: 蒸す, baseReading: むす }
+  耳たぶ: みみたぶ
+  生地: きじ
+  台所: だいどころ
+  柔らかさ: やわらかさ
+  一口: ひとくち
+  不器用: ぶきよう
+  葉: は
+  芽: め
+  鯉のぼり: こいのぼり
+  こいのぼり: こいのぼり
+  手のひら: てのひら
+senses:
+  こいのぼり: 1592910
+  鯉のぼり: 1592910
+  生地: { id: 1379330, sense: 2 }     # 生地をちぎる: "dough"
+  調子: { id: 1429170, sense: 2 }     # この調子なんです: "mood, way"
+  こねる: { id: 1567410, sense: 1 }   # お湯を入れて、こねる: "to knead"
+  はみ出す: { id: 1601060, sense: 1 }
+  折る: { id: 1385910, sense: 2 }     # 半分に折る: "to fold"
+  柔らかさ: 2644980
+  はがす: 1600670
+nodes:
+  open:
+    type: line
+    text: 十時少し前。ゆうべ、佐藤さんからLINEが来た。「蓮くんが、早く作りたいんですって。みんな十時に来てね。蒸せたら、すぐ食べましょう」。
+    source: authored
+    hints:
+      ja: 佐藤さんから、十時に来てほしいというLINEが来ました。蓮くんが、早く柏餅を作りたいそうです。
+      note: 「ゆうべ」＝きのうの夜。「〜んですって」＝〜と言っていた（聞いた話）。「蒸す」＝お湯の湯気で、火を通す。
+      en: 'Just before ten. Last night a LINE came from Sato-san: "Ren-kun says he wants to start early. Come at ten, everyone. We''ll eat them as soon as they''re steamed."'
+    teach: { words: [ゆうべ, 蒸す] }
+    next: door
+
+  door:
+    type: line
+    speaker: sato-musume
+    text: いらっしゃい、{player}さん。お帰りなさい。どうぞ、上がってください。中島さんたちも、もう来ていますよ。
+    source: authored
+    hints:
+      ja: 美和さんがドアを開けて、中に入るように言いました。中島さんと蓮くんは、先に来ています。
+      note: 「お帰りなさい」＝帰ってきた人に言う言葉。「上がる」＝ここでは、家の中に入る。
+      en: Come in! Welcome back. Please, come on in. Nakajima-san and Ren-kun are already here.
+    next: smell
+
+  smell:
+    type: line
+    text: 部屋に入ると、台所から、あんこの甘いにおいがする。テーブルには、上新粉の袋と、大きなボウルと、柏の葉が並んでいる。
+    source: authored
+    hints:
+      ja: 台所のあんこのにおいが、自然にわかります。テーブルに、柏餅の材料があります。
+      note: 「〜がする」＝におい、音、味などを、自然に感じる時の言い方。「台所」＝料理をする所。
+      en: As I go in, there's a sweet smell of bean paste from the kitchen. On the table are a bag of rice flour, a big bowl, and the kashiwa leaves, all laid out.
+    teach: { words: [台所, 並ぶ], grammar: [g-ga-suru] }
+    next: sato_hi
+
+  sato_hi:
+    type: line
+    speaker: sato
+    text: お帰りなさい。あんこはね、きのう、一日かけて煮たのよ。お土産話は、蒸している間に、ゆっくり聞かせてちょうだい。
+    source: authored
+    hints:
+      ja: 佐藤さんは、きのう一日、あんこを作っていました。実家の話は、あとで聞きたいそうです。
+      note: 「一日かけて」＝一日、時間を使って。「〜間に」＝〜している時に。「お土産話」＝旅行などで見たり聞いたりした話。
+      en: Welcome back. I spent all day yesterday cooking the bean paste, you know. You can tell me your stories from home while they're steaming.
+    next: ren_hi
+
+  ren_hi:
+    type: line
+    speaker: ren
+    text: お姉ちゃん、おそい！ ぼく、八時から起きてたんだよ。
+    source: authored
+    hints:
+      ja: 蓮くんは、朝早くから、柏餅を作るのを待っていました。
+      note: 「おそい」＝ここでは、来るのが遅い（子供の言い方）。「起きてた」＝起きていた。
+      en: You're late! I've been up since eight!
+    variants:
+      - when: { player: male }
+        text: お兄ちゃん、おそい！ ぼく、八時から起きてたんだよ。
+        hints:
+          ja: 蓮くんは、朝早くから、柏餅を作るのを待っていました。
+          note: 「おそい」＝ここでは、来るのが遅い（子供の言い方）。「起きてた」＝起きていた。
+          en: You're late! I've been up since eight!
+    next: naka_hi
+
+  naka_hi:
+    type: line
+    speaker: nakajima
+    text: すみません、朝からずっと、この調子なんです。ゆうべも、楽しみで、なかなか寝なくて。
+    source: authored
+    hints:
+      ja: 蓮くんは、朝からずっと元気です。きのうの夜も、うれしくて、なかなか寝ませんでした。
+      note: 「この調子」＝こんな様子。「なかなか〜ない」＝思ったように、すぐには〜ない。
+      en: Sorry, he's been like this all morning. Last night too, he was so excited he took ages to go to sleep.
+    teach: { words: [調子] }
+    next: knead
+
+  knead:
+    type: line
+    speaker: sato
+    text: じゃあ、始めましょうか。まず、上新粉にお湯を入れて、こねるの。お湯は、一度に入れないで、少しずつね。耳たぶくらいの柔らかさになったら、いいのよ。
+    source: authored
+    hints:
+      ja: 粉にお湯を入れて、手でよくまぜます。お湯は、少し入れて、またまぜて、をくり返します。
+      note: 「こねる」＝粉と水などを、手で強くまぜる。「少しずつ」＝一度にたくさんではなく、少しの量で、何度も。「耳たぶ」＝耳の下の、柔らかい所。
+      en: Right, let's begin. First you add hot water to the rice flour and knead it. Don't put the water in all at once — a little at a time. When it's about as soft as an earlobe, it's ready.
+    teach: { words: [こねる, 耳たぶ, 柔らかさ], grammar: [g-zutsu] }
+    next: wash
+
+  wash:
+    type: line
+    speaker: nakajima
+    text: 蓮、手を洗ったら、お水は？ 出しっぱなしよ。ちゃんと止めてから来なさい。
+    source: authored
+    hints:
+      ja: 蓮くんは、手を洗ったあと、水を止めませんでした。お母さんが注意しています。
+      note: 「〜っぱなし」＝〜したまま、元に戻さないでいること。「出しっぱなし」＝水を出したまま、止めていない。
+      en: Ren, you washed your hands — and the water? You've left it running. Turn it off properly before you come over.
+    teach: { words: [止める], grammar: [g-ppanashi] }
+    next: c_task
+
+  # Both fine (not tracked).
+  c_task:
+    type: choice
+    text: 蓮くんが、あわてて水を止めに戻っていく。私も、手を洗ってきた。
+    source: authored
+    hints:
+      ja: 何を手伝うか、言いましょう。どちらを選んでもいいです。
+      note: 「あわてて」＝急いで、落ち着かない様子で。
+      en: Ren-kun hurries back to turn off the tap. I've washed my hands too.
+    options:
+      - { text: 私、こねるのをやってみてもいいですか？, en: "Could I have a go at the kneading?", next: steam1 }
+      - { text: 蓮くん、一緒にこねようか。, en: "Ren-kun, shall we knead it together?", next: steam1 }
+
+  steam1:
+    type: line
+    text: こねた生地を小さくちぎって、蒸し器に並べる。火をつけて、しばらくすると、台所から、シューシューと蒸し器の音がする。
+    source: authored
+    hints:
+      ja: 生地を小さくして、蒸し器に入れました。少したつと、台所から、湯気の音が聞こえてきます。
+      note: 「生地」＝粉をこねて作った、料理の前の物。「ちぎる」＝手で、小さく分ける。「蒸し器」＝湯気で料理をする道具。
+      en: We tear the kneaded dough into small pieces and lay them in the steamer. The heat goes on, and after a while there's a hissing sound from the steamer in the kitchen.
+    teach: { words: [生地, ちぎる, 蒸し器], grammar: [g-ga-suru] }
+    next: sato_story
+
+  sato_story:
+    type: line
+    speaker: sato
+    text: 美和、二十分たったら、教えてね。……さあ、{player}さん。ご実家は、どうだった？
+    source: authored
+    hints:
+      ja: 佐藤さんは、美和さんに時間を見るように頼みました。そして、実家のことを聞きました。
+      note: 「たつ」＝時間が過ぎる。「ご実家」＝相手の実家（ていねいな言い方）。
+      en: Miwa, tell me when twenty minutes are up. ...Now then. How was it back home?
+    teach: { words: [実家] }
+    next: c_tell
+
+  # Both fine (not tracked).
+  c_tell:
+    type: choice
+    text: みんなが、こっちを見ている。何を話そう。
+    source: authored
+    hints:
+      ja: 実家の話をしましょう。どちらを選んでもいいです。
+      note: 「いとこ」＝おじさんやおばさんの子供。
+      en: Everyone is looking at me. What shall I tell them about?
+    options:
+      - { text: 祖母が、とても元気でした。毎日三時に、みんなでお茶を飲むんですよ。, en: "My grandmother was in great form. Every day at three we all have tea together.", next: fire }
+      - { text: いとこの子のサッカーの試合を、見に行きました。後半に、いいパスをしたんです。, en: "We went to watch my cousin's boy play football. In the second half he made a great pass.", next: fire }
+
+  fire:
+    type: line
+    speaker: sato
+    text: まあ、いいわねえ。……あら？ 美和、もう三十分よ！ 蒸し器の火、つけっぱなしじゃない。もう、この子は、昔から不器用なんだから。ごめんなさいね。
+    source: authored
+    hints:
+      ja: 話している間に、時間が過ぎてしまいました。美和さんは、時間を見るのを忘れていました。
+      note: 「つけっぱなし」＝火や電気をつけたまま、消していない。「不器用」＝手や体を使うことが、上手ではない。
+      en: Oh, how lovely. ...Hm? Miwa, it's been thirty minutes! You've left the steamer on all this time. Honestly, this girl has always been clumsy. I'm sorry.
+    teach: { words: [不器用], grammar: [g-ppanashi] }
+    next: miwa_sorry
+
+  miwa_sorry:
+    type: line
+    speaker: sato-musume
+    text: あっ、ごめん！ お話が楽しくて、すっかり忘れてた。……でも、ほら、お湯はまだあるし、ちょっと柔らかくなっただけだよ。
+    source: authored
+    hints:
+      ja: 美和さんは、話を聞いていて、時間を忘れました。でも、生地は大丈夫そうです。
+      note: 「すっかり」＝全部、まったく。「〜し」＝理由をいくつか言う時の言い方。
+      en: Oh, sorry! I was enjoying the stories so much I completely forgot. ...But look, there's still water in it, and it's just gone a bit softer.
+    teach: { words: [すっかり] }
+    next: c_miwa
+
+  # The slip: agreeing that 美和 is clumsy. c_miwa_again offers the other two.
+  c_miwa:
+    type: choice
+    text: 佐藤さんは、あきれた顔で美和さんを見ている。
+    source: authored
+    hints:
+      ja: 佐藤さんは、自分の娘のことを、ちょっと悪く言いました。何と言うか、考えましょう。
+      note: 「あきれる」＝びっくりして、どう言っていいかわからない気持ちになる。
+      en: Sato-san is looking at Miwa-san with an exasperated face.
+    options:
+      - { text: いえ、私が話しすぎたんです。焦げなくて、よかったです。, en: "No, it's me — I talked too much. I'm glad nothing burnt.", next: knead2 }
+      - { text: 大丈夫ですよ。柔らかいほうが、おいしそうです。, en: "It's fine. Softer looks tastier, if anything.", next: knead2 }
+      - text: 本当ですね。美和さんって、不器用なんですね。
+        en: "You're right. Miwa-san really is clumsy, isn't she."
+        next: miwa_slip
+        etiquette:
+          ja: 親が自分の子供のことを「不器用で」などと悪く言うのは、たいてい謙遜です。外の人が「本当ですね」と同じことを言うと、相手を傷つけることがあります。ふつうは、やわらかく受けたり、その人のいいところを言ったりします。
+          en: When parents run down their own child in front of you ("she's so clumsy"), it is usually modesty. If an outsider agrees out loud, it can hurt. People normally soften it or say something kind about the person instead.
+
+  miwa_slip:
+    type: line
+    speaker: sato-musume
+    text: ……あはは。はい、よく言われます。
+    source: authored
+    hints:
+      ja: 美和さんは笑っていますが、ちょっと困った顔です。
+      note: 「よく言われます」＝ほかの人からも、何度も言われている。
+      en: ...Ha ha. Yes, people tell me that a lot.
+    next: c_miwa_again
+
+  c_miwa_again:
+    type: choice
+    text: 美和さんの笑顔が、少し困っているように見えた。しまった。
+    source: authored
+    hints:
+      ja: 美和さんを、ちょっと困らせてしまいました。やさしく言い直しましょう。
+      note: 「しまった」＝失敗した時に言う言葉。「笑顔」＝笑った顔。
+      en: Miwa-san's smile looked a little awkward. Oops.
+    options:
+      - { text: すみません、冗談です。私が話しすぎたんです。焦げなくて、よかったです。, en: "Sorry, I was joking. It's me — I talked too much. I'm glad nothing burnt.", next: knead2 }
+      - { text: すみません。……でも、柔らかいほうが、おいしそうですよ。, en: "Sorry. ...But softer looks tastier, if anything.", next: knead2 }
+
+  knead2:
+    type: line
+    speaker: sato
+    text: さあ、熱いうちに、もう一度こねて、丸く広げて、あんこを包むのよ。柏の葉は二十枚あるから、一人いくつずつ包めるかしら。
+    source: authored
+    hints:
+      ja: 蒸した生地を、またこねます。葉は二十枚です。一人がいくつ作れるか、佐藤さんが聞いています。
+      note: 「〜うちに」＝〜の間に（あとでは、できなくなる）。「いくつずつ」＝一人がそれぞれ、いくつ。
+      en: Now, knead it again while it's hot, spread it out round, and wrap the bean paste in it. We've got twenty kashiwa leaves, so how many can each of us make?
+    teach: { words: [広げる], grammar: [g-zutsu] }
+    next: count
+
+  # 四つ (四個, or 四枚 counting the leaves) each; kanji numerals also take digits and kana. Other numbers are in no list.
+  count:
+    type: input
+    text: 葉っぱは二十枚。ここにいるのは、佐藤さんと美和さんと中島さんと蓮くんと私の、五人だ。
+    source: authored
+    hints:
+      ja: 二十を、五人で分けます。「四つずつです」
+      note: 「〜ずつ」＝数のあとについて、「一人にそれぞれ同じだけ」。「四つ」の読み方は「よっつ」。
+      en: Twenty leaves. There are five of us here — Sato-san, Miwa-san, Nakajima-san, Ren-kun and me.
+    accept:
+      - prefix: ['', 一人, 一人で, 一人、, みんな, みんな、, 全員, 五人で, 五人なら, 二十枚だから, 二十枚だから一人, 二十枚を五人で, 二十枚を五人で分けると, じゃあ、一人]
+        core: [四つずつ, 四つずつです, 四つずつですね, 四つずつ包めます, 四つずつ作れます, 四つずつですか, 四つずつでしょうか, 四つずつになります, 四つずつかな, 四つずつだと思います, 四つずつですかね, 四個ずつ, 四個ずつです, 四個ずつ包めます, 四枚ずつ, 四枚ずつです, 四つ, 四つです, 四個, 四個です, 四つ包めます]
+    next: count_ok
+
+  count_ok:
+    type: line
+    speaker: sato
+    text: そうね、一人四つずつ。蓮くんも、四つ、がんばれる？
+    source: authored
+    hints:
+      ja: 五人で、一人が四つずつ作ります。蓮くんも四つ作ります。
+      note: 「四つずつ」＝一人にそれぞれ四つ。「がんばれる？」＝がんばることができる？（子供にやさしく聞く）
+      en: That's right, four each. Can you manage four too, Ren-kun?
+    teach: { grammar: [g-zutsu] }
+    next: wrap
+
+  wrap:
+    type: line
+    text: 手のひらで生地を丸く広げて、あんこをのせ、半分に折る。「がんばる！」と言った蓮くんのは、あんこが少しはみ出している。
+    source: authored
+    hints:
+      ja: 生地を広げて、あんこを入れて、二つに折りました。蓮くんのは、あんこが外に少し出ています。
+      note: 「手のひら」＝手の、内側の広い所。「折る」＝紙などを、曲げて重ねる。「はみ出す」＝中に入らないで、外に出る。
+      en: I spread the dough round in my palm, put the bean paste on, and fold it in half. Ren-kun, who said "I'll try my best!", has a bit of bean paste squeezing out of his.
+    teach: { words: [手のひら, 折る, はみ出す] }
+    next: ren_leaf
+
+  ren_leaf:
+    type: line
+    speaker: ren
+    text: お姉ちゃん、この葉っぱも、食べるの？
+    source: authored
+    hints:
+      ja: 蓮くんは、柏の葉も食べるのか、聞いています。
+      note: 「〜も」＝ほかの物と同じように。
+      en: Do we eat this leaf as well?
+    variants:
+      - when: { player: male }
+        text: お兄ちゃん、この葉っぱも、食べるの？
+        hints:
+          ja: 蓮くんは、柏の葉も食べるのか、聞いています。
+          note: 「〜も」＝ほかの物と同じように。
+          en: Do we eat this leaf as well?
+    next: c_leaf
+
+  # Both fine (not tracked).
+  c_leaf:
+    type: choice
+    text: 柏の葉は、食べない。佐藤さんに教わったことだ。
+    source: authored
+    hints:
+      ja: 蓮くんに、やさしく教えましょう。どちらを選んでもいいです。
+      note: 「教わる」＝教えてもらう。
+      en: You don't eat the kashiwa leaf. Sato-san taught me that.
+    options:
+      - { text: ううん、葉っぱは食べないんだよ。いいにおいがつくように、包むの。, en: "No, we don't eat the leaf. We wrap it so the mochi picks up the nice smell.", next: steam2 }
+      - { text: 葉っぱは、はがして、中のおもちだけ食べるんだよ。, en: "You peel the leaf off and eat just the mochi inside.", next: steam2 }
+
+  steam2:
+    type: line
+    text: 柏の葉で包んで、もう一度、蒸し器に入れる。しばらくすると、部屋じゅうに、柏の葉のいいにおいがした。
+    source: authored
+    hints:
+      ja: 葉で包んで、また蒸しました。部屋の中全部が、葉のいいにおいになりました。
+      note: 「〜じゅう」＝〜の全部。「部屋じゅう」＝部屋の、どこにも。「においがした」＝においを感じた。
+      en: We wrap them in the kashiwa leaves and put them back in the steamer. After a while, the whole room smells lovely of kashiwa leaves.
+    teach: { grammar: [g-ga-suru] }
+    next: eat
+
+  eat:
+    type: line
+    speaker: sato
+    text: さあ、できたわよ。柏の木はね、新しい芽が出るまで、古い葉っぱが落ちないの。蓮くんが、元気に大きくなりますように。いただきましょう。
+    source: authored
+    hints:
+      ja: 柏餅ができました。柏の葉のように、家族が続いて、蓮くんが元気に大きくなるように、という気持ちです。
+      note: 「芽」＝これから葉や花になる、小さい所。「〜ますように」＝そうなってほしいと願う言い方。
+      en: There, they're done. You know, the kashiwa oak doesn't drop its old leaves until the new buds come. May Ren-kun grow up big and strong. Let's eat.
+    teach: { words: [芽, 落ちる] }
+    next: taste
+
+  taste:
+    type: line
+    text: 葉っぱをはがして、一口食べる。もちもちしたおもちから、ほんのり葉っぱの香りがする。佐藤さんのあんこは、甘すぎなくて、やさしい味だ。
+    source: authored
+    hints:
+      ja: 葉をとって、食べました。おもちに、少し葉の香りがついています。あんこは、ちょうどいい甘さです。
+      note: 「はがす」＝ついている物を、とる。「ほんのり」＝少しだけ。「香りがする」＝いいにおいを感じる。
+      en: I peel off the leaf and take a bite. The soft, chewy mochi carries a faint scent of the leaf. Sato-san's bean paste isn't too sweet — a gentle taste.
+    teach: { words: [はがす, ほんのり], grammar: [g-ga-suru] }
+    next: invite
+
+  invite:
+    type: line
+    speaker: nakajima
+    text: '{player}さん、夕方、よかったら、一緒に川の鯉のぼりを見に行きませんか。今日までなんです。蓮が、どうしても見たいって。'
+    source: authored
+    hints:
+      ja: 中島さんは、夕方、川の鯉のぼりを一緒に見に行こうと言っています。鯉のぼりは、今日までです。
+      note: 「鯉のぼり」＝こどもの日に飾る、鯉の形ののぼり。「どうしても」＝何があっても、強く。
+      en: Would you like to come and see the carp streamers over the river with us this afternoon? Today's the last day. Ren's desperate to see them.
+    teach: { words: [鯉のぼり, どうしても] }
+    next: c_invite
+
+  # Both fine (not tracked).
+  c_invite:
+    type: choice
+    text: 蓮くんが、柏餅を持ったまま、じっとこっちを見ている。
+    source: authored
+    hints:
+      ja: 中島さんに、返事をしましょう。どちらを選んでもいいです。
+      note: 「〜たまま」＝〜した様子を変えないで。「じっと」＝動かないで。
+      en: Ren-kun is staring at me, a kashiwa-mochi still in his hand.
+    options:
+      - { text: ぜひ、ご一緒させてください。, en: "I'd love to come with you.", next: close }
+      - { text: 行きたいです！ 夜は銭湯の菖蒲湯に行くので、それまでなら。, en: "I'd love to! I'm going to the iris bath at the bathhouse tonight, so until then.", next: close }
+
+  close:
+    type: line
+    text: 十二時すぎ。残った柏餅を二つ、お皿にのせてもらって、部屋に戻った。ベランダの仕切りの向こうで、中島さんの小さいこいのぼりが、風に泳いでいる。
+    source: authored
+    hints:
+      ja: 柏餅を二つもらって、家に帰りました。となりのベランダで、こいのぼりが風にゆれています。
+      note: 「仕切り」＝場所を分ける、板やかべ。「泳ぐ」＝ここでは、こいのぼりが風の中で動くこと。
+      en: Just after twelve. Sato-san put two leftover kashiwa-mochi on a plate for me, and I went back to my flat. Beyond the balcony partition, Nakajima-san's little carp streamer is swimming in the wind.
+    teach: { words: [仕切り, 泳ぐ] }
+    next: done
+
+  done:
+    type: end
