@@ -15,3 +15,7 @@ No Gemini in Build 23: the controller does the language review and records it wi
 - No `sento_milk` read this time (the closing is the take-home 菖蒲 instead, to vary from days 23 and 151).
 - Pins: 菖蒲 1351480/1, 目当て 1535600/2 (aim), 菖蒲湯／厄よけ／かけ湯 glossed; readings 一人 ひとり, 過ごせる (base 過ごす), 勝負 しょうぶ, 節句 せっく.
 - Validator warnings kept: 菖蒲湯／厄よけ／かけ湯 (glossed), お待ち, お隣, せる (hint text).
+
+## Claude review (2026-12-25)
+
+Read in full in every profile (male variants: お兄ちゃん, the men's bath with the おじいさん); checked against canon (days 84, 146, 150, 151) and news 157; no changes. Set `review: ai-checked`.

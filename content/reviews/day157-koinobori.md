@@ -14,3 +14,7 @@ No Gemini in Build 23: the controller does the language review and records it wi
 - Variants: 蓮くん's お姉ちゃん／お兄ちゃん (ren_why, ren_bye). The player's casual lines to 蓮くん have no first person.
 - Readings: 間 あいだ, 二人 ふたり, 四時 よじ, 鯉 こい, 竜 りゅう; 菖蒲湯 glossed (as day 151).
 - Validator warnings kept: 中央公園 (proper name), 菖蒲湯 (glossed), 通れる／せる (hint text).
+
+## Claude review (2026-12-25)
+
+Read in full in every profile (male variants: お兄ちゃん, the men's bath with the おじいさん); checked against canon (days 84, 146, 150, 151) and news 157; no changes. Set `review: ai-checked`.
