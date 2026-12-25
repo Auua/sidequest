@@ -13,3 +13,7 @@ No Gemini in Build 21: the controller does the language review and records it wi
 - Pins: のぞく 1470840/3 (peek into a shop/library), 守る 1327120/2 (abide by), 午前中 1269070 (merged), 読み終わる 1915110 (読み終わっ merged with base), 短編集 authored gloss (not in JMdict). Readings in the flyer: （木） もく, （水） すい, 一人 ひとり, 十冊 じゅっさつ.
 - validate warnings kept: 十冊 (reading pin), 短編集 (gloss), せる (困らせ split), 作れる／寄れる (potentials).
 - Choices made (invented canon): her book 『川沿いの町で』 (a short-story collection, second floor near the window); she is one of Saturday's 紙芝居 readers; a library card takes about five minutes with ID showing your address. The library card stays untracked (day 114 left it open), so the player chooses again.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

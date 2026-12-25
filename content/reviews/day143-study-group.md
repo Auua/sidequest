@@ -14,3 +14,10 @@ No Gemini in Build 21: the controller does the language review and records it wi
 - validate warnings kept: せる (kuromoji splits 聞かせていただけ in f_join and させ in a hint), 思い出せる (hint only).
 - Choices made: the group meets Mondays and Wednesdays at 六時 until the exam (the plan said 週に二回); 高橋さん's Kansai kept light (ほな, ええ, そやね, 来はった, 知らん, ほんまに, よう知ってはりますね).
 - Sources: all authored; Tatoeba had 週に二回 sentences (159391, 162600) but none for the scene.
+
+## Claude review (2026-12-25)
+
+- `s_role`: 鈴木さん said 心強いです on day 142 → 「助かります」 (teach 助かる).
+- `advice`: 去年の自分 implied she sat an exam last year → 新人のころの自分.
+- `quiz`/`t_right`: 毎日三時 could read as 3 p.m. → 毎晩三時.
+Set `review: ai-checked`.

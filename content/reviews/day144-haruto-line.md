@@ -12,3 +12,7 @@ No Gemini in Build 21: the controller does the language review and records it wi
 - Pins: 地元 1421060/2 (local). Readings: デパ地下 merged (でぱちか), 一階 いっかい, 辛口, 和菓子, 名店, 二十五日, 笑 わら. 地下 is taught alone (merging 地下一階 had no entry).
 - validate warnings kept: ハルト, 選べる／買える (hints), せる (気をつかわせ split).
 - Choices made: he looked after work today; Saturday is taken by the 藤井さん tour (day 146), so Sunday; lunch after choosing.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

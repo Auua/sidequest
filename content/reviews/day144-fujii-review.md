@@ -17,3 +17,7 @@ No Gemini in Build 21: the controller does the language review and records it wi
 - Pins: 本番 1523150/5 (production environment, as elsewhere), 試しに 2826921 (merged reading ためしに), 空 1245280/1 (から), 通る 1433030/8 (pass a test), 外す 1203270/2 (exclude).
 - validate warnings kept: ステージング (not in JMdict), 本当は (hint), させる／せる (見させて split).
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

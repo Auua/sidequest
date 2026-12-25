@@ -16,3 +16,7 @@ No Gemini in Build 21: the controller does the language review and records it wi
 - validate warnings kept: 七時半 (clock time), 帰れる／乗れる (potentials, not taught).
 - Sources: all authored; Tatoeba had 雨が止めば sentences (80376, 204786) but none fitting the scene unchanged.
 - Choices made: she owns a raincoat from last year; the 管理人 is a walk-on (literal speaker label). Leaves at 七時四十分 by bike; on the platform at 八時五分.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.
