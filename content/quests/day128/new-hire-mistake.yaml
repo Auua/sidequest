@@ -1,0 +1,335 @@
+# Day 128, 夕方 at the office (Tuesday 6 April 2027; all profiles; C). Story ruling 6. 藤井さん's first mistake: at about
+#   四時半 she pushed her practice code to the main branch (メインブランチ) instead of her own; main goes to staging
+#   automatically, so the 予約システム's staging booking screen showed an error. She tried to undo it alone for half an
+#   hour (戻そうとした), then came to the player at 五時, white-faced, apologising over and over. Asking her why she didn't
+#   check first is the slip; the player says sorry won't fix it, or asks what she did step by step. 今さら謝っても始まらない。
+#   まず、直そう (narration). 高橋さん (servers, Kansai touch): not production; a revert puts it back; 藤井さん typed the revert
+#   with him beside her; the screen was back ten minutes later. 藤井さん: maybe she isn't cut out for it. The player
+#   remembers her December release (day 15: the staging settings file, 12,480 orders deleted on production) and tells it,
+#   or lets 鈴木さん talk; 鈴木さん: the backup page he deleted (day 17), an hour alone; 落ち込んでも始まらないですよ. The
+#   player: next time, don't worry alone (the player's day-123 words); 藤井さん: 一人で悩んでいても、始まらなかったですね.
+#   高橋さん will make main protected tomorrow (仕組みで防ぐ, like 部長 on day 15). 部長: everyone does it once.
+# Canon before today: day 15 (the incident; 部長: the procedure, not a person), day 17 (鈴木さん deleted the 手順書 page,
+#   struggled alone an hour), day 120 (manual rules), day 123 (「わからない時は、一人で悩まないで、すぐ聞いて」), day 124
+#   (Git from university; 高橋さん looks after servers), day127-sato-dinner (佐藤さん's pot).
+# Flow: open → fujii_confess → fujii_alone (ようとした) → react (choice; etiquette: どうして確認しなかったの → react_slip →
+#   react_again) → calm (ても始まらない) → takahashi → revert → fujii_down → remember → story (choice, both fine) →
+#   own_story | (to suzuki_story) → suzuki_story (落ち込んでも始まらない) → advice (choice, both fine) → fujii_promise
+#   (悩んでいても始まらなかった) → takahashi_fix → bucho → fujii_end → close → done.
+# Grammar: target g-temo-hajimaranai (vault "Vても始まらない (turha tehda)"): calm, suzuki_story, fujii_promise — every
+#   path. Review g-you-to-suru: fujii_alone.
+# Speech: 藤井さん polite; 鈴木さん polite; 高橋さん polite with a little Kansai (ほんま, 〜へん); 部長 plain; the player
+#   casual to 藤井さん and 鈴木さん (male variants: 僕).
+# Etiquette point: when a newcomer reports a mistake, people usually deal with the fix first and look at the cause
+#   calmly later; asking "why didn't you check?" straight away, in front of others, mostly makes them afraid to report
+#   next time (hedged).
+# Reads: none. Flags set: none. Relationships: fujii +1 (story).
+# New canon (docs/canon.md "Day 128 new hire mistake").
+id: day128-new-hire-mistake
+title: 夕方・藤井さんのミス
+review: unreviewed
+# validate warnings kept: 四時半／十分後／一万二千件 (merged for their readings; not taught), ステージング／リバート (authored
+#   glosses), Git, せる, 送れる (from hints). Furigana right (export).
+start: open
+readings:
+  藤井: ふじい
+  鈴木: すずき
+  高橋: たかはし
+  部長: ぶちょう
+  四時半: よじはん
+  五時: ごじ
+  六時: ろくじ
+  十分後: じゅっぷんご
+  三十分: さんじゅっぷん
+  一時間: いちじかん
+  十二月: じゅうにがつ
+  一万二千件: いちまんにせんけん
+  手順書: てじゅんしょ
+  予約: よやく
+  本番: ほんばん
+  一人: ひとり
+senses:
+  ブランチ: { id: 1114070, sense: 1 }
+  プッシュ: { id: 1115240, sense: 3 }   # メインブランチにプッシュ: "pushing (an update, content, etc.)"
+  戻す: { id: 1535850, sense: 1 }
+  向く: { id: 1277080, sense: 4 }       # 向いていない: "to be suited to"
+  落ち込む: { id: 1548570, sense: 1 }
+  真っ青: { id: 1604080, sense: 2 }     # 真っ青な顔: "ghastly pale"
+  仕組み: { id: 1594180, sense: 1 }
+  元: { id: 2219590, sense: 2 }        # 元に戻った: "earlier times" (its former state)
+  リバート: { gloss: "revert (undoing a change in version control)" }
+  ステージング: { gloss: "staging (the test copy of a system, before production)" }
+  本番: { id: 1523150, sense: 5 }   # 本番やない: "production environment"
+nodes:
+  open:
+    type: line
+    text: 夕方五時。健康診断のあとの午後は、いつもどおりの仕事だった。そこへ、藤井さんが、真っ青な顔で席に来た。
+    source: authored
+    hints:
+      ja: 午後は、ふつうに仕事をしていました。五時に、藤井さんが、とても心配そうな顔で来ました。
+      note: 「いつもどおり」＝いつもと同じ。「真っ青」＝ここでは、顔色がとても悪い様子。
+      en: Five in the afternoon. After the health check, the afternoon was work as usual. Then Fujii-san comes over to my desk, white as a sheet.
+    teach: { words: [真っ青] }
+    next: fujii_confess
+
+  fujii_confess:
+    type: line
+    speaker: fujii
+    text: すみません……。練習のコードを、自分のブランチじゃなくて、メインブランチにプッシュしてしまいました。ステージングの予約画面が、エラーになっています。
+    source: authored
+    hints:
+      ja: 藤井さんは、練習のコードを、まちがった場所に送ってしまいました。テスト用の予約システムが、動かなくなりました。
+      note: 「ブランチ」＝Gitで、作業を分けておく所。「プッシュ」＝自分のコードを、みんなの所に送ること。「ステージング」＝本番の前に試す、テスト用のシステム。
+      en: I'm sorry... I pushed my practice code to the main branch instead of my own branch. The staging booking screen is showing an error.
+    teach: { words: [ブランチ, プッシュ, ステージング] }
+    next: fujii_alone
+
+  fujii_alone:
+    type: line
+    speaker: fujii
+    text: 四時半ごろ気づいて、自分で戻そうとしたんですけど、どんどん分からなくなって……。本当に、すみません。すみません。
+    source: authored
+    hints:
+      ja: 藤井さんは、三十分前に気がついて、一人で直してみましたが、できませんでした。何回もあやまっています。
+      note: 「気づく」＝分かる、気がつく。「戻す」＝前の様子にする。「Vようとする」＝やってみる。「どんどん」＝どんどん進む様子。
+      en: I noticed around half past four and tried to undo it myself, but I got more and more lost... I'm really sorry. I'm so sorry.
+    teach: { words: [気づく, 戻す], grammar: [g-you-to-suru] }
+    next: react
+
+  # The slip: asking why she didn't check. react_again offers the other two.
+  react:
+    type: choice
+    text: 藤井さんは、何度も頭を下げている。
+    source: authored
+    hints:
+      ja: 藤井さんは、何回もあやまっています。最初に何と言いましょうか。
+      note: 「頭を下げる」＝おじぎをする。あやまる時にもする。
+      en: Fujii-san keeps bowing her head again and again.
+    options:
+      - text: 謝っても始まらないよ。まず、一緒に直そう。
+        en: Apologising won't fix it. First, let's put it right together.
+        next: calm
+      - text: 大丈夫。まず、何をしたか、順番に教えて。
+        en: It's okay. First, tell me what you did, step by step.
+        next: calm
+      - text: どうして、プッシュする前に確認しなかったの？
+        en: Why didn't you check before pushing?
+        next: react_slip
+        etiquette:
+          ja: 新しい人がミスを報告してきた時は、まず一緒に直して、原因は落ち着いてから話すことが多いです。すぐに「どうして」と聞くと、特にまわりに人がいる所では、次からミスを言いにくくなってしまうことがあります。
+          en: When a newcomer reports a mistake, people usually fix it together first and talk about the cause once things have calmed down. Asking "why?" straight away, especially with others around, can make them reluctant to report the next one.
+
+  react_slip:
+    type: line
+    text: 藤井さんの目に、涙がたまった。隣の席の鈴木さんが、心配そうにこっちを見ている。……今、聞くことじゃなかった。
+    source: authored
+    hints:
+      ja: 藤井さんは、泣きそうです。鈴木さんも心配しています。今は、理由を聞く時ではありませんでした。
+      note: 「涙がたまる」＝目に涙がいっぱいになる。「Vことじゃなかった」＝Vするべきではなかった。
+      en: Tears well up in Fujii-san's eyes. Suzuki-san at the next desk is watching anxiously. ...That wasn't the thing to ask right now.
+    teach: { words: [涙] }
+    next: react_again
+
+  react_again:
+    type: choice
+    text: 原因は、あとでいい。
+    source: authored
+    hints:
+      ja: なぜそうなったかは、あとで考えます。今は、どうしますか。
+      note: 「原因」＝何かが起きた、もとになったこと。
+      en: The cause can wait.
+    options:
+      - text: ごめん。謝っても始まらないよ。まず、一緒に直そう。
+        en: Sorry. Apologising won't fix it. First, let's put it right together.
+        next: calm
+      - text: ごめん。大丈夫。まず、何をしたか、順番に教えて。
+        en: Sorry. It's okay. First, tell me what you did, step by step.
+        next: calm
+
+  calm:
+    type: line
+    text: 今さら謝っても始まらない。まず、直そう。サーバーのことなら、高橋さんだ。
+    source: authored
+    hints:
+      ja: もう起きたことは変わりません。あやまるより、先に直すことが大事です。サーバーは高橋さんの担当です。
+      note: 「今さら」＝もう遅い今になって。「Vても始まらない」＝Vしても、何にもならない。
+      en: There's no point apologising now. First we fix it. For anything to do with servers, it's Takahashi-san.
+    teach: { words: [今さら], grammar: [g-temo-hajimaranai] }
+    next: takahashi
+
+  takahashi:
+    type: line
+    speaker: takahashi
+    text: ああ、ステージングが止まってたのは、それですか。本番やないから、心配いりませんよ。リバートすれば、すぐ戻ります。ほんま、よくあることです。
+    source: authored
+    hints:
+      ja: 高橋さんは、本番のシステムではないので、大丈夫だと言っています。前の状態に戻せば、すぐ直ります。
+      note: 「本番」＝お客様が使う、本当のシステム。「〜やない」＝「〜じゃない」の関西の言い方。「リバート」＝変更を取り消して、前の状態に戻すこと。
+      en: Ah, so that's why staging was down. It's not production, so there's nothing to worry about. If we revert it, it'll be back straight away. Honestly, it happens all the time.
+    teach: { words: [本番, リバート] }
+    next: revert
+
+  revert:
+    type: line
+    text: 高橋さんに横で見てもらいながら、藤井さんが自分でリバートのコマンドを打った。十分後、ステージングの予約画面が、元に戻った。
+    source: authored
+    hints:
+      ja: 藤井さんが、高橋さんに教えてもらって、自分で直しました。十分で、予約の画面が前のように動きました。
+      note: 「コマンドを打つ」＝コンピューターへの命令を、キーボードで入力する。「元に戻る」＝前と同じ様子になる。
+      en: With Takahashi-san watching beside her, Fujii-san types the revert command herself. Ten minutes later, the staging booking screen is back to normal.
+    teach: { words: [元] }
+    next: fujii_down
+
+  fujii_down:
+    type: line
+    speaker: fujii
+    text: ……直って、よかったです。でも、私、この仕事に向いていないのかもしれません。入って一週間もたたないのに、迷惑をかけてばかりで。
+    source: authored
+    hints:
+      ja: システムは直りましたが、藤井さんは、自分はこの仕事に合っていないと思って、落ち込んでいます。
+      note: 「向いている」＝その人に合っている。「迷惑をかける」＝ほかの人を困らせる。「Vてばかり」＝いつもVしている。
+      en: ...I'm glad it's fixed. But maybe I'm just not cut out for this job. I haven't even been here a week, and all I do is cause trouble.
+    teach: { words: [向く, 迷惑] }
+    next: remember
+
+  remember:
+    type: line
+    text: 去年の十二月を思い出した。私のリリースで、ステージング用のファイルが本番に入って、注文のデータが一万二千件も消えた。あの朝の気持ちは、今でも覚えている。
+    source: authored
+    hints:
+      ja: あなたも、去年、大きなミスをしました。本番のデータが、たくさん消えました。その時の気持ちを、覚えています。
+      note: 「リリース」＝新しいシステムを、お客様が使えるようにすること。「件」＝データやメールなどを数える言葉。「消える」＝なくなる。
+      en: I think back to last December. In my release, a staging file got into production, and twelve thousand orders' worth of data vanished. I still remember how I felt that morning.
+    teach: { words: [消える] }
+    next: story
+
+  # Both fine (fujii +1; not tracked which): tell her own December story, or look at 鈴木さん. Male players: 僕.
+  story:
+    type: choice
+    text: 藤井さんに、何と言おう？
+    source: authored
+    hints:
+      ja: 藤井さんを元気にしたいです。自分の話をするか、鈴木さんに話してもらうか、選びましょう。
+      note: 「元気にする」＝明るい気持ちにする。
+      en: What shall I say to Fujii-san?
+    options:
+      - text: 私なんか、去年の十二月に、本番のデータを一万二千件も消しちゃったんだよ。
+        en: Me? Last December I wiped twelve thousand records from production.
+        next: own_story
+        effects: { relationships: { fujii: 1 } }
+      - text: （鈴木さんのほうを見る。）鈴木さんにも、そういうこと、あったよね？
+        en: (Look over at Suzuki-san.) You've had something like that too, haven't you?
+        next: suzuki_story
+        effects: { relationships: { fujii: 1 } }
+    variants:
+      - when: { player: male }
+        options:
+          - text: 僕なんか、去年の十二月に、本番のデータを一万二千件も消しちゃったんだよ。
+            en: Me? Last December I wiped twelve thousand records from production.
+            next: own_story
+            effects: { relationships: { fujii: 1 } }
+          - text: （鈴木さんのほうを見る。）鈴木さんにも、そういうこと、あったよね？
+            en: (Look over at Suzuki-san.) You've had something like that too, haven't you?
+            next: suzuki_story
+            effects: { relationships: { fujii: 1 } }
+
+  own_story:
+    type: line
+    speaker: fujii
+    text: えっ、{player}さんが……？ 本番で、ですか？
+    source: authored
+    hints:
+      ja: 藤井さんは、あなたが本番でミスをしたと聞いて、とても驚いています。
+      note: 「えっ」＝驚いた時の声。
+      en: What — you? On production?
+    next: suzuki_story
+
+  suzuki_story:
+    type: line
+    speaker: suzuki
+    text: 僕も、去年の十二月に、手順書のページを丸ごと消しちゃって、一時間も一人で悩んでいました。だから、藤井さん、落ち込んでも始まらないですよ。大事なのは、次にどうするかです。
+    source: authored
+    hints:
+      ja: 鈴木さんも、去年、大きなミスをしました。落ち込むより、次にどうするかを考えるのが大事だと言っています。
+      note: 「丸ごと」＝全部。「悩む」＝どうしたらいいか、ずっと考えて苦しむ。「Vても始まらない」＝Vしても、何にもならない。
+      en: Last December I deleted a whole page of the manual and agonised over it on my own for a full hour. So, Fujii-san, there's no point feeling down. What matters is what you do next.
+    teach: { words: [丸ごと, 悩む, 落ち込む], grammar: [g-temo-hajimaranai] }
+    next: advice
+
+  # Both fine (not tracked): the player's own day-123 words.
+  advice:
+    type: choice
+    text: 四時半から五時まで、藤井さんは一人で悩んでいたんだ。
+    source: authored
+    hints:
+      ja: 藤井さんは、三十分、だれにも聞かないで、一人で困っていました。何と言いましょうか。
+      note: 「悩む」＝どうしたらいいか、ずっと考えて苦しむ。
+      en: From half past four to five, Fujii-san was struggling on her own.
+    options:
+      - text: 次からは、困ったら、一人で悩まないで、すぐ声をかけてね。
+        en: From now on, if you're stuck, don't struggle on your own — just give me a shout straight away.
+        next: fujii_promise
+      - text: 気づいた時にすぐ言ってくれたら、もっと早く直せたよ。次は、すぐ呼んでね。
+        en: If you'd told me as soon as you noticed, we could have fixed it sooner. Next time, call me right away.
+        next: fujii_promise
+
+  fujii_promise:
+    type: line
+    speaker: fujii
+    text: はい……。三十分も一人で悩んでいても、始まらなかったですね。次は、すぐ聞きます。
+    source: authored
+    hints:
+      ja: 藤井さんは、一人で悩んでも意味がなかったと分かりました。次は、すぐに人に聞くつもりです。
+      note: 「Vていても始まらない」＝ずっとVしていても、何にもならない。
+      en: Yes... Agonising alone for half an hour didn't get me anywhere, did it. Next time, I'll ask straight away.
+    teach: { grammar: [g-temo-hajimaranai] }
+    next: takahashi_fix
+
+  takahashi_fix:
+    type: line
+    speaker: takahashi
+    text: 明日、メインブランチには、直接プッシュできへんように設定しておきます。人やなくて、仕組みで防ぎましょう。
+    source: authored
+    hints:
+      ja: 高橋さんは、明日、メインブランチに直接送れないようにします。人が気をつけるだけでなく、システムでミスを止めます。
+      note: 「〜できへん」＝「〜できない」の関西の言い方。「仕組み」＝物事が動くための、決まったやり方。「防ぐ」＝悪いことが起きないようにする。
+      en: Tomorrow I'll set it up so nobody can push straight to the main branch. Let's prevent it with the system, not with people.
+    teach: { words: [仕組み, 防ぐ] }
+    next: bucho
+
+  bucho:
+    type: line
+    speaker: yamamoto
+    text: 誰でも、一度はやるものだ。藤井さん、ちゃんと報告してくれて、ありがとう。次は、もう少し早く頼むぞ。
+    source: authored
+    hints:
+      ja: 部長は、ミスはだれでもするものだと言っています。報告したことにお礼を言いました。次は、もっと早く言ってほしいそうです。
+      note: 「Vものだ」＝ふつう、そういうものだ。「報告」＝起きたことを、上の人に伝えること。
+      en: Everyone does it once. Fujii-san, thank you for reporting it properly. Next time, a bit sooner, please.
+    teach: { words: [報告] }
+    next: fujii_end
+
+  fujii_end:
+    type: line
+    speaker: fujii
+    text: はい！ 明日から、プッシュの前に、ブランチの名前を三回確かめます。
+    source: authored
+    hints:
+      ja: 藤井さんは、明日から、コードを送る前に、ブランチの名前をよく見るつもりです。
+      note: 「確かめる」＝まちがいがないか、調べる。
+      en: Yes! From tomorrow I'll check the branch name three times before I push.
+    teach: { words: [確かめる] }
+    next: close
+
+  close:
+    type: line
+    text: 六時。窓の外は、まだ明るい。藤井さんは、少し笑って帰っていった。今夜は、佐藤さんの鍋で、お味噌汁を作ってみるそうだ。
+    source: authored
+    hints:
+      ja: 六時になりました。藤井さんは、少し元気になって帰りました。今夜は、もらった鍋で、料理をするそうです。
+      note: 「〜そうだ」＝人から聞いた話。「Vてみる」＝ためしにVする。
+      en: Six o'clock. It's still light outside. Fujii-san heads home with a small smile. Tonight she's going to try making miso soup in Sato-san's pot, she says.
+    next: done
+
+  done:
+    type: end
