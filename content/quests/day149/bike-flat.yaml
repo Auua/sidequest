@@ -1,0 +1,374 @@
+# Day 149, 夕方 at 駅前の自転車屋 (Tuesday 27 April 2027; station away slot `bike-shop`, all profiles; story ruling 3;
+#   C T). Back at the 市営 駅前駐輪場 at 六時半 the back tyre of her 水色 bicycle is flat. She pushes it through the
+#   商店街 (inside the street you get off and push, canon day 146) to the 自転車屋 at the far end. The 店長 (gruff, kind;
+#   he remembers her and 藤井さん) shows her: press the tyre, dip the tube in water (泡が出る), a small 釘 in the tyre;
+#   パンク修理 千円, about thirty minutes; tip: 月に一回、空気を入れな; she pumps it herself with the shop's free pump.
+# Canon before today: day 135 (the bicycle: 水色 city bike, 二十七インチ, 三段変速; the 店長's speech 〜かい, 〜だぞ,
+#   〜な(よ); 雨の日は滑るぞ), day 143 (the first bicycle commute, `commute_rain` = ride | walk; the 駐輪場 ¥150 a day /
+#   ¥1,800 a month), day 146 (藤井さん's クリーム色 used bicycle from this shop; 商店街の中は、降りて押す).
+# Flow: open → commute (branch on commute_rain: walk → c_walk | ride or unset → c_ride) → push → t_hi (typed: the flat
+#   back tyre) → t_press (指で押してごらん: target) → p_soft → t_tube (水の中に入れてごらん: target) → p_bubble → t_nail →
+#   react (choice; etiquette: blaming the bicycle → slip → again) → t_fix (千円, 三十分) → wait → t_fujii → fujii_c
+#   (choice, both fine) → t_good → t_air (月に一回) → t_pump (自分で入れてごらん: target) → p_pump → air_q (typed: 月に
+#   一回) → pay → close → done.
+# Grammar: g-te-goran (day-149 target for this quest; every path, no variants): t_press (ここ、指で押してごらん),
+#   t_tube (この水の中に、チューブを少しずつ入れてごらん), t_pump (今、自分で入れてごらん). An older shopkeeper to a
+#   younger customer, as the note's scope allows (said to children and people younger than you). Review:
+#   g-yasui-nikui (t_air パンクしやすい).
+# Speech: the 店長 plain and gruff (おう, 〜かい, 〜だぞ, 〜だろ, 〜な, 〜なよ); the player polite (no first person).
+# Etiquette point (hedged): telling a shopkeeper that the bicycle he sold you is weak, when a nail on the road caused
+#   the puncture, can sound like blaming him; people usually just ask whether it can be fixed.
+# Reads: commute_rain (walk → c_walk; ride or unset → c_ride). Flags set: none.
+# New canon (docs/canon.md "Day 149 bike flat").
+id: day149-bike-flat
+title: 夕方・後ろのタイヤ
+review: unreviewed
+start: open
+readings:
+  六時半: ろくじはん
+  店長: てんちょう
+  自転車屋: じてんしゃや
+  水色: みずいろ
+  駐輪場: ちゅうりんじょう
+  千円: せんえん
+  三十分: さんじゅっぷん
+  一回: いっかい
+  一か月: いっかげつ
+  空気入れ: くうきいれ
+  藤井: ふじい
+  仙台: せんだい
+  少しずつ: すこしずつ
+  川沿い: かわぞい
+  クリーム色: くりーむいろ
+  へこん: { reading: へこん, base: へこむ }
+senses:
+  パンク: { id: 1103110, sense: 1 }    # "flat tyre"
+  穴: { id: 1254480, sense: 1 }
+  刺さる: { id: 1306390, sense: 1 }
+  抜ける: { id: 1478200, sense: 1 }
+  運: 1172610
+  固い: { id: 1257110, sense: 1 }
+  空気: { id: 1245470, sense: 1 }
+  ただ: { id: 1538900, sense: 2 }      # ただで使う: "free of charge"
+nodes:
+  open:
+    type: line
+    text: 六時半、駅前の駐輪場。自転車を出そうとしたら、後ろのタイヤの空気が抜けて、ぺちゃんこになっていた。
+    source: authored
+    hints:
+      ja: 駅の自転車置き場で、自転車の後ろのタイヤに空気がないことに気がつきました。
+      note: 「駐輪場」＝自転車を止めておく所。「空気が抜ける」＝中の空気が外に出てしまう。「ぺちゃんこ」＝つぶれて平らになった様子。
+      en: Half past six, the bike parking by the station. When I went to take my bicycle out, the back tyre had lost its air and was completely flat.
+    teach: { words: [タイヤ, 空気, 抜ける] }
+    next: commute
+
+  commute:
+    type: branch
+    if: { flag: commute_rain, equals: walk }
+    then: c_walk
+    else: c_ride
+
+  c_walk:
+    type: line
+    text: 雨の水曜日は歩いたけれど、次の日からは、晴れた日は自転車で来ている。今朝も、何もなかったのに。
+    source: authored
+    hints:
+      ja: 雨の日は歩きましたが、そのあと、天気がいい日は自転車で通っています。今朝は問題ありませんでした。
+      note: 「〜のに」＝思っていたことと違う、という気持ち。「晴れる」＝雲がなくて、いい天気になる。
+      en: I walked on that rainy Wednesday, but since the day after I've been cycling in on fine days. There was nothing wrong this morning.
+    next: push
+
+  c_ride:
+    type: line
+    text: 雨の水曜日から、晴れた日は、だいたい自転車で来ている。今朝も、何もなかったのに。
+    source: authored
+    hints:
+      ja: 雨の日から、天気がいい日は、ほとんど自転車で通っています。今朝は問題ありませんでした。
+      note: 「だいたい」＝ほとんど。「〜のに」＝思っていたことと違う、という気持ち。
+      en: Since that rainy Wednesday I've been cycling in on most fine days. There was nothing wrong this morning.
+    next: push
+
+  push:
+    type: line
+    text: これでは乗れない。商店街のいちばん奥の自転車屋まで、押していくことにした。商店街の中は、どうせ降りて押す道だ。
+    source: authored
+    hints:
+      ja: 乗ることができないので、自転車を押して、自転車屋まで歩きました。商店街の中は、もともと自転車を降りて歩く所です。
+      note: 「奥」＝入口から遠い所。「押していく」＝押しながら、行く。「どうせ」＝どちらにしても。
+      en: I can't ride it like this. I decided to push it to the bike shop at the far end of the shopping street. Inside the street you have to get off and push anyway.
+    teach: { words: [奥, どうせ] }
+    next: t_hi
+
+  # Typed: the back tyre is flat (パンク／空気が抜けた). Rejected: bare はい／こんばんは, 前のタイヤ… (open says the back),
+  #   ブレーキが壊れました.
+  t_hi:
+    type: input
+    speaker: bike-staff
+    text: おう、水色の自転車のお客さんじゃないか。どうした？
+    source: authored
+    hints:
+      ja: 後ろのタイヤに空気がありません。「後ろのタイヤがパンクしたみたいなんです」と言いましょう。
+      note: 「パンク」＝タイヤに穴があいて、空気が抜けること。「〜みたいなんです」＝たぶんそうだ、と説明する言い方。
+      en: Well, if it isn't the customer with the light-blue bike. What's up?
+    accept:
+      - 後ろのタイヤがパンクしたみたいなんです
+      - prefix: ['', 実は、, 後ろのタイヤが, あの、後ろのタイヤが]
+        core: [パンクしたみたいなんです, パンクしたみたいです, パンクしました, パンクしたんです, パンクしてしまいました, パンクしちゃいました,
+          パンクしたようです, パンクしたかもしれません, 空気が抜けてしまいました, 空気が抜けたんです, 空気が抜けました, 空気が抜けちゃったんです,
+          ぺちゃんこなんです, ぺちゃんこになってしまいました, ぺちゃんこになりました]
+      - prefix: ['', 実は、]
+        core: [後ろのタイヤの空気が抜けてしまいました, 後ろのタイヤの空気が抜けたんです, 後ろのタイヤの空気が抜けました, パンクみたいです,
+          パンクです, タイヤがパンクしました, タイヤがパンクしたみたいなんです, タイヤがパンクしたみたいです, パンクしたみたいなんですが, 後ろのタイヤがパンクしたみたいなんですが,
+          パンクを直してもらえますか, パンクを直してください, パンク修理をお願いします, パンクを直してほしいんですが, 後ろのタイヤがパンクしたので、見てもらえますか,
+          パンクしたので、直してもらえますか, タイヤの空気が抜けてしまいました, 後ろのタイヤがおかしいんです]
+    next: t_press
+
+  t_press:
+    type: line
+    speaker: bike-staff
+    text: どれどれ。……ここ、タイヤを、指で押してごらん。
+    source: authored
+    hints:
+      ja: 店長さんは、タイヤを指で押してみるように、言いました。
+      note: 「押してごらん」＝押してみて（年上の人が、年下の人にすすめる言い方）。「どれどれ」＝見せて、という時の言葉。「指」＝手の先の五本。
+      en: Let's see... Here, press the tyre with your finger.
+    teach: { words: [指], grammar: [g-te-goran] }
+    next: p_soft
+
+  p_soft:
+    type: line
+    text: 押してみると、タイヤは、ぐにゃっと、へこんだ。朝は、固かったのに。
+    source: authored
+    hints:
+      ja: 押したら、タイヤがやわらかくて、中に入りました。朝は、かたかったです。
+      note: 「へこむ」＝押されて、中に入った形になる。「固い」＝押しても形が変わらない。「ぐにゃっと」＝やわらかく曲がる様子。
+      en: When I pressed it, the tyre squashed right in. It was firm this morning.
+    teach: { words: [へこむ, 固い] }
+    next: t_tube
+
+  t_tube:
+    type: line
+    speaker: bike-staff
+    text: 中のチューブを出すぞ。……ほら、この水の中に、チューブを少しずつ入れてごらん。泡が出るところが、穴だ。
+    source: authored
+    hints:
+      ja: 店長さんは、タイヤの中のチューブを出しました。チューブを水に入れて、泡が出る所を見るように言いました。そこに穴があります。
+      note: 「入れてごらん」＝入れてみて（〜てごらん）。「泡」＝水の中の、小さい空気の玉。「穴」＝あいている所。「少しずつ」＝少しだけ、何回も。
+      en: I'll take the inner tube out. ...There, put the tube into this water a little at a time. Where the bubbles come out, that's the hole.
+    teach: { words: [チューブ, 泡, 穴], grammar: [g-te-goran] }
+    next: p_bubble
+
+  p_bubble:
+    type: line
+    text: 少しずつ回していくと、ある所から、小さな泡が、ぷくぷくと出てきた。
+    source: authored
+    hints:
+      ja: チューブを回しながら水に入れると、一つの所から、泡がたくさん出ました。
+      note: 「回す」＝ぐるっと動かす。「ぷくぷく」＝泡が続けて出る様子。
+      en: As I turned it bit by bit, little bubbles started fizzing out from one spot.
+    teach: { words: [回す] }
+    next: t_nail
+
+  t_nail:
+    type: line
+    speaker: bike-staff
+    text: あったな。……ほら、タイヤのここに、小さい釘が刺さってた。これだ。
+    source: authored
+    hints:
+      ja: 穴が見つかりました。タイヤに、小さな釘が入っていました。それがパンクの原因です。
+      note: 「釘」＝木などに打つ、細くてとがった金物。「刺さる」＝とがった物が、中に入る。「刺さってた」＝刺さっていた（話し言葉）。
+      en: There it is. ...Look, a little nail was stuck in the tyre, right here. That's your culprit.
+    teach: { words: [釘, 刺さる] }
+    next: react
+
+  # Options 1–2 fine; option 3 is the slip (its en is literal) → slip → again (the other two).
+  react:
+    type: choice
+    text: 小さい釘を、店長さんが、指でつまんで見せてくれた。
+    source: authored
+    hints:
+      ja: パンクの原因の釘を見ました。店長さんに、何か言いましょう。
+      note: 「つまむ」＝指の先で、はさんで持つ。
+      en: The 店長 held up the little nail between his fingers to show me.
+    options:
+      - text: 釘だったんですか。全然気がつきませんでした。
+        en: It was a nail? I didn't notice at all.
+        next: t_fix
+      - text: 直りますか。
+        en: Can it be fixed?
+        next: t_fix
+      - text: 買ったばかりなのに、もうパンクするなんて、この自転車、弱いんですね。
+        en: I've only just bought it and it's already got a puncture. This bike must be weak.
+        next: slip
+        etiquette:
+          ja: 道に落ちていた釘が原因なのに、売った人に「この自転車は弱い」と言うと、お店を責めているように聞こえることがあります。ふつうは、直るかどうかを聞きます。
+          en: When a nail on the road caused it, telling the person who sold you the bike that it's weak can sound like blaming the shop. People usually just ask whether it can be fixed.
+
+  slip:
+    type: line
+    speaker: bike-staff
+    text: おいおい、自転車のせいじゃないぞ。釘が刺されば、どんな自転車だってパンクする。運が悪かっただけだ。
+    source: authored
+    hints:
+      ja: 店長さんは、自転車が悪いのではない、と言いました。釘が入れば、どの自転車もパンクします。ただ、運が悪かったのです。
+      note: 「〜のせい」＝悪いことの理由。「運が悪い」＝たまたま、よくないことが起きる。
+      en: Hey now, it's not the bike's fault. Any bike gets a puncture if a nail goes in. You were just unlucky.
+    teach: { words: [運] }
+    next: again
+
+  again:
+    type: choice
+    text: しまった。この自転車を選んでくれたのは、店長さんだった。
+    source: authored
+    hints:
+      ja: お店の自転車を悪く言ってしまいました。あやまって、もう一度言いましょう。
+      note: 「しまった」＝失敗した時の言葉。「選ぶ」＝いくつかの中から、決める。
+      en: Oops. The 店長 was the one who picked this bike out for me.
+    options:
+      - text: すみません。釘だったんですね。全然気がつきませんでした。
+        en: Sorry. So it was a nail. I didn't notice at all.
+        next: t_fix
+      - text: すみません、そうですよね。直りますか。
+        en: Sorry, of course. Can it be fixed?
+        next: t_fix
+
+  t_fix:
+    type: line
+    speaker: bike-staff
+    text: 穴は一つだけだ。パンク修理で、千円。三十分あれば、できるぞ。
+    source: authored
+    hints:
+      ja: 穴は一つです。パンクを直すのは千円で、三十分でできます。
+      note: 「修理」＝こわれた所を直すこと。「三十分あれば」＝三十分の時間があれば。
+      en: Just the one hole. A puncture repair's a thousand yen. Give me thirty minutes.
+    teach: { words: [パンク, 修理] }
+    next: wait
+
+  wait:
+    type: line
+    text: 店の前のいすで、待つことにした。店長さんは、手を動かしながら、話しかけてきた。
+    source: authored
+    hints:
+      ja: お店の前で待ちました。店長さんは、仕事をしながら、話しました。
+      note: 「話しかける」＝自分から、人に話を始める。「動かす」＝動くようにする。
+      en: I decided to wait on the chair in front of the shop. The 店長 chatted to me as he worked.
+    teach: { words: [話しかける] }
+    next: t_fujii
+
+  t_fujii:
+    type: line
+    speaker: bike-staff
+    text: この前の、クリーム色の自転車のお嬢さんは、元気に乗ってるかい？
+    source: authored
+    hints:
+      ja: 店長さんは、土曜日に自転車を買った藤井さんのことを聞いています。
+      note: 「お嬢さん」＝若い女の人（ていねいな言い方）。「乗ってる」＝乗っている（話し言葉）。
+      en: That young lady with the cream bike the other day, is she enjoying it?
+    next: fujii_c
+
+  # Both fine (not tracked).
+  fujii_c:
+    type: choice
+    text: 藤井さんのことを、話そう。
+    source: authored
+    hints:
+      ja: 藤井さんのことを、店長さんに話しましょう。どちらを選んでもいいです。
+      note: 「〜そうです」＝人から聞いたこと。「連休」＝休みが続く日。
+      en: I'll tell him about 藤井さん.
+    options:
+      - text: はい。毎日、楽しく乗っているそうです。
+        en: Yes. She says she enjoys riding it every day.
+        next: t_good
+      - text: はい。連休は仙台に帰るので、少しお休みですけど。
+        en: Yes. She's going home to Sendai for the holidays, so it'll get a little rest.
+        next: t_good
+
+  t_good:
+    type: line
+    speaker: bike-staff
+    text: そうかい。そりゃよかった。
+    source: authored
+    hints:
+      ja: 店長さんは、うれしそうです。
+      note: 「そりゃ」＝「それは」（話し言葉）。
+      en: Is that so. Well, good.
+    next: t_air
+
+  t_air:
+    type: line
+    speaker: bike-staff
+    text: よし、できたぞ。それからな、空気が少ないと、パンクしやすいんだ。月に一回は、空気を入れな。
+    source: authored
+    hints:
+      ja: 修理が終わりました。タイヤの空気が少ないと、パンクしやすいです。一か月に一回、空気を入れましょう。
+      note: 「パンクしやすい」＝パンクになることが多い（〜やすい）。「入れな」＝入れなさい（話し言葉）。
+      en: Right, done. And mind you, a tyre low on air punctures easily. Pump it up at least once a month.
+    teach: { grammar: [g-yasui-nikui] }
+    next: t_pump
+
+  t_pump:
+    type: line
+    speaker: bike-staff
+    text: 店の前の空気入れは、誰でもただで使っていいんだ。今、自分で入れてごらん。
+    source: authored
+    hints:
+      ja: お店の前の空気入れは、お金を払わないで使えます。店長さんは、自分で空気を入れてみるように言いました。
+      note: 「空気入れ」＝タイヤに空気を入れる道具。「ただ」＝お金がいらない。「入れてごらん」＝入れてみて（〜てごらん）。
+      en: Anyone can use the pump outside the shop for free. Go on, pump it up yourself now.
+    teach: { words: [空気入れ, ただ], grammar: [g-te-goran] }
+    next: p_pump
+
+  p_pump:
+    type: line
+    text: 言われたとおりに入れてみると、後ろのタイヤが、だんだん固くなった。指で押しても、もうへこまない。
+    source: authored
+    hints:
+      ja: 空気を入れると、タイヤがかたくなりました。押しても、もうやわらかくありません。
+      note: 「言われたとおりに」＝言われた方法で。「だんだん」＝少しずつ。
+      en: I did as I was told, and the back tyre gradually got firm. It doesn't dent any more when I press it.
+    teach: { words: [だんだん] }
+    next: air_q
+
+  # Typed: what he just said (月に一回). Rejected: 毎日です, 年に一回です, はい.
+  air_q:
+    type: input
+    speaker: bike-staff
+    text: よし。で、空気は、どのくらいで入れるんだった？
+    source: authored
+    hints:
+      ja: 店長さんは、一か月に一回、空気を入れるように言いました。「月に一回です」と答えましょう。
+      note: 「どのくらいで」＝どれぐらいの時間ごとに。「〜んだった？」＝前に言ったことを、確かめる言い方。
+      en: Good. So, how often do you pump it up?
+    accept:
+      - 月に一回です
+      - prefix: ['', はい、, 少なくとも, 最低]
+        core: [月に一回です, 月に一回, 一か月に一回です, 一か月に一回, 月に一回入れます, 一か月に一回入れます, 月に一回は入れます,
+          毎月一回です, 毎月入れます, 月一回です, 月に一度です, 一か月に一度です, 月に一回は, 月一です, 月に一回入れるんですよね, 月に一回ですね,
+          一か月に一回ぐらいです, 月に一回ぐらいです, 月に一回くらいです, 一か月に一回くらいです, 月に一回は入れる, 月に一回入れる, 毎月です,
+          月一回, 月に一回入れておきます, 月に一回は入れておきます, 毎月一回入れます]
+    next: pay
+
+  pay:
+    type: line
+    speaker: bike-staff
+    text: そのとおり。じゃあ、千円だ。……気をつけて帰りなよ。
+    source: authored
+    hints:
+      ja: 答えは合っていました。修理は千円です。店長さんは「気をつけて帰って」と言いました。
+      note: 「そのとおり」＝言ったことが合っている。「帰りなよ」＝帰りなさいよ（やさしい話し言葉）。
+      en: That's right. That'll be a thousand yen, then. ...Mind how you go.
+    next: close
+
+  close:
+    type: line
+    text: 千円を払って、商店街の外まで押してから、自転車に乗った。川沿いの道は、夕方の風が気持ちいい。来月から、月の初めに空気を入れよう。
+    source: authored
+    hints:
+      ja: お金を払って、商店街を出てから乗りました。川の近くの道は、気持ちがいいです。これから毎月、空気を入れます。
+      note: 「川沿い」＝川に沿った所。「月の初め」＝その月の最初のころ。「〜よう」＝そうしようと決める形。
+      en: I paid the thousand yen, pushed it out of the shopping street, and got on. The evening breeze along the river path feels lovely. From next month, I'll pump the tyres up at the start of each month.
+    teach: { words: [川沿い] }
+    next: done
+
+  done:
+    type: end
