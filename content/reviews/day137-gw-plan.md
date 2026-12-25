@@ -12,3 +12,8 @@ No Gemini in Build 20: the controller does the language review and records it wi
 - Typed: dates_q (一日から三日まで in kanji, kana and digits, 五月の…, 土曜日から月曜日まで, with 帰る／いる／にする; 一日から五日 rejected: the line before says she rests on the 4th and 5th); book_q (明日（の夜）（ネットで）予約する／する／取る, plain and polite; a bare うん rejected). Probe with the real JMdict: 85 answers, 0 mismatches.
 - Pins: 迎える 1253190/1, 切る 1384830/4 (as day126-mama-call). 陽太くん merged for its reading. All lines authored; the note's examples are Tatoeba 203576, 188143, 203578 (verbatim).
 - New canon: the booking is for tomorrow (Fri 16 Apr, day 138); 父 meets her at the station; 陽太くん's first match on Sun 2 May (other profiles; おばあちゃん wants them all to go).
+
+## Claude review (2026-12-25)
+
+- `reply`: an English option said 陽太-kun → Yota-kun.
+Set `review: ai-checked`.

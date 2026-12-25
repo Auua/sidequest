@@ -13,3 +13,7 @@ No Gemini in Build 20: the controller does the language review and records it wi
 - Typed: matsuda_q (三百二十件 with 全部で／三月は／予約は and です／でした／ございました; 三百二十件 is merged for さんびゃく, so the digit forms are listed separately, plus the kana にじゅうけん reading); mori_q (承知いたしました family, 山本に申し伝えます／伝えます／伝えておきます; 部長に… accepted as common practice). Probe with the real JMdict: 83 answers, 0 mismatches (六十四件, 三百件, a bare はい, 山本部長にお伝えします rejected).
 - Pins: 別 1509430/2 (another), 一覧 1167180/2 (list). All lines authored; the grammar note's examples are Tatoeba 79806, 80049, 90825 (verbatim).
 - Choices made: 部長 is out at another company until 三時, so 小林さん's message goes through her; she sends a draft of the change screen by next week | asks the reception staff first (not tracked).
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

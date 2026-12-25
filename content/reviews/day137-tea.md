@@ -12,3 +12,7 @@ No Gemini in Build 20: the controller does the language review and records it wi
 - Typed steps_q: 六千歩 (shown on her step counter just before), with まだ／今日は, ぐらい／くらい, だけ, しか歩いていません, digits; 歩 is merged (ろくせんぽ) so digit forms are listed. Probe with the real JMdict: 41 answers, 0 mismatches (一万歩, 八千歩, 六百歩, a bare 六千 rejected).
 - Pins: 控える 1279060/1, 届く 1457200/2, 並ぶ authored gloss (goods on the shelves). All lines authored; the note's examples are Tatoeba 213589, 82916, 166074 (verbatim).
 - Choices made (new canon): 中村さん went to her sister in 静岡; she wants to lose two kilos after her results; 高橋さん walks 10,000 steps a day (doctor's advice; gets off one stop early) and goes to his parents in 大阪 with his wife for GW (30 minutes in the online booking queue); 藤井さん goes home to 仙台 for at least three days (her mother); 鈴木さん studies three hours a day. The player has not decided (母 calls tonight).
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

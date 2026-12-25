@@ -12,3 +12,7 @@ No Gemini in Build 20: the controller does the language review and records it wi
 - Typed: side_q (左／左側, with 道の／車と同じで, 走ります, 左側通行; 右 rejected) and light_q (ライト(を)つけます, 前のライト, 電気; ベル／ヘルメット rejected). Probe with the real JMdict: 92 answers, 0 mismatches (左がわ, mixed spelling, not credited).
 - Pins: 差す 1291330/6 (umbrella), 止める 1310670/2 (park), 張り紙 1427820/2 (notice). Sources: all authored; Tatoeba had no short natural fits for the scene. The grammar note's examples are Tatoeba 12574327, 169218, 106551 (verbatim).
 - Choices made: she walks to the station today as usual and means to ride to the supermarket after work; no roof over the bike parking (残念ながら). The helmet is mentioned as a rule only (whether she bought one on day 135 is left to that quest).
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.
