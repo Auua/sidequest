@@ -14,3 +14,7 @@ No Gemini in Build 22: the controller does the language review and records it wi
 - News 152 kept: suitcases heading to the station, the clerk says the 新幹線 will be crowded tomorrow morning (peak tomorrow morning).
 - Pins: 切れる 1384860/5 (to go dead), 下ろす 1589580/3 (to withdraw money), 迷う 1532710/2 (to hesitate), 詰める 1226510/1, 味 1526960, 手に取る 1895840 (merged via 手に取っ with base), モバイルバッテリー gloss. Readings: 二人 ふたり, わさび味 わさびあじ, 七時 しちじ, 眠れ (base 眠る).
 - Validate warnings kept: clock times and the price (merged), ハルト／LINE, お待ち／お気／せる (接客敬語 tokenizer pieces, as in earlier konbini quests), senses.詰める matches only in the f-m variant.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile (f-m variants have their own speakers and options); no changes. Set `review: ai-checked`.

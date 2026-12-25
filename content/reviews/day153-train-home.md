@@ -18,3 +18,7 @@ No Gemini in Build 22: the controller does the language review and records it wi
 - 父 polite です／ます to everyone (canon). The car is the one he washed (day 147: ぴかぴか). 母: お昼ごろには、ご飯できるよ (lunch per day 147, not named here).
 - Pins: 下り 1184370/3 (downbound), 抜ける 1478200/8 (as day 55), 端 1581610 with reading はし, 振る 1361330, 泳ぐ 1174340, 首を長くする 1329250 (merged 首を長くして with base), 乗車率 gloss. Readings: 間 あいだ, 二人分 ふたりぶん, the clock times and car numbers merged.
 - Validate warnings kept: clock times, 七号車／十号車, 百二十パーセント (merged), 乗車率 (glossed), 乗れる／通れる／本当は (potential forms and a hint word, not taught), せる (tokenizer piece in させてください), ハルト／LINE. The seat letters Ｄ／Ｅ have no reading (as Ｅ on day 131).
+
+## Claude review (2026-12-25)
+
+Read in full in every profile (f-m variants have their own speakers and options); no changes. Set `review: ai-checked`.

@@ -16,3 +16,7 @@ No Gemini in Build 22: the controller does the language review and records it wi
 - Pins: 仕様 1305500/2 (specification), 進む 1365980/3 (to make progress), 都合 1444980/1, 一日中 1165500; glosses for 連休中, 連休明け, ゴミ置き場 (merged). Readings: 間 あいだ (休みの間), 木 もく (the memo's （木）), 七時 しちじ, the dates (六日 むいか, 七日 なのか, 十四日, 十七日, 十九日, 二十日 はつか, 十日 とおか).
 - Validate warnings kept: 一人一つ／一ページ／十問 (merged counts, not taught), 連休中／連休明け／ゴミ置き場 (merged words, glossed where taught), お忙しい／せる (tokenizer pieces; furigana right).
 - No male variants needed: the player never uses a first person; her casual lines to 藤井さん are gender-neutral.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile (f-m variants have their own speakers and options); no changes. Set `review: ai-checked`.
