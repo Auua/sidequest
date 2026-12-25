@@ -15,3 +15,8 @@ No Gemini in Build 22: the controller does the language review and records it wi
 - Typed: train_q (probe 53 answers with the real JMdict: 十九時 / 19時 / kana, with です／の新幹線／発／に出る／ちょうど／で帰る, prefixes うん、 夜(の) 月曜日の／は 帰りは, and 七時 forms accept; 二十二時十分／22時10分に着く, 十時十分に着く, 十時過ぎに着く branch to train_arr; 十時十分, 六時, 二十二時, 十八時, 朝の七時, 十九時半, はい, わからない miss; 19:00 misses too, not a typed form).
 - Pins: 最中 1721230/1, 山ほど, たけのこ, 心ばかり, お父様 (entries), 向こう 1277140/3, しっかり 1594400/4, 寄せる 1219560/2, 送る 1402730/2, 営業 1173430/2; authored glosses お隣, 改めまして, 付き合い (お付き合い: a relationship).
 - Validate warnings kept: f-m-only nodes unreachable in other profiles; ハルト; merged times; せる (させていただいて); 陽太くん; variant-only pins matching nothing in some profiles.
+
+## Claude review (2026-12-25)
+
+- `h_greet`/`h_fix`: the gift may be sweets for everyone, so ハルト hands it to both parents (お父さんと、お母さんに → お父様と、お母様に).
+Set `review: ai-checked`.

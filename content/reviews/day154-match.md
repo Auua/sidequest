@@ -14,3 +14,7 @@ No Gemini in Build 22: the controller does the language review and records it wi
 - Typed: photo_q (probe 47 answers with the real JMdict: 写真を撮ってくださいませんか／いただけませんか／もらえませんか／もらえますか／ください, お願いできますか, お願いしてもいいですか, 撮っていただいてもいいですか, with 家族の／私たちの／みんなの／今度は／よかったら; bare 撮ってくださいませんか etc.; シャッターを押して…; 家族写真を…; kana と kanji 下さい／頂け; すいません、 openers — all accept. 写真を撮ります, 撮りましょうか (an offer), 撮って (too casual to a stranger), 写真, はい, お願いします alone, 写真を撮ってもいいですか (asks permission to photograph) miss. One near-miss kept: 「お願いします、写真を撮ってください」 (two sentences reversed).
 - Pins: つめる 1226510/2 (move closer together), 沸く 1606680/2 (erupt in cheering), 焼ける 1350610/3 (sunburnt).
 - Validate warnings kept: ハルト, 陽太くん／健太さん (merged names), senses.沸く matches nothing in f-m (its yota_on variant uses 大声 instead).
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; no changes. Set `review: ai-checked`.
