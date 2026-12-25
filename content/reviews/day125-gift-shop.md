@@ -11,3 +11,7 @@ No Gemini in Build 18: the controller does the language review and records it wi
 - No target (f-m only). Etiquette: wrap option 3 (leave the price tag on) → wrap_slip → wrap_again.
 - Typed `need`: a present (誕生日／彼の／彼氏の／恋人の…) or something for the kitchen → gift_branch; 見ているだけです branches to browse → browse_back. Probe: 45 answers with the real JMdict, 0 mismatches (casual 探してる to the shop assistant, bare プレゼント／はい／大丈夫です rejected).
 - Pins: 縁 1177490/2, 震える 1366310/1; glosses for 横なぐり, 曲げわっぱ. All authored; no Tatoeba sentence fitted.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

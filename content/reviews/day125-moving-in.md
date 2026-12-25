@@ -11,3 +11,7 @@ No Gemini in Build 18: the controller does the language review and records it wi
 - Etiquette: door206 option 3 (stepping in with wet shoes) → shoe_slip (藤井さん, flustered) → shoe_again.
 - The notice is day118-rain's text word for word. Typed trash_q: 第一・第三水曜日／水曜日／来週の水曜日／七日 (polite and short plain forms) → yama_rule. Probe: 45 answers, 0 mismatches (火曜日／金曜日／第二・第四／今夜／水曜日の夜 rejected).
 - fujii +1 on the thanks. Pins: 角 1206110/1 (かど), 底, 抜ける, つまらない 1008190/2, 生える, 届く 1457200/2, 下げる 1184170/2, うなる 1565300/2, 平気 1507180/2.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

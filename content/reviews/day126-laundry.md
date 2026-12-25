@@ -11,3 +11,7 @@ No Gemini in Build 18: the controller does the language review and records it wi
 - Etiquette: turn option 3 (taking the free machine before the people waiting) → turn_slip (店の人) → turn_again. Day 104's slip was about touching someone's washing, so this one is about waiting your turn.
 - Typed bill_q: 入り口に両替機があります and the like (polite and plain) → fujii_dryer; offering to lend coins branches to fujii_decline. Probe: 44 answers, 0 mismatches (all-kana いりぐちにりょうがえき… is rejected: kana nouns, per AUTHORING).
 - New price fact: dryer only 十分百円. Pins: 去る, 回る 1604300/1, 番 2022640/2, 約, 戦う 1596960/3, ふわふわ 1113060/2.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

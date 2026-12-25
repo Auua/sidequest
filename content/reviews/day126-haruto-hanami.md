@@ -11,3 +11,7 @@ No Gemini in Build 18: the controller does the language review and records it wi
 - No target. Etiquette: pack option 3 (leave the rubbish with a pile someone left at the entrance) → pack_slip (ハルト cites the park sign, day 109) → pack_again.
 - The ルーチェ booking (day 121) stays a surprise; the present stays hidden. partner +2 (eat, bday). No typed node.
 - Pins: うそ 1172400/1, 端 1581610/1, 粉 1504770/1, 勝手 1346190/1; すげえ merged with a gloss.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

@@ -11,3 +11,7 @@ No Gemini in Build 18: the controller does the language review and records it wi
 - Etiquette: what_like option 3 (telling 藤井さん's age, hometown, living alone) → sato_slip → what_again.
 - New fact: 佐藤さん and 美和 saw the blossom at 満開 on Thursday 1 Apr (news day 123: 満開 announced). Her late husband (canon) and the riverside walk.
 - No typed node (C). sato +1. Pins: 引っかかる 1169350/1, 主人 1579780/2, 散る 1303490/1.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.
