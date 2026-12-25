@@ -1,0 +1,342 @@
+# Day 137, 夜 at home (Thursday 15 April 2027; all profiles; P C). Story ruling 5 and the controller's Golden Week
+#   ruling: 母 phones (a voice call) about Golden Week. She comes home Sat 1 – Mon 3 May (4–5 May she rests in town).
+#   母: only three days? — at New Year's (米寿, the wedding) she always went straight back; the player: だって、次の日は
+#   仕事だったんだもん; 母: だって、おばあちゃんが毎日「いつ来るの」って言うんだもの (だって～もの・もん on lines every
+#   profile sees). Other profiles: 陽太くん's first junior-high サッカー部 match on Sun 2 May, おばあちゃん wants to go
+#   with her. f-m (variants): 母 asks her to bring ハルト and have him stay at the 実家 (客間); after the call he says yes
+#   by LINE (he travels with her both ways and stays at the 実家; the 新幹線 is booked on day 138).
+# Canon before today: days 97–98 (米寿, one night), days 131–133 (the wedding: Fri night to Sun), day 33 (New Year at the
+#   実家), day 97 (f-m: the family knows about ハルト, has never met him), day 133 (陽太くん, junior high, サッカー部), day 126
+#   (voice calls with 母; she calls herself お母さん), day137-tea (the team's GW plans; she hadn't decided).
+# Flow: ring → hello (choice, both fine) → mama_open → calendar (narration: 1–5 May off) → dates_q (typed: 一日から三日まで)
+#   → mama_short → player_datte (target) → mama_laugh → mama_datte (target; ちゃん／くん variant) → grandma (choice;
+#   etiquette: 「おばあちゃん、年だね（笑）」 → grandma_slip → grandma_again) → mama_reason (base: 陽太くん's match; f-m:
+#   ハルト) → reply (choice, both fine; f-m variant options) → mama_stay (base: futons; f-m: 泊まってもらえば, 客間) →
+#   mama_book → book_q (typed: 明日予約する) → mama_bye → close (f-m variant: ハルト's LINE) → done.
+# Grammar: g-datte-mon (new; vault "だって～もん (puhekielinen perustelu)"): player_datte (だって、次の日は仕事だったんだ
+#   もん), mama_datte (だって、おばあちゃんが…言うんだもの) — every profile.
+# Speech: 母 warm plain casual (〜わよ, 〜なさい, お母さん); the player plain casual (no first person in her lines).
+# Etiquette point (hedged): joking that an elderly relative who is looking forward to seeing you is "getting old" can
+#   come across as unkind, even in family talk.
+# validate warnings kept: 1／3／5 (digits in typed answers), ハルト and LINE (f-m variants; names), 陽太くん (merged
+#   for its reading; a name).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 137 gw plan").
+id: day137-gw-plan
+title: 夜・ゴールデンウィークの電話
+review: ai-checked
+start: ring
+readings:
+  九時: くじ
+  一日: ついたち
+  三日: みっか
+  五日: いつか
+  四日: よっか
+  二日: ふつか
+  新幹線: しんかんせん
+  土曜日: どようび
+  月曜日: げつようび
+  日曜日: にちようび
+  客間: きゃくま
+  手帳: てちょう
+  陽太くん: ようたくん     # kuromoji splits 陽＋太く＋ん
+senses:
+  迎える: { id: 1253190, sense: 1 }       # 迎えに行く: "to go out to meet"
+  切る: { id: 1384830, sense: 4 }         # 電話を切る: "to hang up"
+nodes:
+  ring:
+    type: line
+    text: 夜九時すぎ。思ったとおり、母から電話がかかってきた。
+    source: authored
+    hints:
+      ja: 夜の九時を少し過ぎた時、お母さんから電話がありました。そうなると思っていました。
+      note: 「思ったとおり」＝考えていたのと同じに。「電話がかかってくる」＝だれかが電話をしてくる。
+      en: A little after nine at night. Just as I thought, Mum rings.
+    next: hello
+
+  # Both fine.
+  hello:
+    type: choice
+    text: たぶん、ゴールデンウィークの話だ。
+    source: authored
+    hints:
+      ja: お母さんの電話に出ましょう。家族なので、くだけた言葉で話します。どちらでもいいです。
+      note: 「たぶん」＝はっきりしないが、そうだと思う。
+      en: It'll be about Golden Week, I bet.
+    options:
+      - text: もしもし、お母さん？
+        en: Hello, Mum?
+        next: mama_open
+      - text: もしもし。ちょうど、連休のこと考えてた。
+        en: Hello. I was just thinking about the holidays.
+        next: mama_open
+
+  mama_open:
+    type: line
+    speaker: mama
+    text: もしもし。ゴールデンウィーク、帰ってこられるの？ お父さんが、早く聞けってうるさいのよ。
+    source: authored
+    hints:
+      ja: お母さんは、休みに家に帰ってこられるか聞いています。お父さんも、早く知りたがっています。
+      note: 「帰ってこられる」＝帰ってくることができる。「うるさい」＝ここでは、何度も言って、しつこい。
+      en: Hello. Can you come home for Golden Week? Your father keeps on at me to ask you.
+    teach: { words: [うるさい] }
+    next: calendar
+
+  calendar:
+    type: line
+    text: 手帳を開いた。五月一日の土曜日から五日まで、休みだ。四日と五日は、こっちでゆっくりしたい。
+    source: authored
+    hints:
+      ja: 手帳を見ます。休みは五月一日から五日までです。四日と五日は、自分の家で休みたいです。
+      note: 「一日」＝ここでは「ついたち」。月の最初の日。「こっち」＝ここでは、自分が住んでいる町。
+      en: I open my diary. I'm off from Saturday the first of May to the fifth. The fourth and fifth, I'd like to take it easy here.
+    teach: { words: [手帳] }
+    next: dates_q
+
+  # Typed: 一日から三日まで (digits, 土曜日から月曜日まで, with 帰る／いる). 一日から五日 is in no list (she just decided
+  # to rest on the fourth and fifth).
+  dates_q:
+    type: input
+    speaker: mama
+    text: それで、何日から何日まで、いられるの？
+    source: authored
+    hints:
+      ja: お母さんは、何日から何日まで家にいられるか聞いています。一日から三日までと答えましょう。
+      note: 「〜から〜まで」＝始めと終わり。「いられる」＝いることができる。
+      en: So, from which day to which day can you stay?
+    accept:
+      - prefix: ['', うん、, 五月, 五月の]
+        core: [一日から三日まで, 一日から三日, 一日から三日まで帰る, 一日から三日までいる, 一日から三日までいられる, 一日から三日までかな, 一日の土曜日から三日の月曜日まで, 一日から三日の月曜日まで, 一日から三日までにする, 一日から三日までにしようかな]
+      - prefix: ['', うん、]
+        core: [土曜日から月曜日まで, 土曜から月曜まで, 土曜日から月曜日, 土曜から月曜, 土曜日から月曜日まで帰る, 土曜日から月曜日までいる, 1日から3日まで, 1日から3日, 5月1日から3日まで, 5月1日から3日]
+    next: mama_short
+
+  mama_short:
+    type: line
+    speaker: mama
+    text: 三日だけ？ お正月から、一度もゆっくりしていかないじゃない。米寿の時も、結婚式の時も、すぐ帰っちゃって。
+    source: authored
+    hints:
+      ja: お母さんは、三日は短いと思っています。お正月のあと、米寿のお祝いや結婚式で帰ってきた時も、すぐに帰ってしまいました。
+      note: 「ゆっくりしていく」＝急がないで、長くいる。「米寿」＝八十八歳のお祝い。
+      en: Only till the third? You haven't stayed properly once since New Year. For Grandpa's 88th, for the wedding, you went straight back.
+    teach: { words: [米寿] }
+    next: player_datte
+
+  player_datte:
+    type: line
+    text: 「だって、次の日は仕事だったんだもん」と、思わず子どもみたいに言い返した。
+    source: authored
+    hints:
+      ja: 次の日に仕事があったから、しかたなかった、と言いました。子どものような言い方です。
+      note: 「だって、〜もん」＝理由を言って、「しかたないでしょう」と言い返す、くだけた言い方。「言い返す」＝言われて、反対のことを言う。
+      en: '"But I had work the next day," I shoot back, like a child, before I can stop myself.'
+    teach: { words: [言い返す], grammar: [g-datte-mon] }
+    next: mama_laugh
+
+  mama_laugh:
+    type: line
+    speaker: mama
+    text: はいはい、わかってるわよ。だから今回は、三日でも、ゆっくりしてほしいの。
+    source: authored
+    hints:
+      ja: お母さんは、わかっていると言いました。今度は、短くても、家でゆっくり休んでほしいです。
+      note: 「はいはい」＝ここでは、軽く「わかった」と言う言い方。「今回」＝今度。
+      en: Yes, yes, I know. That's why this time, even if it's only three days, I want you to properly relax.
+    teach: { words: [今回] }
+    next: mama_datte
+
+  mama_datte:
+    type: line
+    speaker: mama
+    text: だって、おばあちゃんが毎日、「{player}ちゃんは、いつ来るの」って言うんだもの。
+    variants:
+      - when: { player: male }
+        text: だって、おばあちゃんが毎日、「{player}くんは、いつ来るの」って言うんだもの。
+    source: authored
+    hints:
+      ja: おばあちゃんが、毎日、あなたがいつ来るのか聞いています。だから、帰ってきてほしいです。
+      note: 「だって、〜もの」＝理由を言う、くだけた言い方（「もん」より少し大人の言い方）。
+      en: Well, Grandma asks me every single day when you're coming.
+    teach: { grammar: [g-datte-mon] }
+    next: grandma
+
+  # Option 3 is the etiquette slip (its en is literal) → grandma_slip → grandma_again (the other two).
+  grandma:
+    type: choice
+    text: おばあちゃんの顔が浮かんだ。
+    source: authored
+    hints:
+      ja: おばあちゃんのことを思い出しました。お母さんに何と言いましょう。
+      note: 「顔が浮かぶ」＝その人の顔を、思い出す。
+      en: Grandma's face comes to mind.
+    teach: { words: [浮かぶ] }
+    options:
+      - text: そっか。おばあちゃん、待っててくれてるんだね。
+        en: I see. Grandma's waiting for me.
+        next: mama_reason
+      - text: わかった。今回は、ゆっくりする。
+        en: Okay. This time I'll take it easy.
+        next: mama_reason
+      - text: 毎日？ 同じことばっかり。おばあちゃん、年だね（笑）。
+        en: Every day? Always the same thing. Grandma's getting old (lol).
+        next: grandma_slip
+        etiquette:
+          ja: 楽しみに待ってくれているお年寄りのことを、「年だね」と笑うのは、家族の話でも、冷たく聞こえることがあります。
+          en: Laughing that an elderly relative who's looking forward to seeing you is "getting old" can sound unkind, even in family talk.
+
+  grandma_slip:
+    type: line
+    speaker: mama
+    text: 「年だね」なんて言わないの。おばあちゃん、カレンダーに丸までつけて、楽しみにしてるんだから。
+    source: authored
+    hints:
+      ja: お母さんは、そういうことを言ってはいけないと言いました。おばあちゃんは、カレンダーに印をつけて、待っています。
+      note: 「〜なんて言わないの」＝そういうことは言ってはだめ、とやさしく注意する言い方。「丸をつける」＝○の印を書く。
+      en: Don't say things like "getting old". Grandma's even circled the date on the calendar, she's so looking forward to it.
+    teach: { words: [丸] }
+    next: grandma_again
+
+  grandma_again:
+    type: choice
+    text: 悪いことを言ってしまった。
+    source: authored
+    hints:
+      ja: よくないことを言いました。あやまって、ほかの答えを言いましょう。
+      note: 「〜てしまう」＝してはいけないことを、してしまった気持ち。
+      en: That wasn't a nice thing to say.
+    options:
+      - text: ごめん。おばあちゃん、待っててくれてるんだね。
+        en: Sorry. Grandma's waiting for me.
+        next: mama_reason
+      - text: ごめん。今回は、ゆっくりするね。
+        en: Sorry. This time I'll take it easy.
+        next: mama_reason
+
+  mama_reason:
+    type: line
+    speaker: mama
+    text: それにね、陽太くん、二日の日曜日に、中学のサッカー部で初めての試合があるんだって。おばあちゃんが、みんなで見に行こうって。
+    variants:
+      - when: { player: female, partner: male }
+        text: それとね……ハルトさんも、一緒に来たら？ お父さんもおばあちゃんも、一度会ってみたいって。
+        hints:
+          ja: お母さんは、ハルトさんも一緒に来てほしいと思っています。家族みんなが、ハルトさんに会いたいです。
+          note: 「一緒に来たら？」＝来たらどう？とすすめる言い方。「一度」＝一回。
+          en: And... why not bring ハルト-san along? Your father and Grandma both say they'd like to meet him.
+        teach: { words: [一度] }
+    source: authored
+    hints:
+      ja: 陽太くんは、二日に、中学のサッカーの試合に初めて出ます。おばあちゃんは、みんなで見に行きたいです。
+      note: 「サッカー部」＝学校の、サッカーをするグループ。「試合」＝勝ち負けを決めるゲーム。
+      en: And Yota-kun has his first match with the junior-high football club on Sunday the second, apparently. Grandma says we should all go and watch.
+    teach: { words: [試合] }
+    next: reply
+
+  # Both fine (not tracked). f-m variant options are about ハルト.
+  reply:
+    type: choice
+    text: 少し考えてから、答えた。
+    source: authored
+    hints:
+      ja: お母さんに答えましょう。どちらでもいいです。
+      note: 「少し考えてから」＝ちょっと考えた後で。
+      en: I think for a moment, then answer.
+    options:
+      - text: 陽太くんの試合、見たい！ 一緒に行く。
+        en: I'd love to see Yota-kun's match! I'll come along.
+        next: mama_stay
+      - text: 初めての試合か。お守り、つけていくかな。
+        en: His first match, huh. I wonder if he'll take his charm.
+        next: mama_stay
+    variants:
+      - when: { player: female, partner: male }
+        options:
+          - text: ハルトに聞いてみる。たぶん、喜ぶと思う。
+            en: I'll ask him. I think he'll be pleased.
+            next: mama_stay
+          - text: えっ、ハルトも？ ……すごく緊張すると思うよ、ハルト。
+            en: What, him too? ...He'll be so nervous, you know.
+            next: mama_stay
+
+  mama_stay:
+    type: line
+    speaker: mama
+    text: じゃあ、決まりね。お布団、干しておくわ。
+    variants:
+      - when: { player: female, partner: male }
+        text: 来てくれるなら、うちに泊まってもらえばいいじゃない。客間も空いてるし。お父さんなんて、もう張り切っちゃって。
+        hints:
+          ja: ハルトさんが来るなら、家に泊まればいいです。お客さんの部屋もあります。お父さんは、もうとてもやる気になっています。
+          note: 「泊まる」＝自分の家ではない所で、夜を過ごす。「客間」＝お客さんのための部屋。「張り切る」＝やる気がいっぱいになる。
+          en: If he comes, he can just stay with us. The guest room's free. Your father's already all fired up.
+        teach: { words: [泊まる, 張り切る] }
+    source: authored
+    hints:
+      ja: これで決まりです。お母さんは、あなたが寝る布団を、外に出して乾かしておきます。
+      note: 「決まり」＝決まったこと。「干す」＝日に当てて、かわかす。
+      en: Settled, then. I'll air your futon.
+    teach: { words: [布団, 干す] }
+    next: mama_book
+
+  mama_book:
+    type: line
+    speaker: mama
+    text: 新幹線は、早く予約しなさいよ。連休は、すぐいっぱいになるんだから。
+    source: authored
+    hints:
+      ja: 休みの新幹線は、すぐに席がなくなります。早く予約してください。
+      note: 「〜なさい」＝やさしい命令。「連休」＝休みが続く日。「いっぱいになる」＝空いている所がなくなる。
+      en: Book the shinkansen soon, mind. Over the holidays it fills up in no time.
+    teach: { words: [予約, 連休] }
+    next: book_q
+
+  # Typed: she'll book tomorrow (明日予約する and the like; 明日の夜, ネットで). A bare うん is in no list.
+  book_q:
+    type: input
+    speaker: mama
+    text: いつ予約するの？
+    source: authored
+    hints:
+      ja: お母さんは、いつ新幹線を予約するか聞いています。「明日予約する」と答えましょう。
+      note: 「予約する」＝前もって、席を取っておく。
+      en: When are you going to book it?
+    accept:
+      - prefix: ['', うん、, わかった。, わかった、]
+        core: [明日予約する, 明日する, 明日の夜予約する, 明日の夜する, 明日ネットで予約する, 明日の夜ネットで予約する, 明日予約するね, 明日予約します, 明日予約しようと思う, 明日には予約する, 明日すぐ予約する, 明日やる, 明日の夜やる, 明日予約しておく, 明日取る, 明日の夜取る]
+    next: mama_bye
+
+  mama_bye:
+    type: line
+    speaker: mama
+    text: 取れたら、時間を教えてね。お父さんが、駅まで迎えに行くから。じゃあ、おやすみ。
+    source: authored
+    hints:
+      ja: 予約ができたら、新幹線の時間を知らせてください。お父さんが駅に来てくれます。
+      note: 「取れたら」＝予約ができたら。「迎えに行く」＝来る人に会いに、その場所まで行く。
+      en: Once you've got it, tell me the time. Your father will come and pick you up at the station. Well, good night.
+    teach: { words: [迎える] }
+    next: close
+
+  close:
+    type: line
+    text: 電話を切って、手帳の五月のページに書いた。「一日〜三日　実家」。おばあちゃんに、何か持っていこう。
+    variants:
+      - when: { player: female, partner: male }
+        text: 電話を切って、すぐハルトにLINEした。返事は、一分で来た。「行く。……めちゃくちゃ緊張するけど」。手帳の五月のページに書いた。「一日〜三日　実家（ハルトも）」。
+        hints:
+          ja: お母さんの話を、すぐハルトに送りました。ハルトは「行く」と答えましたが、とても緊張しています。手帳に予定を書きました。
+          note: 「めちゃくちゃ」＝とても（くだけた言い方）。「実家」＝親が住んでいる家。
+          en: 'I hang up and LINE ハルト straight away. The reply comes within a minute: "I''ll come. ...Though I''m going to be insanely nervous." On the May page of my diary I write: "1st–3rd: home (with ハルト)."'
+        teach: { words: [切る, 実家] }
+    source: authored
+    hints:
+      ja: 電話が終わってから、手帳に「一日から三日まで、実家」と書きました。おばあちゃんに、おみやげを持っていくつもりです。
+      note: 「電話を切る」＝電話を終わりにする。「実家」＝親が住んでいる家。
+      en: 'I hang up and write on the May page of my diary: "1st–3rd: home." I''ll take something for Grandma.'
+    teach: { words: [切る, 実家] }
+    next: done
+
+  done:
+    type: end

@@ -1,0 +1,354 @@
+# Day 137, 昼 at the office (Thursday 15 April 2027; all profiles; C). Story ruling 5: the 三時 tea break. 中村さん's
+#   souvenir from 静岡 (she visited her older sister last weekend): green tea and tea cookies; 新茶 is not out yet (news
+#   day 135: in the shops by the end of the month). The wedding's カタログギフト: the player chose last night (flag
+#   `catalog_gift`). Amount＋は: 中村さん's two kilos after the health check, 高橋さん's ten thousand steps and his thirty
+#   minutes in the online queue for the GW 新幹線, 藤井さん's three days in 仙台, 鈴木さん's three hours of study a day.
+#   The team's Golden Week plans; the player has not decided (母 calls tonight, day137-gw-plan).
+# Canon before today: day 133 (the 引き出物: a カタログギフト, tableware or meat, not decided; a バウムクーヘン); day 114
+#   (高橋さん: standard Japanese with a little Kansai; his new home is near his wife's parents' home); day 117 (鈴木さん's
+#   cloud exam in June); day 123 (藤井さん from 仙台, likes sweets); day 128 (the health check; results via the company).
+# Flow: open → nakamura_gift → take (choice, both fine) → nakamura_shincha → pour → nakamura_wedding → catalog (choice,
+#   both fine; sets catalog_gift) → nakamura_ok → nakamura_diet (二キロは: target) → diet (choice; etiquette: agreeing she
+#   should lose weight → diet_slip → diet_again) → takahashi_steps (一万歩は: target) → steps_check → steps_q (typed:
+#   六千歩) → takahashi_walk → gw_topic → takahashi_gw (三十分は: target) → fujii_gw (三日は: target) → suzuki_gw (三時間
+#   は) → player_gw (choice, both fine) → nakamura_end → close → done.
+# Grammar: g-ryou-wa (new; vault "Maara＋は (vahintaan)"): nakamura_diet, takahashi_steps, takahashi_gw, fujii_gw,
+#   suzuki_gw — every path.
+# Speech: 中村さん casual and friendly with the player; 高橋さん polite with a little Kansai (〜わ, ほんまに); 藤井さん and
+#   鈴木さん polite; the player polite to 中村さん and 高橋さん.
+# Etiquette point (hedged): when someone says they want to lose weight, agreeing that they should is usually taken as
+#   rude; people say they don't look it, or share a goal of their own.
+# validate warnings kept: 一万歩／六千歩／八千歩 (merged for ぽ; not taught), 6 and 6000 (typed answers), かかれる (hint
+#   note).
+# Reads: none. Flags set: `catalog_gift` = dishes | meat (the カタログギフト item she ordered; later quests: fall back to
+#   not naming it when unset).
+# New canon (docs/canon.md "Day 137 tea").
+id: day137-tea
+title: 昼・三時のお茶
+review: ai-checked
+start: open
+readings:
+  三時: さんじ
+  静岡: しずおか
+  新茶: しんちゃ
+  給湯室: きゅうとうしつ
+  一万歩: いちまんぽ
+  六千歩: ろくせんぽ
+  八千歩: はっせんぽ
+  仙台: せんだい
+  三日: みっか
+  三十分: さんじゅっぷん
+  藤井: ふじい
+senses:
+  控える: { id: 1279060, sense: 1 }       # お菓子は控える: "to refrain; to hold back"
+  届く: { id: 1457200, sense: 2 }         # 届いたら: "to be delivered; to arrive"
+  並ぶ: { id: 1508380, sense: 1 }         # 店に並ぶ: "to line up" (goods on the shelves)
+nodes:
+  open:
+    type: line
+    text: 三時。中村さんが、紙袋を持って、みんなの席を回ってきた。
+    source: authored
+    hints:
+      ja: 午後三時です。中村さんが、紙の袋を持って、一人ずつの机に来ました。
+      note: 「紙袋」＝紙でできた袋。「回る」＝順番に、あちこちへ行く。
+      en: Three o'clock. 中村さん comes round everyone's desks with a paper bag.
+    teach: { words: [紙袋] }
+    next: nakamura_gift
+
+  nakamura_gift:
+    type: line
+    speaker: nakamura
+    text: はい、お土産。週末、静岡の姉の所に行ってきたの。お茶と、お茶のクッキー。
+    source: authored
+    hints:
+      ja: 中村さんは、週末にお姉さんの家に行きました。お茶とクッキーを買ってきてくれました。
+      note: 「お土産」＝旅行先などで買って、人にあげるもの。「姉」＝自分のお姉さん。
+      en: Here, a souvenir. I went to my sister's in Shizuoka at the weekend. Tea, and some tea cookies.
+    teach: { words: [姉] }
+    next: take
+
+  # Both fine.
+  take:
+    type: choice
+    text: 緑の箱に、茶畑の絵が描いてある。
+    source: authored
+    hints:
+      ja: 箱には、お茶の畑の絵があります。お礼を言いましょう。どちらでもいいです。
+      note: 「茶畑」＝お茶の木を育てる畑。「描いてある」＝絵がかかれている。
+      en: There's a picture of tea fields on the green box.
+    teach: { words: [茶畑] }
+    options:
+      - text: ありがとうございます。いただきます。
+        en: Thank you. I'll gladly have some.
+        next: nakamura_shincha
+      - text: わあ、静岡のお茶ですか。ありがとうございます。
+        en: Oh, tea from Shizuoka! Thank you.
+        next: nakamura_shincha
+
+  nakamura_shincha:
+    type: line
+    speaker: nakamura
+    text: 新茶は、まだなんだって。今月の終わりごろから、お店に並ぶらしいよ。だから、これは去年のお茶。
+    source: authored
+    hints:
+      ja: その年の最初のお茶は、まだ売っていません。四月の終わりから、店で売られます。
+      note: 「新茶」＝その年、最初につんだお茶。「並ぶ」＝ここでは、店で売られるようになること。
+      en: The new tea isn't out yet, apparently. It should be in the shops from around the end of the month. So this is last year's.
+    teach: { words: [新茶, 並ぶ] }
+    next: pour
+
+  pour:
+    type: line
+    text: 給湯室でお茶を入れて、みんなで飲んだ。少し甘くて、いい香りだ。
+    source: authored
+    hints:
+      ja: 会社の小さな台所でお茶を作って、みんなで飲みました。いいにおいです。
+      note: 「給湯室」＝会社などの、お茶を入れるための小さな部屋。「香り」＝いいにおい。
+      en: I make the tea in the kitchenette and we all drink it. It's a little sweet, and smells lovely.
+    teach: { words: [給湯室, 香り] }
+    next: nakamura_wedding
+
+  nakamura_wedding:
+    type: line
+    speaker: nakamura
+    text: そういえば、いとこの結婚式、どうだった？ 引き出物って、何だったの？
+    source: authored
+    hints:
+      ja: 中村さんは、結婚式のことと、帰りにもらったプレゼントのことを聞いています。
+      note: 「そういえば」＝話を思い出した時の言い方。「引き出物」＝結婚式で、来た人に渡すお礼の品物。
+      en: Oh, by the way, how was your cousin's wedding? What did you get as the wedding favour?
+    teach: { words: [引き出物] }
+    next: catalog
+
+  # Both fine; sets catalog_gift for later quests.
+  catalog:
+    type: choice
+    text: 引き出物は、カタログギフトだった。何にするか、昨日の夜やっと決めて、注文したところだ。
+    source: authored
+    hints:
+      ja: 本から好きな物を一つ選ぶプレゼントでした。昨日の夜、選んで注文しました。何にしたか、言いましょう。どちらでもいいです。
+      note: 「カタログギフト」＝本の中から、好きな物を一つ選んでもらえるプレゼント。「注文する」＝買いたい物を、店に頼む。
+      en: The favour was a gift catalogue. I finally decided last night and ordered.
+    teach: { words: [注文] }
+    options:
+      - text: カタログギフトだったんです。お皿のセットにしました。
+        en: It was a gift catalogue. I chose a set of plates.
+        next: nakamura_ok
+        effects: { flags: { catalog_gift: dishes } }
+      - text: カタログギフトだったんです。すき焼き用のお肉にしました。
+        en: It was a gift catalogue. I chose beef for sukiyaki.
+        next: nakamura_ok
+        effects: { flags: { catalog_gift: meat } }
+
+  nakamura_ok:
+    type: line
+    speaker: nakamura
+    text: いいじゃない！ 届いたら、教えてね。
+    source: authored
+    hints:
+      ja: 中村さんは、いいと言っています。物が来たら、知らせてほしいです。
+      note: 「届く」＝送った物が、相手の所に着く。
+      en: Nice! Let me know when it arrives.
+    teach: { words: [届く] }
+    next: nakamura_diet
+
+  nakamura_diet:
+    type: line
+    speaker: nakamura
+    text: ……あ、でも私、お菓子は控えなきゃ。健康診断の結果を見て、少なくとも二キロはやせようって決めたのよ。
+    source: authored
+    hints:
+      ja: 中村さんは、甘い物を少なくしたいです。健康診断の結果を見て、二キロぐらい、体重を減らそうと決めました。
+      note: 「数＋は」＝少なくともそれくらい（二キロは＝最低でも二キロ）。「控える」＝少なくする、やめておく。「やせる」＝体重が減る。
+      en: ...Oh, but I need to cut down on sweets. After seeing my health-check results, I decided to lose at least two kilos.
+    teach: { words: [控える, やせる], grammar: [g-ryou-wa] }
+    next: diet
+
+  # Option 3 is the etiquette slip (its en is literal) → diet_slip → diet_again (the other two).
+  diet:
+    type: choice
+    text: 中村さんは、クッキーの箱を、少し遠くに押した。
+    source: authored
+    hints:
+      ja: 中村さんは、クッキーを食べないように、箱を自分から離しました。何と言いましょう。
+      note: 「押す」＝手で、前の方へ動かす。
+      en: 中村さん pushes the cookie box a little further away.
+    options:
+      - text: え、中村さん、全然そんなふうに見えませんよ。
+        en: Really? You don't look like you need to at all.
+        next: takahashi_steps
+      - text: じゃあ、昼休みに、一緒に少し歩きませんか。
+        en: Then shall we go for a little walk together at lunchtime?
+        next: takahashi_steps
+      - text: 確かに、少しやせたほうがいいかもしれませんね。
+        en: You're right, maybe losing a bit would be good.
+        next: diet_slip
+        etiquette:
+          ja: 「やせたい」と言う人に、「そうですね、やせたほうがいい」と答えるのは、失礼だと受け取られることが多いです。「全然そう見えませんよ」と言ったり、自分の目標を話したりするのが自然です。
+          en: When someone says they want to lose weight, agreeing that they should is usually taken as rude. It's more natural to say they don't look it, or to share a goal of your own.
+
+  diet_slip:
+    type: line
+    speaker: nakamura
+    text: ……ちょっと！ そこは「そんなことないですよ」って言うところでしょう（笑）。
+    source: authored
+    hints:
+      ja: 中村さんは、笑いながら、「やせなくていい」と言ってほしかった、と言いました。
+      note: 「〜ところ」＝ここでは、そうするのにふさわしい時。「そんなことない」＝それはちがう、とやさしく言う言い方。
+      en: ...Hey! That's where you're supposed to say "Not at all!" (lol)
+    next: diet_again
+
+  diet_again:
+    type: choice
+    text: しまった。言い直そう。
+    source: authored
+    hints:
+      ja: 失礼なことを言ってしまいました。ほかの答えを言いましょう。
+      note: 「しまった」＝失敗したと気づいた時の言葉。
+      en: Oops. Let me try that again.
+    options:
+      - text: すみません！ 中村さん、全然そんなふうに見えませんよ。
+        en: Sorry! You don't look like you need to at all.
+        next: takahashi_steps
+      - text: すみません！ じゃあ、昼休みに、一緒に少し歩きませんか。
+        en: Sorry! Then shall we go for a little walk together at lunchtime?
+        next: takahashi_steps
+
+  takahashi_steps:
+    type: line
+    speaker: takahashi
+    text: 僕も、去年医者に言われてから、一日に一万歩は歩くようにしてるんです。朝、一駅前で降りて、歩いてますわ。
+    source: authored
+    hints:
+      ja: 高橋さんは、医者に言われて、毎日一万歩ぐらい歩いています。朝、会社の一つ前の駅で電車を降ります。
+      note: 「数＋は」＝少なくとも（一万歩は＝最低でも一万歩）。「〜ようにしている」＝いつも、そうするように気をつけている。「一駅」＝駅一つ分。
+      en: Me too. Since my doctor told me last year, I make a point of walking at least ten thousand steps a day. In the morning I get off one stop early and walk.
+    teach: { words: [医者], grammar: [g-ryou-wa] }
+    next: steps_check
+
+  steps_check:
+    type: line
+    text: 思わずスマホの歩数計を見た。今日は、まだ六千歩だ。
+    source: authored
+    hints:
+      ja: スマホで、今日何歩歩いたか見ました。六千歩でした。
+      note: 「思わず」＝そうするつもりはなかったのに。「歩数計」＝歩いた数を数える道具。
+      en: Without thinking, I check the step counter on my phone. Only six thousand so far today.
+    teach: { words: [思わず] }
+    next: steps_q
+
+  # Typed: 六千歩 (digits too), with or without まだ／今日は／です. 一万歩 is in no list.
+  steps_q:
+    type: input
+    speaker: nakamura
+    text: '{player}さんは？ 今日、何歩ぐらい？'
+    source: authored
+    hints:
+      ja: 中村さんは、今日、何歩歩いたか聞いています。スマホの数を答えましょう。
+      note: 「何歩」＝いくつの歩数か。「ぐらい」＝だいたい。
+      en: What about you? About how many steps today?
+    accept:
+      - prefix: ['', まだ, 今日は、, 今日は、まだ, 今日はまだ, えっと、まだ]
+        core: [六千歩です, 六千歩, 六千歩だけです, 六千歩だけ, 6千歩です, 6千歩, 六千歩ぐらいです, 六千歩ぐらい, 六千歩くらいです, 六千歩くらい, 六千歩しか歩いていません, 六千歩しか歩いていないです, 六千歩でした, 6000歩です, 6000歩, 6000歩ぐらいです, 6000歩ぐらい, 6000歩くらいです, 6000歩くらい, 6000歩でした]
+    next: takahashi_walk
+
+  takahashi_walk:
+    type: line
+    speaker: takahashi
+    text: 六千歩なら、帰りに一駅歩いたら、八千歩はいきますよ。この季節は、歩くのが気持ちええですしね。
+    source: authored
+    hints:
+      ja: 帰る時に一駅分歩けば、八千歩ぐらいになります。今は、歩くのに気持ちがいい季節です。
+      note: 「八千歩はいく」＝少なくとも八千歩になる。「ええ」＝関西の言い方で「いい」。
+      en: At six thousand, if you walk one stop on the way home, you'll make at least eight thousand. It's lovely weather for walking this time of year.
+    teach: { words: [季節] }
+    next: gw_topic
+
+  gw_topic:
+    type: line
+    speaker: nakamura
+    text: そうだ、みんな、ゴールデンウィークはどうするの？ もう再来週だよ。
+    source: authored
+    hints:
+      ja: 中村さんは、四月の終わりから五月の初めの休みの予定を聞いています。休みは、次の次の週からです。
+      note: 「ゴールデンウィーク」＝四月の終わりから五月の初めの、休みが多い時。「再来週」＝来週の次の週。
+      en: Oh, everyone, what are you doing for Golden Week? It's the week after next already.
+    teach: { words: [ゴールデンウィーク, 再来週] }
+    next: takahashi_gw
+
+  takahashi_gw:
+    type: line
+    speaker: takahashi
+    text: 僕は、妻と大阪の実家です。新幹線、ネットで予約するのに、三十分は待ちましたわ。画面がずっと「ただいま混み合っています」で。
+    source: authored
+    hints:
+      ja: 高橋さんは、奥さんと大阪の家に帰ります。インターネットで新幹線を予約する時、三十分ぐらい、ずっと待ちました。
+      note: 「数＋は」＝少なくとも（三十分は待った＝最低でも三十分）。「混み合う」＝人がたくさんいて、いっぱいになる。
+      en: My wife and I are going to my parents' in Osaka. Booking the shinkansen online, I waited a good thirty minutes. The screen just kept saying "Currently busy."
+    teach: { words: [妻], grammar: [g-ryou-wa] }
+    next: fujii_gw
+
+  fujii_gw:
+    type: line
+    speaker: fujii
+    text: 私は、仙台に帰ります。母に、「少なくとも三日は帰ってきなさい」って言われていて。
+    source: authored
+    hints:
+      ja: 藤井さんは、仙台の家に帰ります。お母さんに、三日以上は家にいてほしいと言われました。
+      note: 「少なくとも〜は」＝いちばん少なくても、それくらい。
+      en: I'm going home to Sendai. My mother told me, "Come home for at least three days."
+    teach: { words: [少なくとも], grammar: [g-ryou-wa] }
+    next: suzuki_gw
+
+  suzuki_gw:
+    type: line
+    speaker: suzuki
+    text: 僕は、六月の試験があるので、毎日三時間は勉強します。……たぶん。
+    source: authored
+    hints:
+      ja: 鈴木さんは、六月に試験があるので、毎日三時間ぐらい勉強するつもりです。でも、自信はありません。
+      note: 「数＋は」＝少なくとも。「たぶん」＝はっきりわからないが、そうだろう。
+      en: I've got my exam in June, so I'll study at least three hours a day. ...Probably.
+    teach: { words: [試験], grammar: [g-ryou-wa] }
+    next: player_gw
+
+  # Both fine.
+  player_gw:
+    type: choice
+    text: みんなの目が、こっちを向いた。
+    source: authored
+    hints:
+      ja: みんなが、あなたのゴールデンウィークの予定を聞きたがっています。どちらでもいいです。
+      note: 「目が向く」＝みんなが見る。
+      en: Everyone's eyes turn to me.
+    options:
+      - text: 私は、まだ決めていないんです。実家に帰るかもしれません。
+        en: I haven't decided yet. I might go home to my parents'.
+        next: nakamura_end
+      - text: たぶん、実家に帰ると思います。母から、まだ何も言われていませんけど。
+        en: I'll probably go home to my parents'. My mother hasn't said anything yet, though.
+        next: nakamura_end
+
+  nakamura_end:
+    type: line
+    speaker: nakamura
+    text: 早く決めないと、新幹線、取れなくなるよ。……さ、あと二時間、がんばろう。
+    source: authored
+    hints:
+      ja: 早く決めて予約しないと、席がなくなります。仕事の時間は、あと二時間です。
+      note: 「取れなくなる」＝席を予約できなくなる。「さ」＝「さあ」。何かを始める時の言葉。
+      en: Decide soon or you won't get a shinkansen seat. ...Right, two more hours. Let's keep going.
+    next: close
+
+  close:
+    type: line
+    text: 席に戻って、また画面に向かった。机の上には、中村さんのクッキーが一枚。今夜あたり、母から電話が来そうな気がする。
+    source: authored
+    hints:
+      ja: 机に戻って、また仕事を始めました。今日の夜、お母さんから電話がありそうです。
+      note: 「〜あたり」＝だいたいそのころ。「〜そうな気がする」＝そうなると、なんとなく思う。
+      en: Back at my desk, I turn to the screen again. One of 中村さん's cookies on the desk. I have a feeling Mum will call tonight or so.
+    next: done
+
+  done:
+    type: end
