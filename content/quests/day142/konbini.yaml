@@ -1,0 +1,356 @@
+# Day 142, 夜 at the town konbini (Tuesday 20 April 2027; all profiles; C T). Story ruling 3: after overtime; the first
+#   新茶 of the season in a bottle (news 142); snacks for tomorrow's study group (鈴木さん asked her to come); the man ahead
+#   orders hot snacks at the counter; she orders hers (typed). Target Nを［数］ください.
+# Canon before today: days 1/4/122 (the regular clerk, 接客敬語; two tills; no point card, it's an app now); day 137
+#   (中村さん: 新茶 in the shops from around the end of the month); days 117/124/137 (鈴木さん studies for the June cloud
+#   exam; 高橋さん helps him); day 141 (the extra work; 藤井さん's desk). News day 142: the first 新茶 in the shops.
+# Flow: open → tea_pop (document) → tea_think → tea_pick (choice, both fine) → snacks → snack_pick (choice, both fine) →
+#   queue → call_pick (choice; etiquette: ordering while still on the phone → call_slip → call_again) → man_order (target)
+#   → my_think → order_q (typed: 肉まんを一つと、からあげを一つください; any order, を／ください／お願いします) → clerk_repeat
+#   (target) → clerk_tea → clerk_bag → bag_pick (choice, both fine) → bag_line (target) → outside → suzuki → suzuki_reply (choice, both fine) → close → done.
+# Grammar (bring-back): g-wo-kudasai: man_order (からあげを二つください。あと、肉まんを一つ), clerk_repeat (her order
+#   repeated in narration: 「肉まんを一つと、からあげを一つください」), bag_line (袋を一枚ください) —
+#   every path.
+# Speech: 店員 接客敬語; 鈴木さん polite to the player; the player casual to 鈴木さん (no first person; no male variant).
+# Etiquette point (hedged): carrying on a phone call while the clerk serves you can come across as rude; people
+#   usually say they'll call back, or step out of the queue.
+# New canon: Tue 20 Apr, a little after 八時 after overtime; she bought a bottle of 新茶 (期間限定, 今年の一番茶) for
+#   herself | two (one for 鈴木さん tomorrow; not tracked), a bag of individually wrapped snacks for the study group
+#   (チョコ | おせんべい; not tracked); at the counter 肉まん one and からあげ one for her late dinner. 鈴木さん rang while
+#   she queued; she called back outside: tomorrow's study group is on, 高橋さん comes too; she'll bring the snacks.
+# Reads: none. Flags set: none.
+id: day142-konbini
+title: 夜・コンビニで新茶と肉まん
+review: ai-checked
+start: open
+readings:
+  八時: はちじ
+  新茶: しんちゃ
+  一番茶: いちばんちゃ
+  肉まん: にくまん
+  一つ: ひとつ
+  二つ: ふたつ
+  一枚: いちまい
+  一膳: いちぜん
+  二本: にほん
+  一本: いっぽん
+  鈴木: すずき
+  高橋: たかはし
+  中村: なかむら
+  個包装: こほうそう
+  期間限定: きかんげんてい
+  勉強会: べんきょうかい
+  残業: ざんぎょう
+  からあげ: からあげ
+  今: いま
+  大袋: おおぶくろ
+  レジ袋: れじぶくろ
+senses:
+  からあげ: 1590640                    # 唐揚げ, usually kana at the konbini
+  会計: { id: 1198430, sense: 4 }      # 会計が終わる: "settlement (of a bill), payment" (as in day122-konbini)
+  大袋: { gloss: "large bag; family-size bag (of snacks)" }
+  ずつ: 2006560                        # お一つずつ: "apiece, each" (kuromoji tags it a particle, so it needs the pin)
+  袋: 1504350
+nodes:
+  open:
+    type: line
+    text: 夜、八時すぎ。残業で、すっかり遅くなった。帰りに、いつものコンビニに寄った。
+    source: authored
+    hints:
+      ja: 仕事が長くなって、遅い時間です。帰る時に、いつものコンビニに入りました。
+      note: 「残業」＝決まった時間のあとも、仕事をすること。「すっかり」＝完全に。「寄る」＝帰る途中で、ちょっと入る。
+      en: Just after eight in the evening. Overtime has made me really late. On the way home I stop at my usual convenience store.
+    teach: { words: [残業] }
+    next: tea_pop
+
+  tea_pop:
+    type: line
+    style: document
+    text: 「新茶、入りました！　今年の一番茶で作りました。　期間限定」
+    source: authored
+    hints:
+      ja: 今年初めてとれたお茶で作ったお茶が、店に来ました。少しの間しか売りません。
+      note: 「新茶」＝その年に初めてとったお茶の葉で作るお茶。「一番茶」＝その年、一回目にとるお茶の葉。「期間限定」＝決まった間だけ。
+      en: "New-season tea is in! Made with this year's first picking. Limited time only."
+    teach: { words: [新茶, 一番茶, 期間限定] }
+    next: tea_think
+
+  tea_think:
+    type: line
+    text: 飲み物の棚に、緑のラベルのペットボトルが並んでいる。中村さんは「月末ごろから」と言っていたけれど、もう出ているんだ。
+    source: authored
+    hints:
+      ja: 新茶のペットボトルが、たくさんあります。中村さんは今月の終わりごろと言いましたが、もう売っています。
+      note: 「棚」＝物を置く板。「月末」＝月の終わり。「〜んだ」＝わかったことを、自分に言う形。
+      en: Bottles with green labels are lined up on the drinks shelf. 中村さん said "from around the end of the month," but it's already out.
+    teach: { words: [棚, 月末] }
+    next: tea_pick
+
+  # Both fine (not tracked).
+  tea_pick:
+    type: choice
+    text: せっかくだから、買ってみよう。
+    source: authored
+    hints:
+      ja: 新茶を買いましょう。一本か二本か、どちらでもいいです。
+      note: 「せっかく」＝いい機会だから。「本」＝びんやペットボトルを数える言葉。
+      en: Since it's here, I'll give it a try.
+    options:
+      - text: 一本だけ、自分の分。
+        en: Just one, for myself.
+        next: snacks
+      - text: 二本。一本は、明日、鈴木さんに。
+        en: Two. One's for 鈴木さん tomorrow.
+        next: snacks
+
+  snacks:
+    type: line
+    text: 明日の夕方は、鈴木さんの勉強会だ。「来てもらえると、心強いです」と言われている。みんなで食べるお菓子も、買っていこう。
+    source: authored
+    hints:
+      ja: 明日、鈴木さんが勉強の会をします。{player}さんにも来てほしいそうです。みんなのお菓子を買います。
+      note: 「勉強会」＝何人かで集まって、一緒に勉強する会。「心強い」＝一人ではないので、安心できる。
+      en: Tomorrow evening is 鈴木さん's study group. He told me, "It'd be reassuring if you could come." I'll buy some snacks for everyone too.
+    teach: { words: [勉強会, 心強い] }
+    next: snack_pick
+
+  # Both fine (not tracked).
+  snack_pick:
+    type: choice
+    text: 会議室で食べるなら、手が汚れない物がいい。
+    source: authored
+    hints:
+      ja: 会社で、パソコンの近くで食べるので、手が汚れないお菓子を選びましょう。どちらでもいいです。
+      note: 「汚れる」＝きたなくなる。「個包装」＝一つずつ、袋に入っていること。
+      en: If we're eating in the meeting room, something that won't make our hands messy would be best.
+    teach: { words: [汚れる] }
+    options:
+      - text: 個包装のチョコの大袋にしよう。
+        en: A big bag of individually wrapped chocolates.
+        next: queue
+      - text: 一枚ずつ包んである、おせんべいにしよう。
+        en: Rice crackers, each one wrapped.
+        next: queue
+
+  queue:
+    type: line
+    text: レジに並ぶと、ポケットのスマホが鳴った。鈴木さんからの電話だ。前の人の会計が、もうすぐ終わる。
+    source: authored
+    hints:
+      ja: レジの列に並びました。鈴木さんから電話が来ました。もうすぐ自分の番です。
+      note: 「並ぶ」＝順番を待って、列になる。「会計」＝お金を払うこと。
+      en: As I join the queue at the till, the phone in my pocket rings. It's 鈴木さん. The person ahead is almost done paying.
+    teach: { words: [会計] }
+    next: call_pick
+
+  # Option 3 is the etiquette slip (its en is literal) → call_slip → call_again (the other two).
+  call_pick:
+    type: choice
+    text: どうしよう。
+    source: authored
+    hints:
+      ja: レジで店員さんと話す前に、電話をどうするか決めましょう。
+      note: 「かけ直す」＝もう一度、こちらから電話する。「列を抜ける」＝並んでいるところから出る。
+      en: What shall I do?
+    options:
+      - text: 出て、「ごめん、今レジだから、あとでかけ直すね」と言って切る。
+        en: Answer, say "Sorry, I'm at the till, I'll call you back," and hang up.
+        next: man_order
+      - text: 今は出ないで、店を出てから、かけ直そう。
+        en: Don't answer now; call him back after leaving the shop.
+        next: man_order
+      - text: 電話に出て、話しながら、そのまま注文しよう。
+        en: Answer, and order while talking.
+        next: call_slip
+        etiquette:
+          ja: 店員さんが接客している時に電話で話し続けると、失礼に感じる人も多いです。「あとでかけ直す」と言って切るか、列を抜けて話すことが多いです。
+          en: Carrying on a phone call while a clerk is serving you strikes many people as rude. People usually say they'll call back and hang up, or step out of the queue to talk.
+
+  call_slip:
+    type: line
+    text: スマホを耳に当てたまま、ケースを指さすと、店員さんが困った顔で待っている。後ろの人も、こちらを見ている。
+    source: authored
+    hints:
+      ja: 電話をしながら注文しようとしたら、店員さんが困っています。後ろの人も見ています。
+      note: 「耳に当てる」＝耳のところに持つ。「指さす」＝指で、それを示す。
+      en: Phone still at my ear, I point at the case, and the clerk waits with a troubled look. The person behind me is watching too.
+    teach: { words: [指さす] }
+    next: call_again
+
+  call_again:
+    type: choice
+    text: 電話は、あとにしよう。
+    source: authored
+    hints:
+      ja: 鈴木さんに、あとでかけ直すと言いましょう。
+      note: 「あとにする」＝今ではなく、あとでする。
+      en: The call can wait.
+    options:
+      - text: 「ごめん、今レジだから、あとでかけ直すね」と言って切る。
+        en: Say "Sorry, I'm at the till, I'll call you back," and hang up.
+        next: man_order
+      - text: 「すみません」と店員さんに言って、電話を切る。あとでかけ直そう。
+        en: Say "Sorry" to the clerk and hang up. I'll call him back later.
+        next: man_order
+
+  man_order:
+    type: line
+    text: 前の会社員の男の人が、レジの横のケースを見て言った。「からあげを二つください。あと、肉まんを一つ。」
+    source: authored
+    hints:
+      ja: 前の人は、からあげを二つと、肉まんを一つ買いました。
+      note: 「物を［数］ください」＝物と、その数を言って頼む形。「あと」＝それから。「ケース」＝温かい食べ物が入った、ガラスの箱。
+      en: 'The office worker ahead of me looks at the case beside the till and says, "Two karaage, please. And one meat bun."'
+    teach: { words: [からあげ, 肉まん], grammar: [g-wo-kudasai] }
+    next: my_think
+
+  my_think:
+    type: line
+    text: 聞いていたら、おなかが鳴った。今夜は、家で作る元気もない。私も、肉まんを一つと、からあげを一つにしよう。
+    source: authored
+    hints:
+      ja: おなかがすきました。家で料理をする気がしません。肉まん一つと、からあげ一つを買います。
+      note: 「おなかが鳴る」＝おなかがすいて、音がする。「元気がない」＝ここでは、する力が残っていない。
+      en: Listening to him, my stomach rumbles. I've no energy to cook at home tonight. I'll have one meat bun and one karaage too.
+    next: order_q
+
+  # Typed: both items with their number, any order; ください or お願いします. One item alone is in no list.
+  order_q:
+    type: input
+    speaker: 店員
+    text: お次のお客様、どうぞ。
+    source: authored
+    hints:
+      ja: 店員さんに、肉まんとからあげを、数と一緒に頼みましょう。「肉まんを一つと、からあげを一つください」。
+      note: 「〜を一つください」＝一つ、ほしいとき。二つ頼む時は「肉まんとからあげを一つずつ」とも言える。
+      en: Next customer, please.
+    accept:
+      - prefix: [肉まんを一つと、からあげを一つ, からあげを一つと、肉まんを一つ, 肉まん一つと、からあげ一つ, からあげ一つと、肉まん一つ, 肉まん一つ、からあげ一つ, からあげ一つ、肉まん一つ, 肉まんとからあげを一つずつ, からあげと肉まんを一つずつ, 肉まんとからあげ一つずつ, からあげと肉まん一つずつ, 肉まんを一つと、からあげも一つ, 肉まんを一つ、からあげを一つ, からあげを一つ、肉まんを一つ, 肉まんとからあげを一つ, からあげと肉まんを一つ, 肉まんとからあげ, からあげと肉まん, 肉まんとからあげを, からあげと肉まんを, 肉まん、からあげ、一つずつ, 肉まんとからあげ、一つずつ]
+        core: [ください, お願いします, お願いいたします, いただけますか, もらえますか, で, でお願いします, にします]
+      - 肉まんを一つと、からあげを一つ
+      - からあげを一つと、肉まんを一つ
+      - 肉まん一つと、からあげ一つ
+      - からあげ一つと、肉まん一つ
+      - 肉まんとからあげを一つずつ
+      - からあげと肉まんを一つずつ
+      - 肉まんとからあげ、一つずつ
+      - prefix: [肉まんを一つください。, 肉まん一つください。, 肉まんを一つお願いします。]
+        core: [からあげも一つください, からあげを一つください, からあげも一つお願いします, あと、からあげを一つ, それと、からあげを一つ, あと、からあげも一つ, からあげも一つ]
+      - prefix: [からあげを一つください。, からあげ一つください。, からあげを一つお願いします。]
+        core: [肉まんも一つください, 肉まんを一つください, 肉まんも一つお願いします, あと、肉まんを一つ, それと、肉まんを一つ, あと、肉まんも一つ, 肉まんも一つ]
+    next: clerk_repeat
+
+  clerk_repeat:
+    type: line
+    text: 「肉まんを一つと、からあげを一つください」と言うと、店員さんは「肉まんとからあげ、お一つずつですね」と、トングを取った。
+    source: authored
+    hints:
+      ja: 肉まんとからあげを、一つずつ頼みました。店員さんが、はさむ道具を持ちました。
+      note: 「〜を一つください」＝一つ、ほしい時。「〜ずつ」＝同じ数を、それぞれに。「トング」＝食べ物をはさんで取る道具。
+      en: '"One meat bun and one karaage, please," I say, and the clerk says, "One each of the meat bun and the karaage," and picks up the tongs.'
+    teach: { words: [ずつ], grammar: [g-wo-kudasai] }
+    next: clerk_tea
+
+  clerk_tea:
+    type: line
+    speaker: 店員
+    text: 新茶、今日から入ったんですよ。去年より、少し早いそうです。からあげは、袋を分けておきますね。
+    source: authored
+    hints:
+      ja: 新茶は今日から売っています。去年より早いです。からあげは、別の袋に入れます。
+      note: 「入る」＝ここでは、店に品物が来る。「分ける」＝別々にする。
+      en: The new tea came in today, you know. They say it's a little earlier than last year. I'll put the karaage in a separate bag.
+    teach: { words: [分ける] }
+    next: clerk_bag
+
+  clerk_bag:
+    type: line
+    speaker: 店員
+    text: レジ袋はご利用ですか。
+    source: authored
+    hints:
+      ja: 店の袋がいるかどうか、聞いています。
+      note: 「レジ袋」＝店でもらう、ビニールの袋（今は有料の店が多い）。「ご利用ですか」＝使いますか、のていねいな言い方。
+      en: Would you like a carrier bag?
+    teach: { words: [レジ袋] }
+    next: bag_pick
+
+  # Both fine; each leads to its own line with Nを［数］ください.
+  bag_pick:
+    type: choice
+    text: エコバッグは、会社に置いてきてしまった。お菓子の大袋も入れたい。
+    source: authored
+    hints:
+      ja: 自分の袋は持っていません。お菓子も入れたいので、店の袋を一枚頼みます。お箸もほしいかもしれません。
+      note: 「エコバッグ」＝自分で持ってくる買い物袋。「一枚」＝袋のような、うすい物を数える。
+      en: I left my eco bag at the office. And I want to fit the big bag of snacks in too.
+    teach: { words: [大袋] }
+    options:
+      - text: はい、袋を一枚ください。
+        en: Yes, one bag, please.
+        next: bag_line
+      - text: 袋を一枚お願いします。あと、お箸はいりません。
+        en: One bag, please. And I don't need chopsticks.
+        next: bag_line
+
+  bag_line:
+    type: line
+    text: 「袋を一枚ください」と頼むと、店員さんは、温かい肉まんとからあげを上に、新茶とお菓子を下に、きれいに入れてくれた。
+    source: authored
+    hints:
+      ja: 袋を一枚もらいました。店員さんが、温かい物と冷たい物を分けて入れてくれました。
+      note: 「袋を一枚ください」＝物と数を言って頼む形。「上に・下に」＝袋の中の、どこに入れるか。
+      en: 'When I ask for "one bag, please," the clerk packs it neatly: the warm meat bun and karaage on top, the tea and snacks underneath.'
+    teach: { grammar: [g-wo-kudasai] }
+    next: outside
+
+  outside:
+    type: line
+    text: 店を出ると、夜の空気がやわらかい。駐車場のすみで、鈴木さんにかけ直した。
+    source: authored
+    hints:
+      ja: 外は、気持ちのいい夜です。店の前で、鈴木さんに電話をしました。
+      note: 「やわらかい」＝ここでは、寒くなくて、気持ちがいい。「すみ」＝はしの方。
+      en: Outside, the night air is soft. In a corner of the car park, I call 鈴木さん back.
+    next: suzuki
+
+  suzuki:
+    type: line
+    speaker: suzuki
+    text: すみません、お忙しいところ。明日の勉強会、高橋さんも来てくださるそうです。{player}さんも、大丈夫ですか。
+    source: authored
+    hints:
+      ja: 明日の勉強会に、高橋さんも来ます。{player}さんも来られるか、鈴木さんが聞いています。
+      note: 「お忙しいところ」＝忙しい時なのに。「来てくださる」＝「来てくれる」の尊敬語。
+      en: Sorry to bother you when you're busy. 高橋さん says he'll come to tomorrow's study group too. Are you still all right for it, {player}-san?
+    next: suzuki_reply
+
+  # Both fine (not tracked).
+  suzuki_reply:
+    type: choice
+    text: 袋の中で、お菓子の大袋が、がさがさ鳴った。
+    source: authored
+    hints:
+      ja: 行く、と答えましょう。お菓子を買ったことも言えます。どちらでもいいです。
+      note: 「がさがさ」＝袋などがこすれる音。
+      en: Inside the bag, the big bag of snacks rustles.
+    options:
+      - text: うん、行くよ。お菓子も、もう買ったから。
+        en: Yes, I'll be there. I've already bought the snacks, too.
+        next: close
+      - text: もちろん。みんなで食べるお菓子、持っていくね。
+        en: Of course. I'll bring some snacks for everyone.
+        next: close
+
+  close:
+    type: line
+    text: 電話を切って、温かい肉まんの袋を持って歩いた。春の夜の、いいにおいがする。新茶は、明日の朝、飲もう。
+    source: authored
+    hints:
+      ja: 温かい肉まんを持って、家に帰ります。新茶は、明日の朝に飲みます。
+      note: 「におい」＝鼻で感じるもの。
+      en: I hang up and walk home holding the warm bag of meat bun. The spring night smells good. I'll drink the new tea tomorrow morning.
+    next: done
+
+  done:
+    type: end
