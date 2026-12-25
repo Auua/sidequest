@@ -1,0 +1,368 @@
+# Day 159, 夕方 at 駅前のデパート's 一階 花屋 (Friday 7 May 2027; station slot, away `depato`; all profiles; C T). Story
+#   ruling 6: ordering carnations for 母の日 (Sun 9 May) to be delivered to the 実家 on Sunday morning. News 159: flower
+#   shops busy with carnation orders; many send flowers to mothers far away; Sunday-morning slots running low at some shops;
+#   pink and orange popular this year as well as red. The shop hands out numbered tickets; going straight to the till is
+#   the slip; the 花屋の店員 (`florist`); a bouquet, red (as she gave 母 every year as a child), small ¥3,000 | large ¥4,500
+#   (flag `mama_bouquet`); 送料 by region, ¥880 to her parents' area; delivery typed (Sun 9 May, morning; Saturday is closed; an
+#   afternoon answer → only mornings are left that day); the message card typed.
+# Canon before today: day 90 (the デパート's 一階 花屋); day 147 (the デパート); the 実家 a 新幹線 ride away (父, 母,
+#   おばあちゃん); day159-takahashi-guess (the afternoon at the office).
+# Flow: open (とみえて) → sign (document) → queue_pick (choice; etiquette: going straight to the till → queue_slip →
+#   queue_again) → called (という) → offer → think → size_pick (choice; sets mama_bouquet) → size_small | size_large → when_ask
+#   (input; 九日の午前中; branch: afternoon → pm_only → when_ok) → when_ok → shipping (ごとに) → form → card_ask (input;
+#   the message) → card_reply (という) → total (branch on mama_bouquet) → pay_small | pay_large → close → done.
+# Grammar (159 targets repeated; all on all-profile nodes with no variants, on every path):
+#   g-to-mieru: open (母の日の注文が多いとみえて; narration about the shop, from what she sees).
+#   g-goto-ni: shipping (地域ごとに).
+#   g-to-iu-naiyou: called (「母の日に届けてほしい」というご注文), card_reply (「いつもありがとう」というカード).
+# Speech: the florist 接客敬語; the player polite. No first person in typed or spoken lines; no male variant needed.
+# Etiquette point (hedged): when a shop hands out numbered tickets, people usually take one and wait to be called rather
+#   than going to the till and calling out.
+# New canon: Fri 7 May, 夕方 六時, after work. The 花屋 crowded with 母の日 orders; ticket system (her ticket 三十八番). Sign:
+#   九日（日）午前中のお届け、残りわずか; 八日（土）のお届けは締め切りました. Bouquets: small ¥3,000 | large ¥4,500 (flag
+#   `mama_bouquet` = small | large); red, pink and orange carnations. **She chose red carnations (as a child she gave 母 one red carnation every
+#   year).** 送料 by region: ¥880 to her parents' address; total ¥3,880 | ¥5,380. **Delivery: Sun 9 May,
+#   午前中 (八時〜十二時), to the 実家.** **Message card typed (e.g. 「いつもありがとう」; not tracked word for word).** The
+#   florist: the most common card this year is 「いつもありがとう」. She paid by card | cash (not shown). Reads: `mama_bouquet` (set here;
+#   unset → small). Flags set: `mama_bouquet` = small | large.
+id: day159-flower-order
+title: 夕方・母の日のカーネーション
+review: ai-checked
+start: open
+readings:
+  一階: いっかい
+  六時: ろくじ
+  九日: ここのか
+  八日: ようか
+  三十八番: さんじゅうはちばん
+  三千円: さんぜんえん
+  四千五百円: よんせんごひゃくえん
+  八百八十円: はっぴゃくはちじゅうえん
+  三千八百八十円: さんぜんはっぴゃくはちじゅうえん
+  五千三百八十円: ごせんさんびゃくはちじゅうえん
+  八時: はちじ
+  十二時: じゅうにじ
+  一本: いっぽん
+  母の日: ははのひ
+  花束: はなたば
+  番号札: ばんごうふだ
+  送料: そうりょう
+  午前中: ごぜんちゅう
+  お届け先: おとどけさき
+  残りわずか: のこりわずか
+  承ります: { reading: うけたまわります, base: 承る }
+senses:
+  残りわずか: { gloss: "only a few left" }
+  地域: 1420800
+  承る: { id: 1349440, sense: 2 }    # ご注文承ります: "to receive (an order)"
+  寄る: { id: 1219680, sense: 3 }    # デパートに寄る: "to stop by"
+  控え: { id: 1279050, sense: 3 }    # 控えの紙: "duplicate, copy, stub"
+  しまう: { id: 1305380, sense: 3 }  # 財布にしまう: "to put away"
+  合わせる: { id: 1284480, sense: 2 } # 合わせて…円: "to combine"
+  お届け先: { gloss: "delivery address; recipient" }
+nodes:
+  open:
+    type: line
+    text: 金曜日の夕方六時。会社の帰りに、駅前のデパートに寄った。一階の花屋の前は、人でいっぱいだ。母の日の注文が多いとみえて、店員さんが、何人も忙しそうに動いている。
+    source: authored
+    hints:
+      ja: 仕事のあと、デパートの花屋に来ました。お客さんがたくさんいます。母の日の注文が多いようで、店の人がとても忙しそうです。
+      note: 「〜とみえて」＝見た様子から考えて、たぶん〜（その理由で、あとのことが起きている）。「寄る」＝帰る途中で、ほかの所に行く。「注文」＝店に、ほしい物をたのむこと。
+      en: 'Friday, six in the evening. On my way home from work I drop in at the department store by the station. The flower shop on the ground floor is packed. There must be a lot of Mother''s Day orders: several staff are rushing about.'
+    teach: { words: [寄る, 花屋, 注文], grammar: [g-to-mieru] }
+    next: sign
+
+  sign:
+    type: line
+    style: document
+    text: |-
+      母の日のカーネーション　ご注文承ります
+      九日（日）午前中のお届け　残りわずか
+      八日（土）のお届けは、締め切りました
+      番号札をお取りになって、お待ちください
+    source: authored
+    hints:
+      ja: 母の日の花の注文ができます。日曜日の午前中に届けるのは、あと少しだけです。土曜日はもう終わりました。番号の紙を取って、待ちます。
+      note: 「承る」＝受ける（謙譲語）。「残りわずか」＝残りが少し。「締め切る」＝受けるのを、終わりにする。「番号札」＝番号が書いてある、小さい紙や札。
+      en: "Mother's Day carnations: orders taken. Delivery on Sunday the 9th, morning: only a few left. Delivery on Saturday the 8th: closed. Please take a numbered ticket and wait."
+    teach: { words: [カーネーション, 承る, 残りわずか, 締め切る, 番号札] }
+    next: queue_pick
+
+  # The slip: going straight to the till and calling out. queue_again offers the other two.
+  queue_pick:
+    type: choice
+    text: レジの横に、番号札の機械がある。
+    source: authored
+    hints:
+      ja: 番号札を取って、自分の番を待ちましょう。
+      note: 「番」＝順番。「レジ」＝お金をはらう所。
+      en: There's a ticket machine beside the till.
+    options:
+      - text: 番号札を取って、呼ばれるのを待つ。
+        en: Take a ticket and wait to be called.
+        next: called
+      - text: 番号札を取って、カーネーションを見ながら待つ。
+        en: Take a ticket and look at the carnations while I wait.
+        next: called
+      - text: レジの店員さんに、「すみません、カーネーション、お願いします！」と声をかける。
+        en: 'Call to the assistant at the till: "Excuse me, carnations, please!"'
+        next: queue_slip
+        etiquette:
+          ja: 番号札がある店では、レジに行って声をかけるより、札を取って、呼ばれるまで待つのが、ふつうです。
+          en: In a shop with numbered tickets, people usually take one and wait to be called rather than going to the till and calling out.
+
+  queue_slip:
+    type: line
+    speaker: florist
+    text: 申し訳ございません。番号札の順にご案内しておりますので、札をお取りになって、少々お待ちいただけますか。
+    source: authored
+    hints:
+      ja: 店の人は、番号の順番に案内していると言っています。札を取って、待ってほしいそうです。
+      note: 「順に」＝順番に。「ご案内する」＝お客さんを、つれて行ったり、話を聞いたりする（謙譲語）。「少々」＝少し。
+      en: I'm very sorry. We're serving customers in ticket order, so could you take a ticket and wait a moment?
+    next: queue_again
+
+  queue_again:
+    type: choice
+    text: 後ろに並んでいた人たちも、みんな札を持っている。
+    source: authored
+    hints:
+      ja: 番号札を取って、待ちましょう。
+      note: 「並ぶ」＝順番に、列になって待つ。
+      en: The people behind me are all holding tickets too.
+    options:
+      - text: 「失礼しました」と言って、番号札を取って待つ。
+        en: 'Say "Sorry" and take a ticket and wait.'
+        next: called
+      - text: 番号札を取って、カーネーションを見ながら待つ。
+        en: Take a ticket and look at the carnations while I wait.
+        next: called
+
+  called:
+    type: line
+    speaker: florist
+    text: 三十八番のお客様、お待たせいたしました。今週は、「母の日に届けてほしい」というご注文が、とても多くて……。お母様へのお花でしょうか。
+    source: authored
+    hints:
+      ja: 店の人が、あなたの番号を呼びました。今週は、母の日に花を届けてほしい、という注文が多いそうです。
+      note: 「普通形＋という＋注文」＝注文の中身を言う形。「お待たせいたしました」＝待たせて、すみません（ていねいな言い方）。「お母様」＝相手のお母さん（ていねいな言い方）。
+      en: Number thirty-eight, thank you for waiting. This week we've had so many orders asking for delivery on Mother's Day... Are the flowers for your mother?
+    teach: { grammar: [g-to-iu-naiyou] }
+    next: offer
+
+  offer:
+    type: line
+    speaker: florist
+    text: カーネーションの花束は、小さいほうが三千円、大きいほうが四千五百円でございます。今年は、赤のほかに、ピンクやオレンジも人気がございます。
+    source: authored
+    hints:
+      ja: 花束は、二つの大きさがあります。小さいのが三千円、大きいのが四千五百円です。色は、赤、ピンク、オレンジがあります。
+      note: 「花束」＝何本かの花を、まとめたもの。「〜のほかに」＝〜だけではなく。「人気」＝たくさんの人が好きなこと。
+      en: Our carnation bouquets are three thousand yen for the small one and four thousand five hundred for the large. This year pink and orange are popular too, as well as red.
+    teach: { words: [花束, 人気] }
+    next: think
+
+  think:
+    type: line
+    text: 子供のころ、毎年、母の日には、赤いカーネーションを一本、母にあげていた。母は、いつも台所の小さい花びんに入れていた。今年も、赤にしよう。
+    source: authored
+    hints:
+      ja: 子供の時、毎年、お母さんに赤いカーネーションをあげていました。今年も赤にします。
+      note: 「花びん」＝花を入れる入れ物。「〜にしよう」＝〜に決めよう。
+      en: When I was a child, every Mother's Day I gave Mum one red carnation. She always put it in the little vase in the kitchen. This year it'll be red again.
+    teach: { words: [花びん] }
+    next: size_pick
+
+  # Sets mama_bouquet (small | large); it picks the total (pay_small | pay_large) and day 161 may read it.
+  size_pick:
+    type: choice
+    text: 赤いカーネーションの花束が、二つ並んでいる。
+    source: authored
+    hints:
+      ja: 大きさを決めて、店の人に言いましょう。どちらでもいいです。
+      note: 「〜にします」＝〜に決めます。「〜でお願いします」＝〜をください、のていねいな言い方。
+      en: Two red carnation bouquets stand side by side.
+    options:
+      - { text: 赤の、小さいほうでお願いします。, en: "The small red one, please.", next: size_small, effects: { flags: { mama_bouquet: small } } }
+      - { text: 赤の、大きいほうにします。, en: "I'll have the large red one.", next: size_large, effects: { flags: { mama_bouquet: large } } }
+
+  size_small:
+    type: line
+    speaker: florist
+    text: かしこまりました。赤のカーネーション、小さいほうの花束でございますね。
+    source: authored
+    hints:
+      ja: 店の人は、小さい赤い花束だと確かめています。
+      note: 「かしこまりました」＝わかりました（店の人の、とてもていねいな言い方）。
+      en: Certainly. The small bouquet of red carnations.
+    next: when_ask
+
+  size_large:
+    type: line
+    speaker: florist
+    text: かしこまりました。赤のカーネーション、大きいほうの花束でございますね。
+    source: authored
+    hints:
+      ja: 店の人は、大きい赤い花束だと確かめています。
+      note: 「かしこまりました」＝わかりました（店の人の、とてもていねいな言い方）。
+      en: Certainly. The large bouquet of red carnations.
+    next: when_ask
+
+  when_ask:
+    type: input
+    speaker: florist
+    text: お届けは、いつがよろしいでしょうか。
+    source: authored
+    hints:
+      ja: 店の紙に、土曜日はもう終わった、と書いてありました。母の日の、九日の日曜日の午前中にしましょう。
+      note: 「九日（ここのか）」＝その月の九番目の日。「午前中」＝朝から十二時まで。「〜でお願いします」＝〜にしてください。
+      en: When would you like it delivered?
+    accept:
+      - 九日の午前中にお願いします
+      # A bare 午前中 is accepted too: the sign shows only Sunday the 9th is left, and when_ok confirms the date.
+      - prefix: ['', 九日の, 日曜日の, 日曜の, 九日, 日曜, 日曜日, 九日、日曜日の, 九日の日曜日の, 母の日の, 母の日、九日の, 今度の日曜日の, できれば九日の,
+          できれば日曜日の, できれば]
+        core: [午前中にお願いします, 午前中でお願いします, 午前中お願いします, 午前中に, 午前中で, 午前中, 午前中がいいです, 午前中にしてください,
+          午前中に届けてください, 午前中に届けていただけますか, 午前中にお届けをお願いします, 朝にお願いします, 朝でお願いします, 朝, 朝で,
+          午前中でいいです, 午前中でもいいですか, 午前中にします]
+      - prefix: ['', 九日の, 日曜日の, 日曜の]
+        core: [母の日にお願いします, 母の日の朝にお願いします, 母の日の午前中にお願いします, 母の日に届けてください]
+      - prefix: ['', できれば]
+        core: [九日にお願いします, 九日でお願いします, 日曜日にお願いします, 日曜日でお願いします, 日曜にお願いします, 九日の日曜日にお願いします,
+          九日です, 日曜日です, 日曜です, 母の日です, 九日の午前中です, 日曜日の午前中です, 九日に届けてください, 日曜日に届けてください,
+          九日に届けていただけますか, 日曜日に届けていただけますか]
+    # An afternoon on Sunday is a natural wish too: the shop only has morning slots left that day (pm_only), then rejoins.
+    branches:
+      - accept:
+          - prefix: [九日の, 日曜日の, 日曜の, 母の日の, 九日、日曜日の]
+            core: [午後にお願いします, 午後でお願いします, 午後, 午後に, 午後で, 夕方にお願いします, 夕方でお願いします, 夜にお願いします, 午後がいいです,
+              午後に届けてください, 夕方に届けてください]
+        next: pm_only
+    next: when_ok
+
+  pm_only:
+    type: line
+    speaker: florist
+    text: 申し訳ございません。九日は、もう午前中のお届けしか空いておりません。午前中でもよろしいでしょうか。……ありがとうございます。
+    source: authored
+    hints:
+      ja: 九日は、午前中しか届けられません。あなたは、午前中でいいと言いました。
+      note: 「〜しか空いておりません」＝〜だけが空いています（ていねいな言い方）。
+      en: I'm very sorry. On the 9th only morning deliveries are still free. Would the morning be all right? ...Thank you.
+    next: when_ok
+
+  when_ok:
+    type: line
+    speaker: florist
+    text: では、九日、日曜日の午前中、八時から十二時の間にお届けいたします。
+    source: authored
+    hints:
+      ja: 日曜日の朝八時から十二時の間に、花が届きます。
+      note: 「お届けいたします」＝届けます（謙譲語）。「〜の間に」＝その時間の中で。
+      en: Then we'll deliver on Sunday the 9th, in the morning, between eight and twelve.
+    teach: { words: [午前中] }
+    next: shipping
+
+  shipping:
+    type: line
+    speaker: florist
+    text: 送料は、地域ごとにちがいまして、こちらのお届け先ですと、八百八十円でございます。
+    source: authored
+    hints:
+      ja: 花を送るお金は、送る場所によってちがいます。あなたの実家までは、八百八十円です。
+      note: 「〜ごとに」＝その一つ一つで、それぞれ（地域ごとに＝地域によって、それぞれ）。「送料」＝物を送るお金。「お届け先」＝物が届く所。
+      en: Delivery charges differ by region; to this address it's eight hundred and eighty yen.
+    teach: { words: [送料, 地域, お届け先], grammar: [g-goto-ni] }
+    next: form
+
+  form:
+    type: line
+    text: 用紙に、実家の住所と、母の名前を書いた。カウンターの上には、小さいメッセージカードが置いてある。
+    source: authored
+    hints:
+      ja: 紙に、実家の住所とお母さんの名前を書きました。メッセージを書くカードがあります。
+      note: 「用紙」＝何かを書くための紙。「住所」＝住んでいる所。
+      en: On the form I write my parents' address and Mum's name. A small message card lies on the counter.
+    teach: { words: [用紙, 住所] }
+    next: card_ask
+
+  card_ask:
+    type: input
+    speaker: florist
+    text: メッセージカードは、こちらでお書きいたします。何とお書きしましょうか。
+    source: authored
+    hints:
+      ja: カードに書く、短いメッセージを言いましょう。たとえば「いつもありがとう」。
+      note: 「お書きいたします」＝書きます（謙譲語）。「何と」＝どんな言葉で。
+      en: We'll write the message card for you. What would you like it to say?
+    accept:
+      - いつもありがとう
+      - prefix: ['', お母さん、, お母さんへ。, お母さんへ、, 母の日、]
+        core: [いつもありがとう, いつも本当にありがとう, いつもありがとうございます, ありがとう, 本当にありがとう, いつもありがとう。体に気をつけてね,
+          いつもありがとう。元気でいてね, いつもありがとう。これからも元気でね, いつもありがとう。体を大事にしてね, いつもありがとう。また帰るね,
+          いつもありがとう。夏にまた帰るね, いつも感謝しています, 感謝しています, いつもありがとう。大好きです, 母の日おめでとう, いつもありがとう。元気でね,
+          元気でね, いつもありがとう。体に気をつけて, 体に気をつけて, 大好き, 大好きだよ, 大好きです, いつもありがとう。大好きだよ, ありがとうございます,
+          いつもありがとね, ありがとね, いつもありがと, ありがと, いつもお疲れ様, いつもお疲れ様。ありがとう,
+          母の日おめでとう。いつもありがとう, いつもありがとう。いつまでも元気でね, 元気でいてね, 体に気をつけてね, いつもありがとう。これからもよろしくね]
+      - いつもありがとうと書いてください
+      - いつもありがとうとお願いします
+      - いつもありがとうでお願いします
+      - 「いつもありがとう」でお願いします
+      - 「いつもありがとう」とお願いします
+    next: card_reply
+
+  card_reply:
+    type: line
+    speaker: florist
+    text: すてきですね。今年は、「いつもありがとう」というカードが、いちばん多いんですよ。きっと、お喜びになりますね。
+    source: authored
+    hints:
+      ja: 店の人は、メッセージがいいと言っています。今年は「いつもありがとう」と書くカードが、いちばん多いそうです。
+      note: 「普通形＋という＋カード」＝カードの中身を言う形。「お喜びになる」＝喜ぶ（尊敬語）。「きっと」＝たぶん、ぜったい。
+      en: How lovely. This year cards saying "Thank you for everything" are the most common of all. I'm sure she'll be delighted.
+    teach: { words: [すてき, きっと], grammar: [g-to-iu-naiyou] }
+    next: total
+
+  total:
+    type: branch
+    if: { flag: mama_bouquet, equals: large }
+    then: pay_large
+    else: pay_small
+
+  pay_small:
+    type: line
+    speaker: florist
+    text: お花が三千円、送料が八百八十円で、合わせて三千八百八十円でございます。
+    source: authored
+    hints:
+      ja: 全部で、三千八百八十円です。
+      note: 「合わせて」＝全部たして。
+      en: That's three thousand for the flowers and eight hundred and eighty for delivery, three thousand eight hundred and eighty yen altogether.
+    teach: { words: [合わせる] }
+    next: close
+
+  pay_large:
+    type: line
+    speaker: florist
+    text: お花が四千五百円、送料が八百八十円で、合わせて五千三百八十円でございます。
+    source: authored
+    hints:
+      ja: 全部で、五千三百八十円です。
+      note: 「合わせて」＝全部たして。
+      en: That's four thousand five hundred for the flowers and eight hundred and eighty for delivery, five thousand three hundred and eighty yen altogether.
+    teach: { words: [合わせる] }
+    next: close
+
+  close:
+    type: line
+    text: 控えの紙を、財布にしまった。デパートを出ると、外は、まだ少し明るい。日曜日の朝、カーネーションが届いたら、母は、どんな顔をするだろう。
+    source: authored
+    hints:
+      ja: 注文の紙を、財布に入れました。日曜日に花が届いた時の、お母さんの顔を考えています。
+      note: 「控え」＝あとで見るために、手元に残す紙。「しまう」＝入れて、片づける。
+      en: I put the receipt slip away in my purse. Outside the department store, it's still a little light. On Sunday morning, when the carnations arrive, what kind of face will Mum make?
+    teach: { words: [控え, しまう] }
+    next: done
+
+  done:
+    type: end
