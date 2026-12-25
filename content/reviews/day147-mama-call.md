@@ -14,3 +14,7 @@ No Gemini in Build 21: the controller does the language review and records it wi
 - Typed: now_q (what she was doing; probe 30 answers: ドラマ／テレビを見てた in all contracted and polite forms, 何もしてない, ゆっくりしてた, お風呂から出たとこ accept; 寝てた, ご飯を食べてた, 映画を見てた, 本を読んでた, ドラマを見る／見た, はい miss — none fits what ring showed). time_q (probe 30: 十時十分 / 10時10分 / kana incl. じっぷん, with 着く／着／予定／ごろ／くらい, 十時すぎ accept; 七時 forms branch to mama_dep; 十時, 十一時, 十時半, わからない miss).
 - Pins: 切る 1384830/4 (hang up), 胸 1237820/6 (heart, feelings), 迎える 1253190/1. なんでも／なんて written in kana (kuromoji read 何でも as なにでも).
 - Validate warnings kept: 十時十分 (merged), 陽太くん (merged), ハルト.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; no changes. `gw_temiyage` is now set for every profile (the main gift brought home); f-m keeps the day-140 value when it is sake. Set `review: ai-checked`.

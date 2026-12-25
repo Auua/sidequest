@@ -18,3 +18,7 @@ No Gemini in Build 21: the controller does the language review and records it wi
 - Pins: 最中 1721230 (もなか, not さいちゅう; reading もなか), 会計 1198430/4 (payment), のし 1569080, 外のし gloss. Readings: 日本酒 にほんしゅ, 一本 いっぽん, 一箱 ひとはこ, 間 あいだ, 六日 むいか, prices merged.
 - Validate warnings kept (header comment): ハルト, 二千八百円／千八百円／十二個入り (merged), 外のし (gloss; pin unused outside f-m), お待ち.
 - Assumed from day144-haruto-line (written in parallel): he found nothing at the 駅ビル and they agreed to meet here on Sunday at lunchtime; no clock time given.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; no changes. `gw_temiyage` is now set for every profile (the main gift brought home); f-m keeps the day-140 value when it is sake. Set `review: ai-checked`.
