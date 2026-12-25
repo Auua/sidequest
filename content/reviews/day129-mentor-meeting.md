@@ -14,3 +14,7 @@ No Gemini in Build 19: the controller does the language review and records it wi
 - Male variant: player_say option 1 (僕たち for 私たち, casual to a junior).
 - Pins: 任せる 1467150/1, 側 1581310/1 (がわ, not そば), 注意 1426530/4 (telling-off), 以上 1155120/2 (これ以上: beyond), 番 2022640/2, 止まる 1310620/1, きっかけ 1591290. Readings: 一週間 いっしゅうかん (kuromoji gave いち), 何て なんて, 打ち間違い (merged; JMdict "typo"), times.
 - Validate warnings kept: せる (causatives), N／V (in hint notes), 一時半／二時半／一時間以上／十五分 (merged readings), 本当は, おかけ (ご迷惑をおかけした), 学べる (hint).
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

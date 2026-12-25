@@ -14,3 +14,7 @@ No Gemini in Build 19: the controller does the language review and records it wi
 - Typed: pharm_hi (request × symptom grids), pills_q (none left; the scene says she finished them end of March), dose_q (一日二回、朝と夜 shown in the お薬手帳 document). Probe with the real JMdict: 71 inputs, 58 natural answers accepted (incl. 目薬 requests) (digits 1日2回, kana, fillers, けど／が endings, contractions 残ってません, 飲んじゃいました), 13 rejected as intended (はい, こんばんは, 風邪薬をください, 頭が痛いんです, まだあります, 少しあります, 目薬はあります, 一日三回, 一日一回, 朝だけ, 食後, 覚えています).
 - Pins: ヒノキ 1568030 (檜), 杉 1373520, 反応 1480210/2, 控える 1279060/1, 効き目 1591070/1, 寄る 1219680/3 (stop by), 守る 1327120/2 (abide by), お大事に 1002390. Readings: いつも通り いつもどおり (merged; JMdict entry), お大事に, 残り少ない (merged), dates and prices.
 - Validate warnings kept: 六時半, 二月五日, 二月二十二日, 二錠, 二千三百六十円 (merged readings), V (hint note), せる (お待たせ).
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

@@ -13,3 +13,7 @@ No Gemini in Build 19: the controller does the language review and records it wi
 - Relationship: partner +1 on both sunday options.
 - Pins: 空ける 1202450/9 (leave one's schedule open), 上げる 1352320/18 (upload), 伝わる 1441900/4, 書き終える glossed (no JMdict entry). Readings: 嫌がる, 気になる (merged), 書き終え (base 書き終える), 何て なんて, （笑） わら, SNS, 花嫁姿.
 - Validate warnings kept: ハルト, LINE, SNS, ルーチェ (names), 二十八秒 (merged).
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

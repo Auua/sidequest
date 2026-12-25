@@ -13,3 +13,7 @@ No Gemini in Build 19: the controller does the language review and records it wi
 - Typed `wish_q`: grids of subject (お二人が, 二人が, 美咲ちゃんと拓也さんが, これからも…) × wish (幸せでありますように, 幸せでいられますように, 幸せになりますように, 仲よく／笑顔でいられますように, 末永く…), 家庭 wishes, お二人の毎日／新しい生活／未来…, and the card closing お幸せに (末永く, いつまでも, ずっと). Probe with the real JMdict: 42 inputs, 35 natural answers accepted (kana, 仲良く spelling), 7 rejected as intended (ありがとう, おめでとう, また会おうね, いろいろありがとう, 幸せ, はい, 結婚おめでとうございます).
 - Pins: 計る 1600650/1, 込める 1288790/2, 甘茶 1790080/2 (hydrangea tea), 伝わる 1441900/4 (be conveyed), 応援 1179840/2 (cheering), 今度 1289370/2, 花まつり 1600970. Readings: 方 かた (nouns: 優しい方, お年寄りの方), 招待状 (merged), 一行 いちぎょう, seconds, names.
 - Validate warnings kept: 三十秒／四十五秒／十五秒／二十八秒 (merged readings), せる (させていただきます, 行かせて), 作れる／築ける／お幸せ (accept answers).
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.
