@@ -1,0 +1,464 @@
+# Day 147, 昼 at 駅前のデパート 地下一階 (Sunday 25 April 2027; station away slot `depato`; all profiles; story ruling 8;
+#   C T). The 手土産 for Golden Week at the 実家 (Sat 1 – Mon 3 May). f-m: with ハルト (day144-haruto-line: the 駅ビル had
+#   nothing he liked, so they meet here today); he buys his gift per `gw_temiyage` (sake → the 地酒 for 父 | sweets and
+#   unset → 最中 everyone can share) and she helps him choose; his gift gets a 外のし 「御挨拶」. Other profiles: alone; she
+#   chooses the family gift herself (sake | sweets; no のし: it is for her own family). Every profile then buys something
+#   small for おばあちゃん herself (canon day 137: 「おばあちゃんに、何か持っていこう」): 栗羊羹 | a local 湯のみ.
+# Canon before today: day 9 (父 likes 日本酒; two bottles of 地酒 sent home), day 33 (おばあちゃん likes sweets: おまんじゅう),
+#   day 71 (the 地下一階's 「地元の名店」 corner, depato-staff, のし 「御挨拶」 for a first visit), day 137 (母 wants to meet
+#   ハルト; he stays in the 客間), day 138 (the 七時 新幹線 on Sat 1 May, arriving 十時十分), day 140 (gw_temiyage).
+# New canon: the 地元の名店 corner also sells a local 地酒 「川霧」 (四合瓶 二千八百円; a small 酒蔵 in the town; すっきりした
+#   辛口) and a shelf of local crafts (湯のみ 千八百円, made by a 窯元's 職人 in the city; no two alike); 最中 from an old
+#   (老舗) 和菓子屋 in the town, 個包装, keeps about two weeks, box of twelve; 栗羊羹 (small, keeps). 父 likes 辛口.
+# Flow: arrive (f-m variant: ハルト) → corner → sign_sake (document; によって) → ask (choice; etiquette: 「選ぶのは上手」 →
+#   ask_slip → ask_again) → staff_rec (が好き) → decide_br (gw_temiyage = sake → sake_pick) → decide (others: sake | sweets;
+#   f-m variant: ハルト picks sweets, two replies) → sake_pick | sweets_pick → sweets_buy → noshi (choice, both fine; f-m
+#   variant: 「御挨拶」) → wrap (f-m: 外のし) → obaa (が好き) → sign_cup (document; によって) → obaa_q (typed: 甘い物が好き
+#   です; お茶 branches to obaa_cup) → obaa_sweets | obaa_cup → obaa_pick (choice, both fine; sets gw_obaachan_gift) → pay
+#   → close → done.
+# Grammar (bring-back targets, every profile): g-niyotte (sign_sake: 酒蔵によって造られています; sign_cup: 職人によって作られ
+#   ています); g-ga-suki (ask: 日本酒はお好きですか; staff_rec: お父様は、日本酒がお好きなんですね; obaa: おばあちゃんは甘い物
+#   が大好きだ; obaa_q: どんなものがお好きでしょうか). staff_rec says it actively (酒蔵が…造っている), as the note says speech
+#   usually does.
+# Registers: depato-staff 接客敬語; the player polite to the staff; ハルト casual male (f-m variants only).
+# Etiquette point (hedged): calling yourself 上手 can sound like boasting; about yourself people usually say 好きです,
+#   得意です or 少しわかります.
+# Reads: gw_temiyage (sake | sweets; unset → sweets, ruling 8). Flags set: gw_temiyage = sake | sweets (others: their own
+#   choice, so the GW quests can read one flag for "the main gift"; f-m on the decide path: sweets, which also fills the
+#   unset case), gw_obaachan_gift = yokan | yunomi (the player's own gift for おばあちゃん).
+# validate warnings kept: ハルト (f-m variants; a name), 二千八百円／千八百円／十二個入り (merged for their readings; not
+#   taught), 外のし (authored gloss; the pin is f-m only, so the other profiles warn it matches nothing), お待ち (少々お待ち
+#   ください; not taught).
+id: day147-temiyage
+title: 昼・ゴールデンウィークの手土産
+review: unreviewed
+start: arrive
+readings:
+  一階: いっかい
+  手土産: てみやげ
+  名店: めいてん
+  地酒: じざけ
+  川霧: かわぎり
+  酒蔵: さかぐら
+  四合瓶: よんごうびん
+  お父様: おとうさま
+  日本酒: にほんしゅ
+  二千八百円: にせんはっぴゃくえん
+  千八百円: せんはっぴゃくえん
+  一本: いっぽん
+  一箱: ひとはこ
+  間: あいだ
+  六日: むいか
+  辛口: からくち
+  最中: もなか
+  老舗: しにせ
+  和菓子屋: わがしや
+  個包装: こほうそう
+  日持ち: ひもち
+  十二個入り: じゅうにこいり
+  御挨拶: ごあいさつ
+  外のし: そとのし
+  包装紙: ほうそうし
+  湯のみ: ゆのみ
+  窯元: かまもと
+  栗羊羹: くりようかん
+  土曜日: どようび
+  日曜: にちよう
+  駅ビル: えきびる
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  会計: { id: 1198430, sense: 4 }   # お会計: "settlement (of a bill), payment"
+  最中: { id: 1721230, sense: 1 }   # もなか: "wafer cake filled with bean jam" (not さいちゅう)
+  のし: 1569080      # 熨斗: the paper attached to a gift
+  外のし: { gloss: "noshi paper put on top of the wrapping (shows the inscription when handed over in person)" }
+nodes:
+  arrive:
+    type: line
+    text: 日曜の昼。駅前のデパートの地下一階に来た。来週の土曜日、実家に持って帰る手土産を選ぶためだ。
+    variants:
+      - when: { player: female, partner: male }
+        text: 日曜の昼。駅前のデパートの地下一階で、ハルトと待ち合わせた。「駅ビル、全部見たんだけど、決められなかった」と、ハルトは困った顔で笑った。
+        hints:
+          ja: 日曜日の昼、デパートの地下でハルトと会いました。ハルトは駅ビルでお土産を探しましたが、決められませんでした。
+          note: 「待ち合わせる」＝時間と場所を決めて、そこで会う。「決められなかった」＝決めることができなかった。
+          en: 'Sunday lunchtime. I meet Haruto on the basement floor of the department store by the station. "I looked all over the station building, but I couldn''t decide," he says with a troubled laugh.'
+        teach: { words: [待ち合わせる] }
+    source: authored
+    hints:
+      ja: 日曜日の昼、デパートの地下に来ました。来週の土曜日に、両親の家に持っていくお土産を選びます。
+      note: 「地下」＝地面より下の階。「実家」＝親の家。「手土産」＝人の家に行く時に持っていく、ちょっとした物。「〜ためだ」＝それが目的だ。
+      en: Sunday lunchtime. I've come to the basement floor of the department store by the station, to choose a gift to take home next Saturday.
+    teach: { words: [手土産] }
+    next: corner
+
+  corner:
+    type: line
+    text: 「地元の名店」のコーナーには、駅前のパン屋の焼き菓子のほかに、町の和菓子や地酒、小さな器も並んでいる。父は日本酒が好きだから、まず地酒の棚を見てみた。
+    source: authored
+    hints:
+      ja: この町の有名な店のお菓子やお酒、小さい食器があります。お父さんは日本酒が好きなので、最初にお酒を見ます。
+      note: 「地元」＝自分が住んでいる町。「地酒」＝その土地で作ったお酒。「器」＝食べ物や飲み物を入れる物（茶わん、湯のみなど）。「並ぶ」＝たくさんの物が、列になって置いてある。「棚」＝物を置く板。
+      en: In the "famous local shops" corner, besides the bakery's baked sweets there are the town's Japanese sweets, local sake and little dishes and cups. Dad likes sake, so I look at the sake shelf first.
+    teach: { words: [地酒, 器, 並ぶ], grammar: [g-ga-suki] }
+    next: sign_sake
+
+  sign_sake:
+    type: line
+    style: document
+    text: |-
+      【地酒「川霧」　四合瓶　二千八百円】
+      町の小さな酒蔵によって、昔ながらの方法で造られています。
+      すっきりとした辛口です。
+    source: authored
+    hints:
+      ja: 町の小さな酒蔵が、昔からの方法で作っているお酒です。甘くないお酒です。
+      note: 「酒蔵」＝お酒を作る所。「〜によって造られています」＝〜が造っています（だれが作ったかを言う受け身）。「昔ながら」＝昔と同じ。「辛口」＝甘くない味。お酒は「造る」と書くことが多い。
+      en: 'Local sake "Kawagiri", 720 ml, 2,800 yen. Made by a small brewery in the town, the traditional way. Clean and dry.'
+    teach: { words: [酒蔵, 昔ながら, 造る, 辛口], grammar: [g-niyotte] }
+    next: ask
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong) → ask_slip → ask_again.
+  ask:
+    type: choice
+    speaker: depato-staff
+    text: いらっしゃいませ。贈り物でしょうか。お客様も、日本酒はお好きですか。
+    source: authored
+    hints:
+      ja: 店員さんが、日本酒が好きかどうか聞いています。答えましょう。
+      note: 「贈り物」＝人にあげる物。「〜はお好きですか」＝〜が好きですか（ていねいな聞き方。質問では「は」をよく使う）。
+      en: Welcome. Is it a gift? Do you like sake yourself?
+    teach: { grammar: [g-ga-suki] }
+    options:
+      - text: 好きですけど、あまりわかりません。父が大好きなんです。
+        en: I like it, but I don't know much about it. My father loves it.
+        next: staff_rec
+      - text: 少しわかります。父が好きで、よく一緒に飲むんです。
+        en: I know a little. My father likes it, and we often drink together.
+        next: staff_rec
+      - text: はい。日本酒を選ぶのは、かなり上手なんですよ。
+        en: Yes. I'm actually rather good at choosing sake.
+        next: ask_slip
+        etiquette:
+          ja: 「上手」は、ふつう、ほかの人をほめる時の言葉です。自分のことに使うと、自慢しているように聞こえることがあります。自分のことは「好きです」「得意です」「少しわかります」と言う人が多いです。
+          en: 上手 is mostly a word for praising other people. Said about yourself, it can sound like boasting. About themselves, many people say 好きです, 得意です or 少しわかります instead.
+
+  ask_slip:
+    type: line
+    speaker: depato-staff
+    text: さようでございますか。それは、頼もしいですね。
+    source: authored
+    hints:
+      ja: 店員さんは「そうですか。安心ですね」と言いましたが、少し困ったように笑っています。
+      note: 「さようでございますか」＝そうですか（とてもていねいな言い方）。「頼もしい」＝力があって、安心してまかせられる。
+      en: Is that so. How reassuring.
+    teach: { words: [頼もしい] }
+    next: ask_again
+
+  # After the slip: only the two remaining answers.
+  ask_again:
+    type: choice
+    text: 店員さんが、少し困ったように笑った。自分で「上手」と言うと、自慢に聞こえたかもしれない。
+    source: authored
+    hints:
+      ja: 自分のことは、「少しわかります」のように言いましょう。
+      note: 「自慢」＝自分のいいところを、人に得意そうに話すこと。「〜かもしれない」＝そうかどうか、わからないが、そうだと思う。
+      en: The assistant gives a slightly awkward smile. Calling myself "good at it" may have sounded like bragging.
+    teach: { words: [自慢] }
+    options:
+      - text: いえ、少しわかるだけです。父が好きなんです。
+        en: No, really, I only know a little. It's my father who likes it.
+        next: staff_rec
+      - text: すみません、実はあまりわかりません。父が大好きなんです。
+        en: Sorry, actually I don't know much. My father loves it.
+        next: staff_rec
+
+  staff_rec:
+    type: line
+    speaker: depato-staff
+    text: お父様は、日本酒がお好きなんですね。こちらの「川霧」は、町の酒蔵が昔ながらの方法で造っているお酒で、辛口がお好きな方に人気がございます。
+    source: authored
+    hints:
+      ja: お父さんが日本酒が好きなら、このお酒がいいと言っています。甘くないお酒が好きな人に、人気です。
+      note: 「お好きなんですね」＝好きなんですね（ていねいな言い方）。「人気がございます」＝人気があります（ていねいな言い方）。話す時は「酒蔵が造っている」のように、受け身を使わないことが多い。
+      en: So your father likes sake. This "Kawagiri" is made by a brewery in the town the traditional way, and it's popular with people who like a dry sake.
+    teach: { grammar: [g-ga-suki] }
+    next: decide_br
+
+  # gw_temiyage = sake (f-m, day 140) → sake_pick. Everyone else (other profiles; f-m with sweets or unset) → decide.
+  decide_br:
+    type: branch
+    if: { flag: gw_temiyage, equals: sake }
+    then: sake_pick
+    else: decide
+
+  # Others: their own choice (both fine; sets gw_temiyage). f-m (sweets or unset, ruling 8): ハルト picks sweets; both
+  #   replies agree and set sweets.
+  decide:
+    type: choice
+    text: 父の好きな辛口だ。でも、実家には母もおばあちゃんもいる。何にしよう。
+    source: authored
+    hints:
+      ja: お酒はお父さんが好きです。家族みんなで食べられるお菓子もいいです。どちらでもいいです。
+      note: 「辛口」＝甘くない味。「実家」＝親の家。「何にしよう」＝どれを選ぼうか。
+      en: It's the dry kind Dad likes. But Mum and Grandma are at home too. What shall I get?
+    options:
+      - text: この「川霧」を一本ください。
+        en: One bottle of this Kawagiri, please.
+        next: sake_pick
+        effects: { flags: { gw_temiyage: sake } }
+      - text: やっぱり、みんなで食べられるお菓子にします。
+        en: Actually, I'll get some sweets everyone can share.
+        next: sweets_pick
+        effects: { flags: { gw_temiyage: sweets } }
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: お酒もいいけど……おばあちゃんもいるし、やっぱり、みんなで食べられるお菓子にしようかな。
+        hints:
+          ja: ハルトは、家族みんなで食べられるお菓子にしたいと言っています。返事をしましょう。どちらでもいいです。
+          note: 「〜もいるし」＝〜もいるから。「〜にしようかな」＝〜に決めようか、と考えている。
+          en: Sake would be nice too, but... your grandma's there as well, so maybe I'll go for sweets everyone can share after all.
+        options:
+          - text: うん。それがいいと思う。
+            en: Yeah. I think that's a good idea.
+            next: sweets_pick
+            effects: { flags: { gw_temiyage: sweets } }
+          - text: おばあちゃん、甘い物が大好きだから、きっと喜ぶよ。
+            en: Grandma loves sweet things, so she'll be really pleased.
+            next: sweets_pick
+            effects: { flags: { gw_temiyage: sweets } }
+
+  sake_pick:
+    type: line
+    speaker: depato-staff
+    text: ありがとうございます。「川霧」の四合瓶を、お一つでございますね。
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: 辛口か。お父さん、辛口が好きなんだよな？ ……よし、これにする。すみません、これを一本お願いします。
+        hints:
+          ja: ハルトは、お父さんが甘くないお酒が好きか確かめて、このお酒に決めました。
+          note: 「〜んだよな？」＝そうだよね、と確かめる言い方（男の人のくだけた言い方）。「よし」＝決めた時の言葉。
+          en: Dry, huh. Your dad likes dry sake, right? ...Okay, this one. Excuse me, one bottle of this, please.
+    source: authored
+    hints:
+      ja: 店員さんが、買うお酒を確かめています。
+      note: 「四合瓶」＝七百二十ミリリットルのお酒の瓶。「お一つ」＝一つ（ていねいな言い方）。
+      en: Thank you. One 720-millilitre bottle of Kawagiri, then.
+    next: noshi
+
+  sweets_pick:
+    type: line
+    speaker: depato-staff
+    text: でしたら、こちらの最中はいかがでしょう。町の老舗の和菓子屋のもので、一つずつ個包装でございます。日持ちも、二週間ほどいたします。
+    source: authored
+    hints:
+      ja: 町の古くて有名な和菓子屋の最中です。一つずつ袋に入っていて、二週間くらい食べられます。
+      note: 「最中」＝あんこを、うすい皮ではさんだ和菓子。「老舗」＝古くから続いている、有名な店。「個包装」＝一つずつ包んであること。「日持ち」＝何日も悪くならないこと。
+      en: In that case, how about these monaka? They're from an old, established sweet shop in the town, and each one is individually wrapped. They keep for about two weeks, too.
+    teach: { words: [最中, 老舗, 日持ち] }
+    next: sweets_buy
+
+  sweets_buy:
+    type: line
+    text: 二週間なら、来週の土曜日でも大丈夫だ。十二個入りを一箱、お願いした。
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: 二週間なら、来週でも大丈夫だな。じゃあ、この十二個入りをお願いします。
+        hints:
+          ja: 二週間食べられるので、来週の土曜日でも問題ありません。ハルトは十二個の箱を買います。
+          note: 「〜なら」＝〜という場合は。「十二個入り」＝十二個入っている箱。
+          en: If they keep two weeks, next week's fine. Right, the box of twelve, please.
+    source: authored
+    hints:
+      ja: 二週間食べられるので、来週の土曜日でも問題ありません。十二個の箱を買います。
+      note: 「〜なら」＝〜という場合は。「十二個入り」＝十二個入っている箱。「一箱」＝箱一つ。
+      en: Two weeks means next Saturday is fine. I ask for a box of twelve.
+    next: noshi
+
+  # Both fine (no slip). Others: no のし for her own family. f-m: ハルト's gift for a first visit → 「御挨拶」.
+  noshi:
+    type: choice
+    speaker: depato-staff
+    text: のしは、いかがいたしましょうか。
+    source: authored
+    hints:
+      ja: 店員さんは、のしをつけるか聞いています。自分の家族へのお土産です。
+      note: 「のし」＝贈り物の箱にかける、字を書いた紙。「いかがいたしましょうか」＝どうしましょうか（ていねいな言い方）。
+      en: How would you like the noshi paper?
+    options:
+      - text: 家族へのお土産なので、のしはなしで大丈夫です。
+        en: It's for my own family, so no noshi is fine.
+        next: wrap
+      - text: 家族へのお土産なので、包むだけでお願いします。
+        en: It's for my own family, so just wrapping, please.
+        next: wrap
+    variants:
+      - when: { player: female, partner: male }
+        hints:
+          ja: ハルトが初めて家族に会う時の手土産です。のしの言葉を、店員さんに言いましょう。どちらでもいいです。
+          note: 「のし」＝贈り物の箱にかける、字を書いた紙。「御挨拶」＝初めて会う時などに、のしの上に書く言葉。
+          en: How would you like the noshi paper?
+        options:
+          - text: 初めてのご挨拶なので、「御挨拶」でお願いします。
+            en: It's for a first visit, so "Goaisatsu", please.
+            next: wrap
+          - text: ハルト、「御挨拶」ののしにして、名前も入れてもらったら？
+            en: Haruto, why not get a "Goaisatsu" noshi with your name on it?
+            next: wrap
+
+  wrap:
+    type: line
+    speaker: depato-staff
+    text: かしこまりました。では、包装紙でお包みいたします。少々お待ちください。
+    variants:
+      - when: { player: female, partner: male }
+        text: かしこまりました。直接お渡しになるのでしたら、包装紙の上にかける外のしが多いですので、そのようにいたしますね。下にはお名前をお入れします。
+        hints:
+          ja: 手で渡す時は、のしを包装紙の上にかけることが多いです。のしの下に、ハルトの名前を書きます。
+          note: 「直接」＝間に人や物を入れないで。「外のし」＝包装紙の上にかけるのし。「お入れします」＝入れます（ていねいな言い方）。
+          en: Certainly. If you'll be handing it over in person, the noshi usually goes on top of the wrapping, so we'll do it that way. We'll put your name at the bottom.
+        teach: { words: [外のし, 包装紙] }
+    source: authored
+    hints:
+      ja: 店員さんが、きれいな紙で包んでくれます。少し待ちます。
+      note: 「包装紙」＝贈り物を包む紙。「お包みいたします」＝包みます（ていねいな言い方）。「少々」＝少し（ていねいな言い方）。
+      en: Certainly. Then I'll wrap it in our paper. Just a moment, please.
+    teach: { words: [包装紙] }
+    next: obaa
+
+  obaa:
+    type: line
+    text: 待っている間に、自分からも、おばあちゃんに何か小さい物を買いたいと思った。おばあちゃんは甘い物が大好きで、毎日三時のお茶の時間も好きだ。
+    source: authored
+    hints:
+      ja: おばあちゃんにも、小さいお土産を買いたいです。おばあちゃんは、甘いお菓子と、三時にお茶を飲むのが好きです。
+      note: 「〜間に」＝〜している時に。「Nが大好きだ」＝Nがとても好きだ（好きな物には「が」を使う）。
+      en: While I wait, I decide I'd like to buy something small for Grandma myself. Grandma loves sweet things, and she loves her three o'clock tea every day too.
+    teach: { grammar: [g-ga-suki] }
+    next: sign_cup
+
+  sign_cup:
+    type: line
+    style: document
+    text: |-
+      【湯のみ　一つ　千八百円】
+      市内の窯元の職人によって作られています。
+      同じ形のものは、二つとありません。
+    source: authored
+    hints:
+      ja: 町の焼き物の店で、職人さんが作った湯のみです。一つ一つ形がちがいます。
+      note: 「湯のみ」＝お茶を飲む器。「窯元」＝焼き物（茶わんなど）を作る所。「職人」＝手で物を作る仕事の人。「二つとない」＝同じ物は、ほかにない。
+      en: 'Teacup, 1,800 yen each. Made by a craftsman at a pottery in the city. No two are the same shape.'
+    teach: { words: [湯のみ, 窯元, 職人], grammar: [g-niyotte] }
+    next: obaa_q
+
+  # Typed: what おばあちゃん likes (shown in obaa): sweet things → obaa_sweets; tea (her tea time) branches to obaa_cup.
+  #   Both are natural; the hint steers to 甘い物が好きです.
+  obaa_q:
+    type: input
+    speaker: depato-staff
+    text: そちらの湯のみも、人気でございます。おばあ様へでしたら、どんなものがお好きでしょうか。
+    source: authored
+    hints:
+      ja: おばあちゃんが好きな物を、店員さんに言いましょう。「甘い物が好きです」
+      note: 「おばあ様」＝ほかの人のおばあさん（ていねいな言い方）。「〜がお好きでしょうか」＝〜が好きですか（とてもていねいな聞き方）。好きな物には「が」を使う。
+      en: Those teacups are popular too. If it's for your grandmother, what kind of things does she like?
+    teach: { grammar: [g-ga-suki] }
+    accept:
+      - prefix: ['', 祖母は, おばあちゃんは]
+        core: [甘い物が好きです, 甘い物が大好きです, 甘い物が好きなんです, 甘い物が大好きなんです, 甘い物です, 甘いお菓子が好きです, お菓子が好きです, 和菓子が好きです, 和菓子が大好きです, お饅頭が好きです, 饅頭が好きです, 羊羹が好きです, あんこが好きです, 甘い物が好きだと思います, 甘い物が好きみたいです, 甘い物は好きです, 甘い物がいいと思います, 甘い物とお茶が好きです, 甘い物が好きで、お茶も好きです]
+      - 甘い物
+      - 甘い物が好き
+      - 甘い物が大好き
+    next: obaa_sweets
+    branches:
+      - accept:
+          - prefix: ['', 祖母は, おばあちゃんは]
+            core: [お茶が好きです, お茶が大好きです, お茶が好きなんです, お茶を飲むのが好きです, お茶の時間が好きです, 毎日お茶を飲むのが好きです, 緑茶が好きです, 日本茶が好きです, お茶が好きだと思います, お茶です]
+          - お茶が好き
+        next: obaa_cup
+
+  obaa_sweets:
+    type: line
+    speaker: depato-staff
+    text: でしたら、こちらの小さな栗羊羹はいかがでしょう。日持ちもいたしますし、お茶の時間にちょうどよろしいかと存じます。
+    source: authored
+    hints:
+      ja: 甘い物が好きなら、この小さい栗の羊羹がいいと言っています。長く食べられて、お茶と一緒に食べるのにいいです。
+      note: 「栗羊羹」＝栗の入った、あんこの和菓子。「ちょうどいい」＝合っている。「〜かと存じます」＝〜と思います（謙譲語）。
+      en: In that case, how about this small chestnut yokan? It keeps well, and I think it would be just right for her tea time.
+    teach: { words: [栗羊羹] }
+    next: obaa_pick
+
+  obaa_cup:
+    type: line
+    speaker: depato-staff
+    text: でしたら、やはりそちらの湯のみがよろしいかと存じます。毎日お使いいただけますし、お茶の時間が楽しくなりますよ。
+    source: authored
+    hints:
+      ja: お茶が好きなら、この湯のみがいいと言っています。毎日使えます。
+      note: 「やはり」＝思ったとおり、やっぱり。「お使いいただける」＝使ってもらえる（ていねいな言い方）。「〜かと存じます」＝〜と思います（謙譲語）。
+      en: In that case, I think the teacup would be best after all. She can use it every day, and it'll make her tea time more fun.
+    next: obaa_pick
+
+  # Both fine; the player's own gift for おばあちゃん (gw_obaachan_gift).
+  obaa_pick:
+    type: choice
+    text: 栗羊羹と湯のみ。どちらも、おばあちゃんが喜びそうだ。
+    source: authored
+    hints:
+      ja: どちらを買うか選びましょう。どちらでもいいです。
+      note: 「喜ぶ」＝うれしいと思う。「〜そうだ」＝見て、そうなると思う。
+      en: The chestnut yokan or the teacup. Grandma would like either.
+    options:
+      - text: この栗羊羹を一つ、お願いします。
+        en: One of these chestnut yokan, please.
+        next: pay
+        effects: { flags: { gw_obaachan_gift: yokan } }
+      - text: この青い湯のみを一つ、お願いします。
+        en: This blue teacup, please.
+        next: pay
+        effects: { flags: { gw_obaachan_gift: yunomi } }
+
+  pay:
+    type: line
+    text: お会計をして、紙袋を二つ受け取った。一つは家族に、一つはおばあちゃんに。
+    variants:
+      - when: { player: female, partner: male }
+        text: お会計は別々。ハルトは自分の手土産を、私はおばあちゃんへの物を払って、紙袋を一つずつ受け取った。
+        hints:
+          ja: ハルトは自分のお土産のお金を、私はおばあちゃんのお土産のお金を払いました。袋を一つずつもらいました。
+          note: 「会計」＝お金を払うこと。「受け取る」＝渡された物をもらう。「〜ずつ」＝同じ数を、それぞれに。
+          en: Haruto pays for his gift and I pay for Grandma's, and we each take a paper bag.
+    source: authored
+    hints:
+      ja: お金を払って、袋を二つもらいました。家族のお土産と、おばあちゃんのお土産です。
+      note: 「会計」＝お金を払うこと。「紙袋」＝紙でできた袋。「受け取る」＝渡された物をもらう。
+      en: I pay and take two paper bags. One for the family, one for Grandma.
+    teach: { words: [会計] }
+    next: close
+
+  close:
+    type: line
+    text: デパートを出ると、新緑の風が気持ちよかった。来週の今ごろは、もう実家だ。おばあちゃんの顔が浮かんだ。
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: これで、手ぶらじゃないな。……あと六日か。今から、もう緊張してきた。
+        hints:
+          ja: ハルトは、お土産を買って安心しました。でも、あと六日で両親に会うので、もうどきどきしています。
+          note: 「手ぶら」＝何も持たないこと。「あと六日」＝六日たったら、その日になる。「緊張してきた」＝だんだん緊張するようになった。
+          en: Well, at least I won't be going empty-handed. ...Six days to go, huh. I'm already getting nervous.
+        teach: { words: [手ぶら] }
+    source: authored
+    hints:
+      ja: デパートの外は、若い緑の葉の、いい風でした。来週の同じ時間には、もう両親の家にいます。
+      note: 「新緑」＝春から夏の、若い葉の緑。「今ごろ」＝だいたい今の時間。「顔が浮かぶ」＝その人の顔を思い出す。
+      en: Outside the department store, the breeze smells of fresh green leaves. This time next week I'll already be home. Grandma's face comes to mind.
+    teach: { words: [新緑] }
+    next: done
+
+  done:
+    type: end
