@@ -1,0 +1,413 @@
+# Day 128, 朝 at 駅前のクリニック (Tuesday 6 April 2027, 入学式; station slot `away: clinic`; all profiles; D B T). Story
+#   ruling 6; news day 128 (入学式 today, the 葉桜 beginning). The yearly health check (day127-health-check-form): 開発部
+#   from 八時半; no breakfast, only water. Reception: the 問診票 and 保険証; 今朝は、何か召し上がりましたか (typed: 何も
+#   食べていません／水だけです). The order card (document): 身長・体重, 視力・聴力, 血圧, 採血, 心電図, レントゲン, 問診;
+#   phones on silent, no calls in the waiting room. 母 phones before she changes: rejecting the call with a message (今、
+#   健康診断の最中だから) or stepping outside are fine; answering in the waiting room is the slip. 母: 陽太くん's 中学 入学式
+#   is today. 血圧: 測っている最中は、話さないでください; 測っている最中に、くしゃみが出た (ヒノキ) → measured again. 採血:
+#   採血の最中に、気分が悪くなる方もいる (fine | a little afraid → lying down; not tracked). 心電図の最中は、動かないで.
+#   The doctor: anything bothering her? (body map: the eyes / nose) → hay fever, ヒノキ; don't rub your eyes; better get
+#   eye drops at the pharmacy soon (sets up day129-pharmacy). Results in about three weeks. After: 佐藤さん's rice balls
+#   with 藤井さん on the bench; 鈴木さん is used to skipping breakfast.
+# Canon before today: day 11 (the clinic, マイナ保険証), days 69/86 (hay fever), day127-health-check-form (the notice,
+#   鈴木さん 抜きがち), day127-sato-dinner (佐藤さん's rice balls for after the check, every path), ruling 4/11 (陽太くん's
+#   private 中学 入学式 Tue 6 Apr).
+# Flow: open → reception → fast_q (typed) → reception_ok → card (document) → phone → call (choice; etiquette: answering
+#   in the waiting room → call_slip → call_again) → mama_msg | mama_out → stations → bp_nurse (最中は／ないでください) →
+#   sneeze (最中に) → bp_again → blood_nurse (最中に) → blood (choice, both fine) → blood_lie? → blood_done → ecg
+#   (最中は) → xray → doctor → point_eye (body map) → doctor_hay (ほうがいい, ないでください) → finish → onigiri → close → done.
+# Grammar: target g-saichuu (vault "～最中に (keskella, parhaillaan)"): bp_nurse, sneeze, blood_nurse, ecg — every path.
+#   Review g-naide-kudasai: bp_nurse, ecg, doctor_hay; g-ta-hou-ga-ii: doctor_hay.
+# Speech: 受付の人 and 看護師さん 接客敬語; 医師 polite; 母 casual; 鈴木さん, 藤井さん polite.
+# Etiquette point: many clinics ask people not to talk on the phone in the waiting room; people usually reject the call
+#   and message back, or step outside to talk (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 128 health check").
+id: day128-health-check
+title: 朝・健康診断
+review: unreviewed
+# validate warnings kept: ①–⑦ (circled numbers of the card), 八時二十分／二回目／三週間 (merged for their readings; not
+#   taught), 検査着 (authored gloss), N (from hints.note). Furigana right (export).
+start: open
+readings:
+  藤井: ふじい
+  鈴木: すずき
+  佐藤: さとう
+  陽太くん: ようたくん   # kuromoji splits 陽＋太く＋ん
+  九時: くじ
+  一言: ひとこと
+  入り口: いりぐち
+  方: かた   # 健康診断の方, 悪くなる方: "person" (every 方 here)
+  問診票: もんしんひょう
+  保険証: ほけんしょう
+  検査着: けんさぎ
+  八時二十分: はちじにじゅっぷん
+  三週間: さんしゅうかん
+  五分: ごふん
+  二回目: にかいめ
+  中学: ちゅうがく
+  入学式: にゅうがくしき
+  葉桜: はざくら
+  花粉症: かふんしょう
+  健康診断: けんこうしんだん
+  心電図: しんでんず
+  待合室: まちあいしつ
+senses:
+  検査着: { gloss: "examination gown (worn for a medical check)" }
+  ヒノキ: 1568030
+  こする: { id: 1298910, sense: 1 }
+  押さえる: { id: 1589080, sense: 1 }
+  鳴る: { id: 1532910, sense: 1 }
+  測る: { id: 1600650, sense: 1 }
+  震える: { id: 1366310, sense: 1 }   # 携帯が震えた: "to shake" (vibrate)
+nodes:
+  open:
+    type: line
+    text: 火曜日の朝、八時二十分。駅前は、新しいランドセルの子どもと、スーツのお母さんたちでいっぱいだ。今日は入学式。桜の枝には、緑の葉が見え始めている。もうすぐ葉桜だ。……朝ご飯を抜いたおなかが、小さく鳴った。
+    source: authored
+    hints:
+      ja: 今日は、小学校の入学式です。桜の花は少なくなって、葉が出てきました。あなたは、朝ご飯を食べていません。
+      note: 「ランドセル」＝小学生が背中に持つ、かたいかばん。「葉桜」＝花が散って、緑の葉が出た桜。「鳴る」＝音が出る。
+      en: Tuesday morning, 8:20. The station area is full of children with new school satchels and mothers in suits. It's school entrance day. Green leaves are starting to show on the cherry branches; soon they'll be all leaf. ...My breakfast-less stomach gives a small growl.
+    teach: { words: [ランドセル, 入学式, 葉桜] }
+    next: reception
+
+  reception:
+    type: line
+    speaker: 受付の人
+    text: おはようございます。健康診断の方ですね。問診票と保険証をお願いします。今朝は、何か召し上がりましたか？
+    source: authored
+    hints:
+      ja: 受付の人が、問診票と保険証を出すように言っています。今朝、何か食べたかどうか、聞いています。
+      note: 「召し上がる」＝「食べる」「飲む」の尊敬語。「保険証」＝病院で見せる、保険のカード。
+      en: Good morning. You're here for the health check? Your questionnaire and insurance card, please. Have you had anything to eat or drink this morning?
+    next: fast_q
+
+  # Typed: nothing but water. いいえ alone; 何も食べていません／水だけ (飲みました／です)／水しか飲んでいません; お水 too.
+  #   Rejected: はい, パンを食べました (tested).
+  fast_q:
+    type: input
+    text: 昨日の夜九時から、水しか飲んでいない。
+    source: authored
+    hints:
+      ja: 何も食べていません。水だけ飲みました。そう答えましょう。
+      note: 「Nしか〜ない」＝Nだけ。「召し上がりましたか」には、「食べていません」で答えます。
+      en: Since nine last night, I've had nothing but water.
+    accept:
+      - いいえ
+      - prefix: ['', いいえ、, いえ、]
+        core: [何も食べていません, 何も食べていないです, 食べていません, 何も食べませんでした, 何も, 水だけ飲みました, 水だけです, 水だけ飲んでいます, 水しか飲んでいません, 水を飲んだだけです, 水を少し飲んだだけです, 水を少し飲みました, お水だけです, お水だけ飲みました, お水しか飲んでいません, 何も食べていません。水だけです, 何も食べていません。水だけ飲みました, 水だけ飲みました。何も食べていません, 朝ご飯は食べていません, 朝ご飯は抜いてきました, 何も食べずに来ました, 水だけいただきました, 水以外は何も飲んでいません, 水以外は何も食べていません, 水以外何も食べていません, 水だけ, 何も口にしていません, 水しか飲んでいないです]
+    next: reception_ok
+
+  reception_ok:
+    type: line
+    speaker: 受付の人
+    text: ありがとうございます。では、こちらの検査着に着替えてください。この紙の順番で回ってくださいね。
+    source: authored
+    hints:
+      ja: 検査のための服に着替えて、紙に書いてある順番で、検査を受けます。
+      note: 「検査着」＝検査の時に着る服。「着替える」＝ほかの服を着る。「回る」＝順番に、いろいろな所へ行く。
+      en: Thank you. Then please change into this examination gown. Go round in the order on this sheet.
+    teach: { words: [検査着] }
+    next: card
+
+  card:
+    type: line
+    style: document
+    text: |-
+      検査の順番
+      ①身長・体重　②視力・聴力　③血圧　④採血
+      ⑤心電図　⑥胸のレントゲン　⑦医師の問診
+      ※携帯電話は、マナーモードにしてください。
+      ※待合室での通話は、ご遠慮ください。
+    source: authored
+    hints:
+      ja: 七つの検査を、この順番で受けます。待合室では、電話で話さないでください。
+      note: 「身長」＝背の高さ。「体重」＝体の重さ。「視力」＝目で見る力。「聴力」＝耳で聞く力。「血圧」＝血が流れる強さ。「採血」＝検査のために血をとること。「通話」＝電話で話すこと。
+      en: "Order of tests: 1. height and weight; 2. eyesight and hearing; 3. blood pressure; 4. blood sample; 5. ECG; 6. chest X-ray; 7. consultation with the doctor. Please set mobile phones to silent mode. Please refrain from phone calls in the waiting room."
+    teach: { words: [身長, 体重, 視力, 聴力, 血圧, 採血] }
+    next: phone
+
+  phone:
+    type: line
+    text: 着替える前に、待合室のソファーで順番を待っていると、かばんの中で携帯が震えた。母からの電話だ。
+    source: authored
+    hints:
+      ja: 待合室で待っている時、お母さんから電話がかかってきました。マナーモードなので、音は出ません。
+      note: 「待合室」＝病院などで、順番を待つ部屋。「震える」＝ここでは、ぶるぶると小さく動く。
+      en: While I'm waiting on the waiting-room sofa before changing, my phone vibrates in my bag. A call from Mum.
+    teach: { words: [待合室] }
+    next: call
+
+  # The slip: answering in the waiting room. call_again offers the other two.
+  call:
+    type: choice
+    text: 待合室は静かだ。どうしよう？
+    source: authored
+    hints:
+      ja: 待合室では、電話で話さないように書いてありました。どうするか選びましょう。
+      note: 「静か」＝音や声が、あまりない。
+      en: The waiting room is quiet. What shall I do?
+    options:
+      - text: 電話を切って、「今、健康診断の最中だから、あとでかけ直すね」と送る。
+        en: Reject the call and message, "I'm in the middle of my health check, so I'll call you back later."
+        next: mama_msg
+      - text: 受付の人に一言言って、入り口の外に出てから、短く話す。
+        en: Tell the receptionist, step outside the entrance, and talk briefly.
+        next: mama_out
+      - text: 小さい声なら大丈夫だろう。ここで出る。
+        en: A quiet voice should be fine. Answer it here.
+        next: call_slip
+        etiquette:
+          ja: 病院やクリニックの待合室では、電話で話さないように頼んでいる所が多いです。体の具合が悪い人もいるので、電話に出ないでメッセージを送るか、外に出てから話すのが一般的です。
+          en: Many clinics ask people not to talk on the phone in the waiting room, where some people feel unwell. People usually reject the call and send a message, or step outside to talk.
+
+  call_slip:
+    type: line
+    text: 「もしもし」と言ったとたん、隣の人がちらっとこっちを見た。受付の人が、壁の「通話はご遠慮ください」を、そっと指さしている。
+    source: authored
+    hints:
+      ja: 電話に出たら、まわりの人に見られました。受付の人が、電話で話さないでくださいという紙を見せています。
+      note: 「〜たとたん」＝〜したすぐあとに。「ちらっと」＝短く、少しだけ。「指さす」＝指で、その物を見せる。
+      en: The moment I say "Hello?", the person next to me glances over. The receptionist quietly points to the "No phone calls" notice on the wall.
+    next: call_again
+
+  call_again:
+    type: choice
+    text: 「ごめん、ちょっと待って」と言って、すぐ電話を離した。
+    source: authored
+    hints:
+      ja: 待合室では話さないことにしました。どうするか選びましょう。
+      note: 「離す」＝くっついている物を、遠くにする。
+      en: I say, "Sorry, hang on," and take the phone away from my ear at once.
+    options:
+      - text: 電話を切って、「今、健康診断の最中だから、あとでかけ直すね」と送る。
+        en: End the call and message, "I'm in the middle of my health check, so I'll call you back later."
+        next: mama_msg
+      - text: 受付の人に一言言って、入り口の外に出てから、短く話す。
+        en: Tell the receptionist, step outside the entrance, and talk briefly.
+        next: mama_out
+
+  mama_msg:
+    type: line
+    text: 母から、すぐ返事が来た。「ごめん、健康診断の最中だったのね！ 陽太くん、今日、中学の入学式だって。あとで写真送るね」
+    source: authored
+    hints:
+      ja: お母さんは、あなたが健康診断をしていることを知りました。今日は、陽太くんの中学校の入学式です。
+      note: 「最中」＝ちょうど、それをしている時。「中学」＝中学校。「〜だって」＝〜だそうだ（話し言葉）。
+      en: "Mum replies right away: \"Sorry, you were in the middle of your health check! Yota-kun's junior high entrance ceremony is today, apparently. I'll send photos later.\""
+    teach: { grammar: [g-saichuu] }
+    next: stations
+
+  mama_out:
+    type: line
+    speaker: mama
+    text: あら、健康診断の最中だったの？ ごめんね。じゃあ、手短に。陽太くん、今日、中学の入学式なんだって。あとで写真送るね。
+    source: authored
+    hints:
+      ja: お母さんは、あなたが健康診断をしていると知って、短く話しました。今日は、陽太くんの中学校の入学式です。
+      note: 「最中」＝ちょうど、それをしている時。「手短に」＝短く。「〜んだって」＝〜だそうだ（話し言葉）。
+      en: Oh, you're in the middle of your health check? Sorry. I'll be quick, then. Yota-kun's junior high entrance ceremony is today. I'll send photos later.
+    teach: { grammar: [g-saichuu] }
+    next: stations
+
+  stations:
+    type: line
+    text: 検査着に着替えて、検査が始まった。身長と体重、視力、聴力は、あっという間だった。聴力は、ピーという音が聞こえたら、ボタンを押すだけだ。
+    source: authored
+    hints:
+      ja: 最初の三つの検査は、すぐに終わりました。耳の検査では、音が聞こえたら、ボタンを押します。
+      note: 「あっという間」＝とても短い時間。「〜だけ」＝それ以外はない。
+      en: I change into the gown and the tests begin. Height and weight, eyesight and hearing are over in no time. For hearing, you just press a button when you hear a beep.
+    next: bp_nurse
+
+  bp_nurse:
+    type: line
+    speaker: 看護師さん
+    text: 次は、血圧を測りますね。右の腕を、ここに入れてください。測っている最中は、話さないでくださいね。
+    source: authored
+    hints:
+      ja: 看護師さんが、血圧を測ります。測っている間は、話してはいけません。
+      note: 「測る」＝長さや重さ、強さなどを調べる。「Vている最中は」＝ちょうどVしている間は。「Vないでください」＝Vしないように頼む言い方。
+      en: Next I'll take your blood pressure. Please put your right arm in here. Please don't talk while it's measuring.
+    teach: { words: [測る], grammar: [g-saichuu, g-naide-kudasai] }
+    next: sneeze
+
+  sneeze:
+    type: line
+    text: ところが、測っている最中に、くしゃみが出た。……ヒノキだ。今週になってから、目もかゆい。
+    source: authored
+    hints:
+      ja: 血圧を測っている時に、くしゃみをしてしまいました。ヒノキの花粉のせいです。目もかゆいです。
+      note: 「Vている最中に」＝ちょうどVしている時に。「ヒノキ」＝木の名前。春に花粉が飛ぶ。「かゆい」＝かきたくなる感じ。
+      en: But right in the middle of the measurement, I sneeze. ...It's the hinoki pollen. My eyes have been itchy since this week too.
+    teach: { words: [くしゃみ, ヒノキ, かゆい], grammar: [g-saichuu] }
+    next: bp_again
+
+  bp_again:
+    type: line
+    speaker: 看護師さん
+    text: 大丈夫ですよ。もう一度、測り直しましょう。深呼吸して、楽にしてください。……はい、今度はいい数字ですね。
+    source: authored
+    hints:
+      ja: 看護師さんが、もう一回血圧を測りました。今度は、問題ありません。
+      note: 「V直す」＝もう一度Vする。「深呼吸」＝大きく息をすること。「楽にする」＝体の力をぬく。
+      en: That's all right. Let's measure it again. Take a deep breath and relax. ...There, that's a good number this time.
+    teach: { words: [深呼吸] }
+    next: blood_nurse
+
+  blood_nurse:
+    type: line
+    speaker: 看護師さん
+    text: 次は採血です。採血の最中に、気分が悪くなる方もいるので、その時は、すぐ言ってくださいね。注射は、苦手ですか？
+    source: authored
+    hints:
+      ja: 血をとります。血をとっている時に、気分が悪くなる人がいるので、そうなったら、すぐ言ってください。
+      note: 「Nの最中に」＝ちょうどNをしている時に。「気分が悪い」＝体の具合がよくない。「注射」＝針で、薬を入れたり血をとったりすること。
+      en: Next is the blood sample. Some people feel unwell in the middle of it, so if that happens, tell me straight away. Are you uneasy with needles?
+    teach: { words: [注射], grammar: [g-saichuu] }
+    next: blood
+
+  # Both fine (not tracked): fine → blood_done; a little afraid → blood_lie → blood_done.
+  blood:
+    type: choice
+    text: 注射は……。
+    source: authored
+    hints:
+      ja: 注射が平気か、少し苦手か、答えましょう。どちらでもいいです。
+      note: 「平気」＝心配しない、大丈夫。
+      en: Needles...
+    options:
+      - text: 大丈夫です。針は、見ないようにします。
+        en: I'm fine. I just won't look at the needle.
+        next: blood_done
+      - text: 実は、少し苦手で……。前に一度、気分が悪くなったことがあるんです。
+        en: Actually, I'm not great with them... I felt faint once before.
+        next: blood_lie
+
+  blood_lie:
+    type: line
+    speaker: 看護師さん
+    text: そうでしたか。じゃあ、ベッドで横になって採りましょう。そのほうが、安心ですから。
+    source: authored
+    hints:
+      ja: 看護師さんは、ベッドに寝て、血をとることにしました。そうすれば、安心です。
+      note: 「横になる」＝ベッドなどに、体をのばして寝る。「そのほうが」＝そうするほうが。
+      en: I see. Then let's do it lying down on the bed. That's safer.
+    next: blood_done
+
+  blood_done:
+    type: line
+    speaker: 看護師さん
+    text: はい、終わりました。五分ぐらい、ここをしっかり押さえておいてください。もまないでくださいね。
+    source: authored
+    hints:
+      ja: 血をとる検査が終わりました。針のあとを、五分ぐらい指で押します。こすったりしないでください。
+      note: 「押さえる」＝手や指で、強く押す。「もむ」＝指で、何回も押したり動かしたりする。
+      en: There, all done. Please press firmly here for about five minutes. Don't rub it.
+    teach: { words: [押さえる] }
+    next: ecg
+
+  ecg:
+    type: line
+    speaker: 看護師さん
+    text: 心電図です。ベッドに横になってください。少し冷たいですよ。心電図の最中は、動かないでくださいね。
+    source: authored
+    hints:
+      ja: 心臓の検査です。ベッドに寝ます。検査をしている間は、動いてはいけません。
+      note: 「心電図」＝心臓の動きを調べる検査。「Nの最中は」＝ちょうどNをしている間は。
+      en: This is the ECG. Please lie down on the bed. It'll feel a little cold. Please don't move during the ECG.
+    teach: { words: [心電図], grammar: [g-saichuu, g-naide-kudasai] }
+    next: xray
+
+  xray:
+    type: line
+    text: レントゲン室では、冷たい板に胸をつけて、「大きく息を吸って……止めてください」。これで、あとは問診だけだ。
+    source: authored
+    hints:
+      ja: 胸のレントゲンをとりました。最後に、医者と話します。
+      note: 「息を吸う」＝空気を体の中に入れる。「止める」＝ここでは、息をしないでいる。
+      en: "In the X-ray room I press my chest against a cold plate: \"Breathe in deeply... and hold it.\" Now there's only the consultation left."
+    teach: { words: [レントゲン] }
+    next: doctor
+
+  doctor:
+    type: line
+    speaker: 医師
+    text: 問診票、拝見しました。血圧は、二回目は問題ありませんでしたよ。くしゃみが出たそうですね。
+    source: authored
+    hints:
+      ja: 医者は、問診票を読みました。二回目の血圧は大丈夫でした。くしゃみのことも聞いています。
+      note: 「拝見する」＝「見る」の謙譲語。「二回目」＝二番目の回。
+      en: I've looked over your questionnaire. Your blood pressure was fine the second time. I hear you sneezed.
+    next: point_eye
+
+  point_eye:
+    type: point
+    map: body-front
+    speaker: 医師
+    text: ほかに、最近、気になるところはありますか？ 指でさしてください。
+    source: authored
+    hints:
+      ja: 今週から、目がかゆいです。目をさしましょう。くしゃみが出る鼻でもいいです。
+      note: 「気になる」＝心配で、考えてしまう。「指でさす」＝指で、その場所を見せる。
+      en: Is there anywhere else that's been bothering you lately? Please point to it.
+    accept: [eye-r, eye-l, nose]
+    next: doctor_hay
+
+  doctor_hay:
+    type: line
+    speaker: 医師
+    text: ああ、花粉症ですね。今は、ヒノキの季節ですから。目は、こすらないでください。ひどくなる前に、薬局で目薬をもらったほうがいいですよ。
+    source: authored
+    hints:
+      ja: 花粉症です。目をこすってはいけません。早く、薬局で目の薬を買ったほうがいいです。
+      note: 「花粉症」＝花粉で、くしゃみや目のかゆみが出ること。「こする」＝強く何回もさわる。「Vたほうがいい」＝Vするのがいい（アドバイス）。
+      en: Ah, hay fever. It's hinoki season now. Please don't rub your eyes. You'd better get some eye drops at the pharmacy before it gets bad.
+    teach: { words: [花粉症, こする, 目薬], grammar: [g-naide-kudasai, g-ta-hou-ga-ii] }
+    next: finish
+
+  finish:
+    type: line
+    speaker: 受付の人
+    text: お疲れ様でした。もうお食事をしても大丈夫ですよ。結果は、三週間ぐらいで、会社のほうに届きます。
+    source: authored
+    hints:
+      ja: 健康診断が終わりました。もう食べてもいいです。結果は、三週間ぐらいで会社に来ます。
+      note: 「結果」＝何かをして、最後にわかったこと。「届く」＝送った物が着く。
+      en: Thank you, that's everything. You can eat now. The results will reach your company in about three weeks.
+    next: onigiri
+
+  onigiri:
+    type: line
+    text: クリニックの前のベンチで、藤井さんと、佐藤さんのおにぎりを食べた。たけのこご飯は、冷めてもおいしい。そこへ、鈴木さんも検査を終えて出てきた。
+    source: authored
+    hints:
+      ja: 検査のあと、藤井さんと、佐藤さんがくれたおにぎりを食べました。冷たくても、おいしいです。鈴木さんも来ました。
+      note: 「冷める」＝温かい物が、冷たくなる。「〜ても」＝〜でも、変わらない。
+      en: On the bench in front of the clinic, Fujii-san and I eat Sato-san's rice balls. The bamboo-shoot rice is delicious even cold. Just then Suzuki-san comes out too, his tests done.
+    next: suzuki_end
+
+  suzuki_end:
+    type: line
+    speaker: suzuki
+    text: いいなあ、おにぎり……。でも、僕は朝ご飯を抜くのに慣れているので、平気です。
+    source: authored
+    hints:
+      ja: 鈴木さんは、おにぎりがうらやましいですが、いつも朝ご飯を食べないので、大丈夫だと言っています。
+      note: 「いいなあ」＝うらやましい気持ち。「慣れる」＝何回もして、ふつうになる。「平気」＝大丈夫。
+      en: Lucky you, rice balls... But I'm used to skipping breakfast, so I'm fine.
+    next: close
+
+  close:
+    type: line
+    text: 藤井さんが、「あと一つ、どうぞ」と、自分の分を鈴木さんに渡した。三人で、葉の出始めた桜の下を、会社まで歩いた。
+    source: authored
+    hints:
+      ja: 藤井さんは、自分のおにぎりを一つ、鈴木さんにあげました。三人で歩いて会社に行きました。
+      note: 「分」＝その人のためのもの。「出始める」＝出ることが始まる。
+      en: Fujii-san hands Suzuki-san one of hers — "Here, have this one." The three of us walk to the office under the cherry trees, now putting out leaves.
+    next: done
+
+  done:
+    type: end
