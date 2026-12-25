@@ -112,7 +112,7 @@ describe('day129-pharmacy playthrough', () => {
 
   it.each([
     ['pharm_hi', 'はい'],
-    ['pharm_hi', '目薬をください'],
+    ['pharm_hi', '頭が痛いんです'],
     ['pharm_hi', '風邪薬をください'],
     ['pills_q', 'まだあります'],
     ['pills_q', 'はい'],
@@ -127,8 +127,9 @@ describe('day129-pharmacy playthrough', () => {
     expect(lineOf('open').text.raw).toContain('ヒノキの花粉')
     expect(lineOf('pharm_hinoki').text.raw).toContain('ヒノキにも反応することが多いと言われています')
     expect(lineOf('techou').text.raw).toContain('一回一錠　一日二回（朝・夜）')
-    expect(lineOf('pay').text.raw).toContain('千五百八十円')
+    expect(lineOf('pay').text.raw).toContain('二千三百六十円')
     expect(lineOf('worry').text.raw).toContain('三月の終わり')
+    expect(lineOf('worry').text.raw).toContain('健康診断')
   })
 
   it('compiles for every profile and meets the authoring minimums', async () => {

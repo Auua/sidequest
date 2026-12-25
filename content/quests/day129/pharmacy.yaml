@@ -2,16 +2,17 @@
 #   story ruling 7; T; review only). Today's news: the cedar pollen is over, ヒノキ peaks until early May. Since Monday her
 #   eyes itch and she sneezes again (she sneezed at the health check yesterday, day 128). The non-drowsy tablets ran out at
 #   the end of March and she didn't buy more (she thought the season was over). Saturday is 美咲ちゃん's wedding and her
-#   reception message: she doesn't want to sneeze in the middle of it or be in the photos with red eyes.
-# Canon before today: day 68 (this pharmacy; the non-drowsy tablets 千五百八十円, 一回一錠、一日二回（朝・夜）; anti-itch drops;
+#   reception message: she doesn't want to sneeze in the middle of it. Her drops (day 85) are nearly gone, and at the
+#   health check yesterday (day 128) the doctor told her to get eye drops at the pharmacy before it gets worse.
+# Canon before today: day 68 (this pharmacy; the non-drowsy tablets 千五百八十円, drops 七百八十円, 一回一錠、一日二回（朝・夜）; anti-itch drops;
 #   don't rub; お薬手帳), day 85 (masks; the same drops again on 二月二十二日; tablets: a week left or a second box), day 120
 #   and 126 (her thirty-second message at the 披露宴 on Sat 10 Apr).
 # Flow: open (六時半; news: 杉 over, ヒノキ now; tablets finished end of March) → worry (土曜日) → pharm_hi (typed: her
 #   symptoms / the hay-fever medicine) → pharm_hinoki (ヒノキ; 杉の花粉症の方は、ヒノキにも反応することが多い; until
 #   ゴールデンウィーク) → techou (document: her お薬手帳) → pills_q (typed: もうありません) → pharm_same (the same non-drowsy
-#   tablets; the drops: half left) → ask (choice; etiquette: doubling the dose on Saturday → ask_slip → ask_again) →
+#   tablets and the same anti-itch drops) → ask (choice; etiquette: doubling the dose on Saturday → ask_slip → ask_again) →
 #   n_alcohol | n_sleepy → dose_q (typed: 一日二回、朝と夜) → pharm_dose → pharm_tip (don't rub; wash your face) → pay
-#   (千五百八十円) → close → done.
+#   (二千三百六十円) → close → done.
 # Grammar: review only (ruling 7). g-yasui-nikui (pharm_same 眠くなりにくい, n_sleepy), g-ta-hou-ga-ii (n_alcohol
 #   控えたほうが), g-wake-dewa-nai (ask_slip 早く効くわけではない), g-naide-kudasai (pharm_tip こすらないでください).
 # Carried over: 花粉, 花粉症, 目薬, かゆみ止め, お薬手帳, 飲み薬 (days 68, 85).
@@ -38,7 +39,8 @@ readings:
   一回: いっかい
   一錠: いちじょう
   二錠: にじょう
-  千五百八十円: せんごひゃくはちじゅうえん
+  二千三百六十円: にせんさんびゃくろくじゅうえん
+  残り少ない: のこりすくない
   お薬手帳: おくすりてちょう
   花粉症: かふんしょう
   飲み薬: のみぐすり
@@ -48,7 +50,6 @@ readings:
   半分: はんぶん
   念のため: ねんのため
   お大事に: おだいじに
-  一箱: ひとはこ
   いつも通り: いつもどおり
 senses:
   ヒノキ: 1568030                     # 檜 "hinoki cypress"
@@ -73,17 +74,17 @@ nodes:
 
   worry:
     type: line
-    text: 飲み薬は、三月の終わりに飲み終わった。もう花粉の季節は終わったと思って、買わなかったのだ。でも、土曜日は美咲ちゃんの結婚式だ。スピーチの途中でくしゃみが出たら、困る。
+    text: 飲み薬は、三月の終わりに飲み終わった。もう花粉の季節は終わったと思って、買わなかったのだ。目薬も、もう残り少ない。昨日の健康診断でも、ひどくなる前に薬局で目薬をもらうように言われた。それに、土曜日は美咲ちゃんの結婚式だ。スピーチの途中でくしゃみが出たら、困る。
     source: authored
     hints:
-      ja: 花粉症の飲み薬は、もうありません。土曜日に結婚式でスピーチをするので、くしゃみが出たら困ります。
-      note: 「飲み終わる」＝薬などを、全部飲んでしまう。「季節」＝春、夏のような、一年の中の時。「途中」＝始まってから終わるまでの間。
-      en: I finished the tablets at the end of March. I thought the pollen season was over, so I didn't buy any more. But Saturday is Misaki's wedding. It'd be awful to sneeze in the middle of my speech.
+      ja: 花粉症の飲み薬は、もうありません。目薬も少しだけです。健康診断の先生にも、目薬をもらうように言われました。土曜日に結婚式でスピーチをするので、くしゃみが出たら困ります。
+      note: 「飲み終わる」＝薬などを、全部飲んでしまう。「残り少ない」＝あと少ししかない。「季節」＝春、夏のような、一年の中の時。「途中」＝始まってから終わるまでの間。
+      en: I finished the tablets at the end of March. I thought the pollen season was over, so I didn't buy any more. My eye drops are nearly gone too. At yesterday's health check I was told to get eye drops at the pharmacy before it gets worse. And Saturday is Misaki's wedding. It'd be awful to sneeze in the middle of my speech.
     teach: { words: [季節, 途中] }
     next: pharm_hi
 
-  # Target: the hay-fever medicine and/or her symptoms. Rejected: bare はい／こんばんは, 目薬をください (she has drops; the
-  #   scene is about the tablets), 風邪薬をください.
+  # Target: the hay-fever medicine (with or without the eye drops) and/or her symptoms. Rejected: bare はい／こんばんは,
+  #   風邪薬をください, 頭が痛いんです.
   pharm_hi:
     type: input
     speaker: 薬剤師
@@ -100,7 +101,9 @@ nodes:
         core: [花粉症の薬をください, 花粉症の薬が欲しいんですが, 花粉症の薬をお願いします, 花粉症の飲み薬をください, 花粉症の飲み薬が欲しいんですが,
           花粉症の飲み薬をお願いします, 前と同じ飲み薬をください, 前と同じ飲み薬が欲しいんですが, 前と同じ飲み薬をお願いします, 前と同じ花粉症の薬をください,
           前と同じ薬をください, 前と同じ薬が欲しいんですが, 前と同じ薬をお願いします, 飲み薬をください, 飲み薬が欲しいんですが, 花粉症の薬はありますか, 花粉症の薬が欲しいです,
-          花粉症の薬ください, 花粉症の薬が欲しいんですけど, 花粉症の薬を買いたいんですが, 花粉症の薬をもらえますか, 花粉症の薬ありますか, 花粉症の薬をいただけますか]
+          花粉症の薬ください, 花粉症の薬が欲しいんですけど, 花粉症の薬を買いたいんですが, 花粉症の薬をもらえますか, 花粉症の薬ありますか, 花粉症の薬をいただけますか,
+          花粉症の薬と目薬をください, 花粉症の薬と目薬が欲しいんですが, 花粉症の薬と目薬をお願いします, 飲み薬と目薬をください, 飲み薬と目薬が欲しいんですが, 目薬と飲み薬をください,
+          前と同じ飲み薬と目薬をください, 前と同じ薬と目薬をください, 目薬をください, かゆみ止めの目薬をください, 目薬が欲しいんですが, 前と同じ目薬をください]
       - prefix: ['', また, 月曜日から, 月曜日から、また, 実は、]
         core: [目がかゆくて、くしゃみが出るんです, 目がかゆくて、くしゃみが止まらないんです, 目がかゆいんです, くしゃみが止まらないんです, くしゃみが出るんです,
           目がかゆくて、くしゃみが出ます, 花粉症みたいなんです, 花粉症がひどいんです, 花粉症なんです, 花粉症がまたひどくなったんです,
@@ -153,12 +156,12 @@ nodes:
   pharm_same:
     type: line
     speaker: 薬剤師
-    text: では、前と同じ、眠くなりにくいお薬をご用意しますね。目薬は、大丈夫ですか？……半分ぐらい残っている、承知しました。
+    text: では、前と同じ、眠くなりにくいお薬をご用意しますね。目薬はいかがですか？……残り少ない、承知しました。前と同じかゆみ止めも、一緒にお出ししますね。
     source: authored
     hints:
-      ja: 薬剤師は、前と同じ、あまり眠くならない薬を出してくれます。目薬は、まだ半分あります。
-      note: 「眠くなりにくい」＝あまり眠くならない（Vにくい）。「ご用意する」＝準備する（謙譲語）。「承知しました」＝わかりました（ていねい）。
-      en: Then I'll get you the same non-drowsy medicine as before. How about eye drops — are you all right? …About half left, understood.
+      ja: 薬剤師は、前と同じ、あまり眠くならない薬と、かゆみ止めの目薬を出してくれます。
+      note: 「眠くなりにくい」＝あまり眠くならない（Vにくい）。「ご用意する」＝準備する（謙譲語）。「お出しする」＝出す（謙譲語）。
+      en: Then I'll get you the same non-drowsy medicine as before. How about eye drops? …Nearly gone, understood. I'll give you the same anti-itch drops as well.
     teach: { words: [用意], grammar: [g-yasui-nikui] }
     next: ask
 
@@ -278,12 +281,12 @@ nodes:
   pay:
     type: line
     speaker: 薬剤師
-    text: お待たせいたしました。飲み薬が一箱で、千五百八十円です。お大事にどうぞ。
+    text: お待たせいたしました。飲み薬と目薬で、二千三百六十円です。お大事にどうぞ。
     source: authored
     hints:
-      ja: 薬の値段は、千五百八十円です。「お大事に」は、病気の人に言うあいさつです。
-      note: 「お待たせいたしました」＝待たせて、すみません（ていねい）。「一箱」＝箱一つ。「お大事に」＝体を大切にしてください。
-      en: Thank you for waiting. One box of tablets, that's 1,580 yen. Take care.
+      ja: 飲み薬と目薬で、二千三百六十円です。「お大事に」は、病気の人に言うあいさつです。
+      note: 「お待たせいたしました」＝待たせて、すみません（ていねい）。「お大事に」＝体を大切にしてください。
+      en: Thank you for waiting. The tablets and the eye drops come to 2,360 yen. Take care.
     teach: { words: [お大事に] }
     next: close
 
