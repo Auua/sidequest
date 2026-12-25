@@ -1,0 +1,362 @@
+# Day 158, 朝 at the office (Thursday 6 May 2027; all profiles; C T). Story ruling 5: the first working day after Golden
+#   Week (off Sat 1 – Wed 5 May). News 158: the commuter crowds are back. 部長 is in before everyone; 藤井さん (back from
+#   仙台 on the morning of Tue 4 May) hands out 仙台 sweets and is short of sleep; 鈴木さん has a slight cold; forty-two
+#   unread mails; 松田さん's promised mail about same-day cancellations (day 149: "by next week") with a request for a
+#   meeting on Mon 10 May; replying at once before checking with the team is the slip; the three (部長, 高橋さん, the
+#   player) look at the schedule again as agreed on day 152; the player replies to 松田さん.
+# Canon before today: day 141 (the キャンセル待ち feature, demo Thu 20 May, the player with 藤井さん, 高橋さん advises);
+#   day 148 (the whiteboard: 先着順, 二時間, back to a normal slot and reception told); day 149 (the showroom visit,
+#   井上さん's notebook; for same-day cancellations 二時間 may be too long; 松田さん mails by next week); day 152 (the
+#   schedule memo 六日 仕様の確認 / 七日〜十四日 画面と機能 / 十七日〜十九日 テスト（藤井） / 二十日 デモ; 藤井さん tests
+#   each screen as it is finished; the three look at it again on the morning of the 6th); day 143 (鈴木さん's 一日に十問).
+# Flow: open → takahashi_early (めったに) → bucho_morning (気味) → greet_pick (choice, both fine) → fujii_arrive (気味)
+#   → fujii_pick (choice, both fine) → suzuki_cold (気味) → inbox (そうもない) → mail → think → reply_pick (choice;
+#   etiquette: replying at once → reply_slip → reply_again) → check → takahashi_sched (そうもない) → bucho_plan →
+#   bucho_ask (input; 十日) → bucho_ok (めったに) → reply_mail (document) → fujii_test (めったに) → close (そうもない) → done.
+# Grammar (bring-back targets, all on all-profile lines with no variants, on every path):
+#   g-gimi: bucho_morning (疲れ気味), fujii_arrive (寝不足気味), suzuki_cold (風邪気味).
+#   g-sou-mo-nai: inbox (全部には返事できそうもない), takahashi_sched (終わりそうもない), close (今日中には終わりそうもない).
+#   g-mettani-nai: takahashi_early (めったにない), bucho_ok (めったにない), fujii_test (めったに〜ない).
+# Speech: 部長 plain and warm; 高橋さん polite with Kansai (〜はる, ええ, 〜へん, ほな, ましょか); 藤井さん and 鈴木さん
+#   polite; the player polite to 部長 and 高橋さん, casual to 藤井さん and 鈴木さん (no first person, no male variant).
+# Etiquette point (hedged): when a client asks to change the spec and proposes a meeting, people usually check the
+#   schedule with their team or boss before agreeing, rather than replying "yes" at once.
+# New canon: Thu 6 May, 八時四十五分. 部長 in before everyone (to read the mail that piled up over the holiday). Forty-two
+#   unread mails (四十二件). 藤井さん's 仙台 souvenir for the office: individually wrapped ずんだ sweets (ずんだのお菓子),
+#   one each; she is short of sleep (she talked with her family late every night). 鈴木さん has a slight cold (mask) and
+#   kept up 一日十問 all holiday. 松田さん's mail (in the inbox this morning; no time given):
+#   for same-day cancellations, the wait is 三十分 instead of 二時間 (井上さん's view); if nobody answers down to the last
+#   person, reception is told at once; she asks for a meeting to confirm the spec on Mon 10 May, 二時, at the showroom
+#   (井上さん sits in). The schedule: until the 14th the booking screen and the mail first; 藤井さん tests each screen as it
+#   is finished; 17–19 overall testing; demo Thu 20 May. The player replied before the 十時 朝会: 当日 三十分 accepted;
+#   Mon 10 May, 二時, she (with 藤井さん) goes to the showroom. By the end of the morning thirty mails were still unread.
+# Reads: none. Flags set: none.
+id: day158-back-to-work
+title: 朝・連休明けの会社
+review: unreviewed
+start: open
+readings:
+  八時四十五分: はちじよんじゅうごふん
+  連休明け: れんきゅうあけ
+  四十二件: よんじゅうにけん
+  三十件: さんじゅっけん
+  三十分: さんじゅっぷん
+  二時間: にじかん
+  二時: にじ
+  十時: じゅうじ
+  十日: とおか
+  十四日: じゅうよっか
+  十七日: じゅうしちにち
+  十九日: じゅうくにち
+  二十日: はつか
+  月: げつ
+  一人一つ: ひとりひとつ
+  十問: じゅうもん
+  寝不足: ねぶそく
+  つきましては: つきましては
+  今日中: きょうじゅう
+  未読: みどく
+  仙台: せんだい
+  松田: まつだ
+  井上: いのうえ
+  鈴木: すずき
+  藤井: ふじい
+  高橋: たかはし
+  大川商事: おおかわしょうじ
+  青葉システム: あおばしすてむ
+  件名: けんめい
+  当日: とうじつ
+  三人: さんにん
+  一日: いちにち
+senses:
+  仕様: { id: 1305500, sense: 2 }   # 仕様の確認: "(technical) specification"
+  連休明け: { gloss: "the first day back after a run of holidays" }
+  たまる: { id: 1552650, sense: 1 }  # メールがたまる: "to collect, to gather"
+  つきましては: { gloss: "accordingly; with that in mind (formal, in letters and mails)" }
+  ひく: { id: 1169250, sense: 6 }   # 風邪をひいた: "to catch (a cold)"
+nodes:
+  open:
+    type: line
+    text: 木曜日の朝。五日間の休みが終わって、電車は、また人でいっぱいだった。八時四十五分に会社に着くと、部長が、もう席に座っていた。
+    source: authored
+    hints:
+      ja: 長い休みのあとの、最初の仕事の日です。電車は混んでいました。会社に着くと、部長が先に来ていました。
+      note: 「〜て、〜」＝順番に起きたこと。「もう」＝思ったより早く。「席」＝自分の机といす。
+      en: Thursday morning. The five days off are over, and the train was packed again. When I get to the office at 8:45, the manager is already sitting at his desk.
+    teach: { words: [席] }
+    next: takahashi_early
+
+  takahashi_early:
+    type: line
+    speaker: takahashi
+    text: おはようございます。……部長が、うちらより先に来てはるのは、めったにないですね。
+    source: authored
+    hints:
+      ja: 部長が、ほかの人より早く会社に来ることは、ほとんどありません。高橋さんは、少しおどろいています。
+      note: 「めったに〜ない」＝ほとんど〜ない。「うちら」＝関西の言い方で「私たち」。「来てはる」＝関西の言い方で「来ていらっしゃる」。
+      en: Morning. ...It's not often the manager's in before us.
+    teach: { grammar: [g-mettani-nai] }
+    next: bucho_morning
+
+  bucho_morning:
+    type: line
+    speaker: yamamoto
+    text: おはよう。休みの間に、メールがたまっているだろうと思ってな。……みんな、連休明けで、少し疲れ気味の顔だな。
+    source: authored
+    hints:
+      ja: 部長は、休みの間に来たメールを読むために、早く来ました。みんな、少し疲れているように見えます。
+      note: 「〜気味」＝少し〜の感じがある（疲れ気味＝少し疲れている）。「たまる」＝少しずつ、たくさんになる。「連休明け」＝長い休みが終わった次の日。
+      en: Morning. I thought the mail would have piled up over the holiday. ...You all look a little tired, back from the long break.
+    teach: { words: [たまる, 連休明け], grammar: [g-gimi] }
+    next: greet_pick
+
+  # Both fine (not tracked).
+  greet_pick:
+    type: choice
+    text: 部長に、休みのあとのあいさつをしよう。
+    source: authored
+    hints:
+      ja: 休みのあと、最初に会った時のあいさつです。どちらでもいいです。
+      note: 「今日から、また」＝休みが終わって、もう一度始める時の言い方。
+      en: I'll greet the manager properly after the holiday.
+    options:
+      - { text: おはようございます。今日から、またよろしくお願いします。, en: "Good morning. I look forward to working with you again from today.", next: fujii_arrive }
+      - { text: おはようございます。休みの間は、ゆっくりできました。今日から、がんばります。, en: "Good morning. I had a good rest over the holiday. I'll do my best from today.", next: fujii_arrive }
+
+  fujii_arrive:
+    type: line
+    speaker: fujii
+    text: おはようございます。これ、仙台のお土産です。ずんだのお菓子、一人一つどうぞ。……実は、毎晩、家族と遅くまで話していて、ちょっと寝不足気味なんです。
+    source: authored
+    hints:
+      ja: 藤井さんは、みんなに仙台のお菓子を配っています。休みの間、夜おそくまで起きていたので、あまり寝ていません。
+      note: 「〜気味」＝少し〜の感じがある（寝不足気味＝少し寝る時間が足りない）。「寝不足」＝寝る時間が足りないこと。「ずんだ」＝枝豆をつぶした、緑の甘いもの。
+      en: Good morning. This is a souvenir from Sendai. Zunda sweets, one each. ...Actually, I stayed up late talking with my family every night, so I'm a bit short of sleep.
+    teach: { words: [寝不足], grammar: [g-gimi] }
+    next: fujii_pick
+
+  # Both fine (not tracked).
+  fujii_pick:
+    type: choice
+    text: 藤井さんの目が、少し赤い。
+    source: authored
+    hints:
+      ja: お礼を言って、藤井さんに声をかけましょう。どちらでもいいです。
+      note: 「無理しないで」＝体がつらい時に、がんばりすぎないで、という言い方。
+      en: 藤井さん's eyes are a little red.
+    options:
+      - { text: ありがとう。今日は、あまり無理しないでね。, en: "Thanks. Don't push yourself too hard today.", next: suzuki_cold }
+      - { text: ありがとう。ご家族、元気だった？, en: "Thanks. Was your family well?", next: suzuki_cold }
+
+  suzuki_cold:
+    type: line
+    speaker: suzuki
+    text: おはようございます……。僕は、ちょっと風邪気味で、マスクをしてきました。でも、一日十問は、休みの間も毎日続けましたよ！
+    source: authored
+    hints:
+      ja: 鈴木さんは、少し風邪をひいたようです。でも、休みの間も、毎日、試験の勉強をしました。
+      note: 「風邪気味」＝少し風邪をひいたような感じ。「続ける」＝やめないで、ずっとする。
+      en: Morning... I've got a bit of a cold, so I've come in a mask. But I kept up my ten questions a day all through the holiday!
+    teach: { words: [マスク, 続ける], grammar: [g-gimi] }
+    next: inbox
+
+  inbox:
+    type: line
+    text: パソコンを開くと、未読のメールが四十二件。午前中に、全部には返事できそうもない。まず、社外からのメールを探した。
+    source: authored
+    hints:
+      ja: 読んでいないメールが、四十二あります。昼までに、全部に返事をすることは、たぶんできません。
+      note: 「〜そうもない」＝たぶん〜しない、その様子がまったくない（返事できそうもない）。「未読」＝まだ読んでいないこと。「社外」＝会社の外。
+      en: When I open my computer, there are forty-two unread mails. There's no way I'll answer them all this morning. First I look for the ones from outside the company.
+    teach: { words: [未読, 社外], grammar: [g-sou-mo-nai] }
+    next: mail
+
+  mail:
+    type: line
+    style: document
+    text: |-
+      件名：当日のキャンセルについて
+      青葉システム　{player}様
+      いつもお世話になっております。大川商事の松田です。
+      当日のキャンセルについて、井上と相談いたしました。当日の場合は、お返事を待つ時間を、二時間ではなく三十分にしていただけないでしょうか。最後の方までお返事がない時は、受付にすぐ知らせていただけると助かります。
+      つきましては、十日（月）の二時に、ショールームで仕様の確認のお時間をいただけないでしょうか。井上も同席いたします。
+      よろしくお願いいたします。
+    source: authored
+    hints:
+      ja: その日のキャンセルなら、待つ時間を三十分にしてほしい、と書いてあります。そして、十日の月曜日の二時に、会って仕様を確かめたい、と言っています。
+      note: 「当日」＝その日。「つきましては」＝それで（手紙やメールのかたい言い方）。「同席」＝同じ場所に、一緒にいること。
+      en: "Subject: Same-day cancellations. To {player}, Aoba System. Thank you as always for your support. This is Matsuda from Okawa Shoji. I have discussed same-day cancellations with Inoue. For a cancellation on the same day, could the time to wait for a reply be thirty minutes instead of two hours? If no one has replied by the last person, it would help us if reception were told at once. With that in mind, could we have some of your time on the 10th (Mon) at two, at the showroom, to confirm the specification? Inoue will also attend. With best regards."
+    teach: { words: [件名, 当日, つきましては, 同席, 仕様] }
+    next: think
+
+  think:
+    type: line
+    text: 当日の予約なら、二時間も待っていられない。ショールームで、井上さんが言っていたとおりだ。仕様が少し変わる。
+    source: authored
+    hints:
+      ja: その日の予約は、すぐ始まるので、二時間は長すぎます。井上さんも、同じことを言っていました。
+      note: 「〜ていられない」＝そんなに長く、〜したままではいられない。「〜とおり」＝〜と同じ。
+      en: For a booking the same day, you can't wait two hours. It's just what 井上さん said at the showroom. The spec is going to change a little.
+    next: reply_pick
+
+  # The slip: replying "yes" to the client at once, before the team has looked at the schedule. reply_again offers the other two.
+  reply_pick:
+    type: choice
+    text: 返事は、どうしよう。今日の朝、三人で予定を見ることになっている。
+    source: authored
+    hints:
+      ja: 仕様が変わるかもしれない時は、お客さんに返事をする前に、会社の人と相談しましょう。
+      note: 「〜ことになっている」＝もう決まっている予定。「予定」＝これからすること。
+      en: How should I answer? The three of us are due to look at the schedule this morning.
+    options:
+      - text: 部長と高橋さんに、先にこのメールを見てもらう。
+        en: Show this mail to the manager and Takahashi-san first.
+        next: check
+      - text: 三人で予定を見てから、松田さんに返事をすることにする。
+        en: Decide to answer Matsuda-san after the three of us have looked at the schedule.
+        next: check
+      - text: すぐに「承知しました。十日に伺います」と返信する。
+        en: "Reply at once: \"Certainly. I'll come on the 10th.\""
+        next: reply_slip
+        etiquette:
+          ja: お客さんから、仕様の変更や打ち合わせの日を聞かれた時は、すぐに「はい」と答えるより、先に上司やチームと予定を確かめてから返事をすることが多いです。
+          en: When a client asks to change the spec and proposes a meeting date, people usually check the schedule with their boss or team first, rather than saying yes straight away.
+
+  reply_slip:
+    type: line
+    speaker: takahashi
+    text: あ、ちょっと待ってください。仕様を変えるんやったら、返事する前に、三人で予定を見てからにしましょ。今朝、見る約束ですし。
+    source: authored
+    hints:
+      ja: 高橋さんは、お客さんに返事をする前に、まず三人で予定を確かめよう、と言っています。
+      note: 「〜んやったら」＝関西の言い方で「〜のなら」。「〜てからにしましょ」＝先に〜して、そのあとでしよう。
+      en: Ah, hang on a moment. If we're changing the spec, let's look at the schedule, the three of us, before you reply. We said we'd do it this morning anyway.
+    next: reply_again
+
+  reply_again:
+    type: choice
+    text: 返信ボタンを押す前で、よかった。
+    source: authored
+    hints:
+      ja: 先に、会社の人と相談しましょう。
+      note: 「〜前で、よかった」＝〜する前に止まれて、安心した。
+      en: Good thing I hadn't pressed reply yet.
+    options:
+      - text: すみません。部長と高橋さんに、先にこのメールを見てもらいます。
+        en: Sorry. I'll show this mail to the manager and Takahashi-san first.
+        next: check
+      - text: そうですね。予定を見てから、返事をします。
+        en: You're right. I'll reply after we've looked at the schedule.
+        next: check
+
+  check:
+    type: line
+    speaker: yamamoto
+    text: どれどれ。……当日は三十分か。よし、約束どおり、三人で予定を見よう。
+    source: authored
+    hints:
+      ja: 部長は、メールを読みました。前に決めたとおり、三人で予定を確かめます。
+      note: 「どれどれ」＝見せて、という時の言い方。「約束どおり」＝約束したとおりに。
+      en: Let's see. ...Thirty minutes on the day, is it. Right, as we agreed, let's look at the schedule, the three of us.
+    teach: { words: [約束] }
+    next: takahashi_sched
+
+  takahashi_sched:
+    type: line
+    speaker: takahashi
+    text: 当日は三十分、いうのは、ええと思います。ただ、待つ時間が二つになるんで、十四日までに全部の画面は、ちょっと終わりそうもないですね。
+    source: authored
+    hints:
+      ja: 高橋さんは、三十分に賛成です。でも、作ることが増えるので、十四日までに、全部の画面はできないと思っています。
+      note: 「〜そうもない」＝たぶん〜しない（終わりそうもない＝終わる様子がない）。「〜んで」＝関西の言い方で「〜ので」。「ええ」＝いい。
+      en: Thirty minutes on the day sounds good to me. But with two waiting times now, there's not much chance of finishing every screen by the 14th.
+    teach: { words: [画面], grammar: [g-sou-mo-nai] }
+    next: bucho_plan
+
+  bucho_plan:
+    type: line
+    speaker: yamamoto
+    text: じゃあ、十四日までは、予約の画面とメールを先に作ろう。藤井さんには、画面ができたら、すぐテストしてもらう。十七日から十九日は、全体のテストだ。
+    source: authored
+    hints:
+      ja: 大事な画面とメールを、先に作ります。画面ができたら、藤井さんがすぐテストします。十七日から十九日に、全部をテストします。
+      note: 「先に」＝ほかのことの前に。「全体」＝全部、まとめて。
+      en: Then until the 14th, build the booking screen and the mail first. Fujii-san tests each screen as soon as it's done. The 17th to the 19th is for testing the whole thing.
+    teach: { words: [全体] }
+    next: bucho_ask
+
+  bucho_ask:
+    type: input
+    speaker: yamamoto
+    text: それで、松田さんとの打ち合わせは、何日だったかな。
+    source: authored
+    hints:
+      ja: 松田さんのメールに、打ち合わせの日が書いてありました。何日でしたか。
+      note: 「十日（とおか）」＝その月の十番目の日。「月」＝月曜日。
+      en: And what day was the meeting with Matsuda-san again?
+    accept:
+      - 十日です
+      - prefix: ['', はい、, 来週の, 今度の, はい、来週の]
+        core: [十日です, 十日, 月曜日です, 月曜日, 月曜です, 月曜, 十日の月曜日です, 十日の月曜日, 十日の月曜です, 月曜日の十日です, 月曜日、十日です,
+          十日の二時です, 十日の二時, 月曜日の二時です, 月曜の二時です, 十日の月曜日の二時です, 十日の月曜、二時です, 十日、月曜日です,
+          十日の午後二時です, 月曜日の午後二時です, 十日の午後です, 月曜日の午後です, 十日だと思います, 十日だったと思います,
+          十日の月曜日だったと思います, 月曜日だったと思います, 十日です。二時からです, 十日の二時からです, 月曜日の二時からです,
+          十日でございます, 十日になります]
+      - prefix: ['', はい、]
+        core: [五月十日です, 五月十日の月曜日です, 五月十日の二時です, 五月十日]
+    next: bucho_ok
+
+  bucho_ok:
+    type: line
+    speaker: yamamoto
+    text: 十日か。仕様を決めるには、ちょうどいい。お客さんのほうから、こんなにはっきり言ってくれることは、めったにないぞ。返事は、{player}さんから出してくれ。
+    source: authored
+    hints:
+      ja: 十日は、ちょうどいい日です。お客さんが、ほしいことを、はっきり書いてくれることは、ほとんどありません。部長は、あなたに返事をたのみました。
+      note: 「めったに〜ない」＝ほとんど〜ない。「はっきり」＝よくわかるように。
+      en: The 10th, is it. That's just right for settling the spec. It's rare for a client to tell us this clearly what they want. You send the reply, {player}-san.
+    teach: { words: [はっきり], grammar: [g-mettani-nai] }
+    next: reply_mail
+
+  reply_mail:
+    type: line
+    style: document
+    text: |-
+      件名：Re: 当日のキャンセルについて
+      大川商事　松田様
+      いつもお世話になっております。青葉システムの{player}です。
+      ご連絡いただき、ありがとうございます。当日のキャンセルは、お返事を待つ時間を三十分にいたします。最後の方までお返事がない時は、受付にすぐお知らせします。
+      十日（月）の二時に、藤井と一緒にショールームに伺います。どうぞよろしくお願いいたします。
+    source: authored
+    hints:
+      ja: 三十分にすること、受付に知らせること、十日の二時にショールームへ行くことを書きました。
+      note: 「〜にいたします」＝〜にします（謙譲語）。「伺う」＝行く（謙譲語）。
+      en: "Subject: Re: Same-day cancellations. To Ms Matsuda, Okawa Shoji. Thank you as always for your support. This is {player} from Aoba System. Thank you for your mail. For same-day cancellations, we will make the time to wait for a reply thirty minutes. If no one has replied by the last person, we will let reception know at once. I will come to the showroom with Fujii on the 10th (Mon) at two. With best regards."
+    teach: { words: [伺う] }
+    next: fujii_test
+
+  fujii_test:
+    type: line
+    speaker: fujii
+    text: 画面ができたら、すぐテストですね。……新人が、こんなに早くお客さんの仕事にかかわることは、めったにないって、研修の先生が言ってました。がんばります。
+    source: authored
+    hints:
+      ja: 藤井さんは、画面ができたら、すぐテストします。新しい人が、すぐにお客さんの仕事をすることは、ほとんどないそうです。
+      note: 「めったに〜ない」＝ほとんど〜ない。「かかわる」＝その仕事に入って、一緒にする。「研修」＝新しい人が、仕事を習う時間。
+      en: So I test each screen as soon as it's done. ...The teacher at our training said it's rare for a new hire to get involved in client work this early. I'll do my best.
+    teach: { words: [かかわる, 研修], grammar: [g-mettani-nai] }
+    next: close
+
+  close:
+    type: line
+    text: 十時の朝会の前に、松田さんに返信を送った。でも、メールは、まだ三十件も残っている。今日中には、終わりそうもない。ずんだのお菓子を一つ食べてから、次のメールを開いた。
+    source: authored
+    hints:
+      ja: 朝会の前に、返事を送りました。でも、読んでいないメールが、まだ三十あります。今日、全部は終わらないでしょう。
+      note: 「〜そうもない」＝たぶん〜しない。「今日中に」＝今日が終わるまでに。「残る」＝まだ、そこにある。
+      en: I send the reply to Matsuda-san before the ten o'clock morning meeting. But there are still thirty mails left. There's no way I'll get through them today. I eat one of the zunda sweets and open the next mail.
+    teach: { words: [今日中, 残る], grammar: [g-sou-mo-nai] }
+    next: done
+
+  done:
+    type: end
