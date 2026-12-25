@@ -18,3 +18,8 @@ No Gemini in Build 22: the controller does the language review and records it wi
 - Continuity: 佐藤さん's basket cover (day 139), both locks (day 135), no roof (day 136), the pots by the rail in the 春一番 (day 80), the player fed 佐藤さん's goldfish and watered her flowers (day 53), 美和 staying at her mother's (day150-miwa; f-m players have met 美和 before, days 91 and 94).
 - Pins: 要る 1546640 (also on the 要ら surface), 仕切り 1305410/1, 二泊三日／最中／栗羊羹／お土産話 glossed. Readings: LINE らいん, 上 うえ, 間 あいだ, 預ける あずける (kuromoji gave あづける), 天気予報 merged.
 - Validate warnings kept: 二十三度, 三日分, 三日間 (merged readings), 二泊三日 (glossed), 最中／栗羊羹 (glossed), Tシャツ, たためる／やれる (potential forms; furigana right), V／せる (hint text).
+
+## Claude review (2026-12-25)
+
+- f-m `tm_sake`/`tm_sweets`: 「昨日言っていた」 → 「この前、言っていた」 (the line is not in the day 150 call).
+Set `review: ai-checked`.

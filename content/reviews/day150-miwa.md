@@ -12,3 +12,7 @@ No Gemini in Build 22: the controller does the language review and records it wi
 - Etiquette: react option 3 (四日も家なら、ほとんど休みみたいなものですね) → react_slip → react_again.
 - No male variants: the player speaks polite (私 is natural for every player there).
 - Pins: 在宅 1296540 (being at home), 戻る 1535880/2 (to go back). Readings: 一日中 いちにちじゅう, 四日 よっか, 東京駅, 焼き菓子. The 東京駅 card was dropped (no JMdict entry).
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; checked against canon (美和 works from home, the 冬至 銭湯 visit and its regulars); no changes. Set `review: ai-checked`.

@@ -14,3 +14,7 @@ No Gemini in Build 22: the controller does the language review and records it wi
 - Reads `sento_milk` (fruit → フルーツ牛乳; coffee or unset → コーヒー牛乳). Price kept at 五百五十円 (day 23).
 - Pins: 菖蒲 1351480/1 (sweet flag), 遠慮 1178450/2 (refraining), 洗い場 2 (washing place in a bathroom), 菖蒲湯／かけ湯 glossed. Readings: 開い あい (base 開く), 入り口 いりぐち, 札 ふだ, 一人 ひとり.
 - Validate warnings kept: 五百五十円, 百六十円 (merged prices), 菖蒲湯／かけ湯 (glossed), お待ち, せる (hint text).
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; checked against canon (美和 works from home, the 冬至 銭湯 visit and its regulars); no changes. Set `review: ai-checked`.
