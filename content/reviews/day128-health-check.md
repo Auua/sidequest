@@ -13,3 +13,7 @@ No Gemini in Build 19: the controller does the language review and records it wi
 - Body map point_eye: eye-r, eye-l, nose (her itchy eyes are shown in sneeze; sneezing too).
 - Chosen facts: results reach the company in about three weeks; 陽太くん's 中学 入学式 today (ruling 11); 鈴木さん gets one of 藤井さん's rice balls.
 - Pins: ヒノキ 1568030, こする 1298910/1, 押さえる 1589080/1, 測る 1600650/1, 震える 1366310/1, 検査着 authored gloss. All lines authored; the g-saichuu note quotes tatoeba:145850, 226507 verbatim.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

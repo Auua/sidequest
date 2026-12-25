@@ -14,3 +14,7 @@ No Gemini in Build 19: the controller does the language review and records it wi
 - Chosen facts: discovered 四時半, reported 五時, fixed ten minutes later; she tries miso soup in 佐藤さん's pot tonight.
 - Pins: ブランチ 1114070/1, プッシュ 1115240/3, 本番 1523150/5, 向く 1277080/4, 真っ青 1604080/2, 元 2219590/2, 戻す 1535850/1; ステージング, リバート authored glosses. All lines authored; the note quotes tatoeba:83665, 214084 verbatim.
 - No typed node (C).
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

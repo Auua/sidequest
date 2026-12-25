@@ -12,3 +12,7 @@ No Gemini in Build 19: the controller does the language review and records it wi
 - Typed seconds (R15): yes → more (いただきます／お願いします／少しだけ…, 24 probes), no → branch enough (おなかいっぱい／十分いただきました／ごちそうさまでした／結構です, 19 probes); 大丈夫です, いいです, いいえ alone and a bare はい are in neither list (ambiguous; tested). 48 probes, all as intended.
 - New facts: the menu (たけのこご飯, 菜の花のおひたし, 鶏の照り焼き, わかめの味噌汁); 佐藤さん's spare pot for 藤井さん; rice balls for after the check (every path; used in day128-health-check); rain just after nine, an umbrella lent to 美和さん.
 - Pins: 上がる 1352290/2, 止める 1310670/4, 代わり 1590770/3, 慣れる 1212670/1, お互い様 1270320/1. All lines authored.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.
