@@ -1,0 +1,371 @@
+# Day 136, 昼 at the office (Wednesday 14 April 2027; all profiles; C T). Story ruling 4: 小林さん (`client`, 大川商事)
+#   comes in person with 松田さん (`matsuda`, his new junior, a 新入社員, 23) for a new-year (新年度) greeting; from now on
+#   松田さん handles day-to-day contact. The player shows the March booking figures from her new program (藤井さん wrote
+#   its tests, canon day 129): より（も）むしろ in her explanation and in 小林さん's reply. 森課長's possible extra work is
+#   mentioned, nothing decided.
+# Canon before today: day 38 (小林さん and 森課長 drink tea; the 会議室; 名刺交換); day 72 (to people outside the company
+#   部長 is 「部長の山本」); days 108/122 (部長 asked her to pull the booking figures together and ask 小林さん in April how
+#   many bookings come in); day 129 (藤井さん's first task: the tests for the program that sums up the booking numbers);
+#   day 99 (she is 大川商事's 担当 from April); day 89 (the 納品 on 26 Feb; web bookings replaced phone-only bookings).
+# Flow: open → reception → kobayashi_hello → matsuda_intro → meishi (choice, both fine) → kobayashi_handover →
+#   kobayashi_bucho (お戻りになる: review) → bucho (choice; etiquette: 「山本部長は…外出していらっしゃいます」 →
+#   bucho_slip → bucho_again) → figures (document) → explain → matsuda_q (typed: 三百二十件) → matsuda_many →
+#   mushiro_player (target) → rebook → matsuda_idea → kobayashi_mushiro (target) → plan (choice, both fine) →
+#   matsuda_use (お使いになる: review) → kobayashi_mori → mori_q (typed: 承知いたしました／山本に申し伝えます) →
+#   matsuda_bye → see_off → fujii → done.
+# Grammar:
+#   g-yori-mushiro (new; vault "AよりむしろB (pikemminkin)"): mushiro_player (予約の数よりむしろ、キャンセルの多さ),
+#     kobayashi_mushiro (機能を増やすよりむしろ、使いやすく) — every path.
+#   Review: g-o-ni-naru (kobayashi_bucho: お戻りになりますか; matsuda_use: お使いになりますか).
+# Speech: 小林さん and 松田さん business keigo; the player business keigo to them (her company's people without さん:
+#   山本, 藤井); the player casual to 藤井さん at the end.
+# Etiquette point (hedged): speaking to people from another company, you normally refer to your own boss without his
+#   title or 尊敬語 (部長の山本, 山本は…外出しております), even when the client uses 尊敬語 about him.
+# New figures (canon): March web bookings 三百二十件, cancellations 六十四件, of which 四十件 rebooked another time the
+#   same day. 松田さん: 四月に入社, 営業部; she will use the 予約一覧 from next week.
+# validate warnings kept: 三百二十件 (merged for さんびゃく; not taught), 320 and the kana びゃくにじゅうけん (typed
+#   answers only), せる (させていただく), お送り／お忙しい (お＋
+#   stem; not taught), 出せる (potential; not taught).
+# Reads: none. Flags set: none.
+id: day136-client-new-year
+title: 昼・新年度のごあいさつ
+review: unreviewed
+start: open
+readings:
+  二時: にじ
+  三時: さんじ
+  松田: まつだ
+  藤井: ふじい
+  三百二十件: さんびゃくにじゅっけん
+senses:
+  別: { id: 1509430, sense: 2 }         # 別の時間: "different; another"
+  一覧: { id: 1167180, sense: 2 }       # 予約一覧: "list"
+nodes:
+  open:
+    type: line
+    text: 昼休みのあと、二時。受付から内線が入った。大川商事の小林さんが、新しい方と一緒に、ごあいさつにいらっしゃったそうだ。
+    source: authored
+    hints:
+      ja: 二時に、会社の入り口から電話がありました。取引先の小林さんが、新しい人と一緒に、あいさつに来ました。
+      note: 「内線」＝会社の中だけでつながる電話。「いらっしゃる」＝「来る」の尊敬語。
+      en: Two o'clock, after the lunch break. A call comes through from reception. 小林さん from 大川商事 has come to say hello, with someone new.
+    teach: { words: [内線] }
+    next: reception
+
+  reception:
+    type: line
+    text: 受付に行くと、小林さんの隣に、新しいスーツの若い女の人が、少し緊張した顔で立っていた。
+    source: authored
+    hints:
+      ja: 入り口に行きました。小林さんと、新しいスーツを着た若い女の人がいます。少し緊張しています。
+      note: 「隣」＝すぐ横。「緊張する」＝心配で、体や心がかたくなる。
+      en: At reception, next to 小林さん, stands a young woman in a new suit, looking a little nervous.
+    next: kobayashi_hello
+
+  kobayashi_hello:
+    type: line
+    speaker: client
+    text: お世話になっております。新年度になりましたので、ごあいさつに伺いました。今日は、四月に入った者を連れてまいりました。
+    source: authored
+    hints:
+      ja: 新しい年度が始まったので、あいさつに来ました。四月に会社に入った人を、一緒に連れてきました。
+      note: 「新年度」＝四月から始まる、新しい一年。「伺う」＝「行く・来る」の謙譲語。「まいる」＝「来る・行く」の謙譲語。
+      en: Thank you for all your help. With the new business year under way, we've come to pay our respects. Today I've brought along someone who joined us in April.
+    teach: { words: [伺う] }
+    next: matsuda_intro
+
+  matsuda_intro:
+    type: line
+    speaker: matsuda
+    text: はじめまして。大川商事営業部の松田と申します。四月に入社いたしました。どうぞよろしくお願いいたします。
+    source: authored
+    hints:
+      ja: 松田さんは、四月に会社に入った新しい人です。ていねいに自分の名前を言っています。
+      note: 「〜と申します」＝「〜と言います」の謙譲語。「入社」＝会社に入ること。
+      en: How do you do. I'm 松田 from 大川商事's sales department. I joined the company in April. I look forward to working with you.
+    teach: { words: [入社] }
+    next: meishi
+
+  # Both fine.
+  meishi:
+    type: choice
+    text: 松田さんが、両手で名刺を差し出した。まだ新しい、角のとがった名刺だ。
+    source: authored
+    hints:
+      ja: 松田さんが名刺をくれます。両手で受け取って、自分も名前を言いましょう。どちらでもいいです。
+      note: 「差し出す」＝相手の前に出す。「角」＝ものの、とがった所。「頂戴する」＝「もらう」の謙譲語。
+      en: 松田さん holds out her business card in both hands. It's brand new, its corners still sharp.
+    teach: { words: [名刺] }
+    options:
+      - text: 頂戴いたします。青葉システムの{player}と申します。よろしくお願いいたします。
+        en: Thank you very much. I'm {player} from Aoba System. I look forward to working with you.
+        next: kobayashi_handover
+      - text: ありがとうございます。{player}と申します。こちらこそ、よろしくお願いいたします。
+        en: Thank you. I'm {player}. The pleasure is mine.
+        next: kobayashi_handover
+
+  kobayashi_handover:
+    type: line
+    speaker: client
+    text: これからは、日々のご連絡は、松田がさせていただきます。私も引き続き見ておりますので、どうぞよろしくお願いします。
+    source: authored
+    hints:
+      ja: これからは、毎日の連絡は松田さんがします。小林さんも、これまでと同じように、仕事を見ています。
+      note: 「日々」＝毎日。「引き続き」＝今までと同じように、続けて。
+      en: From now on, 松田 will handle the day-to-day contact. I'll still be keeping an eye on things, so we look forward to continuing to work with you.
+    teach: { words: [日々, 引き続き] }
+    next: kobayashi_bucho
+
+  kobayashi_bucho:
+    type: line
+    text: 会議室に入ると、小林さんが聞いた。「ところで、山本部長は、何時ごろお戻りになりますか。」
+    source: authored
+    hints:
+      ja: 小林さんは、山本部長が何時に会社に帰ってくるか、聞いています。
+      note: 「お戻りになる」＝「戻る」の尊敬語（お＋ます形＋になる）。小林さんにとって、山本部長は取引先の目上の人。
+      en: 'As we go into the meeting room, 小林さん asks: "By the way, what time will 山本-buchō be back?"'
+    teach: { grammar: [g-o-ni-naru] }
+    next: bucho
+
+  # Option 3 is the etiquette slip (its en is literal) → bucho_slip → bucho_again (the other two).
+  bucho:
+    type: choice
+    text: 部長は、朝から別の会社に出かけていて、三時に戻る予定だ。
+    source: authored
+    hints:
+      ja: 部長は外に出ていて、三時に帰ってきます。会社の外の人に、自分の会社の部長のことを話します。
+      note: 「出かける」＝外へ行く。「予定」＝これからすることとして、決めてあること。
+      en: 部長 has been out at another company since the morning and is due back at three.
+    teach: { words: [予定] }
+    options:
+      - text: 申し訳ございません。部長の山本は、ただいま外出しております。三時には戻る予定です。
+        en: I'm very sorry. Our department head, Yamamoto, is out at the moment. He's due back by three.
+        next: figures
+      - text: 申し訳ございません。山本は、ただいま外出しておりまして。三時ごろ戻る予定です。
+        en: I'm very sorry. Yamamoto is out at the moment. He should be back around three.
+        next: figures
+      - text: 申し訳ございません。山本部長は、今、外出していらっしゃいます。三時にお戻りになります。
+        en: I'm very sorry. 山本-buchō is out at the moment. He'll be back at three.
+        next: bucho_slip
+        etiquette:
+          ja: 会社の外の人に、自分の会社の上司のことを話す時は、ふつう、名前のあとに「部長」をつけず（「部長の山本」「山本」）、「いらっしゃる」「お戻りになる」などの尊敬語も使いません。相手が尊敬語を使っても、自分の会社の人のことは「おります」「戻ります」と低くして言います。
+          en: When talking to people from another company about your own boss, you normally drop the title after the name (部長の山本, or just 山本) and don't use 尊敬語 like いらっしゃる or お戻りになる. Even if the client uses 尊敬語 about him, you speak of your own people humbly (おります, 戻ります).
+
+  bucho_slip:
+    type: line
+    text: 言ってから、はっとした。社外の人に、自分の会社の部長を「いらっしゃいます」なんて。松田さんが、不思議そうな顔でメモを止めた。
+    source: authored
+    hints:
+      ja: 会社の外の人に、自分の上司のことを、尊敬語で話してしまいました。松田さんが、少し変だと思っています。
+      note: 「はっとする」＝急に気がつく。「社外」＝自分の会社の外。「不思議そう」＝変だと思っているような様子。
+      en: The moment it's out, I catch myself. Using いらっしゃいます about my own boss, to people from outside. 松田さん pauses her note-taking with a puzzled look.
+    teach: { words: [社外] }
+    next: bucho_again
+
+  bucho_again:
+    type: choice
+    text: 言い直そう。
+    source: authored
+    hints:
+      ja: 自分の会社の部長のことを、正しく言い直しましょう。
+      note: 「言い直す」＝もう一度、正しく言う。
+      en: Let me say that again.
+    options:
+      - text: 失礼いたしました。部長の山本は、ただいま外出しております。三時には戻る予定です。
+        en: I beg your pardon. Our department head, Yamamoto, is out at the moment. He's due back by three.
+        next: figures
+      - text: 失礼いたしました。山本は、ただいま外出しておりまして。三時ごろ戻る予定です。
+        en: I beg your pardon. Yamamoto is out at the moment. He should be back around three.
+        next: figures
+
+  figures:
+    type: line
+    style: document
+    text: 「三月の来店予約（ウェブ）　予約：三百二十件　キャンセル：六十四件　うち、同じ日に別の時間で予約し直したもの：四十件」
+    source: authored
+    hints:
+      ja: 三月のウェブの予約は三百二十件でした。キャンセルは六十四件で、その中の四十件は、同じ日に、時間を変えてもう一度予約しています。
+      note: 「来店」＝お客様が店に来ること。「件」＝ことがらを数える言葉。「予約し直す」＝もう一度予約する。
+      en: "March showroom bookings (web): bookings 320; cancellations 64; of these, rebooked for another time on the same day: 40."
+    teach: { words: [来店, キャンセル] }
+    next: explain
+
+  explain:
+    type: line
+    text: 資料を配って、説明した。「この数字は、新しいプログラムで集計しました。テストは、新人の藤井が書いてくれました。」
+    source: authored
+    hints:
+      ja: 紙を渡して、話しました。新しいプログラムで数字をまとめました。テストは、新しく入った藤井さんが書きました。
+      note: 「資料」＝説明に使う紙など。「集計する」＝数を集めて、合計を出す。社外の人には、自分の会社の人を「藤井」と、さんをつけないで言う。
+      en: 'I hand out the printouts and explain. "We totalled these figures with a new program. The tests were written by our new hire, 藤井."'
+    teach: { words: [資料, 集計] }
+    next: matsuda_q
+
+  # Typed: 三百二十件 (digits too), with or without 全部で／予約は／です. 六十四件 is in no list.
+  matsuda_q:
+    type: input
+    speaker: matsuda
+    text: あの、すみません。三月の予約は、全部で何件でしたか。
+    source: authored
+    hints:
+      ja: 松田さんは、三月の予約の数を聞いています。紙を見て、「三百二十件です」と答えましょう。
+      note: 「全部で」＝合わせて。「何件」＝いくつ（ことがらの数）。
+      en: Um, excuse me. How many bookings were there in March altogether?
+    accept:
+      - prefix: ['', はい、, 全部で, はい、全部で, 三月は、, 三月は、全部で, 予約は、, 予約は、全部で]
+        core: [三百二十件です, 三百二十件, 三百二十件でした, 三百二十件になります, 三百二十件ございました, 三百二十件ありました]
+      # 三百二十件 is merged for its reading (さんびゃく), which stops the digit match: the digits are listed here.
+      - prefix: ['', はい、, 全部で, はい、全部で, 三月は、, 三月は、全部で, 予約は、, 予約は、全部で]
+        core: [320件です, 320件, 320件でした, 320件になります, 320件ございました, 320件ありました]
+      - さんびゃくにじゅうけん   # the other reading of 二十件
+      - さんびゃくにじゅうけんです
+    next: matsuda_many
+
+  matsuda_many:
+    type: line
+    speaker: matsuda
+    text: 三百二十件……。お電話だけだった時より、ずっと多いと伺いました。
+    source: authored
+    hints:
+      ja: 電話だけで予約していた時より、ずっと多いと、松田さんは聞いています。
+      note: 「ずっと」＝くらべて、とても。「伺う」＝ここでは「聞く」の謙譲語。
+      en: Three hundred and twenty... I hear that's far more than when it was phone only.
+    next: mushiro_player
+
+  mushiro_player:
+    type: line
+    text: 「はい。ただ、気になるのは、予約の数よりむしろ、キャンセルの多さです」と、私は二つ目の数字を指した。
+    source: authored
+    hints:
+      ja: 予約が多いことより、キャンセルが多いことのほうが、問題だと思っています。
+      note: 「〜より（も）むしろ…」＝〜と思うかもしれないが、実は…のほう。「多さ」＝多いこと（形容詞＋さで名詞になる）。「指す」＝指で示す。
+      en: '"Yes. But what concerns me is not so much the number of bookings as the number of cancellations," I say, pointing to the second figure.'
+    teach: { grammar: [g-yori-mushiro] }
+    next: rebook
+
+  rebook:
+    type: line
+    text: 「六十四件のうち、四十件は、同じ日に、別の時間で予約し直しています。」
+    source: authored
+    hints:
+      ja: キャンセルした人の中の四十件は、同じ日に、時間を変えて、もう一度予約しています。
+      note: 「〜のうち」＝その中の。「別の」＝ちがう。
+      en: '"Of the sixty-four, forty were rebooked for another time on the same day."'
+    teach: { words: [別] }
+    next: matsuda_idea
+
+  matsuda_idea:
+    type: line
+    speaker: matsuda
+    text: あ……。時間を変えたいお客様が、一度キャンセルして、また予約されている、ということでしょうか。
+    source: authored
+    hints:
+      ja: お客様は時間を変えたかったので、一度やめて、もう一度予約したのかもしれません。
+      note: 「予約される」＝「予約する」の尊敬語（受け身の形で、お客様を高める）。「〜ということでしょうか」＝そういう意味ですか、と確かめる言い方。
+      en: Oh... Does that mean customers who want to change the time cancel once and then book again?
+    next: kobayashi_mushiro
+
+  kobayashi_mushiro:
+    type: line
+    speaker: client
+    text: なるほど。それなら、新しい機能を増やすよりむしろ、今の画面を使いやすくしたいですね。予約の時間を、そのまま変えられるような。
+    source: authored
+    hints:
+      ja: 新しいことができるようにするより、今の画面をもっと使いやすくするほうがいいです。予約の時間を、簡単に変えられるようにしたいです。
+      note: 「〜より（も）むしろ…」＝〜ではなく、…のほうがいい。「機能」＝機械やシステムが、できること。
+      en: I see. In that case, rather than adding new features, we'd like to make the current screen easier to use. So a booking's time can just be changed as it is.
+    teach: { words: [機能, 増やす], grammar: [g-yori-mushiro] }
+    next: plan
+
+  # Both fine.
+  plan:
+    type: choice
+    text: 小林さんの言うとおりだ。何と答えよう。
+    source: authored
+    hints:
+      ja: 小林さんの考えに賛成です。これから何をするか、ていねいに答えましょう。どちらでもいいです。
+      note: 「〜とおり」＝〜と同じように。「案」＝考えたことを、まとめたもの。
+      en: 小林さん is quite right. How shall I answer?
+    options:
+      - text: 承知いたしました。予約を変更できる画面の案を、来週までにお送りいたします。
+        en: Certainly. I'll send you a draft of a screen for changing bookings by next week.
+        next: matsuda_use
+      - text: ありがとうございます。まず、受付の方のご意見も伺ってから、案をお作りします。
+        en: Thank you. I'll first hear what the reception staff think, then put together a draft.
+        next: matsuda_use
+
+  matsuda_use:
+    type: line
+    text: 松田さんが、熱心にメモを取っている。「松田さんも、予約一覧をお使いになりますか」と聞くと、「はい、来週から、受付の手伝いで毎日使います」と、うれしそうに答えた。
+    source: authored
+    hints:
+      ja: 松田さんは、一生懸命に書いています。予約の一覧を使うか聞くと、来週から毎日使う、と答えました。
+      note: 「お使いになる」＝「使う」の尊敬語（お＋ます形＋になる）。「熱心」＝一生懸命な様子。「メモを取る」＝忘れないように書く。
+      en: '松田さん is taking notes eagerly. When I ask, "Will you be using the booking list too, 松田さん?" she answers happily, "Yes, from next week, every day, helping out at reception."'
+    teach: { words: [一覧], grammar: [g-o-ni-naru] }
+    next: kobayashi_mori
+
+  kobayashi_mori:
+    type: line
+    speaker: client
+    text: それから、森が、来年度のお仕事のことで、一度山本部長とお話ししたいと申しておりました。まだ、何も決まっていないのですが。
+    source: authored
+    hints:
+      ja: 森課長が、これからの仕事について、山本部長と話したいと言っていました。でも、まだ何も決まっていません。
+      note: 「申す」＝「言う」の謙譲語。小林さんは、自分の上司を「森」と呼んでいる（社外の人と話すので）。
+      en: Also, Mori said he'd like to talk with 山本-buchō at some point about work for the coming year. Nothing's been decided yet, though.
+    teach: { words: [申す] }
+    next: mori_q
+
+  # Typed: she'll pass it on. 承知いたしました family and (山本に) 申し伝えます／伝えておきます. 部長に is accepted too
+  # (common in practice); a bare はい is in no list.
+  mori_q:
+    type: input
+    text: 部長に伝えておこう。小林さんに、何と言おう。
+    source: authored
+    hints:
+      ja: 森課長の話を、部長に伝えると言いましょう。「承知いたしました。山本に申し伝えます」がていねいです。
+      note: 「申し伝える」＝「伝える」の謙譲語。社外の人には、自分の上司を「山本」と言う。
+      en: I'll pass it on to 部長. What shall I say to 小林さん?
+    accept:
+      - prefix: ['', 承知いたしました。, 承知しました。, かしこまりました。, ありがとうございます。]
+        core: [山本に申し伝えます, 山本に伝えます, 山本に伝えておきます, 部長の山本に申し伝えます, 部長の山本に伝えます, 部長に申し伝えます, 部長に伝えます, 部長に伝えておきます, 申し伝えます, 伝えておきます, 山本に申し伝えておきます]
+      - prefix: ['', はい、]
+        core: [承知いたしました, 承知しました, かしこまりました]
+    next: matsuda_bye
+
+  matsuda_bye:
+    type: line
+    speaker: matsuda
+    text: 本日は、お忙しいところ、ありがとうございました。来週から、メールでご連絡させていただきます。
+    source: authored
+    hints:
+      ja: 忙しいのに会ってくれて、ありがとうございました。来週から、松田さんがメールで連絡します。
+      note: 「お忙しいところ」＝忙しい時なのに。「ご連絡させていただく」＝「連絡する」のていねいな言い方。
+      en: Thank you very much for your time today when you're so busy. From next week I'll be in touch by email.
+    next: see_off
+
+  see_off:
+    type: line
+    text: エレベーターの前で見送って、ドアが閉まるまで頭を下げた。
+    source: authored
+    hints:
+      ja: エレベーターまで一緒に行って、ドアが閉まるまで、おじぎをしました。
+      note: 「見送る」＝帰る人を、出口などまで送る。「頭を下げる」＝おじぎをする。
+      en: I see them off at the lift and bow until the doors close.
+    teach: { words: [見送る] }
+    next: fujii
+
+  fujii:
+    type: line
+    text: 席に戻ると、藤井さんが小さな声で聞いた。「あの、数字、大丈夫でしたか。」「うん。藤井さんのテストのおかげで、自信を持って出せたよ」と言うと、藤井さんの顔が、ぱっと明るくなった。
+    source: authored
+    hints:
+      ja: 藤井さんが、数字にまちがいがなかったか心配しています。藤井さんのテストがあったので、安心して出せた、と言いました。
+      note: 「〜のおかげで」＝〜があったので、よくなった。「自信」＝自分を信じる気持ち。「ぱっと」＝急に変わる様子。
+      en: 'Back at my desk, 藤井さん asks quietly, "Um, were the figures all right?" "Yes. Thanks to your tests, I could show them with confidence," I say, and her face lights up.'
+    teach: { words: [自信] }
+    next: done
+
+  done:
+    type: end
