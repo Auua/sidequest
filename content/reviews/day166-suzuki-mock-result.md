@@ -18,3 +18,7 @@ No Gemini in Build 24: the controller does the language review and records it wi
 - Pins: 章 1351270/1, 受ける 1329590/5, 落ちる 1548550/8, しまう 1305380/3, おかげ 1001640/2, 合格ライン (gloss).
 - validate warnings kept: merged clock times and scores (五時半, 六時半, 六時二十分, 七十二点, 七十点, 二点, 十問) not in the dictionary (readings pinned); "N"/"B" from the hint notes' pattern letters.
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; 高橋さん's Kansai is right; checked against canon (藤井さん's orange juice, まるや, 蓮くん, 中島さん) and news 166–167; compatible with day167-sato (佐藤さん stays on at 十二時半). No changes. Set `review: ai-checked`.

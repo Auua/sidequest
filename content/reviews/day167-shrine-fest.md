@@ -20,3 +20,7 @@ No Gemini in Build 24: the controller does the language review and records it wi
 - Pins: 破れる 1471210/1, 回る 1604300/3; glosses 金魚すくい, ポイ, お神輿, 例大祭.
 - validate warnings kept: ポイ, お神輿, 例大祭, 金魚すくい "not in dictionary" (gloss pins shown on cards), prices, times and counters with pinned readings, すくえる in a hint.
 - s_old adapted from tatoeba:2353863 (お神輿には、移動できる神社のような意味がある). Everything else authored.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; 高橋さん's Kansai is right; checked against canon (藤井さん's orange juice, まるや, 蓮くん, 中島さん) and news 166–167; compatible with day167-sato (佐藤さん stays on at 十二時半). No changes. Set `review: ai-checked`.

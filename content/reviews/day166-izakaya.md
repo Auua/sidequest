@@ -15,3 +15,7 @@ No Gemini in Build 24: the controller does the language review and records it wi
 - Concern: b_praise assumes day 165 (agent D) had 藤井さん nervous but speaking to the end; adjust if D's presentation differs.
 - Pins: 奥 1179320/1, コース 1048830/6, いよいよ 1587670/2, つい 1008030/3, 会費 and 生ビール glosses.
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; 高橋さん's Kansai is right; checked against canon (藤井さん's orange juice, まるや, 蓮くん, 中島さん) and news 166–167; compatible with day167-sato (佐藤さん stays on at 十二時半). No changes. Set `review: ai-checked`.
