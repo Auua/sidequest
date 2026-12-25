@@ -12,3 +12,8 @@ No Gemini in Build 19: the controller does the language review and records it wi
 - Typed `greet_q`: 本日は／この度は（誠に）おめでとうございます, ご結婚おめでとうございます, with a short follow-up. Bare おめでとう is rejected (wrong register at a stranger's desk). Typed `cloak_q`: クロークはどちら／どこですか and 上着を預けたいんですが family in one list (both natural, same reply). Probe (real JMdict): 46 answers, 0 mismatches. Known gap: an all-kana noun (うわぎをあずけたいんですが) does not match (AUTHORING: kana nouns split badly).
 - New canon: おばあちゃん's pale purple kimono, 恵子おばさん's 留袖, the desk run by 美咲ちゃん's colleagues from 名古屋, the third-floor chapel, the cloakroom by the lift, her seat by 翔太くん; 翔太くん's 「絶対泣かない」 line sets up day132-family-table's はずがない.
 - Pins: 混む 2849867, 札 1298970/3 (+ reading ふだ), 確か 1596930/1, 係 1589840/1, 薄い 1475480/2, ご祝儀 1337420/2 (merged ごしゅうぎ).
+
+## Claude review (2026-12-25)
+
+- `sign`: she writes her own address (the town she lives in) in the 芳名帳, not the 実家 one → 「今住んでいる町の住所と」.
+Set `review: ai-checked`.

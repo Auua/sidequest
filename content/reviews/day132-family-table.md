@@ -13,3 +13,7 @@ No Gemini in Build 19: the controller does the language review and records it wi
 - Etiquette: tea option 3 (pouring her own cup first) → tea_slip (おばあちゃん teases, then: おじいちゃんからよ) → tea_again.
 - Aligned with agent F's day 133 (coordinator's note): 拓也さん bashful in the photos (`close`); 健太さん's family "tomorrow morning" (no hour given, so it can't clash with day133-yota).
 - Pins: 運 1172610, 感心 1212450/1, いれる 2035700 (淹れる), ぼろぼろ 1011900/3, 振る 1361330.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

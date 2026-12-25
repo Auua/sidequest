@@ -14,3 +14,8 @@ No Gemini in Build 19: the controller does the language review and records it wi
 - Typed `open_q`: her first line, names in either order, 美咲さん, with 本日は, and the bare ご結婚おめでとうございます. Casual おめでとう, the names alone and 末永くお幸せに are rejected (the scene pins the planned line). Probe (real JMdict): 41 answers, 0 mismatches.
 - Sources: authored except `diary` (tatoeba:11254026). Grammar note examples: tatoeba 178373, 11254026, 210781.
 - Pins: 今度 1289370/2, 表す 1263490/3, 交換 1271750, 代表 1412170/1; merged 一人一人, 花嫁姿, お色直し.
+
+## Claude review (2026-12-25)
+
+- `close`: the diary line (tatoeba:11254026, kept unchanged) stood alone; `close` now says she wrote one line in her planner in the car home.
+Set `review: ai-checked`.

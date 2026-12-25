@@ -13,3 +13,7 @@ No Gemini in Build 19: the controller does the language review and records it wi
 - Typed `ask`: the day-75 grid moved to 五時半 (plus 三十分早く, 今日、 prefixes); permission forms (帰ってもよろしいでしょうか) are natural and go to the same node; a request without a time branches to ask_when. Casual 帰らせてもらえる？ and statements (帰ります) are rejected. Typed `bye`: お先に失礼します family. Probe (real JMdict): 59 answers, 0 mismatches.
 - Pins: 葉 1546550, 寄る 1219680/3, こもる 1593430/2, 上がる authored gloss "to finish work (for the day)" (JMdict has no such sense line that reads well), 戻る 1535880/2.
 - No male variant needed except the suit (`plan`): the player speaks keigo or polite to everyone here.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.

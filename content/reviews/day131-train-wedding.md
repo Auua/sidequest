@@ -14,3 +14,7 @@ No Gemini in Build 19: the controller does the language review and records it wi
 - Canon kept: 十九時 departure, arriving a little before 十一時 (十時五十分), 父 at the 改札 speaking polite です／ます as on day 97, 母 waiting up (day 126), the 上着 (day 126 forecast), the speech's first and planned last line (days 119/120). New: seat 七号車十二番Ｅ, the ticker and forecast text (matches the week's day-131 news: sunny warm weekend).
 - `stars` uses a musing 〜だろうか (her own thought); it is not taught here (のだろうか is day 130's target).
 - Pins: 運転 1172830/1 (trains running), 棚 1416700, 明かり 1586210/2, 映る 1173710/1, 設定 1386060/2, 倒す authored gloss (recline a seat), 今度 1289370/2. Merged readings: 指定席, 全国的.
+
+## Claude review (2026-12-25)
+
+Read in full; no changes. Set `review: ai-checked`.
