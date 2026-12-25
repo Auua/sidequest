@@ -11,7 +11,6 @@ import { compileFixture } from '../helpers/compile'
 
 const SRC = readFileSync('content/quests/day127/sato-dinner.yaml', 'utf8')
 let quest: CompiledQuest
-let male: CompiledQuest
 const fresh = (): StoryState => ({
   day: 127,
   completedToday: [],
@@ -24,7 +23,7 @@ const fresh = (): StoryState => ({
 
 beforeAll(async () => {
   quest = await compileFixture(SRC, 'f-m')
-  male = await compileFixture(SRC, 'm-f')
+  await compileFixture(SRC, 'm-f') // the male profile still compiles
 }, 60000)
 
 const nodeOf = (r: QuestRunner): string | undefined => {
