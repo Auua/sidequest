@@ -1,0 +1,288 @@
+# Day 144, 夜 at home (Thursday 22 April 2027; profiles f-f, m-f, m-m; story ruling 5; C; review only, ruling 9).
+#   The f-m profile has day144-haruto-line in this slot. 山口さん (part-time at the 市立図書館 since Mon 5 Apr, canon
+#   day 114), at グリーンハイツ's postboxes with a flyer: the library's 春の読書週間, from today (news 144): Thu 22 –
+#   Wed 28 Apr, a 紙芝居 for children Sat/Sun from 午前十一時 (she is one of the readers), a book-swap corner, and up
+#   to 十五冊 per person during the week (usually 十冊). She recommends a book; asking her to put a popular book aside
+#   is the slip.
+# Canon before tonight: day 3 (山口さん downstairs), day 114 (the job: Mon/Wed/Fri 九時〜一時; carrying books takes
+#   strength; the player's library card not tracked), day 123/125 (she lives next door to 藤井さん's 206), day 66/84
+#   (蓮くん, five, 中島さん's son in 304).
+# Flow: open → y_hi → job (choice, both fine) → y_work (覚えるまで: review) → flyer (document) → y_kami (かしら: review)
+#   → ren (choice, both fine) → y_ren → y_swap (終わるまでに: review) → y_book → borrow (choice; etiquette: asking her to
+#   put it aside → y_slip → borrow_again) → y_where → card (choice, both fine) → y_card_no | y_card_yes → y_bye → close
+#   → done.
+# Grammar (review only): g-made-madeni (y_work 覚えるまで, y_swap 終わるまでに), g-kashira (y_kami うまく読めるかしら,
+#   y_ren 教えてあげようかしら). No week-21 target (ruling 9).
+# Speech: 山口さん polite and warm, with 〜かしら, 〜わね, 〜のよ; the player polite to her (no first person).
+# Etiquette point (hedged): asking an acquaintance who works at a library (or shop) to keep a popular item aside for you
+#   puts them in an awkward spot; everyone books in turn.
+# Choices recorded (canon): her pick is a short-story collection 『川沿いの町で』 (invented: each story short enough for
+#   bedtime), on the second floor near the window.
+# validate warnings kept: 十冊 (counter reading pin), 短編集 (authored gloss; not in JMdict), せる (困らせ split),
+#   作れる／寄れる (potentials; not taught).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 144 yamaguchi").
+id: day144-yamaguchi
+title: 夜・山口さんと読書週間
+review: ai-checked
+profiles: [f-f, m-f, m-m]
+start: open
+readings:
+  七時: しちじ
+  紙芝居: かみしばい
+  十一時: じゅういちじ
+  二十二日: にじゅうににち
+  二十八日: にじゅうはちにち
+  川沿い: かわぞい
+  身分証: みぶんしょう
+  午前中: ごぜんちゅう
+  短編集: たんぺんしゅう
+  十冊: じゅっさつ
+  一人: ひとり
+  木: もく              # （木） in the flyer's date
+  水: すい              # （水） in the flyer's date
+  読み終わっ: { reading: よみおわっ, base: 読み終わる }
+senses:
+  午前中: 1269070
+  のぞく: { id: 1470840, sense: 3 }     # 図書館をのぞく: "to peek into (a shop, etc.)"
+  守る: { id: 1327120, sense: 2 }      # 順番を守る: "to abide by"
+  読み終わる: 1915110
+  短編集: { gloss: "short-story collection" }   # not in JMdict
+nodes:
+  open:
+    type: line
+    text: 夜七時。仕事から帰ると、一階のポストの前で、山口さんがチラシを何枚も持って立っていた。
+    source: authored
+    hints:
+      ja: 夜、家に帰りました。アパートの郵便を入れる箱の前に、山口さんがいました。お知らせの紙をたくさん持っています。
+      note: 「ポスト」＝手紙などが入る箱。「チラシ」＝お知らせや広告を印刷した紙。
+      en: Seven in the evening. When I got home from work, 山口さん was standing by the ground-floor postboxes holding a stack of flyers.
+    teach: { words: [ポスト, チラシ] }
+    next: y_hi
+
+  y_hi:
+    type: line
+    speaker: yamaguchi
+    text: あら、{player}さん、お帰りなさい。ちょうどよかった。これ、図書館の「春の読書週間」のチラシなの。今日から始まったんですよ。
+    source: authored
+    hints:
+      ja: 山口さんが、図書館の春の行事のお知らせを見せてくれました。今日から始まりました。
+      note: 「ちょうどよかった」＝ぴったりの時に来た。「読書週間」＝本を読むことをすすめる週。
+      en: Oh, welcome home. Perfect timing. This is the flyer for the library's spring reading week. It started today.
+    teach: { words: [読書] }
+    next: job
+
+  # Both fine (not tracked).
+  job:
+    type: choice
+    text: 山口さんが図書館で働き始めて、もう三週間になる。
+    source: authored
+    hints:
+      ja: 山口さんの仕事のことを聞いてみましょう。どちらを選んでもいいです。
+      note: 「働き始める」＝働くことを始める。「三週間」＝週が三つ。
+      en: It's already three weeks since 山口さん started working at the library.
+    options:
+      - { text: お仕事、もう慣れましたか？, en: "Have you got used to the job yet?", next: y_work }
+      - { text: 本を運ぶの、大変じゃないですか？, en: "Isn't carrying the books hard work?", next: y_work }
+
+  y_work:
+    type: line
+    speaker: yamaguchi
+    text: ありがとう。重い本の箱は、まだ腰にくるけど、少しずつね。全部の棚の場所を覚えるまで、もう少しかかりそう。
+    source: authored
+    hints:
+      ja: 重い本は、まだ体が少しつらいです。でも、だんだんよくなっています。本を置く場所を全部覚えるには、まだ時間がかかります。
+      note: 「覚えるまで」＝覚える時までずっと（動詞＋まで）。「腰にくる」＝腰が痛くなる。「棚」＝物を置く板。
+      en: Thank you. The heavy boxes of books still get me in the back, but bit by bit. It'll take a little longer until I know where every shelf is.
+    teach: { words: [腰, 棚], grammar: [g-made-madeni] }
+    next: flyer
+
+  flyer:
+    type: line
+    style: document
+    text: 「市立図書館　春の読書週間　四月二十二日（木）〜二十八日（水）　・紙芝居（子ども向け）　土・日　午前十一時から　・本の交換コーナー　読み終わった本を、ほかの本と交換できます　・期間中は、一人十五冊まで借りられます（ふだんは十冊）」
+    source: authored
+    hints:
+      ja: 図書館のお知らせです。子どものための紙芝居、本の取りかえ、そしてこの週はいつもより多く本が借りられます。
+      note: 「紙芝居」＝絵を一枚ずつ見せながら、話を読むもの。「交換」＝取りかえること。「期間中」＝決まった日の間。「ふだん」＝いつも。
+      en: "City Library spring reading week, 22 (Thu) to 28 (Wed) April. Picture-card stories (for children): Sat and Sun from 11 a.m. Book-swap corner: swap books you've finished for others. During the week, borrow up to 15 books per person (usually 10)."
+    teach: { words: [紙芝居, 交換, 期間, ふだん] }
+    next: y_kami
+
+  y_kami:
+    type: line
+    speaker: yamaguchi
+    text: 土曜日の紙芝居、私も読む係なの。子どもたちの前で、うまく読めるかしら。今から、どきどきしちゃって。
+    source: authored
+    hints:
+      ja: 山口さんは、土曜日に紙芝居を読みます。上手に読めるか、心配しています。
+      note: 「〜かしら」＝自分に聞くように、心配や疑問を言う（やわらかい言い方）。「係」＝その仕事をする人。「どきどきする」＝緊張して、胸が速く打つ。
+      en: I'm one of the readers for Saturday's picture-card stories. I wonder if I'll read well in front of the children. I'm already nervous.
+    teach: { words: [係], grammar: [g-kashira] }
+    next: ren
+
+  # Both fine (not tracked).
+  ren:
+    type: choice
+    text: 紙芝居と聞いて、三〇四号室の蓮くんの顔が浮かんだ。
+    source: authored
+    hints:
+      ja: 同じアパートの、小さい蓮くんのことを思い出しました。山口さんに話しましょう。どちらを選んでもいいです。
+      note: 「顔が浮かぶ」＝その人のことを思い出す。
+      en: Hearing "picture-card stories", 蓮くん from 304 came to mind.
+    options:
+      - { text: 蓮くんが聞いたら、喜びそうですね。, en: "蓮くん would love that, I bet.", next: y_ren }
+      - { text: 中島さんに、チラシを一枚渡しておきましょうか。, en: "Shall I give 中島さん one of the flyers?", next: y_ren }
+
+  y_ren:
+    type: line
+    speaker: yamaguchi
+    text: そうね、蓮くん、五歳だったかしら。ちょうどいいわね。中島さんにも教えてあげようかしら。
+    source: authored
+    hints:
+      ja: 蓮くんは五歳です。紙芝居にちょうどいい年です。中島さんにも知らせるつもりです。
+      note: 「〜だったかしら」＝はっきり覚えていない時の言い方。「教えてあげようかしら」＝教えようか、と自分に聞く言い方。
+      en: That's right, 蓮くん's five, isn't he? Just the right age. Maybe I'll tell 中島さん too.
+    teach: { grammar: [g-kashira] }
+    next: y_swap
+
+  y_swap:
+    type: line
+    speaker: yamaguchi
+    text: それから、交換コーナー。もし、読み終わった本があったら、読書週間が終わるまでに、持ってきてね。
+    source: authored
+    hints:
+      ja: 読み終わった本があれば、読書週間の最後の日より前に、図書館に持っていってください。
+      note: 「終わるまでに」＝終わる時より前のどこかで（動詞＋までに）。「読み終わる」＝最後まで読む。
+      en: And there's the swap corner. If you've got any books you've finished, bring them in before the reading week ends.
+    teach: { words: [読み終わる], grammar: [g-made-madeni] }
+    next: y_book
+
+  y_book:
+    type: line
+    speaker: yamaguchi
+    text: そうそう、おすすめの本もあるのよ。『川沿いの町で』っていう短編集。一つの話が短いから、寝る前に少しずつ読めるの。
+    source: authored
+    hints:
+      ja: 山口さんが、いい本を教えてくれました。短い話がいくつも入った本です。寝る前に読めます。
+      note: 「おすすめ」＝人にすすめる、いいもの。「短編集」＝短い話を集めた本。「〜っていう」＝〜という名前の。
+      en: Oh yes, I've got a book to recommend too. A short-story collection called "In the Riverside Town". Each story is short, so you can read a little before bed.
+    teach: { words: [おすすめ, 短編集] }
+    next: borrow
+
+  # Options 1–2 fine; option 3 is the slip (its en is literal) → y_slip → borrow_again (the other two).
+  borrow:
+    type: choice
+    text: 本を最後まで読んだのは、いつだったろう。
+    source: authored
+    hints:
+      ja: 山口さんのおすすめの本に、返事をしましょう。図書館で働く人にも、決まりがあります。
+      note: 「最後まで」＝終わりまで全部。「〜だったろう」＝思い出そうとする言い方。
+      en: When did I last read a book all the way through?
+    options:
+      - { text: 読んでみたいです。図書館のどこにありますか？, en: "I'd like to read it. Where is it in the library?", next: y_where }
+      - { text: 寝る前に読めるの、いいですね。借りてみます。, en: "Something to read before bed sounds nice. I'll borrow it.", next: y_where }
+      - text: 人気の本なら、山口さん、先に取っておいてもらえませんか？
+        en: If it's popular, could you put it aside for me first?
+        next: y_slip
+        etiquette:
+          ja: 知り合いが図書館や店で働いていても、人気の物を自分のために取っておいてほしいと頼むと、相手を困らせてしまいます。ほかの人と同じように、順番に予約するのが自然です。
+          en: Even if someone you know works at the library or a shop, asking them to keep a popular item aside for you puts them in an awkward spot. People usually book in turn like everyone else.
+
+  y_slip:
+    type: line
+    speaker: yamaguchi
+    text: あら、それはできないのよ。職員でも、予約の順番は守らなくちゃ。でも大丈夫、ネットで予約すれば、だれでもすぐできるから。
+    source: authored
+    hints:
+      ja: 図書館で働く人でも、ほかの人より先に本を取っておくことはできません。インターネットで、だれでも予約できます。
+      note: 「職員」＝役所や図書館などで働く人。「順番を守る」＝決まった順に従う。「予約」＝前もって、使う約束をすること。
+      en: Oh, I can't do that. Even staff have to keep to the order of reservations. But don't worry, anyone can reserve online straight away.
+    teach: { words: [職員, 順番, 守る, 予約] }
+    next: borrow_again
+
+  borrow_again:
+    type: choice
+    text: そうか。山口さんを困らせてしまった。
+    source: authored
+    hints:
+      ja: さっきの頼みは、よくなかったです。ほかの返事をしましょう。
+      note: 「困らせる」＝相手が困るようにしてしまう。
+      en: Oh. I've put 山口さん on the spot.
+    options:
+      - { text: すみません、そうですよね。図書館のどこにありますか？, en: "Sorry, of course. Where is it in the library?", next: y_where }
+      - { text: すみません。自分で予約して、借りてみます。, en: "Sorry. I'll reserve it myself and borrow it.", next: y_where }
+
+  y_where:
+    type: line
+    speaker: yamaguchi
+    text: 二階の、窓の近くの棚よ。月曜と水曜と金曜の午前中なら、私もカウンターにいるわ。……そういえば、図書館のカード、もう持ってた？
+    source: authored
+    hints:
+      ja: 本は二階の窓の近くにあります。山口さんは、月水金の午前中、受付にいます。図書館で本を借りるためのカードについて聞いています。
+      note: 「午前中」＝朝から昼の十二時まで。「カウンター」＝受付の台。「そういえば」＝話の途中で、思い出した時の言葉。
+      en: Upstairs, on the shelves near the window. Mornings on Mondays, Wednesdays and Fridays, I'm at the counter too. ...By the way, did you have a library card already?
+    teach: { words: [午前中, カウンター] }
+    next: card
+
+  # Both fine (not tracked; day 114 left it open).
+  card:
+    type: choice
+    text: 図書館のカード……。
+    source: authored
+    hints:
+      ja: 図書館のカードを持っているか、答えましょう。どちらを選んでもいいです。
+      note: 「カード」＝ここでは、図書館で本を借りるためのカード。
+      en: A library card...
+    options:
+      - { text: 実は、まだ作っていなくて。, en: "Actually, I still haven't got one.", next: y_card_no }
+      - { text: はい、持っています。ずっと使っていないんですけど。, en: "Yes, I have one. I just haven't used it in ages.", next: y_card_yes }
+
+  y_card_no:
+    type: line
+    speaker: yamaguchi
+    text: じゃあ、カウンターで作れるわよ。住所がわかる身分証を持ってきてね。五分ぐらいでできるから。
+    source: authored
+    hints:
+      ja: 受付でカードが作れます。住所が書いてあるカードなどを持っていきます。五分ぐらいです。
+      note: 「身分証」＝自分がだれか、どこに住んでいるかを見せるカード。
+      en: Then you can make one at the counter. Bring some ID with your address on it. It only takes about five minutes.
+    teach: { words: [身分証] }
+    next: y_bye
+
+  y_card_yes:
+    type: line
+    speaker: yamaguchi
+    text: じゃあ、ちょうどいいわね。今週なら十五冊まで借りられるから、何冊でもどうぞ。
+    source: authored
+    hints:
+      ja: カードがあるなら、すぐ借りられます。今週は、十五冊まで借りることができます。
+      note: 「何冊でも」＝いくつでも（本の数）。「〜まで」＝そこが一番多い数。
+      en: Then that's perfect. This week you can borrow up to fifteen, so take as many as you like.
+    next: y_bye
+
+  y_bye:
+    type: line
+    speaker: yamaguchi
+    text: 引き止めちゃって、ごめんなさいね。お仕事、お疲れさま。土曜日、もし時間があったら、のぞいてみてね。
+    source: authored
+    hints:
+      ja: 長く話してしまったことを、あやまっています。土曜日、時間があれば、図書館に来てください。
+      note: 「引き止める」＝帰ろうとする人を、止める。「のぞく」＝ちょっと見に行く。
+      en: Sorry for keeping you. You must be tired after work. If you have time on Saturday, do drop in.
+    teach: { words: [引き止める, のぞく] }
+    next: close
+
+  close:
+    type: line
+    text: 部屋に戻って、チラシを冷蔵庫に貼った。土曜日の昼は、藤井さんと商店街だ。帰りに、図書館にも寄れるかもしれない。
+    source: authored
+    hints:
+      ja: 部屋で、お知らせの紙を冷蔵庫に貼りました。土曜日は藤井さんと出かけます。そのあと、図書館にも行けるかもしれません。
+      note: 「寄る」＝どこかへ行く途中で、ほかの所にも行く。「〜かもしれない」＝そうなる可能性がある。
+      en: Back in my room, I stuck the flyer on the fridge. Saturday lunchtime I'm going round the shopping street with 藤井さん. I might be able to drop into the library on the way back.
+    teach: { words: [冷蔵庫] }
+    next: done
+
+  done:
+    type: end

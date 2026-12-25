@@ -1,0 +1,327 @@
+# Day 143, 夕方 at the office (Wednesday 21 April 2027; all profiles; story ruling 4; C T). After work, in the small
+#   会議室 on the third floor: the first meeting of 鈴木さん's study group for his June cloud exam. 高橋さん helps
+#   (canon day 124: he will help him study); the player came at 鈴木さん's request with the snacks she bought yesterday
+#   (day142-konbini); 藤井さん asks to join. 鈴木さん's plan (週に二回, 月曜と水曜の六時から), his worry (どうすれば
+#   覚えられるか), 高橋さん's advice (一日に十問; 毎朝三十分やれば), 藤井さん's basic question, and one practice
+#   question (typed: バックアップ).
+# Canon before today: day 117 (the cloud exam in June, 受験料 paid by the company, he studies thirty minutes on the
+#   train every morning), day 120 (申請書 handed in), day 124 (高橋さん will help him), day 129 (部長: teaching is the
+#   best way to learn; 鈴木さん explains things to 藤井さん), day 137 (three hours a day at GW), day 1–14 (backups on two
+#   servers at 三時), news 143 (morning rain, clear later).
+# Flow: open → s_thanks → t_hi → role (choice, both fine) → s_role → f_join → s_plan (週に二回) → s_worry (どうすれば)
+#   → advice (choice, both fine) → t_advice (一日に十問; やれば) → f_q → answer_f (choice; etiquette: そんなことも
+#   知らないんですか → f_slip → answer_again) → s_explain (買わないで: review) → t_ok (説明できれば) → quiz (typed:
+#   バックアップ; branch: 冗長化／レプリケーション → quiz_alt) → t_right → s_note → close (週に二回) → done.
+# Grammar:
+#   g-ba (target): s_worry (どうすれば覚えられるか), t_advice (毎朝の電車で三十分やれば), t_ok (説明できれば) — every path.
+#   g-kikan-ni-kaisuu (review, also day143-bike-commute): s_plan (週に二回), t_advice (一日に十問), close.
+#   g-te-naide (review): s_explain (自分でサーバーを買わないで、…借りて使う).
+# Speech: 高橋さん polite with light Kansai (ほな, ええ, そやね, ほんまに, 〜はる); 鈴木さん and 藤井さん polite; the
+#   player polite to all three (no first person in her lines).
+# Etiquette point (hedged): when a new colleague asks a basic question, reacting with surprise (そんなことも知らないの)
+#   makes them afraid to ask again; at a study group especially, people welcome questions.
+# validate warnings kept: せる (kuromoji splits 聞かせていただけ／説明させて; not taught), 思い出せる (hints only).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 143 study group").
+id: day143-study-group
+title: 夕方・鈴木さんの勉強会
+review: ai-checked
+start: open
+readings:
+  六時: ろくじ
+  七時: しちじ
+  三時: さんじ
+  会議室: かいぎしつ
+  勉強会: べんきょうかい
+  三十分: さんじゅっぷん
+  十分: じゅうぶん
+  冗長化: じょうちょうか
+  問題集: もんだいしゅう
+  ほんま: ほんま
+senses:
+  解く: { id: 1198890, sense: 3 }     # 問題を解く: "to solve"
+  バックアップ: { id: 1098770, sense: 3 }   # data backup
+  合う: { id: 1284430, sense: 2 }     # 合ってますか: "to be correct"
+nodes:
+  open:
+    type: line
+    text: 夕方六時。仕事のあと、三階の小さい会議室。今日から、鈴木さんの勉強会が始まる。机の上には、昨日コンビニで買ったお菓子を並べた。
+    source: authored
+    hints:
+      ja: 仕事が終わったあとです。会社の小さい部屋で、鈴木さんが勉強の集まりを始めます。お菓子を机に出しました。
+      note: 「勉強会」＝何人かで集まって、一緒に勉強する会。「並べる」＝いくつかを、横に順に置く。
+      en: Six in the evening, after work, in the small meeting room on the third floor. 鈴木さん's study group starts today. I set out the snacks I bought at the konbini yesterday on the table.
+    teach: { words: [会議室, 勉強会, 並べる] }
+    next: s_thanks
+
+  s_thanks:
+    type: line
+    speaker: suzuki
+    text: '{player}さん、来てくださって、ありがとうございます。お菓子まで、すみません。'
+    source: authored
+    hints:
+      ja: 鈴木さんは、来てくれたことと、お菓子のお礼を言っています。
+      note: 「来てくださって」＝来てくれて（ていねいな言い方）。「〜まで」＝そのうえ〜も。
+      en: Thanks so much for coming. And for the snacks, too.
+    next: t_hi
+
+  t_hi:
+    type: line
+    speaker: takahashi
+    text: ほな、始めましょか。六月の試験まで、あと二か月ですね。{player}さんは、今日はどうして来はったんですか？
+    source: authored
+    hints:
+      ja: 高橋さんが、始めようと言いました。試験まで二か月です。あなたが来た理由を聞いています。
+      note: 「ほな」＝「では」（関西の言い方）。「来はった」＝「来られた」（関西の、軽い尊敬の言い方）。「試験」＝テスト。
+      en: Right, shall we start? Two months to go until the exam in June. What brings you here today?
+    teach: { words: [試験] }
+    next: role
+
+  # Both fine (not tracked).
+  role:
+    type: choice
+    text: 高橋さんに、何と答えよう。
+    source: authored
+    hints:
+      ja: 勉強会に来た理由を答えましょう。どちらを選んでもいいです。
+      note: 「手伝い」＝人の仕事などを、一緒にすること。
+      en: How shall I answer 高橋さん?
+    options:
+      - text: クラウドのこと、ちゃんと勉強したいと思っていたんです。
+        en: I've been meaning to study cloud stuff properly.
+        next: s_role
+      - text: 鈴木さんのお手伝いが、少しでもできればと思って。
+        en: I thought I might be of some help to 鈴木さん.
+        next: s_role
+
+  s_role:
+    type: line
+    speaker: suzuki
+    text: 助かります。一人だと、どうしても途中でやめてしまいそうで。
+    source: authored
+    hints:
+      ja: 鈴木さんは、安心しています。一人で勉強すると、続かないかもしれません。
+      note: 「助かる」＝だれかが手伝ってくれて、楽になる。「どうしても」＝どうやっても。「〜てしまいそう」＝そうなってしまうかもしれない。
+      en: That really helps. On my own, I'd probably end up giving up halfway.
+    teach: { words: [助かる] }
+    next: f_join
+
+  f_join:
+    type: line
+    speaker: fujii
+    text: あの……失礼します。勉強会、私も後ろで聞かせていただけませんか。クラウドのこと、全然わからなくて。
+    source: authored
+    hints:
+      ja: 藤井さんが、部屋に入ってきました。一緒に聞きたいそうです。クラウドのことを知らないので、勉強したいです。
+      note: 「聞かせていただけませんか」＝聞いてもいいですか（とてもていねいな頼み方）。「全然〜ない」＝少しも〜ない。
+      en: Um... excuse me. Could I listen in at the back? I don't know anything about the cloud.
+    next: s_plan
+
+  s_plan:
+    type: line
+    speaker: suzuki
+    text: もちろんです。どうぞ、座ってください。……試験までは、週に二回、月曜と水曜の六時から、ここで勉強会をしようと思っています。
+    source: authored
+    hints:
+      ja: 鈴木さんは、藤井さんにどうぞと言いました。月曜日と水曜日の夕方六時から、一週間に二回、勉強会をします。
+      note: 「週に二回」＝一週間の間に二回（期間＋に＋回数）。「〜ようと思っている」＝そうするつもりだ。
+      en: Of course. Please, have a seat. ...Until the exam, I'm thinking of holding the study group here twice a week, Mondays and Wednesdays from six.
+    teach: { grammar: [g-kikan-ni-kaisuu] }
+    next: s_worry
+
+  s_worry:
+    type: line
+    speaker: suzuki
+    text: でも、問題集を開くと、知らない言葉ばかりで……。どうすれば覚えられるか、わからないんです。
+    source: authored
+    hints:
+      ja: 練習の本を見ると、知らない言葉がたくさんあります。どうやったら覚えられるか、鈴木さんは困っています。
+      note: 「どうすれば〜か」＝どんな方法なら〜か（〜ば＝条件）。「問題集」＝練習問題を集めた本。「〜ばかり」＝〜だけ、たくさん。
+      en: But when I open the workbook, it's all words I don't know... I don't know how I'm supposed to remember them.
+    teach: { words: [問題集, 覚える], grammar: [g-ba] }
+    next: advice
+
+  # Both fine (not tracked).
+  advice:
+    type: choice
+    text: 新人のころの自分も、同じだった。何と言おう。
+    source: authored
+    hints:
+      ja: 鈴木さんに、覚え方のアドバイスをしましょう。どちらを選んでもいいです。
+      note: 「新人」＝入ったばかりの人。「アドバイス」＝役に立つ考えを教えること。
+      en: I was the same when I was new. What shall I say?
+    options:
+      - text: 覚えた言葉を、だれかに説明してみたらどうですか。
+        en: How about trying to explain the words you've learnt to someone?
+        next: t_advice
+      - text: 毎日少しずつ、問題を解いてみたらどうですか。
+        en: How about working through a few questions every day?
+        next: t_advice
+
+  t_advice:
+    type: line
+    speaker: takahashi
+    text: そやね、それもええと思います。あとは、一日に十問ずつ、問題を解くこと。毎朝の電車で三十分やれば、六月の試験には、十分に間に合いますよ。
+    source: authored
+    hints:
+      ja: 高橋さんは、いい考えだと言いました。一日に十の問題をします。毎朝、電車の中で三十分勉強すると、六月の試験に遅れません。
+      note: 「一日に十問」＝一日の間に十の問題（期間＋に＋回数・数）。「やれば」＝やると（〜ば＝条件）。「十分」＝足りている。「解く」＝問題の答えを出す。
+      en: Yeah, that's a good idea too. And then, ten questions a day. If you do thirty minutes on the train every morning, you'll be well in time for June.
+    teach: { words: [解く, 十分, 間に合う], grammar: [g-ba, g-kikan-ni-kaisuu] }
+    next: f_q
+
+  f_q:
+    type: line
+    speaker: fujii
+    text: あの……すみません。クラウドって、そもそも何ですか。自分のパソコンじゃない所にある、ということは、わかるんですけど。
+    source: authored
+    hints:
+      ja: 藤井さんは、クラウドが何か、はじめから聞いています。自分のパソコンの外にある、ということだけ知っています。
+      note: 「そもそも」＝いちばん初めの、もとのところから。「〜ということは」＝〜という話は。
+      en: Um... sorry. What actually is the cloud? I understand it's somewhere other than your own computer, but...
+    teach: { words: [そもそも] }
+    next: answer_f
+
+  # Options 1–2 fine; option 3 is the slip (its en is literal) → f_slip → answer_again (the other two).
+  answer_f:
+    type: choice
+    text: 藤井さんは、少し赤くなっている。
+    source: authored
+    hints:
+      ja: 藤井さんの質問に、どう答えるか選びましょう。新しい人が、また質問できるようにしましょう。
+      note: 「赤くなる」＝はずかしくて、顔が赤くなる。
+      en: 藤井さん has gone a little red.
+    options:
+      - text: いい質問ですね。鈴木さん、説明してみますか？
+        en: Good question. 鈴木さん, do you want to try explaining?
+        next: s_explain
+      - text: 実は、きちんと説明するのは難しいんですよね。鈴木さん、お願いできますか？
+        en: Actually it's hard to explain properly. 鈴木さん, could you?
+        next: s_explain
+      - text: えっ、そんなことも知らないんですか？
+        en: What, you don't even know that?
+        next: f_slip
+        etiquette:
+          ja: 新しい人が基本的な質問をした時に、「そんなことも知らないの」とおどろくと、相手は次から質問しにくくなります。勉強会では特に、質問は歓迎されることが多いです。
+          en: When a newcomer asks a basic question, sounding surprised that they don't know makes them reluctant to ask next time. At a study group especially, questions are usually welcome.
+
+  f_slip:
+    type: line
+    speaker: takahashi
+    text: まあまあ。知らんことを聞くための勉強会ですから。藤井さん、ええ質問ですよ。ほな、鈴木さん、説明してみて。
+    source: authored
+    hints:
+      ja: 高橋さんは、知らないことを聞いてもいい、と言いました。藤井さんの質問はいい質問です。鈴木さんに説明させます。
+      note: 「知らん」＝知らない（関西の言い方）。「まあまあ」＝人を落ち着かせる言い方。「質問」＝わからないことを聞くこと。
+      en: Now, now. This study group is for asking what we don't know. That's a good question, 藤井さん. Right, 鈴木さん, you explain.
+    teach: { words: [質問] }
+    next: answer_again
+
+  answer_again:
+    type: choice
+    text: 言い方が、きつかった。藤井さんに、ちゃんと答えよう。
+    source: authored
+    hints:
+      ja: さっきの言い方は、よくなかったです。藤井さんに、やさしく言い直しましょう。
+      note: 「きつい」＝やさしくない、強い。「言い直す」＝もう一度、違う言い方で言う。
+      en: That came out harsh. I'll answer 藤井さん properly.
+    options:
+      - text: ごめんなさい、いい質問です。鈴木さん、説明してみますか？
+        en: Sorry, it's a good question. 鈴木さん, do you want to try explaining?
+        next: s_explain
+      - text: ごめんなさい。実は、きちんと説明するのは難しいんですよね。鈴木さん、お願いできますか？
+        en: Sorry. Actually it's hard to explain properly. 鈴木さん, could you?
+        next: s_explain
+
+  s_explain:
+    type: line
+    speaker: suzuki
+    text: えっと……会社が、自分でサーバーを買わないで、インターネットの向こうにあるサーバーを借りて使うこと、です。……合ってますか？
+    source: authored
+    hints:
+      ja: 鈴木さんの説明です。自分の会社のサーバーを買うかわりに、ネットの先の会社のサーバーを借ります。
+      note: 「買わないで、借りて使う」＝買うかわりに、借りる（Vないで）。「借りる」＝人の物を、少しの間使う。「合う」＝正しい。
+      en: Um... it's when a company doesn't buy its own servers but rents servers somewhere out on the internet and uses those. ...Is that right?
+    teach: { words: [借りる, 合う], grammar: [g-te-naide] }
+    next: t_ok
+
+  t_ok:
+    type: line
+    speaker: takahashi
+    text: 合ってます、合ってます。人に説明できれば、ほんまにわかってる、いうことです。
+    source: authored
+    hints:
+      ja: 鈴木さんの説明は正しいです。ほかの人に説明できるなら、本当にわかっています。
+      note: 「説明できれば」＝説明できるなら（〜ば＝条件）。「ほんまに」＝本当に（関西の言い方）。「〜いうこと」＝「〜ということ」の話し言葉。
+      en: That's right, that's right. If you can explain it to someone else, it means you really understand it.
+    teach: { words: [説明], grammar: [g-ba] }
+    next: quiz
+
+  # Typed: バックアップ. 冗長化／レプリケーション are also defensible → branch quiz_alt, then the same answer.
+  quiz:
+    type: input
+    speaker: takahashi
+    text: ほな、練習問題を一問。「サーバーが壊れても、データがなくならないように、別の場所にコピーを取っておくこと。」これを、何と言いますか？
+    source: authored
+    hints:
+      ja: データのコピーを、ほかの所に作っておくことです。会社でも、毎晩三時にしています。カタカナの言葉です。
+      note: 「壊れる」＝使えなくなる。「なくなる」＝消える。「コピーを取る」＝同じものを作っておく。
+      en: Right, one practice question. "Making a copy of your data somewhere else so it isn't lost even if a server breaks." What do you call that?
+    accept:
+      - prefix: ['', はい、, えっと、, 答えは]
+        core: [バックアップ, バックアップです, バックアップだと思います, バックアップですか, バックアップを取ること, バックアップを取ることです, バックアップを取っておくこと, バックアップを取っておくことです, バックアップと言います, バックアップじゃないですか, バックアップでしょうか, バックアップですよね]
+    next: t_right
+    branches:
+      - accept:
+          - prefix: ['', はい、, 答えは]
+            core: [冗長化, 冗長化です, レプリケーション, レプリケーションです]
+        next: quiz_alt
+
+  quiz_alt:
+    type: line
+    speaker: takahashi
+    text: おっ、よう知ってはりますね。それも近いです。でも、試験の答えは、もっと簡単な言葉です。……バックアップ。
+    source: authored
+    hints:
+      ja: 高橋さんは、その言葉もよく知っていると、ほめました。でも、答えは「バックアップ」です。
+      note: 「よう知ってはる」＝よく知っていらっしゃる（関西の言い方）。「近い」＝ほとんど同じ。
+      en: Oh, you know your stuff. That's close too. But the exam's answer is a simpler word... backup.
+    next: t_right
+
+  t_right:
+    type: line
+    speaker: takahashi
+    text: 正解。うちの会社も、毎晩三時に、二台のサーバーにバックアップを取ってますね。一台が止まっても、大丈夫なように。
+    source: authored
+    hints:
+      ja: 答えは正しいです。この会社も、毎晩三時に、二つのサーバーにデータのコピーを作っています。
+      note: 「正解」＝正しい答え。「二台」＝機械を数える言い方で、二つ。「〜ように」＝そうなることをめざして。
+      en: Correct. Our company backs up to two servers every night at three, too. So that it's fine even if one goes down.
+    teach: { words: [正解, バックアップ] }
+    next: s_note
+
+  s_note:
+    type: line
+    speaker: suzuki
+    text: 毎日見ているのに、試験の言葉だと、すぐ出てこないんですね。……ノートに書いておきます。「一日に十問。人に説明できるまで、やる」。
+    source: authored
+    hints:
+      ja: 毎日の仕事で知っていることでも、試験の言葉にすると、すぐに思い出せません。鈴木さんは、ノートにメモしました。
+      note: 「〜のに」＝〜けれど、思っていたことと違う。「出てこない」＝思い出せない。「〜ておく」＝あとのために、今する。
+      en: I see it every day, but as an exam word it doesn't come to me straight away. ...I'll write it in my notebook. "Ten questions a day. Keep going until I can explain it to someone."
+    teach: { words: [ノート] }
+    next: close
+
+  close:
+    type: line
+    text: 七時、勉強会が終わった。窓の外は、朝の雨がうそみたいに晴れている。週に二回、月曜と水曜。次の月曜日も、来よう。
+    source: authored
+    hints:
+      ja: 七時に終わりました。朝は雨でしたが、今は晴れています。勉強会は一週間に二回です。次の月曜日も行くつもりです。
+      note: 「うそみたいに」＝本当とは思えないほど。「晴れる」＝雨や雲がなくなって、空がきれいになる。
+      en: At seven the study group finished. Outside the window it's clear, as if the morning's rain had never happened. Twice a week, Mondays and Wednesdays. I'll come next Monday too.
+    teach: { words: [晴れる], grammar: [g-kikan-ni-kaisuu] }
+    next: done
+
+  done:
+    type: end
