@@ -1,0 +1,400 @@
+# Day 148, 昼 at the office (Monday 26 April 2027; all profiles; story ruling 2; D C). The player, 藤井さん and 高橋さん
+#   at the whiteboard in the small 会議室 on the third floor design the キャンセル待ち (waiting list) for 大川商事's
+#   showroom bookings: who gets a freed slot (先着順, one at a time), how long the first person has to answer before
+#   the mail goes to the next (二時間), and what happens if nobody answers (the slot goes back to the normal free slots
+#   and reception gets a notice). 藤井さん's two bugs from day 144 are fixed.
+# Canon before today: day 141 (the order; 高橋さん built one at the 大阪支社, the order of the people waiting is the
+#   tricky part), day 142 (the showroom meeting tomorrow, Tue 27 Apr, 二時), day 144 (藤井さん's review: the mail to
+#   people who withdrew; the empty list; both fixed with two tests), day 136 / 141 (web changes and cancellations until
+#   午後五時 the day before; bookings every 三十分).
+# Flow: open → f_bugs → p_bugs (plain form) → t_order → t_story (枠を取られた: target) → f_story (席を取られた: target)
+#   → ask (choice; etiquette: plain form to the senior 高橋さん → ask_slip → ask_again) → t_fix → board1 (document,
+#   plain form) → p_write (plain form) → f_q → think (すぐ読むとは限らない: target) → t_time → pick_time (choice: 二時間
+#   → t_two | 三十分 → t_short | 一日 → t_long; all settle on 二時間) → board2 → f_nobody → p_nobody (choice, both fine)
+#   → t_both → board3 → t_phone (みんなメールを使うとは限りません: target) → p_tomorrow (plain form) → close → done.
+# Grammar (all three day-148 targets, every path, no variants):
+#   g-futsuukei: p_bugs (よかった。テストも全部通ったね), board1 / board2 / board3 (the plain-form notes on the board),
+#     p_write (先着順で決まり。書いておくね), p_tomorrow (明日、…聞いてみよう). The player talks plain to her junior
+#     藤井さん; the slip is talking plain to the senior 高橋さん (the note's own scope: です・ます with superiors).
+#   g-ukemi-mochinushi: t_story (お客様が、あとから申し込んだ人に、枠を取られた), f_story (あとから来た人に、席を取られた).
+#   g-to-wa-kagiranai: think (メールをすぐ読むとは限らない), t_phone (みんながメールを使うとは限りません), t_short
+#     (三十分でメールを見るとは限りません; one path only, extra).
+# Speech: 藤井さん polite and shy; 高橋さん polite with light Kansai (ほな, ええ, ですわ, はる, しましょ, やと); the player
+#   plain to 藤井さん (quoted in narration, no first person), polite to 高橋さん.
+# Etiquette point (hedged): plain form is for family, friends and juniors; to a senior colleague in a meeting people
+#   usually keep です・ます, even when the talk is relaxed.
+# validate warnings kept: 枠 (pinned to an authored gloss: JMdict's senses are frame / broadcast slot, so the token is
+#   reported as not in the dictionary), 消せる (hint only), 一人目 (kuromoji compound, not taught), the board's numbers.
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 148 waitlist design").
+id: day148-waitlist-design
+title: 昼・キャンセル待ちの順番
+review: ai-checked
+start: open
+readings:
+  三階: さんがい
+  一度に: いちどに
+  一番目: いちばんめ
+  二人目: ふたりめ
+  一人目: ひとりめ
+  一人ずつ: ひとりずつ
+  先着順: せんちゃくじゅん
+  一日中: いちにちじゅう
+  仕事中: しごとちゅう
+  空き枠: あきわく
+  二時: にじ
+  三十分: さんじゅっぷん
+  ホワイトボード: ほわいとぼーど
+  気がつか: { reading: きがつか, base: 気がつく, baseReading: きがつく }
+senses:
+  枠: { gloss: "(booking) time slot" }
+  写す: { id: 1588320, sense: 1 }      # ノートに写す: "to copy"
+  戻す: { id: 1535850, sense: 1 }      # 空き枠に戻す: "to put back"
+  断る: { id: 1419570, sense: 1 }      # "to refuse, to turn down"
+  仕組み: { id: 1594180, sense: 1 }
+nodes:
+  open:
+    type: line
+    text: 月曜日、昼休みのあと。三階の小さい会議室で、藤井さんと高橋さんと、ホワイトボードの前に立った。今日は、キャンセル待ちの仕組みを決める。
+    source: authored
+    hints:
+      ja: 会社の会議室にいます。藤井さんと高橋さんと三人で、キャンセル待ちの機能が、どう動くかを決めます。
+      note: 「仕組み」＝どうやって動くか、その作り。「ホワイトボード」＝ペンで書いて、消せる白い板。
+      en: Monday, after the lunch break. In the small meeting room on the third floor, I stood at the whiteboard with 藤井さん and 高橋さん. Today we decide how the waiting list will work.
+    teach: { words: [仕組み, ホワイトボード] }
+    next: f_bugs
+
+  f_bugs:
+    type: line
+    speaker: fujii
+    text: 先週見つけたバグは、二つとも直りました。取り消した方にはメールが行きませんし、リストが空でも、エラーは出ません。
+    source: authored
+    hints:
+      ja: 先週の二つの問題は、もう直っています。待つのをやめた人にメールは行きません。リストに誰もいなくても、大丈夫です。
+      note: 「バグ」＝プログラムのまちがい。「二つとも」＝二つ全部。「取り消す」＝一度決めたことを、なかったことにする。
+      en: Both of the bugs I found last week are fixed. No mail goes to people who took themselves off the list, and there's no error when the list is empty.
+    teach: { words: [バグ] }
+    next: p_bugs
+
+  p_bugs:
+    type: line
+    text: 「よかった。テストも全部通ったね」と言うと、藤井さんは、少しうれしそうにうなずいた。
+    source: authored
+    hints:
+      ja: 「よかったです。テストも全部うまくいきましたね」と同じ意味を、後輩に、くだけた形で言いました。
+      note: 「よかった」「通った」＝普通形（「です・ます」をつけない形）。後輩や友だちには、普通形で話すことが多い。「通る」＝テストが成功する。
+      en: "\"Great. All the tests passed too,\" I said, and 藤井さん nodded, looking a little pleased."
+    teach: { grammar: [g-futsuukei] }
+    next: t_order
+
+  t_order:
+    type: line
+    speaker: takahashi
+    text: ほな、まず順番からですね。枠が一つ空いたら、誰にメールを送るか。ここが、いちばんややこしいんですわ。
+    source: authored
+    hints:
+      ja: 最初に、順番を決めましょう。予約の時間が一つ空いた時、誰に知らせるかです。ここがいちばん難しいです。
+      note: 「ほな」＝「では」（関西の言い方）。「枠」＝予約できる時間の一つ。「ややこしい」＝こみいっていて、わかりにくい。
+      en: Right, let's start with the order. When a slot frees up, who do we mail? That's the trickiest bit.
+    teach: { words: [順番, 枠] }
+    next: t_story
+
+  t_story:
+    type: line
+    speaker: takahashi
+    text: 大阪では、最初、待っている人全員に、一度にメールを送ったんです。そしたら、いちばん先に申し込んだお客様が、あとから申し込んだ人に、枠を取られたんです。えらい怒らはって。
+    source: authored
+    hints:
+      ja: 大阪の会社では、待っている人みんなに、同時にメールを送りました。すると、最初に申し込んだお客様より、あとの人が先に予約してしまいました。そのお客様は、とても怒りました。
+      note: 「（お客様は）あとから申し込んだ人に、枠を取られた」＝あとの人がお客様の枠を取って、お客様が困った（持ち主の受け身）。「一度に」＝全部同時に。「えらい」＝とても（関西の言い方）。「怒らはる」＝「怒られる」（関西の、軽い尊敬の言い方）。
+      en: In Osaka, at first, we sent the mail to everyone waiting all at once. Then the customer who'd signed up first had their slot taken by someone who signed up after them. They were furious.
+    teach: { words: [一度に, 申し込む, 怒る], grammar: [g-ukemi-mochinushi] }
+    next: f_story
+
+  f_story:
+    type: line
+    speaker: fujii
+    text: それは、怒りますよね……。私も、学生の時、食堂でずっと並んでいたのに、あとから来た人に、席を取られたことがあります。
+    source: authored
+    hints:
+      ja: 怒るのは、当然です。藤井さんも、学生の時に、先に並んでいたのに、あとの人に席を取られました。
+      note: 「あとから来た人に、席を取られた」＝あとの人が自分の席を取って、困った（持ち主の受け身）。「並ぶ」＝順番に、列になって待つ。
+      en: Anyone would be angry... When I was a student, I once queued for ages in the cafeteria and someone who came after me took my seat.
+    teach: { words: [並ぶ, 席], grammar: [g-ukemi-mochinushi] }
+    next: ask
+
+  # Options 1–2 fine; option 3 is the slip (plain form to the senior; its en is literal) → ask_slip → ask_again.
+  ask:
+    type: choice
+    text: 大阪では、そのあと、どう直したんだろう。高橋さんに聞こう。
+    source: authored
+    hints:
+      ja: 高橋さんに、大阪でどうやって直したか、聞きましょう。高橋さんは先輩です。
+      note: 「直す」＝悪いところを、よくする。会社の先輩には、ふつう「です・ます」で話す。
+      en: I wonder how they fixed it in Osaka after that. I'll ask 高橋さん.
+    options:
+      - text: 大阪では、そのあと、どうしたんですか？
+        en: What did you do after that in Osaka?
+        next: t_fix
+      - text: それで、どうやって直したんですか？
+        en: So how did you fix it?
+        next: t_fix
+      - text: 高橋さん、それで、どう直した？
+        en: 高橋さん, so how did you fix it?
+        next: ask_slip
+        etiquette:
+          ja: 普通形は、家族や友だち、後輩と話す時の形です。会社の先輩には、打ち合わせが和やかでも、「です・ます」で話すのがふつうです。
+          en: The plain form is for family, friends and juniors. With a senior colleague people usually keep です／ます, even when a meeting is relaxed.
+
+  ask_slip:
+    type: line
+    speaker: takahashi
+    text: はは、急に友だちみたいですね。……ええですよ、気にしてません。
+    source: authored
+    hints:
+      ja: 高橋さんは笑いました。友だちと話すような言い方だったからです。でも、怒っていません。
+      note: 「急に」＝とつぜん。「気にする」＝心配したり、いやだと思ったりする。
+      en: Ha, suddenly we're friends, are we? ...It's fine, I don't mind.
+    next: ask_again
+
+  ask_again:
+    type: choice
+    text: しまった。藤井さんには普通形でいいけれど、高橋さんは先輩だ。
+    source: authored
+    hints:
+      ja: 先輩には、「です・ます」で聞き直しましょう。
+      note: 「しまった」＝失敗した時に、思わず言う言葉。「先輩」＝自分より前から会社にいる人。
+      en: Oops. Plain form is fine with 藤井さん, but 高橋さん is my senior.
+    options:
+      - text: すみません。大阪では、そのあと、どうしたんですか？
+        en: Sorry. What did you do after that in Osaka?
+        next: t_fix
+      - text: 失礼しました。それで、どうやって直したんですか？
+        en: Excuse me. So how did you fix it?
+        next: t_fix
+
+  t_fix:
+    type: line
+    speaker: takahashi
+    text: 申し込んだ順に、一人ずつ送るようにしました。先着順です。一人目が断ったら、次は二人目に、です。
+    source: authored
+    hints:
+      ja: 申し込んだ順番に、一人にだけメールを送ります。最初の人がいらないと言ったら、二番目の人に送ります。
+      note: 「先着順」＝先に来た（申し込んだ）人から順番に。「一人ずつ」＝一回に一人。「断る」＝いらない、できないと言う。
+      en: We changed it to send to one person at a time, in the order they signed up. First come, first served. If the first one turns it down, it goes to the second.
+    teach: { words: [先着順, 一人ずつ, 断る] }
+    next: board1
+
+  board1:
+    type: line
+    style: document
+    text: 【キャンセル待ち】１．枠が空いたら、申し込んだ順に、一人ずつメールを送る（先着順）。
+    source: authored
+    hints:
+      ja: ホワイトボードのメモです。予約が空いたら、申し込んだ順番に、一人にメールを送ります。
+      note: 「送る」＝普通形。メモやボードには、「です・ます」をつけない普通形で書くことが多い。
+      en: "[Waiting list] (1) When a slot frees up, mail one person at a time, in sign-up order (first come, first served)."
+    teach: { grammar: [g-futsuukei] }
+    next: p_write
+
+  p_write:
+    type: line
+    text: 「じゃあ、ここは先着順で決まり。書いておくね」と言って、ボードに書いた。藤井さんが、それをノートに写している。
+    source: authored
+    hints:
+      ja: 「先着順にしましょう」と、後輩に、くだけた形で言いました。藤井さんは、ボードの字をノートに書いています。
+      note: 「決まり」「書いておくね」＝普通形（話す時は、名詞のあとの「だ」をよく取る）。「写す」＝見て、同じように書く。
+      en: "\"OK, first come, first served it is. I'll write it up,\" I said, and wrote it on the board. 藤井さん is copying it into her notebook."
+    teach: { words: [写す], grammar: [g-futsuukei] }
+    next: f_q
+
+  f_q:
+    type: line
+    speaker: fujii
+    text: あの……一番目の人が、メールにすぐ気がつかなかったら、どうなるんですか？ ずっと待つんでしょうか。
+    source: authored
+    hints:
+      ja: 最初の人が、メールが来たことを知らなかったら、どうしますか。ずっと待ちますか。
+      note: 「気がつく」＝知らなかったことを、知る。「一番目」＝最初。
+      en: Um... what happens if the first person doesn't notice the mail straight away? Do we just keep waiting?
+    teach: { words: [気がつく] }
+    next: think
+
+  think:
+    type: line
+    text: そうだ。一番目の人が、メールをすぐ読むとは限らない。仕事中かもしれないし、寝ているかもしれない。
+    source: authored
+    hints:
+      ja: 最初の人が、すぐにメールを読むかどうか、わかりません。仕事をしているか、寝ている時もあります。
+      note: 「すぐ読むとは限らない」＝すぐ読む時もあるが、いつもそうではない。「仕事中」＝仕事をしている間。
+      en: Right. The first person won't necessarily read the mail straight away. They might be at work, or asleep.
+    teach: { words: [仕事中], grammar: [g-to-wa-kagiranai] }
+    next: t_time
+
+  t_time:
+    type: line
+    speaker: takahashi
+    text: そこなんです。大阪では、待つ時間を決めていなかったので、枠が一日中、空いたままになったんです。何時間待つか、ここで決めましょ。
+    source: authored
+    hints:
+      ja: そこが大事です。前は、待つ時間がなかったので、予約の時間が一日ずっと使われませんでした。何時間待つか、今、決めましょう。
+      note: 「一日中」＝朝から夜まで、ずっと。「空いたまま」＝空いた状態で、変わらない。「決めましょ」＝「決めましょう」（話し言葉）。
+      en: That's the point. In Osaka we hadn't set a waiting time, so a slot stayed empty all day. Let's decide here how many hours to wait.
+    teach: { words: [一日中] }
+    next: pick_time
+
+  # All three are reasonable proposals; 高橋さん talks the short and long ones round to 二時間 (canon). No etiquette.
+  pick_time:
+    type: choice
+    text: 返事を待つ時間は、どのくらいがいいだろう。
+    source: authored
+    hints:
+      ja: 一番目の人の返事を、何時間待つか、高橋さんに言いましょう。
+      note: 「どのくらい」＝どれだけの長さ。「〜にしませんか」＝ていねいに、すすめる言い方。
+      en: How long should we wait for an answer?
+    options:
+      - text: 二時間にしませんか。
+        en: How about two hours?
+        next: t_two
+      - text: 三十分でどうですか。
+        en: How about thirty minutes?
+        next: t_short
+      - text: 一日待ちましょうか。
+        en: Shall we wait a day?
+        next: t_long
+
+  t_two:
+    type: line
+    speaker: takahashi
+    text: ええですね。二時間あったら、仕事中の人でも、休み時間にメールを見られますわ。
+    source: authored
+    hints:
+      ja: 二時間はいいと思います。仕事をしている人も、休む時間にメールを見ることができます。
+      note: 「ええ」＝「いい」（関西の言い方）。「見られる」＝見ることができる。
+      en: Good. With two hours, even people at work can look at the mail in a break.
+    next: board2
+
+  t_short:
+    type: line
+    speaker: takahashi
+    text: 三十分やと、会議中の人は間に合わへんかもしれません。みんなが三十分でメールを見るとは限りませんから。二時間ぐらいが、ちょうどええと思います。
+    source: authored
+    hints:
+      ja: 三十分は短いです。会議をしている人は、その間にメールを見られません。二時間ぐらいがいいです。
+      note: 「間に合わへん」＝「間に合わない」（関西の言い方）。「見るとは限りません」＝見る人もいるが、みんなではない。
+      en: With thirty minutes, people in meetings might not make it. Not everyone looks at their mail within thirty minutes. I think about two hours is just right.
+    teach: { words: [間に合う], grammar: [g-to-wa-kagiranai] }
+    next: board2
+
+  t_long:
+    type: line
+    speaker: takahashi
+    text: 一日やと、そのあいだ、枠が使えへんでしょう。次の日の予約やったら、もう間に合いません。二時間ぐらいにしましょか。
+    source: authored
+    hints:
+      ja: 一日は長すぎます。待っている間、その予約の時間をだれも使えません。二時間ぐらいがいいです。
+      note: 「使えへん」＝「使えない」（関西の言い方）。「間に合う」＝決まった時間までに、できる。
+      en: With a day, nobody can use the slot in the meantime. If the booking's for the next day, it'd be too late. Shall we say about two hours?
+    teach: { words: [間に合う] }
+    next: board2
+
+  board2:
+    type: line
+    style: document
+    text: ２．二時間、返事がなかったら、次の人に送る。
+    source: authored
+    hints:
+      ja: ボードの二つ目のメモです。二時間待って、返事がない時は、二番目の人にメールを送ります。
+      note: 「なかったら」「送る」＝普通形。メモは普通形で短く書く。
+      en: (2) No answer within two hours → send to the next person.
+    teach: { grammar: [g-futsuukei] }
+    next: f_nobody
+
+  f_nobody:
+    type: line
+    speaker: fujii
+    text: もし、最後の人まで、誰も返事をしなかったら……その枠は、どうなりますか？
+    source: authored
+    hints:
+      ja: リストの最後の人まで、だれも返事をしない時、その予約の時間はどうしますか。
+      note: 「最後」＝いちばん終わり。「誰も〜ない」＝一人も〜ない。
+      en: What if nobody answers, right down to the last person... what happens to the slot?
+    next: p_nobody
+
+  # Both fine (not tracked); 高橋さん combines them in t_both (canon).
+  p_nobody:
+    type: choice
+    text: 藤井さんに答えよう。
+    source: authored
+    hints:
+      ja: 誰も返事をしない時、どうするか、藤井さんに言いましょう。どちらを選んでもいいです。
+      note: 「戻す」＝元のところに返す。「知らせ」＝伝えること、お知らせ。
+      en: I'll answer 藤井さん.
+    options:
+      - text: その時は、ふつうの空き枠に戻そう。誰でも予約できるように。
+        en: Then we put it back as a normal free slot, so anyone can book it.
+        next: t_both
+      - text: その時は、受付に知らせが行くようにしよう。
+        en: Then we make sure reception gets a notice.
+        next: t_both
+
+  t_both:
+    type: line
+    speaker: takahashi
+    text: 両方しましょか。枠は、ふつうの空き枠に戻して、受付にも知らせる。それで、受付の方も安心ですわ。
+    source: authored
+    hints:
+      ja: 二つともしましょう。予約の時間をみんなが使えるようにして、受付にも伝えます。
+      note: 「両方」＝二つとも。「戻す」＝元のところに返す。「知らせる」＝ほかの人に伝える。
+      en: Let's do both. Put the slot back as a normal free slot, and let reception know. That way reception won't worry either.
+    teach: { words: [両方, 戻す, 知らせる] }
+    next: board3
+
+  board3:
+    type: line
+    style: document
+    text: ３．最後の人まで返事がなかったら、ふつうの空き枠に戻す。受付にも知らせる。
+    source: authored
+    hints:
+      ja: 三つ目のメモです。だれも返事をしない時は、その時間を、みんなが予約できるようにします。受付にも伝えます。
+      note: 「戻す」「知らせる」＝普通形。「空き枠」＝空いている予約の時間。
+      en: (3) No answer down to the last person → back to a normal free slot. Notify reception too.
+    teach: { grammar: [g-futsuukei] }
+    next: t_phone
+
+  t_phone:
+    type: line
+    speaker: takahashi
+    text: ただ、受付には、電話で待っているお客様もいるかもしれません。待っている人が、みんなメールを使うとは限りませんからね。
+    source: authored
+    hints:
+      ja: でも、電話で待っているお客様もいるかもしれません。メールを使わない人もいます。
+      note: 「みんなメールを使うとは限りません」＝メールを使う人が多いが、全員ではない。「ただ」＝でも、一つ気をつけることがある。
+      en: Mind you, reception may have customers waiting by phone. Not everyone on the list necessarily uses mail.
+    teach: { grammar: [g-to-wa-kagiranai] }
+    next: p_tomorrow
+
+  p_tomorrow:
+    type: line
+    text: 「それは、明日、松田さんと受付の方に聞いてみよう」と言うと、藤井さんは「はい！」と、ノートに大きく書いた。明日の二時は、大川商事のショールームだ。
+    source: authored
+    hints:
+      ja: 明日、取引先のショールームで聞くことにしました。後輩に、くだけた形で言いました。
+      note: 「聞いてみよう」＝普通形（「聞いてみましょう」のくだけた形）。「ショールーム」＝商品を見せる部屋や店。
+      en: "\"Let's ask 松田さん and the reception staff about that tomorrow,\" I said, and 藤井さん wrote it big in her notebook: \"Yes!\" Tomorrow at two, it's 大川商事's showroom."
+    teach: { words: [ショールーム], grammar: [g-futsuukei] }
+    next: close
+
+  close:
+    type: line
+    text: 会議室を出る前に、ホワイトボードをスマホで撮った。消すのは、写真を確かめてからだ。
+    source: authored
+    hints:
+      ja: ホワイトボードの写真を撮りました。写真がちゃんと撮れたか見てから、ボードの字を消します。
+      note: 「撮る」＝写真をとる。「消す」＝書いた字を、なくす。「確かめる」＝本当にそうか、見て調べる。
+      en: Before leaving the meeting room, I took a photo of the whiteboard with my phone. I'll wipe it only after I've checked the photo.
+    teach: { words: [撮る, 消す] }
+    next: done
+
+  done:
+    type: end

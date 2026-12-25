@@ -1,0 +1,381 @@
+# Day 154, 夕方 at the 実家 (Sunday 2 May 2027; no-walk slot `away: jikka`; all profiles; story ruling 8; C). Back from
+#   陽太くん's match; 母 asks the player to take tea out to the 縁側 at sunset (the river past the house, canon day 98).
+#   f-m: 父 and ハルト are talking quietly; she waits for a pause (barging in is the slip) and hears the end: 父 says she
+#   has always decided everything by herself; ハルト says she talks things over with him when it counts, and he wants to
+#   do the same; 父, in his polite way: また、いつでも来てください. Other profiles: 父 alone; he thinks aloud about the
+#   company asking him to stay on after 定年 (five years from now); jumping straight to "just quit" is the slip; then he
+#   asks about her new bicycle and the eye re-test (canon days 134–135, 143). Everyone: the sun goes down behind the
+#   hills across the river; tomorrow (Mon 3 May) is the last day, the 十九時 train, leaving home at 六時 (canon day 153).
+# Canon before today: day 76 (f-m: ハルト's 親父 is a quiet man too), day 98 (the 縁側, the river, the new houses across it),
+#   day 134 (her left eye C, the re-test in about six months), day 135 / 143 (the 水色 bicycle; rain riding),
+#   day153-jikka-evening (父 at the 印刷会社 thirty years; leaving at 六時 on Monday), day154-match (this morning).
+# New canon: 父's company has asked him to stay on after 定年 (in five years; he hasn't decided; 急がなくてもいい); f-m: 父
+#   told ハルト she has decided everything by herself since she was small (also when she left for the town); ハルト: she
+#   does talk things over with him when it counts, and he wants to be the same; 父: また、いつでも来てください。今度は、
+#   もっとゆっくり.
+# Flow: tea_ask (f-m variant) → engawa (choice; base → b_sit; f-m variant: etiquette, barging in → h_slip → h_again) →
+#   [f-m: h_listen → h_haruto → h_kind → h_join] | [base: b_sit → b_work → b_think (choice; etiquette: 「辞めちゃえば？」 →
+#   b_slip → b_again) → b_reply → b_bike → b_answer (choice, both fine)] → sunset (f-m variant) → tomorrow (f-m variant)
+#   → reply (choice, both fine) → close (f-m variant) → done.
+# Grammar: review only (no target); no grammar note is taught here.
+# Speech: 父 polite to everyone (canon), quiet; 母 warm casual; ハルト polite to 父 (僕), casual to the player (f-m only);
+#   the player casual to 父 with no first person (no male variants needed).
+# Etiquette points (hedged): f-m — walking in loudly on a quiet two-person talk; waiting for a pause is usually kinder.
+#   Others — when someone is thinking aloud about something big, hearing them out first is usually kinder than
+#   jumping to an answer.
+# Reads: none. Flags set: none.
+# validate warnings kept: per profile, the other path's nodes are unreachable (h_* in f-f／m-f／m-m; b_* in f-m);
+#   ハルト (f-m variants; a name); merged times; させる (from the etiquette note's 感じさせる, not taught); f-m-only pins
+#   (今度, 途中) match nothing in f-f／m-f／m-m.
+id: day154-engawa
+title: 夕方・縁側で
+review: ai-checked
+start: tea_ask
+readings:
+  縁側: えんがわ
+  夕日: ゆうひ
+  定年: ていねん
+  再検査: さいけんさ
+  十九時: じゅうくじ
+  六時: ろくじ
+  母さん: かあさん
+  男同士: おとこどうし
+  向こう岸: むこうぎし
+  空: から
+senses:
+  残る: 1304510
+  お盆: { id: 1002690, sense: 2 }   # お盆にお茶をのせて: "tray" (not the summer festival)
+  空: { id: 1245280, sense: 1 }      # 空になった湯のみ: から "empty"
+  再検査: 1292620
+  今度: { id: 1289370, sense: 2 }    # 今度は、もっとゆっくり: "next time"
+  途中: { id: 1582200, sense: 2 }    # 話の途中: "in the middle of"
+nodes:
+  tea_ask:
+    type: line
+    speaker: mama
+    text: 'お帰り。{player}、悪いけど、縁側のお父さんに、お茶を持っていってくれる？ さっきから、ずっと川を見てるのよ。'
+    variants:
+      - when: { player: female, partner: male }
+        text: 'お帰り。{player}、悪いけど、縁側にお茶を持っていってくれる？ お父さんとハルトさん、さっきから二人で話してるのよ。'
+        hints:
+          ja: お母さんが、縁側にいるお父さんとハルトに、お茶を持っていってほしいと言っています。二人は話をしています。
+          note: 「縁側」＝和風の家の、部屋の外側にある、細長い板の所。「悪いけど」＝お願いする時の言い方。
+          en: Welcome back. Sorry, could you take some tea out to the veranda? Your father and Haruto have been out there talking for a while.
+    source: authored
+    hints:
+      ja: お母さんが、縁側にいるお父さんに、お茶を持っていってほしいと言っています。
+      note: 「縁側」＝和風の家の、部屋の外側にある、細長い板の所。「悪いけど」＝お願いする時の言い方。「さっきから」＝少し前から、今まで。
+      en: Welcome back. Sorry, could you take some tea out to your father on the veranda? He's been sitting there looking at the river for ages.
+    teach: { words: [縁側] }
+    next: engawa
+
+  # Base: 父 alone → b_sit (both fine). f-m variant: 父 and ハルト talking; option 3 is the etiquette slip.
+  engawa:
+    type: choice
+    text: お盆にお茶を二つのせて、縁側に出た。川の向こうに、夕日が沈みかけている。父は一人で座って、川を見ていた。
+    source: authored
+    hints:
+      ja: お父さんは、一人で川を見ています。声をかけましょう。どちらでもいいです。
+      note: 「お盆」＝ここでは、物をのせて運ぶ、平らな板。「沈みかける」＝もう少しで沈む。「夕日」＝夕方の太陽。
+      en: I put two cups of tea on a tray and go out to the veranda. Across the river the sun is starting to set. Dad is sitting alone, watching the water.
+    teach: { words: [お盆, 夕日, 沈む] }
+    options:
+      - text: お父さん、お茶。熱いから、気をつけてね。
+        en: Dad, tea. It's hot, so careful.
+        next: b_sit
+      - text: お茶、持ってきたよ。隣、座ってもいい？
+        en: I brought tea. Can I sit next to you?
+        next: b_sit
+    variants:
+      - when: { player: female, partner: male }
+        text: お盆にお茶を三つのせて、縁側に出た。夕日の中で、父とハルトが並んで座って、静かに話している。父の声が、いつもより低い。
+        hints:
+          ja: お父さんとハルトが、大事な話をしているようです。どうしましょうか。
+          note: 「お盆」＝ここでは、物をのせて運ぶ、平らな板。「並ぶ」＝横に、いっしょにいる。「低い声」＝小さくて、落ち着いた声。
+          en: I put three cups of tea on a tray and go out to the veranda. In the evening sun, Dad and Haruto are sitting side by side, talking quietly. Dad's voice is lower than usual.
+        teach: { words: [お盆, 夕日] }
+        options:
+          - text: （少し後ろで、話が切れるのを待つ）
+            en: (Wait a little way back for a pause in the talk.)
+            next: h_listen
+          - text: （小さな声で「お茶、ここに置くね」と言って、そっと置く）
+            en: (Say softly, "I'll leave the tea here," and set it down quietly.)
+            next: h_listen
+          - text: お茶だよー！ 二人で、何の話してるの？
+            en: Tea's here! What are you two talking about?
+            next: h_slip
+            etiquette:
+              ja: 二人が静かに話している時に、大きな声で入っていくと、話がそこで止まってしまうことがあります。話が切れるのを少し待つと、相手も話しやすいです。
+              en: Walking in loudly on a quiet talk between two people can stop it dead. Waiting a moment for a pause usually makes it easier for them to go on.
+
+  # f-m only from here to h_join.
+  h_slip:
+    type: line
+    speaker: chichi
+    text: ……ああ、ありがとう。いえ、男同士の、ちょっとした話です。
+    source: authored
+    hints:
+      ja: お父さんは、話をやめてしまいました。少し困ったように、笑っています。ハルトも、だまってしまいました。
+      note: 「男同士」＝男の人と男の人。「ちょっとした」＝大したことのない。
+      en: "...Ah, thank you. Oh, it's nothing, just a little talk between us men."
+    teach: { words: [男同士, ちょっとした] }
+    next: h_again
+
+  # After the slip: only the two quiet options.
+  h_again:
+    type: choice
+    text: 父とハルトが、顔を見合わせて黙ってしまった。大事な話の途中だったのかもしれない。
+    source: authored
+    hints:
+      ja: 二人は、話の途中でした。静かにしましょう。
+      note: 「顔を見合わせる」＝おたがいの顔を見る。「途中」＝まだ終わっていない時。
+      en: Dad and Haruto glance at each other and fall silent. I may have walked in on something important.
+    teach: { words: [見合わせる, 途中] }
+    options:
+      - text: （「ごめん、続けて」と言って、少し後ろに座る）
+        en: (Say "Sorry, go on," and sit a little way back.)
+        next: h_listen
+      - text: （小さな声で「ごめんね、お茶、ここに置くね」と言って、そっと置く）
+        en: (Say softly, "Sorry, I'll leave the tea here," and set it down quietly.)
+        next: h_listen
+
+  h_listen:
+    type: line
+    speaker: chichi
+    text: '{player}は、小さいころから、何でも一人で決めてしまう子でした。町に出ると決めた時も、私たちには、決めたあとで話したんです。'
+    source: authored
+    hints:
+      ja: お父さんは、あなたが子どものころから、大事なことを一人で決めてきたと、ハルトに話しています。
+      note: 「〜てしまう子」＝そうすることが多い子。「町に出る」＝ここでは、実家を出て、町に住む。「決めたあとで」＝決めてから。
+      en: Ever since she was little, she's been one to decide everything on her own. When she decided to move to the town, too, she only told us after she'd made up her mind.
+    teach: { words: [決める] }
+    next: h_haruto
+
+  h_haruto:
+    type: line
+    speaker: partner
+    text: はい。……でも、本当に困った時は、ちゃんと相談してくれます。僕も、そういう相手でいたいと思っています。
+    source: authored
+    hints:
+      ja: ハルトは、あなたが困った時は話してくれると言っています。自分も、話せる相手でいたいと思っています。
+      note: 「相談する」＝どうしたらいいか、人と話す。「そういう相手」＝そんな人。「〜でいたい」＝ずっと〜のままでありたい。
+      en: Yes. ...But when things really get hard, she does talk them over with me. I want to be someone she can do that with.
+    teach: { words: [相談] }
+    next: h_kind
+
+  h_kind:
+    type: line
+    speaker: chichi
+    text: そうですか。……ハルトさん、また、いつでも来てください。今度は、もっとゆっくり。
+    source: authored
+    hints:
+      ja: お父さんは安心しました。ハルトに、また来てほしいと言っています。
+      note: 「いつでも」＝どんな時でも。「今度は」＝次は。「ゆっくり」＝急がないで、時間をかけて。
+      en: I see. ...Haruto, please come again any time. Next time, stay longer.
+    teach: { words: [今度] }
+    next: h_join
+
+  h_join:
+    type: line
+    text: ハルトが「はい」と頭を下げた。父がこちらを見て、少し笑った。「冷めないうちに、いただきましょう」。三人で、お茶を飲んだ。
+    source: authored
+    hints:
+      ja: ハルトはお礼のおじぎをしました。お父さんは、あなたに気がついていました。三人で、お茶を飲みます。
+      note: 「頭を下げる」＝おじぎをする。「冷めないうちに」＝冷たくなる前に。
+      en: Haruto bows his head and says "Yes." Dad looks over at me and smiles a little. "Let's drink it before it gets cold." The three of us have our tea.
+    next: sunset
+
+  # Base path (f-f／m-f／m-m) from here to b_answer.
+  b_sit:
+    type: line
+    speaker: chichi
+    text: ああ、ありがとう。どうぞ、座ってください。……今日は、いい試合でしたね。
+    source: authored
+    hints:
+      ja: お父さんはお礼を言って、隣に座ってと言いました。今日の陽太くんの試合の話をしています。
+      note: 「どうぞ、座ってください」＝座っていいですよ。
+      en: Ah, thank you. Please, sit down. ...That was a good match today.
+    next: b_work
+
+  b_work:
+    type: line
+    speaker: chichi
+    text: 実は、会社から、定年のあとも残らないかと言われているんです。あと五年ありますが……どうしようかと思って。
+    source: authored
+    hints:
+      ja: お父さんの会社は、お父さんに、定年のあとも働いてほしいと言っています。お父さんは、まだ決めていません。
+      note: 「定年」＝会社を辞めなければならない年。「残る」＝ここでは、辞めないで、そこで働き続ける。「〜かと思って」＝〜か考えている。
+      en: Actually, the company has asked whether I'd stay on after retirement age. There are five years to go still... I'm wondering what to do.
+    teach: { words: [定年, 残る] }
+    next: b_think
+
+  # Option 3 is the etiquette slip (its en is literal) → b_slip → b_again.
+  b_think:
+    type: choice
+    text: 父が、自分の仕事の話をするのは、めずらしい。
+    source: authored
+    hints:
+      ja: お父さんは、自分のことを話しています。どう答えましょうか。
+      note: 「めずらしい」＝あまりない。
+      en: It's rare for Dad to talk about his own work.
+    teach: { words: [めずらしい] }
+    options:
+      - text: そうなんだ。お父さんは、どうしたいの？
+        en: Oh, really. What would you like to do?
+        next: b_reply
+      - text: そうなんだ。まだ五年あるし、ゆっくり考えればいいと思うよ。
+        en: Oh, really. There are still five years, so I think you can take your time deciding.
+        next: b_reply
+      - text: え、もう十分働いたでしょ。辞めちゃえば？
+        en: Huh, you've worked plenty already, haven't you? Why not just quit?
+        next: b_slip
+        etiquette:
+          ja: 大事なことを考えながら話している人に、すぐ答えを言うと、話を聞いてもらえなかったと感じさせることがあります。まず、相手の気持ちを聞くほうが、話しやすいです。
+          en: Jumping straight to an answer when someone is thinking aloud about something big can leave them feeling unheard. Asking how they feel first usually makes it easier to talk.
+
+  b_slip:
+    type: line
+    speaker: chichi
+    text: ……そうですね。そういう考え方も、ありますね。
+    source: authored
+    hints:
+      ja: お父さんは「そうですね」と言いましたが、もう話を続けません。
+      note: 「考え方」＝考える方法、見方。
+      en: "...I suppose so. That's one way of looking at it."
+    teach: { words: [考え方] }
+    next: b_again
+
+  # After the slip: only the two listening replies.
+  b_again:
+    type: choice
+    text: 父は、また黙って川を見た。答えを聞きたかったわけでは、なかったのかもしれない。
+    source: authored
+    hints:
+      ja: お父さんは、答えではなく、話を聞いてほしかったのかもしれません。
+      note: 「〜わけではない」＝いつも〜というのではない。「〜かもしれない」＝そうかどうか、わからないが、そうだと思う。
+      en: Dad goes quiet again and looks at the river. Perhaps he hadn't wanted an answer.
+    options:
+      - text: ごめん、急に。……お父さんは、どうしたいの？
+        en: Sorry, that came out of nowhere. ...What would you like to do?
+        next: b_reply
+      - text: ごめん、急に。まだ五年あるし、ゆっくり考えればいいよね。
+        en: Sorry, that came out of nowhere. There are still five years, so you can take your time, right?
+        next: b_reply
+
+  b_reply:
+    type: line
+    speaker: chichi
+    text: 正直、まだわかりません。でも、こうして川を見ていると、急がなくてもいいと思えるんです。
+    source: authored
+    hints:
+      ja: お父さんは、まだ決めていません。でも、川を見ていると、急いで決めなくてもいいと感じます。
+      note: 「正直」＝本当のことを言うと。「急ぐ」＝早くしようとする。「〜と思える」＝自然にそう感じる。
+      en: Honestly, I don't know yet. But sitting here watching the river, it feels like there's no need to rush.
+    teach: { words: [正直, 急ぐ] }
+    next: b_bike
+
+  b_bike:
+    type: line
+    speaker: chichi
+    text: '{player}は、自転車を買ったそうですね。母さんから聞きました。雨の日は、気をつけてください。それから、目の再検査も、忘れないように。'
+    source: authored
+    hints:
+      ja: お父さんは、あなたの自転車と、目の再検査のことを心配しています。
+      note: 「〜そうですね」＝人から聞いた話を確かめる言い方。「再検査」＝もう一度する検査。「〜ないように」＝〜しないように気をつけて。
+      en: I hear you bought a bicycle. Your mother told me. Please be careful on rainy days. And don't forget your eye re-test, either.
+    teach: { words: [再検査] }
+    next: b_answer
+
+  # Both fine.
+  b_answer:
+    type: choice
+    text: 父は、母から聞いた話を、ちゃんと覚えていた。
+    source: authored
+    hints:
+      ja: お父さんに、返事をしましょう。どちらでもいいです。
+      note: 「覚えている」＝忘れないでいる。
+      en: Dad remembered what Mum had told him.
+    options:
+      - text: うん。雨の日は、ブレーキを早めにかけてるよ。
+        en: Yeah. On rainy days I brake early.
+        next: sunset
+      - text: うん。十月の再検査、ちゃんと行くね。
+        en: Yeah. I'll definitely go for the re-test in October.
+        next: sunset
+
+  sunset:
+    type: line
+    text: 夕日が、向こう岸の山に沈んでいく。前は田んぼだった所に、新しい家の明かりが、一つ、また一つとついた。
+    variants:
+      - when: { player: female, partner: male }
+        text: 夕日が、向こう岸の山に沈んでいく。前は田んぼだった所に、新しい家の明かりがついた。ハルトは「いい所だな」と小さく言った。
+        hints:
+          ja: 太陽が、川の向こうの山の後ろに入っていきます。新しい家に、電気がつきました。ハルトは、この場所がいいと言っています。
+          note: 「向こう岸」＝川の、反対側。「沈む」＝ここでは、太陽が山の後ろに見えなくなる。「明かり」＝電気などの光。
+          en: The sun sinks behind the hills on the far bank. Where there used to be rice fields, lights come on in the new houses. "Nice place," Haruto says quietly.
+        teach: { words: [向こう岸, 明かり] }
+    source: authored
+    hints:
+      ja: 太陽が、川の向こうの山の後ろに入っていきます。新しい家に、一つずつ電気がつきました。
+      note: 「向こう岸」＝川の、反対側。「沈む」＝ここでは、太陽が山の後ろに見えなくなる。「明かり」＝電気などの光。「一つ、また一つ」＝少しずつ。
+      en: The sun sinks behind the hills on the far bank. Where there used to be rice fields, lights come on in the new houses, one, then another.
+    teach: { words: [向こう岸, 明かり] }
+    next: tomorrow
+
+  tomorrow:
+    type: line
+    speaker: chichi
+    text: 明日は、もう最後の日ですね。十九時の新幹線ですから、六時に家を出ます。それまで、ゆっくりしてください。
+    variants:
+      - when: { player: female, partner: male }
+        text: 明日は、もう最後の日ですね。お二人とも、十九時の新幹線ですから、六時に家を出ます。それまで、ゆっくりしてください。
+        hints:
+          ja: 明日は、帰る日です。新幹線は十九時なので、六時に家を出ます。
+          note: 「最後」＝いちばん終わり。「お二人とも」＝二人とも（ていねいな言い方）。「それまで」＝その時までの間。
+          en: Tomorrow's the last day already. Your shinkansen is at seven in the evening, both of you, so we'll leave the house at six. Until then, please relax.
+    source: authored
+    hints:
+      ja: 明日は、帰る日です。新幹線は十九時なので、六時に家を出ます。
+      note: 「最後」＝いちばん終わり。「それまで」＝その時までの間。
+      en: Tomorrow's the last day already. Your shinkansen is at seven in the evening, so we'll leave the house at six. Until then, please relax.
+    teach: { words: [最後] }
+    next: reply
+
+  # Both fine.
+  reply:
+    type: choice
+    text: 父は、空になった湯のみを、お盆に戻した。
+    source: authored
+    hints:
+      ja: お父さんに、最後に一言、言いましょう。どちらでもいいです。
+      note: 「空」＝中に何もない。「戻す」＝前の所に置く。
+      en: Dad puts his empty cup back on the tray.
+    teach: { words: [空] }
+    options:
+      - text: お父さん、ありがとう。明日も、よろしくね。
+        en: Thanks, Dad. See you tomorrow, then.
+        next: close
+      - text: 次は、夏休みに帰ってくるね。
+        en: Next time I'll come home in the summer holidays.
+        next: close
+
+  close:
+    type: line
+    text: 台所から、母が夕ご飯の支度をする音が聞こえてきた。父と二人、もう少しだけ、暗くなっていく川を見ていた。
+    variants:
+      - when: { player: female, partner: male }
+        text: 台所から、母が夕ご飯の支度をする音が聞こえてきた。父とハルトと三人、もう少しだけ、暗くなっていく川を見ていた。
+        hints:
+          ja: お母さんが、夕ご飯を作っています。三人で、もう少し川を見ていました。
+          note: 「支度」＝準備。「〜ていく」＝だんだん〜になる。
+          en: From the kitchen come the sounds of Mum getting dinner ready. The three of us, Dad, Haruto and I, watch the darkening river a little longer.
+    source: authored
+    hints:
+      ja: お母さんが、夕ご飯を作っています。お父さんと、もう少し川を見ていました。
+      note: 「支度」＝準備。「〜ていく」＝だんだん〜になる。
+      en: From the kitchen come the sounds of Mum getting dinner ready. Dad and I watch the darkening river a little longer.
+    teach: { words: [支度] }
+    next: done
+
+  done:
+    type: end
