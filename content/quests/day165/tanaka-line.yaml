@@ -1,0 +1,280 @@
+# Day 165, 夜 at home (Thursday 13 May 2027; profiles f-f, m-f, m-m; presentation: phone; story ruling 5; P; no
+#   target, ruling 9). f-m gets day165-haruto-line in this slot. A LINE from 田中先輩 in 横浜 (at the 横浜支社 since
+#   1 April): 鈴木さん told her about today's 発表会; she asks how 藤井さん did (she has never met her; she welcomed her by
+#   LINE on day 124). Her new office: the 支社's window shows a bit of the harbour, a team of seven, lunch in 中華街
+#   sometimes. She heard from 部長 about the waiting list and warns: the server clock is on 世界標準時 — she got caught
+#   by dates too at first. That was yesterday's bug (day 164). The slip: telling her she should have written it in the
+#   手順書. She asks the player to add one line to the 手順書 (day 120: the player updated it). Rain in both towns.
+# Canon before tonight: day 82/88/96 (she built the 予約システム from scratch; get in touch any time), day 106 (her flat
+#   with a view of the harbour and a Ferris wheel; she and 高橋さん were in the same group at a training in 東京), day
+#   120 (the player's 手順書 update), day 124 (her LINE to 鈴木さん's 花見 photo: 「高橋さん、藤井さん、ようこそ」), day
+#   164 (the time bug; 高橋さん: 大阪 had the same; date code in one place), day 165 (the 発表会).
+# Flow: open → t_hello → c_report (choice, both fine) → t_own → c_ask (choice, both fine) → t_office → t_system → think
+#   → c_bug (choice; etiquette: you should have written it down → t_slip → c_bug_again) → t_found → t_takahashi →
+#   t_manual → c_manual (choice, both fine; tanaka +1) → t_rain → t_bye → close → done.
+# Grammar: none (ruling 9).
+# Speech: 田中先輩 casual, warm (〜よ, 〜の, 〜ね, 〜じゃない) as on day 106; the player polite です／ます to her (私 in
+#   polite speech suits every profile, so no variants).
+# Etiquette point (hedged): telling someone who has moved on that they should have left something written down can
+#   sound like blame; people usually just say what happened and thank them for the tip.
+# validate warnings kept: LINE (read らいん), 一か月半 (merged), 世界標準時／ハマる (authored glosses).
+# Reads: none. Flags set: none. Relationships: tanaka +1 (c_manual).
+id: day165-tanaka-line
+title: 夜・田中先輩からのLINE
+review: unreviewed
+presentation: phone
+profiles: [f-f, m-f, m-m]
+start: open
+readings:
+  LINE: らいん
+  十一時: じゅういちじ
+  九時: くじ
+  一か月半: いっかげつはん
+  三月: さんがつ
+  田中: たなか
+  藤井: ふじい
+  鈴木: すずき
+  高橋: たかはし
+  横浜: よこはま
+  大阪: おおさか
+  支社: ししゃ
+  中華街: ちゅうかがい
+  七人: しちにん
+  一枚: いちまい
+  一行: いちぎょう
+  世界標準時: せかいひょうじゅんじ
+  日本時間: にほんじかん
+  一か所: いっかしょ
+  手順書: てじゅんしょ
+  研修: けんしゅう
+  笑: わら              # （笑） in chat is read わら
+senses:
+  応援: { id: 1179840, sense: 2 }       # 応援してる: "cheering (for)"
+  足す: { id: 1404700, sense: 2 }       # 一行足す: "to add (something)"
+  世界標準時: { gloss: "Coordinated Universal Time (UTC); world standard time" }
+  ハマる: { gloss: "to get stuck (on a problem); to fall into a trap" }
+  港: 1279990
+  飛ばす: { id: 1485230, sense: 2 }     # スライドを一枚飛ばす: "to skip over"
+  職場: 1357540
+nodes:
+  open:
+    type: line
+    text: 夜十一時。窓の外は、雲が低い。スマホが鳴った。田中先輩からのLINEだ。久しぶりだ。
+    source: authored
+    hints:
+      ja: 夜、田中先輩からメッセージが来ました。しばらく連絡がありませんでした。
+      note: 「鳴る」＝音が出る。「久しぶり」＝長い間なかったことが、また起きること。
+      en: Eleven at night. The clouds outside the window hang low. My phone buzzes. A LINE from Tanaka-senpai. It's been a while.
+    teach: { words: [久しぶり] }
+    next: t_hello
+
+  t_hello:
+    type: line
+    speaker: tanaka
+    text: '{player}さん、こんばんは。鈴木さんから聞いたよ。今日、新人さんの発表会だったんだって？ 藤井さん、どうだった？'
+    source: authored
+    hints:
+      ja: 田中先輩は、鈴木さんから、今日の発表会のことを聞きました。藤井さんがどうだったか、知りたいです。
+      note: 「〜んだって？」＝〜と聞いたけど、本当？（話し言葉）。「新人」＝新しく入った人。
+      en: Evening! Suzuki-san told me. Today was the new hires' presentations, wasn't it? How did Fujii-san do?
+    teach: { words: [新人] }
+    next: c_report
+
+  # Both fine (not tracked).
+  c_report:
+    type: choice
+    text: 田中先輩は、藤井さんにまだ会ったことがない。
+    source: authored
+    hints:
+      ja: 藤井さんの発表のことを、田中先輩に教えましょう。どちらを選んでもいいです。
+      note: 「会ったことがない」＝一度も会っていない。
+      en: Tanaka-senpai has never actually met Fujii-san.
+    options:
+      - { text: 途中で少し止まりましたが、最後まで、しっかり発表できました。, en: "She stopped for a moment in the middle, but she got all the way through it confidently.", next: t_own }
+      - { text: 部長にほめられていました。質問にも、ちゃんと答えていましたよ。, en: "Buchou praised her. She answered the question properly, too.", next: t_own }
+
+  t_own:
+    type: line
+    speaker: tanaka
+    text: そう、よかった！ 私なんか、新人の時の発表で、緊張してスライドを一枚飛ばしちゃったのよ（笑） 部長に「二枚目は？」って聞かれて。
+    source: authored
+    hints:
+      ja: 田中先輩は、新人の時、緊張して、スライドを一枚見せるのを忘れました。
+      note: 「飛ばす」＝ここでは、順番の一つを、しないで先に行く。「〜ちゃった」＝〜てしまった（話し言葉）。
+      en: Oh, good! When I was new, I was so nervous at my presentation I skipped a whole slide, lol. Buchou asked me "What about slide two?"
+    teach: { words: [飛ばす] }
+    next: c_ask
+
+  # Both fine (not tracked).
+  c_ask:
+    type: choice
+    text: 田中先輩が横浜に行って、もう一か月半だ。
+    source: authored
+    hints:
+      ja: 田中先輩の新しい会社の様子を、聞いてみましょう。どちらを選んでもいいです。
+      note: 「職場」＝働いている所。「慣れる」＝何回もして、ふつうにできるようになる。
+      en: It's already a month and a half since Tanaka-senpai went to Yokohama.
+    options:
+      - { text: 田中さんは、横浜の新しい職場、いかがですか？, en: "How about you, Tanaka-san? How's your new workplace in Yokohama?", next: t_office }
+      - { text: 田中さんも、もう横浜には慣れましたか？, en: "Are you used to Yokohama by now, Tanaka-san?", next: t_office }
+
+  t_office:
+    type: line
+    speaker: tanaka
+    text: うん、新しい職場にも、やっと慣れてきたかな。支社の窓から、港が少し見えるの。チームは七人で、みんな優しいよ。お昼は、ときどき中華街まで歩いて行くの。
+    source: authored
+    hints:
+      ja: 田中先輩は、新しい職場に慣れてきました。窓から海の近くが見えます。チームは七人です。
+      note: 「職場」＝働く所。「港」＝船が止まる所。「中華街」＝中国の料理の店などが、たくさん集まっている町。
+      en: Yeah, I think I'm finally getting used to the new workplace. You can see a bit of the harbour from the office window. There are seven of us on the team, and they're all kind. For lunch I sometimes walk to Chinatown.
+    teach: { words: [職場, 慣れる, 港, 中華街] }
+    next: t_system
+
+  t_system:
+    type: line
+    speaker: tanaka
+    text: そういえば、キャンセル待ち、作ってるんでしょう？ 部長から聞いた。あのシステム、サーバーの時計が世界標準時だから、日付に気をつけてね。私も最初、それでハマったのよ。
+    source: authored
+    hints:
+      ja: 田中先輩は、キャンセル待ちのことを部長から聞きました。サーバーの時計は世界標準時なので、日付に注意してほしいです。
+      note: 「そういえば」＝話していて、ふと思い出した時の言葉。「ハマる」＝ここでは、問題からなかなか出られなくなる（話し言葉）。「日付」＝何月何日か。
+      en: Oh, by the way, you're building a waiting list, aren't you? Buchou told me. On that system the server clock is on world standard time, so watch out with dates. That caught me out at first too.
+    teach: { words: [日付, ハマる, 世界標準時] }
+    next: think
+
+  think:
+    type: line
+    text: 昨日のバグだ。朝九時までのキャンセルが、前の日になってしまった、あれだ。
+    source: authored
+    hints:
+      ja: 田中先輩が言っているのは、昨日見つかったバグのことです。
+      note: 「あれだ」＝話している、そのことだ。
+      en: That's yesterday's bug. The one where cancellations before nine in the morning turned into the day before.
+    next: c_bug
+
+  # The slip: telling her she should have written it down. c_bug_again offers the other two.
+  c_bug:
+    type: choice
+    text: 一日、遅かった。
+    source: authored
+    hints:
+      ja: 田中先輩に、昨日のことを伝えましょう。
+      note: 「遅い」＝ここでは、間に合わなかった。
+      en: One day too late.
+    options:
+      - { text: 実は、昨日、まさにそのバグが見つかったんです。藤井さんが、テストで見つけてくれました。, en: "Actually, that very bug turned up yesterday. Fujii-san found it in testing.", next: t_found }
+      - { text: 一日、遅かったです（笑）昨日、朝のキャンセルだけ、日付がずれていました。, en: "One day too late, lol. Yesterday it was only the morning cancellations that had the date out.", next: t_found }
+      - text: その話、手順書に書いておいてくださったら、よかったんですけど……。
+        en: "It would have been nice if you'd put that in the manual..."
+        next: t_slip
+        etiquette:
+          ja: もうほかの所に移った人に、「書いておいてくれたらよかった」と言うと、責めているように聞こえることがあります。ふつうは、あったことを話して、教えてくれたことにお礼を言います。
+          en: Telling someone who has moved on that they should have written something down can sound like blame. People usually just say what happened and thank them for the tip.
+
+  t_slip:
+    type: line
+    speaker: tanaka
+    text: うう……それを言われると、痛いな。ごめんね。本当に、書いておけばよかった。
+    source: authored
+    hints:
+      ja: 田中先輩は、手順書に書かなかったことを、悪かったと思っています。
+      note: 「痛い」＝ここでは、言われて、心がつらい。「〜ばよかった」＝しなかったことを、残念に思う言い方。
+      en: Ouch... that one hurts. Sorry. I really should have written it down.
+    next: c_bug_again
+
+  c_bug_again:
+    type: choice
+    text: 責めるつもりは、なかったのに。
+    source: authored
+    hints:
+      ja: 田中先輩に、あったことを話して、お礼を言いましょう。
+      note: 「責める」＝相手の失敗を、強く言う。「つもり」＝しようと思っていた気持ち。
+      en: I didn't mean it as a dig.
+    options:
+      - { text: いえ、すみません、そういう意味じゃないんです。昨日、そのバグが見つかって、藤井さんが見つけてくれたんです。, en: "No, sorry, I didn't mean it like that. That bug turned up yesterday, and Fujii-san was the one who found it.", next: t_found }
+      - { text: すみません、言い方が悪かったです。教えてくださって、ありがとうございます。昨日、ちょうどそのバグが出たんです。, en: "Sorry, that came out wrong. Thank you for telling me. That very bug showed up yesterday.", next: t_found }
+
+  t_found:
+    type: line
+    speaker: tanaka
+    text: えっ、もう見つかったの？ 藤井さん、すごいじゃない。それで、ちゃんと日本時間に直した？ 日付を出す所は、一か所にまとめた？
+    source: authored
+    hints:
+      ja: 田中先輩は、藤井さんがすごいと思っています。直し方も、確かめています。
+      note: 「〜じゃない」＝ここでは、〜だね（感心する言い方）。「一か所」＝一つの所。
+      en: What, already found? Fujii-san's good! So did you convert it properly to Japan time? And put the bit that works out the date in one place?
+    teach: { words: [一か所] }
+    next: t_takahashi
+
+  t_takahashi:
+    type: line
+    speaker: tanaka
+    text: ……あ、高橋さんにも同じこと言われた？ ふふ、そうだと思った。大阪でも同じことがあったって、東京の研修の時に話してたもの。
+    source: authored
+    hints:
+      ja: 高橋さんも同じことを言ったのだろう、と田中先輩は思いました。前に、研修で高橋さんから、その話を聞いていました。
+      note: 「〜もの」＝理由を言う時の、やわらかい言い方（話し言葉）。「研修」＝仕事のための勉強会。
+      en: ...Oh, did Takahashi-san tell you the same thing? Heh, thought so. He talked about the same thing happening in Osaka, back on that training in Tokyo.
+    teach: { words: [研修] }
+    next: t_manual
+
+  t_manual:
+    type: line
+    speaker: tanaka
+    text: ねえ、手順書に一行、足しておいてくれる？ 「サーバーの時計は世界標準時」って。次にあのシステムをさわる人のために。
+    source: authored
+    hints:
+      ja: 田中先輩は、手順書に、サーバーの時計のことを書いてほしいです。次の人が困らないためです。
+      note: 「一行」＝文章の一つの行。「足す」＝ここでは、書き加える。「さわる」＝ここでは、システムを直したり、使ったりする。
+      en: Hey, could you add one line to the manual? "The server clock is on world standard time." For the next person who works on that system.
+    teach: { words: [手順書, 一行, 足す] }
+    next: c_manual
+
+  # Both fine (not tracked); tanaka +1.
+  c_manual:
+    type: choice
+    text: 三月に書き直した、あの手順書だ。
+    source: authored
+    hints:
+      ja: 田中先輩に、返事をしましょう。どちらを選んでもいいです。
+      note: 「書き直す」＝もう一度、書いて直す。
+      en: The same manual I rewrote back in March.
+    options:
+      - { text: はい、明日、足しておきます。, en: "Yes, I'll add it tomorrow.", next: t_rain, effects: { relationships: { tanaka: 1 } } }
+      - { text: わかりました。藤井さんと一緒に書いておきます。, en: "Will do. I'll write it up together with Fujii-san.", next: t_rain, effects: { relationships: { tanaka: 1 } } }
+
+  t_rain:
+    type: line
+    speaker: tanaka
+    text: ありがとう。……あ、こっち、雨が降ってきた。そっちも、夜は雨なんでしょう？
+    source: authored
+    hints:
+      ja: 横浜では、雨が降り始めました。{player}さんの町も、夜は雨のようです。
+      note: 「降ってきた」＝降り始めた。「こっち」「そっち」＝私のいる所、あなたのいる所。
+      en: Thanks. ...Oh, it's started raining here. It's supposed to rain your way tonight too, isn't it?
+    next: t_bye
+
+  t_bye:
+    type: line
+    speaker: tanaka
+    text: 藤井さんにも、よろしく伝えてね。会ったことはないけど、横浜から応援してるって。おやすみなさい。
+    source: authored
+    hints:
+      ja: 田中先輩は、藤井さんにあいさつを伝えてほしいです。横浜から、がんばってほしいと思っています。
+      note: 「よろしく伝える」＝その人に、あいさつを言っておく。「応援」＝がんばっている人を、はげますこと。
+      en: Give Fujii-san my regards, will you? Tell her that even though we've never met, I'm cheering her on from Yokohama. Good night.
+    teach: { words: [伝える, 応援] }
+    next: close
+
+  close:
+    type: line
+    text: スマホのメモに、一行書いた。「明日：手順書に、サーバーの時計＝世界標準時」。窓の外で、雨の音がし始めた。
+    source: authored
+    hints:
+      ja: 明日することを、スマホにメモしました。外で、雨が降り始めました。
+      note: 「メモ」＝忘れないように、短く書いておくこと。「〜し始める」＝〜することが、始まる。
+      en: 'I type one line into the memo on my phone. "Tomorrow: manual, server clock = world standard time." Outside the window, the rain starts.'
+    next: done
+
+  done:
+    type: end
