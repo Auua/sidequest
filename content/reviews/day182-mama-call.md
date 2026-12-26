@@ -14,3 +14,7 @@ No Gemini in Build 26: the controller does the language review and records it wi
 - Pins: 除湿機 1711250, 部屋干し (gloss), 体操 1409580/1, 壊す 1199890/2, 代わる 1590820/2.
 - validate warnings kept: 陽太くん (name), 部屋干し (gloss), せる (使わせる in a note).
 - Sources: mama_said tatoeba:2269390; the rest authored. No typed input, so no probe.
+
+## Claude review (2026-12-27)
+
+Read in full. Player options to 母 made neutral for male players: 「買ったの。」 → 「買ったんだ。」, 「貸してるの。」 → 「貸してるんだ。」. g-te-iru on mama_obaa is a habit (毎朝…している); kept (the plan's example; habitual ている is standard). 父 polite. Set `review: ai-checked`.

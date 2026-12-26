@@ -14,3 +14,7 @@ No Gemini in Build 26: the controller does the language review and records it wi
 - Pins: 除湿機 1711250, 水玉 1371410/2 (polka dots), ちゃんと 1007720/2, 働く 1451150/2 (a machine), 空 から 1245280; `readings:` merges のぞき穴, 乾燥機; 生乾き なまがわき.
 - validate warnings kept: 二〇六号室 (merged), 衣類乾燥 (compound; not taught), せる (使わせる in a note).
 - Sources: all authored. No typed input, so no probe.
+
+## Claude review (2026-12-27)
+
+Read in full; 藤井さん's polite そうですね natural; floors agree with canon (player ３０５, 藤井さん ２０６); the lend is canon for Mon 31 May. No changes. Set `review: ai-checked`.

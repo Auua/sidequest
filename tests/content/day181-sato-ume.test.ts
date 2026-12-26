@@ -136,7 +136,7 @@ describe('day181-sato-ume playthrough', () => {
     expect(choiceOf(q, 'c_invite').text?.raw).toContain('六月五日')
     expect(lineOf(q, 'sato_spare').text.raw).toContain('四リットル')
     expect(lineOf(q, 'close').text.raw).toContain('３０６')
-    expect(lineOf(q, 'sato_tsuyu').source).toBe('tatoeba:121515')
+    expect(lineOf(q, 'sato_tsuyu').source).toBe('authored')
   })
 
   it('meets the authoring minimums', minimums)

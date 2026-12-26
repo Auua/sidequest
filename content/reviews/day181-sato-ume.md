@@ -15,3 +15,7 @@ No Gemini in Build 26: the controller does the language review and records it wi
 - Pins: 青梅 1750210, ヘタ 1011310 (calyx), ゆする 1584985/1, 割る 1208000/4 (dilute), びん 1491120, 届く 1457200/2, 炭酸 1418530/2, 梅シロップ (gloss). `readings:` merge 降り続い (base 降り続く), numbers and dates.
 - validate warnings kept: 五時半／二キロ／一キロ／四リットル／六月五日／３０６ (readings-merged numbers), 梅シロップ (gloss), せる (kuromoji split of 凍らせる; not taught).
 - No typed input, so no probe.
+
+## Claude review (2026-12-27)
+
+Read in full (qview, all paths). 佐藤さん's casual voice: sato_tsuyu 「梅雨に入りましたね。」 (Tatoeba, polite) → 「とうとう、梅雨に入ったわね。」 (source adapted; test updated); sato_spare 「四リットルの、ちょうどいい大きさのよ」 → 「四リットル入る、ちょうどいい大きさのびんよ」. g-kara-tsukurareru natural on sato_recipe and sato_koori. Set `review: ai-checked`.

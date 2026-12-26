@@ -14,3 +14,7 @@ No Gemini in Build 26: the controller does the language review and records it wi
 - Pins: 部屋干し, 物干しスタンド, 共用廊下, 避難通路, 吹き出し口 (glosses; JMdict's 吹き出し口 is "nozzle, jet"), 空 から 1245280, からっと 1003020/2 (laundry), 除湿機 1711250. `readings:` merges 洗面所, 洗濯機 (kuromoji split them), 取扱説明書, 物干しスタンド and others.
 - validate warnings kept: 部屋干し (gloss), 衣類乾燥 (kuromoji compound in 衣類乾燥モード; not taught as one word), 共用廊下 (gloss), 干せる (potential; not taught), ピーッ (sound).
 - Sources: all authored. No typed input, so no probe.
+
+## Claude review (2026-12-27)
+
+Read in full; the manual page reads as a real 取扱説明書; the corridor-notice slip fits canon (グリーンハイツ). No changes. Set `review: ai-checked`.
