@@ -6,7 +6,7 @@ No Gemini in Build 25: the controller does the language review and records it wi
 
 ## Author notes
 
-- All profiles, home 夜 (ruling 4; C). 山口さん at the entrance with a library loan umbrella: the 市立図書館's new 「雨の日の貸し傘」 (since Mon 17 May; unclaimed station umbrellas; 50 at the start, 30 left), the 「梅雨の本」 corner (17 May – 30 June) and her recommendation 『五月雨の町』; she hears the player's 風鈴 in the daytime and likes it. 25 nodes, 17 teach words, no variants (the player is polite to her).
+- All profiles, home 夜 (ruling 4; C). 山口さん at the entrance with a library loan umbrella: the 市立図書館's new 「雨の日の貸し傘」 (since Mon 17 May; unclaimed station umbrellas; 50 at the start, 30 left), the 「梅雨の本」 corner (17 May – 30 June) and her recommendation 『五月雨の町』; she hears the player's 風鈴 in the daytime and likes it. 24 nodes (with the end), 17 teach words, no variants (the player is polite to her).
 - Ties: day171-lost-umbrella (the player's umbrella at 日向台), news 171 (few lost umbrellas are collected), news 169 (afternoon showers), canon days 114/144 (her hours: Mon/Wed/Fri 九時〜一時; she returns it on Friday), day 167 (the 風鈴 inside the window, taken in at night). The spring reading-week flyer from day 144 is not mentioned (that quest is not in f-m).
 - Targets (day 171's, repeated; every profile, no variants): g-kawari-ni: yama_kids (公園で遊ぶ代わりに、図書館に来る親子が増える). g-atta: yama_bag (チラシ、チラシ……あった、あった). g-to-yomimasu: yama_read (「五月雨」と書いて、「さみだれ」と読むの).
 - Etiquette (hedged): a free loan is still returned so the next person can use it; slip "どうせ忘れ物の傘なら、返さなくてもいい" → slip_reply (50 → 30 umbrellas) → c_return_again.
