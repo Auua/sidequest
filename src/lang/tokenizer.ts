@@ -88,11 +88,15 @@ function splitMinuteNo(toks: Token[]): Token[] {
   })
 }
 
+/** kuromoji reads 脅かす as the literary おびやかす (to threaten); in everyday speech it is おどかす (to startle). */
+const everydayReading = (base: string, reading: string): string =>
+  base === '脅かす' && reading.startsWith('おびやか') ? `おどか${reading.slice('おびやか'.length)}` : reading
+
 export function tokenize(t: Tokenizer<IpadicFeatures>, text: string, overrides: Record<string, string | { reading: string; pos?: string }> = {}): Token[] {
   const toks = splitMinuteNo(mergeItadake(mergeKanaNouns(t.tokenize(text).map((k) => {
     const r = hira(k.reading && k.reading !== '*' ? k.reading : k.surface_form)
     const base = k.basic_form && k.basic_form !== '*' ? k.basic_form : k.surface_form
-    return makeToken(k.surface_form, r, base, k.pos, k.pos_detail_1)
+    return makeToken(k.surface_form, everydayReading(base, r), base, k.pos, k.pos_detail_1)
   }))))
   const keys = Object.keys(overrides)
   if (keys.length === 0) return toks

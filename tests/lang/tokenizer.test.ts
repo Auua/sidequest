@@ -54,3 +54,16 @@ describe('時＋分 followed by の', () => {
     expect(tokenize(tk, '三分の一').map((t) => t.surface)).toEqual(['三', '分の', '一'])
   })
 })
+
+describe('脅かす', () => {
+  it('reads おどかす by default, in any form', async () => {
+    const tk = await getTokenizer()
+    expect(tokenize(tk, '脅かす')[0]).toMatchObject({ reading: 'おどかす', base: '脅かす', ruby: [{ text: '脅', rt: 'おど' }, { text: 'かす' }] })
+    expect(tokenize(tk, '脅かさないで')[0]?.reading).toBe('おどかさ')
+    expect(tokenize(tk, '脅かし')[0]?.reading).toBe('おどかし')
+  })
+  it('can still be pinned おびやかす', async () => {
+    const tk = await getTokenizer()
+    expect(tokenize(tk, '脅かす', { 脅かす: 'おびやかす' })[0]?.reading).toBe('おびやかす')
+  })
+})
