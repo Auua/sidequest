@@ -7,7 +7,7 @@ No Gemini in Build 25: the controller does the language review and records it wi
 ## Author notes
 
 - All profiles, station 朝 (ruling 2; C T). Mon 17 May, 八時: a sunny morning, but the forecast (news 169: sudden short heavy showers this week even after clear mornings, mostly in the afternoon; carry a 折りたたみ傘) made her walk instead of cycling; she left her 折りたたみ傘 in the 玄関; a downpour at the 北口. 24 nodes, 27 teach words, no variants (the player speaks polite only).
-- Chosen: the station's 貸し傘 at the 改札's 窓口 (not a konbini ビニール傘): 保証金 一本五百円, paid back on return; return within 一週間 to the same window; started in April because ビニール傘 left on trains keep increasing and few are collected, so many are thrown away. The station 売店 sold its last ビニール傘. The umbrella: big, navy, a 「駅の貸し傘」 sticker on the handle. Trains about five minutes late (大雨のため); she reached the office barely wet.
+- Chosen: the station's 貸し傘 at the 改札's 窓口 (not a konbini ビニール傘): 保証金 一本五百円, paid back on return; return within 一週間 to the same window; started in April because ビニール傘 left on trains keep increasing and few are collected, so many are thrown away. The station 売店 sold its last ビニール傘. The umbrella: big, bright yellow (so it stands out from her own), a 「駅の貸し傘」 sticker on the handle. Trains about five minutes late (大雨のため); she reached the office barely wet.
 - Targets (every profile, no variants):
   - g-tame-genin: announce (大雨のため、電車に五分ほどの遅れが出ております), announce2 (雨のため、ホームの床が滑りやすくなっております). Station announcements, the register the note names; new vs day118 (a news item, a cleaning leaflet, the rubbish notice).
   - g-ippou-da: ekiin_why (置き忘れられるビニール傘が、増える一方でして), queue (列は、長くなる一方だった). New vs day105 (work piling up, warmer days).
