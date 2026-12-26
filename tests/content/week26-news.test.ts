@@ -60,7 +60,7 @@ describe.skipIf(!hasData)('week 26 news', () => {
     expect(d).toMatchObject({ date, weekday, title })
   })
   it('story rulings: showers Tue and Thu; 梅雨入り likely Saturday; declared Sat 29 May; rain all weekend', () => {
-    expect(item(176).src.text).toContain('あすの火曜日と木曜日は、にわか雨が降りやすい')
+    expect(item(176).src.text).toContain('あすの火曜日と、二十七日の木曜日は、にわか雨が降りやすい')
     expect(item(176).src.text).toContain('この週末にも梅雨入りする可能性があります')
     expect(item(180).src.text).toContain('あすにも梅雨入りが発表される可能性があります')
     expect(item(180).src.text).toContain('平年より一週間ほど早い梅雨入り')
