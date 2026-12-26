@@ -1,0 +1,445 @@
+# Day 172, 昼 at the office (Thursday 20 May 2027; all profiles; C T). Story ruling 5: the waiting-list demo for 大川商事
+#   in 青葉システム's third-floor 会議室 at 二時. Attendees: 森課長 and 松田さん (大川商事; 井上さん stays at the showroom's
+#   reception); 部長, 高橋さん, 藤井さん and the player (she presents from her laptop on the big screen).
+# Canon kept: the rules from days 148, 158 and 162 (先着順, one mail at a time; 二時間, 三十分 on the same day; if nobody
+#   answers, the slot goes back to a normal free slot and reception sees red text at the top of its 予約一覧 screen; mail
+#   customers only; the showroom's phone number at the bottom of the mail); the UTC date bug fixed on day 164; full
+#   testing Mon 17 – Wed 19 May; the notebook input screen is discussed after the demo (day 162).
+# Chosen for the demo: the test environment's wait is set to 一分 so the hand-over can be seen; the three test customers
+#   waiting for today's 三時 slot are 松田さん (she registered her own address last week), 藤井さん and 高橋さん; 藤井さん
+#   cancels the 三時 booking from her phone as a customer. 森課長's question: what if the first customer presses the
+#   button after the deadline (answer: a page apologises that the slot went to the next person and links to the normal
+#   booking screen). 森課長: reception (井上) will try it, and he replies formally next week; 松田さん: the notebook screen at
+#   next week's meeting.
+# 松田さん's request from day169-matsuda-call (agent C) is not mentioned here, so it fits either outcome (added or left
+#   for after the demo); a line could be added after c_yes if it was added and shown.
+# Flow: open → fujii_cold → c_fujii (both fine) → arrive → mori_hi → bucho_open → c_start (both fine) → setup (document)
+#   → count_q (typed: 三人) → matsuda_reg → cancel → mail (document) → wait_q (typed: 三十分) → next_mail → mori_sureba
+#   (としたら) → c_explain (both fine) → red (document) → mori_tsumari (つまり…ということ) → c_yes (both fine) →
+#   matsuda_tsumari → mori_late → expired (document) → mori_test → c_test (choice; etiquette: 藤井さん with さん and
+#   くださる in front of the client → slip_reply → c_test_again) → mori_ue (上で) → bucho_ue (上で) → seeoff → close → done.
+# Grammar (all-profile nodes, no variants):
+#   g-to-sureba: mori_sureba (もし三人とも返事がないとしたら), c_explain text (返事がないとすれば…).
+#   g-tsumari-to-iu-koto: mori_tsumari (つまり、受付の井上は…動けばいいということですね), matsuda_tsumari.
+#   g-ta-ue-de: mori_ue (実際に使ってもらった上で), bucho_ue (ご意見を伺った上で).
+# Speech: 森課長 and 松田さん polite business Japanese, their own staff without さん (井上, 松田); 部長 and the player
+#   humble to the clients; the player plain to 藤井さん only in c_fujii (no first person), so no male variants.
+#   高橋さん's one aside is Kansai.
+# Etiquette point (hedged): in front of a client, one's own colleagues are usually named without さん and without
+#   honorifics such as くださる (藤井がテストいたしました).
+# Typed: count_q (三人 / 三名, with 今は／松田様を入れて; 二人, 四人 rejected); wait_q (三十分 with 当日なので／本番では,
+#   後, 待ちます; 二時間, 一分 rejected: the 一分 is only the demo setting).
+# validate warnings kept: 一時五十分, 十四時十一分, 二時間, 三日間, 三名 (merged times and counters), 予約一覧, 空き枠
+#   (merged; authored glosses), 012 / 345 / 6789 (the showroom's phone number), せる／させる, お待ち, お送り (split
+#   humble forms), 本当は (hint).
+# Reads: none. Flags set: none.
+id: day172-demo
+title: 昼・キャンセル待ちのデモ
+review: unreviewed
+start: open
+readings:
+  一時五十分: いちじごじゅっぷん
+  二時: にじ
+  三時: さんじ
+  十五時: じゅうごじ
+  十四時十一分: じゅうよじじゅういっぷん
+  十四時十二分: じゅうよじじゅうにふん
+  一分: いっぷん
+  三十分: さんじゅっぷん
+  二時間: にじかん
+  三人: さんにん
+  三名: さんめい
+  三日間: みっかかん
+  藤井: ふじい
+  高橋: たかはし
+  松田: まつだ
+  井上: いのうえ
+  森: もり
+  大川商事: おおかわしょうじ
+  会議室: かいぎしつ
+  予約一覧: よやくいちらん
+  空き枠: あきわく
+  本番: ほんばん
+  一人ずつ: ひとりずつ
+  三階: さんがい
+  来週: らいしゅう
+  上: うえ
+  二人: ふたり
+senses:
+  空き枠: { gloss: "free (booking) slot" }
+  予約一覧: { gloss: "booking list (screen)" }
+  環境: 1213280
+  期限: { id: 1220560, sense: 2 }      # お返事の期限: "deadline"
+  正式: 1377290
+  対応: { id: 1409840, sense: 3 }      # すぐに対応いたします: "dealing with; handling"
+  本番: { id: 1523150, sense: 1 }      # 本番では: "the real thing (not practice)"
+  過ぎる: { id: 1195970, sense: 2 }    # 時間を過ぎてから: "to pass (of time)"
+  空き: { id: 1609010, sense: 2 }      # 空きが出ました: "vacancy; opening"
+nodes:
+  open:
+    type: line
+    text: 木曜日、一時五十分。三階の会議室。ノートパソコンを大きい画面につないで、もう一つの窓に、受付の予約一覧の画面も開いた。藤井さんは、テスト用のスマホを両手で持っている。
+    source: authored
+    hints:
+      ja: デモの十分前です。パソコンを大きい画面につなぎました。受付の画面も用意しました。藤井さんはスマホを持っています。
+      note: 「つなぐ」＝二つの物を、線などで一つにする。「予約一覧」＝その日の予約を並べて見る画面。
+      en: Thursday, ten to two. The third-floor meeting room. I've connected my laptop to the big screen and opened reception's booking-list screen in a second window as well. Fujii-san is holding the test phone in both hands.
+    next: fujii_cold
+
+  fujii_cold:
+    type: line
+    speaker: fujii
+    text: '{player}さん……手が、すごく冷たいです。研修の発表の時より、緊張してます。'
+    source: authored
+    hints:
+      ja: 藤井さんは、とても緊張しています。手が冷たくなっています。
+      note: 「緊張する」＝大事な時の前に、体や心がかたくなる。「研修」＝仕事を学ぶための勉強の時間。
+      en: My hands are freezing... I'm more nervous than I was for my training presentation.
+    teach: { words: [緊張] }
+    next: c_fujii
+
+  # Both fine (not tracked). Plain to her junior, no first person.
+  c_fujii:
+    type: choice
+    text: 藤井さんに、声をかけよう。
+    source: authored
+    hints:
+      ja: 藤井さんを、安心させましょう。どちらを選んでもいいです。
+      note: 「声をかける」＝人に話しかける。
+      en: I'll say something to Fujii-san.
+    options:
+      - { text: 三日間、全部テストしたんだから、大丈夫。いつもどおりにやろう。, en: "We tested everything for three days, so it'll be fine. Let's just do it like always.", next: arrive }
+      - { text: キャンセルのボタンを押すだけだよ。あとは、こっちで説明するから。, en: "All you have to do is press the cancel button. I'll do the explaining.", next: arrive }
+
+  arrive:
+    type: line
+    text: 二時ちょうど、受付から電話が来た。部長が迎えに行って、大川商事の森課長と松田さんが入ってきた。井上さんは、ショールームの受付があるので、今日は来られないそうだ。
+    source: authored
+    hints:
+      ja: 二時に、森課長と松田さんが来ました。井上さんは、受付の仕事があるので、来ていません。
+      note: 「迎えに行く」＝来た人を、入り口まで行って案内する。「来られない」＝来ることができない。
+      en: At two on the dot, reception calls up. The department head goes down to meet them, and Mori-kachō and Matsuda-san from Ōkawa Shōji come in. Inoue-san can't come today because she's on the showroom's reception desk.
+    next: mori_hi
+
+  mori_hi:
+    type: line
+    speaker: mori
+    text: 本日は、お時間をいただき、ありがとうございます。松田から、いろいろ聞いております。今日は、実際に動くところを拝見できると聞いて、楽しみにしてまいりました。
+    source: authored
+    hints:
+      ja: 森課長は、実際に動くシステムを見るのを、楽しみにしていました。
+      note: 「実際に」＝本当に。「拝見する」＝見る（謙譲語）。自分の会社の人は「松田」と、さんをつけないで言う。
+      en: Thank you for your time today. I've heard a great deal from Matsuda. I was told we'd see it actually working today, so I've been looking forward to this.
+    teach: { words: [実際, 拝見] }
+    next: bucho_open
+
+  bucho_open:
+    type: line
+    speaker: yamamoto
+    text: こちらこそ、ありがとうございます。本日は、キャンセル待ちの機能をご覧いただきます。説明は、担当の{player}からいたします。
+    source: authored
+    hints:
+      ja: 部長は、今日はキャンセル待ちを見せる、と言いました。説明は、担当のあなたがします。
+      note: 「ご覧いただく」＝見てもらう（ていねいな言い方）。「担当」＝その仕事をする人。
+      en: Thank you for coming. Today we'll be showing you the waiting-list feature. Our lead on it will explain.
+    teach: { words: [機能, 担当] }
+    next: c_start
+
+  # Both fine (not tracked).
+  c_start:
+    type: choice
+    text: 始めよう。
+    source: authored
+    hints:
+      ja: お客様に、ていねいに始めのあいさつをしましょう。どちらを選んでもいいです。
+      note: 「〜させていただきます」＝〜します、のていねいな言い方。
+      en: Time to start.
+    options:
+      - { text: では、始めさせていただきます。まず、今日の三時の枠をご覧ください。, en: "Then let me begin. First, please take a look at today's three o'clock slot.", next: setup }
+      - { text: よろしくお願いいたします。テスト用の画面で、順番にお見せします。, en: "Thank you. I'll take you through it step by step on the test screens.", next: setup }
+
+  setup:
+    type: line
+    style: document
+    text: 【テスト環境】本日　十五時の枠：満席（予約一件）／キャンセル待ち：一番　松田様／二番　藤井／三番　高橋（申し込んだ順）／返事の待ち時間：デモ用に一分（本番は、当日三十分・それ以外は二時間）
+    source: authored
+    hints:
+      ja: 三時の枠は満席です。三人が待っています。デモなので、待つ時間は一分にしてあります。本当は、当日は三十分です。
+      note: 「環境」＝ここでは、システムを動かす場所。「満席」＝席が全部うまっている。「本番」＝練習ではない、本当の時。
+      en: "[Test environment] Today, 15:00 slot: full (one booking) / Waiting list: no. 1 Ms Matsuda / no. 2 Fujii / no. 3 Takahashi (in order of sign-up) / Reply time: one minute for the demo (live: thirty minutes on the same day, otherwise two hours)"
+    teach: { words: [環境, 満席, 本番] }
+    next: count_q
+
+  # Target: 三人 (the setup document), or 三名. Polite; 松田様 or 松田さん both natural to the client here.
+  count_q:
+    type: input
+    speaker: mori
+    text: 今、この三時の枠を待っているお客様は、何人ですか。
+    source: authored
+    hints:
+      ja: 画面のキャンセル待ちの名前を数えましょう。「三人です」「三名です」と答えましょう。
+      note: 「名」＝人を数える、ていねいな言葉。「〜を入れて」＝〜も数えて。
+      en: How many people are waiting for this three o'clock slot right now?
+    accept:
+      - prefix: ['', 今は、, 今、, 松田様を入れて、, 松田さんを入れて、]
+        core: [三人, 三人です, 三名, 三名です, 三名様です, 三人待っています, 三名お待ちです, 三人がお待ちです, 三名がお待ちです]
+    next: matsuda_reg
+
+  matsuda_reg:
+    type: line
+    speaker: matsuda
+    text: 一番目は、私なんです。先週、テスト用に、自分のメールを登録させていただきました。
+    source: authored
+    hints:
+      ja: 一番目に待っているのは、松田さんです。テストのために、自分のメールアドレスを入れました。
+      note: 「登録」＝名前やアドレスを、システムに入れておくこと。「〜させていただく」＝〜する（ていねいな言い方）。
+      en: The first one is me. Last week I registered my own e-mail address for the test.
+    teach: { words: [登録] }
+    next: cancel
+
+  cancel:
+    type: line
+    text: 藤井さんが、お客様の役で、スマホから三時の予約をキャンセルした。数秒後、松田さんのスマホが、テーブルの上で鳴った。
+    source: authored
+    hints:
+      ja: 藤井さんが、お客様のつもりで、予約をキャンセルしました。すぐに、松田さんのスマホにメールが来ました。
+      note: 「役」＝劇などで、その人になってすること。「数秒後」＝何秒か、あと。
+      en: Playing a customer, Fujii-san cancels the three o'clock booking from her phone. A few seconds later, Matsuda-san's phone buzzes on the table.
+    next: mail
+
+  mail:
+    type: line
+    style: document
+    text: 【大川商事ショールーム】ご希望の時間に、空きが出ました。本日十五時の枠をご予約される場合は、十四時十一分までに、下のボタンを押してください。［予約する］／お電話でのお問い合わせ：ショールーム　012-345-6789
+    source: authored
+    hints:
+      ja: 三時の枠が空いた、というメールです。決まった時間までにボタンを押すと、予約できます。いちばん下に、ショールームの電話番号があります。
+      note: 「空き」＝空いている所。「問い合わせ」＝わからないことを聞くこと。
+      en: "[Ōkawa Shōji Showroom] A slot has opened at the time you wanted. To book today's 15:00 slot, please press the button below by 14:11. [Book] / Enquiries by phone: Showroom 012-345-6789"
+    teach: { words: [空き, 問い合わせ] }
+    next: wait_q
+
+  # Target: 三十分 (the setup document; today's slot = same day). 二時間 (the other case) and 一分 (the demo setting)
+  # are rejected.
+  wait_q:
+    type: input
+    speaker: mori
+    text: デモでは一分ですね。本番では、今日の枠ですから、松田が返事をしなかったら、どのくらいで次のお客様に行くんでしたか。
+    source: authored
+    hints:
+      ja: 当日のキャンセルは、待つ時間が短いです。画面に書いてあります。「三十分です」と答えましょう。
+      note: 「本番」＝本当に使う時。「当日」＝その日。「〜でしたか」＝前に決めたことを確かめる言い方。
+      en: In the demo it's one minute, then. In real use, since it's today's slot, if Matsuda doesn't reply, how long was it before it goes to the next person?
+    accept:
+      - prefix: ['', 当日なので、, 当日ですので、, 本番では、, 当日は、, 今日の枠なので、, 今日の枠ですので、]
+        core: [三十分, 三十分です, 三十分後です, 三十分待ちます, 三十分お待ちします, 三十分後に次の方に送られます, 三十分後に次のお客様に送られます, 三十分後に次の方にメールが行きます, 三十分後に次のお客様にメールが行きます, 三十分たったら次の方に送られます, 三十分たったら次のお客様に送られます, 三十分で次の方に行きます, 三十分で次のお客様に行きます, 三十分で次の方に送られます, 三十分です当日なので, 三十分後に次の方に行きます, 三十分だけです, 三十分になります, 三十分でした]
+    next: next_mail
+
+  next_mail:
+    type: line
+    text: 松田さんは、わざとボタンを押さずに待った。一分たつと、今度は藤井さんのスマホが鳴った。二番目の人に、同じメールが届いている。
+    source: authored
+    hints:
+      ja: 松田さんはボタンを押しませんでした。一分後、二番目の藤井さんにメールが来ました。
+      note: 「わざと」＝そうしようと思って、する。「押さずに」＝押さないで。
+      en: Matsuda-san deliberately waits without pressing the button. After a minute, this time Fujii-san's phone buzzes. The same mail has reached the second person.
+    next: mori_sureba
+
+  mori_sureba:
+    type: line
+    speaker: mori
+    text: なるほど。順番に行くんですね。では、もし三人とも返事がないとしたら、どうなりますか。
+    source: authored
+    hints:
+      ja: 三人とも返事をしなかったら、どうなるか、森課長は知りたいです。
+      note: 「〜としたら」＝本当かどうかはわからないが、そうだと考えてみると。「三人とも」＝三人全部。
+      en: I see. It goes down the list in order. Then, supposing none of the three replies, what happens?
+    teach: { grammar: [g-to-sureba] }
+    next: c_explain
+
+  # Both fine (not tracked); both lead to the red notice.
+  c_explain:
+    type: choice
+    text: 最後の人まで返事がないとすれば、受付の画面の出番だ。
+    source: authored
+    hints:
+      ja: 受付の画面に赤い字が出ることを、説明しましょう。どちらを選んでもいいです。
+      note: 「〜とすれば」＝そうだと考えると。「出番」＝その人や物が、働く時。
+      en: If nobody replies down to the last person, that's when the reception screen comes in.
+    teach: { grammar: [g-to-sureba] }
+    options:
+      - { text: その時は、枠がふつうの空き枠に戻って、受付の予約一覧の画面に、赤い字でお知らせが出ます。, en: "In that case the slot goes back to being a normal free slot, and a notice in red appears on reception's booking-list screen.", next: red }
+      - { text: 高橋の分の一分を待って、受付の画面をご覧いただけますか。, en: "Could we wait out Takahashi's minute and then have a look at the reception screen?", next: red }
+
+  red:
+    type: line
+    style: document
+    text: 【受付・予約一覧】（画面のいちばん上に、赤い字で）お知らせ：本日十五時の枠は、キャンセル待ちのお客様から返事がありませんでした。ふつうの空き枠に戻しました。
+    source: authored
+    hints:
+      ja: 受付の画面の上に、赤い字のお知らせが出ました。三時の枠は、ふつうの空いている枠になりました。
+      note: 「お知らせ」＝人に伝えること。「戻す」＝前の所や形に、また帰す。
+      en: "[Reception · Booking list] (in red at the very top of the screen) Notice: no one on the waiting list replied for today's 15:00 slot. It has been returned to a normal free slot."
+    teach: { words: [お知らせ, 戻す] }
+    next: mori_tsumari
+
+  mori_tsumari:
+    type: line
+    speaker: mori
+    text: つまり、受付の井上は、この赤い字が出た時だけ動けばいい、ということですね。
+    source: authored
+    hints:
+      ja: 受付の人は、赤い字が出た時だけ、何かをすればいいです。森課長は、話をまとめています。
+      note: 「つまり、〜ということです」＝前の話を、別の言葉でまとめる言い方。「動く」＝ここでは、仕事をする。
+      en: In other words, Inoue at reception only has to act when this red text comes up. Is that right?
+    teach: { grammar: [g-tsumari-to-iu-koto] }
+    next: c_yes
+
+  # Both fine (not tracked).
+  c_yes:
+    type: choice
+    text: 森課長の言うとおりだ。
+    source: authored
+    hints:
+      ja: 「はい」と答えて、少し説明を足しましょう。どちらを選んでもいいです。
+      note: 「〜どおり」＝〜と同じように。
+      en: Mori-kachō has it exactly.
+    options:
+      - { text: はい、そういうことです。それまでは、システムが一人ずつメールをお送りします。, en: "Yes, that's right. Until then, the system mails people one at a time.", next: matsuda_tsumari }
+      - { text: はい。赤い字が出たら、その枠は、またふつうに予約できるようになっています。, en: "Yes. Once the red text appears, that slot can be booked normally again.", next: matsuda_tsumari }
+
+  matsuda_tsumari:
+    type: line
+    speaker: matsuda
+    text: メールのお客様については、井上が一人ずつお電話する必要は、もうない、ということですね。井上、きっと喜びます。
+    source: authored
+    hints:
+      ja: メールで待っているお客様には、井上さんが電話しなくてもよくなります。井上さんは喜ぶでしょう。
+      note: 「〜については」＝〜のことは。「必要」＝しなければならないこと。「〜ということですね」＝話をまとめて確かめる言い方。
+      en: So for customers on mail, Inoue no longer needs to phone them one by one. She'll be delighted, I'm sure.
+    teach: { words: [必要], grammar: [g-tsumari-to-iu-koto] }
+    next: mori_late
+
+  mori_late:
+    type: line
+    speaker: mori
+    text: 一つ、伺ってもいいですか。お客様が、時間を過ぎてからボタンを押したら、どうなりますか。
+    source: authored
+    hints:
+      ja: 決まった時間のあとで、ボタンを押したら、どうなるか、森課長は知りたいです。
+      note: 「伺う」＝聞く（謙譲語）。「過ぎる」＝決まった時間よりあとになる。
+      en: May I ask one thing? What happens if a customer presses the button after the time is up?
+    teach: { words: [過ぎる] }
+    next: expired
+
+  expired:
+    type: line
+    style: document
+    text: （松田さんが、今、メールのボタンを押すと）申し訳ございません。お返事の期限が過ぎたため、このご案内は終了しました。ほかの空いている時間は、ふつうの予約画面からお申し込みいただけます。
+    source: authored
+    hints:
+      ja: 時間を過ぎてボタンを押すと、もう予約できない、という画面が出ます。ほかの時間は、ふつうの画面から予約できます。
+      note: 「期限」＝それまでにしなければならない、最後の時。「終了」＝終わること。「案内」＝人に知らせて、教えること。
+      en: "(Matsuda-san presses the button in her mail now:) We are sorry. The reply deadline has passed, so this offer has ended. Other free times can be booked from the normal booking screen."
+    teach: { words: [期限] }
+    next: mori_test
+
+  mori_test:
+    type: line
+    speaker: mori
+    text: 先に申し込んだお客様が損をしない、ということですね。よくできています。テストは、どのくらいされたんですか。
+    source: authored
+    hints:
+      ja: 順番が守られるので、いいシステムだと森課長は思っています。テストについて聞いています。
+      note: 「損をする」＝なくしたり、悪くなったりする。「される」＝する（尊敬語）。
+      en: So whoever signed up first never loses out. It's very well made. How much testing did you do?
+    next: c_test
+
+  # The slip: 藤井さん with さん and くださる in front of the client. c_test_again offers the other two.
+  c_test:
+    type: choice
+    text: テストをしたのは、藤井さんだ。
+    source: authored
+    hints:
+      ja: お客様に、だれがテストをしたか、話しましょう。
+      note: 社外の人に、自分の会社の人のことを言う時の言い方に、気をつけましょう。
+      en: Fujii-san is the one who did the testing.
+    options:
+      - { text: 月曜日から三日間、藤井が全体のテストをいたしました。, en: "Fujii tested the whole system over three days, starting Monday.", next: mori_ue }
+      - { text: 藤井が担当して、朝早い時間のキャンセルも含めて、細かくテストいたしました。, en: "Fujii was in charge, and we tested in detail, including cancellations early in the morning.", next: mori_ue }
+      - text: 藤井さんが、三日間、全部テストしてくださいました。
+        en: "Fujii-san kindly did all the testing for us, over three days."
+        next: slip_reply
+        etiquette:
+          ja: お客様の前では、自分の会社の人を「藤井」と、さんをつけないで言うことが多いです。「〜してくださいました」も、自分の会社の人には使わないのが、ふつうです。
+          en: In front of a client, people usually name their own colleagues without さん (藤井), and don't use くださる for what their own side did.
+
+  slip_reply:
+    type: line
+    text: 部長が、小さくせきをした。藤井さんは、下を向いて赤くなっている。お客様の前で、自分の会社の人を、お客様のように言ってしまった。
+    source: authored
+    hints:
+      ja: 部長が、小さなせきで知らせました。お客様の前では、自分の会社の人に「さん」や「くださる」を使いません。
+      note: 「せきをする」＝のどから、短く音を出す。「下を向く」＝下のほうを見る。
+      en: The department head gives a small cough. Fujii-san looks down, going red. In front of the client, I've talked about my own colleague as if she were a customer.
+    next: c_test_again
+
+  c_test_again:
+    type: choice
+    text: 言い直そう。
+    source: authored
+    hints:
+      ja: 「藤井が」と言い直しましょう。
+      note: 「言い直す」＝もう一度、正しく言う。
+      en: I'll say it again properly.
+    options:
+      - { text: 失礼いたしました。月曜日から三日間、藤井が全体のテストをいたしました。, en: "I beg your pardon. Fujii tested the whole system over three days, starting Monday.", next: mori_ue }
+      - { text: 失礼しました。藤井が担当して、朝早い時間のキャンセルも含めて、細かくテストいたしました。, en: "Excuse me. Fujii was in charge, and we tested in detail, including early-morning cancellations.", next: mori_ue }
+
+  mori_ue:
+    type: line
+    speaker: mori
+    text: 安心しました。今日のデモの内容を、受付の井上にも実際に使ってもらった上で、来週、正式にお返事します。
+    source: authored
+    hints:
+      ja: 森課長は、安心しました。井上さんに使ってもらってから、来週、ちゃんと返事をします。
+      note: 「〜た上で」＝〜をしてから、それをもとに。「正式に」＝きちんと決まった形で。
+      en: That's reassuring. We'll have Inoue at reception actually try out what you showed us today, and then give you our formal answer next week.
+    teach: { words: [安心, 正式], grammar: [g-ta-ue-de] }
+    next: bucho_ue
+
+  bucho_ue:
+    type: line
+    speaker: yamamoto
+    text: ありがとうございます。井上様のご意見を伺った上で、直すところがあれば、すぐに対応いたします。ノートのお客様の画面も、来週の打ち合わせで、ご相談させてください。
+    source: authored
+    hints:
+      ja: 部長は、井上さんの意見を聞いてから、直す所をすぐ直す、と言いました。ノートのお客様の画面は、来週話します。
+      note: 「〜た上で」＝〜をしてから。「対応する」＝ここでは、必要なことをする。「打ち合わせ」＝仕事の相談をする会。
+      en: Thank you. Once we've heard Inoue-sama's comments, we'll deal right away with anything that needs changing. And please let us discuss the screen for the notebook customers at next week's meeting.
+    teach: { words: [意見, 対応], grammar: [g-ta-ue-de] }
+    next: seeoff
+
+  seeoff:
+    type: line
+    text: 三時前、エレベーターの前でお見送りをした。ドアが閉まる直前、森課長が「藤井さん、ありがとうございました」と頭を下げた。藤井さんは、深く、深くおじぎを返した。
+    source: authored
+    hints:
+      ja: お客様が帰りました。エレベーターで、森課長が藤井さんにお礼を言いました。藤井さんも、ていねいにおじぎをしました。
+      note: 「お見送り」＝帰る人を、そこまで行って送ること。「直前」＝すぐ前。「おじぎ」＝頭を下げるあいさつ。
+      en: Just before three, we see them off at the lift. Right before the doors close, Mori-kachō bows and says, "Thank you, Fujii-san." Fujii-san bows back, deeply, very deeply.
+    next: close
+
+  close:
+    type: line
+    speaker: takahashi
+    text: ええデモでしたわ。赤い字が出た時、森課長、身を乗り出してはりましたで。部長も、今日は二人とも、早よ帰ってええ、言うてはりましたわ。
+    source: authored
+    hints:
+      ja: 高橋さんは、いいデモだった、と言っています。森課長は、赤い字を、よく見ていました。部長は、今日は早く帰っていい、と言いました。
+      note: 関西の言い方：「ええ」＝いい、「はりました」＝ていました（ていねい）、「早よ」＝早く、「言うて」＝言って。「身を乗り出す」＝興味があって、体を前に出す。
+      en: That was a good demo. When the red text came up, Mori-kachō was leaning right forward. And the boss said you two can head off early today.
+    next: done
+
+  done:
+    type: end
