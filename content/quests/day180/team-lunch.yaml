@@ -1,0 +1,406 @@
+# Day 180, 昼 at the office (Friday 28 May 2027; all profiles; story ruling 6; C T). News 180: 梅雨入り likely this
+#   weekend (Saturday), about a week earlier than usual. A grey, close day; it has not rained yet. 中村さん suggests the
+#   team eat together at the big desk instead of going out. 鈴木さん booked his cloud exam last night: Sat 19 June,
+#   十時, at 「ひかりテストセンター」 in front of the station two stops past the office station (on the PC; 受付 from
+#   九時半). Asking what happens if he fails is the slip (中村さん: before an exam people avoid 落ちる／すべる). 中村さん
+#   makes tea and asks the date for the team calendar; 鈴木さん has his mouth full, so the player answers (typed). 高橋さん's
+#   大阪 梅雨 story (Kansai): 梅田's huge underground (「梅田ダンジョン」); in his first year he carried no umbrella, got
+#   lost underground, came out of an unknown exit into a downpour and arrived soaked; now a folding umbrella in his bag.
+# Canon before today: day 117/143 (鈴木さん's June cloud exam; the study group Mon/Wed 六時〜七時), day 166 (mock 七十二点,
+#   security weak; 高橋さん failed his first cloud exam in 大阪; word cards; 藤井さん asked to see them), day 169 (the
+#   player keeps a 折りたたみ傘 in her bag), day 174 (藤井さん's yellow boots). 部長 is not at the lunch.
+# Flow: open → n_rain (かもしれません) → f_early (Tatoeba) → lunch → s_news → c_react (choice, both fine) → s_place → t_good → s_worry
+#   (かもしれません) → c_worry (choice; etiquette: 「もし落ちたら」 → s_slip → n_slip → c_worry_again) → f_cards →
+#   n_tea (お茶が入りました: g-jidoushi-tadoushi repeat) → s_mouth → type_date (typed; bare 土曜日 → b_sat) → n_cal →
+#   n_ask → t_story → t_lost → f_dungeon → f_dungeon2 → c_story (choice, both fine) → t_now (かもしれません) → close → done.
+# Grammar target (all-profile nodes, no variants, on every path):
+#   g-kamoshiremasen: n_rain (明日から梅雨入りかもしれませんね), s_worry (本番は模試より難しいかもしれません),
+#     t_now (月曜日は、電車も遅れるかもしれませんね).
+#   Review: g-jidoushi-tadoushi (n_tea: お茶、入りましたよ — the soft intransitive for something she did).
+# Speech: 中村さん polite (a little older than the player); 鈴木さん polite; 藤井さん polite; 高橋さん polite with Kansai
+#   (ええ, やない, ですわ, せやから, しもて, 持たんと, 知らん, ほんなら, 乗っとこ). The player's options have no first person.
+# validate warnings kept: 六月十九日, 九時半, 二つ先, 三週間, 一年目 (merged dates, times and counts; not taught).
+# Etiquette point (hedged): before someone's exam many people avoid words like 落ちる and すべる; asking about failing
+#   can sound as if you expect it.
+# New canon (docs/canon.md "Day 180 team lunch"). Reads: none. Flags set: none.
+id: day180-team-lunch
+title: 昼・みんなでお昼
+review: unreviewed
+start: open
+readings:
+  六月十九日: ろくがつじゅうくにち
+  十九日: じゅうくにち
+  十時: じゅうじ
+  九時半: くじはん
+  梅雨入り: つゆいり
+  生姜焼き: しょうがやき
+  二つ先: ふたつさき
+  一年目: いちねんめ
+  梅田: うめだ
+  地下街: ちかがい
+  三週間: さんしゅうかん
+  一本: いっぽん
+  天気予報: てんきよほう
+  弁当箱: べんとうばこ
+  折りたたみ傘: おりたたみがさ
+senses:
+  入る: { id: 1465590, sense: 12 }    # お茶、入りましたよ: "to be ready (of tea, coffee, etc.)"
+  応援: { id: 1179840, sense: 2 }     # cheering him on
+  受ける: { id: 1329590, sense: 5 }   # 試験を受ける: "to take (a test)"
+nodes:
+  open:
+    type: line
+    text: 金曜日のお昼。朝から空がどんよりしていて、蒸し暑い。中村さんの一言で、今日はみんなで、大きい机でお昼を食べることになった。
+    source: authored
+    hints:
+      ja: 金曜日の昼です。空が暗くて、暑くて、空気がしめっています。今日は、チームのみんなで、一緒にお昼を食べます。
+      note: 「どんより」＝雲が多くて、暗い様子。「一言」＝短い言葉。「〜ことになった」＝そう決まった。
+      en: Friday lunchtime. The sky has been heavy and grey since morning, and it's muggy. At a word from Nakamura-san, we're all eating lunch together at the big desk today.
+    teach: { words: [どんより] }
+    next: n_rain
+
+  n_rain:
+    type: line
+    speaker: nakamura
+    text: 天気予報で言ってましたけど、明日から梅雨入りかもしれませんね。今日は外に食べに行くのは、やめておきましょう。
+    source: authored
+    hints:
+      ja: 天気予報によると、明日、梅雨が始まる可能性があります。今日は、外で食べないで、会社で食べましょう。
+      note: 「梅雨入り」＝梅雨が始まること。「〜かもしれません」＝そうなる可能性があるけれど、はっきりわからない。「名詞＋かもしれません」（「だ」はつけない）。
+      en: The weather forecast said the rainy season might start tomorrow. Let's not go out for lunch today.
+    teach: { words: [梅雨入り, 天気予報], grammar: [g-kamoshiremasen] }
+    next: f_early
+
+  f_early:
+    type: line
+    speaker: fujii
+    text: 今年は、梅雨入りが早いですね。
+    source: tatoeba:11857926
+    hints:
+      ja: 藤井さんは、今年は、いつもの年より早く梅雨が始まる、と思っています。
+      note: 「梅雨入りが早い」＝いつもの年より早く、梅雨が始まる。
+      en: The rainy season's starting early this year, isn't it.
+    next: lunch
+
+  lunch:
+    type: line
+    text: 鈴木さんはコンビニのおにぎりを二つ、高橋さんは豚の生姜焼き弁当。藤井さんは、小さなお弁当箱を広げている。毎朝、自分で作っているらしい。
+    source: authored
+    hints:
+      ja: みんな、お昼ご飯を出しました。鈴木さんはおにぎり、高橋さんはお弁当。藤井さんは、自分で作ったお弁当です。
+      note: 「生姜焼き」＝しょうがの味の、焼いた肉。「広げる」＝ここでは、出して、食べられるようにすること。「〜らしい」＝聞いた話では〜。
+      en: Suzuki-san has two convenience-store rice balls, Takahashi-san a ginger-pork bento. Fujii-san is opening a little lunch box. Apparently she makes it herself every morning.
+    teach: { words: [生姜焼き, 弁当箱] }
+    next: s_news
+
+  s_news:
+    type: line
+    speaker: suzuki
+    text: あの、実は、昨日の夜、クラウドの試験を申し込みました。六月十九日の土曜日、十時からです。
+    source: authored
+    hints:
+      ja: 鈴木さんは、昨日、クラウドの試験の申し込みをしました。試験は、六月十九日、土曜日の十時からです。
+      note: 「申し込む」＝試験やイベントに出たい、と伝えて、登録すること。「実は」＝今まで言っていなかったことを話す時の言い方。
+      en: Um, actually, I signed up for the cloud exam last night. Saturday the nineteenth of June, from ten.
+    teach: { words: [申し込む, 試験] }
+    next: c_react
+
+  # Both fine (not tracked).
+  c_react:
+    type: choice
+    text: 鈴木さんは、少し照れくさそうに、スマホの申し込み完了の画面を見せてくれた。
+    source: authored
+    hints:
+      ja: 鈴木さんに、何か言いましょう。どちらを選んでもいいです。
+      note: 「照れくさい」＝人に見られて、少しはずかしい。「完了」＝全部終わること。「いよいよ」＝待っていた時が、とうとう近くなった。
+      en: A little sheepishly, Suzuki-san shows me the "application complete" screen on his phone.
+    teach: { words: [照れくさい] }
+    options:
+      - text: いよいよですね！
+        en: It's really happening!
+        next: s_place
+      - text: 会場は、どこなんですか？
+        en: Where's the venue?
+        next: s_place
+
+  s_place:
+    type: line
+    speaker: suzuki
+    text: 会社の駅から二つ先の駅の前にある、「ひかりテストセンター」っていう所です。パソコンで受ける試験で、受付は九時半からです。
+    source: authored
+    hints:
+      ja: 試験の場所は、会社の駅から二つ目の駅の前です。パソコンで受けます。九時半から受付をします。
+      note: 「二つ先」＝そこから、二つ向こう。「試験を受ける」＝試験をすること。「受付」＝来た人の名前などを確かめる所。
+      en: It's a place called Hikari Test Centre, in front of the station two stops past ours. It's a computer-based exam, and check-in opens at half past nine.
+    teach: { words: [受ける] }
+    next: t_good
+
+  t_good:
+    type: line
+    speaker: takahashi
+    text: ええやないですか。あと三週間あったら、セキュリティも十分間に合いますわ。
+    source: authored
+    hints:
+      ja: 高橋さんは、いいと思っています。試験まで三週間あるので、セキュリティの勉強も間に合います。
+      note: 「ええやないですか」＝「いいじゃないですか」（関西の言い方）。「間に合う」＝時間までに、できる。「〜ますわ」＝関西の、やわらかい言い方。
+      en: That's great, isn't it? With three weeks to go, you'll have plenty of time for security too.
+    teach: { words: [間に合う] }
+    next: s_worry
+
+  s_worry:
+    type: line
+    speaker: suzuki
+    text: でも、本番は模試より難しいかもしれません。……正直、毎晩、寝る前に、そればかり考えてしまうんです。
+    source: authored
+    hints:
+      ja: 鈴木さんは、本当の試験は、練習の試験より難しいと思って、心配しています。毎晩、そのことを考えます。
+      note: 「本番」＝練習ではない、本当の時。「模試」＝練習の試験。「〜かもしれません」＝そうなる可能性がある。「正直」＝本当のことを言うと。
+      en: But the real thing might be harder than the mock. ...Honestly, it's all I think about every night before I go to sleep.
+    teach: { words: [本番], grammar: [g-kamoshiremasen] }
+    next: c_worry
+
+  # Options 1 and 3 fine; option 2 is the slip (its en is literal) → s_slip → n_slip → c_worry_again (the other two).
+  c_worry:
+    type: choice
+    text: 鈴木さんは、おにぎりを持ったまま、ため息をついた。
+    source: authored
+    hints:
+      ja: 心配している鈴木さんに、何と言いますか。試験の前の人の気持ちを考えましょう。
+      note: 「〜たまま」＝その状態を続けて。「ため息をつく」＝長く息をはく。
+      en: Suzuki-san sighs, rice ball still in hand.
+    options:
+      - text: 大丈夫ですよ。勉強会もありますし。
+        en: You'll be fine. There's the study group, too.
+        next: f_cards
+      - text: もし落ちたら、次はいつ受けられるんですか？
+        en: If you fail, when can you take it next?
+        next: s_slip
+        etiquette:
+          ja: 試験の前の人に「落ちたら」と聞くと、落ちると思っているように聞こえることがあります。試験の前は、「落ちる」「すべる」のような言葉を、言わないようにする人が多いです。
+          en: Asking someone about failing before their exam can sound as if you expect them to fail. Before an exam, many people avoid words like 落ちる ("fail") and すべる ("slip").
+      - text: 毎朝、電車で問題集をやってるじゃないですか。
+        en: You do the practice questions on the train every morning, don't you?
+        next: f_cards
+
+  s_slip:
+    type: line
+    speaker: suzuki
+    text: え……。落ちるのは、もう決まりですか……。
+    source: authored
+    hints:
+      ja: 鈴木さんは、がっかりしています。「落ちる」と言われて、悲しくなりました。
+      note: 「決まり」＝もう決まっていること。
+      en: Huh... So failing's already a done deal, is it...
+    next: n_slip
+
+  n_slip:
+    type: line
+    speaker: nakamura
+    text: '{player}さん、試験の前の人に「落ちたら」は、ちょっと……。受験の前は、「落ちる」も「すべる」も、言わないようにするものですよ。'
+    source: authored
+    hints:
+      ja: 試験の前の人に、「落ちる」「すべる」と言わないほうがいいです。
+      note: 「受験」＝試験を受けること。「すべる」＝ここでは、試験に落ちること。「〜ものです」＝ふつうはそうする、という言い方。
+      en: "{player}-san, asking someone \"what if you fail\" before their exam is a bit... Before an exam, people try not to say \"fail\" or \"slip\"."
+    teach: { words: [受験] }
+    next: c_worry_again
+
+  c_worry_again:
+    type: choice
+    text: しまった。いちばん聞きたくない言葉だったかもしれない。
+    source: authored
+    hints:
+      ja: 鈴木さんに謝って、はげましましょう。
+      note: 「しまった」＝失敗した時に言う言葉。「はげます」＝元気が出るように、言葉をかける。
+      en: Oops. That might have been the last thing he wanted to hear.
+    options:
+      - text: ごめんなさい。勉強会もありますし、大丈夫ですよ。
+        en: Sorry. There's the study group, too — you'll be fine.
+        next: f_cards
+      - text: すみません。毎朝、電車で問題集をやってるじゃないですか。
+        en: Sorry. You do the practice questions on the train every morning, don't you?
+        next: f_cards
+
+  f_cards:
+    type: line
+    speaker: fujii
+    text: 鈴木さんの単語カード、私も見せてもらってます。セキュリティの用語、もう半分ぐらい覚えたって、言ってましたよね。
+    source: authored
+    hints:
+      ja: 藤井さんも、鈴木さんの単語カードを見ています。鈴木さんは、セキュリティの言葉を、もう半分覚えました。
+      note: 「単語カード」＝言葉を覚えるための、小さいカード。「用語」＝その分野で使う、決まった言葉。
+      en: I've been looking at your word cards too. You said you've already learnt about half the security terms, didn't you?
+    teach: { words: [用語] }
+    next: n_tea
+
+  n_tea:
+    type: line
+    speaker: nakamura
+    text: お茶、入りましたよ。……あ、鈴木さんの試験の話？ チームのカレンダーに書いておきますね。
+    source: authored
+    hints:
+      ja: 中村さんが、みんなのお茶をいれてきました。鈴木さんの試験の日を、カレンダーに書きます。
+      note: 「お茶が入りました」＝お茶ができました。自分がいれたお茶を、自動詞でやわらかく言う言い方（「お茶をいれました」より、ていねいに聞こえる）。
+      en: The tea's ready. ...Oh, are we talking about Suzuki-san's exam? I'll put it on the team calendar.
+    teach: { words: [入る], grammar: [g-jidoushi-tadoushi] }
+    next: s_mouth
+
+  s_mouth:
+    type: line
+    text: 鈴木さんは、ちょうどおにぎりを口いっぱいにほおばったところだ。こちらを見て、何度もうなずいている。代わりに答えてください、という顔だ。
+    source: authored
+    hints:
+      ja: 鈴木さんは、口の中にご飯がたくさん入っていて、話せません。代わりに、試験の日を答えましょう。
+      note: 「ほおばる」＝口いっぱいに、食べ物を入れる。「うなずく」＝「はい」の意味で、頭を下に動かす。「代わりに」＝その人ではなく、別の人が。
+      en: Suzuki-san has just stuffed his mouth full of rice ball. He looks at me and nods again and again. His face says "please answer for me".
+    teach: { words: [ほおばる, うなずく] }
+    next: type_date
+
+  # Typed: the exam date for the calendar. The day (with or without month, weekday, time) → n_cal; a bare 土曜日 (no
+  #   date) → b_sat (鈴木さん swallows and gives the date). The time alone (十時です) is in neither list: 中村さん asked
+  #   for the day, not the time.
+  type_date:
+    type: input
+    speaker: nakamura
+    text: '{player}さん、聞いてました？ 何日でしたっけ？'
+    source: authored
+    hints:
+      ja: 鈴木さんは、さっき「六月十九日の土曜日」と言いました。例：「六月十九日です」
+      note: 「〜でしたっけ」＝前に聞いたことを、もう一度確かめる言い方。
+      en: "{player}-san, were you listening? What date was it?"
+    accept:
+      - 六月十九日です
+      - prefix: ['', 試験は、, 鈴木さんの試験は、, たしか、]
+        core: [六月十九日です, 六月十九日, 十九日です, 十九日, 六月十九日の土曜日です, 六月十九日の土曜日, 十九日の土曜日です,
+          十九日の土曜日, 六月十九日、土曜日です, 十九日、土曜日です, 六月十九日の十時からです, 十九日の十時からです,
+          六月十九日の土曜日の十時からです, 十九日の土曜日の十時からです, 六月十九日の十時です, 十九日の十時です,
+          来月の十九日です, 来月の十九日, 来月の十九日の土曜日です, 六月十九日だそうです, 十九日だそうです,
+          六月十九日だって, 十九日だって, 土曜日の十九日です, 六月の十九日です, 六月の十九日, 六月十九日、土曜日の十時からです, 十九日、土曜日の十時からです]
+    next: n_cal
+    branches:
+      - accept:
+          - prefix: ['', 試験は、, 鈴木さんの試験は、, たしか、]
+            core: [土曜日です, 土曜日, 土曜日の十時からです, 土曜日の十時です, 来月の土曜日です, 六月の土曜日です]
+        next: b_sat
+
+  b_sat:
+    type: line
+    speaker: suzuki
+    text: ……んぐ。十九日です、六月十九日の土曜日。すみません、口がいっぱいで。
+    source: authored
+    hints:
+      ja: 鈴木さんが、ご飯を飲みこんで、日にちを言いました。六月十九日です。
+      note: 「口がいっぱい」＝口の中に、食べ物がたくさんある。
+      en: ...Mmph. The nineteenth — Saturday the nineteenth of June. Sorry, my mouth was full.
+    next: n_cal
+
+  n_cal:
+    type: line
+    speaker: nakamura
+    text: 六月十九日、土曜日、十時……と。はい、書きました。みんなで、心の中で応援しましょうね。
+    source: authored
+    hints:
+      ja: 中村さんは、カレンダーに試験の日を書きました。みんなで、鈴木さんを応援します。
+      note: 「応援する」＝がんばっている人に、元気が出るようにすること。「心の中で」＝口に出さないで。
+      en: Saturday the nineteenth of June, ten o'clock... there. Done. Let's all cheer him on in our hearts.
+    teach: { words: [応援] }
+    next: n_ask
+
+  n_ask:
+    type: line
+    speaker: nakamura
+    text: そういえば、高橋さん。大阪の梅雨って、どんな感じでした？
+    source: authored
+    hints:
+      ja: 中村さんは、高橋さんに、大阪の梅雨のことを聞きました。
+      note: 「そういえば」＝話を変えて、思い出したことを言う時の言葉。「どんな感じ」＝どんな様子。
+      en: By the way, Takahashi-san. What was the rainy season like in Osaka?
+    next: t_story
+
+  t_story:
+    type: line
+    speaker: takahashi
+    text: 大阪はね、梅田の地下街がめっちゃ広いんですわ。雨の日でも、駅から会社まで、ずっと地下を歩いて行けるんです。せやから、一年目は、傘も持たんと通ってました。
+    source: authored
+    hints:
+      ja: 大阪の梅田には、とても広い地下の町があります。雨の日も、地下を歩いて会社に行けました。それで、高橋さんは、傘を持っていませんでした。
+      note: 「地下街」＝地下にある、店が並んだ所。「めっちゃ」＝とても（くだけた言い方）。「せやから」＝だから（関西）。「持たんと」＝持たないで（関西）。
+      en: In Osaka, see, the underground shopping streets at Umeda are huge. Even on rainy days you can walk underground all the way from the station to the office. So in my first year I commuted without even an umbrella.
+    teach: { words: [地下街] }
+    next: t_lost
+
+  t_lost:
+    type: line
+    speaker: takahashi
+    text: ほんなら、ある朝、地下で道に迷ってしもて。知らん出口から外に出たら、どしゃ降りですわ。会社に着いた時には、もう、びしょびしょでした。
+    source: authored
+    hints:
+      ja: ある朝、高橋さんは地下で道がわからなくなりました。知らない出口から出たら、強い雨でした。会社に着いた時、服が全部ぬれていました。
+      note: 「迷う」＝道がわからなくなる。「〜てしもて」＝〜てしまって（関西）。「どしゃ降り」＝とても強い雨。「びしょびしょ」＝とてもぬれている様子。
+      en: Then one morning I got lost underground. I came out of an exit I didn't know, and it was pouring. By the time I got to the office I was soaked through.
+    teach: { words: [迷う, どしゃ降り] }
+    next: f_dungeon
+
+  f_dungeon:
+    type: line
+    speaker: fujii
+    text: 高橋さんでも、迷うんですか？
+    source: authored
+    hints:
+      ja: 藤井さんは、高橋さんが道に迷ったことに、おどろいています。
+      note: 「〜でも」＝〜のような人でさえ。
+      en: Even you get lost, Takahashi-san?
+    next: f_dungeon2
+
+  f_dungeon2:
+    type: line
+    speaker: takahashi
+    text: みんな迷いますよ。地元では、「梅田ダンジョン」て呼ばれてるぐらいですから。
+    source: authored
+    hints:
+      ja: 梅田の地下は、だれでも迷います。大阪の人は、ゲームの迷路のように「ダンジョン」と呼んでいます。
+      note: 「地元」＝その人が住んでいる町や、その辺り。「ダンジョン」＝ゲームに出てくる、迷路のような場所。「〜て呼ばれてる」＝〜と呼ばれている（話し言葉）。
+      en: Everyone gets lost. The locals even call it the "Umeda Dungeon".
+    next: c_story
+
+  # Both fine (not tracked).
+  c_story:
+    type: choice
+    text: 藤井さんと中村さんが笑っている。鈴木さんも、やっとおにぎりを飲みこんで笑った。
+    source: authored
+    hints:
+      ja: 高橋さんの話に、何か言いましょう。どちらを選んでもいいです。
+      note: 「飲みこむ」＝口の中の物を、のどの奥へ入れる。
+      en: Fujii-san and Nakamura-san are laughing. Suzuki-san, having finally swallowed his rice ball, laughs too.
+    options:
+      - text: 大きい駅の地下って、迷いますよね。
+        en: You do get lost under big stations, don't you.
+        next: t_now
+      - text: 今は、傘、持ってますか？
+        en: Do you carry an umbrella now?
+        next: t_now
+
+  t_now:
+    type: line
+    speaker: takahashi
+    text: 今は、ちゃんと折りたたみ傘を、かばんに入れてますわ。明日から梅雨入りやったら、月曜日は、電車も遅れるかもしれませんね。一本早いのに乗っとこかな。
+    source: authored
+    hints:
+      ja: 高橋さんは、今は、いつも小さい傘を持っています。梅雨が始まったら、電車が遅れる可能性があるので、早い電車に乗るつもりです。
+      note: 「〜やったら」＝〜だったら（関西）。「〜かもしれません」＝そうなる可能性がある。「一本早いの」＝一つ前の電車。「乗っとこかな」＝乗っておこうかな（関西の話し言葉）。
+      en: These days I keep a folding umbrella in my bag, properly. If the rainy season starts tomorrow, the trains might be late on Monday. Maybe I'll get one earlier.
+    teach: { words: [折りたたみ傘, 遅れる], grammar: [g-kamoshiremasen] }
+    next: close
+
+  close:
+    type: line
+    text: お昼休みが終わる。窓の外は、まだ降っていないけれど、雲はさっきより低い。ホワイトボードのカレンダーの六月十九日に、中村さんの丸い字で「鈴木さん　試験」と書いてあった。
+    source: authored
+    hints:
+      ja: 昼休みが終わりました。雨は、まだ降っていません。カレンダーの六月十九日に、「鈴木さん　試験」と書いてあります。
+      note: 「〜てある」＝だれかが書いて、それが残っている。「丸い字」＝形の丸い、やさしい感じの字。
+      en: "Lunch break is over. It still isn't raining outside, but the clouds are lower than before. On the whiteboard calendar, the nineteenth of June now says \"Suzuki-san — exam\" in Nakamura-san's round handwriting."
+    next: done
+
+  done:
+    type: end
