@@ -12,7 +12,7 @@ Month 5 gave a second quest to 105 one-quest points. The vault (`vault-suggest -
 
 Month 6 is the **second consolidation month**: every quest brings back two or three of these points, with the same rule as Month 5 (`teach: { grammar: [g-id] }` on a node every profile sees, the existing `g-*.yaml` note, no new notes). Order: shaky/learning first (weeks 26–27), then the N5/N4 new points (weeks 27–29), then the 37 oldest N3 points (weeks 29–30). The 23 youngest N3 points (first taught days 128–140) are left for Month 7.
 
-The story moves through 梅雨: phase 2 of the 大川商事 work (井上さん's notebook screen and the waiting count) from the formal yes to go-live on Fri 25 June, 藤井さん's first tests and her probation review, 鈴木さん's cloud exam on Sat 19 June, the 除湿機 at last, 梅シロップ with 佐藤さん and 蓮くん, 陽太くん's tests, 父の日, and in f-m the 月見寺 hydrangeas with ハルト on Sat 12 June.
+The story moves through 梅雨: phase 2 of the 大川商事 work (井上さん's notebook screen and the waiting count) from the formal yes to go-live on Fri 25 June, 藤井さん's first tests and her probation review, 鈴木さん's cloud exam (security is his weak spot) on Sat 19 June, the 除湿機 at last, 梅シロップ with 佐藤さん and 蓮くん, 陽太くん's tests, 父の日, and in f-m the 月見寺 hydrangeas with ハルト on Sat 12 June.
 
 ## Goals
 - **Third and second homes.** The "Bring back" column assigns 105 targets: 29 shaky/learning (3rd quest), 39 N5/N4 new (2nd quest), 37 N3 new (2nd quest). Each target is listed once.
@@ -27,7 +27,7 @@ Same as Months 1–5. News stays fictional. A target that doesn't fit its scene 
 ## Arcs
 - **大川商事 phase 2:** 森課長's formal yes (day 176) → planning (177) → 藤井さん's tests for the waiting count (178) → 井上さん's notebook-screen sketch (179) → kickoff call with 松田さん (183) → design (185) → build and failing tests (190, 192) → screen demo to 高橋さん (194) → release date fixed for Fri 25 June (197) → checklist, rehearsal, the last bug (204–207) → go-live at the showroom (208).
 - **藤井さん:** her first tests (178), the chain off her bicycle in the rain (183), her first solo bug fix (187), locked out (192), a failing test blamed on her that she didn't break (199), 部長 asks the player about her probation (205; the result, 本配属 on 1 July, is a Month 7 carry-over).
-- **鈴木さん:** two-week plan (186), 部長 lets her leave early (198), the team's good-luck (201), she passes on Sat 19 June (202), the celebration (204).
+- **鈴木さん:** two-week plan (186), 部長 lets him leave early (198), the team's good-luck (201), he passes on Sat 19 June (202), the celebration (204).
 - **梅雨 at home:** the umbrella back (176), the 除湿機 at the electronics store (179) and its delivery (180), 梅雨入り on Sat 29 May (news), 部屋干し (182), クールビズ (184), the hot night (207).
 - **Neighbours:** 佐藤さん's 梅 (181) → 梅シロップ with 蓮くん (188) → tasting it (196); 山口さん's summer reading list (185, 199); 茅の輪くぐり at the shrine (209).
 - **Family:** 陽太くん's tests (178) and results (187), his match video (188); 父の日: asking 母 (196), the present (197), posting it (200), the call with 父, polite as ever (203); おばあちゃん's blood pressure better (203); the お盆 dates (210).
