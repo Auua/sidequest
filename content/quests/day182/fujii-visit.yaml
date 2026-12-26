@@ -1,0 +1,371 @@
+# Day 182, 夕方 at home (Sunday 30 May 2027; all profiles; story ruling 8; C). News 182: a rainy Sunday. At 五時, folding
+#   the dry washing (day182-room-dry), the player hears a knock: 藤井さん (room 206, one floor down). The washing she did on
+#   Thursday still hasn't dried indoors; not enough towels, and tomorrow's blouse is still damp. Suggesting she's drying it
+#   wrong is the slip. 梅雨入り talk (そうですね: 仙台 hasn't started yet). She notices the player's room isn't damp and
+#   sees the 除湿機 (quiet, and the washing is dry: 〜し、〜し). The player lends it to her for the night (the coin
+#   laundry's dryers were all taken this morning, so that option leads back to the loan). They carry it down in the lift
+#   to 206 (her yellow polka-dot boots by the door, day 174); she'll bring it back Mon 31 May 夜 after work with the tank
+#   empty. She might buy one herself: the 家電量販店 by the station | try it tonight first (not tracked).
+# Canon before today: 藤井さん (206; from 仙台; polite to the player, who speaks casually to her; 忘れっぽい; day 126 the
+#   coin laundry's dryer 十分百円; day 174 rain gear and boots), day 179 (the denki-store), day 182 room-dry.
+# Flow: open → fujii_hi → fujii_wash (〜し、〜し: target) → c_react (choice; etiquette: blaming how she dries it → slip
+#   → c_react_again) → fujii_bad → c_rain (choice, both fine) → fujii_sou (そうですね: target) → fujii_sees → fujii_wow
+#   (〜し、〜し: target) → c_help (choice; option 2 → fujii_laundry → c_help_again, the loan only) → fujii_lend → c_lend
+#   (choice, both fine) → fujii_thanks → downstairs → fujii_room → fujii_buy → c_buy (choice, both fine; option 2 →
+#   fujii_try (そうですね)) → fujii_shop | fujii_try → close → done.
+# Grammar (bring-back targets, every profile, no variants):
+#   g-shi: fujii_wash (タオルも足りないし、明日着ていくブラウスも乾いていないし……), fujii_wow (音も静かだし、洗濯物も
+#     ちゃんと乾いているし……). New vs day14 (the aquarium's 病み上がりだし) and day145 (高橋さん on 牛タン).
+#   g-sou-desune: fujii_sou (そうですね。仙台は、まだ梅雨入り前なんです), fujii_try (option-2 path: そうですね。今夜使って
+#     みてから、考えます). New vs day35 (佐藤さん on the holidays).
+# Speech: 藤井さん polite to her senior; the player casual to her with no first person (no male variants needed).
+# Etiquette point (hedged): when someone comes to you with a small trouble, starting with how they did it wrong can
+#   sound like a telling-off; people usually show sympathy first, then help.
+# New canon (docs/canon.md "Day 182 fujii visit"). Reads: none. Flags set: none (the loan is canon for every player).
+id: day182-fujii-visit
+title: 夕方・藤井さんの洗濯物
+review: ai-checked
+start: open
+readings:
+  五時: ごじ
+  木曜日: もくようび
+  梅雨入り: つゆいり
+  除湿機: じょしつき
+  仙台: せんだい
+  二〇六号室: にまるろくごうしつ
+  家電量販店: かでんりょうはんてん
+  のぞき穴: のぞきあな
+  乾燥機: かんそうき
+  一週間: いっしゅうかん
+  生乾き: なまがわき
+  空: から
+senses:
+  除湿機: 1711250
+  水玉: { id: 1371410, sense: 2 }     # "polka dots"
+  ちゃんと: { id: 1007720, sense: 2 } # "properly"
+  働く: { id: 1451150, sense: 2 }     # a machine: "to function; to operate"
+  空: 1245280                        # 空にする: から, "empty"
+nodes:
+  open:
+    type: line
+    text: 夕方の五時。乾いた洗濯物をたたんでいると、ドアをノックする音がした。のぞき穴から見ると、藤井さんだ。
+    source: authored
+    hints:
+      ja: 夕方です。だれかが、ドアをたたきました。藤井さんです。
+      note: 「ノックする」＝ドアを軽くたたく。「のぞき穴」＝ドアの、外を見る小さな穴。
+      en: Five in the evening. I'm folding the dry washing when there's a knock at the door. Through the peephole — it's Fujii-san.
+    teach: { words: [ノック, のぞき穴] }
+    next: fujii_hi
+
+  fujii_hi:
+    type: line
+    speaker: fujii
+    text: '{player}さん、日曜日にすみません。……あの、ちょっと相談があって。'
+    source: authored
+    hints:
+      ja: 藤井さんは、日曜日に来たことを謝っています。何か、話したいことがあるそうです。
+      note: 「相談」＝困っていることを話して、意見を聞くこと。
+      en: Sorry to bother you on a Sunday. ...Um, there's something I wanted to ask your advice about.
+    teach: { words: [相談] }
+    next: fujii_wash
+
+  fujii_wash:
+    type: line
+    speaker: fujii
+    text: 木曜日に洗った洗濯物が、まだ乾かないんです。部屋の中に干しているんですけど、タオルも足りないし、明日着ていくブラウスも乾いていないし……。
+    source: authored
+    hints:
+      ja: 木曜日の洗濯物が、まだ乾きません。タオルが足りません。明日の服も、まだぬれています。困っています。
+      note: 「〜し、〜し」＝困っていることを、いくつかならべる言い方。「足りない」＝数や量が、いるだけない。
+      en: The washing I did on Thursday still isn't dry. I've hung it up indoors, but I'm running out of towels, and the blouse I need for tomorrow still isn't dry...
+    teach: { words: [足りる, ブラウス], grammar: [g-shi] }
+    next: c_react
+
+  # Options 1 and 2 fine; option 3 is the slip (its en is literal) → slip → c_react_again.
+  c_react:
+    type: choice
+    text: 藤井さんは、困った顔で、長袖のカーディガンの袖を引っぱっている。
+    source: authored
+    hints:
+      ja: 藤井さんに、何と言いますか。困って、相談に来た人です。
+      note: 「〜じゃない？」＝〜だと思う（くだけた言い方）。「干し方」＝干すやり方。
+      en: Fujii-san looks worried, tugging at the sleeves of her cardigan.
+    options:
+      - text: 木曜日から？ それは大変だったね。
+        en: Since Thursday? That must have been a pain.
+        next: fujii_bad
+      - text: この雨じゃ、乾かないよね。
+        en: With this rain, of course it won't dry.
+        next: fujii_bad
+      - text: 木曜日から？ 干し方が悪いんじゃない？
+        en: Since Thursday? Aren't you hanging it wrong?
+        next: slip
+        etiquette:
+          ja: 困って相談に来た人に、最初に「やり方が悪い」と言うと、叱っているように聞こえることがあります。ふつうは、まず「大変だったね」と気持ちをわかってから、手伝います。
+          en: When someone comes to you with a small trouble, starting with what they did wrong can sound like a telling-off. People usually show they understand first ("that must have been a pain"), then help.
+
+  slip:
+    type: line
+    speaker: fujii
+    text: ……そう、ですよね。私、こういうの、苦手で……。すみません、急に来て。
+    source: authored
+    hints:
+      ja: 藤井さんは、自分が悪いと思って、元気がなくなりました。
+      note: 「苦手」＝上手にできない、好きではない。「急に」＝前に言わないで、とつぜん。
+      en: ...Yeah, I suppose so. I'm hopeless at this sort of thing... Sorry for just turning up.
+    teach: { words: [苦手] }
+    next: c_react_again
+
+  c_react_again:
+    type: choice
+    text: しまった。藤井さんは、相談に来ただけなのに。
+    source: authored
+    hints:
+      ja: 謝って、藤井さんの気持ちをわかってあげましょう。
+      note: 「言い方」＝言うやり方、ことばの選び方。
+      en: Oops. She only came to ask for advice.
+    options:
+      - text: ごめん、言い方が悪かった。木曜日からじゃ、大変だったね。
+        en: Sorry, that came out wrong. Since Thursday — that must have been a pain.
+        next: fujii_bad
+      - text: ごめん。この雨じゃ、だれが干しても乾かないよね。
+        en: Sorry. In this rain, it wouldn't dry for anyone.
+        next: fujii_bad
+
+  fujii_bad:
+    type: line
+    speaker: fujii
+    text: はい……。部屋の中が、なんだか生乾きのにおいで。窓を開けても、外も雨ですし。
+    source: authored
+    hints:
+      ja: 部屋の中が、よく乾いていない洗濯物のにおいです。窓を開けても、外は雨です。
+      note: 「生乾き」＝まだ完全に乾いていないこと。「におい」＝鼻で感じるもの。
+      en: Yes... the whole room smells of damp washing. And even if I open the window, it's raining outside too.
+    teach: { words: [生乾き] }
+    next: c_rain
+
+  # Both fine (not tracked): both say something the two of them share, so 藤井さん agrees with そうですね.
+  c_rain:
+    type: choice
+    text: 廊下の窓の向こうで、雨が降り続いている。
+    source: authored
+    hints:
+      ja: 天気のことを、藤井さんに話しましょう。どちらを選んでもいいです。
+      note: 「梅雨入り」＝梅雨の季節が始まること。
+      en: Beyond the corridor window, the rain keeps falling.
+    options:
+      - text: 今年は、梅雨入りが早かったね。
+        en: The rainy season came early this year, didn't it.
+        next: fujii_sou
+      - text: 梅雨に入ったら、本当に毎日雨だね。
+        en: Now the rainy season's started, it really does rain every day.
+        next: fujii_sou
+
+  fujii_sou:
+    type: line
+    speaker: fujii
+    text: そうですね。仙台は、まだ梅雨入り前なんです。こっちは一週間以上早くて、心の準備が、まだでした。
+    source: authored
+    hints:
+      ja: 藤井さんも、同じ気持ちです。仙台は、まだ梅雨が始まっていません。
+      note: 「そうですね」＝相手と同じ気持ちだと言う。「心の準備」＝何かが起きる前に、気持ちを用意しておくこと。
+      en: It really did. In Sendai the rainy season hasn't even started yet. Here it came more than a week earlier — I wasn't ready for it.
+    teach: { words: [準備], grammar: [g-sou-desune] }
+    next: fujii_sees
+
+  fujii_sees:
+    type: line
+    speaker: fujii
+    text: ……あれ？ {player}さんの部屋、全然じめじめしていないですね。奥で、何か動いていますけど……。
+    source: authored
+    hints:
+      ja: 藤井さんは、あなたの部屋が、湿気がないことに気がつきました。部屋の奥の機械を見ています。
+      note: 「じめじめ」＝湿気が多くて、気持ちが悪い様子。「奥」＝入り口から遠い、中のほう。
+      en: ...Huh? Your flat isn't damp at all. There's something running at the back there...
+    teach: { words: [じめじめ] }
+    next: fujii_wow
+
+  fujii_wow:
+    type: line
+    speaker: fujii
+    text: これ、除湿機ですか！ 音も静かだし、洗濯物も、ちゃんと乾いているし……。いいなあ。
+    source: authored
+    hints:
+      ja: 藤井さんは、除湿機を見て、いいなと思いました。音が小さくて、洗濯物も乾いているからです。
+      note: 「〜し、〜し」＝よいところを、いくつかならべる。「ちゃんと」＝きちんと、しっかり。
+      en: Is that a dehumidifier? It's so quiet, and your washing's properly dry... I'm jealous.
+    teach: { words: [除湿機, ちゃんと], grammar: [g-shi] }
+    next: c_help
+
+  # Option 1 is the outcome; option 2 → fujii_laundry (the dryers were full this morning) → c_help_again (two wordings of the loan).
+  c_help:
+    type: choice
+    text: こっちの洗濯物は、もう全部乾いた。
+    source: authored
+    hints:
+      ja: 藤井さんを、どう手伝いますか。
+      note: 「貸す」＝自分の物を、しばらく人に使わせる。「乾燥機」＝洗濯物を、熱い風で乾かす機械。
+      en: My own washing is all dry now.
+    options:
+      - text: よかったら、今夜、これ貸そうか？
+        en: If you like, shall I lend you this for tonight?
+        next: fujii_lend
+      - text: 駅の近くのコインランドリーの乾燥機は？
+        en: What about the dryers at the coin laundry by the station?
+        next: fujii_laundry
+
+  fujii_laundry:
+    type: line
+    speaker: fujii
+    text: 実は、今朝、行ってみたんです。でも、乾燥機が全部使われていて、三人も待っていて……。雨の日曜日ですもんね。
+    source: authored
+    hints:
+      ja: 藤井さんは、今朝、コインランドリーに行きましたが、乾燥機が空いていませんでした。
+      note: 「乾燥機」＝洗濯物を、熱い風で乾かす機械。「〜もんね」＝〜だからね（話し言葉）。
+      en: Actually, I went this morning. But every dryer was in use and three people were waiting... It's a rainy Sunday, after all.
+    teach: { words: [乾燥機] }
+    next: c_help_again
+
+  c_help_again:
+    type: choice
+    text: それなら、うちの除湿機がある。
+    source: authored
+    hints:
+      ja: 除湿機を貸してあげましょう。どちらを選んでもいいです。
+      note: 「貸す」＝自分の物を、しばらく人に使わせる。
+      en: In that case, there's my dehumidifier.
+    options:
+      - text: じゃあ、今夜、これ貸そうか？
+        en: Then shall I lend you this for tonight?
+        next: fujii_lend
+      - text: それなら、うちの除湿機、使って。
+        en: In that case, use my dehumidifier.
+        next: fujii_lend
+
+  fujii_lend:
+    type: line
+    speaker: fujii
+    text: えっ、いいんですか！ でも、{player}さんの洗濯物は……。
+    source: authored
+    hints:
+      ja: 藤井さんは、とてもうれしいです。でも、あなたが困らないか、心配しています。
+      note: 「いいんですか」＝本当に、そうしてもいいのか、たしかめる言い方。
+      en: Really? Are you sure? But what about your washing...
+    next: c_lend
+
+  # Both fine (not tracked).
+  c_lend:
+    type: choice
+    text: 藤井さんは、遠慮しながらも、うれしそうだ。
+    source: authored
+    hints:
+      ja: 藤井さんが安心するように、言いましょう。どちらを選んでもいいです。
+      note: 「遠慮する」＝相手に悪いと思って、したいことをひかえる。「返す」＝借りた物を戻す。
+      en: Fujii-san is holding back, but she looks delighted.
+    options:
+      - text: うちのは、もう全部乾いたから大丈夫。
+        en: Mine's all dry already, so it's fine.
+        next: fujii_thanks
+      - text: 明日の夜、返してくれればいいよ。
+        en: Just give it back tomorrow evening.
+        next: fujii_thanks
+
+  fujii_thanks:
+    type: line
+    speaker: fujii
+    text: 本当に、ありがとうございます！ 明日、仕事から帰ったら、すぐ返しに行きますね。タンクも、ちゃんと空にしておきます。
+    source: authored
+    hints:
+      ja: 藤井さんは、明日の夜、仕事のあとで、除湿機を返しに来ます。タンクの水も捨てておきます。
+      note: 「返しに行く」＝返すために行く。「空にする」＝中の物を全部出す。
+      en: Thank you so much! I'll bring it back as soon as I'm home from work tomorrow. And I'll make sure the tank's empty.
+    teach: { words: [返す] }
+    next: downstairs
+
+  downstairs:
+    type: line
+    text: 除湿機のタンクの水を捨てて、二人でエレベーターに乗った。二階の二〇六号室の玄関には、黄色い水玉の長靴が、並んでいる。
+    source: authored
+    hints:
+      ja: 二人で、除湿機を持って、二階の藤井さんの部屋へ行きました。玄関に、黄色い長靴があります。
+      note: 「水玉」＝丸い点の模様。「長靴」＝雨の日にはく、長いくつ。「並ぶ」＝となりどうしに、置いてある。
+      en: I empty the tank and we take the lift down together. In the entrance of room 206 on the second floor, the yellow polka-dot boots stand side by side.
+    teach: { words: [水玉, 長靴] }
+    next: fujii_room
+
+  fujii_room:
+    type: line
+    text: 部屋には、洗濯物がぎっしり干してある。その真下に除湿機を置いて、「衣類乾燥」のボタンを押す。ブーンと低い音がして、風が出始めた。
+    source: authored
+    hints:
+      ja: 部屋に、洗濯物がたくさんあります。その下に除湿機を置いて、動かしました。
+      note: 「ぎっしり」＝すきまなく、いっぱいに。「真下」＝ちょうど下。
+      en: Her room is packed with hanging washing. I set the dehumidifier right underneath and press "Laundry drying". A low hum, and air starts to blow.
+    teach: { words: [ぎっしり, 真下] }
+    next: fujii_buy
+
+  fujii_buy:
+    type: line
+    speaker: fujii
+    text: わあ、もう風が来ます。……私も、自分のを買おうかなあ。どこで買ったんですか。
+    source: authored
+    hints:
+      ja: 藤井さんも、除湿機を買いたいと思っています。どこで買ったか、聞いています。
+      note: 「〜（よ）うかなあ」＝まだ決めていないけれど、そうしたい気持ち。
+      en: Wow, I can feel the air already. ...Maybe I should buy one of my own. Where did you get it?
+    next: c_buy
+
+  # Both fine (not tracked; nothing arranged).
+  c_buy:
+    type: choice
+    text: 駅前の家電量販店で、店員さんにいろいろ教えてもらって買った。
+    source: authored
+    hints:
+      ja: 藤井さんに、答えましょう。どちらを選んでもいいです。
+      note: 「家電量販店」＝電気の製品を、たくさん安く売る大きな店。「〜てから決める」＝先に〜して、そのあとで決める。
+      en: I bought it at the big electronics store by the station, after the assistant explained everything.
+    options:
+      - text: 駅前の家電量販店だよ。いろいろな種類があったよ。
+        en: At the big electronics store by the station. They had lots of kinds.
+        next: fujii_shop
+      - text: 今夜使ってみてから、決めたら？
+        en: Why not use it tonight and then decide?
+        next: fujii_try
+
+  fujii_shop:
+    type: line
+    speaker: fujii
+    text: 駅前の家電量販店ですね。今度、自転車で見に行ってみます。今夜は、ぐっすり眠れそうです。
+    source: authored
+    hints:
+      ja: 藤井さんは、今度、その店に見に行くそうです。今夜は、よく眠れそうです。
+      note: 「ぐっすり」＝深く、よく眠る様子。
+      en: The electronics store by the station. I'll cycle over and have a look sometime. I think I'll sleep soundly tonight.
+    teach: { words: [家電量販店, ぐっすり] }
+    next: close
+
+  fujii_try:
+    type: line
+    speaker: fujii
+    text: そうですね。今夜使ってみてから、考えます。……なんだか、今夜は、ぐっすり眠れそうです。
+    source: authored
+    hints:
+      ja: 藤井さんは、その考えに賛成しました。今夜は、よく眠れそうです。
+      note: 「そうですね」＝相手の言うことに、同じ気持ちだと言う。「ぐっすり」＝深く、よく眠る様子。
+      en: Good idea. I'll try it tonight and then think about it. ...Somehow, I think I'll sleep soundly tonight.
+    teach: { words: [ぐっすり], grammar: [g-sou-desune] }
+    next: close
+
+  close:
+    type: line
+    text: 三階の部屋に戻ると、さっきより、少し静かだ。今夜、うちの除湿機は、一つ下の階で働いている。
+    source: authored
+    hints:
+      ja: 自分の部屋に帰りました。除湿機がないので、静かです。除湿機は、藤井さんの部屋で動いています。
+      note: 「一つ下の階」＝すぐ下の階（ここでは二階）。「働く」＝ここでは、機械が動く。
+      en: Back in my flat on the third floor, it's a little quieter than before. Tonight, my dehumidifier is working one floor down.
+    teach: { words: [働く] }
+    next: done
+
+  done:
+    type: end
