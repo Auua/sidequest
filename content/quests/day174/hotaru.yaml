@@ -1,0 +1,365 @@
+# Day 174, 夜 on the 川沿いの土手 (Saturday 22 May 2027; station slot `away: riverside`; profiles: [f-f, m-f, m-m]; story
+#   ruling 7; C). f-m has day174-hotaru-haruto. News 174: fireflies (ホタル) along the river by the 土手 are at their best
+#   (見ごろ), about 七時半〜九時; no flashlights, no catching. At 七時 藤井さん (room 206) knocks: she saw the news this
+#   morning and asks the player to come. On the 土手 the 町内会's sign; the 町内会長 (an older man, as on day 164's
+#   clean-up; he thanks the player for it — 藤井さん was not there) watches the path: there used to be many fireflies here; the river got dirty and they almost vanished; after
+#   years of the association's clean-ups they came back about ten years ago; fireflies talk to each other with their light,
+#   so lights trouble them. Taking a photo with the flash is the slip. A firefly settles on 藤井さん's sleeve. At 九時 they
+#   go home; off the 土手 the 会長 says a light is fine again.
+# Canon before today: day 125/141 (藤井さん in 206), day 160 (she rode the river path with the player; her father in 仙台),
+#   day 164 (the 町内会's river clean-up twice a year, the 町内会長 polite, the 中央公園 side of the 土手), day174-rain-gear
+#   (that noon, shopping in the 商店街 with 藤井さん; not referred to here).
+# Flow: open → f_door → c_go (choice, both fine; option 2 → f_light) → walk → sign (document) → kaicho → kaicho_river →
+#   kaicho_light → f_first → glow (ずにはいられない: target repeat) → c_photo (choice; etiquette: flash → slip →
+#   c_photo_again; a no-flash photo → f_photo, no photo → f_eyes) → f_sendai (ずにはいられない: target repeat) → sleeve → c_sleeve (choice, both fine) → f_away →
+#   kaicho_nine → f_thanks → c_thanks (choice, both fine; fujii +1) → close → done.
+# Grammar: no target of its own (ruling 9; not an all-profile quest). Repeats the day-174 g-zu-ni-wa-irarenai on glow
+#   (声を上げずにはいられなかった) and f_sendai (話さずにはいられません). Review: g-ta-mono-da (kaicho: Tatoeba).
+# Speech: 藤井さん polite (〜です／〜ます, 〜んです); the 会長 polite; the player plain to 藤井さん, polite to the 会長; no
+#   first person in her lines, so no male variants.
+# Etiquette point (hedged): at firefly spots lights and flash are usually asked against: they disturb the fireflies, and the
+#   other watchers' eyes have got used to the dark.
+# validate warnings kept: 七時半 (merged clock time), 町内会長 (a speaker label, merged), お気 (お気をつけて; not taught), 動ける (potential of 動く; not taught).
+# New canon (docs/canon.md "Day 174 hotaru"). Reads: none. Flags set: none. Relationship fujii +1 on c_thanks.
+id: day174-hotaru
+title: 夜・土手のホタル
+review: ai-checked
+profiles: [f-f, m-f, m-m]
+start: open
+readings:
+  土手: どて
+  七時: しちじ
+  七時半: しちじはん
+  九時: くじ
+  藤井: ふじい
+  仙台: せんだい
+  町内会: ちょうないかい
+  町内会長: ちょうないかいちょう
+  会長: かいちょう
+  十年: じゅうねん
+  見ごろ: みごろ
+  今朝: けさ
+  一匹: いっぴき
+  二匹: にひき
+  袖: そで
+senses:
+  見ごろ: 1259590
+  辺: { id: 1512070, sense: 1 }        # この辺: "area, vicinity"
+  止まる: { id: 1310620, sense: 3 }   # a firefly settling on a sleeve: "to alight, to perch on"
+  戻る: { id: 1535880, sense: 2 }     # the fireflies came back: "to return"
+nodes:
+  open:
+    type: line
+    text: 土曜日の夜、七時。窓の外が、だんだん暗くなってきた。そこへ、玄関のチャイムが鳴った。
+    source: authored
+    hints:
+      ja: 土曜日の夜です。外が暗くなってきました。だれかが来ました。
+      note: 「だんだん」＝少しずつ。「チャイム」＝玄関で鳴らすベル。
+      en: Saturday evening, seven o'clock. Outside the window it's slowly getting dark. Just then, the doorbell rings.
+    teach: { words: [チャイム] }
+    next: f_door
+
+  f_door:
+    type: line
+    speaker: fujii
+    text: こんばんは。今朝のニュースで、土手のホタルが今、見ごろだって言ってたんです。七時半ごろから光るそうで……よかったら、一緒に行きませんか。
+    source: authored
+    hints:
+      ja: 藤井さんが来ました。川の土手で、ホタルがよく見えるそうです。一緒に行こう、と言っています。
+      note: 「見ごろ」＝見るのに、いちばんいい時。「ホタル」＝夜、おしりが光る小さな虫。
+      en: Good evening. On the news this morning they said the fireflies on the embankment are at their best right now. Apparently they start glowing around half past seven... Would you like to come with me?
+    teach: { words: [ホタル, 見ごろ, 光る] }
+    next: c_go
+
+  # Both fine (not tracked); option 2 adds 藤井さん's reminder about lights.
+  c_go:
+    type: choice
+    text: 藤井さんは、もう靴をはいている。
+    source: authored
+    hints:
+      ja: 藤井さんに返事をしましょう。どちらを選んでもいいです。
+      note: 「懐中電灯」＝手に持つ、小さいライト。
+      en: Fujii-san already has her shoes on.
+    options:
+      - text: 行こう！ ちょっと待ってて。
+        en: Let's go! Just a sec.
+        next: walk
+      - text: いいね。懐中電灯、持っていく？
+        en: Sounds good. Shall I bring a torch?
+        next: f_light
+
+  f_light:
+    type: line
+    speaker: fujii
+    text: あ、ニュースで、ライトは使わないでくださいって言ってました。ホタルが困るそうです。
+    source: authored
+    hints:
+      ja: ホタルを見る時は、ライトを使ってはいけません。
+      note: 「〜そうです」＝人から聞いたことを伝える言い方。「困る」＝どうしたらいいか、わからなくなる。
+      en: Oh, the news said please don't use lights. Apparently it bothers the fireflies.
+    next: walk
+
+  walk:
+    type: line
+    text: 七時半、二人で中央公園のほうの土手に着いた。もう、すっかり暗い。川の音と、カエルの声だけが聞こえる。
+    source: authored
+    hints:
+      ja: 七時半に、土手に着きました。とても暗いです。川とカエルの音がします。
+      note: 「すっかり」＝全部、完全に。「カエル」＝水の近くにいる、緑色などの小さい動物。
+      en: At half past seven the two of us reach the embankment on the Central Park side. It's completely dark already. All I can hear is the river and the frogs.
+    teach: { words: [すっかり, カエル] }
+    next: sign
+
+  sign:
+    type: line
+    style: document
+    text: ホタルを見る皆様へ　・ライトやフラッシュは、使わないでください　・ホタルを、とらないでください　・静かに見ましょう　町内会
+    source: authored
+    hints:
+      ja: 町内会の看板です。ライトをつけない、ホタルをとらない、静かにする、と書いてあります。
+      note: 「皆様」＝みなさん（ていねい）。「とる」＝ここでは、つかまえること。
+      en: "To everyone watching the fireflies: please don't use lights or flash. Please don't catch the fireflies. Let's watch quietly. — The neighbourhood association"
+    teach: { words: [フラッシュ] }
+    next: kaicho
+
+  kaicho:
+    type: line
+    speaker: 町内会長
+    text: こんばんは。先日の清掃の時は、ありがとうございました。……以前は、この辺にたくさんのホタルがいたものです。
+    source: authored  # adapted from tatoeba:191202 (made polite, with a greeting)
+    hints:
+      ja: 町内会長が、あいさつしました。昔、ここには、ホタルがたくさんいました。
+      note: 「以前」＝前に、昔。「この辺」＝このあたり。「〜たものだった」＝昔、よく〜だった。
+      en: Good evening. Thank you for helping with the clean-up the other day. ...There used to be lots of fireflies round here.
+    teach: { words: [以前, 辺], grammar: [g-ta-mono-da] }
+    next: kaicho_river
+
+  kaicho_river:
+    type: line
+    speaker: 町内会長
+    text: でも、川が汚れて、一度はほとんどいなくなったんです。町内会で掃除を続けて、十年ぐらい前から、やっと戻ってきたんですよ。
+    source: authored
+    hints:
+      ja: 川がきたなくなって、ホタルはいなくなりました。みんなで川をきれいにして、ホタルが戻ってきました。
+      note: 「汚れる」＝きたなくなる。「ほとんど」＝だいたい全部。「戻る」＝前の所に、また来る。
+      en: But the river got dirty, and at one point they nearly all disappeared. The association kept on cleaning, and about ten years ago they finally came back.
+    teach: { words: [汚れる, 戻る] }
+    next: kaicho_light
+
+  kaicho_light:
+    type: line
+    speaker: 町内会長
+    text: ホタルは、光で、お互いに合図をしているんです。ですから、ライトを当てられると、困ってしまうんですよ。
+    source: authored
+    hints:
+      ja: ホタルは、光を使って、話をしています。ライトがあると、それができません。
+      note: 「お互いに」＝相手も自分も。「合図」＝光や音などで、相手に伝えること。「当てる」＝光などを、何かに向ける。
+      en: Fireflies signal to each other with their light. So when a light is shone on them, they're thrown off.
+    teach: { words: [お互い, 合図] }
+    next: f_first
+
+  f_first:
+    type: line
+    speaker: fujii
+    text: あっ、光った！ あそこ……あっちにも！
+    source: authored
+    hints:
+      ja: 藤井さんが、ホタルの光を見つけました。
+      note: 「光った」＝光る（明るくなる）の、た形。
+      en: Oh, it lit up! Over there... and there too!
+    next: glow
+
+  glow:
+    type: line
+    text: 草の上で、小さな黄色い光が、ゆっくりついたり消えたりしている。一つ、二つ……川の向こうにも。あまりのきれいさに、声を上げずにはいられなかった。
+    source: authored
+    hints:
+      ja: 草の上で、ホタルがたくさん光っています。とてもきれいで、思わず「わあ」と言ってしまいました。
+      note: 「〜たり〜たり」＝何度も、くりかえす様子。「〜ずにはいられない」＝気持ちを止められなくて、どうしても〜してしまう。「あまりの〜に」＝とても〜なので。
+      en: Above the grass, small yellow lights slowly come on and go out. One, two... and across the river too. It's so beautiful I can't help crying out.
+    teach: { words: [草, 消える], grammar: [g-zu-ni-wa-irarenai] }
+    next: c_photo
+
+  # Options 1 and 3 fine; option 2 is the slip (its en is literal) → slip → c_photo_again (the other two).
+  c_photo:
+    type: choice
+    speaker: fujii
+    text: 写真に撮りたいですね。でも、暗くて、うまく撮れるかな……。
+    source: authored
+    hints:
+      ja: 藤井さんは、写真を撮りたいです。看板に書いてあったことを、思い出しましょう。
+      note: 「写真に撮る」＝写真を撮る。「うまく」＝上手に。
+      en: I'd love to get a photo. But it's so dark, I wonder if it'll come out...
+    options:
+      - text: フラッシュなしで、一枚だけ撮ってみようか。
+        en: Shall we try just one, without the flash?
+        next: f_photo
+      - text: フラッシュをつければ、きれいに撮れるよ。
+        en: If you turn the flash on, it'll come out nicely.
+        next: slip
+        etiquette:
+          ja: ホタルを見る所では、ライトやフラッシュを使わないように言われることが多いです。ホタルが光で合図できなくなりますし、暗さに目が慣れたほかの人にも、まぶしいからです。
+          en: Where people watch fireflies, they are usually asked not to use lights or flash. The light stops the fireflies signalling, and it dazzles the other watchers, whose eyes have got used to the dark.
+      - text: 写真はやめて、今日は目で見ておこう。
+        en: Let's skip the photos and just watch with our eyes tonight.
+        next: f_eyes
+
+  slip:
+    type: line
+    speaker: 町内会長
+    text: あっ、すみません、フラッシュは……。ほかの方の目も、やっと暗さに慣れたところなので。
+    source: authored
+    hints:
+      ja: 町内会長に、フラッシュはやめてください、と言われました。
+      note: 「慣れる」＝何度もして、ふつうになる。「〜たところ」＝ちょうど〜した時。
+      en: Ah, excuse me, the flash... Everyone else's eyes have only just got used to the dark.
+    teach: { words: [慣れる] }
+    next: c_photo_again
+
+  c_photo_again:
+    type: choice
+    text: しまった。看板に、ちゃんと書いてあったのに。
+    source: authored
+    hints:
+      ja: 町内会長に謝って、ほかの方法にしましょう。
+      note: 「しまった」＝失敗した時の言葉。
+      en: Oops. It was right there on the sign.
+    options:
+      - text: すみません。……藤井さん、フラッシュなしで、一枚だけにしよう。
+        en: Sorry. ...Fujii-san, let's just take one, no flash.
+        next: f_photo
+      - text: すみません。……やっぱり、目で見ておこう。
+        en: Sorry. ...Let's just watch with our eyes after all.
+        next: f_eyes
+
+  f_photo:
+    type: line
+    speaker: fujii
+    text: ……やっぱり、真っ暗ですね。でも、いいです。目で見るのが、いちばんきれいです。
+    source: authored
+    hints:
+      ja: 暗くて、写真はうまく撮れませんでした。でも、自分の目で見るほうが、きれいです。
+      note: 「真っ暗」＝とても暗い。「いちばん」＝ほかの何よりも。
+      en: ...It's all dark, after all. But never mind. It's prettiest seen with your own eyes.
+    teach: { words: [真っ暗] }
+    next: f_sendai
+
+  f_eyes:
+    type: line
+    speaker: fujii
+    text: そうですね。写真より、目で見るほうが、ずっときれいかもしれません。
+    source: authored
+    hints:
+      ja: 藤井さんも、写真を撮らないで、目で見ることにしました。
+      note: 「AよりBのほうが」＝AとBをくらべて、Bが〜。「ずっと」＝とても、もっと。
+      en: You're right. They might be far prettier seen with your eyes than in a photo.
+    next: f_sendai
+
+  f_sendai:
+    type: line
+    speaker: fujii
+    text: 子供のころ、父と、仙台の田んぼの近くで見たことがあるんです。こんなにたくさんは、初めてです。こんなの見たら、母に話さずにはいられません。帰ったら、すぐ電話しちゃいそうです。
+    source: authored
+    hints:
+      ja: 藤井さんは、子供のころ、お父さんとホタルを見ました。今日はもっと多いです。お母さんに話したくて、しかたがありません。
+      note: 「田んぼ」＝米を作る所。「〜ずにはいられない」＝気持ちを止められなくて、どうしても〜してしまう。
+      en: When I was little I saw them once with my dad, near the rice fields in Sendai. But never this many. Seeing this, I just can't not tell my mum. I'll probably ring her the minute I get home.
+    teach: { words: [田んぼ], grammar: [g-zu-ni-wa-irarenai] }
+    next: sleeve
+
+  sleeve:
+    type: line
+    text: その時、一匹のホタルが、ふわっと飛んできて、藤井さんの袖に止まった。袖の上で、光がゆっくり明るくなる。
+    source: authored
+    hints:
+      ja: ホタルが一匹、藤井さんの服にとまりました。光っています。
+      note: 「袖」＝服の、腕が入る所。「止まる」＝虫や鳥が、何かの上に来て、じっとする。「ふわっと」＝軽く、やわらかく。
+      en: Just then a firefly drifts over and settles on Fujii-san's sleeve. On the sleeve, its light slowly brightens.
+    teach: { words: [袖, 止まる] }
+    next: c_sleeve
+
+  # Both fine (not tracked).
+  c_sleeve:
+    type: choice
+    speaker: fujii
+    text: ど、どうしよう……動けません。
+    source: authored
+    hints:
+      ja: 藤井さんは、ホタルが逃げないように、動けません。声をかけましょう。どちらを選んでもいいです。
+      note: 「動く」＝体の場所や形を変える。「そっと」＝静かに、やさしく。
+      en: Wh-what do I do... I can't move.
+    options:
+      - text: そのまま、そっと見ていよう。
+        en: Stay just like that, and let's watch it quietly.
+        next: f_away
+      - text: すごい。藤井さんのこと、気に入ったみたいだね。
+        en: Amazing. Looks like it's taken a liking to you.
+        next: f_away
+
+  f_away:
+    type: line
+    text: しばらくすると、ホタルは、また草のほうへ飛んでいった。藤井さんが、やっと息をした。
+    source: authored
+    hints:
+      ja: 少しして、ホタルは飛んでいきました。藤井さんは、ほっとしました。
+      note: 「しばらく」＝少しの間。「息をする」＝空気を吸ったり、はいたりする。
+      en: After a while the firefly flew back off towards the grass. Fujii-san finally let out her breath.
+    teach: { words: [息] }
+    next: kaicho_nine
+
+  kaicho_nine:
+    type: line
+    speaker: 町内会長
+    text: そろそろ九時ですね。ホタルが光るのは、だいたいこの時間までなんです。土手を下りたら、ライトをつけても大丈夫ですよ。お気をつけて。
+    source: authored
+    hints:
+      ja: もうすぐ九時です。ホタルは、九時ごろまで光ります。土手から下りたら、ライトを使ってもいいです。
+      note: 「そろそろ」＝もうすぐ。「下りる」＝高い所から、低い所へ行く。「お気をつけて」＝帰る人に言うあいさつ。
+      en: It's nearly nine. They mostly glow until about this time. Once you're down off the embankment, it's fine to use a light. Mind how you go.
+    teach: { words: [下りる] }
+    next: f_thanks
+
+  f_thanks:
+    type: line
+    speaker: fujii
+    text: 今日は、一緒に来てくれて、ありがとうございました。一人だったら、たぶん家で寝てました。
+    source: authored
+    hints:
+      ja: 藤井さんは、一緒に来てくれたことに、お礼を言っています。
+      note: 「〜てくれる」＝人が自分のために〜する。「たぶん」＝きっとそうだと思う。
+      en: Thank you for coming with me tonight. If I'd been on my own, I'd probably have been asleep at home.
+    next: c_thanks
+
+  # Both fine (not tracked); fujii +1 either way.
+  c_thanks:
+    type: choice
+    text: 土手を下りてから、スマホのライトで、足元を照らした。
+    source: authored
+    hints:
+      ja: 藤井さんに返事をしましょう。どちらを選んでもいいです。
+      note: 「足元」＝足の下や、まわり。「照らす」＝光を当てて、明るくする。
+      en: Once we're down off the embankment, I light the path at my feet with my phone.
+    teach: { words: [足元, 照らす] }
+    options:
+      - text: こちらこそ。誘ってくれて、ありがとう。
+        en: No, thank you. Thanks for asking me.
+        next: close
+        effects: { relationships: { fujii: 1 } }
+      - text: 来年も、また見に来ようね。
+        en: Let's come and see them again next year.
+        next: close
+        effects: { relationships: { fujii: 1 } }
+
+  close:
+    type: line
+    text: 振り返ると、暗い土手の上で、まだ小さな光が、いくつも揺れていた。
+    source: authored
+    hints:
+      ja: 後ろを見ると、土手で、まだホタルが光っていました。
+      note: 「振り返る」＝後ろを見る。「揺れる」＝右や左に、ゆっくり動く。「いくつも」＝たくさん。
+      en: When I look back, small lights are still swaying here and there above the dark embankment.
+    teach: { words: [振り返る, 揺れる] }
+    next: done
+
+  done:
+    type: end

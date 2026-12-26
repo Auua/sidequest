@@ -1,0 +1,326 @@
+# Day 172, 夜 at home (Thursday 20 May 2027; all profiles; C). Story ruling 5: a small celebration after the demo.
+#   Chosen: 部長 let them go early (day172-demo); at 五時半 the player and 藤井さん left the office; at the town station
+#   the player collected her umbrella from the 忘れ物センター (day171-lost-umbrella: from 五時, with ID); at the
+#   駅前のパン屋 they bought two small cakes from the glass case's cake shelf (いちごのショートケーキ, レモンのタルト);
+#   they eat them at the player's flat 305 with cold 麦茶. f-m: a short LINE from ハルト is a variant of the phone node;
+#   other profiles get 鈴木さん's LINE there (no target on that node).
+# Flow: open → kasa → bakery → c_cake (both fine) → baker → c_baker (both fine) → home → c_toast (both fine) →
+#   fujii_relief → fujii_sureba (としたら) → c_bug (both fine) → fujii_tsumari (つまり…ってこと) → fujii_modest →
+#   c_modest (choice; etiquette: agreeing with her self-criticism → slip_reply → c_modest_again) → fujii_mori →
+#   fujii_ue (上で) → phone (f-m variant: ハルト) → tape → fujii_bye → close → done.
+# Grammar (day 172's targets repeated; all-profile nodes with no variants):
+#   g-to-sureba: fujii_sureba (もし、あのバグが残っていたとしたら).
+#   g-tsumari-to-iu-koto: fujii_tsumari (つまり、私のテストも、ちゃんと役に立ったってことですよね).
+#   g-ta-ue-de: fujii_ue (井上さんに使ってもらった上で、直すところが出たら).
+# Speech: 藤井さん polite to her senior; the player plain to her junior with no first person, so no male variants.
+#   ハルト casual in the f-m variant.
+# Etiquette point (hedged): when someone runs themselves down after doing well, people usually reassure them rather than
+#   agree, even as a joke.
+# validate warnings kept: 五時半 (merged time), ガラスケース, LINE, ハルト (not in JMdict; not taught), せる (split).
+# Reads: none. Flags set: none.
+id: day172-celebrate
+title: 夜・デモのお祝い
+review: ai-checked
+start: open
+readings:
+  五時半: ごじはん
+  藤井: ふじい
+  森: もり
+  井上: いのうえ
+  高橋: たかはし
+  鈴木: すずき
+  九時: くじ
+  二階: にかい
+  日向台: ひなただい
+  麦茶: むぎちゃ
+  名刺: めいし
+  一緒: いっしょ
+  お祝い: おいわい
+  上: うえ
+  下: した
+  宝物: たからもの
+  三日間: みっかかん
+  二人: ふたり
+  持ち手: もちて
+  LINE: らいん
+senses:
+  日向台: { gloss: "Hinatadai (the terminus of her line)" }
+  タルト: 2071840
+  役に立つ: 1537980
+  ふるえる: 1366310
+nodes:
+  open:
+    type: line
+    text: 五時半に、藤井さんと一緒に会社を出た。駅の忘れ物センターで、身分証明書を見せて、サインをした。日向台から届いた紺色の傘が、やっと手に戻ってきた。
+    source: authored
+    hints:
+      ja: 藤井さんと会社を出ました。駅で、忘れた傘を受け取りました。
+      note: 「サイン」＝自分の名前を書くこと。「やっと」＝長く待って、とうとう。「戻る」＝前の所に、また来る。
+      en: At half past five, Fujii-san and I leave the office together. At the station's lost-property office I show my ID and sign. The navy umbrella, sent on from Hinatadai, is finally back in my hands.
+    teach: { words: [サイン, やっと] }
+    next: kasa
+
+  kasa:
+    type: line
+    speaker: fujii
+    text: 開いてみてもいいですか？ ……わあ、内側が空なんですね。雨の日でも、晴れてるみたい。見つかって、本当によかったです。
+    source: authored
+    hints:
+      ja: 藤井さんは、傘の内側を見ました。空の絵があって、晴れの日のようです。
+      note: 「〜てみる」＝ためしに〜する。「晴れる」＝雲がなくなって、天気がよくなる。
+      en: May I open it? ...Oh, the inside is the sky! It's like it's sunny even on a rainy day. I'm so glad it turned up.
+    teach: { words: [晴れる] }
+    next: bakery
+
+  bakery:
+    type: line
+    text: お祝いをしよう、と決めて、駅前のパン屋に寄った。ガラスケースのいちばん下の段に、小さいケーキが並んでいる。いちごのショートケーキ、チーズケーキ、レモンのタルト。
+    source: authored
+    hints:
+      ja: お祝いのために、パン屋でケーキを買います。ケーキが三種類あります。
+      note: 「お祝い」＝いいことがあった時に、喜ぶためにすること。「ガラスケース」＝ガラスの入れ物。「段」＝棚の一つ一つの高さ。
+      en: We decide to celebrate and stop at the bakery in front of the station. On the bottom shelf of the glass case there are little cakes lined up. Strawberry shortcake, cheesecake, lemon tart.
+    teach: { words: [お祝い, 並ぶ] }
+    next: c_cake
+
+  # Both fine (not tracked): the player lets 藤井さん choose first, or suggests.
+  c_cake:
+    type: choice
+    text: 今日の主役は、藤井さんだ。
+    source: authored
+    hints:
+      ja: 藤井さんに、ケーキを選んでもらいましょう。どちらを選んでもいいです。
+      note: 「主役」＝いちばん大事な人。「先に」＝ほかの人より前に。
+      en: Tonight's star is Fujii-san.
+    options:
+      - { text: 藤井さんが先に選んで。今日は、藤井さんのお祝いだから。, en: "You choose first. Tonight is your celebration.", next: baker }
+      - { text: どれにする？ 好きなのを選んでいいよ。, en: "Which one do you want? Pick whichever you like.", next: baker }
+
+  baker:
+    type: line
+    speaker: baker
+    text: いらっしゃいませ。……あら、ケーキを二つ。今日は、何かいいことがあったんですか？
+    source: authored
+    hints:
+      ja: パン屋の人は、ケーキを買う二人を見て、何かいいことがあったか、聞いています。
+      note: 「いいこと」＝うれしいこと。
+      en: Welcome. ...Oh, two cakes. Has something nice happened today?
+    next: c_baker
+
+  # Both fine (not tracked). 藤井さん chose the strawberry shortcake; the player the lemon tart.
+  c_baker:
+    type: choice
+    text: 藤井さんは、いちごのショートケーキを選んだ。私は、レモンのタルト。
+    source: authored
+    hints:
+      ja: パン屋の人に、返事をしましょう。どちらを選んでもいいです。
+      note: 「うまくいく」＝いい結果になる。
+      en: Fujii-san picks the strawberry shortcake. I take the lemon tart.
+    options:
+      - { text: はい。今日、仕事で大事な発表があって、うまくいったんです。, en: "Yes. We had an important presentation at work today, and it went well.", next: home }
+      - { text: ちょっとしたお祝いなんです。二人で、がんばった日なので。, en: "It's a little celebration. We both worked hard today.", next: home }
+
+  home:
+    type: line
+    text: 私の部屋で、冷たい麦茶をコップに入れた。窓の風鈴が、ちりん、と鳴る。藤井さんは、ケーキの箱を、宝物みたいにテーブルに置いた。
+    source: authored
+    hints:
+      ja: 家で、麦茶を出しました。風鈴の音がします。藤井さんは、ケーキの箱を大事そうに置きました。
+      note: 「宝物」＝とても大切な物。「〜みたいに」＝〜のように。
+      en: In my flat I pour cold barley tea into glasses. The wind chime at the window goes tinkle. Fujii-san sets the cake box on the table as if it were treasure.
+    teach: { words: [麦茶, 宝物] }
+    next: c_toast
+
+  # Both fine (not tracked).
+  c_toast:
+    type: choice
+    text: コップを持った。
+    source: authored
+    hints:
+      ja: 乾杯の言葉を言いましょう。どちらを選んでもいいです。
+      note: 「乾杯」＝お祝いの時、みんなでコップを上げて飲むこと。
+      en: I pick up my glass.
+    options:
+      - { text: デモ、お疲れさま。乾杯！, en: "Well done on the demo. Cheers!", next: fujii_relief }
+      - { text: 三日間のテスト、ありがとう。乾杯！, en: "Thanks for three days of testing. Cheers!", next: fujii_relief }
+
+  fujii_relief:
+    type: line
+    speaker: fujii
+    text: 乾杯！ ……はあ、やっと、ちゃんと息ができる気がします。キャンセルのボタンを押す時、指がふるえてたんですよ。
+    source: authored
+    hints:
+      ja: 藤井さんは、やっと安心しました。デモの時は、とても緊張していました。
+      note: 「息ができる」＝ここでは、安心して楽になる。「ふるえる」＝こわさや寒さで、体が小さく動く。
+      en: Cheers! ...Phew, I feel like I can finally breathe properly. When I pressed the cancel button, my finger was shaking, you know.
+    teach: { words: [乾杯, ふるえる] }
+    next: fujii_sureba
+
+  fujii_sureba:
+    type: line
+    speaker: fujii
+    text: でも、ずっと考えてたんです。もし、あの朝のキャンセルのバグが残っていたとしたら、今日、森課長の前で、どうなってたんだろうって。
+    source: authored
+    hints:
+      ja: 藤井さんは、先週のバグのことを考えていました。もしバグがそのままだったら、デモで困ったでしょう。
+      note: 「〜としたら」＝本当ではないが、そうだと考えてみると。「残る」＝なくならないで、そのままある。
+      en: But I kept thinking about it. Supposing that bug with morning cancellations had still been there, what would have happened today in front of Mori-kachō?
+    teach: { words: [残る], grammar: [g-to-sureba] }
+    next: c_bug
+
+  # Both fine (not tracked).
+  c_bug:
+    type: choice
+    text: 時計のずれで、朝のキャンセルが「前の日」になっていたバグだ。
+    source: authored
+    hints:
+      ja: 藤井さんがバグを見つけたことを、ほめましょう。どちらを選んでもいいです。
+      note: 「ずれ」＝正しい所から、少し外れていること。
+      en: The bug where, because of the clock difference, morning cancellations counted as "the day before".
+    options:
+      - { text: 朝の時間で試してくれたから、見つかったんだよ。, en: "It was found because you tried it at morning times.", next: fujii_tsumari }
+      - { text: 残っていたら、きっと赤い字も出なかったね。見つけてくれて、ありがとう。, en: "If it had still been there, the red text probably wouldn't have shown up either. Thanks for finding it.", next: fujii_tsumari }
+
+  fujii_tsumari:
+    type: line
+    speaker: fujii
+    text: えへへ……。つまり、私のテストも、ちゃんと役に立ったってことですよね。そう思っても、いいですか？
+    source: authored
+    hints:
+      ja: 藤井さんは、自分のテストが役に立った、と思いたいです。
+      note: 「つまり、〜ってこと」＝前の話を、まとめて言いかえる言い方（話し言葉）。「役に立つ」＝何かのために、よく働く。
+      en: Hehe... So in other words, my tests really were useful, right? Is it okay to think that?
+    teach: { words: [役に立つ], grammar: [g-tsumari-to-iu-koto] }
+    next: fujii_modest
+
+  fujii_modest:
+    type: line
+    speaker: fujii
+    text: ……でも、私なんて、まだまだです。名刺を渡す時も、手がふるえるし。高橋さんにも、笑われちゃいました。
+    source: authored
+    hints:
+      ja: 藤井さんは、自分はまだできないことが多い、と言っています。名刺を渡す時に、緊張します。
+      note: 「〜なんて」＝自分を低く言う時の言い方。「まだまだ」＝まだ十分ではない。「名刺」＝名前や会社が書いてある小さいカード。
+      en: ...But I'm still nowhere near there. My hands shake even when I hand over my business card. Even Takahashi-san laughed at me.
+    teach: { words: [名刺, まだまだ] }
+    next: c_modest
+
+  # The slip: agreeing with her, even as a joke. c_modest_again offers the other two.
+  c_modest:
+    type: choice
+    text: 藤井さんは、笑っているけれど、少しさびしそうだ。
+    source: authored
+    hints:
+      ja: 藤井さんに、何と言いましょうか。
+      note: 「さびしそう」＝さびしい気持ちが、顔に見える。
+      en: Fujii-san is smiling, but she looks a little forlorn.
+    options:
+      - { text: 名刺は、そのうち慣れるよ。今日の三日間のテストは、だれにもまねできないよ。, en: "You'll get used to the business cards soon enough. Nobody could have matched your three days of testing.", next: fujii_mori }
+      - { text: 最初は、みんなそうだよ。それより、森課長が名前を呼んでくれたでしょう。, en: "Everyone's like that at first. More to the point, Mori-kachō called you by name, didn't he?", next: fujii_mori }
+      - text: たしかに。名刺は、まだまだだね。
+        en: "True. The business cards still need work."
+        next: slip_reply
+        etiquette:
+          ja: 人が「私なんて」と自分を低く言った時は、冗談でも「たしかに」と同じことを言うより、安心させる言葉を返すことが多いです。
+          en: When someone runs themselves down, people usually answer with something reassuring rather than agreeing, even as a joke.
+
+  slip_reply:
+    type: line
+    speaker: fujii
+    text: ……ですよね。あはは。
+    source: authored
+    hints:
+      ja: 藤井さんは笑いましたが、少し元気がなくなりました。
+      note: 「ですよね」＝そうですね（相手に合わせる言い方）。
+      en: ...Yeah, I know. Ahaha.
+    next: c_modest_again
+
+  c_modest_again:
+    type: choice
+    text: 笑っているけれど、声が小さくなった。今日は、そんなことを言う日じゃない。
+    source: authored
+    hints:
+      ja: 藤井さんを元気にする言葉を言いましょう。
+      note: 「元気にする」＝気持ちを明るくする。
+      en: She's laughing, but her voice has gone quiet. Today isn't the day to say that.
+    options:
+      - { text: ごめん、冗談。名刺はそのうち慣れるよ。三日間のテストは、だれにもまねできないよ。, en: "Sorry, I was joking. You'll get used to the cards. Nobody could have matched your three days of testing.", next: fujii_mori }
+      - { text: ごめん、今のはなし。最初は、みんなそうだよ。森課長も、名前を呼んでくれたでしょう。, en: "Sorry, forget that. Everyone's like that at first. And Mori-kachō called you by name, didn't he?", next: fujii_mori }
+
+  fujii_mori:
+    type: line
+    speaker: fujii
+    text: はい……。エレベーターの前で、「藤井さん、ありがとうございました」って。お客様に名前を呼ばれたの、初めてでした。
+    source: authored
+    hints:
+      ja: 森課長が、エレベーターの前で、藤井さんの名前を呼んで、お礼を言いました。藤井さんは、それがうれしかったです。
+      note: 「呼ばれる」＝人に名前を言われる。「初めて」＝一度もなかったことが、今回はじめてある。
+      en: Yes... In front of the lift, he said, "Thank you, Fujii-san." It was the first time a client has ever called me by my name.
+    teach: { words: [初めて] }
+    next: fujii_ue
+
+  fujii_ue:
+    type: line
+    speaker: fujii
+    text: 来週、井上さんに使ってもらった上で、直すところが出たら、私、すぐにテストを書きます。今度は、手がふるえないように。
+    source: authored
+    hints:
+      ja: 井上さんが使ってみて、直す所があったら、藤井さんはすぐテストを書きます。
+      note: 「〜た上で」＝〜をしてから、それをもとに。「〜ないように」＝〜にならないために。
+      en: Next week, once Inoue-san has used it, if anything needs fixing, I'll write the tests straight away. Without my hands shaking, this time.
+    teach: { grammar: [g-ta-ue-de] }
+    next: phone
+
+  # No target here: the f-m variant replaces the base text.
+  phone:
+    type: line
+    text: スマホが鳴った。鈴木さんからのLINEだ。「デモ、お疲れさまでした！ 来週の勉強会で、話を聞かせてください」。藤井さんにも、同じメッセージが来ていた。
+    variants:
+      - when: { player: female, partner: male }
+        text: スマホが鳴った。ハルトからのLINEだ。「デモ、どうだった？ 今日だったよね」。うまくいったよ、と返すと、すぐに「さすが！」と、花のスタンプが来た。
+        hints:
+          ja: ハルトから、デモのことを聞くLINEが来ました。うまくいった、と返事をすると、喜んでくれました。
+          note: 「さすが」＝思っていたとおり、すばらしい。「スタンプ」＝LINEで送る絵。
+          en: 'My phone buzzes. A LINE from Haruto: "How did the demo go? It was today, right?" I reply that it went well, and straight away he sends "Knew you could do it!" with a flower sticker.'
+    source: authored
+    hints:
+      ja: 鈴木さんから、LINEが来ました。デモのことを、勉強会で聞きたいそうです。藤井さんにも来ました。
+      note: 「お疲れさまでした」＝仕事をした人に言うあいさつ。「勉強会」＝みんなで勉強する集まり。
+      en: 'My phone buzzes. A LINE from Suzuki-san: "Well done on the demo! Tell us all about it at next week''s study group." Fujii-san got the same message.'
+    next: tape
+
+  tape:
+    type: line
+    text: ケーキを食べ終わって、マスキングテープに名前を書いた。藤井さんが、傘の持ち手に、まっすぐに貼ってくれた。これで、もし、また忘れても、すぐわかる。
+    source: authored
+    hints:
+      ja: 名前を書いたテープを、傘の持つ所に貼りました。もう一度忘れても、自分の傘だとわかります。
+      note: 「マスキングテープ」＝紙のテープ。「まっすぐ」＝曲がらないで。「〜ても」＝そうなっても。
+      en: When we've finished the cakes, I write my name on a piece of masking tape. Fujii-san sticks it nice and straight on the umbrella's handle. Now even if I forget it again, it'll be obvious whose it is.
+    teach: { words: [まっすぐ] }
+    next: fujii_bye
+
+  fujii_bye:
+    type: line
+    speaker: fujii
+    text: ごちそうさまでした。今日は、ずっと忘れないと思います。……おやすみなさい、{player}さん。また明日。
+    source: authored
+    hints:
+      ja: 藤井さんは、今日のことをずっと覚えていると言いました。帰ります。
+      note: 「ごちそうさまでした」＝食べたあとのあいさつ。「ずっと」＝長い間、変わらないで。
+      en: Thank you for the treat. I don't think I'll ever forget today. ...Good night. See you tomorrow.
+    next: close
+
+  close:
+    type: line
+    text: 九時前、藤井さんは二階の自分の部屋に帰っていった。風鈴を窓から外して、傘を玄関に立てた。持ち手に、私の名前。今日は、いい一日だった。
+    source: authored
+    hints:
+      ja: 藤井さんは、二階の部屋に帰りました。風鈴を外しました。傘を玄関に置きました。いい日でした。
+      note: 「玄関」＝家の入り口。「立てる」＝まっすぐに置く。
+      en: Just before nine, Fujii-san goes back down to her own flat on the second floor. I take the wind chime down from the window and stand the umbrella in the entryway. My name on the handle. It's been a good day.
+    teach: { words: [玄関] }
+    next: done
+
+  done:
+    type: end
