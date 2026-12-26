@@ -133,7 +133,7 @@ describe('day181-sato-ume playthrough', () => {
     const q = quests['m-f']
     expect(lineOf(q, 'sato_ume').text.raw).toMatch(/和歌山.*青梅を二キロ.*金曜日/)
     expect(lineOf(q, 'sato_invite').text.raw).toContain('土曜日の十時')
-    expect(choiceOf(q, 'c_invite').text.raw).toContain('六月五日')
+    expect(choiceOf(q, 'c_invite').text?.raw).toContain('六月五日')
     expect(lineOf(q, 'sato_spare').text.raw).toContain('四リットル')
     expect(lineOf(q, 'close').text.raw).toContain('３０６')
     expect(lineOf(q, 'sato_tsuyu').source).toBe('tatoeba:121515')
