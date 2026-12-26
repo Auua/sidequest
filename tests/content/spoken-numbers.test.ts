@@ -142,3 +142,37 @@ describe('mixed digit and 万 numbers', () => {
     for (const n of ['310000円', '31万円', '1万円']) expect(m(n), n).toBe(false)
   })
 })
+
+describe('a typed time with a colon', () => {
+  const ok: [string, string[], string[]][] = [
+    ['八時半です', ['8:30です', '８：３０です', '8：30です'], ['9:30です', '8:00です', '18:30です']],
+    ['八時三十分の電車', ['8:30の電車'], ['8:13の電車']],
+    ['8時30分', ['8:30', '08:30'], ['8:03']],
+    ['八時五分', ['8:05'], ['8:50']],
+    ['十時', ['10:00'], ['1:00', '10:10']],
+    ['九時から十時半まで', ['9:00から10:30まで'], ['9:30から10:00まで']],
+  ]
+  for (const [raw, yes, no] of ok) {
+    it(raw, async () => {
+      const m = await typed(raw)
+      for (const y of yes) expect(m(y), y).toBe(true)
+      for (const n of no) expect(m(n), n).toBe(false)
+    })
+  }
+  it('matches a pinned time', async () => {
+    const m = await typed('八時半', '八時半: はちじはん')
+    for (const y of ['8:30', '８：３０']) expect(m(y), y).toBe(true)
+  })
+})
+
+describe('〜個入りください typed in kana', () => {
+  it('matches an accept written 個入り, without を', async () => {
+    const m = await typed('六個入りください')
+    for (const y of ['ろっこいりください', '6個いりください', '六こいりください', '六個入りください']) expect(m(y), y).toBe(true)
+    expect(m('じゅっこいりください')).toBe(false)
+  })
+  it('still reads 入り as entering elsewhere', async () => {
+    const m = await typed('お入りください')
+    expect(m('おはいりください')).toBe(true)
+  })
+})

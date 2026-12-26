@@ -95,9 +95,12 @@ export function allTexts(n: CompiledNode): RichText[] {
   return [...playerTexts(n), n.hints.ja, n.hints.note, ...etiquette]
 }
 
+/** An hour and minute merged into one token by `readings:` (八時十分): read by the pin, never a dictionary word. */
+const CLOCK_TIME = /^[〇一二三四五六七八九十]+時[〇一二三四五六七八九十]+分$/
+
 function tokenIssue(t: Token): NodeIssue | undefined {
   if (KANJI.test(t.surface) && KANJI.test(t.reading)) return { level: 'error', message: `no reading for "${t.surface}"` }
-  if (t.content && t.dictId === undefined && t.posDetail !== '固有名詞' && t.pos !== '接頭詞' && !SYMBOLS_ONLY.test(t.surface)) {
+  if (t.content && t.dictId === undefined && t.posDetail !== '固有名詞' && t.pos !== '接頭詞' && !SYMBOLS_ONLY.test(t.surface) && !CLOCK_TIME.test(t.surface)) {
     return { level: 'warning', message: `"${t.base}" not in dictionary` }
   }
   return undefined

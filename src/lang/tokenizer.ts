@@ -72,12 +72,41 @@ function mergeItadake(toks: Token[]): Token[] {
   return out
 }
 
+/**
+ * kuromoji reads 分の as one word, ぶんの (三分の一), also in a clock time (八時十分の電車): the minute then reads じゅうぶん
+ * and a `readings:` key 八時十分 matches no run of tokens. After an hour and a number, with no number following, split
+ * it into the counter 分 and の.
+ */
+function splitMinuteNo(toks: Token[]): Token[] {
+  return toks.flatMap((tk, i) => {
+    if (tk.surface !== '分の' || toks[i + 1]?.posDetail === '数') return [tk]
+    let j = i - 1
+    while (toks[j]?.posDetail === '数') j--
+    const hour = toks[j]?.surface
+    if (j === i - 1 || (hour !== '時' && hour !== '時間')) return [tk]
+    return [makeToken('分', 'ふん', '分', '名詞', '接尾'), makeToken('の', 'の', 'の', '助詞', '連体化')]
+  })
+}
+
+/** kuromoji reads 脅かす as the literary おびやかす (to threaten); in everyday speech it is おどかす (to startle). */
+const everydayReading = (base: string, reading: string): string =>
+  base === '脅かす' && reading.startsWith('おびやか') ? `おどか${reading.slice('おびやか'.length)}` : reading
+
+/**
+ * Before ください kuromoji reads 個入り as 個＋the verb 入る (はいり), so an answer 六個入りください would take
+ * ろっこはいりください and not ろっこいりください; after 個, 入り is the suffix いり.
+ */
+function readKoIri(toks: Token[]): Token[] {
+  return toks.map((tk, i) =>
+    tk.surface === '入り' && tk.reading === 'はいり' && toks[i - 1]?.surface === '個' ? makeToken('入り', 'いり', '入り', '名詞', '接尾') : tk)
+}
+
 export function tokenize(t: Tokenizer<IpadicFeatures>, text: string, overrides: Record<string, string | { reading: string; pos?: string }> = {}): Token[] {
-  const toks = mergeItadake(mergeKanaNouns(t.tokenize(text).map((k) => {
+  const toks = readKoIri(splitMinuteNo(mergeItadake(mergeKanaNouns(t.tokenize(text).map((k) => {
     const r = hira(k.reading && k.reading !== '*' ? k.reading : k.surface_form)
     const base = k.basic_form && k.basic_form !== '*' ? k.basic_form : k.surface_form
-    return makeToken(k.surface_form, r, base, k.pos, k.pos_detail_1)
-  })))
+    return makeToken(k.surface_form, everydayReading(base, r), base, k.pos, k.pos_detail_1)
+  })))))
   const keys = Object.keys(overrides)
   if (keys.length === 0) return toks
   const maxLen = Math.max(...keys.map((k) => k.length))
