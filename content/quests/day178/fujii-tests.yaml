@@ -1,0 +1,324 @@
+# Day 178, 昼 at the office (Wednesday 26 May 2027; all profiles; C T). Story ruling 4: 藤井さん writes her first
+#   automated tests for phase 2's waiting count on reception's 予約一覧 screen, before the code exists (高橋さん's idea:
+#   テストを先に書く; in 大阪 they called it テストファースト). Her list: (1) three waiting → 「待ち　３人」; (2) one of the
+#   three declines (辞退) → the player types the count (二人); (3) nobody waiting → 「０人」 or nothing? Not decided here:
+#   高橋さん says to ask the person who uses the screen, 井上さん, on tomorrow's video call (day179-notebook-screen
+#   answers it). She asks whether she may use the real bookings: no, only test data and test addresses (canon day 170).
+# Canon before today: day 144 (藤井さん's first review; 高橋さん's 「必ずテストを書け」 in her notebook), day 169 (藤井さん
+#   asked to write the count's tests; the count = how many people wait for each slot), day 170 (her demo-data helper:
+#   test addresses only), day 172 (the demo), phase 2 ordered on day 176 (go-live Fri 25 June), planned on day 177
+#   (the count first, then the notebook screen; 藤井さん writes the count's tests first).
+# Flow: open → fujii_hi → takahashi_first (と言います: target) → c_first (both fine) → fujii_list (document) → fujii_q
+#   → count_q (typed: 二人) → fujii_two → fujii_data (てもいいですか: target) → c_data (choice; etiquette: letting her use
+#   real customer data → slip_reply → c_data_again) → fujii_memo (てはいけない／てもいい: target) → fujii_zero → c_zero
+#   (both fine) → takahashi_ask → suzuki → fujii_said (と言った: target) → run → fujii_red → close → done.
+# Grammar (all-profile nodes, no variants):
+#   g-to-iimasu: takahashi_first (こういうのを「テストファースト」と言います), fujii_said (高橋さんが、…はっきりすると
+#     言ったので).
+#   g-tewa-ikenai: fujii_data (本番の予約を、テストに使ってもいいですか), fujii_memo (本番のデータは、テストに使っては
+#     いけない。テスト用のデータなら、使ってもいい).
+# Speech: 藤井さん polite to the player; the player plain to 藤井さん with no first person (no male variants); 高橋さん
+#   Kansai (〜ますやろ, ええ, あきません, 言うてました); 鈴木さん casual to the player and 藤井さん.
+# Etiquette point (hedged): customers' real bookings hold names and phone numbers that belong to the client; teams
+#   usually test with made-up data, and saying "a little is fine" to a junior teaches her the opposite.
+# Typed: count_q (二人 with と出る／になる／です, 一人減るから and the like; 三人, 一人, ゼロ rejected).
+# validate warnings kept: 予約一覧 (merged; authored gloss), ０人 (the screen's 「待ち　０人」, read ぜろにん), 2 (the
+#   digit accepts 2人).
+# Reads: none. Flags set: none.
+id: day178-fujii-tests
+title: 昼・藤井さんの初めてのテスト
+review: unreviewed
+start: open
+readings:
+  水曜日: すいようび
+  藤井: ふじい
+  高橋: たかはし
+  鈴木: すずき
+  井上: いのうえ
+  三人: さんにん
+  二人: ふたり
+  一人: ひとり
+  ３人: さんにん
+  ２人: ふたり
+  ０人: ぜろにん
+  一行: いちぎょう
+  三つ: みっつ
+  二つ目: ふたつめ
+  三つ目: みっつめ
+  予約一覧: よやくいちらん
+  六月: ろくがつ
+  先に: さきに
+  書き始め: { reading: かきはじめ, base: 書き始める }
+  書け: { reading: かけ, base: 書く }
+  書ける: { reading: かける, base: 書く }
+  大阪: おおさか
+senses:
+  人数: { id: 1580700, sense: 1 }
+  辞退: 1318990
+  先に: { id: 1387280, sense: 2 }    # テストを先に書く: "first, before something else"
+  書き始める: { id: 2527600, sense: 1 }
+  通る: { id: 1433030, sense: 8 }      # テストが通る: "to pass"
+  落ちる: { id: 1548550, sense: 8 }    # テストが落ちる: "to fail (a test)"
+  確か: { id: 1596930, sense: 2 }      # 確かな気がする: "reliable, accurate"
+  予約一覧: { gloss: "booking list (the screen listing the day's bookings)" }
+nodes:
+  open:
+    type: line
+    text: 水曜日、昼休みのあと。キャンセル待ちの人数を出す機能は、まだ一行も書いていない。でも、藤井さんは今日から、そのテストを書く。作る前に、テストを先に書く。高橋さんのアイデアだ。
+    source: authored
+    hints:
+      ja: 待っている人の数を出すプログラムは、まだありません。でも、藤井さんは先にテストを書きます。
+      note: 「人数」＝人の数。「一行も〜ない」＝少しも〜ない。「先に」＝ほかのことより前に。
+      en: Wednesday, after lunch. Not a single line of the feature that shows the waiting count has been written yet. But from today Fujii-san is writing its tests. Write the tests first, before building it. That was Takahashi-san's idea.
+    teach: { words: [人数, 先に] }
+    next: fujii_hi
+
+  fujii_hi:
+    type: line
+    speaker: fujii
+    text: '{player}さん、今、少しいいですか。人数のテスト、書き始めたんです。でも、まだ機能がないのに、テストって書けるのかなって……。'
+    source: authored
+    hints:
+      ja: 藤井さんはテストを書き始めました。でも、プログラムがないのに書けるか、心配です。
+      note: 「〜始める」＝〜することを始める。「〜のかなって」＝〜だろうか、と思って。
+      en: Have you got a minute? I've started writing the tests for the count. But I wonder whether you can even write tests when the feature doesn't exist yet...
+    teach: { words: [書き始める] }
+    next: takahashi_first
+
+  takahashi_first:
+    type: line
+    speaker: takahashi
+    text: 書けますよ。先に「こうなったら正しい」を決めとくと、何を作ったらええか、はっきりしますやろ。こういうのを「テストファースト」と言います。大阪のチームでは、毎日のように言うてましたわ。
+    source: authored
+    hints:
+      ja: 書けます。先に正しい答えを決めると、何を作るか、よくわかります。この方法の名前は「テストファースト」です。
+      note: 「〜を『…』と言います」＝ものやことの名前を言う形。「決めとく」＝決めておく。「はっきりする」＝よくわかるようになる。関西の「言うてました」＝言っていました。
+      en: You can. If you decide first what "correct" looks like, it's clear what you need to build, isn't it. That's what's called "test first". On my team in Osaka we said it practically every day.
+    teach: { words: [はっきり], grammar: [g-to-iimasu] }
+    next: c_first
+
+  # Both fine (not tracked).
+  c_first:
+    type: choice
+    text: 藤井さんが、こちらを見た。
+    source: authored
+    hints:
+      ja: 藤井さんに、ひとこと言いましょう。どちらを選んでもいいです。
+      note: 「こちら」＝ここでは、自分のほう。
+      en: Fujii-san looks over at me.
+    options:
+      - { text: 作る前に、答えを先に決めておくってことだね。, en: "So you decide the answers before you build it.", next: fujii_list }
+      - { text: いいね。テストが先なら、仕様の穴も見つかりやすいよ。, en: "Nice. If the tests come first, holes in the spec are easier to spot too.", next: fujii_list }
+
+  fujii_list:
+    type: line
+    style: document
+    text: 【キャンセル待ちの人数　テスト】１．キャンセル待ちが三人いる → 予約一覧に「待ち　３人」と出る　２．三人のうち一人が、メールで「辞退」と返事をした → 予約一覧に？　３．だれも待っていない → 予約一覧に？
+    source: authored
+    hints:
+      ja: テストは三つです。二つ目と三つ目は、まだ答えが書いてありません。
+      note: 「辞退」＝すすめられたことを、ことわること。「〜のうち」＝〜の中で。
+      en: "[Waiting count: tests] (1) Three people on the waiting list → the booking list shows \"Waiting: 3\". (2) One of the three replies \"decline\" by mail → the booking list shows ? (3) Nobody waiting → the booking list shows ?"
+    teach: { words: [辞退] }
+    next: fujii_q
+
+  fujii_q:
+    type: line
+    speaker: fujii
+    text: 一つ目は簡単でした。二つ目は、三人のうち一人が辞退したら、予約一覧には、何人と出ればいいでしょうか。
+    source: authored
+    hints:
+      ja: 三人が待っていました。一人が「やめます」と言いました。今、何人待っていますか。
+      note: 「何人」＝人の数を聞く言葉。「〜ばいい」＝〜したら正しい。
+      en: "The first one was easy. For the second: if one of the three declines, how many should the booking list show?"
+    next: count_q
+
+  # Target: 二人 (three waiting, one declines). 三人 (the one who declined still counted), 一人, ゼロ rejected.
+  count_q:
+    type: input
+    text: 三人のうち、一人が辞退した。藤井さんに、正しい人数を答えよう。
+    source: authored
+    hints:
+      ja: 三人から一人を引きます。「二人」と答えましょう。
+      note: 「二人」は「ふたり」と読みます。後輩には、です／ます がなくてもいいです。
+      en: One of the three declined. I'll give Fujii-san the right count.
+    accept:
+      - prefix: ['', 一人辞退したから、, 一人減るから、, 一人減ったから、, 三人から一人減って、, 辞退した人は数えないから、, 一人いなくなるから、]
+        core: [二人, 二人です, 二人だね, 二人かな, 二人でしょう, 二人だと思う, 二人だと思います, 二人じゃない, 二名, 二名です, 二人と出る, 二人と出ます, 二人と出ればいい, 二人と出ればいいです, 二人になる, 二人になります, 待ち二人, 待ち二人と出る, 二人が正しい, 二人が正しいです, 残りの二人, 残り二人]
+      - 2人
+      - 2人です
+      - 待ち2人
+    next: fujii_two
+
+  fujii_two:
+    type: line
+    speaker: fujii
+    text: 二人ですね。辞退した人は、もう待っていないから、数えない。……書けました。今は、もちろん全部、落ちます。機能を作って、これが全部通ったら、完成です。
+    source: authored
+    hints:
+      ja: 二人です。やめた人は数えません。今は機能がないので、テストは全部だめです。機能ができて、全部いいになったら、終わりです。
+      note: 「数える」＝一つ、二つと数を見る。「落ちる」＝ここでは、テストが失敗する。「通る」＝ここでは、テストが成功する。
+      en: Two, then. The person who declined isn't waiting any more, so they don't count. ...Done. Right now they all fail, of course. Once the feature's built and all of these pass, it's finished.
+    teach: { words: [数える, 落ちる, 通る, 完成] }
+    next: fujii_data
+
+  fujii_data:
+    type: line
+    speaker: fujii
+    text: あの、もう一つ質問です。テストのデータなんですけど、大川商事の本番の予約を、テストに使ってもいいですか。本物のほうが、確かな気がして。
+    source: authored
+    hints:
+      ja: 藤井さんは、本当のお客様の予約を、テストに使いたいです。使っていいか、聞いています。
+      note: 「〜てもいいですか」＝してもかまわないか、聞く形。「本番」＝ここでは、お客様が本当に使っているシステム。「確か」＝まちがいがない。
+      en: "Um, one more question. About the test data: may I use Ōkawa Shōji's real bookings for the tests? The real thing feels more reliable, somehow."
+    teach: { words: [本番, 確か], grammar: [g-tewa-ikenai] }
+    next: c_data
+
+  # Options 1 and 2 fine; option 3 is the slip (yes to a little real data) → slip_reply → c_data_again.
+  c_data:
+    type: choice
+    text: 本番の予約には、お客様の名前も、電話番号も入っている。
+    source: authored
+    hints:
+      ja: 本当の予約には、お客様の大切な情報があります。藤井さんに答えましょう。
+      note: 「電話番号」＝電話をかける時の番号。
+      en: The real bookings have customers' names and phone numbers in them.
+    options:
+      - { text: それは、だめ。本番のデータは使えないよ。テスト用のデータを、自分で作ろう。, en: "No, you can't. We can't use production data. Make your own test data.", next: fujii_memo }
+      - { text: デモの時と同じで、テスト用のお客様と、テスト用のアドレスで作ろう。, en: "Same as for the demo: make it with test customers and test addresses.", next: fujii_memo }
+      - text: 本物のほうが確かだし、少しだけなら、いいんじゃない？
+        en: "The real thing is more reliable, and if it's just a little, it's probably fine?"
+        next: slip_reply
+        etiquette:
+          ja: 本番の予約には、お客様の名前や電話番号が入っていて、それは取引先のものです。テストには、ふつう、作ったデータを使います。後輩に「少しならいい」と言うと、反対のことを教えることになります。
+          en: Real bookings hold customers' names and phone numbers, and they belong to the client. Teams usually test with made-up data; telling a junior "a little is fine" teaches her the opposite.
+
+  slip_reply:
+    type: line
+    speaker: takahashi
+    text: あ、それはあきません。お客さんの名前も電話番号も入ってますからね。大川商事さんのデータは、大川商事さんのもんです。
+    source: authored
+    hints:
+      ja: それはだめです。お客様の情報があります。そのデータは、大川商事のものです。
+      note: 「あきません」＝だめです（関西の言い方）。「もん」＝もの（話し言葉）。
+      en: Ah, that's a no. They've got customers' names and phone numbers in them. Ōkawa Shōji's data belongs to Ōkawa Shōji.
+    next: c_data_again
+
+  c_data_again:
+    type: choice
+    text: 先輩なのに、いちばん大事なところで、まちがえるところだった。
+    source: authored
+    hints:
+      ja: 藤井さんに、正しく言い直しましょう。
+      note: 「〜ところだった」＝もう少しで〜しそうだった。
+      en: I'm supposed to be her senior, and I nearly got the most important part wrong.
+    options:
+      - { text: ごめん、今のはなし。本番のデータは使えないよ。テスト用のデータを作ろう。, en: "Sorry, forget that. We can't use production data. Let's make test data.", next: fujii_memo }
+      - { text: ごめん、高橋さんの言うとおり。デモの時と同じで、テスト用のお客様で作ろう。, en: "Sorry, Takahashi-san's right. Same as the demo: let's make it with test customers.", next: fujii_memo }
+
+  fujii_memo:
+    type: line
+    speaker: fujii
+    text: はい。本番のデータは、テストに使ってはいけない。テスト用のデータなら、使ってもいい。……ノートに書きました。お客様は、「テスト一郎さん」と「テスト花子さん」にします。
+    source: authored
+    hints:
+      ja: 本当のお客様のデータは、テストに使うのはだめです。テストのために作ったデータは、使ってかまいません。
+      note: 「〜てはいけない」＝してはだめ（禁止）。「〜てもいい」＝してもかまわない（許可）。
+      en: Okay. Production data must not be used for tests. Data made for testing is fine to use. ...I've written it in my notebook. The customers will be "Test Ichirō" and "Test Hanako".
+    teach: { grammar: [g-tewa-ikenai] }
+    next: fujii_zero
+
+  fujii_zero:
+    type: line
+    speaker: fujii
+    text: それで、三つ目なんですけど……。だれも待っていない時は、「待ち　０人」と出すのと、何も出さないのと、どっちがいいでしょう。
+    source: authored
+    hints:
+      ja: 待っている人がいない時、「０人」と書くか、何も書かないか、わかりません。
+      note: 「〜のと、〜のと、どっちが」＝二つのことを、くらべて聞く形。
+      en: "And then the third one... When nobody's waiting, which is better: showing \"Waiting: 0\", or showing nothing?"
+    next: c_zero
+
+  # Both fine (not tracked): 高橋さん sends the question to 井上さん either way.
+  c_zero:
+    type: choice
+    text: どちらにも、いいところがある。
+    source: authored
+    hints:
+      ja: 自分の考えを言いましょう。どちらを選んでもいいです。
+      note: 「いいところ」＝いい点。
+      en: There's something to be said for both.
+    options:
+      - { text: 何も出さないほうが、画面がすっきりするかな。, en: "Showing nothing might keep the screen tidier.", next: takahashi_ask }
+      - { text: 「０人」と出たほうが、壊れていないってわかるかも。, en: "Showing \"0\" might make it clear it isn't broken.", next: takahashi_ask }
+
+  takahashi_ask:
+    type: line
+    speaker: takahashi
+    text: それは、僕らで決めんと、使う人に聞きましょ。明日、井上さんとのビデオ通話がありますやろ。ノートの画面の話のついでに、聞いてみてください。
+    source: authored
+    hints:
+      ja: それは、画面を使う井上さんに聞きましょう。明日、井上さんとビデオで話します。
+      note: 「決めんと」＝決めないで（関西の言い方）。「〜のついでに」＝〜する時に、いっしょに。
+      en: Let's not decide that ourselves; ask the person who uses it. We've got the video call with Inoue-san tomorrow, haven't we. Ask her while you're on the notebook screen.
+    teach: { words: [ついで] }
+    next: suzuki
+
+  suzuki:
+    type: line
+    speaker: suzuki
+    text: お、藤井さん、もうテスト？ 機能、まだないよね？
+    source: authored
+    hints:
+      ja: 鈴木さんは、プログラムがないのに、テストを書いていることに、びっくりしています。
+      note: 「もう」＝思ったより早く。
+      en: Oh, Fujii-san, tests already? There's no feature yet, right?
+    next: fujii_said
+
+  fujii_said:
+    type: line
+    speaker: fujii
+    text: はい。高橋さんが、テストを先に書くと、何を作ればいいか、はっきりすると言ったので。三つのうち、二つはもう書けました。
+    source: authored
+    hints:
+      ja: 高橋さんの言葉を、鈴木さんに伝えています。「テストを先に書けば、作るものがよくわかる」。
+      note: 「普通形＋と言った」＝だれかが言ったことを、自分の言葉で伝える形。
+      en: Yes. Takahashi-san said that if you write the tests first, it becomes clear what you need to build. Two of the three are written already.
+    teach: { grammar: [g-to-iimasu] }
+    next: run
+
+  run:
+    type: line
+    text: 藤井さんがテストを動かした。画面に、赤い「失敗」が二つ並んだ。機能がないのだから、当たり前だ。
+    source: authored
+    hints:
+      ja: テストを動かしました。機能がないので、二つとも失敗です。それで正しいです。
+      note: 「失敗」＝うまくいかないこと。「当たり前」＝そうなるのが、ふつう。
+      en: "Fujii-san runs the tests. Two red \"failed\" lines appear on the screen. Of course they do: there's no feature yet."
+    teach: { words: [失敗, 当たり前] }
+    next: fujii_red
+
+  fujii_red:
+    type: line
+    speaker: fujii
+    text: 赤いのに、なんだか、うれしいです。これを全部、緑にするのが、六月に作り始めてからの仕事なんですね。
+    source: authored
+    hints:
+      ja: テストは失敗ですが、藤井さんはうれしいです。六月から、テストが全部通るように、作ります。
+      note: 「なんだか」＝理由はよくわからないが。「緑」＝ここでは、テストが通った時の色。
+      en: They're red, but somehow it makes me happy. Turning all of these green is the job once we start building in June, isn't it.
+    teach: { words: [緑] }
+    next: close
+
+  close:
+    type: line
+    text: 藤井さんはノートに、「三つ目→明日、井上さんに聞く」と書いた。その上には、大きく「テストは先に書く」とあった。
+    source: authored
+    hints:
+      ja: 藤井さんは、明日井上さんに聞くことを、ノートに書きました。
+      note: 「〜とあった」＝〜と書いてあった。
+      en: "In her notebook Fujii-san writes, \"No. 3 → ask Inoue-san tomorrow.\" Above it, in big letters: \"Write the tests first.\""
+    next: done
+
+  done:
+    type: end
