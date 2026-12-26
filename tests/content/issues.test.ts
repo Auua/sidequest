@@ -118,6 +118,12 @@ describe('token checks', () => {
     expectOne(await issuesOf(mutate(valid, 'note: 袋です。, en: Welcome.', 'note: 犬です。, en: Welcome.')), 'warning', 'not in dictionary')
   })
 
+  it('a clock time merged by readings: needs no dictionary entry', async () => {
+    const yaml = mutate(valid, 'note: 袋です。, en: Welcome.', 'note: 八時十分の袋です。, en: Welcome.')
+    const issues = await issuesOf(mutate(yaml, 'review: unreviewed\n', 'review: unreviewed\nreadings: { 八時十分: はちじじゅっぷん }\n'))
+    expect(issues.filter((i) => i.message.includes('八時十分'))).toEqual([])
+  })
+
   it('proper nouns need no dictionary entry', async () => {
     expect(await issuesOf(mutate(valid, 'note: 袋です。, en: Welcome.', 'note: 佐藤です。, en: Welcome.'))).toEqual([])
   })
