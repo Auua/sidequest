@@ -1,0 +1,431 @@
+# Day 174, 昼 at 駅前の商店街 (Saturday 22 May 2027; station slot `away: station-shops`, all profiles; story ruling 7;
+#   C T). As agreed on day 173 (十一時, グリーンハイツの入り口), the player and 藤井さん go rainy-season shopping. News 173:
+#   Saturday sunny from the morning, about 二十八度, humid; 梅雨入り forecast for around the end of May. 藤井さん left her
+#   boots at home in 仙台 and has no raincoat for the bike. At the 雑貨屋's 「梅雨じたく」 shelf the shop owner (店の人,
+#   an older woman) shows a long raincoat for cycling (自転車通勤向き) and a poncho (not for bikes; for walks). 藤井さん falls
+#   for lemon-yellow boots with white dots; calling them childish is the slip. The player buys 除湿剤 for the 押し入れ (her
+#   winter duvet went in last Sunday, canon day 168): typed quantity. 藤井さん, forgetful, adds a folding umbrella to keep
+#   in her bag. She mentions today's firefly news (news 174) without fixing any plan (agent F writes the evening quests).
+# Canon before today: day 143 (the player's raincoat from last year), day 146 (the 商店街 layout: パン屋 near the station
+#   end, the 雑貨屋 further in), day 160 (藤井さん's クリーム色 bike; she is from 仙台), day 168 (the duvet in the 押し入れ;
+#   damp trapped), day 173 (the shopping arranged).
+# Flow: open (っぽい) → f_hot → f_need → corner → tenin_hi → f_ask → t_coat (向き) → t_poncho (向き) → f_coat (向き) → boots
+#   → react (choice; etiquette: 子どもっぽくない？ → react_slip → react_again) → f_zuni (ずにはいられない) → t_size → me → ask
+#   (choice, both fine) → t_jo (向き) → type_q (typed: 三個パック → p_three | 一個 → p_one | 二個 → p_two | 六個／二パック →
+#   p_six) → f_forget (っぽい) → t_umbrella → f_news → close (ずにはいられない; narration) → done.
+# Grammar targets (all on all-profile nodes with no variants, on every path):
+#   g-ppoi: open (空気は、もう夏っぽい), f_forget (私、忘れっぽいので…; the verb-stem use), react_slip (子どもっぽい; slip path only).
+#   g-muki: t_coat (自転車通勤向きのレインコート), t_poncho (自転車には、あまり向きではない／お散歩向き), f_coat (自転車向きの
+#     ほう), t_jo (押し入れ向き).
+#   g-zu-ni-wa-irarenai: f_zuni (こんなにかわいいと、買わずにはいられません), close (二人とも、のぞかずにはいられなかった).
+# Speech: the 店の人 polite shop speech (いらっしゃいませ, なさいますか, ございます); 藤井さん polite to the player; the
+#   player casual with 藤井さん and polite to the shop (no first person in her options: no male variants).
+# Etiquette point (hedged): when a friend is delighted with something she has picked, calling it childish can hurt;
+#   if you have a doubt, a practical point (size, use) is usually kinder than a verdict on her taste.
+# Typed: type_q, how many 除湿剤 (one ¥200, a three-pack ¥500): the three-pack / 三つ → p_three (accept); one, two and
+#   six (two packs) are branches; どれでも, おすすめは？ and a bare はい are in no list.
+# New canon: see docs/canon.md "Day 174 rain gear". Reads: none. Flags set: none.
+# validate warnings kept: 二百円, 四百円, 五百円, 七時半, 六個 (merged for their readings), 梅雨じたく (merged; gloss), 本当は,
+#   敷ける, 置ける, たためる (kuromoji's forms: 本当 + は, potentials of 敷く／置く／たたむ), N／V (the hint notes' pattern letters).
+id: day174-rain-gear
+title: 昼・梅雨じたく
+review: unreviewed
+start: open
+readings:
+  十一時: じゅういちじ
+  七時半: しちじはん
+  九時: くじ
+  二百円: にひゃくえん
+  四百円: よんひゃくえん
+  五百円: ごひゃくえん
+  千円: せんえん
+  一個: いっこ
+  六個: ろっこ
+  一本: いっぽん
+  二人: ふたり
+  梅雨入り: つゆいり
+  梅雨じたく: つゆじたく
+  除湿剤: じょしつざい
+  水玉: みずたま
+  長靴: ながぐつ
+  雑貨屋: ざっかや
+  靴箱: くつばこ
+  仙台: せんだい
+  藤井: ふじい
+  見ごろ: みごろ
+  焼きたて: やきたて
+  折りたたみ傘: おりたたみがさ
+senses:
+  梅雨じたく: { gloss: "getting ready for the rainy season" }
+  水玉: { id: 1371410, sense: 2 }      # 白い水玉の長靴: "polka dots"
+  見ごろ: 1259590                     # 見頃: "best time to see"
+  焼きたて: 1350590                   # "freshly baked"
+  折りたたみ傘: 2714020               # "folding umbrella"
+  のぞく: { id: 1470840, sense: 3 }    # パン屋をのぞく: "to peek into (a shop)"
+nodes:
+  open:
+    type: line
+    text: 土曜日の十一時。久しぶりの晴れ間だ。でも、空気は、もうむっとしていて、すっかり夏っぽい。藤井さんと、駅前の商店街に来た。
+    source: authored
+    hints:
+      ja: 今日は晴れています。でも、とても蒸し暑くて、夏のようです。藤井さんと、商店街に来ました。
+      note: 「Nっぽい」＝本当はNではないけれど、Nのような感じ（まだ五月だけど、夏のよう）。「晴れ間」＝雨や雲の間の、晴れた時。「むっとする」＝暑くて、空気が重い。
+      en: Saturday, eleven o'clock. Sunshine for once. But the air is already close and heavy; it feels just like summer. I've come to the shopping street by the station with 藤井さん.
+    teach: { words: [晴れ間], grammar: [g-ppoi] }
+    next: f_hot
+
+  f_hot:
+    type: line
+    speaker: fujii
+    text: 晴れてるのに、蒸し暑いですね。ニュースで、こっちは今月の終わりごろに梅雨入りしそうだって言ってました。仙台より、ずっと早いんです。
+    source: authored
+    hints:
+      ja: この町では、五月の終わりごろに、雨の季節が始まりそうです。藤井さんの生まれた仙台より、早いです。
+      note: 「蒸し暑い」＝暑くて、湿気が多い。「梅雨入り」＝梅雨が始まること。「ずっと」＝ここでは、とても。
+      en: It's sunny, but so muggy. The news said the rainy season here will probably start around the end of the month. That's much earlier than in Sendai.
+    teach: { words: [蒸し暑い, 梅雨入り] }
+    next: f_need
+
+  f_need:
+    type: line
+    speaker: fujii
+    text: 長靴は、仙台の実家に置いてきちゃって。レインコートも、自転車用のは持っていないんです。今週のにわか雨の日は、駅まで走りました。
+    source: authored
+    hints:
+      ja: 藤井さんは、長靴を仙台に置いてきました。自転車に乗る時のレインコートもありません。
+      note: 「長靴」＝雨の日にはく、長いゴムの靴。「置いてくる」＝持たないで、そこに残してくる。「〜用」＝〜のために使う。
+      en: I left my boots at my parents' in Sendai. And I don't have a raincoat for the bike either. On the days with showers this week, I ran to the station.
+    teach: { words: [長靴] }
+    next: corner
+
+  corner:
+    type: line
+    text: 商店街の真ん中あたりの雑貨屋の前に、「梅雨じたく」と書いた棚が出ていた。傘、レインコート、長靴、除湿剤……。
+    source: authored
+    hints:
+      ja: 雑貨屋の前に、雨の季節のための物が、たくさん並んでいます。
+      note: 「梅雨じたく」＝梅雨の前に、必要な物を用意すること。「棚」＝物を置く板。「除湿剤」＝空気の中の水分を取る物。
+      en: In front of the general store in the middle of the shopping street, a shelf has been put out with a sign saying "Getting ready for the rainy season." Umbrellas, raincoats, boots, dehumidifier packs...
+    teach: { words: [除湿剤] }
+    next: tenin_hi
+
+  tenin_hi:
+    type: line
+    speaker: 店の人
+    text: いらっしゃいませ。梅雨のお支度ですか。今週は、にわか雨が多かったですからねえ。
+    source: authored
+    hints:
+      ja: 店の人が、話しかけてきました。梅雨のための買い物か、聞いています。
+      note: 「お支度」＝「支度（用意）」のていねいな言い方。「〜ですからねえ」＝〜なので（相手と同じ気持ちで言う）。
+      en: Welcome. Getting ready for the rainy season? We've had a lot of sudden showers this week, haven't we.
+    teach: { words: [支度] }
+    next: f_ask
+
+  f_ask:
+    type: line
+    speaker: fujii
+    text: はい。自転車で駅まで通っているので、雨の日に着るレインコートを探していて……。
+    source: authored
+    hints:
+      ja: 藤井さんは、自転車に乗る時に着るレインコートがほしいです。
+      note: 「通う」＝毎日のように、同じ所へ行く。「探す」＝見つけようとする。
+      en: Yes. I cycle to the station, so I'm looking for a raincoat for rainy days...
+    next: t_coat
+
+  t_coat:
+    type: line
+    speaker: 店の人
+    text: それでしたら、こちらはいかがですか。丈が長くて、ひざまで隠れますし、フードの横が透明なので、横もよく見えます。自転車通勤向きのレインコートですよ。
+    source: authored
+    hints:
+      ja: このレインコートは長くて、ひざまで雨にぬれません。フードをかぶっても、横が見えます。自転車で会社に行く人に、ちょうどいいです。
+      note: 「N向き」＝Nにちょうど合っている（自転車通勤向き＝自転車で通勤する人に合う）。「丈」＝服の長さ。「透明」＝向こうが見える。
+      en: In that case, how about this one? It's long, so it covers you down to the knees, and the sides of the hood are clear, so you can see to the side too. It's a raincoat that suits cycling to work.
+    teach: { words: [透明, 通勤], grammar: [g-muki] }
+    next: t_poncho
+
+  t_poncho:
+    type: line
+    speaker: 店の人
+    text: こちらのポンチョもかわいいんですけど、風が強いと、ふわっと広がってしまうので、自転車には、あまり向きではないですね。お散歩向きです。
+    source: authored
+    hints:
+      ja: ポンチョは、風で広がるので、自転車にはよくありません。歩く時に、ちょうどいいです。
+      note: 「N向きではない」＝Nには合わない。「広がる」＝大きく開く。「ポンチョ」＝頭から、かぶって着る雨具。
+      en: This poncho is cute too, but in a strong wind it puffs right out, so it's not really suited to a bike. It's better for walks.
+    teach: { words: [ポンチョ], grammar: [g-muki] }
+    next: f_coat
+
+  f_coat:
+    type: line
+    speaker: fujii
+    text: じゃあ、自転車向きのほうにします。……あっ、{player}さん、見てください、この長靴！
+    source: authored
+    hints:
+      ja: 藤井さんは、自転車に合うレインコートを買うことにしました。そして、長靴を見つけました。
+      note: 「N向き」＝Nに合う。「〜にします」＝〜に決める。
+      en: Then I'll take the one for cycling. ...Oh, {player}さん, look at these boots!
+    teach: { grammar: [g-muki] }
+    next: boots
+
+  boots:
+    type: line
+    text: 藤井さんが手に取ったのは、レモンみたいな黄色に、白い水玉の長靴だった。もう、目がきらきらしている。
+    source: authored
+    hints:
+      ja: 藤井さんは、黄色くて、白い丸の模様がある長靴を持っています。とてもうれしそうです。
+      note: 「水玉」＝小さい丸がたくさんある模様。「目がきらきらする」＝とてもうれしそうで、目が光って見える。
+      en: The boots 藤井さん has picked up are lemon yellow with white polka dots. Her eyes are already shining.
+    teach: { words: [水玉] }
+    next: react
+
+  # The slip: calling her choice childish. react_again offers the other two.
+  react:
+    type: choice
+    text: 藤井さんは、長靴を胸の前で持って、こっちを見ている。
+    source: authored
+    hints:
+      ja: 藤井さんは、あなたの意見を聞きたそうです。
+      note: 「胸」＝体の前の、首とおなかの間。
+      en: 藤井さん is holding the boots up in front of her, looking at me.
+    options:
+      - text: かわいい！ 雨の日が、楽しみになりそうだね。
+        en: Cute! They'll make you look forward to rainy days.
+        next: f_zuni
+      - text: 明るい色だね。雨の日でも目立つから、安全だよ。
+        en: What a bright colour. You'll stand out even on rainy days, so they're safe too.
+        next: f_zuni
+      - text: うーん、ちょっと子どもっぽくない？
+        en: Hmm, aren't they a bit childish?
+        next: react_slip
+        etiquette:
+          ja: 友だちが気に入った物を「子どもっぽい」と言うと、その人の好みを悪く言っているように聞こえることがあります。気になることがあれば、サイズや使い方など、役に立つことを言うほうが、ふつうはやさしく聞こえます。
+          en: Calling something a friend has fallen for "childish" can sound like a judgement on her taste. If something bothers you, a practical point (size, how it will be used) usually comes across as kinder.
+
+  react_slip:
+    type: line
+    speaker: fujii
+    text: え……子どもっぽい、ですか。……そうかなあ。
+    source: authored
+    hints:
+      ja: 藤井さんは、少しがっかりしました。長靴を、もう一度見ています。
+      note: 「Nっぽい」＝Nのような感じ（子どもっぽい＝子どもの物のような感じ。少しよくない意味）。「そうかなあ」＝本当にそうか、考えている。
+      en: Oh... childish, you think? ...Are they?
+    teach: { grammar: [g-ppoi] }
+    next: react_again
+
+  react_again:
+    type: choice
+    text: 藤井さんの手の中で、黄色い長靴が、少し下がった。
+    source: authored
+    hints:
+      ja: もう一度、藤井さんに言いましょう。
+      note: 「下がる」＝低くなる。
+      en: In 藤井さん's hands, the yellow boots droop a little.
+    options:
+      - text: ごめん、冗談。よく見たら、すごくかわいいよ。
+        en: Sorry, just kidding. Looking properly, they're really cute.
+        next: f_zuni
+      - text: ごめん。明るい色だし、雨の日でも目立って、安全だね。
+        en: Sorry. They're bright, so you'd stand out on rainy days. They're safe.
+        next: f_zuni
+
+  f_zuni:
+    type: line
+    speaker: fujii
+    text: やっぱり、かわいいです。こんなにかわいいと、買わずにはいられません！
+    source: authored
+    hints:
+      ja: 藤井さんは、この長靴がとても気に入って、どうしても買いたいです。
+      note: 「Vずにはいられない」＝気持ちを止められなくて、どうしてもVしてしまう（買わずにはいられない＝どうしても買ってしまう）。
+      en: They really are cute. When they're this cute, I just can't not buy them!
+    teach: { grammar: [g-zu-ni-wa-irarenai] }
+    next: t_size
+
+  t_size:
+    type: line
+    speaker: 店の人
+    text: ありがとうございます。長靴は、厚めの靴下をはくことも多いので、いつもより少し大きめのサイズがおすすめですよ。
+    source: authored
+    hints:
+      ja: 長靴は、厚い靴下と一緒にはくことがあります。だから、少し大きいサイズがいいです。
+      note: 「厚め」＝少し厚い。「大きめ」＝少し大きい。「はく」＝靴や靴下を、足につける。
+      en: Thank you. With boots you often wear thicker socks, so I'd recommend a size a little bigger than usual.
+    teach: { words: [大きめ] }
+    next: me
+
+  me:
+    type: line
+    text: 私のレインコートは、去年のがある。それより気になるのは、押し入れだ。先週、冬の布団をしまったばかりで、湿気がこもらないか心配だった。
+    source: authored
+    hints:
+      ja: あなたは、レインコートを持っています。でも、押し入れの湿気が心配です。先週、布団を入れました。
+      note: 「押し入れ」＝布団などを入れておく、和室の大きな戸棚。「湿気」＝空気の中の水分。「こもる」＝外に出ないで、中にたまる。
+      en: I've got last year's raincoat. What worries me more is the cupboard. I put my winter duvet away last week, and I've been worried the damp will get trapped in there.
+    teach: { words: [押し入れ, 湿気] }
+    next: ask
+
+  # Both fine (not tracked).
+  ask:
+    type: choice
+    text: 棚の下の段に、除湿剤の箱が並んでいる。
+    source: authored
+    hints:
+      ja: 店の人に、押し入れのための物を聞きましょう。どちらでもいいです。
+      note: 「段」＝棚の、上下に分かれた一つ一つ。
+      en: On the bottom shelf there's a row of boxes of dehumidifier packs.
+    options:
+      - text: すみません、押し入れの湿気に、いいものはありますか。
+        en: Excuse me, do you have anything good for damp in a cupboard?
+        next: t_jo
+      - text: すみません、押し入れに置くなら、どの除湿剤がいいですか。
+        en: Excuse me, which dehumidifier would you recommend for a cupboard?
+        next: t_jo
+
+  t_jo:
+    type: line
+    speaker: 店の人
+    text: 押し入れでしたら、こちらの平たいタイプが、押し入れ向きです。布団の下に敷けますし、水がたまったら、色が変わってお知らせします。
+    source: authored
+    hints:
+      ja: 押し入れには、この平たい除湿剤がいいです。布団の下に入れられます。水を取ると、色が変わります。
+      note: 「N向き」＝Nにちょうど合う。「平たい」＝うすくて、平ら。「敷く」＝下に広げて置く。「たまる」＝少しずつ集まって、多くなる。
+      en: For a cupboard, this flat type is the one. You can lay it under the duvet, and when it's full of water it changes colour to let you know.
+    teach: { words: [平たい], grammar: [g-muki] }
+    next: type_q
+
+  # Typed (R15): the three-pack (三個パック／三つ／三個) → p_three; one → p_one, two → p_two, two packs or six → p_six
+  #   (branches). どれでも／おすすめは？ are in no list (no decision). Bare はい rejected.
+  type_q:
+    type: input
+    speaker: 店の人
+    text: 一個二百円で、三個パックだと五百円です。いくつになさいますか？
+    source: authored
+    hints:
+      ja: 押し入れと、クローゼットと、靴箱。三か所に置けたら、安心です。例：「三個パックをください」
+      note: 「いくつ」＝何個。「〜になさいますか」＝「〜にしますか」の、店の人のていねいな言い方。
+      en: They're two hundred yen each, or five hundred for a pack of three. How many would you like?
+    accept:
+      - 三個パックをください
+      - prefix: ['', じゃあ、, では、, それなら、]
+        core: [三個パックをください, 三個パックにします, 三個パックでお願いします, 三個パックをお願いします, 三個パックがいいです,
+          三個パック, 三個パックで, 三個パックを一つください, 三個パックを一つ, 三個パックにしようかな, 三個パックを買います,
+          三個パックでいいです, パックをください, パックにします, パックでお願いします, パックで, パックをお願いします,
+          三つください, 三つにします, 三つお願いします, 三つ, 三つで, 三個ください, 三個にします, 三個お願いします, 三個, 三個で,
+          三個入りをください, 三個入りにします, 三個入りで, 三個入りのをください, 三個パック一つ, 三個パック一つください,
+          三個パックを一つお願いします, 三個のパックをください, 三個のパック, 三個のパックにします, パックを一つください, パックを一つ,
+          パック一つ, パック一つください]
+    next: p_three
+    branches:
+      - accept:
+          - prefix: ['', じゃあ、, では、, とりあえず、]
+            core: [一個ください, 一個にします, 一個でお願いします, 一個お願いします, 一個, 一個で, 一個でいいです, 一個だけください,
+              一個だけ, 一個だけお願いします, 一つください, 一つにします, 一つでお願いします, 一つお願いします, 一つ, 一つで,
+              一つでいいです, 一つだけください, 一つだけ, 一つだけお願いします]
+        next: p_one
+      - accept:
+          - prefix: ['', じゃあ、, では、]
+            core: [二個ください, 二個にします, 二個でお願いします, 二個お願いします, 二個, 二個で, 二個でいいです, 二つください,
+              二つにします, 二つでお願いします, 二つお願いします, 二つ, 二つで, 二つでいいです]
+        next: p_two
+      - accept:
+          - prefix: ['', じゃあ、, では、]
+            core: [三個パックを二つください, 三個パックを二つ, 三個パックを二つお願いします, 三個パックを二つにします, 二パックください,
+              二パック, 二パックお願いします, 二パックにします, パックを二つください, パックを二つ, 六個ください, 六個, 六個にします,
+              六個お願いします, 六つください, 六つ, 三個パック二つ, 三個パック二つください, 二パックで, 二パックでお願いします]
+        next: p_six
+
+  p_three:
+    type: line
+    speaker: 店の人
+    text: 三個パックですね。五百円でございます。押し入れと、クローゼットと、靴箱にでも置いてみてください。
+    source: authored
+    hints:
+      ja: 三個で五百円です。三つの場所に置けます。
+      note: 「でございます」＝「です」のとてもていねいな言い方。「靴箱」＝靴を入れておく箱や棚。
+      en: The three-pack, then. That's five hundred yen. Try putting them in the cupboard, the wardrobe and the shoe cabinet, say.
+    teach: { words: [靴箱] }
+    next: f_forget
+
+  p_one:
+    type: line
+    speaker: 店の人
+    text: お一つですね。二百円でございます。足りなかったら、またいつでもどうぞ。
+    source: authored
+    hints:
+      ja: 一個で二百円です。足りなかったら、また買いに来てください。
+      note: 「お一つ」＝「一つ」のていねいな言い方。「足りない」＝必要なだけない。
+      en: Just the one, then. That's two hundred yen. If it's not enough, come back any time.
+    next: f_forget
+
+  p_two:
+    type: line
+    speaker: 店の人
+    text: 二個ですね。四百円でございます。また足りなくなったら、いつでもどうぞ。
+    source: authored
+    hints:
+      ja: 二個で四百円です。足りなくなったら、また買いに来てください。
+      note: 「足りなくなる」＝必要なだけ、なくなる。「いつでも」＝どんな時でも。
+      en: Two, then. That's four hundred yen. If you run short, come back any time.
+    next: f_forget
+
+  p_six:
+    type: line
+    speaker: 店の人
+    text: 三個パックを二つですね。千円でございます。お部屋が多いんですね。
+    source: authored
+    hints:
+      ja: 三個のパックを二つで、千円です。
+      note: 「二つ」＝二個。「多い」＝数がたくさんある。
+      en: Two three-packs, then. That's a thousand yen. You must have a lot of rooms.
+    next: f_forget
+
+  f_forget:
+    type: line
+    speaker: fujii
+    text: 私、忘れっぽいので、雨の日も、きっと傘を持って出るのを忘れちゃいます。……小さい傘も、一本買っておこうかな。
+    source: authored
+    hints:
+      ja: 藤井さんは、よく物を忘れます。だから、かばんに入れておける小さい傘もほしいです。
+      note: 「Vっぽい」＝よくVする（忘れっぽい＝よく忘れる）。「〜ておこうかな」＝前もって〜しようか、と考えている。
+      en: I'm so forgetful, I'm sure I'll forget to take an umbrella when I go out on rainy days too. ...Maybe I'll buy a small umbrella as well.
+    teach: { grammar: [g-ppoi] }
+    next: t_umbrella
+
+  t_umbrella:
+    type: line
+    speaker: 店の人
+    text: それでしたら、こちらの折りたたみ傘を、かばんに入れっぱなしにしておくのがいちばんですよ。軽いので、気になりません。
+    source: authored
+    hints:
+      ja: 小さくたためる傘を、いつもかばんに入れておけば、忘れません。軽いです。
+      note: 「折りたたみ傘」＝小さくたためる傘。「〜っぱなし」＝そのままにしておくこと。「軽い」＝重くない。
+      en: In that case, it's best to keep one of these folding umbrellas in your bag all the time. They're light, so you won't notice it.
+    teach: { words: [折りたたみ傘] }
+    next: f_news
+
+  f_news:
+    type: line
+    speaker: fujii
+    text: そういえば、今朝のニュース、見ました？ 川の土手で、ホタルが見ごろなんですって。夜の七時半ごろから九時ごろまでが、よく見えるそうですよ。いつか、見てみたいなあ。
+    source: authored
+    hints:
+      ja: 藤井さんは、ニュースで見たホタルの話をしています。川の近くで、夜にホタルが見られます。いつか見たいそうです。
+      note: 「ホタル」＝夏の夜に、光りながら飛ぶ小さな虫。「見ごろ」＝いちばんきれいに見える時。「土手」＝川の横の、土を高くした所。
+      en: By the way, did you see the news this morning? The fireflies are at their best along the river bank. Apparently they're easiest to see from about half past seven to nine in the evening. I'd love to see them some time.
+    teach: { words: [ホタル, 見ごろ, 土手] }
+    next: close
+
+  close:
+    type: line
+    text: 帰り道、パン屋の前で、焼きたてのにおいがした。二人とも、のぞかずにはいられなかった。藤井さんの袋の中で、黄色い長靴が、かさかさと鳴った。
+    source: authored
+    hints:
+      ja: パン屋の前で、いいにおいがして、二人とも、どうしても店の中を見たくなりました。
+      note: 「Vずにはいられない」＝どうしてもVしてしまう（のぞかずにはいられない＝どうしても見てしまう）。「焼きたて」＝焼いたばかり。「のぞく」＝すき間や外から、中を見る。
+      en: On the way back, the smell of fresh baking drifted out of the bakery. Neither of us could resist peeking in. In 藤井さん's bag, the yellow boots rustled.
+    teach: { words: [焼きたて, のぞく], grammar: [g-zu-ni-wa-irarenai] }
+    next: done
+
+  done:
+    type: end
