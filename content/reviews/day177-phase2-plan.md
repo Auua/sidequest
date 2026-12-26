@@ -6,7 +6,7 @@ No Gemini in Build 26: the controller does the language review and records it wi
 
 ## Author notes
 
-- All profiles, office 昼 (ruling 3; C T). Tue 25 May, the whiteboard after lunch (as agreed on day 176). 26 nodes, 18 teach words, no variants (the player speaks polite only).
+- All profiles, office 昼 (ruling 3; C T). Tue 25 May, the whiteboard after lunch (as agreed on day 176). 24 nodes, 18 teach words, no variants (the player speaks polite only).
 - Chosen (record): 松田さん checks the design Thu 3 – Fri 4 June; fixes Mon 21 – Tue 22 June; spare day Thu 24 June; 部長 sees the quote on Thu 27 May. Ruling's dates kept: design to Wed 2 June, build 7–11, test 14–18, rehearsal Wed 23, go-live Fri 25 June; count first, then the notebook screen. 藤井さん's tests "before it is built" are announced, but テストファースト and the reason are left for day 178 (高橋さん: 明日、説明しますわ). Calendar checked: 25 June 2027 is a Friday.
 - Targets (every profile, no variants, every path):
   - g-yotei: t_reh (二十三日に、井上さんに試してもらう予定にしましょか), board2 (the whiteboard: 受付で使い始める予定), summary (二十五日から使っていただく予定です; to 部長). New vs day3 (何時ごろ着く予定？) and day142 (a mail; 同席する予定).
