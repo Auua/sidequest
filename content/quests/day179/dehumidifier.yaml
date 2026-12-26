@@ -1,0 +1,344 @@
+# Day 179, 夕方 at the 駅前の家電量販店 (Thursday 27 May 2027; all profiles; slot station, away denki-store; C T). Story
+#   ruling 5: after work, four days after 母 told her to (canon day 175), the player finally looks at 除湿機. News 179:
+#   除湿機の売り上げ、伸びる. The 店員 is busy with an older couple first (waiting is fine; calling across is the slip).
+#   Three models (chosen): コンプレッサー式 (tank 三リットル, 十二キロ, ¥27,800; strong from the rainy season into summer,
+#   the room doesn't warm up), デシカント式 (tank 二リットル, 六キロ, ¥16,800; light, works in winter too, but warms the
+#   room and uses more electricity), ハイブリッド式 (tank 四リットル, ¥39,800; both, but dear). All three have a 衣類乾燥
+#   mode. Her flat is one room (ワンルーム: canon day 175 "the flat is small"), so no carrying between rooms. She buys the
+#   コンプレッサー式 in white (¥27,800, delivery free), delivered **Fri 28 May, 二十時〜二十一時** (typed: she can't be
+#   home before about 七時半 on Friday). Sets flag `dehumidifier` (true).
+# Canon before today: day 169 (sudden showers), day 174 (除湿剤 for the 押し入れ), day 175 (母: buy a 除湿機; theirs runs
+#   nonstop all rainy season). Shared with agent E (day180-delivery): the delivery slot 八時〜九時 on Fri 28 May.
+# Flow: open → shelf (document) → busy → c_call (choice; etiquette: calling across while the 店員 serves another customer
+#   → slip_reply → c_call_again) → staff_hi → think (いくつ: target) → staff_three → c_type (both fine) → staff_type
+#   (のほうが: review) → staff_rooms (いくつ: target) → c_rooms (both fine) → staff_tank (いくつか: target) → staff_how
+#   (どうやって: review) → c_buy (both fine) → staff_color (どの: review) → staff_deliver → slots (document) → time_q
+#   (typed: 二十時から二十一時 / 八時から九時) → staff_done (sets dehumidifier) → close → done.
+# Grammar: g-ikutsu (target) on think (衣類乾燥ができるのは、いくつあるんだろう), staff_rooms (お部屋は、いくつございますか),
+#   staff_tank (タンクの大きさも、いくつかございまして: the note's いくつか); review g-hou-ga on staff_type (コンプレッサー式の
+#   ほうがおすすめです), g-douyatte-dono on staff_how (どうやって捨てるか) and staff_color (どの色になさいますか). No variants.
+# Speech: the 店員 接客敬語; the player polite to the 店員; narration may keep 私 (no male variants needed).
+# Etiquette point (hedged): when a shop assistant is busy with another customer, people usually wait or find another
+#   assistant rather than calling a question across.
+# Typed: time_q (二十時から二十一時 / 二十時〜二十一時 / 夜の八時から九時 / 一番遅い時間, with 明日の, でお願いします and the
+#   like; 十八時から二十時, 午前中, 七時半 rejected: she isn't home before about 七時半).
+# validate warnings kept: 三リットル／二リットル／四リットル, 十二キロ, 七時半, 二万七千八百円 etc. (merged numbers), デシカント
+#   (not in JMdict), 衣類乾燥 (merged; authored gloss), 一部屋, お待ち, せる, 選べる (hint).
+# Reads: none. Flags set: dehumidifier (true; read by day180-delivery and later 部屋干し scenes).
+id: day179-dehumidifier
+title: 夕方・除湿機を選ぶ
+review: unreviewed
+start: open
+readings:
+  家電量販店: かでんりょうはんてん
+  除湿機: じょしつき
+  除湿剤: じょしつざい
+  衣類乾燥: いるいかんそう
+  四日: よっか
+  三リットル: さんりっとる
+  二リットル: にりっとる
+  四リットル: よんりっとる
+  十二キロ: じゅうにきろ
+  六キロ: ろっきろ
+  二万七千八百円: にまんななせんはっぴゃくえん
+  一万六千八百円: いちまんろくせんはっぴゃくえん
+  三万九千八百円: さんまんきゅうせんはっぴゃくえん
+  十四時: じゅうよじ
+  十六時: じゅうろくじ
+  十八時: じゅうはちじ
+  二十時: にじゅうじ
+  二十一時: にじゅういちじ
+  七時半: しちじはん
+  八時: はちじ
+  九時: くじ
+  三つ: みっつ
+  一部屋: ひとへや
+  押し入れ: おしいれ
+  金曜日: きんようび
+  明日: あした
+  洗濯物: せんたくもの
+  電気代: でんきだい
+senses:
+  除湿機: 1711250
+  式: { id: 1319060, sense: 1 }       # コンプレッサー式: "type, system"
+  ずらりと: 2008600
+  衣類乾燥: { gloss: "clothes drying (a dryer or dehumidifier mode)" }
+  電気代: 1443100
+  洗濯物: 1391020
+  捨てる: { id: 1322320, sense: 1 }
+  指定: 1309910
+  年配: { id: 1469090, sense: 2 }
+nodes:
+  open:
+    type: line
+    text: 仕事のあと、駅前の家電量販店に寄った。母に「除湿機を買ったら」と言われてから、もう四日。入り口の近くに、除湿機がずらりと並んでいる。
+    source: authored
+    hints:
+      ja: 仕事が終わってから、電気の物を売る大きい店に行きました。母が除湿機をすすめてから、四日たちました。
+      note: 「家電量販店」＝テレビや洗濯機などを、たくさん売っている大きい店。「除湿機」＝部屋の空気の水分を取る機械。「ずらりと」＝たくさん並んでいる様子。
+      en: After work I stop by the electronics store in front of the station. It's already four days since Mum told me to buy a dehumidifier. Near the entrance there's a whole row of them.
+    teach: { words: [家電量販店, 除湿機, ずらりと] }
+    next: shelf
+
+  shelf:
+    type: line
+    style: document
+    text: 【梅雨の前に！　除湿機、売れています】コンプレッサー式　タンク三リットル　衣類乾燥モード付き　二万七千八百円　／　デシカント式　タンク二リットル　軽い　衣類乾燥モード付き　一万六千八百円　／　ハイブリッド式　タンク四リットル　衣類乾燥モード付き　三万九千八百円
+    source: authored
+    hints:
+      ja: 三つの除湿機があります。しくみ、タンクの大きさ、ねだんがちがいます。
+      note: 「〜式」＝〜のやり方、しくみ。「衣類乾燥」＝洗濯した服を、かわかすこと。「〜付き」＝〜がついている。
+      en: "[Before the rainy season! Dehumidifiers are selling fast] Compressor type, 3-litre tank, clothes-drying mode, ¥27,800 / Desiccant type, 2-litre tank, light, clothes-drying mode, ¥16,800 / Hybrid type, 4-litre tank, clothes-drying mode, ¥39,800"
+    teach: { words: [式, 衣類乾燥, 付き] }
+    next: busy
+
+  busy:
+    type: line
+    text: 違いが、よくわからない。店員さんに聞こうと思ったが、近くの店員さんは、年配のご夫婦に、洗濯機の説明をしているところだ。
+    source: authored
+    hints:
+      ja: 除湿機のちがいがわかりません。でも、店員さんは、ほかのお客さんと話しています。
+      note: 「違い」＝同じではないところ。「年配」＝年を取った人。「〜ているところ」＝ちょうど今、〜している。
+      en: I can't really tell the difference. I think of asking a member of staff, but the nearest one is in the middle of explaining a washing machine to an older couple.
+    teach: { words: [違い, 年配] }
+    next: c_call
+
+  # Options 1 and 2 fine; option 3 is the slip (calling across) → slip_reply → c_call_again.
+  c_call:
+    type: choice
+    text: どうしよう。
+    source: authored
+    hints:
+      ja: 店員さんは、ほかのお客さんの相手をしています。どうしますか。
+      note: 「相手をする」＝話を聞いたり、手伝ったりする。
+      en: What should I do?
+    options:
+      - { text: 説明が終わるまで、少し待とう。, en: "I'll wait a moment until they've finished.", next: staff_hi }
+      - { text: ほかに手のあいている店員さんを、探してみよう。, en: "I'll look for another member of staff who's free.", next: staff_hi }
+      - text: 「すみませーん！ 除湿機って、どれがいいですか？」と、ここから声をかけよう。
+        en: "I'll call out from here: \"Excuse me! Which dehumidifier's good?\""
+        next: slip_reply
+        etiquette:
+          ja: 店員さんがほかのお客さんの相手をしている時に、横から大きな声で聞くと、話をじゃますることになります。ふつうは、終わるまで待つか、ほかの店員さんに声をかけます。
+          en: Calling out a question while an assistant is serving someone else interrupts them. People usually wait until they've finished, or find another assistant.
+
+  slip_reply:
+    type: line
+    speaker: 店員
+    text: あ……申し訳ございません、お客様。こちらのご説明が終わりましたら、すぐに伺いますので、少々お待ちいただけますか。
+    source: authored
+    hints:
+      ja: 店員さんは、今のお客さんの話が終わってから来ます。少し待ってほしいです。
+      note: 「伺う」＝ここでは「行く」の謙譲語。「少々」＝少し（ていねい）。
+      en: Oh... I'm terribly sorry. As soon as I've finished here I'll be right with you; could you wait just a moment?
+    next: c_call_again
+
+  c_call_again:
+    type: choice
+    text: ご夫婦が、ちらっとこちらを見た。
+    source: authored
+    hints:
+      ja: ほかのお客さんの話を、じゃましてしまいました。あやまって、待ちましょう。
+      note: 「ちらっと」＝少しだけ、見る様子。
+      en: The couple glance over at me.
+    options:
+      - { text: すみません、お話し中に。待っています。, en: "Sorry, you were in the middle of something. I'll wait.", next: staff_hi }
+      - { text: 失礼しました。どうぞ、お先に。, en: "Excuse me. Please, go ahead.", next: staff_hi }
+
+  staff_hi:
+    type: line
+    speaker: 店員
+    text: お待たせいたしました。除湿機をお探しですか？ 今週は、梅雨の前で、よく売れているんですよ。
+    source: authored
+    hints:
+      ja: 店員さんが来ました。除湿機は、この季節によく売れます。
+      note: 「お待たせいたしました」＝待たせた時の、ていねいなあいさつ。「お探しですか」＝探していますか（ていねい）。
+      en: Thank you for waiting. Are you looking for a dehumidifier? They're selling very well this week, with the rainy season coming.
+    next: think
+
+  think:
+    type: line
+    text: 一番ほしいのは、洗濯物を部屋で乾かす機能だ。三つのうち、衣類乾燥ができるのは、いくつあるんだろう。
+    source: authored
+    hints:
+      ja: 服を部屋でかわかしたいです。それができる除湿機が、何台あるか、知りたいです。
+      note: 「いくつ」＝数を聞く言葉。「洗濯物」＝洗濯した服やタオル。「乾かす」＝ぬれた物を、かわいた状態にする。
+      en: What I want most is a way to dry my washing indoors. Of the three, how many can do clothes drying, I wonder.
+    teach: { words: [洗濯物, 乾かす], grammar: [g-ikutsu] }
+    next: staff_three
+
+  staff_three:
+    type: line
+    speaker: 店員
+    text: 洗濯物でしたら、こちらの三つとも、衣類乾燥モードが付いております。違うのは、しくみと、お部屋の温度なんです。
+    source: authored
+    hints:
+      ja: 三台とも、服をかわかすことができます。ちがいは、しくみと、部屋の暑さです。
+      note: 「〜とも」＝全部。「温度」＝暑さ、寒さの数字。
+      en: For washing, all three of these have a clothes-drying mode. What differs is how they work, and the temperature of your room.
+    teach: { words: [温度] }
+    next: c_type
+
+  # Both fine (not tracked).
+  c_type:
+    type: choice
+    text: しくみの違いが、知りたい。
+    source: authored
+    hints:
+      ja: 二つのしくみをくらべて、聞きましょう。どちらを選んでもいいです。
+      note: 「しくみ」＝どうやって動くか、ということ。
+      en: I'd like to know the difference in how they work.
+    options:
+      - { text: コンプレッサー式とデシカント式と、どちらがいいですか。, en: "Which is better, the compressor type or the desiccant type?", next: staff_type }
+      - { text: これからの季節なら、どちらのほうがいいでしょうか。, en: "For the coming season, which would be better?", next: staff_type }
+
+  staff_type:
+    type: line
+    speaker: 店員
+    text: 梅雨から夏にお使いになるなら、コンプレッサー式のほうがおすすめです。デシカント式は、軽くて、冬にも強いんですが、お部屋が暖かくなって、電気代も少し高くなります。
+    source: authored
+    hints:
+      ja: 梅雨と夏には、コンプレッサー式がいいです。デシカント式は軽いですが、部屋が暑くなって、電気のお金も高いです。
+      note: 「〜のほうがおすすめ」＝くらべて、そちらをすすめる。「電気代」＝電気を使ったお金。
+      en: If you'll use it from the rainy season into summer, I'd recommend the compressor type. The desiccant type is light and good in winter too, but it warms the room, and the electricity costs a bit more.
+    teach: { words: [電気代, おすすめ], grammar: [g-hou-ga] }
+    next: staff_rooms
+
+  staff_rooms:
+    type: line
+    speaker: 店員
+    text: ただ、コンプレッサー式は十二キロありますので、少し重いんです。お部屋は、いくつございますか。お部屋から部屋へ運ぶようでしたら、軽いほうが楽ですので。
+    source: authored
+    hints:
+      ja: コンプレッサー式は重いです。部屋の数を聞いています。部屋から部屋へ動かすなら、軽いのがいいです。
+      note: 「いくつございますか」＝いくつありますか（ていねい）。「運ぶ」＝物を持って、ほかの所へ動かす。
+      en: The compressor type does weigh twelve kilos, though, so it's a little heavy. How many rooms do you have? If you'll be carrying it from room to room, a light one is easier.
+    teach: { words: [運ぶ], grammar: [g-ikutsu] }
+    next: c_rooms
+
+  # Both fine (not tracked).
+  c_rooms:
+    type: choice
+    text: 私の部屋は、狭いワンルームだ。
+    source: authored
+    hints:
+      ja: 部屋は一つです。そう答えましょう。どちらを選んでもいいです。
+      note: 「ワンルーム」＝部屋が一つだけの家。
+      en: My flat is one small room.
+    options:
+      - { text: 一部屋だけです。ワンルームなので、運ぶことはないと思います。, en: "Just the one. It's a studio, so I don't think I'll carry it about.", next: staff_tank }
+      - { text: 一つです。置いたら、ほとんど動かさないと思います。, en: "One. Once it's in place, I doubt I'll move it much.", next: staff_tank }
+
+  staff_tank:
+    type: line
+    speaker: 店員
+    text: それでしたら、コンプレッサー式で大丈夫ですね。タンクの大きさも、いくつかございまして、こちらは三リットルです。ワンルームでしたら、十分だと思います。
+    source: authored
+    hints:
+      ja: 部屋が一つなら、重くても問題ありません。タンクにはいろいろな大きさがあります。これは三リットルで、足ります。
+      note: 「いくつか」＝少し、何個か（質問ではない）。「十分」＝足りている。
+      en: In that case the compressor type will be fine. The tanks come in a few sizes, too; this one's three litres. For a studio flat I think that's plenty.
+    teach: { words: [タンク], grammar: [g-ikutsu] }
+    next: staff_how
+
+  staff_how:
+    type: line
+    speaker: 店員
+    text: タンクの水は、どうやって捨てるか、お見せしますね。前のふたを開けて、こうして引き出すだけです。いっぱいになったら、自動で止まります。
+    source: authored
+    hints:
+      ja: 店員さんが、タンクの水を捨てる方法を見せています。前を開けて、タンクを出します。
+      note: 「どうやって〜か」＝方法を聞く形が、文の中に入っている。「引き出す」＝中から、引いて出す。「自動」＝人がしなくても、機械が自分でする。
+      en: Let me show you how to empty the tank. You just open the front cover and pull it out like this. When it's full, it stops by itself.
+    teach: { words: [捨てる, 引き出す, 自動], grammar: [g-douyatte-dono] }
+    next: c_buy
+
+  # Both fine (not tracked).
+  c_buy:
+    type: choice
+    text: 二万七千八百円。安くはないけれど、これから二か月、雨の季節だ。
+    source: authored
+    hints:
+      ja: コンプレッサー式を買うことにしましょう。どちらを選んでもいいです。
+      note: 「〜けれど」＝〜が、でも。
+      en: ¥27,800. Not cheap, but there are two months of rainy season ahead.
+    options:
+      - { text: じゃあ、コンプレッサー式のこれにします。, en: "Right, I'll take this compressor one.", next: staff_color }
+      - { text: デシカント式も軽くていいけど……やっぱり、こちらをください。, en: "The desiccant one's nice and light too, but... I'll take this one after all.", next: staff_color }
+
+  staff_color:
+    type: line
+    speaker: 店員
+    text: ありがとうございます。色は、白と、グレーと、水色がございますが、どの色になさいますか。……白ですね。かしこまりました。
+    source: authored
+    hints:
+      ja: 色は三つあります。白にしました。
+      note: 「どの〜」＝いくつかの中から一つを聞く言葉。「〜になさいますか」＝〜にしますか（ていねい）。
+      en: Thank you very much. It comes in white, grey and light blue; which colour would you like? ...White. Certainly.
+    teach: { words: [色], grammar: [g-douyatte-dono] }
+    next: staff_deliver
+
+  staff_deliver:
+    type: line
+    speaker: 店員
+    text: 箱が大きいので、配達もできますよ。配達料は無料です。明日の金曜日でしたら、お届けのお時間を、こちらからお選びいただけます。
+    source: authored
+    hints:
+      ja: 箱が大きいので、家まで運んでもらえます。お金はいりません。明日の時間を選びます。
+      note: 「配達」＝店の人が、品物を家まで持って来ること。「無料」＝お金がいらない。
+      en: The box is big, so we can deliver it. Delivery is free. If tomorrow, Friday, suits you, you can choose a delivery time from these.
+    teach: { words: [配達, 無料] }
+    next: slots
+
+  slots:
+    type: line
+    style: document
+    text: 【お届け時間のご指定】午前中　／　十四時〜十六時　／　十六時〜十八時　／　十八時〜二十時　／　二十時〜二十一時
+    source: authored
+    hints:
+      ja: 配達の時間は、五つから選べます。一番おそいのは、夜八時から九時です。
+      note: 「指定」＝これ、と決めること。「十八時」＝夕方の六時。「二十時」＝夜の八時。
+      en: "[Delivery time] Morning / 14:00–16:00 / 16:00–18:00 / 18:00–20:00 / 20:00–21:00"
+    teach: { words: [指定] }
+    next: time_q
+
+  # Target: 二十時から二十一時 (= 夜の八時から九時; the last slot). She isn't home before about 七時半, so 十八時から二十時
+  # and the earlier slots are rejected (the hint says why).
+  time_q:
+    type: input
+    text: 金曜日は、早くても七時半ごろにしか帰れない。店員さんに、お届けの時間を伝えよう。
+    source: authored
+    hints:
+      ja: 七時半より前は、家にいません。一番おそい時間をお願いしましょう。「二十時から二十一時でお願いします」。
+      note: 「二十時」は夜の八時、「二十一時」は夜の九時です。「〜でお願いします」＝それにしてください（ていねい）。
+      en: On Friday I can't get home before about half past seven at the earliest. I'll tell the assistant what delivery time I want.
+    accept:
+      - prefix: ['', 明日の, 金曜日の, 明日、, 金曜日、]
+        core: [二十時から二十一時でお願いします, 二十時から二十一時, 二十時から二十一時です, 二十時から二十一時にします, 二十時から二十一時でいいです, 二十時から二十一時がいいです, 二十時から二十一時でお願いできますか, 二十時から二十一時で, 二十時から二十一時にしてください, 二十時〜二十一時でお願いします, 二十時〜二十一時, 二十時〜二十一時です, 二十時〜二十一時にします, 二十時〜二十一時でいいです, 二十時〜二十一時がいいです, 二十時〜二十一時でお願いできますか, 二十時〜二十一時で, 二十時〜二十一時にしてください, 夜の八時から九時でお願いします, 夜の八時から九時, 夜の八時から九時です, 夜の八時から九時にします, 夜の八時から九時でいいです, 夜の八時から九時がいいです, 夜の八時から九時でお願いできますか, 夜の八時から九時で, 夜の八時から九時にしてください, 夜八時から九時でお願いします, 夜八時から九時, 夜八時から九時です, 夜八時から九時にします, 夜八時から九時でいいです, 夜八時から九時がいいです, 夜八時から九時でお願いできますか, 夜八時から九時で, 夜八時から九時にしてください, 八時から九時でお願いします, 八時から九時, 八時から九時です, 八時から九時にします, 八時から九時でいいです, 八時から九時がいいです, 八時から九時でお願いできますか, 八時から九時で, 八時から九時にしてください, 二十時から二十一時の間でお願いします, 二十時から二十一時の間, 二十時から二十一時の間です, 二十時から二十一時の間にします, 二十時から二十一時の間でいいです, 二十時から二十一時の間がいいです, 二十時から二十一時の間でお願いできますか, 二十時から二十一時の間で, 二十時から二十一時の間にしてください, 夜の八時から九時の間でお願いします, 夜の八時から九時の間, 夜の八時から九時の間です, 夜の八時から九時の間にします, 夜の八時から九時の間でいいです, 夜の八時から九時の間がいいです, 夜の八時から九時の間でお願いできますか, 夜の八時から九時の間で, 夜の八時から九時の間にしてください, 八時から九時の間でお願いします, 八時から九時の間, 八時から九時の間です, 八時から九時の間にします, 八時から九時の間でいいです, 八時から九時の間がいいです, 八時から九時の間でお願いできますか, 八時から九時の間で, 八時から九時の間にしてください, 一番遅い時間でお願いします, 一番遅い時間, 一番遅い時間です, 一番遅い時間にします, 一番遅い時間でいいです, 一番遅い時間がいいです, 一番遅い時間でお願いできますか, 一番遅い時間で, 一番遅い時間にしてください, 最後の時間でお願いします, 最後の時間, 最後の時間です, 最後の時間にします, 最後の時間でいいです, 最後の時間がいいです, 最後の時間でお願いできますか, 最後の時間で, 最後の時間にしてください, 一番遅いのでお願いします, 一番遅いの, 一番遅いのです, 一番遅いのにします, 一番遅いのでいいです, 一番遅いのがいいです, 一番遅いのでお願いできますか, 一番遅いので, 一番遅いのにしてください, 二十時からでお願いします, 二十時から, 二十時からです, 二十時からにします, 二十時からでいいです, 二十時からがいいです, 二十時からでお願いできますか, 二十時からで, 二十時からにしてください, 夜の八時からでお願いします, 夜の八時から, 夜の八時からです, 夜の八時からにします, 夜の八時からでいいです, 夜の八時からがいいです, 夜の八時からでお願いできますか, 夜の八時からで, 夜の八時からにしてください, 二十時からの時間でお願いします, 二十時からの時間, 二十時からの時間です, 二十時からの時間にします, 二十時からの時間でいいです, 二十時からの時間がいいです, 二十時からの時間でお願いできますか, 二十時からの時間で, 二十時からの時間にしてください]
+    next: staff_done
+
+  staff_done:
+    type: line
+    speaker: 店員
+    text: かしこまりました。明日、金曜日の二十時から二十一時に、お届けいたします。お届けの前に、お電話いたしますね。
+    source: authored
+    hints:
+      ja: 明日の夜八時から九時に、除湿機が家に届きます。その前に、電話が来ます。
+      note: 「お届けいたします」＝届けます（謙譲語）。「お電話いたします」＝電話します（謙譲語）。
+      en: Certainly. We'll deliver it tomorrow, Friday, between 20:00 and 21:00. We'll phone you before we come.
+    effects: { flags: { dehumidifier: true } }
+    next: close
+
+  close:
+    type: line
+    text: 店を出ると、空気がじっとりと重かった。明日の夜からは、うちにも除湿機がある。押し入れの除湿剤も、少しは楽になるだろう。
+    source: authored
+    hints:
+      ja: 外は、しめっていました。明日から、家に除湿機があります。
+      note: 「じっとり」＝しめっていて、気持ちが悪い様子。「除湿剤」＝しめり気を取る、小さい入れ物。
+      en: When I leave the shop, the air is heavy and clammy. From tomorrow night I'll have a dehumidifier at home too. The moisture absorber in the closet should get an easier time of it.
+    teach: { words: [じっとり] }
+    next: done
+
+  done:
+    type: end
