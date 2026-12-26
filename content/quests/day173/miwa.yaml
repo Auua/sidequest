@@ -1,0 +1,234 @@
+# Day 173, 夜 at home (Friday 21 May 2027; profiles f-f, m-f, m-m; C; story ruling 6; review only, ruling 9). f-m has
+#   day173-haruto-plan in this slot. 美和さん (`sato-musume`, 佐藤さん's daughter) rings the bell with a new notebook:
+#   her first Sunday cooking lesson at her mother's is the day after tomorrow (Sun 23 May, 肉じゃが, her late father's
+#   favourite; canon day 167). She is nervous: her mother cooks by eye (目分量: 「しょうゆは、このくらい」) and she is
+#   clumsy. Her plan: measure every 「このくらい」 and write it in the notebook. The slip: "an online recipe would be
+#   quicker" (her mother's taste is not online). The player's family 肉じゃが uses pork (canon day 83); 美和's uses beef.
+#   She'll bring some round on Sunday if it goes well. もんだから (g-mon-dakara, a day-173 target) repeats in m_clumsy.
+# Canon before tonight: day 91 (美和 clumsy; moved near her mother), day 150 (美和 polite and warm with the player),
+#   day 157 (美和 forgot the 柏餅 timer; 佐藤さん: この子は昔から不器用なんだから), day 167 (from Sun 23 May 美和 comes every
+#   Sunday 夕方 to learn her mother's cooking; 佐藤さん told her to start by watching beside her; the first dish is
+#   肉じゃが, her late husband's favourite).
+# Flow: bell → m_hi → m_sunday → m_clumsy (もんだから) → m_note → react (choice; etiquette: ネットのレシピ → react_slip →
+#   react_again) → m_glad → m_ask → nikujaga (choice, both fine) → m_beef → m_wait → m_bye → close → done.
+# Speech: 美和 polite and warm (です／ます, 〜んです, 〜ね); the player polite to her (私 is fine for every player in polite
+#   speech, and the options have no first person: no male variants).
+# Etiquette point (hedged): when someone wants to learn a family recipe from a parent, suggesting a recipe site can
+#   sound as if the lesson itself doesn't matter; it is usually the time with the parent that counts.
+# New canon: see docs/canon.md "Day 173 miwa (f-f, m-f, m-m)". Reads: none. Flags set: none.
+# validate warnings kept: 計量スプーン (merged for its reading; authored gloss).
+id: day173-miwa
+title: 夜・美和さんのノート
+review: ai-checked
+profiles: [f-f, m-f, m-m]
+start: bell
+readings:
+  八時: はちじ
+  日曜日: にちようび
+  目分量: めぶんりょう
+  計量スプーン: けいりょうすぷーん
+  美和: みわ
+  間: あいだ                         # 煮ている間 (the only 間 in the quest)
+senses:
+  計量スプーン: { gloss: "measuring spoon" }
+  載る: { id: 2649690, sense: 2 }      # ネットには載っていない: "to appear (in print), to be recorded"
+  途中: { id: 1582200, sense: 2 }      # 途中で自分でやっちゃう: "in the middle of, midway"
+nodes:
+  bell:
+    type: line
+    text: 金曜日の夜八時。チャイムが鳴った。ドアを開けると、美和さんが、新しいノートを胸に抱えて立っていた。
+    source: authored
+    hints:
+      ja: 夜、美和さんが来ました。新しいノートを持っています。
+      note: 「チャイム」＝玄関の、ピンポンと鳴るベル。「抱える」＝腕で、体の前に持つ。
+      en: Friday, eight in the evening. The doorbell rings. When I open the door, 美和さん is standing there hugging a new notebook to her chest.
+    teach: { words: [チャイム, 抱える] }
+    next: m_hi
+
+  m_hi:
+    type: line
+    speaker: sato-musume
+    text: こんばんは。夜にすみません。母の所に来たので、ちょっとだけ、聞いてもらいたいことがあって。
+    source: authored
+    hints:
+      ja: 美和さんは、お母さんの部屋に来ていました。あなたに、話を聞いてほしいそうです。
+      note: 「聞いてもらいたい」＝聞いてほしい。
+      en: Good evening. Sorry to call so late. I'm over at my mother's, and there's just something I'd like you to hear.
+    next: m_sunday
+
+  m_sunday:
+    type: line
+    speaker: sato-musume
+    text: あさっての日曜日から、母に料理を習うんです。最初は、肉じゃが。父がいちばん好きだった料理なんです。
+    source: authored
+    hints:
+      ja: 美和さんは、日曜日から、お母さんに料理を教えてもらいます。初めは肉じゃがです。亡くなったお父さんの好きな料理でした。
+      note: 「あさって」＝明日の次の日。「習う」＝教えてもらう。
+      en: From the day after tomorrow, Sunday, I'm learning to cook from my mother. First up is nikujaga. It was my father's favourite dish.
+    teach: { words: [あさって, 習う, 肉じゃが] }
+    next: m_clumsy
+
+  m_clumsy:
+    type: line
+    speaker: sato-musume
+    text: でも、母は、何でも目分量なんです。「しょうゆは、このくらい」って。私が不器用なもんだから、母は、いつも途中で自分でやっちゃうし……。
+    source: authored
+    hints:
+      ja: お母さんは、量らないで、見ただけで入れます。美和さんは手先が上手ではないので、お母さんは、いつも代わりにやってしまいます。
+      note: 「目分量」＝量らないで、見ておよその量を決めること。「不器用」＝手を使うことが、上手ではない。「〜もんだから」＝理由を、言いわけのように言う話し言葉。
+      en: But my mother does everything by eye. "Soy sauce, about this much." And because I'm so clumsy, she always ends up taking over halfway through...
+    teach: { words: [目分量, 不器用, 途中], grammar: [g-mon-dakara] }
+    next: m_note
+
+  m_note:
+    type: line
+    speaker: sato-musume
+    text: それで、ノートを買ってきたんです。母の「このくらい」を、全部、計量スプーンで量って、書いておこうと思って。
+    source: authored
+    hints:
+      ja: 美和さんは、お母さんが入れる量を、スプーンで量って、ノートに書くつもりです。
+      note: 「計量スプーン」＝料理で、量を量るためのスプーン。「量る」＝どのくらいあるか、調べる。
+      en: So I bought a notebook. I thought I'd measure every one of my mother's "about this much" with measuring spoons and write it down.
+    teach: { words: [計量スプーン, 量る] }
+    next: react
+
+  # The slip: suggesting a recipe site instead. react_again offers the other two.
+  react:
+    type: choice
+    text: ノートの表紙には、もう「母の味」と書いてある。
+    source: authored
+    hints:
+      ja: 美和さんに、何か言いましょう。美和さんは、お母さんから習いたいと思っています。
+      note: 「表紙」＝本やノートの、いちばん外の紙。
+      en: 「母の味」 (Mum's cooking) is already written on the notebook's cover.
+    options:
+      - text: いいですね。量りながら見ていれば、きっと覚えられますよ。
+        en: That's a great idea. If you measure as you watch, you're sure to learn it.
+        next: m_glad
+      - text: すてきなノートですね。佐藤さんも、きっとうれしいと思います。
+        en: What a lovely notebook. I'm sure Sato-san will be pleased too.
+        next: m_glad
+      - text: 肉じゃがなら、ネットのレシピを見たほうが、早くないですか。
+        en: For nikujaga, wouldn't an online recipe be quicker?
+        next: react_slip
+        etiquette:
+          ja: 親から家の料理を習いたい人に、ネットのレシピをすすめると、習うこと自体が大事ではないように聞こえることがあります。料理だけでなく、親と一緒にする時間が大事なことも、多いです。
+          en: Suggesting an online recipe to someone who wants to learn a family dish from a parent can sound as if the lesson itself doesn't matter. Often it is the time spent with the parent that counts, not only the dish.
+
+  react_slip:
+    type: line
+    speaker: sato-musume
+    text: ……そうなんですけど。母の肉じゃがの味は、ネットには載っていないので。
+    source: authored
+    hints:
+      ja: 美和さんは、少しさびしそうです。お母さんの味は、インターネットではわかりません。
+      note: 「載る」＝本やネットなどに、書いてある。
+      en: ...I know. But my mother's nikujaga isn't on the internet.
+    teach: { words: [載る] }
+    next: react_again
+
+  react_again:
+    type: choice
+    text: 美和さんは、ノートを胸に抱えたまま、少し下を向いた。
+    source: authored
+    hints:
+      ja: もう一度、美和さんの気持ちに合うことを言いましょう。
+      note: 「〜たまま」＝その状態を続けて。
+      en: 美和さん looks down a little, still hugging the notebook.
+    options:
+      - text: すみません。そうですよね。量りながら見ていれば、きっと覚えられますよ。
+        en: Sorry. Of course. If you measure as you watch, you're sure to learn it.
+        next: m_glad
+      - text: すみません。佐藤さんの味は、佐藤さんにしか教えられませんよね。
+        en: Sorry. Only Sato-san can teach Sato-san's cooking, can't she.
+        next: m_glad
+
+  m_glad:
+    type: line
+    speaker: sato-musume
+    text: ありがとうございます。そう言ってもらえると、少し自信が出ます。
+    source: authored
+    hints:
+      ja: 美和さんは、あなたの言葉で、少し元気になりました。
+      note: 「自信」＝自分はできる、と思う気持ち。
+      en: Thank you. Hearing that gives me a little confidence.
+    teach: { words: [自信] }
+    next: m_ask
+
+  m_ask:
+    type: line
+    speaker: sato-musume
+    text: '{player}さんは、肉じゃが、作りますか？ おうちの肉じゃがって、家によって、けっこう違うでしょう？'
+    source: authored
+    hints:
+      ja: 美和さんは、あなたも肉じゃがを作るか、聞いています。肉じゃがは、家ごとに少しずつ違います。
+      note: 「〜によって」＝〜が違うと、それに合わせて違う。「けっこう」＝思ったより、かなり。
+      en: Do you make nikujaga, {player}さん? Every family's is a bit different, isn't it?
+    next: nikujaga
+
+  # Both fine (not tracked).
+  nikujaga:
+    type: choice
+    text: 実家の台所の、甘いしょうゆのにおいを思い出した。
+    source: authored
+    hints:
+      ja: 自分の家の肉じゃがのことを、話しましょう。どちらでもいいです。
+      note: 「実家」＝親が住んでいる、自分の生まれた家。「におい」＝鼻で感じるもの。
+      en: I remember the sweet smell of soy sauce in the kitchen at my parents' house.
+    options:
+      - text: 時々作ります。うちの母のは、豚肉なんです。
+        en: Now and then. My mother's uses pork.
+        next: m_beef
+      - text: たまに作るんですけど、いつも、母の味と少し違うんです。
+        en: Occasionally, but it always comes out a bit different from my mother's.
+        next: m_beef
+
+  m_beef:
+    type: line
+    speaker: sato-musume
+    text: わかります。うちは、牛肉なんです。父が、肉じゃがは牛肉じゃないとだめな人で、母は、ずっとそれに合わせてきたんですって。
+    source: authored
+    hints:
+      ja: 美和さんの家の肉じゃがは、牛肉を使います。お父さんが牛肉の肉じゃがが好きだったので、お母さんはずっと牛肉で作っています。
+      note: 「〜じゃないとだめ」＝〜でなければ、いやだ。「合わせる」＝相手の好みと、同じようにする。
+      en: I know what you mean. Ours uses beef. My father wouldn't have nikujaga any other way, and apparently my mother always made it to suit him.
+    teach: { words: [牛肉, 合わせる] }
+    next: m_wait
+
+  m_wait:
+    type: line
+    speaker: sato-musume
+    text: 母は、「料理は、待つのも仕事のうち」って、よく言うんです。煮ている間、私、じっと待っていられるかな。
+    source: authored
+    hints:
+      ja: お母さんは、料理では、待つことも大事だと言います。美和さんは、待つのが苦手かもしれません。
+      note: 「〜のうち」＝〜の中の一つ。「煮る」＝水やだしで、火を通す。「じっと」＝動かないで、静かに。
+      en: My mother always says, "Waiting is part of cooking too." I wonder if I'll be able to sit still and wait while it simmers.
+    teach: { words: [煮る, じっと] }
+    next: m_bye
+
+  m_bye:
+    type: line
+    speaker: sato-musume
+    text: 話したら、少し落ち着きました。日曜日、うまくできたら、少し持ってきますね。……できたら、ですけど。
+    source: authored
+    hints:
+      ja: 美和さんは、話して、気持ちが楽になりました。日曜日に、うまくできたら、肉じゃがを持ってきてくれます。
+      note: 「落ち着く」＝心配がなくなって、静かな気持ちになる。「〜たら」＝もし〜になったら。
+      en: Talking about it has calmed me down a bit. On Sunday, if it turns out well, I'll bring you some. ...If it does, that is.
+    teach: { words: [落ち着く] }
+    next: close
+
+  close:
+    type: line
+    text: 美和さんは、ノートを抱えて、廊下を佐藤さんの部屋のほうへ戻っていった。日曜日の夕方、三階の廊下は、きっといいにおいがするだろう。
+    source: authored
+    hints:
+      ja: 美和さんは、佐藤さんの部屋へ帰りました。日曜日には、廊下まで料理のにおいがしそうです。
+      note: 「廊下」＝部屋と部屋をつなぐ、細長い所。「きっと〜だろう」＝たぶん、そうなると思う。
+      en: Hugging the notebook, 美和さん goes back along the corridor towards Sato-san's flat. On Sunday evening, the third-floor corridor is sure to smell good.
+    teach: { words: [廊下] }
+    next: done
+
+  done:
+    type: end
