@@ -184,12 +184,49 @@ function expandContractions(n: string): string[] {
   return out
 }
 
+const CLOCK = /(?<![\d:])([01]?\d|2[0-4]):([0-5]\d)(?![\d:])/
+const MAX_CLOCKS = 3
+
+/** 0–59 in kanji numerals (0 is 零). */
+function kanjiUpTo59(n: number): string {
+  const digit = ['', '一', '二', '三', '四', '五', '六', '七', '八', '九']
+  const tens = Math.floor(n / 10)
+  return n === 0 ? '零' : (tens > 1 ? digit[tens]! : '') + (tens ? '十' : '') + digit[n % 10]!
+}
+
+/**
+ * The input with each H:MM (8:30, ８：３０) written as the time is answered: 8時半, 8時30分, 八時半, 八時三十分 (8:00 is
+ * 8時). Empty when it holds no such time.
+ */
+function clockRewrites(input: string, depth = 0): string[] {
+  const n = input.normalize('NFKC')
+  const m = CLOCK.exec(n)
+  if (!m || depth === MAX_CLOCKS) return []
+  const hour = Number(m[1])
+  const minute = Number(m[2])
+  const times = [String, kanjiUpTo59].flatMap((num) => {
+    const h = `${num(hour)}時`
+    if (minute === 0) return [h]
+    return [`${h}${num(minute)}分`, ...(minute === 30 ? [`${h}半`] : [])]
+  })
+  return times.flatMap((t) => {
+    const one = n.slice(0, m.index) + t + n.slice(m.index + m[0].length)
+    const more = clockRewrites(one, depth + 1)
+    return more.length ? more : [one]
+  })
+}
+
+/** `matchText` on the input as typed, then with a time typed with a colon written in 時 and 分／半. */
+export function matchAnswer(input: string, accepted: AcceptedAnswer[]): boolean {
+  return matchText(input, accepted) || clockRewrites(input).some((r) => matchText(r, accepted))
+}
+
 /**
  * Exact match first; when nothing matches, retry with leading fillers stripped (あ、 えっと、 じゃあ、 すみません、),
  * and with a long-vowel mark after hiragana dropped (お願いしまーす); then with one final ね／よ／よね (and a copula だ before it) dropped and
  * spoken contractions expanded (てる, とく, ちゃう), each through the same filler retry. Only ever adds acceptances.
  */
-export function matchAnswer(input: string, accepted: AcceptedAnswer[]): boolean {
+function matchText(input: string, accepted: AcceptedAnswer[]): boolean {
   const n = normalizeAnswer(input)
   if (!n) return false
   if (matchWithFillers(n, accepted)) return true
