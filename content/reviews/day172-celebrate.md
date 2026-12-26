@@ -12,3 +12,7 @@ No Gemini in Build 25: the controller does the language review and records it wi
 - Etiquette (hedged): when someone runs themselves down after doing well, people usually reassure rather than agree, even as a joke; slip たしかに。名刺は、まだまだだね → slip_reply (……ですよね。あはは) → c_modest_again.
 - No typed nodes (C). Pins: タルト 2071840 (not the 松山 roll cake), 役に立つ, ふるえる (震える). Readings: 宝物 たからもの, 下 した, 上 うえ, 三日間 みっかかん, 二人 ふたり, 持ち手 もちて, LINE らいん.
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; 高橋さん's Kansai is right; checked against canon (the waiting-list rules of days 158, 162 and 164, 森課長 at the demo, 藤井さん in room 206, the 風鈴, 山口さん at the 市立図書館) and news 171–172; the f-m variant (ハルト's LINE) adds no romance outside f-m. No changes. Set `review: ai-checked`.

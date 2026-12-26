@@ -15,3 +15,7 @@ No Gemini in Build 25: the controller does the language review and records it wi
 - Pins: 期限 1220560/2, 対応 1409840/3, 本番 1523150/1, 過ぎる 1195970/2, 空き 1609010/2, 環境, 正式; 空き枠 and 予約一覧 authored glosses. Readings: 上 うえ (いちばん上), 二人 ふたり, times and counters. お客様 instead of 方 where kuromoji would read ほう.
 - 高橋さん's closing aside in Kansai (ええ, はりました, 早よ, 言うて); with the clients he says nothing.
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; 高橋さん's Kansai is right; checked against canon (the waiting-list rules of days 158, 162 and 164, 森課長 at the demo, 藤井さん in room 206, the 風鈴, 山口さん at the 市立図書館) and news 171–172; the f-m variant (ハルト's LINE) adds no romance outside f-m. No changes. Set `review: ai-checked`.

@@ -14,3 +14,7 @@ No Gemini in Build 25: the controller does the language review and records it wi
 - Pins: 柄 がら 1508300/1 (pattern, not え "handle"), 上り 1352510/2 (up-train), 手すり, 持ち手, 終点, 紺色, 検索, 窓口; 日向台 authored gloss. Readings: 長傘 ながかさ, 一本 いっぽん, 五月二十日 ごがつはつか, times and counters.
 - Etiquette (hedged): lost property behind the counter is handled by the staff; people don't usually ask to search it themselves.
 - Sources: morning adapts tatoeba:4786027 (電車に傘を忘れてしまった。); the rest authored.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; 高橋さん's Kansai is right; checked against canon (the waiting-list rules of days 158, 162 and 164, 森課長 at the demo, 藤井さん in room 206, the 風鈴, 山口さん at the 市立図書館) and news 171–172; the f-m variant (ハルト's LINE) adds no romance outside f-m. No changes. Set `review: ai-checked`.
