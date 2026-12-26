@@ -6,7 +6,7 @@ No Gemini in Build 26: the controller does the language review and records it wi
 
 ## Author notes
 
-- All profiles, station 朝 (ruling 2; C T). Mon 24 May, the last day to return the yellow 貸し傘 borrowed on day 169. 24 nodes, 19 teach words, no variants (the player speaks polite only).
+- All profiles, station 朝 (ruling 2; C T). Mon 24 May, the last day to return the yellow 貸し傘 borrowed on day 169. 23 nodes, 19 teach words, no variants (the player speaks polite only).
 - Why it waited a week (new, consistent with days 171–172): mornings she only just made her train; on Wed and Thu evenings she was at the 忘れ物センター for her own umbrella, with the yellow one at home. The stand half empty; only about half the borrowers return by the deadline (canon 169: few come back).
 - Targets (every profile, no variants, every path):
   - g-nakereba-naranai: open (今日までに返さなければならない; the loan rule), ekiin_record (記録をつけなければなりませんので; a station worker's procedure). New vs day11 (a sick day) and day85 (buying masks).
