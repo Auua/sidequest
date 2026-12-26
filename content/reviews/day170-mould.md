@@ -17,3 +17,7 @@ No Gemini in Build 25: the controller does the language review and records it wi
 - Pins: 目地 and 使いかけ (authored glosses), おどかす 1578070/2 (written in kana: kuromoji reads 脅かす as おびやかす), こもる 1593430/3 (air, steam), 回す 1199350/5 (not taught), 生える 1378490/1. Readings: 一本 いっぽん, 放っておく (merged), 梅雨／梅雨入り, 湿気, 浴室, 換気扇.
 - validate warnings kept: 目地, カビ取り, 使いかけ (merged; glossed), 本当は (hint), せる (a split token in the おどかす line).
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; 高橋さん's Kansai is right; checked against canon (燃えるゴミ on Tuesdays, the navy umbrella of day 171, the demo of day 172 with nothing new on reception's screen) and news 169–170. No changes. Set `review: ai-checked`.

@@ -14,3 +14,7 @@ No Gemini in Build 25: the controller does the language review and records it wi
 - Pins: 機能 1221130, 状態 1356730, 承認 1349520, 共通 1234700/1, 修正 1332130, 関数 1590880/2 (programming), 続き 1894690/1, 動かす 1451170/4 (run a program), 通る 1433030/8 (a review passes). Readings: 一回 いっかい, 一人 ひとり, 共通, times. 八時五十九分 is kept only where its merged reading holds (fujii_fix); the fix line says 朝の九時前のテスト.
 - validate warnings kept: ステージング, 二日目, お忙しい, 本当は, 待てる, せる (split forms), merged times (九十分, 一時間半, 八時五十九分, 二十分).
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full; consistent with day164-bug (one date helper) and day172-demo. One change: `fujii_why` now says the demo uses a one-minute wait (as in day172-demo) and the pre-made "no reply" slot is a backup. Set `review: ai-checked`.

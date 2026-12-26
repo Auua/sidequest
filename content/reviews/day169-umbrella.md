@@ -17,3 +17,7 @@ No Gemini in Build 25: the controller does the language review and records it wi
 - Pins: 貸し傘 (authored gloss; not in JMdict), 柄 1508290 (え: handle; reading override え), 窓口 1401420, 遅れ 1422020, 列 1558330/1, 預かる 1544970/1. Readings: ビニール傘 びにーるがさ, 天気予報, 保証金 (merged), 小降り, 土砂降り, times and counts. 八時十分 could not be merged (read じゅうぶん), so the train line says いつもの電車.
 - validate warnings kept: 貸し傘 and 五百円 (merged; authored gloss / a count), おかけいたす (ご迷惑をおかけいたします, split humble form), 返せる (in an option), and the day file's "station slot without away place" (the town station itself, as day 143).
 - Sources: all authored (Tatoeba's にわか雨 sentences are past-tense narratives that do not fit).
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; 高橋さん's Kansai is right; checked against canon (燃えるゴミ on Tuesdays, the navy umbrella of day 171, the demo of day 172 with nothing new on reception's screen) and news 169–170. No changes. Set `review: ai-checked`.

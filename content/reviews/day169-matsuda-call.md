@@ -14,3 +14,7 @@ No Gemini in Build 25: the controller does the language review and records it wi
 - Pins: 外線 1203910, 枠 1562610/5 (time slot), 外出 1203800, 折り返し 1385890/1, 表示 1489610/2, 受話器 1330090, 通る 1433030/8 (a test passes), いじる 1560700/2, 大事 1413940/1, 助かる 1344380/3, 無理 1530970/3 (無理に).
 - validate warnings kept: 青葉システム (merged company name), 予約一覧 (予約＋一覧, not taught), 二時半／三時半 (merged times in the branch), お忙しい, お伝え (honorific prefixes), せる (split causative in させて).
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; 高橋さん's Kansai is right; checked against canon (燃えるゴミ on Tuesdays, the navy umbrella of day 171, the demo of day 172 with nothing new on reception's screen) and news 169–170. No changes. Set `review: ai-checked`.
