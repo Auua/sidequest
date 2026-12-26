@@ -13,3 +13,7 @@ No Gemini in Build 26: the controller does the language review and records it wi
 - Targets: g-hou-ga on inoue_a (Ａのほうが、Ｂより見やすいです), fujii_zero (「０人」と出るのと、何も出ないのと、どちらがよろしいでしょうか), inoue_zero (何も出ないほうがいいです); g-douyatte-dono on fujii_how (どうやってノートに書いていらっしゃるんですか), inoue_where (どの画面から、ですか — echoing the player's question), inoue_practice (どうやって練習すればいいでしょう). New situations vs day2/day3 (date and ramen choices) and day5/day146 (routes, bicycles). The choices c_which and c_where also use them (player lines, not taught there).
 - Pins: 並び 1508340, 欄 1549350/2, 案 1154770/2, 入力 1466850/2, 共有 1235240/2, 迷う 1532710/2, 入る 1465580/1, 予約一覧 (gloss). Merged: 午前中, 一日中, 目に入り (base 目に入る). validate warnings kept (header comment).
 - Sources: all authored. No typed input, so no probe.
+
+## Claude review (2026-12-27)
+
+Read in full; the photo slip avoids repeating day149's; のほうが／どの画面 natural; arranged on Tuesday as day 176–177 require. No changes. Set `review: ai-checked`.

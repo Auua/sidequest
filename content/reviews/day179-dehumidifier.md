@@ -13,3 +13,7 @@ No Gemini in Build 26: the controller does the language review and records it wi
 - Pins: 除湿機 1711250, 式 1319060/1, ずらりと 2008600, 衣類乾燥 (gloss), 電気代 1443100, 洗濯物 1391020, 捨てる 1322320/1, 指定 1309910, 年配 1469090/2. validate warnings kept (header comment).
 - Sources: all authored.
 - Probe (real JMdict, f-m and m-m): time_q 46 inputs: 二十時から二十一時／20時から21時／２０時から２１時／20時〜21時, 夜の八時から九時, 8時から9時, 一番遅い時間, 最後の時間, 二十時から, with でお願いします／で／にします／がいいです／の間で, 明日の／金曜日の, fillers: accepted. 十八時から二十時, 18時から20時, 午前中, 七時半, 六時から八時, 十四時から十六時, 夜, 明日, 八時: rejected. Two misses noted: 20:00〜21:00 (colon times: agent A's engine fix, not in this branch) and the digit form 20時から21時の間で (the kanji form and 20時から21時 match; looks like the time-before-の reading issue agent A is fixing). 92 checks.
+
+## Claude review (2026-12-27)
+
+Read in full. staff_rooms 「お部屋から部屋へ」 → 「お部屋からお部屋へ」; time_q 「早くても七時半ごろにしか帰れない」 → 「帰りが早くても七時半ごろになる」. Delivery 二十時〜二十一時 agrees with E's day180-delivery. 23 teach words, accepted (a shopping scene). Set `review: ai-checked`.

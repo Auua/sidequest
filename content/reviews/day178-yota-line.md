@@ -14,3 +14,7 @@ No Gemini in Build 26: the controller does the language review and records it wi
 - Targets: g-wa-go-de-nan on yota_q1 (「梅雨」は英語で何？), yota_q2 (「蒸し暑い」は英語で何て言うの？), yota_q3 (「がんばって」は、英語で何？); new situation vs day62 (a tourist asking about 改札). Review: g-to-iimasu on yota_q1_ok (英語では「rainy season」と言うんだね), g-hou-ga on kenta_quiz (こいつのほうが、もう俺より覚えてる). No variants on these nodes.
 - Pins: けっこう 1254760/4, 定期テスト and 前の晩 (merged; authored glosses). validate warnings kept (header comment).
 - Sources: all authored. No typed input, so no probe.
+
+## Claude review (2026-12-27)
+
+Read in full; 陽太くん's {player}ちゃん／くん agrees with canon; Latin-letter English words show without ruby (ruby is kanji-only). No changes. Set `review: ai-checked`.

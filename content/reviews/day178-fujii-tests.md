@@ -14,3 +14,7 @@ No Gemini in Build 26: the controller does the language review and records it wi
 - Pins: 人数 1580700/1, 辞退 1318990, 先に 1387280/2 (merged), 書き始める 2527600/1 (merged 書き始め), 通る 1433030/8, 落ちる 1548550/8 (a test fails), 確か 1596930/2. Readings 書け／書ける → base 書く. validate warnings kept: 予約一覧 (merged, gloss), ０人, 2 (digit accept).
 - Sources: all authored (no Tatoeba sentence fits a test-first scene).
 - Probe (real JMdict, f-m and m-m): count_q 46 inputs (二人／ふたり／2人／２人, です／だね／かな／でしょう／と出る／になる／と思う／じゃない, 待ち二人, 残り二人, 二名／2名, with reasons 一人辞退したから、 etc., fillers): all accepted; 三人, 3人, 一人, ゼロ, ０人, 二, 二つ, わからない rejected. 92 checks, 0 unexpected.
+
+## Claude review (2026-12-27)
+
+Read in full; テストファースト and the test-data rule (てはいけない／てもいい) natural and tied to canon day 170; 高橋さん's Kansai good. No changes. Set `review: ai-checked`.
