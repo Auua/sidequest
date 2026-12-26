@@ -16,3 +16,7 @@ No Gemini in Build 26: the controller does the language review and records it wi
 - Typed: say_q (returning it: 返しに来ました／返したいんですが／お返しします／返却…, with 借りた／先週借りた／お借りした／この, 貸し傘, これ, particle-less); when_q (先週の月曜日／月曜日／十七日／五月十七日／一週間前, です／でした／に借りました; 先週です alone → when_vague, a one-line follow-up). Probe with the real JMdict, f-m and m-m: 60 inputs per profile (40 right, 2 branch, 18 wrong: はい, 傘, 傘を借りたいんですが, 傘を返しました, 今日です, 昨日です, 先週の火曜日です, 二週間前です…), 0 unexpected after adding でした and dropping a 一週間前 merge that blocked 1週間前.
 - Pins: 貸し傘 and 忘れ物センター (authored glosses), 寄る 1219680/3 (stop by), 念のため 1469350/1, 言い直し → 言い直す 1848310, 記録 1223440/1, 期限 1220560/2, 空く 1586270/3 (to be empty). Readings: 行っ いっ (行く; kuromoji had おこなっ), 方 かた, いつ頃 いつごろ, dates and counts.
 - Sources: all authored (Tatoeba has only book-return なければなりません sentences, which the note already uses).
+
+## Claude review (2026-12-27)
+
+Read in full; continuity with days 169–172 (the Wed/Thu visits to the lost-and-found) is good; the 駅員's いつ and the player's なければなりません natural. No changes. Set `review: ai-checked`.

@@ -13,3 +13,7 @@ No Gemini in Build 26: the controller does the language review and records it wi
 - 藤井さん asks to write the count's tests (canon 169); 高橋さん hints at "a way of doing it" (テストを先に書く is day 178's, agent D; not named here).
 - Pins: 枠 (authored gloss "slot (a booking time)"; JMdict's slot sense is broadcasting), 段取り 1419970, 入力 1466850/2, 予約一覧 (gloss). Readings: 方 かた, 月 げつ (the （月） in the mails), 待て まて (base 待つ; kuromoji: 待てる), names and dates.
 - Sources: all authored (business mail of this kind is not in Tatoeba).
+
+## Claude review (2026-12-27)
+
+Read in full. mail2: 「井上に一週間、試しに使ってもらいましたところ」 could not be true (the demo was Thu 20 May, the mail is Mon 24 May) → 「井上にも、テスト環境で試しに操作してもらいましたところ」 (hints, en and canon updated; unused 一週間 pin removed). Kickoff call Mon 31 May 二時 is now canon. Set `review: ai-checked`.

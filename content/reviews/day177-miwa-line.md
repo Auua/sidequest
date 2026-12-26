@@ -13,3 +13,7 @@ No Gemini in Build 26: the controller does the language review and records it wi
 - Etiquette: c_react option 3 (let 佐藤さん cook it from now on) → react_slip → c_react_again.
 - Pins: 計量スプーン and 大さじ二杯半 (glosses), 焦げる 1350730, 底 1436050/1, 代わる 1590820/2 (take over for), 届く 1457200/2 (arrive). Readings: 間 あいだ, 二人 ふたり, 一個 いっこ, ３０６ さんまるろく, the amounts, （笑） わら.
 - Sources: all authored.
+
+## Claude review (2026-12-27)
+
+Read in full; 美和さん's lesson agrees with canon days 167, 173 and 175 and with E's day-181 planetarium (next lesson Sun 30 May, 卵焼き); が好き／上手 natural. No changes. Set `review: ai-checked`.

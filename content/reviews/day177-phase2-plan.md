@@ -15,3 +15,7 @@ No Gemini in Build 26: the controller does the language review and records it wi
 - Typed: date_q (the go-live date for 部長's quote): 二十五日 with ''／六月／来月の × です／の金曜日です／からです／から使い始めます／から使い始める予定です／から使っていただく予定です／の予定です／bare, plus 金曜日の二十五日です, 六月の二十五日です. Probe with the real JMdict, f-m and m-m: 40 inputs per profile (26 right incl. digits 6月25日／２５日 and kana, 14 wrong: 二十三日, 二十四日, 二十八日, 五月二十五日, 六月二十三日, 金曜日です, 来月です, 一か月後です, はい…), 0 unexpected. 金曜日です alone is rejected (部長 asked 何日).
 - Pins: 本番 (gloss "the real thing; going live"), 予備日 and 作り直し (glosses; 作り直し as the noun), 伺う 1305700/3 (hear), 上がる 1352290/13 (rain stops). Readings: 下 した (kuromoji: か), 一回 いっかい, 二日 ふつか, the dates, and 月／火／水／木／金 for the weekday brackets.
 - Sources: all authored.
+
+## Claude review (2026-12-27)
+
+Read in full; the schedule (design to 2 June, 松田さん 3–4 June, build 7–11, test 14–18, fixes 21–22, rehearsal 23, spare 24, go-live 25) is canon; 高橋さん's Kansai natural; 予定です and てから natural. No changes. Set `review: ai-checked`.
