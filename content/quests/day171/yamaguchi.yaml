@@ -1,0 +1,335 @@
+# Day 171, 夜 at グリーンハイツ's entrance (Wednesday 19 May 2027; all profiles; C). Story ruling 4: 山口さん (canon days
+#   114, 144: part-time at the 市立図書館 since April, Mondays, Wednesdays and Fridays, 九時〜一時) with the library's
+#   rainy-day news. Chosen: on Monday 17 May the library started 「雨の日の貸し傘」: anyone caught by rain may borrow an
+#   umbrella at the counter and bring it back on their next visit; the umbrellas are unclaimed lost umbrellas the
+#   station passed on after the keeping period (ties in with day171-lost-umbrella and news 171: few are collected).
+#   山口さん was caught by today's afternoon shower (news 169: showers possible all week) after work and borrowed one.
+#   The library's 「梅雨の本」 corner (17 May – 30 June); her recommendation: 『五月雨の町』, a collection of rain stories
+#   by an author from the town (五月雨 is read さみだれ). She can hear the player's 風鈴 from below in the daytime and likes
+#   it (canon day 167: hung inside the window, taken in at night).
+# Flow: open (七時すぎ) → yama_hi → c_greet (both fine) → yama_rain → umbrella_look → yama_kasa → yama_origin → c_mine
+#   (both fine) → yama_mine → c_return (choice; etiquette: "it's a lost umbrella anyway, no need to return it" →
+#   slip_reply → c_return_again) → yama_kids (代わりに) → yama_bag (あった、あった) → flyer (document) → yama_book →
+#   c_guess (both fine) → yama_read (と書いて…と読む) → c_book (both fine) → yama_furin → c_furin (both fine) → yama_bye
+#   → close → done.
+# Grammar (day 171's targets repeated; all-profile nodes, no variants):
+#   g-kawari-ni: yama_kids (公園で遊ぶ代わりに、図書館に来る親子).
+#   g-atta: yama_bag (……あった、あった).
+#   g-to-yomimasu: yama_read (「五月雨」と書いて、「さみだれ」と読むの).
+# Speech: 山口さん polite with soft endings (〜のよ, 〜かしら, 〜わ); the player polite to her (an older neighbour), so no
+#   male variants.
+# Etiquette point (hedged): something lent for free is still returned, so the next person can use it.
+# validate warnings kept: 貸し傘 (merged; authored gloss), 日向台 (station name; authored gloss), 五月十七日, 六月三十日
+#   (merged dates), 遊べる (potential, hint only).
+# Reads: none. Flags set: none.
+id: day171-yamaguchi
+title: 夜・図書館の貸し傘
+review: unreviewed
+start: open
+readings:
+  七時: しちじ
+  一時: いちじ
+  十七日: じゅうしちにち
+  五月十七日: ごがつじゅうしちにち
+  六月三十日: ろくがつさんじゅうにち
+  五月雨: さみだれ
+  山口: やまぐち
+  市立図書館: しりつとしょかん
+  貸し傘: かしがさ
+  日向台: ひなただい
+  一階: いっかい
+  昼間: ひるま
+  傘立て: かさたて
+  洗濯物: せんたくもの
+senses:
+  貸し傘: { gloss: "umbrella lent out (e.g. by a shop or library)" }
+  日向台: { gloss: "Hinatadai (the terminus of her line)" }
+  保管: 1513320
+  カウンター: { id: 1036930, sense: 2 }  # 図書館のカウンター: "(service) counter"
+  コーナー: { id: 1049110, sense: 3 }    # 「梅雨の本」コーナー: "area, section"
+  親子: 1365170
+  あやしい: { id: 1586700, sense: 5 }   # 空があやしい: "ominous (weather)"
+  分ける: { id: 1503000, sense: 2 }    # 駅が図書館に分けてくれた: "to share; to distribute"
+nodes:
+  open:
+    type: line
+    text: 七時すぎに、グリーンハイツに帰ってきた。入り口の傘立ての前で、山口さんが、黄色い傘をたたんでいる。
+    source: authored
+    hints:
+      ja: 家に帰ってきました。入り口で、山口さんが黄色い傘を閉じています。
+      note: 「傘立て」＝傘を立てておく入れ物。「たたむ」＝広げた物を、小さくまとめる。
+      en: A little after seven, I get back to Green Heights. In front of the umbrella stand at the entrance, Yamaguchi-san is folding up a yellow umbrella.
+    teach: { words: [傘立て, たたむ] }
+    next: yama_hi
+
+  yama_hi:
+    type: line
+    speaker: yamaguchi
+    text: あら、{player}さん、お帰りなさい。今、商店街から帰ってきたところなの。空があやしかったから、これを持って出たんだけど、結局降らなかったわ。
+    source: authored
+    hints:
+      ja: 山口さんは、買い物から帰ってきました。雨が降りそうだったので、傘を持って行きましたが、降りませんでした。
+      note: 「あやしい」＝ここでは、天気が悪くなりそう。「結局」＝いろいろあったが、最後は。
+      en: Oh, welcome home. I've just got back from the shopping street. The sky looked iffy, so I took this with me, but in the end it didn't rain.
+    teach: { words: [あやしい, 結局] }
+    next: c_greet
+
+  # Both fine (not tracked).
+  c_greet:
+    type: choice
+    text: 山口さんの傘には、何か字が書いてある。
+    source: authored
+    hints:
+      ja: 山口さんに、あいさつをしましょう。どちらを選んでもいいです。
+      note: 「お帰りなさい」と言われたら「ただいま」と答えることが多い。
+      en: There's some writing on Yamaguchi-san's umbrella.
+    options:
+      - { text: ただいま帰りました。きれいな色の傘ですね。, en: "I'm home. What a lovely colour that umbrella is.", next: yama_rain }
+      - { text: こんばんは。その傘、何か書いてありますね。, en: "Good evening. There's something written on that umbrella.", next: yama_rain }
+
+  yama_rain:
+    type: line
+    speaker: yamaguchi
+    text: これね、図書館の傘なの。今日、一時に仕事が終わって外に出たら、急に降ってきて。図書館を出たとたんに降られちゃったのよ。
+    source: authored
+    hints:
+      ja: 図書館の傘です。仕事のあと、外に出たら、雨が降ってきました。
+      note: 「〜たとたんに」＝〜したら、すぐに。「降られる」＝雨が降って、困る。
+      en: This? It's the library's umbrella. Today I finished work at one and went outside, and it suddenly started pouring. The minute I stepped out of the library, I got caught in it.
+    next: umbrella_look
+
+  umbrella_look:
+    type: line
+    text: 黄色い傘の持ち手に、「市立図書館　貸し傘　十二番」と書いたシールが貼ってある。
+    source: authored
+    hints:
+      ja: 傘に、図書館の貸し傘だというシールがあります。十二番の傘です。
+      note: 「貸し傘」＝お店などが、人に貸す傘。「番」＝順番の数。
+      en: 'On the handle of the yellow umbrella there is a sticker that says "City Library · Loan umbrella · No. 12".'
+    teach: { words: [貸し傘] }
+    next: yama_kasa
+
+  yama_kasa:
+    type: line
+    speaker: yamaguchi
+    text: 今週の月曜日から、「雨の日の貸し傘」が始まったの。雨に降られた人は、カウンターで借りて、次に図書館に来た時に返せばいいのよ。私は、金曜日に返すわ。
+    source: authored
+    hints:
+      ja: 図書館で、雨の日に傘を貸しています。カウンターで借りて、次に来た時に返します。
+      note: 「カウンター」＝本を借りたり返したりする所。「〜ばいい」＝〜すれば十分だ。
+      en: The library started "Umbrellas for Rainy Days" this Monday. If you get caught in the rain, you borrow one at the counter and just bring it back next time you come to the library. I'll return mine on Friday.
+    teach: { words: [カウンター] }
+    next: yama_origin
+
+  yama_origin:
+    type: line
+    speaker: yamaguchi
+    text: この傘、どこから来たと思う？ 駅の忘れ物なのよ。保管の期間が過ぎても、持ち主が取りに来なかった傘を、駅が図書館に分けてくれたんですって。
+    source: authored
+    hints:
+      ja: 図書館の傘は、駅の忘れ物でした。持ち主が取りに来なかった傘を、駅が図書館にくれました。
+      note: 「保管」＝物をなくさないように、しまっておくこと。「期間」＝ある時からある時まで。「〜んですって」＝〜そうです（話し言葉）。
+      en: Guess where this umbrella came from. It's lost property from the station. Umbrellas nobody came to collect, even after the keeping period was up, the station passed on to the library, apparently.
+    teach: { words: [保管, 期間, 分ける] }
+    next: c_mine
+
+  # Both fine (not tracked).
+  c_mine:
+    type: choice
+    text: 今日の自分の傘のことを、思い出した。
+    source: authored
+    hints:
+      ja: 自分も、今日、傘を電車に忘れました。山口さんに話しましょう。どちらを選んでもいいです。
+      note: 「実は」＝本当のことを言うと。
+      en: I think of my own umbrella today.
+    options:
+      - { text: 実は、私も今朝、電車に傘を忘れたんです。さっき駅で聞いたら、終点の日向台に届いていました。, en: "Actually, I left my umbrella on the train this morning too. I asked at the station just now, and it had turned up at Hinatadai, the end of the line.", next: yama_mine }
+      - { text: 私の傘も、今、日向台駅にあるんです。今朝、電車に忘れてしまって。明日、駅で受け取ります。, en: "My umbrella's at Hinatadai station right now, too. I left it on the train this morning. I'm collecting it at the station tomorrow.", next: yama_mine }
+
+  yama_mine:
+    type: line
+    speaker: yamaguchi
+    text: あら、見つかってよかったわね。取りに行く人のほうが、少ないらしいのよ。だから、こういう傘が、たくさん図書館に来るの。
+    source: authored
+    hints:
+      ja: 見つかって、よかったです。忘れた傘を取りに行く人は、多くありません。だから、図書館に傘がたくさん来ます。
+      note: 「〜らしい」＝聞いた話から、そうだと思う。「こういう」＝このような。
+      en: Oh, I'm glad it turned up. Apparently most people never go and fetch theirs. That's why so many of these umbrellas end up at the library.
+    next: c_return
+
+  # The slip: treating a free loan as a gift. c_return_again offers the other two.
+  c_return:
+    type: choice
+    text: 何と言おう。
+    source: authored
+    hints:
+      ja: 図書館の貸し傘について、話しましょう。
+      note: 「どうせ」＝どうしても、結局は同じ。
+      en: What should I say?
+    options:
+      - { text: 持ち主に返らなかった傘が、また人の役に立つんですね。いいですね。, en: "So umbrellas that never got back to their owners are useful to people again. That's nice.", next: yama_kids }
+      - { text: 雨の日に図書館で借りられたら、助かりますね。, en: "It must be a real help to be able to borrow one at the library on a rainy day.", next: yama_kids }
+      - text: どうせ忘れ物の傘なら、返さなくてもいいんじゃないですか。
+        en: "If they're lost umbrellas anyway, people needn't bother bringing them back, surely?"
+        next: slip_reply
+        etiquette:
+          ja: ただで借りた物でも、次の人が使えるように、ちゃんと返すのがふつうです。「返さなくてもいい」と言うと、貸している人は困ります。
+          en: Even something lent for free is usually returned, so the next person can use it. Saying it needn't come back puts the lender in an awkward spot.
+
+  slip_reply:
+    type: line
+    speaker: yamaguchi
+    text: それがね、本当にそう思う人がいるみたいで……。始めた時は五十本あったのに、もう三十本しかないの。次に降られた人が、困っちゃうのよね。
+    source: authored
+    hints:
+      ja: 返さない人がいます。傘は五十本ありましたが、今は三十本です。次に雨に降られた人が困ります。
+      note: 「それがね」＝実はね（言いにくい話の前に）。「〜しかない」＝それだけで、少ない。
+      en: Well, you see, there do seem to be people who really think that... We had fifty when we started, and there are only thirty left already. It's the next person caught in the rain who's stuck.
+    next: c_return_again
+
+  c_return_again:
+    type: choice
+    text: 軽く言ってしまった。山口さんの図書館の傘なのに。
+    source: authored
+    hints:
+      ja: 悪いことを言いました。山口さんの話を、ちゃんと聞きましょう。
+      note: 「軽く言う」＝よく考えないで言う。
+      en: I spoke too lightly. These are her library's umbrellas.
+    options:
+      - { text: すみません、そうですよね。次の人のために、返さないと。, en: "Sorry, of course. They have to come back, for the next person.", next: yama_kids }
+      - { text: 失礼しました。雨の日に借りられたら、みんな助かりますもんね。, en: "I'm sorry. Everyone's glad of one on a rainy day, after all.", next: yama_kids }
+
+  yama_kids:
+    type: line
+    speaker: yamaguchi
+    text: 雨の日はね、公園で遊ぶ代わりに、図書館に来る親子が増えるのよ。子どもの声で、ちょっとにぎやかになるの。それも、悪くないわ。
+    source: authored
+    hints:
+      ja: 雨の日は、公園で遊べません。それで、図書館に来る親と子どもが多くなります。
+      note: 「〜代わりに」＝〜しないで、そのほかのことをする。「親子」＝親と子ども。「にぎやか」＝人が多くて、明るい音がする。
+      en: On rainy days, you know, instead of playing in the park, more parents and children come to the library. The children's voices liven the place up a bit. That's not bad either.
+    teach: { words: [親子, にぎやか], grammar: [g-kawari-ni] }
+    next: yama_bag
+
+  yama_bag:
+    type: line
+    speaker: yamaguchi
+    text: そうそう、渡したいものがあったの。ちょっと待ってね。チラシ、チラシ……あった、あった。
+    source: authored
+    hints:
+      ja: 山口さんは、かばんの中で、チラシを探しています。見つかりました。
+      note: 「あった、あった」＝探していた物を見つけた時の声。二回言うことも多い。「チラシ」＝お知らせの紙。
+      en: Oh yes, I had something to give you. Just a moment. The flyer, the flyer... here it is.
+    teach: { words: [チラシ], grammar: [g-atta] }
+    next: flyer
+
+  flyer:
+    type: line
+    style: document
+    text: 【市立図書館】「梅雨の本」コーナー　五月十七日（月曜日）〜六月三十日（水曜日）　一階入り口の横／雨の日の貸し傘：カウンターでお申し出ください。次にいらっしゃる時に、お返しください。
+    source: authored
+    hints:
+      ja: 図書館の一階に、梅雨の本を集めた所があります。六月三十日までです。雨の日は、カウンターで傘を借りられます。
+      note: 「コーナー」＝店や図書館の、ある物を集めた所。「お申し出ください」＝言ってください（ていねいな書き言葉）。
+      en: "[City Library] \"Rainy Season Books\" corner · Mon 17 May – Wed 30 June · beside the ground-floor entrance / Rainy-day loan umbrellas: please ask at the counter, and return them on your next visit."
+    teach: { words: [コーナー] }
+    next: yama_book
+
+  yama_book:
+    type: line
+    speaker: yamaguchi
+    text: コーナーの本では、これがおすすめ。この町の人が書いた、雨の話ばかりの本なの。題名は……ほら、ここ。『五月雨の町』。
+    source: authored
+    hints:
+      ja: 山口さんのおすすめは、この町の人が書いた、雨の話の本です。チラシに題名があります。
+      note: 「おすすめ」＝人にいいと言ってすすめるもの。「題名」＝本の名前。
+      en: Of the corner's books, this is the one I'd recommend. It was written by someone from this town, and it's all stories about rain. The title is... look, here. 五月雨の町.
+    teach: { words: [題名] }
+    next: c_guess
+
+  # Both fine (not tracked): a guess or a question.
+  c_guess:
+    type: choice
+    text: 「五月」と「雨」。読み方が、わからない。
+    source: authored
+    hints:
+      ja: 題名の読み方を、山口さんに聞きましょう。どちらを選んでもいいです。
+      note: 「なんて」＝何と（話し言葉）。
+      en: '"Five-month" and "rain". I can''t tell how to read it.'
+    options:
+      - { text: 「ごがつあめ」……ですか？, en: "\"Gogatsu-ame\"...?", next: yama_read }
+      - { text: これは、何と読むんですか。, en: "How do you read this?", next: yama_read }
+
+  yama_read:
+    type: line
+    speaker: yamaguchi
+    text: 「五月雨」と書いて、「さみだれ」と読むの。昔のこよみの五月だから、今の梅雨のころの雨のことなのよ。ちょうど、今ごろね。
+    source: authored
+    hints:
+      ja: 「五月雨」は「さみだれ」です。昔の五月は、今の六月ごろです。だから、梅雨の雨のことです。
+      note: 「〜と書いて、〜と読む」＝書き方と読み方を説明する言い方。「こよみ」＝カレンダー。「〜ころ」＝だいたいその時。
+      en: It's written 五月雨 and read "samidare". It's the fifth month of the old calendar, so it means the rain around the rainy season now. Just about this time of year.
+    teach: { words: [梅雨], grammar: [g-to-yomimasu] }
+    next: c_book
+
+  # Both fine (not tracked).
+  c_book:
+    type: choice
+    text: 雨の話ばかりの本。今の季節に、ぴったりだ。
+    source: authored
+    hints:
+      ja: 本に興味があると、山口さんに言いましょう。どちらを選んでもいいです。
+      note: 「ぴったり」＝ちょうど合っている。
+      en: A book of nothing but rain stories. Just right for this season.
+    options:
+      - { text: 読んでみたいです。今度、図書館に行ったら、探してみます。, en: "I'd like to read it. Next time I'm at the library, I'll look for it.", next: yama_furin }
+      - { text: いい題名ですね。雨の日に、家でゆっくり読みたいです。, en: "What a nice title. I'd like to read it slowly at home on a rainy day.", next: yama_furin }
+
+  yama_furin:
+    type: line
+    speaker: yamaguchi
+    text: ぜひ。……そういえば、昼間、上から風鈴の音が聞こえるのよ。あれ、{player}さんのでしょう？ いい音ね。洗濯物を干しながら、聞いてるの。
+    source: authored
+    hints:
+      ja: 山口さんの部屋は、すぐ下です。昼間、風鈴の音が聞こえます。山口さんは、その音が好きです。
+      note: 「昼間」＝朝から夕方までの、明るい時間。「〜ながら」＝二つのことを同じ時にする。
+      en: Do. ...Oh, that reminds me, in the daytime I hear a wind chime from upstairs. That's yours, isn't it? It's a lovely sound. I listen to it while I hang out the washing.
+    teach: { words: [昼間, 風鈴] }
+    next: c_furin
+
+  # Both fine (not tracked). Canon day 167: inside the window, in the daytime only.
+  c_furin:
+    type: choice
+    text: 佐藤さんがくれた、金魚の絵の風鈴だ。夜は、窓から外している。
+    source: authored
+    hints:
+      ja: 風鈴のことを話しましょう。どちらを選んでもいいです。
+      note: 「外す」＝ついている物を、取る。「気になる」＝心配で、そのことを考えてしまう。
+      en: The goldfish wind chime Satō-san gave me. At night I take it down from the window.
+    options:
+      - { text: うるさくないですか。夜は外しているんですけど、もし気になったら、言ってくださいね。, en: "It isn't too noisy? I take it down at night, but if it ever bothers you, please tell me.", next: yama_bye }
+      - { text: よかったです。佐藤さんにいただいた風鈴なんです。昼間だけ、窓のところにつけています。, en: "I'm glad. Satō-san gave it to me. I only hang it at the window in the daytime.", next: yama_bye }
+
+  yama_bye:
+    type: line
+    speaker: yamaguchi
+    text: 全然気にならないわよ。夏が来たなあって、うれしくなるの。じゃあ、おやすみなさい。明日、傘、ちゃんと受け取ってね。
+    source: authored
+    hints:
+      ja: 風鈴の音は、全然いやではありません。夏が来た、と思って、うれしいです。明日、傘を受け取ってね。
+      note: 「気にならない」＝いやだと思わない。「〜なあ」＝自分の気持ちを言う時の終わり方。
+      en: It doesn't bother me one bit. It makes me happy, thinking summer's on its way. Well, good night. Make sure you get that umbrella tomorrow.
+    next: close
+
+  close:
+    type: line
+    text: 部屋に帰って、チラシを冷蔵庫に貼った。窓の風鈴を外す前に、一度だけ、指で鳴らしてみた。明日はデモ。今夜は、早く寝よう。
+    source: authored
+    hints:
+      ja: チラシを冷蔵庫に貼りました。風鈴を外す前に、一回鳴らしました。明日はデモなので、早く寝ます。
+      note: 「鳴らす」＝音を出す。「今夜」＝今日の夜。
+      en: Back in my flat, I stick the flyer on the fridge. Before taking the wind chime down from the window, I ring it once with my finger. Tomorrow is the demo. I'll go to bed early tonight.
+    next: done
+
+  done:
+    type: end
