@@ -72,12 +72,28 @@ function mergeItadake(toks: Token[]): Token[] {
   return out
 }
 
+/**
+ * kuromoji reads 分の as one word, ぶんの (三分の一), also in a clock time (八時十分の電車): the minute then reads じゅうぶん
+ * and a `readings:` key 八時十分 matches no run of tokens. After an hour and a number, with no number following, split
+ * it into the counter 分 and の.
+ */
+function splitMinuteNo(toks: Token[]): Token[] {
+  return toks.flatMap((tk, i) => {
+    if (tk.surface !== '分の' || toks[i + 1]?.posDetail === '数') return [tk]
+    let j = i - 1
+    while (toks[j]?.posDetail === '数') j--
+    const hour = toks[j]?.surface
+    if (j === i - 1 || (hour !== '時' && hour !== '時間')) return [tk]
+    return [makeToken('分', 'ふん', '分', '名詞', '接尾'), makeToken('の', 'の', 'の', '助詞', '連体化')]
+  })
+}
+
 export function tokenize(t: Tokenizer<IpadicFeatures>, text: string, overrides: Record<string, string | { reading: string; pos?: string }> = {}): Token[] {
-  const toks = mergeItadake(mergeKanaNouns(t.tokenize(text).map((k) => {
+  const toks = splitMinuteNo(mergeItadake(mergeKanaNouns(t.tokenize(text).map((k) => {
     const r = hira(k.reading && k.reading !== '*' ? k.reading : k.surface_form)
     const base = k.basic_form && k.basic_form !== '*' ? k.basic_form : k.surface_form
     return makeToken(k.surface_form, r, base, k.pos, k.pos_detail_1)
-  })))
+  }))))
   const keys = Object.keys(overrides)
   if (keys.length === 0) return toks
   const maxLen = Math.max(...keys.map((k) => k.length))

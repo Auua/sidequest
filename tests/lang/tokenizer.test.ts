@@ -38,3 +38,19 @@ describe('numberForms with real tokens', () => {
   })
   it('none without digits', () => expect(numberForms(tokenize(t, '大丈夫です'))).toEqual([]))
 })
+
+describe('時＋分 followed by の', () => {
+  // kuromoji reads 分の as ぶんの (三分の一), which also splits the key of a `readings:` pin
+  it('a pinned time still merges before の', async () => {
+    const tk = await getTokenizer()
+    for (const [time, kana] of [['八時十分', 'はちじじゅっぷん'], ['八時五十九分', 'はちじごじゅうきゅうふん']] as const) {
+      const toks = tokenize(tk, `${time}の電車`, { [time]: kana })
+      expect(toks.map((t) => [t.surface, t.reading])).toEqual([[time, kana], ['の', 'の'], ['電車', 'でんしゃ']])
+    }
+  })
+  it('splits 分の after an hour, not in a fraction', async () => {
+    const tk = await getTokenizer()
+    expect(tokenize(tk, '8時10分の電車').map((t) => t.surface)).toContain('分')
+    expect(tokenize(tk, '三分の一').map((t) => t.surface)).toEqual(['三', '分の', '一'])
+  })
+})
