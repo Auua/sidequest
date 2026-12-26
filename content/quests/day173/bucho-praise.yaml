@@ -1,0 +1,409 @@
+# Day 173, 夕方 at the office (Friday 21 May 2027; all profiles; C). Story ruling 6: the day after the waiting-list demo
+#   (Thu 20 May, 二時, at 青葉システム; canon days 158, 162). 部長 reads out the thank-you mail from 大川商事: 松田さん
+#   writes on behalf of 森課長, who is away on a business trip today (森に代わりまして). 部長 praises the player as the
+#   担当, 高橋さん, and 藤井さん's first seven weeks (she joined on 1 April). 部長 has to go to a meeting and asks the
+#   player to answer 松田さん in his place (私に代わって); the slip is calling him 山本部長 in a mail to the client. At
+#   the end 藤井さん confesses she came to the demo without breakfast, and asks the player to go rain-gear shopping in
+#   the 商店街 tomorrow (Sat 22 May, 十一時, グリーンハイツの入り口; day174-rain-gear).
+# Canon before today: day 52 (森 誠, 大川商事 営業部 課長), day 158 (testing 17–19 May, demo Thu 20 May), day 162
+#   (三十分 on the same day; red text on reception's 予約一覧 screen; mail customers only at the demo; 森課長 attends;
+#   井上さん's notebook input screen is discussed after the demo), day 165 (部長's praise of 藤井さん's presentation:
+#   looking at the listeners), day 166 (部長, 高橋さん, 鈴木さん, 中村さん, 藤井さん, the player).
+#   The demo itself (day172-demo, written in parallel) is only referred to in general terms here.
+# Flow: open → b_call → mail1 (document; に代わりまして) → mail2 (document; せず) → b_praise → thanks (choice, both fine)
+#   → b_taka → t_reply → b_fujii → f_mon (ものですから) → b_zuni (ずに) → b_meeting (私に代わって) → ok (choice, both
+#   fine) → b_go → draft → reply (choice; etiquette: 山本部長に代わりまして → reply_slip → reply_again) → reply_line (に代わって)
+#   → reply_doc (document) → sent → f_confess (もんだから, ずに) → f_react (choice, both fine) → f_shop → shop (choice,
+#   both fine) → f_time → close → done.
+# Grammar targets (all on all-profile nodes with no variants, on every path):
+#   g-ni-kawatte: mail1 (森に代わりまして、私からお礼を申し上げます), b_meeting (私に代わって、松田さんに返事を書いて
+#     おいてくれるか), reply_line (部長に代わって返事をしていることが…; narration).
+#   g-zu-ni: mail2 (嫌な顔一つせず、最後まで…; written), b_zuni (下を向かずに…), f_confess (朝ご飯も食べずに来た).
+#   g-mon-dakara: f_mon (緊張していたものですから; polite, to 部長), f_confess (食べずに来たもんだから; casual-polite).
+# Speech: 部長 plain male to his team (〜な, 〜ぞ, 〜てくれ); 高橋さん polite Kansai (ええ, やから, 〜ですわ, はる);
+#   藤井さん polite; the player polite at work, casual with 藤井さん (no first person in her options: no male variants).
+# Etiquette point (hedged): in a mail to a client, your own boss is usually named without さん or the title (山本,
+#   or 部長の山本); 山本部長 is how you speak of him inside the company.
+# New canon: see docs/canon.md "Day 173 bucho praise". Reads: none. Flags set: none.
+# validate warnings kept: 青葉システム (company name, merged for its reading), 三十分の (kuromoji splits 三 / 十 / 分の; merged
+#   for the reading), 二か月, 一行目, 五時四十分 (merged for their readings; not taught), CC, お忙しい (kuromoji's form of
+#   忙しい with お), 書ける (potential of 書く), せる (causative in ご相談させてください), N／V (the hint notes' pattern letters).
+id: day173-bucho-praise
+title: 夕方・部長のことば
+review: unreviewed
+start: open
+readings:
+  五時: ごじ
+  五時四十分: ごじよんじゅっぷん
+  十一時: じゅういちじ
+  二か月: にかげつ
+  三十分の: さんじゅっぷんの        # kuromoji splits 三 / 十 / 分の
+  一行目: いちぎょうめ
+  大川商事: おおかわしょうじ
+  青葉システム: あおばしすてむ
+  株式会社: かぶしきがいしゃ
+  松田: まつだ
+  井上: いのうえ
+  山本: やまもと
+  森: もり
+  高橋: たかはし
+  藤井: ふじい
+  商店街: しょうてんがい
+  入社: にゅうしゃ
+  担当: たんとう
+  現場: げんば
+senses:
+  現場: { id: 1263760, sense: 2 }      # 現場で使える: "(on) site, (in) the field"
+  対応: { id: 1409840, sense: 3 }      # ご対応いただきました: "dealing with, handling"
+  付き合う: { id: 1597790, sense: 3 }  # 買い物に付き合う: "to go along with, to accompany someone to"
+nodes:
+  open:
+    type: line
+    text: 金曜日の夕方、五時。デモの次の日だ。部長が席から立って、チームのほうを向いた。
+    source: authored
+    hints:
+      ja: 昨日、デモがありました。今日の夕方、部長がみんなに話をします。
+      note: 「次の日」＝その日のあとの日。「〜のほうを向く」＝顔や体を、その方向にする。
+      en: Friday evening, five o'clock. The day after the demo. 部長 stands up from his desk and turns to the team.
+    next: b_call
+
+  b_call:
+    type: line
+    speaker: yamamoto
+    text: みんな、ちょっといいかな。大川商事の松田さんから、昨日のデモのお礼のメールが来たんだ。読むぞ。
+    source: authored
+    hints:
+      ja: 大川商事の松田さんから、デモのことで「ありがとう」のメールが届きました。部長が読みます。
+      note: 「お礼」＝ありがとうという気持ちを伝えること。「読むぞ」＝「読むよ」の、男の人の強めの言い方。
+      en: Everyone, have you got a moment? 松田さん at 大川商事 has sent a thank-you mail for yesterday's demo. I'll read it.
+    teach: { words: [お礼] }
+    next: mail1
+
+  mail1:
+    type: line
+    style: document
+    text: 件名：昨日のデモのお礼　青葉システム株式会社　山本様、チームの皆様　いつも大変お世話になっております。大川商事の松田でございます。昨日は、キャンセル待ちのデモをしていただき、誠にありがとうございました。本日、課長の森は出張のため、森に代わりまして、私からお礼を申し上げます。
+    source: authored
+    hints:
+      ja: 松田さんのメールです。森課長は、今日、出張でいません。それで、森課長のかわりに、松田さんが「ありがとう」を書いています。
+      note: 「Nに代わりまして」＝「Nに代わって」の、とてもていねいな書き方。Nがするはずのことを、ほかの人がする。「出張」＝仕事で、ほかの町へ行くこと。「申し上げる」＝「言う」の謙譲語。
+      en: "Subject: Thank you for yesterday's demo. To Mr Yamamoto and the team at Aoba System. Thank you as always for your help. This is Matsuda of Okawa Shoji. Thank you very much for yesterday's waiting-list demo. Our section manager, Mori, is away on business today, so I am writing on his behalf to thank you."
+    teach: { words: [出張, 誠に, 申し上げる], grammar: [g-ni-kawatte] }
+    next: mail2
+
+  mail2:
+    type: line
+    style: document
+    text: 何度も細かいお願いをいたしましたが、嫌な顔一つせず、最後まで丁寧にご対応いただきました。当日の三十分の待ち時間も、受付の画面の赤い字も、森が「これなら現場で使える」と、大変喜んでおりました。ノートのお客様の入力画面については、来週、改めてご相談させてください。今後とも、どうぞよろしくお願い申し上げます。
+    source: authored
+    hints:
+      ja: 松田さんたちは、何度もお願いをしました。でも、チームは、いやな顔をしないで、ていねいに作りました。森課長は、とても喜んでいます。
+      note: 「Vず（せず）」＝「Vないで」のかたい言い方（嫌な顔一つしないで）。「嫌な顔一つしない」＝少しもいやそうにしない。「対応」＝相手のお願いや問題に合わせて、何かをすること。「現場」＝本当に仕事をする場所。
+      en: "We made many small requests, yet you handled every one of them carefully to the end without a single sour look. Mori was delighted with the thirty-minute wait on the same day and the red text on the reception screen: \"This is something we can really use at the front desk.\" About the input screen for the notebook customers, may we consult you again next week? We look forward to working with you."
+    teach: { words: [丁寧, 対応, 現場, 改めて], grammar: [g-zu-ni] }
+    next: b_praise
+
+  b_praise:
+    type: line
+    speaker: yamamoto
+    text: 「これなら現場で使える」か。お客さんにそう言ってもらえるのが、いちばんうれしいな。{player}さん、担当として、よくやってくれた。
+    source: authored
+    hints:
+      ja: 部長は、お客さんの言葉を聞いて、喜んでいます。あなたの仕事を、ほめています。
+      note: 「担当」＝その仕事を、責任を持ってする人。「よくやってくれた」＝がんばって、いい仕事をしてくれた。
+      en: '"Something we can really use at the front desk," eh. Hearing that from a client is the best thing there is. {player}さん, you did a fine job as the person in charge.'
+    teach: { words: [担当] }
+    next: thanks
+
+  # Both fine (not tracked).
+  thanks:
+    type: choice
+    text: みんなの前でほめられると、少し照れくさい。
+    source: authored
+    hints:
+      ja: 部長に、お礼を言いましょう。どちらでもいいです。
+      note: 「照れくさい」＝ほめられたりして、少しはずかしい。
+      en: Being praised in front of everyone is a little embarrassing.
+    options:
+      - text: ありがとうございます。高橋さんと藤井さんのおかげです。
+        en: Thank you. It's thanks to Takahashi-san and Fujii-san.
+        next: b_taka
+      - text: ありがとうございます。松田さんが、いつもはっきり言ってくださったので、助かりました。
+        en: Thank you. Matsuda-san always told us clearly what they wanted, which helped a lot.
+        next: b_taka
+
+  b_taka:
+    type: line
+    speaker: yamamoto
+    text: そうだな。高橋さんも、大阪から来て、まだ二か月なのに、すっかりチームの中心だ。
+    source: authored
+    hints:
+      ja: 部長は、高橋さんもほめています。大阪から来たばかりなのに、チームで大事な人になりました。
+      note: 「すっかり」＝もう完全に。「中心」＝いちばん大事なところ。
+      en: "That's right. 高橋さん too: only two months since he came from Osaka, and he's already the heart of the team."
+    next: t_reply
+
+  t_reply:
+    type: line
+    speaker: takahashi
+    text: いやいや、僕は横で、ちょっと口を出してただけですわ。ほめるんやったら、藤井さんですよ。
+    source: authored
+    hints:
+      ja: 高橋さんは、「自分は少し意見を言っただけ。藤井さんをほめてください」と言っています。
+      note: 「口を出す」＝ほかの人のすることに、意見を言う。「〜ですわ」「やったら」＝関西の言い方（〜ですよ、だったら）。
+      en: Oh no, I just chipped in from the side now and then. If you're handing out praise, it's 藤井さん who deserves it.
+    next: b_fujii
+
+  b_fujii:
+    type: line
+    speaker: yamamoto
+    text: もちろんだ。藤井さんは、四月に入社して、まだ二か月にもならないのに、テストを全部任せられるようになった。たいしたものだ。
+    source: authored
+    hints:
+      ja: 藤井さんは、会社に入ってから、まだ二か月たっていません。でも、テストの仕事を、一人でできるようになりました。
+      note: 「入社」＝会社に入ること。「任せる」＝自分でしないで、ほかの人にやってもらう。「たいしたもの」＝とてもすごい。
+      en: Of course. 藤井さん joined in April, not even two months ago, and we can already leave all the testing to her. That's quite something.
+    teach: { words: [入社, 任せる, たいした] }
+    next: f_mon
+
+  f_mon:
+    type: line
+    speaker: fujii
+    text: あ、ありがとうございます。……でも、昨日は、ずっと緊張していたものですから、何を話したか、あまり覚えていないんです。
+    source: authored
+    hints:
+      ja: 藤井さんは、昨日とても緊張していました。それで、何を言ったか、よく覚えていません。
+      note: 「〜ものですから」＝理由を言う、ていねいな言い方。「しかたがなかった」という気持ちが入る（緊張していたので、覚えていない）。
+      en: Th-thank you. ...But I was so nervous all through yesterday, you see, that I hardly remember what I said.
+    teach: { words: [緊張], grammar: [g-mon-dakara] }
+    next: b_zuni
+
+  b_zuni:
+    type: line
+    speaker: yamamoto
+    text: 覚えていなくても、ちゃんとできていたぞ。発表会の時と同じで、下を向かずに、お客さんの顔を見て話していた。
+    source: authored
+    hints:
+      ja: 藤井さんは、下を見ないで、お客さんの顔を見て話していました。部長は、それをほめています。
+      note: 「Vずに」＝「Vないで」の少しかたい言い方（向かない→向かずに）。「発表会」＝みんなの前で、学んだことを話す会。
+      en: Even if you don't remember, you did fine. Just like at the presentation, you didn't look down; you looked at the clients' faces as you spoke.
+    teach: { grammar: [g-zu-ni] }
+    next: b_meeting
+
+  b_meeting:
+    type: line
+    speaker: yamamoto
+    text: さて、私は、これから上の会議に呼ばれていてな。{player}さん、私に代わって、松田さんに返事を書いておいてくれるか。
+    source: authored
+    hints:
+      ja: 部長は、これから会議に行きます。それで、部長のかわりに、あなたが松田さんにメールを書きます。
+      note: 「Nに代わって」＝Nがするはずのことを、ほかの人がする（部長が書くはずの返事を、あなたが書く）。「上の会議」＝ここでは、偉い人たちの会議。
+      en: Now, I've been called up to a meeting upstairs. {player}さん, could you write back to 松田さん for me, in my place?
+    teach: { words: [返事], grammar: [g-ni-kawatte] }
+    next: ok
+
+  # Both fine (not tracked).
+  ok:
+    type: choice
+    text: 部長は、もう上着を手に持っている。
+    source: authored
+    hints:
+      ja: 部長のお願いに、返事をしましょう。どちらでもいいです。
+      note: 「上着」＝シャツの上に着る服。ジャケット。
+      en: 部長 already has his jacket in his hand.
+    options:
+      - text: 承知しました。書いたら、部長にもCCで送ります。
+        en: Certainly. When it's written, I'll cc you as well.
+        next: b_go
+      - text: はい、わかりました。ノートの画面の相談の日も、聞いておきます。
+        en: Yes, of course. I'll ask about a date for the notebook-screen meeting too.
+        next: b_go
+
+  b_go:
+    type: line
+    speaker: yamamoto
+    text: 頼んだ。みんなも、今週は本当にお疲れさま。今日は、早めに帰っていいぞ。
+    source: authored
+    hints:
+      ja: 部長はあなたに仕事を頼んで、会議に行きました。みんなに、早く帰っていいと言いました。
+      note: 「頼んだ」＝あなたに任せた、よろしく。「早め」＝いつもより少し早く。
+      en: Thanks, I'm counting on you. And everyone, thank you for this week, really. You can head home early today.
+    next: draft
+
+  draft:
+    type: line
+    text: 部長が出ていったあと、返事を書き始めた。最初の一行目で、手が止まった。
+    source: authored
+    hints:
+      ja: あなたは、松田さんへのメールを書き始めました。でも、最初の行で、どう書くか迷っています。
+      note: 「〜始める」＝〜することを、スタートする。「一行目」＝文章のいちばん初めの行。
+      en: After 部長 leaves I start on the reply. On the very first line, my hands stop.
+    next: reply
+
+  # The slip: naming her own boss with his title in a mail to the client. reply_again offers the other two.
+  reply:
+    type: choice
+    text: 部長の代わりに書いていることを、まず、松田さんに伝えたい。
+    source: authored
+    hints:
+      ja: お客さんへのメールでは、自分の会社の人を、どう書くでしょうか。
+      note: 「伝える」＝相手に知らせる。
+      en: First, I want to let 松田さん know that I'm writing in 部長's place.
+    options:
+      - text: 「山本に代わりまして、私からご返信いたします。」
+        en: '"I am replying on behalf of Yamamoto."'
+        next: reply_line
+      - text: 「本日は、部長の山本に代わりまして、担当の私からご返信いたします。」
+        en: '"Today I, as the person in charge, am replying on behalf of our manager, Yamamoto."'
+        next: reply_line
+      - text: 「山本部長に代わりまして、私からご返信いたします。」
+        en: '"I am replying on behalf of Manager Yamamoto."'
+        next: reply_slip
+        etiquette:
+          ja: お客様へのメールでは、自分の会社の人は、上司でも「さん」や役職をつけずに書くことが多いです（山本、部長の山本）。「山本部長」は、会社の中での呼び方です。
+          en: In a mail to a client, people from your own company, even your boss, are usually named without さん or their title (山本, or 部長の山本). 山本部長 is how you refer to him inside the company.
+
+  reply_slip:
+    type: line
+    speaker: takahashi
+    text: あ、ちょっと待って。お客さんへのメールやと、うちの部長は「山本」だけでええんですよ。「部長」をつけるんは、社内の呼び方やから。
+    source: authored
+    hints:
+      ja: お客さんへのメールでは、自分の会社の部長を、「山本」と書きます。「山本部長」は、会社の中で使います。
+      note: 「社内」＝会社の中。「〜やと」「ええ」＝関西の言い方（〜だと、いい）。「つけるんは」＝つけるのは。
+      en: Ah, hang on. In a mail to a client, our boss is just "Yamamoto." Adding 部長 is how we say it inside the company.
+    teach: { words: [社内] }
+    next: reply_again
+
+  reply_again:
+    type: choice
+    text: そうだった。松田さんだって、メールでは森課長を「課長の森」と書いていた。
+    source: authored
+    hints:
+      ja: もう一度、書き直しましょう。
+      note: 「そうだった」＝忘れていたことを、思い出した時の言い方。
+      en: Of course. Even 松田さん wrote 森課長 as "our section manager, Mori" in her mail.
+    options:
+      - text: 「山本に代わりまして、私からご返信いたします。」
+        en: '"I am replying on behalf of Yamamoto."'
+        next: reply_line
+      - text: 「本日は、部長の山本に代わりまして、担当の私からご返信いたします。」
+        en: '"Today I, as the person in charge, am replying on behalf of our manager, Yamamoto."'
+        next: reply_line
+
+  reply_line:
+    type: line
+    text: 一行目が書けた。これで、部長に代わって返事をしていることが、松田さんにもすぐわかる。
+    source: authored
+    hints:
+      ja: 最初の行で、部長のかわりに書いていることを伝えました。
+      note: 「Nに代わって」＝Nがするはずのことを、ほかの人がする。「すぐ」＝時間がかからないで。
+      en: The first line is done. Now 松田さん will see at once that I'm replying in 部長's place.
+    teach: { grammar: [g-ni-kawatte] }
+    next: reply_doc
+
+  reply_doc:
+    type: line
+    style: document
+    text: 昨日は、お忙しい中、ありがとうございました。森様にも、くれぐれもよろしくお伝えください。ノートのお客様の入力画面のご相談は、来週のご都合のよい日を、いくつか教えていただけますでしょうか。今後とも、よろしくお願いいたします。
+    source: authored
+    hints:
+      ja: メールの続きです。昨日のお礼と、森課長へのあいさつと、来週の相談の日を聞いています。
+      note: 「くれぐれも」＝心から、本当に（よろしく伝えてほしい時に使う）。「ご都合のよい日」＝相手にとって、時間がある日。
+      en: "Thank you for your time yesterday. Please give our warmest regards to Mr Mori as well. About the consultation on the input screen for the notebook customers, could you tell us a few days next week that suit you? We look forward to continuing to work with you."
+    teach: { words: [くれぐれも, 都合] }
+    next: sent
+
+  sent:
+    type: line
+    text: 部長にCCをつけて、五時四十分に送信した。ふう、と息をつくと、隣で藤井さんが、小さく笑った。
+    source: authored
+    hints:
+      ja: メールを送りました。となりの藤井さんが、少し笑いました。
+      note: 「送信」＝メールを送ること。「息をつく」＝ほっとして、大きく息をはく。
+      en: I cc 部長 and send it at 5:40. When I let out a breath, 藤井さん beside me gives a small laugh.
+    teach: { words: [送信] }
+    next: f_confess
+
+  f_confess:
+    type: line
+    speaker: fujii
+    text: 実は、昨日、朝ご飯も食べずに来たもんだから、デモの間、おなかが鳴らないか、ずっと心配だったんです。
+    source: authored
+    hints:
+      ja: 藤井さんは、昨日の朝、何も食べないで会社に来ました。それで、デモの間、おなかの音が心配でした。
+      note: 「〜もんだから」＝「〜ものだから」の話し言葉。理由を言いわけのように言う。「Vずに」＝「Vないで」（食べないで）。「おなかが鳴る」＝おなかがすいて、音がする。
+      en: Actually, I came in yesterday without even having breakfast, so all through the demo I was terrified my stomach would rumble.
+    teach: { words: [鳴る], grammar: [g-mon-dakara, g-zu-ni] }
+    next: f_react
+
+  # Both fine (not tracked).
+  f_react:
+    type: choice
+    text: 昨日の藤井さんは、そんなふうには、ぜんぜん見えなかった。
+    source: authored
+    hints:
+      ja: 藤井さんに、何か言いましょう。どちらでもいいです。
+      note: 「そんなふうに」＝そういう様子に。「ぜんぜん〜ない」＝少しも〜ない。
+      en: Yesterday 藤井さん didn't look anything like that.
+    options:
+      - text: えっ、ぜんぜん気がつかなかった。次は、ちゃんと食べてきてね。
+        en: What? I didn't notice at all. Next time, make sure you eat first.
+        next: f_shop
+      - text: 緊張すると、食べられないよね。今日は、何かおいしいものを食べて帰ろう。
+        en: When you're nervous you can't eat, right? Let's have something nice on the way home today.
+        next: f_shop
+
+  f_shop:
+    type: line
+    speaker: fujii
+    text: はい。……あの、明日は晴れるみたいですね。もしよかったら、商店街で、雨の日の物を買うのに、付き合ってもらえませんか。梅雨の準備、何もしていなくて。
+    source: authored
+    hints:
+      ja: 藤井さんは、明日、商店街で、雨の日に使う物を買いたいそうです。あなたにも、一緒に来てほしいと言っています。
+      note: 「付き合う」＝ここでは、一緒に行く。「梅雨」＝六月ごろの、雨が多い季節。「準備」＝前もって、用意しておくこと。
+      en: Yes. ...Um, it looks like it'll be sunny tomorrow. If you don't mind, would you come with me to the shopping street to buy things for rainy days? I haven't done anything to get ready for the rainy season.
+    teach: { words: [付き合う, 梅雨, 準備] }
+    next: shop
+
+  # Both fine (not tracked).
+  shop:
+    type: choice
+    text: 明日は土曜日。特に予定はない。
+    source: authored
+    hints:
+      ja: 藤井さんに、返事をしましょう。どちらでもいいです。
+      note: 「特に〜ない」＝これと言って〜ない。
+      en: Tomorrow is Saturday. Nothing in particular planned.
+    options:
+      - text: いいよ。何時にする？
+        en: Sure. What time?
+        next: f_time
+      - text: もちろん。商店街なら、いいお店を知ってるよ。
+        en: Of course. I know a good shop on the shopping street.
+        next: f_time
+
+  f_time:
+    type: line
+    speaker: fujii
+    text: ありがとうございます！ じゃあ、十一時に、グリーンハイツの入り口でいいですか。
+    source: authored
+    hints:
+      ja: 明日の十一時に、グリーンハイツの入り口で会います。
+      note: 「入り口」＝建物に入る所。
+      en: Thank you! Then is eleven at the Green Heights entrance OK?
+    next: close
+
+  close:
+    type: line
+    text: 窓の外は、まだ明るい。今週は、にわか雨ばかりだったけれど、明日は晴れるらしい。机の上を片付けて、パソコンを閉じた。
+    source: authored
+    hints:
+      ja: 外は、まだ明るいです。明日は、いい天気になりそうです。あなたは、帰る準備をしました。
+      note: 「にわか雨」＝急に降って、すぐやむ雨。「〜ばかり」＝そればかりで、ほかがない。「片付ける」＝きれいにする。
+      en: Outside the window it's still light. It's been nothing but sudden showers this week, but tomorrow is supposed to be fine. I tidy my desk and close my laptop.
+    teach: { words: [にわか雨] }
+    next: done
+
+  done:
+    type: end
