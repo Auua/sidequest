@@ -92,12 +92,21 @@ function splitMinuteNo(toks: Token[]): Token[] {
 const everydayReading = (base: string, reading: string): string =>
   base === '脅かす' && reading.startsWith('おびやか') ? `おどか${reading.slice('おびやか'.length)}` : reading
 
+/**
+ * Before ください kuromoji reads 個入り as 個＋the verb 入る (はいり), so an answer 六個入りください would take
+ * ろっこはいりください and not ろっこいりください; after 個, 入り is the suffix いり.
+ */
+function readKoIri(toks: Token[]): Token[] {
+  return toks.map((tk, i) =>
+    tk.surface === '入り' && tk.reading === 'はいり' && toks[i - 1]?.surface === '個' ? makeToken('入り', 'いり', '入り', '名詞', '接尾') : tk)
+}
+
 export function tokenize(t: Tokenizer<IpadicFeatures>, text: string, overrides: Record<string, string | { reading: string; pos?: string }> = {}): Token[] {
-  const toks = splitMinuteNo(mergeItadake(mergeKanaNouns(t.tokenize(text).map((k) => {
+  const toks = readKoIri(splitMinuteNo(mergeItadake(mergeKanaNouns(t.tokenize(text).map((k) => {
     const r = hira(k.reading && k.reading !== '*' ? k.reading : k.surface_form)
     const base = k.basic_form && k.basic_form !== '*' ? k.basic_form : k.surface_form
     return makeToken(k.surface_form, everydayReading(base, r), base, k.pos, k.pos_detail_1)
-  }))))
+  })))))
   const keys = Object.keys(overrides)
   if (keys.length === 0) return toks
   const maxLen = Math.max(...keys.map((k) => k.length))

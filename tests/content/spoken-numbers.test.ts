@@ -164,3 +164,15 @@ describe('a typed time with a colon', () => {
     for (const y of ['8:30', '８：３０']) expect(m(y), y).toBe(true)
   })
 })
+
+describe('〜個入りください typed in kana', () => {
+  it('matches an accept written 個入り, without を', async () => {
+    const m = await typed('六個入りください')
+    for (const y of ['ろっこいりください', '6個いりください', '六こいりください', '六個入りください']) expect(m(y), y).toBe(true)
+    expect(m('じゅっこいりください')).toBe(false)
+  })
+  it('still reads 入り as entering elsewhere', async () => {
+    const m = await typed('お入りください')
+    expect(m('おはいりください')).toBe(true)
+  })
+})
