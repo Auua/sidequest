@@ -17,3 +17,7 @@ No Gemini in Build 26: the controller does the language review and records it wi
 - Pins: のぞく 1470840/1 (to peek). Readings: 八時二十分, 九時半, 一時間, 除湿機, 除湿剤, 家電量販店, 取扱説明書, 押し入れ, 夜分, 入れ直す.
 - validate warnings kept: see the YAML header.
 - Sources: all authored (Tatoeba has no 除湿機 sentences).
+
+## Claude review (2026-12-27)
+
+Read in full. plug: 「電源を入れた。……あれ？ 何も起きない」 contradicted itself → 「電源を入れようとした。」 (入れる／入る pair kept with check and fixed). 佐藤さん (３０６) next door to the player (３０５) agrees with canon. Set `review: ai-checked`.

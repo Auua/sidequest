@@ -16,3 +16,7 @@ No Gemini in Build 26: the controller does the language review and records it wi
 - Pins: 入る 1465590/12 (お茶が入る), 応援 1179840/2, 受ける 1329590/5. Readings: dates and times merged (六月十九日 ろくがつじゅうくにち, 九時半, 十時), 二つ先, 一年目, 梅田, 地下街, 天気予報, 弁当箱, 折りたたみ傘, 一本 いっぽん.
 - validate warnings kept: see the YAML header.
 - Sources: f_early tatoeba:11857926 (verbatim); the rest authored.
+
+## Claude review (2026-12-27)
+
+Read in full. 高橋さん's Kansai and the 梅田ダンジョン story natural; the 「落ちる／すべる」 slip is a good etiquette point; かもしれません natural on n_rain, s_worry and t_now. No changes. Set `review: ai-checked`.

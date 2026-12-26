@@ -16,3 +16,7 @@ No Gemini in Build 26: the controller does the language review and records it wi
 - Pins: 夏の大三角, 織姫 (authored glosses), 遠慮 1178450/2 (refraining), 付き合う 1597790/3 (to accompany). Readings: times, prices, 七月七日, 一日中 (一日雨 read いちにちう before), 傘立て かさたて, 二人 ふたり, 一人 ひとり, 一度, 小降り, 美和.
 - validate warnings kept: see the YAML header.
 - Sources: all authored (the f-m quest has the Tatoeba 七夕 line; this one words the 解説 differently).
+
+## Claude review (2026-12-27)
+
+Read in full. 美和さん's father and the stars is new canon and agrees with C's day177-miwa-line (her next lesson is Sun 30 May, so 「明日、母に話してみます」 fits). No changes. Set `review: ai-checked`.

@@ -109,7 +109,7 @@ describe('day181-planetarium-haruto playthrough', () => {
   it('programme, price and facts: 一時半, 大人五百円, 七夕 from Tatoeba, the umbrella with the sky inside', () => {
     expect(lineOf('poster').text.raw).toMatch(/夏の星座と七夕.*一時半.*大人　五百円/)
     expect(lineOf('paid').text.raw).toContain('千円')
-    expect(parseQuestYaml(SRC).nodes.k_tanabata).toMatchObject({ source: 'tatoeba:1018194' })
+    expect(parseQuestYaml(SRC).nodes.k_tanabata).toMatchObject({ source: 'authored' })
     expect(lineOf('k_triangle').text.raw).toMatch(/ベガ.*アルタイル.*デネブ/)
     expect(lineOf('h_sky').text.raw).toMatch(/紺色の傘.*空/)
   })

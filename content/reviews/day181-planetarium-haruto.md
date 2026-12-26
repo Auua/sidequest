@@ -14,4 +14,8 @@ No Gemini in Build 26: the controller does the language review and records it wi
 - New canon chosen (shared with day181-planetarium): programme 「夏の星座と七夕」, 約四十五分, 十時半／一時半／三時／四時半, 大人 五百円, 子ども（中学生まで）二百円, unreserved seats, a live 解説の人. f-m: ハルト's idea; she paid both tickets; something warm by the station on the way back; her navy umbrella's sky (day 171/172) — 「こっちにも空があった」.
 - Pins: 夏の大三角 and 織姫 (authored glosses). Readings: times, prices, 7月7日／七月七日 しちがつなのか, 1回 いっかい, 七夕祭り, 星祭 ほしまつり, 天の川 あまのがわ, こと座／わし座／はくちょう座, 関東甲信, 一日中, 傘立て, 二人 ふたり, 一人 ひとり.
 - validate warnings kept: see the YAML header.
-- Sources: k_tanabata tatoeba:1018194 (verbatim, digits as in the source); the rest authored.
+- Sources: k_tanabata adapted from tatoeba:1018194 (controller review); the rest authored.
+
+## Claude review (2026-12-27)
+
+Read in full. k_tanabata was Tatoeba's encyclopedic sentence with digits (年に1回, 7月7日), odd from a planetarium presenter → 「七夕は、星祭りとも呼ばれます。天の川に隔てられた恋人同士の二つの星が、年に一回だけ会えるとされる、七月七日のお祭りです。」 (source adapted; unused pins removed; test updated); k_rain 「七夕のころは」 → 「七月の初めは」 to avoid repeating 七夕. The romance beat stays f-m only. Set `review: ai-checked`.
