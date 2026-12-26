@@ -14,3 +14,7 @@ No Gemini in Build 25: the controller does the language review and records it wi
 - Pins: 載る 2649690/2, 途中 1582200/2, 計量スプーン (gloss). Readings: 間 あいだ (煮ている間).
 - validate warnings kept: 計量スプーン (merged; gloss).
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full in the three profiles; consistent with day167-sato and day175-summer-clothes (肉じゃが, 佐藤さん's late husband). No changes. Set `review: ai-checked`.

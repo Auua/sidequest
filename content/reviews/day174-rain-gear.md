@@ -18,3 +18,7 @@ No Gemini in Build 25: the controller does the language review and records it wi
 - Pins: 水玉 1371410/2, 見ごろ 1259590, 焼きたて 1350590, 折りたたみ傘 2714020, のぞく 1470840/3, 梅雨じたく (gloss). Readings: 一個 いっこ, 六個 ろっこ, 一本 いっぽん, 二人 ふたり.
 - validate warnings kept: see the YAML header.
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; checked against news 173–174 and day174-hotaru (nothing arranged for the evening). One change: `t_poncho` 「自転車には、あまり向きではないですね」 → 「自転車向きではありませんね」 (more natural; still teaches 向き). Set `review: ai-checked`.

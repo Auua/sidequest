@@ -14,3 +14,7 @@ No Gemini in Build 25: the controller does the language review and records it wi
 - Pins: かねる 1256520/2, 紫陽花寺 (gloss). Readings: 二人 ふたり, 陽太 ようた, 九時十二分の (kuromoji splits 分の).
 - validate warnings kept: see the YAML header.
 - Sources: all authored.
+
+## Claude review (2026-12-25)
+
+Read in full; checked against canon (月見寺 and the そば屋 from the March day trip, 陽太くん's June match); nothing booked, Sat 12 June pencilled in. No changes. Set `review: ai-checked`.
