@@ -15,3 +15,7 @@ No Gemini in Build 25: the controller does the language review and records it wi
 - Grammar: repeats g-zu-ni-wa-irarenai in narration on glow (ため息をつかずにはいられなかった) and close (そう思わずにはいられなかった); review g-ta-mono-da (kaicho).
 - Pins: 見ごろ 1259590, 改札 1200840/2, 辺 1512070/1, 止まる 1310620/3, 戻る 1535880/2. すげえ rewritten as すごいな (kuromoji linked the え to 得る). validate warnings kept: ハルト, LINE, 七時十分／七時半, 動ける (動けねえ; not taught).
 - No typed input, so no probe.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile it compiles for; checked against canon and news 174–175 (fireflies 七時半〜九時, no lights, no catching; 衣替え on 1 June); no changes. Set `review: ai-checked`.

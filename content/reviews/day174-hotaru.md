@@ -15,3 +15,7 @@ No Gemini in Build 25: the controller does the language review and records it wi
 - Sources: kaicho's second sentence is adapted from tatoeba:191202 (以前この辺にたくさんのホタルがいたものだった, made polite); the rest authored.
 - Pins: 見ごろ 1259590, 辺 1512070/1, 止まる 1310620/3 (to alight, perch), 戻る 1535880/2 (to return). validate warnings kept: 七時半 (merged clock time), 町内会長 (speaker label), お気, 動ける (not taught).
 - No typed input (C only), so no probe.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile it compiles for; checked against canon and news 174–175 (fireflies 七時半〜九時, no lights, no catching; 衣替え on 1 June); no changes. Set `review: ai-checked`.

@@ -15,3 +15,7 @@ No Gemini in Build 25: the controller does the language review and records it wi
 - Targets: g-tara-dou on mama_dehum (除湿機、買ったらどう？), mama_walk | mama_taiso (every path passes one), chichi (帰ってきたらどうですか, base and f-m variant). New situations vs day44. Review g-gachi on mama_doc (家にこもりがち).
 - Pins: 除湿機 1711250, 控えめ 1279070, おっくう 1182650, 体操 1409580/1, 周り 1604290/2, ぽつぽつ 1012010/4, 壊す 1199890/2. validate warnings kept: 九時半, 一日一個, names, せる, 帰れる.
 - Sources: all authored. No typed input, so no probe.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile; checked against canon (the clean-up on day 164, 佐藤さん's お互い様, 美和さん's first lesson, 陽太くん's tests from Thu 27 May, the 資源ゴミ on the first Wednesday) and news 174–175. One change: the retry option 「ごめんね。心配なの。」 → 「ごめんね。心配だったから。」 so it suits a male player too. Set `review: ai-checked`.

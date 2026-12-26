@@ -15,3 +15,7 @@ No Gemini in Build 25: the controller does the language review and records it wi
 - Sources: open is adapted from tatoeba:1175011 (そろそろ衣替えしなくちゃ。 kept as its last sentence); the rest authored. The 防虫剤 text is a typical package wording (one product type; the "don't mix types" warning applies to the common naphthalene/camphor/paradichlorobenzene kinds).
 - Pins: 段 1633690/2 (shelf), 衣替え 1593470/1, こもる 1593430/3, 通す 1432900/1, 新じゃが 1639260; 部屋干し authored gloss. validate warnings kept: 六月一日／五月二十三日／六か月, 衣装ケース, 部屋干し, せる.
 - No typed input, so no probe.
+
+## Claude review (2026-12-25)
+
+Read in full in every profile it compiles for; checked against canon and news 174–175 (fireflies 七時半〜九時, no lights, no catching; 衣替え on 1 June); no changes. Set `review: ai-checked`.
