@@ -1,0 +1,352 @@
+# Day 180, 夜 at home (Friday 28 May 2027; all profiles; story ruling 6; C). News 180: 梅雨入り likely on Saturday.
+#   The 除湿機 arrives in the booked slot 八時〜九時 (at 八時二十分; 配達の人, polite). Reads flag `dehumidifier` (set on
+#   day179-dehumidifier: bought at the 駅前の家電量販店 on Thu 27 May); without it the opening says only that the 除湿機
+#   she ordered comes tonight (neutral; both paths rejoin at once). The model is not named (agent D chooses it). 佐藤さん,
+#   coming back from 美和さん's, sees the box in the corridor (あら、大きい箱); opening the box out in the shared corridor
+#   is the slip. Inside: the 取扱説明書; first switch-on fails (the tank is not pushed fully in), she takes the tank out and
+#   puts it back, the power comes on and the lamp lights; after an hour water has collected in the tank.
+# Canon before today: day 1 / 170 (グリーンハイツ 305, 佐藤さん next door in 306; the corridor), day 174 (flat 除湿剤 in the
+#   押し入れ, changes colour when full), day 175 (母: buy a 除湿機), day 179 (agent D: the purchase, delivery Fri 28 May
+#   八時〜九時), day 181 (agent F: 佐藤さん's 梅 call tomorrow; not mentioned here).
+# Flow: open (branch on `dehumidifier`) → bought | ordered → damp (te-iru) → chime → d_hello → d_box → c_sign (choice,
+#   both fine) → d_bye → sato → c_sato (choice, both fine) → sato_good → c_open (choice; etiquette: opening it in the
+#   corridor → sato_slip → c_open_again) → carry → unpack (te-iru) → plug (他動詞) → check (自動詞; te-iru) → c_tank
+#   (choice, both fine) → fixed (自動詞／他動詞) → wait (te-iru) → c_water (choice, both fine) → close → done.
+# Grammar targets (all-profile nodes, no variants, on every path):
+#   g-jidoushi-tadoushi: plug (電源を入れた), check (タンクがきちんと入っていないと、電源が入りません), fixed (タンクを外して
+#     …入れ直すと…電源が入って).
+#   g-jidoushi-te-iru: damp (除湿剤の色が、もう変わっている), check (タンクがきちんと入っていない), fixed (緑のランプがついている),
+#     wait (もう水がたまっている).
+# Speech: 配達の人 polite service speech; 佐藤さん polite and warm (〜わね, 〜のよ); the player polite to both; her options
+#   to herself have no first person (no male variants needed).
+# Etiquette point (hedged): a flat's corridor is shared (everyone's way out); unpacking there spreads cardboard and plastic,
+#   and most buildings ask residents not to leave things in it.
+# validate warnings kept: 八時二十分, 九時半 (merged clock times), カチッ (onomatopoeia; not taught).
+# New canon (docs/canon.md "Day 180 delivery"). Reads: `dehumidifier`. Flags set: none.
+id: day180-delivery
+title: 夜・除湿機が届く
+review: ai-checked
+start: open
+readings:
+  八時: はちじ
+  九時: くじ
+  八時二十分: はちじにじゅっぷん
+  九時半: くじはん
+  一時間: いちじかん
+  除湿機: じょしつき
+  除湿剤: じょしつざい
+  家電量販店: かでんりょうはんてん
+  取扱説明書: とりあつかいせつめいしょ
+  押し入れ: おしいれ
+  夜分: やぶん
+  入れ直す: いれなおす
+senses:
+  のぞく: { id: 1470840, sense: 1 }   # タンクをのぞく: "to peek", not 除く "to remove"
+nodes:
+  open:
+    type: branch
+    if: { flag: dehumidifier, equals: true }
+    then: bought
+    else: ordered
+
+  bought:
+    type: line
+    text: 金曜日の夜、八時。昨日、駅前の家電量販店で買った除湿機が、今夜届く。配達の時間は、八時から九時まで。
+    source: authored
+    hints:
+      ja: 昨日、店で除湿機を買いました。今夜、八時から九時までに、家に来ます。
+      note: 「除湿機」＝部屋の空気から、水を取る機械。「家電量販店」＝電気の製品をたくさん売っている、大きい店。「届く」＝送った物が、着く。
+      en: Friday night, eight o'clock. The dehumidifier I bought yesterday at the electronics store by the station arrives tonight. The delivery slot is eight to nine.
+    teach: { words: [除湿機, 届く] }
+    next: damp
+
+  ordered:
+    type: line
+    text: 金曜日の夜、八時。注文しておいた除湿機が、今夜届く。配達の時間は、八時から九時まで。
+    source: authored
+    hints:
+      ja: 除湿機を注文しました。今夜、八時から九時までに、家に来ます。
+      note: 「除湿機」＝部屋の空気から、水を取る機械。「注文」＝買いたい物を、店に頼むこと。「届く」＝送った物が、着く。
+      en: Friday night, eight o'clock. The dehumidifier I ordered arrives tonight. The delivery slot is eight to nine.
+    teach: { words: [除湿機, 届く] }
+    next: damp
+
+  damp:
+    type: line
+    text: 部屋の空気が、じっとりと重い。押し入れをのぞくと、先週置いた除湿剤の色が、もう変わっている。
+    source: authored
+    hints:
+      ja: 部屋の空気が、しめっています。押し入れの除湿剤は、先週は白かったのに、今は色がちがいます。
+      note: 「じっとり」＝しめって、気持ちが悪い様子。「変わっている」＝前に変わって、今もその色のまま（自動詞＋ている）。
+      en: The air in the room is heavy and clammy. When I peek into the closet, the moisture absorber I put in last week has already changed colour.
+    teach: { words: [じっとり, 変わる], grammar: [g-jidoushi-te-iru] }
+    next: chime
+
+  chime:
+    type: line
+    text: 八時二十分、インターホンが鳴った。画面に、大きな箱を抱えた配達の人が映っている。
+    source: authored
+    hints:
+      ja: 八時二十分に、インターホンが鳴りました。配達の人が、箱を持って来ました。
+      note: 「抱える」＝腕で、体の前に持つ。「映る」＝画面に、見える。
+      en: At twenty past eight the intercom rings. On the screen there's a delivery man holding a big box.
+    next: d_hello
+
+  d_hello:
+    type: line
+    speaker: delivery
+    text: 夜分に失礼いたします。除湿機のお届けに参りました。
+    source: authored
+    hints:
+      ja: 夜にすみません。除湿機を持って来ました。
+      note: 「夜分」＝夜（ていねいな言い方）。「参りました」＝「来ました」の謙譲語。「お届け」＝届けること（ていねい）。
+      en: Sorry to bother you this late. I'm here to deliver your dehumidifier.
+    teach: { words: [夜分] }
+    next: d_box
+
+  d_box:
+    type: line
+    speaker: delivery
+    text: こちらになります。少し重いので、足元に置きますね。こちらに、サインをお願いできますか。
+    source: authored
+    hints:
+      ja: これが除湿機です。少し重いので、下に置きます。紙に、名前を書いてください。
+      note: 「足元」＝足の下や、まわり。「サイン」＝自分の名前を書くこと。「〜をお願いできますか」＝〜をしてもらえますか（ていねい）。
+      en: Here it is. It's a little heavy, so I'll put it down here. Could I have your signature here?
+    teach: { words: [サイン] }
+    next: c_sign
+
+  # Both fine (not tracked).
+  c_sign:
+    type: choice
+    text: 配達の人が、伝票とペンを差し出した。
+    source: authored
+    hints:
+      ja: サインをして、配達の人に何か言いましょう。どちらを選んでもいいです。
+      note: 「伝票」＝荷物の情報が書いてある紙。「差し出す」＝相手のほうへ、前に出す。
+      en: The delivery man holds out the delivery slip and a pen.
+    teach: { words: [伝票] }
+    options:
+      - text: はい。……これで大丈夫ですか。
+        en: Sure. ...Is this all right?
+        next: d_bye
+      - text: ありがとうございます。遅い時間まで、大変ですね。
+        en: Thank you. You're working so late — it must be tough.
+        next: d_bye
+
+  d_bye:
+    type: line
+    speaker: delivery
+    text: はい、ありがとうございます。それでは、失礼いたします。
+    source: authored
+    hints:
+      ja: 配達の人は、お礼を言って、帰りました。
+      note: 「失礼いたします」＝帰る時の、ていねいなあいさつ。
+      en: That's fine, thank you. Good night, then.
+    next: sato
+
+  sato:
+    type: line
+    speaker: sato
+    text: あら、大きい箱。こんばんは。美和の所から、今帰ってきたのよ。
+    source: authored
+    hints:
+      ja: 佐藤さんが、廊下で箱を見て、おどろきました。娘さんの家から帰ってきたところです。
+      note: 「あら」＝おどろいた時に、女の人がよく言う言葉。「〜の所」＝〜の家。
+      en: Oh my, what a big box. Good evening. I've just got back from Miwa's.
+    next: c_sato
+
+  # Both fine (not tracked).
+  c_sato:
+    type: choice
+    text: 佐藤さんは、興味しんしんで箱を見ている。
+    source: authored
+    hints:
+      ja: 箱の中身を、佐藤さんに説明しましょう。どちらを選んでもいいです。
+      note: 「興味しんしん」＝とても知りたい様子。「中身」＝中に入っている物。
+      en: Sato-san is eyeing the box with great curiosity.
+    options:
+      - text: 除湿機なんです。母に、買いなさいって言われて。
+        en: It's a dehumidifier. My mother told me to buy one.
+        next: sato_good
+      - text: 除湿機です。梅雨の前に、やっと買いました。
+        en: A dehumidifier. I finally bought one before the rainy season.
+        next: sato_good
+
+  sato_good:
+    type: line
+    speaker: sato
+    text: いいわねえ。明日から梅雨入りかもしれないって、天気予報で言ってたわよ。ちょうどよかったじゃない。
+    source: authored
+    hints:
+      ja: 佐藤さんは、いいと思っています。明日、梅雨が始まるかもしれないので、ちょうどいい時に届きました。
+      note: 「ちょうどよかった」＝ぴったりの時だった。「〜じゃない」＝ここでは「〜ですね」という気持ち。
+      en: How nice. The forecast said the rainy season might start tomorrow. Perfect timing, isn't it?
+    next: c_open
+
+  # Options 2 and 3 fine; option 1 is the slip (its en is literal) → sato_slip → c_open_again (the other two).
+  c_open:
+    type: choice
+    text: 箱は、思ったより重い。部屋は狭いし、段ボールを広げる場所もない。
+    source: authored
+    hints:
+      ja: 箱をどうしますか。ここは、建物に住んでいるみんなが通る廊下です。
+      note: 「段ボール」＝茶色い、厚い紙の箱。「広げる」＝大きく開く。
+      en: The box is heavier than I thought. My room is small, and there's no space to spread out the cardboard.
+    teach: { words: [段ボール, 広げる] }
+    options:
+      - text: 重いし、ここで箱を開けて、中身だけ運んじゃおうかな。
+        en: It's heavy — maybe I'll open the box here and just carry the contents in.
+        next: sato_slip
+        etiquette:
+          ja: アパートやマンションの廊下は、住んでいる人みんなが使う場所で、何かあった時の逃げ道でもあります。廊下で荷物を開けると、段ボールやビニールが散らかって、通る人のじゃまになります。廊下に物を置かないように、と決めている建物が多いです。
+          en: A building's corridor is shared by everyone who lives there, and it's also the way out in an emergency. Unpacking there scatters cardboard and plastic in other people's way, and many buildings ask residents not to leave things in the corridor.
+      - text: 中に運んで、ゆっくり開けます。
+        en: I'll carry it inside and open it at my leisure.
+        next: carry
+      - text: 佐藤さん、ちょっとドアを押さえていてもらえますか。
+        en: Sato-san, could you hold the door for me for a moment?
+        next: carry
+
+  sato_slip:
+    type: line
+    speaker: sato
+    text: あらあら、廊下で広げたら、段ボールやビニールで散らかっちゃうわよ。ここは、みんなの通り道だから。管理会社の貼り紙にも、廊下に物を置かないでくださいって、書いてあるでしょう？
+    source: authored
+    hints:
+      ja: 廊下は、みんなが通る所です。ここで箱を開けると、ごみが散らかります。廊下に物を置いてはいけません。
+      note: 「散らかる」＝物があちこちにあって、きれいではない。「通り道」＝人が通る道。「貼り紙」＝壁などに貼った、お知らせの紙。
+      en: Oh dear, if you spread it out in the corridor there'll be cardboard and plastic everywhere. Everyone walks through here. The management company's notice says not to leave things in the corridor, doesn't it?
+    teach: { words: [散らかる, 通り道] }
+    next: c_open_again
+
+  c_open_again:
+    type: choice
+    text: そうだった。エレベーターの横に、その貼り紙がある。
+    source: authored
+    hints:
+      ja: 佐藤さんに謝って、箱を部屋の中に運びましょう。
+      note: 「そうだった」＝忘れていたことを、思い出した時の言い方。
+      en: That's right. That notice is up next to the lift.
+    options:
+      - text: そうですね、すみません。中に運んで、ゆっくり開けます。
+        en: You're right, sorry. I'll carry it inside and open it at my leisure.
+        next: carry
+      - text: すみません。佐藤さん、ちょっとドアを押さえていてもらえますか。
+        en: Sorry. Sato-san, could you hold the door for me for a moment?
+        next: carry
+
+  carry:
+    type: line
+    text: 箱を玄関の中に入れると、佐藤さんは「使ってみたら、どうだったか教えてね。おやすみなさい」と言って、隣のドアに入っていった。
+    source: authored
+    hints:
+      ja: 箱を部屋に入れました。佐藤さんは、「使ったら、教えてね」と言って、自分の部屋に帰りました。
+      note: 「どうだったか」＝どんな様子だったか。「隣」＝すぐ横。
+      en: Once I get the box inside the door, Sato-san says, "Tell me how it is once you've tried it. Good night," and goes in through the next door.
+    next: unpack
+
+  unpack:
+    type: line
+    text: 箱を開けると、白い除湿機の本体と、取扱説明書が入っていた。
+    source: authored
+    hints:
+      ja: 箱の中に、除湿機と、使い方が書いてある本がありました。
+      note: 「本体」＝機械の、いちばん大事な部分。「取扱説明書」＝使い方が書いてある紙や本。
+      en: Inside the box are the white dehumidifier itself and the instruction manual.
+    teach: { words: [取扱説明書] }
+    next: plug
+
+  plug:
+    type: line
+    text: 押し入れの前に置いて、プラグをコンセントに差し込んだ。電源ボタンを押して、電源を入れようとした。……あれ？ 何も起きない。
+    source: authored
+    hints:
+      ja: 除湿機を置いて、電気のボタンを押しました。でも、動きません。
+      note: 「差し込む」＝細い物を、穴の中に入れる。「電源を入れる」＝機械を動かすために、電気をつける（他動詞：だれかがすること）。
+      en: I set it in front of the closet and push the plug into the socket. I press the power button to switch it on. ...Huh? Nothing happens.
+    teach: { words: [コンセント, 差し込む, 電源], grammar: [g-jidoushi-tadoushi] }
+    next: check
+
+  check:
+    type: line
+    style: document
+    text: 取扱説明書：タンクがきちんと入っていないと、電源が入りません。タンクを、奥までしっかり入れてください。
+    source: authored
+    hints:
+      ja: 説明書によると、タンクが正しい所にないと、除湿機は動きません。タンクを奥まで入れます。
+      note: 「タンク」＝水をためる入れ物。「入っていない」＝正しい所に入った状態ではない（自動詞＋ている）。「電源が入る」＝機械に電気が来て、動く（自動詞）。
+      en: "Instruction manual: If the tank is not properly in place, the power will not come on. Push the tank all the way in."
+    teach: { words: [タンク], grammar: [g-jidoushi-tadoushi, g-jidoushi-te-iru] }
+    next: c_tank
+
+  # Both fine (not tracked).
+  c_tank:
+    type: choice
+    text: 本体の後ろを見ると、タンクが少し前に出ている。
+    source: authored
+    hints:
+      ja: タンクを直しましょう。どちらを選んでもいいです。
+      note: 「外す」＝付いている物を、取る。「入れ直す」＝もう一度、入れる。
+      en: Looking at the back of the unit, I see the tank is sticking out a little.
+    options:
+      - text: タンクを一度外して、入れ直してみよう。
+        en: I'll take the tank out once and put it back in.
+        next: fixed
+      - text: 奥まで、ぐっと押してみよう。
+        en: I'll give it a firm push all the way in.
+        next: fixed
+
+  fixed:
+    type: line
+    text: タンクを外して、もう一度奥まで入れ直すと、カチッと音がした。ボタンを押すと、今度はちゃんと電源が入った。緑のランプがついている。
+    source: authored
+    hints:
+      ja: タンクを取って、もう一度入れました。ボタンを押すと、除湿機が動きました。緑のランプが光っています。
+      note: 「外す」（他動詞）＝付いている物を取る。「電源が入る」（自動詞）＝機械に電気が来る。「ランプがついている」＝ランプがついて、今も明るい状態（自動詞＋ている）。
+      en: I take the tank out and push it back all the way, and it clicks. When I press the button, this time the power properly comes on. The green lamp is lit.
+    teach: { words: [外す, ランプ], grammar: [g-jidoushi-tadoushi, g-jidoushi-te-iru] }
+    next: wait
+
+  wait:
+    type: line
+    text: ブーンという低い音を聞きながら、本を読んで待った。一時間たって、九時半すぎ。タンクをのぞくと、もう水がたまっている。
+    source: authored
+    hints:
+      ja: 一時間、待ちました。タンクを見ると、中に水があります。
+      note: 「たまる」＝少しずつ集まって、多くなる（自動詞）。「たまっている」＝水が集まって、今タンクの中にある（自動詞＋ている）。「のぞく」＝中を見る。
+      en: I read a book while I wait, listening to its low hum. An hour goes by; it's past half past nine. When I peek into the tank, water has already collected in it.
+    teach: { words: [たまる, のぞく], grammar: [g-jidoushi-te-iru] }
+    next: c_water
+
+  # Both fine (not tracked).
+  c_water:
+    type: choice
+    text: コップ一杯分ぐらいの水が、タンクの底で揺れている。
+    source: authored
+    hints:
+      ja: たった一時間で、水がたくさんたまりました。どう思いますか。どちらを選んでもいいです。
+      note: 「一杯分」＝コップ一つに入るぐらい。「底」＝いちばん下の所。「揺れる」＝右や左に、動く。
+      en: About a glassful of water is sloshing at the bottom of the tank.
+    teach: { words: [揺れる] }
+    options:
+      - text: 一時間で、こんなに？
+        en: This much in an hour?
+        next: close
+      - text: この部屋の湿気、すごかったんだ。
+        en: So the damp in this room really was awful.
+        next: close
+
+  close:
+    type: line
+    text: 部屋の空気が、さっきより、少し軽くなった気がする。明日の朝は、押し入れの戸も開けておこう。窓の外では、まだ雨は降っていない。
+    source: authored
+    hints:
+      ja: 部屋の空気が、前より乾いた感じがします。明日の朝、押し入れの戸を開けるつもりです。外は、まだ雨ではありません。
+      note: 「気がする」＝はっきりではないが、そう感じる。「戸」＝開けたり閉めたりする、板。「〜ておこう」＝あとのために、前もって〜しよう。
+      en: The air in the room feels a little lighter than before. Tomorrow morning I'll leave the closet doors open too. Outside the window, it still isn't raining.
+    teach: { words: [戸] }
+    next: done
+
+  done:
+    type: end
