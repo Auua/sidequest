@@ -1,7 +1,7 @@
 // Scripted playthrough of the real day192-tests-pass quest (content/quests/day192/tests-pass.yaml) with QuestRunner.
 // Day 192, 昼 at the office (Wed 9 June; all profiles): the three input-screen tests that failed on Monday; two pass,
-// the second still fails (typed: 二つ目); the cause is a full-width space in the test value; one line fixes the
-// screen and all three pass. Blaming 藤井さん's test before looking is the slip. Target g-gimonshi-ka on four
+// the phone-number test still fails (typed: 一つ目／電話番号); the cause is full-width hyphens in the test value; one
+// line fixes the screen and all three pass. Blaming 藤井さん's test before looking is the slip. Target g-gimonshi-ka on four
 // all-profile nodes with no variants. No flags.
 import { readFileSync } from 'node:fs'
 import { beforeAll, describe, expect, it } from 'vitest'
@@ -51,7 +51,7 @@ const play = (q: CompiledQuest, why: 0 | 1 | 'slip', fix: 0 | 1, typed: string) 
   const r = new QuestRunner(q, fresh())
   walk(r, ['open', 'result'])
   expect(nodeOf(r)).toBe('which_q')
-  for (const wrong of ['一つ目', '三つ目', '全部']) expect(r.submit(wrong)).toEqual({ correct: false })
+  for (const wrong of ['二つ目', '三つ目', '名前です', '人数です', '全部']) expect(r.submit(wrong)).toEqual({ correct: false })
   expect(r.submit(typed)).toEqual({ correct: true })
   walk(r, ['fujii_why'])
   expect(nodeOf(r)).toBe('c_why')
@@ -72,10 +72,10 @@ const play = (q: CompiledQuest, why: 0 | 1 | 'slip', fix: 0 | 1, typed: string) 
 
 describe('day192-tests-pass playthrough', () => {
   it.each([
-    [0, 0, '二つ目'],
-    [1, 1, '二つ目のテストです'],
-    ['slip', 0, '二つめ'],
-    ['slip', 1, '二番目です'],
+    [0, 0, '一つ目'],
+    [1, 1, '電話番号のテストです'],
+    ['slip', 0, '一つめ'],
+    ['slip', 1, '電話番号です'],
   ] as const)('why %s, fix %s, typed %s: the target is taught, no flags', (why, fix, typed) => {
     for (const q of quests) {
       const r = play(q, why, fix, typed)
