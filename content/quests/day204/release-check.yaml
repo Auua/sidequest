@@ -1,0 +1,318 @@
+# Day 204, 夕方 at the office (Monday 21 June 2027, 夏至; all profiles; story ruling 2; D C). Rain since the morning
+#   (news 204). The player and 高橋さん write the go-live checklist for Fri 25 June on his screen (written style; it goes
+#   to 松田さん too). The times are the controller's: 本番切り替え at 朝 七時, done by 高橋さん from the office; 高橋さん and
+#   the player at 大川商事's showroom from 九時; the showroom opens at 十時. New here: an extra backup at 六時半 before the
+#   switch (the nightly 三時 backup is canon 15/143); the evening before, the tests must all pass. 藤井さん asks what
+#   ロールバック means (とは何ですか); 高橋さん explains (back to the system as it is now) and adds a written note to the list.
+#   Item 六 is blank: what to do if the screen stops. The player picks a first step — 井上さん carries on with her own
+#   notebook (canon 179) | rings 高橋さん or the player at once (both go in; not tracked). Writing it as "if 井上さん makes
+#   a mistake" is the slip (the client will read it; when it stops it's usually our side). 部長 reads it over: having the
+#   notebook to fall back on is reassuring; ask 井上さん not to throw it away yet. The 受付向けの説明書 has all 鈴木さん's
+#   photos in and goes to 井上さん tomorrow morning (ruling 3). 中村さん leaves (まだ帰らないの？).
+# Canon before today: 179 (井上さん's notebook), 197 (go-live Fri 25 June; the 説明書 by Tue 22 June; 松田さん asked what to
+#   prepare at reception), 198 (鈴木さん took the screen photos), 199 (demo data and test data kept apart), controller
+#   rulings (times).
+# Flow: open → t_start (べき: target) → list_top (document; べき: target) → list_mid (document) → fujii_ask (とは: target)
+#   → t_rollback → t_note → note (document; とは: target) → n_think (べき: target) → c_stop (choice; etiquette: blaming
+#   井上さん → slip_stop → c_stop_again) → t_both (べき: target) → list_six (document) → buchou_read → c_buchou (both
+#   fine) → buchou_ok → suzuki_photos → n_leave (の？: review) → close → done.
+# Grammar (bring-back targets; every node all-profile, no variants):
+#   g-beki: t_start (本番前に確認するべきこと), list_top (本番前に確認するべき項目, written), n_think (井上さんは、どうする
+#     べきだろう), t_both (両方とも書いとくべきですわ); also slip_stop on the slip path. New vs day99 and day204 morning: a
+#     written checklist.
+#   g-to-wa: fujii_ask (この「ロールバック」とは、何ですか), note (※ロールバックとは、…戻すことです, written). New vs
+#     day84 and this morning's 脆弱性: a technical term in a checklist.
+#   g-no-question (review; plan ruling 2 lists it here too): n_leave (まだ帰らないの？).
+# Speech: 高橋さん polite Kansai with 僕 (〜ですわ, せや, ほな, ほんなら, 書いとこ, 待たせへん, 〜やし); 藤井さん and 鈴木さん
+#   polite; 部長 plain and warm (〜な, 〜てくれ); 中村さん casual. The player polite to 高橋さん and 部長, no first person
+#   pronoun choice that changes with gender: no male variants.
+# Etiquette point (hedged): in a document the client will read, people usually describe a failure as what happens
+#   (画面が止まったら), not as the client's staff making a mistake.
+# validate warnings kept: 本番 (authored gloss pin: go-live), 六月二十五日, 六時半 (merged for their readings), せる (causatives in 使うてる／待たせへん), 戻れる
+#   (potential), お伝え (humble form in an option).
+# Reads: none. Flags set: none.
+id: day204-release-check
+title: 夕方・本番の確認リスト
+review: unreviewed
+start: open
+readings:
+  夏至: げし
+  五時: ごじ
+  六時半: ろくじはん
+  七時: しちじ
+  九時: くじ
+  十時: じゅうじ
+  三時: さんじ
+  十分: じゅっぷん
+  二十五日: にじゅうごにち
+  六月二十五日: ろくがつにじゅうごにち
+  鈴木: すずき
+  藤井: ふじい
+  中村: なかむら
+  高橋: たかはし
+  井上: いのうえ
+  松田: まつだ
+  大川商事: おおかわしょうじ
+  二人: ふたり
+  金曜日: きんようび
+  通っ: { reading: とおっ, base: 通る }
+  いざという時: いざというとき
+  書き出し: { reading: かきだし, base: 書き出す }
+senses:
+  本番: { gloss: "the real thing (not a test); go-live, production" }   # 金曜日の本番, 本番切り替え
+  バックアップ: { id: 1098770, sense: 3 }   # データのバックアップ: "backup"
+  項目: { id: 1283000, sense: 1 }       # 確認するべき項目: "item"
+  状態: 1356730
+  戻す: { id: 1535850, sense: 1 }       # 前の状態に戻す: "to put back, to return"
+  操作: { id: 1400050, sense: 1 }       # "operation, handling"
+  心強い: 1360640
+  開店: { id: 1202870, sense: 2 }       # 十時開店: "opening a shop (for the day)"
+  書き出す: { id: 1343800, sense: 2 }   # 全部書き出す: "to write out"
+  頼む: { id: 1548370, sense: 4 }       # 頼むよ: "to rely on"
+nodes:
+  open:
+    type: line
+    text: 夕方五時。雨は、一日やまなかった。高橋さんの席に、いすを持っていく。金曜日の本番に向けて、二人で確認リストを作る約束だった。
+    source: authored
+    hints:
+      ja: 夕方です。高橋さんと一緒に、金曜日のための確認リストを作ります。
+      note: 「本番」＝ここでは、新しいシステムを、お客様が本当に使い始めること。「〜に向けて」＝〜のために、準備して。
+      en: Five in the evening. The rain hasn't let up all day. I take a chair over to Takahashi-san's desk. We'd agreed to write the checklist for Friday's go-live together.
+    teach: { words: [本番, 確認] }
+    next: t_start
+
+  t_start:
+    type: line
+    speaker: takahashi
+    text: ほな、始めましょか。本番前に確認するべきことを、時間の順に、全部ここに書き出しますわ。このリストは、松田さんにも送りますんで。
+    source: authored
+    hints:
+      ja: 高橋さんは、本番の前に確かめることを、時間の順番に書きます。このリストは、大川商事の松田さんにも送ります。
+      note: 「〜するべきこと」＝しなければならないこと。「書き出す」＝考えていることを、全部書く。「〜んで」＝〜ので（話し言葉）。
+      en: Right, let's get going. I'll write out everything we should check before go-live, in time order, right here. We'll be sending this list to Matsuda-san too.
+    teach: { words: [書き出す], grammar: [g-beki] }
+    next: list_top
+
+  list_top:
+    type: line
+    style: document
+    text: 本番切り替え　確認リスト　六月二十五日　金曜日　本番前に確認するべき項目　一、前の日の夕方：テストが全部通っていること　二、当日の六時半：データのバックアップ（毎晩三時のバックアップとは別に）　三、七時：本番切り替え（高橋、会社から）。うまくいかない場合は、ロールバック
+    source: authored
+    hints:
+      ja: 確認リストの始めの三つです。前の日にテスト、当日の六時半にバックアップ、七時に新しいシステムに切り替えます。
+      note: 「項目」＝リストの、一つ一つのこと。「切り替え」＝古いものから新しいものに変えること。「〜こと」＝書き言葉で、しなければならない内容。
+      en: "Go-live switch-over checklist (Fri 25 June). Items to check before go-live. 1. The evening before: all tests pass. 2. On the day, 6:30: back up the data (separately from the nightly 3:00 backup). 3. 7:00: switch-over to production (Takahashi, from the office). If it doesn't go well, roll back."
+    teach: { words: [項目, 切り替え, バックアップ], grammar: [g-beki] }
+    next: list_mid
+
+  list_mid:
+    type: line
+    style: document
+    text: 四、九時：ショールームに到着（高橋、{player}）。受付の画面と予約一覧を確認　五、十時：ショールーム開店　六、画面が止まったら：
+    source: authored
+    hints:
+      ja: 九時に、高橋さんとあなたが、ショールームに行きます。十時にショールームが開きます。六番目は、まだ空いています。
+      note: 「到着」＝着くこと。「開店」＝店が開くこと。
+      en: "4. 9:00: arrive at the showroom (Takahashi, {player}). Check the reception screen and the booking list. 5. 10:00: the showroom opens. 6. If the screen stops:"
+    teach: { words: [到着, 開店] }
+    next: fujii_ask
+
+  fujii_ask:
+    type: line
+    speaker: fujii
+    text: すみません、高橋さん。三番目の、この「ロールバック」とは、なんですか。研修では、出てこなかった言葉で……。
+    source: authored
+    hints:
+      ja: 藤井さんは、「ロールバック」の意味を知りません。高橋さんに聞いています。
+      note: 「〜とは、何ですか」＝言葉の意味を聞く、ていねいな言い方。「研修」＝新しく入った人が、仕事を習う時間。
+      en: Excuse me, Takahashi-san. This "rollback" in item three — what does it mean? It's a word that didn't come up in training...
+    teach: { words: [研修], grammar: [g-to-wa] }
+    next: t_rollback
+
+  t_rollback:
+    type: line
+    speaker: takahashi
+    text: ええ質問ですわ。ロールバックいうのは、切り替える前の状態に、戻すことです。金曜日やったら、今、受付で使うてる画面に戻すんですわ。
+    source: authored
+    hints:
+      ja: ロールバックは、新しいシステムをやめて、前のシステムに戻すことです。
+      note: 「ええ」＝いい（関西）。「〜いうのは」＝〜というのは（関西）。「状態」＝物の、その時の様子。「戻す」＝前の所や形に、帰らせる。
+      en: Good question. Rolling back means returning things to how they were before the switch. On Friday, that would mean going back to the screen reception uses now.
+    teach: { words: [状態, 戻す] }
+    next: t_note
+
+  t_note:
+    type: line
+    speaker: takahashi
+    text: せや、松田さんも読むんやし、リストの下に、説明も書いとこ。
+    source: authored
+    hints:
+      ja: 大川商事の人も読むので、高橋さんは、言葉の説明をリストに書き足します。
+      note: 「せや」＝そうだ（関西）。「書いとこ」＝書いておこう（話し言葉）。
+      en: Oh yes — Matsuda-san will be reading it too, so let's put an explanation at the bottom of the list.
+    next: note
+
+  note:
+    type: line
+    style: document
+    text: ※ロールバックとは、本番切り替えの前の状態（今の予約システム）に戻すことです。
+    source: authored
+    hints:
+      ja: リストの下の説明です。ロールバックは、前の予約システムに戻すことです。
+      note: 「※」＝下に説明を書く時の印。書き言葉では、「Nとは、〜ことです」で言葉の意味を説明します。
+      en: "* Rollback: returning to the state before the switch-over (the current booking system)."
+    teach: { grammar: [g-to-wa] }
+    next: n_think
+
+  n_think:
+    type: line
+    text: 残りは六番目。画面が止まったら、受付の井上さんは、まずどうするべきだろう。お客様は、待ってくれない。
+    source: authored
+    hints:
+      ja: 六番目を考えます。画面が動かなくなった時、受付の井上さんが最初にすることは何でしょう。
+      note: 「〜べきだろう」＝〜するのが正しいだろうか（ひとりごと）。「まず」＝最初に。
+      en: Item six is what's left. If the screen stops, what should Inoue-san at reception do first? The customers won't wait.
+    teach: { words: [残り] }
+    next: c_stop
+
+  # Options 1 and 2 fine (both end up in the list; not tracked); option 3 is the slip (written as the client's mistake) →
+  # slip_stop → c_stop_again.
+  c_stop:
+    type: choice
+    text: 高橋さんが、こちらを見た。「六番目、何から書きます？」
+    source: authored
+    hints:
+      ja: 画面が止まった時に、最初にすることを選びましょう。このリストは、お客様も読みます。
+      note: 「何から」＝どれを最初に。
+      en: 'Takahashi-san looks over at me. "Item six — what do we put first?"'
+    options:
+      - { text: 井上さんには、いつものノートで、受付を続けていただきましょう。, en: "Let's have Inoue-san carry on at reception with her usual notebook.", next: t_both }
+      - { text: まず、高橋さんか私に、すぐ電話をいただくのはどうでしょう。, en: "How about first asking her to phone you or me straight away?", next: t_both }
+      - text: 「井上さんが操作をまちがえた場合」と書いて、その時の手順を書きましょう。
+        en: 'Let''s write "If Inoue-san makes an operating error" and put the steps under it.'
+        next: slip_stop
+        etiquette:
+          ja: お客様も読む書類では、トラブルを、相手のミスとして書かないことが多いです。「画面が止まったら」のように、起きることだけを書くと、角が立ちません。
+          en: In a document the client will read, people usually don't describe trouble as the client's staff making a mistake. Writing only what happens, like "if the screen stops", avoids giving offence.
+
+  slip_stop:
+    type: line
+    speaker: takahashi
+    text: うーん、「操作をまちがえた場合」は、書くべきやないですわ。井上さんのせいみたいに読めますやん。それに、止まる時は、だいたいこっちのせいですし。
+    source: authored
+    hints:
+      ja: 高橋さんは、井上さんがまちがえたと書くのはよくないと言います。止まる原因は、たいていシステムの側です。
+      note: 「〜べきやない」＝〜べきではない（関西）。「〜せい」＝悪いことの原因。「操作」＝機械を動かすこと。
+      en: Hmm, we shouldn't write that. It reads as if it's Inoue-san's fault. Besides, when things stop, it's usually our fault anyway.
+    teach: { words: [操作], grammar: [g-beki] }
+    next: c_stop_again
+
+  c_stop_again:
+    type: choice
+    text: たしかに。止まるのは、画面のほうだ。
+    source: authored
+    hints:
+      ja: 画面が止まった時に、最初にすることを、もう一度選びましょう。
+      note: 「たしかに」＝本当にそうだ。
+      en: True enough. It's the screen that stops, not her.
+    options:
+      - { text: 井上さんには、いつものノートで、受付を続けていただきましょう。, en: "Let's have Inoue-san carry on at reception with her usual notebook.", next: t_both }
+      - { text: まず、高橋さんか私に、すぐ電話をいただくのはどうでしょう。, en: "How about first asking her to phone you or me straight away?", next: t_both }
+
+  t_both:
+    type: line
+    speaker: takahashi
+    text: それ、ええですね。ほんなら、ノートと電話、両方とも書いとくべきですわ。お客様を待たせへんのが、一番大事やし。
+    source: authored
+    hints:
+      ja: 高橋さんは、ノートで受付を続けることと、すぐ電話することを、両方書きます。お客様を待たせないことが、一番大切です。
+      note: 「ほんなら」＝それなら（関西）。「両方」＝二つとも。「待たせへん」＝待たせない（関西）。
+      en: That's good. In that case we should put down both, the notebook and the phone call. Not keeping customers waiting is what matters most.
+    teach: { words: [両方], grammar: [g-beki] }
+    next: list_six
+
+  list_six:
+    type: line
+    style: document
+    text: 六、画面が止まったら：・受付は、いつものノートで続ける（井上さん）　・すぐに高橋か{player}に電話する　・高橋がロールバックする（十分以内）
+    source: authored
+    hints:
+      ja: 画面が止まったら、井上さんはノートで受付を続けて、すぐに電話します。高橋さんが、十分以内に前のシステムに戻します。
+      note: 「以内」＝その数より多くならない。「十分以内」＝十分か、それより短い時間で。
+      en: "6. If the screen stops: reception carries on with the usual notebook (Inoue-san); phone Takahashi or {player} at once; Takahashi rolls back (within ten minutes)"
+    teach: { words: [以内] }
+    next: buchou_read
+
+  buchou_read:
+    type: line
+    speaker: yamamoto
+    text: いいリストだな。いざという時に、井上さんのノートに戻れるのは、心強い。あのノート、金曜日が終わるまで、捨てないでくださいって、伝えておいてくれるかな。
+    source: authored
+    hints:
+      ja: 部長は、リストがいいと言います。井上さんのノートは、金曜日まで捨てないでほしいです。それを井上さんに伝えてほしいです。
+      note: 「いざという時」＝困ったことが、本当に起きた時。「心強い」＝安心できる。
+      en: That's a good list. Being able to fall back on Inoue-san's notebook if it comes to it is reassuring. Could you let her know not to throw that notebook away until Friday is over?
+    teach: { words: [いざという時, 心強い, 捨てる] }
+    next: c_buchou
+
+  # Both fine (not tracked): the message goes with tomorrow's 説明書 mail, or as a separate line to 松田さん.
+  c_buchou:
+    type: choice
+    text: 明日の朝は、受付向けの説明書を送る予定だ。
+    source: authored
+    hints:
+      ja: 部長に、です・ます で答えましょう。どちらを選んでもいいです。
+      note: 「受付向け」＝受付の人のために作った。
+      en: Tomorrow morning I'm due to send the manual for reception.
+    options:
+      - { text: 承知しました。明日の朝、説明書と一緒にお伝えします。, en: "Certainly. I'll pass it on with the manual tomorrow morning.", next: buchou_ok }
+      - { text: はい。このリストと一緒に、松田さんにもお伝えしておきます。, en: "Yes. I'll let Matsuda-san know too, along with this list.", next: buchou_ok }
+
+  buchou_ok:
+    type: line
+    speaker: yamamoto
+    text: 頼むよ。準備は、やりすぎるぐらいでちょうどいい。
+    source: authored
+    hints:
+      ja: 部長は、お願いします、と言います。準備は、たくさんしたほうがいいです。
+      note: 「頼む」＝お願いする（目上の人が下の人に言うことが多い）。「ちょうどいい」＝ぴったりいい。
+      en: I'm counting on you. With preparation, overdoing it is just about right.
+    teach: { words: [頼む, 準備] }
+    next: suzuki_photos
+
+  suzuki_photos:
+    type: line
+    speaker: suzuki
+    text: '{player}さん、説明書の写真、全部入れておきました。これで、明日の朝、井上さんに送るだけです。'
+    source: authored
+    hints:
+      ja: 鈴木さんは、説明書に写真を全部入れました。明日の朝、井上さんに送ります。
+      note: 「〜だけ」＝ほかには、何もしなくていい。
+      en: "{player}-san, I've put all the photos into the manual. Now it just needs sending to Inoue-san tomorrow morning."
+    next: n_leave
+
+  n_leave:
+    type: line
+    speaker: nakamura
+    text: お先に。……{player}さん、まだ帰らないの？ 夏至でも、こんな雨じゃ、すぐ暗くなるわよ。
+    source: authored
+    hints:
+      ja: 中村さんは、先に帰ります。あなたがまだ会社にいるので、どうして帰らないのか、聞いています。
+      note: 「まだ〜ないの？」＝どうしてまだ〜ないのか、と聞く、くだけた質問。「お先に」＝お先に失礼します（短く）。
+      en: I'm off. ...{player}-san, you're not going home yet? Solstice or not, with rain like this it'll get dark soon.
+    teach: { grammar: [g-no-question] }
+    next: close
+
+  close:
+    type: line
+    text: リストを保存して、松田さんへのメールの下書きに付けた。六時。窓の外は、雨でも、まだ少し明るい。一年で一番長い日が、終わっていく。
+    source: authored
+    hints:
+      ja: リストを保存して、メールに付けました。六時ですが、外はまだ明るいです。
+      note: 「下書き」＝送る前の、まだ途中の文。「付ける」＝ここでは、メールにファイルを一緒に入れる。
+      en: I save the list and attach it to the draft mail to Matsuda-san. Six o'clock. Even in the rain it's still light outside. The longest day of the year is drawing to a close.
+    teach: { words: [下書き] }
+    next: done
+
+  done:
+    type: end
