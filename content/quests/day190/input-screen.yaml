@@ -1,0 +1,369 @@
+# Day 190, 昼 at the office (Monday 7 June 2027; all profiles; story ruling 2; C T). Phase 2's build week (7–11 June):
+#   the player built 井上さん's notebook input screen in the morning (sketch A, canon 179/185: one line per customer in
+#   the notebook's order — 受けた日・ご希望の日時・お名前・電話番号・人数; letters as big as sketch B; opened from the
+#   「手帳から入力」 button above 予約一覧); 藤井さん wrote its tests first (test first, canon 178). After lunch they run
+#   them: twelve tests, nine green, three red. Chosen failures (new canon; agent D's day 192 fixes them):
+#   (1) a phone number typed with hyphens (090-1234-5678) is rejected with an error (some people type hyphens, some
+#   don't); (2) a long test name (テスト・アレクサンドラ・ウィリアムズ) is cut off at the end of its box (the big letters);
+#   (3) 人数 ０ is saved (it should give an error). How to fit long names with big letters is left to 藤井さん
+#   (高橋さん: smaller letters are out); 高橋さん asks her to add a test for minus numbers if the player says マイナス.
+#   The morning's sort fix (canon 187) went live this morning; 松田さん mailed at 十時 that the 九時台 are now at the top.
+#   鈴木さん skips lunch over his 問題集 (Mon 7 June = his fifth chapter, still security; exam Sat 19 June).
+#   News 190: 熱中症; 蒸し暑い, up to 三十度 today (the close leads to day190-pharmacy).
+# Canon before today: day 178 (test first; test customers テスト一郎さん／テスト花子さん), day 179 (井上さん's notebook,
+#   sketch A with B's big letters), day 183 (build 7–11 June), day 185 (the 「手帳から入力」 button), day 186 (鈴木さん's
+#   plan), day 187 (the sort fix, released Mon 7 June morning).
+# Flow: open → fujii_morning → screen (document) → tests (document) → fujii_hyphen (g-naide) → fujii_name (g-sugiru)
+#   → c_name (choice; etiquette: "cut off is fine, 井上さん can guess" → slip_reply → c_name_again) → [fujii_two] →
+#   takahashi_fix (g-sugiru) → zero_q (typed: ゼロ; branches マイナス / 空欄 / 多すぎる) → fujii_zero → c_plan (both fine)
+#   → plan_line (g-naide) → suzuki_ask (g-naide) → suzuki_reply → takahashi_heat → close → done.
+# Grammar (bring-back targets, every profile, no variants):
+#   g-sugiru: fujii_name (名前が長すぎて、一行に入りきらない), takahashi_fix (小さすぎたら、…意味がない); also
+#     zero_many (多すぎるのも, branch only).
+#   g-naide: fujii_hyphen (ハイフンを入れないで打つ人), plan_line (いっぺんに直さないで、一つずつ), suzuki_ask (お昼も
+#     食べないで、勉強してるの？).
+# Speech: 藤井さん polite to the player; the player plain to 藤井さん and 鈴木さん, polite to 高橋さん, no first person
+#   (no male variants); 高橋さん polite Kansai (〜ですわ, 〜しましょ, 考えてみ, 出なあかん, あきません, 〜とき); 鈴木さん casual.
+# Etiquette point (hedged): a customer's name cut short on a staff screen can lead to calling or writing it wrongly;
+#   names are usually shown in full, not left for staff to guess.
+# validate warnings kept: see the comments next to the nodes.
+# Reads: none. Flags set: none.
+id: day190-input-screen
+title: 昼・入力画面のテスト
+review: unreviewed
+start: open
+readings:
+  月曜日: げつようび
+  十時: じゅうじ
+  九時台: くじだい
+  一番上: いちばんうえ
+  藤井: ふじい
+  高橋: たかはし
+  鈴木: すずき
+  井上: いのうえ
+  松田: まつだ
+  問題集: もんだいしゅう
+  一行: いちぎょう
+  十二個: じゅうにこ
+  九個: きゅうこ
+  三個: さんこ
+  三十度: さんじゅうど
+  一つ: ひとつ
+  二行: にぎょう
+  人数: にんずう
+senses:
+  九時台: { gloss: "the nine o'clock hour (anything from 9:00 to 9:59)" }
+  ハイフン: { gloss: "hyphen (-)" }
+  保存: { id: 1513940, sense: 2 }     # "save (to storage)"
+  打つ: { id: 1408810, sense: 6 }     # "to type"
+  欄: { id: 1549350, sense: 2 }       # "field (in a form)"
+  途中: { id: 1582200, sense: 2 }     # "in the middle of, midway"
+  切れる: { gloss: "to be cut off (text that runs past the edge of its box)" }
+nodes:
+  open:
+    type: line
+    text: 月曜日の昼。今朝、藤井さんの修正がリリースされて、十時に松田さんから「九時台のお客様が、一番上に出るようになりました」とメールが来た。窓の外は、朝から蒸し暑い。
+    source: authored
+    hints:
+      ja: 月曜日です。藤井さんが直したプログラムが、今朝から本番で動いています。松田さんから、ちゃんと直ったとメールが来ました。外は暑くて、じめじめしています。
+      note: 「リリース」＝直したプログラムを本番に出すこと。「蒸し暑い」＝暑くて、空気がじめじめしている。
+      en: "Monday lunchtime. Fujii-san's fix was released this morning, and at ten a mail came from Matsuda-san: \"The nine o'clock customers now come out at the top.\" Outside it has been muggy since morning."
+    teach: { words: [蒸し暑い] }
+    next: fujii_morning
+
+  fujii_morning:
+    type: line
+    speaker: fujii
+    text: '{player}さん、お昼の前に、入力画面のテストを全部書いておきました。一行に、受けた日、ご希望の日時、お名前、電話番号、人数。井上さんの手帳と、同じ順番です。'
+    source: authored
+    hints:
+      ja: 藤井さんは、入力画面のテストを、先に書きました。画面の一行には、手帳と同じ五つのことがならびます。
+      note: 「受けた日」＝電話を受けた日。「ご希望」＝お客様がしたいこと（ていねいな言い方）。「人数」＝何人か。
+      en: "{player}-san, before lunch I wrote all the tests for the input screen. One line holds the day the call came in, the date and time wanted, the name, the phone number and the number of people. The same order as Inoue-san's notebook."
+    teach: { words: [人数] }
+    next: screen
+
+  screen:
+    type: line
+    style: document
+    text: 【手帳から入力】　受けた日　／　ご希望の日時　／　お名前　／　電話番号　／　人数　［保存］　（字の大きさは、Ｂの案と同じ）
+    source: authored
+    hints:
+      ja: 午前中に作った画面です。手帳と同じ順番で、横に一行にならんでいます。字は大きいです。
+      note: 「保存」＝入れたものを、なくならないように残すこと。「案」＝考えて出したもの。
+      en: "[Enter from the notebook] Day received / Date and time wanted / Name / Phone number / Number of people [Save] (letters the same size as sketch B)"
+    teach: { words: [保存] }
+    next: tests
+
+  tests:
+    type: line
+    style: document
+    text: 【入力画面　テスト】十二個のうち、九個が成功、三個が失敗。　✕　電話番号「090-1234-5678」（ハイフンあり）→保存できない　✕　お名前「テスト・アレクサンドラ・ウィリアムズ」→途中で切れる　✕　人数のチェック
+    source: authored
+    hints:
+      ja: テストは十二個です。九個は通りましたが、三個は通りませんでした。電話番号、長い名前、人数のテストです。
+      note: 「成功」⇔「失敗」。「途中」＝最後まで行く前。「切れる」＝ここでは、最後まで見えない。「チェック」＝正しいか調べること。
+      en: "[Input screen tests] Of twelve tests, nine passed and three failed. ✕ Phone number \"090-1234-5678\" (with hyphens) → can't save ✕ Name \"Test Alexandra Williams\" → cut off partway ✕ Number-of-people check"
+    teach: { words: [成功, 失敗, 途中, 切れる] }
+    next: fujii_hyphen
+
+  fujii_hyphen:
+    type: line
+    speaker: fujii
+    text: 一つ目は、電話番号です。ハイフンを入れて打つ人もいれば、入れないで打つ人もいますよね。今は、ハイフンがあると、エラーになってしまうんです。
+    source: authored
+    hints:
+      ja: 電話番号を入れる時、「-」を入れる人も、入れない人もいます。今の画面は、「-」があると、だめになります。
+      note: 「〜ないで、〜する」＝〜しないで、そのまま〜する。「打つ」＝ここでは、キーボードで字を入れる。「エラー」＝まちがいのお知らせ。
+      en: "The first is the phone number. Some people type it with hyphens and some type it without, right? Right now, if there's a hyphen, it gives an error."
+    teach: { words: [ハイフン, 打つ, エラー], grammar: [g-naide] }
+    next: fujii_name
+
+  fujii_name:
+    type: line
+    speaker: fujii
+    text: 二つ目は、長いお名前です。字が大きいので、名前が長すぎて、一行に入りきらないんです。最後のほうが、途中で切れてしまって。
+    source: authored
+    hints:
+      ja: 字が大きいから、長い名前は、全部入りません。名前の最後が見えません。
+      note: 「長すぎる」＝ちょうどいいより長くて、困る。「入りきらない」＝全部は入らない。
+      en: "The second is a long name. Because the letters are big, the name is too long to fit on the line. The end gets cut off partway."
+    teach: { grammar: [g-sugiru] }
+    next: c_name
+
+  # Options 1 and 2 fine; option 3 is the slip (the name may be cut off, 井上さん can guess) → slip_reply → c_name_again.
+  c_name:
+    type: choice
+    text: 画面の名前の欄には、「テスト・アレクサンドラ・ウィ」までしか見えない。
+    source: authored
+    hints:
+      ja: 名前の最後が、見えません。どうしたらいいでしょう。
+      note: 「欄」＝紙や画面で、何かを書くための場所。「〜しか見えない」＝〜だけ見える。
+      en: "In the name box on the screen, only \"Test Alexandra Wi\" is visible."
+    teach: { words: [欄] }
+    options:
+      - { text: 字を少し小さくすれば、入るかな？, en: "Would it fit if we made the letters a bit smaller?", next: takahashi_fix }
+      - { text: 名前の欄だけ、二行にできないかな？, en: "Could just the name box take two lines?", next: fujii_two }
+      - text: 少し切れても、井上さんなら、なんとなく読めるんじゃない？
+        en: "Even if it's cut off a little, Inoue-san can probably make it out, can't she?"
+        next: slip_reply
+        etiquette:
+          ja: お客様の名前が途中で切れていると、電話をかけ直す時や、書き写す時に、まちがえることがあります。名前は、お店の人が想像しなくてもいいように、全部見せるのがふつうです。
+          en: "A customer's name cut short can lead to calling or writing it wrongly later. Names are usually shown in full, not left for staff to guess."
+
+  slip_reply:
+    type: line
+    speaker: takahashi
+    text: いや、それはあきません。お客様の名前が途中で切れとったら、電話で呼ぶ時に、まちがえますやろ。名前は、全部出さなあきません。
+    source: authored
+    hints:
+      ja: お客様の名前は、全部見えないとだめです。電話で名前をまちがえたら、失礼です。
+      note: 「あきません」＝だめです（関西の言い方）。「切れとったら」＝切れていたら。「出さなあかん」＝出さなければいけない。
+      en: "No, that won't do. If a customer's name is cut off, you'll get it wrong when you call them. Names have to be shown in full."
+    next: c_name_again
+
+  c_name_again:
+    type: choice
+    text: 高橋さんの言うとおりだ。名前は、お客様のものだ。
+    source: authored
+    hints:
+      ja: 名前が全部見える方法を、考えましょう。
+      note: 「〜の言うとおり」＝〜が言ったことが正しい。
+      en: Takahashi-san is right. A name belongs to the customer.
+    options:
+      - { text: すみません。じゃあ、字を少し小さくすれば、入るでしょうか。, en: "Sorry. Then would it fit if the letters were a bit smaller?", next: takahashi_fix }
+      - { text: すみません。名前の欄だけ、二行にできないでしょうか。, en: "Sorry. Could just the name box take two lines?", next: fujii_two }
+
+  fujii_two:
+    type: line
+    speaker: fujii
+    text: 二行ですか……。欄を広げるか、二行にするか。ほかの欄がずれないか、試してみないと、わかりません。
+    source: authored
+    hints:
+      ja: 名前の欄を大きくするか、二行にするか、まだわかりません。ためしてみます。
+      note: 「広げる」＝大きくする。「ずれる」＝あるべき場所から、少し動く。
+      en: "Two lines... Either widen the box or make it two lines. I won't know until I try whether the other boxes shift."
+    teach: { words: [広げる, ずれる] }
+    next: takahashi_fix
+
+  takahashi_fix:
+    type: line
+    speaker: takahashi
+    text: 字を小さくするのは、なしにしましょ。小さすぎたら、せっかくの大きい字の意味がない。字は大きいまま、どう入れるか。藤井さん、考えてみ。
+    source: authored
+    hints:
+      ja: 字を小さくしてはいけません。井上さんのために、字を大きくしたからです。大きい字のままで、名前を全部入れる方法を、藤井さんが考えます。
+      note: 「小さすぎる」＝ちょうどいいより小さくて、困る。「せっかくの」＝わざわざしたのに、もったいない。「考えてみ」＝考えてみて（関西の言い方）。
+      en: "Let's rule out smaller letters. If they're too small, there's no point in all that work on big letters. Keep the letters big, and work out how to fit it. Fujii-san, have a think."
+    teach: { words: [せっかく], grammar: [g-sugiru] }
+    next: zero_q
+
+  # Target: ゼロ／ゼロ以下 (0 people must give an error; the third red test). Branches: マイナス (also right → a minus
+  # test is added), 空欄 or not a number (right, already green), 多すぎる人数 (also a fair worry; the red one is zero). 一人 or 二人 (valid
+  # numbers) are wrong. 大丈夫 and other vague replies go nowhere.
+  zero_q:
+    type: input
+    speaker: takahashi
+    text: ほんで、三つ目が人数。{player}さん、問題です。人数の欄に何を入れた時、エラーが出なあかんと思います？
+    source: authored
+    hints:
+      ja: 予約の人数として、おかしい数は何ですか。「〇人の予約」は、ありません。
+      note: 「出なあかん」＝出なければいけない（関西の言い方）。数字の「0」は「ゼロ」または「れい」と読みます。
+      en: "And the third is the number of people. {player}-san, a question. What would you have to put in the number box for an error to come up, do you think?"
+    accept:
+      - prefix: ['', 人数が]
+        core: [ゼロ, ゼロです, ゼロ人, ゼロ人です, ゼロの時, ゼロの時です, ゼロ人の時, ゼロだと思います, ゼロ人だと思います, ゼロじゃないですか, ゼロでしょうか]
+      - prefix: ['', 人数に]
+        core: [ゼロを入れた時, ゼロを入れた時です, 0を入れた時, 0を入れた時です, 0人を入れた時]
+      - '0'
+      - 0です
+      - 0人
+      - 0人です
+      - 0人の時
+      - 0人の時です
+      - 0人だと思います
+      - 0名
+      - 0名です
+      - prefix: ['', 人数が]
+        core: [ゼロ以下, ゼロ以下の時, 0以下, 0以下の時, 0人以下, 0人以下の時]
+    branches:
+      - accept:
+          - prefix: ['', 人数が, ゼロと]
+            core: [マイナス, マイナスです, マイナスの時, マイナスの数, マイナスの数字, マイナスの時です, マイナスだと思います, マイナス一人, マイナス一]
+          - 0とマイナス
+          - 0とマイナスです
+          - prefix: ['', 人数が]
+            core: [マイナスとゼロ, ゼロかマイナス, ゼロかマイナスの時, 0かマイナス, マイナス1, '-1']
+        next: zero_minus
+      - accept:
+          - prefix: ['', 人数が, 人数に]
+            core: [空っぽ, 空っぽの時, 何も入れない時, 何も入れない時です, 何も入っていない時, 空欄, 空欄の時, 空欄です, 数字じゃない時, 数字以外, 数字以外の時, 文字, 文字の時, 文字を入れた時]
+          - 何も入れなかった時
+        next: zero_empty
+      - accept:
+          - prefix: ['', 人数が]
+            core: [多すぎる時, 多すぎる時です, 多すぎる, 百人, 百人の時, 多すぎる人数]
+          - 100人
+          - 100人の時
+        next: zero_many
+    next: fujii_zero
+
+  zero_minus:
+    type: line
+    speaker: takahashi
+    text: マイナスも、もちろんあきませんな。藤井さん、マイナスのテストも、一つ足しといて。それと、ゼロのほうは、どうなってます？
+    source: authored
+    hints:
+      ja: マイナスの人数も、だめです。マイナスのテストも作ります。ゼロの時は、どうなっていますか。
+      note: 「足しといて」＝足しておいて。「ゼロ」＝0。
+      en: "Minus numbers are no good either, of course. Fujii-san, add one test for minus too. And what about zero?"
+    teach: { words: [マイナス] }
+    next: fujii_zero
+
+  zero_empty:
+    type: line
+    speaker: takahashi
+    text: 空っぽや、数字やないのも、あきませんね。でも、それはもう緑ですわ。赤いのは、ゼロのほう。藤井さん、どうなってます？
+    source: authored
+    hints:
+      ja: 何も入れない時と、数字ではない時のテストは、もう通っています。通らないのは、0人の時です。
+      note: 「空っぽ」＝中に何もない。「緑」＝ここでは、テストが通った色。
+      en: "Empty, or not a number, is no good either. But that one's already green. The red one is zero. Fujii-san, how's that looking?"
+    teach: { words: [空っぽ] }
+    next: fujii_zero
+
+  zero_many:
+    type: line
+    speaker: takahashi
+    text: 多すぎるのも、困りますな。それは、あとで松田さんに、何人までか聞きましょ。せやけど、今赤いのは、ゼロのほうです。
+    source: authored
+    hints:
+      ja: 人数が多すぎるのも困ります。何人までいいか、松田さんに聞きます。でも、今通らないテストは、0人の時です。
+      note: 「多すぎる」＝ちょうどいいより多くて、困る。「せやけど」＝でも（関西の言い方）。
+      en: "Too many is a problem too. We'll ask Matsuda-san later what the limit is. But the red one right now is zero."
+    teach: { grammar: [g-sugiru] }
+    next: fujii_zero
+
+  fujii_zero:
+    type: line
+    speaker: fujii
+    text: ゼロ人の予約なんて、ありませんよね。でも今は、人数に０を入れても、そのまま保存できてしまうんです。
+    source: authored
+    hints:
+      ja: 0人の予約は、ありません。でも、今の画面では、0人でも保存できます。それがまちがいです。
+      note: 「〜なんて」＝〜のようなものは（ありえない、という気持ち）。「そのまま」＝何も変わらないで。
+      en: "There's no such thing as a booking for zero people, right? But at the moment, even if you put 0 in the number box, it just saves."
+    next: c_plan
+
+  # Both fine (not tracked).
+  c_plan:
+    type: choice
+    text: 赤が三つ。今週は、作る週だ。
+    source: authored
+    hints:
+      ja: 三つのテストを、どの順番で直しますか。どちらを選んでもいいです。
+      note: 「作る週」＝今週は開発（プログラムを作る）の週。
+      en: Three reds. This is the week for building.
+    options:
+      - { text: じゃあ、電話番号から直していこうか。一番簡単そうだし。, en: "Then shall we start with the phone number? It looks the easiest.", next: plan_line }
+      - { text: 名前は時間がかかりそうだから、先に人数と電話番号を直そう。, en: "The name looks like it'll take time, so let's fix the number and the phone first.", next: plan_line }
+
+  plan_line:
+    type: line
+    text: 「三つ、いっぺんに直さないで、一つずつ緑にしていこう。」そう言うと、藤井さんはうなずいて、ノートに①②③と書いた。
+    source: authored
+    hints:
+      ja: 三つを同時に直すのではなく、一つずつ直します。藤井さんは、直す順番をノートに書きました。
+      note: 「いっぺんに」＝一度に、同時に。「〜ないで、〜する」＝〜しないで、そのかわりに〜する。「うなずく」＝はい、と頭を下げる。
+      en: "\"Let's not fix all three at once; let's turn them green one at a time.\" At that, Fujii-san nods and writes ①②③ in her notebook."
+    teach: { words: [いっぺんに, うなずく], grammar: [g-naide] }
+    next: suzuki_ask
+
+  suzuki_ask:
+    type: line
+    text: となりの席では、鈴木さんが問題集を開いたまま、パンを半分残している。「鈴木さん、お昼も食べないで、勉強してるの？」
+    source: authored
+    hints:
+      ja: 鈴木さんは、昼休みも勉強しています。パンを、まだ半分しか食べていません。
+      note: 「〜たまま」＝〜した形で、変わらないで。「残す」＝全部食べないで、少しおいておく。「食べないで、勉強する」＝食べることをしないで、勉強する。
+      en: "At the next desk, Suzuki-san has his workbook open and half his bread left. \"Suzuki-san, are you studying without even eating lunch?\""
+    teach: { words: [問題集], grammar: [g-naide] }
+    next: suzuki_reply
+
+  suzuki_reply:
+    type: line
+    speaker: suzuki
+    text: え？ あ、本当だ、忘れてた。今日で五章目。まだセキュリティなんだよ……。試験まで、あと十二日。
+    source: authored
+    hints:
+      ja: 鈴木さんは、食べるのを忘れていました。問題集の五つ目の章をやっています。試験は十二日後です。
+      note: 「五章目」＝五番目の章。「セキュリティ」＝コンピューターを守ること。
+      en: "Huh? Oh, you're right, I forgot. Today's chapter five. Still security... Twelve days to the exam."
+    teach: { words: [セキュリティ] }
+    next: takahashi_heat
+
+  takahashi_heat:
+    type: line
+    speaker: takahashi
+    text: 鈴木さん、ちゃんと食べとき。今日は三十度まで上がるらしいですわ。冷房の部屋でも、みんな、水は飲んどいてくださいよ。
+    source: authored
+    hints:
+      ja: 高橋さんは、鈴木さんに、ちゃんと食べるように言いました。今日は暑いので、みんなに水を飲むように言いました。
+      note: 「食べとき」＝食べておきなさい（関西の言い方）。「冷房」＝部屋を冷たくする機械。「飲んどいて」＝飲んでおいて。
+      en: "Suzuki-san, make sure you eat. They say it's going up to thirty degrees today. Even in an air-conditioned room, everyone, keep drinking water."
+    teach: { words: [冷房] }
+    next: close
+
+  close:
+    type: line
+    text: 午後は、藤井さんと画面の残りを作った。冷房が効いているのに、夕方には、のどがからからだった。帰りに、何か飲み物を買って帰ろう。
+    source: authored
+    hints:
+      ja: 午後も仕事をしました。部屋はすずしいのに、のどがかわきました。帰りに飲み物を買います。
+      note: 「効く」＝ここでは、冷房がちゃんと働く。「からから」＝とてもかわいている。
+      en: "In the afternoon I built the rest of the screen with Fujii-san. The air conditioning was on, and still by evening my throat was parched. I'll pick up something to drink on the way home."
+    teach: { words: [からから] }
+    next: done
+
+  done:
+    type: end
