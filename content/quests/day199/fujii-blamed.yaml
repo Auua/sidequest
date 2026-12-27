@@ -1,0 +1,427 @@
+# Day 199, 昼 at the office (Wednesday 16 June 2027; all profiles; story ruling 4; C T). At 二時 井上さん tries the
+#   input screen on the test environment by video call from 大川商事's reception (canon 191: Wed 16 June from 二時).
+#   She likes the big letters and the notebook order (she can write while listening on the phone); she asks what to
+#   do when a customer rings to change 人数 after saving (the player: press that customer's line, it opens again; fix
+#   it and press 保存 again). No data is changed during the call. After the call 藤井さん puts in her 「保存していません」
+#   warning (canon 194); the tests run automatically; one of twenty-one fails: 待ちの人数（十九日　十一時）, expected
+#   ３人, got ２人. 鈴木さん (short of sleep, the exam on Saturday) says it must be 藤井さん's change, the last one in;
+#   everyone looks at her. 藤井さん, softly: 私が壊したわけがありません. 高橋さん: her change can't touch the waiting count;
+#   look at the data the test reads. The shared test data's history: on Mon 14 June at 五時十分 the player moved
+#   テスト花子様's booking from Sat 19 June 十一時 to Wed 16 June 十一時, so that 井上さん would see a booking for "today"
+#   in the 予約一覧. Typed: who changed it last (私です). Tests only run when code is put in, so nothing failed on Monday.
+#   The player apologises to 藤井さん; 鈴木さん apologises too; 高橋さん settles it (demo data and test data apart from now
+#   on; a word to everyone before changing anything shared; not one person's fault but the way it was set up). テスト
+#   花子様 back to the 19th: all twenty-one green. 藤井さん says she is fine, but is quiet till home time (day200-ramen).
+# Canon before today: day 178 (test data only; テスト一郎さん／テスト花子さん), 179 (井上さん's notebook: one customer per
+#   line, in her phone order), 185 (「待ち　○人」), 191 (井上さん Wed 16 June from 二時), 192 (藤井さん's tests), 194 (テスト
+#   次郎 Sat 19 June 十一時 二名; the 十一時 row 待ち２人 → ３人; 藤井さん adds the 「保存していません」 warning; tests 14–18 June).
+# Flow: open → inoue_likes → inoue_ask → c_answer (both fine) → inoue_ok → t_praised (受身) → fujii_push → result
+#   (document) → suzuki_blame → n_doubt (受身) → fujii_soft (わけがない) → c_react (choice; etiquette: joining the
+#   blame → slip_react → c_react_again) → t_data (わけがない) → history (document) → who_q (typed: 私です) → n_that_time
+#   (あの時) → t_sono (その変更) → c_own (choice; etiquette: fixing it without a word to 藤井さん → slip_own →
+#   c_own_again) → fujii_ok → suzuki_sorry (あの時) → t_settle → fix → close (受身) → done.
+# Grammar (bring-back targets; all-profile nodes, no variants anywhere):
+#   g-ukemi-direct: t_praised (井上さんに、ほめられましたね), n_doubt (藤井さんは、みんなに疑われて), close (私のせいで、
+#     みんなに疑われた). New vs day47 (部長's appraisal).
+#   g-wake-ga-nai: fujii_soft (待ちの数を、私が壊したわけがありません), t_data (このテストが落ちるわけないんですわ).
+#     New vs day123 (April Fool).
+#   g-a-so-bunmyaku: n_that_time (月曜日の、あの時だ), t_sono (その変更、井上さんに見せるためやったんですね), suzuki_sorry
+#     (あの時、ちゃんと見ないで). New vs day112 (the neighbour who moved out).
+# Speech: 高橋さん polite with Kansai (〜ですわ, 〜ますやん, 〜やったんや, 回らへん, ほな, 分けときましょ, ちゃいます);
+#   井上さん client-polite; 藤井さん polite and quiet; 鈴木さん polite to the player; the player polite to 井上さん and
+#   高橋さん, plain to 藤井さん and 鈴木さん except the apology (polite, with 私: natural for either gender), so no male variants.
+# Etiquette points (hedged): when a test fails, joining in on the last person's change before anyone has looked can
+#   hurt; people usually look at the cause together first. When someone else was suspected for your mistake, people
+#   usually say plainly that it was theirs and apologise to that person before fixing it.
+# Reads: none. Flags set: none.
+id: day199-fujii-blamed
+title: 昼・落ちたテスト
+review: unreviewed
+start: open
+readings:
+  水曜日: すいようび
+  月曜日: げつようび
+  土曜日: どようび
+  二時: にじ
+  三時十分: さんじじゅっぷん
+  五時十分: ごじじゅっぷん
+  十一時: じゅういちじ
+  六月十六日: ろくがつじゅうろくにち
+  十六日: じゅうろくにち
+  十九日: じゅうくにち
+  十四日: じゅうよっか
+  二十一件: にじゅういっけん
+  二十件: にじゅっけん
+  一件: いっけん
+  ３人: さんにん
+  ２人: ふたり
+  人数: にんずう
+  一言: ひとこと
+  一人: ひとり
+  お二人: おふたり
+  六月十四日: ろくがつじゅうよっか
+  藤井: ふじい
+  鈴木: すずき
+  高橋: たかはし
+  井上: いのうえ
+  大川商事: おおかわしょうじ
+  テスト花子: てすとはなこ
+  テスト次郎: てすとじろう
+  予約一覧: よやくいちらん
+  入力画面: にゅうりょくがめん
+  行: { reading: ぎょう, pos: noun }
+senses:
+  予約一覧: { gloss: "booking list (the list of all bookings on the screen)" }
+  入力画面: { gloss: "input screen" }
+  落ちる: { id: 1548550, sense: 8 }     # テストが落ちる: "to fail (a test)"
+  伺う: { id: 1305700, sense: 2 }       # 一つ、伺ってもいいですか: "to ask"
+  履歴: { id: 1549810, sense: 2 }       # 変更の履歴: "log, record, history"
+  迷う: { id: 1532710, sense: 2 }       # 迷わずに書ける: "to hesitate, not know what to do"
+  共有: { id: 1235240, sense: 2 }       # 共有テストデータ: "sharing (files)"
+nodes:
+  open:
+    type: line
+    text: 水曜日、二時。会議室のパソコンから、大川商事の受付に、ビデオ通話をつないだ。画面の向こうで、井上さんが、テスト環境の入力画面を試している。私と藤井さんは、横で見ている。
+    source: authored
+    hints:
+      ja: 水曜日の二時です。大川商事の井上さんが、ビデオ通話で、新しい入力画面を使ってみています。
+      note: 「つなぐ」＝電話や通話を、相手とできるようにする。「環境」＝ここでは、プログラムを動かす場所。「試す」＝使ってみて、どうか見る。
+      en: Wednesday, two o'clock. From the meeting-room PC I connect a video call to Okawa Shoji's reception. On the other side of the screen, Inoue-san is trying out the input screen on the test environment. Fujii-san and I watch beside her.
+    teach: { words: [環境, 試す] }
+    next: inoue_likes
+
+  inoue_likes:
+    type: line
+    speaker: inoue
+    text: 字が大きくて、見やすいですね。手帳と同じ順番なので、お電話を聞きながらでも、迷わずに書けそうです。
+    source: authored
+    hints:
+      ja: 字が大きいので、よく見えます。手帳と同じ順番なので、電話をしながらでも、書きやすいです。
+      note: 「〜ながら」＝二つのことを、同じ時にする。「迷う」＝どうしたらいいか、わからなくなる。「〜ずに」＝〜ないで。
+      en: The letters are big, so it's easy to read. And it's in the same order as my notebook, so I think I can fill it in without getting lost, even while I'm listening on the phone.
+    teach: { words: [迷う] }
+    next: inoue_ask
+
+  inoue_ask:
+    type: line
+    speaker: inoue
+    text: 一つ、伺ってもいいですか。保存したあとで、お客様から「人数を変えたい」とお電話があったら、どうすればいいでしょう。
+    source: authored
+    hints:
+      ja: 一つ質問があります。保存したあとで、お客様が人数を変えたい時は、どうしますか。
+      note: 「伺う」＝「聞く」のていねいな言い方。「人数」は「にんずう」と読みます。「〜あとで」＝〜が終わってから。
+      en: May I ask one thing? If a customer phones after I've saved, saying they want to change the number of people, what should I do?
+    teach: { words: [伺う, 人数] }
+    next: c_answer
+
+  # Both fine (not tracked): the same answer, with or without showing her where.
+  c_answer:
+    type: choice
+    text: 一度保存したお客様の行は、押すと、もう一度開くようにしてある。
+    source: authored
+    hints:
+      ja: 保存した行を押すと、また開きます。井上さんに、そう教えましょう。
+      note: 「行」＝ここでは、横に一列に並んだ字。「〜ようにしてある」＝そうなるように、もう作ってある。
+      en: A saved customer's line opens again when you press it; it's built that way.
+    options:
+      - { text: そのお客様の行を押すと、もう一度開きます。直して、また保存してください。, en: "Press that customer's line and it opens again. Correct it and press save again.", next: inoue_ok }
+      - { text: 予約一覧で、そのお客様の行を押していただければ、直せます。最後に、もう一度保存です。, en: "If you press that customer's line in the booking list, you can correct it. Then save once more at the end.", next: inoue_ok }
+
+  inoue_ok:
+    type: line
+    speaker: inoue
+    text: よかった。それなら安心です。来週の練習の日まで、手帳の横に、メモを貼っておきますね。
+    source: authored
+    hints:
+      ja: わかりました。安心しました。来週の練習まで、手帳にメモを貼ります。
+      note: 「安心」＝心配がなくなること。「貼る」＝紙などを、のりやテープでつける。「〜ておく」＝あとのために、前もってする。
+      en: Oh good. Then I needn't worry. I'll stick a note beside my notebook until next week's practice day.
+    teach: { words: [安心] }
+    next: t_praised
+
+  t_praised:
+    type: line
+    speaker: takahashi
+    text: お疲れさまでした。お二人とも、井上さんに、ほめられましたね。「字が大きくて見やすい」て、言うてはりましたわ。
+    source: authored
+    hints:
+      ja: 通話が終わりました。井上さんは、二人の作った画面を「見やすい」と言いました。
+      note: 「ほめられる」＝ほかの人に「いい」と言われる（「ほめる」の受け身）。「言うてはりました」＝言っていました（関西の、ていねいな言い方）。
+      en: Well done, both of you. Inoue-san praised you, didn't she. "The letters are big and easy to read," she said.
+    teach: { grammar: [g-ukemi-direct] }
+    next: fujii_push
+
+  fujii_push:
+    type: line
+    speaker: fujii
+    text: よかったです……！ じゃあ、私も、閉じる時の「保存していません」のお知らせを、今から入れますね。
+    source: authored
+    hints:
+      ja: 藤井さんは、保存しないで閉じた時に出るお知らせを、プログラムに入れます。
+      note: 「お知らせ」＝人に知らせる短い言葉。「入れる」＝ここでは、作ったプログラムを、みんなが使うところに加える。
+      en: I'm so glad...! Right, I'll put in my "not saved" warning for closing the screen now, then.
+    next: result
+
+  result:
+    type: line
+    style: document
+    text: 【テスト結果　六月十六日　三時十分】全部で二十一件　成功　二十件　失敗　一件　待ちの人数（十九日　十一時）　期待した結果：３人　本当の結果：２人
+    source: authored
+    hints:
+      ja: 藤井さんの変更が入って、テストが動きました。一つだけ、失敗しました。
+      note: 「期待」＝こうなるはずだと思うこと。「待ちの人数」＝キャンセルを待っている人の数。
+      en: "[Test results, 16 June, 3:10] 21 in all. Passed: 20. Failed: 1 — waiting count (19th, 11:00). Expected: 3. Actual: 2."
+    next: suzuki_blame
+
+  suzuki_blame:
+    type: line
+    speaker: suzuki
+    text: あれ、一つ落ちてますね。……今入ったの、藤井さんの変更ですよね。それで壊れたんじゃないですか。
+    source: authored
+    hints:
+      ja: 鈴木さんは、藤井さんの変更が原因だと思っています。
+      note: 「落ちる」＝ここでは、テストが失敗する。「壊れる」＝動かなくなる。「〜んじゃないですか」＝〜だと思います、と相手に聞く言い方。
+      en: Oh, one's failing. ...What just went in was your change, wasn't it, Fujii-san? Didn't that break it?
+    teach: { words: [落ちる, 壊れる] }
+    next: n_doubt
+
+  n_doubt:
+    type: line
+    text: 鈴木さんは、あくびをかみころしている。土曜日の試験まで、毎晩遅くまで勉強しているらしい。みんなの目が、藤井さんに集まった。藤井さんは、みんなに疑われて、小さく下を向いた。
+    source: authored
+    hints:
+      ja: 鈴木さんは眠そうです。みんなが藤井さんを見ました。みんな、藤井さんの変更が悪いと思っています。
+      note: 「疑われる」＝ほかの人に「この人がしたかもしれない」と思われる（「疑う」の受け身）。「あくびをかみころす」＝あくびが出ないように、がまんする。
+      en: Suzuki-san is stifling a yawn; he seems to be studying late every night before Saturday's exam. Everyone's eyes turn to Fujii-san. Suspected by everyone, she looks down a little.
+    teach: { words: [疑う], grammar: [g-ukemi-direct] }
+    next: fujii_soft
+
+  fujii_soft:
+    type: line
+    speaker: fujii
+    text: ……私が変えたのは、閉じる時のお知らせだけです。待ちの数を、私が壊したわけがありません……。
+    source: authored
+    hints:
+      ja: 藤井さんが変えたのは、お知らせのところだけです。待ちの数は、変えていません。だから、藤井さんのせいではないはずです。
+      note: 「〜わけがない」＝絶対に〜ない、と強く言う形。藤井さんは、小さい声で言っています。
+      en: ...All I changed was the warning when you close the screen. There's no way I broke the waiting count...
+    teach: { words: [壊す], grammar: [g-wake-ga-nai] }
+    next: c_react
+
+  # Options 1 and 2 fine; option 3 is the slip (joining in on her change before anyone has looked) → slip_react.
+  c_react:
+    type: choice
+    text: 藤井さんの声は、いつもより、ずっと小さい。
+    source: authored
+    hints:
+      ja: まだ、だれも原因を見ていません。何と言いますか。
+      note: 「原因」＝何かが起きた理由。「ずっと」＝ここでは、とても。
+      en: Fujii-san's voice is much quieter than usual.
+    options:
+      - { text: 待って。まだだれも見てないよね。一緒に、原因を探そう。, en: "Wait. Nobody's actually looked yet, have they? Let's find the cause together.", next: t_data }
+      - { text: 高橋さん、落ちたテストの中を、一緒に見ていただけますか。, en: "Takahashi-san, could you look inside the failing test with us?", next: t_data }
+      - text: 最後に入ったのが藤井さんのなら、そうかもね。一回、戻してみたら？
+        en: "If yours was the last one in, maybe. Why not take it out once and see?"
+        next: slip_react
+        etiquette:
+          ja: テストが落ちた時、だれも原因を見ないうちに、最後に変更を入れた人のせいにすると、その人は傷つきます。ふつうは、まず、みんなで原因を確かめます。
+          en: When a test fails, pinning it on whoever put in the last change before anyone has looked can hurt that person. People usually check the cause together first.
+
+  slip_react:
+    type: line
+    speaker: takahashi
+    text: まあ、待ちましょ。最後に入った変更が原因とは、限りませんよ。見てから決めても、遅うないです。
+    source: authored
+    hints:
+      ja: 最後の変更が原因だとは、まだわかりません。見てから決めましょう。
+      note: 「〜とは限らない」＝いつも〜だとは言えない。「遅うない」＝遅くない（関西の言い方）。
+      en: Now, let's hold on. The last change in isn't always the cause. It's not too late to decide after we've looked.
+    next: c_react_again
+
+  c_react_again:
+    type: choice
+    text: 藤井さんが、ぎゅっと手を握っている。
+    source: authored
+    hints:
+      ja: 言い直しましょう。まず、原因を見ます。
+      note: 「握る」＝手の指を、強く曲げる。「ぎゅっと」＝強く。
+      en: Fujii-san is clenching her hands.
+    options:
+      - { text: ごめん、まだ何も見てないのにね。一緒に原因を探そう。, en: "Sorry, and I haven't even looked yet. Let's find the cause together.", next: t_data }
+      - { text: ごめん、今のは早すぎた。高橋さん、一緒に見ていただけますか。, en: "Sorry, that was too quick. Takahashi-san, could you look with us?", next: t_data }
+
+  t_data:
+    type: line
+    speaker: takahashi
+    text: 藤井さんの変更で、このテストが落ちるわけないんですわ。触ってるとこが、全然違いますやん。テストが読んでるデータのほう、見てみましょか。
+    source: authored
+    hints:
+      ja: 藤井さんが変えたところと、このテストは、関係がありません。テストが使っているデータを、見てみましょう。
+      note: 「〜わけない」＝「〜わけがない」の話し言葉。絶対に〜ない。「触る」＝ここでは、プログラムのある部分を変える。「〜ますやん」＝〜ますよね（関西の言い方）。
+      en: There's no way Fujii-san's change makes this test fail. It touches a completely different part. Let's look at the data the test reads instead.
+    teach: { words: [触る], grammar: [g-wake-ga-nai] }
+    next: history
+
+  history:
+    type: line
+    style: document
+    text: 【変更の履歴　共有テストデータ（予約）】最後の変更　六月十四日　五時十分　テスト花子様の予約　十九日　十一時　→　十六日　十一時　変更した人：{player}
+    source: authored
+    hints:
+      ja: テストのデータは、月曜日に変えられました。テスト花子様の予約が、十九日から十六日になっています。
+      note: 「履歴」＝いつ、だれが、何をしたかの記録。「共有」＝みんなで一緒に使うこと。
+      en: "[Change history: shared test data (bookings)] Last change: Mon 14 June, 5:10. Test Hanako's booking: Sat 19th 11:00 → Wed 16th 11:00. Changed by: {player}"
+    teach: { words: [履歴, 共有] }
+    next: who_q
+
+  # Target: 私です (the history shows the player's name). 藤井さん, 鈴木さん, 高橋さん and わかりません are rejected.
+  who_q:
+    type: input
+    speaker: takahashi
+    text: '{player}さん、そこ、最後にデータを変えたん、だれになってます？'
+    source: authored
+    hints:
+      ja: 履歴の「変更した人」を見てください。そこに書いてあるのは、だれの名前ですか。
+      note: 「変えたん」＝変えたの（関西の言い方）。「〜になっている」＝ここでは、そう書いてある。自分のことは「私です」と答えます。
+      en: "{player}-san, what does it say there — who changed the data last?"
+    accept:
+      - prefix: ['', はい、, ……, 実は、]
+        core: [私です, 私でした, 私の名前です, 私の名前になっています, 私になっています, 私が変えました, 私が変えたんです, 私が変えていました, 変えたのは私です, 変えたのは私でした, 最後に変えたのは私です, 私の変更です, 私の変更でした, 月曜日の私の変更です]
+      - prefix: ['', すみません、, 申し訳ありません、]
+        core: [私です, 私でした, 私が変えました, 私が変えたんです, 私の変更でした, 変えたのは私です]
+      - 私             # a bare 私 while reading the screen
+      - prefix: [私です、, 私でした、, 私が変えました、]
+        core: [すみません, すみませんでした, 申し訳ありません, 申し訳ありませんでした]
+      - 自分です
+      - 自分でした
+      - 自分が変えました
+      - 僕です            # a male player's polite 僕 to a senior is normal too
+      - 僕が変えました
+      - 僕の変更でした
+    next: n_that_time
+
+  n_that_time:
+    type: line
+    text: 月曜日の、あの時だ。今日、井上さんが見る予約一覧に「今日」の予約も出ていたほうがいいと思って、テスト花子様を十六日に移した。画面のことだけ考えて、テストのことは、全然考えていなかった。
+    source: authored
+    hints:
+      ja: 月曜日の夕方、データを変えたのは、自分でした。井上さんに見せるためでした。テストのことは、忘れていました。
+      note: 「あの時」＝自分がよく覚えている、前のその時。「移す」＝別の場所や日に動かす。
+      en: That was Monday — that moment. I thought it'd be better if today's booking list, the one Inoue-san would see, had a booking for "today" on it, so I moved Test Hanako to the sixteenth. I was thinking only about the screen, not about the tests at all.
+    teach: { words: [移す], grammar: [g-a-so-bunmyaku] }
+    next: t_sono
+
+  t_sono:
+    type: line
+    speaker: takahashi
+    text: なるほど。その変更、井上さんに見せるためやったんですね。テストは、プログラムを入れた時しか回らへんから、月曜日は誰も気づかんかったんや。
+    source: authored
+    hints:
+      ja: データの変更は、井上さんのためでした。テストは、プログラムを入れた時だけ動くので、月曜日はだれも気づきませんでした。
+      note: 「その変更」＝今、話に出た変更。「回らへん」＝回らない（関西の言い方）。「気づかんかった」＝気づかなかった。
+      en: I see. That change was to show Inoue-san, then. The tests only run when someone puts in code, so nobody noticed on Monday.
+    teach: { words: [気づく], grammar: [g-a-so-bunmyaku] }
+    next: c_own
+
+  # Options 1 and 2 fine; option 3 is the slip (fixing it without a word to 藤井さん) → slip_own → c_own_again.
+  c_own:
+    type: choice
+    text: 原因は、私だった。藤井さんは、まだ下を向いている。
+    source: authored
+    hints:
+      ja: 藤井さんは、自分のせいではないのに、疑われました。何と言いますか。
+      note: 「〜のせい」＝悪いことの原因。
+      en: The cause was me. Fujii-san is still looking down.
+    options:
+      - { text: 藤井さん、ごめんなさい。原因は、月曜日の私の変更でした。, en: "Fujii-san, I'm sorry. The cause was my change on Monday.", next: fujii_ok }
+      - { text: 藤井さん、本当にすみません。私のせいで、嫌な思いをさせてしまいました。, en: "Fujii-san, I'm really sorry. Because of me, you had a horrible moment.", next: fujii_ok }
+      - text: じゃあ、すぐ戻しておきます。これで大丈夫です。
+        en: "Right, I'll put it back straight away. That'll sort it."
+        next: slip_own
+        etiquette:
+          ja: 自分のミスで、ほかの人が疑われた時、黙って直すだけだと、その人の気持ちは残ったままです。ふつうは、先に「自分のミスでした」とはっきり言って、その人に謝ります。
+          en: When someone else was suspected for your mistake, quietly fixing it leaves their hurt where it was. People usually first say plainly that it was their mistake and apologise to that person.
+
+  slip_own:
+    type: line
+    speaker: takahashi
+    text: 直すのも大事やけど……その前に、言うことがあるんちゃいますか。
+    source: authored
+    hints:
+      ja: 直す前に、だれかに言うことがあります。
+      note: 「〜んちゃいますか」＝〜のではないですか（関西の言い方）。
+      en: Fixing it matters, but... isn't there something to say before that?
+    next: c_own_again
+
+  c_own_again:
+    type: choice
+    text: 藤井さんが、こちらを見た。
+    source: authored
+    hints:
+      ja: 藤井さんに、ちゃんと謝りましょう。
+      note: 「謝る」＝「すみません」「ごめんなさい」と言う。
+      en: Fujii-san looks over at me.
+    options:
+      - { text: 藤井さん、ごめんなさい。原因は、月曜日の私の変更でした。, en: "Fujii-san, I'm sorry. The cause was my change on Monday.", next: fujii_ok }
+      - { text: 藤井さん、本当にすみません。私のせいで、嫌な思いをさせてしまいました。, en: "Fujii-san, I'm really sorry. Because of me, you had a horrible moment.", next: fujii_ok }
+
+  fujii_ok:
+    type: line
+    speaker: fujii
+    text: ……いえ。原因がわかって、よかったです。大丈夫です。
+    source: authored
+    hints:
+      ja: 藤井さんは「大丈夫です」と言いました。でも、声はまだ小さいです。
+      note: 「いえ」＝「いいえ」の短い形。謝られた時、「気にしないで」の気持ちで言う。
+      en: ...No, it's fine. I'm glad we know the cause. I'm all right.
+    teach: { words: [原因] }
+    next: suzuki_sorry
+
+  suzuki_sorry:
+    type: line
+    speaker: suzuki
+    text: 藤井さん、すみませんでした。あの時、ちゃんと見ないで、藤井さんのせいみたいに言ってしまって。……寝不足なんて、言い訳ですね。
+    source: authored
+    hints:
+      ja: 鈴木さんも、藤井さんに謝りました。よく見ないで、藤井さんが悪いと言ったからです。
+      note: 「あの時」＝二人とも覚えている、さっきのその時。「寝不足」＝寝る時間が足りないこと。「言い訳」＝悪いことをした理由を言って、自分を守ること。
+      en: Fujii-san, I'm sorry. Back then I didn't look properly and made it sound like your fault. ...Saying I'm short of sleep is just an excuse, isn't it.
+    teach: { words: [言い訳], grammar: [g-a-so-bunmyaku] }
+    next: t_settle
+
+  t_settle:
+    type: line
+    speaker: takahashi
+    text: ほな、こうしましょ。井上さんに見せるデータと、テストのデータは、今日から分けときましょ。共有のもんを変える時は、みんなに一言。誰か一人のせいとちゃいます。仕組みの問題ですわ。
+    source: authored
+    hints:
+      ja: 見せるためのデータと、テストのデータを、別にします。みんなで使うものを変える時は、前にみんなに言います。
+      note: 「分けときましょ」＝分けておきましょう（関西の言い方）。「一言」＝短い言葉。「仕組み」＝ものごとが動くやり方。「ちゃいます」＝違います。
+      en: Right, here's what we'll do. From today we keep the data we show Inoue-san and the test data apart. And when you change anything shared, a word to everyone first. It's not any one person's fault. It's the way things were set up.
+    teach: { words: [分ける, 一言, 仕組み] }
+    next: fix
+
+  fix:
+    type: line
+    text: テスト花子様の予約を十九日の十一時に戻して、もう一度テストを回した。二十一件、全部成功。藤井さんの「保存していません」のお知らせも、ちゃんと出た。
+    source: authored
+    hints:
+      ja: データを元に戻して、テストをもう一度動かしました。全部、成功しました。
+      note: 「戻す」＝前の場所や形に返す。「回す」＝ここでは、テストを動かす。
+      en: I put Test Hanako's booking back to eleven o'clock on the nineteenth and ran the tests again. All twenty-one passed. Fujii-san's "not saved" warning came up properly too.
+    teach: { words: [戻す] }
+    next: close
+
+  close:
+    type: line
+    text: 今日、藤井さんは、私のせいで、みんなに疑われた。「大丈夫です」と言ってくれたけれど、帰るまで、いつもより静かだった。明日、もう一度、ちゃんと話そう。
+    source: authored
+    hints:
+      ja: 今日、みんなは、藤井さんが悪いと思いました。本当は、自分のミスでした。藤井さんは、まだ元気がありません。
+      note: 「疑われた」＝「疑う」の受け身の過去。された人（藤井さん）のほうから言っています。
+      en: Today, because of me, Fujii-san was suspected by everyone. She said she was all right, but she was quieter than usual until home time. Tomorrow I'll talk to her properly again.
+    teach: { grammar: [g-ukemi-direct] }
+    next: done
+
+  done:
+    type: end
