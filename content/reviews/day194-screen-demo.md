@@ -16,3 +16,7 @@ No Gemini in Build 28: the controller does the language review and records it wi
 - Pins: 映す 1588330/1, 表示 1489610/2, 保存 1513940/2, しるし 1168060/1, ふり 1361130/3, 空く 1586270/4, 代わり 1590770/2, 迷う 1532710/2, 足す 1404700/2; glosses 予約一覧, 入力画面, 本番 (JMdict's 本番 senses are stage/performance). Readings: 何です なんです (validate warns: merged), 一人 ひとり, 一番下 いちばんした, merged times, counts and test names.
 - validate warnings kept: 予約一覧, 入力画面, 本番 (glosses), テスト一郎／テスト花子／テスト次郎, 二名／三名 (merged; not taught).
 - Sources: authored (Tatoeba searched for 赤じゃありません／本物じゃありません／もう保存: nothing fits unchanged).
+
+## Claude review (2026-12-27)
+
+Read in full; the colours agree with canon 191 (green 保存, orange 取り消し) and 「赤じゃありません、オレンジです」 (g-ja-arimasen) lands naturally; 高橋さん Kansai. The screen's columns now match canon 190 (受けた日、ご希望の日時、お名前、電話番号、人数; JA and EN). Set `review: ai-checked`.

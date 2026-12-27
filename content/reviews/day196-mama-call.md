@@ -14,3 +14,7 @@ No Gemini in Build 28: the controller does the language review and records it wi
 - Pins: 扇子 1390730, 甚平 2020800, 麦わら帽子 1604820, 引く 1169250/8 (辞書を引く), びっしょり 1010760, 暑がり 1343470 and 寒がり 1210370 (with reading overrides and base so the card shows the noun). Readings: 二十日 はつか, 何の日 なんのひ, 二人 ふたり, 引き (base 引く).
 - validate warnings kept: 陽太くん, 一ページ, お隣 (in an option), せる (in the etiquette note).
 - Sources: authored (Tatoeba 11853801 「父の日って、いつ？」 does not fit unchanged: here 母 asks whether she remembers).
+
+## Claude review (2026-12-27)
+
+Read in full; 母 has already seen the photos (day196-photos); 健太くん bought the dictionary／さくらちゃんに読んでやってる (g-te-yaru inside the family); 父 polite; the 父の日 ideas are listed in the diary, so no flag is needed for day 197. No changes. Set `review: ai-checked`.

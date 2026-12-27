@@ -15,3 +15,7 @@ No Gemini in Build 28: the controller does the language review and records it wi
 - Pins: 風通し 1500010/1, 向ける 1277100/1, 離す 1550830, 屋外 1182680; gloss 防水スプレー. Readings: 天気予報, 屋外, 風通し, 二十センチ, merged times.
 - validate warnings kept: 月見寺, 防水スプレー, 二十センチ, シュッ, まえる (in an option).
 - Sources: authored. No typed input, so no probe.
+
+## Claude review (2026-12-27)
+
+Read in full; the forecast agrees with day 195 (light rain all day, heavier around noon) and the meet-up details with canon 189; g-ka-question, g-sou-desuka, g-ja-arimasen natural. No changes. Set `review: ai-checked`.

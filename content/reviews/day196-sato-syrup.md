@@ -15,3 +15,7 @@ No Gemini in Build 28: the controller does the language review and records it wi
 - Pins: 計量カップ 2828385, 味見 1722300, 溶ける 1546070/2, 薄める 1475500/1, 割合 1606810/1, 割る 1208000/4, かびる 1635990, 怖がり 1855550 (reading override with base, else the card shows 怖がる), 暑がり 1343470, 寒がり 1210370; gloss 梅シロップ. しゅわしゅわ is written シュワシュワ (kuromoji split the hiragana) and not taught; おたま not taught (split).
 - validate warnings kept: お隣, 本当は, 二、三日, 五十／二百ミリリットル, 200, ml, cc, 梅シロップ.
 - Sources: authored (Tatoeba searched for 炭酸／暑がり／怖がり／薄め: 518609 暑がりの私は… is first person and does not fit unchanged).
+
+## Claude review (2026-12-27)
+
+Read in full; the early taste with the ratio 1:4 (50 ml + 200 ml) recorded; 佐藤さん's jar on the windowsill, the player's beside her fridge (canon 188); てやる only for one's own child (中島さん→蓮, 佐藤さん→美和), per the g-te-yaru note; 暑がり／寒がり／怖がり (g-gari); 梅と氷砂糖だけ／薄めるだけで (g-dake-de). No changes. Set `review: ai-checked`.

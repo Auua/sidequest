@@ -14,3 +14,7 @@ No Gemini in Build 28: the controller does the language review and records it wi
 - Pins: 一時 1576100/3, 小雨 1347810, 折りたたみ 1385860 (reading override with base, else the card shows 折りたたむ), 一応 1161170/3, すべる 1208640/3, 改札 1200840/2; glosses 紫陽花まつり, てるてる坊主.
 - validate warnings kept: ハルト, LINE, 紫陽花まつり／てるてる坊主 (glosses), せる (in the etiquette note).
 - Sources: authored. No typed input, so no probe.
+
+## Claude review (2026-12-27)
+
+Read in full; the forecast agrees with day 195 (light rain all day, heavier around noon) and the meet-up details with canon 189; g-ka-question, g-sou-desuka, g-ja-arimasen natural. No changes. Set `review: ai-checked`.
