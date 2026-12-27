@@ -1,0 +1,390 @@
+# Day 188, 夕方 at 駅前の商店街 (Saturday 5 June 2027; station slot `away: station-shops`, all profiles; story ruling 8;
+#   F; C T). News 187: a new bookshop opens today (Sat 5 June, 十時) in the 商店街: two floors, a
+#   picture-book and children's corner, a しおり for the first hundred customers (gone by the evening). This morning the
+#   player made 梅シロップ at 佐藤さん's (day188-ume-syrup); tonight 母 sends 陽太くん's match video (day188-yota-match).
+#   陽太くん's test results came yesterday (day187-yota-result: English his best yet). The new shop, 「ひだまり書店」 (two
+#   floors), stands opposite the パン屋 (パン屋の前), next to the post office (canon 146 layout). Opening day: flowers by
+#   the door, the bookmarks long gone, crowded. She wants a present for 陽太くん's results, something for his English, and asks
+#   the 店員 at the till where the English books are (typed). Upstairs, at the very back, on the top of the shelf: three
+#   books; photographing a page inside the shop to send to 母 is the slip (店内での撮影は、ご遠慮ください). The upstairs
+#   店員 asks his age (typed) and recommends 『やさしい英語で読む　サッカーの名選手』 (one player per page, short English,
+#   the Japanese on the back of each page). On the way down, beside the stairs, the travel shelf: a 「月見町さんぽ」 guide
+#   with 紫陽花 on the cover, for next Saturday (f-m: with ハルト; others: she thinks of going again). At the till: the
+#   football book gift-wrapped, a paper cover on the guide; 二千六百四十円. She will post the book on Monday.
+# Canon before today: day 146 (the 商店街: パン屋 just inside on the right, 八百屋 next to it, the post office opposite the
+#   八百屋, counters shut on Saturdays), day 154/168 (陽太くん, 中学一年生, サッカー部), day 173 (f-m: 月見寺 on Sat 12 June),
+#   day 111 (月見町, 月見寺, the 紫陽花 not yet in March).
+# Flow: open (g-ichi) → why → door → inside → where_q (typed: the English books → staff_where | the football books →
+#   staff_sports) → staff_where (g-ichi) | staff_sports (g-ichi) → upstairs → shelf (g-dore) → c_pick (choice; etiquette:
+#   photographing a page → slip → c_pick_again) → staff2_hi → age_q (typed: 中学一年生／十二歳／十三歳 …) → staff2_rec
+#   (g-dore) → staff2_book (g-ichi: ページの裏) → c_take (choice, both fine) → stairs (g-ichi) → guide_think (variants:
+#   f-m / others; no target) → till → c_cover (choice, both fine) → staff_wrap → close → done.
+# Grammar (repeats of day-185 targets; every profile, on nodes with no variants):
+#   g-ichi: open (パン屋の前、郵便局の隣), staff_where / staff_sports (二階の、一番奥の棚の上), staff2_book (ページの裏),
+#     stairs (階段の横の棚). New vs day7 (a 100円ショップ shelf) and day146 (the 商店街 tour).
+#   g-dore: shelf (三冊のうち、どれがいいだろう), staff2_rec (どれでも読めますが). New vs day67 (chocolates).
+# Speech: the 店員 polite shop speech (ございます, お包みします); the player polite to them; no casual player lines
+#   (no male variants needed except guide_think, which has none of its own targets).
+# Etiquette point (hedged): many bookshops ask customers not to photograph books' pages inside the shop (the content is
+#   what is for sale); covers and titles you can note down, or ask the staff.
+# Typed: where_q (where the English books are; the football / sports books → staff_sports, which also sends her
+#   upstairs), age_q (陽太くん's age or grade: 中学一年生, 中一, 十二歳, 十三歳 … all accepted; 小学生 is in no list).
+# validate warnings kept: 陽太くん (a name, merged for its reading), ハルト (the partner's name), 月見寺 (a place name, merged for its reading), せる (お待たせ:
+#   causative), おかけ (カバーはおかけしますか: honorific お + かける), 二千六百四十円 (merged for its reading; not taught).
+# New canon (docs/canon.md "Day 188 bookshop"). Reads: none. Flags set: none.
+id: day188-bookshop
+title: 夕方・新しい本屋
+review: unreviewed
+start: open
+readings:
+  一階: いっかい
+  二階: にかい
+  洋書: ようしょ
+  名選手: めいせんしゅ
+  陽太くん: ようたくん
+  札: ふだ
+  一番上: いちばんうえ
+  一人: ひとり
+  訳: やく
+  月見町: つきみちょう
+  月見寺: つきみでら
+  紫陽花: あじさい
+  土曜日: どようび
+  月曜日: げつようび
+  二千六百四十円: にせんろっぴゃくよんじゅうえん
+  焼きたて: やきたて
+senses:
+  棚: 1416700
+  訳: 2057030                         # 日本語の訳: やく, "translation"
+  遠慮: { id: 1178450, sense: 2 }     # ご遠慮いただいております: "declining; refraining"
+  横: { id: 1180570, sense: 4 }       # 階段の横: "beside; next to"
+  差し上げる: { id: 1291270, sense: 2 } # "to give; to present"
+nodes:
+  open:
+    type: line
+    text: 土曜日の夕方。駅前の商店街に、今日、新しい本屋ができた。パン屋の前、郵便局の隣だ。入り口には、開店祝いの花が並んでいる。
+    source: authored
+    hints:
+      ja: 商店街に、新しい本屋がオープンしました。パン屋の向かい側で、郵便局のとなりです。
+      note: 「Nの前」「Nの隣」＝場所を、ほかの店を目印にして言う。「開店祝い」＝店が新しく開いたことを、祝うこと。
+      en: Saturday evening. A new bookshop opened in the shopping street by the station today — across from the bakery, next to the post office. Congratulatory flowers stand in a row by the entrance.
+    teach: { words: [開店], grammar: [g-ichi] }
+    next: why
+
+  why:
+    type: line
+    text: 昨日、陽太くんのテストの結果が出た。英語が、今までで一番よかったそうだ。がんばったお祝いに、何か本を送りたい。
+    source: authored
+    hints:
+      ja: 陽太くんは、英語のテストがよくできました。お祝いに、本をプレゼントしたいです。
+      note: 「結果が出る」＝テストなどの点数がわかる。「お祝いに」＝お祝いとして。
+      en: Yesterday Yota-kun's test results came out. English was his best ever, apparently. I'd like to send him a book to celebrate all his hard work.
+    teach: { words: [結果] }
+    next: door
+
+  door:
+    type: line
+    speaker: 店員
+    text: いらっしゃいませ。本日オープンです。記念のしおりは、先着百名様で、もう終わってしまいましたが、ごゆっくりどうぞ。
+    source: authored
+    hints:
+      ja: 今日オープンした店です。最初の百人に、しおりをあげましたが、もうありません。
+      note: 「本日」＝今日（ていねいな言い方）。「記念」＝思い出に残すこと。「しおり」＝読んでいるページにはさむ紙。「先着」＝先に来た順。
+      en: Welcome. We opened today. The commemorative bookmarks were for the first hundred customers and they've all gone, I'm afraid, but please take your time.
+    teach: { words: [記念, しおり] }
+    next: inside
+
+  inside:
+    type: line
+    text: 店の中は、人でいっぱいだ。一階は、新しい本と雑誌ばかり。英語の本は、見当たらない。サッカーの本も、喜びそうだけど……やっぱり、英語の本がいいかな。
+    source: authored
+    hints:
+      ja: 店は、とてもこんでいます。一階には、英語の本がありません。英語の本を、店の人に聞きましょう。
+      note: 「見当たらない」＝探しても、見つからない。「〜ばかり」＝〜だけがたくさんある。
+      en: The shop is packed. The ground floor is all new releases and magazines. I can't see any English books. He'd like a football book too... but an English book would be better, I think.
+    teach: { words: [見当たる] }
+    next: where_q
+
+  where_q:
+    type: input
+    text: レジの横に、店員さんがいる。英語の本がどこにあるか、聞いてみよう。
+    source: authored
+    hints:
+      ja: 店の人に、英語の本の場所を聞きます。例：「英語の本は、どこにありますか」
+      note: 「〜はどこにありますか」＝物の場所を聞く。「売り場」＝店の中で、その物を売っている所。
+      en: "There's an assistant beside the till. Ask where the English books are. For example: 英語の本は、どこにありますか (Where are the English books?)"
+    # Grids: what she asks for (prefix) × how she asks (core); every pair is a natural question.
+    accept:
+      - 英語の本はどこにありますか
+      - prefix: [英語の本, 中学生向けの英語の本, 子ども向けの英語の本, 中学生の英語の本, やさしい英語の本, 英語で読める本,
+          英語の絵本, 洋書, 洋書のコーナー, 洋書コーナー, 英語の本のコーナー, 英語の本の売り場, 洋書の売り場, 英語の参考書, 英語の辞書]
+        core: [はどこにありますか, はどこですか, はどちらですか, はどちらにありますか, はどちらにございますか, はどこでしょうか, はどこにあるんですか, はどこ, は何階ですか, は何階にありますか, ってどこですか, どこですか, はありますか, ありますか, を探しているんですが, を探しているんですけど, を探しています, が欲しいんですが, の場所を教えてください, は]
+    next: staff_where
+    branches:
+      # The football idea from `inside`: a sports question is natural too; the reply sends her to the same shelf.
+      - accept:
+          - prefix: [サッカーの本, スポーツの本, 中学生向けのサッカーの本, 子ども向けのサッカーの本, スポーツのコーナー,
+              スポーツの本のコーナー, サッカーの本のコーナー, スポーツの本の売り場]
+            core: [はどこにありますか, はどこですか, はどちらですか, はどちらにありますか, はどちらにございますか, はどこでしょうか, はどこにあるんですか, はどこ, は何階ですか, は何階にありますか, ってどこですか, どこですか, はありますか, ありますか, を探しているんですが, を探しているんですけど, を探しています, が欲しいんですが, の場所を教えてください, は]
+        next: staff_sports
+
+  staff_where:
+    type: line
+    speaker: 店員
+    text: 英語の本でしたら、二階の、一番奥の棚の上にございます。階段は、レジの後ろでございます。
+    source: authored
+    hints:
+      ja: 英語の本は、二階の、いちばん奥にある棚の、上のほうです。階段は、レジのうしろです。
+      note: 「一番奥」＝入り口から、いちばん遠い所。「〜にございます」＝「〜にあります」の、店の人のていねいな言い方。
+      en: English books are upstairs, on the top of the shelf at the very back. The stairs are behind the till.
+    teach: { words: [奥, 棚, 階段], grammar: [g-ichi] }
+    next: upstairs
+
+  staff_sports:
+    type: line
+    speaker: 店員
+    text: スポーツの本は、雑誌の後ろの棚でございます。……あ、英語で読めるサッカーの本でしたら、二階の、一番奥の棚の上にもございますよ。
+    source: authored
+    hints:
+      ja: スポーツの本は、雑誌のうしろの棚です。でも、英語のサッカーの本は、二階の、いちばん奥の棚の上にあります。
+      note: 「Nの後ろ」「Nの上」＝場所を言う言い方。「〜にもございます」＝ほかの場所にも、あります（ていねい）。
+      en: Sports books are on the shelf behind the magazines. ...Oh, and if you'd like football books you can read in English, there are some on the top of the shelf at the very back, upstairs.
+    teach: { words: [奥, 棚], grammar: [g-ichi] }
+    next: upstairs
+
+  upstairs:
+    type: line
+    text: 階段を上がると、二階は、絵本と子どもの本のコーナーだ。一番奥の棚の上に、「英語で読もう」という札がある。中学生向けの本が三冊、表紙を見せて並んでいる。
+    source: authored
+    hints:
+      ja: 二階には、子どもの本があります。奥の棚の上に、英語の本が三冊あります。
+      note: 「札」＝字を書いた、小さい板や紙。「表紙」＝本のいちばん外の、表の紙。「〜向け」＝〜のための。
+      en: Up the stairs, the first floor is the children's corner. On the top of the back shelf is a sign that says "Let's read in English". Three books for junior-high students stand face out.
+    teach: { words: [表紙, 向け] }
+    next: shelf
+
+  shelf:
+    type: line
+    text: 絵がたくさんの、英語の絵辞典。英語のマンガ。それから、『やさしい英語で読む　サッカーの名選手』。三冊のうち、どれがいいだろう。
+    source: authored
+    hints:
+      ja: 三冊あります。絵の辞典、マンガ、サッカー選手の本です。どの本がいいか、考えています。
+      note: 「どれ」＝三つ以上の中から一つを聞く言葉。「〜のうち」＝〜の中で。「名選手」＝とても上手で、有名な選手。
+      en: A picture dictionary of English, full of illustrations. An English comic. And "Great Footballers in Easy English". Of the three, which would be best?
+    teach: { words: [辞典], grammar: [g-dore] }
+    next: c_pick
+
+  # Options 1 and 2 fine; option 3 is the slip (its en is literal) → slip → c_pick_again.
+  c_pick:
+    type: choice
+    text: 陽太くんは、どれが好きかな。
+    source: authored
+    hints:
+      ja: どうやって決めますか。
+      note: 「手に取る」＝手で持って、見る。「写真に撮る」＝カメラやスマホで写す。
+      en: Which would Yota-kun like?
+    options:
+      - text: 近くの店員さんに、どれが人気か聞いてみる。
+        en: Ask a nearby assistant which is popular.
+        next: staff2_hi
+      - text: サッカーの本を手に取って、中を見てみる。
+        en: Pick up the football book and look inside.
+        next: staff2_hi
+      - text: 中のページを写真に撮って、母に送ってみよう。
+        en: I'll photograph a page inside and send it to Mum.
+        next: slip
+        etiquette:
+          ja: 本屋では、店の中で本のページを写真に撮らないように、お願いしている店が多いです。中身が、売っている物だからです。題名をメモしたり、店の人に聞いたりするのが、ふつうです。
+          en: Many bookshops ask customers not to photograph books' pages in the shop, since the content is what's for sale. Noting down the title, or asking the staff, is the usual way.
+
+  slip:
+    type: line
+    speaker: 店員
+    text: 申し訳ございません。店内での撮影は、ご遠慮いただいております。
+    source: authored
+    hints:
+      ja: 店の中で写真を撮らないでください、と店の人が言いました。
+      note: 「撮影」＝写真やビデオを撮ること。「ご遠慮いただいております」＝「しないでください」の、とてもていねいな言い方。
+      en: I'm very sorry. We ask customers not to take photos inside the shop.
+    teach: { words: [撮影, 遠慮] }
+    next: c_pick_again
+
+  c_pick_again:
+    type: choice
+    text: あわてて、スマホをしまった。
+    source: authored
+    hints:
+      ja: 謝って、別の方法で選びましょう。
+      note: 「しまう」＝物を、元の場所に入れる。
+      en: Flustered, I put my phone away.
+    options:
+      - text: すみません。……あの、中学生の男の子には、どれが人気ですか。
+        en: Sorry. ...Um, which is popular with junior-high boys?
+        next: staff2_hi
+      - text: すみませんでした。（サッカーの本を手に取る）
+        en: I'm sorry. (Pick up the football book.)
+        next: staff2_hi
+
+  staff2_hi:
+    type: line
+    speaker: 店員
+    text: プレゼントでしょうか。よろしければ、差し上げるお子さんに合わせて、一緒にお選びしますよ。
+    source: authored
+    hints:
+      ja: 店の人は、プレゼントの本を一緒に選んでくれるそうです。
+      note: 「差し上げる」＝「あげる」のていねいな言い方。「〜に合わせて」＝〜にちょうどいいように。
+      en: Is it a present? If you like, I can help you choose one to suit the child you're giving it to.
+    teach: { words: [差し上げる] }
+    next: age_q
+
+  age_q:
+    type: input
+    speaker: 店員
+    text: おいくつのお子さんですか。
+    source: authored
+    hints:
+      ja: 陽太くんは、この四月に中学生になりました。例：「中学一年生です」
+      note: 「〜年生」＝学校の何年目か。「中一」＝中学一年生の短い言い方。年を言ってもいいです（十二歳です）。
+      en: "How old is the child? Yota-kun started junior high this April. For example: 中学一年生です (He's in the first year of junior high)."
+    accept:
+      - 中学一年生です
+      - prefix: ['', いとこの子で、, いとこの子どもで、, いとこの息子で、]
+        core: [中学一年生です, 中学一年です, 中学校一年生です, 中一です, 中学生です, 十二歳です, 十三歳です, 十二です, 十三です,
+          中学一年生の男の子です, 中学一年の男の子です, 中一の男の子です, 中学生の男の子です, 十二歳の男の子です,
+          十三歳の男の子です, 中学一年生, 中一, 中学生, 十二歳, 十三歳, 中学生になったばかりです, 四月に中学生になりました,
+          今年中学生になりました, 今年の四月から中学生です,
+          中学校の一年生です, 中学一年生なんです, 中一なんです]
+      - prefix: [十二歳です、, 十三歳です、, 十二歳で、, 十三歳で、]
+        core: [中学一年生です, 中一です]
+      - prefix: [中学一年生で、, 中一で、]
+        core: [十二歳です, 十三歳です]
+    next: staff2_rec
+
+  staff2_rec:
+    type: line
+    speaker: 店員
+    text: 中学生でしたら、この三冊のうち、どれでも読めると思います。ただ、絵辞典は、どちらかというと小学生向けですね。サッカーがお好きなら、こちらが一番人気です。
+    source: authored
+    hints:
+      ja: 中学生なら、三冊とも読めます。でも、絵の辞典は小さい子のためです。サッカーが好きなら、サッカーの本がいちばん人気です。
+      note: 「どれでも」＝どれを選んでも。「どちらかというと」＝はっきりではないが、どちらかといえば。
+      en: For a junior-high student, any of these three would be readable. Though the picture dictionary is more for primary-school children. If he likes football, this one is the most popular.
+    teach: { grammar: [g-dore] }
+    next: staff2_book
+
+  staff2_book:
+    type: line
+    speaker: 店員
+    text: 一ページに一人ずつ、短い英語で、選手の話が書いてあります。日本語の訳は、ページの裏にございますので、わからない時も安心です。
+    source: authored
+    hints:
+      ja: 一ページに、一人の選手の話が、かんたんな英語で書いてあります。日本語は、ページのうしろの面にあります。
+      note: 「Nの裏」＝紙などの、表の反対の面。「訳」＝ほかの言葉に直したもの。「〜ずつ」＝同じ数を、くり返して。
+      en: Each page tells one player's story in short English. The Japanese translation is on the back of the page, so he needn't worry when he doesn't understand.
+    teach: { words: [選手, 訳, 裏], grammar: [g-ichi] }
+    next: c_take
+
+  # Both fine (not tracked): the football book either way.
+  c_take:
+    type: choice
+    text: ページをめくると、陽太くんが好きな選手の写真もある。
+    source: authored
+    hints:
+      ja: この本を買いましょう。どちらを選んでもいいです。
+      note: 「めくる」＝ページを、一枚ずつ動かす。
+      en: Turning the pages, there's even a photo of a player Yota-kun likes.
+    options:
+      - text: じゃあ、これにします。
+        en: Then I'll take this one.
+        next: stairs
+      - text: これなら、喜ぶと思います。これをください。
+        en: He'll love this, I think. I'll take it.
+        next: stairs
+
+  stairs:
+    type: line
+    text: 本を持って、階段を下りる。一階の、階段の横の棚は、旅行の本だ。一番上の段に、『月見町さんぽ』。表紙は、雨にぬれた紫陽花だ。
+    source: authored
+    hints:
+      ja: 一階の階段のそばに、旅行の本があります。月見町の本の表紙に、紫陽花の写真があります。
+      note: 「Nの横」＝そば。「段」＝棚の、上下に分かれた一つ一つ。「ぬれる」＝水がついて、しめる。
+      en: 'Book in hand, I go down the stairs. On the ground floor, the shelf beside the stairs is travel books. On the top shelf, "Strolling in Tsukimi-cho". On the cover, rain-wet hydrangeas.' 
+    teach: { words: [横, 紫陽花], grammar: [g-ichi] }
+    next: guide_think
+
+  guide_think:
+    type: line
+    text: 来週の土曜日は、ハルトと月見寺だ。この本も、買っていこう。
+    variants:
+      - when: { partner: female }
+        text: 三月に行った月見寺も、今ごろ紫陽花がきれいだろう。来週の土曜日、また行ってみようかな。この本も、買っていこう。
+        hints:
+          ja: 月見寺の紫陽花が見たいです。来週の土曜日に行くかもしれません。この本も買います。
+          note: 「今ごろ」＝今の時期には。「〜てみようかな」＝しようか、まだ考えている。
+          en: The hydrangeas at Tsukimi-dera, where I went in March, must be lovely about now. Maybe I'll go again next Saturday. I'll get this book too.
+      - when: { player: male, partner: male }
+        text: 三月に行った月見寺も、今ごろ紫陽花がきれいだろう。来週の土曜日、また行ってみようかな。この本も、買っていこう。
+        hints:
+          ja: 月見寺の紫陽花が見たいです。来週の土曜日に行くかもしれません。この本も買います。
+          note: 「今ごろ」＝今の時期には。「〜てみようかな」＝しようか、まだ考えている。
+          en: The hydrangeas at Tsukimi-dera, where I went in March, must be lovely about now. Maybe I'll go again next Saturday. I'll get this book too.
+    source: authored
+    hints:
+      ja: 来週の土曜日、ハルトと月見寺に行きます。この本も買います。
+      note: 「〜ていく」＝〜してから、ここを出る。
+      en: Next Saturday it's Tsukimi-dera with Haruto. I'll get this book too.
+    next: till
+
+  till:
+    type: line
+    speaker: 店員
+    text: お待たせいたしました。こちらの二冊ですね。カバーはおかけしますか。プレゼント用のラッピングも、できますが。
+    source: authored
+    hints:
+      ja: 店の人は、本に紙のカバーをつけるか、プレゼント用に包むか、聞いています。
+      note: 「カバーをかける」＝本を、紙でおおう。「お包みする」＝「包む」の、店の人のていねいな言い方。
+      en: Thank you for waiting. These two, then? Would you like covers on them? We can also gift-wrap.
+    teach: { words: [カバー, ラッピング] }
+    next: c_cover
+
+  # Both fine (not tracked beyond the canon: the football book wrapped, a cover on the guide).
+  c_cover:
+    type: choice
+    text: サッカーの本は、プレゼント。ガイドは、自分用だ。
+    source: authored
+    hints:
+      ja: プレゼントの本は包んでもらって、ガイドにはカバーをかけてもらいましょう。どちらを選んでもいいです。
+      note: 「〜用」＝〜のための。「自分用」＝自分で使うための。
+      en: The football book is a present. The guide is for me.
+    options:
+      - text: サッカーの本はプレゼント用に包んでください。こちらは、カバーをお願いします。
+        en: Please gift-wrap the football book. And a cover on this one, please.
+        next: staff_wrap
+      - text: こちらはプレゼントなので、お包みをお願いします。ガイドは、カバーだけで大丈夫です。
+        en: This one's a present, so please wrap it. Just a cover on the guide is fine.
+        next: staff_wrap
+
+  staff_wrap:
+    type: line
+    speaker: 店員
+    text: かしこまりました。お二つで、二千六百四十円でございます。本日は、オープン記念で、ポイントが二倍になっております。
+    source: authored
+    hints:
+      ja: 二冊で、二千六百四十円です。今日は、ポイントがいつもの二倍つきます。
+      note: 「お二つで」＝二つ合わせて。「二倍」＝同じ数を、二回足した数。
+      en: Certainly. That's two thousand six hundred and forty yen for the two. Today, for our opening, you get double points.
+    next: close
+
+  close:
+    type: line
+    text: 店を出ると、前のパン屋から、焼きたてのいいにおいがする。紙袋の中には、青いリボンの本と、月見町のガイド。月曜日の昼休みに、郵便局から送ろう。
+    source: authored
+    hints:
+      ja: 店を出ました。パン屋のいいにおいがします。プレゼントは、月曜日に郵便局から送ります。
+      note: 「焼きたて」＝焼いたばかり。「昼休み」＝昼の、休みの時間。
+      en: Outside, there's a lovely smell of fresh baking from the bakery opposite. In the paper bag, the book with a blue ribbon, and the Tsukimi-cho guide. I'll post it from the post office in Monday's lunch break.
+    teach: { words: [焼きたて] }
+    next: done
+
+  done:
+    type: end
