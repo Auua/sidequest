@@ -14,3 +14,7 @@ No Gemini in Build 29: the controller does the language review and records it wi
 - Pins: 晴れ間 1376480/1, 上がる 1352290/12 (finish work), 甘える 1213440/2, 干す 1603510/1, 取り込む 1326720/1, 無理 1530970/5, 途中 1582200/2, 意地 1156720/1. Readings: 何時 なんじ, 一回 いっかい, 元も子もない (merged), 四日 よっか, 早う はよう, 間違え (base 間違える), 上がり (base 上がる).
 - validate warnings kept: ずらりと; せる／させる (causative auxiliaries); 頼める／帰れる (potential forms).
 - Sources: authored (Tatoeba searched for 場合じゃない／させてください／心配させ: the note's examples only; none fits unchanged).
+
+## Claude review (2026-12-27)
+
+Read in full; 帰らせてあげよう／心配させて (g-jidoushi-shieki), やらせてください／甘えさせてください (g-sasete-kudasai), 場合じゃない／場合ちゃいますで (g-baai-ja-nai) natural; 鈴木さん polite; news 198 futons. No changes. Set `review: ai-checked`.

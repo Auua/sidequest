@@ -14,3 +14,7 @@ No Gemini in Build 29: the controller does the language review and records it wi
 - Pins: 供える 1233580, 焦がす 1350710, 瓶 1491120 (びん), 寄る 1219680/3; glosses ご愁傷様, 梅シロップ. Readings: 明後日 あさって, 二人 ふたり, 一回目 いっかいめ, 瓶 びん, 空き瓶, 供え (base 供える).
 - validate warnings kept: 八時半, ３０６, 七年 (merged), 父様 (お父様 splits), せる.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full; 美和さん's 父の日 at the 仏壇, gently; 作らせてください／泣かせる／焦がしてる場合じゃない repeat the day's targets. No changes. Set `review: ai-checked`.

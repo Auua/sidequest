@@ -14,3 +14,7 @@ No Gemini in Build 29: the controller does the language review and records it wi
 - Pins: 通る 1433030/8, 早める 1601080/1, 都合 1444980/1, パート 1100810/2, 助かる 1344380/3, 点 1441390/5; glosses 本番, 入力画面, テスト環境. Readings: 二日 ふつか, 火 か (二十二日（火）), 説明書 (merged), dates, times, 三十八件.
 - validate warnings kept: 本番, 入力画面, テスト環境 (glosses), merged dates and counts, 直せる／頼める (potential forms), お送り, 二時半.
 - Sources: authored (Tatoeba searched for によると／向けの説明書／ありませんか lines; nothing fits the scene unchanged).
+
+## Claude review (2026-12-27)
+
+Read in full; 部長 plain and warm to the player, keigo to 森課長 on the phone; ご都合の悪い点はありませんか (g-wa-arimasen-ka), 藤井さんの報告によると／森課長によると (g-ni-yoru-to), 受付向けの説明書 (g-muke) natural. No changes. Set `review: ai-checked`.

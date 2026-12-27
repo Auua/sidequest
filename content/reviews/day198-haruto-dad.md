@@ -16,3 +16,7 @@ No Gemini in Build 29: the controller does the language review and records it wi
 - Pins: 親父 1365330/1, 照れる 1350880, 機嫌 1220930/1, 漬ける 1433680/2, 止む 1310640, 実 1320810/1, 引き出し 1601650/1 (reading override with base 引き出し: kuromoji tags it as the verb). Readings: 二人 ふたり, 実 み, 母さん, 親父.
 - validate warnings kept: ハルト, 電話一本 (merged), せる, 買える.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full; ハルト's 梅酒 visit (canon 76) kept open with no date; Sat 十二時 at いつもの改札 agrees with days 201–202. No changes. Set `review: ai-checked`.

@@ -16,3 +16,7 @@ No Gemini in Build 29: the controller does the language review and records it wi
 - Pins: 年配 1469090/2, 包む 1584060/1, 適当 1437450/2 (the slip's sense), 調節 1429240, つば 1433790/2 (brim), 柄 1508300, きつい 1003450/4; glosses 中折れ, 汗取り. Readings: 柄 がら, 地 じ (紺の地), 一本 いっぽん, 大きさ, 郵便局 (merged), prices and sizes merged.
 - validate warnings kept: お待ち, 父様 (お父様 splits), 汗取り (gloss), M／LL.
 - Sources: authored (Tatoeba's 色違いはありませんか (145955) is the note's example; the woman's line adds a pattern and a colour, so it is authored).
+
+## Claude review (2026-12-27)
+
+Read in full; the 麦わら帽子 LL (¥6,600, navy ribbon, a message card) is now canon for days 200–203; 年配の方向け／父の日向け (g-muke), 紺色はありませんか／もう少し軽いのはありませんか (g-wa-arimasen-ka) natural. No changes. Set `review: ai-checked`.
