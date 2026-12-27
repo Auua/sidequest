@@ -1,0 +1,299 @@
+# Day 225, 昼 at the office (Monday 12 July 2027; all profiles; story ruling 2; C). Rain since the morning (ruling 1).
+#   In the lunch break 鈴木さん and 藤井さん bring the player a sheet: 鈴木さん has made a study plan for 藤井さん.
+#   藤井さん had meant to sit the same exam next year (canon 208: 「今度は、僕が教える番」, she borrowed his word cards),
+#   but after his pass she couldn't wait: she sits the autumn exam, in October (controller ruling).
+#   - 鈴木さん studied about three months (April to the 19 June exam, canon 117/202); now to October is about the same.
+#   - The plan (document): 平日 少なくとも一日三十分は (the morning train, as he did, canon 117); 週末 一時間; July the
+#     textbook (a chapter a week); from August past papers (過去問), half a paper each weekend (a whole one takes a good
+#     two hours); word cards every morning. As the exam comes closer, more past papers; the last two weeks only the
+#     questions she got wrong (his own way, canon 186).
+#   - The slip: the player offers to take the sheet and redo it herself (鈴木さん: is my plan no good?) → c_plan_again.
+#   - 藤井さん: 鈴木先生の計画にしたがって (he goes red at 先生). The plan taped beside 藤井さん's PC, as his was in June.
+#   - The exam is named only as 試験／同じ試験 (canon 117 calls it the cloud exam; no 基本情報 here).
+# Canon before today: 117 (his goal, thirty minutes on the morning train), 186 (the sixteen-day plan made with the
+#   player, stuck beside his PC), 202 (八十四点; the plan in front of his desk), 208 (藤井さん wants to sit the same exam
+#   next year; borrows his word cards; 今度は、僕が教える番).
+# Flow: open → suzuki_ask → fujii_autumn → c_react (both fine) → suzuki_shy → fujii_dono (g-dono-kurai) →
+#   suzuki_months → plan (document; g-ryou-wa) → suzuki_min (g-ryou-wa) → fujii_worry (g-dono-kurai) → suzuki_kakomon
+#   (g-ryou-wa) → c_plan (choice; etiquette: taking the plan over → suzuki_slip → c_plan_again) → suzuki_shitagatte
+#   (g-ni-shitagatte) → fujii_shitagatte (g-ni-shitagatte) → n_red → c_end (both fine) → fujii_close → close → done.
+# Grammar (day 225 targets; every profile, nodes with no variants):
+#   g-ryou-wa: plan (少なくとも一日三十分は), suzuki_min (毎日、三十分は、テキストを開いてください), suzuki_kakomon
+#     (二時間はかかります). New vs day137 (二キロはやせよう, 一万歩は, 三十分は待った, 三日は, 三時間は): a study minimum
+#     set for someone else, and the length of a past paper.
+#   g-ni-shitagatte: suzuki_shitagatte (試験が近づくにしたがって、過去問を増やしていきます — the 〜につれて use),
+#     fujii_shitagatte (鈴木先生の計画にしたがって — the "following" use). New vs day134 (年をとるにしたがって,
+#     先生の指示にしたがって).
+#   g-dono-kurai: fujii_dono (合格するまで、どのくらい勉強したんですか), fujii_worry (一回分は、どのくらいかかるんですか).
+#     New vs day62/day28 (walking time, being away, travel time): study time.
+# Speech: 鈴木さん and 藤井さん polite; the player polite to both (as in day 186), no first person except 私 in
+#   options, no gendered endings: no variants.
+# Etiquette point (hedged): when a junior colleague is teaching someone, a senior who takes the job over can take away
+#   their chance and their confidence; many people give their comments and leave it in the junior's hands.
+# validate warnings kept: 待てる (potential of 待つ), 三か月 / 一章 (merged counts, not taught), 過去問 (glossed).
+# Reads: none. Flags set: none.
+id: day225-suzuki-teach
+title: 昼・鈴木先生の計画
+review: unreviewed
+start: open
+readings:
+  三か月: さんかげつ
+  一回分: いっかいぶん
+  過去問: かこもん
+  平日: へいじつ
+  二週間: にしゅうかん
+  一章: いっしょう
+  鈴木先生: すずきせんせい
+senses:
+  番: { id: 2022640, sense: 2 }          # 僕が教える番: "(one's) turn"
+  受ける: { id: 1329590, sense: 5 }       # 試験を受ける: "to take (a test)"
+  一回分: { gloss: "one sitting's worth (of a past paper)" }
+  過去問: { gloss: "past exam papers (questions from earlier sittings)" }
+nodes:
+  open:
+    type: line
+    text: 月曜日の昼休み。外は、朝から雨だ。お弁当を食べ終わると、鈴木さんと藤井さんが、一枚の紙を持って、私の席に来た。
+    source: authored
+    hints:
+      ja: 月曜日のお昼です。雨が降っています。鈴木さんと藤井さんが、紙を持って来ました。
+      note: 「昼休み」＝お昼ごはんを食べる休み時間。「食べ終わる」＝全部食べて、食事が終わる。
+      en: Monday lunch break. It's been raining since the morning. Just as I finish my bento, Suzuki-san and Fujii-san come over to my desk with a sheet of paper.
+    teach: { words: [昼休み, 弁当] }
+    next: suzuki_ask
+
+  suzuki_ask:
+    type: line
+    speaker: suzuki
+    text: '{player}さん、少しいいですか。藤井さんの勉強の計画を作ってみたので、見てもらえませんか。'
+    source: authored
+    hints:
+      ja: 鈴木さんは、藤井さんのために、勉強の予定を作りました。それを見てほしいです。
+      note: 「計画」＝これから何を、いつ、どうするか、前に決めたもの。「〜てもらえませんか」＝ていねいなお願い。
+      en: Have you got a minute? I've made a study plan for Fujii-san. Could you take a look at it?
+    teach: { words: [計画] }
+    next: fujii_autumn
+
+  fujii_autumn:
+    type: line
+    speaker: fujii
+    text: 私、来年受けるつもりだったんですけど、鈴木さんの合格を見ていたら、待てなくなってしまって。秋の試験を受けることにしました。十月です。
+    source: authored
+    hints:
+      ja: 藤井さんは、来年ではなく、今年の十月に、鈴木さんと同じ試験を受けます。
+      note: 「受ける」＝ここでは、試験をする（試験に出る）。「〜ことにしました」＝自分で決めました。
+      en: I was going to sit it next year, but watching Suzuki-san pass, I couldn't wait any longer. I've decided to take the autumn exam. It's in October.
+    teach: { words: [受ける, 合格, 秋] }
+    next: c_react
+
+  # Both fine (not tracked).
+  c_react:
+    type: choice
+    text: 藤井さんは、少し緊張した顔で、紙を両手で持っている。
+    source: authored
+    hints:
+      ja: 藤井さんに、一言かけましょう。どちらでも大丈夫です。
+      note: 「緊張」＝心配や不安で、体や気持ちがかたくなること。
+      en: Fujii-san is holding the sheet in both hands, looking a little nervous.
+    teach: { words: [緊張] }
+    options:
+      - { text: 十月ですか。いいですね、応援します。, en: "October? Good for you. I'm rooting for you.", next: suzuki_shy }
+      - { text: 鈴木さんが先生なら、心強いですね。, en: "With Suzuki-san as your teacher, you're in good hands.", next: suzuki_shy }
+
+  suzuki_shy:
+    type: line
+    speaker: suzuki
+    text: 先生なんて……。でも、今度は、僕が教える番です。{player}さんと作った計画に、僕も助けてもらいましたから。
+    source: authored
+    hints:
+      ja: 鈴木さんは、前に、{player}さんと計画を作って、それで合格しました。今度は、自分が藤井さんに教えます。
+      note: 「番」＝順番に何かをする時の、その人のとき。「〜てもらいました」＝人にしてもらった。
+      en: Me, a teacher... But it's my turn to teach now. The plan we made together helped me too.
+    teach: { words: [番, 助ける] }
+    next: fujii_dono
+
+  fujii_dono:
+    type: line
+    speaker: fujii
+    text: 鈴木さんは、合格するまで、どのくらい勉強したんですか。
+    source: authored
+    hints:
+      ja: 藤井さんは、鈴木さんが、全部で何か月ぐらい勉強したか、知りたいです。
+      note: 「どのくらい」＝時間の長さや、量を聞く言葉（どのぐらい、とも言う）。
+      en: How long did you study before you passed, Suzuki-san?
+    teach: { grammar: [g-dono-kurai] }
+    next: suzuki_months
+
+  suzuki_months:
+    type: line
+    speaker: suzuki
+    text: 四月から始めて、三か月ぐらいです。今から十月までも、だいたい三か月なので、ちょうど同じですね。
+    source: authored
+    hints:
+      ja: 鈴木さんは、三か月ぐらい勉強しました。今から試験までも、同じぐらいの時間があります。
+      note: 「〜ぐらい」＝だいたい〜。「だいたい」＝ほとんど、およそ。「ちょうど」＝ぴったり。
+      en: About three months, starting in April. And from now to October is roughly three months too, so it's just the same.
+    teach: { words: [だいたい, ちょうど] }
+    next: plan
+
+  plan:
+    type: line
+    style: document
+    text: 【藤井さん　試験までの計画】・試験：十月（秋）・平日：少なくとも一日三十分は（朝の電車で）・週末：一時間・七月：テキスト（一週間に一章）・八月から：過去問（週末に半分ずつ）・単語カード：毎朝
+    source: authored
+    hints:
+      ja: 平日は、毎日三十分より少なくしない。週末は一時間。八月からは、前の試験の問題をします。
+      note: 「三十分は」＝少なくとも三十分（それより少なくしない）。「平日」＝月曜日から金曜日。「過去問」＝前の試験に出た問題。「〜ずつ」＝同じ量を、何回かに分けて。
+      en: "[Fujii-san: plan up to the exam] Exam: October (autumn) / Weekdays: at least thirty minutes a day (on the morning train) / Weekends: one hour / July: the textbook (one chapter a week) / From August: past papers (half at a time, at weekends) / Word cards: every morning"
+    teach: { words: [平日, 過去問, 少なくとも], grammar: [g-ryou-wa] }
+    next: suzuki_min
+
+  suzuki_min:
+    type: line
+    speaker: suzuki
+    text: 仕事のあとは疲れるので、長くなくていいんです。でも、毎日、三十分は、テキストを開いてください。一日休むと、次の日も開きたくなくなりますから。
+    source: authored
+    hints:
+      ja: 長く勉強しなくてもいいです。でも、毎日、少なくとも三十分は、勉強してください。
+      note: 「三十分は」＝最低三十分（もっと長くてもいい）。「〜たくなくなる」＝したい気持ちが、なくなる。
+      en: You're tired after work, so it doesn't have to be long. But open the textbook for at least thirty minutes every day. Skip one day, and you won't want to open it the next day either.
+    teach: { words: [疲れる, 開く], grammar: [g-ryou-wa] }
+    next: fujii_worry
+
+  fujii_worry:
+    type: line
+    speaker: fujii
+    text: 三十分なら、できそうです。でも、過去問って、一回分は、どのくらいかかるんですか。
+    source: authored
+    hints:
+      ja: 藤井さんは、前の試験の問題を一回全部やると、何時間ぐらいかかるか、聞いています。
+      note: 「一回分」＝一回にする量。「どのくらいかかる」＝時間が、どれだけ必要か。
+      en: Thirty minutes I can probably manage. But a past paper — how long does one take?
+    teach: { words: [一回分], grammar: [g-dono-kurai] }
+    next: suzuki_kakomon
+
+  suzuki_kakomon:
+    type: line
+    speaker: suzuki
+    text: 全部やると、二時間はかかります。だから、八月からは、週末に半分ずつやりましょう。
+    source: authored
+    hints:
+      ja: 一回分を全部やると、少なくとも二時間かかります。だから、週末に、半分にしてやります。
+      note: 「二時間は」＝少なくとも二時間。「半分ずつ」＝一回に半分、二回で全部。
+      en: The whole thing takes a good two hours. So from August, let's do half at a time at the weekends.
+    teach: { words: [半分], grammar: [g-ryou-wa] }
+    next: c_plan
+
+  # Options 1 and 2 fine (not tracked); option 3 (taking the plan over) is the slip → suzuki_slip.
+  c_plan:
+    type: choice
+    text: 鈴木さんが、どうですか、という顔で、こちらを見ている。
+    source: authored
+    hints:
+      ja: 鈴木さんの計画について、何か言いましょう。
+      note: 「〜という顔」＝そう言いたそうな顔。
+      en: Suzuki-san is looking at me with a "well, what do you think?" sort of face.
+    options:
+      - { text: 半分ずつなら、週末の一時間に、ちょうど入りますね。, en: "Half at a time fits nicely into the weekend hour.", next: suzuki_shitagatte }
+      - { text: 平日は短く、週末は長く。続けやすい計画ですね。, en: "Short on weekdays, longer at weekends. It's a plan you can keep up.", next: suzuki_shitagatte }
+      - text: ちょっと貸してください。私が、もっといい計画に作り直しますね。
+        en: "Let me have that a moment. I'll redo it into a better plan."
+        next: suzuki_slip
+        etiquette:
+          ja: 後輩がだれかに教えている時、先輩が代わりにやってしまうと、後輩の自信や、せっかくの機会を、取ってしまうことがあります。意見を言うだけにして、任せる人が多いです。
+          en: When a junior colleague is teaching someone, a senior who takes the job over can take away their chance and their confidence. Many people just give their comments and leave it in the junior's hands.
+
+  suzuki_slip:
+    type: line
+    speaker: suzuki
+    text: あ……はい。やっぱり、僕の計画じゃ、だめでしょうか。
+    source: authored
+    hints:
+      ja: 鈴木さんは、自分の計画がよくないと言われたと思って、がっかりしています。
+      note: 「やっぱり」＝思ったとおり。「〜じゃ、だめ」＝〜では、よくない。
+      en: Oh... right. So my plan's no good after all?
+    next: c_plan_again
+
+  c_plan_again:
+    type: choice
+    text: 鈴木さんは、紙を持ったまま、下を向いてしまった。藤井さんも、困った顔をしている。
+    source: authored
+    hints:
+      ja: 鈴木さんに、謝りましょう。そして、計画のいいところを言いましょう。
+      note: 「〜たまま」＝その時の様子が、変わらないで続く。「下を向く」＝顔を下に向ける。
+      en: Suzuki-san is looking down, still holding the sheet. Fujii-san looks uncomfortable too.
+    options:
+      - { text: ごめんなさい、今のは忘れてください。半分ずつ、いいと思います。, en: "Sorry, forget I said that. Half at a time is a good idea.", next: suzuki_shitagatte }
+      - { text: ごめんなさい。このままで十分です。続けやすい計画ですね。, en: "Sorry. It's fine just as it is. It's a plan you can keep up.", next: suzuki_shitagatte }
+
+  suzuki_shitagatte:
+    type: line
+    speaker: suzuki
+    text: それから、試験が近づくにしたがって、過去問を増やしていきます。最後の二週間は、まちがえた問題だけです。……僕も、そうしましたから。
+    source: authored
+    hints:
+      ja: 試験の日が近くなると、だんだん、過去問をする量を多くします。最後は、まちがえた問題だけをします。
+      note: 「近づくにしたがって」＝近づくと、だんだん（〜につれて）。「増やす」＝数や量を多くする。
+      en: And as the exam gets closer, we'll do more and more past papers. The last two weeks are only the questions you got wrong... That's what I did, too.
+    teach: { words: [近づく, 増やす], grammar: [g-ni-shitagatte] }
+    next: fujii_shitagatte
+
+  fujii_shitagatte:
+    type: line
+    speaker: fujii
+    text: わかりました。鈴木先生の計画にしたがって、がんばります！
+    source: authored
+    hints:
+      ja: 藤井さんは、鈴木さんの計画のとおりに勉強すると言っています。少し冗談で、「先生」と呼んでいます。
+      note: 「〜にしたがって」＝ここでは、〜のとおりに。「鈴木先生」＝冗談で、鈴木さんを先生と呼んでいる。
+      en: Got it. I'll do my best, following Professor Suzuki's plan!
+    teach: { grammar: [g-ni-shitagatte] }
+    next: n_red
+
+  n_red:
+    type: line
+    text: 「先生は、やめてください」と言いながら、鈴木さんの顔が、少し赤くなった。
+    source: authored
+    hints:
+      ja: 「先生」と呼ばれて、鈴木さんは、はずかしそうです。
+      note: 「〜ながら」＝〜しながら、同時に。「赤くなる」＝ここでは、はずかしくて顔が赤くなる。
+      en: "\"Please don't call me that,\" says Suzuki-san, going a little red."
+    next: c_end
+
+  # Both fine (not tracked).
+  c_end:
+    type: choice
+    text: 藤井さんが、計画の紙を大事そうに見ている。
+    source: authored
+    hints:
+      ja: 最後に、藤井さんに一言かけましょう。どちらでも大丈夫です。
+      note: 「大事そうに」＝大切な物のように。
+      en: Fujii-san is looking at the plan as if it were something precious.
+    options:
+      - { text: わからない所があったら、私にも聞いてくださいね。, en: "If there's anything you don't understand, ask me too.", next: fujii_close }
+      - { text: その紙、パソコンの横に貼っておくと、いいですよ。, en: "Stick that sheet up next to your computer. It helps.", next: fujii_close }
+
+  fujii_close:
+    type: line
+    speaker: fujii
+    text: ありがとうございます。さっそく、今日の帰りの電車から始めます。鈴木さんの単語カードも、借りたままなので。
+    source: authored
+    hints:
+      ja: 藤井さんは、今日、家に帰る電車の中から、勉強を始めます。
+      note: 「さっそく」＝すぐに。「借りたまま」＝借りて、まだ返していない。
+      en: Thank you. I'll start straight away, on the train home today. I've still got Suzuki-san's word cards, too.
+    teach: { words: [さっそく, 借りる] }
+    next: close
+
+  close:
+    type: line
+    text: 鈴木さんは、計画の紙を、藤井さんのパソコンの横に、テープで貼った。六月、鈴木さんの机の前にあった計画と、同じように。窓の外では、まだ雨が降っている。
+    source: authored
+    hints:
+      ja: 計画の紙が、藤井さんの席に貼られました。六月の鈴木さんの計画と同じです。
+      note: 「貼る」＝紙などを、のりやテープでつける。「同じように」＝同じやり方で。
+      en: Suzuki-san tapes the plan up next to Fujii-san's computer, just like the plan in front of his own desk back in June. Outside the window, it's still raining.
+    teach: { words: [貼る] }
+    next: done
+
+  done:
+    type: end
