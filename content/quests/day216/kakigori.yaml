@@ -1,0 +1,423 @@
+# Day 216, 夕方 in 駅前の商店街 (Saturday 3 July 2027; away station-shops; all profiles; story ruling 7; C T).
+#   The 商店街's かき氷 stand opens for the summer today: in front of a 和菓子屋 (unnamed), a 「氷」 flag and a stand
+#   with a bench (縁台). Chosen menu: いちご・メロン・レモン 三百五十円, 宇治金時（抹茶と小豆）四百五十円, 大盛り ＋百円,
+#   練乳がけ ＋五十円. Every flavour can be ordered, with or without 大盛り／練乳.
+#   - The girl from this morning's 読み聞かせ (day216-library: she came by bus with her grandmother) is there with her
+#     grandmother; she recognises the reader (お姉さん／お兄さん). She always has いちご (g-ga-suki).
+#   - Typed: the order. Each flavour goes to its own short reply, then back together. Size and 練乳 are not tracked.
+#   - Walking off down the 商店街 eating it is the slip (the stand asks people to eat on the bench: it melts and drips).
+# Canon before today: 146 (the 商店街's layout; get off bikes inside), day216-library (this morning).
+# Flow: open → board (document) → girl_hi (variant) → granny_hi → c_hi (both fine) → girl_suki → granny_suki →
+#   granny_he → q_order (typed: いちご → r_ichigo; branches メロン → r_melon, レモン → r_lemon, 宇治金時 → r_uji) →
+#   n_shave → staff_hand → c_eat (choice; etiquette: 食べ歩き → staff_slip → c_eat_again) → eat → girl_kiin →
+#   granny_bye → close → done.
+# Grammar (bring-back targets, every profile, nodes with no variant):
+#   g-ga-suki: girl_suki (わたし、いちごが好き), granny_suki (この子、いちごが大好きで). New vs day9/147/177: a child's
+#     favourite flavour. (g-ga-suki is also taught in day216-library.)
+#   g-he-de-to (if natural): granny_he (この子と、バスで駅前へ出てきたので). Also in day216-library.
+#   Extra: g-futsuukei on girl_kiin (キーンってした？ わたしも！), as in day216-library.
+# Speech: 店の人 (an older man) friendly shop polite (いらっしゃい, 〜ですね); the grandmother polite, warm; the girl plain;
+#   the player polite to adults, gentle plain to the girl (no first person, gender-neutral).
+# Etiquette point (hedged): some shopping streets and stands ask people not to eat while walking (食べ歩き), above all
+#   with things that drip; people usually eat at the bench the stand provides.
+# validate warnings kept: 三百五十円／五十円 and 一回目 (merged, not taught), せる (お待たせ; not taught).
+# Reads: none. Flags set: none.
+id: day216-kakigori
+title: 夕方・商店街のかき氷
+review: ai-checked
+start: open
+readings:
+  土曜日: どようび
+  五時: ごじ
+  商店街: しょうてんがい
+  和菓子屋: わがしや
+  宇治金時: うじきんとき
+  抹茶: まっちゃ
+  小豆: あずき
+  練乳: れんにゅう
+  大盛り: おおもり
+  縁台: えんだい
+  三百五十円: さんびゃくごじゅうえん
+  四百五十円: よんひゃくごじゅうえん
+  百円: ひゃくえん
+  五十円: ごじゅうえん
+  今朝: けさ
+  食べ歩き: たべあるき
+  一口: ひとくち
+  一回目: いっかいめ
+senses:
+  宇治金時: { gloss: "shaved ice with green-tea syrup and sweet red beans" }
+  縁台: 1177640
+  ばかり: { id: 1010240, sense: 1 }    # 犬の話ばかり: "nothing but"
+  一口: { id: 1162370, sense: 1 }
+  とける: { id: 1546070, sense: 1 }    # 氷がとける: "to melt"
+  練乳: 1559180
+  大盛り: 1414280
+  キーン: { id: 2856962, sense: 2 }    # brain freeze
+  おそろい: { id: 2084310, sense: 2 }  # "matching"
+  炊く: { id: 1596830, sense: 2 }      # 小豆を炊く: "to simmer"
+  響く: { id: 1238610, sense: 2 }
+  食べ歩き: { id: 1839570, sense: 2 }  # "eating while walking"
+nodes:
+  open:
+    type: line
+    text: 土曜日、夕方五時。駅前の商店街の和菓子屋の前に、「氷」と書いた旗が出ている。今日から、夏のかき氷が始まったらしい。
+    source: authored
+    hints:
+      ja: 商店街のお菓子屋さんの前に、「氷」の旗があります。今日から、かき氷を売っています。
+      note: 「旗」＝布に字や絵をかいて、棒につけたもの。「かき氷」＝細かくけずった氷に、シロップをかけたもの。「〜らしい」＝〜のようだ。
+      en: Saturday, five in the evening. In front of the Japanese sweet shop in the shopping street there's a flag reading "Ice". It seems summer shaved ice started today.
+    teach: { words: [和菓子屋, 旗, かき氷] }
+    next: board
+
+  board:
+    type: line
+    style: document
+    text: 【かき氷　今日から】いちご・メロン・レモン　各三百五十円／宇治金時（抹茶と小豆）　四百五十円／大盛り　＋百円／練乳がけ　＋五十円
+    source: authored
+    hints:
+      ja: かき氷の店の、品物と値段です。四つの味があります。大きいサイズや、練乳をかけることもできます。
+      note: 「各」＝一つ一つ、どれも。「大盛り」＝ふつうより多い量。「練乳」＝甘くて、どろっとした牛乳。
+      en: "[Shaved ice — from today] Strawberry, melon, lemon: ¥350 each / Uji kintoki (matcha and red beans): ¥450 / Large: +¥100 / Condensed milk: +¥50"
+    teach: { words: [大盛り, 練乳] }
+    next: girl_hi
+
+  girl_hi:
+    type: line
+    speaker: 女の子
+    text: あ！ ねこの本のお姉さんだ！
+    source: authored
+    hints:
+      ja: 今朝、図書館にいた女の子です。あなたを覚えていました。
+      note: 「〜だ！」＝気がついた時の、普通形の言い方。
+      en: Oh! It's the lady from the cat book!
+    variants:
+      - when: { player: male }
+        text: あ！ ねこの本のお兄さんだ！
+        hints:
+          ja: 今朝、図書館にいた女の子です。あなたを覚えていました。
+          note: 「〜だ！」＝気がついた時の、普通形の言い方。
+          en: Oh! It's the man from the cat book!
+    next: granny_hi
+
+  granny_hi:
+    type: line
+    speaker: 女の子のおばあさん
+    text: まあ、今朝は、ありがとうございました。この子、帰ってからも、ずっと犬のおじいさんの話ばかりで。
+    source: authored
+    hints:
+      ja: 女の子のおばあさんが、今朝のお礼を言っています。女の子は、家でも絵本の話をしていました。
+      note: 「今朝」＝今日の朝。「〜ばかり」＝そればっかり、ほかはない。
+      en: Oh, thank you for this morning. Ever since we got home, she's talked about nothing but the old dog.
+    teach: { words: [今朝, ばかり] }
+    next: c_hi
+
+  # Both fine (not tracked).
+  c_hi:
+    type: choice
+    text: 女の子は、もう、かき氷の旗を見上げている。
+    source: authored
+    hints:
+      ja: おばあさんに、返事をしましょう。どちらでも大丈夫です。
+      note: 「見上げる」＝上のほうを見る。
+      en: The girl is already gazing up at the shaved-ice flag.
+    options:
+      - { text: こちらこそ、ありがとうございました。聞いてもらえて、うれしかったです。, en: "Thank you too. I was glad they listened.", next: girl_suki }
+      - { text: よかったです。今日は、かき氷ですか。, en: "I'm glad. Shaved ice today, is it?", next: girl_suki }
+
+  girl_suki:
+    type: line
+    speaker: 女の子
+    text: うん！ わたし、いちごが好き。いつも、いちご。
+    source: authored
+    hints:
+      ja: 女の子は、いちごのかき氷が好きです。いつも、いちごを食べます。
+      note: 「〜が好き」＝好きなものには「が」を使います。
+      en: Yeah! I like strawberry. I always have strawberry.
+    teach: { words: [いちご, いつも], grammar: [g-ga-suki] }
+    next: granny_suki
+
+  granny_suki:
+    type: line
+    speaker: 女の子のおばあさん
+    text: この子、いちごが大好きで、毎年、一回目はいちごなんです。私は、昔から宇治金時。
+    source: authored
+    hints:
+      ja: 女の子は、いちごがとても好きです。おばあさんは、抹茶と小豆のかき氷が好きです。
+      note: 「大好き」＝とても好き。「昔から」＝ずっと前から。
+      en: She loves strawberry; every year her first one is strawberry. Me, it's always been uji kintoki.
+    teach: { words: [大好き, 昔], grammar: [g-ga-suki] }
+    next: granny_he
+
+  granny_he:
+    type: line
+    speaker: 女の子のおばあさん
+    text: 午後も暑かったので、この子と、バスで駅前へ出てきたんですよ。旗が出ていたら、もう通り過ぎられなくて。
+    source: authored
+    hints:
+      ja: おばあさんは、女の子と一緒に、バスに乗って、駅の前まで来ました。かき氷の旗を見て、止まりました。
+      note: 「〜と」＝一緒の人。「〜で」＝乗り物。「〜へ」＝行く所。「通り過ぎる」＝止まらないで、前を行ってしまう。
+      en: It was so hot this afternoon too, so she and I came out to the station by bus. Once we saw the flag, there was no walking past.
+    teach: { words: [駅前, 通り過ぎる], grammar: [g-he-de-to] }
+    next: q_order
+
+  # Typed: the order. Every flavour is right (the board): いちご → accept; メロン, レモン, 宇治金時 (抹茶) → branches. Each
+  # takes 味, 大盛り, 練乳がけ and the usual order endings. A bare はい or a price is a miss.
+  q_order:
+    type: input
+    speaker: 店の人
+    text: いらっしゃい。お次の方、何にしましょう。
+    source: authored
+    hints:
+      ja: 看板から、好きな味を選んで、注文しましょう。たとえば「いちごをください」「メロンの大盛りでお願いします」。
+      note: 「お次の方」＝次のお客さん。「何にしましょう」＝何を注文しますか（店の人の、親しみのある言い方）。
+      en: "Welcome. Next, please — what'll it be? (Order a flavour from the board.)"
+    accept:
+      - いちご
+      - いちご味
+      - いちごの大盛り
+      - いちごの練乳がけ
+      - いちごの大盛りの練乳がけ
+      - いちご練乳がけ
+      - いちご大盛り
+      - いちごの普通
+      - prefix: [いちご, いちご味, いちごの大盛り, いちごの練乳がけ, いちごの大盛りの練乳がけ, いちご練乳がけ, いちご大盛り, いちごの普通]
+        core: [をください, を一つください, を一つ, をお願いします, を一つお願いします, でお願いします, で, にします, がいいです, ください, 一つ, 一つください, お願いします]
+      - いちごを大盛りで
+      - いちごを練乳がけで
+      - いちご、大盛りで
+      - いちご、練乳がけで
+      - いちごを大盛りの練乳がけで
+      - いちごに練乳をかけて
+      - prefix: [いちごを大盛りで, いちごを練乳がけで, いちご、大盛りで, いちご、練乳がけで, いちごを大盛りの練乳がけで, いちごに練乳をかけて]
+        core: [お願いします, ください]
+    branches:
+      - accept:
+          - メロン
+          - メロン味
+          - メロンの大盛り
+          - メロンの練乳がけ
+          - メロンの大盛りの練乳がけ
+          - メロン練乳がけ
+          - メロン大盛り
+          - メロンの普通
+          - prefix: [メロン, メロン味, メロンの大盛り, メロンの練乳がけ, メロンの大盛りの練乳がけ, メロン練乳がけ, メロン大盛り, メロンの普通]
+            core: [をください, を一つください, を一つ, をお願いします, を一つお願いします, でお願いします, で, にします, がいいです, ください, 一つ, 一つください, お願いします]
+          - メロンを大盛りで
+          - メロンを練乳がけで
+          - メロン、大盛りで
+          - メロン、練乳がけで
+          - メロンを大盛りの練乳がけで
+          - メロンに練乳をかけて
+          - prefix: [メロンを大盛りで, メロンを練乳がけで, メロン、大盛りで, メロン、練乳がけで, メロンを大盛りの練乳がけで, メロンに練乳をかけて]
+            core: [お願いします, ください]
+        next: r_melon
+      - accept:
+          - レモン
+          - レモン味
+          - レモンの大盛り
+          - レモンの練乳がけ
+          - レモンの大盛りの練乳がけ
+          - レモン練乳がけ
+          - レモン大盛り
+          - レモンの普通
+          - prefix: [レモン, レモン味, レモンの大盛り, レモンの練乳がけ, レモンの大盛りの練乳がけ, レモン練乳がけ, レモン大盛り, レモンの普通]
+            core: [をください, を一つください, を一つ, をお願いします, を一つお願いします, でお願いします, で, にします, がいいです, ください, 一つ, 一つください, お願いします]
+          - レモンを大盛りで
+          - レモンを練乳がけで
+          - レモン、大盛りで
+          - レモン、練乳がけで
+          - レモンを大盛りの練乳がけで
+          - レモンに練乳をかけて
+          - prefix: [レモンを大盛りで, レモンを練乳がけで, レモン、大盛りで, レモン、練乳がけで, レモンを大盛りの練乳がけで, レモンに練乳をかけて]
+            core: [お願いします, ください]
+        next: r_lemon
+      - accept:
+          - 宇治金時
+          - 抹茶
+          - 宇治金時の大盛り
+          - 宇治金時の練乳がけ
+          - 宇治金時の大盛りの練乳がけ
+          - 宇治金時大盛り
+          - 抹茶の大盛り
+          - 抹茶の練乳がけ
+          - 抹茶小豆
+          - 抹茶と小豆
+          - 宇治金時の普通
+          - prefix: [宇治金時, 抹茶, 宇治金時の大盛り, 宇治金時の練乳がけ, 宇治金時の大盛りの練乳がけ, 宇治金時大盛り, 抹茶の大盛り, 抹茶の練乳がけ, 抹茶小豆, 抹茶と小豆, 宇治金時の普通]
+            core: [をください, を一つください, を一つ, をお願いします, を一つお願いします, でお願いします, で, にします, がいいです, ください, 一つ, 一つください, お願いします]
+          - 宇治金時を大盛りで
+          - 宇治金時を練乳がけで
+          - 宇治金時、大盛りで
+          - 宇治金時、練乳がけで
+          - 宇治金時に練乳をかけて
+          - 抹茶を大盛りで
+          - 抹茶を練乳がけで
+          - 抹茶、大盛りで
+          - prefix: [宇治金時を大盛りで, 宇治金時を練乳がけで, 宇治金時、大盛りで, 宇治金時、練乳がけで, 宇治金時に練乳をかけて, 抹茶を大盛りで, 抹茶を練乳がけで, 抹茶、大盛りで]
+            core: [お願いします, ください]
+        next: r_uji
+    next: r_ichigo
+
+  r_ichigo:
+    type: line
+    speaker: 店の人
+    text: いちごですね。お嬢ちゃんと、おそろいだ。
+    source: authored
+    hints:
+      ja: いちごの注文です。女の子と同じ味です。
+      note: 「おそろい」＝ほかの人と同じもの。「お嬢ちゃん」＝小さい女の子を呼ぶ言い方。
+      en: Strawberry it is. Same as the little lady.
+    teach: { words: [おそろい] }
+    next: n_shave
+
+  r_melon:
+    type: line
+    speaker: 店の人
+    text: メロンですね。緑のシロップ、今年は少し濃いめにしてるんですよ。
+    source: authored
+    hints:
+      ja: メロンの注文です。今年のメロンのシロップは、色と味が少し強いです。
+      note: 「濃いめ」＝いつもより、少し濃い。「シロップ」＝甘い、どろっとした液。
+      en: Melon, right. We've made the green syrup a bit stronger this year.
+    teach: { words: [シロップ, 濃いめ] }
+    next: n_shave
+
+  r_lemon:
+    type: line
+    speaker: 店の人
+    text: レモンですね。さっぱりして、暑い日には、いちばんですよ。
+    source: authored
+    hints:
+      ja: レモンの注文です。すっきりした味で、暑い日にぴったりです。
+      note: 「さっぱり」＝味が軽くて、気持ちがいい。「いちばん」＝最もよい。
+      en: Lemon, then. It's refreshing — the best thing on a hot day.
+    teach: { words: [さっぱり] }
+    next: n_shave
+
+  r_uji:
+    type: line
+    speaker: 店の人
+    text: 宇治金時ですね。小豆は、うちで炊いたものです。
+    source: authored
+    hints:
+      ja: 抹茶と小豆のかき氷の注文です。小豆は、この店で作りました。
+      note: 「小豆」＝赤くて小さい豆。あんこにする。「炊く」＝ここでは、豆を水に入れて、やわらかくなるまで煮る。
+      en: Uji kintoki, right. We cook the red beans here ourselves.
+    teach: { words: [小豆, 炊く] }
+    next: n_shave
+
+  n_shave:
+    type: line
+    text: お金を払うと、店の人が、大きな氷を機械にのせた。シャリシャリと、白い山ができていく。
+    source: authored
+    hints:
+      ja: お金を払いました。店の人が、氷を機械で細かくして、カップに入れています。
+      note: 「機械」＝電気などで動く道具。「シャリシャリ」＝氷をけずる時の音。「山」＝ここでは、高く積もった氷。
+      en: When I pay, the man sets a big block of ice on the machine. With a crisp shh-shh, a white mountain grows.
+    teach: { words: [払う, 機械] }
+    next: staff_hand
+
+  staff_hand:
+    type: line
+    speaker: 店の人
+    text: はい、お待たせしました。とけやすいので、よかったら、そこの縁台で召し上がってください。
+    source: authored
+    hints:
+      ja: かき氷ができました。すぐとけるので、店の前の長いいすに座って食べてください、と言っています。
+      note: 「とける」＝氷が水になる。「縁台」＝外に置く、長い木のいす。「召し上がる」＝「食べる」の尊敬語。
+      en: There you go, sorry for the wait. It melts fast, so feel free to eat it on the bench there.
+    teach: { words: [とける, 縁台, 召し上がる] }
+    next: c_eat
+
+  # Options 1 and 2 fine; option 3 is the slip (walking off eating) → staff_slip → c_eat_again.
+  c_eat:
+    type: choice
+    text: カップの上で、赤や緑のシロップが、もう少しずつとけ始めている。
+    source: authored
+    hints:
+      ja: かき氷を、どこで食べますか。
+      note: 「とけ始める」＝とけることが始まる。
+      en: On top of the cup, the syrup is already starting to melt.
+    options:
+      - { text: （縁台の、女の子とおばあさんの隣に座る）, en: (Sit on the bench next to the girl and her grandmother), next: eat }
+      - { text: （縁台の端に座って、ゆっくり食べる）, en: (Sit at the end of the bench and eat slowly), next: eat }
+      - text: （食べながら、商店街のお店を見て歩く）
+        en: (Stroll along looking at the shops as I eat)
+        next: staff_slip
+        etiquette:
+          ja: 商店街や店によっては、とけて垂れる物などの「食べ歩き」を、遠慮してもらっている所があります。ふつうは、店が用意したいすで食べます。
+          en: Some shopping streets and stands ask people not to eat while walking, especially things that drip. People usually eat at the seats the stand provides.
+
+  staff_slip:
+    type: line
+    speaker: 店の人
+    text: あ、お客さん、すみません。商店街の中は、食べ歩き、ご遠慮いただいてるんです。垂れると、道がべたべたになっちゃって。
+    source: authored
+    hints:
+      ja: 店の人が、歩きながら食べないでください、と言っています。シロップが落ちると、道が汚れるからです。
+      note: 「食べ歩き」＝歩きながら食べること。「遠慮する」＝しないようにする。「垂れる」＝液が、下に落ちる。「べたべた」＝ねばねばして、くっつく様子。
+      en: Ah, sorry, sir or madam. We ask people not to eat while walking in the shopping street. When it drips, the ground gets all sticky.
+    teach: { words: [食べ歩き, 遠慮, 垂れる] }
+    next: c_eat_again
+
+  c_eat_again:
+    type: choice
+    text: 足元を見ると、もう、赤いしずくが一つ落ちていた。
+    source: authored
+    hints:
+      ja: 縁台に戻って、座って食べましょう。
+      note: 「足元」＝立っている足の、すぐ下。「しずく」＝水などの、小さい丸い粒。
+      en: Looking down, I see a red drop has already fallen.
+    options:
+      - { text: すみません。（縁台の、女の子とおばあさんの隣に座る）, en: "Sorry. (Sit on the bench next to the girl and her grandmother)", next: eat }
+      - { text: すみません。（縁台の端に座って、ゆっくり食べる）, en: "Sorry. (Sit at the end of the bench and eat slowly)", next: eat }
+
+  eat:
+    type: line
+    text: 一口食べると、冷たさが、頭の奥にキーンと響いた。
+    source: authored
+    hints:
+      ja: かき氷を食べたら、冷たくて、頭が痛くなりました。
+      note: 「一口」＝口に一回入れる量。「キーン」＝冷たい物を食べて、頭が急に痛くなる感じ。「響く」＝音や感じが、遠くまで伝わる。
+      en: At the first spoonful, the cold rings sharply deep in my head.
+    teach: { words: [一口, キーン, 響く] }
+    next: girl_kiin
+
+  girl_kiin:
+    type: line
+    speaker: 女の子
+    text: キーンってした？ わたしも！ いつも、するの。
+    source: authored
+    hints:
+      ja: 女の子も、冷たくて、頭が痛くなりました。いつもそうなるそうです。
+      note: 「した？」＝「しましたか」の普通形の質問。「〜の」＝話し言葉で、説明する時の言い方。
+      en: Did it go zing? Mine too! It always does.
+    teach: { grammar: [g-futsuukei] }
+    next: granny_bye
+
+  granny_bye:
+    type: line
+    speaker: 女の子のおばあさん
+    text: 暑い日が、まだまだ続きそうですね。また、図書館でお会いしましょう。
+    source: authored
+    hints:
+      ja: 暑い日は、もっと続くでしょう。また図書館で会いましょう、と言っています。
+      note: 「まだまだ」＝これからも長く。「続く」＝終わらないで、もっとある。
+      en: It looks like the hot days will keep on coming. Let's meet again at the library.
+    teach: { words: [まだまだ, 続く] }
+    next: close
+
+  close:
+    type: line
+    text: 夕方の商店街に、風鈴の音がした。カップの底のシロップまで、きれいに飲みほした。
+    source: authored
+    hints:
+      ja: 商店街で、風鈴が鳴っていました。かき氷を、最後まで全部食べました。
+      note: 「風鈴」＝夏に窓などにかける、小さな鐘。「底」＝いちばん下。「飲みほす」＝全部飲む。
+      en: A wind chime rings somewhere along the evening shopping street. I drink the syrup right down to the bottom of the cup.
+    teach: { words: [風鈴, 底] }
+    next: done
+
+  done:
+    type: end
