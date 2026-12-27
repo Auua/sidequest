@@ -1,0 +1,312 @@
+# Day 212, 夕方 六時半 at the town konbini (Tuesday 29 June 2027; all profiles; story ruling 3; C T). The first 真夏日
+#   (over 三十度; the night will hardly cool down). Too hot to cook: she buys a お弁当, a pack of 麦茶 tea bags (only two left
+#   at home; one goes in the jug before bed), the blue soda 棒アイス she often buys here in summer, and a box of 冷却シート
+#   (last night she woke again and again in the heat). At the till queue a sign: 「こちらで一列にお並びください」; when a
+#   second till opens and the man at the front hasn't noticed, going ahead of him is the slip. The regular clerk asks
+#   「お弁当は温めますか？」 (typed: そのままで／大丈夫です — she'll eat after a shower; branch お願いします → heated, fine
+#   too). The clerk: 冷却シート on the forehead before bed is nice. ¥1,230 (お弁当 498, 麦茶 248, アイス 86, 冷却シート 398);
+#   the receipt (not tracked). Outside the air is thick; she hurries home before the ice melts.
+# Canon before today: the regular clerk, 接客敬語 (days 1/50/122/142/152/181); 207 (the first 熱帯夜); 212 lunch (真夏日).
+# Flow: open (g-temo, g-yoku-amari) → plan → enter → clerk_hi (g-temo, g-yoku-amari) → n_shelf (g-mae-ni) → n_ice
+#   (g-yoku-amari) → n_sheet → queue → c_queue (choice; etiquette: going ahead of the man at the front → slip_queue →
+#   c_queue_again) → n_turn → warm (typed; branch お願いします → warm_yes) → no_warm | warm_yes → clerk_sheet (g-mae-ni) →
+#   total → c_receipt (both fine) → clerk_bye → close (g-mae-ni) → done.
+# Grammar (bring-back targets, every profile, no variants):
+#   g-temo: open (会社を出ても…夜になっても), clerk_hi (日が暮れても). New vs day17/20/23.
+#   g-mae-ni: n_shelf (寝る前に、ポットに一つ入れて), clerk_sheet (寝る前におでこに貼ると), close (アイスが溶ける前に).
+#   g-yoku-amari (also day212-fujii-lunch): open (あまり涼しくならない), clerk_hi (全然涼しくなりません), n_ice (夏になると
+#     よく買う).
+# Speech: the clerk 接客敬語 with light small talk; the player polite to the clerk; narration without 私 (no variants).
+# Etiquette point (hedged): where a shop has one queue for several tills, the next free till usually goes to the person
+#   at the front; if they haven't noticed, people tend to tell them rather than go ahead.
+# Typed: warm (そのままで／大丈夫です and the like → no_warm; お願いします and the like → warm_yes). Ambiguous いいです is in
+#   neither list.
+# validate warnings kept: 六時半／千二百三十円 (merged), 棒アイス／冷却シート (glossed), お待ち／お気 (お + stem),
+#   むわっとした (onomatopoeia).
+# Reads: none. Flags set: none.
+id: day212-konbini
+title: 夕方・真夏日のコンビニ
+review: unreviewed
+start: open
+readings:
+  六時半: ろくじはん
+  一列: いちれつ
+  一箱: ひとはこ
+  二つ: ふたつ
+  一つ: ひとつ
+  何度も: なんども
+  千二百三十円: せんにひゃくさんじゅうえん
+  冷却シート: れいきゃくしーと
+  棒アイス: ぼうあいす
+  麦茶: むぎちゃ
+  自動ドア: じどうどあ
+  入用: いりよう
+  晩ご飯: ばんごはん
+  味: あじ          # ソーダ味 (kuromoji: み)
+senses:
+  冷却シート: { gloss: "cooling gel sheet (for the forehead)" }
+  棒アイス: { gloss: "ice lolly, popsicle" }
+  暮れる: { id: 1514960, sense: 1 }   # "to get dark"
+  覚める: { id: 1206070, sense: 1 }   # "to wake up"
+  並ぶ: { id: 1508380, sense: 1 }     # "to line up"
+  溶ける: { id: 1546070, sense: 1 }   # "to melt"
+  味: { id: 1526960, sense: 1 }      # "flavour"
+  お返し: { id: 1002640, sense: 3 }   # "change (in a cash transaction)"
+  包む: { id: 1584060, sense: 2 }     # "to envelop"
+nodes:
+  open:
+    type: line
+    text: 夕方の六時半。会社を出ても、外はまだ暑い。今日は、夜になっても、あまり涼しくならないそうだ。
+    source: authored
+    hints:
+      ja: 会社から出ましたが、まだ暑いです。夜も、涼しくならないそうです。
+      note: 「〜ても」＝〜しても、あとのことは変わらない。「あまり〜ない」＝少ししか〜ない。「涼しい」＝少し冷たくて、気持ちがいい。
+      en: Half past six in the evening. Even out of the office, it's still hot. Apparently it won't cool down much tonight, even after dark.
+    teach: { words: [涼しい], grammar: [g-temo, g-yoku-amari] }
+    next: plan
+
+  plan:
+    type: line
+    text: 今日は、料理をする元気がない。コンビニで晩ご飯と、何か冷たいものを買って帰ろう。
+    source: authored
+    hints:
+      ja: 疲れたので、料理はしません。コンビニで、夜のご飯と冷たいものを買います。
+      note: 「元気がない」＝する力がない。「晩ご飯」＝夜のご飯。
+      en: I've got no energy to cook today. I'll pick up dinner and something cold at the konbini on the way home.
+    teach: { words: [元気, 晩ご飯] }
+    next: enter
+
+  enter:
+    type: line
+    text: 自動ドアが開くと、冷たい空気が、ふわっと顔に当たった。
+    source: authored
+    hints:
+      ja: お店のドアが開きました。中は冷房で、すずしいです。
+      note: 「自動ドア」＝自分で開くドア。「ふわっと」＝やわらかく、軽く。「当たる」＝ものが、体などにつく。
+      en: The automatic door opens, and cold air brushes softly against my face.
+    teach: { words: [自動ドア, 空気] }
+    next: clerk_hi
+
+  clerk_hi:
+    type: line
+    speaker: 店員
+    text: いらっしゃいませ。……今日は、日が暮れても、全然涼しくなりませんね。
+    source: authored
+    hints:
+      ja: いつもの店員さんです。夕方になっても、少しも涼しくならない、と言っています。
+      note: 「日が暮れる」＝太陽が沈んで、暗くなる。「〜ても」＝〜しても、変わらない。「全然〜ない」＝少しも〜ない。
+      en: Good evening. ...It's not getting any cooler at all today, even with the sun going down.
+    teach: { words: [暮れる], grammar: [g-temo, g-yoku-amari] }
+    next: n_shelf
+
+  n_shelf:
+    type: line
+    text: かごに、お弁当と、麦茶のパックを入れた。麦茶は、家に二つしか残っていない。寝る前に、ポットに一つ入れて、冷蔵庫で冷やしておこう。
+    source: authored
+    hints:
+      ja: お弁当と麦茶を買います。夜、寝るより先に、麦茶を作って、冷やしておきます。
+      note: 「〜前に」＝〜より先に（寝る前に）。「パック」＝ここでは、水に入れて麦茶を作る袋。「冷やす」＝冷たくする。
+      en: I put a bento and a pack of barley-tea bags in the basket. There are only two tea bags left at home. Before bed I'll put one in the jug and chill it in the fridge.
+    teach: { words: [残る, 冷やす], grammar: [g-mae-ni] }
+    next: n_ice
+
+  n_ice:
+    type: line
+    text: アイスのケースの前で、足が止まる。この店のソーダ味の棒アイスは、夏になると、よく買う。青くて、安くて、冷たい。
+    source: authored
+    hints:
+      ja: アイスの前で止まりました。夏は、このアイスを何回も買います。
+      note: 「よく買う」＝何回も買う。「足が止まる」＝歩くのをやめる。「〜味」＝〜のあじ。
+      en: In front of the ice-cream freezer, my feet stop. This shop's soda-flavoured ice lolly is one I often buy once summer comes. Blue, cheap and cold.
+    teach: { words: [味, 棒アイス], grammar: [g-yoku-amari] }
+    next: n_sheet
+
+  n_sheet:
+    type: line
+    text: それから、冷却シートも一箱。昨日の夜は、暑くて、何度も目が覚めた。
+    source: authored
+    hints:
+      ja: おでこに貼る、冷たいシートも買います。昨日は、暑くて、よく眠れませんでした。
+      note: 「冷却シート」＝おでこなどに貼って、冷やすシート。「目が覚める」＝眠っていたのが、起きる。「何度も」＝何回も。
+      en: And a box of cooling gel sheets. Last night it was so hot I kept waking up.
+    teach: { words: [冷却シート, 覚める] }
+    next: queue
+
+  queue:
+    type: line
+    text: レジには、三人並んでいる。床に、「こちらで一列にお並びください」と書いてある。
+    source: authored
+    hints:
+      ja: レジの前に、三人が待っています。一つの列で待つ、と床に書いてあります。
+      note: 「並ぶ」＝人が、順番に一つの線のように立つ。「一列」＝一つの列。
+      en: 'Three people are queuing at the till. On the floor it says: "Please wait here in a single line."'
+    teach: { words: [並ぶ, 一列] }
+    next: c_queue
+
+  # Options 1 and 2 fine; option 3 is the slip (its en is literal) → slip_queue → c_queue_again.
+  c_queue:
+    type: choice
+    text: となりのレジが開いた。「お次のお客様、どうぞ」。でも、いちばん前の男の人は、スマホを見ていて、気づいていない。
+    source: authored
+    hints:
+      ja: 新しいレジが開きました。前の人は、気がついていません。どうしますか。
+      note: 「お次のお客様」＝次の人。「気づく」＝わかる、気がつく。
+      en: 'The next till opens. "Next customer, please." But the man at the front is looking at his phone and hasn''t noticed.'
+    teach: { words: [気づく] }
+    options:
+      - { text: 前の人に、「あの、空きましたよ」と声をかける。, en: "Tell the man in front, \"Excuse me, it's free.\"", next: n_turn }
+      - { text: 前の人が気づくまで、少し待つ。, en: "Wait a moment until he notices.", next: n_turn }
+      - text: 前の人が気づいていないので、先にそのレジへ行く。
+        en: He hasn't noticed, so go to that till first.
+        next: slip_queue
+        etiquette:
+          ja: 一列に並んで、空いたレジに順番に行くお店では、空いたレジは、いちばん前の人の番です。前の人が気づいていない時は、ふつう、声をかけます。
+          en: Where there's one queue for several tills, the free till is the turn of the person at the front. If they haven't noticed, people usually tell them.
+
+  slip_queue:
+    type: line
+    speaker: 店員
+    text: あ、お客様、恐れ入ります。こちらのお客様が先にお並びでしたので……。
+    source: authored
+    hints:
+      ja: 店員さんは、前の人が先に待っていた、とていねいに言っています。
+      note: 「恐れ入ります」＝すみません（とてもていねい）。「お並びでした」＝並んでいました（ていねい）。
+      en: Ah, excuse me. This gentleman was in the queue first...
+    next: c_queue_again
+
+  c_queue_again:
+    type: choice
+    text: 男の人が、スマホから顔を上げた。
+    source: authored
+    hints:
+      ja: 前の人に謝って、順番を返しましょう。
+      note: 「顔を上げる」＝下を見ていた人が、前を見る。
+      en: The man looks up from his phone.
+    options:
+      - { text: すみません。どうぞ。, en: "Sorry. Go ahead.", next: n_turn }
+      - { text: 失礼しました。お先にどうぞ。, en: "I beg your pardon. After you.", next: n_turn }
+
+  n_turn:
+    type: line
+    text: 少しして、順番が来た。いつもの店員さんのレジだ。
+    source: authored
+    hints:
+      ja: 待っていると、自分の番になりました。
+      note: 「順番」＝決まった順に、一人ずつすること。
+      en: A little later, it's my turn. It's the regular clerk's till.
+    teach: { words: [順番] }
+    next: warm
+
+  # Target: no heating (she'll eat after a shower at home): そのままで／大丈夫です and the like. お願いします (heat it) is
+  # natural too and branches to warm_yes. いいです alone is ambiguous (yes or no) and in neither list; bare はい is in
+  # neither (it skips the reply the hint asks for).
+  warm:
+    type: input
+    speaker: 店員
+    text: お弁当は温めますか？
+    source: authored
+    hints:
+      ja: 家に帰って、シャワーを浴びてから食べたいです。温めなくていいと言いましょう。
+      note: 「温める」＝あたたかくする。いらない時は「大丈夫です」「そのままで」。温めてほしい時は「お願いします」。
+      en: Would you like your bento heated?
+    teach: { words: [温める] }
+    accept:
+      - prefix: ['', いいえ、, いえ、]
+        core: [大丈夫です, そのままで, そのままでいいです, そのままで大丈夫です, そのままでお願いします, 温めなくていいです, 温めなくて大丈夫です, 温めなくても大丈夫です, 結構です, 大丈夫です、そのままで, 大丈夫, そのままでいい, 温めなくていい, 温めないでください, 温めなくて結構です, そのままで結構です, 大丈夫、そのままで]
+      - prefix: ['', 家で温めるので、, あとで食べるので、, 家で食べるので、]
+        core: [大丈夫です, そのままで, そのままでいいです, そのままでお願いします, 結構です]
+      - prefix: ['', 今日は、]
+        core: [温めなくていいです, 大丈夫です]
+      - 家で温めます
+    next: no_warm
+    branches:
+      - accept:
+          - prefix: ['', はい、]
+            core: [お願いします, 温めてください, 温めてもらえますか, 温めていただけますか, お願いします、温めてください]
+        next: warm_yes
+
+  no_warm:
+    type: line
+    speaker: 店員
+    text: かしこまりました。では、そのままお入れしますね。
+    source: authored
+    hints:
+      ja: わかりました。温めないで、袋に入れます。
+      note: 「そのまま」＝何も変えないで。「お入れします」＝入れます（ていねい）。
+      en: Certainly. I'll put it in as it is, then.
+    next: clerk_sheet
+
+  warm_yes:
+    type: line
+    speaker: 店員
+    text: かしこまりました。少々お待ちください。……アイスは、溶けないように、別にしておきますね。
+    source: authored
+    hints:
+      ja: お弁当を温めます。アイスは、温かいお弁当と離しておきます。
+      note: 「少々」＝少し。「溶ける」＝氷などが、水になる。「別にする」＝いっしょにしない。
+      en: Certainly. Just a moment, please. ...I'll keep the ice lolly separate so it doesn't melt.
+    teach: { words: [溶ける] }
+    next: clerk_sheet
+
+  clerk_sheet:
+    type: line
+    speaker: 店員
+    text: 冷却シートですね。寝る前におでこに貼ると、気持ちいいですよ。実は、私も昨日使いました。
+    source: authored
+    hints:
+      ja: 寝るより先に、冷却シートをおでこに貼ると、気持ちがいいそうです。店員さんも、昨日使いました。
+      note: 「〜前に」＝〜より先に。「おでこ」＝顔の、目の上のところ。「貼る」＝紙などを、くっつける。
+      en: Cooling sheets, is it. They feel nice on your forehead before you go to sleep. Actually, I used one myself last night.
+    teach: { words: [おでこ, 貼る], grammar: [g-mae-ni] }
+    next: total
+
+  total:
+    type: line
+    speaker: 店員
+    text: 全部で、千二百三十円でございます。レシートは、ご入用ですか。
+    source: authored
+    hints:
+      ja: 全部で千二百三十円です。レシートがいるか、聞いています。
+      note: 「ご入用ですか」＝いりますか（ていねい）。「レシート」＝買ったものと、お金が書いてある紙。
+      en: That'll be 1,230 yen altogether. Would you like the receipt?
+    teach: { words: [全部, レシート] }
+    next: c_receipt
+
+  # Both fine (not tracked).
+  c_receipt:
+    type: choice
+    text: 千円札と、百円玉を三枚出した。
+    source: authored
+    hints:
+      ja: レシートがいるか、答えましょう。どちらを選んでもいいです。
+      note: 「お願いします」＝ほしいです。「大丈夫です」＝ここでは、いりません。
+      en: I hand over a thousand-yen note and three hundred-yen coins.
+    options:
+      - { text: お願いします。, en: "Yes, please.", next: clerk_bye }
+      - { text: 大丈夫です。, en: "No, thank you.", next: clerk_bye }
+
+  clerk_bye:
+    type: line
+    speaker: 店員
+    text: 七十円のお返しです。ありがとうございました。暑い日が続きますから、お気をつけて。
+    source: authored
+    hints:
+      ja: おつりは七十円です。暑い日が続くので、気をつけてください、と言っています。
+      note: 「お返し」＝ここでは、おつり。「続く」＝同じことが、終わらないで、ある。
+      en: Seventy yen change. Thank you very much. The hot days look set to continue, so take care.
+    teach: { words: [お返し, 続く] }
+    next: close
+
+  close:
+    type: line
+    text: 外に出ると、むわっとした空気に包まれた。アイスが溶ける前に、急いで帰ろう。
+    source: authored
+    hints:
+      ja: 外は、蒸し暑いです。アイスが水になるより先に、早く家に帰ります。
+      note: 「むわっと」＝暑くて、空気が重い様子。「包まれる」＝まわりを全部、おおわれる。「〜前に」＝〜より先に。
+      en: Stepping outside, I'm wrapped in thick, sticky air. I'll hurry home before the ice lolly melts.
+    teach: { words: [包む], grammar: [g-mae-ni] }
+    next: done
+
+  done:
+    type: end
