@@ -14,3 +14,7 @@ No Gemini in Build 30: the controller does the language review and records it wi
 - validate warnings kept (listed in the header): glossed merged words, merged times/dates, ①〜④, お待ち, せる, 本当は.
 - Sources: all authored.
 - Probe (real JMdict, f-m): part_ask 50 inputs — 右下の緑のボタンです, 緑のボタン(です), 保存(ボタン)(です), 保存のボタンです, 「保存」です, kana ほぞんです／みどりのボタンです, 〜を押してください／押していただけますか／押していただければ大丈夫です／押します／押せば大丈夫です, 最後は、／最後に、 in front, 右下にある緑のボタンです, 保存って／と書いてあるボタンです, fillers: all accepted; 取り消し(ボタン)です, オレンジのボタンです, 赤いボタンです, 手帳から入力です, 左／右上のボタンです, 閉じるボタンです, キャンセルです, わかりません, はい rejected. 0 unexpected.
+
+## Claude review (2026-12-27)
+
+Read in full. 井上さん business keigo (パートの者 for her own staff), 高橋さん Kansai with 僕, 藤井さん polite. 説明している最中に／練習の最中に／本番の最中に (g-saichuu), 席を外しているあいだ／待っているあいだに (g-aida-ni), だけど in narration (g-dakedo) natural; the player's report to a senior uses ただ、 as the note advises. The −1 sighting sets up day 207 and matches day 208 (the manual by the PC). No changes. Set `review: ai-checked`.

@@ -14,3 +14,7 @@ No Gemini in Build 30: the controller does the language review and records it wi
 - Pins: 再現 1292640/2, 瞬間 1341210/1, 引く 1169250/10 (subtract), 記録 1223440/1, 回す 1199350/5, 合う 1284430/2, ちゃんと 1007720/2, いよいよ 1587670/2; glossed 切り替え (switch-over), 数え直す, 本番, 枠, 予備日.
 - Sources: all authored.
 - Probe (real JMdict, f-m): q_time 53 inputs — 同じです／でした, 同じ時間です, 同時です／でした, 同じ秒です, 秒まで同じです, 二つとも〜, 一時五十二分十秒です and 1時52分10秒(です) (digits listed explicitly: the merged kanji time with seconds did not take digits), kana おなじです／どうじです／いちじごじゅうにふんじゅうびょうです, 違いません, 一秒も違いません, 同時に押しています／押されています, fillers: accepted; 一時五十二分(です)／1時52分です → branch t_sec; 違います, わかりません, 一時半です, 二時です, 高橋さんです, 十秒違います, マイナス一人です, 一人です, 一時五十分です, はい rejected. 0 unexpected.
+
+## Claude review (2026-12-27)
+
+Read in full; the same-second double cancellation is a clear, new bug; the fix (recount, not subtract) and the times (七時四十分 green, 七時 switch-over) agree with day 208. 〜とき (five nodes), 直しようがない／説明のしようがない, 焦っても始まりません natural; 部長 plain-warm. No changes. Set `review: ai-checked`.

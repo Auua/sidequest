@@ -12,3 +12,7 @@ No Gemini in Build 30: the controller does the language review and records it wi
 - Targets: g-toki n_child (子どものとき、暑くて眠れないときは), fujii_sendai (こんなに暑いときは、あまりなくて), fujii_tomorrow (目をつぶったときに), close (目が覚めたとき); review points g-you-ga-nai fujii_sendai (どうしようもない, the fixed form the note lists; 暑くて寝ようがない was judged less natural) and g-temo-hajimaranai n_worry (今さら心配しても始まらない).
 - Pins: 熱帯夜 1832420, 除湿 1711240, 温度計 1183520, 一晩中 1611360, 横になる 2179510, あおぐ 1609000/1, 浮かぶ 1497430/3, 当てる 1448860/3; glossed 保冷剤, 首ふり, 目が覚める, 本番, 切り替え.
 - Sources: all authored.
+
+## Claude review (2026-12-27)
+
+Read in full; 藤井さん's LINE polite; 暑いときは／目をつぶったときに (g-toki), どうしようもない (g-you-ga-nai), 心配しても始まらない natural. No changes. Set `review: ai-checked`.

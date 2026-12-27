@@ -12,3 +12,7 @@ No Gemini in Build 30: the controller does the language review and records it wi
 - Targets (all-profile, no variants): g-aida-ni sato_tomato (留守にしていたあいだ、…毎日), photo (中島さん's LINE: お留守のあいだに、トマトが一つ赤くなりました), sato_ume (知らないあいだに、悪くなっている); g-dakedo sato_dakedo (だけどね、親は…), sato_dakedo2 (ただの草の輪。だけど、…); g-saichuu sato_photo (お昼ご飯の最中に、写真が届いたの). New vs day91, day126, day128.
 - Pins: 茅の輪 2244590, くぐる 1609710/1, けがれ 1178990/1, はらう 2183000 (祓う), 張り切る 1427870, 留守 1552760/1, うつる 1158210/2 (catch an illness), いくつ 1219960/2 (how old), ひく 1169250/6; 夏越の祓 and 茅 glossed. 茅の輪くぐり is avoided in node text (kuromoji split くぐり badly); the text says 茅の輪をくぐって.
 - Sources: all authored.
+
+## Claude review (2026-12-27)
+
+Read in full; 佐藤さん warm (美和 plain, 中島さん's errand), だけどね (g-dakedo), 留守にしていたあいだ／知らないあいだに (g-aida-ni), お昼ご飯の最中に (g-saichuu) natural. Saturday 十時半 at the entrance agrees with the controller ruling; the jam 梅 to the freezer. No changes. Set `review: ai-checked`.
