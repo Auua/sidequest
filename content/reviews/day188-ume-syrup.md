@@ -14,3 +14,7 @@ No Gemini in Build 27: the controller does the language review and records it wi
 - validate warnings kept: 南高梅, 三十年前, 小学三年生, 一キロ, 四リットル (merged), 梅仕事／竹串／梅シロップ (glosses), 1, kg, 10 (digit accepts), 手伝える (お手伝いできた split).
 - Sources: all authored (no Tatoeba sentence fits; 花に水をやって… lines are about other scenes).
 - Probe (real JMdict, f-m): sugar_q 30 inputs (一キロ／いちキロ／1キロ／１キロ／1kg／１ｋｇ／千グラム, です／入り／持ってきました／持ってきた／買いました／の袋です／あります, はい／ちょうど, fillers): all accepted; 二キロ, 2キロ, 五百グラム, 十キロ, 一袋です (no amount), わかりません rejected. days_q 43 inputs: 十日／とおか／10日／１０日 with ぐらい／くらい／ほど, です／かかります／で飲めます／かかるそうです／だそうです／かな, 十日後, あと／だいたい: accept; 六月の半ば(ごろ／には飲めます), 十五日ごろ, 15日ごろ, 再来週(には飲めます): branch; 一週間, 一か月, 明日, 来週, 二十日, 五日, わかりません rejected. 73 checks, 0 unexpected.
+
+## Claude review (2026-12-27)
+
+Read in full; 蓮くん is 中島さん's son (ruling 7); the recipe agrees with canon 181 and news 188; the 山田農園 leaflet carries g-niyotte naturally (written style); g-ni-wo-yaru natural. sato_ga 「作るのは簡単ですが、待つのが長いのよ」 mixed polite and casual in 佐藤さん's speech → 「簡単だけど」, and it no longer teaches g-ga-s2 (leaflet1 and nakajima_thanks still do; test updated). Set `review: ai-checked`.

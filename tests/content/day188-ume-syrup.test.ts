@@ -104,7 +104,7 @@ describe('day188-ume-syrup playthrough', () => {
   it('targets sit on nodes every profile sees, none of them with a variant', () => {
     const where: Record<string, string[]> = {
       'g-niyotte': ['leaflet1', 'leaflet2'],
-      'g-ga-s2': ['leaflet1', 'sato_ga', 'nakajima_thanks'],
+      'g-ga-s2': ['leaflet1', 'nakajima_thanks'],
       'g-ni-wo-yaru': ['sato_mizu', 'ren_mizu', 'balcony'],
     }
     for (const [g, ids] of Object.entries(where))

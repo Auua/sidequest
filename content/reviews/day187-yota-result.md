@@ -13,3 +13,7 @@ No Gemini in Build 27: the controller does the language review and records it wi
 - Pins: 映る (gloss: appear on a screen; JMdict's senses are reflected／seem), 解ける 1198910/1, 定期テスト and 花丸 (glosses). Readings: 八十八点 はちじゅうはってん, 五十八点 ごじゅうはってん, 八時半, 五つ いつつ.
 - validate warnings kept: 陽太くん／陽太／健太さん (merged names), 定期テスト／花丸 (glosses), 八時半／八十八点／五十八点 (merged numbers), 書ける, せる. The English sentences in yota_weather and yota_thanks get nonsense kana in the export's reading column (engine follow-up 3, agent A).
 - Sources: all authored. No typed node (P).
+
+## Claude review (2026-12-27)
+
+Read in full; 健太さん's おじさん is the player's 父 (he films day 188's match, as planned); 陽太くん's {player}ちゃん／くん agrees with canon; the English sentence shows without ruby. No changes. Set `review: ai-checked`.

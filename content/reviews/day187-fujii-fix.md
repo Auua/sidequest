@@ -14,3 +14,7 @@ No Gemini in Build 27: the controller does the language review and records it wi
 - validate warnings kept: 五時半, 九時半 (merged times), 予約一覧／九時台／枠 (glosses), 9, 30 (digit accepts), せる (やらせて／知らせて split).
 - Sources: all authored (Tatoeba's すごいじゃない！ is the note's example; the line adds 初めての修正だよね, so authored).
 - Probe (real JMdict, f-m): order_q 48 inputs: 九時半／くじはん／9時半／９時半／9:30／九時三十分／9時30分, with です／だね／かな／でしょう／じゃない／だと思う(います), の予約／のお客様／の枠, が一番上(です)／が上／が来る／が先／が最初, 朝の／一番早いから、 prefixes, fillers: all accepted; 十時, 10時, 六時, 18時, 九時, くじ, 9時, 十時半, わからない rejected; 九時半じゃないかな misses (not listed). 0 unexpected.
+
+## Claude review (2026-12-27)
+
+Read in full; the text-sort bug is plausible and test-first (canon 178); g-nakanaka-zehi, g-deshou-q (大変だったでしょ？／安心でしょう？) and g-ja-nai-ka (すごいじゃない／じゃないか in base and male variant) natural; 高橋さん's Monday release sensible. The test's 「六時」 could be read as 6 a.m. (then it would come first): 「十時、六時、九時半」 → 「十時、夕方の六時、九時半」 in fujii_cause, the test page and the hint (EN updated). Set `review: ai-checked`.

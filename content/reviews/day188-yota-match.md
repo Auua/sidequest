@@ -13,3 +13,7 @@ No Gemini in Build 27: the controller does the language review and records it wi
 - Pins: 水たまり 1371280, 大喜び 1413310, ごほうび 2211980/1 (merged), 再生 1292960/4 (playback). Readings: 一対二 いったいに, 十五番, 二人分 ふたりぶん, 間 あいだ (noun; 梅雨の間), 笑 わら.
 - validate warnings kept: LINE (らいん), 陽太くん／健太さん (merged names), 十五番, 一対二 (merged numbers).
 - Sources: all authored. No typed node (P).
+
+## Claude review (2026-12-27)
+
+Read in full; 父 polite throughout (朝まで雨でしたが、試合はありました carries g-ga-s2); the muddy goal and 一対二 make a warm scene; おばあちゃん under the tent. No changes. Set `review: ai-checked`.
