@@ -20,3 +20,7 @@ No Gemini in Build 33: the controller does the language review and records it wi
 - Pins: 浮かぶ 1497430/3 (目に浮かぶ), 改札 1200840/2 (ticket gate), そうめん 1397410, 書き足す 1701730, 十分 1335080/1; gloss 通路側. Readings: merged times (九時十二分, 十二時二十二分, 十五時二十分, 三時二十分, 十二時半) and dates, ７号車, １２番Ｃ, 着 ちゃく and 月 げつ (noun guard, for the booking screen), 書き足し (base 書き足す), 中干し, 母さん.
 - validate warnings kept: 中干し, 三十三度, 八月十三日, 八月十六日, ７号車, １２番Ｃ, 十二時半, 通路側 (glossed), 座れる.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. 十二時二十二分着 (three hours ten) is new canon and agrees with day 30; あと二十六日 to 13 Aug is right; 父 polite throughout. Set `review: ai-checked`.

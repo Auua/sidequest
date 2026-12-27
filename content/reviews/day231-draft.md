@@ -20,3 +20,7 @@ No Gemini in Build 33: the controller does the language review and records it wi
 - Pins: 下書き 1185370, 見出し 1259710/1, 対応 1409840/3 (dealing with), 追う 1432410/5 (to be pressed), 楽 1207230/2, 仕切り 1305170/1, せっかく 1596090/2, 無理 1530970/5; gloss 会員登録. Readings: 洗濯物 せんたくもの, いちばん上 いちばんうえ, 一杯 いっぱい, （水） すい, 二日目, 三十三度, 七月十四日.
 - validate warnings kept: 三十三度, 二日目, 七月十四日, 二時間, いちばん上 (merged, not taught), 会員登録 (glossed), せる (お待たせする).
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. The memo agrees with the controller ruling; no dates or prices; typed on Tuesday because Monday is 海の日. Set `review: ai-checked`.
