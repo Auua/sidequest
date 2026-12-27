@@ -15,3 +15,7 @@ No Gemini in Build 29: the controller does the language review and records it wi
 - Pins (checked): 折りたたみ 1385860, 気をつかう 1591980 (merged reading), ギリギリ 1003660, 定番 1638070 (ていばん), 寄る 1219680/3 (stop by), 親父 1365330/1, 改札 1200840/2. 天気予報 merged.
 - Not used: the June 梅酒 at ハルト's parents' (canon 76, promised for June) is still open; I left it alone so as not to settle it here — see the report.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full; Sat 十二時 at いつもの改札 agrees with day 198; the present stays unnamed here (it reads naturally). No changes. Set `review: ai-checked`.

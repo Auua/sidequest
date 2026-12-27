@@ -18,3 +18,7 @@ No Gemini in Build 29: the controller does the language review and records it wi
 ## Claude review (2026-12-27)
 
 Read in full; おばあちゃん's voice warm; 「かえる橋」という／「てくてく」という (g-to-iu), 歩いたりしない／食べたりしてない (g-tari-shinai), 麦茶か何か／お茶か何か (g-ka-nanika) natural. The present's line checked against C's choice at merge. Set `review: ai-checked`.
+
+### Controller follow-up (2026-12-27)
+
+oba_papa now names the hat: 「麦わら帽子、家の中でもかぶって、一日中にこにこしてたわよ」 (EN and test updated).

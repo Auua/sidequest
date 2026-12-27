@@ -87,10 +87,10 @@ describe('day203-grandma playthrough', () => {
     expect(choiceOf(mm, 'heat_again').options).toHaveLength(2)
   })
 
-  it('the present is not named (agents C/E decide it); no ハルト', () => {
+  it('the present is the 麦わら帽子 of day 197; no ハルト', () => {
     const papa = mm.nodes.oba_papa
-    expect(papa && 'text' in papa ? papa.text?.raw : '').toContain('プレゼント')
-    for (const w of ['扇子', '麦わら帽子', '甚平']) for (const n of Object.values(mm.nodes)) if ('text' in n) expect(n.text?.raw ?? '').not.toContain(w)
+    expect(papa && 'text' in papa ? papa.text?.raw : '').toContain('麦わら帽子')
+    for (const w of ['扇子', '甚平']) for (const n of Object.values(mm.nodes)) if ('text' in n) expect(n.text?.raw ?? '').not.toContain(w)
     for (const n of Object.values(fm.nodes)) if ('text' in n) expect(n.text?.raw ?? '').not.toContain('ハルト')
   })
 

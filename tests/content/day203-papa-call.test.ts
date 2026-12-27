@@ -98,9 +98,10 @@ describe('day203-papa-call playthrough', () => {
     expect(SRC.includes('variants:')).toBe(false)
   })
 
-  it('the present is not named until the controller reconciles it with day 197', () => {
+  it('names the present as day 197 chose it (the 麦わら帽子)', () => {
     const body = SRC.split('\n').filter((l) => !l.trimStart().startsWith('#')).join('\n')
-    for (const w of ['扇子', '麦わら帽子', '甚平']) expect(body.includes(w), w).toBe(false)
+    expect(body.includes('麦わら帽子')).toBe(true)
+    for (const w of ['扇子', '甚平']) expect(body.includes(w), w).toBe(false)
   })
 
   it('slip: mentioning the price gets a note, then only the two kind replies', () => {

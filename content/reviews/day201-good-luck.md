@@ -18,3 +18,7 @@ No Gemini in Build 29: the controller does the language review and records it wi
 - Pins (checked against JMdict): 章 1351270/1, 解ける 1198910/1 (not 溶ける), 期待 1220570/1, 目覚まし 1535340/1, 残り 1304480, お守り 1002060 (charm, not babysitting), いつもどおり 2069030 (merged reading).
 - Probe (real dictionary, 48 answers): all natural forms of 十時から accepted (digits, kana, 明日の／明日は／午前／試験は… prefixes, 〜と思います, 〜と聞いています, 〜って書いてあります, 始まります); 九時, 十時半, 十一時, 午後十時, さくら台, 土曜日 rejected. Only the clipped 「十時からかと」 misses.
 - Sources: authored (Tatoeba has no unchanged fit; お先に失礼します is a set phrase).
+
+## Claude review (2026-12-27)
+
+Read in full; 部長 plain and warm, 高橋さん Kansai with no target; 全部といっても／お守りといっても (g-to-ittemo), 解けないことはない／受からないことはない (g-nai-koto-wa-nai, with 部長 catching his own unlucky phrasing), 好きでしょ？／だろ？ (g-desho-daro) natural; no 落ちる／すべる. No changes. Set `review: ai-checked`.

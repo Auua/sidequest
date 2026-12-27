@@ -16,3 +16,7 @@ No Gemini in Build 29: the controller does the language review and records it wi
 - Probe (real dictionary, 49 answers): 木曜日／木曜／十七日／17日／もくようび with 送った／出した／〜んだ／〜ておいた／の夕方／の仕事の帰りに／郵便局から, 先週の／今週の／この前の木曜日 all accepted; 水曜日, 金曜日, 土曜日, おととい, きのう, 十六日, 十八日, 月曜日, 日曜日 rejected.
 - Pins (checked): 伝票 1442410, 届く 1457200/2, 照れ屋 1350890, 親孝行 1365160, 中干し (authored gloss; not in JMdict), しまう 1305380/3 (put away), もったいない 1605250/1, 抜く 1478190/4 (drain), 済む 1295070/1, 代わる 1590820/2, 無理 1530970/5, セミ 1387080 (cicada, not the prefix), なかなか 1599420/4 (very good). Readings: 土 つち, 一匹 いっぴき, 郵便局, 十七日, 中干し, 田んぼ, 母さん.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full; 父 polite throughout; 照れ屋っていう／親孝行と言う／「中干し」という (g-to-iu), なくしたりしません／田んぼに出たりしません (g-tari-shinai) natural. Named the present as day 197 chose it (麦わら帽子: open, chichi_used 「さっそくかぶって、田んぼに出てみました」; JA hint, EN, test). Set `review: ai-checked`.

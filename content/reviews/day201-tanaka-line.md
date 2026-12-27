@@ -14,3 +14,7 @@ No Gemini in Build 29: the controller does the language review and records it wi
 - Pins (checked): 届く 1457200/2, 合格点 1935430, 資格 1312690/1, 起こす 1223660/2 (wake), 下書き 1185370, 応援 1179840/2, 祈る 1222770/2 (wish), 本番 1523150/5 (production — the go-live; sense 1 "the real performance" is the alternative), 見守る 1259680/1, 懐かしい 1200490, 小降り 1956450, いよいよ 1587670/2 (at last).
 - No 落ちる／すべる in text, hints or notes (tested).
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full; 田中先輩's voice; the player called her 田中さん in one option → 先輩. Set `review: ai-checked`.

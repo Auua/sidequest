@@ -20,3 +20,7 @@ No Gemini in Build 29: the controller does the language review and records it wi
 ## Claude review (2026-12-27)
 
 Read in full; お父様へのお荷物／ご実家までの／娘からの (g-particle-no), 本日中／今日中／午前中 (g-chuu-juu), 閉じてからでないと／確かめてからでないと (g-te-kara-de-nai-to) natural; the present stays unnamed until the merge with C. No changes. Set `review: ai-checked`.
+
+### Controller follow-up (2026-12-27)
+
+Reconciled with day 197 (the 麦わら帽子 LL, wrapped, with the デパート's message card): the box is the large size (三百七十円), 百サイズ, 送料 千九百円, 二千二百七十円 in all; the player adds a short letter (not the card); 品名 「麦わら帽子」.
