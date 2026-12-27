@@ -12,3 +12,7 @@ No Gemini in Build 27: the controller does the language review and records it wi
 - Continuity: the guide bought yesterday (day188-bookshop); the umbrella joke from day 173; 「五月の電話で」 = 21 May. The bookmark in close is her own (the shop's were gone).
 - Pins: 改札 1200840/2, せっかく 1596090/2, 楽しみ 1207250/2, はさむ 1600740/2; 天ざる gloss. Readings: merged times (九時十二分, 九時二分, 九時四十二分, 十時十五分着, 十時二十分, 三十分 さんじゅっぷん), 見ごろ, 書き足し (base 書き足す), 相合傘, さくら台.
 - Sources: authored (Tatoeba searched for 傘を持って行った方がいいよ 9821547 and 何時の電車 173197; neither fits a line here unchanged). No typed input, so no probe.
+
+## Claude review (2026-12-27)
+
+Read in full; trains agree with canon 111 (九時十二分 各駅, 十時十五分着; the 快速 change later); the そば屋 was at night in March (canon 111 dinner); the umbrella joke follows canon 173. h_meet 「三月と同じ」 → 「電車は、三月と同じだな」 (in March no meeting time was named). Set `review: ai-checked`.

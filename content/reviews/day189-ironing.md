@@ -13,3 +13,7 @@ No Gemini in Build 27: the controller does the language review and records it wi
 - Sources: authored. Tatoeba searched (時計が止まった 150511, 今何時ですか 172923, 何か冷たいものが飲みたい 158161, シャツにアイロンをかけなければなりません 215783); none fits a whole node in 佐藤さん's voice or the narration unchanged, so the lines are written fresh.
 - Pins: しわ 1569740, 替える 1589780, 針 1366210/4 (clock hand), 年寄り 1598750/1, 合わせる 1284480/6 (set a clock), 調子 1429170/3 (condition), 途中 1582200/2 (in the middle of). Readings: 三十分 さんじゅっぷん, 二人 ふたり, 間 あいだ (梅雨の間), 一時二十分 / 一時二十五分 / 一時半, 掛け時計, 食器棚, 氷砂糖.
 - No typed input, so no probe.
+
+## Claude review (2026-12-27)
+
+Read in full; g-ima-nanji (今、何時？／今何時だったかしら), g-doko-ka (どこかで買って／どこかにあったはず／何か冷たいもの) and g-oki-ni (三十分おきに鳴る／一日おきぐらい) all natural for 佐藤さん's stopped clock. tea: 「梅シロップのびんが並んでいる」 — 佐藤さん has only her own jar (the player took the other) → 「佐藤さんの梅シロップのびんが置いてある」 (EN updated). Set `review: ai-checked`.

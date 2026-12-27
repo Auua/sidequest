@@ -13,3 +13,7 @@ No Gemini in Build 27: the controller does the language review and records it wi
 - Pins: 除湿機 1711250, 見ごろ 1259590, おかげ 1001640/2, 助かる 1344380/3, 無理 1530970/3, 急 1228560/3 (steep); 入れっぱなし gloss. Readings: 辺 へん, 一人 ひとり, 行った いった (base 行く), merged times, 石段, 千株, 紫陽花寺.
 - validate warnings kept: 月見寺, 紫陽花寺, 千株 (merged for their readings; not taught), 入れっぱなし (merged; gloss), たためる (in a hint).
 - Sources: authored (Tatoeba searched: 紫陽花が咲く季節になりました 8823628 doesn't fit any line unchanged). No typed input, so no probe.
+
+## Claude review (2026-12-27)
+
+Read in full; 藤井さん's own 除湿機 arrived Saturday (agrees with C's day 183); the steep 石段 (canon 111) motivates the shoes; meeting 八時四十分 at the entrance for the 九時十二分; no romance. No changes. Set `review: ai-checked`.

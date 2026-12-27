@@ -15,3 +15,7 @@ No Gemini in Build 27: the controller does the language review and records it wi
 - Pins: 棚 1416700, 訳 2057030 (やく, translation; reading pinned), 遠慮 1178450/2 (refraining), 横 1180570/4 (beside), 差し上げる 1291270/2 (to give). Readings: 札 ふだ, 一番上 いちばんうえ, 一人 ひとり, 陽太くん, 月見町, 月見寺, 紫陽花, 洋書, 焼きたて.
 - validate warnings kept: 陽太くん, 月見寺 (names merged for their readings), ハルト, せる (お待たせ), おかけ (カバーはおかけしますか), 二千六百四十円 (merged for its reading; not taught).
 - Sources: all authored (Tatoeba searched: 196916 プレゼント用に包んでください fits only an option, which carries no source; the option keeps it in a longer sentence).
+
+## Claude review (2026-12-27)
+
+Read in full; the shop agrees with news 187 (two floors, children's corner upstairs, the しおり gone); the 商店街 layout agrees with canon 146; g-dore (三冊のうち、どれが) and g-ichi (二階の、一番奥の棚の上) natural; the 月見寺 line varies by profile correctly (f-m with ハルト; others went alone in March, canon 111). No changes. Set `review: ai-checked`.
