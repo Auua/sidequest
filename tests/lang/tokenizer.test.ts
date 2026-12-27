@@ -81,8 +81,7 @@ describe('十分の with no hour before it', () => {
   it('stays じゅうぶん before a noun of sufficiency', () => {
     for (const next of ['理由', '睡眠', '準備']) expect(read(`十分の${next}`)[0], next).toEqual(['十分', 'じゅうぶん'])
   })
-  it('leaves a longer number and a clock time alone', () => {
-    expect(read('三十分の休憩').map((x) => x[1])).not.toContain('じゅっ')
+  it('leaves a clock time alone', () => {
     expect(read('三時十分の電車').slice(2, 5)).toEqual([['十', 'じゅう'], ['分', 'ふん'], ['の', 'の']])
   })
   it('can be pinned either way', () => {
@@ -127,6 +126,26 @@ describe('五分の with no hour before it', () => {
     for (const text of ['五分の一', '五分の二', '五分の1']) expect(read(text)[1], text).toEqual(['分の', 'ぶんの'])
   })
   it('leaves 五分五分 alone', () => expect(read('五分五分の勝負')[0]).toEqual(['五分五分', 'ごぶごぶ']))
+})
+
+describe('kanji minutes before の with no hour', () => {
+  const read = (text: string) => tokenize(t, text).map((x) => x.reading).join('')
+  it.each([
+    ['一分の遅れ', 'いっぷんのおくれ'], ['二分の休憩', 'にふんのきゅうけい'], ['三分の休憩', 'さんぷんのきゅうけい'],
+    ['四分の休憩', 'よんぷんのきゅうけい'], ['六分の遅れ', 'ろっぷんのおくれ'], ['七分の遅れ', 'ななふんのおくれ'],
+    ['八分の遅れ', 'はっぷんのおくれ'], ['九分の遅れ', 'きゅうふんのおくれ'], ['十分の遅れ', 'じゅっぷんのおくれ'],
+    ['二十分の休憩', 'にじゅっぷんのきゅうけい'], ['十一分の遅れ', 'じゅういっぷんのおくれ'],
+    ['二十九分の遅れ', 'にじゅうきゅうふんのおくれ'], ['三十分の休憩', 'さんじゅっぷんのきゅうけい'], ['数分の遅れ', 'すうふんのおくれ'],
+  ])('%s', (text, reading) => expect(read(text)).toBe(reading))
+  it('stays a fraction before a numeral', () => {
+    for (const [text, reading] of [['三分の一', 'さんぶんのいち'], ['四分の三', 'よんぶんのさん'], ['九分の一', 'きゅうぶんのいち'], ['百分の一', 'ひゃくぶんのいち']] as const)
+      expect(read(text), text).toBe(reading)
+    for (const text of ['一分の1', '三分の２', '八分の五', '十分の一']) expect(tokenize(t, text).map((x) => x.surface), text).toContain('分の')
+  })
+  it('leaves the words that are not minutes', () => {
+    expect(read('十分の理由')).toBe('じゅうぶんのりゆう')
+    expect(read('九分九厘')).not.toContain('きゅうふん')
+  })
 })
 
 describe('Latin-letter words', () => {
