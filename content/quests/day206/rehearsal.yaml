@@ -1,0 +1,435 @@
+# Day 206, 昼 at the office (Wednesday 23 June 2027; all profiles; story ruling 4; C T). The rehearsal (canon 177/179:
+#   「二十三日（水）井上さんに受付で試してもらう」; canon 199: 井上さん's practice day). At 一時半, by video call from the
+#   small 会議室 (the player and 藤井さん) to 大川商事's reception: 井上さん, and the part-timer (パートの方, unnamed; she
+#   came in on a non-working day for the practice), on the demo data (kept apart from the test data since day 199).
+#   The rehearsal sheet: ① 井上さん explains the input screen to the part-timer; ② a phone customer (藤井さん as
+#   「山田次郎」, the demo data's sample name) is entered and saved; ③ two mail customers (高橋さん and 鈴木さん, from their
+#   phones at their desks) cancel bookings in Saturday's 十一時 slot (one person waiting there); ④ the part-timer does ②
+#   herself. In the middle of ① a real customer comes to the desk; 井上さん asks them to wait (asking her to finish
+#   first is the slip). While she is away, 藤井さん suggests doing ③ now; the player asks 高橋さん and 鈴木さん by chat;
+#   both press at once. Checking the count while they wait, 藤井さん finds Saturday's 十一時 row showing 「待ち　－１人」
+#   (one waiting, two cancellations). She screenshots it (or notes the time: 一時五十二分). 井上さん comes back and does ②;
+#   the part-timer does ④ on the 二時 slot and asks which button comes last (typed: the green 保存 button, bottom right,
+#   canon 194). Back at the desks, the player reports to 高橋さん: it went to plan; but the minus. 高橋さん cancels one
+#   demo booking again: normal. It was seen once, so it is not left: tomorrow (the 予備日, canon 177) they look from
+#   the morning. The cause is found on day 207 (day207-last-bug): the two cancellations came in the same second.
+# Canon before today: 172 (cancellation → mail to the first waiting), 177 (rehearsal 23 June, 予備日 24 June), 179 (one
+#   button from 予約一覧), 185 (「待ち　○人」, nothing at zero), 190/191/194 (保存 green bottom right, 取り消し orange;
+#   「保存していません」), 197 (a part-timer two days a week; the one-page 受付向けの説明書, due 22 June, stuck by
+#   reception's PC), 199 (demo data and test data apart; a word to everyone before changing shared data).
+# Flow: open → inoue_hello → part_hello → sheet (document) → inoue_explain → n_customer (最中に) → inoue_sorry (最中に) →
+#   c_wait (choice; etiquette: asking her to finish first → slip_wait → c_wait_again) → n_wait (あいだ) → fujii_idea
+#   (あいだに) → n_chat → fujii_check (あいだに) → fujii_minus → screen (document) → c_minus (both fine) → fujii_note →
+#   inoue_back → n_part → part_ask (typed: 右下の緑のボタンです…) → part_saved → inoue_close → n_after (だけど) →
+#   takahashi_hear → n_retry → takahashi_tomorrow (最中に) → close (だけど) → done.
+# Grammar (bring-back targets; all-profile nodes, no variants anywhere):
+#   g-saichuu: n_customer (説明している最中に、…お客様が来た), inoue_sorry (練習の最中に、申し訳ございません),
+#     takahashi_tomorrow (本番の最中に…出たら). New vs day128 (a health check).
+#   g-aida-ni: n_wait (井上さんが席を外しているあいだ、…ずっと), fujii_idea (待っているあいだに、③を…), fujii_check
+#     (井上さんを待っているあいだに、…確かめた). New vs day91 (佐藤さん's tea).
+#   g-dakedo: n_after (練習は、ほとんど予定どおりにできた。だけど、…), close (だけど、一回は出たのだ). Both in the player's
+#     own narration (plain); the report to 高橋さん itself is polite (ただ、…), as the note advises for a senior.
+# Speech: 井上さん and the part-timer client-polite (申し訳ございません, 〜いただけますか; 井上さん introduces her own
+#   colleague humbly to the outside company: パートの者, 来てもらいました); 高橋さん polite with Kansai
+#   (〜ますわ, ほっとけません, 〜やし, 見ましょ); 藤井さん polite to the player; the player polite to the client side and to
+#   高橋さん, plain to 藤井さん (no first person: no male variants).
+# Etiquette point (hedged): when a client's receptionist has a real customer in front of her, asking her to finish your
+#   practice first puts your business before her customer; people usually tell her to go at once and wait.
+# validate warnings kept: 本番, 枠, 予約一覧, 入力画面, リハーサル, 予備日, 席を外す (authored glosses), 一時半／六月二十三日
+#   (merged readings), ①〜④ (the sheet's step numbers), お待ち, せる, 本当は (inflected or split forms; not taught).
+# Reads: none. Flags set: none.
+id: day206-rehearsal
+title: 昼・受付のリハーサル
+review: ai-checked
+start: open
+readings:
+  水曜日: すいようび
+  土曜日: どようび
+  金曜日: きんようび
+  一時半: いちじはん
+  一時五十二分: いちじごじゅうにふん
+  十一時: じゅういちじ
+  二時: にじ
+  六月二十三日: ろくがつにじゅうさんにち
+  高橋: たかはし
+  鈴木: すずき
+  藤井: ふじい
+  井上: いのうえ
+  大川商事: おおかわしょうじ
+  予約一覧: よやくいちらん
+  入力画面: にゅうりょくがめん
+  手帳: てちょう
+  山田次郎: やまだじろう
+  １人: ひとり
+  一人: ひとり
+  予備日: よびび
+  説明書: せつめいしょ
+  気になる: きになる
+  気のせい: きのせい
+  右下: みぎした
+  席を外す: せきをはずす
+  席を外して: { reading: せきをはずして, base: 席を外す, baseReading: せきをはずす }
+senses:
+  予約一覧: { gloss: "booking list (the list of all bookings on the screen)" }
+  入力画面: { gloss: "input screen" }
+  リハーサル: { gloss: "rehearsal (a full practice run before the real thing)" }
+  予備日: { gloss: "spare day (kept free in a schedule in case something goes wrong)" }
+  席を外す: { gloss: "to leave one's seat, to step away (from one's desk)" }
+  映る: { id: 1173710, sense: 1 }       # 画面に映る: "to be reflected (on a screen)"
+  押す: { id: 1180470, sense: 2 }       # ボタンを押す: "to press (a button)"
+  気のせい: 1221750
+  パート: { id: 1100810, sense: 2 }      # パートの方: "part-timer"
+  枠: { gloss: "slot (a booking time slot)" }
+  本番: { gloss: "go-live (the live system's first real day, as opposed to the test environment)" }   # JMdict's senses are stage/performance
+nodes:
+  open:
+    type: line
+    text: 水曜日、一時半。小さい会議室から、大川商事の受付にビデオ通話をつないだ。今日は、金曜日の本番の前のリハーサルだ。画面の向こうに、井上さんと、もう一人、女の人が座っている。
+    source: authored
+    hints:
+      ja: 水曜日の一時半です。会議室から、大川商事の受付と、ビデオで話します。金曜日の本番のための、練習の日です。
+      note: 「リハーサル」＝本番と同じように、前にやってみる練習。「本番」＝ここでは、受付で本当に使い始める日。「向こう」＝あちら側。
+      en: Wednesday, half past one. From the small meeting room I connect a video call to Okawa Shoji's reception. Today is the rehearsal before Friday's go-live. On the other side of the screen sit Inoue-san and another woman.
+    teach: { words: [リハーサル, 本番] }
+    next: inoue_hello
+
+  inoue_hello:
+    type: line
+    speaker: inoue
+    text: 本日は、よろしくお願いいたします。こちらは、週に二日入っている、パートの者です。今日は練習のために、休みの日に来てもらいました。
+    source: authored
+    hints:
+      ja: 井上さんが、となりの人を紹介しています。週に二日、受付で働いているパートの人です。今日は、練習のために来ました。
+      note: 「パート」＝決まった日や時間だけ働く仕事。「者」＝自分の会社の人を、外の人に言う時の、へりくだった言い方。「入る」＝ここでは、仕事に来る。
+      en: Thank you for today. This is our part-timer, who works two days a week. She has come in on her day off today for the practice.
+    teach: { words: [パート] }
+    next: part_hello
+
+  part_hello:
+    type: line
+    speaker: パートの方
+    text: よろしくお願いします。説明書、昨日読みました。絵がたくさんあって、わかりやすかったです。
+    source: authored
+    hints:
+      ja: パートの人は、昨日、説明書を読みました。絵が多くて、わかりやすかったと言っています。
+      note: 「説明書」＝使い方を書いた紙。ここでは、受付のために作った一枚の説明書。
+      en: Nice to meet you. I read the manual yesterday. It had lots of pictures, so it was easy to follow.
+    teach: { words: [説明書] }
+    next: sheet
+
+  sheet:
+    type: line
+    style: document
+    text: 【リハーサル　六月二十三日（水）　一時半〜】①井上さんが、パートの方に入力画面を説明　②お電話のお客様（藤井）を、手帳から入力して保存　③メールのお客様（高橋・鈴木）が、土曜日十一時の予約をキャンセル　④パートの方も、②をやってみる
+    source: authored
+    hints:
+      ja: 今日の練習の順番です。①説明、②電話のお客様を入れる、③メールのお客様がキャンセル、④パートの人もやってみる。
+      note: 「手順」のように、上から順にやることが書いてあります。高橋さんと鈴木さんは、自分の席から、スマホでお客様の役をします。
+      en: "[Rehearsal, Wed 23 June, from 1:30] ① Inoue-san explains the input screen to the part-timer. ② A phone customer (Fujii) is entered from the notebook and saved. ③ Mail customers (Takahashi, Suzuki) cancel bookings in Saturday's 11:00 slot. ④ The part-timer does ② herself."
+    next: inoue_explain
+
+  inoue_explain:
+    type: line
+    speaker: inoue
+    text: では、①から始めます。予約一覧の上の、この「手帳から入力」を押すと、入力画面が開きます。手帳と同じ順番なので、お電話を聞きながら、左から……
+    source: authored
+    hints:
+      ja: 井上さんが、パートの人に、使い方を説明し始めました。ボタンを押すと、入力の画面が開きます。
+      note: 「開く」＝ここでは、画面が出てくる。「〜ながら」＝二つのことを同じ時にする。
+      en: Right, I'll start with ①. Press this "Enter from notebook" above the booking list and the input screen opens. It's in the same order as the notebook, so while you're listening on the phone, from the left...
+    teach: { words: [開く] }
+    next: n_customer
+
+  n_customer:
+    type: line
+    text: 井上さんが、パートの方に入力画面を説明している最中に、画面の外から「すみません」と声がした。本物のお客様が、受付に来たのだ。
+    source: authored
+    hints:
+      ja: 井上さんの説明のちょうど途中で、お客様が受付に来ました。練習ではなく、本当のお客様です。
+      note: 「〜ている最中に」＝ちょうど〜している時に（じゃまが入る時によく使う）。「本物」＝練習やうそではない、本当のもの。
+      en: Right in the middle of Inoue-san explaining the input screen to the part-timer, a voice calls "Excuse me" from off screen. A real customer has come to reception.
+    teach: { words: [本物], grammar: [g-saichuu] }
+    next: inoue_sorry
+
+  inoue_sorry:
+    type: line
+    speaker: inoue
+    text: 練習の最中に、申し訳ございません。お客様がいらっしゃいましたので、少々お待ちいただけますか。
+    source: authored
+    hints:
+      ja: 練習の途中ですが、お客様が来たので、少し待ってください、と言っています。
+      note: 「〜の最中に」＝名詞のあとは「の」をつける。「いらっしゃる」＝「来る」の尊敬語。「少々」＝少し（ていねいな言い方）。
+      en: I'm so sorry, right in the middle of the practice. A customer has arrived — could you wait a moment?
+    teach: { words: [少々], grammar: [g-saichuu] }
+    next: c_wait
+
+  # Options 1 and 2 fine; option 3 is the slip (asking her to finish the practice first) → slip_wait → c_wait_again.
+  c_wait:
+    type: choice
+    text: 井上さんは、もう半分立ち上がっている。
+    source: authored
+    hints:
+      ja: 井上さんの前に、本当のお客様がいます。何と言いますか。
+      note: 「立ち上がる」＝座っていた人が立つ。「半分」＝ここでは、まだ全部ではない様子。
+      en: Inoue-san is already half out of her chair.
+    options:
+      - { text: もちろんです。どうぞ、お客様を優先してください。, en: "Of course. Please, your customer comes first.", next: n_wait }
+      - { text: はい、こちらは大丈夫です。お待ちしております。, en: "Yes, we're fine here. We'll wait.", next: n_wait }
+      - text: あと少しで①が終わりますので、そこまでやってしまいませんか。
+        en: "We're nearly done with ①, so shall we just finish up to there?"
+        next: slip_wait
+        etiquette:
+          ja: 相手の会社の受付の人の前に、本当のお客様がいる時、「練習を先に終わらせて」と頼むと、こちらの都合を、相手のお客様より先にすることになります。ふつうは、すぐに行ってもらって、こちらが待ちます。
+          en: When a client's receptionist has a real customer in front of her, asking her to finish your practice first puts your business before her customer. People usually tell her to go at once, and wait.
+
+  slip_wait:
+    type: line
+    speaker: inoue
+    text: 申し訳ございません……。お客様を、お待たせするわけにはまいりませんので。
+    source: authored
+    hints:
+      ja: 井上さんは、お客様を待たせることはできません、と困っています。
+      note: 「〜わけにはまいりません」＝「〜わけにはいかない」（できない）の、とてもていねいな言い方。「お待たせする」＝待たせる、のていねいな言い方。
+      en: I'm terribly sorry... I really can't keep a customer waiting.
+    next: c_wait_again
+
+  c_wait_again:
+    type: choice
+    text: 井上さんが、困った顔でこちらを見ている。
+    source: authored
+    hints:
+      ja: 言い直しましょう。お客様のほうへ、すぐ行ってもらいます。
+      note: 「困った顔」＝どうしたらいいかわからない顔。
+      en: Inoue-san is looking at us, troubled.
+    options:
+      - { text: 失礼しました。どうぞ、お客様を優先してください。, en: "I'm sorry. Please, your customer comes first.", next: n_wait }
+      - { text: すみません、もちろんです。こちらは、お待ちしております。, en: "Sorry — of course. We'll wait.", next: n_wait }
+
+  n_wait:
+    type: line
+    text: 井上さんが席を外しているあいだ、画面には、ずっとだれもいない受付が映っていた。パートの方も、お客様にお茶を出しに行ったようだ。
+    source: authored
+    hints:
+      ja: 井上さんは、お客様のところへ行きました。そのあいだ、画面には、だれもいない受付が見えていました。
+      note: 「〜ているあいだ」＝その時間、ずっと。「席を外す」＝少しのあいだ、自分の席からいなくなる。「映る」＝画面に見える。
+      en: All the time Inoue-san was away from her desk, the screen showed an empty reception. The part-timer seems to have gone to bring the customer some tea, too.
+    teach: { words: [席を外す, 映る], grammar: [g-aida-ni] }
+    next: fujii_idea
+
+  fujii_idea:
+    type: line
+    speaker: fujii
+    text: あの……待っているあいだに、③を先にやってもらいませんか。高橋さんと鈴木さんのキャンセルなら、受付で何もしなくても、できますよね。
+    source: authored
+    hints:
+      ja: 藤井さんは、待つ時間に、③をやろう、と言っています。③は、受付の人がいなくても、できるからです。
+      note: 「〜ているあいだに」＝その時間の中で、一回何かをする。「先に」＝順番より前に。
+      en: Um... while we're waiting, why don't we have them do ③ first? Takahashi-san's and Suzuki-san's cancellations don't need anything done at reception, do they?
+    teach: { grammar: [g-aida-ni] }
+    next: n_chat
+
+  n_chat:
+    type: line
+    text: なるほど。チャットで二人に「今、③をお願いします」と送った。すぐに、高橋さんからも鈴木さんからも、「押しました」と返事が来た。ほとんど同じ時に。
+    source: authored
+    hints:
+      ja: 高橋さんと鈴木さんに、チャットでお願いしました。二人とも、すぐにキャンセルのボタンを押しました。
+      note: 「チャット」＝パソコンやスマホで、短い文を送り合うもの。「ほとんど」＝ほぼ。
+      en: 'Good idea. I message the two of them on chat, "③ now, please." At once replies come from both Takahashi-san and Suzuki-san: "Pressed it." At almost the same moment.'
+    teach: { words: [チャット] }
+    next: fujii_check
+
+  fujii_check:
+    type: line
+    text: 井上さんを待っているあいだに、藤井さんが、こちらの予約一覧で、土曜日十一時の待ちの数を確かめた。待っているのは、一人だけだったはずだ。
+    source: authored
+    hints:
+      ja: 井上さんが戻る前に、藤井さんは、十一時の待ちの人数を見ました。前は、一人でした。
+      note: 「確かめる」＝本当にそうか、見て調べる。「〜はずだ」＝理由があって、そう思う。
+      en: While we wait for Inoue-san, Fujii-san checks the waiting count for Saturday's 11:00 on our booking list. There should have been only one person waiting.
+    teach: { words: [確かめる], grammar: [g-aida-ni] }
+    next: fujii_minus
+
+  fujii_minus:
+    type: line
+    speaker: fujii
+    text: あれ……？ 十一時の待ちが、マイナス一人になってます。
+    source: authored
+    hints:
+      ja: 待ちの数が、ゼロより小さくなっています。おかしいです。
+      note: 「マイナス」＝ゼロより小さい数。待っている人の数が、マイナスになることはありません。
+      en: Huh...? The waiting count for eleven o'clock says minus one.
+    teach: { words: [マイナス] }
+    next: screen
+
+  screen:
+    type: line
+    style: document
+    text: 【予約一覧（デモ）　土曜日】十時　満席　十一時　満席　待ち　－１人　十二時　空きあり
+    source: authored
+    hints:
+      ja: 予約一覧の十一時のところに、「待ち　マイナス一人」と出ています。
+      note: 「満席」＝席が全部うまっていること。「空き」＝あいているところ。「デモ」＝見せるためのデータ。
+      en: "[Booking list (demo), Saturday] 10:00 full · 11:00 full, waiting: −1 · 12:00 places free"
+    teach: { words: [満席] }
+    next: c_minus
+
+  # Both fine (not tracked): keep a record of what was seen.
+  c_minus:
+    type: choice
+    text: 一人しか待っていなかったのに、マイナス一人。こんな数は、出るはずがない。
+    source: authored
+    hints:
+      ja: おかしな数が出ました。あとで調べるために、何をしてもらいますか。
+      note: 「〜のに」＝思っていたことと、ちがう時に使う。「出るはずがない」＝出ないと思っていた。
+      en: Only one person was waiting, and it says minus one. A number like that shouldn't be possible.
+    options:
+      - { text: 藤井さん、その画面、スクリーンショットを撮っておいて。, en: "Fujii-san, take a screenshot of that screen.", next: fujii_note }
+      - { text: 今の時間、メモしておいてくれる？ あとで記録を見よう。, en: "Can you note down the time? We'll look at the logs later.", next: fujii_note }
+
+  fujii_note:
+    type: line
+    speaker: fujii
+    text: はい。画面も撮って、時間も書いておきました。一時五十二分です。
+    source: authored
+    hints:
+      ja: 藤井さんは、画面の写真を撮って、時間も書きました。一時五十二分でした。
+      note: 「撮る」＝写真をとる。「〜ておく」＝あとのために、前もってする。
+      en: Done. I've taken a picture of the screen and written down the time as well. It's 1:52.
+    teach: { words: [撮る] }
+    next: inoue_back
+
+  inoue_back:
+    type: line
+    speaker: inoue
+    text: 大変お待たせいたしました。お客様は、来週のご予約でした。では、続きをお願いいたします。
+    source: authored
+    hints:
+      ja: 井上さんが戻ってきました。お客様は、来週の予約に来た人でした。練習を続けます。
+      note: 「大変お待たせいたしました」＝長く待たせた時の、ていねいなあいさつ。「続き」＝前にやっていたことの、あと。
+      en: I am so sorry to have kept you waiting. The customer was booking for next week. Now, let's carry on, please.
+    teach: { words: [続き] }
+    next: n_part
+
+  n_part:
+    type: line
+    text: ②は、井上さんがすらすらと終わらせた。④では、パートの方が、藤井さんの「お電話」を聞きながら、二時の枠に山田次郎様を一行ずつ入れていく。全部入れたところで、手が止まった。
+    source: authored
+    hints:
+      ja: 井上さんは②を早く上手にやりました。④で、パートの人が電話のお客様を入れました。最後のところで、止まりました。
+      note: 「すらすら」＝止まらないで、上手に進む様子。「枠」＝予約のための時間の区切り。「〜ところで」＝ちょうど〜した時。
+      en: Inoue-san got through ② smoothly. In ④, the part-timer listens to Fujii-san's "phone call" and enters Yamada Jiro into the 2:00 slot, line by line. When everything is in, her hand stops.
+    teach: { words: [すらすら, 枠] }
+    next: part_ask
+
+  # Target: the green 保存 button, bottom right (canon 194). The orange 取り消し, red and 手帳から入力 are rejected.
+  part_ask:
+    type: input
+    speaker: パートの方
+    text: 最後は、どのボタンを押せばよろしいですか。
+    source: authored
+    hints:
+      ja: 入力が終わったら、最後に何をしますか。右下にある、緑のボタンです。
+      note: 「保存」＝入れたものを、なくならないようにのこすこと。保存は緑、取り消しはオレンジのボタンでした。
+      en: Which button do I press at the end?
+    accept:
+      - prefix: [右下の緑のボタン, 緑のボタン, 保存ボタン, 保存のボタン, 保存, 右下の保存ボタン, 緑の保存ボタン, 右下の緑の保存ボタン, 右下のボタン, 「保存」]
+        core: [です, を押してください, を押していただけますか, を押していただければ大丈夫です, を押します, を押せば大丈夫です, を押してください。それで終わりです]
+      - prefix: [最後は、, 最後に、]
+        core: [右下の緑のボタンです, 緑のボタンです, 保存ボタンです, 保存です, 保存を押してください, 保存ボタンを押してください, 緑のボタンを押してください]
+      - 右下の緑のボタン
+      - 緑のボタン
+      - 保存ボタン
+      - 保存
+      - 右下の保存ボタン
+      - 緑の保存ボタン
+      - 右下の、緑の保存ボタンです
+      - 右下にある緑のボタンです
+      - 右下にある保存ボタンです
+      - 緑の、保存ってボタンです
+      - 保存って書いてあるボタンです
+      - 保存と書いてあるボタンです
+    next: part_saved
+
+  part_saved:
+    type: line
+    speaker: パートの方
+    text: 押しました。……あ、二時のところに「待ち　１人」って出ました。手帳より、ずっと楽ですね。
+    source: authored
+    hints:
+      ja: 保存のボタンを押すと、二時の枠に「待ち　一人」と出ました。手帳に書くより、簡単だと言っています。
+      note: 「楽」＝大変ではないこと。「ずっと」＝ここでは、とても（くらべる時）。
+      en: "I've pressed it. ...Oh, it says \"Waiting: 1\" at two o'clock. That's much easier than the notebook."
+    teach: { words: [楽] }
+    next: inoue_close
+
+  inoue_close:
+    type: line
+    speaker: inoue
+    text: 本日は、ありがとうございました。おかげさまで、金曜日は落ち着いて始められそうです。説明書は、パソコンの横に貼っておきます。
+    source: authored
+    hints:
+      ja: 井上さんがお礼を言っています。金曜日は、あわてないで使い始められそうです。説明書は、パソコンの横に貼ります。
+      note: 「おかげさまで」＝あなたのおかげで（お礼の気持ち）。「落ち着く」＝あわてないで、静かな気持ちでいる。「貼る」＝紙をテープなどでつける。
+      en: Thank you very much for today. Thanks to you, I think we'll be able to start calmly on Friday. I'll stick the manual up beside the PC.
+    teach: { words: [落ち着く, 貼る] }
+    next: n_after
+
+  n_after:
+    type: line
+    text: 通話を切った。練習は、ほとんど予定どおりにできた。パートの方も、すぐに覚えてくれた。だけど、一つだけ、気になることがある。
+    source: authored
+    hints:
+      ja: 練習は、だいたい予定のとおりでした。でも、一つ、心配なことがあります。
+      note: 「だけど」＝文のはじめで「でも」。前の文と反対のことを言う。「気になる」＝心配で、忘れられない。
+      en: I end the call. The practice went almost exactly to plan. The part-timer picked it up straight away, too. But there's one thing on my mind.
+    teach: { words: [予定, 気になる], grammar: [g-dakedo] }
+    next: takahashi_hear
+
+  takahashi_hear:
+    type: line
+    text: 席に戻って、「ただ、③のあとで、待ちがマイナス一人になっていました」と報告すると、高橋さんは首をかしげた。「マイナス？ 僕と鈴木さんが、一つずつキャンセルしただけですよ。もう一回、やってみましょか」
+    source: authored
+    hints:
+      ja: 高橋さんに、マイナスのことを話しました。高橋さんは、不思議に思っています。もう一回、試してみます。
+      note: 「報告」＝あったことを、上の人に知らせること。「首をかしげる」＝わからない、と思って、頭を少し横にする。「やってみましょか」＝やってみましょうか（関西の言い方）。
+      en: Back at my desk I report, "Only — after ③, the waiting count was showing minus one." Takahashi-san tilts his head. "Minus? Suzuki-san and I only cancelled one each. Let's try it again."
+    teach: { words: [報告, かしげる] }
+    next: n_retry
+
+  n_retry:
+    type: line
+    text: 藤井さんが、みんなに一言ことわってから、デモのデータを元に戻した。高橋さんが、もう一度キャンセルを押す。十一時の「待ち　１人」は、ちゃんと消えた。マイナスにはならない。
+    source: authored
+    hints:
+      ja: データを元に戻して、高橋さんがもう一度キャンセルしました。今度は、待ちの数は正しく消えました。
+      note: 「ことわる」＝ここでは、前に「〜します」と知らせる。「元に戻す」＝前の形にする。「ちゃんと」＝正しく。
+      en: 'Fujii-san puts the demo data back, after saying so to everyone first. Takahashi-san presses cancel once more. The "Waiting: 1" at eleven disappears properly. No minus.'
+    teach: { words: [戻す] }
+    next: takahashi_tomorrow
+
+  takahashi_tomorrow:
+    type: line
+    speaker: takahashi
+    text: 出ませんね。……けど、一回でも出たもんは、気のせいとちゃいます。ほっとけません。本番の最中に井上さんの前で出たら、困りますからね。明日は予備日やし、朝から見ましょ。
+    source: authored
+    hints:
+      ja: 今は出ません。でも、一回出たので、そのままにはしません。本番の途中で出たら困ります。明日は、そのための日なので、朝から調べます。
+      note: 「気のせい」＝本当はないのに、あるように思うこと。「ほっとけません」＝そのままにしておけない。「予備日」＝何かあった時のために、あけておく日。
+      en: It doesn't come up. ...But if it came up even once, it wasn't your imagination. We can't leave it. If it showed up in front of Inoue-san in the middle of the go-live, we'd be in trouble. Tomorrow's the spare day, so let's look at it from the morning.
+    teach: { words: [気のせい, 予備日], grammar: [g-saichuu] }
+    next: close
+
+  close:
+    type: line
+    text: 藤井さんは、撮った画面を、何度も見ている。二回目は、マイナスにならなかった。だけど、一回は出たのだ。明日は、予備日。本番は、あさってだ。
+    source: authored
+    hints:
+      ja: 二回目は問題がありませんでした。でも、一回目は、おかしな数が出ました。明日、調べます。本番は、あさってです。
+      note: 「だけど」＝前の文と反対のことを言う。「〜のだ」＝ここでは、大事なことを、自分に言うように強く言う。「あさって」＝明日の次の日。
+      en: Fujii-san keeps looking at the screenshot. The second time, it didn't go minus. But the first time, it did. Tomorrow is the spare day. The go-live is the day after.
+    teach: { grammar: [g-dakedo] }
+    next: done
+
+  done:
+    type: end
