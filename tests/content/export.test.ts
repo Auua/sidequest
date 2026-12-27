@@ -1,6 +1,7 @@
 import { beforeAll, describe, expect, it } from 'vitest'
 import { compileFixture, compileFixtureResult, fixtureCtx, readFixture } from '../helpers/compile'
-import { exportReviewMarkdown, exportReviewMarkdownAll } from '../../src/content/review'
+import { exportReviewMarkdown, exportReviewMarkdownAll, readingOf } from '../../src/content/review'
+import { getTokenizer, tokenize } from '../../src/lang/tokenizer'
 
 beforeAll(async () => {
   await fixtureCtx()
@@ -72,6 +73,17 @@ describe('exportReviewMarkdown (Review Focus 2)', () => {
     expect(c[6]).toBe("It's cold today.")
     expect(c[7]).toBe('authored')
     expect(c[8]).toBe('→ done')
+  })
+})
+
+describe('readingOf: Latin-letter phrases', () => {
+  it('keeps the space between consecutive Latin words only', async () => {
+    const t = await getTokenizer()
+    const read = (text: string) => readingOf(tokenize(t, text))
+    expect(read('「rainy season」と言う')).toBe('rainy seasonという')
+    expect(read('the rainy season')).toBe('the rainy season')
+    expect(read('season、 Good luck')).toBe('season Good luck')
+    expect(read('JR の 駅')).toBe('JRのえき')
   })
 })
 

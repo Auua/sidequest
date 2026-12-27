@@ -8,12 +8,23 @@ const HEADER = ['node', 'speaker', '日本語', '読み', 'hints.ja', 'note', 'e
 const cell = (s: string | undefined): string => (s ?? '').replace(/\|/g, '\\|').replace(/\r?\n/g, '<br>')
 const row = (cells: (string | undefined)[]): string => `| ${cells.map(cell).join(' | ')} |`
 
-/** The reading a learner would see: token readings joined, punctuation dropped, `{player}` kept. */
+/**
+ * The reading a learner would see: token readings joined, punctuation and spaces dropped, `{player}` kept. A space
+ * between two Latin-letter words is kept (rainy season).
+ */
 export function readingOf(tokens: Token[]): string {
-  return tokens
-    .filter((t) => t.pos !== '記号')
-    .map((t) => (t.pos === 'player' ? t.surface : t.reading))
-    .join('')
+  let out = ''
+  let spaced = false
+  for (const t of tokens) {
+    if (t.pos === '記号') {
+      spaced ||= /\s/.test(t.surface)
+      continue
+    }
+    const next = t.pos === 'player' ? t.surface : t.reading
+    out += spaced && /[A-Za-z]$/.test(out) && /^[A-Za-z]/.test(next) ? ` ${next}` : next
+    spaced = false
+  }
+  return out
 }
 const yomi = (r: RichText | undefined): string => (r ? readingOf(r.tokens) : '')
 
