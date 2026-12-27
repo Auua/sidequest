@@ -18,3 +18,7 @@ No Gemini in Build 32: the controller does the language review and records it wi
 - Sets up day220-ren-tanabata: 佐藤さん says the night is forecast cloudy (news 220 headline) and 中島さん told her 蓮くん brings his 短冊 home from 保育園 today.
 - Pins: 古紙 1659930, お知らせ 1002420, 分ける 1503000/1, 十字 1334630/1, しばる 1476050/1, とめる 1310670/6 (to fasten), 混ぜる 1290310, 収集 1594720/3, 残る 1304510/1, ぬれる 1467620, 角 1206110/1 (かど; reading pinned), 慣れ 1212660, そろう 1406110/2 (to be even), 束 1404450/1; glosses 集積所, 紙ひも, 一束, 収集車.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. The new 集積所 and the 八時半 limit for 古紙 from July are explained in the scene, so earlier canon (資源ゴミ by 八時) still holds. Next 古紙 Wed 21 July. Set `review: ai-checked`.

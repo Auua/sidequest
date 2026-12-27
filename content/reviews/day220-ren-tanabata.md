@@ -18,3 +18,7 @@ No Gemini in Build 32: the controller does the language review and records it wi
   - g-tewa-ikenai (review): nakajima_rule (廊下に物を置いてはいけないので).
 - Pins: 笹 1956300, 短冊 1418700/1, 運転士 1172840/1, 消防士 1350350, 消防車 1350360, 織姫 1589470/2 (Vega), 彦星 1756160, かける 1207610/1 (to hang), 枝 1310530, 結ぶ 1254670/1, 届く 1457200/1, 曇る 1457560/1, 晴れる 1376470/1, 願い 1217900/1, 背伸び 1472770/1, 廊下 1560670, 飾る 1357210/1, 厚い 1275320/1.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. 蓮くん's だって〜もん lines fit a small child; the hallway rule and ３０４ agree with canon. Set `review: ai-checked`.

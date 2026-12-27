@@ -14,3 +14,7 @@ No Gemini in Build 32: the controller does the language review and records it wi
 - Repeats (others only, not all-profile): g-datte-mon f_mother; g-tatoe-temo f_tatoe; g-tewa-ikenai f_basil.
 - Pins: 不思議 1492570/1, 吹き流し 1648910/1, 荷造り 1195270, しおれる 1158690/1, 乾く 1209650, 土 1445270/1 (つち, reading pinned), 鉢 1477090/2 (plant pot), 書き足す 1701730 (with a readings base for 書き足し), 有名 1541620; gloss 月遅れ (JMdict has only "a month or older; back numbers"); 商店街 merged.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. 月遅れ (6–8 Aug) is the correct term for 仙台's 七夕; the pots at 十時半 agree with day 222. Set `review: ai-checked`.

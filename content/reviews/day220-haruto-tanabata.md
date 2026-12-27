@@ -14,3 +14,7 @@ No Gemini in Build 32: the controller does the language review and records it wi
 - Repeats (f-m only, not all-profile): g-datte-mon h_kid; g-tatoe-temo h_tatoe, close.
 - Pins: 真っ暗 1363190/1, 期待 1220570/1, 想像 1399610, 天の川 1582020, 浴衣 1584990, 花火大会 1931280, かわいそう 1590740, 泣く 1229840/1, プレッシャー 1116860, 中止 1424410/2 (calling off), てるてる坊主 1350870 (merged reading), おふくろ 1002370, 織姫 1589470/2, 彦星 1756160.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. The planetarium agrees with canon 181; the 花火大会 in 十七日 (24 July) is right. Set `review: ai-checked`.
