@@ -1,0 +1,321 @@
+# Day 186, 夕方 at 駅前の歯医者 (Thursday 3 June 2027; station away slot `dentist`, all profiles; C T). Story ruling 5:
+#   a repair visit, not a check-up (the 定期検診 stays in September, canon 102). Wednesday at the 三時 break she bit on
+#   one of the hard おせんべい 中村さん handed round, and a corner of the white filling in 右下の一番奥の歯 (canon 59)
+#   chipped. She phoned the clinic yesterday and got Thursday's last slot, 六時半. Today an afternoon meeting ran long and
+#   she left the office at 六時十五分: about ten minutes late. Not phoning ("ten minutes is nothing") is the slip; she
+#   phones the clinic before boarding (the 受付: the last slot, it's fine). At 六時四十分: 遅くなってすみません at reception;
+#   the waiting-room poster for 歯と口の健康週間 (news 186: 4–10 June; floss, a check-up 半年に一度); she has flossed most
+#   nights since March (canon 102's promise). The dentist (`haisha`) apologises for the wait too (the patient before ran
+#   long); typed: when it chipped (昨日). A small, shallow chip: smoothed and refilled with white filling in about
+#   二十分, no anaesthetic; おせんべい are fine, but chew hard things carefully on the right; nothing hard for an hour; the
+#   September check-up stays (postcard). Paid 千五百円. Out at about 七時十分, drizzle, nearly dark.
+# Canon before today: day 59 (the clinic: shoes off, slippers; the white filling 右下の一番奥の歯), day 102 (floss
+#   promise; 定期検診 in September, postcard; she carries a toothbrush set), news 186.
+# Flow: open → late → c_call (etiquette: not phoning → slip_think → c_call_again) → call → reception_phone → arrive
+#   (g-te-sumimasen) → reception → poster (document) → floss → called (g-te-sumimasen) → reply (g-te-sumimasen) →
+#   when_q (typed: 昨日) → haisha_look → c_ask (both fine) → haisha_hard → repair → haisha_done → reception_out → close
+#   → done.
+# Grammar (bring-back target; all-profile nodes, no variants):
+#   g-te-sumimasen: arrive (「遅くなってすみません」), called (お待たせしてすみません), reply (急にお願いしてすみません).
+# Speech: 受付 接客敬語; 歯医者さん (`haisha`, no gender) polite and calm; the player polite to both, no casual first
+#   person, so no male variants.
+# Etiquette point (hedged): if you will be late for an appointment, even ten minutes, people usually phone ahead,
+#   especially for the last slot of the day, when the staff stay on for you.
+# Typed: when_q (昨日 with です／でした, the time, the break, おせんべいを食べた時, 水曜日; 今日, 先週, おととい rejected).
+# validate warnings kept: 六時半, 二十分, 六月四日, 千五百円 (merged times, dates and sums), お気／お待ち (split polite
+#   prefix), せる／直せる (causative and potential endings).
+# Reads: none. Flags set: none.
+id: day186-dentist
+title: 夕方・欠けた詰め物
+review: ai-checked
+start: open
+readings:
+  木曜日: もくようび
+  水曜日: すいようび
+  六時十五分: ろくじじゅうごふん
+  六時半: ろくじはん
+  六時四十分: ろくじよんじゅっぷん
+  七時十分: しちじじゅっぷん
+  三時: さんじ
+  二十分: にじゅっぷん
+  一時間: いちじかん
+  千五百円: せんごひゃくえん
+  六月四日: ろくがつよっか
+  十日: とおか
+  半年: はんとし
+  九月: くがつ
+  三月: さんがつ
+  昨日: きのう
+  中村: なかむら
+  歯医者: はいしゃ
+  詰め物: つめもの
+  右下: みぎした
+  診察券: しんさつけん
+  待合室: まちあいしつ
+  定期検診: ていきけんしん
+  検診: けんしん
+  歯みがき: はみがき
+  角: かど
+  何: なに
+  十分: じゅっぷん   # 十分ぐらい／十分ほど遅れる: minutes, never じゅうぶん here
+senses:
+  詰め物: { id: 1659660, sense: 3 }   # "(dental) filling"
+  角: { id: 1206110, sense: 1 }    # 詰め物の角: "corner, edge"
+  長引く: 1610950
+nodes:
+  open:
+    type: line
+    text: 木曜日、六時十五分。夕方の打ち合わせが長引いて、やっと会社を出た。歯医者の予約は、六時半だ。昨日、三時の休憩で、中村さんが配ってくれた固いおせんべいをかんだら、右下の一番奥の詰め物の角が、少し欠けてしまった。
+    source: authored
+    hints:
+      ja: 会社を出るのが遅くなりました。歯医者の予約は六時半です。昨日、おせんべいを食べて、歯の詰め物が少しこわれました。
+      note: 「長引く」＝予定より長くなる。「欠ける」＝かたいものの一部が、取れてなくなる。「詰め物」＝歯の穴に入れたもの。
+      en: Thursday, quarter past six. The late-afternoon meeting ran long, and I've only just left the office. My dentist appointment is at half past six. Yesterday at the three o'clock break I bit into one of the hard rice crackers Nakamura-san handed round, and a corner of the filling in my lowest back tooth on the right chipped off.
+    teach: { words: [長引く, 欠ける, 詰め物, 角] }
+    next: late
+
+  late:
+    type: line
+    text: 昨日のうちに電話して、今日の最後の時間を取ってもらった。でも、急いでも、歯医者に着くのは六時四十分ごろだ。十分ぐらい、遅れる。
+    source: authored
+    hints:
+      ja: 予約は昨日しました。今日は、予約の時間に十分ぐらい遅れます。
+      note: 「昨日のうちに」＝昨日が終わる前に。「遅れる」＝決まった時間より、あとになる。
+      en: I phoned yesterday and they gave me today's last appointment. But even if I hurry, I'll get to the dentist at about twenty to seven. I'll be about ten minutes late.
+    teach: { words: [遅れる] }
+    next: c_call
+
+  # Options 1 and 2 fine (not tracked); option 3 is the slip (not phoning) → slip_think → c_call_again.
+  c_call:
+    type: choice
+    text: 駅の改札の前で、スマホを出した。
+    source: authored
+    hints:
+      ja: 予約の時間に遅れます。どうするか、決めましょう。
+      note: 「改札」＝駅で、切符やカードを使って通るところ。
+      en: In front of the station ticket gates, I take out my phone.
+    options:
+      - { text: （電車に乗る前に、歯医者さんに電話する）, en: "(Phone the dentist before getting on the train)", next: call }
+      - { text: （電話して、遅れても診てもらえるか聞く）, en: "(Phone and ask whether they can still see me if I'm late)", next: call }
+      - text: （十分ぐらいなら、電話しなくても大丈夫だろう）
+        en: "(If it's only about ten minutes, I don't need to call)"
+        next: slip_think
+        etiquette:
+          ja: 予約の時間に遅れる時は、十分ぐらいでも、先に電話する人が多いです。一日の最後の予約なら、受付の人や先生が、自分を待って残ることになります。
+          en: When people are going to be late for an appointment, many phone ahead even for ten minutes. With the last appointment of the day, the reception staff and the dentist end up staying on to wait for you.
+
+  slip_think:
+    type: line
+    text: ……でも、今日の最後の予約だ。私が来るまで、受付の人も先生も、帰れない。何も言わないで待たせるのは、よくない。
+    source: authored
+    hints:
+      ja: 最後の予約なので、歯医者の人たちは、あなたを待っています。電話をしたほうがいいです。
+      note: 「待たせる」＝人を待つようにさせる。
+      en: ...But it's the last appointment of the day. Until I arrive, neither the receptionist nor the dentist can go home. Keeping them waiting without a word isn't right.
+    next: c_call_again
+
+  c_call_again:
+    type: choice
+    text: 電車が来るまで、まだ二分ある。
+    source: authored
+    hints:
+      ja: 電車の前に、電話をしましょう。
+      note: 「〜まで」＝その時までの間。
+      en: There are still two minutes until the train comes.
+    options:
+      - { text: （電車に乗る前に、歯医者さんに電話する）, en: "(Phone the dentist before getting on the train)", next: call }
+      - { text: （電話して、遅れても診てもらえるか聞く）, en: "(Phone and ask whether they can still see me if I'm late)", next: call }
+
+  call:
+    type: line
+    text: 電話をかけた。「六時半に予約している{player}です。すみません、仕事が長引いて、十分ほど遅れそうなんですが、大丈夫でしょうか」
+    source: authored
+    hints:
+      ja: 歯医者に電話して、名前と、遅れることを言いました。
+      note: 「〜ほど」＝だいたい〜ぐらい。「〜そうなんですが」＝そうなりそうだ、とていねいに言う形。
+      en: "I make the call. \"This is (my name), with a six-thirty appointment. I'm sorry, work ran late and I'm going to be about ten minutes late. Would that be all right?\""
+    next: reception_phone
+
+  reception_phone:
+    type: line
+    speaker: 受付
+    text: お電話、ありがとうございます。最後のお時間ですので、大丈夫ですよ。お気をつけて、いらしてください。
+    source: authored
+    hints:
+      ja: 遅れても大丈夫です。気をつけて来てください。
+      note: 「いらしてください」＝来てください（ていねい）。
+      en: Thank you for calling. It's the last appointment, so that's fine. Take care on your way.
+    next: arrive
+
+  arrive:
+    type: line
+    text: 六時四十分。入り口で靴を脱いで、スリッパにはき替えた。受付で、「遅くなってすみません」と頭を下げた。
+    source: authored
+    hints:
+      ja: 歯医者に着きました。受付で、遅れたことをあやまりました。
+      note: 「Vてすみません」＝自分がしたことを、あやまる言い方。「遅くなって」＝遅くなったことを。「はき替える」＝ほかのはきものに変える。
+      en: "Twenty to seven. At the entrance I take off my shoes and change into slippers. At reception I bow: \"Sorry I'm late.\""
+    teach: { words: [スリッパ], grammar: [g-te-sumimasen] }
+    next: reception
+
+  reception:
+    type: line
+    speaker: 受付
+    text: お待ちしておりました。診察券をお預かりしますね。お呼びするまで、待合室で少々お待ちください。
+    source: authored
+    hints:
+      ja: 来るのを待っていました。カードを出してください。呼ぶまで、待っていてください。
+      note: 「お預かりします」＝しばらく受け取って持っています（ていねい）。「少々」＝少し（ていねい）。
+      en: We've been expecting you. I'll take your patient card. Please wait in the waiting room until we call you.
+    teach: { words: [診察券, 預かる] }
+    next: poster
+
+  poster:
+    type: line
+    style: document
+    text: 【六月四日〜十日　歯と口の健康週間】歯みがきのあとに、フロスを。半年に一度は、歯医者さんで検診を。
+    source: authored
+    hints:
+      ja: 待合室のポスターです。明日から、歯と口の健康のための週です。フロスと、半年に一回の検診をすすめています。
+      note: 「週間」＝七日の間。「半年に一度」＝六か月に一回。「検診」＝病気がないか、調べてもらうこと。
+      en: "[4–10 June: Dental and Oral Health Week] After brushing, floss. See your dentist for a check-up at least once every six months."
+    teach: { words: [週間, 半年, 検診] }
+    next: floss
+
+  floss:
+    type: line
+    text: 明日からだ。三月に先生と約束してから、フロスは、だいたい毎晩使っている。半年に一度の検診は、九月だ。
+    source: authored
+    hints:
+      ja: 三月から、ほとんど毎晩フロスを使っています。次の検診は九月です。
+      note: 「約束する」＝そうする、と相手に言う。「だいたい」＝ほとんど。
+      en: It starts tomorrow. Since I promised the dentist in March, I've used floss most nights. My six-monthly check-up is in September.
+    next: called
+
+  called:
+    type: line
+    speaker: haisha
+    text: お待たせしてすみません。前の方が、少し長引いてしまって。今日は、詰め物が欠けたんですね。
+    source: authored
+    hints:
+      ja: 先生も、待たせたことをあやまっています。前の人の治療が、長くなりました。
+      note: 「お待たせして（すみません）」＝待たせたことを、ていねいにあやまる言い方。
+      en: Sorry to keep you waiting. The patient before you ran a little long. So today, the filling has chipped?
+    teach: { grammar: [g-te-sumimasen] }
+    next: reply
+
+  reply:
+    type: line
+    text: 私のほうが遅れたのに、先生に謝られてしまった。「いえ。昨日の今日で、急にお願いしてすみません」
+    source: authored
+    hints:
+      ja: 遅れたのは自分なのに、先生があやまりました。急に予約したことを、あやまりましょう。
+      note: 「急にお願いしてすみません」＝急に頼んだことを、あやまる言い方。「昨日の今日」＝昨日のことを、今日すぐ。
+      en: "I was the one who was late, and the dentist is apologising to me. \"Not at all. I'm sorry to ask you at such short notice, yesterday for today.\""
+    teach: { words: [謝る], grammar: [g-te-sumimasen] }
+    next: when_q
+
+  # Target: 昨日 (Wednesday at the 三時 break). 今日, 先週, おととい rejected.
+  when_q:
+    type: input
+    text: 先生が、ライトをつけた。「いつ、欠けましたか？」
+    source: authored
+    hints:
+      ja: 欠けたのは、昨日の三時の休憩の時です。「昨日です」と答えましょう。
+      note: 「昨日」は「きのう」と読みます。「〜の時」＝〜をしていた時。
+      en: "The dentist switches on the lamp. \"When did it chip?\""
+    accept:
+      - prefix: ['']
+        core: [昨日, 昨日の三時ごろ, 昨日の三時, 昨日の十五時ごろ, 昨日の午後, 昨日の休憩の時, 昨日の三時の休憩の時, 昨日の休憩中, 昨日のおやつの時, 昨日おせんべいを食べた時, 昨日おせんべいをかんだ時, 昨日の水曜日, 水曜日, 水曜日の三時ごろ]
+      - prefix: [昨日, 昨日の三時ごろ, 昨日の三時, 昨日の十五時ごろ, 昨日の午後, 昨日の休憩の時, 昨日の三時の休憩の時, 昨日の休憩中, 昨日のおやつの時, 昨日おせんべいを食べた時, 昨日おせんべいをかんだ時, 昨日の水曜日, 水曜日, 水曜日の三時ごろ]
+        core: [です, でした]
+      - prefix: [昨日, 昨日の三時ごろ, 昨日の午後, 昨日の休憩中に]
+        core: [欠けました, 欠けたんです]
+      - 昨日おせんべいを食べていて欠けました
+      - 昨日、固いおせんべいをかんで欠けました
+    next: haisha_look
+
+  haisha_look:
+    type: line
+    speaker: haisha
+    text: 昨日ですね。痛みは、ありませんか。……ああ、角が少し欠けていますね。でも、小さくて浅いので、今日、白い詰め物で直せますよ。二十分ぐらいです。麻酔も、いらないと思います。
+    source: authored
+    hints:
+      ja: 欠けたところは、小さいです。今日、すぐ直せます。二十分ぐらいかかります。麻酔はしません。
+      note: 「浅い」＝深くない。「麻酔」＝痛くないようにする薬。「直せる」＝直すことができる。
+      en: Yesterday, then. Any pain? ...Ah, a corner has chipped a little. But it's small and shallow, so we can fix it today with white filling. About twenty minutes. I don't think you'll need anaesthetic either.
+    teach: { words: [痛み, 浅い, 麻酔] }
+    next: c_ask
+
+  # Both fine (not tracked): haisha_hard answers both questions.
+  c_ask:
+    type: choice
+    text: 椅子が、ゆっくり倒れていく。先に聞いておきたいことがある。
+    source: authored
+    hints:
+      ja: 先生に、一つ質問しましょう。どちらを選んでもいいです。
+      note: 「倒れる」＝立っていたものが、横になる。
+      en: The chair tilts slowly back. There's something I want to ask first.
+    options:
+      - { text: 固いものは、もう食べないほうがいいですか。, en: "Should I stop eating hard things?", next: haisha_hard }
+      - { text: 九月の定期検診は、そのままでいいですか。, en: "Is my September check-up still on as it is?", next: haisha_hard }
+
+  haisha_hard:
+    type: line
+    speaker: haisha
+    text: おせんべいは、食べても大丈夫ですよ。ただ、詰め物のある右側では、固いものは、気をつけてかんでくださいね。九月の定期検診は、そのままで大丈夫です。今日は、直すだけですから。
+    source: authored
+    hints:
+      ja: おせんべいを食べてもいいです。でも、右側では、気をつけてください。九月の検診は、変わりません。
+      note: 「そのままで」＝変えないで。「定期検診」＝決まった時に、毎回する検診。
+      en: Rice crackers are fine. But on the right side, where the filling is, bite hard things carefully. Your September check-up stays as it is. Today we're just doing a repair.
+    teach: { words: [右側, 定期検診] }
+    next: repair
+
+  repair:
+    type: line
+    text: 少し削る音がして、白い詰め物を入れて、光を当てた。二十分ほどで終わった。舌で触ると、角がなめらかになっている。
+    source: authored
+    hints:
+      ja: 治療は二十分ぐらいで終わりました。歯の角が、もうざらざらしていません。
+      note: 「削る」＝表面を少しずつ取る。「なめらか」＝ざらざらしないで、つるつるしている。
+      en: There's a little sound of drilling, the white filling goes in, and a light is shone on it. It's done in about twenty minutes. When I touch it with my tongue, the corner is smooth.
+    teach: { words: [削る, 舌, なめらか] }
+    next: haisha_done
+
+  haisha_done:
+    type: line
+    speaker: haisha
+    text: はい、終わりました。一時間ぐらいは、固いものは控えてくださいね。明日から、歯と口の健康週間ですし、フロスも続けてください。
+    source: authored
+    hints:
+      ja: 治療は終わりです。一時間は、かたいものを食べないでください。フロスを続けましょう。
+      note: 「控える」＝しないようにする、少なくする。「〜ですし」＝理由を一つあげる言い方。
+      en: All right, all done. Please avoid hard foods for an hour or so. And Dental and Oral Health Week starts tomorrow, so keep up the floss too.
+    teach: { words: [控える] }
+    next: reception_out
+
+  reception_out:
+    type: line
+    speaker: 受付
+    text: お疲れ様でした。本日は、千五百円です。九月の定期検診のころに、また、はがきでお知らせしますね。お大事にどうぞ。
+    source: authored
+    hints:
+      ja: 今日は千五百円です。九月の検診の前に、はがきが来ます。
+      note: 「お大事に」＝体を大切にしてください、という言葉。
+      en: Thank you for coming. That's one thousand five hundred yen today. We'll send you a postcard again around the time of your September check-up. Take care.
+    next: close
+
+  close:
+    type: line
+    text: 外に出ると、七時十分。細かい雨が降っていて、もうほとんど暗い。中村さんのおせんべいは、これからは、左側でかもう。
+    source: authored
+    hints:
+      ja: 治療が終わって、外に出ました。雨で、暗いです。これからは、左側の歯でかみます。
+      note: 「かもう」＝「かむ」の意向形。「左側」＝左のほう。
+      en: When I come out, it's ten past seven. A fine rain is falling and it's almost dark. From now on, I'll chew Nakamura-san's rice crackers on the left.
+    teach: { words: [左側] }
+    next: done
+
+  done:
+    type: end
