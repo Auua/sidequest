@@ -14,3 +14,7 @@ No Gemini in Build 28: the controller does the language review and records it wi
 - Pins: 主人 1579780/2 (husband), 年配 1469090/2 (elderly), 留める 1310670/6 (fasten), 直通 1431440, しずく 1437210, まつり 1604130. Readings: 何 なん (every kanji 何 here is なん; the boy's なに is kana), 着 ちゃく (noun, for 十時十五分着 in the accepts), 番線, merged times and dates.
 - validate warnings kept: 六月十二日 (merged date), 月見寺, ハルト (names), 座れる (potential; furigana right).
 - Sources: authored. Tatoeba searched (車内では…, 電車の中では…): 11218623 (ご乗車の皆様、車内ではマナーを守りましょう…) is about priority seats and doesn't fit unchanged.
+
+## Claude review (2026-12-27)
+
+Read in full in both companions (base 藤井さん, f-m ハルト; every companion node and its options have the f-m variant, checked). 何番線／何分／なに (g-nan-nani) and 月見町までは／電車の中では (g-joshi-wa) on non-companion nodes; trains agree with canon 111/189 (一番線 is new canon). Narration used こっち for the player in three places (私のかばん／私のとなりの席／私の顔 now). Set `review: ai-checked`.

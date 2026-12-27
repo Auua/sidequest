@@ -13,3 +13,7 @@ No Gemini in Build 28: the controller does the language review and records it wi
 - Pins: 載せる 1600270/9 (publish / post), 既読 2056830, つなぐ 1251900/1, 待ち受け 2848121/2 (phone standby screen; reading override with base 待ち受け so the card isn't 待ち受ける), 除湿機 1711250. Readings: 既読 きどく, 新聞紙, 百枚, 一回, 中敷き.
 - validate warnings kept: 月見寺, ハルト (names); LINE, SNS (Latin); 百枚 (merged); 天ざる, 山菜そば (dish names, not taught); the 待ち受け pin matches nothing in the non-f-m profiles (the word is only in ハルト's variant).
 - Sources: authored (Tatoeba searched 見るだけで: 150100 / 148905 don't fit the scene).
+
+## Claude review (2026-12-27)
+
+Read in full; 新聞紙を入れるだけで／見るだけで／見てるだけで／替えるだけで (g-dake-de) natural; 父 polite; the SNS slip (a stranger's child's face) is a good etiquette point; the rain agrees with news 196. No changes. Set `review: ai-checked`.

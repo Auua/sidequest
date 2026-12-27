@@ -14,3 +14,7 @@ No Gemini in Build 28: the controller does the language review and records it wi
 - Pins: 主人 1579780/2, 株 1208920/3 (plant), 土 1445270 (soil; without it the card read ど "Saturday"), のぼり 1649360 (banner). Readings: 土 つち, 株 かぶ, 千株, 境内, 石段, 山門, 本堂, お越し, 皆様, 何て なんて.
 - validate warnings kept: 月見寺, ハルト (names), 千株 (merged; 株 taught on color), 通れる／させる／たためる (in hints).
 - Sources: authored (Tatoeba searched: 220043 この部屋では走るな is a room rule, not the scene).
+
+## Claude review (2026-12-27)
+
+Read in full in both companions; the board follows news 195 (no branches, no tripods on the 石段); 走るな！／折るなよ from a father to his small son is the natural home of g-na-kinshi; 石段では／境内には (g-joshi-wa); the colour-by-soil explanation correct. No changes. Set `review: ai-checked`.

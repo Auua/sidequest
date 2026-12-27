@@ -15,3 +15,7 @@ No Gemini in Build 28: the controller does the language review and records it wi
 - Pins: 打つ 1408810/8 (make noodles), 山菜 1302860, 奥 1179320/1, 裏 1550190/2 (behind), 会計 1198430/4 (settling the bill); glosses: お品書き, 打ちたて, そば湯. Readings: merged prices, 何名様, 何時, 四時台, 四時十分, そば粉, そば湯, 天ざる.
 - validate warnings kept: 月見寺, ハルト (names); 天ざる (dish name, not taught); merged prices / 何名様 / 二名 / 何時 / 四時台; 打ちたて, そば湯 (merged; glosses); せる (お待たせ, すませる split), お待ち, 座れる (furigana right).
 - Sources: order_ask tatoeba:12556411; the rest authored (228460 いらっしゃいませ、何名様ですか doesn't fit after a queue: the 店の人 says お待たせいたしました first).
+
+## Claude review (2026-12-27)
+
+Read in full in both companions; lunch (昼) instead of the plan's 夕方 is right — canon 189 planned lunch in both profiles and ajisai ends before 十二時 (accepted). お品書き agrees with canon 111; 何名様／何にするか／何時の電車 (g-nan-nani); 四時台までは (g-joshi-wa). No changes. Set `review: ai-checked`.
