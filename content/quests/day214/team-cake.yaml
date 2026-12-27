@@ -1,0 +1,365 @@
+# Day 214, 夕方 at the office (Thursday 1 July 2027; all profiles; story ruling 5; C T). Grey and muggy; this morning
+#   部長 announced 藤井さん's 本配属 at the 十時 朝会 (day214-honhaizoku).
+# Five o'clock. 藤井さん is at 人事 on the third floor (本配属の書類) from 四時半. 中村さん comes back from the 駅前のパン屋
+#   with a box: small cakes from the glass case (canon 172: いちごのショートケーキ, チーズケーキ, レモンのタルト), two of
+#   each for the six. Typed: 中村さん wants the 主役 to choose first and asks the player, her 指導係, which one 藤井さん likes:
+#   the strawberry shortcake (canon 172: 藤井さん chose it) → accept; another cake → branch (中村さん: let her choose);
+#   "ask her" / "don't know" → branch. 中村さん also brought the new name plate from 総務 (総務の人が届けてくれた) and puts
+#   it on 藤井さん's desk: 「開発部　開発チーム　藤井　葵」, the same plastic plate as everyone's (her old one was the paper
+#   「藤井　葵」 from day 121). 藤井さん comes back: 「名札が、変わっています」 (jidoushi), and the cake (中村さんが…買って
+#   きてくれたんですか). At the box, everyone looks at the player; reaching for a cake before the 主役 is the slip
+#   (高橋さん) → c_box_again. 藤井さん takes the strawberry shortcake on every path. 中村さん (off sweets, canon 134/204):
+#   今日だけ. 鈴木さん: last year, when his plate became like everyone's, he too felt suddenly more grown up (になった).
+#   藤井さん: looking at the plate, she suddenly felt happy (うれしくなりました); she'll send a photo of it to her mother.
+#   部長: ケーキ代 — he pays (中村さん: もう領収書、もらってあります). The evening ends with her new plate standing on
+#   the desk (立っている).
+# Canon before today: 121 (paper name plate 「藤井　葵」; 中村さん made 高橋さん's), 134/204 (中村さん off sweets; お祝いだ
+#   から、今日だけ), 172 (駅前のパン屋's three small cakes; 藤井さん chose the strawberry shortcake), 213, 214 朝.
+# Flow: open → nakamura_back → nakamura_box (並んでいる) → ask_cake (input: accept → nakamura_right; branches
+#   other → nakamura_other, ask → nakamura_ask) → n_plate → nakamura_plate (くれた) → n_fujii_back → fujii_plate
+#   (変わっています) → n_plate_text (document) → fujii_cake (くれたんですか) → c_box (two fine; the slip → slip_box →
+#   c_box_again) → fujii_choose → nakamura_today → suzuki_plate (になった) → fujii_happy (くなりました) → buchou_pay →
+#   nakamura_receipt → close (立っている) → done.
+# Grammar (bring-back targets; every node all-profile, no variants):
+#   g-jidoushi-te-iru: nakamura_box (箱の中に、小さいケーキが六つ並んでいる), fujii_plate (あれ……名札が、変わっています),
+#     close (新しい名札が、きちんと立っている). New vs day14/141/180 and this morning's roster: a desk you come back to.
+#   g-kureru (plan: also): nakamura_plate (総務の人が、さっき届けてくれたの), fujii_cake (中村さんが、買ってきてくれたん
+#     ですか).
+#   g-naru (plan: also): suzuki_plate (急に、大人になった気がしました), fujii_happy (名札を見たら、急に、うれしくなりました),
+#     close (窓の外が、少し暗くなってきた).
+# Speech: 中村さん casual; 藤井さん and 鈴木さん polite; 高橋さん Kansai polite (僕); 部長 plain and warm. The player casual
+#   to 中村さん and 藤井さん with gender-neutral endings, so no male variants.
+# Etiquette point (hedged): at a small celebration, people usually let the person being celebrated choose first.
+# validate warnings kept: 四時半 (merged reading), 指導係 (authored gloss pin).
+# Reads: none. Flags set: none.
+id: day214-team-cake
+title: 夕方・新しい名札とケーキ
+review: ai-checked
+start: open
+readings:
+  五時: ごじ
+  五時二十分: ごじにじゅっぷん
+  四時半: よじはん
+  三階: さんがい
+  六つ: むっつ
+  二つ: ふたつ
+  藤井: ふじい
+  鈴木: すずき
+  中村: なかむら
+  高橋: たかはし
+  葵: あおい
+  人事: じんじ
+  本配属: ほんはいぞく
+  指導係: しどうがかり
+  開発部: かいはつぶ
+  総務: そうむ
+  名札: なふだ
+  主役: しゅやく
+  領収書: りょうしゅうしょ
+  パン屋: ぱんや
+  一番: いちばん
+  給湯室: きゅうとうしつ
+senses:
+  人事: { id: 1367870, sense: 2 }
+  本配属: { gloss: "permanent assignment (after probation)" }
+  指導係: { gloss: "mentor, the person in charge of training a new employee" }
+  いちご: 1571460                      # 苺 "strawberry" (not 一期, 一語)
+  ショートケーキ: 1062340
+  タルト: { id: 2071840, sense: 1 }
+  主役: { id: 1326290, sense: 2 }       # 今日の主役: "central figure (of an event)"
+  総務: 1401770
+  並ぶ: { id: 1508380, sense: 1 }
+  書類: 1344200
+  領収書: 1554760
+  給湯室: 2657750
+nodes:
+  open:
+    type: line
+    text: 夕方の五時。藤井さんは、四時半から、三階の人事で、本配属の書類を書いている。そこへ、中村さんが、白い箱を持って戻ってきた。
+    source: authored
+    hints:
+      ja: 夕方です。藤井さんは、人事の部屋で、書類を書いています。中村さんが、箱を持って帰ってきました。
+      note: 「書類」＝仕事で使う、大切な紙。「そこへ」＝ちょうどその時に。
+      en: Five in the evening. Fujii-san has been on the third floor since half past four, filling in her permanent-assignment papers at HR. Just then, Nakamura-san comes back carrying a white box.
+    teach: { words: [書類] }
+    next: nakamura_back
+
+  nakamura_back:
+    type: line
+    speaker: nakamura
+    text: ただいま。駅前のパン屋さんで、ケーキ、買ってきちゃった。今日は、お祝いだからね。
+    source: authored
+    hints:
+      ja: 中村さんは、駅の近くのパン屋で、お祝いのケーキを買ってきました。
+      note: 「〜ちゃった」＝〜てしまった（話し言葉）。「お祝い」＝うれしいことを、みんなで喜ぶこと。
+      en: I'm back. I went and bought cakes at the bakery by the station. It's a celebration today, after all.
+    teach: { words: [お祝い] }
+    next: nakamura_box
+
+  nakamura_box:
+    type: line
+    text: 中村さんが、箱のふたを少し開けた。中に、小さいケーキが六つ並んでいる。いちごのショートケーキ、チーズケーキ、レモンのタルトが、二つずつ。
+    source: authored
+    hints:
+      ja: 箱の中に、ケーキが六つあります。三つの種類が、二つずつです。
+      note: 「並んでいる」＝順番に、横に置いてあるようす（だれが置いたかは言わない）。「〜ずつ」＝同じ数ずつ、分ける。
+      en: Nakamura-san opens the lid of the box a little. Inside, six small cakes sit in a row. Strawberry shortcake, cheesecake and lemon tart, two of each.
+    teach: { words: [並ぶ, いちご, ショートケーキ, タルト], grammar: [g-jidoushi-te-iru] }
+    next: ask_cake
+
+  # accept: the strawberry shortcake (canon 172: 藤井さん chose it), the cake name alone or with a short ending, with or
+  #   without 藤井さんは／たぶん in front. branches: the other two cakes (a fair guess; 中村さん lets her choose);
+  #   "ask her" / "don't know" (also fine). The player answers 中村さん casually, but polite endings are accepted too.
+  ask_cake:
+    type: input
+    speaker: nakamura
+    text: 主役に、一番に選んでもらいたいんだけど……。{player}さん、指導係でしょ。藤井さん、どれが好きか分かる？
+    source: authored
+    hints:
+      ja: 藤井さんが好きなケーキは、どれでしょう。五月に、駅前のパン屋で、藤井さんと一緒にケーキを買いました。たとえば「ショートケーキだと思う」。
+      note: 「主役」＝その日の、中心の人。「一番に」＝だれよりも先に。「〜だと思う」＝自分の考えを言う形。
+      en: I'd like the guest of honour to pick first... You're her mentor, aren't you? Do you know which one she likes?
+    teach: { words: [主役] }
+    accept:
+      - prefix: ['', 藤井さんは, たぶん, 藤井さんは、たぶん, 確か, 藤井さんは、確か]
+        core: [ショートケーキ, ショートケーキだと思う, ショートケーキだと思います, ショートケーキかな, ショートケーキじゃないかな, ショートケーキじゃない, ショートケーキでしょう, ショートケーキです, ショートケーキが好きだと思う, ショートケーキが好きだと思います, ショートケーキが好き, ショートケーキが好きです, ショートケーキがいいと思う, ショートケーキがいいと思います, いちごのショートケーキ, いちごのショートケーキだと思う, いちごのショートケーキだと思います, いちごのショートケーキかな, いちごのショートケーキじゃないかな, いちごのショートケーキじゃない, いちごのショートケーキでしょう, いちごのショートケーキです, いちごのショートケーキが好きだと思う, いちごのショートケーキが好きだと思います, いちごのショートケーキが好き, いちごのショートケーキが好きです, いちごのショートケーキがいいと思う, いちごのショートケーキがいいと思います, いちごのケーキ, いちごのケーキだと思う, いちごのケーキだと思います, いちごのケーキかな, いちごのケーキじゃないかな, いちごのケーキじゃない, いちごのケーキでしょう, いちごのケーキです, いちごのケーキが好きだと思う, いちごのケーキが好きだと思います, いちごのケーキが好き, いちごのケーキが好きです, いちごのケーキがいいと思う, いちごのケーキがいいと思います, いちごの, いちごのだと思う, いちごのだと思います, いちごのかな, いちごのじゃないかな, いちごのじゃない, いちごが好きだと思う, いちごが好き, いちごが好きです]
+      - prefix: ['', この前は, 五月は, この前、]
+        core: [ショートケーキを選んでいた, ショートケーキを選んでいました, ショートケーキを選んだ, ショートケーキを選びました, いちごのショートケーキを選んでいた, いちごのショートケーキを選んでいました, いちごのショートケーキを選んだ, いちごのショートケーキを選びました]
+    next: nakamura_right
+    branches:
+      - accept:
+          - prefix: ['', 藤井さんは, たぶん, 藤井さんは、たぶん]
+            core: [チーズケーキ, チーズケーキだと思う, チーズケーキだと思います, チーズケーキかな, チーズケーキじゃないかな, チーズケーキじゃない, チーズケーキでしょう, チーズケーキです, チーズケーキが好きだと思う, チーズケーキが好き, チーズケーキがいいと思う, レモンのタルト, レモンのタルトだと思う, レモンのタルトだと思います, レモンのタルトかな, レモンのタルトじゃないかな, レモンのタルトじゃない, レモンのタルトでしょう, レモンのタルトです, レモンのタルトが好きだと思う, レモンのタルトが好き, レモンのタルトがいいと思う, タルト, タルトだと思う, タルトだと思います, タルトかな, タルトじゃないかな, タルトじゃない, タルトでしょう, タルトです, タルトが好きだと思う, タルトが好き, タルトがいいと思う]
+        next: nakamura_other
+      - accept:
+          - prefix: ['', うーん、, ごめん、]
+            core: [分からない, 分かりません, わかんない, 知らない, 知りません, 覚えていない, 覚えていません, 本人に聞いてみよう, 本人に聞いたほうがいい, 本人に聞いたほうがいいと思う, 本人に聞いてみたら, 本人に選んでもらおう, 藤井さんに聞いてみよう, 藤井さんに聞いたほうがいい, 藤井さんに選んでもらおう, 藤井さんに聞いてみましょう, 本人に聞いてみましょう]
+        next: nakamura_ask
+
+  nakamura_right:
+    type: line
+    speaker: nakamura
+    text: さすが、指導係！ 私も、いちごだと思ってたの。じゃあ、ショートケーキの一つは、藤井さんのね。
+    source: authored
+    hints:
+      ja: 中村さんも、藤井さんはいちごのケーキが好きだと思っていました。
+      note: 「さすが」＝やっぱり、すごい。「〜と思ってた」＝〜と思っていた（話し言葉）。
+      en: That's her mentor for you! I thought it'd be strawberry too. Then one of the shortcakes is hers.
+    next: n_plate
+
+  nakamura_other:
+    type: line
+    speaker: nakamura
+    text: そう？ 私は、いちごかなって思ってたけど。まあ、選ぶのは本人だからね。三つとも見せよう。
+    source: authored
+    hints:
+      ja: 中村さんは、いちごかな、と思っていました。でも、藤井さんに選んでもらいます。
+      note: 「本人」＝その人自身。ここでは藤井さん。「三つとも」＝三つ全部。
+      en: Really? I thought it might be the strawberry. Well, she's the one choosing. Let's show her all three.
+    next: n_plate
+
+  nakamura_ask:
+    type: line
+    speaker: nakamura
+    text: そうだね。本人に選んでもらうのが、一番だね。
+    source: authored
+    hints:
+      ja: 中村さんは、藤井さんに自分で選んでもらうのがいい、と思いました。
+      note: 「〜てもらう」＝ほかの人に、〜をしてもらう。「一番」＝いちばんいい。
+      en: True. Letting her choose for herself is best.
+    next: n_plate
+
+  n_plate:
+    type: line
+    text: 中村さんは、箱を給湯室の冷蔵庫に入れると、かばんから、小さい包みを出した。
+    source: authored
+    hints:
+      ja: 中村さんは、ケーキを冷蔵庫に入れました。それから、かばんから、小さい物を出しました。
+      note: 「給湯室」＝会社の、お湯をわかしたりする小さい部屋。「包み」＝紙などで包んだもの。
+      en: Nakamura-san puts the box in the fridge in the kitchenette, then takes a small package out of her bag.
+    teach: { words: [給湯室, 包み] }
+    next: nakamura_plate
+
+  nakamura_plate:
+    type: line
+    speaker: nakamura
+    text: それと、これ。藤井さんの新しい名札。総務の人が、さっき届けてくれたの。机に置いておこう。
+    source: authored
+    hints:
+      ja: 中村さんは、会社の総務の人から、藤井さんの新しい名札をもらいました。藤井さんの机に置きます。
+      note: 「総務」＝会社の、みんなのための仕事をする部署。「届ける」＝物を、相手の所に持っていく。「〜てくれる」＝ほかの人が、自分たちのために〜する。
+      en: And this. Fujii-san's new name plate. Someone from General Affairs brought it round just now. Let's put it on her desk.
+    teach: { words: [名札, 総務, 届ける], grammar: [g-kureru] }
+    next: n_fujii_back
+
+  n_fujii_back:
+    type: line
+    text: 五時二十分。藤井さんが、書類のファイルを抱えて戻ってきた。そして、自分の机の前で、足を止めた。
+    source: authored
+    hints:
+      ja: 藤井さんが帰ってきました。自分の机の前で、止まりました。
+      note: 「抱える」＝腕で、胸の前に持つ。「足を止める」＝歩くのをやめる。
+      en: Twenty past five. Fujii-san comes back hugging a folder of papers. Then she stops in front of her desk.
+    teach: { words: [抱える] }
+    next: fujii_plate
+
+  fujii_plate:
+    type: line
+    speaker: fujii
+    text: あれ……名札が、変わっています。
+    source: authored
+    hints:
+      ja: 藤井さんの机の名札が、前と違います。
+      note: 「変わっている」＝前と違うようすになって、今もそのまま。
+      en: Oh... my name plate's changed.
+    teach: { grammar: [g-jidoushi-te-iru] }
+    next: n_plate_text
+
+  n_plate_text:
+    type: line
+    style: document
+    text: 名札「開発部　開発チーム　藤井　葵」
+    source: authored
+    hints:
+      ja: 新しい名札には、部署とチームと、名前が書いてあります。みんなと同じ形の名札です。
+      note: 「開発部」＝ソフトウェアなどを作る部署。前の名札は、紙に名前だけでした。
+      en: 'Name plate: "Development Dept., Development Team — Aoi Fujii"'
+    next: fujii_cake
+
+  fujii_cake:
+    type: line
+    speaker: fujii
+    text: みんなと同じ名札だ……。え、冷蔵庫にケーキ？ 中村さんが、買ってきてくれたんですか。
+    source: authored
+    hints:
+      ja: 藤井さんの名札は、みんなと同じになりました。中村さんがケーキを買ってきたと聞いて、びっくりしています。
+      note: 「〜てくれる」＝ほかの人が、自分のために〜する。
+      en: It's the same plate as everyone's... Huh, cake in the fridge? Nakamura-san, you went and bought it for us?
+    teach: { grammar: [g-kureru] }
+    next: c_box
+
+  # Options 1 and 2 fine (not tracked); option 3 (reaching for one before the 主役) is the slip → slip_box →
+  # c_box_again. On every path 藤井さん takes the strawberry shortcake (canon 172).
+  c_box:
+    type: choice
+    text: 中村さんが、給湯室から箱を持ってきて、机の真ん中で開けた。みんなが、私を見る。
+    source: authored
+    hints:
+      ja: ケーキの箱が開きました。だれから選びますか。今日のお祝いは、だれのためでしょう。
+      note: 「真ん中」＝ちょうど中心のところ。
+      en: Nakamura-san brings the box from the kitchenette and opens it in the middle of the desks. Everyone looks at me.
+    options:
+      - { text: 藤井さん、今日の主役なんだから、先に選んで。, en: "Fujii-san, you're the guest of honour today, so you pick first.", next: fujii_choose }
+      - { text: はい、主役からどうぞ。好きなのを取って。, en: "Go on, guest of honour first. Take the one you like.", next: fujii_choose }
+      - text: わあ、おいしそう。チーズケーキ、もらっていい？
+        en: "Ooh, they look good. Can I have a cheesecake?"
+        next: slip_box
+        etiquette:
+          ja: お祝いでは、ふつう、お祝いされる人に、最初に選んでもらいます。自分から先に手を出すと、少しせっかちに見えることがあります。
+          en: At a celebration, people usually let the person being celebrated choose first. Reaching for one yourself first can come across as a little impatient.
+
+  slip_box:
+    type: line
+    speaker: takahashi
+    text: '{player}さん、ちょっと待ってください。今日の主役は、あっちですよ。'
+    source: authored
+    hints:
+      ja: 高橋さんは、藤井さんが先に選ぶべきだ、と言っています。
+      note: 「あっち」＝あちら（話し言葉）。ここでは藤井さんのほう。
+      en: Hang on a moment, {player}-san. Today's guest of honour is over there.
+    next: c_box_again
+
+  c_box_again:
+    type: choice
+    text: そうだった。今日は、藤井さんのお祝いだ。
+    source: authored
+    hints:
+      ja: 藤井さんに、先に選んでもらいましょう。
+      note: 「そうだった」＝忘れていたことを、思い出した時の言葉。
+      en: Of course. Today's for Fujii-san.
+    options:
+      - { text: ごめん、つい。藤井さん、今日の主役なんだから、先に選んで。, en: "Sorry, I got carried away. Fujii-san, you're the guest of honour, so you pick first.", next: fujii_choose }
+      - { text: ごめん。はい、主役からどうぞ。好きなのを取って。, en: "Sorry. Go on, guest of honour first. Take the one you like.", next: fujii_choose }
+
+  fujii_choose:
+    type: line
+    speaker: fujii
+    text: いいんですか。じゃあ……いちごのショートケーキを、いただきます。
+    source: authored
+    hints:
+      ja: 藤井さんは、いちごのショートケーキを選びました。
+      note: 「いただきます」＝ここでは、「もらいます」のていねいな言い方。
+      en: Are you sure? Then... I'll have a strawberry shortcake.
+    next: nakamura_today
+
+  nakamura_today:
+    type: line
+    speaker: nakamura
+    text: 私は甘いもの、やめてるんだけど……お祝いだから、今日だけね。
+    source: authored
+    hints:
+      ja: 中村さんは、ふだん甘いものを食べません。でも、今日はお祝いなので、食べます。
+      note: 「やめてる」＝やめている（話し言葉）。「〜だけ」＝それ以外はしない。
+      en: I'm off sweet things, but... it's a celebration, so just for today.
+    next: suzuki_plate
+
+  suzuki_plate:
+    type: line
+    speaker: suzuki
+    text: 僕も、去年、名札がみんなと同じになった時、急に、大人になった気がしました。
+    source: authored
+    hints:
+      ja: 鈴木さんも、去年、名札が変わった時に、自分が大人になったように感じました。
+      note: 「〜になる」＝ようすや立場が変わる。「〜気がする」＝そう感じる。
+      en: Last year, when my name plate became the same as everyone's, I suddenly felt like a grown-up too.
+    teach: { words: [大人], grammar: [g-naru] }
+    next: fujii_happy
+
+  fujii_happy:
+    type: line
+    speaker: fujii
+    text: 分かります。名札を見たら、急に、うれしくなりました。写真を撮って、母に送ります。
+    source: authored
+    hints:
+      ja: 藤井さんは、新しい名札を見て、うれしい気持ちになりました。お母さんに、写真を送ります。
+      note: 「うれしくなる」＝うれしい気持ちに変わる。「写真を撮る」＝カメラなどで、写真を作る。
+      en: I know what you mean. When I saw the name plate, I suddenly felt so happy. I'll take a photo and send it to my mum.
+    teach: { words: [うれしい, 撮る], grammar: [g-naru] }
+    next: buchou_pay
+
+  buchou_pay:
+    type: line
+    speaker: yamamoto
+    text: 中村さん、ありがとう。ケーキ代は、私が出すよ。
+    source: authored
+    hints:
+      ja: 部長は、中村さんにお礼を言いました。ケーキのお金は、部長が払います。
+      note: 「〜代」＝〜のためのお金。「出す」＝ここでは、お金を払う。
+      en: Thank you, Nakamura-san. I'll pay for the cakes.
+    next: nakamura_receipt
+
+  nakamura_receipt:
+    type: line
+    speaker: nakamura
+    text: そう言うと思って、領収書、もうもらってあります。
+    source: authored
+    hints:
+      ja: 中村さんは、部長が払うと思っていました。だから、お店で領収書をもらっておきました。
+      note: 「領収書」＝お金を払ったことを書いた紙。「〜てある」＝前にしておいて、その結果がある。
+      en: I thought you'd say that, so I've already got the receipt.
+    teach: { words: [領収書] }
+    next: close
+
+  close:
+    type: line
+    text: 窓の外が、少し暗くなってきた。藤井さんの机の上で、新しい名札が、きちんと立っている。その横で、藤井さんは、いちごを最後まで残して食べていた。
+    source: authored
+    hints:
+      ja: 夕方で、外が暗いです。藤井さんの新しい名札が、机の上にあります。藤井さんは、いちごを最後に食べました。
+      note: 「立っている」＝倒れないで、まっすぐにあるようす。「残す」＝全部使わないで、あとにとっておく。
+      en: It's getting a little darker outside the window. On Fujii-san's desk, the new name plate stands up neatly. Beside it, Fujii-san is eating her cake, saving the strawberry till last.
+    teach: { words: [残す], grammar: [g-jidoushi-te-iru, g-naru] }
+    next: done
+
+  done:
+    type: end
