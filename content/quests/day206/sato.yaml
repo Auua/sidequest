@@ -1,0 +1,370 @@
+# Day 206, 夜 at home (Wednesday 23 June 2027; all profiles; story ruling 4; C). A little after 七時半, cloudy and close,
+#   グリーンハイツ's third-floor corridor. Coming home, the player meets 佐藤さん (３０６) at her door with a small travel
+#   bag: 美和 caught a summer cold (夏風邪), so 佐藤さん stayed two nights at 美和's flat (Mon 21 – Wed 23 June); the fever
+#   is down; she took her a bottle of the 梅シロップ (canon 202). While she was away, 蓮くん (with 中島さん, who had her
+#   key) watered her balcony ミニトマト every day (canon 188); the first one turned red, and 中島さん's LINE photo came in
+#   the middle of lunch at 美和's: 蓮くん won't eat it until he has shown 佐藤さん. Keeping her distance for fear of the
+#   cold is the slip. Saturday: the 夏越の祓 at 駅の近くの神社 (news 209 will report the 茅の輪); 蓮くん wants to go through
+#   the 茅の輪; 中島さん has something on that morning, so 佐藤さん takes him; the player is invited (both answers yes).
+#   Fixed (controller ruling): Sat 26 June, 十時半 at the building entrance (グリーンハイツの入り口), the three walk to
+#   the shrine (before the heat). The way to go through has rules: 佐藤さん will show them on the day (the order is
+#   left to day 209). The left-over ume (canon 202) are in the player's fridge; 佐藤さん: move them to the freezer, then
+#   they can be made into jam any time (still no date). sato +1 (c_invite).
+# Canon before today: 49/66/188/196 (中島さん and 蓮くん in ３０４; 蓮くん waters the ミニトマト), 167 (駅の近くの神社),
+#   202 (about twenty ume left; jam together some time; a bottle for 美和), 91/150 (美和 lives nearby, works partly
+#   from home).
+# Flow: open → sato_back → c_why (both fine) → sato_cold → c_cold (choice; etiquette: keeping away → slip_cold →
+#   c_cold_again) → sato_dakedo (だけど) → sato_tomato (あいだ) → sato_photo (最中に) → photo (document; あいだに) →
+#   c_photo (both fine) → sato_shrine → c_what (both fine) → sato_explain → sato_dakedo2 (だけど) → sato_invite →
+#   c_invite (both fine; sato +1) → sato_time → sato_ume (あいだに) → c_ume (both fine) → sato_freeze → sato_bye → close →
+#   done.
+# Grammar (bring-back targets; all-profile nodes, no variants anywhere):
+#   g-aida-ni: sato_tomato (私が留守にしていたあいだ、…毎日), photo (留守のあいだに、一つ赤くなりました), sato_ume (知らない
+#     あいだに、悪くなっている). New vs day91 (美和 in 東京; the cake).
+#   g-dakedo: sato_dakedo (だけどね、親は…心配なのよ), sato_dakedo2 (ただの草の輪。だけど、くぐったあとは…). 佐藤さん,
+#     older, to a younger neighbour: conversational, as the note says.
+#   g-saichuu (if natural): sato_photo (美和とお昼ご飯の最中に、中島さんから写真が届いたの).
+# Speech: 佐藤さん polite with friendly endings (〜のよ, 〜わ, 〜ね, 〜かしら); 中島さん's LINE polite; the player polite to
+#   佐藤さん (no first person needed: no male variants; 蓮くん is only reported).
+# Etiquette point (hedged): when a neighbour says she has been nursing a sick family member, stepping back for fear of
+#   catching it can sound cold; people usually ask after the patient first.
+# validate warnings kept: 夏越の祓 (authored gloss), 七時半／十時半 (merged readings), LINE, 過ごせる, せる (inflected
+#   or split forms; not taught).
+# Reads: none. Flags set: none. Relationships: sato +1 (c_invite).
+id: day206-sato
+title: 夜・佐藤さんと土曜日の約束
+review: unreviewed
+start: open
+readings:
+  ３０６: さんまるろく
+  美和: みわ
+  七時半: しちじはん
+  月曜日: げつようび
+  土曜日: どようび
+  十時半: じゅうじはん
+  二晩: ふたばん
+  夏風邪: なつかぜ
+  梅シロップ: うめしろっぷ
+  夏越の祓: なごしのはらえ
+  茅の輪: ちのわ
+  茅: ちがや
+  一年: いちねん
+  半年: はんとし
+  ミニトマト: みにとまと
+  留守: るす
+  冷凍庫: れいとうこ
+  中島: なかじま
+  一つ: ひとつ
+senses:
+  夏越の祓: { gloss: "Nagoshi no Harae (shrine purification at the end of June, for the first half of the year)" }
+  茅の輪: 2244590
+  茅: { gloss: "cogon grass (used to make the shrine's ring)" }
+  くぐる: { id: 1609710, sense: 1 }    # 輪をくぐる: "to pass under, to go through"
+  けがれ: { id: 1178990, sense: 1 }
+  はらう: 2183000                     # けがれをはらう: 祓う "to exorcise, to cleanse"
+  張り切る: 1427870
+  留守: { id: 1552760, sense: 1 }
+  うつる: { id: 1158210, sense: 2 }   # 風邪がうつる: "to catch (an illness)"
+  いくつ: { id: 1219960, sense: 2 }   # いくつになっても: "how old"
+  ひく: { id: 1169250, sense: 6 }     # 風邪をひく: "to catch (a cold)"
+nodes:
+  open:
+    type: line
+    text: 七時半すぎ。くもっていて、むしむしする。三階の廊下に上がると、佐藤さんが、小さな旅行かばんを持って、自分の部屋の前に立っていた。
+    source: authored
+    hints:
+      ja: 夜七時半ごろ、家に帰りました。廊下で、かばんを持った佐藤さんに会いました。
+      note: 「むしむしする」＝暑くて、空気がしめっている様子。「廊下」＝部屋と部屋のあいだの、細い通り道。
+      en: A little after half past seven. It's cloudy and muggy. When I come up to the third-floor corridor, Satō-san is standing in front of her flat with a small travel bag.
+    teach: { words: [むしむし, 廊下] }
+    next: sato_back
+
+  sato_back:
+    type: line
+    speaker: sato
+    text: あら、お帰りなさい。私も、今帰ってきたところなの。美和のところに、二晩泊まってきたのよ。
+    source: authored
+    hints:
+      ja: 佐藤さんも、ちょうど帰ってきました。娘の美和さんの家に、二日泊まりました。
+      note: 「〜たところ」＝ちょうど〜したばかり。「二晩」＝夜二回。「泊まる」＝自分の家ではない所で、夜を過ごす。
+      en: Oh, welcome home. I've only just got back myself. I've been staying two nights at Miwa's.
+    teach: { words: [二晩, 泊まる] }
+    next: c_why
+
+  # Both fine (not tracked).
+  c_why:
+    type: choice
+    text: 佐藤さんの顔は、少し疲れているように見える。
+    source: authored
+    hints:
+      ja: 佐藤さんに、何と言いますか。
+      note: 「〜ように見える」＝見たところ、そう感じる。
+      en: Satō-san's face looks a little tired.
+    options:
+      - { text: 美和さんのところに？ 何かあったんですか。, en: "At Miwa-san's? Did something happen?", next: sato_cold }
+      - { text: お帰りなさい。美和さん、お元気でしたか。, en: "Welcome back. How was Miwa-san?", next: sato_cold }
+
+  sato_cold:
+    type: line
+    speaker: sato
+    text: それがね、美和が夏風邪をひいちゃって。月曜日から、あの子の部屋に泊まっていたの。熱はもう下がったから、大丈夫よ。
+    source: authored
+    hints:
+      ja: 美和さんが、夏に風邪をひきました。佐藤さんは、月曜日から、美和さんの部屋にいました。今は、熱が下がりました。
+      note: 「夏風邪」＝夏にひく風邪。「〜ちゃって」＝〜てしまって。「熱が下がる」＝体の熱が、ふつうに戻る。
+      en: Well, you see, Miwa caught a summer cold. I've been staying at her flat since Monday. Her fever's down now, so she's all right.
+    teach: { words: [夏風邪] }
+    next: c_cold
+
+  # Options 1 and 2 fine; option 3 is the slip (stepping back for fear of the cold) → slip_cold → c_cold_again.
+  c_cold:
+    type: choice
+    text: 佐藤さんは、ほっとしたように笑った。
+    source: authored
+    hints:
+      ja: 美和さんが病気だった、と聞きました。何と言いますか。
+      note: 「ほっとする」＝心配がなくなって、安心する。
+      en: Satō-san smiles, as if relieved.
+    options:
+      - { text: それは大変でしたね。美和さん、よくなってよかったです。, en: "That must have been hard. I'm glad Miwa-san is better.", next: sato_dakedo }
+      - { text: 看病、お疲れさまでした。佐藤さんも、少し休んでくださいね。, en: "You must be worn out from looking after her. Do get some rest too.", next: sato_dakedo }
+      - text: えっ、風邪ですか。うつると困るので、少し離れてもいいですか。
+        en: "Oh, a cold? I'd hate to catch it — mind if I stand a bit further away?"
+        next: slip_cold
+        etiquette:
+          ja: 家族の看病をしてきた、と聞いた時、すぐに「うつると困る」と離れると、冷たく聞こえることがあります。ふつうは、まず病気の人の様子を聞いたり、看病した人をねぎらったりします。
+          en: When someone tells you they have been nursing a sick family member, stepping back at once for fear of catching it can sound cold. People usually ask after the patient first, or thank the person for their trouble.
+
+  slip_cold:
+    type: line
+    speaker: sato
+    text: あらあら。私は、うつってないわよ。……でも、そうね。気をつけるわ。
+    source: authored
+    hints:
+      ja: 佐藤さんは、自分は風邪をひいていない、と言っています。少しさびしそうです。
+      note: 「うつる」＝病気が、ほかの人に移る。「あらあら」＝少しおどろいた時の言葉。
+      en: Oh dear. I haven't caught it, you know. ...But, well, I'll be careful.
+    teach: { words: [うつる] }
+    next: c_cold_again
+
+  c_cold_again:
+    type: choice
+    text: 佐藤さんは、かばんを持ち直した。
+    source: authored
+    hints:
+      ja: 言い直しましょう。美和さんのことを、聞きましょう。
+      note: 「持ち直す」＝持ち方を変えて、もう一度持つ。
+      en: Satō-san shifts her grip on her bag.
+    options:
+      - { text: すみません、変なことを言って。美和さん、よくなってよかったです。, en: "Sorry, that was a strange thing to say. I'm glad Miwa-san is better.", next: sato_dakedo }
+      - { text: 失礼しました。看病、お疲れさまでした。, en: "I'm sorry. You must be worn out from looking after her.", next: sato_dakedo }
+
+  sato_dakedo:
+    type: line
+    speaker: sato
+    text: ありがとう。美和はね、もう大人なんだから、一人で大丈夫って言うのよ。だけどね、親は、子どもがいくつになっても、心配なの。
+    source: authored
+    hints:
+      ja: 美和さんは、一人で大丈夫だと言いました。でも、親は、子どもが大人になっても、心配です。
+      note: 「だけど」＝文のはじめで「でも」。家族や近所の人との話でよく使う。「いくつになっても」＝何歳になっても。
+      en: Thank you. Miwa says she's a grown-up now and fine on her own, you know. But a parent worries however old her child gets.
+    teach: { words: [大人, いくつ], grammar: [g-dakedo] }
+    next: sato_tomato
+
+  sato_tomato:
+    type: line
+    speaker: sato
+    text: 私が留守にしていたあいだ、ベランダのミニトマトは、蓮くんが毎日お水をあげてくれたの。中島さんに、鍵を預けていったのよ。
+    source: authored
+    hints:
+      ja: 佐藤さんがいなかった三日間、蓮くんがトマトに水をあげました。佐藤さんは、中島さんに鍵をわたしていました。
+      note: 「〜あいだ」＝その時間、ずっと。「留守」＝家にいないこと。「預ける」＝人に、しばらく持っていてもらう。
+      en: The whole time I was away, Ren-kun watered the cherry tomatoes on my balcony every day. I'd left my key with Nakajima-san.
+    teach: { words: [留守, 預ける], grammar: [g-aida-ni] }
+    next: sato_photo
+
+  sato_photo:
+    type: line
+    speaker: sato
+    text: それでね、美和とお昼ご飯の最中に、中島さんから写真が届いたの。ほら、見て。
+    source: authored
+    hints:
+      ja: 佐藤さんが、美和さんとお昼ご飯を食べている時に、中島さんから写真が来ました。
+      note: 「〜の最中に」＝ちょうど〜している時に。「届く」＝送ったものが、相手の所に来る。
+      en: And then, right in the middle of lunch with Miwa, a photo came from Nakajima-san. Look.
+    teach: { words: [届く], grammar: [g-saichuu] }
+    next: photo
+
+  photo:
+    type: line
+    style: document
+    text: 中島さんのLINE「佐藤さんのお留守のあいだに、トマトが一つ赤くなりました！ 蓮が、佐藤さんに見せるまで、食べないそうです」
+    source: authored
+    hints:
+      ja: 写真には、赤いミニトマトと、指をさしている蓮くんが写っています。蓮くんは、佐藤さんが帰るまで、食べないで待っています。
+      note: 「〜あいだに」＝その時間の中で、一回何かが起こる。「赤くなる」＝ここでは、トマトが食べられる色になる。
+      en: "Nakajima-san's LINE: \"While you were away, one of the tomatoes turned red! Ren says he won't eat it until he's shown you.\""
+    teach: { grammar: [g-aida-ni] }
+    next: c_photo
+
+  # Both fine (not tracked).
+  c_photo:
+    type: choice
+    text: 写真の中で、蓮くんが、赤いトマトを指さして、得意そうな顔をしている。
+    source: authored
+    hints:
+      ja: 写真を見て、何と言いますか。
+      note: 「指さす」＝指で、ものを示す。「得意そう」＝自分がしたことを、うれしく思っている様子。
+      en: In the photo, Ren-kun is pointing at a red tomato, looking very pleased with himself.
+    options:
+      - { text: かわいい！ 蓮くん、毎日がんばってくれたんですね。, en: "How sweet! Ren-kun really did his best every day.", next: sato_shrine }
+      - { text: 食べないで待っているなんて、えらいですね。, en: "Waiting without eating it — good for him.", next: sato_shrine }
+
+  sato_shrine:
+    type: line
+    speaker: sato
+    text: 明日、二人で食べるのよ。……そうそう、その蓮くんのことなんだけど。土曜日、駅の近くの神社で、夏越の祓があるでしょう。蓮くんが、茅の輪をくぐってみたいんですって。
+    source: authored
+    hints:
+      ja: 土曜日に、駅の近くの神社で、夏越の祓という行事があります。蓮くんは、茅の輪くぐりをしたいそうです。
+      note: 「夏越の祓」＝六月の終わりに、神社でする行事。「茅の輪」＝草で作った大きな輪。「くぐる」＝輪や門の下を通りぬける。「〜んですって」＝〜そうです（女の人の話し言葉）。
+      en: We'll eat it together tomorrow. ...Oh yes, speaking of Ren-kun. On Saturday there's the Nagoshi no Harae at the shrine near the station, isn't there? Ren-kun says he wants to try going through the chinowa.
+    teach: { words: [夏越の祓] }
+    next: c_what
+
+  # Both fine (not tracked).
+  c_what:
+    type: choice
+    text: 夏越の祓。名前は、聞いたことがあるような気がする。
+    source: authored
+    hints:
+      ja: 佐藤さんに、何か聞いてみましょう。
+      note: 「〜ような気がする」＝はっきりではないが、そう思う。
+      en: Nagoshi no Harae. I feel as if I've heard the name.
+    options:
+      - { text: なごしのはらえ……って、どんなことをするんですか。, en: "Nagoshi no harae... what do you do there?", next: sato_explain }
+      - { text: 茅の輪って、草でできた大きな輪のことですか。, en: "The chinowa — is that the big ring made of grass?", next: sato_explain }
+
+  sato_explain:
+    type: line
+    speaker: sato
+    text: 一年の半分が終わる時にね、半年分のけがれをはらって、残りの半年を元気に過ごせるように、お願いするの。神社に、茅という草で作った、大きな茅の輪ができるのよ。
+    source: authored
+    hints:
+      ja: 六月の終わりに、半年のあいだの悪いものをなくして、あとの半年も元気でいられるように、神社でお願いします。草で作った大きな輪があります。
+      note: 「けがれ」＝体や心についた、よくないもの。「はらう」＝ここでは、よくないものを取ってなくす。「残り」＝あとにのこった部分。
+      en: When half the year is over, you clear away half a year's impurity and pray to get through the rest of the year in good health. The shrine puts up a big ring made of a grass called chigaya.
+    teach: { words: [けがれ, はらう, 残り, 茅の輪] }
+    next: sato_dakedo2
+
+  sato_dakedo2:
+    type: line
+    speaker: sato
+    text: くぐるのは、ただの草の輪。だけど、くぐったあとは、不思議と気持ちがすっとするのよ。くぐり方にも決まりがあるから、当日、教えるわね。
+    source: authored
+    hints:
+      ja: 草の輪をくぐるだけです。でも、くぐると、気持ちがよくなります。くぐり方は、土曜日に教えてくれます。
+      note: 「だけど」＝前の文と反対のことを言う。「すっとする」＝気持ちが軽くなる。「当日」＝その日。
+      en: It's only a ring of grass you go through. But afterwards, strangely, you feel lighter. There's a proper way to go through it, too, so I'll show you on the day.
+    teach: { words: [くぐる, 不思議, 当日], grammar: [g-dakedo] }
+    next: sato_invite
+
+  sato_invite:
+    type: line
+    speaker: sato
+    text: 中島さんは、土曜日の午前中、ご用事があるんですって。それで、私が蓮くんを連れていくことになったの。{player}さんも、一緒にどうかしら。
+    source: authored
+    hints:
+      ja: 中島さんは土曜日の朝、用事があります。佐藤さんが蓮くんと行きます。あなたも一緒に行きませんか、と聞いています。
+      note: 「用事」＝しなければならないこと。「連れていく」＝ほかの人と一緒に行く。「〜かしら」＝〜だろうか（やわらかい言い方）。
+      en: Nakajima-san has something on on Saturday morning, she says. So I'm the one taking Ren-kun. Would you like to come along too, {player}-san?
+    teach: { words: [用事, 連れる] }
+    next: c_invite
+
+  # Both yes (sato +1): the plan is fixed for every profile (controller ruling).
+  c_invite:
+    type: choice
+    text: 土曜日の午前中は、何も予定がない。
+    source: authored
+    hints:
+      ja: 土曜日の朝は、ひまです。返事をしましょう。
+      note: 「午前中」＝朝から十二時まで。
+      en: I've nothing planned for Saturday morning.
+    options:
+      - { text: ぜひ、ご一緒させてください。, en: "I'd love to come with you.", next: sato_time, effects: { relationships: { sato: 1 } } }
+      - { text: 行きたいです。蓮くんと一緒なら、楽しそうですね。, en: "I'd like to go. With Ren-kun along, it sounds fun.", next: sato_time, effects: { relationships: { sato: 1 } } }
+
+  sato_time:
+    type: line
+    speaker: sato
+    text: よかった。蓮くん、喜ぶわ。暑くなる前に行きたいから、十時半に、下の入り口で待ち合わせましょう。神社までは、三人で歩いていけばいいわね。
+    source: authored
+    hints:
+      ja: 土曜日の十時半に、アパートの入り口で会います。三人で、神社まで歩きます。
+      note: 「待ち合わせる」＝時間と場所を決めて、会う。「入り口」＝建物に入る所。
+      en: Good. Ren-kun will be delighted. I'd like to go before it gets hot, so let's meet at the entrance downstairs at half past ten. We can walk to the shrine, the three of us.
+    teach: { words: [待ち合わせる, 入り口] }
+    next: sato_ume
+
+  sato_ume:
+    type: line
+    speaker: sato
+    text: あ、それから、ジャムにする梅のこと。この暑さでしょう。梅は、冷蔵庫に入れておいても、知らないあいだに、悪くなっていることがあるのよ。まだ、大丈夫？
+    source: authored
+    hints:
+      ja: 暑いので、冷蔵庫の梅も、気がつかないうちに悪くなることがあります。佐藤さんは、梅が大丈夫か聞いています。
+      note: 「知らないあいだに」＝気がつかない時間の中で、いつのまにか。「悪くなる」＝ここでは、食べ物が古くなって、食べられなくなる。
+      en: Oh, and the plums for the jam. In this heat, you know, plums can go off without your noticing, even in the fridge. Are they still all right?
+    teach: { words: [ジャム], grammar: [g-aida-ni] }
+    next: c_ume
+
+  # Both fine (not tracked): the ume are in the fridge (canon 202: kept in a container).
+  c_ume:
+    type: choice
+    text: 梅は、シロップから出して、入れ物に入れたままだ。
+    source: authored
+    hints:
+      ja: 梅は、冷蔵庫の入れ物の中にあります。
+      note: 「入れ物」＝ものを入れておく箱やびん。「〜たまま」＝その時の様子が変わらないで。
+      en: The plums are still in the container I put them in after taking them out of the syrup.
+    options:
+      - { text: はい、入れ物に入れて、冷蔵庫に入れてあります。, en: "Yes, they're in a container in the fridge.", next: sato_freeze }
+      - { text: まだあります。毎日見ていますけど、大丈夫そうです。, en: "I still have them. I look at them every day; they seem fine.", next: sato_freeze }
+
+  sato_freeze:
+    type: line
+    speaker: sato
+    text: それなら、今夜のうちに冷凍庫に移しておいて。凍らせておけば、いつでもジャムにできるから。あわてなくていいのよ。
+    source: authored
+    hints:
+      ja: 梅を冷凍庫に入れてください。凍らせると、長くもつので、ジャムはいつ作ってもいいです。
+      note: 「冷凍庫」＝ものを凍らせる、冷蔵庫のいちばん冷たいところ。「凍らせる」＝こおらせる。「あわてる」＝急いで、落ち着かない。
+      en: In that case, move them to the freezer tonight. Once they're frozen, we can make jam any time. There's no rush.
+    teach: { words: [冷凍庫, 凍る] }
+    next: sato_bye
+
+  sato_bye:
+    type: line
+    speaker: sato
+    text: じゃあ、土曜日ね。蓮くん、きっと朝から張り切っているわよ。おやすみなさい。
+    source: authored
+    hints:
+      ja: 土曜日に会いましょう。蓮くんは、朝から元気いっぱいだと思います。
+      note: 「張り切る」＝やる気がいっぱいで、元気がある。
+      en: Saturday, then. Ren-kun will be raring to go from first thing, I'm sure. Good night.
+    teach: { words: [張り切る] }
+    next: close
+
+  close:
+    type: line
+    text: 部屋に入って、梅の入れ物を冷凍庫に移した。それから、手帳を開いた。「二十六日（土）　十時半　下の入り口　佐藤さん・蓮くん　神社（茅の輪）」。
+    source: authored
+    hints:
+      ja: 梅を冷凍庫に入れました。手帳に、土曜日の約束を書きました。
+      note: 「手帳」＝予定を書く小さなノート。「移す」＝別の場所に入れかえる。
+      en: "In my flat I move the container of plums into the freezer. Then I open my planner: \"Sat 26th, 10:30, entrance downstairs, Satō-san and Ren-kun, shrine (chinowa).\""
+    teach: { words: [手帳] }
+    next: done
+
+  done:
+    type: end
