@@ -105,6 +105,30 @@ describe('digits before 分の', () => {
   })
 })
 
+describe('digits before 分 with no の', () => {
+  const read = (text: string) => tokenize(t, text).map((x) => [x.surface, x.reading])
+  it('is ぷん or ふん by the last digit, alone or before anything', () => {
+    for (const text of ['10分', '10分で着く', '10分かかる', '10分ほど', '30分以上']) expect(read(text)[1], text).toEqual(['分', 'ぷん'])
+    expect(read('１０分で着く')[2]).toEqual(['分', 'ぷん'])
+    expect(read('1分1秒')[1]).toEqual(['分', 'ぷん'])
+    expect(read('5分かかる')[1]).toEqual(['分', 'ふん'])
+    expect(read('10分間')[1]).toEqual(['分間', 'ぷんかん'])
+    expect(read('5分間')[1]).toEqual(['分間', 'ふんかん'])
+  })
+})
+
+describe('五分の with no hour before it', () => {
+  const read = (text: string) => tokenize(t, text).map((x) => [x.surface, x.reading])
+  it('is five minutes (ごふんの)', () => {
+    expect(read('五分の遅れ').slice(0, 3)).toEqual([['五', 'ご'], ['分', 'ふん'], ['の', 'の']])
+    expect(read('十五分の休憩').slice(2, 4)).toEqual([['分', 'ふん'], ['の', 'の']])
+  })
+  it('stays a fraction before a numeral', () => {
+    for (const text of ['五分の一', '五分の二', '五分の1']) expect(read(text)[1], text).toEqual(['分の', 'ぶんの'])
+  })
+  it('leaves 五分五分 alone', () => expect(read('五分五分の勝負')[0]).toEqual(['五分五分', 'ごぶごぶ']))
+})
+
 describe('Latin-letter words', () => {
   it('keep their surface as the reading, with no ruby', () => {
     const toks = tokenize(t, 'rainy season、Good luck!とLINE').filter((x) => /^[A-Za-z]+$/.test(x.surface))

@@ -211,3 +211,39 @@ describe('a typed digit with a kana counter that changes sound', () => {
     expect(m('2ほんください')).toBe(false)
   })
 })
+
+describe('〜点 typed in digits', () => {
+  it('takes 84点 for 八十四点, pinned or not', async () => {
+    for (const readings of ['', '八十四点: はちじゅうよんてん']) {
+      const m = await typed('八十四点です', readings)
+      for (const y of ['84点です', '８４点です', '84てんです', 'はちじゅうよん点です', 'はちじゅうよんてんです', '八十四点です']) expect(m(y), y).toBe(true)
+      for (const n of ['48点です', '84です']) expect(m(n), n).toBe(false)
+    }
+  })
+  it('changes the sound after 1, 8 and 10', async () => {
+    const ok: [string, string][] = [['1点', 'いってん'], ['8点', 'はってん'], ['10点', 'じゅってん'], ['200点', 'にひゃくてん']]
+    for (const [raw, kana] of ok) expect((await typed(raw))(kana), raw).toBe(true)
+    expect((await typed('1点'))('いちてん')).toBe(false)
+  })
+})
+
+describe('digits before 分 with no の, typed', () => {
+  it('takes じゅっぷん', async () => {
+    const m = await typed('10分で着きます')
+    for (const y of ['じゅっぷんでつきます', '10分で着きます', '10ぷんでつきます']) expect(m(y), y).toBe(true)
+    expect(m('じゅうふんでつきます')).toBe(false)
+  })
+})
+
+describe('五分の, typed', () => {
+  it('takes ごふんの and 5分の, not ごぶんの', async () => {
+    const m = await typed('五分の遅れ')
+    for (const y of ['ごふんのおくれ', '5分の遅れ', '五分の遅れ']) expect(m(y), y).toBe(true)
+    expect(m('ごぶんのおくれ')).toBe(false)
+  })
+  it('keeps the fraction 五分の一', async () => {
+    const m = await typed('五分の一')
+    expect(m('ごぶんのいち')).toBe(true)
+    expect(m('ごふんのいち')).toBe(false)
+  })
+})
