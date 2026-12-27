@@ -118,7 +118,7 @@ describe('day217-ume-jam playthrough', () => {
   it('f-m comes back from 若葉台; 蓮くん says お兄ちゃん to male players only', () => {
     quests.forEach((q, i) => {
       expect(textOf(q, 'open').includes('若葉台'), PROFILES[i]).toBe(PROFILES[i] === 'f-m')
-      expect(textOf(q, 'ren_hi').includes('兄'), PROFILES[i]).toBe(PROFILES[i].startsWith('m'))
+      expect(textOf(q, 'ren_hi').includes('兄'), PROFILES[i]).toBe(PROFILES[i]!.startsWith('m'))
     })
   })
 
