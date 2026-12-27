@@ -15,3 +15,7 @@ No Gemini in Build 27: the controller does the language review and records it wi
 - Pins: 寄る 1219680/3 (stop by), 傷む 1432710/2, 溶ける 1546070/2 (dissolve), 漬ける 1433680/2 (pickle), 奥 1179320/1 (the back), 保存 1513940/1; 梅仕事 authored gloss; `readings:` 一・八 いってんはち, 青梅 あおうめ, 一袋 ひとふくろ.
 - validate warnings kept: 六時半, 梅仕事 (authored gloss), 南高梅 (merged name), 1／kg／2 (the 1kg／2kg accepts).
 - Sources: all authored.
+
+## Claude review (2026-12-27)
+
+Read in full; どれが梅シロップ用ですか — こちらのロックが (g-ga-new-info) and 氷に見える／黄色く見える (g-ni-mieru) natural. Canon 181: 佐藤さん *gives* the jar — n_need 「びんも借りられる」 → 「びんも一つ、くれるそうだ」, the option 「お借りするので」 → 「いただけるので」 (note updated); the clerk's 「梅シロップは、梅を何キロ漬けられますか」 → 「梅シロップの梅は、何キロですか」. EN updated. Set `review: ai-checked`.

@@ -13,3 +13,7 @@ No Gemini in Build 27: the controller does the language review and records it wi
 - Pins: 楽 1207230/1 (らく), 外す 1203270/1, しめる 1436570/2 (wear a necktie), 姿 1307710/2, 無理 1530970/5; 六月一日 read ろくがつついたち.
 - validate warnings kept: 六月一日, 九月三十日, 二十八度, 三十年 (merged; not taught), 持ち歩ける (a note).
 - No typed input (plan code C), so no probe. Sources: all authored.
+
+## Claude review (2026-12-27)
+
+Read in full; 若く見える／涼しそうに見える／疲れて見える (g-ni-mieru), あまり暑くない／とても楽 (g-totemo-amari), 私の何が変わった — シャツが半袖です and だれが一番 — 部長が (g-ga-new-info) all natural; 九月まで and 二十八度 agree with news 184. No changes. Set `review: ai-checked`.

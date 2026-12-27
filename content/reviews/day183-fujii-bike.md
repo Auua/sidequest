@@ -15,3 +15,7 @@ No Gemini in Build 27: the controller does the language review and records it wi
 - Pins: 外れる 1203310/1, 汚す 1178960/1, すそ 1373610/1 (hem), 滑る 1208640/3 (be slippery), からっと 1003020/2 (nicely dry); `readings:` merges タメ口 ためぐち, 駐輪場, 水たまり, 真っ黒.
 - validate warnings kept: 六時半, 八時半 (merged), 直せる, 洗える (potentials; not taught).
 - Sources: all authored.
+
+## Claude review (2026-12-27)
+
+Read in full; 藤井さん's plain slip and the タメ口 apology carry g-futsuukei well; 車にスカートを汚された (g-ukemi-mochinushi) natural; the 管理人's chain fix plausible; 除湿機 back at 八時半 and her own arriving Sat 5 June (told to agent F). No changes. Set `review: ai-checked`.

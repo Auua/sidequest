@@ -15,3 +15,7 @@ No Gemini in Build 27: the controller does the language review and records it wi
 - validate warnings kept: お忙しい, お送り (polite prefix split), せる (させていただく), 六月二日 (merged date), 防げる (potential; not taught), どうしても (authored-gloss pin).
 - Kansai for 高橋さん: 知らん, やったら, 開けへん, 閉じとけます, 取ってありますんで, 切らはる, 書いときましょ.
 - Sources: all authored.
+
+## Claude review (2026-12-27)
+
+Read in full; g-you-to-omotte-iru (four nodes) and g-ukemi-mochinushi (手帳をのぞかれた) natural; the privacy reason and the paper pages in the locked drawer are good canon. p_send now says only the waiting-count design goes on Wednesday (D's day185 sends that alone; the notebook screen's design follows); matsuda_last 「井上はいつも、ああなんです」 → 「受付は、いつもこんな感じでして」. EN updated. Set `review: ai-checked`.
