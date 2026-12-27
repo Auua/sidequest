@@ -1,0 +1,328 @@
+# Day 205, 朝 at the town station (Tuesday 22 June 2027; all profiles; story ruling 3; C T). News 205: 大雨、電車に遅れ.
+#   A town slot (location station, not away). Heavy rain: the player walked to the station instead of cycling (canon
+#   143). At 八時 the 北口 board: 大雨の影響で、上下線とも、二十分ほどの遅れ. Her usual 八時十二分 gets her to the office at
+#   八時五十分, so today about 九時十分 (始業 九時; 朝会 十時, canon). A stranger beside her (隣の人, no gender) asks the
+#   駅員 when the next train comes (八時三十二分ごろの見込み) and where to get a 遅延証明書 (at the gate of the station you
+#   get off at, or printed from the railway's website). The player messages 部長 before 始業 (polite; a chatty message
+#   is the slip, caught before sending); 部長 replies (plain, warm) and asks when she'll get in (typed: 九時十分ごろ or
+#   十分ぐらい遅れます; 二十分 and 九時半 are natural too and branch to a short reply). 部長: with a 遅延証明書 it won't
+#   count as late. The train came at 八時三十三分, packed; she got her 遅延証明書 at the office station's gate and
+#   reached the office at 九時十分.
+# Canon before today: day 40 (snow; she phoned 部長; a 遅延証明書 at the gate), 143 (cycling commute; walks in rain),
+#   169 (the 北口; the 駅員), 197 (the 説明書 due today).
+# Flow: open → board (document) → n_calc (にしても: target) → stranger (それにしても, で済む: targets) → stranger_ask
+#   (のでしょうか: target) → ekiin_next → stranger_ask2 (のでしょうか: target) → ekiin_paper → n_msg → c_msg (choice;
+#   etiquette: a chatty message to 部長 → slip_msg → c_msg_again) → b_reply → time_q (typed; branches b_twenty, b_safe)
+#   → b_ok (ずに済む: target) → n_train → paper (document) → close (で済んだ: target) → done.
+# Grammar (bring-back targets; every node all-profile, no variants):
+#   g-te-sumu: stranger (二十分で済めばいいんですけど), b_ok (遅刻にならずに済むから), close (遅れは、二十分で済んだ). New vs
+#     day117 (city hall): a train delay.
+#   g-ni-shite-mo: n_calc (間に合うにしても、間に合わないにしても、部長には一言), stranger (それにしても、すごい雨ですね).
+#     New vs day125 (the moving truck in the rain).
+#   g-no-deshou-ka: stranger_ask (次の電車は、何分ごろになるのでしょうか), stranger_ask2 (遅延証明書は、こちらでいただける
+#     のでしょうか). New vs day44 (a client mail).
+# Speech: 駅員 station keigo (申し訳ございません, お渡ししております); 隣の人 polite; 部長 plain and warm (了解, 〜て, 〜かな,
+#   〜よ). The player's message polite to 部長; no first person anywhere, so no male variants.
+# Etiquette point (hedged): even a quick message to your boss about being late is usually written politely, with the
+#   reason and an apology; a chatty one can read as if it's no big deal.
+# Typed: time_q (九時十分ごろ…, 九時過ぎ…, 十分ぐらい遅れ…; branches: 二十分… → b_twenty, 九時半… → b_safe; 八時五十分,
+#   八時三十二分, 十時 rejected).
+# validate warnings kept: 二十分, 九時半, 六月二十二日 (merged for their readings), おかけ, せる (humble and causative
+#   forms); day205.yaml's "station slot without away place" (a town station slot, as day 40 and 169).
+# Reads: none. Flags set: none.
+id: day205-train-delay
+title: 朝・大雨で二十分の遅れ
+review: unreviewed
+start: open
+readings:
+  火曜日: かようび
+  八時: はちじ
+  八時十二分: はちじじゅうにふん
+  八時三十二分: はちじさんじゅうにふん
+  八時三十三分: はちじさんじゅうさんぷん
+  八時五十分: はちじごじゅっぷん
+  九時: くじ
+  九時十分: くじじゅっぷん
+  九時半: くじはん
+  十時: じゅうじ
+  二十分: にじゅっぷん
+  十分: じゅっぷん
+  六月二十二日: ろくがつにじゅうににち
+  北口: きたぐち
+  上下線: じょうげせん
+  遅延証明書: ちえんしょうめいしょ
+  一言: ひとこと
+  朝会: ちょうかい
+  降り: { reading: おり, base: 降りる, baseReading: おりる }
+  仕方ない: しかたない
+senses:
+  遅延証明書: 2135020
+  見込み: { id: 1604480, sense: 2 }     # 到着の見込み: "expectation, forecast"
+  済む: { id: 1295070, sense: 2 }       # 二十分で済む: "to have a result less severe than expected"
+  改札: { id: 1200840, sense: 2 }       # 北口の改札: "ticket gate"
+  仕方ない: { id: 1305440, sense: 2 }   # この雨じゃ、仕方ない: "cannot be helped"
+nodes:
+  open:
+    type: line
+    text: 火曜日の朝、八時。たたきつけるような雨だ。今日は自転車をやめて、歩いて駅まで来た。北口の改札の前で、たくさんの人が立ち止まっている。
+    source: authored
+    hints:
+      ja: 雨がとても強いです。歩いて駅に来ました。改札の前に、人がたくさんいます。
+      note: 「たたきつける」＝強く打つ。「立ち止まる」＝歩くのをやめて、止まる。「改札」＝駅で、切符やカードを通す所。
+      en: Tuesday morning, eight o'clock. The rain is coming down in sheets. I gave the bike a miss today and walked to the station. In front of the north exit ticket gates, lots of people have stopped in their tracks.
+    teach: { words: [立ち止まる, 改札] }
+    next: board
+
+  board:
+    type: line
+    style: document
+    text: 【運行情報】大雨の影響で、上下線とも、二十分ほどの遅れが出ています。
+    source: authored
+    hints:
+      ja: 雨のせいで、電車が二十分ぐらい遅れています。上りの電車も、下りの電車もです。
+      note: 「影響」＝あることのために、ほかのことが変わること。「上下線」＝上りと下りの、両方の電車。「遅れ」＝遅れること。
+      en: "[Service information] Due to heavy rain, trains in both directions are running about twenty minutes late."
+    teach: { words: [影響, 遅れ] }
+    next: n_calc
+
+  n_calc:
+    type: line
+    text: いつもの八時十二分なら、会社には八時五十分に着く。二十分遅れたら、九時を少し過ぎる。間に合うにしても、間に合わないにしても、部長には一言、連絡しておこう。
+    source: authored
+    hints:
+      ja: いつもは、八時五十分に会社に着きます。今日は、九時を少し過ぎそうです。どちらでも、部長に連絡します。
+      note: 「〜にしても、〜にしても」＝どちらの場合でも。「間に合う」＝決まった時間に、遅れないで着く。「一言」＝短い言葉。
+      en: With my usual 8:12, I get to the office at 8:50. Twenty minutes late means a bit past nine. Whether I make it or not, I'll drop the manager a line.
+    teach: { words: [間に合う, 連絡], grammar: [g-ni-shite-mo] }
+    next: stranger
+
+  stranger:
+    type: line
+    speaker: 隣の人
+    text: それにしても、すごい雨ですね。二十分で済めばいいんですけど。
+    source: authored
+    hints:
+      ja: 隣の人も、雨がひどいと思っています。遅れが二十分より長くならないといいと思っています。
+      note: 「それにしても」＝それはそうと、やっぱり。「〜で済む」＝それだけで終わる。もっと悪くならない。
+      en: Still, what rain, eh? I hope it stays at twenty minutes.
+    teach: { words: [済む], grammar: [g-ni-shite-mo, g-te-sumu] }
+    next: stranger_ask
+
+  stranger_ask:
+    type: line
+    speaker: 隣の人
+    text: あ、すみません。次の電車は、何分ごろになるのでしょうか。
+    source: authored
+    hints:
+      ja: 隣の人は、駅員さんに、次の電車の時間をていねいに聞いています。
+      note: 「〜のでしょうか」＝「〜んですか」の、ていねいで、やわらかい聞き方。
+      en: Oh, excuse me. Roughly what time will the next train be, do you know?
+    teach: { grammar: [g-no-deshou-ka] }
+    next: ekiin_next
+
+  ekiin_next:
+    type: line
+    speaker: ekiin
+    text: ご迷惑をおかけして、申し訳ございません。次の電車は、八時三十二分ごろの到着の見込みです。
+    source: authored
+    hints:
+      ja: 駅員さんは、あやまっています。次の電車は、八時三十二分ごろに来そうです。
+      note: 「見込み」＝たぶんそうなる、という予想。「ご迷惑をおかけする」＝相手を困らせる（ていねい）。
+      en: We apologise for the inconvenience. The next train is expected to arrive at around 8:32.
+    teach: { words: [見込み, 迷惑] }
+    next: stranger_ask2
+
+  stranger_ask2:
+    type: line
+    speaker: 隣の人
+    text: 会社に出すので、遅延証明書は、こちらでいただけるのでしょうか。
+    source: authored
+    hints:
+      ja: 隣の人は、会社に出す遅延証明書を、この駅でもらえるか聞いています。
+      note: 「遅延証明書」＝電車が遅れたことを、駅が証明する紙。「いただける」＝もらえる（ていねい）。
+      en: It's for my company — can I get a delay certificate here?
+    teach: { words: [遅延証明書], grammar: [g-no-deshou-ka] }
+    next: ekiin_paper
+
+  ekiin_paper:
+    type: line
+    speaker: ekiin
+    text: 遅延証明書は、お降りになる駅の改札でお渡ししております。ホームページから、印刷していただくこともできます。
+    source: authored
+    hints:
+      ja: 遅延証明書は、電車を降りる駅でもらえます。インターネットのページからも、印刷できます。
+      note: 「お降りになる」＝降りる（尊敬語）。「お渡ししております」＝渡しています（謙譲語）。「印刷」＝紙に出すこと。
+      en: Delay certificates are handed out at the ticket gates of the station where you get off. You can also print one from our website.
+    teach: { words: [印刷] }
+    next: n_msg
+
+  n_msg:
+    type: line
+    text: 降りる駅で、もらえばいいんだ。その前に、部長にメッセージを送ろう。始業の前に。
+    source: authored
+    hints:
+      ja: 遅延証明書は、会社の近くの駅でもらいます。今は、九時の前に、部長に連絡します。
+      note: 「始業」＝仕事が始まること。この会社は九時です。
+      en: So I just get one at the station where I get off. Before that, I'll message the manager. Before work starts.
+    teach: { words: [始業] }
+    next: c_msg
+
+  # Options 1 and 2 fine (not tracked); option 3 is the slip (a chatty message to 部長, caught before sending) →
+  # slip_msg → c_msg_again.
+  c_msg:
+    type: choice
+    text: スマホを出して、部長へのメッセージを打つ。
+    source: authored
+    hints:
+      ja: 部長へのメッセージを選びましょう。部長は上の人です。
+      note: 「打つ」＝ここでは、スマホやパソコンで字を入れる。
+      en: I take out my phone and type a message to the manager.
+    options:
+      - text: おはようございます。大雨で電車が二十分ほど遅れていて、始業に少し遅れそうです。申し訳ありません。
+        en: "Good morning. The trains are running about twenty minutes late because of the heavy rain, so I'll be a little late for the start of work. I'm sorry."
+        next: b_reply
+      - text: おはようございます。電車の遅れのため、少し遅刻いたします。ご迷惑をおかけして、すみません。
+        en: "Good morning. Because of a train delay, I'll be slightly late. I'm sorry for the trouble."
+        next: b_reply
+      - text: 部長、電車が遅れてます！ ちょっと遅れます〜。
+        en: "Manager, the trains are late! I'll be a bit late~"
+        next: slip_msg
+        etiquette:
+          ja: 上の人へのメッセージは、短くても、ていねいに書くことが多いです。遅れる理由と、おわびを入れると、気持ちが伝わります。くだけた書き方だと、大したことではないと思っているように読めることがあります。
+          en: Messages to a superior are usually written politely, even short ones. Giving the reason and an apology comes across well; a chatty one can read as if you think it's no big deal.
+
+  slip_msg:
+    type: line
+    text: 送る前に、もう一度読んだ。……これは、友だちへのメッセージだ。部長に送るものじゃない。
+    source: authored
+    hints:
+      ja: このメッセージは、くだけすぎています。部長に送るのは、よくないです。
+      note: 「〜へのメッセージ」＝〜に送るメッセージ。
+      en: Before sending, I read it once more. ...This is a message to a friend. Not something to send the manager.
+    next: c_msg_again
+
+  c_msg_again:
+    type: choice
+    text: 消して、打ち直そう。
+    source: authored
+    hints:
+      ja: もう一度、部長へのていねいなメッセージを選びましょう。
+      note: 「打ち直す」＝もう一度、初めから打つ。
+      en: I'll delete it and type it again.
+    options:
+      - text: おはようございます。大雨で電車が二十分ほど遅れていて、始業に少し遅れそうです。申し訳ありません。
+        en: "Good morning. The trains are running about twenty minutes late because of the heavy rain, so I'll be a little late for the start of work. I'm sorry."
+        next: b_reply
+      - text: おはようございます。電車の遅れのため、少し遅刻いたします。ご迷惑をおかけして、すみません。
+        en: "Good morning. Because of a train delay, I'll be slightly late. I'm sorry for the trouble."
+        next: b_reply
+
+  b_reply:
+    type: line
+    speaker: yamamoto
+    text: おはよう。了解。この雨じゃ、仕方ないね。足元に気をつけて。
+    source: authored
+    hints:
+      ja: 部長から返事が来ました。雨だから、しかたがないと言っています。
+      note: 「了解」＝分かった。「仕方ない」＝ほかに、どうしようもない。「足元」＝歩く時の、足の下。
+      en: Morning. Got it. Can't be helped in this rain. Mind your step.
+    teach: { words: [仕方ない, 足元] }
+    next: time_q
+
+  # Target: 九時十分 (八時五十分 + 二十分) or 十分 late. Branches: 二十分… (the train's delay) → b_twenty; a safe 九時半 →
+  # b_safe. Rejected: 八時五十分, 八時三十二分 (the train, not the office), 十時.
+  time_q:
+    type: input
+    speaker: yamamoto
+    text: 会社には、何時ごろ着けそうかな。
+    source: authored
+    hints:
+      ja: いつもは八時五十分に会社に着きます。電車は二十分遅れています。何時ごろ会社に着きますか。部長には、です・ます で答えましょう。
+      note: 「着けそう」＝着くことが、できそう。「〜かな」＝やわらかい質問。
+      en: Roughly what time do you think you'll get to the office?
+    accept:
+      - prefix: ['', たぶん, 会社には, 会社に着くのは, 着くのは]
+        core: [九時十分ごろです, 九時十分ごろになりそうです, 九時十分ごろに着きます, 九時十分ごろに着きそうです, 九時十分ごろに着けそうです, 九時十分ごろになると思います, 九時十分ぐらいです, 九時十分ぐらいになりそうです, 九時十分くらいです, 九時十分くらいになりそうです, 九時十分です, 九時十分ごろ, 九時十分, 九時十分ごろの予定です, 九時十分には着けると思います, 九時十分には着けそうです, 九時十分には着きます, 九時過ぎです, 九時過ぎになりそうです, 九時過ぎに着きます, 九時過ぎに着きそうです, 九時過ぎになると思います, 九時過ぎ, 九時を少し過ぎそうです, 九時を少し過ぎます, 九時を少し過ぎると思います, 九時ちょっと過ぎです, 九時ちょっと過ぎになりそうです]
+      - prefix: ['', 始業に, 九時に, 九時から]
+        core: [十分ぐらい遅れます, 十分ぐらい遅れそうです, 十分ほど遅れます, 十分ほど遅れそうです, 十分くらい遅れます, 十分くらい遅れそうです, 十分ぐらい遅れると思います, 十分遅れます, 十分遅れそうです, 十分ぐらい遅刻します, 十分ぐらい遅刻しそうです, 十分ほど遅刻します, 十分ほど遅刻しそうです]
+    branches:
+      - accept:
+          - prefix: ['', 電車が, 電車は]
+            core: [二十分ぐらい遅れます, 二十分ぐらい遅れそうです, 二十分ほど遅れます, 二十分ほど遅れそうです, 二十分くらい遅れます, 二十分くらい遅れそうです, 二十分遅れます, 二十分遅れです, 二十分ぐらいです, 二十分ほどです, 二十分です, 二十分ぐらい遅れています, 二十分遅れています]
+        next: b_twenty
+      - accept:
+          - prefix: ['', たぶん, 遅くても, 会社には]
+            core: [九時半ごろです, 九時半ごろになりそうです, 九時半ごろに着きます, 九時半までには着きます, 九時半までに着きます, 九時半までには着けると思います, 九時半には着けると思います, 九時半には着きます, 九時半です, 九時半, 九時半までには]
+        next: b_safe
+    next: b_ok
+
+  b_twenty:
+    type: line
+    speaker: yamamoto
+    text: 電車が二十分か。いつもの電車なら、会社は九時十分ごろだね。
+    source: authored
+    hints:
+      ja: 部長は、電車の二十分の遅れから、会社に着く時間を考えました。九時十分ごろです。
+      note: 「〜か」＝ここでは、分かった、と確かめる言い方。
+      en: Twenty minutes on the train, then. With your usual train, that's about ten past nine here.
+    next: b_ok
+
+  b_safe:
+    type: line
+    speaker: yamamoto
+    text: 九時半か。了解。無理して急がなくていいからね。
+    source: authored
+    hints:
+      ja: 部長は、九時半と聞きました。急がなくていいと言っています。
+      note: 「無理して」＝できないことを、がんばってして。
+      en: Half nine, then. Got it. Don't push yourself to rush.
+    next: b_ok
+
+  b_ok:
+    type: line
+    speaker: yamamoto
+    text: 遅延証明書があれば、遅刻にならずに済むから、忘れずにもらっておいて。朝会は十時だから、急がなくていいよ。
+    source: authored
+    hints:
+      ja: 遅延証明書を出せば、遅刻ではなくなります。だから、もらってきてください。朝会は十時なので、急がなくていいです。
+      note: 「〜ずに済む」＝〜しなくてよくなる（「ならずに」＝ならないで）。「遅刻」＝決まった時間に遅れること。
+      en: With a delay certificate it won't count as being late, so don't forget to pick one up. The morning meeting's at ten, so no need to hurry.
+    teach: { words: [遅刻], grammar: [g-te-sumu] }
+    next: n_train
+
+  n_train:
+    type: line
+    text: 八時三十三分、やっと電車が来た。中は満員で、みんなの傘から、しずくが落ちている。窓の外は、灰色の雨しか見えない。
+    source: authored
+    hints:
+      ja: 電車が来ました。電車の中は、人がいっぱいです。外は、強い雨です。
+      note: 「満員」＝人がいっぱいで、もう入れない。「しずく」＝水の、小さな粒。
+      en: At 8:33 the train finally arrives. It's packed, and drops are falling from everyone's umbrellas. Through the window there's nothing but grey rain.
+    teach: { words: [満員, しずく] }
+    next: paper
+
+  paper:
+    type: line
+    style: document
+    text: 遅延証明書　六月二十二日　朝　大雨のため、電車が二十分遅れたことを証明します。
+    source: authored
+    hints:
+      ja: 会社の近くの駅の改札で、遅延証明書をもらいました。電車が二十分遅れたと書いてあります。
+      note: 「証明する」＝本当だと、はっきり示す。「〜のため」＝〜という理由で（書き言葉）。
+      en: "Delay certificate. 22 June, morning. This certifies that the train was twenty minutes late due to heavy rain."
+    teach: { words: [証明] }
+    next: close
+
+  close:
+    type: line
+    text: 九時十分、会社に着いた。遅れは、結局、二十分で済んだ。部長は「おはよう。大変だったね」と、手を上げただけだった。
+    source: authored
+    hints:
+      ja: 九時十分に会社に着きました。遅れは、二十分だけでした。部長は、やさしく迎えてくれました。
+      note: 「結局」＝いろいろあったが、最後は。「〜で済んだ」＝それだけで終わった。
+      en: "I reach the office at ten past nine. In the end, the delay was only twenty minutes. The manager just raised a hand: \"Morning. Rough one, wasn't it?\""
+    teach: { words: [結局], grammar: [g-te-sumu] }
+    next: done
+
+  done:
+    type: end
