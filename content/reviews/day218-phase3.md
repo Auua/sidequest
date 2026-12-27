@@ -17,3 +17,7 @@ No Gemini in Build 32: the controller does the language review and records it wi
 - No typed node (the plan row is C only).
 - Pins: ネット予約 and ひな形 (glosses), 気になる 1221690/1, 書き始める 2527600/1 (merged from 書き始めよ), 迷う 1532710/2, 共有 1235240/2 (files on a network).
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. One change: 森課長によって考えられた案 → 森課長によって出された案 (he put the idea forward at the retro; hint and EN updated). Dates agree everywhere (Wed 14 July 二時, Fri 30 July); nothing promised. Set `review: ai-checked`.

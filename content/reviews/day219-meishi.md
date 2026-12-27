@@ -18,3 +18,7 @@ No Gemini in Build 32: the controller does the language review and records it wi
 - No typed node (the plan row is C only).
 - Pins: 渡す 1444610/3, 流す (gloss: run a test), 折れる 1385920/2, 出番 1340170/3; 本配属 read ほんはいぞく (not taught).
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. The 名刺 manners (向き, 両手, keep it on the table) are right; 高橋さん's test written last night agrees with ruling 1. Set `review: ai-checked`.

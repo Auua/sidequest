@@ -16,3 +16,7 @@ No Gemini in Build 32: the controller does the language review and records it wi
 - Typed q_where (the 駅員: 何番線でしょうか): grid {'', 上の} × 一番線 forms (13 cores incl. 1番線 digit forms, since 一番線 is a merged reading) plus 下りのホーム／下りの一番線 forms. Probe (real dictionary): 41 answers, 0 mismatches (一番線, いちばんせんです, 1番線, １番線です, 一番線のベンチに座ってます, 上の一番線のベンチです, くだりのホームです, 一番線ですよ accepted; 二番線, 2番線, 上りのホーム, 改札, はい, ベンチです, 一番です, ホームです, 待合室です, 一番線じゃないです rejected).
 - Pins: ずつ 2006560/2, 駅事務室 (gloss), 対応 1409840/3; 駆け上がっ → 駆け上がる, 自動販売機 merged; 下り read くだり (the stairs use 降りる so the override never touches a verb).
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. The 駅員's 接客敬語 and the heatstroke first aid (cool room, water in small sips) are right; g-niyotte is taught in day218-phase3 instead. Set `review: ai-checked`.

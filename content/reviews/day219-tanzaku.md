@@ -17,3 +17,7 @@ No Gemini in Build 32: the controller does the language review and records it wi
 - Slip: c_hang option 3 (pull a branch down to hang it near the top) → staff_slip (bamboo snaps easily; anywhere you can reach) → c_hang_again (two remaining).
 - Pins: こより 1664740, 曇り 1592340/1 (the noun), 自然 1318090/3 (自然に), のぞく 1470840/2, 下がる 1184160/2, ゆるむ (gloss: a face relaxing into a smile).
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. Agrees with the day 219 news; the wish ように is correctly left untagged. Set `review: ai-checked`.
