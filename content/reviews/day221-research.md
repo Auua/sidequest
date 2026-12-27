@@ -18,3 +18,7 @@ No Gemini in Build 32: the controller does the language review and records it wi
 - Typed q_steps (real dictionary, 45 probes): 十二／12／じゅうに with です, でした, ある／あります／ありました, も, 全部で, and the counters ステップ, 個, 画面, 段階, ページ — accepted; fillers and final ね／よ／だよ accepted. 十一, 十三, 十, 三つ, 五つ, 十二回, 十二つ, 十二ぐらい／くらい (the count is exact), 十二かな, たくさん, はい, わかりません — rejected.
 - Pins: 時間切れ 1316000/2, 入力 1466850/2, 年配 1469090/2, ステップ 1070550/4, 途中 1582200/2, 不思議 1492570/2; glosses for the three business names, 会員登録, わかりやすさ. Merged readings 提案書, 美容室.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. The three fictional pages and the 提案書メモ agree with the phase 3 dates (Fri 30 July, Wed 14 July 二時); 藤井さん's point about not pasting other companies' screens is a good slip. Set `review: ai-checked`.

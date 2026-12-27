@@ -17,3 +17,7 @@ No Gemini in Build 32: the controller does the language review and records it wi
   - g-yori-mushiro (optional): tenin_tip (サラダよりむしろ、浅漬けにすると、たくさん食べられますよ).
 - Pins: 寄る 1219680/3, 皮 1483800/2, 浅漬け 1754090, なす 1195240 (not 成す), お得 1002520/1, ふさがる 1602570/3, とれる 1326990/3; glosses 夏野菜, ひげ (corn silk).
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. Prices and the 三本 deal are consistent; rain all day agrees with ruling 1. Set `review: ai-checked`.

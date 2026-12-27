@@ -17,3 +17,7 @@ No Gemini in Build 32: the controller does the language review and records it wi
   - g-kurai-da: open (となりの席の声も、よく聞こえないくらいだ), takahashi_kurai (今夜は、時間を忘れるくらいでしたね).
 - Pins: 生 1378450/7, 鉢 1477090/2, 割れる 1208020/2, 降りる 1589500/2, 持つ 1315720/7, 割る 1208000/1, 会計 1198430/2, ひとりごと 1455670; glosses 留め具, 努力義務. Merged readings 社会人, ひとりごと, 十時四十分, 三名様.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. 高橋さん's wife agrees with canon; the pots, note and damp soil agree with the controller ruling. Set `review: ai-checked`.

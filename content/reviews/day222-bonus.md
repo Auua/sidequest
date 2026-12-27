@@ -17,3 +17,7 @@ No Gemini in Build 32: the controller does the language review and records it wi
   - g-kurai-da: takahashi_kurai (明細を見て、泣きたいくらいでしたわ), fujii_first (本当は、電話したいくらいです). New vs day139.
 - Pins: 明細 1532440/3, 引く 1169250/10, 頼む 1548370/3, 一杯 1165670/2; glosses 支給日, 支給額, 差引支給額, 控除合計, 厚生年金 (JMdict's "welfare pension" is misleading). Merged readings 健康保険, 厚生年金, 所得税, 一杯, 九万円.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. The 明細 sums are right (控除 89,664円, 差引 360,336円; 厚生年金 9.15%, 雇用保険 0.55%); the bonus tax set by last month's salary is correct. Half-width digits kept on purpose. Set `review: ai-checked`.
