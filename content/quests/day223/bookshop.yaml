@@ -1,0 +1,345 @@
+# Day 223, 夕方 at 駅前の商店街 (Saturday 10 July 2027; station slot `away: station-shops`, all profiles; story ruling
+#   7; C T). News 223: 梅雨の中休み, sunny; rain again from Monday. This morning 藤井さん's pots (day223-plants), at noon
+#   the エアコン filter (day223-aircon).
+#   - 本屋「ひだまり書店」 (canon 188: opposite the パン屋, next to the post office; 一階 new books and magazines, the
+#     travel shelf beside the stairs). New canon: a 「夏に読みたい本」 table by the entrance (a summer 文庫 table).
+#   - The summer book: 山口さん's three picks from the library's 夏の読書リスト (canon 185: 『夏休みの地図』 a novel,
+#     grown-ups remembering a childhood summer; 『ひとり旅の朝ごはん』 travel; 『川の音を聞く』 walks by rivers), copied into
+#     her 手帳. At the library on Sat 3 July (day 216) the 読み聞かせ filled her head and she forgot to borrow one; this
+#     summer she will buy one of her own.
+#   - Typed: what she asks the 店員 (any of the three titles, or the summer novels / 文庫 in general; each its own reply;
+#     all lead to the table).
+#   - At the table: picking up the three in turn and not deciding (手に取るばかりで). The 帯 (document). The 店員: people
+#     only look at their phones these days. She picks one (flag `summer_book`).
+#   - The slip: leaving the other two on the magazine shelf nearby → the 店員 puts them back → c_return_again.
+#   - At the till: paid; a paper bag | her own bag (not tracked). Tonight with 麦茶.
+# Canon before today: 185 (山口さん's picks, the flyer on the fridge), 188 (the shop and its layout; photographing pages
+#   inside was the slip there), 216 (the library's 子ども室, Sat 3 July).
+# Flow: open → n_list → memo (document) → n_koto (g-koto-nominal) → q_book (typed, 店員: the title → staff_chizu |
+#   staff_tabi | staff_kawa | staff_other) → n_table → obi (document; g-koto-nominal) → n_bakari (g-bakari-de) →
+#   staff_phone (g-bakari-de) → c_pick (choice; flag summer_book) → c_return (choice; etiquette: leaving the other two on
+#   another shelf → staff_slip → c_return_again) → till → c_bag (both fine) → close → done.
+# Grammar (day 223 targets; every profile, nodes with no variants):
+#   g-bakari-de: n_bakari (三冊を代わる代わる手に取るばかりで、なかなか一冊に決められない — about herself, as the note
+#     allows), staff_phone (スマホを見るばかりで、なかなか本を手に取ってくださらない — a mild complaint). New vs day139.
+#   g-koto-nominal: n_koto (本を読むことが、子どものころの夏の楽しみだった), obi (歩くことは、聞くことだ — a 帯's
+#     catchphrase).
+# Speech: the 店員 polite shop speech (ございます, おかけしますか); the player polite to them; no casual player lines: no
+#   variants.
+# Etiquette point (hedged): in a bookshop, books you have picked up and decided against usually go back where you found
+#   them, not on another shelf.
+# Typed: q_book — 夏休みの地図 (accept); ひとり旅の朝ごはん, 川の音を聞く, the summer novels／文庫 in general (branches).
+# validate warnings kept: 思い出せる (potential of 思い出す, in an option), おかけ (カバーはおかけしますか: honorific お + かける).
+# Flags set: summer_book = chizu | asagohan | kawa (which of 山口さん's three she bought). Reads: none.
+id: day223-bookshop
+title: 夕方・夏の一冊
+review: ai-checked
+start: open
+readings:
+  オレンジ色: おれんじいろ
+  手に取る: てにとる
+  手に取っ: { reading: てにとっ, base: 手に取る }
+  土曜日: どようび
+  夕方: ゆうがた
+  一階: いっかい
+  手帳: てちょう
+  文庫: ぶんこ
+  一冊: いっさつ
+  帯: おび
+  夏休み: なつやすみ
+  麦茶: むぎちゃ
+  山口さん: やまぐちさん
+  ひとり旅: ひとりたび
+  朝ごはん: あさごはん
+  代わる代わる: かわるがわる
+senses:
+  迷う: { id: 1532710, sense: 2 }     # 迷いますよね: "to be unable to make up one's mind"
+  文庫: { id: 1505340, sense: 2 }     # "paperback book"
+  手に取る: 1895840
+  帯: { id: 1410410, sense: 2 }       # a book's paper band
+  台: { id: 1412560, sense: 1 }       # a display table
+nodes:
+  open:
+    type: line
+    text: 土曜日の夕方。駅前の商店街は、まだ明るい。パン屋の前の「ひだまり書店」に入った。
+    source: authored
+    hints:
+      ja: 土曜日の夕方、商店街の本屋に行きました。
+      note: 「書店」＝本屋。「まだ明るい」＝夕方だけど、暗くなっていない。
+      en: Saturday evening. The shopping street by the station is still light. I go into Hidamari Books, across from the bakery.
+    teach: { words: [書店, 明るい] }
+    next: n_list
+
+  n_list:
+    type: line
+    text: 先週、図書館に行った時は、読み聞かせで頭がいっぱいで、本を借りるのを忘れてしまった。だから、今年の夏は、自分の本を一冊、買うことにした。
+    source: authored
+    hints:
+      ja: 先週、図書館で本を借りるのを忘れました。それで、本屋で一冊買うことにしました。
+      note: 「頭がいっぱい」＝ほかのことを考えられないほど、そのことばかり考えている。「〜ことにした」＝〜すると決めた。
+      en: When I went to the library last week, my head was so full of the reading session that I forgot to borrow anything. So this summer I've decided to buy a book of my own.
+    teach: { words: [借りる, 一冊] }
+    next: memo
+
+  memo:
+    type: line
+    style: document
+    text: |-
+      山口さんのおすすめ（夏の読書リストから）
+      『夏休みの地図』（小説）
+      『ひとり旅の朝ごはん』（旅）
+      『川の音を聞く』（散歩）
+    source: authored
+    hints:
+      ja: 手帳のメモです。山口さんがすすめた、三冊の本の名前です。
+      note: 「おすすめ」＝人にすすめる物。「読書」＝本を読むこと。「小説」＝作った話を書いた本。
+      en: "Yamaguchi-san's picks (from the summer reading list): The Summer Holiday Map (novel); Breakfasts on Solo Journeys (travel); Listening to the River (walks)"
+    teach: { words: [おすすめ, 読書, 小説] }
+    next: n_koto
+
+  n_koto:
+    type: line
+    text: 手帳のメモを見ながら、思い出した。暑い夜に、冷たい麦茶を飲みながら本を読むことが、子どものころの夏の楽しみだった。
+    source: authored
+    hints:
+      ja: 子どものころ、夏の夜に、麦茶を飲んで本を読むのが好きでした。
+      note: 「読むことが、楽しみだった」＝読むのが楽しみだった（「〜ことが」で、することを名詞のように言う）。「〜ながら」＝二つのことを、同じ時にする。
+      en: "Looking at the note in my planner, I remember: reading on hot nights with a glass of cold barley tea was my summer treat as a child."
+    teach: { words: [麦茶, 思い出す], grammar: [g-koto-nominal] }
+    next: q_book
+
+  # The three titles in the memo are all natural to ask for, and so are the summer novels in general; each gets its
+  #   own reply, then all go to the table. Grids: title (prefix) × how she asks (core).
+  q_book:
+    type: input
+    speaker: 店員
+    text: いらっしゃいませ。何かお探しですか？
+    source: authored
+    hints:
+      ja: 店の人に、探している本の名前を言いましょう。手帳のメモを見ます。例：「『夏休みの地図』という本は、ありますか」
+      note: 「〜という本」＝〜という名前の本。「〜を探しています」＝見つけたい物を言う。
+      en: "Good evening. Are you looking for anything? (Tell them the title you're after, e.g. 『夏休みの地図』という本は、ありますか: Do you have a book called The Summer Holiday Map?)"
+    accept:
+      - 夏休みの地図という本はありますか
+      - 夏休みの地図
+      - prefix: [夏休みの地図, 『夏休みの地図』, 夏休みの地図という本, 夏休みの地図という小説, 夏休みの地図っていう本, 夏休みの地図って本, 夏休みの地図の文庫]
+        core: [はありますか, ありますか, はありますでしょうか, はございますか, を探しています, を探しているんですが, を探しているんですけど, はどこにありますか, はどこですか, はどちらですか, は置いてありますか, は置いていますか, を置いていますか, を買いたいんですが, が欲しいんですが, です, 置いてありますか, 置いていますか, どこにありますか, どこですか]
+    next: staff_chizu
+    branches:
+      - accept:
+          - ひとり旅の朝ごはん
+          - prefix: [ひとり旅の朝ごはん, 『ひとり旅の朝ごはん』, ひとり旅の朝ごはんという本, ひとり旅の朝ごはんっていう本, ひとり旅の朝ごはんって本]
+            core: [はありますか, ありますか, はありますでしょうか, はございますか, を探しています, を探しているんですが, を探しているんですけど, はどこにありますか, はどこですか, はどちらですか, は置いてありますか, は置いていますか, を置いていますか, を買いたいんですが, が欲しいんですが, です, 置いてありますか, 置いていますか, どこにありますか, どこですか]
+        next: staff_tabi
+      - accept:
+          - 川の音を聞く
+          - prefix: [川の音を聞く, 『川の音を聞く』, 川の音を聞くという本, 川の音を聞くっていう本, 川の音を聞くって本]
+            core: [はありますか, ありますか, はありますでしょうか, はございますか, を探しています, を探しているんですが, を探しているんですけど, はどこにありますか, はどこですか, はどちらですか, は置いてありますか, は置いていますか, を置いていますか, を買いたいんですが, が欲しいんですが, です, 置いてありますか, 置いていますか, どこにありますか, どこですか]
+        next: staff_kawa
+      # Not a title but natural: the summer reading list, a summer novel, the 文庫.
+      - accept:
+          - prefix: [夏に読む本, 夏に読みたい本, 夏の本, 夏の小説, 小説, 文庫, 文庫本, 小説の文庫, 図書館の夏の読書リストの本, 夏の読書リストの本, 読書リストの本]
+            core: [はありますか, ありますか, はございますか, を探しています, を探しているんですが, を探しているんですけど, はどこにありますか, はどこですか, はどちらですか, はどちらにありますか, のコーナーはどこですか, の棚はどこですか]
+        next: staff_other
+
+  staff_chizu:
+    type: line
+    speaker: 店員
+    text: 『夏休みの地図』でしたら、入口の横の「夏に読みたい本」の台にございます。文庫で、よく売れておりますよ。
+    source: authored
+    hints:
+      ja: その本は、入口のそばの、夏の本を集めた台にあります。よく売れている本です。
+      note: 「〜でしたら」＝〜なら（店の人のていねいな言い方）。「台」＝物をのせて見せる、低い机のような物。「売れる」＝買う人が多い。
+      en: The Summer Holiday Map? That's on the "Books for Summer" table beside the entrance. It's a paperback, and it's selling very well.
+    teach: { words: [入口, 台, 売れる] }
+    next: n_table
+
+  staff_tabi:
+    type: line
+    speaker: 店員
+    text: 『ひとり旅の朝ごはん』でしたら、入口の横の「夏に読みたい本」の台にございます。階段の横の、旅の棚にもございますよ。
+    source: authored
+    hints:
+      ja: その本は、入口のそばの、夏の本を集めた台にあります。旅行の本の棚にもあります。
+      note: 「〜でしたら」＝〜なら（店の人のていねいな言い方）。「台」＝物をのせて見せる、低い机のような物。
+      en: Breakfasts on Solo Journeys? That's on the "Books for Summer" table beside the entrance. We have it on the travel shelf by the stairs, too.
+    teach: { words: [入口, 台, 旅] }
+    next: n_table
+
+  staff_kawa:
+    type: line
+    speaker: 店員
+    text: 『川の音を聞く』でしたら、入口の横の「夏に読みたい本」の台にございます。最後の一冊かもしれません。
+    source: authored
+    hints:
+      ja: その本は、入口のそばの、夏の本を集めた台にあります。もう一冊しかないかもしれません。
+      note: 「〜でしたら」＝〜なら（店の人のていねいな言い方）。「台」＝物をのせて見せる、低い机のような物。「最後の一冊」＝もうほかにない、一冊。
+      en: Listening to the River? That's on the "Books for Summer" table beside the entrance. It may be the last copy.
+    teach: { words: [入口, 台, 最後] }
+    next: n_table
+
+  staff_other:
+    type: line
+    speaker: 店員
+    text: 夏の本でしたら、入口の横の「夏に読みたい本」の台にございます。図書館の夏の読書リストの本も、いくつか置いておりますよ。
+    source: authored
+    hints:
+      ja: 夏の本は、入口のそばの台にあります。図書館のリストの本も、あります。
+      note: 「〜でしたら」＝〜なら（店の人のていねいな言い方）。「台」＝物をのせて見せる、低い机のような物。「置いております」＝置いています（ていねいな言い方）。
+      en: For summer reading, there's the "Books for Summer" table beside the entrance. We have several from the library's summer reading list, too.
+    teach: { words: [入口, 台, 図書館] }
+    next: n_table
+
+  n_table:
+    type: line
+    text: 入口の横の台に、文庫がたくさん並んでいる。あった。山口さんの三冊が、ちゃんと全部ある。どの本にも、帯がかかっている。
+    source: authored
+    hints:
+      ja: 台の上に、山口さんがすすめた三冊が全部あります。本に、紙の帯がついています。
+      note: 「文庫」＝小さくて安い、やわらかい表紙の本。「帯」＝本の下のほうに巻いてある、短い紙。宣伝の言葉が書いてある。
+      en: "On the table by the entrance, rows of paperbacks. There they are: all three of Yamaguchi-san's picks. Each has a paper band around it."
+    teach: { words: [文庫, 帯] }
+    next: obi
+
+  obi:
+    type: line
+    style: document
+    text: |-
+      『夏休みの地図』　大人になって、あの夏の地図を、もう一度開く。
+      『ひとり旅の朝ごはん』　旅先の朝ごはん、全国二十四か所。
+      『川の音を聞く』　歩くことは、聞くことだ。
+    source: authored
+    hints:
+      ja: 三冊の帯の言葉です。一冊目は、大人が子どものころの夏を思い出す話。二冊目は、旅行先の朝ごはん。三冊目は、川のそばを歩く本です。
+      note: 「旅先」＝旅行で行った所。「全国」＝国の全部。「歩くことは、聞くことだ」＝歩くのは、（まわりの音を）聞くことと同じだ（「〜ことは」で、することを名詞のように言う）。
+      en: "The Summer Holiday Map: Grown up, you open that summer's map once more. / Breakfasts on Solo Journeys: Breakfasts on the road, twenty-four places across the country. / Listening to the River: To walk is to listen."
+    teach: { words: [旅先, 全国], grammar: [g-koto-nominal] }
+    next: n_bakari
+
+  n_bakari:
+    type: line
+    text: 一冊を開いて、少し読んで、また別の一冊を開く。三冊を代わる代わる手に取るばかりで、なかなか一冊に決められない。
+    source: authored
+    hints:
+      ja: 三冊を、何回も持って見ていますが、どれにするか決められません。
+      note: 「手に取るばかりで、〜ない」＝手に取るだけで、決めることができない。「代わる代わる」＝一つずつ、順番に何回も。
+      en: I open one, read a little, then open another. I keep picking up the three in turn and just can't settle on one.
+    teach: { words: [代わる代わる, 手に取る], grammar: [g-bakari-de] }
+    next: staff_phone
+
+  staff_phone:
+    type: line
+    speaker: 店員
+    text: 迷いますよね。最近は、皆さん、スマホを見るばかりで、なかなか本を手に取ってくださらなくて。どうぞ、ゆっくり選んでください。
+    source: authored
+    hints:
+      ja: 店の人は、今はスマホを見る人が多くて、本を見る人が少ないと言っています。ゆっくり選んでいいそうです。
+      note: 「見るばかりで、〜ない」＝見るだけで、するはずのことをしない（少し残念な気持ち）。「迷う」＝どれにするか、決められない。
+      en: It's hard to choose, isn't it. These days everyone just looks at their phones and hardly anyone picks up a book. Please, take your time choosing.
+    teach: { words: [迷う, 選ぶ], grammar: [g-bakari-de] }
+    next: c_pick
+
+  # Each pick sets summer_book (any is fine).
+  c_pick:
+    type: choice
+    text: 今年の夏の一冊は……。
+    source: authored
+    hints:
+      ja: どの本を買いますか。どれでも大丈夫です。
+      note: 「夏の一冊」＝この夏に読む、一つの本。
+      en: My one book for this summer is…
+    options:
+      - text: 『夏休みの地図』にしよう。子どものころの夏を、思い出せそうだ。
+        en: The Summer Holiday Map. It might bring back the summers I had as a kid.
+        next: c_return
+        effects: { flags: { summer_book: chizu } }
+      - text: 『ひとり旅の朝ごはん』にしよう。読むだけで、旅に出た気分になれそうだ。
+        en: Breakfasts on Solo Journeys. Just reading it might feel like a trip.
+        next: c_return
+        effects: { flags: { summer_book: asagohan } }
+      - text: 『川の音を聞く』にしよう。読んだら、川沿いを歩きたくなりそうだ。
+        en: Listening to the River. After reading it, I'll probably want to walk along the river.
+        next: c_return
+        effects: { flags: { summer_book: kawa } }
+
+  # Options 1 and 2 fine (not tracked); option 3 (leaving the other two on another shelf) is the slip.
+  c_return:
+    type: choice
+    text: 手には、まだ三冊ある。残りの二冊を、どうしよう。
+    source: authored
+    hints:
+      ja: 買わない二冊を、どうしますか。
+      note: 「残り」＝使ったり取ったりしたあとに、残っている物。
+      en: I've still got all three in my hands. What about the other two?
+    options:
+      - { text: もとの場所に、きちんと戻す。, en: "Put them back neatly where they were.", next: till }
+      - { text: 帯をまっすぐに直してから、もとの山の上に戻す。, en: "Straighten their bands, then put them back on their piles.", next: till }
+      - text: レジに行く途中の、雑誌の棚の上に置いていく。
+        en: Leave them on top of the magazine shelf on the way to the till.
+        next: staff_slip
+        etiquette:
+          ja: 本屋では、手に取って、買わないことにした本は、もとの場所に戻すのがふつうです。ほかの棚に置くと、店の人が探して戻さなければなりません。
+          en: In a bookshop, books you picked up and decided against usually go back where you found them. Left on another shelf, the staff have to find them and carry them back.
+
+  staff_slip:
+    type: line
+    speaker: 店員
+    text: あ、お客様、そちらの二冊は、こちらで戻しておきますね。
+    source: authored
+    hints:
+      ja: 店の人が、二冊を、もとの台に戻すと言っています。
+      note: 「お客様」＝店に来た人（ていねいな言い方）。「〜ておきます」＝あとのために、先にします。
+      en: Oh — I'll put those two back for you, don't worry.
+    next: c_return_again
+
+  c_return_again:
+    type: choice
+    text: 店員さんが、二冊を手に取った。しまった。ほかの棚に置いてはいけなかった。
+    source: authored
+    hints:
+      ja: 店の人にあやまって、自分で戻しましょう。
+      note: 「〜てはいけなかった」＝〜しないほうがよかった。
+      en: The assistant picks the two up. Oops. I shouldn't have left them on another shelf.
+    options:
+      - { text: すみません、自分で戻します。, en: "Sorry, I'll put them back myself.", next: till }
+      - { text: すみません。もとの台に、戻しておきます。, en: "Sorry. I'll take them back to the table.", next: till }
+
+  till:
+    type: line
+    speaker: 店員
+    text: ありがとうございます。カバーはおかけしますか。袋は、ご利用になりますか。
+    source: authored
+    hints:
+      ja: 店の人が、本のカバーと、袋がいるかどうか聞いています。
+      note: 「カバーをかける」＝本を、紙で包む。「ご利用になりますか」＝使いますか（ていねいな言い方）。
+      en: Thank you. Would you like a cover on it? And will you be needing a bag?
+    teach: { words: [カバー, 利用] }
+    next: c_bag
+
+  # Both fine (not tracked).
+  c_bag:
+    type: choice
+    text: レジの横に、紙のカバーの見本がある。
+    source: authored
+    hints:
+      ja: 店の人に答えましょう。どちらでも大丈夫です。
+      note: 「見本」＝どんな物か、見せるための物。
+      en: Next to the till there's a sample of the paper cover.
+    teach: { words: [見本] }
+    options:
+      - { text: カバーをお願いします。袋は、大丈夫です。, en: "A cover, please. No bag, thanks.", next: close }
+      - { text: カバーは結構です。袋をお願いします。, en: "No cover, thanks. A bag, please.", next: close }
+
+  close:
+    type: line
+    text: 商店街を出ると、西の空が、オレンジ色になっていた。今夜は、冷たい麦茶を用意して、一ページ目を開こう。
+    source: authored
+    hints:
+      ja: 外は、夕焼けです。今夜、麦茶を飲みながら、買った本を読み始めます。
+      note: 「西の空」＝太陽がしずむほうの空。「用意する」＝前もって、準備する。
+      en: Leaving the shopping street, I see the western sky has turned orange. Tonight I'll get some cold barley tea ready and open to page one.
+    teach: { words: [用意] }
+    next: done
+
+  done:
+    type: end
