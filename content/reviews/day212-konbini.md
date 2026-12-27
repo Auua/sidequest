@@ -15,3 +15,7 @@ No Gemini in Build 31: the controller does the language review and records it wi
 - Pins: 暮れる 1514960/1, 覚める 1206070/1, 並ぶ 1508380/1, 溶ける 1546070/1, 味 1526960/1 (reading あじ: kuromoji み in ソーダ味), お返し 1002640/3, 包む 1584060/2; glosses 冷却シート, 棒アイス. Readings: 晩ご飯 (merged), 入用 いりよう, 一箱, 何度も, 千二百三十円.
 - validate warnings kept: merged readings, glossed words, お待ち／お気, むわっとした.
 - Sources: all authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. Total 千二百三十円, paid 千三百円, change 七十円: consistent. Set `review: ai-checked`.

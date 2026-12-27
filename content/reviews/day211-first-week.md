@@ -13,3 +13,7 @@ No Gemini in Build 31: the controller does the language review and records it wi
 - Pins: 数字 1373060/2, 窓口 1401420/1, 引き続き 1601690/1, 慣れる 1212670/1. Readings: 三日 みっか (kuromoji さんにち), 方 かた (パートの方), 者 もの (パートの者), 様 さま, １人 ひとり, 十二時五十分, 書き足し → 書き足す, merged counts.
 - validate warnings kept: 青葉システム, お送り／お気づき, merged number readings.
 - No typed node (plan: D C). Sources: all authored.
+
+## Claude review (2026-12-27)
+
+Read in full. One change: the sent line 「一時の前に」 → 「一時までに」. Otherwise natural; numbers agree with canon; targets on all-profile nodes. Set `review: ai-checked`.

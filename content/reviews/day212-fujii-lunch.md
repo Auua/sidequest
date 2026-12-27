@@ -14,3 +14,7 @@ No Gemini in Build 31: the controller does the language review and records it wi
 - Pins: 晴れ間 1376480/1, 進む 1365980/7 (箸が進む: appetite), 浮かぶ 1497430/3, 減る 1263120, 当てる 1448860/3, 盛り上がる 1379690/2, 超える 1593070/2. Readings: 一回 いっかい (kuromoji いちかい), 何にしても, 三十日, 三十度.
 - validate warnings kept: 三十度 (merged), せる (凍らせた split; the card is 凍る).
 - No typed node (plan: C). Sources: all authored.
+
+## Claude review (2026-12-27)
+
+Read in full. One change: n_secret's unclear 「何にしても」、三十日が過ぎるまでは、と約束したのだ → 「何にしても、三十日までは、藤井さんには言わないでほしい」と、部長に言われている (keeps 部長's 何にしても from day 205 as his quoted words). Set `review: ai-checked`.

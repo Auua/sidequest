@@ -14,3 +14,7 @@ No Gemini in Build 31: the controller does the language review and records it wi
 - Pins: 崩す 1516260/2, 引き受ける 1601520/1, 無理 1530970/2, 助かる 1344380/3; glosses 読み聞かせ, 子ども室. Readings: 間 あいだ (七月の間), 行っ → 行く (kuromoji おこなっ), 十分 じゅっぷん, 方 かた, 一冊, 郵便局, 九時半. Flyer written チラシ (kana ちらし split into ちら＋し).
 - validate warnings kept: 子ども室／読み聞かせ (glossed), 九時半 (merged), せる (好かれ split).
 - No typed node (plan: C). Sources: all authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. 山口さん's polite-warm speech, the 読み聞かせの会 facts and 『ねこのポストやさん』 agree with the news and controller rulings. Set `review: ai-checked`.
