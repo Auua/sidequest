@@ -1,0 +1,276 @@
+# Day 213, 夜 at home (Wednesday 30 June 2027; all profiles; story ruling 4; C). Rain again (ruling 1). A little after
+#   八時, 佐藤さん (３０６) knocks. The 梅 for jam have been in the player's freezer since day 206 (canon 202: about twenty
+#   left from the 梅シロップ; 206: moved to the freezer, jam any time). 佐藤さん fixes the day (controller ruling): Sun 4
+#   July, 三時, at ３０６, with 蓮くん (中島さん said he might want to help: かもしれません; after his nap he may be a little
+#   late). 佐藤さん asks whether the player has bought sugar yet (もう) — not yet (まだです); 佐藤さん has plenty. Leaving
+#   everything to 佐藤さん (じゃあ、全部お願いします) is the slip; the player offers to bring sugar | a lemon (not tracked).
+#   Bring a clean jar with a lid: jam jars have to be boiled (煮沸しなくてはならない) before use; the player has an empty
+#   jam jar | will buy one (not tracked). Frozen ume go into the pot as they are (凍ったまま). 美和さん is not mentioned
+#   (ruling: she is not there on Sunday; day 217 says why). The player writes it in her 手帳. sato +1 (c_offer, either
+#   fine option).
+# Canon before today: 49/66/188 (中島さん and 蓮くん in ３０４), 202 (jam together some time; 佐藤さん boils bottles before
+#   use; she has spare bottles), 206 (the ume to the freezer; still no date), 209 (茅の輪 with 蓮くん on Saturday).
+# Flow: open → sato_hi → sato_day → c_day (both fine) → sato_ren (かもしれません) → sato_late (かもしれない) → sato_sugar
+#   (もう) → n_notyet (まだです) → sato_plenty → c_offer (two fine, sato +1; leaving it all to her is the slip →
+#   slip_offer → c_offer_again) → sato_jar (なくてはならない) → c_jar (both fine) → sato_frozen → sato_bye → techo → close
+#   → done.
+# Grammar (bring-back targets; every node all-profile, no variants):
+#   g-kamoshiremasen: sato_ren (中島さん's words: 蓮が、手伝いたいと言うかもしれません), sato_late (少し遅れるかもしれない
+#     わね). New vs day3/28/180 and today's office: a child who may come along.
+#   g-mou-mada (plan: also): sato_sugar (お砂糖は、もう買った？), n_notyet (「いえ、まだです」).
+#   g-nakute-wa-naranai (plan: also): sato_jar (使う前に、煮沸しなくてはならないの).
+# Speech: 佐藤さん polite with friendly endings (〜のよ, 〜わね, 〜かしら); the player polite to her (私 only, natural for
+#   either gender in polite speech: no male variants).
+# Etiquette point (hedged): when a neighbour offers to provide everything, people usually offer to bring something
+#   themselves too, rather than leaving it all to her.
+# validate warnings kept: 七月四日, ３０６, 二十個 (merged readings), せる (causative in a hint).
+# Reads: none. Flags set: none. Relationships: sato +1 (c_offer / c_offer_again).
+id: day213-sato
+title: 夜・日曜日の梅ジャム
+review: unreviewed
+start: open
+readings:
+  ３０６: さんまるろく
+  八時: はちじ
+  三時: さんじ
+  日曜日: にちようび
+  四日: よっか
+  七月四日: しちがつよっか
+  十分: じゅうぶん
+  二十個: にじゅっこ
+  蓮: れん
+  中島: なかじま
+  一つ: ひとつ
+  冷凍庫: れいとうこ
+  煮沸: しゃふつ
+  手帳: てちょう
+  梅ジャム: うめじゃむ
+  空き瓶: あきびん
+senses:
+  瓶: 1491120                           # "bottle, jar" (not 甕 かめ)
+  ふた: 1204540                         # "lid" (蓋)
+  煮沸: 1322620
+  空き瓶: 1586240
+  昼寝: 1426370
+  凍る: 1593100
+nodes:
+  open:
+    type: line
+    text: 八時すぎ。また雨が降っている。シャワーから出たところで、ドアをノックする音がした。
+    source: authored
+    hints:
+      ja: 夜八時ごろです。雨です。シャワーのあと、だれかがドアをたたきました。
+      note: 「〜たところで」＝ちょうど〜した時に。「ノック」＝ドアを軽くたたくこと。
+      en: Just after eight. It's raining again. I've just come out of the shower when there's a knock at the door.
+    teach: { words: [ノック] }
+    next: sato_hi
+
+  sato_hi:
+    type: line
+    speaker: sato
+    text: こんばんは。こんな時間に、ごめんなさいね。冷凍庫の梅のことなんだけど、そろそろジャムにしましょうか。
+    source: authored
+    hints:
+      ja: 佐藤さんです。あなたの冷凍庫にある梅で、ジャムを作りたいと言っています。
+      note: 「冷凍庫」＝物を凍らせておく所。「そろそろ」＝もうすぐ、その時だ。
+      en: Good evening. Sorry to call round at this hour. About the plums in your freezer — shall we make the jam soon?
+    teach: { words: [冷凍庫, そろそろ] }
+    next: sato_day
+
+  sato_day:
+    type: line
+    speaker: sato
+    text: 日曜日の三時は、どうかしら。うちで作りましょう。暑い時間だけど、火を使うのは、私の台所のほうが広いから。
+    source: authored
+    hints:
+      ja: 佐藤さんは、日曜日の午後三時に、佐藤さんの家で作りたいです。佐藤さんの台所のほうが、広いです。
+      note: 「どうかしら」＝どうでしょうか（やわらかい言い方）。「火を使う」＝料理で、コンロをつける。
+      en: How about three o'clock on Sunday? Let's make it at mine. It's a hot time of day, but my kitchen's bigger for cooking.
+    teach: { words: [台所] }
+    next: c_day
+
+  # Both fine (not tracked): the player is free at three on Sunday (f-m: she is back from ハルト's by then, day 217).
+  c_day:
+    type: choice
+    text: 日曜日の三時。手帳を思い浮かべる。
+    source: authored
+    hints:
+      ja: 日曜日の三時に、行けると答えましょう。どちらを選んでもいいです。
+      note: 「思い浮かべる」＝頭の中で、見る。
+      en: Three on Sunday. I picture my planner.
+    options:
+      - { text: はい、三時なら大丈夫です。楽しみです。, en: "Yes, three is fine. I'm looking forward to it.", next: sato_ren }
+      - { text: 日曜日の三時ですね。ぜひ、お願いします。, en: "Three on Sunday, then. Yes, please.", next: sato_ren }
+
+  sato_ren:
+    type: line
+    speaker: sato
+    text: よかった。それとね、中島さんに話したら、「蓮が、手伝いたいと言うかもしれません」って。蓮くんも、来るかもしれないのよ。
+    source: authored
+    hints:
+      ja: 佐藤さんは、中島さんにジャムの話をしました。中島さんは、蓮くんも手伝いたいかな、と言いました。
+      note: 「〜かもしれません」＝そうなる可能性があるけれど、はっきりとはわからない。「手伝う」＝人の仕事を、一緒にする。
+      en: Good. And, you know, when I told Nakajima-san, she said, "Ren might say he wants to help." So Ren-kun may come too.
+    teach: { words: [手伝う], grammar: [g-kamoshiremasen] }
+    next: sato_late
+
+  sato_late:
+    type: line
+    speaker: sato
+    text: でも、日曜日は、お昼寝のあとだから、少し遅れるかもしれないわね。
+    source: authored
+    hints:
+      ja: 蓮くんは、日曜日の昼に寝ます。だから、三時に少し遅れて来るかな、と佐藤さんは思っています。
+      note: 「お昼寝」＝昼に、少し寝ること。「〜かもしれない」＝そうなる可能性がある。
+      en: Though on Sundays he has his nap first, so he might be a bit late.
+    teach: { words: [昼寝, 遅れる], grammar: [g-kamoshiremasen] }
+    next: sato_sugar
+
+  sato_sugar:
+    type: line
+    speaker: sato
+    text: そうそう、ジャムのお砂糖は、もう買った？
+    source: authored
+    hints:
+      ja: 佐藤さんは、あなたがジャムのための砂糖を、もう買ったかどうか、聞いています。
+      note: 「もう〜た？」＝もう〜しましたか（話し言葉）。
+      en: Oh yes — have you bought the sugar for the jam yet?
+    teach: { words: [砂糖], grammar: [g-mou-mada] }
+    next: n_notyet
+
+  n_notyet:
+    type: line
+    text: 「いえ、まだです」と答えると、佐藤さんは、うれしそうに手を振った。
+    source: authored
+    hints:
+      ja: あなたは、砂糖はまだ買っていない、と答えました。佐藤さんは、うれしそうです。
+      note: 「まだです」＝まだ、していない。「手を振る」＝手を、左右に動かす。
+      en: '"No, not yet," I say, and Satō-san waves her hand, looking pleased.'
+    teach: { words: [振る], grammar: [g-mou-mada] }
+    next: sato_plenty
+
+  sato_plenty:
+    type: line
+    speaker: sato
+    text: いいの、いいの。うちに、梅シロップの残りの氷砂糖もあるし、お砂糖も、たくさんあるから。
+    source: authored
+    hints:
+      ja: 佐藤さんの家には、砂糖がたくさんあります。買わなくていいと言っています。
+      note: 「残り」＝使ったあとに、まだあるもの。「氷砂糖」＝氷のような、大きい砂糖。
+      en: Never mind, never mind. I've got the rock sugar left over from the plum syrup, and plenty of ordinary sugar too.
+    teach: { words: [残り] }
+    next: c_offer
+
+  # Options 1 and 2 fine (sato +1); option 3 leaves everything to 佐藤さん → slip_offer → c_offer_again.
+  c_offer:
+    type: choice
+    text: 佐藤さんに、何もかもお願いするのは悪い。
+    source: authored
+    hints:
+      ja: 佐藤さんが、砂糖を用意してくれます。あなたも、何か持っていくと言いましょう。
+      note: 「何もかも」＝全部。「悪い」＝ここでは、相手にすまない。
+      en: It wouldn't be right to leave absolutely everything to Satō-san.
+    options:
+      - { text: じゃあ、お砂糖の代わりに、私はレモンを持っていきます。, en: "Then instead of sugar, I'll bring a lemon.", next: sato_jar, effects: { relationships: { sato: 1 } } }
+      - { text: ありがとうございます。でも、梅は私のなので、お砂糖は私が買っていきます。, en: "Thank you. But the plums are mine, so I'll buy and bring the sugar.", next: sato_jar, effects: { relationships: { sato: 1 } } }
+      - text: 本当ですか。じゃあ、全部お願いします。
+        en: "Really? Then I'll leave it all to you."
+        next: slip_offer
+        etiquette:
+          ja: 近所の人が「全部あるから」と言ってくれても、ふつうは、自分も何か持っていく、と言うことが多いです。全部お願いすると、少し遠慮がないように聞こえることがあります。
+          en: Even when a neighbour says she has everything, people usually offer to bring something too. Leaving it all to her can sound a little presumptuous.
+
+  slip_offer:
+    type: line
+    speaker: sato
+    text: あら、全部私なの？ ふふ、いいわよ。でも、梅を持ってくるのは、忘れないでね。
+    source: authored
+    hints:
+      ja: 佐藤さんは笑っています。でも、梅は、あなたが持ってこなければなりません。
+      note: 「ふふ」＝小さく笑う声。
+      en: Oh, all of it on me? Heh, that's fine. But don't forget to bring the plums.
+    next: c_offer_again
+
+  c_offer_again:
+    type: choice
+    text: さすがに、全部はお願いできない。言い直そう。
+    source: authored
+    hints:
+      ja: やっぱり、あなたも何か持っていくと言いましょう。
+      note: 「さすがに」＝いくら〜でも、やはり。
+      en: I can't really leave her everything. Let me put that better.
+    options:
+      - { text: すみません、冗談です。お砂糖の代わりに、私はレモンを持っていきます。, en: "Sorry, only joking. Instead of sugar, I'll bring a lemon.", next: sato_jar, effects: { relationships: { sato: 1 } } }
+      - { text: すみません。梅は私のなので、お砂糖は私が買っていきます。, en: "Sorry. The plums are mine, so I'll buy and bring the sugar.", next: sato_jar, effects: { relationships: { sato: 1 } } }
+
+  sato_jar:
+    type: line
+    speaker: sato
+    text: ありがとう。それから、きれいな瓶を一つ、持ってきてね。ふたがちゃんと閉まるものよ。ジャムの瓶は、使う前に、煮沸しなくてはならないの。
+    source: authored
+    hints:
+      ja: きれいなガラスの瓶を一つ、持っていきます。ふたが閉まる瓶です。ジャムを入れる前に、瓶をお湯でぐつぐつ煮ます。
+      note: 「瓶」＝ガラスの入れ物。「ふた」＝上を閉じるもの。「煮沸」＝お湯でぐつぐつ煮て、きれいにすること。「〜なくてはならない」＝しないとだめ。
+      en: Thank you. And bring one clean jar, would you? One with a lid that closes properly. Jam jars have to be boiled before you use them.
+    teach: { words: [瓶, ふた, 煮沸], grammar: [g-nakute-wa-naranai] }
+    next: c_jar
+
+  # Both fine (not tracked).
+  c_jar:
+    type: choice
+    text: 瓶か。うちに、何かあったかな。
+    source: authored
+    hints:
+      ja: 瓶を、どうしますか。どちらを選んでもいいです。
+      note: 「〜かな」＝自分に聞くような言い方。
+      en: A jar. Have I got anything at home?
+    options:
+      - { text: 食べ終わったジャムの空き瓶があります。洗って、持っていきます。, en: "I've got an empty jam jar. I'll wash it and bring it.", next: sato_frozen }
+      - { text: ちょうどいい瓶がないので、土曜日に、買っておきます。, en: "I haven't got a suitable one, so I'll buy one on Saturday.", next: sato_frozen }
+
+  sato_frozen:
+    type: line
+    speaker: sato
+    text: それで十分。煮沸は、うちでやりましょう。梅は、凍ったままで持ってきてね。溶かさなくていいのよ。
+    source: authored
+    hints:
+      ja: 瓶は、佐藤さんの家で、お湯で煮ます。梅は、冷凍庫から出して、そのまま持っていきます。
+      note: 「凍る」＝水などが、冷たくなって、固くなる。「〜たまま」＝そのようすのままで。「溶かす」＝固いものを、水のようにする。
+      en: That'll do nicely. We'll do the boiling at mine. Bring the plums still frozen. No need to thaw them.
+    teach: { words: [凍る, 溶かす] }
+    next: sato_bye
+
+  sato_bye:
+    type: line
+    speaker: sato
+    text: 今日で、六月も終わりね。じゃあ、日曜日に。おやすみなさい。
+    source: authored
+    hints:
+      ja: 今日は六月の最後の日です。佐藤さんは、日曜日に会いましょう、と言って帰りました。
+      note: 「〜も終わり」＝〜が、もう終わる。
+      en: That's June over with today. See you on Sunday, then. Good night.
+    next: techo
+
+  techo:
+    type: line
+    style: document
+    text: 手帳「七月四日（日曜日）　三時　３０６　佐藤さん・蓮くん　梅ジャム　持っていく物：梅（凍ったまま）、瓶（ふたつき）」
+    source: authored
+    hints:
+      ja: 手帳に、日曜日の予定を書きました。
+      note: 「ふたつき」＝ふたがついている。「持っていく物」＝持っていくもの。
+      en: "My planner: Sun 4 July, 3:00, flat 306, Satō-san & Ren-kun, plum jam. To bring: plums (still frozen), jar (with lid)"
+    next: close
+
+  close:
+    type: line
+    text: 冷凍庫を開けると、梅が二十個ほど、白く凍っていた。日曜日まで、あと四日だ。
+    source: authored
+    hints:
+      ja: 冷凍庫の梅を見ました。二十個ぐらいです。日曜日まで、四日です。
+      note: 「〜ほど」＝だいたい〜ぐらい。
+      en: When I open the freezer, there are about twenty plums, frozen white. Four more days to Sunday.
+    next: done
+
+  done:
+    type: end
