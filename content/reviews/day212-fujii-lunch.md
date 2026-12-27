@@ -6,7 +6,7 @@ No Gemini in Build 31: the controller does the language review and records it wi
 
 ## Author notes
 
-- All profiles; office 昼 in the 休憩室 (ruling 3; C). 20 nodes, 21 teach words; no variants (the player speaks plain to 藤井さん without first person or gendered endings; narration without 私).
+- All profiles; office 昼 in the 休憩室 (ruling 3; C). 17 nodes, 21 teach words; no variants (the player speaks plain to 藤井さん without first person or gendered endings; narration without 私).
 - Ruling 3 / Review Focus 1: the player keeps 部長's confidence (day 205): n_secret recalls the promise (何にしても, until the 30th); no option mentions 部長 or 本配属 (tested). c_support's three options are all fine and none hints at the result.
 - Slip: c_open option 3 (試用期間、明日までだよね。結果、もう聞いた？ with 鈴木さん and 中村さん at the next table) → slip_result (her chopsticks stop; 鈴木さん glances over; 「……まだ、です」) → c_open_again (two apologetic openers).
 - 藤井さん: the result tomorrow or the day after (she thinks); yesterday before going home she went over her own tests again; not sleeping well (last night not at all). 鈴木さん brings her one of two bottles of 麦茶 he froze this morning (首に当てると、気持ちいい). She eats her 卵焼き.

@@ -6,7 +6,7 @@ No Gemini in Build 31: the controller does the language review and records it wi
 
 ## Author notes
 
-- All profiles; town konbini 夕方 六時半 (ruling 3; C T). 25 nodes, 25 teach words; no variants (narration without 私; the player polite to the clerk).
+- All profiles; town konbini 夕方 六時半 (ruling 3; C T). 21 nodes, 25 teach words; no variants (narration without 私; the player polite to the clerk).
 - Choices for ruling 3: too hot to cook after the 真夏日; a お弁当, a pack of 麦茶 tea bags (two left at home; one into the jug before bed), the blue soda-flavoured 棒アイス she often buys here in summer, a box of 冷却シート (last night she kept waking). ¥1,230 = 498 + 248 + 86 + 398; she pays ¥1,300, change ¥70. The receipt: お願いします | 大丈夫です (not tracked).
 - Slip: c_queue option 3 (going to the newly opened till ahead of the man at the front, who hasn't noticed, under a 「一列にお並びください」 sign) → the clerk: this gentleman was first → c_queue_again (two apologies).
 - Typed: warm 「お弁当は温めますか？」 — the hint steers to no heating (she eats after a shower): accept 大丈夫です／そのままで(いいです／お願いします／結構です)／温めなくていいです／温めないでください, with いいえ／いえ, reason prefixes (家で温めるので、／あとで食べるので、), plain forms; branch お願いします／温めてください／温めてもらえますか (→ warm_yes, she has it heated; the clerk keeps the ice apart). Ambiguous いいです and bare はい in neither list (tested as rejected).
