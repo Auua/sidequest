@@ -19,3 +19,7 @@ No Gemini in Build 31: the controller does the language review and records it wi
 - Sources: authored; Tatoeba searched (一員になった, 拍手, 名簿): nothing fits the scene verbatim.
 - validate warnings kept: 朝会 (gloss pin, also in hints), LINE.
 - No typed answers, so no probe.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. Six at the 十時 朝会; 部長 announces the 本配属; 藤井さん's くださいました to the team is right, and g-kureru sits on other nodes. Set `review: ai-checked`.

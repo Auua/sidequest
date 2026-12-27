@@ -18,3 +18,7 @@ No Gemini in Build 31: the controller does the language review and records it wi
 - Sources: authored; Tatoeba searched (結果は出ましたか, 片づけ, 待ち遠しい, 部署になる): nothing fits the scene verbatim.
 - validate warnings kept: 四時半, 五時半, 三か月 (merged readings), 朝会, 振り返り (gloss pins), 書ける, 本当は, せる (tokenizer forms).
 - No typed answers, so no probe.
+
+## Claude review (2026-12-27)
+
+Read in full. Two changes: 部長's 全員、そろっていてくれ → 全員、そろっていてほしい (warmer, as canon has him); the close reordered to 私まで、明日の十時が少し待ち遠しい. The player's まだ is true (canon 205). Set `review: ai-checked`.

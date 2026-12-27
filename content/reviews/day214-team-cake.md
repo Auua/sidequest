@@ -19,3 +19,7 @@ No Gemini in Build 31: the controller does the language review and records it wi
 - Pins (checked against JMdict): いちご 1571460 (苺, not 一期/一語; also lets 苺 match in typed answers), ショートケーキ 1062340, タルト 2071840/1, 主役 1326290/2, 総務 1401770, 並ぶ 1508380/1, 書類 1344200, 領収書 1554760, 給湯室 2657750 (merged with readings:), 人事 1367870/2; 本配属, 指導係 authored glosses. Readings: 五時二十分 ごじにじゅっぷん.
 - Sources: authored; Tatoeba searched (ショートケーキ, 名札, 主役): nothing fits the scene verbatim.
 - validate warnings kept: 四時半 (merged reading), 指導係 (gloss pin).
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. New canon accepted: 鈴木さん's plate changed after his own 本配属 last year; the plate comes from 総務. Set `review: ai-checked`.

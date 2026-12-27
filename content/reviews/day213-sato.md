@@ -19,3 +19,7 @@ No Gemini in Build 31: the controller does the language review and records it wi
 - Sources: authored; Tatoeba searched (ジャム, 煮沸, 瓶): nothing fits the scene verbatim.
 - validate warnings kept: 七月四日, ３０６, 二十個 (merged readings), せる.
 - No typed answers, so no probe.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. Sunday 4 July 三時 at ３０６ with 蓮くん; about twenty frozen 梅; the player brings the 梅 and a jar, plus lemon or sugar (choice). Set `review: ai-checked`.
