@@ -14,3 +14,7 @@ No Gemini in Build 28: the controller does the language review and records it wi
 - validate warnings kept: 三名様, 八章目, 二回目, 五分前 (merged), テストセンター (glossed), せる (させて).
 - Sources: all authored.
 - Probe (real JMdict, f-m): drink_q 49 inputs: every menu drink (生／生ビール／ビール／ハイボール／レモンサワー／サワー／ウーロン茶／うーろん茶／オレンジジュース／ジュース) with で／でお願いします／をお願いします／をください／にします／を一つ(お願いします)／一つ／がいいです／をお願いできますか, とりあえず生(ビール), 私も／僕も／私は／僕は, 同じもので, 鈴木さんと／高橋さんと同じもので(をお願いします), fillers and final ね: all accepted; 日本酒, コーヒー, ワイン, 水, コーラ (not on this menu), 唐揚げ, 枝豆 (food), はい, お願いします, 何でもいいです rejected. 0 unexpected after adding the 私は／僕は grid.
+
+## Claude review (2026-12-27)
+
+Read in full; ご注文は？ (g-gochuumon-wa) and 下見／お代わり (g-renyoukei-meishi) natural; the 「落ちる」 slip is a good 禁句 point; 鈴木さん polite. No changes. Set `review: ai-checked`.

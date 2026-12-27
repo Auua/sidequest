@@ -14,3 +14,7 @@ No Gemini in Build 28: the controller does the language review and records it wi
 - validate warnings kept: お気 (お気をつけください), 管理会社 (glossed), 八時半, 二〇六, 二〇五 (merged, not taught), せる (a note's はっきりさせる).
 - Sources: all authored (tatoeba:161208 私は鍵をどこに置いたか覚えていない。 was the model for fujii_lost, rewritten in her polite speech).
 - Probe (real JMdict, f-m): number_q 47 inputs: 入り口の掲示板／入口／けいじばん／一階の／下の／一階の入り口の掲示板, with です／に書いてあります(ありました／ある／あった)／に貼ってあります(ありました／あった)／にあります(あった)／に出てました／を見ればわかります／を見て, 番号は／管理会社の番号は／みどり管理の番号は, さっき…で見ました, 七時に入り口にお知らせが貼ってありました, 入り口のお知らせ, 一階の入り口です, fillers and final よ／ね: all accepted; スマホ, 部屋, わかりません, 知りません, 管理会社です, みどり管理です, ドア, かばんの中, はい, いいえ, 郵便受け rejected. 0 unexpected after adding に貼ってあった.
+
+## Claude review (2026-12-27)
+
+Read in full; 藤井さん in 206, 山口さん in 205 agree with canon; ありました！ (g-arimashita-hakken) and 鍵は、レインコートの内ポケットでした (g-basho-desu) natural. No changes. Set `review: ai-checked`.

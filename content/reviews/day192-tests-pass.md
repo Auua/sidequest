@@ -14,3 +14,7 @@ No Gemini in Build 28: the controller does the language review and records it wi
 - validate warnings kept: 六月九日, 一時半, 二行, 〇人 (merged; not taught), 全角, 半角, 日本語入力 (glossed), 090／1234／5678 (the test value's digits).
 - Sources: all authored.
 - Probe (real JMdict, f-m): which_q 51 inputs: 一つ目／ひとつめ／1つ目／１つ目／一つめ／一番目／1番目, 電話番号／でんわばんごう, with です／のテスト(です)／のです／だけ(です), ハイフンのテスト, 一つ目の電話番号, ハイフンありの電話番号, まだ／残りは／一つだけ、／落ちてるのは, が落ちています(ます)／が失敗しています／がまだ失敗してます／が通りません／が赤いです／がだめです, 名前と人数は大丈夫で、電話番号です, fillers and final ね／だよ: all accepted; 二つ目, 三つ目, 名前, 長い名前, 人数, 全部, 二つ, わかりません, はい, ハイフンです (the cause, not the test) rejected. 0 unexpected.
+
+## Claude review (2026-12-27)
+
+Read in full; agrees with canon 190 (the three tests). The test value now shows full-width hyphens 「090－1234－5678」 so the 'slightly longer' clue is visible. g-gimonshi-ka (どれ／どうして…か) and g-basho-desu natural; 高橋さん Kansai. Set `review: ai-checked`.

@@ -14,3 +14,7 @@ No Gemini in Build 28: the controller does the language review and records it wi
 - validate warnings kept: 六月十日, 四十年, 三十年, 何本, the clock times (merged), 時の記念日, 手巻き (glossed), 買える, 父様, 遅れる in hints.
 - Sources: all authored (Tatoeba's 私の時計は一分か二分進んでいるかもしれません was a usage check).
 - Probe (real JMdict, f-m): diff_q 44 inputs: 一分／いっぷん／1分／１分, with 進んでいます(ます／ますね／いるようです／いると思います／いらっしゃいます)／早いです／ずれています(ます), ぐらい／ほど／だけ, 部長の時計が／は, 部長のほうが, パソコンより, ちょうど一分です, bare 一分, fillers: all accepted; 一分遅れています(ます), 一分遅いです, 二分, ぴったり, 合っています, 五分, 一時間, 三十五分, わかりません, はい rejected. 0 unexpected. Plain 一分進んでる to 部長 is not accepted (register; the hint asks for です・ます).
+
+## Claude review (2026-12-27)
+
+Read in full; the station clock agrees with news 193; 部長 plain and warm (〜かい／〜だい, g-kai-dai); 高橋さん's 妻 agrees with canon; 十分 pinned じゅっぷん. No changes. Set `review: ai-checked`.
