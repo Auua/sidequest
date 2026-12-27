@@ -6,7 +6,7 @@ No Gemini in Build 32: the controller does the language review and records it wi
 
 ## Author notes
 
-- All profiles; office 朝, Tue 6 July, before 九時, cloudy after the night's rain (ruling 3; C). 21 nodes, 27 teach words. 総務の人 (walk-on, unnamed: 西村さん left in March), 藤井さん, 高橋さん.
+- All profiles; office 朝, Tue 6 July, before 九時, cloudy after the night's rain (ruling 3; C). 21 nodes, 26 teach words. 総務の人 (walk-on, unnamed: 西村さん left in March), 藤井さん, 高橋さん.
 - The card: 「青葉システム株式会社　開発部　開発チーム　藤井　葵」, a box of 百枚; ordered when her 本配属 was fixed, the printer finished them in four days. New canon: her first cards (day 149) said only 「開発部」. She photographs one (her mother, as with the name plate on day 214).
 - The lesson (ruling 3): turned so the other person can read it, both hands, holding the edge so no finger covers the name. Her first try faces herself (逆); the second is right. She says she can't remember day 149 because of nerves (canon: her hands trembled), so the refresher is in character.
 - Slip: c_recv option 3 (take her practice card one-handed and straight into the shirt pocket) → fujii_slip (from her 研修: keep it on the table till the talk is over; the 指導係 gets taught) → c_recv_again (two remaining, both hands).

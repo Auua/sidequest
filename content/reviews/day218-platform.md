@@ -6,7 +6,7 @@ No Gemini in Build 32: the controller does the language review and records it wi
 
 ## Author notes
 
-- All profiles; town station slot, 夕方, Mon 5 July, a little after 六時 (ruling 2; C T). 26 nodes, 41 teach words. News 218 (熱中症の救急搬送、増える) is only remembered ("the morning news said…"), not quoted.
+- All profiles; town station slot, 夕方, Mon 5 July, a little after 六時 (ruling 2; C T). 27 nodes, 40 teach words. News 218 (熱中症の救急搬送、増える) is only remembered ("the morning news said…"), not quoted.
 - The player gets off the 下り at 一番線 (canon 191/195: the town station's 一番線 is 下り, 月見町方面). A man in his sixties (`男の人`, unnamed) sits pale and sweating on a 一番線 bench; dizziness; he hardly drank water all day. The player fetches the young 駅員 at the ticket-gate window; they take the man into the platform's air-conditioned 待合室 (water a little at a time, a wet towel on his neck). The announcement: a sick passenger helped at the next station, the 下り about 五分 late, the next 各駅停車 月見町行き 六時二十分ごろ到着する予定. He had meant to take it to his daughter's (to see his grandchild); he rests in the 駅事務室 and his daughter will fetch him by car.
 - Bring-back targets, nodes with no variant, on every path:
   - **g-no-dewa-nai-ka**: n_think (この人も、熱中症なのではないか — the noun + な form), ekiin_guess (熱中症ではないでしょうか, the plan's line in the 駅員's keigo).
