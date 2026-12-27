@@ -1,0 +1,290 @@
+# Day 191, 昼 at the office (Tuesday 8 June 2027; all profiles; story ruling 3; D T). The input screen (built Mon 7
+#   June, day190-input-screen) needs button colours. The player (担当) writes to 松田さん (written polite mail):
+#   保存 in 大川商事's green (their colour, canon 52) — typed as a proposal, 緑はどうでしょうか — and 取り消し in grey; she
+#   asks for 受付の井上様's view too, and proposes 井上さん's look at the screen on the test environment during test week:
+#   十六日（水）の午後. 松田さん replies at 三時: green is fine; 井上さん says grey looks like a button you can't press, so
+#   he proposes orange for 取り消し (red stays the notice's colour, canon 185); Wed 16 June from 二時 井上さん is at
+#   reception. 高橋さん: orange is fine, though next to red it looks a bit alike (a hook for day 194's mix-up).
+#   The player hands round yesterday's 塩あめ (day190-pharmacy).
+# Canon before today: day 52 (大川商事's green), day 172/185 (red = the no-reply notice; navy bold count), day 183 (test
+#   week 14–18 June), day 185 (松田さん's mail style: his colleague 井上 without さん), day 190 (the screen; three red tests).
+# Flow: open → takahashi_color → draft (document) → mail_q (typed: 緑はどうでしょうか; branches どうですか → soften,
+#   緑にします → decide) → c_name (choice; etiquette: 「井上」 without 様 → slip_reply → c_name_again) → mail (document;
+#   g-wa-dou-deshou-ka) → sent → fujii_ask (g-wa-dou-deshou-ka) → c_why (both fine) → fujii_note → reply (document;
+#   g-wa-dou-deshou-ka) → takahashi_orange → c_answer (both fine) → close → done.
+# Grammar (bring-back target, every profile, no variants): g-wa-dou-deshou-ka: mail (保存ボタンの色ですが、御社の緑は
+#   どうでしょうか), fujii_ask (どうして「どうでしょうか」なんですか), reply (取り消しボタンは、オレンジはどうでしょうか); also
+#   soften (branch only). Review: g-naide on fujii_ask (「緑にします」って書かないで).
+# Speech: written business keigo in both mails (御社, ご相談させてください, 幸いです, 井上が申しますには, 存じます); 藤井さん
+#   polite; the player plain to 藤井さん, polite to 高橋さん; no first person in speech (no variants); 高橋さん Kansai.
+# Etiquette point (hedged): in a mail to another company, its staff are usually written with 様; the client writes his
+#   own colleague without an honorific (井上), and copying that reads as dropping the name's honorific.
+# validate warnings kept: see the node comments.
+# Reads: none. Flags set: none.
+id: day191-matsuda-mail
+title: 昼・ボタンの色の相談
+review: ai-checked
+start: open
+readings:
+  火曜日: かようび
+  十六日: じゅうろくにち
+  二時: にじ
+  三時: さんじ
+  十二時半: じゅうにじはん
+  藤井: ふじい
+  高橋: たかはし
+  鈴木: すずき
+  井上: いのうえ
+  松田: まつだ
+  大川商事: おおかわしょうじ
+  青葉システム: あおばしすてむ
+  一つ: ひとつ
+  口: くち      # 口に入れて (kuromoji: ぐち)
+  様: さま      # {player}様 (kuromoji: よう)
+  水: すい      # 十六日（水） the weekday
+  取り消し: とりけし
+senses:
+  取り消し: { id: 1599050, sense: 1 }   # "cancellation; cancel"
+  保存: { id: 1513940, sense: 2 }       # "save (to storage)"
+  戻る: { id: 1535880, sense: 2 }       # "to return; to go back"
+  通じる: { id: 1432880, sense: 3 }     # "to be understood"
+  結構: { id: 1254760, sense: 2 }       # "fine, all right"
+  避ける: { id: 1583260, sense: 2 }     # "to avoid (a situation)"
+nodes:
+  open:
+    type: line
+    text: 火曜日の昼。昨日の塩あめを机に置くと、鈴木さんは一つ口に入れて、また問題集に戻った。入力画面は、形ができた。次は、ボタンの色だ。
+    source: authored
+    hints:
+      ja: 鈴木さんに塩あめをあげました。入力画面はだいたいできました。今日は、ボタンの色を決めます。
+      note: 「戻る」＝前にいた所や、していたことに、また帰る。「形ができる」＝だいたいできあがる。
+      en: Tuesday lunchtime. When I put yesterday's salt candy on his desk, Suzuki-san pops one in his mouth and goes back to his workbook. The input screen has taken shape. Next, the button colours.
+    teach: { words: [戻る] }
+    next: takahashi_color
+
+  takahashi_color:
+    type: line
+    speaker: takahashi
+    text: ボタンの色は、こっちで決めんと、松田さんに聞いたほうがええですわ。使うのは井上さんやし。ただ、赤はあきませんで。お知らせの色やから。
+    source: authored
+    hints:
+      ja: ボタンの色は、松田さんに聞きましょう。画面を使うのは井上さんです。でも、赤は、もうお知らせに使っています。
+      note: 「決めんと」＝決めないで（関西の言い方）。「〜やし」＝〜だし。「あきませんで」＝だめですよ。
+      en: Better to ask Matsuda-san about the button colours than decide them ourselves. Inoue-san's the one using it. Only, not red. That's the notice colour.
+    teach: { words: [お知らせ] }
+    next: draft
+
+  draft:
+    type: line
+    style: document
+    text: 【件名】入力画面のボタンの色について　大川商事　松田様　いつもお世話になっております。青葉システムの{player}です。「手帳から入力」の画面のボタンの色について、ご相談させてください。保存ボタンの色ですが、……
+    source: authored
+    hints:
+      ja: 松田さんへのメールを書いています。ボタンの色を、松田さんに相談します。
+      note: 「件名」＝メールの名前。「ご相談させてください」＝相談したいです（ていねいな言い方）。「保存」＝入れたものを残すこと。
+      en: "Subject: About the input screen's button colours. Dear Mr Matsuda, Ōkawa Shōji, thank you as always. This is {player} from Aoba System. I'd like to consult you about the button colours on the \"Enter from the notebook\" screen. For the Save button's colour, ..."
+    teach: { words: [件名, 相談, 保存] }
+    next: mail_q
+
+  # Target: a soft proposal (緑はどうでしょうか／いかがでしょうか and the like). Branches: the plainer どうですか (correct,
+  # → soften: the player makes it でしょうか for a client) and a decision (緑にします／緑です: → decide: she turns it
+  # into a question, the client decides). Both rejoin at c_name.
+  mail_q:
+    type: input
+    text: 保存ボタンは、大川商事の緑にしたい。でも、決めるのは松田さんたちだ。「保存ボタンの色ですが、……」の続きを書こう。
+    source: authored
+    hints:
+      ja: 緑がいいと思う、と、ていねいに聞く形で書きます。「緑は〜」。
+      note: 「Nはどうでしょうか」＝「Nはどうですか」のていねいな言い方。もっとていねいに「いかがでしょうか」。
+      en: I'd like the Save button in Ōkawa Shōji's green. But it's Matsuda-san and his people who decide. Let's write what comes after "For the Save button's colour, ...".
+    accept:
+      - prefix: ['', 御社の, 大川商事様の, 保存ボタンの色ですが、, 保存ボタンの色ですが、御社の, 保存ボタンの色は、]
+        core: [緑はどうでしょうか, 緑はいかがでしょうか, 緑でいかがでしょうか, 緑でどうでしょうか, 緑ではどうでしょうか, 緑ではいかがでしょうか, 緑にしてはどうでしょうか, 緑にしてはいかがでしょうか, 緑にしたいのですが、いかがでしょうか, 緑にしたいのですが、どうでしょうか, 緑にしたいんですが、いかがでしょうか, 緑を考えておりますが、いかがでしょうか, 緑を考えていますが、いかがでしょうか, 緑を考えておりますが、どうでしょうか, 緑がいいと思うのですが、いかがでしょうか, 緑がいいと思いますが、いかがでしょうか, 緑はいかがでしょう, 緑はどうでしょう, 緑でよろしいでしょうか, 緑はいかがですか, 緑をご提案したいのですが、いかがでしょうか]
+      - prefix: ['', 御社の, 大川商事様の, 保存ボタンの色ですが、, 保存ボタンの色は、]
+        core: [緑色はどうでしょうか, 緑色はいかがでしょうか, 緑色でいかがでしょうか, 緑色でどうでしょうか, 緑色ではどうでしょうか, 緑色ではいかがでしょうか, 緑色にしてはどうでしょうか, 緑色にしてはいかがでしょうか, 緑色にしたいのですが、いかがでしょうか, 緑色にしたいのですが、どうでしょうか, 緑色にしたいんですが、いかがでしょうか, 緑色を考えておりますが、いかがでしょうか, 緑色を考えていますが、いかがでしょうか, 緑色を考えておりますが、どうでしょうか, 緑色がいいと思うのですが、いかがでしょうか, 緑色がいいと思いますが、いかがでしょうか, 緑色はいかがでしょう, 緑色はどうでしょう, 緑色でよろしいでしょうか, 緑色はいかがですか, 緑色をご提案したいのですが、いかがでしょうか]
+    branches:
+      - accept:
+          - prefix: ['', 御社の, 大川商事様の]
+            core: [緑はどうですか, 緑でどうですか, 緑はどう, 緑でいいですか, 緑はいいですか, 緑でもいいですか, 緑色はどうですか, 緑色でいいですか]
+        next: soften
+      - accept:
+          - prefix: ['', 御社の, 大川商事様の]
+            core: [緑にします, 緑にしました, 緑です, 緑にしたいです, 緑にさせていただきます, 緑でお願いします, 緑にいたします, 緑をおすすめします, 緑を提案します, 緑をご提案します, 緑色にします, 緑色です]
+        next: decide
+    next: c_name
+
+  soften:
+    type: line
+    text: 「緑はどうですか」でも通じる。でも、お客様へのメールだから、「緑はどうでしょうか」にしよう。少しやわらかくなる。
+    source: authored
+    hints:
+      ja: 「どうですか」もまちがいではありません。でも、お客様には「どうでしょうか」のほうが、ていねいです。
+      note: 「通じる」＝相手にわかってもらえる。「Nはどうでしょうか」＝「Nはどうですか」のていねいな言い方。
+      en: "\"How about green?\" would get the point across. But this is a mail to a client, so I'll make it \"how would green be?\" It sounds a little softer."
+    teach: { words: [通じる], grammar: [g-wa-dou-deshou-ka] }
+    next: c_name
+
+  decide:
+    type: line
+    text: ……いや、決めてしまうのは、まだ早い。使うのは井上さんだ。「緑はどうでしょうか」と、聞く形にしよう。
+    source: authored
+    hints:
+      ja: こちらで決めないで、松田さんたちに聞く書き方にします。
+      note: 「聞く形」＝質問の形。「Nはどうでしょうか」＝ていねいに提案する言い方。
+      en: "...No, it's too early to decide it. Inoue-san's the one using it. I'll make it a question: \"how would green be?\""
+    teach: { grammar: [g-wa-dou-deshou-ka] }
+    next: c_name
+
+  # Options 1 and 2 fine; option 3 is the slip (「井上」 as 松田さん writes it) → slip_reply → c_name_again.
+  c_name:
+    type: choice
+    text: 井上さんの意見も聞きたい。松田さんのメールでは、いつも「井上」と書いてあるけれど……。
+    source: authored
+    hints:
+      ja: メールで、井上さんのことを何と書きますか。井上さんは、ほかの会社の人です。
+      note: 「意見」＝その人の考え。
+      en: "I'd like Inoue-san's view too. In Matsuda-san's mails it's always just \"Inoue\", but..."
+    teach: { words: [意見] }
+    options:
+      - { text: 受付の井上様にも、ご意見を伺えましたら幸いです。, en: "I would be grateful to hear the views of Ms Inoue at reception as well.", next: mail }
+      - { text: 井上様にも、ご意見を伺えましたら幸いです。, en: "I would be grateful to hear Ms Inoue's views as well.", next: mail }
+      - text: 井上にも、ご意見を伺えましたら幸いです。
+        en: "I would be grateful to hear Inoue's views as well."
+        next: slip_reply
+        etiquette:
+          ja: ほかの会社の人には、メールでは「様」をつけるのがふつうです。松田さんが「井上」と書くのは、同じ会社の人だからです。それをまねすると、相手の会社の人を呼び捨てにしたことになります。
+          en: In a mail to another company, its staff are usually written with 様. Matsuda-san writes "Inoue" because she is his own colleague; copying that reads as dropping the honorific from the client's staff.
+
+  slip_reply:
+    type: line
+    speaker: takahashi
+    text: あ、そこ。「井上」だけやと、呼び捨てになりますわ。松田さんが「井上」て書くのは、自分の会社の人やから。こっちからは、「井上様」です。
+    source: authored
+    hints:
+      ja: ほかの会社の人の名前に、何もつけないのは失礼です。松田さんは同じ会社だから「井上」と書きます。私たちは「井上様」と書きます。
+      note: 「呼び捨て」＝名前に「さん」「様」をつけないで呼ぶこと。「〜やと」＝〜だと（関西の言い方）。
+      en: "Ah, there. Just \"Inoue\" drops her honorific. Matsuda-san writes \"Inoue\" because she's from his own company. From our side, it's \"Ms Inoue\"."
+    teach: { words: [呼び捨て] }
+    next: c_name_again
+
+  c_name_again:
+    type: choice
+    text: そうだった。松田さんにとっては同じ会社の人でも、こちらにとっては、お客様だ。
+    source: authored
+    hints:
+      ja: 井上さんの名前に「様」をつけて、書き直しましょう。
+      note: 「〜にとって」＝〜から見ると。
+      en: That's right. To Matsuda-san she's a colleague, but to us she's a client.
+    options:
+      - { text: 受付の井上様にも、ご意見を伺えましたら幸いです。, en: "I would be grateful to hear the views of Ms Inoue at reception as well.", next: mail }
+      - { text: 井上様にも、ご意見を伺えましたら幸いです。, en: "I would be grateful to hear Ms Inoue's views as well.", next: mail }
+
+  mail:
+    type: line
+    style: document
+    text: 保存ボタンの色ですが、御社の緑はどうでしょうか。取り消しボタンは、灰色を考えております。受付の井上様にも、ご意見を伺えましたら幸いです。また、来週のテストの期間に、井上様に画面をご覧いただく日時ですが、十六日（水）の午後はいかがでしょうか。よろしくお願いいたします。
+    source: authored
+    hints:
+      ja: 保存は緑、取り消しは灰色を考えています。井上さんの意見も聞きたいです。来週、井上さんに画面を見てもらう日は、十六日の午後でいいか、聞いています。
+      note: 「御社」＝相手の会社（ていねいな書き方）。「取り消し」＝したことを、なかったことにすること。「〜を考えております」＝〜を考えています（ていねい）。
+      en: "For the Save button's colour, how would your company's green be? For the Cancel button we are thinking of grey. I would be grateful to hear Ms Inoue's views as well. Also, regarding when Ms Inoue might look at the screen during next week's testing: would the afternoon of Wednesday the 16th suit you? Thank you very much."
+    teach: { words: [御社, 取り消し, 灰色], grammar: [g-wa-dou-deshou-ka] }
+    next: sent
+
+  sent:
+    type: line
+    text: 十二時半、送信。CCに、高橋さんと藤井さん。となりで、藤井さんが画面をのぞきこんでいる。
+    source: authored
+    hints:
+      ja: メールを送りました。高橋さんと藤井さんにも、同じメールが行きます。藤井さんがメールを見ています。
+      note: 「送信」＝メールを送ること。「のぞきこむ」＝顔を近づけて、よく見る。
+      en: Half past twelve, sent. CC to Takahashi-san and Fujii-san. Beside me, Fujii-san is peering at the screen.
+    teach: { words: [送信, のぞきこむ] }
+    next: fujii_ask
+
+  fujii_ask:
+    type: line
+    speaker: fujii
+    text: '{player}さん、どうして「緑にします」って書かないで、「緑はどうでしょうか」なんですか？ 緑がいいって、もう思ってるのに。'
+    source: authored
+    hints:
+      ja: 藤井さんは、どうして決めた言い方をしないのか、聞いています。
+      note: 「書かないで」＝書くことをしないで、かわりに。「Nはどうでしょうか」＝ていねいに提案する言い方。
+      en: "{player}-san, why didn't you write \"we'll make it green\" instead of \"how would green be?\" You already think green's best."
+    teach: { grammar: [g-wa-dou-deshou-ka, g-naide] }
+    next: c_why
+
+  # Both fine (not tracked).
+  c_why:
+    type: choice
+    text: 確かに、緑がいいとは思っている。
+    source: authored
+    hints:
+      ja: 藤井さんに、理由を教えましょう。どちらを選んでもいいです。
+      note: 「確かに」＝本当にそうだ、と認める言葉。
+      en: True, I do think green is best.
+    options:
+      - { text: 使うのは井上さんだから。決めるのは、大川商事さんのほうなんだ。, en: "Because Inoue-san's the one using it. It's Ōkawa Shōji who decides.", next: fujii_note }
+      - { text: 聞く形にすると、ほかの色がよかったら、言いやすいでしょう？, en: "If I put it as a question, it's easier for them to say if they'd rather have another colour, right?", next: fujii_note }
+
+  fujii_note:
+    type: line
+    text: 藤井さんは「なるほど」とうなずいて、ノートに書いた。「お客様には、決めないで、聞く。」
+    source: authored
+    hints:
+      ja: 藤井さんは、わかりました。ノートに、お客様には聞く形で書く、とメモしました。
+      note: 「なるほど」＝よくわかった、と言う言葉。「うなずく」＝はい、と頭を下げる。
+      en: "\"I see,\" says Fujii-san, nodding, and writes in her notebook: \"With clients: don't decide, ask.\""
+    teach: { words: [なるほど, うなずく] }
+    next: reply
+
+  reply:
+    type: line
+    style: document
+    text: 【件名】Re：入力画面のボタンの色について　{player}様　いつもお世話になっております。保存ボタンは、緑で結構です。取り消しボタンですが、井上が申しますには、灰色だと押せないボタンのように見えるそうです。オレンジはどうでしょうか。赤はお知らせの色ですので、避けたほうがよいかと存じます。十六日（水）は、二時からでしたら、井上も受付におります。大川商事　松田
+    source: authored
+    hints:
+      ja: 松田さんの返事です。保存は緑でいいです。取り消しは、灰色だと押せないように見えるので、オレンジはどうか、と書いています。十六日は二時からがいいそうです。
+      note: 「結構です」＝それでいいです。「〜が申しますには」＝〜が言うには（自分の会社の人のこと）。「避ける」＝しないようにする。「存じます」＝思います（ていねい）。
+      en: "Subject: Re: About the input screen's button colours. Dear {player}, thank you as always. Green is fine for the Save button. As for the Cancel button, Inoue says grey looks like a button you can't press. How would orange be? Red is the notice colour, so I think it's best avoided. On Wednesday the 16th, from two o'clock, Inoue will be at reception. Matsuda, Ōkawa Shōji"
+    teach: { words: [結構, 避ける], grammar: [g-wa-dou-deshou-ka] }
+    next: takahashi_orange
+
+  takahashi_orange:
+    type: line
+    speaker: takahashi
+    text: 灰色やと、押されへんボタンに見える、か。さすが、毎日使う人の目ですわ。オレンジ、ええんちゃいます？ 赤と並んだら、ちょっと似てるけど。
+    source: authored
+    hints:
+      ja: 高橋さんは、井上さんの意見がいいと思っています。オレンジでいいと言っています。でも、赤と少し似ています。
+      note: 「押されへん」＝押せない（関西の言い方）。「さすが」＝やっぱりすごい。「ええんちゃいます？」＝いいんじゃないですか。
+      en: Grey looks like a button you can't press, huh. That's the eye of someone who uses it every day. Orange, sounds fine, doesn't it? Though next to red it's a bit alike.
+    teach: { words: [さすが, 似る] }
+    next: c_answer
+
+  # Both fine (not tracked): the player's reply to 松田さん.
+  c_answer:
+    type: choice
+    text: 松田さんに、返事を書こう。
+    source: authored
+    hints:
+      ja: 松田さんへの返事です。どちらを選んでもいいです。
+      note: 「承知いたしました」＝わかりました（とてもていねい）。
+      en: Let's write back to Matsuda-san.
+    options:
+      - { text: 承知いたしました。取り消しボタンは、オレンジにいたします。, en: "Understood. We'll make the Cancel button orange.", next: close }
+      - { text: ありがとうございます。では、十六日（水）の二時に、お電話いたします。, en: "Thank you. Then I'll call on Wednesday the 16th at two.", next: close }
+
+  close:
+    type: line
+    text: 夕方には、画面の保存ボタンが緑に、取り消しボタンがオレンジになった。手帳の十六日に、「二時　井上さん　画面の確認」と書いた。
+    source: authored
+    hints:
+      ja: ボタンの色が決まりました。十六日の二時に、井上さんが画面を見ます。手帳にメモしました。
+      note: 「確認」＝まちがいがないか、よく見ること。
+      en: "By evening the screen's Save button was green and the Cancel button orange. On the 16th in my planner I wrote \"2:00 Inoue-san, check the screen\"."
+    teach: { words: [確認] }
+    next: done
+
+  done:
+    type: end
