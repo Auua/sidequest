@@ -46,6 +46,7 @@ const GRADIENTS: Record<string, [string, string]> = {
   'riverside': ['#e4f0f2', '#4f7f8f'],
   'denki-store': ['#eef3f8', '#3d6fa8'],
   'planetarium': ['#2b2f5a', '#8fa3d9'],
+  'library': ['#f1ece2', '#6b5a48'],
 }
 const FALLBACK: [string, string] = ['#d3f0eb', '#f4f1fa']
 
