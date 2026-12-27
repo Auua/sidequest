@@ -18,3 +18,7 @@ No Gemini in Build 32: the controller does the language review and records it wi
 - Pins: 戻る 1535880/2, 送る 1402730/2 (to see off), あぶる 1568910/2 (toast), お土産 1002500/2; glosses 笹かまぼこ, 牛タン. Readings: 二日間 ふつかかん, 一日中, 吹き消し (base 吹き消す), 日曜 にちよう, 実 み, 土 つち.
 - validate warnings kept: 笹かまぼこ (merged; glossed).
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. Back about 五時, earlier than she said (controller ruling); なぜなら as a joke is marked in the hint. Set `review: ai-checked`.

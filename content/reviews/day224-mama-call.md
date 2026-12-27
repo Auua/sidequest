@@ -18,3 +18,7 @@ No Gemini in Build 32: the controller does the language review and records it wi
 - Pins: 報告書 1515690, 咳払い 1204310, 十分 1335080/1 (じゅうぶん), あぶる 1568910/2; gloss 笹かまぼこ. Readings: 間 あいだ (朝会の間), 窓側, 駐車場, 一切れ, 充電器, merged 八時半 / 七月十三日.
 - validate warnings kept: 八時半, 七月十三日, 笹かまぼこ, 座れる, LINE.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. 父's polite なぜなら, laughed at by 母, is natural; Tuesday 十時 agrees with canon. Set `review: ai-checked`.

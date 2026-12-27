@@ -16,3 +16,7 @@ No Gemini in Build 32: the controller does the language review and records it wi
 - Pins: 鉢 1477090/2 (plant pot), 吸う 1228260/3 (to absorb), 中休み 1423850; gloss 洗濯日和. Readings: 緑色 みどりいろ (kuromoji gave りょくしょく), 洗濯物 せんたくもの, 間 あいだ (葉の間), 洗濯日和, 中休み, 土 つち, （笑） わら.
 - validate warnings kept: LINE, せる (心配させて), 洗濯日和 (merged; glossed).
 - Sources: authored (no fitting Tatoeba sentence for watering pots).
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. The watering follows the rule and day 222 (damp soil on Saturday); the player's own ゼラニウム and バジル agree with canon. Set `review: ai-checked`.

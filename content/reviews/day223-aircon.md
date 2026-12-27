@@ -18,3 +18,7 @@ No Gemini in Build 32: the controller does the language review and records it wi
 - Pins: 網の目 2219290, 風呂場 1500140 (merged お風呂場's 風呂＋場), 説明書 1386470 (merged), 引き出し 1601650/1 (noun, drawer; kuromoji had the verb). Readings: 洗濯物 せんたくもの, 前面, 直射日光, 陰干し, 水洗い, 取り付け.
 - validate warnings kept: 三十度 (merged; not taught), すうっ (onomatopoeia; not taught).
 - Sources: authored (Tatoeba has only エアコンの調子が悪い, which did not fit the line).
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. The manual steps are right (plug out, wash, dry in the shade). The dust slip is close to day 140's rug but a different place and person's laundry; kept. Set `review: ai-checked`.

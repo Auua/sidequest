@@ -17,3 +17,7 @@ No Gemini in Build 32: the controller does the language review and records it wi
 - Pins: 帯 1410410/2 (a book's paper band), 台 1412560/1, 文庫 1505340/2 (paperback), 迷う 1532710/2 (can't decide), 手に取る 1895840 (merged 手に取る／手に取っ). Readings: オレンジ色 おれんじいろ, 代わる代わる, 帯 おび, 文庫.
 - validate warnings kept: 思い出せる (option), おかけ.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. ひだまり書店 and 山口さん's three titles agree with canon 185 and 187. Set `review: ai-checked`.
