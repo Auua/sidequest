@@ -87,28 +87,61 @@ function readMinutesAfterDigits(toks: Token[]): Token[] {
   })
 }
 
+/** The last kanji of a number before 分 (何 too) after which it is ぷん. */
+const PUN_KANJI = new Set(['一', '三', '四', '六', '八', '十', '百', '千', '万', '何'])
+
+/** Numbers whose own reading shortens before ぷん (一分 いっぷん, 十分 じゅっぷん). */
+const BEFORE_PUN: Record<string, string> = { 一: 'いっ', 六: 'ろっ', 八: 'はっ', 十: 'じゅっ', 百: 'ひゃっ' }
+
 /**
- * kuromoji reads 分の as one word, ぶんの (三分の一), also after digits (10分の休憩) and in a clock time (八時十分の電車):
- * the minute then reads ぶん and a `readings:` key 八時十分 matches no run of tokens. After digits, or after an hour and
- * a number, or after a kanji number ending in 五 (五分の遅れ ごふん; a fraction has a numeral after の), with no numeral
- * following, split it into the counter 分 and の. After digits 分 reads ぷん or ふん by the last digit; a kanji number
- * keeps ふん (its whole time is pinned with `readings:`).
+ * kuromoji reads 分の as one word, ぶんの (三分の一), also after digits (10分の休憩), a kanji number (三分の休憩) and in a
+ * clock time (八時十分の電車): the minute then reads ぶん and a `readings:` key 八時十分 matches no run of tokens. With no
+ * numeral following (a fraction has one), split it into the counter 分 and の after digits or a number. After digits 分
+ * reads ぷん or ふん by the last digit. So does it after a kanji number with no hour, and the number takes its minute
+ * reading (三分の さんぷんの, 一分の いっぷんの); a clock time keeps ふん (its whole time is pinned with `readings:`).
+ * A lone 十分の is left to readTenMinutes, which knows 十分の睡眠.
  */
 function splitMinuteNo(toks: Token[]): Token[] {
-  return toks.flatMap((tk, i) => {
-    if (tk.surface !== '分の' || toks[i + 1]?.posDetail === '数') return [tk]
-    const prev = toks[i - 1]?.surface ?? ''
+  const out: Token[] = []
+  for (let i = 0; i < toks.length; i++) {
+    const tk = toks[i]!
+    const num = toks[i - 1]
+    const prev = num?.surface ?? ''
+    if (tk.surface !== '分の' || toks[i + 1]?.posDetail === '数') {
+      out.push(tk)
+      continue
+    }
     let reading = 'ふん'
     if (DIGITS.test(prev)) {
       if (endsInPun(prev)) reading = 'ぷん'
-    } else if (!(prev === '五' && toks[i - 1]?.posDetail === '数')) {
+    } else if (num?.posDetail === '数') {
       let j = i - 1
       while (toks[j]?.posDetail === '数') j--
       const hour = toks[j]?.surface
-      if (j === i - 1 || (hour !== '時' && hour !== '時間')) return [tk]
+      if (hour !== '時' && hour !== '時間') {
+        if (prev === '十' && toks[i - 2]?.posDetail !== '数') {
+          out.push(tk)
+          continue
+        }
+        if (PUN_KANJI.has(prev.slice(-1))) reading = 'ぷん'
+        const short = BEFORE_PUN[prev]
+        if (short) out[out.length - 1] = makeToken(prev, short, num.base, num.pos, num.posDetail)
+      }
+    } else {
+      out.push(tk)
+      continue
     }
-    return [makeToken('分', reading, '分', '名詞', '接尾'), makeToken('の', 'の', 'の', '助詞', '連体化')]
-  })
+    out.push(makeToken('分', reading, '分', '名詞', '接尾'), makeToken('の', 'の', 'の', '助詞', '連体化'))
+  }
+  return out
+}
+
+/** kuromoji reads 九分 as one word, くぶ (九分通り, nine tenths); before の with no numeral after it, it is nine minutes. */
+function readNineMinutes(toks: Token[]): Token[] {
+  return toks.flatMap((tk, i) =>
+    tk.surface === '九分' && toks[i + 1]?.surface === 'の' && toks[i + 2]?.posDetail !== '数'
+      ? [makeToken('九', 'きゅう', '九', '名詞', '数'), makeToken('分', 'ふん', '分', '名詞', '接尾')]
+      : [tk])
 }
 
 /** Nouns after 十分の that mean "enough" (十分の睡眠), so 十分 keeps じゅうぶん. */
@@ -154,12 +187,12 @@ function readKoIri(toks: Token[]): Token[] {
 }
 
 export function tokenize(t: Tokenizer<IpadicFeatures>, text: string, overrides: Record<string, string | { reading: string; pos?: string }> = {}): Token[] {
-  const toks = readKoIri(readTenMinutes(splitMinuteNo(readMinutesAfterDigits(mergeItadake(mergeKanaNouns(t.tokenize(text).map((k) => {
+  const toks = readKoIri(readNineMinutes(readTenMinutes(splitMinuteNo(readMinutesAfterDigits(mergeItadake(mergeKanaNouns(t.tokenize(text).map((k) => {
     // an English word has no kana reading: hira would turn its letters into nonsense (rainy → らいんy)
     const r = LATIN_WORD.test(k.surface_form) ? k.surface_form : hira(k.reading && k.reading !== '*' ? k.reading : k.surface_form)
     const base = k.basic_form && k.basic_form !== '*' ? k.basic_form : k.surface_form
     return makeToken(k.surface_form, everydayReading(base, r), base, k.pos, k.pos_detail_1)
-  })))))))
+  }))))))))
   const keys = Object.keys(overrides)
   if (keys.length === 0) return toks
   const maxLen = Math.max(...keys.map((k) => k.length))
