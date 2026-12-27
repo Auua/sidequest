@@ -1,0 +1,476 @@
+# Day 208, 朝 at 大川商事's showroom (Friday 25 June 2027, go-live; away showroom; all profiles; story ruling 6; C T).
+#   News 208 (agent B): a local hospital's new queue system at reception (not 大川商事). The rain has cleared.
+#   Controller rulings: 高橋さん did the switch-over (本番切り替え) at 七時 remotely from the office; he and the player
+#   are at the showroom from 九時 (they meet outside at 八時五十分); the first booking of the day is at 十時. 森課長 and
+#   松田さん are there; 井上さん runs reception with the new screen. Last night's fix (day 207, written by another agent)
+#   is only said to work; the bug is not named.
+#   - 九時: 松田さん meets them; 井上さん is ready; the one-page 受付向けの説明書 (canon 197) is stuck up beside the
+#     reception PC. Her notebook is still on the desk.
+#   - 十時: the first customer. Talking to 井上さん while she is serving the customer is the slip.
+#   - 十時半: a phone booking typed straight into 「手帳から入力」 (receiver on her shoulder, as in canon 179).
+#   - The small surprise (chosen): a walk-in customer with no booking asks for 十一時, which is full; she wants to wait
+#     for a cancellation. The manual only mentions phone customers, so 井上さん asks whether a counter (窓口) customer
+#     may go on the waiting list. Yes: the same input screen (canon 176: phone or desk customers). 十一時 goes from
+#     「待ち　２人」 to 「待ち　３人」.
+#   - 森課長 arrives a little before 十一時 and asks how many are waiting at 十一時 (typed: 三人).
+#   - 十一時半: the player phones 部長 from outside; 部長 tells the others; まるや at 七時 tonight.
+#   - 井上さん puts the notebook away in the drawer and will go the whole day on the screen alone; she will tell the
+#     part-timer that counter customers can go on the list too.
+#   - They leave at 十二時半; 井上さん and 松田さん see them off.
+# Canon before today: 149/162 (showroom, 井上さん's notebook, 応接室), 176 (phase 2: the waiting count, the input screen
+#   for phone or desk customers, from Fri 25 June), 179 (receiver on the shoulder), 194 (「待ち　２人」, 保存),
+#   197 (go-live fixed; the manual by the PC; the part-timer two days a week), 199 (井上さん tried it).
+# Flow: open → t_switch → matsuda_hi → inoue_ready → c_ready (both fine) → n_first → c_wait (choice; etiquette:
+#   speaking to 井上さん while she serves → matsuda_slip → c_wait_again) → inoue_after → n_phone → walkin →
+#   inoue_ask → c_counter (both fine) → inoue_enter → screen (document) → mori_hi → q_machi (typed) → mori_nod →
+#   inoue_hanshite → mori_hanshite → mori_toosu → c_mori (both fine) → inoue_toosu → n_call → buchou_hi →
+#   buchou_tell → inoue_part → n_leave → close → done.
+# Grammar (bring-back targets, every profile, no variants):
+#   g-toosu: mori_toosu (最後までやり通していただいて), inoue_toosu (この画面だけでやり通してみます). New vs day96
+#     (a farewell speech): a client's thanks and a resolve for one working day.
+#   g-ni-hanshite: inoue_hanshite (予想に反して、お客様のほうが慣れるのが早くて), mori_hanshite (予想に反して、いつもより
+#     静かな受付). New vs day109 (the forecast and 花見 rules).
+#   g-to-iu-koto-wo: n_call (無事に始まったということを、部長に報告しよう), buchou_tell (中村さんたちにも、無事に始まった
+#     ということを、伝えておくよ), inoue_part (窓口のお客様も入れられるということを、伝えておきます). New vs day116.
+# Speech: 松田さん, 井上さん and 森課長 business keigo (井上, 松田 without さん to outsiders); the player keigo to them,
+#   polite to 部長 and 高橋さん; 高橋さん polite Kansai with 僕; 部長 plain and warm. The player has no first person:
+#   no male variants.
+# Etiquette point (hedged): while reception staff are serving a customer, people usually wait rather than speak to
+#   them from the side; the customer comes first.
+# Typed: q_machi (三人, 三名, 三人です, 満席で三人待っています and the like; 二人 — before the walk-in — is a miss).
+# validate warnings kept: お待ち (お＋待ち; not taught), 十時半／十一時半／十二時半, 六月二十五日, 二名, 三名 (merged
+#   times, dates and counters, not taught).
+# Reads: none. Flags set: none.
+id: day208-go-live
+title: 朝・本番の日
+review: unreviewed
+start: open
+readings:
+  八時五十分: はちじごじゅっぷん
+  七時: しちじ
+  九時: くじ
+  十時: じゅうじ
+  十時半: じゅうじはん
+  十一時: じゅういちじ
+  十一時半: じゅういちじはん
+  十二時半: じゅうにじはん
+  三人: さんにん
+  二人: ふたり
+  三名: さんめい
+  二名: にめい
+  一名: いちめい
+  ２人: ふたり
+  ３人: さんにん
+  六月二十五日: ろくがつにじゅうごにち
+  大川商事: おおかわしょうじ
+  井上: いのうえ
+  松田: まつだ
+  森: もり
+  高橋: たかはし
+  中村: なかむら
+  青葉システム: あおばしすてむ
+  本番: ほんばん
+  切り替え: きりかえ
+  受話器: じゅわき
+  窓口: まどぐち
+  満席: まんせき
+  説明書: せつめいしょ
+  手帳: てちょう
+  引き出し: { reading: ひきだし, pos: noun, base: 引き出し }
+  やり通し: { reading: やりとおし, base: やり通す }
+  書き足し: { reading: かきたし, base: 書き足す }
+senses:
+  打ち込む: { id: 1581440, sense: 4 }   # 画面に打ち込む: "to input (data)"
+  空く: { id: 1586270, sense: 4 }       # 十一時は空いていますか: "to be vacant, available"
+  しまう: { id: 1305380, sense: 3 }     # 引き出しにしまう: "to put away"
+  引き出し: { id: 1601650, sense: 1 }   # "drawer"
+nodes:
+  open:
+    type: line
+    text: 金曜日、朝八時五十分。きのうまでの雨がうそのように、空が晴れている。大川商事のショールームの前で、高橋さんと待ち合わせた。
+    source: authored
+    hints:
+      ja: 金曜日の朝です。雨がやんで、晴れました。高橋さんと、ショールームの前で会う約束をしていました。
+      note: 「うそのように」＝本当だと思えないくらい。「待ち合わせる」＝時間と場所を決めて、会う。
+      en: Friday, 8:50 in the morning. As if yesterday's rain had never been, the sky is clear. I met Mr Takahashi in front of Okawa Trading's showroom.
+    teach: { words: [待ち合わせる] }
+    next: t_switch
+
+  t_switch:
+    type: line
+    speaker: takahashi
+    text: おはようございます。七時の切り替え、会社から無事に終わりましたで。きのうの夜の修正も、ちゃんと動いてます。
+    source: authored
+    hints:
+      ja: 朝七時に、会社で、新しいシステムに変えました。問題はありません。きのうの夜に直したところも、大丈夫です。
+      note: 「切り替え」＝古いものから新しいものに変えること。「修正」＝まちがいを直すこと。「〜ましたで」＝関西の言い方（〜ましたよ）。
+      en: Morning. The seven o'clock switch-over went fine from the office. Last night's fix is working properly too.
+    teach: { words: [切り替え, 修正, 無事] }
+    next: matsuda_hi
+
+  matsuda_hi:
+    type: line
+    speaker: matsuda
+    text: おはようございます。朝早くから、ありがとうございます。井上は、もう受付で準備をしております。
+    source: authored
+    hints:
+      ja: 朝早く来てくれて、ありがとうございます。井上さんは、もう受付で用意をしています。
+      note: 「井上は」＝会社の外の人に話す時は、自分の会社の人に「さん」を付けない。「準備」＝前もって用意すること。「〜ております」＝「〜ています」のていねいな言い方。
+      en: Good morning. Thank you for coming so early. Ms Inoue is already at reception getting ready.
+    teach: { words: [準備] }
+    next: inoue_ready
+
+  inoue_ready:
+    type: line
+    speaker: inoue
+    text: おはようございます。今朝は、つい早く来てしまいました。いただいた説明書は、パソコンの横に貼ってあります。
+    source: authored
+    hints:
+      ja: 今日は、いつもより早く来ました。説明書は、パソコンの横の、よく見えるところにあります。
+      note: 「つい」＝そうするつもりはなかったのに。「貼ってある」＝だれかが貼って、今そこにある。
+      en: Good morning. I couldn't help coming in early today. The manual you gave us is stuck up beside the computer.
+    teach: { words: [つい, 説明書, 貼る] }
+    next: c_ready
+
+  # Both are fine.
+  c_ready:
+    type: choice
+    text: 説明書の横には、まだ、井上さんのノートが置いてある。
+    source: authored
+    hints:
+      ja: 井上さんに、何か一言、言いましょう。どちらでも大丈夫です。
+      note: 「いよいよ」＝ずっと待っていたことが、とうとう始まる。「声をかける」＝話しかける、呼ぶ。
+      en: Beside the manual, Ms Inoue's notebook is still lying there.
+    options:
+      - text: いよいよですね。どうぞよろしくお願いいたします。
+        en: The day's finally here. We're in your hands.
+        next: n_first
+      - text: 何かございましたら、いつでもお声がけください。
+        en: If anything comes up, please call me any time.
+        next: n_first
+
+  n_first:
+    type: line
+    text: 十時。今日、最初のお客様が受付に来た。井上さんは、新しい画面で、ご予約のお名前を確かめている。
+    source: authored
+    hints:
+      ja: 十時に、一人目のお客様が来ました。井上さんは、新しい画面で、お客様の名前を見ています。
+      note: 「確かめる」＝まちがいがないか、よく見る。「ご予約」＝お客様の予約を、ていねいに言う。
+      en: Ten o'clock. The first customer of the day comes to reception. Ms Inoue checks the booking name on the new screen.
+    teach: { words: [最初, 確かめる] }
+    next: c_wait
+
+  # Option 3 is the etiquette slip (speaking to 井上さん while she is serving the customer). → matsuda_slip.
+  c_wait:
+    type: choice
+    text: 画面がちゃんと動いているか、気になる。
+    source: authored
+    hints:
+      ja: 井上さんは、今、お客様と話しています。あなたは、どうしますか。
+      note: 「気になる」＝心配で、そのことを考えてしまう。
+      en: I can't help wondering whether the screen is working properly.
+    options:
+      - text: 少し離れたところで、お客様が終わるのを待つ。
+        en: Wait a little way off until the customer is done.
+        next: inoue_after
+      - text: 高橋さんと並んで、受付の後ろから静かに見守る。
+        en: Stand quietly with Mr Takahashi behind reception and watch.
+        next: inoue_after
+      - text: 「井上さん、画面はいかがですか」と、横から声をかける。
+        en: Lean in and ask, "Ms Inoue, how is the screen?"
+        next: matsuda_slip
+        etiquette:
+          ja: 受付の人がお客様の対応をしている間は、横から話しかけないで、終わるのを待つことが多いです。お客様が先です。聞きたいことは、お客様が帰ってから聞きましょう。
+          en: While reception staff are serving a customer, people usually wait rather than speak to them from the side. The customer comes first; ask once the customer has gone.
+
+  matsuda_slip:
+    type: line
+    speaker: matsuda
+    text: あ……今は、お客様が。少しだけ、お待ちいただけますか。
+    source: authored
+    hints:
+      ja: 井上さんは、今、お客様と話しているので、ちょっと待ってください。
+      note: 「お待ちいただけますか」＝「待ってくれますか」のていねいな言い方。
+      en: Ah… she's with a customer just now. Could you wait a moment?
+    next: c_wait_again
+
+  c_wait_again:
+    type: choice
+    text: 井上さんの声が、少し止まってしまった。お客様に、軽く頭を下げた。
+    source: authored
+    hints:
+      ja: お客様と話している時に、話しかけてしまいました。お客様が終わるのを待ちましょう。
+      note: 「頭を下げる」＝おじぎをする。ここでは、「すみません」の気持ち。
+      en: Ms Inoue faltered for a moment. I gave the customer a small bow.
+    options:
+      - text: 少し離れたところで、お客様が終わるのを待つ。
+        en: Wait a little way off until the customer is done.
+        next: inoue_after
+      - text: 高橋さんと並んで、受付の後ろから静かに見守る。
+        en: Stand quietly with Mr Takahashi behind reception and watch.
+        next: inoue_after
+
+  inoue_after:
+    type: line
+    speaker: inoue
+    text: お名前を入れたら、すぐに出てきました。ノートをめくって探すより、ずっと早いです。
+    source: authored
+    hints:
+      ja: お客様の名前を入れると、すぐに画面に出ました。ノートで探すより早いです。
+      note: 「めくる」＝本やノートのページを、一枚ずつ動かす。「〜より、ずっと〜」＝くらべて、とても〜。
+      en: The moment I typed the name, it came up. Much quicker than flipping through the notebook.
+    teach: { words: [めくる, 探す] }
+    next: n_phone
+
+  n_phone:
+    type: line
+    text: 十時半、受付の電話が鳴った。井上さんは受話器を肩にはさんで、「手帳から入力」の画面に、そのまま打ち込んでいく。
+    source: authored
+    hints:
+      ja: 電話が来ました。井上さんは、電話を聞きながら、新しい画面に予約を入れています。
+      note: 「受話器」＝電話の、耳に当てる部分。「はさむ」＝二つのものの間に入れて、落ちないようにする。「打ち込む」＝キーボードで入れる。
+      en: At half past ten the reception phone rings. Ms Inoue tucks the receiver against her shoulder and types the booking straight into the "Enter from notebook" screen.
+    teach: { words: [受話器, はさむ, 打ち込む] }
+    next: walkin
+
+  walkin:
+    type: line
+    speaker: お客様
+    text: すみません、予約はしていないんですが、十一時は空いていますか。空いていなければ、待ってもかまいません。
+    source: authored
+    hints:
+      ja: 予約をしていないお客様です。十一時に来たいそうです。空いていなくても、待つと言っています。
+      note: 「空いている」＝使う人がいない。「〜てもかまいません」＝〜ても大丈夫です。
+      en: Excuse me, I haven't booked, but is eleven o'clock free? If not, I don't mind waiting.
+    teach: { words: [空く] }
+    next: inoue_ask
+
+  inoue_ask:
+    type: line
+    speaker: inoue
+    text: （小さな声で）十一時は満席なんです。窓口のお客様も、キャンセル待ちに入れてよろしいのでしょうか。説明書には、お電話のお客様のことしか書いていなくて……。
+    source: authored
+    hints:
+      ja: 十一時は、もう空いていません。窓口に来たお客様も、キャンセル待ちにしていいか、聞いています。
+      note: 「満席」＝席が全部ふさがっていること。「窓口」＝お客様と話す受付の場所。「〜しか〜ない」＝それだけ。
+      en: (Quietly) Eleven is fully booked. May I put a customer at the desk on the waiting list too? The manual only mentions phone customers…
+    teach: { words: [満席, 窓口] }
+    next: c_counter
+
+  # Both are fine (both say yes: the input screen is for phone and desk customers, canon 176).
+  c_counter:
+    type: choice
+    text: 説明書に、窓口のお客様のことを書き忘れていた。
+    source: authored
+    hints:
+      ja: 窓口のお客様も、同じ画面でキャンセル待ちにできます。井上さんに伝えましょう。
+      note: 「書き忘れる」＝書くのを忘れる。
+      en: I forgot to put counter customers in the manual.
+    options:
+      - text: はい、窓口のお客様も、同じ画面で入れていただけます。
+        en: Yes, you can enter counter customers on the same screen.
+        next: inoue_enter
+      - text: お電話の方と同じように、「手帳から入力」で大丈夫です。説明書に書き忘れて、申し訳ありません。
+        en: Just as with phone customers, "Enter from notebook" is fine. I'm sorry I left it out of the manual.
+        next: inoue_enter
+
+  inoue_enter:
+    type: line
+    speaker: inoue
+    text: かしこまりました。……お客様、十一時のキャンセル待ちで、お受けいたします。空きが出ましたら、すぐにお呼びいたしますね。
+    source: authored
+    hints:
+      ja: わかりました。お客様を、十一時のキャンセル待ちにします。空いたら、すぐに呼びます。
+      note: 「お受けいたします」＝「受けます」のていねいな言い方。「空きが出る」＝使える席や時間ができる。
+      en: Certainly. … Sir or madam, I'll put you on the waiting list for eleven. If a place comes free, I'll call you right away.
+    teach: { words: [空き] }
+    next: screen
+
+  screen:
+    type: line
+    style: document
+    text: 【予約一覧　六月二十五日（金曜日）】［手帳から入力］　十時　ご来店済み　／　十時半　二名　／　十一時　満席　待ち　２人　→　待ち　３人
+    source: authored
+    hints:
+      ja: 予約一覧の画面です。十一時のところが、「待ち　２人」から「待ち　３人」に変わりました。
+      note: 「ご来店済み」＝お客様がもう店に来た。「〜名」＝人数のていねいな言い方。「待ち　３人」＝キャンセル待ちの人が三人。
+      en: "[Booking list, Fri 25 June] [Enter from notebook] 10:00 arrived / 10:30 two people / 11:00 full, waiting: 2 → waiting: 3"
+    next: mori_hi
+
+  mori_hi:
+    type: line
+    speaker: mori
+    text: おはようございます。本日は、朝から来ていただいて、ありがとうございます。少し、受付を拝見してもよろしいですか。
+    source: authored
+    hints:
+      ja: 森課長が来ました。朝から来てくれたお礼を言って、受付を見たいと言っています。
+      note: 「本日」＝「今日」のかたい言い方。「拝見する」＝「見る」の謙譲語。
+      en: Good morning. Thank you for coming in from the morning today. May I take a look at reception?
+    teach: { words: [本日, 拝見] }
+    next: q_machi
+
+  # Typed: read the waiting count off the screen (shown in `screen`): 三人／三名 and the forms with 満席で／今は in front.
+  # 二人 (the count before the walk-in) is a miss. 三人様 is not standard and is in no list.
+  q_machi:
+    type: input
+    speaker: mori
+    text: 十一時の枠は、今、何人お待ちですか。
+    source: authored
+    hints:
+      ja: 画面の十一時のところを見ましょう。「待ち　３人」です。「三人です」。
+      note: 「枠」＝予約の、一つ一つの時間。「お待ちです」＝「待っています」の尊敬語。
+      en: "How many people are waiting for the eleven o'clock slot now? (Read the screen.)"
+    accept:
+      - prefix: ['', はい、, 今、, 今は, 満席で, 今は満席で, 十一時は, 十一時は満席で]
+        core: [三人です, 三名です, 三人, 三名, 三名様です, 三人お待ちです, 三名お待ちです, 三名様お待ちです, 三人待っています, 三人待っていらっしゃいます, 三人の方がお待ちです, 三名の方がお待ちです]
+    next: mori_nod
+
+  mori_nod:
+    type: line
+    speaker: mori
+    text: 窓口のお客様も、同じ順番に入るんですね。これなら、井上も迷わないでしょう。
+    source: authored
+    hints:
+      ja: 窓口のお客様も、電話のお客様も、一つの順番になります。井上さんも、どうしたらいいか、わかりやすいです。
+      note: 「順番」＝先と後の並び。「迷う」＝どうしたらいいか、わからなくなる。
+      en: So counter customers go into the same queue. With this, Ms Inoue won't be left wondering what to do.
+    teach: { words: [順番, 迷う] }
+    next: inoue_hanshite
+
+  inoue_hanshite:
+    type: line
+    speaker: inoue
+    text: 正直に申しますと、お客様が戸惑われるのではと、心配していたんです。でも、予想に反して、お客様のほうが、新しいやり方に慣れるのが早くて。
+    source: authored
+    hints:
+      ja: お客様がこまるかもしれないと思っていました。でも、思っていたのと反対に、お客様はすぐに慣れました。
+      note: 「予想に反して」＝思っていたのと反対に。「戸惑う」＝どうしたらいいかわからなくて、こまる。「申します」＝「言います」の謙譲語。
+      en: To be honest, I was worried the customers would be confused. But contrary to what I expected, they're quicker to get used to the new way than I am.
+    teach: { words: [正直, 戸惑う, 予想, 慣れる], grammar: [g-ni-hanshite] }
+    next: mori_hanshite
+
+  mori_hanshite:
+    type: line
+    speaker: mori
+    text: 私も、初日は、多少は混乱するものと思っておりました。予想に反して、いつもより静かな受付ですね。
+    source: authored
+    hints:
+      ja: 森課長も、最初の日は、少しこまったことが起きると思っていました。でも、いつもより静かです。
+      note: 「初日」＝始まりの日。「混乱」＝いろいろなことがまざって、どうしたらいいかわからない状態。「予想に反して」＝思っていたのと反対に。
+      en: I too expected some confusion on the first day. Contrary to expectations, reception is quieter than usual.
+    teach: { words: [初日, 混乱], grammar: [g-ni-hanshite] }
+    next: mori_toosu
+
+  mori_toosu:
+    type: line
+    speaker: mori
+    text: 短い期間でしたが、最後までやり通していただいて、本当にありがとうございました。山本部長にも、よろしくお伝えください。
+    source: authored
+    hints:
+      ja: 時間が少なかったのに、最後まで仕事をしてくれて、ありがとう、と言っています。部長にもお礼を伝えてほしいそうです。
+      note: 「やり通す」＝始めたことを、途中でやめないで、最後までする。「期間」＝ある日からある日までの間。「よろしくお伝えください」＝その人にも、お礼やあいさつを伝えてください。
+      en: It was a short time, but you saw it through to the end. Thank you very much. Please give my regards to Mr Yamamoto.
+    teach: { words: [期間, やり通す], grammar: [g-toosu] }
+    next: c_mori
+
+  # Both are fine.
+  c_mori:
+    type: choice
+    text: 森課長が、深く頭を下げた。
+    source: authored
+    hints:
+      ja: 森課長に、お礼を返しましょう。どちらでも大丈夫です。
+      note: 「こちらこそ」＝私のほうこそ、同じ気持ちです。「おかげ」＝その人が助けてくれたから。
+      en: Mr Mori bows deeply.
+    options:
+      - text: こちらこそ、ありがとうございました。部長にも、必ず申し伝えます。
+        en: Thank you too. I'll be sure to pass that on to Mr Yamamoto.
+        next: inoue_toosu
+      - text: 井上さんが、毎日、試してくださったおかげです。
+        en: It's thanks to Ms Inoue trying it out every day.
+        next: inoue_toosu
+
+  inoue_toosu:
+    type: line
+    speaker: inoue
+    text: 私、ノートは、引き出しにしまいました。今日は一日、この画面だけで、やり通してみます。
+    source: authored
+    hints:
+      ja: 井上さんは、ノートを使わないことにしました。今日は最後まで、新しい画面だけで仕事をします。
+      note: 「引き出し」＝机の、引いて開ける入れ物。「しまう」＝使わないものを、決まった場所に入れる。「やり通す」＝最後まで続ける。
+      en: I've put the notebook away in the drawer. Today I'll try to get through the whole day with just this screen.
+    teach: { words: [引き出し, しまう], grammar: [g-toosu] }
+    next: n_call
+
+  n_call:
+    type: line
+    text: 十一時半、いったん外に出た。まず、部長に、無事に始まったということを、報告しよう。
+    source: authored
+    hints:
+      ja: 外に出ました。部長に電話して、新しいシステムが問題なく始まったと伝えます。
+      note: 「〜ということを報告する」＝その話（知らせ）を伝える。「いったん」＝少しの間。
+      en: Half past eleven. I step outside for a moment. First, I'll report to Mr Yamamoto that it got off to a safe start.
+    teach: { words: [報告], grammar: [g-to-iu-koto-wo] }
+    next: buchou_hi
+
+  buchou_hi:
+    type: line
+    speaker: yamamoto
+    text: おう、{player}さん。そうか、無事に始まったか。森課長も、喜んでいらっしゃっただろう。ご苦労さま。
+    source: authored
+    hints:
+      ja: 部長は、報告を聞いて、よかったと言っています。森課長も、うれしかっただろうと思っています。
+      note: 「喜んでいらっしゃる」＝「喜んでいる」の尊敬語。「ご苦労さま」＝上の人が、下の人の仕事に言うお礼。
+      en: Ah, it's you. So it's off to a safe start. Mr Mori must have been pleased. Good work.
+    teach: { words: [喜ぶ] }
+    next: buchou_tell
+
+  buchou_tell:
+    type: line
+    speaker: yamamoto
+    text: 中村さんたちにも、無事に始まったということを、伝えておくよ。今夜は七時に、まるやだ。気をつけて帰っておいで。
+    source: authored
+    hints:
+      ja: 会社のみんなにも、部長が伝えます。夜七時に、居酒屋の「まるや」で会います。
+      note: 「〜ということを伝える」＝その知らせを、ほかの人に話す。「〜ておいで」＝「〜てきなさい」のやさしい言い方。
+      en: I'll let Ms Nakamura and the others know it got off to a safe start. Tonight, seven o'clock, at Maruya. Get back safely.
+    teach: { words: [伝える, 今夜], grammar: [g-to-iu-koto-wo] }
+    next: inoue_part
+
+  inoue_part:
+    type: line
+    speaker: inoue
+    text: 来週、パートの者にも、窓口のお客様も入れられるということを、伝えておきます。説明書に、私が書き足しておきますね。
+    source: authored
+    hints:
+      ja: パートで働いている人にも、窓口のお客様もキャンセル待ちにできると、井上さんが話しておきます。
+      note: 「パートの者」＝自分の会社で、週に何日か、短い時間働いている人（会社の外の人に話す時の、へりくだった言い方）。「書き足す」＝あとから、書いて足す。
+      en: Next week I'll let our part-timer know that counter customers can go on the list too. I'll add it to the manual myself.
+    teach: { words: [書き足す], grammar: [g-to-iu-koto-wo] }
+    next: n_leave
+
+  n_leave:
+    type: line
+    text: 十二時半。キャンセル待ちのお客様は、十一時十五分に、ちゃんと呼ばれていった。受付の前で、井上さんと松田さんに見送られた。
+    source: authored
+    hints:
+      ja: 十二時半に、ショールームを出ました。キャンセル待ちのお客様は、ちゃんと呼ばれました。井上さんと松田さんが、外まで来てくれました。
+      note: 「見送る」＝帰る人を、出口などまで行って送る。「見送られる」＝だれかに見送ってもらう。
+      en: Half past twelve. The waiting customer was duly called in at a quarter past eleven. Ms Inoue and Mr Matsuda saw us off in front of reception.
+    teach: { words: [見送る] }
+    next: close
+
+  close:
+    type: line
+    speaker: takahashi
+    text: ほな、会社に戻りましょか。……あのノート、十年分ですわ。引き出しにしまうの、勇気が要ったやろなあ。
+    source: authored
+    hints:
+      ja: 会社に帰りましょう。井上さんは、十年使ったノートをしまいました。それは、勇気がいることだったでしょう。
+      note: 「ほな」＝関西の「では」。「勇気」＝こわいことや、むずかしいことをする強い気持ち。「〜やろなあ」＝関西の「〜だろうなあ」。
+      en: Right, shall we head back to the office? … That notebook is ten years' worth. Putting it in the drawer must have taken some courage.
+    teach: { words: [勇気] }
+    next: done
+
+  done:
+    type: end
