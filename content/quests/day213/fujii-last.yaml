@@ -1,0 +1,342 @@
+# Day 213, 夕方 at the office (Wednesday 30 June 2027; all profiles; story ruling 4; C). News 213: the last day of the
+#   茅の輪 (夏越の祓) at 駅の近くの神社; not mentioned here. Rain again from today (ruling 1).
+# The last day of 藤井さん's 試用期間. At 四時半 her last test of the day passes; before going home she must hand in her
+#   three-month report (振り返りの報告書) to 人事 today (なくてはならない); 鈴木さん asks whether she has sent it yet (もう／
+#   まだ). 部長 comes back from a meeting and tells everyone that tomorrow's 十時 朝会 has an announcement (お知らせ), all to be
+#   there. 鈴木さん and 中村さん guess (かもしれません). 藤井さん tidies her desk. Quietly she asks the player whether the result
+#   is out yet (もう結果は、出ましたか). The player truly doesn't know it (canon 205: decided after 30 June with 人事) and keeps
+#   部長's confidence: she says not yet | she hasn't heard anything either (not tracked). Hinting that 部長 praised her (the
+#   day-205 talk) is the slip → slip_hint → c_answer_again. 藤井さん: maybe tomorrow; maybe another department (かもしれ
+#   ません). The player answers (not tracked): the desk is hers until someone says otherwise | tidying is fine, but go home and
+#   sleep. She sends the report (もう出しました) and goes home at 五時半; her 名札 「藤井　葵」 is the only thing left on the
+#   desk. The player thinks of tomorrow's 十時.
+# Canon before today: 121 (her 名札 「藤井　葵」), 123 (指導係: the player and 鈴木さん), 205 (部長 asked the player's view;
+#   result after 30 June; keep the talk from 藤井さん; later quests must not quote what the player said), 209 (others: she
+#   told the player she is nervous; here, for every profile, she says it at work for the first time), 212 (ruling 3: she said
+#   the result may come tomorrow; the player kept 部長's confidence).
+# Flow: open → fujii_test → fujii_report (なくてはならない) → suzuki_ask (もう) → fujii_notyet (まだ) → buchou_back →
+#   buchou_news → suzuki_guess (かもしれません) → nakamura_guess → n_quiet (なくてはならない) → n_tidy → fujii_ask (もう) →
+#   c_answer (two fine; the hint is the slip → slip_hint → c_answer_again) → fujii_tomorrow (かもしれません) → fujii_dept
+#   (かもしれません) → c_dept (both fine) → fujii_thanks → fujii_sent (もう) → fujii_bye → close → done.
+# Grammar (bring-back targets; every node all-profile, no variants):
+#   g-mou-mada: suzuki_ask (報告書は、もう出しましたか), fujii_notyet (まだです), fujii_ask (もう、結果は出ましたか),
+#     fujii_sent (もう出しました). New vs day8/16/22: a probation report and a result.
+#   g-nakute-wa-naranai: fujii_report (今日中に、人事に出さなくてはならないんです), n_quiet (明日の朝までは、黙っていなくては
+#     ならない). New vs day22/141: a report for HR, and keeping a confidence.
+#   g-kamoshiremasen: suzuki_guess (新しい仕事の話かもしれませんね), fujii_tomorrow (明日の朝会で、分かるかもしれません),
+#     fujii_dept (ほかの部署になるかもしれません). New vs day3/28/180: guessing at an announcement.
+# Speech: 部長 plain and warm; 藤井さん and 鈴木さん polite to the player; 中村さん casual with the player (canon). The
+#   player casual to her juniors with gender-neutral endings (canon 207), so no male variants.
+# Etiquette point (hedged): when a superior has asked you to keep something to yourself, people usually don't hint at it
+#   either, even kindly; a half-told secret can worry the other person more.
+# Reads: none. Flags set: none.
+id: day213-fujii-last
+title: 夕方・試用期間の最後の日
+review: unreviewed
+start: open
+readings:
+  水曜日: すいようび
+  四時半: よじはん
+  五時半: ごじはん
+  五時二十分: ごじにじゅっぷん
+  何て: なんて
+  十時: じゅうじ
+  三か月: さんかげつ
+  藤井: ふじい
+  鈴木: すずき
+  中村: なかむら
+  葵: あおい
+  試用期間: しようきかん
+  人事: じんじ
+  朝会: ちょうかい
+  報告書: ほうこくしょ
+  今日中: きょうじゅう
+  会議: かいぎ
+  振り返り: { reading: ふりかえり, base: 振り返り }
+  引き出し: { reading: ひきだし, base: 引き出し }
+senses:
+  試用期間: 1312560
+  人事: { id: 1367870, sense: 2 }       # 人事に出す: "personnel affairs, human resources"
+  朝会: { gloss: "morning meeting (at work)" }
+  振り返り: { gloss: "looking back, review (of a period of work)" }
+  部署: 1603140
+  黙る: 1534930
+  片づける: { id: 1511790, sense: 1 }   # 机を片づける: "to tidy up, to put in order"
+  引き出し: 1601650                     # the noun: "drawer"
+  しまう: { id: 1305380, sense: 3 }     # ノートを引き出しにしまう: "to put away"
+nodes:
+  open:
+    type: line
+    text: 水曜日の夕方、四時半。雨が、また降り出した。今日は、藤井さんの試用期間の、最後の日だ。
+    source: authored
+    hints:
+      ja: 水曜日の夕方です。また雨です。今日で、藤井さんの、会社に入ってからの試しの期間が終わります。
+      note: 「降り出す」＝降り始める。「試用期間」＝新しく入った人を、しばらく試してみる期間。
+      en: Wednesday evening, half past four. It's started raining again. Today is the last day of Fujii-san's probation.
+    teach: { words: [降り出す] }
+    next: fujii_test
+
+  fujii_test:
+    type: line
+    speaker: fujii
+    text: '{player}さん、今日の最後のテスト、全部通りました。'
+    source: authored
+    hints:
+      ja: 藤井さんのテストは、全部うまくいきました。
+      note: 「テストが通る」＝テストが成功する。
+      en: "{player}-san, the last tests for today all passed."
+    next: fujii_report
+
+  fujii_report:
+    type: line
+    speaker: fujii
+    text: あとは、三か月の振り返りの報告書です。今日中に、人事に出さなくてはならないんです。
+    source: authored
+    hints:
+      ja: 藤井さんは、三か月をふり返って書いた報告書を、今日、人事に出す必要があります。
+      note: 「〜なくてはならない」＝しないとだめ、する必要がある。「今日中に」＝今日が終わるまでに。「振り返り」＝前のことを、思い出して考えること。
+      en: All that's left is my report looking back on the three months. I have to hand it in to HR today.
+    teach: { words: [振り返り, 報告書, 今日中], grammar: [g-nakute-wa-naranai] }
+    next: suzuki_ask
+
+  suzuki_ask:
+    type: line
+    speaker: suzuki
+    text: 僕も、去年、書きました。藤井さん、報告書は、もう出しましたか。
+    source: authored
+    hints:
+      ja: 鈴木さんも、去年、同じ報告書を書きました。藤井さんが、もう報告書を出したかどうか、聞いています。
+      note: 「もう〜ましたか」＝それが終わったかを聞く言い方。
+      en: I wrote one last year too. Fujii-san, have you handed in your report yet?
+    teach: { grammar: [g-mou-mada] }
+    next: fujii_notyet
+
+  fujii_notyet:
+    type: line
+    speaker: fujii
+    text: まだです。最後の「これからの目標」が、まだ書けていなくて……。
+    source: authored
+    hints:
+      ja: 藤井さんは、まだ報告書を出していません。目標のところが、まだ終わっていません。
+      note: 「まだです」＝まだ終わっていない。「まだ〜ていない」＝今の時点で、終わっていない。
+      en: Not yet. I still haven't managed to write the last part, "My goals from here"...
+    teach: { words: [目標], grammar: [g-mou-mada] }
+    next: buchou_back
+
+  buchou_back:
+    type: line
+    text: その時、会議から戻ってきた部長が、席の前で立ち止まった。
+    source: authored
+    hints:
+      ja: 部長が会議から帰ってきて、みんなの席の前で、止まりました。
+      note: 「立ち止まる」＝歩いていて、止まる。
+      en: Just then the manager comes back from a meeting and stops in front of our desks.
+    teach: { words: [立ち止まる] }
+    next: buchou_news
+
+  buchou_news:
+    type: line
+    speaker: yamamoto
+    text: みんな、ちょっといいかな。明日の十時の朝会で、お知らせがある。全員、そろっていてくれ。
+    source: authored
+    hints:
+      ja: 部長は、明日の朝の会で、みんなに知らせることがあると言いました。全員に、来てほしいです。
+      note: 「朝会」＝朝の短い会議。「お知らせ」＝知らせること。「そろう」＝全員が集まる。
+      en: Everyone, have you got a moment? There's an announcement at tomorrow's ten o'clock meeting. I'd like you all to be there.
+    teach: { words: [朝会, お知らせ, そろう] }
+    next: suzuki_guess
+
+  suzuki_guess:
+    type: line
+    speaker: suzuki
+    text: お知らせって、なんでしょうね。大川商事から、新しい仕事の話かもしれませんね。
+    source: authored
+    hints:
+      ja: 鈴木さんは、お知らせが何か、考えています。大川商事の新しい仕事のことかな、と思っています。
+      note: 「〜かもしれません」＝そうなる可能性があるけれど、はっきりとはわからない。
+      en: I wonder what the announcement is. Maybe it's about new work from Okawa Shoji.
+    teach: { grammar: [g-kamoshiremasen] }
+    next: nakamura_guess
+
+  nakamura_guess:
+    type: line
+    speaker: nakamura
+    text: 部長のあの顔なら、悪い話じゃないと思うけどね。
+    source: authored
+    hints:
+      ja: 中村さんは、部長の顔を見て、悪いお知らせではないと思っています。
+      note: 「〜なら」＝ここでは、〜を見ると。「悪い話じゃない」＝悪いことではない。
+      en: Going by the manager's face, I don't think it's bad news, anyway.
+    next: n_quiet
+
+  n_quiet:
+    type: line
+    text: 藤井さんと、目が合った。先週、会議室で部長と話したことは、まだ言えない。明日の朝までは、黙っていなくてはならない。
+    source: authored
+    hints:
+      ja: 藤井さんが、あなたを見ました。でも、あなたは、部長と話したことを、明日まで言ってはいけません。
+      note: 「目が合う」＝二人が、同時に相手を見る。「黙る」＝何も言わない。「〜なくてはならない」＝しないとだめ。
+      en: My eyes meet Fujii-san's. I still can't tell her what the manager and I talked about in the meeting room last week. Until tomorrow morning, I have to keep quiet.
+    teach: { words: [黙る], grammar: [g-nakute-wa-naranai] }
+    next: n_tidy
+
+  n_tidy:
+    type: line
+    text: 五時を過ぎると、藤井さんは、机を片づけ始めた。単語カードを箱に入れて、研修のノートを引き出しにしまう。
+    source: authored
+    hints:
+      ja: 五時のあと、藤井さんは、机の上の物を、きれいにしまい始めました。
+      note: 「片づける」＝物を、決まった場所にしまって、きれいにする。「引き出し」＝机の、引いて開ける入れ物。「しまう」＝入れて、見えないようにする。
+      en: After five, Fujii-san starts tidying her desk. She puts her word cards in a box and puts her training notebook away in the drawer.
+    teach: { words: [片づける, 引き出し, しまう] }
+    next: fujii_ask
+
+  fujii_ask:
+    type: line
+    speaker: fujii
+    text: あの、{player}さん……。もう、結果は出ましたか。
+    source: authored
+    hints:
+      ja: 藤井さんは小さい声で、試用期間の結果が、もう決まったかどうか、聞いています。
+      note: 「もう〜ましたか」＝それが終わったかを聞く言い方。「結果が出る」＝結果が決まって、分かる。
+      en: Um, {player}-san... Is the result out yet?
+    teach: { words: [結果], grammar: [g-mou-mada] }
+    next: c_answer
+
+  # Options 1 and 2 fine (not tracked): the player really doesn't know the result yet (canon 205). Option 3 hints at the
+  # day-205 talk (部長 asked her to keep it to herself) → slip_hint → c_answer_again (only the two fine options).
+  c_answer:
+    type: choice
+    text: 結果は、本当に、まだ聞いていない。何と答えよう。
+    source: authored
+    hints:
+      ja: あなたも、結果は知りません。部長との話は、言ってはいけません。
+      note: 「まだ〜ていない」＝今の時点で、まだしていない。
+      en: I really haven't heard the result yet. What shall I say?
+    options:
+      - { text: ううん、まだ。決まったら、部長から話があると思う。, en: "No, not yet. I think the manager will tell you once it's decided.", next: fujii_tomorrow }
+      - { text: まだだよ。私も、何も聞いていない。, en: "Not yet. I haven't heard anything either.", next: fujii_tomorrow }
+      - text: 心配しなくていいよ。部長も、藤井さんのこと、ほめていたから。
+        en: "No need to worry. The manager was saying good things about you."
+        next: slip_hint
+        etiquette:
+          ja: 上の人に「まだ言わないで」と頼まれたことは、やさしい気持ちからでも、少しだけ伝えることも、ふつうはしません。半分だけ聞くと、相手は、かえって気になってしまうことが多いです。
+          en: When someone senior has asked you to keep something to yourself for now, people usually don't hint at it either, even out of kindness. Hearing only half of something often leaves the other person more anxious, not less.
+
+  slip_hint:
+    type: line
+    speaker: fujii
+    text: え……部長が、ですか？ いつですか。何て、言っていましたか。
+    source: authored
+    hints:
+      ja: 藤井さんは、びっくりしています。部長が何を言ったのか、もっと知りたくなりました。
+      note: 「何て」＝何と（話し言葉）。
+      en: Huh... the manager did? When? What did he say?
+    next: n_slip
+
+  n_slip:
+    type: line
+    text: しまった。部長には、まだ言わないでおいてくれ、と言われていたのに。
+    source: authored
+    hints:
+      ja: あなたは、言ってはいけないことを言いそうになりました。部長に、言わないでと頼まれていました。
+      note: 「しまった」＝失敗した時の言葉。「〜ないでおく」＝しないままにしておく。
+      en: Oh no. The manager asked me to keep it from her for now.
+    next: c_answer_again
+
+  c_answer_again:
+    type: choice
+    text: これ以上は、言えない。言い直そう。
+    source: authored
+    hints:
+      ja: 部長との話は言わないで、結果はまだ知らない、と答えましょう。
+      note: 「これ以上」＝今よりもっと。「言い直す」＝もう一度、言う。
+      en: I can't say any more than that. Let me put it another way.
+    options:
+      - { text: ごめん、今のは気にしないで。結果は、まだ。決まったら、部長から話があると思う。, en: "Sorry, forget I said that. The result isn't out yet. I think the manager will tell you once it's decided.", next: fujii_tomorrow }
+      - { text: ごめん、変なこと言った。結果は、まだだよ。私も、何も聞いていない。, en: "Sorry, that came out wrong. It's not out yet. I haven't heard anything either.", next: fujii_tomorrow }
+
+  fujii_tomorrow:
+    type: line
+    speaker: fujii
+    text: そうですよね。じゃあ、明日の朝会で、分かるかもしれませんね。
+    source: authored
+    hints:
+      ja: 藤井さんは、明日の朝の会で、結果が分かるかな、と思っています。
+      note: 「〜かもしれません」＝そうなる可能性があるけれど、はっきりとはわからない。
+      en: Of course. Then maybe I'll find out at tomorrow's morning meeting.
+    teach: { grammar: [g-kamoshiremasen] }
+    next: fujii_dept
+
+  fujii_dept:
+    type: line
+    speaker: fujii
+    text: 本当は、少しこわいんです。明日から、ほかの部署になるかもしれません。それで、机を片づけていたんです。
+    source: authored
+    hints:
+      ja: 藤井さんは、明日から別の部署で働くことになるかもしれない、と思っています。だから、机をきれいにしていました。
+      note: 「部署」＝会社の中の、仕事を分けたグループ。「〜かもしれません」＝そうなる可能性がある。
+      en: The truth is, I'm a bit scared. I might be in another department from tomorrow. That's why I was tidying my desk.
+    teach: { words: [部署, こわい], grammar: [g-kamoshiremasen] }
+    next: c_dept
+
+  # Both fine (not tracked). Neither says what the result is.
+  c_dept:
+    type: choice
+    text: 何か、言ってあげたい。でも、結果のことは言えない。
+    source: authored
+    hints:
+      ja: 藤井さんを、少し安心させましょう。結果のことは、言いません。どちらを選んでもいいです。
+      note: 「〜てあげたい」＝相手のために、〜したい。
+      en: I want to say something to her. But I can't say anything about the result.
+    options:
+      - { text: 片づけるのは、いいことだよ。でも、今夜は、早く帰って、ちゃんと寝てね。, en: "Tidying up's a good thing. But tonight, go home early and get some proper sleep.", next: fujii_thanks }
+      - { text: どうなっても、三か月で覚えたことは、なくならないよ。, en: "Whatever happens, what you've learnt in three months won't go away.", next: fujii_thanks }
+
+  fujii_thanks:
+    type: line
+    speaker: fujii
+    text: ……はい。ありがとうございます。じゃあ、報告書の目標は、正直に書きます。
+    source: authored
+    hints:
+      ja: 藤井さんは、少し元気になりました。報告書の目標を、本当の気持ちで書くつもりです。
+      note: 「正直に」＝うそを言わないで、本当のとおりに。
+      en: ...Okay. Thank you. Then I'll write my goals in the report honestly.
+    teach: { words: [正直] }
+    next: fujii_sent
+
+  fujii_sent:
+    type: line
+    text: 五時二十分。「人事に、もう出しました」と言って、藤井さんは、ほっとしたように笑った。何を書いたのかは、聞かなかった。
+    source: authored
+    hints:
+      ja: 藤井さんは、報告書を人事に出しました。安心して、笑いました。あなたは、何を書いたか、聞きませんでした。
+      note: 「もう〜ました」＝それが、もう終わったこと。「ほっとする」＝安心する。
+      en: 'Twenty past five. "I''ve sent it to HR now," Fujii-san says, and smiles as if relieved. I don''t ask what she wrote.'
+    teach: { words: [ほっと], grammar: [g-mou-mada] }
+    next: fujii_bye
+
+  fujii_bye:
+    type: line
+    speaker: fujii
+    text: お先に失礼します。明日、十時ですね。
+    source: authored
+    hints:
+      ja: 藤井さんは、先に帰ります。明日の十時の朝会のことを、言っています。
+      note: 「お先に失礼します」＝先に帰る時の、ていねいなあいさつ。
+      en: I'll be off first. Tomorrow, ten o'clock, then.
+    next: close
+
+  close:
+    type: line
+    text: 五時半。藤井さんの机の上には、名札が一つ残っているだけだ。「藤井　葵」。窓の外は、まだ雨が降っている。明日の十時が、私まで少し待ち遠しい。
+    source: authored
+    hints:
+      ja: 藤井さんの机には、名前の札しかありません。外は雨です。あなたも、明日の朝会が、早く来てほしいです。
+      note: 「名札」＝名前が書いてある札。「待ち遠しい」＝早く来てほしくて、待つのが長く感じる。
+      en: 'Half past five. All that''s left on Fujii-san''s desk is her name plate: "Aoi Fujii". Outside, it''s still raining. Even I can hardly wait for ten o''clock tomorrow.'
+    teach: { words: [名札, 待ち遠しい] }
+    next: done
+
+  done:
+    type: end
