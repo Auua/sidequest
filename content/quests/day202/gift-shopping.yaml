@@ -1,0 +1,498 @@
+# Day 202, 昼 (Saturday 19 June 2027): 父の日 shopping in 駅前の商店街 (story ruling 7; C T). Station away slot
+#   (`location: station, away: station-shops`). One quest for every profile: 藤井さん is the companion in the base nodes (a
+#   present for her father in 仙台, sent by 宅配便 to arrive on Sunday); f-m: ハルト replaces her on every companion node
+#   (`variants: when: { player: female, partner: male }`), choosing a present for his own father in 若葉台 (forty minutes
+#   by train, canon 76), which he takes there himself on Sunday. Base nodes stay friendly-colleague (藤井さん polite to the
+#   player, the player plain to her, with no first person or gendered endings, so no male variants); light romance only in
+#   ハルト's variants.
+# Canon before today: day 175 (the 雑貨屋 in the middle of the 商店街; the 店の人 an older woman, polite shop speech); day 196
+#   (父 says 「何もいりません」 every year); day 76 (ハルト's 親父: quiet, wears plain colours, makes 梅酒 in June from the
+#   red plum in the garden; the player promised to come and help); news 201 (Saturday: rain early, then clearing); news
+#   202 (a national IT qualification today); 鈴木さん's exam today at 十時 (canon 183/193).
+# Cross-agent: canon 200 (D): nothing was arranged with 藤井さん before today, so she LINEd this morning; her father took
+#   her for 醤油ラーメン as a child and now eats ramen once a month (salt) — not repeated here. Canon 201 (E): f-m meets
+#   ハルト 昼 at いつもの改札 (a café afterwards is possible; not shown).
+# New canon (docs/canon.md "Day 202 gift shopping"): the 雑貨屋's 父の日 shelf (全部、父の日向け). The 店の人 recommends
+#   something practical (実用的なもの; 個人的には the folding umbrella). The tag: 軽量折りたたみ傘 百八十グラム, 紺・グレー・
+#   茶, 三千三百円（税込）, お名入れ承ります（一週間ほど） — the name would not be ready in time. Taking one out of its sleeve
+#   to open it was the slip (the 店の人 has a 見本). 紺 was the last one (一つきり); the companion took it. Typed: the price
+#   (三千三百円). Base: sent from the shop by 宅配便 for the four o'clock pick-up, arriving in 仙台 tomorrow (Sun 20 June)
+#   morning. f-m: a 父の日 sticker on the wrapping; ハルト takes it to 若葉台 tomorrow; the player asked him for a photo
+#   of his father with it (option) or said she'd come for the 梅酒 (+1).
+# Flow: open → comp_hello → shop_shelf → comp_dad → c_idea (choice, both fine) → shop_teki → tag (document) → think_price
+#   → shop_name → comp_name → c_name (choice, both fine) → open_ask (choice; etiquette: opening the packed one → open_slip
+#   → open_again) → shop_sample → comp_color → shop_kiri → comp_decide → price_ask (typed: the price) → price_ok →
+#   shop_send → comp_thanks → c_close (choice, both fine; f-m +1) → close → done.
+# Grammar (bring-back targets, on 店の人 or narration nodes with no variant):
+#   g-teki: shop_teki (実用的なもの; 個人的には).
+#   g-mo-ba-mo: think_price (値段も高くなければ、重さも…), shop_name (色も選べれば、お名前も入れられる).
+#   g-kiri: shop_kiri (紺は、これ一つきり).
+#   Review: g-muke (shop_shelf: 父の日向け).
+# Speech: 藤井さん polite; ハルト casual male (親父, 〜な); the 店の人 接客敬語, warm.
+# Etiquette point (hedged): in a shop, people usually ask before opening a packed item; there is often a sample to try.
+# Reads: none. Flags set: none (f-m may add relationship partner +1 inside ハルト's variant).
+id: day202-gift-shopping
+title: 昼・父の日のプレゼント
+review: ai-checked
+start: open
+readings:
+  仙台: せんだい
+  若葉台: わかばだい
+  雑貨屋: ざっかや
+  父の日: ちちのひ
+  折りたたみ傘: おりたたみがさ
+  百八十グラム: ひゃくはちじゅうぐらむ
+  三千三百円: さんぜんさんびゃくえん
+  税込: ぜいこみ
+  名入れ: ないれ
+  お名入れ: おないれ
+  一週間: いっしゅうかん
+  一つ: ひとつ
+  四時: よじ
+  紺: こん
+  値札: ねふだ
+  集荷: しゅうか
+  見本: みほん
+  親父: おやじ
+  梅酒: うめしゅ
+  十時: じゅうじ
+  一言: ひとこと
+  LINE: らいん
+  改札: かいさつ
+  実用的: じつようてき
+  個人的: こじんてき
+  重さ: おもさ
+  宅配便: たくはいびん
+  そういえば: そういえば
+  お父様: おとうさま
+senses:
+  棚: 1416700
+  差す: { id: 1291330, sense: 1 }      # 日が差す: "to shine"
+  承る: { id: 1349440, sense: 2 }      # お名入れ承ります: "to receive (order); to undertake"
+  最後: { id: 1293810, sense: 2 }      # 最後の一つ: "last; final"
+nodes:
+  open:
+    type: line
+    text: 土曜日の昼。朝の雨は上がって、商店街のアーケードから、まだしずくが落ちている。今朝、藤井さんから「父のプレゼント、一緒に見てもらえませんか」とLINEが来た。二人で、真ん中の雑貨屋の前で足を止めた。店の前に、「父の日」の棚が出ている。
+    source: authored
+    hints:
+      ja: 雨がやんだ土曜日のお昼です。今朝、藤井さんから、お父さんへのプレゼントを一緒に選んでほしい、とメッセージが来ました。二人で商店街の雑貨屋に来ました。店の前に、父の日のプレゼントの棚があります。
+      note: 「上がる」＝雨がやむ。「しずく」＝水の小さいつぶ。「雑貨屋」＝生活で使ういろいろな物を売る店。「棚」＝物を並べて置く板。
+      en: 'Saturday noon. The morning rain has stopped, but drops are still falling from the shopping street''s arcade roof. This morning Fujii-san sent me a LINE: "Could you help me look for a present for my dad?" The two of us stop in front of the general store in the middle. A Father''s Day shelf is set out in front.'
+    teach: { words: [しずく, 雑貨屋, 棚] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 土曜日の昼。朝の雨は上がって、商店街のアーケードから、まだしずくが落ちている。いつもの改札でハルトと会って、二人で、真ん中の雑貨屋の前で足を止めた。店の前に、「父の日」の棚が出ている。
+        hints:
+          ja: 雨がやんだ土曜日のお昼です。駅でハルトと会って、商店街の雑貨屋に来ました。店の前に、父の日のプレゼントの棚があります。
+          note: 「上がる」＝雨がやむ。「しずく」＝水の小さいつぶ。「雑貨屋」＝生活で使ういろいろな物を売る店。「棚」＝物を並べて置く板。
+          en: Saturday noon. The morning rain has stopped, but drops are still falling from the shopping street's arcade roof. I meet Haruto at our usual ticket gate, and we stop in front of the general store in the middle. A Father's Day shelf is set out in front.
+    next: comp_hello
+
+  comp_hello:
+    type: line
+    speaker: fujii
+    text: 明日が父の日なのに、まだ何も決めてないんです。仙台に送るので、今日決めないと間に合わなくて……。
+    source: authored
+    hints:
+      ja: 藤井さんは、お父さんへのプレゼントを、まだ決めていません。仙台に送るので、今日買わなければなりません。
+      note: 「〜てない」＝「〜ていない」。「間に合う」＝決まった時間に、おくれない。
+      en: Father's Day is tomorrow and I still haven't decided anything. I'm sending it to Sendai, so if I don't decide today it won't make it...
+    teach: { words: [間に合う] }
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: 明日、親父んとこに持っていくから、今日決めないとな。……悪いな、付き合わせて。
+        hints:
+          ja: ハルトは、明日お父さんの家にプレゼントを持っていきます。だから、今日決めなければなりません。
+          note: 「親父」＝男の人が、自分の父を言うくだけた言い方。「〜んとこ」＝「〜のところ」。「付き合わせる」＝自分の用事に、人を一緒に来させる。
+          en: I'm taking it over to my dad's tomorrow, so I've got to decide today. ...Sorry for dragging you along.
+        teach: { words: [親父] }
+    next: shop_shelf
+
+  shop_shelf:
+    type: line
+    speaker: 店の人
+    text: いらっしゃいませ。父の日のプレゼントですか？ こちらの棚は、全部、父の日向けなんですよ。
+    source: authored
+    hints:
+      ja: 店の人が出てきました。この棚にあるものは、全部、父の日のための品物です。
+      note: 「〜向け」＝〜のために作った、〜に合わせた。
+      en: Welcome. A Father's Day present? Everything on this shelf is for Father's Day.
+    teach: { words: [父の日], grammar: [g-muke] }
+    next: comp_dad
+
+  comp_dad:
+    type: line
+    speaker: fujii
+    text: 父に、何がほしいか聞いたら、「何もいらない」って言うんです。毎年そうなんですよ。
+    source: authored
+    hints:
+      ja: 藤井さんのお父さんは、ほしいものを聞いても、「いらない」と言います。毎年同じです。
+      note: 「何がほしいか聞く」＝質問を文の中に入れた言い方。「〜って言う」＝「〜と言う」。
+      en: When I asked my dad what he wanted, he said "I don't need anything." He says that every year.
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: 親父に聞いても、「いらない」しか言わないんだよ。毎年それ。
+        hints:
+          ja: ハルトのお父さんは、ほしいものを聞いても、「いらない」としか言いません。毎年同じです。
+          note: 「〜しか言わない」＝〜だけを言う。「毎年それ」＝毎年同じ答え。
+          en: Ask my dad and all he says is "don't need anything." Every year.
+    next: c_idea
+
+  # Both fine (not tracked). The player speaks plainly to the companion; nothing gendered, so no variant.
+  c_idea:
+    type: choice
+    text: うちの父も、毎年同じことを言う。
+    source: authored
+    hints:
+      ja: 返事をしましょう。どちらを選んでもいいです。
+      note: 「同じこと」＝同じ言葉、同じ話。
+      en: My dad says the same thing every year.
+    options:
+      - text: 毎日使えるものなら、喜ぶんじゃない？
+        en: If it's something he can use every day, wouldn't he be pleased?
+        next: shop_teki
+      - text: 「いらない」って言う人ほど、もらうとうれしいんだよ。
+        en: The people who say "I don't need anything" are the ones who are happiest to get something.
+        next: shop_teki
+
+  shop_teki:
+    type: line
+    speaker: 店の人
+    text: それでしたら、実用的なものがいいかもしれませんね。個人的には、この折りたたみ傘をおすすめしています。梅雨の間は、毎日使えますから。
+    source: authored
+    hints:
+      ja: 店の人は、毎日使えるものがいいと言っています。店の人が自分で一番いいと思うのは、小さくたためる傘です。
+      note: 「実用的な」＝実際に使って、役に立つ。「個人的には」＝お店としてではなく、私一人の考えでは。「〜的」＝漢語について、な形容詞を作る。
+      en: In that case, something practical might be best. Personally, I recommend this folding umbrella. In the rainy season he can use it every day.
+    teach: { words: [実用的, 個人的, 折りたたみ傘], grammar: [g-teki] }
+    next: tag
+
+  tag:
+    type: line
+    style: document
+    text: 軽量　折りたたみ傘　百八十グラム　紺・グレー・茶　三千三百円（税込）　お名入れ承ります（一週間ほど）
+    source: authored
+    hints:
+      ja: 傘についている札です。軽い傘で、色は三つ。値段と、名前を入れるサービスのことが書いてあります。
+      note: 「軽量」＝重さが軽いこと。「税込」＝税金が入った値段。「承ります」＝「受けます」のていねいな言い方。「お名入れ」＝名前を入れること。
+      en: "Lightweight folding umbrella, 180 g. Navy / grey / brown. ¥3,300 (tax incl.). Name embroidery available (about one week)."
+    teach: { words: [軽量, 税込, 承る] }
+    next: think_price
+
+  think_price:
+    type: line
+    text: 三千三百円。値段も高くなければ、重さもスマホとあまり変わらない。
+    source: authored
+    hints:
+      ja: 値段は高くないし、重さもスマホと同じくらいです。いい点が二つあります。
+      note: 「〜も〜ば、〜も〜」＝いい点を二つ並べる言い方（値段も高くないし、重さも軽い）。ここの「ば」は「もし」ではありません。
+      en: ¥3,300. It isn't expensive, and it weighs hardly more than a phone.
+    teach: { words: [重さ], grammar: [g-mo-ba-mo] }
+    next: shop_name
+
+  shop_name:
+    type: line
+    speaker: 店の人
+    text: 軽いので、かばんに入れたままでも気になりません。色も選べれば、お名前も入れられるんですよ。ただ、お名入れは一週間ほどいただいております。
+    source: authored
+    hints:
+      ja: 軽いので、いつもかばんに入れておけます。色を選ぶこともできるし、名前を入れることもできます。でも、名前を入れるには一週間かかります。
+      note: 「〜たまま」＝その状態を変えないで。「色も選べれば、お名前も入れられる」＝色も選べるし、名前も入れられる。「一週間ほどいただく」＝一週間かかる、のていねいな言い方。
+      en: It's so light you won't notice it even if you leave it in your bag. You can choose the colour, and we can embroider a name too. Only, the name takes about a week.
+    teach: { grammar: [g-mo-ba-mo] }
+    next: comp_name
+
+  comp_name:
+    type: line
+    speaker: fujii
+    text: お名前、いいですね……。でも、一週間だと、明日の父の日には間に合いませんね。
+    source: authored
+    hints:
+      ja: 藤井さんは、名前を入れたいと思いました。でも、一週間かかるので、明日には間に合いません。
+      note: 「〜だと」＝もし〜なら。「間に合わない」＝その時までに、できない。
+      en: A name would be lovely... But a week won't make it for Father's Day tomorrow.
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: 名前入りか……。でも一週間じゃ、明日に間に合わないな。
+        hints:
+          ja: ハルトは、名前を入れたいと思いました。でも、一週間かかるので、明日には間に合いません。
+          note: 「名前入り」＝名前が入っている。「〜じゃ」＝「〜では」のくだけた言い方。
+          en: With his name on it, huh... But a week won't make it for tomorrow.
+    next: c_name
+
+  # Both fine (not tracked). Nothing gendered, so no variant.
+  c_name:
+    type: choice
+    text: 名前は、あきらめるしかなさそうだ。
+    source: authored
+    hints:
+      ja: 返事をしましょう。どちらを選んでもいいです。
+      note: 「あきらめる」＝したいことを、しないことにする。「〜しかない」＝ほかに方法がない。
+      en: It looks like we'll have to give up on the name.
+    options:
+      - text: 名前はなくても、カードを付ければいいんじゃない？
+        en: Even without a name, why not just add a card?
+        next: open_ask
+      - text: 名前は、来年の楽しみにしたら？
+        en: Why not save the name for next year?
+        next: open_ask
+
+  # The slip: taking one out of its sleeve to open it without asking. open_again offers the other two.
+  open_ask:
+    type: choice
+    text: 藤井さんは傘を手に取って、開いたところを見たそうにしている。
+    source: authored
+    hints:
+      ja: 藤井さんは、傘を開いたらどうなるか、見たいと思っています。どうするか選びましょう。
+      note: 「手に取る」＝手で持つ。「〜たそう」＝〜したいように見える。
+      en: Fujii-san has picked up an umbrella and looks as if she'd like to see it open.
+    options:
+      - text: 店の人に、開いてみてもいいか聞く。
+        en: Ask the shopkeeper if we can open one.
+        next: shop_sample
+      - text: 見本があるか、聞いてみる。
+        en: Ask whether there's a sample.
+        next: shop_sample
+      - text: 袋から出して、その場で開いてみる。
+        en: Take one out of its sleeve and open it right there.
+        next: open_slip
+        etiquette:
+          ja: 店の商品は、袋や包みを開ける前に、お店の人に一言聞くことが多いです。試せる見本が用意してあることも、よくあります。
+          en: In a shop, people usually ask before opening a packed item. There is often a sample set aside for trying.
+    variants:
+      - when: { player: female, partner: male }
+        text: ハルトは傘を手に取って、開いたところを見たそうにしている。
+        hints:
+          ja: ハルトは、傘を開いたらどうなるか、見たいと思っています。どうするか選びましょう。
+          note: 「手に取る」＝手で持つ。「〜たそう」＝〜したいように見える。
+          en: Haruto has picked up an umbrella and looks as if he'd like to see it open.
+        options:
+          - text: 店の人に、開いてみてもいいか聞く。
+            en: Ask the shopkeeper if we can open one.
+            next: shop_sample
+          - text: 見本があるか、聞いてみる。
+            en: Ask whether there's a sample.
+            next: shop_sample
+          - text: 袋から出して、その場で開いてみる。
+            en: Take one out of its sleeve and open it right there.
+            next: open_slip
+            etiquette:
+              ja: 店の商品は、袋や包みを開ける前に、お店の人に一言聞くことが多いです。試せる見本が用意してあることも、よくあります。
+              en: In a shop, people usually ask before opening a packed item. There is often a sample set aside for trying.
+
+  open_slip:
+    type: line
+    speaker: 店の人
+    text: あっ、お客様、開いてご覧になる時は、一言お声をかけてくださいね。こちらに、見本がございますので。
+    source: authored
+    hints:
+      ja: 店の人は、開けて見たい時は、先に言ってください、と言っています。試すための傘が別にあります。
+      note: 「ご覧になる」＝「見る」の尊敬語。「一言」＝短い言葉。「声をかける」＝人に話しかける。「見本」＝見せるための品物。
+      en: Oh — if you'd like to open one, just say the word first. We have a sample here.
+    teach: { words: [一言, 見本] }
+    next: open_again
+
+  open_again:
+    type: choice
+    text: 「すみません」と、傘を袋にもどした。
+    source: authored
+    hints:
+      ja: あやまって、傘を袋に入れました。どうするか選びましょう。
+      note: 「もどす」＝前の所に入れる、置く。
+      en: '"Sorry," I say, and slide the umbrella back into its sleeve.'
+    options:
+      - text: 店の人に、開いてみてもいいか聞く。
+        en: Ask the shopkeeper if we can open one.
+        next: shop_sample
+      - text: 見本があるか、聞いてみる。
+        en: Ask whether there's a sample.
+        next: shop_sample
+
+  shop_sample:
+    type: line
+    speaker: 店の人
+    text: どうぞ、こちらが見本です。開くと、思ったより大きいでしょう？ 男の方でも、肩がぬれにくいんですよ。
+    source: authored
+    hints:
+      ja: 店の人が、試すための傘を開いてくれました。開くと大きくて、体の大きい人でも、ぬれにくいです。
+      note: 「思ったより」＝考えていたより。「肩」＝首と腕の間。「ぬれにくい」＝なかなかぬれない。
+      en: Please — this one is the sample. Bigger than you'd think when it's open, isn't it? Even a man's shoulders stay dry.
+    teach: { words: [肩] }
+    next: comp_color
+
+  comp_color:
+    type: line
+    speaker: fujii
+    text: 本当、大きい！ 色は……父なら、紺かな。紺が好きなんです。
+    source: authored
+    hints:
+      ja: 藤井さんは、傘が大きいのにおどろきました。お父さんは紺色が好きなので、紺がいいと思っています。
+      note: 「紺」＝暗い青。「〜なら」＝〜のことを考えると。
+      en: It really is big! As for the colour... for my dad, navy, I think. He likes navy.
+    teach: { words: [紺] }
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: でかいな。色は……親父なら、紺だな。地味な色しか着ないから。
+        hints:
+          ja: ハルトは、傘が大きいと思いました。お父さんは目立たない色の服しか着ないので、紺がいいと思っています。
+          note: 「でかい」＝「大きい」のくだけた言い方。「紺」＝暗い青。「地味」＝目立たない、明るくない。
+          en: That's big. As for the colour... for my dad, navy. He only wears plain colours.
+        teach: { words: [紺, 地味] }
+    next: shop_kiri
+
+  shop_kiri:
+    type: line
+    speaker: 店の人
+    text: 紺は、もうこれ一つきりなんです。最後の一つですね。グレーと茶でしたら、奥にまだございますけど。
+    source: authored
+    hints:
+      ja: 紺の傘は、これ一つだけしか残っていません。グレーと茶色は、店の奥にまだあります。
+      note: 「一つきり」＝一つだけ。「〜きり」＝それだけで、ほかにはない。「奥」＝入り口から遠い、中のほう。
+      en: Navy is down to just this one. It's the last one. If it's grey or brown, there are still more in the back.
+    teach: { words: [最後, 奥], grammar: [g-kiri] }
+    next: comp_decide
+
+  comp_decide:
+    type: line
+    speaker: fujii
+    text: 最後の一つ……！ じゃあ、これにします。父のために、残っていてくれたみたい。
+    source: authored
+    hints:
+      ja: 藤井さんは、最後の一つと聞いて、紺の傘に決めました。
+      note: 「〜にします」＝決めたことを言う言い方。「きっと」＝たぶん、そうにちがいない。
+      en: The last one...! Then I'll take it. It's as if it stayed here just for my dad.
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: 最後の一つか。……じゃあ、これで。
+        hints:
+          ja: ハルトは、最後の一つと聞いて、紺の傘に決めました。
+          note: 「〜か」＝聞いたことを、自分に言うように確かめる。「これで」＝これにします、の短い言い方。
+          en: The last one, huh. ...Right, this one.
+    next: price_ask
+
+  # Typed: the price on the tag (三千三百円, tax included; the tag shows only that price). Digits and kana are matched
+  # by the engine (3300円, さんぜんさんびゃくえん). A short 税込み prefix or a reporting tail (って書いてある) is fine.
+  price_ask:
+    type: input
+    speaker: fujii
+    text: '{player}さん、値札、そっちに付いてますか？ いくらでした？'
+    source: authored
+    hints:
+      ja: 藤井さんは、値段を聞いています。さっきの札に書いてあった値段を言いましょう。「〜円です」と言います。
+      note: 「値札」＝値段を書いた、小さい札。値段は、さっきの札の「税込」のところを見ましょう。
+      en: Is the price tag on your side? How much was it?
+    accept:
+      - prefix: ['', 税込みで, 税込み]
+        core: [三千三百円, 三千三百円です, 三千三百円でした, 三千三百円だった, 三千三百円だって, 三千三百円って書いてあります, 三千三百円って書いてある, 三千三百円って書いてありました, 三千三百円って書いてあった, 三千三百円と書いてあります]
+    next: price_ok
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: 値札、そっちにある？ いくらだった？
+        hints:
+          ja: ハルトは、値段を聞いています。さっきの札に書いてあった値段を言いましょう。「〜円だよ」と言います。
+          note: 「値札」＝値段を書いた、小さい札。値段は、さっきの札の「税込」のところを見ましょう。
+          en: Is the price tag on your side? How much was it?
+
+  price_ok:
+    type: line
+    speaker: 店の人
+    text: はい、税込みで三千三百円でございます。父の日用に、お包みいたしますね。
+    source: authored
+    hints:
+      ja: 値段は三千三百円です。店の人は、父の日のプレゼントらしく包んでくれます。
+      note: 「〜でございます」＝「〜です」のとてもていねいな言い方。「お包みする」＝「包む」の謙譲語。
+      en: Yes, that's ¥3,300 including tax. I'll wrap it for Father's Day.
+    teach: { words: [包む] }
+    next: shop_send
+
+  shop_send:
+    type: line
+    speaker: 店の人
+    text: 宅配便で、仙台までお送りすることもできますよ。四時の集荷に間に合えば、明日の午前中にはお届けできます。
+    source: authored
+    hints:
+      ja: 店から、仙台まで送ることができます。四時に宅配便の人が取りに来るので、それに間に合えば、明日の午前中に着きます。
+      note: 「宅配便」＝荷物を家まで届けるサービス。「集荷」＝荷物を取りに来ること。「お届けする」＝「届ける」の謙譲語。
+      en: We can send it to Sendai by courier, too. If it makes the four o'clock pick-up, it'll be delivered tomorrow morning.
+    teach: { words: [宅配便, 集荷, 届ける] }
+    variants:
+      - when: { player: female, partner: male }
+        text: お持ち帰りですね。父の日のシールを、お貼りしておきますね。明日、お父様が開けるのが楽しみですね。
+        hints:
+          ja: 傘は自分で持って帰ります。店の人は、父の日のシールを包みにはってくれました。
+          note: 「お持ち帰り」＝買った物を、自分で持って帰ること。「お貼りする」＝「貼る」の謙譲語。「お父様」＝人の父の、ていねいな言い方。
+          en: You'll take it with you, then. I'll put a Father's Day sticker on it. I hope your father enjoys opening it tomorrow.
+        teach: { words: [持ち帰り, 貼る] }
+    next: comp_thanks
+
+  comp_thanks:
+    type: line
+    speaker: fujii
+    text: よかった、間に合います！ 父、きっと「いらないって言ったのに」って言いながら、毎日持って歩くと思います。
+    source: authored
+    hints:
+      ja: 藤井さんは、明日に間に合ってよかったと思っています。お父さんは、文句を言っても、毎日使うだろうと思っています。
+      note: 「〜って言ったのに」＝そう言ったけれど、という気持ち。「〜ながら」＝二つのことを同時にする。
+      en: Great, it'll make it! I bet my dad will say "I told you I didn't need anything" — and then carry it everywhere, every day.
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: 助かった。親父、たぶん何も言わないけど……毎日持っていくと思う。ありがとな。
+        hints:
+          ja: ハルトは、助かったと言っています。お父さんは何も言わないかもしれませんが、毎日使うだろうと思っています。
+          note: 「助かる」＝手伝ってもらって、楽になる。「ありがとな」＝「ありがとう」の、男の人のくだけた言い方。
+          en: You saved me. My dad probably won't say a word... but I think he'll take it with him every day. Thanks.
+    next: c_close
+
+  # Both fine (not tracked). f-m: the 梅酒 option is the light romance beat (+1; canon 76: she promised to help in June).
+  c_close:
+    type: choice
+    text: 包んでもらった傘を、藤井さんは大事そうに受け取っている。
+    source: authored
+    hints:
+      ja: 返事をしましょう。どちらを選んでもいいです。
+      note: 「受け取る」＝わたされた物をもらう。「大事そう」＝大切にしているように見える。
+      en: Fujii-san takes the wrapped umbrella very carefully.
+    options:
+      - text: お父さん、喜んでくれるといいね。
+        en: I hope your dad likes it.
+        next: close
+      - text: 明日、電話で感想、聞いてみて。
+        en: Ask him what he thinks when you call tomorrow.
+        next: close
+    variants:
+      - when: { player: female, partner: male }
+        text: 包んでもらった傘を、ハルトは大事そうに受け取っている。
+        hints:
+          ja: 返事をしましょう。どちらを選んでもいいです。
+          note: 「受け取る」＝わたされた物をもらう。「大事そう」＝大切にしているように見える。
+          en: Haruto takes the wrapped umbrella very carefully.
+        options:
+          - text: お父さんによろしくね。……梅酒の時は、私も手伝いに行くから。
+            en: Say hi to your dad for me. ...And when it's time for the plum wine, I'm coming to help.
+            next: close
+            effects: { relationships: { partner: 1 } }
+          - text: 明日、お父さんが傘を持ってるところ、写真で見せてね。
+            en: Show me a photo of your dad with the umbrella tomorrow.
+            next: close
+
+  close:
+    type: line
+    text: 店を出ると、雲の間から日が差してきた。そういえば、鈴木さんの試験は十時からだった。もう、結果は出たころだろうか。
+    source: authored
+    hints:
+      ja: 店の外に出ると、晴れてきました。今日は鈴木さんの試験の日です。もう結果がわかったかもしれません。
+      note: 「日が差す」＝太陽の光が来る。「そういえば」＝急に思い出した時の言い方。「〜ころ」＝だいたいその時。
+      en: When we step out of the shop, the sun is breaking through the clouds. Come to think of it, Suzuki-san's exam started at ten. He might have his result by now.
+    teach: { words: [差す, そういえば] }
+    next: done
+
+  done:
+    type: end
