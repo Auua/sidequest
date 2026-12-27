@@ -16,3 +16,7 @@ No Gemini in Build 31: the controller does the language review and records it wi
 - Typed q_how (a boy: how does the cat deliver the letters? — page1 shows 赤い自転車で): grid prefix {'', 赤い, 毎朝赤い, 毎朝} × {自転車で, 自転車, 自転車に乗って(いく／届ける…), 自転車で届ける(の／んだよ), 自転車で行く(の／んだ)…} (64 answers). Probe (real dictionary): 36 answers, 0 mismatches (じてんしゃで, あかいじてんしゃで, 自転車だよ, えっと、自転車で accepted; 歩いて, 車で, バスで, 青い自転車で, 手で, ポストで, 飛んで, はい rejected).
 - Pins: 読み聞かせ, 子ども室, ポストやさん (glosses), はずれ 1203300/1, 恐竜 1591710, 抱える 1516310/1, はり紙 1427820/2, 走り出す 1402480/2, だれ 1416830 (was the sauce), ちゃんと 1007720/2, 今度 1289370/2; 一人 ひとり, 一回 いっかい.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. Agrees with the day 211 and 216 news facts; the children's plain speech carries g-futsuukei naturally; the photo slip is a good real-world rule. Set `review: ai-checked`.

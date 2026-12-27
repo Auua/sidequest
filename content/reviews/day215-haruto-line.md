@@ -11,3 +11,7 @@ No Gemini in Build 31: the controller does the language review and records it wi
 - Repeats (f-m only): g-ba h_ba (二時に出れば、三時には間に合うだろ), g-you-to-omotte-iru h_mother (少なめに漬けようと思ってるってさ), g-nara h_nara (エプロンなら、うちにいくらでもある).
 - Pins: 漬ける 1433680/1, おふくろ 1002370, 張り切る 1427870, 少なめ 2011340, いくらでも 1858120/2 (merged), ぼんやり 1011920/3, 無理 1530970/5.
 - No typed node (P). Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. One change: canon (Feb visit, day 77) has ハルト's father make the 梅酒, so 日曜に親父が梅酒、漬けるから and 親父、梅が小さいから…少なめに (EN and hint updated). The mother still sends the news. The 父の日 promise agrees with canon 202. Set `review: ai-checked`.

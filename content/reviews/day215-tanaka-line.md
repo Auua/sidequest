@@ -11,3 +11,7 @@ No Gemini in Build 31: the controller does the language review and records it wi
 - Repeats (others only): g-nara t_nara (指導係が{player}さんなら、安心), t_shinkansen (お盆の新幹線の予約なら、発売日の朝十時がいい); g-ba t_ba (何かあれば、いつでも連絡して); g-you-to-omotte-iru t_summer (家でゆっくりしようと思ってる).
 - Pins: 指導係 (gloss), 発売日 1477830 (merged), 本番 1523150/5; 何でも read なんでも.
 - No typed node (P). Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. 新幹線 seats a month ahead at 十時 (13 July) agree with canon 210. Set `review: ai-checked`.

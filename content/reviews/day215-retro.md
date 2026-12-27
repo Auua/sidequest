@@ -17,3 +17,7 @@ No Gemini in Build 31: the controller does the language review and records it wi
 - Pins: 振り返り (gloss), 目に見えて 2513980, 念のため 1469350/1, ずつ 2006560/2, たび 1445150 (度, not 足袋), ただ 1538900/5, 点 1441390/5, 年配 1469090/2, むっと 2597990/2 (stifling), 戻る 1535880/2; 上 read うえ (いちばん上 was read じょう).
 - validate warnings kept: see the YAML header.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. Client keigo (山本 to outsiders, 社に持ち帰って) right; phase 3 stays an idea; the fix dates (Mon 5 / Tue 6 July) accepted as canon. Set `review: ai-checked`.

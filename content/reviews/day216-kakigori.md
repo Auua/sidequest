@@ -12,3 +12,7 @@ No Gemini in Build 31: the controller does the language review and records it wi
 - Slip: c_eat option 3 (walking off along the 商店街 eating it) → staff_slip (食べ歩き, ご遠慮いただいてる; drips make the street sticky) → c_eat_again.
 - Pins: 宇治金時 (gloss), 縁台 1177640, 練乳 1559180, 大盛り 1414280, ばかり 1010240/1, 一口 1162370/1, とける 1546070/1 (melt, not "be solved"), キーン 2856962/2, おそろい 2084310/2, 炊く 1596830/2, 響く 1238610/2, 食べ歩き 1839570/2.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. Menu prices consistent; the 食べ歩き rule fits the 商店街. Set `review: ai-checked`.

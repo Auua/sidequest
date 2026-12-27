@@ -12,3 +12,7 @@ No Gemini in Build 31: the controller does the language review and records it wi
 - Slip: c_credit option 3 (「そうだね、指導係のおかげかな（笑）」, taking the credit as a joke) → f_slip (she takes it at face value) → c_credit_again. Nothing of day 205 is quoted.
 - Pins: 指導係 (gloss), しおれる 1158690/1, 鉢 1477090/2, 乾く 1209650, 土 1445270/1 read つち (was 土曜日's ど); 二日 ふつか, お預け おあずけ.
 - No typed node (C). Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. Plants by the door on Fri 9 July night, no keys: agrees with the controller ruling. Set `review: ai-checked`.
