@@ -14,3 +14,7 @@ No Gemini in Build 28: the controller does the language review and records it wi
 - validate warnings kept: 経口補水液／塩あめ (glosses), 六時半／六百二十円 (merged), 意外と (not taught), せる (お待たせ split).
 - Sources: all authored.
 - Probe (real JMdict, f-m): know_q 40 inputs: いいえ／いえ + 知りません／よく知りません／あまり知らないです／知らない(です)／わかりません／存じません／初めて聞きました(見ました)／名前は(だけ)知っています(ます, けど)／聞いたこと(は)あります／見たことはあります／知りませんでした: accepted; はい、知っています／知ってます／飲んだことあります／ええ、知っています: branch; bare はい, bare いいえ, 知っていません rejected (as intended). buy_q 40 inputs: 両方(ください／お願いします／にします／とも／で／をください／もらいます／いただきます)／一本ずつ(ください／もらえますか)／1本ずつ／二つとも／二本／スポーツドリンクと経口補水液を一本ずつ(kana too): accepted; スポーツドリンク…／経口補水液… (を一本ください, にします, だけ, でお願いします): branches; 水をください, どちらでもいいです rejected. 0 unexpected.
+
+## Claude review (2026-12-27)
+
+Read in full; 経口補水液 vs sports drink correct; g-shitte-iru, g-sugiru, g-naide natural. No changes. Set `review: ai-checked`.

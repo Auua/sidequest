@@ -14,3 +14,7 @@ No Gemini in Build 28: the controller does the language review and records it wi
 - validate warnings kept: 青葉システム (company name), 伺える／押せる (potential forms), せる (させて split), 十二時半 (merged), CC.
 - Sources: all authored.
 - Probe (real JMdict, f-m): mail_q 43 inputs: 緑(色)は／で／では + どうでしょうか／いかがでしょうか, にしてはどう(いかが)でしょうか, にしたいのですが（んですが）、いかがでしょうか, を考えております(います)が、…, がいいと思う(います)のですが…, でよろしいでしょうか, はいかがですか, 御社の／大川商事様の／保存ボタンの色は、 prefixes, kana: accepted. Branch 1 (soften): 緑はどうですか／でどうですか／はどう？／でいいですか. Branch 2 (decide): 緑にします／にしました／です／でお願いします／にさせていただきます／にいたします／をおすすめします／を(ご)提案します. Rejected: 赤／青／紺色／灰色／オレンジはどうでしょうか (the scene wants green), bare 緑, わかりません, 緑でもよろしいでしょうか (missed; rare). 0 unexpected.
+
+## Claude review (2026-12-27)
+
+Read in full; the 井上様 slip is a good keigo point; the double は in 「保存ボタンの色は、御社の緑はどうでしょうか」 → 「保存ボタンの色ですが、…」 (draft, prompt, prefixes). Set `review: ai-checked`.

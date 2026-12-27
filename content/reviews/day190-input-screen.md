@@ -14,3 +14,7 @@ No Gemini in Build 28: the controller does the language review and records it wi
 - validate warnings kept: 九時台／ハイフン／切れる (glosses), 十二個／九個／三個／二行／三十度 (merged counts), 090/1234/5678 (the test value), 0/1/100 (digits in hints and accepts), ①②③.
 - Sources: all authored.
 - Probe (real JMdict, f-m): zero_q 54 inputs. Accepted: ゼロ／ぜろ／0／０／0人／０人／ゼロ人／ぜろにん／零／〇人／0名／０名です, 〜の時(です), 人数が〜, 〜を入れた時, だと思います／じゃないですか／でしょうか, ゼロ以下／0以下, fillers. Branch 1 (minus): マイナス(の時／の数字)／マイナス一人／-1／ゼロとマイナス／ゼロかマイナス. Branch 2 (empty / not a number): 空っぽ／からっぽ／空欄／何も入れない(なかった)時／数字じゃない時／文字. Branch 3: 多すぎる時／百人／100人. Rejected: 一人, 1人, 二人, 大丈夫, わかりません; れいにん misses (rare reading). 0 unexpected.
+
+## Claude review (2026-12-27)
+
+Read in full; the three failing tests set canon for day 192; g-sugiru／g-naide natural; 鈴木さん (the player's junior, polite to her) answered in plain speech → polite (忘れてました／五章目です…). Set `review: ai-checked`.

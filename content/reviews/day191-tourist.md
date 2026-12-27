@@ -14,3 +14,7 @@ No Gemini in Build 28: the controller does the language review and records it wi
 - validate warnings kept: 月見寺 (place name, read つきみでら), 観光案内所 (gloss), 停る (各停 in the slip option), 9/12/42 (digit accepts), 会える (potential form).
 - Sources: all authored.
 - Probe (real JMdict, f-m): train_q 45 inputs: 九時十二分 (kana, 9時12分, ９時１２分, 9:12) alone or with です／の電車／の各駅停車／の各駅／の各停／の月見町行き／のです／発(の各駅停車)／がいいです／だと思います, 土曜日の／朝の prefixes, 各駅停車の九時十二分: accepted. Branch: 九時四十二分 (9時42分, 9:42, の各駅停車). Rejected: 九時二分(の快速), 九時三十五分, 快速, bare 各駅停車, 九時, 十時十五分, 九時十分, わかりません. 0 unexpected.
+
+## Claude review (2026-12-27)
+
+Read in full; 一番線 agrees with day 195; g-okuni-wa-dochira and g-doko-desuka natural. No changes. Set `review: ai-checked`.
