@@ -27,7 +27,7 @@ export function normalizeAnswer(s: string): string {
 const COUNTERS: Record<string, string[]> = {
   円: ['えん'], 時: ['じ'], 分: ['ふん', 'ぷん'], 半: ['はん'], 枚: ['まい'], 個: ['こ'], 本: ['ほん', 'ぼん', 'ぽん'],
   人: ['にん'], 回: ['かい'], 日: ['にち'], 月: ['がつ'], 度: ['ど'], 番: ['ばん'], 階: ['かい'], 歳: ['さい'],
-  杯: ['はい', 'ばい', 'ぱい'], 号: ['ごう'], 線: ['せん'], 口: ['ぐち'], 名: ['めい'],
+  杯: ['はい', 'ばい', 'ぱい'], 点: ['てん'], 号: ['ごう'], 線: ['せん'], 口: ['ぐち'], 名: ['めい'],
 }
 const MAX_VARIANTS = 64
 
@@ -420,6 +420,14 @@ const COUNTER_RULES: Record<string, CounterRule> = {
   号: { reads: ['ごう'], forms: plain('ごう') },
   線: { reads: ['せん'], forms: plain('せん') },
   度: { reads: ['ど'], forms: plain('ど') },
+  点: {
+    reads: ['てん'],
+    // いってん, はってん, じゅってん; a number with no sound change (200) keeps てん
+    forms: (n) => {
+      const g = geminate(n, [1, 8])
+      return [g ? { num: g, unit: 'てん' } : { unit: 'てん' }]
+    },
+  },
 }
 
 /** `limit`: on a run's first digit part, which counter forms the run may take (see `withDigitNumerals`). */
