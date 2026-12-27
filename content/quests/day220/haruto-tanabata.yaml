@@ -1,0 +1,290 @@
+# Day 220, 夜 at home (Wednesday 7 July 2027, 七夕; f-m only; presentation: phone; story ruling 4; P). Other profiles
+#   get day220-fujii-line in this slot. News 220: 七夕、夜は雲の予報 — thick cloud, no stars.
+#   - 九時半, a LINE from ハルト with a photo of his black, starless sky (七夕なのに、真っ暗).
+#   - Saying "told you so, the forecast said cloudy" is the slip (ハルト: he knew; he just wanted to hope a little).
+#   - Callback to the planetarium (canon 181: once a year, and rain on the day — きついよな; 俺も、無理).
+#   - New canon: as a small child ハルト cried when it rained on 七夕 (「だって、おりひめがかわいそうなんだもん」);
+#     his mother still teases him about it.
+#   - ハルト: たとえ見えなくても、雲の上では、ちゃんと会えてる — the same thing 中島さん told 蓮くん this evening.
+#   - The 花火大会 on Sat 24 July (canon 209): あと十七日. Reads `hanabi_yukata` (yes: he is looking forward to her
+#     浴衣; no or unset: he just hopes it's fine that night). Meeting time and place still not decided (canon 209).
+# Canon before tonight: 181 (planetarium with ハルト), 209 (花火大会 invitation, `hanabi_yukata`), day220-ren-tanabata
+#   (this evening: 蓮くん's 短冊; 中島さん's たとえ曇っていても).
+# Flow: open → h_photo → c_sky (choice; etiquette: "told you so" → h_slip → c_sky_again) → h_planet → h_kid (だって〜
+#   もん) → c_kid (both fine) → h_tatoe (たとえ) → n_same → c_same (both fine) → h_us → h_hanabi → b_yukata (branch on
+#   hanabi_yukata) → h_yukata_yes | h_yukata_plain → c_bye (both partner +1) → h_bye → close (たとえ) → done.
+# Grammar (repeats; f-m only, so they do not count as all-profile teaching): g-datte-mon: h_kid (a quoted child);
+#   g-tatoe-temo: h_tatoe (たとえ見えなくても), close (たとえ見えなくても — narration).
+# Speech: ハルト casual male (俺, おふくろ, 〜な, 〜だろ, 〜けどさ, 〜からな); the player casual (female; no first person
+#   in options).
+# Etiquette point (hedged): when someone shares a small disappointment, people usually sympathise first rather than
+#   point out that they should have known.
+# validate warnings kept: ハルト (the partner's name), 蓮くん (merged name), 九時半 (merged time), 会える (potential).
+# Reads: `hanabi_yukata`. Flags set: none. Relationships: partner +1 (c_bye).
+id: day220-haruto-tanabata
+title: 夜・ハルトと七夕の雲
+review: ai-checked
+presentation: phone
+profiles: [f-m]
+start: open
+readings:
+  LINE: らいん
+  九時半: くじはん
+  二十四日: にじゅうよっか
+  十七日: じゅうななにち
+  七夕: たなばた
+  織姫: おりひめ
+  彦星: ひこぼし
+  天の川: あまのがわ
+  花火大会: はなびたいかい
+  浴衣: ゆかた
+  蓮くん: れんくん
+  中島さん: なかじまさん
+  一年: いちねん
+  一回: いっかい
+  てるてる坊主: てるてるぼうず
+  笑: わら              # （笑） in chat is read わら
+senses:
+  真っ暗: { id: 1363190, sense: 1 }
+  期待: { id: 1220570, sense: 1 }
+  想像: 1399610
+  天の川: 1582020
+  浴衣: 1584990
+  花火大会: 1931280
+  かわいそう: 1590740
+  泣く: { id: 1229840, sense: 1 }
+  プレッシャー: 1116860
+  中止: { id: 1424410, sense: 2 }      # 雨で中止: "calling off"
+  てるてる坊主: 1350870
+  おふくろ: 1002370
+  織姫: { id: 1589470, sense: 2 }
+  彦星: 1756160
+nodes:
+  open:
+    type: line
+    text: 九時半。カーテンを閉めようとしたら、ハルトからLINEが来た。写真が一枚。黒い空に、星は一つもない。
+    source: authored
+    hints:
+      ja: ハルトから、夜の空の写真が来ました。星は見えません。
+      note: 「カーテン」＝窓にかける布。「〜ようとしたら」＝〜するちょうどその時。
+      en: Half past nine. As I go to close the curtains, a LINE comes from Haruto. One photo. A black sky, not a single star.
+    teach: { words: [カーテン, 写真] }
+    next: h_photo
+
+  h_photo:
+    type: line
+    speaker: partner
+    text: 見ろよ、この空（笑）　七夕なのに、真っ暗。
+    source: authored
+    hints:
+      ja: 七夕の夜なのに、空は暗くて、星が見えない、とハルトは言っています。
+      note: 「真っ暗」＝とても暗い。「〜なのに」＝〜だけど、思っていたことと違う。
+      en: Look at this sky, lol. It's Tanabata and it's pitch black.
+    teach: { words: [七夕, 真っ暗] }
+    next: c_sky
+
+  # Options 1 and 2 fine; option 3 ("told you so") is the slip → h_slip → c_sky_again.
+  c_sky:
+    type: choice
+    text: こっちの窓の外も、同じだ。厚い雲で、月も見えない。
+    source: authored
+    hints:
+      ja: ハルトに、返事をしましょう。
+      note: 「同じ」＝違わない。「厚い雲」＝たくさん重なった雲。
+      en: It's the same outside my window. Thick cloud; not even the moon.
+    options:
+      - { text: こっちも、雲ばっかり。星、一つも見えないね。, en: "Same here, nothing but cloud. Not one star.", next: h_planet }
+      - { text: さっき、となりの蓮くんも、空を見て心配してたよ。, en: "Ren next door was looking at the sky and worrying too, earlier.", next: h_planet }
+      - text: だから言ったじゃん。天気予報で、夜は曇りって言ってたよ。
+        en: "Told you so. The forecast said it'd be cloudy tonight."
+        next: h_slip
+        etiquette:
+          ja: 相手が小さながっかりを話してくれた時は、「知っていたでしょう」と言うより、まず「残念だね」と気持ちに合わせることが多いです。
+          en: When someone shares a small disappointment, people usually sympathise first ("what a shame") rather than point out that they should have known.
+
+  h_slip:
+    type: line
+    speaker: partner
+    text: ……知ってたけどさ。ちょっとは期待したかったんだよ。
+    source: authored
+    hints:
+      ja: ハルトも、天気予報は知っていました。でも、少しだけ、晴れるかもしれないと思いたかったのです。
+      note: 「期待する」＝いいことが起こると思って、待つ。「〜けどさ」＝くだけた「〜けど」。
+      en: …I knew that. I just wanted to hope a little, you know.
+    teach: { words: [期待] }
+    next: c_sky_again
+
+  c_sky_again:
+    type: choice
+    text: しまった。ハルトは、天気の話をしたかったわけじゃない。
+    source: authored
+    hints:
+      ja: 言い直しましょう。ハルトの気持ちに合わせます。
+      note: 「〜わけじゃない」＝〜ということではない。
+      en: Oops. He didn't want to talk about the forecast.
+    options:
+      - { text: ごめん。私も、ちょっと期待してた。残念だね。, en: "Sorry. I was hoping a bit too. Shame, isn't it.", next: h_planet }
+      - { text: ごめん、そうだよね。一年に一回なのに、残念。, en: "Sorry, you're right. Once a year, and this. What a shame.", next: h_planet }
+
+  h_planet:
+    type: line
+    speaker: partner
+    text: プラネタリウムで聞いただろ。一年に一回しか会えないのに、その日が雨とか曇りとか。やっぱり、きついよな。
+    source: authored
+    hints:
+      ja: プラネタリウムで、織姫と彦星は一年に一回だけ会える、と聞きました。その日の天気が悪いのは、つらいです。
+      note: 「〜しか〜ない」＝それだけ。「きつい」＝つらい、たいへん。
+      en: Remember what they said at the planetarium. They only get to meet once a year, and then it rains or it's cloudy on the day. Rough, really.
+    next: h_kid
+
+  h_kid:
+    type: line
+    speaker: partner
+    text: 俺、子どものころ、七夕に雨が降ると泣いてたらしい。「だって、おりひめがかわいそうなんだもん」って。おふくろが、今でも言うんだよ。
+    source: authored
+    hints:
+      ja: ハルトは子どもの時、七夕の雨で泣いていました。お母さんは、今もその話をします。
+      note: 「だって、〜んだもん」＝子どもが、理由を言う時のくだけた言い方。「かわいそう」＝見ていて、悲しくなる様子。「〜らしい」＝人から聞いた話。
+      en: Apparently when I was little I used to cry if it rained on Tanabata. "But Orihime's so sad!" Mum still brings it up.
+    teach: { words: [泣く, かわいそう, おふくろ], grammar: [g-datte-mon] }
+    next: c_kid
+
+  # Both fine (not tracked).
+  c_kid:
+    type: choice
+    text: 小さいハルトが泣いているところを、思わず想像してしまった。
+    source: authored
+    hints:
+      ja: ハルトの子どものころの話に、返事をしましょう。どちらでも大丈夫です。
+      note: 「思わず」＝そうするつもりはなかったのに。「想像する」＝頭の中で、見えるように考える。
+      en: I can't help picturing a little Haruto in tears.
+    teach: { words: [想像] }
+    options:
+      - { text: かわいい（笑）　やさしい子だったんだね。, en: "That's so sweet, lol. You were a kind little boy.", next: h_tatoe }
+      - { text: 想像できる（笑）　蓮くんも、今日、同じこと心配してた。, en: "I can picture it, lol. Ren was worrying about the same thing today.", next: h_tatoe }
+
+  h_tatoe:
+    type: line
+    speaker: partner
+    text: うるさいな（笑）　……でもさ、たとえ見えなくても、雲の上では、ちゃんと会えてるんじゃないかな。
+    source: authored
+    hints:
+      ja: 星が見えなくても、雲の上で、二人は会えていると思う、とハルトは言っています。
+      note: 「たとえ〜ても」＝もし〜でも、あとのことは変わらない。「〜んじゃないかな」＝〜と思う（やわらかい言い方）。
+      en: Oh, shut up, lol. …But you know, even if we can't see them, I reckon they're meeting up above the clouds just fine.
+    teach: { grammar: [g-tatoe-temo] }
+    next: n_same
+
+  n_same:
+    type: line
+    text: 夕方、中島さんが蓮くんに言っていたことと、同じだ。
+    source: authored
+    hints:
+      ja: 中島さんも、夕方、蓮くんに同じことを言いました。
+      note: 「同じ」＝違わない。
+      en: Exactly what Nakajima-san told Ren this evening.
+    next: c_same
+
+  # Both fine (not tracked).
+  c_same:
+    type: choice
+    text: なんだか、うれしくなった。
+    source: authored
+    hints:
+      ja: ハルトに、返事をしましょう。どちらでも大丈夫です。
+      note: 「なんだか」＝なぜかわからないけれど。
+      en: Somehow it makes me happy.
+    options:
+      - { text: となりの中島さんも、蓮くんに同じこと言ってたよ。, en: "Nakajima-san next door told Ren the same thing.", next: h_us }
+      - { text: うん。きっと、雲の上で会えてるね。, en: "Yeah. I'm sure they're meeting above the clouds.", next: h_us }
+
+  h_us:
+    type: line
+    speaker: partner
+    text: だろ？ ……まあ、俺たちは、一年に一回じゃなくて、よかったけど。
+    source: authored
+    hints:
+      ja: ハルトとあなたは、一年に一回ではなく、いつでも会えます。ハルトは、それがうれしいです。
+      note: 「だろ？」＝「でしょう？」の、男の人のくだけた言い方。「〜けど」＝文の終わりで、気持ちをやわらかくする。
+      en: Right? …Well, I'm glad we're not once-a-year, anyway.
+    next: h_hanabi
+
+  h_hanabi:
+    type: line
+    speaker: partner
+    text: 次は、二十四日の花火大会だな。あと十七日。その日は、絶対晴れてほしい。
+    source: authored
+    hints:
+      ja: 七月二十四日に、花火大会があります。今日から十七日後です。ハルトは、晴れてほしいと思っています。
+      note: 「花火大会」＝たくさんの花火を上げる、夏の行事。「あと〜日」＝その日まで、まだ〜日ある。
+      en: Next up, the fireworks on the 24th. Seventeen days to go. It'd better be clear that day.
+    teach: { words: [花火大会] }
+    next: b_yukata
+
+  b_yukata:
+    type: branch
+    if: { flag: hanabi_yukata, equals: 'yes' }
+    then: h_yukata_yes
+    else: h_yukata_plain
+
+  h_yukata_yes:
+    type: line
+    speaker: partner
+    text: 浴衣、楽しみにしてるから。……いや、プレッシャーじゃないからな（笑）
+    source: authored
+    hints:
+      ja: ハルトは、あなたの浴衣を楽しみにしています。でも、無理をしなくていい、と言っています。
+      note: 「浴衣」＝夏に着る、うすい着物。「プレッシャー」＝こうしなければ、という重い気持ち。
+      en: I'm looking forward to the yukata, you know. …Not that I'm putting pressure on you, lol.
+    teach: { words: [浴衣, プレッシャー] }
+    next: c_bye
+
+  h_yukata_plain:
+    type: line
+    speaker: partner
+    text: 雨で中止とか、本当にやめてほしいよな。てるてる坊主、作っとこうかな（笑）
+    source: authored
+    hints:
+      ja: 花火大会が雨でできなくなったら、いやです。ハルトは、晴れを願う人形を作ろうかと言っています。
+      note: 「中止」＝予定していたことを、やめること。「てるてる坊主」＝晴れるように願って、つるす紙や布の人形。「作っとこう」＝「作っておこう」の話し言葉。
+      en: I really hope it doesn't get called off for rain. Maybe I'll make a teru-teru bōzu, lol.
+    teach: { words: [中止, てるてる坊主] }
+    next: c_bye
+
+  # Both fine (partner +1).
+  c_bye:
+    type: choice
+    text: 二十四日まで、あと十七日。
+    source: authored
+    hints:
+      ja: ハルトに、最後の返事をしましょう。どちらでも大丈夫です。
+      note: 「あと」＝その時まで、残っている。
+      en: Seventeen more days till the 24th.
+    options:
+      - { text: 二十四日は、晴れますように。おやすみ。, en: "Here's hoping for a clear sky on the 24th. Night.", next: h_bye, effects: { relationships: { partner: 1 } } }
+      - { text: 私も楽しみ。織姫と彦星の分まで、楽しもうね。, en: "I'm looking forward to it too. Let's enjoy it enough for Orihime and Hikoboshi as well.", next: h_bye, effects: { relationships: { partner: 1 } } }
+
+  h_bye:
+    type: line
+    speaker: partner
+    text: おう。おやすみ。
+    source: authored
+    hints:
+      ja: ハルトは、「おやすみ」と言いました。
+      note: 「おう」＝男の人の、くだけた返事。
+      en: Yep. Night.
+    next: close
+
+  close:
+    type: line
+    text: カーテンを閉める前に、もう一度、空を見た。たとえ見えなくても、あの雲の上には、天の川が流れている。
+    source: authored
+    hints:
+      ja: 星は見えませんが、雲の上には天の川があります。
+      note: 「たとえ〜なくても」＝もし〜なくても。「天の川」＝夜空に見える、星がたくさん集まった、白い川のような所。
+      en: Before closing the curtains I look at the sky once more. Even if I can't see it, the Milky Way is flowing above those clouds.
+    teach: { words: [天の川], grammar: [g-tatoe-temo] }
+    next: done
+
+  done:
+    type: end
