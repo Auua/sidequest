@@ -2,7 +2,8 @@
 // Day 17's prize bread feeds day17-bakery; day 20's market feeds day20-market.
 import { existsSync } from 'node:fs'
 import { beforeAll, describe, expect, it } from 'vitest'
-import { buildContent, type ContentBuild } from '../../scripts/lib/pipeline'
+import type { ContentBuild } from '../../scripts/lib/pipeline'
+import { fullBuild } from '../helpers/build'
 
 const hasData = existsSync('data/raw/jmdict-eng.json') && existsSync('data/raw/jpn_sentences.tsv')
 const DAYS = [15, 16, 17, 18, 19, 20, 21]
@@ -18,7 +19,7 @@ const DATES: Record<number, [string, string, string]> = {
 let build: ContentBuild
 
 beforeAll(async () => {
-  if (hasData) build = await buildContent()
+  if (hasData) build = await fullBuild()
 }, 120000)
 
 const item = (day: number) => {

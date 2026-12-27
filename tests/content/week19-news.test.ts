@@ -6,7 +6,8 @@
 // today), and 新茶 soon from the south (picking from the second half of this week; in the 市's shops from late April).
 import { existsSync } from 'node:fs'
 import { beforeAll, describe, expect, it } from 'vitest'
-import { buildContent, type ContentBuild } from '../../scripts/lib/pipeline'
+import type { ContentBuild } from '../../scripts/lib/pipeline'
+import { fullBuild } from '../helpers/build'
 
 const hasData = existsSync('data/raw/jmdict-eng.json') && existsSync('data/raw/jpn_sentences.tsv')
 const DAYS = [127, 128, 129, 130, 131, 132, 133]
@@ -22,7 +23,7 @@ const DATES: Record<number, [string, string, string]> = {
 let build: ContentBuild
 
 beforeAll(async () => {
-  if (hasData) build = await buildContent()
+  if (hasData) build = await fullBuild()
 }, 120000)
 
 const item = (day: number) => {

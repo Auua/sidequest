@@ -6,7 +6,8 @@
 // broken, no tripods on the 石段), and heavy rain (up to 百ミリ by tomorrow morning; the 川沿いの土手 path may close).
 import { existsSync } from 'node:fs'
 import { beforeAll, describe, expect, it } from 'vitest'
-import { buildContent, type ContentBuild } from '../../scripts/lib/pipeline'
+import type { ContentBuild } from '../../scripts/lib/pipeline'
+import { fullBuild } from '../helpers/build'
 
 const hasData = existsSync('data/raw/jmdict-eng.json') && existsSync('data/raw/jpn_sentences.tsv')
 const DAYS = [190, 191, 192, 193, 194, 195, 196]
@@ -22,7 +23,7 @@ const DATES: Record<number, [string, string, string]> = {
 let build: ContentBuild
 
 beforeAll(async () => {
-  if (hasData) build = await buildContent()
+  if (hasData) build = await fullBuild()
 }, 120000)
 
 const item = (day: number) => {

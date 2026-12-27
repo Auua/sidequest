@@ -6,7 +6,8 @@
 // 中央公園 flea market Sat 17 – Sun 18 Apr (120 stalls, sunny), and a fine Sunday for 衣替え.
 import { existsSync } from 'node:fs'
 import { beforeAll, describe, expect, it } from 'vitest'
-import { buildContent, type ContentBuild } from '../../scripts/lib/pipeline'
+import type { ContentBuild } from '../../scripts/lib/pipeline'
+import { fullBuild } from '../helpers/build'
 
 const hasData = existsSync('data/raw/jmdict-eng.json') && existsSync('data/raw/jpn_sentences.tsv')
 const DAYS = [134, 135, 136, 137, 138, 139, 140]
@@ -22,7 +23,7 @@ const DATES: Record<number, [string, string, string]> = {
 let build: ContentBuild
 
 beforeAll(async () => {
-  if (hasData) build = await buildContent()
+  if (hasData) build = await fullBuild()
 }, 120000)
 
 const item = (day: number) => {

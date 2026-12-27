@@ -6,7 +6,8 @@
 // and a warm Sunday (18°C).
 import { existsSync } from 'node:fs'
 import { beforeAll, describe, expect, it } from 'vitest'
-import { buildContent, type ContentBuild } from '../../scripts/lib/pipeline'
+import type { ContentBuild } from '../../scripts/lib/pipeline'
+import { fullBuild } from '../helpers/build'
 
 const hasData = existsSync('data/raw/jmdict-eng.json') && existsSync('data/raw/jpn_sentences.tsv')
 const DAYS = [92, 93, 94, 95, 96, 97, 98]
@@ -22,7 +23,7 @@ const DATES: Record<number, [string, string, string]> = {
 let build: ContentBuild
 
 beforeAll(async () => {
-  if (hasData) build = await buildContent()
+  if (hasData) build = await fullBuild()
 }, 120000)
 
 const item = (day: number) => {

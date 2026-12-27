@@ -3,7 +3,8 @@
 import { existsSync } from 'node:fs'
 import { beforeAll, describe, expect, it } from 'vitest'
 import { loadDictIndex, type DictIndex } from '../../src/lang/dict'
-import { buildContent, type ContentBuild } from '../../scripts/lib/pipeline'
+import type { ContentBuild } from '../../scripts/lib/pipeline'
+import { fullBuild } from '../helpers/build'
 import { compileFixtureResult } from '../helpers/compile'
 
 const hasData = existsSync('data/raw/jmdict-eng.json') && existsSync('data/raw/jpn_sentences.tsv')
@@ -13,7 +14,7 @@ let dict: DictIndex
 beforeAll(async () => {
   if (!hasData) return
   dict = await loadDictIndex()
-  build = await buildContent()
+  build = await fullBuild()
 }, 120000)
 
 const quest = (text: string) => `
