@@ -234,3 +234,16 @@ describe('digits before 分 with no の, typed', () => {
     expect(m('じゅうふんでつきます')).toBe(false)
   })
 })
+
+describe('五分の, typed', () => {
+  it('takes ごふんの and 5分の, not ごぶんの', async () => {
+    const m = await typed('五分の遅れ')
+    for (const y of ['ごふんのおくれ', '5分の遅れ', '五分の遅れ']) expect(m(y), y).toBe(true)
+    expect(m('ごぶんのおくれ')).toBe(false)
+  })
+  it('keeps the fraction 五分の一', async () => {
+    const m = await typed('五分の一')
+    expect(m('ごぶんのいち')).toBe(true)
+    expect(m('ごふんのいち')).toBe(false)
+  })
+})
