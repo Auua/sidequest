@@ -1,0 +1,351 @@
+# Day 227, 夕方 六時 at the town station (Wednesday 14 July 2027; town slot, all profiles; story ruling 4; C T). Rain
+#   (ruling 1). News 227: more foreign tourists this summer too. Coming home, the player finds a mother and her
+#   teenage daughter from バンクーバー, カナダ (`tourist` = the mother, unnamed; Japanese from an app and a textbook,
+#   careful です／ます with an English word or two; the daughter, unnamed, speaks only English) in front of the 花火大会
+#   poster by the ticket gates. The 観光案内所 is shut (closes at 五時, canon 191). They are in Japan for three weeks,
+#   based at a hotel near 中央駅, and want to come back for the 花火 on Sat 24 July. The poster (as news 224): 七月二十四日
+#   （土）夜七時半から約一時間, 会場 河川敷, 約八千発, 東口から歩いて約十分, roads near the venue closed to cars
+#   五時〜十時, come by train or bus. The venue: 河川敷 (target). The exit: 東口 (typed; the mother can't read 「東」).
+#   The player asks お国はどちらですか (target); the mother, from her textbook, asks the player ご出身はどちらですか (the
+#   note's related form; the player's 実家 is a 新幹線 ride away; お盆). The way back: 中央駅方面 (上り) is 二番線 (canon
+#   day6: ２番線 中央駅方面; the player rides 上り every morning): through the gates, the stairs on the left (canon 191:
+#   一番線 is up the stairs on the right).
+#   The slip: taking the mother's phone to type the map in (ちょっと貸してください) → she pulls it back, startled.
+# Canon before today: 62 (the Swedish tourist; 北口 to 中央公園), 191 (the Australian couple; 観光案内所 closes at 五時;
+#   下り is 一番線), 218 (一番線 下り), 224 news (the 花火大会), 219–224 (the 河川敷 and the 土手; the 花火 meeting place,
+#   the station's 東口, is fixed on day 230, not here).
+# Flow: open → tourist_ask (g-doko-desuka) → c_help (choice; etiquette: taking her phone → slip_help → c_help_again) →
+#   poster (document) → p_venue (g-basho-desu) → tourist_kasen → tourist_read (g-doko-desuka) → q_exit (typed: 東口) →
+#   p_east (g-basho-desu) → tourist_day → c_crowd (both fine) → tourist_crowd → okuni_line (g-okuni-wa-dochira) →
+#   tourist_country → tourist_shusshin (g-okuni-wa-dochira) → c_shusshin (both fine) → tourist_hotel (g-doko-desuka) →
+#   p_platform (g-basho-desu) → tourist_bye → close → done.
+# Grammar (bring-back targets, every profile, no variants):
+#   g-doko-desuka: tourist_ask (花火の会場は、どこですか), tourist_read (会場への出口は、どちらですか), tourist_hotel
+#     (中央駅の電車は、どこですか). New vs day21 (the supermarket) and day191 (月見寺; 月見町方面のホーム).
+#   g-basho-desu: p_venue (会場は、河川敷です), p_east (東口は、あちらです), p_platform (中央駅方面は、二番線です).
+#     New vs day49 (the drill's shelter) and day192 (藤井さん's key): directions for visitors.
+#   g-okuni-wa-dochira: okuni_line (「お国はどちらですか」と聞いてみた), tourist_shusshin (ご出身は、どちらですか —
+#     the tourist asks the player, from her textbook). New vs day62 and day191.
+# Speech: the tourist careful です／ます; the player polite, 私 only in polite speech (fine for every profile).
+# Etiquette point (hedged): taking a stranger's phone, even to help, can startle them (photos, messages, payment);
+#   people usually ask first, or show the way on their own phone or a map.
+# validate warnings kept: merged times, dates and counts (七月二十四日, 七時半, 八千発, 三週間, 十日後), 観光案内所 and
+#   河川敷 (authored glosses), 通れる (potential, in an option; not taught); furigana checked in the export.
+# Reads: none. Flags set: none.
+id: day227-tourists
+title: 夕方・花火の会場はどこですか
+review: ai-checked
+start: open
+readings:
+  六時: ろくじ
+  五時: ごじ
+  十時: じゅうじ
+  七時半: しちじはん
+  七月二十四日: しちがつにじゅうよっか
+  二十四日: にじゅうよっか
+  土: ど
+  八千発: はっせんぱつ
+  十分: じゅっぷん
+  約十分: やくじゅっぷん
+  約一時間: やくいちじかん
+  三週間: さんしゅうかん
+  河川敷: かせんじき
+  東口: ひがしぐち
+  北口: きたぐち
+  中央駅: ちゅうおうえき
+  二番線: にばんせん
+  観光案内所: かんこうあんないじょ
+  花火大会: はなびたいかい
+  上り: のぼり
+  日本: にほん
+  一人: ひとり
+  二人: ふたり
+  案内板: あんないばん
+  十日後: とおかご
+senses:
+  観光案内所: { gloss: "tourist information office" }
+  河川敷: { gloss: "riverside flats (the flat land between a river and its embankment)" }
+  上り: { id: 1352510, sense: 2 }   # "up-train"
+nodes:
+  open:
+    type: line
+    text: 夕方六時。雨の中、改札を出ると、花火大会のポスターの前で、外国人の親子が、スマホとポスターを見比べていた。観光案内所は、もうシャッターが閉まっている。
+    source: authored
+    hints:
+      ja: 駅で、外国から来たお母さんと娘さんが、花火のポスターを見ています。案内所は、閉まっています。
+      note: 「親子」＝親と子ども。「見比べる」＝二つを見て、ちがいを調べる。「ポスター」＝お知らせを大きく書いて、かべにはる紙。
+      en: Six in the evening. Coming out of the ticket gates in the rain, I see a foreign mother and daughter in front of the fireworks poster, looking from a phone to the poster and back. The tourist information office already has its shutter down.
+    teach: { words: [親子, 見比べる, ポスター] }
+    next: tourist_ask
+
+  tourist_ask:
+    type: line
+    speaker: tourist
+    text: すみません。あの……fireworks、花火の、会場は、どこですか。この日に、また来たいです。
+    source: authored
+    hints:
+      ja: お母さんが、花火をする場所を聞いています。その日に、また来たいそうです。
+      note: 「Nはどこですか」＝場所を聞く、いちばん簡単な言い方。「会場」＝会やお祭りをする場所。fireworks は英語で「花火」。
+      en: Excuse me. Um... fireworks, where is the fireworks venue? We want to come back on this day.
+    teach: { words: [会場], grammar: [g-doko-desuka] }
+    next: c_help
+
+  # Options 1 and 2 fine; option 3 is the slip (taking her phone) → slip_help → c_help_again.
+  c_help:
+    type: choice
+    text: お母さんのスマホには、地図のアプリが開いている。でも、検索の欄は、空っぽだ。
+    source: authored
+    hints:
+      ja: 会場の場所を、教えましょう。どうしますか。
+      note: 「検索」＝インターネットなどで調べること。「欄」＝書きこむところ。「空っぽ」＝何も入っていない。
+      en: A map app is open on the mother's phone, but the search box is empty.
+    teach: { words: [検索, 空っぽ] }
+    options:
+      - { text: ポスターに、書いてあります。一緒に見ましょう。, en: "It's written on the poster. Let's look together.", next: poster }
+      - { text: はい、わかりますよ。ゆっくり説明しますね。, en: "Yes, I know where it is. I'll explain slowly.", next: poster }
+      - text: ちょっと貸してください。地図に入れますから。
+        en: "Let me borrow that a second. I'll put it into the map."
+        next: slip_help
+        etiquette:
+          ja: 知らない人のスマホを取ると、助けるつもりでも、びっくりされることがあります。スマホには、写真や連絡先など、大事なものが入っています。ふつうは、先に聞くか、自分のスマホや地図で見せます。
+          en: Taking a stranger's phone, even to help, can startle them; phones hold photos, contacts and other private things. People usually ask first, or show the way on their own phone or a map.
+
+  slip_help:
+    type: line
+    speaker: tourist
+    text: あっ……。すみません、これは、ちょっと……。
+    source: authored
+    hints:
+      ja: お母さんは、びっくりして、スマホを引きました。自分のスマホを、知らない人に渡したくないです。
+      note: 「ちょっと……」＝はっきり「いやです」と言わない時の言い方。
+      en: Oh... Sorry, this is, um...
+    next: c_help_again
+
+  c_help_again:
+    type: choice
+    text: お母さんは、スマホを胸に引き寄せた。手を出したのは、まずかった。
+    source: authored
+    hints:
+      ja: あやまって、ほかの方法で教えましょう。
+      note: 「引き寄せる」＝自分のほうへ、引いて近づける。「まずい」＝よくない。
+      en: The mother draws the phone to her chest. Reaching for it was a bad idea.
+    options:
+      - { text: すみません。ポスターに書いてあります。一緒に見ましょう。, en: "Sorry. It's written on the poster. Let's look together.", next: poster }
+      - { text: 失礼しました。私のスマホで、地図をお見せしますね。, en: "My apologies. I'll show you the map on my phone.", next: poster }
+
+  poster:
+    type: line
+    style: document
+    text: |-
+      【花火大会】
+      七月二十四日（土）　夜七時半から約一時間　約八千発
+      会場：河川敷（駅の東口から歩いて約十分）
+      ※当日は、会場の近くの道を、夕方五時から夜十時まで、車で通ることはできません。電車・バスでお越しください。
+    source: authored
+    hints:
+      ja: 花火大会のポスターです。二十四日の土曜日、夜七時半からです。場所は、川のそばです。車では行けません。
+      note: 「当日」＝その日。「河川敷」＝川と土手の間の、広くて平らなところ。「お越しください」＝来てください（ていねいな言い方）。
+      en: "[Fireworks festival] Saturday 24 July, from 7:30 p.m. for about an hour, about 8,000 fireworks / Venue: the riverside flats (about 10 minutes' walk from the station's east exit) / Note: on the day, cars cannot use the roads near the venue from 5 p.m. to 10 p.m. Please come by train or bus."
+    teach: { words: [当日, 河川敷] }
+    next: p_venue
+
+  p_venue:
+    type: line
+    text: ポスターの「会場」を指さして、ゆっくり言った。「会場は、河川敷です。川のそばの、広いところです。」
+    source: authored
+    hints:
+      ja: 花火をする場所は、川のそばの、広いところです。
+      note: 「〜は（場所）です」＝〜がある場所を言う。「指さす」＝指で、それを示す。
+      en: "I point at \"Venue\" on the poster and say slowly: \"The venue is the riverside flats. A wide open place by the river.\""
+    teach: { words: [指さす], grammar: [g-basho-desu] }
+    next: tourist_kasen
+
+  tourist_kasen:
+    type: line
+    speaker: tourist
+    text: かせんじき……。River side、ですね。ここから、遠いですか。
+    source: authored
+    hints:
+      ja: 河川敷は、川のそばのことだと、わかりました。駅から遠いか、聞いています。
+      note: 「遠い」＝はなれていて、時間がかかる。
+      en: Kasenjiki... The riverside, right. Is it far from here?
+    teach: { words: [遠い] }
+    next: tourist_read
+
+  tourist_read:
+    type: line
+    speaker: tourist
+    text: 歩いて、十分。よかった。でも、この字は……すみません、まだ読めません。会場への出口は、どちらですか。
+    source: authored
+    hints:
+      ja: 歩いて十分なので、近いです。でも、ポスターの漢字が読めません。どの出口から出ればいいか、聞いています。
+      note: 「Nはどちらですか」＝「Nはどこですか」のていねいな言い方。「出口」＝外へ出るところ。
+      en: Ten minutes' walk. Good. But this character... sorry, I can't read it yet. Which exit is it for the venue?
+    teach: { words: [出口], grammar: [g-doko-desuka] }
+    next: q_exit
+
+  # Typed: the exit on the poster (東口), with or without です, 〜から出てください, 東の出口, the walk. 北口 (canon 62:
+  #   for 中央公園) and other exits are misses: the poster says 東口.
+  q_exit:
+    type: input
+    text: お母さんの指は、ポスターの「東口」の上で止まっている。
+    source: authored
+    hints:
+      ja: ポスターを見ましょう。「駅の〇〇から歩いて約十分」と書いてあります。例：「東口です」
+      note: 「東口」は「ひがしぐち」と読みます。東の出口のことです。
+      en: The mother's finger has stopped on the word for "east exit" on the poster.
+    accept:
+      - prefix: ['', 出口は, 会場は]
+        core: [東口です, 東口, 東口からです, 東口から出てください, 東口から出ます, 東口を出てください, 東口から行ってください, 東口から行けます,
+          東口がいちばん近いです, 東口が近いです, 東口から歩いて十分です, 東口から歩いて十分ぐらいです, 東口から歩いて十分くらいです,
+          東口から歩いて約十分です, 東口から徒歩十分です, 東口のほうです, 東口から出て、まっすぐです, 東口から出て、まっすぐ行ってください,
+          東の出口です, 東の出口, 東側の出口です, 駅の東口です, 駅の東口から出てください]
+      - 東口って読みます
+      - 東口と読みます
+      - ひがしぐちって読みます
+      - ひがしぐちと読みます
+    next: p_east
+
+  p_east:
+    type: line
+    text: 「東口は、あちらです。」通路の先の、「東口」の案内板を指さした。「出て、まっすぐ十分ぐらいです。」
+    source: authored
+    hints:
+      ja: 東口の場所を、指で教えました。通路の先です。
+      note: 「〜は（場所）です」＝場所を言う、短い言い方。「あちら」＝あそこ（ていねいな言い方）。「通路」＝人が通る道。「案内板」＝場所や方向を書いた板。
+      en: "\"The east exit is over there.\" I point to the \"East Exit\" sign at the end of the passage. \"Go out and straight on, about ten minutes.\""
+    teach: { words: [通路, 案内板], grammar: [g-basho-desu] }
+    next: tourist_day
+
+  tourist_day:
+    type: line
+    speaker: tourist
+    text: 東口。ひがしぐち。覚えました。花火の日は、人が、たくさんですか。
+    source: authored
+    hints:
+      ja: 東口という言葉を、覚えました。花火の日は、人が多いか、聞いています。
+      note: 「覚える」＝忘れないように、頭に入れる。
+      en: East exit. Higashiguchi. Got it. On the fireworks day, are there lots of people?
+    teach: { words: [覚える] }
+    next: c_crowd
+
+  # Both fine (not tracked).
+  c_crowd:
+    type: choice
+    text: 八千発の花火だ。当日は、駅も、すごく混むはずだ。
+    source: authored
+    hints:
+      ja: 当日のことを、教えましょう。どちらを選んでもいいです。
+      note: 「混む」＝人がたくさんいる。「早めに」＝少し早く。
+      en: Eight thousand fireworks. The station will be packed on the day.
+    options:
+      - { text: はい、とても混みます。少し早めに来てください。, en: "Yes, very crowded. Please come a little early.", next: tourist_crowd }
+      - { text: はい。車は通れないので、電車で来てください。, en: "Yes. Cars can't get through, so please come by train.", next: tourist_crowd }
+
+  tourist_crowd:
+    type: line
+    speaker: tourist
+    text: わかりました。ホテルから、電車で来ます。娘は、日本の花火を、ずっと見たかったんです。
+    source: authored
+    hints:
+      ja: ホテルから電車で来ます。娘さんは、日本の花火を、前から見たかったです。
+      note: 「ずっと」＝長い間、続けて。「娘」＝自分の女の子ども。
+      en: I see. We'll come by train from the hotel. My daughter has wanted to see Japanese fireworks for a long time.
+    teach: { words: [娘] }
+    next: okuni_line
+
+  okuni_line:
+    type: line
+    text: 娘さんが、英語で何か言って、お母さんの腕を引っぱった。二人とも、うれしそうだ。「お国はどちらですか」と聞いてみた。
+    source: authored
+    hints:
+      ja: 二人がどこの国から来たか、丁寧に聞きました。
+      note: 「お国はどちらですか」＝どこの国から来ましたか（丁寧な言い方）。「引っぱる」＝つかんで、自分のほうへ引く。
+      en: "The daughter says something in English and tugs her mother's arm. They both look delighted. I ask, \"Which country are you from?\""
+    teach: { words: [腕, 引っぱる], grammar: [g-okuni-wa-dochira] }
+    next: tourist_country
+
+  tourist_country:
+    type: line
+    speaker: tourist
+    text: カナダです。バンクーバーから来ました。日本に、三週間います。ホテルは、中央駅の近くです。日本語は、アプリと教科書で、一人で勉強しました。
+    source: authored
+    hints:
+      ja: カナダのバンクーバーから来ました。日本に三週間います。日本語は、自分で勉強しました。
+      note: 答える時は、「お」をつけないで「カナダです」と言います。「教科書」＝勉強に使う本。
+      en: Canada. We came from Vancouver. We're in Japan for three weeks. Our hotel is near Chūō Station. I studied Japanese on my own, with an app and a textbook.
+    teach: { words: [教科書] }
+    next: tourist_shusshin
+
+  tourist_shusshin:
+    type: line
+    speaker: tourist
+    text: あの……ご出身は、どちらですか。教科書で、習いました。日本の人には、こう聞きます。
+    source: authored
+    hints:
+      ja: お母さんが、教科書で習った言い方で、こちらの生まれた町を聞いています。
+      note: 「ご出身はどちらですか」＝日本の中で、どこの生まれか、丁寧に聞く言い方。国を聞く時は「お国はどちらですか」。
+      en: Um... where are you from? I learned it in my textbook. This is how you ask Japanese people.
+    teach: { words: [出身], grammar: [g-okuni-wa-dochira] }
+    next: c_shusshin
+
+  # Both fine (not tracked). The 実家 is a 新幹線 ride away (canon); お盆 is coming.
+  c_shusshin:
+    type: choice
+    text: 聞かれるとは、思わなかった。教科書のとおりの、きれいな聞き方だ。
+    source: authored
+    hints:
+      ja: 自分の生まれた町のことを、答えましょう。どちらを選んでもいいです。
+      note: 「実家」＝親が住んでいる、自分が育った家。「お盆」＝八月の、家族が集まる休み。
+      en: I didn't expect to be asked. A lovely question, straight from the textbook.
+    options:
+      - { text: ここではないんです。実家は、新幹線で行く町です。, en: "Not here. My family home is in a town you go to by Shinkansen.", next: tourist_hotel }
+      - { text: 新幹線で行く町です。八月の、お盆に帰ります。, en: "A town you get to by Shinkansen. I'm going home for Obon in August.", next: tourist_hotel }
+
+  tourist_hotel:
+    type: line
+    speaker: tourist
+    text: 新幹線！ いいですね。……あ、あと一つ、いいですか。中央駅の電車は、どこですか。
+    source: authored
+    hints:
+      ja: ホテルに帰るので、中央駅へ行く電車に乗りたいです。そのホームの場所を聞いています。
+      note: 「Nはどこですか」＝場所を聞く言い方。ここでは、電車が来るホーム。
+      en: The Shinkansen! How nice... Oh, may I ask one more thing? Where is the train for Chūō Station?
+    teach: { grammar: [g-doko-desuka] }
+    next: p_platform
+
+  p_platform:
+    type: line
+    text: 毎朝、会社に行く時に乗る、上りだ。「中央駅方面は、二番線です。改札を入って、左の階段を上がってください。」
+    source: authored
+    hints:
+      ja: 中央駅へ行く電車は、二番線から出ます。毎朝乗っているので、わかります。
+      note: 「上り」＝都会のほうへ行く電車。「方面」＝その方向。「階段」＝上ったり下りたりするところ。「二番線」＝二番のホーム。
+      en: "It's the up line I take to work every morning. \"For Chūō Station, it's platform two. Go through the gates and up the stairs on the left.\""
+    teach: { words: [上り, 方面, 階段], grammar: [g-basho-desu] }
+    next: tourist_bye
+
+  tourist_bye:
+    type: line
+    speaker: tourist
+    text: 二番線。ありがとうございました！ 二十四日に、また来ます。東口から、河川敷ですね。
+    source: authored
+    hints:
+      ja: お母さんはお礼を言いました。二十四日に、また来ます。
+      note: 「また来ます」＝もう一度来ます。
+      en: Platform two. Thank you so much! We'll come again on the 24th. From the east exit to the riverside, right?
+    next: close
+
+  close:
+    type: line
+    text: 娘さんが「サンキュー！」と手を振って、二人は改札の中へ戻っていった。外は、まだ雨だ。ポスターの中の大きな花火が、十日後の夜を待っている。
+    source: authored
+    hints:
+      ja: 二人は、電車に乗りに行きました。花火大会は、十日後です。
+      note: 「手を振る」＝さようならの時に、手を動かす。「〜後」＝〜たったあと。
+      en: "The daughter waves and calls \"Thank you!\", and the two of them go back through the gates. Outside it is still raining. The big fireworks on the poster are waiting for a night ten days from now."
+    teach: { words: [振る] }
+    next: done
+
+  done:
+    type: end
