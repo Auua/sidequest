@@ -185,6 +185,17 @@ describe('十分の with no hour before it, typed', () => {
   })
 })
 
+describe('digits before 分の, typed', () => {
+  it('takes じゅっぷん and ごふん', async () => {
+    const ten = await typed('10分の休憩')
+    for (const y of ['じゅっぷんのきゅうけい', '10分の休憩']) expect(ten(y), y).toBe(true)
+    expect(ten('じゅうぶんのきゅうけい')).toBe(false)
+    const five = await typed('5分の遅れ')
+    for (const y of ['ごふんのおくれ', '5分の遅れ']) expect(five(y), y).toBe(true)
+    expect(five('ごぶんのおくれ')).toBe(false)
+  })
+})
+
 describe('a typed digit with a kana counter that changes sound', () => {
   it('takes 6こ and 10こ for 個入り, ６こ too', async () => {
     const six = await typed('六個入りください')

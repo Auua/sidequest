@@ -73,19 +73,28 @@ function mergeItadake(toks: Token[]): Token[] {
   return out
 }
 
+const DIGITS = /^[0-9０-９]+$/
+
 /**
- * kuromoji reads 分の as one word, ぶんの (三分の一), also in a clock time (八時十分の電車): the minute then reads じゅうぶん
- * and a `readings:` key 八時十分 matches no run of tokens. After an hour and a number, with no number following, split
- * it into the counter 分 and の.
+ * kuromoji reads 分の as one word, ぶんの (三分の一), also after digits (10分の休憩) and in a clock time (八時十分の電車):
+ * the minute then reads ぶん and a `readings:` key 八時十分 matches no run of tokens. After digits, or after an hour and
+ * a number, with no numeral following, split it into the counter 分 and の. After digits 分 reads ぷん or ふん by the
+ * last digit; a kanji number keeps ふん (its whole time is pinned with `readings:`).
  */
 function splitMinuteNo(toks: Token[]): Token[] {
   return toks.flatMap((tk, i) => {
     if (tk.surface !== '分の' || toks[i + 1]?.posDetail === '数') return [tk]
-    let j = i - 1
-    while (toks[j]?.posDetail === '数') j--
-    const hour = toks[j]?.surface
-    if (j === i - 1 || (hour !== '時' && hour !== '時間')) return [tk]
-    return [makeToken('分', 'ふん', '分', '名詞', '接尾'), makeToken('の', 'の', 'の', '助詞', '連体化')]
+    const prev = toks[i - 1]?.surface ?? ''
+    let reading = 'ふん'
+    if (DIGITS.test(prev)) {
+      if ('013468'.includes(prev.normalize('NFKC').slice(-1))) reading = 'ぷん'
+    } else {
+      let j = i - 1
+      while (toks[j]?.posDetail === '数') j--
+      const hour = toks[j]?.surface
+      if (j === i - 1 || (hour !== '時' && hour !== '時間')) return [tk]
+    }
+    return [makeToken('分', reading, '分', '名詞', '接尾'), makeToken('の', 'の', 'の', '助詞', '連体化')]
   })
 }
 

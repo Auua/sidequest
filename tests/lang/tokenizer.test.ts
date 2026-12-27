@@ -92,6 +92,19 @@ describe('十分の with no hour before it', () => {
   })
 })
 
+describe('digits before 分の', () => {
+  const read = (text: string) => tokenize(t, text).map((x) => [x.surface, x.reading])
+  it('is the minute counter, ぷん or ふん by the last digit', () => {
+    expect(read('10分の休憩').slice(1, 3)).toEqual([['分', 'ぷん'], ['の', 'の']])
+    expect(read('5分の遅れ').slice(1, 3)).toEqual([['分', 'ふん'], ['の', 'の']])
+    expect(read('１０分の休憩').slice(2, 4)).toEqual([['分', 'ぷん'], ['の', 'の']])
+    expect(read('8時10分の電車').slice(3, 5)).toEqual([['分', 'ぷん'], ['の', 'の']])
+  })
+  it('stays a fraction before a numeral', () => {
+    for (const text of ['10分の1', '3分の2', '10分の一']) expect(read(text)[1], text).toEqual(['分の', 'ぶんの'])
+  })
+})
+
 describe('Latin-letter words', () => {
   it('keep their surface as the reading, with no ruby', () => {
     const toks = tokenize(t, 'rainy season、Good luck!とLINE').filter((x) => /^[A-Za-z]+$/.test(x.surface))
