@@ -14,3 +14,7 @@ No Gemini in Build 29: the controller does the language review and records it wi
 - Pins: 読書感想文, 感想文 (glosses). Readings: 市立図書館 しりつとしょかん, 七月三日, 三十名, 参加費, 先着, 小学三年生, 六年生, 十一時半, 一冊, 一言, 一階, 何回.
 - validate warnings kept: 読書感想文 and 感想文 (glossed), 小学三年生, 六年生, 十一時半 (merged readings; not taught), 書ける, 本当は (forms; not taught).
 - Sources: all authored. No typed node. yamaguchi +1 on every c_book option.
+
+## Claude review (2026-12-27)
+
+Read in full; the flyer agrees with news 199; 山口さん in 205 next to 藤井さん in 206; あの夏の読書リスト／その本 (g-a-so-bunmyaku). No changes. Set `review: ai-checked`.

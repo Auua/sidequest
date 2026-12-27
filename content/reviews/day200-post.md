@@ -16,3 +16,7 @@ No Gemini in Build 29: the controller does the language review and records it wi
 - validate warnings kept: 十月一日, 十五番, 千三百円, 千四百円, 本日中 (merged readings), ゆうパック, 記載台, 送り状 (glossed merged words), LINE, せる, お送り, 送れる, 測れる, お済み (forms; not taught).
 - Sources: all authored.
 - Probe (real JMdict, f-m): slot_q 47 inputs. Accepted: 土曜日（土曜）の午前中 with です／で／でお願いします／にお願いします／でお願いいたします／がいいです／でいいです／にします／にしてください／に届けてください／でお願いできますか／希望です／を希望します／でお願いしたいんですが, kana, 19日／十九日の午前中, 土曜日の午前／朝, 午前中 alone, はい、／じゃあ、／えっと、 in front, final ね, 〜、ありがとうございます. Branch b_other: 土曜日の午後, 日曜日（の午前中）, 父の日にお願いします, 特にありません, 指定なし, 土曜日の夕方, 十二時から十四時／12時から14時, 土曜日でお願いします (no slot), できるだけ早く. Rejected: はい, わかりました, 金曜日, いいえ, ありません. 0 unexpected.
+
+## Claude review (2026-12-27)
+
+Read in full; お父様へのお荷物／ご実家までの／娘からの (g-particle-no), 本日中／今日中／午前中 (g-chuu-juu), 閉じてからでないと／確かめてからでないと (g-te-kara-de-nai-to) natural; the present stays unnamed until the merge with C. No changes. Set `review: ai-checked`.

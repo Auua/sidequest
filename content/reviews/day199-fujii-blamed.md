@@ -15,3 +15,7 @@ No Gemini in Build 29: the controller does the language review and records it wi
 - validate warnings kept: 入力画面, 予約一覧 (glossed merged words), 六月十六日, 二十一件, 二十件, テスト花子 (merged readings; not taught), 書ける, 直せる, せる, 本当は (inflected forms; not taught).
 - Sources: all authored.
 - Probe (real JMdict, f-m): who_q 46 inputs: 私です／わたしです／私でした, 私の名前です, 私になってます, 私が変えました／変えたんです／変えてました, 変えたのは私です, 最後に変えたのは私です, 私の変更です／でした, 月曜日の私の変更です, with はい、／実は、／……／すみません、／申し訳ありません、 in front and すみません after, fillers, 自分です, 僕です／僕が変えました, bare 私: all accepted; 藤井さんです, 鈴木さんです, 高橋さんです, わかりません, はい, 月曜日です, テスト花子様です, あなたです, 私じゃありません rejected. 0 unexpected.
+
+## Claude review (2026-12-27)
+
+Read in full; 藤井さん wronged gently, the culprit the player's own Monday test-data change, apology natural; 高橋さん Kansai and settles it as 仕組みの問題; 鈴木さん polite. g-ukemi-direct (ほめられました／疑われた), g-wake-ga-nai, g-a-so-bunmyaku (あの時／その変更) natural. Reworded n_that_time (「今日の井上さんの確認で、予約一覧に『当日』の予約も…」; EN too). Set `review: ai-checked`.

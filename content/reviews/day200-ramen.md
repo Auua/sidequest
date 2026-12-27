@@ -16,3 +16,7 @@ No Gemini in Build 29: the controller does the language review and records it wi
 - validate warnings kept: the machine's prices (digits), 食券機, 冷やし中華, 試験勉強中 (merged/glossed), せる, 本当は (not taught).
 - Sources: all authored.
 - Probe (real JMdict, f-m): order 46 inputs; every dish (醤油ラーメン／醤油／ラーメン／味噌ラーメン／味噌／つけ麺／冷やし中華) × (plain, の大盛り, 大盛り, 大盛りの〜, に味玉, にチャーシュー, と餃子, とライス, の大盛りと餃子, に味玉と餃子, と餃子とライス, 、大盛りで) × (にする／にします／にしようかな／にしよう／がいい(です)／かな／で／です), with 私は／僕は／俺は／私も…, kana, fillers, final ね, side-first (餃子と醤油ラーメン): accepted. Rejected on purpose: 同じのにする and 藤井さんと同じのにする (she hasn't said hers yet), つけ麺に味玉をのせる, 冷やし中華、お願いします (to a colleague), 塩ラーメン, 辛味噌ラーメン, カレー, うどん, はい, わからない. Grids: about 5,700 answers (under 8k).
+
+## Claude review (2026-12-27)
+
+Read in full; 藤井さん still a little hurt, the player treats her; the 醤油 ramen memory of her father in 仙台 is new canon for day 202. No changes. Set `review: ai-checked`.
