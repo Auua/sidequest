@@ -15,3 +15,7 @@ No Gemini in Build 30: the controller does the language review and records it wi
 - Pins: 暇 1577280/5; 既読 2056830; ついで 1345470/1 (序で, not 次いで); 入力 1466850/2; かっこう 1590480/2 (not 滑降); 花火大会, 河川敷, 浴衣. Readings: 何でも なんでも (was なにでも), 二人 ふたり (was ににん), 既読, 七時半, 二十四日.
 - validate warnings kept: ハルト, LINE, 茅の輪 (in an option), 七時半, 七月二十四日 (merged), 本当は and "X" (notes).
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full; ハルト's casual LINE, 何でもないふり (g-furi-wo-suru), 混むことは混むけど, どこから見ても natural; Sat 24 July 七時半 at the 河川敷 near the 土手 agrees with the ruling. No changes. Set `review: ai-checked`.

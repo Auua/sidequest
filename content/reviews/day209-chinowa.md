@@ -18,3 +18,7 @@ No Gemini in Build 30: the controller does the language review and records it wi
 - Pins: 祓う 2183000 (text uses 祓う, not 払う); 移す 1158160/1; 目が回る 1535090 (merged 目が回ら); 胸を張る 2029360 (merged 胸を張っ); ちらちら 1007910/4 ("glancing"); すっと 1006140/3 ("to feel refreshed"); 過ごす 1196000/1 (過ごせる with base). Glosses: 茅の輪, 夏越の祓, 人形 (ひとがた, not にんぎょう), 茅 (かや).
 - validate warnings kept: 茅の輪, 茅, 人形, 夏越の祓 not in the dictionary (authored glosses); 十時半 (merged); お納め (board); 本当は and "X" (notes).
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. The 茅の輪 order (一礼, くぐって左, 右, 左, then through to the 本殿) and the 人形 (name and age, stroke the body, breathe three times) are right; 蓮くん's お姉ちゃん／お兄ちゃん and 保育園 agree with canon; 十時半 at the entrance agrees with day 206. どんなに暑くても／何回回っても (g-gimonshi-temo), 知っているふりをしている／見ないふり／こわくないふり (g-furi-wo-suru), 知っていることは知っているけど／暑いことは暑いけど (g-koto-wa-ga) natural. No changes. Set `review: ai-checked`.

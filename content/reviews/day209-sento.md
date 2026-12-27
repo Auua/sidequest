@@ -16,3 +16,7 @@ No Gemini in Build 30: the controller does the language review and records it wi
 - Pins: 洗い場 1766600/2; むっと 2597990/2 (stifling); 流す 1552120/3; 落とす 1589260/2; 引く 1169250/18 (汗が引く); 傾く 1578210/2 (the sun); 平気 1507180/2; 上がる 1352290/4 (get out of water); のぼせる 1227110/1; 番台 1482350; お風呂上がり merged → 1906650. Glosses: 茅の輪, 夏越の祓, 汗びっしょり.
 - validate warnings kept: 汗びっしょり (merged; glossed), 五百五十円, 百六十円 (merged readings), 茅の輪, 夏越の祓 (glossed; not taught here), 本当は and "X" (notes).
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full; prices, のれん colours and the 牛乳 (百六十円) agree with canon 23/157; the regular has male variants that also teach the targets. 何時に来ても／何回飲んでも, 熱いことは熱いけど, 平気なふり natural. No changes. Set `review: ai-checked`.

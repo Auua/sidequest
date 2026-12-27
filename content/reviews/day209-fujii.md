@@ -14,3 +14,7 @@ No Gemini in Build 30: the controller does the language review and records it wi
 - Pins: ずんだもち 2868402; さや 1571540 (莢); 粒 1552890/1; 飽きる 1586250; 試用期間 1312560; 甘さ gloss (merged; not a JMdict headword). Readings: 緑色 みどりいろ (not りょくしょく), 甘さ, 心配しすぎ (merged so it reads しんぱいしすぎ), 三十日, 四日, 三か月.
 - validate warnings kept: 三か月, 心配しすぎ (merged readings), 作れる (in hints), 本当は and "X" (notes).
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full; 藤井さん polite; ずんだもち carries on from day 203; her nerves about 30 June quote nothing from day 205. できたことはできたんですけど, 何回食べても, 平気なふり natural. No changes. Set `review: ai-checked`.
