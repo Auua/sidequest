@@ -1,6 +1,6 @@
 // Scripted playthrough of the real day204-release-check quest (content/quests/day204/release-check.yaml) with QuestRunner.
 // Day 204, 夕方 at the office (Mon 21 June; all profiles): the go-live checklist for Fri 25 June with 高橋さん (written
-// style): backup 六時半, switch-over 七時 from the office, showroom 九時, opens 十時; ロールバック explained (とは); item 六
+// style): backup 六時半, switch-over 七時 from the office, showroom 九時, first booking 十時; ロールバック explained (とは); item 六
 // (if the screen stops); writing it as 井上さん's mistake is the slip. Targets g-beki, g-to-wa (and g-no-question) on
 // all-profile nodes with no variants. No flags.
 import { readFileSync } from 'node:fs'
@@ -94,7 +94,7 @@ describe('day204-release-check playthrough', () => {
   })
 
   it('the checklist keeps the go-live times (controller rulings)', () => {
-    for (const s of ['当日の六時半：データのバックアップ', '七時：本番切り替え（高橋、会社から）', '九時：ショールームに到着（高橋、{player}）', '十時：ショールーム開店'])
+    for (const s of ['当日の六時半：データのバックアップ', '七時：本番切り替え（高橋、会社から）', '九時：ショールームに到着（高橋、{player}）', '十時：本番で最初のご予約'])
       expect(SRC).toContain(s)
   })
 

@@ -19,3 +19,7 @@ No Gemini in Build 30: the controller does the language review and records it wi
 - Pins (checked against JMdict): 試用期間 1312560, 人事 1367870/2 (HR), 意見 1156530/1, 件 1255940/1, 課題 1195820/3 (task, challenge), 昼前 1426380/2, 確か 1596930/2 (reliable), 入力 1466850/2 (data entry); 指導係, 本配属 authored glosses; readings 説明書, 会議室 merged, 七月一日 しちがつついたち; なんだと思う in kana (何だ was read なにだ).
 - Sources: authored (Tatoeba's 私の試用期間は終わりに近づいてきている。 doesn't fit 部長's line).
 - validate warnings kept: 五時半, 六月三十日, 七月一日, 三か月 (merged readings), 指導係 (gloss pin), せる.
+
+## Claude review (2026-12-27)
+
+Read in full; 部長 asks only for a view (no result before 30 June); facts agree with canon (メインブランチ in April, the 「保存していません」 test). ミスはあったにしても／何にしても, 入力し直さずに済む, よろしいのでしょうか (in narration) natural. No changes. Set `review: ai-checked`.

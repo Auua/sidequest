@@ -18,3 +18,7 @@ No Gemini in Build 30: the controller does the language review and records it wi
 - Pins (checked against JMdict): 項目 1283000/1, 状態 1356730, 戻す 1535850/1, 操作 1400050/1, 心強い 1360640, 開店 1202870/2 (opening for the day), 書き出す 1343800/2 (write out), 頼む 1548370/4 (rely on), バックアップ 1098770/3 (backup), 本番 authored gloss (go-live); readings 二人 ふたり, 通っ とおっ (base 通る), いざという時 merged.
 - Sources: authored (no Tatoeba sentence for ロールバック or a release checklist).
 - validate warnings kept: 本番 (gloss pin), 六月二十五日, 六時半 (merged readings), せる (使うてる／待たせへん), 戻れる, お伝え.
+
+## Claude review (2026-12-27)
+
+Read in full; written-style checklist, 高橋さん's Kansai, ロールバックとは (g-to-wa), 確認するべき／書くべきやない (g-beki). Fixed: item 五 said 「十時：ショールーム開店」, but canon 187 has weekday slots from 九時, so it now reads 「十時：本番で最初のご予約」 (JA, EN, hint, teach word 最初 instead of 開店, pin removed; test and canon line updated). Set `review: ai-checked`.

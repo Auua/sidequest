@@ -18,3 +18,7 @@ No Gemini in Build 30: the controller does the language review and records it wi
 - Probe (real dictionary, 46 answers): 九時十分(ごろ／ぐらい／くらい)(です／になりそうです／に着きます…), 9時10分, kana, 九時過ぎ／すぎ, 九時を少し過ぎそうです, 十分(ぐらい／ほど)遅れ(ます／そうです), 10分, 十分ほど遅刻しそうです all accept; 二十分… → b_twenty, 九時半… → b_safe; 八時五十分, 八時三十二分, 十時, 九時, 八時半, 三十分遅れます, 遅れます, はい rejected. One miss: the mixed 「九時10分ごろです」.
 - Sources: authored (Tatoeba's 列車は３０分遅れている。 and the like are too bare for the scene).
 - validate warnings kept: 二十分, 九時半, 六月二十二日 (merged readings), おかけ, せる; the day file's "station slot without away place".
+
+## Claude review (2026-12-27)
+
+Read in full; 駅員 keigo, the passenger's のでしょうか, 部長's plain reply; times agree (八時十二分 + 二十分 → 九時十分; 朝会 十時 as canon). 間に合うにしても (g-ni-shite-mo), 二十分で済めば／遅刻にならずに済む (g-te-sumu) natural. No changes. Set `review: ai-checked`.

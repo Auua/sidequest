@@ -19,3 +19,7 @@ No Gemini in Build 30: the controller does the language review and records it wi
 - Probe (real dictionary, 43 answers at n_missed): システムの弱いところ(です／のことです), 攻撃されやすい(弱い)ところ, 弱点, セキュリティの穴(みたいなもの), 〜だそうです, 〜って言ってました, kana forms, fillers — all accepted; 強いところ, 攻撃, ウイルス, 脆弱性です, 鍵, 窓, 攻撃されないところ, 弱いです, はい rejected. 0 mismatches.
 - Sources: authored (Tatoeba has no 脆弱性 sentence and no fitting celebration line).
 - validate warnings kept: 八十四点, 一回目, 六月二十一日 (merged readings), 本番, 単語カード (gloss pins), せる (causative in a hint).
+
+## Claude review (2026-12-27)
+
+Read in full; 部長 plain and warm (鈴木さん), 高橋さん Kansai with 僕 (「僕の一回目より」 agrees with day 202), 中村さん's 鈴木くん. 「脆弱性」とは (g-to-wa), 勉強するべきか／終わりにするべきじゃない (g-beki), 買いに行ってくれたの？／どうして分かったの？ (g-no-question) natural. まるや Fri 七時, six, agrees with day 208. No changes. Set `review: ai-checked`.
