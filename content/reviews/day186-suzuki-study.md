@@ -6,7 +6,7 @@ No Gemini in Build 27: the controller does the language review and records it wi
 
 ## Author notes
 
-- All profiles; office 昼 (ruling 5; C T). 22 nodes, 25 teach words, no variants (the player is polite to 鈴木さん, as in day 180, and to 高橋さん; no casual first person).
+- All profiles; office 昼 (ruling 5; C T). 19 nodes, 20 teach words, no variants (the player is polite to 鈴木さん, as in day 180, and to 高橋さん; no casual first person).
 - Choices made for ruling 5: sixteen days (3 → 19 June); twelve chapters left, one a day from today with security first → done Mon 14 June; 15–17 June the wrong questions again; cards every morning on the train; Fri 18 June nothing new, early to bed. 高橋さん's 大阪 story avoids 落ちる (day 180's taboo) and only says his head wouldn't work after studying till 三時.
 - Slip: c_advice option 3 (高橋さんに、毎日一時間、教えてもらえばいいですよ) → 高橋さん: 勝手に決めんといてくださいよ, five questions at lunch at most → c_advice_again (the two own ideas, with すみません、高橋さん).
 - Targets: g-tara-ii-desuka on suzuki_16 (どうしたらいいですか), suzuki_where (何から始めたらいいでしょうか), suzuki_eve (前の日は、何をしたらいいですか — he answers himself). g-you-ni-mokuteki on suzuki_cards (忘れないように、毎朝、電車で全部見ます), takahashi_eve (当日あわてないように — standard ない form inside his Kansai line, so the pattern is the note's), suzuki_eve (寝坊しないように), close (いつでも見られるように). New situations vs day11 (clinic), day142 (mail), day26 (gloves), day33 (おせち).
