@@ -47,12 +47,12 @@ describe.skipIf(!hasData)('week 30 news', () => {
     expect(count).toBeGreaterThanOrEqual(3)
     expect(count).toBeLessThanOrEqual(6)
   })
-  it.each(DAYS)('day %i has no {player}, is authored, unreviewed and names no real city', (day) => {
+  it.each(DAYS)('day %i has no {player}, is authored, reviewed and names no real city', (day) => {
     const { src } = item(day)
     expect(src.headline + src.text).not.toContain('{player}')
     expect(src.headline + src.text).not.toMatch(/[一-龯]+[市県都府]の|東京|大阪|横浜|仙台|名古屋/u)
     expect(src.source).toBe('authored')
-    expect(src.review).toBe('unreviewed')
+    expect(src.review).toBe('ai-checked')
   })
   it.each(DAYS)('day %i has a day file with its date, weekday and title', (day) => {
     const d = build.days.find((x) => x.day === day)
