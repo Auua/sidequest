@@ -5,9 +5,10 @@
 #   day off (canon 185: the reason for his caption) and asks what a newcomer would ask, in standard polite speech; out
 #   of role he speaks Kansai. 藤井さん plays a phone customer (テスト次郎, Sat 19 June 十一時, 二名). Typed: his
 #   「これで、もう保存されましたか」 — not yet: the 保存 button is still unpressed (いいえ、まだです…). After saving, the
-#   十一時 row's 「待ち　２人」 becomes 「待ち　３人」. The colour mix-up: a thin line along the top of the screen looks red
-#   on the projector; 藤井さん: 赤じゃありません、オレンジです — the test environment's mark, not shown on 本番 (chosen;
-#   it does not touch the button colours agent D settles with 松田さん on day 191). The test customers' names (テスト一郎
+#   十一時 row's 「待ち　２人」 becomes 「待ち　３人」. The colour mix-up: the input screen's 取り消し button is orange and
+#   保存 green (agent C, day 190–191: 松田さん's proposal; 高橋さん already said orange next to red looks alike); on the
+#   projector the orange looks red; 高橋さん: is the red one for deleting? 藤井さん: 赤じゃありません、オレンジです — it
+#   cancels the entry. 井上さん tries the screen Wed 16 June 二時 (agent C). The test customers' names (テスト一郎
 #   様, テスト花子様, canon 178): 高橋さん asks if they are brothers. Telling the "newcomer" 「見ればわかりますよ」 is the
 #   slip. The release date is not fixed: the player talks it over with 部長 on Monday (day 197). 藤井さん adds a test:
 #   closing the screen without saving shows a warning.
@@ -18,15 +19,15 @@
 #   referred to only in general (テストは、全部緑).
 # Flow: open → takahashi_role → fujii_green → list (document) → tq_machi (か) → c_machi (both fine) → tq_zero (そうですか,
 #   か) → c_zero (both fine) → tq_button (か) → c_button (choice; etiquette: 見ればわかりますよ → slip_reply →
-#   c_button_again) → screen → fujii_caller → tq_saved (か) → saved_q (typed: いいえ、まだです…) → saved → tq_orange
-#   (そうですか, か) → fujii_orange (じゃありません) → c_orange (both fine) → tq_names (か) → fujii_names (じゃありません)
+#   c_button_again) → screen → fujii_caller → tq_orange (か) → fujii_orange (じゃありません) → c_orange (both fine) →
+#   tq_saved (そうですか, か) → saved_q (typed: いいえ、まだです…) → saved → tq_names (そうですか, か) → fujii_names (じゃありません)
 #   → takahashi_out → fujii_release (か) → takahashi_release → c_release (both fine) → fujii_sou (そうですか) → close →
 #   done.
 # Grammar (bring-back targets; all-profile nodes, none with a variant):
-#   g-ka-question: tq_machi (これは、何ですか), tq_zero (どうなりますか), tq_button (押すと、どうなりますか), tq_saved
-#     (もう保存されましたか), tq_orange (エラーですか), tq_names (ご兄弟ですか), fujii_release (いつになりますか).
+#   g-ka-question: tq_machi (これは、何ですか), tq_zero (どうなりますか), tq_button (押すと、どうなりますか), tq_orange
+#     (この赤いのは、何ですか。消すボタンですか), tq_saved (もう保存されましたか), tq_names (ご兄弟ですか), fujii_release (いつになりますか).
 #     New vs day58 (city hall): a colleague role-playing a newcomer at reception, the questions a real user asks.
-#   g-sou-desuka: tq_zero, tq_orange (taking in the answer, then the next question, as the note says), fujii_sou.
+#   g-sou-desuka: tq_zero, tq_saved, tq_names (taking in the answer, then the next question, as the note says), fujii_sou.
 #     New vs day35 (a family goodbye).
 #   g-ja-arimasen: fujii_orange (それは赤じゃありません。オレンジです), fujii_names (本物のお客様じゃありません). New vs
 #     day60 (a gift shop).
@@ -36,7 +37,8 @@
 # Etiquette point (hedged): when someone new asks about a screen, 「見ればわかります」 can make them stop asking; at work
 #   people usually answer the question as asked, even when the answer is written on the screen.
 # validate warnings kept: 予約一覧, 入力画面, 本番 (authored glosses), テスト一郎／テスト花子／テスト次郎 (test customers'
-#   names, merged for their readings), 二名／三名 (merged counts, read にめい／さんめい; not taught).
+#   names, merged for their readings), 二名／三名 (merged counts, read にめい／さんめい; not taught), 何です, 一番下 (merged
+#   for their readings).
 # Reads: none. Flags set: none.
 id: day194-screen-demo
 title: 夕方・入力画面を見せる
@@ -257,33 +259,70 @@ nodes:
       note: 「〜と申します」＝「〜と言います」のていねいな言い方。「空く」＝予約が取り消されて、使えるようになる。
       en: Then I'll be the customer. ...Hello, my name is Test Jirō. If eleven o'clock on Saturday the 19th comes free, could you let me know? It's for two.
     teach: { words: [空く, 連絡] }
-    next: tq_saved
+    next: tq_orange
+
+  tq_orange:
+    type: line
+    speaker: takahashi
+    text: 日付、十一時、お名前、電話番号、二名、と。……全部入れました。下に、緑のボタンと赤いボタンがありますね。この赤いのは、何ですか。消すボタンですか。
+    source: authored
+    hints:
+      ja: 高橋さんは、全部入力しました。画面の下の、二つのボタンのことを聞いています。
+      note: 「〜は、何ですか」＝ものの意味を聞く質問。「消すボタンですか」＝はい・いいえで答える質問。
+      en: Date, eleven o'clock, name, phone number, two people... That's everything in. There's a green button and a red button underneath. What's the red one? Is it for deleting?
+    teach: { grammar: [g-ka-question] }
+    next: fujii_orange
+
+  fujii_orange:
+    type: line
+    speaker: fujii
+    text: あ、それは赤じゃありません。オレンジです。プロジェクターだと、赤っぽく見えるんですけど……。「取り消し」のボタンで、入力をやめる時に押すんです。
+    source: authored
+    hints:
+      ja: ボタンの色は、赤ではなくて、オレンジです。プロジェクターでは、赤に見えます。入力をやめる時のボタンです。
+      note: 「〜は〜じゃありません」＝「〜は〜です」の否定。「〜っぽい」＝〜のように見える。「取り消し」＝したことを、なかったことにする。
+      en: "Oh, that isn't red. It's orange. On the projector it looks reddish... It's the \"Cancel\" button; you press it when you want to stop entering."
+    teach: { words: [オレンジ, 取り消し], grammar: [g-ja-arimasen] }
+    next: c_orange
+
+  # Both fine (not tracked). Canon 190–191 (agent C): 保存 green, 取り消し orange (松田さん's proposal).
+  c_orange:
+    type: choice
+    text: ボタンは、二つ並んでいる。右下が、緑の「保存」。その左が、オレンジの「取り消し」。
+    source: authored
+    hints:
+      ja: ボタンの説明を、もう少ししましょう。どちらを選んでもいいです。
+      note: 「並ぶ」＝横に、いくつか一緒にある。
+      en: "There are two buttons side by side. Bottom right, the green \"Save\". To its left, the orange \"Cancel\"."
+    options:
+      - { text: 入力したことを残す時は、隣の緑のボタンです。, en: "To keep what you've entered, it's the green one next to it.", next: tq_saved }
+      - { text: まちがえて入力した時に、押してください。, en: "Press it if you've entered something by mistake.", next: tq_saved }
 
   tq_saved:
     type: line
     speaker: takahashi
-    text: 日付、十一時、お名前、電話番号、二名、と。……全部入れました。これで、もう保存されましたか。
+    text: そうですか。オレンジなんですね。……じゃあ、これで、もう保存されましたか。
     source: authored
     hints:
-      ja: 高橋さんは、全部入力しました。保存ができたかどうか、聞いています。
-      note: 「もう〜ましたか」＝もう終わったかを聞く質問。「保存される」＝データが残される（受け身）。
-      en: Date, eleven o'clock, name, phone number, two people... That's everything in. Has it been saved now?
-    teach: { words: [保存], grammar: [g-ka-question] }
+      ja: 高橋さんは、ボタンの説明がわかりました。次に、保存ができたかどうか、聞いています。
+      note: 「そうですか（↘）」＝わかった、という返事。「もう〜ましたか」＝もう終わったかを聞く質問。「保存される」＝データが残される（受け身）。
+      en: I see, so it's orange... So, has it been saved now?
+    teach: { words: [保存], grammar: [g-sou-desuka, g-ka-question] }
     next: saved_q
 
-  # Target: not yet (the 保存 button is still unpressed). はい、保存されました／もう保存されています rejected.
+  # Target: not yet (the green 保存 button is still unpressed). はい、保存されました／もう保存されています rejected.
   # Both answer families (not yet | press the button) are the same reply, so all go to `next`.
   saved_q:
     type: input
-    text: 画面の右下では、「保存」のボタンが、まだ押されるのを待っている。高橋さんに、答えよう。
+    text: 画面の右下では、緑の「保存」のボタンが、まだ押されるのを待っている。高橋さんに、答えよう。
     source: authored
     hints:
       ja: まだ保存されていません。「保存」のボタンを押すまで、保存されません。です／ます で答えましょう。
       note: 「まだです」＝まだ終わっていません。「保存ボタンを押してください」と続けてもいいです。
-      en: In the bottom right of the screen, the "Save" button is still waiting to be pressed. I'll answer Takahashi-san.
+      en: In the bottom right of the screen, the green "Save" button is still waiting to be pressed. I'll answer Takahashi-san.
     accept:
       - prefix: ['', いいえ、, いえ、]
-        core: [まだです, まだ, まだ保存されていないです, まだ保存していないです, 保存ボタン押してください, 保存押してください, まだ保存されていません, まだ保存していません, まだ保存されてないです, まだ保存できていません, まだです。保存ボタンを押してください, まだです。右下の保存ボタンを押してください, まだです。保存を押してください, まだです。右下の保存を押してください, まだ保存されていません。保存ボタンを押してください, まだ保存されていません。右下の保存ボタンを押してください, まだ保存されていません。保存を押してください, 保存ボタンを押してください, 右下の保存ボタンを押してください, 保存を押してください, 右下の保存を押してください, 保存ボタンを押すと、保存されます, 保存を押すと、保存されます, 保存ボタンを押さないと、保存されません, 保存を押さないと、保存されません, 保存ボタンを押すまで、保存されません, 最後に保存ボタンを押してください, 最後に保存を押してください]
+        core: [まだです, まだ, まだ保存されていないです, まだ保存していないです, 保存ボタン押してください, 保存押してください, まだ保存されていません, まだ保存していません, まだ保存されてないです, まだ保存できていません, まだです。保存ボタンを押してください, まだです。右下の保存ボタンを押してください, まだです。保存を押してください, まだです。右下の保存を押してください, まだ保存されていません。保存ボタンを押してください, まだ保存されていません。右下の保存ボタンを押してください, まだ保存されていません。保存を押してください, 保存ボタンを押してください, 右下の保存ボタンを押してください, 保存を押してください, 右下の保存を押してください, 保存ボタンを押すと、保存されます, 保存を押すと、保存されます, 保存ボタンを押さないと、保存されません, 保存を押さないと、保存されません, 保存ボタンを押すまで、保存されません, 最後に保存ボタンを押してください, 最後に保存を押してください, 緑のボタンを押してください, 右下の緑のボタンを押してください, まだです。緑のボタンを押してください, 緑の保存ボタンを押してください, 緑の保存を押してください]
     next: saved
 
   saved:
@@ -294,56 +333,18 @@ nodes:
       ja: 保存すると、予約一覧の十一時の人数が、二人から三人になりました。
       note: 「〜に変わる」＝前とちがう様子になる。
       en: "Takahashi-san presses \"Save\". \"Saved\" appears, and back on the booking list the eleven o'clock \"Waiting: 2\" has changed to \"Waiting: 3\"."
-    
-    next: tq_orange
-
-  tq_orange:
-    type: line
-    speaker: takahashi
-    text: あ、そうですか、ここで増えるんですね。……ところで、画面の一番上の、この赤い線は何ですか。エラーですか。
-    source: authored
-    hints:
-      ja: 高橋さんは、人数が増えたのを見て、わかりました。次に、画面の上の線のことを聞いています。
-      note: 「そうですか（↘）」＝わかった、という返事。「エラーですか」＝問題があるのか、と聞く質問。
-      en: Oh, I see, so this is where it goes up. ...By the way, what's this red line along the very top of the screen? Is it an error?
-    teach: { words: [増える], grammar: [g-sou-desuka, g-ka-question] }
-    next: fujii_orange
-
-  fujii_orange:
-    type: line
-    speaker: fujii
-    text: あ、それは赤じゃありません。オレンジです。プロジェクターだと、赤っぽく見えるんですけど……。テスト環境の画面にだけ出る線なんです。
-    source: authored
-    hints:
-      ja: 線の色は、赤ではなくて、オレンジです。プロジェクターでは、赤に見えます。テスト環境だけに出る線です。
-      note: 「〜は〜じゃありません」＝「〜は〜です」の否定。「〜っぽい」＝〜のように見える。
-      en: Oh, that isn't red. It's orange. On the projector it looks reddish... It's a line that only appears on the test environment's screens.
-    teach: { words: [オレンジ], grammar: [g-ja-arimasen] }
-    next: c_orange
-
-  # Both fine (not tracked).
-  c_orange:
-    type: choice
-    text: 本番の画面には、この線はない。
-    source: authored
-    hints:
-      ja: 線の意味を、もう少し説明しましょう。どちらを選んでもいいです。
-      note: 「本番」＝ここでは、お客様が本当に使うシステム。
-      en: The live screens don't have this line.
-    options:
-      - { text: 本番の画面には、出ません。, en: "It doesn't show on the live screens.", next: tq_names }
-      - { text: テスト環境と本番を、まちがえないためのしるしです。, en: "It's a mark so nobody mixes up the test environment and the live one.", next: tq_names }
+    next: tq_names
 
   tq_names:
     type: line
     speaker: takahashi
-    text: そうですか。もう一つ。この、テスト一郎様とテスト花子様は、ご兄弟ですか。珍しいお名前ですね。
+    text: あ、そうですか、ここで増えるんですね。もう一つ。この、テスト一郎様とテスト花子様は、ご兄弟ですか。珍しいお名前ですね。
     source: authored
     hints:
-      ja: 高橋さんは、テストのお客様の名前を見て、ふざけて聞いています。
-      note: 「ご兄弟」＝相手や、ほかの人の兄弟の、ていねいな言い方。「珍しい」＝あまりない。
-      en: I see. One more thing. Are Test Ichirō and Test Hanako here brother and sister? Unusual names.
-    teach: { words: [兄弟, 珍しい], grammar: [g-sou-desuka, g-ka-question] }
+      ja: 高橋さんは、人数が増えたのを見て、わかりました。次に、テストのお客様の名前を見て、ふざけて聞いています。
+      note: 「そうですか（↘）」＝わかった、という返事。「ご兄弟」＝ほかの人の兄弟の、ていねいな言い方。「珍しい」＝あまりない。
+      en: Oh, I see, so this is where it goes up. One more thing. Are Test Ichirō and Test Hanako here brother and sister? Unusual names.
+    teach: { words: [増える, 兄弟, 珍しい], grammar: [g-sou-desuka, g-ka-question] }
     next: fujii_names
 
   fujii_names:
@@ -361,12 +362,12 @@ nodes:
   takahashi_out:
     type: line
     speaker: takahashi
-    text: はい、おしまい。ええやないですか。代わりの人でも、迷わんと使えますわ。ただ、「保存」を押し忘れる人は、おるかもしれん。来週のテストで、そこ、見ときましょ。
+    text: はい、おしまい。ええやないですか。代わりの人でも、迷わんと使えますわ。ただ、「保存」を押し忘れる人は、おるかもしれん。来週のテストで、そこ、見ときましょ。水曜日には、井上さんにも触ってもらうんやし。
     source: authored
     hints:
       ja: 高橋さんは、役をやめました。画面は、初めての人にも使いやすいです。でも、保存を忘れる人がいるかもしれません。
-      note: 「迷わんと」＝迷わないで（関西）。「押し忘れる」＝押すのを忘れる。「おる」＝いる（関西）。「見ときましょ」＝見ておきましょう。
-      en: Right, that's it. Not bad at all. Even someone covering could use it without getting lost. Mind you, some people might forget to press "Save". Let's look at that in next week's testing.
+      note: 「迷わんと」＝迷わないで（関西）。「押し忘れる」＝押すのを忘れる。「おる」＝いる（関西）。「見ときましょ」＝見ておきましょう。「〜んやし」＝〜のだし（関西）。
+      en: Right, that's it. Not bad at all. Even someone covering could use it without getting lost. Mind you, some people might forget to press "Save". Let's look at that in next week's testing. Inoue-san's trying it on Wednesday, after all.
     teach: { words: [迷う] }
     next: fujii_release
 
@@ -421,12 +422,12 @@ nodes:
 
   close:
     type: line
-    text: 会議室の電気をつけると、画面の上の線は、ちゃんとオレンジに見えた。藤井さんのメモの一番下に、「保存、押し忘れ？」と書いてあった。
+    text: 会議室の電気をつけると、「取り消し」のボタンは、ちゃんとオレンジに見えた。藤井さんのメモの一番下に、「保存、押し忘れ？」と書いてあった。
     source: authored
     hints:
-      ja: 部屋を明るくすると、線はオレンジに見えました。藤井さんのメモに、保存のことが書いてありました。
+      ja: 部屋を明るくすると、ボタンはオレンジに見えました。藤井さんのメモに、保存のことが書いてありました。
       note: 「ちゃんと」＝正しく、しっかり。「押し忘れ」＝押すのを忘れること。
-      en: "When I switch on the meeting-room lights, the line along the top really does look orange. At the very bottom of Fujii-san's notes it says: \"Save — forgotten?\""
+      en: "When I switch on the meeting-room lights, the Cancel button really does look orange. At the very bottom of Fujii-san's notes it says: \"Save — forgotten?\""
     next: done
 
   done:

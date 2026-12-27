@@ -74,14 +74,14 @@ const play = (q: CompiledQuest, a: 0 | 1, button: 0 | 1 | 'slip', saved: string)
     expect(nodeOf(r)).toBe('c_button_again')
     r.choose(a)
   } else r.choose(button)
-  walk(r, ['screen', 'fujii_caller', 'tq_saved'])
+  walk(r, ['screen', 'fujii_caller', 'tq_orange', 'fujii_orange'])
+  r.choose(a)
+  walk(r, ['tq_saved'])
   expect(nodeOf(r)).toBe('saved_q')
   expect(r.submit('はい、保存されました')).toEqual({ correct: false })
   expect(r.submit('はい')).toEqual({ correct: false })
   expect(r.submit(saved)).toEqual({ correct: true })
-  walk(r, ['saved', 'tq_orange', 'fujii_orange'])
-  r.choose(a)
-  walk(r, ['tq_names', 'fujii_names', 'takahashi_out', 'fujii_release', 'takahashi_release'])
+  walk(r, ['saved', 'tq_names', 'fujii_names', 'takahashi_out', 'fujii_release', 'takahashi_release'])
   r.choose(a)
   walk(r, ['fujii_sou', 'close'])
   expect(r.view().kind).toBe('end')
@@ -105,8 +105,8 @@ describe('day194-screen-demo playthrough', () => {
 
   it('targets sit on nodes every profile sees, none of them with a variant', () => {
     const where: Record<string, string[]> = {
-      'g-ka-question': ['tq_machi', 'tq_zero', 'tq_button', 'tq_saved', 'tq_orange', 'tq_names', 'fujii_release'],
-      'g-sou-desuka': ['tq_zero', 'tq_orange', 'tq_names', 'fujii_sou'],
+      'g-ka-question': ['tq_machi', 'tq_zero', 'tq_button', 'tq_orange', 'tq_saved', 'tq_names', 'fujii_release'],
+      'g-sou-desuka': ['tq_zero', 'tq_saved', 'tq_names', 'fujii_sou'],
       'g-ja-arimasen': ['fujii_orange', 'fujii_names'],
     }
     for (const [g, ids] of Object.entries(where))
