@@ -105,6 +105,18 @@ describe('digits before 分の', () => {
   })
 })
 
+describe('digits before 分 with no の', () => {
+  const read = (text: string) => tokenize(t, text).map((x) => [x.surface, x.reading])
+  it('is ぷん or ふん by the last digit, alone or before anything', () => {
+    for (const text of ['10分', '10分で着く', '10分かかる', '10分ほど', '30分以上']) expect(read(text)[1], text).toEqual(['分', 'ぷん'])
+    expect(read('１０分で着く')[2]).toEqual(['分', 'ぷん'])
+    expect(read('1分1秒')[1]).toEqual(['分', 'ぷん'])
+    expect(read('5分かかる')[1]).toEqual(['分', 'ふん'])
+    expect(read('10分間')[1]).toEqual(['分間', 'ぷんかん'])
+    expect(read('5分間')[1]).toEqual(['分間', 'ふんかん'])
+  })
+})
+
 describe('Latin-letter words', () => {
   it('keep their surface as the reading, with no ruby', () => {
     const toks = tokenize(t, 'rainy season、Good luck!とLINE').filter((x) => /^[A-Za-z]+$/.test(x.surface))

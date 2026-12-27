@@ -226,3 +226,11 @@ describe('〜点 typed in digits', () => {
     expect((await typed('1点'))('いちてん')).toBe(false)
   })
 })
+
+describe('digits before 分 with no の, typed', () => {
+  it('takes じゅっぷん', async () => {
+    const m = await typed('10分で着きます')
+    for (const y of ['じゅっぷんでつきます', '10分で着きます', '10ぷんでつきます']) expect(m(y), y).toBe(true)
+    expect(m('じゅうふんでつきます')).toBe(false)
+  })
+})

@@ -75,6 +75,18 @@ function mergeItadake(toks: Token[]): Token[] {
 
 const DIGITS = /^[0-9０-９]+$/
 
+/** After these last digits 分 is ぷん (10分 じゅっぷん), after the others ふん. */
+const endsInPun = (digits: string): boolean => '013468'.includes(digits.normalize('NFKC').slice(-1))
+
+/** kuromoji reads 分 and 分間 after digits as ふん whatever the number (10分で着く); give them ぷん by the last digit. */
+function readMinutesAfterDigits(toks: Token[]): Token[] {
+  return toks.map((tk, i) => {
+    const prev = toks[i - 1]?.surface ?? ''
+    if ((tk.surface !== '分' && tk.surface !== '分間') || !tk.reading.startsWith('ふん') || !DIGITS.test(prev) || !endsInPun(prev)) return tk
+    return makeToken(tk.surface, `ぷん${tk.reading.slice(2)}`, tk.base, tk.pos, tk.posDetail)
+  })
+}
+
 /**
  * kuromoji reads 分の as one word, ぶんの (三分の一), also after digits (10分の休憩) and in a clock time (八時十分の電車):
  * the minute then reads ぶん and a `readings:` key 八時十分 matches no run of tokens. After digits, or after an hour and
@@ -87,7 +99,7 @@ function splitMinuteNo(toks: Token[]): Token[] {
     const prev = toks[i - 1]?.surface ?? ''
     let reading = 'ふん'
     if (DIGITS.test(prev)) {
-      if ('013468'.includes(prev.normalize('NFKC').slice(-1))) reading = 'ぷん'
+      if (endsInPun(prev)) reading = 'ぷん'
     } else {
       let j = i - 1
       while (toks[j]?.posDetail === '数') j--
@@ -141,12 +153,12 @@ function readKoIri(toks: Token[]): Token[] {
 }
 
 export function tokenize(t: Tokenizer<IpadicFeatures>, text: string, overrides: Record<string, string | { reading: string; pos?: string }> = {}): Token[] {
-  const toks = readKoIri(readTenMinutes(splitMinuteNo(mergeItadake(mergeKanaNouns(t.tokenize(text).map((k) => {
+  const toks = readKoIri(readTenMinutes(splitMinuteNo(readMinutesAfterDigits(mergeItadake(mergeKanaNouns(t.tokenize(text).map((k) => {
     // an English word has no kana reading: hira would turn its letters into nonsense (rainy → らいんy)
     const r = LATIN_WORD.test(k.surface_form) ? k.surface_form : hira(k.reading && k.reading !== '*' ? k.reading : k.surface_form)
     const base = k.basic_form && k.basic_form !== '*' ? k.basic_form : k.surface_form
     return makeToken(k.surface_form, everydayReading(base, r), base, k.pos, k.pos_detail_1)
-  }))))))
+  })))))))
   const keys = Object.keys(overrides)
   if (keys.length === 0) return toks
   const maxLen = Math.max(...keys.map((k) => k.length))
