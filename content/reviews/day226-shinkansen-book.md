@@ -19,3 +19,7 @@ No Gemini in Build 33: the controller does the language review and records it wi
 - validate warnings kept: merged numbers (not taught), the glossed words, 乗れる／座れる, LINE, せる.
 - Sources: authored (Tatoeba 125567/125568 通路側をお願いします don't fit an app).
 - f-m: one seat (controller ruling); ハルト not mentioned.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. ７号車12番C, 九時十二分発→十二時二十二分着, agrees with day 231; return 十五時二十分発→十八時三十分着 ９号車３番D is new canon. Set `review: ai-checked`.

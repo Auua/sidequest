@@ -17,3 +17,7 @@ No Gemini in Build 33: the controller does the language review and records it wi
 - validate warnings kept: 待てる (potential), 三か月 / 一章 (counts, not taught), 過去問 (glossed).
 - Sources: authored (Tatoeba searched for 少なくとも一日／計画にしたがって／どのくらい勉強; nothing fit the scene verbatim).
 - Open: the exam's name — the ruling said 「試験」 or 「基本情報」 "as canon does"; canon only has the cloud exam, so the quest says 試験.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. 鈴木さん's plan for 藤井さん (October, 一日三十分は, weekends one hour, past papers from August) agrees with the ruling; the exam is just 試験, as canon has no exam name. Set `review: ai-checked`.

@@ -17,3 +17,7 @@ No Gemini in Build 33: the controller does the language review and records it wi
 - validate warnings kept: 七時半 / 八月十三日 (merged), 迎え火 / 送り火 (glossed), させる／せる (split), ぱたぱたって.
 - Sources: authored (Tatoeba searched for 迎え火／線香; nothing fit).
 - Open: lighting the 迎え火 at an apartment entrance — kept small, watched, with a bucket and the 管理会社's OK; the controller may prefer an electric 盆提灯 instead.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. 佐藤さん's July お盆 (her husband's family's way) and the 迎え火 at the entrance with the managers' OK are new canon. Set `review: ai-checked`.

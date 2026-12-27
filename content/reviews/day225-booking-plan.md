@@ -18,3 +18,7 @@ No Gemini in Build 33: the controller does the language review and records it wi
 - validate warnings kept: ID, 入ろう／思い出せる／会える (hints), せる (split), 十分, 前の晩 / 九時台 / 八月十三日 (merged, not taught).
 - Sources: authored.
 - f-m: one seat is assumed throughout (controller ruling); ハルト is not mentioned.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. The memo for tomorrow: 十時十五分 after the 朝会, 九時十二分発, aisle if no window. Set `review: ai-checked`.
