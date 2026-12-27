@@ -1,0 +1,416 @@
+# Day 216, 昼 at the 市立図書館 (Saturday 3 July 2027; away library, new place; all profiles; story ruling 7; C T).
+#   News 216: the library's summer courses begin today — the 「読み聞かせの会」 in the 子ども室 from 十時 for children of
+#   about four to seven (no booking), and at the same time the 読書感想文 course for 小学三年生〜六年生 (canon 199).
+#   Controller ruling: 山口さん asked the player on day 211 (the volunteer reader is ill) and lent her the fictional
+#   絵本 『ねこのポストやさん』 (a cat who runs a post office in a forest and delivers letters for the animals); about
+#   ten children, ages four to seven. Nothing else about day 211 is assumed (not the time she was asked to come).
+#   - 九時半 she arrives at the 子ども室 with the book (red postbox on the cover; agent C's day 211); 山口さん (polite,
+#     warm; she runs the 子ども室 herself) thanks her; from 十時 about ten children on the carpet; the reading itself
+#     takes about 十分 (day 211), the 会 runs to 十一時半.
+#   - The story (written here): the cat delivers letters every morning on a red bicycle; an old dog at the edge of the
+#     forest has never had a letter; the cat asks all the animals to write to him; next morning the basket is full of
+#     letters for the dog. (The cat has no name here.)
+#   - The children speak plain (g-futsuukei): 「その犬、どうなるの？」 (the plan's line).
+#   - Typed: a boy asks how the cat delivers the letters (赤い自転車で, shown on the page just read).
+#   - He came 図書館へ、お母さんと、自転車で (the plan's line, g-he-de-to); a girl came with her grandmother by bus.
+#   - The player asks what books they like (どんな本が好き？, in the options); 恐竜の本が好き, ねこが好き (g-ga-suki);
+#     山口さん: 読むのがお上手ですね (上手 to praise someone else, as the note says).
+#   - Asking the children to pose for a photo is the slip (山口さん: photos only with the parents' consent; the library
+#     does not take photos during the 会).
+#   - She gives the book back to 山口さん at the end.
+# Canon before today: 114 (山口さん works part-time at the library), 185/199 (summer reading list; 感想文 course
+#   Sat 3 July 十時〜十一時半), 211 (agent C: the request and the book).
+# Flow: open → yamaguchi_hi → n_room → c_greet (both fine) → boy_who (variant) → yamaguchi_intro → page1 (document) →
+#   page2 (document) → girl_q → c_q (both fine) → page3 (document) → q_how (typed) → boy_bike → girl_bus → page4
+#   (document) → girl_yokatta → c_ask (both fine) → boy_suki → girl_suki → yamaguchi_jouzu → c_photo (choice;
+#   etiquette: photo → yamaguchi_slip → c_photo_again) → n_end → boy_bye (variant) → close → done.
+# Grammar (bring-back targets, every profile):
+#   g-futsuukei: boy_who (お姉さん、だれ？ 図書館の人？; the male variant お兄さん teaches it too), girl_q (その犬、
+#     どうなるの？ ずっと、手紙、来ないの？), girl_yokatta (よかった！ 犬、うれしかったね). New vs day65/148/183: small
+#     children's plain speech to a stranger reading to them.
+#   g-he-de-to: boy_bike (図書館へ、お母さんと、自転車で来たよ), girl_bus (おばあちゃんと、バスで来た). New vs day5/6/62
+#     (trips and directions): how children came to the library.
+#   g-ga-suki: boy_suki (恐竜の本が好き), girl_suki (ねこが好き), yamaguchi_jouzu (読むのが、お上手ですね — 上手 praising
+#     someone else). New vs day9/147/177.
+# Speech: 山口さん polite, warm (〜ですね, 〜わね now and then); the children plain; the player plain and gentle to the
+#   children (no first person, gender-neutral), polite to 山口さん. Variants only where the children say お姉さん／お兄さん.
+# Etiquette point (hedged): photos of other people's children are usually taken only with the parents' consent, and
+#   many libraries ask visitors not to take photos during events.
+# Typed: q_how (赤い自転車で, 自転車で, 自転車に乗って and the like; 歩いて／車で are misses).
+# validate warnings kept: 子ども室, 読み聞かせ, ポストやさん (authored glosses), せる (読み聞かせ's tail), 九時半／十一時半 (merged).
+# Reads: none. Flags set: none. Relationships: yamaguchi +1 (c_photo / c_photo_again fine options).
+id: day216-library
+title: 昼・図書館の読み聞かせ
+review: unreviewed
+start: open
+readings:
+  土曜日: どようび
+  九時半: くじはん
+  十時: じゅうじ
+  十一時半: じゅういちじはん
+  十人: じゅうにん
+  四歳: よんさい
+  七歳: ななさい
+  市立図書館: しりつとしょかん
+  子ども室: こどもしつ
+  読み聞かせ: よみきかせ
+  山口: やまぐち
+  絵本: えほん
+  感想文: かんそうぶん
+  抱え: { reading: かかえ, base: 抱える }
+  届け: { reading: とどけ, base: 届ける }
+  日ざし: ひざし
+  一人: ひとり
+  一回: いっかい
+  はり紙: はりがみ
+  ポストやさん: ぽすとやさん
+senses:
+  読み聞かせ: { gloss: "reading aloud (to children), story time" }
+  子ども室: { gloss: "children's room (in a library)" }
+  ポストやさん: { gloss: "post office keeper (a picture-book word)" }
+  はずれ: { id: 1203300, sense: 1 }    # 森のはずれ: "edge, outskirts" (not 葉ずれ)
+  恐竜: 1591710
+  だれ: 1416830                       # "who" (not the sauce)
+  ちゃんと: { id: 1007720, sense: 2 }  # "properly"
+  今度: { id: 1289370, sense: 2 }      # 今度は: "next time"
+  抱える: { id: 1516310, sense: 1 }
+  はり紙: { id: 1427820, sense: 2 }    # "notice, poster"
+  走り出す: { id: 1402480, sense: 2 }  # a bicycle: "to start moving"
+nodes:
+  open:
+    type: line
+    text: 土曜日、九時半。市立図書館の子ども室の前で、山口さんに借りた絵本を、胸に抱えて立っている。赤いポストの表紙の、『ねこのポストやさん』。
+    source: authored
+    hints:
+      ja: 土曜日の朝、図書館の子どもの部屋の前にいます。山口さんに借りた絵本を、持っています。
+      note: 「絵本」＝子どもが読む、絵の多い本。「抱える」＝腕で、体の前に持つ。
+      en: Saturday, half past nine. I'm standing outside the children's room at the city library, holding the picture book Yamaguchi-san lent me to my chest. "The Cat's Post Office", with a red postbox on the cover.
+    teach: { words: [絵本, 抱える, 借りる, 表紙] }
+    next: yamaguchi_hi
+
+  yamaguchi_hi:
+    type: line
+    speaker: yamaguchi
+    text: '{player}さん、おはようございます。来てくださって、本当に助かりました。いつも、十人ぐらい来るんですよ。四歳から七歳くらいの子たちです。'
+    source: authored
+    hints:
+      ja: 山口さんは、来てくれてありがとうと言っています。いつも、四歳から七歳の子どもが、十人ぐらい来ます。
+      note: 「助かる」＝困っていた時に、手伝ってもらって、楽になる。「〜くらい」＝だいたい。
+      en: Good morning. Thank you so much for coming; you've really saved the day. Usually about ten children come, aged four to seven or so.
+    teach: { words: [助かる] }
+    next: n_room
+
+  n_room:
+    type: line
+    text: 十時。子ども室のカーペットの上に、小さい子たちが、ぎゅっと集まって座っている。読み聞かせの会のはり紙の横で、みんなが、こっちを見ている。
+    source: authored
+    hints:
+      ja: 子どもたちが、床に座って、待っています。みんな、あなたを見ています。
+      note: 「ぎゅっと」＝すきまがないように、強く。「読み聞かせ」＝子どもに、本を読んで聞かせること。「はり紙」＝壁などにはった紙。
+      en: Ten o'clock. On the carpet in the children's room, the little ones are sitting squeezed close together. Beside the "Story Time" poster, they're all looking my way.
+    teach: { words: [集まる, 読み聞かせ, はり紙] }
+    next: c_greet
+
+  # Both fine (not tracked).
+  c_greet:
+    type: choice
+    text: 十人の目が、じっとこっちを見ている。少し、どきどきする。
+    source: authored
+    hints:
+      ja: 子どもたちに、あいさつをしましょう。どちらでも大丈夫です。
+      note: 「じっと」＝動かないで。「どきどきする」＝緊張して、心臓が速く動く。
+      en: Ten pairs of eyes are fixed on me. My heart's beating a little fast.
+    options:
+      - { text: みんな、おはよう。今日は、よろしくね。, en: "Morning, everyone. Nice to meet you today.", next: boy_who }
+      - { text: おはよう。今日は、ねこの本を持ってきたよ。, en: "Morning! Today I've brought a book about a cat.", next: boy_who }
+
+  boy_who:
+    type: line
+    speaker: 男の子
+    text: お姉さん、だれ？ 図書館の人？
+    source: authored
+    hints:
+      ja: 男の子が、あなたはだれか、図書館で働いている人か、聞いています。
+      note: 「だれ？」＝「だれですか」の普通形。子どもや、親しい人は、です・ますを使わないで話します。
+      en: Who are you? Do you work at the library?
+    teach: { words: [だれ], grammar: [g-futsuukei] }
+    variants:
+      - when: { player: male }
+        text: お兄さん、だれ？ 図書館の人？
+        hints:
+          ja: 男の子が、あなたはだれか、図書館で働いている人か、聞いています。
+          note: 「だれ？」＝「だれですか」の普通形。子どもや、親しい人は、です・ますを使わないで話します。
+          en: Who are you? Do you work at the library?
+    next: yamaguchi_intro
+
+  yamaguchi_intro:
+    type: line
+    speaker: yamaguchi
+    text: 今日は、図書館のお友だちの{player}さんが、読んでくれますよ。みんな、最後まで、静かに聞きましょうね。
+    source: authored
+    hints:
+      ja: 山口さんが、子どもたちに、あなたを紹介しています。静かに聞くように言っています。
+      note: 「最後まで」＝終わりまで。「静かに」＝大きい声や音を出さないで。
+      en: Today a friend of the library is going to read to you. Let's all listen quietly right to the end.
+    teach: { words: [最後, 静か] }
+    next: page1
+
+  page1:
+    type: line
+    style: document
+    text: 『ねこのポストやさん』……森のおくに、小さなポストやさんがありました。ポストやさんは、白いねこです。ねこは毎朝、赤い自転車で、森のみんなに手紙を届けます。
+    source: authored
+    hints:
+      ja: 絵本の始まりです。森に、ねこがやっている小さなポストやさんがあります。ねこは、毎朝、自転車で手紙を持っていきます。
+      note: 「おく」＝中のほうの、深い所。「ポストやさん」＝ここでは、手紙を届ける店（絵本の言い方）。「届ける」＝物を、相手の所まで持っていく。
+      en: "\"The Cat's Post Office\"… Deep in the forest there was a little post office. The postmaster was a white cat. Every morning the cat rode a red bicycle to bring letters to everyone in the forest."
+    teach: { words: [森, ポストやさん, 届ける, 毎朝] }
+    next: page2
+
+  page2:
+    type: line
+    style: document
+    text: でも、森のはずれに住んでいる犬のおじいさんには、一回も、手紙が来たことがありません。おじいさんは、毎朝、ポストの前で待っています。
+    source: authored
+    hints:
+      ja: 森の、いちばん外のほうに、年をとった犬がいます。その犬は、一度も手紙をもらったことがありません。
+      note: 「はずれ」＝まん中から遠い、外の所。「〜たことがない」＝一回もしていない。
+      en: But the old dog who lived at the edge of the forest had never once had a letter. Every morning, the old dog waited in front of his postbox.
+    teach: { words: [はずれ, 住む] }
+    next: girl_q
+
+  girl_q:
+    type: line
+    speaker: 女の子
+    text: その犬、どうなるの？ ずっと、手紙、来ないの？
+    source: authored
+    hints:
+      ja: 女の子が、犬のことを心配しています。「その犬は、どうなりますか」と聞いています。
+      note: 「どうなるの？」「来ないの？」＝普通形の質問。子どもは、です・ますを使わないで、こう聞きます。
+      en: What happens to the dog? Does he never ever get a letter?
+    teach: { words: [どう, ずっと], grammar: [g-futsuukei] }
+    next: c_q
+
+  # Both fine (not tracked).
+  c_q:
+    type: choice
+    text: 話の途中だけど、女の子は、本気で心配している。
+    source: authored
+    hints:
+      ja: 女の子に、やさしく答えましょう。どちらでも大丈夫です。
+      note: 「途中」＝まだ終わっていない時。「本気で」＝冗談ではなく、本当に。
+      en: We're in the middle of the story, but she's genuinely worried.
+    options:
+      - { text: どうなると思う？ 続きを、一緒に見てみよう。, en: "What do you think happens? Let's find out together.", next: page3 }
+      - { text: 大丈夫。最後まで、聞いててね。, en: "It's okay. Listen right to the end.", next: page3 }
+
+  page3:
+    type: line
+    style: document
+    text: ねこは、考えました。「そうだ。森のみんなに、おじいさんへの手紙を、書いてもらおう」
+    source: authored
+    hints:
+      ja: ねこは、いい考えを思いつきました。森の動物たちに、犬に手紙を書いてもらいます。
+      note: 「そうだ」＝いいことを思いついた時の言葉。「〜てもらう」＝人に〜をしてもらう。
+      en: The cat had a think. "I know! I'll ask everyone in the forest to write the old dog a letter."
+    teach: { words: [考える] }
+    next: q_how
+
+  # Typed: page1 shows it (赤い自転車で). Means and with/without 赤い, 毎朝, 乗って; 歩いて, 車で, 走って are misses.
+  q_how:
+    type: input
+    speaker: 男の子
+    text: ねえ、ねこは、どうやって手紙を届けるの？
+    source: authored
+    hints:
+      ja: 最初のページを思い出しましょう。ねこは、毎朝、何に乗っていましたか。「〜で」と答えます。
+      note: 「どうやって」＝どんなやり方で。乗り物は「〜で」（自転車で、バスで）。
+      en: "Hey, how does the cat deliver the letters? (Think of the first page.)"
+    accept:
+      - prefix: ['', 赤い, 毎朝赤い, 毎朝]
+        core: [自転車で, 自転車で届けるの, 自転車で届けるんだよ, 自転車で届ける, 自転車で届けるんだ, 自転車に乗って, 自転車に乗って届ける, 自転車に乗って届けるの, 自転車に乗っていく, 自転車に乗っていくの, 自転車で行く, 自転車で行くの, 自転車で行くんだ, 自転車, 自転車だよ, 自転車で持っていく]
+    next: boy_bike
+
+  boy_bike:
+    type: line
+    speaker: 男の子
+    text: ぼくも、自転車！ 図書館へ、お母さんと、自転車で来たよ。ぼくのは、青いの。
+    source: authored
+    hints:
+      ja: 男の子も、お母さんと一緒に、自転車で図書館に来ました。男の子の自転車は青いです。
+      note: 「〜へ」＝行く所。「〜と」＝一緒の人。「〜で」＝乗り物や、やり方。
+      en: Me too, a bike! I came to the library on my bike, with my mum. Mine's a blue one.
+    teach: { words: [自転車, 図書館], grammar: [g-he-de-to, g-futsuukei] }
+    next: girl_bus
+
+  girl_bus:
+    type: line
+    speaker: 女の子
+    text: わたしは、おばあちゃんと、バスで来た。
+    source: authored
+    hints:
+      ja: 女の子は、おばあさんと一緒に、バスに乗って来ました。
+      note: 「〜と」＝一緒の人。「〜で」＝乗り物。「来た」＝「来ました」の普通形。
+      en: I came by bus with my grandma.
+    teach: { words: [バス], grammar: [g-he-de-to] }
+    next: page4
+
+  page4:
+    type: line
+    style: document
+    text: 次の朝、ねこの自転車のかごは、手紙でいっぱいでした。ぜんぶ、犬のおじいさんへの手紙です。おじいさんは、しっぽを、ぶんぶん振りました。
+    source: authored
+    hints:
+      ja: 次の日、自転車のかごに、犬への手紙がたくさん入っていました。犬は、とてもうれしくて、しっぽを振りました。
+      note: 「かご」＝物を入れる入れ物。「いっぱい」＝たくさんで、もう入らない。「振る」＝左右に動かす。
+      en: The next morning, the basket on the cat's bicycle was full of letters. Every one was for the old dog. The old dog wagged his tail like mad.
+    teach: { words: [かご, しっぽ, 振る] }
+    next: girl_yokatta
+
+  girl_yokatta:
+    type: line
+    speaker: 女の子
+    text: よかった！ 犬、うれしかったね。
+    source: authored
+    hints:
+      ja: 女の子は、犬に手紙が来て、よかったと言っています。
+      note: 「よかった」「うれしかった」＝普通形の過去。です・ますを付けない形。
+      en: Yay! The dog must've been so happy.
+    teach: { words: [うれしい], grammar: [g-futsuukei] }
+    next: c_ask
+
+  # Both fine (not tracked); both ask what they like.
+  c_ask:
+    type: choice
+    text: 本を閉じると、子どもたちが、ぱちぱちと手をたたいてくれた。
+    source: authored
+    hints:
+      ja: 子どもたちに、どんな本が好きか、聞いてみましょう。どちらでも大丈夫です。
+      note: 「閉じる」＝開いていたものを、しめる。「手をたたく」＝拍手する。
+      en: When I close the book, the children clap for me.
+    options:
+      - { text: ありがとう。みんなは、どんな本が好き？, en: "Thank you! What kind of books do you all like?", next: boy_suki }
+      - { text: 聞いてくれて、ありがとう。ほかに、どんな本が好き？, en: "Thanks for listening. What other books do you like?", next: boy_suki }
+
+  boy_suki:
+    type: line
+    speaker: 男の子
+    text: ぼくは、恐竜の本が好き！ ティラノサウルスが、いちばん好き。
+    source: authored
+    hints:
+      ja: 男の子は、恐竜の本が好きです。ティラノサウルスが、一番好きだそうです。
+      note: 「〜が好き」＝好きなものには「が」を使います。「いちばん」＝ほかのどれよりも。
+      en: I like dinosaur books! Tyrannosaurus is my favourite.
+    teach: { words: [恐竜, 好き], grammar: [g-ga-suki] }
+    next: girl_suki
+
+  girl_suki:
+    type: line
+    speaker: 女の子
+    text: わたしは、ねこが好き。だから、この本も、好き。
+    source: authored
+    hints:
+      ja: 女の子は、ねこが好きなので、今日の絵本も好きになりました。
+      note: 「〜が好き」＝好きなものには「が」。「だから」＝それで。
+      en: I like cats. So I like this book too.
+    teach: { words: [ねこ, だから], grammar: [g-ga-suki] }
+    next: yamaguchi_jouzu
+
+  yamaguchi_jouzu:
+    type: line
+    speaker: yamaguchi
+    text: '{player}さん、読むのが、お上手ですね。みんな、最後まで、ちゃんと聞いていましたよ。'
+    source: authored
+    hints:
+      ja: 山口さんが、あなたの読み方をほめています。子どもたちは、最後まで聞いていました。
+      note: 「上手」＝うまい。ほかの人をほめる時に使います（「読むのがお上手ですね」）。「ちゃんと」＝きちんと。
+      en: You're very good at reading aloud. They all listened properly right to the end.
+    teach: { words: [上手, ちゃんと], grammar: [g-ga-suki] }
+    next: c_photo
+
+  # Options 1 and 2 fine (yamaguchi +1); option 3 is the slip (a photo of the children) → yamaguchi_slip → c_photo_again.
+  c_photo:
+    type: choice
+    text: 子どもたちが、絵本のまわりに集まってきた。みんな、もう一回、犬の絵を見たいらしい。
+    source: authored
+    hints:
+      ja: 終わったあと、子どもたちが近くに来ました。どうしますか。
+      note: 「まわり」＝近くの、ぐるりの所。「〜らしい」＝〜のようだ。
+      en: The children have gathered round the picture book. They all seem to want another look at the dog.
+    options:
+      - { text: （最後のページを開いて、みんなに見せる）, en: (Open the last page and show everyone), next: n_end, effects: { relationships: { yamaguchi: 1 } } }
+      - { text: 山口さん、ありがとうございました。とても楽しかったです。, en: "Thank you, Yamaguchi-san. That was really fun.", next: n_end, effects: { relationships: { yamaguchi: 1 } } }
+      - text: みんな、こっち向いて。記念に、写真を撮ろうか。
+        en: "Everyone, look this way. Shall we take a photo to remember it?"
+        next: yamaguchi_slip
+        etiquette:
+          ja: ほかの家の子どもの写真は、ふつう、親に聞いてから撮ります。図書館のイベントでは、写真を撮らないように、お願いしている所も多いです。
+          en: Photos of other people's children are usually taken only after asking their parents, and many libraries ask people not to take photos during events.
+
+  yamaguchi_slip:
+    type: line
+    speaker: yamaguchi
+    text: あ、ごめんなさいね。お子さんの写真は、おうちの方に聞いてからなんです。会の間は、撮らないことになっていて。
+    source: authored
+    hints:
+      ja: 子どもの写真は、親に聞いてからでないと、撮れません。この会では、写真を撮らない決まりです。
+      note: 「おうちの方」＝その子の家族（ていねいな言い方）。「〜ことになっている」＝決まりで、そうする。
+      en: Oh, I'm sorry. With children's photos, we ask their families first. During the session, we don't take any.
+    teach: { words: [写真, 撮る] }
+    next: c_photo_again
+
+  c_photo_again:
+    type: choice
+    text: そうか。よその家の子どもたちだ。スマホを、かばんにしまった。
+    source: authored
+    hints:
+      ja: 写真は撮らないで、ほかのことをしましょう。
+      note: 「よその」＝自分の家ではない、ほかの。「しまう」＝決まった所に入れる。
+      en: Of course. They're other people's children. I put my phone back in my bag.
+    options:
+      - { text: （最後のページを開いて、みんなに見せる）, en: (Open the last page and show everyone), next: n_end, effects: { relationships: { yamaguchi: 1 } } }
+      - { text: すみませんでした。山口さん、ありがとうございました。とても楽しかったです。, en: "I'm sorry. Thank you, Yamaguchi-san. That was really fun.", next: n_end, effects: { relationships: { yamaguchi: 1 } } }
+
+  n_end:
+    type: line
+    text: 十一時半、会が終わった。迎えに来た家族と、子どもたちが、一人ずつ帰っていく。絵本は、山口さんに返した。
+    source: authored
+    hints:
+      ja: 読み聞かせの会が終わって、子どもたちは家族と帰ります。借りた絵本を、山口さんに返しました。
+      note: 「迎えに来る」＝人を連れて帰るために来る。「返す」＝借りたものを、もとの人にわたす。
+      en: At half past eleven, the session ends. The children leave one by one with the family members who came to fetch them. I give the picture book back to Yamaguchi-san.
+    teach: { words: [迎える, 返す] }
+    next: boy_bye
+
+  boy_bye:
+    type: line
+    speaker: 男の子
+    text: お姉さん、また来てね！ 今度は、恐竜の本、読んで！
+    source: authored
+    hints:
+      ja: 男の子は、また来てほしいと言っています。次は恐竜の本を読んでほしいそうです。
+      note: 「今度」＝次の時。「読んで」＝「読んでください」の普通形のお願い。
+      en: Come again! Next time, read the dinosaur book!
+    teach: { words: [今度] }
+    variants:
+      - when: { player: male }
+        text: お兄さん、また来てね！ 今度は、恐竜の本、読んで！
+        hints:
+          ja: 男の子は、また来てほしいと言っています。次は恐竜の本を読んでほしいそうです。
+          note: 「今度」＝次の時。「読んで」＝「読んでください」の普通形のお願い。
+          en: Come again! Next time, read the dinosaur book!
+    next: close
+
+  close:
+    type: line
+    text: 外に出ると、真夏みたいな日ざしだった。自転車置き場で、青い小さな自転車が、お母さんの自転車の横で走り出した。
+    source: authored
+    hints:
+      ja: 図書館を出ると、とても暑い日でした。さっきの男の子が、お母さんと自転車で帰っていきます。
+      note: 「日ざし」＝太陽の光。「走り出す」＝走り始める。
+      en: Outside, the sunshine is like midsummer. At the bike racks, a small blue bike sets off beside its mother's.
+    teach: { words: [日ざし, 走り出す] }
+    next: done
+
+  done:
+    type: end
