@@ -120,6 +120,10 @@ describe('day167-shrine-fest playthrough', () => {
     }
   })
 
+  it('the order can be typed in kana or with a digit, without listed こいり forms', () => {
+    for (const order of ['ろっこいりください', 'じゅっこいりください', '6こいりください', '６こいり', '10こいりください']) play(fm, 0, 0, order)
+  })
+
   it('slip: crossing in front of the お神輿 gets a note, then only the two safe options', () => {
     const opts = choiceOf(fm, 'mikoshi_pick').options
     expect(opts.filter((o) => o.etiquette).length).toBe(1)

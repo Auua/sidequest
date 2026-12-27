@@ -266,7 +266,7 @@ export function numberToKana(n: number): string {
   return (man ? group(man) + 'まん' : '') + group(n % 10000)
 }
 
-type CounterForm = { num?: string; unit: string; keep?: boolean }
+type CounterForm = { num?: string; unit: string }
 type CounterRule = { reads: string[]; forms: (n: number, hasRest: boolean) => CounterForm[] | null }
 
 const swapTail = (s: string, from: string, to: string): string => (s.endsWith(from) ? s.slice(0, -from.length) + to : s)
@@ -297,7 +297,7 @@ function geminate(n: number, only?: number[]): string | undefined {
 /** The number ends in ん (さん, よん, せん, まん), so ほん becomes ぼん, ふん ぷん, はい ばい. */
 const endsInN = (n: number): boolean => (ending(n) === 'd' && (n % 10 === 3 || n % 10 === 4)) || ending(n) === 'thousand'
 
-const plain = (unit: string) => (): CounterForm[] => [{ unit, keep: true }]
+const plain = (unit: string) => (): CounterForm[] => [{ unit }]
 /** A counter with a sound change: no forms when the number's ending is not covered. */
 const changing = (f: (n: number) => CounterForm[]) => (n: number): CounterForm[] | null => (ending(n) ? f(n) : null)
 
@@ -309,16 +309,16 @@ const DAYS: Record<number, string> = {
 const COUNTER_RULES: Record<string, CounterRule> = {
   円: {
     reads: ['えん'],
-    forms: (n) => (n % 10 === 4 ? [{ num: swapTail(numberToKana(n), 'よん', 'よ'), unit: 'えん', keep: true }] : [{ unit: 'えん', keep: true }]),
+    forms: (n) => (n % 10 === 4 ? [{ num: swapTail(numberToKana(n), 'よん', 'よ'), unit: 'えん' }] : [{ unit: 'えん' }]),
   },
   時: {
     reads: ['じ'],
     forms: (n) => {
       const b = numberToKana(n)
-      if (n % 10 === 4) return [{ num: swapTail(b, 'よん', 'よ'), unit: 'じ', keep: true }]
-      if (n % 10 === 7) return [{ unit: 'じ', keep: true }, { num: swapTail(b, 'なな', 'しち'), unit: 'じ', keep: true }]
-      if (n % 10 === 9) return [{ num: swapTail(b, 'きゅう', 'く'), unit: 'じ', keep: true }]
-      return [{ unit: 'じ', keep: true }]
+      if (n % 10 === 4) return [{ num: swapTail(b, 'よん', 'よ'), unit: 'じ' }]
+      if (n % 10 === 7) return [{ unit: 'じ' }, { num: swapTail(b, 'なな', 'しち'), unit: 'じ' }]
+      if (n % 10 === 9) return [{ num: swapTail(b, 'きゅう', 'く'), unit: 'じ' }]
+      return [{ unit: 'じ' }]
     },
   },
   月: {
@@ -326,7 +326,7 @@ const COUNTER_RULES: Record<string, CounterRule> = {
     forms: (n) => {
       if (n < 1 || n > 12) return null
       const month = { 4: 'し', 7: 'しち', 9: 'く' }[n]
-      return month ? [{ num: month, unit: 'がつ', keep: true }] : [{ unit: 'がつ', keep: true }]
+      return month ? [{ num: month, unit: 'がつ' }] : [{ unit: 'がつ' }]
     },
   },
   人: {
@@ -335,9 +335,9 @@ const COUNTER_RULES: Record<string, CounterRule> = {
       if (n === 1) return [{ num: 'ひとり', unit: '' }]
       if (n === 2) return [{ num: 'ふたり', unit: '' }]
       const b = numberToKana(n)
-      if (n % 10 === 4) return [{ num: swapTail(b, 'よん', 'よ'), unit: 'にん', keep: true }]
-      if (n % 10 === 7) return [{ unit: 'にん', keep: true }, { num: swapTail(b, 'なな', 'しち'), unit: 'にん', keep: true }]
-      return [{ unit: 'にん', keep: true }]
+      if (n % 10 === 4) return [{ num: swapTail(b, 'よん', 'よ'), unit: 'にん' }]
+      if (n % 10 === 7) return [{ unit: 'にん' }, { num: swapTail(b, 'なな', 'しち'), unit: 'にん' }]
+      return [{ unit: 'にん' }]
     },
   },
   本: {
@@ -390,7 +390,7 @@ const COUNTER_RULES: Record<string, CounterRule> = {
     reads: ['さい'],
     forms: changing((n) => {
       const g = geminate(n, [1, 8])
-      const out: CounterForm[] = g ? [{ num: g, unit: 'さい', keep: true }] : [{ unit: 'さい', keep: true }]
+      const out: CounterForm[] = g ? [{ num: g, unit: 'さい' }] : [{ unit: 'さい' }]
       if (n === 20) out.push({ num: 'はたち', unit: '' })
       return out
     }),
@@ -398,13 +398,13 @@ const COUNTER_RULES: Record<string, CounterRule> = {
   日: {
     reads: ['にち'],
     forms: (n, hasRest) => {
-      if (hasRest || n < 1 || n > 31) return hasRest ? null : [{ unit: 'にち', keep: true }]
+      if (hasRest || n < 1 || n > 31) return hasRest ? null : [{ unit: 'にち' }]
       const special = DAYS[n]
-      if (special) return n === 1 ? [{ num: special, unit: '' }, { unit: 'にち', keep: true }] : [{ num: special, unit: '' }]
+      if (special) return n === 1 ? [{ num: special, unit: '' }, { unit: 'にち' }] : [{ num: special, unit: '' }]
       const b = numberToKana(n)
-      if (n % 10 === 7) return [{ num: swapTail(b, 'なな', 'しち'), unit: 'にち', keep: true }]
-      if (n % 10 === 9) return [{ num: swapTail(b, 'きゅう', 'く'), unit: 'にち', keep: true }]
-      return [{ unit: 'にち', keep: true }]
+      if (n % 10 === 7) return [{ num: swapTail(b, 'なな', 'しち'), unit: 'にち' }]
+      if (n % 10 === 9) return [{ num: swapTail(b, 'きゅう', 'く'), unit: 'にち' }]
+      return [{ unit: 'にち' }]
     },
   },
   枚: { reads: ['まい'], forms: plain('まい') },
@@ -763,7 +763,8 @@ export function numberForms(tokens: FormPart[]): string[] {
       const forms = !limit ? all : all?.filter((f) => ('keepCounter' in limit ? f.unit !== '' : limit.readings.includes((f.num ?? numberToKana(n)) + f.unit)))
       if (!forms?.length || rest === undefined) return []
       spoken.push(forms.map((f) => (f.num ?? numberToKana(n)) + f.unit + rest))
-      const keptForms = forms.filter((f) => f.keep ?? f.num === undefined).map((f) => run + f.unit + rest)
+      // digits with the counter in kana, also when the number changes sound (6こ for ろっこ, 1ぽん); not ひとり (no unit)
+      const keptForms = forms.filter((f) => f.unit !== '').map((f) => run + f.unit + rest)
       if (keptForms.length) kept.push(keptForms)
       else keptOk = false
       i++ // the counter token is consumed
