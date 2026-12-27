@@ -1,0 +1,308 @@
+# Day 230, 夕方 at home (Saturday 17 July 2027; all profiles; story ruling 7; C). Still hot after five (news 230's
+#   浴衣フェア; ruling 1: sunny, 三十三度). Back from the デパート, the player meets 佐藤さん in the third-floor corridor
+#   outside ３０５／３０６, home from her shopping. 佐藤さん sees the bag: a 浴衣 for the 花火大会 next Saturday. Does she
+#   know how to put it on? The 帯 is hard to learn from a sheet (着方, 帯の結び方). 佐藤さん offers to dress her on Sat
+#   24 July at 五時 at ３０６ (controller ruling); male players: men's 浴衣 are simple, she ties the 帯. The meeting time
+#   is not fixed yet (it comes by LINE tonight; she thinks about 六時半); 佐藤さん: 着付け thirty minutes, time to rest,
+#   no rush. Offering to pay is the slip (お互い様; it's not a shop). Bring the 浴衣, 帯, 下駄 and a handkerchief for the
+#   sweat. 佐藤さん used to go to the river's 花火 every year with her late husband; she dressed 美和 every summer when
+#   美和 was small. The player writes it in her 手帳.
+# Canon before today: 12 (お互い様), 77/91 (美和, 佐藤さん's daughter), 209 (the 花火大会 Sat 24 July, 七時半), 217 (３０６;
+#   the jam), 220 (the third-floor corridor; nothing left in it), 226 (佐藤さん's お盆, her husband's 仏壇), day230-yukata.
+# Flow: open → sato_bag → c_show (both fine) → sato_see → sato_kata (方: target) → c_honest (both fine) → sato_offer (male
+#   variant) → sato_learn (方: target) → sato_time → c_time (both fine) → sato_five → c_thanks (choice; etiquette:
+#   offering money → slip_reply → c_thanks_again) → sato_bring → sato_memory → c_bye (both fine) → close → done.
+# Grammar (bring-back target, all-profile nodes with no variants): g-kata on sato_kata (着方は、わかる？ 帯の結び方は、
+#   紙を見ても…) and sato_learn (結び方は、一回見たら、次からは自分でできるようになるわよ). New vs day31/49 and this
+#   morning's デパート: a neighbour about to teach it by hand.
+# Speech: 佐藤さん polite and warm with friendly endings (〜わよ, 〜のよ, 〜ね, いらっしゃい); the player polite to her (私),
+#   so the player's options need no variants. sato_offer has a male variant (the 帯 only).
+# Etiquette point (hedged): when a neighbour offers a favour out of kindness, offering money can make it feel like a
+#   paid service; people usually thank them warmly, and if they want to return it, bring a small gift later.
+# validate warnings kept: ３０６, 五時, 七時半, 六時半, 二十四日 (merged readings; not taught).
+# Reads: none. Flags set: none. Relationships: sato +1 (c_bye).
+id: day230-sato
+title: 夕方・佐藤さんの着付け
+review: unreviewed
+start: open
+readings:
+  ３０６: さんまるろく
+  ３０５: さんまるご
+  土曜日: どようび
+  五時: ごじ
+  五時過ぎ: ごじすぎ
+  七時半: しちじはん
+  六時半: ろくじはん
+  二十四日: にじゅうよっか
+  三十分: さんじゅっぷん
+  浴衣: ゆかた
+  帯: おび
+  下駄: げた
+  着方: きかた
+  結び方: むすびかた
+  着付け: { reading: きつけ, base: 着付け }
+  花火大会: はなびたいかい
+  河川敷: かせんしき
+  美和: みわ
+  一回: いっかい
+  二人: ふたり
+  毎年: まいとし
+  柄: がら
+  お互い様: おたがいさま
+  七月二十四日: しちがつにじゅうよっか
+senses:
+  帯: { id: 1410410, sense: 1 }
+  柄: { id: 1508300, sense: 1 }
+  着付け: { id: 1653870, sense: 1 }
+  結ぶ: { id: 1254670, sense: 1 }
+  甘える: { id: 1213440, sense: 2 }
+  河川敷: 1613780
+  着せる: { id: 1422990, sense: 1 }
+  間に合う: { id: 1215260, sense: 1 }
+  主人: { id: 1579780, sense: 2 }      # 主人が元気なころ: "one's husband"
+  当日: 1449210
+  お互い様: { id: 1270320, sense: 1 }
+nodes:
+  open:
+    type: line
+    text: 土曜日の夕方、五時過ぎ。三階の廊下は、まだむっとしている。部屋の前で、買い物から帰ってきた佐藤さんに会った。
+    source: authored
+    hints:
+      ja: 土曜日の夕方です。廊下は、まだ暑いです。部屋の前で、佐藤さんに会いました。
+      note: 「廊下」＝建物の中の、部屋と部屋をつなぐ細い道。「むっとする」＝暑くて、空気が重い。
+      en: Saturday, a little after five in the evening. The third-floor corridor is still close and muggy. Outside my door I run into Sato-san, back from her shopping.
+    teach: { words: [廊下] }
+    next: sato_bag
+
+  sato_bag:
+    type: line
+    speaker: sato
+    text: あら、{player}さん、お帰りなさい。その袋、デパートの？ ……もしかして、浴衣？
+    source: authored
+    hints:
+      ja: 佐藤さんは、あなたの袋を見て、浴衣を買ったのかと聞いています。
+      note: 「もしかして」＝もしかすると、そうかもしれない、と思って聞く言葉。
+      en: Oh, {player}-san, welcome home. Is that bag from the department store? …Don't tell me, a yukata?
+    teach: { words: [もしかして] }
+    next: c_show
+
+  # Both fine (not tracked).
+  c_show:
+    type: choice
+    text: 佐藤さんの目が、きらきらしている。
+    source: authored
+    hints:
+      ja: 佐藤さんに、答えましょう。どちらでも大丈夫です。
+      note: 「きらきら」＝光って、かがやく様子。ここでは、うれしそうな目。
+      en: Sato-san's eyes are sparkling.
+    options:
+      - { text: はい。来週の花火大会に、着ていこうと思って。, en: "Yes. I'm thinking of wearing it to next week's fireworks.", next: sato_see }
+      - { text: はい。藤井さんと、デパートの浴衣フェアに行ってきたんです。, en: "Yes. Fujii-san and I went to the yukata fair at the department store.", next: sato_see }
+
+  sato_see:
+    type: line
+    speaker: sato
+    text: まあ、すてき。ちょっとだけ、見せて。……あら、いい柄ねえ。{player}さんに、よく似合いそう。
+    source: authored
+    hints:
+      ja: 佐藤さんは、浴衣を見て、いい柄で、あなたに似合いそうだと言っています。
+      note: 「柄」＝布などの模様。「似合う」＝その人によく合っている。
+      en: Oh, lovely. Just let me have a peek. …Oh, what a nice pattern. I think it'll really suit you.
+    teach: { words: [柄, 似合う] }
+    next: sato_kata
+
+  sato_kata:
+    type: line
+    speaker: sato
+    text: それで、着方は、わかる？ 帯の結び方は、紙を見ても、なかなかわからないのよね。
+    source: authored
+    hints:
+      ja: 佐藤さんは、あなたが浴衣を一人で着られるか、心配しています。帯は、紙を見てもむずかしいそうです。
+      note: 「ます形＋方」＝〜するやり方（着る→着方、結ぶ→結び方）。名詞なので「帯の結び方」。
+      en: So, do you know how to put it on? The obi's the thing — you can look at the sheet all you like and still not get it.
+    teach: { words: [着方, 帯, 結び方], grammar: [g-kata] }
+    next: c_honest
+
+  # Both fine (not tracked).
+  c_honest:
+    type: choice
+    text: 紙には、帯の絵が八つも並んでいた。
+    source: authored
+    hints:
+      ja: 佐藤さんに、正直に答えましょう。どちらでも大丈夫です。
+      note: 「並ぶ」＝順番に、続いている。
+      en: The sheet had eight pictures just for the obi.
+    options:
+      - { text: 実は、ちょっと自信がないんです。, en: "To be honest, I'm not very confident.", next: sato_offer }
+      - { text: 紙を見ながら、練習してみようと思っていたんですけど……。, en: "I was going to practise from the sheet, but…", next: sato_offer }
+
+  sato_offer:
+    type: line
+    speaker: sato
+    text: じゃあ、当日、私が着せてあげる。美和が小さいころは、毎年、夏になると、私が着せていたのよ。
+    variants:
+      - when: { player: male }
+        text: じゃあ、当日、私が帯を結んであげる。男の人の浴衣は、着るのは簡単だけど、帯は、慣れないとね。
+        hints:
+          ja: 佐藤さんは、花火の日に、あなたの帯を結んでくれると言っています。男の人の浴衣は、帯がむずかしいそうです。
+          note: 「〜てあげる」＝人のために、何かをする。「慣れる」＝何回もして、ふつうにできるようになる。
+          en: Then on the day, I'll tie your obi for you. A man's yukata is easy enough to put on, but the obi takes practice.
+        teach: { words: [当日, 結ぶ, 慣れる] }
+    source: authored
+    hints:
+      ja: 佐藤さんは、花火の日に、浴衣を着せてくれると言っています。美和さんが小さいころ、毎年、着せていたそうです。
+      note: 「着せる」＝人の体に、服を着せる。「〜てあげる」＝人のために、何かをする。「当日」＝その日。
+      en: Then on the day, I'll dress you. When Miwa was little, I used to dress her every summer.
+    teach: { words: [当日, 着せる] }
+    next: sato_learn
+
+  sato_learn:
+    type: line
+    speaker: sato
+    text: 大丈夫。結び方は、一回見たら、次からは自分でできるようになるわよ。
+    source: authored
+    hints:
+      ja: 帯の結び方は、一回見れば、次は一人でできるようになる、と佐藤さんは言っています。
+      note: 「結び方」＝結ぶやり方。「〜ようになる」＝前はできなかったことが、できるようになる。
+      en: Don't worry. Once you've seen how it's tied, you'll be able to do it yourself the next time.
+    teach: { words: [自分], grammar: [g-kata] }
+    next: sato_time
+
+  sato_time:
+    type: line
+    speaker: sato
+    text: 花火は、七時半からでしょう。待ち合わせは、何時なの？
+    source: authored
+    hints:
+      ja: 花火大会は七時半に始まります。佐藤さんは、何時にだれかと会うのか、聞いています。
+      note: 「待ち合わせ」＝時間と場所を決めて、人と会うこと。
+      en: The fireworks start at half seven, don't they. What time are you meeting?
+    teach: { words: [待ち合わせ] }
+    next: c_time
+
+  # Both fine (not tracked): the time is fixed by LINE tonight (day230-haruto-line / day230-miwa-line).
+  c_time:
+    type: choice
+    text: 待ち合わせの時間は、まだ決めていない。
+    source: authored
+    hints:
+      ja: まだ決まっていないことを、佐藤さんに伝えましょう。どちらでも大丈夫です。
+      note: 「決める」＝どうするか、一つにする。
+      en: We haven't fixed a time to meet yet.
+    options:
+      - { text: まだ決まっていないんですけど、たぶん六時半ごろです。, en: "It's not fixed yet, but probably around half six.", next: sato_five }
+      - { text: 今夜、連絡することになっています。六時半ごろだと思います。, en: "We're settling it tonight. I think around half six.", next: sato_five }
+
+  sato_five:
+    type: line
+    speaker: sato
+    text: じゃあ、二十四日の五時に、うちにいらっしゃい。着付けに三十分、少し休んでも、ゆっくり間に合うわ。
+    source: authored
+    hints:
+      ja: 佐藤さんは、二十四日の五時に、佐藤さんの部屋に来てください、と言っています。それなら、時間は十分です。
+      note: 「いらっしゃい」＝「来なさい」のやさしい言い方。「間に合う」＝決まった時間に、おくれない。
+      en: Then come round to mine at five on the 24th. Thirty minutes to dress you, a little rest, and you'll still be in good time.
+    teach: { words: [着付け, 間に合う] }
+    next: c_thanks
+
+  # Options 1 and 2 fine; option 3 (offering money) is the slip → slip_reply → c_thanks_again.
+  c_thanks:
+    type: choice
+    text: 五時に、３０６。
+    source: authored
+    hints:
+      ja: 佐藤さんに、お礼を言いましょう。
+      note: 「３０６」＝佐藤さんの部屋の番号。
+      en: Five o'clock, room 306.
+    options:
+      - text: ありがとうございます。よろしくお願いします。
+        en: Thank you. I'd be grateful.
+        next: sato_bring
+      - text: 助かります。お言葉に甘えて、お願いします。
+        en: That'd be a real help. I'll take you up on it, then.
+        next: sato_bring
+      - text: ありがとうございます。じゃあ、着付け代を払います。おいくらですか。
+        en: Thank you. Then I'll pay you for the dressing. How much is it?
+        next: slip_reply
+        etiquette:
+          ja: 近所の人が親切で手伝ってくれる時に、すぐお金の話をすると、お店のサービスのように感じられてしまうことがあります。心からお礼を言って、お返しをしたい時は、あとで小さいお菓子などを持っていくことが多いです。
+          en: When a neighbour offers a favour out of kindness, offering money straight away can make it feel like a paid service. People usually thank them warmly, and if they want to return it, bring a small gift later.
+
+  slip_reply:
+    type: line
+    speaker: sato
+    text: やだ、お金なんて。お店じゃないんだから。お互い様でしょう。
+    source: authored
+    hints:
+      ja: 佐藤さんは、お金はいらない、と言っています。近所の人同士、助け合うのは当たり前です。
+      note: 「お互い様」＝同じように、助けたり、助けられたりする間柄だ。「やだ」＝「いやだ」のくだけた言い方。
+      en: Oh, don't be silly, money. I'm not a shop. We look out for each other, don't we.
+    teach: { words: [お互い様] }
+    next: c_thanks_again
+
+  c_thanks_again:
+    type: choice
+    text: 佐藤さんは、手をひらひら振って、笑っている。
+    source: authored
+    hints:
+      ja: 言い直しましょう。お金ではなく、お礼を言います。
+      note: 「ひらひら」＝うすいものが、軽くゆれる様子。
+      en: Sato-san waves her hand and laughs.
+    options:
+      - text: すみません。じゃあ、ありがたくお願いします。
+        en: Sorry. Then I'll gratefully accept.
+        next: sato_bring
+      - text: ありがとうございます。お礼に、今度、何かお菓子を持ってきますね。
+        en: Thank you. I'll bring you something sweet next time, as a thank-you.
+        next: sato_bring
+
+  sato_bring:
+    type: line
+    speaker: sato
+    text: 当日は、浴衣と帯と下駄。それから、汗をふくハンカチも、忘れずにね。
+    source: authored
+    hints:
+      ja: 二十四日には、浴衣、帯、下駄と、ハンカチを持ってきてください、と佐藤さんは言っています。
+      note: 「下駄」＝木で作った、日本の履物。「汗をふく」＝体の水を、布などで取る。「〜ずに」＝〜ないで。
+      en: On the day, bring the yukata, the obi and the geta. And don't forget a handkerchief for the sweat.
+    teach: { words: [下駄, 汗] }
+    next: sato_memory
+
+  sato_memory:
+    type: line
+    speaker: sato
+    text: 主人が元気なころは、二人で毎年、河川敷の花火に行ったのよ。……久しぶりに、人に浴衣を着せるわ。楽しみ。
+    source: authored
+    hints:
+      ja: 佐藤さんは、ご主人と、毎年、川の花火を見に行っていました。人に浴衣を着せるのは、ひさしぶりで、楽しみだそうです。
+      note: 「主人」＝自分の夫。「河川敷」＝川のそばの、広くて平らな所。「久しぶり」＝長い間なかったことが、またある。
+      en: When my husband was well, the two of us went to the fireworks on the riverbank every year. …It's been a long time since I dressed anyone in a yukata. I'm looking forward to it.
+    teach: { words: [主人, 河川敷, 久しぶり] }
+    next: c_bye
+
+  # Both fine (sato +1).
+  c_bye:
+    type: choice
+    text: 佐藤さんが、自分の部屋の鍵を出した。
+    source: authored
+    hints:
+      ja: 最後に、佐藤さんに一言、言いましょう。どちらでも大丈夫です。
+      note: 「鍵」＝ドアを開けたり、閉めたりする道具。
+      en: Sato-san takes out her key.
+    options:
+      - { text: 私も楽しみです。二十四日、よろしくお願いします。, en: "I'm looking forward to it too. See you on the 24th.", next: close, effects: { relationships: { sato: 1 } } }
+      - { text: 花火の写真、あとで見せますね。, en: "I'll show you photos of the fireworks afterwards.", next: close, effects: { relationships: { sato: 1 } } }
+
+  close:
+    type: line
+    text: 部屋に入って、手帳を開いた。七月二十四日の欄に、「五時　佐藤さん（３０６）　着付け」と書いた。
+    source: authored
+    hints:
+      ja: 手帳の七月二十四日に、佐藤さんの部屋で五時に着付け、と書きました。
+      note: 「手帳」＝予定などを書く、小さいノート。「欄」＝字を書く所。
+      en: Inside, I open my planner. In the box for 24 July I write, "Five o'clock, Sato-san (306), dressing."
+    teach: { words: [手帳] }
+    next: done
+
+  done:
+    type: end
