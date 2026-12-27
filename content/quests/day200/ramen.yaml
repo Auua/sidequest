@@ -1,0 +1,365 @@
+# Day 200, 夜 七時 at the ramen shop near the office (Thursday 17 June 2027; town building `ramen`, all profiles; story
+#   ruling 5; C T). The day after day199-fujii-blamed: at lunch the player asked 藤井さん to ramen as an apology (she
+#   said yes after a short pause); they meet in front of the shop at 七時 after the player's post office stop
+#   (day200-post). 鈴木さん is 試験勉強中 and went straight home (exam Sat 19 June 十時). Today the two of them spent all
+#   day (一日中) separating the demo data from the test data, as 高橋さん said. The ticket machine as day 135/145, the
+#   spring 辛味噌 gone and a 【夏限定】冷やし中華 950円 in its place. At the machine the player offers to pay (an
+#   apology); saying 「昨日のこと、もう気にしてないよね？」 is the slip (藤井さん: 少しは、気にしてます). Typed: the
+#   player's order (any dish × size/topping/side). 藤井さん: 醤油 again. At the counter she says she was a little sad to
+#   be suspected; 高橋さん's 「仕組みの問題」 helped. Her father in 仙台 (chosen): on Sundays when she was small he took her
+#   to the ramen shop by 仙台's station; he always had 醤油 and she had the same — that is why she always orders 醤油
+#   (canon 135/145); now 母 watches his salt, so once a month. She hasn't decided his 父の日 present yet and may look on
+#   Saturday (no plan with the player: in f-m the player shops with ハルト on day 202). She is all right now; fujii +1.
+# Canon before today: day 3/135/145 (the shop: 食券; 醤油 850, 味噌 900, つけ麺 950, 大盛り +100, 味玉 +120, チャーシュー
+#   +250, 餃子 350, ライス 150; 藤井さん always 醤油), day 182 (藤井さん's father taught her to cycle), day 175 (fireflies with
+#   her father in 仙台), day 199 (the blame).
+# Flow: open → f_meet → n_suzuki (試験勉強中: target) → machine (document) → c_pay (choice; etiquette: brushing it off
+#   → slip_pay → c_pay_again; male variants) → f_accept → order (typed) → f_order → n_day (一日中: target) → f_sad →
+#   c_listen (both fine) → f_better → n_bowls → f_dad (父との: target) → c_dad (both fine) → f_salt → f_gift (父への:
+#   target) → c_gift (both fine) → f_fine (fujii +1) → close → done.
+# Grammar: g-chuu-juu (bring-back target; all-profile nodes without variants): n_suzuki (試験勉強中), n_day (一日中).
+#   g-particle-no (review, as the plan allows): f_dad (父との思い出), f_gift (父へのプレゼント). Review: g-ukemi-direct
+#   and g-wake-ga-nai in f_sad (疑われた時／私がやったわけがない).
+# Speech: 藤井さん polite to her senior; the player plain to 藤井さん (male variants with 僕 where the player says 私).
+# Etiquette point (hedged): after you have hurt someone, telling them they surely don't mind any more can sound as if
+#   you are brushing it off; people usually say sorry again and let the other person say when it is over.
+# Reads: none. Flags set: none. Relationship fujii +1 (f_fine).
+id: day200-ramen
+title: 夜・醤油ラーメン
+review: unreviewed
+start: open
+readings:
+  七時: しちじ
+  十時: じゅうじ
+  木曜日: もくようび
+  土曜日: どようび
+  日曜日: にちようび
+  藤井: ふじい
+  鈴木: すずき
+  高橋: たかはし
+  仙台: せんだい
+  ラーメン屋: らーめんや
+  食券機: しょっけんき
+  券売機: けんばいき
+  大盛り: おおもり
+  味噌: みそ
+  醤油: しょうゆ
+  味玉: あじたま
+  つけ麺: つけめん
+  餃子: ぎょうざ
+  冷やし中華: ひやしちゅうか
+  試験勉強中: しけんべんきょうちゅう
+  一日中: いちにちじゅう
+  一回: いっかい
+  一人: ひとり
+  二人: ふたり
+  一口: ひとくち
+  塩分: えんぶん
+  思い出: おもいで
+senses:
+  冷やし中華: { gloss: "chilled ramen noodles with toppings (a summer dish)" }
+  試験勉強中: { gloss: "in the middle of studying for an exam" }
+nodes:
+  open:
+    type: line
+    text: 木曜日の夜、七時。郵便局から急いで、会社の近くのラーメン屋へ。昼休みに「昨日のお詫びに、今日ラーメン行かない？」と誘うと、藤井さんは少し考えてから、「はい」と言った。
+    source: authored
+    hints:
+      ja: 郵便局のあと、ラーメン屋に来ました。昼に、藤井さんをラーメンに誘いました。
+      note: 「お詫び」＝悪いことをして、謝る気持ちを表すこと。「誘う」＝「一緒に行かない？」と言う。
+      en: "Thursday evening, seven o'clock. I hurry from the post office to the ramen shop near work. At lunch I asked, \"Want to go for ramen tonight, to say sorry for yesterday?\" and Fujii-san thought for a moment before saying yes."
+    teach: { words: [お詫び, 誘う] }
+    next: f_meet
+
+  f_meet:
+    type: line
+    speaker: fujii
+    text: お疲れさまです。郵便局、間に合いましたか？ ……鈴木さんにも声をかけたんですけど、今日もまっすぐ帰るそうです。
+    source: authored
+    hints:
+      ja: 藤井さんは、郵便局のことを聞きました。鈴木さんは来ません。
+      note: 「間に合う」＝決まった時間に遅れない。「声をかける」＝話しかけて、誘う。「まっすぐ」＝どこにも寄らないで。
+      en: Good evening. Did you make it to the post office in time? ...I asked Suzuki-san too, but he says he's going straight home again today.
+    teach: { words: [間に合う] }
+    next: n_suzuki
+
+  n_suzuki:
+    type: line
+    text: 鈴木さんは、試験勉強中だ。土曜日の十時の試験まで、あと二日。昨日のことを、今朝も鈴木さんは、もう一度藤井さんに謝っていた。
+    source: authored
+    hints:
+      ja: 鈴木さんは、今、試験のための勉強をしています。試験は土曜日です。
+      note: 「〜中」＝今、〜をしているところ。「営業中」「会議中」と同じ読み方です。「試験勉強中」＝試験のために勉強している時。
+      en: Suzuki-san is in the middle of studying for his exam. Two more days until Saturday's ten o'clock exam. This morning he apologised to Fujii-san once more for yesterday.
+    teach: { words: [試験勉強中], grammar: [g-chuu-juu] }
+    next: machine
+
+  machine:
+    type: line
+    style: document
+    text: |-
+      【食券機】
+      ラーメン（醤油）　850円
+      味噌ラーメン　900円
+      つけ麺　950円
+      【夏限定】冷やし中華　950円
+      ［トッピング］大盛り　＋100円　味玉　＋120円　チャーシュー　＋250円
+      ［サイドメニュー］餃子（5個）　350円　ライス　150円
+    source: authored
+    hints:
+      ja: 券売機のメニューです。春の辛味噌ラーメンはなくなって、夏の冷やし中華が始まりました。
+      note: 「限定」＝その時だけ。「冷やし中華」＝冷たいめんに、野菜や卵をのせた、夏の料理。
+      en: "[Ticket machine] Ramen (soy sauce) ¥850 / Miso ramen ¥900 / Tsukemen ¥950 / [Summer special] Hiyashi chuka ¥950 / [Toppings] Large +¥100, Seasoned egg +¥120, Chashu +¥250 / [Sides] Gyoza (5) ¥350, Rice ¥150"
+    teach: { words: [冷やし中華] }
+    next: c_pay
+
+  # Options 1 and 2 fine; option 3 is the slip (brushing yesterday off) → slip_pay → c_pay_again. Male variants (僕).
+  c_pay:
+    type: choice
+    text: 藤井さんが、財布を出そうとしている。
+    source: authored
+    hints:
+      ja: 今日は、昨日のお詫びです。何と言いますか。
+      note: 「財布」＝お金を入れて持つもの。
+      en: Fujii-san is about to take out her purse.
+    options:
+      - { text: 今日は私が払うよ。昨日のお詫び。, en: "I'm paying today. To say sorry for yesterday.", next: f_accept }
+      - { text: 昨日は、本当にごめん。今日は、ごちそうさせて。, en: "I'm really sorry about yesterday. Let me treat you today.", next: f_accept }
+      - text: 昨日のこと、もう気にしてないよね？ よし、食べよう！
+        en: "You're not still bothered about yesterday, are you? Right, let's eat!"
+        next: slip_pay
+        etiquette:
+          ja: 相手を傷つけたあとで、「もう気にしてないよね？」と言うと、話を終わらせたいように聞こえることがあります。ふつうは、もう一度謝って、終わりかどうかは、相手が決めます。
+          en: After you have hurt someone, "you're not still bothered, are you?" can sound as if you want to close the subject. People usually apologise again and let the other person say when it is over.
+    variants:
+      - when: { player: male }
+        options:
+          - { text: 今日は僕が払うよ。昨日のお詫び。, en: "I'm paying today. To say sorry for yesterday.", next: f_accept }
+          - { text: 昨日は、本当にごめん。今日は、ごちそうさせて。, en: "I'm really sorry about yesterday. Let me treat you today.", next: f_accept }
+          - text: 昨日のこと、もう気にしてないよね？ よし、食べよう！
+            en: "You're not still bothered about yesterday, are you? Right, let's eat!"
+            next: slip_pay
+            etiquette:
+              ja: 相手を傷つけたあとで、「もう気にしてないよね？」と言うと、話を終わらせたいように聞こえることがあります。ふつうは、もう一度謝って、終わりかどうかは、相手が決めます。
+              en: After you have hurt someone, "you're not still bothered, are you?" can sound as if you want to close the subject. People usually apologise again and let the other person say when it is over.
+
+  slip_pay:
+    type: line
+    speaker: fujii
+    text: ……少しは、気にしてます。
+    source: authored
+    hints:
+      ja: 藤井さんは、まだ昨日のことを気にしています。
+      note: 「気にする」＝心配したり、いやだと思ったりして、忘れられない。
+      en: ...I am still a little bothered.
+    next: c_pay_again
+
+  c_pay_again:
+    type: choice
+    text: 藤井さんは、食券機のボタンを見たまま、こちらを見ない。
+    source: authored
+    hints:
+      ja: 言い直しましょう。もう一度、ちゃんと謝ります。
+      note: 「〜たまま」＝その様子が、変わらないで続く。
+      en: Fujii-san keeps her eyes on the machine's buttons and doesn't look at me.
+    options:
+      - { text: ごめん、そうだよね。昨日は本当にごめん。今日は、私に払わせて。, en: "Sorry, of course you are. I'm really sorry about yesterday. Let me pay today.", next: f_accept }
+      - { text: ごめん。軽く言いすぎた。今日は、ごちそうさせて。, en: "Sorry. I said that too lightly. Let me treat you today.", next: f_accept }
+    variants:
+      - when: { player: male }
+        options:
+          - { text: ごめん、そうだよね。昨日は本当にごめん。今日は、僕に払わせて。, en: "Sorry, of course you are. I'm really sorry about yesterday. Let me pay today.", next: f_accept }
+          - { text: ごめん。軽く言いすぎた。今日は、ごちそうさせて。, en: "Sorry. I said that too lightly. Let me treat you today.", next: f_accept }
+
+  f_accept:
+    type: line
+    speaker: fujii
+    text: ……じゃあ、今日だけ、ごちそうになります。ありがとうございます。
+    source: authored
+    hints:
+      ja: 藤井さんは、払ってもらうことにしました。
+      note: 「ごちそうになる」＝ほかの人に、食べ物や飲み物のお金を払ってもらう。
+      en: ...Then just for today, I'll let you treat me. Thank you.
+    teach: { words: [ごちそう] }
+    next: order
+
+  # Any dish × size/topping/side on the machine (grids; side-first orders too); all go on (not tracked). 同じの is not
+  #   accepted: 藤井さん has not said hers yet. 塩／辛味噌 (not on the machine) are rejected.
+  order:
+    type: input
+    speaker: fujii
+    text: '{player}さんは、何にしますか？'
+    source: authored
+    hints:
+      ja: 券売機のメニューから、一つ選んで言いましょう。たとえば「味噌ラーメンにする」。
+      note: 「〜にする」＝〜に決める。友だちや後輩には「〜にする」「〜にしようかな」と言えます。
+      en: What are you having?
+    accept:
+      - prefix: ['', 私は, 僕は, 俺は, 私も, 僕も, 俺も]
+        core: [醤油ラーメン, 醤油ラーメンにする, 醤油ラーメンにします, 醤油ラーメンにしようかな, 醤油ラーメンにしよう, 醤油ラーメンがいい, 醤油ラーメンがいいです, 醤油ラーメンかな, 醤油ラーメンで, 醤油ラーメンです, 醤油ラーメンの大盛り, 醤油ラーメンの大盛りにする, 醤油ラーメンの大盛りにします, 醤油ラーメンの大盛りにしようかな, 醤油ラーメンの大盛りにしよう, 醤油ラーメンの大盛りがいい, 醤油ラーメンの大盛りがいいです, 醤油ラーメンの大盛りかな, 醤油ラーメンの大盛りで, 醤油ラーメンの大盛りです, 醤油ラーメン大盛り, 醤油ラーメン大盛りにする, 醤油ラーメン大盛りにします, 醤油ラーメン大盛りにしようかな, 醤油ラーメン大盛りにしよう, 醤油ラーメン大盛りがいい, 醤油ラーメン大盛りがいいです, 醤油ラーメン大盛りかな, 醤油ラーメン大盛りで, 醤油ラーメン大盛りです, 醤油ラーメンに味玉, 醤油ラーメンに味玉にする, 醤油ラーメンに味玉にします, 醤油ラーメンに味玉にしようかな, 醤油ラーメンに味玉にしよう, 醤油ラーメンに味玉がいい, 醤油ラーメンに味玉がいいです, 醤油ラーメンに味玉かな, 醤油ラーメンに味玉で, 醤油ラーメンに味玉です, 醤油ラーメンにチャーシュー, 醤油ラーメンにチャーシューにする, 醤油ラーメンにチャーシューにします, 醤油ラーメンにチャーシューにしようかな, 醤油ラーメンにチャーシューにしよう, 醤油ラーメンにチャーシューがいい, 醤油ラーメンにチャーシューがいいです, 醤油ラーメンにチャーシューかな, 醤油ラーメンにチャーシューで, 醤油ラーメンにチャーシューです, 醤油ラーメンと餃子, 醤油ラーメンと餃子にする, 醤油ラーメンと餃子にします, 醤油ラーメンと餃子にしようかな, 醤油ラーメンと餃子にしよう, 醤油ラーメンと餃子がいい, 醤油ラーメンと餃子がいいです, 醤油ラーメンと餃子かな, 醤油ラーメンと餃子で, 醤油ラーメンと餃子です, 醤油ラーメンとライス, 醤油ラーメンとライスにする, 醤油ラーメンとライスにします, 醤油ラーメンとライスにしようかな, 醤油ラーメンとライスにしよう, 醤油ラーメンとライスがいい, 醤油ラーメンとライスがいいです, 醤油ラーメンとライスかな, 醤油ラーメンとライスで, 醤油ラーメンとライスです, 醤油ラーメンの大盛りと餃子, 醤油ラーメンの大盛りと餃子にする, 醤油ラーメンの大盛りと餃子にします, 醤油ラーメンの大盛りと餃子にしようかな, 醤油ラーメンの大盛りと餃子にしよう, 醤油ラーメンの大盛りと餃子がいい, 醤油ラーメンの大盛りと餃子がいいです, 醤油ラーメンの大盛りと餃子かな, 醤油ラーメンの大盛りと餃子で, 醤油ラーメンの大盛りと餃子です, 醤油ラーメンに味玉と餃子, 醤油ラーメンに味玉と餃子にする, 醤油ラーメンに味玉と餃子にします, 醤油ラーメンに味玉と餃子にしようかな, 醤油ラーメンに味玉と餃子にしよう, 醤油ラーメンに味玉と餃子がいい, 醤油ラーメンに味玉と餃子がいいです, 醤油ラーメンに味玉と餃子かな, 醤油ラーメンに味玉と餃子で, 醤油ラーメンに味玉と餃子です, 醤油ラーメンと餃子とライス, 醤油ラーメンと餃子とライスにする, 醤油ラーメンと餃子とライスにします, 醤油ラーメンと餃子とライスにしようかな, 醤油ラーメンと餃子とライスにしよう, 醤油ラーメンと餃子とライスがいい, 醤油ラーメンと餃子とライスがいいです, 醤油ラーメンと餃子とライスかな, 醤油ラーメンと餃子とライスで, 醤油ラーメンと餃子とライスです, 大盛りの醤油ラーメン, 大盛りの醤油ラーメンにする, 大盛りの醤油ラーメンにします, 大盛りの醤油ラーメンにしようかな, 大盛りの醤油ラーメンにしよう, 大盛りの醤油ラーメンがいい, 大盛りの醤油ラーメンがいいです, 大盛りの醤油ラーメンかな, 大盛りの醤油ラーメンで, 大盛りの醤油ラーメンです, 醤油ラーメン、大盛りで, 醤油, 醤油にする, 醤油にします, 醤油にしようかな, 醤油にしよう, 醤油がいい, 醤油がいいです, 醤油かな, 醤油で, 醤油です, 醤油の大盛り, 醤油の大盛りにする, 醤油の大盛りにします, 醤油の大盛りにしようかな, 醤油の大盛りにしよう, 醤油の大盛りがいい, 醤油の大盛りがいいです, 醤油の大盛りかな, 醤油の大盛りで, 醤油の大盛りです, 醤油大盛り, 醤油大盛りにする, 醤油大盛りにします, 醤油大盛りにしようかな, 醤油大盛りにしよう, 醤油大盛りがいい, 醤油大盛りがいいです, 醤油大盛りかな, 醤油大盛りで, 醤油大盛りです, 醤油に味玉, 醤油に味玉にする, 醤油に味玉にします, 醤油に味玉にしようかな, 醤油に味玉にしよう, 醤油に味玉がいい, 醤油に味玉がいいです, 醤油に味玉かな, 醤油に味玉で, 醤油に味玉です, 醤油にチャーシュー, 醤油にチャーシューにする, 醤油にチャーシューにします, 醤油にチャーシューにしようかな, 醤油にチャーシューにしよう, 醤油にチャーシューがいい, 醤油にチャーシューがいいです, 醤油にチャーシューかな, 醤油にチャーシューで, 醤油にチャーシューです, 醤油と餃子, 醤油と餃子にする, 醤油と餃子にします, 醤油と餃子にしようかな, 醤油と餃子にしよう, 醤油と餃子がいい, 醤油と餃子がいいです, 醤油と餃子かな, 醤油と餃子で, 醤油と餃子です, 醤油とライス, 醤油とライスにする, 醤油とライスにします, 醤油とライスにしようかな, 醤油とライスにしよう, 醤油とライスがいい, 醤油とライスがいいです, 醤油とライスかな, 醤油とライスで, 醤油とライスです, 醤油の大盛りと餃子, 醤油の大盛りと餃子にする, 醤油の大盛りと餃子にします, 醤油の大盛りと餃子にしようかな, 醤油の大盛りと餃子にしよう, 醤油の大盛りと餃子がいい, 醤油の大盛りと餃子がいいです, 醤油の大盛りと餃子かな, 醤油の大盛りと餃子で, 醤油の大盛りと餃子です, 醤油に味玉と餃子, 醤油に味玉と餃子にする, 醤油に味玉と餃子にします, 醤油に味玉と餃子にしようかな, 醤油に味玉と餃子にしよう, 醤油に味玉と餃子がいい, 醤油に味玉と餃子がいいです, 醤油に味玉と餃子かな, 醤油に味玉と餃子で, 醤油に味玉と餃子です, 醤油と餃子とライス, 醤油と餃子とライスにする, 醤油と餃子とライスにします, 醤油と餃子とライスにしようかな, 醤油と餃子とライスにしよう, 醤油と餃子とライスがいい, 醤油と餃子とライスがいいです, 醤油と餃子とライスかな, 醤油と餃子とライスで, 醤油と餃子とライスです, 大盛りの醤油, 大盛りの醤油にする, 大盛りの醤油にします, 大盛りの醤油にしようかな, 大盛りの醤油にしよう, 大盛りの醤油がいい, 大盛りの醤油がいいです, 大盛りの醤油かな, 大盛りの醤油で, 大盛りの醤油です, 醤油、大盛りで, ラーメン, ラーメンにする, ラーメンにします, ラーメンにしようかな, ラーメンにしよう, ラーメンがいい, ラーメンがいいです, ラーメンかな, ラーメンで, ラーメンです, ラーメンの大盛り, ラーメンの大盛りにする, ラーメンの大盛りにします, ラーメンの大盛りにしようかな, ラーメンの大盛りにしよう, ラーメンの大盛りがいい, ラーメンの大盛りがいいです, ラーメンの大盛りかな, ラーメンの大盛りで, ラーメンの大盛りです, ラーメン大盛り, ラーメン大盛りにする, ラーメン大盛りにします, ラーメン大盛りにしようかな, ラーメン大盛りにしよう, ラーメン大盛りがいい, ラーメン大盛りがいいです, ラーメン大盛りかな, ラーメン大盛りで, ラーメン大盛りです, ラーメンに味玉, ラーメンに味玉にする, ラーメンに味玉にします, ラーメンに味玉にしようかな, ラーメンに味玉にしよう, ラーメンに味玉がいい, ラーメンに味玉がいいです, ラーメンに味玉かな, ラーメンに味玉で, ラーメンに味玉です, ラーメンにチャーシュー, ラーメンにチャーシューにする, ラーメンにチャーシューにします, ラーメンにチャーシューにしようかな, ラーメンにチャーシューにしよう, ラーメンにチャーシューがいい, ラーメンにチャーシューがいいです, ラーメンにチャーシューかな, ラーメンにチャーシューで, ラーメンにチャーシューです, ラーメンと餃子, ラーメンと餃子にする, ラーメンと餃子にします, ラーメンと餃子にしようかな, ラーメンと餃子にしよう, ラーメンと餃子がいい, ラーメンと餃子がいいです, ラーメンと餃子かな, ラーメンと餃子で, ラーメンと餃子です, ラーメンとライス, ラーメンとライスにする, ラーメンとライスにします, ラーメンとライスにしようかな, ラーメンとライスにしよう, ラーメンとライスがいい, ラーメンとライスがいいです, ラーメンとライスかな, ラーメンとライスで, ラーメンとライスです, ラーメンの大盛りと餃子, ラーメンの大盛りと餃子にする, ラーメンの大盛りと餃子にします, ラーメンの大盛りと餃子にしようかな, ラーメンの大盛りと餃子にしよう, ラーメンの大盛りと餃子がいい, ラーメンの大盛りと餃子がいいです, ラーメンの大盛りと餃子かな, ラーメンの大盛りと餃子で, ラーメンの大盛りと餃子です, ラーメンに味玉と餃子, ラーメンに味玉と餃子にする, ラーメンに味玉と餃子にします, ラーメンに味玉と餃子にしようかな, ラーメンに味玉と餃子にしよう, ラーメンに味玉と餃子がいい, ラーメンに味玉と餃子がいいです, ラーメンに味玉と餃子かな, ラーメンに味玉と餃子で, ラーメンに味玉と餃子です, ラーメンと餃子とライス, ラーメンと餃子とライスにする, ラーメンと餃子とライスにします, ラーメンと餃子とライスにしようかな, ラーメンと餃子とライスにしよう, ラーメンと餃子とライスがいい, ラーメンと餃子とライスがいいです, ラーメンと餃子とライスかな, ラーメンと餃子とライスで, ラーメンと餃子とライスです, 大盛りのラーメン, 大盛りのラーメンにする, 大盛りのラーメンにします, 大盛りのラーメンにしようかな, 大盛りのラーメンにしよう, 大盛りのラーメンがいい, 大盛りのラーメンがいいです, 大盛りのラーメンかな, 大盛りのラーメンで, 大盛りのラーメンです, ラーメン、大盛りで, 味噌ラーメン, 味噌ラーメンにする, 味噌ラーメンにします, 味噌ラーメンにしようかな, 味噌ラーメンにしよう, 味噌ラーメンがいい, 味噌ラーメンがいいです, 味噌ラーメンかな, 味噌ラーメンで, 味噌ラーメンです, 味噌ラーメンの大盛り, 味噌ラーメンの大盛りにする, 味噌ラーメンの大盛りにします, 味噌ラーメンの大盛りにしようかな, 味噌ラーメンの大盛りにしよう, 味噌ラーメンの大盛りがいい, 味噌ラーメンの大盛りがいいです, 味噌ラーメンの大盛りかな, 味噌ラーメンの大盛りで, 味噌ラーメンの大盛りです, 味噌ラーメン大盛り, 味噌ラーメン大盛りにする, 味噌ラーメン大盛りにします, 味噌ラーメン大盛りにしようかな, 味噌ラーメン大盛りにしよう, 味噌ラーメン大盛りがいい, 味噌ラーメン大盛りがいいです, 味噌ラーメン大盛りかな, 味噌ラーメン大盛りで, 味噌ラーメン大盛りです, 味噌ラーメンに味玉, 味噌ラーメンに味玉にする, 味噌ラーメンに味玉にします, 味噌ラーメンに味玉にしようかな, 味噌ラーメンに味玉にしよう, 味噌ラーメンに味玉がいい, 味噌ラーメンに味玉がいいです, 味噌ラーメンに味玉かな, 味噌ラーメンに味玉で, 味噌ラーメンに味玉です, 味噌ラーメンにチャーシュー, 味噌ラーメンにチャーシューにする, 味噌ラーメンにチャーシューにします, 味噌ラーメンにチャーシューにしようかな, 味噌ラーメンにチャーシューにしよう, 味噌ラーメンにチャーシューがいい, 味噌ラーメンにチャーシューがいいです, 味噌ラーメンにチャーシューかな, 味噌ラーメンにチャーシューで, 味噌ラーメンにチャーシューです, 味噌ラーメンと餃子, 味噌ラーメンと餃子にする, 味噌ラーメンと餃子にします, 味噌ラーメンと餃子にしようかな, 味噌ラーメンと餃子にしよう, 味噌ラーメンと餃子がいい, 味噌ラーメンと餃子がいいです, 味噌ラーメンと餃子かな, 味噌ラーメンと餃子で, 味噌ラーメンと餃子です, 味噌ラーメンとライス, 味噌ラーメンとライスにする, 味噌ラーメンとライスにします, 味噌ラーメンとライスにしようかな, 味噌ラーメンとライスにしよう, 味噌ラーメンとライスがいい, 味噌ラーメンとライスがいいです, 味噌ラーメンとライスかな, 味噌ラーメンとライスで, 味噌ラーメンとライスです, 味噌ラーメンの大盛りと餃子, 味噌ラーメンの大盛りと餃子にする, 味噌ラーメンの大盛りと餃子にします, 味噌ラーメンの大盛りと餃子にしようかな, 味噌ラーメンの大盛りと餃子にしよう, 味噌ラーメンの大盛りと餃子がいい, 味噌ラーメンの大盛りと餃子がいいです, 味噌ラーメンの大盛りと餃子かな, 味噌ラーメンの大盛りと餃子で, 味噌ラーメンの大盛りと餃子です, 味噌ラーメンに味玉と餃子, 味噌ラーメンに味玉と餃子にする, 味噌ラーメンに味玉と餃子にします, 味噌ラーメンに味玉と餃子にしようかな, 味噌ラーメンに味玉と餃子にしよう, 味噌ラーメンに味玉と餃子がいい, 味噌ラーメンに味玉と餃子がいいです, 味噌ラーメンに味玉と餃子かな, 味噌ラーメンに味玉と餃子で, 味噌ラーメンに味玉と餃子です, 味噌ラーメンと餃子とライス, 味噌ラーメンと餃子とライスにする, 味噌ラーメンと餃子とライスにします, 味噌ラーメンと餃子とライスにしようかな, 味噌ラーメンと餃子とライスにしよう, 味噌ラーメンと餃子とライスがいい, 味噌ラーメンと餃子とライスがいいです, 味噌ラーメンと餃子とライスかな, 味噌ラーメンと餃子とライスで, 味噌ラーメンと餃子とライスです, 大盛りの味噌ラーメン, 大盛りの味噌ラーメンにする, 大盛りの味噌ラーメンにします, 大盛りの味噌ラーメンにしようかな, 大盛りの味噌ラーメンにしよう, 大盛りの味噌ラーメンがいい, 大盛りの味噌ラーメンがいいです, 大盛りの味噌ラーメンかな, 大盛りの味噌ラーメンで, 大盛りの味噌ラーメンです, 味噌ラーメン、大盛りで, 味噌, 味噌にする, 味噌にします, 味噌にしようかな, 味噌にしよう, 味噌がいい, 味噌がいいです, 味噌かな, 味噌で, 味噌です, 味噌の大盛り, 味噌の大盛りにする, 味噌の大盛りにします, 味噌の大盛りにしようかな, 味噌の大盛りにしよう, 味噌の大盛りがいい, 味噌の大盛りがいいです, 味噌の大盛りかな, 味噌の大盛りで, 味噌の大盛りです, 味噌大盛り, 味噌大盛りにする, 味噌大盛りにします, 味噌大盛りにしようかな, 味噌大盛りにしよう, 味噌大盛りがいい, 味噌大盛りがいいです, 味噌大盛りかな, 味噌大盛りで, 味噌大盛りです, 味噌に味玉, 味噌に味玉にする, 味噌に味玉にします, 味噌に味玉にしようかな, 味噌に味玉にしよう, 味噌に味玉がいい, 味噌に味玉がいいです, 味噌に味玉かな, 味噌に味玉で, 味噌に味玉です, 味噌にチャーシュー, 味噌にチャーシューにする, 味噌にチャーシューにします, 味噌にチャーシューにしようかな, 味噌にチャーシューにしよう, 味噌にチャーシューがいい, 味噌にチャーシューがいいです, 味噌にチャーシューかな, 味噌にチャーシューで, 味噌にチャーシューです, 味噌と餃子, 味噌と餃子にする, 味噌と餃子にします, 味噌と餃子にしようかな, 味噌と餃子にしよう, 味噌と餃子がいい, 味噌と餃子がいいです, 味噌と餃子かな, 味噌と餃子で, 味噌と餃子です, 味噌とライス, 味噌とライスにする, 味噌とライスにします, 味噌とライスにしようかな, 味噌とライスにしよう, 味噌とライスがいい, 味噌とライスがいいです, 味噌とライスかな, 味噌とライスで, 味噌とライスです, 味噌の大盛りと餃子, 味噌の大盛りと餃子にする, 味噌の大盛りと餃子にします, 味噌の大盛りと餃子にしようかな, 味噌の大盛りと餃子にしよう, 味噌の大盛りと餃子がいい, 味噌の大盛りと餃子がいいです, 味噌の大盛りと餃子かな, 味噌の大盛りと餃子で, 味噌の大盛りと餃子です, 味噌に味玉と餃子, 味噌に味玉と餃子にする, 味噌に味玉と餃子にします, 味噌に味玉と餃子にしようかな, 味噌に味玉と餃子にしよう, 味噌に味玉と餃子がいい, 味噌に味玉と餃子がいいです, 味噌に味玉と餃子かな, 味噌に味玉と餃子で, 味噌に味玉と餃子です, 味噌と餃子とライス, 味噌と餃子とライスにする, 味噌と餃子とライスにします, 味噌と餃子とライスにしようかな, 味噌と餃子とライスにしよう, 味噌と餃子とライスがいい, 味噌と餃子とライスがいいです, 味噌と餃子とライスかな, 味噌と餃子とライスで, 味噌と餃子とライスです, 大盛りの味噌, 大盛りの味噌にする, 大盛りの味噌にします, 大盛りの味噌にしようかな, 大盛りの味噌にしよう, 大盛りの味噌がいい, 大盛りの味噌がいいです, 大盛りの味噌かな, 大盛りの味噌で, 大盛りの味噌です, 味噌、大盛りで, つけ麺, つけ麺にする, つけ麺にします, つけ麺にしようかな, つけ麺にしよう, つけ麺がいい, つけ麺がいいです, つけ麺かな, つけ麺で, つけ麺です, つけ麺の大盛り, つけ麺の大盛りにする, つけ麺の大盛りにします, つけ麺の大盛りにしようかな, つけ麺の大盛りにしよう, つけ麺の大盛りがいい, つけ麺の大盛りがいいです, つけ麺の大盛りかな, つけ麺の大盛りで, つけ麺の大盛りです, つけ麺大盛り, つけ麺大盛りにする, つけ麺大盛りにします, つけ麺大盛りにしようかな, つけ麺大盛りにしよう, つけ麺大盛りがいい, つけ麺大盛りがいいです, つけ麺大盛りかな, つけ麺大盛りで, つけ麺大盛りです, つけ麺に味玉, つけ麺に味玉にする, つけ麺に味玉にします, つけ麺に味玉にしようかな, つけ麺に味玉にしよう, つけ麺に味玉がいい, つけ麺に味玉がいいです, つけ麺に味玉かな, つけ麺に味玉で, つけ麺に味玉です, つけ麺にチャーシュー, つけ麺にチャーシューにする, つけ麺にチャーシューにします, つけ麺にチャーシューにしようかな, つけ麺にチャーシューにしよう, つけ麺にチャーシューがいい, つけ麺にチャーシューがいいです, つけ麺にチャーシューかな, つけ麺にチャーシューで, つけ麺にチャーシューです, つけ麺と餃子, つけ麺と餃子にする, つけ麺と餃子にします, つけ麺と餃子にしようかな, つけ麺と餃子にしよう, つけ麺と餃子がいい, つけ麺と餃子がいいです, つけ麺と餃子かな, つけ麺と餃子で, つけ麺と餃子です, つけ麺とライス, つけ麺とライスにする, つけ麺とライスにします, つけ麺とライスにしようかな, つけ麺とライスにしよう, つけ麺とライスがいい, つけ麺とライスがいいです, つけ麺とライスかな, つけ麺とライスで, つけ麺とライスです, つけ麺の大盛りと餃子, つけ麺の大盛りと餃子にする, つけ麺の大盛りと餃子にします, つけ麺の大盛りと餃子にしようかな, つけ麺の大盛りと餃子にしよう, つけ麺の大盛りと餃子がいい, つけ麺の大盛りと餃子がいいです, つけ麺の大盛りと餃子かな, つけ麺の大盛りと餃子で, つけ麺の大盛りと餃子です, つけ麺に味玉と餃子, つけ麺に味玉と餃子にする, つけ麺に味玉と餃子にします, つけ麺に味玉と餃子にしようかな, つけ麺に味玉と餃子にしよう, つけ麺に味玉と餃子がいい, つけ麺に味玉と餃子がいいです, つけ麺に味玉と餃子かな, つけ麺に味玉と餃子で, つけ麺に味玉と餃子です, つけ麺と餃子とライス, つけ麺と餃子とライスにする, つけ麺と餃子とライスにします, つけ麺と餃子とライスにしようかな, つけ麺と餃子とライスにしよう, つけ麺と餃子とライスがいい, つけ麺と餃子とライスがいいです, つけ麺と餃子とライスかな, つけ麺と餃子とライスで, つけ麺と餃子とライスです, 大盛りのつけ麺, 大盛りのつけ麺にする, 大盛りのつけ麺にします, 大盛りのつけ麺にしようかな, 大盛りのつけ麺にしよう, 大盛りのつけ麺がいい, 大盛りのつけ麺がいいです, 大盛りのつけ麺かな, 大盛りのつけ麺で, 大盛りのつけ麺です, つけ麺、大盛りで, 冷やし中華, 冷やし中華にする, 冷やし中華にします, 冷やし中華にしようかな, 冷やし中華にしよう, 冷やし中華がいい, 冷やし中華がいいです, 冷やし中華かな, 冷やし中華で, 冷やし中華です, 冷やし中華の大盛り, 冷やし中華の大盛りにする, 冷やし中華の大盛りにします, 冷やし中華の大盛りにしようかな, 冷やし中華の大盛りにしよう, 冷やし中華の大盛りがいい, 冷やし中華の大盛りがいいです, 冷やし中華の大盛りかな, 冷やし中華の大盛りで, 冷やし中華の大盛りです, 冷やし中華大盛り, 冷やし中華大盛りにする, 冷やし中華大盛りにします, 冷やし中華大盛りにしようかな, 冷やし中華大盛りにしよう, 冷やし中華大盛りがいい, 冷やし中華大盛りがいいです, 冷やし中華大盛りかな, 冷やし中華大盛りで, 冷やし中華大盛りです, 冷やし中華に味玉, 冷やし中華に味玉にする, 冷やし中華に味玉にします, 冷やし中華に味玉にしようかな, 冷やし中華に味玉にしよう, 冷やし中華に味玉がいい, 冷やし中華に味玉がいいです, 冷やし中華に味玉かな, 冷やし中華に味玉で, 冷やし中華に味玉です, 冷やし中華にチャーシュー, 冷やし中華にチャーシューにする, 冷やし中華にチャーシューにします, 冷やし中華にチャーシューにしようかな, 冷やし中華にチャーシューにしよう, 冷やし中華にチャーシューがいい, 冷やし中華にチャーシューがいいです, 冷やし中華にチャーシューかな, 冷やし中華にチャーシューで, 冷やし中華にチャーシューです, 冷やし中華と餃子, 冷やし中華と餃子にする, 冷やし中華と餃子にします, 冷やし中華と餃子にしようかな, 冷やし中華と餃子にしよう, 冷やし中華と餃子がいい, 冷やし中華と餃子がいいです, 冷やし中華と餃子かな, 冷やし中華と餃子で, 冷やし中華と餃子です, 冷やし中華とライス, 冷やし中華とライスにする, 冷やし中華とライスにします, 冷やし中華とライスにしようかな, 冷やし中華とライスにしよう, 冷やし中華とライスがいい, 冷やし中華とライスがいいです, 冷やし中華とライスかな, 冷やし中華とライスで, 冷やし中華とライスです, 冷やし中華の大盛りと餃子, 冷やし中華の大盛りと餃子にする, 冷やし中華の大盛りと餃子にします, 冷やし中華の大盛りと餃子にしようかな, 冷やし中華の大盛りと餃子にしよう, 冷やし中華の大盛りと餃子がいい, 冷やし中華の大盛りと餃子がいいです, 冷やし中華の大盛りと餃子かな, 冷やし中華の大盛りと餃子で, 冷やし中華の大盛りと餃子です, 冷やし中華に味玉と餃子, 冷やし中華に味玉と餃子にする, 冷やし中華に味玉と餃子にします, 冷やし中華に味玉と餃子にしようかな, 冷やし中華に味玉と餃子にしよう, 冷やし中華に味玉と餃子がいい, 冷やし中華に味玉と餃子がいいです, 冷やし中華に味玉と餃子かな, 冷やし中華に味玉と餃子で, 冷やし中華に味玉と餃子です, 冷やし中華と餃子とライス, 冷やし中華と餃子とライスにする, 冷やし中華と餃子とライスにします, 冷やし中華と餃子とライスにしようかな, 冷やし中華と餃子とライスにしよう, 冷やし中華と餃子とライスがいい, 冷やし中華と餃子とライスがいいです, 冷やし中華と餃子とライスかな, 冷やし中華と餃子とライスで, 冷やし中華と餃子とライスです, 大盛りの冷やし中華, 大盛りの冷やし中華にする, 大盛りの冷やし中華にします, 大盛りの冷やし中華にしようかな, 大盛りの冷やし中華にしよう, 大盛りの冷やし中華がいい, 大盛りの冷やし中華がいいです, 大盛りの冷やし中華かな, 大盛りの冷やし中華で, 大盛りの冷やし中華です, 冷やし中華、大盛りで]
+      - prefix: ['', 私は, 僕は, 俺は]
+        core: [餃子と醤油ラーメン, ライスと醤油ラーメン, 餃子と醤油ラーメンにする, ライスと醤油ラーメンにする, 餃子と醤油ラーメンにしようかな, ライスと醤油ラーメンにしようかな, 餃子と醤油ラーメンで, ライスと醤油ラーメンで, 餃子と醤油, ライスと醤油, 餃子と醤油にする, ライスと醤油にする, 餃子と醤油にしようかな, ライスと醤油にしようかな, 餃子と醤油で, ライスと醤油で, 餃子とラーメン, ライスとラーメン, 餃子とラーメンにする, ライスとラーメンにする, 餃子とラーメンにしようかな, ライスとラーメンにしようかな, 餃子とラーメンで, ライスとラーメンで, 餃子と味噌ラーメン, ライスと味噌ラーメン, 餃子と味噌ラーメンにする, ライスと味噌ラーメンにする, 餃子と味噌ラーメンにしようかな, ライスと味噌ラーメンにしようかな, 餃子と味噌ラーメンで, ライスと味噌ラーメンで, 餃子と味噌, ライスと味噌, 餃子と味噌にする, ライスと味噌にする, 餃子と味噌にしようかな, ライスと味噌にしようかな, 餃子と味噌で, ライスと味噌で, 餃子とつけ麺, ライスとつけ麺, 餃子とつけ麺にする, ライスとつけ麺にする, 餃子とつけ麺にしようかな, ライスとつけ麺にしようかな, 餃子とつけ麺で, ライスとつけ麺で, 餃子と冷やし中華, ライスと冷やし中華, 餃子と冷やし中華にする, ライスと冷やし中華にする, 餃子と冷やし中華にしようかな, ライスと冷やし中華にしようかな, 餃子と冷やし中華で, ライスと冷やし中華で]
+    next: f_order
+
+  f_order:
+    type: line
+    speaker: fujii
+    text: 私は、やっぱり醤油です。ここに来ると、どうしても醤油になっちゃうんです。
+    source: authored
+    hints:
+      ja: 藤井さんは、いつも醤油ラーメンを食べます。
+      note: 「やっぱり」＝いつもと同じで。「どうしても」＝ほかのにしようと思っても、できない。
+      en: I'll have soy sauce, as usual. Whenever I come here, it always ends up being soy sauce.
+    next: n_day
+
+  n_day:
+    type: line
+    text: カウンターに並んで座った。今日は一日中、藤井さんと二人で、井上さんに見せるデータと、テストのデータを分けていた。高橋さんの言ったとおりに。
+    source: authored
+    hints:
+      ja: 今日は朝から夜まで、二つのデータを、別々にする仕事をしました。
+      note: 「一日中」＝朝から夜まで、ずっと。ここでは「中」を「じゅう」と読みます。「並ぶ」＝横に一緒にいる。
+      en: We sit side by side at the counter. All day today the two of us were separating the data we show Inoue-san from the test data, just as Takahashi-san said.
+    teach: { words: [並ぶ], grammar: [g-chuu-juu] }
+    next: f_sad
+
+  f_sad:
+    type: line
+    speaker: fujii
+    text: 昨日、みんなに疑われた時……本当は、ちょっと悲しかったです。私がやったわけがないって思ったけど、うまく言えなくて。
+    source: authored
+    hints:
+      ja: 昨日、みんなが藤井さんを疑いました。藤井さんは悲しかったです。でも、うまく言えませんでした。
+      note: 「疑われる」＝「疑う」の受け身。「〜わけがない」＝絶対に〜ない。
+      en: Yesterday, when everyone suspected me... to be honest, it made me a bit sad. I thought there was no way I'd done it, but I couldn't put it well.
+    teach: { words: [悲しい], grammar: [g-ukemi-direct, g-wake-ga-nai] }
+    next: c_listen
+
+  # Both fine (not tracked).
+  c_listen:
+    type: choice
+    text: 藤井さんは、水のコップを両手で持っている。
+    source: authored
+    hints:
+      ja: 藤井さんの気持ちを聞いて、答えましょう。
+      note: 「両手」＝右の手と左の手。
+      en: Fujii-san is holding her glass of water in both hands.
+    options:
+      - { text: うん。あの空気の中じゃ、言いにくかったよね。ごめんね。, en: "Yeah. It was hard to say anything in that atmosphere. Sorry.", next: f_better }
+      - { text: ちゃんと言えてたよ。小さい声だったけど、ちゃんと聞こえた。, en: "You did say it. Your voice was quiet, but I heard you.", next: f_better }
+
+  f_better:
+    type: line
+    speaker: fujii
+    text: でも、高橋さんが「仕組みの問題」って言ってくれて、少し楽になりました。だれか一人が悪いんじゃないって。
+    source: authored
+    hints:
+      ja: 高橋さんの言葉で、藤井さんの気持ちは、少し楽になりました。
+      note: 「楽になる」＝苦しい気持ちが、少なくなる。「仕組み」＝ものごとが動くやり方。
+      en: But when Takahashi-san said it was "the way things were set up", I felt a little better. That it wasn't any one person's fault.
+    teach: { words: [楽] }
+    next: n_bowls
+
+  n_bowls:
+    type: line
+    text: ラーメンが来た。藤井さんの醤油ラーメンから、湯気が上がる。藤井さんは、両手を合わせてから、うれしそうにスープを一口飲んだ。
+    source: authored
+    hints:
+      ja: ラーメンが来ました。藤井さんは、うれしそうです。
+      note: 「湯気」＝温かいものから上がる、白いもの。「一口」＝一回、口に入れる分。
+      en: The ramen arrives. Steam rises from Fujii-san's soy sauce ramen. She puts her hands together, then happily takes a sip of the soup.
+    teach: { words: [湯気] }
+    next: f_dad
+
+  f_dad:
+    type: line
+    speaker: fujii
+    text: 醤油ラーメンは、父との思い出なんです。仙台で、小さい頃、日曜日になると、父が駅の近くのラーメン屋に連れて行ってくれて。父はいつも醤油で、私も同じのを頼んでいました。
+    source: authored
+    hints:
+      ja: 藤井さんは、子どもの頃、日曜日にお父さんとラーメンを食べに行きました。二人とも醤油でした。
+      note: 「父との思い出」＝父と一緒にしたことの、思い出。助詞「と」に「の」がついています。「連れて行く」＝一緒に連れて行く。
+      en: Soy sauce ramen is a memory of my father. In Sendai, when I was little, on Sundays he'd take me to a ramen shop near the station. He always had soy sauce, and I'd order the same.
+    teach: { words: [思い出, 連れる], grammar: [g-particle-no] }
+    next: c_dad
+
+  # Both fine (not tracked).
+  c_dad:
+    type: choice
+    text: だから、藤井さんは、いつも醤油なんだ。
+    source: authored
+    hints:
+      ja: 藤井さんがいつも醤油を頼む理由が、わかりました。
+      note: 「だから」＝それが理由で。
+      en: So that's why Fujii-san always has soy sauce.
+    options:
+      - { text: それで、いつも醤油なんだ。, en: "So that's why it's always soy sauce.", next: f_salt }
+      - { text: お父さん、今もラーメン好きなの？, en: "Does your dad still love ramen?", next: f_salt }
+
+  f_salt:
+    type: line
+    speaker: fujii
+    text: はい。今も大好きなんですけど、母に塩分を注意されて、ラーメンは月に一回だけになったそうです。
+    source: authored
+    hints:
+      ja: お父さんは、今もラーメンが好きです。でも、お母さんに言われて、一か月に一回だけ食べます。
+      note: 「塩分」＝食べ物の中の、塩の量。「注意される」＝「注意する」の受け身。
+      en: Yes. He still loves it, but Mum's been on at him about salt, so apparently it's down to once a month.
+    teach: { words: [塩分, 注意] }
+    next: f_gift
+
+  f_gift:
+    type: line
+    speaker: fujii
+    text: あ、そうだ、父の日……。父へのプレゼント、私、まだ何も決めてないんです。土曜日に、駅前で見てみようかな。
+    source: authored
+    hints:
+      ja: 藤井さんは、お父さんにあげる父の日のプレゼントを、まだ決めていません。
+      note: 「父へのプレゼント」＝父にあげるプレゼント。「へ」に「の」がついて、次の名詞につながります。
+      en: Oh, that reminds me, Father's Day... I haven't decided anything yet for my dad's present. Maybe I'll have a look by the station on Saturday.
+    teach: { grammar: [g-particle-no] }
+    next: c_gift
+
+  # Both fine (not tracked).
+  c_gift:
+    type: choice
+    text: 父の日は、今度の日曜日だ。
+    source: authored
+    hints:
+      ja: 藤井さんに、父の日のことを話しましょう。
+      note: 「今度の」＝次の。
+      en: Father's Day is this coming Sunday.
+    options:
+      - { text: 私は、さっき郵便局で送ってきたよ。土曜日の午前中に届くって。, en: "I've just sent mine from the post office. They say it arrives Saturday morning.", next: f_fine }
+      - { text: いいのが見つかるといいね。お父さん、きっと喜ぶよ。, en: "I hope you find something good. I'm sure your dad will be happy.", next: f_fine }
+    variants:
+      - when: { player: male }
+        options:
+          - { text: 僕は、さっき郵便局で送ってきたよ。土曜日の午前中に届くって。, en: "I've just sent mine from the post office. They say it arrives Saturday morning.", next: f_fine }
+          - { text: いいのが見つかるといいね。お父さん、きっと喜ぶよ。, en: "I hope you find something good. I'm sure your dad will be happy.", next: f_fine }
+
+  f_fine:
+    type: line
+    speaker: fujii
+    text: ……{player}さん、昨日のこと、もう大丈夫です。ラーメン、おいしかったので。ごちそうさまでした。
+    source: authored
+    hints:
+      ja: 藤井さんは、もう昨日のことを気にしていません。ラーメンのお礼を言いました。
+      note: 「ごちそうさまでした」＝食べ終わった時や、ごちそうになった時のあいさつ。
+      en: "...{player}-san, I'm all right about yesterday now. The ramen was delicious. Thank you for the meal."
+    effects: { relationships: { fujii: 1 } }
+    next: close
+
+  close:
+    type: line
+    text: 店を出ると、外は曇っていて、蒸し暑かった。藤井さんは、いつもの声で「また明日」と言って、手を振った。
+    source: authored
+    hints:
+      ja: 店を出ました。藤井さんは、元気になりました。
+      note: 「蒸し暑い」＝暑くて、空気がしめっている。「手を振る」＝さようならの時に、手を動かす。
+      en: Outside the shop it is cloudy and muggy. In her usual voice, Fujii-san says "See you tomorrow" and waves.
+    teach: { words: [蒸し暑い] }
+    next: done
+
+  done:
+    type: end
