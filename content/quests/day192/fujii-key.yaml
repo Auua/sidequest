@@ -1,0 +1,352 @@
+# Day 192, 夜 at home and the second-floor corridor (Wednesday 9 June 2027; all profiles; story ruling 4; C). Rain.
+#   Coming home at 七時 the player passed a new みどり管理 notice on the entrance's 掲示板 (梅雨: slippery corridors;
+#   in trouble, e.g. a lost key, phone みどり管理 at any hour; the number at the bottom). At 八時半 藤井さん rings the
+#   player's bell (305) in her dripping raincoat: she stayed late adding the full-width-space test (day192-tests-pass)
+#   and now can't find her room key. At her door (206) they empty her bag: wallet, phone, notebook, folding umbrella,
+#   bicycle key (あった) but no room key. Her 合鍵 is at her parents' in 仙台. Calling みどり管理: where's the number?
+#   (typed: the entrance's 掲示板). As she takes off the wet raincoat to go down, it jingles: the key was in its inside
+#   pocket (she put it there in the morning rain so her bag wouldn't get wet). 山口さん (205, next door) looks out;
+#   tip: a bell on the key. 藤井さん: from tomorrow the key lives in her bag's inside pocket.
+# Canon before today: day 125 (藤井さん in 206; 山口さん in 205 next door), day 183 (her long raincoat; no cycling
+#   in the rain), day 185 (山口さん in 205; the 傘立て), canon home line (みどり管理, 24-hour line), day 189 (her
+#   folding umbrella lives in her bag).
+# Flow: open → notice (document) → bell → fujii_lost (どこに…か: target) → c_react (choice; etiquette: laughing at
+#   her → slip_reply → c_react_again) → corridor → bag → fujii_bike (ありました: target) → c_spare (both fine) →
+#   fujii_spare (は…です: target) → number_q (typed: 入り口の掲示板) → fujii_board (は…です: target) → jingle →
+#   fujii_found (ありました: target) → fujii_why → yamaguchi_door → fujii_report (ありました; は…でした: targets) →
+#   yamaguchi_bell (どこに…か: target) → c_end (both fine) → fujii_decide (は…です: target) → close → done.
+# Grammar (bring-back targets, every profile, no variants):
+#   g-arimashita-hakken: fujii_bike (自転車の鍵は、ありました), fujii_found (あ……ありました！), fujii_report (でも、
+#     ありました). New vs day27 (the 合鍵 found while cleaning).
+#   g-basho-desu: fujii_spare (合鍵は、仙台の実家です), fujii_board (管理会社の番号は、入り口の掲示板ですね),
+#     fujii_report (鍵は、レインコートの内ポケットでした), fujii_decide (鍵の場所は、かばんの内ポケットです). New vs
+#     day49 (the drill: toilets, the shelter).
+#   g-gimonshi-ka (repeat from day192-tests-pass): fujii_lost (どこに置いたか、全然覚えていなくて), yamaguchi_bell
+#     (どこにあるか、音ですぐわかる).
+# Speech: 藤井さん polite to her senior; the player plain to 藤井さん (no first person, no わ／の endings, so no male
+#   variants) and polite to 山口さん; 山口さん warm, casual-polite (〜わよ, 〜わね), as day 185.
+# Etiquette point (hedged): laughing at someone who is locked out in the rain, even as a friendly tease, can feel
+#   unkind while they are still worried; help first, joke later.
+# validate warnings kept: お気 (お気をつけください splits), 管理会社 (merged, glossed), 八時半, 二〇六, 二〇五
+#   (merged numbers, not taught), せる (はっきりさせる in the note splits; not taught).
+# Typed: number_q (入り口の掲示板 and the like; スマホ, 部屋 rejected).
+# Reads: none. Flags set: none.
+id: day192-fujii-key
+title: 夜・藤井さんの鍵
+review: unreviewed
+start: open
+readings:
+  水曜日: すいようび
+  七時: しちじ
+  八時半: はちじはん
+  二十四時間: にじゅうよじかん
+  藤井: ふじい
+  山口: やまぐち
+  仙台: せんだい
+  入り口: いりぐち
+  内ポケット: うちぽけっと
+  管理会社: かんりがいしゃ
+  合鍵: あいかぎ
+  二〇六: にまるろく
+  預け: { reading: あずけ, base: 預ける }   # kuromoji reads あづけ
+  二〇五: にまるご
+senses:
+  内ポケット: { gloss: "inside pocket (of a coat or bag)" }
+  管理会社: { gloss: "property management company (for a block of flats)" }
+  中身: { id: 1599430, sense: 1 }    # なかみ: "contents"
+nodes:
+  open:
+    type: line
+    text: 水曜日の夜。外は、朝からずっと雨だ。七時に帰ってきた時、入り口の掲示板に、みどり管理の新しいお知らせが貼ってあった。
+    source: authored
+    hints:
+      ja: 今日は一日中、雨です。七時に帰りました。入り口の掲示板に、新しい紙がありました。
+      note: 「掲示板」＝お知らせの紙を貼る板。「貼る」＝紙などを、壁や板につける。
+      en: Wednesday night. It's been raining since the morning. When I got home at seven, there was a new notice from Midori Kanri on the board by the entrance.
+    teach: { words: [掲示板, 貼る] }
+    next: notice
+
+  notice:
+    type: line
+    style: document
+    text: 【グリーンハイツの皆様へ】梅雨の時期は、廊下や階段が、すべりやすくなっています。お気をつけください。鍵をなくした時など、お困りの時は、二十四時間いつでも、下の番号にお電話ください。みどり管理
+    source: authored
+    hints:
+      ja: 雨の季節は、廊下がすべりやすいです。困った時は、いつでも管理会社に電話できます。番号は、紙の下に書いてあります。
+      note: 「廊下」＝建物の中の、部屋と部屋をつなぐ道。「すべる」＝足が、つるっと動く。「二十四時間」＝一日中、いつでも。
+      en: "[To all residents of Green Heights] In the rainy season the corridors and stairs get slippery. Please take care. If you're in trouble, for example if you lose your key, call the number below at any hour, day or night. Midori Kanri"
+    teach: { words: [廊下, すべる] }
+    next: bell
+
+  bell:
+    type: line
+    speaker: fujii
+    text: 夜遅くに、すみません……。テストを一つ足していたら、遅くなってしまって。帰ってきたら、部屋の鍵が、見つからないんです。
+    source: authored
+    hints:
+      ja: 八時半に、藤井さんが来ました。会社で遅くまで仕事をしました。家に帰ったら、鍵がありませんでした。
+      note: 「夜遅くに」＝夜の、おそい時間に。「足す」＝加える。「見つからない」＝さがしても、ない。
+      en: Sorry to bother you so late... I was adding one more test and it got late. I got home and now I can't find my room key.
+    teach: { words: [見つかる] }
+    next: fujii_lost
+
+  fujii_lost:
+    type: line
+    speaker: fujii
+    text: 会社を出る時は、あったと思うんですけど……。どこに置いたか、全然覚えていなくて。
+    source: authored
+    hints:
+      ja: 藤井さんは、会社を出た時、鍵を持っていたと思っています。でも、どこに置いたか、わかりません。
+      note: 「どこに置いたか、覚えていない」＝「どこに置きましたか」が、文の中に入った形。「全然〜ない」＝少しも〜ない。
+      en: I think I had it when I left the office... I just can't remember where I put it.
+    teach: { words: [覚える], grammar: [g-gimonshi-ka] }
+    next: c_react
+
+  # Options 1 and 2 fine; option 3 is the slip (laughing at her) → slip_reply → c_react_again.
+  c_react:
+    type: choice
+    text: 藤井さんのレインコートから、しずくがぽたぽた落ちている。
+    source: authored
+    hints:
+      ja: 藤井さんは、ぬれていて、困っています。何と言いますか。
+      note: 「しずく」＝水の小さな玉。「ぽたぽた」＝水が続けて落ちる音。
+      en: Water is dripping steadily from Fujii-san's raincoat.
+    options:
+      - { text: 大変だったね。一緒に探そう。, en: "That's rotten luck. Let's look together.", next: corridor }
+      - { text: ぬれたままじゃ寒いでしょう。とにかく、部屋の前まで行ってみよう。, en: "You'll get cold in wet things. Let's go down to your door, anyway.", next: corridor }
+      - text: えっ、鍵なくしたの？ あはは、藤井さんらしいね。
+        en: "What, you lost your key? Ha ha, that's so you."
+        next: slip_reply
+        etiquette:
+          ja: 雨の中で部屋に入れなくて困っている人を笑うと、冗談のつもりでも、冷たく聞こえることがあります。まず手伝って、冗談は、あとにするのがふつうです。
+          en: Laughing at someone who's locked out in the rain can sound unkind even as a friendly tease. People usually help first and save the joke for later.
+
+  slip_reply:
+    type: line
+    speaker: fujii
+    text: ……すみません。笑いごとじゃ、ないんですけど……。
+    source: authored
+    hints:
+      ja: 藤井さんは、少し悲しそうです。笑われて、つらかったです。
+      note: 「笑いごとじゃない」＝笑って言えるような、小さいことではない。
+      en: "...Sorry. It's not really a laughing matter, though..."
+    next: c_react_again
+
+  c_react_again:
+    type: choice
+    text: 藤井さんが、ぬれた前髪を、そっと押さえた。
+    source: authored
+    hints:
+      ja: 笑ったのは、よくなかったです。言い直しましょう。
+      note: 「前髪」＝おでこの上の髪。「そっと」＝静かに、やさしく。
+      en: Fujii-san quietly presses down her wet fringe.
+    options:
+      - { text: ごめん、笑うところじゃなかった。一緒に探そう。, en: "Sorry, that was nothing to laugh at. Let's look together.", next: corridor }
+      - { text: ごめんね。寒いのに。すぐ、部屋の前まで行こう。, en: "Sorry. And you're cold, too. Let's go down to your door right away.", next: corridor }
+
+  corridor:
+    type: line
+    text: 二階の廊下。二〇六のドアの前は、雨が吹き込んで、ぬれている。隣の二〇五は、山口さんの部屋だ。
+    source: authored
+    hints:
+      ja: 藤井さんの部屋の前に来ました。雨が入ってきて、床がぬれています。隣は山口さんの部屋です。
+      note: 「吹き込む」＝風で、雨などが中に入ってくる。「隣」＝すぐ横。
+      en: The second-floor corridor. The rain has blown in, and it's wet in front of 206. Next door, 205, is Yamaguchi-san's flat.
+    teach: { words: [吹き込む] }
+    next: bag
+
+  bag:
+    type: line
+    text: 藤井さんが、かばんの中身を、一つずつ出していく。財布、スマホ、手帳、折りたたみ傘、それから、鈴のついた小さな鍵。
+    source: authored
+    hints:
+      ja: かばんの中にある物を、一つずつ出します。財布、電話、手帳、傘、小さい鍵が出てきました。
+      note: 「中身」＝中に入っている物。「一つずつ」＝一つ、また一つと。「財布」＝お金を入れる物。
+      en: Fujii-san takes the things out of her bag one by one. Wallet, phone, planner, folding umbrella, and a small key with a bell on it.
+    teach: { words: [中身] }
+    next: fujii_bike
+
+  fujii_bike:
+    type: line
+    speaker: fujii
+    text: 自転車の鍵は、ありました。でも、部屋の鍵が……。いつも、自転車のと別にしているんです。
+    source: authored
+    hints:
+      ja: 小さい鍵は、自転車の鍵でした。部屋の鍵は、まだ見つかりません。
+      note: 「ありました」＝さがしていて、見つけた時の言い方。「別にする」＝一緒にしないで、分ける。
+      en: The bike key's here. But the room key... I always keep it separate from the bike one.
+    teach: { grammar: [g-arimashita-hakken] }
+    next: c_spare
+
+  # Both fine (not tracked).
+  c_spare:
+    type: choice
+    text: かばんは、もう空っぽだ。
+    source: authored
+    hints:
+      ja: かばんの中には、もう何もありません。何と聞きますか。どちらを選んでもいいです。
+      note: 「空っぽ」＝中に何もない。
+      en: The bag is empty now.
+    options:
+      - { text: 合鍵は、どこかにある？, en: "Is there a spare key somewhere?", next: fujii_spare }
+      - { text: スペアの鍵は、持ってないの？, en: "Don't you have a spare?", next: fujii_spare }
+
+  fujii_spare:
+    type: line
+    speaker: fujii
+    text: 合鍵は、仙台の実家です……。引っ越しの時、母に一つ、預けてきたので。
+    source: authored
+    hints:
+      ja: もう一つの鍵は、仙台の、藤井さんの家族の家にあります。お母さんが持っています。
+      note: 「合鍵」＝同じドアを開けられる、もう一つの鍵。「実家」＝親の家。「預ける」＝人に、物を持っていてもらう。
+      en: My spare key is at my parents' place in Sendai... When I moved, I left one with my mother.
+    teach: { words: [合鍵, 実家, 預ける], grammar: [g-basho-desu] }
+    next: number_q
+
+  # Target: the entrance's 掲示板 (seen in open and notice). スマホ／部屋 rejected (she has no number saved; the room
+  # is locked).
+  number_q:
+    type: input
+    speaker: fujii
+    text: じゃあ、管理会社に電話してみます。でも、番号が……。どこかに、書いてありましたっけ。
+    source: authored
+    hints:
+      ja: 七時に帰った時、入り口で、何を見ましたか。みどり管理のお知らせは、どこに貼ってありましたか。
+      note: 「管理会社」＝アパートの世話をする会社。「〜っけ」＝忘れたことを、聞いて確かめる言い方。場所を答える時は「〜です」だけでも大丈夫です。
+      en: Then I'll try phoning the management company. But the number... was it written somewhere?
+    accept:
+      - prefix: [入り口の掲示板, 掲示板, 一階の掲示板, 下の掲示板, 一階の入り口の掲示板, 入り口のお知らせ, 掲示板のお知らせ]
+        core: [です, に書いてあります, に書いてありました, に書いてある, に書いてあった, に貼ってあります, に貼ってありました, に貼ってある, に貼ってあった, にあります, にありました, にある, にあった, に出ています, に出ていました, を見ればわかります, を見て]
+      - prefix: [番号は, 管理会社の番号は, みどり管理の番号は]
+        core: [入り口の掲示板です, 掲示板です, 一階の掲示板です, 入り口の掲示板に書いてあります, 入り口の掲示板に書いてありました, 掲示板に書いてあります, 掲示板に書いてありました]
+      - prefix: ['', 今日、, さっき, 七時に]
+        core: [入り口の掲示板に貼ってありました, 入り口の掲示板で見ました, 掲示板で見ました, 入り口に新しいお知らせが貼ってありました, 入り口にお知らせが貼ってありました]
+      - 下の入り口に書いてあります
+      - 入り口の掲示板
+      - 掲示板
+      - 一階の掲示板
+      - 下の掲示板
+      - 一階の入り口の掲示板
+      - 入り口のお知らせ
+      - 一階の入り口です
+    next: fujii_board
+
+  fujii_board:
+    type: line
+    speaker: fujii
+    text: あ、そうでした。管理会社の番号は、入り口の掲示板ですね。じゃあ、ちょっと下まで行ってきます。
+    source: authored
+    hints:
+      ja: 番号は、一階の入り口の掲示板に書いてあります。藤井さんは、見に行きます。
+      note: 「〜は、〜です」＝場所を言う、短い言い方（〜にあります）。「下まで」＝一階まで。
+      en: Oh, that's right. The management company's number is on the board by the entrance, isn't it. I'll just run downstairs, then.
+    teach: { words: [管理会社], grammar: [g-basho-desu] }
+    next: jingle
+
+  jingle:
+    type: line
+    text: 藤井さんが、ぬれたレインコートを脱いで、たたもうとした。その時、レインコートの中で、チャリンと小さな音がした。
+    source: authored
+    hints:
+      ja: 藤井さんがレインコートを脱ぎました。すると、レインコートの中から、金属の小さな音が聞こえました。
+      note: 「脱ぐ」＝着ている物を取る。「たたむ」＝布などを、小さく折る。「チャリン」＝金属が当たる音。
+      en: Fujii-san takes off her wet raincoat and starts to fold it. Just then, something inside it gives a small clink.
+    teach: { words: [脱ぐ, たたむ] }
+    next: fujii_found
+
+  fujii_found:
+    type: line
+    speaker: fujii
+    text: え？ ……あ……ありました！ 内ポケットに！
+    source: authored
+    hints:
+      ja: 鍵が見つかりました。レインコートの中の、ポケットに入っていました。
+      note: 「ありました！」＝さがしていた物を見つけた時の言い方。「内ポケット」＝服の内側にあるポケット。
+      en: Huh? ...Oh... here it is! In the inside pocket!
+    teach: { words: [内ポケット], grammar: [g-arimashita-hakken] }
+    next: fujii_why
+
+  fujii_why:
+    type: line
+    speaker: fujii
+    text: 今朝、雨がひどくて、かばんがぬれないように、急いでレインコートに入れたんです。それを、すっかり忘れていました……。
+    source: authored
+    hints:
+      ja: 朝、雨が強かったので、鍵をレインコートのポケットに入れました。そのことを、忘れていました。
+      note: 「ぬれる」＝水がついて、かわいていない。「急いで」＝早く。「すっかり」＝全部、まったく。
+      en: This morning the rain was so heavy I quickly put it in my raincoat so it wouldn't get wet in my bag. And I completely forgot...
+    teach: { words: [ぬれる, すっかり] }
+    next: yamaguchi_door
+
+  yamaguchi_door:
+    type: line
+    speaker: yamaguchi
+    text: あら、{player}さん、藤井さん。廊下で声がしたから。どうしたの？ 何かあった？
+    source: authored
+    hints:
+      ja: 隣の山口さんが、ドアを開けました。声が聞こえたので、心配しています。
+      note: 「声がする」＝声が聞こえる。「何かあった？」＝困ったことが起きたか、と聞く言い方。
+      en: Oh, {player}-san, Fujii-san. I heard voices in the corridor. What's happened? Is something wrong?
+    next: fujii_report
+
+  fujii_report:
+    type: line
+    speaker: fujii
+    text: 山口さん、すみません、うるさくて。鍵がないと思ったんですけど、でも、ありました。鍵は、レインコートの内ポケットでした。
+    source: authored
+    hints:
+      ja: 藤井さんは、鍵がないと思いました。でも、見つかりました。鍵は、レインコートのポケットの中にありました。
+      note: 「うるさい」＝音や声が大きくて、いやな感じ。「鍵は、〜でした」＝鍵が、どこにあったかを言う短い言い方。
+      en: Sorry for the noise, Yamaguchi-san. I thought my key was gone, but it turned up. It was in the inside pocket of my raincoat.
+    teach: { grammar: [g-arimashita-hakken, g-basho-desu] }
+    next: yamaguchi_bell
+
+  yamaguchi_bell:
+    type: line
+    speaker: yamaguchi
+    text: よかったわねえ。私もね、部屋の鍵には、鈴をつけているの。鳴るから、どこにあるか、音ですぐわかるのよ。
+    source: authored
+    hints:
+      ja: 山口さんは、部屋の鍵に、小さな鈴をつけています。鈴が鳴るので、鍵の場所がすぐにわかります。
+      note: 「鈴」＝振ると、ちりんと鳴る小さな物。「鳴る」＝音が出る。「どこにあるか、わかる」＝「どこにありますか」が、文の中に入った形。
+      en: Oh, I'm so glad. You know, I keep a bell on my room key. It jingles, so I can tell right away by the sound where it is.
+    teach: { words: [鈴, 鳴る], grammar: [g-gimonshi-ka] }
+    next: c_end
+
+  # Both fine (not tracked).
+  c_end:
+    type: choice
+    text: 藤井さんの自転車の鍵にも、鈴がついている。部屋の鍵には、何もついていない。
+    source: authored
+    hints:
+      ja: 藤井さんに、何と言いますか。どちらを選んでもいいです。
+      note: 「〜にも」＝〜にも同じように。
+      en: Fujii-san's bike key has a bell on it too. Her room key has nothing on it at all.
+    options:
+      - { text: 部屋の鍵にも、何かつけたら？, en: "Why not put something on your room key too?", next: fujii_decide }
+      - { text: 見つかって、本当によかった。, en: "I'm really glad it turned up.", next: fujii_decide }
+
+  fujii_decide:
+    type: line
+    speaker: fujii
+    text: はい……。明日から、鍵の場所は、かばんの内ポケットです。今、決めました。鈴も、週末に買いに行きます。
+    source: authored
+    hints:
+      ja: 藤井さんは、明日から、鍵をいつもかばんのポケットに入れることにしました。鈴も買います。
+      note: 「鍵の場所は、〜です」＝鍵をどこに置くかを言う短い言い方。「決める」＝どうするか、はっきりさせる。
+      en: Yes... From tomorrow, my key lives in the inside pocket of my bag. I've just decided. And I'll go and buy a bell at the weekend.
+    teach: { words: [決める], grammar: [g-basho-desu] }
+    next: close
+
+  close:
+    type: line
+    text: 二〇六のドアが開いて、藤井さんは何度も頭を下げた。三階に戻る階段は、お知らせのとおり、少しすべりやすかった。
+    source: authored
+    hints:
+      ja: 藤井さんは部屋に入れました。何回もお礼を言いました。階段は、ぬれていて、すべりやすかったです。
+      note: 「頭を下げる」＝お礼やおわびのために、おじぎをする。「〜のとおり」＝〜に書いてあったように。
+      en: The door of 206 opens, and Fujii-san bows again and again. Just as the notice said, the stairs back up to the third floor are a little slippery.
+    next: done
+
+  done:
+    type: end
