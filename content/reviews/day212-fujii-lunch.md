@@ -17,4 +17,4 @@ No Gemini in Build 31: the controller does the language review and records it wi
 
 ## Claude review (2026-12-27)
 
-Read in full. One change: n_secret's unclear 「何にしても」、三十日が過ぎるまでは、と約束したのだ → 「何にしても、三十日までは、藤井さんには言わないでほしい」と、部長に言われている (keeps 部長's 何にしても from day 205 as his quoted words). Set `review: ai-checked`.
+Read in full. One change: n_secret's unclear 「何にしても」、三十日が過ぎるまでは、と約束したのだ → 「何にしても、三十日までは、藤井さんには言わないでほしい」と、部長と約束したのだ (keeps 部長's 何にしても from day 205 as his quoted words). Set `review: ai-checked`.
