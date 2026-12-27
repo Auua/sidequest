@@ -16,3 +16,7 @@ No Gemini in Build 30: the controller does the language review and records it wi
 - Probe (real dictionary, 43 answers): 十三日／13日／１３日／じゅうさんにち with から, です, からです, の金曜日から, から帰る, に帰る, から十六日まで, から四日間, かな, から帰れる; 八月十三日／8月13日から; 金曜日から／金曜から, 金曜日に帰る, 金曜日から月曜日まで, with fillers — all accepted; 十二日, 十四日, 十五日, 十六日, 土曜日, 月曜日, 十日, 三日, 十三時, 八月, 来週, 九月十三日, 十三日じゃない rejected.
 - Pins: 戻る 1535880/2, 切る 1384830/4 (hang up), 大事 1413940/2 (precious); 口を出す authored gloss (merged by a readings key). Readings: dates, 四日間, 一か月前, 四千歩, 陽太くん, 健太くん, お盆休み, 期末テスト, 縁側, 母さん.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full; 母 casual and warm, 父 polite (「母さんが、また余計なことを言いましたね」); 〜くせに twice (父's 何もいりません, 陽太くん laughing then wanting one), ということだ／ということね natural. お盆 Fri 13 – Mon 16 Aug, booking on 13 July. No changes. Set `review: ai-checked`.

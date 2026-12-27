@@ -16,3 +16,7 @@ No Gemini in Build 30: the controller does the language review and records it wi
 - Probe (real dictionary, 42 answers): 三人／三名／3人／３人／さんにん／三名様 with です, お待ちです, 待っています, 待っていらっしゃいます, の方がお待ちです, and はい、／今、／今は／満席で／十一時は in front — all accepted; 二人（です）, 二名, 2人, 四人, 一人, 三時, 満席です, 十一時です, bare 三, 三人じゃないです rejected.
 - Pins: 打ち込む 1581440/4 (input data), 空く 1586270/4 (vacant), しまう 1305380/3 (put away), 引き出し 1601650/1 (drawer; reading override as noun, kuromoji gave 引き出す). Readings: やり通し → やり通す, 書き足し → 書き足す (cards checked), times, 三人／二人／２人／３人, 三名／二名, names.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. 森課長, 井上さん and 松田さん in business keigo (井上 for their own staff); 部長 plain and warm; 高橋さん Kansai with 僕. Targets natural: 予想に反して (井上さん, 森課長), やり通していただいて／やり通してみます (g-toosu), 無事に始まったということを (g-to-iu-koto-wo, three nodes). The walk-in on the waiting list is a good small surprise. The go-live times agree with the controller rulings (the first booking at 十時, not the opening hour). No changes. Set `review: ai-checked`.

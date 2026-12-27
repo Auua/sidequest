@@ -16,3 +16,7 @@ No Gemini in Build 30: the controller does the language review and records it wi
 - No typed node (plan: D).
 - Pins: 割る 1208000/4 (dilute). Readings: 三日 みっか, 七月七日, 六月二十七日, 一対四, 八十四点, 古紙, 資源ゴミ, names.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full; every past event checked against canon (the demo a week earlier, 春一番, f-m ハルト's parents, 月見寺 with 藤井さん / ハルト, 84点). Fixed: the scarf was a present from 母 (canon 80), so 「母のマフラー」→「母にもらったマフラー」 (base, f-m variant, ja hint). ということだ／のではないだろうか in diary style natural. Set `review: ai-checked`.

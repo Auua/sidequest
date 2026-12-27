@@ -15,3 +15,7 @@ No Gemini in Build 30: the controller does the language review and records it wi
 - No typed node (plan: C).
 - Pins: 個室 1264750/2, おかげ 1001640/2, 途中 1582200/2, 番 2022640/2, 会計 1198430/2, 持つ 1315720/7 (bear the cost), しまう 1305380/3, 引き出し 1601650/1 (noun reading override); authored glosses: 走り通す (no entry; as day96), 単語カード, 生ビール ("draught beer"; JMdict has only "unpasteurized beer"). Readings: 休まん → 休む, 走り通し／走り通せ → 走り通す, やり通し → やり通す.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full; six at まるや agrees with the team; 中村さん's 鈴木くん matches earlier quests; 部長's 四月から担当 agrees with canon 99. 走り通した／やり通した (g-toosu), 楽になったということを (g-to-iu-koto-wo) natural. No changes. Set `review: ai-checked`.
