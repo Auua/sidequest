@@ -18,3 +18,7 @@ No Gemini in Build 31: the controller does the language review and records it wi
 - Typed q_when (real dictionary, 52 answers): 十月／10月／じゅうがつ with です, ごろ(です／ですか／かな), ぐらい／くらい(かな), かな, ですね, の初め(ごろ／ですね), になったら, には飲めます, に飲める, から, たぶん〜, 七月から三か月だから〜 → mom_oct; 秋 (です／ごろ／ですね／かな／になったら／には飲めます) → branch mom_aki; 九月, 9月, 十一月, 来年, 三か月後, 八月, 十二月, 冬, 夏, 十日 rejected.
 - Pins: 青梅 1750210, ヘタ 1011310, 漬ける 1433680/1, 係 1589840, ふく 1357240 (拭く), ふきん 1496850 (布巾, not 付近), ゆする 1584985/1, 注ぐ 1581730/1 (そそぐ), まろやか 1175600/2, 送る 1402730/2; authored glosses ホワイトリカー, 竹串. Readings: 十分 じゅっぷん, 木の下 きのした, 行っ (行く), 何月 なんがつ, 上 うえ, times and dates.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full after the canon fix (the father makes the 梅酒). No further changes. Leaves at 二時; the October invitation and the 肉じゃが agree with canon 77. Set `review: ai-checked`.

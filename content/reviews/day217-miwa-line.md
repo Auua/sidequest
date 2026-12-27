@@ -14,3 +14,7 @@ No Gemini in Build 31: the controller does the language review and records it wi
 - Close: the jar the player boiled this morning drying on a tea towel (for the jam at 三時; day 213).
 - Pins: アジ 1586400, 三枚 1301680/2 (filleting into three), おろす 1589580/5 (to fillet), 南蛮漬け 2665000, 通う 1432850/2, 骨 1288550 (ほね), さばく 1299630/3, 預ける 1544990/1, 残す 1600260/3 (set aside), 寄る 1219680/3, ふきん 1496850. Readings: times, 四回, 二回目, 第二回, 一回 いっかい, （笑） わら.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. One change: the jar is only washed in the morning (day 213 has it boiled at 佐藤さん's): 朝、よく洗った瓶 (EN and hint updated). The 公民館 cooking class is new canon. Set `review: ai-checked`.

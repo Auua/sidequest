@@ -16,3 +16,7 @@ No Gemini in Build 31: the controller does the language review and records it wi
   - g-te-kara: mama_nakaboshi (田んぼの土にひびが入ってから、また水を入れる).
 - Pins: ひび 1010590 (罅), 売り出す 1473860/1, お土産 1002500/2, 指定席 1309930, 丸 1216250/1, 代わる 1590820/2, 書き足す 1701730, 切る 1384830/4; gloss 中干し. Readings: 指定席 (merged), 土 つち, （笑） わら, 再来週, 一日中, 木曜／金曜, 稲, dates.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. 再来週の火曜日 = Tue 13 July and あと四十日 to 13 Aug are both right; 父 polite. Set `review: ai-checked`.

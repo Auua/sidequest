@@ -17,3 +17,7 @@ No Gemini in Build 31: the controller does the language review and records it wi
 - Typed q_sugar (real dictionary, 40 answers): 六十グラム／60グラム／６０グラム／ろくじゅうぐらむ／60g with です, ですね, かな, ですか, でしょうか, ぐらい(です), くらい(です／ですか), 入れます／入れる, でいいですか, にします; bare 六十／60 (です, ですね); with 梅の三割だから／三割だから／二百グラムの三割だから in front; fillers — accepted. 百, 二百, 三十, 六百, 六, 七十, 五十, 百六十グラム, 三割, 二百 rejected.
 - Pins: 種 1328820 (たね), 冷ます 1556740/1, つぶす 1433820/1, ぬるぬる 1009870/1, 三割 2856281, 木べら 2154600, 焦がす 1350710, 小皿 1348150, 戻す 1535850/1, 味見 1722300, 見合わせる 1259570/1, 逆さま 1593650, さわる 1357980/1 (触る, not 障る), 寄る 1219680/3, はかり 1474220 (with a readings base so it is the noun, not はかる), しわしわ, 凍る, 果物, 煮沸, 鳴らす 1532880/1; glosses ふっくら (JMdict's first sense is "fully, luxuriantly"), 梅シロップ, 梅ジャム.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. Changes to agree with day213-sato: the player brings the washed jar and the still-frozen 梅 (not a jar boiled at home, and not 佐藤さん's freezer); 瓶の煮沸は、佐藤さんの台所でする約束だ keeps the teach word 煮沸 (EN updated). The 30% sugar sum (200 g → 60 g) is right. Set `review: ai-checked`.
