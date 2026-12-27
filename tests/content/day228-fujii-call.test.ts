@@ -94,7 +94,7 @@ describe('day228-fujii-call playthrough', () => {
 
   it('the ruling: the fix went live on Tue 13 July after Monday\'s test; the call goes fine', () => {
     const q = quests[0]!
-    expect(textOf(q, 'n_why')).toMatch(/月曜日のテストのあと、十三日の火曜日に、高橋さんが本番に出した/)
+    expect(textOf(q, 'n_why')).toMatch(/先週の火曜日にテストをして、今週の火曜日、十三日に、高橋さんが本番に出した/)
     expect(textOf(q, 'call_good')).toContain('一件もなかった')
     expect(textOf(q, 'fujii_callback')).toContain('折り返しお電話いたします')
   })

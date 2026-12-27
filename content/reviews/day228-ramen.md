@@ -18,3 +18,7 @@ No Gemini in Build 33: the controller does the language review and records it wi
 - Typed `order` (the menu rule: every dish × size／topping × side is orderable): generated grids — {ラーメン, 醤油ラーメン, 味噌ラーメン, つけ麺} × {plain, の大盛り, 大盛りの〜, 〜大盛り, に味玉, にチャーシュー, の大盛りに味玉} × {—, 餃子, ライス, both}, counted (を一つ／一つ … ください／お願いします／bare) and uncounted (をください, をお願いします, ください, お願いします, で, でお願いします, にします, bare), plus 私は／僕は／俺は forms. 冷やし中華 orders (and 私も同じの…) → branch b_same (藤井さん: 一緒ですね) then rejoin. Bare 醤油／味噌をください (the seasoning), sides alone, 二つ／三つ, other dishes — misses. Probe (real dictionary): 63 probes × 2 profiles, 0 mismatches (kana, digits 1つ, fillers, final punctuation).
 - Pins: 故障 1267180/1, 会計 1198430/4, 以上 1155120/5, 分 1502860/2 (三人分); gloss 冷やし中華; 言い出し with `base: 言い出す`.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. The broken 券売機 (canon has one) explains why the staff take the order. Set `review: ai-checked`.

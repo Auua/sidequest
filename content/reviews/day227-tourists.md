@@ -18,3 +18,7 @@ No Gemini in Build 33: the controller does the language review and records it wi
 - Typed q_exit (real dictionary, 48 probes × 2 profiles, 0 mismatches): 東口／ひがしぐち with です, からです, から出てください, を出てください, が（いちばん）近いです, から歩いて十分（ぐらい）です, 10分, 徒歩十分, 東の出口, 東側の出口, 駅の東口, 出口は／会場は prefixes, 〜って読みます／と読みます, fillers and final よ／だよ — accepted. 北口, 南口, 西口, 中央口, 改札, 河川敷, 二番線, 東です, 東口じゃないです, はい, わかりません — rejected.
 - Pins: 上り 1352510/2; glosses for 観光案内所, 河川敷. Merged readings 河川敷 かせんじき, 東口, 二番線, 案内板, 八千発, 七月二十四日, 二人 ふたり.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. 東口 and about 十分 to the 河川敷, 二番線 for 中央駅 (canon 191 has 一番線 on the right) are new station canon. Set `review: ai-checked`.

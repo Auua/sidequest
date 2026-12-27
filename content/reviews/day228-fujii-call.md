@@ -15,3 +15,7 @@ No Gemini in Build 33: the controller does the language review and records it wi
 - No typed node (the plan row is C only).
 - Pins: 様子 1545820/1, 本番 1523150/5 (production environment), むっと 2597990/2, 折り返し 1385890/1 with `base: 折り返し` (kuromoji tags it as the verb). Readings: 上 うえ (いちばん上に), 一件, 七十代, 四番, 一行目, 受話器. 眼鏡 is not taught (its card shows the katakana メガネ).
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. One change: the fix was tested on Tue 6 July (canon 219) and released on Tue 13 July, not tested on Monday (text and EN updated). Set `review: ai-checked`.

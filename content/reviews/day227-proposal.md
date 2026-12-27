@@ -14,3 +14,7 @@ No Gemini in Build 33: the controller does the language review and records it wi
 - No typed node (the plan row is C only).
 - Pins: 課題 1195820/3, 楽しみ 1207250/2, 助かる 1344380/3, 保存 1513940/2; glosses for 会員登録, 六十代, ひな形, 今までどおり, 年代. Readings: 済み すみ (lone word in the planner), 上 うえ (いちばん上に), merged 大きさ, ひな形, 今までどおり.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. 松田さん's humble 森も必ず拝見いたします and the three wishes agree with the controller ruling; the player promises nothing. Set `review: ai-checked`.
