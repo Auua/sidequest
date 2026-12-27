@@ -115,7 +115,8 @@ describe('day217-umeshu playthrough', () => {
     const body = SRC.split('\n').filter((l) => !l.trimStart().startsWith('#')).join('\n')
     expect(body).toContain('一時半')
     expect(body).toContain('三時')
-    const texts = Object.values(quest.nodes).map((n) => ('text' in n && typeof n.text === 'string' ? n.text : '')).join('\n')
+    const texts = Object.values(quest.nodes).map((n) => ('text' in n ? JSON.stringify(n.text) : '')).join('\n')
+    expect(texts).toContain('紺')
     expect(texts).not.toMatch(/雨が降り|雨の音|雨は|雨がやん/)
   })
 
