@@ -1,6 +1,6 @@
 // Scripted playthrough of the real day217-umeshu quest (content/quests/day217/umeshu.yaml) with QuestRunner.
 // Day 217, 昼 at ハルトの実家 (Sun 4 July; f-m only): 梅酒 with ハルト's mother from 十一時; the player must leave at
-// 一時半 for 佐藤さん's jam at 三時 (saying yes and leaving it for later is the slip); 青梅・氷砂糖・ホワイトリカー; wash
+// 二時 for 佐藤さん's jam at 三時 (saying yes and leaving it for later is the slip); 青梅・氷砂糖・ホワイトリカー; wash
 // then take off the ヘタ; dry before the jar; his father under the plum tree with the navy umbrella; typed: 十月 (秋 is a
 // branch). Repeats g-kara-tsukurareru, g-te-kara, g-kute-de. Partner +1 at the end; no flags.
 import { readFileSync } from 'node:fs'
@@ -111,9 +111,10 @@ describe('day217-umeshu playthrough', () => {
     for (const o of again) expect(o.etiquette).toBeUndefined()
   })
 
-  it('keeps the day consistent: leaves at 一時半 for the 三時 jam, no rain', () => {
+  it('keeps the day consistent: leaves at 二時 for the 三時 jam, no rain', () => {
     const body = SRC.split('\n').filter((l) => !l.trimStart().startsWith('#')).join('\n')
-    expect(body).toContain('一時半')
+    expect(body).toContain('二時には')
+    expect(body).not.toContain('一時半')
     expect(body).toContain('三時')
     const texts = Object.values(quest.nodes).map((n) => ('text' in n ? JSON.stringify(n.text) : '')).join('\n')
     expect(texts).toContain('紺')
