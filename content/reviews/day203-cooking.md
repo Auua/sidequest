@@ -14,3 +14,7 @@ No Gemini in Build 29: the controller does the language review and records it wi
 - Pins: 寂しい 1579720/4 ("lacking; insufficient"). Readings: そうめん, レジ袋, 食べ方, 三十二度, 二分, 一対四, ずんだもち, 親父さん.
 - validate warnings kept: ハルト (name), 三十二度, 一対四 (merged readings), 親父さん (in ハルト's photo caption; not taught).
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full; 三十二度 agrees with news 201/203; そうめんか何か／サラダか何か／ずんだもちか何か (g-ka-nanika) natural; the f-m close (ハルト's father with the umbrella) is a light touch. No changes. Set `review: ai-checked`.

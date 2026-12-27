@@ -14,3 +14,7 @@ No Gemini in Build 29: the controller does the language review and records it wi
 - Pins: 下がる 1184160/1, 年寄り 1598750/1. Readings: 暑さ, ビデオ通話 (merged), 田んぼ, 血圧, 梅干し, 麦茶, 一日中, 三千歩, 三十二度.
 - validate warnings kept: せる (立てかけた… split in hints), 三千歩, 三十二度 (merged), 歩ける (potential), 回そう (in hints: 何回も, kuromoji), ぷつんと (sound word; not taught).
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full; おばあちゃん's voice warm; 「かえる橋」という／「てくてく」という (g-to-iu), 歩いたりしない／食べたりしてない (g-tari-shinai), 麦茶か何か／お茶か何か (g-ka-nanika) natural. The present's line checked against C's choice at merge. Set `review: ai-checked`.

@@ -15,3 +15,7 @@ No Gemini in Build 29: the controller does the language review and records it wi
 - Pins: 棚 1416700, 差す 1291330/1 (日が差す), 承る 1349440/2 (receive an order), 最後 1293810/2 (last). Readings: 実用的, 個人的, 重さ, 宅配便, そういえば, お父様, 三千三百円, 百八十グラム and the place names.
 - validate warnings kept: ハルト (name); 百八十グラム, 三千三百円 (merged for their readings); たためる, 選べる, 試せる (potential forms; furigana right); せる (付き合わせて, split by kuromoji); お送り (in お送りする; furigana right).
 - Sources: authored. Tatoeba searched (個人的には 118119 / 9817697, 折りたたみ傘 939484 / 11029730, 一つきり 3684316): none fits the scene verbatim.
+
+## Claude review (2026-12-27)
+
+Read in full in both companions (base 藤井さん, f-m ハルト; every companion node has its variant; targets on the 店の人's lines and narration). 実用的な／個人的には (g-teki), 値段も高くなければ、重さも／色も選べれば、お名前も (g-mo-ba-mo), 一つきり (g-kiri) natural. The navy umbrella agrees with day 200 (藤井さん's father). No changes. Set `review: ai-checked`.

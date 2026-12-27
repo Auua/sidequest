@@ -14,3 +14,7 @@ No Gemini in Build 29: the controller does the language review and records it wi
 - Pins: のぞく 1470840/1, 移す 1158160/1, じょうご 1560910 (funnel, not 上戸), シール 1059670/2 (sticker), せっかく 1596090, でき上がり 1340600 (merged with base でき上がり so the card isn't できあがる).
 - validate warnings kept: 梅シロップ (gloss-free compound; furigana from readings), 六月十九日 (merged date), せる (させて, split by kuromoji).
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full; the syrup finished two weeks after 5 June; 1:4 as on day 196; 美和's bottle (canon 196). No changes. Set `review: ai-checked`.

@@ -14,3 +14,7 @@ No Gemini in Build 29: the controller does the language review and records it wi
 - Pins: 胸を張る 2029360 (merged 胸を張って with base 胸を張る), 生ビール gloss "draught beer (beer on tap)" (JMdict has only "unpasteurized beer"). Readings: 飲み会, お祝い, 書きかえる (merged), 七十点, 七十二点, 八割, 一杯, 一か月, 十六日, 得点, 合格基準.
 - validate warnings kept: LINE (Latin), 五時半, 七十点, 七十二点, 合格基準 (merged readings), 一回目 (not taught; furigana right), 84 (digits in accept), 生ビール (authored gloss).
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full; 84 of 70 and security 八割 recorded; 十六日ぶりの生ビール agrees with canon (no alcohol since 3 June). 部長 called him 「鈴木」 — elsewhere he says 鈴木さん, so 「鈴木さん、おめでとう」; 高橋さん's 俺 → 僕 (his voice in days 193–201). Set `review: ai-checked`.
