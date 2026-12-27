@@ -1,0 +1,388 @@
+# Day 190, 夕方 at the 薬局 next to 駅前のクリニック (Monday 7 June 2027; station away slot `pharmacy`, all profiles;
+#   story ruling 2; C T). News 190: 熱中症; 蒸し暑い, up to 三十度 today. After work (六時半) she stops at the pharmacy
+#   (it sells drinks and over-the-counter goods, canon 68) for something to drink: her throat was parched all afternoon
+#   (day190-input-screen). The 薬剤師 (not named, as before) asks whether she knows 経口補水液; the difference from a
+#   sports drink (everyday sweat vs when you already feel unwell: 熱中症 signs, an upset stomach); not every day in
+#   large amounts (salt); drink a little at a time before you are thirsty. She buys one スポーツドリンク, one 経口補水液
+#   (to keep at home just in case) and a bag of 塩あめ to share at the office tomorrow (鈴木さん skipped lunch over his
+#   問題集: exam stress, not ill). Prices (new canon): スポーツドリンク 百六十円, 経口補水液 二百三十円, 塩あめ 二百三十円,
+#   六百二十円 in all.
+# Canon before today: day 68 / 129 / 148 (this pharmacy and its 薬剤師; 接客敬語), day 186 (鈴木さん's plan).
+# Flow: open → shelf → pharm_hi → know_q (typed: いいえ、知りません／名前は知っています …; branch はい、知っています →
+#   pharm_know) → pharm_explain | pharm_know (g-shitte-iru) → pharm_diff → pharm_sugiru (g-sugiru) → pharm_naide
+#   (g-naide) → c_cold (both fine) → pharm_cold (g-sugiru) | pharm_aircon → buy_q (typed: 両方／一本ずつ; branches one
+#   kind only → buy_sports | buy_ors) → buy_both → pharm_ame → c_suzuki (both fine) → pharm_suzuki | pharm_share →
+#   c_wait (choice; etiquette: opening the bottle before paying → slip_reply → c_wait_again) → pay → close → done.
+# Grammar: g-shitte-iru (day-190 target): pharm_explain (名前は知っていても、…知らない方も多い), pharm_know
+#   (知っていらっしゃるかもしれませんが) — one of the two on every path — and pharm_suzuki | pharm_share (知っている／
+#   知らない); g-sugiru (day-190 target, also in day190-input-screen): pharm_sugiru (飲みすぎる, every path), pharm_cold
+#   (冷やしすぎた); g-naide (day-190 target, also in day190-input-screen): pharm_naide (渇くまで待たないで, every path).
+#   No variants.
+# Registers: 薬剤師 接客敬語 (ご存じですか, なさいますか, お待たせいたしました); the player polite, no first person.
+# Health content stays at what a pharmacist says over the counter, hedged (〜ことが多い, 〜こともあります).
+# Etiquette point (hedged): in Japanese shops people usually don't open or start using goods before paying; if you
+#   feel unwell, telling the staff is the usual thing, and they will help at once.
+# validate warnings kept: the merged prices (百六十円, 二百三十円, 六百二十円) and 六時半; 経口補水液 merged by
+#   readings with an authored gloss.
+# Reads: none. Flags set: none.
+id: day190-pharmacy
+title: 夕方・暑い日の飲み物
+review: unreviewed
+start: open
+readings:
+  六時半: ろくじはん
+  経口補水液: けいこうほすいえき
+  塩あめ: しおあめ
+  一本: いっぽん
+  一袋: ひとふくろ
+  百六十円: ひゃくろくじゅうえん
+  二百三十円: にひゃくさんじゅうえん
+  六百二十円: ろっぴゃくにじゅうえん
+  熱中症: ねっちゅうしょう
+  日: ひ   # 汗をかく日 (kuromoji reads the suffix び)
+  念のため: ねんのため
+  いざという時: いざというとき
+senses:
+  経口補水液: { gloss: "oral rehydration solution (a drink with salts for when you are dehydrated or unwell)" }
+  塩あめ: { gloss: "salt candy (hard candy with a little salt, eaten in hot weather)" }
+  具合: { id: 1592500, sense: 2 }   # "health; state (of health)"
+  寄る: { id: 1219680, sense: 3 }   # "to stop by"
+  周り: { id: 1604290, sense: 3 }   # "people around one"
+  会計: { id: 1198430, sense: 4 }   # "settlement (of a bill), payment"
+  こまめ: { gloss: "often and a little at a time; diligently" }
+nodes:
+  open:
+    type: line
+    text: 夕方六時半。日がかたむいても、駅前の空気はむっとしている。今朝のニュースでも、熱中症に気をつけるように言っていた。クリニックの隣の薬局に寄った。
+    source: authored
+    hints:
+      ja: 夕方ですが、まだ暑いです。ニュースで、暑さで具合が悪くならないように、と言っていました。薬局に入りました。
+      note: 「熱中症」＝暑さで、体の具合が悪くなること。「寄る」＝帰りなどに、ちょっと入る。「むっとする」＝暑くて、空気が重い。
+      en: Half past six in the evening. Even with the sun going down, the air by the station is stifling. This morning's news said to watch out for heatstroke too. I stop at the pharmacy next to the clinic.
+    teach: { words: [熱中症, 寄る] }
+    next: shelf
+
+  shelf:
+    type: line
+    text: 入り口の近くの棚に、スポーツドリンクと、「経口補水液」と書いてあるペットボトルが並んでいる。どっちを買えばいいんだろう。
+    source: authored
+    hints:
+      ja: 棚に、二つの飲み物があります。どちらを買うか、わかりません。
+      note: 「棚」＝物をのせて置く板。「経口補水液」＝口から飲んで、体の水と塩を足す飲み物。
+      en: "On the shelf near the entrance there are sports drinks and plastic bottles marked \"oral rehydration solution\". Which one should I buy?"
+    teach: { words: [棚, 経口補水液] }
+    next: pharm_hi
+
+  pharm_hi:
+    type: line
+    speaker: 薬剤師
+    text: こんばんは。今日は暑かったですね。飲み物をお探しですか。
+    source: authored
+    hints:
+      ja: 薬剤師さんが話しかけてきました。飲み物をさがしていますか、と聞いています。
+      note: 「お探しですか」＝探していますか（店の人のていねいな言い方）。
+      en: Good evening. It was hot today, wasn't it? Are you looking for a drink?
+    next: know_q
+
+  # Target family: not knowing, or knowing only the name (→ pharm_explain). Branch: はい、知っています and the like
+  # (→ pharm_know). Both are true answers for a customer; the story goes on either way. A bare はい／いいえ skips the
+  # point (知っています／知りません) and is rejected; 知っていません (the note's wrong negative) is rejected.
+  know_q:
+    type: input
+    speaker: 薬剤師
+    text: こちらの経口補水液は、ご存じですか。
+    source: authored
+    hints:
+      ja: 経口補水液を知っていますか、と聞かれました。知らなければ「いいえ、知りません」。名前だけなら「名前は知っています」。
+      note: 「ご存じですか」＝知っていますか（ていねいな言い方）。答える時は「知っています」「知りません」。「知っていません」とは言いません。
+      en: Do you know this oral rehydration solution?
+    accept:
+      - prefix: ['', いいえ、, いえ、]
+        core: [知りません, よく知りません, あまり知りません, 知らないです, よく知らないです, わかりません, よくわかりません, ちょっとわかりません, 存じません, 初めて聞きました, 名前は知っています, 名前だけ知っています, 名前だけは知っています, 名前は知っていますけど, 聞いたことはあります, 聞いたことがあります, 名前は聞いたことがあります, 聞いたことはありますけど, 見たことはあります, 見たことはありますけど, 少し知っています, あまり知らないです, 知らない, 聞いたことあります, 名前は聞いたことあります, 知りませんでした, 知らなかったです, 名前だけ, 名前だけです, 初めて見ました, 見たことはあるけど, 聞いたことはあるけど]
+    branches:
+      - accept:
+          - prefix: ['', はい、, ええ、]
+            core: [知っています, 知っていますけど, 飲んだことがあります, 飲んだことあります, 前に飲んだことがあります, 前に飲んだことあります, 一度飲んだことがあります, 存じています]
+        next: pharm_know
+    next: pharm_explain
+
+  pharm_explain:
+    type: line
+    speaker: 薬剤師
+    text: そうですよね。名前は知っていても、スポーツドリンクとどう違うか、知らない方も多いんですよ。
+    source: authored
+    hints:
+      ja: 名前を知っている人は多いですが、スポーツドリンクとの違いは、あまり知られていません。
+      note: 「知っていても」＝知っているけれど。「知らない」＝「知っていない」とは言いません。「方」＝人（ていねいな言い方）。
+      en: That's right. Lots of people know the name but don't know how it differs from a sports drink.
+    teach: { grammar: [g-shitte-iru] }
+    next: pharm_diff
+
+  pharm_know:
+    type: line
+    speaker: 薬剤師
+    text: そうですか。でしたら、もう知っていらっしゃるかもしれませんが、念のため、スポーツドリンクとの違いだけ。
+    source: authored
+    hints:
+      ja: もう知っているかもしれませんが、もう一度、二つの違いを説明します。
+      note: 「知っていらっしゃる」＝知っている（ていねいな言い方）。「念のため」＝もしもの時のために、もう一度。
+      en: I see. In that case you may know already, but just to be sure, only the difference from a sports drink.
+    teach: { words: [念のため], grammar: [g-shitte-iru] }
+    next: pharm_diff
+
+  pharm_diff:
+    type: line
+    speaker: 薬剤師
+    text: スポーツドリンクは、ふだん汗をかいた時に。経口補水液は、塩分が多くて糖分が少なめで、熱中症かなと思った時や、おなかを壊した時のように、もう具合が悪くなった時のためのものなんです。
+    source: authored
+    hints:
+      ja: スポーツドリンクは、汗をかいた時の飲み物です。経口補水液は、もう具合が悪い時の飲み物です。塩が多くて、甘くありません。
+      note: 「汗をかく」＝暑くて、体から水が出る。「塩分」＝塩の量。「糖分」＝さとうの量。「具合が悪い」＝体の調子がよくない。
+      en: Sports drinks are for ordinary sweating. Oral rehydration solution has more salt and less sugar; it's for when you already feel unwell, like when you think it might be heatstroke, or when you have an upset stomach.
+    teach: { words: [汗, 塩分, 糖分, 具合] }
+    next: pharm_sugiru
+
+  pharm_sugiru:
+    type: line
+    speaker: 薬剤師
+    text: ですから、元気な時に、毎日たくさん飲みすぎるのは、おすすめしません。塩分が多すぎることになりますので。
+    source: authored
+    hints:
+      ja: 元気な時に、経口補水液をたくさん飲むのは、よくありません。塩をとりすぎてしまいます。
+      note: 「飲みすぎる」＝ちょうどいいより多く飲んで、よくない。「多すぎる」＝ちょうどいいより多い。「おすすめしません」＝いいと思いません（ていねいな言い方）。
+      en: So when you're well, I don't recommend drinking a lot of it every day. You'd get too much salt.
+    teach: { words: [おすすめ], grammar: [g-sugiru] }
+    next: pharm_naide
+
+  pharm_naide:
+    type: line
+    speaker: 薬剤師
+    text: それから、のどが渇くまで待たないで、少しずつ、こまめに飲んでくださいね。渇いたと思った時には、もう体の水が足りなくなっていることが多いんです。
+    source: authored
+    hints:
+      ja: のどが渇く前に、少しずつ、何回も飲みます。のどが渇いた時は、もう水が足りないことが多いです。
+      note: 「待たないで、飲む」＝待つことをしないで、そのまま飲む。「こまめに」＝少しずつ、何回も。「渇く」＝のどに水がほしくなる。
+      en: And don't wait until you're thirsty; drink a little at a time, often. By the time you feel thirsty, your body is often already short of water.
+    teach: { words: [渇く, こまめ], grammar: [g-naide] }
+    next: c_cold
+
+  # Both fine (not tracked).
+  c_cold:
+    type: choice
+    text: こまめに、少しずつ。私は、いつも冷たいのを一気に飲んでしまう。
+    source: authored
+    hints:
+      ja: 薬剤師さんに、もう一つ聞いてみましょう。どちらを選んでもいいです。
+      note: 「一気に」＝一回で、全部。
+      en: Often, a little at a time. I always end up gulping down something cold in one go.
+    teach: { words: [一気に] }
+    options:
+      - { text: キンキンに冷やして、一気に飲むのが好きなんですけど……。, en: "I like it ice-cold and in one go, though...", next: pharm_cold }
+      - { text: 会社では一日中冷房の部屋なんですが、それでも飲んだほうがいいですか。, en: "At work I'm in an air-conditioned room all day. Should I still drink?", next: pharm_aircon }
+
+  pharm_cold:
+    type: line
+    speaker: 薬剤師
+    text: 暑い日は、気持ちいいですよね。でも、冷やしすぎたものを一気に飲むと、おなかが冷えてしまうこともあります。少し冷たいくらいを、少しずつがいいですよ。
+    source: authored
+    hints:
+      ja: とても冷たい飲み物を、一回でたくさん飲むと、おなかによくないこともあります。少しずつ飲みましょう。
+      note: 「冷やしすぎる」＝ちょうどいいより冷たくして、よくない。「冷える」＝冷たくなる。
+      en: On a hot day it does feel good. But gulping something chilled too much can chill your stomach too. Just cool, a little at a time, is best.
+    teach: { words: [冷える], grammar: [g-sugiru] }
+    next: buy_q
+
+  pharm_aircon:
+    type: line
+    speaker: 薬剤師
+    text: はい。冷房の部屋は乾燥していますから、汗をかいていないようでも、体から水分は出ていくんです。お仕事中も、机にお水を置いておくといいですよ。
+    source: authored
+    hints:
+      ja: 冷房の部屋でも、水を飲みましょう。空気がかわいているので、体の水がへります。
+      note: 「乾燥」＝空気に水が少ないこと。「水分」＝体や物の中の水。「〜ようでも」＝〜ように見えても。
+      en: Yes. Air-conditioned rooms are dry, so even when you don't seem to be sweating, water leaves your body. It's good to keep some water on your desk while you work.
+    teach: { words: [乾燥, 水分] }
+    next: buy_q
+
+  # Target: both, one of each (両方／一本ずつ). Branches: only the sports drink (→ buy_sports: the 薬剤師 suggests one
+  # 経口補水液 to keep) and only the 経口補水液 (→ buy_ors: the sports drink for everyday). Both rejoin at buy_both.
+  # どちらでもいいです is in neither list (it doesn't say what she buys).
+  buy_q:
+    type: input
+    speaker: 薬剤師
+    text: どちらになさいますか。
+    source: authored
+    hints:
+      ja: スポーツドリンクと経口補水液、どちらを買いますか。両方なら「両方ください」「一本ずつください」。
+      note: 「なさいますか」＝しますか（ていねいな言い方）。「両方」＝二つとも。「一本ずつ」＝一本と一本。
+      en: Which would you like?
+    accept:
+      - prefix: ['', じゃあ、, 両方、]
+        core: [一本ずつください, 一本ずつお願いします, 一本ずつにします, 一本ずつ, 一本ずつ買います]
+      - prefix: ['', じゃあ、]
+        core: [両方ください, 両方お願いします, 両方にします, 両方, 両方買います, 両方とも, 両方とも買います, 両方ともください, 二つともください, 二本ください, 両方もらいます, 両方いただきます, 両方をください, 両方で, 両方でお願いします, 両方買いたいです, 一本ずつもらえますか, 一本ずついただけますか]
+      - prefix: [スポーツドリンクと経口補水液を, 経口補水液とスポーツドリンクを, 両方を]
+        core: [一本ずつください, 一本ずつお願いします, 一本ずつ]
+      - スポーツドリンクと経口補水液をください
+      - 経口補水液とスポーツドリンクをください
+    branches:
+      - accept:
+          - prefix: ['', じゃあ、]
+            core: [スポーツドリンク, スポーツドリンクを, スポーツドリンクをください, スポーツドリンクを一本ください, スポーツドリンクにします, スポーツドリンクをお願いします, スポーツドリンクだけ, スポーツドリンクだけください, スポーツドリンクを一本, スポーツドリンクでお願いします, スポーツドリンクで]
+        next: buy_sports
+      - accept:
+          - prefix: ['', じゃあ、]
+            core: [経口補水液, 経口補水液を, 経口補水液をください, 経口補水液を一本ください, 経口補水液にします, 経口補水液をお願いします, 経口補水液だけ, 経口補水液だけください, 経口補水液を一本, 経口補水液でお願いします, 経口補水液で]
+        next: buy_ors
+    next: buy_both
+
+  buy_sports:
+    type: line
+    speaker: 薬剤師
+    text: かしこまりました。もしよければ、経口補水液も一本、おうちに置いておくと、いざという時に安心ですよ。
+    source: authored
+    hints:
+      ja: 経口補水液も一本買って、家に置いておくといい、と言われました。
+      note: 「いざという時」＝本当に困った時、急に必要になった時。
+      en: Certainly. If you like, keeping one oral rehydration solution at home too is reassuring for when you really need it.
+    teach: { words: [いざという時] }
+    next: buy_both
+
+  buy_ors:
+    type: line
+    speaker: 薬剤師
+    text: かしこまりました。ただ、元気な時の水分でしたら、スポーツドリンクやお水で十分ですよ。経口補水液は、いざという時のために、おうちに一本。
+    source: authored
+    hints:
+      ja: ふだんは、スポーツドリンクや水でいいです。経口補水液は、具合が悪い時のために、家に置いておきます。
+      note: 「十分」＝足りている。「いざという時」＝本当に困った時、急に必要になった時。
+      en: "Certainly. But for everyday water when you're well, a sports drink or water is plenty. The oral rehydration solution: one at home for when you really need it."
+    teach: { words: [いざという時] }
+    next: buy_both
+
+  buy_both:
+    type: line
+    text: スポーツドリンクを一本、経口補水液を一本。経口補水液は、家の冷蔵庫に入れておこう。
+    source: authored
+    hints:
+      ja: 二つの飲み物を、一本ずつ買うことにしました。
+      note: 「一本」＝ペットボトル一つ。「入れておく」＝あとのために、入れる。
+      en: One sports drink and one oral rehydration solution. The rehydration one can go in my fridge at home.
+    next: pharm_ame
+
+  pharm_ame:
+    type: line
+    speaker: 薬剤師
+    text: 汗をたくさんかく日は、塩あめもいいですよ。レジの横にございます。
+    source: authored
+    hints:
+      ja: 汗をかく日には、塩が入ったあめもいいです。レジのとなりにあります。
+      note: 「塩あめ」＝少し塩が入ったあめ。「ございます」＝あります（ていねいな言い方）。
+      en: On days when you sweat a lot, salt candy is good too. It's beside the till.
+    teach: { words: [塩あめ] }
+    next: c_suzuki
+
+  # Both fine (not tracked).
+  c_suzuki:
+    type: choice
+    text: 塩あめ。……そういえば、鈴木さんは、昼ごはんも忘れて勉強していた。一袋買って、明日、会社で配ろう。
+    source: authored
+    hints:
+      ja: 塩あめを買って、明日、会社のみんなにあげることにしました。薬剤師さんに、何と言いますか。
+      note: 「配る」＝一人一人にわたす。「そういえば」＝思い出した時に言う言葉。
+      en: Salt candy... Come to think of it, Suzuki-san forgot lunch to study. I'll buy a bag and hand them round at work tomorrow.
+    teach: { words: [配る] }
+    options:
+      - { text: 同僚が来週試験で、お昼も忘れて勉強しているんです。一袋ください。, en: "A colleague has an exam soon and forgets lunch to study. One bag, please.", next: pharm_suzuki }
+      - { text: 会社で、みんなで食べようと思います。一袋ください。, en: "I think we'll share them at work. One bag, please.", next: pharm_share }
+
+  pharm_suzuki:
+    type: line
+    speaker: 薬剤師
+    text: 試験の前は、食事も水分も、つい忘れてしまいますよね。熱中症は、汗をかかない部屋の中でもなることがあるって、意外と知らない方が多いんです。周りの方が、声をかけてあげるといいですよ。
+    source: authored
+    hints:
+      ja: 試験の前は、食べることや飲むことを忘れがちです。部屋の中でも熱中症になることを、知らない人が多いです。ほかの人が言ってあげるといいです。
+      note: 「知らない方が多い」＝知らない人が多い（「知っていない」とは言いません）。「意外と」＝思ったより。「周り」＝近くにいる人たち。「声をかける」＝話しかける。
+      en: Before an exam, people tend to forget meals and water. Surprisingly many people don't know you can get heatstroke indoors, even without sweating. It's good for those around them to say something.
+    teach: { words: [周り], grammar: [g-shitte-iru] }
+    next: c_wait
+
+  pharm_share:
+    type: line
+    speaker: 薬剤師
+    text: いいですね。塩あめは、汗をかく日に一つ、二つ。みなさん、名前は知っていても、なかなか自分では買わないものですから、喜ばれると思いますよ。
+    source: authored
+    hints:
+      ja: 塩あめは、みんな知っていますが、自分ではあまり買いません。会社の人は喜ぶと思います。
+      note: 「名前は知っていても」＝名前は知っているけれど。「喜ばれる」＝人によろこんでもらえる。
+      en: "That's nice. Salt candy: one or two on a sweaty day. Everyone knows the name but rarely buys it for themselves, so I think they'll be pleased."
+    teach: { grammar: [g-shitte-iru] }
+    next: c_wait
+
+  # Options 1 and 2 fine; option 3 is the slip (opening the drink before paying) → slip_reply → c_wait_again.
+  c_wait:
+    type: choice
+    text: 薬剤師さんは、薬を待っていたお客さんに呼ばれて、奥のカウンターへ行ってしまった。レジの前で、のどがからからだ。
+    source: authored
+    hints:
+      ja: 薬剤師さんは、ほかのお客さんの相手をしています。レジで待っています。とてものどがかわいています。
+      note: 「奥」＝入り口から遠いところ。「呼ばれる」＝人に「来てください」と言われる。
+      en: The pharmacist has been called over by a customer waiting for medicine and has gone to the counter at the back. At the till, my throat is parched.
+    options:
+      - { text: （そのまま、レジの前で待つ）, en: (Wait at the till.), next: pay }
+      - { text: すみません、お会計、お願いできますか。, en: "Excuse me, could I pay, please?", next: pay }
+      - text: （待っている間に、スポーツドリンクを開けて、一口飲む）
+        en: (While waiting, open the sports drink and take a sip.)
+        next: slip_reply
+        etiquette:
+          ja: 日本の店では、お金を払う前に、商品を開けたり使ったりしないのがふつうです。まだ店のものだからです。でも、本当に具合が悪い時は、店の人にそう言えば、すぐに対応してくれます。
+          en: In Japanese shops people usually don't open or use goods before paying, as they still belong to the shop. If you really feel unwell, though, saying so to the staff is the usual thing, and they will help at once.
+
+  slip_reply:
+    type: line
+    speaker: 薬剤師
+    text: あっ、お客様、お会計がまだですので……。すぐに伺いますね。もし、ご気分が悪いようでしたら、おっしゃってください。
+    source: authored
+    hints:
+      ja: まだお金を払っていません、と言われました。具合が悪い時は言ってください、とも言われました。
+      note: 「お会計」＝お金を払うこと。「伺う」＝行く（ていねいな言い方）。「おっしゃる」＝言う（ていねいな言い方）。
+      en: "Oh, excuse me, you haven't paid yet... I'll be right with you. If you're feeling unwell, please say."
+    teach: { words: [会計, 伺う] }
+    next: c_wait_again
+
+  c_wait_again:
+    type: choice
+    text: 顔が熱くなった。キャップを閉めて、レジに置き直す。
+    source: authored
+    hints:
+      ja: 開けたペットボトルを閉めて、レジに置きました。薬剤師さんに、何と言いますか。
+      note: 「置き直す」＝もう一度、置く。
+      en: My face goes hot. I close the cap and put the bottle back on the till.
+    options:
+      - { text: すみません、つい……。大丈夫です、待ちます。, en: "Sorry, I just... I'm fine, I'll wait.", next: pay }
+      - { text: すみません。開けてしまったので、これもお会計、お願いします。, en: "Sorry. I've opened it, so please ring this one up too.", next: pay }
+
+  pay:
+    type: line
+    speaker: 薬剤師
+    text: お待たせいたしました。スポーツドリンクと経口補水液、塩あめで、六百二十円でございます。
+    source: authored
+    hints:
+      ja: 全部で六百二十円です。
+      note: 「お待たせいたしました」＝待たせてしまいました（ていねいな言い方）。
+      en: Sorry to keep you waiting. The sports drink, the oral rehydration solution and the salt candy come to six hundred and twenty yen.
+    next: close
+
+  close:
+    type: line
+    text: 外に出て、スポーツドリンクを一口。少しずつ、こまめに。塩あめの袋は、明日のためにかばんに入れた。
+    source: authored
+    hints:
+      ja: 店の外で、少しだけ飲みました。塩あめは、明日会社に持っていきます。
+      note: 「一口」＝口に一回入れる量。「袋」＝物を入れる、紙やビニールのもの。
+      en: Outside, a sip of the sports drink. A little at a time, and often. The bag of salt candy goes in my bag for tomorrow.
+    next: done
+
+  done:
+    type: end
