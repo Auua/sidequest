@@ -1,0 +1,430 @@
+# Day 207, 夕方 at the office (Thursday 24 June 2027; all profiles; story ruling 5; C T). The 予備日 (canon 177), the
+#   day before go-live. The last bug: yesterday at the rehearsal (day206-rehearsal) Saturday's 十一時 demo slot, with
+#   one person waiting, showed 「待ち　－１人」 after 高橋さん and 鈴木さん each cancelled a booking there (the player had
+#   asked both by chat at once). Since the morning 藤井さん has tried to make it happen again on the test environment:
+#   twelve times, one cancellation or two one after the other, always correct. 藤井さん: 再現しないと、直しようがありません.
+#   鈴木さん worries about the switch-over tomorrow at 七時. 高橋さん: 今さら焦っても始まりませんわ; what was different
+#   yesterday? Yesterday two people pressed. The cancellation log for the slot: both at 一時五十二分十秒 — the same second
+#   (typed: 同じです／同時です…; 一時五十二分 alone gets 高橋さん's "look at the seconds too"). The cause: on each
+#   cancellation the program reads "how many are waiting now" and subtracts one; two in the same instant both read
+#   「一人」 and both subtract: －１人. 藤井さん's tests cancelled one at a time, so they never caught it. She writes a test
+#   that cancels two at the same moment: red at 五時四十分 (reproduced). The fix: stop subtracting and count the waiting
+#   customers again every time (数え直す); showing 0 for a minus is offered and turned down by 高橋さん (it only hides it).
+#   Fixed, all tests green by 七時四十分. 部長: good that it showed itself once at the rehearsal; it goes into tomorrow's
+#   switch-over (高橋さん switches at 七時 from the office; the player and 高橋さん at the showroom from 九時; controller
+#   ruling). 藤井さん offers to stay alone and run everything once more; saying お先に and leaving her is the slip; they
+#   go home together a little after 八時, into a hot, close night (the first 熱帯夜: day207-hot-night).
+# Canon before today: 172 (cancellation → mail to the first waiting), 177 (予備日 24 June), 185 (「待ち　○人」; nothing
+#   at zero), 187 (never release on a Friday evening; the text-sort bug), 165 (the UTC bug), 199 (demo data and test
+#   data apart), day206-rehearsal (the minus seen once at 一時五十二分; the screenshot).
+# Flow: open → fujii_tired (とき) → fujii_yougana (ようがない) → suzuki_worry (ようがない) → takahashi_calm (ても始まらない)
+#   → n_think (ても始まらない) → c_diff (both fine) → t_log → log (document) → q_time (typed; branch 一時五十二分 → t_sec →
+#   q_time) → n_same (とき) → t_explain (とき) → fujii_why (とき) → fujii_test → result (document) → fujii_red → c_fix
+#   (both reach t_count; option 1 via t_hide) → t_count → fix → bucho → fujii_stay → c_leave (choice; etiquette: leaving
+#   her alone → slip_leave → c_leave_again) → close (とき) → done.
+# Grammar (bring-back targets; all-profile nodes, no variants anywhere):
+#   g-toki (shaky/learning; third quest): fujii_tired (一つキャンセルしたときも、…), n_same (私がチャットで頼んだとき、…),
+#     t_explain (キャンセルが入ったときに、…), fujii_why (一つずつ順番にキャンセルしたときは、…), close (会社を出たとき、…).
+#     New vs day11 (a clinic) and day45 (a back-pain form).
+#   g-you-ga-nai: fujii_yougana (再現しないと、直しようがありません), suzuki_worry (説明のしようがないですよね). New vs
+#     day102 (田中先輩's old server).
+#   g-temo-hajimaranai: takahashi_calm (今さら焦っても始まりませんわ — the note's form, polite, with Kansai わ),
+#     n_think (焦っても始まらない). New vs day128 (藤井さん's first mistake).
+# Speech: 高橋さん polite with Kansai (〜ますわ, 〜ましょ, 〜とちゃいます, それや, 〜やと); 部長 plain and warm; 藤井さん and
+#   鈴木さん polite to the player; the player polite to 高橋さん and 部長, plain to 藤井さん (no first person in options;
+#   the narration's 私 is neutral: no male variants).
+# Etiquette point (hedged): when a junior offers to stay on alone late the night before a big day, saying お先に and
+#   leaving can feel like leaving her with it; people usually wrap up together or stay with her.
+# validate warnings kept: 本番, 枠, 予備日, 切り替え, 数え直す (authored glosses), 一時五十二分十秒／六月二十三日／十二回
+#   (merged readings), 1／52／10 (the digit accepts), 切り替える, しようが (説明のしようがない, split by kuromoji), せる.
+# Reads: none. Flags set: none.
+id: day207-last-bug
+title: 夕方・最後のバグ
+review: unreviewed
+start: open
+readings:
+  木曜日: もくようび
+  水曜日: すいようび
+  土曜日: どようび
+  五時: ごじ
+  七時: しちじ
+  九時: くじ
+  十一時: じゅういちじ
+  五時四十分: ごじよんじっぷん
+  七時四十分: しちじよんじっぷん
+  一時五十二分十秒: いちじごじゅうにふんじゅうびょう
+  一時五十二分: いちじごじゅうにふん
+  六月二十三日: ろくがつにじゅうさんにち
+  十二回: じゅうにかい
+  高橋: たかはし
+  鈴木: すずき
+  藤井: ふじい
+  井上: いのうえ
+  １人: ひとり
+  一人: ひとり
+  予備日: よびび
+  切り替え: { reading: きりかえ, base: 切り替え, pos: noun }
+  数え直す: かぞえなおす
+  数え直したら: { reading: かぞえなおしたら, base: 数え直す, baseReading: かぞえなおす }
+senses:
+  予備日: { gloss: "spare day (kept free in a schedule in case something goes wrong)" }
+  再現: { id: 1292640, sense: 2 }       # バグを再現する: "reproduction"
+  切り替え: { gloss: "switch-over (to a new system), changeover" }   # JMdict: "exchange, conversion"
+  数え直す: { gloss: "to count again, to recount" }
+  瞬間: { id: 1341210, sense: 1 }
+  引く: { id: 1169250, sense: 10 }      # 一を引く: "to subtract"
+  記録: { id: 1223440, sense: 1 }
+  本番: { gloss: "the live system (as opposed to the test environment)" }   # JMdict's senses are stage/performance
+  枠: { gloss: "slot (a booking time slot)" }
+  合う: { id: 1284430, sense: 2 }       # 数が合う: "to match, to be correct"
+  ちゃんと: { id: 1007720, sense: 2 }   # "properly"
+  いよいよ: { id: 1587670, sense: 2 }   # "at last"
+  回す: { id: 1199350, sense: 5 }       # テストを回す: "to start up, to run"
+nodes:
+  open:
+    type: line
+    text: 木曜日、五時。今日は、本番の前の予備日だ。藤井さんは、朝からずっと、昨日のマイナスを、テスト環境でもう一度出そうとしている。窓の外は、どんよりと蒸し暑い。
+    source: authored
+    hints:
+      ja: 木曜日の五時です。明日が本番です。藤井さんは、昨日のおかしな数を、もう一度出そうとしています。
+      note: 「予備日」＝何かあった時のために、あけておく日。「どんより」＝くもって、暗い様子。「蒸し暑い」＝暑くて、しめっている。
+      en: Thursday, five o'clock. Today is the spare day before the go-live. Since the morning Fujii-san has been trying to make yesterday's minus appear again on the test environment. Outside the window it's grey and sticky.
+    teach: { words: [予備日, 蒸し暑い] }
+    next: fujii_tired
+
+  fujii_tired:
+    type: line
+    speaker: fujii
+    text: 朝から十二回やりました。一つキャンセルしたときも、二つ続けてキャンセルしたときも、待ちはちゃんと消えるんです。一回も、マイナスになりません。
+    source: authored
+    hints:
+      ja: 藤井さんは、十二回ためしました。何回やっても、待ちの数は正しく消えます。マイナスは出ません。
+      note: 「〜たときも」＝〜した場合も。「続けて」＝間をあけないで、次々に。「消える」＝見えなくなる。
+      en: I've done it twelve times since this morning. When I cancel one, and when I cancel two in a row, the waiting count disappears properly. It never once goes minus.
+    teach: { words: [続ける, 消える], grammar: [g-toki] }
+    next: fujii_yougana
+
+  fujii_yougana:
+    type: line
+    speaker: fujii
+    text: ……再現しないと、直しようがありません。
+    source: authored
+    hints:
+      ja: もう一度同じことが起きないと、どこを直せばいいか、わかりません。
+      note: 「再現する」＝前に起きたことを、もう一度起こす。「〜ようがない」＝したくても、方法がない。
+      en: ...If I can't reproduce it, there's no way to fix it.
+    teach: { words: [再現], grammar: [g-you-ga-nai] }
+    next: suzuki_worry
+
+  suzuki_worry:
+    type: line
+    speaker: suzuki
+    text: 明日の朝七時には、本番に切り替えですよね。もし井上さんの前でマイナスが出たら、原因がわからないと、説明のしようがないですよね……。
+    source: authored
+    hints:
+      ja: 明日の朝、本番が始まります。井上さんの前でマイナスが出ても、理由がわからないので、説明できません。鈴木さんは心配しています。
+      note: 「切り替え」＝古いものから新しいものに変えること。「説明のしようがない」＝説明したくても、方法がない（名詞＋の＋しようがない）。
+      en: The switch-over to live is at seven tomorrow morning, isn't it? If the minus came up in front of Inoue-san and we didn't know the cause, there'd be no way to explain it...
+    teach: { words: [切り替え, 原因], grammar: [g-you-ga-nai] }
+    next: takahashi_calm
+
+  takahashi_calm:
+    type: line
+    speaker: takahashi
+    text: まあまあ。今さら焦っても始まりませんわ。昨日と今日で、何が違うんか。順番に考えましょ。
+    source: authored
+    hints:
+      ja: 今、あわてても、何もよくなりません。昨日と今日のちがいを、一つずつ考えましょう。
+      note: 「〜ても始まらない」＝〜しても、何にもならない。「今さら」＝もう遅い今になって。「焦る」＝早くしなければと、落ち着かなくなる。「違うんか」＝違うのか（関西の言い方）。
+      en: Now, now. There's no point panicking at this stage. What's different between yesterday and today? Let's think it through in order.
+    teach: { words: [焦る, 今さら], grammar: [g-temo-hajimaranai] }
+    next: n_think
+
+  n_think:
+    type: line
+    text: 焦っても始まらない、か。昨日の一時五十二分を、最初から思い出してみる。井上さんが席を外して、藤井さんが③を先にやろうと言って、私がチャットを送った。
+    source: authored
+    hints:
+      ja: あわてないで、昨日のことを、はじめから思い出します。
+      note: 「〜ても始まらない」＝しても意味がない。だから、次にすることを考える。「思い出す」＝前のことを、もう一度頭に浮かべる。
+      en: No point panicking, huh. I go back over yesterday at 1:52 from the start. Inoue-san stepped away, Fujii-san suggested doing ③ first, and I sent the chat message.
+    teach: { words: [思い出す], grammar: [g-temo-hajimaranai] }
+    next: c_diff
+
+  # Both fine (not tracked): either way, yesterday two people cancelled.
+  c_diff:
+    type: choice
+    text: 今日は、藤井さんが一人で、キャンセルを押していた。昨日は……。
+    source: authored
+    hints:
+      ja: 昨日と今日で、ちがうところは何でしょう。だれが、キャンセルを押しましたか。
+      note: 「押す」＝ボタンを指で強くさわる。
+      en: Today Fujii-san was pressing cancel on her own. Yesterday...
+    options:
+      - { text: 昨日は、高橋さんと鈴木さん、お二人が押しましたよね。, en: "Yesterday two people pressed: you and Suzuki-san, didn't you?", next: t_log }
+      - { text: 昨日は、私がチャットで頼んで、お二人がすぐに押してくださいました。, en: "Yesterday I asked by chat, and the two of you pressed straight away.", next: t_log }
+
+  t_log:
+    type: line
+    speaker: takahashi
+    text: ……そうか。押したん、一人とちゃいましたね。昨日の十一時の枠の記録、出してみます。
+    source: authored
+    hints:
+      ja: 昨日は、二人が押しました。高橋さんが、昨日のキャンセルの記録を見ます。
+      note: 「押したん」＝押したの（関西の言い方）。「ちゃいました」＝違いました。「記録」＝あったことを書いてのこしたもの。
+      en: ...Right. It wasn't just one person pressing, was it. Let me bring up yesterday's log for the eleven o'clock slot.
+    teach: { words: [記録] }
+    next: log
+
+  log:
+    type: line
+    style: document
+    text: 【キャンセルの記録　六月二十三日（水）　土曜日十一時の枠（デモ）】一時五十二分十秒　予約をキャンセル（高橋）　一時五十二分十秒　予約をキャンセル（鈴木）　待ち　１人　→　－１人
+    source: authored
+    hints:
+      ja: 昨日のキャンセルの記録です。高橋さんと鈴木さんのキャンセルの時間を、よく見てください。
+      note: 「〜秒」＝一分の六十分の一。時間は、秒まで書いてあります。
+      en: "[Cancellation log, Wed 23 June, Saturday 11:00 slot (demo)] 1:52:10 booking cancelled (Takahashi) · 1:52:10 booking cancelled (Suzuki) · waiting: 1 → −1"
+    next: q_time
+
+  # Target: the two times are the same (to the second). 一時五十二分 alone → t_sec (look at the seconds) → back here.
+  q_time:
+    type: input
+    speaker: takahashi
+    text: '{player}さん、二つのキャンセル、時間はどうなってます？'
+    source: authored
+    hints:
+      ja: 二つのキャンセルの時間を、秒までくらべてください。同じですか、ちがいますか。
+      note: 「どうなってます」＝どうなっていますか。時間は、二つとも「一時五十二分十秒」です。
+      en: "{player}-san, the two cancellations — what do the times say?"
+    accept:
+      - prefix: ['', はい、, 二つとも, 二つとも、, 秒まで, 秒まで、]
+        core: [同じです, 同じでした, 同じ時間です, 同じ時間でした, 同じ秒です, 同時です, 同時でした, 同じになっています, 同じ時間になっています, 一時五十二分十秒です, 一時五十二分十秒でした, 全く同じです, 全部同じです]
+      - 同じ
+      - 同時
+      - 同じ時間
+      - 一時五十二分十秒
+      - 1時52分10秒       # digits: the merged kanji time does not take them with seconds
+      - 1時52分10秒です
+      - 二つとも1時52分10秒です
+      - 一秒も違いません
+      - 全然違いません
+      - 違いません
+      - 同時に押しています
+      - 同時に押されています
+      - 同時にキャンセルしています
+      - 同時にキャンセルされています
+      - ぴったり同じです
+      - まったく同じ時間です
+    next: n_same
+    branches:
+      - { accept: [一時五十二分です, 一時五十二分, 一時五十二分でした, 二つとも一時五十二分です, 1時52分です, 1時52分], next: t_sec }
+
+  t_sec:
+    type: line
+    speaker: takahashi
+    text: 分だけやなくて、秒も見てください。そこが大事なんですわ。
+    source: authored
+    hints:
+      ja: 何分かだけでなく、何秒かも見てください。
+      note: 「〜だけやなくて」＝〜だけではなくて（関西の言い方）。
+      en: Not just the minutes — look at the seconds too. That's the important part.
+    next: q_time
+
+  n_same:
+    type: line
+    text: 同じ秒だ。私がチャットで頼んだとき、二人とも、すぐに押したのだ。今日の藤井さんは、一人で押していたから、一回も同じ秒にならなかった。
+    source: authored
+    hints:
+      ja: 二つのキャンセルは、同じ秒でした。チャットで頼んだ時に、二人がすぐ押したからです。
+      note: 「〜たとき」＝〜したその時に。「〜のだ」＝わかったことを、自分に強く言う。
+      en: The same second. When I asked by chat, they both pressed straight away. Today Fujii-san was pressing alone, so it never once landed in the same second.
+    teach: { words: [秒], grammar: [g-toki] }
+    next: t_explain
+
+  t_explain:
+    type: line
+    speaker: takahashi
+    text: わかりましたわ。キャンセルが入ったときに、プログラムは、まず「今、待ちは何人か」を読んで、一を引くんです。二つが同じ瞬間に来たら、二つとも「一人」と読んで、両方が一を引く。それで、マイナス一人や。
+    source: authored
+    hints:
+      ja: キャンセルがあると、プログラムは待ちの人数を読んで、一つ少なくします。二つが同時に来ると、両方が「一人」と読んで、二回少なくします。だから、マイナスになりました。
+      note: 「引く」＝ここでは、数を少なくする（引き算）。「瞬間」＝とても短い時間。「両方」＝二つとも。
+      en: Got it. When a cancellation comes in, the program first reads "how many are waiting right now" and takes away one. If two come in at the same instant, both read "one", and both take away one. That's your minus one.
+    teach: { words: [引く, 瞬間, 両方], grammar: [g-toki] }
+    next: fujii_why
+
+  fujii_why:
+    type: line
+    speaker: fujii
+    text: だから……。一つずつ順番にキャンセルしたときは、前のが終わってから次を読むので、ちゃんと合うんですね。
+    source: authored
+    hints:
+      ja: 一つずつキャンセルすると、前のキャンセルが終わってから次が始まるので、数が正しくなります。
+      note: 「順番に」＝一つずつ、決まった順に。「合う」＝ここでは、数が正しい。
+      en: So that's why... When I cancelled them one after the other, the next one only read the count after the previous one had finished, so it came out right.
+    teach: { words: [順番, 合う], grammar: [g-toki] }
+    next: fujii_test
+
+  fujii_test:
+    type: line
+    speaker: fujii
+    text: じゃあ、二つを同時にキャンセルするテストを書きます。それなら、再現できるはずです。
+    source: authored
+    hints:
+      ja: 藤井さんは、二つのキャンセルを同時にするテストを作ります。
+      note: 「同時に」＝同じ時に。「〜はず」＝理由があって、そう思う。
+      en: Then I'll write a test that cancels two at the same time. That should reproduce it.
+    teach: { words: [書く] }
+    next: result
+
+  result:
+    type: line
+    style: document
+    text: 【テスト結果　五時四十分】同時に二つキャンセル（待ち　１人）　期待した結果：待ちなし　本当の結果：－１人　失敗
+    source: authored
+    hints:
+      ja: 新しいテストが失敗しました。待ちがマイナスになりました。昨日と同じです。
+      note: 「期待」＝こうなるはずだと思うこと。「失敗」＝うまくいかないこと。
+      en: "[Test results, 5:40] Two cancellations at the same time (waiting: 1). Expected: nobody waiting. Actual: −1. Failed."
+    teach: { words: [期待] }
+    next: fujii_red
+
+  fujii_red:
+    type: line
+    speaker: fujii
+    text: 赤です……！ やっと、再現できました。
+    source: authored
+    hints:
+      ja: テストが赤になりました。やっと、昨日と同じことが起きました。
+      note: 「赤」＝ここでは、テストが失敗したしるし。「やっと」＝長く待ったあとで、ようやく。
+      en: It's red...! At last, I've reproduced it.
+    teach: { words: [やっと] }
+    next: c_fix
+
+  # Both lead to t_count (not tracked); option 1 first gets 高橋さん's "that only hides it" (t_hide).
+  c_fix:
+    type: choice
+    text: 原因は、わかった。あとは、どう直すかだ。
+    source: authored
+    hints:
+      ja: どう直すか、高橋さんに言ってみましょう。
+      note: 「あとは〜だ」＝残っているのは、〜だけだ。
+      en: We know the cause. All that's left is how to fix it.
+    options:
+      - { text: マイナスになったら、ゼロと表示するようにしましょうか。, en: "Shall we make it show zero when it goes minus?", next: t_hide }
+      - { text: 引き算をやめて、毎回、待っている人を数え直すのはどうですか。, en: "How about we stop subtracting and count the waiting customers again every time?", next: t_count }
+
+  t_hide:
+    type: line
+    speaker: takahashi
+    text: それやと、見た目がゼロになるだけで、数は間違ったままですわ。引き算をやめて、毎回、待っている人を数え直したら、どうです？
+    source: authored
+    hints:
+      ja: ゼロと見せても、本当の数はまちがっています。引き算ではなく、毎回、人数を数えるほうがいいです。
+      note: 「それやと」＝それだと（関西の言い方）。「見た目」＝見た感じ。「数え直す」＝もう一度、数える。
+      en: That way it'd only look like zero; the number would still be wrong. What if we stop subtracting and count the people waiting again every time?
+    teach: { words: [見た目, 数え直す] }
+    next: t_count
+
+  t_count:
+    type: line
+    speaker: takahashi
+    text: それや。毎回数え直したら、何回同時に来ても、ちゃんと合いますわ。藤井さんのテストを緑にしましょ。
+    source: authored
+    hints:
+      ja: 毎回数えれば、何回同時にキャンセルがあっても、数は正しくなります。藤井さんのテストが成功するように直しましょう。
+      note: 「それや」＝それだ（関西の言い方。いい考えだ、という意味）。「緑にする」＝テストが成功するようにする。
+      en: That's it. If we count again every time, it comes out right however many come in at once. Let's turn Fujii-san's test green.
+    teach: { words: [ちゃんと] }
+    next: fix
+
+  fix:
+    type: line
+    text: 待ちの数を引くところを、待っている人を毎回数え直すように変えた。高橋さんが見て、藤井さんがテストを回す。七時四十分、新しいテストも、ほかのテストも、全部緑になった。
+    source: authored
+    hints:
+      ja: プログラムを直しました。七時四十分に、テストが全部成功しました。
+      note: 「回す」＝ここでは、テストを動かす。「緑」＝テストが成功したしるし。
+      en: I change the part that subtracts from the waiting count so that it counts the waiting customers again every time. Takahashi-san checks it and Fujii-san runs the tests. At 7:40 the new test and all the others turn green.
+    teach: { words: [回す] }
+    next: bucho
+
+  bucho:
+    type: line
+    speaker: yamamoto
+    text: よく見つけたな。昨日の練習で一回出てくれて、よかった。本番で初めて出ていたら、大変だったぞ。明日の朝の切り替えに、これも入れられるか。
+    source: authored
+    hints:
+      ja: 部長は、練習の時にバグが見つかってよかった、と言っています。明日の朝、直したものを本番に入れられるか、聞いています。
+      note: 「〜てくれてよかった」＝〜してもらって、うれしい。ここでは、バグが練習の時に出たこと。「〜ぞ」＝男の人の、強めの話し言葉。
+      en: Good find. I'm glad it showed itself once at yesterday's rehearsal. If it had first turned up in the live system, we'd have been in trouble. Can this go into tomorrow morning's switch-over too?
+    teach: { words: [見つける] }
+    next: fujii_stay
+
+  fujii_stay:
+    type: line
+    text: 高橋さんが「入れられます。七時に、ここから切り替えます」と答えた。部長が帰ったあと、藤井さんが言った。「私、もう少し残って、全部のテストを、あと一回回してから帰ります」
+    source: authored
+    hints:
+      ja: 明日の朝七時に、高橋さんが切り替えます。藤井さんは、一人で残って、もう一回テストをすると言っています。
+      note: 「残る」＝ほかの人が帰っても、そこにいる。「あと一回」＝もう一回。
+      en: 'Takahashi-san answers, "It can. I''ll switch it over from here at seven." After the manager leaves, Fujii-san says, "I''ll stay a bit longer and run all the tests one more time before I go."'
+    teach: { words: [残る] }
+    next: c_leave
+
+  # Options 1 and 2 fine; option 3 is the slip (お先に, leaving her alone) → slip_leave → c_leave_again.
+  c_leave:
+    type: choice
+    text: もう八時前だ。藤井さんは、朝からずっと、このバグと向き合っていた。
+    source: authored
+    hints:
+      ja: 藤井さんは、一日中がんばりました。何と言いますか。
+      note: 「向き合う」＝逃げないで、まっすぐ取り組む。
+      en: It's nearly eight already. Fujii-san has been facing this bug since the morning.
+    options:
+      - { text: もう全部緑だよ。明日は早いし、今日は一緒に帰ろう。, en: "Everything's green now. We've an early start tomorrow — let's go home together today.", next: close }
+      - { text: じゃあ、一緒に回そう。終わったら、一緒に帰ろう。, en: "Then let's run them together. When it's done, we'll go home together.", next: close }
+      - text: そう？ じゃあ、お願いね。お先に。
+        en: "Really? Thanks then. I'll be off."
+        next: slip_leave
+        etiquette:
+          ja: 大事な日の前の夜、後輩が「一人で残ります」と言った時、「お先に」と先に帰ると、後輩に全部任せたように感じられることがあります。ふつうは、一緒に終わらせて、一緒に帰ります。
+          en: The night before a big day, when a junior offers to stay on alone, saying "I'll be off" and leaving can feel as if you have left it all to her. People usually finish up together and leave together.
+
+  slip_leave:
+    type: line
+    speaker: takahashi
+    text: ……いやいや。今日いちばんがんばったん、藤井さんですよ。一人で残していくのは、なしにしましょ。
+    source: authored
+    hints:
+      ja: 今日一番がんばったのは、藤井さんです。一人だけ残すのは、やめましょう。
+      note: 「がんばったん」＝がんばったの（関西の言い方）。「なしにする」＝やめる。
+      en: ...Now, now. The one who worked hardest today was Fujii-san. Let's not leave her here on her own.
+    next: c_leave_again
+
+  c_leave_again:
+    type: choice
+    text: 藤井さんが、少し困った顔で、こちらを見ている。
+    source: authored
+    hints:
+      ja: 言い直しましょう。一緒に帰ろう、と言います。
+      note: 「困った顔」＝どうしたらいいかわからない顔。
+      en: Fujii-san is looking at me, a little at a loss.
+    options:
+      - { text: ごめん。もう全部緑だし、今日は一緒に帰ろう。, en: "Sorry. Everything's green — let's go home together today.", next: close }
+      - { text: ごめん、一緒に回そう。終わったら、一緒に帰ろう。, en: "Sorry — let's run them together, and then go home together.", next: close }
+
+  close:
+    type: line
+    text: 八時すぎ、みんなで会社を出たとき、外はまだ、むっとする暑さだった。夜なのに、ちっとも涼しくない。明日は、七時に切り替え、九時にショールーム。いよいよ、本番だ。
+    source: authored
+    hints:
+      ja: 八時すぎに、会社を出ました。夜ですが、とても暑いです。明日は、いよいよ本番です。
+      note: 「〜たとき」＝〜したその時。「むっとする」＝暑くて、息がつまるような感じ。「いよいよ」＝待っていた時が、とうとう来る。
+      en: 'When we all leave the office a little after eight, outside it''s still stiflingly hot. It''s night, and not the least bit cool. Tomorrow: the switch-over at seven, the showroom at nine. At last, it''s the go-live.'
+    teach: { words: [いよいよ, 涼しい], grammar: [g-toki] }
+    next: done
+
+  done:
+    type: end
