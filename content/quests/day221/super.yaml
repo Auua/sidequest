@@ -1,0 +1,288 @@
+# Day 221, 夕方 六時半 at 駅前のスーパー (Thursday 8 July 2027; slot super; all profiles; story ruling 5; C T). Rain all
+#   day (ruling 1), so the player left her bicycle at home this morning and walks. On the way home from work she drops
+#   in for dinner: it's too hot to cook much. The 「夏野菜フェア」 by the entrance (new canon): なす 三本 ¥198, きゅうり
+#   三本 ¥158, トマト 四個入り ¥358, とうもろこし 一本 ¥128 / 三本で ¥348. A 店員 stacking corn: picked this morning;
+#   keep the husk on (the sweetness stays in); choose ones with plenty of brown silk (ひげ). Peeling back the husk to look
+#   is the slip. Typed: how many cobs (三本 → the deal; 一本／二本 → a short reply; 四本 or more → another; not
+#   tracked). The 店員's tip: cucumbers go further as 浅漬け than in a salad (salt in a bag and rub). On the way to the
+#   till she remembers the rice has run out (a five-kilo bag). The bags are so heavy her fingers hurt; the rain gets
+#   heavier on the way home. Dinner (choice, not tracked): 冷やし中華 with the cucumber and tomato | boiled corn.
+# Canon before today: 21/162/184 (駅前のスーパー; staff 接客敬語), 136/145 (her bicycle; rainy commutes), 212 (too hot
+#   to cook), day221-research (the same afternoon).
+# Flow: open (途中で: target) → corner (document) → n_plan → tenin_hello → c_corn (choice; etiquette: peeling the husk
+#   → tenin_slip → c_corn_again) → tenin_hige → q_count (typed; branches: fewer → tenin_fewer, more → tenin_more) →
+#   tenin_three → tenin_tip (よりむしろ: target) → n_rice (途中で: target) → n_heavy (ほど: target) → n_rain (途中で,
+#   ほど: targets) → c_dinner (both fine) → close → done.
+# Grammar (bring-back targets, every profile, no variants):
+#   g-tochuu: open (会社から帰る途中で、駅前のスーパーに寄った), n_rice (レジに行く途中で、お米の棚の前を通った), n_rain
+#     (家に帰る途中で、雨が強くなった). New vs day7, day30, day55 and day221-research: an errand on the way home.
+#   g-hodo-degree: n_heavy (指が痛くなるほど重い), n_rain (傘をさすのも大変なほどだ). New vs day133 and day221-research.
+#   g-yori-mushiro (the brief's optional third): tenin_tip (きゅうりは、サラダよりむしろ、浅漬けにすると…).
+# Speech: the 店員 接客敬語; the player polite to the 店員 with no first person (narration keeps 私), so no variants.
+# Etiquette point (hedged): in most shops you don't peel back corn husks or open packs to look before buying; peeled
+#   corn dries and loses its sweetness, and the next customer can't buy it; ask the staff instead.
+# validate warnings kept: ひげ (authored gloss), 六時半, 四個入り, 五キロ, 何本 (merged counters, not taught), 楽しめる／せる and 買える
+#   (potential forms in a line and an etiquette note), B (hint note).
+# Typed: q_count (三本 → next; 一本／二本 → tenin_fewer; 四本〜六本 → tenin_more; every count is fine).
+# New canon (docs/canon.md "Day 221 super"). Reads: none. Flags set: none.
+id: day221-super
+title: 夕方・夏野菜
+review: unreviewed
+start: open
+readings:
+  六時半: ろくじはん
+  夏野菜: なつやさい
+  三本: さんぼん
+  一本: いっぽん
+  二本: にほん
+  四本: よんほん
+  四個入り: よんこいり
+  五キロ: ごきろ
+  今朝: けさ
+  浅漬け: あさづけ
+  冷やし中華: ひやしちゅうか
+  何本: なんぼん
+  ひげ: ひげ
+  お得: おとく
+senses:
+  寄る: { id: 1219680, sense: 3 }      # スーパーに寄った: "to stop by"
+  夏野菜: { gloss: "summer vegetables" }
+  皮: { id: 1483800, sense: 2 }        # とうもろこしの皮: "rind, peel, husk"
+  ひげ: { gloss: "silk (the hair-like threads at the tip of a corncob)" }
+  浅漬け: 1754090                     # "lightly pickled vegetables"
+  なす: 1195240                       # 茄子 "aubergine", not 成す
+  お得: { id: 1002520, sense: 1 }      # "good-value"
+  ふさがる: { id: 1602570, sense: 3 }  # 両手がふさがる: "to be occupied"
+  とれる: { id: 1326990, sense: 3 }    # 今朝とれた: "to be harvested, to be picked"
+nodes:
+  open:
+    type: line
+    text: 夕方の六時半。会社から帰る途中で、駅前のスーパーに寄った。今日は一日じゅう雨なので、自転車は家に置いてきた。
+    source: authored
+    hints:
+      ja: 仕事のあと、家に帰る前に、スーパーに行きました。雨なので、今日は自転車ではありません。
+      note: 「帰る途中で」＝家に帰るあいだに。「寄る」＝どこかへ行くついでに、ほかの所に行く。
+      en: Half past six in the evening. On my way home from work, I drop into the supermarket by the station. It's rained all day, so I left my bike at home.
+    teach: { words: [寄る], grammar: [g-tochuu] }
+    next: corner
+
+  corner:
+    type: line
+    style: document
+    text: 【夏野菜フェア】なす　三本　百九十八円／きゅうり　三本　百五十八円／トマト　四個入り　三百五十八円／とうもろこし　一本　百二十八円　三本で　三百四十八円
+    source: authored
+    hints:
+      ja: 入り口の近くに、夏の野菜が並んでいます。とうもろこしは、三本買うと、少し安くなります。
+      note: 「夏野菜」＝夏においしくなる野菜。なす、きゅうり、トマト、とうもろこしなど。「〜入り」＝中に〜入っている。
+      en: "[Summer vegetable fair] Aubergines, three for ¥198 / Cucumbers, three for ¥158 / Tomatoes, pack of four ¥358 / Sweetcorn ¥128 each, three for ¥348"
+    teach: { words: [夏野菜, なす, きゅうり, とうもろこし] }
+    next: n_plan
+
+  n_plan:
+    type: line
+    text: 毎日蒸し暑くて、火を使う料理は、あまりしたくない。きゅうりとトマトがあれば、冷やし中華ができる。
+    source: authored
+    hints:
+      ja: 暑いので、料理をあまりしたくありません。きゅうりとトマトで、冷たい麺の料理を作ろうと思います。
+      note: 「蒸し暑い」＝暑くて、空気がしめっている。「冷やし中華」＝冷たい中華麺に、野菜などをのせた夏の料理。
+      en: It's muggy every day, and I don't much want to cook anything over a flame. With cucumber and tomato, I can make hiyashi chūka.
+    teach: { words: [蒸し暑い, 冷やし中華] }
+    next: tenin_hello
+
+  tenin_hello:
+    type: line
+    speaker: 店員
+    text: いらっしゃいませ。とうもろこし、今朝とれたばかりですよ。皮がついたままのほうが、甘さが逃げないんです。
+    source: authored
+    hints:
+      ja: 店の人が、とうもろこしは今朝とったものだと言っています。皮があるほうが、甘いままです。
+      note: 「とれる」＝ここでは、畑から収穫される。「皮」＝外側の、うすいもの。「逃げる」＝ここでは、なくなる。
+      en: Good evening. The sweetcorn was picked just this morning. With the husk left on, the sweetness doesn't escape.
+    teach: { words: [皮, 逃げる] }
+    next: c_corn
+
+  # Options 1 and 2 fine; option 3 is the slip (peeling the husk back to look) → tenin_slip → c_corn_again.
+  c_corn:
+    type: choice
+    text: 山のように積まれたとうもろこしを、一本手に取った。
+    source: authored
+    hints:
+      ja: とうもろこしを一本、持ってみました。どうしますか。
+      note: 「積む」＝上に、どんどん重ねて置く。「手に取る」＝手で持つ。
+      en: I pick up one cob from the heap.
+    options:
+      - { text: 甘いのは、どうやって選べばいいですか。, en: "How do I pick a sweet one?", next: tenin_hige }
+      - { text: おいしそうですね。どれがおすすめですか。, en: "They look good. Which would you recommend?", next: tenin_hige }
+      - text: （皮を少しむいて、中の粒を見る）
+        en: (Peel back a little of the husk to look at the kernels)
+        next: tenin_slip
+        etiquette:
+          ja: 多くの店では、買う前に、とうもろこしの皮をむいたり、袋を開けたりしないのがマナーです。皮をむいたとうもろこしは、早く乾いて、甘さも落ちてしまい、ほかのお客さんが買えなくなります。中が見たい時は、店の人に聞くといいです。
+          en: In most shops you don't peel back corn husks or open packs before buying. Peeled corn dries out fast and loses its sweetness, and the next customer can't buy it. If you want to know what's inside, ask the staff.
+
+  tenin_slip:
+    type: line
+    speaker: 店員
+    text: あ、お客様、申し訳ございません。皮をむくと、すぐに乾いてしまうので……。選び方でしたら、私がお教えしますね。
+    source: authored
+    hints:
+      ja: 皮をむくと、とうもろこしが乾いてしまいます。店の人が、選び方を教えてくれます。
+      note: 「乾く」＝水分がなくなる。「選び方」＝選ぶ方法。「お教えします」＝教えます（謙譲語）。
+      en: Oh, excuse me, I'm sorry. Once the husk is peeled it dries out straight away... If it's how to choose one, I'll show you.
+    teach: { words: [乾く] }
+    next: c_corn_again
+
+  c_corn_again:
+    type: choice
+    text: あわてて、皮をもとに戻した。
+    source: authored
+    hints:
+      ja: 皮を、元のように戻しました。店の人に、何と言いますか。
+      note: 「あわてる」＝急いで、落ち着かない様子。「もとに戻す」＝前のようにする。
+      en: Flustered, I fold the husk back into place.
+    options:
+      - { text: すみません。じゃあ、選び方を教えてください。, en: "Sorry. Then please show me how to choose.", next: tenin_hige }
+      - { text: 失礼しました。これは、私がいただきます。どれがおすすめですか。, en: "Sorry about that. I'll take this one. Which others would you recommend?", next: tenin_hige }
+
+  tenin_hige:
+    type: line
+    speaker: 店員
+    text: 先のひげが茶色くて、たくさん出ているのが、実がよく詰まっているんです。……こちらなんか、いいですよ。何本になさいますか。
+    source: authored
+    hints:
+      ja: ひげが茶色くて、多いとうもろこしは、中がよく詰まっています。何本買いますか。「三本ください」のように答えましょう。
+      note: 「ひげ」＝とうもろこしの先に出ている、細い糸のようなもの。「詰まる」＝中が、いっぱいになる。「何本」＝いくつ（細長い物を数える）。
+      en: Ones with plenty of brown silk at the tip are well filled. ...This one's good, for instance. How many would you like?
+    teach: { words: [ひげ, 詰まる] }
+    next: q_count
+
+  # Any count is fine (not tracked): three is the deal (→ next); one or two → tenin_fewer; four to six → tenin_more.
+  q_count:
+    type: input
+    speaker: 店員
+    text: 一本でも、三本でも、どうぞ。
+    source: authored
+    hints:
+      ja: とうもろこしを何本買うか、店の人に言いましょう。三本だと、安くなります。
+      note: 「本」＝細長い物を数える言葉。いっぽん、にほん、さんぼん、と読み方が変わります。
+      en: One or three, whatever you like.
+    accept:
+      - prefix: ['', じゃあ、, それじゃあ、]
+        core: [三本, 三つ, 三つください, 三つお願いします, とうもろこしを三本ください, とうもろこしを三本お願いします, とうもろこし三本ください, 三本ください, 三本お願いします, 三本でお願いします, 三本にします, 三本いただきます, 三本もらいます, 三本で, 三本買います, 三本をお願いします, 三本をください]
+    next: tenin_three
+    branches:
+      - accept:
+          - prefix: ['', じゃあ、, それじゃあ、]
+            core: [一本, 一本ください, 一本お願いします, 一本でお願いします, 一本にします, 一本いただきます, 一本で, 一本だけ, 一本だけください, 一本だけお願いします, 二本, 二本ください, 二本お願いします, 二本でお願いします, 二本にします, 二本いただきます, 二本で, これを一本, これを一本ください, これ一本ください, 一つ, 一つください, 一つお願いします, 二つ, 二つください, 二つお願いします, とうもろこしを一本ください, とうもろこしを二本ください, とうもろこし一本ください, これをください, これをお願いします, これください]
+        next: tenin_fewer
+      - accept:
+          - prefix: ['', じゃあ、, それじゃあ、]
+            core: [四本, 四つください, 六つください, 四本ください, 四本お願いします, 四本にします, 五本, 五本ください, 五本お願いします, 五本にします, 六本, 六本ください, 六本お願いします, 六本にします]
+        next: tenin_more
+
+  tenin_fewer:
+    type: line
+    speaker: 店員
+    text: かしこまりました。三本ですと少しお得なんですが、一人分なら、そのくらいがちょうどいいですね。
+    source: authored
+    hints:
+      ja: 店の人は、三本のほうが安いけれど、一人ならそれでいい、と言っています。
+      note: 「お得」＝安くて、得をすること。「一人分」＝一人が使う量。
+      en: Certainly. Three works out a little cheaper, but for one person, that's just about right.
+    teach: { words: [お得] }
+    next: tenin_tip
+
+  tenin_more:
+    type: line
+    speaker: 店員
+    text: たくさんですね、ありがとうございます。ゆでてから冷凍しておくと、長く楽しめますよ。
+    source: authored
+    hints:
+      ja: たくさん買う時は、ゆでて冷凍すると、長く食べられます。
+      note: 「ゆでる」＝お湯で煮る。「冷凍」＝こおらせて、長くとっておくこと。
+      en: That's a lot, thank you. If you boil them and freeze them, you can enjoy them for a long time.
+    teach: { words: [ゆでる, 冷凍] }
+    next: tenin_tip
+
+  tenin_three:
+    type: line
+    speaker: 店員
+    text: 三本ですね。三本で、三百四十八円になります。ゆでる時は、皮を二、三枚残しておくと、甘くなりますよ。
+    source: authored
+    hints:
+      ja: 三本で、三百四十八円です。皮を少し残して、ゆでるといいです。
+      note: 「ゆでる」＝お湯で煮る。「残す」＝全部取らないで、少しそのままにする。
+      en: Three, then. Three comes to ¥348. When you boil them, leave two or three leaves of husk on and they come out sweeter.
+    teach: { words: [ゆでる, 残す] }
+    next: tenin_tip
+
+  tenin_tip:
+    type: line
+    speaker: 店員
+    text: それから、きゅうりも今がいちばんです。サラダよりむしろ、浅漬けにすると、たくさん食べられますよ。袋に塩と入れて、もむだけです。
+    source: authored
+    hints:
+      ja: きゅうりは、サラダにするより、浅漬けにするほうが、たくさん食べられます。袋に塩と入れて、手でもみます。
+      note: 「AよりむしろB」＝Aと思うかもしれないが、Bのほうがいい。「浅漬け」＝野菜を、短い時間だけ塩などにつけたもの。「もむ」＝手で、何度もおす。
+      en: And cucumbers are at their best right now, too. Rather than a salad, make them into a quick pickle and you can eat lots. Just put them in a bag with salt and rub.
+    teach: { words: [浅漬け, もむ], grammar: [g-yori-mushiro] }
+    next: n_rice
+
+  n_rice:
+    type: line
+    text: レジに行く途中で、お米の棚の前を通った。……そうだ、お米が、もうほとんどなかった。五キロの袋を、かごに入れた。
+    source: authored
+    hints:
+      ja: レジに行くあいだに、お米の売り場がありました。家のお米が、もうありません。五キロのお米を買います。
+      note: 「レジに行く途中で」＝レジに行くあいだに。「棚」＝物を置く、板のある所。
+      en: On my way to the till I pass the rice shelves. ...That's right, there was hardly any rice left at home. I put a five-kilo bag in the basket.
+    teach: { words: [棚], grammar: [g-tochuu] }
+    next: n_heavy
+
+  n_heavy:
+    type: line
+    text: レジを出ると、袋は二つになった。お米と野菜で、指が痛くなるほど重い。
+    source: authored
+    hints:
+      ja: 買い物の袋が二つになりました。とても重くて、指が痛くなりそうです。
+      note: 「指が痛くなるほど重い」＝指が痛くなるくらい、とても重い。
+      en: Past the till I've got two bags. With the rice and vegetables, they're so heavy my fingers hurt.
+    teach: { words: [指], grammar: [g-hodo-degree] }
+    next: n_rain
+
+  n_rain:
+    type: line
+    text: 家に帰る途中で、雨が強くなった。両手がふさがっていて、傘をさすのも大変なほどだ。
+    source: authored
+    hints:
+      ja: 家に帰るあいだに、雨が強くなりました。両方の手に袋を持っているので、傘を持つのも大変です。
+      note: 「ふさがる」＝ほかのことに使えない。「傘をさす」＝傘を開いて、持つ。「大変なほどだ」＝とても大変だ。
+      en: On my way home, the rain gets heavier. Both hands are full, so even holding an umbrella is a struggle.
+    teach: { words: [ふさがる, 傘], grammar: [g-tochuu, g-hodo-degree] }
+    next: c_dinner
+
+  # Both fine (not tracked).
+  c_dinner:
+    type: choice
+    text: やっと家に着いた。腕が、まだじんじんしている。晩ご飯は、どうしよう。
+    source: authored
+    hints:
+      ja: 家に着きました。今日の晩ご飯を決めましょう。どちらを選んでもいいです。
+      note: 「じんじんする」＝しびれるように痛い。「晩ご飯」＝夜のご飯。
+      en: Home at last. My arms are still tingling. What shall I have for dinner?
+    options:
+      - { text: きゅうりとトマトで、冷やし中華にしよう。, en: "Hiyashi chūka with the cucumber and tomato.", next: close }
+      - { text: まず、とうもろこしをゆでよう。, en: "Boil some sweetcorn first.", next: close }
+
+  close:
+    type: line
+    text: お米を台所の床に下ろすと、やっと腕が軽くなった。窓の外では、まだ雨が降っている。
+    source: authored
+    hints:
+      ja: 重いお米を、台所に置きました。外は、まだ雨です。
+      note: 「下ろす」＝持っていた物を、下に置く。
+      en: When I set the rice down on the kitchen floor, my arms finally feel light again. Outside the window, it's still raining.
+    next: done
+
+  done:
+    type: end
