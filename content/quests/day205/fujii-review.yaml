@@ -1,0 +1,300 @@
+# Day 205, 夕方 at the office (Tuesday 22 June 2027; all profiles; story ruling 3; C). News 205: heavy rain, trains
+#   late (this morning, day205-train-delay). The 受付向けの説明書 went to 井上さん this morning; she replied before lunch
+#   that it is easy to follow (one line in passing). At 五時半, after 藤井さん has gone home, 部長 asks the player, one of
+#   藤井さん's two 指導係 (canon 123: the player and 鈴木さん), into the 会議室 for five minutes: 藤井さん's 試用期間 ends 30
+#   June and her 本配属 is 1 July; before he talks to 人事 he wants the player's view (he will ask 鈴木さん too). The
+#   player asks whether her view is really the one he wants (のでしょうか). Good points (choice, not tracked): writing the
+#   test first (canon 187) | thinking of the person who uses the screen (the 「保存していません」 warning, canon 194).
+#   部長 recalls April's main-branch push (canon 128): mistakes or not, she has never made the same one twice and now asks
+#   at once (にしても); thanks to her warning 井上さん won't have to type a booking again (ずに済む). One thing to grow
+#   (choice, not tracked): asking for help sooner (her afternoon alone on the sort bug, canon 187) | saying what she
+#   thinks out loud (canon 199–200: うまく言えなくて). Commenting on her quiet personality instead of her work is the
+#   slip. The player asks when the result comes (のでしょうか); 部長: after 30 June, with 人事; whatever happens, keep
+#   today's talk to herself for now (何にしても). No result this week (controller ruling); later quests must not quote what
+#   the player said.
+# Canon before today: 92 (鈴木さん's 評価シート and 所見, written; echoed here only in that 部長 again asks the 指導係),
+#   123 (藤井さん joins; 指導係), 128 (main branch), 187 (first solo fix, test first), 194 (保存していません), 197 (her two
+#   added tests), 199–200 (blamed; 「うまく言えなくて」), 204 (her word card).
+# Flow: open → fujii_bye → buchou_call → buchou_ask → n_ask (のでしょうか: target) → buchou_why → c_good (both fine) →
+#   buchou_good → buchou_mistake (にしても: target) → buchou_warning (ずに済む: target) → buchou_grow → c_grow (choice;
+#   etiquette: her personality → slip_grow → c_grow_again) → buchou_grow_ok → n_ask2 (のでしょうか: target) →
+#   buchou_result (何にしても: target) → buchou_thanks → close → done.
+# Grammar (bring-back targets; every node all-profile, no variants):
+#   g-ni-shite-mo: buchou_mistake (ミスはあったにしても、同じミスは、二度としていない), buchou_result (何にしても、今日の話は…).
+#     New vs day125 and this morning's train: a probation review.
+#   g-no-deshou-ka: n_ask (「私の意見で、よろしいのでしょうか」, the player's words in narration), n_ask2 (「結果は、いつごろ
+#     分かるのでしょうか」). New vs day44 and this morning's station: asking 部長 softly.
+#   g-te-sumu (plan: if natural): buchou_warning (井上さんも、入力をやり直さずに済む).
+# Speech: 部長 plain and warm (私; 〜な, 〜だろう, 〜てくれ, 〜かな); 藤井さん polite. The player polite to 部長; her quoted
+#   words use 私, natural for either gender in polite speech, so no male variants.
+# Etiquette point (hedged): when asked about a junior's work, people usually speak about how they work, not about their
+#   personality (quiet, not cheerful enough).
+# validate warnings kept: 五時半, 六月三十日, 七月一日, 三か月 (merged for their readings), 指導係 (authored gloss pin), せる
+#   (causatives).
+# Reads: none. Flags set: none.
+id: day205-fujii-review
+title: 夕方・藤井さんの三か月
+review: unreviewed
+start: open
+readings:
+  火曜日: かようび
+  五時半: ごじはん
+  五分: ごふん
+  三十日: さんじゅうにち
+  六月三十日: ろくがつさんじゅうにち
+  七月一日: しちがつついたち
+  三か月: さんかげつ
+  四月: しがつ
+  二度: にど
+  藤井: ふじい
+  鈴木: すずき
+  井上: いのうえ
+  試用期間: しようきかん
+  本配属: ほんはいぞく
+  指導係: しどうがかり
+  人事: じんじ
+  一人: ひとり
+  説明書: せつめいしょ
+  会議室: かいぎしつ
+senses:
+  試用期間: 1312560
+  本配属: { gloss: "permanent assignment (after probation)" }
+  指導係: { gloss: "mentor, the person in charge of training a new employee" }
+  人事: { id: 1367870, sense: 2 }       # 人事と話す: "personnel affairs, human resources"
+  意見: { id: 1156530, sense: 1 }       # "opinion, view"
+  件: { id: 1255940, sense: 1 }         # メインブランチの件: "matter, affair, case"
+  課題: { id: 1195820, sense: 3 }       # これからの課題: "task, challenge"
+  昼前: { id: 1426380, sense: 2 }       # "just before noon"
+  確か: { id: 1596930, sense: 2 }       # 人の目が確か: "reliable"
+  入力: { id: 1466850, sense: 2 }       # 予約を入力: "(data) entry"
+nodes:
+  open:
+    type: line
+    text: 火曜日の夕方、五時半。雨は、昼過ぎに少し弱くなった。朝送った受付向けの説明書には、昼前に井上さんから「とても分かりやすいです」と返事が来ていた。
+    source: authored
+    hints:
+      ja: 夕方です。朝、受付のための説明書を、井上さんに送りました。井上さんは、分かりやすいと言ってくれました。
+      note: 「受付向け」＝受付の人のために作った。「昼前」＝十二時より少し前。
+      en: 'Tuesday evening, half past five. The rain eased off a little after noon. Inoue-san replied before lunch to the reception manual I sent this morning: "Very easy to follow."'
+    teach: { words: [説明書, 昼前] }
+    next: fujii_bye
+
+  fujii_bye:
+    type: line
+    speaker: fujii
+    text: お先に失礼します。今日は、雨が弱いうちに帰ります。
+    source: authored
+    hints:
+      ja: 藤井さんは、雨が強くなる前に、先に帰ります。
+      note: 「〜うちに」＝その間に。変わる前に。
+      en: I'll be off first. I'm heading home while the rain's lighter.
+    next: buchou_call
+
+  buchou_call:
+    type: line
+    speaker: yamamoto
+    text: '{player}さん、ちょっといいかな。会議室で、五分だけ。'
+    source: authored
+    hints:
+      ja: 部長は、あなたと会議室で、少し話したいです。
+      note: 「ちょっといいかな」＝少し時間がありますか（やわらかい聞き方）。
+      en: "{player}-san, have you got a moment? In the meeting room, just five minutes."
+    teach: { words: [会議室] }
+    next: buchou_ask
+
+  buchou_ask:
+    type: line
+    speaker: yamamoto
+    text: 藤井さんの試用期間が、六月三十日で終わる。七月一日から、本配属だ。人事と話す前に、指導係として、{player}さんの意見を聞かせてほしいんだ。鈴木さんにも、あとで聞く。
+    source: authored
+    hints:
+      ja: 藤井さんの、会社に入ってからの試しの期間が、もうすぐ終わります。部長は、藤井さんを教えているあなたの考えを聞きたいです。
+      note: 「試用期間」＝新しく入った人を、しばらく試してみる期間。「本配属」＝その期間のあとで、正式に決まる部署。「指導係」＝新しい人に、仕事を教える係。
+      en: Fujii-san's probation ends on the thirtieth of June. From the first of July she's permanently assigned. Before I talk to HR, I'd like to hear your view, as her mentor. I'll ask Suzuki-san later as well.
+    teach: { words: [試用期間, 指導係, 意見, 人事] }
+    next: n_ask
+
+  n_ask:
+    type: line
+    text: 「私の意見で、よろしいのでしょうか」。思わず、そう聞いていた。人の評価なんて、私にできるだろうか。
+    source: authored
+    hints:
+      ja: あなたは、自分の考えでいいのか、部長にていねいに聞きました。人を評価するのは、むずかしいと思っています。
+      note: 「〜のでしょうか」＝ていねいに、やわらかく聞く言い方。「評価」＝人や物が、どのくらいいいかを決めること。「思わず」＝考える前に。
+      en: '"Is my opinion really what you need?" I hear myself asking. Can I really judge another person?'
+    teach: { words: [評価, 思わず], grammar: [g-no-deshou-ka] }
+    next: buchou_why
+
+  buchou_why:
+    type: line
+    speaker: yamamoto
+    text: もちろん。毎日、隣で一緒に仕事をしている人の目が、一番確かなんだ。紙に書かなくていい。思ったことを、そのまま聞かせてくれ。
+    source: authored
+    hints:
+      ja: 部長は、毎日一緒に働いている人の意見が、一番正しいと思っています。書かないで、話してくれればいいです。
+      note: 「確か」＝まちがいがない。「そのまま」＝変えないで。
+      en: Of course. The eyes of the person working beside her every day are the most reliable. No need to write anything. Just tell me what you think, as it is.
+    teach: { words: [確か] }
+    next: c_good
+
+  # Both fine (not tracked).
+  c_good:
+    type: choice
+    text: まず、藤井さんのいいところ。三か月を思い出す。
+    source: authored
+    hints:
+      ja: 藤井さんのいいところを、一つ選びましょう。どちらを選んでもいいです。
+      note: 「三か月」＝三つの月の間。四月、五月、六月。
+      en: First, her strong points. I think back over the three months.
+    options:
+      - { text: 直す前に、まず失敗するテストを書くところです。自分の修正も、テストで確かめています。, en: "She writes a failing test before fixing anything. She checks her own fixes with tests too.", next: buchou_good }
+      - { text: 使う人の立場で考えるところです。「保存していません」の注意も、藤井さんの考えです。, en: "She thinks from the user's point of view. The \"not saved\" warning was her idea.", next: buchou_good }
+
+  buchou_good:
+    type: line
+    speaker: yamamoto
+    text: うん、私もそう見ている。ていねいな仕事をする人だ。
+    source: authored
+    hints:
+      ja: 部長も、同じ考えです。藤井さんは、仕事をていねいにします。
+      note: 「そう見ている」＝そう思っている。
+      en: Yes, that's how I see it too. She does careful work.
+    next: buchou_mistake
+
+  buchou_mistake:
+    type: line
+    speaker: yamamoto
+    text: 四月には、メインブランチの件もあったな。でも、ミスはあったにしても、同じミスは、二度としていない。それに、困ったら、すぐ聞きに来るようになった。
+    source: authored
+    hints:
+      ja: 四月に、藤井さんは大きなミスをしました。でも、そのあと、同じミスはしていません。困った時は、すぐ人に聞きます。
+      note: 「〜にしても」＝〜ということを考えても、それでも。「件」＝こと、できごと。「二度と〜ない」＝もう、一回も〜ない。
+      en: There was the main-branch business in April. But mistakes or not, she's never made the same one twice. And now she comes to ask straight away when she's stuck.
+    teach: { words: [件, 二度と], grammar: [g-ni-shite-mo] }
+    next: buchou_warning
+
+  buchou_warning:
+    type: line
+    speaker: yamamoto
+    text: あの「保存していません」も、いい仕事だった。あれのおかげで、井上さんも、予約を入力し直さずに済む。
+    source: authored
+    hints:
+      ja: 藤井さんの注意のおかげで、井上さんは、予約をもう一回入力しなくてよくなります。
+      note: 「〜ずに済む」＝〜しなくてよくなる。「入力し直す」＝もう一度、入力する。
+      en: That "not saved" warning was good work too. Thanks to it, Inoue-san won't have to type bookings in all over again.
+    teach: { words: [入力], grammar: [g-te-sumu] }
+    next: buchou_grow
+
+  buchou_grow:
+    type: line
+    speaker: yamamoto
+    text: じゃあ、これからの課題は、なんだと思う？ 一つでいい。
+    source: authored
+    hints:
+      ja: 次は、藤井さんがこれからがんばるとよいことを、一つ答えます。
+      note: 「課題」＝これから、よくしなければならないこと。
+      en: Then what do you think she needs to work on from here? Just one thing.
+    teach: { words: [課題] }
+    next: c_grow
+
+  # Options 1 and 2 fine (not tracked); option 3 is the slip (her personality, not her work) → slip_grow → c_grow_again.
+  c_grow:
+    type: choice
+    text: 藤井さんがこれから伸びるところ。何と言おう。
+    source: authored
+    hints:
+      ja: 藤井さんの、これからの課題を選びましょう。部長が聞いているのは、仕事のことです。
+      note: 「伸びる」＝ここでは、もっとよくなる。
+      en: Where she can grow from here. What shall I say?
+    options:
+      - { text: 一人で長く悩む前に、もう少し早く声をかけることだと思います。, en: "I think it's asking for help a bit sooner, before struggling alone for a long time.", next: buchou_grow_ok }
+      - { text: 自分の考えを、もっとはっきり言葉にすることだと思います。, en: "I think it's putting her own ideas into words more clearly.", next: buchou_grow_ok }
+      - text: もう少し明るく、たくさん話してくれるといいと思います。
+        en: "I think it would be good if she were a bit more cheerful and talked more."
+        next: slip_grow
+        etiquette:
+          ja: 後輩の評価を聞かれた時は、性格より、仕事のやり方について話すことが多いです。「静か」「明るくない」は、その人らしさで、課題とは言いにくいです。
+          en: When asked about a junior's work, people usually talk about how they work rather than their personality. Being quiet or not very cheerful is part of who someone is, and hard to call something to work on.
+
+  slip_grow:
+    type: line
+    speaker: yamamoto
+    text: うーん。静かなのは、藤井さんの性格だ。それに、仕事では、ちゃんと話しているだろう。仕事の話をしよう。
+    source: authored
+    hints:
+      ja: 部長は、性格のことではなく、仕事のことを聞いています。
+      note: 「性格」＝その人が、生まれつき持っている考え方や感じ方。
+      en: Hmm. Being quiet is just her nature. And she speaks up fine when it comes to work, doesn't she? Let's talk about the work.
+    teach: { words: [性格] }
+    next: c_grow_again
+
+  c_grow_again:
+    type: choice
+    text: そうだった。聞かれているのは、仕事のことだ。
+    source: authored
+    hints:
+      ja: 藤井さんの仕事の課題を、もう一度選びましょう。
+      note: 「そうだった」＝忘れていたことを、思い出した時の言葉。
+      en: Of course. It's her work he's asking about.
+    options:
+      - { text: 一人で長く悩む前に、もう少し早く声をかけることだと思います。, en: "I think it's asking for help a bit sooner, before struggling alone for a long time.", next: buchou_grow_ok }
+      - { text: 自分の考えを、もっとはっきり言葉にすることだと思います。, en: "I think it's putting her own ideas into words more clearly.", next: buchou_grow_ok }
+
+  buchou_grow_ok:
+    type: line
+    speaker: yamamoto
+    text: なるほど。それは、本人にも伝えていいことだね。手帳に書いておくよ。
+    source: authored
+    hints:
+      ja: 部長は、あなたの意見を、手帳に書きました。藤井さんに伝えてもいい意見です。
+      note: 「本人」＝その人自身。ここでは藤井さん。「手帳」＝予定やメモを書く、小さいノート。
+      en: I see. That's something we can tell her ourselves, too. I'll write it in my planner.
+    teach: { words: [本人, 手帳] }
+    next: n_ask2
+
+  n_ask2:
+    type: line
+    text: 部長が手帳を閉じた。「結果は、いつごろ分かるのでしょうか」と聞くと、部長は、窓の外の雨を見た。
+    source: authored
+    hints:
+      ja: あなたは、藤井さんの結果がいつ分かるのか、ていねいに聞きました。
+      note: 「〜のでしょうか」＝ていねいに、やわらかく聞く言い方。「結果」＝最後に決まったこと。
+      en: 'The manager closes his planner. When I ask, "Roughly when will we know the result?", he looks out of the window at the rain.'
+    teach: { words: [結果], grammar: [g-no-deshou-ka] }
+    next: buchou_result
+
+  buchou_result:
+    type: line
+    speaker: yamamoto
+    text: 三十日が過ぎてから、人事と話して決める。何にしても、今日の話は、まだ藤井さんには言わないでおいてくれ。
+    source: authored
+    hints:
+      ja: 結果は、六月三十日のあとで決まります。それまで、今日話したことは、藤井さんに言わないでください。
+      note: 「何にしても」＝どんな場合でも。「〜ないでおく」＝しないままにしておく。
+      en: Once the thirtieth has passed, I'll talk it over with HR and decide. Whatever happens, keep today's talk from Fujii-san for now.
+    teach: { grammar: [g-ni-shite-mo] }
+    next: buchou_thanks
+
+  buchou_thanks:
+    type: line
+    speaker: yamamoto
+    text: ありがとう。藤井さんの指導係が、{player}さんでよかったよ。
+    source: authored
+    hints:
+      ja: 部長は、あなたが藤井さんを教える係で、よかったと言っています。
+      note: 「〜でよかった」＝〜だったので、うれしい、安心した。
+      en: Thank you. I'm glad you're her mentor.
+    next: close
+
+  close:
+    type: line
+    text: 席に戻ると、藤井さんの机に、昨日の単語カードが一枚、置いたままになっていた。「脆弱性とは……」。試用期間が終わるまで、あと一週間だ。
+    source: authored
+    hints:
+      ja: 藤井さんの机の上に、昨日書いた単語カードがあります。試用期間は、あと一週間で終わります。
+      note: 「〜たままになっている」＝そのあと、何もしないで、そのままである。
+      en: 'Back at my desk, I see one of yesterday''s word cards left lying on Fujii-san''s desk. "Vulnerability: ..." One more week until her probation ends.'
+    next: done
+
+  done:
+    type: end
