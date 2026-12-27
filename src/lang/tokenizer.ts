@@ -5,6 +5,7 @@ import type { Token } from '../content/compiled'
 import { hira } from './dict'
 import { splitRuby } from './ruby'
 
+const LATIN_WORD = /^[A-Za-z]+$/
 const NON_CONTENT = new Set(['助詞', '助動詞', '記号'])
 
 let cached: Promise<Tokenizer<IpadicFeatures>> | undefined
@@ -132,7 +133,8 @@ function readKoIri(toks: Token[]): Token[] {
 
 export function tokenize(t: Tokenizer<IpadicFeatures>, text: string, overrides: Record<string, string | { reading: string; pos?: string }> = {}): Token[] {
   const toks = readKoIri(readTenMinutes(splitMinuteNo(mergeItadake(mergeKanaNouns(t.tokenize(text).map((k) => {
-    const r = hira(k.reading && k.reading !== '*' ? k.reading : k.surface_form)
+    // an English word has no kana reading: hira would turn its letters into nonsense (rainy → らいんy)
+    const r = LATIN_WORD.test(k.surface_form) ? k.surface_form : hira(k.reading && k.reading !== '*' ? k.reading : k.surface_form)
     const base = k.basic_form && k.basic_form !== '*' ? k.basic_form : k.surface_form
     return makeToken(k.surface_form, everydayReading(base, r), base, k.pos, k.pos_detail_1)
   }))))))

@@ -91,3 +91,14 @@ describe('十分の with no hour before it', () => {
     }
   })
 })
+
+describe('Latin-letter words', () => {
+  it('keep their surface as the reading, with no ruby', () => {
+    const toks = tokenize(t, 'rainy season、Good luck!とLINE').filter((x) => /^[A-Za-z]+$/.test(x.surface))
+    expect(toks.map((x) => x.reading)).toEqual(['rainy', 'season', 'Good', 'luck', 'LINE'])
+    for (const x of toks) expect(x.ruby).toEqual([{ text: x.surface }])
+  })
+  it('can still be pinned', () => {
+    expect(tokenize(t, 'LINE', { LINE: 'ライン' })[0]?.reading).toBe('ライン')
+  })
+})
