@@ -1,0 +1,385 @@
+# Day 218, 夕方 at the town station (Monday 5 July 2027; town slot, all profiles; story ruling 2; C T). News 218: 熱中症
+#   ambulance calls are rising (the player remembers the morning news; its text is not quoted). The rain stopped in the
+#   afternoon; the platform is muggy, nearly 三十度.
+#   - Coming home a little after 六時, the player gets off the 下り at 一番線 (canon 191/195: the town station's 一番線 is
+#     下り, 月見町方面). On a 一番線 bench a man in his sixties (unnamed, `男の人`, plain-polite) sits pale and sweating,
+#     eyes closed: a sudden dizziness; he hardly drank water all day.
+#   - The player asks if he is all right (both fine) and fetches the 駅員 from the ticket-gate window. Reaching for the
+#     platform's red 非常停止ボタン is the slip (a woman waiting stops her: it is for danger on the tracks and stops the
+#     trains; staff are at the gate).
+#   - Typed: which platform (一番線; 下りのホーム too). The 駅員 (接客敬語): 熱中症ではないでしょうか. They take the man to
+#     the air-conditioned 待合室 on the platform; water a little at a time, a cold towel on his neck.
+#   - アナウンス: a sick passenger was helped at the next station, so the next 下り 各駅停車 is about five minutes late
+#     (六時二十分ごろ到着する予定). The man had meant to take it to his daughter's; the 駅員 suggests resting in the
+#     駅事務室 and phoning his family; his daughter will fetch him by car.
+# Canon before today: 191 and 195 (一番線 下り), 205 (the 駅員 at the window), 190/212 (熱中症, 真夏日).
+# Flow: open → n_man → c_ask (both fine) → man_reply → n_think → c_help (choice; etiquette: the 非常停止ボタン →
+#   woman_stop → c_help_again) → n_run → ekiin_ask → n_tell → q_where (typed: 一番線) → ekiin_go → n_up →
+#   ekiin_guess → n_waiting → ekiin_water → man_better → announce → man_plan → ekiin_rest → man_ok → c_bye (both fine) →
+#   man_thanks → ekiin_thanks → close → done.
+# Grammar (bring-back targets, every profile, nodes with no variant):
+#   g-no-dewa-nai-ka: n_think (この人も、熱中症なのではないか), ekiin_guess (熱中症ではないでしょうか). New vs day129 and
+#     day218-phase3: a stranger's health, guessed from what one sees.
+#   g-yotei: announce (六時二十分ごろ到着する予定です), man_plan (その電車で、娘の家へ行く予定だったんです). New: a
+#     station announcement and a stranger's plans.
+#   g-niyotte: not used (no natural place in speech on a platform; it is taught twice in day218-phase3).
+# Speech: the 駅員 接客敬語 (参ります, お連れします, 〜ていただけますか); the man plain-polite; the woman polite; the player
+#   polite (私 only in narration-free polite thought; no gendered endings): no variants.
+# Etiquette point (hedged): the red emergency stop button on a platform is meant for danger near the tracks (someone
+#   falling, for example) and stops the trains; for a passenger who feels ill, people usually call the station staff.
+# validate warnings kept: 非常停止ボタン, 何番線, 三十度 (merged, not taught), 駅事務室 (authored gloss); day218 slots[1]
+#   "station slot without away place" (a town-map station slot, as day 191 and day 205).
+# Reads: none. Flags set: none.
+id: day218-platform
+title: 夕方・ホームの男の人
+review: unreviewed
+start: open
+senses:
+  ずつ: { id: 2006560, sense: 2 }      # 少しずつ: "(a little) at a time"
+  駅事務室: { gloss: "station office" }
+  対応: { id: 1409840, sense: 3 }      # こちらで対応いたします: "dealing with, handling"
+readings:
+  駆け上がっ: { reading: かけあがっ, base: 駆け上がる }
+  自動販売機: じどうはんばいき
+  六時: ろくじ
+  六時二十分: ろくじにじゅっぷん
+  五分: ごふん
+  三十度: さんじゅうど
+  六十代: ろくじゅうだい
+  一番線: いちばんせん
+  何番線: なんばんせん
+  月見町行き: つきみちょうゆき
+  各駅停車: かくえきていしゃ
+  非常停止ボタン: ひじょうていしぼたん
+  熱中症: ねっちゅうしょう
+  待合室: まちあいしつ
+  駅事務室: えきじむしつ
+  急病: きゅうびょう
+  救護: きゅうご
+  額: ひたい
+  下り: { reading: くだり, base: 下り }
+  月曜日: げつようび
+nodes:
+  open:
+    type: line
+    text: 月曜日、六時すぎ。電車を降りると、ホームは、むっとするほど暑かった。雨は昼すぎにやんだけれど、空気が重くて、肌にまとわりつく。
+    source: authored
+    hints:
+      ja: 月曜日の夕方、六時すぎです。駅に着きました。ホームは、とても暑くて、空気がじめじめしています。
+      note: 「むっとする」＝暑くて、息がつまるような感じ。「まとわりつく」＝体から離れないで、くっついてくる。
+      en: Monday, just after six. When I get off the train, the platform is stifling. The rain stopped in the early afternoon, but the air is heavy and clings to my skin.
+    teach: { words: [降りる, 空気, 肌] }
+    next: n_man
+
+  n_man:
+    type: line
+    text: 一番線のベンチに、六十代ぐらいの男の人が座っていた。顔が真っ白で、額から汗が流れている。目を閉じて、肩で息をしている。
+    source: authored
+    hints:
+      ja: 一番線の長いいすに、男の人がいます。六十歳ぐらいです。顔色が悪くて、たくさん汗をかいています。苦しそうです。
+      note: 「一番線」＝一番のホーム。「額」＝顔の、目の上のところ。「肩で息をする」＝苦しくて、肩が上下するほど息をする。
+      en: On a bench on platform one, a man of about sixty is sitting. His face is white, sweat is running down his forehead. His eyes are closed and he's breathing hard.
+    teach: { words: [額, 汗, 流れる, 息] }
+    next: c_ask
+
+  # Both fine (not tracked).
+  c_ask:
+    type: choice
+    text: 通る人は、みんな、ちらっと見て、行ってしまう。
+    source: authored
+    hints:
+      ja: 男の人に、声をかけましょう。どちらでも大丈夫です。
+      note: 「ちらっと」＝少しだけ、短く。「行ってしまう」＝止まらないで、行く。
+      en: Everyone passing just glances at him and walks on.
+    options:
+      - { text: あの、大丈夫ですか。, en: "Excuse me, are you all right?", next: man_reply }
+      - { text: すみません、どうかされましたか。, en: "Excuse me, is something wrong?", next: man_reply }
+
+  man_reply:
+    type: line
+    speaker: 男の人
+    text: ああ……すみません。急に、めまいがしてね。少し座っていれば、治ると思うんですが……。
+    source: authored
+    hints:
+      ja: 男の人は、急に頭がくらくらしたと言っています。少し休めば、よくなると思っています。
+      note: 「めまい」＝頭や目の前がくるくる回るような感じ。「急に」＝思っていなかった時に、すぐ。「治る」＝病気や具合が、よくなる。
+      en: Ah... sorry. I suddenly came over dizzy. I think if I sit for a bit it'll pass...
+    teach: { words: [めまい, 治る] }
+    next: n_think
+
+  n_think:
+    type: line
+    text: 声が小さくて、汗が止まらない。朝のニュースで、熱中症で運ばれる人が増えていると言っていた。この人も、熱中症なのではないか。
+    source: authored
+    hints:
+      ja: 男の人の声は小さいです。汗もたくさん出ています。朝のニュースを思い出しました。たぶん熱中症だ、と思いました。
+      note: 「熱中症」＝暑さで、体の具合が悪くなること。「〜のではないか」＝見たことから考えて「たぶん〜だろう」と思う言い方。名詞は「な」をつけます（熱中症なのではないか）。
+      en: His voice is faint and the sweat won't stop. The morning news said more people are being taken to hospital with heatstroke. Maybe he has heatstroke too.
+    teach: { words: [熱中症, 運ぶ], grammar: [g-no-dewa-nai-ka] }
+    next: c_help
+
+  # Options 1 and 2 fine; option 3 is the slip (the platform's emergency stop button) → woman_stop → c_help_again.
+  c_help:
+    type: choice
+    text: 一人では、どうにもできない。
+    source: authored
+    hints:
+      ja: だれかに助けてもらいましょう。どうしますか。
+      note: 「どうにもできない」＝どうしても、できない。
+      en: I can't deal with this on my own.
+    options:
+      - { text: 駅員さんを呼んできます。ここで、座って待っていてください。, en: "I'll fetch the station staff. Please stay sitting here and wait.", next: n_run }
+      - { text: すぐ戻ります。動かないで、待っていてくださいね。, en: "I'll be right back. Please don't move, just wait.", next: n_run }
+      - text: 柱の赤い「非常停止ボタン」を押そうとする。
+        en: "Reach for the red \"emergency stop\" button on the pillar."
+        next: woman_stop
+        etiquette:
+          ja: ホームの赤い非常停止ボタンは、線路に人が落ちた時など、危ない時に押すもので、電車が止まります。具合が悪い人がいる時は、ふつう、駅員さんを呼びます。
+          en: The red emergency stop button on a platform is meant for danger near the tracks, such as someone falling, and it stops the trains. For a passenger who feels ill, people usually call the station staff.
+
+  woman_stop:
+    type: line
+    speaker: 女の人
+    text: あ、待ってください！ それは、線路に人が落ちた時なんかに押すボタンです。電車が止まってしまいますよ。駅員さんなら、下の改札にいます。
+    source: authored
+    hints:
+      ja: 電車を待っていた女の人が、止めてくれました。そのボタンは、線路で危ないことがあった時のものです。駅員さんは、改札にいるそうです。
+      note: 「線路」＝電車が走る道。「〜なんか」＝〜など（話し言葉）。「改札」＝切符やカードを通して、駅に入ったり出たりするところ。
+      en: Oh, wait! That button is for things like someone falling onto the tracks. It'll stop the trains. The station staff are at the ticket gates downstairs.
+    teach: { words: [線路, 改札] }
+    next: c_help_again
+
+  c_help_again:
+    type: choice
+    text: 手を下ろして、女の人に頭を下げた。
+    source: authored
+    hints:
+      ja: もう一度、男の人に言いましょう。
+      note: 「頭を下げる」＝おじぎをする。ここでは「ありがとう」「すみません」の気持ち。
+      en: I lower my hand and bow to the woman.
+    options:
+      - { text: ありがとうございます。駅員さんを呼んできます。ここで、座って待っていてください。, en: "Thank you. I'll fetch the station staff. Please stay sitting here and wait.", next: n_run }
+      - { text: すみません。すぐ戻ります。動かないで、待っていてくださいね。, en: "Sorry. I'll be right back. Please don't move, just wait.", next: n_run }
+
+  n_run:
+    type: line
+    text: 急いで階段を降りて、改札の横の窓口へ行った。中に、若い駅員さんが一人いた。
+    source: authored
+    hints:
+      ja: 走って階段を降りました。改札のそばの窓口に、駅員さんがいました。
+      note: 「急いで」＝早く。「窓口」＝駅や銀行などで、人と話をするところ。
+      en: I hurry down the stairs to the window beside the ticket gates. There's one young member of staff inside.
+    teach: { words: [急ぐ, 階段] }
+    next: ekiin_ask
+
+  ekiin_ask:
+    type: line
+    speaker: ekiin
+    text: はい、どうされましたか。
+    source: authored
+    hints:
+      ja: 駅員さんは「何がありましたか」と聞いています。
+      note: 「どうされましたか」＝どうしましたか（ていねいな言い方）。
+      en: Yes, what's the matter?
+    next: n_tell
+
+  n_tell:
+    type: line
+    text: 「ホームで、男の方が、具合が悪そうなんです。顔が真っ白で、汗がすごくて」と言うと、駅員さんの顔が、すっと変わった。
+    source: authored
+    hints:
+      ja: ホームに、具合が悪い男の人がいる、と言いました。駅員さんは、すぐにまじめな顔になりました。
+      note: 「具合」＝体の調子。「〜そうだ」＝見て、そう思う。「すっと」＝すぐに、静かに。
+      en: "\"There's a man on the platform who looks unwell. His face is white and he's sweating terribly,\" I say, and the attendant's face changes at once."
+    teach: { words: [具合] }
+    next: q_where
+
+  # Typed: which platform. The man sits on 一番線 (n_man); 下りのホーム is the same platform (canon 191) and also goes on.
+  # 一番線 is a merged reading, so the digit forms (1番線) are listed too.
+  q_where:
+    type: input
+    speaker: ekiin
+    text: すぐ参ります。何番線でしょうか。
+    source: authored
+    hints:
+      ja: 駅員さんは、すぐ行くと言いました。どのホームか、聞いています。男の人は、どのホームのベンチにいましたか。「〜番線です」と答えましょう。
+      note: 「参ります」＝「行きます」の謙譲語。「何番線」＝何番のホーム。電車を降りたホームです。
+      en: "I'll come right away. Which platform is it? (Say the platform you got off at.)"
+    teach: { words: [参る] }
+    accept:
+      - prefix: ['', 上の]
+        core: [一番線です, 一番線, 一番線のベンチです, 一番線のホームです, 一番線のベンチにいます, 一番線のベンチに座っています, 一番線のベンチに座っていらっしゃいます, 一番線の階段の近くです, 一番線のベンチで休んでいます, 一番線のホームのベンチです, 1番線です, 1番線, 1番線のベンチです, 1番線のホームです]
+      - 下りのホームです
+      - 下りの一番線です
+      - 下りの一番線のベンチです
+      - 下りのホームのベンチです
+    next: ekiin_go
+
+  ekiin_go:
+    type: line
+    speaker: ekiin
+    text: 一番線ですね。ありがとうございます。ご案内いただけますか。
+    source: authored
+    hints:
+      ja: 駅員さんは「一番線ですね」と言いました。一緒に行って、男の人の場所を教えてほしいそうです。
+      note: 「ご案内いただけますか」＝連れて行ってくれますか（とてもていねいなお願い）。「案内」＝場所を教えて、連れて行くこと。
+      en: Platform one. Thank you. Could you show me the way?
+    teach: { words: [案内] }
+    next: n_up
+
+  n_up:
+    type: line
+    text: 駅員さんは、冷たい水のペットボトルとタオルをつかんで、窓口から出てきた。二人で、階段を駆け上がった。
+    source: authored
+    hints:
+      ja: 駅員さんは、水とタオルを持って、出てきました。いっしょに、走って階段を上りました。
+      note: 「つかむ」＝手で、しっかり持つ。「駆け上がる」＝走って上へ行く。
+      en: The attendant grabs a cold bottle of water and a towel and comes out from the window. Together we run up the stairs.
+    teach: { words: [つかむ, 駆け上がる] }
+    next: ekiin_guess
+
+  ekiin_guess:
+    type: line
+    speaker: ekiin
+    text: お客様、駅の者です。お話しできますか。……熱中症ではないでしょうか。今日は、ホームも三十度近くありますので、涼しい待合室へお連れします。
+    source: authored
+    hints:
+      ja: 駅員さんは、男の人と話しました。たぶん熱中症だと思っています。暑いホームから、涼しい部屋へ移します。
+      note: 「〜ではないでしょうか」＝たぶん〜だと思います（ていねいに考えを言う形）。「待合室」＝電車を待つための部屋。「お連れする」＝「連れて行く」の謙譲語。
+      en: Sir, I'm from the station. Can you talk to me? ...It may well be heatstroke. It's nearly thirty degrees on the platform today, so I'll take you to the cool waiting room.
+    teach: { words: [待合室, 涼しい], grammar: [g-no-dewa-nai-ka] }
+    next: n_waiting
+
+  n_waiting:
+    type: line
+    text: 二人で男の人を支えて、ホームの待合室へ移った。エアコンが効いていて、ひんやりする。駅員さんが、ぬらしたタオルを、男の人の首に当てた。
+    source: authored
+    hints:
+      ja: 男の人を、両側から助けて、待合室へ行きました。中は涼しいです。駅員さんが、冷たいタオルを首にのせました。
+      note: 「支える」＝倒れないように、手でおさえる。「効く」＝ここでは、エアコンがよく動いて、涼しいこと。「ひんやり」＝少し冷たくて、気持ちいい。
+      en: Between us we help the man into the waiting room on the platform. The air conditioning is on and it feels cool. The attendant puts a wet towel against the man's neck.
+    teach: { words: [支える, 効く, ひんやり] }
+    next: ekiin_water
+
+  ekiin_water:
+    type: line
+    speaker: ekiin
+    text: お水です。一度にたくさんではなく、少しずつ、ゆっくり飲んでください。
+    source: authored
+    hints:
+      ja: 駅員さんが、水をあげました。少しずつ飲むように言っています。
+      note: 「一度に」＝一回で全部。「少しずつ」＝少し、また少し。
+      en: "Here's some water. Not a lot at once: drink it slowly, a little at a time."
+    teach: { words: [ずつ] }
+    next: man_better
+
+  man_better:
+    type: line
+    speaker: 男の人
+    text: ああ……生き返ります。実は、朝から、水をほとんど飲んでいなかったんですよ。年を取ると、のどがかわいても、気がつかなくてね。
+    source: authored
+    hints:
+      ja: 男の人は、少し元気になりました。今日は、朝から水をあまり飲んでいなかったそうです。
+      note: 「生き返る」＝ここでは、とても楽になる、元気が戻る。「のどがかわく」＝水を飲みたくなる。「気がつく」＝わかる、感じる。
+      en: Ah... that's brought me back to life. To tell the truth, I'd hardly had any water since this morning. When you get old, you don't notice you're thirsty.
+    teach: { words: [生き返る, かわく] }
+    next: announce
+
+  announce:
+    type: line
+    speaker: アナウンス
+    text: お知らせいたします。となりの駅で、急病のお客様の救護を行いました影響で、下りの電車が五分ほど遅れております。次の各駅停車、月見町行きは、六時二十分ごろ到着する予定です。
+    source: authored
+    hints:
+      ja: 駅の放送です。となりの駅で、具合が悪くなった人を助けたので、電車が五分ぐらい遅れています。次の電車は、六時二十分ごろ来ます。
+      note: 「急病」＝急に病気になること。「救護」＝けがや病気の人を助けて、手当てをすること。「影響」＝あることのために、ほかのことが変わること。「〜予定です」＝決まっている時間を言う形。
+      en: "Attention please. Due to assistance given to a passenger taken ill at the next station, down trains are running about five minutes late. The next local train for Tsukimichō is due to arrive at around 6:20."
+    teach: { words: [急病, 影響, 到着], grammar: [g-yotei] }
+    next: man_plan
+
+  man_plan:
+    type: line
+    speaker: 男の人
+    text: となりの駅でも、ですか……。今日は、その電車で、娘の家へ行く予定だったんです。孫の顔を見に。
+    source: authored
+    hints:
+      ja: 男の人は、次の電車に乗って、娘さんの家に行くつもりでした。孫（娘さんの子ども）に会うためです。
+      note: 「〜予定だった」＝そうすることに決まっていた（でも、今はわからない）。「孫」＝子どもの子ども。
+      en: At the next station too, eh... I was due to take that train to my daughter's today. To see my grandchild.
+    teach: { words: [孫], grammar: [g-yotei] }
+    next: ekiin_rest
+
+  ekiin_rest:
+    type: line
+    speaker: ekiin
+    text: 今日は、お乗りにならないほうがいいと思います。駅事務室で、もう少し休んでいかれませんか。ご家族にも、そちらからお電話できますので。
+    source: authored
+    hints:
+      ja: 駅員さんは、今日は電車に乗らないで、駅の事務室で休むように言っています。そこから、家族に電話もできます。
+      note: 「お乗りにならない」＝「乗らない」の尊敬語。「駅事務室」＝駅員さんが仕事をする部屋。「休んでいかれませんか」＝休んでいきませんか（ていねい）。
+      en: I'd suggest not getting on a train today, sir. Won't you rest a bit longer in the station office? You can phone your family from there, too.
+    teach: { words: [駅事務室] }
+    next: man_ok
+
+  man_ok:
+    type: line
+    speaker: 男の人
+    text: ……そうですね。そうします。娘に、車で迎えに来てもらいましょう。
+    source: authored
+    hints:
+      ja: 男の人は、駅員さんの言うとおりにします。娘さんに、車で来てもらいます。
+      note: 「迎えに来る」＝人を連れて帰るために、来る。「〜てもらう」＝ほかの人に、何かをしてもらう。
+      en: ...Yes. I'll do that. I'll have my daughter come and fetch me by car.
+    teach: { words: [迎える] }
+    next: c_bye
+
+  # Both fine (not tracked).
+  c_bye:
+    type: choice
+    text: 男の人の顔に、少し色が戻ってきた。
+    source: authored
+    hints:
+      ja: 男の人に、最後に一言、言いましょう。どちらでも大丈夫です。
+      note: 「色が戻る」＝顔色がよくなる。
+      en: A little colour is coming back to his face.
+    options:
+      - { text: お大事になさってください。, en: "Please take care of yourself.", next: man_thanks }
+      - { text: 娘さんが来るまで、ゆっくり休んでくださいね。, en: "Rest well until your daughter comes.", next: man_thanks }
+
+  man_thanks:
+    type: line
+    speaker: 男の人
+    text: 本当に、ありがとう。あなたが声をかけてくれなかったら、あのまま倒れていたかもしれません。
+    source: authored
+    hints:
+      ja: 男の人は、とても感謝しています。声をかけてもらえなかったら、倒れていたかもしれない、と言っています。
+      note: 「声をかける」＝知らない人などに、話しかける。「倒れる」＝立っていられなくなって、横になる。
+      en: Thank you, truly. If you hadn't spoken to me, I might have collapsed right there.
+    teach: { words: [倒れる] }
+    next: ekiin_thanks
+
+  ekiin_thanks:
+    type: line
+    speaker: ekiin
+    text: ご協力、ありがとうございました。あとは、こちらで対応いたします。お客様も、水分をしっかりとってくださいね。
+    source: authored
+    hints:
+      ja: 駅員さんがお礼を言いました。あとは駅員さんがします。あなたも、水をたくさん飲むように言っています。
+      note: 「協力」＝いっしょに助けること。「対応いたします」＝「します」のていねいな言い方（必要なことをする）。「水分をとる」＝水などを飲む。
+      en: Thank you for your help. We'll take it from here. Do make sure you drink enough yourself, too.
+    teach: { words: [協力, 対応, 水分] }
+    next: close
+
+  close:
+    type: line
+    text: 改札を出ると、自動販売機で冷たい水を一本買って、半分、一気に飲んだ。そういえば、私も、今日はあまり飲んでいなかった。
+    source: authored
+    hints:
+      ja: 駅を出て、自動販売機で水を買いました。すぐに半分飲みました。自分も、今日は水をあまり飲んでいませんでした。
+      note: 「一気に」＝休まないで、一回で。「そういえば」＝何かを思い出した時の言葉。
+      en: Out through the gates, I buy a bottle of cold water from a vending machine and drink half of it in one go. Come to think of it, I hadn't drunk much today either.
+    teach: { words: [自動販売機, 一気に] }
+    next: done
+
+  done:
+    type: end
