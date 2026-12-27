@@ -14,3 +14,7 @@ No Gemini in Build 33: the controller does the language review and records it wi
 - Pins: 帯 1410410/1, 柄 1508300/1, 着付け 1653870/1 (reading with base 着付け: kuromoji took 着付けに as the verb), 結ぶ 1254670/1, 甘える 1213440/2, 河川敷 1613780 (かせんしき as earlier quests), 着せる 1422990/1, 間に合う 1215260/1, 主人 1579780/2 (husband), 当日, お互い様 1270320/1 (merged). Readings: 二人 ふたり, ３０６ さんまるろく.
 - validate warnings kept: ３０６, 五時過ぎ, 七時半, 六時半, 七月二十四日 (merged; not taught).
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. Sat 24 July 五時 at ３０６; male players get the 帯 tied. Set `review: ai-checked`.

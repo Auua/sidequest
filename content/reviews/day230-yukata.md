@@ -17,3 +17,7 @@ No Gemini in Build 33: the controller does the language review and records it wi
 - Pins checked in the export: 帯 1410410/1 (おび), 柄 1508300/1, 紺, 無地, 縞, 着付け 1653870/1, 合わせる 1284480/3, 捨てる 1322320/3 (to give up), 包む 1584060/1, 目移り, 羽織る, 色とりどり, 撫子 1673800/1, お買い上げ 2407630 (merged), 反対 1480670/2, ご覧 1270760/3. Readings: 一人 ひとり, 羽織っ (base 羽織る), （笑） わら.
 - validate warnings kept: merged prices, 三十三度, 八階, 三点; per-profile pins that match no word in the other profiles.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. 藤井さん's 紺 with white あさがお; the 左前 slip and its correction are right. Set `review: ai-checked`.

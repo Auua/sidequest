@@ -15,3 +15,7 @@ No Gemini in Build 33: the controller does the language review and records it wi
 - Pins: 上がる 1352290/6, 平均 1583870/1, 解く 1198890/3; glosses 期末テスト, 一学期, 映る. Readings: この間 このあいだ, （笑） わら, the marks merged.
 - validate warnings kept: 陽太くん, merged marks; 映る, 期末テスト, 一学期 (authored glosses).
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. English 88→92, maths 58→74; the term ends Tue 20 July. Set `review: ai-checked`.

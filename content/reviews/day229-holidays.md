@@ -17,3 +17,7 @@ No Gemini in Build 33: the controller does the language review and records it wi
 - Pins checked in the export: 梅雨明け 1610440, いよいよ 1587670/2, 回す 1199350/2, 足す 1404700/2, 締め切り 1594590/1, 癖 1509350/1, 迷う 1532710/2, 助かる 1344380/3, しっかり 1594400/3, つい 1008030/3, 休み明け 2599540. Readings: 間 あいだ (noun), 行っ いっ (base 行く; it read おこなって), 一人 ひとり, the sheet's （月）（木）（火）（金） as げつ／もく／か／きん, 選べ (base 選ぶ).
 - validate: no warnings for this quest.
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. The sheet agrees with the controller ruling (closed 13–16 Aug; 高橋さん and 藤井さん the 12th, 鈴木さん the 17th, the player none, 部長 in on the 12th); deadline Fri 23 July is new canon. Set `review: ai-checked`.

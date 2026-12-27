@@ -14,3 +14,7 @@ No Gemini in Build 33: the controller does the language review and records it wi
 - Pins: 着付け 1653870/1 (reading with base), 東口 1447790, 邪魔 1323500/1, 美容院 1486680, 了解 1553310/2, 張り切る 1427870/1, 無理 1530970/3. Readings: 二人 ふたり, （笑） わら.
 - validate warnings kept: LINE, 六時半, 六時ごろ, 二十四日 (merged; not taught).
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. 六時半 at the 東口 with 藤井さん and 美和さん; 藤井さん's salon explains meeting at the station. Set `review: ai-checked`.

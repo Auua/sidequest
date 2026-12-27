@@ -14,3 +14,7 @@ No Gemini in Build 33: the controller does the language review and records it wi
 - Pins: 帯 1410410/1, 柄 1508300/1 (it read え), 着付け 1653870/1, 土手 1445370/1, 東口 1447790, 秘密 1484150/1, 改札 1200840/2, 書き足す 1701730 (reading with base: 書き足し), すげえ (merged, authored gloss as in day55/96). Readings: 何時 なんじ (it read いつ), 三十分 さんじゅっぷん. え、 changed to えっ、 (え linked to 得る).
 - validate warnings kept: LINE, ハルト, 六時半 (merged), すげえ (gloss).
 - Sources: authored.
+
+## Claude review (2026-12-27)
+
+Read in full. No changes. 六時半 at the 東口 outside the gates; reads hanabi_yukata. Set `review: ai-checked`.
