@@ -1,0 +1,297 @@
+# Day 199, 夜 a little after 七時 at グリーンハイツ's ground-floor postboxes (Wednesday 16 June 2027; all profiles; story
+#   ruling 4; C). 山口さん (205; the 市立図書館 job, Mon/Wed/Fri mornings, canon 114/144) comes back to the summer reading
+#   list (canon 185: from Thu 1 July) and brings the library's new flyer: a 読書感想文 course for primary-school
+#   children before the summer holidays (news 199: 小学三年生〜六年生; Sat 3 July 十時, an hour and a half; free; the first
+#   thirty; booking by phone from today); 山口さん helps at it. Children hate 感想文 (いるわけがない).
+#   A 「みんなのおすすめ」 board will go up by the counter: neighbours and staff each name one book they loved as a child.
+#   She asks the player for one: an insect 図鑑 | a story about a dog's adventure | a book of 昔話 (not tracked); the player
+#   writes a card. Saying a summary copied off the internet would be quicker is the slip. At the end 山口さん mentions
+#   藤井さん (206, next door) came home looking down this evening (day199-fujii-blamed); the player means to talk to her
+#   tomorrow (day200-ramen).
+# Canon before today: day 114 (her library job), 144 (reading week), 171 (梅雨の本 corner), 185 (the 夏の読書リスト;
+#   she helped choose the primary-school books; the flyer on the player's fridge), 192 (藤井さん next door in 206).
+# Flow: open → y_hello (あの: target) → c_list (both fine) → y_course → flyer (document) → y_help → y_hate (わけがない,
+#   review) → c_memory (choice; etiquette: copying a summary off the internet → slip_memory → c_memory_again) →
+#   y_board → c_book (three books, all fine; yamaguchi +1) → r_zukan | r_dog | r_mukashi → card (document) → y_sono
+#   (その: target) → n_write → y_fujii → close → done.
+# Grammar: g-a-so-bunmyaku (repeat; all-profile, no variants): y_hello (前に話した、あの夏の読書リスト), y_sono (その本の
+#   こと、一言書いてね). Review: g-wake-ga-nai (y_hate: 感想文が好きな子なんて、いるわけがないって).
+# Speech: 山口さん polite-warm with friendly endings (〜わね, 〜のよ, 〜かしら); the player polite to her (私 is neutral in
+#   polite speech, so no male variants).
+# Etiquette point (hedged): when someone tells you about work they are preparing with care, a dismissive shortcut can
+#   sound as if the work doesn't matter.
+# Reads: none. Flags set: none. Relationship yamaguchi +1 (c_book).
+id: day199-yamaguchi
+title: 夜・みんなのおすすめ
+review: ai-checked
+start: open
+readings:
+  七時: しちじ
+  十時: じゅうじ
+  十一時半: じゅういちじはん
+  七月三日: しちがつみっか
+  六月十六日: ろくがつじゅうろくにち
+  三十名: さんじゅうめい
+  参加費: さんかひ
+  先着: せんちゃく
+  山口: やまぐち
+  藤井: ふじい
+  市立図書館: しりつとしょかん
+  読書感想文: どくしょかんそうぶん
+  感想文: かんそうぶん
+  小学三年生: しょうがくさんねんせい
+  六年生: ろくねんせい
+  一冊: いっさつ
+  一言: ひとこと
+  一階: いっかい
+  何回: なんかい
+senses:
+  読書感想文: { gloss: "book report (an essay on a book you have read, a classic school holiday task)" }
+  感想文: { gloss: "written impressions, a short essay on what you thought" }
+nodes:
+  open:
+    type: line
+    text: 夜、七時すぎ。グリーンハイツに帰ると、一階の郵便受けの前で、山口さんが図書館のチラシの束を抱えていた。
+    source: authored
+    hints:
+      ja: 夜、家に帰りました。郵便受けの前に、山口さんがいました。図書館のチラシを、たくさん持っています。
+      note: 「郵便受け」＝手紙が入る箱。「束」＝たくさんの紙などを、まとめたもの。「抱える」＝腕で持つ。
+      en: Evening, just after seven. When I get back to Green Heights, Yamaguchi-san is in front of the ground-floor postboxes, holding a bundle of library flyers.
+    teach: { words: [郵便受け, 束, 抱える] }
+    next: y_hello
+
+  y_hello:
+    type: line
+    speaker: yamaguchi
+    text: あら、お帰りなさい。……ねえ、{player}さん。前に話した、あの夏の読書リスト、覚えてる？
+    source: authored
+    hints:
+      ja: 山口さんは、前に二人で話した、夏の読書リストのことを聞いています。
+      note: 「あの〜」＝話す人も聞く人も知っていること。二人とも、前にリストの話をしました。
+      en: Oh, welcome home. ...Say, {player}-san. That summer reading list we talked about before — do you remember it?
+    teach: { grammar: [g-a-so-bunmyaku] }
+    next: c_list
+
+  # Both fine (not tracked).
+  c_list:
+    type: choice
+    text: 七月からの、夏の読書リストだ。チラシは、うちの冷蔵庫に貼ってある。
+    source: authored
+    hints:
+      ja: リストのことは覚えています。何と答えますか。
+      note: 「貼ってある」＝だれかが貼って、今もそのまま。
+      en: The summer reading list, from July. The flyer is stuck on my fridge.
+    options:
+      - { text: はい、覚えています。うちの冷蔵庫に貼ってありますよ。, en: "Yes, I remember. It's stuck on my fridge.", next: y_course }
+      - { text: 七月から配るリストですよね。まだ、どれも読んでいなくて……。, en: "The list you're handing out from July, isn't it? I haven't read any of them yet...", next: y_course }
+
+  y_course:
+    type: line
+    speaker: yamaguchi
+    text: よかった。それでね、今度はこれなの。夏休みの前に、図書館で、子どもたちの講座をするのよ。
+    source: authored
+    hints:
+      ja: 今度は、夏休みの前に、図書館で子どものための講座があります。
+      note: 「講座」＝何かを教える会。何回か続くことが多い。
+      en: Good. Well, this time it's this. Before the summer holidays, the library's running a course for children.
+    teach: { words: [講座] }
+    next: flyer
+
+  flyer:
+    type: line
+    style: document
+    text: 【市立図書館】夏休みの前に　読書感想文の書き方講座　本の選び方と、書き方を、一緒に考えましょう。　対象：小学三年生〜六年生　日時：七月三日（土曜日）　午前十時〜十一時半　参加費：無料　定員：先着三十名　申し込み：六月十六日から、お電話で
+    source: authored
+    hints:
+      ja: 図書館の講座のチラシです。小学三年生から六年生の子どもが、読書感想文の書き方を習います。
+      note: 「読書感想文」＝読んだ本について、思ったことを書く文。夏休みの宿題によく出る。「対象」＝だれのための会か。「申し込み」＝「出ます」と伝えること。「先着」＝早く来た順。
+      en: "[City Library] Before the summer holidays: how to write a book report. Let's think together about how to choose a book and how to write about it. For: primary years 3–6. When: Saturday 3 July, 10:00–11:30 a.m. Free. First thirty to book. Booking by phone from 16 June."
+    teach: { words: [読書感想文, 対象, 申し込み] }
+    next: y_help
+
+  y_help:
+    type: line
+    speaker: yamaguchi
+    text: 今朝のニュースでも、少し出たのよ。私も、お手伝いすることになったの。子どもたちが本を選ぶのを、横で手伝う係。
+    source: authored
+    hints:
+      ja: この講座は、今朝のニュースにも出ました。山口さんも、講座を手伝います。
+      note: 「〜ことになる」＝自分で決めたのではなく、そう決まった。「係」＝ある仕事をする人。
+      en: It was on the news this morning too, a little. I've ended up helping. My job's to help the children choose their books.
+    teach: { words: [係] }
+    next: y_hate
+
+  y_hate:
+    type: line
+    speaker: yamaguchi
+    text: でもね、館長さんが笑って言うの。「感想文が好きな子なんて、いるわけがない」って。だから、まず、読みたい本を見つけるところからなのよ。
+    source: authored
+    hints:
+      ja: 感想文が好きな子どもは、ほとんどいません。だから、まず、読みたい本を見つけます。
+      note: 「〜わけがない」＝絶対に〜ない、と強く言う形。ここでは、笑いながら言っています。「館長」＝図書館でいちばん上の人。
+      en: But the head librarian laughs and says, "There's no such thing as a child who likes book reports." So we start with finding a book they actually want to read.
+    teach: { words: [館長], grammar: [g-wake-ga-nai] }
+    next: c_memory
+
+  # Options 1 and 2 fine; option 3 is the slip (a dismissive shortcut) → slip_memory → c_memory_again.
+  c_memory:
+    type: choice
+    text: 夏休みの感想文。子どもの頃、最後の日まで残っていた宿題だ。
+    source: authored
+    hints:
+      ja: 子どもの頃の、読書感想文の思い出を話しましょう。
+      note: 「残る」＝ここでは、終わらないで、まだある。
+      en: The summer book report. As a child, it was the homework still left on the last day.
+    options:
+      - { text: 私も、苦手でした。何を書けばいいか、全然わからなくて。, en: "I was bad at them too. I had no idea what to write.", next: y_board }
+      - { text: 本を読むのは好きだったんですけど、書くのが……。いつも最後の日でした。, en: "I liked reading, but the writing... It was always the last day.", next: y_board }
+      - text: 今なら、ネットであらすじを調べて写せば、すぐ終わりますよね。
+        en: "These days you could just look up a summary online and copy it, couldn't you."
+        next: slip_memory
+        etiquette:
+          ja: 相手が心をこめて準備していることを話している時、「こうすれば楽」という近道を言うと、その仕事を軽く見ているように聞こえることがあります。
+          en: When someone is telling you about something they are preparing with care, offering a lazy shortcut can sound as if you think the work doesn't matter.
+
+  slip_memory:
+    type: line
+    speaker: yamaguchi
+    text: あら……。それをしないで済むように、講座をするのよ。自分で読んで、自分の言葉で書いてほしいの。
+    source: authored
+    hints:
+      ja: 山口さんは、子どもに、自分の言葉で書いてほしいと思っています。
+      note: 「〜ないで済む」＝〜しなくてもいい。「あらすじ」＝話の、だいたいの流れ。
+      en: Oh dear... The course is so they don't have to do that. We want them to read it themselves and write in their own words.
+    next: c_memory_again
+
+  c_memory_again:
+    type: choice
+    text: 山口さんの声が、少しだけ寂しそうだった。
+    source: authored
+    hints:
+      ja: 言い直しましょう。自分の子どもの頃のことを話します。
+      note: 「寂しい」＝ここでは、少し悲しい気持ち。
+      en: Yamaguchi-san's voice sounds a little sad.
+    options:
+      - { text: すみません、冗談です。私も、本当は苦手でした。何を書けばいいか、わからなくて。, en: "Sorry, I was joking. I was bad at them too, really. I didn't know what to write.", next: y_board }
+      - { text: すみません。読むのは好きだったんですけど、書くのが苦手で。いつも最後の日でした。, en: "Sorry. I liked reading, but I was bad at the writing. It was always the last day.", next: y_board }
+
+  y_board:
+    type: line
+    speaker: yamaguchi
+    text: みんな、そうなのよね。それでね、カウンターの横に「みんなのおすすめ」を貼るの。近所の方に、子どもの頃好きだった本を、一冊ずつ教えてもらって。{player}さんも、一冊教えてくれない？
+    source: authored
+    hints:
+      ja: 子どもの頃に好きだった本を、一冊教えてください。図書館に貼って、子どもたちに見てもらいます。
+      note: 「おすすめ」＝いいと思って、人にすすめるもの。「〜ずつ」＝一人に一冊、のように同じ数で。
+      en: Everyone's the same. So, next to the counter we're putting up an "Everyone's picks" board. We ask people in the neighbourhood for one book each that they loved as children. Won't you tell me one too, {player}-san?
+    teach: { words: [おすすめ, 一冊] }
+    next: c_book
+
+  # Three books, all fine (not tracked); each → a short reply, then card.
+  c_book:
+    type: choice
+    text: 子どもの頃、夏休みに何回も読んだ本……。
+    source: authored
+    hints:
+      ja: 子どもの頃に、よく読んだ本を選びましょう。どれでもいいです。
+      note: 「何回も」＝たくさんの回数。
+      en: A book I read again and again in the summer holidays as a child...
+    options:
+      - { text: 虫の図鑑です。夏は、それを持って、毎日田んぼに行っていました。, en: "An insect picture book. In summer I took it to the rice fields every day.", next: r_zukan, effects: { relationships: { yamaguchi: 1 } } }
+      - { text: 犬と男の子が、旅をする話です。最後のページで、毎回泣いていました。, en: "A story about a dog and a boy who go on a journey. I cried at the last page every time.", next: r_dog, effects: { relationships: { yamaguchi: 1 } } }
+      - { text: 昔話の本です。おばあちゃんに、寝る前に読んでもらっていました。, en: "A book of old folk tales. My grandmother used to read them to me before bed.", next: r_mukashi, effects: { relationships: { yamaguchi: 1 } } }
+
+  r_zukan:
+    type: line
+    speaker: yamaguchi
+    text: 図鑑！ いいわね。感想文は物語の本だけ、と思っている子が多いけど、図鑑でも書けるのよ。
+    source: authored
+    hints:
+      ja: 図鑑でも、感想文を書くことができます。
+      note: 「図鑑」＝絵や写真で、虫や花などを説明する本。「物語」＝作った話。
+      en: A picture encyclopedia! Lovely. Lots of children think book reports are only for story books, but you can write one on a 図鑑 too.
+    teach: { words: [図鑑, 物語] }
+    next: card
+
+  r_dog:
+    type: line
+    speaker: yamaguchi
+    text: 泣いた本は、強いわよ。どこで泣いたか書くだけで、もう立派な感想文になるもの。
+    source: authored
+    hints:
+      ja: 泣いた本のことは、書きやすいです。どこで泣いたかを書くと、いい感想文になります。
+      note: 「立派」＝とてもいい。「〜もの」＝理由を言う、やわらかい言い方。
+      en: A book that made you cry is a strong one. Just writing where you cried already makes a fine book report.
+    teach: { words: [立派] }
+    next: card
+
+  r_mukashi:
+    type: line
+    speaker: yamaguchi
+    text: 昔話、いいわね。今の子は、知らない話も多いのよ。おばあちゃんの声を思い出しながら、書いてね。
+    source: authored
+    hints:
+      ja: 昔話を知らない子どもも、たくさんいます。おばあちゃんのことを思い出して書いてください。
+      note: 「昔話」＝昔から伝わる話（桃太郎など）。「〜ながら」＝二つのことを、同じ時にする。
+      en: Folk tales, lovely. Children today don't know many of them. Think of your grandmother's voice as you write it.
+    teach: { words: [昔話] }
+    next: card
+
+  card:
+    type: line
+    style: document
+    text: 【みんなのおすすめ】子どもの頃に好きだった本　本の名前：＿＿＿＿　ひとこと：＿＿＿＿　お名前（なくても大丈夫です）：＿＿＿＿
+    source: authored
+    hints:
+      ja: 山口さんが、小さいカードをくれました。本の名前と、短い言葉を書きます。
+      note: 「ひとこと」＝短い言葉。名前は、書かなくてもいいです。
+      en: "[Everyone's picks] A book I loved as a child. Title: ____ A few words: ____ Your name (optional): ____"
+    next: y_sono
+
+  y_sono:
+    type: line
+    speaker: yamaguchi
+    text: ここに、その本のこと、一言書いてね。どこが好きだったか。子どもたちは、そういう言葉を、ちゃんと読むのよ。
+    source: authored
+    hints:
+      ja: 今話した本について、どこが好きだったか、短く書いてください。
+      note: 「その本」＝今、話に出た本。「一言」＝短い言葉。
+      en: Write a few words about that book here. What you loved about it. Children really do read words like that.
+    teach: { words: [一言], grammar: [g-a-so-bunmyaku] }
+    next: n_write
+
+  n_write:
+    type: line
+    text: 郵便受けの上でカードを書いた。「夏休みに、何回も読みました。今でも、表紙の色を覚えています。」名前の欄は、少し考えて、「近所の人」にした。
+    source: authored
+    hints:
+      ja: カードに、短い言葉を書きました。名前は書かないで、「近所の人」と書きました。
+      note: 「表紙」＝本のいちばん外の、厚い紙。「欄」＝紙の、字を書くところ。
+      en: "I write the card on top of the postboxes: \"I read it again and again in the summer holidays. I still remember the colour of the cover.\" For the name, after a moment's thought, I put \"someone from the neighbourhood\"."
+    teach: { words: [表紙] }
+    next: y_fujii
+
+  y_fujii:
+    type: line
+    speaker: yamaguchi
+    text: ありがとう。……そういえば、さっき、となりの藤井さんも帰ってきたんだけど、なんだか元気がなかったわ。お仕事、忙しいのかしら。
+    source: authored
+    hints:
+      ja: 山口さんのとなりの藤井さんが、さっき帰ってきました。元気がないように見えました。
+      note: 「そういえば」＝話の途中で、何かを思い出した時の言葉。「なんだか」＝理由はよくわからないが。
+      en: Thank you. ...Come to think of it, Fujii-san from next door got back a little while ago, and she seemed a bit down somehow. I wonder if work's busy for her.
+    next: close
+
+  close:
+    type: line
+    text: 藤井さんの、下を向いた顔を思い出した。明日、仕事のあとで、ちゃんと話そう。ラーメンでも、誘ってみようかな。
+    source: authored
+    hints:
+      ja: 今日の会社でのことを思い出しました。明日、藤井さんと話します。
+      note: 「誘う」＝「一緒に行きませんか」と言う。「〜でも」＝ほかにもあるが、例えば。
+      en: I remember Fujii-san's face, looking down. Tomorrow after work I'll talk to her properly. Maybe I'll ask her out for ramen.
+    teach: { words: [誘う] }
+    next: done
+
+  done:
+    type: end
