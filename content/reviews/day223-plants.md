@@ -13,6 +13,6 @@ No Gemini in Build 32: the controller does the language review and records it wi
 - Targets (all-profile nodes, no variants; the test checks every profile):
   - g-nai-to-end: n_think (日が高くなる前に、水をあげないと), n_basil_done (明日の朝も、土をさわって確かめないと) — the player's own to-do, the note's main use. New vs day134 (breakfast, getting up, vegetables).
   - g-koto-nominal: n_basil (水をやりすぎることは、根によくない — 母's general judgement), f_reply (トマトの実を数えることが、毎朝の楽しみ). New vs day135 (the bicycle).
-- Pins: 鉢 1477090/2 (plant pot), 吸う 1228260/3 (to absorb); glosses 中休み, 洗濯日和. Readings: 緑色 みどりいろ (JMdict lists りょくしょく first), 洗濯日和, 中休み, 土 つち, （笑） わら.
-- validate warnings kept: LINE, せる (心配させて).
+- Pins: 鉢 1477090/2 (plant pot), 吸う 1228260/3 (to absorb), 中休み 1423850; gloss 洗濯日和. Readings: 緑色 みどりいろ (kuromoji gave りょくしょく), 洗濯物 せんたくもの, 間 あいだ (葉の間), 洗濯日和, 中休み, 土 つち, （笑） わら.
+- validate warnings kept: LINE, せる (心配させて), 洗濯日和 (merged; glossed).
 - Sources: authored (no fitting Tatoeba sentence for watering pots).
