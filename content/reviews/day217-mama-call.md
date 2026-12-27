@@ -6,7 +6,7 @@ No Gemini in Build 31: the controller does the language review and records it wi
 
 ## Author notes
 
-- All profiles; home 夜, Sun 4 July, 九時 (ruling 8; C). 21 nodes, no variants (the player is plain to family with no first person). No typed node (ruling 8 lists none for this quest). News 217: the rain starts in the night, so it starts at nine as 母 rings and is heavier at the end.
+- All profiles; home 夜, Sun 4 July, 九時 (ruling 8; C). 20 nodes, no variants (the player is plain to family with no first person). No typed node (ruling 8 lists none for this quest). News 217: the rain starts in the night, so it starts at nine as 母 rings and is heavier at the end.
 - **新幹線 (canon 210; controller ruling):** reserved seats for Fri 13 Aug go on sale Tue 13 July — 再来週の火曜日 from Sun 4 July; her 手帳 already says 「新幹線の予約」 there. **New canon (hedged as hearsay from 健太くん): sales open at 十時 in the morning** (as JR reserved seats do, a month ahead at 10:00). 十時 is the daily 朝会, so she books on her phone right after it | gets ready the day before (not tracked); she adds 「十時」 to the 手帳.
 - 父's 中干し (from 21 June, canon 203) ends this week: when the soil has cracked, water goes back in. 暑くて, he goes out only mornings and evenings. 陽太くん's 期末テスト (canon 210: early July): Thu 1 – Fri 2 July, over; so glad he played football all Saturday. (No marks: day 187 already used a reaction to a mark as its slip.)
 - Slip: c_miyage option 3 (taking 母's 「お土産なんて、いらない」 literally) → slip_reply (健太くん's family are coming too) → c_miyage_again. Etiquette note hedged. Nothing is promised beyond "something small" (for everyone | for 陽太くん and さくらちゃん; not tracked).
