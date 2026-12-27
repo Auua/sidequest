@@ -1,0 +1,416 @@
+# Day 183, 夕方 六時半 at the station (Monday 31 May 2027; all profiles; story ruling 2; C T). Rain (梅雨 since Sat 29
+#   May). Walking home from the station with her umbrella, the player passes the 市営 駅前駐輪場 (canon 143) and finds
+#   藤井さん in her long raincoat (canon 174) crouched by her クリーム色 bike (canon 146; no gears): the chain came off as
+#   she set off; flustered, she talks to herself in plain speech (どうしよう、外れちゃった……); and just before, a car went
+#   through a puddle and splashed her skirt (車に、スカートを汚されたんです). Choice made for ruling 2: the player fixes it
+#   at the 駐輪場 with the 管理人's advice (chain onto the back gear, then a little onto the bottom of the front one,
+#   then turn the pedal slowly); offering to push it to the 自転車屋 leads to the 管理人 saying it can be done here. Hands
+#   black with oil; the player asks the 管理人 for a rag (typed; asking where to wash → b_wash, he gives the rag too).
+#   When the chain catches 藤井さん cheers in plain speech again, then apologises for her タメ口; the player says it's
+#   fine; she tries a plain ありがとう and gets shy. Leaving the rag on the window without a word is the slip. They walk
+#   home, 藤井さん pushing the bike. After dinner (八時半) she brings the 除湿機 back up to ３０５, tank washed; new canon:
+#   it dried all her washing, and last night she ordered the same 除湿機 online; it arrives this Saturday (5 June).
+# Canon before today: day 143 (the 駐輪場 and its 管理人, polite), day 146 (her bike), day 149 (the player's flat tyre at
+#   the 自転車屋), day 174 (long raincoat, lemon boots), day 182 (the 除湿機 lent for the night; back Mon 31 May evening,
+#   tank emptied; 母: wash the tank when it comes back).
+# Flow: open → fujii_oops (target) → c_call (both fine) → fujii_skirt (受け身) → n_skirt → c_help (both → kanri_tip)
+#   → kanri_tip → kanri_how → n_fix → fujii_caught (target) → fujii_tame (target) → c_tame (both fine) → fujii_try
+#   (target) → type_rag (typed; wash → b_wash) → kanri_rag → n_wipe → c_return (choice; etiquette: leaving it without a
+#   word → kanri_slip → c_return_again) → kanri_bye → n_walk → fujii_later → n_night → fujii_back → fujii_own → close
+#   → done.
+# Grammar (bring-back target, all-profile nodes, no variants):
+#   g-futsuukei: fujii_oops (どうしよう、チェーン、外れちゃった……), fujii_caught (あ、かかった！ 回ってる！), fujii_tame (つい、
+#     タメ口で……: the plain form is the subject), fujii_try (じゃあ……ありがとう、{player}さん). New vs day65 (母 on the
+#     phone) and day148 (the whiteboard in plain form).
+#   Repeat: g-ukemi-mochinushi on fujii_skirt (車に、スカートを汚されたんです).
+# Speech: 藤井さん polite to her senior except the plain slips; the 管理人 polite (as day 143), friendly; the player
+#   casual to 藤井さん with no first person and no gendered endings, polite to the 管理人 (no male variants needed).
+# validate warnings kept: 六時半, 八時半 (merged times), 直せる, 洗える (potentials; not taught).
+# Etiquette point (hedged): when you return something you borrowed, people usually hand it back with a word of thanks;
+#   leaving it without a word can seem as if you didn't notice the favour.
+# New canon (docs/canon.md "Day 183 fujii bike"). Reads: none. Flags set: none.
+id: day183-fujii-bike
+title: 夕方・藤井さんのチェーン
+review: ai-checked
+start: open
+readings:
+  六時半: ろくじはん
+  八時半: はちじはん
+  駐輪場: ちゅうりんじょう
+  水たまり: みずたまり
+  真っ黒: まっくろ
+  除湿機: じょしつき
+  土曜日: どようび
+  夕ご飯: ゆうごはん
+  窓口: まどぐち
+  タメ口: ためぐち
+senses:
+  外れる: { id: 1203310, sense: 1 }    # チェーンが外れる: "to be off, to come off"
+  汚す: { id: 1178960, sense: 1 }
+  すそ: { id: 1373610, sense: 1 }
+  滑る: { id: 1208640, sense: 3 }     # 道が滑る: "to be slippery"
+  からっと: { id: 1003020, sense: 2 } # 洗濯物がからっと乾く: "nicely dry (laundry)"
+nodes:
+  open:
+    type: line
+    text: 夕方の六時半。駅を出ても、雨はまだ降っている。傘をさして駐輪場の前を通ると、屋根の下で、だれかがしゃがんでいた。長いレインコートに、クリーム色の自転車。藤井さんだ。
+    source: authored
+    hints:
+      ja: 雨の夕方です。駅の駐輪場で、藤井さんが自転車の横にしゃがんでいます。
+      note: 「駐輪場」＝自転車を止めておく所。「しゃがむ」＝ひざを曲げて、低くなる。
+      en: Half past six in the evening. Even outside the station it's still raining. As I pass the bicycle parking with my umbrella up, someone is crouched under the roof. A long raincoat, a cream-coloured bike. It's Fujii-san.
+    teach: { words: [駐輪場] }
+    next: fujii_oops
+
+  fujii_oops:
+    type: line
+    speaker: fujii
+    text: どうしよう、チェーン、外れちゃった……。こんな雨なのに。
+    source: authored
+    hints:
+      ja: 藤井さんは、一人で困っています。自転車のチェーンが外れました。
+      note: 「外れちゃった」＝外れてしまった。困って一人で言う時は、普通形になることが多い。「チェーン」＝ペダルの力を、車輪に伝える鎖。
+      en: What do I do, the chain's come off... and in this rain, too.
+    teach: { words: [チェーン, 外れる], grammar: [g-futsuukei] }
+    next: c_call
+
+  # Both fine (not tracked).
+  c_call:
+    type: choice
+    text: 藤井さんは、まだこちらに気がついていない。
+    source: authored
+    hints:
+      ja: 藤井さんに、声をかけましょう。どちらを選んでもいいです。
+      note: 「声をかける」＝話しかける。「〜の？」＝やさしく聞く、くだけた言い方。
+      en: Fujii-san hasn't noticed me yet.
+    options:
+      - text: 藤井さん？ 大丈夫？
+        en: Fujii-san? Are you OK?
+        next: fujii_skirt
+      - text: 藤井さん、どうしたの？
+        en: Fujii-san, what's wrong?
+        next: fujii_skirt
+
+  fujii_skirt:
+    type: line
+    speaker: fujii
+    text: あっ、{player}さん！ こぎ出したら、急にペダルが軽くなって……。しかも、その前に、そこで、車に、スカートを汚されたんです。水たまりを、すごい勢いで通っていって。
+    source: authored
+    hints:
+      ja: 自転車に乗ったら、チェーンが外れました。その前に、車が水たまりの水を飛ばして、藤井さんのスカートが汚れました。
+      note: 「（私は）車にスカートを汚される」＝車が私のスカートを汚して、私が困った。「こぎ出す」＝ペダルを踏んで、走り始める。「勢い」＝速く、強く動く力。
+      en: Oh, it's you! I started pedalling and suddenly the pedals went light... And before that, a car right there splashed my skirt. It went through a puddle really fast.
+    teach: { words: [汚す, 水たまり], grammar: [g-ukemi-mochinushi] }
+    next: n_skirt
+
+  n_skirt:
+    type: line
+    text: レインコートのすそから見えるスカートに、茶色い水のあとが、点々とついている。チェーンは前のギアから外れて、下にだらりとたれていた。
+    source: authored
+    hints:
+      ja: スカートに、汚い水のあとがあります。チェーンが前のギアから外れて、下に落ちています。
+      note: 「すそ」＝服のいちばん下の部分。「点々と」＝小さな点が、あちこちに。「ギア」＝チェーンがかかる、歯のついた輪。「たれる」＝上から下に、さがる。
+      en: On the skirt showing below the hem of her raincoat there are spots of brown water. The chain has come off the front gear and is hanging down, limp.
+    teach: { words: [すそ, ギア] }
+    next: c_help
+
+  # Both lead to kanri_tip (the 管理人 has been watching from his window): the fix happens here.
+  c_help:
+    type: choice
+    text: この雨の中、どうしよう。
+    source: authored
+    hints:
+      ja: 藤井さんを、どう手伝いますか。
+      note: 「押していく」＝自転車に乗らないで、手で押して行く。「直せる」＝直すことができる。
+      en: What to do, in this rain?
+    options:
+      - text: ちょっと見せて。直せるかもしれない。
+        en: Let me have a look. I might be able to fix it.
+        next: kanri_tip
+      - text: 商店街の自転車屋さんまで、一緒に押していこうか。
+        en: Shall we push it together to the bike shop in the shopping street?
+        next: kanri_tip
+
+  kanri_tip:
+    type: line
+    speaker: 管理人
+    text: チェーンですか。外れただけなら、ここで直せますよ。お店まで押していかなくても、大丈夫。
+    source: authored
+    hints:
+      ja: 駐輪場の管理人さんが、来てくれました。チェーンが外れただけなら、ここで直せるそうです。
+      note: 「〜ただけなら」＝それだけのことなら。「〜なくても大丈夫」＝しなくてもいい。
+      en: The chain, is it? If it's only come off, you can fix it right here. No need to push it all the way to the shop.
+    next: kanri_how
+
+  kanri_how:
+    type: line
+    speaker: 管理人
+    text: まず、後ろのギアにチェーンをかけて。それから、前のギアの下のほうに、少しだけかけて、ペダルをゆっくり回してごらんなさい。
+    source: authored
+    hints:
+      ja: チェーンを、先に後ろのギアにかけます。次に、前のギアに少しかけて、ペダルをゆっくり回します。
+      note: 「かける」＝ここでは、ひっかけて、つける。「回す」＝くるくると動かす。「〜てごらんなさい」＝〜してみなさい（やさしく教える言い方）。
+      en: First, put the chain on the back gear. Then hook it a little onto the bottom of the front gear, and try turning the pedal slowly.
+    teach: { words: [回す] }
+    next: n_fix
+
+  n_fix:
+    type: line
+    text: 傘を藤井さんに持ってもらって、チェーンをつまむ。油で、指がすぐに真っ黒になった。言われたとおりにペダルをゆっくり回すと、チェーンが歯に一つずつかかって、カタカタと回り始めた。
+    source: authored
+    hints:
+      ja: 言われたとおりにやったら、チェーンが前のギアに戻って、回り始めました。指は、油で黒くなりました。
+      note: 「つまむ」＝指の先で、はさんで持つ。「油」＝機械をよく動かすための、ぬるぬるしたもの。「真っ黒」＝とても黒い。「〜とおりに」＝そのまま同じように。
+      en: I get Fujii-san to hold my umbrella and pinch the chain. The oil turns my fingers black straight away. I turn the pedal slowly, as he said, and the chain catches on the teeth one by one and starts to go round, clicking.
+    teach: { words: [油, 真っ黒] }
+    next: fujii_caught
+
+  fujii_caught:
+    type: line
+    speaker: fujii
+    text: あ、かかった！ すごい、回ってる！
+    source: authored
+    hints:
+      ja: 藤井さんは、チェーンが直って、とてもうれしいです。思わず、普通形で言いました。
+      note: 「かかった」＝チェーンがギアについた。うれしくて思わず言う時は、普通形になりやすい。「回ってる」＝回っている。
+      en: Oh, it's on! Amazing, it's going round!
+    teach: { grammar: [g-futsuukei] }
+    next: fujii_tame
+
+  fujii_tame:
+    type: line
+    speaker: fujii
+    text: ……あっ。すみません、さっきから、先輩に、つい、タメ口で……。
+    source: authored
+    hints:
+      ja: 藤井さんは、先輩に、です・ますを使わないで話したことに気がついて、謝りました。
+      note: 「タメ口」＝です・ますを使わない、友だちどうしのような話し方（普通形）。「つい」＝そうするつもりはなかったのに。
+      en: ...Oh. Sorry — I've been talking to you so casually all this time, without thinking...
+    teach: { words: [タメ口], grammar: [g-futsuukei] }
+    next: c_tame
+
+  # Both fine (not tracked).
+  c_tame:
+    type: choice
+    text: 藤井さんは、傘の下で、顔を赤くしている。
+    source: authored
+    hints:
+      ja: 藤井さんに、何と言いますか。どちらを選んでもいいです。
+      note: 「普通に話す」＝です・ますを使わないで話す。「慌てる」＝急なことで、落ち着かなくなる。
+      en: Under the umbrella, Fujii-san is going red.
+    options:
+      - text: いいよ、普通に話して。
+        en: It's fine, talk normally.
+        next: fujii_try
+      - text: 気にしないで。慌ててたんだから。
+        en: Don't worry about it. You were flustered.
+        next: fujii_try
+
+  fujii_try:
+    type: line
+    speaker: fujii
+    text: じゃあ……ありがとう、{player}さん。……やっぱり、まだ、ちょっと照れますね。
+    source: authored
+    hints:
+      ja: 藤井さんは、普通形でお礼を言ってみました。でも、はずかしくて、すぐ「です・ます」に戻りました。
+      note: 「ありがとう」＝親しい人へのお礼（ていねいに言うと「ありがとうございます」）。「照れる」＝はずかしくて、落ち着かない。
+      en: Then... thanks, {player}. ...No, it still feels a bit embarrassing.
+    teach: { words: [照れる], grammar: [g-futsuukei] }
+    next: type_rag
+
+  # Typed: what to ask the 管理人 with oily hands. A rag (or something to wipe with: 雑巾／布／タオル／拭くもの／ティッシュ; borrow,
+  #   have, give; the object may be left out) → kanri_rag. Somewhere to wash (手を洗える所, トイレ, 水道) → b_wash (he
+  #   sends her to the station toilets but gives the rag first). A bare thanks is in neither list: he asked what she needs.
+  type_rag:
+    type: input
+    speaker: 管理人
+    text: 直りましたね。……おや、手が真っ黒だ。何か要りますか。
+    source: authored
+    hints:
+      ja: 手が油で黒いです。管理人さんに、ふくものを借りましょう。例：「すみません、雑巾を貸していただけませんか」
+      note: 「雑巾」＝よごれをふく、古い布。「〜ていただけませんか」＝ていねいに頼む言い方。「要る」＝必要だ。
+      en: It's fixed. ...Oh dear, your hands are black. Do you need anything?
+    accept:
+      - 雑巾を貸していただけませんか
+      - prefix: ['', 雑巾を, 布を, タオルを, 何か拭くものを, 拭くものを, 手を拭くものを]
+        core: [貸していただけませんか, 貸してもらえませんか, 貸してください, 貸していただけますか, 貸してもらえますか, お借りできますか,
+          お借りできませんか, 借りてもいいですか, お借りしてもいいですか, お借りしてもよろしいですか]
+      - prefix: [雑巾, タオル, 布, 何か拭くもの]
+        core: [貸してください, 貸してもらえますか, 貸してもらえませんか, 貸していただけますか, 貸していただけませんか]
+      - prefix: [雑巾, 布, タオル, 何か拭くもの, 拭くもの, 手を拭くもの, 雑巾か何か, ティッシュ]
+        core: [はありますか, ありますか, はありませんか, ありませんか, をください, をいただけますか, をいただけませんか, をお願いします,
+          はないですか, ないですか]
+    next: kanri_rag
+    branches:
+      - accept:
+          - prefix: ['', 手を]
+            core: [洗える所はありますか, 洗える所はありませんか, 洗う所はありますか, 洗える場所はありますか, 洗いたいんですが,
+              洗いたいんですけど, 洗えますか, 洗いたいです]
+          - prefix: ['', 近くに]
+            core: [トイレはありますか, トイレはどこですか, お手洗いはどこですか, お手洗いはありますか, 水道はありますか, 水道はどこですか]
+        next: b_wash
+
+  b_wash:
+    type: line
+    speaker: 管理人
+    text: 手を洗うなら、駅のトイレですね。でも、油は水だけじゃ、なかなか落ちませんよ。先に、これで拭いておきなさい。
+    source: authored
+    hints:
+      ja: 手を洗う所は、駅のトイレです。でも、油は水だけでは取れないので、先にこれでふきます。
+      note: 「落ちる」＝ここでは、よごれが取れる。「〜ておきなさい」＝先に〜しなさい（やさしく言う）。
+      en: To wash your hands, that'd be the station toilets. But oil won't come off easily with water alone. Wipe them with this first.
+    next: kanri_rag
+
+  kanri_rag:
+    type: line
+    speaker: 管理人
+    text: はい、雑巾。古いのだから、油で汚れても、かまいませんよ。
+    source: authored
+    hints:
+      ja: 管理人さんが、雑巾を貸してくれました。古いので、汚れてもいいそうです。
+      note: 「雑巾」＝よごれをふく布。「かまわない」＝問題ない、いい。
+      en: Here, a rag. It's an old one, so it doesn't matter if it gets oil on it.
+    teach: { words: [雑巾, かまう] }
+    next: n_wipe
+
+  n_wipe:
+    type: line
+    text: 雑巾で拭くと、手はだいぶきれいになった。爪の間の黒いのだけは、取れない。藤井さんが、かばんからウェットティッシュを出してくれた。
+    source: authored
+    hints:
+      ja: 雑巾で手をふきました。だいたいきれいになりましたが、つめの間は黒いままです。
+      note: 「拭く」＝布などで、よごれや水を取る。「爪」＝指の先の、かたい所。「ウェットティッシュ」＝ぬれた紙のティッシュ。
+      en: Wiping them with the rag gets my hands fairly clean. Only the black under my nails won't come off. Fujii-san takes some wet wipes out of her bag for me.
+    teach: { words: [拭く, 爪] }
+    next: c_return
+
+  # Options 1 and 3 fine; option 2 is the slip (its en is literal) → kanri_slip → c_return_again (the other two).
+  c_return:
+    type: choice
+    text: 黒くなった雑巾を、管理人さんに返そう。管理人さんは、もう窓口の中に戻っている。
+    source: authored
+    hints:
+      ja: 借りた雑巾を、どう返しますか。
+      note: 「窓口」＝お金をはらったり、話したりする小さな窓。「黙って」＝何も言わないで。
+      en: I should give the blackened rag back to the attendant. He's already gone back inside to his window.
+    teach: { words: [窓口] }
+    options:
+      - text: ありがとうございました。助かりました。
+        en: Thank you very much. That was a great help.
+        next: kanri_bye
+      - text: （雑巾を窓口に置いて、黙って帰る）
+        en: (Leave the rag on the window ledge and go without a word.)
+        next: kanri_slip
+        etiquette:
+          ja: 借りた物は、ふつう「ありがとうございました」と言って、手渡しで返します。何も言わないで置いていくと、助けてもらったことに気がついていないように見えることがあります。
+          en: People usually hand back something they borrowed with a word of thanks. Leaving it without a word can look as if you didn't notice the favour.
+      - text: 汚してしまって、すみません。洗ってお返ししましょうか。
+        en: Sorry I've got it dirty. Shall I wash it and bring it back?
+        next: kanri_bye
+
+  kanri_slip:
+    type: line
+    speaker: 管理人
+    text: ……ん？ ああ、返してくれたんですか。何も言わないから、気がつきませんでしたよ。
+    source: authored
+    hints:
+      ja: 管理人さんは、雑巾が返されたことに、すぐに気がつきませんでした。少しさびしそうです。
+      note: 「気がつく」＝わかる、目に入る。
+      en: ...Hm? Oh, you've brought it back? You didn't say anything, so I didn't notice.
+    next: c_return_again
+
+  c_return_again:
+    type: choice
+    text: しまった。お礼も言わないで、帰るところだった。
+    source: authored
+    hints:
+      ja: お礼を言いましょう。
+      note: 「〜ところだった」＝もう少しで〜しそうだった。
+      en: Oops. I was about to leave without even saying thank you.
+    options:
+      - text: すみません。ありがとうございました。助かりました。
+        en: Sorry. Thank you very much. That was a great help.
+        next: kanri_bye
+      - text: すみません、汚してしまって。洗ってお返ししましょうか。
+        en: Sorry, I've got it dirty. Shall I wash it and bring it back?
+        next: kanri_bye
+
+  kanri_bye:
+    type: line
+    speaker: 管理人
+    text: いいんですよ、そのための雑巾ですから。雨の日は、道も滑りますからね。気をつけて帰ってください。
+    source: authored
+    hints:
+      ja: 雑巾は、汚れてもいい物です。雨の日は道が滑るので、気をつけて帰ってください、と言っています。
+      note: 「そのための」＝その目的に使う。「滑る」＝つるっと動いて、転びそうになる。
+      en: Not at all, that's what the rag's for. The roads are slippery on rainy days. Mind how you go.
+    teach: { words: [滑る] }
+    next: n_walk
+
+  n_walk:
+    type: line
+    text: 藤井さんは、自転車を押して、私の隣を歩いている。雨の中で乗るのは、今日はやめておくそうだ。グリーンハイツが見えてきた。
+    source: authored
+    hints:
+      ja: 二人で、歩いて帰ります。藤井さんは、自転車を押しています。
+      note: 「押す」＝手で前に動かす。「〜ておく」＝ここでは、しないことにする。
+      en: Fujii-san walks beside me, pushing her bike. She's decided not to ride in the rain today. Green Heights comes into view.
+    next: fujii_later
+
+  fujii_later:
+    type: line
+    speaker: fujii
+    text: あ、除湿機！ 夕ご飯のあとで、持って上がりますね。
+    source: authored
+    hints:
+      ja: 藤井さんは、晩ご飯を食べてから、借りていた除湿機を返しに来ます。
+      note: 「持って上がる」＝持って、上の階へ行く。藤井さんの部屋は二階。
+      en: Oh, the dehumidifier! I'll bring it up after dinner.
+    next: n_night
+
+  n_night:
+    type: line
+    text: 八時半。ノックの音がして、ドアを開けると、藤井さんが除湿機を両手でかかえて立っていた。
+    source: authored
+    hints:
+      ja: 夜の八時半、藤井さんが、除湿機を持って来ました。
+      note: 「かかえる」＝両手で、体の前に持つ。「両手」＝右と左の手。
+      en: Half past eight. There's a knock, and when I open the door Fujii-san is standing there with the dehumidifier in both arms.
+    next: fujii_back
+
+  fujii_back:
+    type: line
+    speaker: fujii
+    text: 本当に、ありがとうございました。タンクも、洗っておきました。おかげで、洗濯物が、全部からっと乾いたんです。
+    source: authored
+    hints:
+      ja: 藤井さんがお礼を言いました。タンクは洗ってあります。洗濯物は、全部よく乾きました。
+      note: 「おかげで」＝あなたが助けてくれたので。「からっと」＝しめり気がなく、よく乾いている様子。
+      en: Thank you so much. I've washed the tank, too. Thanks to you, all my washing dried completely.
+    teach: { words: [からっと] }
+    next: fujii_own
+
+  fujii_own:
+    type: line
+    speaker: fujii
+    text: それで、実は、ゆうべ、同じのをネットで注文しちゃいました。今度の土曜日に届くんです。
+    source: authored
+    hints:
+      ja: 藤井さんは、昨日の夜、同じ除湿機をインターネットで買いました。土曜日に届きます。
+      note: 「ゆうべ」＝昨日の夜。「注文する」＝お店に、ほしい物を頼む。「今度の」＝次の。
+      en: And actually, last night I ordered the same one online. It arrives this Saturday.
+    teach: { words: [注文] }
+    next: close
+
+  close:
+    type: line
+    text: 除湿機を、いつもの押し入れの前に戻す。スイッチを入れると、緑のランプがついた。藤井さんは「おやすみなさい」と、いつものていねいな言葉で帰っていった。
+    source: authored
+    hints:
+      ja: 除湿機を元の場所に戻して、動かしました。藤井さんは、ていねいなあいさつをして帰りました。
+      note: 「戻す」＝元の場所に置く。「ランプがつく」＝小さな明かりが光る。
+      en: I put the dehumidifier back in its usual spot in front of the closet. When I switch it on, the green lamp lights. Fujii-san says "good night" in her usual polite way, and goes back down.
+    next: done
+
+  done:
+    type: end

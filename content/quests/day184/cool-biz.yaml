@@ -1,0 +1,361 @@
+# Day 184, 朝 at the office (Tuesday 1 June 2027; all profiles; story ruling 3; C). News 184: 衣替え; クールビズ began
+#   today at companies and city hall, until September; no ties or jackets needed; air conditioning at about 二十八度;
+#   school uniforms changed to summer (white short sleeves). The 総務 notice on the third-floor board: クールビズ from
+#   today to 九月三十日, 冷房 at 二十八度, ties and jackets not needed. A drizzly, cooler morning. 部長 arrives without a
+#   tie, in a short-sleeved shirt, for the first time. Telling him he looks tired is the slip; 中村さん: without a tie
+#   he looks younger; 部長: his wife said he looks like a man on his day off. 部長's quiz: what has changed (the short
+#   sleeves: the first time in his thirty years at the company). 高橋さん: who looks coolest? 藤井さん: 部長. 鈴木さん came
+#   in a tie out of habit (落ち着かない without it); after 部長's word he takes it off and puts it in his drawer — new
+#   canon. 高橋さん: in 大阪 too, from today; there he used a 扇子. 部長: if it's hot, drink water and don't overdo it.
+# Canon before today: day 145 (中村さん, 五月病), day 175 (衣替え at home), day 180 (the team at the big desk); 部長 is a man
+#   (山本部長); 鈴木さん polite to the player and the player polite to him; the office is on the third floor.
+# Flow: open → notice (document) → n_cool (あまり: target) → buchou_in → c_react (choice; etiquette: "you look tired"
+#   → slip_reply → c_react_again) → n_young (に見える: target) → buchou_wife (に見える: target) → buchou_quiz (何が: target)
+#   → c_quiz (both fine) → buchou_answer (が: target) → t_who (だれが…に見える: targets) → f_who (が: target) → buchou_easy
+#   (とても: target) → n_suzuki → c_suzuki (both fine) → s_habit → buchou_off → s_off → f_same (あまり: target) → t_osaka →
+#   buchou_water → close → done.
+# Grammar (bring-back targets, all-profile nodes, no variants):
+#   g-ni-mieru: n_young (ネクタイがないと、部長、若く見えますね), buchou_wife (休みの日のおじさんに見える), t_who
+#     (だれが一番涼しそうに見えます？). New vs day69 (the wrapping: small-looking chocolate, shop chocolate).
+#   g-totemo-amari: n_cool (今朝は、あまり暑くないですね), buchou_easy (ネクタイがないと、とても楽だね), f_same (私は、あまり
+#     変わらないんです). New vs day19 (お酒はあまり強くない) and day145.
+#   g-ga-new-info: buchou_quiz (私の何が変わったと思う？), buchou_answer (シャツが半袖なんだ), t_who (だれが一番), f_who
+#     (部長が、一番涼しそうです). New vs day59 (the dentist).
+# Speech: 部長 plain and fatherly to his staff; the player 尊敬語／です・ます to 部長, polite to colleagues; 中村さん
+#   polite with a casual aside; 鈴木さん and 藤井さん polite; 高橋さん polite with Kansai (ですわ, 持っていってました, あかん).
+#   No first person for the player, so no male variants.
+# validate warnings kept: 六月一日, 九月三十日, 二十八度, 三十年 (merged dates and numbers; not taught), 持ち歩ける (a note).
+# Etiquette point (hedged): remarks on how a superior looks are usually kept to the positive; telling him he looks tired
+#   or older can sound rude even when meant as concern.
+# New canon (docs/canon.md "Day 184 cool biz"). Reads: none. Flags set: none.
+id: day184-cool-biz
+title: 朝・クールビズ
+review: ai-checked
+start: open
+readings:
+  火曜日: かようび
+  六月一日: ろくがつついたち
+  九月三十日: くがつさんじゅうにち
+  二十八度: にじゅうはちど
+  総務部: そうむぶ
+  三十年: さんじゅうねん
+  半袖: はんそで
+  上着: うわぎ
+  冷房: れいぼう
+  扇子: せんす
+  家内: かない
+senses:
+  楽: { id: 1207230, sense: 1 }       # 首のまわりが楽: "comfort, ease" (らく, not がく)
+  外す: { id: 1203270, sense: 1 }     # ネクタイを外す: "to take off"
+  しめる: { id: 1436570, sense: 2 }   # ネクタイをしめる: "to wear (necktie, belt)"
+  無理: { id: 1530970, sense: 5 }    # 無理をしないで: "to overdo it"
+  姿: { id: 1307710, sense: 2 }       # ネクタイのない姿: "appearance, dress"
+nodes:
+  open:
+    type: line
+    text: 火曜日の朝。今日から六月だ。会社のある三階に上がると、エレベーターの前の掲示板に、新しい紙が貼ってあった。
+    source: authored
+    hints:
+      ja: 六月一日、火曜日の朝です。会社の掲示板に、新しいお知らせがあります。
+      note: 「掲示板」＝お知らせの紙を貼る板。「貼ってある」＝だれかが貼って、そのままになっている。
+      en: Tuesday morning. It's June from today. When I come up to the third floor where the office is, there's a new sheet up on the noticeboard by the lift.
+    teach: { words: [掲示板] }
+    next: notice
+
+  notice:
+    type: line
+    style: document
+    text: 【クールビズのお知らせ】六月一日から九月三十日まで、クールビズとします。冷房は二十八度に設定します。ネクタイ・上着は不要です。総務部
+    source: authored
+    hints:
+      ja: 今日から九月の終わりまで、会社の冷房は二十八度です。ネクタイと上着は、しなくていいです。
+      note: 「クールビズ」＝夏に、ネクタイや上着をしないで、涼しい服で働くこと。「冷房」＝部屋を冷やすこと、エアコン。「不要」＝いらない。
+      en: "[Cool Biz notice] From 1 June to 30 September we will observe Cool Biz. Air conditioning will be set to 28 degrees. Ties and jackets are not required. — General Affairs"
+    teach: { words: [クールビズ, 冷房, 上着, 不要] }
+    next: n_cool
+
+  n_cool:
+    type: line
+    speaker: nakamura
+    text: おはようございます。今日から、クールビズですね。……でも、今朝は雨で、あまり暑くないですね。
+    source: authored
+    hints:
+      ja: 中村さんがあいさつしました。今日からクールビズです。でも、雨なので、今朝はそんなに暑くありません。
+      note: 「あまり〜ない」＝それほど〜ない。「とても」より、ずっと弱い。
+      en: Good morning. Cool Biz starts today, doesn't it. ...Though with the rain, it isn't very hot this morning.
+    teach: { grammar: [g-totemo-amari] }
+    next: buchou_in
+
+  buchou_in:
+    type: line
+    text: そこへ、部長が入ってきた。白い半袖のシャツで、ネクタイをしていない。部長のネクタイのない姿を見るのは、初めてだ。
+    source: authored
+    hints:
+      ja: 部長が来ました。半袖のシャツで、ネクタイがありません。初めて見る部長の姿です。
+      note: 「半袖」＝ひじより短い袖。「姿」＝見た様子、かっこう。
+      en: Just then, the department head comes in. A white short-sleeved shirt, and no tie. It's the first time I've ever seen him without one.
+    teach: { words: [半袖, 姿] }
+    next: c_react
+
+  # Options 1 and 3 fine; option 2 is the slip (its en is literal) → slip_reply → c_react_again (the other two).
+  c_react:
+    type: choice
+    text: 部長は、少し照れくさそうに、自分の席に向かっている。
+    source: authored
+    hints:
+      ja: 部長に、あいさつしましょう。目上の人の見た目のことを言う時は、気をつけましょう。
+      note: 「照れくさい」＝人に見られて、少しはずかしい。「〜そうですね」＝見た様子から言う。
+      en: Looking a little self-conscious, he heads for his desk.
+    options:
+      - text: おはようございます。部長も、今日からクールビズですね。
+        en: Good morning. You're doing Cool Biz from today too, I see.
+        next: n_young
+      - text: おはようございます。部長、ネクタイがないと、なんだか疲れて見えますね。
+        en: Good morning. Without a tie, you somehow look tired.
+        next: slip_reply
+        etiquette:
+          ja: 目上の人の見た目について、「疲れて見える」「年を取って見える」のように言うと、心配のつもりでも、失礼に聞こえることがあります。見た目のことを言うなら、いいことだけにする人が多いです。
+          en: Telling a superior they look tired or older can sound rude, even if you mean it as concern. When people comment on a superior's looks at all, they usually keep to the positive.
+      - text: おはようございます。涼しそうですね。
+        en: Good morning. You look nice and cool.
+        next: n_young
+
+  slip_reply:
+    type: line
+    speaker: yamamoto
+    text: ……そうかい？ ゆうべは、ちゃんと寝たんだけどなあ。
+    source: authored
+    hints:
+      ja: 部長は、少しがっかりしています。昨日の夜は、よく寝たそうです。
+      note: 「そうかい？」＝そうですか？（年上の男の人の、くだけた言い方）。「ゆうべ」＝昨日の夜。
+      en: ...Is that so? I did get a proper night's sleep, though.
+    next: c_react_again
+
+  c_react_again:
+    type: choice
+    text: しまった。見た目のことは、言わなければよかった。
+    source: authored
+    hints:
+      ja: 失礼なことを言ったので、謝りましょう。
+      note: 「失礼しました」＝すみませんでした（ていねいな言い方）。
+      en: Oops. I shouldn't have said anything about how he looks.
+    options:
+      - text: 失礼しました。部長も、今日からクールビズですね。
+        en: I'm sorry. You're doing Cool Biz from today too, I see.
+        next: n_young
+      - text: 失礼しました。涼しそうで、いいですね。
+        en: I'm sorry. You look nice and cool — it suits you.
+        next: n_young
+
+  n_young:
+    type: line
+    speaker: nakamura
+    text: ネクタイがないと、部長、若く見えますね。
+    source: authored
+    hints:
+      ja: 中村さんは、ネクタイがない部長は、いつもより若いと思いました。
+      note: 「い形容詞（〜く）＋見える」＝見た感じが、そうだ。「若い」→「若く見える」。
+      en: Without a tie, you look younger.
+    teach: { grammar: [g-ni-mieru] }
+    next: buchou_wife
+
+  buchou_wife:
+    type: line
+    speaker: yamamoto
+    text: そうかい？ 家内には、今朝、「休みの日のおじさんに見える」と言われたよ。
+    source: authored
+    hints:
+      ja: 部長の奥さんは、今朝、部長を見て、「休みの日の普通のおじさんみたい」と言いました。
+      note: 「名詞＋に見える」＝見た感じが、その名詞のようだ。「家内」＝自分の妻（少し古い言い方）。
+      en: You think so? This morning my wife told me I look like some fellow on his day off.
+    teach: { words: [家内], grammar: [g-ni-mieru] }
+    next: buchou_quiz
+
+  buchou_quiz:
+    type: line
+    speaker: yamamoto
+    text: さて、ここで問題だ。ネクタイのほかに、私の何が変わったと思う？
+    source: authored
+    hints:
+      ja: 部長が、クイズを出しました。ネクタイがない以外に、何が違いますか。
+      note: 「何が」＝疑問詞＋「が」。答える時も「Nが〜」と言う。「問題」＝ここでは、クイズ。
+      en: Now then, here's a question. Apart from the tie, what else about me has changed?
+    teach: { grammar: [g-ga-new-info] }
+    next: c_quiz
+
+  # Both fine (not tracked): both name the sleeves; 部長 confirms with が in buchou_answer.
+  c_quiz:
+    type: choice
+    text: 部長が、両腕を少し広げて見せた。
+    source: authored
+    hints:
+      ja: 部長の服を、よく見ましょう。どちらを選んでもいいです。
+      note: 「袖」＝服の、腕を通す部分。
+      en: He spreads his arms a little to show us.
+    options:
+      - text: シャツが半袖です。
+        en: Your shirt's short-sleeved.
+        next: buchou_answer
+      - text: 袖が短いです！
+        en: The sleeves are short!
+        next: buchou_answer
+
+  buchou_answer:
+    type: line
+    speaker: yamamoto
+    text: 正解。シャツが半袖なんだ。会社に半袖で来るのは、入社して三十年で、初めてだよ。
+    source: authored
+    hints:
+      ja: その答えは、正しいです。部長は、三十年間、会社に半袖を着てきたことがありませんでした。
+      note: 「正解」＝正しい答え。「入社」＝会社に入ること。新しいことを伝える時は「Nが」。
+      en: Correct. It's the short sleeves. In thirty years at this company, it's the first time I've come in short sleeves.
+    teach: { words: [正解, 入社], grammar: [g-ga-new-info] }
+    next: t_who
+
+  t_who:
+    type: line
+    speaker: takahashi
+    text: ほな、この中で、だれが一番涼しそうに見えます？
+    source: authored
+    hints:
+      ja: 高橋さんが、みんなに聞いています。ここにいる人の中で、いちばん涼しそうなのは、だれですか。
+      note: 「だれが」＝疑問詞＋「が」。「涼しそうに見える」＝見た感じが、涼しそうだ。「ほな」＝では（関西）。
+      en: Right then, out of all of us, who looks the coolest?
+    teach: { grammar: [g-ni-mieru, g-ga-new-info] }
+    next: f_who
+
+  f_who:
+    type: line
+    speaker: fujii
+    text: それは……部長が、一番涼しそうです。
+    source: authored
+    hints:
+      ja: 藤井さんは、部長がいちばん涼しそうだと答えました。
+      note: 「だれが〜？」と聞かれたら、答えも「Nが〜」。
+      en: That would be... you, sir. You look the coolest.
+    teach: { grammar: [g-ga-new-info] }
+    next: buchou_easy
+
+  buchou_easy:
+    type: line
+    speaker: yamamoto
+    text: はは、そうだろう。ネクタイがないと、首のまわりが、とても楽だね。
+    source: authored
+    hints:
+      ja: 部長は笑っています。ネクタイがないので、首がとても楽です。
+      note: 「とても」＝程度が大きい。「楽」＝苦しくない、かんたん。
+      en: Ha ha, I should think so. Without a tie, it's very comfortable around the neck.
+    teach: { words: [楽], grammar: [g-totemo-amari] }
+    next: n_suzuki
+
+  n_suzuki:
+    type: line
+    text: ふと見ると、鈴木さんだけ、いつもどおり、紺のネクタイをきちんとしめている。
+    source: authored
+    hints:
+      ja: 鈴木さんは、いつもと同じように、ネクタイをしています。
+      note: 「いつもどおり」＝いつもと同じように。「しめる」＝ここでは、ネクタイをする。「紺」＝暗い青。
+      en: Then I notice Suzuki-san alone has his navy tie neatly done up, as usual.
+    teach: { words: [しめる] }
+    next: c_suzuki
+
+  # Both fine (not tracked).
+  c_suzuki:
+    type: choice
+    text: 鈴木さんは、みんなの視線に気がついて、首をかしげた。
+    source: authored
+    hints:
+      ja: 鈴木さんに、何と言いますか。どちらを選んでもいいです。
+      note: 「視線」＝見ている方向。「外す」＝ついている物を取る。
+      en: Suzuki-san notices everyone looking at him and tilts his head.
+    options:
+      - text: 鈴木さん、ネクタイは外さないんですか。
+        en: Suzuki-san, aren't you taking your tie off?
+        next: s_habit
+      - text: 鈴木さんは、ネクタイのままなんですね。
+        en: So you're keeping your tie on, Suzuki-san.
+        next: s_habit
+
+  s_habit:
+    type: line
+    speaker: suzuki
+    text: あ、これは……習慣で、つい。ネクタイがないと、なんだか落ち着かないんです。
+    source: authored
+    hints:
+      ja: 鈴木さんは、毎朝ネクタイをするのが、くせになっています。ないと、気持ちが落ち着きません。
+      note: 「習慣」＝毎日のように、いつもすること。「落ち着かない」＝気持ちが、静かにならない。
+      en: Oh, this is... just habit. I don't feel quite right without a tie.
+    teach: { words: [習慣, 落ち着く] }
+    next: buchou_off
+
+  buchou_off:
+    type: line
+    speaker: yamamoto
+    text: 鈴木さん、九月まで、ネクタイはいらないぞ。上の者がしないと、下の者も外しにくいからな。私が先に外したんだ。
+    source: authored
+    hints:
+      ja: 九月まで、ネクタイをしなくていいです。部長は、上の人がしないと、下の人も外しにくいと思って、先に外しました。
+      note: 「上の者」＝立場が上の人。「〜にくい」＝〜するのが、かんたんではない。
+      en: Suzuki-san, no need for a tie until September. If the people above don't take theirs off, it's hard for those below to do it. That's why I went first.
+    teach: { words: [外す] }
+    next: s_off
+
+  s_off:
+    type: line
+    text: 鈴木さんは「では……」とネクタイをほどいて、くるくる丸めて、机の引き出しにしまった。そして、小さく「あ、涼しい」と言った。
+    source: authored
+    hints:
+      ja: 鈴木さんは、ネクタイを取って、机の中に入れました。涼しいと感じました。
+      note: 「ほどく」＝結んだものを、ゆるめて取る。「丸める」＝丸い形にする。
+      en: "Suzuki-san says \"Well then...\", undoes his tie, rolls it up and puts it away in his desk drawer. Then, quietly: \"Oh, that's cooler.\""
+    teach: { words: [ほどく] }
+    next: f_same
+
+  f_same:
+    type: line
+    speaker: fujii
+    text: 私は、もともとネクタイをしていないので、あまり変わらないんです。でも、駅で見た高校生の制服が、みんな白い半袖になっていました。
+    source: authored
+    hints:
+      ja: 藤井さんは、ネクタイをしないので、服はそれほど変わりません。今朝、高校生の制服が夏の白い半袖になっていました。
+      note: 「あまり〜ない」＝それほど〜ない。「もともと」＝はじめから。「制服」＝学校や会社で決まっている服。
+      en: I never wear a tie in the first place, so it doesn't change much for me. But at the station, the high school students' uniforms had all turned to white short sleeves.
+    teach: { words: [もともと, 制服], grammar: [g-totemo-amari] }
+    next: t_osaka
+
+  t_osaka:
+    type: line
+    speaker: takahashi
+    text: 大阪の会社も、今日からですわ。向こうの夏は、こっちより暑いんで、去年は扇子を持っていってました。
+    source: authored
+    hints:
+      ja: 大阪の会社も、今日からクールビズです。大阪の夏はもっと暑いので、高橋さんは扇子を使っていました。
+      note: 「扇子」＝たたんで持ち歩ける、手であおぐ道具。「〜んで」＝〜ので（話し言葉）。
+      en: The Osaka office starts today as well. Summers there are hotter than here, so last year I took a folding fan to work.
+    teach: { words: [扇子] }
+    next: buchou_water
+
+  buchou_water:
+    type: line
+    speaker: yamamoto
+    text: 冷房は二十八度だ。暑い日は、無理をしないで、水をよく飲むように。じゃあ、今日もよろしく。
+    source: authored
+    hints:
+      ja: 冷房は二十八度なので、暑い日は、がまんしないで、水を飲んでください、と部長が言いました。
+      note: 「無理をする」＝できないことを、がんばってする。「〜ように」＝〜しなさい、とやさしく言う。
+      en: The air conditioning's at twenty-eight degrees. On hot days, don't push yourselves, and drink plenty of water. Right, let's have a good day.
+    teach: { words: [無理] }
+    next: close
+
+  close:
+    type: line
+    text: 窓の外は、細かい雨。部長の白い半袖が、いつもの朝の景色を、少しだけ夏にしている。
+    source: authored
+    hints:
+      ja: 外は、小さい雨が降っています。部長の白い半袖を見ると、夏が来た感じがします。
+      note: 「細かい雨」＝つぶの小さい雨。「景色」＝見える様子。
+      en: Outside the window, a fine drizzle. The department head's white short sleeves turn the usual morning view just a little bit into summer.
+    next: done
+
+  done:
+    type: end
