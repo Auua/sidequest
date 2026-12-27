@@ -1,0 +1,299 @@
+# Day 230, 夜 at home (Saturday 17 July 2027; profiles f-m; story ruling 7; presentation: phone; P). Other profiles
+#   have day230-miwa-line in this slot. At 九時 a LINE from ハルト: the meeting time for the 花火大会 (Sat 24 July, 七時半,
+#   the 河川敷; canon 209/220/224) was never fixed. She tells him she bought a 浴衣 today; reads `hanabi_yukata` (canon
+#   209): yes → he's delighted she found one; no or unset → he's surprised (she'd said ordinary clothes) and very happy.
+#   She keeps the pattern for the day (either reply). ハルト: isn't it hard to put on? She: 佐藤さん dresses her at five
+#   (day230-sato). He asks what time suits her: leaving it all to him (どっちでもいい、ハルトが決めて) is the slip; she
+#   suggests 六時半 (after the 着付け). Fixed (controller ruling): 六時半 at the station's 東口 — outside the 東口, not the
+#   usual ticket gate, because of the crowds; from there they walk to the 土手 together and get a spot on top early.
+#   ハルト: 楽しみだなあ. Light romance; partner +1. This fixes the open carry-over from day 209/220.
+# Canon before today: 209 (the invitation; the 土手 top, go early; `hanabi_yukata`), 220 (meeting not decided; the
+#   yukata per flag), 224 news (roads closed from five; come by train), day230-yukata, day230-sato (五時 at ３０６).
+# Flow: open → h_hi → c_hi (both fine) → c_news (both fine) → b_yukata (hanabi_yukata) → h_yukata_yes | h_yukata_surprise
+#   → c_pattern (both fine) → h_kata (方: repeat) → n_sato → h_time → c_time (choice; etiquette: leaving it all to him →
+#   h_slip → c_time_again) → h_fix → h_naa (なあ: repeat) → c_bye (both fine, partner +1) → h_bye → close → done.
+# Grammar (repeats; f-m only, so the all-profile homes are day229/230's quests): g-kata on h_kata (着方、むずかしいんだろ？
+#   帯の結び方とか); g-naa on h_naa (……楽しみだなあ).
+# Speech: ハルト casual male (俺, 〜だろ, 〜な, すげえ, （笑）); the player casual (私 not needed; f-m only).
+# Etiquette point (hedged): when someone asks what time suits you, leaving it all to them can sound like you don't
+#   care, or push the work onto them; offering a time with a reason is usually kinder.
+# validate warnings kept: LINE (read らいん), ハルト, 六時半 (merged; not taught), すげえ (merged; authored gloss).
+# Reads: `hanabi_yukata`. Flags set: none. Relationships: partner +1 (c_bye).
+id: day230-haruto-line
+title: 夜・ハルトと待ち合わせ
+review: unreviewed
+presentation: phone
+profiles: [f-m]
+start: open
+readings:
+  LINE: らいん
+  九時: くじ
+  五時: ごじ
+  六時: ろくじ
+  七時半: しちじはん
+  六時半: ろくじはん
+  二十四日: にじゅうよっか
+  浴衣: ゆかた
+  帯: おび
+  着方: きかた
+  結び方: むすびかた
+  着付け: { reading: きつけ, base: 着付け }
+  東口: ひがしぐち
+  柄: がら
+  何時: なんじ
+  三十分: さんじゅっぷん
+  すげえ: すげえ         # kuromoji splits すげ＋え, and え links to 得る
+  書き足し: { reading: かきたし, base: 書き足す }
+  土手: どて
+  改札: かいさつ
+  笑: わら              # （笑） in chat is read わら
+senses:
+  帯: { id: 1410410, sense: 1 }
+  着付け: { id: 1653870, sense: 1 }
+  土手: { id: 1445370, sense: 1 }
+  東口: 1447790
+  秘密: { id: 1484150, sense: 1 }
+  待ち合わせ: 1410510
+  すげえ: { gloss: "wow, amazing (casual すごい)" }
+  書き足す: 1701730
+  柄: { id: 1508300, sense: 1 }
+  改札: { id: 1200840, sense: 2 }
+nodes:
+  open:
+    type: line
+    text: 土曜日の夜九時。紙袋の浴衣を、もう一度たたみ直していると、ハルトからLINEが来た。
+    source: authored
+    hints:
+      ja: 土曜日の夜です。浴衣をたたんでいる時、ハルトからLINEが来ました。
+      note: 「たたみ直す」＝もう一度、きれいにたたむ。
+      en: Saturday, nine at night. I'm refolding the yukata from its paper bag when a LINE comes from Haruto.
+    teach: { words: [浴衣, たたむ] }
+    next: h_hi
+
+  h_hi:
+    type: line
+    speaker: partner
+    text: 二十四日のことなんだけどさ。待ち合わせ、まだ決めてなかったよな。
+    source: authored
+    hints:
+      ja: ハルトは、七月二十四日の花火の日に、何時にどこで会うか、まだ決めていない、と言っています。
+      note: 「待ち合わせ」＝時間と場所を決めて、人と会うこと。「〜なんだけどさ」＝話を始める、くだけた言い方。
+      en: About the 24th. We still haven't decided where to meet, have we.
+    teach: { words: [待ち合わせ] }
+    next: c_hi
+
+  # Both fine (not tracked).
+  c_hi:
+    type: choice
+    text: ちょうど、その話をしたかった。
+    source: authored
+    hints:
+      ja: ハルトに、返事をしましょう。どちらでも大丈夫です。
+      note: 「ちょうど」＝ぴったり、その時に。
+      en: Just what I wanted to talk about.
+    options:
+      - { text: うん、ちょうど考えてた。, en: "Yeah, I was just thinking about it.", next: c_news }
+      - { text: そうだね。決めよう。, en: "Right. Let's decide.", next: c_news }
+
+  # Both fine (not tracked): she tells him about the 浴衣 either way.
+  c_news:
+    type: choice
+    text: 先に、言いたいことがある。
+    source: authored
+    hints:
+      ja: 今日、浴衣を買ったことを、ハルトに伝えましょう。どちらでも大丈夫です。
+      note: 「先に」＝ほかのことより前に。
+      en: There's something I want to tell him first.
+    options:
+      - { text: あのね、今日、浴衣を買ったんだ。, en: "Guess what, I bought a yukata today.", next: b_yukata }
+      - { text: 実は、藤井さんと、デパートで浴衣を買ってきた。, en: "Actually, I went to the department store with Fujii-san and bought a yukata.", next: b_yukata }
+
+  b_yukata:
+    type: branch
+    if: { flag: hanabi_yukata, equals: 'yes' }
+    then: h_yukata_yes
+    else: h_yukata_surprise
+
+  h_yukata_yes:
+    type: line
+    speaker: partner
+    text: おお、ついに見つかったんだ！ よかったな。……どんな柄？
+    source: authored
+    hints:
+      ja: ハルトは、あなたが浴衣を見つけたので、喜んでいます。どんな模様か、聞いています。
+      note: 「ついに」＝長く待って、とうとう。「柄」＝布の模様。
+      en: Whoa, you finally found one! Nice. …What's the pattern like?
+    teach: { words: [ついに, 柄] }
+    next: c_pattern
+
+  h_yukata_surprise:
+    type: line
+    speaker: partner
+    text: えっ、普段の服で来るって言ってなかった？ ……やばい。すげえうれしい。どんな柄？
+    source: authored
+    hints:
+      ja: ハルトは、あなたがふつうの服で来ると思っていたので、びっくりしました。とてもうれしいそうです。
+      note: 「普段」＝いつも。「やばい」＝ここでは、すごい（くだけた言い方）。「すげえ」＝「すごい」の男の人のくだけた言い方。
+      en: Wait, didn't you say you'd come in your normal clothes? …Oh wow. That makes me really happy. What's the pattern like?
+    teach: { words: [普段, 柄] }
+    next: c_pattern
+
+  # Both fine (not tracked): the pattern stays a secret till the day.
+  c_pattern:
+    type: choice
+    text: 柄を言ってしまうのは、もったいない。
+    source: authored
+    hints:
+      ja: 柄は、当日まで言わないことにしましょう。どちらでも大丈夫です。
+      note: 「もったいない」＝よいものを、むだにするのは惜しい。
+      en: It'd be a waste to tell him the pattern now.
+    options:
+      - { text: 当日まで、秘密。, en: "That's a secret till the day.", next: h_kata }
+      - { text: 藤井さんと一緒に選んだんだ。当日、見てね。, en: "Fujii-san helped me choose it. You'll see on the day.", next: h_kata }
+
+  h_kata:
+    type: line
+    speaker: partner
+    text: うわ、気になる（笑）。でも、浴衣って、着方むずかしいんだろ？ 帯の結び方とか、俺、全然わかんない。
+    source: authored
+    hints:
+      ja: ハルトは、柄が知りたいです。浴衣は、着るのも帯を結ぶのも、むずかしいと思っています。
+      note: 「ます形＋方」＝〜するやり方（着る→着方、結ぶ→結び方）。「わかんない」＝「わからない」の話し言葉。
+      en: Argh, now I'm dying to know, lol. But aren't yukata hard to put on? I've got no idea how you even tie the obi.
+    teach: { words: [着方, 帯, 結び方], grammar: [g-kata] }
+    next: n_sato
+
+  n_sato:
+    type: line
+    text: 「それがね、隣の佐藤さんが、五時から着付けをしてくれることになったの。」と送った。
+    source: authored
+    hints:
+      ja: 隣の佐藤さんが、二十四日の五時から、浴衣を着せてくれる、とハルトに伝えました。
+      note: 「着付け」＝人に、着物をきちんと着せること。「〜ことになった」＝そう決まった。
+      en: "\"Well, Sato-san next door is going to dress me from five,\" I send."
+    teach: { words: [隣, 着付け] }
+    next: h_time
+
+  h_time:
+    type: line
+    speaker: partner
+    text: 佐藤さん、すげえ。じゃあ、待ち合わせは、着付けのあとだな。土手の上で場所を取りたいから、早めがいいけど……何時がいい？
+    source: authored
+    hints:
+      ja: ハルトは、着付けのあとに会いたいです。花火を見る場所を取るため、早めがいいと思っています。何時がいいか、聞いています。
+      note: 「土手」＝川の水があふれないように、土を高く積んだ所。「場所を取る」＝先に行って、自分たちの場所を作る。
+      en: Sato-san's amazing. So we meet after the dressing. I want to grab a spot on top of the bank, so earlier's better, but… what time's good for you?
+    teach: { words: [土手, 早め] }
+    next: c_time
+
+  # Options 1 and 2 suggest 六時半; option 3 (leaving it all to him) is the slip → h_slip → c_time_again.
+  c_time:
+    type: choice
+    text: 着付けは、五時から三十分くらい。
+    source: authored
+    hints:
+      ja: 何時に会いたいか、自分の考えを言いましょう。
+      note: 「〜くらい」＝だいたい。
+      en: The dressing is from five, about half an hour.
+    options:
+      - text: 六時半はどう？ 着付けのあと、少し休めるから、ちょうどいいと思う。
+        en: How about half six? I'll have time for a breather after the dressing, so I think that works.
+        next: h_fix
+      - text: 六時前には終わるから、六時半に駅はどう？
+        en: I'll be done before six, so how about the station at half six?
+        next: h_fix
+      - text: どっちでもいいよ。ハルトが決めて。
+        en: Whatever works. You decide.
+        next: h_slip
+        etiquette:
+          ja: 「何時がいい？」と聞かれた時に、「どっちでもいい」「決めて」とだけ答えると、興味がないように聞こえたり、相手に全部まかせてしまったりすることがあります。理由をそえて、自分の考えを言うほうが、やさしいことが多いです。
+          en: When someone asks what time suits you, leaving it all to them can sound as if you don't care, or hand them all the work. Offering a time, with a reason, is usually kinder.
+
+  h_slip:
+    type: line
+    speaker: partner
+    text: （笑）それ、一番困るやつ。着付けの時間があるのは、{player}のほうだろ？
+    source: authored
+    hints:
+      ja: ハルトは笑っています。着付けがあるのはあなたなので、あなたが時間を言ってほしいそうです。
+      note: 「〜やつ」＝ここでは、「〜もの」のくだけた言い方。「〜のほう」＝二つのうちの、一つ。
+      en: Lol, that's the hardest kind of answer. You're the one with the dressing to fit in, right?
+    next: c_time_again
+
+  c_time_again:
+    type: choice
+    text: たしかに、そうだ。
+    source: authored
+    hints:
+      ja: 言い直しましょう。時間を、自分で言います。
+      note: 「たしかに」＝本当に、そのとおり。
+      en: He's got a point.
+    options:
+      - text: ごめん。じゃあ、六時半はどう？ 着付けのあと、少し休めるし。
+        en: Sorry. Then how about half six? I'll get a bit of a rest after the dressing.
+        next: h_fix
+      - text: そうだね。六時前には終わるから、六時半に駅で。
+        en: True. I'll be done before six, so half six at the station.
+        next: h_fix
+
+  h_fix:
+    type: line
+    speaker: partner
+    text: よし、六時半な。じゃあ、駅の東口で。いつもの改札じゃなくて、東口の外。当日は、人がすごいからさ。そこから、一緒に土手まで歩こう。
+    source: authored
+    hints:
+      ja: 六時半に、駅の東口の外で会うことにしました。いつもの改札ではありません。そこから、一緒に土手まで歩きます。
+      note: 「東口」＝駅の、東がわの出口。「改札」＝駅で、切符を見せたり、カードをさわったりする所。
+      en: Right, half six. Then the station's east exit. Not the usual ticket gates — outside the east exit. It'll be packed on the day. We'll walk to the bank together from there.
+    teach: { words: [東口, 改札] }
+    next: h_naa
+
+  h_naa:
+    type: line
+    speaker: partner
+    text: 浴衣の{player}と、花火か。……楽しみだなあ。
+    source: authored
+    hints:
+      ja: ハルトは、浴衣のあなたと花火を見るのを、とても楽しみにしています。
+      note: 「〜なあ」＝気持ちが思わず出る言い方。
+      en: You in a yukata, and fireworks. …I can't wait.
+    teach: { grammar: [g-naa] }
+    next: c_bye
+
+  # Both fine (partner +1).
+  c_bye:
+    type: choice
+    text: 顔が、少し熱い。
+    source: authored
+    hints:
+      ja: ハルトに、最後の返事をしましょう。どちらでも大丈夫です。
+      note: 「熱い」＝ここでは、はずかしくて、顔が赤くなる感じ。
+      en: My face feels a little warm.
+    options:
+      - { text: 私も。二十四日、晴れるといいね。おやすみ。, en: "Me too. Hope it's clear on the 24th. Night.", next: h_bye, effects: { relationships: { partner: 1 } } }
+      - { text: 遅れないでね。六時半、東口で。, en: "Don't be late. Half six, east exit.", next: h_bye, effects: { relationships: { partner: 1 } } }
+
+  h_bye:
+    type: line
+    speaker: partner
+    text: おう。おやすみ。
+    source: authored
+    hints:
+      ja: ハルトは、「おやすみ」と言いました。
+      note: 「おう」＝男の人の、くだけた返事。
+      en: Yep. Night.
+    next: close
+
+  close:
+    type: line
+    text: 手帳の二十四日の欄に、「六時半　東口」と書き足した。上の「五時　佐藤さん」の字と、並んでいる。
+    source: authored
+    hints:
+      ja: 手帳の七月二十四日に、「六時半　東口」と書きました。「五時　佐藤さん」の下です。
+      note: 「書き足す」＝あとから、書いてふやす。「並ぶ」＝ならんでいる。
+      en: In the box for the 24th in my planner I add "6:30, east exit", just under "5:00, Sato-san".
+    teach: { words: [書き足す] }
+    next: done
+
+  done:
+    type: end
