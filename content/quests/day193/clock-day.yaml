@@ -1,0 +1,371 @@
+# Day 193, 昼 at the office (Thursday 10 June 2027, 時の記念日; all profiles; story ruling 5; C T). News 193: the town
+#   station's 大時計 above the ticket gates, over forty years old, cleaned and checked by the 駅員 early this morning.
+#   部長 shows his old wind-up wristwatch (手巻き): his father gave it to him when he joined the company thirty years
+#   ago (入社のお祝い, canon 184: thirty years at the company). It gains about a minute a day, so every morning he
+#   sets it by the station's 大時計 on his way through the gates; this morning he watched the 駅員 on the ladder and
+#   forgot. The player compares it with the PC clock (typed: a minute fast). The team's clocks: 鈴木さん's
+#   smartwatch is radio-set (its screen shows 「試験まで　九日」), 高橋さん keeps his five minutes fast on purpose (an
+#   大阪 habit; it doesn't work, he knows), 藤井さん has only her phone. 中村さん: the wall clock is two minutes slow;
+#   the player sets it. 部長 will reset his watch by the 大時計 on the way home.
+# Canon before today: day 184 (部長 plain and warm; thirty years at the company; 家内), day 186 (鈴木さん's exam Sat 19
+#   June), day 189 (佐藤さん's clock), news 193.
+# Flow: open → n_news → buchou_saw → n_wind → suzuki_ask → buchou_gift (お祝い／始まり: target) → buchou_compare
+#   (かい: target) → watches (document) → diff_q (typed: 一分進んでいます; だい: target) → buchou_forgot → c_react
+#   (choice; etiquette: "isn't it a bother?" → slip_reply → c_react_again) → buchou_team (かい: target) → suzuki_watch
+#   → takahashi_watch → buchou_tease (かい: target) → takahashi_laugh → fujii_phone → nakamura_wall → buchou_wall
+#   (遅れ; かい: targets) → n_set → buchou_home (帰り: target) → close (休み／終わり: target) → done.
+# Grammar (bring-back targets, every profile, no variants):
+#   g-kai-dai: buchou_compare (比べてくれるかい？), diff_q (どうだい。何分ずれてる？), buchou_team (みんなの時計は、
+#     合ってるかい？), buchou_tease (意味がないんじゃないかい？), buchou_wall (直してくれるかい？). New vs day97
+#     (おじいちゃん to his grandchild): a senior man to his staff, warm, never to his superiors.
+#   g-renyoukei-meishi: buchou_gift (入社のお祝い; 一日の始まり), buchou_wall (二分の遅れ), buchou_home (帰りに),
+#     close (昼休みの終わり). New vs day64 (the project's 始まり／考え／手伝い／帰り). day193-izakaya repeats it.
+# Speech: 部長 plain and fatherly (〜だよ, 〜んだ, 〜かい, 〜だい); the player 丁寧語／尊敬語 to 部長 and polite to
+#   colleagues; 中村さん polite with a casual aside; 鈴木さん and 藤井さん polite; 高橋さん polite Kansai (〜ですわ,
+#   おった, せんように, 思うて, してまう). The player has no plain lines, so no male variants.
+# Etiquette point (hedged): calling a superior's cherished old thing (a gift from his father) a bother can sound
+#   dismissive; people usually ask about it or admire it first.
+# validate warnings kept: 六月十日, 四十年, 三十年 and the split clock times in watches (merged readings, not
+#   taught; the export reads them right); 時の記念日, 手巻き (glossed); 遅れる in hints; 買える; 父様 (お父様 splits); 何本, 一本, 何分 (merged).
+# Typed: diff_q (一分進んでいます and the like; 一分遅れています, 二分, ぴったり rejected: the times on screen say
+#   one minute fast).
+# Reads: none. Flags set: none.
+id: day193-clock-day
+title: 昼・部長の腕時計
+review: unreviewed
+start: open
+readings:
+  木曜日: もくようび
+  時の記念日: ときのきねんび
+  大時計: おおどけい
+  文字盤: もじばん
+  手巻き: てまき
+  四十年: よんじゅうねん
+  三十年: さんじゅうねん
+  一分: いっぷん
+  二分: にふん
+  五分: ごふん
+  九日: ここのか
+  十分: じゅっぷん
+  何分: なんぷん
+  何本: なんぼん
+  一本: いっぽん
+  七時: しちじ
+  十二時三十五分: じゅうにじさんじゅうごふん
+  十二時五十分: じゅうにじごじゅっぷん
+  十二時三十六分: じゅうにじさんじゅうろっぷん
+  六月十日: ろくがつとおか
+  入社: にゅうしゃ
+  終わり: { reading: おわり, pos: noun, base: 終わり }   # the noun, not 終わる
+  藤井: ふじい
+  高橋: たかはし
+  鈴木: すずき
+  中村: なかむら
+  大阪: おおさか
+senses:
+  時の記念日: { gloss: "Time Day (10 June; a day for valuing time and keeping it punctually)" }
+  大時計: { gloss: "big clock (a large public clock, e.g. at a station)" }
+  手巻き: { gloss: "hand-wound, wind-up (watch)" }
+  進む: { id: 1365980, sense: 6 }      # 時計が進む: "to be fast (of a clock)"
+  遅れ: { id: 1422020, sense: 1, pos: noun }   # 二分の遅れ: "delay, lag" (not the verb stem in 遅れて)
+  遅れる: { id: 1589040, sense: 4 }    # 時計が遅れる: "to be slow (of a clock or watch)"
+  終わり: { id: 1589590, sense: 1 }    # 昼休みの終わり: "end"
+  改札: { id: 1200840, sense: 2 }      # "ticket gate"
+nodes:
+  open:
+    type: line
+    text: 木曜日、昼休み。お弁当を食べ終わって、少し休んでいると、中村さんがカレンダーを指さした。
+    source: authored
+    hints:
+      ja: 木曜日のお昼の休みです。お弁当のあと、中村さんがカレンダーを見せます。
+      note: 「昼休み」＝お昼の休み。「〜終わる」＝最後まで〜する。「指さす」＝指で、それを示す。
+      en: Thursday, lunch break. I've finished my packed lunch and am taking it easy when Nakamura-san points at the calendar.
+    next: n_news
+
+  n_news:
+    type: line
+    speaker: nakamura
+    text: 今日、六月十日は、時の記念日なんですって。駅の大時計も、今朝早く、駅員さんが掃除したって、ニュースで言ってましたよ。
+    source: authored
+    hints:
+      ja: 六月十日は「時の記念日」です。駅の大きい時計を、朝早く、駅の人がきれいにしました。
+      note: 「時の記念日」＝時間を大切にしよう、という日。「大時計」＝駅などにある、大きな時計。「〜って」＝〜そうです（聞いた話）。
+      en: Today, 10 June, is Time Day, apparently. And the big clock at the station, the staff cleaned it early this morning. It was on the news.
+    teach: { words: [時の記念日, 大時計] }
+    next: buchou_saw
+
+  buchou_saw:
+    type: line
+    speaker: yamamoto
+    text: ああ、それなら見たよ。七時ごろ、改札の上で、駅員さんがはしごに上って、文字盤をふいていた。あの時計も、もう四十年以上になるそうだ。
+    source: authored
+    hints:
+      ja: 部長は、朝七時ごろ、駅の人が時計をきれいにしているのを見ました。あの時計は、四十年より古いです。
+      note: 「はしご」＝高い所に上るための道具。「文字盤」＝時計の、数字が書いてある面。「ふく」＝布で、きれいにする。
+      en: Ah, I saw that. Around seven, above the ticket gates, one of the station staff was up a ladder wiping the clock face. They say that clock's over forty years old now.
+    teach: { words: [文字盤] }
+    next: n_wind
+
+  n_wind:
+    type: line
+    text: 部長が、左の手首から腕時計を外して、横の小さなねじを、指でゆっくり巻きはじめた。銀色の、古い時計だ。
+    source: authored
+    hints:
+      ja: 部長は、腕時計を取って、時計の横の小さい部分を、指で回しています。
+      note: 「手首」＝手と腕のあいだ。「外す」＝つけていた物を取る。「ねじを巻く」＝時計が動くように、小さな部分を回す。
+      en: 部長 takes the watch off his left wrist and slowly starts winding the little crown on its side with his fingers. It's an old silver watch.
+    teach: { words: [腕時計, 巻く] }
+    next: suzuki_ask
+
+  suzuki_ask:
+    type: line
+    speaker: suzuki
+    text: 部長の時計、手巻きなんですか？ 初めて見ました。
+    source: authored
+    hints:
+      ja: 鈴木さんは、手で巻く時計を、初めて見ました。
+      note: 「手巻き」＝電池ではなく、手でねじを巻いて動かす時計。
+      en: Your watch is a wind-up one, 部長? I've never seen one before.
+    teach: { words: [手巻き] }
+    next: buchou_gift
+
+  buchou_gift:
+    type: line
+    speaker: yamamoto
+    text: そうだよ。入社のお祝いに、父がくれたんだ。三十年、毎朝巻いている。これを巻くのが、私の一日の始まりなんだよ。
+    source: authored
+    hints:
+      ja: 部長が会社に入った時、お父さんがこの時計をくれました。三十年間、毎朝、時計を巻いています。
+      note: 「お祝い」＝「祝う」から。うれしいことのために、あげる物。「始まり」＝「始まる」から。最初。「入社」＝会社に入ること。
+      en: That's right. My father gave it to me as a present when I joined the company. I've wound it every morning for thirty years. Winding it is how my day starts.
+    teach: { words: [入社, お祝い, 始まり], grammar: [g-renyoukei-meishi] }
+    next: buchou_compare
+
+  buchou_compare:
+    type: line
+    speaker: yamamoto
+    text: '{player}さん、ちょっと、パソコンの時計と比べてみてくれるかい？'
+    source: authored
+    hints:
+      ja: 部長は、自分の時計とパソコンの時計を、比べてほしいと言っています。
+      note: 「比べる」＝二つを見て、同じか違うか調べる。「〜てくれるかい？」＝〜てくれる？（年上の男の人の、やさしい頼み方）。
+      en: "{player}-san, would you compare it with the clock on your computer for me?"
+    teach: { words: [比べる], grammar: [g-kai-dai] }
+    next: watches
+
+  watches:
+    type: line
+    style: document
+    text: 部長の腕時計　十二時三十六分　パソコンの時計　十二時三十五分
+    source: authored
+    hints:
+      ja: 部長の時計と、パソコンの時計を見ます。どちらが、何分早いですか。
+      note: 「三十六分」は「さんじゅうろっぷん」、「三十五分」は「さんじゅうごふん」と読みます。
+      en: "部長's watch: 12:36. The computer clock: 12:35."
+    next: diff_q
+
+  # Target: one minute fast (一分進んでいます and the like). 一分遅れています (the wrong way), 二分, ぴったり rejected.
+  diff_q:
+    type: input
+    speaker: yamamoto
+    text: どうだい。何分ずれてる？
+    source: authored
+    hints:
+      ja: 部長の時計は、十二時三十六分。パソコンは、十二時三十五分。部長の時計は、何分早いですか。部長には、です・ます で答えましょう。
+      note: 「どうだい」＝どう？（年上の男の人の言い方）。「ずれる」＝正しい所から、少し動く。時計が早いことを「進んでいる」、おそいことを「遅れている」と言います。
+      en: Well? How many minutes is it off?
+    teach: { words: [ずれる], grammar: [g-kai-dai] }
+    accept:
+      - prefix: ['', 部長の時計が, 部長の時計は, 部長のほうが, パソコンより]
+        core: [一分進んでいます, 一分進んでいますね, 一分早いです, 一分早いですね, 一分ずれています, 一分ぐらい進んでいます, 一分ほど進んでいます, 一分だけ進んでいます, 一分だけ早いです, 一分進んでいるようです, 一分進んでいると思います, 一分進んでます]
+      - prefix: ['', ちょうど]
+        core: [一分です, 一分ですね, 一分だけです, 一分ぐらいです, 一分ほどです, 一分]
+      - 一分進んでいらっしゃいます
+      - 一分、進んでいます
+      - 一分ずれていますね。進んでいます
+    next: buchou_forgot
+
+  buchou_forgot:
+    type: line
+    speaker: yamamoto
+    text: 一分か。この時計は、一日に一分ぐらい進むんだ。だから毎朝、改札を通る時に、大時計で合わせるんだが……今朝は、掃除に見とれて、すっかり忘れたよ。
+    source: authored
+    hints:
+      ja: この時計は、毎日一分ぐらい早くなります。部長は、毎朝、駅の時計で直します。でも今朝は、掃除を見ていて、忘れました。
+      note: 「進む」＝ここでは、時計が正しい時間より早くなる。「合わせる」＝同じにする。「見とれる」＝きれいで、じっと見てしまう。
+      en: One minute, eh. This watch gains about a minute a day. So every morning, going through the ticket gates, I set it by the big clock... but this morning I was so busy watching them clean it, I clean forgot.
+    teach: { words: [進む, 合わせる, 見とれる] }
+    next: c_react
+
+  # Options 1 and 2 fine; option 3 is the slip (calling it a bother) → slip_reply → c_react_again.
+  c_react:
+    type: choice
+    text: 部長が、うれしそうに、時計を手首に戻した。
+    source: authored
+    hints:
+      ja: 部長に、何と言いますか。
+      note: 「戻す」＝前の所に、また置く。
+      en: 部長 fastens the watch back on his wrist, looking pleased.
+    options:
+      - { text: 三十年も動いているなんて、すごいですね。, en: "Still going after thirty years. That's amazing.", next: buchou_team }
+      - { text: 大事にされているんですね。, en: "You really take care of it, don't you.", next: buchou_team }
+      - text: スマホがあるのに、毎朝巻くのは、面倒じゃないですか？
+        en: "With smartphones around, isn't winding it every morning a bit of a bother?"
+        next: slip_reply
+        etiquette:
+          ja: 目上の人が大切にしている古い物（お父さんからのお祝いなど）を「面倒じゃないですか」と言うと、軽く見ているように聞こえることがあります。ふつうは、まず話を聞いたり、ほめたりします。
+          en: Calling a superior's cherished old thing (a gift from his father) a bother can sound dismissive. People usually ask about it or admire it first.
+
+  slip_reply:
+    type: line
+    speaker: yamamoto
+    text: はは、面倒だよ。でも、その面倒がいいんだ。新しい時計は何本でも買えるけど、これは一本しかないからね。
+    source: authored
+    hints:
+      ja: 部長は、巻くのは面倒だと言います。でも、この時計は、ほかにない、大切な時計です。
+      note: 「面倒」＝手間がかかって、たいへん。「〜本」＝時計を数える言葉。「しかない」＝それだけ。
+      en: Ha, it is a bother. But the bother's the nice part. You can buy as many new watches as you like, but there's only one of this.
+    teach: { words: [面倒] }
+    next: c_react_again
+
+  c_react_again:
+    type: choice
+    text: 部長は笑っているが、時計のガラスを、指でそっとなでている。
+    source: authored
+    hints:
+      ja: 部長は、この時計がとても大切です。言い直しましょう。
+      note: 「なでる」＝手で、やさしくさわる。
+      en: 部長 is smiling, but he's gently stroking the watch glass with his finger.
+    options:
+      - { text: 失礼しました。お父様からのお祝いなんですものね。, en: "I'm sorry. It was a present from your father, after all.", next: buchou_team }
+      - { text: すみません。三十年、毎朝なんて、すてきですね。, en: "I'm sorry. Every morning for thirty years, that's lovely.", next: buchou_team }
+
+  buchou_team:
+    type: line
+    speaker: yamamoto
+    text: せっかくの時の記念日だ。みんなの時計は、合ってるかい？
+    source: authored
+    hints:
+      ja: 部長は、みんなの時計が正しい時間かどうか、聞いています。
+      note: 「せっかく」＝特別な時だから。「合ってるかい？」＝合っている？（年上の男の人の、親しい聞き方）。
+      en: It's Time Day, after all. Are everyone's clocks right?
+    teach: { grammar: [g-kai-dai] }
+    next: suzuki_watch
+
+  suzuki_watch:
+    type: line
+    speaker: suzuki
+    text: 僕のは、電波で自動で合わせるので、ぴったりです。……あ、画面に「試験まで　九日」って出てる。
+    source: authored
+    hints:
+      ja: 鈴木さんのスマートウォッチは、自動で正しい時間になります。試験まで、あと九日です。
+      note: 「電波」＝目に見えない、通信の波。「自動」＝人がしなくても、機械がする。「ぴったり」＝ちょうど。
+      en: Mine sets itself by radio, so it's spot on. ...Oh, the screen says "Exam in 9 days".
+    teach: { words: [電波] }
+    next: takahashi_watch
+
+  takahashi_watch:
+    type: line
+    speaker: takahashi
+    text: 僕のは、わざと五分進めてるんですわ。大阪におった時からの癖で。遅刻せんように。
+    source: authored
+    hints:
+      ja: 高橋さんは、時計を五分早くしています。大阪にいた時から、そうしています。遅れないためです。
+      note: 「進める」＝早くする。「おった」＝いた、「せんように」＝しないように（関西の言い方）。「癖」＝いつもしてしまうこと。
+      en: Mine I keep five minutes fast on purpose. A habit from my Osaka days. So I'm never late.
+    teach: { words: [癖, 遅刻] }
+    next: buchou_tease
+
+  buchou_tease:
+    type: line
+    speaker: yamamoto
+    text: でも、五分進んでいると、自分でわかっているんだろう？ それじゃ、意味がないんじゃないかい？
+    source: authored
+    hints:
+      ja: 五分早いことを、高橋さんは知っています。だから、早くしても、役に立たないのではないか、と部長は聞いています。
+      note: 「意味がない」＝する理由がない、役に立たない。「〜んじゃないかい？」＝〜んじゃない？（年上の男の人の言い方）。
+      en: But you know yourself it's five minutes fast, don't you? Doesn't that rather defeat the point?
+    teach: { grammar: [g-kai-dai] }
+    next: takahashi_laugh
+
+  takahashi_laugh:
+    type: line
+    speaker: takahashi
+    text: そうなんですわ。「まだ五分ある」と思うて、結局ゆっくりしてまう。妻にも、毎朝笑われてます。
+    source: authored
+    hints:
+      ja: 高橋さんは、五分早いと知っているので、ゆっくりしてしまいます。奥さんに、毎朝笑われます。
+      note: 「思うて」＝思って、「してまう」＝してしまう（関西の言い方）。「結局」＝いろいろあっても、最後は。
+      en: That's just it. I think "I've still got five minutes" and end up dawdling anyway. My wife laughs at me every morning.
+    next: fujii_phone
+
+  fujii_phone:
+    type: line
+    speaker: fujii
+    text: 私は、腕時計を持っていなくて、時間はいつもスマホです。でも、部長の時計を見たら、ちょっと欲しくなりました。
+    source: authored
+    hints:
+      ja: 藤井さんは、腕時計がありません。スマホで時間を見ます。でも、腕時計が少し欲しくなりました。
+      note: 「欲しくなる」＝前は欲しくなかったが、今は欲しい。
+      en: I don't own a watch; I always check the time on my phone. But seeing yours, 部長, I'd quite like one now.
+    next: nakamura_wall
+
+  nakamura_wall:
+    type: line
+    speaker: nakamura
+    text: そういえば、あの壁の時計、遅れてません？ パソコンより、二分遅いですよ。
+    source: authored
+    hints:
+      ja: 中村さんは、部屋の壁の時計が、二分おそいことに気がつきました。
+      note: 「そういえば」＝話していて、思い出した時の言葉。「遅れる」＝ここでは、時計が正しい時間よりおそい。
+      en: Come to think of it, isn't that wall clock slow? It's two minutes behind the computers.
+    teach: { words: [遅れる] }
+    next: buchou_wall
+
+  buchou_wall:
+    type: line
+    speaker: yamamoto
+    text: 本当だ。二分の遅れか。時の記念日に、これはいかんな。{player}さん、直してくれるかい？
+    source: authored
+    hints:
+      ja: 壁の時計が、二分おそいです。部長は、直してほしいと頼んでいます。
+      note: 「遅れ」＝「遅れる」から。おそくなっていること。「いかん」＝よくない（少し古い言い方）。「〜てくれるかい？」＝〜てくれる？
+      en: So it is. Two minutes slow. That won't do on Time Day. {player}-san, would you set it right?
+    teach: { words: [遅れ], grammar: [g-renyoukei-meishi, g-kai-dai] }
+    next: n_set
+
+  n_set:
+    type: line
+    text: 椅子に上って、壁の時計を外し、裏のつまみで、針を二分進めた。部長も、パソコンを見ながら、自分の腕時計を一分戻している。
+    source: authored
+    hints:
+      ja: 壁の時計を、二分早くしました。部長は、自分の時計を、一分おそくしました。
+      note: 「裏」＝後ろ側。「つまみ」＝指で持って回す、小さな部分。「針」＝時計の、時間を指す細い部分。「戻す」＝前の所にする。
+      en: I stand on a chair, take the wall clock down and move the hands forward two minutes with the knob on the back. 部長, eyes on his computer, is putting his own watch back a minute.
+    next: buchou_home
+
+  buchou_home:
+    type: line
+    speaker: yamamoto
+    text: よし。帰りに、もう一度、駅の大時計で確かめるよ。掃除したばかりで、今日は一番正確なはずだからね。
+    source: authored
+    hints:
+      ja: 部長は、家に帰る時、駅の時計を見て、もう一度、時間を確かめます。
+      note: 「帰り」＝「帰る」から。家に帰る時、帰る途中。「正確」＝まちがいがない。「〜はず」＝きっと〜だと思う。
+      en: There. On my way home I'll check it against the station's big clock once more. They've just cleaned it, so today it ought to be at its most accurate.
+    teach: { words: [帰り, 正確], grammar: [g-renyoukei-meishi] }
+    next: close
+
+  close:
+    type: line
+    text: 壁の時計の長い針が、ちょうど十二時五十分を指した。昼休みの終わりまで、あと十分。今日は、みんなの時計が、そろっている。
+    source: authored
+    hints:
+      ja: 壁の時計は、十二時五十分です。昼休みは、あと十分で終わります。今日は、みんなの時計が同じ時間です。
+      note: 「終わり」＝「終わる」から。最後。「そろう」＝みんな同じになる。
+      en: The long hand of the wall clock points to exactly ten to one. Ten more minutes until the end of the lunch break. Today, everyone's clocks agree.
+    teach: { words: [終わり], grammar: [g-renyoukei-meishi] }
+    next: done
+
+  done:
+    type: end
