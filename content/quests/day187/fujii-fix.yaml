@@ -1,0 +1,311 @@
+# Day 187, 夕方 at the office (Friday 4 June 2027; all profiles; story ruling 6; C T). 藤井さん fixes her first bug on
+#   her own: 井上さん's report in the live 予約一覧 (phase 1). Chosen: from June the showroom added weekday early slots,
+#   九時 and 九時半; on Thursday 3 June 井上さん noticed the 九時台 customers came out at the very bottom of the list
+#   (below 六時), and 松田さん forwarded it by mail. The cause: the times were sorted as text (文字として), so 「９」 came
+#   after 「１」 (10:00 … 18:00, then 9:00). 高橋さん gave it to 藤井さん alone on Friday morning; it took her all
+#   afternoon to find (なかなか見つからなかった); she wrote a failing test first (テストファースト, canon 178), then changed
+#   one line (sort them as times, 時刻として). 高橋さん reviews and praises her (ようやったな); the release goes out on
+#   Monday morning (7 June), not on a Friday evening. Until then 井上さん knows the 九時台 are at the bottom.
+# Canon before today: day 144 (藤井さん's first review), day 164 (a bug and a revert), day 178 (テストファースト; test
+#   customers テスト一郎さん／テスト花子さん), day 179 (井上さん keeps the 予約一覧 open all day), canon day 20s (bookings every
+#   三十分, 十時 to 六時); day 26/40 (鈴木さん's date bug: a day lost on 時差の設定).
+# Flow: open → mail (document; が: review) → fujii_done (なかなか: target) → c_first (both fine) → fujii_cause → fujii_test
+#   (document) → order_q (typed: 九時半) → fujii_green → c_praise (choice; etiquette: "one line, all afternoon?" →
+#   slip_reply → c_praise_again) → wow (じゃない: target; male variant じゃないか, also taught) → suzuki (でしょう？: target)
+#   → fujii_suzuki → takahashi_review → takahashi_release → c_release (both fine) → fujii_zehi (ぜひ: target) → close →
+#   done.
+# Grammar (bring-back targets, every profile):
+#   g-nakanaka-zehi: fujii_done (原因が、なかなか見つからなくて), fujii_zehi (次も、ぜひ一人でやらせてください).
+#   g-deshou-q: suzuki (原因探し、大変だったでしょ？), takahashi_review (テストが先にあったら、安心でしょう？).
+#   g-ja-nai-ka: wow (「すごいじゃない！」; the male variant 「すごいじゃないか！」 teaches it too). day187-yota-result
+#     repeats it.
+#   Review: g-ga-s2 on mail (九時と九時半の枠を増やしましたが、…).
+# Speech: 藤井さん polite to her senior; the player plain to 藤井さん; 鈴木さん casual (俺); 高橋さん Kansai (〜ですわ,
+#   ええ, 〜やから, 出さんほうがええ, ようやったな to his junior).
+# Etiquette point (hedged): when a junior shows finished work, remarking how long a small change took deflates the
+#   effort; finding where the one line is is the work, so people usually acknowledge that first.
+# Typed: order_q (九時半 with です／の予約／が一番上 and the like; 十時, 六時, 九時 rejected).
+# Reads: none. Flags set: none.
+id: day187-fujii-fix
+title: 夕方・藤井さんの初めての修正
+review: ai-checked
+start: open
+readings:
+  金曜日: きんようび
+  木曜日: もくようび
+  月曜日: げつようび
+  五時半: ごじはん
+  九時: くじ
+  九時半: くじはん
+  九時台: くじだい
+  十時: じゅうじ
+  六時: ろくじ
+  一行: いちぎょう
+  予約一覧: よやくいちらん
+  藤井: ふじい
+  高橋: たかはし
+  鈴木: すずき
+  井上: いのうえ
+  松田: まつだ
+  大川商事: おおかわしょうじ
+  一人: ひとり
+  一月: いちがつ
+  一日: いちにち
+  六月四日: ろくがつよっか
+senses:
+  予約一覧: { gloss: "booking list (the screen listing the day's bookings)" }
+  九時台: { gloss: "the nine o'clock hour (anything from 9:00 to 9:59)" }
+  枠: { gloss: "slot (a bookable time slot)" }   # JMdict 1562610/5 is a broadcasting slot
+  文字: { id: 1505390, sense: 1 }      # "letter, character" (sorted as text)
+  つぶす: { id: 1433820, sense: 5 }    # 一日つぶした: "to use up (one's time)"
+nodes:
+  open:
+    type: line
+    text: 金曜日、夕方五時半。午後はずっと別の打ち合わせだった。席に戻ると、藤井さんが、ノートパソコンを抱えて待っていた。
+    source: authored
+    hints:
+      ja: 金曜日の夕方です。午後は会議でした。席に戻ると、藤井さんがパソコンを持って待っていました。
+      note: 「打ち合わせ」＝仕事の小さい会議。「抱える」＝うでで持つ。
+      en: Friday, half past five in the evening. I was in another meeting all afternoon. When I get back to my desk, Fujii-san is waiting, hugging her laptop.
+    teach: { words: [打ち合わせ, 抱える] }
+    next: mail
+
+  mail:
+    type: line
+    style: document
+    text: 【件名】予約一覧の表示について　青葉システム　{player}様　いつもお世話になっております。受付の井上から、連絡がありました。六月から、平日の朝の九時と九時半の枠を増やしましたが、予約一覧で、九時台のお客様が一番下に出てしまいます。お手数ですが、ご確認いただけますでしょうか。大川商事　松田
+    source: authored
+    hints:
+      ja: 六月から、朝九時の予約ができるようになりました。でも、予約の一覧で、九時のお客様がいちばん下に出ます。松田さんが、見てほしいと書いています。
+      note: 「枠」＝ここでは、予約できる時間の一つ一つ。「〜ましたが、〜」＝「でも」の意味の「が」。「九時台」＝九時から九時五十九分まで。
+      en: "Subject: About the booking list display. Dear {player}, thank you as always. Inoue at reception has been in touch. From June we added weekday morning slots at 9:00 and 9:30, but on the booking list the customers in the nine o'clock hour come out at the very bottom. Sorry for the trouble, but could you look into it? Matsuda, Ōkawa Shōji"
+    teach: { words: [枠, 九時台], grammar: [g-ga-s2] }
+    next: fujii_done
+
+  fujii_done:
+    type: line
+    speaker: fujii
+    text: '{player}さん、昨日の松田さんのメールのバグ、直りました！ 今朝、高橋さんに「一人でやってみ」と言われて……。原因が、なかなか見つからなくて、午後が全部かかってしまいました。'
+    source: authored
+    hints:
+      ja: 藤井さんは、一人でバグを直しました。原因をさがすのに、時間がかかりました。
+      note: 「原因」＝何かが起きた理由。「なかなか〜ない」＝そうしたいのに、すぐにはそうならない。「やってみ」＝やってみて（関西の言い方）。
+      en: "{player}-san, the bug from Matsuda-san's mail yesterday: it's fixed! This morning Takahashi-san told me \"have a go on your own\"... The cause just wouldn't turn up, so it took the whole afternoon."
+    teach: { words: [原因, 直る], grammar: [g-nakanaka-zehi] }
+    next: c_first
+
+  # Both fine (not tracked).
+  c_first:
+    type: choice
+    text: 藤井さんの声が、少し上ずっている。
+    source: authored
+    hints:
+      ja: 藤井さんは、うれしくて、声が高くなっています。何と聞きますか。どちらを選んでもいいです。
+      note: 「上ずる」＝うれしかったり、緊張したりして、声が高くなる。
+      en: Fujii-san's voice is a little high with excitement.
+    options:
+      - { text: 本当？ 原因は何だったの？, en: "Really? What was the cause?", next: fujii_cause }
+      - { text: お疲れさま。どこが悪かったの？ 見せて。, en: "Good work. What was wrong? Show me.", next: fujii_cause }
+
+  fujii_cause:
+    type: line
+    speaker: fujii
+    text: 時間の並べ方でした。時間を、数字ではなく、文字として並べていたんです。文字だと、「９」は「１」より後ろなので、九時が十時や夕方の六時より下に来てしまって。
+    source: authored
+    hints:
+      ja: 時間の順番が、まちがっていました。プログラムが、時間を数ではなく、字として見ていました。だから、九時がいちばん下に出ました。
+      note: 「並べる」＝順番に置く。「〜ではなく」＝〜ではなくて。「文字」＝字。「後ろ」＝ここでは、順番があと。
+      en: "It was how the times were ordered. They were being sorted as text, not as numbers. As text, \"9\" comes after \"1\", so nine o'clock ended up below ten and six in the evening."
+    teach: { words: [並べる, 文字, 数字] }
+    next: fujii_test
+
+  fujii_test:
+    type: line
+    style: document
+    text: 【テスト】予約一覧の順番　予約：十時、夕方の六時、九時半　→　一覧の一番上に来るのは？　（直す前：十時が一番上。九時半は一番下）
+    source: authored
+    hints:
+      ja: テストには、三つの予約があります。正しい一覧では、どの時間がいちばん上ですか。
+      note: 「順番」＝一番目、二番目のような、ならぶ順。「直す前」＝修正の前。
+      en: "[Test] Booking list order. Bookings: 10:00, 18:00, 9:30 → which comes at the top of the list? (Before the fix: 10:00 at the top, 9:30 at the very bottom.)"
+    teach: { words: [順番] }
+    next: order_q
+
+  # Target: 九時半 (the earliest booking goes to the top); 九時半じゃない(？) is the soft-opinion じゃない, accepted. 十時 (the old wrong order), 六時, 九時 rejected.
+  order_q:
+    type: input
+    speaker: fujii
+    text: 直す前に、このテストを書きました。もちろん、最初は失敗です。正しい一覧なら、一番上は何時ですか。
+    source: authored
+    hints:
+      ja: いちばん早い時間の予約が、いちばん上です。十時、夕方の六時、九時半の中で、いちばん早いのは？
+      note: 「九時半」は「くじはん」と読みます。後輩には、です／ます がなくてもいいです。
+      en: "I wrote this test before fixing it. Of course it failed at first. In a correct list, what time is at the top?"
+    accept:
+      - prefix: ['', 一番早いから、, 朝の, 正しい一覧なら、]
+        core: [九時半, 九時半です, 九時半だね, 九時半かな, 九時半でしょう, 九時半じゃない, 九時半だと思う, 九時半だと思います, 九時三十分, 九時半の予約, 九時半の予約です, 九時半のお客様, 九時半が一番上, 九時半が一番上です, 九時半が上, 九時半が来る, 九時半が来ます, 九時半が先, 九時半が最初, 九時半の枠]
+      - 9時半
+      - 9時半です
+      - 9時半の予約
+      - 9時30分
+      - '9:30'
+    next: fujii_green
+
+  fujii_green:
+    type: line
+    speaker: fujii
+    text: はい、九時半です。並べ方を、時刻として並べるように、一行だけ直しました。そうしたら、テストが、全部緑になりました。
+    source: authored
+    hints:
+      ja: そうです。プログラムを一行だけ直しました。今は、テストが全部通ります。
+      note: 「時刻」＝何時何分という時。「一行」＝プログラムの一つの行。「緑」＝ここでは、テストが通った色。
+      en: "Yes, nine thirty. I changed just one line, so they're sorted as times. And then the tests all went green."
+    teach: { words: [時刻, 一行] }
+    next: c_praise
+
+  # Options 1 and 2 fine; option 3 is the slip (one line took all afternoon?) → slip_reply → c_praise_again.
+  c_praise:
+    type: choice
+    text: 画面には、変わったところが、本当に一行だけ。
+    source: authored
+    hints:
+      ja: 藤井さんに、何と言いますか。
+      note: 「変わったところ」＝前と違うところ。
+      en: On the screen, the change really is just one line.
+    options:
+      - { text: 原因を、一人で見つけたんだね。テストも先に書いてある。, en: "You found the cause on your own. And the test came first.", next: wow }
+      - { text: 一日かけて、ちゃんと原因までたどり着いたんだね。, en: "You spent the day on it and got all the way to the cause.", next: wow }
+      - text: え、一行だけ？ それで、午後ずっとかかったの？
+        en: "Huh, just one line? And that took the whole afternoon?"
+        next: slip_reply
+        etiquette:
+          ja: 後輩ががんばった仕事を見せた時に、「それだけに時間がかかったの？」と言うと、がっかりさせてしまいます。小さい修正でも、どこを直すかを見つけるのが、いちばん大変なことが多いです。まず、そこを認めるのが、ふつうです。
+          en: When a junior shows finished work, remarking on how long a small change took deflates the effort. Finding where to change is often the hard part, so people usually acknowledge that first.
+
+  slip_reply:
+    type: line
+    speaker: takahashi
+    text: 一行直すのに、一日かかる。そんなん、よくあることですわ。どこの一行か見つけるのが、仕事なんです。
+    source: authored
+    hints:
+      ja: 一行の修正に一日かかるのは、ふつうです。どの行を直すか、見つけるのが大事な仕事です。
+      note: 「そんなん」＝そんなこと（関西の言い方）。「〜のが、仕事」＝〜することが、仕事だ。
+      en: Taking a day to fix one line, that happens all the time. Finding which line is the job.
+    next: c_praise_again
+
+  c_praise_again:
+    type: choice
+    text: 藤井さんの笑顔が、少し消えかけている。
+    source: authored
+    hints:
+      ja: 高橋さんの言うとおりです。藤井さんに、言い直しましょう。
+      note: 「消えかける」＝もう少しで、なくなりそう。
+      en: Fujii-san's smile is starting to fade.
+    options:
+      - { text: ごめん、言い方が悪かった。原因を一人で見つけたんだもんね。, en: "Sorry, that came out wrong. You found the cause on your own.", next: wow }
+      - { text: ごめん、高橋さんの言うとおり。その一行を見つけたのが、すごいんだよ。, en: "Sorry, Takahashi-san's right. Finding that one line is the impressive part.", next: wow }
+
+  wow:
+    type: line
+    text: 「すごいじゃない！ 初めての修正だよね。」思わず、声が大きくなった。
+    variants:
+      - when: { player: male }
+        text: 「すごいじゃないか！ 初めての修正だよね。」思わず、声が大きくなった。
+        hints:
+          ja: 藤井さんを、ほめました。初めて、一人でバグを直しました。
+          note: 「〜じゃないか！」＝おどろいて、ほめる言い方（男の人に多い）。「思わず」＝そのつもりはなかったが。
+          en: "\"That's brilliant! Your first fix, right?\" My voice comes out louder than I meant."
+        teach: { words: [修正, 思わず], grammar: [g-ja-nai-ka] }
+    source: authored
+    hints:
+      ja: 藤井さんを、ほめました。初めて、一人でバグを直しました。
+      note: 「〜じゃない！」＝おどろいて、ほめる言い方。否定ではありません。「思わず」＝そのつもりはなかったが。
+      en: "\"That's brilliant! Your first fix, right?\" My voice comes out louder than I meant."
+    teach: { words: [修正, 思わず], grammar: [g-ja-nai-ka] }
+    next: suzuki
+
+  suzuki:
+    type: line
+    speaker: suzuki
+    text: え、藤井さん、一人で直したの？ 原因探し、大変だったでしょ？ 俺も一月に、日付のバグで、一日つぶしたもん。
+    source: authored
+    hints:
+      ja: 鈴木さんもおどろいています。原因をさがすのは大変だったと思っています。鈴木さんも前に、一日かかりました。
+      note: 「〜でしょ？」＝そうですよね、と確かめる言い方（でしょう？の短い形）。「つぶす」＝ここでは、時間をなくす。
+      en: Whoa, Fujii-san, you fixed it on your own? Hunting down the cause was tough, right? Back in January I lost a whole day to a date bug.
+    teach: { words: [探す, つぶす], grammar: [g-deshou-q] }
+    next: fujii_suzuki
+
+  fujii_suzuki:
+    type: line
+    speaker: fujii
+    text: はい、大変でした。でも、最初にテストが落ちるのを見たので、どこが悪いか、はっきりわかったんです。
+    source: authored
+    hints:
+      ja: 大変でしたが、先にテストを書いたので、まちがいがよくわかりました。
+      note: 「落ちる」＝ここでは、テストが失敗する。「はっきり」＝よく、まちがいなく。
+      en: Yes, it was tough. But because I saw the test fail first, I could tell exactly what was wrong.
+    teach: { words: [最初] }
+    next: takahashi_review
+
+  takahashi_review:
+    type: line
+    speaker: takahashi
+    text: 今、見ましたよ。藤井さん、ようやったな。直す前に、失敗するテストを書いとく。テストが先にあったら、次にだれが触っても、安心でしょう？
+    source: authored
+    hints:
+      ja: 高橋さんは、藤井さんの修正を見て、ほめました。先にテストがあれば、あとでだれがプログラムを変えても、心配ありません。
+      note: 「ようやった」＝よくやった（関西の言い方）。「書いとく」＝書いておく。「〜でしょう？」＝そうですよね、と確かめる言い方。「触る」＝ここでは、プログラムを変える。
+      en: I've just looked at it. Fujii-san, nicely done. Write a failing test before you fix it. With the test there first, whoever touches it next, you can rest easy, can't you?
+    teach: { words: [触る, 安心], grammar: [g-deshou-q] }
+    next: takahashi_release
+
+  takahashi_release:
+    type: line
+    speaker: takahashi
+    text: リリースは、月曜日の朝にしましょ。金曜日の夕方には、出さんほうがええ。何かあっても、週末は、だれもおらんから。
+    source: authored
+    hints:
+      ja: 修正を本番に出すのは、月曜日の朝です。金曜日の夕方はやめたほうがいいです。週末に問題が起きても、だれもいないからです。
+      note: 「リリース」＝直したプログラムを、本番に出すこと。「出さん」＝出さない、「おらん」＝いない（関西の言い方）。「週末」＝土曜日と日曜日。
+      en: Let's do the release on Monday morning. Better not to put it out on a Friday evening. If anything goes wrong, there's nobody around at the weekend.
+    teach: { words: [リリース, 週末] }
+    next: c_release
+
+  # Both fine (not tracked): the player, as 担当, tells 松田さん.
+  c_release:
+    type: choice
+    text: 担当として、松田さんにも知らせておかなければ。
+    source: authored
+    hints:
+      ja: 松田さんに、修正のことを伝えます。どちらを選んでもいいです。
+      note: 「担当」＝その仕事をする人。「知らせる」＝伝える。
+      en: As the person in charge, I need to let Matsuda-san know too.
+    options:
+      - { text: 松田さんには、私から、月曜日の朝に直りますとメールしておきます。, en: "I'll mail Matsuda-san myself that it'll be fixed on Monday morning.", next: fujii_zehi }
+      - { text: 井上さんには、月曜日までは九時台が一番下に出ると、伝えてもらいますね。, en: "I'll have Inoue-san told that until Monday the nine o'clock slots show at the bottom.", next: fujii_zehi }
+
+  fujii_zehi:
+    type: line
+    speaker: fujii
+    text: ありがとうございます。あの、高橋さん、{player}さん。次にバグが来たら、また、ぜひ一人でやらせてください。
+    source: authored
+    hints:
+      ja: 藤井さんは、次のバグも、一人で直したいと思っています。
+      note: 「ぜひ〜させてください」＝とてもしたい、という強いお願い。「次に」＝この次に。
+      en: Thank you. Um, Takahashi-san, {player}-san. When the next bug comes in, please do let me take it on my own again.
+    teach: { grammar: [g-nakanaka-zehi] }
+    next: close
+
+  close:
+    type: line
+    text: 藤井さんはノートに、「時間は、文字ではなく、時刻として並べる」と書いて、その下に、小さく「初めての修正　六月四日」と書き足した。
+    source: authored
+    hints:
+      ja: 藤井さんは、今日わかったことと、今日の日付を、ノートに書きました。
+      note: 「書き足す」＝もう書いてあるものに、あとから書いて加える。
+      en: "In her notebook Fujii-san writes \"Times: sort as times, not as text\", and below it, small, she adds \"First fix, 4 June\"."
+    next: done
+
+  done:
+    type: end
