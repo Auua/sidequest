@@ -1,0 +1,403 @@
+# Day 189, 昼 at home (Sunday 6 June 2027; all profiles; story ruling 9; F; C). News 189: 紫陽花 nearly at their best
+#   (月見寺 among them). A drizzly Sunday. クールビズ started on Tue 1 June (day184-cool-biz); the summer short-sleeved
+#   blouses (male: shirts) came out of the 衣装ケース on day 175 with fold creases, so she irons them for the week.
+#   At about 一時二十分 佐藤さん rings: her wall clock (掛け時計, the kind that chimes 三十分おきに) has stopped — the damp,
+#   or the battery; she needs a 単三電池 and doesn't want to walk to the station in the rain. The player has some
+#   somewhere (どこかにあったはず): in the kitchen drawer, behind the packing tape, four 単三電池. At ３０６ the clock is high
+#   above the 食器棚; 佐藤さん pulls up a chair. Telling her she is too old to climb (もうお年なんですから) is the slip;
+#   the player changes the battery and sets the clock (今何時だったかしら). 佐藤さん offers 麦茶 (何か冷たいもの) and asks
+#   whether the player shakes her 梅シロップ jar every day (yesterday's, day188-ume-syrup): once a day until the sugar
+#   melts; 一日おきぐらいでも大丈夫, if she forgets. Back home, the rest of the ironing.
+# Canon before today: day 175 (the 衣装ケース 「夏物」, last summer's white short-sleeved shirt), day 181 (梅シロップ recipe:
+#   shake every day, about ten days), day 188 (the jars made at ３０６), 佐藤さん in ３０６ (polite with friendly endings).
+# Flow: open (variant f/m; no target) → iron → bell → sato_hi (g-ima-nanji) → c_time (choice, both fine) → sato_clock
+#   (g-oki-ni) → sato_battery (g-doko-ka) → c_offer (choice, both fine) → drawer (g-doko-ka) → sato_room → c_help (choice;
+#   etiquette: もうお年なんですから → slip → c_help_again) → change → sato_nanji (g-ima-nanji) → c_set (choice, both fine)
+#   → sato_set (g-oki-ni) → sato_tea (g-doko-ka) → c_tea (choice; option 2 → sato_later) → tea | sato_later → sato_jar
+#   (g-oki-ni) → c_jar (choice, both fine) → sato_bye → back → done.
+# Grammar (bring-back targets, every profile, on nodes with no variants):
+#   g-ima-nanji: sato_hi (ごめんなさいね、お休みの日に。今、何時？), sato_nanji (ええと、今何時だったかしら). New vs day30
+#     (the 新幹線 seat neighbour; ロンドンは今).
+#   g-doko-ka: sato_battery (単三電池、どこかで買ってこないと), drawer (単三電池なら、どこかにあったはず), sato_tea (何か
+#     冷たいもの、飲んでいく？). New vs day24 (ハルト's Christmas plans).
+#   g-oki-ni: sato_clock (いつもは三十分おきに鳴るのに), sato_set (三十分おきに、ボーンって), sato_jar (一日おきぐらいなら
+#     大丈夫). New vs day68 (eye drops 四時間おき; pillowcases 一日おき).
+# Speech: 佐藤さん polite with friendly endings (〜のよ, 〜わ, 〜かしら); the player polite to her. No casual player lines,
+#   so the only variant is the narration's blouses / shirts.
+# Etiquette point (hedged): offering help by pointing to someone's age can sound like calling them old; offering it
+#   for a neutral reason (I'm already up / let me) usually lands better.
+# validate warnings kept: 衣装ケース, 三〇六号室, 一時半 (merged for their readings; not taught), ぷん (from the merged
+#   一時二十分; the reading is right), お年 (お + 年 in the slip option).
+# New canon (docs/canon.md "Day 189 ironing"). Reads: none. Flags set: none.
+id: day189-ironing
+title: 昼・アイロンと止まった時計
+review: unreviewed
+start: open
+readings:
+  一時二十分: いちじにじっぷん
+  一時二十五分: いちじにじゅうごふん
+  一時半: いちじはん
+  三十分: さんじゅっぷん
+  二人: ふたり
+  間: あいだ
+  四本: よんほん
+  三〇六号室: さんまるろくごうしつ
+  衣装ケース: いしょうけーす
+  掛け時計: かけどけい
+  食器棚: しょっきだな
+  氷砂糖: こおりざとう
+senses:
+  しわ: 1569740
+  替える: 1589780
+  針: { id: 1366210, sense: 4 }      # 時計の針: "hand (of a clock)"
+  年寄り: { id: 1598750, sense: 1 }
+  合わせる: { id: 1284480, sense: 6 } # 針を合わせる: "to set (a clock)"
+  調子: { id: 1429170, sense: 3 }     # 調子が悪い: "condition"
+  途中: { id: 1582200, sense: 2 }     # アイロンの途中: "in the middle of"
+nodes:
+  open:
+    type: line
+    text: 日曜日の昼。外は、細かい雨だ。火曜日からクールビズで、毎日、半袖のブラウスを着ている。衣装ケースから出したブラウスは、たたんだ所に、まだしわがある。
+    variants:
+      - when: { player: male }
+        text: 日曜日の昼。外は、細かい雨だ。火曜日からクールビズで、毎日、半袖のシャツを着ている。衣装ケースから出したシャツは、たたんだ所に、まだしわがある。
+        hints:
+          ja: 雨の日曜日です。会社に半袖のシャツを着ていきます。でも、シャツに、しわがあります。
+          note: 「クールビズ」＝夏、会社でネクタイや上着をやめて、涼しい服で働くこと。「しわ」＝紙や布にできる、細い線。
+          en: Sunday, midday. A fine rain outside. Since Tuesday it's been Cool Biz, so I wear a short-sleeved shirt every day. The shirts from the storage case still have creases where they were folded.
+    source: authored
+    hints:
+      ja: 雨の日曜日です。会社に半袖のブラウスを着ていきます。でも、ブラウスに、しわがあります。
+      note: 「クールビズ」＝夏、会社でネクタイや上着をやめて、涼しい服で働くこと。「しわ」＝紙や布にできる、細い線。
+      en: Sunday, midday. A fine rain outside. Since Tuesday it's been Cool Biz, so I wear a short-sleeved blouse every day. The blouses from the storage case still have creases where they were folded.
+    teach: { words: [半袖, しわ] }
+    next: iron
+
+  iron:
+    type: line
+    text: アイロン台を出して、霧吹きで少しぬらしてから、襟、袖、それから前と後ろの順にかけていく。一枚目が、ぴんとなった。
+    source: authored
+    hints:
+      ja: アイロンで、しわをのばします。先に水を少しかけて、襟から始めます。
+      note: 「霧吹き」＝水を、細かくして吹きかける道具。「襟」＝首のまわりの部分。「ぴんと」＝しわがなく、まっすぐな様子。
+      en: I get out the ironing board, dampen it a little with the spray bottle, then do the collar, the sleeves, then the front and back. The first one is crisp.
+    teach: { words: [襟] }
+    next: bell
+
+  bell:
+    type: line
+    text: 二枚目に取りかかったところで、玄関のチャイムが鳴った。アイロンのスイッチを切って、ドアを開けると、佐藤さんだ。
+    source: authored
+    hints:
+      ja: 玄関のチャイムが鳴りました。アイロンを止めて、出ました。佐藤さんです。
+      note: 「取りかかる」＝始める。「スイッチを切る」＝電気を止める。
+      en: Just as I start on the second one, the doorbell rings. I switch off the iron and open the door. It's Sato-san.
+    teach: { words: [アイロン] }
+    next: sato_hi
+
+  sato_hi:
+    type: line
+    speaker: sato
+    text: ごめんなさいね、お休みの日に。今、何時？ うちの時計が、止まっちゃったみたいで。
+    source: authored
+    hints:
+      ja: 佐藤さんは、時間を聞いています。佐藤さんの家の時計が、動かなくなりました。
+      note: 「今、何時？」＝時間を聞く、くだけた言い方（ていねいには「今何時ですか」）。「止まる」＝動かなくなる。
+      en: Sorry to bother you on your day off. What time is it? My clock seems to have stopped.
+    teach: { words: [止まる], grammar: [g-ima-nanji] }
+    next: c_time
+
+  # Both fine (not tracked).
+  c_time:
+    type: choice
+    text: スマホを見ると、一時二十分だ。
+    source: authored
+    hints:
+      ja: 佐藤さんに、時間を教えましょう。どちらを選んでもいいです。
+      note: 「一時二十分」＝いちじにじっぷん。
+      en: My phone says twenty past one.
+    options:
+      - text: 一時二十分です。
+        en: It's twenty past one.
+        next: sato_clock
+      - text: ええと……ちょうど一時二十分です。
+        en: Um... it's twenty past one exactly.
+        next: sato_clock
+
+  sato_clock:
+    type: line
+    speaker: sato
+    text: あら、もうそんな時間。いつもは三十分おきに鳴る時計なのに、今朝から静かだなと思っていたのよ。この湿気のせいかしら。それとも、電池かしら。
+    source: authored
+    hints:
+      ja: 佐藤さんの時計は、ふつう三十分ごとに音が鳴ります。今朝から鳴っていません。湿気か、電池が原因かもしれません。
+      note: 「〜おきに」＝決まった間をあけて、くり返す。「三十分おきに」＝三十分ごとに。「湿気」＝空気の中の水分。
+      en: Goodness, is it that late already. That clock usually chimes every half hour, and I thought it had been quiet since this morning. I wonder if it's the damp. Or the battery.
+    teach: { words: [鳴る, 湿気], grammar: [g-oki-ni] }
+    next: sato_battery
+
+  sato_battery:
+    type: line
+    speaker: sato
+    text: 単三電池、どこかで買ってこないと……。でも、この雨の中、駅前まで行くのはね。
+    source: authored
+    hints:
+      ja: 佐藤さんは電池を買いに行きたいですが、雨なので、行きたくありません。
+      note: 「どこかで」＝はっきり決まっていない場所で。「単三電池」＝よく使う、細長い電池。
+      en: I'll have to buy AA batteries somewhere... But walking to the station in this rain, well.
+    teach: { words: [電池], grammar: [g-doko-ka] }
+    next: c_offer
+
+  # Both fine (not tracked).
+  c_offer:
+    type: choice
+    text: 電池なら、うちにもあった気がする。
+    source: authored
+    hints:
+      ja: 佐藤さんに、電池があるかもしれないと言いましょう。どちらを選んでもいいです。
+      note: 「〜気がする」＝はっきりではないが、そう思う。
+      en: I think I've got some batteries.
+    options:
+      - text: 単三電池なら、うちにあると思います。ちょっと見てきますね。
+        en: I think I have AA batteries. Let me go and look.
+        next: drawer
+      - text: 雨ですし、うちのを使ってください。今、探してきます。
+        en: It's raining — use mine. I'll go and find them.
+        next: drawer
+
+  drawer:
+    type: line
+    text: 単三電池なら、どこかにあったはずだ。そうだ、台所の引き出しの中。ガムテープの後ろに、四本、残っていた。
+    source: authored
+    hints:
+      ja: 電池が、家のどこかにあります。台所の引き出しに、四本ありました。
+      note: 「どこかに」＝はっきりしない場所に。「〜はずだ」＝きっとそうだと思う。「引き出し」＝机や棚の、引いて開ける入れ物。
+      en: There were AA batteries somewhere. Right — the kitchen drawer. Behind the packing tape, four were left.
+    teach: { words: [引き出し], grammar: [g-doko-ka] }
+    next: sato_room
+
+  sato_room:
+    type: line
+    text: 電池を持って、佐藤さんの三〇六号室へ。居間の掛け時計は、食器棚の上の、高い所にある。佐藤さんが、いすを引っぱってきた。
+    source: authored
+    hints:
+      ja: 佐藤さんの部屋に行きました。時計は、高い所にあります。佐藤さんは、いすに乗るつもりです。
+      note: 「掛け時計」＝かべにかける時計。「食器棚」＝お皿などを入れる棚。「引っぱる」＝引いて動かす。
+      en: Batteries in hand, over to Sato-san's, 306. The wall clock in the living room is high up, above the dresser. Sato-san drags a chair over.
+    teach: { words: [掛け時計, 食器棚] }
+    next: c_help
+
+  # Options 1 and 2 fine; option 3 is the slip (its en is literal) → slip → c_help_again.
+  c_help:
+    type: choice
+    text: 佐藤さんは、いすに乗ろうとしている。
+    source: authored
+    hints:
+      ja: 佐藤さんを手伝いましょう。言い方に気をつけて。
+      note: 「押さえる」＝動かないように、手で持つ。「〜ましょうか」＝手伝いを申し出る言い方。
+      en: Sato-san is about to climb onto the chair.
+    options:
+      - text: 私が替えましょうか。
+        en: Shall I change it?
+        next: change
+      - text: せっかくなので、私がやりますよ。佐藤さんは、いすを押さえていてください。
+        en: Since I'm here, I'll do it. Could you hold the chair?
+        next: change
+      - text: 危ないですよ。もうお年なんですから。
+        en: That's dangerous. You're not young any more.
+        next: slip
+        etiquette:
+          ja: 手伝いを申し出る時に、相手の年を理由にすると、「年寄りあつかい」に聞こえることがあります。「私がやりますよ」のように、理由をつけずに言うほうが、気持ちよく受け取ってもらえることが多いです。
+          en: Offering help because of someone's age can sound like you're treating them as old. Simply offering ("let me do it") usually goes down better.
+
+  slip:
+    type: line
+    speaker: sato
+    text: あら、まだそんなお年寄りじゃないわよ。……ふふ、でも、せっかくだから、お願いしようかしら。
+    source: authored
+    hints:
+      ja: 佐藤さんは、少しむっとしましたが、笑って、お願いすることにしました。
+      note: 「お年寄り」＝年をとった人（ていねいな言い方）。「せっかくだから」＝いい機会だから。
+      en: Oh, I'm not that old yet, you know. ...Heh, but since you're here, perhaps I'll let you.
+    teach: { words: [年寄り] }
+    next: c_help_again
+
+  c_help_again:
+    type: choice
+    text: 言い方が、よくなかった。
+    source: authored
+    hints:
+      ja: 謝って、手伝いましょう。
+      note: 「失礼しました」＝ていねいに謝る言い方。
+      en: That wasn't the best way to put it.
+    options:
+      - text: 失礼しました。じゃあ、私が替えますね。
+        en: Sorry about that. I'll change it, then.
+        next: change
+      - text: すみません、そういう意味じゃなくて……。私がやりますよ。
+        en: Sorry, I didn't mean it like that... Let me do it.
+        next: change
+
+  change:
+    type: line
+    text: いすに乗って、時計を下ろす。古い電池を新しいのに替えると、秒針が、こち、こちと動き出した。
+    source: authored
+    hints:
+      ja: 時計の電池を、新しい電池にかえました。時計が、また動き始めました。
+      note: 「替える」＝古い物を、新しい物にかえる。「秒針」＝秒を表す、いちばん細くて速い針。
+      en: I climb onto the chair and take the clock down. When I swap the old battery for a new one, the second hand starts to move — tick, tick.
+    teach: { words: [替える] }
+    next: sato_nanji
+
+  sato_nanji:
+    type: line
+    speaker: sato
+    text: よかった、動いたわ。じゃあ、針を合わせないと。ええと、今何時だったかしら。さっき聞いたのに、もう忘れちゃった。
+    source: authored
+    hints:
+      ja: 時計が動きました。時間を合わせたいですが、佐藤さんは、時間を忘れてしまいました。
+      note: 「針を合わせる」＝時計の針を、正しい時間にする。「〜かしら」＝「〜だろうか」の、やわらかい言い方。
+      en: Good, it's going. Now I need to set the hands. Let me see, what time did you say it was? You told me just now, and I've already forgotten.
+    teach: { words: [針, 合わせる], grammar: [g-ima-nanji] }
+    next: c_set
+
+  # Both fine (not tracked).
+  c_set:
+    type: choice
+    text: もう一度、スマホを見る。
+    source: authored
+    hints:
+      ja: 今の時間を教えましょう。どちらを選んでもいいです。
+      note: 「一時二十五分」＝いちじにじゅうごふん。
+      en: I check my phone again.
+    options:
+      - text: 今、一時二十五分です。
+        en: It's twenty-five past one now.
+        next: sato_set
+      - text: 一時二十五分です。もうすぐ一時半ですね。
+        en: Twenty-five past one. Nearly half past.
+        next: sato_set
+
+  sato_set:
+    type: line
+    speaker: sato
+    text: はい、一時二十五分、と。これで、半になったら、また三十分おきに、ボーンって鳴るわ。この音がないと、なんだか、さびしくて。
+    source: authored
+    hints:
+      ja: 時計を合わせました。一時半に、また鳴ります。そのあとも、三十分ごとに鳴ります。
+      note: 「半」＝三十分。「〜おきに」＝決まった間をあけて、くり返す。「さびしい」＝一人で、心が少し悲しい。
+      en: There — one twenty-five. Now when it's half past it'll go "bong" every half hour again. Without that sound, it feels a bit lonely somehow.
+    teach: { grammar: [g-oki-ni] }
+    next: sato_tea
+
+  sato_tea:
+    type: line
+    speaker: sato
+    text: ありがとう、本当に助かったわ。何か冷たいもの、飲んでいく？ 麦茶しかないけど。
+    source: authored
+    hints:
+      ja: 佐藤さんは、お礼に、冷たい飲み物を出したいそうです。
+      note: 「何か」＝はっきり決まっていない物。「〜ていく？」＝帰る前に〜する？ 「麦茶」＝麦から作った、夏によく飲むお茶。
+      en: Thank you, that was a real help. Will you have something cold to drink before you go? There's only barley tea, mind.
+    teach: { words: [麦茶], grammar: [g-doko-ka] }
+    next: c_tea
+
+  # Both fine (not tracked); option 2 → sato_later, then both rejoin at sato_jar.
+  c_tea:
+    type: choice
+    text: 部屋には、まだアイロンをかけていないブラウスが待っている。
+    variants:
+      - when: { player: male }
+        text: 部屋には、まだアイロンをかけていないシャツが待っている。
+        hints:
+          ja: 佐藤さんに、答えましょう。どちらを選んでもいいです。
+          note: 「いただきます」＝食べ物や飲み物をもらう時の言葉。「途中」＝まだ終わっていないこと。
+          en: Back in my flat, unironed shirts are waiting.
+    source: authored
+    hints:
+      ja: 佐藤さんに、答えましょう。どちらを選んでもいいです。
+      note: 「いただきます」＝食べ物や飲み物をもらう時の言葉。「途中」＝まだ終わっていないこと。
+      en: Back in my flat, unironed blouses are waiting.
+    options:
+      - text: じゃあ、一杯だけいただきます。
+        en: Then just one glass, thank you.
+        next: tea
+      - text: ありがとうございます。でも、アイロンの途中なので、また今度。
+        en: Thank you. But I'm in the middle of ironing, so another time.
+        next: sato_later
+
+  tea:
+    type: line
+    text: 冷たい麦茶を、一杯もらった。台所の窓辺には、昨日二人で作った梅シロップのびんが並んでいる。氷砂糖が、少し小さくなった。
+    source: authored
+    hints:
+      ja: 麦茶を飲みました。台所に、昨日作った梅シロップのびんがあります。
+      note: 「窓辺」＝窓のそば。「びん」＝ガラスの入れ物。
+      en: I have a glass of cold barley tea. On the kitchen windowsill stands the jar of plum syrup we made yesterday. The rock sugar has shrunk a little.
+    next: sato_jar
+
+  sato_later:
+    type: line
+    speaker: sato
+    text: あら、アイロンの途中だったの。ごめんなさいね、呼び出しちゃって。じゃあ、麦茶は、また今度ね。
+    source: authored
+    hints:
+      ja: 佐藤さんは、アイロンの途中で呼んだことを、謝っています。
+      note: 「途中」＝まだ終わっていないこと。「呼び出す」＝呼んで、来てもらう。
+      en: Oh, you were in the middle of ironing? Sorry for calling you away. The barley tea next time, then.
+    teach: { words: [途中] }
+    next: sato_jar
+
+  sato_jar:
+    type: line
+    speaker: sato
+    text: そうそう、{player}さんのびんも、毎日ゆすってる？ 氷砂糖が溶けるまで、一日一回ね。忘れちゃっても、一日おきぐらいなら、大丈夫だけど。
+    source: authored
+    hints:
+      ja: 梅シロップのびんを、毎日ゆすってください。ときどき忘れても、二日に一回なら大丈夫です。
+      note: 「ゆする」＝ゆらして動かす。「溶ける」＝水などの中で、形がなくなる。「一日おき」＝一日あけて、二日に一回。
+      en: Oh, yes — are you shaking your jar every day too? Once a day until the rock sugar melts. If you forget, every other day is fine, though.
+    teach: { words: [ゆする, 溶ける], grammar: [g-oki-ni] }
+    next: c_jar
+
+  # Both fine (not tracked).
+  c_jar:
+    type: choice
+    text: うちの梅シロップのびんは、冷蔵庫の横に置いてある。
+    source: authored
+    hints:
+      ja: 佐藤さんに、答えましょう。どちらを選んでもいいです。
+      note: 「ゆする」＝ゆらして動かす。
+      en: My own jar of plum syrup is next to the fridge.
+    options:
+      - text: はい、今朝、ゆすりました。
+        en: Yes, I shook it this morning.
+        next: sato_bye
+      - text: あ、今日はまだです。帰ったら、すぐゆすります。
+        en: Oh, not yet today. I'll do it as soon as I'm back.
+        next: sato_bye
+
+  sato_bye:
+    type: line
+    speaker: sato
+    text: 梅雨の間は、時計も人も、なんだか調子が悪くなるのよね。ほんとうに、ありがとう。
+    source: authored
+    hints:
+      ja: 梅雨の季節は、時計も人も、元気がなくなります。佐藤さんは、もう一度お礼を言いました。
+      note: 「調子が悪い」＝いつものように、うまく動かない。「梅雨の間」＝梅雨の季節のあいだ。
+      en: In the rainy season, clocks and people both seem to go off a bit, don't they. Thank you so much, really.
+    teach: { words: [調子] }
+    next: back
+
+  back:
+    type: line
+    text: 部屋に戻って、梅シロップのびんを、そっとゆすった。アイロンのスイッチを入れ直す。窓の外の雨は、まだ細かい。
+    source: authored
+    hints:
+      ja: 部屋に帰って、びんをゆすりました。また、アイロンを始めます。
+      note: 「そっと」＝静かに、やさしく。「〜直す」＝もう一度する。
+      en: Back in my flat, I give the plum syrup jar a gentle shake, and switch the iron back on. Outside the window, the rain is still fine.
+    next: done
+
+  done:
+    type: end
