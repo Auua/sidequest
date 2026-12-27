@@ -1,0 +1,390 @@
+# Day 191, 夕方 at the town station (Tuesday 8 June 2027; all profiles; story ruling 3; C T). News 191: foreign tourists
+#   to hydrangea temples near the city, 月見寺 among them. Coming home at 六時, the player meets an Australian couple from
+#   メルボルン (the wife speaks careful です／ます; Japanese at high school; the husband mostly nods) at the route map;
+#   the station's 観光案内所 closes at 五時 (new canon). They want to go to 月見寺's 紫陽花まつり on Saturday (12 June).
+#   The 土曜・休日 timetable (canon 111/189): 九時二分 快速 (change at さくら台) · 九時十二分 各駅停車 月見町行き (direct,
+#   月見町着 十時十五分) · 九時三十五分 快速 (change) · 九時四十二分 各駅停車 (direct, 月見町着 十時四十五分, new canon:
+#   the same hour and three minutes). The husband dislikes changes, so: the 九時十二分 (typed). The player commutes the
+#   other way (上り) and asks the 駅員: 月見町方面 (下り) is 二番線 (new canon), up the stairs, on the right; Saturdays
+#   are crowded. From 月見町駅 ten minutes' walk (canon 111). Hydrangeas flower at Christmas in Australia.
+#   The player is going on Saturday too (f-m with ハルト, others with 藤井さん; not named here): maybe the same train.
+# Canon before today: day 62 (the Swedish tourist; お国はどちらですか was taught there: not repeated in the same words),
+#   day 111 (the timetable; 月見町駅 → 月見寺 ten minutes), day 189 (the Saturday plan, the 九時十二分).
+# Flow: open → woman_ask (g-doko-desuka) → c_answer (choice; etiquette: rapid casual directions → slip_reply →
+#   c_answer_again) → woman_sat → timetable (document) → woman_change → train_q (typed: 九時十二分; branch 九時四十二分 →
+#   later_train → earlier) → woman_train → platform → ask_ekiin (g-doko-desuka) → ekiin → woman_station (g-doko-desuka)
+#   → c_walk (both fine) → okuni_line (g-okuni-wa-dochira) → woman_country → woman_hotel (g-okuni-wa-dochira) → c_same
+#   (both fine) → woman_ajisai → c_me (both fine) → woman_bye → close → done.
+# Grammar (bring-back targets, every profile, no variants):
+#   g-doko-desuka: woman_ask (月見寺は、どこですか), ask_ekiin (月見町方面のホームは、どちらですか), woman_station
+#     (月見町の駅から、お寺はどちらですか).
+#   g-okuni-wa-dochira: okuni_line (「お国はどちらですか」と聞くと), woman_hotel (どちらからいらっしゃいましたか).
+# Speech: the tourist careful です／ます; the 駅員 接客敬語 (でございます, いらしてください); the player polite, 私 only
+#   in polite speech (fine for every profile).
+# Etiquette point (hedged): with visitors who are learning Japanese, short polite sentences said slowly usually help
+#   more than quick casual speech (the idea behind やさしい日本語).
+# validate warnings kept: see the node comments.
+# Reads: none. Flags set: none.
+id: day191-tourist
+title: 夕方・月見寺への行き方
+review: unreviewed
+start: open
+readings:
+  六時: ろくじ
+  五時: ごじ
+  九時二分: くじにふん
+  九時十二分: くじじゅうにふん
+  九時三十五分: くじさんじゅうごふん
+  九時四十二分: くじよんじゅうにふん
+  十時十五分: じゅうじじゅうごふん
+  十時四十五分: じゅうじよんじゅうごふん
+  一時間: いちじかん
+  十分: じゅっぷん
+  二番線: にばんせん
+  月見寺: つきみでら
+  月見町: つきみちょう
+  月見町行き: つきみちょうゆき
+  月見町着: つきみちょうちゃく
+  さくら台: さくらだい
+  さくら台行き: さくらだいゆき
+  各駅停車: かくえきていしゃ
+  観光案内所: かんこうあんないじょ
+  紫陽花: あじさい
+  土曜日: どようび
+  六月: ろくがつ
+  上り: のぼり
+  下り: { reading: くだり, base: 下り }
+  路線図: ろせんず
+  日本: にほん
+  二人: ふたり
+  何時: なんじ
+  時刻表: じこくひょう
+senses:
+  観光案内所: { gloss: "tourist information office" }
+  番線: { id: 1482330, sense: 1 }   # "platform number"
+  上り: { id: 1352510, sense: 2 }   # "up-train"
+  下り: { id: 1184370, sense: 1 }   # "down-train"
+nodes:
+  open:
+    type: line
+    text: 夕方六時。駅の改札を出ると、路線図の前で、外国人の夫婦がガイドブックを広げていた。観光案内所は五時までで、もうシャッターが閉まっている。
+    source: authored
+    hints:
+      ja: 駅で、外国から来た二人が、電車の地図の前で困っています。案内所は、もう閉まっています。
+      note: 「路線図」＝電車の線と駅をかいた地図。「夫婦」＝結婚している二人。「観光案内所」＝旅行の人に、場所や行き方を教えるところ。
+      en: Six in the evening. Coming out of the ticket gates, I see a foreign couple in front of the route map with a guidebook open. The tourist information office closes at five; its shutter is already down.
+    teach: { words: [路線図, 夫婦, 観光案内所] }
+    next: woman_ask
+
+  woman_ask:
+    type: line
+    speaker: tourist
+    text: すみません。日本語で、いいですか。月見寺は、どこですか。この写真の、お寺です。
+    source: authored
+    hints:
+      ja: 女の人が、写真のお寺の場所を聞いています。
+      note: 「Nはどこですか」＝場所を聞く、いちばん簡単な言い方。「お寺」＝仏教の建物。
+      en: Excuse me. Is Japanese OK? Where is Tsukimi-dera? It's the temple in this photo.
+    teach: { words: [お寺], grammar: [g-doko-desuka] }
+    next: c_answer
+
+  # Options 1 and 2 fine; option 3 is the slip (rapid casual directions) → slip_reply → c_answer_again.
+  c_answer:
+    type: choice
+    text: スマホには、紫陽花でいっぱいの石段の写真。月見寺だ。三月に行った。
+    source: authored
+    hints:
+      ja: 写真は、月見寺です。どう答えますか。
+      note: 「石段」＝石でできた階段。「紫陽花」＝六月ごろに咲く、青や紫の花。
+      en: On her phone, a photo of stone steps covered in hydrangeas. Tsukimi-dera. I went in March.
+    teach: { words: [石段, 紫陽花] }
+    options:
+      - { text: 月見寺は、月見町という町にあります。ここから電車で、一時間ぐらいです。, en: "Tsukimi-dera is in a town called Tsukimichō. It's about an hour from here by train.", next: woman_sat }
+      - { text: ゆっくり話しますね。月見寺は、月見町にあります。電車で、一時間ぐらいです。, en: "I'll speak slowly. Tsukimi-dera is in Tsukimichō. About an hour by train.", next: woman_sat }
+      - text: あー、月見寺ね！ それなら下りの各停で月見町まで行って、駅からちょっと歩いたら、すぐだよ。
+        en: "Oh, Tsukimi-dera! Then just take the local down to Tsukimichō, and it's a short walk from the station."
+        next: slip_reply
+        etiquette:
+          ja: 日本語を勉強している旅行の人には、短くて丁寧な文を、ゆっくり話すほうが、わかりやすいことが多いです。速い話し言葉や、省略した言葉（各停など）は、わかりにくいです。こういう話し方を「やさしい日本語」と言います。
+          en: With visitors who are learning Japanese, short polite sentences said slowly are usually easier to follow than quick casual speech or clipped words (各停 for 各駅停車). This approach is called やさしい日本語, "easy Japanese".
+
+  slip_reply:
+    type: line
+    speaker: tourist
+    text: えっと……すみません。もう少し、ゆっくり、お願いします。
+    source: authored
+    hints:
+      ja: 速すぎて、わかりませんでした。ゆっくり話してほしいです。
+      note: 「もう少し」＝少しだけ、もっと。
+      en: Um... sorry. A little more slowly, please.
+    next: c_answer_again
+
+  c_answer_again:
+    type: choice
+    text: しまった。教科書の日本語で、ていねいに話しているのに。
+    source: authored
+    hints:
+      ja: 短く、ゆっくり、ていねいに言い直しましょう。
+      note: 「しまった」＝まちがえた時に言う言葉。
+      en: Oops. She's speaking careful textbook Japanese, and I wasn't.
+    options:
+      - { text: すみません。月見寺は、月見町という町にあります。ここから電車で、一時間ぐらいです。, en: "Sorry. Tsukimi-dera is in a town called Tsukimichō. It's about an hour from here by train.", next: woman_sat }
+      - { text: すみません、ゆっくり話しますね。月見寺は、月見町にあります。電車で、一時間ぐらいです。, en: "Sorry, I'll speak slowly. Tsukimi-dera is in Tsukimichō. About an hour by train.", next: woman_sat }
+
+  woman_sat:
+    type: line
+    speaker: tourist
+    text: 一時間ですね。ありがとうございます。土曜日に、紫陽花まつりに行きたいです。ニュースで見ました。何時の電車がいいですか。
+    source: authored
+    hints:
+      ja: 土曜日に、月見寺の紫陽花のおまつりに行きたいそうです。何時の電車に乗ればいいか、聞いています。
+      note: 「まつり」＝町やお寺で、みんなで楽しむ行事。
+      en: An hour, I see. Thank you. We want to go to the hydrangea festival on Saturday. We saw it on the news. Which train is good?
+    teach: { words: [まつり] }
+    next: timetable
+
+  timetable:
+    type: line
+    style: document
+    text: 【土曜・休日　下り（月見町方面）】九時二分　快速　さくら台行き（さくら台で乗り換え）／九時十二分　各駅停車　月見町行き（月見町着　十時十五分）／九時三十五分　快速　さくら台行き（さくら台で乗り換え）／九時四十二分　各駅停車　月見町行き（月見町着　十時四十五分）
+    source: authored
+    hints:
+      ja: 土曜日の時刻表です。快速は、さくら台で乗り換えます。各駅停車は、月見町まで乗り換えがありません。
+      note: 「下り」＝都会から遠くへ行く電車。「快速」＝止まる駅が少ない電車。「各駅停車」＝全部の駅に止まる電車。「乗り換え」＝ほかの電車に乗ること。
+      en: "[Saturdays and holidays, down line (towards Tsukimichō)] 9:02 Rapid for Sakuradai (change at Sakuradai) / 9:12 Local for Tsukimichō (arr. Tsukimichō 10:15) / 9:35 Rapid for Sakuradai (change at Sakuradai) / 9:42 Local for Tsukimichō (arr. Tsukimichō 10:45)"
+    teach: { words: [快速, 各駅停車, 乗り換え] }
+    next: woman_change
+
+  woman_change:
+    type: line
+    speaker: tourist
+    text: 乗り換えがない電車がいいです。夫は、乗り換えが苦手です。日本の駅は、とても大きいですから。
+    source: authored
+    hints:
+      ja: 乗り換えのない電車に乗りたいそうです。ご主人は、乗り換えが好きではありません。
+      note: 「苦手」＝上手にできない、好きではない。「夫」＝自分の結婚相手の男の人。
+      en: A train with no change is best. My husband isn't good with changes. Japanese stations are very big.
+    teach: { words: [苦手] }
+    next: train_q
+
+  # Target: the 九時十二分 各駅停車 (direct, the earliest). Branch: the 九時四十二分 (also direct, correct) → later_train
+  # (she asks if there is an earlier one) → earlier. The 快速 (九時二分／九時三十五分) need a change, so they are wrong here.
+  train_q:
+    type: input
+    text: ご主人が、うんうんとうなずいている。乗り換えがなくて、いちばん早い電車は……。
+    source: authored
+    hints:
+      ja: 時刻表を見ましょう。月見町まで乗り換えがない電車は、各駅停車です。いちばん早いのは何時ですか。
+      note: 「九時十二分」は「くじじゅうにふん」と読みます。「各駅停車」＝全部の駅に止まる電車。
+      en: Her husband is nodding hard. The earliest train with no change is...
+    accept:
+      - prefix: ['', 土曜日の, 朝の]
+        core: [九時十二分, 九時十二分です, 九時十二分の電車, 九時十二分の電車です, 九時十二分の各駅停車, 九時十二分の各駅停車です, 九時十二分の各駅停車がいいです, 九時十二分のがいいです, 九時十二分の電車がいいです, 九時十二分がいいです, 九時十二分の月見町行き, 九時十二分の月見町行きです, 九時十二分の各駅, 九時十二分の各駅です, 九時十二分の各停, 九時十二分の各停です, 九時十二分のです, 九時十二分だと思います, 九時十二分の電車だと思います, 九時十二分の各駅停車がいいと思います, 九時十二分発, 九時十二分発です, 九時十二分発の各駅停車, 九時十二分発の各駅停車です, 九時十二分の電車がおすすめです]
+      - 各駅停車の九時十二分です
+      - 各駅停車の九時十二分
+      - 9時12分
+      - 9時12分です
+      - 9時12分の電車です
+      - 9時12分の各駅停車です
+      - '9:12'
+      - '9:12です'
+    branches:
+      - accept:
+          - prefix: ['', 土曜日の]
+            core: [九時四十二分, 九時四十二分です, 九時四十二分の電車, 九時四十二分の電車です, 九時四十二分の各駅停車, 九時四十二分の各駅停車です, 九時四十二分がいいです, 九時四十二分の各駅, 九時四十二分の各停, 九時四十二分発]
+          - 9時42分
+          - 9時42分です
+          - '9:42'
+        next: later_train
+    next: woman_train
+
+  later_train:
+    type: line
+    speaker: tourist
+    text: 九時四十二分ですね。……あの、もっと早い電車は、ありませんか。お寺が、混む前に着きたいです。
+    source: authored
+    hints:
+      ja: もっと早い、乗り換えのない電車を探しています。
+      note: 「混む」＝人がたくさんいる。「〜前に」＝〜より早く。
+      en: Nine forty-two, I see... Um, is there an earlier train? We'd like to arrive before the temple gets crowded.
+    teach: { words: [混む] }
+    next: earlier
+
+  earlier:
+    type: line
+    text: もう一度、時刻表を見る。九時十二分の各駅停車も、月見町行きだ。「九時十二分のも、乗り換えがありません。」
+    source: authored
+    hints:
+      ja: 九時十二分の各駅停車も、乗り換えがありません。それを教えました。
+      note: 「時刻表」＝電車が出る時間を書いた表。
+      en: "I look at the timetable again. The 9:12 local goes to Tsukimichō too. \"The 9:12 has no change either.\""
+    teach: { words: [時刻表] }
+    next: woman_train
+
+  woman_train:
+    type: line
+    speaker: tourist
+    text: 九時十二分の、各駅停車。月見町に、十時十五分。ありがとうございます！
+    source: authored
+    hints:
+      ja: 女の人は、電車の時間をガイドブックに書きました。
+      note: 「各駅停車」＝全部の駅に止まる電車。
+      en: The nine-twelve local. Tsukimichō at ten fifteen. Thank you!
+    next: platform
+
+  platform:
+    type: line
+    speaker: tourist
+    text: それから……月見町の電車は、何番線ですか。
+    source: authored
+    hints:
+      ja: 電車が出るホームの番号を聞いています。
+      note: 「何番線」＝何番目のホーム（電車が来る線）。
+      en: And... which platform is the train to Tsukimichō?
+    teach: { words: [番線] }
+    next: ask_ekiin
+
+  ask_ekiin:
+    type: line
+    text: いつも上りに乗るから、下りのホームは、何番線だったか……。窓口で聞いてみよう。「すみません。月見町方面のホームは、どちらですか。」
+    source: authored
+    hints:
+      ja: いつもは反対の電車に乗るので、わかりません。駅員さんに、ていねいに聞きました。
+      note: 「上り」＝都会へ行く電車、「下り」＝その反対。「方面」＝その方向。「Nはどちらですか」＝「Nはどこですか」のていねいな言い方。
+      en: "I always take the up line, so which platform is the down line again... Let's ask at the window. \"Excuse me. Which way is the platform for Tsukimichō?\""
+    teach: { words: [上り, 下り, 方面], grammar: [g-doko-desuka] }
+    next: ekiin
+
+  ekiin:
+    type: line
+    speaker: ekiin
+    text: 月見町方面の下りでしたら、二番線でございます。あちらの階段を上がって、右側です。土曜日の朝は混みますので、少し早めにいらしてください。
+    source: authored
+    hints:
+      ja: 月見町に行く電車は、二番線です。階段を上がって、右です。土曜日は人が多いので、早く来てください。
+      note: 「〜でございます」＝〜です（ていねいな言い方）。「早めに」＝少し早く。「いらして」＝来て（ていねいな言い方）。
+      en: For the down line towards Tsukimichō, that's platform two. Up those stairs, on the right. Saturday mornings get crowded, so please come a little early.
+    teach: { words: [階段] }
+    next: woman_station
+
+  woman_station:
+    type: line
+    speaker: tourist
+    text: 二番線。わかりました。あと一つ、いいですか。月見町の駅から、お寺はどちらですか。
+    source: authored
+    hints:
+      ja: 月見町の駅から、お寺への行き方を聞いています。
+      note: 「Nはどちらですか」＝どの方向にありますか（ていねいな言い方）。
+      en: Platform two. I understand. One more thing, may I? From Tsukimichō station, which way is the temple?
+    teach: { grammar: [g-doko-desuka] }
+    next: c_walk
+
+  # Both fine (not tracked).
+  c_walk:
+    type: choice
+    text: 三月に歩いた道を、思い出す。
+    source: authored
+    hints:
+      ja: 月見町の駅から月見寺までの道を、教えましょう。どちらを選んでもいいです。
+      note: 「思い出す」＝前のことを、また頭にうかべる。
+      en: I think back to the road I walked in March.
+    options:
+      - { text: 駅を出て、古い町並みを歩いて、十分ぐらいです。, en: "Out of the station, through the old streets, about ten minutes.", next: okuni_line }
+      - { text: 駅から歩いて、十分ぐらいです。大きい木の門が見えたら、そこです。, en: "About ten minutes' walk from the station. When you see a big wooden gate, that's it.", next: okuni_line }
+
+  okuni_line:
+    type: line
+    text: 二人とも、メモをとりながら、うなずいている。日本語が、とても丁寧だ。「お国はどちらですか」と聞くと、二人は顔を見合わせて、にっこりした。
+    source: authored
+    hints:
+      ja: 女の人の日本語は、とても丁寧です。どこの国から来たか、丁寧に聞きました。
+      note: 「お国はどちらですか」＝どこの国から来ましたか（丁寧な言い方）。「顔を見合わせる」＝おたがいの顔を見る。
+      en: "Both of them are taking notes and nodding. Her Japanese is very polite. When I ask \"Which country are you from?\", they look at each other and smile."
+    teach: { words: [丁寧, 見合わせる], grammar: [g-okuni-wa-dochira] }
+    next: woman_country
+
+  woman_country:
+    type: line
+    speaker: tourist
+    text: オーストラリアです。メルボルンから来ました。日本語は、高校で習いました。今、メルボルンは冬です。
+    source: authored
+    hints:
+      ja: オーストラリアのメルボルンから来ました。日本語は高校で勉強しました。オーストラリアは今、冬です。
+      note: 「習う」＝人に教えてもらって、覚える。答える時は、「お」をつけないで「オーストラリアです」と言います。
+      en: Australia. We came from Melbourne. I learned Japanese at high school. It's winter in Melbourne now.
+    teach: { words: [習う] }
+    next: woman_hotel
+
+  woman_hotel:
+    type: line
+    speaker: tourist
+    text: ホテルの人には、「どちらからいらっしゃいましたか」と聞かれました。同じ意味ですか。
+    source: authored
+    hints:
+      ja: ホテルでは、ちがう言い方で聞かれました。同じ意味か、聞いています。
+      note: 「どちらからいらっしゃいましたか」＝どこから来ましたか（丁寧な言い方）。「意味」＝言葉が言っていること。
+      en: "At the hotel they asked us, \"Where have you come from?\" Does it mean the same?"
+    teach: { grammar: [g-okuni-wa-dochira] }
+    next: c_same
+
+  # Both fine (not tracked).
+  c_same:
+    type: choice
+    text: いい質問だ。
+    source: authored
+    hints:
+      ja: 二つの言い方のことを、教えましょう。どちらを選んでもいいです。
+      note: 「質問」＝わからないことを聞くこと。
+      en: Good question.
+    options:
+      - { text: はい、だいたい同じです。どちらも、丁寧な聞き方です。, en: "Yes, roughly the same. Both are polite ways to ask.", next: woman_ajisai }
+      - { text: はい。「いらっしゃいました」は、「来ました」の丁寧な言い方です。, en: "Yes. いらっしゃいました is the polite way of saying 来ました.", next: woman_ajisai }
+
+  woman_ajisai:
+    type: line
+    speaker: tourist
+    text: よかった。オーストラリアでは、紫陽花は、クリスマスのころに咲きます。だから、六月の紫陽花は、ちょっと不思議です。
+    source: authored
+    hints:
+      ja: オーストラリアでは、紫陽花は十二月に咲きます。六月の紫陽花は、めずらしい感じがします。
+      note: 「咲く」＝花がひらく。「不思議」＝ふつうとちがって、よくわからない感じ。オーストラリアは、日本と季節が反対です。
+      en: Good. In Australia, hydrangeas flower around Christmas. So hydrangeas in June feel a bit strange.
+    teach: { words: [咲く, 不思議] }
+    next: c_me
+
+  # Both fine (not tracked).
+  c_me:
+    type: choice
+    text: クリスマスの紫陽花。見てみたい。
+    source: authored
+    hints:
+      ja: 自分も土曜日に月見寺に行くことを、話しましょう。どちらを選んでもいいです。
+      note: 「〜てみたい」＝ためしに〜したい。
+      en: Hydrangeas at Christmas. I'd like to see that.
+    options:
+      - { text: 実は、私も土曜日に、月見寺に行くんです。, en: "Actually, I'm going to Tsukimi-dera on Saturday too.", next: woman_bye }
+      - { text: 私も土曜日に行きます。もしかしたら、同じ電車かもしれませんね。, en: "I'm going on Saturday too. We might even be on the same train.", next: woman_bye }
+
+  woman_bye:
+    type: line
+    speaker: tourist
+    text: 本当ですか！ じゃあ、土曜日、二番線で会えるかもしれませんね。ありがとうございました。
+    source: authored
+    hints:
+      ja: 女の人は、うれしそうです。土曜日に、ホームで会えるかもしれません。
+      note: 「会えるかもしれない」＝会うことができる、かもしれない。
+      en: Really! Then we might meet on platform two on Saturday. Thank you very much.
+    next: close
+
+  close:
+    type: line
+    text: 二人は手を振って、駅前のホテルのほうへ歩いていった。ガイドブックには、「九時十二分　二番線」と、大きく書いてあった。
+    source: authored
+    hints:
+      ja: 二人は、ホテルへ帰りました。ガイドブックに、電車の時間とホームが書いてありました。
+      note: 「手を振る」＝さようならの時に、手を動かす。
+      en: "The two of them wave and walk off towards the hotel by the station. In the guidebook, written big: \"9:12, Platform 2\"."
+    next: done
+
+  done:
+    type: end

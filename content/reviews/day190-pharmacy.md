@@ -6,7 +6,7 @@ No Gemini in Build 28: the controller does the language review and records it wi
 
 ## Author notes
 
-- All profiles; station `away: pharmacy` 夕方 (ruling 2; C T). 27 nodes, 22 teach words; no variants (no first person in speech; narration 私 in c_cold).
+- All profiles; station `away: pharmacy` 夕方 (ruling 2; C T). 26 nodes, 22 teach words; no variants (no first person in speech; narration 私 in c_cold).
 - Choices for ruling 2: 六時半 after work, throat parched (carries on from day190-input-screen); the same pharmacy and unnamed 薬剤師 (canon 68/129/148). 経口補水液 vs sports drink, hedged as over-the-counter advice: sports drink for ordinary sweat; 経口補水液 (more salt, less sugar) for when already unwell (heatstroke signs, upset stomach), not a lot every day when well; drink before thirst, a little at a time; ice-cold in one go can chill the stomach | air-conditioned rooms are dry (choice, both fine). She buys one of each (typed; one-kind answers branch and the 薬剤師 suggests the other) and a bag of 塩あめ to hand round at work tomorrow (鈴木さん forgot lunch: exam stress, not ill). ¥160 + ¥230 + ¥230 = 六百二十円.
 - Slip: c_wait option 3 (opening the drink before paying) → 薬剤師: お会計がまだですので…; if unwell, say so → c_wait_again (two apologies).
 - Targets: g-shitte-iru on pharm_explain (名前は知っていても…知らない方も多い) or pharm_know (もう知っていらっしゃるかもしれませんが), one per path from know_q, and on pharm_suzuki (意外と知らない方が多い) or pharm_share (名前は知っていても); the ask itself is ご存じですか (the note's polite form for a customer). g-sugiru on pharm_sugiru (飲みすぎる／多すぎる, every path) and pharm_cold (冷やしすぎた). g-naide on pharm_naide (渇くまで待たないで、少しずつ, every path). New situations vs day32 (年越しそば, the singer).
