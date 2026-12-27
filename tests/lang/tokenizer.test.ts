@@ -67,3 +67,27 @@ describe('脅かす', () => {
     expect(tokenize(tk, '脅かす', { 脅かす: 'おびやかす' })[0]?.reading).toBe('おびやかす')
   })
 })
+
+describe('十分の with no hour before it', () => {
+  const read = (text: string) => tokenize(t, text).map((x) => [x.surface, x.reading])
+  it('is ten minutes (じゅっぷん)', () => {
+    for (const next of ['休憩', '遅れ', '時間']) {
+      expect(read(`十分の${next}`).slice(0, 3), next).toEqual([['十', 'じゅっ'], ['分', 'ぷん'], ['の', 'の']])
+    }
+  })
+  it('stays a fraction before a numeral', () => {
+    for (const text of ['十分の一', '十分の三', '十分の1']) expect(read(text).slice(0, 2), text).toEqual([['十', 'じゅう'], ['分の', 'ぶんの']])
+  })
+  it('stays じゅうぶん before a noun of sufficiency', () => {
+    for (const next of ['理由', '睡眠', '準備']) expect(read(`十分の${next}`)[0], next).toEqual(['十分', 'じゅうぶん'])
+  })
+  it('leaves a longer number and a clock time alone', () => {
+    expect(read('三十分の休憩').map((x) => x[1])).not.toContain('じゅっ')
+    expect(read('三時十分の電車').slice(2, 5)).toEqual([['十', 'じゅう'], ['分', 'ふん'], ['の', 'の']])
+  })
+  it('can be pinned either way', () => {
+    for (const kana of ['じゅうぶん', 'じっぷん']) {
+      expect(tokenize(t, '十分の休憩', { 十分: kana })[0]).toMatchObject({ surface: '十分', reading: kana })
+    }
+  })
+})

@@ -88,6 +88,35 @@ function splitMinuteNo(toks: Token[]): Token[] {
   })
 }
 
+/** Nouns after 十分の that mean "enough" (十分の睡眠), so 十分 keeps じゅうぶん. */
+const SUFFICIENT_NOUNS = new Set(['理由', '睡眠', '準備', '注意', '配慮', '栄養', 'よう'])
+
+/**
+ * kuromoji reads 十分の as じゅうぶん (one word) or as the fraction 十＋分の (十分の時間). With no number or hour before it
+ * and no numeral after の it is ten minutes (十分の休憩 じゅっぷん): 十 and the counter 分, as 八時十分 tokenizes.
+ */
+function readTenMinutes(toks: Token[]): Token[] {
+  const out: Token[] = []
+  for (let i = 0; i < toks.length; i++) {
+    const tk = toks[i]!
+    const oneWord = tk.surface === '十分' && toks[i + 1]?.surface === 'の'
+    const split = tk.surface === '十' && toks[i + 1]?.surface === '分の'
+    const after = toks[i + 2]
+    const before = toks[i - 1]
+    if ((!oneWord && !split) || before?.posDetail === '数' || before?.surface === '時' || before?.surface === '時間'
+      || after?.posDetail === '数' || SUFFICIENT_NOUNS.has(after?.surface ?? '')) {
+      out.push(tk)
+      continue
+    }
+    out.push(makeToken('十', 'じゅっ', '十', '名詞', '数'), makeToken('分', 'ぷん', '分', '名詞', '接尾'))
+    if (split) {
+      out.push(makeToken('の', 'の', 'の', '助詞', '連体化'))
+      i++
+    }
+  }
+  return out
+}
+
 /** kuromoji reads 脅かす as the literary おびやかす (to threaten); in everyday speech it is おどかす (to startle). */
 const everydayReading = (base: string, reading: string): string =>
   base === '脅かす' && reading.startsWith('おびやか') ? `おどか${reading.slice('おびやか'.length)}` : reading
@@ -102,11 +131,11 @@ function readKoIri(toks: Token[]): Token[] {
 }
 
 export function tokenize(t: Tokenizer<IpadicFeatures>, text: string, overrides: Record<string, string | { reading: string; pos?: string }> = {}): Token[] {
-  const toks = readKoIri(splitMinuteNo(mergeItadake(mergeKanaNouns(t.tokenize(text).map((k) => {
+  const toks = readKoIri(readTenMinutes(splitMinuteNo(mergeItadake(mergeKanaNouns(t.tokenize(text).map((k) => {
     const r = hira(k.reading && k.reading !== '*' ? k.reading : k.surface_form)
     const base = k.basic_form && k.basic_form !== '*' ? k.basic_form : k.surface_form
     return makeToken(k.surface_form, everydayReading(base, r), base, k.pos, k.pos_detail_1)
-  })))))
+  }))))))
   const keys = Object.keys(overrides)
   if (keys.length === 0) return toks
   const maxLen = Math.max(...keys.map((k) => k.length))

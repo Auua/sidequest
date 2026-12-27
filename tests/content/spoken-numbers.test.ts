@@ -176,3 +176,11 @@ describe('〜個入りください typed in kana', () => {
     expect(m('おはいりください')).toBe(true)
   })
 })
+
+describe('十分の with no hour before it, typed', () => {
+  it('takes ten minutes in kana and digits, not じゅうぶん', async () => {
+    const m = await typed('十分の休憩')
+    for (const y of ['じゅっぷんのきゅうけい', '10分の休憩']) expect(m(y), y).toBe(true)
+    expect(m('じゅうぶんのきゅうけい')).toBe(false)
+  })
+})
