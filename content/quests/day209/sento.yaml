@@ -1,0 +1,384 @@
+# Day 209, 夕方 at the 銭湯 (Saturday 26 June 2027; town building `sento`; all profiles; story ruling 7; C). After the
+#   hot morning at the shrine (day209-chinowa: 茅の輪くぐり with 佐藤さん and 蓮くん; the player decided on the 銭湯), she
+#   comes a little after 五時 to wash off the sweat. No special bath today (ruling 7 leaves it open; none chosen). The
+#   番台 (friendly polite): in summer, whatever time people come, they arrive soaked in sweat. Paying 大人 五百五十円; on one
+#   option she tells the 番台 about the 茅の輪 (夏越の祓: wash off the half year, then the sweat). In the 洗い場, showering
+#   standing up is the slip (it splashes the regular next to her). The regular from days 23 / 151 / 157 (女湯: the older
+#   woman; male players: the older man, わし／あんた, behind the blue のれん): a hot bath in summer is hot, all right, but you
+#   feel fresh after. The player stays in too long, pretending to be fine, and the regular sends her out before she gets
+#   light-headed. After: the bottle of milk from the fridge by the 番台, per `sento_milk` (fruit → フルーツ牛乳; coffee or
+#   unset → コーヒー牛乳), 百六十円.
+# Canon before today: day 23 (shoe lockers with wooden tags; red のれん 女湯, blue 男湯; 大人 五百五十円; かけ湯, wash first,
+#   dry off before the 脱衣所; the regular; milk 一本 百六十円, flag `sento_milk`), day 151 (the 番台 remembers her; the
+#   regular: 今日は、ぬるいほうに逃げないのね), day 157 (菖蒲湯; the regular's 菖蒲 はちまき), day209-chinowa (this morning).
+# Flow: open → noren (variant: the curtain colour) → bandai_hi (gimonshi-temo) → c_pay (choice, both fine) → [bandai_chinowa]
+#   → wash → c_shower (choice; etiquette: showering standing up → shower_slip (variant) → shower_again) → bath → regular
+#   (variant) → regular_heat (variant; koto-wa-ga in base and variant) → c_talk (choice, both fine) → regular_reply
+#   (variant) → dizzy (furi-wo-suru) → regular_nobose (variant; furi-wo-suru in base and variant) → out → milk (branch on
+#   sento_milk) → milk_coffee | milk_fruit (gimonshi-temo) → bandai_bye → close → done.
+# Grammar targets:
+#   g-gimonshi-temo: bandai_hi (何時に来ても、汗びっしょり; no variant); milk_coffee / milk_fruit (何回飲んでも; one of them
+#     on every path, neither has a variant).
+#   g-koto-wa-ga: regular_heat (熱いことは熱いけど／熱いことは熱いが; base and the male variant both teach it).
+#   g-furi-wo-suru: dizzy (平気なふりをして; no variant); regular_nobose (平気なふりしないで; base and variant).
+# Speech: the 番台 friendly polite; the regular casual (woman: 〜わよ, 〜のよ, 〜なさい; man: わし, 〜な, 〜だぞ, 〜な (imperative));
+#   the player polite to both (no first person in her options, so no male variants on them).
+# Etiquette point (hedged): in a 銭湯 people usually sit to wash and keep the shower low; showering standing up tends to
+#   splash the person next to you.
+# Reads: `sento_milk` (unset → コーヒー牛乳). Flags set: none.
+id: day209-sento
+title: 夕方・汗を流しに銭湯へ
+review: unreviewed
+start: open
+readings:
+  五時: ごじ
+  五百五十円: ごひゃくごじゅうえん
+  百六十円: ひゃくろくじゅうえん
+  何時: なんじ
+  番台: ばんだい
+  湯船: ゆぶね
+  洗い場: あらいば
+  脱衣所: だついじょ
+  茅の輪: ちのわ
+  夏越の祓: なごしのはらえ
+  一本: いっぽん
+  何回: なんかい
+  汗びっしょり: あせびっしょり
+  浴び: { reading: あび, base: 浴びる }
+  洗い流し: { reading: あらいながし, base: 洗い流す }
+  お風呂上がり: おふろあがり
+  コーヒー牛乳: こーひーぎゅうにゅう
+  フルーツ牛乳: ふるーつぎゅうにゅう
+senses:
+  茅の輪: { gloss: "large ring of cogon grass (walked through at a shrine in late June)" }
+  夏越の祓: { gloss: "summer purification rite (end of June) for the first half of the year" }
+  番台: 1482350
+  洗い場: { id: 1766600, sense: 2 }     # "place for washing oneself in a bathroom"
+  流す: { id: 1552120, sense: 3 }       # 汗を流す: "to wash away"
+  むっと: { id: 2597990, sense: 2 }     # むっとするほど暑い: "to be stifling"
+  落とす: { id: 1589260, sense: 2 }     # 汗／けがれを落とす: "to clean off"
+  引く: { id: 1169250, sense: 18 }      # 汗が引く: "to subside"
+  傾く: { id: 1578210, sense: 2 }       # 日が傾く: "to go down (sun)"
+  平気: { id: 1507180, sense: 2 }       # 平気なふり: "all right, fine"
+  上がる: { id: 1352290, sense: 4 }     # お湯から上がる: "to get out (of water)"
+  お風呂上がり: 1906650                 # "just out of the bath" (merged with the お)
+  のぼせる: { id: 1227110, sense: 1 }   # "to feel dizzy (from the heat of the bath)"
+  汗びっしょり: { gloss: "drenched in sweat" }
+nodes:
+  open:
+    type: line
+    text: 夕方の五時すぎ。昼の汗を流しに、銭湯に来た。外は、まだむっとするほど暑い。
+    source: authored
+    hints:
+      ja: 神社で汗をかいたので、夕方、銭湯に来ました。外は、まだとても暑いです。
+      note: 「汗を流す」＝お湯や水で、汗をとる。「むっとする」＝暑さや空気で、息がしにくい感じ。
+      en: A little after five in the evening. I've come to the sento to wash off the morning's sweat. Outside it's still stiflingly hot.
+    teach: { words: [流す, むっと] }
+    next: noren
+
+  noren:
+    type: line
+    text: 靴を木の札のロッカーに入れて、赤いのれんをくぐる。中は、扇風機が、ゆっくり首を振っている。
+    source: authored
+    hints:
+      ja: 靴をロッカーに入れて、女湯に入りました。中では、扇風機が動いています。
+      note: 「のれん」＝店や部屋の入り口にかける、布。「扇風機」＝回って、風を送る機械。「首を振る」＝ここでは、左右に向きを変える。
+      en: I put my shoes in a locker with a wooden key tag and go through the red curtain. Inside, an electric fan is slowly turning its head from side to side.
+    teach: { words: [のれん, 扇風機] }
+    variants:
+      - when: { player: male }
+        text: 靴を木の札のロッカーに入れて、青いのれんをくぐる。中は、扇風機が、ゆっくり首を振っている。
+        hints:
+          ja: 靴をロッカーに入れて、男湯に入りました。中では、扇風機が動いています。
+          note: 「のれん」＝店や部屋の入り口にかける、布。「扇風機」＝回って、風を送る機械。「首を振る」＝ここでは、左右に向きを変える。
+          en: I put my shoes in a locker with a wooden key tag and go through the blue curtain. Inside, an electric fan is slowly turning its head from side to side.
+        teach: { words: [のれん, 扇風機] }
+    next: bandai_hi
+
+  bandai_hi:
+    type: line
+    speaker: bandai
+    text: いらっしゃいませ。暑かったでしょう。夏になると、皆さん、何時に来ても、汗びっしょりで入っていらっしゃるんですよ。
+    source: authored
+    hints:
+      ja: 番台の人は、夏は、朝でも夕方でも、みんな汗をたくさんかいて来る、と言っています。
+      note: 「何時に〜ても」＝何時でも、あとのことは同じ（何時に来ても、汗びっしょり）。「汗びっしょり」＝汗で、とてもぬれている様子。「いらっしゃる」＝来る（尊敬語）。
+      en: Welcome. It must have been hot out there. In summer, whatever time people come, they all arrive drenched in sweat.
+    teach: { words: [汗びっしょり], grammar: [g-gimonshi-temo] }
+    next: c_pay
+
+  # Both fine (not tracked). Option 2 adds a short exchange about the 茅の輪.
+  c_pay:
+    type: choice
+    text: 大人は五百五十円。今日も、ちょうど出す。
+    source: authored
+    hints:
+      ja: お金を払って、番台の人に、ひとこと言いましょう。どちらでもいいです。
+      note: 「ちょうど」＝多くも少なくもなく、ぴったり。
+      en: Adults are five hundred and fifty yen. Exact money again today.
+    options:
+      - { text: 大人一人、お願いします。今日は、本当に暑いですね。, en: "One adult, please. It's really hot today, isn't it.", next: wash }
+      - { text: 大人一人です。今日は、神社で茅の輪をくぐってきたんです。, en: "One adult. I went through the grass ring at the shrine today.", next: bandai_chinowa }
+
+  bandai_chinowa:
+    type: line
+    speaker: bandai
+    text: まあ、夏越の祓ですね。半年分のけがれを落としたら、最後は、うちで汗も落としていってください。
+    source: authored
+    hints:
+      ja: 番台の人は、神社で悪いものを落としたあと、銭湯で汗も落として、と言っています。
+      note: 「夏越の祓」＝六月の終わりの、神社の行事。「〜分」＝〜の量。「落とす」＝ここでは、よごれなどを、とる。
+      en: Oh, Nagoshi no Harae. Once you've cleared away half a year's impurities, finish off by washing the sweat away here too.
+    teach: { words: [落とす] }
+    next: wash
+
+  wash:
+    type: line
+    text: 脱衣所で服を脱いで、浴室へ。かけ湯をして、洗い場に座った。隣では、いつもの常連さんが、体を洗っている。
+    source: authored
+    hints:
+      ja: お湯を体にかけて、体を洗う場所に座りました。隣に、よく来る人がいます。
+      note: 「洗い場」＝銭湯で、体を洗う場所。「常連」＝よく来るお客さん。「かけ湯」＝湯船に入る前に、お湯を体にかけること。
+      en: I undress in the changing room and go into the bathing room. I pour water over myself and sit down at a washing spot. Next to me, the usual regular is washing.
+    teach: { words: [洗い場, 常連] }
+    next: c_shower
+
+  # The slip: showering standing up (it splashes the regular). shower_again offers the other two.
+  c_shower:
+    type: choice
+    text: 早く、汗をさっぱり流したい。
+    source: authored
+    hints:
+      ja: どうやって、汗を流しますか。
+      note: 「さっぱり」＝よごれがなくなって、気持ちがいい様子。
+      en: I want to rinse the sweat off quickly.
+    options:
+      - text: 座ったまま、シャワーを低く持って、頭から洗う。
+        en: Stay seated, hold the shower low and wash from the head down.
+        next: bath
+      - text: 隣にかからないように、シャワーの向きに気をつけて洗う。
+        en: Wash with care over which way the shower is pointing, so it doesn't splash the next person.
+        next: bath
+      - text: 立ったまま、シャワーを頭から浴びて、一気に洗い流す。
+        en: Stand up and let the shower pour over your head, washing everything off in one go.
+        next: shower_slip
+        etiquette:
+          ja: 銭湯の洗い場では、座って体を洗う人がほとんどです。立ったままシャワーを使うと、隣の人にお湯がかかりやすいので、座って、シャワーを低くして使うと安心です。
+          en: In a sento almost everyone sits down to wash. Using the shower standing up tends to splash the person next to you, so it is safer to stay seated and keep the shower low.
+
+  shower_slip:
+    type: line
+    speaker: 常連のおばあさん
+    text: ちょっと、ちょっと。立ったままだと、こっちまでかかるわよ。座って、座って。
+    source: authored
+    hints:
+      ja: 常連のおばあさんは、立ってシャワーを使うと、お湯が自分にかかる、と言っています。
+      note: 「かかる」＝ここでは、水などが、ものや人に当たる。「〜まま」＝その様子を変えないで。
+      en: Hey, hey. If you do that standing up, it splashes all over me. Sit down, sit down.
+    teach: { words: [立つ] }
+    variants:
+      - when: { player: male }
+        speaker: 常連のおじいさん
+        text: おっと、立ったままだと、こっちまで飛んでくるよ。座りな、座りな。
+        hints:
+          ja: 常連のおじいさんは、立ってシャワーを使うと、お湯が自分に来る、と言っています。
+          note: 「飛ぶ」＝ここでは、水が、あちこちに散る。「〜な」＝〜なさい（男の人の、くだけた言い方）。
+          en: Whoa, if you do that standing up, it all comes flying over here. Sit down, sit down.
+        teach: { words: [立つ] }
+    next: shower_again
+
+  shower_again:
+    type: choice
+    text: あわてて、シャワーを止めた。
+    source: authored
+    hints:
+      ja: あやまって、座って洗いましょう。
+      note: 「あわてる」＝急なことで、落ち着かなくなる。
+      en: I hurriedly turn the shower off.
+    options:
+      - { text: すみません！ ……座って、シャワーを低くして洗う。, en: "Sorry! ...Sit down and wash with the shower held low.", next: bath }
+      - { text: 失礼しました。かかりませんでしたか。……座って洗う。, en: "Excuse me. Did it get on you? ...Sit down and wash.", next: bath }
+
+  bath:
+    type: line
+    text: 体を洗ってから、熱いほうの湯船に、肩までつかる。こんなに暑い日なのに、熱いお湯が、不思議と気持ちいい。
+    source: authored
+    hints:
+      ja: 体を洗って、熱いお風呂に入りました。暑い日なのに、熱いお湯がとても気持ちいいです。
+      note: 「つかる」＝お湯などの中に、体を入れる。「不思議と」＝どうしてか、わからないけれど。「湯船」＝お湯が入っている、大きな入れ物。
+      en: After washing, I sink up to my shoulders in the hot bath. On such a hot day, the hot water feels strangely good.
+    teach: { words: [湯船, つかる, 不思議] }
+    next: regular
+
+  regular:
+    type: line
+    speaker: 常連のおばあさん
+    text: あら、今日は、熱いほうなのね。ぬるいほうに逃げなくなったじゃない。
+    source: authored
+    hints:
+      ja: 常連のおばあさんは、私が熱いお風呂に入っているのを見て、うれしそうです。
+      note: 「ぬるい」＝少しだけあたたかい。「逃げる」＝ここでは、こわいことから、はなれる。
+      en: Oh, the hot one today, is it? You've stopped running off to the lukewarm one.
+    teach: { words: [ぬるい, 逃げる] }
+    variants:
+      - when: { player: male }
+        speaker: 常連のおじいさん
+        text: おや、今日は、熱いほうか。ぬるいほうに逃げなくなったな。
+        hints:
+          ja: 常連のおじいさんは、私が熱いお風呂に入っているのを見て、うれしそうです。
+          note: 「ぬるい」＝少しだけあたたかい。「逃げる」＝ここでは、こわいことから、はなれる。
+          en: Well, the hot one today, eh? You've stopped running off to the lukewarm one.
+        teach: { words: [ぬるい, 逃げる] }
+    next: regular_heat
+
+  regular_heat:
+    type: line
+    speaker: 常連のおばあさん
+    text: 夏の熱いお湯はね、熱いことは熱いけど、上がったあとが、さっぱりするのよ。汗も、すっと引くの。
+    source: authored
+    hints:
+      ja: 夏の熱いお風呂は、熱いです。でも、出たあと、気持ちがいいです。汗も、すぐに止まります。
+      note: 「XことはXけど」＝Xは本当だけど（熱いのは本当だけど、上がったあとはさっぱりする）。「上がる」＝ここでは、お風呂から出る。「汗が引く」＝汗が止まって、なくなる。
+      en: A hot bath in summer, you see, it's hot, all right, but you feel so fresh after you get out. The sweat goes away, just like that.
+    teach: { words: [上がる, さっぱり, 引く], grammar: [g-koto-wa-ga] }
+    variants:
+      - when: { player: male }
+        speaker: 常連のおじいさん
+        text: 夏の熱い湯はな、熱いことは熱いが、上がったあとが、さっぱりするんだよ。汗も、すっと引く。
+        hints:
+          ja: 夏の熱いお風呂は、熱いです。でも、出たあと、気持ちがいいです。汗も、すぐに止まります。
+          note: 「XことはXが」＝Xは本当だが（熱いのは本当だが、上がったあとはさっぱりする）。「が」は「けど」より少しかたい言い方。「上がる」＝ここでは、お風呂から出る。「汗が引く」＝汗が止まって、なくなる。
+          en: A hot bath in summer, see, it's hot, all right, but you feel so fresh after you get out. The sweat goes away, just like that.
+        teach: { words: [上がる, さっぱり, 引く], grammar: [g-koto-wa-ga] }
+    next: c_talk
+
+  # Both fine (not tracked).
+  c_talk:
+    type: choice
+    text: 何と答えようか。
+    source: authored
+    hints:
+      ja: 常連さんに、返事をしましょう。どちらでもいいです。
+      note: 「答える」＝聞かれたことに、返事をする。
+      en: What shall I say?
+    options:
+      - { text: 本当ですね。昼間、ずっと外にいたので、生き返ります。, en: "It's true. I was outside all afternoon, so this is bringing me back to life.", next: regular_reply }
+      - { text: 熱いお湯も、慣れると、気持ちいいですね。, en: "Once you get used to it, the hot water feels good too, doesn't it.", next: regular_reply }
+
+  regular_reply:
+    type: line
+    speaker: 常連のおばあさん
+    text: そうでしょう。ゆっくり温まって、汗を全部流していきなさい。
+    source: authored
+    hints:
+      ja: 常連のおばあさんは、ゆっくりお湯に入って、汗をとってね、と言っています。
+      note: 「温まる」＝体があたたかくなる。「〜ていきなさい」＝〜てから帰りなさい（やさしい命令）。
+      en: See? Take your time warming up and wash all the sweat away before you go.
+    teach: { words: [温まる] }
+    variants:
+      - when: { player: male }
+        speaker: 常連のおじいさん
+        text: だろう？ ゆっくり温まって、汗を全部流していきな。
+        hints:
+          ja: 常連のおじいさんは、ゆっくりお湯に入って、汗をとってね、と言っています。
+          note: 「温まる」＝体があたたかくなる。「〜ていきな」＝〜てから帰りなさい（男の人の、くだけた言い方）。
+          en: Right? Take your time warming up and wash all the sweat away before you go.
+        teach: { words: [温まる] }
+    next: dizzy
+
+  dizzy:
+    type: line
+    text: 気がつくと、顔が熱くて、頭が少しぼうっとする。でも、常連さんがまだ平気な顔で入っているので、私も平気なふりをして、もう少しつかっていた。
+    source: authored
+    hints:
+      ja: 長くお湯に入っていたので、少しふらふらします。でも、大丈夫な顔をして、まだお湯に入っています。
+      note: 「〜ふりをする」＝本当はちがうのに、そう見せる（平気じゃないのに、平気なように見せる）。な形容詞は「平気なふり」。「ぼうっとする」＝頭がはっきりしない。
+      en: Before I know it my face is hot and my head's going a little fuzzy. But the regular is still sitting there as if it were nothing, so I pretend to be fine too and stay in a bit longer.
+    teach: { words: [ぼうっと, 平気], grammar: [g-furi-wo-suru] }
+    next: regular_nobose
+
+  regular_nobose:
+    type: line
+    speaker: 常連のおばあさん
+    text: ほら、顔が真っ赤よ。平気なふりしないで、上がりなさい。のぼせたら、大変よ。
+    source: authored
+    hints:
+      ja: 顔が赤いので、もうお風呂から出なさい、と言っています。大丈夫な顔をしなくていい、ということです。
+      note: 「平気なふりする」＝「平気なふりをする」の「を」を落とした、話し言葉。「のぼせる」＝お湯に長く入って、頭がふらふらする。「真っ赤」＝とても赤い。
+      en: Look, your face is bright red. Don't pretend you're fine, get out. If you get light-headed, you'll be in trouble.
+    teach: { words: [真っ赤, のぼせる], grammar: [g-furi-wo-suru] }
+    variants:
+      - when: { player: male }
+        speaker: 常連のおじいさん
+        text: ほら、顔が真っ赤だ。平気なふりしないで、上がりな。のぼせたら、大変だぞ。
+        hints:
+          ja: 顔が赤いので、もうお風呂から出なさい、と言っています。大丈夫な顔をしなくていい、ということです。
+          note: 「平気なふりする」＝「平気なふりをする」の「を」を落とした、話し言葉。「のぼせる」＝お湯に長く入って、頭がふらふらする。「〜だぞ」＝男の人の、強く言う言い方。
+          en: Look, your face is bright red. Don't pretend you're fine, get out. If you get light-headed, you'll be in trouble.
+        teach: { words: [真っ赤, のぼせる], grammar: [g-furi-wo-suru] }
+    next: out
+
+  out:
+    type: line
+    text: 素直に湯船から出て、体をよくふいてから、脱衣所に出た。扇風機の風が、ほてった体に気持ちいい。
+    source: authored
+    hints:
+      ja: お風呂から出て、体をふいて、服を着る部屋に行きました。扇風機の風が、気持ちいいです。
+      note: 「素直に」＝言われたとおりに、反対しないで。「脱衣所」＝服を脱いだり着たりする部屋。「ほてる」＝体や顔が熱くなる。
+      en: I do as I'm told, get out of the bath, dry myself well and go out to the changing room. The fan's breeze feels wonderful on my flushed body.
+    teach: { words: [素直, 脱衣所, ほてる] }
+    next: milk
+
+  milk:
+    type: branch
+    if: { flag: sento_milk, equals: fruit }
+    then: milk_fruit
+    else: milk_coffee
+
+  milk_coffee:
+    type: line
+    text: 番台の横の冷蔵庫から、コーヒー牛乳を一本。百六十円。何回飲んでも、お風呂上がりのコーヒー牛乳は、やっぱりおいしい。
+    source: authored
+    hints:
+      ja: 冷蔵庫から、コーヒー牛乳を買いました。お風呂のあとのコーヒー牛乳は、いつ飲んでも、おいしいです。
+      note: 「何回〜ても」＝何回でも、あとのことは同じ（何回飲んでも、おいしい）。「お風呂上がり」＝お風呂から出た、すぐあと。
+      en: A bottle of coffee milk from the fridge beside the attendant's booth. A hundred and sixty yen. However many times I have it, coffee milk after a bath is always good.
+    teach: { words: [冷蔵庫, お風呂上がり], grammar: [g-gimonshi-temo] }
+    next: bandai_bye
+
+  milk_fruit:
+    type: line
+    text: 番台の横の冷蔵庫から、フルーツ牛乳を一本。百六十円。何回飲んでも、お風呂上がりのフルーツ牛乳は、やっぱりおいしい。
+    source: authored
+    hints:
+      ja: 冷蔵庫から、フルーツ牛乳を買いました。お風呂のあとのフルーツ牛乳は、いつ飲んでも、おいしいです。
+      note: 「何回〜ても」＝何回でも、あとのことは同じ（何回飲んでも、おいしい）。「お風呂上がり」＝お風呂から出た、すぐあと。
+      en: A bottle of fruit milk from the fridge beside the attendant's booth. A hundred and sixty yen. However many times I have it, fruit milk after a bath is always good.
+    teach: { words: [冷蔵庫, お風呂上がり], grammar: [g-gimonshi-temo] }
+    next: bandai_bye
+
+  bandai_bye:
+    type: line
+    speaker: bandai
+    text: ありがとうございました。暑い日が続きますから、また汗を流しに来てくださいね。
+    source: authored
+    hints:
+      ja: 番台の人は、これからも暑いので、また来てください、と言っています。
+      note: 「続く」＝同じことが、長く変わらない。
+      en: Thank you very much. The hot days are going to keep coming, so do come back to wash off the sweat again.
+    teach: { words: [続く] }
+    next: close
+
+  close:
+    type: line
+    text: 外に出ると、日はもう傾いて、風が少しだけ涼しくなっていた。昼は茅の輪で、夕方は銭湯。今日は、体の中も外も、さっぱりした一日だった。
+    source: authored
+    hints:
+      ja: 外は、少し涼しくなっていました。今日は、神社と銭湯に行って、気持ちのいい一日でした。
+      note: 「傾く」＝ここでは、日がしずみかける。「涼しい」＝少し冷たくて、気持ちがいい。
+      en: Outside, the sun is already low and the breeze has turned a little cooler. The grass ring at midday, the sento in the evening. A day that left me fresh inside and out.
+    teach: { words: [傾く, 涼しい] }
+    next: done
+
+  done:
+    type: end
