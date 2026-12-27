@@ -14,3 +14,7 @@ No Gemini in Build 27: the controller does the language review and records it wi
 - Pins: 回る 1604300/7 (頭が回る: "to function"), 引く 1169250/10 ("to subtract"). Readings: 十九日 じゅうくにち, 十四日 じゅうよっか, 十二章, 一章 いっしょう, 早よ はよ, 当日 とうじつ, weekdays in the plan written out (（月曜日）). validate warnings kept: 六月三日, 十六日間, 一章／十二章, 五問, せる／手伝える (hints only).
 - Sources: all authored (Tatoeba's 忘れないように sentences are about letters and papers).
 - Probe (real JMdict, f-m and m-m): days_q 51 inputs × 2 profiles = 102 checks, 0 unexpected: accepted 十六日／じゅうろくにち／16日／１６日／16日間, あと／ちょうど, です／ですね／だよ, あります／しかない／しかありません／もありますよ, 二週間と二日, 二週間ちょっと, 2週間ちょっと, 二週間, fillers; branch 十五日／十七日／15日／あと17日／十五日間; rejected 十四日, 十九日, 三日, 十六, 十六日目, 十八日, 二十日, 一か月, 三週間, 一週間, わかりません.
+
+## Claude review (2026-12-27)
+
+Read in full; the day count (3 → 19 June = 十六日) and the plan (twelve chapters, done Mon 14 June) are right; g-tara-ii-desuka and g-you-ni-mokuteki natural; 「十分間に合います」 reads じゅうぶん まにあいます (checked in the export). No changes. Set `review: ai-checked`.

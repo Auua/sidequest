@@ -13,3 +13,7 @@ No Gemini in Build 27: the controller does the language review and records it wi
 - Pins: 持ち手 (authored gloss), 気になる 1221690/2 (merged; "to be interested in"), 決まり 1609660/1, 留める 1310670/6 ("to fasten"). Readings: ２０５ にまるご, 七月一日 しちがつついたち, 木曜日 もくようび, school years merged. validate warnings kept: 持ち手, ２０５, 七月一日, 一・二年生 etc., 三冊／十冊, せる／作れる (hints only).
 - Sources: all authored (tatoeba:218207 これは誰の傘ですか uses の＋N, not the target).
 - Probe: none (no input nodes).
+
+## Claude review (2026-12-27)
+
+Read in full; g-no-mono (私のじゃありません／佐藤さんのでもない／どなたのですか) natural; the name tape and the 『梅雨の本』 flyer agree with canon 171–172; 山口さん is in ２０５ (canon). The umbrella's owner is left open. No changes. Set `review: ai-checked`.

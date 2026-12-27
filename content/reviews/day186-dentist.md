@@ -14,3 +14,7 @@ No Gemini in Build 27: the controller does the language review and records it wi
 - Pins: 詰め物 1659660/3, 角 1206110/1 (かど), 長引く 1610950. Readings: 十分 じゅっぷん (every 十分 here is minutes), 何 なに, times and dates merged. validate warnings kept: 六時半, 二十分, 六月四日, 千五百円, お気／お待ち, せる／直せる.
 - Sources: all authored (Tatoeba has お待たせしてすみませんでした variants, but 125913 etc. are past-tense and longer than the scene wants).
 - Probe (real JMdict, f-m and m-m): when_q 40 inputs × 2 = 80 checks, 0 unexpected: accepted 昨日／きのう, です／でした, 昨日の三時ごろ／3時ごろ／十五時ごろ／15時ごろ, 昨日の午後, 休憩の時／休憩中／おやつの時, おせんべいを食べた時／かんだ時, 水曜日, 昨日欠けました／欠けたんです, 昨日、固いおせんべいをかんで欠けました, fillers; rejected 今日, 先週, おととい, 三時です, さっき, 月曜日, 明日, 昨日の夜, わかりません.
+
+## Claude review (2026-12-27)
+
+Read in full; a repair visit, the September check-up kept (canon 102); g-te-sumimasen (遅くなってすみません／急にお願いしてすみません, and the dentist's お待たせしてすみません) natural. late: 「駅まで急いでも、着くのは」 → 「急いでも、歯医者に着くのは」 (EN updated). Set `review: ai-checked`.

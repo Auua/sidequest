@@ -13,3 +13,7 @@ No Gemini in Build 27: the controller does the language review and records it wi
 - Pins: 枠 (authored gloss: a booking time slot; JMdict's "time slot" sense is for broadcasting), 表示 1489610/2, 迷う 1532710/2, 足す 1404700/2. Readings: 行 ぎょう, 一番上 いちばんうえ, 明後日 あさって, 様 さま (after {player}), 予定どおり (merged). validate warnings kept: 予約一覧／枠 (glosses), ○人, 四時半, お送り, せる／生かせる (hints only).
 - Sources: all authored (no Tatoeba sentence fits a design review; 8567859 ネクタイどれがいいと思う？ is the wrong scene).
 - Probe: none (no input nodes).
+
+## Claude review (2026-12-27)
+
+Read in full; g-ichi (時間の隣／一覧の上／ボタンの下) and g-dore (三つのうち、どれが) natural; 高橋さん's Kansai good; the navy-bold choice and red kept for the no-reply notice agree with canon 162. matsuda_reply 「お約束どおり、ありがとうございます」 → 「お約束どおりお送りいただき、ありがとうございます」 (EN updated). Set `review: ai-checked`.
