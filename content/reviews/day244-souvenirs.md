@@ -16,3 +16,7 @@ No Gemini in Build 35: the controller does the language review and records it wi
 - Pins: お土産 1002500/2 (as earlier お盆 quests), 守る 1327120/2, 浮かぶ 1497430/3, 年配 1469090/2, 合う 1284430/2, 末 1525250/2, いよいよ 1587670/2. Readings: お土産, 賞味期限, 恥ずかしがり屋, 二重 にじゅう, 二箱 ふたはこ, 一箱 ひとはこ, 一人 ひとり, 顔 かお (kuromoji gave がお), 九月 くがつ, prices.
 - Open: the accept export shows 二箱 as にはこ (a counter fused with its number ignores the `readings:` pin); typed ふたはこ still matches (probed).
 - Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. The total checks (1,800 + 2×380 + 2×2,160 = 6,880 円, five items); the sweet is chosen here (flag obon_sweet). Set `review: ai-checked`.

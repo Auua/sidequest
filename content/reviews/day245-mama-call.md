@@ -13,3 +13,7 @@ No Gemini in Build 35: the controller does the language review and records it wi
 - Targets (nodes every profile sees; each on every path): g-mada-koutei on mama_chichi (朝は、まだ五時から田んぼに出てるのよ) and mama_back (高校の時の長靴、まだ物置にあるわよ); g-no-ni-youto on mama_naga (田んぼや川に入るのに、ちょうどいいわよ) plus the flag path's 父 line (すくうのに／くむのに); g-kashira on mama_kashira (あら、何かしら — 母, an older woman).
 - Pins: 改札 1200840/2, お風呂 2220600, 代わる 1590820/2 (hand over the phone), お土産 1002500/2, 自由研究 (authored gloss as day238). Readings: 上流, 下流, 物置, 大げさ, 三本, 二本 にほん (the nets).
 - Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. 父 speaks polite; あと十二日 to the 13th is right; the 長靴 in the 物置 closes the day 238 request. Set `review: ai-checked`.

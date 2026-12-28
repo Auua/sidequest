@@ -15,3 +15,7 @@ No Gemini in Build 35: the controller does the language review and records it wi
 - 佐藤さん's 「来年も、みんなで踊れるかしら」 (sato_kashira) is not taught here; the July page (day 245) quotes it and teaches g-kashira.
 - Pins: 輪 1555710/1, 主人 1579780/2 (husband), 空く 1586270/4 (vacant), お祭り 1604135. Readings: 櫓, 提灯, 甚平 じんべい, 蓮 れん (kuromoji gave はちす), 一人 ひとり, 三歩 さんぽ, 向こう側, お祭り. 下 after の read もと, so the text says 櫓の前で／明かりの中で instead.
 - Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. かい／だい only from the 会長さん; 中島さん's 〜なさい to 蓮くん; matches news 243–244 (六時〜九時, the 櫓). Set `review: ai-checked`.

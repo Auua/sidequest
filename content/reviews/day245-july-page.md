@@ -14,3 +14,7 @@ No Gemini in Build 35: the controller does the language review and records it wi
 - Plan deviation (g-kashira): the plan's 「提案書の返事はまだかしら」 in the player's own voice would not fit male players (the note: かしら is feminine, mostly older women), and the page is all profiles; so the diary quotes 佐藤さん (an older woman, day 244). 逆接 のに is avoided in this quest (わかっていても) so it doesn't blur g-no-ni-youto.
 - Pins and readings: お土産 1002500/2, 一日中 1165500, 指導係 (authored gloss, as earlier quests); readings 八月一日 はちがつついたち, dates, 柄 がら, 日本 にほん, 一番下 いちばんした, 陽太くん, 蓮 れん, 林さん りんさん. The どきどき card shows the JMdict katakana ドキドキ (a `readings:` pin did not change it; left).
 - Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. Dates agree with canon (浴衣フェア 17, 花火 24, draft 18, 部長 26, sent 27, 林さん 20–30, 山口さん's うちわ day 235). かしら is quoted from 佐藤さん, not the player's own voice, so it fits every profile. Set `review: ai-checked`.
