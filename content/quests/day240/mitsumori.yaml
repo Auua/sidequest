@@ -1,0 +1,321 @@
+# Day 240, 昼 at the office (Tuesday 27 July 2027; all profiles; story ruling 3; D C). News 240: 夏の電気代、節約のこつ
+#   (ruling 1; not used here).
+#   - The player writes the 見積書 for 大川商事's online booking on the company's template, with yesterday's figures
+#     (canon 239; controller ruling, verbatim): 開発費 二百八十万円（税別）, 保守 月三万円（税別）; the schedule as in the
+#     提案書 (九月 設計, 十月〜十一月 開発, 十二月 公開, 予定). Document node in written style; it gives only the ruling's
+#     numbers (and today's date).
+#   - 藤井さん has never written one: 「ございましたら」 is not what you say every day. The player explains (both fine);
+#     藤井さん: so 「ご確認ください」 is the polite 「確認してください」.
+#   - 四時: done; 部長 is in a meeting until 五時. Sending it to 松田さん before 部長 has seen it is the slip (高橋さん: 部長
+#     said he looks at it once before it goes out, canon 239).
+#   - 五時: 部長 reads both and approves (数字も、税別も、（予定）も). Three days before Friday's deadline; early is fine.
+#   - The mail to 松田さん with the 提案書 and 見積書 as PDF (document node), sent at 五時半. 部長: now wait for their
+#     answer; still no promises. 林さん is waiting with her notebook (sets up day240-lin-help).
+# Canon before today: 218 (the template; due Fri 30 July), 227 (松田さん; 森課長 will read it), 231/233 (the draft), 239
+#   (the costs and the schedule; 部長 checks the 見積書 before it goes out; nothing said to the client yet).
+# Flow: open → n_written → mitsumori (document: ご＋漢語, ございます, お〜ください: targets) → fujii_look (ございます:
+#   target) → c_explain (both fine) → fujii_ok (ご〜ください, ご＋漢語: targets) → n_four → c_send (choice; etiquette: send
+#   before 部長 has seen it → takahashi_slip → c_send_again) → n_draft → n_five → buchou_ok → buchou_send → c_check (both
+#   fine) → mail (document: targets) → n_sent → buchou_wait → close → done.
+# Grammar (bring-back targets, every profile; the target nodes have no variants):
+#   g-go-kango: mitsumori (ご提案, ご不明な点), fujii_ok (ご確認ください), mail (ご提案, ご確認, ご検討). New vs day29 (a
+#     year-end phone call) and day154 (a match announcement): a written estimate and its covering mail.
+#   g-gozaimasu: mitsumori (ご不明な点がございましたら), fujii_look (「ございましたら」って), mail (青葉システムの{player}で
+#     ございます; ございましたら). New vs day29 (the phone) and day62 (a hairdresser): written business style.
+#   g-o-kudasai: mitsumori (お気軽にお問い合わせください), fujii_ok (ご確認ください), mail (ご確認ください, お伝えください).
+#     New vs day29 and day154: in a document and a client mail.
+# Speech: 部長 plain and warm; 高橋さん polite Kansai (あかん, 〜はった); 藤井さん polite to the player; the player polite.
+#   No first person but 私, so no variants.
+# Etiquette point (hedged): when a superior has said he will check a document before it goes to a client, people
+#   usually wait for that check even if it means sending a little later.
+# Reads: none. Flags set: none.
+id: day240-mitsumori
+title: 昼・見積書を書く
+review: unreviewed
+start: open
+readings:
+  林さん: りんさん
+  藤井さん: ふじいさん
+  大川商事: おおかわしょうじ
+  大川商事株式会社: おおかわしょうじかぶしきがいしゃ
+  青葉システム株式会社: あおばしすてむかぶしきがいしゃ
+  青葉システム: あおばしすてむ
+  御見積書: おみつもりしょ
+  見積書: みつもりしょ
+  お見積もり: おみつもり
+  提案書: ていあんしょ
+  御中: おんちゅう
+  下記: かき
+  開発費: かいはつひ
+  保守: ほしゅ
+  税別: ぜいべつ
+  二百八十万円: にひゃくはちじゅうまんえん
+  月三万円: つきさんまんえん
+  九月: くがつ
+  十月: じゅうがつ
+  十一月: じゅういちがつ
+  十二月: じゅうにがつ
+  七月二十七日: しちがつにじゅうしちにち
+  四時: よじ
+  五時: ごじ
+  五時半: ごじはん
+  三日: みっか
+  金曜日: きんようび
+  一度: いちど
+  一枚: いちまい
+  共有フォルダ: きょうゆうふぉるだ
+  件名: けんめい
+  森課長: もりかちょう
+  ひな形: ひながた
+  一行: いちぎょう   # 一行ずつ: いちぎょう, not いっこう
+  二十七日: にじゅうしちにち
+senses:
+  見積書: 1259800
+  御見積書: { gloss: "written estimate, quotation (formal heading)" }
+  お見積もり: { gloss: "estimate, quotation (polite)" }
+  御中: 1270530
+  下記: 1184690
+  税別: { gloss: "excluding (consumption) tax, before tax" }
+  保守: { id: 1513750, sense: 1 }
+  共有フォルダ: { gloss: "shared folder (on a network)" }
+  ひな形: { gloss: "template, form, model" }
+  不明: { id: 1495060, sense: 1 }
+  問い合わせ: 1598590
+  添付: 1440880
+  検討: 1258000
+  先方: { id: 1388600, sense: 1 }
+  送付: 1402840
+  線: { id: 1391780, sense: 1 }
+  ふだん: { id: 1497180, sense: 2 }   # ふだんは言わない: "usually" (not 不断)
+nodes:
+  open:
+    type: line
+    text: 火曜日の昼。窓の外は、今日も白く光っている。昨日、部長と決めた数字で、見積書を作る。共有フォルダから、会社の見積書のひな形を開いた。
+    source: authored
+    hints:
+      ja: 火曜日のお昼です。昨日決めたお金の数字を使って、見積書を作ります。会社にある、見積書の形を使います。
+      note: 「見積書」＝いくらかかるかを、前もって書いた書類。「ひな形」＝書類のもとになる形。「共有フォルダ」＝会社のみんなが使えるフォルダ。
+      en: Tuesday, midday. Outside, everything glares white again today. I'm making up the estimate with the figures the boss and I settled yesterday. I open the company's estimate template from the shared folder.
+    teach: { words: [見積書, ひな形, 共有フォルダ] }
+    next: n_written
+
+  n_written:
+    type: line
+    text: 見積書は、お客様に出す書類だ。話す時とは違って、書き言葉で、いつもよりていねいに書く。一行ずつ、ゆっくり打ち込んだ。
+    source: authored
+    hints:
+      ja: お客様に出す書類なので、とてもていねいな書き言葉で書きます。
+      note: 「書類」＝仕事などで使う、文字を書いた紙。「書き言葉」＝話す時ではなく、書く時の言葉。「打ち込む」＝キーボードで入れる。
+      en: An estimate is a document for the client. Unlike when I'm talking, I write it in written style, more politely than usual. I type it in slowly, a line at a time.
+    teach: { words: [書類, 書き言葉] }
+    next: mitsumori
+
+  mitsumori:
+    type: line
+    style: document
+    text: 【御見積書】　七月二十七日　大川商事株式会社　御中　青葉システム株式会社　件名：ネット予約システムのご提案　下記のとおり、お見積もり申し上げます。　・開発費　二百八十万円（税別）　・保守　月三万円（税別）　・スケジュール（予定）　九月　設計　／　十月〜十一月　開発　／　十二月　公開　ご不明な点がございましたら、お気軽にお問い合わせください。
+    source: authored
+    hints:
+      ja: 大川商事に出す見積書です。作るのに二百八十万円、そのあと毎月三万円かかります。税金は、べつです。わからないことがあったら、聞いてください、と書いてあります。
+      note: 「御中」＝会社あての書類で、名前のあとにつける言葉。「下記」＝下に書いてあること。「ございましたら」＝「ありましたら」のとてもていねいな形。「お問い合わせください」＝「聞いてください」のていねいな書き言葉。
+      en: "[Estimate] 27 July. To: Ōkawa Shōji Co., Ltd. From: Aoba Systems Co., Ltd. Re: Proposal for an online booking system. We submit our estimate as follows. · Development: 2,800,000 yen (excl. tax) · Maintenance: 30,000 yen a month (excl. tax) · Schedule (planned): September, design / October–November, development / December, launch. If anything is unclear, please do not hesitate to contact us."
+    teach: { words: [御中, 下記, 不明, 問い合わせ], grammar: [g-go-kango, g-gozaimasu, g-o-kudasai] }
+    next: fujii_look
+
+  fujii_look:
+    type: line
+    speaker: fujii
+    text: わあ、見積書ですね。私、まだ一度も書いたことがないんです。……「ご不明な点がございましたら」って、ふだんは、なかなか言わないですよね。
+    source: authored
+    hints:
+      ja: 藤井さんは、見積書を見るのが初めてです。「ございましたら」は、ふだんの話では使わない、と言っています。
+      note: 「ございましたら」＝「ありましたら」のとてもていねいな言い方。「ふだん」＝いつも、特別でない時。
+      en: Oh, an estimate! I've never written one yet. ..."If anything should be unclear" — you hardly ever say that in everyday talk, do you.
+    teach: { words: [ふだん], grammar: [g-gozaimasu] }
+    next: c_explain
+
+  # Both fine (not tracked).
+  c_explain:
+    type: choice
+    text: 藤井さんが、私の画面を、のぞきこんでいる。
+    source: authored
+    hints:
+      ja: 藤井さんに、書き言葉のことを説明しましょう。どちらでもいいです。
+      note: 「のぞきこむ」＝顔を近づけて、よく見る。
+      en: Fujii-san is peering at my screen.
+    options:
+      - { text: お客様に出す書類なので、「ありましたら」より、ていねいにするんです。, en: "It's a document for the client, so it's politer than \"if there's anything\".", next: fujii_ok }
+      - { text: 書き言葉だと、「ございます」や「ご〜ください」が、よく出てきますよ。, en: "In written style you see \"gozaimasu\" and \"go- ... kudasai\" a lot.", next: fujii_ok }
+
+  fujii_ok:
+    type: line
+    speaker: fujii
+    text: なるほど。メールの「添付のファイルをご確認ください」も、「確認してください」の、ていねいな形なんですね。メモしておきます。
+    source: authored
+    hints:
+      ja: 藤井さんは、「ご確認ください」も、ていねいなお願いの言い方だと、わかりました。
+      note: 「ご確認ください」＝「ご＋漢語＋ください」。「確認してください」より、ずっとていねい。「添付」＝メールにファイルをつけること。
+      en: I see. So "please check the attached file" in mails is the polite form of "please check", isn't it. I'll make a note of that.
+    teach: { words: [添付, 確認], grammar: [g-o-kudasai, g-go-kango] }
+    next: n_four
+
+  n_four:
+    type: line
+    text: 四時。見積書が出来上がった。提案書と並べて、もう一度数字を見比べる。部長の席は空いていて、ホワイトボードには「山本　会議　〜五時」と書いてある。
+    source: authored
+    hints:
+      ja: 見積書ができました。でも、部長は五時まで会議です。
+      note: 「出来上がる」＝全部できる。「見比べる」＝二つを見て、同じか違うか比べる。
+      en: Four o'clock. The estimate is finished. I lay it beside the proposal and compare the figures once more. The boss's seat is empty; the whiteboard says "Yamamoto — meeting — till 5".
+    teach: { words: [出来上がる, 見比べる] }
+    next: c_send
+
+  # Options 1 and 2 fine; option 3 (send it before 部長 has seen it) is the slip → takahashi_slip → c_send_again.
+  c_send:
+    type: choice
+    text: 締め切りは金曜日だ。でも、できれば今日のうちに、松田さんに送りたい。
+    source: authored
+    hints:
+      ja: 見積書は、もうできています。部長は、出す前に一度見る、と言っていました。どうしますか。
+      note: 「締め切り」＝それまでに出さなければいけない日。「今日のうちに」＝今日が終わる前に。
+      en: The deadline is Friday. But if I can, I'd like to send it to Matsuda-san today.
+    options:
+      - { text: 五時まで待って、部長に見てもらおう。, en: "I'll wait till five and have the boss look at it.", next: n_draft }
+      - { text: 待つ間に、松田さんへのメールを、下書きしておこう。, en: "While I wait, I'll draft the mail to Matsuda-san.", next: n_draft }
+      - text: 松田さんが帰る前に、先に送ってしまおう。部長には、あとで見せればいい。
+        en: "I'll send it before Matsuda-san goes home. I can show the boss afterwards."
+        next: takahashi_slip
+        etiquette:
+          ja: 上の人が「出す前に見る」と言った書類は、少し遅くなっても、見てもらってから出すのがふつうです。お金の数字が入った書類は、特にそうです。
+          en: When a superior has said he'll check a document before it goes out, people usually wait for that, even if it goes a little later — especially one with prices in it.
+
+  takahashi_slip:
+    type: line
+    speaker: takahashi
+    text: あ、それはあかんかもしれません。部長、出す前に一度見る、言うてはったでしょ。お金の書類ですし、五時まで待ちましょ。
+    source: authored
+    hints:
+      ja: 高橋さんは、部長が見る前に送るのはよくない、と言っています。五時まで待ったほうがいいです。
+      note: 「あかん」＝「だめ」の関西の言い方。「言うてはった」＝「言っていた」の関西の言い方（ていねい）。
+      en: Ah, that might not be a good idea. The boss said he'd look at it once before it goes out, didn't he? It's a money document too — let's wait till five.
+    next: c_send_again
+
+  c_send_again:
+    type: choice
+    text: 高橋さんの言うとおりだ。昨日、部長とそう約束した。
+    source: authored
+    hints:
+      ja: 高橋さんが正しいです。もう一度、選びましょう。
+      note: 「約束する」＝必ずすると言う。
+      en: Takahashi-san is right. I agreed to that with the boss yesterday.
+    options:
+      - { text: そうでした。五時まで待ちます。ありがとうございます。, en: "So he did. I'll wait till five. Thank you.", next: n_draft }
+      - { text: すみません。部長に見ていただいてから、送ります。, en: "Sorry. I'll send it after the boss has looked at it.", next: n_draft }
+
+  n_draft:
+    type: line
+    text: 待つ間に、松田さんへのメールを下書きした。提案書と見積書は、PDFにして添付する。件名は、ひと目でわかるように。
+    source: authored
+    hints:
+      ja: 部長を待つ間に、メールを書いておきました。ファイルはPDFでつけます。
+      note: 「下書き」＝出す前に、ためしに書いたもの。「ひと目で」＝一回見ただけで。
+      en: While I wait, I draft the mail to Matsuda-san. The proposal and the estimate go as PDF attachments. A subject line you can understand at a glance.
+    teach: { words: [下書き, 件名] }
+    next: n_five
+
+  n_five:
+    type: line
+    text: 五時ちょうど、部長が会議から戻ってきた。提案書と見積書を渡すと、部長は眼鏡をかけて、一枚ずつ黙って読んだ。
+    source: authored
+    hints:
+      ja: 五時に、部長が戻りました。部長は、二つの書類を、静かに読んでいます。
+      note: 「ちょうど」＝その時間ぴったり。「黙る」＝何も言わない。
+      en: At five on the dot, the boss comes back from his meeting. I hand him the proposal and the estimate; he puts on his glasses and reads them one sheet at a time without a word.
+    teach: { words: [ちょうど, 黙る] }
+    next: buchou_ok
+
+  buchou_ok:
+    type: line
+    speaker: yamamoto
+    text: うん。数字も、税別も、これでいい。スケジュールに「予定」も入ってるな。よし、出していいぞ。
+    source: authored
+    hints:
+      ja: 部長は、見積書はこれでいい、送っていい、と言いました。
+      note: 「出していい」＝お客様に出してもいい。「よし」＝いい、と決めた時の言葉。
+      en: Good. The figures, the "excl. tax" — all fine. And "planned" is on the schedule. Right, you can send it.
+    teach: { words: [予定] }
+    next: buchou_send
+
+  buchou_send:
+    type: line
+    speaker: yamamoto
+    text: 金曜日の締め切りまで、まだ三日あるが、早いぶんには、先方も助かるだろう。PDFにして、松田さんに送ってくれ。
+    source: authored
+    hints:
+      ja: 締め切りは金曜日ですが、早く送ってもいいです。お客様の会社も、早いほうがうれしいでしょう。
+      note: 「先方」＝相手の会社や人。「早いぶんには」＝早い時は、困ることがない。
+      en: There are still three days till Friday's deadline, but early is never a problem — it'll help them too. Make them PDFs and send them to Matsuda-san.
+    teach: { words: [締め切り, 先方] }
+    next: c_check
+
+  # Both fine (not tracked).
+  c_check:
+    type: choice
+    text: 送信ボタンを押す前に、もう一度確かめよう。
+    source: authored
+    hints:
+      ja: メールを送る前に、何を見ますか。どちらでもいいです。
+      note: 「送信」＝メールなどを送ること。「確かめる」＝本当にそうか、見る。
+      en: Before I press send, I'll check once more.
+    options:
+      - { text: 添付のPDFを開いて、二つとも、最後のページまで見る。, en: "Open the attached PDFs and look at both through to the last page.", next: mail }
+      - { text: 宛先と、松田さんの名前の字を、もう一度確かめる。, en: "Check the address and the characters of Matsuda-san's name once more.", next: mail }
+
+  mail:
+    type: line
+    style: document
+    text: 【件名】ネット予約システムのご提案（提案書・見積書の送付）　大川商事株式会社　松田様　いつもお世話になっております。青葉システムの{player}でございます。先日の打ち合わせでは、ありがとうございました。ネット予約システムの提案書と見積書が出来上がりましたので、お送りいたします。添付のPDFをご確認ください。ご不明な点がございましたら、お気軽にお問い合わせください。森課長にも、よろしくお伝えください。ご検討のほど、よろしくお願いいたします。
+    source: authored
+    hints:
+      ja: 松田さんへのメールです。提案書と見積書を送ります。ファイルを見てください、わからないことがあったら聞いてください、森課長にもよろしく、と書いています。
+      note: 「でございます」＝「です」のとてもていねいな形。「ご確認ください」「お伝えください」＝ていねいなお願い。「ご検討」＝よく考えること（相手がする）。「送付」＝書類などを送ること。
+      en: "Subject: Proposal for an online booking system (proposal and estimate attached). Ōkawa Shōji Co., Ltd., Mr Matsuda. Thank you as always for your business. This is [name] of Aoba Systems. Thank you for the meeting the other day. The proposal and the estimate for the online booking system are ready, so I am sending them to you. Please check the attached PDFs. If anything is unclear, please do not hesitate to contact us. Please also give our regards to Section Chief Mori. We look forward to your consideration."
+    teach: { words: [送付, 検討], grammar: [g-go-kango, g-gozaimasu, g-o-kudasai] }
+    next: n_sent
+
+  n_sent:
+    type: line
+    text: 五時半、送信。締め切りより、三日早い。手帳の「七月三十日（金）提案書を出す予定」に線を引いて、横に「二十七日　送付済み」と書いた。
+    source: authored
+    hints:
+      ja: 五時半に、メールを送りました。締め切りの三日前です。手帳にも書きました。
+      note: 「線を引く」＝ペンで、まっすぐ書く。「〜済み」＝もう終わった。
+      en: 'Half past five: sent. Three days before the deadline. In my planner I strike through "Fri 30 July: proposal due" and write beside it "27th — sent".'
+    teach: { words: [手帳, 線] }
+    next: buchou_wait
+
+  buchou_wait:
+    type: line
+    speaker: yamamoto
+    text: お疲れさん。あとは、向こうの返事を待とう。何か聞かれても、決めるのは、返事をもらってからだ。まだ何も約束しないようにな。
+    source: authored
+    hints:
+      ja: 部長は、お客様の返事を待とう、と言っています。返事が来るまで、何も約束しません。
+      note: 「お疲れさん」＝「お疲れ様」の、くだけた言い方。上の人が下の人に言う。「返事」＝答え。
+      en: Good work. Now we wait for their answer. Whatever they ask, we decide once we've heard back. Don't promise anything yet.
+    teach: { words: [返事] }
+    next: close
+
+  close:
+    type: line
+    text: 席に戻ると、林さんが、ノートを胸に抱えて、私を待っていた。ノートの表紙に、「発表」と書いた付箋が貼ってある。
+    source: authored
+    hints:
+      ja: 林さんが、ノートを持って、{player}さんを待っていました。ノートには「発表」と書いた紙がついています。
+      note: 「表紙」＝本やノートの、いちばん外の紙。「付箋」＝はったりはがしたりできる、小さな紙。「発表」＝人の前で話すこと。
+      en: Back at my desk, Lin-san next to me is waiting for me, hugging her notebook to her chest. On its cover is a sticky note that says "presentation".
+    teach: { words: [表紙, 付箋, 発表] }
+    next: done
+
+  done:
+    type: end
