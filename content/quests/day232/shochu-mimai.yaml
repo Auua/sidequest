@@ -1,0 +1,268 @@
+# Day 232, 昼 at home (Monday 19 July 2027, 海の日; slot home; all profiles; story ruling 2; D C).
+#   News 232: 海の日、海岸で清掃活動 (ruling 1 headline; not mentioned here). Sunny, 三十四度, the last day of the 三連休
+#   (Sat 17 – Mon 19). The player writes a 暑中見舞い to おばあちゃん on a 金魚 picture postcard she had bought some time
+#   ago to use one day (where not said). おばあちゃん has a tablet (canon 118, 203) but still prefers cards (canon 34).
+#   She remembers the 紺 巾着 おばあちゃん gave her in May as a farewell gift (canon 155: sewn from the 浴衣 with white
+#   朝顔 she wore to the river fireworks when young), おばあちゃん's blood pressure down and her six o'clock walks with 母
+#   (canon 203), and the お盆 countdown on おばあちゃん's calendar (canon 229/231: あと二十六日 on Sun 18 July, so
+#   あと二十五日 today). The card's written style: 暑中お見舞い申し上げます first, the heat, おばあちゃん's health, her own
+#   news (the 花火大会 on Saturday, in a 浴衣), お盆に帰ります, 令和九年　盛夏. Starting with 「拝啓」 is the slip
+#   (a 暑中見舞い opens with 暑中お見舞い申し上げます; no 頭語／結語). The お盆 souvenir for おばあちゃん: town sweets |
+#   something cold (not tracked; nothing bought). No stamp in the flat: she will buy one at the 郵便局 after work tomorrow
+#   (day233-post; はがき 八十五円).
+# Canon before today: 34 (おばあちゃん prefers cards), 118 (her tablet), 155 (the 巾着), 203 (blood pressure, walks),
+#   229 (陽太くん: she counts the days), 230 (the player's 浴衣), 231 (the 三連休; あと二十六日).
+# Flow: open → n_card → n_tablet → n_kinchaku (に: target) → c_start (choice; etiquette: 「拝啓」 → slip_note →
+#   c_start_again) → n_heat (さ: target) → n_health → n_omiyage (に: target) → c_omiyage (both fine) → card (document;
+#   さ, に: targets) → n_read → n_stamp → close → done.
+# Grammar (bring-back targets, every profile; no variants in this quest):
+#   g-gyouji-ni: n_kinchaku (お別れにくれた巾着), n_omiyage (お盆のお土産に、何をあげよう), card (巾着のお礼に、
+#     町のお菓子を持っていきます). New vs day18 (a birthday scarf) and day156 (母の日): a grandmother's farewell gift
+#     and a granddaughter's thanks.
+#   g-sa-meishi: n_heat (外の暑さ), card (厳しい暑さ／この暑さ). New vs day42 (the sweetness of お汁粉, the size of the
+#     鏡餅): the summer heat in a 暑中見舞い.
+# Speech: narration and the player's thoughts plain; the card in written style softened for a grandmother
+#   (〜ですか／〜てくださいね).
+# Etiquette point (hedged): a 暑中見舞い usually opens with 暑中お見舞い申し上げます and does without 拝啓／敬具.
+# Reads: none. Flags set: none.
+id: day232-shochu-mimai
+title: 昼・おばあちゃんへの暑中見舞い
+review: unreviewed
+start: open
+readings:
+  海の日: うみのひ
+  三十四度: さんじゅうよんど
+  三連休: さんれんきゅう
+  暑中見舞い: しょちゅうみまい
+  暑中お見舞い: しょちゅうおみまい
+  申し上げ: { reading: もうしあげ, base: 申し上げる }
+  絵はがき: えはがき
+  金魚: きんぎょ
+  巾着: きんちゃく
+  紺: こん
+  浴衣: ゆかた
+  朝顔: あさがお
+  拝啓: はいけい
+  敬具: けいぐ
+  血圧: けつあつ
+  六時: ろくじ
+  二十五日: にじゅうごにち
+  土曜日: どようび
+  花火大会: はなびたいかい
+  令和九年: れいわくねん
+  盛夏: せいか
+  お盆: おぼん
+  お土産: おみやげ
+  お別れ: おわかれ
+  お礼: おれい
+  一言: ひとこと
+  一枚: いちまい
+  一行: いちぎょう
+  切手: きって
+  郵便局: ゆうびんきょく
+  八十五円: はちじゅうごえん
+  麦茶: むぎちゃ
+  水ようかん: みずようかん
+senses:
+  暑中見舞い: { gloss: "summer greeting card (sent in the hottest weeks of summer)" }
+  暑中お見舞い: { gloss: "summer greetings (the opening words of a summer greeting card)" }
+  巾着: { gloss: "drawstring pouch (cloth bag closed with a cord)" }
+  盛夏: { gloss: "midsummer (written in place of the date on a summer greeting card)" }
+  拝啓: 1472260
+  厳しい: { id: 1262530, sense: 3 }       # 厳しい暑さ: "intense, harsh (weather)"
+  続く: { id: 1405790, sense: 1 }
+  お土産: { id: 1002500, sense: 2 }      # お盆のお土産 for おばあちゃん: "present brought by a visitor"
+  一行: 1576020                         # 最初の一行: "(one) line" (not いっこう)
+  浮かぶ: { id: 1497430, sense: 3 }      # 顔が浮かぶ: "to come to mind"
+  寄る: { id: 1219680, sense: 3 }        # 郵便局に寄る: "to stop by"
+  無理: { id: 1530970, sense: 5 }         # 無理をしないで: "to overdo it"
+  水ようかん: { gloss: "soft chilled sweet bean jelly (a summer sweet)" }
+nodes:
+  open:
+    type: line
+    text: 海の日の昼。三連休も、今日で終わりだ。外は三十四度。窓の外の空が、まぶしい。冷たい麦茶を一口飲んで、机に向かった。
+    source: authored
+    hints:
+      ja: 今日は海の日で、休みの最後の日です。外はとても暑いです。麦茶を飲んで、机の前に座りました。
+      note: 「三連休」＝三日続く休み。「まぶしい」＝光が強くて、目を開けにくい。「机に向かう」＝机の前に座って、何かを書いたりする。
+      en: Midday on Marine Day, the last day of the long weekend. Thirty-four degrees outside. The sky beyond the window is dazzling. I take a sip of cold barley tea and sit down at the desk.
+    teach: { words: [三連休, まぶしい] }
+    next: n_card
+
+  n_card:
+    type: line
+    text: 引き出しから、金魚の絵はがきを一枚出した。いつか使おうと思って、買っておいたものだ。今日は、おばあちゃんに暑中見舞いを書く。
+    source: authored
+    hints:
+      ja: 金魚の絵がある、はがきを出しました。おばあちゃんに、夏のあいさつのはがきを書きます。
+      note: 「暑中見舞い」＝夏のいちばん暑いころに、相手の元気を聞く、あいさつのはがき。「絵はがき」＝絵や写真がついている、はがき。
+      en: From the drawer I take out a goldfish picture postcard, one I bought to use some day. Today I'm writing a summer greeting card to Grandma.
+    teach: { words: [暑中見舞い, 絵はがき, 金魚] }
+    next: n_tablet
+
+  n_tablet:
+    type: line
+    text: おばあちゃんとは、タブレットで顔を見て話すこともできる。でも、おばあちゃんは、今でも手で書いたはがきのほうが好きだ。「字を見ると、その人の顔が浮かぶのよ」と、前に言っていた。
+    source: authored
+    hints:
+      ja: おばあちゃんとは、タブレットで話せます。でも、おばあちゃんは、手で書いたはがきが好きです。
+      note: 「顔が浮かぶ」＝その人の顔を、心の中で思い出す。
+      en: "I can talk to Grandma face to face on her tablet. But she still likes handwritten cards better. \"When I see the writing, I can picture the person's face,\" she said once."
+    teach: { words: [浮かぶ] }
+    next: n_kinchaku
+
+  n_kinchaku:
+    type: line
+    text: 棚の上には、紺の巾着。五月に帰った時、おばあちゃんがお別れにくれたものだ。若いころ、花火大会に着ていった浴衣で作ってくれた。紺に、白い朝顔。
+    source: authored
+    hints:
+      ja: 棚に、紺色の小さい袋があります。五月に、おばあちゃんが帰る時にくれました。おばあちゃんの昔の浴衣で作った袋です。
+      note: 「お別れに」＝別れる時の、記念として（「〜に＋くれる」＝何のために、物をくれるか）。「巾着」＝ひもで口をしめる、布の袋。
+      en: On the shelf sits the navy drawstring pouch Grandma gave me as a parting gift when I went home in May. She made it from the yukata she wore to the fireworks when she was young. Navy, with white morning glories.
+    teach: { words: [巾着, 棚, 朝顔], grammar: [g-gyouji-ni] }
+    next: c_start
+
+  # Options 1 and 2 fine (not tracked); option 3 (拝啓 first) is the slip → slip_note → c_start_again.
+  c_start:
+    type: choice
+    text: ペンを持った。……まず、最初の一行は、何と書こう。
+    source: authored
+    hints:
+      ja: 暑中見舞いの、最初の言葉を選びましょう。
+      note: 「一行」＝文の、一つの行。暑中見舞いには、決まった書き始めの言葉がある。
+      en: I pick up the pen. …First of all, what goes on the opening line?
+    teach: { words: [一行] }
+    options:
+      - text: 少し大きい字で、「暑中お見舞い申し上げます」と書く。
+        en: "In slightly bigger letters, write: Summer greetings to you."
+        next: n_heat
+      - text: スマホで書き方を確かめてから、「暑中お見舞い申し上げます」と書く。
+        en: "Check how it's written on my phone, then write: Summer greetings to you."
+        next: n_heat
+      - text: 手紙だから、まず「拝啓」と書く。
+        en: "It's a letter, so start with \"Dear…\" (haikei)."
+        next: slip_note
+        etiquette:
+          ja: 暑中見舞いは、ふつう「拝啓」や「敬具」をつけないで、「暑中お見舞い申し上げます」から書き始めます。はがきのあいさつには、決まった形があると考える人が多いです。
+          en: A summer greeting card usually opens straight with "Summer greetings to you" (shochū omimai mōshiagemasu) and leaves out the formal letter opening haikei and closing keigu. Many people feel these cards have their own set form.
+
+  slip_note:
+    type: line
+    text: 「拝」と書きかけて、手が止まった。……そうだ。暑中見舞いは、「拝啓」ではなく、「暑中お見舞い申し上げます」から始めるんだった。
+    source: authored
+    hints:
+      ja: 「拝啓」は書きません。暑中見舞いは、「暑中お見舞い申し上げます」から書き始めます。
+      note: 「拝啓」＝ていねいな手紙の、最初の言葉。「書きかける」＝書き始めて、途中でやめる。「〜んだった」＝忘れていたことを思い出す言い方。
+      en: I start on the first character of haikei and stop. …That's right. A summer greeting doesn't open with haikei; it starts with "Summer greetings to you".
+    teach: { words: [拝啓] }
+    next: c_start_again
+
+  c_start_again:
+    type: choice
+    text: まだ、はがきは白いままだ。よかった。
+    source: authored
+    hints:
+      ja: まだ何も書いていません。正しい言葉で、書き始めましょう。
+      note: 「白いまま」＝何も書いていない、そのままの様子。
+      en: The card is still blank. Thank goodness.
+    options:
+      - text: 少し大きい字で、「暑中お見舞い申し上げます」と書く。
+        en: "In slightly bigger letters, write: Summer greetings to you."
+        next: n_heat
+      - text: ゆっくり、ていねいに、「暑中お見舞い申し上げます」と書く。
+        en: "Slowly and carefully, write: Summer greetings to you."
+        next: n_heat
+
+  n_heat:
+    type: line
+    text: 次は、季節のあいさつ。窓の外の暑さを思うと、すぐに言葉が出てきた。「毎日、厳しい暑さが続いていますが……」
+    source: authored
+    hints:
+      ja: 次に、夏の天気のことを書きます。外がとても暑いので、すぐに書けました。
+      note: 「暑さ」＝暑いこと、暑い程度（い形容詞の「い」をとって「さ」）。「厳しい暑さ」＝とても強い暑さ。
+      en: "Next, the seasonal greeting. Thinking of the heat outside the window, the words come at once: \"The fierce heat goes on day after day, but…\""
+    teach: { words: [季節, 厳しい, 続く], grammar: [g-sa-meishi] }
+    next: n_health
+
+  n_health:
+    type: line
+    text: おばあちゃんの血圧は、六月から下がっている。毎朝六時に、母と田んぼのまわりを歩いているそうだ。……でも、この夏は、朝でも暑い日がある。
+    source: authored
+    hints:
+      ja: おばあちゃんの血圧は、よくなっています。毎朝、母と散歩しています。でも、今年の夏は、朝も暑いです。
+      note: 「血圧」＝血が流れる時の、強さ。「田んぼ」＝お米を作る所。
+      en: Grandma's blood pressure has been down since June. She walks round the rice fields with Mum at six every morning. …But this summer, even the mornings can be hot.
+    teach: { words: [血圧, 田んぼ] }
+    next: n_omiyage
+
+  n_omiyage:
+    type: line
+    text: おばあちゃんのカレンダーには、きっと今日も「あと二十五日」。お盆には、帰る。……お盆のお土産に、おばあちゃんに何をあげよう。
+    source: authored
+    hints:
+      ja: お盆まで、あと二十五日です。おばあちゃんに、何かお土産を持っていきたいです。
+      note: 「お土産に」＝お土産として（「〜に＋あげる」＝何のために、物をあげるか）。「お盆」＝八月の、家族が集まる夏の休み。
+      en: "On Grandma's calendar it'll say \"25 days to go\" today, for sure. I'm going home for Obon. …What shall I give Grandma as a present from here?"
+    teach: { words: [お盆, お土産], grammar: [g-gyouji-ni] }
+    next: c_omiyage
+
+  # Both fine (not tracked; nothing bought yet).
+  c_omiyage:
+    type: choice
+    text: 巾着を見ながら、考えた。
+    source: authored
+    hints:
+      ja: おばあちゃんへのお土産を、考えましょう。どちらでもいいです。
+      note: 「〜ながら」＝二つのことを、同時にする。
+      en: I think it over, looking at the pouch.
+    options:
+      - { text: この町のおいしいお菓子にしよう。, en: "Some nice sweets from this town.", next: card }
+      - { text: 暑いから、冷たい水ようかんがいいかな。, en: "It's hot, so maybe some chilled mizu-yōkan.", next: card }
+
+  card:
+    type: line
+    style: document
+    text: 暑中お見舞い申し上げます。毎日、厳しい暑さが続いていますが、おばあちゃん、お元気ですか。血圧が下がったと聞いて、安心しました。でも、この暑さですから、朝の散歩は涼しいうちに、無理をしないでくださいね。私は元気です。今度の土曜日は、浴衣を着て、花火大会に行きます。おばあちゃんの浴衣の話を、思い出しました。お盆には帰ります。巾着のお礼に、町のおいしいお菓子を持っていきますね。会えるのを、楽しみにしています。令和九年　盛夏
+    source: authored
+    hints:
+      ja: 暑い毎日ですが、元気ですか。散歩は、涼しい時間にしてください。土曜日に、浴衣で花火に行きます。お盆に帰ります。巾着のお礼に、お菓子を持っていきます。
+      note: 「暑さ」＝暑いこと（「この暑さ」＝こんなに暑いこと）。「お礼に」＝お礼として。「盛夏」＝夏のいちばん暑いころ（暑中見舞いでは、日付の代わりに書く）。「無理をしない」＝がんばりすぎない。
+      en: "Summer greetings to you. The fierce heat goes on day after day — are you keeping well, Grandma? I was relieved to hear your blood pressure has come down. But in this heat, please take your morning walk while it's still cool, and don't overdo it. I'm well. This Saturday I'm going to the fireworks in a yukata. It made me think of your yukata story. I'll be home for Obon. As thanks for the pouch, I'll bring you some nice sweets from the town. I'm looking forward to seeing you. Midsummer, Reiwa 9"
+    teach: { words: [暑中お見舞い, 申し上げる, 安心, 盛夏, お礼], grammar: [g-sa-meishi, g-gyouji-ni] }
+    next: n_read
+
+  n_read:
+    type: line
+    text: 最後に、名前を書いて、もう一度読んだ。字は少し曲がっているけど、おばあちゃんなら、きっと笑って読んでくれる。
+    source: authored
+    hints:
+      ja: 名前を書いて、読み直しました。字はきれいではないですが、おばあちゃんは喜んでくれるでしょう。
+      note: 「曲がる」＝まっすぐではなくなる。「きっと」＝たぶん、そうなると強く思う。
+      en: Last of all I sign my name and read it through once more. The writing slopes a little, but Grandma will read it with a smile, I'm sure.
+    teach: { words: [曲がる] }
+    next: n_stamp
+
+  n_stamp:
+    type: line
+    text: あとは、切手を貼るだけ。……引き出しを開けて、財布の中も見た。切手が、一枚もない。
+    source: authored
+    hints:
+      ja: はがきに切手を貼りたいですが、家に切手がありません。
+      note: 「貼る」＝紙などを、のりなどでつける。「一枚も〜ない」＝一枚もない、ぜんぜんない。
+      en: All that's left is to stick on a stamp. …I open the drawer and look in my purse too. Not a single stamp.
+    teach: { words: [切手, 貼る] }
+    next: close
+
+  close:
+    type: line
+    text: 明日、仕事の帰りに、郵便局に寄ろう。はがきは、八十五円だったはずだ。絵はがきを、かばんのポケットに入れた。金魚が、涼しそうに泳いでいる。
+    source: authored
+    hints:
+      ja: 明日、仕事のあとで、郵便局で切手を買います。はがきは八十五円です。はがきを、かばんに入れました。
+      note: 「寄る」＝行く途中で、ほかの所にちょっと行く。「〜はずだ」＝たぶんそうだと思う（理由がある）。
+      en: Tomorrow I'll drop by the post office on my way home from work. A postcard should be eighty-five yen. I slip the card into my bag's pocket. The goldfish swim on it, looking cool.
+    teach: { words: [郵便局, 寄る] }
+    next: done
+
+  done:
+    type: end
