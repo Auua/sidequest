@@ -1,0 +1,283 @@
+# Day 238, 夜 at home (Sunday 25 July 2027; all profiles; story ruling 8; C). Hot (ruling 1). At 九時, as the player is
+#   thinking of her bath, a video call from 健太さん's phone. 健太さん: sorry to call so late — 陽太 wanted to talk tonight.
+#   陽太くん's 一学期 ended on Tue 20 July (canon 229); his summer holidays have begun and everyone does a 自由研究 (he
+#   chooses the theme himself). He has narrowed it to two: the creatures in the 田んぼ or the river's water (the river
+#   and the 田んぼ by the 実家, canon 98/155; 父's 田んぼ, canon 231). The player's pick sets flag `yota_research`
+#   (tanbo | kawa). Suggesting a ready-made kit (done in a day) is the slip (he wants to find out himself). 陽太: たぶん
+#   frogs and メダカ | the water differs by place; 健太さん: either way おじさん (the player's 父) will show him round and
+#   will きっと throw himself into it. 陽太 invites the player to observe with him at お盆 (she arrives 13 Aug): bring
+#   長靴. 健太さん sends him to bed at 九時半. The player writes 「長靴」 by 13 Aug in her 手帳.
+# Canon before today: 98/155 (the river and the 田んぼ by the 実家), 168/178/187/229 (video calls on 健太さん's phone;
+#   陽太くん calls the player {player}ちゃん／くん; 健太さん says おじさん for 父), 229 (his 一学期 ends Tue 20 July; he asked
+#   whether the player comes at お盆: yes, the 13th), 231 (父 and his 田んぼ, the player's 手帳 for 13 Aug).
+# Flow: open → kenta_sorry (te-sumimasen target) → c_late (both fine) → yota_hi (male variant) → yota_kenkyu
+#   (n-wo-shimasu target) → yota_two → c_pick (choice; flag yota_research; etiquette: a ready-made kit → slip_reply →
+#   c_pick_again) → yota_tanbo | yota_kawa (kitto-tabun: たぶん; n-wo-shimasu targets) → kenta_kitto (kitto-tabun
+#   target: きっと) → yota_obon (n-wo-shimasu target; male variant) → c_obon (both fine) → kenta_bed → yota_bye → close
+#   → done.
+# Grammar (bring-back targets, nodes every profile sees): g-te-sumimasen on kenta_sorry (遅くに電話して、ごめんな; no
+#   variants); g-n-wo-shimasu on yota_kenkyu (夏休みに、みんな自由研究をするんだ; no variants) and yota_obon (一緒に、
+#   観察をしようよ; base and male variant both teach it), plus yota_tanbo / yota_kawa (〜の観察をする／〜の研究をする);
+#   g-kitto-tabun on kenta_kitto (おじさん、きっと張り切るぞ; no variants), plus たぶん on yota_tanbo / yota_kawa. New vs
+#   day66 (豆まき), day25/186, day28: a cousin's son's summer project.
+# Speech: 陽太くん lively casual ({player}ちゃん, male players {player}くん: variants); 健太さん casual male (俺, 〜だろ, 〜ぞ);
+#   the player casual to family with no first person and no gendered endings, so her options need no variants.
+# Etiquette point (hedged): when a child is excited about doing his own project, offering a shortcut can take the fun out
+#   of it; people usually ask what he wants to find out.
+# Reads: none. Flags set: `yota_research` = tanbo | kawa (for お盆, week 37).
+# validate warnings kept: 九時半, 八月十三日 (merged readings; not taught); 陽太／陽太くん (a name, as day229);
+#   自由研究 (an authored gloss: JMdict lacks the word); せる in c_pick_again (とがらせている: kuromoji splits the causative).
+id: day238-yota-call
+title: 夜・陽太くんの自由研究
+review: unreviewed
+start: open
+readings:
+  陽太: ようた
+  陽太くん: ようたくん
+  健太さん: けんたさん
+  九時: くじ
+  九時半: くじはん
+  自由研究: じゆうけんきゅう
+  生き物: いきもの
+  長靴: ながぐつ
+  八月十三日: はちがつじゅうさんにち
+  お盆: おぼん
+  今日中: きょうじゅう
+  田んぼ: たんぼ
+  一日: いちにち
+  手帳: てちょう
+senses:
+  自由研究: { gloss: "a summer-holiday project chosen by the pupil (independent research)" }
+  張り切る: { id: 1427870, sense: 1 }
+  絞る: { id: 1594520, sense: 7 }      # 二つまでは絞った: "to narrow down"
+  切れる: { id: 1384860, sense: 8 }    # 通話が切れた: "to be cut off; to be disconnected"
+  決まり: { id: 1609660, sense: 2 }    # 決まりだな: "settlement; agreement"
+nodes:
+  open:
+    type: line
+    text: 日曜日の夜九時。そろそろお風呂に入ろうと思った時、健太さんのスマホから、ビデオ通話が来た。
+    source: authored
+    hints:
+      ja: 日曜日の夜九時です。健太さんの電話から、ビデオ通話が来ました。
+      note: 「そろそろ」＝もうすぐ、その時間だ。「ビデオ通話」＝顔を見ながら話す電話。
+      en: Sunday, nine at night. Just as I'm thinking it's time for a bath, a video call comes in from Kenta-san's phone.
+    teach: { words: [そろそろ] }
+    next: kenta_sorry
+
+  kenta_sorry:
+    type: line
+    speaker: kenta
+    text: 遅くに電話して、ごめんな。陽太が、どうしても今日中に話したいって言うからさ。
+    source: authored
+    hints:
+      ja: 健太さんは、遅い時間に電話したことを、謝っています。陽太くんが、今日のうちに話したいそうです。
+      note: 「〜て＋ごめん／すみません」＝何について謝るかを、「て」の形で前に言う。家族や友だちには「ごめん」。「今日中」＝今日が終わる前に。
+      en: Sorry for calling so late. Yota was set on talking to you tonight.
+    teach: { words: [今日中], grammar: [g-te-sumimasen] }
+    next: c_late
+
+  # Both fine (not tracked).
+  c_late:
+    type: choice
+    text: 健太さんの後ろで、陽太くんがそわそわしている。
+    source: authored
+    hints:
+      ja: 健太さんに、返事をしましょう。どちらでも大丈夫です。
+      note: 「そわそわ」＝落ち着かない様子。
+      en: Behind Kenta-san, Yota-kun is fidgeting.
+    options:
+      - { text: 大丈夫。まだ起きてたよ。, en: "No problem. I was still up.", next: yota_hi }
+      - { text: 全然いいよ。どうしたの？, en: "Not at all. What's up?", next: yota_hi }
+
+  yota_hi:
+    type: line
+    speaker: yota
+    text: '{player}ちゃん、こんばんは！ あのね、相談があるんだ。'
+    variants:
+      - when: { player: male }
+        text: '{player}くん、こんばんは！ あのね、相談があるんだ。'
+        hints:
+          ja: 陽太くんは、あなたに相談したいことがあります。
+          note: 「相談」＝どうしたらいいか、ほかの人の考えを聞くこと。
+          en: Hi! Listen, I want to ask your advice.
+        teach: { words: [相談] }
+    source: authored
+    hints:
+      ja: 陽太くんは、あなたに相談したいことがあります。
+      note: 「相談」＝どうしたらいいか、ほかの人の考えを聞くこと。
+      en: Hi! Listen, I want to ask your advice.
+    teach: { words: [相談] }
+    next: yota_kenkyu
+
+  yota_kenkyu:
+    type: line
+    speaker: yota
+    text: 夏休みに、みんな自由研究をするんだ。テーマは、自分で決めるんだって。
+    source: authored
+    hints:
+      ja: 夏休みに、学校のみんなが自由研究をします。何を調べるかは、自分で決めます。
+      note: 「（名詞）をする」＝名詞のあとに「をする」をつけて、その行動をする（自由研究をする、観察をする）。「自由研究」＝夏休みに、自分で決めたことを調べる宿題。
+      en: Over the summer holidays everyone does an independent project. We choose the topic ourselves.
+    teach: { words: [自由研究, テーマ], grammar: [g-n-wo-shimasu] }
+    next: yota_two
+
+  yota_two:
+    type: line
+    speaker: yota
+    text: 二つまでは、絞ったんだ。田んぼの生き物か、川の水。……どっちがいいと思う？
+    source: authored
+    hints:
+      ja: 陽太くんは、田んぼの生き物か、川の水か、どちらを調べるか迷っています。
+      note: 「しぼる」＝ここでは、たくさんの中から、数を少なくする。「生き物」＝動物や虫など、生きているもの。
+      en: I've got it down to two. The creatures in the rice paddies, or the river water. …Which do you think?
+    teach: { words: [絞る, 生き物] }
+    next: c_pick
+
+  # Options 1 and 2 fine (flag yota_research); option 3 (a ready-made kit) is the slip → slip_reply → c_pick_again.
+  c_pick:
+    type: choice
+    text: 陽太くんは、画面に顔を近づけて、答えを待っている。
+    source: authored
+    hints:
+      ja: 陽太くんに、考えを言いましょう。
+      note: 「近づける」＝近くへ持っていく。
+      en: Yota-kun leans right up to the screen, waiting for my answer.
+    options:
+      - { text: 田んぼの生き物、おもしろそう！, en: "The paddy creatures sound fun!", next: yota_tanbo, effects: { flags: { yota_research: tanbo } } }
+      - { text: 川の水を調べるの、いいね。, en: "Testing the river water sounds good.", next: yota_kawa, effects: { flags: { yota_research: kawa } } }
+      - text: 自由研究なら、キットを買えば、一日で終わるよ。
+        en: For a summer project, you can buy a kit and be done in a day.
+        next: slip_reply
+        etiquette:
+          ja: 子どもが自分の研究を楽しみにしている時に、すぐ終わる方法をすすめると、楽しい気持ちがしぼんでしまうことがあります。何を調べたいのか、まず聞いてあげる人が多いです。
+          en: When a child is excited about doing his own project, suggesting a quick way to get it over with can take the fun out of it. Most people ask first what he wants to find out.
+
+  slip_reply:
+    type: line
+    speaker: yota
+    text: えー……。それじゃ、つまんないよ。自分で調べたいの。
+    source: authored
+    hints:
+      ja: 陽太くんは、キットでは楽しくない、自分で調べたい、と言っています。
+      note: 「つまんない」＝「つまらない」のくだけた言い方。
+      en: Aww… That's no fun. I want to find things out myself.
+    teach: { words: [調べる] }
+    next: c_pick_again
+
+  c_pick_again:
+    type: choice
+    text: 陽太くんは、口をとがらせている。
+    source: authored
+    hints:
+      ja: 言い直しましょう。陽太くんの二つのテーマから、選びます。
+      note: 「口をとがらす」＝不満な時に、口を前に出す。
+      en: Yota-kun is pouting.
+    options:
+      - { text: ごめんごめん。田んぼの生き物、おもしろそう！, en: "Sorry, sorry. The paddy creatures sound fun!", next: yota_tanbo, effects: { flags: { yota_research: tanbo } } }
+      - { text: ごめん。川の水を調べるの、いいと思う。, en: "Sorry. I think testing the river water is a good idea.", next: yota_kawa, effects: { flags: { yota_research: kawa } } }
+
+  yota_tanbo:
+    type: line
+    speaker: yota
+    text: だよね！ たぶん、カエルとか、メダカとか、いっぱいいる。じゃあ、田んぼの生き物の観察をする！
+    source: authored
+    hints:
+      ja: 陽太くんは、田んぼには、カエルやメダカが、たくさんいるだろうと思っています。田んぼの生き物を観察します。
+      note: 「たぶん」＝半分より多く、そうだと思う時。「観察をする」＝よく見て、調べる。
+      en: Right?! There's probably loads of frogs and killifish and stuff. OK, I'll do a study of the paddy creatures!
+    teach: { words: [観察], grammar: [g-kitto-tabun, g-n-wo-shimasu] }
+    next: kenta_kitto
+
+  yota_kawa:
+    type: line
+    speaker: yota
+    text: でしょ！ 川の水って、たぶん、場所によって違うと思うんだ。じゃあ、川の水の研究をする！
+    source: authored
+    hints:
+      ja: 陽太くんは、川の水は、場所によって違うだろうと思っています。川の水を研究します。
+      note: 「たぶん」＝半分より多く、そうだと思う時。「〜によって」＝〜が変わると、それに合わせて。「研究をする」＝くわしく調べる。
+      en: Right?! I bet river water's different depending on where you take it. OK, I'll do a project on the river water!
+    teach: { words: [研究], grammar: [g-kitto-tabun, g-n-wo-shimasu] }
+    next: kenta_kitto
+
+  kenta_kitto:
+    type: line
+    speaker: kenta
+    text: どっちにしても、おじさんに案内してもらうんだろ。おじさん、きっと張り切るぞ。田んぼと川の話になると、止まらないからな。
+    source: authored
+    hints:
+      ja: 健太さんは、陽太くんがおじさん（あなたのお父さん）に案内してもらえば、おじさんはとても喜んで、がんばるだろう、と言っています。
+      note: 「きっと」＝ほとんどそうだと思う時。「張り切る」＝やる気でいっぱいになる。「おじさん」＝ここでは、あなたのお父さん。
+      en: Either way, you'll be getting Uncle to show you round, right? He's bound to throw himself into it. Get him on paddies and rivers and he won't stop.
+    teach: { words: [案内, 張り切る], grammar: [g-kitto-tabun] }
+    next: yota_obon
+
+  yota_obon:
+    type: line
+    speaker: yota
+    text: ねえ、お盆に、{player}ちゃんも一緒に、観察をしようよ！ 長靴、持ってきてね。
+    variants:
+      - when: { player: male }
+        text: ねえ、お盆に、{player}くんも一緒に、観察をしようよ！ 長靴、持ってきてね。
+        hints:
+          ja: 陽太くんは、お盆に、あなたと一緒に観察をしたい、と言っています。長靴が要ります。
+          note: 「（名詞）をしよう」＝一緒にその行動をしようと、さそう形。「長靴」＝雨や水の中で、はく、長いくつ。
+          en: Hey, come and do the observing with me at Obon! Bring wellies.
+        teach: { words: [長靴], grammar: [g-n-wo-shimasu] }
+    source: authored
+    hints:
+      ja: 陽太くんは、お盆に、あなたと一緒に観察をしたい、と言っています。長靴が要ります。
+      note: 「（名詞）をしよう」＝一緒にその行動をしようと、さそう形。「長靴」＝雨や水の中で、はく、長いくつ。
+      en: Hey, come and do the observing with me at Obon! Bring wellies.
+    teach: { words: [長靴], grammar: [g-n-wo-shimasu] }
+    next: c_obon
+
+  # Both fine (not tracked).
+  c_obon:
+    type: choice
+    text: お盆まで、あと三週間。
+    source: authored
+    hints:
+      ja: 陽太くんに、返事をしましょう。どちらでも大丈夫です。
+      note: 「あと〜」＝その時まで、残り〜。
+      en: Three weeks to go until Obon.
+    options:
+      - { text: うん、一緒にしよう。楽しみにしてるね。, en: "Yeah, let's do it together. I'm looking forward to it.", next: kenta_bed }
+      - { text: 長靴、探しておくね。, en: "I'll dig out some wellies.", next: kenta_bed }
+
+  kenta_bed:
+    type: line
+    speaker: kenta
+    text: よし、決まりだな。もう九時半だぞ。歯をみがいて、寝ろ。
+    source: authored
+    hints:
+      ja: 健太さんは、もう九時半なので、歯をみがいて寝なさい、と陽太くんに言っています。
+      note: 「決まり」＝決まったこと。「みがく」＝こすって、きれいにする。
+      en: Right, that's settled. It's half nine already. Brush your teeth and get to bed.
+    teach: { words: [決まり] }
+    next: yota_bye
+
+  yota_bye:
+    type: line
+    speaker: yota
+    text: はーい。おやすみなさい！ お盆、楽しみ！
+    source: authored
+    hints:
+      ja: 陽太くんは、おやすみなさいと言って、お盆を楽しみにしています。
+      note: 「はーい」＝子どもが、のばして言う「はい」。
+      en: Oka-ay. Night night! Can't wait for Obon!
+    next: close
+
+  close:
+    type: line
+    text: 通話が切れた。手帳を開いて、八月十三日の欄の横に、小さく「長靴」と書いた。
+    source: authored
+    hints:
+      ja: ビデオ通話が終わりました。手帳の八月十三日のところに、「長靴」と書きました。
+      note: 「切れる」＝ここでは、電話の通話が終わる。「欄」＝字を書く所。
+      en: The call ends. I open my planner and, next to the box for 13 August, write "wellies" in small letters.
+    teach: { words: [切れる] }
+    next: done
+
+  done:
+    type: end
