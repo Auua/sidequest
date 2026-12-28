@@ -1,0 +1,340 @@
+# Day 233, 夕方 a little after 六時 at 駅前の郵便局 (Tuesday 20 July 2027; station slot `away: post-office`; all
+#   profiles; story ruling 3; C T). The player posts yesterday's 暑中見舞い to おばあちゃん (day232-shochu-mimai: a 金魚
+#   picture postcard, no stamp). The poster by the door (canon 200, news 200): from 1 October (金) はがき 八十五円 →
+#   九十五円, 定形の手紙 百十円 → 百二十円. Going straight to a free window without a number ticket is the slip (the 局員:
+#   take a ticket and wait, please). While she waits, an older woman (walk-on 年配の女性, unnamed; writing her own
+#   暑中見舞い to her grandchild) has left her glasses at home: she asks the player to read the poster (〜てくださいませんか):
+#   typed, the price now — 八十五円 (九十五円 is from October). She asks whether the player knew it goes up (知っていました？);
+#   the player knew (from the poster in June | the news in June; not tracked). She asks the player to check the 郵便番号 she
+#   copied from her small address book (〜てくださいませんか). At window 三 the player buys one 八十五円 stamp: plain | the
+#   summer design with 朝顔 (not tracked); she sticks it on at the counter and the 局員 takes the card; it should reach the
+#   実家 on Thursday or Friday. On the way out she wonders whether おばあちゃん knows postage goes up.
+# Canon before today: 9 (the 郵便局 by the station; windows till 七時; number tickets), 101/200 (the 記載台, the 局員's
+#   接客敬語), 155 (おばあちゃん's 朝顔 浴衣), 200 (the poster and news: 1 October), 232 (the card, no stamp).
+# Flow: arrive → poster (document) → c_window (choice; etiquette: straight to a free window → slip_clerk →
+#   c_window_again) → n_ticket → woman_ask (てくださいませんか: target) → q_price (typed: 八十五円) → woman_know
+#   (知っていました: target) → c_know (知っています, both fine) → woman_mago → woman_number (てくださいませんか: target)
+#   → n_number → n_called → c_ask (both fine) → clerk_stamp → c_design (both fine) → clerk_ok → clerk_deliver → close
+#   (知っている: target) → done.
+# Grammar (bring-back targets, every profile; no variants in this quest):
+#   g-te-kudasaimasen-ka: woman_ask (あのポスターを、読んでくださいませんか), woman_number (合っているか、見てください
+#     ませんか). New vs day61 (keeping 恵方巻 till evening) and day154 (a photo at a match): a stranger without her glasses.
+#   g-shitte-iru: woman_know (十月から高くなるって、知っていました？), close (おばあちゃんは、知っているだろうか). New vs
+#     day32 and day190: news about postage, between strangers.
+# Speech: the 局員 接客敬語; the woman polite and a little chatty (〜ね, 〜の); the player polite to both.
+# Etiquette point (hedged): at a post office with number tickets, take a ticket and wait to be called, even if a window
+#   looks free.
+# Typed: q_price (accept 八十五円 forms, with 今は／はがきは and 十月から九十五円 additions; 九十五円 alone is a miss).
+# Reads: none. Flags set: none.
+id: day233-post
+title: 夕方・暑中見舞いを出す
+review: unreviewed
+start: arrive
+readings:
+  火曜日: かようび
+  木曜日: もくようび
+  金曜日: きんようび
+  六時: ろくじ
+  十月一日: じゅうがつついたち
+  十月: じゅうがつ
+  八十五円: はちじゅうごえん
+  九十五円: きゅうじゅうごえん
+  百十円: ひゃくじゅうえん
+  百二十円: ひゃくにじゅうえん
+  二十一番: にじゅういちばん
+  三番: さんばん
+  一枚: いちまい
+  六月: ろくがつ
+  番号札: ばんごうふだ
+  郵便料金: ゆうびんりょうきん
+  郵便番号: ゆうびんばんごう
+  定形: ていけい
+  局員: きょくいん
+  記載台: きさいだい
+  暑中見舞い: しょちゅうみまい
+  絵はがき: えはがき
+  金魚: きんぎょ
+  絵柄: えがら
+  朝顔: あさがお
+  実家: じっか
+  住所録: じゅうしょろく
+  孫: まご
+  眼鏡: めがね
+  一人: ひとり
+senses:
+  暑中見舞い: { gloss: "summer greeting card (sent in the hottest weeks of summer)" }
+  記載台: { gloss: "writing counter (where you fill in forms at a post office or bank)" }
+  番号札: { gloss: "number ticket (for waiting your turn)" }
+  定形: { gloss: "standard size (of a letter, for postage)" }
+  郵便料金: { gloss: "postage, postal charges" }
+  住所録: { gloss: "address book" }
+  合う: { id: 1284430, sense: 2 }        # 合っているか: "to fit, to match"
+  預かる: { id: 1544970, sense: 1 }      # お預かりいたします: "to take care of, to keep"
+  変わる: { id: 1510790, sense: 1 }
+  寄る: { id: 1219680, sense: 3 }        # 郵便局に寄った: "to stop by"
+  端: { id: 1581610, sense: 1 }          # いちばん端の窓口: "end"
+  年配: { id: 1469090, sense: 2 }        # 年配の女の人: "elderly"
+  助かる: { id: 1344380, sense: 3 }      # 助かったわ: "to be helped"
+  高い: { id: 1283190, sense: 2 }        # 十月から高くなる: "expensive"
+nodes:
+  arrive:
+    type: line
+    text: 火曜日、六時すぎ。仕事の帰りに、駅前の郵便局に寄った。かばんのポケットには、昨日書いた金魚の絵はがき。入り口に、大きいポスターが貼ってある。
+    source: authored
+    hints:
+      ja: 仕事のあと、郵便局に来ました。昨日書いた、おばあちゃんへのはがきを出します。入り口に、ポスターがあります。
+      note: 「寄る」＝行く途中で、ほかの所にちょっと行く。「絵はがき」＝絵や写真がついている、はがき。
+      en: Tuesday, just after six. On the way home from work I drop in at the post office by the station. In my bag's pocket, the goldfish postcard I wrote yesterday. A big poster is up by the entrance.
+    teach: { words: [絵はがき, 寄る] }
+    next: poster
+
+  poster:
+    type: line
+    style: document
+    text: 【郵便料金が変わります】十月一日（金）から　はがき　八十五円　→　九十五円　／　手紙（定形）　百十円　→　百二十円
+    source: authored
+    hints:
+      ja: 十月一日から、はがきは八十五円から九十五円に、手紙は百十円から百二十円に変わります。
+      note: 「郵便料金」＝手紙やはがきを送る時に、払うお金。「定形」＝決まった大きさ。「→」＝〜から〜に変わる。
+      en: "[Postage rates are changing] From Fri 1 October — postcards ¥85 → ¥95 / letters (standard size) ¥110 → ¥120"
+    teach: { words: [郵便料金, 変わる] }
+    next: c_window
+
+  # Options 1 and 2 fine (not tracked); option 3 (straight to the free window) is the slip → slip_clerk → c_window_again.
+  c_window:
+    type: choice
+    text: 中は、思ったより混んでいた。ソファーで、何人かが待っている。でも、いちばん端の窓口が、一つ空いている。
+    source: authored
+    hints:
+      ja: 郵便局は混んでいます。待っている人がいます。窓口が一つ空いています。どうしますか。
+      note: 「端」＝いちばん外の所。「空く」＝ここでは、だれもいない。
+      en: Inside, it's busier than I expected. A few people are waiting on the sofas. But the window at the very end is free.
+    teach: { words: [端] }
+    options:
+      - text: 入り口の機械で、番号札を取る。
+        en: Take a number ticket from the machine by the entrance.
+        next: n_ticket
+      - text: 番号札を取って、ソファーの端に座る。
+        en: Take a number ticket and sit at the end of a sofa.
+        next: n_ticket
+      - text: 切手を買うだけだから、空いている窓口に、そのまま行く。
+        en: "I'm only buying a stamp, so go straight to the free window."
+        next: slip_clerk
+        etiquette:
+          ja: 番号札がある郵便局や銀行では、窓口が空いているように見えても、番号札を取って、呼ばれるのを待つのがふつうです。先に待っている人がいるからです。
+          en: At a post office or bank with number tickets, people usually take a ticket and wait to be called, even if a window looks free — others are already waiting their turn.
+
+  slip_clerk:
+    type: line
+    speaker: 局員
+    text: 恐れ入りますが、入り口の機械で番号札をお取りになって、お待ちいただけますか。順番にお呼びいたします。
+    source: authored
+    hints:
+      ja: 局員さんは、番号札を取って待ってください、とていねいに言っています。順番に呼びます。
+      note: 「恐れ入りますが」＝すみませんが（とてもていねい）。「順番」＝決まった、前と後ろの順。
+      en: I'm sorry, but could you take a number ticket from the machine by the entrance and wait? We'll call everyone in turn.
+    teach: { words: [恐れ入る, 順番] }
+    next: c_window_again
+
+  c_window_again:
+    type: choice
+    text: ソファーの人たちが、ちらっとこちらを見た。顔が熱くなった。
+    source: authored
+    hints:
+      ja: 番号札を取って、待ちましょう。
+      note: 「ちらっと」＝少しだけ、すぐに。「顔が熱くなる」＝はずかしい気持ち。
+      en: The people on the sofas glance my way. My face goes hot.
+    options:
+      - text: 「すみません」と頭を下げて、番号札を取りに戻る。
+        en: "Say \"Sorry\" with a little bow, and go back for a ticket."
+        next: n_ticket
+      - text: 入り口に戻って、番号札を取る。
+        en: Go back to the entrance and take a ticket.
+        next: n_ticket
+
+  n_ticket:
+    type: line
+    text: 番号札は、二十一番。ソファーに座ると、すぐ横の記載台で、年配の女の人が、はがきを書いていた。目を細めて、ポスターのほうを見ている。
+    source: authored
+    hints:
+      ja: 番号は二十一番です。すぐ横で、年をとった女の人が、はがきを書いています。ポスターが、よく見えないようです。
+      note: 「年配」＝年をとっている。「目を細める」＝よく見ようとして、目を少し閉じる。「記載台」＝郵便局で、字を書くための台。
+      en: My ticket is number twenty-one. As I sit down, I notice an older woman writing a postcard at the counter right beside me. She's squinting over at the poster.
+    teach: { words: [番号札, 年配, 細める] }
+    next: woman_ask
+
+  woman_ask:
+    type: line
+    speaker: 年配の女性
+    text: すみません。眼鏡を、家に忘れてきてしまって……。はがきが、今いくらか、あのポスターを、読んでくださいませんか。
+    source: authored
+    hints:
+      ja: 女の人は、眼鏡がないので、ポスターが読めません。はがきの値段を、ていねいに聞いています。
+      note: 「〜てくださいませんか」＝知らない人などに、ていねいにお願いする形。「眼鏡」＝目をよく見せるために、かけるもの。
+      en: Excuse me. I've gone and left my glasses at home… Would you kindly read me that poster — how much is a postcard now?
+    teach: { words: [眼鏡], grammar: [g-te-kudasaimasen-ka] }
+    next: q_price
+
+  q_price:
+    type: input
+    text: ポスターを見た。九十五円になるのは、十月からだ。今の値段を、教えてあげよう。
+    source: authored
+    hints:
+      ja: 今は、はがきはいくらですか。九十五円は、十月からの値段です。
+      note: 「〜円です」と答える。ポスターの左の数字が、今の値段。
+      en: I look at the poster. It only becomes ninety-five yen in October. Tell her today's price.
+    accept:
+      - prefix: ['', 今は, はがきは, 今ははがきは, はがきは今, 今はがきは, 九月までは, 今のところは]
+        core: [八十五円です, 八十五円, 八十五円ですね, 八十五円と書いてあります, 八十五円って書いてあります, 八十五円だそうです]
+      - prefix: [今は八十五円で、, 八十五円で、, 今は八十五円ですが、, 八十五円です。, 今は八十五円です。, はがきは八十五円で、]
+        core: [十月から九十五円です, 十月からは九十五円です, 十月から九十五円になります, 十月からは九十五円になります, 十月から九十五円になるそうです]
+    next: woman_know
+
+  woman_know:
+    type: line
+    speaker: 年配の女性
+    text: 八十五円ね。ありがとう、助かったわ。……十月から高くなるって、知っていました？ 私、さっきまで、全然知らなかったのよ。
+    source: authored
+    hints:
+      ja: 女の人は、お礼を言いました。十月から値段が上がることを、あなたが知っていたか、聞いています。
+      note: 「知っていましたか」＝そのことを、前から知っていたかどうか聞く。「知らなかった」＝「知っていなかった」ではなく、「知らなかった」と言う。
+      en: Eighty-five yen, then. Thank you, that's a great help. …Did you know it's going up from October? I hadn't the faintest idea until just now.
+    teach: { words: [助かる, 高い], grammar: [g-shitte-iru] }
+    next: c_know
+
+  # Both fine (not tracked): the poster or the news, both in June (canon 200).
+  c_know:
+    type: choice
+    text: 女の人は、ペンを止めて、こちらを見た。
+    source: authored
+    hints:
+      ja: 値段が上がることを、知っていたと答えましょう。どちらでもいいです。
+      note: 「知っています」＝前から、そのことが頭にある。
+      en: The woman stops writing and looks at me.
+    options:
+      - { text: はい、知っています。六月に、ここのポスターで見ました。, en: "Yes, I knew. I saw the poster here in June.", next: woman_mago }
+      - { text: はい、知っています。六月に、ニュースで見ました。, en: "Yes, I knew. I saw it on the news in June.", next: woman_mago }
+
+  woman_mago:
+    type: line
+    speaker: 年配の女性
+    text: そう。若い人は、よく知っているわね。……私はね、毎年、孫に暑中見舞いを出すの。高くなる前に、今年もちゃんと出しておかなくちゃ（笑）
+    source: authored
+    hints:
+      ja: 女の人は、毎年、孫に夏のあいさつのはがきを出しています。値段が上がる前に出したいと、笑っています。
+      note: 「孫」＝子どもの子ども。「暑中見舞い」＝夏の、あいさつのはがき。「〜なくちゃ」＝「〜なくては（いけない）」の話し言葉。
+      en: I see. Young people know these things. …You know, every year I send my grandchild a summer greeting card. I'd better get this year's off before it goes up, ha.
+    teach: { words: [孫, 暑中見舞い] }
+    next: woman_number
+
+  woman_number:
+    type: line
+    speaker: 年配の女性
+    text: あ、ごめんなさい、もう一つだけ。この郵便番号、小さい住所録から写したんだけど……。合っているか、見てくださいませんか。
+    source: authored
+    hints:
+      ja: 女の人は、住所録の郵便番号を、はがきに書きました。正しいかどうか、見てほしいと、ていねいに頼んでいます。
+      note: 「郵便番号」＝住所の場所を表す、七つの数字。「写す」＝ほかのものを見て、同じように書く。「合っている」＝まちがっていない。
+      en: Oh, sorry — just one more thing. I copied this postcode from my little address book… Would you kindly check it's right?
+    teach: { words: [郵便番号, 住所録, 写す, 合う], grammar: [g-te-kudasaimasen-ka] }
+    next: n_number
+
+  n_number:
+    type: line
+    text: 住所録と、はがきの七つの数字を、一つずつ読み上げて比べた。全部、合っている。女の人は、「ああ、よかった」と、胸に手を当てた。
+    source: authored
+    hints:
+      ja: 二つの数字を、一つずつ声に出して、比べました。全部、正しいです。女の人は、安心しました。
+      note: 「読み上げる」＝声に出して読む。「比べる」＝二つのものの、同じ所や違う所を見る。「胸に手を当てる」＝ほっとした時などの動作。
+      en: "I read the seven digits aloud one by one, from the address book and from the postcard, and compare them. All correct. The woman puts a hand to her chest: \"Oh, thank goodness.\""
+    teach: { words: [読み上げる, 比べる] }
+    next: n_called
+
+  n_called:
+    type: line
+    speaker: 局員
+    text: 番号札、二十一番のお客様、三番の窓口へどうぞ。
+    source: authored
+    hints:
+      ja: 二十一番が呼ばれました。三番の窓口に行きます。
+      note: 「窓口」＝お客さんと話す、カウンターの所。「〜へどうぞ」＝そこへ行ってください（ていねい）。
+      en: Ticket number twenty-one, window three, please.
+    teach: { words: [窓口] }
+    next: c_ask
+
+  # Both fine (not tracked).
+  c_ask:
+    type: choice
+    text: 女の人に軽く頭を下げて、三番の窓口に行った。
+    source: authored
+    hints:
+      ja: 窓口で、切手を一枚買いましょう。どちらでもいいです。
+      note: 「頭を下げる」＝ここでは、軽くおじぎをする。
+      en: I give the woman a small bow and go to window three.
+    options:
+      - { text: このはがきに貼る切手を、一枚ください。, en: "One stamp for this postcard, please.", next: clerk_stamp }
+      - { text: はがき用の切手を、一枚お願いします。, en: "One postcard stamp, please.", next: clerk_stamp }
+
+  clerk_stamp:
+    type: line
+    speaker: 局員
+    text: 八十五円切手、一枚ですね。普通のものと、こちらの夏の絵柄のものがございますが、どちらになさいますか。
+    source: authored
+    hints:
+      ja: 局員さんは、八十五円の切手が二つあると言っています。普通のものと、夏の絵の切手です。
+      note: 「絵柄」＝絵の、もよう。「〜になさいますか」＝「〜にしますか」の、ていねいな言い方。
+      en: One eighty-five-yen stamp, then. We have the ordinary one and this summer design — which would you like?
+    teach: { words: [絵柄, 普通] }
+    next: c_design
+
+  # Both fine (not tracked).
+  c_design:
+    type: choice
+    text: 夏の絵柄は、青い朝顔だった。おばあちゃんの浴衣と、同じ花だ。
+    source: authored
+    hints:
+      ja: どちらの切手にするか、決めましょう。どちらでもいいです。
+      note: 「朝顔」＝夏の朝に咲く、ラッパのような形の花。
+      en: The summer design is a blue morning glory. The same flower as on Grandma's yukata.
+    teach: { words: [朝顔] }
+    options:
+      - { text: 朝顔のほうを、お願いします。, en: "The morning glory one, please.", next: clerk_ok }
+      - { text: 普通のもので、大丈夫です。, en: "The ordinary one is fine.", next: clerk_ok }
+
+  clerk_ok:
+    type: line
+    speaker: 局員
+    text: 八十五円でございます。……こちらで貼っていただければ、そのままお預かりいたしますよ。
+    source: authored
+    hints:
+      ja: 切手は八十五円です。窓口で切手を貼れば、局員さんが、はがきを受け取ってくれます。
+      note: 「お預かりいたします」＝受け取って、あとのことをします（ていねいな言い方）。「〜ていただければ」＝〜てくれたら（ていねい）。
+      en: That's eighty-five yen. …If you stick it on here, I'll take the card from you as it is.
+    teach: { words: [預かる] }
+    next: clerk_deliver
+
+  clerk_deliver:
+    type: line
+    speaker: 局員
+    text: 切手をまっすぐ貼って、はがきを渡した。「確かにお預かりいたしました。ご実家でしたら、木曜日か金曜日には届くと思います。」
+    source: authored
+    hints:
+      ja: はがきを局員さんに渡しました。実家には、木曜日か金曜日に届きそうです。
+      note: 「確かに」＝まちがいなく。「届く」＝送ったものが、相手の所に着く。「実家」＝親が住んでいる、自分の家族の家。
+      en: "I stick the stamp on straight and hand over the card. \"I've got it safely. To your family home, it should arrive by Thursday or Friday.\""
+    teach: { words: [届く, 実家] }
+    next: close
+
+  close:
+    type: line
+    text: 外に出ると、まだ明るくて、むっと暑い。おばあちゃんは、十月から、はがきが高くなるのを知っているだろうか。……お盆に会ったら、教えてあげよう。
+    source: authored
+    hints:
+      ja: 外は、まだ明るくて暑いです。おばあちゃんが、はがきの値段が上がることを知っているか、考えています。
+      note: 「知っているだろうか」＝知っているかなあ、と考える。「むっと」＝暑くて、息が苦しいような感じ。
+      en: Outside it's still light, and close and hot. Does Grandma know postcards go up in October? …I'll tell her when I see her at Obon.
+    teach: { words: [明るい], grammar: [g-shitte-iru] }
+    next: done
+
+  done:
+    type: end
