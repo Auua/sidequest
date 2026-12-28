@@ -19,3 +19,7 @@ No Gemini in Build 35: the controller does the language review and records it wi
 - Pins: 見積書 1259800, 御中 1270530, 下記 1184690, 保守 1513750/1, 不明 1495060/1, 問い合わせ 1598590, 添付 1440880, 検討 1258000, 先方 1388600/1, 送付 1402840, 線 1391780/1, ふだん 1497180/2 (usually; JMdict's first ふだん is 不断); glosses 御見積書, お見積もり, 税別, 共有フォルダ, ひな形. Readings: 一行 いちぎょう, 二十七日 にじゅうしちにち, 御見積書 おみつもりしょ, the company names, the amounts and times.
 - validate warnings kept: glossed words (ひな形, 共有フォルダ, 税別), merged names/amounts/dates/times, PDF, お送り (humble お〜いたす, not taught).
 - No typed node, so no answer probe. Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. The 見積書 and the mail keep one written register; sent at 五時半 after 部長's check, three days early. Set `review: ai-checked`.

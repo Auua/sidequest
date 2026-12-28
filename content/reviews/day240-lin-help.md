@@ -19,3 +19,7 @@ No Gemini in Build 35: the controller does the language review and records it wi
 - Pins: 指導 1309950/1, 敬語 1250750, 自信 1317970; glosses 加油, 報連相, 林美玲 as in day233. Readings: 林さん りんさん, 林美玲 りんめいれい, 加油 じゃーよう, 三分 さんぷん, 三日 みっか, 一つ目〜三つ目.
 - validate warnings kept: 報連相 (glossed).
 - No typed node, so no answer probe. Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. 林さん asks only about three phrases and keeps her own words; her slip ちょっと難しいだと思います is left uncorrected. Set `review: ai-checked`.

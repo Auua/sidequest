@@ -17,3 +17,7 @@ No Gemini in Build 35: the controller does the language review and records it wi
 - Pins: まとまる 1611640/3, 言葉 1264540/2, 見積書 1259800 (merged reading みつもりしょ); glosses 熱中症警戒アラート, 税別. Readings: the months, the amounts (二百八十万円, 月三万円 つきさんまんえん, 三万円), 十二月一日 じゅうにがつついたち, the section numbers 一〜四.
 - validate warnings kept: 熱中症警戒アラート, 税別 (glossed), merged amounts and date (not taught), せる in 聞かせて／読ませて (causative, not taught).
 - No typed node (the plan row is C only), so no answer probe. Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. Costs set only by 部長 (二百八十万円, 月三万円, 税別); 十二月 公開（予定） with no date, so nothing is promised. Set `review: ai-checked`.

@@ -17,3 +17,7 @@ No Gemini in Build 35: the controller does the language review and records it wi
 - Pins: ミニトマト 2828739 (merged みにとまと), 実 1320810/1 (fruit), 一晩 1165960/1, ずつ 2006560/1; glosses お世話 (so the card reads おせわ), 当たる (sun or wind on the plant). Readings: 一人 ひとり (一人一つずつ), 管理会社, ３０４, times. I replaced 半分こする (kuromoji splits it as 半分＋こする) with 半分ずつ食べる.
 - validate warnings kept: 六時半／七時半／３０４ (merged), 熱中症警戒アラート (not taught here), お世話 and 当たる (glossed).
 - No typed node (C only), so no answer probe. Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. The pot stays off the corridor (canon 220) and goes by the balcony railing; the morning watering agrees with 藤井さん's note (canon 224). Set `review: ai-checked`.
