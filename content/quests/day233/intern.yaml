@@ -1,0 +1,398 @@
+# Day 233, 朝 at the office (Tuesday 20 July 2027; slot office; all profiles; story ruling 3; C T).
+#   News 233: 小中学校、きょうから夏休み (ruling 1 headline; not mentioned here). Hot. 林さん's first day (controller
+#   ruling: 林 美玲 (りん めいれい), a woman from 台中, 台湾; a third-year 情報 student at a university in the city; intern
+#   Tue 20 – Fri 30 July; the player is her mentor (指導係, as she was 藤井さん's); she sits next to 藤井さん; polite
+#   Japanese with natural slips, never mocked). Before nine at the lift the player meets her (a visitor card 「林　美玲」);
+#   calling her 「はやしさん」 (the Japanese reading) is the slip: she smiles that it happens a lot in Japan; asking how to
+#   read it is the right way. 十時 朝会: 部長 introduces her; her self-introduction has one natural slip (初めてので).
+#   At her desk 藤井さん knows 台中 as the town where bubble tea was born (知っていますか → よく知っていますね). 林さん asks
+#   what a "stand-up meeting" is in Japanese: typed 朝会 (branch: 朝礼／ミーティング → she notes both). The tour: she asks
+#   how to use the printer (〜てくださいませんか). 報連相: she doesn't know it (いいえ、知りません。……野菜の、ほうれん草
+#   ですか？); 藤井さん thought so too at first; she asks the player to say it again slowly (〜てくださいませんか).
+#   藤井さん asks what 「がんばって」 is in Chinese: 「加油」. In the afternoon the player types the 提案書 draft into the
+#   template (ruling 1, Phase 3).
+# Canon before today: 37 (指導係), 123 (藤井さん's 入社式; the player and 鈴木さん her 指導係), 212 (藤井さん's 本配属),
+#   225 (藤井さん's October exam; not mentioned), 231 (the draft).
+# Flow: open → c_greet (choice; etiquette: 「はやしさん」 → slip_name → c_greet_again) → lin_name → n_mentor →
+#   asakai_buchou → lin_intro → n_desk → fujii_hello (知っています: target) → lin_know (知っています: target) → lin_q
+#   (語で何ですか: target) → q_word (typed: 朝会; branch b_chourei) → lin_memo → n_tour → lin_printer (てくださいませんか:
+#   target) → c_hourensou (both fine) → lin_hourensou (知りません: target) → n_explain → lin_slow (てくださいませんか:
+#   target) → n_slow → fujii_kayou (語で何ですか: target) → lin_kayou → close → done. b_chourei rejoins at lin_memo.
+# Grammar (bring-back targets, every profile; no variants in this quest):
+#   g-wa-go-de-nan: lin_q (英語の「stand-up meeting」は、日本語で何ですか), fujii_kayou (「がんばって」は、中国語で
+#     何ですか). New vs day62 (a tourist and the 改札) and day178 (陽太くん's English words): an intern at work, and
+#     Chinese.
+#   g-shitte-iru: fujii_hello (知っていますか), lin_know (よく知っていますね), lin_hourensou (いいえ、知りません). New vs
+#     day32 (a singer on TV) and day190 (heatstroke): a first day at the office.
+#   g-te-kudasaimasen-ka: lin_printer (使い方を、教えてくださいませんか), lin_slow (もう一度、ゆっくり言ってくださいませ
+#     んか). New vs day61 (a shop) and day154 (a stranger at a match): an intern to her mentor.
+# Speech: 部長 plain and warm; 藤井さん polite; 林さん polite, a little formal, one slip (初めてので); the player polite
+#   to 林さん on her first day, no first person or gendered endings.
+# Etiquette point (hedged): a foreign name may be read differently from the Japanese reading of its kanji; if unsure,
+#   ask how to read it.
+# Typed: q_word (accept 朝会 forms; branch 朝礼／朝のミーティング → b_chourei).
+# Reads: none. Flags set: none.
+id: day233-intern
+title: 朝・インターンの林さん
+review: unreviewed
+start: open
+readings:
+  林さん: りんさん
+  林美玲: りんめいれい
+  林　美玲: りんめいれい
+  はやしさん: はやしさん
+  火曜日: かようび
+  九時: くじ
+  十時: じゅうじ
+  朝会: ちょうかい
+  朝礼: ちょうれい
+  二週間: にしゅうかん
+  三年生: さんねんせい
+  台中: たいちゅう
+  台湾: たいわん
+  情報: じょうほう
+  指導係: しどうがかり
+  中国語: ちゅうごくご
+  加油: じゃーよう
+  報連相: ほうれんそう
+  ほうれん草: ほうれんそう
+  入館証: にゅうかんしょう
+  提案書: ていあんしょ
+  手順書: てじゅんしょ
+  給湯室: きゅうとうしつ
+  下書き: したがき
+  一言: ひとこと
+  一つ: ひとつ
+senses:
+  林美玲: { gloss: "Lin Meiling (the intern's name)" }
+  林さん: { gloss: "Ms Lin (the intern)" }
+  指導係: { gloss: "mentor, person in charge of training (a new colleague)" }
+  入館証: { gloss: "visitor's pass, building pass" }
+  加油: { gloss: "jiāyóu (Chinese: \"go for it!\", \"you can do it!\")" }
+  報連相: { gloss: "reporting, informing and consulting (a workplace motto)" }
+  案内: { id: 1154860, sense: 1 }       # 席に案内した: "showing around"
+  打ち込む: { id: 1581440, sense: 4 }    # テンプレートに打ち込む: "to input (data)"
+  給湯室: 2657750
+nodes:
+  open:
+    type: line
+    text: 火曜日の朝、九時前。エレベーターの前に、大きいリュックの若い女の人が立っていた。首から下げた入館証に、「林　美玲」。今日から二週間の、インターンの学生だ。
+    source: authored
+    hints:
+      ja: エレベーターの前に、女の人がいます。カードに名前が書いてあります。今日から来る、インターンの学生です。
+      note: 「入館証」＝会社などのビルに入るための、カード。「インターン」＝学生が、短い間、会社で働いて仕事を知ること。
+      en: "Tuesday morning, just before nine. A young woman with a big backpack is standing by the lift. The pass round her neck says \"林 美玲\". She's the intern who starts today, for two weeks."
+    teach: { words: [入館証, 二週間] }
+    next: c_greet
+
+  # Options 1 and 2 fine; option 3 (the Japanese reading はやし) is the slip → slip_name → c_greet_again.
+  c_greet:
+    type: choice
+    text: 少し緊張した顔で、こちらを見ている。声をかけよう。
+    source: authored
+    hints:
+      ja: インターンの人に、あいさつしましょう。
+      note: 「声をかける」＝話しかける。
+      en: She's looking my way, a little tense. Time to say hello.
+    options:
+      - text: おはようございます。インターンの方ですか。
+        en: "Good morning. Are you the intern?"
+        next: lin_name
+      - text: おはようございます。お名前は、どうお読みすればいいですか。
+        en: "Good morning. How should I read your name?"
+        next: lin_name
+      - text: おはようございます。はやしさんですね。
+        en: "Good morning. You must be Hayashi-san."
+        next: slip_name
+        etiquette:
+          ja: 外国の人の名前は、漢字が同じでも、日本の読み方と違うことがあります。わからない時は、「どうお読みすればいいですか」と聞くのが、ていねいです。
+          en: A foreign name can be read differently from the Japanese reading of the same kanji. If unsure, asking how to read it is the polite way.
+
+  slip_name:
+    type: line
+    speaker: lin
+    text: あ……「りん」です。台湾の読み方です。日本では、よく「はやしさん」と呼ばれます（笑）
+    source: authored
+    hints:
+      ja: この人の名前は「りん」と読みます。台湾の読み方です。日本では、よく「はやし」と読まれるそうです。
+      note: 「呼ばれる」＝「呼ぶ」の受け身。ほかの人に、そう呼ぶことをされる。
+      en: Ah… it's "Lin". That's the Taiwanese reading. In Japan people often call me Hayashi-san, ha.
+    teach: { words: [台湾, 呼ぶ] }
+    next: c_greet_again
+
+  c_greet_again:
+    type: choice
+    text: 笑ってくれたけれど、名前は大事だ。
+    source: authored
+    hints:
+      ja: 名前の読み方をまちがえました。あやまって、もう一度あいさつしましょう。
+      note: 「大事」＝とても大切。
+      en: She laughed it off, but a name matters.
+    options:
+      - text: 失礼しました。林さんですね。おはようございます。
+        en: "I'm sorry. Lin-san, then. Good morning."
+        next: lin_name
+      - text: すみません。覚えました、林さん。インターンの方ですね。
+        en: "Sorry. I've got it now, Lin-san. You're the intern, right?"
+        next: lin_name
+
+  lin_name:
+    type: line
+    speaker: lin
+    text: はい。インターンの、林美玲です。「りん」と読みます。今日から二週間、お世話になります。
+    source: authored
+    hints:
+      ja: この人は、インターンの林美玲さんです。今日から二週間、この会社に来ます。
+      note: 「お世話になります」＝これから助けてもらう人に言う、あいさつ。
+      en: Yes. I'm the intern, Lin Meiling. It's read "Lin". I'll be in your care for two weeks from today.
+    teach: { words: [林美玲] }
+    next: n_mentor
+
+  n_mentor:
+    type: line
+    text: この二週間、林さんの指導係を任されている。四月に、藤井さんの指導係をした時のことを思い出した。
+    source: authored
+    hints:
+      ja: あなたは、二週間、林さんに仕事を教える係です。四月に、藤井さんにも教えました。
+      note: 「指導係」＝新しい人に、仕事を教える係。「任せる」＝仕事を、ほかの人にしてもらう（「任される」＝してほしいと頼まれる）。
+      en: For these two weeks, I've been put in charge of mentoring Lin-san. It reminds me of mentoring Fujii-san in April.
+    teach: { words: [指導係] }
+    next: asakai_buchou
+
+  asakai_buchou:
+    type: line
+    speaker: yamamoto
+    text: 十時の朝会。「今日から二週間、インターンの林さんが来てくれた。台湾の台中出身で、大学の三年生。情報を勉強しているそうだ。指導係は{player}さん、席は藤井さんの隣だ。みんな、よろしく頼むよ。」
+    source: authored
+    hints:
+      ja: 部長が、朝会で林さんを紹介しています。台湾の台中から来た、大学三年生です。
+      note: 「出身」＝生まれた所、育った所。「情報」＝ここでは、コンピューターなどの勉強。「頼む」＝お願いする。
+      en: "The ten o'clock morning meeting. \"From today we have an intern with us for two weeks, Lin-san. She's from Taichung in Taiwan, a third-year at university, studying information science. Her mentor is you, and she sits next to Fujii-san. Look after her, everyone.\""
+    teach: { words: [出身, 情報, 隣] }
+    next: lin_intro
+
+  lin_intro:
+    type: line
+    speaker: lin
+    text: 林美玲と申します。台中から来ました。日本の会社で働くのは、初めてので、とても緊張しています。たくさん勉強させていただきます。どうぞ、よろしくお願いいたします。
+    source: authored
+    hints:
+      ja: 林さんのあいさつです。日本の会社は初めてで、緊張しています。たくさん勉強したいと言っています。
+      note: 「〜と申します」＝「〜と言います」のていねいな言い方。「初めてなので」＝初めてだから。「緊張」＝心配で、体や心がかたくなること。
+      en: My name is Lin Meiling. I'm from Taichung. It's my first time working at a Japanese company, so I'm very nervous. I'll learn as much as I can. I look forward to working with you all.
+    teach: { words: [申す, 緊張] }
+    next: n_desk
+
+  n_desk:
+    type: line
+    text: みんなの拍手のあと、林さんを席に案内した。藤井さんの隣の席には、もう新しいノートパソコンが置いてある。
+    source: authored
+    hints:
+      ja: 朝会のあと、林さんを席に連れていきました。藤井さんの隣に、パソコンがあります。
+      note: 「拍手」＝手をたたくこと。「案内する」＝人を、ある所に連れていく。
+      en: After everyone's applause I show Lin-san to her seat. A new laptop is already set out at the desk next to Fujii-san's.
+    teach: { words: [拍手, 案内] }
+    next: fujii_hello
+
+  fujii_hello:
+    type: line
+    speaker: fujii
+    text: 藤井です。よろしくお願いします。……あの、台中って、タピオカミルクティーが生まれた町だって聞いたことがあるんですけど、本当ですか。私、甘いものが大好きで。……あ、林さんも、知っていますか。
+    source: authored
+    hints:
+      ja: 藤井さんは、台中はタピオカミルクティーが生まれた町だと聞きました。林さんに、そのことを知っているか聞いています。
+      note: 「知っていますか」＝そのことが、頭の中にあるかどうか聞く。「〜って聞いた」＝ほかの人から聞いた。
+      en: I'm Fujii. Nice to meet you. …Um, I've heard Taichung is the town where bubble tea was born — is that true? I love sweet things. …Oh, do you know about that, Lin-san?
+    teach: { words: [生まれる], grammar: [g-shitte-iru] }
+    next: lin_know
+
+  lin_know:
+    type: line
+    speaker: lin
+    text: はい、もちろん知っています！ 台中のお店が始めた、と言われています。藤井さん、よく知っていますね。日本の人は、あまり知らないと思っていました。
+    source: authored
+    hints:
+      ja: 林さんは、そのことを知っています。台中のお店が、最初に作ったと言われています。藤井さんが知っていて、うれしそうです。
+      note: 「知っています」＝知っている状態（「知る」＝知らなかったことを知る、その時）。「知らない」＝「知っていない」ではなく、「知らない」と言う。
+      en: Yes, of course I know! They say a shop in Taichung started it. You know a lot, Fujii-san. I thought not many Japanese people knew that.
+    teach: { words: [始める], grammar: [g-shitte-iru] }
+    next: lin_q
+
+  lin_q:
+    type: line
+    speaker: lin
+    text: あの、{player}さん。一つ、質問してもいいですか。さっきの、十時の会議……。英語の「stand-up meeting」は、日本語で何ですか。
+    source: authored
+    hints:
+      ja: 林さんは、さっきの会議を日本語で何と言うか、聞いています。毎朝十時の、短い会議です。
+      note: 「〜は〜語で何ですか」＝ほかの言葉で、どう言うかを聞く形。
+      en: Um, may I ask you something? The meeting earlier, at ten… What is a "stand-up meeting" called in Japanese?
+    teach: { words: [質問, 英語], grammar: [g-wa-go-de-nan] }
+    next: q_word
+
+  q_word:
+    type: input
+    text: 毎朝十時の、短い会議のことだ。日本語で教えよう。
+    source: authored
+    hints:
+      ja: 毎朝十時に、部長とみんなで集まる会議です。この会社での呼び方を、教えましょう。
+      note: 「〜です」「〜と言います」と答える。この会社では、「ちょう」＋「かい」と言う。
+      en: She means the short meeting every morning at ten. Tell her the Japanese.
+    accept:
+      - prefix: ['', 日本語では, 日本語で, この会社では, うちの会社では, うちでは, ここでは, あれは, さっきのは, 毎朝のあれは]
+        core: [朝会です, 朝会, 朝会と言います, 朝会って言います, 朝会と言うんです, 朝会って言うんです, 朝会と呼んでいます, 朝会って呼んでいます, 朝会と呼びます, 朝会って呼びます]
+      - 朝の会議です
+      - prefix: ['', 日本語では, この会社では]
+        core: [朝会ですね, 朝会と言いますね]
+    branches:
+      # 朝礼 and 朝のミーティング are real Japanese for a morning meeting, so they are accepted and branch to a short reply.
+      - accept:
+          - prefix: ['', 日本語では, 日本語で, この会社では, うちでは, ここでは, あれは, さっきのは]
+            core: [朝礼です, 朝礼, 朝礼と言います, 朝礼って言います, 朝のミーティングです, 朝のミーティング, 朝ミーティングです, ミーティングです, スタンドアップミーティングです]
+        next: b_chourei
+    next: lin_memo
+
+  b_chourei:
+    type: line
+    speaker: lin
+    text: なるほど……。あ、でも、さっき部長は「朝会」と言っていました。両方、メモしておきます。
+    source: authored
+    hints:
+      ja: 林さんは、部長が「朝会」と言ったことを思い出しました。二つの言い方を、両方書いておきます。
+      note: 「両方」＝二つとも。「メモしておく」＝忘れないように、書いておく。
+      en: I see… Oh, but earlier the department head said "chōkai". I'll note them both down.
+    teach: { words: [両方] }
+    next: lin_memo
+
+  lin_memo:
+    type: line
+    speaker: lin
+    text: 朝会、ですね。……メモしました。毎朝十時に、朝会。ありがとうございます。
+    source: authored
+    hints:
+      ja: 林さんは、「朝会」という言葉を、ノートに書きました。
+      note: 「朝会」＝朝に、みんなで集まる短い会議。
+      en: Chōkai, then. …Noted. Every morning at ten, the morning meeting. Thank you.
+    teach: { words: [朝会] }
+    next: n_tour
+
+  n_tour:
+    type: line
+    text: それから、林さんに会社の中を案内した。給湯室、会議室、トイレ。最後は、廊下の奥のプリンター。
+    source: authored
+    hints:
+      ja: 会社の中の、いろいろな部屋を見せました。最後に、プリンターの所に来ました。
+      note: 「給湯室」＝会社などで、お茶をいれる小さい部屋。「廊下」＝部屋と部屋をつなぐ、細長い所。「奥」＝入り口から、遠い所。
+      en: Then I show Lin-san around the office. The kitchenette, the meeting room, the toilets. Last of all, the printer at the far end of the corridor.
+    teach: { words: [給湯室, 廊下, 奥] }
+    next: lin_printer
+
+  lin_printer:
+    type: line
+    speaker: lin
+    text: すみません。大学のプリンターと、ボタンが全然違います……。このプリンターの使い方を、教えてくださいませんか。
+    source: authored
+    hints:
+      ja: 林さんは、大学のプリンターと違うので、使い方がわかりません。ていねいに、教えてほしいと頼んでいます。
+      note: 「〜てくださいませんか」＝「〜てください」より、ずっとていねいなお願い。「使い方」＝使うやり方。
+      en: Excuse me. The buttons are completely different from the printers at university… Would you kindly show me how to use this printer?
+    teach: { words: [使い方], grammar: [g-te-kudasaimasen-ka] }
+    next: c_hourensou
+
+  # Both fine (not tracked).
+  c_hourensou:
+    type: choice
+    text: 社員証をかざして、印刷のしかたを見せた。席に戻る途中、一つだけ、大事なことを伝えておこう。
+    source: authored
+    hints:
+      ja: プリンターの使い方を見せました。会社で大事な言葉を、一つ教えましょう。どちらでもいいです。
+      note: 「かざす」＝機械の上に、カードなどを近づける。「途中」＝ある所へ行く間。
+      en: I hold my staff card to the reader and show her how to print. On the way back to our desks, I'll pass on one important thing.
+    teach: { words: [途中] }
+    options:
+      - { text: 林さん、「報連相」という言葉は、知っていますか。, en: "Lin-san, do you know the word hōrensō?", next: lin_hourensou }
+      - { text: 困った時は、報連相。……この言葉、知っていますか。, en: "When you're stuck: hōrensō. …Do you know that word?", next: lin_hourensou }
+
+  lin_hourensou:
+    type: line
+    speaker: lin
+    text: ほう、れん、そう……？ いいえ、知りません。……野菜の、ほうれん草ですか？
+    source: authored
+    hints:
+      ja: 林さんは、「報連相」という言葉を知りません。野菜の名前と同じ音なので、野菜かと思いました。
+      note: 「知りません」＝「知る」の否定は、「知っていません」ではなく「知りません」。
+      en: Hō, ren, sō…? No, I don't know it. …Like the vegetable, spinach?
+    teach: { words: [野菜], grammar: [g-shitte-iru] }
+    next: n_explain
+
+  n_explain:
+    type: line
+    text: 隣で藤井さんが、「私も四月に、最初は野菜だと思いました」と笑った。報告、連絡、相談。困ったことがあったら、一人で抱えないで、すぐに話すこと。……つい、早口で説明してしまった。
+    source: authored
+    hints:
+      ja: 藤井さんも、最初は野菜だと思ったそうです。「報連相」は、報告・連絡・相談のことです。少し速く話しすぎました。
+      note: 「報告」＝したことや結果を伝える。「連絡」＝知らせる。「相談」＝どうしたらいいか、話し合う。「早口」＝話すのが速いこと。
+      en: "Beside us Fujii-san laughs: \"In April I thought it was a vegetable at first too.\" Reporting, informing, consulting: if something's wrong, don't carry it alone — say so at once. …Without meaning to, I've explained it far too fast."
+    teach: { words: [報告, 連絡, 相談, 早口] }
+    next: lin_slow
+
+  lin_slow:
+    type: line
+    speaker: lin
+    text: すみません、ノートに書きたいので……。もう一度、ゆっくり言ってくださいませんか。
+    source: authored
+    hints:
+      ja: 林さんは、ノートに書きたいので、もう一度ゆっくり言ってほしいと、ていねいに頼んでいます。
+      note: 「〜てくださいませんか」＝とてもていねいなお願い。目上の人や、手間がかかることを頼む時に使う。
+      en: Sorry, I'd like to write it in my notebook… Would you kindly say it once more, slowly?
+    teach: { words: [ゆっくり], grammar: [g-te-kudasaimasen-ka] }
+    next: n_slow
+
+  n_slow:
+    type: line
+    text: 今度は、一つずつ、ゆっくり言った。林さんは、ノートに「報告・連絡・相談」と書いて、その横に、中国語で何か書き足した。
+    source: authored
+    hints:
+      ja: 一つずつ、ゆっくり説明しました。林さんは、日本語と中国語で、ノートに書きました。
+      note: 「一つずつ」＝一つ、また一つと。「書き足す」＝あとから、書いて加える。
+      en: This time I say them one at a time, slowly. Lin-san writes 報告・連絡・相談 in her notebook, and adds something beside it in Chinese.
+    teach: { words: [中国語] }
+    next: fujii_kayou
+
+  fujii_kayou:
+    type: line
+    speaker: fujii
+    text: 林さん、私も一つ、聞いてもいいですか。「がんばって」は、中国語で何ですか。
+    source: authored
+    hints:
+      ja: 藤井さんは、「がんばって」を中国語でどう言うか、林さんに聞いています。
+      note: 「〜は〜語で何ですか」＝ほかの言葉で、どう言うかを聞く形。「何と言いますか」とも言う。
+      en: Lin-san, can I ask you one thing too? How do you say "ganbatte" in Chinese?
+    teach: { words: [がんばる], grammar: [g-wa-go-de-nan] }
+    next: lin_kayou
+
+  lin_kayou:
+    type: line
+    speaker: lin
+    text: 「加油」です。台湾では、友達が何かをがんばっている時に、よく言います。
+    source: authored
+    hints:
+      ja: 中国語では、「加油」と言います。友達を応援する時に、よく使います。
+      note: 「加油」＝中国語で「がんばって」。「〜ている時」＝何かをしている間。
+      en: "\"Jiāyóu.\" In Taiwan we often say it when a friend is working hard at something."
+    teach: { words: [加油] }
+    next: close
+
+  close:
+    type: line
+    text: 藤井さんが「林さん、加油！」と小さく手をにぎると、林さんは、今朝いちばんの笑顔になった。席に戻って、時計を見た。午後は、日曜日に書いた提案書の下書きを、テンプレートに打ち込む。林さんには、その間、予約システムの手順書を読んでもらおう。……二週間、どうなるだろう。
+    source: authored
+    hints:
+      ja: 藤井さんが応援して、林さんは笑いました。午後は、提案書の下書きを、パソコンのテンプレートに入れます。林さんとの二週間が、始まりました。
+      note: 「笑顔」＝笑っている顔。「下書き」＝本番の前に、ためしに書いたもの。「打ち込む」＝ここでは、パソコンに字を入れる。
+      en: "When Fujii-san clenches a small fist and says \"Lin-san, jiāyóu!\", Lin-san gives her biggest smile of the morning. Back at my desk I check the clock. This afternoon I'm typing the proposal draft I wrote on Sunday into the template. Meanwhile Lin-san can read the booking system manual. …I wonder how these two weeks will go."
+    teach: { words: [笑顔, 提案書, 下書き, 打ち込む] }
+    next: done
+
+  done:
+    type: end
