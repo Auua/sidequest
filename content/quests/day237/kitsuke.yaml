@@ -1,0 +1,494 @@
+# Day 237, 夕方 at home (Saturday 24 July 2027; all profiles; story ruling 7; C T). Clear, a light breeze coming up
+#   (ruling 1); news 237: 今夜、河川敷で花火大会（約八千発）. At 五時 the player rings at ３０６ with the 浴衣, 帯 and
+#   下駄 (as agreed on day 230). f-m: she is alone with 佐藤さん; f-f, m-f, m-m: 美和さん is there too and is dressed
+#   first (canon 230 miwa line). 佐藤さん: the whole town is restless today (河川敷で花火大会がある). Typed: the fourth
+#   thing she told the player to bring (ハンカチ); "I forgot it" branches to her lending one. She dresses the player
+#   (male players: he puts the 浴衣 on himself, she ties the 帯); the 帯 tied a little loose rather than tight (female)
+#   or low on the hips rather than over the stomach (male). She checks the back (どこも曲がっていない). At the mirror
+#   she praises the pattern (flag yukata_pattern). Flatly denying it suits you is the slip (it sounds as if her work was
+#   bad). Her husband used to ask every year whether her 帯 was crooked, knowing nothing about 帯 himself (new canon);
+#   others: 美和 laughs (お父さん、毎年それ). New 下駄 can rub between the toes: she gives a 絆創膏. Just before 六時
+#   the player leaves (others with 美和); 佐藤さん: see the fireworks for my husband too. f-m: ハルト hasn't seen the
+#   pattern yet (kept secret, canon 230).
+# Canon before today: 226 (佐藤さん's late husband, the 仏壇 photo), day230-sato (五時 at ３０６; bring the 浴衣, 帯, 下駄
+#   and a handkerchief; 着付け thirty minutes, then a rest; she went to the river's fireworks with her husband every year),
+#   day230-yukata (yukata_pattern; left over right), day230-haruto-line / day230-miwa-line (六時半 at the station's 東口;
+#   the player and 美和 leave ３０６ at about six).
+# Flow: open → sato_hi (f-m variant) → sato_news (de-ga-arimasu target) → q_bring (typed: ハンカチ; branch 忘れました →
+#   sato_lend) → sato_hankachi → dress (f-m / male variants) → sato_obi (yori-hou-ga target; male variant) → sato_back
+#   (gimonshi-mo-nai target) → b_nade / b_hanabi / b_shima / b_muji (flag yukata_pattern) → p_nade | p_hanabi | p_shima |
+#   p_muji | p_plain (unset) → c_reply (choice; etiquette: 全然似合っていません → slip_reply → c_reply_again) →
+#   sato_memory (gimonshi-mo-nai target) → c_memory (both fine; f-m variant text) → sato_geta → c_bye (both fine; sato +1)
+#   → sato_bye → close (f-m variant) → done.
+# Grammar (bring-back targets): g-de-ga-arimasu on sato_news (今夜は河川敷で花火大会があるから…; no variants);
+#   g-yori-hou-ga on sato_obi (ぎゅっと締めるより、少しゆるめに結ぶほうが、楽なのよ; male variant: おなかの上で締めるより、
+#   腰の低いところで締めるほうが…, taught in both); g-gimonshi-mo-nai on sato_back (どこも曲がっていない) and sato_memory
+#   (帯のことなんて、何も知らないのに), no variants. New vs day60 (a scarf shop, a LINE), day139/69 (a drawer, chocolate),
+#   day54 (packing): a neighbour dressing the player for tonight's fireworks.
+# Speech: 佐藤さん polite and warm with friendly endings (〜わよ, 〜のよ, 〜ね, いらっしゃい); the player polite to her (私
+#   suits every profile), so options need no male variants.
+# Etiquette point (hedged): modest denials are common, but when someone has taken trouble to dress you, saying it doesn't
+#   suit you at all can sound as if you're dismissing their work; thanking them first comes across better.
+# Reads: `yukata_pattern`. Flags set: none. Relationships: sato +1 (c_bye).
+id: day237-kitsuke
+title: 夕方・浴衣の着付け
+review: unreviewed
+start: open
+readings:
+  ３０６: さんまるろく
+  五時: ごじ
+  六時: ろくじ
+  六時半: ろくじはん
+  浴衣: ゆかた
+  帯: おび
+  下駄: げた
+  鼻緒: はなお
+  絆創膏: ばんそうこう
+  襟: えり
+  腰ひも: こしひも
+  撫子: なでしこ
+  縞: しま
+  無地: むじ
+  粋: いき
+  映える: はえる
+  河川敷: かせんしき
+  花火大会: はなびたいかい
+  美和: みわ
+  東口: ひがしぐち
+  仏壇: ぶつだん
+  毎年: まいとし
+  町じゅう: まちじゅう
+  一時間: いちじかん
+  水色: みずいろ
+  柄: がら
+  紺: こん
+senses:
+  帯: { id: 1410410, sense: 1 }
+  柄: { id: 1508300, sense: 1 }
+  河川敷: 1613780
+  ふく: { id: 1357240, sense: 1 }      # 汗をふく: "to wipe" (so 拭く is credited)
+  主人: { id: 1579780, sense: 2 }      # 主人はね: "one's husband"
+  上がる: { id: 1352290, sense: 2 }    # さあ、上がって: "to enter (a home)"
+  迷う: { id: 1532710, sense: 2 }      # 迷わずに動く: "to hesitate"
+  腕: { id: 1562850, sense: 2 }        # 私の腕が悪い: "skill"
+  映える: { id: 1600620, sense: 2 }    # 帯がよく映える: "to be set off"
+  すっきり: { id: 1006120, sense: 2 }  # すっきりして見える: "neat"
+nodes:
+  open:
+    type: line
+    text: 土曜日の夕方、五時。浴衣と帯と下駄を入れた袋を持って、３０６のチャイムを鳴らした。外は、よく晴れている。
+    source: authored
+    hints:
+      ja: 土曜日の五時です。浴衣などを持って、佐藤さんの部屋のチャイムを鳴らしました。
+      note: 「チャイム」＝ドアの横の、ボタンを押すと鳴るベル。「鳴らす」＝音を出す。
+      en: Saturday, five in the evening. Carrying the bag with the yukata, obi and geta, I ring the bell at 306. Outside, it's a perfectly clear day.
+    teach: { words: [チャイム, 鳴らす] }
+    next: sato_hi
+
+  sato_hi:
+    type: line
+    speaker: sato
+    text: いらっしゃい。さあ、上がって。美和も、さっき来たところよ。
+    variants:
+      - when: { player: female, partner: male }
+        text: いらっしゃい。さあ、上がって。待ってたのよ。
+        hints:
+          ja: 佐藤さんは、どうぞ部屋に入ってください、と言っています。あなたを待っていました。
+          note: 「上がる」＝靴をぬいで、家の中に入る。「待ってた」＝「待っていた」のくだけた言い方。
+          en: Come in, come in. Do come up. I've been waiting for you.
+        teach: { words: [上がる] }
+    source: authored
+    hints:
+      ja: 佐藤さんは、どうぞ部屋に入ってください、と言っています。美和さんも、もう来ています。
+      note: 「上がる」＝靴をぬいで、家の中に入る。「〜たところ」＝〜したばかり。
+      en: Come in, come in. Do come up. Miwa's only just got here too.
+    teach: { words: [上がる] }
+    next: sato_news
+
+  sato_news:
+    type: line
+    speaker: sato
+    text: 今夜は河川敷で花火大会があるから、町じゅう、朝からそわそわしているわね。
+    source: authored
+    hints:
+      ja: 今夜、川のそばの広い所で、花火大会が行われます。町の人たちは、朝から落ち着かない様子です。
+      note: 「（場所）で（イベント）がある」＝そこでイベントが行われる。物がある場所は「に」、イベントの場所は「で」。「そわそわ」＝楽しみや心配で、落ち着かない様子。
+      en: With the fireworks on the riverbank tonight, the whole town's been restless since the morning.
+    teach: { words: [そわそわ], grammar: [g-de-ga-arimasu] }
+    next: q_bring
+
+  # Typed: the fourth thing 佐藤さん told the player to bring on day 230 (浴衣, 帯, 下駄, a handkerchief for the sweat).
+  # 忘れました is a realistic answer the scene does not rule out: it branches to sato_lend. タオル alone is in neither list
+  # (she said a handkerchief).
+  q_bring:
+    type: input
+    speaker: sato
+    text: さて、持ってきたものを見せて。浴衣、帯、下駄……。あら、あと一つ、何か言わなかったかしら。
+    source: authored
+    hints:
+      ja: 先週、佐藤さんは、浴衣、帯、下駄と、汗をふくものを持ってきて、と言いました。それは何ですか。
+      note: 「汗をふく」＝体の水を、布などで取る。答えは、布の小さいもの（カタカナの言葉）です。
+      en: Sato-san can't remember the fourth thing she asked you to bring last week. It was something for wiping off sweat.
+    accept:
+      - prefix: ['', はい、, あ、はい、]
+        core:
+          - ハンカチ
+          - ハンカチです
+          - ハンカチですね
+          - ハンカチでした
+          - ハンカチでしたね
+          - ハンカチでしたっけ
+          - ハンカチですか
+          - ハンカチじゃないですか
+          - ハンカチだと思います
+          - ハンカチを持ってきました
+          - ハンカチも持ってきました
+          - ハンカチ、持ってきました
+          - ハンカチを持って来ました
+          - ハンカチを持ってきた
+          - ハンカチ、持ってきた
+          - ハンカチを持ってきています
+          - ハンカチも持ってきています
+          - ハンカチ、持ってきています
+          - ハンカチもあります
+          - ハンカチがあります
+          - ハンカチ、あります
+          - ハンカチもちゃんと持ってきました
+          - 汗をふくハンカチ
+          - 汗をふくハンカチです
+          - 汗をふくハンカチも持ってきました
+          - ハンカチです。持ってきました
+    next: sato_hankachi
+    branches:
+      - accept:
+          - prefix: ['', すみません、, あ、, ごめんなさい、]
+            core:
+              - ハンカチを忘れました
+              - ハンカチを忘れてしまいました
+              - ハンカチ、忘れました
+              - ハンカチです。忘れました
+              - ハンカチです。忘れてしまいました
+              - ハンカチを持ってくるのを忘れました
+              - ハンカチ、忘れてしまいました
+              - ハンカチを持ってくるのを忘れてしまいました
+              - ハンカチ、持ってくるのを忘れました
+              - ハンカチ、持ってくるの忘れました
+              - 忘れました
+              - 忘れてしまいました
+        next: sato_lend
+
+  sato_hankachi:
+    type: line
+    speaker: sato
+    text: そうそう、ハンカチ。浴衣は暑いから、汗をふくのに、絶対要るわよ。
+    source: authored
+    hints:
+      ja: 佐藤さんは、浴衣は暑いので、ハンカチがどうしても必要だ、と言っています。
+      note: 「絶対」＝必ず、どんなことがあっても。「要る」＝必要だ。
+      en: That's it, a handkerchief. Yukata are hot, so you'll definitely need one for the sweat.
+    teach: { words: [絶対] }
+    next: dress
+
+  sato_lend:
+    type: line
+    speaker: sato
+    text: あら、じゃあ、私のを貸してあげる。浴衣は暑いから、汗をふくのに、絶対要るわよ。
+    source: authored
+    hints:
+      ja: 佐藤さんは、自分のハンカチを貸してくれます。浴衣は暑いので、どうしても必要です。
+      note: 「貸す」＝自分の物を、ほかの人にしばらく使ってもらう。「絶対」＝必ず。
+      en: Oh dear, then I'll lend you one of mine. Yukata are hot, so you'll definitely need one for the sweat.
+    teach: { words: [貸す, 絶対] }
+    next: dress
+
+  dress:
+    type: line
+    text: 先に美和さん、それから私。佐藤さんの手は、迷わずに動く。襟を合わせて、左が上。腰ひもを、きゅっと結ぶ。
+    variants:
+      - when: { player: female, partner: male }
+        text: 佐藤さんの手は、迷わずに動く。襟を合わせて、左が上。腰ひもを、きゅっと結ぶ。
+        hints:
+          ja: 佐藤さんは、なれた手で浴衣を着せてくれます。左側が上です。
+          note: 「迷う」＝どうするか、決められない。「襟」＝首のまわりの部分。「きゅっと」＝強く、短く。
+          en: Sato-san's hands move without a moment's hesitation. She brings the collar together, left over right, and ties the waist cord snugly.
+        teach: { words: [迷う, 襟] }
+      - when: { player: male }
+        text: 美和さんが着せてもらっている間に、隣の部屋で、自分で浴衣を着た。迷ったけれど、紙のとおり、左が上。
+        hints:
+          ja: 美和さんが佐藤さんに浴衣を着せてもらっている間に、あなたは自分で浴衣を着ました。左側が上です。
+          note: 「〜間に」＝その時間の中で。「迷う」＝どうするか、決められない。「〜とおり」＝そのまま同じに。
+          en: While Miwa-san is being dressed, I put my yukata on myself in the next room. I hesitated, but did it as the sheet says, left over right.
+        teach: { words: [迷う] }
+    source: authored
+    hints:
+      ja: 佐藤さんは、先に美和さん、次にあなたに、なれた手で浴衣を着せてくれます。左側が上です。
+      note: 「迷う」＝どうするか、決められない。「襟」＝首のまわりの部分。「きゅっと」＝強く、短く。
+      en: Miwa-san first, then me. Sato-san's hands move without a moment's hesitation. She brings the collar together, left over right, and ties the waist cord snugly.
+    teach: { words: [迷う, 襟] }
+    next: sato_obi
+
+  sato_obi:
+    type: line
+    speaker: sato
+    text: 帯はね、ぎゅっと締めるより、少しゆるめに結ぶほうが、楽なのよ。花火は一時間もあるんだから。
+    variants:
+      - when: { player: male }
+        text: 男の人の帯はね、おなかの上で締めるより、腰の低いところで締めるほうが、かっこいいのよ。
+        hints:
+          ja: 男の人の帯は、おなかの高い所より、腰の低い所で締めると、かっこよく見えます。
+          note: 「〜するより、〜するほうが」＝二つの動作をくらべる形。動詞のあとは「の」なしで「ほうが」。「締める」＝ひもや帯を強く巻いて結ぶ。
+          en: With a man's obi, tying it low on the hips looks much smarter than tying it up over the stomach.
+        teach: { words: [締める], grammar: [g-yori-hou-ga] }
+    source: authored
+    hints:
+      ja: 帯は、強く締めるより、少しゆるく結ぶと、楽です。花火は一時間も続きます。
+      note: 「〜するより、〜するほうが」＝二つの動作をくらべる形。動詞のあとは「の」なしで「ほうが」。「締める」＝ひもや帯を強く巻いて結ぶ。
+      en: With the obi, tying it a little loose is more comfortable than pulling it tight. The fireworks go on for a whole hour, after all.
+    teach: { words: [締める], grammar: [g-yori-hou-ga] }
+    next: sato_back
+
+  sato_back:
+    type: line
+    speaker: sato
+    text: はい、できた。後ろも見てあげる。……うん、どこも曲がっていない。
+    source: authored
+    hints:
+      ja: 着付けが終わりました。佐藤さんは、後ろを見て、まっすぐだと言っています。
+      note: 「どこも＋否定」＝どの場所も〜ない。「曲がる」＝まっすぐでなくなる。
+      en: There, done. Let me check the back too. …Yes, nothing's crooked anywhere.
+    teach: { words: [曲がる], grammar: [g-gimonshi-mo-nai] }
+    next: b_nade
+
+  # The pattern from day230-yukata: nadeshiko | hanabi (female players), shima | muji (male players); unset → p_plain.
+  b_nade:
+    type: branch
+    if: { flag: yukata_pattern, equals: nadeshiko }
+    then: p_nade
+    else: b_hanabi
+
+  b_hanabi:
+    type: branch
+    if: { flag: yukata_pattern, equals: hanabi }
+    then: p_hanabi
+    else: b_shima
+
+  b_shima:
+    type: branch
+    if: { flag: yukata_pattern, equals: shima }
+    then: p_shima
+    else: b_muji
+
+  b_muji:
+    type: branch
+    if: { flag: yukata_pattern, equals: muji }
+    then: p_muji
+    else: p_plain
+
+  p_nade:
+    type: line
+    speaker: sato
+    text: 鏡、見てごらんなさい。……水色に白い撫子、涼しそうで、いいわねえ。
+    source: authored
+    hints:
+      ja: 佐藤さんは、鏡を見るように言っています。水色の浴衣は、涼しそうで、いいそうです。
+      note: 「〜てごらんなさい」＝「〜てみなさい」のやさしい言い方。「撫子」＝ピンクや白の、夏の花。
+      en: Have a look in the mirror. …White pinks on pale blue — it looks so cool. Lovely.
+    teach: { words: [鏡, 涼しい] }
+    next: c_reply
+
+  p_hanabi:
+    type: line
+    speaker: sato
+    text: 鏡、見てごらんなさい。……黒に花火の柄で、花火を見に行くなんて、粋ねえ。
+    source: authored
+    hints:
+      ja: 佐藤さんは、鏡を見るように言っています。花火の柄の浴衣で花火大会に行くのは、おしゃれだ、と言っています。
+      note: 「〜てごらんなさい」＝「〜てみなさい」のやさしい言い方。「粋」＝あか抜けていて、かっこいい。
+      en: Have a look in the mirror. …Going to see the fireworks in fireworks on black. How stylish.
+    teach: { words: [鏡, 粋] }
+    next: c_reply
+
+  p_shima:
+    type: line
+    speaker: sato
+    text: 鏡、見てごらんなさい。……紺の縞は、すっきりして見えるわね。
+    source: authored
+    hints:
+      ja: 佐藤さんは、鏡を見るように言っています。紺の縞の浴衣は、すっきりして見えるそうです。
+      note: 「〜てごらんなさい」＝「〜てみなさい」のやさしい言い方。「縞」＝細い線の模様。「すっきり」＝むだがなく、気持ちがいい様子。
+      en: Have a look in the mirror. …The navy stripes look nice and clean.
+    teach: { words: [鏡, すっきり] }
+    next: c_reply
+
+  p_muji:
+    type: line
+    speaker: sato
+    text: 鏡、見てごらんなさい。……グレーの無地だと、帯がよく映えるわね。
+    source: authored
+    hints:
+      ja: 佐藤さんは、鏡を見るように言っています。模様のない浴衣なので、帯がよく目立つそうです。
+      note: 「〜てごらんなさい」＝「〜てみなさい」のやさしい言い方。「無地」＝模様がないこと。「映える」＝よく見える、目立って美しい。
+      en: Have a look in the mirror. …With plain grey, the obi really stands out.
+    teach: { words: [鏡, 映える] }
+    next: c_reply
+
+  p_plain:
+    type: line
+    speaker: sato
+    text: 鏡、見てごらんなさい。……よく似合ってるわ。
+    source: authored
+    hints:
+      ja: 佐藤さんは、鏡を見るように言っています。浴衣が、あなたによく合っているそうです。
+      note: 「〜てごらんなさい」＝「〜てみなさい」のやさしい言い方。「似合う」＝その人によく合っている。
+      en: Have a look in the mirror. …It really suits you.
+    teach: { words: [鏡] }
+    next: c_reply
+
+  # Options 1 and 2 fine; option 3 (a flat denial) is the slip → slip_reply → c_reply_again.
+  c_reply:
+    type: choice
+    text: 鏡の中に、浴衣の美和さんと、浴衣の自分が並んでいる。
+    variants:
+      - when: { player: female, partner: male }
+        text: 鏡の中に、浴衣を着た自分がいる。
+        hints:
+          ja: 佐藤さんに、返事をしましょう。
+          note: 「鏡の中」＝鏡にうつっている所。
+          en: In the mirror there's me, in a yukata.
+    source: authored
+    hints:
+      ja: 佐藤さんに、返事をしましょう。
+      note: 「並ぶ」＝となり同士に、いる。
+      en: In the mirror, Miwa-san and I stand side by side in our yukata.
+    options:
+      - text: ありがとうございます。自分じゃないみたいです。
+        en: Thank you. I hardly recognise myself.
+        next: sato_memory
+      - text: 佐藤さんのおかげです。本当に、ありがとうございます。
+        en: It's all thanks to you. Thank you so much.
+        next: sato_memory
+      - text: いえいえ、全然似合っていませんよ。
+        en: Oh no, no. It doesn't suit me at all.
+        next: slip_reply
+        etiquette:
+          ja: ほめられた時、「いえいえ」と謙遜することはよくあります。でも、人が時間をかけて着せてくれた時に「全然似合っていない」と言うと、その人の手伝いまで否定するように聞こえることがあります。まず、お礼を言うと、気持ちよく伝わります。
+          en: Modest denials are common when you're praised. But when someone has taken the time to dress you, saying it doesn't suit you at all can sound as if you're dismissing their help. Thanking them first usually comes across better.
+
+  slip_reply:
+    type: line
+    speaker: sato
+    text: あら、それじゃ、私の腕が悪いみたいじゃない。
+    source: authored
+    hints:
+      ja: 佐藤さんは、似合っていないなら、着せた私が下手だということになる、と笑いながら言っています。
+      note: 「腕」＝ここでは、上手にできる力。「腕が悪い」＝下手だ。
+      en: Oh, that makes it sound as if I'm no good at it.
+    teach: { words: [腕] }
+    next: c_reply_again
+
+  c_reply_again:
+    type: choice
+    text: 佐藤さんは、口では怒ったように言いながら、目は笑っている。
+    source: authored
+    hints:
+      ja: 言い直しましょう。お礼を言います。
+      note: 「口では〜ながら」＝言葉ではそう言っているけれど。
+      en: Sato-san sounds cross, but her eyes are laughing.
+    options:
+      - text: すみません、そういう意味じゃなくて……。とてもうれしいです。
+        en: Sorry, I didn't mean it like that… I'm really happy.
+        next: sato_memory
+      - text: ごめんなさい、照れてしまって。ありがとうございます。
+        en: Sorry, I just got embarrassed. Thank you.
+        next: sato_memory
+
+  sato_memory:
+    type: line
+    speaker: sato
+    text: 主人はね、毎年、花火の前になると、私の帯を見て「曲がってないか」って聞いたのよ。自分は、帯のことなんて、何も知らないのに。
+    source: authored
+    hints:
+      ja: 佐藤さんのご主人は、毎年、花火の前に、佐藤さんの帯がまっすぐか聞きました。でも、ご主人は帯のことを、全然知りませんでした。
+      note: 「何も＋否定」＝ひとつも〜ない。「〜なんて」＝軽く言う時の言い方。「主人」＝自分の夫。
+      en: Every year, before the fireworks, my husband would look at my obi and ask, "Is it crooked?" And him knowing nothing at all about obi.
+    teach: { words: [主人], grammar: [g-gimonshi-mo-nai] }
+    next: c_memory
+
+  # Both fine (not tracked).
+  c_memory:
+    type: choice
+    text: 隣で、美和さんが「お父さん、毎年それ」と笑った。
+    variants:
+      - when: { player: female, partner: male }
+        text: 佐藤さんは、仏壇の写真のほうを見て、笑った。
+        hints:
+          ja: 佐藤さんに、何か言いましょう。どちらでも大丈夫です。
+          note: 「仏壇」＝亡くなった家族の写真などを置いて、手を合わせる所。
+          en: Sato-san looks over at the photo on the family altar and laughs.
+    source: authored
+    hints:
+      ja: 佐藤さんに、何か言いましょう。どちらでも大丈夫です。
+      note: 「毎年それ」＝毎年、同じことを言っていた。
+      en: Beside me, Miwa-san laughs. "Dad, every single year."
+    options:
+      - { text: やさしいご主人だったんですね。, en: "He sounds like a kind husband.", next: sato_geta }
+      - { text: じゃあ、今年は私が聞きますね。曲がっていませんか？, en: "Then this year I'll ask. Is it crooked?", next: sato_geta }
+
+  sato_geta:
+    type: line
+    speaker: sato
+    text: それから、新しい下駄は、鼻緒で指が痛くなることがあるの。絆創膏、持っていきなさい。
+    source: authored
+    hints:
+      ja: 新しい下駄は、指の間が痛くなることがあります。佐藤さんは、絆創膏をくれました。
+      note: 「鼻緒」＝下駄の、足の指をはさむひも。「絆創膏」＝小さいけがに、はるもの。
+      en: And new geta can rub your toes on the thong. Take some plasters with you.
+    teach: { words: [鼻緒, 絆創膏] }
+    next: c_bye
+
+  # Both fine (sato +1).
+  c_bye:
+    type: choice
+    text: 六時少し前。そろそろ出る時間だ。
+    source: authored
+    hints:
+      ja: 佐藤さんに、お礼を言って、出かけましょう。どちらでも大丈夫です。
+      note: 「そろそろ」＝もうすぐ。
+      en: Just before six. Nearly time to go.
+    options:
+      - { text: 本当に、ありがとうございました。行ってきます。, en: "Thank you so much. I'm off.", next: sato_bye, effects: { relationships: { sato: 1 } } }
+      - { text: 花火の写真、たくさん撮ってきますね。, en: "I'll take lots of photos of the fireworks.", next: sato_bye, effects: { relationships: { sato: 1 } } }
+
+  sato_bye:
+    type: line
+    speaker: sato
+    text: 楽しんでいらっしゃい。……主人の分も、花火、しっかり見てきてね。
+    source: authored
+    hints:
+      ja: 佐藤さんは、楽しんできてね、ご主人のかわりにも花火を見てきてね、と言っています。
+      note: 「〜ていらっしゃい」＝「〜てきなさい」のやさしい言い方。「主人の分も」＝主人のかわりにも。
+      en: Off you go and enjoy yourself. …And watch the fireworks properly for my husband too.
+    teach: { words: [楽しむ] }
+    next: close
+
+  close:
+    type: line
+    text: 美和さんと並んで、廊下に出た。下駄が、カラン、コロンと鳴る。六時半に、駅の東口。藤井さんが待っている。
+    variants:
+      - when: { player: female, partner: male }
+        text: 廊下に出ると、下駄が、カラン、コロンと鳴った。六時半に、駅の東口。ハルトは、この柄を、まだ知らない。
+        hints:
+          ja: 下駄の音がします。六時半に、駅の東口でハルトと会います。ハルトは、浴衣の柄を、まだ見ていません。
+          note: 「カラン、コロン」＝下駄で歩く時の音。「まだ〜ない」＝今までに〜ていない。
+          en: Out in the corridor, my geta go clip, clop. Half six at the station's east exit. Haruto still doesn't know this pattern.
+        teach: { words: [鳴る] }
+    source: authored
+    hints:
+      ja: 美和さんと一緒に、出かけます。六時半に、駅の東口で藤井さんと会います。
+      note: 「カラン、コロン」＝下駄で歩く時の音。「東口」＝駅の東の出入り口。
+      en: Miwa-san and I step out into the corridor side by side, our geta going clip, clop. Half six at the station's east exit. Fujii-san will be waiting.
+    teach: { words: [鳴る] }
+    next: done
+
+  done:
+    type: end
