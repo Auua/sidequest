@@ -16,7 +16,7 @@ No Gemini in Build 35: the controller does the language review and records it wi
 - **Targets** (all-profile nodes, no variants; the test checks every profile):
   - g-goro: staff_time (お料理は、七時半ごろになります), n_served (七時半ごろ、うな重が運ばれてきた), close (九時ごろ、店を出た).
   - g-ndesuga: suzuki_door (七時に四名で予約した鈴木なんですが — the noun + な form), lin_q (この三つの違いが、よくわからないんですが……).
-  - g-te-kudasaimasu: lin_warabi (林さn quoting her message home: お店の方が、わらび餅を出してくださいました), n_leave (いろいろ説明してくださって、ありがとうございました — the お礼 form).
+  - g-te-kudasaimasu: lin_warabi (林さん quoting her message home: お店の方が、わらび餅を出してくださいました), n_leave (いろいろ説明してくださって、ありがとうございました — the お礼 form).
 - 林さん: polite, no slip today, never corrected; her eel ponds from canon 234; she has eaten うなぎ once, in 台湾 (new).
 - Other pins: うな重, 肝吸い, 山椒, 歓迎会, 割り勘/1, 端数, 香ばしい, 評判/1, 座敷/1 (お座敷 merged with base), わらび餅, 多め, 奥/1, 焼く/2 (grill), 会計/4, むっと/2 (muggy); gloss 焼き方. Readings: 日本 にほん, the prices and counts, merged 給料日, 焼きたて, 焼き方, わらび餅, 歓迎会.
 - Sources: authored (Tatoeba has no usable うな重／山椒 sentences).
