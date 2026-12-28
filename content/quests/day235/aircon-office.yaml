@@ -1,0 +1,318 @@
+# Day 235, 昼 at the office (Thursday 22 July 2027; all profiles; story ruling 5; C). The first 猛暑日 of the year
+#   (三十五度; news 235). A little after two, the office エアコン stops (new canon). 鈴木さん feels it first; 藤井さん:
+#   no sound, no air for a while. The wall panel shows a red 「点検」 lamp. Who noticed and what they were doing: 高橋さん
+#   (it was running when he came back from lunch), 中村さん (copying papers at the copier at about 一時半, she heard a
+#   rattle from the vent), 林さん (reading the 資料 with 藤井さん by the window, as agreed on day 234; she heard カタカタ).
+#   部長 rang the building's 管理会社: the repairer comes about 四時. While the room heats up, telling 林さん she can go
+#   home as her mentor is the slip (部長: that is his call; the intern's university hours). 部長 decides: until the
+#   repair, everyone moves to the 五階 会議室 (its own エアコン) with laptops; drink water. 高橋さん checks the サーバー室
+#   (separate unit: looks fine). In the 会議室 林さん compares 台中's heat (hot too, but Japan is more humid). At 四時
+#   the 修理の人: the fan of the 室外機 on the roof had stopped; a part to change, about an hour; it looks like it will
+#   be working again before six. 部長: the rest of the day in the 会議室. A little after five, cool air again.
+# Canon before today: 184 (クールビズ, 冷房 二十八度), 218 (heatstroke news), day234-office-rules (林さん; she and 藤井さん
+#   read the 資料 together from 九時 on Thursday), plan rulings (林さん), controller rulings (Thu 22 the first 猛暑日).
+# Flow: open → suzuki_hot → fujii_sound → c_check (both fine) → n_panel → takahashi_lunch (ていた: target) →
+#   nakamura_copy (ていた: target) → lin_reading (ていた: target) → buchou_call (そうだ: target) → n_heat → c_suggest
+#   (choice; etiquette: sending the intern home → buchou_slip → c_suggest_again) → buchou_decide → takahashi_server
+#   (そうです: target) → n_move → lin_taichu → repair (ていました: target; そうです: target) → buchou_after → close → done.
+# Grammar (bring-back targets, every profile, no variants):
+#   g-te-ita: takahashi_lunch (戻ってきた時は、ちゃんと動いていましたよ), nakamura_copy (コピーをしていたんだけど:
+#     in progress), lin_reading (窓のそばで、資料を読んでいました), repair (ファンが止まっていました: the state use).
+#     New vs day26 (a bug since last month) and day27 (ハルト already waiting): who was doing what when the エアコン stopped.
+#   g-sou-desu-yousou: buchou_call (今日は、長い午後になりそうだ), takahashi_server (大丈夫そうです), repair (一時間ぐらい
+#     かかりそうです／六時前には、動きそうです). New vs day40 and day234-super: a breakdown at work.
+# Speech: 部長 plain and warm; 高橋さん polite Kansai; 鈴木さん, 藤井さん polite; 中村さん casual-friendly to the team; 林さん
+#   polite (音を聞きました is a little literal next to 音がしました, but correct; no slip on a teach node today); 修理の人 polite. The player polite to all (no
+#   first person but 私), so no variants.
+# Etiquette point (hedged): a mentor telling an intern she may go home, without asking the person in charge, can put
+#   both in an awkward spot; such decisions are usually left to the manager.
+# validate warnings kept: 三十五度, 三十度, 一時半, 五階 (merged numbers, not taught), サーバー室 (merged, not taught),
+#   室外機 (glossed), せる (お待たせしました).
+# Reads: none. Flags set: none.
+id: day235-aircon-office
+title: 昼・エアコンが止まった
+review: ai-checked
+start: open
+readings:
+  林さん: りんさん
+  猛暑日: もうしょび
+  二時: にじ
+  一時半: いちじはん
+  四時: よじ
+  六時: ろくじ
+  五時: ごじ
+  三十五度: さんじゅうごど
+  三十度: さんじゅうど
+  五階: ごかい
+  台中: たいちゅう
+  会議室: かいぎしつ
+  サーバー室: さーばーしつ
+  室外機: しつがいき
+  管理会社: かんりがいしゃ
+  一時間: いちじかん
+  今年: ことし
+  修理: しゅうり
+  点検: てんけん
+  コピー機: こぴーき
+  温度計: おんどけい
+  いつも通り: いつもどおり
+senses:
+  猛暑日: 2131970
+  室外機: { gloss: "outdoor unit (of an air conditioner)" }
+  点検: 1441540
+  修理: 1332400
+  湿気: 1320410
+  移る: { id: 1158210, sense: 1 }
+  部品: 1499480
+  ファン: { id: 1108540, sense: 2 }    # 室外機のファン: "(electric) fan", not "enthusiast"
+  屋上: 1182710
+  ランプ: 1140360
+  動く: { id: 1451210, sense: 2 }      # エアコンが動く: "to operate, to run"
+  戻る: { id: 1535880, sense: 2 }      # お昼から戻る: "to return"
+  別: { id: 1509430, sense: 2 }        # エアコンが別だ: "separate"
+  超える: { id: 1593070, sense: 2 }    # 三十度を超える: "to exceed"
+  まいる: { id: 1302070, sense: 5 }    # 暑さにまいる: "to give in (of one's body)"
+nodes:
+  open:
+    type: line
+    text: 木曜日の二時過ぎ。朝のニュースによると、今日は今年初めての猛暑日で、三十五度まで上がるそうだ。窓の外の道が、白く光っている。
+    source: authored
+    hints:
+      ja: 木曜日の午後です。今日は、今年はじめての、とても暑い日です。三十五度になると、ニュースで言っていました。
+      note: 「猛暑日」＝一日でいちばん高い気温が、三十五度以上の日。「〜そうだ」（普通形＋そうだ）＝ここでは、聞いた話を伝える言い方。
+      en: Thursday, just after two. According to the morning news, today is the first day of the year over thirty-five degrees. The road outside the window is glaring white.
+    teach: { words: [猛暑日, 今年] }
+    next: suzuki_hot
+
+  suzuki_hot:
+    type: line
+    speaker: suzuki
+    text: ……あれ？ なんだか、暑くないですか。さっきから、首のところに汗が出てきて。
+    source: authored
+    hints:
+      ja: 鈴木さんは、部屋が暑いと感じています。汗が出てきました。
+      note: 「なんだか」＝はっきりわからないけれど、なんとなく。「汗」＝暑い時に、体から出る水。
+      en: ...Huh? Isn't it kind of hot in here? I've been sweating round my neck for a while.
+    teach: { words: [なんだか, 汗] }
+    next: fujii_sound
+
+  fujii_sound:
+    type: line
+    speaker: fujii
+    text: 私も、そう思っていました。エアコンの音が、しないんです。風も、全然来ていません。
+    source: authored
+    hints:
+      ja: 藤井さんも、暑いと思っていました。エアコンが動いていないようです。
+      note: 「音がする」＝音が聞こえる。「全然〜ない」＝少しも〜ない。
+      en: I was thinking the same. The air conditioner isn't making any sound. There's no air coming out at all.
+    teach: { words: [エアコン, 音, 全然] }
+    next: c_check
+
+  # Both fine (not tracked).
+  c_check:
+    type: choice
+    text: 天井の吹き出し口を見上げた。たしかに、静かだ。
+    source: authored
+    hints:
+      ja: エアコンの、風が出る所を見ました。何も出ていません。どうしますか。どちらを選んでもいいです。
+      note: 「吹き出し口」＝風が出てくる所。「見上げる」＝上を見る。
+      en: I look up at the vent in the ceiling. It really is silent.
+    options:
+      - { text: 壁のパネルを、見てみますね。, en: "I'll take a look at the panel on the wall.", next: n_panel }
+      - { text: いつから止まっているか、わかる人はいますか。パネルも見てきます。, en: "Does anyone know when it stopped? I'll check the panel too.", next: n_panel }
+
+  n_panel:
+    type: line
+    text: 入り口の横の、エアコンのパネルを見た。「点検」という字の横に、赤いランプがついている。ボタンを押しても、何も変わらない。
+    source: authored
+    hints:
+      ja: エアコンの機械の、小さい画面を見ました。「点検」の赤い光が出ています。ボタンを押しても、動きません。
+      note: 「点検」＝こわれていないか、調べること。「ランプがつく」＝小さな明かりが光る。
+      en: I look at the air-conditioning panel by the door. Next to the word "Inspection", a red lamp is lit. Pressing the buttons changes nothing.
+    teach: { words: [点検, ランプ, 押す] }
+    next: takahashi_lunch
+
+  takahashi_lunch:
+    type: line
+    speaker: takahashi
+    text: お昼から戻ってきた時は、ちゃんと動いていましたよ。部屋に入って、涼しいなあ、思いましたもん。
+    source: authored
+    hints:
+      ja: 高橋さんがお昼から帰った時、エアコンは動いていました。部屋は涼しかったです。
+      note: 「動いていました」＝その時、動いている途中だった。「〜もん」＝理由を言う、くだけた言い方。
+      en: When I got back from lunch, it was running fine. I remember walking in and thinking how cool it was.
+    teach: { words: [戻る, 動く, 涼しい], grammar: [g-te-ita] }
+    next: nakamura_copy
+
+  nakamura_copy:
+    type: line
+    speaker: nakamura
+    text: 私、一時半ごろ、コピー機の前で資料のコピーをしていたんだけど、その時、上のほうから、変な音がしてたよ。
+    source: authored
+    hints:
+      ja: 中村さんは、一時半ごろコピーをしていました。その時、エアコンから、おかしな音が聞こえました。
+      note: 「コピーをしていた」＝その時、コピーをしている途中だった。「してた」＝「していた」の話し言葉。「変な」＝ふつうとちがう、おかしい。
+      en: Around half past one I was making copies at the copier, and right then there was a strange noise from up there.
+    teach: { words: [コピー機, 変], grammar: [g-te-ita] }
+    next: lin_reading
+
+  lin_reading:
+    type: line
+    speaker: lin
+    text: 私は、藤井さんと、窓のそばで資料を読んでいました。その時、カタカタという音を聞きました。それから、静かになりました。
+    source: authored
+    hints:
+      ja: 林さんは、その時、藤井さんと資料を読んでいました。カタカタという音のあと、音がしなくなりました。
+      note: 「読んでいました」＝その時、読んでいる途中だった。「カタカタ」＝かたい物が、何回も軽く当たる音。
+      en: I was reading the material with Fujii-san by the window. Then I heard a rattling sound. After that, it went quiet.
+    teach: { words: [カタカタ, 窓], grammar: [g-te-ita] }
+    next: buchou_call
+
+  buchou_call:
+    type: line
+    speaker: yamamoto
+    text: 今、ビルの管理会社に電話した。修理の人は、四時ごろ来てくれる。……今日は、長い午後になりそうだな。
+    source: authored
+    hints:
+      ja: 部長は、ビルの会社に電話しました。直す人は四時に来ます。それまで、大変な午後になるだろう、と思っています。
+      note: 「なりそうだ」＝ようすを見て、そうなると思う。「管理会社」＝ビルやアパートの世話をする会社。「修理」＝こわれた物を直すこと。
+      en: I've just called the building's management company. The repairman will come at about four. ...Looks like it's going to be a long afternoon.
+    teach: { words: [管理会社, 修理], grammar: [g-sou-desu-yousou] }
+    next: n_heat
+
+  n_heat:
+    type: line
+    text: 窓からの日差しで、部屋はどんどん暑くなる。机の上の温度計は、もう三十度を超えた。みんなの手が、だんだん遅くなってきた。
+    source: authored
+    hints:
+      ja: 部屋が、どんどん暑くなっています。三十度より高くなりました。みんな、仕事がゆっくりになってきました。
+      note: 「日差し」＝太陽の光。「温度計」＝温度をはかる道具。「超える」＝それより上になる。
+      en: With the sun through the windows, the room keeps getting hotter. The thermometer on the desk is already over thirty degrees. Everyone's hands are slowing down.
+    teach: { words: [日差し, 温度計, 超える] }
+    next: c_suggest
+
+  # Options 1 and 2 fine; option 3 (sending the intern home on her own say) is the slip → buchou_slip → c_suggest_again.
+  c_suggest:
+    type: choice
+    text: 隣の林さんが、ハンカチで額をふいている。何か、言おうか。
+    source: authored
+    hints:
+      ja: 林さんは、暑くて汗をかいています。何と言いますか。
+      note: 「額」＝顔の、目の上の所。「ふく」＝布などで、水などを取る。
+      en: Lin-san next to me is wiping her forehead with a handkerchief. Should I say something?
+    options:
+      - { text: 林さん、大丈夫ですか。水を、たくさん飲んでくださいね。, en: "Lin-san, are you all right? Drink lots of water.", next: buchou_decide }
+      - { text: 部長、窓のブラインドを下ろしましょうか。, en: "Boss, shall I lower the blinds?", next: buchou_decide }
+      - text: 林さん、暑いから、今日はもう帰っていいですよ。
+        en: "Lin-san, it's so hot, you can go home for today."
+        next: buchou_slip
+        etiquette:
+          ja: インターンの学生が帰る時間は、ふつう、責任のある人が決めます。教える立場でも、部長に聞かずに「帰っていい」と言うと、林さんも部長も困ってしまうかもしれません。まず、部長に相談するといいです。
+          en: When an intern can go home is usually decided by the person in charge. Even as her mentor, telling her she can leave without asking the boss can put both her and the boss in an awkward spot. It's better to ask the boss first.
+
+  buchou_slip:
+    type: line
+    speaker: yamamoto
+    text: 心配してくれるのは、うれしいよ。でも、それを決めるのは、私だ。林さんの時間は、大学とも約束しているからね。
+    source: authored
+    hints:
+      ja: 部長は、林さんが帰るかどうかは、部長が決めると言っています。大学とも約束があります。
+      note: 「決めるのは、私だ」＝決める人は私だ。「約束する」＝前に、こうすると決めておく。
+      en: I'm glad you're looking out for her. But that's my decision. Lin-san's hours are agreed with her university, too.
+    next: c_suggest_again
+
+  c_suggest_again:
+    type: choice
+    text: たしかに、そうだ。林さんが、困った顔でこちらを見ている。
+    source: authored
+    hints:
+      ja: 部長の言う通りです。部長と林さんに、何と言いますか。
+      note: 「たしかに」＝本当に、その通り。
+      en: That's true. Lin-san is looking at me, unsure what to do.
+    options:
+      - { text: すみません、勝手なことを言いました。部長、どうしましょうか。, en: "Sorry, I spoke out of turn. Boss, what shall we do?", next: buchou_decide }
+      - { text: 失礼しました。林さん、ごめんなさい。部長に決めていただきます。, en: "My mistake. Sorry, Lin-san. We'll let the boss decide.", next: buchou_decide }
+
+  buchou_decide:
+    type: line
+    speaker: yamamoto
+    text: よし、決めた。修理が終わるまで、みんな五階の会議室に移ろう。あそこはエアコンが別だ。ノートパソコンだけ持って。水も、ちゃんと飲むんだぞ。
+    source: authored
+    hints:
+      ja: 部長が決めました。五階の、別の部屋に行きます。そこのエアコンは動いています。パソコンを持って行きます。
+      note: 「移る」＝ほかの場所に行く。「別」＝ちがうもの、同じではないもの。
+      en: Right, I've decided. Until the repair's done, we'll all move to the meeting room on the fifth floor. It has its own air conditioning. Just bring your laptops. And drink plenty of water, mind.
+    teach: { words: [移る, 別] }
+    next: takahashi_server
+
+  takahashi_server:
+    type: line
+    speaker: takahashi
+    text: 僕、サーバー室も見てきました。あっちのエアコンは別やから、大丈夫そうです。温度も、いつも通りでした。
+    source: authored
+    hints:
+      ja: 高橋さんは、サーバーの部屋を見ました。そこのエアコンは動いていて、問題はなさそうです。
+      note: 「大丈夫そう」＝見て、大丈夫だと思う。「別やから」＝「別だから」の関西の言い方。「いつも通り」＝いつもと同じ。
+      en: I had a look at the server room too. The air conditioning in there is separate, so it looks fine. The temperature was normal as well.
+    teach: { words: [温度, いつも通り], grammar: [g-sou-desu-yousou] }
+    next: n_move
+
+  n_move:
+    type: line
+    text: 五階の会議室は、別の世界みたいに涼しかった。七人で、長い机にノートパソコンを並べた。
+    source: authored
+    hints:
+      ja: 五階の部屋は、とても涼しかったです。みんなで、机にパソコンを置きました。
+      note: 「〜みたいに」＝〜のように。「世界」＝ここでは、場所や空気がまったくちがうこと。
+      en: The fifth-floor meeting room was cool, like another world. The seven of us lined our laptops up along the long table.
+    teach: { words: [世界] }
+    next: lin_taichu
+
+  lin_taichu:
+    type: line
+    speaker: lin
+    text: 台中も、夏はとても暑いです。でも、日本の夏は、湿気が多いですね。シャツが、体にくっつきます。
+    source: authored
+    hints:
+      ja: 林さんの町も、夏は暑いです。でも、日本の夏は、空気がしめっています。
+      note: 「湿気」＝空気の中の水分。「くっつく」＝ぴったりとつく。
+      en: In Taichung the summer is very hot too. But Japanese summers are so humid. My shirt sticks to me.
+    teach: { words: [湿気, くっつく] }
+    next: repair
+
+  repair:
+    type: line
+    speaker: 修理の人
+    text: お待たせしました。屋上の室外機のファンが、止まっていました。部品を替えるので、一時間ぐらいかかりそうです。六時前には、また動きそうですよ。
+    source: authored
+    hints:
+      ja: 直す人が来ました。屋上の機械が止まっていました。直すのに、一時間ぐらいかかると思います。六時までに動くでしょう。
+      note: 「止まっていました」＝来て見た時には、もう止まった状態だった。「かかりそう」「動きそう」＝ようすを見て、そう思う。「室外機」＝エアコンの、外に置く機械。
+      en: Sorry to keep you waiting. The fan on the outdoor unit on the roof had stopped. I'll need to change a part, so it looks like about an hour. It should be running again before six.
+    teach: { words: [屋上, 室外機, ファン, 部品], grammar: [g-te-ita, g-sou-desu-yousou] }
+    next: buchou_after
+
+  buchou_after:
+    type: line
+    speaker: yamamoto
+    text: そうか、ありがとう。じゃあ、今日は最後まで、ここでやろう。猛暑日に止まるなんて、エアコンも、暑さにまいったのかもしれないな。
+    source: authored
+    hints:
+      ja: 部長は、今日は最後まで、この部屋で仕事をすると決めました。エアコンも暑くて大変だったのかも、と冗談を言っています。
+      note: 「〜なんて」＝おどろきの気持ちを表す。「まいる」＝ここでは、大変で弱ってしまう。
+      en: I see, thank you. Then we'll stay here till the end of the day. Stopping on the hottest day of the year... maybe the air conditioner couldn't take the heat either.
+    teach: { words: [まいる] }
+    next: close
+
+  close:
+    type: line
+    text: 五時過ぎ、藤井さんが開発部を見に行って、「涼しくなっています！」と戻ってきた。林さんは、窓の外の白い道を見て、小さく笑った。
+    source: authored
+    hints:
+      ja: 五時すぎに、藤井さんが元の部屋を見に行きました。エアコンが直って、涼しくなっていました。
+      note: 「〜過ぎ」＝その時間より、少しあと。「戻ってくる」＝元の場所に帰ってくる。
+      en: A little after five, Fujii-san went to check the development office and came back saying, "It's cool again!" Lin-san looked out at the white road and smiled a little.
+    next: done
+
+  done:
+    type: end

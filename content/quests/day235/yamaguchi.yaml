@@ -1,0 +1,328 @@
+# Day 235, 夜 a little after 七時 at グリーンハイツ's ground-floor postboxes (Thursday 22 July 2027; slot home; all
+#   profiles; story ruling 5; C). The first 猛暑日 (news 235: the city's cool spots, the 図書館 among them). 山口さん
+#   (205) fans herself with a library うちわ printed 「夏休みは、図書館へ　市立図書館」 (new canon). Thursday is her day
+#   off (she works Mon/Wed/Fri mornings, canon 114); she tells of yesterday, Wed 21 July, her first day at work in the
+#   school summer holidays (the term ended Tue 20): when she got there before 九時, children were already queueing at
+#   the door; in the 子ども室 two boys were fighting over an insect 図鑑 for their 自由研究; a girl was still dithering
+#   in front of the shelves over her 読書感想文 book while her mother said 早く決めなさい; older people came in to cool
+#   off (news 235). The 館長 told the children: you don't need to write well; write in your own words (canon 199's
+#   館長). The player's summer book (flag `summer_book`, canon 223) is half read; she means to borrow one of the other
+#   two of 山口さん's three picks at the weekend (nothing arranged). Saying the library must be noisy with children in
+#   the holidays is the slip (山口さん: a lively library is a happy thing). 山口さん: Saturday mornings are full of
+#   children (the 読み聞かせの会 at 十時); after noon it is quiet, so no need to come early; a card can be made at the
+#   counter in five minutes (canon 185). She gives the player her spare うちわ.
+# Canon before today: 114 (her library job, Mon/Wed/Fri 九時〜一時), 185 (the three picks; a card in five minutes),
+#   199 (the 館長's joke about 感想文; the course), 211/216 (the Saturday 読み聞かせの会 in July, 十時), 223 (the summer
+#   book, flag `summer_book` = chizu | asagohan | kawa), ruling 1 (Tue 20 schools break up).
+# Flow: open → y_hello → c_hello (both fine) → y_yesterday (ていた: target) → y_kids (ていた: target) → y_girl (ていた:
+#   target) → y_kanchou (必要はない: target) → c_kansou (choice; etiquette: noisy children → y_slip → c_kansou_again) →
+#   y_lively → b_chizu / b_asagohan / b_kawa (flag summer_book) → n_chizu | n_asagohan | n_kawa | n_book → c_borrow
+#   (both fine) → y_early (必要はない: target) → y_uchiwa → close → done.
+# Grammar (bring-back targets, every profile, no variants):
+#   g-te-ita: y_yesterday (入り口の前に、もう子どもたちが並んでいたの: the state use), y_kids (図鑑を取り合っていたわ: in
+#     progress), y_girl (まだ本棚の前で迷っていたの). New vs day26/day27 and day235-aircon-office: a librarian's morning.
+#   g-ru-hitsuyou: y_kanchou (上手に書く必要はない。自分の言葉で書けばいい), y_early (朝早く来る必要はないのよ). New vs
+#     day34, day151 and day234-office-rules: book reports, and when to visit the library.
+# Speech: 山口さん polite-warm with friendly endings (〜わ, 〜のよ, 〜かしら); the 館長 quoted plain; the player polite to
+#   her (no first person but 私), so no variants.
+# Etiquette point (hedged): calling the children noisy to someone who works for them can sound like a complaint about
+#   them; people usually say how lively or busy it must be instead.
+# validate warnings kept: 自由研究, 読書感想文 (glossed), the three book titles and 二冊 (merged, not taught), 作れる
+#   (potential form in y_early).
+# Reads: summer_book (chizu | asagohan | kawa; unset → n_book). Flags set: none.
+id: day235-yamaguchi
+title: 夜・夏休みの図書館
+review: ai-checked
+start: open
+readings:
+  七時: しちじ
+  午前中: ごぜんちゅう
+  今夜: こんや
+  九時: くじ
+  十時: じゅうじ
+  五分: ごふん
+  市立図書館: しりつとしょかん
+  子ども室: こどもしつ
+  読み聞かせ: よみきかせ
+  自由研究: じゆうけんきゅう
+  読書感想文: どくしょかんそうぶん
+  感想文: かんそうぶん
+  館長: かんちょう
+  猛暑日: もうしょび
+  夏休みの地図: なつやすみのちず
+  ひとり旅の朝ごはん: ひとりたびのあさごはん
+  川の音を聞く: かわのおとをきく
+  図鑑: ずかん
+  二冊: にさつ
+  一本: いっぽん
+  上手: じょうず
+  水曜日: すいようび
+  木曜日: もくようび
+  昨日: きのう
+  涼み: { reading: すずみ, base: 涼む }
+senses:
+  うちわ: 1419250                      # 団扇 (a hand fan), not 内輪
+  自由研究: { gloss: "independent summer project (school homework)" }
+  読書感想文: { gloss: "book report (essay on a book you've read)" }
+  図鑑: 1370370
+  取り合う: { id: 1327000, sense: 2 }  # 図鑑を取り合う: "to scramble for"
+  迷う: { id: 1532710, sense: 2 }      # "to waver, to hesitate"
+  館長: 1216240
+  にぎやか: { id: 1463480, sense: 2 }  # "lively"
+  あおぐ: { id: 1609000, sense: 1 }    # 扇ぐ "to fan", not 仰ぐ
+  涼む: 1554380
+  郵便受け: 1747000
+  言葉: { id: 1264540, sense: 2 }      # 自分の言葉で書く: "words, expression"
+  カウンター: { id: 1036930, sense: 2 } # "(service) counter"
+nodes:
+  open:
+    type: line
+    text: 夜の七時過ぎ。グリーンハイツの郵便受けの前で、山口さんが、うちわでゆっくりあおいでいた。うちわには、「夏休みは、図書館へ　市立図書館」と書いてある。
+    source: authored
+    hints:
+      ja: 夜、アパートの入り口で、山口さんに会いました。山口さんは、図書館のうちわを使っています。
+      note: 「うちわ」＝手で動かして、風を作る道具。「あおぐ」＝うちわなどで、風を送る。「郵便受け」＝手紙が入る箱。
+      en: Just after seven in the evening. In front of the postboxes at Green Heights, Yamaguchi-san is slowly fanning herself. The fan says "Summer holidays? Come to the library. City Library."
+    teach: { words: [うちわ, あおぐ, 郵便受け] }
+    next: y_hello
+
+  y_hello:
+    type: line
+    speaker: yamaguchi
+    text: あら、{player}さん、お帰りなさい。今日は本当に暑かったわねえ。猛暑日ですって。
+    source: authored
+    hints:
+      ja: 山口さんは、今日はとても暑かったと言っています。
+      note: 「〜ですって」＝人から聞いたことを伝える、話し言葉。「猛暑日」＝三十五度以上の、とても暑い日。
+      en: Oh, welcome home. It was really hot today, wasn't it? They're saying it was over thirty-five.
+    teach: { words: [猛暑日] }
+    next: c_hello
+
+  # Both fine (not tracked).
+  c_hello:
+    type: choice
+    text: 山口さんのうちわの風が、こちらにも少し届く。
+    source: authored
+    hints:
+      ja: 山口さんに、あいさつをしましょう。どちらを選んでもいいです。
+      note: 「届く」＝ここでは、風がこちらまで来る。
+      en: A little of the breeze from her fan reaches me too.
+    options:
+      - { text: ただいま。会社のエアコンが止まって、大変でした。, en: "I'm home. The air conditioning broke down at work. It was rough.", next: y_yesterday }
+      - { text: こんばんは。今日は、図書館はお休みでしたか。, en: "Good evening. Were you off from the library today?", next: y_yesterday }
+
+  y_yesterday:
+    type: line
+    speaker: yamaguchi
+    text: 今日は木曜日だから、私はお休み。でも、昨日がすごかったのよ。夏休みに入って、最初の水曜日でしょう？ 九時前に着いたら、入り口の前に、もう子どもたちが並んでいたの。
+    source: authored
+    hints:
+      ja: 山口さんは、昨日のことを話しています。図書館に着いた時、子どもたちは、もう入り口で待っていました。
+      note: 「並んでいた」＝着いた時には、もう並んでいる状態だった。「夏休みに入る」＝夏休みが始まる。
+      en: It's Thursday, so I'm off today. But yesterday was something. The first Wednesday of the summer holidays, you see. When I got there before nine, there were already children queueing at the door.
+    teach: { words: [夏休み, 入り口], grammar: [g-te-ita] }
+    next: y_kids
+
+  y_kids:
+    type: line
+    speaker: yamaguchi
+    text: 子ども室に行ったら、男の子が二人、虫の図鑑を取り合っていたわ。二人とも、自由研究にカブトムシを調べるんですって。
+    source: authored
+    hints:
+      ja: 子どもの部屋で、男の子が二人、一つの本を「ぼくの！」と取り合っていました。夏休みの宿題で、虫を調べたいそうです。
+      note: 「取り合っていた」＝その時、取り合っている途中だった。「取り合う」＝一つの物を、二人以上でとろうとする。「自由研究」＝夏休みの宿題で、自分で決めたことを調べる。
+      en: When I went into the children's room, two boys were fighting over an insect guide. They're both doing rhinoceros beetles for their summer project, apparently.
+    teach: { words: [図鑑, 取り合う, 自由研究, 虫], grammar: [g-te-ita] }
+    next: y_girl
+
+  y_girl:
+    type: line
+    speaker: yamaguchi
+    text: 女の子は、読書感想文の本を探していたの。お母さんは「早く決めなさい」って言っていたけど、その子は、お昼になっても、まだ本棚の前で迷っていたのよ。
+    source: authored
+    hints:
+      ja: 女の子は、感想文を書くための本を、長い時間えらんでいました。お昼になっても、まだ決まりませんでした。
+      note: 「迷っていた」＝その時も、まだ決められない状態が続いていた。「迷う」＝どれにするか、決められない。「本棚」＝本を並べる棚。
+      en: A girl was looking for a book for her book report. Her mother kept saying "Hurry up and decide", but even at noon she was still standing in front of the shelves, unable to choose.
+    teach: { words: [読書感想文, 迷う, 本棚], grammar: [g-te-ita] }
+    next: y_kanchou
+
+  y_kanchou:
+    type: line
+    speaker: yamaguchi
+    text: 館長がね、その子に言っていたの。「感想文は、上手に書く必要はない。自分の言葉で書けばいい」って。……ほら、あの館長、感想文が好きな子なんていないって、いつも言っているでしょう。
+    source: authored
+    hints:
+      ja: 図書館のいちばん上の人は、感想文は上手でなくてもいい、自分の言葉で書けばいい、と言いました。
+      note: 「書く必要はない」＝書かなくてもいい。「館長」＝図書館などの、いちばん上の人。「〜って」＝人の言ったことを伝える話し言葉。
+      en: The head librarian said something to her. "A book report doesn't need to be well written. Just write it in your own words." ...You know how the head librarian's always saying no child actually likes book reports.
+    teach: { words: [館長, 上手, 言葉], grammar: [g-ru-hitsuyou] }
+    next: c_kansou
+
+  # Options 1 and 2 fine; option 3 (the children must be noisy) is the slip → y_slip → c_kansou_again.
+  c_kansou:
+    type: choice
+    text: 山口さんは、うちわを止めて、楽しそうに笑っている。
+    source: authored
+    hints:
+      ja: 山口さんの話に、こたえましょう。
+      note: 「楽しそうに」＝見ると、楽しいように見える様子で。
+      en: Yamaguchi-san stops fanning and laughs, looking pleased.
+    options:
+      - { text: いい言葉ですね。私も子どものころに、聞きたかったです。, en: "That's lovely advice. I wish I'd heard it as a child.", next: y_lively }
+      - { text: 夏休みの図書館は、にぎやかなんですね。, en: "So the library's lively in the summer holidays.", next: y_lively }
+      - text: 子どもがたくさんいると、図書館なのに、うるさそうですね。
+        en: "With all those children, it must be noisy for a library."
+        next: y_slip
+        etiquette:
+          ja: 子どもたちのために働いている人に、子どもが「うるさい」と言うと、その子たちのことを悪く言っているように聞こえることがあります。「にぎやかですね」「大変ですね」のような言い方のほうが、相手も話しやすいです。
+          en: Telling someone who works for the children that they must be noisy can sound like a complaint about them. Something like "it must be lively" or "that sounds busy" is easier for the other person to take.
+
+  y_slip:
+    type: line
+    speaker: yamaguchi
+    text: そうねえ、静かではないわね。でも、夏休みの図書館がにぎやかなのは、うれしいことなのよ。本を読みに来てくれる子が、たくさんいるってことだもの。
+    source: authored
+    hints:
+      ja: 山口さんは、子どもが多くて静かではないけれど、それはうれしいことだと言っています。
+      note: 「にぎやか」＝人がたくさんいて、明るく、元気な様子。「〜もの」＝理由を言う、やわらかい言い方。
+      en: Well, it isn't quiet, no. But a lively library in the summer holidays is a happy thing. It means lots of children are coming to read.
+    teach: { words: [にぎやか] }
+    next: c_kansou_again
+
+  c_kansou_again:
+    type: choice
+    text: 言い方が、よくなかった。
+    source: authored
+    hints:
+      ja: 言い方が、よくありませんでした。山口さんに、何と言いますか。
+      note: 「言い方」＝言う方法、言葉の選び方。
+      en: That came out wrong.
+    options:
+      - { text: すみません、言い方がよくなかったです。にぎやかで、いいですね。, en: "Sorry, I put that badly. It's nice that it's so lively.", next: y_lively }
+      - { text: そうですね。たくさん来てくれるのは、うれしいですね。, en: "You're right. It's lovely that so many come.", next: y_lively }
+
+  y_lively:
+    type: line
+    speaker: yamaguchi
+    text: 昨日は、お年寄りの方も、涼みに来ていたわ。ニュースでも、暑い日は図書館へって言っていたでしょう？ {player}さんは、夏の本、何か読んでいる？
+    source: authored
+    hints:
+      ja: 暑いので、年をとった人も、図書館に来ました。山口さんは、夏に読む本を読んでいるか、聞いています。
+      note: 「涼む」＝涼しい所で、暑さを休める。「お年寄りの方」＝年をとった人を、ていねいに言う言い方。
+      en: Older people came in to cool off yesterday, too. The news said to go to the library on hot days, didn't it? Are you reading any summer books yourself?
+    teach: { words: [涼む] }
+    next: b_chizu
+
+  b_chizu:
+    type: branch
+    if: { flag: summer_book, equals: chizu }
+    then: n_chizu
+    else: b_asagohan
+
+  b_asagohan:
+    type: branch
+    if: { flag: summer_book, equals: asagohan }
+    then: n_asagohan
+    else: b_kawa
+
+  b_kawa:
+    type: branch
+    if: { flag: summer_book, equals: kawa }
+    then: n_kawa
+    else: n_book
+
+  n_chizu:
+    type: line
+    text: ひだまり書店で買った『夏休みの地図』は、もう半分まで読んだ。山口さんのおすすめの三冊の、残りの二冊も気になっている。
+    source: authored
+    hints:
+      ja: 本屋で買った本を、半分読みました。山口さんがすすめた、ほかの二つの本も読みたいです。
+      note: 「半分」＝二つに分けた一つ。「残り」＝のこっているもの。
+      en: I'm already halfway through "The Summer Holiday Map", the one I bought at Hidamari Books. I'm curious about the other two of Yamaguchi-san's three picks, too.
+    teach: { words: [半分, 残り] }
+    next: c_borrow
+
+  n_asagohan:
+    type: line
+    text: ひだまり書店で買った『ひとり旅の朝ごはん』は、もう半分まで読んだ。山口さんのおすすめの三冊の、残りの二冊も気になっている。
+    source: authored
+    hints:
+      ja: 本屋で買った本を、半分読みました。山口さんがすすめた、ほかの二つの本も読みたいです。
+      note: 「半分」＝二つに分けた一つ。「残り」＝のこっているもの。
+      en: I'm already halfway through "Breakfasts of a Solo Traveller", the one I bought at Hidamari Books. I'm curious about the other two of Yamaguchi-san's three picks, too.
+    teach: { words: [半分, 残り] }
+    next: c_borrow
+
+  n_kawa:
+    type: line
+    text: ひだまり書店で買った『川の音を聞く』は、もう半分まで読んだ。山口さんのおすすめの三冊の、残りの二冊も気になっている。
+    source: authored
+    hints:
+      ja: 本屋で買った本を、半分読みました。山口さんがすすめた、ほかの二つの本も読みたいです。
+      note: 「半分」＝二つに分けた一つ。「残り」＝のこっているもの。
+      en: I'm already halfway through "Listening to the River", the one I bought at Hidamari Books. I'm curious about the other two of Yamaguchi-san's three picks, too.
+    teach: { words: [半分, 残り] }
+    next: c_borrow
+
+  n_book:
+    type: line
+    text: ひだまり書店で買った夏の本は、もう半分まで読んだ。山口さんのおすすめの三冊の、残りの二冊も気になっている。
+    source: authored
+    hints:
+      ja: 本屋で買った本を、半分読みました。山口さんがすすめた、ほかの二つの本も読みたいです。
+      note: 「半分」＝二つに分けた一つ。「残り」＝のこっているもの。
+      en: I'm already halfway through the summer book I bought at Hidamari Books. I'm curious about the other two of Yamaguchi-san's three picks, too.
+    teach: { words: [半分, 残り] }
+    next: c_borrow
+
+  # Both fine (not tracked; nothing arranged).
+  c_borrow:
+    type: choice
+    text: 今度は、図書館で借りてみようか。
+    source: authored
+    hints:
+      ja: 山口さんに、本の話をしましょう。図書館で本を借りたいと伝えます。どちらを選んでもいいです。
+      note: 「借りる」＝人の物を、あとで返す約束で使う。
+      en: Maybe this time I'll borrow one from the library.
+    options:
+      - { text: 山口さんのおすすめ、半分まで読みました。残りの二冊は、週末に図書館で借りたいです。, en: "I'm halfway through one of your picks. I'd like to borrow the other two from the library at the weekend.", next: y_early }
+      - { text: 週末、図書館に行ってみます。何時ごろがいいですか。, en: "I'll try going to the library at the weekend. What time's best?", next: y_early }
+
+  y_early:
+    type: line
+    speaker: yamaguchi
+    text: うれしいわ。土曜日の午前中は、十時の読み聞かせの会もあって、子どもでいっぱいなの。でも、お昼を過ぎると静かになるから、朝早く来る必要はないのよ。カードがまだなら、カウンターで五分で作れるわ。
+    source: authored
+    hints:
+      ja: 土曜日の朝は、子どもがたくさんいます。お昼のあとは静かなので、朝早く行かなくてもいいです。図書館のカードは、すぐ作れます。
+      note: 「来る必要はない」＝来なくてもいい。「午前中」＝朝から十二時まで。「カウンター」＝図書館などで、本を借りたり返したりする所。
+      en: How lovely. On Saturday mornings there's the ten o'clock read-aloud too, so it's full of children. But it gets quiet after noon, so there's no need to come early. If you haven't got a card yet, they make one at the counter in five minutes.
+    teach: { words: [午前中, カウンター], grammar: [g-ru-hitsuyou] }
+    next: y_uchiwa
+
+  y_uchiwa:
+    type: line
+    speaker: yamaguchi
+    text: あ、そうだ。このうちわ、図書館でもう一本もらったの。よかったら、一本どうぞ。今夜も、暑くなりそうだから。
+    source: authored
+    hints:
+      ja: 山口さんは、図書館のうちわを、もう一つ持っていました。それを、{player}さんにくれます。
+      note: 「もう一本」＝もう一つ（うちわは「本」で数える）。「よかったら」＝いやでなければ。
+      en: Oh, I know. I got another one of these fans at the library. Have one, if you like. It looks like it'll be another hot night.
+    teach: { words: [今夜] }
+    next: close
+
+  close:
+    type: line
+    text: 山口さんにお礼を言って、エレベーターに乗った。もらったうちわで、顔をあおぐ。夏休みの子どもたちの声が、少し聞こえるような気がした。
+    source: authored
+    hints:
+      ja: うちわをもらって、部屋に帰ります。うちわで、顔に風を送りました。
+      note: 「〜ような気がする」＝はっきりではないが、そう感じる。「お礼を言う」＝ありがとうと言う。
+      en: I thank her and get into the lift. I fan my face with the fan she gave me. I almost feel I can hear the children of the summer holidays.
+    teach: { words: [お礼] }
+    next: done
+
+  done:
+    type: end
