@@ -18,3 +18,7 @@ No Gemini in Build 34: the controller does the language review and records it wi
 - Pins: 拝啓 1472260, 厳しい 1262530/3 (harsh weather), 続く 1405790/1, お土産 1002500/2, 一行 1576020 (いちぎょう), 浮かぶ 1497430/3 (come to mind), 寄る 1219680/3, 無理 1530970/5; glosses 暑中見舞い, 暑中お見舞い, 巾着, 盛夏, 水ようかん.
 - validate warnings kept: 三十四度, 八十五円, 令和九年 (merged, not taught); 暑中見舞い／暑中お見舞い／巾着／盛夏／水ようかん (glossed); 書ける, 会える (potential forms).
 - Sources: authored (暑中見舞い formula is the standard set phrase).
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. The 巾着 agrees with canon 155 (おばあちゃん's 紺 浴衣 with white 朝顔); あと二十五日 to 13 Aug is right; はがき 八十五円. Set `review: ai-checked`.

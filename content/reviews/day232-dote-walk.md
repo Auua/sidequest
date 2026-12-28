@@ -18,3 +18,7 @@ No Gemini in Build 34: the controller does the language review and records it wi
 - Pins: 土手 1445370/1, 下見 1184830/1, 早い者勝ち 2018160 (merged by readings), 傾く 1578210/2 (sun going down), 渡る 1444680/1, 茂る 1533740 (kana しげる), 隠れる 1170660/2; glosses 有料席, 向こう岸, 虫よけ.
 - validate warnings kept: ハルト (name), 有料席／向こう岸／虫よけ (glossed), 下流側, 六時半, 七時半 (merged, not taught).
 - Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. The spot (on the 土手, just downstream of the big 桜 before the second 橋) agrees with the controller ruling; the player herself drops the sheet idea. Set `review: ai-checked`.

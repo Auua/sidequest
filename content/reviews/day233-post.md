@@ -18,3 +18,7 @@ No Gemini in Build 34: the controller does the language review and records it wi
 - Pins: 合う 1284430/2, 預かる 1544970/1, 変わる 1510790/1, 寄る 1219680/3, 端 1581610/1, 年配 1469090/2, 助かる 1344380/3, 高い 1283190/2; glosses 暑中見舞い, 記載台, 番号札, 定形, 郵便料金, 住所録.
 - validate warnings kept: prices and 十月一日／二十一番 (merged, not taught), glossed words, お待ち.
 - Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. The 十月 postage rise to 九十五円 is in-game canon (fiction); the player is told to take a number, which fits 郵便局 practice. Set `review: ai-checked`.

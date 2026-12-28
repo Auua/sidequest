@@ -19,3 +19,7 @@ No Gemini in Build 34: the controller does the language review and records it wi
 - Pins: 案内 1154860/1, 打ち込む 1581440/4 (input data), 給湯室 2657750 (merged); glosses 林美玲, 林さん, 指導係, 入館証, 加油 (reading じゃーよう), 報連相 (reading ほうれんそう, as day4).
 - validate warnings kept: 入館証／指導係／報連相 (glossed), はやしさん (kana, the slip), スタンドアップミーティング (branch only), せる (させていただきます).
 - Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. 林さん's slip 初めてので is natural and not commented on; りん, not はやし; 報連相 and 加油 are new situations. Set `review: ai-checked`.
