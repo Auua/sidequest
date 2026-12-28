@@ -15,3 +15,7 @@ No Gemini in Build 35: the controller does the language review and records it wi
 - Pins: 言葉 1264540/2 (word), 楽しみ 1207250/2 (looking forward to); glosses for 林さん, 加油, 報連相 (as day 233). Readings: 林さん りんさん, 日本 にほん (read にっぽん), 白地 しろじ, 笑 わら, 色紙 しきし, 加油 じゃーよう.
 - validate warnings kept: 報連相 (glossed), 働ける (potential, not taught), 三年間／五番 (counters), せる in 困らせる.
 - Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. Five o'clock farewell with the 寄せ書き and 扇子 as ruled; 林さん is not corrected; she returns her card (rule five). Set `review: ai-checked`.

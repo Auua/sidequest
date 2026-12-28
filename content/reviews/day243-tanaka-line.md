@@ -14,3 +14,7 @@ No Gemini in Build 35: the controller does the language review and records it wi
 - **Repeats (the all-profile home is day243-lin-farewell):** g-yo-ne on t_answer (お盆のあとなんだよね？ — checking what she heard), t_cost (一番悩むところだよね), t_obon (十三日から実家だよね); g-okage-de on t_okage (お客様の話をちゃんと聞いたおかげだよ) and close (田中先輩のひな形のおかげで — the plan's 先輩のおかげで, in the player's thought).
 - Pins: 見出し 1259710/1 (heading), 入れ物 1587840/1 (container; the lookup picked ワンタン); ひな形 glossed. Readings: 林さん りんさん, 二人 ふたり (read ににん), 三日 みっか, 見積書 みつもりしょ, 笑 わら, merged amounts and times.
 - Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. 田中先輩's booking tip agrees with canon 215; she keeps the client's numbers off LINE. Set `review: ai-checked`.

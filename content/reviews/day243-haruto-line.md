@@ -13,3 +13,7 @@ No Gemini in Build 35: the controller does the language review and records it wi
 - Pins: 外回り 1203420/2, 張り切る 1427870/1, 休む 1227560/2 (rest); 指導係 glossed. Readings: 四日間 よっかかん, 七月四日 しちがつよっか (both read よんにち), 着 ちゃく (十二時二十二分着), 笑 わら.
 - New canon to watch: ハルト's お盆 is in town with a 墓参り at 若葉台 on Fri 13 Aug; c_bye option 2 (お盆の前に、また会おうね) is not tracked and fixes no date.
 - Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. ハルト at 若葉台 on the 13th for the 墓参り; the 梅酒 of 4 July agrees with canon 217. Set `review: ai-checked`.
