@@ -16,3 +16,7 @@ No Gemini in Build 34: the controller does the language review and records it wi
 - Pins: 猛暑日 2131970, 点検 1441540, 修理 1332400, 湿気 1320410, 移る 1158210/1, 部品 1499480, ファン 1108540/2 (electric fan), 屋上 1182710, ランプ 1140360, 戻る 1535880/2, 別 1509430/2, 超える 1593070/2, 動く 1451210/2, まいる 1302070/5; gloss 室外機. Readings: コピー機, 温度計, いつも通り (merged), 林さん, the numbers. コピー機's card reads コピーき (katakana from kuromoji; agent A's engine task may change it).
 - validate warnings kept: 三十五度, 三十度, 一時半, 五階, サーバー室 (merged, not taught), 室外機 (glossed), せる (お待たせしました).
 - No typed node (the plan row is C only). Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. Seven people in the 五階 会議室 is the right count with 林さん; 部長 decides. Set `review: ai-checked`.

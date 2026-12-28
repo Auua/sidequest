@@ -18,3 +18,7 @@ No Gemini in Build 34: the controller does the language review and records it wi
 - Pins: ロック 1147600 (lock, not rock), かざす 1634190/2, 一通り 1164910/1, 破る 1471200/5, 着ける 1495770/3, 持ち出す 1315600/1, 電源 1443220/1, 離れる 1550840/2, 記録 1223440/1, 共連れ 2592560, 資料 1312820; gloss 入館カード. Readings: 林さん, 一通り, 入館カード, 共連れ and the numbers. I replaced しまう with 入れておく (a しまう pin would also hit the auxiliary てしまう in lin_forgot).
 - validate warnings kept: 一時半 (merged time, not taught), 入館カード (glossed), 持ち出せる (potential form in options, not taught).
 - No typed node (the plan row is C only). Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. 林さん's slips (机の上で置いて, 勉強いたしました) are natural and not corrected; 高橋さん's 共連れ explanation in Kansai. Set `review: ai-checked`.

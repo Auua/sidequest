@@ -17,3 +17,7 @@ No Gemini in Build 34: the controller does the language review and records it wi
 - Pins: 古紙 1659930, お年寄り 2859199, 蒲焼 1209050, 国産 1286590, 最後尾 2134380, 山椒 1303250, タレ 1370860/1 (sauce, not a TV personality), つやつや 1598100, 奥 1179320/1, わずか 1240750/1, 身 1365520/4 (meat of a fish), 寄る 1219680/3; glosses きざみうなぎ, 取り置き (JMdict 2475930 is too general; reading pinned with base 取り置き so the card is the noun とりおき). Readings: 一尾 いちび, 十分 じゅっぷん (noun), the prices.
 - validate warnings kept: 六時半, 十五分, the merged prices, 一パック (not taught), きざみうなぎ (glossed), 取り置く／せる／お待ち／買える (polite and potential forms in 店員 lines).
 - Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. 土用の丑の日 Wed 21 July and the 古紙 morning agree with the rulings; prices are new canon. Set `review: ai-checked`.

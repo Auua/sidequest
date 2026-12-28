@@ -17,3 +17,7 @@ No Gemini in Build 34: the controller does the language review and records it wi
 - Pins: うちわ 1419250 (団扇), あおぐ 1609000/1 (扇ぐ), 郵便受け 1747000, 図鑑 1370370, 取り合う 1327000/2, 迷う 1532710/2, 館長 1216240, にぎやか 1463480/2, 涼む 1554380, 言葉 1264540/2, カウンター 1036930/2; glosses 自由研究, 読書感想文. Readings: the book titles, 子ども室, 読み聞かせ, 午前中, 今夜, 涼み (base 涼む).
 - validate warnings kept: 自由研究, 読書感想文 (glossed), the three titles and 二冊 (merged, not taught), 作れる (potential form).
 - No typed node (the plan row is C only). Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. Thursday is 山口さん's day off (canon 114, 171); reads summer_book. Set `review: ai-checked`.
