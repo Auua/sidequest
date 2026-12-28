@@ -16,3 +16,7 @@ No Gemini in Build 34: the controller does the language review and records it wi
 - Pins: 無理 1530970/5, 戻る 1535880/2, 土手 1445370/1; glosses for 河川敷 (as day227), 有料席, 先着順, 場所取り, 大暑 (JMdict's "blistering heat" was not the 二十四節気), レジャーシート (merged; kuromoji splits it). Readings: 林さん りんさん, 日本 にほん (it read にっぽん), 何の なんの (it read なにの), clock times and the date merged.
 - validate warnings kept: merged times/dates, 八千発, glossed words, potential forms 通れる／走れる／座れる, せる in 聞かせて.
 - Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. One change: the second explanation option no longer repeats 「どういう意味ですか」 back to 林さん (it read as correcting her; the plan says her slips are never corrected). The notice agrees with the rulings (五時〜十時, 七時半〜八時半, 約八千発, 東口 十分, no taping). Set `review: ai-checked`.

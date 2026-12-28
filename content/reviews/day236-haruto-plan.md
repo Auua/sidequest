@@ -16,3 +16,7 @@ No Gemini in Build 34: the controller does the language review and records it wi
 - Readings: 林さん りんさん, 一人 ひとり (it read いちにん), すげえ merged (gloss as day230). No sense pins needed (cards checked in the export).
 - validate warnings kept: ハルト, 六時半, すげえ, せる in させる (etiquette note).
 - Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. ハルト only looks at the spot at noon (no taping), 六時半 at the 東口. Set `review: ai-checked`.

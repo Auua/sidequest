@@ -16,3 +16,7 @@ No Gemini in Build 34: the controller does the language review and records it wi
 - Pins: 帯 1410410/1, 東口 1447790, 土手 1445370/1; glosses 百円ショップ, レジャーシート (merged), ビデオ通話 (merged, as day48). Readings: お家 おうち (it read おいえ), 一本 いっぽん (it read いちほん), 結べ (base 結ぶ).
 - validate warnings kept: merged clock times, 三人分, LINE, glossed words, 結べる.
 - Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. A door scene rather than a phone call: fine, 藤井さん lives in ２０６. Her salon at 五時, done about 六時; 六時半 at the 東口. Set `review: ai-checked`.
