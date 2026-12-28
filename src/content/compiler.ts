@@ -362,11 +362,17 @@ class TextCompiler {
         lookup(this.ctx.dict, t.base, lemma ?? t.reading, opts) ??
         (t.surface !== t.base ? lookup(this.ctx.dict, t.surface, t.reading, opts) : undefined)
     }
-    // The card's reading: the entry's kana for this reading, the quest's override, or the rebuilt dictionary form.
+    // The card's reading: the quest's override, the entry's kana for this reading, or the rebuilt dictionary form.
     const overridden = spec !== undefined
     const lr = lemma !== undefined ? hira(lemma) : undefined
     const matched = lr !== undefined ? e?.kana.find((k) => hira(k) === lr) : undefined
-    const baseReading = e ? (matched ?? (overridden ? lemma : undefined)) : lemma !== t.reading ? lemma : undefined
+    let baseReading = e ? (matched ?? (overridden ? lemma : undefined)) : lemma !== t.reading ? lemma : undefined
+    if (e && KANJI.test(t.base)) {
+      // The override of the dictionary form as written; for an inflected token only `baseReading` is one.
+      const pinned = given ?? (spec !== undefined && t.surface === t.base ? readingOf(spec) : undefined)
+      // JMdict may list a katakana form first (眼鏡: メガネ before めがね).
+      baseReading = pinned !== undefined ? pinnedReading(t.base, pinned, baseReading) : hiraganaForm(e, baseReading ?? e.kana[0])
+    }
     if (baseReading !== undefined && baseReading !== (e?.kana[0] ?? t.reading)) out = { ...out, baseReading }
     if (!e) return out
     this.apply({ kind: 'entry', entry: e })
@@ -375,6 +381,24 @@ class TextCompiler {
 }
 
 const CAUSATIVES = new Set(['せる', 'させる'])
+
+const KATAKANA = /^[ァ-ヺー]+$/
+
+const KATAKANA_RUNS = /[ァ-ヺー]+/g
+
+/**
+ * The card reading under a pin. `current` (the entry's form) stays when it reads as the pin does and its katakana is in
+ * the word as written (レジ袋 レジぶくろ; not 眼鏡 メガネ). Else the pin, its katakana restored from the word, since a
+ * pin is written in hiragana (段ボール だんぼーる → だんボール).
+ */
+function pinnedReading(word: string, pin: string, current: string | undefined): string {
+  if (current !== undefined && hira(current) === hira(pin) && (current.match(KATAKANA_RUNS) ?? []).every((run) => word.includes(run))) return current
+  return (word.match(KATAKANA_RUNS) ?? []).reduce((r, run) => r.replace(hira(run), run), pin)
+}
+
+/** The entry's hiragana spelling of a katakana reading; the reading itself when it lists none (珈琲 コーヒー). */
+const hiraganaForm = (e: DictEntry, reading: string | undefined): string | undefined =>
+  reading !== undefined && KATAKANA.test(reading) ? (e.kana.find((k) => !KATAKANA.test(k) && hira(k) === hira(reading)) ?? reading) : reading
 
 /** What may follow the adjective いい but not the verb stem いい (言い): the end, a symbol, the copula, ね／よ／か, そう. */
 const AFTER_ADJ_II = new Set(['です', 'でしょ', 'だ', 'よ', 'ね', 'か', 'より', 'そう', 'けど'])
