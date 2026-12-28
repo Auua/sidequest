@@ -15,3 +15,7 @@ No Gemini in Build 34: the controller does the language review and records it wi
 - Pins: 自由研究 (authored gloss; not in JMdict), 張り切る 1427870/1, 絞る 1594520/7 (narrow down), 切れる 1384860/8 (call cut off), 決まり 1609660/2 (settled). Readings: 今日中 きょうじゅう, 長靴 ながぐつ, 八月十三日.
 - validate warnings kept: 九時半, 八月十三日 (merged; not taught), 陽太／陽太くん (name), 自由研究, せる in とがらせている.
 - Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. Flag yota_research (tanbo | kawa) for お盆; 健太さん calls 父 おじさん from his own side, which is right. Set `review: ai-checked`.

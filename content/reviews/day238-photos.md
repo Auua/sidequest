@@ -13,3 +13,7 @@ No Gemini in Build 34: the controller does the language review and records it wi
 - Pins/readings: 待ち受け { reading まちうけ, base 待ち受け } + 2848121/2 (as day196-photos), 選べ → 選ぶ, 消せ → 消す (potential forms), 超える 1593070/2 (exceed), 笑 わら (（笑） in chat), 三十枚.
 - validate warnings kept: 三十枚 (merged; not taught), ハルト.
 - Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. The sorry-for-so-many photos and the blurred last 花火 fit; f-m ハルト's wallpaper is light romance. Set `review: ai-checked`.

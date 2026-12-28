@@ -17,3 +17,7 @@ No Gemini in Build 34: the controller does the language review and records it wi
 - validate warnings kept (header): merged times and prices (not taught), ハルト, Tシャツ, unreachable f-m-only nodes.
 - Concern for the controller: day236-haruto-plan (agent E) says ハルト "goes to the 土手 early"; this quest keeps canon 230 (they meet at 東口 at 六時半 and walk to the 土手 together) and never says whether he went earlier. If E has him holding a spot, dote/nothing/move would need a small f-m change.
 - Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. One change: the spot is just downstream of the big 桜 (as chosen on day 232 to keep the branches out of the sky), so the people's heads, not the 桜 leaves, block the view (text, hints and EN; 葉っぱ no longer taught). 七時半, 約八千発, 東口 六時半 agree with the rulings. Set `review: ai-checked`.

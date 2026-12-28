@@ -16,3 +16,7 @@ No Gemini in Build 34: the controller does the language review and records it wi
 - Pins: 帯, 柄, 河川敷, 主人 (as day230-sato); 上がる 1352290/2 (enter a home), 迷う 1532710/2 (hesitate), 腕 1562850/2 (skill), 映える 1600620/2 (be set off), すっきり 1006120/2 (neat), ふく 1357240/1.
 - validate warnings kept: ３０６, 六時半 (merged readings; not taught), ハルト (a name, f-m variant).
 - Sources: authored (no Tatoeba sentence fitted a neighbour dressing someone).
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. 五時 at ３０６, 左が上, the patterns follow yukata_pattern; 佐藤さん's husband and the 帯 is new canon. Set `review: ai-checked`.
