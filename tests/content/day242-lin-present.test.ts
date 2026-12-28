@@ -96,7 +96,8 @@ describe('day242-lin-present playthrough', () => {
   it('story facts: three points, three minutes, her slip uncorrected, 無理するな; 林さん りんさん', () => {
     const q = quests[0]!
     expect(textOf(q, 'lin_talk1')).toContain('報連相')
-    expect(textOf(q, 'lin_talk2')).toContain('会社のルール')
+    expect(textOf(q, 'lin_talk1')).toContain('皆さん、お疲れ様です。インターンの林美玲です。二週間で学んだことを、三つお話しします。一つ目は報連相、二つ目は会社のルール、三つ目は予約システムです。')
+    expect(textOf(q, 'lin_talk3')).toContain('何かご質問はございますか')
     expect(textOf(q, 'lin_talk3')).toContain('予約システム')
     expect(textOf(q, 'lin_talk3')).toContain('やさしいのシステム')
     expect(textOf(q, 'open')).toContain('三分間')
