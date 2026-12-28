@@ -17,3 +17,7 @@ No Gemini in Build 35: the controller does the language review and records it wi
   - g-sore-bunmyaku: buchou_sore (台湾に帰っても、報連相を続けるか。それは、うれしいな), takahashi_sore (それ、ええですね — her button idea).
 - Pins: 発表 1477840, 緊張 1241880/1, 拍手 1474820/1, 直す 1599390/2, 続ける 1405800/1, ほめる, 無理 1530970/5, まだまだ 1527150/2, ぱっと 1010440/1, 年寄り 1598750/1 (お年寄り merged with base), ボタン 1123880/2, ていねい 1427360/2; glosses 報連相, 指導係. Readings: 三分間 さんぷんかん, 一言 ひとこと, 二分五十秒, 報連相.
 - No typed node (the plan row is C only). Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. The opening and the close match the day 240 draft; 林さん's slip やさしいのシステム is left uncorrected. Set `review: ai-checked`.

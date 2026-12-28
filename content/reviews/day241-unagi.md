@@ -20,3 +20,7 @@ No Gemini in Build 35: the controller does the language review and records it wi
 - 林さん: polite, no slip today, never corrected; her eel ponds from canon 234; she has eaten うなぎ once, in 台湾 (new).
 - Other pins: うな重, 肝吸い, 山椒, 歓迎会, 割り勘/1, 端数, 香ばしい, 評判/1, 座敷/1 (お座敷 merged with base), わらび餅, 多め, 奥/1, 焼く/2 (grill), 会計/4, むっと/2 (muggy); gloss 焼き方. Readings: 日本 にほん, the prices and counts, merged 給料日, 焼きたて, 焼き方, わらび餅, 歓迎会.
 - Sources: authored (Tatoeba has no usable うな重／山椒 sentences).
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. Not a 丑の日 (the 21st is recalled as past). The place id washokuya is used with an explicit line that this is a different shop with the same name as the one near the 実家 (canon 97). Set `review: ai-checked`.

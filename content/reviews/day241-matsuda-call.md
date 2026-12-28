@@ -17,3 +17,7 @@ No Gemini in Build 35: the controller does the language review and records it wi
 - Pins: 外線 1203910, 早め 2078850, 拝見 1472270, 安心 1153890, 検討 1258000, 出張 1339660, 気になる 1221690/1. Readings: 林さん, 見積書, 提案書, names, 一か月 いっかげつ, merged 申し伝え／気になっ／書き足し with base.
 - validate warnings kept: 一時半 (merged time), 青葉システム (company name), お送り／お忙しい／お待ち (honorific prefixes), せる (causative auxiliary), PDF. Not taught.
 - No typed node (the plan row is C only). Sources: authored.
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. The answer comes after お盆 (八月の終わりごろ) and nothing is promised; the 内と外 lesson (山本 on the phone, 森課長 to 部長) is natural. New canon: 森課長 away on business this week. Set `review: ai-checked`.

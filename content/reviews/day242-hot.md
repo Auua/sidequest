@@ -18,3 +18,7 @@ No Gemini in Build 35: the controller does the language review and records it wi
   - g-you-ni-kuyou (ruling 5 lists it here too): sato_filter (この前、{player}さんが教えてくれたように — the day-223 filter lesson).
 - Pins: 熱帯夜, 寝苦しい, 仕切り/1, 扇風機, だるい/1, 取り込む/1, 冷える/1, 寂しい/1, 当たる/2, 倒れる/1, 年寄り/1 (お年寄り merged with base), 下げる/2, つける 1610400 (turn on), 無理/5; gloss 首ふり. Readings: 温度計, 一晩中, the times and temperatures.
 - No typed node (the plan row is C only). Sources: authored + the two Tatoeba lines.
+
+## Claude review (2026-12-28)
+
+Read in full. No changes. 佐藤さん's filter agrees with canon 223; her advice (二十八度 with the fan, a two-hour timer) does not contradict news 240. Set `review: ai-checked`.
