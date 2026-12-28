@@ -1,0 +1,479 @@
+# Day 241, 夜 七時〜九時ごろ at 和食屋「はなみずき」 by the station (Wednesday 28 July 2027; station slot `away: washokuya`,
+#   all profiles; story ruling 4 and controller rulings; C T). Hot. A small welcome dinner for 林さん (intern Tue 20 –
+#   Fri 30 July): 藤井さん, 鈴木さん, 林さん and the player; 部長 and 高橋さん could not come (busy). NOT a 丑の日 (that was
+#   Wed 21 July, canon 234; the 二の丑 is Mon 2 Aug): 林さん has only had うなぎ in 台湾, so 鈴木さん booked a 和食屋 by
+#   the station known for its うなぎ. Its name is the same as the 和食屋 near the 実家 where おじいちゃん's 米寿 was held
+#   (canon 97; the player notices; a different shop, nothing else is said). 鈴木さん at the door: 七時に四名で予約した
+#   鈴木なんですが (ndesuga: target). The menu (document): うな重 松 四千八百円 (一尾)／竹 三千八百円 (四分の三尾)／梅
+#   二千九百円 (半尾), 肝吸い付き, grilled after ordering, about 三十分. 林さん asks the difference (ndesuga: target).
+#   藤井さん 梅, 鈴木さん 竹, 林さん 竹. Typed: the player's order (竹 → next, 林さんと同じ; 松 → b_matsu; 梅 → b_ume; all
+#   fine). The 店員: the food around 七時半 (goro: target). Asking whether it can be quicker is the slip (うなぎ is
+#   grilled from the order). While waiting: 林さん's eel ponds (canon 234), she has eaten うなぎ once, in 台湾. The player
+#   thinks of last week's 丑の日 (the supermarket's last 国産 one). 七時半ごろ the うな重 come (goro); the 店員 explains
+#   山椒; hearing it is a welcome, she brings 林さん a small わらび餅 (お店からです). 林さん: お店の方が、わらび餅を出して
+#   くださいました (te-kudasaimasu: target). The bill split four ways; the player pays a little more as the senior
+#   (both fine). Leaving, the player thanks the 店員 (いろいろ説明してくださって: target). Out at 九時ごろ (goro).
+# Canon before today: 97 (はなみずき near the 実家), 200/228 (ramen with 藤井さん and 鈴木さん), 233–236 (林さん), 234
+#   (土用の丑の日, the last 国産 うなぎ at the supermarket; 林さん's eel ponds), day241-matsuda-call, plan rulings 1 and 4.
+# Flow: open → n_name → suzuki_door (ndesuga: target) → staff_seat → menu (document) → lin_q (ndesuga: target) →
+#   c_explain (both fine) → fujii_ume → suzuki_take → lin_take → staff_ask → order (typed; 竹 → staff_time; branches
+#   松 → b_matsu, 梅 → b_ume, both → staff_time) → staff_time (goro: target) → c_wait (choice; etiquette: asking for it
+#   quicker → staff_slip → c_wait_again) → lin_taiwan → n_ushi → n_served (goro: target) → staff_sansho → lin_eat →
+#   staff_warabi → lin_warabi (te-kudasaimasu: target) → c_bill (both fine) → suzuki_thanks → n_leave
+#   (te-kudasaimasu: target) → close (goro) → done.
+# Grammar (bring-back targets, every profile; the target nodes have no variants):
+#   g-goro: staff_time (お料理は、七時半ごろになります), n_served (七時半ごろ、うな重が運ばれてきた), close (九時ごろ).
+#     New vs day54 and day153 (bus and train times): waiting for うなぎ grilled to order.
+#   g-ndesuga: suzuki_door (七時に四名で予約した鈴木なんですが), lin_q (違いが、よくわからないんですが……). New vs day16
+#     and day152: giving your booking at a restaurant door; a menu question.
+#   g-te-kudasaimasu: lin_warabi (お店の方が、わらび餅を出してくださいました), n_leave (いろいろ説明してくださって、
+#     ありがとうございました). New vs day76: a shop's kindness to a guest.
+# Speech: 店員 接客敬語; 藤井さん and 鈴木さん polite to the player; 林さん polite; the player polite to 林さん and the 店員,
+#   plain to 藤井さん and 鈴木さん; no first person except in the typed answer's free form (no variants).
+# Etiquette point (hedged): うなぎ is usually grilled after you order, so restaurants say it takes time; asking them to
+#   hurry it can sound impatient; people usually wait and talk.
+# Typed: order (the player's うな重: 竹／松／梅 with で, をお願いします, ください, にします, を一つ…, がいいです, にしようかな;
+#   林さんと同じ (= 竹); bare うな重 or うなぎ without a grade is rejected (the menu has only grades)).
+# validate warnings kept: 四名 (a merged count, not taught), 七時半 (merged time), お待ち／おかけ (honorific forms), せる
+#   (causative auxiliary), 四分の三尾／半尾 (menu amounts), ぐうと (onomatopoeia), 待てる (potential); none is taught.
+# Reads: none. Flags set: none.
+id: day241-unagi
+title: 夜・はなみずきのうな重
+review: ai-checked
+start: open
+readings:
+  林さん: りんさん
+  七時: しちじ
+  七時半: しちじはん
+  九時: くじ
+  四名: よんめい
+  四人: よにん
+  一尾: いちび
+  半尾: はんび
+  四分の三尾: よんぶんのさんび
+  三十分: さんじゅっぷん
+  四千八百円: よんせんはっぴゃくえん
+  三千八百円: さんぜんはっぴゃくえん
+  二千九百円: にせんきゅうひゃくえん
+  一度: いちど
+  台湾: たいわん
+  日本: にほん
+  和食屋: わしょくや
+  米寿: べいじゅ
+  鈴木: すずき
+  藤井: ふじい
+  松: まつ
+  竹: たけ
+  梅: うめ
+  国産: こくさん
+  丑の日: うしのひ
+  うな重: うなじゅう
+  肝吸い: きもすい
+  歓迎会: かんげいかい
+  お座敷: { reading: おざしき, base: 座敷 }
+  給料日: きゅうりょうび
+  焼きたて: やきたて
+  焼き方: やきかた
+  わらび餅: わらびもち
+senses:
+  うな重: 2510190
+  肝吸い: 1757550
+  山椒: 1303250
+  歓迎会: 1212970
+  割り勘: { id: 1606840, sense: 1 }
+  端数: 1418900
+  香ばしい: 1578880
+  評判: { id: 1490070, sense: 1 }
+  座敷: { id: 1291990, sense: 1 }
+  松竹梅: { id: 1349920, sense: 2 }
+  わらび餅: 2194540
+  多め: 1953410
+  奥: { id: 1179320, sense: 1 }
+  松: { id: 1349860, sense: 2 }       # "highest (of a three-tier ranking system)"
+  竹: { id: 1422230, sense: 2 }       # "middle (of a three-tier ranking system)"
+  梅: { id: 1473460, sense: 2 }       # "lowest (of a three-tier ranking system)"
+  焼く: { id: 1350600, sense: 2 }      # うなぎを焼く: "to grill"
+  会計: { id: 1198430, sense: 4 }     # お会計: "payment of the bill"
+  むっと: { id: 2597990, sense: 2 }   # 駅前はむっとしている: "muggy"
+  焼き方: { gloss: "way of grilling, how something is grilled" }
+nodes:
+  open:
+    type: line
+    text: 水曜日の夜七時。駅前の和食屋「はなみずき」。今夜は、林さんの小さな歓迎会だ。部長と高橋さんは忙しくて来られなかったので、藤井さんと鈴木さんと、四人で来た。林さんは、日本のうなぎを、まだ食べたことがない。
+    source: authored
+    hints:
+      ja: 駅の近くの和食のお店に来ました。林さんを歓迎する食事会です。四人で来ました。
+      note: 「歓迎会」＝新しく来た人を、みんなで迎える会。「和食屋」＝日本の料理の店。
+      en: Wednesday, seven in the evening. Hanamizuki, the Japanese restaurant by the station. Tonight is a small welcome dinner for Lin-san. The boss and Takahashi-san were too busy to come, so it's the four of us, with Fujii-san and Suzuki-san. Lin-san has never had Japanese eel.
+    teach: { words: [歓迎会, 和食屋] }
+    next: n_name
+
+  n_name:
+    type: line
+    text: うなぎがおいしいと評判の店を、鈴木さんが見つけてくれた。おじいちゃんの米寿のお祝いをした、実家の近くの店と同じ名前だ。木の戸を開けると、香ばしいにおいがした。
+    source: authored
+    hints:
+      ja: うなぎがおいしい店です。実家の近くにも、同じ名前の店があります。中から、焼いたうなぎのいいにおいがします。
+      note: 「評判」＝みんなが言っている、よい話。「香ばしい」＝焼いた物の、いいにおいがする。
+      en: Suzuki-san found this place; it's known for its eel. It has the same name as the restaurant near my parents' where we celebrated Grandpa's eighty-eighth. When we open the wooden door, there's a lovely smell of grilling.
+    teach: { words: [評判, 香ばしい] }
+    next: suzuki_door
+
+  suzuki_door:
+    type: line
+    speaker: suzuki
+    text: すみません、七時に四名で予約した鈴木なんですが。
+    source: authored
+    hints:
+      ja: 鈴木さんは、店の人に、予約したことを伝えました。
+      note: 「〜なんですが」＝まず自分のことを言う、ていねいな言い方。あとの「席はどこですか」は、言わなくてもわかります。名詞のあとは「な」をつけます。
+      en: Excuse me, I booked a table for four at seven, under Suzuki.
+    teach: { words: [予約], grammar: [g-ndesuga] }
+    next: staff_seat
+
+  staff_seat:
+    type: line
+    speaker: 店員
+    text: 鈴木様、お待ちしておりました。奥のお座敷へどうぞ。お履き物は、こちらでお脱ぎください。
+    source: authored
+    hints:
+      ja: 店の人は、奥の畳の部屋に案内しました。靴は、ここで脱ぎます。
+      note: 「お座敷」＝畳の部屋。「お履き物」＝靴など、足にはく物（ていねいな言い方）。
+      en: Mr Suzuki, we've been expecting you. Please come through to the tatami room at the back. Please leave your shoes here.
+    teach: { words: [奥, 座敷] }
+    next: menu
+
+  menu:
+    type: line
+    style: document
+    text: |-
+      【うな重】（肝吸い付き）
+      松（うなぎ一尾）　四千八百円
+      竹（うなぎ四分の三尾）　三千八百円
+      梅（うなぎ半尾）　二千九百円
+      ※ご注文をいただいてから焼きますので、三十分ほどお時間をいただきます。
+    source: authored
+    hints:
+      ja: うな重は三つあります。うなぎの大きさが違います。注文してから焼くので、三十分ぐらいかかります。
+      note: 「うな重」＝ご飯の上に、焼いたうなぎをのせた料理。「肝吸い」＝うなぎの肝が入った、すまし汁。「一尾」＝魚一匹。
+      en: "[Unajū] (with eel-liver soup) Matsu (a whole eel) ¥4,800 / Take (three-quarters of an eel) ¥3,800 / Ume (half an eel) ¥2,900. *We grill to order, so please allow about thirty minutes."
+    teach: { words: [うな重, 肝吸い] }
+    next: lin_q
+
+  lin_q:
+    type: line
+    speaker: lin
+    text: 松、竹、梅……。木の名前ですね。すみません、この三つの違いが、よくわからないんですが……。
+    source: authored
+    hints:
+      ja: 林さんは、松と竹と梅が、どう違うのか、わかりません。
+      note: 「〜んですが……」＝わからないことを言って、教えてほしい、という気持ちを伝える言い方。「違い」＝同じではないところ。
+      en: Pine, bamboo, plum... Those are plant names, aren't they. Sorry, I don't really understand the difference between the three...
+    teach: { words: [違い], grammar: [g-ndesuga] }
+    next: c_explain
+
+  # Both fine (not tracked).
+  c_explain:
+    type: choice
+    text: 松竹梅は、順番を表すことがある。
+    source: authored
+    hints:
+      ja: 林さんに、松・竹・梅の違いを説明しましょう。どちらを選んでもいいです。
+      note: 「松竹梅」＝上・中・下の順番を表すことがある言葉。「表す」＝見せる、伝える。
+      en: Pine, bamboo and plum can stand for a ranking.
+    teach: { words: [松竹梅] }
+    options:
+      - { text: 松が一番上で、竹、梅の順です。うなぎの量が違うんですよ。, en: "Matsu is the top, then take, then ume. The amount of eel is different.", next: fujii_ume }
+      - { text: 梅は半分、竹は四分の三、松は一匹まるごとです。値段も、それで違います。, en: "Ume is half an eel, take three-quarters, matsu a whole one. That's why the prices differ.", next: fujii_ume }
+
+  fujii_ume:
+    type: line
+    speaker: fujii
+    text: なるほど、そういうことですね。私は、梅にします。夜は、あまりたくさん食べられないので。
+    source: authored
+    hints:
+      ja: 藤井さんは、一番小さい梅を選びました。夜は、たくさん食べられないからです。
+      note: 「〜にします」＝〜を選ぶ、と決める言い方。「梅」＝ここでは、うな重の一番小さいもの。
+      en: I see, that's how it works. I'll have the ume. I can't eat very much in the evening.
+    teach: { words: [梅] }
+    next: suzuki_take
+
+  suzuki_take:
+    type: line
+    speaker: suzuki
+    text: 僕は、竹で！ 松も食べたいですけど、給料日の前なので。
+    source: authored
+    hints:
+      ja: 鈴木さんは、真ん中の竹を選びました。給料日の前なので、お金が少ないです。
+      note: 「〜で」＝ここでは、それに決める、という短い言い方。「給料日」＝給料がもらえる日。
+      en: Take for me! I'd love the matsu, but it's just before payday.
+    teach: { words: [竹, 給料日] }
+    next: lin_take
+
+  lin_take:
+    type: line
+    speaker: lin
+    text: では、私も竹にします。真ん中です。……一尾は、ちょっと大きいですから。
+    source: authored
+    hints:
+      ja: 林さんも、竹を選びました。真ん中の大きさです。
+      note: 「真ん中」＝三つの中の、二番目。「一尾」＝魚を数える言い方。
+      en: Then I'll have the take too. The middle one. ...A whole eel is a bit big.
+    teach: { words: [真ん中] }
+    next: staff_ask
+
+  staff_ask:
+    type: line
+    speaker: 店員
+    text: 梅がお一つ、竹がお二つですね。お客様は、いかがなさいますか。
+    source: authored
+    hints:
+      ja: 店の人が、{player}さんの注文を聞いています。
+      note: 「いかがなさいますか」＝「どうしますか」の、とてもていねいな言い方。「お一つ」＝一つ（ていねいな言い方）。
+      en: One ume and two take. And for you, madam or sir?
+    next: order
+
+  # Typed: the player's order. 竹 (the same as 林さん) → staff_time; 松 → b_matsu; 梅 → b_ume; all three fine.
+  #   Bare うな重／うなぎ without a grade is rejected (the menu sells only the three grades). 同じので alone is ambiguous
+  #   (two people have ordered different grades), so it is not listed; 林さんと同じので is.
+  order:
+    type: input
+    text: 店員さんが、ペンを持って待っている。
+    source: authored
+    hints:
+      ja: 松、竹、梅から選んで、注文しましょう。例：「竹をお願いします」
+      note: 「〜をお願いします」「〜をください」「〜にします」「〜で」。どれでも注文できます。
+      en: The server waits, pen in hand.
+    accept:
+      - prefix: ['', 私は, 僕は, 俺は, 私も, 僕も, 俺も]
+        core: [竹, 竹で, 竹でお願いします, 竹をお願いします, 竹お願いします, 竹をください, 竹ください, 竹にします, 竹を一つお願いします, 竹を一つください, 竹一つ, 竹一つお願いします, 竹一つください, 竹がいいです, 竹にしようかな, 竹です, 竹でいいです, うな重の竹, うな重の竹で, うな重の竹でお願いします, うな重の竹をお願いします, うな重の竹お願いします, うな重の竹をください, うな重の竹ください, うな重の竹にします, うな重の竹を一つお願いします, うな重の竹を一つください, うな重の竹一つ, うな重の竹一つお願いします, うな重の竹一つください, うな重の竹がいいです, うな重の竹にしようかな, 竹のうな重, 竹のうな重で, 竹のうな重でお願いします, 竹のうな重をお願いします, 竹のうな重お願いします, 竹のうな重をください, 竹のうな重ください, 竹のうな重にします, 竹のうな重を一つお願いします, 竹のうな重を一つください, 竹のうな重一つ, 竹のうな重一つお願いします, 竹のうな重一つください, 竹のうな重がいいです, 竹のうな重にしようかな, 竹のうな重です]
+      - prefix: [林さんと同じ, 林さんと同じもの]
+        core: [で, でお願いします, をお願いします, をください, にします]
+      - prefix: [林さんと同じの]
+        core: [で, でお願いします, をお願いします, をください]
+    next: staff_time
+    branches:
+      - accept:
+          - prefix: ['', 私は, 僕は, 俺は]
+            core: [松, 松で, 松でお願いします, 松をお願いします, 松お願いします, 松をください, 松ください, 松にします, 松を一つお願いします, 松を一つください, 松一つ, 松一つお願いします, 松一つください, 松がいいです, 松にしようかな, 松です, 松でいいです, うな重の松, うな重の松で, うな重の松でお願いします, うな重の松をお願いします, うな重の松お願いします, うな重の松をください, うな重の松ください, うな重の松にします, うな重の松を一つお願いします, うな重の松を一つください, うな重の松一つ, うな重の松一つお願いします, うな重の松一つください, うな重の松がいいです, うな重の松にしようかな, 松のうな重, 松のうな重で, 松のうな重でお願いします, 松のうな重をお願いします, 松のうな重お願いします, 松のうな重をください, 松のうな重ください, 松のうな重にします, 松のうな重を一つお願いします, 松のうな重を一つください, 松のうな重一つ, 松のうな重一つお願いします, 松のうな重一つください, 松のうな重がいいです, 松のうな重にしようかな, 松のうな重です]
+        next: b_matsu
+      - accept:
+          - prefix: ['', 私は, 僕は, 俺は, 私も, 僕も, 俺も]
+            core: [梅, 梅で, 梅でお願いします, 梅をお願いします, 梅お願いします, 梅をください, 梅ください, 梅にします, 梅を一つお願いします, 梅を一つください, 梅一つ, 梅一つお願いします, 梅一つください, 梅がいいです, 梅にしようかな, 梅です, 梅でいいです, うな重の梅, うな重の梅で, うな重の梅でお願いします, うな重の梅をお願いします, うな重の梅お願いします, うな重の梅をください, うな重の梅ください, うな重の梅にします, うな重の梅を一つお願いします, うな重の梅を一つください, うな重の梅一つ, うな重の梅一つお願いします, うな重の梅一つください, うな重の梅がいいです, うな重の梅にしようかな, 梅のうな重, 梅のうな重で, 梅のうな重でお願いします, 梅のうな重をお願いします, 梅のうな重お願いします, 梅のうな重をください, 梅のうな重ください, 梅のうな重にします, 梅のうな重を一つお願いします, 梅のうな重を一つください, 梅のうな重一つ, 梅のうな重一つお願いします, 梅のうな重一つください, 梅のうな重がいいです, 梅のうな重にしようかな, 梅のうな重です]
+          - prefix: [藤井さんと同じ, 藤井さんと同じもの]
+            core: [で, でお願いします, をお願いします, をください, にします]
+          - prefix: [藤井さんと同じの]
+            core: [で, でお願いします, をお願いします, をください]
+        next: b_ume
+
+  b_matsu:
+    type: line
+    speaker: suzuki
+    text: おお、松ですか！ 一尾まるごと。さすが、先輩です。
+    source: authored
+    hints:
+      ja: 鈴木さんは、{player}さんが一番大きい松を選んだので、驚いています。
+      note: 「まるごと」＝分けないで、全部。「さすが」＝思ったとおり、すごい。
+      en: Whoa, the matsu! A whole eel. That's our senior for you.
+    teach: { words: [まるごと] }
+    next: staff_time
+
+  b_ume:
+    type: line
+    speaker: fujii
+    text: あ、梅ですか。私と一緒ですね。
+    source: authored
+    hints:
+      ja: 藤井さんは、同じ梅なので、うれしそうです。
+      note: 「一緒」＝同じ。
+      en: Oh, the ume? Same as me.
+    teach: { words: [一緒] }
+    next: staff_time
+
+  staff_time:
+    type: line
+    speaker: 店員
+    text: かしこまりました。うなぎは、これから焼きますので、お料理は、七時半ごろになります。お飲み物を、先にお持ちしましょうか。
+    source: authored
+    hints:
+      ja: うなぎは、これから焼きます。料理が来るのは、だいたい七時半です。飲み物は、先に持ってきます。
+      note: 「七時半ごろ」＝七時半の、少し前か、少しあと。「お持ちする」＝「持っていく」の謙譲語。
+      en: Certainly. We'll grill the eel now, so the food will be ready around half past seven. Shall I bring your drinks first?
+    teach: { words: [焼く], grammar: [g-goro] }
+    next: c_wait
+
+  # Options 1 and 2 fine; option 3 (asking for it quicker) is the slip → staff_slip → c_wait_again.
+  c_wait:
+    type: choice
+    text: 七時半まで、あと三十分。お腹がぐうと鳴った。
+    source: authored
+    hints:
+      ja: 料理まで三十分あります。店の人に、何と言いますか。
+      note: 「お腹が鳴る」＝お腹がすいて、音がする。「ぐう」＝その音。
+      en: Thirty minutes until half past seven. My stomach rumbles.
+    options:
+      - { text: はい、お願いします。冷たいお茶を四つください。, en: "Yes, please. Four cold teas, please.", next: lin_taiwan }
+      - { text: ありがとうございます。ゆっくりで大丈夫です。お茶を四つ、お願いします。, en: "Thank you. No hurry. Four teas, please.", next: lin_taiwan }
+      - text: 三十分ですか……。もう少し早くできませんか。
+        en: "Thirty minutes...? Couldn't it be a bit quicker?"
+        next: staff_slip
+        etiquette:
+          ja: うなぎは、注文を受けてから焼く店が多く、時間がかかるのがふつうです。急がせると、待てない客のように聞こえることがあります。話をしながら、ゆっくり待つ人が多いです。
+          en: Many eel restaurants grill only after you order, so it normally takes a while. Asking them to hurry can sound impatient. Most people chat and wait.
+
+  staff_slip:
+    type: line
+    speaker: 店員
+    text: 申し訳ございません。ご注文をいただいてから、一枚ずつ焼いておりますので……。そのぶん、焼きたてをお出しします。
+    source: authored
+    hints:
+      ja: 店の人は、早くはできないと言いました。注文のあとで焼くので、時間がかかります。でも、焼いたばかりの温かいうなぎが出ます。
+      note: 「焼きたて」＝焼いたばかり。「そのぶん」＝その代わりに。
+      en: I'm very sorry. We grill each one after the order comes in... But that means you get it fresh off the grill.
+    teach: { words: [焼きたて] }
+    next: c_wait_again
+
+  c_wait_again:
+    type: choice
+    text: 焼きたてのために、待つ時間なのだ。
+    source: authored
+    hints:
+      ja: 急がせたことを、あやまりましょう。そして、待つと言いましょう。
+      note: 「〜のために」＝〜がいいものになるように。
+      en: The waiting is what makes it fresh off the grill.
+    options:
+      - { text: すみません、焼きたてのほうがいいです。待ちます。お茶を四つ、お願いします。, en: "Sorry, fresh is better. We'll wait. Four teas, please.", next: lin_taiwan }
+      - { text: 失礼しました。ゆっくりで大丈夫です。, en: "Sorry about that. Take your time.", next: lin_taiwan }
+
+  lin_taiwan:
+    type: line
+    speaker: lin
+    text: 私の町の近くには、うなぎの池がありました。でも、うなぎを食べたのは、台湾で一度だけです。日本の焼き方は、初めてなので、楽しみです。
+    source: authored
+    hints:
+      ja: 林さんの町の近くに、うなぎを育てる池がありました。うなぎを食べたのは、台湾で一回だけです。
+      note: 「池」＝水がたまった所。「焼き方」＝焼くやり方。
+      en: There were eel ponds near my town. But I've only eaten eel once, in Taiwan. It's my first time having it grilled the Japanese way, so I'm looking forward to it.
+    teach: { words: [池, 焼き方] }
+    next: n_ushi
+
+  n_ushi:
+    type: line
+    text: 先週の丑の日、スーパーで最後の国産を買ったのを思い出した。今日は丑の日じゃない。でも、お店で焼きたてを食べるのは、また違うはずだ。
+    source: authored
+    hints:
+      ja: 先週の、うなぎを食べる日のことを、思い出しました。今日はその日ではありません。
+      note: 「丑の日」＝ここでは、夏の「土用の丑の日」。うなぎを食べる習慣がある日。「〜はずだ」＝きっとそうだと思う。
+      en: I remember buying the last domestic eel at the supermarket on last week's Day of the Ox. Today isn't a Day of the Ox. But eating it fresh off the grill in a restaurant should be different again.
+    teach: { words: [丑の日] }
+    next: n_served
+
+  n_served:
+    type: line
+    text: 七時半ごろ、うな重が運ばれてきた。黒いお重のふたを開けると、湯気と一緒に、甘いたれのにおいが広がった。
+    source: authored
+    hints:
+      ja: だいたい七時半に、料理が来ました。ふたを開けると、いいにおいがしました。
+      note: 「〜ごろ」＝だいたいその時。「お重」＝料理を入れる、四角い箱。「湯気」＝温かい物から上がる、白い煙のようなもの。「たれ」＝料理にかける、味のついた汁。
+      en: Around half past seven, the unajū arrive. When I lift the lid of the black lacquered box, the smell of the sweet sauce spreads out with the steam.
+    teach: { words: [運ぶ, 湯気, たれ], grammar: [g-goro] }
+    next: staff_sansho
+
+  staff_sansho:
+    type: line
+    speaker: 店員
+    text: お好みで、こちらの山椒をおかけください。初めての方は、少しずつがおすすめです。
+    source: authored
+    hints:
+      ja: 店の人は、山椒をかけてもいい、と言いました。初めての人は、少しだけかけるといいです。
+      note: 「お好みで」＝好きなように。「山椒」＝少しからくて、口がぴりっとする、緑色の粉。「おすすめ」＝いいと思って、人に言うこと。
+      en: Add some of this sanshō pepper if you like. For first-timers, we suggest a little at a time.
+    teach: { words: [山椒, おすすめ] }
+    next: lin_eat
+
+  lin_eat:
+    type: line
+    speaker: lin
+    text: ……おいしいです！ 外は香ばしくて、中はとてもやわらかいです。山椒で、口がぴりっとします。
+    source: authored
+    hints:
+      ja: 林さんは、うなぎがとてもおいしいと言っています。山椒で、口が少しからいです。
+      note: 「ぴりっと」＝少しからくて、しびれるような感じ。「やわらかい」＝かたくない。
+      en: ...It's delicious! Crisp outside and so soft inside. The sanshō makes my mouth tingle.
+    teach: { words: [やわらかい, ぴりっと] }
+    next: staff_warabi
+
+  staff_warabi:
+    type: line
+    speaker: 店員
+    text: 歓迎会と伺いましたので、こちらは、お店からです。わらび餅でございます。日本の夏を、楽しんでいってくださいね。
+    source: authored
+    hints:
+      ja: 店の人は、林さんの歓迎会だと聞いたので、わらび餅を持ってきてくれました。お金はいりません。
+      note: 「伺う」＝「聞く」の謙譲語。「お店からです」＝お金はいりません、という意味。「わらび餅」＝きな粉をかけた、やわらかい和菓子。
+      en: We heard it's a welcome party, so this is on the house. Warabimochi. Do enjoy the Japanese summer.
+    teach: { words: [わらび餅] }
+    next: lin_warabi
+
+  lin_warabi:
+    type: line
+    speaker: lin
+    text: ありがとうございます……！ 台湾の家族に、「お店の方が、わらび餅を出してくださいました」と送ります。写真も、撮っていいですか。
+    source: authored
+    hints:
+      ja: 林さんは、店の人がわらび餅をくれて、とてもうれしいです。台湾の家族に、そのことを送りたいです。
+      note: 「出してくださる」＝「出してくれる」の尊敬語。店の人を高めて言います。
+      en: "Thank you so much...! I'll tell my family in Taiwan, 'The restaurant brought us warabimochi.' May I take a photo too?"
+    teach: { words: [家族], grammar: [g-te-kudasaimasu] }
+    next: c_bill
+
+  # Both fine (not tracked): the player pays a little more.
+  c_bill:
+    type: choice
+    text: 九時前、お会計をお願いした。四人で割り勘にしようと、昼のうちに決めていた。でも、私は先輩だ。
+    source: authored
+    hints:
+      ja: お金をはらう時間です。四人で同じだけはらいます。先輩として、少し多くはらいましょう。どちらを選んでもいいです。
+      note: 「割り勘」＝みんなで、同じだけお金をはらうこと。「お会計」＝お金をはらうこと。「端数」＝きれいに分けられない、残りのお金。「多め」＝少し多く。
+      en: Just before nine, we ask for the bill. We'd agreed at lunchtime to split it four ways. But I'm the senior here.
+    teach: { words: [割り勘, 会計] }
+    options:
+      - { text: 端数は、こっちで出すよ。みんなは、きりのいいところで。, en: "I'll cover the odd amount. You all pay a round figure.", next: suzuki_thanks }
+      - { text: 千円、多めに出すね。林さんの歓迎会だから。, en: "I'll put in a thousand more. It's Lin-san's welcome dinner, after all.", next: suzuki_thanks }
+
+  suzuki_thanks:
+    type: line
+    speaker: suzuki
+    text: いいんですか！ ありがとうございます、ごちそうさまです。……林さんは、ちゃんと四分の一で、払いたいそうです。
+    source: authored
+    hints:
+      ja: 鈴木さんは、お礼を言いました。林さんは、自分の分は、ちゃんとはらいたいそうです。
+      note: 「ごちそうさまです」＝おごってもらった時のお礼。「四分の一」＝四つに分けた一つ。
+      en: Really? Thank you, that's very kind. ...Lin-san says she wants to pay her proper quarter.
+    teach: { words: [払う] }
+    next: n_leave
+
+  n_leave:
+    type: line
+    text: 帰りに、玄関で店員さんに「いろいろ説明してくださって、ありがとうございました」と言うと、「また、皆さんでいらしてくださいね」と笑ってくれた。
+    source: authored
+    hints:
+      ja: 帰る時、店の人に、説明してくれたお礼を言いました。店の人は、また来てください、と言いました。
+      note: 「説明してくださって」＝「説明してくれて」の尊敬語。お礼の時の形。「いらして」＝「来て」の尊敬語。
+      en: "On the way out, at the entrance, I tell the server, \"Thank you for explaining everything,\" and she smiles: \"Do come again, all of you.\""
+    teach: { words: [玄関, 説明], grammar: [g-te-kudasaimasu] }
+    next: close
+
+  close:
+    type: line
+    text: 九時ごろ、店を出た。駅前は、まだむっとしている。林さんは、わらび餅の写真を見ながら、「明日の発表も、がんばります」と言った。
+    source: authored
+    hints:
+      ja: だいたい九時に、店を出ました。外は、まだ暑いです。林さんは、明日の発表をがんばると言いました。
+      note: 「むっとする」＝暑くて、空気が重い感じ。「〜ごろ」＝だいたいその時。
+      en: "We leave at around nine. Outside the station it's still close and sticky. Looking at her photo of the warabimochi, Lin-san says, \"I'll do my best at tomorrow's presentation too.\""
+    teach: { words: [むっと], grammar: [g-goro] }
+    next: done
+
+  done:
+    type: end
