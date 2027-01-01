@@ -14,3 +14,7 @@ No Gemini in Build 36: the controller does the language review and records it wi
 - Pins: 奥 1179320, 切れる 1384860/6 (expire), のぞく 1470840/1 (peek), お土産 1002500/2. Readings: すきま and 掃除機 merged (kuromoji split them), 六日 むいか.
 - Warnings kept: せる (causative in a hint), すうっ, Tシャツ.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. あと六日 to Fri 13 is right; the 羊羹 stays in the fridge (obon_sweet). Set `review: ai-checked`.

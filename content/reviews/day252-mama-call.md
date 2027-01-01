@@ -13,3 +13,7 @@ No Gemini in Build 36: the controller does the language review and records it wi
 - Targets (nodes every profile sees, on every path): g-kirenai on mama_wait (もう待ちきれないみたいで); g-tara-dou on mama_higasa (日傘を持ってきたらどう？) and mama_jacket (上に一枚、何か持ってきたら？ — the short form). The day's LINE pair with day252-gifts repeats both points.
 - Pins: 戻る 1535880/2, 届く 1457200/2, 大事 1413940/2, つい 1008030/3. Readings: 五日 いつか, 十二時二十二分, 駐車場, 二箱.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. あと五日 and 十二時二十二分着 agree with canon 226; the delivery slot is read from takkyubin_slot. Set `review: ai-checked`.

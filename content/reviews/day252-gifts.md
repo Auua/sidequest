@@ -14,3 +14,7 @@ No Gemini in Build 36: the controller does the language review and records it wi
 - Targets (nodes every profile sees, on every path): g-kirenai on n_shop (数え切れないほどの柄) and n_choose (なかなか一枚に選び切れない); g-tara-dou on kaicho_tara (田んぼの柄にしたらどうだい) and kaicho_think (思い浮かべてみたらどうだい) — casual suggestions from an old man, as the note describes (どうだい is his かい／だい register). New vs day91, day175 and day44.
 - Pins: 柄 1508300/1, 一面 1166870/2, 端 1581610/1 (reading はし), ご覧 1270760/3, 迷う 1532710/2, 吸う 1228260/3, しまう 1305380/3. Readings: 一面, お父様, 稲穂, 値札.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. The 会長さん keeps かい／だい as an older speaker; the price is fixed (no haggling); flag papa_tenugui. Set `review: ai-checked`.

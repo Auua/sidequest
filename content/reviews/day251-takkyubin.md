@@ -14,3 +14,7 @@ No Gemini in Build 36: the controller does the language review and records it wi
 - Targets (nodes every profile sees, on every path): g-komu on open (二つとも詰め込んできた), n_fill (すきまに詰め込んだ), n_write (住所を書き込んだ); g-darake on n_box (古いテープだらけ) and n_peel (はがしたあとだらけ). New vs day96, day91 and day251-clean.
 - Pins: 控え 1279050/3 (copy, stub), 承る 1349440/2 (receive an order). Readings: 依頼主 いらいぬし, 時間帯, 端 はし (merged / fixed).
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. The parcel arrives Thu 12 (flag takkyubin_slot); 13 is rejected for good reasons; the 羊羹 and 金魚飴 go by hand. Set `review: ai-checked`.
