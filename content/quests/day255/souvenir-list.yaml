@@ -1,0 +1,403 @@
+# Day 255, 夜 九時 at home (Wednesday 11 August 2027, 山の日; all profiles; story ruling 4; C). Two days before the
+#   trip. The player goes through her 手帳 list of what goes by hand (controller ruling) and what she will say with each:
+#   - The list (document): おばあちゃん's 羊羹 (fridge), the two bags of 金魚飴 (red and yellow) for 陽太くん and さくら
+#     ちゃん, 父's 手ぬぐい in 和紙, the 日傘; the 焼き菓子 went ahead by 宅配便 and arrive tomorrow (Thu 12).
+#   - 羊羹 per `obon_sweet` (mizuyokan | kuri_yokan | unset): the depato's 老舗 (canon 244); what she will say:
+#     「羊羹で有名なお店のだよ」 (target). 金魚飴: small, sweet, goldfish-shaped — 子ども向き (target).
+#   - 手ぬぐい per `papa_tenugui` (inaho | tonbo | unset); cotton takes sweat well: 田んぼ仕事向き (target). The 日傘 goes in
+#     the suitcase (canon 252).
+#   - A LINE from 陽太くん: おばあちゃん's calendar is at 「あと二日」 (hearsay; he lives elsewhere); his 自由研究 per `yota_research` (tanbo: two nets and a bucket
+#     ready | kawa: three washed bottles ready | unset: a net and a bucket). Typed: when she arrives (十二時二十二分;
+#     branch: お昼ごろ／十二時半ごろ → a short reply). He asks what her town is famous for (何で有名なの: target): the
+#     花火大会 | 星見山's autumn leaves (this morning, day255-yamanohi; not tracked).
+#   - The slip: he asks what おばあちゃん's present is (she asks every day, canon 245); telling him (羊羹だよ) — he would
+#     blurt it out → yota_slip → c_secret_again (keep it a surprise).
+#   - 陽太くん: じゃあ、金曜日ね; she closes the suitcase; two days to go.
+# Canon before today: 244 (the 羊羹 from a 老舗, the 金魚飴 from the town's 飴屋, one bag each), 245 (the 自由研究, the
+#   長靴, the sweet a secret), 251 (羊羹 in the fridge, 金魚飴 in the suitcase pocket; the 宅配便 for Thu 12), 252 (the
+#   手ぬぐい in 和紙; the 日傘), 226 (十二時二十二分着), day255-yamanohi (星見山, this morning).
+# Flow: open → list (document) → b_mizu/b_kuri → sweet_mizu | sweet_kuri | sweet_plain → n_say (g-de-yuumei) → n_ame
+#   (g-muki) → b_inaho/b_tonbo → tenugui_inaho | tenugui_tonbo | tenugui_plain → n_tanbo (g-muki) → n_line (the 日傘;
+#   the LINE) → b_tanbo/b_kawa → yota_tanbo | yota_kawa | yota_plain → i_time (typed; branch お昼ごろ → yota_hiru) →
+#   yota_famous (choice with 陽太くん's question as text, g-de-yuumei; both fine) → yota_gift → c_secret (choice;
+#   etiquette: telling him → yota_slip → c_secret_again) → close → done.
+# Grammar (bring-back targets, every profile, no variants):
+#   g-de-yuumei: n_say (「羊羹で有名なお店のだよ」と言って渡そう), yota_famous (a choice node whose text is 陽太くん's
+#     question: そっちの町って、何で有名なの？). New vs
+#     day56 (雪野): a gift's shop, and a child asking about the player's town.
+#   g-muki: n_ame (子ども向きのお菓子), n_tanbo (田んぼ仕事向きだ). New vs day111 and day174 (and this morning's hill):
+#     presents for a child and a farmer.
+# Speech: 陽太くん lively casual, no name for the player (no variants); the player casual to him, no first person or
+#   gendered endings; narration with 私.
+# Etiquette point (hedged): a present someone is looking forward to is often kept a surprise until it is handed over;
+#   telling a child may spread it.
+# validate warnings kept: 陽太くん, さくらちゃん, 金魚飴 (merged names, not taught), ①/）② (list markers), LINE.
+# Reads: obon_sweet, papa_tenugui, yota_research (all read, none set). Flags set: none.
+id: day255-souvenir-list
+title: 夜・お土産のリスト
+review: unreviewed
+start: open
+readings:
+  九時: くじ
+  十二時二十二分: じゅうにじにじゅうにふん
+  十二時半: じゅうにじはん
+  手ぬぐい: てぬぐい
+  和紙: わし
+  日傘: ひがさ
+  金魚飴: きんぎょあめ
+  羊羹: ようかん
+  栗羊羹: くりようかん
+  水ようかん: みずようかん
+  老舗: しにせ
+  宅配便: たくはいびん
+  焼き菓子: やきがし
+  稲穂: いなほ
+  陽太くん: ようたくん
+  さくらちゃん: さくらちゃん
+  自由研究: じゆうけんきゅう
+  手帳: てちょう
+  田んぼ: たんぼ
+  網: あみ
+  上流: じょうりゅう
+  下流: かりゅう
+  橋: はし
+  金色: きんいろ
+  紺: こん
+  汗: あせ
+  綿: めん
+  二日: ふつか
+  十二日: じゅうににち
+  一袋: ひとふくろ
+senses:
+  網: 1534380                      # "net"
+  綿: 1533330                      # めん "cotton"
+  吸う: { id: 1228260, sense: 3 }   # 汗を吸う: "to absorb, soak up"
+  渡す: { id: 1444610, sense: 3 }   # "to hand over"
+nodes:
+  open:
+    type: line
+    text: 夜の九時。スーツケースを開けて、手帳を広げた。あさっての朝は、もう新幹線だ。手で持っていく物を、もう一度確かめよう。
+    source: authored
+    hints:
+      ja: 金曜日に、実家に帰ります。持っていくお土産を、確かめます。
+      note: 「手帳を広げる」＝手帳を開く。「確かめる」＝本当にそうか、見てチェックする。
+      en: Nine at night. I open my suitcase and spread out my planner. The day after tomorrow I'm on the Shinkansen. Let me check once more what I'm carrying by hand.
+    teach: { words: [スーツケース, 手帳, 確かめる] }
+    next: list
+
+  list:
+    type: line
+    style: document
+    text: 【手で持っていく物】①おばあちゃん：羊羹（冷蔵庫）②陽太くん・さくらちゃん：金魚飴（赤と黄色、一袋ずつ）③父：手ぬぐい（和紙）④日傘　※焼き菓子は宅配便で、十二日に着く。
+    source: authored
+    hints:
+      ja: 手で持っていくのは、羊羹、金魚飴、手ぬぐい、日傘です。焼き菓子は、もう送りました。
+      note: 「※」＝注意を書く時のしるし。「宅配便」＝荷物を家まで届けてくれる仕事。「一袋ずつ」＝一人に一袋。
+      en: "[To carry by hand] 1. Grandma: yōkan (fridge) 2. Yōta and Sakura: goldfish candies (red and yellow, a bag each) 3. Dad: tenugui (in washi) 4. Parasol. *The baked sweets went by courier and arrive on the 12th."
+    teach: { words: [和紙, 日傘, 宅配便] }
+    next: b_mizu
+
+  b_mizu:
+    type: branch
+    if: { flag: obon_sweet, equals: mizuyokan }
+    then: sweet_mizu
+    else: b_kuri
+
+  b_kuri:
+    type: branch
+    if: { flag: obon_sweet, equals: kuri_yokan }
+    then: sweet_kuri
+    else: sweet_plain
+
+  sweet_mizu:
+    type: line
+    text: 冷蔵庫の手前には、水ようかんの箱。冷やして食べるのがおいしい、夏だけの羊羹だ。金曜日の朝、最後に冷蔵庫から出して、スーツケースに入れよう。
+    source: authored
+    hints:
+      ja: 水ようかんは、冷蔵庫に入っています。出かける朝に、出します。
+      note: 「手前」＝自分に近いほう。「冷やす」＝冷たくする。「最後に」＝いちばん終わりに。
+      en: At the front of the fridge, the box of mizu-yōkan. A summer-only yōkan that's best chilled. Last thing on Friday morning I'll take it out of the fridge and put it in the suitcase.
+    teach: { words: [手前, 冷やす] }
+    next: n_say
+
+  sweet_kuri:
+    type: line
+    text: 冷蔵庫の手前には、栗羊羹の箱。大きな栗が入っていて、熱いお茶によく合う。金曜日の朝、最後に冷蔵庫から出して、スーツケースに入れよう。
+    source: authored
+    hints:
+      ja: 栗羊羹は、冷蔵庫に入っています。出かける朝に、出します。
+      note: 「手前」＝自分に近いほう。「合う」＝一緒にすると、ちょうどいい。「最後に」＝いちばん終わりに。
+      en: At the front of the fridge, the box of chestnut yōkan. It has big chestnuts in it and goes well with hot tea. Last thing on Friday morning I'll take it out of the fridge and put it in the suitcase.
+    teach: { words: [手前, 栗] }
+    next: n_say
+
+  sweet_plain:
+    type: line
+    text: 冷蔵庫の手前には、羊羹の箱。暑中見舞いで約束した、町のお菓子だ。金曜日の朝、最後に冷蔵庫から出して、スーツケースに入れよう。
+    source: authored
+    hints:
+      ja: 羊羹は、冷蔵庫に入っています。出かける朝に、出します。
+      note: 「手前」＝自分に近いほう。「約束する」＝必ずすると言う。「最後に」＝いちばん終わりに。
+      en: At the front of the fridge, the box of yōkan. The town sweets I promised in my summer card. Last thing on Friday morning I'll take it out of the fridge and put it in the suitcase.
+    teach: { words: [手前, 約束] }
+    next: n_say
+
+  n_say:
+    type: line
+    text: デパートの人は、古くからある老舗だと言っていた。おばあちゃんには、「羊羹で有名なお店のだよ」と言って渡そう。
+    source: authored
+    hints:
+      ja: その店は、羊羹がおいしいと、多くの人が知っている店です。おばあちゃんに、そう言って渡します。
+      note: 「老舗」＝昔から続いている、有名な店。「〜で有名な店」＝〜のおかげで、多くの人に知られている店。「渡す」＝手から手へ、あげる。
+      en: The woman at the department store said it's a long-established shop. I'll give it to Grandma and say, "It's from a shop that's famous for its yōkan."
+    teach: { words: [老舗, 渡す], grammar: [g-de-yuumei] }
+    next: n_ame
+
+  n_ame:
+    type: line
+    text: スーツケースのポケットには、金魚飴が二袋。赤い袋と黄色い袋。小さくて甘い、子ども向きのお菓子だけど、金魚の形がかわいくて、見ているだけで涼しくなる。
+    source: authored
+    hints:
+      ja: 陽太くんとさくらちゃんに、金魚の形の飴を、一袋ずつあげます。子どもにちょうどいいお菓子です。
+      note: 「子ども向き」＝子どもにちょうど合っている。「〜袋」＝袋を数える言葉。「形」＝物の、外から見た様子。
+      en: In the suitcase pocket, two bags of goldfish candies. A red bag and a yellow bag. Small, sweet sweets that suit children, but the goldfish shapes are so cute that just looking at them feels cool.
+    teach: { words: [金魚, 形], grammar: [g-muki] }
+    next: b_inaho
+
+  b_inaho:
+    type: branch
+    if: { flag: papa_tenugui, equals: inaho }
+    then: tenugui_inaho
+    else: b_tonbo
+
+  b_tonbo:
+    type: branch
+    if: { flag: papa_tenugui, equals: tonbo }
+    then: tenugui_tonbo
+    else: tenugui_plain
+
+  tenugui_inaho:
+    type: line
+    text: 和紙に包んだ、父の手ぬぐい。白地に、金色の稲穂。田んぼにいる父の首に、きっと似合う。
+    source: authored
+    hints:
+      ja: 父へのお土産は、白い手ぬぐいです。米の穂の絵がついています。
+      note: 「白地」＝白い布の上に、模様があること。「稲穂」＝米の、実がついた先の部分。「似合う」＝その人に、よく合う。
+      en: Dad's tenugui, wrapped in washi. Gold rice ears on white. It'll look just right round Dad's neck out in the rice field.
+    teach: { words: [包む, 稲穂, 似合う] }
+    next: n_tanbo
+
+  tenugui_tonbo:
+    type: line
+    text: 和紙に包んだ、父の手ぬぐい。紺地に、白いとんぼ。田んぼにいる父の首に、きっと似合う。
+    source: authored
+    hints:
+      ja: 父へのお土産は、紺色の手ぬぐいです。とんぼの絵がついています。
+      note: 「紺地」＝紺色の布の上に、模様があること。「とんぼ」＝長い体と、羽が四枚ある虫。「似合う」＝その人に、よく合う。
+      en: Dad's tenugui, wrapped in washi. White dragonflies on navy. It'll look just right round Dad's neck out in the rice field.
+    teach: { words: [包む, とんぼ, 似合う] }
+    next: n_tanbo
+
+  tenugui_plain:
+    type: line
+    text: 和紙に包んだ、父の手ぬぐい。商店街の会長さんが、選ぶのを手伝ってくれた。田んぼにいる父の首に、きっと似合う。
+    source: authored
+    hints:
+      ja: 父へのお土産は、手ぬぐいです。商店街で買いました。
+      note: 「会長さん」＝商店街の会のいちばん上の人。「似合う」＝その人に、よく合う。
+      en: Dad's tenugui, wrapped in washi. The shopping street's chairman helped me choose it. It'll look just right round Dad's neck out in the rice field.
+    teach: { words: [包む, 手伝う, 似合う] }
+    next: n_tanbo
+
+  n_tanbo:
+    type: line
+    text: 綿の手ぬぐいは、汗をよく吸うから、田んぼ仕事向きだ。「何もいりません」が口ぐせの父でも、これなら使ってくれるだろう。
+    source: authored
+    hints:
+      ja: この手ぬぐいは、汗をよくとるので、田んぼで働く時にちょうどいいです。父も使ってくれるでしょう。
+      note: 「〜向き」＝〜にちょうど合っている。「吸う」＝ここでは、水や汗を中に入れる。「口ぐせ」＝その人が、よく言う言葉。
+      en: A cotton tenugui soaks up sweat well, so it's just right for work in the rice field. Dad always says "I don't need anything", but he'll probably use this.
+    teach: { words: [綿, 汗, 吸う, 口ぐせ], grammar: [g-muki] }
+    next: n_line
+
+  n_line:
+    type: line
+    text: 最後に、たたんだ日傘を、服の横に入れた。駅から車までの短い道でも、お昼の日差しは強い。その時、スマホが鳴った。陽太くんからのLINEだ。
+    source: authored
+    hints:
+      ja: 日傘も、スーツケースに入れました。その時、陽太くんから、スマホにメッセージが来ました。
+      note: 「たたむ」＝広げた物を、小さくする。「日差し」＝太陽の光。「鳴る」＝音が出る。
+      en: Last of all, I put the folded parasol in beside the clothes. Even on the short walk from the station to the car, the midday sun is strong. Just then my phone goes off. A LINE message from Yōta.
+    teach: { words: [たたむ, 日差し, 鳴る] }
+    next: b_tanbo
+
+  b_tanbo:
+    type: branch
+    if: { flag: yota_research, equals: tanbo }
+    then: yota_tanbo
+    else: b_kawa
+
+  b_kawa:
+    type: branch
+    if: { flag: yota_research, equals: kawa }
+    then: yota_kawa
+    else: yota_plain
+
+  yota_tanbo:
+    type: line
+    speaker: yota
+    text: あさってだね！ おばあちゃんのカレンダー、今朝で「あと二日」だって。自由研究の網二つとバケツも、もう用意してあるって。田んぼ、メダカがいっぱいいるんだよ。金曜日、何時に着くの？
+    source: authored
+    hints:
+      ja: 陽太くんは、金曜日を楽しみにしています。夏休みの研究のために、魚をとる網が二つと、バケツがあります。あなたが何時に着くか、聞いています。
+      note: 「網」＝魚や虫をとる道具。「用意してある」＝もう準備ができている。「〜って」＝〜と聞いた。
+      en: It's the day after tomorrow! Grandma's calendar says 'two more days' as of this morning, apparently. The two nets and the bucket for my summer project are all ready, they said. The rice field's full of medaka! What time do you get in on Friday?
+    teach: { words: [カレンダー, 自由研究, 網, 用意, 着く] }
+    next: i_time
+
+  yota_kawa:
+    type: line
+    speaker: yota
+    text: あさってだね！ おばあちゃんのカレンダー、今朝で「あと二日」だって。自由研究のペットボトル三本も、もう洗ってあるって。上流と、橋の下と、下流の水をくむんだ。金曜日、何時に着くの？
+    source: authored
+    hints:
+      ja: 陽太くんは、金曜日を楽しみにしています。夏休みの研究のために、ペットボトルが三本あります。川の三つの場所の水を入れます。あなたが何時に着くか、聞いています。
+      note: 「上流」＝川の、水が来る上のほう。「下流」＝水が流れていく下のほう。「くむ」＝水を、入れ物に入れてとる。
+      en: It's the day after tomorrow! Grandma's calendar says 'two more days' as of this morning, apparently. The three plastic bottles for my summer project are already washed, they said. We're going to fill them upstream, under the bridge and downstream. What time do you get in on Friday?
+    teach: { words: [カレンダー, 自由研究, 上流, 下流, 着く] }
+    next: i_time
+
+  yota_plain:
+    type: line
+    speaker: yota
+    text: あさってだね！ おばあちゃんのカレンダー、今朝で「あと二日」だって。自由研究の網とバケツも、もう用意してあるって。田んぼでも川でも、できるよ。金曜日、何時に着くの？
+    source: authored
+    hints:
+      ja: 陽太くんは、金曜日を楽しみにしています。夏休みの研究のために、網とバケツがあります。あなたが何時に着くか、聞いています。
+      note: 「網」＝魚や虫をとる道具。「用意してある」＝もう準備ができている。「〜って」＝〜と聞いた。
+      en: It's the day after tomorrow! Grandma's calendar says 'two more days' as of this morning, apparently. The net and the bucket for my summer project are all ready, they said. We can do it in the rice field or the river. What time do you get in on Friday?
+    teach: { words: [カレンダー, 自由研究, 網, 用意, 着く] }
+    next: i_time
+
+  i_time:
+    type: input
+    text: 新幹線が着くのは、十二時二十二分だ。陽太くんに返事を打とう。
+    source: authored
+    hints:
+      ja: 十二時二十二分に着くと、書きましょう。
+      note: 「十二時二十二分」は「じゅうにじにじゅうにふん」と読みます。「返事を打つ」＝スマホで返事を書く。
+      en: The Shinkansen gets in at 12:22. Let me type a reply to Yōta.
+    accept:
+      - prefix: ['', 金曜日の, 駅に, 金曜日は]
+        core: [十二時二十二分, 十二時二十二分だよ, 十二時二十二分です, 十二時二十二分に着く, 十二時二十二分に着くよ, 十二時二十二分に着きます, 十二時二十二分着, 十二時二十二分着だよ, 十二時二十二分に駅に着く]
+      - 十二時二十二分に、駅に着くよ
+      - 新幹線は十二時二十二分に着く
+      - 新幹線は十二時二十二分に着くよ
+      - 新幹線が十二時二十二分に着く
+      - 昼の十二時二十二分
+      - 昼の十二時二十二分に着く
+      - 午後十二時二十二分
+      - 十二時二十二分の予定
+      - 十二時二十二分に着く予定
+      - 十二時二十二分に着く予定だよ
+      - 十二時二十二分に駅だよ
+    next: yota_famous
+    branches:
+      - accept:
+          - prefix: ['', 金曜日の, 金曜日は]
+            core: [お昼ごろ, 昼ごろ, お昼ごろだよ, 昼ごろだよ, お昼ごろ着く, お昼ごろに着く, お昼ごろに着くよ, 昼ごろ着くよ, 十二時半ごろ, 十二時半ごろだよ, 十二時半ごろ着く, 十二時半ごろに着くよ, 十二時すぎ, 十二時すぎに着くよ, 十二時過ぎ, 十二時過ぎだよ, 十二時過ぎに着くよ, お昼]
+        next: yota_hiru
+
+  yota_hiru:
+    type: line
+    speaker: yota
+    text: お昼ごろね。何分？ ……十二時二十二分？ わかった！
+    source: authored
+    hints:
+      ja: 陽太くんは、くわしい時間を聞いて、わかりました。
+      note: 「何分」＝何時何分の「分」のところ。
+      en: Around noon, right. What minute? ...12:22? Got it!
+    next: yota_famous
+
+  # Both fine (not tracked). 陽太くん's question is the choice's own text (the card sentence).
+  yota_famous:
+    type: choice
+    speaker: yota
+    text: じゃあ、お昼には、もうおばあちゃんちだね。ねえ、そっちの町って、何で有名なの？ 友だちに、親戚の住んでる町の話をしてたら、わかんなくなっちゃった。
+    source: authored
+    hints:
+      ja: 陽太くんは、あなたの住んでいる町が、何で知られているか、聞いています。どちらを選んでもいいです。
+      note: 「何で有名なの？」＝何のおかげで、みんなに知られているの？「〜ち」＝〜の家（くだけた言い方）。「わかんない」＝わからない。
+      en: So by lunchtime you'll already be at Grandma's. Hey, what's your town famous for? I was telling my friends about the towns where my relatives live, and I got stuck.
+    teach: { words: [有名, 友だち], grammar: [g-de-yuumei] }
+    options:
+      - { text: 夏の花火大会かな。八千発も上がるんだよ。, en: "The summer fireworks, I'd say. Eight thousand go up!", next: yota_gift }
+      - { text: 星見山の紅葉かな。今朝、近所の人に聞いたんだ。, en: "Hoshimi-yama's autumn leaves, I'd say. A neighbour told me this morning.", next: yota_gift }
+
+  yota_gift:
+    type: line
+    speaker: yota
+    text: へえ、すごい！ 友だちに言っとく。あとさ、おばあちゃんのお土産、何？ おばあちゃん、毎日「何かしらね」って言ってるよ。
+    source: authored
+    hints:
+      ja: 陽太くんは、おばあちゃんへのお土産が何か、聞いています。おばあちゃんは、まだ知りません。
+      note: 「お土産」＝旅行先や遠くから持っていく贈り物。「〜かしら」＝〜だろうか（やわらかい言い方）。
+      en: Wow, cool! I'll tell my friends. Oh, and what's Grandma's present? Every day she goes, "I wonder what it is."
+    teach: { words: [土産] }
+    next: c_secret
+
+  # The slip: telling him what the present is. c_secret_again offers the two others.
+  c_secret:
+    type: choice
+    text: おばあちゃんへのお土産は、まだ秘密だ。
+    source: authored
+    hints:
+      ja: おばあちゃんが楽しみにしています。渡す時まで、秘密にしましょう。
+      note: 「秘密」＝人に言わないこと。「お楽しみ」＝あとで、楽しみにしていること。
+      en: Grandma's present is still a secret.
+    options:
+      - { text: 秘密。金曜日のお楽しみだよ。, en: "It's a secret. Something to look forward to on Friday.", next: close }
+      - { text: それは、会ってからのお楽しみ。, en: "That's a surprise for when we meet.", next: close }
+      - text: 羊羹だよ。老舗の、おいしいやつ。
+        en: "It's yōkan. A really good one from an old shop."
+        next: yota_slip
+        etiquette:
+          ja: 相手が楽しみにしているプレゼントは、渡す時まで秘密にしておくことが多いです。子どもに言うと、うっかり話してしまうかもしれません。
+          en: A present someone is looking forward to is often kept a secret until it is handed over. Tell a child, and it may slip out.
+
+  yota_slip:
+    type: line
+    speaker: yota
+    text: えっ、言っちゃっていいの？ 僕、金曜日におばあちゃんに会ったら、言っちゃいそう……。
+    source: authored
+    hints:
+      ja: 陽太くんは、おばあちゃんに話してしまいそうだと言っています。
+      note: 「言っちゃう」＝言ってしまう（くだけた言い方）。「〜そう」＝〜しそうだ。
+      en: Huh, are you allowed to tell me? When I see Grandma on Friday I'll probably blurt it out...
+    next: c_secret_again
+
+  c_secret_again:
+    type: choice
+    text: しまった。陽太くんは、正直な子だ。
+    source: authored
+    hints:
+      ja: やっぱり、秘密にしておきましょう。
+      note: 「しまった」＝失敗した時に言う言葉。「正直」＝うそを言わない。
+      en: Oops. Yōta's an honest kid.
+    options:
+      - { text: 今のは忘れて。金曜日のお楽しみね。, en: "Forget I said that. Something to look forward to on Friday.", next: close }
+      - { text: おばあちゃんには、秘密にしてね。, en: "Keep it a secret from Grandma, OK?", next: close }
+
+  close:
+    type: line
+    text: 「わかった！ じゃあ、金曜日ね。おやすみ！」と返事が来た。スーツケースのふたを閉める。冷蔵庫の羊羹は、金曜日の朝に入れればいい。あと二日だ。
+    source: authored
+    hints:
+      ja: 陽太くんは、金曜日を楽しみにしています。スーツケースを閉めました。羊羹は、出かける朝に入れます。
+      note: 「ふた」＝入れ物の、上をおおう物。「〜ればいい」＝そうすれば十分だ。
+      en: "\"OK! See you Friday, then. Night!\" comes the reply. I close the lid of the suitcase. The yōkan in the fridge can go in on Friday morning. Two more days."
+    teach: { words: [ふた] }
+    next: done
+
+  done:
+    type: end
