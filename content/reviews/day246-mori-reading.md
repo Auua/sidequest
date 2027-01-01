@@ -15,3 +15,7 @@ No Gemini in Build 36: the controller does the language review and records it wi
 - Pins: 件名 1255960/2 (e-mail subject), 届く 1457200/2, 寄る 1219680/3 (stop by), 戻る 1535880/2, 引き続き 1601690/1, 無難 1530750, 拝見, 検討, 出張, 二の丑 authored gloss. Readings: 林さん, 様 さま ({player}様), 月 げつ (（月）), names, dates, 言うて.
 - validate warnings kept (listed in the YAML header): 青葉システム, せる, お忙しい, 二の丑 (gloss), 買える, 八月二日.
 - No typed node (the row is C only), so no probe. Sources: authored (business mail and Kansai lines written fresh).
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. 松田さん's mail says only that 森課長 has started reading; no answer date change, no costs; 承知いたしました is the right register to a client. Set `review: ai-checked`.

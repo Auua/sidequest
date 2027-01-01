@@ -15,3 +15,7 @@ No Gemini in Build 36: the controller does the language review and records it wi
 - Pins: 書き直す 1343830, 見直す 1259900/1, 取り消す 1326790, 押す 1180470/2 (a button), 一覧 1167180/2 (list), 最中 1579210 (さいちゅう), 迷う 1532710/2, 残す 1600260/1. Readings: 林さん, 右上 みぎうえ, 後 あと (（後）), 四 よん, 今日中 きょうじゅう, 大きさ, 一覧, merged 書き直し／見直し with base, 取り消し (noun).
 - validate warnings kept (in the YAML header): 歩ける／押せる (potentials), 八月三日.
 - No typed node (the row is C only), so no probe. Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. The button size stays an internal note; nothing is promised to 大川商事. Set `review: ai-checked`.

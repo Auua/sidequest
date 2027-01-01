@@ -15,3 +15,7 @@ No Gemini in Build 36: the controller does the language review and records it wi
 - Pins: シール 1059670/2 (sticker), 列 1558330/1, 土用 1445600/1, 乗り切る 1354970/2, 温める 1586440, 焼く 1350600/2 (grill), 負ける 1497980/2 (give in to), 我慢 1196970/2; 台湾産 authored gloss. Readings: 林さん, times, prices, dates, 間 あいだ (土用の間に), merged 乗り切れ／売れ残っ with base, 笑 わら.
 - validate warnings kept (in the YAML header): 八時半, LINE, 買える／すごせる, the merged prices and dates, 十五分, ピリッ／ざんねんな (notes), せる.
 - No typed node (the row is C only), so no probe. Sources: authored. Date check: 2027's summer 土用 runs to the day before 立秋 (Sun 8 Aug); 丑の日 21 July and 2 Aug (canon 234, plan date check).
+
+## Claude review (2027-01-01)
+
+Read in full. One fix: 「スーパーの列に十五分並んで」 → 「スーパーの長い列に並んで」 (canon 234 gives no wait time). The half price (千九百八十円 → 九百九十円, 台湾産) agrees with canon 234's prices. Set `review: ai-checked`.

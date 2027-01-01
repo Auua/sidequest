@@ -16,3 +16,7 @@ No Gemini in Build 36: the controller does the language review and records it wi
 - Pins: 扇子 1390730, 一文 1166330/1, 学ぶ 1206530, 頼む 1548370/1, 一言 1575990/1, おかげ 1001640/2; 直す 1599390/1 ("to fix"); authored glosses 林美玲, 報連相, 大切さ. Readings: 林さん, 林美玲 りんめいれい, 様 さま, 日本 にほん, 一文 いちぶん, 一言 ひとこと, 加油 じゃーよう, 大切さ.
 - validate warnings kept (in the YAML header): お忙しい, 報連相／大切さ (glosses), 学べる／書ける, ざんねんだ.
 - No typed node (the row is D only), so no probe. Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. Only the sentence 林さん asked about is corrected; her slips in the mail stay. 台中 is one hour behind Japan. Set `review: ai-checked`.
