@@ -13,3 +13,7 @@ No Gemini in Build 36: the controller does the language review and records it wi
 - Targets (every profile, no variants): g-ni-totte on mother_last (息子にとって、高校最後の夏), clerk_manager (選手にとっては), close (私にとって、高校最後の夏は); g-to-shite on mother_captain (キャプテンとして), clerk_manager (マネージャーとして).
 - Pins/readings: 差し入れ 1789470/3, 近い 1242130/5 (三十度近い), 先 1387210/3, 番 2022640/2, 戻る 1535880/2, まとめる 1440930/1, 棒アイス (gloss, as day 212); readings 八本 はっぽん, 八個 はっこ, 二十本（入り） にじゅっぽん, prices merged.
 - Sources: authored (no close Tatoeba match).
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. The team that lost the final is unnamed, so it fits news 248; the total (二百十六 + 八十六 = 三百二円) checks. Set `review: ai-checked`.

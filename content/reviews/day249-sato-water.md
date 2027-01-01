@@ -13,3 +13,7 @@ No Gemini in Build 36: the controller does the language review and records it wi
 - Source: n_wilt is tatoeba:187223 verbatim (夏の暑さで花がしおれた。); the rest authored.
 - Pins/readings: 土 つち 1445270/1 (kuromoji read ど), 床 ゆか 1349380, 猛暑日 2131970, 萎れる 1158690, ぐったり 1004070, 傷む 1432710/2, すだれ 1559100 (merged), 日 1463770/2, 鉢 1477090/2, 傾く 1578210/2, 間 あいだ 1215230/2, 自然 1318090/3, しゃんと (gloss). A comma in 「みんな、下を向いている」 keeps kuromoji from reading 下 as か.
 - No typed node.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. The player's ゼラニウム and バジル (canon 156) and 佐藤さん's ミニトマト that 蓮くん watered (canon 206) agree with canon. Set `review: ai-checked`.

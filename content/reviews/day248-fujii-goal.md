@@ -12,3 +12,7 @@ No Gemini in Build 36: the controller does the language review and records it wi
 - Targets (nodes every profile sees, no variants): g-ni-totte on fujii_why (私にとって、この試験は…目標) and fujii_close (この紙が、私にとって、一番のお守り); g-to-shite on fujii_why2 (社会人として), fujii_weak (テスト担当として), n_memory (先輩として).
 - Pins/readings: 過去問 (gloss), 広げる 1602370/3, 合う 1284430/2, 解く 1198890/3, しまう 1305380/3, やり遂げる 1260430; merged score readings (六十点 ろくじゅってん, 七十点 ななじってん, 十点 じってん, 八十四点), 一番上 いちばんうえ, 一回（目） いっかい, あと十分 じゅっぷん.
 - No typed node. Sources: authored (no close Tatoeba match).
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. 六十点 and the 七十点 pass mark agree with day 250; she leaves on Thu 12 (canon 229); the player's own near-miss pass is canon 201 and fits every profile. Set `review: ai-checked`.
