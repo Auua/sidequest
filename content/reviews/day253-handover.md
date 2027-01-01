@@ -15,3 +15,7 @@ No Gemini in Build 37: the controller does the language review and records it wi
 - **Targets (all-profile nodes, no variants):** g-ba-yokatta on fujii_regret (もっと早く言えばよかったです, the plan's line) and takahashi_regret (大きい文字でも、一回見ればよかったですわ); g-te-kara-de-nai-to on fujii_write (これを一覧に書いてからでないと、安心して仙台に帰れません) and takahashi_fix (松田さんに相談してからでないと、変えられません). New situations vs day46 (appraisal sheet; making up), day107 (road works), day200 (post office).
 - Pins: 環境 1213280 (the pin 1220480 used in some older quests is 既定値-like "default value"; worth a look by the controller), ばたばた 1098660/4, のぞく 1470840/1, 届く 1457200/2, 通過 1433070/3, 動く 1451210/2, 共有 1235240/2, 分かれる 1606600/2, 顔色 1217820/2; 課題一覧 glossed. Readings: （木）もく, （月）げつ (months merged: 七月, 六月, dates), 間 あいだ, 一行 いちぎょう, 一回 いっかい.
 - Sources: authored (no Tatoeba match for the target lines).
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. The two-line deadline goes to the 課題一覧; 高橋さん waits for 松田さん after お盆, so nothing is promised. Set `review: ai-checked`.

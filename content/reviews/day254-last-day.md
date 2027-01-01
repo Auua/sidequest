@@ -14,3 +14,7 @@ No Gemini in Build 37: the controller does the language review and records it wi
 - **Targets (all-profile nodes, no variants):** g-zu-ni on suzuki_umbrella (見ずに／持たずに), bucho_wait (急がずに), fujii_line (食べずに帰ってくること); g-koto-meirei on bucho_wait (外に出ないこと), takahashi_osaka (食べすぎないこと), fujii_line (連絡すること／帰ってくること). New vs day37/day95/day173 and the rules quest: storm safety, a wife's and a mother's instructions.
 - Pins: 夕立 1542820, 甘える 1213440/2, 失礼 1320230/3, 首 1592270/1; せっかく glossed (JMdict misses "since we're here anyway", as an earlier quest did). Readings: 天気予報 merged, 間 あいだ, 一回 いっかい, 一本 いっぽん, 二人 ふたり, times merged.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. Plans agree with canon: 高橋さん and 藤井さん leave Thu 12, 鈴木さん's five days (13–17), 中村さん to 静岡 as at Golden Week (canon 145). Set `review: ai-checked`.

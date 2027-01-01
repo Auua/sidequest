@@ -15,3 +15,7 @@ No Gemini in Build 37: the controller does the language review and records it wi
 - **Targets (all-profile nodes, no variants):** g-koto-meirei on board (three rules), bucho_two (家族とゆっくりすること), bucho_study (夜は、ちゃんと寝ること); g-zu-ni on board (無理をせずに), bucho_two (何も考えずに), bucho_study (無理をせずに). New vs day37 (gym rules), day95 (a senior's advice; a speech draft), day173 (a client's praise).
 - Pins: 無理 1530970/5, 守る 1327120/2, 遅く 1421980/1 (pos noun override), 終わり 1589590/1 (noun override); 過去問, 一回分 glossed (as day 250). Readings: 間 あいだ, 右下 みぎした, dates merged.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. The rules agree with canon 229 (休む時はしっかり休む); 鈴木さん reports on the 18th. Set `review: ai-checked`.
