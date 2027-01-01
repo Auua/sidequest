@@ -1,0 +1,287 @@
+# Day 266, 昼 at the コインランドリー by the station (Sunday 22 August 2027; station away slot `away: coin-laundry`; all
+#   profiles; story ruling 8; C). Hot (ruling 1); the day after かもめ浜 (day 265; swimming there ends today, news 264).
+#   - Her bag: yesterday's two big beach towels and T-shirts, full of sand; her small machine at home would clog, so
+#     the coin laundry (as days 41, 104, 126, 168).
+#   - The owner (店の人, the older woman of day 41 on): since yesterday at least ten people have come in with sandy
+#     towels (量＋は).
+#   - The notice: shake out sand and mud outside first; the price list as canon (標準 八百円 約六十分, 毛布 千円 約七十分,
+#     布団 千四百円 約八十分, 乾燥機 十分百円); ※ drying time depends on the load (によって違います).
+#   - The slip: putting the sandy towels straight into a free machine → owner_slip (the sand collects in the machine and
+#     the next person's washing comes out sandy) → c_sand_again.
+#   - Shaking them out took a good five minutes (五分はかかった); a little heap of sand.
+#   - The owner: price and time depend on the load (量によって違う): towels and shirts → 標準コース; 六十分はかかる; thick
+#     towels dry differently depending on thickness; on Sundays how busy it is depends on the time of day.
+#   - The wait: the 駅前のカフェ with an alarm | the bench (not tracked; as day 41/168). The towels came out fluffy.
+# Canon before today: 41 (the owner; 百円玉 only, 両替機; take washing out at once), 104 (毛布コース 千円 七十分), 126 (乾燥機
+#   十分百円; 標準コース 八百円 約六十分), 168 (布団コース 千四百円 約八十分; the notice), 214/264 (かもめ浜; ends Sun 22),
+#   day264 quests (the sea with ハルト in f-m, 藤井さん and 美和さん in others; here nobody else is named).
+# Flow: open → owner_hi (ryou-wa) → c_beach (both fine) → owner_beach → sign (document: ni-yotte) → c_sand (choice;
+#   etiquette: straight in → owner_slip → c_sand_again) → shake (ryou-wa) → owner_course (ni-yotte, ryou-wa) → load →
+#   owner_thick (ni-yotte) → owner_sunday (ni-yotte) → c_wait (both fine) → back → owner_done → close → done.
+# Grammar (day 266 bring-back targets; every profile, no variants, on every path):
+#   g-ni-yotte-chigau: sign (乾く時間は、量によって違います), owner_course (料金も時間も、洗う物の量によって違うの),
+#     owner_thick (厚さによって、乾き方が全然違う), owner_sunday (時間によって、込み方が違う). New vs day100 (cherry
+#     blossom by place and year): a coin laundry's loads.
+#   g-ryou-wa: owner_hi (十人は来たわよ), shake (五分はかかった), owner_course (六十分はかかるから). New vs day137 (goals
+#     at a tea break) and day225 (a study plan): sand and waiting at the laundry.
+# Speech: 店の人 friendly plain-polite (〜のよ, 〜わね, 〜でしょう); the player polite; narration 私-free.
+# Etiquette point (hedged): at a coin laundry the machines are shared; people usually shake sand or mud off outside
+#   first so the next person's washing stays clean.
+# validate warnings kept: Tシャツ, 泳げる (potential), prices, minutes and 八枚 (merged by readings:, not taught),
+#   乾き方, 込み方 (merged nouns, not taught).
+# Reads: none. Flags set: none.
+id: day266-laundry
+title: 昼・砂だらけのタオル
+review: ai-checked
+start: open
+readings:
+  コインランドリー: こいんらんどりー
+  日曜日: にちようび
+  昨日: きのう
+  十人: じゅうにん
+  五分: ごふん
+  六十分: ろくじゅっぷん
+  七十分: ななじゅっぷん
+  八十分: はちじゅっぷん
+  十分: じゅっぷん
+  二十分: にじゅっぷん
+  八百円: はっぴゃくえん
+  千円: せんえん
+  千四百円: せんよんひゃくえん
+  百円: ひゃくえん
+  百円玉: ひゃくえんだま
+  八枚: はちまい
+  一枚: いちまい
+  二枚: にまい
+  標準: ひょうじゅん
+  毛布: もうふ
+  布団: ふとん
+  乾燥機: かんそうき
+  洗濯機: せんたくき
+  洗濯物: せんたくもの
+  乾き方: かわきかた
+  込み方: こみかた
+  浜: はま
+  泥: どろ
+  厚さ: あつさ
+  空い: { reading: すい, base: 空く, baseReading: すく }   # 朝は空いている: すいている (not empty-open あく)
+senses:
+  空く: { id: 1586265, sense: 1 }       # "to become less crowded"
+  詰まる: { id: 1226480, sense: 2 }     # "to be clogged"
+  貼り紙: { id: 1427820, sense: 2 }     # "notice; poster"
+  助かる: { id: 1344380, sense: 3 }     # "to be helped; saved trouble"
+  足す: { id: 1404700, sense: 2 }       # "to add (something); top up"
+  山: { id: 1302680, sense: 4 }         # 砂の山: "heap; pile"
+  表示: { id: 1489610, sense: 2 }       # the machine's display
+  戻る: { id: 1535880, sense: 2 }       # "to return; go back"
+nodes:
+  open:
+    type: line
+    text: 日曜日の昼。外は今日も暑い。大きな袋に入っているのは、昨日の海のバスタオル二枚とTシャツ。どれも砂だらけだ。家の小さい洗濯機に入れたら、砂で詰まってしまいそうで、駅前のコインランドリーに持ってきた。
+    source: authored
+    hints:
+      ja: 日曜日です。昨日、海で使ったタオルとTシャツに、砂がたくさんついています。家の洗濯機ではなく、コインランドリーで洗います。
+      note: 「〜だらけ」＝たくさんついていて、よくない様子。「詰まる」＝中がいっぱいで、通らなくなる。
+      en: Sunday, midday. Hot again today. In the big bag are yesterday's two beach towels and some T-shirts from the sea. All of them full of sand. If I put them in my little washing machine at home, I'm afraid the sand would clog it, so I've brought them to the coin laundry by the station.
+    teach: { words: [砂, 洗濯機, 詰まる] }
+    next: owner_hi
+
+  owner_hi:
+    type: line
+    speaker: 店の人
+    text: あら、いらっしゃい。その袋、海でしょう。昨日から、砂だらけのタオルを持ってきた人が、十人は来たわよ。
+    source: authored
+    hints:
+      ja: 店の人は、あなたが海に行ったと、すぐにわかりました。昨日から、少なくとも十人、同じような人が来ました。
+      note: 「十人は来た」＝少なくとも十人（もっと多いかもしれない）。数のあとの「は」。
+      en: Oh, hello there. That bag's from the beach, isn't it. Since yesterday a good ten people have come in with sandy towels.
+    teach: { words: [袋, タオル], grammar: [g-ryou-wa] }
+    next: c_beach
+
+  # Both fine (not tracked).
+  c_beach:
+    type: choice
+    text: 店の人は、掃除の手を止めて、にこにこしている。
+    source: authored
+    hints:
+      ja: 店の人に、返事をしましょう。どちらでもいいです。
+      note: 「手を止める」＝していることを、少しやめる。
+      en: The owner pauses her cleaning, all smiles.
+    options:
+      - { text: はい。昨日、かもめ浜に行ってきました。, en: "Yes. I went to Kamome Beach yesterday.", next: owner_beach }
+      - { text: わかりますか。泳げるのが、今日までだったので。, en: "You can tell? Swimming there ends today, so I went.", next: owner_beach }
+
+  owner_beach:
+    type: line
+    speaker: 店の人
+    text: かもめ浜ね。いいわねえ。子どもたちの夏休みも、あと一週間だものね。……あ、入れる前に、そこの貼り紙を見てちょうだい。
+    source: authored
+    hints:
+      ja: 店の人は、海に行ったことを、いいと思っています。洗濯機に入れる前に、壁の紙を読んでほしいそうです。
+      note: 「〜ものね」＝理由を言って、なっとくする話し言葉。「貼り紙」＝壁などに貼ってある紙。「〜てちょうだい」＝「〜てください」のくだけた言い方。
+      en: Kamome Beach, lovely. The children only have a week of the summer holidays left, after all. ...Oh, before you put them in, have a look at the notice there.
+    teach: { words: [夏休み, 貼り紙] }
+    next: sign
+
+  sign:
+    type: line
+    style: document
+    text: 【お願い】砂や泥のついた物は、外でよくはたいてから入れてください。【料金】標準コース　八百円（約六十分）／毛布コース　千円（約七十分）／布団コース　千四百円（約八十分）／乾燥機　十分　百円　※乾く時間は、量によって違います。
+    source: authored
+    hints:
+      ja: 砂がついた物は、外で砂を落としてから洗ってください。料金は、コースによって違います。乾燥機は、量が多いと、長くかかります。
+      note: 「はたく」＝手などで打って、ほこりや砂を落とす。「〜によって違う」＝〜が違えば、それも違う。「量」＝どのくらい多いか。
+      en: "[Please] Shake sand and mud off well outside before putting things in. [Prices] Standard course ¥800 (about 60 min) / Blanket course ¥1,000 (about 70 min) / Futon course ¥1,400 (about 80 min) / Dryer ¥100 per 10 min. *Drying time varies with the load."
+    teach: { words: [泥, はたく, 料金, 量, 乾く], grammar: [g-ni-yotte-chigau] }
+    next: c_sand
+
+  # Options 1 and 2 fine (not tracked); option 3 (straight into the machine) is the slip → owner_slip → c_sand_again.
+  c_sand:
+    type: choice
+    text: 袋の口から、さらさらと砂がこぼれた。
+    source: authored
+    hints:
+      ja: 砂だらけのタオルを、どうしましょうか。
+      note: 「さらさら」＝砂などが、かわいて軽く流れる様子。「こぼれる」＝入れ物から、外に出て落ちる。
+      en: Sand trickles out of the mouth of the bag.
+    options:
+      - { text: 外に出て、タオルを一枚ずつはたく。, en: "Go outside and shake the towels out one by one.", next: shake }
+      - { text: 袋ごと外に持っていって、全部はたく。, en: "Take the whole bag outside and shake everything out.", next: shake }
+      - text: 空いている洗濯機に、そのまま入れる。
+        en: Put them straight into a free machine.
+        next: owner_slip
+        etiquette:
+          ja: コインランドリーの機械は、みんなで使う物です。砂や泥は、外で落としてから入れる人が多いです。そのまま入れると、次の人の洗濯物が汚れることがあります。
+          en: Coin laundry machines are shared. People usually shake sand or mud off outside first; put in as it is, it can dirty the next person's washing.
+
+  owner_slip:
+    type: line
+    speaker: 店の人
+    text: あっ、ちょっと待って。そのまま入れると、機械の中に砂がたまって、次の人の洗濯物が、砂だらけになっちゃうのよ。
+    source: authored
+    hints:
+      ja: 店の人は、砂を機械に入れないでほしいです。次に使う人の服に、砂がつきます。
+      note: 「たまる」＝少しずつ集まって、多くなる。「〜ちゃう」＝「〜てしまう」の話し言葉。
+      en: Oh, wait a moment. If you put them in like that, the sand builds up inside the machine and the next person's washing comes out all sandy.
+    teach: { words: [機械, 次] }
+    next: c_sand_again
+
+  c_sand_again:
+    type: choice
+    text: 貼り紙に、ちゃんと書いてあった。
+    source: authored
+    hints:
+      ja: 外で、砂を落としましょう。
+      note: 「書いてある」＝字で、そう書かれている。
+      en: It was right there on the notice.
+    options:
+      - { text: すみません。外で、よくはたいてきます。, en: "Sorry. I'll go and shake them out well outside.", next: shake }
+      - { text: あ、すみません。貼り紙、読んでいませんでした。, en: "Oh, sorry. I hadn't read the notice.", next: shake }
+
+  shake:
+    type: line
+    text: 店の前で、タオルを一枚ずつ、ばさばさとはたいた。全部はたくのに、五分はかかった。足もとに、小さな砂の山ができた。昨日の浜の砂だ。
+    source: authored
+    hints:
+      ja: 外で、タオルの砂を落としました。少なくとも五分かかりました。下に、砂が少したまりました。
+      note: 「五分はかかった」＝少なくとも五分。「ばさばさ」＝布などを、強くふる音。「足もと」＝立っている足の近く。
+      en: Out in front of the shop I shake the towels out one by one, flap, flap. It takes a good five minutes to do them all. A little heap of sand forms at my feet. Yesterday's beach.
+    teach: { words: [山, 浜], grammar: [g-ryou-wa] }
+    next: owner_course
+
+  owner_course:
+    type: line
+    speaker: 店の人
+    text: タオルとシャツなら、標準コースで大丈夫よ。料金も時間も、洗う物の量によって違うの。標準コースでも、六十分はかかるから、ゆっくりしてきて。
+    source: authored
+    hints:
+      ja: タオルとシャツは、標準コースでいいです。たくさんの物を洗う時は、高くて、長くかかります。標準コースも、少なくとも六十分かかります。
+      note: 「〜によって違う」＝〜が違えば、それも違う。「六十分はかかる」＝少なくとも六十分。「標準」＝ふつうの、基本の。
+      en: Towels and shirts will be fine on the standard course. Both the price and the time depend on how much you're washing. Even the standard course takes a good sixty minutes, so take it easy.
+    teach: { words: [標準], grammar: [g-ni-yotte-chigau, g-ryou-wa] }
+    next: load
+
+  load:
+    type: line
+    text: 洗濯機にタオルとTシャツを入れて、ふたを閉めた。百円玉を八枚入れて、スタートを押す。表示は「残り六十分」。
+    source: authored
+    hints:
+      ja: 洗濯物を入れて、百円玉八枚で、八百円を払いました。あと六十分です。
+      note: 「表示」＝画面に出ている字や数字。「残り」＝あと、どのくらいか。
+      en: I put the towels and T-shirts in the machine and close the door. Eight 100-yen coins in, and press start. The display reads "60 min remaining".
+    teach: { words: [百円玉, 表示, 残り] }
+    next: owner_thick
+
+  owner_thick:
+    type: line
+    speaker: 店の人
+    text: バスタオルは、乾きにくいのよ。同じタオルでも、厚さによって、乾き方が全然違うの。まだ湿っていたら、乾燥機で、十分か二十分足せばいいわ。
+    source: authored
+    hints:
+      ja: 厚いタオルは、なかなか乾きません。タオルの厚さが違うと、乾く時間も違います。乾いていなかったら、乾燥機を少し使ってください。
+      note: 「厚さ」＝どのくらい厚いか。「乾き方」＝乾く様子。「湿る」＝少しぬれている。「足す」＝もっと加える。
+      en: Bath towels are slow to dry. Even among towels, how they dry depends completely on how thick they are. If they're still damp, just add ten or twenty minutes in the dryer.
+    teach: { words: [厚さ, 湿る, 足す, 乾燥機], grammar: [g-ni-yotte-chigau] }
+    next: owner_sunday
+
+  owner_sunday:
+    type: line
+    speaker: 店の人
+    text: 日曜日は、時間によって、込み方が違うのよ。朝は空いているけど、お昼からは……ほら。
+    source: authored
+    hints:
+      ja: 日曜日は、朝はすいていますが、お昼から人が多くなります。
+      note: 「込み方」＝どのくらい人が多いか。「空く」＝人が少ない。「ほら」＝相手に、何かを見てほしい時の言葉。
+      en: On Sundays, how busy it gets depends on the time. It's quiet in the morning, but from midday... look.
+    teach: { words: [空く], grammar: [g-ni-yotte-chigau] }
+    next: c_wait
+
+  # Both fine (not tracked).
+  c_wait:
+    type: choice
+    text: 入り口のドアが開いて、大きな袋を持った家族が入ってきた。袋から、小さなビーチサンダルがのぞいている。
+    source: authored
+    hints:
+      ja: 六十分、どこで待ちましょうか。どちらでもいいです。
+      note: 「のぞく」＝一部分だけ、外から見える。
+      en: The door opens and a family comes in with a big bag. A little pair of beach sandals is poking out of it.
+    options:
+      - { text: スマホのアラームをかけて、駅前のカフェで待つ。, en: "Set an alarm on my phone and wait at the café by the station.", next: back }
+      - { text: ベンチで、本を読みながら待つ。, en: "Wait on the bench, reading a book.", next: back }
+
+  back:
+    type: line
+    text: 六十分後。洗濯機が止まる前に、ちゃんと戻ってきた。ふたを開けると、ふわっと温かい空気が出てきた。
+    source: authored
+    hints:
+      ja: 六十分たちました。洗濯機の前にいました。中の物は、温かいです。
+      note: 「ふわっと」＝軽く、やわらかく広がる様子。「戻る」＝元の場所に来る。
+      en: Sixty minutes later. I'm back in good time, before the machine stops. When I open the door, a puff of warm air comes out.
+    teach: { words: [戻る, 温かい] }
+    next: owner_done
+
+  owner_done:
+    type: line
+    speaker: 店の人
+    text: どう？ 今日の量なら、ちゃんと乾いたでしょう。すぐ出してくれて、助かるわ。あのご家族も、待っているから。
+    source: authored
+    hints:
+      ja: 洗濯物は、よく乾きました。店の人は、すぐに出してくれて、うれしいです。次の家族が、待っています。
+      note: 「助かる」＝楽になって、ありがたい。
+      en: How's that? With today's load, it'll have dried properly. Thanks for taking it out straight away. That family's waiting, you see.
+    teach: { words: [助かる] }
+    next: close
+
+  close:
+    type: line
+    text: タオルは、ふかふかに乾いていた。顔を近づけると、もう砂のにおいはしない。家族連れに洗濯機をゆずって、店を出た。子どもたちの夏休みも、あと一週間だ。
+    source: authored
+    hints:
+      ja: タオルは、よく乾いて、やわらかいです。砂のにおいは、もうありません。洗濯機を次の家族に使ってもらって、帰ります。
+      note: 「ふかふか」＝やわらかく、ふくらんでいる様子。「ゆずる」＝自分の物や場所を、ほかの人に使ってもらう。
+      en: The towels have dried soft and fluffy. When I hold one to my face, it doesn't smell of sand any more. I hand the machine over to the family and leave. The children have only a week of the summer holidays left.
+    teach: { words: [ふかふか, におい, ゆずる] }
+    next: done
+
+  done:
+    type: end
