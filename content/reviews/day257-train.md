@@ -14,3 +14,7 @@ No Gemini in Build 37: the controller does the language review and records it wi
 - Targets (nodes with no variants, on every path): g-tagaru on boy_mother (乗りたがってて), mama_line (会いたがってる — the ruling's line), mama_call (声を聞きたがってる), chichi_obaachan (来たがっていたんですが — 父 about his own mother, said to the player, so not the "in front of a superior" case). g-ta-noun on bags (先週の日曜日に商店街で買った手ぬぐい), seat (七月に、会社で六分かけて取った席), cold (母に言われて持ってきたカーディガン). New situations vs day97 (翔太's car, おじいちゃん's stories) and day133 (wedding photos, the uniform).
 - Pins: お土産 1002500/2, 下り 1184370/3, デッキ 1083270/3, 一面 1166870/2, 打つ 1408810/6, 向かう 1604800/2; glosses 通路側, 保冷剤, 保冷バッグ, 金魚飴.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. Times and seat agree with canon 226; 父 polite at the 改札 and the car park (canon 252). Set `review: ai-checked`.

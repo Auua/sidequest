@@ -14,3 +14,7 @@ No Gemini in Build 37: the controller does the language review and records it wi
 - No typed node (P).
 - Pins: 一面 1166870/2, 係 1589840/1, へこむ 1179200/3, 蚊取り線香 1590500, 守る 1327120/2; gloss いとこ (JMdict has only gendered 従兄弟 entries).
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. ハルト's 墓参り was the 13th (canon 243); the player's words about 父's 見てごらん match the ruling sent to day 258's writer. Set `review: ai-checked`.

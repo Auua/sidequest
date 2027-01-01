@@ -14,3 +14,7 @@ No Gemini in Build 37: the controller does the language review and records it wi
 - No typed node (C only).
 - Pins: 素焼き 1628450/1, お供え 1694260, お線香 1391840, 仏様 1502360/2, 番 2022640/2, 柄 1508300/1, 包み 1515340, 刺す 1306470/2, 父方 1497700, おがら 1524300, 合わせる 1284480/3; glosses 迎え火, 水ようかん, 保冷バッグ.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. The 金魚 postcard agrees with canon 232; obon_sweet and papa_tenugui are read, not reset; 父方のおじいちゃん as ruled. Set `review: ai-checked`.
