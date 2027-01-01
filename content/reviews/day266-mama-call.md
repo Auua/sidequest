@@ -13,3 +13,7 @@ No Gemini in Build 38: the controller does the language review and records it wi
 - Targets (common nodes on every path, no variants): g-ni-yotte-chigau on mama_rice (お米の出来は、その年の天気によって違うから) and chichi_harvest (年によって違いますからね), plus mama_kawa (場所によって違う; kawa path only); g-ryou-wa on mama_yota (まとめるのに、三日はかかったそうよ) and chichi_harvest (あと一か月はかかります).
 - Pins: 出来 1340430/3 (crop quality), まとめる 1440930/2, 弱る 1324650/1, 穂 1514780/1, 渡す 1444610/3, 焼ける 1350610/3 (sunburnt), 当てる 1448860/3. Readings: 夜中 よなか, 描い → 描く かく, いつもどおり (merged), 一か月, 稲刈り.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. Fixed 「八月も、あと十日」 to あと九日 (Sun 22 → 31 Aug), in text and gloss. 父 polite; no 稲刈り date; the rice given to 佐藤さん the day after return (ruling). Set `review: ai-checked`.

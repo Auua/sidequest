@@ -12,3 +12,7 @@ No Gemini in Build 38: the controller does the language review and records it wi
 - Targets (nodes every profile sees): g-ppoi on wind (海からの風が、少しだけ秋っぽくなった; same text in all profiles) and kodomo (子どもっぽい; base and f-m variant both teach it); g-tokoroga on wave (城は、もう少しで完成だった。ところが、急に大きな波が来て…; same text in all profiles).
 - Pins: 空 1245280/1 (から, empty; `readings:` 空 から for nouns), 固める 1266570/1, 染まる 1391100/1, もたれる 1564380/1 (readings もたれ → もたれる). 
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. Nobody hurt; the last swimming day is tomorrow; f-m stays quiet (no confession, no 十五夜). Set `review: ai-checked`.

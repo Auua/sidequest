@@ -14,3 +14,7 @@ No Gemini in Build 38: the controller does the language review and records it wi
 - Typed q_hours: accept 五時まで（です／だそうです／って書いてあります…）, 午後 in front, 十七時まで, 夕方の五時まで; f-m casual forms (だって, って書いてある, みたい, らしい). Probe with the real JMdict: 70 answers (46 f-f incl. 14 wrong, 24 f-m incl. 6 wrong); all as intended except three fringe misses kept (五時までですって, 五時までだってさ, 五時までっぽい). 午後五時／午前九時 are not merged in `readings:` so 午後5時 matches.
 - Pins: 潮 1428620/2 (sea water), 刺す 1306470/2 (to sting), 流れ 1552130/1, 透き通る 1450510/1, 貸し出し 1590240. Readings: 渡せ → 渡す, 足の裏, 貸し出し.
 - Sources: authored (no Tatoeba sentence fits the scene).
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. Lifeguard hours, flags and クラゲ agree with news 214/264/265; 藤井さん's past-paper half at five matches the ruling; f-m 梅干し at the 改札 at 八時半. Set `review: ai-checked`.
