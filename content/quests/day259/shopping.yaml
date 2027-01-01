@@ -1,0 +1,332 @@
+# Day 259, 昼 at 実家の近くのスーパー (Sunday 15 August 2027, 終戦の日; no-walk slot `away: jikka-shop`, all profiles; story
+#   ruling 8 and ruling 1; C T). Hot. News 259: 終戦の日 (the noon moment of silence); kept quiet and personal.
+#   - At noon the family watched the 黙とう on TV and were silent for a minute (open; no more than that). After lunch
+#     母 drives the player to the supermarket (canon 31/34: 実家の近くのスーパー, in 母's car) for tonight, the last
+#     night: four at dinner (父, 母, おばあちゃん, the player); the train back is tomorrow, Mon 16, 十五時二十分
+#     (controller rulings); the 送り火 tomorrow morning.
+#   - The 地元の野菜 corner: 今朝とれたて (g-tate); 母: とれたてのとうもろこしほど甘いものはない (g-hodo-wa-nai; it
+#     loses sweetness from the moment it is picked). Peeling back the husk to check is the slip (母: it is for sale;
+#     look at the silk instead) → c_corn_again.
+#   - The tag: 【今朝とれたて】とうもろこし　三本　三百円（税込）. 母 left her glasses in the car (canon 203: she can't read
+#     small print); typed: the price (三本で三百円 | 一本百円; a bare 百円 → a branch where 母 checks).
+#   - The rice shelf: 母 never buys rice — おばあちゃん says there is no rice as good as 父's (g-hodo-wa-nai).
+#   - The 惣菜 counter: 店員: コロッケ、揚げたてです (g-tate); 父 loves this shop's; four for tonight (both fine).
+#   - The till: 母 pays (帰ってきた時くらい); thanks (both fine).
+#   - Close: the car smells of corn; 母: tomorrow she goes back already; boiled corn for later (day259-grandma-summer).
+# Canon before today: 31/34 (this supermarket), 203 (母's eyes, small print), 252 (父 and 田んぼ), day258 quests.
+# Flow: open → mama_plan → n_corner (tate) → mama_corn (tate + hodo) → c_corn (choice; etiquette: peeling the husk →
+#   corn_slip → c_corn_again) → mama_hige → n_tag (document) → q_price (typed; branch: 百円 → mama_check) → mama_three |
+#   mama_check → n_rice → mama_rice (hodo) → staff_korokke (tate) → mama_korokke → c_four (both fine) → staff_pack →
+#   c_pay (both fine) → mama_pay → close → done.
+# Grammar (bring-back targets, nodes every profile sees, no variants):
+#   g-tate: n_corner (今朝とれたて), mama_corn (とれたてのとうもろこし), staff_korokke (揚げたてです). New vs day55 (a
+#     ryokan's rice and tempura): the farm corner and a supermarket deli.
+#   g-hodo-wa-nai: mama_corn (とれたてのとうもろこしほど、甘いものはないのよ), mama_rice (お父さんのお米ほどおいしいお米は
+#     ない). New vs day90 (a senior; a gift) and day156 (home; a mother's ずんだ餅).
+# Speech: 母 warm plain (〜のよ／〜わよ／〜わね); 店員 shop speech; the player plain to 母, no first person, no gendered
+#   endings, so no variants.
+# Etiquette point (hedged): in Japanese shops people usually don't peel back corn husks to check the cob, as it spoils
+#   the goods for the next customer; the silk and the weight are the usual guides.
+# Reads: none. Flags set: none.
+# validate warnings kept: 一分間, 三百円 (numbers with counters, not taught); 揚げたて (authored gloss; JMdict lacks it);
+#   お気 (お気をつけて, shop speech); せる (払わせて: kuromoji splits the causative); A／B／V (Latin, in the grammar hints).
+# Typed probe (real JMdict, 44 inputs): q_price 三百円／300円 with 三本で／三本 in front and です／だよ／だって／みたい／
+#   って書いてある(よ)／と書いてある／だった, 一本(で)百円 with です／だって／ってこと, and both together, accepted; a bare
+#   百円 (with です／だって) → branch mama_check; 二百円, 三百, 三本, 一本三百円, 三百円くらい, 見えない missed.
+id: day259-shopping
+title: 昼・母と買い物
+review: unreviewed
+start: open
+readings:
+  終戦: しゅうせん
+  ひげ: ひげ
+  黙とう: もくとう
+  一分間: いっぷんかん
+  今朝: けさ
+  とれたて: とれたて
+  揚げたて: あげたて
+  三本: さんぼん
+  三百円: さんびゃくえん
+  一本: いっぽん
+  百円: ひゃくえん
+  四つ: よっつ
+  税込: ぜいこみ
+  地元: じもと
+  眼鏡: めがね
+  惣菜: そうざい
+  送り火: おくりび
+  十五時二十分: じゅうごじにじゅっぷん
+senses:
+  とれたて: 2267330                  # 取れたて "just-harvested"
+  揚げたて: { gloss: "freshly fried, just out of the oil" }
+  ひげ: { id: 1601810, sense: 2 }    # とうもろこしのひげ: "whiskers, tuft" (the corn silk)
+  むく: { id: 1474370, sense: 1 }    # 皮をむく: 剥く "to peel"
+  実: { id: 1320810, sense: 1 }      # ひげの数だけ実がつく: み (here the kernels)
+  どんどん: { id: 1009320, sense: 2 } # どんどん甘さがなくなる: "rapidly, steadily"
+  ただいま: { id: 1538960, sense: 2 } # ただいま、揚げたてです: "now, at the moment"
+  見向き: 2859399                    # 見向きもしない: "taking notice (of)"
+  送り火: { gloss: "farewell fire at the end of Obon, seeing the spirits off" }
+  ずらりと: 2008600                  # ずらり "in a row"
+  札: { id: 1298970, sense: 3 }      # 手書きの札: ふだ "sign, card"
+nodes:
+  open:
+    type: line
+    text: 日曜日。今日は終戦の日だ。お昼の十二時、テレビの前で、家族みんなで一分間、黙とうをした。そのあと、母の車で、近くのスーパーに来た。
+    source: authored
+    hints:
+      ja: 今日は終戦の日です。お昼に、家族で静かに目を閉じました。それから、お母さんとスーパーに来ました。
+      note: 「終戦の日」＝八月十五日。戦争が終わった日。「黙とう」＝目を閉じて、静かに祈ること。
+      en: Sunday. Today is the anniversary of the end of the war. At twelve noon the whole family stood in front of the TV for a minute's silence. After that, Mum drove us to the supermarket nearby.
+    teach: { words: [終戦, 黙とう] }
+    next: mama_plan
+
+  mama_plan:
+    type: line
+    speaker: mama
+    text: 今夜は、四人でゆっくり食べましょう。明日の朝は送り火で、あなたはお昼すぎには帰っちゃうんだから。
+    source: authored
+    hints:
+      ja: 今夜は、家族四人で、ゆっくり晩ご飯を食べます。明日、あなたは帰ります。
+      note: 「送り火」＝お盆の終わりに、家の前でたく火。帰っていく仏様を送る。「〜ちゃう」＝「〜てしまう」。
+      en: Tonight, let's have a nice slow dinner, the four of us. Tomorrow morning is the farewell fire, and you'll be off home just after noon.
+    teach: { words: [今夜, 送り火] }
+    next: n_corner
+
+  # Target g-tate (no variant).
+  n_corner:
+    type: line
+    text: 入り口の横に、地元の野菜のコーナーがある。手書きの札に、「今朝とれたて」。トマトも、なすも、つやつやしている。
+    source: authored
+    hints:
+      ja: 店の入り口に、近くの畑の野菜があります。今朝、畑でとったばかりの野菜です。
+      note: 「V（ます形）＋たて」＝〜したばかりで、新しい。「とれたて」＝とったばかり。「札」＝字を書いた、小さな紙や板。
+      en: By the entrance there's a corner of local vegetables. A handwritten card says "Picked this morning." The tomatoes and aubergines are glossy.
+    teach: { words: [地元, 手書き, 札, とれたて], grammar: [g-tate] }
+    next: mama_corn
+
+  # Targets g-tate and g-hodo-wa-nai (no variant).
+  mama_corn:
+    type: line
+    speaker: mama
+    text: あら、とうもろこしがある。とれたてのとうもろこしほど、甘いものはないのよ。とった時から、どんどん甘さがなくなっていくんだから。
+    source: authored
+    hints:
+      ja: お母さんは、とったばかりのとうもろこしが、一番甘いと言っています。
+      note: 「AほどBはない」＝Aが一番B。「とれたて」＝とったばかり。「どんどん」＝早く、続けて変わる様子。
+      en: Oh, there's corn. Nothing is as sweet as freshly picked corn, you know. From the moment it's picked it keeps losing its sweetness.
+    teach: { words: [とうもろこし, 甘い, どんどん], grammar: [g-tate, g-hodo-wa-nai] }
+    next: c_corn
+
+  # Options 1 and 2 fine; option 3 (peeling back the husk) is the slip → corn_slip → c_corn_again.
+  c_corn:
+    type: choice
+    text: 緑の皮に包まれたとうもろこしが、山のように積んである。
+    source: authored
+    hints:
+      ja: とうもろこしを選びます。どうするか、選びましょう。
+      note: 「積む」＝物の上に、物を重ねて置く。「皮」＝外側をおおっているもの。
+      en: Corn still wrapped in green husks is piled up like a mountain.
+    options:
+      - { text: どれがいいか、教えて。, en: "Show me which ones are good.", next: mama_hige }
+      - { text: 重いほうがいいのかな。持ってみるね。, en: "Are the heavier ones better? I'll pick one up.", next: mama_hige }
+      - text: 中がちゃんと詰まってるか、ちょっと皮をむいて見てみるね。
+        en: I'll just peel back the husk a bit and check it's full inside.
+        next: corn_slip
+        etiquette:
+          ja: 店の野菜は売り物です。とうもろこしの皮をむいて中を見ると、次の人が買いにくくなるので、ふつうはしません。ひげや重さを見て選ぶ人が多いです。
+          en: Shop vegetables are goods for sale. Peeling back a corn husk to look inside makes it harder to sell to the next person, so people usually don't; most choose by the silk and the weight.
+
+  corn_slip:
+    type: choice
+    speaker: mama
+    text: あ、だめだめ。皮をむいちゃうと、売り物にならなくなっちゃうでしょ。中は、むかなくても分かるのよ。
+    source: authored
+    hints:
+      ja: お母さんは、皮をむかないで、と言っています。もう一度、選びましょう。
+      note: 「売り物」＝売るための物。「むく」＝外の皮を取る。
+      en: Ah, no, no. If you peel the husk, they can't sell it any more, can they? You can tell what's inside without peeling it.
+    teach: { words: [売り物, むく] }
+    options:
+      - { text: ごめん。じゃあ、どれがいいか、教えて。, en: "Sorry. Then show me which ones are good.", next: mama_hige }
+      - { text: そうなんだ。重いほうがいいのかな。, en: "Oh, I see. Are the heavier ones better?", next: mama_hige }
+
+  mama_hige:
+    type: line
+    speaker: mama
+    text: 先のひげが茶色くて、たくさん出ているのがいいの。ひげの数だけ、実がついてるのよ。持って、ずっしり重いのもね。
+    source: authored
+    hints:
+      ja: とうもろこしの先の、茶色い毛がたくさんあるのが、いいそうです。重いのも、いいです。
+      note: 「ひげ」＝ここでは、とうもろこしの先から出ている、細い毛のようなもの。「実」＝植物の、食べられる部分。「ずっしり」＝重い様子。
+      en: The ones with brown silk, lots of it, at the tip are good. There's a kernel for every strand of silk, you see. And the ones that feel heavy in your hand.
+    teach: { words: [ひげ, 茶色い, 実, ずっしり] }
+    next: n_tag
+
+  n_tag:
+    type: line
+    style: document
+    text: 【今朝とれたて】とうもろこし　三本　三百円（税込）
+    source: authored
+    hints:
+      ja: 値札です。とうもろこしは、三本で三百円です。
+      note: 「税込」＝税金が入った値段。「本」＝細長い物を数える言葉。
+      en: "[Picked this morning] Corn: three for 300 yen (tax included)"
+    next: q_price
+
+  # Typed: the price on the card. 三本で三百円 and 一本百円 both go on; a bare 百円 goes to a branch where 母 checks.
+  q_price:
+    type: input
+    speaker: mama
+    text: あら、眼鏡、車に置いてきちゃった。その札、小さい字で、よく見えないわ。いくらって書いてある？
+    source: authored
+    hints:
+      ja: お母さんは、値札の字が見えません。値段を教えましょう。「〜本で〜円」。
+      note: 「〜って書いてある？」＝「〜と書いてある？」。値札の、「本」と「円」のところを見ましょう。
+      en: Oh, I've left my glasses in the car. The writing on that card's so small I can't make it out. How much does it say?
+    accept:
+      - prefix: ['', 三本で, 三本, 三本で、]
+        core: [三百円, 三百円です, 三百円だよ, 三百円だって, 三百円みたい, 三百円って書いてある, 三百円って書いてあるよ, 三百円って書いてあります, 三百円と書いてある, 三百円だった]
+      - prefix: [一本, 一本で]
+        core: [百円, 百円です, 百円だよ, 百円だって, 百円みたい, 百円ってこと]
+      - 三本で三百円、一本百円
+      - 三本で三百円だから一本百円
+    next: mama_three
+    branches:
+      - { accept: [百円, 百円です, 百円だよ, 百円だって, 百円みたい], next: mama_check }
+
+  mama_three:
+    type: line
+    speaker: mama
+    text: 三本で三百円？ 安いわねえ。町のスーパーの、半分くらいじゃない？ 三本とも、もらっていきましょう。
+    source: authored
+    hints:
+      ja: お母さんは、安いと思っています。三本買います。
+      note: 「〜とも」＝全部。「三本とも」＝三本全部。
+      en: Three for three hundred yen? That's cheap. About half what it costs at the supermarkets in your town, isn't it? Let's take all three.
+    teach: { words: [安い, 半分] }
+    next: n_rice
+
+  mama_check:
+    type: line
+    speaker: mama
+    text: 百円？ 一本百円ってこと？ ……ああ、三本で三百円ね。安いわねえ。三本とも、もらっていきましょう。
+    source: authored
+    hints:
+      ja: お母さんは、一本の値段か、確かめました。三本で三百円です。三本買います。
+      note: 「〜ってこと？」＝「〜ということ？」。意味を確かめる言い方。「〜とも」＝全部。
+      en: A hundred? You mean a hundred each? …Ah, three for three hundred. That's cheap. Let's take all three.
+    teach: { words: [安い] }
+    next: n_rice
+
+  n_rice:
+    type: line
+    text: お米の棚の前を通った。「地元のお米」と書いた袋が、ずらりと並んでいる。でも、母は、見向きもしない。
+    source: authored
+    hints:
+      ja: お米が売っている所を通りました。でも、お母さんは、お米を見ません。
+      note: 「棚」＝物を置く板。「ずらりと」＝たくさん並んでいる様子。「見向きもしない」＝全然、見ない。
+      en: We pass the rice shelves. Bags marked "Local rice" stand in a long row. But Mum doesn't so much as glance at them.
+    teach: { words: [棚, 袋, ずらりと, 見向き] }
+    next: mama_rice
+
+  # Target g-hodo-wa-nai (no variant).
+  mama_rice:
+    type: line
+    speaker: mama
+    text: うちは、お米は買わないわよ。お父さんのお米があるもの。おばあちゃんなんて、お父さんのお米ほどおいしいお米はないって、毎日言ってるんだから。
+    source: authored
+    hints:
+      ja: お母さんの家では、お父さんが作ったお米を食べます。おばあちゃんは、お父さんのお米が一番おいしいと言っています。
+      note: 「AほどBはない」＝Aが一番B。「〜もの」＝理由を言う、くだけた言い方。「〜なんて」＝ここでは、例として強く言う。
+      en: We never buy rice. We've got Dad's. Your grandma says every single day that there's no rice as good as Dad's.
+    teach: { words: [毎日], grammar: [g-hodo-wa-nai] }
+    next: staff_korokke
+
+  # Target g-tate (no variant).
+  staff_korokke:
+    type: line
+    speaker: 店員
+    text: いらっしゃいませー！ ただいま、コロッケ、揚げたてです！ いかがですかー！
+    source: authored
+    hints:
+      ja: 店の人が、コロッケが今、できたばかりだと言っています。
+      note: 「V（ます形）＋たて」＝〜したばかり。「揚げたて」＝油で揚げたばかり。「ただいま」＝ここでは、今。
+      en: Welcome! Croquettes, fresh out of the fryer right now! How about some?
+    teach: { words: [揚げたて, コロッケ, ただいま], grammar: [g-tate] }
+    next: mama_korokke
+
+  mama_korokke:
+    type: line
+    speaker: mama
+    text: あら、ちょうどいいわ。お父さん、ここのコロッケが大好きなのよ。今夜のおかずに、買っていきましょう。何個にする？
+    source: authored
+    hints:
+      ja: お父さんは、この店のコロッケが好きです。今夜の晩ご飯に買います。
+      note: 「おかず」＝ご飯と一緒に食べる料理。「何個にする？」＝いくつ買うか、決める。
+      en: Oh, perfect timing. Your dad loves the croquettes here. Let's take some for tonight's dinner. How many shall we get?
+    teach: { words: [おかず, 大好き] }
+    next: c_four
+
+  # Both fine (not tracked): four at dinner tonight.
+  c_four:
+    type: choice
+    text: 今夜は、父と、母と、おばあちゃんと、自分。四人だ。
+    source: authored
+    hints:
+      ja: コロッケを、いくつ買うか、言いましょう。どちらでも大丈夫です。
+      note: 「四つ」＝四個。「〜ずつ」＝一人に同じ数。
+      en: Tonight it's Dad, Mum, Grandma and me. Four of us.
+    options:
+      - { text: 四人だから、四つでいいんじゃない？, en: "There are four of us, so four, surely?", next: staff_pack }
+      - { text: お父さん、好きなら、五つにしようよ。, en: "If Dad loves them, let's get five.", next: staff_pack }
+
+  staff_pack:
+    type: line
+    speaker: 店員
+    text: ありがとうございます。熱いので、お気をつけてお持ちください。ソースは、お付けしますか。
+    source: authored
+    hints:
+      ja: 店の人は、コロッケが熱いので、気をつけて、と言っています。ソースが必要か、聞いています。
+      note: 「お〜ください」＝丁寧に頼む言い方。「お付けしますか」＝つけましょうか、の丁寧な言い方。
+      en: Thank you very much. They're hot, so please carry them carefully. Would you like sauce with them?
+    teach: { words: [熱い, ソース] }
+    next: c_pay
+
+  # Both fine (not tracked).
+  c_pay:
+    type: choice
+    text: レジで、母が、さっと財布を出した。
+    source: authored
+    hints:
+      ja: お母さんが、お金を払おうとしています。何と言うか、選びましょう。どちらでも大丈夫です。
+      note: 「さっと」＝すばやく。「財布」＝お金を入れておく物。
+      en: At the till, Mum whips out her purse.
+    options:
+      - { text: あ、払うよ。今日は、こっちで出すから。, en: "Oh, I'll pay. Let me get this today.", next: mama_pay }
+      - { text: ありがとう。じゃあ、今度、町に来た時は、ごちそうさせてね。, en: "Thanks. Then next time you come to town, let me treat you.", next: mama_pay }
+
+  mama_pay:
+    type: line
+    speaker: mama
+    text: いいのよ。帰ってきた時くらい、お母さんに払わせて。……ふふ、来てくれるだけで、十分なんだから。
+    source: authored
+    hints:
+      ja: お母さんは、自分が払うと言っています。帰ってきてくれることが、うれしいです。
+      note: 「〜くらい」＝ここでは、せめて〜だけは。「払わせて」＝私に払うことをさせて。「十分」＝もう、それでいい。
+      en: It's fine. At least when you come home, let your mum pay. …Heh, you coming at all is plenty for me.
+    teach: { words: [払う, 十分] }
+    next: close
+
+  close:
+    type: line
+    text: 帰りの車の中は、とうもろこしの青い匂いがした。母が「これ、ゆでておくから、夜、縁側で食べましょう」と言う。明日の十五時二十分には、もう新幹線の中だ。
+    source: authored
+    hints:
+      ja: 車の中で、とうもろこしの匂いがします。夜、縁側で食べます。明日、あなたは新幹線で帰ります。
+      note: 「匂い」＝鼻で感じるもの。「ゆでる」＝お湯で煮る。「縁側」＝家の外側にある、細長い板の床。
+      en: On the drive back, the car smells green with corn. Mum says, "I'll boil these, and we'll eat them on the veranda tonight." By three twenty tomorrow I'll already be on the shinkansen.
+    teach: { words: [匂い, ゆでる, 縁側] }
+    next: done
+
+  done:
+    type: end
