@@ -1,0 +1,245 @@
+# Day 247, 夕方 at the office (Tuesday 3 August 2027; all profiles; story ruling 3 and controller rulings; D). Hot,
+#   still light. News 247: 夏休みの子ども向け講座 (ruling 1 headline; not mentioned here).
+#   A little after 五時 a mail from 林さん, home in 台中 (controller rulings): thanks for last Friday; she flew home on
+#   Sunday; she uses the 扇子 every day (canon 243); her family saw the 寄せ書き; her university in Japan starts again
+#   at the end of September. Her natural slips (優しいの人たち, 大学が始めます) are never corrected. She is writing a
+#   report for her university on the internship; her teacher said one sentence should be rewritten (書き直したほうが
+#   いい: target), and she asks the player to look at it: 「二週間のインターンで、報連相の大切さが、とても勉強に
+#   なりました。」 (大切さ and 勉強になる don't fit together). The player sees she wants this one sentence fixed (直して
+#   ほしい: target). Correcting the other mistakes in her mail as well is the slip (藤井さん: she wrote it so carefully;
+#   just what she asked) → c_more_again. The reply (document): two ways to write it; 高橋さん rewrote the 手順書 today
+#   thanks to her notes (書き直してくれました: target; day247-manual-fix); send anything else you want looked at (見て
+#   ほしい: target). 藤井さん adds 「林さん、加油！」 (canon 233).
+# Canon before today: 233 (林 美玲 from 台中; 加油; 報連相 she first took for ほうれん草), 240 (she wants to say things
+#   in her own words; offering to rewrite her whole thank-you was the slip), 242 (her presentation; the buttons), 243
+#   (last day Fri 30 July; 寄せ書き, the white 扇子 with a blue wave pattern; she wants to work in Japan), 246, 247
+#   (高橋さん's 手順書 fix today; he'd like her to know her notes helped), controller rulings (home in 台中 for the rest of
+#   the holiday; her university in Japan starts again in late September; her mail arrives Tue 3 Aug).
+# Flow: open → mail_1 (document) → mail_2 (document: 書き直したほうがいい: target) → fujii_peek → c_read (both fine) →
+#   n_want (直してほしい: target) → c_fix (both fine) → n_reason → c_more (choice; etiquette: correcting her mail too →
+#   fujii_slip → c_more_again) → reply (document: 書き直して, 見てほしい: targets) → fujii_jiayou → close → done.
+# Grammar (bring-back targets, every profile; the target nodes have no variants):
+#   g-te-hoshii: n_want (林さんは、この一文を、私に直してほしいのだ), reply (ほかにも見てほしいところがあったら、…).
+#     New vs day121 and day247-manual-fix: a former intern's request by mail, and the mentor's offer.
+#   g-naosu: mail_2 (この文だけ、書き直したほうがいいと言われました), reply (高橋さんが、手順書を書き直してくれました).
+#     New vs day79, day160 and the office quest: a student's report sentence; news of the manual passed on.
+# Speech: 林さん polite written Japanese with natural slips, never corrected; 藤井さん polite; the player's mail polite
+#   (です／ます, warm); plain to 藤井さん; no first person in the options, so no male variants.
+# Etiquette point (hedged): when someone asks you to check one thing, also correcting everything else unasked can
+#   discourage them; people usually answer what was asked (and may offer more help).
+# validate warnings kept: お忙しい (honorific prefix), 報連相／大切さ (authored glosses; 大切さ merged), 学べる／書ける
+#   (potentials), ざんねんだ (in a note). None is a problem.
+# Reads: none. Flags set: none.
+# New canon: 林さん flew home to 台中 on Sun 1 Aug; she uses the 扇子 every day; her family saw the 寄せ書き; her
+#   university report on the internship (the one sentence fixed by the player); the player told her about the 手順書.
+id: day247-lin-mail
+title: 夕方・台中からのメール
+review: unreviewed
+start: open
+readings:
+  林さん: りんさん
+  林美玲: りんめいれい
+  台中: たいちゅう
+  扇子: せんす
+  寄せ書き: よせがき
+  報連相: ほうれんそう
+  手順書: てじゅんしょ
+  五時: ごじ
+  二週間: にしゅうかん
+  九月: くがつ
+  一文: いちぶん
+  一言: ひとこと
+  金曜日: きんようび
+  日曜日: にちようび
+  加油: じゃーよう
+  様: さま                 # {player}様 (kuromoji reads it よう)
+  日本: にほん
+  書き直し: { reading: かきなおし, base: 書き直す }
+  大切さ: たいせつさ
+senses:
+  報連相: { gloss: "hōrensō: reporting, informing and consulting (at work)" }
+  扇子: 1390730
+  林美玲: { gloss: "Lin Meiling (the intern's name)" }
+  書き直す: 1343830
+  一文: { id: 1166330, sense: 1 }
+  大切さ: { gloss: "importance, value" }
+  学ぶ: 1206530
+  おかげ: { id: 1001640, sense: 2 }   # メモのおかげで: "assistance, help" (thanks to)
+  直す: { id: 1599390, sense: 1 }     # to fix (a sentence)
+  頼む: { id: 1548370, sense: 1 }
+  一言: { id: 1575990, sense: 1 }
+nodes:
+  open:
+    type: line
+    text: 五時すぎ。窓の外は、まだ明るい。帰る準備をしていると、メールが一通届いた。林さんからだ。台中に帰ってから、初めてのメールだ。
+    source: authored
+    hints:
+      ja: 夕方、林さんからメールが来ました。林さんが台湾に帰ってから、初めてです。
+      note: 「準備」＝何かをする前に、用意すること。「届く」＝送った物が、相手の所に着く。
+      en: Just after five. It's still light outside. As I'm getting ready to go home, a mail arrives. It's from Lin-san — the first since she went back to Taichung.
+    teach: { words: [準備] }
+    next: mail_1
+
+  mail_1:
+    type: line
+    style: document
+    text: 【件名】お礼（林美玲です）　{player}様　お疲れ様です。インターンの林美玲です。先週の金曜日は、本当にありがとうございました。日曜日に、台中に帰りました。台中も、毎日とても暑いです。いただいた扇子を、毎日使っています。家族に寄せ書きを見せたら、「皆さんは、とても優しいの人たちですね」と言いました。九月の終わりに、また日本の大学が始めます。
+    source: authored
+    hints:
+      ja: 林さんは、台湾に帰りました。もらった扇子を、毎日使っています。家族も、寄せ書きを見ました。九月の終わりに、日本の大学に戻ります。
+      note: 「扇子」＝折りたたんで使う、小さいうちわ。「寄せ書き」＝たくさんの人が、一枚の紙に書いたメッセージ。
+      en: "Subject: Thank you (from Lin Meiling). Dear [you], thank you for your hard work. This is Lin Meiling, the intern. Thank you so much for last Friday. I flew back to Taichung on Sunday. Taichung is very hot every day too. I use the folding fan you gave me every day. When I showed my family the message board, they said, \"Everyone is so kind.\" At the end of September my university in Japan starts again."
+    teach: { words: [扇子, 寄せ書き, 優しい] }
+    next: mail_2
+
+  mail_2:
+    type: line
+    style: document
+    text: 今、大学に出すインターンのレポートを書いています。先生に見ていただいたら、この文だけ、書き直したほうがいいと言われました。でも、どう直せばいいか、わかりません。お忙しいところすみませんが、見ていただけませんか。　「二週間のインターンで、報連相の大切さが、とても勉強になりました。」　皆さんにも、よろしくお伝えください。林美玲
+    source: authored
+    hints:
+      ja: 林さんは、大学のレポートを書いています。先生が、一つの文を書きかえたほうがいいと言いました。林さんは、その文を見てもらいたいです。
+      note: 「書き直す」＝書いた物を、もっとよくするために、もう一度書く。「〜ていただけませんか」＝「〜てくれませんか」のていねいな言い方。「報連相」＝報告・連絡・相談。
+      en: "I'm writing a report on the internship for my university. When my teacher looked at it, she said just this sentence should be rewritten. But I don't know how to fix it. I'm sorry to bother you when you're busy, but could you look at it? \"In the two-week internship, the importance of hōrensō was very educational.\" Please give my regards to everyone. Lin Meiling"
+    teach: { words: [レポート, 書き直す, 直す], grammar: [g-naosu] }
+    next: fujii_peek
+
+  fujii_peek:
+    type: line
+    speaker: fujii
+    text: 林さんからですか！ 元気そうで、よかったです。……扇子、毎日使ってくれてるんですね。
+    source: authored
+    hints:
+      ja: 藤井さんも、林さんのメールを見て、喜んでいます。扇子を毎日使っていると知って、うれしいです。
+      note: 「〜そう」＝見て、〜のように思える。「使ってくれてる」＝「使ってくれている」の話し言葉。
+      en: From Lin-san? So glad she sounds well. …She's using the fan every day!
+    next: c_read
+
+  # Both fine (not tracked). The player is plain to 藤井さん.
+  c_read:
+    type: choice
+    text: 最後に、レポートの文が一つ書いてある。
+    source: authored
+    hints:
+      ja: 藤井さんに、答えましょう。どちらを選んでもいいです。
+      note: 「相変わらず」＝前と同じように。
+      en: At the end, there's one sentence from her report.
+    options:
+      - { text: うん。台中も、毎日暑いんだって。, en: "Yeah. She says it's hot every day in Taichung too.", next: n_want }
+      - { text: うん。レポートの文を、見てほしいって。相変わらず、がんばってるね。, en: "Yeah. She wants me to look at a sentence in her report. Working hard as ever.", next: n_want }
+
+  n_want:
+    type: line
+    text: 先生に書き直すように言われたのは、この一文だけらしい。林さんは、この一文を、私に直してほしいのだ。
+    source: authored
+    hints:
+      ja: 林さんは、レポートの一つの文を、{player}さんに直してもらいたいと思っています。
+      note: 「〜てほしい」＝ほかの人に、〜してもらいたい。「一文」＝一つの文。
+      en: It seems this one sentence is all her teacher asked her to rewrite. She wants me to fix this one sentence.
+    teach: { words: [一文], grammar: [g-te-hoshii] }
+    next: c_fix
+
+  # Both fine (not tracked): two ways of seeing the same problem.
+  c_fix:
+    type: choice
+    text: 「報連相の大切さが、とても勉強になりました」。どこが少し変だろう。
+    source: authored
+    hints:
+      ja: 文の、どこが合っていないか、考えましょう。どちらを選んでもいいです。
+      note: 「勉強になる」＝したことや見たことから、いろいろ学べた。「大切さ」＝どれぐらい大切か。
+      en: "\"The importance of hōrensō was very educational.\" What's a bit off?"
+    options:
+      - { text: 「大切さ」が「勉強になりました」と、合っていない。, en: "\"The importance\" doesn't go with \"was educational\".", next: n_reason }
+      - { text: 「勉強になった」のは、大切さじゃなくて、インターンのほうだ。, en: "It was the internship that was educational, not the importance.", next: n_reason }
+
+  n_reason:
+    type: line
+    text: 「勉強になる」のは、インターンのような経験のほうだ。「大切さ」なら、「学ぶ」や「わかる」が合う。二つの書き方を、送ってみよう。
+    source: authored
+    hints:
+      ja: 「勉強になった」と言えるのは、したことです。「大切さ」には、「学びました」「わかりました」が合います。
+      note: 「経験」＝自分でしたり、見たりしたこと。「学ぶ」＝勉強して、知る。
+      en: "It's an experience like the internship that is \"educational\". With \"the importance\", \"learn\" or \"understand\" fits. I'll send her two ways of writing it."
+    teach: { words: [経験, 学ぶ] }
+    next: c_more
+
+  # Options 1 and 2 fine; option 3 (correcting the rest of her mail too) is the slip → fujii_slip → c_more_again.
+  c_more:
+    type: choice
+    text: 林さんのメールにも、小さいまちがいが、いくつかある。
+    source: authored
+    hints:
+      ja: 林さんに、どんな返事を送りますか。
+      note: 「頼む」＝してほしいことを、人に言う。「理由」＝どうしてか。
+      en: Lin-san's mail itself has a few small mistakes too.
+    options:
+      - { text: 頼まれた一文だけ、直して送ろう。, en: "I'll just fix the one sentence she asked about and send it.", next: reply }
+      - { text: 直した文に、短い理由もつけて送ろう。, en: "I'll send the fixed sentence with a short reason.", next: reply }
+      - text: メールの中のまちがいも、全部直して送ってあげよう。
+        en: "I'll fix all the mistakes in her mail as well and send those too."
+        next: fujii_slip
+        etiquette:
+          ja: 一つだけ見てほしいと頼まれた時に、ほかのところも全部直すと、相手ががっかりすることがあります。頼まれたところに答えるのがふつうです。
+          en: When someone asks you to check one thing, correcting everything else as well can leave them disheartened. People usually answer what they were asked.
+
+  fujii_slip:
+    type: line
+    speaker: fujii
+    text: えっ、メールのほうもですか？ 林さん、がんばって書いたのに……。聞かれたところだけで、いいんじゃないでしょうか。
+    source: authored
+    hints:
+      ja: 藤井さんは、林さんが一生懸命書いたメールを直すのは、かわいそうだと思っています。
+      note: 「〜のに」＝〜なのに、ざんねんだ、という気持ち。「〜んじゃないでしょうか」＝やわらかく、自分の考えを言う言い方。
+      en: Oh, her mail too? She worked so hard writing it… Isn't just the part she asked about enough?
+    teach: { words: [がんばる] }
+    next: c_more_again
+
+  c_more_again:
+    type: choice
+    text: 林さんは、自分の言葉で書きたい人だった。
+    source: authored
+    hints:
+      ja: 林さんが頼んだ文だけを、直しましょう。
+      note: 「自分の言葉」＝ほかの人のではなく、自分で考えた言い方。
+      en: Lin-san always wanted to say things in her own words.
+    options:
+      - { text: そうだね。頼まれた一文だけにしよう。, en: "You're right. Just the one sentence she asked about.", next: reply }
+      - { text: そうだね。直した文と、短い理由だけにしよう。, en: "You're right. Just the fixed sentence and a short reason.", next: reply }
+
+  reply:
+    type: line
+    style: document
+    text: 林さん　メール、ありがとうございます。扇子を使ってくれて、うれしいです。レポートの文は、「二週間のインターンで、報連相の大切さを学びました」は、どうでしょうか。「勉強になりました」を使いたい時は、「二週間のインターンは、とても勉強になりました」と書けます。それから、今日、林さんのメモのおかげで、高橋さんが、手順書をわかりやすく書き直してくれました。ほかにも見てほしいところがあったら、いつでも送ってくださいね。{player}
+    source: authored
+    hints:
+      ja: 直した文を、二つ送りました。高橋さんが、林さんのメモを使って、手順書を新しく書いたことも、伝えました。
+      note: 「〜はどうでしょうか」＝やわらかく、考えを出す言い方。「〜てほしい」＝ほかの人に、〜してもらいたい。
+      en: "Lin-san, thank you for your mail. I'm glad you're using the fan. For the report sentence, how about \"In the two-week internship, I learned the importance of hōrensō\"? If you want to use \"was educational\", you can write \"The two-week internship was very educational.\" Also, today, thanks to your notes, Takahashi-san rewrote the manual so it's easier to follow. If there's anything else you'd like me to look at, send it any time."
+    teach: { words: [おかげ], grammar: [g-naosu, g-te-hoshii] }
+    next: fujii_jiayou
+
+  fujii_jiayou:
+    type: line
+    speaker: fujii
+    text: あの、最後に、私からも一言、いいですか。「林さん、加油！」って。
+    source: authored
+    hints:
+      ja: 藤井さんも、メールに短い言葉を入れたいです。林さんに、「がんばって」と言いたいです。
+      note: 「一言」＝短い言葉。「加油」＝中国語で、「がんばって」。
+      en: Um, can I add a word from me at the end? "Lin-san, jiāyóu!"
+    teach: { words: [一言] }
+    next: close
+
+  close:
+    type: line
+    text: 最後に「藤井さんからも、『林さん、加油！』」と書き足して、送信した。台中は、ここより一時間遅い。今ごろ林さんも、扇子であおぎながら、レポートを書いているのかもしれない。
+    source: authored
+    hints:
+      ja: 藤井さんの言葉も入れて、メールを送りました。林さんは、今、台湾でレポートを書いているかもしれません。
+      note: 「あおぐ」＝うちわや扇子を動かして、風を送る。「書き足す」＝あとから、書いて足す。
+      en: "I add \"And from Fujii-san: 'Lin-san, jiāyóu!'\" at the end and send it. Taichung is an hour behind us. Maybe right now Lin-san is writing her report too, fanning herself with the fan."
+    teach: { words: [送信] }
+    next: done
+
+  done:
+    type: end
