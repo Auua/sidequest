@@ -17,3 +17,7 @@ No Gemini in Build 38: the controller does the language review and records it wi
   - g-ni-nareru: fujii_quiet (毎日にぎやかなのに慣れちゃって — な-adj＋の＋に慣れる), pace (仕事のペースに慣れるまで — N＋に慣れる, the ruling's example), bucho_rule (体がまだ仕事に慣れていない — the 慣れていない state).
 - Pins: ふた 1204540 (not 二), たまる 1552650, ペース 1120510, 定時 1435590/1, 例の 2176410/2, 件 1255940/1, 恐れ入る 1236680/1, 空く 1586270/3, 先 1387210/3, 伸ばす 1600290/4, 分かれる 1606600/2, 戻る 1535880/2, 引き出し 1601650/1 (with a reading override, else the card showed ひきだす), 表示 1489610/2; gloss 休み明け. Readings: 右下 みぎした, 一通 いっつう, 何の なんの, merged ホワイトボード, 休み明け, 五十三件 etc.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. 部長's rule 3 and the almost-opened laptop; 高橋さん's mail to 松田さん on Tue 17 fits the Thu 19 reply; 鈴木さん off. Set `review: ai-checked`.

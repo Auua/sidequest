@@ -139,10 +139,10 @@ describe('day261-neighbours playthrough', () => {
     expect(choiceOf(fm, 'thanks_again').options.map((o) => o.next)).toEqual(['sato_senbei', 'sato_senbei'])
   })
 
-  it('all profiles, unreviewed, authoring minimums; day261.yaml slot', () => {
+  it('all profiles, unreviewed or ai-checked, authoring minimums; day261.yaml slot', () => {
     const src = parseQuestYaml(SRC)
     expect(src.profiles).toEqual(['f-m', 'f-f', 'm-f', 'm-m'])
-    expect(src.review).toBe('unreviewed')
+    expect(['unreviewed', 'ai-checked']).toContain(src.review)
     const n = Object.keys((all[0] as CompiledQuest).nodes).length
     expect(n).toBeGreaterThanOrEqual(12)
     expect(n).toBeLessThanOrEqual(30)

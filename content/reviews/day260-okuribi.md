@@ -16,3 +16,7 @@ No Gemini in Build 38: the controller does the language review and records it wi
 - No typed node (C only).
 - Pins: おがら 1524300, 素焼き 1628450/1, 角 1206110/2 (かど, street corner), 納める 1589090/7 (offer to a temple), 曲がる 1239730/2, ちゃんと 1007720/2; glosses 送り火, しょうゆ漬け, 保冷バッグ, 保冷剤, 金魚飴. Readings: 来る くる (来る時 was read きたる), 四日 よっか (三、四日), 角 かど.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. The 送り火 at the gate with the clay plate (canon 257); おばあちゃん says goodbye at the gate; 父 polite. Set `review: ai-checked`.

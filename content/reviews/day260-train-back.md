@@ -18,3 +18,7 @@ No Gemini in Build 38: the controller does the language review and records it wi
   - g-nagara-gyakusetsu: mama_knowing (荷物になるのはわかっていながら、どうしても持たせたいのよ — the note's わかっていながら), seat (疲れた顔をしていながらも、文句を言う人はいない).
 - Pins: 寄る 1219680/3, 渡す 1444610/3, 送る 1402730/2, 改札 1200840/2, 空ける 1202450/9, 向こう 1277140/2, 上り 1352510/3, お土産 1002500/2; glosses 通路側, 保冷バッグ, 網棚, Uターンラッシュ. Readings: 米 こめ (お米 was おべい), 二人 ふたり, 四日 よっか, 笑 わら, 気が早い merged.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. Changed 母's LINE (others) from 'おばあちゃん has circled New Year' to 'asking when she will be back next' so it agrees with day266-mama-call (no circle until a date is fixed); text, gloss and canon. The aisle seat 9号車3番D follows canon 226 (the plan's 'window' was wrong). Set `review: ai-checked`.

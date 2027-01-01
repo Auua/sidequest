@@ -16,3 +16,7 @@ No Gemini in Build 38: the controller does the language review and records it wi
 - No typed node (C only).
 - Pins: 摘む 1437060/2 (つむ, not つまむ), わき 1562530/1, すだれ 1559100, 鉢 1477090/2, どうし 1452400 (同士, not 動詞), 水やり 2116090, お土産 1002500/2, 電気 1443000/2 (light), 顔 1217730/2 (look), いただく 1587290/2 (eat); gloss お隣. Readings: ３０６ さんまるろく, ３０４ さんまるよん, 二人 ふたり, 五日 いつか, 米 こめ, 新米 しんまい.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. Plants back, 佐藤さん's basil pinched (canon 256), 父's rice; 蓮くん repeats the tomato promise (paid on Thu 19). Set `review: ai-checked`.
