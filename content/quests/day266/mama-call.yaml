@@ -1,0 +1,373 @@
+# Day 266, 夜 九時 at home (Sunday 22 August 2027; all profiles; story ruling 8; P). Still hot (ruling 1); news 266: 夏休み、
+#   残り一週間. 母 phones, her first call since the player left the 実家 on Mon 16 (as 231/245/252).
+#   - 母: nearly a week since she went back; is work back to normal (both fine: it is | the sea yesterday).
+#   - The rice for 佐藤さん (二キロ of 父's rice, sent with the player on the 16th; handed over Tue 17, day261-neighbours):
+#     the player gave it (both fine; 佐藤さん's reaction kept generic).
+#   - おばあちゃん's calendar: since the day after the player left she turns the pages asking where the next circle goes;
+#     the player: New Year, she thinks | not sure yet, but she will come (not tracked); 母 told her no circle until a
+#     date is fixed (or the calendar would be covered in circles).
+#   - 陽太くん's 自由研究 per `yota_research`: tanbo → the メダカ and frogs drawn on a big sheet | kawa → the three water
+#     temperatures as a graph (場所によって違う) | unset → finally put together; then (all): it took him a good three days
+#     (三日はかかった: g-ryou-wa); he wants to show the player by video call next week (no day fixed).
+#   - The rice and the weather: 母: 父 worries this year's heat; お米の出来は、その年の天気によって違う (g-ni-yotte-chigau).
+#     父 (polite) comes on: the ears are out; some plants a little weak from the heat, theirs fine so far; 稲刈りまでは、あと
+#     一か月はかかります; the day is chosen by the colour of the rice, 年によって違いますから (no 稲刈り date fixed).
+#     He sends his regards to 佐藤さん.
+#   - おばあちゃん wanted to talk but dozed off in front of the TV: asking 母 to wake her is the slip (she then can't sleep at
+#     night; up at five) → grandma_slip → the player will LINE her in the morning | sends her love.
+#   - Close: her 手帳's August page nearly full; ten days of August left.
+# Canon before today: 231/245/252 (母's calls; 父 polite, calls 母 お母さん), 257–259 (お盆 at the 実家; おばあちゃん will circle
+#   the calendar again; the 稲 grown tall), 258 (陽太くん's 自由研究, yota_research), controller ruling (二キロ of 父's rice for
+#   佐藤さん; do not fix a 稲刈り date), news 266.
+# Flow: open → mama_hi → c_hi (both fine) → mama_sato → c_sato (both fine) → mama_calendar → c_next (both fine) →
+#   mama_next → b_tanbo → mama_tanbo | b_kawa → mama_kawa | mama_yota_plain → mama_yota (g-ryou-wa) → c_yota (both fine)
+#   → mama_rice (g-ni-yotte-chigau) → chichi → c_chichi (both fine) → chichi_harvest (g-ryou-wa, g-ni-yotte-chigau) →
+#   chichi_bye → mama_grandma → c_grandma (choice; etiquette: waking おばあちゃん → grandma_slip) → mama_bye → close → done.
+# Grammar (bring-back targets, nodes every profile sees, on every path, no variants):
+#   g-ni-yotte-chigau: mama_rice (お米の出来は、その年の天気によって違うから) and chichi_harvest (年によって違いますから);
+#     also mama_kawa (場所によって, kawa path only). New vs day100 (桜 by place, dates by how the blossoms come out).
+#   g-ryou-wa: mama_yota (まとめるのに、三日はかかったそうよ) and chichi_harvest (あと一か月はかかります). New vs day137
+#     (diets, steps) and day225 (study minutes).
+# Speech: 母 warm plain (〜わよ, 〜のよ); 父 polite (です／ます) to everyone; the player plain to family with no first person
+#   and no gendered endings.
+# Etiquette point (hedged): waking an older person who has dozed off can spoil their night's sleep; a message for the
+#   morning is often kinder.
+# Reads: `yota_research` (tanbo | kawa; unset → mama_yota_plain). Flags set: none.
+# validate warnings kept: お隣 (お + 隣; not taught), 二キロ (an amount; not taught), 帰れる (potential, in an option), 面す
+#   (in a hint), LINE (Latin), させる (寝かせて: kuromoji splits the causative). No typed node (P).
+id: day266-mama-call
+title: 夜・お盆のあとの電話
+review: unreviewed
+start: open
+readings:
+  九時: くじ
+  五時: ごじ
+  二キロ: にきろ
+  火曜日: かようび
+  三日: みっか
+  一か月: いっかげつ
+  田んぼ: たんぼ
+  稲刈り: いねかり
+  自由研究: じゆうけんきゅう
+  ビデオ通話: びでおつうわ
+  陽太: ようた
+  出来: でき
+  穂: ほ
+  十日: とおか
+  手帳: てちょう
+  いつもどおり: いつもどおり
+  夜中: よなか
+  描い: { reading: かい, base: 描く, baseReading: かく }
+  一週間: いっしゅうかん
+  今のところ: いまのところ
+senses:
+  出来: { id: 1340430, sense: 3 }     # お米の出来: "quality (e.g. of a crop)"
+  まとめる: { id: 1440930, sense: 2 }   # 自由研究をまとめる: "to summarize"
+  弱る: { id: 1324650, sense: 1 }
+  穂: { id: 1514780, sense: 1 }
+  渡す: { id: 1444610, sense: 3 }     # お米を渡す: "to hand over"
+  焼ける: { id: 1350610, sense: 3 }   # 海で焼けた腕: "to be sunburnt"
+  当てる: { id: 1448860, sense: 3 }   # タオルを当てる: "to put against"
+nodes:
+  open:
+    type: line
+    text: 夜九時。昨日の海で焼けた腕が、まだ少し赤い。冷たいタオルを当てていると、母から電話がかかってきた。
+    source: authored
+    hints:
+      ja: 夜九時です。昨日、海で日に焼けたので、腕が赤いです。お母さんから電話が来ました。
+      note: 「焼ける」＝ここでは、日の光で、はだの色が変わる。「当てる」＝物を、体などにつける。
+      en: Nine at night. My arms, burnt at the sea yesterday, are still a bit red. I'm holding a cold towel to them when Mum calls.
+    teach: { words: [焼ける, 当てる] }
+    next: mama_hi
+
+  mama_hi:
+    type: line
+    speaker: mama
+    text: もしもし。そっちに帰ってから、もうすぐ一週間ね。仕事は、もういつもどおり？
+    source: authored
+    hints:
+      ja: お母さんは、帰ってから一週間ぐらいたったので、仕事はもう前と同じか、聞いています。
+      note: 「いつもどおり」＝いつもと同じように。
+      en: Hello. It's nearly a week since you went back. Is work back to normal now?
+    teach: { words: [いつもどおり] }
+    next: c_hi
+
+  # Both fine (not tracked; no names, so it fits every profile).
+  c_hi:
+    type: choice
+    text: 机の上に、昨日の海で拾った、小さな白い貝がある。
+    source: authored
+    hints:
+      ja: お母さんに、返事をしましょう。どちらでも大丈夫です。
+      note: 「拾う」＝落ちている物を、手に取る。「貝」＝海にいる、かたいからを持つ生き物。
+      en: On the desk is a small white shell I picked up at the sea yesterday.
+    options:
+      - { text: うん。もう、すっかりいつもどおりだよ。, en: "Yeah. Completely back to normal now.", next: mama_sato }
+      - { text: うん。昨日は、海に行ってきたよ。, en: "Yeah. Yesterday I went to the seaside.", next: mama_sato }
+
+  mama_sato:
+    type: line
+    speaker: mama
+    text: よかった。それで、お父さんのお米、お隣の佐藤さんに渡してくれた？ 二キロじゃ、ちょっと少なかったかしらね。
+    source: authored
+    hints:
+      ja: お母さんは、お父さんのお米を佐藤さんに渡したか、聞いています。
+      note: 「お隣」＝となりの家の人。「〜かしら」＝女の人がよく使う、「〜かな」の言い方。
+      en: Good. So, did you give your father's rice to Sato-san next door? I wonder if two kilos was a bit stingy.
+    teach: { words: [渡す, 少ない] }
+    next: c_sato
+
+  # Both fine (not tracked).
+  c_sato:
+    type: choice
+    text: 佐藤さんには、帰った次の日の夕方、お土産と一緒に渡した。
+    source: authored
+    hints:
+      ja: お母さんに、返事をしましょう。どちらでも大丈夫です。
+      note: 「お土産」＝旅行先などから持って帰る、人にあげる物。
+      en: I gave it to Sato-san the evening after I got back, along with her souvenir.
+    options:
+      - { text: 火曜日に渡したよ。ありがとうって、言ってた。, en: "I gave it to her on Tuesday. She said thank you.", next: mama_calendar }
+      - { text: 渡したよ。少なくないよ、十分だよ。, en: "I did. It wasn't stingy, it was plenty.", next: mama_calendar }
+
+  mama_calendar:
+    type: line
+    speaker: mama
+    text: それならよかった。……おばあちゃんね、{player}が帰った次の日から、カレンダーをめくって、「次の丸は、どこにつけるの？」って、毎日聞くのよ。
+    source: authored
+    hints:
+      ja: おばあちゃんは、あなたが次に帰ってくる日に丸をつけたくて、毎日お母さんに聞いています。
+      note: 「めくる」＝紙のページなどを、一枚ずつ返す。「丸」＝○の形。
+      en: That's all right then. …Grandma, you know — ever since the day after you left, she's been flipping through the calendar and asking me every day, "Where does the next circle go?"
+    teach: { words: [めくる, 丸] }
+    next: c_next
+
+  # Both fine (not tracked; no date is fixed).
+  c_next:
+    type: choice
+    text: 縁側で、おばあちゃんの小さな手を握ったのが、もう一週間前だ。
+    source: authored
+    hints:
+      ja: 次にいつ帰るか、お母さんに答えましょう。どちらでも大丈夫です。
+      note: 「縁側」＝日本の家の、庭に面した板の廊下。「握る」＝手の中に、しっかり持つ。
+      en: It's already a week since I held Grandma's small hand on the veranda.
+    options:
+      - { text: お正月には、帰れると思うって伝えて。, en: "Tell her I think I can come at New Year.", next: mama_next }
+      - { text: まだ分からないけど、また必ず帰るって伝えて。, en: "Tell her I don't know yet, but I'll definitely come again.", next: mama_next }
+
+  mama_next:
+    type: line
+    speaker: mama
+    text: 伝えておくわ。でも、日にちが決まるまで、丸はつけないでって言ってあるの。でないと、カレンダーが、丸だらけになっちゃうから。
+    source: authored
+    hints:
+      ja: お母さんは、帰る日が決まるまで、カレンダーに丸をつけないように、おばあちゃんに言いました。
+      note: 「日にち」＝日の、何日か。「〜だらけ」＝〜がたくさんあって、いっぱい。
+      en: I'll tell her. But I've told her not to put a circle on until there's a date. Otherwise the whole calendar would end up covered in circles.
+    teach: { words: [日にち, だらけ] }
+    next: b_tanbo
+
+  b_tanbo:
+    type: branch
+    if: { flag: yota_research, equals: tanbo }
+    then: mama_tanbo
+    else: b_kawa
+
+  b_kawa:
+    type: branch
+    if: { flag: yota_research, equals: kawa }
+    then: mama_kawa
+    else: mama_yota_plain
+
+  mama_tanbo:
+    type: line
+    speaker: mama
+    text: それから、陽太くんの自由研究。田んぼのメダカとカエルを、大きな紙に、一匹ずつ絵に描いたんですって。
+    source: authored
+    hints:
+      ja: 陽太くんは、田んぼで見たメダカとカエルの絵を、大きな紙に描きました。
+      note: 「自由研究」＝夏休みに、子どもが自分で決めて調べること。「一匹ずつ」＝一つ一つ。「描く」＝絵をかく。
+      en: And Yota-kun's summer project. He drew every one of the paddy's medaka and frogs on a big sheet of paper, apparently.
+    teach: { words: [自由研究, 描く] }
+    next: mama_yota
+
+  mama_kawa:
+    type: line
+    speaker: mama
+    text: それから、陽太くんの自由研究。三つの場所の、川の水の温度を、グラフにしたんですって。場所によって違うのが、よく分かるそうよ。
+    source: authored
+    hints:
+      ja: 陽太くんは、川の三つの場所で測った水の温度を、グラフにしました。場所が違うと、温度も違うことが分かります。
+      note: 「自由研究」＝夏休みに、子どもが自分で決めて調べること。「Nによって違う」＝Nが違えば、ようすも違う。
+      en: And Yota-kun's summer project. He made a graph of the river water temperatures at the three spots, apparently. You can really see how it differs from place to place.
+    teach: { words: [自由研究, 温度], grammar: [g-ni-yotte-chigau] }
+    next: mama_yota
+
+  mama_yota_plain:
+    type: line
+    speaker: mama
+    text: それから、陽太くんの自由研究。お盆に見たことを、やっと大きな紙に書き終わったんですって。
+    source: authored
+    hints:
+      ja: 陽太くんは、お盆に調べたことを、大きな紙に書いて、自由研究が終わりました。
+      note: 「自由研究」＝夏休みに、子どもが自分で決めて調べること。「やっと」＝長い時間のあとで、ようやく。
+      en: And Yota-kun's summer project. He's finally finished writing up what he saw at Obon on a big sheet of paper, apparently.
+    teach: { words: [自由研究, やっと] }
+    next: mama_yota
+
+  mama_yota:
+    type: line
+    speaker: mama
+    text: まとめるのに、三日はかかったそうよ。来週、ビデオ通話で、{player}にも見せたいんですって。
+    source: authored
+    hints:
+      ja: 陽太くんは、自由研究をまとめるのに、少なくとも三日かかりました。来週、あなたに見せたいそうです。
+      note: 「数・量＋は」＝少なくともそれくらい（三日はかかった＝三日か、それより長くかかった）。「まとめる」＝調べたことを、わかるように一つにする。
+      en: It took him a good three days to put it all together, he says. He wants to show it to you on a video call next week too.
+    teach: { words: [まとめる, ビデオ通話], grammar: [g-ryou-wa] }
+    next: c_yota
+
+  # Both fine (not tracked; no day fixed).
+  c_yota:
+    type: choice
+    text: 田んぼの横で、ノートを持って立っていた陽太くんの顔が浮かぶ。
+    source: authored
+    hints:
+      ja: 陽太くんのことを、お母さんに返事しましょう。どちらでも大丈夫です。
+      note: 「浮かぶ」＝ここでは、心の中に見える。
+      en: I can picture Yota-kun standing by the paddy with his notebook.
+    options:
+      - { text: 楽しみにしてるって、伝えて。, en: "Tell him I'm looking forward to it.", next: mama_rice }
+      - { text: 夜なら、いつでもいいよって伝えて。, en: "Tell him any evening's fine.", next: mama_rice }
+
+  mama_rice:
+    type: line
+    speaker: mama
+    text: お父さんは、相変わらず、毎朝五時から田んぼよ。今年は暑すぎるから、ちょっと心配なんですって。お米の出来は、その年の天気によって違うから。
+    source: authored
+    hints:
+      ja: お父さんは、今年はとても暑いので、お米が心配です。天気が違えば、お米のでき方も違うからです。
+      note: 「Nによって違う」＝Nが違えば、ようすも違う。「出来」＝できあがったものの、よさ。「相変わらず」＝前と同じように。
+      en: Your father's out in the paddies from five every morning, same as ever. He says he's a bit worried this year, it's been so hot. How the rice turns out depends on the weather that year.
+    teach: { words: [相変わらず, 出来, 心配], grammar: [g-ni-yotte-chigau] }
+    next: chichi
+
+  chichi:
+    type: line
+    speaker: chichi
+    text: もしもし、父です。……稲の穂は、もう出ています。暑さで、少し弱っている所もありますが、うちの田んぼは、今のところ大丈夫ですよ。
+    source: authored
+    hints:
+      ja: お父さんが電話に出ました。稲の実のつく所が、もう出ています。暑さで弱っている稲もありますが、家の田んぼは大丈夫です。
+      note: 「穂」＝稲などの、実がつく所。「弱る」＝元気がなくなる。「今のところ」＝今は。
+      en: Hello, it's Dad. …The ears are already out on the rice. Some of it's a little weak from the heat, but our paddies are fine for now.
+    teach: { words: [稲, 穂, 弱る, 今のところ] }
+    next: c_chichi
+
+  # Both fine (not tracked). No 稲刈り date is fixed on either path.
+  c_chichi:
+    type: choice
+    text: 電話の向こうで、テレビの音が、小さく聞こえる。
+    source: authored
+    hints:
+      ja: お父さんに、返事をしましょう。どちらでも大丈夫です。
+      note: 「向こう」＝ここでは、電話の相手のいる所。
+      en: Faintly, on the other end of the line, I can hear the television.
+    options:
+      - { text: よかった。稲刈りは、いつごろになりそう？, en: "That's good. When do you think the harvest will be?", next: chichi_harvest }
+      - { text: よかった。暑いから、無理しないでね。稲刈りは、まだ先？, en: "That's good. Don't overdo it in this heat. Is the harvest still a way off?", next: chichi_harvest }
+
+  chichi_harvest:
+    type: line
+    speaker: chichi
+    text: ありがとうございます。稲刈りまでは、あと一か月はかかります。日にちは、稲の色を見てから決めます。年によって違いますからね。
+    source: authored
+    hints:
+      ja: 稲刈りまで、少なくとも一か月あります。いつにするかは、稲の色を見て決めます。毎年、同じではありません。
+      note: 「数・量＋は」＝少なくともそれくらい。「Nによって違う」＝Nが違えば、ようすも違う。「稲刈り」＝実った稲を切って、集めること。
+      en: Thank you. It'll be at least another month until the harvest. I'll decide the day once I've seen the colour of the rice. It's different every year.
+    teach: { words: [稲刈り, 色], grammar: [g-ryou-wa, g-ni-yotte-chigau] }
+    next: chichi_bye
+
+  chichi_bye:
+    type: line
+    speaker: chichi
+    text: 佐藤さんに、どうぞよろしくお伝えください。では、お母さんに代わりますね。
+    source: authored
+    hints:
+      ja: お父さんは、佐藤さんによろしく、と言っています。そして、お母さんと電話を代わります。
+      note: 「よろしくお伝えください」＝ほかの人にあいさつを伝えてほしい時の、ていねいな言い方。「代わる」＝ほかの人と、入れかわる。
+      en: Please give Sato-san my best regards. Well then, I'll hand you back to your mother.
+    teach: { words: [伝える, 代わる] }
+    next: mama_grandma
+
+  mama_grandma:
+    type: line
+    speaker: mama
+    text: おばあちゃんも、{player}と話したいって言ってたんだけど、さっきから、テレビの前で、うとうとしちゃってるのよ。
+    source: authored
+    hints:
+      ja: おばあちゃんは、あなたと話したかったのですが、テレビを見ながら、寝そうになっています。
+      note: 「うとうと」＝少しだけ、浅く眠る様子。「さっき」＝少し前。
+      en: Grandma said she wanted to talk to you too, but she's been nodding off in front of the TV for a while now.
+    teach: { words: [うとうと, さっき] }
+    next: c_grandma
+
+  # Options 2 and 3 fine; option 1 (asking 母 to wake her) is the slip → grandma_slip (the remaining options).
+  c_grandma:
+    type: choice
+    text: 夜の九時すぎ。おばあちゃんは、いつも朝が早い。
+    source: authored
+    hints:
+      ja: おばあちゃんのことを、どうするか、お母さんに言いましょう。
+      note: 「朝が早い」＝朝早く起きる。
+      en: Just after nine at night. Grandma is always up early.
+    options:
+      - text: ちょっとだけ、起こして代わってよ。
+        en: Wake her up for a moment and put her on, will you?
+        next: grandma_slip
+        etiquette:
+          ja: お年寄りがうとうとしている時に起こすと、夜、眠れなくなってしまうことがあります。話したいことは、次の日の朝に、メッセージで伝えるほうが、相手にやさしいこともあります。
+          en: Waking an older person who has dozed off can spoil their sleep later that night. Sending a message for the next morning can be the kinder way.
+      - { text: 寝かせてあげて。明日の朝、LINEするね。, en: "Let her sleep. I'll send her a LINE in the morning.", next: mama_bye }
+      - { text: じゃあ、また電話するって伝えて。, en: "Then tell her I'll call again.", next: mama_bye }
+
+  grandma_slip:
+    type: choice
+    speaker: mama
+    text: 今起こすと、夜中に目が覚めて、眠れなくなっちゃうのよ。朝は五時に起きる人だから、寝かせておいてあげて。
+    source: authored
+    hints:
+      ja: 今起こすと、おばあちゃんは夜に眠れなくなります。寝かせておいてほしいそうです。言い直しましょう。
+      note: 「目が覚める」＝眠りから起きる。「寝かせておく」＝起こさないで、そのまま寝させる。
+      en: If I wake her now, she'll wake up in the middle of the night and won't be able to get back to sleep. She's up at five, so let her sleep.
+    teach: { words: [覚める, 夜中] }
+    options:
+      - { text: そうだね、ごめん。明日の朝、LINEするね。, en: "You're right, sorry. I'll send her a LINE in the morning.", next: mama_bye }
+      - { text: ごめん。じゃあ、また電話するって伝えて。, en: "Sorry. Then tell her I'll call again.", next: mama_bye }
+
+  mama_bye:
+    type: line
+    speaker: mama
+    text: はいはい。夏休みも、あと一週間ね。陽太くん、宿題は終わったのかしら。……じゃあ、{player}も、体に気をつけてね。おやすみ。
+    source: authored
+    hints:
+      ja: 夏休みは、あと一週間です。お母さんは、体に気をつけて、と言って、電話を切ります。
+      note: 「宿題」＝家でやるように出された勉強。「体に気をつける」＝病気にならないようにする。
+      en: All right, all right. Only a week of the summer holidays left. I wonder if Yota-kun's finished his homework. …Well, you look after yourself too. Good night.
+    teach: { words: [宿題] }
+    next: close
+
+  close:
+    type: line
+    text: 電話を切って、手帳を開いた。八月のページは、もう字でいっぱいだ。八月も、あと十日。
+    source: authored
+    hints:
+      ja: 電話のあと、手帳を見ました。八月は、予定や思い出がたくさん書いてあります。八月は、あと十日で終わります。
+      note: 「手帳」＝予定などを書く、小さいノート。「あと〜」＝残りが〜。
+      en: After hanging up, I open my planner. The August page is already full of writing. Ten days of August left.
+    teach: { words: [手帳] }
+    next: done
+
+  done:
+    type: end
