@@ -15,3 +15,7 @@ No Gemini in Build 36: the controller does the language review and records it wi
 - Pins: 届く 1457200/1 ("to reach", a mark); 過去問 and 一回分 glossed (as day 225). Readings: merged scores (六十点 ろくじゅってん etc.), dates (七日 なのか, 八日 ようか, 十四日 じゅうよっか), 一週 いっしゅう.
 - Close: the August plan taped beside the 「試験までの計画」 sheet (canon 225); 鈴木さん goes home a little bashful.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. The weekend past papers agree with canon 225; 藤井さん leaves on the 12th (canon 229). New canon: the pass mark is 七十点. Set `review: ai-checked`.

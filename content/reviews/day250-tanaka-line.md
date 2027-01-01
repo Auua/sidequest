@@ -13,3 +13,7 @@ No Gemini in Build 36: the controller does the language review and records it wi
 - **Repeats (the all-profile home is day250-study-plan), nodes with no variants:** g-shika-nai on t_zansho (残暑見舞いにするしかないね) and close (七月のうちに書くしかない); g-tame-ni-wa on t_saturday (立秋の前に届けるためには、水曜日ぐらいには出さないといけなかった) and close (来年、暑中見舞いで出すためには).
 - Pins: 配達 1473140, ごろごろ 1005020/4 (idly; the lookup gave thunder); glossed: ひな形, 暑中見舞い, 残暑見舞い, 残暑お見舞い申し上げます (merged set phrase). Readings: 立秋 りっしゅう, 盛夏 せいか, 晩夏 ばんか, 令和九年 れいわくねん, 九時 くじ, 四月 しがつ, 笑 わら.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. The 残暑見舞い advice matches news 250 (立秋 Sun 8); no Saturday delivery of ordinary mail is correct; 令和九年 is 2027. Set `review: ai-checked`.

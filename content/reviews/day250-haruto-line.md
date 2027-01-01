@@ -15,3 +15,7 @@ No Gemini in Build 36: the controller does the language review and records it wi
 - Pins: 外回り 1203420/2, とける 1546070/1 (melt; the lookup picked 解ける "be solved"), まるまる 1604260/2 (entirely; the lookup gave "plump"), 乗り切る 1354970/2, 張り切る 1427870/1; 休日出勤 glossed. Readings: 一人 ひとり, 二人 ふたり (kuromoji gave いちにん／ににん), 間 あいだ (etiquette note), 笑 わら.
 - validate warnings kept: ハルト (the partner's name), 休日出勤 (glossed), LINE, 会える (potential, not taught), せる (causative in hints).
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. ハルト works Saturday; they do not meet before お盆; 若葉台 on the 13th agrees with canon 243. Set `review: ai-checked`.
