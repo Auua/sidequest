@@ -96,7 +96,7 @@ describe('day264-miwa-line playthrough', () => {
       for (const id of Object.keys(q.nodes)) expect(textOf(q, id)).toBe(textOf(ff, id))
     }
     expect(textOf(ff, 'm_mother')).toContain('帽子をかぶるように言われたんです')
-    expect(textOf(ff, 'm_water')).toContain('帽子だけでなく、水も多めに持っていくように言っていました')
+    expect(textOf(ff, 'm_water')).toContain('帽子だけでなく、水もこまめに飲むように言っていました')
     expect(textOf(ff, 'm_bring')).toContain('水着だけでなく、着替えも')
   })
 
