@@ -14,3 +14,7 @@ No Gemini in Build 38: the controller does the language review and records it wi
 - **Review points (others only, so not the target homes; day264-sea-plan carries them):** g-you-ni-iu on m_mother, m_water; g-dake-de-naku on m_bring, m_water.
 - Pins: いよいよ 1587670/2 (at last); 過去問 glossed. Readings: 笑 わら.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. 美和さん's hat and 佐藤さん's message agree with day265-beach; meeting 八時半. Set `review: ai-checked`.

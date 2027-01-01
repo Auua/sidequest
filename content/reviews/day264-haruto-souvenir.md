@@ -15,3 +15,7 @@ No Gemini in Build 38: the controller does the language review and records it wi
 - **Review points (f-m only, so not the target homes; day264-sea-plan carries them):** g-you-ni-iu on h_week, h_ume, h_hat; g-dake-de-naku on h_taste and h_eat in the spoken だけじゃなくて (the note gives it).
 - Pins: 梅干し 1473500, 瓶 1491120, お土産 1002500/2, 渡す 1444610/3, 改札 1200840/2, 切る 1384830/4 (電話を切る), 漬ける 1433680/2 (to pickle). Readings: 笑 わら, お土産 おみやげ.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. The 梅干し, the 八時半 handover at the 改札 and the hat message agree with day265-beach; the 梅酒 memory agrees with canon 217. Set `review: ai-checked`.

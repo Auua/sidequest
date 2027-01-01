@@ -14,3 +14,7 @@ No Gemini in Build 38: the controller does the language review and records it wi
 - **Targets (all-profile, no variants, every path):** g-ni-yotte-chigau on sign (量によって違います), owner_course (洗う物の量によって違う), owner_thick (厚さによって、乾き方が全然違う), owner_sunday (時間によって、込み方が違う); g-ryou-wa on owner_hi (十人は来た), shake (五分はかかった), owner_course (六十分はかかる).
 - Pins: 空く 1586265/1 with 空い read すい (朝は空いている), 詰まる 1226480/2, 貼り紙 1427820/2, 助かる 1344380/3, 足す 1404700/2, 山 1302680/4 (砂の山), 表示 1489610/2, 戻る 1535880/2.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. Prices as canon 41/126; the sand notice is new; no overlap with 母's call. Set `review: ai-checked`.
