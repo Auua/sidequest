@@ -1,0 +1,373 @@
+# Day 251, 夕方 五時 at the town konbini (Saturday 7 August 2027; all profiles; story ruling 7 and ruling 1; C T). Hot
+#   (ruling 1). Controller ruling: the two 焼き菓子 boxes (canon 244, 十二個入り; one for the 実家, one for 健太さん's
+#   family) go ahead to the 実家 by 宅配便 on Sat 7 Aug to arrive Thu 12; the 羊羹 (flag obon_sweet, not read) and the two
+#   bags of 金魚飴 go by hand on the 13th.
+#   - Why: an aisle seat on the 新幹線 (canon 226), luggage as small as possible (canon 244).
+#   - She packed the two boxes at home into the cardboard box from an online order (day251-clean; 詰め込んできた:
+#     g-komu); the box is covered in old tape and an old delivery slip (テープだらけ: g-darake).
+#   - The regular clerk (接客敬語; canon 212 and earlier): please peel off the old slip (the parcel could go to the old
+#     address); when it is off, the box is all tape marks (あとだらけ: g-darake).
+#   - The clerk lifts it: the boxes move a little inside; she stuffs the gap with the depato's doubled paper bag (canon
+#     244) rolled up | a レジ袋 the clerk offers (both fine, not tracked); either way 詰め込む (g-komu).
+#   - The slip (伝票): filling it in right there at the till while two customers wait is the slip → write_slip →
+#     c_write_again; she fills it in at the counter by the window (住所を書き込む: g-komu); 品名 「菓子」.
+#   - The date: 母's LINE from this morning (document): 十二日（木）なら、一日中うちにいるわよ. The clerk: お盆 is busy and
+#     deliveries can be late. Typed: 十二日 (or 木曜日, 八月十二日); branch 十三日 → date_13 (the day she herself arrives;
+#     父 at the 改札, nobody home, and a late parcel) → q_date.
+#   - The time slot: 午前中 | 夕方 (choice; flag `takkyubin_slot` = gozen | yugata; read by day252-mama-call).
+#   - 六十サイズ, 千三百八十円 (fictional price); the お客様控え with the tracking number.
+#   - Close: empty-handed on the way home; the 羊羹 in the fridge and the 金魚飴 in the suitcase pocket go with her.
+# Canon before today: 212 (the regular clerk), 226 (aisle seat), 244 (the souvenirs), 245 (母 and the calendar), 251 clean.
+# Flow: open (g-komu) → n_why → n_box (g-darake) → clerk_hi → c_ask (both fine) → clerk_peel → n_peel (g-darake) →
+#   clerk_shake → c_fill (both fine) → n_fill (g-komu) → clerk_slip → c_write (choice; etiquette: writing at the till
+#   with people waiting → write_slip → c_write_again) → n_write (g-komu) → clerk_date → n_line (document) → q_date
+#   (typed; branch 十三日 → date_13 → q_date) → clerk_time → c_time (flag) → clerk_total → clerk_bye → close → done.
+# Grammar (bring-back targets, nodes every profile sees, no variants):
+#   g-komu: open (段ボールに詰め込んできた), n_fill (すきまに詰め込む), n_write (住所を書き込んだ). New vs day96 (寄せ書き;
+#     予定を詰め込む) and day251-clean (the fridge and the vacuum): sending a parcel.
+#   g-darake: n_box (古いテープだらけ), n_peel (はがしたあとだらけ). New vs day91 and day251-clean (dust).
+# Speech: the clerk 接客敬語 with light small talk; the player polite to the clerk; narration without 私 (no variants).
+# Etiquette point (hedged): when a form takes time to fill in and others are queuing, people usually step aside to fill
+#   it in and let the next customer go first.
+# Typed: q_date (十二日 and the like → clerk_time; 十三日 and the like → date_13). A date other than these two is a miss
+#   (母's LINE fixes the 12th).
+# Reads: none. Flags set: `takkyubin_slot` = gozen | yugata.
+# validate warnings kept: 金魚飴 (a compound, taught on day 244 as 飴/金魚), 書ける／選べる (potentials), LINE (Latin),
+#   八月十二日／八月十三日／六十サイズ／千三百八十円 (merged readings, not taught).
+# Typed probe: q_date with the real JMdict, 44 inputs, all as expected (十二日／12日／八月十二日／木曜日 forms accepted,
+#   十三日／金曜日 → date_13, other days and bare はい／お願いします missed).
+id: day251-takkyubin
+title: 夕方・コンビニから宅配便
+review: ai-checked
+start: open
+readings:
+  五時: ごじ
+  焼き菓子: やきがし
+  二つ: ふたつ
+  段ボール: だんぼーる
+  通販: つうはん
+  宅配便: たくはいびん
+  実家: じっか
+  新幹線: しんかんせん
+  通路側: つうろがわ
+  羊羹: ようかん
+  金魚飴: きんぎょあめ
+  伝票: でんぴょう
+  紙袋: かみぶくろ
+  二重: にじゅう
+  二人: ふたり
+  品名: ひんめい
+  菓子: かし
+  お盆: おぼん
+  十二日: じゅうににち
+  八月十二日: はちがつじゅうににち
+  十三日: じゅうさんにち
+  八月十三日: はちがつじゅうさんにち
+  木曜日: もくようび
+  金曜日: きんようび
+  一日中: いちにちじゅう
+  午前中: ごぜんちゅう
+  六十サイズ: ろくじゅうさいず
+  千三百八十円: せんさんびゃくはちじゅうえん
+  依頼主: いらいぬし
+  時間帯: じかんたい
+  端: はし
+  控え: ひかえ
+  改札: かいさつ
+  すきま: すきま
+senses:
+  控え: { id: 1279050, sense: 3 }     # お客様の控え: "duplicate, copy, stub"
+  承る: { id: 1349440, sense: 2 }     # はい、承ります: "to receive (an order)"
+nodes:
+  open:
+    type: line
+    text: 夕方五時。段ボール箱を抱えて、コンビニに向かった。中には、焼き菓子の箱が二つ。家を出る前に、二つとも詰め込んできた。
+    source: authored
+    hints:
+      ja: 夕方です。焼き菓子の箱を二つ入れた段ボールを持って、コンビニに行きます。
+      note: 「抱える」＝腕で、体の前に持つ。「詰め込む」＝箱などの中に、いっぱい入れる。「V（ます形）＋込む」＝中に入れる。
+      en: Five in the evening. I head for the convenience store with a cardboard box in my arms. Inside are the two boxes of baked sweets. I packed them both in before I left the flat.
+    teach: { words: [抱える, 詰め込む], grammar: [g-komu] }
+    next: n_why
+
+  n_why:
+    type: line
+    text: 新幹線は通路側の席だし、荷物は少ないほうがいい。焼き菓子は宅配便で先に実家へ送って、羊羹と金魚飴だけ、自分で持っていこう。
+    source: authored
+    hints:
+      ja: 新幹線の荷物を少なくしたいです。焼き菓子は先に送って、羊羹と飴は自分で持っていきます。
+      note: 「宅配便」＝荷物を、相手の家まで届けるサービス。「先に」＝自分より前に。
+      en: My Shinkansen seat is on the aisle, so the less luggage the better. I'll send the baked sweets home ahead by courier and carry only the yokan and the goldfish candies myself.
+    teach: { words: [宅配便, 通路側] }
+    next: n_box
+
+  n_box:
+    type: line
+    text: 箱は、前に通販で届いた物だ。ちょうどいい大きさだけど、古いテープだらけで、前の伝票も貼ったままになっている。
+    source: authored
+    hints:
+      ja: 段ボールは、前に届いた荷物の箱です。古いテープがたくさん付いていて、前の伝票もあります。
+      note: 「名詞＋だらけ」＝よくない物が、いっぱいある。「伝票」＝荷物の届け先などを書く紙。「貼る」＝紙などを、くっつける。
+      en: The box came from an online order. It's just the right size, but it's covered in old tape, and the old delivery slip is still stuck on it.
+    teach: { words: [通販, 伝票, 貼る], grammar: [g-darake] }
+    next: clerk_hi
+
+  clerk_hi:
+    type: line
+    speaker: 店員
+    text: いらっしゃいませ。……あ、お荷物ですね。こちらへどうぞ。
+    source: authored
+    hints:
+      ja: いつもの店員さんが、段ボールを見て、声をかけてくれました。
+      note: 「お荷物」＝「荷物」の丁寧な言い方。
+      en: Good evening. …Ah, a parcel? This way, please.
+    teach: { words: [荷物] }
+    next: c_ask
+
+  # Both fine (not tracked).
+  c_ask:
+    type: choice
+    text: いつもの店員さんだ。段ボールを、そっとカウンターに置いた。
+    source: authored
+    hints:
+      ja: 店員さんに、何をしたいか言いましょう。どちらでも大丈夫です。
+      note: 「そっと」＝静かに、やさしく。
+      en: It's the usual clerk. I set the box gently on the counter.
+    options:
+      - { text: これを、宅配便でお願いします。, en: "I'd like to send this by courier, please.", next: clerk_peel }
+      - { text: 実家に送りたいんですが、こちらでできますか。, en: "I'd like to send this to my parents'. Can I do that here?", next: clerk_peel }
+
+  clerk_peel:
+    type: line
+    speaker: 店員
+    text: はい、承ります。恐れ入りますが、前の伝票は、はがしていただけますか。古いほうの住所に届いてしまうことがございますので。
+    source: authored
+    hints:
+      ja: 前の伝票をはがしてください、と言っています。古い伝票があると、まちがった所に届くかもしれません。
+      note: 「承る」＝「受ける」の謙譲語。「はがす」＝貼ってある物を取る。「〜てしまう」＝困ったことになる。
+      en: Certainly. I'm sorry, but could you peel off the old slip? Otherwise it can end up at the old address.
+    teach: { words: [承る, はがす, 住所] }
+    next: n_peel
+
+  n_peel:
+    type: line
+    text: 爪で端をめくって、ゆっくりはがした。伝票は取れたけど、箱は、はがしたあとだらけになった。
+    source: authored
+    hints:
+      ja: 古い伝票をはがしました。でも、箱に、はがしたあとが、たくさん残りました。
+      note: 「名詞＋だらけ」＝よくない物が、いっぱいある。「あと」＝何かがあったしるし。「めくる」＝端を持ち上げる。
+      en: I lift a corner with my fingernail and peel it off slowly. The slip comes away, but the box is left covered in torn patches.
+    teach: { words: [爪, 端], grammar: [g-darake] }
+    next: clerk_shake
+
+  clerk_shake:
+    type: line
+    speaker: 店員
+    text: ありがとうございます。……あ、中で少し動いていますね。すきまに何か詰めていただくと、お菓子の箱がつぶれにくくなりますよ。
+    source: authored
+    hints:
+      ja: 箱の中で、お菓子が動いています。すきまに何か入れると、つぶれないそうです。
+      note: 「つぶれる」＝強い力で、形が悪くなる。「〜にくい」＝なかなか〜しない。
+      en: Thank you. …Oh, it's moving about a little inside. If you stuff something into the gaps, the boxes of sweets are less likely to get crushed.
+    teach: { words: [動く, つぶれる] }
+    next: c_fill
+
+  # Both fine (not tracked).
+  c_fill:
+    type: choice
+    text: 持ち上げて振ると、中で、ことっと音がした。
+    source: authored
+    hints:
+      ja: すきまに、何を入れるか、決めましょう。どちらでも大丈夫です。
+      note: 「振る」＝手で、前後や左右に動かす。「ことっ」＝小さい物が動く音。
+      en: When I lift it and give it a shake, something goes clunk inside.
+    options:
+      - { text: デパートの紙袋を持ってきたので、それを丸めて入れます。, en: "I brought the department store's paper bag, so I'll roll that up and put it in.", next: n_fill }
+      - { text: すみません、いらないレジ袋があったら、一枚いただけますか。, en: "Sorry, if you have a spare plastic bag, could I have one?", next: n_fill }
+
+  n_fill:
+    type: line
+    text: くしゃくしゃに丸めて、すきまに詰め込んだ。もう一度振ってみると、今度は、何も動かない。
+    source: authored
+    hints:
+      ja: 袋を丸めて、すきまに入れました。もう、中で動きません。
+      note: 「詰め込む」＝すきまがないほど、中に入れる。「くしゃくしゃ」＝紙などを、しわだらけにする様子。
+      en: I scrunch it up and stuff it into the gap. When I shake the box again, nothing moves this time.
+    teach: { words: [丸める, 詰め込む], grammar: [g-komu] }
+    next: clerk_slip
+
+  clerk_slip:
+    type: line
+    speaker: 店員
+    text: では、こちらの伝票に、お届け先とご依頼主をご記入ください。
+    source: authored
+    hints:
+      ja: 伝票に、送る先の住所と、自分の住所を書いてください、と言っています。
+      note: 「お届け先」＝荷物が行く所。「ご依頼主」＝荷物を送る人。「ご記入ください」＝書いてください。
+      en: Then please fill in the delivery address and the sender's details on this slip.
+    teach: { words: [届け先, 依頼主, 記入] }
+    next: c_write
+
+  # Options 1 and 2 fine; option 3 (writing it at the till while people wait) is the slip → write_slip → c_write_again.
+  c_write:
+    type: choice
+    text: 後ろに、飲み物を持ったお客さんが二人並んでいる。住所を書くには、少し時間がかかりそうだ。
+    source: authored
+    hints:
+      ja: 伝票を、どこで書くか、決めましょう。後ろの人のことも、考えましょう。
+      note: 「並ぶ」＝順番を待って、列になる。
+      en: Behind me, two customers are waiting with drinks. Writing out the address is going to take a little while.
+    options:
+      - { text: 窓のそばの台で書いてきますね。お先にどうぞ。, en: "I'll go and write it at the counter by the window. Go ahead.", next: n_write }
+      - { text: 書いたら、また持ってきます。後ろの方、どうぞ。, en: "I'll bring it back when it's done. Please, go ahead of me.", next: n_write }
+      - text: このまま、ここで書いちゃおう。すぐ終わるから。
+        en: I'll just write it here. It won't take long.
+        next: write_slip
+        etiquette:
+          ja: 書くのに時間がかかる時、後ろに人が並んでいたら、横によけて書き、次の人に先に行ってもらう人が多いです。
+          en: When a form takes a while and people are queuing behind you, many people step aside to fill it in and let the next customer go first.
+
+  write_slip:
+    type: choice
+    text: ペンを持ったところで、後ろの人が、ちらっと時計を見た。……やっぱり、横で書こう。
+    source: authored
+    hints:
+      ja: 後ろの人が待っています。横に動いて書きましょう。選び直しましょう。
+      note: 「ちらっと」＝短い間、少しだけ。
+      en: Just as I pick up the pen, the person behind me glances at the clock. …I'd better write it to one side after all.
+    options:
+      - { text: 窓のそばの台で書いてきますね。お先にどうぞ。, en: "I'll go and write it at the counter by the window. Go ahead.", next: n_write }
+      - { text: 書いたら、また持ってきます。後ろの方、どうぞ。, en: "I'll bring it back when it's done. Please, go ahead of me.", next: n_write }
+
+  n_write:
+    type: line
+    text: 窓のそばの台で、実家の住所と、自分の住所を書き込んだ。品名は「菓子」。ここまでは、すらすら書けた。
+    source: authored
+    hints:
+      ja: 台で、伝票に住所と「菓子」と書きました。
+      note: 「書き込む」＝決まった所に、書いて入れる。「品名」＝品物の名前。「すらすら」＝止まらないで、うまく進む様子。
+      en: 'At the counter by the window I write in my parents'' address and my own. Contents: "confectionery". That much goes smoothly.'
+    teach: { words: [書き込む, 品名], grammar: [g-komu] }
+    next: clerk_date
+
+  clerk_date:
+    type: line
+    speaker: 店員
+    text: お預かりします。お届け日のご希望はございますか。お盆の時期は、お荷物が多くて、遅れることもございますので。
+    source: authored
+    hints:
+      ja: 店員さんが、何日に届けてほしいか、聞いています。お盆は、荷物が遅れることもあります。
+      note: 「お預かりします」＝受け取って、しばらく持っておく。「希望」＝そうなってほしいこと。
+      en: I'll take that. Would you like it delivered on a particular day? Around Obon there are a lot of parcels, so deliveries can run late.
+    teach: { words: [預かる, 希望, 遅れる] }
+    next: n_line
+
+  n_line:
+    type: line
+    style: document
+    text: 母：十二日（木）なら、一日中うちにいるわよ。
+    source: authored
+    hints:
+      ja: 今朝の、お母さんからのLINEです。十二日の木曜日なら、一日中、家にいるそうです。
+      note: 「一日中」＝朝から夜まで、ずっと。
+      en: "Mum: If it's the 12th (Thu), I'll be home all day."
+    teach: { words: [一日中] }
+    next: q_date
+
+  # Typed: the date (母's LINE fixes the 12th). 十三日 (the day she arrives herself) branches to date_13 → back here.
+  # 十二日の午前中／夕方でお願いします is accepted too; the time slot itself is then picked in c_time.
+  q_date:
+    type: input
+    speaker: 店員
+    text: 何日のお届けにいたしましょうか。
+    source: authored
+    hints:
+      ja: お母さんのLINEを見ましょう。お母さんが家にいる日を言います。「〜日にお願いします」。
+      note: 「十二日」は「じゅうににち」と読みます。「木曜日」と言ってもいいです。
+      en: Which day shall we deliver it?
+    accept:
+      - prefix: ['', 八月]
+        core: [十二日, 十二日です, 十二日でお願いします, 十二日にお願いします, 十二日にしてください, 十二日で, 十二日にします, 十二日がいいです, 十二日でいいです, 十二日の木曜日, 十二日の木曜日でお願いします, 十二日の木曜日にお願いします, 十二日木曜日でお願いします, 十二日でお願いいたします, 十二日の午前中でお願いします, 十二日の夕方でお願いします, 十二日の午前中に, 十二日の夕方に]
+      - prefix: ['', 今度の]
+        core: [木曜日, 木曜日です, 木曜日でお願いします, 木曜日にお願いします, 木曜日で, 木曜日にします, 木曜日がいいです, 木曜日の十二日でお願いします, 木曜でお願いします, 木曜日の十二日, 木曜日でお願いいたします, 木曜日の午前中でお願いします, 木曜日の夕方でお願いします]
+    branches:
+      - accept:
+          - prefix: ['', 八月]
+            core: [十三日, 十三日です, 十三日でお願いします, 十三日にお願いします, 十三日で, 十三日にします, 十三日がいいです, 十三日の金曜日でお願いします]
+          - prefix: ['', 今度の]
+            core: [金曜日, 金曜日です, 金曜日でお願いします, 金曜日にお願いします, 金曜日で]
+        next: date_13
+    next: clerk_time
+
+  date_13:
+    type: line
+    text: ……いや、十三日は、自分が帰る日だ。お父さんは駅まで迎えに来るし、家にだれもいないかもしれない。それに、遅れたら困る。
+    source: authored
+    hints:
+      ja: 十三日は、自分が実家に帰る日です。家にだれもいないかもしれません。お母さんのLINEを見て、もう一度言いましょう。
+      note: 「迎えに来る」＝人を待っていて、連れて帰るために来る。「困る」＝どうしたらいいか、分からなくなる。
+      en: …No, the 13th is the day I go home myself. Dad's coming to meet me at the station, so there might be no one in. And it'd be a problem if it were late.
+    teach: { words: [迎える, 困る] }
+    next: q_date
+
+  clerk_time:
+    type: line
+    speaker: 店員
+    text: 十二日の木曜日ですね。お時間帯は、午前中か、夕方以降などからお選びいただけます。
+    source: authored
+    hints:
+      ja: 十二日です。届く時間を、午前中か夕方から、選べます。
+      note: 「時間帯」＝一日の中の、ある時間の間。「以降」＝その時から、あと。
+      en: Thursday the 12th, then. For the time slot, you can choose from the morning, the evening, and so on.
+    teach: { words: [時間帯, 午前中, 以降] }
+    next: c_time
+
+  # Both fine; flag takkyubin_slot (gozen | yugata), read by day252-mama-call.
+  c_time:
+    type: choice
+    text: 実家は、朝も夕方も、だれかが家にいる。
+    source: authored
+    hints:
+      ja: 届く時間を、選びましょう。どちらでも大丈夫です。
+      note: 「だれか」＝はっきりしない、一人の人。
+      en: At home there's always someone in, morning or evening.
+    options:
+      - { text: 午前中でお願いします。, en: "The morning, please.", next: clerk_total, effects: { flags: { takkyubin_slot: gozen } } }
+      - { text: 夕方でお願いします。, en: "The evening, please.", next: clerk_total, effects: { flags: { takkyubin_slot: yugata } } }
+
+  clerk_total:
+    type: line
+    speaker: 店員
+    text: かしこまりました。六十サイズで、千三百八十円でございます。
+    source: authored
+    hints:
+      ja: 送る料金は、千三百八十円です。
+      note: 「サイズ」＝荷物の大きさ。縦と横と高さを足した長さで決まる。
+      en: Certainly. That's a size 60, so 1,380 yen.
+    next: clerk_bye
+
+  clerk_bye:
+    type: line
+    speaker: 店員
+    text: こちらが、お客様の控えです。この番号で、お荷物が今どこにあるか、調べることができます。……ご実家ですか。いいお盆になりますように。
+    source: authored
+    hints:
+      ja: 店員さんが、控えの紙をくれました。番号で、荷物の場所が分かります。
+      note: 「控え」＝あとで見るために、手元に残す紙。「〜ますように」＝そうなってほしいと願う言い方。
+      en: Here's your copy. With this number you can check where your parcel is. …Going to your parents'? I hope you have a lovely Obon.
+    teach: { words: [控え, 調べる] }
+    next: close
+
+  close:
+    type: line
+    text: 手ぶらで店を出ると、空が少しオレンジ色になっていた。羊羹は冷蔵庫、金魚飴はスーツケースのポケット。あとは、六日後を待つだけだ。
+    source: authored
+    hints:
+      ja: 荷物を送って、何も持たずに帰ります。羊羹と飴は、自分で持っていきます。
+      note: 「手ぶら」＝手に何も持っていないこと。「〜を待つだけ」＝もう、ほかにすることはない。
+      en: I leave the shop empty-handed, and the sky has turned a little orange. The yokan is in the fridge, the goldfish candies in the suitcase pocket. All that's left is to wait six days.
+    teach: { words: [手ぶら] }
+    next: done
+
+  done:
+    type: end
