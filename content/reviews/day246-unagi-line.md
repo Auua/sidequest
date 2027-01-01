@@ -18,4 +18,4 @@ No Gemini in Build 36: the controller does the language review and records it wi
 
 ## Claude review (2027-01-01)
 
-Read in full. One fix: 「スーパーの列に十五分並んで」 → 「スーパーの長い列に並んで」 (canon 234 gives no wait time). The half price (千九百八十円 → 九百九十円, 台湾産) agrees with canon 234's prices. Set `review: ai-checked`.
+Read in full. No changes (the fifteen-minute queue agrees with canon 234: about fifteen minutes before her turn). The half price (千九百八十円 → 九百九十円, 台湾産) agrees with canon 234's prices. Set `review: ai-checked`.
