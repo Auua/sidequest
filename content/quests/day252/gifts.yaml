@@ -1,0 +1,383 @@
+# Day 252, 昼 in 駅前の商店街 (Sunday 8 August 2027, 立秋; station slot `away: station-shops`, all profiles; story ruling 8
+#   and ruling 1; C T). Still hot (ruling 1; news 252: 立秋、暑さは続く).
+#   - The souvenirs are bought (canon 244: おばあちゃん, everyone, the children) but there is nothing for 父 himself; he
+#     says 「何もいりません」 every year (canon 196/202) yet has nets or bottles ready for 陽太くん (canon 245) and will be
+#     out with them in the heat. The idea: the 手ぬぐい round the 会長さん's neck at the 盆踊り (canon 244).
+#   - New: a 手ぬぐい shop in the middle of the 商店街 (unnamed); the 店の人 (polite shop speech). The walls are hung with
+#     more patterns than she could count (数え切れないほど: g-kirenai).
+#   - The 会長さん (canon 244: old, plain and warm, かい／だい, a 手ぬぐい round his neck; calls the player お隣さん) comes in
+#     — his own 手ぬぐい are all from here. He suggests a 田んぼ pattern (稲穂とか、とんぼとか) — 田んぼの柄にしたらどうだい
+#     (g-tara-dou); two are shown; she can't choose between them (選び切れない: g-kirenai); he: think of your father with it
+#     round his neck — 思い浮かべてみたらどうだい (g-tara-dou).
+#   - Flag `papa_tenugui` = inaho (golden 稲穂 on white) | tonbo (white とんぼ on navy), for week 37.
+#   - The tag (document): 手ぬぐい　綿一〇〇％　一枚　千百円（税込）. Typed: the price, to the 会長さん (昔は百円も
+#     しなかった); 千百円.
+#   - At the till, asking for a discount is the slip (the 店の人: うちは値札どおりで; the 会長さん laughs: it's cheap enough
+#     already) → c_pay_again; gift wrapping | she tells them it's for her father (both fine).
+#   - The 店の人's tip: wash it once in water before use — softer, takes sweat better; the cut ends fray a little at
+#     first, that is how 手ぬぐい are (trim the threads).
+#   - Close: the 会長さん: きっと喜ぶよ; under the arcade the sky looks a little higher — 立秋.
+# Canon before today: 196/202 (父: 何もいりません), 197/203 (the 麦わら帽子), 244 (the 会長さん, the 手ぬぐい, お隣さん),
+#   245 (父 and 陽太くん's 自由研究), 251 (the souvenirs sent or packed).
+# Flow: open → n_nothing → n_idea → n_shop (g-kirenai) → staff_hi → kaicho_in → c_greet (both fine) → kaicho_ask →
+#   c_papa (both fine) → kaicho_tara (g-tara-dou) → staff_two → n_choose (g-kirenai) → kaicho_think (g-tara-dou) →
+#   c_pattern (flag) → pick_inaho | pick_tonbo → n_tag (document) → q_price (typed) → kaicho_price → c_pay (choice;
+#   etiquette: asking for a discount → pay_slip → c_pay_again) → staff_wrap → staff_tip → kaicho_bye → close → done.
+# Grammar (bring-back targets, nodes every profile sees, no variants):
+#   g-kirenai: n_shop (数え切れないほどの柄), n_choose (一枚に選び切れない). New vs day91 (boxes; pizza) and day175
+#     (clothes; 新じゃが; teaching 美和): a wall of patterns.
+#   g-tara-dou: kaicho_tara (田んぼの柄にしたらどうだい), kaicho_think (思い浮かべてみたらどうだい) — an old man to a young
+#     neighbour, the note's casual suggestion. New vs day44 (田中先輩's advice) and day175 (母 and 父): choosing a present.
+# Speech: the 店の人 polite shop speech; the 会長さん plain and warm with かい／だい; the player polite to both, no first
+#   person, so no variants.
+# Etiquette point (hedged): in ordinary shops with price tags, asking for a discount is unusual and can put the staff
+#   on the spot; at flea markets or some big electronics stores people sometimes do.
+# Reads: none. Flags set: `papa_tenugui` = inaho | tonbo.
+# validate warnings kept: 陽太くん／会長さん (names, a literal speaker label), 数え切れる (the target's potential compound),
+#   V (Latin, in the grammar hint), 綿一〇〇％／千百円 (merged readings, not taught).
+# Typed probe: q_price with the real JMdict, 41 inputs, all as expected (千百円／1100円／1,100円 with です／でした／だって／
+#   って書いてあります and 一枚／税込み(で) in front accepted; 千円, 百円, 千二百円, 千百円くらい, a bare 千百 missed).
+id: day252-gifts
+title: 昼・父への手ぬぐい
+review: unreviewed
+start: open
+readings:
+  立秋: りっしゅう
+  商店街: しょうてんがい
+  お土産: おみやげ
+  手ぬぐい: てぬぐい
+  会長さん: かいちょうさん
+  盆踊り: ぼんおどり
+  田んぼ: たんぼ
+  陽太くん: ようたくん
+  稲穂: いなほ
+  紺: こん
+  柄: がら
+  一枚: いちまい
+  千百円: せんひゃくえん
+  百円: ひゃくえん
+  綿一〇〇％: めんひゃくぱーせんと
+  値札: ねふだ
+  一面: いちめん
+  端: はし
+  お父様: おとうさま
+  麦わら帽子: むぎわらぼうし
+  網: あみ
+  二枚: にまい
+  一度: いちど
+senses:
+  柄: { id: 1508300, sense: 1 }       # 数え切れないほどの柄: "pattern, design"
+  一面: { id: 1166870, sense: 2 }     # 壁一面に: "the whole surface"
+  端: { id: 1581610, sense: 1 }       # 端から糸が出る: "end, tip"
+  ご覧: { id: 1270760, sense: 3 }     # ごゆっくりご覧ください: "seeing, looking"
+  迷う: { id: 1532710, sense: 2 }     # 迷ったら: "to waver, to hesitate"
+  吸う: { id: 1228260, sense: 3 }     # 汗を吸う: "to absorb, to soak up"
+  しまう: { id: 1305380, sense: 3 }   # かばんにしまう: "to put away"
+nodes:
+  open:
+    type: line
+    text: 日曜日の昼。カレンダーでは、今日から立秋。でも、商店街のアーケードの下は、あいかわらず、むっとする暑さだ。
+    source: authored
+    hints:
+      ja: 日曜日のお昼です。今日から、暦の上では秋です。でも、まだとても暑いです。
+      note: 「立秋」＝暦の上で、秋が始まる日。八月の初めごろ。「あいかわらず」＝前と同じで、変わらない。「むっとする」＝暑くて、息が苦しい感じ。
+      en: Sunday, midday. According to the calendar, autumn begins today. But under the shopping street's arcade it's as stiflingly hot as ever.
+    teach: { words: [立秋, あいかわらず] }
+    next: n_nothing
+
+  n_nothing:
+    type: line
+    text: お土産は、おばあちゃんにも、家族みんなにも、陽太くんたちにも用意した。でも、お父さんには、何もない。毎年、「何もいりません」と言う人だけど。
+    source: authored
+    hints:
+      ja: お盆のお土産は、もう買いました。でも、お父さんへの物は、ありません。
+      note: 「用意する」＝前もって、そろえておく。「いる」＝ここでは、必要だ。
+      en: I've got presents ready for Grandma, for the whole family and for Yota-kun and his sister. But there's nothing for Dad. Though he's the sort who says "I don't need anything" every year.
+    teach: { words: [用意] }
+    next: n_idea
+
+  n_idea:
+    type: line
+    text: お盆は、陽太くんと一緒に、暑い中、田んぼや川を回るはずだ。……そうだ。盆踊りの夜、会長さんが首にかけていた手ぬぐい。
+    source: authored
+    hints:
+      ja: お父さんは、お盆に、暑い中で外を歩きます。会長さんの手ぬぐいを思い出しました。
+      note: 「〜はずだ」＝きっとそうなる、と思う。「手ぬぐい」＝薄い、綿の布。汗をふいたりする。
+      en: At Obon he's bound to be going round the paddies and the river with Yota-kun in the heat. …That's it. The tenugui the chairman had round his neck on the night of the Bon dance.
+    teach: { words: [手ぬぐい, 首] }
+    next: n_shop
+
+  n_shop:
+    type: line
+    text: 商店街の真ん中に、手ぬぐいの店がある。中に入ると、壁一面に、花や魚や野菜の手ぬぐいが掛かっていた。数え切れないほどの柄だ。
+    source: authored
+    hints:
+      ja: 手ぬぐいの店に入りました。壁に、いろいろな柄の手ぬぐいが、とてもたくさんあります。
+      note: 「V（ます形）＋切れない」＝多すぎて、全部はできない。「数え切れないほど」＝数えられないくらい、たくさん。「柄」＝布などの模様。「一面」＝その全部。
+      en: In the middle of the shopping street there's a tenugui shop. Inside, the walls are hung all over with tenugui of flowers, fish and vegetables. More patterns than I could ever count.
+    teach: { words: [壁, 一面, 柄], grammar: [g-kirenai] }
+    next: staff_hi
+
+  staff_hi:
+    type: line
+    speaker: 店の人
+    text: いらっしゃいませ。どうぞ、ごゆっくりご覧ください。
+    source: authored
+    hints:
+      ja: 店の人が、ゆっくり見てください、と言っています。
+      note: 「ご覧ください」＝「見てください」の丁寧な言い方。
+      en: Welcome. Please take your time and have a look.
+    teach: { words: [ご覧] }
+    next: kaicho_in
+
+  kaicho_in:
+    type: line
+    speaker: 会長さん
+    text: おや、盆踊りのお隣さんじゃないかい。こんな所で会うとはねえ。……この首の手ぬぐいも、ここのだよ。
+    source: authored
+    hints:
+      ja: 商店街の会長さんが、店に入ってきました。会長さんの手ぬぐいも、この店で買った物です。
+      note: 「〜じゃないかい」＝「〜じゃないか」の、やわらかい言い方。年を取った男の人の話し方。「お隣さん」＝ここでは、佐藤さんの隣の人。
+      en: Well, if it isn't Sato-san's neighbour from the Bon dance. Fancy meeting you here. …This tenugui round my neck is from here too, you know.
+    next: c_greet
+
+  # Both fine (not tracked).
+  c_greet:
+    type: choice
+    text: 今日も、首に紺の手ぬぐいをかけている。
+    source: authored
+    hints:
+      ja: 会長さんに、あいさつをしましょう。どちらでも大丈夫です。
+      note: 「紺」＝とても濃い青。
+      en: He has a navy tenugui round his neck today too.
+    options:
+      - { text: こんにちは。先日は、ありがとうございました。踊り、楽しかったです。, en: "Hello. Thank you for the other night. The dancing was fun.", next: kaicho_ask }
+      - { text: こんにちは。実は、父へのプレゼントを探しに来たんです。, en: "Hello. Actually, I've come to look for a present for my father.", next: kaicho_ask }
+
+  kaicho_ask:
+    type: line
+    speaker: 会長さん
+    text: お父さんに、手ぬぐいかい。いいねえ。お父さんは、どんなことが好きなんだい？
+    source: authored
+    hints:
+      ja: 会長さんは、お父さんの好きなことを聞いています。
+      note: 「〜かい」「〜んだい」＝年を取った男の人が、やさしく聞く言い方。
+      en: A tenugui for your father, eh? Lovely. And what does your father like doing?
+    next: c_papa
+
+  # Both fine (not tracked).
+  c_papa:
+    type: choice
+    text: お父さんの好きなこと。考えるまでもない。
+    source: authored
+    hints:
+      ja: お父さんのことを、会長さんに話しましょう。どちらでも大丈夫です。
+      note: 「〜までもない」＝そうする必要がないほど、はっきりしている。
+      en: What Dad likes. I don't even need to think about it.
+    options:
+      - { text: 田んぼです。毎朝、五時から田んぼに出ているんです。, en: "The rice paddies. He's out in them every morning from five.", next: kaicho_tara }
+      - { text: 田んぼが一番の楽しみで、夏は麦わら帽子をかぶって、毎日出ています。, en: "The paddies are his great joy. In summer he's out every day in a straw hat.", next: kaicho_tara }
+
+  kaicho_tara:
+    type: line
+    speaker: 会長さん
+    text: そうかい。それなら、田んぼの柄にしたらどうだい。稲穂とか、とんぼとかね。毎日使う物は、好きな物の柄が一番さ。
+    source: authored
+    hints:
+      ja: 会長さんは、田んぼに関係のある柄をすすめています。
+      note: 「Vたらどう？」＝やわらかく、すすめる言い方。「どうだい」は年を取った男の人の言い方。「稲穂」＝お米の実がついた、稲の先。
+      en: Is that so. Then how about a paddy-field pattern? Ears of rice, or dragonflies, say. For something you use every day, a pattern of what you love is best.
+    teach: { words: [稲穂, とんぼ], grammar: [g-tara-dou] }
+    next: staff_two
+
+  staff_two:
+    type: line
+    speaker: 店の人
+    text: それでしたら、こちらの二枚はいかがでしょう。白地に金色の稲穂と、紺地に白いとんぼです。どちらも、夏から秋にかけての柄なんですよ。
+    source: authored
+    hints:
+      ja: 店の人が、稲穂の柄と、とんぼの柄を、見せてくれました。
+      note: 「白地」＝白い布の上に、柄がある。「〜から〜にかけて」＝〜から〜までの間。
+      en: In that case, how about these two? Golden ears of rice on white, and white dragonflies on navy. Both are patterns for summer into autumn.
+    teach: { words: [金色] }
+    next: n_choose
+
+  n_choose:
+    type: line
+    text: どちらも、お父さんに似合いそうだ。手に取って見比べても、なかなか一枚に選び切れない。
+    source: authored
+    hints:
+      ja: 二枚とも、いいです。どちらにするか、なかなか決められません。
+      note: 「V（ます形）＋切れない」＝最後まで、することができない。「選び切れない」＝迷って、一つに決められない。「見比べる」＝二つを見て、比べる。
+      en: Both look as if they'd suit Dad. Even holding them up side by side, I just can't settle on one.
+    teach: { words: [似合う, 見比べる, 選ぶ], grammar: [g-kirenai] }
+    next: kaicho_think
+
+  kaicho_think:
+    type: line
+    speaker: 会長さん
+    text: 迷ったら、お父さんが首にかけたところを、思い浮かべてみたらどうだい。顔が浮かんだほうが、正解だよ。
+    source: authored
+    hints:
+      ja: 迷った時は、お父さんが使っているところを考えてみて、と会長さんが言っています。
+      note: 「Vてみたらどう？」＝ためしに〜してみては、という軽い提案。「思い浮かべる」＝頭の中に、絵を描くように考える。「正解」＝正しい答え。
+      en: If you're stuck, why not picture your father with it round his neck? Whichever one brings his face to mind is the right answer.
+    teach: { words: [迷う, 思い浮かべる, 正解], grammar: [g-tara-dou] }
+    next: c_pattern
+
+  # Both fine; flag papa_tenugui (inaho | tonbo), for week 37.
+  c_pattern:
+    type: choice
+    text: 目を閉じると、麦わら帽子の下で汗をふく、お父さんの顔が浮かんだ。
+    source: authored
+    hints:
+      ja: お父さんへの手ぬぐいを、一枚選びましょう。どちらでも大丈夫です。
+      note: 「浮かぶ」＝ここでは、頭の中に見える。
+      en: When I close my eyes, I can see Dad's face under his straw hat, wiping away the sweat.
+    options:
+      - { text: 稲穂のほうにします。田んぼの色みたいで、お父さんらしいので。, en: "I'll take the rice-ear one. It's like the colour of the paddies — very Dad.", next: pick_inaho, effects: { flags: { papa_tenugui: inaho } } }
+      - { text: とんぼのほうにします。紺なら、汗をかいても目立たないので。, en: "I'll take the dragonfly one. On navy the sweat won't show.", next: pick_tonbo, effects: { flags: { papa_tenugui: tonbo } } }
+
+  pick_inaho:
+    type: line
+    speaker: 会長さん
+    text: いいねえ。秋になって、田んぼが金色になったら、お父さん、きっと手ぬぐいと見比べるよ。
+    source: authored
+    hints:
+      ja: 会長さんは、稲穂の柄を、いいと言っています。秋には、田んぼが金色になります。
+      note: 「〜たら」＝その時が来たら。
+      en: Lovely. Come autumn, when the paddies turn gold, your father's sure to hold it up against them.
+    next: n_tag
+
+  pick_tonbo:
+    type: line
+    speaker: 会長さん
+    text: いいねえ。紺は、汗をかいても目立たないし、洗うたびに、いい色になっていくんだよ。
+    source: authored
+    hints:
+      ja: 会長さんは、とんぼの柄を、いいと言っています。紺は、洗うと、いい色になります。
+      note: 「目立つ」＝ほかより、よく見える。「〜たびに」＝〜する時は、いつも。
+      en: Lovely. Navy hides the sweat, and it gets a nicer colour every time you wash it.
+    teach: { words: [目立つ] }
+    next: n_tag
+
+  n_tag:
+    type: line
+    style: document
+    text: 【手ぬぐい】綿一〇〇％　一枚　千百円（税込）
+    source: authored
+    hints:
+      ja: 値札です。手ぬぐいは、一枚、千百円です。
+      note: 「綿」＝植物から作る、やわらかい糸や布。「税込」＝税金が入った値段。
+      en: "[Tenugui] 100% cotton. 1,100 yen each (tax included)"
+    next: q_price
+
+  # Typed: the price on the tag (千百円).
+  q_price:
+    type: input
+    speaker: 会長さん
+    text: それ、一枚いくらだい？ 昔は、手ぬぐいなんて、百円もしなかったんだがねえ。
+    source: authored
+    hints:
+      ja: 会長さんが、値段を聞いています。値札の値段を言いましょう。「〜円です」。
+      note: 「〜もしなかった」＝その値段にも、ならなかった。とても安かった、という意味。値段は、値札の「税込」のところを見ましょう。
+      en: How much is that one, then? In the old days a tenugui didn't even cost a hundred yen.
+    accept:
+      - prefix: ['', 一枚, 税込みで, 税込み, 一枚、税込みで]
+        core: [千百円, 千百円です, 千百円でした, 千百円だって, 千百円みたいです, 千百円だそうです, 千百円って書いてあります, 千百円って書いてありました, 千百円と書いてあります]
+    next: kaicho_price
+
+  kaicho_price:
+    type: line
+    speaker: 会長さん
+    text: 千百円かい。まあ、今は、そういうもんだねえ。この店のは、長持ちするから、安いもんさ。
+    source: authored
+    hints:
+      ja: 会長さんは、今は、その値段でも仕方がない、この店の手ぬぐいは長く使えるから安い、と言っています。
+      note: 「そういうもんだ」＝「そういうものだ」＝それが、ふつうだ。「長持ち」＝長く使える。
+      en: 1,100 yen, eh. Well, that's how things are these days. The ones from this shop last for years, so it's a bargain.
+    teach: { words: [長持ち] }
+    next: c_pay
+
+  # Options 1 and 2 fine; option 3 (asking for a discount) is the slip → pay_slip → c_pay_again.
+  c_pay:
+    type: choice
+    text: 手ぬぐいを持って、レジへ行った。
+    source: authored
+    hints:
+      ja: 店の人に、何と言うか、選びましょう。
+      note: 「レジ」＝お金を払う所。
+      en: I take the tenugui to the till.
+    options:
+      - { text: これをお願いします。プレゼント用に、包んでいただけますか。, en: "This one, please. Could you gift-wrap it?", next: staff_wrap }
+      - { text: これをください。父へのプレゼントなんです。, en: "I'll take this. It's a present for my father.", next: staff_wrap }
+      - text: これをお願いします。……あの、少し安くしてもらえませんか。
+        en: This one, please. …Um, could you do it a little cheaper?
+        next: pay_slip
+        etiquette:
+          ja: 値札のある、ふつうの店で、値段を安くしてほしいと頼むことは、あまりありません。店の人が困ってしまうことがあります。フリーマーケットなどでは、することもあります。
+          en: In an ordinary shop with price tags, asking for a discount is unusual and can put the staff in an awkward spot. At flea markets and the like, people sometimes do.
+
+  pay_slip:
+    type: choice
+    speaker: 店の人
+    text: 申し訳ございません。うちは、値札どおりでお願いしておりまして……。
+    source: authored
+    hints:
+      ja: この店は、値段を安くしないそうです。言い直しましょう。
+      note: 「〜どおり」＝そのとおり、同じように。「値札どおり」＝値札に書いてある値段で。
+      en: I'm very sorry. We do ask customers to pay the price on the tag…
+    teach: { words: [値札] }
+    options:
+      - { text: すみません、そのままで大丈夫です。プレゼント用に、包んでいただけますか。, en: "Sorry, the price is fine as it is. Could you gift-wrap it?", next: staff_wrap }
+      - { text: 失礼しました。これをください。父へのプレゼントなんです。, en: "I'm sorry. I'll take this. It's a present for my father.", next: staff_wrap }
+
+  staff_wrap:
+    type: line
+    speaker: 店の人
+    text: ありがとうございます。お父様へのプレゼントでしたら、和紙でお包みいたしますね。
+    source: authored
+    hints:
+      ja: 店の人は、プレゼントなので、和紙で包んでくれます。
+      note: 「お父様」＝相手のお父さんの、丁寧な言い方。「和紙」＝日本の、昔からの作り方の紙。
+      en: Thank you. As it's a present for your father, I'll wrap it in washi paper.
+    teach: { words: [和紙, 包む] }
+    next: staff_tip
+
+  staff_tip:
+    type: line
+    speaker: 店の人
+    text: お使いになる前に、一度水で洗うと、やわらかくなって、よく汗を吸いますよ。端から少し糸が出てきますが、手ぬぐいはそういうものなので、切ってくださいね。
+    source: authored
+    hints:
+      ja: 使う前に、一度洗うといいそうです。端の糸は、切ればいいそうです。
+      note: 「吸う」＝水などを、中に取り入れる。「端」＝物の、いちばん外の所。
+      en: If he washes it once in water before using it, it goes soft and soaks up sweat nicely. A few threads will come out at the ends, but that's just how tenugui are — just snip them off.
+    teach: { words: [吸う, 端, 糸] }
+    next: kaicho_bye
+
+  kaicho_bye:
+    type: line
+    speaker: 会長さん
+    text: お父さん、きっと喜ぶよ。いいお盆をね。
+    source: authored
+    hints:
+      ja: 会長さんは、お父さんが喜ぶと言って、帰りました。
+      note: 「喜ぶ」＝うれしく思う。
+      en: Your father's sure to be pleased. Have a good Obon.
+    teach: { words: [喜ぶ] }
+    next: close
+
+  close:
+    type: line
+    text: 和紙の包みをかばんにしまって、店を出た。アーケードの向こうの空が、今日は少しだけ高く見える。暑くても、秋は、もう始まっているのかもしれない。
+    source: authored
+    hints:
+      ja: 手ぬぐいを持って、店を出ました。空が、少し秋らしく見えます。
+      note: 「しまう」＝物を、入れておく所に入れる。「〜かもしれない」＝たぶん、そうだ。
+      en: I tuck the washi-wrapped parcel into my bag and leave the shop. Beyond the arcade, the sky looks just a little higher today. Hot as it is, perhaps autumn really has begun.
+    teach: { words: [包み, しまう] }
+    next: done
+
+  done:
+    type: end
