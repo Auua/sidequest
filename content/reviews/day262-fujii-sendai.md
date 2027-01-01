@@ -13,3 +13,7 @@ No Gemini in Build 38: the controller does the language review and records it wi
 - Pins/readings: 間 1215230/2 (あいだ), 帰る 1221270/1, 一緒 1163400/1, 無理 1530970/4; 右上 みぎうえ (kuromoji: みぎじょう), 朝ご飯 merged, 伯母 おば, 六十点 ろくじゅってん (as day248), 七十点 ななじってん.
 - validate warnings kept: merged scores (六十六点 etc., not taught, as day248), 五時半, 三回目, 四回目, LINE, せる (待たせる).
 - Source: all authored.
+
+## Claude review (2027-01-01)
+
+Read in full. Split 藤井さん's doubled 前に clause (毎朝、親戚がみんな起きる前に、一時間ずつやったんです。朝ご飯の前です。) and its gloss. 六十六点 as ruled; お＋ます＋です on 部長 (not on the junior 鈴木さん) is right. Set `review: ai-checked`.

@@ -13,3 +13,7 @@ No Gemini in Build 38: the controller does the language review and records it wi
 - Pins/readings: そうめん 1397410, お弁当 1513065, 冷える 1556630/1, 分かれる 1606600/2, 間 1215230/2; 読み間違える merged (JMdict 2840963); 冷やし (base 冷やす); 下 した (kuromoji: もと).
 - validate warning kept: 二行 (merged, not taught).
 - Source: all authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. 松田さん's reply on Thu 19 as ruled; the fix is next week; 高橋さん reports to 部長 first. Set `review: ai-checked`.

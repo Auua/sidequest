@@ -13,3 +13,7 @@ No Gemini in Build 38: the controller does the language review and records it wi
 - Pins/readings: 空 1245290/1 (そら; the quest has no 空 read から: c_bye says プリンのカップ), 大変 1415000/4 "difficult, hard", お風呂 2220600; 二人 ふたり (kuromoji: ににん), 皮 かわ (kuromoji: がわ), 入ろう (base 入る; kuromoji: にゅうろう).
 - validate warnings kept: 六時半, ３０４ (merged, not taught), ぷちっと (onomatopoeia, not taught).
 - Source: all authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. 蓮くん says お姉ちゃん as in earlier quests (お兄ちゃん for male players); the canon 240 promise is kept; the plants back on Tue 17 agree with the ruling. Set `review: ai-checked`.

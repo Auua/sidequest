@@ -14,3 +14,7 @@ No Gemini in Build 38: the controller does the language review and records it wi
 - Pins/readings: お土産 1002500/1, 一杯 1165670/1, 戻る 1535880/2, 休み 1227500/2, 遅い 1421970/2, 迷う 1532710/2, おせんべい → 煎餅 1391560, おかけ 1207610/8; merged お盆明け, お盆休み, 自動返信, 和菓子屋, どら焼き; お呼び／お急ぎ with base.
 - validate warning kept: せる (置かせて, not taught).
 - Source: all authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. Six people (canon); 部長's rule-3 report; 鈴木さん's one まして in the client mail; 小林さん agrees with canon 253; 高橋さん Kansai. Set `review: ai-checked`.
