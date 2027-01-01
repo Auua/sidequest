@@ -1,0 +1,356 @@
+# Day 248, 夜 九時 at the town konbini (Wednesday 4 August 2027; all profiles; story ruling 4; C T). A hot night, still
+#   near 三十度. After dinner the freezer has no ice left, and she wants cold 麦茶 before bed: she goes for a bag of ice
+#   (氷) and, as often in summer, the blue soda 棒アイス (canon 212).
+#   - The regular clerk (a woman, canon 212): today was the high-school baseball 県大会 final (news 248; no school named);
+#     in the evening the shop was full of boys in uniform back at their school.
+#   - At the ice-cream case the lollies stand in two rows of four. A woman with a big basket (a team parent) asks how many
+#     there are (typed: 八本です and the like; she can't see into the case from where she stands).
+#   - She needs twenty for her son's team (差し入れ): they lost the final and are back at school. Saying 「また来年が
+#     ありますよ」 is the slip: her son is a third-year, and third-years retire after the summer (来年は、もうないのよ).
+#   - 息子にとって、高校最後の夏 (target); キャプテンとして、最後までチームをまとめた (target).
+#   - The clerk brings a box of twenty from the back; the woman takes the box and leaves the eight in the case (あなたの
+#     分). The clerk: she carried ice every summer as the baseball team's マネージャー (として: target); 選手にとっては、
+#     アイス一本でも (target).
+#   - The woman offers the player the till first (both fine). 氷 ¥216 + アイス ¥86 = ¥302, paid exactly.
+#   - Outside the woman runs to her car with the box; the player wonders what her own last high-school summer was
+#     (私にとって: target).
+# Canon before today: the regular clerk, 接客敬語, female (days 1/122/142/152/181/212); 212 (the blue soda 棒アイス ¥86).
+# Flow: open → walk → clerk_hi → n_ice → n_case → count (typed) → woman_thanks → woman_team → c_team (choice;
+#   etiquette: 「また来年」 → slip_next → c_team_again) → mother_last (g-ni-totte) → mother_captain (g-to-shite) →
+#   clerk_back → woman_relief → clerk_manager (g-to-shite, g-ni-totte) → c_till (both fine) → till_first | till_after →
+#   total → clerk_bye → close (g-ni-totte) → done.
+# Grammar (bring-back targets, every profile, no variants):
+#   g-ni-totte: mother_last (息子にとって、高校最後の夏だったのよ), clerk_manager (選手にとっては、アイス一本でも),
+#     close (私にとって、高校最後の夏は). New vs day124 (cherry blossoms, a first PC, teaching) and day248-fujii-goal.
+#   g-to-shite: mother_captain (キャプテンとして), clerk_manager (野球部のマネージャーとして). New vs day47, day165.
+# Speech: the clerk 接客敬語 with small talk; the woman (a parent in her forties) casual-warm to a stranger younger than
+#   her (〜のよ, 〜わね); the player polite; narration with 私 only: no variants.
+# Etiquette point (hedged): in school sport the third-years usually retire after the summer tournament, so 「また来年」
+#   can hurt; people usually praise what the team did.
+# Typed: count (八本 and the like → woman_thanks). No branch: the case holds exactly eight and the player has not taken
+#   one yet. 四本 (one row) and 二列 are wrong and tested; a bare 八 without a counter is not listed (the hint asks
+#   for 〜本).
+# validate warnings kept: 三十度 and 二十本入り (merged, not taught), 棒アイス (glossed), せる (お待たせ split).
+# Reads: none. Flags set: none.
+id: day248-konbini
+title: 夜・最後の夏のアイス
+review: ai-checked
+start: open
+readings:
+  九時: くじ
+  三十度: さんじゅうど
+  冷凍庫: れいとうこ
+  麦茶: むぎちゃ
+  棒アイス: ぼうあいす
+  味: あじ          # ソーダ味 (kuromoji: み)
+  二列: にれつ
+  四本: よんほん
+  八本: はっぽん
+  八個: はっこ
+  二十本: にじゅっぽん
+  二十本入り: にじゅっぽんいり
+  一本: いっぽん
+  一箱: ひとはこ
+  三年生: さんねんせい
+  三年間: さんねんかん
+  差し入れ: さしいれ
+  二百十六円: にひゃくじゅうろくえん
+  八十六円: はちじゅうろくえん
+  三百二円: さんびゃくにえん
+  決勝: けっしょう
+  高校野球: こうこうやきゅう
+  野球部: やきゅうぶ
+  自動ドア: じどうどあ
+senses:
+  棒アイス: { gloss: "ice lolly, popsicle" }
+  差し入れ: { id: 1789470, sense: 3 }   # "refreshments brought to people at work / a team"
+  味: { id: 1526960, sense: 1 }        # "flavour"
+  引退: 1169610
+  まとめる: { id: 1440930, sense: 1 }   # "to put together"
+  運ぶ: { id: 1172660, sense: 1 }
+  戻る: { id: 1535880, sense: 2 }       # "to return"
+  奥: { id: 1179320, sense: 1 }
+  先: { id: 1387210, sense: 3 }         # 先にどうぞ: "first, before"
+  番: { id: 2022640, sense: 2 }         # "(one's) turn"
+  のぞく: { id: 1470840, sense: 1 }
+  抱える: { id: 1516310, sense: 1 }
+  近い: { id: 1242130, sense: 5 }       # 三十度近い: "almost"
+nodes:
+  open:
+    type: line
+    text: 夜の九時。晩ご飯のあと、冷凍庫を開けると、氷が一つもなかった。寝る前に、冷たい麦茶が飲みたいのに。
+    source: authored
+    hints:
+      ja: 冷凍庫に、氷がありません。寝る前に、冷たい麦茶を飲みたいです。
+      note: 「冷凍庫」＝ものを凍らせておく所。「氷」＝水が冷たくなって、かたくなったもの。「〜のに」＝〜したいが、できない。
+      en: Nine at night. After dinner I open the freezer and there isn't a single ice cube. And I wanted cold barley tea before bed.
+    teach: { words: [冷凍庫, 氷] }
+    next: walk
+
+  walk:
+    type: line
+    text: サンダルで、コンビニまで歩いた。夜なのに、外は、まだ三十度近い。
+    source: authored
+    hints:
+      ja: 夜ですが、外はまだとても暑いです。
+      note: 「〜近い」＝もう少しで〜になる（三十度近い）。「〜なのに」＝〜だが、思ったこととちがう。
+      en: I walk to the konbini in sandals. It's night, but outside it's still nearly thirty degrees.
+    teach: { words: [近い] }
+    next: clerk_hi
+
+  clerk_hi:
+    type: line
+    speaker: 店員
+    text: いらっしゃいませ。……今日は、高校野球の決勝でしたでしょう。夕方は、学校に戻ってきたユニフォームの子たちで、いっぱいだったんですよ。
+    source: authored
+    hints:
+      ja: いつもの店員さんです。今日は高校野球の決勝で、夕方、野球の服の子どもたちがたくさん来たそうです。
+      note: 「決勝」＝大会の、最後の試合。「戻る」＝前にいた所に、また行く。「いっぱい」＝たくさんで、あいていない。
+      en: Good evening. ...It was the high-school baseball final today, wasn't it. This evening the shop was full of kids in uniform, back at their school.
+    teach: { words: [決勝, 戻る] }
+    next: n_ice
+
+  n_ice:
+    type: line
+    text: 氷の袋を一つ、かごに入れた。アイスのケースの前で、足が止まる。いつもの、ソーダ味の棒アイスだ。
+    source: authored
+    hints:
+      ja: 氷をかごに入れました。それから、いつも買うアイスを見ています。
+      note: 「袋」＝ものを入れる、やわらかい入れ物。「足が止まる」＝歩くのをやめる。「〜味」＝〜のあじ。
+      en: I put a bag of ice in the basket. In front of the ice-cream case, my feet stop. My usual soda-flavoured ice lolly.
+    teach: { words: [袋, 棒アイス] }
+    next: n_case
+
+  n_case:
+    type: line
+    text: ケースの中には、青い棒アイスが、二列に四本ずつ並んでいる。となりで、大きなかごを持った女の人が、背伸びをしてケースをのぞいている。
+    source: authored
+    hints:
+      ja: 青いアイスが、四本と四本、あります。となりの女の人も、アイスを見ています。
+      note: 「二列」＝二つの列。「〜ずつ」＝同じ数を、それぞれに（四本ずつ）。「のぞく」＝小さい所から、中を見る。
+      en: In the case, the blue lollies stand in two rows of four. Beside me, a woman with a big basket is on tiptoe, peering into the case.
+    teach: { words: [並ぶ, のぞく] }
+    next: count
+
+  # Target: the count, 八本 (two rows of four), with or without です／あります; 八つ／八個 are everyday counts for ice
+  # too. Wrong: 四本 (one row), 二列. No branch: there is only one right number.
+  count:
+    type: input
+    speaker: 女の人
+    text: すみません。そこの青いアイス、何本ありますか。ここからだと、奥までよく見えなくて。
+    source: authored
+    hints:
+      ja: 四本が二列です。全部で何本か、答えましょう。
+      note: 「何本」＝細長いものの数を聞く言葉。答えは「〜本です」「〜本あります」。四本が二列なら、四かける二。
+      en: Excuse me. How many of those blue lollies are there? I can't see to the back from here.
+    teach: { words: [奥] }
+    accept:
+      - prefix: ['', 全部で]
+        core: [八本です, 八本あります, 八本, 八つです, 八つあります, 八つ, 八個です, 八個あります, 八本ありますね, 八本ぐらいです, 八本くらいです, 八本ございます, 八本ほどです, 八本ありました, 八本入っています, 八本ある]
+      - prefix: ['', 青いのは、, ソーダのは、]
+        core: [八本です, 八本あります]
+      - 四本ずつ、八本です
+      - 二列で八本です
+      - 八本だけです
+      - 八本しかありません
+      - 八本しかないです
+    next: woman_thanks
+
+  woman_thanks:
+    type: line
+    speaker: 女の人
+    text: 八本……。ありがとう。二十本ほしかったんだけど、足りないわね。
+    source: authored
+    hints:
+      ja: 女の人は二十本ほしいですが、八本しかありません。
+      note: 「足りない」＝数が少なくて、十分ではない。
+      en: Eight... Thank you. I wanted twenty, but that's not enough, is it.
+    teach: { words: [足りる] }
+    next: woman_team
+
+  woman_team:
+    type: line
+    speaker: 女の人
+    text: 息子の野球部に、差し入れなの。今日、決勝だったのよ。……負けちゃったけどね。みんな、さっき学校に戻ってきたところで。
+    source: authored
+    hints:
+      ja: 息子さんの野球のチームに、アイスを持っていきます。今日の決勝で、負けました。
+      note: 「差し入れ」＝がんばっている人に、食べ物などを持っていくこと。「負ける」＝試合で、相手より弱い結果になる。「〜たところ」＝少し前に〜した。
+      en: They're a treat for my son's baseball team. It was the final today. ...We lost, though. They've all just got back to school.
+    teach: { words: [息子, 差し入れ, 負ける] }
+    next: c_team
+
+  # Options 1 and 2 fine; option 3 is the slip (its en is literal) → slip_next → c_team_again.
+  c_team:
+    type: choice
+    text: 女の人は、笑いながら、かごを持ち直した。
+    source: authored
+    hints:
+      ja: 女の人に、何と言いますか。
+      note: 「持ち直す」＝持ち方を変えて、もう一度持つ。
+      en: The woman laughs and shifts her grip on the basket.
+    options:
+      - { text: 決勝まで行ったなんて、すごいですね。, en: "Getting all the way to the final is amazing.", next: mother_last }
+      - { text: この暑さの中で、お疲れさまでした。, en: "In this heat, too. They must be worn out.", next: mother_last }
+      - text: 残念でしたね。でも、また来年がありますよ。
+        en: What a shame. But there's always next year.
+        next: slip_next
+        etiquette:
+          ja: 学校のスポーツでは、三年生は、夏の大会のあとで引退することが多いです。「また来年」と言うと、つらく聞こえることがあります。ふつうは、チームががんばったことをほめます。
+          en: In school sport, third-years often retire after the summer tournament, so "there's always next year" can hurt. People usually praise what the team achieved.
+
+  slip_next:
+    type: line
+    speaker: 女の人
+    text: ……ううん。息子は三年生だから、来年は、もうないのよ。
+    source: authored
+    hints:
+      ja: 息子さんは三年生です。来年の大会には、もう出られません。
+      note: 「三年生」＝高校の、いちばん上の学年。「もうない」＝これからは、ない。
+      en: ...No. My son's a third-year, so there's no next year for him.
+    teach: { words: [三年生] }
+    next: c_team_again
+
+  c_team_again:
+    type: choice
+    text: 知らなかった。悪いことを言ってしまった。
+    source: authored
+    hints:
+      ja: あやまって、チームのがんばりをほめましょう。
+      note: 「悪いことを言う」＝相手がいやな気持ちになることを言う。
+      en: I didn't know. That was a thoughtless thing to say.
+    options:
+      - { text: すみません、知らなくて。決勝まで、本当にすごいです。, en: "I'm sorry, I didn't know. Reaching the final is really something.", next: mother_last }
+      - { text: 失礼しました。……三年間、お疲れさまでした。, en: "I beg your pardon. ...Three years of hard work. Well done to him.", next: mother_last }
+
+  mother_last:
+    type: line
+    speaker: 女の人
+    text: 三年生は、今日で引退なの。息子にとって、高校最後の夏だったのよ。
+    source: authored
+    hints:
+      ja: 三年生の部活は、今日で終わりです。息子さんの、高校の最後の夏でした。
+      note: 「引退」＝その仕事やチームを、やめること。「息子にとって」＝息子から見ると。
+      en: The third-years retire as of today. For my son, it was his last summer of high school.
+    teach: { words: [引退, 最後], grammar: [g-ni-totte] }
+    next: mother_captain
+
+  mother_captain:
+    type: line
+    speaker: 女の人
+    text: キャプテンとして、最後までチームをまとめてくれたと思うわ。バスの中でも、みんなの前では泣かなかったんだって。
+    source: authored
+    hints:
+      ja: 息子さんは、チームのリーダーでした。最後まで、チームを一つにしました。
+      note: 「キャプテンとして」＝キャプテンという役で。「まとめる」＝ばらばらのものを、一つにする。
+      en: As captain, I think he held the team together right to the end. They say he didn't cry in front of the others, even on the bus.
+    teach: { words: [まとめる, 泣く], grammar: [g-to-shite] }
+    next: clerk_back
+
+  clerk_back:
+    type: line
+    speaker: 店員
+    text: お客様、お待たせいたしました。奥に、もう一箱ございました。二十本入りです。
+    source: authored
+    hints:
+      ja: 店員さんが、店の奥から、アイスの箱を持ってきました。二十本入っています。
+      note: 「一箱」＝箱一つ。「〜入り」＝中に〜入っている。「ございました」＝ありました（ていねい）。
+      en: Sorry to keep you waiting, madam. There was one more box in the back. A box of twenty.
+    next: woman_relief
+
+  woman_relief:
+    type: line
+    speaker: 女の人
+    text: 助かったわ！ じゃあ、箱の二十本で、ちょうどね。ケースの八本は、あなたの分に残しておかなきゃ。
+    source: authored
+    hints:
+      ja: 女の人は、箱の二十本を買います。ケースのアイスは、私のために残します。
+      note: 「助かる」＝困っていたのが、よくなる。「〜の分」＝〜が使う、〜がもらう分。「残す」＝全部使わないで、置いておく。
+      en: That's a lifesaver! So the box of twenty will be just right. I'll leave the eight in the case for you.
+    teach: { words: [助かる, 残す] }
+    next: clerk_manager
+
+  clerk_manager:
+    type: line
+    speaker: 店員
+    text: 私も、高校の時、野球部のマネージャーとして、夏は毎日、氷を運んでいたんです。選手にとっては、アイス一本でも、本当にうれしいものなんですよ。
+    source: authored
+    hints:
+      ja: 店員さんも、高校で野球部の手伝いをしていました。選手は、アイス一本でも、とても喜ぶそうです。
+      note: 「マネージャーとして」＝マネージャーという役で。「選手にとっては」＝選手から見ると。「運ぶ」＝ものを持って、ほかの所へ動かす。
+      en: In high school I carried ice every day in summer too, as the baseball team's manager. To the players, even one ice lolly really means a lot.
+    teach: { words: [運ぶ, 選手], grammar: [g-to-shite, g-ni-totte] }
+    next: c_till
+
+  # Both fine.
+  c_till:
+    type: choice
+    speaker: 女の人
+    text: あなた、氷とアイスだけ？ 私、たくさんあるから、先にどうぞ。
+    source: authored
+    hints:
+      ja: 女の人は、かごがいっぱいです。先にレジに行っていい、と言っています。どちらでもいいです。
+      note: 「先にどうぞ」＝私より先に、してください。
+      en: Is that just ice and a lolly? I've got loads, so you go first.
+    teach: { words: [先] }
+    options:
+      - { text: ありがとうございます。では、お先に。, en: "Thank you. I'll go ahead, then.", next: till_first }
+      - { text: 急いでいないので、大丈夫です。どうぞ。, en: "I'm in no hurry, so it's fine. Please, go ahead.", next: till_after }
+
+  till_first:
+    type: line
+    text: 女の人に頭を下げて、先にレジに行った。
+    source: authored
+    hints:
+      ja: お礼を言って、先に払います。
+      note: 「頭を下げる」＝お礼やおわびの気持ちで、頭を前に下げる。
+      en: I bow my thanks to the woman and go to the till first.
+    next: total
+
+  till_after:
+    type: line
+    text: 女の人が、二十本の箱と、スポーツドリンクを何本も買っていく。それから、私の番が来た。
+    source: authored
+    hints:
+      ja: 女の人が先に払いました。次は、私です。
+      note: 「番」＝順番に何かをする時の、その人の時。
+      en: The woman buys the box of twenty and a whole lot of sports drinks. Then it's my turn.
+    teach: { words: [番] }
+    next: total
+
+  total:
+    type: line
+    speaker: 店員
+    text: 氷が二百十六円、アイスが八十六円で、三百二円でございます。
+    source: authored
+    hints:
+      ja: 氷とアイスで、三百二円です。
+      note: 「〜でございます」＝〜です（とてもていねい）。
+      en: The ice is two hundred and sixteen yen and the lolly eighty-six, so that's three hundred and two yen.
+    next: clerk_bye
+
+  clerk_bye:
+    type: line
+    speaker: 店員
+    text: 三百二円、ちょうどいただきます。ありがとうございました。夜も暑いですから、お気をつけて。
+    source: authored
+    hints:
+      ja: お金は、ちょうどでした。夜も暑いので、気をつけてください、と言っています。
+      note: 「ちょうど」＝ここでは、おつりがない金額。「いただきます」＝もらいます（ていねい）。
+      en: Three hundred and two yen exactly, thank you. Thank you very much. It's hot at night too, so take care.
+    teach: { words: [ちょうど] }
+    next: close
+
+  close:
+    type: line
+    text: 外に出ると、さっきの女の人が、アイスの箱を抱えて、車に走っていった。私にとって、高校最後の夏は、どんな夏だっただろう。帰ったら、冷たい麦茶を作ろう。
+    source: authored
+    hints:
+      ja: 女の人は、急いで車に行きました。私は、自分の高校の最後の夏を思い出しています。
+      note: 「抱える」＝腕で、体の前に持つ。「私にとって」＝私から見ると。「どんな〜だっただろう」＝どんな〜だったか、思い出そうとしている。
+      en: Outside, the woman from before is running to her car with the box of lollies in her arms. What kind of summer was my own last one in high school, for me? When I get home, I'll make some cold barley tea.
+    teach: { words: [抱える], grammar: [g-ni-totte] }
+    next: done
+
+  done:
+    type: end
