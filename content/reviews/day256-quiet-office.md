@@ -14,3 +14,7 @@ No Gemini in Build 37: the controller does the language review and records it wi
 - Pins/readings: 空く 1586270/4 "to be vacant", 差し入れ 1789470/3 "refreshments for people at work", 間 1215230/2; 二人 ふたり, 四日 よっか, 引き出し (noun base), 泊まり (base 泊まる), ホワイトボード merged; 上がり (base 上がる; not taught).
 - validate warnings kept: 二時間, 三時半 (merged, not taught); せる (causative forms).
 - Source: all authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. 鈴木さん is in (canon 229, controller correction); 部長 plain and warm; 九時十二分 agrees with canon 226. Set `review: ai-checked`.

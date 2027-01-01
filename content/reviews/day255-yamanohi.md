@@ -14,3 +14,7 @@ No Gemini in Build 37: the controller does the language review and records it wi
 - Typed i_day: 山の日 (accept: grid of 4 prefixes × 10 cores + 6 plain); branch 1 → sato_holiday for 祝日／休み answers (grid 4 × 12). Probe with the real dictionary: 49 answers, 0 mismatches — accepted 山の日(です／ですね／ですよね／でしょ／だよね／だ), やまのひです, 今日は、山の日です, 八月十一日は山の日です, 山の日という祝日です; branch: 祝日(です), しゅくじつです, 休みです, お休みです, 休日です, 国民の祝日です, 祝日じゃないですか; rejected 海の日です, 山の日じゃないです, 川の日, 月曜日／水曜日／日曜日です, わかりません, 知りません, 山です. 水曜日です is rejected on purpose (何の日 asks for the special day; comment on the node).
 - Pins/readings: 紅葉 こうよう 1578780 (not もみじ), 主人 1579780/2 "one's husband", 仕切り 1305170/1, 日 1463770/2; 何 なん (何の日, 何の祝日); 山道 やまみち, 子ども連れ こどもづれ, 星見山 ほしみやま merged.
 - validate warnings kept: 歩ける, 登れる (potential forms, not taught).
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. 山の日 began in 2016 (十年ちょっと前 in 2027) and its meaning is right; 星見山 is new canon, no earlier named hill. Set `review: ai-checked`.

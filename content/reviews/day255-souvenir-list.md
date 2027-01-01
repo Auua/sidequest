@@ -15,3 +15,7 @@ No Gemini in Build 37: the controller does the language review and records it wi
 - Pins/readings: 網 1534380 (not 網 もう), 綿 めん 1533330, 吸う 1228260/3 "absorb", 渡す 1444610/3 "hand over"; 金魚飴, 栗羊羹, 水ようかん, 自由研究, 十二時二十二分 merged. 出して (not 出そう, which kuromoji read でそう).
 - validate warnings kept: 陽太くん, さくらちゃん, 金魚飴 (merged names), ① and ）② (list markers), LINE.
 - Source: all authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. The list agrees with obon_sweet, papa_tenugui, takkyubin (Thu 12) and the 十二時二十二分 arrival; 陽太くん's LINE covers all three yota_research paths. Set `review: ai-checked`.

@@ -15,3 +15,7 @@ No Gemini in Build 37: the controller does the language review and records it wi
 - Pins/readings: 先 さき 1387210/1 "tip", 摘む つむ 1437060 (摘ん → base 摘む), 張り紙 1427820/2 "notice", 戻る 1535880/2 "return", すだれ 1559100, 仕切り 1305170/1, 間 1215230/2; かわいそう merged; 洗濯物 せんたくもの.
 - validate warnings kept: 四日間 (merged), 運べる (potential), させる (causative), LINE.
 - Source: all authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. Return 十五時二十分発 → 六時半 fits the 3 h 10 min ride; the 避難通路 rule and the takkyubin_slot LINE agree with canon. Set `review: ai-checked`.
