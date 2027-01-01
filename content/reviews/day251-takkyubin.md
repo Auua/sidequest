@@ -6,7 +6,7 @@ No Gemini in Build 36: the controller does the language review and records it wi
 
 ## Author notes
 
-- All profiles; konbini 夕方 五時, Sat 7 Aug (ruling 7; C T), dialogue presentation; the regular clerk (接客敬語), narration without 私, no variants. 25 nodes.
+- All profiles; konbini 夕方 五時, Sat 7 Aug (ruling 7; C T), dialogue presentation; the regular clerk (接客敬語), narration without 私, no variants. 24 nodes.
 - Facts (controller ruling): the two 焼き菓子 boxes (canon 244) go ahead by 宅配便 to arrive Thu 12 Aug; the 羊羹 (fridge) and the 金魚飴 (suitcase pocket) go by hand. 母's LINE this morning: 十二日（木）なら、一日中うちにいるわよ. New canon: the box from an online order (day251-clean), the old slip peeled off, the gap stuffed with the depato paper bag | a レジ袋 (not tracked), 品名 「菓子」, 六十サイズ 千三百八十円 (fictional, no company named), the お客様の控え with a tracking number.
 - Flag set: `takkyubin_slot` = gozen | yugata (c_time), read by day252-mama-call.
 - Slip: c_write option 3 (filling in the 伝票 at the till with two people queuing) → feedback → write_slip → the two step-aside options. Etiquette hedged.
