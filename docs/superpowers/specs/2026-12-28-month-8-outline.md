@@ -79,8 +79,8 @@ Types: **C** choices, **T** typed, **D** document, **P** phone/LINE. *(away)* = 
 | 248 | Wed 4 Aug | 高校野球の県大会、決勝 | `day248-fujii-goal` office 昼: 藤井さん on her exam (C) · `day248-konbini` konbini 夜 (C T) | g-ni-totte · g-to-shite |
 | 249 | Thu 5 Aug | 猛暑日、今年最多 | `day249-heat-office` office 昼 (C) · `day249-sato-water` home 夕方: 佐藤さん and the plants (C) | g-ippou-da · g-sono-tame-ni |
 | 250 | Fri 6 Aug | 立秋前に「残暑見舞い」 | `day250-study-plan` office 夕方: 鈴木さん's plan for 藤井さん (C) · `day250-haruto-line` / `day250-tanaka-line` home 夜 (P) | g-tame-ni-wa · g-shika-nai |
-| 251 | Sat 7 Aug | 立秋、暑さは続く | `day251-clean` home 昼: cleaning before the trip (C) · `day251-packing` home 夜 (C T) | g-darake · g-komu |
-| 252 | Sun 8 Aug | お盆の花、値上がり | `day252-gifts` station-shops *(away)* 昼: the last gifts (C T) · `day252-mama-call` home 夜 (P) | g-kirenai · g-tara-dou |
+| 251 | Sat 7 Aug | お盆の花、値上がり | `day251-clean` home 昼: cleaning before the trip (C) · `day251-packing` home 夜 (C T) | g-darake · g-komu |
+| 252 | Sun 8 Aug | 立秋、暑さは続く | `day252-gifts` station-shops *(away)* 昼: the last gifts (C T) · `day252-mama-call` home 夜 (P) | g-kirenai · g-tara-dou |
 
 ### Week 37 — 9–15 August: お盆
 
@@ -133,7 +133,7 @@ Types: **C** choices, **T** typed, **D** document, **P** phone/LINE. *(away)* = 
 **Count:** about 75 quests over 35 days, plus 35 news items. 66 reinforcement slots (all N3, third quest), two per day on days 246–278; days 279–280 take any target that moves.
 
 ## Open points for the build plans
-- **Dates:** check 立秋 2027 (Sat 7 Aug?), 山の日 (Wed 11 Aug), 二の丑 (Mon 2 Aug, canon 234) and 十五夜 2027 before writing the news.
+- **Dates:** 立秋 2027 is Sun 8 Aug (国立天文台 暦要項; checked 2027-01-01). Check 山の日 (Wed 11 Aug), 二の丑 (Mon 2 Aug, canon 234) and 十五夜 2027 before writing the news.
 - **The 実家 slots** (days 257–260) are no-walk `location: away` slots as in Golden Week (days 153–157); the review slot is `away: jikka` too.
 - **大川商事's answer (271):** approved; the build 39 plan picks the one change. Costs stay as sent (開発費 二百八十万円, 保守 月三万円).
 - **The sea:** f-m with ハルト; others with 藤井さん and 美和さん. 遊泳 rules from news 264–265.
