@@ -15,3 +15,7 @@ No Gemini in Build 37: the controller does the language review and records it wi
 - 父 stays polite (です／ます) apart from ごらん to the child, which is natural for an adult speaking to a child.
 - Pins: 露 1560070/1, 傷む 1432710/2, 送る 1402730/2, 戻る 1535880/2. Readings: あぜ道 (merged), 上流／下流, 温度計, numbers.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. Both yota_research paths and papa_tenugui are read; 父's 見てごらん to 陽太くん is natural to a child (he stays polite otherwise); the 長靴 agree with canon 245. Set `review: ai-checked`.

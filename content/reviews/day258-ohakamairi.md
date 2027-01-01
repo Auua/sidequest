@@ -14,3 +14,7 @@ No Gemini in Build 37: the controller does the language review and records it wi
 - Pins: かける 1207610/6, 束 1404450 (たば), 決まり 1609660/3, 吹く 1370760/2, あおぐ 1609000 (扇ぐ), 合わせる 1284480/3, 消える 1350040/2, 嫁 1191680/2, 二割 1461460; ひいおじいちゃん merged with an authored gloss.
 - Possible reviewer point: keireki ている about a deceased person (obaa_hill) — kept as the plan rules it; the record reading (「何百回も」) carries it, and 知っていたわ then switches to the past.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. 健太さん's family is on 父's side (canon), so ひいおじいちゃん from さくらちゃん is right; fanning out the 線香 agrees with canon 226. 何百回も登っている is the 経歴 use the target needs. Set `review: ai-checked`.

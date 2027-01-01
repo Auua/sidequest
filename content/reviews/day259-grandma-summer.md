@@ -13,3 +13,7 @@ No Gemini in Build 37: the controller does the language review and records it wi
 - Targets: g-hodo-wa-nai on obaa_hodo (past なかった, reported with って) and obaa_together (家族みんなで…座っていられることほど、ありがたいことはないわね); g-tate on mama_tate (ゆでたて, いれたて) and obaa_corn (とれたてね). New vs day55, day90, day156 and today's shopping.
 - Pins: とれたて 2267330, 年 1468060/2, 丸 1216250/1; authored glosses: ゆでたて, いれたて, 送り火. Readings: 晩ご飯, 一日中 (merged).
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. Personal and quiet: おばあちゃん was three or four in 1945 (so about 85 now); no politics. Set `review: ai-checked`.

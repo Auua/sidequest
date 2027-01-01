@@ -14,3 +14,7 @@ No Gemini in Build 37: the controller does the language review and records it wi
 - Targets: g-tate on n_corner (今朝とれたて), mama_corn (とれたてのとうもろこし), staff_korokke (ただいま、コロッケ、揚げたてです); g-hodo-wa-nai on mama_corn (とれたてのとうもろこしほど、甘いものはないのよ) and mama_rice (お父さんのお米ほどおいしいお米はない). New vs day55 (ryokan/kaiseki) and day90/day156.
 - Pins: とれたて 2267330, ずらりと 2008600, どんどん 1009320/2, ただいま 1538960/2, 見向き 2859399, むく 1474370/1, 実 1320810/1, 札 1298970/3, ひげ 1601810/2; authored glosses: 揚げたて, 送り火 (JMdict's says "final night"; this family's is the morning).
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. The 黙とう at noon matches news 259; 十五時二十分 agrees with canon 226. Set `review: ai-checked`.
