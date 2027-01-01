@@ -1,0 +1,372 @@
+# Day 253, 昼 after the lunch break at the office (Monday 9 August 2027; all profiles; story ruling 2; D). News 253:
+#   帰省ラッシュ、あさってから. The company is closed Fri 13 – Mon 16 Aug (canon 229); Wed 11 is 山の日; the player works
+#   Thu 12 and is back on Tue 17. She sets up the お盆 自動返信 (out-of-office reply) in written style.
+#   - 部長's new rule this year: everyone shows him their 自動返信 before setting it (私に見せてからでないと、設定しない
+#     こと: target). Why: last year at お盆 鈴木さん forgot to set his; 取引先の小林さん phoned the closed office again
+#     and again and found five mails unanswered on the 17th (あの時、ちゃんと設定しておけばよかった: target).
+#   - The draft: the opening and the dates are fixed; the player picks the closing line. The slip: adding 「休みの間も、
+#     メールは時々確認いたします」 (it promises answers over the holiday, and 部長 asked everyone not to read mail, canon
+#     229) → fujii_slip (藤井さん remembers 部長's words) → c_close_again (the two ordinary endings).
+#   - The screen (document node, doc_a | doc_b per ending; not tracked), then to 部長's desk (見てもらってからでないと:
+#     target). 部長 reads it: fine.
+#   - Typed: 鈴木さん also takes Tue 17 off (canon 229), so his reply must say 十八日以降 (Wed 18): the player tells him.
+#     部長: fix the period too (13–17); he should have checked everyone's from last year (去年から、こうすればよかった
+#     な: target).
+#   - The player sets hers to run from Fri 13 00:00 to Mon 16 (she works Thu 12). Nothing said about 大川商事's answer
+#     (late August, unchanged).
+# Canon before today: 150 (the GW out-of-office: dates and when you reply, no private reason), 229 (the holiday sheet;
+#   部長: nobody reads mail over the holiday; 鈴木さん adds the 17th; the player adds no day; 部長 works the 12th), 246
+#   (森課長 reading the proposal; the answer late August), 藤井さん off Thu 12 (controller ruling).
+# Flow: open → bucho_rule (g-te-kara-de-nai-to) → suzuki_confess (g-ba-yokatta) → bucho_why → n_screen → n_draft →
+#   c_close (choice; etiquette: promising to check mail → fujii_slip → c_close_again) → doc_a | doc_b → n_print
+#   (g-te-kara-de-nai-to) → bucho_read → bucho_ok → suzuki_ask → i_suzuki (typed: 十八日) → suzuki_thanks →
+#   bucho_period → bucho_last_year (g-ba-yokatta) → c_reply (both fine) → n_set → close → done.
+# Grammar (bring-back targets, every profile, no variants):
+#   g-te-kara-de-nai-to: bucho_rule (私に見せてからでないと、設定はしないこと), n_print (部長に見てもらってからで
+#     ないと、設定できない). New vs day107 (the road works) and day200 (the post office): an office rule before a mail.
+#   g-ba-yokatta: suzuki_confess (あの時、ちゃんと設定しておけばよかったです), bucho_last_year (去年から、こうすれば
+#     よかったな). New vs day46 (the appraisal sheet; ハルト's apology): a colleague's and a boss's regret at work.
+# Speech: 部長 plain and warm (私; staff with さん); 鈴木さん and 藤井さん polite; the player polite at work, no first person
+#   in options: no variants.
+# Etiquette point (hedged): an out-of-office reply usually gives the dates and when you will reply; saying you will check
+#   mail during the break makes clients wait for an answer, and here 部長 asked everyone not to read mail.
+# Reads: none. Flags set: none.
+id: day253-out-of-office
+title: 昼・お盆の自動返信
+review: unreviewed
+start: open
+readings:
+  自動返信: じどうへんしん
+  夏季: かき
+  取引先: とりひきさき
+  一人一人: ひとりひとり
+  何度も: なんども
+  危うく: { reading: あやうく, base: 危うく, baseReading: あやうく }
+  弊社: へいしゃ
+  期間中: きかんちゅう
+  順に: じゅんに
+  八月十三日: はちがつじゅうさんにち
+  十三日: じゅうさんにち
+  十六日: じゅうろくにち
+  十七日: じゅうしちにち
+  十八日: じゅうはちにち
+  十二日: じゅうににち
+  五通: ごつう
+  小林さん: こばやしさん
+  鈴木: すずき
+  藤井: ふじい
+  青葉システム: あおばしすてむ
+  一度: いちど
+  去年: きょねん
+  間: あいだ
+  月: げつ     # （月） in the mail
+  火: か       # （火） in the mail
+senses:
+  設定: { id: 1386060, sense: 2 }     # 自動返信の設定: "settings, configuration"
+  順に: 1342240
+  危うく: { id: 1218370, sense: 2 }   # 危うく〜ところだった: "nearly"
+  しっかり: { id: 1594400, sense: 3 }  # しっかり休む: "properly"
+  何度も: 1189200
+  間: { id: 1215230, sense: 2 }       # 休みの間も: "while, during"
+nodes:
+  open:
+    type: line
+    text: 月曜日、昼休みのあと。朝のニュースによると、帰省ラッシュは、あさってから始まるらしい。会社は、金曜日から月曜日までの四日間、お盆休みだ。
+    source: authored
+    hints:
+      ja: 今日は月曜日です。たくさんの人が、水曜日から実家に帰ります。会社は、金曜日から四日間、休みです。
+      note: 「帰省」＝ふるさとの家に帰ること。「ラッシュ」＝人や車が、とても多くなること。「〜らしい」＝聞いた話では、そうだ。
+      en: Monday, after the lunch break. According to the morning news, the homecoming rush starts the day after tomorrow. The office is closed for four days for Obon, Friday to Monday.
+    teach: { words: [帰省, ラッシュ] }
+    next: bucho_rule
+
+  bucho_rule:
+    type: line
+    speaker: yamamoto
+    text: みんな、ちょっといいか。お盆の自動返信のことだが、今年は、設定する前に、一度私に見せてくれ。私に見せてからでないと、設定はしないこと。
+    source: authored
+    hints:
+      ja: 部長は、休みの自動返信のメールを、設定する前に、部長に見せてほしいと言っています。見せる前に、設定してはいけません。
+      note: 「見せてからでないと、〜しない」＝先に見せる。見せる前には、〜しない。「自動返信」＝休みの間、メールに機械が自分で返事をすること。
+      en: "Everyone, a moment? About the Obon auto-replies: this year, show them to me once before you set them. Nobody sets one until they've shown it to me."
+    teach: { words: [自動返信, 一度], grammar: [g-te-kara-de-nai-to] }
+    next: suzuki_confess
+
+  suzuki_confess:
+    type: line
+    speaker: suzuki
+    text: ……それ、僕のせいですよね。去年のお盆、自動返信を設定し忘れて、取引先の小林さんから、休みの会社に何度も電話があったんです。十七日に来たら、メールが五通、そのままで……。あの時、ちゃんと設定しておけばよかったです。
+    source: authored
+    hints:
+      ja: 鈴木さんは、去年、自動返信を設定しませんでした。お客さんが心配して、何回も電話をかけました。鈴木さんは、残念に思っています。
+      note: 「設定し忘れる」＝設定するのを忘れる。「〜ておけばよかった」＝本当はしなかったけれど、しておいたほうがよかった（後悔）。「〜通」＝メールや手紙を数える言葉。
+      en: ...That's because of me, isn't it. Last Obon I forgot to set my auto-reply, and Kobayashi-san from the client kept phoning the closed office. When I came in on the 17th, there were five mails just sitting there... I really should have set it up properly back then.
+    teach: { words: [取引先, 何度も], grammar: [g-ba-yokatta] }
+    next: bucho_why
+
+  bucho_why:
+    type: line
+    speaker: yamamoto
+    text: 鈴木さんだけのせいじゃないよ。私も、一人一人に確かめなかった。今年は、大事なお客様のお返事を待っている時期でもあるしな。
+    source: authored
+    hints:
+      ja: 部長は、鈴木さんだけが悪いのではない、自分も確かめなかった、と言っています。今は、お客さんからの大事な返事を待っています。
+      note: 「〜のせい」＝悪いことの理由。「一人一人」＝一人ずつ、みんな。「時期」＝その時、そのころ。
+      en: It's not only your fault, Suzuki-san. I didn't check with each of you either. And this year we're waiting on an important client's answer, too.
+    teach: { words: [一人一人, 時期] }
+    next: n_screen
+
+  n_screen:
+    type: line
+    text: 自分の席で、メールの自動返信の画面を開いた。期間は、十三日の金曜日から、十六日の月曜日まで。十二日は、会社に来る日だ。
+    source: authored
+    hints:
+      ja: パソコンで、自動返信の設定の画面を出しました。休みは、十三日から十六日までです。
+      note: 「期間」＝いつからいつまで、という時間の長さ。「画面を開く」＝パソコンで、その画面を出す。
+      en: "At my desk I open the auto-reply screen. The period: from Friday the 13th to Monday the 16th. The 12th is a day I'm in."
+    teach: { words: [期間, 画面] }
+    next: n_draft
+
+  n_draft:
+    type: line
+    text: ゴールデンウィークの時と同じで、書くのは、いつからいつまで休みか、いつから返事ができるか。今度は、会社全体が休みなので、「夏季休業」と書く。あとは、最後の一文だ。
+    source: authored
+    hints:
+      ja: 休みの日にちと、返事ができる日を書きます。今回は、会社全部が休みなので、「夏季休業」という言葉を使います。
+      note: 「夏季休業」＝夏に、会社や店が休むこと（書き言葉）。「全体」＝全部。「一文」＝一つの文。
+      en: "Same as at Golden Week: what to write is when I'm away and from when I can reply. This time the whole company is closed, so I write \"summer closure\". Then there's just the last sentence."
+    teach: { words: [夏季, 休業, 全体] }
+    next: c_close
+
+  # The slip: promising to check mail over the holiday. c_close_again offers the two ordinary endings.
+  c_close:
+    type: choice
+    text: 最後の一文を、どうしよう。
+    source: authored
+    hints:
+      ja: 休みのあとで返事をする、と書きましょう。休みの間のことは、約束しないほうがいいです。
+      note: 「一文」＝一つの文。「ご不便をおかけします」＝迷惑をかけて、すみません（ていねいな書き言葉）。
+      en: How shall I end it?
+    options:
+      - { text: 「ご不便をおかけしますが、よろしくお願いいたします。」, en: "\"We apologise for the inconvenience and thank you for your understanding.\"", next: doc_a }
+      - { text: 「お急ぎのところ申し訳ございませんが、何とぞご了承ください。」, en: "\"We are sorry if your matter is urgent, and ask for your kind understanding.\"", next: doc_b }
+      - text: 「なお、休みの間も、メールは時々確認いたします。」
+        en: "\"I will also check my mail from time to time during the holiday.\""
+        next: fujii_slip
+        etiquette:
+          ja: 自動返信には、ふつう、休みの日にちと、いつから返事をするかを書きます。「休みの間も見ます」と書くと、お客様は返事を待ってしまいます。それに、この会社では、部長が「休みの間は、メールを見なくていい」と言っています。
+          en: An auto-reply usually gives the dates and when you will reply. Saying you will check mail during the break makes clients wait for an answer, and here the manager has asked everyone not to read mail over the holiday.
+
+  fujii_slip:
+    type: line
+    speaker: fujii
+    text: あれ？ {player}さん、それ、部長に言われませんでしたっけ。「休みの間は、メールを見なくていい。休む時は、しっかり休むこと」って。
+    source: authored
+    hints:
+      ja: 藤井さんは、部長の言葉を思い出しています。休みの間は、メールを見なくていいのです。
+      note: 「〜っけ」＝覚えていることを、確かめる言い方。「しっかり」＝きちんと、十分に。
+      en: Huh? Didn't the manager tell us something about that? "You don't need to read mail over the holiday. When you rest, rest properly."
+    teach: { words: [しっかり] }
+    next: c_close_again
+
+  c_close_again:
+    type: choice
+    text: そうだった。お客様に、待たせる約束をするところだった。消して、書き直そう。
+    source: authored
+    hints:
+      ja: 休みの間のことは書かないで、ふつうのあいさつで終わりましょう。
+      note: 「〜ところだった」＝もう少しで、そうするところだった（しなかった）。「書き直す」＝もう一度書く。
+      en: That's right. I nearly promised the client something that would only keep them waiting. I'll delete it and rewrite it.
+    options:
+      - { text: 「ご不便をおかけしますが、よろしくお願いいたします。」, en: "\"We apologise for the inconvenience and thank you for your understanding.\"", next: doc_a }
+      - { text: 「お急ぎのところ申し訳ございませんが、何とぞご了承ください。」, en: "\"We are sorry if your matter is urgent, and ask for your kind understanding.\"", next: doc_b }
+
+  doc_a:
+    type: line
+    style: document
+    text: 【自動返信】件名：不在のお知らせ（八月十三日〜十六日）　いつもお世話になっております。青葉システムの{player}です。誠に勝手ながら、弊社は、八月十三日（金）から十六日（月）まで、夏季休業とさせていただきます。期間中にいただいたメールには、十七日（火）以降、順にご返信いたします。ご不便をおかけしますが、よろしくお願いいたします。
+    source: authored
+    hints:
+      ja: 会社は十三日から十六日まで休みです。そのあいだに来たメールには、十七日から返事をします。
+      note: 「弊社」＝自分の会社（へりくだった書き言葉）。「期間中」＝その間に。「順に」＝来た順番に、一つずつ。「〜とさせていただきます」＝〜します（とてもていねいな書き言葉）。
+      en: "[Auto-reply] Subject: Out of office (13–16 August). Thank you as always. This is [you] from Aoba Systems. We regret to inform you that our company will be closed for the summer from Friday 13 to Monday 16 August. Mails received during this period will be answered in order from Tuesday the 17th. We apologise for the inconvenience and thank you for your understanding."
+    teach: { words: [弊社, 期間中, 順に] }
+    next: n_print
+
+  doc_b:
+    type: line
+    style: document
+    text: 【自動返信】件名：不在のお知らせ（八月十三日〜十六日）　いつもお世話になっております。青葉システムの{player}です。誠に勝手ながら、弊社は、八月十三日（金）から十六日（月）まで、夏季休業とさせていただきます。期間中にいただいたメールには、十七日（火）以降、順にご返信いたします。お急ぎのところ申し訳ございませんが、何とぞご了承ください。
+    source: authored
+    hints:
+      ja: 会社は十三日から十六日まで休みです。そのあいだに来たメールには、十七日から返事をします。
+      note: 「弊社」＝自分の会社（へりくだった書き言葉）。「期間中」＝その間に。「順に」＝来た順番に、一つずつ。「ご了承ください」＝わかってください（ていねいな書き言葉）。
+      en: "[Auto-reply] Subject: Out of office (13–16 August). Thank you as always. This is [you] from Aoba Systems. We regret to inform you that our company will be closed for the summer from Friday 13 to Monday 16 August. Mails received during this period will be answered in order from Tuesday the 17th. We are sorry if your matter is urgent, and ask for your kind understanding."
+    teach: { words: [弊社, 期間中, 順に] }
+    next: n_print
+
+  n_print:
+    type: line
+    text: まだ「設定」は押さない。部長に見てもらってからでないと、設定できない。画面を印刷して、部長の席に持っていった。
+    source: authored
+    hints:
+      ja: 部長に見せる前は、設定しません。紙に出して、部長に持っていきました。
+      note: 「見てもらってからでないと、〜できない」＝先に見てもらう。そのあとでなければ、〜できない。「印刷する」＝紙に出す。
+      en: I don't press "Set" yet. It can't be set until the manager has looked at it. I print the screen and take it over to his desk.
+    teach: { words: [印刷], grammar: [g-te-kara-de-nai-to] }
+    next: bucho_read
+
+  bucho_read:
+    type: line
+    speaker: yamamoto
+    text: どれどれ。……日にちよし、戻る日よし。余計なことも書いていない。うん、これでいい。設定していいぞ。
+    source: authored
+    hints:
+      ja: 部長は、メールを読みました。日にちも、返事の日も、正しいです。設定していいと言いました。
+      note: 「どれどれ」＝見せて、という時の言葉。「〜よし」＝〜はいい、大丈夫（確かめる時の短い言い方）。「余計な」＝いらない。
+      en: Let's see. ...Dates, fine. Return day, fine. Nothing unnecessary in it either. Yes, that'll do. Go ahead and set it.
+    teach: { words: [余計] }
+    next: bucho_ok
+
+  bucho_ok:
+    type: line
+    text: 席に戻る時、鈴木さんが、自分の紙を持って、首をかしげていた。
+    source: authored
+    hints:
+      ja: 鈴木さんは、自分の自動返信の紙を見て、何か考えています。
+      note: 「首をかしげる」＝わからない時や、おかしいと思う時に、頭を少し横にする。
+      en: On my way back to my desk, Suzuki-san is holding his own printout and tilting his head.
+    teach: { words: [かしげる] }
+    next: suzuki_ask
+
+  suzuki_ask:
+    type: line
+    speaker: suzuki
+    text: '{player}さん、ちょっといいですか。僕、十七日の火曜日も休みを取ったんです。「何日以降、順にご返信いたします」のところ、何日にすればいいんでしょう。'
+    source: authored
+    hints:
+      ja: 鈴木さんは、十七日も休みです。いつから返事ができるか、考えましょう。
+      note: 「休みを取る」＝仕事を休む日を決めて、休む。「以降」＝その日から後。
+      en: Have you got a moment? I took Tuesday the 17th off too. For "I will reply in order from the —th", what date should I put?
+    teach: { words: [以降] }
+    next: i_suzuki
+
+  # 鈴木さん is off 13–17 (canon 229), back Wed 18. 十七日 (the company's return day) is wrong for him.
+  i_suzuki:
+    type: input
+    text: 鈴木さんは、十七日も休みだ。会社に来るのは、その次の日。何日と答える？
+    source: authored
+    hints:
+      ja: 十七日の次の日は、何日ですか。曜日は、水曜日です。
+      note: 「十八日」は「じゅうはちにち」と読みます。「〜以降」＝その日から後。
+      en: Suzuki-san is off on the 17th too. He's back the day after. What date do you tell him?
+    accept:
+      - prefix: ['', じゃあ、, それなら、]
+        core:
+          - 十八日
+          - 十八日です
+          - 十八日ですね
+          - 十八日以降
+          - 十八日以降です
+          - 十八日以降ですね
+          - 十八日からです
+          - 十八日の水曜日
+          - 十八日の水曜日です
+          - 十八日の水曜日以降です
+          - 水曜日の十八日です
+          - 十八日にしてください
+          - 十八日以降にしてください
+          - 十八日にしましょう
+          - 十八日がいいと思います
+          - 十八日だと思います
+          - 十八日でいいと思います
+          - 水曜日です
+          - 水曜日
+          - 水曜日からです
+          - 十八日から
+          - 十八日からにしてください
+          - 十八日以降でいいと思います
+          - 十八日以降にしましょう
+          - 水曜日の十八日以降です
+          - 十八日（水）以降です
+          - 十八日（水）です
+      - 十八日ですね、十七日は休みですから
+      - 十七日は休みですから、十八日です
+      - 十七日が休みなら、十八日です
+      - 十八日です、水曜日です
+      - 十八日以降、順にご返信いたします
+      - 十八日以降に返信します
+    next: suzuki_thanks
+
+  suzuki_thanks:
+    type: line
+    speaker: suzuki
+    text: あっ、そうか。会社は十七日からでも、僕は十八日からですね。危うく、十七日に返事するって書くところでした。
+    source: authored
+    hints:
+      ja: 鈴木さんは、自分は十八日から会社に来るので、十八日と書けばいいとわかりました。
+      note: 「危うく〜ところだった」＝もう少しで〜してしまうところだった（しなかった）。
+      en: Oh, right. The office is back on the 17th, but I'm back on the 18th. I nearly wrote that I'd reply on the 17th.
+    teach: { words: [危うく] }
+    next: bucho_period
+
+  bucho_period:
+    type: line
+    speaker: yamamoto
+    text: 鈴木さん、期間のほうも、十七日までにしておくんだぞ。……それにしても、見てよかったな。
+    source: authored
+    hints:
+      ja: 部長は、鈴木さんに、休みの期間も十七日までに直すように言いました。
+      note: 「〜ておくんだぞ」＝〜しておきなさい（目上の人が、やさしく言う）。「それにしても」＝それはそれとして、やはり。
+      en: Suzuki-san, make the period run to the 17th as well. ...Well, I'm glad I looked.
+    next: bucho_last_year
+
+  bucho_last_year:
+    type: line
+    speaker: yamamoto
+    text: みんなの分を見るのは、五分もかからない。去年から、こうすればよかったな。
+    source: authored
+    hints:
+      ja: 部長は、みんなの自動返信を見るのは、短い時間でできる、去年もそうしたらよかった、と言っています。
+      note: 「〜もかからない」＝〜より短い時間でできる。「こうすればよかった」＝本当はしなかったが、こうしたほうがよかった。
+      en: Checking everyone's takes less than five minutes. I should have done this from last year.
+    teach: { words: [かかる], grammar: [g-ba-yokatta] }
+    next: c_reply
+
+  # Both fine (not tracked).
+  c_reply:
+    type: choice
+    text: 部長は、少し笑っている。
+    source: authored
+    hints:
+      ja: 部長に、ひとこと返しましょう。どちらを選んでもいいです。
+      note: 「助かる」＝手伝ってもらって、楽になる。「安心」＝心配がなくなること。
+      en: The manager is smiling a little.
+    options:
+      - { text: 見ていただいて、安心しました。ありがとうございます。, en: "It's a relief to have you look at it. Thank you.", next: n_set }
+      - { text: 私も、十七日に戻ったら、まずメールを確認します。, en: "When I'm back on the 17th, I'll check my mail first thing.", next: n_set }
+
+  n_set:
+    type: line
+    text: 席に戻って、「設定」を押した。十三日の朝から、お客様にこのメールが届く。これで、休みの間、メールのことを考えなくていい。
+    source: authored
+    hints:
+      ja: 自動返信を設定しました。休みの間は、メールを見なくてもいいです。
+      note: 「押す」＝ボタンを、指で下に動かす。「届く」＝相手のところに着く。
+      en: Back at my desk I press "Set". From the morning of the 13th, clients will get this mail. Now I don't have to think about mail during the holiday.
+    teach: { words: [届く] }
+    next: close
+
+  close:
+    type: line
+    text: 窓の外は、今日も真っ白に光っている。今日を入れて、あと三日働いたら、お盆休みだ。
+    source: authored
+    hints:
+      ja: 外は、とても明るくて暑いです。今日と、あと二日仕事をしたら、お盆休みです。
+      note: 「真っ白に光る」＝日の光が強くて、白く見える。「〜たら」＝それが終わったら。
+      en: Outside the window everything is glaring white again today. Three more working days, counting today, and then it's the Obon holiday.
+    teach: { words: [光る] }
+    next: done
+
+  done:
+    type: end
