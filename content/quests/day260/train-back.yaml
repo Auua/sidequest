@@ -1,0 +1,393 @@
+# Day 260, 昼→夕方, the 実家's station → the 新幹線 → the town station (Monday 16 August 2027; no-walk slot
+#   `away: shinkansen`, all profiles; C T). Story ruling 2 and controller rulings: the station shop and the souvenirs for
+#   town (a big box of おせんべい made from the area's rice for the office; a small box each for 佐藤さん and for
+#   中島さん・蓮くん — three boxes; no brand names), 母 also sends a small bag (二キロ) of 父's rice for 佐藤さん; 父 and 母 at
+#   the 改札; the Uターン crowd (news 260: Uターンラッシュ); the return seat 九号車 三番Ｄ (通路側 — canon 226's booking
+#   confirmation says 通路側; see the review file); 十五時二十分発 → 十八時三十分着; home about 七時.
+#   Typed: how many boxes (三つ), to 母.
+#   f-m: ハルト's LINE (back in town; late nights all week after お盆; he has kept Saturday free: the sea, かもめ浜, where
+#   swimming ends this weekend; the time later). Other profiles: 母's LINE (おばあちゃん already circled the calendar).
+# Canon before today: 226 (the booking: 十五時二十分発 → 十八時三十分着, 九号車 三番Ｄ（通路側）), 250 (f-m: they meet after
+#   お盆, somewhere cool), 256 (佐藤さん keeps the plants; collect them any time), 257 (the 新幹線 there; 父 writes the car in
+#   his 手帳), 260 okuribi (the jar of しょうゆ漬け in the 保冷バッグ; goodbye to おばあちゃん at the gate).
+# Flow: shop → memo (document) → senbei → mama_count → count_q (typed) → mama_rice → chichi_rice → mama_knowing
+#   (g-nagara-gyakusetsu) → c_rice (both fine) → gate → chichi_forgot (g-fukugou-doushi) → mama_bye → c_bye (both fine)
+#   → board (document: Uターンラッシュ) → seat → c_bags (choice; etiquette: the rice bag in the aisle → bags_slip →
+#   bags_again) → settled → phone (f-m variant: ハルト) → c_phone (both fine; f-m variant) → sky (g-fukugou-doushi) →
+#   arrive → close → done.
+# Grammar (bring-back targets, on lines with no variants, on every path):
+#   g-fukugou-doushi: chichi_forgot (あ、言い忘れていました), sky (窓の外の空が、少しずつ赤くなり始めた), close (歩き出すと).
+#   g-nagara-gyakusetsu: mama_knowing (荷物になるのはわかっていながら、どうしても持たせたいのよ), seat (疲れた顔をして
+#     いながらも、…文句を言う人はいない).
+# Speech: 母 casual (〜わよ／〜のよ／〜ね); 父 polite です／ます to everyone (canon); ハルト casual (俺); the player casual to
+#   family. Narration 私 (no first person in the player's speech).
+# Etiquette point (hedged): on a crowded train, bags go on the rack or at your feet, not in the aisle where people stand.
+# New canon: 一時前 at the 実家's station; the souvenir counter by the 改札; the office box is the big one (大きい箱), the
+#   other two small; 父 carried a 二キロ bag of his rice for 佐藤さん (いつも、お世話になっていますから); 母: 父 knew it
+#   would be extra luggage but insisted. 父 at the 改札: 佐藤さんに、よろしくお伝えください; 母: LINE on arrival; the
+#   しょうゆ漬け into the fridge. On the train: people standing in the aisle and on the デッキ; the rice bag on the 網棚,
+#   the 保冷バッグ and the おせんべい at her feet. f-m: ハルト's LINE (above). 十八時三十分 the town station, the sky red;
+#   home at about 七時; the plants from 佐藤さん tomorrow (too late tonight).
+# validate warnings kept: 通路側, 保冷バッグ, 網棚 (glossed), 九号車, 二キロ (merged), LINE, ハルト, せる (持たせる),
+#   通れる／泳げる／座れる (potentials, not taught), むわっとした (not taught).
+# Reads: none. Flags set: none.
+id: day260-train-back
+title: 夕方・帰りの新幹線
+review: unreviewed
+start: shop
+readings:
+  一時: いちじ
+  七時: しちじ
+  十五時二十分: じゅうごじにじゅっぷん
+  十八時三十分: じゅうはちじさんじゅっぷん
+  九号車: きゅうごうしゃ
+  三番: さんばん
+  通路側: つうろがわ
+  二キロ: にきろ
+  網棚: あみだな
+  改札: かいさつ
+  上り: のぼり
+  手帳: てちょう
+  保冷バッグ: ほれいばっぐ
+  お土産: おみやげ
+  売り場: うりば
+  中島さん: なかじまさん
+  蓮くん: れんくん
+  一つ: ひとつ
+  二つ: ふたつ
+  三つ: みっつ
+  LINE: らいん
+  Uターンラッシュ: ゆーたーんらっしゅ
+  気が早い: きがはやい
+  米: こめ
+  二人: ふたり
+  四日: よっか
+  笑: わら                          # （笑） in chat is read わら
+senses:
+  通路側: { gloss: "aisle side (seat)" }
+  保冷バッグ: { gloss: "cool bag, insulated bag" }
+  Uターンラッシュ: { gloss: "return rush (crowds travelling back after a holiday)" }
+  お土産: { id: 1002500, sense: 2 }    # 町へのお土産: "present brought by a visitor"
+  上り: { id: 1352510, sense: 3 }      # 上り新幹線: "upbound (esp. toward Tokyo)"
+  網棚: { gloss: "luggage rack (on a train)" }
+  寄る: { id: 1219680, sense: 3 }      # 売り場に寄った: "to stop by"
+  渡す: { id: 1444610, sense: 3 }      # 佐藤さんに渡す: "to hand over"
+  送る: { id: 1402730, sense: 2 }      # 改札まで送る: "to see off"
+  改札: { id: 1200840, sense: 2 }      # "ticket gate"
+  空ける: { id: 1202450, sense: 9 }    # 土曜日は空けといた: "to leave (one's schedule) open"
+  向こう: { id: 1277140, sense: 2 }    # 肩の向こうに: "beyond"
+nodes:
+  shop:
+    type: line
+    text: 一時前、実家の駅に着いた。新幹線まで、まだ二時間以上ある。改札の横のお土産売り場に、母と寄った。
+    source: authored
+    hints:
+      ja: 駅に早く着きました。母と一緒に、お土産を売っている所に行きます。
+      note: 「売り場」＝店の中で、物を売っている所。「寄る」＝行く途中で、ちょっと入る。
+      en: We reach the station just before one. There are still more than two hours until the Shinkansen. Mum and I drop into the souvenir counter by the ticket gates.
+    teach: { words: [売り場, 寄る] }
+    next: memo
+
+  memo:
+    type: line
+    style: document
+    text: 【町へのお土産】会社（みんなで）・佐藤さん・中島さんと蓮くん
+    source: authored
+    hints:
+      ja: 手帳のメモです。お土産をあげる人が、三つ書いてあります。
+      note: 「お土産」＝旅行や実家から、人に持っていく物。
+      en: "[Souvenirs for town] The office (for everyone) · Sato-san · Nakajima-san and Ren"
+    teach: { words: [お土産] }
+    next: senbei
+
+  senbei:
+    type: line
+    text: 棚の真ん中に、この辺りのお米で作ったおせんべいが並んでいる。大きい箱と、小さい箱がある。会社には、大きい箱がいい。
+    source: authored
+    hints:
+      ja: この町のお米のおせんべいがあります。会社の人たちには、大きい箱を買います。
+      note: 「辺り」＝その近く。「おせんべい」＝お米で作った、うすくて、かたいお菓子。
+      en: In the middle of the shelves there's a row of rice crackers made from the local rice. Big boxes and small ones. A big box would be right for the office.
+    teach: { words: [辺り, せんべい, 箱] }
+    next: mama_count
+
+  mama_count:
+    type: line
+    speaker: mama
+    text: 会社のは、大きいのね。それで、全部で、いくつ買うの？
+    source: authored
+    hints:
+      ja: 母が、お土産の箱をいくつ買うか、聞いています。
+      note: 「いくつ」＝数を聞く言葉。「全部で」＝全部を合わせて。
+      en: A big one for the office, then. So how many are you getting altogether?
+    teach: { words: [全部] }
+    next: count_q
+
+  # Typed: the count, casual to 母. The memo shows three recipients: the big box and two small ones. Kanji numerals
+  #   take digits (3つ, 3箱). No branch: the memo pins the number.
+  count_q:
+    type: input
+    text: 手帳のメモを見て、母に答えよう。
+    source: authored
+    hints:
+      ja: 「三つ」
+      note: 会社に大きいのを一つ、佐藤さんと中島さんに小さいのを一つずつ。
+      en: I'll check the memo in my planner and answer Mum.
+    accept:
+      - prefix: ['', 全部で, えーと、全部で, うん、, うん、全部で]
+        core: [三つ, 三箱, 三個, 三つ買う, 三箱買う, 三個買う, 三つにする, 三箱にする, 三つにします, 三つにしようかな, 三つかな, 三箱かな, 三つです, 三箱です, 三つ買います, 三つ買おうかな, 三つ買おうと思う, 三つ買っておく, 三つだよ]
+      - prefix: ['', 全部で三つ。, 三つ。]
+        core: [大きいのを一つと、小さいのを二つ, 大きいのを一つと小さいのを二つ, 大きいの一つと、小さいの二つ, 大きいの一つと小さいの二つ, 大きいのが一つと、小さいのが二つ, 大きい箱を一つと、小さい箱を二つ, 大きい箱一つと小さい箱二つ, 小さいのを二つと、大きいのを一つ, 小さいの二つと大きいの一つ]
+      - 会社に大きいのを一つ、佐藤さんと中島さんに小さいのを一つずつ
+      - 会社に一つ、佐藤さんに一つ、中島さんに一つ
+    next: mama_rice
+
+  mama_rice:
+    type: line
+    speaker: mama
+    text: 三つね。佐藤さんには、もう一つ、お土産があるのよ。ほら、お父さん。
+    source: authored
+    hints:
+      ja: 母は、佐藤さんへのお土産が、もう一つあると言っています。父が何か持っています。
+      note: 「もう一つ」＝ほかに一つ。
+      en: Three, then. There's one more present for Sato-san, you know. Go on, dear.
+    next: chichi_rice
+
+  chichi_rice:
+    type: line
+    speaker: chichi
+    text: うちの米を、少しだけ。二キロですが、佐藤さんに渡してください。いつも、お世話になっていますから。
+    source: authored
+    hints:
+      ja: 父が、自分の田んぼのお米を、佐藤さんにあげたいと言っています。
+      note: 「お世話になる」＝助けてもらう。「渡す」＝手から手へ、あげる。「二キロ」＝二キログラム。
+      en: A little of our rice. It's only two kilos, but please give it to Sato-san. She's always so good to you.
+    teach: { words: [米, 渡す] }
+    next: mama_knowing
+
+  mama_knowing:
+    type: line
+    speaker: mama
+    text: お父さんったら、荷物になるのはわかっていながら、どうしても持たせたいのよ。重かったら、ごめんね。
+    source: authored
+    hints:
+      ja: 父は、荷物が重くなるのを知っているけれど、それでもお米を持たせたいのです。
+      note: 「わかっていながら」＝わかっているのに。「ながら」は、ここでは「〜けれど」の意味。「〜ったら」＝その人のことを、少しあきれて言う。
+      en: Your father — he knows perfectly well it's extra luggage, and he still insists you take it. Sorry if it's heavy.
+    teach: { words: [重い], grammar: [g-nagara-gyakusetsu] }
+    next: c_rice
+
+  # Both fine (not tracked).
+  c_rice:
+    type: choice
+    text: 父が、米の袋を、両手で渡してくれた。
+    source: authored
+    hints:
+      ja: 父にお礼を言いましょう。どちらでもいいです。
+      note: 「両手」＝右と左、二つの手。「袋」＝物を入れる、紙やビニールの入れ物。
+      en: Dad hands me the bag of rice with both hands.
+    teach: { words: [両手, 袋] }
+    options:
+      - { text: ありがとう。佐藤さん、きっと喜ぶよ。, en: "Thanks. Sato-san will be so pleased.", next: gate }
+      - { text: 大丈夫、二キロなら軽いよ。ちゃんと渡すね。, en: "It's fine, two kilos is nothing. I'll make sure she gets it.", next: gate }
+
+  gate:
+    type: line
+    text: 三時すぎ。父と母が、改札まで送ってくれた。改札の前は、大きなかばんを持った人で、いっぱいだ。
+    source: authored
+    hints:
+      ja: 新幹線の時間が近くなりました。父と母が、改札まで来てくれました。
+      note: 「改札」＝駅で、切符を見せて入る所。「送る」＝ここでは、帰る人と一緒に、そこまで行く。
+      en: Just after three. Mum and Dad see me off to the ticket gates. The area in front of them is crowded with people carrying big bags.
+    teach: { words: [改札, 送る] }
+    next: chichi_forgot
+
+  chichi_forgot:
+    type: line
+    speaker: chichi
+    text: あ、言い忘れていました。佐藤さんに、よろしくお伝えください。それから、暑いので、体に気をつけて。
+    source: authored
+    hints:
+      ja: 父は、大事なことを言うのを忘れていました。佐藤さんに、あいさつを伝えてほしいそうです。
+      note: 「言い忘れる」＝動詞の「ます」の形＋「忘れる」。言うのを忘れる。「よろしくお伝えください」＝よろしくと伝えてください（ていねい）。
+      en: Oh, I forgot to say. Please give Sato-san my regards. And it's hot, so look after yourself.
+    teach: { words: [伝える], grammar: [g-fukugou-doushi] }
+    next: mama_bye
+
+  mama_bye:
+    type: line
+    speaker: mama
+    text: 着いたら、LINEしてね。おばあちゃんの漬物は、帰ったら、すぐ冷蔵庫よ。
+    source: authored
+    hints:
+      ja: 母は、町に着いたら連絡するように、と言っています。漬物は、冷蔵庫に入れます。
+      note: 「漬物」＝野菜を、塩やしょうゆなどに漬けた食べ物。「冷蔵庫」＝食べ物を冷たくしておく箱。
+      en: Send me a LINE when you get there. And Grandma's pickles go straight in the fridge when you're home.
+    teach: { words: [漬物, 冷蔵庫] }
+    next: c_bye
+
+  # Both fine (not tracked).
+  c_bye:
+    type: choice
+    text: 改札を通る前に、もう一度、二人のほうを振り返った。
+    source: authored
+    hints:
+      ja: 父と母に、さようならを言いましょう。どちらでもいいです。
+      note: 「振り返る」＝うしろを見る。
+      en: Before going through the gates, I turn back to the two of them once more.
+    teach: { words: [振り返る] }
+    options:
+      - { text: うん、着いたらLINEする。二人とも、ありがとう。, en: "OK, I'll LINE when I'm there. Thanks, both of you.", next: board }
+      - { text: お父さんも、暑いから、田んぼで無理しないでね。, en: "Dad, don't overdo it in the paddies in this heat.", next: board }
+
+  board:
+    type: line
+    style: document
+    text: 本日、Uターンラッシュ。上り新幹線は、午後から大変混雑しています。
+    source: authored
+    hints:
+      ja: ホームの電光ニュースです。今日は、休みのあと、町に帰る人が多くて、新幹線が混んでいます。
+      note: 「Uターンラッシュ」＝休みが終わって、たくさんの人が一度に帰ること。「上り」＝ほかの町から、大きな町へ向かう方向（⇔下り）。「混雑」＝人が多くて、混んでいること。
+      en: "Today: the return rush. Up-bound Shinkansen very crowded from the afternoon."
+    teach: { words: [Uターンラッシュ, 上り, 混雑] }
+    next: seat
+
+  seat:
+    type: line
+    text: 九号車の三番Ｄ。七月に、行きの席と一緒に取った、通路側の席だ。通路にもデッキにも、人が立っている。みんな、疲れた顔をしていながらも、文句を言う人はいない。
+    source: authored
+    hints:
+      ja: 席に座りました。まわりには、立っている人がたくさんいます。みんな疲れていますが、文句は言いません。
+      note: 「していながらも」＝しているのに。「ながら（も）」は、ここでは「〜けれど」の意味。「通路側」＝人が通る所のほうの席（⇔窓側）。「文句」＝いやだ、と言う言葉。
+      en: Car 9, seat 3D. The aisle seat I booked in July together with the one for the way out. People are standing in the aisle and on the vestibule. Everyone looks tired, yet nobody is complaining.
+    teach: { words: [通路側, 文句], grammar: [g-nagara-gyakusetsu] }
+    next: c_bags
+
+  # The slip: the rice bag in the aisle. bags_again offers the other two.
+  c_bags:
+    type: choice
+    text: 手には、米の袋と、保冷バッグと、おせんべいの紙袋。どこに置こう。
+    source: authored
+    hints:
+      ja: 荷物を、どこに置くか考えましょう。まわりには、立っている人がいます。
+      note: 「網棚」＝電車の、席の上にある、荷物を置く所。「足元」＝足のあたり。
+      en: In my hands, the bag of rice, the cool bag and the paper bag of rice crackers. Where shall I put them?
+    options:
+      - { text: 米の袋は網棚に上げて、保冷バッグとおせんべいは足元に置く。, en: "Put the rice up on the rack, and the cool bag and crackers at my feet.", next: settled }
+      - { text: 全部、足元に置いて、ひざの上にも少しのせる。, en: "Put it all at my feet, with a bit on my lap.", next: settled }
+      - text: 米の袋は重いから、通路に置いておく。
+        en: The rice is heavy, so leave it in the aisle.
+        next: bags_slip
+        etiquette:
+          ja: 混んでいる電車では、荷物は網棚や足元に置く人が多いです。通路に置くと、立っている人や通る人のじゃまになることがあります。
+          en: On a crowded train most people put bags on the rack or at their feet. Bags in the aisle can get in the way of people standing or passing.
+
+  bags_slip:
+    type: line
+    text: 袋を通路に置いたとたん、そこに立っていた男の人が、足の置き場に困った顔をした。デッキへ行こうとした人も、通れない。
+    source: authored
+    hints:
+      ja: 通路に置いた荷物のせいで、立っている人が困っています。人も通れません。
+      note: 「〜たとたん」＝〜したら、すぐに。「置き場」＝物を置く所。「困る」＝どうしたらいいか、わからない。
+      en: The moment I put the bag down in the aisle, the man standing there looks lost for somewhere to put his feet. Someone trying to get to the vestibule can't get past either.
+    teach: { words: [置き場, 困る] }
+    next: bags_again
+
+  bags_again:
+    type: choice
+    text: 「すみません」と小さく言って、あわてて袋を持ち上げた。
+    source: authored
+    hints:
+      ja: 荷物を、通路ではない所に置きましょう。
+      note: 「持ち上げる」＝持って、上へ上げる。
+      en: With a quiet "Sorry", I quickly lift the bag up again.
+    options:
+      - { text: 米の袋は網棚に上げる。, en: "Put the rice up on the rack.", next: settled }
+      - { text: 米の袋は、足元に置く。, en: "Put the rice at my feet.", next: settled }
+
+  settled:
+    type: line
+    text: 十五時二十分、新幹線が駅を出た。荷物を片付けて座ると、やっと、ほっとした。
+    source: authored
+    hints:
+      ja: 新幹線が出ました。荷物を置いて、安心しました。
+      note: 「片付ける」＝物を、きちんとした所に置く。「ほっとする」＝安心する。
+      en: At 15:20 the Shinkansen pulls out. Once my things are put away and I'm sitting down, I can finally breathe out.
+    teach: { words: [片付ける, ほっと] }
+    next: phone
+
+  phone:
+    type: line
+    speaker: mama
+    text: おばあちゃんね、もうカレンダーに丸をつけてたわよ。お正月のところ。気が早いわね（笑）
+    source: authored
+    hints:
+      ja: 母からLINEです。おばあちゃんは、もうお正月の日に、カレンダーに印をつけました。
+      note: 「気が早い」＝まだ先のことなのに、もう準備する。
+      en: Grandma's already drawn a circle on the calendar, you know. On New Year. Talk about jumping the gun, lol.
+    teach: { words: [気が早い] }
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: おかえり。もう新幹線？ 俺、今週は毎晩遅くなりそう。でも、土曜日は空けといた。海、行こう。かもめ浜、泳げるの今週末までだって。時間は、また決めよう。
+        hints:
+          ja: ハルトからLINEです。今週は仕事が忙しいけれど、土曜日に海に行こう、と言っています。
+          note: 「空けとく」＝「空けておく」の短い形。予定を入れないでおく。「今週末」＝今週の土曜日と日曜日。
+          en: Welcome back. On the Shinkansen already? I'm going to be late every night this week. But I've kept Saturday free. Let's go to the sea. Kamome Beach — they say swimming's only till this weekend. We'll sort out the time later.
+        teach: { words: [空ける] }
+    next: c_phone
+
+  # Both fine (not tracked).
+  c_phone:
+    type: choice
+    text: 返信を打った。
+    source: authored
+    hints:
+      ja: 返事をしましょう。どちらでもいいです。
+      note: 「返信」＝もらったメッセージに、返事を送ること。
+      en: I type a reply.
+    options:
+      - { text: 気が早すぎ（笑） でも、うれしいって伝えて。, en: "Way too early, lol. But tell her I'm happy.", next: sky }
+      - { text: 新幹線、座れたよ。着いたら、また連絡するね。, en: "Got my seat. I'll text again when I'm there.", next: sky }
+    variants:
+      - when: { player: female, partner: male }
+        text: 土曜日。海なんて、何年ぶりだろう。
+        options:
+          - { text: 行く！ 仕事、無理しないでね。, en: "I'm in! Don't overdo it at work.", next: sky }
+          - { text: うれしい。土曜日まで、がんばろうね。, en: "Yay. Let's both hang in there till Saturday.", next: sky }
+
+  sky:
+    type: line
+    text: 窓側の人の肩の向こうに、田んぼが見える。夕方になって、窓の外の空が、少しずつ赤くなり始めた。
+    source: authored
+    hints:
+      ja: 窓の外を見ると、夕方の空が赤くなってきました。
+      note: 「赤くなり始める」＝動詞の「ます」の形＋「始める」。赤くなることが、はじまる。「肩」＝首と腕の間。「向こう」＝前のほうの、遠い所。
+      en: Beyond the shoulder of the person in the window seat I can see rice fields. Evening is coming, and the sky outside is slowly starting to turn red.
+    teach: { words: [肩, 向こう], grammar: [g-fukugou-doushi] }
+    next: arrive
+
+  arrive:
+    type: line
+    text: 十八時三十分、町の駅に着いた。ホームに降りると、むわっとした空気。四日ぶりの、町のにおいだ。
+    source: authored
+    hints:
+      ja: 町の駅に着きました。外は、まだ暑いです。
+      note: 「〜ぶり」＝その時間がたって、また。「むわっと」＝暑くて、しめった空気のようす。「におい」＝鼻で感じるもの。
+      en: At 18:30 we pull into the town station. Stepping down onto the platform, a wall of muggy air. The smell of town, for the first time in four days.
+    teach: { words: [降りる, におい] }
+    next: close
+
+  close:
+    type: line
+    text: 米の袋を持って歩き出すと、腕がじわじわ重くなった。家に着くのは、七時ごろだ。植物は、明日、佐藤さんに取りに行こう。
+    source: authored
+    hints:
+      ja: 駅から家まで歩きます。今日はもう遅いので、植物は明日もらいに行きます。
+      note: 「歩き出す」＝動詞の「ます」の形＋「出す」。歩くことをはじめる。「じわじわ」＝少しずつ、ゆっくり。「植物」＝草や木や花。
+      en: When I set off walking with the rice, my arm slowly grows heavier. I'll be home around seven. I'll go and get my plants from Sato-san tomorrow.
+    teach: { words: [じわじわ, 植物], grammar: [g-fukugou-doushi] }
+    next: done
+
+  done:
+    type: end
