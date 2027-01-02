@@ -1,0 +1,397 @@
+# Day 232, 夕方 六時 on the 川沿いの土手 (Monday 19 July 2027, 海の日; station slot `away: riverside`; all profiles;
+#   story ruling 2; C). Sunny, 三十四度 at noon; a cool breeze over the river in the evening. A 下見 for Saturday's
+#   花火大会 (Sat 24 July, 七時半〜八時半, about 八千発, the 河川敷): they walk Saturday's route from the station's 東口
+#   (about 十分 on foot, canon 227) to the 土手, along the top of the 土手 upstream past the first 橋 to the second 橋 from
+#   the station, where a big 桜 stands, and choose a spot for Saturday (controller ruling: on the top of the 土手 by the
+#   big 桜 near the second 橋; this quest fixes it as just downstream of the tree, where its branches don't hide the
+#   sky). The 花火 go up from the far bank, further downstream. At the foot of the 土手 the 有料席 are being built (canon
+#   224); the top of the 土手 is free, first come. f-m with ハルト (base node + `when: { player: female, partner:
+#   male }` variants; he came by train); f-f, m-f, m-m with 藤井さん (base; she and the player came from グリーンハイツ).
+#   Leaving a sheet today to keep the spot until Saturday is the slip (it is in other people's way; many 花火大会 forbid
+#   it). They cross the second 橋 and look downstream. What to bring on Saturday (not tracked). f-m: ハルト goes home by
+#   train from the station; others: home with 藤井さん.
+# Canon before today: 160/174 (the river path, the 土手), 209 (f-m: the invitation; the top of the 土手), 224 (the
+#   有料席), 227 (東口, 十分), 229/230 (others: 藤井さん and 美和さん; f-m: 六時半 at the 東口).
+# Flow: open (variant) → companion_route (variant) → n_walk (を: target) → n_dote → n_cool (さ, を: targets) →
+#   companion_cool (さ: target; variant) → n_along (を: target) → n_sakura → companion_where (variant) → c_spot (choice;
+#   option 2 → spot_branch (variant); option 3 etiquette: a sheet left till Saturday → slip_reply (variant) →
+#   c_spot_again) → spot_ok (variant) → n_bridge (を: target) → companion_bridge (さ, を: targets; variant) → c_bring
+#   (both fine) → companion_bring (variant) → close (variant) → done.
+# Grammar (bring-back targets; every node that teaches one teaches it in the base and in the f-m variant):
+#   g-wo-tsuuka: n_walk (道を、川のほうへ歩いた), n_cool (川を渡ってくる風), n_along (土手の上の道を、上流のほうへ
+#     歩いた), n_bridge (二つ目の橋を渡ってみた), companion_bridge (橋の上を歩くと). New vs day55/day153 (trains through
+#     snow, tunnels and over bridges): on foot, a walk by the river.
+#   g-sa-meishi: n_cool (昼の暑さ), companion_cool (この涼しさ), companion_bridge (川の広さ). New vs day42 (甘さ, 大きさ).
+# Speech: 藤井さん polite (です／ます); ハルト casual (俺, 〜な, 〜ぜ); the player casual to both, with no first person
+#   or gendered endings (so male players share the base).
+# Etiquette point (hedged): leaving a sheet days ahead to keep a spot is in other people's way, and many 花火大会
+#   forbid it; on the day, come early instead.
+# Reads: none. Flags set: none. Day 237 uses the spot: the top of the 土手, just downstream of the big 桜 by the
+#   second 橋 from the station.
+id: day232-dote-walk
+title: 夕方・土手の下見
+review: ai-checked
+start: open
+readings:
+  海の日: うみのひ
+  六時: ろくじ
+  六時半: ろくじはん
+  六時四十分: ろくじよんじゅっぷん
+  七時半: しちじはん
+  東口: ひがしぐち
+  十分: じゅっぷん
+  土手: どて
+  河川敷: かせんじき
+  有料席: ゆうりょうせき
+  上流: じょうりゅう
+  下流: かりゅう
+  下流側: かりゅうがわ
+  向こう岸: むこうぎし
+  一つ目: ひとつめ
+  二つ目: ふたつめ
+  土曜日: どようび
+  夕日: ゆうひ
+  下見: したみ
+  虫よけ: むしよけ
+  一本: いっぽん
+  五日: いつか
+  花火: はなび
+  早い者勝ち: はやいものがち
+  桜: さくら
+senses:
+  土手: { id: 1445370, sense: 1 }
+  下見: { id: 1184830, sense: 1 }
+  早い者勝ち: 2018160
+  傾く: { id: 1578210, sense: 2 }        # 日が傾く: "to go down (sun)"
+  有料席: { gloss: "paid seats, reserved seating (at an event)" }
+  向こう岸: { gloss: "the opposite bank, the far side of the river" }
+  渡る: { id: 1444680, sense: 1 }
+  虫よけ: { gloss: "insect repellent" }
+  しげる: 1533740                       # 茂る: "to be in full leaf"
+  隠れる: { id: 1170660, sense: 2 }      # 枝で空が隠れる: "to be hidden (by)"
+nodes:
+  open:
+    type: line
+    text: 海の日の夕方、六時。藤井さんと二人で、駅の東口に来た。今日は、土曜日の花火大会の下見だ。
+    variants:
+      - when: { player: female, partner: male }
+        text: 海の日の夕方、六時。駅の東口を出ると、ハルトが手を振っていた。今日は、土曜日の花火大会の下見だ。
+        hints:
+          ja: 夕方、駅の東口で、ハルトに会いました。土曜日の花火大会の前に、場所を見に行きます。
+          note: 「下見」＝前もって、その場所を見ておくこと。「東口」＝駅の、東側の出口。
+          en: Marine Day, six in the evening. Coming out of the station's east exit, I find Haruto waving. Today we're scouting for Saturday's fireworks.
+        teach: { words: [東口, 下見] }
+    source: authored
+    hints:
+      ja: 夕方、藤井さんと駅の東口に来ました。土曜日の花火大会の前に、場所を見に行きます。
+      note: 「下見」＝前もって、その場所を見ておくこと。「東口」＝駅の、東側の出口。
+      en: Marine Day, six in the evening. Fujii-san and I come to the station's east exit. Today we're scouting for Saturday's fireworks.
+    teach: { words: [東口, 下見] }
+    next: companion_route
+
+  companion_route:
+    type: line
+    speaker: fujii
+    text: 土曜日と同じ道を、歩いてみましょう。東口から、歩いて十分ぐらいでしたよね。
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: 土曜日と同じ道、歩いてみようぜ。東口から、歩いて十分ぐらいだっけ。
+        hints:
+          ja: ハルトは、土曜日と同じ道を歩こうと言っています。東口から十分ぐらいです。
+          note: 「〜ようぜ」＝「〜よう」の、男の人のくだけた言い方。「〜だっけ」＝思い出しながら確かめる。
+          en: Let's walk the same way as on Saturday. It's about ten minutes on foot from the east exit, right?
+    source: authored
+    hints:
+      ja: 藤井さんは、土曜日と同じ道を歩こうと言っています。東口から十分ぐらいです。
+      note: 「〜でしたよね」＝思い出しながら、相手に確かめる言い方。
+      en: Let's walk the same way as on Saturday. It's about ten minutes on foot from the east exit, isn't it?
+    next: n_walk
+
+  n_walk:
+    type: line
+    text: 商店街の横の道を、川のほうへまっすぐ歩いた。日は少し傾いたけれど、アスファルトはまだ熱い。十分ほどで、土手が見えてきた。
+    source: authored
+    hints:
+      ja: 川のほうへ、道をまっすぐ歩きました。まだ暑いです。十分ぐらいで、土手が見えました。
+      note: 「道を歩く」＝道を通って歩く（「を」＝通る所）。「傾く」＝ここでは、太陽が低くなる。「土手」＝川のそばの、土を高く積んだ所。
+      en: We walk straight along the road beside the shopping street, towards the river. The sun has sunk a little, but the asphalt is still hot. In about ten minutes the embankment comes into view.
+    teach: { words: [土手, 傾く], grammar: [g-wo-tsuuka] }
+    next: n_dote
+
+  n_dote:
+    type: line
+    text: 土手の階段を上ると、目の前に、広い川が開けた。土手の下の河川敷では、有料席の準備が進んでいる。土手の上は、無料で、早い者勝ちだ。
+    source: authored
+    hints:
+      ja: 土手に上ると、川が見えました。下の広い所では、お金を払う席を作っています。土手の上は、お金がいりません。先に来た人が、場所を取れます。
+      note: 「河川敷」＝川のそばの、広くて平らな土地。「有料席」＝お金を払って座る席。「早い者勝ち」＝先に来た人が、いい物を取れる。
+      en: At the top of the embankment steps, the wide river opens out before us. Down on the riverbank flats, the paid seating is going up. The top of the embankment is free — first come, first served.
+    teach: { words: [河川敷, 有料席, 早い者勝ち] }
+    next: n_cool
+
+  n_cool:
+    type: line
+    text: 昼の暑さが、うそみたいだ。川を渡ってくる風が、汗をすっと冷やしていく。
+    source: authored
+    hints:
+      ja: 昼はとても暑かったですが、今は風が気持ちいいです。川の上を通ってくる風で、汗が冷たくなります。
+      note: 「暑さ」＝暑いこと、暑い程度（「い」をとって「さ」）。「川を渡る」＝川の上を、こちらから向こうへ通る（「を」＝通る所）。「うそみたい」＝信じられないくらい違う。
+      en: The midday heat seems unreal now. The breeze coming across the river cools the sweat on my skin.
+    teach: { words: [汗, 冷やす], grammar: [g-sa-meishi, g-wo-tsuuka] }
+    next: companion_cool
+
+  companion_cool:
+    type: line
+    speaker: fujii
+    text: わあ……この涼しさ。駅前とは、全然違いますね。土曜日も、こんな風が吹くといいなあ。
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: うわ、この涼しさ。駅前と全然違うな。土曜日も、こんな風が吹いてくれたらいいな。
+        hints:
+          ja: ハルトは、川の風がとても涼しいと言っています。土曜日も、風があってほしいです。
+          note: 「涼しさ」＝涼しいこと、その程度（「い」をとって「さ」）。「〜てくれたらいい」＝そうなってほしい。
+          en: Whoa, feel how cool that is. Totally different from in front of the station. I hope there's a breeze like this on Saturday too.
+        teach: { words: [涼しい], grammar: [g-sa-meishi] }
+    source: authored
+    hints:
+      ja: 藤井さんは、川の風がとても涼しいと言っています。土曜日も、風があってほしいです。
+      note: 「涼しさ」＝涼しいこと、その程度（「い」をとって「さ」）。「〜といいなあ」＝そうなってほしい。
+      en: Wow… feel how cool it is. Completely different from in front of the station. I hope a breeze like this blows on Saturday too.
+    teach: { words: [涼しい], grammar: [g-sa-meishi] }
+    next: n_along
+
+  n_along:
+    type: line
+    text: 二人で、土手の上の道を、上流のほうへ歩いた。犬の散歩をする人、走る人。一つ目の橋を過ぎると、人が少なくなった。
+    source: authored
+    hints:
+      ja: 土手の上の道を、川の上のほうへ歩きました。一つ目の橋の先は、人が少ないです。
+      note: 「土手の上の道を歩く」＝その道を通って歩く（「を」＝通る所）。「上流」＝川の、水が流れてくるほう。「過ぎる」＝ある所を通って、先へ行く。
+      en: Together we walk upstream along the path on top of the embankment. People walking dogs, people running. Past the first bridge, there are fewer people.
+    teach: { words: [上流, 過ぎる, 橋], grammar: [g-wo-tsuuka] }
+    next: n_sakura
+
+  n_sakura:
+    type: line
+    text: 駅から二つ目の橋の手前に、大きな桜の木が一本、立っていた。春は、きっと見事だったのだろう。今は、緑の葉がしげっている。
+    source: authored
+    hints:
+      ja: 二つ目の橋の近くに、大きい桜の木があります。今は、葉が緑です。
+      note: 「手前」＝ある物より、こちら側。「見事」＝とてもすばらしい。「しげる」＝草や木の葉が、たくさん出て育つ。
+      en: Just before the second bridge from the station stands one big cherry tree. In spring it must have been magnificent. Now it's thick with green leaves.
+    teach: { words: [手前, 見事, しげる] }
+    next: companion_where
+
+  companion_where:
+    type: line
+    speaker: fujii
+    text: 花火は、向こう岸の、もっと下流のほうから上がるそうです。ここなら、空が広くて、よく見えそうですね。
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: 花火って、向こう岸の、もっと下流のほうから上がるんだって。ここ、空が広くて、よさそうじゃない？
+        hints:
+          ja: 花火は、川の向こう側の、下流から上がります。ハルトは、ここがいいと思っています。
+          note: 「向こう岸」＝川の、反対側。「下流」＝川の、水が流れていくほう。「〜んだって」＝人から聞いたことを言う。
+          en: Apparently the fireworks go up from the far bank, further downstream. The sky's wide open here — looks good, doesn't it?
+        teach: { words: [向こう岸, 下流] }
+    source: authored
+    hints:
+      ja: 花火は、川の向こう側の、下流から上がります。藤井さんは、ここがいいと思っています。
+      note: 「向こう岸」＝川の、反対側。「下流」＝川の、水が流れていくほう。「〜そうです」＝人から聞いたことを言う。
+      en: They say the fireworks go up from the far bank, further downstream. The sky's wide open here, so it looks like we'd see them well.
+    teach: { words: [向こう岸, 下流] }
+    next: c_spot
+
+  # Options 1 and 2 fine (option 2 → spot_branch: the branches would hide the sky, so they move a little downstream);
+  # option 3 (a sheet left till Saturday) is the slip → slip_reply → c_spot_again (options 1 and 2 only).
+  c_spot:
+    type: choice
+    text: 桜の木のまわりを、少し歩いてみた。
+    source: authored
+    hints:
+      ja: 土曜日に、どこで花火を見るか決めましょう。
+      note: 「まわり」＝そのものの、近くの所。
+      en: We walk around the cherry tree a little.
+    options:
+      - text: 桜の少し下流側の、土手の上。ここなら、空がよく見えるよ。
+        en: "On top of the bank, a little downstream of the cherry. You can see the sky well from here."
+        next: spot_ok
+      - text: 桜の木のすぐ下は？ 日陰で、涼しそうだよ。
+        en: "What about right under the cherry? It's shady, it looks cool."
+        next: spot_branch
+      - text: 今日、ここにシートを置いていこう。そうすれば、土曜日まで、場所を取っておけるよ。
+        en: "Let's leave a sheet here today. That way we can keep the spot until Saturday."
+        next: slip_reply
+        etiquette:
+          ja: 何日も前からシートを置いて場所を取るのは、ほかの人の迷惑になります。前もっての場所取りを、禁止している花火大会も多いです。当日、早めに行くのがいいでしょう。
+          en: Leaving a sheet days ahead to keep a spot gets in other people's way, and many fireworks festivals forbid it. Better to come early on the day.
+
+  slip_reply:
+    type: line
+    speaker: fujii
+    text: えっ……五日も前から、ですか？ ずっと置いておくのは、ほかの人の迷惑だと思います。風で飛んでいったら、大変ですし……。土曜日に、早めに来ましょう。
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: いや、それはだめだろ。五日も置いておくのは、ほかの人に迷惑だって。風で飛んでいったら、大変だし。土曜日に、早めに来ようぜ。
+        hints:
+          ja: ハルトは、五日も前からシートを置くのは迷惑だと言っています。土曜日に、早く来ればいいです。
+          note: 「迷惑」＝ほかの人が困ること。「〜ようぜ」＝「〜よう」の、男の人のくだけた言い方。
+          en: Nah, that's no good. Leaving it for five days gets in everyone's way. And if the wind blows it off, that's trouble. Let's just come early on Saturday.
+        teach: { words: [迷惑] }
+    source: authored
+    hints:
+      ja: 藤井さんは、五日も前からシートを置くのは迷惑だと言っています。土曜日に、早く来ればいいです。
+      note: 「迷惑」＝ほかの人が困ること。「五日も」＝五日という、長い間（「も」＝多いと感じる）。
+      en: Eh… five days ahead? I think leaving it there all that time would get in other people's way. And if the wind blew it off, that'd be awful… Let's come early on Saturday.
+    teach: { words: [迷惑] }
+    next: c_spot_again
+
+  c_spot_again:
+    type: choice
+    text: たしかに、そうだ。シートは、土曜日に持ってこよう。
+    source: authored
+    hints:
+      ja: シートは置きません。見る場所だけ、決めましょう。
+      note: 「たしかに」＝本当に、そのとおり。
+      en: True enough. I'll bring the sheet on Saturday.
+    options:
+      - text: じゃあ、桜の少し下流側の、土手の上。ここなら、空がよく見えるよ。
+        en: "Then on top of the bank, a little downstream of the cherry. You can see the sky well from here."
+        next: spot_ok
+      - text: じゃあ、桜の木のすぐ下は？ 日陰で、涼しそうだよ。
+        en: "Then what about right under the cherry? It's shady, it looks cool."
+        next: spot_branch
+
+  spot_branch:
+    type: line
+    speaker: fujii
+    text: 涼しそうですね。でも、上を見ると、枝で空が隠れちゃいます。花火も、隠れちゃうかも……。もう少し、下流側はどうですか。
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: 涼しそうだけど、上、見てみ。枝で空が隠れちゃうよ。花火も、半分見えないかもな。もうちょっと、下流側にしない？
+        hints:
+          ja: 木の下は、枝があって空が見えにくいです。ハルトは、もう少し下流側がいいと言っています。
+          note: 「枝」＝木の、幹から分かれた細い所。「隠れる」＝見えなくなる。「見てみ」＝「見てみて」のくだけた言い方。
+          en: Looks cool, but look up. The branches hide the sky. We might miss half the fireworks. Shall we go a bit further downstream?
+        teach: { words: [枝, 隠れる] }
+    source: authored
+    hints:
+      ja: 木の下は、枝があって空が見えにくいです。藤井さんは、もう少し下流側がいいと言っています。
+      note: 「枝」＝木の、幹から分かれた細い所。「隠れる」＝見えなくなる。「〜ちゃう」＝「〜てしまう」の話し言葉。
+      en: It does look cool. But look up — the branches hide the sky. The fireworks might be hidden too… How about a little further downstream?
+    teach: { words: [枝, 隠れる] }
+    next: spot_ok
+
+  spot_ok:
+    type: line
+    speaker: fujii
+    text: じゃあ、土曜日は、ここにしましょう。大きな桜の、少し下流側。覚えやすいですね。
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: よし、土曜日は、ここに決まり。でかい桜の、ちょっと下流側な。わかりやすくていいや。
+        hints:
+          ja: 土曜日に花火を見る場所が、決まりました。大きい桜の木の、少し下流側です。
+          note: 「〜に決まり」＝〜に決めた。「でかい」＝「大きい」のくだけた言い方。
+          en: Right, Saturday it's here, then. Just downstream of the big cherry. Easy to find — I like it.
+        teach: { words: [決まる] }
+    source: authored
+    hints:
+      ja: 土曜日に花火を見る場所が、決まりました。大きい桜の木の、少し下流側です。
+      note: 「〜にしましょう」＝〜に決めましょう。「覚えやすい」＝すぐ覚えられる。
+      en: Then let's make it here on Saturday. Just downstream of the big cherry tree. Easy to remember.
+    teach: { words: [覚える] }
+    next: n_bridge
+
+  n_bridge:
+    type: line
+    text: せっかくなので、二つ目の橋を渡ってみた。真ん中で立ち止まって、下流を見る。夕日で、川がきらきら光っている。
+    source: authored
+    hints:
+      ja: 二つ目の橋の上を歩きました。真ん中で止まって、川の下のほうを見ました。川が光っています。
+      note: 「橋を渡る」＝橋の上を通って、向こう側へ行く（「を」＝通る所）。「立ち止まる」＝歩いていて、止まる。
+      en: Since we're here, we try crossing the second bridge. Halfway over we stop and look downstream. The river glitters in the evening sun.
+    teach: { words: [渡る, 立ち止まる, 夕日], grammar: [g-wo-tsuuka] }
+    next: companion_bridge
+
+  companion_bridge:
+    type: line
+    speaker: fujii
+    text: 橋の上を歩くと、川の広さがよくわかりますね。土曜日は、あの広い空に、花火が上がるんですね。
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: 橋の上を歩くと、川の広さがよくわかるな。土曜日は、あの空いっぱいに、花火が上がるんだな。
+        hints:
+          ja: 橋から見ると、川がとても広いです。土曜日は、あの空に花火が上がります。
+          note: 「広さ」＝広いこと、その程度（「い」をとって「さ」）。「橋の上を歩く」＝橋を通って歩く。「空いっぱい」＝空ぜんぶ。
+          en: Walking over the bridge, you really see how wide the river is. On Saturday the fireworks'll fill that whole sky, huh.
+        teach: { words: [広い], grammar: [g-sa-meishi, g-wo-tsuuka] }
+    source: authored
+    hints:
+      ja: 橋から見ると、川がとても広いです。土曜日は、あの空に花火が上がります。
+      note: 「広さ」＝広いこと、その程度（「い」をとって「さ」）。「橋の上を歩く」＝橋を通って歩く（「を」＝通る所）。
+      en: Walking over the bridge, you can really tell how wide the river is. So on Saturday the fireworks go up in that big sky.
+    teach: { words: [広い], grammar: [g-sa-meishi, g-wo-tsuuka] }
+    next: c_bring
+
+  # Both fine (not tracked).
+  c_bring:
+    type: choice
+    text: 帰り道、土曜日に持ってくる物を、二人で考えた。
+    source: authored
+    hints:
+      ja: 土曜日に、何を持ってきたらいいか、言いましょう。どちらでもいいです。
+      note: 「帰り道」＝帰る時に通る道。
+      en: On the way back, we think together about what to bring on Saturday.
+    options:
+      - { text: 小さいシートと、うちわ。浴衣だから、荷物は少なめにしよう。, en: "A small sheet and a fan. We'll be in yukata, so let's keep the bags light.", next: companion_bring }
+      - { text: 虫よけと、冷たい飲み物かな。河川敷は、蚊が多そうだし。, en: "Insect repellent and something cold to drink, maybe. There'll be lots of mosquitoes down by the river.", next: companion_bring }
+
+  companion_bring:
+    type: line
+    speaker: fujii
+    text: いいですね。メモしておきます。……六時半に東口だから、ここには六時四十分ごろですね。始まるのは七時半だから、ちょうどいいです。
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: いいね、それ。……六時半に東口で会って、ここに着くのが六時四十分ぐらいか。始まるのは七時半だから、余裕だな。
+        hints:
+          ja: 六時半に東口で会って、六時四十分ごろにここに着きます。花火は七時半からです。
+          note: 「余裕」＝時間などが、たっぷりあること。「〜か」＝ここでは、ひとりで確かめる言い方。
+          en: Sounds good. …So we meet at the east exit at half six, and get here about twenty to seven. It starts at half seven, so plenty of time.
+        teach: { words: [余裕] }
+    source: authored
+    hints:
+      ja: 六時半に東口で会って、六時四十分ごろにここに着きます。花火は七時半からです。
+      note: 「メモしておく」＝忘れないように、書いておく。「ちょうどいい」＝多すぎず、少なすぎない。
+      en: Good idea. I'll make a note. …We meet at the east exit at half six, so we'll be here around twenty to seven. It starts at half seven, so that's just right.
+    teach: { words: [メモ] }
+    next: close
+
+  close:
+    type: line
+    text: 土手を下りると、また、むっとした空気。藤井さんと、グリーンハイツまでゆっくり歩いて帰った。土曜日、あの桜の下流側で、どんな花火が見られるだろう。
+    variants:
+      - when: { player: female, partner: male }
+        text: 土手を下りると、また、むっとした空気。駅の改札で、ハルトに手を振った。土曜日、あの桜の下流側で、どんな花火が見られるだろう。
+        hints:
+          ja: 土手から下りると、また暑いです。駅で、ハルトと別れました。土曜日の花火が、楽しみです。
+          note: 「むっとする」＝暑くて、息が苦しいような感じ。「改札」＝駅で、切符を見せて通る所。
+          en: Down off the embankment, the air is close and heavy again. At the station gates I wave Haruto off. What kind of fireworks will we see on Saturday, just downstream of that cherry?
+        teach: { words: [改札] }
+    source: authored
+    hints:
+      ja: 土手から下りると、また暑いです。藤井さんと、ゆっくり歩いて帰りました。土曜日の花火が、楽しみです。
+      note: 「むっとする」＝暑くて、息が苦しいような感じ。「下りる」＝高い所から、低い所へ行く。
+      en: Down off the embankment, the air is close and heavy again. Fujii-san and I stroll back to Green Heights. What kind of fireworks will we see on Saturday, just downstream of that cherry?
+    teach: { words: [下りる] }
+    next: done
+
+  done:
+    type: end

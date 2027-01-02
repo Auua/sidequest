@@ -1,0 +1,323 @@
+# Day 136, 朝 at home (Wednesday 14 April 2027; all profiles; C). Story ruling 4: the morning after she bought her
+#   bicycle (day135-bicycle), 佐藤さん, sweeping by グリーンハイツ's 駐輪場, sees it and goes through the rules: 左側通行,
+#   no 二人乗り, no umbrella, no phone or earphones while riding, a light at night, pedestrians first on the 歩道, the
+#   helmet (努力義務). News day 136: the spring road-safety campaign (police at crossings).
+# Canon before today: day 135 (she bought her own bicycle at 駅前の自転車屋 on Tue 13 Apr; 防犯登録 done, the sticker on
+#   it); the office train is the 八時十分発 (day 122); 佐藤さん lives next door (polite, warm, 〜のよ, 〜わね).
+# Flow: morning → sato_hello → reply_new (choice, both fine) → sato_sticker → sato_news → side_q (typed: 左側) →
+#   sato_left → sato_nagara (知りながら: target) → think_earphones (narration) → light_q (typed: ライト) → sato_helmet →
+#   sato_sidewalk → sidewalk (choice; etiquette: ringing the bell to clear walkers → bell_slip → sidewalk_again) →
+#   sato_good → sato_sign → sign (document: 通路に自転車を止めないでください: review) → move → sato_roof (残念ながら:
+#   target) → sato_time → close (我ながら: target) → done.
+# Grammar:
+#   g-nagara-gyakusetsu (new; vault "普通形ながら (myonnytys, vaikka)"): sato_nagara (危ないと知りながら), sato_roof
+#     (残念ながら), close (我ながら) — every path. sato_nagara also has the "at the same time" ながら (見ながら, 聞きながら)
+#     for contrast; the hint note explains both.
+#   Review: g-naide-kudasai (sign: 通路に自転車を止めないでください).
+# Speech: 佐藤さん polite and warm (です／ます mixed with 〜のよ, 〜わね, 〜てね); the player polite to her.
+# Etiquette point (hedged): on a pavement, walkers come first; ringing your bell to make people step aside is widely seen
+#   as bad manners (and is not what the bell is for); people slow down, wait or get off and push.
+# validate warnings kept: 通れる (potential of 通る; not taught).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 136 bike rules").
+id: day136-bike-rules
+title: 朝・自転車のルール
+review: ai-checked
+start: morning
+readings:
+  八時: はちじ
+  八時十分: はちじじゅっぷん
+  駐輪場: ちゅうりんじょう
+  お巡りさん: おまわりさん
+  左側: ひだりがわ
+  二人乗り: ふたりのり
+  張り紙: はりがみ
+  我ながら: われながら
+senses:
+  差す: { id: 1291330, sense: 6 }       # 傘を差す: "to hold up (an umbrella)"
+  止める: { id: 1310670, sense: 2 }     # 自転車を止める: "to park"
+  張り紙: { id: 1427820, sense: 2 }     # the walkway notice: "notice; poster"
+nodes:
+  morning:
+    type: line
+    text: 朝、八時前。グリーンハイツの駐輪場に、昨日買ったばかりの自転車が止まっている。
+    source: authored
+    hints:
+      ja: 朝です。アパートの自転車を置く場所に、昨日買った新しい自転車があります。
+      note: 「駐輪場」＝自転車を止めておく場所。「買ったばかり」＝少し前に買ったところ。
+      en: Morning, before eight. In the Green Heights bike parking stands the bicycle I bought only yesterday.
+    teach: { words: [駐輪場] }
+    next: sato_hello
+
+  sato_hello:
+    type: line
+    speaker: sato
+    text: あら、{player}さん、おはようございます。その自転車、新しいの？ ぴかぴかね。
+    source: authored
+    hints:
+      ja: 佐藤さんが、あなたの自転車を見て、新しいかどうか聞いています。
+      note: 「ぴかぴか」＝新しくて、光っている様子。
+      en: Oh, good morning. Is that bike new? It's all shiny.
+    next: reply_new
+
+  # Both fine.
+  reply_new:
+    type: choice
+    text: 佐藤さんは、ほうきを持って、駐輪場の前を掃除していた。
+    source: authored
+    hints:
+      ja: 佐藤さんに、新しい自転車のことを話しましょう。どちらでもいいです。
+      note: 「ほうき」＝ごみをはく道具。「掃除する」＝きれいにする。
+      en: 佐藤さん is sweeping in front of the bike parking with a broom.
+    options:
+      - text: おはようございます。はい、昨日、駅前の自転車屋で買ったんです。
+        en: Good morning. Yes, I bought it yesterday at the bike shop by the station.
+        next: sato_sticker
+      - text: おはようございます。これから、買い物に使おうと思って。
+        en: Good morning. I'm planning to use it for shopping from now on.
+        next: sato_sticker
+
+  sato_sticker:
+    type: line
+    speaker: sato
+    text: いいわねえ。防犯登録のシールも、ちゃんと貼ってあるし。
+    source: authored
+    hints:
+      ja: 佐藤さんは、自転車がいいと言っています。盗まれた時のための登録のシールも、ついています。
+      note: 「防犯登録」＝自転車が盗まれた時のために、持ち主を登録すること。「貼ってある」＝だれかが貼って、そのままになっている。
+      en: How nice. And the security-registration sticker's on it properly, too.
+    teach: { words: [貼る] }
+    next: sato_news
+
+  sato_news:
+    type: line
+    speaker: sato
+    text: 今朝のニュースで言ってたけど、今、春の交通安全運動をやってるんですって。交差点に、お巡りさんが立ってるそうよ。
+    source: authored
+    hints:
+      ja: ニュースによると、今、事故を減らすための運動をしています。道が交わる所に、警察の人がいます。
+      note: 「交差点」＝道と道が交わる所。「お巡りさん」＝警察の人を、親しみをこめて言う言葉。
+      en: They said on the news this morning that the spring road-safety campaign is on. Apparently there are police officers standing at the crossings.
+    teach: { words: [交差点, お巡りさん] }
+    next: side_q
+
+  # Typed: 左（側）, with or without 走る／通行. 右 is in no list.
+  side_q:
+    type: input
+    speaker: sato
+    text: 自転車にも、ルールがいろいろあるのよ。まず、自転車は、道のどっち側を走るか、知ってます？
+    source: authored
+    hints:
+      ja: 自転車は、日本では車と同じ側を走ります。「左側です」と答えましょう。
+      note: 「どっち側」＝どちらの方。「左側を走る」＝道の左の方を進む。
+      en: Bikes have plenty of rules too, you know. First, do you know which side of the road a bike goes on?
+    accept:
+      - prefix: ['', はい、, 道の, はい、道の, 車と同じで、, 車と同じ, はい、車と同じで、]
+        core: [左側, 左側です, 左, 左です, 左側を走ります, 左を走ります, 左側を走る, 左側通行, 左側通行です, 左側ですよね, 左ですよね, 左側を走るんですよね, 左側だと思います, 左だと思います]
+    next: sato_left
+
+  sato_left:
+    type: line
+    speaker: sato
+    text: そう、左側。車と同じね。それから、二人乗りも、傘を差して乗るのも、だめ。
+    source: authored
+    hints:
+      ja: そうです、左です。そして、二人で一台に乗ることも、傘を持って乗ることも、してはいけません。
+      note: 「二人乗り」＝一台の自転車に、二人で乗ること。「傘を差す」＝傘を開いて、頭の上に持つ。
+      en: That's right, the left. Same as cars. And no riding two to a bike, and no riding with an umbrella up.
+    teach: { words: [左側, 二人乗り, 差す] }
+    next: sato_nagara
+
+  sato_nagara:
+    type: line
+    speaker: sato
+    text: スマホを見ながら乗るのも、イヤホンで音楽を聞きながら乗るのも、禁止。危ないと知りながら、やる人が多いのよね。
+    source: authored
+    hints:
+      ja: スマホを見て乗ること、音楽を聞いて乗ることも、してはいけません。危ないとわかっているのに、する人がたくさんいます。
+      note: 「見ながら乗る」の「ながら」は、二つを同時にすること。「知りながら」の「ながら」は「知っているのに」（〜のに・〜けれども）。「禁止」＝してはいけないと決めること。
+      en: Riding while looking at your phone, or with earphones in listening to music, is banned too. Lots of people do it even though they know it's dangerous.
+    teach: { words: [禁止], grammar: [g-nagara-gyakusetsu] }
+    next: think_earphones
+
+  think_earphones:
+    type: line
+    text: どきっとした。駅まで歩く時は、いつもイヤホンをしている。自転車の時は、必ず外そう。
+    source: authored
+    hints:
+      ja: 自分のことを言われたようで、びっくりしました。自転車に乗る時は、イヤホンを取ります。
+      note: 「どきっとする」＝急に、びっくりしたり心配になったりする。「外す」＝つけていたものを取る。
+      en: That gave me a start. I always have earphones in when I walk to the station. On the bike, I'll be sure to take them out.
+    next: light_q
+
+  # Typed: ライト (をつける). Accepts the light in any polite or plain form; 電気 is a branch-free extra.
+  light_q:
+    type: input
+    speaker: sato
+    text: それから、暗くなったら、何をつけて走るか、わかる？
+    source: authored
+    hints:
+      ja: 夜、自転車の前を明るくするものは何ですか。「ライトをつけます」と答えましょう。
+      note: 「暗くなったら」＝夜になったら。「つける」＝電気などを、光るようにする。
+      en: And when it gets dark, what do you need to have on when you ride?
+    accept:
+      - prefix: ['', はい、, 夜は、]
+        core: [ライト, ライトです, ライトをつけます, ライトをつける, ライトつけます, ライトつける, ライトつけて走ります, ライトをつけて走ります, ライトをつけて走る, ライトをつけないと, ライトをつけなければいけません, ライトですよね, ライトをつけるんですよね, 前のライト, 前のライトです, 前のライトをつけます, ライトをつけないといけません, ライトをつけなければなりません, 電気, 電気です, 電気をつけます, 電気をつける]
+    next: sato_helmet
+
+  sato_helmet:
+    type: line
+    speaker: sato
+    text: そう、ライト。あと、ヘルメットもね。今は、みんな、かぶるように努力しなさい、ってことになってるのよ。
+    source: authored
+    hints:
+      ja: 夜はライトをつけます。それから、頭を守る帽子も、かぶったほうがいいです。今は、かぶるように頑張る決まりがあります。
+      note: 「ヘルメット」＝頭を守る、かたい帽子。「努力する」＝できるように頑張る。「〜ことになっている」＝そう決まっている。
+      en: Yes, a light. And a helmet too. These days everyone's supposed to make an effort to wear one.
+    teach: { words: [ヘルメット] }
+    next: sato_sidewalk
+
+  sato_sidewalk:
+    type: line
+    speaker: sato
+    text: それにね、歩道を走っていい所でも、歩く人が優先なの。
+    source: authored
+    hints:
+      ja: 自転車が歩道を走ってもいい場所でも、歩いている人のほうが先です。
+      note: 「歩道」＝道の、人が歩くための所。「優先」＝ほかより先にすること。
+      en: And even where you're allowed to ride on the pavement, people on foot come first.
+    teach: { words: [歩道, 優先] }
+    next: sidewalk
+
+  # Option 3 is the etiquette slip (its en is literal) → bell_slip → sidewalk_again (the other two).
+  sidewalk:
+    type: choice
+    text: 駅前の歩道は、朝、人でいっぱいだ。人が多い時は、どうしよう。
+    source: authored
+    hints:
+      ja: 人がたくさん歩いている歩道で、自転車をどうしますか。佐藤さんに答えましょう。
+      note: 「いっぱい」＝たくさんで、空いている所がない。
+      en: The pavement by the station is packed with people in the morning. What should I do when it's crowded?
+    options:
+      - text: 人が多い時は、降りて押して歩きます。
+        en: When it's crowded, I'll get off and push it.
+        next: sato_good
+      - text: ゆっくり走って、歩く人の後ろで待ちます。
+        en: I'll ride slowly and wait behind the people walking.
+        next: sato_good
+      - text: ベルを鳴らして、よけてもらえばいいですよね。
+        en: I can just ring the bell and have them move aside, right?
+        next: bell_slip
+        etiquette:
+          ja: 歩道では、歩く人が先です。歩く人にどいてもらうためにベルを鳴らすのは、マナーが悪いと思われることが多く、ベルの使い方としても正しくありません。ゆっくり走る、待つ、降りて押す、などが自然です。
+          en: On the pavement, people on foot come first. Ringing your bell to make walkers move is widely seen as bad manners, and it isn't what the bell is for. Slowing down, waiting, or getting off and pushing is the usual way.
+
+  bell_slip:
+    type: line
+    speaker: sato
+    text: あら、それはだめよ。ベルは、危ない時に鳴らすもの。歩く人に「どいて」って鳴らすのは、よくないのよ。
+    source: authored
+    hints:
+      ja: 佐藤さんは、ベルは危ない時だけ使う、と教えてくれました。人をどかすために使ってはいけません。
+      note: 「ベル」＝自転車の、音が出る小さな道具。「どく」＝じゃまにならない所へ動く。
+      en: Oh no, you mustn't. The bell is for when there's danger. Ringing it to tell people to get out of the way isn't nice.
+    teach: { words: [ベル] }
+    next: sidewalk_again
+
+  sidewalk_again:
+    type: choice
+    text: そうか。ベルは、そういう時に使うものじゃないんだ。
+    source: authored
+    hints:
+      ja: ベルの使い方がわかりました。人が多い時の、ほかのやり方を答えましょう。
+      note: 「〜ものじゃない」＝ふつう、そうするものではない。
+      en: I see. That's not what the bell is for.
+    options:
+      - text: すみません。じゃあ、人が多い時は、降りて押して歩きます。
+        en: Sorry. Then when it's crowded, I'll get off and push it.
+        next: sato_good
+      - text: すみません。じゃあ、ゆっくり走って、歩く人の後ろで待ちます。
+        en: Sorry. Then I'll ride slowly and wait behind the people walking.
+        next: sato_good
+
+  sato_good:
+    type: line
+    speaker: sato
+    text: そうそう。急いでいる時ほど、気をつけてね。
+    source: authored
+    hints:
+      ja: それがいいです。急いでいる時は、特に注意してください。
+      note: 「〜時ほど」＝そういう時は、もっと。「気をつける」＝注意する。
+      en: That's it. The more of a hurry you're in, the more careful you need to be.
+    next: sato_sign
+
+  sato_sign:
+    type: line
+    speaker: sato
+    text: あ、それとね、その自転車、ちょっと通路にはみ出してるわよ。ほら、あそこの張り紙。
+    source: authored
+    hints:
+      ja: 佐藤さんが、自転車が人の通る所に少し出ている、と言いました。壁の紙を指さしています。
+      note: 「通路」＝人が通るための道。「はみ出す」＝決まった所から、外に出る。「張り紙」＝壁などに貼った紙。
+      en: Oh, and another thing. Your bike's sticking out into the walkway a bit. Look, the notice over there.
+    teach: { words: [通路, 張り紙] }
+    next: sign
+
+  sign:
+    type: line
+    style: document
+    text: 「お願い　通路に自転車を止めないでください。救急の時に、担架が通れません。　管理会社」
+    source: authored
+    hints:
+      ja: 人が通る所に、自転車を置かないでほしい、というお願いです。急な病気やけがの時に、人を運ぶ道具が通れなくなります。
+      note: 「〜ないでください」＝しないように、ていねいに頼む言い方。「担架」＝けがをした人などを、寝かせて運ぶ道具。
+      en: "Notice: Please do not park bicycles in the walkway. In an emergency, a stretcher cannot get through. — The management company"
+    teach: { words: [止める], grammar: [g-naide-kudasai] }
+    next: move
+
+  move:
+    type: line
+    text: あわてて、自転車を枠の中に入れ直した。
+    source: authored
+    hints:
+      ja: 急いで、自転車を決まった場所の中に、もう一度置きました。
+      note: 「あわてて」＝急いで、落ち着かない様子で。「枠」＝線などで囲んだ所。「入れ直す」＝もう一度入れる。
+      en: I hurriedly put the bike back inside the lines.
+    next: sato_roof
+
+  sato_roof:
+    type: line
+    speaker: sato
+    text: 残念ながら、うちの駐輪場は屋根がないのよね。雨の次の朝は、サドルがぬれてるから、ふいてから乗ってね。
+    source: authored
+    hints:
+      ja: 悪いことに、このアパートの自転車置き場には、上をおおう物がありません。雨の次の日は、座る所をふいてください。
+      note: 「残念ながら」＝残念だけれど（〜ながら＝〜けれども）。「屋根」＝建物の上をおおう物。「サドル」＝自転車の、座る所。
+      en: Unfortunately our bike parking has no roof. The morning after rain the saddle will be wet, so wipe it before you ride.
+    teach: { words: [屋根, サドル], grammar: [g-nagara-gyakusetsu] }
+    next: sato_time
+
+  sato_time:
+    type: line
+    speaker: sato
+    text: あら、もうこんな時間。八時十分の電車でしょう？ 行ってらっしゃい。
+    source: authored
+    hints:
+      ja: 時間がもう遅いです。いつもの電車に乗るので、佐藤さんは「いってらっしゃい」と言いました。
+      note: 「こんな時間」＝思ったより、遅い時間。「行ってらっしゃい」＝出かける人に言うあいさつ。
+      en: Oh, look at the time. You're on the eight-ten train, aren't you? Off you go.
+    next: close
+
+  close:
+    type: line
+    text: 「行ってきます」と、駅まで歩いた。帰ったら、あの自転車で、スーパーまで行ってみよう。ライトもベルも、ちゃんと確かめて。我ながら、いい買い物をしたと思う。
+    source: authored
+    hints:
+      ja: 駅まで歩きました。帰ってきたら、新しい自転車でスーパーへ行くつもりです。いい物を買った、と自分で思います。
+      note: 「我ながら」＝自分のことだけれど（自分で言うのも変だが）。「〜ながら」＝〜けれども。「確かめる」＝本当にそうか、見て調べる。
+      en: '"I''m off," I say, and walk to the station. When I get back, I''ll try riding it to the supermarket, after checking the light and the bell. If I say so myself, it was a good buy.'
+    teach: { words: [我ながら], grammar: [g-nagara-gyakusetsu] }
+    next: done
+
+  done:
+    type: end

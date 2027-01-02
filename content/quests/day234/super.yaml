@@ -1,0 +1,359 @@
+# Day 234, 夕方 六時半 at 駅前のスーパー (Wednesday 21 July 2027, 土用の丑の日; slot super; all profiles; story ruling 4;
+#   C T). News 234: today is 土用の丑の日; queues at うなぎ shops; prices high. This morning was the 古紙 day (七時〜
+#   八時半, controller ruling): she put out her newspapers before work. 中村さん's words at lunch (day234-office-rules)
+#   send her to the supermarket on the way home. By the entrance, a special うなぎ counter (new canon): 【本日　土用の
+#   丑の日】国産 うなぎの蒲焼 一尾 三千二百八十円／台湾産 一尾 千九百八十円／きざみうなぎ 一パック 八百八十円（数に
+#   限りがございます）, and a long queue. A woman in the queue: about ten minutes more, by the look of it. Asking the
+#   店員 to put one aside while she shops is the slip (on a queue day, no 取り置き). Her turn after about fifteen
+#   minutes: the 国産 tray is empty; a second 店員 checks the box at the back: 「あ、ありました！」 — the last 国産 one.
+#   Typed: which she takes (国産 → next; 台湾産 → a short reply about 林さん's 台湾; きざみ → a short reply; not
+#   tracked). At home: the タレ and 山椒 sachets were taped under the pack (ありました). Heated in a frying pan with a
+#   little 酒. Dinner choice (うな丼 | as it is; both fine).
+# Canon before today: 184/221 (駅前のスーパー; staff 接客敬語), 212 (the konbini queue slip: a different slip here),
+#   219 (the first 古紙 day at the new 集積所), day234-office-rules (中村さん: the うなぎ go early; 林さん: 台湾 eel).
+# Flow: open → n_koshi → poster (document) → n_queue → woman_line (そうです: target) → tenin_call → c_wait (choice;
+#   etiquette: asking for one to be put aside → tenin_slip → c_wait_again) → n_turn → tenin_empty → tenin_found
+#   (ありました: target) → n_look (そうだ: target) → q_which (typed; branches: 台湾産 → tenin_taiwan, きざみ →
+#   tenin_kizami) → tenin_kokusan → n_price → n_home (ありました: target) → n_pan (そう: target) → c_eat (both fine) →
+#   close → done.
+# Grammar (bring-back targets, every profile, no variants):
+#   g-arimashita-hakken: tenin_found (店員, looking in the box: あ、ありました！ 国産が、一尾だけありました), n_home
+#     (パックの裏に、タレと山椒の小さな袋がありました). New vs day27 (a spare key) and day192 (a lost key): the last
+#     pack on a sale day, and sachets under a pack.
+#   g-sou-desu-yousou: woman_line (この列だと、あと十分はかかりそうですね), n_look (タレがつやつやして、とてもおいしそう
+#     だ), n_pan (部屋じゅうに、おいしそうなにおいが広がった). New vs day40 (snow delays; a junior's first job).
+# Speech: 店員 接客敬語; the woman in the queue polite; the player polite (no first person but 私), so no variants.
+# Etiquette point (hedged): on a busy sale day with a queue, asking staff to keep one aside for you while you shop is
+#   usually not done; the people waiting in line come first.
+# Typed: q_which (国産 → next; 台湾産 → tenin_taiwan; きざみ → tenin_kizami; all fine, not tracked).
+# Reads: none. Flags set: none.
+id: day234-super
+title: 夕方・土用の丑の日
+review: ai-checked
+start: open
+readings:
+  六時半: ろくじはん
+  お年寄り: おとしより
+  取り置き: { reading: とりおき, base: 取り置き }   # お取り置き: the noun (kuromoji tags 取り置き as the verb stem)
+  古紙: こし
+  土用の丑の日: どようのうしのひ
+  蒲焼: かばやき
+  国産: こくさん
+  台湾産: たいわんさん
+  台湾: たいわん
+  一尾: いちび
+  三千二百八十円: さんぜんにひゃくはちじゅうえん
+  千九百八十円: せんきゅうひゃくはちじゅうえん
+  八百八十円: はっぴゃくはちじゅうえん
+  きざみうなぎ: きざみうなぎ
+  最後尾: さいこうび
+  十分: { reading: じゅっぷん, pos: noun }
+  十五分: じゅうごふん
+  山椒: さんしょう
+  林さん: りんさん
+  七時: しちじ
+  今朝: けさ
+  一パック: ひとぱっく
+  年に一度: ねんにいちど
+senses:
+  古紙: 1659930
+  お年寄り: 2859199
+  蒲焼: 1209050
+  国産: 1286590
+  きざみうなぎ: { gloss: "chopped grilled eel (for rice)" }
+  最後尾: 2134380
+  取り置き: { gloss: "keeping (goods) aside for a customer" }   # JMdict 2475930 "reserving; storing" is too general
+  山椒: 1303250
+  タレ: { id: 1370860, sense: 1 }      # "sauce" (not a TV personality)
+  つやつや: 1598100
+  奥: { id: 1179320, sense: 1 }
+  わずか: { id: 1240750, sense: 1 }
+  身: { id: 1365520, sense: 4 }        # 身が厚い: "meat (of a fish)"
+  寄る: { id: 1219680, sense: 3 }      # スーパーに寄った: "to stop by"
+nodes:
+  open:
+    type: line
+    text: 夕方の六時半。会社の帰りに、駅前のスーパーに寄った。昼に中村さんが言っていた、うなぎのことが気になったのだ。
+    source: authored
+    hints:
+      ja: 仕事のあと、スーパーに行きました。お昼に中村さんから聞いた、うなぎの話を思い出したからです。
+      note: 「気になる」＝心の中で、ずっと考えてしまう。「寄る」＝帰る途中で、ほかの所に入る。
+      en: Half past six in the evening. On the way home from work I drop into the supermarket by the station. I couldn't stop thinking about what Nakamura-san said about the eel at lunch.
+    teach: { words: [寄る] }
+    next: n_koshi
+
+  n_koshi:
+    type: line
+    text: 今朝は古紙の日だったから、七時に新聞を出してから家を出た。朝から、もう暑かった。
+    source: authored
+    hints:
+      ja: 今朝は、古い紙を出す日でした。新聞を出してから、会社に行きました。朝から暑い日でした。
+      note: 「古紙」＝新聞や段ボールなど、古い紙。決まった日に出す。
+      en: This morning was waste-paper day, so I put out my newspapers at seven before leaving. It was already hot from the morning.
+    teach: { words: [古紙, 新聞] }
+    next: poster
+
+  poster:
+    type: line
+    style: document
+    text: 【本日　土用の丑の日】うなぎの蒲焼　国産　一尾　三千二百八十円／台湾産　一尾　千九百八十円／きざみうなぎ　一パック　八百八十円　※数に限りがございます
+    source: authored
+    hints:
+      ja: 今日は、うなぎを食べる日です。日本のうなぎと、台湾のうなぎと、小さく切ったうなぎがあります。数が少ないです。
+      note: 「蒲焼」＝うなぎなどを開いて、タレをつけて焼いたもの。「国産」＝日本で作られた。「〜尾」＝魚を数える言葉。「数に限りがある」＝たくさんはない。
+      en: "[Today: Day of the Ox] Grilled eel (kabayaki): Japanese, ¥3,280 each / Taiwanese, ¥1,980 each / Chopped eel, ¥880 a pack. *Limited stock"
+    teach: { words: [蒲焼, 国産, きざみうなぎ] }
+    next: n_queue
+
+  n_queue:
+    type: line
+    text: 入り口の横に、うなぎだけの台が出ている。その前には、もう長い列ができていた。仕事帰りの人や、お年寄りが、静かに並んでいる。
+    source: authored
+    hints:
+      ja: 入り口の近くに、うなぎを売る所があります。人が、たくさん並んで待っています。
+      note: 「列ができる」＝人が並んで、長い線のようになる。「お年寄り」＝年をとった人。
+      en: Beside the entrance there's a stand just for eel. A long queue has already formed in front of it. People on their way home from work and older people are waiting quietly in line.
+    teach: { words: [列, 並ぶ, お年寄り] }
+    next: woman_line
+
+  woman_line:
+    type: line
+    speaker: 女の人
+    text: すごい列でしょう？ 私も、さっき並んだばかりなの。この列だと、あと十分はかかりそうですね。
+    source: authored
+    hints:
+      ja: 前に並んでいる女の人が話しかけました。列を見て、十分ぐらい待つだろう、と思っています。
+      note: 「かかりそう」＝見て、かかると思う。「〜たばかり」＝少し前に〜した。
+      en: Quite a queue, isn't it? I only just joined it myself. With a line like this, it looks like another ten minutes at least.
+    teach: { words: [かかる], grammar: [g-sou-desu-yousou] }
+    next: tenin_call
+
+  tenin_call:
+    type: line
+    speaker: 店員
+    text: 国産の蒲焼は、残りわずかでございます！ 最後尾は、こちらです。順番にご案内いたします！
+    source: authored
+    hints:
+      ja: 店の人が、日本のうなぎは、もう少ししかないと言っています。列のいちばん後ろは、ここです。
+      note: 「残りわずか」＝あと少ししかない。「最後尾」＝列のいちばん後ろ。「順番」＝決まった順。
+      en: Only a few Japanese kabayaki left! The end of the queue is here. We'll serve you in turn!
+    teach: { words: [わずか, 最後尾, 順番] }
+    next: c_wait
+
+  # Options 1 and 2 fine; option 3 (asking for one to be put aside) is the slip → tenin_slip → c_wait_again.
+  c_wait:
+    type: choice
+    text: 列の後ろに立って、どうしよう。
+    source: authored
+    hints:
+      ja: 列は長いです。待つか、ほかの方法を考えるか、決めましょう。
+      note: 「後ろ」＝うしろ。前の反対。
+      en: Standing at the back of the queue, what shall I do?
+    options:
+      - { text: （そのまま列に並んで、順番を待つ）, en: (Stay in the queue and wait my turn), next: n_turn }
+      - { text: 年に一度ですから、待ちます。, en: "It's once a year, so I'll wait.", next: n_turn }
+      - text: すみません、一つ取っておいてもらえますか。ほかの買い物をしてから、来ます。
+        en: "Excuse me, could you keep one aside for me? I'll come back after the rest of my shopping."
+        next: tenin_slip
+        etiquette:
+          ja: 列ができている日に、自分の分だけ取っておいてもらうのは、ふつうはしません。並んで待っている人が先です。買いたい時は、列に並びましょう。
+          en: On a day with a queue, asking staff to keep one aside just for you usually isn't done. The people waiting in line come first. If you want one, join the queue.
+
+  tenin_slip:
+    type: line
+    speaker: 店員
+    text: 申し訳ございません。本日は、お取り置きはご遠慮いただいておりまして……。並んでいらっしゃる方から、順番にお渡ししております。
+    source: authored
+    hints:
+      ja: 今日は、とっておくことはできません。並んでいる人から、順番に売っています。
+      note: 「お取り置き」＝お客さんのために、商品をとっておくこと。「ご遠慮いただく」＝しないでくださいと、ていねいに言う言い方。
+      en: I'm very sorry. Today we're not keeping any aside... We're serving the people in the queue in turn.
+    teach: { words: [取り置き] }
+    next: c_wait_again
+
+  c_wait_again:
+    type: choice
+    text: 前の女の人が、小さく笑った。少し、恥ずかしい。
+    source: authored
+    hints:
+      ja: 恥ずかしいです。店の人に謝って、列に並びましょう。
+      note: 「恥ずかしい」＝人に見られて、顔が赤くなるような気持ち。
+      en: The woman in front gives a small smile. I'm a little embarrassed.
+    options:
+      - { text: そうですよね、失礼しました。並んで待ちます。, en: "Of course, I'm sorry. I'll wait in line.", next: n_turn }
+      - { text: すみません。じゃあ、私も順番を待ちます。, en: "Sorry. Then I'll wait my turn too.", next: n_turn }
+
+  n_turn:
+    type: line
+    text: 十五分ぐらいして、やっと順番が来た。ところが、ケースの中の国産の場所は、もう空っぽだ。
+    source: authored
+    hints:
+      ja: やっと自分の番になりました。でも、日本のうなぎの場所には、何もありません。
+      note: 「ところが」＝思っていたことと、ちがうことが起きた時の言葉。「空っぽ」＝中に何もない。
+      en: After about fifteen minutes my turn finally comes. But the space for the Japanese eel in the case is already empty.
+    teach: { words: [ところが, 空っぽ] }
+    next: tenin_empty
+
+  tenin_empty:
+    type: line
+    speaker: 店員
+    text: お待たせいたしました。国産は、ちょうど今……あ、少々お待ちください。奥の箱を、見てまいります。
+    source: authored
+    hints:
+      ja: 店の人は、日本のうなぎがもうないと言いかけて、後ろの箱を見に行きます。
+      note: 「奥」＝中の、ずっと後ろのほう。「見てまいります」＝見てきます（謙譲語）。
+      en: Thank you for waiting. The Japanese ones have just... oh, one moment, please. I'll check the box at the back.
+    teach: { words: [奥, 箱] }
+    next: tenin_found
+
+  tenin_found:
+    type: line
+    speaker: 店員
+    text: あ、ありました！ 国産が、一尾だけありました。こちらが、本日最後の一尾です。
+    source: authored
+    hints:
+      ja: 店の人が、箱の中に日本のうなぎを一つ見つけました。今日の、最後の一つです。
+      note: 「ありました」＝さがしていた物を見つけた時の「た」。「最後の一尾」＝最後の一つ（魚の数え方）。
+      en: Oh, here's one! There was just one Japanese one left. This is the very last one today.
+    teach: { words: [最後], grammar: [g-arimashita-hakken] }
+    next: n_look
+
+  n_look:
+    type: line
+    text: 店員さんが、パックを両手で持って見せてくれた。タレがつやつやしていて、とてもおいしそうだ。隣には、台湾産ときざみうなぎも、まだ少しある。
+    source: authored
+    hints:
+      ja: うなぎは、光っていて、おいしいだろうと思います。台湾のうなぎと、小さく切ったうなぎも、少しあります。
+      note: 「おいしそう」＝見て、おいしいだろうと思う。「つやつや」＝表面が光って、きれいな様子。
+      en: The assistant holds up the pack in both hands for me to see. The sauce is glossy, and it looks delicious. Next to it there are still a few Taiwanese ones and some chopped eel.
+    teach: { words: [つやつや, タレ], grammar: [g-sou-desu-yousou] }
+    next: q_which
+
+  # 国産 → next; 台湾産 → tenin_taiwan; きざみ → tenin_kizami. All fine (not tracked). 両方 and amounts are not offered.
+  q_which:
+    type: input
+    speaker: 店員
+    text: 国産の最後の一尾と、台湾産と、きざみがございますが、どちらになさいますか。
+    source: authored
+    hints:
+      ja: どのうなぎを買うか、言いましょう。「国産をください」のように答えます。
+      note: 「国産」＝日本で作られた。「台湾産」＝台湾で作られた。「〜になさいますか」＝〜にしますか（尊敬語）。
+      en: There's the last Japanese one, the Taiwanese, and the chopped eel. Which would you like?
+    accept:
+      - prefix: ['', じゃあ、, それじゃあ、, せっかくなので、, では、]
+        core: [国産, 国産で, 国産でお願いします, 国産をください, 国産をお願いします, 国産にします, 国産をいただきます, 国産のをください, 国産のをお願いします, 国産のうなぎをください, 国産の蒲焼をください, 国産の蒲焼をお願いします, 国産を一尾ください, 国産を一つください, 最後の一尾をください, 最後の一尾をお願いします, 最後の一尾で, 最後の一尾にします, それをください, それをお願いします, それにします, それで, それでお願いします, それください, 日本のをください, 日本のうなぎをください, 国産でいいです, 国産がいいです, 国産にしようかな, 国産にしよう, 国産のかば焼きをください, 国産の蒲焼きをください, 最後の1尾をください, 最後のをください, 最後の一つをください]
+    next: tenin_kokusan
+    branches:
+      - accept:
+          - prefix: ['', じゃあ、, それじゃあ、, では、]
+            core: [台湾産, 台湾産で, 台湾産でお願いします, 台湾産をください, 台湾産をお願いします, 台湾産にします, 台湾産をいただきます, 台湾産のをください, 台湾のをください, 台湾のをお願いします, 台湾のうなぎをください, 台湾産の蒲焼をください, 台湾産を一尾ください, 台湾産を一つください, 安いほうをください, 安いほうで, 安いほうにします, 台湾産のをお願いします, 台湾産でいいです, 台湾産がいいです, 台湾産にしようかな, 台湾産にしよう, 台湾産のかば焼きをください]
+        next: tenin_taiwan
+      - accept:
+          - prefix: ['', じゃあ、, それじゃあ、, では、]
+            core: [きざみ, きざみで, きざみをください, きざみをお願いします, きざみにします, きざみうなぎをください, きざみうなぎをお願いします, きざみうなぎにします, きざみを一つください, きざみを一パックください, 刻みうなぎをください, 刻みうなぎをお願いします, 刻みうなぎにします, きざみでいいです, きざみがいいです, きざみにしようかな, きざみにしよう]
+        next: tenin_kizami
+
+  tenin_kokusan:
+    type: line
+    speaker: 店員
+    text: ありがとうございます。国産の蒲焼、一尾で、三千二百八十円でございます。最後の一尾、よかったですね。
+    source: authored
+    hints:
+      ja: 日本のうなぎは、三千二百八十円です。最後の一つが買えて、よかったです。
+      note: 「〜でございます」＝「です」のとてもていねいな言い方。
+      en: Thank you very much. One Japanese kabayaki, that's ¥3,280. Lucky you got the last one.
+    next: n_price
+
+  tenin_taiwan:
+    type: line
+    speaker: 店員
+    text: 台湾産ですね、ありがとうございます。千九百八十円でございます。台湾産も身が厚くて、おいしいですよ。
+    source: authored
+    hints:
+      ja: 台湾のうなぎは、千九百八十円です。台湾のうなぎも、おいしいそうです。
+      note: 「身」＝ここでは、魚の、食べるところ。「厚い」＝うすいの反対。
+      en: The Taiwanese one, thank you. That's ¥1,980. The Taiwanese ones are nice and thick, and they're delicious too.
+    teach: { words: [身, 厚い] }
+    next: n_lin
+
+  n_lin:
+    type: line
+    text: 林さんの町の近くにも、うなぎの池があると言っていた。このうなぎも、林さんの町の近くから来たのかもしれない。
+    source: authored
+    hints:
+      ja: 林さんの話を思い出しました。このうなぎは、林さんの町の近くから来たかもしれません。
+      note: 「〜かもしれない」＝そうか、わからないけれど、その可能性がある。
+      en: Lin-san said there were eel ponds near her town. Maybe this eel came from somewhere near there.
+    next: n_price
+
+  tenin_kizami:
+    type: line
+    speaker: 店員
+    text: きざみですね、ありがとうございます。八百八十円でございます。温かいご飯にのせるだけで、うな丼になりますよ。
+    source: authored
+    hints:
+      ja: 小さく切ったうなぎは、八百八十円です。ご飯の上にのせれば、うなぎのどんぶりになります。
+      note: 「のせる」＝上に置く。「うな丼」＝うなぎをのせた、どんぶりのご飯。
+      en: The chopped eel, thank you. That's ¥880. Just put it on hot rice and you've got unadon.
+    teach: { words: [のせる, うな丼] }
+    next: n_price
+
+  n_price:
+    type: line
+    text: レシートを見て、少し驚いた。うなぎは、やっぱり高い。でも、年に一度の土用の丑の日だ。今日くらいは、いいことにしよう。
+    source: authored
+    hints:
+      ja: うなぎは高いです。でも、一年に一回の日なので、今日はいいと思いました。
+      note: 「やっぱり」＝思っていた通り。「年に一度」＝一年に一回。「〜ことにする」＝そう決める。
+      en: I'm a little startled when I look at the receipt. Eel really is expensive. But it's the Day of the Ox, once a year. Just for today, I'll let it go.
+    teach: { words: [やっぱり, 驚く] }
+    next: n_home
+
+  n_home:
+    type: line
+    text: 家に帰って、袋からパックを出した。……あれ？ パックの裏に、タレと山椒の小さな袋があった。テープで留めてある。
+    source: authored
+    hints:
+      ja: うちでパックを出すと、裏に、タレと山椒の小さい袋を見つけました。
+      note: 「あった」＝見つけた時の「た」。「裏」＝表の反対。「山椒」＝うなぎにかける、ぴりっとした粉。
+      en: Home, I take the pack out of the bag. ...Oh? There are little sachets of sauce and sanshō on the back of the pack, taped on.
+    teach: { words: [裏, 山椒], grammar: [g-arimashita-hakken] }
+    next: n_pan
+
+  n_pan:
+    type: line
+    text: フライパンに、お酒を少し入れて、ふたをして温めた。すぐに、部屋じゅうに、おいしそうなにおいが広がった。
+    source: authored
+    hints:
+      ja: フライパンで、うなぎを温めました。部屋の中が、おいしそうなにおいになりました。
+      note: 「おいしそうなにおい」＝おいしいだろうと思うにおい。「ふた」＝なべなどの上に、かぶせる物。「広がる」＝大きくなって、全体に行く。
+      en: I put a splash of sake in the frying pan, covered it and warmed it through. Soon a delicious smell spread through the whole room.
+    teach: { words: [ふた, 広がる, におい], grammar: [g-sou-desu-yousou] }
+    next: c_eat
+
+  # Both fine (not tracked).
+  c_eat:
+    type: choice
+    text: ご飯は、ちょうど炊けている。どうやって食べよう。
+    source: authored
+    hints:
+      ja: ご飯ができています。どちらを選んでもいいです。
+      note: 「炊ける」＝ご飯ができあがる。
+      en: The rice has just finished cooking. How shall I eat it?
+    options:
+      - { text: ご飯にのせて、うな丼にしよう。, en: "On rice, as unadon.", next: close }
+      - { text: まずは、そのまま一口食べてみよう。, en: "First, a bite just as it is.", next: close }
+
+  close:
+    type: line
+    text: タレをかけて、山椒を少しふった。一口食べると、甘いタレと、ぴりっとした山椒の味がした。……これで、夏を乗り切れそうだ。
+    source: authored
+    hints:
+      ja: うなぎを食べました。甘くて、少しからい味です。これで、暑い夏も大丈夫だと思います。
+      note: 「ぴりっとする」＝舌に、少しからさを感じる。「乗り切る」＝大変な時を、最後までがんばって過ごす。
+      en: I pour on the sauce and sprinkle a little sanshō. One bite, and there's the sweet sauce and the tingle of sanshō. ...With this, I think I can get through the summer.
+    teach: { words: [味] }
+    next: done
+
+  done:
+    type: end

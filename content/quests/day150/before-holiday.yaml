@@ -1,0 +1,386 @@
+# Day 150, 夕方 at the office (Wednesday 28 April 2027; all profiles; C). Story ruling 4: the evening before 昭和の日
+#   (Thu 29 Apr, a holiday; news 150). Friday is a working day, then Golden Week (Sat 1 – Wed 5 May). She tidies her
+#   desk; 部長 leaves early and asks whoever leaves last to check that the PCs are off and the windows shut (she stays
+#   for 鈴木さん's Wednesday study group, so it is her); she sets up the out-of-office reply (不在のお知らせ, 五月一日から
+#   五日まで) and 藤井さん asks what to write; the slip: giving the client a private reason (実家に帰るので). 藤井さん on
+#   仙台's food (牛タン, ずんだ餅); 高橋さん sticks up for 大阪. Her sticky note for Friday. After the study group (六時〜
+#   七時) she goes round the empty office: 鈴木さん's monitor left on again, the 給湯室 window open.
+# Canon before today: day 143 (study group Mon/Wed 六時〜七時, the small 会議室 on the third floor; 一日に十問), day 141
+#   (the demo on Thu 20 May; 担当 the player and 藤井さん), day 145 (藤井さん in 仙台 1–4 May; 高橋さん in 大阪), day 145
+#   ramen (高橋さん: 牛タン? about 仙台), day 137 (the player home 1–3 May).
+# Flow: open → fujii_check (よね) → reply_holiday (choice, both fine) → nakamura_fri (よね) → desk (まま) → bucho_call →
+#   bucho_mama (まま) → suzuki_guilty (まま) → last (choice, both fine) → bucho_thanks → mail_intro → fujii_ask → mail
+#   (choice; etiquette: a private reason → mail_slip → mail_again) → fujii_note → nakamura_sendai → fujii_sendai
+#   (はもちろん) → takahashi_osaka (はもちろん) → fujii_laugh (よね) → friday (はもちろん) → study → suzuki_study (よね) →
+#   round_pc (まま) → round_window (まま) → close → done.
+# Grammar (bring-back targets, all on all-profile lines on every path, none in a variant):
+#   g-mama: desk (書類を出したままにしない), bucho_mama (パソコンをつけたまま帰る; 窓を開けたまま), suzuki_guilty (モニター
+#     をつけたまま帰った), round_pc (ついたままだ), round_window (開いたままになっていた).
+#   g-yo-ne: fujii_check (明日は、休みですよね), nakamura_fri (不思議な感じよね), fujii_laugh (負けていませんよね),
+#     suzuki_study (一日十問ですよね).
+#   g-wa-mochiron: fujii_sendai (牛タンはもちろん、ずんだ餅も), takahashi_osaka (たこ焼きはもちろん、お好み焼きも), friday
+#     (藤井さんの分はもちろん、私の分も).
+# Speech: 部長 plain, warm; 中村さん casual with the player (〜よね, 〜のよ); 高橋さん polite with Kansai (〜でっせ, ええ,
+#   〜へん); 鈴木さん and 藤井さん polite; the player casual to 藤井さん, polite to 部長 (no first person in casual lines).
+# Etiquette point (hedged): an out-of-office reply to clients usually gives only the dates and when you will reply;
+#   private reasons (going home, a trip) are normally left out.
+# New canon: 部長 left early that evening; the out-of-office reply set to run 1–5 May (「誠に勝手ながら、五月一日から五日
+#   まで不在にしております。…」, replies from the 6th); 鈴木さん left his monitor on last year before GW and again
+#   tonight; 藤井さん likes ずんだ餅 (made from 枝豆); her Friday note: run all the waiting-list tests, show 部長 the
+#   schedule up to 20 May.
+# Reads: none. Flags set: none.
+id: day150-before-holiday
+title: 夕方・祝日の前の日
+review: ai-checked
+start: open
+readings:
+  昭和の日: しょうわのひ
+  五時: ごじ
+  六時: ろくじ
+  七時: しちじ
+  五日: いつか
+  六日: むいか
+  二十日: はつか
+  五月一日: ごがつついたち
+  五月二十日: ごがつはつか
+  給湯室: きゅうとうしつ
+  仙台: せんだい
+  大阪: おおさか
+  牛タン: ぎゅうたん
+  ずんだ餅: ずんだもち
+  枝豆: えだまめ
+  付箋: ふせん
+  十問: じゅうもん
+  鈴木: すずき
+  藤井: ふじい
+  一台: いちだい
+  一人: ひとり
+  緑色: みどりいろ
+  一行目: いちぎょうめ
+  間: あいだ
+  一日: いちにち
+  開い: { reading: あい, base: 開く, baseReading: あく }
+  去年: きょねん
+  予定表: よていひょう
+  勉強会: べんきょうかい
+  問題集: もんだいしゅう
+  見て回る: みてまわる
+  おかけ: { reading: おかけ, base: 掛ける, baseReading: かける }
+senses:
+  設定: { id: 1386060, sense: 2 }     # 自動返信の設定: "settings, configuration"
+  のぞく: { id: 1470840, sense: 4 }   # 給湯室ものぞいた: "to take a quick look at"
+  ずんだ餅: { gloss: "zunda mochi (rice cake with sweet green soybean paste, a Sendai speciality)" }
+  牛タン: { gloss: "beef tongue (grilled; a Sendai speciality)" }
+nodes:
+  open:
+    type: line
+    text: 水曜日の夕方、五時。明日は昭和の日で、会社は休みだ。金曜日に一日だけ仕事をしたら、土曜日からゴールデンウィークが始まる。
+    source: authored
+    hints:
+      ja: 明日は祝日で、休みです。金曜日は仕事です。そのあと、長い休みになります。
+      note: 「昭和の日」＝四月二十九日の祝日。「〜たら」＝それが終わったら、次に。
+      en: Wednesday evening, five o'clock. Tomorrow is Showa Day, so the office is closed. One more day of work on Friday, and Golden Week starts on Saturday.
+    teach: { words: [昭和の日] }
+    next: fujii_check
+
+  fujii_check:
+    type: line
+    speaker: fujii
+    text: あの、明日は、会社、休みですよね？ カレンダーが赤い字なので、たぶんそうだと思うんですけど……。
+    source: authored
+    hints:
+      ja: 藤井さんは、明日が休みかどうか、確かめています。
+      note: 「〜ですよね」＝自分はそう思うけれど、相手にも「そうでしょう？」と確かめる言い方。「赤い字」＝カレンダーの休みの日の色。
+      en: Um, the office is closed tomorrow, isn't it? The date's in red on the calendar, so I think it is, but...
+    teach: { grammar: [g-yo-ne] }
+    next: reply_holiday
+
+  # Both fine (not tracked).
+  reply_holiday:
+    type: choice
+    text: 藤井さんは、四月に入ったばかりだ。初めての祝日なのかもしれない。
+    source: authored
+    hints:
+      ja: どちらを選んでもいいです。明日は休みで、金曜日は仕事です。
+      note: 「入ったばかり」＝入って、まだ少ししかたっていない。
+      en: Fujii-san only joined in April. This might be her first holiday here.
+    options:
+      - { text: うん、明日は休み。でも、金曜日は普通に仕事だよ。, en: "Yes, tomorrow's off. But Friday's a normal working day.", next: nakamura_fri }
+      - { text: そう、昭和の日。ゆっくり休んでね。金曜日は来るんだよ。, en: "That's right, Showa Day. Have a good rest. You do come in on Friday, though.", next: nakamura_fri }
+
+  nakamura_fri:
+    type: line
+    speaker: nakamura
+    text: 休みの次に、一日だけ仕事して、また休みって、ちょっと不思議な感じよね。でも、連休の前の日って、なぜか仕事がはかどるのよ。
+    source: authored
+    hints:
+      ja: 中村さんは、休みと休みの間に一日だけ仕事があるのは、変な感じだと言っています。でも、休みの前は、仕事が早く進むそうです。
+      note: 「不思議な感じよね」＝変な感じでしょう？（女の人は、名詞の後に「よね」を直接つけることが多い）。「はかどる」＝仕事が、どんどん進む。
+      en: A day off, then just one day of work, then off again — it feels a bit strange, doesn't it? But somehow the day before a long break, work just flies.
+    teach: { words: [不思議, 連休, はかどる], grammar: [g-yo-ne] }
+    next: desk
+
+  desk:
+    type: line
+    text: 私も、机を片づけ始めた。書類、付箋、空のペットボトル。一週間近く会社に来ないのに、書類を机に出したままにしておくのは、よくない。
+    source: authored
+    hints:
+      ja: 長い休みの前なので、机の上をきれいにします。書類は、しまってから帰ります。
+      note: 「出したまま」＝出して、しまわないで、その状態で。「片づける」＝出ている物を、元の場所に戻して、きれいにする。
+      en: I start tidying my desk too. Papers, sticky notes, an empty plastic bottle. I won't be in for nearly a week, so I shouldn't leave papers lying out on the desk.
+    teach: { words: [片づける, 書類, 付箋], grammar: [g-mama] }
+    next: bucho_call
+
+  bucho_call:
+    type: line
+    speaker: yamamoto
+    text: みんな、ちょっといいか。私は今日、少し早く出る。最後に出る人は、パソコンの電源と、窓を確認してくれるかな。
+    source: authored
+    hints:
+      ja: 部長は、今日、早く帰ります。最後に会社を出る人に、パソコンが消えているか、窓が閉まっているか、見てほしいと言っています。
+      note: 「電源」＝電気を入れたり切ったりするところ。「確認する」＝本当にそうか、見て確かめる。
+      en: Everyone, a moment? I'm leaving a little early today. Whoever goes last, could you check the PCs are off and the windows are shut?
+    teach: { words: [電源, 確認] }
+    next: bucho_mama
+
+  bucho_mama:
+    type: line
+    speaker: yamamoto
+    text: 連休の前は、パソコンをつけたまま帰る人が、毎年一人はいるんだ。窓を開けたまま、という年もあった。
+    source: authored
+    hints:
+      ja: 長い休みの前に、パソコンを消さないで帰ってしまう人が、毎年います。窓が開いていたこともありました。
+      note: 「つけたまま帰る」＝つけて、消さないで、その状態で帰る。「毎年一人は」＝毎年、少なくとも一人。
+      en: Before a long break there's always at least one person every year who goes home with their PC still on. One year someone left a window open.
+    teach: { grammar: [g-mama] }
+    next: suzuki_guilty
+
+  suzuki_guilty:
+    type: line
+    speaker: suzuki
+    text: ……去年、モニターをつけたまま帰ったの、僕です。すみません。
+    source: authored
+    hints:
+      ja: 鈴木さんは、去年、モニターを消さないで帰ったのは自分だと、正直に言いました。
+      note: 「つけたまま帰った」＝消さないで帰った。「〜の、僕です」＝〜したのは、僕です（話し言葉）。
+      en: ...Last year, the one who went home with his monitor on — that was me. Sorry.
+    teach: { words: [去年], grammar: [g-mama] }
+    next: last
+
+  # Both fine (not tracked): she stays for the study group, so she is last out either way.
+  last:
+    type: choice
+    text: 今日は水曜日。六時から、鈴木さんの勉強会がある。終わるのは七時だから、たぶん私が最後だ。
+    source: authored
+    hints:
+      ja: あなたは勉強会のあとで帰るので、最後になります。部長に、確認すると言いましょう。どちらを選んでもいいです。
+      note: 「勉強会」＝みんなで集まって、勉強する会。「最後」＝いちばん後ろ、いちばん終わり。
+      en: It's Wednesday. Suzuki-san's study group is at six. It finishes at seven, so I'll probably be the last one out.
+    teach: { words: [勉強会] }
+    options:
+      - { text: 部長、勉強会のあとで、私が確認します。, en: "Sir, I'll check after the study group.", next: bucho_thanks }
+      - { text: 七時まで残りますので、最後に見て回ります。, en: "I'm staying until seven, so I'll go round at the end and check.", next: bucho_thanks }
+
+  bucho_thanks:
+    type: line
+    speaker: yamamoto
+    text: そうか、助かるよ。頼んだ。それから、お客様向けの不在のお知らせも、忘れずにな。
+    source: authored
+    hints:
+      ja: 部長は、ありがとうと言いました。それから、お客さんへの「休みです」というメールの設定も、するように言いました。
+      note: 「不在」＝その場所にいないこと。「〜向け」＝〜のための。「忘れずに」＝忘れないで。
+      en: Right, that's a help. I'll leave it to you. And don't forget the out-of-office notice for clients.
+    teach: { words: [不在] }
+    next: mail_intro
+
+  mail_intro:
+    type: line
+    text: 次は、メールの自動返信の設定だ。五月一日から五日までの間に、お客様からメールが来たら、自動で返事が出るようにしておく。
+    source: authored
+    hints:
+      ja: 休みの間にメールが来たら、パソコンが自動で返事を送るようにします。
+      note: 「自動」＝人がしなくても、機械が自分でする。「返信」＝メールの返事。「設定」＝機械の動き方を決めること。
+      en: Next, the auto-reply settings in my mail. If a client writes between the 1st and the 5th of May, a reply will go out automatically.
+    teach: { words: [自動, 返信, 設定] }
+    next: fujii_ask
+
+  fujii_ask:
+    type: line
+    speaker: fujii
+    text: あの、不在のお知らせって、何を書けばいいんですか？ 研修では、習わなかったんです。
+    source: authored
+    hints:
+      ja: 藤井さんは、休みのメールに何を書くか、知りません。教えてほしいと言っています。
+      note: 「研修」＝会社に入った時などに受ける、仕事の勉強。「〜ばいい」＝そうすれば十分だ。
+      en: Um, what do you write in an out-of-office notice? We didn't learn that in training.
+    teach: { words: [研修] }
+    next: mail
+
+  # The slip: a private reason in a mail to clients. mail_again offers the two others.
+  mail:
+    type: choice
+    text: 自分の画面を見せながら、一行目を打った。
+    source: authored
+    hints:
+      ja: お客さんへのメールです。いつからいつまで休みか、いつ返事ができるかを書きましょう。
+      note: 「一行目」＝いちばん初めの行。「打つ」＝キーボードで字を書く。
+      en: Showing her my screen, I type the first line.
+    options:
+      - { text: 「誠に勝手ながら、五月一日から五日まで不在にしております。六日以降、順にご返信いたします。」, en: "\"We apologise for any inconvenience: I will be away from 1 to 5 May. I will reply in order from the 6th.\"", next: fujii_note }
+      - { text: 「五月一日から五日まで不在にしております。ご不便をおかけしますが、六日以降にご返信いたします。」, en: "\"I will be away from 1 to 5 May. Sorry for the inconvenience; I will reply from the 6th.\"", next: fujii_note }
+      - text: 「ゴールデンウィークは実家に帰りますので、五日まで、メールは見られません。」
+        en: "\"I'm going home to my parents' for Golden Week, so I can't read mail until the 5th.\""
+        next: mail_slip
+        etiquette:
+          ja: お客様への不在のお知らせには、ふつう、いつからいつまでいないか、いつから返事ができるかだけを書きます。「実家に帰る」のような自分の事情は、書かないことが多いです。
+          en: An out-of-office notice to clients usually gives just the dates you are away and when you will reply. Private reasons, like going home to your family, are normally left out.
+
+  mail_slip:
+    type: line
+    speaker: takahashi
+    text: 後ろから、すんません。お客さんに「実家」まで書かんでも、ええんちゃいます？ 日にちと、いつ返事するかだけで、十分ですわ。
+    source: authored
+    hints:
+      ja: 高橋さんは、お客さんへのメールに「実家に帰る」と書かなくてもいい、日にちと返事の日だけでいい、と言っています。
+      note: 「書かんでも、ええんちゃいます？」＝関西の言い方で「書かなくても、いいんじゃないですか」。「十分」＝それで足りる。
+      en: Sorry, from behind you here. You don't need to tell clients about your parents' place, do you? The dates and when you'll reply are plenty.
+    next: mail_again
+
+  mail_again:
+    type: choice
+    text: 確かに、お客様には関係のないことだ。書き直そう。
+    source: authored
+    hints:
+      ja: 自分の事情は書かないで、日にちと、返事ができる日を書きましょう。
+      note: 「関係のない」＝つながりがない、相手には大事ではない。「書き直す」＝もう一度、書く。
+      en: True, that's none of the client's concern. I'll rewrite it.
+    options:
+      - { text: 「誠に勝手ながら、五月一日から五日まで不在にしております。六日以降、順にご返信いたします。」, en: "\"We apologise for any inconvenience: I will be away from 1 to 5 May. I will reply in order from the 6th.\"", next: fujii_note }
+      - { text: 「五月一日から五日まで不在にしております。ご不便をおかけしますが、六日以降にご返信いたします。」, en: "\"I will be away from 1 to 5 May. Sorry for the inconvenience; I will reply from the 6th.\"", next: fujii_note }
+
+  fujii_note:
+    type: line
+    speaker: fujii
+    text: なるほど。いつからいつまでいないかと、いつ返事ができるか、ですね。メモしておきます。
+    source: authored
+    hints:
+      ja: 藤井さんは、大事なことが二つあるとわかって、メモします。
+      note: 「なるほど」＝よくわかった、という時の言葉。「〜ておく」＝あとのために、今する。
+      en: I see. When you're away from and until, and when you can reply. I'll make a note of that.
+    next: nakamura_sendai
+
+  nakamura_sendai:
+    type: line
+    speaker: nakamura
+    text: 藤井さんは、仙台に帰るんでしょ？ 仙台って、何がおいしいの？
+    source: authored
+    hints:
+      ja: 中村さんは、仙台のおいしい物を聞いています。
+      note: 「〜んでしょ？」＝〜のでしょう？（知っていることを確かめる、くだけた言い方）。
+      en: You're going back to Sendai, aren't you, Fujii-san? What's good to eat in Sendai?
+    next: fujii_sendai
+
+  fujii_sendai:
+    type: line
+    speaker: fujii
+    text: 牛タンはもちろん、ずんだ餅もおいしいんです。枝豆をつぶして作った、緑色のあんこなんですよ。私は、ずんだのほうが好きです。
+    source: authored
+    hints:
+      ja: 仙台は、牛タンが有名です。でも、ずんだ餅もおいしいです。藤井さんは、ずんだ餅が好きです。
+      note: 「AはもちろんBも」＝Aは言わなくてもわかる。それだけでなく、Bも。「つぶす」＝上から押して、形をなくす。
+      en: Beef tongue, obviously, but zunda mochi's lovely too. It's a green bean paste made from mashed edamame. I actually like zunda better.
+    teach: { words: [牛タン, ずんだ餅, 枝豆], grammar: [g-wa-mochiron] }
+    next: takahashi_osaka
+
+  takahashi_osaka:
+    type: line
+    speaker: takahashi
+    text: 大阪かて、負けてませんで。たこ焼きはもちろん、お好み焼きも、串カツもあります。
+    source: authored
+    hints:
+      ja: 高橋さんは、大阪にも、おいしい物がたくさんあると言っています。
+      note: 「〜かて」＝関西の言い方で「〜だって、〜も」。「負ける」＝相手より下になる。「〜で」＝関西の言い方で「〜よ」。
+      en: Osaka's not losing out either, mind. Takoyaki, of course, but there's okonomiyaki and kushikatsu too.
+    teach: { words: [負ける], grammar: [g-wa-mochiron] }
+    next: fujii_laugh
+
+  fujii_laugh:
+    type: line
+    speaker: fujii
+    text: 高橋さん、大阪のことになると、急に元気になりますよね。
+    source: authored
+    hints:
+      ja: 藤井さんは笑っています。高橋さんは、大阪の話になると、元気になります。
+      note: 「〜のことになると」＝〜の話になると。「〜ますよね」＝みんなもそう思うでしょう？と確かめる言い方。
+      en: Takahashi-san, you suddenly perk up whenever Osaka comes up, don't you?
+    teach: { grammar: [g-yo-ne] }
+    next: friday
+
+  friday:
+    type: line
+    text: みんなが笑っている間に、付箋に金曜日の予定を書いた。「①キャンセル待ちのテストを、全部通す。②五月二十日までの予定表を、部長に見せる」。テストは、藤井さんの分はもちろん、私の分も、まだ少し残っている。
+    source: authored
+    hints:
+      ja: 金曜日にすることを、付箋に書きました。テストを全部終わらせて、部長に予定表を見せます。
+      note: 「AはもちろんBも」＝Aは当然。それだけでなく、Bも。「テストを通す」＝テストが全部うまくいく（「通る」ようにする）。
+      en: While everyone's laughing, I write Friday's plan on a sticky note. "1. Get all the waiting-list tests passing. 2. Show the manager the schedule up to 20 May." Fujii-san's tests, of course, but mine too — there are still a few left.
+    teach: { words: [予定表], grammar: [g-wa-mochiron] }
+    next: study
+
+  study:
+    type: line
+    text: 六時。三階の小さい会議室で、鈴木さんの勉強会が始まった。今日も、問題集を一日十問。
+    source: authored
+    hints:
+      ja: 六時に、勉強会が始まりました。毎日十問の問題をします。
+      note: 「問題集」＝問題がたくさん書いてある本。「〜問」＝問題を数える言葉。
+      en: Six o'clock. Suzuki-san's study group starts in the small meeting room on the third floor. Ten questions from the workbook again today.
+    teach: { words: [問題集] }
+    next: suzuki_study
+
+  suzuki_study:
+    type: line
+    speaker: suzuki
+    text: 連休の間も、一日十問ですよね……。いえ、自分に言ってるんです。
+    source: authored
+    hints:
+      ja: 鈴木さんは、休みの間も毎日十問やると、自分に言い聞かせています。
+      note: 「〜ですよね」＝確かめる言い方。ここでは、自分に確かめている。「連休」＝続いている休み。
+      en: Ten questions a day even over the holidays, right...? No, I'm saying it to myself.
+    teach: { grammar: [g-yo-ne] }
+    next: round_pc
+
+  round_pc:
+    type: line
+    text: 七時。勉強会が終わって事務所に戻ると、もうだれもいなかった。一台ずつ見て回る。……鈴木さんの机のモニターが、ついたままだ。今年も。
+    source: authored
+    hints:
+      ja: 最後に、パソコンを一台ずつ確かめます。鈴木さんのモニターが、消えていません。
+      note: 「ついたまま」＝ついていて、消えていない状態。「見て回る」＝いろいろな所を、順番に見る。
+      en: Seven. When I get back to the office after the study group, nobody's left. I go round one machine at a time. ...Suzuki-san's monitor is still on. Again this year.
+    teach: { words: [見て回る], grammar: [g-mama] }
+    next: round_window
+
+  round_window:
+    type: line
+    text: モニターを消して、給湯室ものぞいた。窓が、少し開いたままになっていた。閉めて、鍵をかける。これで、全部だ。
+    source: authored
+    hints:
+      ja: 給湯室の窓が、少し開いていました。閉めて、鍵をかけました。
+      note: 「開いたまま」＝開いていて、閉まっていない状態。「のぞく」＝小さく開いた所から、中を見る。「鍵をかける」＝鍵で、開かないようにする。
+      en: I switch the monitor off and look into the kitchenette too. The window has been left a little open. I shut it and lock it. That's everything.
+    teach: { words: [のぞく], grammar: [g-mama] }
+    next: close
+
+  close:
+    type: line
+    text: 電気を消して、会社を出た。外は、もう薄暗い。明日は休み。金曜日が終われば、実家だ。
+    source: authored
+    hints:
+      ja: 会社を出ました。明日は休みで、金曜日のあとは、実家に帰ります。
+      note: 「〜ば」＝〜したら。「実家」＝親が住んでいる家。
+      en: I turn the lights off and leave. It's already getting dark out. Tomorrow's a holiday. Once Friday's done, it's home to my parents'.
+    next: done
+
+  done:
+    type: end

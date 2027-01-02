@@ -1,0 +1,320 @@
+# Day 143, 朝 at the station (Wednesday 21 April 2027; all profiles; story ruling 4; D C). Her first bicycle commute
+#   to the station: グリーンハイツ → the river path → the 市's 駐輪場 by the station. News day 143: rain from the morning until about
+#   noon, umbrella-riding banned (ルールで禁止), ride in a raincoat or get off and push.
+# Canon before today: day 135 (the 水色 city bike, 店長: 雨の日は滑るぞ, brake early), day 136 (佐藤さん's rules: no
+#   umbrella, no earphones; the 駐輪場 at グリーンハイツ has no roof: wipe the saddle after rain; she walks to the
+#   八時十分 train), carry-overs (white helmet; the basket has 佐藤さん's rain cover), news 141 (more bike commuters; the station
+#   駐輪場 ¥150 a day, ¥1,800 a month, almost full by 八時; the 市 adds 二百台 of space east of the station this week).
+# Flow: morning → news (傘を差さないで、レインコートを着て: target) → decide (choice: ride | walk, sets commute_rain;
+#   etiquette: holding an umbrella while riding → umbrella_slip → decide_again) → ride_go → ride_road → lot | walk_go →
+#   lot → sign (document: the 駐輪場's prices) → after_rain (branch) → ba_ride | ba_walk (雨が止めば: target) → often
+#   (choice, both fine; 週に何回: target) → calc_three | calc_every (月に十二回…, 毎日乗れば) → pay_br (branch) →
+#   pay (choice, both fine: 一日利用 | 定期利用; not tracked) → pay_day | pay_month → train | walk_later → train
+#   (走らないで間に合った: target) → done.
+# Grammar:
+#   g-te-naide: news (傘を差さないで、レインコートを着て乗りましょう; every path), train (走らないで間に合った; every
+#     path), ride_go (レインコートを着て、自転車に乗って) and walk_go (自転車に乗らないで、歩いて) on their paths.
+#   g-kikan-ni-kaisuu: often (週に何回; every path), calc_three (週に三回なら、月に十二回か十三回), calc_every (月に二十回).
+#   g-ba: ba_ride (雨が止めば、帰りは…乗って帰れる), ba_walk (雨が止めば、明日は…来られる), calc_every (毎日乗れば).
+# Speech: narration (her thoughts) and the 駐輪場's 管理人 (polite, 〜ですよ). The player's chosen lines are thoughts.
+# Etiquette point (hedged): riding with an umbrella up is banned in most places and dangerous to others (one hand on
+#   the bars, no view); on rainy days people wear a raincoat, walk, or take the bus.
+# Choices recorded (canon): she has a raincoat from last year (bought for walking in the rain); the 駐輪場's prices:
+#   一日利用 一回 百五十円, 定期利用 一か月 千八百円 (applied for at the 管理室, a sticker on the rear mudguard);
+#   open 午前五時〜午前一時. Which she chose is not tracked.
+# validate warnings kept: 七時半 (a clock time, as in other quests), 帰れる／乗れる (potentials; not taught).
+# Reads: commute_rain (set in this quest). Flags set: commute_rain = ride | walk (later quests may read; unset → not named).
+# New canon (docs/canon.md "Day 143 bike commute").
+id: day143-bike-commute
+title: 朝・雨の自転車通勤
+review: ai-checked
+start: morning
+readings:
+  七時半: しちじはん
+  八時十分: はちじじゅっぷん
+  駐輪場: ちゅうりんじょう
+  川沿い: かわぞい
+  片手: かたて
+  一か月: いっかげつ
+  一回: いっかい
+  管理人: かんりにん
+  市営: しえい
+senses:
+  差す: { id: 1291330, sense: 6 }       # 傘を差す: "to hold up (an umbrella)"
+  止む: 1310640                         # 雨が止む: "to stop (raining)"
+  向かう: { id: 1604800, sense: 2 }    # 駅へ向かう: "to head towards"
+  ずっと: { id: 1006380, sense: 2 }    # ずっと安い: "much (more); by far"
+  定期: { id: 1435490, sense: 3 }      # 定期利用 at the 駐輪場: "fixed-term (commuter) pass"
+  止める: { id: 1310670, sense: 2 }     # 自転車を止める: "to park"
+nodes:
+  morning:
+    type: line
+    text: 朝七時半。カーテンを開けたら、雨だった。今日から、自転車で駅まで行こうと思っていたのに。
+    source: authored
+    hints:
+      ja: 朝です。外は雨が降っています。今日から、自転車で駅へ行くつもりでした。
+      note: 「〜たら、…だった」＝してみて、わかったこと。「〜のに」＝思っていたことと違って、残念な気持ち。
+      en: Seven thirty in the morning. I opened the curtains and it was raining. And I'd meant to start cycling to the station today.
+    teach: { words: [カーテン] }
+    next: news
+
+  news:
+    type: line
+    text: スマホのニュースによると、雨は昼までには止むそうだ。「雨の日は、傘を差さないで、レインコートを着て乗りましょう」とも書いてある。
+    source: authored
+    hints:
+      ja: ニュースでは、雨はお昼までに終わります。雨の日は、傘を持たずに、雨用のコートを着て自転車に乗ってください、と言っています。
+      note: 「傘を差さないで乗る」＝傘を持たない状態で乗る。「レインコートを着て乗る」＝レインコートを着た状態で乗る（Vて／Vないで＝どうやってするか）。「止む」＝雨などが終わる。
+      en: 'According to the news on my phone, the rain should stop by noon. It also says, "On rainy days, don''t hold an umbrella; wear a raincoat when you ride."'
+    teach: { words: [止む, レインコート], grammar: [g-te-naide] }
+    next: decide
+
+  # Ride and walk both fine (sets commute_rain); option 3 is the slip (its en is literal) → umbrella_slip → decide_again.
+  decide:
+    type: choice
+    text: 去年買ったレインコートが、たんすの奥にあるはずだ。どうしよう。
+    source: authored
+    hints:
+      ja: 雨の日に、どうやって駅まで行くか、決めましょう。
+      note: 「〜はずだ」＝きっとそうだと思う。「たんす」＝服を入れる家具。「奥」＝中の、深いほう。
+      en: The raincoat I bought last year should be at the back of the wardrobe. What shall I do?
+    options:
+      - text: レインコートを着て、自転車で行こう。
+        en: I'll put on the raincoat and go by bike.
+        next: ride_go
+        effects: { flags: { commute_rain: ride } }
+      - text: 今日は、自転車に乗らないで、歩いて行こう。
+        en: Today I won't ride; I'll walk.
+        next: walk_go
+        effects: { flags: { commute_rain: walk } }
+      - text: 傘を差して、片手で乗れば大丈夫だろう。
+        en: If I hold an umbrella and ride one-handed, I'll be fine.
+        next: umbrella_slip
+        etiquette:
+          ja: 傘を差して自転車に乗ることは、多くの所で禁止されています。片手では、ブレーキが遅れたり、前が見えにくくなったりして、自分だけでなく、周りの人にも危ないです。雨の日は、レインコートを着るか、歩くか、バスなどを使う人が多いです。
+          en: Riding with an umbrella up is banned in most places. With one hand on the bars you brake late and see less, which is dangerous for the people around you, not only for you. On rainy days most people wear a raincoat, walk, or take the bus.
+
+  umbrella_slip:
+    type: line
+    text: ……いや、だめだ。「傘を差して乗るのも、だめ」と、先週、佐藤さんに言われたばかりだ。ニュースにも、そう書いてある。
+    source: authored
+    hints:
+      ja: 傘を持って自転車に乗るのは、してはいけないことです。先週、となりの佐藤さんが教えてくれました。
+      note: 「〜たばかりだ」＝少し前に〜した。「だめ」＝してはいけない。
+      en: ...No, I can't. Only last week 佐藤さん told me riding with an umbrella up isn't allowed either. The news says so, too.
+    next: decide_again
+
+  decide_again:
+    type: choice
+    text: 傘はやめよう。じゃあ、どうやって行こう。
+    source: authored
+    hints:
+      ja: 傘を差さないで行く方法を選びましょう。
+      note: 「やめる」＝するのをしないことにする。「どうやって」＝どんな方法で。
+      en: No umbrella, then. So how shall I go?
+    options:
+      - text: レインコートを着て、自転車で行こう。
+        en: I'll put on the raincoat and go by bike.
+        next: ride_go
+        effects: { flags: { commute_rain: ride } }
+      - text: 今日は、自転車に乗らないで、歩いて行こう。
+        en: Today I won't ride; I'll walk.
+        next: walk_go
+        effects: { flags: { commute_rain: walk } }
+
+  ride_go:
+    type: line
+    text: レインコートを着て、ヘルメットをかぶった。かごには、佐藤さんにもらったカバーをかけた。七時四十分、自転車に乗って、川沿いの道を駅へ向かう。
+    source: authored
+    hints:
+      ja: 雨用のコートを着て、頭を守る帽子をかぶりました。自転車で、川の横の道を通って、駅へ行きます。
+      note: 「着て」「乗って」＝その状態で（Vて＝どうやってするか）。「川沿い」＝川に沿った所。「向かう」＝そちらへ行く。
+      en: I put on the raincoat and my helmet, and covered the basket with the cover 佐藤さん gave me. At seven forty I get on my bike and head for the station along the river path.
+    teach: { words: [川沿い, 向かう], grammar: [g-te-naide] }
+    next: ride_road
+
+  ride_road:
+    type: line
+    text: 雨の道は、思ったより滑りやすい。「雨の日は滑るぞ」という店長の言葉を思い出して、ブレーキを早めにかけた。
+    source: authored
+    hints:
+      ja: ぬれた道は、すべりやすいです。自転車屋の店長が言ったとおり、早く止まる準備をしました。
+      note: 「滑りやすい」＝すべることが多い。「早めに」＝いつもより少し早く。「ブレーキをかける」＝止まるための道具を使う。
+      en: The wet road is more slippery than I expected. Remembering the shop owner's words, "It's slippery on rainy days," I brake early.
+    teach: { words: [滑る, ブレーキ, 早め] }
+    next: lot
+
+  walk_go:
+    type: line
+    text: 自転車に乗らないで、傘を差して、歩いて駅へ向かった。途中、レインコートを着た人の自転車が、何台も追い越していった。
+    source: authored
+    hints:
+      ja: 自転車を使わずに、傘を持って歩きました。雨用のコートを着て自転車に乗る人が、何人も先に行きました。
+      note: 「乗らないで、歩いて行く」＝自転車のかわりに、歩いて行く（Vないで＝しないで）。「追い越す」＝後ろから来て、前に出る。
+      en: Instead of riding, I walked to the station with my umbrella up. On the way, bike after bike passed me, their riders in raincoats.
+    teach: { words: [途中, 追い越す], grammar: [g-te-naide] }
+    next: lot
+
+  lot:
+    type: line
+    text: 駅の横に、市の駐輪場がある。八時前なのに、もうほとんどいっぱいだ。ニュースでは、今週、駅の東側に二百台分増えると言っていた。入り口に、看板が出ている。
+    source: authored
+    hints:
+      ja: 駅のとなりに、市の自転車を置く所があります。八時より前ですが、もうあまり空いていません。今週、二百台の場所が増えます。入り口に、お知らせの板があります。
+      note: 「駐輪場」＝自転車を止めておく場所。「いっぱい」＝空いている所がない。「二百台分」＝自転車二百台を止められる広さ。「看板」＝お知らせなどを書いた板。
+      en: Next to the station is the city's bike parking. It's not even eight, and it's already almost full. The news said they're adding room for two hundred more bikes east of the station this week. There's a sign at the entrance.
+    teach: { words: [駐輪場, 看板] }
+    next: sign
+
+  sign:
+    type: line
+    style: document
+    text: 「市営　駅前駐輪場　一日利用：一回　百五十円　定期利用：一か月　千八百円（管理室で申し込んでください）　利用時間：午前五時〜午前一時」
+    source: authored
+    hints:
+      ja: 一回止めると百五十円です。一か月まとめて払うと、千八百円です。朝五時から、夜中の一時まで使えます。
+      note: 「市営」＝市がやっている。「一日利用」＝その日だけ使う。「定期利用」＝決まった期間、続けて使う。「申し込む」＝使いたいと伝えて、手続きをする。
+      en: "City-run station bike parking. Day use: 150 yen per visit. Monthly pass: 1,800 yen per month (apply at the office). Hours: 5 a.m. to 1 a.m."
+    teach: { words: [利用, 定期, 申し込む] }
+    next: after_rain
+
+  after_rain:
+    type: branch
+    if: { flag: commute_rain, equals: walk }
+    then: ba_walk
+    else: ba_ride
+
+  ba_ride:
+    type: line
+    text: 自転車を止めて、レインコートを脱いだ。雨が止めば、帰りは、レインコートを着ないで乗って帰れる。
+    source: authored
+    hints:
+      ja: 雨がやんだら、帰る時は、雨用のコートなしで自転車に乗れます。
+      note: 「止めば」＝止んだら（〜ば＝そうなれば、…できる）。「着ないで乗る」＝着ない状態で乗る。
+      en: I park the bike and take off the raincoat. If the rain stops, I can ride home without it.
+    teach: { words: [脱ぐ], grammar: [g-ba] }
+    next: often
+
+  ba_walk:
+    type: line
+    text: 雨が止めば、明日は、自転車で来られる。その時のために、看板をよく読んでおこう。
+    source: authored
+    hints:
+      ja: 雨が終わったら、明日は自転車で駅へ来ることができます。だから、今、お知らせを読みます。
+      note: 「止めば」＝止んだら（〜ば＝そうなれば、…できる）。「来られる」＝来ることができる。「〜ておこう」＝あとのために、今しよう。
+      en: If the rain stops, I can come by bike tomorrow. I'd better read the sign properly for then.
+    teach: { grammar: [g-ba] }
+    next: often
+
+  # Both fine (not tracked); each goes to its own sum.
+  often:
+    type: choice
+    text: 週に何回、自転車で来ようかな。
+    source: authored
+    hints:
+      ja: 一週間に、何日ぐらい自転車を使うか、考えましょう。どちらを選んでもいいです。
+      note: 「週に何回」＝一週間の間に、何回（期間＋に＋回数）。「〜ようかな」＝自分に聞くように考える言い方。
+      en: How many times a week shall I come by bike?
+    teach: { grammar: [g-kikan-ni-kaisuu] }
+    options:
+      - text: 雨の日もあるし、週に三回くらいかな。
+        en: There'll be rainy days too, so about three times a week, maybe.
+        next: calc_three
+      - text: 晴れていれば、毎日乗りたい。
+        en: If it's fine, I'd like to ride every day.
+        next: calc_every
+
+  calc_three:
+    type: line
+    text: 週に三回なら、月に十二回か十三回。一日利用だと、だいたい二千円になる。定期と、あまり変わらない。
+    source: authored
+    hints:
+      ja: 一週間に三回だと、一か月に十二、三回です。一回ずつ払うと、二千円ぐらいです。一か月の定期とほとんど同じです。
+      note: 「週に三回」「月に十二回」＝期間＋に＋回数。「だいたい」＝ほぼ。「変わらない」＝同じぐらいだ。
+      en: Three times a week makes twelve or thirteen times a month. Paying by the day, that's about two thousand yen. Not much different from the monthly pass.
+    teach: { words: [だいたい], grammar: [g-kikan-ni-kaisuu] }
+    next: pay_br
+
+  calc_every:
+    type: line
+    text: 会社がある日に毎日乗れば、月に二十回ぐらい。一日利用だと、三千円になる。定期のほうが、ずっと安い。
+    source: authored
+    hints:
+      ja: 仕事の日に毎日使うと、一か月に二十回ぐらいです。一回ずつ払うと三千円です。定期のほうが安いです。
+      note: 「毎日乗れば」＝毎日乗ると（〜ば＝条件）。「月に二十回」＝一か月の間に二十回。「ずっと」＝とても（比べる時）。
+      en: If I ride every workday, that's about twenty times a month. Paying by the day, that's three thousand yen. The monthly pass is much cheaper.
+    teach: { words: [ずっと], grammar: [g-ba, g-kikan-ni-kaisuu] }
+    next: pay_br
+
+  pay_br:
+    type: branch
+    if: { flag: commute_rain, equals: walk }
+    then: walk_later
+    else: pay
+
+  # Both fine (not tracked).
+  pay:
+    type: choice
+    text: 今日の分は、どうしよう。管理室の窓口に、おじさんが座っている。
+    source: authored
+    hints:
+      ja: 今日、どちらの払い方にするか、決めましょう。どちらを選んでもいいです。
+      note: 「〜の分」＝〜のための量・お金。「窓口」＝受付などで、話をする所。
+      en: What shall I do about today? A man is sitting at the office window.
+    teach: { words: [窓口] }
+    options:
+      - text: 今日は、一日利用にしよう。定期は、もう少し乗ってから決めよう。
+        en: Day use for today. I'll decide on the pass after riding a bit more.
+        next: pay_day
+      - text: せっかくだから、今日から定期にしよう。
+        en: Now that I'm here, I'll start the monthly pass today.
+        next: pay_month
+
+  pay_day:
+    type: line
+    speaker: 管理人
+    text: 一日利用ですね。百五十円です。……はい、ちょうどですね。雨の日は、帰りにサドルをふいてから乗ってくださいね。
+    source: authored
+    hints:
+      ja: 一回のお金を払いました。管理の人が、帰る時は、座る所をふいてから乗るように、と言いました。
+      note: 「ちょうど」＝おつりがない、ぴったりの金額。「ふく」＝ぬれた所を、布などできれいにする。
+      en: Day use, then. That's 150 yen. ...Yes, exact change. On rainy days, wipe the saddle before you ride home.
+    teach: { words: [ちょうど] }
+    next: train
+
+  pay_month:
+    type: line
+    speaker: 管理人
+    text: 定期ですね。じゃあ、この用紙に、お名前と住所を書いてください。シールは、自転車の後ろに貼っておいてくださいね。
+    source: authored
+    hints:
+      ja: 一か月の定期の手続きです。紙に名前と住所を書きます。もらったシールを、自転車の後ろにつけます。
+      note: 「用紙」＝決まった書き方の紙。「貼っておく」＝貼って、そのままにしておく。
+      en: A monthly pass, then. Please write your name and address on this form. And stick the sticker on the back of your bike.
+    teach: { words: [用紙, 住所] }
+    next: train
+
+  walk_later:
+    type: line
+    text: 定期にするかどうかは、何回か乗ってから決めよう。傘をたたんで、駅に入った。
+    source: authored
+    hints:
+      ja: 一か月の定期にするかは、あとで決めます。傘を閉じて、駅に入りました。
+      note: 「〜かどうか」＝そうするか、しないか。「たたむ」＝広がったものを、小さく閉じる。
+      en: Whether to get the pass, I'll decide after riding a few times. I folded my umbrella and went into the station.
+    teach: { words: [たたむ] }
+    next: train
+
+  train:
+    type: line
+    text: ホームに着いたのは、八時五分。いつもの八時十分の電車に、走らないで間に合った。窓の外の雨が、少し弱くなってきた。
+    source: authored
+    hints:
+      ja: 駅のホームに八時五分に着きました。急いで走らなくても、いつもの電車に乗れました。雨が少なくなってきました。
+      note: 「走らないで間に合う」＝走らない状態で、遅れずに乗れる（Vないで）。「間に合う」＝決まった時間に遅れない。
+      en: I reached the platform at five past eight and made my usual eight-ten train without running. Outside the window, the rain was easing off.
+    teach: { words: [間に合う, ホーム], grammar: [g-te-naide] }
+    next: done
+
+  done:
+    type: end

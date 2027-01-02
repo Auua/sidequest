@@ -177,16 +177,34 @@ const EndNode = z.object({ type: z.literal('end') })
 export const NodeSchema = z.discriminatedUnion('type', [LineNode, InputNode, PointNode, ChoiceNode, BranchNode, EndNode])
 
 const jmdictId = z.union([z.number().int().positive().transform(String), z.string().regex(/^\d+$/)])
+/** Limits an override or pin to tokens of one part of speech (kuromoji 名詞 / 動詞 / 形容詞). */
+export const PosGuardSchema = z.enum(['noun', 'verb', 'adjective'])
+export type PosGuard = z.infer<typeof PosGuardSchema>
+export const KUROMOJI_POS: Record<PosGuard, string> = { noun: '名詞', verb: '動詞', adjective: '形容詞' }
+/** True when the token's kuromoji part of speech passes the guard (no guard: always). */
+export const posMatches = (guard: PosGuard | undefined, pos: string): boolean => guard === undefined || KUROMOJI_POS[guard] === pos
+
 /**
  * A `senses:` pin. `1586265` (or `{ id: 1586265 }`) picks that JMdict entry; `sense: 2` its second sense (counted
  * from 1); `{ gloss: "…" }` is an authored meaning for a word JMdict lacks. Normalized to `{ id, sense? } | { gloss }`.
  */
 export const SensePinSchema = z.union([
-  jmdictId.transform((id): { id: string; sense?: number } => ({ id })),
-  z.object({ id: jmdictId, sense: z.number().int().min(1).optional() }).strict(),
-  z.object({ gloss: z.string().min(1) }).strict(),
+  jmdictId.transform((id): { id: string; sense?: number; pos?: PosGuard } => ({ id })),
+  z.object({ id: jmdictId, sense: z.number().int().min(1).optional(), pos: PosGuardSchema.optional() }).strict(),
+  z.object({ gloss: z.string().min(1), pos: PosGuardSchema.optional() }).strict(),
 ])
 export type SensePin = z.infer<typeof SensePinSchema>
+
+const kanaReading = z.string().regex(/^[ぁ-ゟー]+$/)
+/** A reading override: the kana, or the kana plus the dictionary base word the token means (and its reading). */
+export const ReadingSpecSchema = z.union([
+  kanaReading,
+  z.object({ reading: kanaReading, pos: PosGuardSchema.optional(), base: z.string().min(1).optional(), baseReading: z.string().regex(/^[ぁ-ゟァ-ヺー]+$/).optional() }).strict(),
+])
+export const ReadingsSchema = z.record(z.string(), ReadingSpecSchema).default({})
+export type ReadingSpec = z.infer<typeof ReadingSpecSchema>
+/** The kana of a reading override. */
+export const readingOf = (r: ReadingSpec): string => (typeof r === 'string' ? r : r.reading)
 
 export const QuestSchema = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
@@ -196,7 +214,7 @@ export const QuestSchema = z.object({
   /** Which player/partner profiles this quest is written for. Default: all (gender-neutral quest). */
   profiles: z.array(z.enum(ALL_PROFILES)).min(1).default([...ALL_PROFILES]),
   /** Surface → hiragana reading overrides for words kuromoji misreads. */
-  readings: z.record(z.string(), z.string().regex(/^[ぁ-ゟー]+$/)).default({}),
+  readings: ReadingsSchema,
   /** Surface or base → the JMdict entry (and sense) the card and popup show, or an authored gloss. */
   senses: z.record(z.string(), SensePinSchema).default({}),
   start: nodeId,
@@ -205,9 +223,23 @@ export const QuestSchema = z.object({
 
 export const TimeOfDay = z.enum(['朝', '昼', '夕方', '夜'])
 
-/** `away`: the quest happens at this place (a places.yaml id); it is started from the station. */
-const QuestSlot = z.object({ quest: z.string().min(1), location: z.string().min(1), time: TimeOfDay, away: placeId.optional() }).strict()
-const ReviewSlot = z.object({ review: z.literal(true), location: z.string().min(1), time: TimeOfDay }).strict()
+/** A slot runs only when this holds: the flag equals `equals`, or differs from `notEquals` (an unset flag passes `notEquals` only). */
+export const SlotCondition = z
+  .object({ flag: z.string().min(1), equals: flagValue.optional(), notEquals: flagValue.optional() })
+  .strict()
+  .refine((c) => (c.equals === undefined) !== (c.notEquals === undefined), 'give exactly one of equals, notEquals')
+export type SlotConditionSource = z.infer<typeof SlotCondition>
+
+/**
+ * `away`: the quest happens at this place (a places.yaml id). `location: station` starts it from the station door;
+ * `location: away` is a no-walk slot, started from the HUD's 続ける button (a review slot may omit `away`: it shows
+ * the previous away slot's backdrop). `if`: skip the slot unless the story flag condition holds.
+ * `spawn: station`: when this town slot becomes next, the player is placed at the station's door.
+ */
+const QuestSlot = z
+  .object({ quest: z.string().min(1), location: z.string().min(1), time: TimeOfDay, away: placeId.optional(), if: SlotCondition.optional(), spawn: z.literal('station').optional() })
+  .strict()
+const ReviewSlot = z.object({ review: z.literal(true), location: z.string().min(1), time: TimeOfDay, away: placeId.optional() }).strict()
 
 const isRealDate = (s: string): boolean => {
   const d = new Date(`${s}T00:00:00Z`)
@@ -229,8 +261,14 @@ export const DaySchema = z.object({
     .min(1)
     .superRefine((slots, ctx) => {
       slots.forEach((s, i) => {
-        if ('away' in s && s.away !== undefined && s.location !== 'station') {
-          ctx.addIssue({ code: 'custom', path: [i, 'location'], message: `an away slot must have location: station (got "${s.location}")` })
+        if ('away' in s && s.away !== undefined && s.location !== 'station' && s.location !== 'away') {
+          ctx.addIssue({ code: 'custom', path: [i, 'location'], message: `an away slot must have location: station or away (got "${s.location}")` })
+        }
+        if ('quest' in s && s.location === 'away' && s.away === undefined) {
+          ctx.addIssue({ code: 'custom', path: [i, 'away'], message: 'a quest slot with location: away needs an away place' })
+        }
+        if ('review' in s && s.away !== undefined && s.location !== 'away') {
+          ctx.addIssue({ code: 'custom', path: [i, 'location'], message: `a review slot with an away place must have location: away (got "${s.location}")` })
         }
       })
     }),
@@ -245,7 +283,7 @@ export const NewsSchema = z
     en: z.string().min(1),
     source: z.literal('authored'),
     review: z.enum(['unreviewed', 'ai-checked', 'human-reviewed']),
-    readings: z.record(z.string(), z.string().regex(/^[ぁ-ゟー]+$/)).default({}),
+    readings: ReadingsSchema,
     senses: z.record(z.string(), SensePinSchema).default({}),
   })
   .strict()

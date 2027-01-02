@@ -1,0 +1,258 @@
+# Day 150, 夜 at home (Wednesday 28 April 2027; profiles f-f, m-f, m-m; C; story ruling 4; review only, ruling 9).
+#   f-m has day150-haruto-call in this slot. 美和さん (`sato-musume`, 佐藤さん's daughter; lives nearby since February,
+#   canon day 91) is staying at her mother's for the holidays and drops by with a small bag of 焼き菓子 from 東京駅 (she
+#   was at the 東京 office today) and her small good news: from May her company lets her work from home four days a
+#   week instead of three, so she can walk with her mother more mornings. The slip: "four days at home — that's almost a
+#   holiday" (dismissing work from home). 美和 will help with 佐藤さん's 柏餅 on Wed 5 May.
+# Canon before tonight: day 91 (美和 worked in 東京 for ten years, still does, an hour by train, from home three days a
+#   week; she moved near her mother after the fall in January), day 102 (佐藤さん walks thirty minutes every morning with
+#   美和), day 112 (美和's misshapen おはぎ), day 116 (美和 polite with the player), day 146 (佐藤さん's 柏餅 on Wed 5 May,
+#   三時, with 中島さん and 蓮くん; or 十時 to help make them), day 137 (the player home 1–3 May).
+# Flow: bell → miwa_hi → miwa_bag → take (choice, both fine) → miwa_tokyo → miwa_stay → miwa_news → react (choice;
+#   etiquette: ほとんど休み → react_slip → react_again) → miwa_walk → miwa_gw → gw (choice, both fine) → miwa_kashiwa →
+#   kashiwa (choice, both fine) → miwa_bye → close → done.
+# Speech: 美和 polite and warm (です／ます, 〜んです, 〜ね); the player polite to her (私 is fine for every player in polite
+#   speech, so no male variants).
+# Etiquette point (hedged): calling someone's work from home "almost a holiday" can sound as if their work doesn't count;
+#   people working from home are usually working full days.
+# New canon: 美和 stays at 佐藤さん's from tonight until the end of Golden Week (to Wed 5 May); from May she works from
+#   home four days a week (Tuesdays in the 東京 office); today was an office day; she gave the player a small bag of
+#   焼き菓子 (madeleines) from 東京駅; she will help roll the 柏餅 on the 5th (美和: still not good with her hands).
+# Reads: none. Flags set: none.
+id: day150-miwa
+title: 夜・美和さんのお知らせ
+review: ai-checked
+profiles: [f-f, m-f, m-m]
+start: bell
+readings:
+  八時: はちじ
+  土曜日: どようび
+  月曜日: げつようび
+  一日中: いちにちじゅう
+  東京駅: とうきょうえき
+  焼き菓子: やきがし
+  在宅: ざいたく
+  四日: よっか
+  三日: みっか
+  五日: いつか
+  柏餅: かしわもち
+  火曜日: かようび
+  五月: ごがつ
+  一時間: いちじかん
+senses:
+  在宅: { id: 1296540 }               # 在宅の日: "being at home" (working from home)
+  戻る: { id: 1535880, sense: 2 }     # 子供のころに戻った: "to go back"
+nodes:
+  bell:
+    type: line
+    text: 夜八時。洗い物をしていると、玄関のチャイムが鳴った。のぞき穴から見ると、佐藤さんの娘の、美和さんだった。
+    source: authored
+    hints:
+      ja: 夜、だれかが来ました。佐藤さんの娘さんの、美和さんです。
+      note: 「洗い物」＝食べたあとの、お皿などを洗うこと。「のぞき穴」＝ドアの、外を見る小さい穴。
+      en: Eight at night. I'm washing up when the doorbell rings. Through the peephole I see Miwa-san, Sato-san's daughter.
+    teach: { words: [洗い物, 玄関, 鳴る] }
+    next: miwa_hi
+
+  miwa_hi:
+    type: line
+    speaker: sato-musume
+    text: こんばんは。夜にすみません。すぐ帰りますから。
+    source: authored
+    hints:
+      ja: 美和さんは、夜に来たことをあやまっています。長くはいません。
+      note: 「夜にすみません」＝夜おそくに来て、ごめんなさい（訪ねた時のあいさつ）。
+      en: Good evening. Sorry to call so late. I won't stay long.
+    next: miwa_bag
+
+  miwa_bag:
+    type: line
+    speaker: sato-musume
+    text: これ、よかったら。今日、東京の会社に行ったので、帰りに東京駅で買ってきたんです。小さい焼き菓子ですけど。
+    source: authored
+    hints:
+      ja: 美和さんは、東京駅で買ったお菓子を、あなたにくれました。
+      note: 「よかったら」＝もしよければ（物をあげる時の、やわらかい言い方）。「焼き菓子」＝オーブンで焼いたお菓子。
+      en: This is for you, if you'd like. I went into the Tokyo office today, so I picked these up at Tokyo Station on the way back. Just some little baked sweets.
+    teach: { words: [焼き菓子] }
+    next: take
+
+  # Both fine (not tracked).
+  take:
+    type: choice
+    text: 小さい紙袋の中に、マドレーヌが四つ入っている。
+    source: authored
+    hints:
+      ja: お礼を言って、受け取りましょう。どちらを選んでもいいです。
+      note: 「紙袋」＝紙でできた袋。
+      en: Inside the small paper bag are four madeleines.
+    teach: { words: [紙袋] }
+    options:
+      - { text: えっ、いいんですか？ ありがとうございます。いただきます。, en: "Oh, are you sure? Thank you. I'll gladly take them.", next: miwa_tokyo }
+      - { text: わあ、おいしそう。わざわざ、ありがとうございます。, en: "Oh, they look delicious. Thank you for going to the trouble.", next: miwa_tokyo }
+
+  miwa_tokyo:
+    type: line
+    speaker: sato-musume
+    text: いえいえ。いつも母のことを気にかけてくださって、そのお礼です。
+    source: authored
+    hints:
+      ja: 美和さんは、あなたがいつもお母さんのことを心配してくれるので、そのお礼だと言っています。
+      note: 「気にかける」＝その人のことを、いつも心配して、考えている。「くださって」＝くれて（ていねいな言い方）。
+      en: Not at all. It's a thank-you for always keeping an eye on my mother.
+    teach: { words: [お礼] }
+    next: miwa_stay
+
+  miwa_stay:
+    type: line
+    speaker: sato-musume
+    text: 今夜から連休が終わるまで、母の所に泊まるんです。近くに住んでいるのに、変ですよね。でも、子供のころに戻ったみたいで、ちょっと楽しいんです。
+    source: authored
+    hints:
+      ja: 美和さんは、休みの間、お母さんの家で寝ます。子供の時のようで、楽しいそうです。
+      note: 「泊まる」＝自分の家ではない所で、夜をすごす。「〜みたい」＝〜のよう。
+      en: From tonight until the holidays are over, I'm staying at Mum's. Odd, when I live so close, isn't it. But it feels like being a kid again, and it's kind of fun.
+    teach: { words: [今夜, 泊まる, 戻る] }
+    next: miwa_news
+
+  miwa_news:
+    type: line
+    speaker: sato-musume
+    text: それと、ちょっとうれしいことがあって。五月から、在宅の日が、週三日から四日になるんです。会社に行くのは、火曜日だけ。
+    source: authored
+    hints:
+      ja: 美和さんは、五月から、家で仕事をする日が増えます。会社に行くのは、一週間に一日だけです。
+      note: 「在宅」＝ここでは、会社に行かないで、家で仕事をすること。「週三日」＝一週間に三日。
+      en: And there's a bit of good news. From May my work-from-home days go up from three a week to four. I'll only go into the office on Tuesdays.
+    teach: { words: [在宅, 週] }
+    next: react
+
+  # The slip: calling work from home "almost a holiday". react_again offers the two others.
+  react:
+    type: choice
+    text: 美和さんは、東京まで、電車で一時間かかる。
+    source: authored
+    hints:
+      ja: 美和さんの、うれしいニュースです。いっしょに喜びましょう。
+      note: 「〜かかる」＝時間やお金が、それだけ要る。
+      en: It takes Miwa-san an hour by train to get to Tokyo.
+    options:
+      - { text: よかったですね！ 電車に乗る日が減ると、楽になりますね。, en: "That's great! Fewer days on the train will make things easier.", next: miwa_walk }
+      - { text: おめでとうございます。佐藤さんも、きっと喜んでいますね。, en: "Congratulations. I bet Sato-san's pleased too.", next: miwa_walk }
+      - text: 四日も家なら、ほとんど休みみたいなものですね。うらやましい！
+        en: "Four days at home — that's practically a holiday. I'm jealous!"
+        next: react_slip
+        etiquette:
+          ja: 家で仕事をしている人に「ほとんど休みみたい」と言うと、その人の仕事を軽く見ているように聞こえることがあります。在宅でも、ふつうは会社と同じように、一日中働いています。
+          en: Telling someone who works from home that it's "practically a holiday" can sound as if their work doesn't count. People working from home are usually putting in full days, just as at the office.
+
+  react_slip:
+    type: line
+    speaker: sato-musume
+    text: ふふ、よく言われます。でも、家でも、朝から夕方まで、ずっと会議なんですよ。
+    source: authored
+    hints:
+      ja: 美和さんは笑っていますが、家でも一日中、仕事をしていると言っています。
+      note: 「よく言われる」＝いろいろな人から、何度も言われる。「会議」＝みんなで集まって、話し合うこと。
+      en: Heh, people say that a lot. But even at home, I'm in meetings from morning till evening.
+    teach: { words: [会議] }
+    next: react_again
+
+  react_again:
+    type: choice
+    text: 軽く言ってしまった。在宅でも、仕事は仕事だ。
+    source: authored
+    hints:
+      ja: 言い直して、美和さんのニュースを、いっしょに喜びましょう。
+      note: 「仕事は仕事」＝どこでしても、仕事であることは同じ。
+      en: That came out too lightly. Working from home is still work.
+    options:
+      - { text: すみません、そうですよね。でも、電車に乗る日が減ると、楽になりますね。, en: "Sorry, of course. But fewer days on the train will make things easier.", next: miwa_walk }
+      - { text: すみません。でも、本当によかったですね。佐藤さんも、きっと喜んでいますね。, en: "Sorry. But it really is good news. I bet Sato-san's pleased too.", next: miwa_walk }
+
+  miwa_walk:
+    type: line
+    speaker: sato-musume
+    text: ええ。通勤の時間が減る分、朝、母と散歩する日も増やせます。母は、「毎朝来なさい」なんて言っていますけど。
+    source: authored
+    hints:
+      ja: 会社に行く日が少なくなるので、お母さんと朝、散歩する日を多くできます。
+      note: 「通勤」＝家から会社に行ったり、帰ったりすること。「〜分」＝〜だけ（減った量の代わりに）。「増やす」＝数を多くする。
+      en: Yes. With less time spent commuting, I can go walking with Mum on more mornings. Mum's saying, "Come every morning," mind you.
+    teach: { words: [通勤, 減る, 散歩] }
+    next: miwa_gw
+
+  miwa_gw:
+    type: line
+    speaker: sato-musume
+    text: '{player}さんは、土曜日からご実家なんですよね。母から聞きました。'
+    source: authored
+    hints:
+      ja: 美和さんは、あなたが土曜日から実家に帰ることを、佐藤さんから聞いています。
+      note: 「ご実家」＝相手の実家（ていねいな言い方）。「〜んですよね」＝聞いたことを、確かめる言い方。
+      en: You're off to your family's from Saturday, aren't you? Mum told me.
+    teach: { words: [実家] }
+    next: gw
+
+  # Both fine (not tracked).
+  gw:
+    type: choice
+    text: 土曜日から月曜日まで、実家に帰る。
+    source: authored
+    hints:
+      ja: 休みの予定を話しましょう。どちらを選んでもいいです。
+      note: 「予定」＝これからすることとして、決めていること。
+      en: I'm going home from Saturday to Monday.
+    options:
+      - { text: はい、三日まで帰ります。三日の夜には、戻ってきます。, en: "Yes, I'm going until the 3rd. I'll be back on the night of the 3rd.", next: miwa_kashiwa }
+      - { text: はい。三日だけですけど、家族とゆっくりしてきます。, en: "Yes. Only three days, but I'll have a relaxing time with my family.", next: miwa_kashiwa }
+
+  miwa_kashiwa:
+    type: line
+    speaker: sato-musume
+    text: 五日の柏餅、私も手伝うことになったんです。母は、私の手が不器用なのを、よく知っているはずなんですけど。
+    source: authored
+    hints:
+      ja: 美和さんも、五日に柏餅を作るのを手伝います。でも、作るのは上手ではないそうです。
+      note: 「〜ことになった」＝そう決まった。「不器用」＝手で細かいことをするのが、上手ではない。「はず」＝きっとそうだと思う。
+      en: I've ended up helping with the kashiwa mochi on the 5th too. Even though Mum must know perfectly well how clumsy I am with my hands.
+    teach: { words: [柏餅, 手伝う, 不器用] }
+    next: kashiwa
+
+  # Both fine (not tracked).
+  kashiwa:
+    type: choice
+    text: 美和さんは、困ったように笑っている。
+    source: authored
+    hints:
+      ja: 美和さんに、やさしく答えましょう。どちらを選んでもいいです。
+      note: 「困ったように」＝困っているような顔で。
+      en: Miwa-san laughs, looking a little troubled.
+    options:
+      - { text: 形なんて、気にしなくていいと思いますよ。みんなで作るのが楽しいんですから。, en: "I don't think the shape matters. Making them together is the fun part.", next: miwa_bye }
+      - { text: 私も上手じゃないので、一緒に教えてもらいましょう。, en: "I'm not good at it either, so let's both get taught.", next: miwa_bye }
+
+  miwa_bye:
+    type: line
+    speaker: sato-musume
+    text: ありがとうございます。じゃあ、五日に。おやすみなさい。気をつけて、行ってきてくださいね。
+    source: authored
+    hints:
+      ja: 美和さんは、お礼を言って、帰ります。五日に、また会います。
+      note: 「行ってきてください」＝行って、また帰ってきてください（旅行に行く人へのあいさつ）。
+      en: Thank you. See you on the 5th, then. Good night. Have a safe trip home.
+    next: close
+
+  close:
+    type: line
+    text: ドアを閉めて、マドレーヌを一つ食べた。バターの香りがする。残りは、実家に行く前の朝ご飯にしよう。
+    source: authored
+    hints:
+      ja: もらったお菓子を、一つ食べました。残りは、土曜日の朝に食べます。
+      note: 「香り」＝いいにおい。「残り」＝使ったり食べたりしたあとに、まだあるもの。
+      en: I close the door and eat one madeleine. It smells of butter. I'll save the rest for breakfast before I head home.
+    teach: { words: [香り, 残り] }
+    next: done
+
+  done:
+    type: end

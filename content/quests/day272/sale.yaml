@@ -1,0 +1,365 @@
+# Day 272, 昼 in 駅前の商店街 (Saturday 28 August 2027; station slot `away: station-shops`, all profiles; story ruling 7
+#   and ruling 1; C T). News 272: 夏の終わりセール. Sunny every day since the typhoon (controller note); still hot.
+#   - The 商店街's 夏の終わりセール, Sat 28–Sun 29 (controller rulings): summer goods half price — 浴衣, うちわ, 日傘,
+#     サンダル out in front of the shops with red 「半額」 tags. 中村さん mentioned it last night (day271-maruya).
+#   - At a rack of half-price 浴衣 she stops, but she has one already (canon 230; worn twice, 237/244): 浴衣なんて、来年の
+#     夏まで着ないし…… (target). The 日傘 she has too (canon 255/257), so she walks on.
+#   - The 手ぬぐい shop (canon 252; unnamed; the 店の人 polite) has changed its walls from summer patterns to autumn ones
+#     (とんぼ, 紅葉, 月とうさぎ for the 十五夜, Wed 15 Sep); 外はまだ暑いのに、もう秋のような気がする (target). The 店の人:
+#     every year when she puts these out, it feels as if summer is over (target).
+#   - The 会長さん (canon 244/252: plain and warm, かい／だい, a navy 手ぬぐい round his neck; calls her お隣さん) asks after
+#     父's 手ぬぐい; reads `papa_tenugui` (inaho | tonbo | unset, as canon 257/258: 父 wore it round his neck in the
+#     田んぼ). He plays himself down: 年寄りなんか、一年中この手ぬぐいさ (target).
+#   - The summer patterns in a basket at the door, half price (金魚, 花火, 朝顔). Calling them 売れ残り to the 店の人 is the
+#     slip → staff_slip → c_pick_again. She buys one for herself (金魚 | 朝顔; not tracked).
+#   - The tag: 【夏の柄　半額】一枚　千百円（税込）→ 半額 (canon 252's price). Typed, to the 会長さん (年を取ると、暗算が
+#     さっぱりでね): 五百五十円. Branch: 二枚で千百円 → kaicho_two (he buys one too either way).
+#   - Close: the 会長さん: the sale runs to tomorrow; from next week the 商店街 puts up autumn decorations. Outside the
+#     arcade the sky looks high; she wipes her forehead with the new 手ぬぐい.
+# Canon before today: 230/237/244 (her 浴衣), 244/252 (the 会長さん, the shop, 千百円), 255–258 (父's 手ぬぐい), 271 maruya.
+# Flow: open → n_banner (document) → n_stalls → n_yukata (g-nanka-nante) → n_shop → kaicho_in → b_papa → papa_inaho |
+#   b_papa2 → papa_tonbo | papa_plain → kaicho_glad → kaicho_nanka (g-nanka-nante) → n_autumn (g-you-na-ki-ga-suru) →
+#   staff_autumn (g-you-na-ki-ga-suru) → n_box → c_pick (choice; etiquette: 売れ残り → staff_slip → c_pick_again) → n_tag
+#   (document) → q_half (typed; branch 二枚で千百円 → kaicho_two) → kaicho_price → kaicho_bye → close → done.
+# Grammar (bring-back targets, nodes every profile sees, no variants):
+#   g-you-na-ki-ga-suru: n_autumn (この店の中は、もう秋のような気がする), staff_autumn (夏が終わったような気がする). New vs
+#     day81 (田中先輩 quiet) and day165 (藤井さん's presentation): the change of season in a shop.
+#   g-nanka-nante: n_yukata (浴衣なんて、来年の夏まで着ないし), kaicho_nanka (年寄りなんか、一年中この手ぬぐいさ). New vs
+#     day97 (relatives) and day167 (金魚すくい at the shrine): sale shopping, an old man playing himself down.
+# Speech: the 店の人 polite shop speech; the 会長さん plain and warm with かい／だい (no first person); the player polite
+#   to both; narration with 私 (used for every profile); no variants.
+# Etiquette point (hedged): calling sale goods 売れ残り (leftovers) to the shop's face can sound as if you look down on
+#   them; people tend to say セール or お買い得 instead.
+# Reads: `papa_tenugui` (inaho | tonbo | unset). Flags set: none.
+id: day272-sale
+title: 昼・夏の終わりセール
+review: ai-checked
+start: open
+readings:
+  商店街: しょうてんがい
+  手ぬぐい: てぬぐい
+  会長さん: かいちょうさん
+  田んぼ: たんぼ
+  稲穂: いなほ
+  紺: こん
+  柄: がら
+  一枚: いちまい
+  二枚: にまい
+  千百円: せんひゃくえん
+  五百五十円: ごひゃくごじゅうえん
+  八月二十八日: はちがつにじゅうはちにち
+  二十九日: にじゅうくにち
+  十五夜: じゅうごや
+  夏物: なつもの
+  日傘: ひがさ
+  金魚: きんぎょ
+  朝顔: あさがお
+  紅葉: もみじ
+  年寄り: としより
+  暗算: あんざん
+  売れ残り: うれのこり
+  一年中: いちねんじゅう
+  お父さん: おとうさん
+  札: ふだ
+  額: ひたい
+senses:
+  柄: { id: 1508300, sense: 1 }       # 秋の柄: "pattern, design"
+  札: { id: 1298970, sense: 2 }       # 「半額」の札: "label, tag"
+  紅葉: { id: 2857870, sense: 2 }     # 紅葉の柄: "red leaves (of autumn)"
+  額: 1207510                         # 額の汗: "forehead"
+  くたびれる: { id: 1003810, sense: 2 }  # 手ぬぐいがくたびれる: "to become worn out"
+  のぞく: { id: 1470840, sense: 3 }   # のぞきに来る: "to peek into (a shop)"
+nodes:
+  open:
+    type: line
+    text: 土曜日の昼。台風のあとは、毎日いい天気だ。商店街のアーケードには、朝から人が多い。
+    source: authored
+    hints:
+      ja: 土曜日のお昼です。晴れています。商店街に、人がたくさんいます。
+      note: 「アーケード」＝屋根のある、店が並ぶ道。「台風」＝強い風と雨が来る、大きな嵐。
+      en: Saturday, midday. It's been fine every day since the typhoon. The shopping street's arcade has been busy since the morning.
+    teach: { words: [台風, アーケード] }
+    next: n_banner
+
+  n_banner:
+    type: line
+    style: document
+    text: 【夏の終わりセール】八月二十八日（土）・二十九日（日）　夏物　半額！
+    source: authored
+    hints:
+      ja: セールの旗です。今日と明日、夏の物が半分の値段です。
+      note: 「夏物」＝夏に使う服や物。「半額」＝半分の値段。
+      en: "[End-of-summer sale] Sat 28 and Sun 29 August: summer goods half price!"
+    teach: { words: [夏物, 半額] }
+    next: n_stalls
+
+  n_stalls:
+    type: line
+    text: 店の前に、浴衣、うちわ、日傘、サンダルが並んでいる。どれにも、赤い「半額」の札がついている。
+    source: authored
+    hints:
+      ja: 店の前に、夏の物がたくさん置いてあります。みんな、半分の値段です。
+      note: 「日傘」＝日の光をよける傘。「札」＝字が書いてある、小さい紙や板。
+      en: In front of the shops there are yukata, paper fans, parasols and sandals. Every one has a red "half price" tag on it.
+    teach: { words: [浴衣, うちわ, 日傘, 札] }
+    next: n_yukata
+
+  n_yukata:
+    type: line
+    text: 浴衣の前で、足が止まった。でも、浴衣は、花火の時のが一枚ある。浴衣なんて、来年の夏まで着ないし……。日傘も、もう持っている。
+    source: authored
+    hints:
+      ja: 浴衣は安いです。でも、もう一枚持っています。来年の夏まで、着ません。
+      note: 「Nなんて」＝Nを、たいしたことがないように言う話し言葉。「足が止まる」＝見たくなって、止まってしまう。
+      en: My feet stop in front of the yukata. But I've already got one, from the fireworks. A yukata, I won't wear one again till next summer anyway… And I've already got a parasol.
+    teach: { words: [止まる], grammar: [g-nanka-nante] }
+    next: n_shop
+
+  n_shop:
+    type: line
+    text: 手ぬぐいの店の前まで来た。入り口の手ぬぐいが、金魚や花火から、とんぼや紅葉やうさぎの柄に変わっている。
+    source: authored
+    hints:
+      ja: 手ぬぐいの店に来ました。入り口の手ぬぐいの柄が、夏のものから、秋のものになっています。
+      note: 「柄」＝布などの模様。「紅葉」＝秋に赤くなる木の葉。「とんぼ」＝羽が四枚の、細長い虫。
+      en: I've come as far as the tenugui shop. The tenugui at the entrance have changed from goldfish and fireworks to dragonflies, maple leaves and rabbits.
+    teach: { words: [入り口, 紅葉, 柄] }
+    next: kaicho_in
+
+  kaicho_in:
+    type: line
+    speaker: 会長さん
+    text: おや、お隣さんじゃないかい。セールに来てくれたのかい。……そうだ、お父さん、あの手ぬぐい、使ってくれたかい？
+    source: authored
+    hints:
+      ja: 商店街の会長さんに会いました。お父さんが手ぬぐいを使っているか、聞いています。
+      note: 「〜かい？」＝〜か？（年上の人の、親しい言い方）。「お隣さん」＝盆踊りで隣だった人、という意味の呼び方。
+      en: Well, if it isn't my neighbour from the dance. Come for the sale, have you? …Oh yes, did your father use that tenugui?
+    next: b_papa
+
+  b_papa:
+    type: branch
+    if: { flag: papa_tenugui, equals: inaho }
+    then: papa_inaho
+    else: b_papa2
+
+  b_papa2:
+    type: branch
+    if: { flag: papa_tenugui, equals: tonbo }
+    then: papa_tonbo
+    else: papa_plain
+
+  papa_inaho:
+    type: line
+    text: お盆の間、父は毎朝、金色の稲穂の手ぬぐいを首にかけて、田んぼに出ていた。そう話すと、会長さんの目が細くなった。
+    source: authored
+    hints:
+      ja: お父さんは、毎朝、稲穂の手ぬぐいを首にかけて、田んぼに行きました。会長さんは、うれしそうです。
+      note: 「首にかける」＝首のまわりに、かけておく。「目が細くなる」＝うれしくて、にこにこする。
+      en: All through Obon Dad wore the golden rice-ear tenugui round his neck out to the paddies every morning. When I tell him, the chairman's eyes crinkle.
+    teach: { words: [首] }
+    next: kaicho_glad
+
+  papa_tonbo:
+    type: line
+    text: お盆の間、父は毎朝、紺のとんぼの手ぬぐいを首にかけて、田んぼに出ていた。そう話すと、会長さんの目が細くなった。
+    source: authored
+    hints:
+      ja: お父さんは、毎朝、とんぼの手ぬぐいを首にかけて、田んぼに行きました。会長さんは、うれしそうです。
+      note: 「首にかける」＝首のまわりに、かけておく。「紺」＝暗い青。
+      en: All through Obon Dad wore the navy dragonfly tenugui round his neck out to the paddies every morning. When I tell him, the chairman's eyes crinkle.
+    teach: { words: [首] }
+    next: kaicho_glad
+
+  papa_plain:
+    type: line
+    text: お盆の間、父は毎朝、あの手ぬぐいを首にかけて、田んぼに出ていた。そう話すと、会長さんの目が細くなった。
+    source: authored
+    hints:
+      ja: お父さんは、毎朝、手ぬぐいを首にかけて、田んぼに行きました。会長さんは、うれしそうです。
+      note: 「首にかける」＝首のまわりに、かけておく。
+      en: All through Obon Dad wore that tenugui round his neck out to the paddies every morning. When I tell him, the chairman's eyes crinkle.
+    teach: { words: [首] }
+    next: kaicho_glad
+
+  kaicho_glad:
+    type: line
+    speaker: 会長さん
+    text: そうかい、そうかい。うれしいねえ。手ぬぐいはね、しまっておくより、汗をふいてこそだよ。
+    source: authored
+    hints:
+      ja: 会長さんは、手ぬぐいを使ってもらえて、うれしいです。手ぬぐいは、使うのが一番だ、と言っています。
+      note: 「しまう」＝使わないで、入れておく。「〜てこそ」＝〜して、はじめて意味がある。
+      en: Is that so, is that so. That makes me happy. A tenugui's for wiping sweat, not for keeping in a drawer.
+    teach: { words: [汗, ふく] }
+    next: kaicho_nanka
+
+  kaicho_nanka:
+    type: line
+    speaker: 会長さん
+    text: 年寄りなんか、夏も冬も、一年中この手ぬぐいさ。もう、何年首にかけてるか、わからないよ。
+    source: authored
+    hints:
+      ja: 会長さんは、自分は一年中、同じ手ぬぐいを使っている、と笑って言っています。
+      note: 「Nなんか」＝Nを、たいしたことがないように言う話し言葉。ここでは、自分のことを軽く言っています。「年寄り」＝年を取った人。「一年中」＝一年の間、ずっと。
+      en: Old folk like me, summer or winter, it's this tenugui all year round. I couldn't tell you how many years it's been round my neck.
+    teach: { words: [年寄り, 一年中], grammar: [g-nanka-nante] }
+    next: n_autumn
+
+  n_autumn:
+    type: line
+    text: 店の中も、壁の手ぬぐいが、秋の柄に変わっていた。外はまだ暑いのに、この店の中は、もう秋のような気がする。
+    source: authored
+    hints:
+      ja: 店の中の手ぬぐいも、秋の柄です。外は暑いです。でも、店の中は、秋みたいに感じます。
+      note: 「普通形＋ような気がする」＝はっきりしないけれど、そう感じる。名詞は「Nのような気がする」。「壁」＝部屋のまわりの、立っている面。
+      en: Inside, too, the tenugui on the walls have changed to autumn patterns. It's still hot outside, but in here it somehow feels like autumn already.
+    teach: { words: [壁], grammar: [g-you-na-ki-ga-suru] }
+    next: staff_autumn
+
+  staff_autumn:
+    type: line
+    speaker: 店の人
+    text: いらっしゃいませ。毎年、この柄を壁に出すと、夏が終わったような気がするんです。九月の十五夜に合わせて、月とうさぎも出しました。
+    source: authored
+    hints:
+      ja: 店の人は、秋の柄を出すと、夏が終わったと感じるそうです。十五夜のために、月とうさぎの柄もあります。
+      note: 「〜ような気がする」＝なんとなく、そう感じる。「十五夜」＝九月ごろの、月がきれいな夜。お月見をする。「〜に合わせて」＝〜の時に、ちょうどいいように。
+      en: Welcome. Every year, once I put these patterns on the walls, it feels as if summer's over. I've put out the moon and rabbits too, in time for the harvest moon in September.
+    teach: { words: [十五夜, 合わせる], grammar: [g-you-na-ki-ga-suru] }
+    next: n_box
+
+  n_box:
+    type: line
+    text: 入り口の横のかごに、夏の柄が入っている。金魚、花火、朝顔。「半額」の札がついている。
+    source: authored
+    hints:
+      ja: かごの中に、夏の柄の手ぬぐいがあります。半分の値段です。
+      note: 「かご」＝竹などで作った入れ物。「朝顔」＝夏の朝に咲く花。
+      en: 'In a basket beside the entrance are the summer patterns: goldfish, fireworks, morning glories. They have "half price" tags on them.'
+    teach: { words: [金魚, 朝顔] }
+    next: c_pick
+
+  # Options 1 and 2 fine (not tracked); option 3 (売れ残り to the 店の人) is the slip → staff_slip → c_pick_again.
+  c_pick:
+    type: choice
+    text: 自分用に、一枚ほしくなった。毎日の汗ふきに、ちょうどいい。
+    source: authored
+    hints:
+      ja: 自分のための手ぬぐいを、店の人に頼みましょう。
+      note: 「自分用」＝自分で使うための物。「セール品」＝セールで、安くなっている物。
+      en: I find I want one for myself. Just right for wiping sweat every day.
+    options:
+      - { text: すみません、この金魚の柄を一枚お願いします。, en: "Excuse me, one of these goldfish ones, please.", next: n_tag }
+      - { text: すみません、この朝顔の柄を一枚お願いします。, en: "Excuse me, one of these morning-glory ones, please.", next: n_tag }
+      - text: これ、売れ残りだから、安いんですね。一枚お願いします。
+        en: "These are cheap because they're leftovers, right? One, please."
+        next: staff_slip
+        etiquette:
+          ja: セールの品を、店の人の前で「売れ残り」と言うと、お店の品物を軽く見ているように聞こえることがあります。「セール品」「お買い得」などと言うことが多いです。
+          en: Calling sale goods "leftovers" in front of the shop staff can sound as if you look down on their stock. People tend to say "sale items" or "a good buy" instead.
+
+  staff_slip:
+    type: line
+    speaker: 店の人
+    text: 売れ残り……まあ、そうとも言いますけど。夏の柄も、一年中、ちゃんと使えますよ。
+    source: authored
+    hints:
+      ja: 店の人は、少し困った顔をしました。夏の柄も、いつでも使える、と言っています。
+      note: 「売れ残り」＝売れないで、残った物。「そうとも言う」＝そういう言い方もある。
+      en: Leftovers… well, I suppose you could call them that. But the summer patterns are perfectly good all year round, you know.
+    teach: { words: [売れ残り] }
+    next: c_pick_again
+
+  c_pick_again:
+    type: choice
+    text: 言い方が悪かった。
+    source: authored
+    hints:
+      ja: 店の人に、あやまって、言い直しましょう。
+      note: 「お買い得」＝値段のわりに、とてもいい物。
+      en: That came out badly.
+    options:
+      - { text: すみません、失礼しました。この金魚の柄、お買い得ですね。一枚お願いします。, en: "Sorry, that was rude of me. This goldfish one is a real bargain. One, please.", next: n_tag }
+      - { text: すみません。朝顔の柄、とてもきれいです。一枚お願いします。, en: "Sorry. The morning-glory one is really pretty. One, please.", next: n_tag }
+
+  n_tag:
+    type: line
+    style: document
+    text: 【夏の柄　半額】手ぬぐい　一枚　千百円（税込）→　半額
+    source: authored
+    hints:
+      ja: 値札です。千百円の手ぬぐいが、半分の値段になります。
+      note: 「税込」＝税金が入った値段。「→」＝こうなる、という印。
+      en: "[Summer patterns: half price] Tenugui, 1,100 yen each (tax incl.) → half price"
+    teach: { words: [税込] }
+    next: q_half
+
+  # Typed: half of 千百円 = 五百五十円. Branch: two for the price of one tag (二枚で千百円) → kaicho_two.
+  q_half:
+    type: input
+    speaker: 会長さん
+    text: 半額だと、いくらになるんだい？ 千百円の半分は……いやあ、年を取ると、暗算がさっぱりでね。
+    source: authored
+    hints:
+      ja: 千百円の半分は、いくらですか。「〜円です」と答えましょう。
+      note: 「半額」＝半分の値段。「暗算」＝紙に書かないで、頭の中で計算すること。「さっぱり」＝ここでは、まったくできない。
+      en: So what does half price come to? Half of eleven hundred is… ah, when you get old, mental arithmetic goes right out of the window.
+    accept:
+      - prefix: ['', 一枚, 半額で, 半額だと, 税込みで, 一枚、税込みで]
+        core: [五百五十円, 五百五十円です, 五百五十円ですね, 五百五十円になります, 五百五十円だと思います, 五百五十円みたいです, 五百五十円だそうです, 五百五十円でした, 五百五十円でございます]
+    next: kaicho_price
+    branches:
+      - accept:
+          - prefix: ['', 半額だと, 半額なので]
+            core: [二枚で千百円, 二枚で千百円です, 二枚で千百円ですね, 二枚で千百円になります, 二枚買うと千百円です, 二枚買うと千百円]
+        next: kaicho_two
+
+  kaicho_two:
+    type: line
+    speaker: 会長さん
+    text: 二枚で、一枚の値段かい。うまいこと言うねえ。一枚なら、五百五十円か。
+    source: authored
+    hints:
+      ja: 会長さんは、二枚で千百円なら、一枚は五百五十円だ、とわかりました。
+      note: 「うまいこと言う」＝上手な言い方をする。
+      en: Two for the price of one, eh? Nicely put. So one's five hundred and fifty.
+    next: kaicho_price
+
+  kaicho_price:
+    type: line
+    speaker: 会長さん
+    text: 五百五十円かい。こりゃあ、安い。よし、一枚もらおうかな。首のが、もうだいぶくたびれてきたからね。
+    source: authored
+    hints:
+      ja: 会長さんも、安いので、一枚買うことにしました。今の手ぬぐいは、古くなっています。
+      note: 「こりゃあ」＝これは（話し言葉）。「くたびれる」＝古くなって、よれよれになる。「だいぶ」＝かなり。
+      en: Five fifty, eh? Now that's cheap. Right, I'll have one too. The one round my neck's getting rather worn.
+    teach: { words: [くたびれる, だいぶ] }
+    next: kaicho_bye
+
+  kaicho_bye:
+    type: line
+    speaker: 会長さん
+    text: セールは、明日までだよ。来週からは、商店街も、秋の飾りに変わるんだ。また、のぞきに来ておくれ。
+    source: authored
+    hints:
+      ja: セールは明日までです。来週から、商店街は秋の飾りになります。また来てください、と言っています。
+      note: 「飾り」＝きれいに見せるために、置いたりかけたりする物。「のぞく」＝ちょっと見に行く。「〜ておくれ」＝〜てください（年上の人の、親しい言い方）。
+      en: The sale's on till tomorrow. From next week the whole street switches to autumn decorations. Come and have a look again.
+    teach: { words: [飾り, のぞく] }
+    next: close
+
+  close:
+    type: line
+    text: アーケードを出ると、空が高かった。まだ暑い。買ったばかりの手ぬぐいで、額の汗をふいた。
+    source: authored
+    hints:
+      ja: 外の空は、高く見えます。まだ暑いので、新しい手ぬぐいで汗をふきました。
+      note: 「額」＝顔の、目の上の部分。「〜たばかり」＝〜して、すぐ。
+      en: When I come out of the arcade, the sky looks high. It's still hot. I wipe the sweat from my forehead with the tenugui I've just bought.
+    teach: { words: [額] }
+    next: done
+
+  done:
+    type: end

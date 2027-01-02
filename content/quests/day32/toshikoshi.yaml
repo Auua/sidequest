@@ -1,0 +1,421 @@
+# Day 32, 夜 at the 実家 (Thursday 31 December 2026, 大晦日): 年越しそば with the family (no-walk slot, away: jikka).
+# All profiles (no partner, no gendered wording; the player's lines avoid first-person pronouns).
+# Canon before tonight: she has been at the 実家 since the 29th (story rulings 1–2); she and 母 shopped for the おせち on the
+#   30th (day31-kaidashi); 母 makes the おせち on the 30th and 大晦日 and packs it into the 重箱 on 大晦日's night
+#   (day22-mama-call); the family: 父 (`chichi`, stiff polite speech even at home), 母 (`mama`), おばあちゃん (`obaachan`,
+#   父's mother, lives with them). She cooks for herself in town (肉じゃが, day 7).
+# Flow: open (七時, the おせち packed, the smell of だし) → wash (母: ネギを切って, その前に手を洗いなさい) → wash_reply (choice,
+#   both fine) → mama_child (いくつになっても子どもは子ども; ネギは細く) → boil (母 boils the soba 時計を見ながら) → why_q (typed:
+#   どうして年越しそばを食べるか、知ってる？): 知らない／知りません／忘れた → mama_why; 知っている／the reason itself (長生き,
+#   細く長く) is correct Japanese too and branches to knew; both → why_more (細く長く; 一年の苦労を切る; 新しい年を迎える) →
+#   grandma_in (おばあちゃん: 何か手伝おうか) → mama_grandma (母 to her mother-in-law: 座っていてください, not なさい) →
+#   grandma_dad (おばあちゃん to her son: テレビばかり見ていないで、手伝いなさい) → dad_help (父: はい。お皿を出します) → sit (母:
+#   早く座りなさい、冷めちゃう) → itadaki (choice; etiquette: starting alone before everyone is seated) → itadaki_again → eat
+#   (her thought: あったかいなあ…おいしいなあ; ruling 5's Sなあ line) → obaachan_eat (たくさん食べなさい; 向こうでちゃんと食べてる？)
+#   → eat_reply (choice, both fine) → obaachan_jisui → kohaku (紅白歌合戦, a young singer she doesn't know) → singer_q (typed:
+#   ask おばあちゃん この歌手、知ってる？) → grandma_no (知らないねえ) → dad_knows (父: 私は知っていますよ; 母 teases) → bed
+#   (十時: おばあちゃん goes to bed; 早く寝なさい) → bed_reply (choice) → done.
+# Grammar: g-nasai (new, vault "Vなさい (kasky, ohje)": wash, grandma_dad, sit, obaachan_eat, bed; mama_grandma shows the
+#   polite 〜てください to an elder instead), g-shitte-iru (new, vault "知っています・知りません (tietää)": why_q, mama_why, knew,
+#   singer_q, grandma_no, dad_knows), g-naa (new, vault "Sなあ (tunteen huudahdus)": eat; also day32-yoi-otoshi).
+#   Review: g-nagara (boil: 時計を見ながら; kohaku: 紅白を見ながら).
+# Carried over: 鍋, 準備 (day 28), 自炊 (day 7 cooking), 実家.
+# Etiquette point: at a family meal many people wait until everyone is seated and say いただきます together; starting alone
+#   can feel a little rude (hedged; some families don't mind).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 32 toshikoshi"): 大晦日 七時, the おせち already packed in the 重箱; she cut the ネギ, 母
+#   boiled the soba (二人前 per pot, not stated); the toppings: ネギ, かまぼこ, えび天 (bought); 紅白 on TV; おばあちゃん went to
+#   bed at about 十時 and told her not to stay up late; 父 claims to know the young singer.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ and expands contractions (知ってる → 知っている). A
+#   bare うん／はい／ううん skips the drilled 知っている／知らない and is in no list (tested as rejected).
+# validate warnings kept: "えび天" (no JMdict entry; an authored gloss pin, read えびてん) and "せる" (落ち着かせる in
+#   itadaki_again's note, the causative; read and shown correctly). Neither changes furigana.
+id: day32-toshikoshi
+title: 大晦日・年越しそば
+review: ai-checked
+presentation: dialogue
+start: open
+readings:
+  大晦日: おおみそか
+  年越しそば: としこしそば
+  七時: しちじ
+  十時: じゅうじ
+  重箱: じゅうばこ
+  紅白歌合戦: こうはくうたがっせん
+  紅白: こうはく
+  長生き: ながいき
+  えび天: えびてん
+  自炊: じすい
+  一人: ひとり
+  笑: わら              # （笑） is read わら
+  夜更かし: よふかし
+  一年: いちねん
+  向こう: むこう
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  鍋: { id: 1459720, sense: 1 }      # 大きい鍋で: "pot, pan", not the hot-pot dish
+  苦労: { id: 1244680, sense: 1 }    # 一年の苦労: "trouble, hardship"
+  迎える: { id: 1253190, sense: 4 }  # 新しい年を迎える: "to reach (a time); to enter (a new era)", as in day29-shigoto-osame
+  向こう: { id: 1277140, sense: 2 }
+  えび天: { gloss: "prawn tempura (as a topping)" }  # no JMdict entry (海老天 neither)  # 向こうでは (in the town where she lives): "over there; the other place"
+nodes:
+  open:
+    type: line
+    text: 大晦日の夜、七時。おせちは、さっき母と重箱に詰め終わった。台所から、だしのいい匂いがする。今夜は、年越しそばだ。
+    source: authored
+    hints:
+      ja: 一年の最後の日の夜です。お正月の料理は、もう箱に入れました。台所では、そばのつゆのいい匂いがします。
+      note: 「大晦日」＝十二月三十一日、一年の最後の日。「詰め終わる」＝全部入れ終わる。「年越しそば」＝大晦日の夜に食べるそば。
+      en: New Year's Eve, seven o'clock. Mum and I finished packing the osechi into the tiered boxes a little while ago. There's a lovely smell of dashi from the kitchen. Tonight it's New Year's Eve soba.
+    teach: { words: [大晦日, 重箱, 匂い, 年越しそば] }
+    next: wash
+
+  wash:
+    type: line
+    speaker: mama
+    text: あ、{player}、ちょうどよかった。ネギを切ってくれる？ その前に、手を洗いなさい。
+    source: authored
+    hints:
+      ja: 母が、ネギを切って、と頼んでいます。でも、先に手を洗ってね、と言っています。
+      note: 「洗いなさい」＝洗って（親が子どもに言う言い方）。「洗います」の「ます」を取って「なさい」をつけます。「ちょうどよかった」＝いい時に来た。
+      en: Oh, perfect timing. Could you cut the spring onions? Wash your hands first.
+    teach: { words: [ネギ], grammar: [g-nasai] }
+    next: wash_reply
+
+  # Both are fine.
+  wash_reply:
+    type: choice
+    source: authored
+    hints:
+      ja: 母に返事をしましょう。家族なので、くだけた言い方で大丈夫です。
+      note: 「はーい」＝家族や友だちへの、のばした「はい」。「〜んだけど」＝少し言いたいことがある時の終わり方。
+      en: Answer your mother.
+    options:
+      - text: はーい。……もう子どもじゃないんだけど（笑）
+        en: Okaaay. ...I'm not a kid any more, you know (lol).
+        next: mama_child
+      - text: はーい、洗ってくるね。
+        en: Okay, I'll go and wash them.
+        next: mama_child
+
+  mama_child:
+    type: line
+    speaker: mama
+    text: いくつになっても、子どもは子どもよ（笑） ネギは、細く切ってね。
+    source: authored
+    hints:
+      ja: 何歳になっても、あなたは私の子どもです、と母が笑っています。ネギは細く切ってください。
+      note: 「いくつになっても」＝何歳になっても。「細く」＝「細い」の形を変えて、動詞につけた形。
+      en: However old you get, a child is still a child (lol). Cut the onions thin.
+    next: boil
+
+  boil:
+    type: line
+    text: 大きい鍋で、お湯がわいている。母は、時計を見ながら、そばをゆで始めた。
+    source: authored
+    hints:
+      ja: なべのお湯が熱くなって、ぶくぶくしています。母は時間を見て、そばを入れました。
+      note: 「わく」＝お湯が熱くなって、あわが出る。「ゆでる」＝お湯に入れて、熱くする。「見ながら」＝見ることと、ゆでることを一緒にする（〜ながら）。
+      en: Water is boiling in a big pot. Mum starts boiling the soba, keeping an eye on the clock.
+    teach: { words: [鍋, ゆでる], grammar: [g-nagara] }
+    next: why_q
+
+  # The target: 知っている／知らない. A plain 知らない (or 知りません, わからない, 忘れた) is the expected answer; 知っている and the
+  # reason itself are correct too and branch to knew. A bare うん／はい／ううん is in neither list (the drilled verb is missing).
+  why_q:
+    type: input
+    speaker: mama
+    text: ねえ、大晦日にどうして年越しそばを食べるか、知ってる？
+    source: authored
+    hints:
+      ja: 母が、大晦日にそばを食べる理由を知っているか、聞いています。知らなければ「知らない」と答えましょう。
+      note: 「知ってる？」＝「知っていますか」のくだけた形。答えは「うん、知ってる」か「ううん、知らない」。「知っていない」とは言いません。
+      en: Hey, do you know why we eat soba on New Year's Eve?
+    teach: { grammar: [g-shitte-iru] }
+    accept:
+      - prefix: ['', ううん、, いや、, いいえ、, うーん、, えー、, 実は、]
+        core: [知らない, 知らないな, 知らないなあ, 知りません, 知らない。どうして, 知らない。なんで, 知らない。教えて, 知らないから教えて, よく知らない, よく知らないな, あまり知らない, あんまり知らない, はっきり知らない, ちゃんと知らない, わからない, よくわからない, 分からないな, わかんない, よくわかんない, 忘れた, 忘れてしまった, 聞いたことあるけど忘れた, 前に聞いたけど忘れた, 知らない。何で食べるの]
+      - prefix: ['', ねえ、]
+        core: [どうして, どうしてなの, なんで, なんでなの, 教えて, どうして食べるの, なんで食べるの]
+    next: mama_why
+    branches:
+      - accept:
+          - prefix: ['', うん、, はい、, もちろん、]
+            core: [知っている, 知っています, たぶん知っている, 長生きできるように, 長生きできるようにでしょう, 長生きのため, 長生きするため, 長生きできるから, 細く長く, 細く長くでしょう, 細く長くでしょ, 長生きできるようにでしょ, 細く長く生きられるように, そばが細くて長いから, 細くて長いから, 長いから]
+          - prefix: [知っている、, 知っているよ、, うん、知っている。, 知っている。]
+            core: [長生きできるように, 長生きのため, 細く長く, そばが細くて長いから]
+        next: knew
+
+  mama_why:
+    type: line
+    speaker: mama
+    text: 知らないの？ じゃあ、教えてあげる。
+    source: authored
+    hints:
+      ja: 知らないなら、私が教えますね、と母が言っています。
+      note: 「知らないの？」＝知りませんか（少しおどろいて聞く）。「教えてあげる」＝あなたのために教える。
+      en: You don't know? Then I'll tell you.
+    teach: { grammar: [g-shitte-iru] }
+    next: why_more
+
+  knew:
+    type: line
+    speaker: mama
+    text: あら、知ってるのね。さすが。
+    source: authored
+    hints:
+      ja: 知っていましたね、すごい、と母がほめています。
+      note: 「知ってるのね」＝「知っているんですね」のくだけた形。「さすが」＝思ったとおり、よくできる。
+      en: Oh, you know it. Well done.
+    teach: { words: [さすが], grammar: [g-shitte-iru] }
+    next: why_more
+
+  why_more:
+    type: line
+    speaker: mama
+    text: そばは細くて長いでしょう。だから、細く長く、長生きできるように。それに、そばは切れやすいから、一年の苦労をここで切って、新しい年を迎えるんだって。
+    source: authored
+    hints:
+      ja: そばは細くて長いので、長く元気に生きられるように食べます。そばはすぐ切れるので、一年の大変だったことも切って、新しい年にする、という意味もあります。
+      note: 「長生き」＝長く生きること。「切れやすい」＝すぐ切れる。「苦労」＝大変なこと、つらいこと。「迎える」＝来るものを待って、受け入れる。「〜んだって」＝〜と聞いた・〜と言われている。
+      en: Soba is thin and long, right? So it's for a long life, thin and long. And soba breaks easily, so you cut off the year's troubles here and welcome the new year, they say.
+    teach: { words: [長生き, 苦労, 迎える] }
+    next: grandma_in
+
+  grandma_in:
+    type: line
+    speaker: obaachan
+    text: いい匂いだねえ。おばあちゃんも、何か手伝おうか？
+    source: authored
+    hints:
+      ja: おばあちゃんが台所に来ました。いい匂いがする、と言って、手伝いたいと思っています。
+      note: 「〜ねえ」＝「〜ね」をのばした、やわらかい言い方。「手伝おうか？」＝手伝いましょうか（くだけた形）。
+      en: That smells good. Shall I help with something too?
+    teach: { words: [手伝う] }
+    next: mama_grandma
+
+  # 母 to her mother-in-law: polite 〜てください, never 〜なさい (it goes from above to below; see g-nasai).
+  mama_grandma:
+    type: line
+    speaker: mama
+    text: おばあちゃんは、座っていてください。もうすぐできますから。
+    source: authored
+    hints:
+      ja: 母は、おばあちゃんに、手伝わなくていいから座って待っていて、と丁寧に言っています。
+      note: 母にとって、おばあちゃんは夫のお母さんなので、丁寧に「〜てください」と言います。上の人には「〜なさい」は使いません。
+      en: You just sit down, please. It's almost ready.
+    next: grandma_dad
+
+  grandma_dad:
+    type: line
+    speaker: obaachan
+    text: そうかい。……じゃあ、あんたも、テレビばかり見ていないで、手伝いなさい。
+    source: authored
+    hints:
+      ja: おばあちゃんは、テレビを見ている父（自分の息子）に、テレビを見ていないで手伝って、と言っています。
+      note: 「手伝いなさい」＝手伝って（親が子どもに言う言い方）。父はおばあちゃんの息子なので、おばあちゃんは「〜なさい」と言えます。「あんた」＝「あなた」のくだけた形。「〜ばかり」＝そればかり、ほかのことをしない。
+      en: Is that so. ...Then you, stop just watching TV and help out.
+    teach: { grammar: [g-nasai] }
+    next: dad_help
+
+  dad_help:
+    type: line
+    speaker: chichi
+    text: はい。……では、お皿を出します。
+    source: authored
+    hints:
+      ja: 父は、おばあちゃんに言われて、すぐにお皿を出しに来ました。
+      note: 父は家でも丁寧に話します。「では」＝「じゃあ」の丁寧な形。
+      en: Yes. ...Then I'll get the bowls out.
+    next: sit
+
+  sit:
+    type: line
+    speaker: mama
+    text: はい、できたよ！ ネギとかまぼこと、えび天ものせたからね。冷めないうちに、みんな早く座りなさい。
+    source: authored
+    hints:
+      ja: そばができました。上にネギ、かまぼこ、えびの天ぷらをのせました。熱いうちに食べたいので、早く座って、と母が言っています。
+      note: 「座りなさい」＝座って（〜なさい）。「冷めないうちに」＝冷たくなる前に。「のせる」＝上に置く。「えび天」＝えびの天ぷら。
+      en: There, it's ready! I put spring onions, kamaboko and prawn tempura on top. Everyone sit down quickly, before it gets cold.
+    teach: { words: [かまぼこ, えび天, 冷める], grammar: [g-nasai] }
+    next: itadaki
+
+  # Option 3 is the etiquette slip: starting alone before everyone is seated. Its en is literal.
+  itadaki:
+    type: choice
+    text: みんながテーブルについた。湯気が上がっている。
+    source: authored
+    hints:
+      ja: 家族みんなが座りました。そばは熱くて、白い湯気が出ています。食べる前のあいさつをしましょう。
+      note: 「テーブルにつく」＝テーブルの前に座る。「湯気」＝熱いものから出る白いもの。家族で食べる時は、みんなで「いただきます」と言う家が多いです。
+      en: Everyone has sat down at the table. Steam is rising.
+    teach: { words: [湯気] }
+    options:
+      - text: いただきます！
+        en: Itadakimasu!
+        next: eat
+      - text: おばあちゃん、お先にどうぞ。……いただきます！
+        en: Grandma, you go first. ...Itadakimasu!
+        next: eat
+      - text: （熱いうちに食べたいので、一人で先に食べ始める）
+        en: (I want to eat it while it's hot, so I start eating on my own first.)
+        next: itadaki_again
+        etiquette:
+          ja: 家族で食べる時は、みんなが座るのを待って、一緒に「いただきます」と言う家が多いです。一人で先に食べ始めると、少し失礼に感じられることがあります（気にしない家もあります）。
+          en: At a family meal many households wait until everyone is seated and say いただきます together. Starting on your own can feel a little rude (some families don't mind).
+
+  # After the slip: the two greetings only.
+  itadaki_again:
+    type: choice
+    speaker: obaachan
+    text: まあまあ、おなかがすいていたんだねえ（笑） みんなで、いただきますをしようね。
+    source: authored
+    hints:
+      ja: おばあちゃんが笑っています。家族みんなで「いただきます」と言いましょう。
+      note: 「まあまあ」＝相手を落ち着かせる時の言葉。「おなかがすく」＝食べたくなる。
+      en: My, my, you were hungry, weren't you (lol). Let's all say itadakimasu together.
+    options:
+      - text: ごめん、ごめん。いただきます！
+        en: Sorry, sorry. Itadakimasu!
+        next: eat
+      - text: あ、そうだね。じゃあ、いただきます！
+        en: Oh, right. Then, itadakimasu!
+        next: eat
+
+  # Ruling 5: the Sなあ line on day 32 for every profile (the player's thought).
+  eat:
+    type: line
+    text: （あったかいなあ。やっぱり、家で食べるそばは、おいしいなあ）
+    source: authored
+    hints:
+      ja: そばが温かくて、おいしいです。家族と家で食べるそばは、特別においしいと感じています。
+      note: 「〜なあ」＝気持ちが思わず出る言い方（ひとりごと）。「あったかい」＝「あたたかい」の話し言葉。「やっぱり」＝思っていたとおり。
+      en: (So warm. Soba really does taste best at home.)
+    teach: { words: [やっぱり], grammar: [g-naa] }
+    next: obaachan_eat
+
+  obaachan_eat:
+    type: choice
+    speaker: obaachan
+    text: たくさん食べなさい。向こうでは、ちゃんと食べてるの？
+    source: authored
+    hints:
+      ja: おばあちゃんが、たくさん食べて、と言っています。そして、あなたが住んでいる町で、ちゃんとご飯を食べているか心配しています。
+      note: 「食べなさい」＝食べて（〜なさい）。「向こう」＝ここではない、あなたが住んでいる所。「ちゃんと」＝きちんと、しっかり。
+      en: Eat plenty. Are you eating properly over there?
+    teach: { words: [向こう], grammar: [g-nasai] }
+    options:
+      - text: うん、ちゃんと自炊してるよ。肉じゃがも作るんだ。
+        en: Yes, I cook for myself properly. I even make nikujaga.
+        next: obaachan_jisui
+      - text: うん、たまにコンビニだけど、だいたい自分で作ってる。
+        en: Yes. Sometimes it's the konbini, but I mostly cook myself.
+        next: obaachan_jisui
+
+  obaachan_jisui:
+    type: line
+    speaker: obaachan
+    text: 自炊してるの。えらいねえ。でも、無理しないでね。
+    source: authored
+    hints:
+      ja: 自分でご飯を作っているなんて、すごいね、とおばあちゃんがほめています。でも、がんばりすぎないで、と言っています。
+      note: 「自炊」＝自分でご飯を作ること。「えらい」＝よくできて、すごい。「無理しないで」＝がんばりすぎないで。
+      en: You cook for yourself. Good for you. But don't overdo it.
+    teach: { words: [自炊] }
+    next: kohaku
+
+  kohaku:
+    type: line
+    text: テレビでは、紅白歌合戦をやっている。そばを食べながら見ていると、知らない若い歌手が歌い始めた。
+    source: authored
+    hints:
+      ja: テレビで、大晦日の歌の番組をやっています。そばを食べて、テレビを見ています。今、名前を知らない若い人が歌っています。
+      note: 「紅白歌合戦」＝大晦日の夜の、有名な歌の番組（「紅白」とも言います）。「歌手」＝歌を歌う仕事の人。「食べながら」＝食べることと見ることを一緒にする（〜ながら）。
+      en: The Kohaku song contest is on TV. As I watch, eating my soba, a young singer I don't know starts to sing.
+    teach: { words: [紅白歌合戦, 歌手], grammar: [g-nagara] }
+    next: singer_q
+
+  # The player asks おばあちゃん with 知っている (casual, or polite: both natural to a grandmother). この人、誰？ asks the same
+  # thing without 知る and is accepted too (grandma_no answers both). A bare 誰 (who?) alone is in no list.
+  singer_q:
+    type: input
+    text: （この歌手、おばあちゃんは知ってるかな。聞いてみよう）
+    source: authored
+    hints:
+      ja: テレビで歌っている人を知っているか、おばあちゃんに聞きましょう。「この歌手、知ってる？」と聞きます。
+      note: 家族には「知ってる？」（＝知っていますか）と聞きます。「この歌手」「この人」のように、何を知っているか先に言います。
+      en: (I wonder if Grandma knows this singer. I'll ask.) Ask her if she knows this singer.
+    teach: { grammar: [g-shitte-iru] }
+    accept:
+      - prefix: ['', おばあちゃん、, ねえ、おばあちゃん、, ねえ、]
+        core: [この歌手、知っている, この歌手を知っている, この人、知っている, この人を知っている, この歌手、知っていますか, この人、知っていますか, この歌、知っている, この歌手、誰か知っている, この人、誰か知っている, この歌手、知っているかな, この歌手を知っていますか, この人を知っていますか, この歌手、知っているの, この人、知っているの, この歌手のこと、知っている, この人のこと、知っている, この歌手の名前、知っている, 知っていますか, 知っている, 知っている、この人, 知っている、この歌手, この人、誰, この人、誰か分かる, この歌手、誰]
+      - prefix: [おばあちゃんは]
+        core: [この歌手、知っている, この人、知っている, 知っている, この歌手、知っていますか]
+    next: grandma_no
+
+  grandma_no:
+    type: line
+    speaker: obaachan
+    text: 知らないねえ。おばあちゃんは、若い人の歌は、わからないよ。
+    source: authored
+    hints:
+      ja: おばあちゃんは、その歌手を知りません。若い人が歌う歌は、よくわからないそうです。
+      note: 「知らないねえ」＝知りません（「知っていない」とは言いません）。「〜ねえ」＝やわらかく言う時の終わり方。
+      en: "I don't know who that is. Young people's songs are beyond me."
+    teach: { grammar: [g-shitte-iru] }
+    next: dad_knows
+
+  dad_knows:
+    type: line
+    speaker: chichi
+    text: 私は知っていますよ。この前、ニュースで見ましたから。
+    source: authored
+    hints:
+      ja: 父は、その歌手を知っていると言っています。前にニュースで見たそうです。
+      note: 「知っています」＝知っている（丁寧）。父は家族にも「です・ます」で話します。「この前」＝少し前に。
+      en: I know who it is. I saw them on the news the other day.
+    teach: { grammar: [g-shitte-iru] }
+    next: bed
+
+  bed:
+    type: line
+    speaker: obaachan
+    text: さて、おばあちゃんは、もう寝るよ。{player}も、あんまり夜更かしをしないで、早く寝なさいね。
+    source: authored
+    hints:
+      ja: 十時になりました。おばあちゃんは、もう寝ます。あなたにも、夜遅くまで起きていないで、早く寝て、と言っています。
+      note: 「寝なさい」＝寝て（〜なさい）。「夜更かし」＝夜遅くまで起きていること。「あんまり」＝「あまり」の話し言葉。
+      en: Well, I'm off to bed. Don't stay up too late either, go to bed early.
+    teach: { words: [夜更かし], grammar: [g-nasai] }
+    next: bed_reply
+
+  # Both are fine.
+  bed_reply:
+    type: choice
+    source: authored
+    hints:
+      ja: おばあちゃんに、寝る前のあいさつをしましょう。
+      note: 「おやすみなさい」＝寝る前のあいさつ。「おやすみ」は短いくだけた形です。
+      en: Say good night to Grandma.
+    options:
+      - text: はーい。おばあちゃん、おやすみなさい。
+        en: Okay. Good night, Grandma.
+        next: done_line
+      - text: うん、もう少ししたら寝るね。おやすみ！
+        en: Yeah, I'll go to bed in a bit. Night!
+        next: done_line
+
+  done_line:
+    type: line
+    text: 片付けを手伝ってから、自分の部屋に戻った。今年も、あと少しで終わる。
+    source: authored
+    hints:
+      ja: 食べたあとのお皿などを洗うのを手伝って、自分の部屋に行きました。もうすぐ、新しい年です。
+      note: 「片付け」＝使ったものをきれいにして、元の所にしまうこと。「あと少しで」＝もう少し時間がたつと。
+      en: I helped clear up, then went back to my room. This year is nearly over too.
+    teach: { words: [片付け] }
+    next: done
+
+  done:
+    type: end

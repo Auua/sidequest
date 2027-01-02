@@ -1,0 +1,319 @@
+# Day 120, 昼 after the lunch break at the office (Monday 29 March 2027; all profiles; D T). Story ruling 4: replaces the
+#   outline's handover (高橋さん is not here yet). 部長 asked her to update the 予約システム 手順書 before Thursday, for 高橋さん
+#   and the new hire. She adds a rules section and an FAQ in written style: 決して～ない (本番のデータベースは、決して直接変更
+#   しないこと; パスワードは、決してメールで送らないこと) and のだ／なのである (このシステムを毎日使うのは…受付の方なのである).
+#   鈴木さん (who handed in his exam 申請書 this morning, canon day 117) reads it. The slip: agreeing to his idea of mailing
+#   高橋さん the test-server password in advance, right after writing the rule. Typed: 鈴木さん tests her: may he change
+#   the production database directly when in a hurry? (no). 部長 wants it mailed to him and to 高橋さん before Thursday.
+# Canon before today: day 15 / 22 (the December outage: a staging settings file reached production; the 手順書 got a
+#   staging-file check); day 99 (the 手順書 is a shared document with a 変更履歴); day 114 (高橋さん already read the
+#   予約システム 手順書 部長 sent: よくまとまっていますね); day 117 (鈴木さん hands in the 申請書 on Mon 29 Mar; the player and
+#   鈴木さん mentor the new hire; the new hire reads the 手順書 first, maybe); ruling 3 (高橋さん looks after the servers
+#   from April; she stays the 予約システム lead).
+# Flow: open → doc_rules (document; 決して) → think (のだ) → suzuki_hi (申請書) → suzuki_read → doc_faq (document; から
+#   である) → doc_user (document; なのである) → suzuki_style → style (choice, both fine) → suzuki_tanaka → password (鈴木さん's
+#   idea) → pw_choice (etiquette: mail it → pw_slip → pw_again) → pw_ok → suzuki_test (typed: no) → suzuki_ok (決して) →
+#   buchou → buchou_reply (choice, both fine) → close (のだ) → done.
+# Grammar:
+#   g-kesshite-nai (new; vault "決して～ない (ei missaan nimessa)"): doc_rules, suzuki_ok.
+#   g-no-da (new; vault "普通形のだ (selittava toteamus, kirjallinen)"): think (私たちなのだ), doc_user (受付の方なのである),
+#     close (書くものなのだ).
+#   Review: g-de-aru (doc_faq: 選ぶからである).
+# Registers: the 手順書 in plain written style (である; rules end in 〜こと); 鈴木さん polite; 部長 plain and kind; the player
+#   polite-casual to 鈴木さん, keigo to 部長.
+# Etiquette point: passwords are generally not sent by plain mail (it may be forwarded or kept for years); many
+#   companies have a set way to hand them over, or have each person set their own (hedged).
+# New canon (docs/canon.md "Day 120 manual update"): the 手順書's new sections: 「三．必ず守ること」 (production DB never
+#   changed directly, changes checked on staging first; passwords never sent by mail; before a release, check no staging
+#   file is included) and 「四．よくある質問」 / 「五．画面について」 (double bookings: two people pick the same time at the same
+#   moment, the later one gets an error screen; the users are 大川商事's reception staff). 鈴木さん handed in his 申請書
+#   this morning. 高橋さん sets his own test-server password on his first day (or gets it the set way via 部長). She mailed
+#   the new version to 部長 and 高橋さん (CC 鈴木さん) before three; 高橋さん reads it before Thursday.
+# Reads: none. Flags set: none.
+id: day120-manual-update
+title: 昼・手順書を新しくする
+review: ai-checked
+start: open
+readings:
+  鈴木: すずき
+  高橋: たかはし
+  大川商事: おおかわしょうじ
+  手順書: てじゅんしょ
+  新入社員: しんにゅうしゃいん
+  申請書: しんせいしょ
+  木曜日: もくようび
+  十二月: じゅうにがつ
+  三時: さんじ
+  本番: ほんばん
+  二人: ふたり
+  後から: あとから
+  方: かた              # 受付の方 (person)
+senses:
+  本番: { id: 1523150, sense: 5 }   # 本番のデータベース: "production environment"
+  重なる: { id: 1335800, sense: 3 }   # 予約が重なる: "to overlap; to occur at the same time"
+  守る: { id: 1327120, sense: 2 }   # ルールを守る: "to abide (by the rules)"
+  足す: { id: 1404700, sense: 2 }   # ページを足す: "to add (something)"
+  立場: { id: 1551710, sense: 2 }   # 受付の方の立場で: "viewpoint"
+nodes:
+  open:
+    type: line
+    text: 月曜日の昼休みのあと。木曜日から、高橋さんと新入社員の人が来る。部長に頼まれて、予約システムの手順書に、新しいページを足している。
+    source: authored
+    hints:
+      ja: 木曜日に、新しい人が二人来ます。部長に言われて、仕事のやり方を書いたものを、新しくしています。
+      note: 「頼まれる」＝人に「してください」と言われる。「足す」＝ここでは、あとから加える。
+      en: Monday, after the lunch break. From Thursday, Mr Takahashi and the new hire are joining. The manager asked me to add some new pages to the booking system's procedures manual.
+    teach: { words: [頼む, 足す] }
+    next: doc_rules
+
+  doc_rules:
+    type: line
+    style: document
+    text: 三．必ず守ること　一、本番のデータベースは、決して直接変更しないこと。変更は、必ずステージングで確認してから行う。二、パスワードは、決してメールで送らないこと。三、リリースの前に、ステージング用のファイルが入っていないか確認すること。
+    source: authored
+    hints:
+      ja: 絶対にしてはいけないことが書いてあります。本当のデータベースを、そのまま変えてはいけません。パスワードをメールで送ってはいけません。
+      note: 「決して〜ない」＝どんなことがあっても〜ない。「〜こと」＝ルールや注意を書く時の終わり方。「直接」＝間に何も入れないで。「本番」＝テストではない、本当のシステム。
+      en: "3. Rules you must follow. (1) Never change the production database directly. Always check changes on staging first. (2) Never send passwords by email. (3) Before a release, check that no staging files are included."
+    teach: { words: [守る, 本番, 直接, 変更], grammar: [g-kesshite-nai] }
+    next: think
+
+  think:
+    type: line
+    text: 「決して」は、強い言葉だ。でも、この三つだけは、本当に守ってほしい。十二月に、ステージングのファイルで本番を止めてしまったのは、ほかでもない、私たちなのだ。
+    source: authored
+    hints:
+      ja: 強い書き方ですが、とても大切なルールです。十二月に失敗したのは、自分たちのチームでした。
+      note: 「ほかでもない」＝ほかの人ではなく、まさに。「〜なのだ」＝書き言葉や心の中で、説明したり、気づいたことを言ったりする形。
+      en: Never is a strong word. But these three, I really want people to follow. The ones who brought production down with a staging file in December were none other than us.
+    teach: { grammar: [g-no-da] }
+    next: suzuki_hi
+
+  suzuki_hi:
+    type: line
+    speaker: suzuki
+    text: '{player}さん、資格の申請書、さっき部長に出してきました！ それ、新しい手順書ですか。'
+    source: authored
+    hints:
+      ja: 鈴木さんは、試験のお金のための紙を部長に出しました。手順書に気がつきました。
+      note: 「申請書」＝お願いする時に書いて出す紙。「〜てきました」＝行って、して、戻ってきた。
+      en: I've just handed my certification application in to the manager! Is that the new manual?
+    teach: { words: [申請書] }
+    next: suzuki_read
+
+  suzuki_read:
+    type: line
+    speaker: suzuki
+    text: 「本番のデータベースは、決して直接変更しないこと」……。去年の十二月の僕に、読ませたかったです。
+    source: authored
+    hints:
+      ja: 鈴木さんはルールを読んで、去年の自分にも読んでほしかったと言っています。
+      note: 「読ませたかった」＝読むようにさせたかった。
+      en: "\"Never change the production database directly\"... I wish I could have made myself read this last December."
+    next: doc_faq
+
+  doc_faq:
+    type: line
+    style: document
+    text: 四．よくある質問　Ｑ．同じ時間に、予約が二つ入ることがあるのはなぜか。Ａ．予約が重なるのは、二人のお客様が同時に同じ時間を選ぶからである。その場合、後から確定したほうに、エラーの画面が出る。
+    source: authored
+    hints:
+      ja: 二人のお客様が、ちょうど同じ時に同じ時間を選ぶと、予約が二つになります。あとのほうの人に、エラーが出ます。
+      note: 「重なる」＝同じ時に二つのことが起こる。「同時」＝同じ時。「確定」＝はっきり決まること。「〜からである」＝理由を言う、書き言葉。
+      en: "4. FAQ. Q: Why do two bookings sometimes come in for the same time? A: Bookings clash because two customers choose the same time at the same moment. In that case, the one who confirms second gets an error screen."
+    teach: { words: [重なる, 同時に, 確定], grammar: [g-de-aru] }
+    next: doc_user
+
+  doc_user:
+    type: line
+    style: document
+    text: 五．画面について　このシステムを毎日使うのは、私たち開発部ではない。大川商事の受付の方なのである。画面を変える時は、まず受付の方の立場で考えること。
+    source: authored
+    hints:
+      ja: このシステムを使うのは、会社の受付の人です。画面を変える時は、受付の人のことを考えます。
+      note: 「〜なのである」＝大事なことを強く説明する、かたい書き言葉。「立場」＝その人のいる場所や、その人から見た考え方。
+      en: "5. About the screens. The people who use this system every day are not us in development. They are the reception staff at Okawa Trading. When changing a screen, first think from their point of view."
+    teach: { words: [受付, 立場], grammar: [g-no-da] }
+    next: suzuki_style
+
+  suzuki_style:
+    type: line
+    speaker: suzuki
+    text: 「なのである」って、なんだか教科書みたいですね。でも、大事なところが、よくわかります。
+    source: authored
+    hints:
+      ja: 鈴木さんは、かたい書き方だけど、大事なところがわかりやすいと言っています。
+      note: 「なんだか」＝はっきりした理由はないけれど、なんとなく。
+      en: That "nano de aru" sounds a bit like a textbook. But you can really tell which parts matter.
+    next: style
+
+  # Both fine (not tracked).
+  style:
+    type: choice
+    text: 鈴木さんに、何て答えよう？
+    source: authored
+    hints:
+      ja: どうしてかたい書き方にしたか、鈴木さんに話しましょう。どちらを選んでもいいです。
+      note: 「まねする」＝ほかの人と同じようにする。
+      en: What shall I say to Suzuki?
+    options:
+      - text: 手順書だから、少しかたく書いてみたの。
+        en: It's a manual, so I tried writing it a bit formally.
+        next: suzuki_tanaka
+      - text: 田中さんの手順書の書き方を、まねしてみたんだ。
+        en: I copied the way Tanaka-san wrote her manuals.
+        next: suzuki_tanaka
+
+  suzuki_tanaka:
+    type: line
+    speaker: suzuki
+    text: そういえば、田中さんの手順書も、こういう書き方でしたね。高橋さんも、読みやすいと思います。
+    source: authored
+    hints:
+      ja: 田中さんの手順書も、同じ書き方でした。高橋さんにも読みやすいだろう、と鈴木さんは思っています。
+      note: 「そういえば」＝ふと思い出した時の言い方。
+      en: Come to think of it, Tanaka-san's manuals were written like this too. I think Mr Takahashi will find it easy to read.
+    next: password
+
+  password:
+    type: line
+    speaker: suzuki
+    text: あ、そうだ。高橋さんのテストサーバーのパスワード、今のうちにメールで送っておきましょうか。木曜日に、すぐ使えるように。
+    source: authored
+    hints:
+      ja: 鈴木さんは、パスワードを先にメールで送ろうかと聞いています。
+      note: 「今のうちに」＝時間がある今、早めに。「〜ておく」＝あとのために、前もってする。
+      en: Oh, that reminds me. Shall I email Mr Takahashi his test-server password now? So he can use it straight away on Thursday.
+    next: pw_choice
+
+  # The slip: mailing the password (the rule she has just written). pw_again offers the other two.
+  pw_choice:
+    type: choice
+    text: 木曜日に、すぐ使えるのは便利だけど……。
+    source: authored
+    hints:
+      ja: パスワードを、どうやって高橋さんに渡しますか。さっき書いたルールを思い出しましょう。
+      note: 「渡す」＝人に物や情報をあげる。「設定」＝使えるように、決めておくこと。
+      en: It would be handy if he could use it right away on Thursday, but...
+    options:
+      - text: 初日に、高橋さんに自分で設定してもらおう。
+        en: Let's have Mr Takahashi set it himself on his first day.
+        next: pw_ok
+      - text: 部長に聞いて、会社で決まっている方法で渡そう。
+        en: Let's ask the manager and hand it over the way the company has set.
+        next: pw_ok
+      - text: うん、お願い。メールで送っておいて。
+        en: Yes, please. Send it by email.
+        next: pw_slip
+        etiquette:
+          ja: パスワードは、ふつうのメールでは送らないことが多いです。メールは、ほかの人に転送されたり、何年も残ったりするからです。多くの会社には決まった渡し方があったり、本人が自分で設定したりします。
+          en: Passwords are generally not sent by ordinary email; a mail can be forwarded or sit around for years. Many companies have a set way to hand them over, or have people set their own.
+
+  pw_slip:
+    type: line
+    speaker: suzuki
+    text: え……でも、{player}さん、今、「パスワードは、決してメールで送らないこと」って書いたばかりですよ。
+    source: authored
+    hints:
+      ja: 鈴木さんは、あなたがさっき書いたルールのことを言っています。
+      note: 「〜たばかり」＝少し前に〜した。
+      en: Huh... but you've only just written "Never send passwords by email."
+    next: pw_again
+
+  pw_again:
+    type: choice
+    text: しまった。書いた本人が守らなくて、どうする。
+    source: authored
+    hints:
+      ja: 自分で書いたルールです。違う方法を選びましょう。
+      note: 「本人」＝その人自身。「〜て、どうする」＝それではだめだ、という気持ち。
+      en: Oops. What use is it if the person who wrote the rule doesn't follow it?
+    options:
+      - { text: ごめん、そうだった。初日に、高橋さんに自分で設定してもらおう。, en: "Sorry, you're right. Let's have Mr Takahashi set it himself on his first day.", next: pw_ok }
+      - { text: ごめん、そうだった。部長に聞いて、会社で決まっている方法で渡そう。, en: "Sorry, you're right. Let's ask the manager and hand it over the way the company has set.", next: pw_ok }
+
+  pw_ok:
+    type: line
+    speaker: suzuki
+    text: そうですね。じゃあ、木曜日に、高橋さんと一緒にやります。
+    source: authored
+    hints:
+      ja: 鈴木さんは、木曜日に高橋さんと一緒にすると言っています。
+      note: 「一緒に」＝二人以上で、同じことをする。
+      en: Right. Then I'll do it with Mr Takahashi on Thursday.
+    next: suzuki_test
+
+  # Target: no — not even in a hurry. Accepts: no / not allowed / never change it / check on staging first, with or
+  #   without いいえ／いえ／だめ. はい, いいです, 大丈夫です are wrong (the rule is 決して). いいえ alone is accepted (a clear
+  #   no to a yes-no question).
+  suzuki_test:
+    type: input
+    speaker: suzuki
+    text: じゃあ、新しい人に聞かれる前に、練習です。「急いでいる時は、本番のデータベースを直接変更してもいいですか」って聞かれたら？
+    source: authored
+    hints:
+      ja: 急いでいても、本番のデータベースを直接変えてはいけません。「いいえ、決して直接変更しないでください」と答えましょう。
+      note: 「〜てもいいですか」＝許可を聞く言い方。答えは「いいえ、〜てはいけません」「決して〜ないでください」など。
+      en: "Then let's practise before the new person asks. If they ask, \"When I'm in a hurry, can I change the production database directly?\""
+    accept:
+      - prefix: ['', いいえ、, いえ、, いや、]
+        core: [決して直接変更しないでください, 決して変更しないでください, 決して直接変更しないで, 決して変更しないで, 決して直接変更しないこと, 決して変更しないこと, 決して直接変更してはいけません, 決して変更してはいけません, 決して直接変えないでください, 直接変更しないでください, 変更しないでください, 直接変えないでください, しないでください, 直接変更してはいけません, 変更してはいけません, 直接変えてはいけません, 直接変更してはだめです, 変更してはだめです, 直接変更してはだめ, 急いでいる時でもだめです, 急いでいてもだめです, 急いでいる時でも直接変更してはいけません, 急いでいても直接変更してはいけません, 必ずステージングで確認してください, ステージングで確認してから変更してください, 先にステージングで確認してください, 絶対にだめです, 絶対だめです, 絶対に直接変更しないでください, 変更しちゃだめです, 直接変更しちゃだめです, 直接変更しちゃだめ, 変更しちゃいけません, 直接変更しちゃいけません, だめです, だめ, いけません, ダメです, ダメ]
+      - prefix: [だめです、, いいえ、だめです。, いけません。, いいえ、いけません。]
+        core: [決して直接変更しないでください, 決して変更しないでください, 決して直接変更しないこと, 必ずステージングで確認してください, 先にステージングで確認してください]
+      - いいえ
+      - いえ
+    next: suzuki_ok
+
+  suzuki_ok:
+    type: line
+    speaker: suzuki
+    text: ですよね。急いでいる時ほど、やりたくなるんです。でも、決して直接変更しない。新しい人にも、ちゃんと伝えます。
+    source: authored
+    hints:
+      ja: 急いでいる時こそ、気をつけなければなりません。鈴木さんは、新しい人にもルールを伝えます。
+      note: 「〜ほど」＝もっと〜な時に。「決して〜ない」＝どんなことがあっても〜ない。「伝える」＝ほかの人に知らせる。
+      en: Exactly. It's when you're in a hurry that you're most tempted. But never change it directly. I'll make sure the new person knows too.
+    teach: { words: [伝える], grammar: [g-kesshite-nai] }
+    next: buchou
+
+  buchou:
+    type: line
+    speaker: yamamoto
+    text: '{player}さん、手順書はどうだ。できたら、私と高橋さんに送ってくれ。木曜日の前に、高橋さんにも新しいほうを読んでおいてもらおう。'
+    source: authored
+    hints:
+      ja: 部長は、手順書ができたら、部長と高橋さんに送ってほしいと言っています。
+      note: 「〜てくれ」＝男性の上の人が使う、短いお願いの形。「〜ておいてもらう」＝前もってしてもらう。
+      en: How's the manual coming along? When it's done, send it to me and Mr Takahashi. Let's have him read the new version before Thursday.
+    next: buchou_reply
+
+  # Both fine (not tracked).
+  buchou_reply:
+    type: choice
+    text: 部長に答えよう。
+    source: authored
+    hints:
+      ja: 部長に、ていねいに答えましょう。どちらを選んでもいいです。
+      note: 「お送りします」＝「送ります」の謙譲語。「〜までに」＝その時より前に。
+      en: I'll answer the manager.
+    options:
+      - text: はい、三時までにお送りします。鈴木さんにもＣＣで入れておきます。
+        en: Yes, I'll send it by three. I'll put Suzuki in CC too.
+        next: close
+      - text: 承知しました。最後にもう一度読み直してから、お送りします。
+        en: Certainly. I'll read it through once more before I send it.
+        next: close
+
+  close:
+    type: line
+    text: 三時少し前、新しい手順書をメールで送った。手順書は、自分のためではなく、次に読む人のために書くものなのだ。田中さんも、きっとそう思いながら書いていたのだろう。
+    source: authored
+    hints:
+      ja: 三時前に手順書を送りました。手順書は、あとで読む人のために書くものだと思いました。
+      note: 「〜ものなのだ」＝そういうものだ、と気がついて、まとめる書き言葉。「〜のだろう」＝たぶんそうだと思う。
+      en: A little before three, I emailed the new manual. A manual isn't something you write for yourself, but for the next person who reads it. Tanaka-san must have been thinking the same as she wrote hers.
+    teach: { grammar: [g-no-da] }
+    next: done
+
+  done:
+    type: end

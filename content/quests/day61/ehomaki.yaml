@@ -1,0 +1,378 @@
+# Day 61, 昼 at the town konbini (Friday 29 January 2027), all profiles. In her lunch break she reserves an 恵方巻 for
+#   節分 (Wed 3 Feb, day 66) with the regular clerk (店員). A poster (document) shows the two kinds and two sizes, the
+#   pickup hours and this year's 恵方. 2027 is a 丁 year, so the real 恵方 is 北北西, as in the day-61 news (which also has
+#   orders closing Mon 1 Feb at many shops: the poster says 二月一日（月）まで).
+# Flow: arrive → poster (document) → think (her first 節分 in this town: she moved here last autumn) → size (choice,
+#   flag ehomaki_size; etiquette: having the shop cut a whole roll in half → size_again with the two good options) →
+#   till (choice, both fine: she asks to reserve) → clerk_form (予約票: name and phone number) → order (typed: 定番 →
+#   kind_classic; 海鮮 branches to kind_seafood; flag ehomaki_kind) → custom (恵方 北北西; eat it silently, facing the
+#   恵方, and a wish comes true) → clerk_wish (target ますように: いい一年になりますように) → wish (choice, flag
+#   ehomaki_wish; f-m has a fourth option about ハルト) → wish_line → clerk_time (pickup 十一時〜十九時) → worry
+#   (February: development starts, she may work late) → request (typed target: 夜まで取っておいてくださいませんか; asking
+#   whether it's OK to come late is natural too and branches to clerk_late) → clerk_ok (kept in the fridge; 生もの, so on
+#   the day) → pay (代金 paid now; the 控え) → back (Vように祈る: さっきのお願いが叶うように祈りながら) → end.
+# Grammar (coverage map row for day 61, status new; notes created here):
+#   g-masu-you-ni (vault "Vますように (toive, kunpa)"): clerk_wish (いい一年になりますように), the wish options, back
+#     (叶うように祈りながら: the Vように祈る half of the point).
+#   g-te-kudasaimasen-ka (vault "Vてくださいませんか (erittäin kohtelias pyyntö)"): worry (her thought), clerk_ok
+#     (the clerk's reply quotes nothing; the player types it in request).
+# Carried over: 予約 (day 13 and others), 残業 (day 2, day 50), 開発 (week 6 on), 冷蔵庫, 電話番号.
+# Registers: 店員 接客敬語 (なさいますか, ございますか, かしこまりました) with a friendly word (the regular clerk, as on
+#   day 50); the player polite; her thoughts plain.
+# Etiquette point: an 恵方巻 is customarily eaten whole and uncut (縁が切れないように); asking the shop to cut it may
+#   surprise them, and people who find a whole roll too much choose the half size. Hedged.
+# Flags set (for day 66, 節分): ehomaki_size = half | whole, ehomaki_kind = classic | seafood,
+#   ehomaki_wish = work | family | year | haruto (haruto: f-m only). Pickup: Wed 3 Feb in the evening, after 十九時 (the
+#   clerk keeps it in the fridge; it must be collected that day). Reads none.
+# New canon (docs/canon.md "Day 61 ehomaki").
+# Typed answers in full forms; the engine strips fillers and a final ね／よ and expands contractions (取っといて).
+id: day61-ehomaki
+title: 昼・恵方巻の予約
+review: ai-checked
+start: arrive
+# Dates (二月三日, 二月一日) are merged readings; their "not in dictionary" warnings are expected (as in earlier
+#   quests): they are not taught.
+readings:
+  恵方: えほう
+  恵方巻: えほうまき
+  北北西: ほくほくせい
+  十一時: じゅういちじ
+  十九時: じゅうくじ
+  二月三日: にがつみっか
+  二月一日: にがつついたち
+  生もの: なまもの
+  当日: とうじつ
+  控え: ひかえ
+  具: ぐ
+  一人: ひとり
+  三日: みっか
+  水: すい             # （水） in the dates: 水曜日
+senses:
+  控え: { id: 1279050, sense: 3 }   # 予約票の控え: "duplicate; copy; stub; receipt"
+  生もの: 1379440                   # "raw food; perishables"
+  迎える: { id: 1253190, sense: 4 }  # ここで迎える節分: "to reach (a certain time)"
+  定番: 1638070                     # ていばん "standard item; classic", not じょうばん
+nodes:
+  arrive:
+    type: line
+    text: 金曜日のお昼休み。会社を出て、いつものコンビニに来た。レジの横の壁に、大きなポスターが貼ってある。
+    source: authored
+    hints:
+      ja: 金曜日の昼、仕事の休み時間に、コンビニに来ました。レジの近くに、大きなポスターがあります。
+      note: 「昼休み」＝お昼ご飯を食べる、仕事の休み時間。「貼ってある」＝だれかが貼って、そのままになっている。
+      en: Friday lunch break. I've left the office and come to the usual konbini. There's a big poster on the wall next to the till.
+    teach: { words: [昼休み, 貼る] }
+    next: poster
+
+  # Every kind × size on the poster is orderable (order accepts both kinds with either size).
+  poster:
+    type: line
+    style: document
+    text: |-
+      【節分】恵方巻　ご予約受付中！
+      お渡し日：二月三日（水）十一時〜十九時
+      今年の恵方は「北北西」
+      定番恵方巻（七種類の具）　一本 六百八十円／ハーフ 三百八十円
+      海鮮恵方巻　一本 千二百八十円／ハーフ 六百八十円
+      ※ご予約は二月一日（月）まで。レジでお申し込みください。
+      ※価格は税込です。
+    source: authored
+    hints:
+      ja: 節分の日に食べる恵方巻の予約ができます。受け取りは二月三日です。種類は二つ、大きさも二つあります。
+      note: 「受付中」＝今、受け付けている。「お渡し」＝お店がお客さんに商品を渡すこと。「恵方」＝その年の、縁起がいい方角。「具」＝中に入っているもの。「海鮮」＝魚やえびなど、海の食べ物。
+      en: "[Setsubun] Ehōmaki — now taking reservations! Pickup: Wed 3 February, 11:00–19:00. This year's lucky direction is north-northwest. Classic ehōmaki (seven fillings): whole roll ¥680 / half ¥380. Seafood ehōmaki: whole roll ¥1,280 / half ¥680. Reservations until Mon 1 February; please apply at the till. Prices include tax."
+    teach: { words: [節分, 恵方巻, 恵方, 予約, 海鮮] }
+    next: think
+
+  think:
+    type: line
+    text: 恵方巻か。実家では毎年、節分の日に家族で食べていた。去年の秋にこの町に引っ越してきたから、ここで迎える節分は初めてだ。予約してみようかな。
+    source: authored
+    hints:
+      ja: 子どものころは、節分の日に家族と恵方巻を食べていました。この町に来てから、初めての節分です。
+      note: 「実家」＝親が住んでいる家。「引っ越す」＝住む家を変える。「迎える」＝ここでは、その日が来る。
+      en: Ehōmaki, huh. At my parents' we ate them together every year on Setsubun. I moved to this town last autumn, so this is my first Setsubun here. Maybe I'll reserve one.
+    teach: { words: [引っ越す, 迎える] }
+    next: size
+
+  size:
+    type: choice
+    text: でも、一本はけっこう大きい。一人で食べきれるかな。
+    source: authored
+    hints:
+      ja: 一本は大きいです。一人で全部食べられるか、考えています。
+      note: 「食べきる」＝最後まで全部食べる。「けっこう」＝思ったより、かなり。
+      en: But a whole roll is pretty big. Can I eat it all by myself?
+    options:
+      - text: ハーフにしよう。
+        en: I'll get the half size.
+        next: till
+        effects: { flags: { ehomaki_size: half } }
+      - text: せっかくだから、一本にしよう。
+        en: Since it's a special day, I'll get a whole one.
+        next: till
+        effects: { flags: { ehomaki_size: whole } }
+      - text: 一本買って、お店で半分に切ってもらおう。
+        en: I'll buy a whole one and ask them to cut it in half.
+        next: size_again
+        etiquette:
+          ja: 恵方巻は「縁が切れないように」、切らないで一本をそのまま食べるものだと言われています。お店で切ってほしいと頼むと、少し驚かれるかもしれません。一本が多い時は、ハーフサイズを選ぶ人が多いです。
+          en: An ehōmaki is traditionally eaten whole and uncut, "so that your ties aren't cut", so asking the shop to cut one may get a surprised look. People who find a whole roll too much usually choose the half size.
+
+  size_again:
+    type: choice
+    text: そうだ、恵方巻は切らないで食べるものだった。ポスターには、ハーフもある。
+    source: authored
+    hints:
+      ja: 恵方巻は、切らないで食べます。小さいのがよければ、ハーフにしましょう。
+      note: 「〜ものだ」＝ふつうは〜する、という習慣。「ハーフ」＝半分の大きさ。
+      en: That's right, you don't cut an ehōmaki. The poster has a half size too.
+    options:
+      - text: ハーフにしよう。
+        en: I'll get the half size.
+        next: till
+        effects: { flags: { ehomaki_size: half } }
+      - text: せっかくだから、一本にしよう。
+        en: Since it's a special day, I'll get a whole one.
+        next: till
+        effects: { flags: { ehomaki_size: whole } }
+
+  # Both ways of asking are fine (no slip).
+  till:
+    type: choice
+    text: お昼の混む時間の前で、レジには誰も並んでいない。いつもの店員さんだ。
+    source: authored
+    hints:
+      ja: レジはすいています。店員さんに、恵方巻を予約したいと言いましょう。
+      note: 「混む」＝人が多い。「並ぶ」＝順番を待って、列を作る。
+      en: It's before the lunch rush, and nobody is queuing at the till. It's the usual clerk.
+    options:
+      - { text: すみません、恵方巻の予約をお願いしたいんですが。, en: "Excuse me, I'd like to reserve an ehōmaki.", next: clerk_form }
+      - { text: あの、恵方巻の予約って、まだできますか？, en: "Um, can I still reserve an ehōmaki?", next: clerk_form }
+
+  clerk_form:
+    type: line
+    speaker: 店員
+    text: こんにちは。はい、恵方巻のご予約ですね。ありがとうございます。では、こちらの予約票に、お名前とお電話番号をお願いします。
+    source: authored
+    hints:
+      ja: 店員さんが、紙に名前と電話番号を書いてくださいと言っています。
+      note: 「予約票」＝予約の内容を書く紙。「電話番号」＝電話をかける時の番号。
+      en: Hello. Yes, a reservation for an ehōmaki. Thank you. Then please write your name and phone number on this reservation slip.
+    next: order
+
+  # Two natural answers: 定番 → kind_classic; 海鮮 → kind_seafood (flag ehomaki_kind). A size may be added; either size
+  # is accepted whatever the size choice was (the scene doesn't contradict it: the clerk only repeats the kind).
+  # Rejected: はい, 一本 / ハーフ alone (the clerk asked which kind), 恵方巻 alone.
+  order:
+    type: input
+    speaker: 店員
+    text: ありがとうございます。定番と海鮮、どちらになさいますか？
+    source: authored
+    hints:
+      ja: 種類を答えましょう。「定番でお願いします」「海鮮にします」のように言います。
+      note: 「なさる」＝「する」の尊敬語。「定番」＝いつもある、一番ふつうで人気のもの。「〜でお願いします」「〜にします」で選びます。
+      en: Thank you. Which would you like, the classic or the seafood?
+    teach: { words: [定番] }
+    accept:
+      - 定番でお願いします
+      - 定番
+      - 定番の恵方巻
+      - 定番恵方巻
+      - 定番の方
+      - prefix: [定番, 定番の恵方巻, 定番恵方巻, 定番の方, 定番のほう]
+        core: [で, でお願いします, にします, をお願いします, をください, がいいです, お願いします, にしようかな, でいいです,
+          のハーフ, のハーフで, のハーフでお願いします, のハーフをお願いします, のハーフにします, のハーフサイズでお願いします,
+          を一本, を一本お願いします, を一本ください, を一本で, 一本でお願いします, を一つお願いします]
+    next: kind_classic
+    branches:
+      - accept:
+          - 海鮮
+          - 海鮮の恵方巻
+          - 海鮮恵方巻
+          - 海鮮の方
+          - prefix: [海鮮, 海鮮の恵方巻, 海鮮恵方巻, 海鮮の方, 海鮮のほう]
+            core: [で, でお願いします, にします, をお願いします, をください, がいいです, お願いします, にしようかな, でいいです,
+              のハーフ, のハーフで, のハーフでお願いします, のハーフをお願いします, のハーフにします, のハーフサイズでお願いします,
+              を一本, を一本お願いします, を一本ください, を一本で, 一本でお願いします, を一つお願いします]
+        next: kind_seafood
+
+  kind_classic:
+    type: line
+    speaker: 店員
+    text: 定番ですね。かしこまりました。七種類の具が入っていて、毎年一番人気なんですよ。
+    source: authored
+    hints:
+      ja: 定番の恵方巻ですね。わかりました。中に七つの具が入っていて、一番よく売れます。
+      note: 「かしこまりました」＝「わかりました」のとてもていねいな言い方。「人気」＝たくさんの人が好き。
+      en: The classic, then. Certainly. It has seven fillings and it's the most popular every year.
+    effects: { flags: { ehomaki_kind: classic } }
+    next: custom
+
+  kind_seafood:
+    type: line
+    speaker: 店員
+    text: 海鮮ですね。かしこまりました。エビやマグロがたっぷり入っていて、人気なんですよ。
+    source: authored
+    hints:
+      ja: 海鮮の恵方巻ですね。わかりました。えびやまぐろがたくさん入っていて、よく売れます。
+      note: 「たっぷり」＝たくさん。「人気」＝たくさんの人が好き。
+      en: The seafood, then. Certainly. It's packed with prawns and tuna, and it's very popular.
+    effects: { flags: { ehomaki_kind: seafood } }
+    next: custom
+
+  custom:
+    type: line
+    speaker: 店員
+    text: 今年の恵方は、北北西です。恵方を向いて、何も話さないで、最後まで黙って食べると、願い事が叶うと言われているんですよ。
+    source: authored
+    hints:
+      ja: 今年の恵方は北北西です。その方向を見て、話さないで全部食べると、お願いしたことが本当になるそうです。
+      note: 「向く」＝顔や体をそちらに向ける。「黙る」＝何も話さない。「願い事」＝こうなってほしいと思うこと。「叶う」＝願ったことが本当になる。
+      en: This year's lucky direction is north-northwest. They say if you face it and eat the whole roll in silence without saying a word, your wish comes true.
+    teach: { words: [向く, 黙る, 願い事, 叶う] }
+    next: clerk_wish
+
+  clerk_wish:
+    type: line
+    speaker: 店員
+    text: 私は毎年、心の中で「いい一年になりますように」ってお願いしながら食べています。
+    source: authored
+    hints:
+      ja: 店員さんは、毎年「いい一年になってほしい」と思いながら食べています。
+      note: 「〜ますように」＝そうなってほしいと願う言い方（なります → なりますように）。後ろの「お願いします」「祈ります」が省かれた形。
+      en: Every year I eat mine wishing in my heart, "May it be a good year."
+    teach: { grammar: [g-masu-you-ni] }
+    next: wish
+
+  # Her wish (flag ehomaki_wish for day 66); all fine. f-m adds a wish about ハルト (romance f-m only).
+  wish:
+    type: choice
+    text: 私は、何をお願いしようかな。
+    source: authored
+    hints:
+      ja: 恵方巻を食べる時に、何をお願いするか決めましょう。「〜ますように」の形で願います。
+      note: 「〜ますように」＝そうなってほしいという気持ち（いきます → いきますように、いられます → いられますように）。
+      en: What shall I wish for?
+    options:
+      - { text: 仕事がうまくいきますように。, en: May work go well., next: wish_line, effects: { flags: { ehomaki_wish: work } } }
+      - { text: 家族がみんな元気でいられますように。, en: May my whole family stay well., next: wish_line, effects: { flags: { ehomaki_wish: family } } }
+      - { text: 今年も、いい一年になりますように。, en: May this be a good year too., next: wish_line, effects: { flags: { ehomaki_wish: year } } }
+    variants:
+      - when: { player: female, partner: male }
+        options:
+          - { text: 仕事がうまくいきますように。, en: May work go well., next: wish_line, effects: { flags: { ehomaki_wish: work } } }
+          - { text: 家族がみんな元気でいられますように。, en: May my whole family stay well., next: wish_line, effects: { flags: { ehomaki_wish: family } } }
+          - { text: 今年も、いい一年になりますように。, en: May this be a good year too., next: wish_line, effects: { flags: { ehomaki_wish: year } } }
+          - { text: ハルトと、ずっと仲良くいられますように。, en: May Haruto and I always get along., next: wish_line, effects: { flags: { ehomaki_wish: haruto } } }
+
+  wish_line:
+    type: line
+    text: お願い事は、心の中でそっと決めた。三日の夜は、北北西を向いて、黙って食べよう。
+    source: authored
+    hints:
+      ja: 何をお願いするか、決めました。三日の夜、北北西を見ながら、話さないで食べるつもりです。
+      note: 「そっと」＝静かに、だれにも言わないで。
+      en: I quietly decided on my wish. On the night of the third, I'll face north-northwest and eat it in silence.
+    next: clerk_time
+
+  clerk_time:
+    type: line
+    speaker: 店員
+    text: お渡しは、二月三日の十一時から十九時までになります。代金は、今日お支払いいただけますか？
+    source: authored
+    hints:
+      ja: 恵方巻を取りに来るのは、二月三日の十一時から十九時までです。お金は今日払います。
+      note: 「お渡し」＝お店がお客さんに渡すこと（ていねい）。「代金」＝買う物の値段として払うお金。
+      en: Pickup is on 3 February from eleven until seven. Could you pay today?
+    teach: { words: [代金] }
+    next: worry
+
+  worry:
+    type: line
+    text: 十九時まで……。三日は水曜日だ。二月からは開発が始まるから、残業で遅くなるかもしれない。店員さんに、夜まで取っておいてくださいませんかと、頼んでみよう。
+    source: authored
+    hints:
+      ja: 三日は仕事の日です。七時までに来られないかもしれません。夜まで置いておいてほしいと、ていねいにお願いします。
+      note: 「取っておく」＝あとで使うために、とっておく、残しておく。「〜てくださいませんか」＝とてもていねいなお願い（取っておいて → 取っておいてくださいませんか）。
+      en: Until seven... The third is a Wednesday. Development starts in February, so I might be late with overtime. I'll ask the clerk if they could kindly keep it until the evening.
+    teach: { words: [開発, 残業], grammar: [g-te-kudasaimasen-ka] }
+    next: request
+
+  # Target: 夜まで取っておいてくださいませんか (and いただけませんか／もらえませんか／ください…), with or without a reason
+  # or a time. Asking whether coming late is OK (遅くなっても大丈夫ですか…) is a natural other way and branches to
+  # clerk_late, then rejoins. Rejected: はい, 大丈夫です, 十九時まで (repeats the clerk), 取っておきます (says she will keep
+  # it), 遅くなります (states, asks nothing).
+  request:
+    type: input
+    speaker: 店員
+    text: ほかに、何かございますか？
+    source: authored
+    hints:
+      ja: 「当日、遅くなるかもしれないので、夜まで取っておいてくださいませんか」と、ていねいにお願いしましょう。
+      note: お店の人に少し手間のかかることを頼む時は「〜てくださいませんか」（取っておいて → 取っておいてくださいませんか）。「〜ていただけませんか」も同じくらいていねいです。
+      en: Is there anything else?
+    accept:
+      - 夜まで取っておいてくださいませんか
+      - prefix: ['', 夜まで, 夜遅くまで, 十九時を過ぎても, 七時を過ぎても, 少し遅くなっても, 遅くなるかもしれないので, 遅くなるかもしれないので、夜まで,
+          仕事で遅くなるかもしれないので, 仕事で遅くなるかもしれないので、夜まで, 当日、遅くなるかもしれないので, 当日は遅くなるかもしれないので、夜まで,
+          残業で遅くなるかもしれないので, 残業で遅くなるかもしれないので、夜まで]
+        core: [取っておいてくださいませんか, 取っておいていただけませんか, 取っておいてもらえませんか, 取っておいていただけないでしょうか,
+          取っておいていただけますか, 取っておいてもらえますか, 取っておいてください, 取り置きしてくださいませんか, 取り置きしていただけませんか,
+          取り置きしてもらえませんか, 取り置きをお願いできますか, 置いておいてくださいませんか, 置いておいていただけませんか, 置いておいてもらえませんか]
+    next: clerk_ok
+    branches:
+      - accept:
+          - prefix: ['', 当日、, 仕事で遅くなるかもしれないんですが、, 当日は遅くなるかもしれないんですが、]
+            core: [遅くなっても大丈夫ですか, 遅くなってもいいですか, 遅くなっても受け取れますか, 十九時を過ぎても大丈夫ですか, 七時を過ぎても大丈夫ですか,
+              十九時を過ぎてもいいですか, 夜でも大丈夫ですか, 夜でも受け取れますか, 遅い時間でも大丈夫ですか, 遅い時間でも受け取れますか,
+              夜遅くても大丈夫ですか, 何時まで取っておいてもらえますか, 何時まで取っておいていただけますか]
+        next: clerk_late
+
+  clerk_late:
+    type: line
+    speaker: 店員
+    text: はい、十九時を過ぎても大丈夫ですよ。お店は二十四時間開いていますから。
+    source: authored
+    hints:
+      ja: 七時より遅くなっても、取りに来られます。このお店は一日中開いています。
+      note: 「過ぎる」＝その時間よりあとになる。「二十四時間」＝一日中。
+      en: Yes, after seven is fine. The shop is open twenty-four hours.
+    next: clerk_ok
+
+  clerk_ok:
+    type: line
+    speaker: 店員
+    text: かしこまりました。予約票に「夜、受け取り」と書いて、奥の冷蔵庫で取っておきますね。ただ、生ものなので、当日中にお願いします。
+    source: authored
+    hints:
+      ja: わかりました。紙に「夜に取りに来る」と書いて、冷蔵庫に入れておきます。でも、生の魚などが入っているので、その日のうちに来てください。
+      note: 「生もの」＝火を通していない食べ物。早く食べないと悪くなる。「当日中」＝その日のうちに。
+      en: Certainly. I'll write "evening pickup" on the slip and keep it in the fridge at the back. But it's fresh food, so please collect it on the day.
+    teach: { words: [冷蔵庫, 生もの, 当日] }
+    next: pay
+
+  pay:
+    type: line
+    text: 代金を払って、予約票の控えをもらった。控えには「二月三日（水）夜お渡し」と書いてある。なくさないように、財布に入れておこう。
+    source: authored
+    hints:
+      ja: お金を払って、予約の紙のコピーをもらいました。なくさないように、財布に入れます。
+      note: 「控え」＝あとで確かめるために残しておく、同じ内容の紙。「なくさないように」＝なくすことがないように。
+      en: I paid and got the copy of the reservation slip. It says "Wed 3 February, evening pickup". I'll put it in my wallet so I don't lose it.
+    teach: { words: [控え] }
+    next: back
+
+  back:
+    type: line
+    text: お弁当も買って、会社に戻る。北北西って、どっちだろう。あとでスマホで調べよう。三日の夜は、さっきのお願いが叶うように祈りながら、黙って食べよう。
+    source: authored
+    hints:
+      ja: お弁当を買って、会社に帰ります。三日の夜は、お願いが本当になってほしいと思いながら、話さないで食べるつもりです。
+      note: 「〜ように祈る」＝そうなってほしいと、心から願う（叶う → 叶うように祈る）。「調べる」＝わからないことを、見たり聞いたりして知る。
+      en: I buy a bento too and head back to the office. Which way is north-northwest, I wonder? I'll look it up on my phone later. On the night of the third, I'll eat it in silence, praying that my wish comes true.
+    teach: { words: [祈る], grammar: [g-masu-you-ni] }
+    next: done
+
+  done:
+    type: end

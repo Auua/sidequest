@@ -1,0 +1,272 @@
+# Day 246, 昼 at the office (Monday 2 August 2027, the 二の丑; all profiles; story ruling 2 and controller rulings; C).
+#   Hot. News 246: 二の丑、うなぎ店に列 (ruling 1 headline; only 藤井さん's mention of the day here).
+#   After the lunch break a short mail from 松田さん (Re: of the player's 27 July mail): 森課長 is back from last week's
+#   出張 and has started reading the 提案書 today; 森によりますと (target), he wants to take his time over it. Nothing
+#   else: no decision, no new questions, no costs, no date in the mail. The player reads it (メールによると: target).
+#   高橋さん comes by; the player tells him (both fine); he works it out: 森課長 reads, then the internal review, then
+#   大川商事's お盆 from the 13th, so the answer comes around the end of August, as 松田さん said on the 28th (〜わけです:
+#   target). He fixes the 手順書 this week (canon 243). The player writes a short thank-you reply: opening with
+#   了解しました to a client is the slip (高橋さん: 承知いたしました is safer; some people mind) → c_reply_again. The
+#   reply promises nothing. 部長: so the answer is the end of August as planned (というわけだ: target); no chasing.
+#   藤井さん: today is the second 丑の日; she means to stop at the supermarket on the way home (sets up tonight's LINE,
+#   day246-unagi-line). The player's 手帳 memo.
+# Canon before today: 218 (森課長's request), 227 (打ち合わせ), 231 (draft), 239 (部長 read it; 四 set: not mentioned),
+#   240 (見積書; mailed Tue 27 July, 【件名】ネット予約システムのご提案（提案書・見積書の送付）), 241 (松田さん's call:
+#   森課長 on a 出張 last week, reads it this week; 大川商事 closed for お盆 from the 13th; the answer 八月の終わりごろ;
+#   no chasing), 243 (高橋さん fixes the 手順書 the week of 2 Aug; 林さん's last day Fri 30), 234 (the 21st, the
+#   supermarket queue), 241 (はなみずき), controller rulings (林さん in 台中).
+# Flow: open → mail (document: によりますと: target) → n_read (によると: target) → takahashi_hi → c_tell (both fine) →
+#   takahashi_wake (わけです: target) → takahashi_work → c_reply (choice; etiquette: 了解しました → takahashi_slip →
+#   c_reply_again) → n_sent → buchou (わけだ: target) → fujii → c_fujii (both fine) → fujii_reply → memo → done.
+# Grammar (bring-back targets, every profile; the target nodes have no variants):
+#   g-ni-yoru-to: mail (森によりますと、…とのことです), n_read (松田さんのメールによると、…らしい). New vs day106 (人事
+#     からのメール, 田中さんの話) and day197 (藤井さんの報告, 森課長の話): a client's mail quoting his own manager.
+#   g-wake-da: takahashi_wake (八月の終わりごろになるわけですね: a conclusion from the steps), buchou (八月の終わりと
+#     いうわけだ: summing up). New vs day122 (one year in, 評価される, 紙皿, the receipt): an answer date worked out.
+# Speech: 松田さん business keigo in writing (森 without さん, 拝見しております, とのことです); 高橋さん polite Kansai
+#   (僕, ほな, 〜ますわ, 言うてはった); 部長 plain and warm; 藤井さん polite; the player polite to 高橋さん and 部長,
+#   plain to 藤井さん (as day236); no first person in the options, so no male variants.
+# Etiquette point (hedged): 了解しました is fine between colleagues, but some people feel it is not polite enough for a
+#   client or a superior; in business mail many use 承知いたしました／かしこまりました instead.
+# Reads: none. Flags set: none.
+# validate warnings kept: 青葉システム (company name), せる (causative in 読ませて／急かさず), お忙しい (honorific
+#   prefix), 二の丑 (authored gloss), 買える (potential), 八月二日 (merged date). None is a problem; only 二の丑 is taught.
+# New canon: Mon 2 Aug 松田さん's mail: 森課長 back, reading the 提案書 from today, taking his time; the player's short
+#   reply (thanks; nothing promised); 藤井さん plans to buy うなぎ at the supermarket on the way home.
+id: day246-mori-reading
+title: 昼・森課長が読み始めた
+review: ai-checked
+start: open
+readings:
+  林さん: りんさん
+  台中: たいちゅう
+  大川商事: おおかわしょうじ
+  青葉システム: あおばしすてむ
+  松田: まつだ
+  森: もり
+  提案書: ていあんしょ
+  見積書: みつもりしょ
+  件名: けんめい
+  八月: はちがつ
+  八月二日: はちがつふつか
+  十三日: じゅうさんにち
+  二十一日: にじゅういちにち
+  二の丑: にのうし
+  丑の日: うしのひ
+  土用: どよう
+  お盆休み: おぼんやすみ
+  手順書: てじゅんしょ
+  様: さま                 # {player}様 (kuromoji reads it よう)
+  月: げつ                 # 八月二日（月）: the weekday in brackets (no other lone 月 here)
+  言うて: { reading: いうて, base: 言う }
+senses:
+  件名: { id: 1255960, sense: 2 }     # subject (of an email)
+  届く: { id: 1457200, sense: 2 }
+  寄る: { id: 1219680, sense: 3 }     # to stop by
+  戻る: { id: 1535880, sense: 2 }    # to return, go back
+  拝見: 1472270
+  検討: 1258000
+  出張: 1339660
+  引き続き: { id: 1601690, sense: 1 }
+  無難: 1530750
+  二の丑: { gloss: "the second Day of the Ox in the summer doyō period (eel is eaten)" }
+nodes:
+  open:
+    type: line
+    text: 月曜日、昼休みのあと。八月になっても、外は焼けるように暑い。藤井さんの隣の席は、今日から空いている。林さんは、もう台中だ。パソコンを開くと、メールが一通届いていた。松田さんからだ。
+    source: authored
+    hints:
+      ja: 月曜日の午後です。とても暑いです。林さんは台湾に帰ったので、席にいません。お客様の松田さんから、メールが来ました。
+      note: 「焼けるように暑い」＝とても暑い様子。「空く」＝人や物がなくなって、何もない。「届く」＝送った物が、相手の所に着く。
+      en: Monday, after the lunch break. It's August now, and it's still scorching outside. The seat next to Fujii-san has been empty since today — Lin-san is back in Taichung already. When I open my laptop, there's a mail waiting. It's from Matsuda-san.
+    teach: { words: [昼休み, 届く] }
+    next: mail
+
+  mail:
+    type: line
+    style: document
+    text: 【件名】Re：ネット予約システムのご提案（提案書・見積書の送付）　青葉システム株式会社　{player}様　いつもお世話になっております。大川商事の松田です。課長の森が、先週の出張から戻りまして、本日より提案書を拝見しております。森によりますと、大事なお話なので、時間をかけて読ませていただきたいとのことです。引き続き、よろしくお願いいたします。
+    source: authored
+    hints:
+      ja: 森課長が、出張から帰ってきて、今日から提案書を読んでいます。森課長は、ゆっくり時間を使って読みたいそうです。
+      note: 「森によりますと」＝森課長が言ったことを伝える言い方。お客様の会社の人は、自分の課長を「森」と言います。「とのことです」＝「〜と言っていました」のていねいな書き言葉。「引き続き」＝これからも、続けて。
+      en: "Subject: Re: Proposal for an online booking system (proposal and estimate). To: [you], Aoba Systems. Thank you as always. This is Matsuda from Okawa Shoji. Our section manager, Mori, is back from last week's business trip and has been reading the proposal since today. According to Mori, as it is an important matter, he would like to take his time reading it. We look forward to continuing to work with you."
+    teach: { words: [件名, 出張, 戻る, 引き続き], grammar: [g-ni-yoru-to] }
+    next: n_read
+
+  n_read:
+    type: line
+    text: 短いメールだ。お返事のことも、費用のことも、何も書いていない。でも、松田さんのメールによると、森課長は、今日から提案書を読んでくださっているらしい。
+    source: authored
+    hints:
+      ja: メールは短いです。返事も、お金のことも、ありません。森課長が、今日から提案書を読んでいることだけ、わかりました。
+      note: 「〜のメールによると、〜らしい」＝メールに書いてあったことを伝える言い方。「読んでくださる」＝「読んでくれる」の尊敬語。
+      en: A short mail. Nothing about the answer, nothing about costs. But according to Matsuda-san's mail, Mr Mori has been reading the proposal since today.
+    teach: { words: [費用], grammar: [g-ni-yoru-to] }
+    next: takahashi_hi
+
+  takahashi_hi:
+    type: line
+    speaker: takahashi
+    text: '{player}さん、画面じっと見て、どないしたんですか。……あ、大川商事さんから？'
+    source: authored
+    hints:
+      ja: 高橋さんが来て、どうしたのか聞いています。お客様からのメールかどうか、聞いています。
+      note: 「じっと」＝動かないで、ずっと。「どないした」＝「どうした」の関西の言い方。
+      en: You're staring at your screen, what's up? …Oh, from Okawa Shoji?
+    teach: { words: [じっと] }
+    next: c_tell
+
+  # Both fine (not tracked).
+  c_tell:
+    type: choice
+    text: 高橋さんは、提案書のスケジュールを一緒に作ってくれた人だ。
+    source: authored
+    hints:
+      ja: 高橋さんに、メールのことを伝えましょう。どちらを選んでもいいです。
+      note: 「戻られる」＝「戻る」の尊敬語。「読み始める」＝読むことを始める。
+      en: Takahashi-san is the one who helped me put the proposal's schedule together.
+    options:
+      - { text: はい、松田さんからです。森課長が、出張から戻られたそうです。, en: "Yes, from Matsuda-san. Mr Mori is back from his business trip, it seems.", next: takahashi_wake }
+      - { text: はい。森課長が、今日から提案書を読み始めてくださったそうです。, en: "Yes. Mr Mori has started reading the proposal today, apparently.", next: takahashi_wake }
+
+  takahashi_wake:
+    type: line
+    speaker: takahashi
+    text: ほな、森課長が読んで、それから社内で検討して、十三日からはお盆休みやから……。お返事は、松田さんが言うてはったとおり、八月の終わりごろになるわけですね。
+    source: authored
+    hints:
+      ja: 森課長が読む、会社の中で考える、お盆の休みがある。だから、返事は、やっぱり八月の終わりになります。
+      note: 「〜わけです」＝わかっていることから考えて、「だから、そうなる」と言う言い方。「ほな」＝「じゃあ」の関西の言い方。「言うてはった」＝「言っていた」の関西のていねいな言い方。
+      en: So Mr Mori reads it, then they discuss it internally, and from the 13th they're off for Obon… So the answer comes around the end of August, just like Matsuda-san said.
+    teach: { words: [検討, 社内], grammar: [g-wake-da] }
+    next: takahashi_work
+
+  takahashi_work:
+    type: line
+    speaker: takahashi
+    text: まあ、焦ってもしゃあないですわ。僕は今週、林さんが見つけてくれた手順書のわかりにくいとこ、直していきます。
+    source: authored
+    hints:
+      ja: 急いでも、しかたがありません。高橋さんは今週、手順書のわかりにくい所を直します。
+      note: 「焦る」＝早くしたくて、落ち着かない。「しゃあない」＝「しかたがない」の関西の言い方。「とこ」＝「ところ」の話し言葉。
+      en: Well, no point fretting about it. This week I'm fixing the confusing bits of the manual that Lin-san found.
+    teach: { words: [焦る, 手順書] }
+    next: c_reply
+
+  # Options 1 and 2 fine; option 3 (了解しました to a client) is the slip → takahashi_slip → c_reply_again.
+  c_reply:
+    type: choice
+    text: 松田さんに、短いお礼の返事を書こう。最初の一文は……。
+    source: authored
+    hints:
+      ja: お客様へのメールです。ていねいに、お礼を書きましょう。
+      note: 「ご連絡いただく」＝連絡してもらう（ていねいな言い方）。「承知いたしました」＝「わかりました」のとてもていねいな言い方。
+      en: I'll write Matsuda-san a short thank-you reply. The first sentence…
+    options:
+      - { text: ご連絡いただき、ありがとうございます。承知いたしました。, en: "Thank you for letting us know. Understood.", next: n_sent }
+      - { text: お忙しいところ、お知らせいただき、ありがとうございます。, en: "Thank you for taking the time to let us know.", next: n_sent }
+      - text: ご連絡ありがとうございます。了解しました。
+        en: "Thanks for getting in touch. Got it."
+        next: takahashi_slip
+        etiquette:
+          ja: 「了解しました」は、同じ会社の人には、よく使います。でも、お客様や目上の人には、少していねいさが足りないと感じる人もいます。仕事のメールでは、「承知いたしました」「かしこまりました」を使う人が多いです。
+          en: 了解しました is common between colleagues, but some people feel it isn't quite polite enough for a client or a superior. In business mail many people use 承知いたしました or かしこまりました instead.
+
+  takahashi_slip:
+    type: line
+    speaker: takahashi
+    text: あ、ちょっと待って。お客さんには、「了解しました」より「承知いたしました」のほうが無難ですわ。気にしはる人も、おるんで。
+    source: authored
+    hints:
+      ja: お客様へのメールなので、「了解しました」より「承知いたしました」がいいと、高橋さんが言っています。
+      note: 「無難」＝問題が起きにくくて、安心できる。「気にしはる」＝「気にする」の関西のていねいな言い方。
+      en: Oh, hang on. With clients, 承知いたしました is safer than 了解しました. Some people do mind.
+    teach: { words: [無難] }
+    next: c_reply_again
+
+  c_reply_again:
+    type: choice
+    text: 危なかった。書き直そう。
+    source: authored
+    hints:
+      ja: もっとていねいな言い方に、書きかえましょう。
+      note: 「危ない」＝ここでは、もう少しで、よくないことになるところだった。
+      en: That was close. I'll rewrite it.
+    options:
+      - { text: ご連絡いただき、ありがとうございます。承知いたしました。, en: "Thank you for letting us know. Understood.", next: n_sent }
+      - { text: お忙しいところ、お知らせいただき、ありがとうございます。, en: "Thank you for taking the time to let us know.", next: n_sent }
+
+  n_sent:
+    type: line
+    text: 「森課長にも、よろしくお伝えください」と書き足して、送信した。こちらからは、何も約束していない。聞きたいことも、今はない。
+    source: authored
+    hints:
+      ja: メールを送りました。約束も、質問も、書いていません。
+      note: 「送信する」＝メールなどを送る。「約束」＝必ずする、と言うこと。
+      en: "I add \"Please give our regards to Mr Mori,\" and send it. I haven't promised them anything. There's nothing I need to ask right now, either."
+    teach: { words: [送信, 約束] }
+    next: buchou
+
+  buchou:
+    type: line
+    speaker: yamamoto
+    text: 森課長も、読み始めてくれたか。じゃあ、返事は、予定どおり八月の終わりというわけだ。こっちからは急かさずに、待っていよう。
+    source: authored
+    hints:
+      ja: 部長は、森課長が読み始めたと聞きました。返事は、前に聞いたとおり、八月の終わりです。急がせないで、待ちます。
+      note: 「〜というわけだ」＝聞いたことを、短くまとめる言い方。「予定どおり」＝決めていたとおり。「急かす」＝早くするように言う。
+      en: So Mr Mori has started reading it too. Then the answer comes at the end of August, as planned. Let's not chase them; we'll wait.
+    teach: { words: [予定, 急かす], grammar: [g-wake-da] }
+    next: fujii
+
+  fujii:
+    type: line
+    speaker: fujii
+    text: '{player}さん、今日って、二の丑なんですよ。丑の日が、今年は二回あるんです。帰りに、駅前のスーパーに寄ってみようかな。'
+    source: authored
+    hints:
+      ja: 今日は、二回目の「土用の丑の日」です。藤井さんは、帰りにスーパーへ行って、うなぎを見るつもりです。
+      note: 「二の丑」＝夏の土用の、二回目の丑の日。「寄る」＝どこかへ行く途中で、ほかの所へ行く。
+      en: You know, today's the second Day of the Ox. This year there are two of them. Maybe I'll stop by the supermarket at the station on the way home.
+    teach: { words: [二の丑, 寄る] }
+    next: c_fujii
+
+  # Both fine (not tracked). The player is plain to 藤井さん (as day 236).
+  c_fujii:
+    type: choice
+    text: 七月二十一日の、スーパーの長い列を思い出した。
+    source: authored
+    hints:
+      ja: 藤井さんに、答えましょう。どちらを選んでもいいです。
+      note: 「並ぶ」＝順番を待って、列を作る。
+      en: I remember the long queue at the supermarket on the 21st of July.
+    options:
+      - { text: 二十一日は、うなぎ売り場に、すごい列ができてたよ。早めに行ったほうがいいかも。, en: "On the 21st there was a huge queue at the eel stand. Better go early, maybe.", next: fujii_reply }
+      - { text: はなみずきで食べたばかりだけど、また食べたくなるね。, en: "We only just had it at Hanamizuki, but it makes you want it again.", next: fujii_reply }
+
+  fujii_reply:
+    type: line
+    speaker: fujii
+    text: ですよね。でも、仕事のあとだから、まだ残ってるかなあ。もし買えたら、写真を送りますね。
+    source: authored
+    hints:
+      ja: 藤井さんは、仕事のあとで行くので、うなぎがまだあるか、心配しています。買えたら、写真を送ります。
+      note: 「残る」＝なくならないで、まだある。「残ってる」＝「残っている」の話し言葉。
+      en: Right? But it'll be after work, so I wonder if there'll be any left. If I manage to get one, I'll send you a photo.
+    teach: { words: [残る] }
+    next: memo
+
+  memo:
+    type: line
+    style: document
+    text: 八月二日（月）松田さんからメール。森課長、出張から戻り、今日から提案書を読んでいる。時間をかけて読みたい、とのこと。お返事は、八月の終わりごろ（変わらず）。
+    source: authored
+    hints:
+      ja: 手帳に、今日のメールのことを書きました。返事の時は、前と同じです。
+      note: 「変わらず」＝前と同じで、変わらない（書き言葉）。「とのこと」＝〜と言っていた（短い書き方）。
+      en: "Mon 2 Aug: mail from Matsuda-san. Mr Mori back from his trip, reading the proposal from today. Wants to take his time. Answer: around the end of August (unchanged)."
+    next: done
+
+  done:
+    type: end

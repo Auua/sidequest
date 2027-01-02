@@ -1,0 +1,272 @@
+# Day 32, 夜 at the 実家 (Thursday 31 December 2026, 大晦日, about 十一時半): LINE with ハルト before the new year
+# (f-m only; presentation: phone; no-walk slot, away: jikka). Other profiles skip this slot (romance is f-m only, ruling 5).
+# Canon before tonight: day32-toshikoshi (年越しそば with the family; she went to her room after おばあちゃん went to bed at
+#   about 十時); day25-christmas／day26-thanks (she gave him gloves, gift_item not named here; he gave her a ゆず-scented
+#   hand cream); day27-haruto-lunch (they won't meet until the new year; she promised to message when back). Places they
+#   went this year: the aquarium (day 6, day 14), Christmas Eve at ルーチェ (day 25).
+# New canon (his own choice; ハルト's family was not in canon): ハルト spends New Year at his own parents' home (実家) too;
+#   his father (親父) praised the gloves.
+# Flow: open (十一時半, in bed, cold room, 除夜の鐘) → h_soba (typed: 年越しそば、食べた？ → 食べた family) → h_jikka (いいなあ;
+#   he is at his 実家 too; his parents chat over 紅白) → h_cold (typed: そっちは寒い？ → 寒い family; the room is shown cold in
+#   open) → h_gloves (やっぱりな; 親父 said いい手袋だなあ) → gloves_reply (choice; etiquette: telling him the present was
+#   expensive) → gloves_again → h_year (今年も、あっという間だったなあ) → feel (choice, both fine, both with なあ) → h_miss
+#   (俺も早く会いたいなあ) → h_sleep (そろそろ寝るわ; 明日また連絡する) → bye_q (typed: 良いお年を family; あけましておめでとう is
+#   wrong before midnight and branches to too_early, then back to bye_q) → h_bye (良いお年を！ 来年もよろしくな) → sticker → end.
+# Grammar: g-naa (from day32-toshikoshi; h_jikka いいなあ, h_gloves いい手袋だなあ, h_year, feel's options, h_miss).
+#   Review: g-nagara (h_jikka 紅白見ながら).
+# Carried over: 実家, 紅白 (day32-toshikoshi), 手袋, ハンドクリーム (days 20, 25), 良いお年を (day29), スタンプ, 連絡.
+# Speech: ハルト casual male (俺, 〜な, 〜わ, 〜ぞ) as in day26-thanks; the player plain casual (私).
+# Etiquette point: telling someone how much a present cost can sound like asking to be thanked more (hedged; some couples
+#   joke about it). Option en does not give it away.
+# Reads: none. Flags set: none.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ and expands contractions. Bare うん is in no list.
+# validate warnings kept: "ハルト" (the partner's name), "LINE" (pinned らいん), "ルーチェ" (the restaurant, places.yaml)
+#   as in day26-thanks; "十一時半" (merged so it reads じゅういちじはん); "お年" (いいお年を in bye_q's accepts: いい is not merged
+#   with 良いお年を; read correctly). None is a teach word.
+id: day32-yoi-otoshi
+title: 大晦日・良いお年を
+review: ai-checked
+presentation: phone
+profiles: [f-m]
+start: open
+readings:
+  LINE: らいん          # as in day26-thanks
+  笑: わら              # （笑） is read わら
+  十一時半: じゅういちじはん
+  除夜の鐘: じょやのかね
+  年越しそば: としこしそば
+  紅白: こうはく
+  実家: じっか
+  親父: おやじ
+  良いお年を: よいおとしを   # one JMdict entry (as in day29-shigoto-osame)
+  水族館: すいぞくかん
+  一年: いちねん
+  零時: れいじ
+  二人: ふたり
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  ひく: { id: 1169250, sense: 6 }      # 風邪ひくなよ: "to catch (a cold)"
+  スタンプ: { id: 1070030, sense: 2 }  # LINE sticker, as in day24-plan
+nodes:
+  open:
+    type: line
+    text: 夜の十一時半。布団に入ってスマホを見ると、ハルトからLINEが来ていた。部屋の中でも、息が白くなりそうなくらい寒い。遠くから、除夜の鐘が聞こえる。
+    source: authored
+    hints:
+      ja: もうすぐ新しい年です。寝る前にスマホを見たら、ハルトからメッセージが来ていました。実家の部屋は、とても寒いです。お寺の鐘の音が聞こえます。
+      note: 「布団」＝床にしいて寝るもの。「息が白い」＝寒い時、口から出る息が白く見える。「除夜の鐘」＝大晦日の夜に、お寺で百八回つく鐘。
+      en: Half past eleven at night. When I got into my futon and looked at my phone, there was a LINE from Haruto. Even indoors it's so cold my breath almost shows. I can hear the New Year's Eve temple bell in the distance.
+    teach: { words: [布団, 息, 除夜の鐘] }
+    next: h_soba
+
+  # She ate it (day32-toshikoshi): every form of 食べた, with who she ate with or that it was good. まだ is ruled out by the
+  # scene and in no list; a bare うん skips the verb and is in no list either.
+  h_soba:
+    type: input
+    speaker: partner
+    text: 起きてる？ 年越しそば、食べた？
+    source: authored
+    hints:
+      ja: ハルトが、まだ起きているか、年越しそばを食べたか聞いています。今夜、家族と食べましたね。「食べたよ」と答えましょう。
+      note: 「起きてる？」＝「起きている？」。「食べた？」には「うん、食べた」「食べたよ」のように、動詞で答えます。
+      en: You up? Did you have your New Year's Eve soba?
+    accept:
+      - prefix: ['', うん、, うん、もう, もう, 起きている。, うん、起きている。, 起きているよ。]
+        core: [食べた, 食べました, 食べてしまった, 家族で食べた, 家族と食べた, みんなで食べた, 家族みんなで食べた, お母さんと作って食べた, 母と作って食べた, さっき食べた, 七時ごろ食べた, 食べた。おいしかった, 食べた。すごくおいしかった, 食べた。ハルトは, 食べた。そっちは, 食べた。ハルトも食べた, 食べたよ。ハルトは]
+      - prefix: ['', うん、]
+        core: [おいしかった, すごくおいしかった, お母さんと作った, 家族で作った, 自分でネギを切った]
+    next: h_jikka
+
+  h_jikka:
+    type: line
+    speaker: partner
+    text: いいなあ。俺も実家で、さっき食べたよ。親が紅白を見ながら、ずっとしゃべっててさ（笑）
+    source: authored
+    hints:
+      ja: ハルトは、いいね、と言っています。ハルトも自分の親の家で、そばを食べました。親は、テレビの歌の番組を見て、ずっと話しています。
+      note: 「いいなあ」＝うらやましい気持ち（〜なあ）。「しゃべる」＝話す（くだけた言い方）。「見ながら」＝見ることと、しゃべることを一緒にする（〜ながら）。
+      en: Nice. I had mine at my parents' too, a little while ago. My parents have been chatting nonstop while watching Kohaku (lol).
+    teach: { words: [実家, しゃべる], grammar: [g-naa, g-nagara] }
+    next: h_cold
+
+  # The scene shows the cold (open): every way of saying it is cold; 寒くない is ruled out by the scene and in no list.
+  h_cold:
+    type: input
+    speaker: partner
+    text: そっちは寒い？
+    source: authored
+    hints:
+      ja: ハルトが、実家の町は寒いか聞いています。部屋の中でも、とても寒いですね。「すごく寒い」のように答えましょう。
+      note: 「そっち」＝そちら（相手がいる所）。答えは「寒い」「すごく寒い」。気持ちをこめるなら「寒いなあ」とも言えます。
+      en: Is it cold where you are?
+    accept:
+      - prefix: ['', うん、, うん、すごく, すごく, とても, 本当に, めちゃくちゃ, うん、めちゃくちゃ, めっちゃ, こっちは, こっちはすごく, うん、こっちはすごく, 部屋の中も, 部屋の中もすごく, 家の中も]
+        core: [寒い, 寒いなあ, 寒いな, 寒いです]
+      - prefix: ['', うん、]
+        core: [寒い寒い, 寒すぎる, 息が白い, 布団から出られない, 町よりずっと寒い, そっちよりずっと寒い, こっちのほうが寒い, 部屋でも息が白くなりそう, 寒くて布団から出られない]
+    next: h_gloves
+
+  h_gloves:
+    type: line
+    speaker: partner
+    text: やっぱりな。風邪ひくなよ。……そうだ、もらった手袋、親父に「いい手袋だなあ」って言われた（笑）
+    source: authored
+    hints:
+      ja: やっぱり寒いんだね、風邪をひかないで、とハルトが心配しています。それから、クリスマスにもらった手袋を、ハルトのお父さんがほめたそうです。
+      note: 「風邪ひくなよ」＝風邪をひかないで（男性のくだけた言い方）。「親父」＝自分の父（男性のくだけた言い方）。「いい手袋だなあ」＝思わず出たほめる気持ち（〜なあ）。
+      en: Thought so. Don't catch a cold. ...Oh yeah, my dad said "What nice gloves" about the ones you gave me (lol).
+    teach: { words: [風邪, 親父, 手袋], grammar: [g-naa] }
+    next: gloves_reply
+
+  # Option 3 is the etiquette slip: telling him the present was expensive. Its en is literal.
+  gloves_reply:
+    type: choice
+    text: ハルトのお父さんが、手袋をほめてくれた。
+    source: authored
+    hints:
+      ja: プレゼントの手袋を、ハルトのお父さんが気に入ってくれました。うれしい気持ちを返しましょう。
+      note: 「ほめる」＝いいと言う。プレゼントのあとで値段の話をすると、相手が困ることがあります。
+      en: Haruto's dad praised the gloves.
+    teach: { words: [ほめる] }
+    options:
+      - text: よかった！ お父さんに気に入ってもらえて、うれしい。
+        en: I'm so glad! I'm happy your dad likes them.
+        next: h_year
+      - text: うれしい！ 私も、もらったハンドクリーム、毎日使ってるよ。
+        en: That makes me happy! I'm using the hand cream you gave me every day too.
+        next: h_year
+      - text: でしょ？ 結構高かったんだよ（笑）
+        en: Right? They were pretty expensive, you know (lol).
+        next: gloves_again
+        etiquette:
+          ja: プレゼントのあとで「高かった」と値段の話をすると、もっと感謝してほしいように聞こえたり、相手が気をつかったりすることがあります（仲のいい二人なら、冗談になることもあります）。
+          en: Mentioning how much a present cost can sound as if you want more thanks, or make the other person feel awkward (between close partners it can pass as a joke).
+
+  # After the slip: only the two warm replies.
+  gloves_again:
+    type: choice
+    speaker: partner
+    text: え、そうなの？ ……なんか、ありがたくて使えなくなるわ（笑）
+    source: authored
+    hints:
+      ja: 値段の話を聞いて、ハルトは少し気をつかっています。大事に使ってほしい、という気持ちを伝えましょう。
+      note: 「ありがたくて使えなくなる」＝大事すぎて、もったいなくて使えない（冗談）。
+      en: Wait, really? ...Now I'll be too grateful to use them (lol).
+    options:
+      - text: ごめん、うそうそ！ いっぱい使って。お父さんに気に入ってもらえて、うれしい。
+        en: Sorry, just kidding! Use them lots. I'm happy your dad likes them.
+        next: h_year
+      - text: ごめん、今のなし！ 毎日使ってくれたら、それがいちばんうれしい。
+        en: Sorry, forget I said that! If you use them every day, that makes me happiest.
+        next: h_year
+
+  h_year:
+    type: line
+    speaker: partner
+    text: へへ。……今年も、あっという間だったなあ。{player}と、いろんな所に行ったな。
+    source: authored
+    hints:
+      ja: ハルトは、今年は早く過ぎたと感じています。あなたと一緒に、たくさんの所へ出かけましたね。
+      note: 「あっという間」＝とても短い時間。「〜なあ」＝思わず出る気持ち。「いろんな」＝「いろいろな」の話し言葉。
+      en: Heh. ...This year went by in a flash too. We went to all sorts of places, didn't we.
+    teach: { words: [あっという間, いろんな], grammar: [g-naa] }
+    next: feel
+
+  # Both are fine; both carry なあ (the target in her own words).
+  feel:
+    type: choice
+    text: 今年のことを、思い出す。
+    source: authored
+    hints:
+      ja: 今年、ハルトと行った所や、したことを思い出しましょう。気持ちを「〜なあ」で伝えられます。
+      note: 「〜なあ」＝気持ちが思わず出る言い方。「会いたいなあ」＝会いたい気持ちを、やわらかく言う。
+      en: I think back over the year.
+    teach: { words: [思い出す] }
+    options:
+      - text: うん。イブのルーチェ、楽しかったなあ。
+        en: Yeah. The aquarium, and Luce on Christmas Eve, it was all so much fun.
+        next: h_miss
+      - text: うん。……なんか、早く会いたいなあ。
+        en: Yeah. ...I kind of want to see you soon.
+        next: h_miss
+
+  h_miss:
+    type: line
+    speaker: partner
+    text: 俺も。早く会いたいなあ。帰ってきたら、すぐ会おうな。
+    source: authored
+    hints:
+      ja: ハルトも、早くあなたに会いたいと思っています。町に帰ってきたら、すぐ会おう、と言っています。
+      note: 「会いたいなあ」＝会いたい気持ち（〜なあ）。「会おうな」＝会おうね（男性のくだけた言い方）。
+      en: Me too. I want to see you soon. Let's meet as soon as you're back.
+    teach: { words: [会う], grammar: [g-naa] }
+    next: h_sleep
+
+  h_sleep:
+    type: line
+    speaker: partner
+    text: さて、そろそろ寝るわ。明日、また連絡する。
+    source: authored
+    hints:
+      ja: もうすぐ寝る、とハルトが言っています。明日、またメッセージを送るそうです。
+      note: 「そろそろ」＝もうすぐ。「連絡する」＝メッセージや電話をする。
+      en: Right, I'm going to bed soon. I'll message you again tomorrow.
+    teach: { words: [そろそろ, 連絡] }
+    next: bye_q
+
+  # The year-end goodbye. 良いお年を (any casual or polite form, with 来年もよろしく) → h_bye. あけましておめでとう is wrong
+  # before midnight (it is 十一時半, open): it branches to too_early, which teaches the point, then back here. A bare
+  # おやすみ skips the year-end greeting and is in no list.
+  bye_q:
+    type: input
+    text: （今年最後のメッセージだ。年末のあいさつをしよう）
+    source: authored
+    hints:
+      ja: 年が変わる前に、ハルトに一年の終わりのあいさつを送りましょう。「良いお年を」と言います。
+      note: 「良いお年を」＝年の終わりに、いい新しい年になるように、と言うあいさつ（年が変わる前に言います）。「来年もよろしく」も一緒によく言います。
+      en: (My last message of the year. I'll send a year-end greeting.)
+    accept:
+      - prefix: ['', じゃあ、, うん、, うん、おやすみ。, おやすみ。, じゃあね。, うん。じゃあ、]
+        core: [良いお年を, いいお年を, 良いお年をお迎えください, 良いお年を迎えてね, 良いお年を。来年もよろしく, いいお年を。来年もよろしく, 良いお年を。おやすみ, 来年もよろしく。良いお年を, 来年もよろしく, 来年もよろしくお願いします, 良いお年を。来年もよろしくお願いします, 来年もよろしくね。良いお年を, ハルトも良いお年を, ハルトも、良いお年を]
+    next: h_bye
+    branches:
+      - accept: [あけましておめでとう, あけおめ, あけましておめでとう。今年もよろしく, 明けましておめでとうございます, ハッピーニューイヤー]
+        next: too_early
+
+  too_early:
+    type: line
+    speaker: partner
+    text: まだ早いって（笑） あと三十分あるぞ。それは、零時を過ぎてから。
+    source: authored
+    hints:
+      ja: まだ年が変わっていないので、「あけましておめでとう」は早すぎる、とハルトが笑っています。年が変わる前は「良いお年を」です。
+      note: 「あけましておめでとう」は、新しい年になってから言います。その前は「良いお年を」。「零時」＝夜の十二時。「〜って」＝〜よ（強く言う話し言葉）。
+      en: It's too early for that (lol). There's still half an hour. That's for after midnight.
+    teach: { words: [零時] }
+    next: bye_q
+
+  h_bye:
+    type: line
+    speaker: partner
+    text: 良いお年を！ 来年もよろしくな。
+    source: authored
+    hints:
+      ja: ハルトも「良いお年を」と返しました。来年もよろしく、と言っています。
+      note: 「良いお年を」＝年の終わりのあいさつ。「よろしくな」＝よろしくね（男性のくだけた言い方）。
+      en: Have a good New Year! Here's to next year too.
+    teach: { words: [良いお年を, 来年] }
+    next: sticker
+
+  sticker:
+    type: line
+    text: ハルトから、そばを食べている犬のスタンプが来た。遠くで、また除夜の鐘が鳴った。
+    source: authored
+    hints:
+      ja: ハルトから、犬がそばを食べている絵のスタンプが届きました。お寺の鐘の音が、また聞こえました。
+      note: 「スタンプ」＝LINEで送る絵。「鳴る」＝音が出る。
+      en: Haruto sent a sticker of a dog eating soba. Far away, the temple bell rang again.
+    teach: { words: [スタンプ, 鳴る] }
+    next: done
+
+  done:
+    type: end

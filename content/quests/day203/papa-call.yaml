@@ -1,0 +1,346 @@
+# Day 203, 昼 at home (Sunday 20 June 2027, 父の日; all profiles; story ruling 8; C T). News 202/203: Sunday sunny and
+#   hot, up to 三十二度 (in town). 父 phones at 昼, polite as ever. The present (「父の日のプレゼント」; bought Mon 14 June
+#   at the デパート, agent C; posted Thu 17 June at the post office for Saturday morning, agent D) arrived yesterday
+#   morning. 母 could not read the date on the slip (the print is small), so 父 asks when it was sent (typed: 木曜日 /
+#   十七日). He tried it this morning and is shy about thanking her (なかなか、いいものですね). 母 in the background:
+#   people like him are called 照れ屋; don't put it away unused because it's too good to use. Mentioning the price is the
+#   slip (he'd have been happy with less). 父: 大事にします、なくしたりしません. おばあちゃん: this is what you call
+#   親孝行. The heat: 父 does not go out to the 田んぼ in the hot middle of the day (mornings and evenings only); from next
+#   week the 中干し (draining the paddy for a while). At the end 父 thanks her plainly, then hands over to 母.
+# RECONCILE (controller, after agent C's day197-papa-gift is merged): the present is never named here. Nodes that may
+#   want its name or a use: chichi_used (さっそく使ってみました), chichi_keep (なくしたりしません), mama_shimau
+#   (しまっておいたりしないで). All three read naturally for a 扇子, a 麦わら帽子 or a 甚平.
+# Canon before today: day 161/175/182/196 (父 polite, says 母さん; the 田んぼ; 田植え in May), day 196 mama call (父 is
+#   暑がり; he says 何もいりません every year; the three ideas), day 197 (agent C), day 200 (agent D), news 201–203.
+# Flow: open → chichi_hi → c_hi (both fine) → chichi_when (typed: 木曜日／十七日) → chichi_thu → chichi_used → n_mama →
+#   mama_tereya (という: target) → chichi_quiet → c_react (choice; etiquette: mentioning the price → chichi_slip →
+#   c_react_again) → chichi_keep (たりしない: target) → mama_shimau (たりしないで: target) → chichi_obaachan (と言う:
+#   target) → chichi_heat (たりしません: target) → c_heat (both fine) → chichi_nakaboshi (という: target) → c_naka (both
+#   fine) → chichi_bye → mama_bye → close → done.
+# Grammar (bring-back targets, every profile, no variants):
+#   g-to-iu: mama_tereya (お父さんみたいな人を、「照れ屋」っていうのよ — NをNと言う, casual っていう), chichi_obaachan
+#     (こういうのを「親孝行」と言うんだよ), chichi_nakaboshi (「中干し」という作業 — a name the listener may not know).
+#     New vs day74 (names in a speech).
+#   g-tari-shinai: chichi_keep (なくしたりしませんよ), mama_shimau (しまっておいたりしないでよ — a request),
+#     chichi_heat (昼の暑い時間は、田んぼに出たりしません). New vs day93 (crying in a speech).
+# Speech: 父 polite (です／ます, 母さん, calls the player {player}); 母 warm plain casual (〜のよ, 〜わよ, 〜じゃない); the
+#   player plain to family with no first person: no male variants.
+# Etiquette point (hedged): telling someone how much their present cost can make them feel they owe you, or that it
+#   was too much; people usually leave the price out.
+# Typed: chichi_when (木曜日, 十七日, 木曜日の夕方 and the like; 水曜日, 金曜日, 土曜日 rejected).
+# validate warnings kept: 三十度 (merged), 中干し (authored gloss), N (in the g-to-iu notes), せる (causative in hints).
+# Reads: none. Flags set: none.
+id: day203-papa-call
+title: 昼・父の日の電話
+review: ai-checked
+start: open
+readings:
+  日曜日: にちようび
+  木曜日: もくようび
+  三十度: さんじゅうど
+  三十二度: さんじゅうにど
+  十七日: じゅうしちにち
+  父の日: ちちのひ
+  照れ屋: てれや
+  親孝行: おやこうこう
+  中干し: なかぼし
+  田んぼ: たんぼ
+  母さん: かあさん
+  郵便局: ゆうびんきょく
+  土: つち
+  一匹: いっぴき
+senses:
+  伝票: 1442410                         # "slip" (the delivery slip)
+  届く: { id: 1457200, sense: 2 }
+  照れ屋: 1350890
+  親孝行: 1365160
+  中干し: { gloss: "midsummer draining of a rice paddy (to strengthen the roots)" }
+  しまう: { id: 1305380, sense: 3 }     # "to put away"
+  もったいない: { id: 1605250, sense: 1 }
+  抜く: { id: 1478190, sense: 4 }       # 田んぼの水を抜く: "to drain"
+  済む: { id: 1295070, sense: 1 }
+  代わる: { id: 1590820, sense: 2 }     # 母さんに代わります: "to take over for"
+  無理: { id: 1530970, sense: 5 }     # 無理をする: "to try too hard"
+  セミ: 1387080                         # "cicada" (not the prefix semi-)
+  なかなか: { id: 1599420, sense: 4 }   # なかなか、いいもの: "very good"
+nodes:
+  open:
+    type: line
+    text: 日曜日、父の日の昼。朝からよく晴れて、もう三十度を超えている。木曜日に郵便局から送った麦わら帽子は、きのうの朝、届いたはずだ。……スマホが鳴った。「父」だ。
+    source: authored
+    hints:
+      ja: 今日は父の日です。とても暑いです。木曜日に送った麦わら帽子は、土曜日の朝に着いたでしょう。お父さんから電話です。
+      note: 「父の日」＝六月の第三日曜日。お父さんに、ありがとうを言う日。「〜はず」＝きっと〜だと思う。
+      en: Sunday, Father's Day, midday. It's been sunny since morning and it's already over thirty degrees. The straw hat I posted on Thursday should have arrived yesterday morning. ...My phone rings. "Dad".
+    teach: { words: [父の日] }
+    next: chichi_hi
+
+  chichi_hi:
+    type: line
+    speaker: chichi
+    text: もしもし、父です。……プレゼント、きのうの朝、届きました。ありがとうございます。
+    source: authored
+    hints:
+      ja: お父さんは、プレゼントが土曜日の朝に着いたと言っています。
+      note: 「届く」＝送った物が、相手の所に着く。
+      en: Hello, it's Dad. ...The present arrived yesterday morning. Thank you very much.
+    teach: { words: [届く] }
+    next: c_hi
+
+  # Both fine (not tracked).
+  c_hi:
+    type: choice
+    text: 父の声は、いつもより少し小さい。
+    source: authored
+    hints:
+      ja: お父さんに、返事をしましょう。どちらを選んでもいいです。
+      note: 「いつもより」＝ふだんと比べて。
+      en: Dad's voice is a little quieter than usual.
+    options:
+      - { text: よかった、ちゃんと届いたんだね。, en: "Oh good, it got there all right.", next: chichi_when }
+      - { text: お父さん、いつもありがとう。, en: "Dad, thanks for everything, always.", next: chichi_when }
+
+  # Target: 木曜日 / 十七日 (open says Thursday). Other days rejected.
+  chichi_when:
+    type: input
+    speaker: chichi
+    text: いつ送ってくれたんですか。母さんが、伝票の字が小さくて、日付が読めないと言うもので。
+    source: authored
+    hints:
+      ja: プレゼントは、何曜日に送りましたか。家族には、ふつうの言い方でいいです。
+      note: 「伝票」＝荷物を送る時に書く紙。送る人、受け取る人、日付などを書く。「〜もので」＝〜ので（理由を、やわらかく言う）。
+      en: When did you send it? Your mother says the print on the slip is so small she can't read the date.
+    teach: { words: [伝票, 日付] }
+    accept:
+      - prefix: ['', 先週の, 今週の, この前の]
+        core: [木曜日]
+      - 木曜
+      - 十七日
+      - 十七日の木曜日
+      - 木曜日の十七日
+      - prefix: [木曜日, 木曜, 十七日, 十七日の木曜日, 木曜日の十七日, 先週の木曜日, 今週の木曜日, この前の木曜日]
+        core: [だよ, です, に送った, に送ったんだ, に送っておいた, に送っていた, に出した, に出したんだ, に送りました, の夕方, の夕方に送った, の夜, の帰りに, の仕事の帰りに, の仕事の帰りに送った, に郵便局から送った, の夕方に郵便局から送った, 、仕事の帰りに, のことだよ]
+    next: chichi_thu
+
+  chichi_thu:
+    type: line
+    speaker: chichi
+    text: 木曜日ですか。仕事の帰りに、郵便局まで行ってくれたんですね。
+    source: authored
+    hints:
+      ja: お父さんは、あなたが仕事のあとに郵便局へ行ったことを、ありがたく思っています。
+      note: 「帰り」＝帰る時、帰る途中。「〜てくれる」＝自分のために、人が〜する。
+      en: Thursday, was it. You went all the way to the post office on your way home from work, then.
+    teach: { words: [郵便局] }
+    next: chichi_used
+
+  chichi_used:
+    type: line
+    speaker: chichi
+    text: 今朝、さっそくかぶって、田んぼに出てみました。……その、なかなか、いいものですね。軽くて。
+    source: authored
+    hints:
+      ja: お父さんは、今朝、プレゼントを使いました。とてもいいと思っていますが、はっきり言うのが恥ずかしいです。
+      note: 「さっそく」＝すぐに。「なかなか」＝思っていたより、ずっと。
+      en: I put it on first thing this morning and went out to the paddy. ...It's, um, rather nice, really. Light.
+    teach: { words: [さっそく, なかなか] }
+    next: n_mama
+
+  n_mama:
+    type: line
+    text: 電話の向こうで、母が笑っている声が聞こえる。父の後ろから、のぞいているらしい。
+    source: authored
+    hints:
+      ja: お母さんが、お父さんのそばで笑っています。
+      note: 「向こう」＝電話の、相手のほう。「のぞく」＝そっと見る。「〜らしい」＝〜ようだ。
+      en: On the other end, I can hear Mum laughing. She seems to be peering over Dad's shoulder.
+    next: mama_tereya
+
+  mama_tereya:
+    type: line
+    speaker: mama
+    text: 朝から、ずっとうれしそうなのよ。でも、自分では言わないの。お父さんみたいな人を、「照れ屋」っていうのよね。
+    source: authored
+    hints:
+      ja: お父さんは、朝からとてもうれしそうです。でも、恥ずかしいので、自分では言いません。そういう人を「照れ屋」と呼びます。
+      note: 「照れ屋」＝すぐに恥ずかしくなる人。「NをNっていう」＝NをNと言う（くだけた言い方）。名前や呼び方を言う形。
+      en: He's been beaming all morning. He just won't say so himself. A man like your father, that's what you call "shy", isn't it.
+    teach: { words: [照れ屋], grammar: [g-to-iu] }
+    next: chichi_quiet
+
+  chichi_quiet:
+    type: line
+    speaker: chichi
+    text: ……母さん、少し静かにしてください。
+    source: authored
+    hints:
+      ja: お父さんは、お母さんに、静かにしてほしいと言っています。
+      note: 「静かにする」＝声や音を出さないようにする。
+      en: ...Mother, a little quieter, please.
+    next: c_react
+
+  # Options 1 and 2 fine; option 3 is the slip (the price) → chichi_slip → c_react_again.
+  c_react:
+    type: choice
+    text: 父が、電話の向こうで、咳ばらいをした。
+    source: authored
+    hints:
+      ja: お父さんに、何と言いますか。
+      note: 「咳ばらい」＝声を出す前などに、わざと小さく咳をすること。
+      en: On the other end, Dad clears his throat.
+    options:
+      - { text: 気に入ってもらえて、よかった。, en: "I'm glad you like it.", next: chichi_keep }
+      - { text: 暑い日に、ちょうどいいと思って。, en: "I thought it'd be just right for the hot days.", next: chichi_keep }
+      - text: よかった。けっこう高かったんだから、大事にしてね。
+        en: "Good. It wasn't cheap, you know, so look after it."
+        next: chichi_slip
+        etiquette:
+          ja: プレゼントの値段を相手に言うと、相手が「悪かったな」と気をつかったり、お礼の気持ちが重くなったりすることがあります。ふつうは、値段は言いません。
+          en: Telling someone what their present cost can make them feel they owe you, or that it was too much. People usually leave the price out.
+
+  chichi_slip:
+    type: line
+    speaker: chichi
+    text: そうでしたか……。そんなに、無理をしなくてもよかったのに。
+    source: authored
+    hints:
+      ja: お父さんは、高い物を買わせて、悪かったと思っています。
+      note: 「無理をする」＝できる以上のことをする。「〜てもよかったのに」＝〜なくても大丈夫だった。
+      en: Was it... You needn't have gone to such trouble.
+    teach: { words: [無理] }
+    next: c_react_again
+
+  c_react_again:
+    type: choice
+    text: しまった。父の声が、また小さくなった。
+    source: authored
+    hints:
+      ja: 言い直しましょう。値段の話は、しないほうがいいです。
+      note: 「しまった」＝失敗に気がついた時の言葉。
+      en: Oops. Dad's voice has gone quiet again.
+    options:
+      - { text: ううん、値段は気にしないで。気に入ってもらえて、よかった。, en: "No, don't worry about the price. I'm just glad you like it.", next: chichi_keep }
+      - { text: ごめん、今のは忘れて。暑い日に、ちょうどいいと思ったんだ。, en: "Sorry, forget I said that. I just thought it'd be right for the hot days.", next: chichi_keep }
+
+  chichi_keep:
+    type: line
+    speaker: chichi
+    text: 大事にします。なくしたりしませんよ。
+    source: authored
+    hints:
+      ja: お父さんは、プレゼントを大切に使います。なくさないように、気をつけます。
+      note: 「〜たりしない」＝〜しない（一つの例を出して、やわらかく言う）。「なくす」＝どこにあるか、わからなくなる。
+      en: I'll take good care of it. I won't go losing it or anything.
+    teach: { words: [大事, なくす], grammar: [g-tari-shinai] }
+    next: mama_shimau
+
+  mama_shimau:
+    type: line
+    speaker: mama
+    text: お父さん、もったいないって、しまっておいたりしないでよ。使わなきゃ、意味がないんだから。
+    source: authored
+    hints:
+      ja: お母さんは、お父さんに、大切だからといって、使わないで片付けないように、と言っています。
+      note: 「もったいない」＝使わないのは惜しい。「しまう」＝箱や引き出しなどに入れて片付ける。「〜たりしないで」＝〜しないで（やわらかいお願い）。
+      en: Dad, don't go putting it away because it's "too good to use". If you don't use it, what's the point.
+    teach: { words: [もったいない, しまう], grammar: [g-tari-shinai] }
+    next: chichi_obaachan
+
+  chichi_obaachan:
+    type: line
+    speaker: chichi
+    text: おばあちゃんにも、見せました。こういうのを「親孝行」と言うんだよ、と言っていました。
+    source: authored
+    hints:
+      ja: おばあちゃんもプレゼントを見ました。親を大切にすることだ、と言いました。
+      note: 「親孝行」＝親を大切にして、よろこばせること。「NをNと言う」＝物や事の、呼び方を言う形。
+      en: I showed your grandmother too. She said, "This is what you call being a good child to your parents."
+    teach: { words: [親孝行], grammar: [g-to-iu] }
+    next: chichi_heat
+
+  chichi_heat:
+    type: line
+    speaker: chichi
+    text: こちらも、今日は真夏のような暑さです。でも、心配いりません。昼の暑い時間は、田んぼに出たりしません。朝と夕方だけにしています。
+    source: authored
+    hints:
+      ja: お父さんの所も、とても暑いです。お父さんは、昼の暑い時は田んぼに行きません。朝と夕方に行きます。
+      note: 「真夏」＝夏の、一番暑いころ。「〜たりしない」＝〜しない（やわらかい打ち消し）。
+      en: It's like midsummer here today too. But don't worry. I don't go out to the paddy in the heat of the day. Just mornings and evenings.
+    teach: { words: [真夏], grammar: [g-tari-shinai] }
+    next: c_heat
+
+  # Both fine (not tracked).
+  c_heat:
+    type: choice
+    text: 父は、暑がりだ。夏は、田んぼから戻るたびに、汗びっしょりになる。
+    source: authored
+    hints:
+      ja: お父さんの体のことを、心配しましょう。どちらを選んでもいいです。
+      note: 「暑がり」＝暑さに弱い人。「〜たびに」＝〜する時は、いつも。
+      en: Dad really feels the heat. Every summer he comes back from the paddy drenched in sweat.
+    options:
+      - { text: よかった。水も、ちゃんと飲んでね。, en: "Good. And make sure you drink enough water.", next: chichi_nakaboshi }
+      - { text: うん、それがいいよ。無理しないでね。, en: "Yeah, that's best. Don't overdo it.", next: chichi_nakaboshi }
+
+  chichi_nakaboshi:
+    type: line
+    speaker: chichi
+    text: はい。来週からは、「中干し」という作業があります。田んぼの水を、しばらく抜くんです。それが済めば、少し楽になります。
+    source: authored
+    hints:
+      ja: 来週から、田んぼの水を少しの間、なくす仕事があります。それが終わると、仕事が少し楽になります。
+      note: 「中干し」＝夏に、田んぼの水を一度抜いて、稲の根を強くする作業。「Nという〜」＝相手が知らないかもしれない名前を出す形。「済む」＝終わる。
+      en: Yes. From next week there's a job called nakaboshi. We drain the water from the paddy for a while. Once that's done, things ease off a little.
+    teach: { words: [中干し, 作業, 抜く, 済む], grammar: [g-to-iu] }
+    next: c_naka
+
+  # Both fine (not tracked).
+  c_naka:
+    type: choice
+    text: 田んぼの水が抜かれると、ひびの入った土が見えるようになる。
+    source: authored
+    hints:
+      ja: お父さんに、返事をしましょう。どちらを選んでもいいです。
+      note: 「ひび」＝細い割れ目。
+      en: Once the water's drained, you can see the soil crack.
+    options:
+      - { text: 中干し、子どもの時に見たことある。土が、ひび割れるんだよね。, en: "I remember nakaboshi from when I was little. The soil cracks, doesn't it.", next: chichi_bye }
+      - { text: そうなんだ。名前は、知らなかった。, en: "Oh, right. I never knew it had a name.", next: chichi_bye }
+
+  chichi_bye:
+    type: line
+    speaker: chichi
+    text: そうですか。……では、母さんに代わります。{player}、本当に、ありがとうございました。
+    source: authored
+    hints:
+      ja: お父さんは、お母さんと電話を代わります。最後に、もう一度、はっきりお礼を言いました。
+      note: 「代わる」＝ほかの人と、場所や役を取りかえる。
+      en: I see. ...Well, I'll put your mother on. {player}, thank you. Truly.
+    teach: { words: [代わる] }
+    next: mama_bye
+
+  mama_bye:
+    type: line
+    speaker: mama
+    text: ほら、お父さん、ちゃんと言えたじゃない。……そっちも暑いでしょうから、気をつけるのよ。じゃあね。
+    source: authored
+    hints:
+      ja: お母さんは、お父さんがお礼を言えて、うれしいです。あなたにも、暑さに気をつけてと言いました。
+      note: 「言えた」＝言うことができた。「〜じゃない」＝ここでは、〜でしょう（ほめる気持ち）。
+      en: See, Dad, you managed to say it after all. ...It must be hot there too, so take care. Bye now.
+    next: close
+
+  close:
+    type: line
+    text: 電話を切ると、窓の外で、セミが一匹、鳴き始めた。今年、初めて聞く声だ。
+    source: authored
+    hints:
+      ja: 電話のあと、外でセミが鳴きました。今年初めてです。
+      note: 「セミ」＝夏に木にとまって、大きな声で鳴く虫。「一匹」＝虫や小さい動物を数える言葉。
+      en: When I hang up, a single cicada starts singing outside the window. The first I've heard this year.
+    teach: { words: [セミ] }
+    next: done
+
+  done:
+    type: end

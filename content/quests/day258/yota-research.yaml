@@ -1,0 +1,427 @@
+# Day 258, 朝 in the 田んぼ near the 実家 (Saturday 14 August 2027; no-walk slot `away: jikka-fields`, all profiles; story
+#   ruling 7 and ruling 1; C T). A cooler morning at the 実家 (ruling 1).
+#   - 陽太くん's 自由研究 (canon 238: flag yota_research; canon 245: 父's nets and bucket | the three washed bottles). 健太さん
+#     drove 陽太くん over at 七時; 健太さん and さくらちゃん come to the お寺 at noon (day258-ohakamairi). 父 has been out
+#     in the 田んぼ since 五時 as every morning (canon 245).
+#   - The player wears her high-school 長靴 from the 物置, washed by 母 (canon 245). 父 wears the 手ぬぐい she gave him
+#     (reads `papa_tenugui`: inaho | tonbo; unset → no 手ぬぐい mentioned).
+#   - 父 (polite, as always): he has grown rice in these fields for forty years (g-te-iru-keireki), and 陽太くん has already
+#     come three times this summer (g-te-iru-keireki); 「ほら、見てごらん」 (g-te-goran).
+#   - Slip (every path): stepping down into the paddy among the rice to look closer; 父: walk on the あぜ道 (the roots get
+#     damaged) → c_step_again.
+#   - yota_research: tanbo or unset → the nets and the bucket in the 田んぼ; typed: how many メダカ in the bucket (七匹);
+#     the creatures go back afterwards. kawa → the stream beside the fields, the three bottles filled at 上流, 橋の下,
+#     下流; typed: the 下流 water temperature on the thermometer (二十五度).
+#   - Close: back for breakfast; at noon everyone goes to the お寺. f-m: she also takes the 田んぼ photo ハルト asked for
+#     (canon 250); others: a photo for 陽太くん's notebook.
+# Canon before today: 238 (自由研究, 長靴), 245 (nets | bottles; the 長靴 in the 物置), 250 (ハルト's photo request),
+#   252 (the 手ぬぐい), 203/231 (父 and the 田んぼ in the heat).
+# Flow: open → b_inaho → n_inaho | b_tonbo → n_tonbo | n_plain → yota_hi → c_boots (both fine) → yota_boots →
+#   chichi_forty (keireki) → chichi_yota (keireki) → chichi_goran (goran) → c_step (choice; etiquette: stepping into the
+#   paddy → step_slip → c_step_again) → chichi_aze → b_research → [tanbo/unset] t_net (goran) → t_bucket → q_medaka (typed)
+#   → t_back | [kawa] k_bottles → k_hand (goran) → k_note (document) → q_temp (typed) → k_done → chichi_home → n_photo →
+#   close → done.
+# Grammar (bring-back targets, nodes every profile sees, no variants):
+#   g-te-goran: chichi_goran (ほら、見てごらん) on every path; t_net (網を、下からそっと入れてごらん) or k_hand (手を入れて
+#     ごらん) on the flag paths. An adult showing a child (and his own grown-up child) something in the fields. New vs
+#     day84 (folding paper) and day149 (the bike shop).
+#   g-te-iru-keireki: chichi_forty (この田んぼで、もう四十年、米を作っています), chichi_yota (夏休みに入ってから、もう三回
+#     ここに来ています): a career with a length, and a record so far. New vs day114 (a colleague) and day153 (父's company).
+# Speech: 父 polite to everyone; 陽太くん plain and lively ({player}ちゃん, male players {player}くん: variant on yota_hi
+#   only); the player plain to family, no first person, no gendered endings.
+# Etiquette point (hedged): a rice paddy is someone's crop; people usually keep to the ridges (あぜ道) unless the farmer
+#   says otherwise, as stepping among the rice can damage the roots.
+# Reads: `yota_research` (tanbo | kawa; unset → the tanbo path), `papa_tenugui` (inaho | tonbo; unset → n_plain).
+#   Flags set: none.
+# validate warnings kept: 陽太くん／ハルト (names); 四十年, 三匹, 二十一度／二十三度／二十五度 (numbers with counters, not
+#   taught); 七匹 (kuromoji reads ななひき; not taught); V (Latin, in the grammar hint).
+# Typed probe (real JMdict, 60 inputs): q_medaka 七匹／7匹／７匹／ななひき with です／だよ／いる／いた／いました／だった and
+#   全部で／メダカは／メダカが in front, a bare 七／7 accepted; 三匹, 八匹, 七つ, 七個, カエルは三匹 missed (しちひき and 七ひき
+#   miss too: rare readings/mixed spelling). q_temp 二十五度／25度 with です／だった／でした／くらい and 下流は accepted;
+#   二十三度, 二十四度, a bare 二十五／25, 二十五度かな missed.
+id: day258-yota-research
+title: 朝・田んぼの自由研究
+review: ai-checked
+start: open
+readings:
+  田んぼ: たんぼ
+  長靴: ながぐつ
+  物置: ものおき
+  陽太くん: ようたくん
+  健太さん: けんたさん
+  手ぬぐい: てぬぐい
+  稲穂: いなほ
+  自由研究: じゆうけんきゅう
+  四十年: よんじゅうねん
+  三回: さんかい
+  七時: しちじ
+  五時: ごじ
+  あぜ道: あぜみち
+  根元: ねもと
+  上流: じょうりゅう
+  下流: かりゅう
+  温度計: おんどけい
+  三匹: さんびき
+  二十一度: にじゅういちど
+  二十三度: にじゅうさんど
+  二十五度: にじゅうごど
+  一本: いっぽん
+  お寺: おてら
+  紺: こん
+senses:
+  露: { id: 1560070, sense: 1 }       # 稲の葉に露がついて: "dew"
+  傷む: { id: 1432710, sense: 2 }     # 稲の根が傷む: "to be damaged"
+  送る: { id: 1402730, sense: 2 }     # 車で送ってくれた: "to see off, to escort"
+  戻る: { id: 1535880, sense: 2 }     # そろそろ戻りましょう: "to return, to go back"
+nodes:
+  open:
+    type: line
+    text: 土曜日の朝、七時。実家の前の田んぼには、まだ涼しい風が吹いている。足には、母が物置から出して洗ってくれた、高校の時の長靴。
+    source: authored
+    hints:
+      ja: 土曜日の朝です。田んぼは、まだ涼しいです。高校の時の長靴をはいています。
+      note: 「物置」＝使わない物をしまっておく、小さな部屋や小屋。「長靴」＝雨の日や、水の中を歩く時にはく、長いくつ。
+      en: Saturday morning, seven o'clock. A cool breeze is still blowing over the paddies in front of the house. On my feet, my high-school wellies, which Mum got out of the shed and washed for me.
+    teach: { words: [涼しい, 物置, 長靴] }
+    next: b_inaho
+
+  b_inaho:
+    type: branch
+    if: { flag: papa_tenugui, equals: inaho }
+    then: n_inaho
+    else: b_tonbo
+
+  b_tonbo:
+    type: branch
+    if: { flag: papa_tenugui, equals: tonbo }
+    then: n_tonbo
+    else: n_plain
+
+  n_inaho:
+    type: line
+    text: 父は五時から、もう田んぼに出ていた。首には、白地に金色の稲穂の手ぬぐい。さっそく使ってくれている。
+    source: authored
+    hints:
+      ja: お父さんは、朝早くから田んぼにいます。プレゼントの手ぬぐいを、首にかけています。
+      note: 「さっそく」＝すぐに。「〜てくれている」＝私のために、〜している。
+      en: Dad has been out in the paddies since five. Round his neck, the white tenugui with golden ears of rice. He's using it already.
+    teach: { words: [さっそく] }
+    next: yota_hi
+
+  n_tonbo:
+    type: line
+    text: 父は五時から、もう田んぼに出ていた。首には、紺地に白いとんぼの手ぬぐい。さっそく使ってくれている。
+    source: authored
+    hints:
+      ja: お父さんは、朝早くから田んぼにいます。プレゼントの手ぬぐいを、首にかけています。
+      note: 「さっそく」＝すぐに。「〜てくれている」＝私のために、〜している。
+      en: Dad has been out in the paddies since five. Round his neck, the navy tenugui with white dragonflies. He's using it already.
+    teach: { words: [さっそく] }
+    next: yota_hi
+
+  n_plain:
+    type: line
+    text: 父は五時から、もう田んぼに出ていた。麦わら帽子の下で、汗をふきながら、水の流れを見ている。
+    source: authored
+    hints:
+      ja: お父さんは、朝早くから田んぼにいます。水を見ています。
+      note: 「〜ながら」＝二つのことを、同時にする。「流れ」＝水などが動いていくこと。
+      en: Dad has been out in the paddies since five. Under his straw hat, wiping his sweat, he's watching the water flow.
+    teach: { words: [流れ] }
+    next: yota_hi
+
+  yota_hi:
+    type: line
+    speaker: yota
+    text: '{player}ちゃん、おはよう！ 見て見て、ぼくも長靴！ お父さんが、七時に車で送ってくれたんだ。'
+    variants:
+      - when: { player: male }
+        text: '{player}くん、おはよう！ 見て見て、ぼくも長靴！ お父さんが、七時に車で送ってくれたんだ。'
+        hints:
+          ja: 陽太くんが来ました。陽太くんも長靴をはいています。健太さんが、車で連れてきてくれました。
+          note: 「送る」＝ここでは、車でその場所まで連れていく。
+          en: Morning! Look, look, I've got wellies too! Dad dropped me off in the car at seven.
+        teach: { words: [送る] }
+    source: authored
+    hints:
+      ja: 陽太くんが来ました。陽太くんも長靴をはいています。健太さんが、車で連れてきてくれました。
+      note: 「送る」＝ここでは、車でその場所まで連れていく。
+      en: Morning! Look, look, I've got wellies too! Dad dropped me off in the car at seven.
+    teach: { words: [送る] }
+    next: c_boots
+
+  # Both fine (not tracked).
+  c_boots:
+    type: choice
+    text: 陽太くんの長靴は、まだ新しくて、ぴかぴかだ。
+    source: authored
+    hints:
+      ja: 陽太くんに、返事をしましょう。どちらでも大丈夫です。
+      note: 「ぴかぴか」＝きれいで、光っている様子。
+      en: Yota-kun's wellies are still new and shiny.
+    options:
+      - { text: おはよう。こっちは、高校の時の長靴だよ。まだはけて、よかった。, en: "Morning. Mine are my wellies from high school. Good thing they still fit.", next: yota_boots }
+      - { text: おはよう。長靴、かっこいいね。今日は、よろしくね。, en: "Morning. Cool wellies. I'm counting on you today.", next: yota_boots }
+
+  yota_boots:
+    type: line
+    speaker: yota
+    text: うん！ 今日は、ノートにいっぱい書くんだ。おじさん、早く行こう！
+    source: authored
+    hints:
+      ja: 陽太くんは、今日、たくさん書くつもりです。早く行きたいです。
+      note: 「おじさん」＝ここでは、あなたのお父さん。陽太くんは、そう呼んでいます。
+      en: Yeah! I'm going to write loads in my notebook today. Come on, let's go!
+    teach: { words: [ノート] }
+    next: chichi_forty
+
+  # Target g-te-iru-keireki (no variant): 父's forty years in these fields.
+  chichi_forty:
+    type: line
+    speaker: chichi
+    text: はいはい、あわてなくても、生き物は逃げませんよ。この田んぼで、もう四十年、米を作っていますからね。どこに何がいるかは、だいたい分かります。
+    source: authored
+    hints:
+      ja: お父さんは、四十年、この田んぼで米を作ってきました。だから、生き物がどこにいるか、知っています。
+      note: 「〜ている」（経歴）＝これまでにしてきたこと。長さといっしょに使うと、今も続いていること。「あわてる」＝急いで、落ち着かない。
+      en: All right, all right, no need to rush, the creatures won't run off. I've been growing rice in these fields for forty years now. I know more or less what lives where.
+    teach: { words: [あわてる, 逃げる, 米], grammar: [g-te-iru-keireki] }
+    next: chichi_yota
+
+  # Target g-te-iru-keireki (no variant): 陽太くん's record this summer.
+  chichi_yota:
+    type: line
+    speaker: chichi
+    text: それに、陽太くんは、夏休みに入ってから、もう三回ここに来ています。今では、私より詳しいかもしれませんね。
+    source: authored
+    hints:
+      ja: 陽太くんは、夏休みに、もう三回、田んぼに来ました。よく知っています。
+      note: 「〜ている」（経歴・記録）＝これまでの記録を、今の事実として言う。「詳しい」＝よく知っている。
+      en: Besides, Yota-kun has already been here three times since the summer holidays began. He may know more about it than I do by now.
+    teach: { words: [詳しい], grammar: [g-te-iru-keireki] }
+    next: chichi_goran
+
+  # Target g-te-goran (no variant): 父 crouches at the edge of the paddy.
+  chichi_goran:
+    type: line
+    speaker: chichi
+    text: ほら、見てごらん。朝は、稲の葉に露がついて、光っているでしょう。この時間の田んぼが、一番きれいなんです。
+    source: authored
+    hints:
+      ja: お父さんが、稲の葉を見て、と言っています。朝は、葉に水の玉がついています。
+      note: 「Vてごらん」＝「Vてみて」。大人が子どもなどに、やさしくすすめる言い方。「露」＝朝、葉などにつく、小さな水の玉。
+      en: Look, see that. In the morning there's dew on the rice leaves, shining. This is the loveliest time of day in the paddies.
+    teach: { words: [稲, 葉, 露], grammar: [g-te-goran] }
+    next: c_step
+
+  # Options 1 and 2 fine; option 3 (stepping down among the rice) is the slip → step_slip → c_step_again.
+  c_step:
+    type: choice
+    text: 陽太くんは、もう田んぼのふちにしゃがんで、水の中をのぞいている。
+    source: authored
+    hints:
+      ja: 田んぼのそばで、どうするか、選びましょう。
+      note: 「ふち」＝物の、いちばん外のところ。「しゃがむ」＝ひざを曲げて、低くなる。「のぞく」＝小さい所から、中を見る。
+      en: Yota-kun is already crouching at the edge of the paddy, peering into the water.
+    options:
+      - { text: 陽太くん、何かいた？ 一緒に見せて。, en: "Yota-kun, see anything? Show me too.", next: chichi_aze }
+      - { text: お父さん、どこから見るのがいい？, en: "Dad, where's the best place to look from?", next: chichi_aze }
+      - text: よし、もっと近くで見よう。田んぼの中に、入っちゃおう！
+        en: Right, let's look closer. Let's just step into the paddy!
+        next: step_slip
+        etiquette:
+          ja: 田んぼは、人が育てている作物です。入っていいと言われた時のほかは、ふつう、あぜ道を歩きます。稲のあいだに入ると、根を傷めてしまうことがあります。
+          en: A rice paddy is a crop someone is growing. Unless the farmer says it's fine, people usually keep to the ridges between the paddies; stepping in among the rice can damage the roots.
+
+  step_slip:
+    type: choice
+    speaker: chichi
+    text: あっ、ちょっと待ってください。稲の根を踏むと、傷んでしまうので、あぜ道を歩きましょう。網は、外からでも届きますよ。
+    source: authored
+    hints:
+      ja: お父さんは、田んぼに入らないで、と言っています。言い直しましょう。
+      note: 「踏む」＝足の下に置いて、力をかける。「傷む」＝悪くなる。「あぜ道」＝田んぼと田んぼのあいだの、細い道。
+      en: Ah, hang on a moment. If you tread on the roots, the rice gets damaged, so let's walk on the ridge path. The nets reach from the outside, you know.
+    teach: { words: [根, 踏む, 傷む, あぜ道] }
+    options:
+      - { text: ごめん、気をつける。陽太くん、何かいた？ 一緒に見せて。, en: "Sorry, I'll be careful. Yota-kun, see anything? Show me too.", next: chichi_aze }
+      - { text: ごめんなさい。じゃあ、どこから見るのがいい？, en: "Sorry. So where's the best place to look from?", next: chichi_aze }
+
+  chichi_aze:
+    type: line
+    speaker: chichi
+    text: こっちのあぜ道からが、よく見えますよ。足元が少しすべるので、気をつけてくださいね。
+    source: authored
+    hints:
+      ja: この細い道から、よく見えます。すべらないように、気をつけましょう。
+      note: 「あぜ道」＝田んぼと田んぼのあいだの、細い道。「足元」＝足のすぐ下。「すべる」＝足が、つるっと動いてしまう。
+      en: You can see well from this ridge path here. It's a bit slippery underfoot, so do be careful.
+    teach: { words: [あぜ道, 足元, すべる] }
+    next: b_research
+
+  b_research:
+    type: branch
+    if: { flag: yota_research, equals: kawa }
+    then: k_bottles
+    else: t_net
+
+  # Target g-te-goran (no variant; the tanbo path and unset).
+  t_net:
+    type: line
+    speaker: chichi
+    text: 網を、二本持ってきました。陽太くん、稲の根元のところに、網を、下からそっと入れてごらん。メダカは、上から行くと逃げますからね。
+    source: authored
+    hints:
+      ja: お父さんは、網の使い方を教えています。稲の下のほうに、ゆっくり網を入れます。
+      note: 「Vてごらん」＝「Vてみて」。「根元」＝植物の、地面に近いところ。「そっと」＝静かに、ゆっくり。
+      en: I've brought two nets. Yota-kun, try slipping the net in gently from below, right by the base of the rice. Medaka flee if you come at them from above.
+    teach: { words: [網, 根元, そっと, メダカ], grammar: [g-te-goran] }
+    next: t_bucket
+
+  t_bucket:
+    type: line
+    text: 三十分ほどで、バケツの中がにぎやかになった。陽太くんと数えると、メダカが七匹。それに、小さなカエルが三匹、バケツのふちに、はりついている。
+    source: authored
+    hints:
+      ja: バケツに、メダカとカエルが入っています。メダカは七匹、カエルは三匹です。
+      note: 「にぎやか」＝ここでは、生き物がたくさんいて、よく動いている。「はりつく」＝ぴったりくっつく。
+      en: In about half an hour the bucket is busy. Counting with Yota-kun, there are seven medaka. And three little frogs clinging to the rim of the bucket.
+    teach: { words: [バケツ, にぎやか, カエル] }
+    next: q_medaka
+
+  # Typed: the number of メダカ in the bucket (七匹); the frogs alone are a miss.
+  q_medaka:
+    type: input
+    speaker: yota
+    text: ノートに書くから、もう一回教えて。メダカは、全部で何匹？
+    source: authored
+    hints:
+      ja: メダカの数を、陽太くんに言いましょう。「〜匹」。
+      note: 「匹」＝小さい動物や魚を数える言葉（一匹、三匹、七匹）。カエルではなく、メダカの数です。
+      en: I'm writing it in my notebook, so tell me again. How many medaka altogether?
+    accept:
+      - prefix: ['', 全部で, メダカは, メダカは全部で, メダカが]
+        core: [七匹, 七匹です, 七匹だよ, 七匹いる, 七匹いるよ, 七匹いた, 七匹いたよ, 七匹いました, 七匹だった]
+      - 七
+    next: t_back
+
+  t_back:
+    type: line
+    speaker: chichi
+    text: 七匹ですか。今年は、よく増えましたね。観察が終わったら、みんな田んぼに返してあげましょう。ここが、この子たちの家ですからね。
+    source: authored
+    hints:
+      ja: お父さんは、観察のあとで、生き物を田んぼに返しましょう、と言っています。
+      note: 「増える」＝数が多くなる。「観察」＝よく見て、調べること。「返す」＝元の所に戻す。
+      en: Seven, is it? They've really multiplied this year. When you've finished observing them, let's put them all back in the paddy. This is their home, after all.
+    teach: { words: [増える, 観察, 返す] }
+    next: chichi_home
+
+  k_bottles:
+    type: line
+    speaker: chichi
+    text: 田んぼの横の小川です。ペットボトルは、三本洗ってあります。上流と、橋の下と、下流で、一本ずつ水をくみましょう。
+    source: authored
+    hints:
+      ja: 田んぼのそばの小さな川で、三か所の水を取ります。
+      note: 「小川」＝小さな川。「上流」＝川の、水が来るほう。「下流」＝水が流れていくほう。「くむ」＝水を入れ物に取る。
+      en: This is the stream beside the paddies. I've washed three plastic bottles. Let's fill one each upstream, under the bridge and downstream.
+    teach: { words: [小川, 上流, 下流, くむ] }
+    next: k_hand
+
+  # Target g-te-goran (no variant; the kawa path).
+  k_hand:
+    type: line
+    speaker: chichi
+    text: 陽太くん、上流の水に、手を入れてごらん。冷たいでしょう。山から来たばかりの水ですからね。下流でも、同じように入れてみてください。
+    source: authored
+    hints:
+      ja: お父さんは、上流の水に手を入れてみて、と言っています。上流の水は冷たいです。
+      note: 「Vてごらん」＝「Vてみて」。「〜たばかり」＝〜して、まだ時間がたっていない。
+      en: Yota-kun, try putting your hand in the water up here. Cold, isn't it? It's only just come down from the hills. Try the same downstream, too.
+    teach: { words: [冷たい, 山], grammar: [g-te-goran] }
+    next: k_note
+
+  k_note:
+    type: line
+    style: document
+    text: 【川の水の研究　八月十四日】水の温度　上流：二十一度　橋の下：二十三度　下流：（　）度
+    source: authored
+    hints:
+      ja: 陽太くんのノートです。下流の温度は、まだ書いてありません。温度計は、二十五度を指しています。
+      note: 「温度」＝どのくらい熱いか、冷たいかを表す数。「温度計」の赤い線は、二十五度のところで止まっています。
+      en: "[River water study, 14 August] Water temperature — upstream: 21 degrees; under the bridge: 23 degrees; downstream: ( ) degrees. (The thermometer in my hand has stopped at 25.)"
+    teach: { words: [温度] }
+    next: q_temp
+
+  # Typed: the 下流 temperature on the thermometer (二十五度).
+  q_temp:
+    type: input
+    speaker: yota
+    text: 温度計、持っててくれてありがとう。下流は、何度？ ぼく、書くから。
+    source: authored
+    hints:
+      ja: 温度計は、二十五度を指しています。陽太くんに言いましょう。「〜度」。
+      note: 「度」＝温度を数える言葉。「温度計」＝温度を測る道具。
+      en: Thanks for holding the thermometer. What's it say downstream? I'll write it down.
+    accept:
+      - prefix: ['', 下流は, 下流は、]
+        core: [二十五度, 二十五度です, 二十五度だよ, 二十五度だった, 二十五度でした, 二十五度くらい, 二十五度ぐらい]
+    next: k_done
+
+  k_done:
+    type: line
+    speaker: chichi
+    text: 二十五度ですか。下に行くほど、お日様で温まるんですね。いい研究になりそうです。
+    source: authored
+    hints:
+      ja: 下流の水は、太陽で温かくなります。お父さんは、いい研究だと思っています。
+      note: 「〜ほど」＝ここでは、〜すればするほど。「お日様」＝太陽の、やさしい言い方。「温まる」＝温かくなる。
+      en: Twenty-five, is it? So the further down it goes, the more the sun warms it. This is going to make a good study.
+    teach: { words: [温まる, 研究] }
+    next: chichi_home
+
+  chichi_home:
+    type: line
+    speaker: chichi
+    text: さあ、暑くなる前に、そろそろ戻りましょう。お昼は、健太さんたちと一緒に、お寺ですからね。
+    source: authored
+    hints:
+      ja: 暑くなる前に、家に帰ります。お昼には、みんなでお寺に行きます。
+      note: 「そろそろ」＝もうすぐ、その時間。「お寺」＝仏教の建物。お盆には、お墓参りに行く。
+      en: Right, let's head back before it gets hot. At noon we're going to the temple with Kenta and the others.
+    teach: { words: [そろそろ, 戻る, お寺] }
+    next: n_photo
+
+  n_photo:
+    type: line
+    text: 帰る前に、田んぼの写真を一枚撮った。緑の稲の向こうに、実家の屋根が見える。陽太くんのノートにも、はれそうだ。
+    variants:
+      - when: { player: female, partner: male }
+        text: 帰る前に、田んぼの写真を一枚撮った。緑の稲の向こうに、実家の屋根が見える。ハルトに頼まれていた写真だ。
+        hints:
+          ja: 田んぼの写真を撮りました。ハルトに送る写真です。
+          note: 「頼む」＝してほしいと、お願いする。「屋根」＝家のいちばん上の部分。
+          en: Before heading back, I take a photo of the paddies. Beyond the green rice, the roof of my parents' house. The photo Haruto asked me for.
+        teach: { words: [屋根, 頼む] }
+    source: authored
+    hints:
+      ja: 田んぼの写真を撮りました。陽太くんのノートに、はれそうです。
+      note: 「屋根」＝家のいちばん上の部分。「はる」＝ここでは、のりなどでつける。
+      en: Before heading back, I take a photo of the paddies. Beyond the green rice, the roof of my parents' house. It'd look good stuck in Yota-kun's notebook.
+    teach: { words: [屋根] }
+    next: close
+
+  close:
+    type: line
+    text: 長靴で、あぜ道を歩いて帰る。高校の時も、こうして父の後ろを歩いたっけ。セミが、一匹、また一匹と鳴き始めた。
+    source: authored
+    hints:
+      ja: 長靴で、細い道を歩いて帰ります。昔のことを思い出しました。セミが鳴き始めました。
+      note: 「〜っけ」＝はっきり覚えていないことを、思い出す時の言い方。「セミ」＝夏に、大きな声で鳴く虫。
+      en: I walk back along the ridge path in my wellies. Back in high school, too, I used to walk behind Dad like this, didn't I? One cicada, then another, starts to sing.
+    teach: { words: [後ろ, 鳴く] }
+    next: done
+
+  done:
+    type: end

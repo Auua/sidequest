@@ -1,0 +1,362 @@
+# Day 229, 昼 at the office (Friday 16 July 2027; all profiles; story ruling 6; C). News 229: 梅雨明け announced this
+#   morning; a clear blue sky after the rain of Mon–Wed and the muggy Thursday (ruling 1). After lunch 部長 looks out of
+#   the window (いよいよ夏だなあ) and hands round the team's お盆 holiday sheet: the company is closed Fri 13 – Mon 16
+#   Aug (canon 210); anyone adding Thu 12 Aug or Tue 17 Aug writes their name by next Friday (23 July). Controller
+#   ruling: 高橋さん takes the 12th (大阪); 藤井さん the 12th (仙台, the whole family gathers at お盆); 鈴木さん the 17th
+#   (one more day after the trip back); the player adds none (her 新幹線 is booked for the morning of the 13th, canon
+#   226); 部長 is in on the 12th. 部長 admits he reads work mail on holiday though he knows he shouldn't; 高橋さん too.
+#   He tells everyone they need not read mail on holiday. Promising to read it every day anyway is the slip (if she does,
+#   her juniors will feel they must too). At the end 藤井さん asks the player to come with her to the デパート's 浴衣フェア
+#   tomorrow (news 230): she can't choose alone; others: she also asks the player to go to the 花火大会 (Sat 24 July)
+#   together; f-m: she is going with friends. The player says yes (both fine). Sets up day230-yukata.
+# Canon before today: 209 (the 花火大会 Sat 24 July), 210 (closed 13–16 Aug; 後半の目標: お盆には実家に帰る), 214 (藤井さん
+#   本配属), 220/224 (藤井さん's 仙台), 226 (the 新幹線: Fri 13 Aug 九時十二分, controller ruling).
+# Flow: open → buchou_window (なあ: target) → buchou_sheet → sheet (document) → takahashi_12 (にする: target) → fujii_12
+#   (にする: target) → suzuki_17 (にする: target) → buchou_mail (ながら: target) → takahashi_mail (ながら: target) →
+#   buchou_rest → c_rest (choice; etiquette: reading mail every day anyway → slip_reply → c_rest_again) → buchou_you →
+#   c_plan (both fine) → buchou_ok → suzuki_naa (なあ: target) → fujii_ask (variant f-m) → c_fujii (both fine) →
+#   fujii_thanks → close → done.
+# Grammar (bring-back targets, every profile; the target nodes have no variants):
+#   g-ni-suru: takahashi_12 (僕は、十二日にしますわ), fujii_12 (私も、十二日にします), suzuki_17 (十二日にしようか……
+#     いえ、十七日にします). New vs day27 (lunch and お雑煮): choosing a day off on a holiday sheet.
+#   g-nagara-gyakusetsu: buchou_mail (休みだとわかっていながら、ついメールを見てしまう), takahashi_mail (見たらあかんと
+#     知りながら). New vs day136 (riding with a phone): checking work mail on holiday.
+#   g-naa: buchou_window (いよいよ夏だなあ), suzuki_naa (今年の夏も、暑くなりそうだなあ): feelings slipping out, said to
+#     the window rather than to anyone. New vs day32 (New Year's Eve).
+# Speech: 部長 plain and warm (私, 〜だな, 〜ぞ); 高橋さん polite Kansai (ほな, 〜ですわ, あかん); 鈴木さん and 藤井さん
+#   polite; the player polite to all of them (no first person in her options except polite 私), so no male variants.
+# Etiquette point (hedged): when the boss has just said nobody needs to read mail on holiday, promising to read it
+#   every day anyway can make the others feel they must do the same; people usually take the rest and say thanks.
+# validate warnings kept: merged dates (十二日, 十七日, 二十三日 and the like; not taught).
+# Reads: none. Flags set: none.
+id: day229-holidays
+title: 昼・お盆休みの予定表
+review: ai-checked
+start: open
+readings:
+  金曜日: きんようび
+  梅雨明け: つゆあけ
+  十二日: じゅうににち
+  十三日: じゅうさんにち
+  十六日: じゅうろくにち
+  十七日: じゅうしちにち
+  二十三日: にじゅうさんにち
+  二十四日: にじゅうよっか
+  八月: はちがつ
+  七月: しちがつ
+  予定表: よていひょう
+  お盆: おぼん
+  大阪: おおさか
+  仙台: せんだい
+  親戚: しんせき
+  休み明け: やすみあけ
+  浴衣: ゆかた
+  花火大会: はなびたいかい
+  新幹線: しんかんせん
+  一日: いちにち
+  一人: ひとり
+  間: { reading: あいだ, pos: noun }
+  行っ: { reading: いっ, base: 行く }
+  月: { reading: げつ, pos: noun }   # （月） on the sheet: 月曜日
+  木: { reading: もく, pos: noun }   # （木）
+  火: { reading: か, pos: noun }     # （火）
+  金: { reading: きん, pos: noun }   # （金）
+  悪い癖: わるいくせ
+  癖: くせ
+  選べ: { reading: えらべ, base: 選ぶ }
+senses:
+  梅雨明け: 1610440
+  足す: { id: 1404700, sense: 2 }       # 休みを足す: "to add"
+  回す: { id: 1199350, sense: 2 }       # 予定表を回す: "to pass around"
+  癖: { id: 1509350, sense: 1 }
+  締め切り: { id: 1594590, sense: 1 }
+  休み明け: 2599540
+  いよいよ: { id: 1587670, sense: 2 }
+  迷う: { id: 1532710, sense: 2 }
+  助かる: { id: 1344380, sense: 3 }
+  しっかり: { id: 1594400, sense: 3 }
+  つい: { id: 1008030, sense: 3 }
+nodes:
+  open:
+    type: line
+    text: 金曜日の昼。窓の外は、まぶしいほどの青空だ。今朝のニュースによると、ついに梅雨明けしたらしい。
+    source: authored
+    hints:
+      ja: 金曜日のお昼です。空は青くて、とても明るいです。今日、梅雨が終わったそうです。
+      note: 「梅雨明け」＝梅雨が終わること。「まぶしい」＝光が強くて、目を開けていられない。「ついに」＝長く待って、とうとう。
+      en: Friday, midday. Outside the window the blue sky is almost dazzling. According to this morning's news, the rainy season is finally over.
+    teach: { words: [梅雨明け, まぶしい, ついに] }
+    next: buchou_window
+
+  buchou_window:
+    type: line
+    speaker: yamamoto
+    text: 梅雨明けか。……いよいよ夏だなあ。
+    source: authored
+    hints:
+      ja: 部長は窓の外を見て、夏が来た、という気持ちを、思わず口にしました。
+      note: 「〜なあ」＝気持ちが思わず出る言い方。ひとりごとにも使う。「いよいよ」＝とうとう、その時が来た。
+      en: The rainy season's over, then. …Summer's really here.
+    teach: { words: [いよいよ], grammar: [g-naa] }
+    next: buchou_sheet
+
+  buchou_sheet:
+    type: line
+    speaker: yamamoto
+    text: さて、みんな。お盆休みの予定表を回すぞ。会社は十三日から十六日まで休みだ。前の十二日か、あとの十七日に休みを足す人は、来週の金曜日までに、名前を書いてくれ。
+    source: authored
+    hints:
+      ja: 部長は、お盆の休みの紙を、みんなに順番にわたします。会社が休みの前の日か、あとの日に休みたい人は、名前を書きます。
+      note: 「回す」＝ここでは、一人ずつ順番にわたす。「足す」＝ここでは、ふやす。「予定表」＝予定を書く表。
+      en: Right, everyone. I'm passing round the Obon holiday sheet. The company's closed from the 13th to the 16th. If you're adding the 12th before or the 17th after, write your name by next Friday.
+    teach: { words: [予定表, 回す, 足す] }
+    next: sheet
+
+  sheet:
+    type: line
+    style: document
+    text: 【お盆休み　予定表】会社の休み：八月十三日（金）〜十六日（月）／休みを足す人は、名前を書いてください。十二日（木）：　　十七日（火）：　　締め切り：七月二十三日（金）
+    source: authored
+    hints:
+      ja: 会社は八月十三日から十六日まで休みです。十二日か十七日に休みたい人は、七月二十三日までに名前を書きます。
+      note: 「締め切り」＝それまでに出さなければならない、最後の日。
+      en: "[Obon holiday sheet] Company closed: Fri 13 – Mon 16 August. If you're adding a day, write your name. Thu 12th: — Tue 17th: — Deadline: Fri 23 July"
+    teach: { words: [締め切り] }
+    next: takahashi_12
+
+  takahashi_12:
+    type: line
+    speaker: takahashi
+    text: ほな、僕は、十二日にしますわ。大阪の実家に、一日早く帰ります。
+    source: authored
+    hints:
+      ja: 高橋さんは、十二日に休むことに決めました。大阪の家に、一日早く帰ります。
+      note: 「名詞＋にします」＝いくつかの中からえらんで、決める言い方。「ほな」＝「では」の関西の言い方。
+      en: Right then, I'll go for the 12th. I'll head back to my parents' in Osaka a day early.
+    teach: { words: [実家], grammar: [g-ni-suru] }
+    next: fujii_12
+
+  fujii_12:
+    type: line
+    speaker: fujii
+    text: 私も、十二日にします。仙台は、お盆に親戚がみんな集まるので、母に「早く帰ってきて」って言われていて。
+    source: authored
+    hints:
+      ja: 藤井さんも、十二日に休みます。仙台の家では、お盆に家族がたくさん集まります。
+      note: 「〜にします」＝えらんで、決める。「親戚」＝おじ、おば、いとこなど、家族の続きの人。
+      en: I'll take the 12th too. Back in Sendai all the relatives get together at Obon, and Mum keeps telling me to come home early.
+    teach: { words: [親戚, 集まる], grammar: [g-ni-suru] }
+    next: suzuki_17
+
+  suzuki_17:
+    type: line
+    speaker: suzuki
+    text: 僕は……十二日にしようか、迷ったんですけど、十七日にします。休み明けに、もう一日あると、助かるので。
+    source: authored
+    hints:
+      ja: 鈴木さんは、少し考えて、十七日に休むことにしました。休みのあとに、もう一日休みたいそうです。
+      note: 「〜にしようか」＝まだ迷っている言い方。「〜にします」＝決めた言い方。「休み明け」＝休みが終わって、すぐのころ。
+      en: I… wasn't sure whether to go for the 12th, but I'll take the 17th. One more day after the break would really help.
+    teach: { words: [迷う, 休み明け, 助かる], grammar: [g-ni-suru] }
+    next: buchou_mail
+
+  buchou_mail:
+    type: line
+    speaker: yamamoto
+    text: 私は、十二日も会社に出るよ。……正直に言うと、休みだとわかっていながら、ついメールを見てしまうんだ。悪い癖だな。
+    source: authored
+    hints:
+      ja: 部長は、十二日も仕事をします。休みの日でも、会社のメールを見てしまう、と言っています。
+      note: 「〜とわかっていながら」＝わかっているのに。「つい」＝そうするつもりはないのに。「癖」＝何回もしてしまう、自分のやり方。
+      en: I'll be in on the 12th as well. …To be honest, even though I know I'm on holiday, I end up checking my mail. A bad habit.
+    teach: { words: [正直, つい, 悪い癖], grammar: [g-nagara-gyakusetsu] }
+    next: takahashi_mail
+
+  takahashi_mail:
+    type: line
+    speaker: takahashi
+    text: わかります。僕もです。見たらあかんと知りながら、つい開いてしまうんですわ。
+    source: authored
+    hints:
+      ja: 高橋さんも、休みの日に、見ないほうがいいと知っているのに、メールを開いてしまうそうです。
+      note: 「〜と知りながら」＝知っているのに。「あかん」＝「だめ」の関西の言い方。
+      en: I know the feeling. Me too. I know I shouldn't look, and still I end up opening it.
+    teach: { grammar: [g-nagara-gyakusetsu] }
+    next: buchou_rest
+
+  buchou_rest:
+    type: line
+    speaker: yamamoto
+    text: でも、みんなは、休みの間、メールを見なくていいからな。休む時は、しっかり休むこと。
+    source: authored
+    hints:
+      ja: 部長は、みんなには、休みの日にメールを見ないで、よく休んでほしいと言っています。
+      note: 「〜なくていい」＝しなくても大丈夫。「しっかり」＝十分に、きちんと。
+      en: But none of you need to read your mail over the holiday. When you rest, rest properly.
+    teach: { words: [しっかり] }
+    next: c_rest
+
+  # Options 1 and 2 fine; option 3 (reading mail every day anyway) is the slip → slip_reply → c_rest_again.
+  c_rest:
+    type: choice
+    text: 部長が、こちらを見た。
+    source: authored
+    hints:
+      ja: 部長に、返事をしましょう。
+      note: 「こちら」＝ここでは、自分のほう。
+      en: The department head looks my way.
+    options:
+      - text: ありがとうございます。お盆は、ゆっくり休みます。
+        en: Thank you. I'll have a proper rest over Obon.
+        next: buchou_you
+      - text: はい。部長も、少しは休んでくださいね。
+        en: Yes. Please get a bit of rest yourself, too.
+        next: buchou_you
+      - text: 私は大丈夫です。休みの間も、毎日メールを見ておきます。
+        en: I'll be fine. I'll keep an eye on my mail every day over the break.
+        next: slip_reply
+        etiquette:
+          ja: 上の人が「休みの間、メールを見なくていい」と言った時に、「毎日見ます」と答えると、ほかの人も「見なければいけない」と感じてしまうことがあります。お礼を言って、休むほうが自然なことが多いです。
+          en: When the boss has just said nobody needs to read mail on holiday, promising to read it every day anyway can make the others feel they must do the same. People usually say thanks and take the rest.
+
+  slip_reply:
+    type: line
+    speaker: yamamoto
+    text: 気持ちはありがたいが、{player}さんが見ていたら、鈴木さんも藤井さんも、見なきゃいけない気がするだろう。休むのも、仕事のうちだぞ。
+    source: authored
+    hints:
+      ja: 部長は、あなたがメールを見ると、若い二人も見なければならないと思ってしまう、と言っています。
+      note: 「ありがたい」＝うれしく、感謝したい。「〜のうち」＝〜の中の一つ。「〜ぞ」＝強く伝える、くだけた言い方。
+      en: I appreciate the thought, but if you're reading it, Suzuki-san and Fujii-san will feel they have to as well. Resting is part of the job, you know.
+    teach: { words: [ありがたい] }
+    next: c_rest_again
+
+  c_rest_again:
+    type: choice
+    text: 鈴木さんと藤井さんが、少しほっとした顔をした。
+    source: authored
+    hints:
+      ja: 言い直しましょう。休むことを、部長に伝えます。
+      note: 「ほっとする」＝心配がなくなって、安心する。
+      en: Suzuki-san and Fujii-san look a little relieved.
+    options:
+      - text: そうですね。すみません。お盆は、ちゃんと休みます。
+        en: You're right. Sorry. I'll take a proper break over Obon.
+        next: buchou_you
+      - text: わかりました。ありがとうございます。メールは、休み明けに見ます。
+        en: Understood. Thank you. I'll read my mail when we're back.
+        next: buchou_you
+
+  buchou_you:
+    type: line
+    speaker: yamamoto
+    text: よし。それで、{player}さんは、どうする？ 十二日か、十七日か。
+    source: authored
+    hints:
+      ja: 部長は、あなたが十二日か十七日に休むかどうか、聞いています。
+      note: 「どうする？」＝どうしたいか、聞く言い方。
+      en: Good. So, {player}-san, what'll it be? The 12th or the 17th?
+    next: c_plan
+
+  # Both fine (controller ruling: she adds no days).
+  c_plan:
+    type: choice
+    text: 新幹線は、十三日の朝に、もう取ってある。
+    source: authored
+    hints:
+      ja: 部長に、自分の予定を伝えましょう。どちらでも大丈夫です。
+      note: 「取ってある」＝もう予約してある。
+      en: My Shinkansen seat for the morning of the 13th is already booked.
+    options:
+      - text: 私は、足さなくて大丈夫です。十三日の朝の新幹線を、もう取ってあるので。
+        en: I don't need to add any. I've already booked a Shinkansen for the morning of the 13th.
+        next: buchou_ok
+      - text: 私は、会社の休みどおりにします。十二日も十七日も、出ます。
+        en: I'll just go with the company holiday. I'll be in on the 12th and the 17th.
+        next: buchou_ok
+
+  buchou_ok:
+    type: line
+    speaker: yamamoto
+    text: そうか。十二日に{player}さんがいてくれると、私も心強い。静かな会社も、悪くないぞ。
+    source: authored
+    hints:
+      ja: 部長は、十二日にあなたが会社にいるので、安心だと言っています。
+      note: 「心強い」＝そばに人がいて、安心できる。
+      en: I see. It's reassuring to have you in on the 12th. A quiet office isn't so bad, you know.
+    teach: { words: [心強い] }
+    next: suzuki_naa
+
+  suzuki_naa:
+    type: line
+    speaker: suzuki
+    text: 予定表が、机から机へ回っていく。鈴木さんが、窓の外を見て、小さくつぶやいた。「今年の夏も、暑くなりそうだなあ……。」
+    source: authored
+    hints:
+      ja: 鈴木さんは、窓の外を見て、今年の夏も暑そうだ、とひとりごとを言いました。
+      note: 「つぶやく」＝小さい声で、ひとりで言う。「〜なあ」＝気持ちが思わず出る言い方。
+      en: "The sheet goes from desk to desk. Suzuki-san looks out of the window and murmurs, \"Looks like it's going to be another hot summer...\""
+    teach: { words: [つぶやく], grammar: [g-naa] }
+    next: fujii_ask
+
+  fujii_ask:
+    type: line
+    speaker: fujii
+    text: あの、{player}さん。来週の花火大会、よかったら、一緒に行きませんか。私、浴衣で行ってみたくて……。でも、一人だと選べないので、明日、デパートの浴衣フェアに、一緒に来てもらえませんか。
+    variants:
+      - when: { player: female, partner: male }
+        text: あの、{player}さん。来週の花火大会、私、友だちと浴衣で行ってみたくて……。でも、一人だと選べないので、明日、デパートの浴衣フェアに、一緒に来てもらえませんか。
+        hints:
+          ja: 藤井さんは、花火大会に浴衣で行きたいそうです。明日、デパートで一緒に浴衣を選んでほしい、と言っています。
+          note: 「浴衣」＝夏に着る、うすい着物。「〜てもらえませんか」＝ていねいにお願いする言い方。
+          en: Um, {player}-san. For next week's fireworks I'd like to go in a yukata with my friends… But I can't choose one on my own. Could you come with me to the department store's yukata fair tomorrow?
+        teach: { words: [浴衣] }
+    source: authored
+    hints:
+      ja: 藤井さんは、花火大会に一緒に行きたい、浴衣で行きたい、と言っています。明日、デパートで一緒に浴衣を選んでほしいそうです。
+      note: 「浴衣」＝夏に着る、うすい着物。「〜てもらえませんか」＝ていねいにお願いする言い方。
+      en: Um, {player}-san. Would you like to go to next week's fireworks together? I'd like to try going in a yukata… But I can't choose one on my own. Could you come with me to the department store's yukata fair tomorrow?
+    teach: { words: [浴衣] }
+    next: c_fujii
+
+  # Both fine (not tracked); both say yes.
+  c_fujii:
+    type: choice
+    text: 藤井さんの顔が、少し赤い。
+    source: authored
+    hints:
+      ja: 藤井さんに、返事をしましょう。どちらでも大丈夫です。
+      note: 「赤い」＝ここでは、はずかしくて、顔が赤くなっている。
+      en: Fujii-san's face is a little pink.
+    options:
+      - text: いいですね。行きましょう。実は、私も浴衣、見てみたかったんです。
+        en: Sounds good. Let's go. Actually, I've been wanting to look at yukata too.
+        next: fujii_thanks
+      - text: ぜひ。明日、何時にしましょうか。
+        en: I'd love to. What time shall we make it tomorrow?
+        next: fujii_thanks
+
+  fujii_thanks:
+    type: line
+    speaker: fujii
+    text: よかった……！ じゃあ、明日のお昼に、デパートの前で。ありがとうございます。
+    source: authored
+    hints:
+      ja: 藤井さんは喜んでいます。明日のお昼に、デパートの前で会います。
+      note: 「お昼」＝昼の、少していねいな言い方。
+      en: Oh, good…! Then tomorrow at noon, in front of the department store. Thank you.
+    next: close
+
+  close:
+    type: line
+    text: 予定表は、何も書かずに、隣の席に回した。八月十三日の朝の新幹線まで、あと四週間。手帳の明日の欄に、「浴衣」と書いた。
+    source: authored
+    hints:
+      ja: 予定表には名前を書かないで、次の人にわたしました。新幹線まで、あと四週間です。手帳に、明日の予定を書きました。
+      note: 「〜ずに」＝〜ないで。「隣」＝すぐ横。「欄」＝表などの、字を書く所。
+      en: I pass the sheet to the next desk without writing anything. Four weeks until the Shinkansen on the morning of 13 August. In tomorrow's box in my planner I write "yukata".
+    teach: { words: [隣, 欄] }
+    next: done
+
+  done:
+    type: end

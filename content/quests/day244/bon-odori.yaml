@@ -1,0 +1,425 @@
+# Day 244, 夜 at the 盆踊り in the 駅前 square (Saturday 31 July 2027; station slot `away: station-shops`, all profiles;
+#   story ruling 7 and ruling 1; C T). Clear; after a hot day a cooler evening (ruling 1); news 244: 商店街で盆踊り.
+#   Facts (controller ruling): the 商店街's 夏祭り (Sat 31 – Sun 1), the 盆踊り 夜 六時〜九時 around a 櫓 in the 駅前
+#   square; the player goes with 佐藤さん, 中島さん and 蓮くん; she wears her 浴衣 (canon 230/237); the 商店街's old 会長
+#   (literal speaker 会長さん, plain and warm, uses かい／だい) teaches the steps.
+#   - She walked down from グリーンハイツ with 佐藤さん; this time she put the 浴衣 on and tied the 帯 herself (佐藤さん,
+#     canon 230: once seen, it can be done alone). Asking 「曲がっていませんか」 echoes 佐藤さん's husband (canon 237).
+#   - 蓮くん in a blue 甚平 runs up ahead of 中島さん; 中島さん: はぐれないように、ちゃんと手をつなぎなさい (g-nasai).
+#   - The 会長さん greets 佐藤さん (今年も来てくれたのかい), asks 蓮くん where he's from (どこから来たんだい — グリーンハイツ!)
+#     and the player whether she has danced before (踊ったことはあるかい). The steps (fictional, simple): right two, left
+#     two, clap twice, three forward, over and over. Typed: how many claps (手を何回たたくんだい → 二回).
+#   - Joining the ring: crossing through the middle of the 輪 to an empty place is the slip (dancers coming round) →
+#     join_slip → c_join_again (remaining options).
+#   - More people come: 輪を大きくしよう (g-ku-suru). 中島さん asks the player to photograph 蓮くん dancing on her own phone and
+#     send them later (for her mother, 蓮くん's grandmother) — day245-july-page picks this up.
+#   - 佐藤さん: 来年も、みんなで踊れるかしら (untaught here; the July page quotes it and teaches g-kashira).
+#   - 九時: the last dance, applause; 蓮くん half asleep on 中島さん's back; the 会長さん: また来年も来てくれるかい.
+# Canon before today: 49/66/220 (中島さん and 蓮くん, ３０４; お姉ちゃん／お兄ちゃん), 216/219 (the 商店街), 226 (佐藤さん's
+#   July お盆), 230 (浴衣; 佐藤さん: the 帯 can be done alone next time), 237 (her husband: 「曲がってないか」).
+# Flow: open → sato_obi → c_obi (both fine) → sato_ok → ren_hi (male variant) → naka_nasai (g-nasai) → kaicho_hi (g-kai-dai)
+#   → kaicho_ren (g-kai-dai) → ren_where → kaicho_ask (g-kai-dai) → c_danced (both fine) → kaicho_soka → steps →
+#   q_clap (typed: 二回; だい in the question) → kaicho_ok → c_join (choice; etiquette: crossing the ring →
+#   join_slip → c_join_again) → dance → kaicho_big (g-ku-suru) → ren_dance (male variant) → naka_photo → sato_kashira →
+#   nine → kaicho_bye (g-kai-dai) → c_bye (both fine) → close → done.
+# Grammar (bring-back targets, nodes every profile sees; kaicho_hi has a male variant (no お嬢さん) that teaches it too):
+#   g-kai-dai: kaicho_hi (今年も来てくれたのかい), kaicho_ren (坊や、どこから来たんだい), kaicho_ask (盆踊りは、踊ったこと
+#     はあるかい), kaicho_bye (また来年も、来てくれるかい); q_clap's question (手を何回たたくんだい) uses it untaught. Only the 会長さん uses it (Review
+#     Focus 4). New vs day97 (おじいちゃん's 米寿) and day193 (部長's watch): an old 商店街 chairman at the festival.
+#   g-nasai: naka_nasai (はぐれないように、ちゃんと手をつなぎなさい). New vs day32 (おばあちゃん: 早く寝なさい) and day94
+#     (母: 置いてきなさい): a mother to her small son in a crowd.
+#   g-ku-suru: kaicho_big (よし、輪を大きくしよう). New vs day62, day27 and day244-souvenirs (荷物を小さくしたい).
+# Speech: 会長さん old, plain and warm (〜かい／〜だい, 〜ねえ); 佐藤さん polite-warm (〜わね); 中島さん polite to the player,
+#   plain to 蓮くん; 蓮くん plain, お姉ちゃん (male players お兄ちゃん: variants); the player polite to all adults, no first
+#   person, so her options need no variants.
+# Etiquette point (hedged): at a 盆踊り the ring keeps moving; people join from the outside where there is a gap rather
+#   than cutting across the middle, where they would get in the dancers' way.
+# Reads: none. Flags set: none. (f-m: ハルト is not here; not mentioned.)
+# validate warnings kept: 会長さん (a literal speaker label), グリーンハイツ, お隣, ずらりと, 三歩, 踊れる (potential of
+#   踊る; not taught).
+# Typed: q_clap probed with the real JMdict (41 inputs incl. 2回, 二度, 手を二回たたきます; 三回, 三歩, 二つ miss).
+id: day244-bon-odori
+title: 夜・盆踊り
+review: ai-checked
+start: open
+readings:
+  六時: ろくじ
+  九時: くじ
+  盆踊り: ぼんおどり
+  櫓: やぐら
+  提灯: ちょうちん
+  浴衣: ゆかた
+  帯: おび
+  甚平: じんべい
+  会長さん: かいちょうさん
+  坊や: ぼうや
+  二回: にかい
+  向こう側: むこうがわ
+  一人: ひとり
+  蓮: れん
+  三歩: さんぽ
+  お祭り: おまつり
+  夏祭り: なつまつり
+  グリーンハイツ: ぐりーんはいつ
+senses:
+  輪: { id: 1555710, sense: 1 }      # 踊りの輪: "ring; circle"
+  主人: { id: 1579780, sense: 2 }    # 佐藤さんの主人: "one's husband"
+  空く: { id: 1586270, sense: 4 }    # 空いている所: "to be vacant"
+  お祭り: 1604135
+nodes:
+  open:
+    type: line
+    text: 夜六時。駅前の広場の真ん中に、櫓が立っていた。提灯がずらりと並び、太鼓の音が商店街まで響いている。昼の暑さがやわらいで、風が少し涼しい。
+    source: authored
+    hints:
+      ja: 夜六時、駅前の広場です。櫓という高い台があって、提灯がたくさんついています。太鼓の音が聞こえます。
+      note: 「櫓」＝お祭りで、太鼓をたたく人が上に乗る、高い台。「提灯」＝紙でできた、明かり。「響く」＝音が遠くまで聞こえる。
+      en: Six in the evening. A tower stage stands in the middle of the square by the station. Lanterns hang in long rows, and the drums carry all the way down the shopping street. The heat of the day has eased; the breeze is a little cool.
+    teach: { words: [櫓, 提灯, 響く] }
+    next: sato_obi
+
+  sato_obi:
+    type: line
+    speaker: sato
+    text: グリーンハイツから歩いてきても、帯、ちっとも崩れてないわね。今日は自分で結んだんでしょう？
+    source: authored
+    hints:
+      ja: 佐藤さんは、あなたが自分で結んだ帯が、きれいなままだと言っています。
+      note: 「崩れる」＝きれいな形が、だめになる。「結ぶ」＝ひもや帯を、ほどけないようにする。
+      en: Even after the walk from Green Heights, your obi hasn't slipped a bit. You tied it yourself today, didn't you?
+    teach: { words: [帯, 崩れる, 結ぶ] }
+    next: c_obi
+
+  # Both fine (not tracked). Option 1 echoes 佐藤さん's husband (canon 237).
+  c_obi:
+    type: choice
+    text: 浴衣を着るのは、二回目。今日は、佐藤さんにもらった紙を見ながら、一人で帯を結んできた。
+    source: authored
+    hints:
+      ja: 佐藤さんに、返事をしましょう。どちらでも大丈夫です。
+      note: 「二回目」＝二度目。「〜ながら」＝二つのことを、同じ時にする。
+      en: It's my second time in a yukata. Today I tied the obi on my own, following the sheet.
+    options:
+      - { text: はい。……あの、曲がっていませんか。, en: "Yes. …Um, is it crooked?", next: sato_ok }
+      - { text: はい。佐藤さんに教えていただいたとおりに、結んでみました。, en: "Yes. I tied it just the way you showed me.", next: sato_ok }
+
+  sato_ok:
+    type: line
+    speaker: sato
+    text: どこも曲がってないわよ。上手、上手。……ふふ、「曲がってないか」って、主人も毎年、私の帯を見て聞いたのよ。
+    source: authored
+    hints:
+      ja: 佐藤さんは、帯は曲がっていない、上手だと言っています。ご主人も、毎年、佐藤さんの帯を見て、同じことを聞いたそうです。
+      note: 「曲がる」＝まっすぐでなくなる。「主人」＝自分の夫。
+      en: It isn't crooked anywhere. Very good. …Heh. "Isn't it crooked?" — my husband used to look at my obi and ask that every year.
+    teach: { words: [曲がる, 主人] }
+    next: ren_hi
+
+  ren_hi:
+    type: line
+    speaker: ren
+    text: お姉ちゃん、お姉ちゃん！ 見て見て、じんべい！
+    variants:
+      - when: { player: male }
+        text: お兄ちゃん、お兄ちゃん！ 見て見て、じんべい！
+        hints:
+          ja: 蓮くんが走ってきました。甚平という夏の服を着ています。
+          note: 「甚平」＝夏に着る、短い上着とズボンの和服。子どもや男の人がよく着る。
+          en: Hey! Look, look, my jinbei!
+    source: authored
+    hints:
+      ja: 蓮くんが走ってきました。甚平という夏の服を着ています。
+      note: 「甚平」＝夏に着る、短い上着とズボンの和服。子どもや男の人がよく着る。
+      en: Hey! Look, look, my jinbei!
+    next: naka_nasai
+
+  naka_nasai:
+    type: line
+    speaker: nakajima
+    text: こんばんは、遅くなりました。……蓮、人が多いんだから、走らないの。はぐれないように、ちゃんと手をつなぎなさい。
+    source: authored
+    hints:
+      ja: 中島さんが来ました。人が多いので、蓮くんに、走らないで、手をつなぐように言っています。
+      note: 「〜なさい」＝親が子どもに言う、やさしい命令。「つなぎます」→「つなぎなさい」。「はぐれる」＝一緒にいた人と、離れてしまう。
+      en: Good evening, sorry we're late. …Ren, there are lots of people, so no running. Hold my hand properly so you don't get lost.
+    teach: { words: [はぐれる, つなぐ], grammar: [g-nasai] }
+    next: kaicho_hi
+
+  kaicho_hi:
+    type: line
+    speaker: 会長さん
+    text: おや、佐藤さん。今年も来てくれたのかい。浴衣のお嬢さんたちも一緒で、にぎやかでいいねえ。
+    variants:
+      - when: { player: male }
+        text: おや、佐藤さん。今年も来てくれたのかい。若い人も一緒で、にぎやかでいいねえ。
+        hints:
+          ja: 年を取った男の人が、佐藤さんに話しかけました。商店街の会長さんです。
+          note: 「〜のかい」＝年上の人の、親しみのある質問。「来てくれたのですか」と同じ意味。「にぎやか」＝人が多くて、楽しそう。
+          en: Well, Sato-san. You've come again this year, have you? And with young folk too — lovely and lively.
+        teach: { words: [にぎやか], grammar: [g-kai-dai] }
+    source: authored
+    hints:
+      ja: 年を取った男の人が、佐藤さんに話しかけました。商店街の会長さんです。
+      note: 「〜のかい」＝年上の人の、親しみのある質問。「来てくれたのですか」と同じ意味。「にぎやか」＝人が多くて、楽しそう。
+      en: Well, Sato-san. You've come again this year, have you? And with young ladies in yukata too — lovely and lively.
+    teach: { words: [にぎやか], grammar: [g-kai-dai] }
+    next: kaicho_ren
+
+  kaicho_ren:
+    type: line
+    speaker: 会長さん
+    text: 坊や、いい甚平だねえ。どこから来たんだい？
+    source: authored
+    hints:
+      ja: 会長さんは、蓮くんに、どこから来たか聞いています。
+      note: 「疑問詞＋〜んだい」＝年上の人の、親しみのある質問。「坊や」＝小さい男の子を呼ぶ言葉。
+      en: Nice jinbei, young man. Where've you come from, then?
+    teach: { words: [坊や, 甚平], grammar: [g-kai-dai] }
+    next: ren_where
+
+  ren_where:
+    type: line
+    speaker: ren
+    text: グリーンハイツ！ ママと、佐藤さんと、となりのお姉ちゃんと来たの！
+    variants:
+      - when: { player: male }
+        text: グリーンハイツ！ ママと、佐藤さんと、となりのお兄ちゃんと来たの！
+        hints:
+          ja: 蓮くんは、グリーンハイツから、みんなで来たと答えました。
+          note: 「となり」＝ここでは、となりの部屋。
+          en: Green Heights! I came with Mummy and Sato-san and the big boy from next door!
+    source: authored
+    hints:
+      ja: 蓮くんは、グリーンハイツから、みんなで来たと答えました。
+      note: 「となり」＝ここでは、となりの部屋。
+      en: Green Heights! I came with Mummy and Sato-san and the big girl from next door!
+    next: kaicho_ask
+
+  kaicho_ask:
+    type: line
+    speaker: 会長さん
+    text: そうかい、近くていいねえ。……で、お隣さんは、盆踊りは、踊ったことはあるかい？
+    source: authored
+    hints:
+      ja: 会長さんは、あなたに、盆踊りを踊ったことがあるか聞いています。
+      note: 「普通形＋かい」＝はい・いいえで答える、年上の人の親しみのある質問。「〜たことがある」＝前に経験した。
+      en: Is that so? Handy, being close. …And you, the neighbour — ever danced the Bon dance before?
+    teach: { words: [踊る], grammar: [g-kai-dai] }
+    next: c_danced
+
+  # Both fine (not tracked).
+  c_danced:
+    type: choice
+    text: 会長さんは、首に手ぬぐいをかけて、にこにこしている。
+    source: authored
+    hints:
+      ja: 会長さんに、答えましょう。どちらでも大丈夫です。
+      note: 「手ぬぐい」＝薄い、綿の布。汗をふいたりする。
+      en: The chairman has a cotton towel round his neck and is all smiles.
+    teach: { words: [手ぬぐい] }
+    options:
+      - { text: いいえ、初めてです。踊り方を教えていただけますか。, en: "No, it's my first time. Could you show me how?", next: kaicho_soka }
+      - { text: 子どものころに、少しだけ……。でも、もう忘れてしまいました。, en: "A little, as a child… But I've forgotten it all.", next: kaicho_soka }
+
+  kaicho_soka:
+    type: line
+    speaker: 会長さん
+    text: なあに、心配いらないよ。この町の踊りは、簡単だからね。すぐ覚えるさ。
+    source: authored
+    hints:
+      ja: 会長さんは、この町の踊りは簡単なので、すぐ覚えられると言っています。
+      note: 「なあに」＝「気にしないで」という気持ちの、年上の人の言葉。「〜さ」＝軽く言い切る、くだけた言い方。
+      en: Oh, don't you worry. This town's dance is an easy one. You'll pick it up in no time.
+    teach: { words: [心配, 覚える] }
+    next: steps
+
+  steps:
+    type: line
+    speaker: 会長さん
+    text: いいかい。右に二歩、左に二歩。手を二回たたいて、前に三歩。あとは、それの繰り返しだ。
+    source: authored
+    hints:
+      ja: 会長さんが、踊り方を教えています。右に二歩、左に二歩、手を二回たたいて、前に三歩です。
+      note: 「〜歩」＝足を出す回数を数える言葉（一歩、二歩、三歩）。「繰り返し」＝同じことを、何度もすること。
+      en: Ready? Two steps right, two steps left. Clap twice, three steps forward. Then the same again, over and over.
+    teach: { words: [繰り返し, たたく] }
+    next: q_clap
+
+  # Typed: the claps the 会長さん has just shown (二回). Other numbers miss; the hints point back to steps.
+  q_clap:
+    type: input
+    speaker: 会長さん
+    text: 櫓の前で、ゆっくりやって見せてくれた。「さあ、ここで、手を何回たたくんだい？」
+    source: authored
+    hints:
+      ja: 会長さんは、「手を二回たたいて」と言っていました。何回か、答えましょう。
+      note: 「〜回」＝何度するかを数える言葉（一回、二回、三回）。「何回」＝なんかい。
+      en: "He shows us slowly under the tower. \"Now then — how many times do you clap here?\""
+    accept:
+      - prefix: ['', はい、, 手を]
+        core: [二回, 二回です, 二回たたきます, 二回たたく, 二回ですね, 二回だけです, 二回でしょう, 二回ですか, 二回かな, 二回たたくんですね, 二度, 二度です, 二度たたきます]
+      - 二回たたいて、前に三歩です
+      - 二回たたいて、前に三歩
+    next: kaicho_ok
+
+  kaicho_ok:
+    type: line
+    speaker: 会長さん
+    text: そう、二回だ。覚えが早いねえ。さあ、輪に入った、入った！
+    source: authored
+    hints:
+      ja: 正しいです。会長さんは、早く覚えたとほめて、輪に入るように言っています。
+      note: 「覚えが早い」＝すぐに覚える。「輪」＝丸く並んだ、人の列。「入った、入った」＝「早く入りなさい」の、元気な言い方。
+      en: That's it, twice. Quick learner! Now, into the ring with you, go on!
+    teach: { words: [輪] }
+    next: c_join
+
+  # Options 1 and 2 fine; option 3 (cutting across the ring) is the slip → join_slip → c_join_again.
+  c_join:
+    type: choice
+    text: 櫓のまわりを、踊る人の輪が、ゆっくり回っている。向こう側に、少し空いている所が見えた。
+    source: authored
+    hints:
+      ja: 輪に入りましょう。どうやって入りますか。
+      note: 「空く」＝人がいなくて、場所がある。「向こう側」＝反対のほう。
+      en: The ring of dancers is turning slowly around the tower. On the far side I can see a bit of a gap.
+    teach: { words: [空く, 向こう側] }
+    options:
+      - { text: 輪の外を回って、空いている所から入ります。, en: "I'll walk round the outside and join where there's a gap.", next: dance }
+      - { text: 佐藤さんの後ろについて、一緒に入ります。, en: "I'll follow Sato-san and join with her.", next: dance }
+      - text: 輪の中を通って、向こうの空いている所まで行きます。
+        en: I'll go through the middle of the ring to the gap on the other side.
+        next: join_slip
+        etiquette:
+          ja: 盆踊りの輪は、いつも動いています。輪の中を横切ると、踊っている人とぶつかったり、踊りを止めてしまったりします。外側を回って、空いている所から入る人が多いです。
+          en: A Bon dance ring is always moving. Cutting across the middle can bump into the dancers or stop the dance. People usually go round the outside and join where there's a gap.
+
+  join_slip:
+    type: choice
+    speaker: 会長さん
+    text: おっと、輪の中は通らないでおくれ。踊ってる人とぶつかるからね。外から、ぐるっと回っておいで。
+    source: authored
+    hints:
+      ja: 会長さんは、輪の中を通らないで、外から回るように言っています。入り方を選び直しましょう。
+      note: 「〜ないでおくれ」＝「〜ないでください」の、年上の人の古い言い方。「ぐるっと」＝まわりを回る様子。
+      en: Whoa there, don't go through the ring. You'll bump into the dancers. Go round the outside, there's a good one.
+    teach: { words: [ぶつかる, ぐるっと] }
+    options:
+      - { text: すみません。輪の外を回って、空いている所から入ります。, en: "Sorry. I'll go round the outside and join at the gap.", next: dance }
+      - { text: すみません。佐藤さんの後ろについて、入ります。, en: "Sorry. I'll follow Sato-san in.", next: dance }
+
+  dance:
+    type: line
+    text: 太鼓に合わせて、右に二歩、左に二歩。最初は前の人の手ばかり見ていたけれど、三回目には、体が勝手に動くようになった。
+    source: authored
+    hints:
+      ja: 太鼓の音に合わせて踊りました。三回目には、考えなくても、体が動きました。
+      note: 「〜に合わせて」＝〜と同じ速さや形で。「勝手に」＝自分で考えなくても。
+      en: Two steps right, two steps left, in time with the drums. At first I only watched the hands of the person in front, but by the third time round my body was moving on its own.
+    teach: { words: [太鼓] }
+    next: kaicho_big
+
+  kaicho_big:
+    type: line
+    speaker: 会長さん
+    text: 人が増えてきたねえ。よし、輪を大きくしよう！ みんな、少しずつ外へ広がって！
+    source: authored
+    hints:
+      ja: 人が多くなったので、会長さんは、輪を大きくしようと言っています。
+      note: 「（い形容詞）くする」＝自分たちで、様子を変える。「大きい」→「大きくする」。「広がる」＝広くなる。
+      en: More and more folk! Right, let's make the ring bigger! Everyone, spread out a bit at a time!
+    teach: { words: [増える, 広がる], grammar: [g-ku-suru] }
+    next: ren_dance
+
+  ren_dance:
+    type: line
+    speaker: ren
+    text: お姉ちゃん、見て！ ぼく、ちゃんとできてる？
+    variants:
+      - when: { player: male }
+        text: お兄ちゃん、見て！ ぼく、ちゃんとできてる？
+        hints:
+          ja: 蓮くんは、自分がちゃんと踊れているか、聞いています。
+          note: 「ちゃんと」＝正しく、きちんと。
+          en: Look! Am I doing it right?
+    source: authored
+    hints:
+      ja: 蓮くんは、自分がちゃんと踊れているか、聞いています。
+      note: 「ちゃんと」＝正しく、きちんと。
+      en: Look! Am I doing it right?
+    next: naka_photo
+
+  naka_photo:
+    type: line
+    speaker: nakajima
+    text: 上手に踊れてるわよ。……{player}さん、すみません。蓮の踊っているところ、撮っていただけませんか。あとで送っていただけると、うれしいです。母に見せたくて。
+    source: authored
+    hints:
+      ja: 中島さんは、踊っている蓮くんの写真を撮って、あとで送ってほしいそうです。中島さんのお母さんに見せたいそうです。
+      note: 「撮る」＝写真をとる。「〜ていただけますか」＝丁寧なお願い。
+      en: You're dancing beautifully. …Sorry, could you take some pictures of Ren dancing? I'd be glad if you could send them to me later. I'd like to show my mother.
+    teach: { words: [撮る] }
+    next: sato_kashira
+
+  sato_kashira:
+    type: line
+    speaker: sato
+    text: 子どもの声がすると、お祭りはいいわねえ。……来年も、みんなで踊れるかしら。
+    source: authored
+    hints:
+      ja: 佐藤さんは、子どもがいるお祭りは楽しいと言っています。来年も、みんなで踊れたらいいと思っています。
+      note: 「〜かしら」＝「〜かな」と同じ、ひとりごとのような疑問。年上の女の人がよく使う。
+      en: A festival's nicer with children's voices about. …I wonder if we'll all dance together again next year.
+    teach: { words: [お祭り, 声] }
+    next: nine
+
+  nine:
+    type: line
+    text: 九時。最後の曲が終わると、櫓のまわりで拍手が起きた。蓮くんは、中島さんの背中で、もう半分眠っている。
+    source: authored
+    hints:
+      ja: 九時に盆踊りが終わりました。みんな拍手をしました。蓮くんは、眠そうです。
+      note: 「拍手」＝手をたたいて、ほめたり、喜んだりすること。「背中」＝体の後ろ側。
+      en: Nine o'clock. When the last song ends, applause breaks out around the tower. Ren-kun is already half asleep on Nakajima-san's back.
+    teach: { words: [拍手, 背中, 眠る] }
+    next: kaicho_bye
+
+  kaicho_bye:
+    type: line
+    speaker: 会長さん
+    text: お疲れさん。初めてにしちゃ、上出来だったよ。また来年も、来てくれるかい？
+    source: authored
+    hints:
+      ja: 会長さんは、よく踊れたとほめて、来年も来てほしいと言っています。
+      note: 「お疲れさん」＝「お疲れさま」の、くだけた言い方。「上出来」＝とてもよくできた。「〜かい」＝年上の人の、親しみのある質問。
+      en: Well done. Pretty good for a first go. Will you come again next year?
+    teach: { words: [上出来], grammar: [g-kai-dai] }
+    next: c_bye
+
+  # Both fine (not tracked).
+  c_bye:
+    type: choice
+    text: 提灯の明かりの中で、会長さんが手ぬぐいで汗をふいた。
+    source: authored
+    hints:
+      ja: 会長さんに、返事をしましょう。どちらでも大丈夫です。
+      note: 「明かり」＝光。「汗をふく」＝体の水を、布でとる。
+      en: Under the lantern light, the chairman wipes his sweat with his towel.
+    teach: { words: [明かり, 汗] }
+    options:
+      - { text: はい、ぜひ。今日は、ありがとうございました。, en: "Yes, definitely. Thank you for today.", next: close }
+      - { text: 来年は、もっと上手に踊れるように、練習しておきます。, en: "I'll practise so I can dance better next year.", next: close }
+
+  close:
+    type: line
+    text: 帰り道、下駄の音が、からん、ころんと鳴った。耳の中で、まだ太鼓が響いている。スマホの中には、蓮くんの笑った顔が、何枚も残っていた。
+    source: authored
+    hints:
+      ja: 帰り道です。下駄の音がします。太鼓の音を、まだ覚えています。スマホに、蓮くんの写真がたくさんあります。
+      note: 「下駄」＝木でできた、日本の、夏のはきもの。「からん、ころん」＝下駄の音。「鳴る」＝音が出る。
+      en: On the way home my geta go clip, clop. The drums are still ringing in my ears. On my phone, picture after picture of Ren-kun laughing.
+    teach: { words: [下駄, 鳴る] }
+    next: done
+
+  done:
+    type: end

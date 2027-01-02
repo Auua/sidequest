@@ -1,0 +1,287 @@
+# Day 259, 夜 on the 縁側 at the 実家 (Sunday 15 August 2027, 終戦の日; no-walk slot `away: jikka`, all profiles; story
+#   ruling 8 and ruling 1; C). A cooler evening (ruling 1); the river in front of the house (canon 98), insects.
+#   - After dinner (the 揚げたて croquettes, day259-shopping) 母 brings ゆでたての corn and いれたての tea out to the 縁側
+#     (g-tate); then goes back to the kitchen. おばあちゃん and the player on the 縁側.
+#   - 終戦の日, quiet and personal (Global Constraints): the noon 黙とう; おばあちゃん was three or four in 1945 and
+#     remembers little — the cicadas, her mother's hand. What her mother often told her: that day the whole area was
+#     hushed, only the cicadas; 「あの夏ほど、静かな夏はなかったって」 (g-hodo-wa-nai, the plan's line); the next summer the
+#     盆踊り started again, which made her mother happiest. No politics, no blame, no numbers.
+#   - Pressing her for more (frightening things) is the slip (おばあちゃん: she was too small; that is all she remembers)
+#     → c_listen_again.
+#   - おばあちゃん: the corn is sweet — とれたてね (g-tate); nothing is as precious as sitting together like this on a
+#     summer night (g-hodo-wa-nai); she is glad the family is together.
+#   - The player promises to come again (New Year | next お盆; not tracked); おばあちゃん: another circle on the calendar.
+#   - 父 (polite): tomorrow morning the 送り火; the 新幹線 is 十五時二十分 (controller rulings; the 送り火 itself is Build 38).
+#   - Close: she holds おばあちゃん's small hand; insects and the river.
+# Canon before today: 98/153/155 (おばあちゃん on the 縁側, the river, her stories), 231/245/252 (the calendar circles),
+#   day258-ohakamairi (おじいさん; she never misses the 墓参り), day259-shopping (the corn, tonight's four).
+# Flow: open → mama_tate (tate) → obaa_noon → c_ask (both fine) → obaa_small → obaa_remember → c_listen (choice;
+#   etiquette: pressing for more → listen_slip → c_listen_again) → obaa_mother → obaa_hodo (hodo) → obaa_next → n_quiet →
+#   obaa_corn (tate) → obaa_together (hodo) → c_again (both fine) → obaa_circle → chichi_tomorrow → close → done.
+# Grammar (bring-back targets, nodes every profile sees, no variants):
+#   g-hodo-wa-nai: obaa_hodo (あの夏ほど、静かな夏はなかったって — a remembered saying, past form), obaa_together
+#     (家族みんなで…座っていられることほど、ありがたいことはないわね). New vs day90, day156 and today's shopping.
+#   g-tate: mama_tate (ゆでたてよ…お茶も、いれたて), obaa_corn (とれたてね). New vs day55 and today's shopping.
+# Speech: おばあちゃん gentle plain (〜のよ／〜わね／〜って); 母 warm plain; 父 polite; the player plain to family, no first
+#   person, no gendered endings, so no variants.
+# Etiquette point (hedged): when an older person shares a memory of a hard time, people often let them tell it in their
+#   own way rather than pressing for details.
+# Reads: none. Flags set: none.
+# validate warnings kept: ゆでたて／いれたて／送り火 (authored glosses); 思い出せる (potential, in an option); A／B／V (Latin,
+#   in the grammar hints).
+id: day259-grandma-summer
+title: 夜・おばあちゃんの夏
+review: ai-checked
+start: open
+readings:
+  縁側: えんがわ
+  晩ご飯: ばんごはん
+  一日中: いちにちじゅう
+  黙とう: もくとう
+  三つ: みっつ
+  四つ: よっつ
+  一緒: いっしょ
+  盆踊り: ぼんおどり
+  送り火: おくりび
+  十五時二十分: じゅうごじにじゅっぷん
+  新幹線: しんかんせん
+  ゆでたて: ゆでたて
+  いれたて: いれたて
+  とれたて: とれたて
+senses:
+  とれたて: 2267330                  # 取れたて "just-harvested"
+  いれたて: { gloss: "freshly made (tea, coffee)" }
+  ゆでたて: { gloss: "freshly boiled, just out of the pot" }
+  送り火: { gloss: "farewell fire at the end of Obon, seeing the spirits off" }
+  年: { id: 1468060, sense: 2 }      # 年を取る: "age, years"
+  丸: { id: 1216250, sense: 1 }      # カレンダーに丸をつける: "circle"
+nodes:
+  open:
+    type: line
+    text: 夜。晩ご飯のあと、縁側に出た。昼の暑さがうそのように、風が涼しい。家の前の川の音と、虫の声が聞こえる。
+    source: authored
+    hints:
+      ja: 夜、晩ご飯を食べてから、縁側に出ました。涼しいです。川と虫の音が聞こえます。
+      note: 「〜がうそのように」＝本当だったと思えないくらい。「縁側」＝家の外側にある、細長い板の床。
+      en: Night. After dinner I go out onto the veranda. As if the day's heat had never been, the breeze is cool. I can hear the river in front of the house and the insects singing.
+    teach: { words: [晩ご飯, 虫, うそ] }
+    next: mama_tate
+
+  # Target g-tate (no variant).
+  mama_tate:
+    type: line
+    speaker: mama
+    text: はい、お昼のとうもろこし。ゆでたてよ。熱いから、気をつけてね。お茶も、いれたてだから。……お母さんは、片付けがあるから、二人でゆっくりしてて。
+    source: authored
+    hints:
+      ja: お母さんが、ゆでたばかりのとうもろこしと、いれたばかりのお茶を、持ってきました。
+      note: 「V（ます形）＋たて」＝〜したばかり。「ゆでたて」＝ゆでたばかり。「いれたて」＝お茶をいれたばかり。「片付け」＝使った物を、元に戻すこと。
+      en: Here's the corn from this afternoon. Fresh out of the pot. It's hot, so careful. The tea's just made, too. …I've got the washing-up, so you two take it easy.
+    teach: { words: [ゆでたて, いれたて, 片付け], grammar: [g-tate] }
+    next: obaa_noon
+
+  obaa_noon:
+    type: line
+    speaker: obaachan
+    text: お昼の黙とう、一緒にしてくれて、ありがとうね。毎年、この日は、なんだか静かな気持ちになるのよ。
+    source: authored
+    hints:
+      ja: おばあちゃんは、お昼に一緒に黙とうをしてくれて、ありがとう、と言っています。
+      note: 「黙とう」＝目を閉じて、静かに祈ること。「なんだか」＝はっきりした理由はないけれど。
+      en: Thank you for doing the noon silence with me. Every year on this day, somehow I feel very still inside.
+    teach: { words: [黙とう, 一緒, なんだか] }
+    next: c_ask
+
+  # Both fine (not tracked).
+  c_ask:
+    type: choice
+    text: おばあちゃんは、うちわをゆっくり動かしながら、暗い川のほうを見ている。
+    source: authored
+    hints:
+      ja: おばあちゃんに、何か聞いてみましょう。どちらでも大丈夫です。
+      note: 「うちわ」＝手で持って、風を送る道具。
+      en: Grandma is slowly moving her fan, looking out towards the dark river.
+    options:
+      - { text: おばあちゃんは、そのころのこと、覚えてる？, en: "Grandma, do you remember those days?", next: obaa_small }
+      - { text: 戦争が終わった時、おばあちゃんは、いくつだったの？, en: "How old were you, Grandma, when the war ended?", next: obaa_small }
+
+  obaa_small:
+    type: line
+    speaker: obaachan
+    text: おばあちゃんは、まだ三つか四つだったの。だから、ほとんど覚えていないのよ。
+    source: authored
+    hints:
+      ja: おばあちゃんは、その時、まだとても小さかったので、あまり覚えていません。
+      note: 「三つか四つ」＝三歳か四歳。「ほとんど〜ない」＝少ししか〜ない。
+      en: I was only three or four. So I hardly remember anything.
+    teach: { words: [ほとんど, 覚える] }
+    next: obaa_remember
+
+  obaa_remember:
+    type: line
+    speaker: obaachan
+    text: 覚えているのは、セミの声と……母の手ね。大きくて、少しざらざらしていて、いつも、おばあちゃんの手をぎゅっとにぎってくれた。
+    source: authored
+    hints:
+      ja: おばあちゃんが覚えているのは、セミの声と、お母さんの手です。
+      note: 「ざらざら」＝さわると、なめらかではない様子。「ぎゅっと」＝強く。「にぎる」＝手で、しっかり持つ。
+      en: What I remember is the cicadas… and my mother's hand. Big, a little rough, and it always held my hand tight.
+    teach: { words: [セミ, ざらざら, ぎゅっと, にぎる] }
+    next: c_listen
+
+  # Options 1 and 2 fine; option 3 (pressing for frightening details) is the slip → listen_slip → c_listen_again.
+  c_listen:
+    type: choice
+    text: おばあちゃんは、自分の手を、じっと見ている。
+    source: authored
+    hints:
+      ja: おばあちゃんの話に、どう答えるか、選びましょう。
+      note: 「じっと」＝動かないで、ずっと。
+      en: Grandma is gazing at her own hand.
+    options:
+      - { text: ……うん。, en: "…Mm.", next: obaa_mother }
+      - { text: あったかい手だったんだね。, en: "It must have been a warm hand.", next: obaa_mother }
+      - text: もっと何か、思い出せない？ 怖いこととか、あったんでしょ？
+        en: Can't you remember anything else? There must have been frightening things, right?
+        next: listen_slip
+        etiquette:
+          ja: お年寄りが、つらい時代の思い出を話してくれる時は、くわしく聞き出そうとするより、その人が話したいように話してもらうことが多いです。
+          en: When an older person shares memories of a hard time, people often let them tell it in their own way rather than pressing for details.
+
+  listen_slip:
+    type: choice
+    speaker: obaachan
+    text: ……ごめんね。本当に小さかったから、それくらいしか、覚えていないのよ。
+    source: authored
+    hints:
+      ja: おばあちゃんは、小さかったので、それ以上は覚えていません。言い直しましょう。
+      note: 「それくらいしか〜ない」＝それだけ。それより多くはない。
+      en: …I'm sorry, dear. I really was very small, so that's about all I remember.
+    options:
+      - { text: ううん、ごめん。……あったかい手だったんだね。, en: "No, I'm sorry. …It must have been a warm hand.", next: obaa_mother }
+      - { text: ごめんね。……うん。, en: "Sorry. …Mm.", next: obaa_mother }
+
+  obaa_mother:
+    type: line
+    speaker: obaachan
+    text: 母がね、よく話してくれたの。あの日は、この辺りが、一日中しーんとしていたって。セミだけが、ずっと鳴いていたって。
+    source: authored
+    hints:
+      ja: おばあちゃんのお母さんは、その日、この辺りがとても静かだったと、よく話しました。
+      note: 「辺り」＝近くの場所。「しーんと」＝音がなくて、とても静かな様子。「〜って」＝〜と言っていた。
+      en: My mother used to tell me, you see. That day, all around here, it was silent the whole day. Only the cicadas, singing on and on.
+    teach: { words: [辺り, 一日中] }
+    next: obaa_hodo
+
+  # Target g-hodo-wa-nai (no variant): the plan's line, as a saying remembered.
+  obaa_hodo:
+    type: line
+    speaker: obaachan
+    text: あの夏ほど、静かな夏はなかったって。母は、年を取ってからも、毎年この日になると、そう言っていたわ。
+    source: authored
+    hints:
+      ja: おばあちゃんのお母さんは、あの夏が、一番静かな夏だったと、毎年言っていました。
+      note: 「AほどBはない（なかった）」＝Aが一番B（だった）。「〜って」＝〜と言っていた。「年を取る」＝年が多くなる。
+      en: She said there was never a summer as quiet as that one. Even when she was old, she said so every year on this day.
+    teach: { words: [静か, 年], grammar: [g-hodo-wa-nai] }
+    next: obaa_next
+
+  obaa_next:
+    type: line
+    speaker: obaachan
+    text: それでね、次の夏には、お盆の盆踊りが、また始まったんですって。母は、それが一番うれしかったって、笑っていたの。
+    source: authored
+    hints:
+      ja: 次の年の夏、盆踊りが、また始まりました。おばあちゃんのお母さんは、それがうれしかったです。
+      note: 「〜んですって」＝〜だそうだ、の女の人の、やわらかい言い方。「盆踊り」＝お盆に、みんなで踊ること。
+      en: And then, the next summer, the Bon dancing started up again, apparently. My mother always laughed and said that made her happiest of all.
+    teach: { words: [盆踊り, 始まる] }
+    next: n_quiet
+
+  n_quiet:
+    type: line
+    text: しばらく、二人とも、何も言わなかった。川の音が、暗い中を、ずっと流れていく。
+    source: authored
+    hints:
+      ja: 少しの間、二人とも、静かでした。川の音が聞こえます。
+      note: 「しばらく」＝少しの間。
+      en: For a while, neither of us says anything. The sound of the river flows on through the dark.
+    teach: { words: [しばらく, 暗い] }
+    next: obaa_corn
+
+  # Target g-tate (no variant).
+  obaa_corn:
+    type: line
+    speaker: obaachan
+    text: ……あら、このとうもろこし、甘いわねえ。とれたてね。お父さんも、子どものころ、縁側でこればっかり食べてたのよ。
+    source: authored
+    hints:
+      ja: おばあちゃんは、とうもろこしを食べて、甘いと言っています。お父さんも、子どもの時、よく食べました。
+      note: 「とれたて」＝とったばかり。「〜ばっかり」＝「〜ばかり」。それだけ、たくさん。
+      en: …Oh, this corn is sweet. Freshly picked, isn't it? Your father, when he was a boy, ate nothing but this out on the veranda.
+    teach: { words: [とれたて, 甘い], grammar: [g-tate] }
+    next: obaa_together
+
+  # Target g-hodo-wa-nai (no variant): she is glad the family is together.
+  obaa_together:
+    type: line
+    speaker: obaachan
+    text: 家族みんなで、夏の夜に、こうして座っていられることほど、ありがたいことはないわね。
+    source: authored
+    hints:
+      ja: おばあちゃんは、家族が一緒にいられることが、一番ありがたいと思っています。
+      note: 「AほどBはない」＝Aが一番B。「ありがたい」＝うれしくて、感謝したい気持ち。
+      en: There's nothing to be more grateful for than being able to sit together like this, the whole family, on a summer night.
+    teach: { words: [家族, ありがたい], grammar: [g-hodo-wa-nai] }
+    next: c_again
+
+  # Both fine (not tracked).
+  c_again:
+    type: choice
+    text: 明日には、もう町に帰る。
+    source: authored
+    hints:
+      ja: 明日、町に帰ります。おばあちゃんに、何と言うか、選びましょう。どちらでも大丈夫です。
+      note: 「もう」＝ここでは、早くも。
+      en: Tomorrow I'm already going back to town.
+    options:
+      - { text: また帰ってくるね。お正月にも。, en: "I'll come home again. At New Year, too.", next: obaa_circle }
+      - { text: 来年のお盆も、絶対に帰ってくるよ。, en: "I'll definitely come home next Obon, too.", next: obaa_circle }
+
+  obaa_circle:
+    type: line
+    speaker: obaachan
+    text: じゃあ、また、カレンダーに丸をつけて、待っているわね。
+    source: authored
+    hints:
+      ja: おばあちゃんは、また、カレンダーに印をつけて待ちます。
+      note: 「丸をつける」＝○を書く。「待っている」＝来るまで、そこにいる。
+      en: Then I'll put circles on my calendar again and wait for you.
+    teach: { words: [丸, 待つ] }
+    next: chichi_tomorrow
+
+  chichi_tomorrow:
+    type: line
+    speaker: chichi
+    text: ここにいましたか。明日の朝は、送り火ですね。新幹線は、十五時二十分でしたね。……おばあちゃん、冷えないうちに、中に入ってくださいよ。
+    source: authored
+    hints:
+      ja: お父さんが来ました。明日の朝、送り火をします。新幹線は、十五時二十分です。おばあちゃんに、中に入って、と言っています。
+      note: 「送り火」＝お盆の終わりに、家の前でたく火。「冷える」＝体が冷たくなる。「〜ないうちに」＝〜になる前に。
+      en: So this is where you are. Tomorrow morning's the farewell fire, isn't it. And your shinkansen is at three twenty, wasn't it. …Grandma, do come inside before you get chilled.
+    teach: { words: [送り火, 冷える] }
+    next: close
+
+  close:
+    type: line
+    text: 「はいはい」と笑うおばあちゃんの手を、そっとにぎった。小さくて、少しざらざらした、あったかい手だった。虫の声が、少しずつ秋の音になっていく。
+    source: authored
+    hints:
+      ja: おばあちゃんの手を、やさしくにぎりました。小さくて、温かい手です。虫の声が、秋らしくなっています。
+      note: 「そっと」＝静かに、やさしく。「少しずつ」＝少しの量で、だんだん。
+      en: As Grandma laughs "Yes, yes," I gently take her hand. Small, a little rough, and warm. The insects' voices are turning, little by little, into the sounds of autumn.
+    teach: { words: [そっと, 秋] }
+    next: done
+
+  done:
+    type: end

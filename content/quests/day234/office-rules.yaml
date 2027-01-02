@@ -1,0 +1,366 @@
+# Day 234, 昼 at the office (Wednesday 21 July 2027, 土用の丑の日; all profiles; story ruling 4; C). 林さん's second
+#   day (she started Tue 20 July; the player is her mentor; she sits next to 藤井さん). After lunch 部長 asks the player
+#   to go through the office rules with her, using 総務's sheet 【インターンの皆さんへ　社内のルール】 (new canon):
+#   (1) wear the 入館カード where it can be seen, never lend it; (2) each person touches their own card at the door,
+#   one at a time; (3) lock the PC when leaving the desk; (4) client data never leaves the office (USB memory sticks and
+#   printouts too); (5) give the card back to 総務 on the last day (Fri 30 July). 林さん asks whether she must wear the
+#   card at lunch too (both answers fine: yes, always inside the building). 部長: never lend it, not even to family.
+#   At the 開発部 door 林さん finds she left her card on her desk (her slip: 机の上で置いて; nobody comments); the player
+#   reminds herself that the teacher mustn't break the rules. Both tap their own cards (choice, both fine); 高橋さん,
+#   passing: following someone in is 共連れ, not allowed (no record, and the gate won't let you out). He adds: lock the
+#   PC, but there is no need to switch it off. Back at the desk 林さん asks to take 藤井さん's printout of 大川商事's
+#   予約システム 資料 home to study tonight. Saying one sheet is fine is the slip (部長: not one sheet; the client's
+#   names are in it). 藤井さん: no need to come in early either; she had the same sheet in April. 林さん: 勉強いたしました
+#   (a too-literal word; natural, not mocked). 中村さん: today is 土用の丑の日; the 駅前のスーパー's うなぎ go early.
+#   林さん: some うなぎ in Japan come from 台湾. Sets up day234-super.
+# Canon before today: 120 (the 手順書 rules: 本番のデータベース), 199 (test data vs demo data), 214 (藤井さん 本配属, her
+#   April start), plan rulings (林さん, intern Tue 20 – Fri 30 July, sits next to 藤井さん), controller rulings.
+# Flow: open → buchou_ask (ないといけない: target) → rules (document) → lin_lunch (ないといけない: target) → c_lunch
+#   (both fine) → buchou_lend (ちゃいけない: target) → lin_nod → n_door → lin_forgot → n_self (ちゃいけない: target) →
+#   c_door (both fine) → takahashi_tsure → takahashi_lock (必要はない: target) → n_desk → lin_home → c_home (choice;
+#   etiquette: one sheet is fine → buchou_slip → c_home_again) → lin_sorry → fujii_early (必要はない: target) →
+#   lin_thanks → nakamura_unagi → lin_taiwan → close → done.
+# Grammar (bring-back targets, every profile; the target nodes have no variants):
+#   g-nai-to-ikenai: buchou_ask (最初に覚えておかないといけないことばかりだ), lin_lunch (お昼ごはんの時も、着けていない
+#     といけませんか). New vs day64 (a visit, the release): an intern's first rules.
+#   g-cha-ikenai: buchou_lend (人に貸しちゃいけない), n_self (教える私が、ルールを破っちゃいけない: the note's
+#     self-reminder use). New vs day70 (gifts, a first visit): a security card.
+#   g-ru-hitsuyou: takahashi_lock (電源まで切る必要はないです), fujii_early (早く来る必要はないですよ). New vs day34
+#     and day151: an office rule and an eager intern.
+# Speech: 部長 plain and warm (〜だ, 〜だぞ, 〜よ) to the player and to 林さん; 高橋さん polite Kansai (ええ, あかん, 〜へん);
+#   藤井さん, 中村さん polite to 林さん; 林さん polite with two natural slips (机の上で置いて, 勉強いたしました) that no
+#   one corrects and that carry no teach; the player polite to 林さん (no first person but 私), so no male variants.
+# Etiquette point (hedged): client material usually stays in the office even when someone only wants to study it, and
+#   a mentor saying "one sheet is fine" teaches the opposite; people explain the reason and offer another way.
+# Reads: none. Flags set: none.
+id: day234-office-rules
+title: 昼・会社のルール
+review: ai-checked
+start: open
+readings:
+  林さん: りんさん
+  一通り: ひととおり
+  入館カード: にゅうかんかーど
+  共連れ: ともづれ
+  大川商事: おおかわしょうじ
+  総務: そうむ
+  開発部: かいはつぶ
+  一時半: いちじはん
+  三十日: さんじゅうにち
+  土用の丑の日: どようのうしのひ
+  台湾: たいわん
+  一枚: いちまい
+  四月: しがつ
+  九時: くじ
+  一人: ひとり
+  一回: いっかい
+  一度: いちど
+  人: { reading: ひと, pos: noun }
+  着け: { reading: つけ, base: 着ける }
+  貸し: { reading: かし, base: 貸す }
+  破っ: { reading: やぶっ, base: 破る }
+senses:
+  入館カード: { gloss: "building pass, security card (for entering a building)" }
+  共連れ: 2592560                      # "following someone through a locked door"
+  ロック: 1147600                      # "lock" (not rock music)
+  かざす: { id: 1634190, sense: 2 }    # カードをかざす: "to hold over something"
+  一通り: { id: 1164910, sense: 1 }    # 一通り説明する: "briefly, in the main"
+  資料: 1312820
+  破る: { id: 1471200, sense: 5 }      # ルールを破る: "to violate (a rule)"
+  着ける: { id: 1495770, sense: 3 }    # カードを着ける: "to wear"
+  持ち出す: { id: 1315600, sense: 1 }
+  電源: { id: 1443220, sense: 1 }
+  離れる: { id: 1550840, sense: 2 }    # 席を離れる: "to leave"
+  記録: { id: 1223440, sense: 1 }
+nodes:
+  open:
+    type: line
+    text: 水曜日の一時半。昼休みが終わって、席に戻ると、部長に呼ばれた。インターンの林さんは、今日で二日目だ。
+    source: authored
+    hints:
+      ja: 水曜日の、お昼のあとです。部長が、{player}さんを呼びました。林さんは、昨日から来ているインターンの学生です。
+      note: 「昼休み」＝お昼ごはんを食べる休み。「インターン」＝学生が、会社で短い間、働いてみること。「二日目」＝二番目の日。
+      en: Wednesday, half past one. Back at my desk after the lunch break, the boss calls me over. Today is the intern Lin-san's second day.
+    teach: { words: [昼休み, インターン] }
+    next: buchou_ask
+
+  buchou_ask:
+    type: line
+    speaker: yamamoto
+    text: '{player}さん、林さんに、会社のルールを一通り説明してあげてくれ。総務の紙が、これだ。最初に覚えておかないといけないことばかりだからな。'
+    source: authored
+    hints:
+      ja: 部長は、林さんに会社のルールを教えてほしい、と言っています。始めに覚える必要があることです。
+      note: 「〜ないといけない」＝しなければならない。「一通り」＝全部、だいたい。「総務」＝会社の中の、いろいろな事務をする部署。
+      en: Could you take Lin-san through the company rules? Here's the sheet from General Affairs. It's all things she has to know from the start.
+    teach: { words: [一通り, 総務, 覚える], grammar: [g-nai-to-ikenai] }
+    next: rules
+
+  rules:
+    type: line
+    style: document
+    text: 【インターンの皆さんへ　社内のルール】一、入館カードは、いつも見える所に着けること。人に貸さないこと。二、ドアでは、一人一回ずつ、自分のカードをかざすこと。三、席を離れる時は、パソコンをロックすること。四、お客様のデータや資料は、会社の外に持ち出さないこと（USBメモリ、印刷した紙も）。五、最後の日に、カードを総務に返すこと。
+    source: authored
+    hints:
+      ja: カードはいつも着けて、だれにも貸しません。ドアでは、自分のカードを使います。席を離れる時は、パソコンをロックします。お客様の物は、外に持っていきません。最後の日に、カードを返します。
+      note: 「〜こと」＝ルールを書く時の、書き言葉の言い方。「かざす」＝カードを、機械の前に出す。「持ち出す」＝中から外へ持っていく。
+      en: "[For interns: office rules] 1. Wear your building pass where it can be seen at all times. Never lend it. 2. At doors, touch your own card, one person at a time. 3. Lock your PC when you leave your desk. 4. Never take client data or documents out of the office (USB memory sticks and printouts included). 5. Return your card to General Affairs on your last day."
+    teach: { words: [入館カード, かざす, ロック, 資料, 持ち出す] }
+    next: lin_lunch
+
+  lin_lunch:
+    type: line
+    speaker: lin
+    text: はい、読みました。あの、質問があります。お昼ごはんの時も、カードを着けていないといけませんか。外に食べに行く時も？
+    source: authored
+    hints:
+      ja: 林さんは、お昼ごはんの時もカードを着けるのか、聞いています。会社の外に出る時のことも、聞いています。
+      note: 「着けていないといけない」＝着けていなければならない。「〜ないといけませんか」＝しなければならないか、聞く言い方。
+      en: Yes, I've read it. Um, I have a question. Do I have to wear the card at lunch too? Even when I go out to eat?
+    teach: { words: [着ける], grammar: [g-nai-to-ikenai] }
+    next: c_lunch
+
+  # Both fine (not tracked): inside the building always; outside, many put it away (it shows the company's name).
+  c_lunch:
+    type: choice
+    text: 林さんは、首にかけた青いひものカードを、両手で持っている。
+    source: authored
+    hints:
+      ja: 林さんの質問に答えましょう。どちらを選んでもいいです。
+      note: 「首にかける」＝首の回りに、ひもで下げる。「ひも」＝細くて長い、糸のような物。
+      en: Lin-san holds the card on its blue lanyard round her neck in both hands.
+    options:
+      - { text: 会社の中では、いつも着けていてください。外では、かばんにしまう人が多いですよ。, en: "Inside the building, always wear it. Outside, a lot of people put it in their bag.", next: buchou_lend }
+      - { text: いい質問ですね。ビルの中にいる間は、ずっと着けていてください。, en: "Good question. As long as you're in the building, keep it on.", next: buchou_lend }
+
+  buchou_lend:
+    type: line
+    speaker: yamamoto
+    text: そうだ。会社の名前が書いてあるから、外では、かばんに入れておくといい。それから、カードは、人に貸しちゃいけないよ。家族でも、友だちでもだ。
+    source: authored
+    hints:
+      ja: 部長は、外ではカードを見えない所に入れるといい、と言っています。カードは、だれにも貸してはいけません。
+      note: 「貸しちゃいけない」＝「貸してはいけない」の話し言葉。「入れておく」＝入れたままにする。
+      en: That's right. It has the company's name on it, so outside it's best kept in your bag. And never lend your card to anyone. Not family, not friends.
+    teach: { words: [貸す], grammar: [g-cha-ikenai] }
+    next: lin_nod
+
+  lin_nod:
+    type: line
+    speaker: lin
+    text: はい、わかりました。だれにも貸しません。……では、ドアのカードも、一度やってみてもいいですか。
+    source: authored
+    hints:
+      ja: 林さんは、カードをだれにも貸さないと言いました。ドアで、カードを使う練習をしたいそうです。
+      note: 「〜てみてもいいですか」＝ためしにしてもいいか、聞く言い方。
+      en: Yes, I understand. I won't lend it to anyone. ...Then, may I try the card at the door once?
+    teach: { words: [ドア] }
+    next: n_door
+
+  n_door:
+    type: line
+    text: 二人で、開発部の入り口のドアまで行った。ドアの横に、カードをかざす小さな機械がある。林さんが、首の回りを触った。
+    source: authored
+    hints:
+      ja: 開発部のドアまで、二人で行きました。ドアのそばに、カードを使う機械があります。
+      note: 「入り口」＝中に入る所。「機械」＝電気などで動く物。「触る」＝手を当てる。
+      en: We walk together to the door of the development department. Beside it there's a small reader you touch your card to. Lin-san feels around her neck.
+    teach: { words: [入り口, 機械, 触る] }
+    next: lin_forgot
+
+  lin_forgot:
+    type: line
+    speaker: lin
+    text: あっ……。カードは、さっき机の上で置いてきてしまいました。すみません、すぐ取ってきます！
+    source: authored
+    hints:
+      ja: 林さんは、カードを机の上に置いてきました。急いで、取りに戻ります。
+      note: 「置いてくる」＝置いたまま、ここに来る。「取ってくる」＝取りに行って、戻ってくる。
+      en: Oh... I left my card on my desk just now. Sorry, I'll go and get it right away!
+    next: n_self
+
+  n_self:
+    type: line
+    text: 林さんが小走りで戻っていく間に、自分のカードも確かめた。ちゃんと首にかかっている。教える私が、ルールを破っちゃいけない。
+    source: authored
+    hints:
+      ja: 林さんが戻っている間に、自分のカードがあるか、見ました。教える人が、ルールを守らないのは、だめです。
+      note: 「破っちゃいけない」＝「破ってはいけない」の話し言葉。自分に言う時にも使う。「ルールを破る」＝ルールを守らない。「確かめる」＝本当にそうか、見る。
+      en: While Lin-san hurries back, I check my own card. It's round my neck, all right. As the one teaching, I mustn't break the rules myself.
+    teach: { words: [確かめる, 破る], grammar: [g-cha-ikenai] }
+    next: c_door
+
+  # Both fine: each taps her own card.
+  c_door:
+    type: choice
+    text: 林さんが、カードを持って戻ってきた。ドアの前で、何と言おう。
+    source: authored
+    hints:
+      ja: ドアでは、一人ずつ、自分のカードを使います。林さんに、何と言いますか。
+      note: 「一人ずつ」＝一人、また一人と、順番に。
+      en: Lin-san comes back with her card. What shall I say at the door?
+    options:
+      - { text: じゃあ、私が先にかざしますね。林さんも、自分のカードでどうぞ。, en: "Then I'll go first. You use your own card too.", next: takahashi_tsure }
+      - { text: 一人ずつ、自分のカードをかざしてください。ピッと鳴ったら、開きます。, en: "One at a time, each with your own card. When it beeps, it opens.", next: takahashi_tsure }
+
+  takahashi_tsure:
+    type: line
+    speaker: takahashi
+    text: お、練習ですか。ええですね。前の人について入るのは「共連れ」いうて、あかんのですよ。記録が残らへんから、帰りにゲートが開かへんこともあります。
+    source: authored
+    hints:
+      ja: 高橋さんが通りかかりました。前の人といっしょに入るのは、だめです。入った記録がないと、出る時に困ります。
+      note: 「共連れ」＝ほかの人のカードで、いっしょに入ること。「あかん」＝「だめ」の関西の言い方。「記録」＝あとで見られるように、残したもの。
+      en: Oh, practising? Good. Following someone else in is called tailgating, and it's not allowed. It leaves no record, so the gate sometimes won't let you out on the way home.
+    teach: { words: [共連れ, 記録] }
+    next: takahashi_lock
+
+  takahashi_lock:
+    type: line
+    speaker: takahashi
+    text: あと、席を離れる時のロックも、忘れんといてくださいね。電源まで切る必要はないです。ロックだけで、ええですよ。
+    source: authored
+    hints:
+      ja: 席を離れる時は、パソコンをロックします。パソコンを切らなくてもいいです。
+      note: 「切る必要はない」＝切らなくてもいい。「電源」＝電気を入れたり切ったりするところ。「忘れんといて」＝「忘れないで」の関西の言い方。
+      en: And don't forget to lock your PC when you leave your desk. You don't need to go as far as switching it off. Just locking it is fine.
+    teach: { words: [電源, 離れる], grammar: [g-ru-hitsuyou] }
+    next: n_desk
+
+  n_desk:
+    type: line
+    text: 席に戻ると、林さんがかばんを開けて、ホチキスで留めた紙の束を出した。午前中に藤井さんが印刷してくれた、大川商事さんの予約システムの資料だ。
+    source: authored
+    hints:
+      ja: 林さんは、かばんから紙を出しました。お客様の会社の、予約システムについての紙です。
+      note: 「束」＝たくさんの物を、一つにまとめたもの。「ホチキスで留める」＝ホチキスで、紙をとめる。
+      en: Back at the desks, Lin-san opens her bag and takes out a stapled bundle of paper. It's the material on Ōkawa Shōji's booking system that Fujii-san printed for her this morning.
+    teach: { words: [束, 印刷] }
+    next: lin_home
+
+  lin_home:
+    type: line
+    speaker: lin
+    text: '{player}さん、これ、今夜、家で読んでもいいですか。早く覚えて、みなさんのお役に立ちたいです。'
+    source: authored
+    hints:
+      ja: 林さんは、お客様の会社の資料を、家に持って帰って読みたいと言っています。
+      note: 「役に立つ」＝だれかのためになる。「お役に立ちたい」は、ていねいな言い方。
+      en: Is it all right if I read this at home tonight? I want to learn it quickly and be of use to everyone.
+    teach: { words: [役に立つ] }
+    next: c_home
+
+  # Options 1 and 2 fine; option 3 (one sheet is fine) is the slip → buchou_slip → c_home_again.
+  c_home:
+    type: choice
+    text: 一番上の紙には、お客様の名前と電話番号が並んだ画面が、印刷されている。
+    source: authored
+    hints:
+      ja: 紙には、お客様の名前や電話番号があります。ルールの四番を、思い出しましょう。
+      note: 「並ぶ」＝ここでは、たくさん続けて書いてある。「画面」＝パソコンなどの、絵や字が出る所。
+      en: The top sheet shows a printed screen full of customers' names and phone numbers.
+    options:
+      - { text: ごめんなさい。お客様の名前が入っているので、それは会社の外に持ち出せないんです。, en: "Sorry. It has customers' names in it, so it can't leave the office.", next: lin_sorry }
+      - { text: その気持ちは、うれしいです。でも、資料は会社の中で読みましょう。明日、一緒に見ますね。, en: "I'm glad you feel that way. But let's read the material here at work. We'll go through it together tomorrow.", next: lin_sorry }
+      - text: 一枚だけなら、大丈夫だと思いますよ。
+        en: "Just one sheet should be all right, I think."
+        next: buchou_slip
+        etiquette:
+          ja: お客様の資料は、勉強のためでも、会社の外に持ち出さないのがふつうです。教える立場の人が「一枚ならいい」と言うと、ルールの意味が伝わりません。理由を話して、ほかの方法を考えるといいです。
+          en: Client material usually stays in the office even when someone only wants to study it. If the person teaching says one sheet is fine, the point of the rule gets lost. It helps to explain why and suggest another way.
+
+  buchou_slip:
+    type: line
+    speaker: yamamoto
+    text: いや、一枚でもだめだ。そこには、お客様の名前が入っている。勉強したい気持ちはうれしいけど、資料は会社に置いて帰ろう。
+    source: authored
+    hints:
+      ja: 部長は、一枚でも持って帰ってはいけない、と言っています。お客様の名前があるからです。
+      note: 「一枚でも」＝一枚だけでも。「置いて帰る」＝置いたまま、家に帰る。
+      en: No, not even one sheet. It has customers' names in it. I'm glad you want to study, but the material stays here when you go home.
+    next: c_home_again
+
+  c_home_again:
+    type: choice
+    text: 部長の言う通りだ。林さんにも、ちゃんと伝え直そう。
+    source: authored
+    hints:
+      ja: 部長が正しいです。林さんに、もう一度、正しく言いましょう。
+      note: 「言う通り」＝言ったことと同じで、正しい。「伝え直す」＝もう一度、伝える。
+      en: The boss is right. I should tell Lin-san properly.
+    options:
+      - { text: すみません、私が間違えました。お客様の資料は、一枚も持ち出せません。, en: "Sorry, I got that wrong. Not a single sheet of client material can leave the office.", next: lin_sorry }
+      - { text: 失礼しました。林さん、資料は会社の中だけで読みましょう。明日、一緒に見ます。, en: "My mistake. Lin-san, let's only read the material here. We'll look at it together tomorrow.", next: lin_sorry }
+
+  lin_sorry:
+    type: line
+    speaker: lin
+    text: わかりました。ルールの四番ですね。では、明日の朝、早く来て、会社で読みます。
+    source: authored
+    hints:
+      ja: 林さんは、わかりました。明日、早く会社に来て、資料を読むつもりです。
+      note: 「四番」＝ルールの四つ目。「早く来る」＝いつもより前の時間に来る。
+      en: I understand. That's rule four, isn't it. Then I'll come in early tomorrow morning and read it here.
+    next: fujii_early
+
+  fujii_early:
+    type: line
+    speaker: fujii
+    text: 林さん、早く来る必要はないですよ。私も四月に、同じ紙をもらいました。最初は覚えることばかりですけど、明日、九時から一緒に読みましょう。
+    source: authored
+    hints:
+      ja: 藤井さんは、早く来なくてもいい、と言っています。藤井さんも、四月に同じでした。明日、九時から一緒に読みます。
+      note: 「来る必要はない」＝来なくてもいい。「〜ばかり」＝〜がとても多い。
+      en: Lin-san, there's no need to come in early. I got the same sheet in April. At first it's all things to learn, but let's read it together from nine tomorrow.
+    teach: { words: [最初], grammar: [g-ru-hitsuyou] }
+    next: lin_thanks
+
+  lin_thanks:
+    type: line
+    speaker: lin
+    text: ありがとうございます。今日は、とても勉強いたしました。ノートに、五つのルールを書いておきます。
+    source: authored
+    hints:
+      ja: 林さんは、お礼を言いました。今日、たくさんのことを学びました。ルールをノートに書きます。
+      note: 「ノート」＝字を書くための本のような紙。「書いておく」＝あとのために、書く。
+      en: Thank you. I learnt a great deal today. I'll write the five rules down in my notebook.
+    teach: { words: [ノート] }
+    next: nakamura_unagi
+
+  nakamura_unagi:
+    type: line
+    speaker: nakamura
+    text: ねえ、今日、土用の丑の日だよね。駅前のスーパーのうなぎ、夕方には、すぐなくなっちゃうんだって。
+    source: authored
+    hints:
+      ja: 中村さんは、今日は、うなぎを食べる日だと言っています。スーパーのうなぎは、夕方には売り切れるそうです。
+      note: 「土用の丑の日」＝夏、うなぎを食べる習慣がある日。「〜んだって」＝人から聞いた話を伝える、くだけた言い方。
+      en: Hey, today's the Day of the Ox, isn't it? I heard the eel at the supermarket by the station sells out quickly by evening.
+    teach: { words: [土用の丑の日, うなぎ] }
+    next: lin_taiwan
+
+  lin_taiwan:
+    type: line
+    speaker: lin
+    text: うなぎ、知っています。日本のスーパーには、台湾から来たうなぎもあるんですよ。私の町の近くにも、うなぎの池がありました。
+    source: authored
+    hints:
+      ja: 林さんは、台湾から日本に来るうなぎもある、と言っています。林さんの町の近くでも、うなぎを育てていました。
+      note: 「台湾」＝日本の南にある島。林さんの国。「池」＝水がたまった所。ここでは、うなぎを育てる所。
+      en: I know eel. Some of the eel in Japanese supermarkets comes from Taiwan, you know. There were eel ponds near my town, too.
+    teach: { words: [台湾, 池] }
+    next: close
+
+  close:
+    type: line
+    text: 帰りに、スーパーに寄ってみようか。席を立つ前に、パソコンをロックした。林さんも、それを見て、すぐにまねをした。
+    source: authored
+    hints:
+      ja: 帰る時、スーパーに行ってみようと思いました。パソコンをロックすると、林さんも同じようにしました。
+      note: 「寄る」＝ほかの所へ行く途中で、入る。「まねをする」＝人と同じことをする。
+      en: Maybe I'll drop into the supermarket on the way home. Before I get up from my desk, I lock my PC. Lin-san sees and copies me straight away.
+    teach: { words: [まね] }
+    next: done
+
+  done:
+    type: end

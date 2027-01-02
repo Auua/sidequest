@@ -1,0 +1,383 @@
+# Day 169, 昼 at the office (Monday 17 May 2027; all profiles; C T). Story ruling 2: 松田さん phones three days before
+#   the demo with a small request from 森課長: could reception's 予約一覧 screen show, for each slot, how many people are
+#   on the waiting list (井上さん could then answer phone questions). Chosen: after the demo. Full testing started
+#   today (canon days 158, 166); changing the 予約一覧 screen (the red-text notice from day 162 lives there) means
+#   re-testing it; 高橋さん: half a day to build, but a change three days before the demo may break something else;
+#   部長: not a refusal — tell her it will be discussed properly after the demo, together with 井上さん's notebook
+#   input screen (canon day 162). The player promises to reply by 四時 (森課長 goes out at 四時), calls back before
+#   then, and confirms in a short mail (written: 現在、全体のテスト中のため…).
+# Canon before today: day 158 (same-day wait 三十分, 二時間 otherwise; testing 17–19 May; demo Thu 20 May), day 162
+#   (red text at the top of reception's 予約一覧; mail customers only at the demo; the notebook input screen after the
+#   demo; 森課長 attends; the showroom's phone number in the mail), day 164 (dates from one helper in Japan time),
+#   day 159 (高橋さん's Kansai voice; 松田さん's polite mail style).
+# Flow: open (the phone rings: 外線) → c_answer (choice; etiquette: もしもし on the company line → c_answer_again) →
+#   matsuda_hi → c_greet (choice, both fine) → req1 → req2 → think → c_reply (choice, both fine) → matsuda_when →
+#   time_q (typed: 四時までに、ご連絡します; branch b1: an earlier time → matsuda_early) → matsuda_bye → hangup →
+#   takahashi → fujii → takahashi2 (可能性もある: target) → c_decide (choice, both fine) → bucho → callback →
+#   matsuda_cb → mail (document: テスト中のため: target) → fujii_end → close → done.
+# Grammar (all-profile nodes, no variants): 169 targets repeated here:
+#   g-kanousei: takahashi2 (ほかの所が動かんようになる可能性もありますわ).
+#   g-tame-genin: mail (現在、全体のテスト中のため、画面の変更は…).
+# Speech: 松田さん business keigo (申しております, いただけると助かります); 高橋さん Kansai; 部長 plain to the team; 藤井さん
+#   polite to the player; the player polite to 松田さん and 高橋さん, plain to 藤井さん without a first person, so no
+#   male variants.
+# Etiquette point (hedged): on a company line people usually answer with the company name (はい、〇〇でございます);
+#   もしもし is generally kept for personal calls.
+# Typed: time_q (confirming the deadline back: 四時までに＋ご連絡／お電話／お返事／折り返し…, します／いたします, and
+#   四時までですね; earlier times 二時〜三時半 are fine too (branch → matsuda_early); 五時, 四時半, 四時から rejected).
+# Reads: none. Flags set: none.
+# New canon: the count of people waiting per slot on reception's 予約一覧 is postponed to after the demo (discussed with
+#   the notebook input screen); 森課長 agreed (無理に急がなくていい); 藤井さん will write its tests.
+id: day169-matsuda-call
+title: 昼・松田さんからの電話
+review: ai-checked
+start: open
+readings:
+  一時: いちじ
+  四時: よじ
+  二時: にじ
+  二時半: にじはん
+  三時: さんじ
+  三時半: さんじはん
+  五時: ごじ
+  四時半: よじはん
+  三日: みっか
+  半日: はんにち
+  外線: がいせん
+  受話器: じゅわき
+  大川商事: おおかわしょうじ
+  青葉システム: あおばしすてむ
+  松田: まつだ
+  井上: いのうえ
+  藤井: ふじい
+  高橋: たかはし
+  森: もり
+  月曜日: げつようび
+  木曜日: もくようび
+senses:
+  外線: 1203910
+  枠: { id: 1562610, sense: 5 }        # 予約の枠: "time slot"
+  外出: 1203800
+  折り返し: { id: 1385890, sense: 1 }  # 折り返し電話: "(call) back without delay"
+  表示: { id: 1489610, sense: 2 }      # 画面に表示: "display"
+  受話器: 1330090
+  通る: { id: 1433030, sense: 8 }      # テストが通る: "to pass (a test)"
+  いじる: { id: 1560700, sense: 2 }    # 画面をいじる: "to tinker with"
+  大事: { id: 1413940, sense: 1 }
+  助かる: { id: 1344380, sense: 3 }    # いただけると助かります: "to be helped, saved trouble"
+  無理: { id: 1530970, sense: 3 }      # 無理に急がなくていい: "forcible, forced"
+nodes:
+  open:
+    type: line
+    text: 月曜日、一時すぎ。今日から、キャンセル待ちの全体のテストが始まった。藤井さんは、朝から予約の画面を一つずつ試している。その時、机の電話が鳴った。外線だ。
+    source: authored
+    hints:
+      ja: 今日から、全部のテストをします。藤井さんが、画面を試しています。会社の外から、電話がかかってきました。
+      note: 「全体」＝全部。「外線」＝会社の外からかかってくる電話。
+      en: Monday, just after one. Full testing of the waiting list started today. Fujii-san has been trying the booking screens one by one since the morning. Then the phone on my desk rings. An outside line.
+    teach: { words: [全体, 外線] }
+    next: c_answer
+
+  # Options 1 and 2 fine; option 3 (もしもし on the company line) is the slip → c_answer_again.
+  c_answer:
+    type: choice
+    text: 受話器を取った。
+    source: authored
+    hints:
+      ja: 会社の電話に出ます。何と言いますか。
+      note: 「受話器」＝電話の、耳と口に当てる所。
+      en: I pick up the receiver.
+    teach: { words: [受話器] }
+    options:
+      - { text: はい、青葉システムでございます。, en: "Good afternoon, Aoba Systems.", next: matsuda_hi }
+      - { text: 'お電話ありがとうございます。青葉システムの{player}でございます。', en: "Thank you for calling. Aoba Systems, {player} speaking.", next: matsuda_hi }
+      - text: 'もしもし、{player}です。'
+        en: "Hello, {player} here."
+        next: c_answer_again
+        etiquette:
+          ja: 会社の電話では、「はい、〇〇でございます」と、会社の名前を言って出るのが、ふつうです。「もしもし」は、自分の電話や家の電話で使うことが多いです。
+          en: On a company line, people usually answer with the company name (はい、〇〇でございます). もしもし is mostly kept for personal or home calls.
+
+  c_answer_again:
+    type: choice
+    text: あ、会社の電話だった。言い直そう。
+    source: authored
+    hints:
+      ja: 会社の名前を言って、もう一度あいさつしましょう。
+      note: 「言い直す」＝もう一度、正しく言う。
+      en: Oh, it's the company line. I'd better say that again.
+    options:
+      - { text: 失礼いたしました。青葉システムでございます。, en: "I beg your pardon. Aoba Systems.", next: matsuda_hi }
+      - { text: '失礼いたしました。青葉システムの{player}でございます。', en: "I beg your pardon. Aoba Systems, {player} speaking.", next: matsuda_hi }
+
+  matsuda_hi:
+    type: line
+    speaker: matsuda
+    text: 大川商事の松田です。いつもお世話になっております。今、少しお時間よろしいでしょうか。
+    source: authored
+    hints:
+      ja: 松田さんからの電話です。少し話してもいいですか、と聞いています。
+      note: 「お世話になっております」＝仕事の相手に、いつも言うあいさつ。「よろしいでしょうか」＝「いいですか」のていねいな言い方。
+      en: This is Matsuda from Okawa Shoji. Thank you as always for your help. Do you have a moment?
+    next: c_greet
+
+  # Both fine (not tracked).
+  c_greet:
+    type: choice
+    text: 松田さんだ。
+    source: authored
+    hints:
+      ja: あいさつを返しましょう。どちらを選んでもいいです。
+      note: 「こちらこそ」＝私のほうこそ。
+      en: It's Matsuda-san.
+    options:
+      - { text: こちらこそ、いつもお世話になっております。はい、大丈夫です。, en: "Thank you, likewise. Yes, I have time.", next: req1 }
+      - { text: お世話になっております。はい、どうぞ。木曜日のデモの件でしょうか。, en: "Thank you for your help too. Yes, go ahead. Is it about Thursday's demo?", next: req1 }
+
+  req1:
+    type: line
+    speaker: matsuda
+    text: ありがとうございます。木曜日のデモの前に、申し訳ないのですが、一つご相談がありまして。課長の森からなんですが……。
+    source: authored
+    hints:
+      ja: デモの前に、相談したいことがあります。森課長からの相談です。
+      note: 「申し訳ないのですが」＝すみませんが（ていねい）。「〜がありまして」＝〜があって（ていねいな話し言葉）。
+      en: Thank you. I'm sorry to bring this up before Thursday's demo, but there's one thing I'd like to consult you about. It's from Mori, our section manager...
+    next: req2
+
+  req2:
+    type: line
+    speaker: matsuda
+    text: 受付の予約一覧の画面で、それぞれの枠に、キャンセル待ちの方が何人いらっしゃるか、表示できないでしょうか、とのことです。井上も、人数がわかれば、お電話で聞かれた時に答えやすい、と申しております。
+    source: authored
+    hints:
+      ja: 受付の画面で、それぞれの時間に、待っている人が何人いるか、見せられますか。井上さんも、人数がわかると便利です。
+      note: 「枠」＝ここでは、予約の一つ一つの時間。「表示」＝画面に出して見せること。「〜とのことです」＝〜と言っていました。
+      en: He was wondering whether reception's booking list screen could show, for each slot, how many people are on the waiting list. Inoue says that if she knew the numbers, it would be easier to answer customers who ask by phone.
+    teach: { words: [枠, 表示, 人数] }
+    next: think
+
+  think:
+    type: line
+    text: 予約一覧の画面は、先週、赤い字のお知らせを入れた画面だ。人数を出すだけなら、小さな変更かもしれない。でも、全体のテストは、今日始まったばかりだ。一人では決められない。
+    source: authored
+    hints:
+      ja: 人数を見せるのは、たぶん小さい変更です。でも、テストが今日始まりました。自分だけで決めないほうがいいです。
+      note: 「変更」＝変えること。「〜たばかり」＝〜してから、まだ時間がたっていない。
+      en: The booking list is the screen where we put the red-text notice last week. Just showing a number might be a small change. But full testing has only just started today. I can't decide this on my own.
+    teach: { words: [変更] }
+    next: c_reply
+
+  # Both fine (not tracked).
+  c_reply:
+    type: choice
+    text: チームと相談してから、返事をしよう。
+    source: authored
+    hints:
+      ja: すぐに「できます」とは言いません。確認してから、返事をすると言いましょう。どちらを選んでもいいです。
+      note: 「折り返し」＝あとで、こちらから電話をかけ直すこと。
+      en: I'll talk it over with the team before I answer.
+    options:
+      - { text: 承知しました。チームで確認して、今日中にお返事いたします。, en: "Understood. I'll check with the team and get back to you today.", next: matsuda_when }
+      - { text: ご相談ありがとうございます。テストの予定を確認して、折り返しお電話いたします。, en: "Thank you for asking. I'll check our testing schedule and call you back.", next: matsuda_when }
+
+  matsuda_when:
+    type: line
+    speaker: matsuda
+    text: ありがとうございます。森は、今日は四時から外出いたしますので、それまでにお返事いただけると助かります。
+    source: authored
+    hints:
+      ja: 森課長は、四時に会社を出ます。四時までに、返事がほしいです。
+      note: 「外出」＝仕事で、会社の外に出かけること。「助かる」＝手伝ってもらって、楽になる。
+      en: Thank you. Mori is going out from four today, so it would help if we could have your answer before then.
+    teach: { words: [外出, 助かる] }
+    next: time_q
+
+  # Target: repeating the deadline back (四時までに＋ご連絡／お電話／お返事 します／いたします; 四時までですね).
+  # Branch b1: a promise for an earlier time (二時, 二時半, 三時, 三時半) is just as fine → matsuda_early.
+  # Rejected: 五時, 四時半 (after he goes out), 四時から, bare はい.
+  time_q:
+    type: input
+    text: 森課長は、四時から外出する。いつまでに返事をするか、松田さんに確かめよう。
+    source: authored
+    hints:
+      ja: 「四時までに、ご連絡します」と言いましょう。時間をもう一度言うと、まちがいがありません。
+      note: 「〜までに」＝その時より前に。「ご連絡します」＝「連絡します」の謙譲語。
+      en: Mori-san goes out at four. I'll confirm with Matsuda-san by when I'll reply.
+    accept:
+      - prefix: ['', 承知しました。, 承知いたしました。, かしこまりました。, わかりました。, はい、]
+        core: [四時までにご連絡します, 四時までにご連絡いたします, 四時までに連絡します, 四時までに連絡いたします, 四時までにお電話します, 四時までにお電話いたします, 四時までに電話します, 四時までにお返事します, 四時までにお返事いたします, 四時までに返事します, 四時までに折り返しお電話いたします, 四時までに折り返しお電話します, 四時までにご連絡させていただきます, 四時までにお返事させていただきます, 四時までにご返事いたします, 四時までですね, 四時までですね。承知しました, 四時までに必ずご連絡します, 四時までに必ずご連絡いたします, では、四時までにご連絡します]
+    next: matsuda_bye
+    branches:
+      - accept:
+          - prefix: ['', 承知しました。, かしこまりました。, わかりました。, はい、]
+            core: [二時までにご連絡します, 二時までにご連絡いたします, 二時半までにご連絡します, 二時半までにご連絡いたします, 三時までにご連絡します, 三時までにご連絡いたします, 三時までにお電話します, 三時までにお電話いたします, 三時までにお返事いたします, 三時半までにご連絡します, 三時半までにご連絡いたします, 三時ごろまでにご連絡します, 三時ごろまでにご連絡いたします]
+        next: matsuda_early
+
+  matsuda_early:
+    type: line
+    speaker: matsuda
+    text: そんなに早く、ありがとうございます。森も喜ぶと思います。
+    source: authored
+    hints:
+      ja: 早く返事をもらえるので、松田さんはうれしいです。
+      note: 「喜ぶ」＝うれしいと思う。
+      en: That soon? Thank you. I'm sure Mori will be pleased.
+    teach: { words: [喜ぶ] }
+    next: matsuda_bye
+
+  matsuda_bye:
+    type: line
+    speaker: matsuda
+    text: では、どうぞよろしくお願いいたします。お忙しいところ、失礼いたしました。
+    source: authored
+    hints:
+      ja: 松田さんが、電話を終わります。「よろしくお願いします」「さようなら」の、ていねいな言い方です。
+      note: 「お忙しいところ」＝忙しい時に（相手の時間をもらったお礼）。「失礼いたしました」＝電話を切る時のあいさつ。
+      en: Well then, thank you very much. Sorry to have bothered you when you're busy.
+    next: hangup
+
+  hangup:
+    type: line
+    text: 松田さんが電話を切ったのを確かめてから、受話器を置いた。それから、高橋さんと藤井さんに、今の話を伝えた。
+    source: authored
+    hints:
+      ja: 電話をかけた人が先に切るのを待ちました。そのあと、二人に電話のことを話しました。
+      note: 「確かめる」＝本当にそうか、見たり聞いたりしてわかるようにする。仕事の電話は、かけた人が先に切ることが多いです。
+      en: I wait until Matsuda-san has hung up before putting the receiver down. Then I tell Takahashi-san and Fujii-san what she said.
+    teach: { words: [確かめる] }
+    next: takahashi
+
+  takahashi:
+    type: line
+    speaker: takahashi
+    text: 人数を出すだけやったら、半日もかからんと思いますわ。けど、予約一覧の画面を変えたら、赤い字のお知らせのほうも、テストし直しですね。
+    source: authored
+    hints:
+      ja: 人数を見せるのは、半日もかかりません。でも、画面を変えると、赤い字のお知らせも、もう一度テストしなければなりません。
+      note: 関西の言い方：「〜やったら」＝〜だったら、「かからん」＝かからない、「けど」＝けれど。「半日」＝一日の半分。「し直す」＝もう一度する。
+      en: Just showing the numbers, I reckon that's less than half a day. But if we change the booking list screen, we'll have to retest the red-text notice as well.
+    teach: { words: [半日] }
+    next: fujii
+
+  fujii:
+    type: line
+    speaker: fujii
+    text: 予約一覧の画面は、今朝、テストが全部通ったところなんです……。もう一度でも、試しますけど。
+    source: authored
+    hints:
+      ja: 藤井さんは、今朝、その画面のテストを全部終えました。でも、もう一回テストしてもいい、と言っています。
+      note: 「〜たところ」＝ちょうど〜した時。「通る」＝ここでは、テストが成功する。
+      en: All the tests on the booking list screen passed just this morning... I'll test it again if we need to, though.
+    teach: { words: [通る] }
+    next: takahashi2
+
+  takahashi2:
+    type: line
+    speaker: takahashi
+    text: デモの三日前に画面をいじると、ほかの所が動かんようになる可能性もありますわ。デモでは、ちゃんと動くもんを見せるのが、いちばん大事です。
+    source: authored
+    hints:
+      ja: デモの少し前に画面を変えると、ほかの所が動かなくなるかもしれません。デモでは、ちゃんと動くものを見せることが、大切です。
+      note: 「可能性もある」＝そうなるかもしれない。「いじる」＝少し変える、さわる。「動かんようになる」＝動かなくなる（関西の言い方）。「もん」＝もの。
+      en: Fiddling with a screen three days before the demo, there's a chance something else stops working. At the demo, showing something that works properly is what matters most.
+    teach: { words: [いじる], grammar: [g-kanousei] }
+    next: c_decide
+
+  # Both fine (not tracked): the same decision in two wordings.
+  c_decide:
+    type: choice
+    text: 確かに、木曜日まで、もう時間がない。
+    source: authored
+    hints:
+      ja: どうするか、高橋さんに言いましょう。どちらを選んでもいいです。
+      note: 「確かに」＝本当に、そのとおりだ。
+      en: True enough, there's no time left before Thursday.
+    options:
+      - { text: デモでは今の画面をお見せして、人数の表示は、デモのあとで相談させてもらいましょう。, en: "Let's show the current screen at the demo and ask to discuss the numbers display after the demo.", next: bucho }
+      - { text: 井上さんのノートの画面と一緒に、デモのあとで相談させてもらうのは、どうでしょう。, en: "How about asking to discuss it after the demo, together with Inoue-san's notebook screen?", next: bucho }
+
+  bucho:
+    type: line
+    speaker: yamamoto
+    text: 聞こえていたよ。それでいい。ただ、断るんじゃなくて、「デモのあとで、ちゃんと相談します」と伝えるんだよ。お客さんの考えは、大事にしないとな。
+    source: authored
+    hints:
+      ja: 部長も、それでいいと言いました。でも、「できません」ではなく、「あとで相談します」と言うのが大切です。
+      note: 「断る」＝相手の頼みを、受けない。「大事にする」＝大切に考える。
+      en: "I could hear you. That's fine. Just don't turn it down: tell her 'we'll discuss it properly after the demo'. We need to take the client's ideas seriously."
+    teach: { words: [断る, 大事] }
+    next: callback
+
+  callback:
+    type: line
+    text: 約束の時間より前に、松田さんに折り返し電話をかけた。テスト中なので、デモでは今の画面を見せて、人数の表示は、デモのあとで相談させてほしい、と伝えた。
+    source: authored
+    hints:
+      ja: 四時の前に、松田さんに電話しました。デモのあとで、人数のことを相談したい、と言いました。
+      note: 「折り返し」＝あとで、こちらから電話をかけ直すこと。「約束」＝前に決めたこと。
+      en: Before the time I promised, I call Matsuda-san back. I explain that since we're in testing, we'd like to show the current screen at the demo and discuss the numbers display afterwards.
+    teach: { words: [折り返し, 約束] }
+    next: matsuda_cb
+
+  matsuda_cb:
+    type: line
+    speaker: matsuda
+    text: 承知いたしました。森にも伝えましたら、「無理に急がなくていい。デモのあとで、ぜひ」と申しておりました。井上の画面と一緒に、ゆっくりご相談させてください。
+    source: authored
+    hints:
+      ja: 森課長も、急がなくていいと言っています。デモのあとで、井上さんの画面と一緒に、相談します。
+      note: 「無理に」＝できないことを、がんばってするようす。「ぜひ」＝どうしても、きっと。
+      en: Understood. When I told Mori, he said, "No need to rush it. After the demo, by all means." We'd like to discuss it at leisure, along with Inoue's screen.
+    teach: { words: [無理] }
+    next: mail
+
+  mail:
+    type: line
+    style: document
+    text: 【件名】予約一覧の画面について　お電話でお伝えしたとおり、現在、全体のテスト中のため、画面の変更は、デモのあとでご相談させていただければと存じます。人数の表示は、受付で入力する画面と一緒に検討いたします。
+    source: authored
+    hints:
+      ja: メールでも、同じことを書きました。今はテストをしているので、画面は、デモのあとで相談します。
+      note: 「〜のため」＝ここでは、理由（メールのかたい言い方）。「存じます」＝「思います」の謙譲語。「検討する」＝よく考える。
+      en: "[Subject] About the booking list screen. As I mentioned on the phone, since we are currently testing the whole system, we would like to discuss any change to the screen after the demo. We will consider the numbers display together with the reception input screen."
+    teach: { words: [現在, 検討], grammar: [g-tame-genin] }
+    next: fujii_end
+
+  fujii_end:
+    type: line
+    speaker: fujii
+    text: 人数の表示、デモのあとで作るなら、そのテストも、私に書かせてください。どの枠に何人いるか、ちゃんと合っているか、試したいです。
+    source: authored
+    hints:
+      ja: 藤井さんは、人数の表示のテストも書きたいです。
+      note: 「書かせてください」＝私に書くことをゆるしてください。「合う」＝正しい、まちがいがない。
+      en: If we build the numbers display after the demo, please let me write the tests for it too. I want to check that the count for each slot is really right.
+    next: c_fujii
+
+  # Both fine (not tracked).
+  c_fujii:
+    type: choice
+    text: 藤井さんは、もうノートに何か書いている。
+    source: authored
+    hints:
+      ja: 藤井さんに返事をしましょう。どちらを選んでもいいです。
+      note: 「頼む」＝お願いする。
+      en: Fujii-san is already jotting something in her notebook.
+    options:
+      - { text: うん、頼むね。まずは、木曜日のデモを成功させよう。, en: "Sure, I'm counting on you. First, let's make Thursday's demo a success.", next: close }
+      - { text: ありがとう。でも今は、今のテストを最後までやろうね。, en: "Thanks. But for now, let's see the current tests through to the end.", next: close }
+
+  close:
+    type: line
+    text: 手帳に「予約一覧に、キャンセル待ちの人数（デモのあと。井上さんの画面と一緒に）」と書いた。デモまで、あと三日だ。
+    source: authored
+    hints:
+      ja: 手帳に、人数のことを書きました。デモまで三日です。
+      note: 「手帳」＝予定などを書く、小さいノート。
+      en: In my planner I write "Waiting-list count on the booking list (after the demo, together with Inoue-san's screen)". Three days to go until the demo.
+    teach: { words: [手帳] }
+    next: done
+
+  done:
+    type: end

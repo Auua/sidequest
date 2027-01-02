@@ -1,0 +1,3 @@
+# Week 27 news — Claude review (2026-12-27)
+
+Read all seven in full (days 183–189). Natural news style; facts agree with canon: 1 June is the day after day 183; クールビズ 九月まで and 二十八度; 南高梅 from 和歌山 (canon 181); the dental week's 半年に一度 matches the September check-up (canon 102); the bookshop is unnamed (opens 十時 Sat 5 June, two floors, a children's corner); the 梅仕事教室's method matches 佐藤さん's (ヘタ with 竹串, ume and 氷砂糖 in layers, about ten days); 月見町 about an hour by train (canon 111); 梅雨入り Sat 29 May, so 一週間あまり on Sun 6 June is right. Pins checked (六月一日 ついたち, 除湿, 間 あいだ, 見込み). No changes. Set `review: ai-checked`.

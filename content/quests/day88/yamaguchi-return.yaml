@@ -1,0 +1,375 @@
+# Day 88, 夕方 at home (Thursday 25 February 2027; all profiles; C). Story ruling 5: 山口さん (downstairs) comes up with
+#   thanks for the windy day (day 80): strawberries she bought too many of (つい買いすぎてしまって). Accepting her
+#   present simply is right; asking what it cost is the slip. Then the tea she promised on day 80: she asks the player down
+#   to her flat right away, and they eat the strawberries; つい〜てしまう habits (her plant pots; the player's own); a
+#   callback to the marathon per `marathon_next_year`; work (the handover, the farewell party).
+# Canon before today: 山口さん lives on the floor below, female, polite and warm (days 3, 14, 20, 42, 49); day 80 (her
+#   washing and a plant pot blown into the bicycle park; the player helped; she invited her for tea some time, no date);
+#   day 83 (she volunteers at the marathon's 給水所; flag `marathon_next_year` = volunteer | run); day 85 (the player is
+#   幹事 of 田中先輩's 送別会, Fri 5 Mar, まるや); day88-handover (this afternoon).
+# Flow: open (インターホン) → yama_hi → bag → yama_tsui (つい三パックも買ってしまって) → receive (choice; etiquette: asking
+#   the price → receive_again with the two others) → yama_tea (今から、うちで) → go (choice, both fine) → enter_q (typed:
+#   お邪魔します) → room (植木鉢が並んでいる) → yama_plants (つい買ってしまう) → yama_ask (ついやってしまうこと) →
+#   tsui_choice (choice, three habits, all fine) → yama_laugh → br_run / br_vol (`marathon_next_year`: run → yama_run →
+#   run_reply → yama_run2; volunteer → yama_vol; unset → straight on) → yama_work → work (choice, both fine) → yama_kanji
+#   (yamaguchi +1) → close (つい三つも食べてしまった) → done.
+# Grammar:
+#   g-tsui-te-shimau (new; vault "ついVてしまう (vahingossa, tahattomasti)"): yama_tsui (つい三パックも買ってしまって),
+#     yama_plants (つい買ってしまう), yama_ask (ついやってしまうこと), the tsui_choice and run_reply options, close (つい
+#     三つも食べてしまった).
+# Registers: 山口さん polite です／ます, warm (〜ね, ふふ); the player polite.
+# Etiquette point: a thank-you present is meant as thanks; offering to pay for it can sound like turning the thanks
+#   down, so people usually just accept it with thanks (hedged).
+# Reads: `marathon_next_year` (run | volunteer; unset → no marathon talk). Flags set: none. Relationships: yamaguchi +1
+#   on yama_kanji.
+# New canon: 山口さん bought three packs of strawberries at the 駅前の八百屋 (cheap today): one for 佐藤さん, one for the
+#   player, one eaten together at tea. The day-80 tea happened today, at 山口さん's flat (her balcony is full of plant
+#   pots: she can't pass a flower shop without buying one). She knows the player is busy with a handover and the 幹事.
+# validate warnings kept: 六時半, 一パック, 三パック (merged by readings:, read correctly), ずらりと (an adverb JMdict lists
+#   as ずらり; furigana not needed).
+id: day88-yamaguchi-return
+title: 夕方・山口さんのお礼
+review: ai-checked
+start: open
+readings:
+  六時半: ろくじはん
+  山口: やまぐち
+  この間: このあいだ
+  八百屋: やおや
+  苺: いちご
+  三パック: さんぱっく
+  一パック: ひとぱっく
+  一つ: ひとつ
+  三つ: みっつ
+  植木鉢: うえきばち
+  花屋: はなや
+  給水所: きゅうすいじょ
+  幹事: かんじ
+  送別会: そうべつかい
+  引き継ぎ: ひきつぎ
+  四月: しがつ
+  申し込み: { reading: もうしこみ, base: 申し込み }   # the noun (kuromoji tags the verb stem)
+  紙袋: かみぶくろ
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  鳴る: { id: 1532910, sense: 1 }      # インターホンが鳴った: "to sound, to ring"
+  増える: 1602440                      # 植木鉢が増える: "to increase, to multiply"
+  並ぶ: { id: 1508380, sense: 1 }      # 植木鉢が並んでいる: "to line up, to stand in a line"
+nodes:
+  open:
+    type: line
+    text: 夕方六時半。家に帰って、お茶をいれようとした時、インターホンが鳴った。画面に映っているのは……山口さんだ。
+    source: authored
+    hints:
+      ja: 家に帰りました。お茶を作ろうとした時、ドアのベルが鳴りました。画面を見ると、山口さんでした。
+      note: 「インターホン」＝玄関の外の人と話せる機械。「鳴る」＝音が出る。「映る」＝画面に見える。
+      en: Half past six in the evening. I've just got home and am about to make some tea when the intercom rings. The face on the screen is... Yamaguchi-san.
+    teach: { words: [インターホン, 鳴る] }
+    next: yama_hi
+
+  yama_hi:
+    type: line
+    speaker: yamaguchi
+    text: こんばんは。お疲れのところ、ごめんなさいね。この間の風の日は、本当にありがとうございました。
+    source: authored
+    hints:
+      ja: 山口さんは、仕事から帰ったばかりの時に来て、ごめんなさいと言っています。それから、風の日のお礼を言っています。
+      note: 「お疲れのところ」＝疲れている時に（すみません）。「この間」＝少し前のある日。
+      en: Good evening. Sorry to bother you when you're tired. Thank you so much for the other day, the windy day.
+    teach: { words: [この間] }
+    next: bag
+
+  bag:
+    type: line
+    text: 山口さんは、小さな紙袋を持っている。中には、赤い苺のパックが一つ入っていた。
+    source: authored
+    hints:
+      ja: 山口さんは、紙のふくろを持っています。中に、苺が入っています。
+      note: 「紙袋」＝紙でできたふくろ。「苺」＝赤くて甘い、春のくだもの。「パック」＝食べ物を入れて売る、プラスチックの入れ物。
+      en: Yamaguchi-san is holding a small paper bag. Inside is a pack of red strawberries.
+    teach: { words: [紙袋, 苺, パック] }
+    next: yama_tsui
+
+  yama_tsui:
+    type: line
+    speaker: yamaguchi
+    text: 駅前の八百屋さんで、苺が安かったんです。一パックだけのつもりだったのに、つい三パックも買ってしまって……。一つは佐藤さんにお持ちしたので、よかったら、これ、もらってください。
+    source: authored
+    hints:
+      ja: 苺が安かったので、山口さんは三つも買いました。一つだけ買うと思っていました。一つは佐藤さんにあげました。
+      note: 「つい〜てしまう」＝そのつもりはなかったのに、気がついたらしていた。「〜つもりだった」＝そうしようと思っていた。「八百屋」＝野菜やくだものを売る店。
+      en: The greengrocer by the station had strawberries cheap. I only meant to buy one pack, but I ended up buying three... I've taken one to Sato-san, so if you'd like, please have this one.
+    teach: { words: [八百屋, つもり], grammar: [g-tsui-te-shimau] }
+    next: receive
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  receive:
+    type: choice
+    text: 山口さんに、何と言おう？
+    source: authored
+    hints:
+      ja: お礼のプレゼントです。うれしい気持ちを言って、受け取りましょう。
+      note: 「遠慮なく」＝気をつかわないで。「いただきます」＝「もらいます」のていねいな言い方。
+      en: What should I say to Yamaguchi-san?
+    options:
+      - text: ありがとうございます。じゃあ、遠慮なくいただきます。
+        en: Thank you. Then I'll gladly accept.
+        next: yama_tea
+      - text: わあ、いいんですか？ 苺、大好きなんです。
+        en: Oh, are you sure? I love strawberries.
+        next: yama_tea
+      - text: ありがとうございます。あの、おいくらでしたか？
+        en: Thank you. Um, how much was it?
+        next: receive_again
+        etiquette:
+          ja: お礼のプレゼントにお金を払おうとすると、相手の「ありがとう」の気持ちを受け取らないように聞こえることがあります。お礼の品は、ありがとうと言って、そのまま受け取るのがふつうです。
+          en: Offering to pay for a thank-you present can sound as if you are turning down the thanks itself. People usually just accept it and say thank you.
+
+  # After the slip: only the two remaining options.
+  receive_again:
+    type: choice
+    speaker: yamaguchi
+    text: いえいえ、お礼なんですから！ どうぞ、受け取ってください。
+    source: authored
+    hints:
+      ja: 山口さんは、お金はいらないと言っています。お礼を言って、受け取りましょう。
+      note: 「お礼」＝ありがとうの気持ちを表すこと、またその物。「受け取る」＝わたされた物をもらう。
+      en: Oh no, it's a thank-you! Please, just take it.
+    teach: { words: [受け取る] }
+    options:
+      - text: すみません。ありがとうございます。じゃあ、遠慮なくいただきます。
+        en: Sorry. Thank you. Then I'll gladly accept.
+        next: yama_tea
+      - text: すみません。わあ、うれしいです。苺、大好きなんです。
+        en: Sorry. Oh, I'm so pleased. I love strawberries.
+        next: yama_tea
+
+  yama_tea:
+    type: line
+    speaker: yamaguchi
+    text: それと、この間のお茶の約束。もしよかったら、今から少し、うちに来ませんか？ 残りの苺で、お茶にしましょう。
+    source: authored
+    hints:
+      ja: 山口さんは、今から自分の部屋でお茶を飲もうと言っています。残った苺をいっしょに食べます。
+      note: 「約束」＝人と、こうしようと決めたこと。「残り」＝使ったあとに、まだあるもの。「お茶にする」＝お茶を飲んで休む。
+      en: And the tea I promised the other day. If you like, why not come down to mine for a bit now? Let's have the rest of the strawberries with some tea.
+    teach: { words: [約束, 残り] }
+    next: go
+
+  go:
+    type: choice
+    text: 山口さんに返事をしよう。
+    source: authored
+    hints:
+      ja: 山口さんの部屋に行きます。どちらでも大丈夫です。
+      note: 「ぜひ」＝とても〜したい。「少しだけ」＝長くない時間。
+      en: I'll answer Yamaguchi-san.
+    options:
+      - text: ぜひ！ すぐ行きます。
+        en: I'd love to! I'll come right away.
+        next: enter_q
+      - text: いいんですか？ じゃあ、少しだけ。
+        en: Are you sure? Then just for a little while.
+        next: enter_q
+
+  # At 山口さん's door. The target: お邪魔します (失礼します is natural too and goes the same way). A bare こんばんは or
+  # はい doesn't do the visitor's greeting and is in no list.
+  enter_q:
+    type: input
+    speaker: yamaguchi
+    text: どうぞ、上がってください。散らかってますけど。
+    source: authored
+    hints:
+      ja: 人の家に入る時のあいさつをしましょう。「お邪魔します」と言います。
+      note: 「上がる」＝くつをぬいで、家の中に入る。「散らかる」＝物があちこちにあって、きれいでない。人の家に入る時は「お邪魔します」。
+      en: Come on in. Excuse the mess.
+    accept:
+      - prefix: ['', はい、, ありがとうございます。, じゃあ、]
+        core: [お邪魔します, 失礼します]
+      - お邪魔します。ありがとうございます
+      - 失礼します。ありがとうございます
+    next: room
+
+  room:
+    type: line
+    text: 山口さんの部屋は、私の部屋のちょうど下だ。ベランダには、植木鉢がずらりと並んでいる。風で落ちた、あの小さな鉢もある。
+    source: authored
+    hints:
+      ja: 山口さんの部屋は、わたしの部屋の下の階です。ベランダに、花の鉢がたくさんあります。
+      note: 「植木鉢」＝花や木を植える入れ物。「ずらりと」＝たくさん、一列に。「並ぶ」＝となりどうしに置かれている。
+      en: Yamaguchi-san's flat is right below mine. Her balcony is lined with plant pots. The little one the wind knocked down is there too.
+    teach: { words: [植木鉢, 並ぶ] }
+    next: yama_plants
+
+  yama_plants:
+    type: line
+    speaker: yamaguchi
+    text: 植木鉢、増えちゃって。花屋さんの前を通ると、つい買ってしまうんです。置く場所なんて、もうないのに。
+    source: authored
+    hints:
+      ja: 山口さんは、花屋の前を歩くと、いつも鉢を買ってしまいます。もう置くところがありません。
+      note: 「増える」＝数が多くなる。「つい買ってしまう」＝買わないつもりでも、いつも買ってしまう（習慣）。「〜なんて」＝〜は（あきれた気持ち）。
+      en: The pots keep multiplying. Whenever I walk past the flower shop, I end up buying one. Even though I've got nowhere left to put them.
+    teach: { words: [増える, 花屋], grammar: [g-tsui-te-shimau] }
+    next: yama_ask
+
+  yama_ask:
+    type: line
+    speaker: yamaguchi
+    text: 苺、どうぞ。……{player}さんにも、ついやってしまうこと、ありますか？
+    source: authored
+    hints:
+      ja: 山口さんは、{player}さんにも、ついしてしまうことがあるか聞いています。
+      note: 「ついやってしまう」＝しないつもりでも、気がついたらしている。「どうぞ」＝食べてください。
+      en: Have some strawberries. ...Is there anything you can't help doing too?
+    teach: { grammar: [g-tsui-te-shimau] }
+    next: tsui_choice
+
+  tsui_choice:
+    type: choice
+    text: 甘い苺を食べながら、考えた。
+    source: authored
+    hints:
+      ja: 自分が、ついしてしまうことを話しましょう。どれでも大丈夫です。
+      note: 「つい〜てしまいます」＝そのつもりはないのに、いつもしてしまう。「夜ふかし」＝夜おそくまで起きていること。
+      en: I think about it while eating a sweet strawberry.
+    options:
+      - text: 疲れていると、ついコンビニでお菓子を買ってしまいます。
+        en: When I'm tired, I can't help buying snacks at the konbini.
+        next: yama_laugh
+      - text: 寝る前に、ついスマホを見て、夜ふかししてしまいます。
+        en: Before bed I end up looking at my phone and staying up late.
+        next: yama_laugh
+      - text: 休みの日は、つい昼まで寝てしまいます。
+        en: On my days off, I end up sleeping until noon.
+        next: yama_laugh
+
+  yama_laugh:
+    type: line
+    speaker: yamaguchi
+    text: ふふ、わかります。みんな、同じですね。
+    source: authored
+    hints:
+      ja: 山口さんは笑って、だれでもそうだと言っています。
+      note: 「わかります」＝ここでは、その気持ちがよくわかる。「同じ」＝ちがわない。
+      en: Heh, I know exactly what you mean. We're all the same.
+    next: br_run
+
+  br_run:
+    type: branch
+    if: { flag: marathon_next_year, equals: run }
+    then: yama_run
+    else: br_vol
+
+  br_vol:
+    type: branch
+    if: { flag: marathon_next_year, equals: volunteer }
+    then: yama_vol
+    else: yama_work
+
+  yama_run:
+    type: line
+    speaker: yamaguchi
+    text: そういえば、来年のマラソン、走るんですよね？ もう練習、始めました？
+    source: authored
+    hints:
+      ja: 山口さんは、来年のマラソンのために、もう走り始めたか聞いています。
+      note: 「そういえば」＝話をしていて、思い出した時に言う。「練習」＝上手になるために、何回もすること。
+      en: Come to think of it, you're running the marathon next year, aren't you? Have you started training yet?
+    teach: { words: [練習] }
+    next: run_reply
+
+  run_reply:
+    type: choice
+    text: 山口さんに答えよう。
+    source: authored
+    hints:
+      ja: 練習のことを話しましょう。どちらでも大丈夫です。
+      note: 「寝坊する」＝起きる時間より、おそく起きる。「週末」＝土曜日と日曜日。
+      en: I'll answer Yamaguchi-san.
+    options:
+      - text: まだなんです。毎朝走ろうと思うんですけど、つい寝坊してしまって……。
+        en: Not yet. I mean to run every morning, but I keep oversleeping...
+        next: yama_run2
+      - text: 週末に、少しだけ公園を走っています。
+        en: I run a little in the park at weekends.
+        next: yama_run2
+
+  yama_run2:
+    type: line
+    speaker: yamaguchi
+    text: まだ一年ありますからね。給水所で、お水を持って待ってますよ。
+    source: authored
+    hints:
+      ja: マラソンまで、まだ一年あります。山口さんは、水をわたす所で待っているそうです。
+      note: 「給水所」＝マラソンで、走る人に水をわたす所。「待ってます」＝待っています。
+      en: You've still got a year, after all. I'll be waiting at the water station with a cup for you.
+    teach: { words: [給水所] }
+    next: yama_work
+
+  yama_vol:
+    type: line
+    speaker: yamaguchi
+    text: 来年のボランティア、申し込みは秋だそうですよ。また一緒に、給水所でお水を配りましょうね。
+    source: authored
+    hints:
+      ja: 来年のボランティアは、秋に申し込みます。いっしょに、走る人に水をわたしましょう。
+      note: 「申し込み」＝参加したいと伝えること。「〜そうです」＝人から聞いた話。「配る」＝一人ずつにわたす。
+      en: For next year's volunteering, I hear you sign up in the autumn. Let's hand out water together at the water station again.
+    teach: { words: [申し込み, 配る, 給水所] }
+    next: yama_work
+
+  yama_work:
+    type: line
+    speaker: yamaguchi
+    text: 最近、お仕事はどうですか？ 帰りが遅い日が多いみたいだから、ちょっと心配で。
+    source: authored
+    hints:
+      ja: 山口さんは、{player}さんの仕事について聞いています。帰るのが遅いので、心配しています。
+      note: 「最近」＝少し前から今まで。「〜みたいだ」＝〜のように見える。「帰り」＝帰ること、帰る時間。
+      en: How's work these days? You seem to be home late a lot, so I've been a bit worried.
+    teach: { words: [最近] }
+    next: work
+
+  work:
+    type: choice
+    text: 山口さんに、仕事のことを話そう。
+    source: authored
+    hints:
+      ja: 今、仕事でしていることを話しましょう。どちらでも大丈夫です。
+      note: 「異動する」＝会社の中で、ほかの場所や仕事にかわる。「幹事」＝会を準備する係の人。
+      en: I'll tell Yamaguchi-san about work.
+    options:
+      - text: 先輩が四月に異動するので、今、引き継ぎで忙しいんです。
+        en: My senior is transferring in April, so I'm busy with the handover right now.
+        next: yama_kanji
+      - text: 先輩の送別会の幹事になって、お店を予約したりしているんです。
+        en: I've become the organiser of my senior's farewell party, so I'm booking the restaurant and so on.
+        next: yama_kanji
+
+  yama_kanji:
+    type: line
+    speaker: yamaguchi
+    text: まあ、大変。でも、{player}さんなら、きっと大丈夫。疲れた時は、また苺でも食べに来てくださいね。
+    source: authored
+    hints:
+      ja: 山口さんは、大変だけど、{player}さんならできると言っています。疲れたら、また来てくださいと言っています。
+      note: 「〜なら」＝その人のことなら。「きっと」＝たぶん、ではなく、強くそう思う。「〜でも」＝たとえば〜など。
+      en: Oh my, that sounds hard. But you'll be fine, I'm sure. When you're tired, come down and have some strawberries again.
+    teach: { words: [きっと] }
+    effects: { relationships: { yamaguchi: 1 } }
+    next: close
+
+  close:
+    type: line
+    text: 部屋に戻って、もらった苺を冷蔵庫に入れた。……一つだけのつもりが、つい三つも食べてしまった。
+    source: authored
+    hints:
+      ja: 自分の部屋で、苺を冷蔵庫に入れました。一つだけ食べようと思ったのに、三つ食べました。
+      note: 「〜のつもりが」＝そうするつもりだったのに。「つい〜てしまった」＝そのつもりはなかったのに、してしまった。
+      en: Back in my flat, I put the strawberries in the fridge. ...I meant to have just one, but before I knew it I'd eaten three.
+    teach: { grammar: [g-tsui-te-shimau] }
+    next: done
+
+  done:
+    type: end

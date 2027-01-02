@@ -1,0 +1,428 @@
+# Day 181, 昼 at 市のプラネタリウム (Saturday 29 May 2027; station slot `away: planetarium`; profiles: [f-f, m-f, m-m];
+#   story ruling 7; C T). f-m has day181-planetarium-haruto (the same programme). News 181: 関東甲信 is in the rainy
+#   season from today; rain all weekend. 美和さん messages in the morning (rain all day — the planetarium?); they meet at
+#   一時 at グリーンハイツの入り口 and walk there. She came here as a child with her late father, who loved stars (new
+#   canon); the building is just as it was. The programme 「夏の星座と七夕」 (as in the f-m quest); the player buys two
+#   adult tickets (typed; one ticket → b_one). Planning to photograph the stars during the show is the slip (美和: no
+#   photos, and a screen's light shows in the dark). The 解説の人: the town's lights go out; the 夏の大三角; 七夕 in the
+#   梅雨. 美和 learnt the 夏の大三角 from her father on the balcony; as a child she wrote 「晴れますように」 on a 短冊.
+#   Outside the rain has eased a little. She'll tell her mother tomorrow that she went back to the place her father took
+#   her. 美和 says nothing about her cooking lessons (day177-miwa-line, agent C, is not merged into this branch).
+# Canon before today: day 91 (美和 moved to a flat about five minutes from グリーンハイツ), day 150 (she works from home four
+#   days a week), day 167/173/175 (her late father; her Sunday lessons at 佐藤さん's — not mentioned here), day 171–172
+#   (the player's navy umbrella).
+# Flow: open → m_msg (LINE; 見えます: g-mieru-kikoeru repeat) → c_reply (choice, both fine) → m_time (LINE) → walk →
+#   m_child → c_father (choice, both fine) → m_father → poster (document) → type_ticket (typed; one ticket → b_one) →
+#   paid → dome → c_phone (choice; etiquette: photographing during the show → m_photo → c_phone_again) → dark (見える:
+#   repeat) → k_town → k_triangle → m_balcony → k_tanabata → m_tanzaku → c_wish (choice, both fine) → morning → exit
+#   (たら…た: g-tara-ta repeat) → m_thanks → close → done.
+# Grammar: no target of its own (ruling 9; not every profile plays it). Repeats g-mieru-kikoeru (m_msg, dark, k_triangle)
+#   and g-tara-ta (exit: 外に出てみたら、雨は少し小降りになっていた).
+# Speech: 美和さん polite (です／ます; to the player as a neighbour's friend); the player polite to her; the 係の人 polite
+#   service speech; the 解説の人 polite. The player's options have no casual first person (no male variants needed).
+# Etiquette point (hedged): photos are usually not allowed during a planetarium show, and a phone screen's light stands out
+#   in the dark dome.
+# validate warnings kept: 十時半, 一時半, 四時半, 四十五分, 五百円, 二百円, 七月七日 (merged times, prices, a date); 夏の大三角,
+#   織姫 (authored glosses); 会える, 座れる (potential forms; not taught).
+# New canon (docs/canon.md "Day 181 planetarium"). Reads: none. Flags set: none.
+id: day181-planetarium
+title: 昼・美和さんとプラネタリウム
+review: ai-checked
+profiles: [f-f, m-f, m-m]
+start: open
+readings:
+  一時: いちじ
+  十時半: じゅうじはん
+  一時半: いちじはん
+  三時: さんじ
+  四時半: よじはん
+  四十五分: よんじゅうごふん
+  五百円: ごひゃくえん
+  二百円: にひゃくえん
+  千円: せんえん
+  二枚: にまい
+  一枚: いちまい
+  二人: ふたり
+  一人: ひとり
+  一度: いちど
+  七月七日: しちがつなのか
+  七夕: たなばた
+  天の川: あまのがわ
+  夏の大三角: なつのだいさんかく
+  織姫: おりひめ
+  彦星: ひこぼし
+  関東甲信: かんとうこうしん
+  梅雨入り: つゆいり
+  中学生: ちゅうがくせい
+  小降り: こぶり
+  美和: みわ
+  一日中: いちにちじゅう
+  傘立て: かさたて
+senses:
+  夏の大三角: { gloss: "the Summer Triangle (Vega, Altair and Deneb)" }
+  織姫: { gloss: "Orihime, the weaver princess of the Tanabata story (the star Vega)" }
+  遠慮: { id: 1178450, sense: 2 }      # ご遠慮ください: "refraining"
+  付き合う: { id: 1597790, sense: 3 }  # 付き合ってくださって: "to accompany someone"
+nodes:
+  open:
+    type: line
+    text: 土曜日。朝のニュースによると、関東甲信が、今日、梅雨入りしたそうだ。窓の外は、朝からずっと雨。スマホが鳴った。美和さんからだ。
+    source: authored
+    hints:
+      ja: 今日から、梅雨が始まりました。朝から雨です。美和さんから、メッセージが来ました。
+      note: 「〜によると」＝〜で聞いた話では。「梅雨入りする」＝梅雨が始まる。「〜そうだ」＝聞いた話を伝える言い方。
+      en: Saturday. According to the morning news, the rainy season began in Kanto-Koshin today. It's been raining outside the window since morning. My phone buzzes. It's from Miwa-san.
+    next: m_msg
+
+  m_msg:
+    type: line
+    style: document
+    speaker: sato-musume
+    text: おはようございます。今日は、一日中雨みたいですね。もしよかったら、午後、市のプラネタリウムに行きませんか？ 雨の日でも、星が見えますよ。
+    source: authored
+    hints:
+      ja: 美和さんが、午後、一緒にプラネタリウムに行かないか、と聞いています。雨でも、星が見られます。
+      note: 「プラネタリウム」＝部屋の丸い天井に、星の空を映して見せる所。「見えます」＝目に入ります（見えるものには「が」）。
+      en: Good morning. Looks like it'll rain all day today. If you like, shall we go to the city planetarium this afternoon? You can see the stars even on a rainy day.
+    teach: { words: [プラネタリウム], grammar: [g-mieru-kikoeru] }
+    next: c_reply
+
+  # Both fine (not tracked).
+  c_reply:
+    type: choice
+    text: 今日は、特に予定もない。
+    source: authored
+    hints:
+      ja: 美和さんに、返事をしましょう。どちらを選んでもいいです。
+      note: 「特に」＝とりわけ。「予定」＝する、と決めていること。
+      en: I've got nothing much planned today.
+    options:
+      - text: いいですね！ ぜひ行きたいです。
+        en: Sounds great! I'd love to go.
+        next: m_time
+      - text: 行きたいです。何時ごろがいいですか？
+        en: I'd like to. What time would suit you?
+        next: m_time
+
+  m_time:
+    type: line
+    style: document
+    speaker: sato-musume
+    text: よかった！ じゃあ、一時半の回にしましょう。一時に、グリーンハイツの入り口で待っていますね。
+    source: authored
+    hints:
+      ja: 一時半からのプログラムを見ます。一時に、グリーンハイツの入り口で会います。
+      note: 「回」＝ここでは、何時からの上映か。「入り口」＝建物に入る所。
+      en: Great! Then let's go to the half-one show. I'll wait for you at the entrance to Green Heights at one.
+    next: walk
+
+  walk:
+    type: line
+    text: 一時。傘を並べて、雨の中を十五分ほど歩く。白い丸い屋根の建物が、雨の向こうに見えてきた。
+    source: authored
+    hints:
+      ja: 二人で傘をさして、十五分ぐらい歩きました。丸い屋根の建物が見えました。
+      note: 「並べる」＝横に、いくつか置く。「屋根」＝建物のいちばん上の部分。「〜ほど」＝だいたい〜ぐらい。
+      en: One o'clock. We walk side by side under our umbrellas for about fifteen minutes in the rain. A building with a round white roof comes into view beyond the rain.
+    next: m_child
+
+  m_child:
+    type: line
+    speaker: sato-musume
+    text: なつかしい……。ここ、子どものころ、父によく連れてきてもらったんです。建物は、あのころのままですね。
+    source: authored
+    hints:
+      ja: 美和さんは子どものころ、お父さんと、よくここに来ました。建物は、昔と同じです。
+      note: 「なつかしい」＝昔のことを思い出して、いい気持ちになる。「連れてくる」＝自分と一緒に、ここへ来る。「〜のまま」＝変わらないで、そのとおり。
+      en: This takes me back... My father often brought me here when I was a child. The building's just the same as it was back then.
+    teach: { words: [なつかしい] }
+    next: c_father
+
+  # Both fine (not tracked).
+  c_father:
+    type: choice
+    text: 美和さんは、入り口の前で、少しの間、屋根を見上げていた。
+    source: authored
+    hints:
+      ja: 美和さんのお父さんのことを、聞いてみましょう。どちらを選んでもいいです。
+      note: 「見上げる」＝下から上を見る。「少しの間」＝短い時間。
+      en: Miwa-san stands in front of the entrance for a moment, looking up at the roof.
+    options:
+      - text: お父さん、星がお好きだったんですか。
+        en: Did your father love the stars?
+        next: m_father
+      - text: お父さんとの思い出の場所なんですね。
+        en: So it's a place full of memories of your father.
+        next: m_father
+
+  m_father:
+    type: line
+    speaker: sato-musume
+    text: ええ。星を見るのが、何より好きな人で。夏になると、ベランダに小さな望遠鏡を出して、一人で、ずっと空を見ていました。
+    source: authored
+    hints:
+      ja: 美和さんのお父さんは、星を見るのが、とても好きでした。夏は、ベランダで、星を見る道具を使って、空を見ていました。
+      note: 「何より」＝ほかの何よりも、いちばん。「望遠鏡」＝遠くの物を、大きく見るための道具。
+      en: Yes. Looking at the stars was what he loved most. Every summer he'd set up a little telescope on the balcony and gaze at the sky by himself for hours.
+    teach: { words: [何より, 望遠鏡] }
+    next: poster
+
+  poster:
+    type: line
+    style: document
+    text: 今月のプログラム　「夏の星座と七夕」　約四十五分　十時半／一時半／三時／四時半　大人　五百円　子ども（中学生まで）　二百円
+    source: authored
+    hints:
+      ja: ポスターです。「夏の星座と七夕」というプログラムで、一日に四回あります。大人は五百円です。
+      note: 「星座」＝星をつないで、形にしたもの。「七夕」＝七月七日の、星のお祭り。「約」＝だいたい。
+      en: "This month's programme: Summer Constellations and Tanabata. About 45 minutes. 10:30 / 1:30 / 3:00 / 4:30. Adults ¥500, children (up to junior high) ¥200."
+    teach: { words: [星座, 七夕] }
+    next: type_ticket
+
+  # Typed: two adult tickets for the 一時半 show → paid. A single ticket → b_one (美和さん's), then paid.
+  #   A bare お願いします／はい is in neither list (it doesn't say how many).
+  type_ticket:
+    type: input
+    speaker: 係の人
+    text: いらっしゃいませ。次は、一時半の回です。何枚になさいますか。
+    source: authored
+    hints:
+      ja: 美和さんと二人なので、大人のチケットを二枚買います。例：「大人二枚、お願いします」
+      note: 「回」＝ここでは、何時からの上映か。「何枚になさいますか」＝何枚にしますか（店の人のていねいな言い方）。
+      en: Welcome. The next show is the one-thirty. How many tickets would you like?
+    accept:
+      - 大人二枚、お願いします
+      - prefix: ['', 一時半の回を、, 一時半を、, 一時半の、, 次の回を、, じゃあ、]
+        core: [大人二枚、お願いします, 大人二枚お願いします, 大人二枚ください, 大人を二枚ください, 大人を二枚お願いします, 大人二枚で,
+          大人二枚でお願いします, 大人二枚, 大人二人です, 大人二人, 大人二人で, 大人二人でお願いします, 大人二人分お願いします,
+          大人二人分ください, 二枚お願いします, 二枚ください, 二枚で, 二枚でお願いします, 二枚, 二枚です, 二人です, 二人で,
+          二人でお願いします, 二人分お願いします, 二人分ください, 大人の二枚をお願いします, 大人のチケットを二枚ください,
+          大人のチケットを二枚お願いします, チケットを二枚ください, チケットを二枚お願いします, チケット二枚お願いします,
+          チケット二枚ください, 二枚にします, 大人二枚にします, 二枚をお願いします, 大人の二枚, 大人二枚、一時半の回で,
+          大人二枚、一時半ので]
+    next: paid
+    branches:
+      - accept:
+          - prefix: ['', 一時半の回を、, 一時半を、, じゃあ、]
+            core: [大人一枚、お願いします, 大人一枚お願いします, 大人一枚ください, 大人を一枚ください, 大人一枚, 大人一枚で, 一枚お願いします,
+              一枚ください, 一枚, 一枚で, 一枚です, 一人です, 大人一人です, 大人一人, 一人でお願いします]
+        next: b_one
+
+  b_one:
+    type: line
+    speaker: sato-musume
+    text: あ、私の分も、一緒にお願いします。……すみません、大人二枚で。
+    source: authored
+    hints:
+      ja: 美和さんの分のチケットもいります。美和さんが、二枚に直しました。
+      note: 「私の分」＝私のためのもの。「一緒に」＝同じ時に、まとめて。
+      en: Oh, mine too, please, together. ...Sorry, two adults.
+    next: paid
+
+  paid:
+    type: line
+    speaker: 係の人
+    text: 大人二枚で、千円でございます。お席は自由です。上映中の撮影は、ご遠慮ください。
+    source: authored
+    hints:
+      ja: 二枚で千円です。好きな席に座れます。中で写真をとってはいけません。
+      note: 「撮影」＝写真やビデオをとること。「ご遠慮ください」＝しないでください（ていねいな言い方）。「上映中」＝見せている間。
+      en: Two adults, that's one thousand yen. Seating is unreserved. Please refrain from taking photos during the show.
+    teach: { words: [撮影, 遠慮] }
+    next: dome
+
+  dome:
+    type: line
+    text: 美和さんが、五百円玉を一枚、そっと渡してくれた。ドームの中で椅子に座って、背もたれを倒すと、草の上に寝ころんで空を見ているみたいだ。
+    source: authored
+    hints:
+      ja: 美和さんが、自分のチケットのお金をくれました。椅子の後ろを下げると、外で寝て空を見ているようです。
+      note: 「渡す」＝手から手へ、あげる。「背もたれ」＝椅子の、背中が当たる所。「倒す」＝立っている物を、横にする。「寝ころぶ」＝体を横にする。
+      en: Miwa-san quietly hands me a five-hundred-yen coin. When we sit down in the dome and tip the seatbacks back, it's like lying on the grass looking up at the sky.
+    teach: { words: [背もたれ, 倒す, 寝ころぶ] }
+    next: c_phone
+
+  # Options 1 and 3 fine; option 2 is the slip (its en is literal) → m_photo → c_phone_again (the other two).
+  c_phone:
+    type: choice
+    text: もうすぐ始まる。かばんの中で、スマホが光っている。
+    source: authored
+    hints:
+      ja: スマホをどうしますか。係の人が、さっき言ったことを思い出しましょう。
+      note: 「マナーモード」＝音が鳴らないようにする、スマホの設定。「しまう」＝入れて、かたづける。
+      en: It's about to start. My phone is glowing in my bag.
+    options:
+      - text: スマホの電源を切って、かばんにしまおう。
+        en: I'll switch my phone off and put it away in my bag.
+        next: dark
+      - text: 始まったら、星の写真を撮って、母に送ろう。
+        en: Once it starts, I'll take a photo of the stars and send it to my mum.
+        next: m_photo
+        etiquette:
+          ja: プラネタリウムの上映中は、写真やビデオをとらないように言われることが多いです。暗いドームの中では、スマホの画面の光も目立って、まわりの人のじゃまになります。
+          en: During a planetarium show you're usually asked not to take photos or video. In the dark dome, even a phone screen's light stands out and bothers the people around you.
+      - text: マナーモードにして、かばんの奥にしまおう。
+        en: I'll put it on silent and tuck it away at the bottom of my bag.
+        next: dark
+
+  m_photo:
+    type: line
+    speaker: sato-musume
+    text: あ……上映中は、撮影はだめみたいですよ。それに、暗い所だと、画面の明かりって、すごく目立つんです。
+    source: authored
+    hints:
+      ja: 中で写真をとってはいけません。暗い所では、スマホの光がよく見えて、まわりの人がこまります。
+      note: 「〜みたいです」＝〜のようです。「目立つ」＝ほかより、よく目に入る。
+      en: Oh... it looks like photos aren't allowed during the show. Besides, in the dark a screen's light really stands out.
+    teach: { words: [目立つ] }
+    next: c_phone_again
+
+  c_phone_again:
+    type: choice
+    text: そうだった。さっき、係の人も言っていた。
+    source: authored
+    hints:
+      ja: 美和さんに謝って、スマホをしまいましょう。
+      note: 「そうだった」＝忘れていたことを、思い出した時の言い方。
+      en: That's right. The attendant said so just now.
+    options:
+      - text: すみません。電源を切って、しまっておきます。
+        en: Sorry. I'll switch it off and put it away.
+        next: dark
+      - text: そうでした。マナーモードにして、かばんの奥にしまいます。
+        en: So she did. I'll put it on silent and tuck it away at the bottom of my bag.
+        next: dark
+
+  dark:
+    type: line
+    text: 照明が消えた。ドームの下のほうに、夜の町の明かりが、ぽつぽつと見える。
+    source: authored
+    hints:
+      ja: 明かりが消えました。ドームの下のほうに、町の家の明かりが、少し見えます。
+      note: 「照明」＝部屋の明かり。「ぽつぽつ」＝少しずつ、あちこちに。「見える」＝目に入る（見えるものには「が」）。
+      en: The lights go out. Low around the dome, the lights of a town at night are dotted here and there.
+    teach: { words: [照明], grammar: [g-mieru-kikoeru] }
+    next: k_town
+
+  k_town:
+    type: line
+    speaker: 解説の人
+    text: 皆さん、こんにちは。では、町の明かりを、全部消してみましょう。……これが、明かりのない場所で見える、本当の星の数です。
+    source: authored
+    hints:
+      ja: 解説の人が、町の明かりを消しました。すると、たくさんの星が出てきました。明かりのない所では、こんなに星があります。
+      note: 「〜てみましょう」＝ためしに〜しましょう。「数」＝いくつあるか。
+      en: Hello, everyone. Now, let's switch off all the town's lights. ...This is how many stars you really see where there are no lights.
+    next: k_triangle
+
+  k_triangle:
+    type: line
+    speaker: 解説の人
+    text: 東の空の、明るい三つの星が見えますか。ベガ、アルタイル、デネブ。この三つを線で結ぶと、「夏の大三角」になります。
+    source: authored
+    hints:
+      ja: 東の空に、明るい星が三つあります。三つの星を線でつなぐと、三角になります。
+      note: 「結ぶ」＝線でつなぐ。「見えますか」＝目に入りますか（見えるものには「が」）。
+      en: Can you see the three bright stars in the eastern sky? Vega, Altair and Deneb. Join the three with lines and you get the Summer Triangle.
+    teach: { words: [結ぶ, 夏の大三角], grammar: [g-mieru-kikoeru] }
+    next: m_balcony
+
+  m_balcony:
+    type: line
+    speaker: sato-musume
+    text: （小声で）……あの三つ、父に、ベランダで教わったんです。指で、こうやって。
+    source: authored
+    hints:
+      ja: 美和さんは、子どものころ、お父さんから、あの三つの星のことを教えてもらいました。
+      note: 「小声」＝小さい声。「教わる」＝人に教えてもらう。「こうやって」＝このようにして。
+      en: (Whispering) ...My father taught me those three, out on the balcony. With his finger, like this.
+    teach: { words: [小声, 教わる] }
+    next: k_tanabata
+
+  k_tanabata:
+    type: line
+    speaker: 解説の人
+    text: ベガは織姫、アルタイルは彦星。二人は天の川をはさんで、七月七日の七夕に、一年に一度だけ会えると言われています。でも、七夕のころは、ちょうど梅雨の真ん中。晴れる年は、あまり多くありません。
+    source: authored
+    hints:
+      ja: ベガとアルタイルは、七夕の話の二人です。一年に一回、七月七日にだけ会えます。でも、そのころは梅雨なので、晴れる年が少ないです。
+      note: 「〜をはさんで」＝〜を真ん中にして、右と左に。「天の川」＝夜空に見える、星がたくさん集まった白い帯。「一度」＝一回。
+      en: Vega is Orihime, and Altair is Hikoboshi. They're said to be able to meet only once a year across the Milky Way, at Tanabata on the seventh of July. But around Tanabata we're right in the middle of the rainy season. Clear years aren't all that common.
+    teach: { words: [織姫, 彦星, 天の川] }
+    next: m_tanzaku
+
+  m_tanzaku:
+    type: line
+    speaker: sato-musume
+    text: （小声で）子どものころ、短冊に「晴れますように」って書いたこと、あります。織姫と彦星が会えるように。
+    source: authored
+    hints:
+      ja: 美和さんは子どものころ、七夕の紙に「晴れますように」と書きました。
+      note: 「短冊」＝七夕に、願いを書いて、竹に飾る細長い紙。「〜ますように」＝そうなってほしい、という願い。
+      en: (Whispering) When I was little, I once wrote "Please let it be clear" on a tanzaku wish strip. So that Orihime and Hikoboshi could meet.
+    teach: { words: [短冊] }
+    next: c_wish
+
+  # Both fine (not tracked).
+  c_wish:
+    type: choice
+    text: 星の光で、美和さんの横顔が、うっすら見える。
+    source: authored
+    hints:
+      ja: 美和さんに、小さい声で返事をしましょう。どちらを選んでもいいです。
+      note: 「横顔」＝横から見た顔。「うっすら」＝少しだけ、ぼんやり。
+      en: In the starlight, Miwa-san's profile is faintly visible.
+    teach: { words: [横顔] }
+    options:
+      - text: （小声で）私も、同じことを書きました。
+        en: (Whispering) I wrote the same thing.
+        next: morning
+      - text: （小声で）今年は、晴れるといいですね。
+        en: (Whispering) I hope it's clear this year.
+        next: morning
+
+  morning:
+    type: line
+    text: やがて東の空が白くなって、星が一つずつ消えていった。照明がつくと、美和さんは、目のはしを指でそっと押さえて、「ああ、よかった」と笑った。
+    source: authored
+    hints:
+      ja: ドームの空が朝のようになって、星が消えました。明かりがつくと、美和さんは、少し泣いていたようですが、笑いました。
+      note: 「やがて」＝しばらくして。「目のはし」＝目の横の所。「押さえる」＝手で、軽くさわって止める。
+      en: Before long the eastern sky turns pale and the stars fade out one by one. When the lights come on, Miwa-san gently presses a fingertip to the corner of her eye and laughs. "Ah, that was lovely."
+    next: exit
+
+  exit:
+    type: line
+    text: 傘立てから傘を取って、外に出てみたら、雨は、来た時より少し小降りになっていた。
+    source: authored
+    hints:
+      ja: 建物の外に出ました。雨は、来た時より、少し弱くなっていました。
+      note: 「小降り」＝雨や雪が、少し弱く降ること。「〜てみたら、〜ていた」＝何かをした時に、思っていなかったことに気がついた。
+      en: We take our umbrellas from the stand, and when we step outside, the rain has eased a little since we arrived.
+    teach: { words: [小降り], grammar: [g-tara-ta] }
+    next: m_thanks
+
+  m_thanks:
+    type: line
+    speaker: sato-musume
+    text: 今日は、付き合ってくださって、ありがとうございました。明日、母に話してみます。父と来た所に、また来たよって。
+    source: authored
+    hints:
+      ja: 美和さんは、一緒に来てくれたお礼を言いました。明日、お母さんに、今日のことを話すつもりです。
+      note: 「付き合う」＝ここでは、一緒に行ってくれること。「〜てくださって」＝〜てくれて（ていねい）。
+      en: Thank you for coming with me today. I'll tell my mother about it tomorrow. That I came back to the place I used to come with Dad.
+    teach: { words: [付き合う] }
+    next: close
+
+  close:
+    type: line
+    text: 二本の傘を並べて、グリーンハイツのほうへ歩く。七月七日は、晴れるだろうか。
+    source: authored
+    hints:
+      ja: 二人で、家のほうへ歩きます。七夕の日に、晴れるといいな、と思いました。
+      note: 「〜だろうか」＝〜かな、と自分に聞く言い方。
+      en: Our two umbrellas side by side, we walk back towards Green Heights. I wonder if it'll be clear on the seventh of July.
+    next: done
+
+  done:
+    type: end

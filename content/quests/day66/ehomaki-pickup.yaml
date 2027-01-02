@@ -1,0 +1,362 @@
+# Day 66, 夜 at the town konbini, then home (Wednesday 3 February 2027, 節分), all profiles (T; story ruling 3). After
+#   work she collects the 恵方巻 she reserved on day 61 from the regular clerk (店員), who kept it in the fridge at the
+#   back, then eats it at home facing 北北西 in silence; her wish is inner narration (ますように review).
+# Canon before today: day61-ehomaki (poster: お渡し 二月三日（水）十一時〜十九時; 恵方 北北西; she paid in advance and keeps
+#   the 控え 「二月三日（水）夜お渡し」 in her wallet; kept in the fridge at the back; 生もの, collect on the day; the clerk
+#   wishes いい一年になりますように every year; flags ehomaki_size, ehomaki_kind, ehomaki_wish); day66-setsubun-office
+#   (she left without overtime for the pickup); day66-mamemaki follows at 八時 next door.
+# Flow: arrive (七時二十分; のぼり and rolls on a stand; people collecting theirs) → queue (choice; etiquette: fetching
+#   it yourself from the back fridge → queue_again) → pickup_q (typed target: 予約していた恵方巻を受け取りに来ました) →
+#   clerk_slip (控えを拝見します) → hand (she shows the 控え; the clerk fetches the roll) → br_kind / br_size_c /
+#   br_size_s → classic_half | classic_whole | seafood_half | seafood_whole (the clerk names it; unset → classic half)
+#   → confirm (choice, both fine) → clerk_bye (北北西; いい一年になりますように) → home (her phone compass: 北北西 is
+#   toward the window) → br_w_work / br_w_family / br_w_year / br_w_haruto → wish_work | wish_family | wish_year |
+#   wish_haruto (f-m only) | wish_none (unset: an unnamed wish; still ますように) → eat (in silence to the end) → after
+#   (eight o'clock: the 豆まき next door) → end.
+# Grammar: review g-masu-you-ni (day 61): clerk_bye, every wish line (inner narration). g-te-kudasaru (confirm option
+#   取っておいてくださって) not linked.
+# Carried over: 恵方巻, 恵方, 予約, 控え, 冷蔵庫, 黙る, 叶う, 願い事 (day 61), 受け取る.
+# Registers: 店員 接客敬語 (お待ちしておりました, 拝見します, ございます) with a friendly word; the player polite; her
+#   thoughts plain.
+# Etiquette point (queue): the fridge at the back is a staff area; reserved goods are asked for at the till, in turn
+#   (hedged: the clerk fetches them).
+# Flags read (with fallbacks): ehomaki_kind (seafood; else classic), ehomaki_size (whole; else half), ehomaki_wish
+#   (work | family | year | haruto; unset → wish_none). Sets none.
+# New canon (docs/canon.md "Day 66 ehomaki pickup").
+# Typed answers in full forms; the engine strips fillers and a final ね／よ.
+id: day66-ehomaki-pickup
+title: 夜・恵方巻の受け取り
+review: ai-checked
+start: arrive
+# Warnings left: 七時二十分, 八時 (merged clock times, not taught); せる (お待たせいたしました: furigana right); お待ち
+#   (base 待つ set); お隣 (お＋隣 merged for the reading, as in day 49); ハルト (a name).
+readings:
+  恵方: えほう
+  恵方巻: えほうまき
+  北北西: ほくほくせい
+  七時二十分: しちじにじっぷん
+  八時: はちじ
+  控え: ひかえ
+  定番: ていばん
+  一本: いっぽん
+  一口: ひとくち
+  願い事: ねがいごと
+  生もの: なまもの
+  中島さん: なかじまさん
+  お隣: おとなり
+  仕事帰り: しごとがえり
+  方位磁石: ほういじしゃく
+  どうか: どうか
+  お待ち: { reading: おまち, base: 待つ }
+  二十六日: にじゅうろくにち
+senses:
+  控え: { id: 1279050, sense: 3 }   # 予約の控え: "duplicate; copy; stub; receipt"
+  定番: 1638070                     # ていばん "standard item; classic"
+  のぼり: 1649360                   # 幟: "long, narrow banner on a pole"
+  戻る: { id: 1535880, sense: 2 }   # 戻ってきた: "to return, to go back"
+  消す: { id: 1350110, sense: 2 }   # テレビも消して: "to turn off"
+  一息: { id: 1164390, sense: 3 }   # 一息つく: "pause, break, rest"
+nodes:
+  arrive:
+    type: line
+    text: 夜七時二十分。今日は残業しないで、会社を出た。コンビニの前には「節分」ののぼりが立っていて、店の入り口の台に、恵方巻がたくさん並んでいる。
+    source: authored
+    hints:
+      ja: 夜、仕事のあとでコンビニに来ました。店の前に「節分」と書いた旗があって、恵方巻がたくさん売られています。
+      note: 「のぼり」＝店の前に立てる、細長い旗。「台」＝物を置く、平らな所。「並ぶ」＝ここでは、商品が置いてある。
+      en: Seven twenty in the evening. I left work without overtime today. In front of the konbini a "Setsubun" banner is up, and lots of ehōmaki are lined up on a stand by the entrance.
+    teach: { words: [のぼり, 台, 並ぶ] }
+    next: queue
+
+  queue:
+    type: choice
+    text: レジには、仕事帰りの人が二人並んでいる。予約した恵方巻は、奥の冷蔵庫に取っておいてもらっているはずだ。
+    source: authored
+    hints:
+      ja: レジに人が並んでいます。予約した恵方巻は、お店の奥にあります。どうやって受け取りましょうか。
+      note: 「仕事帰り」＝仕事から帰る途中。「奥」＝入り口から遠い、中の方。「〜てもらっている」＝お店の人がしてくれている。
+      en: Two people on their way home from work are queuing at the till. My reserved ehōmaki should be waiting in the fridge at the back.
+    teach: { words: [仕事帰り, 奥] }
+    options:
+      - text: 列に並んで、順番を待とう。
+        en: I'll join the queue and wait my turn.
+        next: pickup_q
+      - text: 財布から控えを出して、列に並ぼう。
+        en: I'll take the slip out of my wallet and join the queue.
+        next: pickup_q
+      - text: 奥の冷蔵庫まで、自分で取りに行こう。
+        en: I'll go and get it from the fridge at the back myself.
+        next: queue_again
+        etiquette:
+          ja: お店の奥は、ふつう店員さんだけが入る場所です。予約した商品は、レジで控えを見せて、店員さんに出してもらうのが一般的です。
+          en: The back of a shop is usually for staff only. For something you reserved, the usual way is to show your slip at the till and let the staff bring it out.
+
+  queue_again:
+    type: choice
+    text: そうだ、奥はお店の人の場所だ。レジで頼もう。
+    source: authored
+    hints:
+      ja: 自分で取りに行かないで、レジに並びましょう。
+      note: 「頼む」＝してほしいことを、人にお願いする。
+      en: Right, the back is for the staff. I'll ask at the till.
+    options:
+      - text: 列に並んで、順番を待とう。
+        en: I'll join the queue and wait my turn.
+        next: pickup_q
+      - text: 財布から控えを出して、列に並ぼう。
+        en: I'll take the slip out of my wallet and join the queue.
+        next: pickup_q
+
+  # Target: 予約していた恵方巻を受け取りに来ました (and 取りに来ました, の受け取りをお願いします, 予約していた者です…).
+  # Rejected: はい, 恵方巻をください (buying one from the stand), 恵方巻を予約したいです／予約します (a new reservation),
+  # 控えです alone (says nothing about why; the clerk would understand, but the drill is the pickup sentence).
+  pickup_q:
+    type: input
+    speaker: 店員
+    text: こんばんは。お待たせいたしました。
+    source: authored
+    hints:
+      ja: 「予約していた恵方巻を受け取りに来ました」と言いましょう。
+      note: 「受け取る」＝渡された物をもらう。「〜に来ました」＝来た目的を言う（受け取り → 受け取りに来ました）。「予約していた」＝前に予約して、そのままになっている。
+      en: Good evening. Sorry to keep you waiting.
+    accept:
+      - 予約していた恵方巻を受け取りに来ました
+      - prefix: ['', 予約の控えです。, これ、控えです。, 控えです。, 恵方巻の予約の控えです。]
+        core: [予約していた恵方巻を受け取りに来ました, 予約していた恵方巻を取りに来ました, 予約した恵方巻を受け取りに来ました, 予約した恵方巻を取りに来ました,
+          予約していた恵方巻の受け取りをお願いします, 予約していた恵方巻をお願いします, 予約した恵方巻をお願いします, 恵方巻を受け取りに来ました, 恵方巻を取りに来ました,
+          恵方巻の受け取りをお願いします, 恵方巻の受け取りに来ました, 予約の恵方巻をお願いします, 予約の恵方巻を受け取りに来ました, 予約していた恵方巻を受け取りたいんですが,
+          恵方巻を予約していた者です, 恵方巻を予約していた者ですが, 恵方巻を予約していたんですが, 恵方巻を予約した者です, 予約していた者です, 予約していた者ですが,
+          恵方巻の予約をしていた者です, 予約していた恵方巻を受け取りに来たんですが, 恵方巻の受け取りをお願いしたいんですが, 予約していた恵方巻をもらいに来ました, 予約した恵方巻をもらいに来ました, 恵方巻を予約したんですが,
+          恵方巻を予約していたんですけど, 恵方巻、受け取りに来ました, 恵方巻、取りに来ました, 予約していた恵方巻、受け取りに来ました]
+      - prefix: [予約していた恵方巻を受け取りに来ました, 予約していた恵方巻を取りに来ました, 予約した恵方巻を受け取りに来ました, 予約した恵方巻を取りに来ました,
+          恵方巻を受け取りに来ました, 恵方巻を取りに来ました, 恵方巻の受け取りをお願いします, 予約していた恵方巻をお願いします]
+        core: [控えです, これ、控えです, こちら、控えです]
+      - prefix: [予約の控えです。, これ、控えです。, 控えです。, 恵方巻の予約の控えです。]
+        core: [お願いします, 受け取りに来ました, 取りに来ました, 受け取りをお願いします]
+    next: clerk_slip
+
+  clerk_slip:
+    type: line
+    speaker: 店員
+    text: ありがとうございます。お待ちしておりました。控えを拝見してもよろしいですか？
+    source: authored
+    hints:
+      ja: 店員さんは、予約の紙を見せてほしいと言っています。
+      note: 「拝見する」＝「見る」の謙譲語。「お待ちしておりました」＝「待っていました」のていねいな言い方。
+      en: Thank you. We've been expecting you. May I see your slip?
+    teach: { words: [拝見] }
+    next: hand
+
+  hand:
+    type: line
+    text: 財布から控えを出して渡すと、店員さんは「少々お待ちください」と言って、奥へ行った。すぐに、白い袋を持って戻ってきた。
+    source: authored
+    hints:
+      ja: 予約の紙を見せました。店員さんは店の奥へ行って、恵方巻を持ってきました。
+      note: 「少々」＝少し（ていねい）。「戻る」＝元の場所に帰る。
+      en: I take the slip out of my wallet and hand it over. The clerk says "Just a moment, please" and goes to the back, and soon comes back with a white bag.
+    teach: { words: [少々, 戻る] }
+    next: br_kind
+
+  br_kind:
+    type: branch
+    if: { flag: ehomaki_kind, equals: seafood }
+    then: br_size_s
+    else: br_size_c
+
+  br_size_c:
+    type: branch
+    if: { flag: ehomaki_size, equals: whole }
+    then: classic_whole
+    else: classic_half
+
+  br_size_s:
+    type: branch
+    if: { flag: ehomaki_size, equals: whole }
+    then: seafood_whole
+    else: seafood_half
+
+  classic_half:
+    type: line
+    speaker: 店員
+    text: お待たせいたしました。定番恵方巻のハーフ、一本ですね。冷蔵庫に入れておいたので、冷たくなっております。
+    source: authored
+    hints:
+      ja: 予約した、定番の恵方巻の小さいほうです。冷蔵庫に入っていたので、冷たいです。
+      note: 「ハーフ」＝半分の大きさ。「〜ております」＝「〜ています」のていねいな言い方。
+      en: Thank you for waiting. One half-size classic ehōmaki. It's been in the fridge, so it's cold.
+    next: confirm
+
+  classic_whole:
+    type: line
+    speaker: 店員
+    text: お待たせいたしました。定番恵方巻、一本ですね。冷蔵庫に入れておいたので、冷たくなっております。
+    source: authored
+    hints:
+      ja: 予約した、定番の恵方巻です。冷蔵庫に入っていたので、冷たいです。
+      note: 「定番」＝いつもある、一番ふつうで人気のもの。「〜ております」＝「〜ています」のていねいな言い方。
+      en: Thank you for waiting. One classic ehōmaki. It's been in the fridge, so it's cold.
+    next: confirm
+
+  seafood_half:
+    type: line
+    speaker: 店員
+    text: お待たせいたしました。海鮮恵方巻のハーフ、一本ですね。生ものなので、今日中にお召し上がりください。
+    source: authored
+    hints:
+      ja: 予約した、海鮮の恵方巻の小さいほうです。生の魚が入っているので、今日食べてください。
+      note: 「生もの」＝火を通していない食べ物。「お召し上がりください」＝「食べてください」の尊敬語。
+      en: Thank you for waiting. One half-size seafood ehōmaki. It has raw fish, so please eat it today.
+    next: confirm
+
+  seafood_whole:
+    type: line
+    speaker: 店員
+    text: お待たせいたしました。海鮮恵方巻、一本ですね。生ものなので、今日中にお召し上がりください。
+    source: authored
+    hints:
+      ja: 予約した、海鮮の恵方巻です。生の魚が入っているので、今日食べてください。
+      note: 「生もの」＝火を通していない食べ物。「お召し上がりください」＝「食べてください」の尊敬語。
+      en: Thank you for waiting. One seafood ehōmaki. It has raw fish, so please eat it today.
+    next: confirm
+
+  # Both fine (no slip).
+  confirm:
+    type: choice
+    text: 袋の中を見ると、予約した恵方巻が入っていた。
+    source: authored
+    hints:
+      ja: 予約したものと同じです。お礼を言いましょう。
+      note: 「取っておいてくださって」＝取っておいてくれて（ていねい）。お礼の理由を言う形。
+      en: "I look in the bag: it's the ehōmaki I reserved."
+    options:
+      - { text: はい、それです。ありがとうございます。, en: "Yes, that's it. Thank you.", next: clerk_bye }
+      - { text: 取っておいてくださって、ありがとうございます。助かりました。, en: "Thank you for keeping it for me. That really helped.", next: clerk_bye }
+
+  clerk_bye:
+    type: line
+    speaker: 店員
+    text: いえいえ。今日はみなさん、仕事帰りに取りにいらっしゃるんですよ。北北西を向いて、召し上がってくださいね。いい一年になりますように。
+    source: authored
+    hints:
+      ja: 今日は、仕事のあとで取りに来る人が多いそうです。店員さんは、いい一年になってほしいと言ってくれました。
+      note: 「いらっしゃる」＝「来る」の尊敬語。「〜ますように」＝そうなってほしいと願う言い方（なります → なりますように）。
+      en: Not at all. Everyone's coming by after work today. Face north-northwest when you eat it. I hope you have a good year.
+    teach: { grammar: [g-masu-you-ni] }
+    next: home
+
+  home:
+    type: line
+    text: 家に帰って、手を洗った。お皿に恵方巻をのせて、スマホの方位磁石のアプリで北北西を調べると、ちょうど窓の方だった。
+    source: authored
+    hints:
+      ja: 家に着きました。スマホで北北西を調べたら、窓のほうでした。
+      note: 「方位磁石」＝北や南を教えてくれる道具。「のせる」＝物の上に置く。「ちょうど」＝ぴったり。
+      en: "Home, I wash my hands. I put the ehōmaki on a plate and check north-northwest with the compass app on my phone: it's right toward the window."
+    teach: { words: [方位磁石, のせる, 調べる] }
+    next: br_w_work
+
+  br_w_work:
+    type: branch
+    if: { flag: ehomaki_wish, equals: work }
+    then: wish_work
+    else: br_w_family
+
+  br_w_family:
+    type: branch
+    if: { flag: ehomaki_wish, equals: family }
+    then: wish_family
+    else: br_w_year
+
+  br_w_year:
+    type: branch
+    if: { flag: ehomaki_wish, equals: year }
+    then: wish_year
+    else: br_w_haruto
+
+  # haruto is set only in f-m (day61-ehomaki's fourth option); other profiles never reach wish_haruto.
+  br_w_haruto:
+    type: branch
+    if: { flag: ehomaki_wish, equals: haruto }
+    then: wish_haruto
+    else: wish_none
+
+  wish_work:
+    type: line
+    text: 窓の方を向いて、座った。お願い事は、コンビニで決めた。……仕事がうまくいきますように。鈴木さんとの開発も、二十六日の納品も。
+    source: authored
+    hints:
+      ja: 窓のほうを向きました。仕事がうまくいってほしいと、心の中で願います。
+      note: 「うまくいく」＝思ったとおりに進む。「〜ますように」＝そうなってほしい（いきます → いきますように）。「納品」＝作った物を、お客さんに渡すこと。
+      en: I sit down facing the window. I chose my wish at the konbini. ...May work go well. The development with Suzuki-san, and the delivery on the twenty-sixth.
+    teach: { words: [納品], grammar: [g-masu-you-ni] }
+    next: eat
+
+  wish_family:
+    type: line
+    text: 窓の方を向いて、座った。お願い事は、コンビニで決めた。……家族がみんな元気でいられますように。昨日、電話で聞いたお母さんのうれしそうな声を思い出した。
+    source: authored
+    hints:
+      ja: 窓のほうを向きました。家族がみんな元気でいてほしいと、心の中で願います。
+      note: 「元気でいられる」＝元気なままでいることができる。「〜ますように」＝そうなってほしい（いられます → いられますように）。
+      en: I sit down facing the window. I chose my wish at the konbini. ...May my whole family stay well. I remember Mum's happy voice on the phone yesterday.
+    teach: { grammar: [g-masu-you-ni] }
+    next: eat
+
+  wish_year:
+    type: line
+    text: 窓の方を向いて、座った。お願い事は、コンビニで決めた。……今年も、いい一年になりますように。仕事も、毎日のことも、全部。
+    source: authored
+    hints:
+      ja: 窓のほうを向きました。今年もいい年になってほしいと、心の中で願います。
+      note: 「〜ますように」＝そうなってほしい（なります → なりますように）。「全部」＝みんな、一つ残らず。
+      en: I sit down facing the window. I chose my wish at the konbini. ...May this be a good year too. Work, everyday life, all of it.
+    teach: { grammar: [g-masu-you-ni] }
+    next: eat
+
+  wish_haruto:
+    type: line
+    text: 窓の方を向いて、座った。お願い事は、コンビニで決めた。……ハルトと、ずっと仲良くいられますように。それから、ご両親に会う日も、うまくいきますように。
+    source: authored
+    hints:
+      ja: 窓のほうを向きました。ハルトとずっと仲良くしたいと、心の中で願います。
+      note: 「仲良く」＝けんかしないで、いい関係で。「ご両親」＝相手の父と母（ていねい）。「〜ますように」＝そうなってほしい。
+      en: I sit down facing the window. I chose my wish at the konbini. ...May Haruto and I always get along. And may the day I meet his parents go well too.
+    teach: { grammar: [g-masu-you-ni] }
+    next: eat
+
+  wish_none:
+    type: line
+    text: 窓の方を向いて、座った。お願い事は、心の中でそっと決めた。……どうか、叶いますように。
+    source: authored
+    hints:
+      ja: 窓のほうを向きました。願い事が本当になってほしいと、心の中で願います。
+      note: 「そっと」＝静かに、だれにも言わないで。「どうか」＝強く願う時の言葉。「〜ますように」＝そうなってほしい（叶います → 叶いますように）。
+      en: I sit down facing the window. I quietly chose my wish in my heart. ...Please, let it come true.
+    teach: { words: [どうか], grammar: [g-masu-you-ni] }
+    next: eat
+
+  eat:
+    type: line
+    text: 一口目を食べた。あとは、最後まで黙って食べるだけだ。一人だから、話す相手もいないけど、テレビも消して、静かに食べた。
+    source: authored
+    hints:
+      ja: 最初の一口を食べました。最後まで何も話さないで、静かに食べます。
+      note: 「一口」＝一回口に入れる量。「〜だけだ」＝ほかにすることはない。「消す」＝テレビや電気を止める。
+      en: I take the first bite. Now I just have to eat it all in silence. I'm alone, so there's no one to talk to anyway, but I turn off the TV too and eat quietly.
+    teach: { words: [一口, 黙る, 消す] }
+    next: after
+
+  after:
+    type: line
+    text: 食べ終わって、ほっと一息ついた。時計を見ると、もうすぐ八時だ。八時からは、お隣の中島さんの家で豆まきだ。
+    source: authored
+    hints:
+      ja: 全部食べて、安心しました。八時から、となりの中島さんの家で豆まきをします。
+      note: 「ほっとする」＝心配がなくなって安心する。「一息つく」＝少し休む。「お隣」＝となりの家。
+      en: I finish and let out a breath of relief. Looking at the clock, it's nearly eight. At eight there's the bean-throwing at Nakajima-san's next door.
+    teach: { words: [ほっと, 一息] }
+    next: done
+
+  done:
+    type: end

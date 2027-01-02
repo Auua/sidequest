@@ -1,0 +1,467 @@
+# Day 146, 昼, 駅前の商店街 and 駅前の自転車屋 (Saturday 24 April 2027; station `away: station-shops`; all profiles; C T).
+#   Story ruling 7: the player shows 藤井さん the 商店街 (promised last night, day145-ramen: 十一時 at グリーンハイツ's
+#   entrance). News 146: the 商店街's 春まつり Sat 24 – Sun 25 Apr, about forty shops, one 福引き ticket per ¥1,000 spent,
+#   first prize a ¥10,000 商店街 voucher; fine and warm. The walk: the 福引き tent at the entrance, 駅前のパン屋 just inside
+#   on the right, the 八百屋 next to it (山口さん's strawberries, day 88), the post office opposite the 八百屋 (前), the
+#   自転車屋 at the far end. At the shop the 店長 remembers the 水色 bike; 藤井さん buys a used クリーム色 city bike
+#   (二十六インチ, no gears, light) for 一万二千円; 防犯登録 again (六百円; the 車体番号 under the saddle; the old owner's
+#   registration already cancelled by the shop); a wire lock 千五百円 (二つ鍵 as last time); her helmet came from 仙台.
+#   Total 一万四千百円 → fourteen 福引券. The slip: telling her to ride through the crowded street. Typed: where the post
+#   office is (八百屋の前). The 福引き: thirteen tissues and one ¥500 voucher, spent at the パン屋.
+# Canon before today: day 135 (the shop and the 店長: gruff, 〜かい, 〜ぞ; used bikes from 一万円; 防犯登録 六百円, the
+#   card, the sticker, the 控え; wire lock 千五百円; 二つ鍵), day 135 lunch and day 145 ramen (藤井さん wants a light,
+#   easy bike), day 136 (on the pavement walkers come first; get off and push in crowds), day 88 (山口さん bought three
+#   packs of strawberries at the 駅前の八百屋), day 17/90 (駅前のパン屋, the りんごパン), day 125 (藤井さん in 206).
+# Flow: open → f_how (どうやって) → p_route (奥) → poster → p_bakery → f_smell → p_yaoya (隣) → p_post (前) → p_shop
+#   (backdrop bike-shop) → st_hi → st_which (どの) → f_light → st_used (横) → tags → advise (choice, all fine; どの) →
+#   f_ride → st_ok → f_reg (どうやって) → st_reg (下) → pay → push (choice; etiquette: riding through the crowd →
+#   push_slip → push_again) → f_push → post_q (typed: 八百屋の前) → f_letter → fukubiki → f_bread → close → done.
+# Grammar (bring-back targets; all-profile nodes on every path):
+#   g-douyatte-dono (day5-aquarium-plan teaches it now, for a date's route): f_how (自転車屋さんまで、どうやって行くん
+#     ですか), st_which (どの自転車がいいんだい), advise (どの自転車がいいと思いますか), f_reg (防犯登録って、どうやって
+#     するんですか).
+#   g-ichi (day7-100yen teaches it now, for a shelf in the 100円ショップ): p_route (いちばん奥), p_yaoya (パン屋の隣),
+#     p_post (八百屋の前), st_used (店の横), st_reg (サドルの下), f_letter (八百屋さんの前), plus the typed post_q.
+# Speech: the 店長 plain and gruff (〜かい, 〜だな, 〜ぞ, 〜なよ); 藤井さん polite; the player casual to 藤井さん (male
+#   variants with 僕), polite to the 店長.
+# Etiquette point: in a crowded shopping street people usually get off and push their bicycle; riding between walkers,
+#   even slowly, can frighten them (hedged; day 136: on the pavement walkers come first).
+# New canon: the 商店街 layout above; 藤井さん's bike (クリーム色, 26インチ, no gears, 一万二千円; total 一万四千百円 with
+#   防犯登録 and a wire lock; her own helmet from 仙台); the ¥500 voucher spent on bread at the パン屋.
+# Reads: none. Flags set: none.
+id: day146-town-tour
+title: 昼・商店街を案内する
+review: ai-checked
+start: open
+readings:
+  藤井: ふじい
+  仙台: せんだい
+  十一時: じゅういちじ
+  商店街: しょうてんがい
+  春まつり: はるまつり
+  福引き: ふくびき
+  福引券: ふくびきけん
+  一等: いっとう
+  八百屋: やおや
+  山口: やまぐち
+  郵便局: ゆうびんきょく
+  自転車屋: じてんしゃや
+  自転車屋さん: じてんしゃやさん
+  店長: てんちょう
+  水色: みずいろ
+  中古: ちゅうこ
+  奥: おく
+  横: よこ
+  下: した
+  前: まえ
+  隣: となり
+  一万円: いちまんえん
+  一万二千円: いちまんにせんえん
+  一万四千八百円: いちまんよんせんはっぴゃくえん
+  一万四千百円: いちまんよんせんひゃくえん
+  千五百円: せんごひゃくえん
+  六百円: ろっぴゃくえん
+  五百円: ごひゃくえん
+  千円: せんえん
+  十四枚: じゅうよんまい
+  十三個: じゅうさんこ
+  二十六インチ: にじゅうろくいんち
+  二十七インチ: にじゅうなないんち
+  三段変速: さんだんへんそく
+  変速: へんそく
+  防犯登録: ぼうはんとうろく
+  車体番号: しゃたいばんごう
+  控え: ひかえ
+  焼きたて: やきたて
+  クリーム色: くりーむいろ
+  間: あいだ
+  四月二十四日: しがつにじゅうよっか
+  二十五日: にじゅうごにち
+senses:
+  横: { id: 1180570, sense: 4 }       # 店の横: "beside, next to"
+  決まり: { id: 1609660, sense: 2 }   # 決まりだな: "settlement, conclusion"
+  降りる: { id: 1589500, sense: 2 }   # 降りて押す: "to get off, to dismount"
+  にぎやか: 1463480
+  焼きたて: 1350590
+  福引き: 1602540
+  防犯登録: { gloss: "bicycle anti-theft registration (required by law in Japan)" }
+  車体番号: { gloss: "frame number (of a bicycle or vehicle)" }
+  前: { id: 1392580, sense: 2 }       # 八百屋の前: "in front (of)"
+  奥: { id: 1214600, sense: 1 }       # 商店街のいちばん奥: "inner part; back; far end"
+nodes:
+  open:
+    type: line
+    text: 土曜日の十一時。アパートの入り口で藤井さんと会って、駅まで歩いてきた。今日は暖かい。駅前の商店街には、「春まつり」の旗が並んでいる。
+    source: authored
+    hints:
+      ja: 藤井さんと一緒に、駅の前の商店街に来ました。春のお祭りをやっています。
+      note: 「商店街」＝店がたくさん並んでいる通り。「旗」＝布に絵や字をかいて、棒につけたもの。
+      en: Saturday, eleven o'clock. I met Fujii-san at the entrance of our building and we walked to the station. It's warm today. Spring Festival flags line the shopping street in front of the station.
+    teach: { words: [商店街, 旗] }
+    next: f_how
+
+  f_how:
+    type: line
+    speaker: fujii
+    text: にぎやかですね！ 自転車屋さんまで、どうやって行くんですか？
+    source: authored
+    hints:
+      ja: 藤井さんは、自転車屋への行き方を聞いています。
+      note: 「どうやって」＝どんな方法で、どの道で。「にぎやか」＝人が多くて、明るく楽しい感じ。
+      en: It's so lively! How do we get to the bicycle shop?
+    teach: { words: [にぎやか], grammar: [g-douyatte-dono] }
+    next: p_route
+
+  p_route:
+    type: line
+    text: 「この商店街を、まっすぐ行くだけ。自転車屋は、いちばん奥にあるの。途中のお店も見ながら行こう」と答えた。
+    source: authored
+    hints:
+      ja: 自転車屋は、商店街の、駅からいちばん遠い所にあります。店を見ながら歩きます。
+      note: 「奥」＝入り口から遠い所。「途中」＝行く間。
+      en: "\"We just go straight down this street. The bike shop's at the very far end. Let's look at the shops on the way,\" I answer."
+    variants:
+      - when: { player: male }
+        text: 「この商店街を、まっすぐ行くだけ。自転車屋は、いちばん奥にあるんだ。途中のお店も見ながら行こう」と答えた。
+    teach: { words: [途中], grammar: [g-ichi] }
+    next: poster
+
+  poster:
+    type: line
+    style: document
+    text: |-
+      駅前商店街　春まつり
+      四月二十四日（土曜日）・二十五日（日曜日）
+      お買い上げ千円ごとに、福引券を一枚さしあげます！
+      一等　商店街のお買い物券　一万円分
+    source: authored
+    hints:
+      ja: 千円の買い物をするたびに、福引きが一回できます。いちばんいい賞は、一万円分の買い物券です。
+      note: 「〜ごとに」＝〜のたびに。「福引き」＝くじを引いて、賞品がもらえる遊び。「さしあげる」＝あげる（ていねいな言い方）。
+      en: "Station Shopping Street Spring Festival / Sat 24 and Sun 25 April / One raffle ticket for every ¥1,000 you spend! / First prize: ¥10,000 in shopping-street vouchers"
+    next: p_bakery
+
+  p_bakery:
+    type: line
+    text: 商店街の入り口には、福引きのテントがある。入ってすぐ右が、駅前のパン屋だ。焼きたてのりんごパンが、窓に並んでいる。
+    source: authored
+    hints:
+      ja: 入り口に、福引きをする所があります。その近くに、パン屋があります。
+      note: 「焼きたて」＝焼いたばかり。「並ぶ」＝ここでは、たくさん置いてある。
+      en: There's a raffle tent at the entrance to the street. Just inside on the right is the bakery by the station. Freshly baked apple buns are lined up in the window.
+    teach: { words: [福引き, 焼きたて] }
+    next: f_smell
+
+  f_smell:
+    type: line
+    speaker: fujii
+    text: いい匂い……。帰りに、ここでパンを買って帰りたいです。
+    source: authored
+    hints:
+      ja: パンのいい匂いがします。藤井さんは、あとでパンを買いたいです。
+      note: 「匂い」＝鼻でわかるもの。「帰りに」＝帰る時に。
+      en: What a lovely smell... I'd like to buy some bread here on the way back.
+    teach: { words: [匂い] }
+    next: p_yaoya
+
+  p_yaoya:
+    type: line
+    text: 「パン屋の隣が、八百屋さん。山口さんが、ここでいちごを安く買ったんだって」と教えた。店の前に、春キャベツと新玉ねぎが山になっている。
+    source: authored
+    hints:
+      ja: パン屋のすぐ横に、野菜や果物の店があります。山口さんは、そこでいちごを買いました。
+      note: 「隣」＝すぐ横（同じような物がならんでいる時）。「八百屋」＝野菜や果物を売る店。
+      en: "\"Next to the bakery is the greengrocer's. Yamaguchi-san bought her strawberries cheap here, apparently,\" I tell her. Spring cabbages and new onions are piled up in front of the shop."
+    teach: { words: [隣, 八百屋], grammar: [g-ichi] }
+    next: p_post
+
+  p_post:
+    type: line
+    text: 八百屋の前には、郵便局がある。土曜日なので、窓口は閉まっているけれど、入り口の横に赤いポストが立っている。
+    source: authored
+    hints:
+      ja: 道をはさんで、八百屋の反対側に、郵便局があります。今日は休みですが、ポストは使えます。
+      note: 「〜の前」＝〜の正面。「窓口」＝お客さんの用事を聞く所。「ポスト」＝手紙を入れる箱。
+      en: Across from the greengrocer's is the post office. Its counters are closed because it's Saturday, but there's a red postbox by the door.
+    teach: { words: [郵便局, 窓口], grammar: [g-ichi] }
+    next: p_shop
+
+  p_shop:
+    type: line
+    backdrop: bike-shop
+    text: 雑貨屋や服屋の前を通って、商店街のいちばん奥まで来た。駅前の自転車屋だ。店の前に、新しい自転車がずらりと並んでいる。
+    source: authored
+    hints:
+      ja: 商店街のいちばん遠い所まで歩きました。自転車屋に着きました。
+      note: 「ずらりと」＝たくさん、一列に並んでいる様子。
+      en: Past the general store and the clothes shop, we reach the far end of the street — the bicycle shop by the station. Rows of new bikes stand outside.
+    teach: { words: [通る] }
+    next: st_hi
+
+  st_hi:
+    type: line
+    speaker: bike-staff
+    text: おう、いらっしゃい。この前の、水色の自転車のお客さんだな。乗ってるかい？ ……そっちが、話してた後輩かい。
+    source: authored
+    hints:
+      ja: 店長は、あなたを覚えていました。藤井さんが、前に話した後輩だとわかりました。
+      note: 「この前の」＝少し前に来た。「後輩」＝会社や学校で、自分より後に入った人。
+      en: Ah, welcome. You're the customer with the light-blue bike, aren't you? Riding it? ...And that'll be the junior you mentioned.
+    teach: { words: [後輩] }
+    next: st_which
+
+  st_which:
+    type: line
+    speaker: bike-staff
+    text: で、どの自転車がいいんだい。新しいのか、中古か。
+    source: authored
+    hints:
+      ja: 店長は、藤井さんに、どんな自転車がほしいか聞いています。
+      note: 「どの」＝いくつかある中の、どれか一つを聞く言葉。「中古」＝一度だれかが使ったもの。
+      en: So, which bike are you after? New, or second-hand?
+    teach: { words: [中古], grammar: [g-douyatte-dono] }
+    next: f_light
+
+  f_light:
+    type: line
+    speaker: fujii
+    text: 中古で、軽くて乗りやすいのがいいです。お給料が出たばかりなので……一万五千円ぐらいまでで、お願いします。
+    source: authored
+    hints:
+      ja: 藤井さんは、古くても軽い自転車がほしいです。一万五千円より高くないのがいいです。
+      note: 「〜たばかり」＝少し前に〜した。「〜まで」＝ここでは、それより多くない。
+      en: Second-hand, please — something light and easy to ride. I've only just been paid, so... up to about fifteen thousand yen, please.
+    teach: { words: [軽い] }
+    next: st_used
+
+  st_used:
+    type: line
+    speaker: bike-staff
+    text: 中古なら、店の横に並べてあるぞ。全部、うちでブレーキとタイヤを見てあるから、安心しな。
+    source: authored
+    hints:
+      ja: 古い自転車は、店のすぐそばに置いてあります。店長が、ブレーキとタイヤを調べてあります。
+      note: 「横」＝すぐそば。「〜てある」＝だれかがしておいた。「安心しな」＝安心しなさい（くだけた言い方）。
+      en: The used ones are lined up at the side of the shop. I've checked the brakes and tyres on every one myself, so don't you worry.
+    teach: { words: [横, 並べる], grammar: [g-ichi] }
+    next: tags
+
+  tags:
+    type: line
+    style: document
+    text: |-
+      【中古車】
+      クリーム色　シティサイクル　二十六インチ　変速なし　一万二千円
+      黒　シティサイクル　二十七インチ　三段変速　一万四千八百円
+      銀色　シティサイクル　二十六インチ　変速なし　一万円
+    source: authored
+    hints:
+      ja: 中古の自転車が三台あります。色と大きさと値段がちがいます。
+      note: 「変速」＝ギアを変えて、こぐ重さを変えること。「変速なし」＝ギアがない。
+      en: "[Used bikes] Cream city bike, 26-inch, no gears, ¥12,000 / Black city bike, 27-inch, 3-speed, ¥14,800 / Silver city bike, 26-inch, no gears, ¥10,000"
+    next: advise
+
+  advise:
+    type: choice
+    speaker: fujii
+    text: '{player}さん、どの自転車がいいと思いますか？'
+    source: authored
+    hints:
+      ja: 藤井さんに、どの自転車がいいか、考えを言いましょう。どれを選んでもいいです。
+      note: 「どの」＝いくつかの中から一つを聞く言葉。「〜と思いますか」＝あなたの考えを聞く言い方。
+      en: Which bike do you think is good?
+    teach: { grammar: [g-douyatte-dono] }
+    options:
+      - { text: クリーム色のは、どう？ 軽そうだし、予算にも入ってるよ。, en: "How about the cream one? It looks light, and it's within your budget.", next: f_ride }
+      - { text: 黒いのは、三段変速だから、坂が楽だと思う。, en: "The black one has three gears, so hills would be easy, I think.", next: f_ride }
+      - { text: 店長さんに聞いて、三台とも乗ってみたら？, en: "Why not ask the owner and try all three?", next: f_ride }
+
+  f_ride:
+    type: line
+    text: 藤井さんは、三台とも、店の前で少しずつ乗らせてもらった。戻ってきて、言った。「やっぱり、クリーム色のがいちばん軽くて、乗りやすいです。これにします！」
+    source: authored
+    hints:
+      ja: 藤井さんは、三台に乗ってみました。クリーム色の自転車がいちばん軽くて、これに決めました。
+      note: 「乗らせてもらう」＝乗ることを、ゆるしてもらう。「やっぱり」＝思っていたとおり。
+      en: She tries all three for a bit in front of the shop and comes back. "The cream one's the lightest and easiest to ride after all. I'll take this one!"
+    teach: { words: [やっぱり] }
+    next: st_ok
+
+  st_ok:
+    type: line
+    speaker: bike-staff
+    text: よし、決まりだな。軽いのが一番だって、この前、このお客さんも言ってたぞ。
+    source: authored
+    hints:
+      ja: 店長は、いい選び方だと思っています。あなたが前に「軽いのがいい」と言っていたのを、覚えています。
+      note: 「決まり」＝決まったこと。「この前」＝少し前の日。
+      en: Right, that's settled. This customer here said a light one was best, too, the other day.
+    teach: { words: [決まり] }
+    next: f_reg
+
+  f_reg:
+    type: line
+    speaker: fujii
+    text: あの、防犯登録って、どうやってするんですか？ 仙台の自転車は、父が手続きをしてくれたので……。
+    source: authored
+    hints:
+      ja: 藤井さんは、防犯登録のやり方を知りません。仙台では、お父さんがしてくれました。
+      note: 「防犯登録」＝自転車を、持ち主の名前で登録すること。「手続き」＝決まった順番で、書類などを出すこと。
+      en: Um, how do you do the anti-theft registration? In Sendai my dad did the paperwork for my bike...
+    teach: { words: [防犯登録, 手続き], grammar: [g-douyatte-dono] }
+    next: st_reg
+
+  st_reg:
+    type: line
+    speaker: bike-staff
+    text: この紙に、住所と名前と電話番号を書くだけだ。車体番号は、サドルの下に書いてあるから、こっちで写す。前の持ち主の登録は、もううちで消してあるぞ。
+    source: authored
+    hints:
+      ja: 紙に、住所と名前と電話番号を書きます。自転車の番号は、店長が書きます。前の人の登録は、もうなくなっています。
+      note: 「車体番号」＝自転車の一台一台についている番号。「写す」＝見て、同じように書く。「持ち主」＝その物を持っている人。
+      en: You just write your address, name and phone number on this form. The frame number's written under the saddle, so I'll copy it. The previous owner's registration — I've already cancelled it here.
+    teach: { words: [車体番号, 写す, 持ち主], grammar: [g-ichi] }
+    next: pay
+
+  pay:
+    type: line
+    text: 自転車が一万二千円、防犯登録が六百円。前と同じように、ワイヤーロックも千五百円で買った。ヘルメットは、仙台から持ってきたのがあるそうだ。全部で一万四千百円。店長が、福引券を十四枚くれた。
+    source: authored
+    hints:
+      ja: 全部で、一万四千百円でした。千円ごとに一枚なので、福引券は十四枚です。
+      note: 「ワイヤーロック」＝細い金属のひもの鍵。「全部で」＝合わせて。
+      en: The bike was ¥12,000 and the registration ¥600. Like me last time, she bought a wire lock for ¥1,500 too. She has a helmet she brought from Sendai. ¥14,100 in all. The owner gave her fourteen raffle tickets.
+    teach: { words: [全部] }
+    next: push
+
+  # The slip: telling her to ride through the crowded street. push_again offers the other two.
+  push:
+    type: choice
+    text: 店の外に出ると、商店街は、さっきよりずっと人が増えていた。藤井さんが、新しい自転車のハンドルを持って、うれしそうにこっちを見る。
+    source: authored
+    hints:
+      ja: 商店街には、人がたくさんいます。自転車で、どうやって帰りますか。
+      note: 「増える」＝数が多くなる。「ハンドル」＝自転車の、手で持つところ。
+      en: When we step outside, the street is far more crowded than before. Holding her new bike by the handlebars, Fujii-san looks at me, beaming.
+    teach: { words: [増える] }
+    options:
+      - { text: 人が多いから、商店街を出るまで、押して歩こう。, en: "It's crowded, so let's push it till we're out of the shopping street.", next: f_push }
+      - { text: よかったね！ 一緒に押して帰ろう。駅の向こうから、乗ってみたら？, en: "Great, isn't it? Let's push it back together. You could try riding it once we're past the station.", next: f_push }
+      - text: せっかくだから、乗って帰ったら？ 人の間を、ゆっくり行けば大丈夫だよ。
+        en: "Seeing as it's new, why not ride it home? You'll be fine if you go slowly between people."
+        next: push_slip
+        etiquette:
+          ja: 人が多い商店街では、自転車を降りて、押して歩くのがふつうです。ゆっくりでも、歩いている人の間を自転車で通ると、こわがらせてしまうことがあります。
+          en: In a crowded shopping street, people usually get off and push their bike. Even slowly, riding between people on foot can frighten them.
+    variants:
+      - when: { player: male }
+        options:
+          - { text: 人が多いから、商店街を出るまで、押して歩こう。, en: "It's crowded, so let's push it till we're out of the shopping street.", next: f_push }
+          - { text: よかったね！ 一緒に押して帰ろう。駅の向こうから、乗ってみたら？, en: "Great, isn't it? Let's push it back together. You could try riding it once we're past the station.", next: f_push }
+          - text: せっかくだから、乗って帰ったら？ 人の間を、ゆっくり行けば大丈夫だよ。
+            en: "Seeing as it's new, why not ride it home? You'll be fine if you go slowly between people."
+            next: push_slip
+            etiquette:
+              ja: 人が多い商店街では、自転車を降りて、押して歩くのがふつうです。ゆっくりでも、歩いている人の間を自転車で通ると、こわがらせてしまうことがあります。
+              en: In a crowded shopping street, people usually get off and push their bike. Even slowly, riding between people on foot can frighten them.
+
+  push_slip:
+    type: line
+    speaker: bike-staff
+    text: おいおい、こんなに人がいる所で乗るなよ。商店街の中は、降りて押すんだぞ。
+    source: authored
+    hints:
+      ja: 店長が、店の入り口から注意しました。人が多い所では、自転車に乗らないで、押して歩きます。
+      note: 「〜なよ」＝〜するな（くだけた言い方）。「降りる」＝乗り物から出る。
+      en: Hey, hey, don't ride in a crowd like this. Inside the shopping street, you get off and push.
+    teach: { words: [降りる] }
+    next: push_again
+
+  push_again:
+    type: choice
+    text: 店長が、入り口から顔を出している。確かに、子どもも多い。
+    source: authored
+    hints:
+      ja: 人が多い所では、自転車を押して歩きましょう。
+      note: 「確かに」＝本当に、そのとおり。
+      en: The owner is leaning out of the doorway. He's right — there are lots of children about, too.
+    options:
+      - { text: すみません！ 人が多いから、商店街を出るまで、押して歩こう。, en: "Sorry! It's crowded, so let's push it till we're out of the shopping street.", next: f_push }
+      - { text: ごめん、そうだね。一緒に押して帰ろう。駅の向こうから、乗ってみたら？, en: "Sorry, he's right. Let's push it back together. You could try riding it once we're past the station.", next: f_push }
+
+  f_push:
+    type: line
+    speaker: fujii
+    text: はい。自転車を押して歩くのも、楽しいです。新しい自転車と一緒に歩いてるみたいで。
+    source: authored
+    hints:
+      ja: 藤井さんは、自転車を押して歩いています。うれしそうです。
+      note: 「押す」＝前に動かすように、力を入れる。「〜みたい」＝〜のような感じ。
+      en: Sure. Pushing it is fun too. It's like going for a walk with my new bike.
+    teach: { words: [押す] }
+    next: post_q
+
+  # 八百屋の前 (shown at p_post), with 八百屋さん, 向かい／向かい側 and short endings; the reveal shows 八百屋の前です. Rejected
+  #   (probe): パン屋の隣 (that's the 八百屋), 自転車屋の隣, 入り口, わかりません, はい, 商店街, 郵便局です.
+  post_q:
+    type: input
+    speaker: fujii
+    text: あ、そうだ。仙台の祖母に、手紙を出したいんです。さっきの郵便局のポストって、どこでしたっけ？
+    source: authored
+    hints:
+      ja: 郵便局は、どの店の前にありましたか。「〜の前です」と言いましょう。
+      note: 「〜でしたっけ」＝前に聞いたことを、もう一度確かめる言い方。「祖母」＝おばあさん。
+      en: Oh, that's right. I want to send a letter to my grandmother in Sendai. Where was the post office's postbox again?
+    accept:
+      - 八百屋の前です
+      - prefix: [八百屋の, 八百屋さんの, パン屋の隣の八百屋の, パン屋の隣の八百屋さんの]
+        core: [前です, 前, 前だよ, 前にある, 前にあるよ, 前にあります, 前だった, 前でした, 前にあった, 前にありました, 向かいです, 向かい, 向かいだよ, 向かいにある, 向かいにあります, 向かい側です, 向かい側, 向かい側にあります]
+    next: f_letter
+
+  f_letter:
+    type: line
+    speaker: fujii
+    text: そうでした、八百屋さんの前でしたね。帰りに出していきます。
+    source: authored
+    hints:
+      ja: 藤井さんは、思い出しました。帰る時に、手紙をポストに入れます。
+      note: 「出していく」＝出してから、帰る。
+      en: That's right, across from the greengrocer's. I'll post it on the way back.
+    teach: { grammar: [g-ichi] }
+    next: fukubiki
+
+  fukubiki:
+    type: line
+    text: 手紙を出してから、入り口のテントで福引きをした。藤井さんが十四回回して、ティッシュが十三個。最後の一回で、黄色い玉が出た。商店街のお買い物券、五百円分だ。
+    source: authored
+    hints:
+      ja: 福引きを十四回しました。ほとんどティッシュでしたが、最後に五百円分の買い物券が当たりました。
+      note: 「まわす」＝くるくる動かす。「玉」＝丸いもの。「〜分」＝その金額と同じ。
+      en: After posting the letter, we did the raffle at the tent by the entrance. Fujii-san turned the handle fourteen times — thirteen packets of tissues. On the very last turn a yellow ball came out — a ¥500 shopping-street voucher.
+    teach: { words: [回す, 玉] }
+    next: f_bread
+
+  f_bread:
+    type: line
+    speaker: fujii
+    text: やった！ これで、さっきのパン屋さんのりんごパン、二人分買いましょう。今日のお礼です。
+    source: authored
+    hints:
+      ja: 藤井さんは、買い物券で、二人のパンを買いたいです。あなたへのお礼です。
+      note: 「二人分」＝二人のための量。「お礼」＝ありがとうの気持ちを、何かで表すこと。
+      en: Yay! Let's use it to buy two of those apple buns from the bakery. To thank you for today.
+    teach: { words: [お礼] }
+    next: close
+
+  close:
+    type: line
+    text: 焼きたてのりんごパンを一つずつ持って、自転車を押しながら、二人でアパートまで歩いた。
+    source: authored
+    hints:
+      ja: パンを持って、自転車を押して、一緒に帰りました。
+      note: 「〜ずつ」＝同じ数を、それぞれに。「〜ながら」＝二つのことを、同じ時にする。
+      en: Each holding a freshly baked apple bun, we walk back to our building together, Fujii-san pushing her bike.
+    next: done
+
+  done:
+    type: end

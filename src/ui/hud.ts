@@ -18,6 +18,8 @@ export type HudDeps = {
   onProfile: (c: ProfileChoice) => void
   onReplay: (day: number) => void
   onNews: () => void
+  /** The 続ける button: start the pending no-walk slot. */
+  onContinue: () => void
   /** Builds and downloads the vault export; 'empty' when nothing is new. */
   onExport: () => Promise<'done' | 'empty'>
 }
@@ -80,6 +82,7 @@ export class Hud {
   private readonly icon: HTMLElement
   private readonly labelText: HTMLElement
   private readonly newsBtn: HTMLButtonElement
+  private readonly continueBtn: HTMLButtonElement
   private panel: HTMLElement | undefined
   private entries: QuestLogEntry[] = []
   private openSeq = 0
@@ -98,7 +101,9 @@ export class Hud {
     menu.title = 'Q'
     this.newsBtn = button('hud-news', '今日のニュース', () => this.deps.onNews())
     this.newsBtn.hidden = true
-    bar.append(this.label, this.newsBtn, menu)
+    this.continueBtn = button('hud-continue', '続ける', () => this.deps.onContinue())
+    this.continueBtn.hidden = true
+    bar.append(this.label, this.continueBtn, this.newsBtn, menu)
     root.append(bar)
     root.ownerDocument.addEventListener('keydown', this.onKey)
   }
@@ -107,6 +112,11 @@ export class Hud {
     this.labelText.textContent = text
     this.icon.replaceChildren(timeIcon(/夕|夜/.test(text)))
     this.label.classList.toggle('night', /夕|夜/.test(text))
+  }
+
+  /** Shows the 続ける button while a no-walk slot waits to start. */
+  setContinue(visible: boolean): void {
+    this.continueBtn.hidden = !visible
   }
 
   /** Shows the news button when today has news; a dot marks it unread. */

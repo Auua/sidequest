@@ -1,0 +1,380 @@
+# Day 22, 夜 at home (Monday 21 December): 母 (`mama`) phones about おせち (a voice call, so the default dialogue
+# presentation, as day21-haruto-call). All profiles (no partner, no gendered wording).
+# Canon before tonight: 母 phoned on Sat 19 Dec (day20-nengajo): 父 had written fewer than half of his 年賀状 (……明日、
+#   書きます). The cold spell (news day 18; day 18 she wrapped the balcony pipe). She goes home at the end of the year
+#   (return_day, day3-family-line / day7-mama-line; unset counts as 29); the return ticket is booked (day16).
+#   母's speech: warm plain casual (〜のよ, 〜わね, 〜なさいね, 〜かしら), calls herself お母さん; the player plain casual.
+# Flow: ring (母 again, two days after Saturday's call) → hello (choice, both fine) → mama_hi (she has started on the
+#   おせち) → dad_cards (父 finally finished his 年賀状 yesterday) → ask_cold (typed target: 夜になると、すごく寒い; a plain
+#   うん、寒い／夜は寒い is correct Japanese and branches to cold_plain, where 母 says it with と, then rejoins;
+#   cold_main: 母's 朝になると、車の窓が凍っている) → osechi_what (choice; etiquette: "I don't need おせち, I don't really
+#   like it" to the one making it is the slip; osechi_again offers the two others) → wish_datemaki | wish_nishime (flag
+#   osechi_dish) → juubako (the target sentence: 大晦日の夜に重箱に詰めて、寒い部屋に置いておくと、三が日はちゃんと持つ)
+#   → leftover (she will give her some to take back) → ask_keep (typed target: 冷蔵庫に入れると、何日ぐらい持つ？; the
+#   question with たら／なら／ば or no condition is correct Japanese and branches to keep_plain, where 母 answers with と)
+#   → when (return_day: 31 → help_late, the おせち will be ready; 28, 29, 30, unset → help_together, they cook on 大晦日)
+#   → bye → bye_reply (choice, both fine) → after → end.
+# Grammar: g-to-shizen (new note, vault "～と (aina kun, väistämätön seuraus)"): cold_main, cold_plain, juubako,
+#   keep_plain; her typed 夜になると寒い／冷蔵庫に入れると何日ぐらい持つ？. Review: g-te-oku (juubako: 置いておく),
+#   g-futsuu-gimon (母's questions without か).
+# Carried over (taught again): 冷える (day13), 冷蔵庫, 年賀状 (day20), 早め (day3), 大晦日 (news), 実家.
+# Etiquette point: telling your mother flatly that you don't need the おせち she spends days making can hurt (hedged:
+#   many young people aren't fond of おせち, and saying which dishes you like is the kind way).
+# Reads: return_day (28|29|30|31; unset → 29). Flags set: osechi_dish = datemaki | nishime (the dish she asked for).
+# New canon (docs/canon.md "Day 22 mama call"): 母 phoned Mon 21 Dec at night; 父 finished his 年賀状 on Sun 20 Dec. 母
+#   makes the おせち every year on the 30th and 大晦日, packs it into the 重箱 on the night of 大晦日 and keeps it in a cold
+#   room (it keeps through 三が日); in the fridge leftovers keep two or three days. Her wish (osechi_dish): 伊達巻 (母 will
+#   make two this year) or 煮しめ (父 likes it too). On 28–30 (or unset) they cook together on 大晦日; on 31 it is ready
+#   when she arrives. 母 will give her some to take back after New Year.
+# Typed answers in full forms; the engine strips leading fillers and a final ね／よ, and expands contractions. A bare
+#   うん skips the reply being drilled and is in no list. 寒くない (not cold) is in no list: the cold spell is canon and
+#   the hints say it is cold.
+# validate warnings kept: "二、三日" (merged so it reads にさんにち; not a headword) and "せる" (the causative 気持ちにさせる in
+#   the etiquette note). おせち is tokenized おせ＋ち (a verb) by kuromoji: the readings key おせち merges it back (with base
+#   おせち), and おせちの／おせちって (which kuromoji splits おせ＋ちの／ちっ) are avoided in texts and accepts.
+id: day22-mama-call
+title: 夜・母からの電話
+review: ai-checked
+start: ring
+readings:
+  土曜日: どようび
+  昨日: きのう
+  一枚: いちまい
+  三十日: さんじゅうにち
+  大晦日: おおみそか
+  重箱: じゅうばこ
+  三が日: さんがにち
+  伊達巻: だてまき
+  煮しめ: にしめ
+  二本: にほん
+  一人: ひとり
+  二、三日: にさんにち
+  何日: なんにち
+  実家: じっか
+  今年: ことし
+  おせち: { reading: おせち, base: おせち }   # tagged as a verb おせる otherwise
+  おせち料理: おせちりょうり                 # one JMdict entry (お節料理); おせ＋ち＋料理 otherwise
+  急に: きゅうに                             # one JMdict entry
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  おせち: 2122790                    # "osechi, New Year's food"
+  急に: { id: 2269050, sense: 2 }    # "suddenly"
+  焼く: { id: 1350600, sense: 2 }    # 伊達巻を焼く: "to roast, to grill" (cook in a pan), not "to burn"
+  ひく: { id: 1169250, sense: 6 }    # 風邪ひかない: 引く "to catch (a cold)", not 轢く
+  代わり: { id: 1590770, sense: 3 }  # その代わり: "compensation, exchange, return" (instead)
+  持つ: { id: 1315720, sense: 4 }    # 三が日は持つ, 何日ぐらい持つ: "to last, to keep" (every 持つ in this quest)
+  伊達巻: { id: 1667710, sense: 2 }  # "datemaki, rolled omelette", not the undersash
+  詰める: { id: 1226510, sense: 1 }  # 重箱に詰める: "to pack into"
+  切る: { id: 1384830, sense: 4 }    # そろそろ切るわね: "to hang up (the phone)", as in day21-haruto-call
+nodes:
+  ring:
+    type: line
+    text: 晩ご飯のあと、スマホが鳴った。母からの電話だ。土曜日にも電話があったのに、どうしたんだろう。
+    source: authored
+    hints:
+      ja: 夜、お母さんから電話が来ました。二日前にも話しました。
+      note: 「鳴る」＝音が出る。「〜のに」＝思っていたことと、ちがう。「どうしたんだろう」＝何があったのかな。
+      en: After dinner my phone rang. It's Mum. She called on Saturday too; I wonder what's up.
+    teach: { words: [鳴る, 電話] }
+    next: hello
+
+  # Both options are fine; they rejoin at mama_hi.
+  hello:
+    type: choice
+    text: 電話に出よう。
+    source: authored
+    hints:
+      ja: お母さんの電話です。家族なので、くだけた言葉で話します。
+      note: 「電話に出る」＝かかってきた電話をとって、話す。家族には「もしもし」のあと、普通形で話します。
+      en: I'll answer.
+    options:
+      - text: もしもし、お母さん？ どうしたの？
+        en: Hello, Mum? What's up?
+        next: mama_hi
+      - text: もしもし。土曜日も電話くれたのに、どうしたの？
+        en: Hello. You called on Saturday too. What's up?
+        next: mama_hi
+
+  mama_hi:
+    type: line
+    speaker: mama
+    text: もしもし。別に何もないのよ。今年も、おせち料理の準備を始めたから、ちょっと聞きたいことがあって。
+    source: authored
+    hints:
+      ja: 何か悪いことがあったのではありません。お正月の料理を作る前に、聞きたいことがあります。
+      note: 「別に何もない」＝特に何もない。「おせち」＝お正月に食べる、特別な料理。「準備」＝前もって用意すること。
+      en: Hello. Oh, nothing's wrong. I've started getting the osechi ready again this year, and there's something I wanted to ask you.
+    teach: { words: [おせち料理, 準備] }
+    next: dad_cards
+
+  dad_cards:
+    type: line
+    speaker: mama
+    text: あ、それから、お父さん、年賀状を昨日やっと全部書いたのよ。土曜日は、半分も書いてなかったのにね。
+    source: authored
+    hints:
+      ja: お父さんは、日曜日に年賀状を全部書きました。土曜日は、まだ少ししか書いていませんでした。
+      note: 「やっと」＝長い時間がかかって、ついに。「半分も〜ない」＝半分より少ない。
+      en: Oh, and your father finally wrote all his New Year's cards yesterday. On Saturday he hadn't even done half!
+    teach: { words: [年賀状, やっと] }
+    next: ask_cold
+
+  # The target: 夜になると、（すごく）寒い／冷える (also 夕方／暗く／日が暮れると, 寒くなる). A plain answer without と (うん、
+  # 寒い, 夜は寒い, すごく冷える) is correct Japanese and branches to cold_plain, where 母 says it with と, then rejoins.
+  ask_cold:
+    type: input
+    speaker: mama
+    text: そっちは寒い？ 夜は冷えるでしょう。
+    source: authored
+    hints:
+      ja: 昼は大丈夫ですが、夜はとても寒いです。「夜になると、すごく寒い」と答えましょう。
+      note: 「〜と、…」＝〜になると、いつも…になる。「夜になると」＝夜が来ると、毎日。家族には普通形で答えます。
+      en: Is it cold where you are? It must get chilly at night. (Say it gets really cold once night comes.)
+    teach: { words: [冷える] }
+    accept:
+      - prefix: [夜になると, うん、夜になると, うん、寒い。夜になると, うん、すごく寒い。夜になると, 昼は大丈夫だけど、夜になると, 昼はいいけど、夜になると, 昼間は暖かいけど、夜になると, 夕方になると, 暗くなると, 日が暮れると, うん、暗くなると, 夜になると部屋が, 夜になると部屋も]
+        core: [すごく寒い, 寒い, とても寒い, かなり寒い, 本当に寒い, すごい寒い, めっちゃ寒い, 本当に寒いの, 寒くなる, 急に寒くなる, すごく寒くなる, 冷える, すごく冷える, 急に冷える, 寒いの, すごく寒いの, 冷えるの]
+    next: cold_main
+    branches:
+      - accept:
+          - prefix: ['', うん、]
+            core: [寒い, すごく寒い, とても寒い, かなり寒い, 本当に寒い, ちょっと寒い, 少し寒い, 夜は寒い, 夜はすごく寒い, 夜は冷える, 夜はすごく冷える, 冷える, すごく冷える, 冷えるよ, 毎晩寒い, 夜は本当に寒い, 昼はいいけど、夜は寒い, 昼は大丈夫だけど、夜は寒い]
+        next: cold_plain
+
+  cold_main:
+    type: line
+    speaker: mama
+    text: そうでしょう。こっちも、朝になると、車の窓が凍っているのよ。暖かくして寝なさいね。
+    source: authored
+    hints:
+      ja: お母さんの所も寒いです。毎朝、車の窓に氷があります。暖かくして寝てね、と言っています。
+      note: 「朝になると、凍っている」＝朝が来ると、いつも凍っている（〜と）。「凍る」＝水が冷たくなって、氷になる。「〜なさいね」＝母のやさしい言い方。
+      en: I bet. Here too, when morning comes, the car windows are frozen. Keep warm when you go to bed.
+    teach: { words: [凍る], grammar: [g-to-shizen] }
+    next: osechi_what
+
+  cold_plain:
+    type: line
+    speaker: mama
+    text: やっぱり。十二月になると、急に寒くなるものね。暖かくして寝なさいね。
+    source: authored
+    hints:
+      ja: 十二月が来ると、毎年、急に寒くなります。暖かくして寝てね、と言っています。
+      note: 「十二月になると、寒くなる」＝十二月が来ると、いつも寒くなる（〜と）。「〜ものね」＝ふつうはそうだ、という気持ち。
+      en: I thought so. When December comes it suddenly gets cold, doesn't it. Keep warm when you go to bed.
+    teach: { words: [急に], grammar: [g-to-shizen] }
+    next: osechi_what
+
+  # Options 1 and 2 are fine and set osechi_dish; option 3 is the slip (its en does not give it away).
+  osechi_what:
+    type: choice
+    speaker: mama
+    text: それでね、今年のおせち、何か食べたいものある？ 毎年、同じものばかりだけど。
+    source: authored
+    hints:
+      ja: お母さんが、お正月の料理で何を食べたいか聞いています。
+      note: 「〜ばかり」＝〜だけ（いつも同じで、ほかがない）。「食べたいものある？」＝食べたいものがありますか（家族の話し方）。
+      en: So, is there anything you'd like in this year's osechi? It's always the same things, though.
+    teach: { grammar: [g-futsuu-gimon] }
+    options:
+      - text: 伊達巻が食べたい！ お母さんの伊達巻、甘くて好きなんだ。
+        en: I want datemaki! I love your datemaki, it's so sweet.
+        next: wish_datemaki
+        effects: { flags: { osechi_dish: datemaki } }
+      - text: 煮しめかな。お母さんの煮しめが、一番好き。
+        en: The nishime, I think. Your nishime is my favourite.
+        next: wish_nishime
+        effects: { flags: { osechi_dish: nishime } }
+      - text: うーん、おせちは要らないかな。あんまり好きじゃないし。
+        en: Hmm, I don't really need osechi. I'm not that into it.
+        next: osechi_again
+        etiquette:
+          ja: おせちは、作るのに何日もかかります。作ってくれる人に「要らない」とだけ言うと、悲しい気持ちにさせることがあります。おせちが苦手な人も多いですが、好きな料理を一つ言うと、気持ちよく話が続きます。
+          en: Osechi takes days to make. Just telling the person who makes it that you don't need it can hurt. Plenty of people aren't keen on osechi, but naming one dish you like keeps the conversation warm.
+
+  osechi_again:
+    type: choice
+    text: ……あ、母が黙ってしまった。毎年、何日もかけて作ってくれているのに。言い直そう。
+    source: authored
+    hints:
+      ja: お母さんは悲しそうです。好きな料理を言いましょう。
+      note: 「黙る」＝何も言わなくなる。「何日もかけて」＝何日も時間を使って。
+      en: ...Oh, Mum's gone quiet. She spends days making it every year. Let me put it another way.
+    teach: { words: [黙る] }
+    options:
+      - text: ごめん、うそうそ。伊達巻が食べたい！ お母さんの伊達巻、甘くて好きなんだ。
+        en: Sorry, just kidding. I want datemaki! I love your datemaki, it's so sweet.
+        next: wish_datemaki
+        effects: { flags: { osechi_dish: datemaki } }
+      - text: ごめん。やっぱり煮しめかな。お母さんの煮しめが、一番好き。
+        en: Sorry. The nishime, actually. Your nishime is my favourite.
+        next: wish_nishime
+        effects: { flags: { osechi_dish: nishime } }
+
+  wish_datemaki:
+    type: line
+    speaker: mama
+    text: 伊達巻ね。じゃあ、今年は二本焼こうかしら。
+    source: authored
+    hints:
+      ja: お母さんは、伊達巻を二つ作ろうと思っています。
+      note: 「伊達巻」＝卵と魚のすり身で作る、甘い卵焼き。「〜かしら」＝〜かな（女の人がよく使う言い方）。
+      en: Datemaki, then. Maybe I'll make two rolls this year.
+    teach: { words: [伊達巻, 焼く] }
+    next: juubako
+
+  wish_nishime:
+    type: line
+    speaker: mama
+    text: 煮しめね。お父さんも好きだから、今年はたくさん作るわね。
+    source: authored
+    hints:
+      ja: お父さんも煮しめが好きです。お母さんは、たくさん作ります。
+      note: 「煮しめ」＝野菜などを、しょうゆで長く煮た料理。
+      en: Nishime, then. Your father likes it too, so I'll make lots this year.
+    teach: { words: [煮しめ] }
+    next: juubako
+
+  juubako:
+    type: line
+    speaker: mama
+    text: おせちは、毎年三十日と大晦日に作るの。大晦日の夜に重箱に詰めて、寒い部屋に置いておくと、三が日はちゃんと持つのよ。
+    source: authored
+    hints:
+      ja: 十二月三十一日の夜に、四角い箱に入れて、寒い部屋に置きます。そうすれば、一月三日まで大丈夫です。
+      note: 「〜と、…」＝〜をすると、いつも…になる。「重箱」＝何段も重ねる、四角い箱。「三が日」＝一月一日から三日まで。「持つ」＝悪くならない。
+      en: I make the osechi every year on the 30th and New Year's Eve. If you pack it into the tiered boxes on New Year's Eve night and leave it in a cold room, it keeps fine through the first three days of the year.
+    teach: { words: [大晦日, 重箱, 詰める, 三が日, 持つ], grammar: [g-to-shizen, g-te-oku] }
+    next: leftover
+
+  leftover:
+    type: line
+    speaker: mama
+    text: 残ったら、あなたがこっちから帰る時に、少し分けてあげるわね。
+    source: authored
+    hints:
+      ja: お正月のあと、おせちが残ったら、少しくれます。
+      note: 「分ける」＝一つのものを、いくつかにする。人にあげる時にも使う。「〜てあげる」＝人のためにする。
+      en: If there's any left, I'll give you some when you head back.
+    teach: { words: [分ける] }
+    next: ask_keep
+
+  # The target: 冷蔵庫に入れると、何日ぐらい持つ？ (also 冷蔵庫だと, どのくらい／いつまで, 大丈夫). The same question with
+  # たら／なら／ば or no condition is correct Japanese and branches to keep_plain, where 母 answers with と.
+  ask_keep:
+    type: input
+    text: こっちに戻ったら、冷蔵庫に入れるしかない。何日ぐらい大丈夫なのか、母に聞いてみよう。
+    source: authored
+    hints:
+      ja: 冷蔵庫に入れたら、何日まで食べられるか聞きます。「冷蔵庫に入れると、何日ぐらい持つ？」と聞きましょう。
+      note: 「〜と、…？」＝〜をすると、どうなる？ 質問にも「〜と」が使えます。家族には「〜か」のない普通形で聞きます。
+      en: Once I'm back here, the fridge is my only option. I'll ask Mum about how many days it's OK. (Ask how long it keeps if you put it in the fridge.)
+    teach: { words: [冷蔵庫] }
+    accept:
+      - prefix: [冷蔵庫に入れると, 冷蔵庫に入れておくと, 冷蔵庫だと, おせちは冷蔵庫に入れると, ねえ、冷蔵庫に入れると]
+        core: [何日ぐらい持つ, 何日くらい持つ, 何日持つ, どのくらい持つ, どれぐらい持つ, どれくらい持つ, いつまで持つ, 何日ぐらい大丈夫, 何日大丈夫, いつまで大丈夫, どのくらい大丈夫, 何日ぐらい持つの, 何日持つの, いつまで持つの, どのくらい持つの, 何日ぐらい大丈夫なの, 何日ぐらい持つかな]
+    next: keep_answer
+    branches:
+      - accept:
+          - prefix: ['', 冷蔵庫で, 冷蔵庫なら, 冷蔵庫に入れたら, 冷蔵庫に入れれば, 冷蔵庫に入れておいたら, おせちは, それって]
+            core: [何日ぐらい持つ, 何日くらい持つ, 何日持つ, どのくらい持つ, いつまで持つ, 何日ぐらい大丈夫, いつまで大丈夫, 何日ぐらい持つの, 何日持つの, どのくらい持つの, いつまで持つの, 何日ぐらい大丈夫なの]
+        next: keep_plain
+
+  keep_answer:
+    type: line
+    speaker: mama
+    text: そうねえ、二、三日かしら。お正月のお料理だから、早めに食べなさいね。
+    source: authored
+    hints:
+      ja: 二日か三日です。早く食べてね、と言っています。
+      note: 「二、三日」＝二日か三日。「早め」＝少し早く。
+      en: Let me think... two or three days, I'd say. It's New Year food, so eat it soon.
+    teach: { words: [早め] }
+    next: when
+
+  keep_plain:
+    type: line
+    speaker: mama
+    text: そうねえ、冷蔵庫に入れると、二、三日は持つわよ。でも、早めに食べなさいね。
+    source: authored
+    hints:
+      ja: 冷蔵庫に入れれば、二日か三日は大丈夫です。でも、早く食べてね。
+      note: 「冷蔵庫に入れると、持つ」＝冷蔵庫に入れれば、いつも悪くならない（〜と）。「早め」＝少し早く。
+      en: Let me think... in the fridge it'll keep for two or three days. But eat it soon.
+    teach: { words: [早め], grammar: [g-to-shizen] }
+    next: when
+
+  # return_day (day3-family-line / day7-mama-line): 31 (大晦日, New Year's Day or later) → help_late; 28, 29, 30 or
+  # unset (counts as 29) → help_together.
+  when:
+    type: branch
+    if: { flag: return_day, equals: 31 }
+    then: help_late
+    else: help_together
+
+  help_together:
+    type: line
+    speaker: mama
+    text: 帰ってきたら、大晦日は一緒に作りましょうね。お母さん一人だと、大変なのよ。
+    source: authored
+    hints:
+      ja: 実家に帰ったら、十二月三十一日にいっしょに料理をしましょう。一人だと大変です。
+      note: 「帰ってきたら」＝実家に着いたあと。「お母さん一人だと」＝お母さんが一人でする時は。
+      en: When you're back, let's make it together on New Year's Eve. It's hard work on my own.
+    teach: { words: [一緒] }
+    next: bye
+
+  help_late:
+    type: line
+    speaker: mama
+    text: 帰ってくるのは遅いから、おせちはもうできてるわね。その代わり、お正月にたくさん食べてちょうだい。
+    source: authored
+    hints:
+      ja: 帰る日が遅いので、その時にはもう料理はできています。だから、たくさん食べてね。
+      note: 「できてる」＝できている（話し言葉）。「その代わり」＝それとは別に、こうして。「〜てちょうだい」＝〜てください（家族へのやさしい言い方）。
+      en: You're coming back late, so the osechi will already be done. Instead, you'll have to eat lots at New Year.
+    teach: { words: [代わり] }
+    next: bye
+
+  bye:
+    type: line
+    speaker: mama
+    text: じゃあ、そろそろ切るわね。風邪ひかないようにね。
+    source: authored
+    hints:
+      ja: 電話を終わります。風邪に気をつけてね、と言っています。
+      note: 「切る」＝電話を終わる。「〜ないようにね」＝〜ないように気をつけてね。
+      en: Well, I'll hang up now. Don't catch a cold.
+    teach: { words: [切る] }
+    next: bye_reply
+
+  # Both options are fine.
+  bye_reply:
+    type: choice
+    text: 母に、何と言って電話を切ろう。
+    source: authored
+    hints:
+      ja: お母さんに、さいごの言葉を言いましょう。
+      note: 「よろしく」＝ここでは「よろしく伝えて」。夜の電話の最後は「おやすみ」。
+      en: What shall I say to Mum before hanging up?
+    options:
+      - text: うん、ありがとう。お母さんもね。おやすみ。
+        en: Yeah, thanks. You too, Mum. Good night.
+        next: after
+      - text: うん。お父さんにも、よろしくね。おやすみ。
+        en: Yeah. Say hi to Dad for me. Good night.
+        next: after
+
+  after:
+    type: line
+    text: 電話を切ると、部屋が急に静かになった。もうすぐ、お正月だ。母のおせちを思い出したら、なんだか、お腹がすいてきた。
+    source: authored
+    hints:
+      ja: 電話が終わりました。お正月が近いです。お母さんの料理を考えたら、おなかがすきました。
+      note: 「静か」＝音がない。「思い出したら」＝思い出した時。「お腹がすく」＝何か食べたくなる。
+      en: When I hung up, the room suddenly went quiet. New Year's almost here. Thinking of Mum's osechi, I've somehow got hungry.
+    teach: { words: [静か, 思い出す] }
+    next: end
+
+  end:
+    type: end

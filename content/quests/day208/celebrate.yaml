@@ -1,0 +1,374 @@
+# Day 208, 夜 at 居酒屋「まるや」 (Friday 25 June 2027; away izakaya; all profiles; story ruling 6; C). The team's
+#   celebration, planned on day 204: go-live this morning (day208-go-live) and 鈴木さん's pass (Sat 19 June, 84 of 70)
+#   together. 七時〜九時, the 個室 at the back, six people: 部長, 中村さん, 高橋さん, 鈴木さん, 藤井さん and the player
+#   (the LINE group of canon 202).
+#   - 鈴木さん orders a 生ビール: he had one on Sat 19 June, alone (canon 202); tonight is the team's first proper toast.
+#     He goes red after half a glass (canon 166) and moves to ウーロン茶.
+#   - The player's drink is a choice (not tracked; canon 61 menu).
+#   - 部長's toast (plain and warm; calls the junior 鈴木さん): the two together. 森課長 phoned 部長 this afternoon.
+#   - 高橋さん (Kansai, 僕): 鈴木さん kept the sixteen-day plan (canon 186, 202) to the end (走り通した).
+#   - The slip: pressing a second drink on the red-faced 鈴木さん (中村さん: 無理に勧めるのは、なし).
+#   - 藤井さん wants to sit the same exam next year and borrows his word cards (canon 202: the cards on the train).
+#   - 中村さん sends 田中さん a photo of the evening.
+#   - At 九時 部長 pays for everyone; tomorrow 十時半 the player meets 佐藤さん and 蓮くん (controller ruling).
+# Canon before today: day 61 (まるや, the drinks menu), 166 (the 個室; 鈴木さん red after one beer), 186 (the plan),
+#   201 (the KitKat), 202 (84点, セキュリティ up to 八割, one 生ビール alone), 208 go-live.
+# Flow: open → staff_order → suzuki_nama → nakamura_tease → suzuki_first → c_drink (not tracked) → buchou_toast →
+#   buchou_mori → t_suzuki → suzuki_reply → n_red → c_cheer (choice; etiquette: pressing another drink →
+#   nakamura_slip → c_cheer_again) → suzuki_oolong → fujii_next → suzuki_yes → nakamura_tanaka → t_inoue →
+#   buchou_player → c_buchou (both fine) → n_bill → close → done.
+# Grammar (bring-back targets, every profile, no variants):
+#   g-toosu: t_suzuki (十六日間の計画を、一日も休まんと走り通した), suzuki_reply (最後まで走り通せて), buchou_player
+#     (よくここまでやり通した). New vs day96 and the go-live quest: an exam plan and a junior's first months as 担当.
+#   g-to-iu-koto-wo (the plan's "if natural"): buchou_mori (受付の仕事がずいぶん楽になったということを、わざわざ伝えて
+#     くださった), nakamura_tanaka (二つとも無事に終わったということを、写真と一緒に送っておく).
+# Speech: 部長 plain and warm (私); 中村さん casual (鈴木くん); 高橋さん polite Kansai (僕, 〜はった, 〜ですわ); 鈴木さん
+#   and 藤井さん polite (鈴木さん 僕); the player polite-casual to the juniors, polite to 部長; no first person, so no
+#   male variants. 店員 接客敬語.
+# Etiquette point (hedged): pressing drinks on someone, especially someone who is already red or doesn't drink much,
+#   is widely seen as unkind today (アルハラ); people let each person drink at their own pace.
+# validate warnings kept: 十六日間, 十時半 (merged, not taught), 走り通す and 単語カード (authored glosses), せる (させて／
+#   持たせて split).
+# Reads: none. Flags set: none.
+id: day208-celebrate
+title: 夜・二つの乾杯
+review: ai-checked
+start: open
+readings:
+  七時: しちじ
+  九時: くじ
+  十時半: じゅうじはん
+  六人: ろくにん
+  一杯: いっぱい
+  十六日間: じゅうろくにちかん
+  八割: はちわり
+  八十四点: はちじゅうよんてん
+  生ビール: なまびーる
+  個室: こしつ
+  森: もり
+  鈴木: すずき
+  田中: たなか
+  中村: なかむら
+  大川商事: おおかわしょうじ
+  主役: しゅやく
+  単語カード: たんごかーど
+  引き出し: { reading: ひきだし, pos: noun, base: 引き出し }
+  休まん: { reading: やすまん, base: 休む }
+  走り通し: { reading: はしりとおし, base: 走り通す }
+  走り通せ: { reading: はしりとおせ, base: 走り通す }
+  やり通し: { reading: やりとおし, base: やり通す }
+senses:
+  走り通す: { gloss: "to run the whole way; to keep going to the end" }   # no JMdict entry (走る＋通す), as day96
+  単語カード: { gloss: "vocabulary flashcards" }   # no JMdict entry
+  生ビール: { gloss: "draught beer" }               # JMdict has only "unpasteurized beer"
+  個室: { id: 1264750, sense: 2 }      # まるやの個室: "private room (in a restaurant)"
+  おかげ: { id: 1001640, sense: 2 }    # 計画のおかげ: "assistance, help" (thanks to)
+  途中: { id: 1582200, sense: 2 }      # 途中で: "in the middle of, midway"
+  番: { id: 2022640, sense: 2 }        # 教える番: "(one's) turn"
+  会計: { id: 1198430, sense: 2 }      # 今日の会計: "bill (at a restaurant)"
+  持つ: { id: 1315720, sense: 7 }      # 会計を持つ: "to bear (expenses), to pay"
+  しまう: { id: 1305380, sense: 3 }    # 引き出しにしまう: "to put away"
+  引き出し: { id: 1601650, sense: 1 }  # "drawer"
+nodes:
+  open:
+    type: line
+    text: 夜七時。まるやの奥の個室に、六人がそろった。今朝の本番と、鈴木さんの合格。今日は、お祝いが二つある。
+    source: authored
+    hints:
+      ja: 夜の七時に、会社の六人が、まるやの部屋に集まりました。今日は、二つのお祝いをします。
+      note: 「そろう」＝来るはずの人が、全部来る。「個室」＝ほかの客と分かれた、一つの部屋。「合格」＝試験に受かること。
+      en: Seven in the evening. All six of us are gathered in Maruya's private room at the back. This morning's go-live and Mr Suzuki's pass. Two things to celebrate today.
+    teach: { words: [そろう, 個室, 合格] }
+    next: staff_order
+
+  staff_order:
+    type: line
+    speaker: izakaya-staff
+    text: いらっしゃいませ。お飲み物は、何になさいますか。
+    source: authored
+    hints:
+      ja: 店の人が、何を飲むか聞いています。
+      note: 「なさいます」＝「します」の尊敬語。「何になさいますか」＝何にしますか。
+      en: Welcome. What would you like to drink?
+    teach: { words: [飲み物] }
+    next: suzuki_nama
+
+  suzuki_nama:
+    type: line
+    speaker: suzuki
+    text: 僕は、生ビールでお願いします！
+    source: authored
+    hints:
+      ja: 鈴木さんは、生ビールを頼みました。
+      note: 「生ビール」＝たるから出す、冷たいビール。「〜でお願いします」＝注文する時の言い方。
+      en: A draught beer for me, please!
+    teach: { words: [生ビール] }
+    next: nakamura_tease
+
+  nakamura_tease:
+    type: line
+    speaker: nakamura
+    text: あれ、鈴木くん、土曜日にも、もう飲んだんでしょ？
+    source: authored
+    hints:
+      ja: 中村さんは、鈴木さんは試験の日に、もうビールを飲んだはずだ、と言っています。
+      note: 「〜んでしょ？」＝そうですよね、と確かめる、話し言葉。
+      en: Hang on, Suzuki, you already had one on Saturday, didn't you?
+    next: suzuki_first
+
+  suzuki_first:
+    type: line
+    speaker: suzuki
+    text: あの日は一人で、一杯だけでしたから。みんなで乾杯するのは、今日が初めてなんです。
+    source: authored
+    hints:
+      ja: 土曜日は、一人で一杯だけ飲みました。チームのみんなと乾杯するのは、今日が最初です。
+      note: 「一杯」＝コップやグラス一つ分。「乾杯」＝お祝いで、グラスを上げて、いっしょに飲むこと。
+      en: That day I was on my own, and only one. Toasting with everyone is a first for me today.
+    teach: { words: [一杯, 乾杯] }
+    next: c_drink
+
+  # Not tracked; any of the three is fine.
+  c_drink:
+    type: choice
+    text: 店員さんが、こちらを見た。
+    source: authored
+    hints:
+      ja: あなたの飲み物を選びましょう。どれでも大丈夫です。
+      note: 「同じもの」＝ほかの人と、同じ飲み物。
+      en: The waiter looks my way.
+    options:
+      - text: 私も、生ビールをお願いします。
+        en: A draught beer for me too, please.
+        next: buchou_toast
+      - text: レモンサワーをお願いします。
+        en: A lemon sour, please.
+        next: buchou_toast
+      - text: ウーロン茶をお願いします。
+        en: An oolong tea, please.
+        next: buchou_toast
+
+  buchou_toast:
+    type: line
+    speaker: yamamoto
+    text: では、私から一言。今朝、大川商事の受付で、新しい画面が無事に動き始めた。それから、鈴木さんの合格だ。二つまとめて……乾杯！
+    source: authored
+    hints:
+      ja: 部長が、乾杯の前に少し話しました。新しいシステムが始まったことと、鈴木さんの合格を、いっしょにお祝いします。
+      note: 「一言」＝短い話。「動き始める」＝動くようになる、使われ始める。「まとめる」＝いくつかのものを、一つにする。
+      en: Right, a word from me. This morning the new screen started working at Okawa Trading's reception. And Mr Suzuki passed. Both together… cheers!
+    teach: { words: [一言, まとめる] }
+    next: buchou_mori
+
+  buchou_mori:
+    type: line
+    speaker: yamamoto
+    text: 午後に、森課長からお電話があってね。受付の仕事がずいぶん楽になったということを、わざわざ伝えてくださったんだ。
+    source: authored
+    hints:
+      ja: 森課長が部長に電話をくれて、受付の仕事が楽になった、と話してくれました。
+      note: 「〜ということを伝える」＝その話（知らせ）を、ほかの人に話す。「わざわざ」＝しなくてもいいのに、特に。「くださる」＝「くれる」の尊敬語。
+      en: Mr Mori phoned this afternoon. He went out of his way to tell me how much easier the work at reception has become.
+    teach: { words: [わざわざ, 楽], grammar: [g-to-iu-koto-wo] }
+    next: t_suzuki
+
+  t_suzuki:
+    type: line
+    speaker: takahashi
+    text: 鈴木さんは、十六日間の計画を、一日も休まんと走り通したんやから。ほんまに、えらいですわ。
+    source: authored
+    hints:
+      ja: 鈴木さんは、十六日の勉強の計画を、休まないで最後まで続けました。高橋さんは、すごいとほめています。
+      note: 「走り通す」＝最後まで止まらないで走る。ここでは、計画を最後まで続けること。「休まんと」＝関西の「休まないで」。「えらい」＝ここでは、すばらしい。
+      en: Mr Suzuki kept to his sixteen-day plan all the way through without missing a single day. Seriously impressive.
+    teach: { words: [計画, 走り通す], grammar: [g-toosu] }
+    next: suzuki_reply
+
+  suzuki_reply:
+    type: line
+    speaker: suzuki
+    text: '{player}さんと作った計画のおかげです。途中で何回も、やめたくなりましたけど……最後まで走り通せて、よかったです。'
+    source: authored
+    hints:
+      ja: あなたといっしょに作った計画があったから、できました。何回もやめたくなりましたが、最後まで続けられて、よかったです。
+      note: 「おかげ」＝その人やものが助けてくれたから。「途中」＝始めと終わりの間。「走り通せる」＝最後まで走ることができる。
+      en: It's thanks to the plan we made together. I wanted to give up plenty of times along the way… but I'm glad I made it to the end.
+    teach: { words: [おかげ, 途中], grammar: [g-toosu] }
+    next: n_red
+
+  n_red:
+    type: line
+    text: そう言う鈴木さんの顔は、グラス半分で、もう真っ赤だ。
+    source: authored
+    hints:
+      ja: 鈴木さんは、ビールを半分しか飲んでいないのに、顔がとても赤くなっています。
+      note: 「真っ赤」＝とても赤い。「グラス半分」＝グラスの半分の量。
+      en: As he says it, his face is already bright red after half a glass.
+    teach: { words: [半分, 真っ赤] }
+    next: c_cheer
+
+  # Option 3 is the etiquette slip (pressing another drink on him). → nakamura_slip.
+  c_cheer:
+    type: choice
+    text: 鈴木さんに、何か言いたい。
+    source: authored
+    hints:
+      ja: 鈴木さんに、お祝いの言葉を言いましょう。鈴木さんは、もう顔が赤いです。
+      note: 「自身」＝その人、本人。「八割」＝十のうちの八。
+      en: I want to say something to Mr Suzuki.
+    options:
+      - text: 本当におめでとう。計画を守ったのは、鈴木さん自身だよ。
+        en: Congratulations, really. You're the one who stuck to the plan.
+        next: suzuki_oolong
+      - text: セキュリティ、八割も取れたんだね。苦手だったのに。
+        en: You got eighty per cent on security, even though it was your weak spot.
+        next: suzuki_oolong
+      - text: 今日は主役なんだから、もう一杯いこう！
+        en: You're the star tonight, so have another!
+        next: nakamura_slip
+        etiquette:
+          ja: お酒を無理に勧めるのは、今では失礼だと考える人が多いです。特に、顔が赤くなっている人や、あまり飲めない人には、勧めないほうがいいでしょう。一人一人が、自分のペースで飲めるようにしましょう。
+          en: Many people today feel that pressing drinks on someone is rude, especially on someone who is already red in the face or doesn't drink much. Let each person drink at their own pace.
+
+  nakamura_slip:
+    type: line
+    speaker: nakamura
+    text: ちょっと、{player}さん（笑）　無理に勧めるのは、なしだよ。鈴木くん、もう真っ赤だし。
+    source: authored
+    hints:
+      ja: 中村さんは、お酒をたくさん飲ませようとするのはよくない、と言っています。鈴木さんは、もう顔が赤いです。
+      note: 「勧める」＝してみてください、と言う。「なし」＝しない、だめ。
+      en: Hey, come on (laughs). No pushing drinks. Suzuki's already bright red.
+    teach: { words: [勧める] }
+    next: c_cheer_again
+
+  c_cheer_again:
+    type: choice
+    text: 鈴木さんは、困ったように笑っている。
+    source: authored
+    hints:
+      ja: お酒を勧めるのはやめて、お祝いの言葉を言いましょう。
+      note: 「困ったように」＝困っている様子で。
+      en: Mr Suzuki is laughing awkwardly.
+    options:
+      - text: ごめん。本当におめでとう。計画を守ったのは、鈴木さん自身だよ。
+        en: Sorry. Congratulations, really. You're the one who stuck to the plan.
+        next: suzuki_oolong
+      - text: ごめん。セキュリティ、八割も取れたんだね。苦手だったのに。
+        en: Sorry. You got eighty per cent on security, even though it was your weak spot.
+        next: suzuki_oolong
+
+  suzuki_oolong:
+    type: line
+    speaker: suzuki
+    text: ありがとうございます。……すみません、次は、ウーロン茶にします。
+    source: authored
+    hints:
+      ja: 鈴木さんは、お礼を言いました。次は、お酒ではない飲み物にします。
+      note: 「次は」＝この後は。「〜にします」＝〜を選びます。
+      en: Thank you. … Sorry, I'll have an oolong tea next.
+    teach: { words: [次] }
+    next: fujii_next
+
+  fujii_next:
+    type: line
+    speaker: fujii
+    text: 鈴木さん、私も来年、同じ試験を受けてみたいです。電車で使っていた単語カード、貸していただけませんか。
+    source: authored
+    hints:
+      ja: 藤井さんも、来年、同じ試験を受けたいです。鈴木さんが電車で勉強していたカードを、借りたいと言っています。
+      note: 「単語カード」＝言葉を覚えるための、小さなカード。「貸していただけませんか」＝「貸してくれませんか」のていねいな言い方。
+      en: Mr Suzuki, I'd like to take the same exam next year too. Could you lend me the word cards you used on the train?
+    teach: { words: [試験, 単語カード, 貸す] }
+    next: suzuki_yes
+
+  suzuki_yes:
+    type: line
+    speaker: suzuki
+    text: もちろんです！　今度は、僕が教える番ですね。
+    source: authored
+    hints:
+      ja: 鈴木さんは、いいですよ、と言いました。今度は、鈴木さんが藤井さんに教えます。
+      note: 「番」＝順番で、自分がする時。「教える番」＝今度は自分が教える時。
+      en: Of course! This time it's my turn to teach.
+    teach: { words: [番] }
+    next: nakamura_tanaka
+
+  nakamura_tanaka:
+    type: line
+    speaker: nakamura
+    text: 田中さんにも、二つとも無事に終わったということを、写真と一緒に送っておくね。はい、みんな、こっち向いて！
+    source: authored
+    hints:
+      ja: 中村さんは、田中さんに、本番も試験もうまくいったと、写真といっしょに知らせます。みんなの写真を撮ります。
+      note: 「〜ということを送る」＝その知らせを、メッセージで送る。「こっち向いて」＝こちらを見て（写真を撮る時の言い方）。
+      en: I'll send Ms Tanaka a photo too, and let her know both went off safely. Right, everyone, look this way!
+    teach: { words: [無事, 一緒], grammar: [g-to-iu-koto-wo] }
+    next: t_inoue
+
+  t_inoue:
+    type: line
+    speaker: takahashi
+    text: そうそう、井上さん、十年使うてはったノートを、今朝、引き出しにしまいはったんですわ。あれは、うれしかったなあ。
+    source: authored
+    hints:
+      ja: 井上さんは、十年使ったノートを、今朝しまいました。高橋さんは、それがうれしかったと言っています。
+      note: 「使うてはった」＝関西の「使っていらっしゃった」。「しまいはった」＝関西の「しまわれた」。「引き出し」＝机の、引いて開ける入れ物。
+      en: Oh yes, this morning Ms Inoue put the notebook she'd used for ten years away in her drawer. That made my day.
+    teach: { words: [引き出し, しまう] }
+    next: buchou_player
+
+  buchou_player:
+    type: line
+    speaker: yamamoto
+    text: '{player}さんも、四月から担当になって、よくここまでやり通した。来月からも、頼むよ。'
+    source: authored
+    hints:
+      ja: 部長は、あなたが四月から担当の仕事を最後までがんばったことを、ほめています。これからもお願いします、と言っています。
+      note: 「担当」＝その仕事をする人。「やり通す」＝始めたことを、最後までする。「頼む」＝お願いする。
+      en: And you, since you took it on in April, you've seen it through this far. I'm counting on you from next month too.
+    teach: { words: [担当, やり通す, 頼む], grammar: [g-toosu] }
+    next: c_buchou
+
+  # Both are fine.
+  c_buchou:
+    type: choice
+    text: みんなが、こちらを見ている。
+    source: authored
+    hints:
+      ja: 部長に答えましょう。どちらでも大丈夫です。
+      note: 「皆さんのおかげ」＝みんなが助けてくれたから。
+      en: Everyone is looking at me.
+    options:
+      - text: ありがとうございます。皆さんのおかげです。
+        en: Thank you. It's all thanks to everyone.
+        next: n_bill
+      - text: はい。来月からも、よろしくお願いいたします。
+        en: Yes. I'll keep at it from next month too.
+        next: n_bill
+
+  n_bill:
+    type: line
+    speaker: yamamoto
+    text: さて、九時だ。今日の会計は、私に持たせてくれ。お祝いだからね。
+    source: authored
+    hints:
+      ja: 九時になりました。部長が、今日はみんなの分を払う、と言っています。
+      note: 「会計」＝店でお金を払うこと。「持つ」＝ここでは、お金を払う。「持たせてくれ」＝私に払わせてほしい。
+      en: Well, it's nine. Let me take care of the bill tonight. It's a celebration.
+    teach: { words: [会計, 持つ] }
+    next: close
+
+  close:
+    type: line
+    text: 店の外に出ると、晴れた夜空に、星が少し見えた。明日は十時半に、佐藤さんと蓮くんと待ち合わせだ。
+    source: authored
+    hints:
+      ja: 店を出ると、空に星が見えました。明日の朝、佐藤さんと蓮くんに会います。
+      note: 「夜空」＝夜の空。「待ち合わせ」＝時間と場所を決めて会うこと。
+      en: Outside, a few stars are showing in the clear night sky. Tomorrow at half past ten I'm meeting Mrs Sato and Ren.
+    teach: { words: [夜空, 星] }
+    next: done
+
+  done:
+    type: end

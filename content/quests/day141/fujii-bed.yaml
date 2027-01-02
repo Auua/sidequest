@@ -1,0 +1,380 @@
+# Day 141, 夜 at home and in room 206 (Monday 19 April 2027; all profiles; C). Story ruling 2: 藤井さん's bed and desk,
+#   due "next week" on day 125, were held up by the spring-move rush (新生活の時期で、配達が遅れた) and come tonight;
+#   until now she slept on a 布団 佐藤さん lent her. The delivery men set up the bed and leave the desk in its box; she
+#   asks the player to help put the desk together (the manual, the screws, a "missing" leg that is taped inside the lid).
+# Canon before today: day 125 (she moved into 206 on Sat 3 Apr with few boxes; bed and desk "next week"; 山口さん: never
+#   put rubbish out the night before; cardboard = 資源ゴミ, first and third Wednesday, by 八時); days 127/139 (佐藤さん's
+#   spare pot; her two mugs from the flea market); the player is in 305, 山口さん in 205 (right below her), 206 is next to
+#   山口さん. Wed 21 Apr is the third Wednesday of April (資源ゴミ).
+# Flow: open → fujii_door → fujii_late → fujii_ask → ask_reply (choice, both fine) → down (target) → delivery_sign →
+#   delivery_go → room → manual (document) → count → fujii_missing (g-nakute-wa-naranai review) → missing_pick (choice,
+#   both fine) → lid (target) → build (g-nakute-wa-naranai review) → screw (target) → leg (target) → leg_design → desk_done
+#   → boxes → boxes_pick (choice; etiquette: carrying the cardboard down tonight → boxes_slip → boxes_again) → fujii_fold
+#   (fujii +1) → close (target) → done.
+# Grammar (bring-back): g-jidoushi-te-iru: down (ドアが開いていて), lid (袋がくっついている), screw (ネジが一本落ちている),
+#   leg (曲がっていませんか), close (電気がついていた) — every path. Review: g-nakute-wa-naranai (fujii_missing, build).
+# Speech: 藤井さん polite to the player; the player casual to her (no first person in her lines, so no male variants;
+#   narration keeps 私); 配達の人 polite service speech.
+# Etiquette point (hedged): in many buildings rubbish goes out on the morning of the collection day; cardboard left out
+#   overnight can get wet or blow about, and neighbours tend to mind.
+# New canon: the bed and desk arrived Mon 19 Apr at about 八時 (delivery held up by the 新生活 rush); she had slept on a
+#   布団 borrowed from 佐藤さん since 3 Apr and returns it tomorrow; the delivery men (two, five more drops tonight) set up
+#   the bed; the desk (組み立て式, white, four slightly curved legs by design) the player and 藤井さん built by about
+#   九時, by the window; the fourth leg was taped inside the lid; she will put the folded cardboard out on Wed 21 Apr
+#   before 八時. A white desk lamp.
+# Reads: none. Flags set: none.
+id: day141-fujii-bed
+title: 夜・藤井さんの机
+review: ai-checked
+start: open
+readings:
+  八時: はちじ
+  九時: くじ
+  藤井: ふじい
+  佐藤: さとう
+  山口: やまぐち
+  新生活: しんせいかつ
+  組み立て: { reading: くみたて, base: 組み立て }
+  ゴミ置き場: ごみおきば
+  組み立て式: くみたてしき
+  説明書: せつめいしょ
+  天板: てんいた
+  四本: よんほん
+  三本: さんぼん
+  二枚: にまい
+  一枚: いちまい
+  十六本: じゅうろっぽん
+  八本: はっぽん
+  一本: いっぽん
+  四本目: よんほんめ
+  段ボール: だんぼーる
+  資源ゴミ: しげんごみ
+  水曜日: すいようび
+  二階: にかい
+  五軒: ごけん
+  二人: ふたり
+  一回: いっかい
+  横板: よこいた
+  明後日: あさって
+  出そう: { reading: だそう, base: 出す }
+  空: { reading: から, pos: noun }
+  開いて: { reading: あいて, base: 開く, baseReading: あく }
+senses:
+  ネジ: 1585010
+  届く: { id: 1457200, sense: 2 }     # 机が届いた: "to be delivered; to arrive"
+  ふた: 1204540                       # 箱のふた: "lid"
+  締める: 1436570                     # ネジを締める: "to tie, to fasten, to tighten"
+  新生活: 1952750
+  裏: 1550190                         # ふたの裏: "opposite side, other side"
+nodes:
+  open:
+    type: line
+    text: 夜、八時すぎ。晩ご飯を食べ終わったころ、玄関のチャイムが鳴った。藤井さんだった。
+    source: authored
+    hints:
+      ja: 夜八時すぎに、だれかが来ました。藤井さんです。
+      note: 「〜終わる」＝最後までする（食べ終わる）。「チャイム」＝玄関のベル。
+      en: Just after eight in the evening, as I finish dinner, the doorbell rings. It's 藤井さん.
+    next: fujii_door
+
+  fujii_door:
+    type: line
+    speaker: fujii
+    text: 夜にすみません。ベッドと机が、やっと届いたんです。
+    source: authored
+    hints:
+      ja: 夜に来て、すみません。ベッドと机が、やっと来ました。
+      note: 「届く」＝送ったものが着く。「やっと」＝長く待って、ついに。
+      en: Sorry to bother you in the evening. My bed and desk have finally come.
+    teach: { words: [届く] }
+    next: fujii_late
+
+  fujii_late:
+    type: line
+    speaker: fujii
+    text: 新生活の時期で、配達がずっと遅れていて……。今までは、佐藤さんにお借りした布団で寝ていたんです。
+    source: authored
+    hints:
+      ja: 春は引っ越しが多いので、配達が遅くなりました。それまで、佐藤さんの布団を借りて寝ていました。
+      note: 「新生活」＝春に、仕事や学校、引っ越しで新しく始まる生活。「配達」＝物を家まで届けること。「お借りする」＝「借りる」の謙譲語。
+      en: With everyone starting new lives this time of year, deliveries have been running late... Until now I've been sleeping on a futon I borrowed from 佐藤さん.
+    teach: { words: [新生活, 配達, 遅れる, 布団] }
+    next: fujii_ask
+
+  fujii_ask:
+    type: line
+    speaker: fujii
+    text: あの、机の組み立てを、少しだけ手伝っていただけませんか。説明書を読んでも、よくわからなくて。
+    source: authored
+    hints:
+      ja: 机を作るのを、手伝ってほしいです。紙の説明を読んでも、わかりません。
+      note: 「組み立て」＝部品を合わせて、一つの物を作ること。「説明書」＝使い方や作り方を書いた紙。「〜ていただけませんか」＝ていねいなお願い。
+      en: Um, could you possibly help me put the desk together, just a little? I've read the instructions, but I can't really follow them.
+    teach: { words: [組み立て, 説明書] }
+    next: ask_reply
+
+  # Both fine.
+  ask_reply:
+    type: choice
+    text: 藤井さんは、申し訳なさそうに頭を下げている。
+    source: authored
+    hints:
+      ja: 藤井さんは、すまないと思っています。手伝うと言いましょう。どちらでもいいです。
+      note: 「申し訳なさそう」＝悪いと思っているような様子。「ドライバー」＝ネジを回す道具。
+      en: 藤井さん is bowing apologetically.
+    options:
+      - text: もちろん。すぐ行くね。
+        en: Of course. I'll come right down.
+        next: down
+      - text: いいよ。ドライバー、持っていくね。
+        en: Sure. I'll bring a screwdriver.
+        next: down
+
+  down:
+    type: line
+    text: 階段で二階に下りると、206のドアが開いていて、配達の人が二人、廊下で待っていた。
+    source: authored
+    hints:
+      ja: 二階に行きました。206のドアは開いたままです。配達の人が二人、外で待っています。
+      note: 「ドアが開いている」＝ドアが開いて、今もそのまま（自動詞＋ている）。「廊下」＝部屋の外の、細長い通り道。
+      en: I go down the stairs to the second floor. The door of 206 is open, and two delivery men are waiting in the corridor.
+    teach: { words: [廊下], grammar: [g-jidoushi-te-iru] }
+    next: delivery_sign
+
+  delivery_sign:
+    type: line
+    speaker: delivery
+    text: ベッドは組み立てて、お部屋に置きました。机は組み立て式ですので、箱のままになります。こちらに、サインをお願いします。
+    source: authored
+    hints:
+      ja: ベッドは作って、部屋に置きました。机は自分で作る物なので、箱に入ったままです。ここに名前を書いてください。
+      note: 「組み立て式」＝自分で組み立てる形の物。「〜のまま」＝変えないで、その状態で。
+      en: We've assembled the bed and put it in the room. The desk is self-assembly, so it stays in its box. Could you sign here, please?
+    teach: { words: [組み立て式] }
+    next: delivery_go
+
+  delivery_go:
+    type: line
+    text: 藤井さんがサインすると、二人は「失礼します」と、急いで階段を下りていった。今夜は、あと五軒回るそうだ。
+    source: authored
+    hints:
+      ja: 名前を書くと、配達の人はすぐ帰りました。今夜、あと五つの家に行くそうです。
+      note: 「軒」＝家を数える言葉。「回る」＝ここでは、順番に何か所も行く。
+      en: As soon as 藤井さん signs, the two of them say "Excuse us" and hurry off down the stairs. They have five more stops tonight, apparently.
+    next: room
+
+  room:
+    type: line
+    text: 部屋の中には、新しいベッドと、大きくて平たい箱が一つ。開けると、板と、ネジの袋と、説明書が入っていた。
+    source: authored
+    hints:
+      ja: 部屋に、ベッドと、大きくて薄い箱があります。中に、板とネジと説明書があります。
+      note: 「平たい」＝うすくて、広い。「ネジ」＝回して、物と物をつなぐ小さい金具。
+      en: In the room there's the new bed and one big, flat box. Inside are boards, a bag of screws and the instructions.
+    teach: { words: [ネジ] }
+    next: manual
+
+  manual:
+    type: line
+    style: document
+    text: 「組み立ての前に　部品がすべてそろっているか、確認してください。　Ａ　天板（一枚）　Ｂ　脚（四本）　Ｃ　横板（二枚）　ネジ（大）十六本　ネジ（小）八本」
+    source: authored
+    hints:
+      ja: 作る前に、部品が全部あるか見てください。上の板が一枚、脚が四本、横の板が二枚、ネジが大きいのと小さいの。
+      note: 「部品」＝組み立てに使う一つ一つの物。「そろう」＝必要な物が全部ある。「天板」＝机のいちばん上の板。
+      en: "Before assembly: check that all parts are present. A: top panel (1). B: legs (4). C: side panels (2). Screws (large): 16. Screws (small): 8."
+    teach: { words: [部品, そろう] }
+    next: count
+
+  count:
+    type: line
+    text: 二人で、部品を床に並べて数えた。天板、横板、ネジ……。脚が、三本しかない。
+    source: authored
+    hints:
+      ja: 部品を全部、床に出して数えました。脚が三本だけです。一本ありません。
+      note: 「並べる」＝いくつかの物を、横に置いていく。「〜しかない」＝それだけで、足りない。
+      en: Together we lay the parts out on the floor and count them. Top panel, side panels, screws... There are only three legs.
+    next: fujii_missing
+
+  fujii_missing:
+    type: line
+    speaker: fujii
+    text: あれ？ 一本、足りません。どうしよう……。お店に電話しなくてはいけませんね。
+    source: authored
+    hints:
+      ja: 脚が一本ありません。お店に電話する必要がある、と藤井さんは思っています。
+      note: 「足りない」＝数が少なくて、十分ではない。「〜なくてはいけない」＝しないとだめ。
+      en: Huh? One's missing. What do I do... I'll have to ring the shop, won't I.
+    teach: { words: [足りる], grammar: [g-nakute-wa-naranai] }
+    next: missing_pick
+
+  # Both fine.
+  missing_pick:
+    type: choice
+    text: 藤井さんが、もうスマホを出している。
+    source: authored
+    hints:
+      ja: 電話する前に、もう一度箱を調べてみよう、と言いましょう。どちらでもいいです。
+      note: 「調べる」＝よく見て、わかろうとする。
+      en: 藤井さん already has her phone out.
+    options:
+      - text: 待って。電話の前に、もう一回、箱の中を見てみよう。
+        en: Wait. Before you ring, let's look in the box once more.
+        next: lid
+      - text: こういうのは、よく箱のどこかに入っているよ。探してみよう。
+        en: With these things it's often tucked somewhere in the box. Let's look.
+        next: lid
+
+  lid:
+    type: line
+    text: 空になった箱を持ち上げると、ふたの裏に、細長い袋がテープでくっついている。中に、四本目の脚が入っていた。
+    source: authored
+    hints:
+      ja: 箱のふたの内側に、長い袋がテープでついていました。その中に、最後の脚がありました。
+      note: 「くっついている」＝くっついて、今もはなれていない（自動詞＋ている）。「ふた」＝箱の上にのせる物。「裏」＝見えない、反対の面。
+      en: When I lift the empty box, there's a long, thin bag taped to the inside of the lid. Inside is the fourth leg.
+    teach: { words: [ふた, 裏, くっつく], grammar: [g-jidoushi-te-iru] }
+    next: build
+
+  build:
+    type: line
+    text: 説明書の順番どおりに、藤井さんが板を押さえて、私がネジを締めていく。隣は山口さんの部屋だ。音がするから、九時までには終わらせなくてはならない。
+    source: authored
+    hints:
+      ja: 藤井さんが板を持って、私がネジを回します。となりの山口さんに音が聞こえるので、九時までに終わる必要があります。
+      note: 「〜どおり」＝〜と同じように。「押さえる」＝動かないように、手で持つ。「締める」＝ネジを回して、かたくとめる。
+      en: Following the instructions step by step, 藤井さん holds the boards and I tighten the screws. 山口さん's flat is next door. It makes noise, so we have to be done by nine.
+    teach: { words: [押さえる, 締める], grammar: [g-nakute-wa-naranai] }
+    next: screw
+
+  screw:
+    type: line
+    text: 三本目の脚を付けたところで、ベッドの下に、ネジが一本落ちているのに気がついた。袋から、こぼれたらしい。
+    source: authored
+    hints:
+      ja: ベッドの下の床に、ネジが一本あります。袋から出てしまったようです。
+      note: 「落ちている」＝落ちて、今もそこにある（自動詞＋ている）。「こぼれる」＝中から外へ出てしまう。
+      en: Just as we fix the third leg, I notice a screw lying under the bed. It must have spilled out of the bag.
+    teach: { grammar: [g-jidoushi-te-iru] }
+    next: leg
+
+  leg:
+    type: line
+    speaker: fujii
+    text: あの……この脚、少し曲がっていませんか。どれも、まっすぐじゃないんです。
+    source: authored
+    hints:
+      ja: 脚の形が、まっすぐではありません。こわれているのか、藤井さんは心配しています。
+      note: 「曲がっている」＝まっすぐではない形になっている（自動詞＋ている）。「まっすぐ」＝曲がっていない。
+      en: Um... isn't this leg a bit bent? None of them are straight.
+    teach: { words: [曲がる], grammar: [g-jidoushi-te-iru] }
+    next: leg_design
+
+  leg_design:
+    type: line
+    text: 説明書の絵を見ると、脚は、もともと少しカーブした形だった。「デザインみたい」と言うと、藤井さんは「よかった……」と笑った。
+    source: authored
+    hints:
+      ja: 説明書の絵の脚も、最初から少し曲がっています。こわれていません。そういう形です。
+      note: 「もともと」＝最初から。「カーブ」＝ゆるく曲がった線。
+      en: 'Looking at the picture in the instructions, the legs were slightly curved to begin with. "Looks like it''s the design," I say, and 藤井さん laughs. "Thank goodness..."'
+    next: desk_done
+
+  desk_done:
+    type: line
+    text: 九時少し前に、白い机ができあがった。窓のそばに置くと、がらんとしていた部屋が、急に「藤井さんの部屋」らしくなった。
+    source: authored
+    hints:
+      ja: 九時前に、机ができました。窓の近くに置くと、物が少なかった部屋が、藤井さんの部屋らしくなりました。
+      note: 「できあがる」＝すっかりできる。「がらんとする」＝物がなくて、広く、さびしい様子。「〜らしい」＝いかにも〜のような。
+      en: A little before nine, the white desk is finished. Set by the window, it suddenly makes the bare room look like 藤井さん's room.
+    next: boxes
+
+  boxes:
+    type: line
+    speaker: fujii
+    text: この段ボール、どうしましょう。今夜のうちに、ゴミ置き場に出しておいたほうがいいですか。
+    source: authored
+    hints:
+      ja: 箱の紙を、今夜、ゴミを出す所に持っていったほうがいいか、藤井さんが聞いています。
+      note: 「段ボール」＝箱に使う、厚い紙。「ゴミ置き場」＝ゴミを出しておく場所。「〜うちに」＝その時間が終わる前に。
+      en: What should I do with this cardboard? Should I take it down to the rubbish area tonight?
+    teach: { words: [段ボール, ゴミ置き場] }
+    next: boxes_pick
+
+  # Option 3 is the etiquette slip (its en is literal) → boxes_slip → boxes_again (the other two). Wed 21 Apr is the
+  # third Wednesday (資源ゴミ, by 八時; canon day 125).
+  boxes_pick:
+    type: choice
+    text: 今日は月曜日だ。
+    source: authored
+    hints:
+      ja: 段ボールは資源ゴミです。第一と第三の水曜日の朝、八時までに出します。今週の水曜日は、第三水曜日です。
+      note: 「資源ゴミ」＝もう一度使える紙やびんなどのゴミ。「たたむ」＝広げた物を、小さく折る。
+      en: Today is Monday.
+    options:
+      - text: 段ボールは資源ゴミだから、水曜日の朝、八時までに出すんだよ。それまで、たたんでおこう。
+        en: Cardboard is recycling, so it goes out on Wednesday morning by eight. Let's fold it up until then.
+        next: fujii_fold
+      - text: 明後日の水曜日が、資源ゴミの日だよ。たたんで、部屋の隅に置いておいたら？
+        en: The day after tomorrow, Wednesday, is recycling day. Why not fold it and keep it in a corner of the room?
+        next: fujii_fold
+      - text: 夜のうちに出しておけば、朝が楽だよ。一緒に下まで持っていこう。
+        en: If you put it out tonight, the morning's easier. Let's carry it down together.
+        next: boxes_slip
+        etiquette:
+          ja: 多くの建物では、ゴミはその日の朝に出すことになっています。前の晩から出しておくと、ぬれたり、風で飛んだりすることがあり、近所の人がいやがることも多いです。
+          en: In many buildings rubbish goes out on the morning of collection day. Left out from the night before, it can get wet or blow about, and neighbours often mind.
+
+  boxes_slip:
+    type: line
+    text: 言ってから、思い出した。ゴミ置き場の張り紙に、「どれも当日の朝八時までに出してください」と書いてある。前の晩に出してはいけないのだ。
+    source: authored
+    hints:
+      ja: ゴミは、出す日の朝に出します。前の日の夜に出してはいけません。
+      note: 「張り紙」＝かべなどにはってある紙のお知らせ。「当日」＝その日。
+      en: "The moment it's out, I remember the notice at the rubbish area: put everything out by 8 a.m. on the day. The night before is not allowed."
+    teach: { words: [張り紙, 当日] }
+    next: boxes_again
+
+  boxes_again:
+    type: choice
+    text: 言い直そう。
+    source: authored
+    hints:
+      ja: 段ボールは水曜日の朝に出す、と言い直しましょう。
+      note: 「言い直す」＝もう一度、正しく言う。
+      en: Let me take that back.
+    options:
+      - text: ごめん、まちがえた。資源ゴミは水曜日の朝、八時までだよ。それまで、たたんでおこう。
+        en: Sorry, my mistake. Recycling goes out Wednesday morning, by eight. Let's fold it up until then.
+        next: fujii_fold
+      - text: やっぱり、水曜日の朝に出そう。たたんで、部屋の隅に置いておいたら？
+        en: Actually, let's put it out on Wednesday morning. Why not fold it and keep it in a corner of the room?
+        next: fujii_fold
+
+  fujii_fold:
+    type: line
+    speaker: fujii
+    text: 水曜日の朝、八時までですね。ノートに書いておきます。明日は、佐藤さんに布団をお返しして、ちゃんとお礼を言わなくちゃ。
+    source: authored
+    hints:
+      ja: 水曜日の朝に出します。明日、佐藤さんに布団を返して、ありがとうと言います。
+      note: 「お返しする」＝「返す」の謙譲語。「〜なくちゃ」＝「〜なくては（いけない）」の話し言葉。
+      en: Wednesday morning, by eight. I'll write that down. Tomorrow I must give 佐藤さん her futon back and thank her properly.
+    effects: { relationships: { fujii: 1 } }
+    next: close
+
+  close:
+    type: line
+    text: 「本当に、ありがとうございました」と何度も頭を下げる藤井さんに手を振って、ドアを閉める前に振り返ると、新しい机の上で、白いスタンドの電気がもうついていた。
+    source: authored
+    hints:
+      ja: 藤井さんは何回もありがとうと言いました。帰る時に見ると、机の上のライトが、もう明るくなっていました。
+      note: 「電気がついている」＝電気がついて、明るいまま（自動詞＋ている）。「振り返る」＝うしろを見る。「スタンド」＝机に置く明かり。
+      en: '藤井さん bows again and again: "Thank you so much." I wave, and as I look back before shutting the door, the white lamp on the new desk is already on.'
+    teach: { words: [振り返る], grammar: [g-jidoushi-te-iru] }
+    next: done
+
+  done:
+    type: end

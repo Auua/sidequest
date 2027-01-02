@@ -1,0 +1,414 @@
+# Day 77, 昼 at 中央公園 (away `park`; Sunday 14 February 2027, Valentine's Day): she gives ハルト the 本命 (story
+#   ruling 7; f-m only; C T). Other profiles skip this slot (romance is f-m only).
+# Canon before today: day63-ume (f-m: 梅まつり with ハルト, white plum at their best, red mostly in bud, 見ごろ
+#   mid-February; ハルト is 寒がり; he suggested staying till the plum looked red at sunset); day69 (practice truffles; the
+#   six-piece window box for ハルト's 本命, 八百二十五円; flag choco_ribbon = red | brown); day 75 (Fri 12 Feb, ruling 5:
+#   she left work at five and made the 本命 生チョコ that night; 生チョコ keeps about three days in the fridge); day 76
+#   (Sat 13 Feb: lunch at his parents' home; his mother friendly, "like a friend"; his father quiet, warmer at the end).
+#   Week 11 news: the red plums at 中央公園 at their best; the 梅まつり runs to Sun 21 Feb, 9:00–16:00.
+# New canon: they met at the station and walked to 中央公園 (meeting time not named); the red plum (紅梅) are at their
+#   best, the park full of families and couples. Last night his mother sent ハルト a LINE (he shows it to her): thanks for
+#   coming; nervous as she was, she greeted them properly and his mother was very happy; his father, a man of few words,
+#   was smiling the whole time; "come again, the two of you". ハルト: his 親父 said 「いい子だな」 three times after she
+#   left. She gave him the 本命: six squares of 生チョコ in the window box (ribbon per choco_ribbon), carried with a
+#   保冷剤; he asked when she made it (Friday night, after work); he ate one at once (better than shop chocolate) and
+#   promised a proper return on White Day (ホワイトデー、ちゃんとお返しするから; 14 Mar). They walked on under the red
+#   plum, hand in hand, to see them red at sunset; she decides to write his parents a thank-you message tonight
+#   (day77-thanks-message).
+# Flow: arrive → bag → h_red → look (choice, both fine) → h_mom → mom_line (document: his mother's LINE) → react (choice,
+#   both fine; partner +1) → h_dad → chance → give (choice; etiquette: calling it 義理チョコ as a joke → give_again with
+#   the two remaining) → h_open → br_red → br_brown → box_red | box_brown | box_none → h_when (input; 金曜日の夜 /
+#   おととい) → h_when_ok → h_eat → practice → h_white → wd (choice, both fine) → h_walk → close → done.
+# Grammar (coverage map row for day 77, new; note created here):
+#   g-nagaramo (vault "～ながらも (vaikka, kirjallinen myonnytys)"): mom_line (緊張しながらも, 少ないながらも), chance
+#   (緊張しながらも), box_* (小さいながらも). Ruling 8: also taught in day77-sato-friend-choco (all profiles).
+# Speech: ハルト casual male (俺, 〜な, マジ, すげえ, 〜って); the player casual to him; his mother's LINE to her son
+#   friendly, a little careful in writing (ながらも fits a written message).
+# Etiquette point: 義理チョコ is chocolate given out of obligation (coworkers); calling a partner's chocolate 義理, even as
+#   a joke, can disappoint (hedged).
+# validate warnings kept: ハルト (the partner's name), LINE (no JMdict entry), 二月十四日 (a merged date), ハッピー
+#   バレンタイン (a loan phrase in the options), 渡せる (potential of 渡す; JMdict lists the base verb), すげえ
+#   (merged; authored gloss under senses, not in JMdict).
+# Relationships: partner +1 on react. Reads: choco_ribbon (red | brown; unset → box_none, no colour named).
+#   Flags set: none.
+id: day77-valentine
+title: 昼・紅梅とバレンタイン
+review: ai-checked
+profiles: [f-m]
+start: arrive
+readings:
+  紅梅: こうばい
+  見ごろ: みごろ
+  二月十四日: にがつじゅうよっか
+  生チョコ: なまちょこ
+  保冷剤: ほれいざい        # split 保冷＋剤 otherwise
+  先々週: せんせんしゅう
+  母さん: かあさん
+  親父: おやじ
+  口数: くちかず
+  LINE: らいん
+  本命: ほんめい
+  義理チョコ: ぎりちょこ    # kuromoji splits it; merged so the card is the JMdict word
+  ホワイトデー: ほわいとでー
+  手作り: てづくり
+  金曜: きんよう
+  一個: いっこ
+  六つ: むっつ
+  二人: ふたり          # また二人で: read ににん otherwise
+  すげえ: すげえ        # kuromoji splits すげ＋え, and え links to 得る
+  笑: わら              # （笑） is read わら (えみ otherwise)
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  本命: { id: 1523250, sense: 3 }       # "chocolate given to a man on Valentine's day out of genuine sentiment"
+  お返し: { id: 1002640, sense: 1 }     # ホワイトデーのお返し: "return gift"
+  生チョコ: 2738300                     # "mixture of chocolate, cream and liquor (ganache)"
+  すげえ: { gloss: "wow, amazing (casual すごい)" }
+  口数: 1578670                         # くちかず: "number of words a person speaks"
+  うまい: { id: 1310460, sense: 2 }     # "delicious, tasty"
+  期待: { id: 1220570, sense: 1 }       # "expectation, anticipation, hope"
+nodes:
+  arrive:
+    type: line
+    text: 二月十四日、日曜日。バレンタインデー。ハルトと駅で待ち合わせて、中央公園まで歩いてきた。紅梅が見ごろで、公園は家族連れやカップルでいっぱいだ。
+    source: authored
+    hints:
+      ja: 今日はバレンタインデーです。ハルトと公園に来ました。赤い梅の花が、ちょうどきれいな時です。
+      note: 「紅梅」＝赤やピンクの花が咲く梅。「見ごろ」＝見るのにいちばんいい時。「待ち合わせる」＝時間と場所を決めて会う。
+      en: Sunday 14 February. Valentine's Day. I met Haruto at the station and we walked to Chuo Park. The red plum are at their best, and the park is packed with families and couples.
+    teach: { words: [紅梅, 見ごろ, 待ち合わせる] }
+    next: bag
+
+  bag:
+    type: line
+    text: バッグの中には、金曜日の夜に作った生チョコ。保冷剤と一緒に、窓つきの箱に入れてきた。ちゃんと渡せるかな。
+    source: authored
+    hints:
+      ja: バッグに、おととい作ったチョコが入っています。冷たいものと一緒に入れてきました。
+      note: 「生チョコ」＝チョコと生クリームで作る、やわらかいチョコ。「保冷剤」＝物を冷たくしておくためのもの。「窓つき」＝窓（中が見える透明なところ）がある。
+      en: In my bag is the ganache chocolate I made on Friday night. I brought it in the window box, with an ice pack. I hope I manage to give it to him properly.
+    teach: { words: [生チョコ, 保冷剤] }
+    next: h_red
+
+  h_red:
+    type: line
+    speaker: partner
+    text: 先々週来た時は白いのばっかりだったのに、今日は赤いのがすげえ咲いてるな。
+    source: authored
+    hints:
+      ja: 二週間前は白い梅ばかりでした。今日は赤い梅がたくさん咲いています。
+      note: 「先々週」＝先週の前の週。「〜ばっかり」＝〜ばかり（話し言葉）。「すげえ」＝すごく（男性のくだけた言い方）。
+      en: The week before last it was all white ones, but today the red ones are out like crazy.
+    teach: { words: [先々週, 咲く] }
+    next: look
+
+  # Both are fine.
+  look:
+    type: choice
+    text: 赤い花の向こうに、青い空が見える。
+    source: authored
+    hints:
+      ja: 梅を見て、思ったことを言いましょう。
+      note: 「向こう」＝前のほうの、少し遠いところ。
+      en: Beyond the red blossom, I can see blue sky.
+    options:
+      - text: 本当だ。紅梅も、きれいだね。
+        en: You're right. The red plum are lovely too.
+        next: h_mom
+      - text: 赤いのも、いい匂い。写真撮ろうか。
+        en: The red ones smell nice too. Shall we take a photo?
+        next: h_mom
+
+  h_mom:
+    type: line
+    speaker: partner
+    text: そうだ。昨日の夜、母さんからLINE来てさ。{player}に見せようと思って。
+    source: authored
+    hints:
+      ja: きのうの夜、ハルトのお母さんからメッセージが来ました。ハルトはそれを見せたいと言っています。
+      note: 「〜てさ」＝話を続ける時の、くだけた言い方。「見せる」＝人に見えるようにする。
+      en: Oh, right. Mum sent me a LINE last night. I thought I'd show you.
+    teach: { words: [見せる] }
+    next: mom_line
+
+  mom_line:
+    type: line
+    style: document
+    text: |-
+      今日はありがとう。{player}さん、緊張しながらも、きちんとごあいさつしてくれて、お母さん、本当にうれしかったです。
+      お父さんも、口数は少ないながらも、ずっとにこにこしていたのよ。
+      {player}さんに、よろしく伝えてね。また二人でいらっしゃい。
+    source: authored
+    hints:
+      ja: お母さんは、あなたが緊張していたけれど、ちゃんとあいさつしてくれて、うれしかったと書いています。お父さんも、あまり話さなかったけれど、ずっと笑顔でした。
+      note: 「〜ながらも」＝〜けれど、それでも（少し書き言葉）。「口数」＝話す言葉の量。「口数が少ない」＝あまり話さない。「にこにこ」＝やさしく笑っている様子。
+      en: "Thank you for today. Nervous as she was, she greeted us so properly, and it made me really happy. Dad too: a man of few words, but he was smiling the whole time. Give her my best. Come again, the two of you."
+    teach: { words: [口数, きちんと, にこにこ], grammar: [g-nagaramo] }
+    next: react
+
+  # Both are fine.
+  react:
+    type: choice
+    text: 胸が、じんわり温かくなった。
+    source: authored
+    hints:
+      ja: うれしい気持ちをハルトに伝えましょう。
+      note: 「じんわり」＝少しずつ、ゆっくり広がる様子。
+      en: A slow warmth spreads through my chest.
+    options:
+      - text: よかった……。すごく緊張してたから、ほっとした。
+        en: Thank goodness... I was so nervous. What a relief.
+        next: h_dad
+        effects: { relationships: { partner: 1 } }
+      - text: お父さん、にこにこしてたんだ。うれしい。
+        en: Your dad was smiling? That makes me happy.
+        next: h_dad
+        effects: { relationships: { partner: 1 } }
+
+  h_dad:
+    type: line
+    speaker: partner
+    text: 親父なんか、{player}が帰ったあと「いい子だな」って三回も言ってたらしいよ（笑）
+    source: authored
+    hints:
+      ja: お父さんは、あなたが帰ったあとで、「いい子だ」と何回も言っていたそうです。
+      note: 「親父」＝自分の父（男性のくだけた言い方）。「〜なんか」＝例えば〜は（少し驚いた気持ち）。「〜らしい」＝聞いた話では〜。
+      en: Dad, of all people, apparently said "she's a good one" three times after you left (lol).
+    teach: { words: [親父] }
+    next: chance
+
+  chance:
+    type: line
+    text: 今だ。ハルトへの本命チョコ。緊張しながらも、バッグから箱を出した。
+    source: authored
+    hints:
+      ja: 今、チョコを渡そうと思いました。緊張していますが、箱を出しました。
+      note: 「本命」＝本当に好きな人。「本命チョコ」＝好きな人にあげるチョコ。「〜ながらも」＝〜けれど、それでも。
+      en: Now's the moment. Haruto's chocolate, the real thing. Nervous as I am, I take the box out of my bag.
+    teach: { words: [本命], grammar: [g-nagaramo] }
+    next: give
+
+  give:
+    type: choice
+    text: 何と言って渡そう？
+    source: authored
+    hints:
+      ja: 気持ちが伝わるように、素直に渡しましょう。
+      note: 「素直に」＝気持ちをそのまま。
+      en: What shall I say as I give it to him?
+    options:
+      - text: はい、これ。ハッピーバレンタイン。
+        en: Here, this is for you. Happy Valentine's.
+        next: h_open
+      - text: これ、手作りしたの。よかったら、食べて。
+        en: I made this. I hope you'll eat it.
+        next: h_open
+      - text: はい、義理チョコ（笑）
+        en: Here you go, courtesy chocolate (lol).
+        next: give_again
+        etiquette:
+          ja: 「義理チョコ」は、職場の人などに、お礼や付き合いの気持ちであげるチョコです。恋人に渡す時は、冗談でも「義理」と言うと、相手が少しがっかりすることがあります。素直に渡すほうが、気持ちが伝わります。
+          en: 義理チョコ is chocolate given out of courtesy, to coworkers and the like. Calling a partner's chocolate 義理, even as a joke, can leave them a little disappointed; handing it over plainly gets the feeling across.
+
+  give_again:
+    type: choice
+    text: 「え、義理……？」ハルトの顔が、一瞬くもった。冗談だって、ちゃんと言わなきゃ。
+    source: authored
+    hints:
+      ja: ハルトは少しがっかりしました。冗談だと言って、もう一度渡しましょう。
+      note: 「一瞬」＝とても短い時間。「くもる」＝（顔が）少し暗くなる。
+      en: '"Huh, courtesy...?" For a moment his face clouds over. I''d better tell him it was a joke.'
+    options:
+      - text: ごめん、冗談！ 本命だよ。手作りしたの。
+        en: Sorry, just joking! It's the real thing. I made it myself.
+        next: h_open
+      - text: うそうそ。はい、ハッピーバレンタイン。
+        en: Kidding, kidding. Here, happy Valentine's.
+        next: h_open
+
+  h_open:
+    type: line
+    speaker: partner
+    text: え、これ、手作り？ マジか……すげえうれしい。開けていい？
+    source: authored
+    hints:
+      ja: ハルトは、手で作ったチョコだと知って、とても喜んでいます。開けてもいいか聞いています。
+      note: 「手作り」＝店で買わないで、自分の手で作ったもの。「マジか」＝本当か（くだけた言い方）。
+      en: Wait, you made this? Seriously... I'm so happy. Can I open it?
+    teach: { words: [手作り] }
+    next: br_red
+
+  br_red:
+    type: branch
+    if: { flag: choco_ribbon, equals: red }
+    then: box_red
+    else: br_brown
+
+  br_brown:
+    type: branch
+    if: { flag: choco_ribbon, equals: brown }
+    then: box_brown
+    else: box_none
+
+  box_red:
+    type: line
+    text: ハルトが、赤いリボンをそっとほどいた。箱は小さいながらも、窓の向こうに生チョコが六つ、きれいに並んでいる。
+    source: authored
+    hints:
+      ja: ハルトが赤いリボンを取りました。小さい箱ですが、中にチョコが六つ、きれいに入っています。
+      note: 「ほどく」＝結んであるものを、ゆるめて取る。「〜ながらも」＝〜けれど、それでも。「並ぶ」＝順番に、横や縦に置いてある。
+      en: Haruto gently unties the red ribbon. The box may be small, but through the window six squares of chocolate sit in neat rows.
+    teach: { words: [ほどく, 並ぶ], grammar: [g-nagaramo] }
+    next: h_when
+
+  box_brown:
+    type: line
+    text: ハルトが、茶色のリボンをそっとほどいた。箱は小さいながらも、窓の向こうに生チョコが六つ、きれいに並んでいる。
+    source: authored
+    hints:
+      ja: ハルトが茶色のリボンを取りました。小さい箱ですが、中にチョコが六つ、きれいに入っています。
+      note: 「ほどく」＝結んであるものを、ゆるめて取る。「〜ながらも」＝〜けれど、それでも。「並ぶ」＝順番に、横や縦に置いてある。
+      en: Haruto gently unties the brown ribbon. The box may be small, but through the window six squares of chocolate sit in neat rows.
+    teach: { words: [ほどく, 並ぶ], grammar: [g-nagaramo] }
+    next: h_when
+
+  box_none:
+    type: line
+    text: ハルトが、リボンをそっとほどいた。箱は小さいながらも、窓の向こうに生チョコが六つ、きれいに並んでいる。
+    source: authored
+    hints:
+      ja: ハルトがリボンを取りました。小さい箱ですが、中にチョコが六つ、きれいに入っています。
+      note: 「ほどく」＝結んであるものを、ゆるめて取る。「〜ながらも」＝〜けれど、それでも。「並ぶ」＝順番に、横や縦に置いてある。
+      en: Haruto gently unties the ribbon. The box may be small, but through the window six squares of chocolate sit in neat rows.
+    teach: { words: [ほどく, 並ぶ], grammar: [g-nagaramo] }
+    next: h_when
+
+  # Typed: when she made it. Friday night (bag) = おととい = the 12th; all go on. 昨日 (the visit) and 今朝 are misses.
+  h_when:
+    type: input
+    speaker: partner
+    text: すげえ、店のみたい。これ、いつ作ったの？
+    source: authored
+    hints:
+      ja: 作った日を答えましょう。金曜日の夜です。「金曜日の夜に作ったの」と言えます。
+      note: 「いつ」＝何日、何曜日、何時か。今日は日曜日なので、金曜日は「おととい」です。
+      en: "Wow, it looks like it's from a shop. When did you make it? (Answer: Friday night.)"
+    # Two grids: a time that takes に (金曜日の夜に作った), and おととい／二日前 that need no に. Every pair reads naturally; the bare times are
+    #   plain answers (a grid core cannot be empty).
+    accept:
+      - 金曜日の夜
+      - うん、金曜日の夜
+      - 金曜の夜
+      - うん、金曜の夜
+      - 金曜日
+      - うん、金曜日
+      - 金曜
+      - うん、金曜
+      - おとといの夜
+      - うん、おとといの夜
+      - 十二日
+      - うん、十二日
+      - 十二日の夜
+      - うん、十二日の夜
+      - 金曜日の夜中
+      - うん、金曜日の夜中
+      - 金曜の夜中
+      - うん、金曜の夜中
+      - おととい
+      - うん、おととい
+      - 二日前
+      - うん、二日前
+      - prefix: [金曜日の夜, 金曜の夜, 金曜日, 金曜, おとといの夜, 十二日, 十二日の夜, 金曜日の夜中, 金曜の夜中, うん、金曜日の夜, うん、金曜の夜, うん、金曜日, うん、金曜, うん、おとといの夜, うん、十二日, うん、十二日の夜, うん、金曜日の夜中, うん、金曜の夜中]
+        core: [です, に作った, に作ったの, に作ったんだ, に作りました, に作っておいた, に頑張って作った, 、仕事のあとに作った, 、仕事の後に作った, 、会社から帰って作った]
+      - prefix: [おととい, 二日前, うん、おととい, うん、二日前]
+        core: [です, 作った, 作ったの, 作ったんだ, 作りました, 作っておいた, に作った, の夜に作った, 、仕事のあとに作った, 、仕事の後に作った, 、会社から帰って作った]
+    next: h_when_ok
+
+  h_when_ok:
+    type: line
+    speaker: partner
+    text: 金曜の夜？ 仕事で疲れてたのに……ありがとな。
+    source: authored
+    hints:
+      ja: ハルトは、仕事のあとで疲れていたのに作ってくれて、ありがとう、と言っています。
+      note: 「疲れる」＝体や心の力がなくなる。「〜のに」＝思ったことと違う時に使う。「ありがとな」＝ありがとう（男性のくだけた言い方）。
+      en: Friday night? You must've been worn out from work... thanks.
+    teach: { words: [疲れる] }
+    next: h_eat
+
+  h_eat:
+    type: line
+    speaker: partner
+    text: 一個、今食べていい？ ……うまい。店のより、うまいかも。
+    source: authored
+    hints:
+      ja: ハルトは一つ食べました。とてもおいしいと言っています。店のチョコよりおいしいかもしれません。
+      note: 「うまい」＝おいしい（くだけた言い方。男性がよく使う）。「〜かも」＝〜かもしれない。
+      en: Can I eat one now? ...That's good. Maybe better than shop chocolate.
+    teach: { words: [うまい] }
+    next: practice
+
+  practice:
+    type: line
+    text: 先週、練習しておいて、本当によかった。ハルトがおいしそうに食べるのを見て、こっちまでうれしくなる。
+    source: authored
+    hints:
+      ja: 先週も一度作って、練習しました。ハルトがおいしそうに食べているので、あなたもうれしいです。
+      note: 「〜ておく」＝前もって〜する。「こっちまで」＝わたしも（相手と同じように）。
+      en: I'm so glad I practised last week. Watching Haruto eat it with such relish makes me happy too.
+    teach: { words: [練習] }
+    next: h_white
+
+  h_white:
+    type: line
+    speaker: partner
+    text: ホワイトデー、ちゃんとお返しするから。期待してて。
+    source: authored
+    hints:
+      ja: ハルトは、三月十四日にお返しをすると言っています。
+      note: 「ホワイトデー」＝三月十四日。バレンタインデーのお返しをする日。「お返し」＝もらったものに対してあげるもの。「期待」＝いいことを待つ気持ち。
+      en: I'll give you something proper back on White Day. Look forward to it.
+    teach: { words: [ホワイトデー, お返し, 期待] }
+    next: wd
+
+  # Both are fine.
+  wd:
+    type: choice
+    text: ハルトが、少し照れたように笑った。
+    source: authored
+    hints:
+      ja: ホワイトデーについて答えましょう。
+      note: 「照れる」＝はずかしそうにする。
+      en: Haruto smiles, looking a little bashful.
+    options:
+      - text: うん、楽しみにしてるね。
+        en: Okay, I'll look forward to it.
+        next: h_walk
+      - text: 気にしなくていいよ。でも、ちょっと期待しとく（笑）
+        en: You don't have to. But I'll look forward to it a little (lol).
+        next: h_walk
+
+  h_walk:
+    type: line
+    speaker: partner
+    text: なあ、もうちょっと歩こう。夕方になったら、また梅が赤く見えるかもしれないし。
+    source: authored
+    hints:
+      ja: ハルトは、もう少し歩きたいと言っています。夕方になると、梅がもっと赤く見えるかもしれません。
+      note: 「なあ」＝人に話しかける時の言葉（男性のくだけた言い方）。「〜し」＝理由を一つ言う形。
+      en: Hey, let's walk a bit more. The plum might look red again come the evening.
+    teach: { words: [夕方] }
+    next: close
+
+  close:
+    type: line
+    text: 手をつないで、紅梅の下をゆっくり歩いた。お母さんのLINE、うれしかったな。今夜は、ご両親にお礼のメッセージを書こう。
+    source: authored
+    hints:
+      ja: ハルトと手をつないで、梅の下を歩きました。今夜、ハルトの両親にお礼を書こうと思いました。
+      note: 「手をつなぐ」＝手と手を持つ。「お礼」＝ありがとうの気持ちを伝えること。
+      en: Hand in hand, we stroll slowly under the red plum. His mum's LINE made me so happy. Tonight I'll write his parents a thank-you message.
+    teach: { words: [つなぐ, お礼] }
+    next: done
+
+  done:
+    type: end

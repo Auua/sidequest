@@ -1,0 +1,313 @@
+# Day 85, 夕方 at the 薬局 next to 駅前のクリニック (Monday 22 February 2027; station away slot `pharmacy`, all profiles;
+#   story ruling 1; T). Today's news: the cedar pollen peaks this week. On the way home from work (after
+#   day85-farewell-organiser, where she sneezed over her memo) she stops at the pharmacy from day 68: her masks are
+#   nearly gone and the anti-itch eye drops (day 68) are almost empty; she still has some of the non-drowsy tablets.
+# Canon before today: day 51 (眼科 dry-eye drops; she doesn't wear contact lenses), day 68 (this pharmacy: the non-drowsy
+#   tablets 千五百八十円, one twice a day; anti-itch drops 七百八十円, up to four times a day; tips: mask and glasses,
+#   laundry indoors, pillowcase every other day; お薬手帳).
+# Flow: open (六時半; news: peak this week) → need (マスクはもちろん、目薬も買わなければならない) → queue (choice;
+#   etiquette: standing right behind the customer at the counter → queue_again with the two good ways to wait) →
+#   corner (document: the 花粉対策 shelf) → mask_staff (店員: 花粉はもちろん、ほこりも) → mask_choice (both fine) →
+#   pharm_hi (typed: the same eye drops as last time) → pharm_techou (お薬手帳: 二月五日; tablets left?) → pills_q (typed:
+#   まだあります → pills_ok; もうすぐなくなります branches to pills_buy) → daily_q (typed, なければなりません review: 花粉が
+#   少ない日も、毎日飲まなければなりませんか) → pharm_daily → pharm_mask_tip (the nose wire; take it off by the ear loops;
+#   a new one every day) → pay (choice: bag or not, both fine) → close (送別会の日も、マスクはもちろん、ティッシュも) → done.
+# Grammar (coverage map row for day 85, status new; note created here):
+#   g-wa-mochiron (vault "～はもちろん (puhumattakaan)"): need (マスクはもちろん、目薬も), mask_staff (花粉はもちろん、
+#     ほこりも), close (マスクはもちろん、ティッシュも).
+#   Review: g-nakereba-naranai (need 買わなければならない; her typed daily_q 飲まなければなりませんか; pharm_daily).
+# Carried over: 花粉, 花粉症, 目薬, かゆみ止め, お薬手帳, 飲み薬 (day 68).
+# Registers: 薬剤師 and 店員 接客敬語 (お待たせいたしました, ございます, 〜ていただけます); the player polite.
+# Medical content stays at what a pharmacist says over the counter: OTC antihistamines work better taken every day through
+#   the season, even on lighter days (hedged: 〜ほうが…と言われています); see an 耳鼻科 if it gets worse.
+# Etiquette point: at a pharmacy counter, people talk about their medicines and symptoms; waiting right behind them can feel
+#   intrusive, so people wait behind the floor line or a little apart (hedged).
+# Not repeated from day 68: no sneeze choice, no glasses / laundry / pillowcase tips, no medicine choice.
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 85 masks").
+# validate warnings kept: the merged prices, dates and counts (read right by readings:).
+id: day85-masks
+title: 夕方・花粉のマスク
+review: ai-checked
+start: open
+readings:
+  六時半: ろくじはん
+  二月五日: にがついつか
+  お薬手帳: おくすりてちょう
+  三十枚入り: さんじゅうまいいり
+  七枚入り: ななまいいり
+  九百八十円: きゅうひゃくはちじゅうえん
+  三百九十八円: さんびゃくきゅうじゅうはちえん
+  千九百八十円: せんきゅうひゃくはちじゅうえん
+  一日: いちにち
+  一枚: いちまい
+  一箱: ひとはこ
+  一週間分: いっしゅうかんぶん
+  三日分: みっかぶん
+  四月: しがつ
+  花粉症: かふんしょう
+  飲み薬: のみぐすり
+  かゆみ止め: かゆみどめ
+  三月五日: さんがついつか
+  小さめ: ちいさめ
+  お年寄り: おとしより
+  耳鼻科: じびか
+  お待ち: { reading: おまち, base: 待つ }
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  ピーク: 1106180                    # 花粉のピーク: "peak" (not ピーク "peek")
+  ほこり: 1565750                    # 花粉もほこりも: 埃 "dust" (not 誇り)
+  ひも: { id: 1487970, sense: 1 }    # 耳のひも: "string, cord"
+  外す: { id: 1203270, sense: 1 }    # マスクを外す: "to take off"
+  すき間: { id: 1253790, sense: 1 }  # すき間ができる: "gap"
+  寄る: { id: 1219680, sense: 3 }    # 薬局に寄った: "to stop by"
+  会計: { id: 1198430, sense: 4 }    # お会計: "settlement (of a bill), payment"
+  お年寄り: 2859199                  # merged by readings:
+nodes:
+  open:
+    type: line
+    text: 夕方六時半。会社の帰りに、クリニックの隣の薬局に寄った。今朝のニュースによると、スギの花粉は今週がピークらしい。今日は朝から、くしゃみが止まらなかった。
+    source: authored
+    hints:
+      ja: 仕事のあと、薬局に来ました。ニュースでは、今週がいちばん花粉が多いそうです。今日は朝から、くしゃみが出ていました。
+      note: 「寄る」＝どこかへ行く途中で、ほかの所に行く。「ピーク」＝いちばん多い時、いちばん高い所。「〜によると」＝〜から聞いた話では。
+      en: Half past six in the evening. On my way home from work, I've stopped at the pharmacy next to the clinic. According to this morning's news, the cedar pollen peaks this week. I've been sneezing non-stop since the morning.
+    teach: { words: [寄る, ピーク] }
+    next: need
+
+  need:
+    type: line
+    text: 家のマスクは、あと二枚しかない。目薬も、もうすぐなくなる。今日は、マスクはもちろん、目薬も買わなければならない。
+    source: authored
+    hints:
+      ja: マスクが少ししか残っていません。目薬もあまりありません。マスクと目薬の両方を買います。
+      note: 「〜はもちろん、〜も」＝前のことは当たり前で、後ろのことも。「〜なければならない」＝しないとだめだ。「なくなる」＝もう残っていない。
+      en: I've only got two masks left at home. My eye drops are nearly finished too. Today I need eye drops as well as masks, obviously.
+    teach: { grammar: [g-wa-mochiron, g-nakereba-naranai] }
+    next: queue
+
+  # Options 1 and 2 are fine; option 3 is the etiquette slip (waiting right behind the customer at the counter); its en is
+  # literal. queue_again offers only the two good ways.
+  queue:
+    type: choice
+    text: カウンターでは、お年寄りの女の人が、薬剤師さんと薬の話をしている。床には「こちらでお待ちください」と書いた線がある。
+    source: authored
+    hints:
+      ja: 前の人が、薬剤師と話しています。床に、待つ所の線があります。どこで待ちますか。
+      note: 「お年寄り」＝年をとった人（ていねいな言い方）。「床」＝部屋の下の、歩く所。「線」＝細く長く引いたもの。
+      en: At the counter, an elderly woman is talking to the pharmacist about her medicine. On the floor there's a line marked "Please wait here".
+    teach: { words: [お年寄り, 床, 線] }
+    options:
+      - { text: 線の後ろで、順番を待つ。, en: "Wait my turn behind the line.", next: corner }
+      - { text: 少し離れて、棚を見ながら待つ。, en: "Wait a little way off, looking at the shelves.", next: corner }
+      - text: カウンターのすぐ後ろに立って待つ。
+        en: Wait standing right behind her at the counter.
+        next: queue_again
+        etiquette:
+          ja: 薬局のカウンターでは、自分の体や薬の話をします。すぐ後ろで待つと、話が聞こえてしまうので、いやだと思う人もいます。床の線の後ろや、少し離れた所で待つことが多いです。
+          en: At a pharmacy counter, people talk about their health and their medicine. Waiting right behind them means you can hear it all, which some people dislike. People usually wait behind the floor line or a little way off.
+
+  # After the slip: only the two good ways to wait.
+  queue_again:
+    type: choice
+    text: ……女の人が、ちらっとこちらを見て、声を小さくした。悪いことをした。下がろう。
+    source: authored
+    hints:
+      ja: 前の人の話が聞こえない所で、待ちましょう。
+      note: 「ちらっと」＝短く、少しだけ。「下がる」＝後ろへ動く。
+      en: …The woman glances round at me and lowers her voice. That wasn't nice of me. I'll step back.
+    options:
+      - { text: 線の後ろまで下がって、順番を待つ。, en: "Step back behind the line and wait my turn.", next: corner }
+      - { text: 少し離れて、棚を見ながら待つ。, en: "Wait a little way off, looking at the shelves.", next: corner }
+
+  corner:
+    type: line
+    style: document
+    text: |-
+      【花粉対策コーナー】
+      花粉用マスク（ふつうサイズ）　三十枚入り　九百八十円
+      花粉用マスク（小さめサイズ）　七枚入り　三百九十八円
+      花粉用めがね　千九百八十円
+      ※マスクは、毎日新しいものを使いましょう。
+    source: authored
+    hints:
+      ja: 花粉のためのマスクやめがねがあります。マスクは三十枚と七枚の箱があります。
+      note: 「対策」＝困ったことに前もって準備すること。「〜枚入り」＝その数が入っている。「小さめ」＝少し小さい。
+      en: "[Hay fever corner] Pollen masks (regular size), pack of 30: ¥980 / Pollen masks (small size), pack of 7: ¥398 / Pollen glasses: ¥1,980 / *Use a new mask every day."
+    teach: { words: [対策, 小さめ] }
+    next: mask_staff
+
+  mask_staff:
+    type: line
+    speaker: 店員
+    text: マスクをお探しですか。こちらの花粉用は、花粉はもちろん、ほこりも通しにくくなっております。鼻のところに、すき間ができにくい形なんですよ。
+    source: authored
+    hints:
+      ja: お店の人が、花粉用のマスクを説明しています。花粉もほこりも入りにくいです。鼻のところに、あいている所ができにくいです。
+      note: 「ほこり」＝部屋などにたまる、小さいごみ。「通す」＝中に入れる、向こうへ行かせる。「すき間」＝物と物の間の、あいている所。
+      en: Are you looking for masks? These pollen ones keep out dust as well as pollen, of course. They're shaped so that gaps don't open up around the nose.
+    teach: { words: [ほこり, 通す, すき間], grammar: [g-wa-mochiron] }
+    next: mask_choice
+
+  # Both fine (the season runs to April; or a small pack in the smaller size).
+  mask_choice:
+    type: choice
+    text: 花粉は、四月ごろまで飛ぶらしい。どちらにしよう。
+    source: authored
+    hints:
+      ja: どちらでもいいです。好きなほうを選びましょう。
+      note: 「〜ごろまで」＝だいたいその時まで。「〜にします」＝〜に決めます。
+      en: The pollen apparently keeps flying until about April. Which shall I get?
+    options:
+      - { text: 三十枚入りのふつうサイズにします。, en: "I'll take the pack of 30, regular size.", next: pharm_hi }
+      - { text: 七枚入りの小さめサイズにします。, en: "I'll take the pack of 7, small size.", next: pharm_hi }
+
+  # What she wants: 前と同じ目薬（かゆみ止めの目薬）をください／が欲しいんですが, 目薬がなくなりそうなんです, with 実は／
+  # 前にここで… in front. Rejected: はい, 目薬 (bare), マスクください (she has the masks already; tested).
+  pharm_hi:
+    type: input
+    speaker: 薬剤師
+    text: お待たせいたしました。こんばんは。今日は、どうされましたか？
+    source: authored
+    hints:
+      ja: 前にもらった目薬が、もうすぐなくなります。「前と同じかゆみ止めの目薬をください」と言いましょう。
+      note: 「どうされましたか」＝どうしましたか（尊敬語）。「前と同じ」＝前のと変わらない。「〜が欲しいんですが」＝〜がほしいです、とやわらかく言う言い方。
+      en: Sorry to keep you waiting. Good evening. What can I do for you today?
+    accept:
+      - 前と同じかゆみ止めの目薬をください
+      - prefix: ['', 実は、, 前にここでもらった, 二月に, 二月にもらった, この前もらった]
+        core: [前と同じかゆみ止めの目薬をください, 前と同じ目薬をください, 前と同じかゆみ止めの目薬が欲しいんですが, 前と同じ目薬が欲しいんですが,
+          かゆみ止めの目薬をください, かゆみ止めの目薬が欲しいんですが, 目薬がなくなりそうなんです, 目薬がもうすぐなくなるんです, 目薬がなくなりそうなので、同じのをください,
+          前と同じ目薬をお願いします, 前と同じかゆみ止めの目薬をお願いします, かゆみ止めの目薬をお願いします, 前と同じ目薬はありますか, かゆみ止めの目薬はありますか,
+          目薬が欲しいんですが, 目薬をください, 同じ目薬をください, 同じ目薬をお願いします, 目薬がもうすぐなくなりそうなんです, 前と同じ目薬が欲しいです, かゆみ止めの目薬が欲しいです, 前と同じかゆみ止めの目薬が欲しいです]
+    next: pharm_techou
+
+  pharm_techou:
+    type: line
+    speaker: 薬剤師
+    text: お薬手帳を拝見しますね。……二月五日に、かゆみ止めの目薬と、眠くなりにくい飲み薬をお出ししていますね。同じ目薬をご用意します。飲み薬のほうは、まだ残っていますか？
+    source: authored
+    hints:
+      ja: 薬剤師がお薬手帳を見ました。二月五日に、目薬と飲み薬を買いました。同じ目薬を出してくれます。飲み薬がまだあるか、聞いています。
+      note: 「拝見する」＝見る（謙譲語）。「お出ししています」＝出しました（謙譲語）。「ご用意します」＝準備します。「残る」＝使わないで、まだある。
+      en: Let me look at your medication notebook. …On 5 February you were given anti-itch eye drops and a non-drowsy oral medicine. I'll get you the same drops. Do you still have some of the tablets left?
+    teach: { words: [用意, 残る] }
+    next: pills_q
+
+  # Two natural answers (R15): まだあります (a week's worth) → pills_ok; もうすぐなくなります → pills_buy (a second box).
+  # Both rejoin at daily_q. Rejected: はい alone (ambiguous after a yes/no question with a follow-up; tested), 目薬です.
+  pills_q:
+    type: input
+    text: 飲み薬は、箱にまだ一週間分ぐらい残っている。
+    source: authored
+    hints:
+      ja: 飲み薬はまだ一週間分あります。「まだ一週間分ぐらいあります」と答えましょう。
+      note: 「一週間分」＝一週間で使う量。「残っている」＝まだある。
+      en: There's still about a week's worth of tablets left in the box.
+    accept:
+      - まだ一週間分ぐらいあります
+      - prefix: ['', はい、, はい、まだ, まだ]
+        core: [一週間分ぐらいあります, 一週間分あります, 一週間分ぐらい残っています, 一週間分残っています, 残っています, あります, 少しあります, 少し残っています,
+          一週間分ぐらいあるので大丈夫です, 残っているので大丈夫です, あるので大丈夫です, 一週間ぐらいあります, 一週間分ほどあります]
+      - prefix: ['', はい、]
+        core: [まだ大丈夫です, 飲み薬はまだあります, 飲み薬はまだ残っています, 飲み薬は大丈夫です]
+    next: pills_ok
+    branches:
+      - accept:
+          - prefix: ['', いいえ、, いえ、, あ、]
+            core: [もうすぐなくなります, もうすぐなくなりそうです, あまり残っていません, 少ししか残っていません, 飲み薬もください, 飲み薬もお願いします,
+              もうすぐなくなるので、飲み薬もください, もうすぐなくなるので、飲み薬もお願いします, 飲み薬も一緒にください, あまりないので、飲み薬もください]
+        next: pills_buy
+
+  pills_ok:
+    type: line
+    speaker: 薬剤師
+    text: 一週間分ですね。では、今日は目薬だけにしましょう。なくなる前に、またいらしてください。
+    source: authored
+    hints:
+      ja: 飲み薬はまだあるので、今日は目薬だけです。飲み薬がなくなる前に、また来てください。
+      note: 「〜だけにする」＝それしか買わない。「いらしてください」＝来てください（尊敬語）。
+      en: A week's worth, then. In that case, just the eye drops today. Come back before you run out.
+    next: daily_q
+
+  pills_buy:
+    type: line
+    speaker: 薬剤師
+    text: かしこまりました。では、同じ飲み薬も一箱ご用意しますね。
+    source: authored
+    hints:
+      ja: 薬剤師は、同じ飲み薬をもう一つ出してくれます。
+      note: 「かしこまりました」＝わかりました（お店の人のていねいな言い方）。「一箱」＝箱一つ。
+      en: Certainly. Then I'll get you another box of the same tablets too.
+    next: daily_q
+
+  # The なければなりません review: 花粉が少ない日も、毎日飲まなければなりませんか (also ないといけませんか, 雨の日も,
+  # 飲んだほうがいいですか, 続けなければなりませんか). Rejected: はい, ありがとうございます (tested): she has a question.
+  daily_q:
+    type: input
+    text: 今週は花粉が多いけど、雨の日は少ない。そんな日も、薬を飲むのかな。聞いてみよう。
+    source: authored
+    hints:
+      ja: 「花粉が少ない日も、毎日飲まなければなりませんか」と聞きましょう。
+      note: 「〜なければなりませんか」＝しないとだめですか、と聞く言い方。「〜ないといけませんか」も同じ意味です。
+      en: There's a lot of pollen this week, but less on rainy days. Do I take the tablets on days like that too? I'll ask.
+    accept:
+      - 花粉が少ない日も、毎日飲まなければなりませんか
+      - prefix: ['', 飲み薬は、, あの、飲み薬は、, 花粉が少ない日も、, 雨の日も、, 飲み薬は、花粉が少ない日も、, 飲み薬は、雨の日も、, 症状が軽い日も、, くしゃみが出ない日も、]
+        core: [毎日飲まなければなりませんか, 飲まなければなりませんか, 毎日飲まないといけませんか, 飲まないといけませんか, 毎日飲んだほうがいいですか, 飲んだほうがいいですか,
+          毎日飲むんですか, 飲むんですか, 毎日飲みますか, 飲みますか, 毎日飲まなければいけませんか, 飲まなければいけませんか, 続けて飲んだほうがいいですか,
+          続けなければなりませんか, 毎日続けたほうがいいですか, 飲まなくてもいいですか, 毎日飲まなくてもいいですか, 毎日飲む必要がありますか, 飲まなくてはいけませんか, 毎日飲まなくてはいけませんか, 飲まなくてはなりませんか]
+    next: pharm_daily
+
+  pharm_daily:
+    type: line
+    speaker: 薬剤師
+    text: 毎日飲まなければならない、という決まりはありませんが、花粉の季節は、症状が軽い日も続けて飲むほうが、ひどくなりにくいと言われています。ひどくなったら、耳鼻科で診てもらってくださいね。
+    source: authored
+    hints:
+      ja: 必ず毎日飲む、というルールはありません。でも、花粉の季節は、くしゃみが少ない日も飲むほうがいいです。ひどくなったら、耳や鼻の病院に行きます。
+      note: 「決まり」＝ルール。「症状」＝病気の時の、体の様子（くしゃみ、鼻水など）。「続ける」＝やめないで、ずっとする。「耳鼻科」＝耳・鼻・のどの病院。
+      en: There's no rule that you have to take them every day, but during the pollen season it's said that carrying on even on lighter days stops it getting bad. If it gets worse, see an ear, nose and throat doctor.
+    teach: { words: [決まり, 症状, 続ける, 耳鼻科], grammar: [g-nakereba-naranai] }
+    next: pharm_mask_tip
+
+  pharm_mask_tip:
+    type: line
+    speaker: 薬剤師
+    text: それから、マスクは、鼻のところのワイヤーを、鼻の形に合わせて曲げてくださいね。外す時は、前のところをさわらないで、耳のひもを持ってください。一日一枚、新しいものを使いましょう。
+    source: authored
+    hints:
+      ja: マスクの鼻のところの細い金を、鼻に合わせて曲げます。とる時は、耳のひもを持ちます。前はさわりません。マスクは毎日新しくします。
+      note: 「ワイヤー」＝細い金の線。「曲げる」＝まっすぐな物を、まがった形にする。「外す」＝つけていた物をとる。「ひも」＝細く長い、物をしばる物。
+      en: "And with the masks, bend the wire over the nose to fit its shape. When you take one off, don't touch the front: hold the ear loops. Use a new one each day."
+    teach: { words: [ワイヤー, 曲げる, 外す, ひも] }
+    next: pay
+
+  # Both fine (her own bag, or a paper bag).
+  pay:
+    type: choice
+    speaker: 薬剤師
+    text: お会計は、こちらの金額になります。袋はご利用ですか？
+    source: authored
+    hints:
+      ja: 袋がいるか聞いています。どちらでもいいです。
+      note: 「お会計」＝お金を払うこと。「金額」＝お金の数。「ご利用ですか」＝使いますか（ていねいな言い方）。
+      en: Your total is shown here. Would you like a bag?
+    teach: { words: [会計, 金額] }
+    options:
+      - { text: 大丈夫です。自分の袋があります。, en: "I'm fine. I've got my own bag.", next: close }
+      - { text: はい、お願いします。, en: "Yes, please.", next: close }
+
+  close:
+    type: line
+    text: 外に出て、さっそく新しいマスクをつけた。ワイヤーを鼻に合わせると、本当にすき間がない。三月五日の送別会も、まだ花粉の季節だ。当日は、マスクはもちろん、ティッシュも忘れないようにしよう。
+    source: authored
+    hints:
+      ja: 新しいマスクをつけました。すき間がありません。三月五日の送別会の日も、花粉が飛んでいます。マスクとティッシュを持っていきます。
+      note: 「さっそく」＝すぐに。「合わせる」＝ぴったりにする。「〜はもちろん、〜も」＝前のことは当たり前で、後ろのことも。「〜ようにしよう」＝気をつけてそうしよう。
+      en: Outside, I put on one of the new masks straight away. With the wire fitted to my nose, there really isn't a gap. The farewell party on 5 March will still be pollen season. On the day, I mustn't forget tissues, let alone a mask.
+    teach: { grammar: [g-wa-mochiron] }
+    next: done
+
+  done:
+    type: end

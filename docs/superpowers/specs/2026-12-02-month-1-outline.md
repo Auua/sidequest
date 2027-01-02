@@ -36,7 +36,7 @@ Days 1–3 exist. This outline plans the rest of the first in-game month, from T
 
 ## Calendar
 
-Day N's date = 29 November + N. Types: **C** choices, **T** typed, **D** reading a document, **P** phone/LINE, **B** body map. Grammar names are the vault's own notes (by their Japanese pattern). "News" is the morning article (see the News screen section); its words can feed the day's quests.
+Day N's date = 29 November + N. Types: **C** choices, **T** typed, **D** reading a document, **P** phone/LINE, **B** body map. Grammar names are the vault's own notes (by their Japanese pattern). Target grammar from day 15 on follows `2026-12-19-grammar-coverage-map.md`: **bold** = a new target (the point's first planned day, at most three a day), plain = review of a point introduced earlier. "News" is the morning article (see the News screen section); its words can feed the day's quests.
 
 ### Week 1 — 3–6 December: settling in, the aquarium date
 
@@ -49,7 +49,7 @@ Day N's date = 29 November + N. Types: **C** choices, **T** typed, **D** reading
 
 *(My call)* Branches from Day 1:
 - `aquarium_date` not set → day 6's date is the zoo (same slots, different scene).
-- `aquarium_date` and `weekend_busy` → ハルト already said 来週末 on Day 2, so day 6 is a trip to the zoo to see the panda cub (the day-6 news) and the aquarium moves to **day 14 (Sun 13 Dec)**, replacing `day14-clothes` (the coat moves to day 20's shopping). Day 5's LINE plans whichever comes first.
+- `aquarium_date` and `weekend_busy` → ハルト already said 来週末 on Day 2, so day 6 is a trip to the zoo to see the panda cub (the day-6 news) and the aquarium moves to **day 14 (Sun 13 Dec)**, replacing `day14-clothes` on that path (canon: on the clothes path the coat is bought on day 14; day 20's shopping is the Christmas present, day20-gift). Day 5's LINE plans whichever comes first.
 - `promised_to_cook` not set → day 7 is cooking 肉じゃが for herself and inviting ハルト next time (same grammar).
 
 ### Week 2 — 7–13 December: a release, a new junior, a cold
@@ -68,26 +68,26 @@ Day N's date = 29 November + N. Types: **C** choices, **T** typed, **D** reading
 
 | Day | Date | News | Quests | Target grammar | Carry-over |
 |---|---|---|---|---|---|
-| 15 | Mon 14 Dec | 交通事故 — a crash on the main road, drivers urged to slow down | `day15-incident` office 朝: production incident, finding the cause (C T D) · `day15-report` office 夕方: the incident report (D T) | N（物・事）が／はV受身形 (データが消された) · 〜によって · 普通形かどうか · …のは N です | リリース (day 8); 田中先輩, the junior |
-| 16 | Tue 15 Dec | 忘年会シーズン — year-end parties, train safety at night | `day16-speech-ask` office 昼: 部長 asks her to give the toast at the 忘年会 (C) · `day16-family-tickets` home 夜: family LINE — did you buy the train ticket? (P) | V(辞書形/ない形)ようにしています · まだVていません | 〜とく, 切符, 新幹線 (day 3 family) |
-| 17 | Wed 16 Dec | 地元のパン屋 — a local bakery wins a prize (good news) | `day17-kohai-mistake` office 昼: the junior's mistake, advising gently (C T) · `day17-bakery` bakery 夕方: the prize-winning bread, what's in it (C T) | N(raaka-aine)から作られます · Vても／もし～たら／いくら～ても | the junior (week 2); news words |
-| 18 | Thu 17 Dec | 寒波 — another cold spell | `day18-birthday` office 昼: a coworker's birthday, who gave what (C D) · `day18-toast-practice` home 夜: practising the toast (T) | N（人）にあげます／もらいます · 普通形と思います · S1が、S2 | the toast (day 16) |
-| 19 | Fri 18 Dec | 忘年会 — the busiest party night of the year | `day19-bonenkai` izakaya 夜: the party — 乾杯, the toast, pouring drinks, 無礼講 trap (C T) · `day19-after` home 夜: LINE ハルト after the party (P) | 普通形でしょう（↘） · 普通形でしょう？ · とても／あまり | toast (days 16, 18); `buchou`, `tanaka` |
-| 20 | Sat 19 Dec | クリスマスマーケット — a market opens in the park (good news) | `day20-gift` station shops 昼: choosing a Christmas present for ハルト (C T) · `day20-market` park 夕方: the Christmas market from the news (C T) · `day20-nengajo` home 夜: writing 年賀状 (D T) | Vば〜ほど · …たら、…た | 〜と書いてあります (week 2) |
+| 15 | Mon 14 Dec | 交通事故 — a crash on the main road, drivers urged to slow down | `day15-incident` office 朝: production incident, finding the cause (C T D) · `day15-report` office 夕方: the incident report (D T) | **N（物・事）が／はV受身形 (データが消された)** · **普通形かどうか** · **…のは N です** | リリース (day 8); 田中先輩, the junior |
+| 16 | Tue 15 Dec | 忘年会シーズン — year-end parties, train safety at night | `day16-speech-ask` office 昼: 部長 asks her to give the toast at the 忘年会 (C) · `day16-family-tickets` home 夜: family LINE — did you buy the train ticket? (P) | **V(辞書形/ない形)ようにしています** · **普通形＋んですが、～** · **まだVていません** | 〜とく, 切符, 新幹線 (day 3 family) |
+| 17 | Wed 16 Dec | 地元のパン屋 — a local bakery wins a prize (good news) | `day17-kohai-mistake` office 昼: the junior's mistake, advising gently (C T) · `day17-bakery` bakery 夕方: the prize-winning bread, what's in it (C T) | **Vても／もし～たら／いくら～ても** · **N(raaka-aine)から作られます／造られます** · **〜によって** | the junior (week 2); news words |
+| 18 | Thu 17 Dec | 寒波 — another cold spell | `day18-birthday` office 昼: a coworker's birthday, who gave what (C D) · `day18-toast-practice` home 夜: practising the toast (T) | **N（人）にあげます／もらいます** · **N（行事・機会）に＋V（あげる・くれる・もらう）** · **S1が、S2** · 普通形と思います | the toast (day 16) |
+| 19 | Fri 18 Dec | 忘年会 — the busiest party night of the year | `day19-bonenkai` izakaya 夜: the party — 乾杯, the toast, pouring drinks, 無礼講 trap (C T) · `day19-after` home 夜: LINE ハルト after the party (P) | **普通形でしょう（↘）** · **とても／あまり** · **普通形でしょう？** | toast (days 16, 18); `buchou`, `tanaka` |
+| 20 | Sat 19 Dec | クリスマスマーケット — a market opens in the park (good news) | `day20-gift` station shops 昼: choosing a Christmas present for ハルト (C T) · `day20-market` park 夕方: the Christmas market from the news (C T) · `day20-nengajo` home 夜: writing 年賀状 (D T) | **Vば〜ほど** · **N(音・におい・味・声・気)＋がする** · **…たら、…た** | 〜と書いてあります (week 2) |
 
 ### Week 4 — 21–28 December: Christmas, cleaning, the last work day
 
 | Day | Date | News | Quests | Target grammar | Carry-over |
 |---|---|---|---|---|---|
-| 21 | Sun 20 Dec | ボランティア — volunteers clean the riverbank (good news) | `day21-osoji-plan` home 昼: planning the 大掃除, what to buy (C T) · `day21-supermarket` super 夕方: cleaning things and food for the week (T) · `day21-haruto-call` home 夜: phone call with ハルト, Christmas plans (P) | 他動詞Vて-form あります · V(意向形)と思っています | counters (day 1); ゴミの日 (day 1) |
-| 22 | Mon 21 Dec | 帰省ラッシュ予想 — trains will be crowded from the 26th | `day22-handover` office 昼: year-end handover, what's done and not (C T) · `day22-mama-call` home 夜: phone call with 母 about おせち (C) | Vなくてはならない／Vなくてはいけない · ～と | まだ／もう (week 2); 母 (day 3) |
-| 23 | Tue 22 Dec | 冬至 — the winter solstice, ゆず湯 | `day23-yuzu` super 夕方: ゆず and かぼちゃ for 冬至 (C T) · `day23-sento` 銭湯 夜: ゆず湯 at the public bath, bath rules (D C) | ～たら · ～なら | `sato` (she recommends the 銭湯) |
-| 24 | Wed 23 Dec | イルミネーション — record visitors at the station lights | `day24-standup` office 朝: last stand-up before Christmas (C) · `day24-plan` home 夜: LINE with ハルト, tomorrow's plan (P) | ～ば · 「S」と言います／普通形と言いました | 朝会 (day 1) |
-| 25 | Thu 24 Dec | クリスマスイブ | `day25-leave-on-time` office 夕方: leaving on time, お先に失礼します with a reason (C T) · `day25-christmas` restaurant 夜: Christmas Eve dinner, exchanging gifts (C T) | Vてくる／Vていく（suunta） · Vてあげます／Vてもらいます／Vてくれます | お先に失礼します (day 2); the gift (day 20) |
-| 26 | Fri 25 Dec | 病院のサンタ — Santa visits a children's ward (good news) | `day26-bug` office 昼: a small bug before the holiday (C T) · `day26-thanks` home 夜: LINE ハルト, thanks for last night and the present (P) | V(potentiaali/ei-tahdonalainen)ように · 自動詞＋ている | the incident (day 15) |
-| 27 | Sat 26 Dec | 大雪注意 — heavy snow warning for the north | `day27-osoji` home 昼: the big cleaning — 燃えないゴミ, recycling day (C T D) · `day27-haruto-lunch` famires 昼: a quick lunch break from cleaning with ハルト (C) · `day27-sato-mochi` home 夕方: 佐藤さん's rice-cake (お餅) (C) | 自動詞・他動詞 (片付く／片付ける) · い-adj（～くて）／な-adj・N（～で） | ゴミの分別 (day 1); `sato` |
-| 28 | Sun 27 Dec | 帰省ラッシュ始まる — the rush begins | `day28-sato-away` home 朝: telling 佐藤さん she'll be away, parcels while she's gone (C) · `day28-packing` home 昼: packing, the weather forecast (D C) · `day28-mama-line` home 夜: family LINE, arrival time (P) | 普通形でしょう（↘） · もし～たら | 新幹線, 切符 (days 3, 16); `sato_keeps_parcels` (day 2) |
-| 29 | Mon 28 Dec | 仕事納め — the last work day for many companies | `day29-shigoto-osame` office 昼: the last day — 一年間お世話になりました, 良いお年を (C T) | ご～いただく · …と言っていました | everyone at work (all weeks) |
+| 21 | Sun 20 Dec | ボランティア — volunteers clean the riverbank (good news) | `day21-osoji-plan` home 昼: planning the 大掃除, what to buy (C T) · `day21-supermarket` super 夕方: cleaning things and food for the week (T) · `day21-haruto-call` home 夜: phone call with ハルト, Christmas plans (P) | **Nが必要だ・Nが要る** · **Nはどこですか／どちらですか** · **V(意向形)と思っています** · 他動詞Vて-form あります | counters (day 1); ゴミの日 (day 1) |
+| 22 | Mon 21 Dec | 帰省ラッシュ予想 — trains will be crowded from the 26th | `day22-handover` office 昼: year-end handover, what's done and not (C T) · `day22-mama-call` home 夜: phone call with 母 about おせち (C) | **まだ＋肯定形（まだVています・まだadj）** · **Vなくてはならない／Vなくてはいけない** · **～と** | まだ／もう (week 2); 母 (day 3) |
+| 23 | Tue 22 Dec | 冬至 — the winter solstice, ゆず湯 | `day23-yuzu` super 夕方: ゆず and かぼちゃ for 冬至 (C T) · `day23-sento` 銭湯 夜: ゆず湯 at the public bath, bath rules (D C) | **Nを［määrä］ください** · **～たら** · **～なら** | `sato` (she recommends the 銭湯) |
+| 24 | Wed 23 Dec | イルミネーション — record visitors at the station lights | `day24-standup` office 朝: last stand-up before Christmas (C) · `day24-plan` home 夜: LINE with ハルト, tomorrow's plan (P) | **「S」と言います／普通形と言いました** · **～ば** · **どこか／なにか** | 朝会 (day 1) |
+| 25 | Thu 24 Dec | クリスマスイブ | `day25-leave-on-time` office 夕方: leaving on time, お先に失礼します with a reason (C T) · `day25-christmas` restaurant 夜: Christmas Eve dinner, exchanging gifts (C T) | **V(て-muoto)＋すみません／ごめんなさい** · **Vてくる／Vていく（suunta）** · **V(て-muoto)＋よかった** · Vてあげます／Vてもらいます／Vてくれます | お先に失礼します (day 2); the gift (day 20) |
+| 26 | Fri 25 Dec | 病院のサンタ — Santa visits a children's ward (good news) | `day26-bug` office 昼: a small bug before the holiday (C T) · `day26-thanks` home 夜: LINE ハルト, thanks for last night and the present (P) | **V(て-muoto)＋いた／いました** · **V辞書形のに** · **V(potentiaali/ei-tahdonalainen)ように** · 自動詞＋ている | the incident (day 15) |
+| 27 | Sat 26 Dec | 大雪注意 — heavy snow warning for the north | `day27-osoji` home 昼: the big cleaning — 燃えないゴミ, recycling day (C T D) · `day27-haruto-lunch` famires 昼: a quick lunch break from cleaning with ハルト (C) · `day27-sato-mochi` home 夕方: 佐藤さん's rice-cake (お餅) (C) | **い-adj（～く）／な-adj・N（～に）します** · **Nが（Nは）ありました（発見）** · **Nにします** · 自動詞・他動詞 (片付く／片付ける) · い-adj（～くて）／な-adj・N（～で） | ゴミの分別 (day 1); `sato` |
+| 28 | Sun 27 Dec | 帰省ラッシュ始まる — the rush begins | `day28-sato-away` home 朝: telling 佐藤さん she'll be away, parcels while she's gone (C) · `day28-packing` home 昼: packing, the weather forecast (D C) · `day28-mama-line` home 夜: family LINE, arrival time (P) | **どのくらい／どのぐらい** · **きっと／たぶん／もしかしたら** · **いつ** · 普通形でしょう（↘） · もし～たら | 新幹線, 切符 (days 3, 16); `sato_keeps_parcels` (day 2) |
+| 29 | Mon 28 Dec | 仕事納め — the last work day for many companies | `day29-shigoto-osame` office 昼: the last day — 一年間お世話になりました, 良いお年を (C T) | **お／ご＋V(ます-vartalo)／Nする＋ください** · **ご＋漢語（名詞・な-adj）** · **ございます／でございます／よろしいでしょうか** · ご～いただく · …と言っていました | everyone at work (all weeks) |
 
 ### Week 5 — 29 December–3 January: going home, New Year
 
@@ -95,12 +95,12 @@ Away from the town: these days need the 実家 setting (see Needs).
 
 | Day | Date | News | Quests | Target grammar | Carry-over |
 |---|---|---|---|---|---|
-| 30 | Tue 29 Dec | 帰省ラッシュのピーク | `day30-shinkansen` station 朝: the 新幹線 — platform, car number, 駅弁 (D T) · `day30-arrival` 実家 夕方: ただいま／おかえり, お土産 (C) | V辞書形／Nの＋途中で · 期間に回数 (年に二回帰る) | 29日 return (day 3 family) |
-| 31 | Wed 30 Dec | 年末の買い出し — shops busy before New Year | `day31-kaidashi` 実家 town shop 昼: shopping with 母 for おせち (T) · `day31-obaachan` 実家 夜: helping おばあちゃん with her smartphone (C T) | 疑問詞＋Vたらいいですか · V(potentiaali/普通形)ようになります · Vて／Vないで（keino） | 〜とく (day 3) |
-| 32 | Thu 31 Dec | 大晦日 | `day32-toshikoshi` 実家 夜: 年越しそば with the family, cooking with 母 (C T) · `day32-yoi-otoshi` 実家 夜: LINE ハルト, 良いお年を (P) | V(ます-vartalo)ながら · V辞書形/Vた形/Nの＋とおりに | recipe verbs (days 1, 7) |
-| 33 | Fri 1 Jan | 初日の出 — clear skies for the first sunrise (good news) | `day33-osechi` 実家 朝: あけましておめでとう, what each おせち dish means, a cousin's child and お年玉 (C T) · `day33-hatsumode` shrine 昼: 初詣 — the purification rules, おみくじ (D C) · `day33-akeome` 実家 夜: New Year call with ハルト (P) | 〜という意味です · N（人）にあげます／もらいます · 普通形でしょう | お年玉, いとこ (family arc) |
-| 34 | Sat 2 Jan | 駅伝 — the university relay race (neutral) | `day34-cousin` 実家 昼: a cousin asks about job hunting (C T) · `day34-hatsuuri` 実家 town shop 昼: the New Year sale (初売り) and 福袋 (C T) · `day34-nengajo-replies` 実家 夜: reading the 年賀状 that arrived (D) | V(た形/ない形)ほうがいいです · Vば〜ほど · 関係節 | 年賀状 (day 20) |
-| 35 | Sun 3 Jan | Uターンラッシュ — the return rush | `day35-goodbye` 実家 朝: leaving, 母がよろしく (C) · `day35-back` home 夕方: back in town, 佐藤さん's New Year greeting, a souvenir (つまらないものですが) (C T) | 普通形と思います · …と言っていました | uchi/soto (day 3); `sato`; the month ends |
+| 30 | Tue 29 Dec | 帰省ラッシュのピーク | `day30-shinkansen` station 朝: the 新幹線 — platform, car number, 駅弁 (D T) · `day30-arrival` 実家 夕方: ただいま／おかえり, お土産 (C) | **Nに入ります・乗ります／Nを出ます・降ります** · **期間に回数 (年に二回帰る)** · **今何時ですか／N（場所）は今何時ですか** · V辞書形／Nの＋途中で | 29日 return (day 3 family) |
+| 31 | Wed 30 Dec | 年末の買い出し — shops busy before New Year | `day31-kaidashi` 実家 town shop 昼: shopping with 母 for おせち (T) · `day31-obaachan` 実家 夜: helping おばあちゃん with her smartphone (C T) | **Määrä＋も** · **V(ます-vartalo)＋方** · **疑問詞＋V（ば形）＋いいですか** · 疑問詞＋Vたらいいですか · V(potentiaali/普通形)ようになります · Vて／Vないで（keino） | 〜とく (day 3) |
+| 32 | Thu 31 Dec | 大晦日 | `day32-toshikoshi` 実家 夜: 年越しそば with the family, cooking with 母 (C T) · `day32-yoi-otoshi` 実家 夜: LINE ハルト, 良いお年を (P) | **V(ます-vartalo)＋なさい** · **知っています／知りません** · **Sなあ（な）** · V(ます-vartalo)ながら · V辞書形/Vた形/Nの＋とおりに | recipe verbs (days 1, 7) |
+| 33 | Fri 1 Jan | 初日の出 — clear skies for the first sunrise (good news) | `day33-osechi` 実家 朝: あけましておめでとう, what each おせち dish means, a cousin's child and お年玉 (C T) · `day33-hatsumode` shrine 昼: 初詣 — the purification rules, おみくじ (D C) · `day33-akeome` 実家 夜: New Year call with ハルト (P) | **Nも** · **名前＋ちゃん／くん** · **Nは～と読みます／～と書きます** · 〜という意味です · N（人）にあげます／もらいます · 普通形でしょう | お年玉, いとこ (family arc) |
+| 34 | Sat 2 Jan | 駅伝 — the university relay race (neutral) | `day34-cousin` 実家 昼: a cousin asks about job hunting (C T) · `day34-hatsuuri` 実家 town shop 昼: the New Year sale (初売り) and 福袋 (C T) · `day34-nengajo-replies` 実家 夜: reading the 年賀状 that arrived (D) | **V(辞書形)＋必要がある／必要はない** · **Vて-form みます** · **Nでも** · V(た形/ない形)ほうがいいです · Vば〜ほど · 関係節 | 年賀状 (day 20) |
+| 35 | Sun 3 Jan | Uターンラッシュ — the return rush | `day35-goodbye` 実家 朝: leaving, 母がよろしく (C) · `day35-back` home 夕方: back in town, 佐藤さん's New Year greeting, a souvenir (つまらないものですが) (C T) | **そうですか（↘）** · **そうですね** · **Vて-form 来ます** · 普通形と思います · …と言っていました | uchi/soto (day 3); `sato`; the month ends |
 
 **Count:** 75 quests over 32 days (weekdays 1–3, weekends and holidays 3), plus 32 news items. Day 29 (仕事納め) is a single long quest.
 
@@ -113,7 +113,7 @@ Away from the town: these days need the 実家 setting (see Needs).
 - **News:** one item a day, linked to a quest where it fits (break-in → 佐藤さん, earthquake → emergency kit, bakery prize → the bakery, the rush → 新幹線).
 
 ## Grammar coverage
-Every vault grammar point marked shaky or learning (N5–N4, plus ご～いただく and 途中で) that no quest uses yet appears in at least one row above. The build of each week re-runs `npm run vault-suggest` first: Anna's statuses will have moved by then, and points she has marked known can be swapped for new shaky ones.
+Superseded by `2026-12-19-grammar-coverage-map.md` (Build 3): every N5–N3 vault point marked shaky, learning or new that no quest uses yet has one planned day in Months 1–4, at most three new targets a day. The build of each week still re-runs `npm run vault-suggest` first: Anna's statuses will have moved by then, and points she has marked known can give their slot to a weaker one.
 
 ## News screen (feature, designed later)
 - **When:** each morning before the first slot, the phone shows 今日のニュース. Optional to read; skipping doesn't block the day.

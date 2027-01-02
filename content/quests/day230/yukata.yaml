@@ -1,0 +1,409 @@
+# Day 230, 昼 at 駅前のデパート (Saturday 17 July 2027; station slot `away: depato`; all profiles; story ruling 7; C T).
+#   News 230: the デパート's 浴衣フェア (ruling 1 headline). Sunny and hot, 三十三度; the first weekend after 梅雨明け, a
+#   三連休 (Sat 17 – Mon 19 海の日). As agreed on day 229, the player meets 藤井さん in front of the デパート at noon;
+#   the 八階 催事場 is the 浴衣フェア. 藤井さん has never bought one herself and knows neither how to put it on nor how
+#   to tie the 帯; the staff give buyers a sheet (着方と帯の結び方) and run a free 着付け教室 daily at 二時. 藤井さん can't
+#   choose between 紺 with white あさがお and 白地 with red 金魚 (どっちも捨てがたい) and takes the 紺 (controller ruling;
+#   her mother wore a navy one). The player chooses between two (flag `yukata_pattern`): female players 水色に白い撫子
+#   (nadeshiko) | 黒に色とりどりの花火 (hanabi); male players a men's 浴衣, 紺の細い縞 (shima) | グレーの無地 (muji).
+#   Trying it on at the mirror: wrapping right over left is the slip (左前 is how the dead are dressed); the staff:
+#   左が上, the same for men and women. At the till the staff ask whose the navy one is: typed, 藤井さんのです. 藤井さん
+#   will practise with the sheet and her mother on a video call. Prices: the women's set (浴衣・帯・下駄) from ¥19,800,
+#   the men's from ¥17,600 (exact totals not given). The player wonders whether she can put it on alone (sets up
+#   day230-sato).
+# Canon before today: 67/197 (the デパート, 接客敬語, the 八階 催事場), 209 (the 花火大会; f-m: `hanabi_yukata`), 224
+#   (藤井さん back from 仙台), 229 (the invitation; others: the 花火 together).
+# Flow: open → sign (document) → fujii_wow → staff_hello → fujii_first (方: target) → staff_kata (方: target) →
+#   fujii_two (がたい: target) → c_fujii (both fine) → fujii_pick → staff_you (male variant) → n_two (がたい: target;
+#   male variant) → c_pick (flag yukata_pattern; male variant options) → staff_try → c_wrap (choice; etiquette:
+#   right over left → slip_reply → c_wrap_again) → staff_right (方: target) → staff_till (の: target) → q_whose (typed:
+#   藤井さんのです) → staff_mine (の: target) → fujii_bag (の: target) → fujii_home → close → done.
+# Grammar (bring-back targets, every profile):
+#   g-kata: fujii_first (着方も、帯の結び方も), staff_kata (着方と帯の結び方の紙), staff_right (浴衣の正しい着方). New vs
+#     day31 (a phone) and day49 (rubbish): how to wear clothes.
+#   g-gatai: fujii_two (どっちも捨てがたいです), n_two (どちらも捨てがたい; base and male variant both teach it). New vs
+#     day132 (the wedding, 信じがたい／表しがたい): 捨てがたい, too good to give up, when choosing between two.
+#   g-no-mono: staff_till (紺のほうは、どなたのでしょうか), staff_mine (もう一枚のほうが、お客様のですね), fujii_bag
+#     (私のを、間違えて持って帰らないで). New vs day65/day185 (the fridge, an umbrella): two purchases at a till. The
+#     typed answer (藤井さんのです) is the player's own and is not counted (R22).
+# Speech: the 店員 接客敬語; 藤井さん polite; the player casual to her junior (no first person, no gendered endings) and
+#   polite to the 店員. Male variants only where the 浴衣 differs (staff_you, n_two, c_pick).
+# Etiquette point (hedged): a 浴衣 or 着物 is worn left side over right (右前) for everyone; right over left (左前) is
+#   how the dead are dressed, so it is widely felt to be unlucky.
+# Typed: q_whose (accept: 藤井さんのです and pointing forms: こちらの方の, 連れの, 後輩の).
+# validate warnings kept: merged prices, 三十三度, 八階, 三点 (not taught); per-profile pins that match no word in the
+#   other profiles (無地／縞 in f-m／f-f; 柄／色とりどり／撫子 in m-f／m-m: the 浴衣 differ by player).
+# Reads: none. Flags set: `yukata_pattern` = nadeshiko | hanabi (female players) | shima | muji (male players).
+id: day230-yukata
+title: 昼・浴衣フェア
+review: ai-checked
+start: open
+readings:
+  土曜日: どようび
+  八階: はちかい
+  三十三度: さんじゅうさんど
+  催事場: さいじじょう
+  浴衣: ゆかた
+  下駄: げた
+  帯: おび
+  着方: きかた
+  結び方: むすびかた
+  着付け: きつけ
+  一万九千八百円: いちまんきゅうせんはっぴゃくえん
+  一万七千六百円: いちまんななせんろっぴゃくえん
+  三点: さんてん
+  二時: にじ
+  紺: こん
+  白地: しろじ
+  金魚: きんぎょ
+  撫子: なでしこ
+  縞: しま
+  無地: むじ
+  色とりどり: いろとりどり
+  一枚: いちまい
+  二枚: にまい
+  左側: ひだりがわ
+  右側: みぎがわ
+  柄: がら
+  目移り: めうつり
+  お買い上げ: おかいあげ
+  羽織っ: { reading: はおっ, base: 羽織る }
+  仙台: せんだい
+  一人: ひとり
+  笑: わら              # （笑） in chat is read わら
+senses:
+  帯: { id: 1410410, sense: 1 }       # おび, "obi (kimono sash)"
+  柄: { id: 1508300, sense: 1 }       # がら, "pattern; design"
+  紺: 1290590
+  無地: 1530650
+  縞: { id: 1321670, sense: 1 }
+  着付け: { id: 1653870, sense: 1 }
+  合わせる: { id: 1284480, sense: 3 }   # 前を合わせる: "to put together"
+  捨てる: { id: 1322320, sense: 3 }     # 捨てがたい: "to give up"
+  包む: { id: 1584060, sense: 1 }
+  目移り: 1535290
+  反対: { id: 1480670, sense: 2 }
+  ご覧: { id: 1270760, sense: 3 }
+  お買い上げ: 2407630
+  羽織る: 1171780
+  色とりどり: { id: 2011430, sense: 1 }
+  撫子: { id: 1673800, sense: 1 }
+nodes:
+  open:
+    type: line
+    text: 土曜日の昼。外は三十三度。デパートの前で藤井さんと会って、八階の催事場に上がった。今日から、浴衣フェアだ。
+    source: authored
+    hints:
+      ja: 土曜日のお昼です。とても暑いです。藤井さんと、デパートの八階に来ました。浴衣を売っています。
+      note: 「催事場」＝デパートで、いろいろな売り出しをする広い場所。「浴衣」＝夏に着る、うすい着物。
+      en: Saturday, midday. Thirty-three degrees outside. I meet Fujii-san in front of the department store and we go up to the eighth-floor event hall. The yukata fair starts today.
+    teach: { words: [催事場, 浴衣] }
+    next: sign
+
+  sign:
+    type: line
+    style: document
+    text: 【夏の浴衣フェア】女性浴衣　帯・下駄つき三点セット　一万九千八百円から／男性浴衣　帯・下駄つき三点セット　一万七千六百円から／着付け教室（無料）毎日二時から
+    source: authored
+    hints:
+      ja: 女の人の浴衣は、帯と下駄がついて一万九千八百円から、男の人の浴衣は一万七千六百円からです。毎日二時から、着方を習う教室があります。
+      note: 「帯」＝着物や浴衣の、おなかに巻く長い布。「下駄」＝木で作った、日本の履物。「着付け」＝着物をきちんと着せること。「無料」＝お金がいらない。
+      en: "[Summer yukata fair] Women's yukata, three-piece set with obi and geta, from ¥19,800 / Men's yukata, three-piece set with obi and geta, from ¥17,600 / Dressing class (free) daily from 2 pm"
+    teach: { words: [帯, 下駄, 着付け, 無料] }
+    next: fujii_wow
+
+  fujii_wow:
+    type: line
+    speaker: fujii
+    text: わあ……こんなにたくさん。どれもきれいで、目移りしちゃいます。
+    source: authored
+    hints:
+      ja: 浴衣がたくさんあります。藤井さんは、どれもきれいなので、一つに決められません。
+      note: 「目移りする」＝いろいろな物を見て、一つに決められない。「〜ちゃう」＝「〜てしまう」の話し言葉。
+      en: Wow… so many. They're all so pretty, I can't keep my eyes on just one.
+    teach: { words: [目移り] }
+    next: staff_hello
+
+  staff_hello:
+    type: line
+    speaker: depato-staff
+    text: いらっしゃいませ。浴衣を、お探しでしょうか。
+    source: authored
+    hints:
+      ja: 店員さんが、浴衣を探しているかどうか、ていねいに聞いています。
+      note: 「お探しでしょうか」＝「探していますか」の、ていねいな言い方。
+      en: Welcome. Are you looking for a yukata?
+    teach: { words: [探す] }
+    next: fujii_first
+
+  fujii_first:
+    type: line
+    speaker: fujii
+    text: はい。自分で買うのは、初めてなんです。でも、着方も、帯の結び方も、全然わからなくて……。
+    source: authored
+    hints:
+      ja: 藤井さんは、浴衣を買うのが初めてです。どうやって着るか、帯をどうやって結ぶか、わかりません。
+      note: 「ます形＋方」＝〜するやり方（着る→着方、結ぶ→結び方）。名詞なので「帯の結び方」と「の」が来る。
+      en: Yes. It's my first time buying one myself. But I've no idea how to put it on, or how to tie the obi…
+    teach: { words: [着方, 結び方], grammar: [g-kata] }
+    next: staff_kata
+
+  staff_kata:
+    type: line
+    speaker: depato-staff
+    text: ご安心ください。お買い上げの方には、着方と帯の結び方の紙を、お付けしております。毎日二時からは、無料の着付け教室もございますよ。
+    source: authored
+    hints:
+      ja: 浴衣を買った人は、着方と帯の結び方が書いてある紙を、もらえます。毎日二時から、お金がいらない教室もあります。
+      note: 「お買い上げ」＝買うことの、ていねいな言い方。「お付けしております」＝つけています（店の人のていねいな言い方）。「〜方」＝やり方。
+      en: Please don't worry. Everyone who buys one gets a sheet on how to put it on and how to tie the obi. And there's a free dressing class every day from two.
+    teach: { words: [お買い上げ, 安心], grammar: [g-kata] }
+    next: fujii_two
+
+  fujii_two:
+    type: line
+    speaker: fujii
+    text: 藤井さんが、二枚を手に取った。「この紺に白いあさがおと、白地に赤い金魚……。どっちも捨てがたいです。」
+    source: authored
+    hints:
+      ja: 藤井さんは、紺の浴衣と、白い金魚の浴衣で、迷っています。どちらも、やめたくない気持ちです。
+      note: 「捨てがたい」＝よくて、やめることがなかなかできない（ます形＋がたい＝気持ちの上で、なかなか〜できない）。「紺」＝黒に近い、こい青。「白地」＝布のもとの色が白。
+      en: "Fujii-san picks up two. \"This navy one with white morning glories, and the white one with red goldfish… I can't bear to give up either.\""
+    teach: { words: [紺, 白地, 金魚, 捨てる], grammar: [g-gatai] }
+    next: c_fujii
+
+  # Both fine (not tracked): she takes the navy one either way (controller ruling).
+  c_fujii:
+    type: choice
+    text: 藤井さんが、困った顔でこちらを見た。
+    source: authored
+    hints:
+      ja: 藤井さんに、どちらがいいか、言ってあげましょう。どちらでも大丈夫です。
+      note: 「困った顔」＝どうしたらいいか、わからない顔。
+      en: Fujii-san looks at me, at a loss.
+    options:
+      - { text: 紺のあさがお、大人っぽくて、似合うと思う。, en: "The navy with the morning glories looks grown-up. I think it suits you.", next: fujii_pick }
+      - { text: 金魚もかわいいけど、紺のほうが、藤井さんらしいかも。, en: "The goldfish are cute too, but the navy might be more you.", next: fujii_pick }
+
+  fujii_pick:
+    type: line
+    speaker: fujii
+    text: ……決めました。紺のあさがおにします。母も昔、紺の浴衣を着ていたんです。
+    source: authored
+    hints:
+      ja: 藤井さんは、紺のあさがおの浴衣に決めました。お母さんも、昔、紺の浴衣を着ていました。
+      note: 「名詞＋にします」＝いくつかの中からえらんで、決める。
+      en: …I've decided. I'll go with the navy morning glories. My mum used to wear a navy yukata too.
+    teach: { grammar: [g-ni-suru] }
+    next: staff_you
+
+  staff_you:
+    type: line
+    speaker: depato-staff
+    text: お客様も、ご覧になりますか。こちらの棚が、今年の新しい柄でございます。
+    variants:
+      - when: { player: male }
+        text: お客様も、ご覧になりますか。男性の浴衣は、こちらの棚でございます。
+        hints:
+          ja: 店員さんが、あなたにも浴衣を見るかどうか、聞いています。男の人の浴衣は、この棚にあります。
+          note: 「ご覧になる」＝「見る」の尊敬語。「男性」＝男の人。
+          en: Would you like to look as well? The men's yukata are on these shelves.
+        teach: { words: [ご覧, 男性] }
+    source: authored
+    hints:
+      ja: 店員さんが、あなたにも浴衣を見るかどうか、聞いています。この棚は、今年の新しい柄です。
+      note: 「ご覧になる」＝「見る」の尊敬語。「柄」＝布の模様。
+      en: Would you like to look as well? These shelves are this year's new patterns.
+    teach: { words: [ご覧, 柄] }
+    next: n_two
+
+  n_two:
+    type: line
+    text: 二枚に、目が止まった。水色に白い撫子と、黒に色とりどりの花火。……どちらも捨てがたい。
+    variants:
+      - when: { player: male }
+        text: 二枚に、目が止まった。紺の細い縞と、落ち着いたグレーの無地。……どちらも捨てがたい。
+        hints:
+          ja: 気に入った浴衣が、二枚あります。紺の線の浴衣と、グレーの浴衣です。どちらも、やめたくありません。
+          note: 「捨てがたい」＝よくて、やめることがなかなかできない。「縞」＝線が並んだ模様。「無地」＝模様がない。
+          en: Two catch my eye. Thin navy stripes, and a calm plain grey. …I can't bear to give up either.
+        teach: { words: [縞, 無地], grammar: [g-gatai] }
+    source: authored
+    hints:
+      ja: 気に入った浴衣が、二枚あります。水色の花の浴衣と、黒い花火の浴衣です。どちらも、やめたくありません。
+      note: 「捨てがたい」＝よくて、やめることがなかなかできない。「撫子」＝夏から秋に咲く、ピンクや白の小さい花。「色とりどり」＝いろいろな色。
+      en: Two catch my eye. Pale blue with white pinks, and black with fireworks in every colour. …I can't bear to give up either.
+    teach: { words: [撫子, 色とりどり], grammar: [g-gatai] }
+    next: c_pick
+
+  # Both fine; flag yukata_pattern for the 花火大会 (day 237).
+  c_pick:
+    type: choice
+    text: 鏡の前で、二枚を順番に当ててみた。
+    variants:
+      - when: { player: male }
+        options:
+          - { text: 紺の縞にする。, en: "I'll go with the navy stripes.", next: staff_try, effects: { flags: { yukata_pattern: shima } } }
+          - { text: グレーの無地にする。, en: "I'll go with the plain grey.", next: staff_try, effects: { flags: { yukata_pattern: muji } } }
+    source: authored
+    hints:
+      ja: どちらの浴衣にするか、決めましょう。どちらでも大丈夫です。
+      note: 「当てる」＝ここでは、体の前に持ってきて、合わせてみる。
+      en: In front of the mirror I hold the two up against me, one after the other.
+    options:
+      - { text: 水色の撫子にする。, en: "I'll go with the pale blue pinks.", next: staff_try, effects: { flags: { yukata_pattern: nadeshiko } } }
+      - { text: 黒の花火にする。, en: "I'll go with the black fireworks.", next: staff_try, effects: { flags: { yukata_pattern: hanabi } } }
+
+  staff_try:
+    type: line
+    speaker: depato-staff
+    text: よくお似合いです。よろしければ、鏡の前で、上から羽織ってみてください。
+    source: authored
+    hints:
+      ja: 店員さんは、似合うと言っています。服の上から、浴衣を着てみてください、と言っています。
+      note: 「羽織る」＝服の上から、かるく着る。「お似合い」＝よく似合うこと（ていねいな言い方）。
+      en: It suits you very well. If you like, try slipping it on over your clothes in front of the mirror.
+    teach: { words: [羽織る, 鏡] }
+    next: c_wrap
+
+  # Options 1 and 2 fine; option 3 (right over left) is the slip → slip_reply → c_wrap_again.
+  c_wrap:
+    type: choice
+    text: 袖に手を通して、前を合わせる。
+    source: authored
+    hints:
+      ja: 浴衣の前を、どう合わせますか。
+      note: 「袖」＝服の、腕を通す所。「手を通す」＝袖に腕を入れる。
+      en: I slip my arms into the sleeves and bring the front together.
+    options:
+      - text: 左側を上にして、前を合わせる。
+        en: Bring the left side over on top.
+        next: staff_right
+      - text: 「どっちが上でしたっけ？」と、店員さんに聞く。
+        en: "Ask the clerk, \"Which side goes on top again?\""
+        next: staff_right
+      - text: 右側を上にして、前を合わせる。
+        en: Bring the right side over on top.
+        next: slip_reply
+        etiquette:
+          ja: 浴衣や着物は、男の人も女の人も、左側を上にして着ます（「右前」と言います）。右側が上の「左前」は、亡くなった人に着せる時の着方なので、縁起が悪いと感じる人が多いです。
+          en: A yukata or kimono is worn with the left side over the right, for men and women alike. Right over left is how the dead are dressed, so many people feel it is unlucky.
+
+  slip_reply:
+    type: line
+    speaker: depato-staff
+    text: あ、お客様、反対でございます。右が上になるのは、亡くなった方にお着せする時の着方なんです。
+    source: authored
+    hints:
+      ja: 店員さんは、右が上なのは反対だ、と言っています。それは、亡くなった人に着せる時の着方です。
+      note: 「反対」＝逆。「亡くなる」＝「死ぬ」のていねいな言い方。
+      en: Ah, it's the other way round, I'm afraid. Right on top is how the deceased are dressed.
+    teach: { words: [反対, 亡くなる] }
+    next: c_wrap_again
+
+  c_wrap_again:
+    type: choice
+    text: あわてて、前を開いた。
+    source: authored
+    hints:
+      ja: 直しましょう。
+      note: 「あわてる」＝急いで、落ち着かなくなる。
+      en: Flustered, I open the front again.
+    options:
+      - text: 「すみません。左が上ですね。」と、合わせ直す。
+        en: "\"Sorry. Left on top, then.\" I wrap it again."
+        next: staff_right
+      - text: 左側を上にして、もう一度、合わせる。
+        en: Bring the left side over on top this time.
+        next: staff_right
+
+  staff_right:
+    type: line
+    speaker: depato-staff
+    text: はい、左が上。これが、浴衣の正しい着方です。男性も女性も、同じでございます。
+    source: authored
+    hints:
+      ja: 左が上になるのが、浴衣の正しい着方です。男の人も女の人も、同じです。
+      note: 「着方」＝着るやり方（着る→着方）。「正しい」＝まちがっていない。
+      en: That's it, left on top. That's the right way to wear a yukata. It's the same for men and women.
+    teach: { words: [正しい, 女性], grammar: [g-kata] }
+    next: staff_till
+
+  staff_till:
+    type: line
+    speaker: depato-staff
+    text: レジで、店員さんが二枚の浴衣をたたんだ。「では、お包みいたします。……失礼ですが、こちらの紺のほうは、どなたのでしょうか。」
+    source: authored
+    hints:
+      ja: レジで、店員さんが浴衣を包みます。紺の浴衣は誰のものか、聞いています。
+      note: 「Nの」＝Nのもの（「どなたの」＝誰のもの）。「どなた」＝「誰」のていねいな言い方。「たたむ」＝布などを、小さく折る。
+      en: "At the till the clerk folds the two yukata. \"I'll wrap them for you, then. …Excuse me, but whose is the navy one?\""
+    teach: { words: [たたむ, 包む], grammar: [g-no-mono] }
+    next: q_whose
+
+  q_whose:
+    type: input
+    text: 紺のあさがおは、藤井さんが選んだ浴衣だ。店員さんに答えよう。
+    source: authored
+    hints:
+      ja: 紺の浴衣は、藤井さんのものです。「藤井さんの〜」と答えます。
+      note: 「Nのです」＝Nのものです。人を指して「こちらの方のです」とも言える。
+      en: The navy morning-glory one is the yukata Fujii-san chose. Answer the clerk.
+    accept:
+      - prefix: ['', それは, そちらは, こちらは, 紺のほうは, 紺のは, その紺のは, あさがおのほうは, あさがおのは, そっちは]
+        core: [藤井さんのです, 藤井さんの, こちらの方のです, この人のです, 連れのです, 後輩のです]
+      - 藤井さんが選んだものです
+      - 藤井さんのものです
+      - こちらの藤井さんのです
+      - こちらのかたのです     # kana 方 (かた) has homophones (肩, 型), so it is listed
+    next: staff_mine
+
+  staff_mine:
+    type: line
+    speaker: depato-staff
+    text: かしこまりました。では、もう一枚のほうが、お客様のですね。袋を、お分けいたします。
+    source: authored
+    hints:
+      ja: 店員さんは、もう一つの浴衣があなたのものだと確かめて、袋を二つに分けます。
+      note: 「お客様の」＝お客様のもの。「分ける」＝一つのものを、二つ以上にする。
+      en: Certainly. Then the other one is yours. I'll put them in separate bags.
+    teach: { words: [袋, 分ける], grammar: [g-no-mono] }
+    next: fujii_bag
+
+  fujii_bag:
+    type: line
+    speaker: fujii
+    text: 袋、同じ色ですね（笑）。私のを、間違えて持って帰らないでくださいね。
+    source: authored
+    hints:
+      ja: 二つの袋は同じ色です。藤井さんは、自分の浴衣の袋を、まちがえて持っていかないで、と笑っています。
+      note: 「私の」＝私のもの。「間違える」＝ちがうものを、正しいと思ってしまう。
+      en: The bags are the same colour, ha. Don't go taking mine home by mistake, OK?
+    teach: { words: [間違える], grammar: [g-no-mono] }
+    next: fujii_home
+
+  fujii_home:
+    type: line
+    speaker: fujii
+    text: 着付け教室は、今日は時間がないので……。紙を見ながら、母にビデオ通話で教えてもらいます。仙台から、きっと大笑いされますけど（笑）
+    source: authored
+    hints:
+      ja: 藤井さんは、今日は教室に出られません。家で、紙を見て、お母さんに電話で教えてもらうそうです。
+      note: 「ビデオ通話」＝顔を見ながら話す電話。「大笑い」＝大きな声で笑うこと。
+      en: I don't have time for the dressing class today… I'll follow the sheet and get Mum to teach me on a video call. She'll laugh her head off all the way from Sendai, mind you.
+    teach: { words: [通話, 大笑い] }
+    next: close
+
+  close:
+    type: line
+    text: デパートを出ると、むっとした熱い空気。帰り道、袋の中の紙を見た。帯の結び方の絵が、八つも並んでいる。……一人で、ちゃんと着られるだろうか。
+    source: authored
+    hints:
+      ja: 外はとても暑いです。帯の結び方の紙を見ると、絵がたくさんあります。一人で着られるか、少し心配です。
+      note: 「むっとする」＝暑くて、息が苦しいような感じ。「並ぶ」＝一つずつ、横に続いている。
+      en: Outside the store, a wall of hot, heavy air. On the way home I look at the sheet in the bag. Eight pictures just for tying the obi. …Can I really put this on by myself?
+    teach: { words: [並ぶ] }
+    next: done
+
+  done:
+    type: end

@@ -1,0 +1,406 @@
+# Day 209, 昼, 駅の近くの神社 (station away slot `away: town-shrine`; Saturday 26 June 2027; all profiles; story ruling 7;
+#   C T). News 209: 夏越の祓、駅の近くの神社に茅の輪 (the ring is up from today to Wed 30 June). Hot and humid. As planned
+#   on day 206 (controller ruling), the player met 佐藤さん and 蓮くん at 十時半 at グリーンハイツ's entrance and they
+#   walked to the shrine (中島さん has an errand today; not said what). The 茅の輪 on the 参道; 蓮くん says he knows how
+#   (保育園's teacher told them) but keeps glancing at the board: he is pretending. The board gives the widely
+#   documented figure-eight order: bow, go through, round to the left; bow, through, round to the right; bow, through,
+#   round to the left; bow, go through once more and on to the 本殿. 蓮くん runs right first; 佐藤さん pretends not to see
+#   and lets the player put him right (both fine). Typed: the second round's direction (右). Pulling a stalk of 茅 out
+#   for 蓮くん is the slip (the board asks people not to). The 人形 (ひとがた): name and age, stroke the body, breathe on
+#   it three times, into the box in front of the 社務所. 蓮くん holds his at arm's length, pretending not to be scared.
+#   佐藤さん: however hot it is, she comes every year. On the way home the player decides on the 銭湯 this evening.
+# Canon before today: day 47 (どんど焼き at this shrine; 佐藤さん has come since childhood), day 49/66/196 (中島さん and
+#   蓮くん in ３０４; 蓮くん plain speech, calls the player お姉ちゃん / お兄ちゃん; a 怖がり, canon 196), day 157/167 (蓮くん
+#   with 佐藤さん), day 206 (agent D: the plan for today; 十時半 at the building entrance). The 中島 family moved in in
+#   January 2027, so this is 蓮くん's first 茅の輪 here.
+# Flow: open → s_heat (gimonshi-temo) → ren_know → n_furi (furi-wo-suru) → me_koto (koto-wa-ga) → board (document) →
+#   s_why → n_right (furi-wo-suru) → c_ren (choice, both fine) → ren_oops → walk1 → ren_ask (typed: 右; variant お兄ちゃん)
+#   → walk2 → ren_temo (gimonshi-temo) → n_grass → c_grass (choice; etiquette: pulling out a stalk → grass_slip →
+#   grass_again) → s_hitogata → ren_scared (variant) → n_scared (furi-wo-suru) → c_help (choice, both fine) → hitogata_do
+#   → s_end (koto-wa-ga) → close → done.
+# Grammar targets (all on nodes with no variants, on every path):
+#   g-gimonshi-temo: s_heat (どんなに暑くても、毎年来る), ren_temo (何回回っても、目が回らなかった).
+#   g-furi-wo-suru: n_furi (知っているふりをしている), n_right (見ないふりをして), n_scared (こわくないふりをしている).
+#   g-koto-wa-ga: me_koto (知っていることは知っているけど、順番は…), s_end (暑いことは暑いけど、すっとする).
+#   ren_ask and ren_scared have a male-player variant (お兄ちゃん) and teach nothing.
+# Speech: 佐藤さん polite and warm (〜わね, 〜のよ, 〜の); 蓮くん plain, a child (ぼく); the player plain to 蓮くん, polite to
+#   佐藤さん; no first person in the player's options.
+# Custom (kept to what is widely documented): 夏越の祓 at the end of June; the 茅の輪 is walked in a figure eight
+#   (左・右・左) with a bow before each pass, then through once more to the 本殿; the paper 人形 takes the name and age,
+#   is stroked over the body and breathed on, and is left with the shrine. Feet and the recited poem are not mentioned.
+# Etiquette point (hedged): in the past some people took a stalk home as a charm, but many shrines now ask visitors not
+#   to pull the 茅 out, since everyone walks through the same ring.
+# validate warnings kept: 茅の輪, 茅, 人形, 夏越の祓 "not in dictionary" (authored glosses under senses:, shown on
+#   the cards); 十時半 (merged reading); お納め (honorific お + 納める on the board); 本当は and "X" (in notes).
+# New canon: see docs/canon.md "Day 209 chinowa". Reads: none. Flags set: none.
+id: day209-chinowa
+title: 昼・茅の輪くぐり
+review: ai-checked
+start: open
+readings:
+  十時半: じゅうじはん
+  茅の輪: ちのわ
+  茅: かや
+  夏越の祓: なごしのはらえ
+  人形: ひとがた
+  参道: さんどう
+  鳥居: とりい
+  本殿: ほんでん
+  社務所: しゃむしょ
+  立て札: たてふだ
+  一礼: いちれい
+  三回: さんかい
+  何回: なんかい
+  回っ: { reading: まわっ, base: 回る }
+  抜い: { reading: ぬい, base: 抜く }
+  胸を張っ: { reading: むねをはっ, base: 胸を張る }
+  過ごせる: { reading: すごせる, base: 過ごす }
+  目が回ら: { reading: めがまわら, base: 目が回る }
+  祓う: はらう
+  年齢: ねんれい
+  佐藤: さとう
+  中島: なかじま
+  蓮: れん
+  保育園: ほいくえん
+senses:
+  茅の輪: { gloss: "large ring of cogon grass (walked through at a shrine in late June)" }
+  夏越の祓: { gloss: "summer purification rite (end of June) for the first half of the year" }
+  人形: { gloss: "paper doll (for a purification rite: it takes on your impurities)" }
+  茅: { gloss: "cogon grass, thatch grass (the stalks of a 茅の輪)" }
+  祓う: 2183000                         # "to purify" (the shrine rite)
+  移す: { id: 1158160, sense: 1 }
+  目が回る: 1535090
+  胸を張る: 2029360
+  ちらちら: { id: 1007910, sense: 4 }   # 立て札をちらちら見る: "glancing (repeatedly)"
+  すっと: { id: 1006140, sense: 3 }       # 気持ちがすっとする: "to feel refreshed"
+  過ごす: { id: 1196000, sense: 1 }
+nodes:
+  open:
+    type: line
+    text: 土曜日の十時半。グリーンハイツの入り口で、佐藤さんと蓮くんと待ち合わせて、駅の近くの神社まで歩いてきた。朝から蒸し暑い。鳥居をくぐると、参道の先に、大きな草の輪が立っていた。
+    source: authored
+    hints:
+      ja: 佐藤さんと蓮くんと、神社に来ました。とても暑くて、空気がしめっています。神社の道に、草で作った大きな輪があります。
+      note: 「待ち合わせる」＝時間と場所を決めて会う。「蒸し暑い」＝暑くて、空気がしめっている。「輪」＝丸い形のもの。
+      en: Saturday, half past ten. I met 佐藤さん and 蓮くん at the entrance of Green Heights, and we walked to the shrine near the station. It's been hot and muggy since the morning. Through the torii, at the end of the approach, stands a big ring of grass.
+    teach: { words: [待ち合わせる, 蒸し暑い, 輪] }
+    next: s_heat
+
+  s_heat:
+    type: line
+    speaker: sato
+    text: これが、茅の輪よ。もう六月も終わりね。……どんなに暑くても、これだけは、毎年来るのよ。
+    source: authored
+    hints:
+      ja: これが「茅の輪」です。佐藤さんは、とても暑い年でも、毎年ここに来ています。
+      note: 「どんなに〜ても」＝どれだけ〜でも、あとのことは変わらない（どんなに暑くても、毎年来る）。「茅の輪」＝茅という草で作った、大きな輪。
+      en: This is the chinowa, the grass ring. June's nearly over already. ...However hot it is, I come for this every year.
+    teach: { words: [茅の輪, 毎年], grammar: [g-gimonshi-temo] }
+    next: ren_know
+
+  ren_know:
+    type: line
+    speaker: ren
+    text: ぼく、知ってる！ これ、くぐるんでしょ。保育園で、先生が言ってた。やり方、ぜんぶ知ってるよ！
+    source: authored
+    hints:
+      ja: 蓮くんは、保育園で、茅の輪のことを聞きました。やり方をぜんぶ知っている、と言っています。
+      note: 「くぐる」＝下や中を、通りぬける。「保育園」＝小さい子どもを、昼のあいだ、あずかる所。
+      en: I know this! You go through it, right? My teacher told us at nursery. I know how to do it, all of it!
+    teach: { words: [くぐる, 保育園] }
+    next: n_furi
+
+  n_furi:
+    type: line
+    text: 蓮くんは、胸を張った。でも、そう言いながら、横の立て札を、ちらちら見ている。本当は知らないのに、知っているふりをしているのだろう。
+    source: authored
+    hints:
+      ja: 蓮くんは、知っていると言いました。でも、何度も、説明の板を見ています。本当は、よく知らないようです。
+      note: 「〜ふりをする」＝本当はちがうのに、そう見せる（知らないのに、知っているように見せる）。「胸を張る」＝自信があるように、胸を前に出す。「ちらちら」＝何度も、少しだけ見る様子。
+      en: 蓮くん puffs out his chest. But even as he says it, he keeps glancing at the signboard beside us. He doesn't really know; he's probably just pretending he does.
+    teach: { words: [胸を張る, 立て札, ちらちら], grammar: [g-furi-wo-suru] }
+    next: me_koto
+
+  me_koto:
+    type: line
+    text: 茅の輪くぐり。私も、知っていることは知っているけど、順番は……あまり自信がない。立て札を読んでみよう。
+    source: authored
+    hints:
+      ja: 茅の輪のことは、知っています。でも、どう回るか、順番はよく覚えていません。
+      note: 「XことはXけど」＝Xは本当だけど、（よくない点が）ある（知っていることは知っているけど、順番は自信がない）。「順番」＝何を先に、何をあとにするか。「自信」＝自分はできる、と思う気持ち。
+      en: Walking through the chinowa. I know about it, sure, but the order... I'm not very sure of it. Let's read the sign.
+    teach: { words: [順番, 自信], grammar: [g-koto-wa-ga] }
+    next: board
+
+  board:
+    type: line
+    style: document
+    text: |-
+      【茅の輪のくぐり方】
+      一、輪の前で一礼して、くぐり、左に回ります。
+      二、一礼して、くぐり、右に回ります。
+      三、一礼して、くぐり、左に回ります。
+      四、最後に一礼してくぐり、本殿へお進みください。
+      ※茅を抜かないでください。
+      【人形】
+      人形に、お名前と年齢を書いて、体をなで、息を三回吹きかけてください。社務所の前の箱に、お納めください。
+    source: authored
+    hints:
+      ja: 茅の輪は、左、右、左の順番に回ります。最後に、もう一度くぐって、神社の建物へ行きます。紙の人形には、名前と年を書きます。
+      note: 「一礼」＝一回、頭を下げること。「本殿」＝神社で、神様がいらっしゃる建物。「人形（ひとがた）」＝人の形に切った紙。「納める」＝決まった所に入れる。
+      en: '[How to pass through the chinowa] 1. Bow before the ring, pass through, and go round to the left. 2. Bow, pass through, and go round to the right. 3. Bow, pass through, and go round to the left. 4. Finally bow, pass through, and go on to the main hall. *Please do not pull out the grass. [Paper figures] Write your name and age on the paper figure, stroke your body with it and breathe on it three times. Please leave it in the box in front of the shrine office.'
+    teach: { words: [一礼, 本殿, 人形, 年齢] }
+    next: s_why
+
+  s_why:
+    type: line
+    speaker: sato
+    text: 夏越の祓といってね、この半年の、けがれや悪いことを、この輪で祓うの。残りの半年も、元気に過ごせるようにって。
+    source: authored
+    hints:
+      ja: 六月の終わりに、この半年の悪いことを、輪をくぐって、なくします。これからの半年も、元気でいられるように、とおねがいします。
+      note: 「夏越の祓」＝六月の終わりに、半年の悪いものをはらう、神社の行事。「祓う」＝神社で、悪いものを、とりのぞく。「残り」＝のこっている分。「過ごす」＝時間を送る。
+      en: It's called Nagoshi no Harae. You clear away the half year's impurities and bad luck through this ring. So you can stay well for the rest of the year, too.
+    teach: { words: [夏越の祓, 祓う, 残り, 過ごす] }
+    next: n_right
+
+  n_right:
+    type: line
+    text: その時、蓮くんが「こっち！」と輪をくぐって、いきなり右へ走り出した。佐藤さんは、見ないふりをして、にこにこ私のほうを見ている。
+    source: authored
+    hints:
+      ja: 蓮くんは、最初に、右に行ってしまいました。佐藤さんは、気がつかないような顔をして、私に「教えてあげて」という顔をしています。
+      note: 「〜ふりをする」＝本当はちがうのに、そう見せる（見ているのに、見ていないように見せる）。「いきなり」＝急に、前に何もなく。
+      en: Just then 蓮くん shouts "This way!", goes through the ring and dashes off to the right. 佐藤さん pretends not to see and looks at me with a smile.
+    teach: { words: [いきなり, 走り出す], grammar: [g-furi-wo-suru] }
+    next: c_ren
+
+  # Both fine (not tracked).
+  c_ren:
+    type: choice
+    text: 立て札には、最初は左と書いてある。
+    source: authored
+    hints:
+      ja: 蓮くんに、やさしく教えてあげましょう。どちらでもいいです。
+      note: 「最初」＝いちばん初め。
+      en: The sign says the first round is to the left.
+    options:
+      - { text: 蓮くん、最初は左だって。一緒に回ろう。, en: "Ren, it says left first. Let's go round together.", next: ren_oops }
+      - { text: 蓮くん、立て札、一緒に読もうか。, en: "Ren, shall we read the sign together?", next: ren_oops }
+
+  ren_oops:
+    type: line
+    speaker: ren
+    text: ……知ってたよ。ちょっと、まちがえただけ。
+    source: authored
+    hints:
+      ja: 蓮くんは、本当は知らなかったけど、「知っていた」と言っています。
+      note: 「まちがえる」＝正しくないことを、してしまう。「〜だけ」＝それより多くない。
+      en: ...I knew that. I just got it a bit wrong.
+    teach: { words: [まちがえる] }
+    next: walk1
+
+  walk1:
+    type: line
+    text: 三人で、輪の前で一礼して、くぐる。それから、左に回って、輪の前にもどった。草の青い匂いがする。蓮くんは、私の手を、ぎゅっと握っている。
+    source: authored
+    hints:
+      ja: 頭を下げて、輪をくぐって、左に回りました。草のにおいがします。蓮くんが、私の手を強く持っています。
+      note: 「もどる」＝前にいた所に、また来る。「匂い」＝鼻で感じるもの。「握る」＝手で、しっかり持つ。
+      en: The three of us bow before the ring and pass through. Then we go round to the left and come back in front of the ring. There's a fresh green smell of grass. 蓮くん is gripping my hand tight.
+    teach: { words: [匂い, 握る] }
+    next: ren_ask
+
+  ren_ask:
+    type: input
+    speaker: ren
+    text: お姉ちゃん、つぎ、どっち？
+    source: authored
+    hints:
+      ja: 二回目は、どちらに回りますか。立て札を思い出しましょう。「右」のように答えます。
+      note: 「どっち」＝どちら（話し言葉）。立て札：一回目は左、二回目は右、三回目は左。
+      en: Which way now?
+    # Only 右 is the board's second round; 左 is a miss (the hints point back to the board).
+    accept:
+      - prefix: ['', 次は, 今度は, 二回目は]
+        core: [右, 右です, 右に回る, 右に回るんだ, 右に回ろう, 右回り, 右回りです, 右だって, 右って書いてある, 右って書いてあった, 右に行く, 右に行こう, 右へ回る, 右に回ります, 右に回るよ, 右側]
+    variants:
+      - when: { player: male }
+        text: お兄ちゃん、つぎ、どっち？
+        hints:
+          ja: 二回目は、どちらに回りますか。立て札を思い出しましょう。「右」のように答えます。
+          note: 「どっち」＝どちら（話し言葉）。立て札：一回目は左、二回目は右、三回目は左。
+          en: Which way now?
+    next: walk2
+
+  walk2:
+    type: line
+    text: 一礼して、くぐって、今度は右へ。もう一度一礼して、くぐって、また左へ。最後にもう一度くぐって、三人で本殿にお参りした。
+    source: authored
+    hints:
+      ja: 右に回って、また左に回りました。最後に輪をくぐって、神社にお参りしました。
+      note: 「今度」＝ここでは、この次。「お参りする」＝神社やお寺に行って、手を合わせる。
+      en: A bow, through the ring, and this time to the right. Another bow, through again, and to the left once more. Finally we pass through once more, and the three of us pray at the main hall.
+    teach: { words: [今度, お参り] }
+    next: ren_temo
+
+  ren_temo:
+    type: line
+    speaker: ren
+    text: 何回回っても、目が回らなかったよ！ ぼく、つよいでしょ。
+    source: authored
+    hints:
+      ja: 蓮くんは、何回も輪のまわりを回りました。でも、ふらふらしませんでした。
+      note: 「何回〜ても」＝何回でも、あとのことは同じ（何回回っても、目が回らない）。「目が回る」＝ぐるぐるして、ふらふらする。
+      en: However many times I went round, I didn't get dizzy! I'm tough, right?
+    teach: { words: [目が回る], grammar: [g-gimonshi-temo] }
+    next: n_grass
+
+  n_grass:
+    type: line
+    text: 帰りに、もう一度茅の輪の前を通った。輪から、茅が一本、少し飛び出している。蓮くんが、じっとそれを見上げている。
+    source: authored
+    hints:
+      ja: 輪の草が一本、外に出ています。蓮くんは、その草を見ています。
+      note: 「茅」＝輪を作っている、細長い草。「飛び出す」＝中から外へ、急に出る。「見上げる」＝下から上を見る。
+      en: On the way back we pass the ring again. One stalk of grass is sticking out of it. 蓮くん is staring up at it.
+    teach: { words: [茅, 飛び出す, 見上げる] }
+    next: c_grass
+
+  # The slip: pulling a stalk out for 蓮くん. grass_again offers the other two.
+  c_grass:
+    type: choice
+    text: 蓮くんは、その茅が、ほしそうだ。
+    source: authored
+    hints:
+      ja: 蓮くんに、何と言いますか。
+      note: 「ほしそう」＝ほしいように見える。
+      en: 蓮くん looks as if he wants that stalk.
+    options:
+      - text: きれいな輪だね。見るだけにしようね。
+        en: It's a lovely ring, isn't it. Let's just look.
+        next: s_hitogata
+      - text: これ、だれが作ったのかな。佐藤さん、ご存じですか。
+        en: I wonder who made this. Do you know, 佐藤さん?
+        next: s_hitogata
+      - text: 一本ぐらい、いいよね。抜いて、おうちに持って帰ろうか。
+        en: Just one should be fine. Shall I pull it out so you can take it home?
+        next: grass_slip
+        etiquette:
+          ja: 昔は、茅をお守りに持って帰る人もいたそうですが、今は、みんながくぐる輪がこわれないように、「抜かないでください」と書いている神社が多いです。立て札にも書いてありました。
+          en: In the past some people are said to have taken a stalk home as a charm, but many shrines now ask visitors not to pull the grass out, so that the ring everyone walks through stays whole. The sign said so too.
+
+  grass_slip:
+    type: line
+    speaker: sato
+    text: あら、抜いちゃだめよ。昔は、お守りに持って帰る人もいたらしいけど、みんながくぐる輪だから。立て札にも、書いてあったでしょう？
+    source: authored
+    hints:
+      ja: 佐藤さんが、茅を抜かないで、と言っています。みんなが使う輪だからです。
+      note: 「抜く」＝中に入っているものを、引いて出す。「〜ちゃだめ」＝〜てはいけない（話し言葉）。「お守り」＝神社でもらう、身を守るもの。
+      en: Oh, you mustn't pull it out. Some people used to take one home as a charm, it seems, but it's a ring everyone goes through. It said so on the sign too, didn't it?
+    teach: { words: [抜く, お守り] }
+    next: grass_again
+
+  grass_again:
+    type: choice
+    text: そうだった。手を引っこめた。
+    source: authored
+    hints:
+      ja: 佐藤さんに、あやまりましょう。そして、蓮くんに話しましょう。
+      note: 「引っこめる」＝出したものを、もとにもどす。
+      en: She's right. I pull my hand back.
+    options:
+      - { text: すみません、うっかりしていました。蓮くん、見るだけにしようね。, en: "Sorry, that was careless of me. Ren, let's just look.", next: s_hitogata }
+      - { text: そうでした。……蓮くん、ごめんね。また来年、くぐりに来よう。, en: "So it did. ...Sorry, Ren. Let's come and walk through it again next year.", next: s_hitogata }
+
+  s_hitogata:
+    type: line
+    speaker: sato
+    text: さあ、次は人形ね。お名前と年齢を書いて、体をなでて、息を三回、ふうっと吹きかけるの。悪いものを、紙に移すのよ。
+    source: authored
+    hints:
+      ja: 人の形の紙に、名前と年を書きます。その紙で体をなでて、息をかけます。悪いものが、紙に行きます。
+      note: 「なでる」＝手などで、やさしくさわって動かす。「吹きかける」＝息などを、ものに当てる。「移す」＝ほかの所へ動かす。
+      en: Now, the paper figure. You write your name and age, stroke your body with it, and breathe on it three times, like this, whoo. It moves the bad things onto the paper.
+    teach: { words: [なでる, 吹きかける, 移す] }
+    next: ren_scared
+
+  ren_scared:
+    type: line
+    speaker: ren
+    text: ……悪いの、紙に入るの？ お姉ちゃん、ぼく、ぜんぜんこわくないよ。
+    source: authored
+    hints:
+      ja: 蓮くんは、悪いものが紙に入る、と聞いて、少しびっくりしています。でも、こわくない、と言っています。
+      note: 「ぜんぜん〜ない」＝少しも〜ない。「こわい」＝何か悪いことが起きそうで、いやな気持ち。
+      en: ...The bad stuff goes into the paper? I'm not scared at all, you know.
+    variants:
+      - when: { player: male }
+        text: ……悪いの、紙に入るの？ お兄ちゃん、ぼく、ぜんぜんこわくないよ。
+        hints:
+          ja: 蓮くんは、悪いものが紙に入る、と聞いて、少しびっくりしています。でも、こわくない、と言っています。
+          note: 「ぜんぜん〜ない」＝少しも〜ない。「こわい」＝何か悪いことが起きそうで、いやな気持ち。
+          en: ...The bad stuff goes into the paper? I'm not scared at all, you know.
+    next: n_scared
+
+  n_scared:
+    type: line
+    text: そう言いながら、蓮くんは、人形を指の先でつまんで、体から、なるべく離して持っている。こわくないふりをしているのが、すぐわかった。
+    source: authored
+    hints:
+      ja: 蓮くんは、紙の人形を、体から遠くして持っています。本当は、少しこわいのです。
+      note: 「〜ふりをする」＝本当はちがうのに、そう見せる（こわいのに、こわくないように見せる）。「つまむ」＝指の先で、はさんで持つ。「離す」＝間を開ける。
+      en: Even as he says so, 蓮くん is pinching the paper figure by his fingertips, holding it as far from his body as he can. I can tell straight away that he's pretending not to be scared.
+    teach: { words: [つまむ, 離す], grammar: [g-furi-wo-suru] }
+    next: c_help
+
+  # Both fine (not tracked).
+  c_help:
+    type: choice
+    text: 蓮くんは、人形と私の顔を、かわるがわる見ている。
+    source: authored
+    hints:
+      ja: 蓮くんを、手伝ってあげましょう。どちらでもいいです。
+      note: 「かわるがわる」＝一つずつ、順番に。
+      en: 蓮くん keeps looking from the paper figure to my face and back.
+    options:
+      - { text: 一緒にやろうか。せーので、ふうってしよう。, en: "Shall we do it together? On three, we'll both go whoo.", next: hitogata_do }
+      - { text: じゃあ、先にやってみるから、見ててね。, en: "Okay, I'll do mine first, so watch me.", next: hitogata_do }
+
+  hitogata_do:
+    type: line
+    text: 人形に名前を書いて、体をなでて、息を三回吹きかけ、箱に納めた。蓮くんの人形には、ひらがなで大きく「なかじま　れん」。年齢は、佐藤さんが書いてあげた。
+    source: authored
+    hints:
+      ja: みんなで、人形に名前を書いて、息をかけて、箱に入れました。蓮くんは、ひらがなで名前を書きました。
+      note: 「納める」＝決まった所に入れる。「ひらがな」＝「あ、い、う」などの字。
+      en: I write my name on the paper figure, stroke my body with it, breathe on it three times and put it in the box. 蓮くん's figure says "Nakajima Ren" in big hiragana. 佐藤さん wrote his age for him.
+    teach: { words: [納める] }
+    next: s_end
+
+  s_end:
+    type: line
+    speaker: sato
+    text: これで、残りの半年も、元気に過ごせるわね。……暑いことは暑いけど、くぐると、なんだか気持ちがすっとするでしょう？
+    source: authored
+    hints:
+      ja: これで、これからの半年も、元気でいられます。暑いです。でも、茅の輪をくぐると、気持ちがいいです。
+      note: 「XことはXけど」＝Xは本当だけど（暑いのは本当だけど、すっとする）。「すっとする」＝気持ちが軽くなって、さっぱりする。
+      en: Now we can stay well for the rest of the year too. ...It's hot, all right, but going through the ring makes you feel somehow refreshed, doesn't it?
+    teach: { words: [すっと], grammar: [g-koto-wa-ga] }
+    next: close
+
+  close:
+    type: line
+    text: 帰り道、蓮くんは「左、右、左」と言いながら、歩いていた。首の後ろが、汗でべたべただ。……夕方は、銭湯に行こう。
+    source: authored
+    hints:
+      ja: 帰りながら、蓮くんは回る順番を言っています。とても暑くて、汗をたくさんかきました。夕方、銭湯に行くつもりです。
+      note: 「帰り道」＝帰る時に通る道。「汗」＝暑い時、体から出る水。「べたべた」＝ねばって、くっつく様子。
+      en: On the way home 蓮くん walks along chanting "left, right, left." The back of my neck is sticky with sweat. ...I'll go to the sento this evening.
+    teach: { words: [帰り道, 汗, べたべた, 銭湯] }
+    next: done
+
+  done:
+    type: end

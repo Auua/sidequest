@@ -1,0 +1,424 @@
+# Day 101, 朝 at home (Wednesday 10 March 2027; all profiles; D T). Story ruling 4: the wedding invitation and the reply card.
+#   The envelope came yesterday; she opens it at breakfast. いとこの美咲ちゃん (`misaki`, 恵子おばさん's daughter, 翔太くん's
+#   sister, 28, works in 名古屋; missed the 米寿 on a work trip) marries 拓也さん on Sat 10 Apr at 「ホテルさくら坂」 (the
+#   town near the 実家): 挙式 十一時, 披露宴 正午 (十二時). Reply card due Sat 20 Mar. 母 on LINE: うちにも届いた (父 put the
+#   envelope away somewhere); 美咲ちゃんから、ぜひ来てほしいとのことです. The reply card etiquette: cross out 御／御芳 with a
+#   double line (二重線), circle 出席, cross out 御欠席, 行 → 様, a short message. She posts it after work today
+#   (day101-post-office) together with the printed 米寿 photos for おばあちゃん. Today is the 大川商事 invoice deadline (mention).
+# Flow: morning → invite (document: the invitation) → thought → deadline_q (typed: 三月二十日までって書いてある; a plain
+#   三月二十日まで branches to mama_plain, where 母 echoes it with って書いてある) → mama_deadline (とのことです) →
+#   mama_misaki (〜とのこと) → hagaki (document: the reply card) → fuyou_q (typed: 「御芳名」ってどういう意味？) →
+#   mama_fuyou (という意味) → mama_rule → shusseki (choice; etiquette: blacking out 御欠席 → shusseki_again with the two
+#   others) → written → omote (行 → 様) → message (choice, both fine) → message_done → post_q (typed: 今日、帰りに郵便局で
+#   出すね) → mama_photo → misaki_line → misaki_choice (both fine) → misaki_reply → close → done.
+# Grammar:
+#   g-to-no-koto (new; vault "普通形とのことだ (kuulemma, viesti)"): mama_deadline (ぜひ来てほしいとのことです),
+#     mama_misaki (優しい人とのこと).
+#   Review: g-to-kaite-aru (vault "〜と書いてあります・という意味です"): deadline_q accepts (〜って書いてある), mama_plain,
+#     mama_fuyou (「あなたのお名前」という意味).
+# Speech: 母 casual on LINE (〜わよ, 〜のよ, 〜ね); 美咲ちゃん casual, warm; the player casual to family.
+# Etiquette point: on a reply card, the words you don't use are usually crossed out with a neat double line (二重線),
+#   not blacked out; some people use the character 寿 instead (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 101 wedding invite"): the invitation from 拓也 and 美咲 (令和九年三月吉日); 母 and 父 got one
+#   too (父 put it away and 母 can't find it); 拓也さん works at a company in 名古屋 and is very kind (恵子おばさん via 母; 母
+#   hasn't met him); おばあちゃん finds phone photos small and hard to see, so the player printed the 米寿 photos;
+#   her message on the card (one of two, not tracked); 美咲ちゃん calls her {player}ちゃん／くん.
+# validate warnings kept: 三月十日／四月十日／三月二十日／令和九年 (dates merged by readings:), せる (the causative in
+#   させていただく), LINE, 二重線 (no JMdict entry; glossed under senses:), 書ける／会える (potentials of 書く／会う),
+#   いとこ (glossed). Furigana is correct.
+id: day101-wedding-invite
+title: 朝・結婚式の招待状
+review: ai-checked
+start: morning
+readings:
+  三月十日: さんがつとおか
+  四月十日: しがつとおか
+  三月二十日: さんがつはつか
+  二十日: はつか
+  十一時: じゅういちじ
+  十二時: じゅうにじ
+  八時: はちじ
+  令和九年: れいわくねん
+  美咲: みさき
+  拓也: たくや
+  恵子: けいこ
+  翔太: しょうた
+  名古屋: なごや
+  米寿: べいじゅ
+  実家: じっか
+  差出人: さしだしにん
+  招待状: しょうたいじょう
+  謹啓: きんけい
+  春暖: しゅんだん
+  候: こう
+  清祥: せいしょう
+  慶び: よろこび
+  多用: たよう
+  恐縮: きょうしゅく
+  謹白: きんぱく
+  吉日: きちじつ
+  挙式: きょしき
+  披露宴: ひろうえん
+  正午: しょうご
+  同封: どうふう
+  御芳名: ごほうめい
+  芳名: ほうめい
+  御芳: ごほう
+  御: ご
+  二重線: にじゅうせん
+  一言: ひとこと
+  晴れ姿: はれすがた
+  請求書: せいきゅうしょ
+  大川商事: おおかわしょうじ
+  行: { reading: いき, pos: noun }
+  何: なん   # 何て書こう／何でしょうか: kuromoji reads なに
+  表: おもて   # はがきの表: kuromoji reads ひょう
+senses:
+  いとこ: { gloss: cousin }   # JMdict splits 従兄弟 (male) and 従姉妹 (female); 美咲ちゃん is female, but the word is the general one
+  行: { gloss: "(on a return address) \"to\"; crossed out and replaced with 様 by the sender" }
+  二重線: { gloss: "double line (drawn to cross out a word neatly)" }
+  囲む: { id: 1155980, sense: 1 }   # 丸で囲む: "to surround; to encircle"
+  表: { id: 1489340, sense: 2 }     # はがきの表: "face (the visible side of an object)"
+nodes:
+  morning:
+    type: line
+    text: 三月十日、水曜日の朝。昨日の夜、ポストに白い封筒が届いていた。差出人は、いとこの美咲ちゃん。朝ご飯を食べながら開けると、中には招待状と、返信用のはがきが入っていた。
+    source: authored
+    hints:
+      ja: いとこの美咲ちゃんから、手紙が来ました。中に、結婚式に呼ぶ手紙と、返事を書くはがきが入っています。
+      note: 「差出人」＝手紙を出した人。「いとこ」＝おじさんやおばさんの子ども。「招待状」＝パーティーや式に来てくださいと書いた手紙。「返信」＝返事を送ること。
+      en: Wednesday, 10 March, morning. Last night a white envelope was in my postbox. The sender is my cousin Misaki. When I open it over breakfast, there's an invitation inside and a reply postcard.
+    teach: { words: [封筒, 差出人, いとこ, 招待状, 返信] }
+    next: invite
+
+  invite:
+    type: line
+    style: document
+    text: |-
+      謹啓　春暖の候　皆様にはますますご清祥のこととお慶び申し上げます
+      このたび　私たちは結婚式を挙げることになりました
+      つきましては　日頃お世話になっている皆様に　ささやかな披露宴にて　ごあいさつをさせていただきたく存じます
+      ご多用中誠に恐縮ではございますが　ぜひご出席くださいますよう　ご案内申し上げます
+      謹白
+      令和九年三月吉日　拓也　美咲
+      日時　四月十日（土曜日）　挙式　午前十一時　披露宴　正午
+      場所　ホテルさくら坂
+      お手数ながら　ご都合を三月二十日までに　同封のはがきにてお知らせください
+    source: authored
+    hints:
+      ja: 美咲ちゃんと拓也さんが結婚します。四月十日の土曜日、十一時に式、十二時からパーティーです。行けるかどうか、三月二十日までに、はがきで知らせます。
+      note: 招待状には、ふつう「、」「。」を使いません。「挙式」＝結婚の式。「披露宴」＝結婚を知らせる食事の会。「正午」＝昼の十二時。「出席」＝会や式に出ること。「都合」＝行けるかどうか、時間があるかどうか。「同封」＝同じ封筒に入れること。
+      en: "Dear all, we are delighted to tell you that we are getting married. We would like to greet everyone who has looked after us at a small reception, and although we know you are busy, we sincerely hope you can attend. Yours, Takuya and Misaki, March 2027. Date: Saturday 10 April, ceremony 11 a.m., reception at noon. Venue: Hotel Sakurazaka. Please let us know whether you can come by 20 March, using the enclosed postcard."
+    teach: { words: [挙式, 披露宴, 出席, 同封] }
+    next: thought
+
+  thought:
+    type: line
+    text: 美咲ちゃん、結婚するんだ！ 美咲ちゃんは恵子おばさんの娘で、翔太くんのお姉さん。名古屋で働いていて、米寿の時は出張で来られなかった。ホテルさくら坂は、実家の近くの町にある。……あ、スマホが鳴った。母からのLINEだ。
+    source: authored
+    hints:
+      ja: 美咲ちゃんが結婚します。美咲ちゃんは、おばさんの娘です。おじいちゃんのお祝いには、仕事で来られませんでした。
+      note: 「娘」＝女の子ども。「出張」＝仕事で、ほかの町へ行くこと。「来られなかった」＝来ることができなかった。
+      en: Misaki is getting married! She's Aunt Keiko's daughter, Shota's big sister. She works in Nagoya, and she couldn't come to the beiju because of a work trip. Hotel Sakurazaka is in the town near my parents' place. … Oh, my phone's pinging. A LINE from Mum.
+    teach: { words: [出張] }
+    next: deadline_q
+
+  # 母 asks what the card says about the deadline. Target: 三月二十日までって書いてある (と書いてある／と書いてあります,
+  # 返事は／返信は／はがきは in front, 二十日まで, 書いてあるよ). A plain 三月二十日まで／二十日までだよ is correct too and
+  # branches to mama_plain, where 母 says it with って書いてある. Rejected: はい, 四月十日 (the wedding date, not the
+  # deadline), 三月十日まで.
+  deadline_q:
+    type: input
+    speaker: mama
+    text: おはよう。美咲ちゃんの招待状、届いた？ うちにも届いたんだけど、お父さんがどこかにしまっちゃって。返事はいつまでって書いてある？
+    source: authored
+    hints:
+      ja: 「三月二十日までって書いてある」と答えましょう。
+      note: 「〜って書いてある」＝「〜と書いてある」の話し言葉。手紙や紙にある言葉を、ほかの人に伝える時に使います。「しまう」＝物を、決まった所に入れる。
+      en: Morning. Did Misaki's invitation come? Ours came too, but Dad put it away somewhere. What does it say the reply is due by?
+    accept:
+      - 三月二十日までって書いてある
+      - prefix: ['', 返事は, 返信は, はがきは, 返事は、, うん、, うん、返事は, 届いたよ。, 届いたよ。返事は, 届いた。返事は, うん、届いたよ。, うん、届いた。]
+        core: [三月二十日までって書いてある, 三月二十日までと書いてある, 三月二十日までって書いてあるよ, 三月二十日までって書いてあります, 三月二十日までと書いてあります,
+          二十日までって書いてある, 二十日までと書いてある, 二十日までって書いてあります, 二十日までと書いてあります, 三月二十日の土曜日までって書いてある, 三月二十日までに出してくださいって書いてある,
+          三月二十日までにお知らせくださいって書いてある, 三月二十日までって書いてあった, 二十日までって書いてあった, 三月二十日までと書いてありました,
+          三月二十日までって書いている, 二十日までって書いている]   # 書いてる: the everyday spoken form of 書いてある
+    next: mama_deadline
+    branches:
+      - accept:
+          - prefix: ['', 返事は, 返信は, はがきは, うん、, うん、返事は, 届いたよ。, 届いたよ。返事は, うん、届いたよ。]
+            core: [三月二十日まで, 三月二十日までだよ, 三月二十日までです, 二十日まで, 二十日までだよ, 二十日までです, 三月二十日, 三月二十日だよ, 三月二十日の土曜日まで, 三月二十日までだって, 二十日までだって]
+        next: mama_plain
+
+  mama_plain:
+    type: line
+    speaker: mama
+    text: 二十日までって書いてあるのね。ありがとう。
+    source: authored
+    hints:
+      ja: お母さんは、はがきの締め切りが分かりました。
+      note: 「〜って書いてある」＝「〜と書いてある」（話し言葉）。
+      en: So it says by the twentieth. Thanks.
+    teach: { grammar: [g-to-kaite-aru] }
+    next: mama_deadline
+
+  mama_deadline:
+    type: line
+    speaker: mama
+    text: 二十日ね。お母さんたちも出席するからね。昨日、恵子おばさんから電話があって、美咲ちゃんから、{player}にぜひ来てほしいとのことです。
+    source: authored
+    hints:
+      ja: お母さんたちも行きます。美咲ちゃんは、あなたにも来てほしいと言っています。お母さんは、その話を伝えています。
+      note: 「〜とのことです」＝ほかの人から聞いた話や伝言を、そのまま伝える言い方。「〜って」より少していねいです。「ぜひ」＝強く願う気持ち。
+      en: The twentieth, then. Dad and I are going too. Aunt Keiko phoned yesterday, and Misaki says she'd really like you to come.
+    teach: { grammar: [g-to-no-koto] }
+    next: mama_misaki
+
+  mama_misaki:
+    type: line
+    speaker: mama
+    text: 恵子おばさんの話では、拓也さんは名古屋の会社の人で、とても優しい人とのこと。お母さんも、まだ会ったことがないのよ。
+    source: authored
+    hints:
+      ja: おばさんによると、拓也さんは名古屋の会社で働いていて、優しい人です。お母さんは、まだ会っていません。
+      note: 「〜の話では」＝〜が言ったことによると。メッセージでは「〜とのことです」の「です」をよく省きます（〜とのこと。）。
+      en: According to Aunt Keiko, Takuya works for a company in Nagoya and is very kind. I haven't met him yet either.
+    teach: { grammar: [g-to-no-koto] }
+    next: hagaki
+
+  hagaki:
+    type: line
+    style: document
+    text: |-
+      御出席　・　御欠席
+      （どちらかを○でお囲みください）
+      御住所
+      御芳名
+      メッセージをお願いします
+    source: authored
+    hints:
+      ja: 出席か欠席に丸をつけます。それから、住所と名前と、短いメッセージを書きます。
+      note: 「欠席」＝会や式に出ないこと。「お囲みください」＝囲んでください（ていねい）。「囲む」＝まわりを線でまるくかく。「御（ご）」は、相手のことをていねいに言う言葉です。
+      en: "Attending / Not attending (please circle one). Address. Name. Please write a message."
+    teach: { words: [欠席, 囲む, 住所] }
+    next: fuyou_q
+
+  # She asks 母 what 御芳名 means. Target: 「御芳名」ってどういう意味？ (芳名, 何, どういう意味ですか, 何て読むの is out:
+  # she asks the meaning). Rejected: はい, 芳名, 名前 (no question).
+  fuyou_q:
+    type: input
+    text: 「御住所」は分かる。でも、「御芳名」って何だろう。母に聞いてみよう。
+    source: authored
+    hints:
+      ja: 「御芳名ってどういう意味？」と聞きましょう。
+      note: 言葉の意味を聞く時は「〜ってどういう意味？」「〜って何？」と言います。ていねいに言うと「〜は、どういう意味ですか」。
+      en: "\"Address\" I understand. But what's this word for \"name\"? I'll ask Mum."
+    accept:
+      - 御芳名ってどういう意味
+      - prefix: ['', ねえ、, お母さん、, ねえ、お母さん、, あと、, それと、, ちょっと聞いていい？]
+        core: [御芳名ってどういう意味, 御芳名ってどういう意味？, 芳名ってどういう意味, 御芳名って何, 芳名って何, 御芳名って何のこと, 御芳名ってどういうこと, 御芳名はどういう意味,
+          御芳名はどういう意味ですか, 御芳名ってどういう意味ですか, 芳名は何という意味, 御芳名って何て意味, 芳名って何て意味, 御芳名って何, 御芳名の意味は, 御芳名の意味を教えて, 御芳名ってなんのこと, ご芳名ってどういう意味, ご芳名って何, ご芳名ってどういう意味ですか]
+    next: mama_fuyou
+
+  mama_fuyou:
+    type: line
+    speaker: mama
+    text: 「芳名」は、相手の名前をていねいに言う言葉。だから「御芳名」は、「あなたのお名前」という意味よ。
+    source: authored
+    hints:
+      ja: 「御芳名」は「お名前」のとてもていねいな言い方です。
+      note: 「〜という意味」＝言葉が何を表すか説明する言い方。「相手」＝話したり手紙を書いたりする、向こうの人。
+      en: "Hōmei is a polite word for someone else's name. So go-hōmei means \"your name\"."
+    teach: { words: [芳名], grammar: [g-to-kaite-aru] }
+    next: mama_rule
+
+  mama_rule:
+    type: line
+    speaker: mama
+    text: 自分の名前を書く時は、自分に「御」なんてつけないでしょ。だから、「御芳」も「御住所」の「御」も、「御出席」の「御」も消すの。表の「行」も消して、「様」に直してね。
+    source: authored
+    hints:
+      ja: 自分のことには「御」を使いません。だから、自分が書く所の「御」や「御芳」は消します。表の「行」は「様」にします。
+      note: 「消す」＝書いてある字を、ないようにする。「様」＝人の名前のあとにつける、ていねいな言葉。「直す」＝正しくする。
+      en: "You wouldn't put an honorific on your own name, would you? So cross out the go-hō, and the go on the address and on 'attending'. Cross out the 'to' on the front too, and change it to 'sama'."
+    teach: { words: [消す, 様] }
+    next: shusseki
+
+  shusseki:
+    type: choice
+    text: よし、まず出席のところだ。ペンを持った。
+    source: authored
+    hints:
+      ja: 「御」を消して、「出席」に丸をつけます。使わない「御欠席」も消します。
+      note: 「ところ」＝ここでは、はがきの場所。
+      en: Right, the attending part first. I pick up my pen.
+    options:
+      - text: （「御出席」の「御」を二本の線で消して、「出席」を丸で囲む。「御欠席」も二本の線で消す）
+        en: (Cross out the "go" of go-shusseki with two lines and circle "shusseki". Cross out go-kesseki with two lines too.)
+        next: written
+      - text: （同じように消して丸をつけ、「出席」の前に「喜んで」、後ろに「させていただきます」と書き足す）
+        en: (Cross out and circle the same way, and add "yorokonde" before shusseki and "sasete itadakimasu" after it.)
+        next: written
+      - text: （「出席」を丸で囲んで、使わない「御欠席」は、ペンで黒く塗りつぶす）
+        en: (Circle "shusseki", and fill in go-kesseki solid with the pen, since I'm not using it.)
+        next: shusseki_again
+        etiquette:
+          ja: 返信はがきの使わない字は、ふつう定規などで二本の線（二重線）を引いて、きれいに消します。黒く塗りつぶすと、きたなく見えたり、強い感じがしたりします。結婚式のお祝いでは、「寿」という字を書いて消す人もいます。
+          en: On a reply card, the words you don't use are usually crossed out neatly with a double line (often with a ruler). Blacking them out looks messy and a bit harsh. For weddings some people write the character 寿 ("congratulations") over them instead.
+
+  shusseki_again:
+    type: choice
+    text: あ、待って。塗りつぶすのは、なんだか乱暴に見える。まだ書いていない。ほかの消し方にしよう。
+    source: authored
+    hints:
+      ja: 黒く塗りつぶさないで、二本の線できれいに消します。
+      note: 「塗りつぶす」＝全部、色でぬってしまう。「乱暴」＝ていねいでない、強い様子。
+      en: Oh, wait. Blacking it out looks a bit rough. I haven't done it yet. I'll cross it out another way.
+    options:
+      - text: （「御出席」の「御」を二本の線で消して、「出席」を丸で囲む。「御欠席」も二本の線で消す）
+        en: (Cross out the "go" of go-shusseki with two lines and circle "shusseki". Cross out go-kesseki with two lines too.)
+        next: written
+      - text: （同じように消して丸をつけ、「出席」の前に「喜んで」、後ろに「させていただきます」と書き足す）
+        en: (Cross out and circle the same way, and add "yorokonde" before shusseki and "sasete itadakimasu" after it.)
+        next: written
+
+  written:
+    type: line
+    text: 定規を当てて、まっすぐ二重線を引いた。「出席」に丸。「御住所」の「御」と「御芳」も二重線で消して、住所と名前を書いた。
+    source: authored
+    hints:
+      ja: 線を二本、まっすぐ引いて消しました。住所と名前も書きました。
+      note: 「定規」＝まっすぐな線を引く道具。「二重線」＝二本の線。「丸」＝まるい形。「引く」＝ここでは、線をかく。
+      en: "I laid a ruler on it and drew straight double lines. A circle round 'attending'. I crossed out the go of 'address' and the go-hō of 'name' with double lines too, and wrote my address and name."
+    teach: { words: [定規, 二重線] }
+    next: omote
+
+  omote:
+    type: line
+    text: はがきを裏返す。表には、美咲ちゃんの住所と名前があって、その下に「行」と書いてある。「行」も二重線で消して、横に「様」と書いた。
+    source: authored
+    hints:
+      ja: はがきの表の「行」を消して、「様」と書きました。
+      note: 「裏返す」＝裏を上にする。「表」＝はがきの、住所を書く面。返信はがきの「行」は、出す人が「様」に直します。
+      en: "I turn the card over. On the front are Misaki's address and name, with 'iki' (\"to\") written under them. I crossed out 'iki' with a double line too and wrote 'sama' beside it."
+    teach: { words: [裏返す, 表, 行] }
+    next: message
+
+  # Both messages are fine (no slip).
+  message:
+    type: choice
+    text: 最後に、メッセージだ。何て書こう？
+    source: authored
+    hints:
+      ja: 短いお祝いの言葉を書きます。
+      note: 「お祝い」＝うれしいことを、一緒に喜ぶこと。
+      en: Last, the message. What shall I write?
+    options:
+      - text: ご結婚おめでとうございます。お二人の晴れ姿を、楽しみにしています。
+        en: Congratulations on your marriage. I'm looking forward to seeing you both on your big day.
+        next: message_done
+      - text: 美咲ちゃん、結婚おめでとう！ 当日を楽しみにしてるね。
+        en: Congratulations, Misaki! Can't wait for the day.
+        next: message_done
+
+  message_done:
+    type: line
+    text: 一言書いただけなのに、なんだかこっちまでうれしくなった。今日は会社の帰りに、郵便局に寄るつもりだ。おばあちゃんに送る米寿の写真も、プリントしてある。
+    source: authored
+    hints:
+      ja: メッセージを書きました。今日の仕事のあと、郵便局に行って、はがきと写真を送るつもりです。
+      note: 「一言」＝短い言葉。「寄る」＝どこかへ行く途中で、ほかの所に行く。「プリントする」＝写真を紙に出す。
+      en: I only wrote a line, but somehow it made me happy too. I'm planning to stop at the post office on my way home from work today. I've already printed the beiju photos to send to Grandma.
+    teach: { words: [一言] }
+    next: post_q
+
+  # 母 asks when she'll send it; the scene has set today, after work, at the post office. Target: 今日、帰りに郵便局で
+  # 出すね (出す／送る／ポストに入れる, 出してくる, 出しておく, つもり, ます forms). Rejected: はい, 明日出す (she has just
+  # decided on today), 二十日に出す.
+  post_q:
+    type: input
+    speaker: mama
+    text: 書けた？ 二十日までだけど、早めに出したほうがいいわよ。いつ出すの？
+    source: authored
+    hints:
+      ja: 「今日、会社の帰りに郵便局で出すね」と答えましょう。
+      note: 「帰りに」＝帰る途中で。「早めに」＝少し早く。「〜たほうがいい」＝そうするのがいい、とすすめる言い方。
+      en: Done? It's due on the twentieth, but you'd better send it early. When are you sending it?
+    accept:
+      - 今日、会社の帰りに郵便局で出す
+      - prefix: ['', 今日, 今日、, 今日の帰りに, 今日、帰りに, 今日、会社の帰りに, 会社の帰りに, 帰りに, 今日、仕事の帰りに, 仕事の帰りに, 書けたよ。今日, 書けた。今日, うん、今日, 書けたよ。今日、帰りに, 今日の夕方]
+        core: [出す, 出します, 郵便局で出す, 郵便局で出します, 郵便局から出す, 郵便局から出します, 出してくる, 郵便局で出してくる, 出してきます, 郵便局で出してきます,
+          送る, 送ります, 郵便局で送る, 郵便局から送る, 出しに行く, 郵便局に出しに行く, ポストに入れる, ポストに入れます, 出しておく, 出しておきます, 出すつもり, 出すつもりです, 郵便局で出すつもり,
+          出そうと思っている, 郵便局に寄って出す, 郵便局に寄って出します]
+    next: mama_photo
+
+  mama_photo:
+    type: line
+    speaker: mama
+    text: えらい！ 米寿の写真も送るんでしょ？ おばあちゃん、スマホの写真は小さくて見にくいって言ってたから、きっと喜ぶわよ。
+    source: authored
+    hints:
+      ja: お母さんはほめています。おばあちゃんは、紙の写真が見たいと思っています。
+      note: 「えらい」＝ここでは、よくできた、とほめる言葉。「見にくい」＝見るのがむずかしい。
+      en: Good for you! You're sending the beiju photos too, right? Grandma said photos on the phone are small and hard to see, so she'll be really pleased.
+    next: misaki_line
+
+  misaki_line:
+    type: line
+    speaker: misaki
+    text: 「{player}ちゃん、おはよう！ 招待状、届いたかな？ 忙しい時期にごめんね。来てくれたら、すごくうれしいな」
+    source: authored
+    hints:
+      ja: 美咲ちゃんからもLINEが来ました。結婚式に来てほしいと言っています。
+      note: 「時期」＝ある時のころ。「〜てくれたら」＝相手がそうしたら。
+      en: "\"Morning! Did the invitation arrive? Sorry it's at a busy time of year. It'd make me so happy if you could come.\""
+    variants:
+      - when: { player: male }
+        text: 「{player}くん、おはよう！ 招待状、届いたかな？ 忙しい時期にごめんね。来てくれたら、すごくうれしいな」
+    next: misaki_choice
+
+  # Both replies are fine (no slip).
+  misaki_choice:
+    type: choice
+    text: 美咲ちゃんに、返事を送ろう。
+    source: authored
+    hints:
+      ja: お祝いの言葉と、行くことを伝えます。
+      note: 「返事」＝聞かれたことに答えること。
+      en: I'll send Misaki a reply.
+    options:
+      - text: 結婚おめでとう！ もちろん行くよ。はがき、今日出すね。
+        en: Congratulations! Of course I'm coming. I'm posting the card today.
+        next: misaki_reply
+      - text: おめでとう！ 拓也さんに会えるの、楽しみにしてるね。
+        en: Congratulations! I'm looking forward to meeting Takuya.
+        next: misaki_reply
+
+  misaki_reply:
+    type: line
+    speaker: misaki
+    text: 「ありがとう！ 拓也さんにも、{player}ちゃんのこと、話してあるんだ。四月に紹介するね」
+    source: authored
+    hints:
+      ja: 美咲ちゃんは喜んでいます。四月の結婚式で、拓也さんを紹介してくれます。
+      note: 「話してある」＝もう話した（その状態が続いている）。「紹介する」＝知らない人どうしを、会わせて名前などを伝える。
+      en: "\"Thank you! I've told Takuya about you. I'll introduce you in April.\""
+    variants:
+      - when: { player: male }
+        text: 「ありがとう！ 拓也さんにも、{player}くんのこと、話してあるんだ。四月に紹介するね」
+    next: close
+
+  close:
+    type: line
+    text: 時計を見ると、もう八時。そうだ、今日は大川商事の請求書の締め切りでもある。はがきと写真をかばんに入れて、急いで家を出た。
+    source: authored
+    hints:
+      ja: もう八時です。今日は仕事の大事な締め切りの日です。はがきと写真を持って、家を出ました。
+      note: 「請求書」＝お金を払ってくださいと、相手に送る紙。「締め切り」＝それまでに終わらせる日や時間。
+      en: I look at the clock and it's already eight. Oh right, today is also the deadline for the Okawa Shoji invoice. I put the card and the photos in my bag and hurried out.
+    teach: { words: [請求書, 締め切り] }
+    next: done
+
+  done:
+    type: end

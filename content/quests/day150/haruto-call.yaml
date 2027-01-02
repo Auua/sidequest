@@ -1,0 +1,345 @@
+# Day 150, 夜 at home (Wednesday 28 April 2027; f-m only; P; story ruling 4; no target, ruling 9). Tomorrow is 昭和の日.
+#   A voice call from ハルト: he rehearses his greeting for her parents (canon day 140: 「はじめまして。ハルトと申します。
+#   {player}さんと、お付き合いさせていただいております」 — too stiff?) and asks about the family: what to call
+#   おばあちゃん, whether 父 drinks a lot (he is not used to 日本酒), the 客間 and the futon, whether to bring a towel
+#   (母 said today that towels and a hairdryer are there). The 手土産 per `gw_temiyage` (sake → 川霧, sweets or unset →
+#   the 最中). The slip: brushing off his rehearsal (あいさつなんて、適当でいいよ). Ends with Saturday: 六時半, いつもの改札.
+# Canon before tonight: day 76 (her own stiff greeting at his parents'; ハルト: いくら練習しても緊張するのはみんな同じ),
+#   day 137 (the 客間; 父 張り切っちゃって), day 138 (十号車 D・E; いつもの改札 at 六時半), day 140 (his greeting; 父 likes
+#   日本酒), day 147 temiyage (川霧 or the 最中, 外のし with his name) and mama call (父 prepares the 客間; 唐揚げ).
+# Flow: open → h_hi → h_rehearse → react (choice; etiquette: 適当でいいよ → react_slip → react_again; partner +1 on the
+#   kind options) → h_ok → h_obaa → obaa (choice, both fine) → h_obaa_ok → gift_br (gw_temiyage = sake → h_sake_gift;
+#   else → h_sweets_gift) → h_sake (he is not used to sake) → sake (choice, both fine) → h_room → room (choice, both
+#   fine) → h_towel → towel (choice, both fine) → h_calm → bye (choice, both fine) → h_bye → close → done.
+# Speech: ハルト casual male (俺, 〜な, 〜よな, 〜って); the player casual (f-m: female).
+# Etiquette point (hedged): when someone is nervously practising something that matters to them, "it doesn't matter,
+#   anything will do" can sound as if you don't take it seriously; a small, concrete tip is usually kinder.
+# New canon: 母 told the player today (LINE) that towels and a hairdryer are at the 実家; ハルト will call her grandmother
+#   おばあちゃん (as the family does); he is not used to 日本酒; 父 drinks one or two cups slowly and never pushes drink
+#   on anyone (the player's word); ハルト will fold his futon in the 客間 himself in the morning. His greeting stays the
+#   day-140 line (the tip she gave is not tracked).
+# Relationships: partner +1 (react, react_again). Reads: `gw_temiyage` (unset → the 最中, as day 147). Flags set: none.
+id: day150-haruto-call
+title: 夜・ハルトの練習
+review: ai-checked
+profiles: [f-m]
+start: open
+readings:
+  十時: じゅうじ
+  二人: ふたり
+  何て: なんて
+  LINE: らいん
+  一回: いっかい
+  六時半: ろくじはん
+  七時: しちじ
+  土曜日: どようび
+  一杯: いっぱい
+  二杯: にはい
+  客間: きゃくま
+  日本酒: にほんしゅ
+  川霧: かわぎり
+  最中: もなか
+  改札: かいさつ
+  三日: みっか
+  飲み慣れ: { reading: のみなれ, base: 飲み慣れる, baseReading: のみなれる }
+senses:
+  自然: { id: 1318090, sense: 2 }     # 自然になった: "natural"
+  適当: { id: 1437450, sense: 2 }     # 適当でいい: "perfunctory, sloppy"
+  迷う: { id: 1532710, sense: 2 }     # 迷ってて: "to be unable to make up one's mind"
+  改札: { id: 1200840, sense: 2 }      # いつもの改札: "ticket gate"
+  最中: { gloss: "monaka (wafer filled with sweet bean paste)" }
+  飲み慣れる: { gloss: "to be used to drinking (something)" }
+nodes:
+  open:
+    type: line
+    text: 夜十時。お風呂から出たところで、ハルトから電話がかかってきた。明日は、二人とも休みだ。
+    source: authored
+    hints:
+      ja: 夜、ハルトから電話が来ました。明日は祝日なので、二人とも仕事がありません。
+      note: 「〜たところで」＝ちょうど〜した時に。「電話がかかってくる」＝相手から電話が来る。
+      en: Ten at night. Just as I get out of the bath, Haruto calls. We're both off tomorrow.
+    teach: { words: [電話] }
+    next: h_hi
+
+  h_hi:
+    type: line
+    speaker: partner
+    text: もしもし、今、大丈夫？ ……あのさ、ちょっと練習に付き合ってほしくて。土曜日のあいさつ。
+    source: authored
+    hints:
+      ja: ハルトは、土曜日にあなたの家族にするあいさつを、練習したいと言っています。
+      note: 「付き合う」＝ここでは、相手のすることに、一緒に参加する。「〜てほしくて」＝〜てほしいので（話し言葉）。
+      en: Hello, is now OK? ...Um, I'd like you to help me practise. My greeting for Saturday.
+    teach: { words: [練習] }
+    next: h_rehearse
+
+  h_rehearse:
+    type: line
+    speaker: partner
+    text: 「はじめまして。ハルトと申します。{player}さんと、お付き合いさせていただいております」。……どう？ この前より、自然になった？
+    source: authored
+    hints:
+      ja: ハルトは、あいさつを言ってみました。前より、ふつうに聞こえるか、聞いています。
+      note: 「申します」＝「言います」のていねいな言い方。「お付き合い」＝恋人として会うこと。「自然」＝むりがなく、ふつうに聞こえる。
+      en: "\"Pleased to meet you. My name is Haruto. I am going out with your daughter.\" ...Well? Does it sound more natural than last time?"
+    teach: { words: [申す, 自然] }
+    next: react
+
+  # The slip: brushing off his practice. react_again offers the two kind options.
+  react:
+    type: choice
+    text: 電話の向こうで、ハルトが息を止めて待っているのがわかる。
+    source: authored
+    hints:
+      ja: ハルトは、とても真剣です。何か、役に立つことを言ってあげましょう。
+      note: 「息を止める」＝息をしないで、じっと待つ。「向こう」＝相手のいる側。
+      en: I can tell Haruto is holding his breath on the other end, waiting.
+    options:
+      - text: うん、すごく自然になった。最後に「よろしくお願いいたします」って言えば、完璧だと思う。
+        en: "Yes, much more natural. If you add \"I look forward to getting to know you\" at the end, it'll be perfect."
+        next: h_ok
+        effects: { relationships: { partner: 1 } }
+      - text: いいと思う。ちょっと速いから、ゆっくり言えば、大丈夫。
+        en: "I think it's good. It's a bit fast, so if you say it slowly you'll be fine."
+        next: h_ok
+        effects: { relationships: { partner: 1 } }
+      - text: あいさつなんて、適当でいいよ。うちの家族、気にしないから。
+        en: "The greeting doesn't matter, say whatever. My family won't mind."
+        next: react_slip
+        etiquette:
+          ja: 大事なことのために、緊張しながら練習している人に「適当でいい」と言うと、真剣な気持ちを軽く見ているように聞こえることがあります。小さくても、役に立つことを一つ言うほうが、ふつうはやさしく聞こえます。
+          en: Telling someone who is nervously practising for something important that "anything will do" can sound as if you are taking their effort lightly. One small, useful tip usually comes across as kinder.
+
+  react_slip:
+    type: line
+    speaker: partner
+    text: 適当って……。俺、けっこう真剣なんだけど。
+    source: authored
+    hints:
+      ja: ハルトは、少しがっかりしました。本気で練習しているからです。
+      note: 「適当」＝ここでは、よく考えないで、いいかげんに。「真剣」＝本気で、まじめに。
+      en: Say whatever...? I'm being pretty serious about this, you know.
+    teach: { words: [適当, 真剣] }
+    next: react_again
+
+  react_again:
+    type: choice
+    text: 軽く言いすぎた。ハルトは、本気なんだ。
+    source: authored
+    hints:
+      ja: ちゃんと聞いて、役に立つことを言ってあげましょう。
+      note: 「本気」＝ふざけていない、本当の気持ち。
+      en: I said that too lightly. Haruto means it.
+    options:
+      - text: ごめん。すごく自然になったよ。最後に「よろしくお願いいたします」って言えば、完璧だと思う。
+        en: "Sorry. It sounds really natural. If you add \"I look forward to getting to know you\" at the end, it'll be perfect."
+        next: h_ok
+        effects: { relationships: { partner: 1 } }
+      - text: ごめんね。いいと思う。ちょっと速いから、ゆっくり言えば、大丈夫。
+        en: "Sorry. I think it's good. It's a bit fast, so if you say it slowly you'll be fine."
+        next: h_ok
+        effects: { relationships: { partner: 1 } }
+
+  h_ok:
+    type: line
+    speaker: partner
+    text: そっか。わかった、もう一回、ゆっくり練習しとく。……あと、いくつか聞いておきたいことがあってさ。
+    source: authored
+    hints:
+      ja: ハルトは、もう一度練習すると言いました。それから、ほかにも聞きたいことがあります。
+      note: 「練習しとく」＝練習しておく（話し言葉）。「いくつか」＝少し、いくつかの数。
+      en: Got it. OK, I'll practise it again, slowly. ...Also, there are a few things I want to ask.
+    next: h_obaa
+
+  h_obaa:
+    type: line
+    speaker: partner
+    text: おばあさんのこと、何て呼べばいい？ 「おばあさん」って言うのも、なんか違う気がして。
+    source: authored
+    hints:
+      ja: ハルトは、あなたのおばあさんを、どう呼んだらいいか、わかりません。
+      note: 「呼ぶ」＝人の名前などを言って、その人に話しかける。「気がする」＝はっきりではないが、そう感じる。
+      en: What should I call your grandmother? Saying "obaasan" feels kind of wrong somehow.
+    teach: { words: [呼ぶ] }
+    next: obaa
+
+  # Both fine (not tracked).
+  obaa:
+    type: choice
+    text: うちでは、みんな「おばあちゃん」と呼んでいる。
+    source: authored
+    hints:
+      ja: どちらを選んでもいいです。
+      note: 「〜と呼ぶ」＝そういう名前で話しかける。
+      en: At home, everyone calls her "obaachan".
+    options:
+      - { text: みんな「おばあちゃん」って呼んでるから、ハルトもそれでいいと思う。, en: "Everyone calls her \"obaachan\", so I think that's fine for you too.", next: h_obaa_ok }
+      - { text: 「おばあちゃん」でいいよ。そう呼ばれたら、きっと喜ぶよ。, en: "\"Obaachan\" is fine. She'll be happy if you call her that.", next: h_obaa_ok }
+
+  h_obaa_ok:
+    type: line
+    speaker: partner
+    text: おばあちゃん、か。……よし。初めて会う人をそう呼ぶの、ちょっと照れるけど。
+    source: authored
+    hints:
+      ja: ハルトは、「おばあちゃん」と呼ぶことにしました。少し恥ずかしいそうです。
+      note: 「照れる」＝人の前で、少し恥ずかしくなる。
+      en: Obaachan, huh. ...Right. Feels a bit embarrassing, calling someone that the first time I meet her.
+    teach: { words: [照れる] }
+    next: gift_br
+
+  # gw_temiyage = sake (川霧) → h_sake_gift; sweets or unset (the 最中, as day 147) → h_sweets_gift.
+  gift_br:
+    type: branch
+    if: { flag: gw_temiyage, equals: sake }
+    then: h_sake_gift
+    else: h_sweets_gift
+
+  h_sake_gift:
+    type: line
+    speaker: partner
+    text: それと、川霧なんだけど。お父さん、夜ご飯の時に開けたりするかな。そしたら、俺も飲むことになるよな。
+    source: authored
+    hints:
+      ja: ハルトは、お土産のお酒を、お父さんが夜ご飯で開けるかもしれないと思っています。そうしたら、自分も飲むことになります。
+      note: 「開ける」＝ここでは、びんのふたを取って、飲み始める。「〜ことになる」＝自分で決めなくても、そうなる。
+      en: And about the Kawagiri. Do you think your dad might open it at dinner? Then I'd end up drinking too, wouldn't I.
+    teach: { words: [開ける] }
+    next: h_sake
+
+  h_sweets_gift:
+    type: line
+    speaker: partner
+    text: それと、最中なんだけど。みんなでお茶の時に食べるんだよな。お父さんって、お酒は飲む人？
+    source: authored
+    hints:
+      ja: ハルトは、お土産のお菓子は、お茶の時間に食べると思っています。それから、お父さんがお酒を飲むか、聞いています。
+      note: 「最中」＝あんこを、うすい皮ではさんだ和菓子。「〜人？」＝そういう人ですか。
+      en: And about the monaka. We'll eat them together at tea, right? Is your dad someone who drinks?
+    teach: { words: [最中] }
+    next: h_sake
+
+  h_sake:
+    type: line
+    speaker: partner
+    text: 俺、正直、日本酒はあんまり飲み慣れてないんだ。たくさん飲む家だったら、どうしようと思って。
+    source: authored
+    hints:
+      ja: ハルトは、日本酒をあまり飲んだことがないので、心配しています。
+      note: 「飲み慣れる」＝何度も飲んで、その味に慣れている。「正直」＝本当のことを言うと。
+      en: Honestly, I'm not really used to sake. I was wondering what I'd do if your family are big drinkers.
+    teach: { words: [日本酒, 飲み慣れる] }
+    next: sake
+
+  # Both fine (not tracked).
+  sake:
+    type: choice
+    text: 父は、日本酒が好きだ。でも、飲み方は、いつも静かだ。
+    source: authored
+    hints:
+      ja: お父さんのお酒の飲み方を、ハルトに教えてあげましょう。どちらを選んでもいいです。
+      note: 「飲み方」＝お酒を飲む時の、やり方。「静か」＝ここでは、さわがないで、落ち着いている様子。
+      en: Dad likes sake. But he always drinks quietly.
+    options:
+      - { text: 父は、一杯か二杯を、ゆっくり飲む人だよ。無理に飲ませたりしないから、大丈夫。, en: "Dad's the type who sips one or two cups slowly. He'd never make you drink, so don't worry.", next: h_room }
+      - { text: 飲めなかったら、お茶でいいよ。母も、ちゃんと見てくれるから。, en: "If you can't drink, tea's fine. Mum will keep an eye out too.", next: h_room }
+
+  h_room:
+    type: line
+    speaker: partner
+    text: よかった……。あと、客間に泊まらせてもらうんだよな。朝、布団は自分でたたんだほうがいい？
+    source: authored
+    hints:
+      ja: ハルトは、客間で寝ます。朝、布団を自分で片づけたほうがいいか、聞いています。
+      note: 「客間」＝お客さんのための部屋。「たたむ」＝布団や服を、小さく折って、片づける。
+      en: That's a relief... Also, I'm staying in your guest room, right? In the morning, should I fold the futon away myself?
+    teach: { words: [客間, 泊まる, 布団, たたむ] }
+    next: room
+
+  # Both fine (not tracked).
+  room:
+    type: choice
+    text: 父が、張り切って客間を準備していると、母が言っていた。
+    source: authored
+    hints:
+      ja: どちらを選んでもいいです。
+      note: 「張り切る」＝やる気がいっぱいで、元気に動く。「準備」＝前もって、用意すること。
+      en: Mum said Dad's been getting the guest room ready with great enthusiasm.
+    teach: { words: [張り切る, 準備] }
+    options:
+      - { text: うん、たたんで、部屋の隅に置いておけば大丈夫。, en: "Yes, if you fold it and put it in the corner of the room, that's fine.", next: h_towel }
+      - { text: たたんでくれたら、母が喜ぶと思う。, en: "If you fold it, I think Mum will be pleased.", next: h_towel }
+
+  h_towel:
+    type: line
+    speaker: partner
+    text: 了解。それから、タオルとか、持っていったほうがいい？ 旅行みたいに、全部持っていくべきか、迷っててさ。
+    source: authored
+    hints:
+      ja: ハルトは、タオルなどを自分で持っていくか、迷っています。
+      note: 「迷う」＝どちらにするか、決められない。「〜べき」＝そうしたほうがいい、そうするのが正しい。
+      en: Got it. And should I bring a towel and stuff? I can't decide whether to pack everything like it's a trip.
+    teach: { words: [迷う] }
+    next: towel
+
+  # Both fine (not tracked). 母's LINE today: towels and a hairdryer are there (new canon; day151-packing).
+  towel:
+    type: choice
+    text: 今日の昼、母からLINEが来ていた。「タオルとドライヤーは、うちにあるからね」。
+    source: authored
+    hints:
+      ja: お母さんは、タオルとドライヤーは家にあると言っていました。どちらを選んでもいいです。
+      note: 「〜からね」＝〜から（相手に伝える、やさしい言い方）。
+      en: "This afternoon Mum sent a LINE: \"We've got towels and a hairdryer here.\""
+    options:
+      - { text: タオルは、うちにあるって。持ってこなくていいよ。, en: "Mum says there are towels at home. You don't need to bring any.", next: h_calm }
+      - { text: タオルもドライヤーも、母が用意してくれるって。着替えだけで大丈夫。, en: "Mum's sorting out towels and a hairdryer. Just a change of clothes is fine.", next: h_calm }
+
+  h_calm:
+    type: line
+    speaker: partner
+    text: そっか、助かる。……なんか、話したら、ちょっと落ち着いた。土曜日、六時半に、いつもの改札な。
+    source: authored
+    hints:
+      ja: ハルトは、話して、少し安心しました。土曜日の朝、六時半に、いつもの改札で会います。
+      note: 「落ち着く」＝心配がなくなって、静かな気持ちになる。「改札」＝駅で、切符を見せて通る所。
+      en: OK, that helps. ...Somehow I feel a bit calmer after talking. Saturday, half six, the usual ticket gates.
+    teach: { words: [落ち着く, 改札] }
+    next: bye
+
+  # Both fine (not tracked).
+  bye:
+    type: choice
+    text: 七時の新幹線だ。六時半は、けっこう早い。
+    source: authored
+    hints:
+      ja: どちらを選んでもいいです。
+      note: 「けっこう」＝思っていたより、かなり。
+      en: It's the seven o'clock Shinkansen. Half six is pretty early.
+    options:
+      - { text: うん。遅れないでね。, en: "Yeah. Don't be late.", next: h_bye }
+      - { text: うん。寝坊しないでね。, en: "Yeah. Don't oversleep.", next: h_bye }
+
+  h_bye:
+    type: line
+    speaker: partner
+    text: そっちこそ。……ありがとな。おやすみ。
+    source: authored
+    hints:
+      ja: ハルトは、「あなたも気をつけて」と言って、お礼を言いました。
+      note: 「そっちこそ」＝あなたのほうこそ（くだけた言い方）。「ありがとな」＝ありがとう（男の人のくだけた言い方）。
+      en: Look who's talking. ...Thanks. Night.
+    next: close
+
+  close:
+    type: line
+    text: 電話を切った。土曜日まで、あと三日。ハルトの「はじめまして」を、早く父と母と、おばあちゃんに聞かせたい。
+    source: authored
+    hints:
+      ja: 電話が終わりました。早く、ハルトを家族に会わせたいと思っています。
+      note: 「電話を切る」＝電話を終わりにする。「聞かせる」＝人に聞くようにさせる。
+      en: I hang up. Three more days until Saturday. I can't wait for Dad, Mum and Grandma to hear Haruto's "pleased to meet you".
+    next: done
+
+  done:
+    type: end

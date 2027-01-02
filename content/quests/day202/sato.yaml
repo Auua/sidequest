@@ -1,0 +1,312 @@
+# Day 202, 夜 at home (Saturday 19 June 2027; all profiles; story ruling 7; C). News 201/202: Saturday's rain stopped
+#   before noon; a fine, close evening. Fourteen days after making the 梅シロップ (Sat 5 June, day 188): canon 196 said both
+#   jars would be ready about 15–16 June (two or three days after the sugar had all gone). 佐藤さん (３０６, next door)
+#   knocks with a clean glass bottle she boiled for the player (煮沸して、よく乾かした) so the player's finished syrup can go
+#   in her fridge; she bottled her own this morning and has kept one for 美和 (canon 196). Offering to pay for the bottle is
+#   the slip (水くさい). In the player's kitchen: a dry ladle (canon 196), the ume lifted out with a slotted spoon; the
+#   syrup poured through a funnel into the bottle. The left-over ume: jam, or eat as they are (choice, both fine). The
+#   bottle labelled and put in the fridge; the jar's ume kept in a container. 佐藤さん: in the heat, a cold glass of it is
+#   good for 夏ばて. sato +1.
+# Canon before today: day 188 (two jars, ume 一キロ + 氷砂糖 一キロ each; 山田農園's 南高梅 from 和歌山; the player's jar
+#   beside her fridge, label 「梅シロップ　六月五日」; she shakes it every morning); day 196 (the early taste at ３０６; dry
+#   ladle — water makes it mouldy; ratio 1 : 4; 佐藤さん drinks it with 炭酸水 in summer; 美和 has always been 暑がり and
+#   佐藤さん may take her a bottle; the player's jar two or three more days).
+# Flow: open → knock → sato_ready → sato_bottle → c_pay (choice; etiquette: offering money → pay_slip → pay_again) →
+#   kitchen → sato_ladle → pour → sato_color (も〜なら〜も) → sato_ume → c_ume (choice, both fine) → sato_ume_ok →
+#   label → sato_teki (効果的) → sato_miwa → c_thanks (choice, both sato +1) → sato_bye → close → done.
+# Grammar: repeat g-mo-ba-mo (sato_color: 色もきれいなら、香りもいい; sato_miwa: 暑さにも弱ければ、冷たいものにも目がない) and
+#   g-teki (sato_teki: 夏ばてには、冷たい梅シロップが効果的なのよ), on nodes with no variant.
+# Speech: 佐藤さん polite with friendly endings (〜のよ, 〜わ, 〜かしら, 〜ね); the player polite to her (私; no male variant).
+# Etiquette point (hedged): when a neighbour does you a small kindness, offering cash for it can feel distant; thanks, or a
+#   small return later, usually fits better.
+# Reads: none. Flags set: none. Relationships: sato +1 (c_thanks).
+id: day202-sato
+title: 夜・梅シロップのでき上がり
+review: ai-checked
+start: open
+readings:
+  梅シロップ: うめしろっぷ
+  ３０６: さんまるろく
+  美和: みわ
+  八時: はちじ
+  六月十九日: ろくがつじゅうくにち
+  煮沸: しゃふつ
+  夏ばて: なつばて
+  効果的: こうかてき
+  一本: いっぽん
+  二週間: にしゅうかん
+  水くさい: みずくさい
+  山田農園: やまだのうえん
+  目がない: めがない
+  でき上がり: { reading: できあがり, base: でき上がり }
+senses:
+  移す: { id: 1158160, sense: 1 }
+  のぞく: { id: 1470840, sense: 1 }    # びんをのぞく: "to peek"
+  じょうご: 1560910                   # "funnel"
+  シール: { id: 1059670, sense: 2 }    # "sticker"
+  せっかく: 1596090
+  でき上がり: 1340600
+nodes:
+  open:
+    type: line
+    text: 夜八時。冷蔵庫の横のびんをのぞくと、氷砂糖はすっかり溶けて、しわしわの梅が、金色のシロップの中に浮いている。作ってから、もう二週間になる。
+    source: authored
+    hints:
+      ja: 梅シロップのびんを見ました。砂糖は全部なくなって、梅はしわしわです。作ってから二週間たちました。
+      note: 「のぞく」＝小さい所から、中を見る。「溶ける」＝水などの中で、なくなる。「しわしわ」＝しわがたくさんある様子。「浮く」＝水の上のほうにある。
+      en: Eight in the evening. I peer into the jar beside the fridge. The rock sugar has melted away completely, and the wrinkled plums are floating in golden syrup. It's been two weeks since we made it.
+    teach: { words: [のぞく, 溶ける, 浮く] }
+    next: knock
+
+  knock:
+    type: line
+    text: その時、ドアをノックする音がした。隣の佐藤さんだ。手に、きれいなガラスのびんを持っている。
+    source: authored
+    hints:
+      ja: だれかがドアをたたきました。となりの佐藤さんです。ガラスのびんを持っています。
+      note: 「ノックする」＝ドアを手で軽くたたく。「隣」＝すぐ横の家や部屋。
+      en: Just then, there's a knock at the door. It's Satō-san from next door, holding a clean glass bottle.
+    teach: { words: [隣] }
+    next: sato_ready
+
+  sato_ready:
+    type: line
+    speaker: sato
+    text: こんばんは。梅シロップ、もうでき上がりよ。うちのは、今朝びんに移して、冷蔵庫に入れたの。{player}さんのも、同じ日に作ったから、もういいはずよ。
+    source: authored
+    hints:
+      ja: 佐藤さんの梅シロップは、できました。今朝、別のびんに入れかえました。あなたのも、同じ日に作ったので、できているはずです。
+      note: 「でき上がり」＝全部できたこと。「移す」＝別の所に入れかえる。「〜はず」＝理由があって、そう思う。
+      en: Good evening. The plum syrup's done. I moved mine into bottles this morning and put them in the fridge. Yours was made the same day, so it should be ready too.
+    teach: { words: [でき上がり, 移す] }
+    next: sato_bottle
+
+  sato_bottle:
+    type: line
+    speaker: sato
+    text: それで、これ。煮沸して、よく乾かしてあるびんなの。あの大きいびんのままだと、冷蔵庫に入らないでしょう？ よかったら、使ってちょうだい。
+    source: authored
+    hints:
+      ja: 佐藤さんは、熱いお湯できれいにして、乾かしたびんを持ってきてくれました。大きいびんは冷蔵庫に入らないので、これを使ってください、と言っています。
+      note: 「煮沸する」＝ぐらぐらのお湯で煮て、きれいにする。「〜てある」＝前にしておいた。「〜てちょうだい」＝「〜てください」の、やわらかい言い方。
+      en: So, this is for you. A bottle I've boiled and dried properly. That big jar won't fit in your fridge, will it? Do use it, if you like.
+    teach: { words: [煮沸, 乾かす] }
+    next: c_pay
+
+  # The slip: offering to pay for the bottle. pay_again offers the other two (both fine, not tracked).
+  c_pay:
+    type: choice
+    text: 佐藤さんが、びんを差し出してくれている。
+    source: authored
+    hints:
+      ja: 佐藤さんに、どう返事をするか選びましょう。
+      note: 「差し出す」＝相手のほうへ、手で前に出す。
+      en: Satō-san is holding the bottle out to me.
+    options:
+      - text: わあ、助かります。ちょうど、どうしようかと思っていたんです。
+        en: Oh, that's a big help. I was just wondering what to do.
+        next: kitchen
+      - text: ありがとうございます。よかったら、上がっていきませんか？
+        en: Thank you so much. Would you like to come in?
+        next: kitchen
+      - text: すみません、このびん、おいくらでしたか？ お金、お払いします。
+        en: Sorry, how much was this bottle? Let me pay you for it.
+        next: pay_slip
+        etiquette:
+          ja: 近所の人の小さな親切に、すぐお金をはらおうとすると、相手は少しさびしく感じることがあります。まずお礼を言って、あとで何か小さなお返しをするほうが、自然なことが多いです。
+          en: When a neighbour does you a small kindness, offering cash right away can make them feel a little distant. Saying thank you first, and returning the favour in some small way later, usually feels more natural.
+
+  pay_slip:
+    type: line
+    speaker: sato
+    text: あら、そんな水くさいこと、言わないで。うちに、使っていないびんがたくさんあるのよ。
+    source: authored
+    hints:
+      ja: 佐藤さんは、お金はいらない、と言っています。使わないびんが、家にたくさんあるからです。
+      note: 「水くさい」＝親しいのに、他人のように遠慮する。「〜ないで」＝そうしないでほしい、とお願いする。
+      en: Oh, don't be so formal with me. I've got lots of bottles at home I never use.
+    teach: { words: [水くさい] }
+    next: pay_again
+
+  pay_again:
+    type: choice
+    text: 佐藤さんは笑って、もう一度びんを差し出した。
+    source: authored
+    hints:
+      ja: お金ではなく、お礼を言いましょう。どちらを選んでもいいです。
+      note: 「もう一度」＝もう一回。
+      en: Satō-san laughs and holds the bottle out again.
+    options:
+      - text: すみません。じゃあ、ありがたく使わせていただきます。
+        en: Sorry. In that case, I'll gratefully use it.
+        next: kitchen
+      - text: ありがとうございます。よかったら、上がっていきませんか？
+        en: Thank you so much. Would you like to come in?
+        next: kitchen
+
+  kitchen:
+    type: line
+    text: せっかくだから、と佐藤さんも台所まで来てくれた。大きいびんのふたを開けると、梅の甘いにおいが、部屋いっぱいに広がった。
+    source: authored
+    hints:
+      ja: 佐藤さんは、一緒に台所に来てくれました。びんを開けると、梅のいいにおいが、部屋中にしました。
+      note: 「せっかく」＝いい機会だから。「ふた」＝入れ物の上をふさぐもの。「広がる」＝だんだん大きく、遠くまでいく。
+      en: Satō-san comes through to the kitchen too, since she's here. When I open the big jar, the sweet smell of plum fills the whole room.
+    teach: { words: [せっかく, ふた, 広がる] }
+    next: sato_ladle
+
+  sato_ladle:
+    type: line
+    speaker: sato
+    text: お玉は、乾いているのを使ってね。梅は、先にあみじゃくしで出しておくと、注ぎやすいわよ。
+    source: authored
+    hints:
+      ja: 佐藤さんは、乾いたお玉を使うように言っています。梅を先に取り出すと、シロップを入れやすいです。
+      note: 「お玉」＝スープなどをすくう、大きいスプーン。「あみじゃくし」＝あなのある、すくう道具。「注ぐ」＝水などを入れ物に入れる。
+      en: Use a dry ladle, won't you. If you take the plums out first with a slotted spoon, it's easier to pour.
+    teach: { words: [お玉, 注ぐ] }
+    next: pour
+
+  pour:
+    type: line
+    text: 梅を取り出して、じょうごでシロップをびんに注ぐ。台所の明かりの下で、シロップがきらきら光った。
+    source: authored
+    hints:
+      ja: 梅を出してから、シロップを小さいびんに入れました。シロップが光っています。
+      note: 「取り出す」＝中から外に出す。「じょうご」＝口の小さい入れ物に、水などを入れる道具。「きらきら」＝光る様子。
+      en: I lift out the plums and pour the syrup into the bottle through a funnel. Under the kitchen light, it sparkles.
+    teach: { words: [取り出す, じょうご] }
+    next: sato_color
+
+  sato_color:
+    type: line
+    speaker: sato
+    text: まあ、いい色。今年の梅は、色もきれいなら、香りもいいわね。山田農園さんのおかげだわ。
+    source: authored
+    hints:
+      ja: 佐藤さんは、色もきれいだし、においもいい、と言っています。梅を作った農園のおかげだと思っています。
+      note: 「〜も〜なら、〜も〜」＝いい点を二つ並べる言い方（色もきれいだし、香りもいい）。な形容詞は「〜なら」になります。「香り」＝いいにおい。
+      en: My, what a lovely colour. This year's plums are pretty to look at and smell wonderful too. That's Yamada Farm for you.
+    teach: { words: [香り], grammar: [g-mo-ba-mo] }
+    next: sato_ume
+
+  sato_ume:
+    type: line
+    speaker: sato
+    text: 残った梅は、捨てないでね。ジャムにしてもいいし、そのまま食べてもおいしいのよ。
+    source: authored
+    hints:
+      ja: シロップに使った梅は、捨てないでください。ジャムにしても、そのまま食べてもいいです。
+      note: 「残る」＝使ったあとに、まだある。「捨てる」＝いらない物を、ごみにする。「そのまま」＝何もしないで。
+      en: Don't throw away the plums that are left. You can make jam with them, or they're good just as they are.
+    teach: { words: [捨てる] }
+    next: c_ume
+
+  # Both fine (not tracked).
+  c_ume:
+    type: choice
+    text: 器の中に、しわしわの梅が二十個ほど並んでいる。
+    source: authored
+    hints:
+      ja: 残った梅をどうするか、答えましょう。どちらを選んでもいいです。
+      note: 「器」＝食べ物を入れる入れ物。「〜ほど」＝だいたい。
+      en: About twenty wrinkled plums sit in a bowl.
+    options:
+      - text: ジャム、作ってみたいです。作り方、教えていただけますか？
+        en: I'd like to try making jam. Could you show me how?
+        next: sato_ume_ok
+      - text: じゃあ、一つ、そのまま食べてみます。……甘ずっぱい！
+        en: Then I'll try one just as it is. ...Sweet and sour!
+        next: sato_ume_ok
+
+  sato_ume_ok:
+    type: line
+    speaker: sato
+    text: ふふ、梅は、どうしても少しすっぱいのよね。ジャムなら、お砂糖と煮るだけで簡単よ。今度、一緒にやりましょう。
+    source: authored
+    hints:
+      ja: 佐藤さんは笑っています。ジャムは、砂糖と煮るだけでできます。今度、一緒に作ろうと言っています。
+      note: 「どうしても」＝何をしても、そうなる。「煮る」＝水などと一緒に、火にかけて熱くする。
+      en: Heh, plums are always a little sour, aren't they. Jam's easy — you just simmer them with sugar. Let's do it together sometime.
+    teach: { words: [煮る] }
+    next: label
+
+  label:
+    type: line
+    text: びんに、「梅シロップ　六月十九日」と書いたシールを貼って、冷蔵庫の一番いい場所に立てた。
+    source: authored
+    hints:
+      ja: びんに、日付を書いたシールを貼って、冷蔵庫に入れました。
+      note: 「シール」＝裏がくっつく、小さい紙。「貼る」＝くっつける。「立てる」＝たてにして置く。
+      en: I stick a label on the bottle — "Plum syrup, 19 June" — and stand it in the best spot in the fridge.
+    teach: { words: [シール] }
+    next: sato_teki
+
+  sato_teki:
+    type: line
+    speaker: sato
+    text: 明日は、三十度を超えるんですって。夏ばてには、冷たい梅シロップが効果的なのよ。お水で四倍にして、毎日一杯ね。
+    source: authored
+    hints:
+      ja: 明日はとても暑くなります。暑さで体が弱った時は、冷たい梅シロップがよくききます。水で四倍にうすめて、毎日飲みましょう。
+      note: 「夏ばて」＝夏の暑さで、体がつかれること。「効果的」＝よくきく、いい結果が出る。「〜的」＝漢語について、な形容詞を作る。「四倍」＝四つ分。
+      en: They say it'll go over thirty tomorrow. Cold plum syrup works wonders against the summer heat. Four parts water, one glass every day.
+    teach: { words: [夏ばて, 効果的], grammar: [g-teki] }
+    next: sato_miwa
+
+  sato_miwa:
+    type: line
+    speaker: sato
+    text: 美和の分も、一本取ってあるの。あの子は、暑さにも弱ければ、冷たいものにも目がないでしょう。きっと、すぐ飲んじゃうわ。
+    source: authored
+    hints:
+      ja: 佐藤さんは、娘の美和さんにも、一本とっておきました。美和さんは暑いのが苦手で、冷たいものが大好きです。
+      note: 「取ってある」＝使わないで、とっておいてある。「〜にも弱ければ、〜にも目がない」＝暑さに弱いし、冷たいものも大好き。「目がない」＝とても好きだ。
+      en: I've put a bottle aside for Miwa, too. She can't take the heat, and she can't resist anything cold. She'll drink it up in no time, I'm sure.
+    teach: { words: [目がない], grammar: [g-mo-ba-mo] }
+    next: c_thanks
+
+  # Both fine; both sato +1.
+  c_thanks:
+    type: choice
+    text: 佐藤さんは、そろそろ帰ろうと、エプロンのポケットに手を入れた。
+    source: authored
+    hints:
+      ja: 佐藤さんが帰ります。お礼を言いましょう。どちらを選んでもいいです。
+      note: 「そろそろ」＝もうすぐ。「エプロン」＝料理の時、服の上につける布。
+      en: Satō-san slips her hands into her apron pockets, ready to head home.
+    options:
+      - text: 二週間、本当にありがとうございました。来年も、一緒に作らせてください。
+        en: Thank you so much for these two weeks. Please let me make it with you again next year.
+        next: sato_bye
+        effects: { relationships: { sato: 1 } }
+      - text: ジャムの日、楽しみにしています。今度、何かお返しさせてくださいね。
+        en: I'm looking forward to jam day. Do let me give you something back sometime.
+        next: sato_bye
+        effects: { relationships: { sato: 1 } }
+
+  sato_bye:
+    type: line
+    speaker: sato
+    text: こちらこそ。毎朝、ちゃんとびんをゆすってくれたから、いい味になったのよ。おやすみなさい。
+    source: authored
+    hints:
+      ja: 佐藤さんは、あなたが毎朝びんをゆすったから、おいしくなったと言っています。
+      note: 「こちらこそ」＝私のほうこそ、ありがとう。「ゆする」＝ゆらして、動かす。
+      en: The pleasure's mine. You shook the jar every morning, that's why it tastes so good. Good night.
+    teach: { words: [ゆする] }
+    next: close
+
+  close:
+    type: line
+    text: 一人になって、小さなコップに、シロップと冷たい水を一対四。窓の風鈴が鳴った。二週間待った味は、甘くて、少しすっぱかった。
+    source: authored
+    hints:
+      ja: 一人で、梅シロップを水で薄めて飲みました。二週間待ったシロップは、甘くて、少しすっぱい味でした。
+      note: 「一対四」＝シロップ一つに、水四つ。「風鈴」＝風で鳴る、夏の小さなベル。
+      en: Alone again, I pour syrup and cold water into a small glass, one to four. The wind chime at the window rings. Two weeks' waiting tastes sweet, and just a little sour.
+    teach: { words: [風鈴] }
+    next: done
+
+  done:
+    type: end

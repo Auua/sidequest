@@ -1,0 +1,361 @@
+# Day 170, 昼 at the office (Tuesday 18 May 2027; all profiles; C T). Story ruling 3: the player reviews 藤井さん's
+#   first feature of her own (chosen: a demo-data helper on staging). Run once on the morning of the demo, it adds
+#   today's 十五時 booking (to cancel live at the demo), three waiting customers on test mail addresses (テスト用の
+#   アドレス, so no real customer gets a mail), and a second slot where all three have not replied, so reception's red
+#   text shows at once (a real wait would take 九十分 on the day: canon day 162). The code is good; one point: "today"
+#   comes from the server clock instead of the shared date helper (canon day 164: dates from one helper in Japan time),
+#   so run before 九時 it would date everything the day before. She apologises too much.
+# Canon before today: day 144 (her first review of the player's code; "未来の自分は他人"), day 158 (testing 17–19 May,
+#   demo Thu 20 May), day 162 (三人なら一時間半; red text on reception's 予約一覧; mail customers only at the demo), day
+#   164 (the UTC bug; one date function; boundary tests 夜中の十二時すぎ, 八時五十九分, 九時ちょうど), day 165 (her
+#   presentation), day 169 matsuda call (the count display after the demo).
+# Flow: open → fujii_ask (over-apologising) → c_start (choice, both fine) → fujii_explain → code (document) → fujii_q →
+#   wait_q (typed: 九十分 / 一時間半) → fujii_why → nice → c_praise (choice, both fine) → spot → think2 → c_tell
+#   (choice; etiquette: taking the fix over yourself → slip_reply → c_tell_again) → fujii_sorry (使ったつもりだった:
+#   target) → c_apology (choice, both fine) → takahashi (見つかるのは…からですわ: target) → fujii_nervous (緊張して
+#   しょうがない: target) → c_cheer (choice, both fine) → fujii_fix → fix → fujii_first → close → done.
+# Grammar (170 repeats, all-profile nodes, no variants):
+#   g-tsumori-wa-nai: fujii_sorry (共通の関数を使ったつもりだったんですけど).
+#   g-no-wa-kara-da: takahashi (レビューで見つかるのは、ちゃんと見てもろてるからですわ).
+#   g-te-shouganai: fujii_nervous (デモのことを考えると、緊張してしょうがなくて).
+# Speech: 藤井さん polite to the player; the player plain to 藤井さん with no first person (so no male variants); 高橋さん
+#   Kansai (〜ですわ, もろて, ええ, 〜へん).
+# Etiquette point (hedged): in a review, people usually leave the fix to the person who wrote the code; quietly fixing a
+#   junior's code yourself ("quicker this way") can read as not trusting them, and they lose the chance to learn.
+# Typed: wait_q (九十分 / 一時間半, with 三十分が三人だから and the like, plain or polite; 三十分, 二時間, 六時間 rejected).
+# Reads: none. Flags set: none.
+# New canon: the demo-data helper (her first feature); fixed to use the shared date helper, tested at 八時五十九分 and
+#   夜中の十二時すぎ; approved; she and the player run it together on the morning of the demo.
+id: day170-review-fujii
+title: 昼・藤井さんの初めての機能
+review: ai-checked
+start: open
+readings:
+  火曜日: かようび
+  十五時: じゅうごじ
+  九時: くじ
+  三十分: さんじゅっぷん
+  九十分: きゅうじゅっぷん
+  一時間半: いちじかんはん
+  二十分: にじゅっぷん
+  八時五十九分: はちじごじゅうきゅうふん
+  十二時: じゅうにじ
+  二日目: ふつかめ
+  一件: いっけん
+  一か所: いっかしょ
+  百倍: ひゃくばい
+  藤井: ふじい
+  高橋: たかはし
+  木曜日: もくようび
+  夜中: よなか
+  共通: きょうつう
+  一回: いっかい
+  一人: ひとり
+senses:
+  機能: 1221130
+  状態: 1356730
+  承認: 1349520
+  共通: { id: 1234700, sense: 1 }
+  修正: 1332130
+  関数: { id: 1590880, sense: 2 }      # プログラムの関数: "function (programming)"
+  続き: { id: 1894690, sense: 1 }
+  動かす: { id: 1451170, sense: 4 }    # プログラムを動かす: "to operate, to set in motion"
+  通る: { id: 1433030, sense: 8 }      # レビューが通る: "to pass, to be approved"
+nodes:
+  open:
+    type: line
+    text: 火曜日、昼休みのあと。全体のテストは二日目だ。藤井さんが、初めて自分で作った機能のレビューを頼みに来た。
+    source: authored
+    hints:
+      ja: テストの二日目です。藤井さんが、自分で作ったプログラムを見てほしい、と来ました。
+      note: 「機能」＝システムができること、その部分。「レビュー」＝ほかの人が、コードを読んで確かめること。
+      en: Tuesday, after lunch. Day two of full testing. Fujii-san comes over to ask me to review the first feature she's built herself.
+    teach: { words: [機能, レビュー] }
+    next: fujii_ask
+
+  fujii_ask:
+    type: line
+    speaker: fujii
+    text: '{player}さん、お忙しいところ、すみません。デモ用のデータを作る機能、できたので、見ていただけますか。すみません、初めてなので、変なところがあったら、本当にすみません……。'
+    source: authored
+    hints:
+      ja: 藤井さんは、デモのためのデータを作るプログラムを書きました。何回も「すみません」と言っています。
+      note: 「〜用」＝〜のための。「データ」＝コンピューターで使う、情報。
+      en: Sorry to bother you when you're busy. I've finished the feature that creates the demo data; could you look at it? Sorry, it's my first one, so if anything's odd, I'm really sorry...
+    next: c_start
+
+  # Both fine (not tracked).
+  c_start:
+    type: choice
+    text: まだ何も見ていないのに、もう三回謝っている。
+    source: authored
+    hints:
+      ja: 藤井さんに返事をしましょう。どちらを選んでもいいです。
+      note: 「謝る」＝「すみません」と言う。
+      en: I haven't even looked yet and she's already apologised three times.
+    teach: { words: [謝る] }
+    options:
+      - { text: うん、見せて。楽しみにしてたんだ。, en: "Sure, show me. I've been looking forward to it.", next: fujii_explain }
+      - { text: もちろん。一緒に、最初から見ていこう。, en: "Of course. Let's go through it together from the start.", next: fujii_explain }
+
+  fujii_explain:
+    type: line
+    speaker: fujii
+    text: デモの日の朝に、これを一回動かすと、ステージングに、デモ用の予約が入るようにしました。
+    source: authored
+    hints:
+      ja: デモの日の朝、このプログラムを使うと、デモのための予約が、ステージングに入ります。
+      note: 「動かす」＝プログラムを使って、仕事をさせる。「ステージング」＝本番の前に試す、本番と同じようなシステム。
+      en: If you run this once on the morning of the demo, it puts the demo bookings into staging.
+    teach: { words: [動かす] }
+    next: code
+
+  code:
+    type: line
+    style: document
+    text: 【デモ用データ】１．今日の十五時の予約を一件（デモの中でキャンセルする）２．キャンセル待ちのお客様を三人（メールは、すべてテスト用のアドレス）３．もう一つの枠に、三人とも返事がない状態を作る（受付の画面に、赤い字のお知らせが出る）
+    source: authored
+    hints:
+      ja: 三つのデータを作ります。三時の予約、待っているお客様三人、それから、三人とも返事をしなかった枠です。
+      note: 「一件」＝一つ（予約やメールなどを数える言い方）。「状態」＝ようす。「テスト用のアドレス」＝本当のお客様には届かない、試すためのメールアドレス。
+      en: "[Demo data] (1) One booking today at 15:00 (to be cancelled during the demo). (2) Three customers on the waiting list (all mails go to test addresses). (3) In another slot, the state where none of the three has replied (the red-text notice appears on reception's screen)."
+    teach: { words: [状態] }
+    next: fujii_q
+
+  fujii_q:
+    type: line
+    speaker: fujii
+    text: 三つ目は、わざと作ったんです。当日のキャンセルで、三人とも返事をしなかったら、受付に知らせが出るまで、本当は、どのくらいかかるんでしたっけ？
+    source: authored
+    hints:
+      ja: 当日のキャンセルは、一人三十分待ちます。三人なら、全部で何分ですか。
+      note: 「わざと」＝考えがあって、そうする。「当日」＝その日。
+      en: I made number three on purpose. With a same-day cancellation, if none of the three replies, how long does it really take before reception is notified?
+    teach: { words: [わざと] }
+    next: wait_q
+
+  # Target: 九十分 / 一時間半 (三十分 × 三人; canon day 162), plain to 藤井さん or polite. 三十分 (one person),
+  # 二時間 (the normal wait) and 六時間 (二時間 × 三) are rejected.
+  wait_q:
+    type: input
+    text: 当日のキャンセルは、一人三十分。それが三人だ。藤井さんに答えよう。
+    source: authored
+    hints:
+      ja: 三十分が三回です。「九十分」か「一時間半」と答えましょう。
+      note: 「一時間半」＝一時間と三十分。後輩には、です／ます がなくてもいいです。
+      en: A same-day cancellation is thirty minutes per person. And there are three of them. I'll answer Fujii-san.
+    accept:
+      - prefix: ['', 三十分が三人だから、, 三十分ずつだから、, 一人三十分だから、, 三人だから、, 当日だから、]
+        core: [九十分, 九十分です, 九十分だね, 九十分かかる, 九十分かかります, 一時間半, 一時間半です, 一時間半だね, 一時間半かかる, 一時間半かかります, 九十分だよね, 一時間半だよね, 全部で九十分, 全部で一時間半, 九十分、つまり一時間半, 一時間半、九十分, 九十分くらい, 九十分ぐらい, 一時間半くらい, 一時間半ぐらい, 九十分かな, 一時間半かな]
+      - 1時間半
+      - 1時間半です
+      - 1時間半かかります
+    next: fujii_why
+
+  fujii_why:
+    type: line
+    speaker: fujii
+    text: はい。デモで九十分も待つわけにはいかないので、デモの時だけ、待ち時間を一分にします。でも、もしうまく動かなかった時のために、最初から「三人とも返事なし」の枠も、作っておきました。
+    source: authored
+    hints:
+      ja: デモでは、九十分は待てません。それで、待ち時間を一分にします。うまくいかない時のために、返事がなかった枠も、先に作っておきました。
+      note: 「〜わけにはいかない」＝事情があって、〜できない。「最初から」＝始めの時から。
+      en: Right. We can't wait ninety minutes during the demo, so the wait will be one minute just for the demo. But in case it doesn't work, I also made a slot where "none of the three replied" from the start.
+    next: nice
+
+  nice:
+    type: line
+    text: よく考えてある。メールも、全部テスト用のアドレスだから、本物のお客様に届くことはない。テストも、ちゃんと書いてある。
+    source: authored
+    hints:
+      ja: いいプログラムです。本当のお客様には、メールが行きません。テストもあります。
+      note: 「本物」＝にせものではない、本当のもの。「届く」＝送ったものが、相手の所に着く。
+      en: It's well thought out. All the mails go to test addresses, so none will reach a real customer. And she's written proper tests too.
+    teach: { words: [本物, 届く] }
+    next: c_praise
+
+  # Both fine (not tracked).
+  c_praise:
+    type: choice
+    text: まず、いいところを伝えよう。
+    source: authored
+    hints:
+      ja: 藤井さんを、ほめましょう。どちらを選んでもいいです。
+      note: 「伝える」＝言って、知らせる。
+      en: First I'll tell her what's good about it.
+    options:
+      - { text: 三つ目の枠、いいアイデアだね。デモの時間が、ずいぶん楽になるよ。, en: "Slot three is a great idea. It'll make the demo a lot easier.", next: spot }
+      - { text: テスト用のアドレスにしたの、えらいね。本物に届いたら大変だから。, en: "Good call using test addresses. It would be a disaster if they reached real people.", next: spot }
+
+  spot:
+    type: line
+    text: でも、一か所だけ、気になるところがあった。「今日」の日付を出すところが、共通の関数ではなく、サーバーの時計をそのまま使っている。
+    source: authored
+    hints:
+      ja: 一つだけ、問題があります。今日の日付を、みんなで使う関数ではなく、サーバーの時計で出しています。
+      note: 「共通」＝みんなが同じものを使うこと。「関数」＝プログラムの中の、一つの仕事をするまとまり。「そのまま」＝変えないで。
+      en: There's just one spot that bothers me. Where it works out "today's" date, it isn't using the shared function; it takes the server clock as it is.
+    teach: { words: [共通, 関数] }
+    next: think2
+
+  think2:
+    type: line
+    text: 先週のバグと同じだ。デモの朝、九時前にこれを動かしたら、予約は全部、「前の日」の予約になってしまう。
+    source: authored
+    hints:
+      ja: サーバーの時計は、日本より九時間おそいです。朝九時の前は、まだ前の日です。
+      note: 「バグ」＝プログラムのまちがい。「〜てしまう」＝よくない結果になる。
+      en: It's the same as last week's bug. If she runs it before nine on the morning of the demo, every booking will end up on "the day before".
+    next: c_tell
+
+  # Options 1 and 2 fine; option 3 is the slip (taking the fix over) → slip_reply → c_tell_again.
+  c_tell:
+    type: choice
+    text: 藤井さんに、どう伝えよう。
+    source: authored
+    hints:
+      ja: 日付の問題を、藤井さんに伝えましょう。
+      note: 「直す」＝まちがいを、正しくする。
+      en: How should I put this to Fujii-san?
+    options:
+      - { text: 一つだけ。ここの「今日」は、共通の関数を使おう。先週のバグと同じことになるから。, en: "Just one thing. Use the shared function for 'today' here, or we'll get last week's bug again.", next: fujii_sorry }
+      - { text: 一つだけ聞いていい？ これ、朝の九時前に動かしたら、日付はどうなると思う？, en: "Can I ask you one thing? If you ran this before nine in the morning, what do you think would happen to the date?", next: fujii_sorry }
+      - text: ここは、こっちで直しておくね。そのほうが早いから。
+        en: "I'll just fix this bit myself. It's quicker that way."
+        next: slip_reply
+        etiquette:
+          ja: レビューで見つけたことは、ふつう、書いた人に伝えて、本人に直してもらいます。後輩のコードを黙って自分で直すと、信用していないように見えたり、学ぶ機会がなくなったりします。
+          en: What a review turns up is usually passed back for the author to fix. Quietly fixing a junior's code yourself can look as if you don't trust them, and it takes away their chance to learn.
+
+  slip_reply:
+    type: line
+    speaker: fujii
+    text: あ……はい。すみません……。あの、どこが、だめだったんでしょうか……。
+    source: authored
+    hints:
+      ja: 藤井さんは、元気がなくなりました。何がまちがっていたか、知りたいです。
+      note: 「だめ」＝よくない。
+      en: Oh... right. Sorry... Um, what was wrong with it?
+    next: c_tell_again
+
+  c_tell_again:
+    type: choice
+    text: 藤井さんの機能なのに、取ってしまうところだった。
+    source: authored
+    hints:
+      ja: 何が問題か、藤井さんに説明しましょう。
+      note: 「〜ところだった」＝もう少しで〜しそうだった。
+      en: It's her feature, and I nearly took it off her.
+    options:
+      - { text: ごめん、やっぱり藤井さんが直して。ここの「今日」は、共通の関数を使おう。, en: "Sorry, you fix it after all. Use the shared function for 'today' here.", next: fujii_sorry }
+      - { text: ごめん、説明が先だったね。朝の九時前に動かしたら、日付はどうなると思う？, en: "Sorry, I should have explained first. If you ran this before nine in the morning, what would happen to the date?", next: fujii_sorry }
+
+  fujii_sorry:
+    type: line
+    speaker: fujii
+    text: あっ……本当だ。すみません、すみません！ 共通の関数を使ったつもりだったんですけど、ここだけ、サーバーの時計のままでした。本当に、すみません。
+    source: authored
+    hints:
+      ja: 藤井さんは、みんなで使う関数を使ったと思っていました。でも、一か所だけ、使っていませんでした。
+      note: 「〜たつもりだった」＝自分では〜したと思っていた（でも、本当はちがった）。
+      en: Oh... you're right. Sorry, sorry! I thought I'd used the shared function, but just this one place was still on the server clock. I'm so sorry.
+    teach: { grammar: [g-tsumori-wa-nai] }
+    next: c_apology
+
+  # Both fine (not tracked).
+  c_apology:
+    type: choice
+    text: また、謝っている。
+    source: authored
+    hints:
+      ja: 謝らなくてもいい、と伝えましょう。どちらを選んでもいいです。
+      note: 「〜なくていい」＝〜しなくても大丈夫。
+      en: She's apologising again.
+    options:
+      - { text: 謝らなくていいよ。レビューは、こういうのを見つけるためにあるんだから。, en: "No need to apologise. Catching this kind of thing is what reviews are for.", next: takahashi }
+      - { text: 大丈夫。一か所だけだし、デモの前にわかって、よかったよ。, en: "It's fine. It's just one spot, and it's good we found it before the demo.", next: takahashi }
+
+  takahashi:
+    type: line
+    speaker: takahashi
+    text: そうそう。レビューで見つかるのは、ちゃんと見てもろてるからですわ。本番で見つかるより、百倍ええ。あと、藤井さん、「すみません」は、一回で十分ですよ。
+    source: authored
+    hints:
+      ja: レビューでまちがいがわかったのは、よく見てもらったからです。本番でわかるより、ずっといいです。「すみません」は、一回でいいです。
+      note: 「〜のは、〜からだ」＝結果を先に、理由をあとで言う形。「もろてる」＝もらっている（関西の言い方）。「本番」＝練習ではない、本当の時。
+      en: That's right. It got caught in review because someone actually looked at it properly. A hundred times better than it turning up for real. And Fujii-san, one "sorry" is plenty.
+    teach: { words: [本番], grammar: [g-no-wa-kara-da] }
+    next: fujii_nervous
+
+  fujii_nervous:
+    type: line
+    speaker: fujii
+    text: はい……。ありがとうございます。デモのことを考えると、緊張してしょうがなくて。一つでも間違えたら、と思うと……。
+    source: authored
+    hints:
+      ja: 藤井さんは、デモのことを考えると、とても緊張します。まちがえるのが、こわいです。
+      note: 「〜てしょうがない」＝とても〜で、がまんできないぐらい。「緊張する」＝心配で、体や心がかたくなる。
+      en: Yes... thank you. Whenever I think about the demo, I get so nervous I can't stand it. If I get even one thing wrong...
+    teach: { words: [緊張, 間違える], grammar: [g-te-shouganai] }
+    next: c_cheer
+
+  # Both fine (not tracked).
+  c_cheer:
+    type: choice
+    text: 先週の発表の前も、こんな顔をしていた。
+    source: authored
+    hints:
+      ja: 藤井さんを、はげましましょう。どちらを選んでもいいです。
+      note: 「はげます」＝元気が出るように、言葉をかける。
+      en: She had this same look before last week's presentation.
+    options:
+      - { text: 間違えないために、テストとレビューがあるんだよ。ちゃんと間に合ってる。, en: "That's exactly why we have tests and reviews. We've caught it in time.", next: fujii_fix }
+      - { text: デモは、一人でやるんじゃないよ。木曜日は、みんなで見せよう。, en: "You're not doing the demo alone. On Thursday we'll show it together.", next: fujii_fix }
+
+  fujii_fix:
+    type: line
+    speaker: fujii
+    text: はい。直したら、九時前の時間でも試してみます。夜中の十二時すぎと、八時五十九分で。
+    source: authored
+    hints:
+      ja: 藤井さんは、直したあとで、朝の早い時間でもテストします。
+      note: 「〜すぎ」＝その時間を、少し過ぎたころ。
+      en: Okay. Once I've fixed it, I'll try it at times before nine as well. Just after midnight and at 8:59.
+    next: fix
+
+  fix:
+    type: line
+    text: 二十分後、藤井さんの修正が届いた。「今日」は共通の関数に変わって、朝の九時前のテストも、ちゃんと今日の日付になっている。承認のボタンを押した。
+    source: authored
+    hints:
+      ja: 藤井さんが直しました。朝のテストも大丈夫です。「これでいい」というボタンを押しました。
+      note: 「修正」＝まちがいを直すこと。「承認」＝いいと認めること。
+      en: Twenty minutes later, Fujii-san's fix comes in. "Today" now uses the shared function, and the tests before nine in the morning give today's date as they should. I press the approve button.
+    teach: { words: [修正, 承認] }
+    next: fujii_first
+
+  fujii_first:
+    type: line
+    speaker: fujii
+    text: 通った……。初めての機能、通りました！ 木曜日の朝、一緒に動かしてもらえますか？
+    source: authored
+    hints:
+      ja: レビューが終わりました。藤井さんは、うれしいです。木曜日の朝、一緒にプログラムを使いたいです。
+      note: 「通る」＝ここでは、レビューやテストで、いいと認められる。
+      en: It's through... My first feature got through! Could we run it together on Thursday morning?
+    teach: { words: [通る] }
+    next: close
+
+  close:
+    type: line
+    text: もちろん、と答えた。藤井さんは、小さくガッツポーズをして、すぐにテストの続きに戻っていった。「すみません」は、もう言わなかった。
+    source: authored
+    hints:
+      ja: いいよ、と答えました。藤井さんは、うれしそうに、テストに戻りました。もう謝りませんでした。
+      note: 「ガッツポーズ」＝うれしい時に、手をにぎって上げるしぐさ。「続き」＝やめたところから先。
+      en: Of course, I say. Fujii-san does a small fist pump and goes straight back to her testing. She doesn't say "sorry" again.
+    teach: { words: [続き] }
+    next: done
+
+  done:
+    type: end

@@ -1,0 +1,343 @@
+# Day 39, 夜 at home (Thursday 7 January 2027, 七草): LINE with ハルト (f-m only; presentation: phone). Other profiles skip
+# this slot (romance is f-m only). ハルト says his university friend 大輔 (`daisuke`: loud and kind, works at a travel
+# agency) and 大輔's girlfriend 彩 (`aya`: a nurse, calm) want to meet her (story ruling 3): Sat 9 Jan, 七時, 居酒屋「まるや」
+# by the station (where her 忘年会 was, day 19).
+# Flow: home (miso soup with the leftover 七草, day38-nanakusa's tip) → h_open (he saw 七草がゆ on the TV news) →
+#   nanakusa_q (typed, the 伝聞 target: なんで七草がゆ食べるんだっけ？ → 一年間病気をしないそうだ…, what the clerk told her
+#   yesterday; a correct ため／らしい／って answer branches to h_echo, where he says it back with そうだ) → h_friend (大輔:
+#   大学の友だち, 旅行会社, 声がでかい) → h_want (大輔が会いたいって言ってる; 彩も会いたいそうだ) → ask_aya (choice,
+#   etiquette: calling 彩, whom she has never met, by her bare first name is the slip; aya_again offers only the two polite
+#   ways) → h_aya (看護師, 落ち着いてる; 大輔によると…会いたかったそうだ) → free_q (typed: 土曜の夜、空いてる？ → 空いている
+#   ／大丈夫／行きたい…; a "can't" (土曜日はちょっと) is correct Japanese and branches to h_only_sat, where he explains
+#   大輔 is only free on Saturday, and she makes room) → h_maruya → maruya_q (typed: まるや、知ってる？ → 忘年会で行った…;
+#   知らない／どこ？ branches to h_maruya_where, where he reminds her) → h_loud → message (choice, both fine: what to tell
+#   大輔) → h_bye → close → done.
+# Grammar: g-sou-desu-denbun (vault "普通形そうです (kuulopuhe)"; new, taught for all profiles in day39-requirements per
+#   ruling 5): h_echo, h_want, h_aya, h_only_sat, and her typed nanakusa_q answer. Casual hearsay って／んだって in
+#   h_want and h_only_sat (the note covers it).
+# Carried over: 七草がゆ, 無病息災, 胃 (day38-nanakusa), まるや and 忘年会 (day19), 居酒屋, 緊張 (day38-kickoff).
+# Speech: ハルト casual male (俺, 〜な, 〜だろ, やつ) as in day26-thanks; the player plain casual.
+# Etiquette point: someone you have never met is usually called with さん (彩さん) even when your partner calls her by
+#   her first name; a bare 彩 can feel too familiar before you've met (hedged).
+# Relationships: partner +1 for a warm first reply to the invitation (choice at ask_aya, polite options).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 39 friends invite (f-m)"): 大輔 (ハルト's university friend; works at a 旅行会社; loud
+#   voice, kind) and 彩 (大輔's girlfriend, a 看護師, calm and kind; heard about her from ハルト and has long wanted to meet
+#   her) invite her through ハルト; Sat 9 Jan 七時 at まるや; 大輔 is free only on Saturday this week; ハルト saw 七草がゆ
+#   on the TV news and didn't eat it.
+# validate warnings kept: ハルト and 彩 (names; no JMdict entry), LINE (pinned to らいん), 過ごせる (potential in
+#   nanakusa_q's answers). Furigana is right for all of them; none is a teach word.
+id: day39-friends-invite
+title: 夜・ハルトの友だち
+review: ai-checked
+presentation: phone
+profiles: [f-m]
+start: home
+readings:
+  LINE: らいん          # as in day19-after
+  笑: わら              # （笑） is read わら
+  大輔: だいすけ
+  彩: あや
+  七時: しちじ
+  七草がゆ: ななくさがゆ
+  無病息災: むびょうそくさい
+  駅前: えきまえ
+  居酒屋: いざかや
+  土曜: どよう
+  旅行会社: りょこうがいしゃ
+  二人: ふたり
+  看護師: かんごし
+  夜勤: やきん
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  彼女: { id: 1483150, sense: 2 }    # 大輔の彼女: "girlfriend"
+  でかい: 1008370                    # 声がでかい: "huge; big"
+  落ち着く: { id: 1589220, sense: 1 }  # 落ち着いてる人: "to calm down; to compose oneself" (composed)
+  スタンプ: { id: 1070030, sense: 2 }  # LINE sticker, as in day19-after
+nodes:
+  home:
+    type: line
+    text: 夜。昨日の七草が少し残っていたので、お味噌汁に入れてみた。ご飯を食べ終わったころ、ハルトからLINEが来た。
+    source: authored
+    hints:
+      ja: 七草が残っていたので、味噌汁に入れました。晩ごはんのあと、ハルトからメッセージが来ました。
+      note: 「残る」＝使わなかった分が、あとにある。「〜終わる」＝〜することが終わる。
+      en: Evening. There were a few of yesterday's herbs left, so I tried putting them in miso soup. Just as I finished eating, a LINE message came from Haruto.
+    teach: { words: [残る] }
+    next: h_open
+
+  h_open:
+    type: line
+    speaker: partner
+    text: おつかれ！ 今日、七草がゆの日だったんだな。朝のニュースで見た。{player}、作った？
+    source: authored
+    hints:
+      ja: ハルトは、テレビのニュースで七草がゆのことを見ました。作ったかどうか聞いています。
+      note: 「〜んだな」＝今気づいたことを言う、くだけた言い方（男の人がよく使う）。
+      en: Hey, good work today! So today was nanakusa-gayu day. I saw it on the morning news. Did you make some?
+    next: nanakusa_q
+
+  # Why 七草がゆ is eaten, passed on from yesterday's clerk with plain form + そうだ／そうです (一年間病気をしないそうだ,
+  # 胃を休めるそうだ, 元気に過ごせるそうだ, 無病息災のためだそうだ…), with or without うん、作ったよ／店員さんによると in front.
+  # The same reason with ため／らしい／って／んだって／と言われている is correct Japanese and branches to h_echo, where
+  # ハルト says it back with そうだ. A bare うん、作った gives no reason: no list (he asked why).
+  nanakusa_q:
+    type: input
+    speaker: partner
+    text: でも、なんで七草がゆって食べるんだっけ？ 昔、親に聞いた気がするけど、忘れた（笑）
+    source: authored
+    hints:
+      ja: 昨日、スーパーの店員さんが教えてくれました。一年間、病気をしないで元気でいられるように食べます。聞いたことなので「〜そうだ」で答えましょう。
+      note: 「〜そうだ」＝人から聞いたことを伝える言い方（普通形＋そうだ）。「〜によると」＝だれから聞いたか。「〜っけ」＝忘れたことを確かめる言い方。
+      en: But why do people eat nanakusa-gayu again? I think my parents told me once, but I've forgotten (lol).
+    accept:
+      - prefix: ['', うん、作ったよ。, 作ったよ。, うん、作った。, 店員さんによると、, スーパーの店員さんによると、, 作ったよ。店員さんによると、, お店の人の話だと、]
+        core: [一年間病気をしないそうだ, 一年間病気をしないそうです, 一年病気をしないそうだ, 一年病気をしないそうです, 病気をしないそうだ, 病気をしないそうです, 一年間病気にならないそうだ, 一年間病気にならないそうです, 病気にならないそうだ, 病気にならないそうです, 一年間元気でいられるそうだ, 一年間元気でいられるそうです, 一年元気でいられるそうだ, 一年元気でいられるそうです, 元気に過ごせるそうだ, 元気に過ごせるそうです, 一年間元気に過ごせるそうだ, 一年間元気に過ごせるそうです, 胃を休めるそうだ, 胃を休めるそうです, 疲れた胃を休めるそうだ, 疲れた胃を休めるそうです, お正月で疲れた胃を休めるそうだ, お正月で疲れた胃を休めるそうです, 無病息災のためだそうだ, 無病息災のためだそうです, 無病息災を願って食べるそうだ, 無病息災を願って食べるそうです]
+    next: h_lol
+    branches:
+      - accept:
+          - prefix: ['', うん、作ったよ。, 作ったよ。, うん、作った。]
+            core: [一年間病気をしないため, 一年間病気をしないために食べる, 一年間病気をしないらしい, 一年間病気をしないって, 一年間病気をしないんだって, 一年間病気をしないって言われている, 一年間病気をしないと言われている, 一年間病気をしないって言っていた, 病気をしないため, 病気をしないために食べる, 病気をしないらしい, 病気をしないって, 病気をしないんだって, 病気をしないって言われている, 病気をしないと言われている, 病気をしないって言っていた, 病気にならないため, 病気にならないために食べる, 病気にならないらしい, 病気にならないって, 病気にならないんだって, 病気にならないって言われている, 病気にならないと言われている, 病気にならないって言っていた, 元気に過ごせるため, 元気に過ごせるために食べる, 元気に過ごせるらしい, 元気に過ごせるって, 元気に過ごせるんだって, 元気に過ごせるって言われている, 元気に過ごせると言われている, 元気に過ごせるって言っていた, 胃を休めるため, 胃を休めるために食べる, 胃を休めるらしい, 胃を休めるって, 胃を休めるんだって, 胃を休めるって言われている, 胃を休めると言われている, 胃を休めるって言っていた, 疲れた胃を休めるため, 疲れた胃を休めるために食べる, 疲れた胃を休めるらしい, 疲れた胃を休めるって, 疲れた胃を休めるんだって, 疲れた胃を休めるって言われている, 疲れた胃を休めると言われている, 疲れた胃を休めるって言っていた, 無病息災のため, 無病息災, 健康のため, 無病息災を願って]
+        next: h_echo
+
+  h_lol:
+    type: line
+    speaker: partner
+    text: へえ、詳しいな！ 俺、毎年なんとなく食べてただけだわ。今年は食べてないけど（笑）
+    source: authored
+    hints:
+      ja: ハルトは「よく知っているね」と言っています。毎年、理由を知らないで食べていました。今年は食べていません。
+      note: 「詳しい」＝よく知っている。「なんとなく」＝はっきりした理由はないけど。
+      en: Wow, you know your stuff! I just used to eat it every year without thinking. Not this year, though (lol).
+    teach: { words: [詳しい] }
+    next: h_friend
+
+  h_echo:
+    type: line
+    speaker: partner
+    text: へえ、一年間、病気をしないそうだな。疲れた胃にもいいそうだし。俺、今年は食べてないわ（笑）
+    source: authored
+    hints:
+      ja: ハルトは聞いたことを、もう一度言っています。一年間病気をしないし、胃にもいいです。でもハルトは、今年は食べていません。
+      note: 「〜そうだ」＝人から聞いたことを伝える言い方（伝聞）。「〜そうだし」＝〜とも聞いたし。
+      en: Huh, so it keeps you from getting ill all year. And it's good for a tired stomach, too. I didn't have any this year (lol).
+    teach: { grammar: [g-sou-desu-denbun] }
+    next: h_friend
+
+  h_friend:
+    type: line
+    speaker: partner
+    text: あ、そうだ。大学の友だちに、大輔ってやつがいるんだけどさ。旅行会社で働いてて、声はでかいけど、すごくいいやつなんだ。
+    source: authored
+    hints:
+      ja: ハルトの大学の友だちに、大輔さんという人がいます。旅行の会社で働いています。声は大きいけど、とてもいい人です。
+      note: 「やつ」＝人のこと（友だちどうしのくだけた言い方）。「でかい」＝「大きい」のくだけた言い方。「旅行会社」＝旅行の切符やホテルを売る会社。
+      en: Oh, right. There's this guy Daisuke, a friend from university. He works at a travel agency. He's loud, but he's a really good guy.
+    teach: { words: [旅行会社, でかい] }
+    next: h_want
+
+  h_want:
+    type: line
+    speaker: partner
+    text: その大輔が、{player}に会いたいって言ってるんだよ。大輔の彼女の彩も、{player}に会いたいそうだ。
+    source: authored
+    hints:
+      ja: 大輔さんが、{player}さんに会いたいと言っています。大輔さんの彼女の彩さんも、会いたいと言っているそうです。
+      note: 「〜って言ってる」＝「〜と言っている」のくだけた言い方。「会いたいそうだ」＝会いたいと聞いた（伝聞）。「彼女」＝ここでは、付き合っている女の人。
+      en: That Daisuke says he wants to meet you. And I hear his girlfriend Aya wants to meet you too.
+    teach: { words: [彼女], grammar: [g-sou-desu-denbun] }
+    next: ask_aya
+
+  ask_aya:
+    type: choice
+    text: ハルトの友だちに会うのは、初めてだ。何て返そう？
+    source: authored
+    hints:
+      ja: ハルトの友だちと、その彼女が会いたいと言っています。まだ会ったことがない人です。
+      note: 会ったことがない人は、ふつう名前に「さん」をつけて呼びます。
+      en: It'll be the first time I meet Haruto's friends. What should I write back?
+    options:
+      - text: え、うれしい！ 私も会ってみたい。彩さんも来てくれるの？
+        en: Oh, I'm so happy! I'd like to meet them too. Is Aya coming as well?
+        next: h_aya
+        effects: { relationships: { partner: 1 } }
+      - text: ほんと？ ちょっと緊張するけど、大輔さんと彩さんに会ってみたいな。
+        en: Really? I'm a bit nervous, but I'd like to meet Daisuke and Aya.
+        next: h_aya
+        effects: { relationships: { partner: 1 } }
+      - text: いいね！ 大輔と彩も来るんだね。
+        en: Sounds good! So Daisuke and Aya are both coming.
+        next: aya_again
+        etiquette:
+          ja: まだ会ったことがない人は、恋人が名前だけで呼んでいても、「彩さん」「大輔さん」のように「さん」をつけて呼ぶのがふつうです。会う前から名前だけで呼ぶと、なれなれしく感じられることがあります（会ってから、呼び方が変わることもあります）。
+          en: Someone you've never met is usually called with さん (彩さん, 大輔さん), even if your partner uses just their first name. Using the bare name before you've met can feel overfamiliar (it often changes once you know each other).
+
+  # After the slip: only the two ways with さん.
+  aya_again:
+    type: choice
+    text: ……あ、まだ会ったことないのに、呼び捨てはちょっとなれなれしいかも。
+    source: authored
+    hints:
+      ja: 会ったことがない人には、「さん」をつけましょう。
+      note: 「呼び捨て」＝「さん」などをつけないで、名前だけで呼ぶこと。「なれなれしい」＝親しくないのに、親しすぎる態度。
+      en: "...Ah, I haven't even met them yet. Using just their names might be a bit overfamiliar."
+    options:
+      - { text: ごめん、大輔さんと彩さんね。うれしい！ 私も会ってみたい。, en: "Sorry, I mean Daisuke and Aya. I'm so happy! I'd like to meet them too.", next: h_aya }
+      - { text: えっと、大輔さんと彩さん、だね。ちょっと緊張するけど、楽しみ。, en: "I mean, Daisuke and Aya. I'm a bit nervous, but I'm looking forward to it.", next: h_aya }
+
+  h_aya:
+    type: line
+    speaker: partner
+    text: うん、二人とも来る。彩は看護師で、落ち着いてて優しい人だよ。大輔によると、彩は俺から{player}の話を聞いて、ずっと会いたかったそうだ。
+    source: authored
+    hints:
+      ja: 二人とも来ます。彩さんは病院で働いていて、静かでやさしい人です。大輔さんの話では、彩さんはずっと{player}さんに会いたいと思っていました。
+      note: 「看護師」＝病院で、医者といっしょに病気の人の世話をする仕事の人。「落ち着いている」＝あわてない、静か。「〜によると、〜そうだ」＝だれかから聞いたことを伝える言い方。
+      en: Yeah, they're both coming. Aya's a nurse; she's calm and kind. According to Daisuke, she's heard me talk about you and has wanted to meet you for ages.
+    teach: { words: [看護師, 落ち着く], grammar: [g-sou-desu-denbun] }
+    next: free_q
+
+  # Saturday evening: yes (空いている／大丈夫／行ける／行きたい／いいよ／ぜひ…, with or without うん／土曜（日）なら). A "can't"
+  # (土曜日はちょっと／用事がある／行けない) is correct Japanese and branches to h_only_sat, where he explains 大輔 is only free
+  # on Saturday and she makes room (ruling 3 fixes Saturday). A bare うん answers the question too, but is in neither list:
+  # the drill is the reply about the day (hint: 空いてるよ).
+  free_q:
+    type: input
+    speaker: partner
+    text: で、今週の土曜の夜、空いてる？ 七時に駅前のまるやでどうかって、大輔が。
+    source: authored
+    hints:
+      ja: 土曜日の夜、時間があるかどうか聞いています。「空いてるよ」「大丈夫」と答えましょう。
+      note: 「空いてる」＝「空いている」のくだけた言い方。予定がなくて、時間があること。
+      en: So, are you free this Saturday evening? Daisuke suggested seven o'clock at Maruya by the station.
+    accept:
+      - prefix: ['', うん、, 土曜日なら, 土曜なら, うん、土曜日なら, うん、土曜なら, 土曜日の夜なら, 土曜の夜なら, うん、土曜の夜なら]
+        core: [空いている, 空いているよ, 大丈夫, 行ける, 行けるよ]
+      - prefix: ['', うん、, 空いているよ。, うん、空いているよ。, 空いている。, うん、空いている。, 大丈夫。, うん、大丈夫。]
+        core: [行きたい, 行く, 行く行く, いいよ, ぜひ, 楽しみ, 七時で大丈夫, 七時に行く, まるやで大丈夫, 会いたい, 行こう]
+      - prefix: ['', うん、]
+        core: [空いています, 大丈夫です, 土曜日は空いている, 土曜は空いている, 土曜日は大丈夫, 土曜は大丈夫, 何も予定はない, 予定はない, 予定ない]
+    next: h_maruya
+    branches:
+      - accept:
+          - prefix: ['', ごめん、, あ、ごめん、, うーん、]
+            core: [土曜日はちょっと, 土曜はちょっと, ちょっと, 用事がある, 土曜日は用事がある, 土曜は用事がある, 空いていない, 土曜日は空いていない, 土曜は空いていない, 行けない,
+              土曜日は行けない, 土曜は行けない, 予定がある, 土曜日は予定がある, 土曜は予定がある, 日曜日はだめ, 日曜はどう, 日曜日はどう]
+        next: h_only_sat
+
+  h_only_sat:
+    type: line
+    speaker: partner
+    text: そっか……。大輔、今週は土曜しか休みがないんだって。彩も土曜は夜勤じゃないそうだし。少しだけでも、来られない？
+    source: authored
+    hints:
+      ja: 大輔さんは、今週は土曜日しか休めません。彩さんも、土曜日の夜は仕事がありません。少しの時間でも来られるか聞いています。
+      note: 「〜んだって」＝〜と聞いた（くだけた伝聞）。「〜そうだし」＝〜とも聞いたし。「夜勤」＝夜の仕事。
+      en: I see... Daisuke says Saturday's his only day off this week. And I hear Aya's not on the night shift on Saturday. Couldn't you come, even just for a bit?
+    teach: { words: [夜勤], grammar: [g-sou-desu-denbun] }
+    next: make_room
+
+  make_room:
+    type: line
+    text: 少し考えて、予定をずらすことにした。「わかった、なんとかする。七時に行くね」と送った。
+    source: authored
+    hints:
+      ja: 予定を変えて、土曜日の七時に行くことにしました。
+      note: 「ずらす」＝時間や場所を少し動かす。「なんとかする」＝どうにかして、できるようにする。
+      en: 'I thought for a moment and decided to move my plans. I sent: "OK, I''ll work something out. I''ll be there at seven."'
+    next: h_maruya
+
+  h_maruya:
+    type: line
+    speaker: partner
+    text: よかった！ じゃあ、土曜の七時、まるやで。大輔に言っとく。
+    source: authored
+    hints:
+      ja: ハルトは喜んでいます。土曜日の七時に、まるやで会います。大輔さんに伝えます。
+      note: 「言っとく」＝「言っておく」のくだけた言い方。
+      en: Great! Saturday at seven at Maruya, then. I'll tell Daisuke.
+    next: maruya_q
+
+  # Whether she knows まるや: yes, from the year-end party (忘年会で行った, day 19), or simply 知っている／行ったことがある.
+  # Not knowing it (知らない／どこ？) is a correct answer for someone who forgot and branches to h_maruya_where, where he
+  # reminds her it was her 忘年会. A bare うん is in neither list (no reply about the place).
+  maruya_q:
+    type: input
+    speaker: partner
+    text: あ、まるやって、わかる？ 駅前の居酒屋なんだけど。
+    source: authored
+    hints:
+      ja: 十二月の会社の忘年会は、まるやでした。「うん、忘年会で行った」と答えましょう。
+      note: 「忘年会」＝年の終わりに、一年の苦労を忘れるために開く会。
+      en: Oh, do you know Maruya? It's the izakaya by the station.
+    accept:
+      - prefix: ['', うん、, わかる。, うん、わかる。, 知っている。, うん、知っている。]
+        core: [忘年会で行った, 会社の忘年会で行った, 忘年会で行ったところ, 会社の忘年会で行ったところ, 十二月に忘年会で行った, 行ったことがある, 前に行ったことがある, 行ったことある, 前に行ったことある, 忘年会、まるやだった]
+      - prefix: ['', うん、]
+        core: [わかる, 知っている, わかるよ, 知っているよ, 大丈夫, わかる、大丈夫]
+    next: h_loud
+    branches:
+      - accept:
+          - prefix: ['', ごめん、, うーん、, えっと、]
+            core: [知らない, わからない, どこ, どこにあるの, 知らない。どこ, わからない。どこにあるの, 行ったことない, 行ったことがない]
+        next: h_maruya_where
+
+  h_maruya_where:
+    type: line
+    speaker: partner
+    text: え、{player}の会社の忘年会、まるやじゃなかったっけ？ 乾杯の挨拶したって言ってたじゃん（笑）
+    source: authored
+    hints:
+      ja: ハルトは、十二月の忘年会がまるやだったことを覚えています。{player}さんは、そこで乾杯のあいさつをしました。
+      note: 「〜じゃなかったっけ」＝そうだったと思うけど、確かめる言い方。「〜じゃん」＝「〜じゃないか」のくだけた言い方。
+      en: Huh, wasn't your company's year-end party at Maruya? You told me you gave the toast there (lol).
+    teach: { words: [忘年会] }
+    next: h_loud
+
+  h_loud:
+    type: line
+    speaker: partner
+    text: あ、大輔、ほんとに声でかいから、最初はびっくりすると思う。でも、悪いやつじゃないから安心して（笑）
+    source: authored
+    hints:
+      ja: 大輔さんは声が大きいので、最初は驚くかもしれません。でも、いい人なので心配しないでください。
+      note: 「びっくりする」＝驚く。「安心する」＝心配がなくなる。
+      en: Oh, and Daisuke really is loud, so you'll probably get a shock at first. But he's not a bad guy, so don't worry (lol).
+    teach: { words: [安心] }
+    next: message
+
+  message:
+    type: choice
+    text: 大輔さんと彩さんに、何か伝えてもらおう。
+    source: authored
+    hints:
+      ja: ハルトから二人に、メッセージを伝えてもらいましょう。
+      note: 「伝える」＝ほかの人の言葉や気持ちを、相手に知らせる。
+      en: I'll ask Haruto to pass something on to Daisuke and Aya.
+    options:
+      - { text: 了解（笑）。二人に、楽しみにしてるって伝えて！, en: "Got it (lol). Tell them I'm looking forward to it!", next: h_bye }
+      - { text: わかった。大輔さんと彩さんに、よろしくって言っておいて。, en: "OK. Say hi to Daisuke and Aya for me.", next: h_bye }
+
+  h_bye:
+    type: line
+    speaker: partner
+    text: 了解！ 大輔、絶対喜ぶわ。じゃ、明日も仕事だし、そろそろ寝るか。おやすみ！
+    source: authored
+    hints:
+      ja: ハルトは「わかった」と言いました。大輔さんはきっと喜びます。明日も仕事なので、もう寝ます。
+      note: 「絶対」＝必ず、きっと。「そろそろ」＝もうすぐ、その時間。
+      en: Will do! Daisuke's going to be thrilled. Well, work again tomorrow, so I'd better get to bed. Night!
+    next: close
+
+  close:
+    type: line
+    text: 「おやすみ」とスタンプを送って、カレンダーの土曜日に「七時　まるや」と書いた。ハルトの友だちに会うのは初めてだ。少し緊張するけど、楽しみだ。
+    source: authored
+    hints:
+      ja: カレンダーに、土曜日の予定を書きました。初めてハルトの友だちに会います。少し緊張しますが、楽しみです。
+      note: 「スタンプ」＝LINEで送る絵。「緊張する」＝大事なことの前に、心がかたくなる。
+      en: I sent "Good night" with a sticker and wrote "7:00 Maruya" on Saturday on my calendar. It's the first time I'll meet Haruto's friends. I'm a little nervous, but I'm looking forward to it.
+    next: done
+
+  done:
+    type: end

@@ -1,0 +1,304 @@
+# Day 186, 昼 at the office (Thursday 3 June 2027; all profiles; C T). Story ruling 5: 鈴木さん's plan for the last
+#   sixteen days to his cloud exam (Sat 19 June 十時, ひかりテストセンター; canon 180). At lunch he is staring at the team
+#   calendar (中村さん's 「鈴木さん　試験」 on the 19th) and asks the player how many days are left (typed: 十六日). Security
+#   is still his weak spot (canon 166: 模試 セキュリティ △; 180: half the terms learnt). The player suggests one way to
+#   study (a 問題集 chapter a day | the word cards on the train); offering 高橋さん's time for him (an hour's lesson every
+#   day) is the slip. 高橋さん (Kansai) takes both ideas and starts with the weakest part: twelve chapters left, one a
+#   day from today, security first → done Mon 14 June; 15–17 June redo the questions he got wrong; word cards every
+#   morning on the train; Fri 18 June no new questions, early to bed. 高橋さん's own first exam in 大阪 (canon 166): he
+#   studied until 三時 the night before and his head wouldn't work on the day. 鈴木さん sets two alarms and sticks the
+#   plan beside his PC.
+# Canon before today: day 143 (the study group), day 166 (模試 七十二点, security weak; 高橋さん failed his first cloud
+#   exam on security), day 180 (exam booked; 中村さん wrote it on the team calendar; the 落ちる slip).
+# Flow: open → suzuki_hi → days_q (typed: 十六日; 十五日／十七日 branch to suzuki_count) → suzuki_16 (g-tara) →
+#   c_advice (etiquette: 高橋さんに毎日一時間教えてもらえば → takahashi_slip → c_advice_again) → takahashi_join →
+#   suzuki_where (g-tara) → takahashi_first → plan (document) → suzuki_cards (g-you-ni) → takahashi_eve (g-you-ni) →
+#   suzuki_eve (g-tara, g-you-ni) → c_cheer (both fine) → suzuki_close → close (g-you-ni) → done.
+# Grammar (bring-back targets; all-profile nodes, no variants):
+#   g-tara-ii-desuka: suzuki_16 (セキュリティが…苦手なんです。どうしたらいいですか), suzuki_where (何から始めたらいい
+#     でしょうか), suzuki_eve (前の日は、何をしたらいいですか — answered by himself).
+#   g-you-ni-mokuteki: suzuki_cards (忘れないように、毎朝、電車で全部見ます), takahashi_eve (当日あわてないように),
+#     suzuki_eve (寝坊しないように), close (いつでも見られるように).
+# Speech: 鈴木さん polite to the player (his 指導係) and to 高橋さん; the player polite to both (as in day 180), no first
+#   person, so no male variants; 高橋さん polite with Kansai (ええ, 〜ましょ, 〜やったら, 〜へん, 早よ, 〜ですわ,
+#   決めんといて, やらんと).
+# Etiquette point (hedged): offering a senior's time for him without asking him first puts the senior on the spot; ask
+#   the person, or offer your own help.
+# Typed: days_q (十六日 with あと／です／間, 二週間と二日, 二週間ちょっと, 二週間; 十五日／十七日 branch: counting with or
+#   without today; 十四日, 十九日, 三日 rejected).
+# validate warnings kept: 六月三日 (merged date), 十六日間, 一章／十二章, 五問 (merged counts), せる／手伝える (hints and
+#   notes only).
+# Reads: none. Flags set: none.
+id: day186-suzuki-study
+title: 昼・鈴木さんの十六日
+review: ai-checked
+start: open
+readings:
+  木曜日: もくようび
+  月曜日: げつようび
+  金曜日: きんようび
+  土曜日: どようび
+  鈴木: すずき
+  高橋: たかはし
+  中村: なかむら
+  十九日: じゅうくにち
+  三日: みっか
+  六月三日: ろくがつみっか
+  十六日: じゅうろくにち
+  十六日間: じゅうろくにちかん
+  十五日: じゅうごにち
+  十七日: じゅうしちにち
+  十四日: じゅうよっか
+  十八日: じゅうはちにち
+  二週間: にしゅうかん
+  二日: ふつか
+  十二章: じゅうにしょう
+  一章: いっしょう
+  一時間: いちじかん
+  三時: さんじ
+  五問: ごもん
+  大阪: おおさか
+  問題集: もんだいしゅう
+  目覚まし: めざまし
+  早よ: はよ
+  当日: とうじつ
+senses:
+  回る: { id: 1604300, sense: 7 }   # 頭が回らへん: "to function, to work well"
+  引く: { id: 1169250, sense: 10 }  # 十九から三を引く: "to subtract"
+nodes:
+  open:
+    type: line
+    text: 木曜日の昼休み。鈴木さんが、問題集を開いたまま、チームのカレンダーをじっと見ている。十九日のところには、中村さんの丸い字で「鈴木さん　試験」。
+    source: authored
+    hints:
+      ja: 鈴木さんは、試験の日が書いてあるカレンダーを見ています。試験は十九日です。
+      note: 「問題集」＝練習の問題を集めた本。「〜たまま」＝その様子が続いている。「じっと」＝動かないで、ずっと。
+      en: "Thursday lunch break. Suzuki-san has his practice book open but is staring at the team calendar. On the 19th, in Nakamura-san's round handwriting: \"Suzuki-san: exam\"."
+    teach: { words: [問題集, じっと] }
+    next: suzuki_hi
+
+  suzuki_hi:
+    type: line
+    speaker: suzuki
+    text: あ、{player}さん。今日が三日で、試験が十九日だから……あと何日ですか。数えるのが怖くて、ちゃんと数えられないんです。
+    source: authored
+    hints:
+      ja: 鈴木さんは、試験まであと何日か、聞いています。今日は三日、試験は十九日です。
+      note: 「数える」＝一つ、二つと数を見る。「怖い」＝こわい、と思う気持ち。
+      en: Oh, hi. Today's the 3rd and the exam's the 19th, so... how many days is that? I'm so scared of counting that I can't count properly.
+    teach: { words: [数える, 怖い] }
+    next: days_q
+
+  # Target: 十六日 (19 − 3). 十五日 (not counting today) and 十七日 (counting both ends) branch to suzuki_count;
+  # 二週間 and 二週間ちょっと are accepted (he answers with the exact count). 十四日, 十九日, 三日 rejected.
+  days_q:
+    type: input
+    text: 今日は六月三日。試験は十九日の土曜日だ。鈴木さんに、あと何日か答えよう。
+    source: authored
+    hints:
+      ja: 十九から三を引きます。「十六日」と答えましょう。
+      note: 「十六日」は「じゅうろくにち」と読みます。「あと〜」＝残りが〜。
+      en: Today is 3 June. The exam is on Saturday the 19th. I'll tell Suzuki-san how many days are left.
+    accept:
+      - prefix: ['', あと, ちょうど]
+        core: [十六日, 十六日です, 十六日間, 十六日間です, 十六日あります, 十六日しかありません, 十六日しかない, 十六日しかないです, 十六日もあります]
+      - 16日間
+      - あと16日間
+      - prefix: ['', あと]
+        core: [二週間と二日, 二週間と二日です, 二週間ちょっと, 二週間ちょっとです, 二週間とちょっと, 二週間, 二週間です]
+    next: suzuki_16
+    branches:
+      - accept:
+          - prefix: ['', あと]
+            core: [十五日, 十五日です, 十七日, 十七日です, 十五日間, 十七日間]
+        next: suzuki_count
+
+  suzuki_count:
+    type: line
+    speaker: suzuki
+    text: あ、今日と試験の日を入れるかどうかで、変わりますね。十九から三を引いて、十六日にしておきます。
+    source: authored
+    hints:
+      ja: 数え方で、数がちがいます。十九から三を引くと、十六です。
+      note: 「〜かどうか」＝〜か、〜ないか。「引く」＝ここでは、数を少なくする計算。
+      en: "Oh, it changes depending on whether you count today and the exam day. Nineteen minus three: I'll call it sixteen."
+    teach: { words: [引く] }
+    next: suzuki_16
+
+  suzuki_16:
+    type: line
+    speaker: suzuki
+    text: 十六日……。二週間ちょっとですね。でも、セキュリティは、まだ全然自信がなくて。苦手なんです。どうしたらいいですか。
+    source: authored
+    hints:
+      ja: あと十六日です。でも、鈴木さんはセキュリティがよくできません。何をすればいいか、聞いています。
+      note: 「どうしたらいいですか」＝どうすればいいか、アドバイスをもらう聞き方。「苦手」＝上手にできない。「自信」＝自分はできる、と思う気持ち。
+      en: Sixteen days... Just over two weeks. But I'm still not confident at all about security. It's my weak spot. What should I do?
+    teach: { words: [自信, 苦手], grammar: [g-tara-ii-desuka] }
+    next: c_advice
+
+  # Options 1 and 2 fine (not tracked); option 3 is the slip (offering 高橋さん's time) → takahashi_slip →
+  # c_advice_again with the two remaining.
+  c_advice:
+    type: choice
+    text: 鈴木さんの問題集には、まだ付箋のついていないページがたくさんある。
+    source: authored
+    hints:
+      ja: 鈴木さんに、勉強の方法を一つ言いましょう。
+      note: 「付箋」＝ページにはる、小さい紙。
+      en: There are still lots of pages in Suzuki-san's practice book without sticky notes on them.
+    teach: { words: [付箋] }
+    options:
+      - { text: 問題集を、一日一章ずつやるのはどうですか。, en: "How about doing one chapter of the practice book a day?", next: takahashi_join }
+      - { text: 単語カードを、毎朝の電車で見るのはどうですか。, en: "How about going through your word cards on the train every morning?", next: takahashi_join }
+      - text: 高橋さんに、毎日一時間、教えてもらえばいいですよ。
+        en: "Takahashi-san could teach you for an hour every day."
+        next: takahashi_slip
+        etiquette:
+          ja: 先輩の時間を、本人に聞かないで約束すると、その人を困らせてしまうことがあります。まず本人に聞くか、自分にできる手伝いを言うのが、ふつうです。
+          en: Promising a senior's time without asking him first can put him on the spot. People usually ask the person first, or offer help they can give themselves.
+
+  takahashi_slip:
+    type: line
+    speaker: takahashi
+    text: ちょっと、ちょっと。僕の時間、勝手に決めんといてくださいよ。毎日一時間は無理ですわ。……まあ、昼休みに五問ぐらいやったら、出しますけど。
+    source: authored
+    hints:
+      ja: 高橋さんは、自分の時間を勝手に決められて、少し困っています。毎日一時間はできません。でも、昼休みに少しなら、手伝えます。
+      note: 「勝手に」＝人に聞かないで、自分だけで。関西の「決めんといて」＝決めないで。「〜やったら」＝〜なら。
+      en: Hang on, hang on. Don't go deciding my time for me. An hour every day is impossible. ...Well, about five questions in the lunch break, that I'll set.
+    teach: { words: [勝手] }
+    next: c_advice_again
+
+  c_advice_again:
+    type: choice
+    text: 高橋さんに聞く前に、言ってしまった。
+    source: authored
+    hints:
+      ja: 高橋さんにあやまって、鈴木さんに、自分の考えを言いましょう。
+      note: 「〜てしまった」＝しなくてもよかったことを、した。
+      en: I said it before asking Takahashi-san.
+    options:
+      - { text: すみません、高橋さん。……じゃあ、鈴木さん、問題集を一日一章ずつはどうですか。, en: "Sorry, Takahashi-san. ...Then, Suzuki-san, how about one chapter of the practice book a day?", next: takahashi_join }
+      - { text: すみません、高橋さん。……鈴木さん、単語カードを毎朝の電車で見るのはどうですか。, en: "Sorry, Takahashi-san. ...Suzuki-san, how about your word cards on the train every morning?", next: takahashi_join }
+
+  takahashi_join:
+    type: line
+    speaker: takahashi
+    text: ええと思いますよ。問題集は一日一章、カードは朝の電車。どっちもやったらよろしい。十六日あったら、十分間に合いますわ。
+    source: authored
+    hints:
+      ja: いい方法です。問題集とカードを、両方やりましょう。十六日あれば、大丈夫です。
+      note: 関西の「ええ」＝いい、「やったらよろしい」＝やればいい。「間に合う」＝時間までに、できる。
+      en: I think that's good. One chapter of the practice book a day, the cards on the morning train. Do both. With sixteen days you'll easily make it.
+    teach: { words: [間に合う] }
+    next: suzuki_where
+
+  suzuki_where:
+    type: line
+    speaker: suzuki
+    text: 問題集は、あと十二章残っています。何から始めたらいいでしょうか。前から順番に、ですか。
+    source: authored
+    hints:
+      ja: 問題集は、十二章残っています。どの章から始めればいいか、聞いています。
+      note: 「何から始めたらいいでしょうか」＝どこから始めればいいか、ていねいに聞く形。「順番」＝決まった並び。
+      en: There are twelve chapters of the practice book left. What should I start with? From the front, in order?
+    teach: { words: [残る, 順番], grammar: [g-tara-ii-desuka] }
+    next: takahashi_first
+
+  takahashi_first:
+    type: line
+    speaker: takahashi
+    text: いや、苦手なとこからです。セキュリティの章を、先にやりましょ。今日から一日一章やったら、十四日の月曜日に終わりますやろ。あとの三日で、まちがえた問題だけ、もう一回。
+    source: authored
+    hints:
+      ja: 苦手なセキュリティの章から始めます。一日一章なら、十四日に終わります。そのあとの三日は、まちがえた問題をもう一度やります。
+      note: 「とこ」＝ところ（話し言葉）。「〜ましょ」＝〜ましょう（関西）。「まちがえる」＝正しくない答えを書く。
+      en: No, from your weak spot. Do the security chapters first. One a day from today and you're done on Monday the 14th, right? Then for the three days after, just the questions you got wrong, one more time.
+    teach: { words: [章, まちがえる] }
+    next: plan
+
+  plan:
+    type: line
+    style: document
+    text: 【試験まで　十六日】問題集：一日一章（セキュリティの章から）→ 十四日（月曜日）に終わる　十五日〜十七日：まちがえた問題を、もう一度　単語カード：毎朝、電車で　十八日（金曜日）：新しい問題はしない。早く寝る　十九日（土曜日）：十時　試験
+    source: authored
+    hints:
+      ja: 鈴木さんの計画です。毎日の勉強と、前の日、試験の日のことが書いてあります。
+      note: 「一日一章」＝一日に一つの章。「〜から」＝始めるところ。
+      en: "[Sixteen days to the exam] Practice book: one chapter a day (security chapters first) → finish Mon 14th. 15th–17th: the questions I got wrong, once more. Word cards: every morning on the train. Fri 18th: no new questions. Early to bed. Sat 19th: 10:00 exam."
+    next: suzuki_cards
+
+  suzuki_cards:
+    type: line
+    speaker: suzuki
+    text: カードの単語は、まだ半分しか覚えていないんです。忘れないように、毎朝、電車で全部見ます。
+    source: authored
+    hints:
+      ja: 鈴木さんは、単語を忘れたくないので、毎朝、電車でカードを見ます。
+      note: 「忘れないように、〜」＝忘れないために、〜する。「〜ように」の前には「〜ない」や、自分で決められないことがよく来ます。
+      en: I still only know half the words on my cards. So I don't forget them, I'll go through all of them on the train every morning.
+    teach: { words: [単語], grammar: [g-you-ni-mokuteki] }
+    next: takahashi_eve
+
+  takahashi_eve:
+    type: line
+    speaker: takahashi
+    text: それと、前の日。当日あわてないように、前の日は新しい問題はやらんと、早よ寝ること。僕、大阪で最初に受けた時、前の晩、三時まで問題やってて、当日、頭が全然回らへんかったんですわ。
+    source: authored
+    hints:
+      ja: 試験の日に困らないように、前の日は早く寝ましょう。高橋さんは、前の晩に遅くまで勉強して、試験の日に頭が働きませんでした。
+      note: 「あわてないように」＝急いで困ることがないように。関西の「やらんと」＝やらないで、「早よ」＝早く、「回らへん」＝回らない。「頭が回る」＝よく考えられる。
+      en: And the day before. So you don't panic on the day, no new questions the day before, and get to bed early. The first time I sat it in Osaka, I was doing questions till three the night before, and on the day my head just wouldn't work at all.
+    teach: { words: [当日, あわてる, 回る], grammar: [g-you-ni-mokuteki] }
+    next: suzuki_eve
+
+  suzuki_eve:
+    type: line
+    speaker: suzuki
+    text: 前の日は、何をしたらいいですか……あ、何もしない、ですね。早く寝る。目覚ましも、二つかけます。寝坊しないように。
+    source: authored
+    hints:
+      ja: 試験の前の日は、勉強しないで、早く寝ます。朝起きられるように、目覚ましを二つかけます。
+      note: 「何をしたらいいですか」＝どうすればいいか聞く形。「寝坊」＝朝、起きるのが遅くなること。「目覚まし」＝起きるための時計。
+      en: What should I do the day before... oh, nothing, right. Go to bed early. And I'll set two alarms. So I don't oversleep.
+    teach: { words: [目覚まし, 寝坊], grammar: [g-tara-ii-desuka, g-you-ni-mokuteki] }
+    next: c_cheer
+
+  # Both fine (not tracked).
+  c_cheer:
+    type: choice
+    text: 鈴木さんは、計画を書いた紙を、何回も読み直している。
+    source: authored
+    hints:
+      ja: 鈴木さんに、ひとこと言いましょう。どちらを選んでもいいです。
+      note: 「読み直す」＝もう一度読む。
+      en: Suzuki-san keeps rereading the sheet with his plan on it.
+    options:
+      - { text: 計画があれば、大丈夫ですよ。十六日、毎日少しずつですね。, en: "With a plan, you'll be fine. Sixteen days, a little every day.", next: suzuki_close }
+      - { text: カードの単語、時々、お昼に問題を出しましょうか。, en: "Shall I quiz you on the word cards at lunch now and then?", next: suzuki_close }
+
+  suzuki_close:
+    type: line
+    speaker: suzuki
+    text: ありがとうございます。……あと十六日。数えるのが、ちょっとだけ怖くなくなりました。
+    source: authored
+    hints:
+      ja: 鈴木さんは、少し安心しました。
+      note: 「〜なくなる」＝前は〜だったが、今はちがう。
+      en: Thank you. ...Sixteen days to go. Counting them has got a little less scary.
+    next: close
+
+  close:
+    type: line
+    text: 鈴木さんは、いつでも見られるように、計画の紙をパソコンの横に貼った。高橋さんは、もう付箋に、セキュリティの問題を書き始めていた。
+    source: authored
+    hints:
+      ja: 鈴木さんは、計画を、いつも見える所に貼りました。高橋さんは、昼休みの問題を作っています。
+      note: 「いつでも見られるように」＝いつでも見ることができるために。「〜始める」＝〜することを始める。
+      en: So he can see it any time, Suzuki-san sticks the plan beside his computer. Takahashi-san had already started writing security questions on sticky notes.
+    teach: { grammar: [g-you-ni-mokuteki] }
+    next: done
+
+  done:
+    type: end

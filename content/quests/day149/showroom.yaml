@@ -1,0 +1,380 @@
+# Day 149, 昼 at 大川商事's showroom (Tuesday 27 April 2027; station away slot `showroom`, all profiles; story ruling 3;
+#   C T). The meeting fixed on day 142: 二時, about an hour, 松田さん meets them at the showroom reception, one reception
+#   staff member sits in. With 藤井さん (her first client visit; her first 名刺交換). 井上さん (`inoue`, the 受付, a woman
+#   in her forties, ten years at the desk, friendly and practical) shows how cancellations work now: web changes and
+#   cancellations end at 午後五時 the day before (canon day 36 / 小林さん's 要望), later ones come by phone; she keeps a
+#   notebook of customers who asked to be called if a slot frees up (空いたら連絡してほしい) and phones them one by one.
+# Canon before today: day 136 (松田さん, new and careful; 小林さん), day 141 (the waiting-list order; demo Thu 20 May),
+#   day 142 (the meeting; 「受付の者も一人、同席する予定です」; she asked for their notes on cancellation calls, or for
+#   nothing special — not tracked, so 井上さん brings the notebook either way), day 148 (the whiteboard: 先着順, 二時間,
+#   back to a free slot; the question about phone customers).
+# Flow: open → m_hi → i_hi → meishi → m_flow → i_note → note_doc (document) → count_q (typed: 十二人) → i_phone → react
+#   (choice; etiquette: "from now on mail alone is enough" → react_slip → react_again) → p_design → i_q → f_answer
+#   (ボタンを押せばいいだけ: target) → i_older (どうすればいいでしょう: target) → p_answer (登録しなくてもかまいません:
+#   target) → i_relief → i_sameday → sameday (choice, both fine) → i_kamawanai (今日決めなくてもかまいません: target) →
+#   m_next (どうすればいいか: target) → out → f_bye → close → done.
+# Grammar (both day-149 targets for this quest, every path, no variants):
+#   g-ba-ii: f_answer (メールの中のボタンを押せばいいだけです), i_older (どうすればいいでしょう), m_next (当日の場合を
+#     どうすればいいか). New vs day31-obaachan / day48-grandma-video / day93-speech-ask.
+#   g-nakutemo-kamawanai: p_answer (メールアドレスがないお客様は、登録しなくてもかまいません), i_kamawanai (全部、今日
+#     決めなくてもかまいませんよ). New vs day55-ryokan (inn rules).
+# Speech: 松田さん formal and a little stiff (お越しいただき, ご連絡いたします; calls 井上さん 井上 to outsiders);
+#   井上さん polite and warm (〜んです, 〜ますよ); 藤井さん polite; the player polite to the clients (no first person).
+# Etiquette point (hedged): when client staff show how they work now, calling their way unnecessary can sound as if
+#   their work is being dismissed; people usually acknowledge it first, then talk about what the new system adds.
+# New canon (choose): the notebook has 十二人 now; on busy days phoning takes up to 三十分 while customers wait at the
+#   desk; many older customers have no mail; same-day cancellations: 二時間 may be too long (松田さん mails by next week).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 149 showroom").
+id: day149-showroom
+title: 昼・ショールームの受付
+review: ai-checked
+start: open
+readings:
+  二時五分前: にじごふんまえ
+  十年: じゅうねん
+  十二人: じゅうににん
+  午後五時: ごごごじ
+  三十分: さんじゅっぷん
+  二時間: にじかん
+  名刺入れ: めいしいれ
+  名刺交換: めいしこうかん
+  五月一日: ごがつついたち
+  五月八日: ごがつようか
+  十一時: じゅういちじ
+  二時: にじ
+  四時: よじ
+  午前中: ごぜんちゅう
+  今までどおり: いままでどおり
+  当日: とうじつ
+  年配: ねんぱい
+  一人ずつ: ひとりずつ
+senses:
+  訪問: 1518120
+  出る: { id: 1338240, sense: 16 }     # 電話に出る: "to answer (the phone)"
+  押す: { id: 1180470, sense: 2 }      # ボタンを押す: "to press (a button)"
+  登録: 1444810
+  代わり: { id: 1590770, sense: 1 }    # ノートの代わり: "substitute, replacement"
+  年配: { id: 1469090, sense: 2 }      # ご年配の方: "elderly"
+  息: 1404320
+  ボタン: { id: 1123880, sense: 2 }    # メールのボタン: "push-button"
+nodes:
+  open:
+    type: line
+    text: 火曜日、二時五分前。藤井さんと、大川商事のショールームに着いた。藤井さんにとっては、初めてのお客様訪問だ。名刺入れを、両手でぎゅっと持っている。
+    source: authored
+    hints:
+      ja: 藤井さんと、取引先のショールームに来ました。藤井さんは、お客様の会社に行くのが初めてで、緊張しています。
+      note: 「訪問」＝人の家や会社を訪ねること。「名刺入れ」＝名刺を入れておくケース。「ぎゅっと」＝強く。
+      en: Tuesday, five to two. I arrived at 大川商事's showroom with 藤井さん. It's her first visit to a client. She's clutching her card case in both hands.
+    teach: { words: [訪問, 名刺入れ] }
+    next: m_hi
+
+  m_hi:
+    type: line
+    speaker: matsuda
+    text: お待ちしておりました。本日は、お忙しいところ、お越しいただき、ありがとうございます。こちらが、受付の井上です。
+    source: authored
+    hints:
+      ja: 松田さんが受付で待っていました。来てくれたお礼を言って、受付の井上さんを紹介しました。
+      note: 「お越しいただく」＝来てもらう（尊敬語＋謙譲語）。社外の人に、自分の会社の人を言う時は、「さん」をつけない（井上です）。
+      en: We've been expecting you. Thank you for coming all this way today when you're so busy. This is 井上 from reception.
+    next: i_hi
+
+  i_hi:
+    type: line
+    speaker: inoue
+    text: 受付の井上と申します。ここで、もう十年、受付をしております。今日は、どうぞよろしくお願いいたします。
+    source: authored
+    hints:
+      ja: 井上さんは、十年、このショールームの受付で働いています。
+      note: 「〜と申します」＝「〜と言います」の謙譲語。「〜ております」＝「〜ています」の謙譲語。
+      en: I'm 井上, from reception. I've been on the desk here for ten years now. Thank you for coming today.
+    next: meishi
+
+  meishi:
+    type: line
+    text: 名刺交換。藤井さんは、研修で習ったとおり、少し震える手で、名刺を両手で出した。まだ角も折れていない、新しい名刺だ。
+    source: authored
+    hints:
+      ja: みんなで名刺を交換しました。藤井さんは、習ったやり方で、ていねいに名刺を渡しました。手が少し震えていました。
+      note: 「名刺交換」＝名刺をおたがいに渡すこと。「研修」＝仕事のために習う時間。「震える」＝こわさや寒さで、体が小さく動く。「角」＝四角い物のはし。
+      en: The exchange of business cards. Just as she'd learned in training, 藤井さん held out her card in both hands, hers trembling a little. A brand-new card, not even a bent corner.
+    teach: { words: [名刺交換, 研修, 震える] }
+    next: m_flow
+
+  m_flow:
+    type: line
+    speaker: matsuda
+    text: ウェブでの予約の変更とキャンセルは、前の日の午後五時までです。それよりあとは、お電話でいただいております。
+    source: authored
+    hints:
+      ja: ウェブでは、前の日の夕方五時まで、予約を変えたり、キャンセルしたりできます。そのあとは、電話でキャンセルを受けています。
+      note: 「変更」＝変えること。「いただいております」＝もらっています（謙譲語）。「それよりあと」＝その時間のあと。
+      en: Changes and cancellations on the web are possible until five p.m. the day before. After that, we take them by phone.
+    teach: { words: [変更] }
+    next: i_note
+
+  i_note:
+    type: line
+    speaker: inoue
+    text: お電話でキャンセルがあると、このノートを見るんです。「空いたら連絡してほしい」とおっしゃったお客様のお名前が、書いてあるんですよ。今は、十二人です。
+    source: authored
+    hints:
+      ja: 電話でキャンセルがあった時、井上さんはこのノートを見ます。「空いたら教えてほしい」と言ったお客様の名前が書いてあります。今、十二人の名前があります。
+      note: 「連絡する」＝電話やメールで知らせる。「おっしゃる」＝「言う」の尊敬語。「〜てほしい」＝人にそうしてもらいたい。
+      en: When someone cancels by phone, I look in this notebook. It has the names of customers who asked to be called if a slot opens up. There are twelve at the moment.
+    teach: { words: [連絡] }
+    next: note_doc
+
+  note_doc:
+    type: line
+    style: document
+    text: 五月一日（土）　午前中ならいつでも　田村様。五月八日（土）　二時から四時　大森様。五月八日（土）　十一時　北川様。
+    source: authored
+    hints:
+      ja: 井上さんのノートです。お客様の名前と、予約したい日と時間が書いてあります。
+      note: 「午前中」＝朝から十二時まで。「〜ならいつでも」＝その中なら、どの時間でもいい。「様」＝「さん」のていねいな言い方。
+      en: "Sat 1 May: any time in the morning, Ms/Mr Tamura. Sat 8 May: two to four, Ms/Mr Omori. Sat 8 May: eleven o'clock, Ms/Mr Kitagawa."
+    next: count_q
+
+  # Typed: the number 井上さん just said (十二人). Polite or plain both fine (she whispers to her junior). Rejected:
+  #   bare はい, 三人です (the page shows three entries, but 井上さん said twelve), 十人です.
+  count_q:
+    type: input
+    speaker: fujii
+    text: （小さな声で）すみません、今、何人とおっしゃいましたか？
+    source: authored
+    hints:
+      ja: 井上さんは、ノートに今、十二人の名前があると言いました。藤井さんに、人数を教えましょう。
+      note: 「何人」＝人の数を聞く言葉。「おっしゃいました」＝「言いました」の尊敬語。
+      en: (Whispering) Sorry, how many people did she say there are now?
+    accept:
+      - 十二人です
+      - prefix: ['', 今は, 今、]
+        core: [十二人です, 十二人, 十二人だよ, 十二名です, 十二名, 十二人だって, 十二人だそうです, 十二人と言っていました, 十二人とおっしゃいました,
+          十二人って言ってた, 十二人いるそうです, 十二人いるって, 十二人だと思います, 十二人います, 十二人いらっしゃいます, 十二人だって言ってた,
+          十二人って, 十二人のお名前があるそうです, 十二人とおっしゃっていました, 十二人みたいです, 十二人らしいです, 十二人のお名前です]
+    next: i_phone
+
+  i_phone:
+    type: line
+    speaker: inoue
+    text: キャンセルが出たら、一人ずつお電話して、出なければ、次の方に。忙しい日は、三十分かかることもあります。そのあいだに、受付にお客様がいらっしゃると、お待たせしてしまうんです。
+    source: authored
+    hints:
+      ja: 井上さんは、ノートの人に、一人ずつ電話をかけます。電話に出ない時は、次の人にかけます。三十分かかる日もあって、その間、受付のお客様が待ちます。
+      note: 「（電話に）出る」＝かかってきた電話を取って話す。「お待たせする」＝待たせる（謙譲語）。「その間」＝その時間の中。
+      en: When a cancellation comes in, I phone them one by one, and if they don't pick up, I go on to the next. On busy days it can take thirty minutes. If customers come to the desk in the meantime, I end up keeping them waiting.
+    teach: { words: [出る] }
+    next: react
+
+  # Options 1–2 fine; option 3 is the slip (its en is literal) → react_slip → react_again (the other two).
+  react:
+    type: choice
+    text: 井上さんのノートは、ていねいな字で、きれいに書いてある。
+    source: authored
+    hints:
+      ja: 井上さんが、今のやり方を見せてくれました。まず、その仕事について、何か言いましょう。
+      note: 「ていねい」＝気をつけて、きちんとしている様子。「字」＝書いた文字。
+      en: 井上さん's notebook is written neatly, in careful handwriting.
+    options:
+      - text: 一人ずつお電話されるのは、大変ですね。
+        en: Phoning everyone one by one must be hard work.
+        next: p_design
+      - text: このノート、とても見やすいですね。
+        en: This notebook is really easy to read.
+        next: p_design
+      - text: 電話は大変ですから、これからは、メールだけで十分ですね。
+        en: Phoning is hard work, so from now on mail alone will be enough.
+        next: react_slip
+        etiquette:
+          ja: 相手の会社の人が今のやり方を見せてくれた時、「それはもういらない」と言うと、その人の仕事を軽く見ているように聞こえることがあります。まず今の仕事を認めてから、新しい仕組みで何が楽になるかを話すのが、ふつうです。
+          en: When a client's staff show you how they work now, saying it won't be needed can sound as if you're dismissing their work. People usually acknowledge it first, then talk about what the new system makes easier.
+
+  react_slip:
+    type: line
+    speaker: inoue
+    text: そう……ですね。でも、お電話のほうが安心だ、というお客様も、けっこういらっしゃるんです。
+    source: authored
+    hints:
+      ja: 井上さんは、少しさびしそうでした。電話のほうがいいお客様も多いそうです。
+      note: 「安心」＝心配がないこと。「けっこう」＝思ったより多く。「いらっしゃる」＝「いる」の尊敬語。
+      en: I suppose... But quite a few customers feel safer with a phone call.
+    teach: { words: [安心] }
+    next: react_again
+
+  react_again:
+    type: choice
+    text: しまった。このノートは、井上さんが十年続けてきた仕事だ。
+    source: authored
+    hints:
+      ja: 井上さんの仕事を、軽く言ってしまいました。今のやり方を認める言い方をしましょう。
+      note: 「しまった」＝失敗した時の言葉。「続けてくる」＝ずっと続けて、今まで来た。
+      en: Oops. This notebook is work 井上さん has kept up for ten years.
+    options:
+      - text: 失礼しました。一人ずつお電話されるのは、大変ですね。
+        en: I'm sorry. Phoning everyone one by one must be hard work.
+        next: p_design
+      - text: すみません。このノート、とても見やすいですね。
+        en: Sorry. This notebook is really easy to read.
+        next: p_design
+
+  p_design:
+    type: line
+    text: 昨日のホワイトボードの写真を見せて、仕組みを説明した。枠が空いたら、先着順に一人ずつメールを送る。二時間返事がなければ、次の人へ。
+    source: authored
+    hints:
+      ja: 昨日決めたことを、写真を見せながら話しました。予約が空いたら、申し込んだ順に、一人にメールを送ります。
+      note: 「説明する」＝よくわかるように話す。「先着順」＝先に申し込んだ人から順番に。
+      en: I showed them the photo of yesterday's whiteboard and explained how it works. When a slot frees up, a mail goes to one person at a time, first come first served. No answer in two hours, and it goes to the next.
+    teach: { words: [説明] }
+    next: i_q
+
+  i_q:
+    type: line
+    speaker: inoue
+    text: なるほど。それで、お客様は、メールが来たら、何をなさるんですか？
+    source: authored
+    hints:
+      ja: 井上さんは、メールをもらったお客様が何をするのか、知りたいです。
+      note: 「なるほど」＝よくわかった、という気持ち。「なさる」＝「する」の尊敬語。
+      en: I see. And when the mail arrives, what does the customer do?
+    next: f_answer
+
+  f_answer:
+    type: line
+    speaker: fujii
+    text: あ、あの……メールの中のボタンを、押せばいいだけです。それで、予約が入ります。
+    source: authored
+    hints:
+      ja: 藤井さんが、がんばって答えました。お客様は、メールのボタンを押します。それだけで、予約ができます。
+      note: 「押せばいいだけ」＝押すだけで十分（〜ばいい）。「ボタン」＝押すところ。「予約が入る」＝予約ができる。
+      en: Oh, um... they just have to press the button in the mail. That makes the booking.
+    teach: { words: [ボタン, 押す], grammar: [g-ba-ii] }
+    next: i_older
+
+  i_older:
+    type: line
+    speaker: inoue
+    text: 簡単でいいですね。でも、メールをお使いにならないお客様は、どうすればいいでしょう。ご年配の方も、多いんです。
+    source: authored
+    hints:
+      ja: かんたんなのは、いいです。でも、メールを使わないお客様は、どうしますか。年をとった方も多いです。
+      note: 「どうすればいいでしょう」＝どうしたらいいか、ていねいに聞く（〜ばいい）。「お使いにならない」＝使わない（尊敬語）。「年配」＝年をとっていること。
+      en: Nice and simple. But what should customers who don't use mail do? Many of them are older.
+    teach: { words: [簡単, 年配], grammar: [g-ba-ii] }
+    next: p_answer
+
+  p_answer:
+    type: line
+    text: 「メールアドレスがないお客様は、登録しなくてもかまいません。今までどおり、ノートとお電話で大丈夫です」と答えた。
+    source: authored
+    hints:
+      ja: メールがないお客様は、登録する必要がありません。今と同じように、ノートと電話でいい、と言いました。
+      note: 「登録しなくてもかまいません」＝登録する必要はない（ていねいな言い方）。「今までどおり」＝今までと同じように。
+      en: "\"Customers without a mail address don't have to register. They can carry on with the notebook and phone calls, the same as now,\" I said."
+    teach: { words: [登録, 今までどおり], grammar: [g-nakutemo-kamawanai] }
+    next: i_relief
+
+  i_relief:
+    type: line
+    speaker: inoue
+    text: それなら、安心です。メールのお客様がメールで決めてくだされば、私のお電話も減りますね。
+    source: authored
+    hints:
+      ja: 井上さんは安心しました。メールの人がいれば、電話をかける回数が少なくなります。
+      note: 「それなら」＝そうなら。「減る」＝少なくなる。
+      en: "That's a relief. If the mail customers settle it by mail, I'll have fewer calls to make, too."
+    teach: { words: [減る] }
+    next: i_sameday
+
+  i_sameday:
+    type: line
+    speaker: inoue
+    text: ただ、当日のキャンセルだと、二時間は、少し長いかもしれません。三時のご予約が、一時にキャンセルされることもありますから。
+    source: authored
+    hints:
+      ja: その日のキャンセルの時は、二時間待つと、予約の時間に間に合わないかもしれません。
+      note: 「当日」＝その日。「〜かもしれません」＝そうなる可能性がある。
+      en: Only, for same-day cancellations, two hours might be a little long. Sometimes a three o'clock booking gets cancelled at one.
+    teach: { words: [当日] }
+    next: sameday
+
+  # Both fine (not tracked); 井上さん says it needn't be settled today either way.
+  sameday:
+    type: choice
+    text: 当日の場合は、考えていなかった。
+    source: authored
+    hints:
+      ja: 当日のキャンセルの時、どうするか、言いましょう。どちらを選んでもいいです。
+      note: 「場合」＝その時。「短くする」＝長さを少なくする。
+      en: I hadn't thought about same-day cancellations.
+    options:
+      - text: では、当日の場合は、待つ時間を短くしましょうか。
+        en: Then shall we make the waiting time shorter on the day itself?
+        next: i_kamawanai
+      - text: 当日の場合は、受付にすぐお知らせが行くようにしましょうか。
+        en: Shall we make sure reception is told straight away when it's the same day?
+        next: i_kamawanai
+
+  i_kamawanai:
+    type: line
+    speaker: inoue
+    text: それもいいですね。でも、全部、今日決めなくてもかまいませんよ。私も、ノートを見ながら、考えておきます。
+    source: authored
+    hints:
+      ja: その考えもいいです。でも、今日、全部を決める必要はありません。井上さんも考えてくれます。
+      note: 「決めなくてもかまいません」＝決める必要はない（〜なくてもかまいません）。「〜ておく」＝あとのために、前にしておく。
+      en: That's good too. But you don't have to decide everything today. I'll think it over too, with the notebook.
+    teach: { grammar: [g-nakutemo-kamawanai] }
+    next: m_next
+
+  m_next:
+    type: line
+    speaker: matsuda
+    text: では、当日の場合をどうすればいいか、井上と相談して、来週までに、私からメールでご連絡いたします。
+    source: authored
+    hints:
+      ja: 松田さんは、その日のキャンセルの時のやり方を、井上さんと話して、来週までにメールで知らせます。
+      note: 「どうすればいいか」＝どうしたらいいか（〜ばいい）。「相談する」＝ほかの人と話して、考える。「ご連絡いたします」＝連絡します（謙譲語）。
+      en: Then I'll talk with 井上 about what to do for same-day cases, and mail you myself by next week.
+    teach: { words: [相談], grammar: [g-ba-ii] }
+    next: out
+
+  out:
+    type: line
+    text: 三時すぎ、松田さんと井上さんに見送られて、ショールームを出た。藤井さんが、大きく息をついた。
+    source: authored
+    hints:
+      ja: 打ち合わせは三時すぎに終わりました。二人が外まで送ってくれました。藤井さんは、ほっとして、大きく息をしました。
+      note: 「見送る」＝帰る人を、出口まで送る。「息をつく」＝安心して、大きく息をはく。
+      en: A little after three, seen off by 松田さん and 井上さん, we left the showroom. 藤井さん let out a big breath.
+    teach: { words: [見送る, 息] }
+    next: f_bye
+
+  f_bye:
+    type: line
+    speaker: fujii
+    text: 井上さんのノート、すごかったです。私たちは、あのノートの代わりになるものを作るんですね。
+    source: authored
+    hints:
+      ja: 藤井さんは、井上さんのノートに感心しました。そのノートと同じ仕事をするシステムを作るのだ、と思いました。
+      note: 「代わり」＝ほかの物と同じ役をする物。「すごい」＝とてもいい、びっくりするほど。
+      en: 井上さん's notebook was amazing. So what we're building is something to take the place of that notebook.
+    teach: { words: [代わり] }
+    next: close
+
+  close:
+    type: line
+    text: 手帳に書いた。「受付のノート　十二人／メールがない人は登録なし／当日のキャンセル→松田さんから来週メール」。デモまで、あと三週間だ。
+    source: authored
+    hints:
+      ja: 今日わかったことを、手帳にメモしました。デモの日まで、三週間あります。
+      note: 「手帳」＝予定などを書く小さいノート。「デモ」＝作った物を、動かして見せること。
+      en: "I wrote in my planner: \"Reception notebook: twelve people / no mail → not registered / same-day cancellations → 松田さん mails next week.\" Three weeks to the demo."
+    teach: { words: [手帳] }
+    next: done
+
+  done:
+    type: end

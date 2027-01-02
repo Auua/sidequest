@@ -1,0 +1,272 @@
+# Day 99, 夕方 at the office (Monday 8 March 2027; all profiles; C). Story ruling 2: 部長's talk about April in the
+#   会議室. After the morning announcement (day99-mentor), 山本部長 calls her in at 五時: from April she is 大川商事's 担当
+#   (担当することになった); a new hire joins the department in April and she will look after them too; she need not do it
+#   all alone: 鈴木さん is in his second year from April, so she can have him write the tests (鈴木さんにテストを書かせる).
+# Canon before today: day99-mentor (部長 announced the role at the 朝会; 報告は早くするべきだ); day 64 (部長 had 鈴木さん
+#   write tests: 鈴木さんにテストを書かせて); day 88 (the 予約システム 手順書 and 運用マニュアル); day 92 (the 年度末報告書 due
+#   Fri 26 Mar, written with 田中先輩; 部長: from April 田中さん is gone, so he counts on her even more with 鈴木さん). The
+#   new hire is not named (Month 4, day 123: Thu 1 Apr).
+# Flow: open (呼ばれた) → room (部長 fetching papers) → seat (choice; etiquette: the seat at the back by the window, the
+#   上座, is the slip → seat_again with the two others) → buchou_enter → buchou_role (担当することになった) → buchou_new
+#   (新入社員が来ることになった) → react (choice, both fine) → buchou_suzuki (鈴木さんにテストを書かせるといい) → first (choice,
+#   all fine: what to have the new hire do first, 使役) → buchou_good (読ませて、…させて) → buchou_honest → answer (choice,
+#   both fine) → buchou_last → close → done.
+# Grammar (coverage map, day 99; review points):
+#   Review g-koto-ni-natte-iru (vault "ことになる・ことになっている"): buchou_role (担当することになった), buchou_new (来ることに
+#     なった).
+#   Review g-shieki-ni-wo (vault "NにNを V(さ)せる (kausatiivi transitiiviverbillä)"): buchou_suzuki (鈴木さんにテストを
+#     書かせる), buchou_good (手順書を読ませて).
+# Registers: 部長 plain and kind (〜なさい once, fatherly); the player です／ます, humble to 部長.
+# Etiquette point: in a meeting room the seat furthest from the door (上座) is usually left for the most senior person or
+#   guests, and juniors often sit near the door (下座); many offices are relaxed about it (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 99 buchou"): the talk at 五時 in the 会議室; a new hire (新入社員, one person, unnamed) joins
+#   開発部 in April and the player mentors them too; 鈴木さん is 二年目 from April and helps (writes tests, answers the new
+#   hire's questions); the first job for the new hire (not tracked): read the 手順書 | build a simple screen with 鈴木さん |
+#   鈴木さん answers their questions; 部長 counts on her; when she was new, 田中先輩 gave her small jobs first; 部長: come to
+#   this room any time.
+# validate warnings kept: 二年目 and 五時 (merged for their readings), せる (causatives split by kuromoji).
+id: day99-buchou
+title: 夕方・部長と四月の話
+review: ai-checked
+start: open
+readings:
+  田中: たなか
+  鈴木: すずき
+  山本: やまもと
+  大川商事: おおかわしょうじ
+  四月: しがつ
+  五時: ごじ
+  二年目: にねんめ
+  一人: ひとり
+  年度末: ねんどまつ
+  報告書: ほうこくしょ
+  新入社員: しんにゅうしゃいん
+  手順書: てじゅんしょ
+  窓側: まどがわ
+  上座: かみざ
+  精一杯: せいいっぱい
+  日: ひ
+  会議室: かいぎしつ
+  待たせ: { reading: またせ, base: 待たせる }   # 待たせたね: keep waiting (JMdict has its own entry)
+senses:
+  二年目: { gloss: "second year (at a company, school, etc.)" }
+  待たせる: 1641100
+nodes:
+  open:
+    type: line
+    text: 夕方五時。山本部長に「ちょっといいかな。会議室で」と呼ばれた。
+    source: authored
+    hints:
+      ja: 五時に、部長が「少し話があります。会議室に来てください」と言いました。
+      note: 「ちょっといいかな」＝少し時間をもらえますか（話しかける時の言い方）。「呼ばれる」＝「呼ぶ」の受け身。
+      en: 'Five in the afternoon. Department Head Yamamoto called me over: "Got a minute? In the meeting room."'
+    teach: { words: [会議室, 呼ぶ] }
+    next: room
+
+  room:
+    type: line
+    text: 会議室には、まだだれもいない。部長は、席に資料を取りに戻っている。
+    source: authored
+    hints:
+      ja: 会議室に入りましたが、部長はまだ来ていません。書類を取りに行っています。
+      note: 「資料」＝会議や仕事に使う書類やデータ。「〜を取りに戻る」＝何かを持ってくるために、元の場所へ帰る。
+      en: There's nobody in the meeting room yet. The department head has gone back to his desk for some papers.
+    teach: { words: [資料] }
+    next: seat
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  seat:
+    type: choice
+    text: どこで待とう。ドアの近くの席と、奥の窓側の席が空いている。
+    source: authored
+    hints:
+      ja: 部長を待つ間、どこにいるか選びましょう。
+      note: 「奥」＝入り口から遠い所。「窓側」＝窓に近いほう。「空いている」＝だれも使っていない。
+      en: Where should I wait? There are free seats near the door, and at the back by the window.
+    teach: { words: [奥, 窓側] }
+    options:
+      - text: ドアに近い席に座って、待つ。
+        en: Sit in a seat near the door and wait.
+        next: buchou_enter
+      - text: 座らないで、立って待つ。
+        en: Wait standing, without sitting down.
+        next: buchou_enter
+      - text: 奥の、窓側の席に座って、待つ。
+        en: Sit at the back, by the window, and wait.
+        next: seat_again
+        etiquette:
+          ja: 会議室では、ドアからいちばん遠い奥の席（上座）は、ふつう、目上の人やお客さんの席です。部下は、ドアに近い席（下座）に座ることが多いです。ただ、あまり気にしない会社もあります。
+          en: In a meeting room, the seat furthest from the door is usually left for the most senior person or for guests, and juniors often sit near the door. Some offices don't mind much, though.
+
+  # After the slip: only the two remaining options.
+  seat_again:
+    type: choice
+    speaker: yamamoto
+    text: お、もう来てたか。……おっ、そこは、いつもお客さんに座ってもらう上座だなあ（笑）。
+    source: authored
+    hints:
+      ja: 部長が入ってきて、笑っています。その席は、お客さんのための席です。
+      note: 「上座」＝目上の人やお客さんが座る、いちばんいい席。会議室では、ふつうドアから遠い席。
+      en: Oh, you're here already. ...Oh, that's the seat of honour we always give our guests (lol).
+    teach: { words: [上座] }
+    options:
+      - text: 「すみません」と言って、ドアに近い席に移る。
+        en: Say "Sorry" and move to a seat near the door.
+        next: buchou_enter
+      - text: 「失礼しました」と言って、立ち上がる。
+        en: Say "Excuse me" and stand up.
+        next: buchou_enter
+
+  buchou_enter:
+    type: line
+    speaker: yamamoto
+    text: 待たせたね。さあ、座って。……今朝の話の続きなんだけど、四月からのことを、少し話しておこうと思ってね。
+    source: authored
+    hints:
+      ja: 部長が座りました。今朝の朝会の話の次を、もう少しくわしく話します。
+      note: 「待たせる」＝「待つ」の使役。「続き」＝前の話の、次の部分。「〜ておこうと思う」＝前もってしておくつもりだ。
+      en: Sorry to keep you waiting. Go on, sit down. ...This follows on from this morning; I thought I'd talk a little about April.
+    teach: { words: [待たせる, 続き] }
+    next: buchou_role
+
+  buchou_role:
+    type: line
+    speaker: yamamoto
+    text: 朝会で言ったとおり、四月から大川商事の仕事は、{player}さんが担当することになった。年度末の報告書も、今年は田中さんと一緒に書いてもらう。
+    source: authored
+    hints:
+      ja: 四月から、大川商事の仕事は{player}さんの仕事です。三月の報告書は、田中先輩といっしょに書きます。
+      note: 「〜ことになった」＝自分一人で決めたのではなく、会社などでそう決まった。「〜とおり」＝〜と同じように。
+      en: As I said at the morning meeting, from April you're in charge of the Okawa Shoji work. And this year you'll write the year-end report together with Tanaka-san.
+    teach: { words: [年度末, 報告書], grammar: [g-koto-ni-natte-iru] }
+    next: buchou_new
+
+  buchou_new:
+    type: line
+    speaker: yamamoto
+    text: それから、四月に、新入社員が一人、うちの部に来ることになった。その人の指導も、{player}さんにお願いしたい。
+    source: authored
+    hints:
+      ja: 四月に、新しい社員が一人、開発部に入ります。部長は、その人にも{player}さんが教えてほしいと思っています。
+      note: 「新入社員」＝その年に会社に入った社員。「部」＝会社の中の大きなグループ（開発部など）。「指導」＝仕事のやり方を教えること。
+      en: Also, a new hire is joining our department in April. I'd like you to mentor them as well.
+    teach: { words: [新入社員, 指導], grammar: [g-koto-ni-natte-iru] }
+    next: react
+
+  # Both fine (no slip).
+  react:
+    type: choice
+    text: 鈴木さんに、新しい人も。……部長に、何と答えよう。
+    source: authored
+    hints:
+      ja: 鈴木さんと、新しい人の二人を見ることになります。部長に答えましょう。どちらでも大丈夫です。
+      note: 「精一杯」＝できるだけ、全部の力で。「〜でしょうか」＝「〜ですか」のていねいで、やわらかい聞き方。
+      en: Suzuki-san, and a new person too. ...What should I say to the department head?
+    options:
+      - text: 二人もですか……。私に、できるでしょうか。
+        en: Two of them...? Do you think I can do it?
+        next: buchou_suzuki
+      - text: わかりました。精一杯、がんばります。
+        en: Understood. I'll do my very best.
+        next: buchou_suzuki
+
+  buchou_suzuki:
+    type: line
+    speaker: yamamoto
+    text: 一人で全部やる必要はないよ。鈴木さんも、四月からは二年目だ。新しい人のテストは、鈴木さんに書かせるといい。
+    source: authored
+    hints:
+      ja: "{player}さんが一人で全部しなくてもいいです。鈴木さんも二年目になるので、テストは鈴木さんに書いてもらいましょう。"
+      note: 「人に物を〜させる」＝その人がそれをするように言う（使役）。「書かせる」＝「書く」の使役形。「二年目」＝会社に入って二年めの年。
+      en: You don't need to do it all yourself. Suzuki-san will be in his second year from April. Have him write the tests for the new person's work.
+    teach: { words: [必要, 二年目], grammar: [g-shieki-ni-wo] }
+    next: first
+
+  # All fine (no slip): what the new hire does first (not tracked).
+  first:
+    type: choice
+    speaker: yamamoto
+    text: さて、新しい人には、最初に何をさせようか。
+    source: authored
+    hints:
+      ja: 新しい人に、最初にどんな仕事をしてもらうか、考えましょう。どれでも大丈夫です。
+      note: 「させる」＝「する」の使役形。「〜させます」で、自分の部下にしてもらうことを、部長に話せます。
+      en: Now, what shall we have the new person do first?
+    options:
+      - text: まず、予約システムの手順書を読ませます。
+        en: First I'll have them read the booking system's procedure manual.
+        next: buchou_good
+      - text: まず、鈴木さんと一緒に、簡単な画面を作らせます。
+        en: First I'll have them build a simple screen together with Suzuki-san.
+        next: buchou_good
+      - text: わからないことは、まず鈴木さんに答えさせます。
+        en: I'll have Suzuki-san answer their questions first.
+        next: buchou_good
+
+  buchou_good:
+    type: line
+    speaker: yamamoto
+    text: いいね。田中さんも、最初は{player}さんに手順書を読ませて、小さい仕事から少しずつ任せていただろう？ 同じでいい。
+    source: authored
+    hints:
+      ja: 部長は、そのやり方でいいと言っています。田中先輩も、{player}さんに、最初は簡単な仕事をしてもらっていました。
+      note: 「読ませる」＝「読む」の使役形。「任せる」＝仕事を、ほかの人にやってもらう。「〜ていただろう？」＝〜ていたよね（思い出させる言い方）。
+      en: Good. Tanaka-san had you read the manuals at first too, and gave you bigger jobs little by little, starting with small ones, right? The same way is fine.
+    teach: { words: [手順書, 任せる], grammar: [g-shieki-ni-wo] }
+    next: buchou_honest
+
+  buchou_honest:
+    type: line
+    speaker: yamamoto
+    text: 正直に言うと、田中さんがいなくなるのは、うちの部にとって大きい。でも、私は心配していない。
+    source: authored
+    hints:
+      ja: 田中先輩がいなくなるのは大変です。でも、部長は{player}さんがいるので、心配していません。
+      note: 「正直に言うと」＝本当の気持ちを言うと。「Nにとって」＝Nの立場から見ると。
+      en: To be honest, losing Tanaka-san is a big deal for our department. But I'm not worried.
+    teach: { words: [正直] }
+    next: answer
+
+  # Both fine (no slip).
+  answer:
+    type: choice
+    text: 部長の言葉が、うれしい。
+    source: authored
+    hints:
+      ja: 部長に、お礼と、これからのことを言いましょう。どちらでも大丈夫です。
+      note: 「期待に応える」＝人がしてほしいと思っていることを、ちゃんとする。「早めに」＝少し早く。
+      en: The department head's words make me happy.
+    options:
+      - text: ありがとうございます。ご期待に応えられるように、がんばります。
+        en: Thank you. I'll work hard to live up to your expectations.
+        next: buchou_last
+      - text: ありがとうございます。不安な時は、早めにご相談します。
+        en: Thank you. When I'm unsure, I'll come to you early.
+        next: buchou_last
+
+  buchou_last:
+    type: line
+    speaker: yamamoto
+    text: うん。困ったら、いつでもこの部屋に来なさい。話はそれだけだ。今日は、早く帰って休みなさい。
+    source: authored
+    hints:
+      ja: 部長は、困った時はいつでも来ていいと言いました。今日は早く帰って休むように言っています。
+      note: 「〜なさい」＝上の人が下の人に言う、やさしい命令の言い方。「それだけ」＝ほかにはない。
+      en: Good. If you're ever stuck, come to this room any time. That's all. Go home early today and get some rest.
+    teach: { words: [部屋] }
+    next: close
+
+  close:
+    type: line
+    text: 会議室を出ると、窓の外は、まだ少し明るかった。いつの間にか、日が長くなっている。四月は、もうすぐだ。
+    source: authored
+    hints:
+      ja: 外はまだ少し明るいです。気がつかないうちに、明るい時間が長くなりました。もうすぐ四月です。
+      note: 「いつの間にか」＝気がつかないうちに。「日が長くなる」＝明るい時間が長くなる（春が近い）。
+      en: When I leave the meeting room, it's still a little light outside. Before I knew it, the days have got longer. April is nearly here.
+    teach: { words: [いつの間にか] }
+    next: done
+
+  done:
+    type: end

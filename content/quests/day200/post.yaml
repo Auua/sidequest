@@ -1,0 +1,353 @@
+# Day 200, 夕方 a little after 六時 at 駅前の郵便局 (Thursday 17 June 2027; station away slot `post-office`, all
+#   profiles; story ruling 5; D T). The player posts 父's present (bought Mon 14 June at the デパート, day197-papa-gift,
+#   agent C; named here only as 「父の日のプレゼント」 until the controller reconciles) by ゆうパック to the 実家, for Saturday
+#   morning (父の日 is Sun 20 June; 父 calls on Sunday, agent E). The poster by the door: postcards and letters go up
+#   from 1 October (news 200; parcels unchanged, so nothing is said at the window). At the window the 局員 (接客敬語):
+#   the デパート's paper bag can't go as it is; a ゆうパック box (large, 三百七十円, for the hat). The box must be closed before it can be
+#   measured (てからでないと). At the 記載台 the player writes a short letter (document; the デパート's message card is already inside the wrapping, canon 197; 娘からの／息子からの、ささやか
+#   なプレゼントです) and the 送り状 (the 実家's address and 父's name; her own; the 品名). 母's LINE on Monday: Saturday
+#   afternoon she and 父 go shopping, so the morning is best. Back at the window: are there batteries or spray cans
+#   inside? Answering 「たぶん」 is the slip (the clerk would have to check the contents first: てからでないと). Size 六十;
+#   送料 to the 実家 千九百円 (百サイズ). Typed: the delivery slot (土曜日の午前中; any other day or slot → b_other: she remembers
+#   母's LINE and corrects it). The clerk: accepted today (本日中), so it arrives Saturday morning; from tomorrow it would
+#   be Sunday. 二千二百七十円 with the box; the receipt with the tracking number. A LINE to 母.
+# Canon before today: day 9 (the 郵便局 by the station; windows till 七時; number tickets), day 101 (the 記載台; full name
+#   with 様 on the address), day 196 (父の日 ideas; 父 is 暑がり; the 田んぼ), shared facts for week 29 (posted Thu 17 June
+#   for Saturday morning; 父 calls Sun 20 June at 昼).
+# Flow: arrive → called → c_request (both fine) → clerk_box (への, までの: target) → clerk_close (てからでないと: target) →
+#   desk (てからでないと: target) → card (document; からの: target; male variant 息子からの) → n_form (までの: target) →
+#   n_mama (document) → back → c_safety (choice; etiquette: 「たぶん」 → slip_safety (てからでないと) → c_safety_again) →
+#   clerk_size (までの: target) → slot_q (typed: 土曜日の午前中; branch b_other) → clerk_cutoff (午前中, 本日中: target) →
+#   n_today (今日中: target) → pay → close → done. b_other rejoins at clerk_cutoff.
+# Grammar (bring-back targets; all-profile nodes; the one variant, card, teaches the same target):
+#   g-particle-no: clerk_box (お父様へのお荷物／ご実家までのお届け), card (娘からの／息子からの), n_form (実家までの送料),
+#     clerk_size (ご実家までの送料). New vs day87 (田中先輩's farewell collection).
+#   g-chuu-juu: clerk_cutoff (土曜日の午前中, 本日中のお受付), n_today (今日中に出せて). New vs day89 (the konbini).
+#   g-te-kara-de-nai-to: clerk_close (箱を閉じてからでないと、大きさが測れません), desk (カードを入れてからでないと、箱は
+#     閉じられない), slip_safety (中身を確かめてからでないと; slip path only). New vs day107 (the detour).
+# Speech: the 局員 接客敬語 (お預かりいたします, 〜でございます, ご希望はございますか); the player polite to the clerk; the
+#   card to 父 in the player's family register (plain, warm).
+# Etiquette point (hedged): when staff ask a safety question about a parcel, a vague 「たぶん」 means they usually have to
+#   check; a clear answer about what you packed yourself saves everyone time.
+# Reads: none. Flags set: none.
+id: day200-post
+title: 夕方・父の日のゆうパック
+review: ai-checked
+start: arrive
+readings:
+  木曜日: もくようび
+  土曜日: どようび
+  日曜日: にちようび
+  金曜日: きんようび
+  月曜日: げつようび
+  六時: ろくじ
+  十月一日: じゅうがつついたち
+  十五番: じゅうごばん
+  二番: にばん
+  三百七十円: さんびゃくななじゅうえん
+  六十: ろくじゅう
+  千九百円: せんきゅうひゃくえん
+  二千二百七十円: にせんにひゃくななじゅうえん
+  十九日: じゅうくにち
+  午前中: ごぜんちゅう
+  本日中: ほんじつちゅう
+  今日中: きょうじゅう
+  局員: きょくいん
+  記載台: きさいだい
+  送り状: おくりじょう
+  番号札: ばんごうふだ
+  実家: じっか
+  品名: ひんめい
+  時間帯: じかんたい
+  紙袋: かみぶくろ
+  中身: なかみ
+  息子: むすこ
+  娘: むすめ
+  お父様: おとうさま
+  念のため: ねんのため
+  控え: { reading: ひかえ, base: 控え }
+  ゆうパック: ゆうぱっく
+  依頼主: いらいぬし
+  届け先: とどけさき
+senses:
+  ゆうパック: { gloss: "Yu-Pack (Japan Post's parcel delivery service)" }
+  送り状: { gloss: "delivery slip, address label (filled in for a parcel)" }
+  無理: { id: 1530970, sense: 5 }       # 無理しないで: "to work too hard, overdo it"
+  控え: { id: 1279050, sense: 3 }       # こちらが控えです: "copy, receipt"
+  受付: { id: 1588060, sense: 2 }       # 本日中のお受付: "acceptance"
+  記載台: { gloss: "writing counter (where you fill in forms at a post office or bank)" }
+nodes:
+  arrive:
+    type: line
+    text: 木曜日、六時すぎ。駅前の郵便局。手には、デパートの紙袋。中には、月曜日に買った父の日のプレゼントが入っている。入り口のポスターに、「十月一日から、はがきと手紙の料金が変わります」と書いてある。
+    source: authored
+    hints:
+      ja: 仕事のあと、郵便局に来ました。父の日のプレゼントを送ります。十月から、はがきと手紙の料金が変わります。
+      note: 「紙袋」＝紙でできた袋。「料金」＝何かを使う時に払うお金。
+      en: "Thursday, just after six. The post office by the station. In my hand, the department store's paper bag, with the Father's Day present I bought on Monday inside. A poster by the entrance says: \"Postcard and letter rates change from 1 October.\""
+    teach: { words: [紙袋, 料金] }
+    next: called
+
+  called:
+    type: line
+    speaker: 局員
+    text: 番号札、十五番のお客様、二番の窓口へどうぞ。……お待たせいたしました。
+    source: authored
+    hints:
+      ja: 自分の番号が呼ばれました。二番の窓口に行きます。
+      note: 「番号札」＝順番を待つための、番号が書いてある紙。「窓口」＝お客さんと話す、カウンターのところ。
+      en: Ticket number fifteen, window two, please. ...Sorry to keep you waiting.
+    teach: { words: [番号札, 窓口] }
+    next: c_request
+
+  # Both fine (not tracked).
+  c_request:
+    type: choice
+    text: 紙袋を、カウンターに置いた。
+    source: authored
+    hints:
+      ja: 何をしたいか、局員さんに言いましょう。どちらでもいいです。
+      note: 「〜たいんですが」＝したいことを、ていねいに言い始める形。
+      en: I put the paper bag on the counter.
+    options:
+      - { text: 父の日のプレゼントを、実家に送りたいんですが。, en: "I'd like to send a Father's Day present to my parents' home.", next: clerk_box }
+      - { text: これを、ゆうパックで実家に送りたいんですが。父の日のプレゼントなんです。, en: "I'd like to send this to my parents' home by Yu-Pack. It's a Father's Day present.", next: clerk_box }
+
+  clerk_box:
+    type: line
+    speaker: 局員
+    text: お父様へのお荷物ですね。ご実家までのお届けでしたら、紙袋のままではお送りできませんので、こちらの箱をお使いください。帽子でしたら、大きいサイズで、三百七十円でございます。
+    source: authored
+    hints:
+      ja: お父さんに送る荷物です。紙袋では送れません。郵便局の大きい箱を、三百七十円で買います。
+      note: 「お父様への」＝お父様に送る。「ご実家までの」＝ご実家まで届ける。助詞に「の」をつけて、次の名詞につなぎます。
+      en: A parcel for your father, then. For delivery to your family home it can't go in the paper bag as it is, so please use one of our boxes. For a hat, the large size, three hundred and seventy yen.
+    teach: { words: [荷物], grammar: [g-particle-no] }
+    next: clerk_close
+
+  clerk_close:
+    type: line
+    speaker: 局員
+    text: 箱を閉じてからでないと、大きさが測れませんので、あちらの記載台で、箱に入れて、こちらの送り状もご記入ください。お済みになりましたら、またこちらの窓口へどうぞ。
+    source: authored
+    hints:
+      ja: 先に箱を閉じます。そのあとで、局員さんが大きさを測ります。送り状も書いてから、窓口に戻ります。
+      note: 「〜てからでないと、〜ない」＝先に〜が終わらなければ、できない。「測る」＝長さや大きさを調べる。「記入」＝紙に書くこと。
+      en: We can't measure the size until the box is closed, so please pack it at the writing counter over there and fill in this delivery slip too. When you're done, come back to this window.
+    teach: { words: [閉じる, 記入], grammar: [g-te-kara-de-nai-to] }
+    next: desk
+
+  desk:
+    type: line
+    text: 記載台で、箱を組み立てた。包んでもらった麦わら帽子の上に、短い手紙をのせることにした。手紙を入れてからでないと、箱は閉じられない。ペンを出した。
+    source: authored
+    hints:
+      ja: 箱を作りました。箱を閉じる前に、短い手紙を書いて、入れます。
+      note: 「組み立てる」＝部品を合わせて、形にする。「のせる」＝上に置く。
+      en: At the writing counter I fold the box into shape. On top of the wrapped straw hat I'll put a short letter. I can't close the box until the letter's in. I take out a pen.
+    teach: { words: [組み立てる], grammar: [g-te-kara-de-nai-to] }
+    next: card
+
+  card:
+    type: line
+    style: document
+    text: お父さんへ　いつも、ありがとう。暑い日が続くけど、田んぼで無理しないでね。娘からの、ささやかなプレゼントです。使ってくれたら、うれしいな。{player}より
+    variants:
+      - when: { player: male }
+        text: お父さんへ　いつも、ありがとう。暑い日が続くけど、田んぼで無理しないでね。息子からの、ささやかなプレゼントです。使ってくれたら、うれしいな。{player}より
+        hints:
+          ja: お父さんへのカードです。「ありがとう」と「無理しないで」と書きました。
+          note: 「息子からの」＝息子が送る。「ささやか」＝小さくて、かんたんな（プレゼントを送る時の、へりくだった言い方）。
+          en: "Dad — thank you for everything. It's going to keep being hot, so don't overdo it in the rice fields. A small present from your son. I hope you get some use out of it. From {player}"
+        teach: { words: [ささやか, 無理], grammar: [g-particle-no] }
+    source: authored
+    hints:
+      ja: お父さんへのカードです。「ありがとう」と「無理しないで」と書きました。
+      note: 「娘からの」＝娘が送る。「ささやか」＝小さくて、かんたんな（プレゼントを送る時の、へりくだった言い方）。
+      en: "Dad — thank you for everything. It's going to keep being hot, so don't overdo it in the rice fields. A small present from your daughter. I hope you get some use out of it. From {player}"
+    teach: { words: [ささやか, 無理], grammar: [g-particle-no] }
+    next: n_form
+
+  n_form:
+    type: line
+    text: 手紙を入れて、箱をテープで閉じた。送り状には、お届け先に実家の住所と父の名前、ご依頼主に自分の住所と名前、品名の欄に、「麦わら帽子」。実家までの送料は、いくらぐらいだろう。
+    source: authored
+    hints:
+      ja: 箱を閉じて、送り状を書きました。送る相手、自分、中身の名前を書きます。
+      note: 「お届け先」＝荷物を受け取る人。「ご依頼主」＝荷物を送る人。「品名」＝中身の名前。「送料」＝送るためのお金。
+      en: I put the letter in and tape the box shut. On the slip, my parents' address and Dad's name under "deliver to", my own address and name under "sender", and "straw hat" under "contents". I wonder how much the postage to my parents' place will be.
+    teach: { words: [送料, 品名], grammar: [g-particle-no] }
+    next: n_mama
+
+  n_mama:
+    type: line
+    style: document
+    text: 【母からのLINE（月曜日）】送ってくれるの、ありがとう！ 土曜日は、午後からお父さんと買い物に出るから、午前中に届くといいな。お父さんには、まだ内緒にしておくね。
+    source: authored
+    hints:
+      ja: 母は、土曜日の午後は出かけます。だから、土曜日の午前中に届くと、いいです。
+      note: 「内緒」＝ほかの人に言わないこと。「〜ておく」＝前もって、そうしておく。
+      en: "[LINE from Mum (Monday)] Thanks for sending it! On Saturday Dad and I are going out shopping from the afternoon, so it'd be great if it came in the morning. I'll keep it a secret from Dad for now."
+    teach: { words: [内緒] }
+    next: back
+
+  back:
+    type: line
+    speaker: 局員
+    text: お預かりいたします。……念のため伺いますが、中に、電池やスプレー缶など、危険なものは入っていませんか。
+    source: authored
+    hints:
+      ja: 局員さんが、箱の中に危ないものがないか、聞いています。
+      note: 「お預かりする」＝相手のものを、しばらく持っておく（ていねいな言い方）。「危険」＝危ないこと。
+      en: Thank you, I'll take that. ...Just to be sure, is there anything dangerous inside, such as batteries or spray cans?
+    teach: { words: [預かる, 危険] }
+    next: c_safety
+
+  # Options 1 and 2 fine; option 3 is the slip (a vague たぶん to a safety question) → slip_safety → c_safety_again.
+  c_safety:
+    type: choice
+    text: 中身は、自分でデパートで選んだものだ。
+    source: authored
+    hints:
+      ja: 中に危ないものは、ありません。はっきり答えましょう。
+      note: 「はっきり」＝よくわかるように。
+      en: What's inside is something I chose myself at the department store.
+    options:
+      - { text: いいえ、入っていません。, en: "No, there isn't.", next: clerk_size }
+      - { text: 入っていません。父の日のプレゼントだけです。, en: "There isn't. It's only the Father's Day present.", next: clerk_size }
+      - text: うーん……たぶん、大丈夫だと思います。
+        en: "Hmm... I think it's probably fine."
+        next: slip_safety
+        etiquette:
+          ja: 荷物の安全について聞かれた時、「たぶん」と答えると、局員さんは、ふつう中身を確かめなければなりません。自分で入れたものなら、はっきり答えると、お互いに時間がかかりません。
+          en: When staff ask a safety question about a parcel, a vague "probably" usually means they have to check. If you packed it yourself, a clear answer saves time for everyone.
+
+  slip_safety:
+    type: line
+    speaker: 局員
+    text: 申し訳ございません。はっきりしない場合は、中身を確かめてからでないと、お受けできないんです。
+    source: authored
+    hints:
+      ja: 「たぶん」では、だめです。中身を見てから、受け付けます。
+      note: 「〜てからでないと、〜ない」＝先に〜しなければ、できない。「受ける」＝ここでは、荷物を受け付ける。
+      en: I'm very sorry. If you're not sure, we can't accept it until we've checked the contents.
+    teach: { grammar: [g-te-kara-de-nai-to] }
+    next: c_safety_again
+
+  c_safety_again:
+    type: choice
+    text: 箱は、もうテープで閉じてある。
+    source: authored
+    hints:
+      ja: 中身は、自分で入れました。はっきり答えましょう。
+      note: 「閉じてある」＝だれかが閉じて、今もそのまま。
+      en: The box is already taped shut.
+    options:
+      - { text: すみません、自分で入れたので、確かです。入っていません。, en: "Sorry, I packed it myself, so I'm sure. There isn't.", next: clerk_size }
+      - { text: すみません、はっきり言います。危険なものは、入っていません。, en: "Sorry, let me say it clearly. There's nothing dangerous in it.", next: clerk_size }
+
+  clerk_size:
+    type: line
+    speaker: 局員
+    text: ありがとうございます。……百サイズですね。ご実家までの送料は、千九百円でございます。
+    source: authored
+    hints:
+      ja: 箱の大きさを測りました。送るお金は、千九百円です。
+      note: 「サイズ」＝大きさ。「ご実家までの送料」＝ご実家まで送る料金。
+      en: Thank you. ...That's a hundred-size box. The postage to your family home is one thousand nine hundred yen.
+    teach: { grammar: [g-particle-no] }
+    next: slot_q
+
+  # Target: 土曜日の午前中. Any other day or slot (午後, 日曜日, 指定なし…) → b_other (she remembers 母's LINE), then rejoins.
+  slot_q:
+    type: input
+    speaker: 局員
+    text: お届けの日と時間帯に、ご希望はございますか。
+    source: authored
+    hints:
+      ja: 母のLINEを思い出してください。何曜日の、いつに届くといいですか。
+      note: 「時間帯」＝「午前中」「十二時から十四時」のような、時間の幅。「ご希望」＝こうしてほしいこと（ていねいな言い方）。
+      en: Do you have a preferred delivery day and time slot?
+    accept:
+      - prefix: ['', はい、, じゃあ、]
+        core: [土曜日の午前中, 土曜日の午前中です, 土曜日の午前中でお願いします, 土曜日の午前中にお願いします, 土曜日の午前中がいいです, 土曜日の午前中にしてください, 土曜日の午前中に届けてください, 土曜日の午前中にお願いできますか, 土曜日の午前中でお願いできますか, 土曜の午前中, 土曜の午前中でお願いします, 土曜の午前中にお願いします, 土曜日の午前, 土曜日の午前でお願いします, 土曜日の朝でお願いします, 土曜日の朝, 土曜日の午前中で, 土曜の午前中で, 午前中, 午前中でお願いします, 午前中にお願いします, 午前中がいいです, 午前中です, 十九日の午前中, 十九日の午前中でお願いします, 十九日の午前中にお願いします, 十九日土曜日の午前中でお願いします, 土曜日の午前中でお願いいたします, 土曜日の午前中にお願いいたします, 土曜日の午前中でいいです, 土曜日の午前中にします, 午前中でお願いいたします, 午前中にします, 土曜日の午前中でお願いします、ありがとうございます]
+      - prefix: ['', はい、]
+        core: [土曜日で、午前中でお願いします, 土曜日、午前中でお願いします, 土曜日の午前中に届くようにお願いします, 土曜日の午前中にしたいです, 土曜日の午前中にしたいんですが, 土曜日の午前中を希望します, 土曜日の午前中希望です, 土曜日の午前中でお願いしたいです, 土曜日の午前中でお願いしたいんですが]
+    branches:
+      - accept:
+          - prefix: ['', 土曜日の, 土曜の, 日曜日の, 日曜の, 金曜日の]
+            core: [午後, 午後でお願いします, 午後にお願いします, 夕方, 夕方でお願いします, 夜, 夜でお願いします, 十二時から十四時, 十二時から十四時でお願いします, 十四時から十六時でお願いします, 十六時から十八時でお願いします, 十八時から二十時でお願いします, 十九時から二十一時でお願いします]
+          - prefix: ['', 日曜日の, 日曜の]
+            core: [午前中, 午前中でお願いします, 午前中にお願いします]
+          - 日曜日
+          - 日曜日でお願いします
+          - 日曜日にお願いします
+          - 父の日に届けてください
+          - 父の日にお願いします
+          - 土曜日
+          - 土曜日でお願いします
+          - 土曜日にお願いします
+          - 特にありません
+          - 指定なしでお願いします
+          - いちばん早い日でお願いします
+          - できるだけ早くお願いします
+        next: b_other
+    next: clerk_cutoff
+
+  b_other:
+    type: line
+    text: ……いや、待って。母のLINEには、土曜日は午後から出かけるから、午前中がいい、と書いてあった。「すみません、やっぱり土曜日の午前中でお願いします。」
+    source: authored
+    hints:
+      ja: 母は、土曜日の午後は家にいません。だから、土曜日の午前中にします。
+      note: 「やっぱり」＝考え直して、前のほうに。
+      en: "...No, wait. Mum's LINE said they're going out on Saturday afternoon, so the morning would be best. \"Sorry, Saturday morning after all, please.\""
+    next: clerk_cutoff
+
+  clerk_cutoff:
+    type: line
+    speaker: 局員
+    text: かしこまりました。土曜日の午前中ですね。本日中のお受付ですので、土曜日の午前中にお届けできます。明日のお受付ですと、日曜日のお届けになるところでした。
+    source: authored
+    hints:
+      ja: 今日、荷物を出したので、土曜日の午前中に届きます。明日出したら、日曜日になりました。
+      note: 「午前中」＝朝から十二時までの間。「本日中」＝今日が終わる前（「今日中」のていねいな言い方）。「〜ところでした」＝もう少しで、そうなった。
+      en: Certainly. Saturday morning. As we're accepting it today, it can be delivered on Saturday morning. If it had come in tomorrow, it would have been a Sunday delivery.
+    teach: { words: [受付], grammar: [g-chuu-juu] }
+    next: n_today
+
+  n_today:
+    type: line
+    text: 危なかった。月曜日に買って、なかなか来られなかったけれど、今日中に出せて、よかった。
+    source: authored
+    hints:
+      ja: 今日、郵便局に来たので、土曜日に間に合いました。
+      note: 「今日中に」＝今日が終わる前に。「中」は「じゅう」と読みます。「危なかった」＝もう少しで、だめになるところだった。
+      en: That was close. I bought it on Monday and kept not getting here, but I'm glad I got it off today.
+    teach: { grammar: [g-chuu-juu] }
+    next: pay
+
+  pay:
+    type: line
+    speaker: 局員
+    text: 箱の代金と合わせて、二千二百七十円でございます。……こちらが控えです。お問い合わせ番号で、お荷物が今どこにあるか、お調べいただけます。
+    source: authored
+    hints:
+      ja: 箱と送料で、二千二百七十円です。この紙の番号で、荷物の場所がわかります。
+      note: 「代金」＝ものを買う時のお金。「控え」＝あとのために残しておく紙。「問い合わせ」＝わからないことを聞くこと。
+      en: With the box, that's two thousand two hundred and seventy yen. ...Here's your copy of the slip. With the tracking number you can check where your parcel is.
+    teach: { words: [代金, 控え, 問い合わせ] }
+    next: close
+
+  close:
+    type: line
+    text: 外に出て、母にLINEを送った。「土曜日の午前中に届くよ。お父さんには、まだ内緒ね。」すぐに、母から「了解！」と、親指のスタンプが来た。
+    source: authored
+    hints:
+      ja: 母に、荷物が土曜日の午前中に届くと知らせました。
+      note: 「了解」＝わかりました。「スタンプ」＝LINEで送る、絵のメッセージ。
+      en: "Outside, I send Mum a LINE: \"It arrives on Saturday morning. Still a secret from Dad, OK?\" Straight away Mum replies \"Got it!\" with a thumbs-up sticker."
+    next: done
+
+  done:
+    type: end

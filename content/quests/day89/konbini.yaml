@@ -1,0 +1,347 @@
+# Day 89, 夕方 at the town konbini (Friday 26 February 2027; all profiles; T). Story ruling 6: the 納品 to 大川商事 went
+#   fine today (mention only). On the way home she pays her electricity bill with a 払込票 (deadline Sun 28 Feb: 今月中に)
+#   and buys a card for おじいちゃん's 米寿 (母 mentioned the party on Wednesday, day 87; the details come tonight). She asks
+#   the clerk where the cards are (typed), picks one (opening a wrapped card to look inside is the slip; there is a
+#   sample), hands over card and bill at the till (typed), and tells the clerk it's for her grandfather's 米寿.
+# Canon before today: day 1/4/13/50/66 (the regular clerk; 店員, polite 接客敬語); day 13 (a 払込票 at the konbini: cash
+#   only, the clerk stamps it and returns the 受領証; keep it); day 71 (納品 Fri 26 Feb); day 87 (母: おじいちゃん's 米寿
+#   party is being planned, details Friday). Week-13 news for today: a local university's graduation (students in 袴).
+# Flow: open (納品 went fine) → tired (一日中) → bill (document) → think (今月中に) → card_think → ask_q (typed: お祝いの
+#   カードはありますか) → clerk_card → cards → pick (choice; sets `beiju_card`; etiquette: opening the wrapping → pick_again
+#   with the two cards) → till (休止中) → pay_q (typed: これと、この支払いもお願いします) → clerk_pay (現金のみ) → pay
+#   (choice, both fine) → clerk_receipt → clerk_ask → tell (choice, both fine) → clerk_beiju → close (袴, 卒業式) → done.
+# Grammar:
+#   g-chuu-juu (new; vault "N中（ちゅう・じゅう） (aikana, koko)"): tired (一日中 じゅう), think (今月中に ちゅう), till
+#     (休止中 ちゅう).
+# Registers: 店員 接客敬語 (ございます, お使いいただけます, 〜になります); the player polite; 祖父 (humble) to the clerk.
+# Etiquette point: cards and other wrapped goods are not opened before buying; shops often put out a sample (見本) to
+#   look at instead (hedged).
+# Reads: none. Flags set: `beiju_card` = tsuru (gold cranes, 「祝 米寿」) | flowers (spring flowers); later quests: unset →
+#   don't name the card.
+# New canon: her electricity is paid with a monthly 払込票 (ひかり電力; January's bill 八千六百四十円, deadline 二月二十八日;
+#   paid today in cash). The konbini's card rack is beside the magazine shelf; one till was out of service (休止中). On the
+#   way out, students in 袴 were walking from the station: a local university's graduation today.
+# validate warnings kept: 払込票 (authored gloss pin, as in day13-konbini-bills), 八千六百四十円 and 二月二十八日 (merged by
+#   readings:, read correctly), 交通系 and IC (as in day13-konbini-bills), 今月中 and 休止中 (authored gloss pins: no JMdict
+#   entries), 一月分 and 八十八歳 (merged by readings:), 払える (potential of 払う in the hints).
+id: day89-konbini
+title: 夕方・コンビニで支払いとカード
+review: ai-checked
+start: open
+readings:
+  二月二十六日: にがつにじゅうろくにち
+  金曜日: きんようび
+  大川商事: おおかわしょうじ
+  小林: こばやし
+  納品: のうひん
+  無事: ぶじ
+  一日中: いちにちじゅう
+  今月中: こんげつちゅう
+  休止中: きゅうしちゅう
+  払込票: はらいこみひょう
+  ひかり電力: ひかりでんりょく
+  電気料金: でんきりょうきん
+  電気代: でんきだい
+  一月分: いちがつぶん
+  請求額: せいきゅうがく
+  八千六百四十円: はっせんろっぴゃくよんじゅうえん
+  二月二十八日: にがつにじゅうはちにち
+  米寿: べいじゅ
+  八十八歳: はちじゅうはっさい
+  祖父: そふ
+  鶴: つる
+  見本: みほん
+  受領証: じゅりょうしょう
+  交通系: こうつうけい
+  IC: あいしー
+  袴: はかま
+  卒業式: そつぎょうしき
+  札: ふだ
+  棚: たな
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  今月中: { gloss: "within this month; by the end of this month" }   # JMdict has no entry
+  休止中: { gloss: "out of service; suspended (for now)" }   # JMdict has no entry
+  払込票: { gloss: "payment slip (a bill with a barcode, paid at a konbini or bank)" }   # as day13-konbini-bills
+  無事: { id: 1530030, sense: 2 }      # 無事に終わった: "safely, without incident"
+  寄る: { id: 1219680, sense: 3 }      # コンビニに寄った: "to stop by, to drop by"
+  期限: { id: 1220560, sense: 2 }      # お支払い期限: "time limit, deadline"
+  札: { id: 1298970, sense: 3 }        # 休止中の札: "sign, card, plate"
+  袴: 1267440                          # hakama (not the Korean pants entry)
+  鶴: 1434130
+  保管: 1513320
+  過ぎる: { id: 1195970, sense: 3 }   # 期限を過ぎる: "to have expired, to be over"
+  受領証: 1697810
+nodes:
+  open:
+    type: line
+    text: 二月二十六日、金曜日。大川商事への納品は、無事に終わった。小林さんから「ありがとうございました」とメールが来て、部長もほっとした顔をしていた。
+    source: authored
+    hints:
+      ja: 今日、作ったシステムをお客さんに渡しました。問題はありませんでした。お客さんからお礼のメールが来ました。
+      note: 「無事に」＝問題や事故がなく。「ほっとする」＝心配がなくなって、安心する。
+      en: Friday, the twenty-sixth of February. The delivery to Okawa Shoji went off without a hitch. Kobayashi-san emailed to say thank you, and the department head looked relieved too.
+    teach: { words: [無事] }
+    next: tired
+
+  tired:
+    type: line
+    text: 今日は一日中、パソコンの前に座りっぱなしだった。帰りに、いつものコンビニに寄った。
+    source: authored
+    hints:
+      ja: 今日は朝から夜まで、ずっとパソコンの前に座っていました。帰る時に、コンビニに入りました。
+      note: 「一日中」＝朝から夜まで、ずっと。「〜っぱなし」＝ずっと〜したまま。「寄る」＝行く途中で、ちょっと入る。
+      en: I sat in front of the computer all day long today. On the way home I dropped in at the usual konbini.
+    teach: { words: [一日中, 寄る], grammar: [g-chuu-juu] }
+    next: bill
+
+  bill:
+    type: line
+    style: document
+    text: |-
+      ひかり電力　電気料金のお知らせ（払込票）
+      一月分のご請求額　八千六百四十円
+      お支払い期限　二月二十八日
+      期限を過ぎると、コンビニではお支払いいただけません。
+    source: authored
+    hints:
+      ja: 電気代を払う紙です。一月に使った電気の代金で、二月二十八日までに払います。その日を過ぎると、コンビニでは払えません。
+      note: 「払込票」＝コンビニや銀行でお金を払うための紙。「請求額」＝払ってくださいと言われている金額。「期限」＝いつまで、という終わりの日。「過ぎる」＝その時より後になる。
+      en: "Hikari Electric — your electricity bill (payment slip) / Amount due for January: 8,640 yen / Payment deadline: 28 February / After the deadline, it can no longer be paid at a konbini."
+    teach: { words: [払込票, 請求額, 期限, 過ぎる] }
+    next: think
+
+  think:
+    type: line
+    text: 期限は、あさっての日曜日だ。今月中に払わないと。冬は、やっぱり電気代が高い。
+    source: authored
+    hints:
+      ja: 日曜日までに、電気代を払わなければなりません。二月が終わる前に払います。冬は電気代が高いです。
+      note: 「今月中に」＝今月が終わる前に。「〜ないと」＝〜なければならない（話し言葉）。「電気代」＝電気を使ったお金。
+      en: The deadline's the day after tomorrow, Sunday. I need to pay it before the month is out. Electricity really is expensive in winter.
+    teach: { words: [今月中, 電気代], grammar: [g-chuu-juu] }
+    next: card_think
+
+  card_think:
+    type: line
+    text: それから、カードも買いたい。水曜日に母が言っていた、おじいちゃんの米寿のお祝い。米寿は、八十八歳のお祝いだ。
+    source: authored
+    hints:
+      ja: おじいちゃんが八十八歳になります。そのお祝いのカードを買いたいです。
+      note: 「米寿」＝八十八歳のお祝い。「お祝い」＝いいことがあった時に、よろこんで、おめでとうと伝えること。
+      en: I also want to buy a card. Grandpa's beiju celebration that Mum mentioned on Wednesday. Beiju is the celebration of turning eighty-eight.
+    teach: { words: [米寿, お祝い] }
+    next: ask_q
+
+  # The target: お祝いのカードはありますか (or …はどこですか, …を探しているんですが). A plain カードはありますか／
+  # メッセージカード／誕生日カード is natural too and goes the same way. A bare すみません (a filler) or カード alone is
+  # in no list.
+  ask_q:
+    type: input
+    text: カードが、なかなか見つからない。店員さんに聞いてみよう。
+    source: authored
+    hints:
+      ja: お祝いのカードがどこにあるか、店員さんに聞きましょう。「お祝いのカードはありますか」と言います。
+      note: 「〜はありますか」「〜はどこですか」＝お店で物を探す時の聞き方。「〜を探しているんですが」も使えます。
+      en: I can't find the cards anywhere. I'll ask a member of staff.
+    accept:
+      - prefix: ['', お祝いの, メッセージ, お祝い用の, 誕生日の, バースデー]
+        core: [カードはありますか, カードはどこですか, カードはどこにありますか, カードを探しているんですが, カードは置いていますか, カードって置いていますか, カードってありますか]
+    next: clerk_card
+
+  clerk_card:
+    type: line
+    speaker: 店員
+    text: カードでしたら、雑誌の棚の横にございます。……あ、こちらです。
+    source: authored
+    hints:
+      ja: カードは、雑誌がある棚のとなりにあるそうです。店員さんが案内してくれました。
+      note: 「〜でしたら」＝〜なら（ていねいな言い方）。「棚」＝物を置くための板。「ございます」＝「あります」のていねいな言い方。
+      en: Cards are next to the magazine shelf. ...Ah, here they are.
+    teach: { words: [雑誌, 棚] }
+    next: cards
+
+  cards:
+    type: line
+    text: お祝いのカードは二種類。金色の鶴が描いてある「祝　米寿」のカードと、春の花のカード。どちらも、ビニールの袋に入っている。
+    source: authored
+    hints:
+      ja: カードは二つあります。金色の鳥の絵のカードと、花のカードです。どちらも袋に入っています。
+      note: 「種類」＝同じ仲間の中の、ちがうもの。「鶴」＝長生きのしるしとされる、白い大きな鳥。「描いてある」＝だれかが描いて、その絵がある。
+      en: There are two kinds of celebration card. One with golden cranes and "Congratulations on your beiju", and one with spring flowers. Both are in plastic sleeves.
+    teach: { words: [種類, 鶴] }
+    next: pick
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  pick:
+    type: choice
+    text: どっちにしよう？
+    source: authored
+    hints:
+      ja: どちらのカードにするか決めましょう。
+      note: 「〜にする」＝〜を選ぶ、と決める。「中身」＝中に入っているもの。
+      en: Which one shall I get?
+    options:
+      - text: 金色の鶴の、米寿のカードにする。
+        en: I'll take the beiju card with the golden cranes.
+        next: till
+        effects: { flags: { beiju_card: tsuru } }
+      - text: 春の花のカードにする。
+        en: I'll take the spring-flower card.
+        next: till
+        effects: { flags: { beiju_card: flowers } }
+      - text: 中身を見たいから、袋を開けてみる。
+        en: I want to see inside, so I'll open the sleeve.
+        next: pick_again
+        etiquette:
+          ja: 袋に入っている売り物は、買う前に開けないのがふつうです。中を見たい時は、見本がないか探すか、店員さんに聞いてみましょう。
+          en: Goods in wrapping are normally not opened before you buy them. If you want to see inside, look for a sample or ask the staff.
+
+  # After the slip: only the two cards.
+  pick_again:
+    type: choice
+    speaker: 店員
+    text: あ、お客様、すみません。中は、こちらの見本でご覧いただけます。
+    source: authored
+    hints:
+      ja: 店員さんが、見るためのカードを見せてくれました。見本を見て、どちらにするか決めましょう。
+      note: 「見本」＝見るために置いてある、売り物と同じもの。「ご覧いただけます」＝見ることができます（ていねいな言い方）。
+      en: Oh, excuse me, madam. You can see the inside with this sample here.
+    variants:
+      - when: { player: male }
+        hints:
+          ja: 店員さんが、見るためのカードを見せてくれました。見本を見て、どちらにするか決めましょう。
+          note: 「見本」＝見るために置いてある、売り物と同じもの。「ご覧いただけます」＝見ることができます（ていねいな言い方）。
+          en: Oh, excuse me, sir. You can see the inside with this sample here.
+    teach: { words: [見本] }
+    options:
+      - text: すみません。じゃあ、金色の鶴の、米寿のカードにします。
+        en: Sorry. Then I'll take the beiju card with the golden cranes.
+        next: till
+        effects: { flags: { beiju_card: tsuru } }
+      - text: すみません。じゃあ、春の花のカードにします。
+        en: Sorry. Then I'll take the spring-flower card.
+        next: till
+        effects: { flags: { beiju_card: flowers } }
+
+  till:
+    type: line
+    text: レジは二つあるけれど、一つには「休止中」の札が出ている。カードと払込票を持って、もう一つのレジに並んだ。
+    source: authored
+    hints:
+      ja: レジの一つは、今、使っていません。カードと電気代の紙を持って、もう一つのレジに行きました。
+      note: 「休止中」＝今は休んでいて、使えない。「札」＝字を書いて、見せるための板や紙。「並ぶ」＝順番を待って、列に入る。
+      en: There are two tills, but one has an "out of service" sign up. I queue at the other one with the card and the payment slip.
+    teach: { words: [休止中, 札], grammar: [g-chuu-juu] }
+    next: pay_q
+
+  # Handing over the card and the slip together: これと、この支払いもお願いします (and variants). A bare お願いします
+  # while handing them over is natural and in (as in day13-konbini-bills); a bare はい is rejected.
+  pay_q:
+    type: input
+    speaker: 店員
+    text: いらっしゃいませ。
+    source: authored
+    hints:
+      ja: カードを買って、電気代も払います。「これと、この支払いもお願いします」と言いましょう。
+      note: 「支払い」＝お金を払うこと。「〜もお願いします」＝ほかのことも、いっしょにしてください。
+      en: Hello, welcome.
+    accept:
+      - お願いします
+      - prefix: ['', これと、, これと, カードと, これを。それと、]
+        core: [この支払いもお願いします, 支払いもお願いします, この払込票もお願いします, 払込票もお願いします, 電気代の支払いもお願いします]
+      - prefix: ['', これと、]
+        core: [これもお願いします, これとこれをお願いします, これとこれお願いします, これをお願いします, これお願いします, お会計と支払いをお願いします]
+    next: clerk_pay
+
+  clerk_pay:
+    type: line
+    speaker: 店員
+    text: お支払いの方は、現金のみになります。商品の方は、交通系ICもお使いいただけますが。
+    source: authored
+    hints:
+      ja: 電気代は、お金で払わなければなりません。カードは、交通系ICでも払えます。
+      note: 「〜のみ」＝〜だけ。「現金」＝お札や小銭のお金。「商品」＝お店で売っている物。「お使いいただけます」＝使うことができます（ていねい）。
+      en: The bill payment is cash only. For the item, you can also use a transit IC card.
+    teach: { words: [現金, 商品] }
+    next: pay
+
+  pay:
+    type: choice
+    text: どう払おう？
+    source: authored
+    hints:
+      ja: お金の払い方を決めましょう。どちらでも大丈夫です。
+      note: 「全部」＝みんな。「〜で払う」＝〜を使って払う。
+      en: How shall I pay?
+    options:
+      - text: 全部、現金でお願いします。
+        en: All in cash, please.
+        next: clerk_receipt
+      - text: 支払いは現金で、カードはICでお願いします。
+        en: Cash for the bill, and the IC card for the card, please.
+        next: clerk_receipt
+
+  clerk_receipt:
+    type: line
+    speaker: 店員
+    text: かしこまりました。……こちら、受領証です。大切に保管してください。
+    source: authored
+    hints:
+      ja: 払いました。店員さんが、払ったことがわかる紙をくれました。なくさないで、取っておきましょう。
+      note: 「受領証」＝お金を受け取りました、という紙。「保管する」＝なくさないように、しまっておく。
+      en: Certainly. ...Here's your receipt slip. Please keep it safe.
+    teach: { words: [受領証, 保管] }
+    next: clerk_ask
+
+  clerk_ask:
+    type: line
+    speaker: 店員
+    text: こちらのカード、お祝いですか？ すてきですね。
+    source: authored
+    hints:
+      ja: 店員さんは、カードを見て、お祝いのためのカードか聞いています。
+      note: 「すてき」＝とてもいい、きれい。「お祝い」＝おめでとうと伝えること。
+      en: Is this card for a celebration? It's lovely.
+    next: tell
+
+  tell:
+    type: choice
+    text: 店員さんに答えよう。
+    source: authored
+    hints:
+      ja: だれのお祝いか、店員さんに言いましょう。家族のことを外の人に話す時は「祖父」と言います。どちらでも大丈夫です。
+      note: 「祖父」＝自分のおじいさん（ほかの人に話す時の言い方）。「米寿」＝八十八歳のお祝い。
+      en: I'll answer the clerk.
+    options:
+      - text: はい。祖父が、今月で八十八歳になったんです。
+        en: Yes. My grandfather turned eighty-eight this month.
+        next: clerk_beiju
+      - text: はい、祖父の米寿のお祝いなんです。
+        en: Yes, it's for my grandfather's beiju.
+        next: clerk_beiju
+
+  clerk_beiju:
+    type: line
+    speaker: 店員
+    text: 米寿ですか！ おめでとうございます。おじい様、お元気なんですね。ありがとうございました。
+    source: authored
+    hints:
+      ja: 店員さんは、おめでとうと言ってくれました。おじいさんが元気なことを、よろこんでいます。
+      note: 「おじい様」＝ほかの人のおじいさんを、ていねいに言う言い方。「お元気」＝元気（ていねい）。
+      en: Your beiju! Congratulations. Your grandfather must be keeping well. Thank you very much.
+    next: close
+
+  close:
+    type: line
+    text: 外に出ると、駅の方から、袴を着た学生たちが、花束を持って歩いてきた。今日は、大学の卒業式だったらしい。……おじいちゃんへのカード、何て書こうかな。
+    source: authored
+    hints:
+      ja: コンビニを出ると、着物のような服の学生たちがいました。今日は大学の卒業式でした。カードに何を書くか考えています。
+      note: 「袴」＝着物の上にはく、長いスカートのような服。卒業式で着る学生が多い。「花束」＝花をたくさんまとめたもの。「〜らしい」＝見たことや聞いたことから、そう思う。
+      en: As I step outside, students in hakama are walking from the station, holding bouquets. It must have been the university graduation today. ...What shall I write in Grandpa's card?
+    teach: { words: [袴, 卒業式, 花束] }
+    next: done
+
+  done:
+    type: end

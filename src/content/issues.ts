@@ -1,6 +1,7 @@
 // Build-time validation of quests and days.
 import type { CompiledNews, CompiledNode, CompiledQuest, Issue, RichText, Token } from './compiled'
 import type { CompileCtx, NodeIssue } from './compiler'
+import { entryById, SUSPECT_ENTRIES } from '../lang/dict'
 import type { DaySource, NodeSource, QuestSource } from './schema'
 
 /** Parses Tatoeba's `id\tlang\ttext` export into id → text. */
@@ -94,15 +95,32 @@ export function allTexts(n: CompiledNode): RichText[] {
   return [...playerTexts(n), n.hints.ja, n.hints.note, ...etiquette]
 }
 
+/** An hour and minute merged into one token by `readings:` (八時十分): read by the pin, never a dictionary word. */
+const CLOCK_TIME = /^[〇一二三四五六七八九十]+時[〇一二三四五六七八九十]+分$/
+
 function tokenIssue(t: Token): NodeIssue | undefined {
   if (KANJI.test(t.surface) && KANJI.test(t.reading)) return { level: 'error', message: `no reading for "${t.surface}"` }
-  if (t.content && t.dictId === undefined && t.posDetail !== '固有名詞' && t.pos !== '接頭詞' && !SYMBOLS_ONLY.test(t.surface)) {
+  if (t.content && t.dictId === undefined && t.posDetail !== '固有名詞' && t.pos !== '接頭詞' && !SYMBOLS_ONLY.test(t.surface) && !CLOCK_TIME.test(t.surface)) {
     return { level: 'warning', message: `"${t.base}" not in dictionary` }
   }
   return undefined
 }
 
-function checkNode(nodeId: string, src: NodeSource, n: CompiledNode, ctx: CompileCtx): NodeIssue[] {
+/** A warning when a kana-only token links to an entry from `SUSPECT_ENTRIES` (a wrong homophone pick). */
+function suspectIssue(t: Token, ctx: CompileCtx, senses: QuestSource['senses']): NodeIssue | undefined {
+  if (t.dictId === undefined || KANJI.test(t.surface) || !Object.hasOwn(SUSPECT_ENTRIES, t.dictId)) return undefined
+  // An explicit `senses:` pin for this entry is the author's choice.
+  for (const k of [t.surface, t.base]) {
+    const pin = Object.hasOwn(senses, k) ? senses[k] : undefined
+    if (pin !== undefined && typeof pin !== 'string' && 'id' in pin && String(pin.id) === t.dictId) return undefined
+  }
+  const s = SUSPECT_ENTRIES[t.dictId]!
+  if (s.sense !== undefined && (t.sense ?? 0) + 1 !== s.sense) return undefined
+  const e = entryById(ctx.dict, t.dictId)
+  return { level: 'warning', message: `popup-suspect: "${t.surface}" links to ${e?.kanji[0] ?? e?.kana[0] ?? t.dictId} (${s.reason}); pin the entry under senses:` }
+}
+
+function checkNode(nodeId: string, src: NodeSource, n: CompiledNode, ctx: CompileCtx, senses: QuestSource['senses']): NodeIssue[] {
   if (src.type === 'branch' || src.type === 'end' || n.type === 'branch' || n.type === 'end') return []
   const issues: NodeIssue[] = []
   const add = (level: Issue['level'], message: string): void => {
@@ -138,6 +156,8 @@ function checkNode(nodeId: string, src: NodeSource, n: CompiledNode, ctx: Compil
   for (const t of allTexts(n).flatMap((r) => r.tokens)) {
     const i = tokenIssue(t)
     if (i) add(i.level, i.message)
+    const sus = suspectIssue(t, ctx, senses)
+    if (sus) add(sus.level, sus.message)
   }
   return issues
 }
@@ -147,7 +167,7 @@ export function checkQuest(src: QuestSource, compiled: CompiledQuest, ctx: Compi
   const issues = checkGraph(src)
   for (const [nodeId, n] of Object.entries(src.nodes)) {
     const c = compiled.nodes[nodeId]
-    if (c) issues.push(...checkNode(nodeId, n, c, ctx))
+    if (c) issues.push(...checkNode(nodeId, n, c, ctx, src.senses))
   }
   return issues
 }

@@ -1,0 +1,463 @@
+# Day 195, 朝 (Saturday 12 June 2027): the train to 月見町 for the 紫陽花まつり (story ruling 7; D T). Station away slot
+#   (`location: station, away: train-local`). One trip for every profile: 藤井さん is the companion in the base nodes
+#   (polite to the player; the player plain to her, no first person and no gendered endings, so no male variants);
+#   f-m: ハルト replaces her on every companion node (`variants: when: { player: female, partner: male }`; he speaks
+#   casually; light romance only inside his variants).
+# Canon before today: day 111 (the 土曜・休日 timetable: 九時十二分 各駅停車 月見町行き, direct, 月見町着 十時十五分; fields,
+#   a small river, low hills); day 189 (f-m: 九時 at いつもの改札, ハルト looked up the trains, the guide has a bookmark at
+#   the 紫陽花 photo; umbrella not tracked — he either checks hers at the gates or brings his biggest; others: 藤井さん,
+#   八時四十分 at グリーンハイツ's entrance, trainers not her yellow boots, folding umbrella in her bag, photos promised to
+#   her mother in 仙台); news 195 (月見寺's 紫陽花まつり today and tomorrow, about 千株).
+# New canon (docs/canon.md "Day 195 train"): a light rain (小雨) from the morning. Others: 藤井さん waiting at the entrance
+#   in trainers at 八時四十分; f-m: ハルト at いつもの改札 a little before 九時 with his biggest umbrella. **The town station's
+#   一番線 is 下り, 月見町方面** (the 駅員 to an older woman). The 九時十二分 各駅停車 had seats. Leaving the wet umbrella on the
+#   empty seat beside her was the slip (the older woman wanted to sit there; the seat got wet); she held it furled between
+#   her feet | put it in a plastic bag (not tracked). The older woman (walk-on 女の人, about seventy) and her husband
+#   (ご主人, a camera round his neck and a tripod in a case) come to 月見寺's 紫陽花まつり every year for his photos; she asked
+#   how long to 月見町 (typed: 一時間ぐらい; or 十時十五分 着). 藤井さん: her family's garden in 仙台 has 紫陽花 too, but they
+#   bloom in July; f-m: ハルト saw the bookmark in her guide. A small boy two rows ahead sang aloud; his mother: 電車の中では、
+#   静かにしようね; he asked about a white bird in the 田んぼ (サギ). 十時十五分 月見町駅; the banner: 月見寺へは、駅から歩いて
+#   十分.
+# Flow: open → c_greet → c_hi (choice, both fine) → gate → visitor_ask (何番線) → ekiin_ans (までは) → announce → board
+#   → umbrella (choice; etiquette: the wet umbrella on the seat → umb_slip → umb_again) → umb_ok → woman_hi → woman_q
+#   (typed: 一時間ぐらい; branch: 十時十五分) → woman_ok | woman_time → comp_talk → c_talk (choice, both fine) → child →
+#   mother (では) → boy_ask (なに) → mother2 (なん) → arrive → banner (へは) → close → done.
+# Grammar (bring-back targets, all on nodes with no variant, so every profile sees them):
+#   g-nan-nani: visitor_ask (何番線), woman_q (何分), boy_ask (なに？), mother2 (何だろう).
+#   g-joshi-wa: ekiin_ans (月見町までは), woman_q (月見町までは), mother (電車の中では), banner (月見寺へは).
+# Speech: 藤井さん polite; ハルト casual male (俺, 〜な, じゃん); the 駅員 polite (参ります); the older woman casual-polite
+#   (〜のよ, 〜かしら); the boy's mother soft to her child.
+# Etiquette point (hedged): a wet umbrella left on a train seat leaves the seat wet for the next person; many people hold
+#   it furled at their feet or bag it.
+# validate warnings kept: 六月十二日 (merged date, read right; not taught), 月見寺 (name), 座れる (potential; furigana
+#   right), ハルト (name).
+# Reads: none. Flags set: none (f-m may add relationship partner +1 inside ハルト's variants).
+id: day195-train-tsukimi
+title: 朝・月見町へ、紫陽花まつりの電車
+review: ai-checked
+start: open
+readings:
+  月見町: つきみちょう
+  月見町駅: つきみちょうえき
+  月見町行き: つきみちょういき
+  月見寺: つきみでら
+  紫陽花: あじさい
+  各駅停車: かくえきていしゃ
+  番線: ばんせん
+  一番線: いちばんせん
+  九時十二分: くじじゅうにふん
+  十時十五分: じゅうじじゅうごふん
+  八時四十分: はちじよんじゅっぷん
+  九時: くじ
+  一時間: いちじかん
+  何分: なんぷん
+  何: なん               # 何番線, 何だろう (the boy's なに？ is written in kana)
+  着: { reading: ちゃく, pos: noun }   # 十時十五分着 (arrival) in the accepts
+  十分: じゅっぷん          # 歩いて十分 (minutes)
+  小雨: こさめ
+  仙台: せんだい
+  七月: しちがつ
+  二人: ふたり
+  主人: しゅじん
+  田んぼ: たんぼ
+  六月十二日: ろくがつじゅうににち
+  十三日: じゅうさんにち
+senses:
+  主人: { id: 1579780, sense: 2 }    # うちの主人: "husband"
+  年配: { id: 1469090, sense: 2 }   # 年配の女の人: "elderly"
+  留める: { id: 1310670, sense: 6 } # バンドで留める: "to fasten"
+  直通: 1431440
+  しずく: 1437210
+  まつり: 1604130
+nodes:
+  open:
+    type: line
+    text: 六月十二日、土曜日。朝から小雨が降っている。八時四十分、グリーンハイツの入り口に下りると、藤井さんがもう待っていた。足元は、ちゃんとスニーカーだ。
+    source: authored
+    hints:
+      ja: 土曜日の朝です。雨が少し降っています。アパートの入り口で、藤井さんが待っていました。藤井さんは、歩きやすい靴をはいています。
+      note: 「小雨」＝弱い雨、少しの雨。「足元」＝足のあたり。ここでは、はいている靴のこと。
+      en: Saturday, 12 June. A light rain has been falling since morning. At 8:40 I go down to the entrance of Green Heights, and Fujii-san is already waiting. On her feet, trainers, as promised.
+    teach: { words: [小雨, 足元] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 六月十二日、土曜日。朝から小雨が降っている。九時少し前、いつもの改札に着くと、ハルトがもう来ていた。手には、大きな傘を持っている。
+        hints:
+          ja: 土曜日の朝です。雨が少し降っています。いつもの駅の改札に行くと、ハルトがもう来ていました。大きな傘を持っています。
+          note: 「小雨」＝弱い雨、少しの雨。「改札」＝駅の、切符やカードを通す入り口。
+          en: Saturday, 12 June. A light rain has been falling since morning. A little before nine I reach our usual ticket gates, and Haruto is already there, a big umbrella in his hand.
+        teach: { words: [小雨, 改札] }
+    next: c_greet
+
+  c_greet:
+    type: line
+    speaker: fujii
+    text: おはようございます！ 雨、やみませんでしたね。でも、言われたとおり、スニーカーにしました。石段、滑るといけないので。
+    source: authored
+    hints:
+      ja: 藤井さんは、雨がやまなかったと言っています。お寺の石の階段が滑らないように、スニーカーをはいてきました。
+      note: 「言われたとおり」＝言われたことと同じように。「〜といけないので」＝〜になったら困るから。「石段」＝石でできた階段。
+      en: Good morning! The rain didn't stop, did it. But I wore trainers, like you said. In case the stone steps are slippery.
+    teach: { words: [石段, 滑る] }
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: おはよ。一番でかい傘、持ってきた。……で、そっちは？ 傘、ちゃんとある？
+        hints:
+          ja: ハルトは、いちばん大きい傘を持ってきました。そして、あなたが傘を持ってきたか、聞いています。
+          note: 「でかい」＝「大きい」のくだけた言い方。「ちゃんと」＝忘れないで、しっかり。
+          en: Morning. I brought my biggest umbrella. ...And you? Have you actually got one?
+        teach: { words: [ちゃんと] }
+    next: c_hi
+
+  # Both fine (not tracked). f-m: the second option is a light romance beat (+1).
+  c_hi:
+    type: choice
+    text: 小雨の中、駅のほうへ歩き出した。
+    source: authored
+    hints:
+      ja: 返事をしましょう。どちらを選んでもいいです。
+      note: 「歩き出す」＝歩き始める。
+      en: We set off towards the station in the light rain.
+    options:
+      - text: おはよう。うん、スニーカーなら安心だね。
+        en: Morning. Yes, trainers are the safe bet.
+        next: gate
+      - text: おはよう。小雨だから、紫陽花、きっときれいだよ。
+        en: Morning. With this light rain, the hydrangeas will look lovely.
+        next: gate
+    variants:
+      - when: { player: female, partner: male }
+        text: ハルトが、私のかばんをのぞきこむ。
+        hints:
+          ja: 返事をしましょう。どちらを選んでもいいです。
+          note: 「のぞきこむ」＝顔を近づけて、中を見る。
+          en: Haruto peers at my bag.
+        options:
+          - text: ほら、今日はちゃんと、かばんに入ってるよ。
+            en: Look, today it's really in my bag.
+            next: gate
+          - text: その大きい傘があるから、大丈夫でしょ？
+            en: You've got that big umbrella, so we're fine, right?
+            next: gate
+            effects: { relationships: { partner: 1 } }
+
+  gate:
+    type: line
+    text: 改札を通ると、リュックや傘を持った人が多い。みんな、紫陽花まつりに行くのだろうか。改札の横で、年配の女の人が、駅員さんに声をかけた。
+    source: authored
+    hints:
+      ja: 駅には、出かける人がたくさんいます。年をとった女の人が、駅で働く人に、何か聞いています。
+      note: 「年配」＝年をとっていること。「声をかける」＝話しかける。「〜だろうか」＝〜かな、と考えている。
+      en: Through the gates there are lots of people with rucksacks and umbrellas. Are they all going to the hydrangea festival? Beside the gates, an older woman calls out to a station attendant.
+    teach: { words: [年配] }
+    next: visitor_ask
+
+  visitor_ask:
+    type: line
+    speaker: 女の人
+    text: すみません、月見町へ行く各駅停車は、何番線ですか。
+    source: authored
+    hints:
+      ja: 女の人は、月見町に行く電車が、どのホームから出るか聞いています。
+      note: 「何番線」＝何番のホーム（線路）か。数える言葉（番線）の前なので、「何」は「なん」と読みます。
+      en: Excuse me, which platform is the local train to Tsukimichō?
+    teach: { words: [番線], grammar: [g-nan-nani] }
+    next: ekiin_ans
+
+  ekiin_ans:
+    type: line
+    speaker: ekiin
+    text: 一番線です。九時十二分発の各駅停車が、月見町まで直通で参ります。月見町までは、乗り換えなしで行けますよ。
+    source: authored
+    hints:
+      ja: 一番のホームです。九時十二分に出る電車は、乗り換えないで、月見町まで行きます。
+      note: 「〜発」＝〜に出る。「直通」＝乗り換えないで、まっすぐ行くこと。「参ります」＝「来ます」「行きます」のていねいな言い方。「月見町までは」：「まで」に「は」がついて、月見町までの話をしています。
+      en: Platform one. The 9:12 local runs straight through to Tsukimichō. All the way to Tsukimichō, you won't need to change.
+    teach: { words: [直通, 乗り換え], grammar: [g-joshi-wa] }
+    next: announce
+
+  announce:
+    type: line
+    speaker: 駅のアナウンス
+    text: まもなく、一番線に、各駅停車、月見町行きが参ります。雨のため、ホームが滑りやすくなっております。お足元にご注意ください。
+    source: authored
+    hints:
+      ja: もうすぐ、一番線に月見町行きの電車が来ます。雨でホームが滑りやすいので、気をつけてください。
+      note: 「まもなく」＝もうすぐ。「〜のため」＝〜が理由で。「〜やすい」＝簡単に〜になる。
+      en: The local train for Tsukimichō will shortly arrive at platform one. The platform is slippery because of the rain. Please watch your step.
+    next: board
+
+  board:
+    type: line
+    text: 九時十二分の各駅停車は、思ったより空いていた。二人並んで座ると、たたんだ傘から、しずくがぽたぽた落ちる。私のとなりの席は、まだ空いている。
+    source: authored
+    hints:
+      ja: 電車には、座れる席がありました。ぬれた傘から、水がたくさん落ちています。となりの席は、だれも座っていません。
+      note: 「空く」＝人が少ない。席に人がいない。「しずく」＝水の小さい粒。「ぽたぽた」＝水が続けて落ちる様子。
+      en: The 9:12 local was emptier than I expected. We sit down side by side, and water drips steadily from my furled umbrella. The seat on my other side is still free.
+    teach: { words: [しずく, たたむ] }
+    next: umbrella
+
+  # The slip: the wet umbrella on the empty seat. umb_again offers the other two.
+  umbrella:
+    type: choice
+    text: ぬれた傘を、どこに置こう。
+    source: authored
+    hints:
+      ja: ぬれた傘を、どうするか選びましょう。次にその席に座る人のことも、考えましょう。
+      note: 「ぬれる」＝水がついて、かわいていない。
+      en: Where shall I put my wet umbrella?
+    options:
+      - text: 傘をきちんとたたんでバンドで留め、足の間に立てて持つ。
+        en: Fold it neatly, fasten the strap, and hold it upright between my feet.
+        next: umb_ok
+      - text: かばんに入れていたビニール袋に、傘を入れる。
+        en: Slip it into the plastic bag I had in my bag.
+        next: umb_ok
+      - text: となりの席が空いているから、そこに置いておく。
+        en: The seat next to me is free, so I'll leave it there.
+        next: umb_slip
+        etiquette:
+          ja: ぬれた傘を電車の席に置くと、席がぬれて、次に座る人が困ります。たたんで足元に立てたり、袋に入れたりする人が多いです。
+          en: A wet umbrella on a train seat leaves the seat wet for the next person. Many people hold it furled at their feet or put it in a bag.
+
+  umb_slip:
+    type: line
+    speaker: 女の人
+    text: あの、こちら、座ってもいいかしら。……あら、ぬれちゃってるわね。
+    source: authored
+    hints:
+      ja: さっきの女の人が、となりの席に座りたいと言いました。でも、傘のせいで、席がぬれています。
+      note: 「〜かしら」＝「〜かな」のやわらかい言い方。「〜ちゃってる」＝「〜てしまっている」。
+      en: Excuse me, may I sit here? ...Oh dear, it's gone wet.
+    teach: { words: [ぬれる] }
+    next: umb_again
+
+  umb_again:
+    type: choice
+    text: さっき駅員さんに番線を聞いていた女の人だ。すみません、と謝って、傘をどけ、ハンカチで席をふいた。傘は……。
+    source: authored
+    hints:
+      ja: 女の人にあやまって、ハンカチで席をふきました。傘をどうするか、もう一度選びましょう。
+      note: 「どける」＝じゃまにならない所へ動かす。「ふく」＝布などで、水やよごれを取る。
+      en: It's the woman who asked the attendant about the platform. I apologise, move the umbrella, and wipe the seat with my handkerchief. As for the umbrella...
+    options:
+      - text: きちんとたたんでバンドで留め、足の間に立てて持つ。
+        en: Fold it neatly, fasten the strap, and hold it upright between my feet.
+        next: umb_ok
+      - text: かばんに入れていたビニール袋に入れる。
+        en: Slip it into the plastic bag I had in my bag.
+        next: umb_ok
+
+  umb_ok:
+    type: line
+    text: 傘を足元に落ち着けると、さっきの年配の女の人が、となりに座った。向かいの席には、カメラを首にかけた男の人。女の人のご主人らしい。
+    source: authored
+    hints:
+      ja: 傘を足のところに置きました。駅で番線を聞いていた女の人が、となりに座りました。前の席には、その人の夫がいます。
+      note: 「落ち着ける」＝動かないように、ちょうどいい所に置く。「向かい」＝前、正面。「ご主人」＝ほかの人の夫を、ていねいに言う言葉。「〜らしい」＝〜のようだ。
+      en: Once the umbrella is settled at my feet, the older woman from the gate sits down beside me. Opposite, a man with a camera round his neck — her husband, by the look of it.
+    next: woman_hi
+
+  woman_hi:
+    type: line
+    speaker: 女の人
+    text: お二人も、紫陽花まつり？ うちは主人が写真が好きでね、毎年来てるのよ。三脚まで持ってきちゃって。
+    source: authored
+    hints:
+      ja: 女の人は、夫が写真をとるのが好きで、毎年このお祭りに来ていると言っています。カメラを立てる道具まで、持ってきました。
+      note: 「主人」＝自分の夫。「三脚」＝カメラを立てる、足が三本の道具。「〜ちゃって」＝「〜てしまって」。
+      en: Are you two off to the hydrangea festival too? My husband loves taking photos, so we come every year. He's even brought his tripod.
+    teach: { words: [主人, 三脚] }
+    next: woman_q
+
+  # Typed: how long to 月見町. The drilled answer is the time it takes (about an hour: 九時十二分 → 十時十五分). The arrival
+  # time (十時十五分) is a fair answer to the same question, so it branches to woman_time and rejoins. Wrong lengths
+  # (三十分, 二時間) are in no list.
+  woman_q:
+    type: input
+    speaker: 女の人
+    text: 毎年来てるのに、いつも忘れちゃうのよね。月見町までは、何分ぐらいかかるのかしら。
+    source: authored
+    hints:
+      ja: 女の人は、月見町までの時間を聞いています。九時十二分に出て、十時十五分に着きます。「一時間ぐらいです」と答えましょう。
+      note: 「何分ぐらい」：「分」は数える言葉なので、「何」は「なん」と読みます。かかる時間は「〜ぐらいです」「〜ぐらいかかります」と答えます。
+      en: We come every year, and I always forget. How many minutes is it to Tsukimichō?
+    teach: { grammar: [g-nan-nani, g-joshi-wa] }
+    accept:
+      - prefix: ['', 確か、, たぶん、]
+        core: [一時間ぐらいです, 一時間くらいです, 一時間ほどです, 一時間ちょっとです, 一時間ぐらいかかります, 一時間くらいかかります, 一時間ほどかかります, 一時間ちょっとかかります, 一時間かかります, 一時間です, 一時間ぐらい, 一時間くらい, 一時間ほど, 一時間ちょっと, 一時間ぐらいだと思います, 一時間ちょっとだと思います, 一時間ぐらいだったと思います, 一時間ぐらいかな, 一時間くらいかな, 六十分ぐらいです, 六十分くらいです, 六十分ほどです, 一時間三分です, 一時間三分ぐらいです, 六十三分です]
+    next: woman_ok
+    branches:
+      - accept:
+          - prefix: ['', 確か、, たぶん、]
+            core: [十時十五分に着きます, 十時十五分着です, 十時十五分です, 十時十五分ごろです, 十時十五分ごろ着きます, 十時十五分に着くそうです, 十時十五分に着く予定です, 十時十五分着, 十時十五分]
+        next: woman_time
+
+  woman_ok:
+    type: line
+    speaker: 女の人
+    text: 一時間ね。そうそう、そうだった。じゃあ、ゆっくりできるわね。ありがとう。
+    source: authored
+    hints:
+      ja: 女の人は、一時間だと思い出しました。お礼を言っています。
+      note: 「そうそう」＝思い出した時の言葉。「ゆっくりできる」＝急がなくていい、のんびりできる。
+      en: An hour, right. Yes, that's it. Then we can take it easy. Thank you.
+    next: comp_talk
+
+  woman_time:
+    type: line
+    speaker: 女の人
+    text: 十時十五分ね。じゃあ、一時間ぐらいね。そうそう、そうだった。ゆっくりできるわね。ありがとう。
+    source: authored
+    hints:
+      ja: 女の人は、着く時間を聞いて、一時間ぐらいだとわかりました。お礼を言っています。
+      note: 「そうそう」＝思い出した時の言葉。「ゆっくりできる」＝急がなくていい、のんびりできる。
+      en: Quarter past ten, then. So about an hour. Yes, that's it. We can take it easy. Thank you.
+    next: comp_talk
+
+  comp_talk:
+    type: line
+    speaker: fujii
+    text: 母に、紫陽花の写真を送るって約束したんです。仙台の実家の庭にも紫陽花があるんですけど、咲くのは七月なんですよ。
+    source: authored
+    hints:
+      ja: 藤井さんは、お母さんに写真を送ると約束しました。仙台の家の紫陽花は、七月に咲きます。
+      note: 「約束する」＝必ずすると言う。「実家」＝生まれ育った家、親の家。「咲く」＝花が開く。
+      en: I promised my mum I'd send her photos of the hydrangeas. There are hydrangeas in the garden at home in Sendai too, but they don't bloom till July.
+    teach: { words: [約束, 実家, 咲く] }
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: あ、そのガイド、持ってきたんだ。……しおり、紫陽花のページにはさんであるじゃん。楽しみにしてたんだな。
+        hints:
+          ja: ハルトは、あなたのガイドブックを見ました。紫陽花のページに、しおりがはさんであります。楽しみにしていたことに、気づきました。
+          note: 「しおり」＝本の読んだところにはさむ、細い紙。「はさむ」＝間に入れる。「〜じゃん」＝「〜じゃないか」のくだけた言い方。
+          en: Oh, you brought the guide. ...There's a bookmark in the hydrangea page. You've been looking forward to this, huh.
+        teach: { words: [しおり] }
+    next: c_talk
+
+  # Both fine (not tracked). f-m: the first option is a light romance beat (+1).
+  c_talk:
+    type: choice
+    text: 窓の外を、ぬれた町が流れていく。
+    source: authored
+    hints:
+      ja: 返事をしましょう。どちらを選んでもいいです。
+      note: 「流れていく」＝ここでは、窓の外の景色が、どんどん後ろへ動いていくこと。
+      en: The wet town slides past the window.
+    options:
+      - text: じゃあ、いっぱい撮って送ってあげよう。藤井さんが写ってるのも、撮るよ。
+        en: Then let's take loads and send them. I'll take some with you in them, too.
+        next: child
+      - text: 七月なんだ。こっちのほうが、ずいぶん早いんだね。
+        en: July? It's a lot earlier here, then.
+        next: child
+    variants:
+      - when: { player: female, partner: male }
+        text: ハルトが、ガイドと私の顔を見比べて、笑っている。
+        hints:
+          ja: 返事をしましょう。どちらを選んでもいいです。
+          note: 「見比べる」＝二つを見て、くらべる。
+          en: Haruto looks from the guide to my face and back, grinning.
+        options:
+          - text: うん。ずっと楽しみだった。
+            en: Yeah. I've been looking forward to it the whole time.
+            next: child
+            effects: { relationships: { partner: 1 } }
+          - text: ハルトだって、帰りの電車まで調べてたでしょ。
+            en: Says you — you looked up the trains home too.
+            next: child
+
+  child:
+    type: line
+    text: 二つ前の席で、小さな男の子が、大きな声で歌い出した。となりのお母さんが、口の前に指を立てる。
+    source: authored
+    hints:
+      ja: 前のほうの席の小さい男の子が、大きい声で歌い始めました。お母さんが、「しーっ」というしぐさをしています。
+      note: 「歌い出す」＝歌い始める。「口の前に指を立てる」＝「静かに」という意味のしぐさ。
+      en: Two rows ahead, a little boy starts singing at the top of his voice. His mother, beside him, puts a finger to her lips.
+    next: mother
+
+  mother:
+    type: line
+    speaker: 男の子のお母さん
+    text: しーっ。電車の中では、静かにしようね。ほかの人もいるからね。
+    source: authored
+    hints:
+      ja: お母さんは、電車の中だから静かにしよう、と男の子に言っています。
+      note: 「電車の中では」：「で」に「は」がついて、ほかの場所とくらべて、電車の中のことを言っています（公園なら歌ってもいい）。
+      en: Shh. On the train, let's be quiet, OK? There are other people here.
+    teach: { grammar: [g-joshi-wa] }
+    next: boy_ask
+
+  boy_ask:
+    type: line
+    speaker: 男の子
+    text: ……ママ、あの白い鳥、なに？
+    source: authored
+    hints:
+      ja: 男の子は小さい声で、窓の外の白い鳥が何か聞いています。
+      note: 文の終わりの「何？」は「なに」と読みます。
+      en: ...Mummy, what's that white bird?
+    teach: { grammar: [g-nan-nani] }
+    next: mother2
+
+  mother2:
+    type: line
+    speaker: 男の子のお母さん
+    text: 何だろうね。……サギかな。田んぼで、ごはんを探してるのかもね。
+    source: authored
+    hints:
+      ja: お母さんは、たぶんサギという鳥だと言っています。田んぼで食べ物を探しているのかもしれません。
+      note: 「何だろう」：「だ」の前なので、「何」は「なん」と読みます。「サギ」＝首と足が長い、白い鳥。「田んぼ」＝お米を作る、水のある畑。
+      en: What is it, I wonder... A heron, maybe. Perhaps it's looking for its breakfast in the rice field.
+    teach: { words: [サギ, 田んぼ], grammar: [g-nan-nani] }
+    next: arrive
+
+  arrive:
+    type: line
+    text: 電車は小さな川を渡り、雨にけむる低い山のあいだを走っていく。十時十五分、月見町駅に着いた。
+    source: authored
+    hints:
+      ja: 電車は川を越えて、山のあいだを走りました。十時十五分に、月見町駅に着きました。
+      note: 「渡る」＝川や道の向こうへ行く。「けむる」＝雨やきりで、ぼんやり見える。
+      en: The train crosses a little river and runs between low hills misty with rain. At 10:15 we arrive at Tsukimichō station.
+    next: banner
+
+  banner:
+    type: line
+    style: document
+    text: 月見寺　紫陽花まつり　六月十二日（土）・十三日（日）　月見寺へは、駅から歩いて十分です。
+    source: authored
+    hints:
+      ja: 駅の外に、お祭りの大きな布がかかっています。お寺まで、駅から歩いて十分です。
+      note: 「〜へは」：「へ」に「は」がついて、お寺へ行く道のことを言っています。少しかたい、書いた言葉に多い言い方です。「まつり」＝祭り。
+      en: "Tsukimi Temple Hydrangea Festival, Sat 12 and Sun 13 June. To Tsukimi Temple: a ten-minute walk from the station."
+    teach: { words: [まつり], grammar: [g-joshi-wa] }
+    next: close
+
+  close:
+    type: line
+    speaker: fujii
+    text: 十分なら、すぐですね。行きましょう！ ……あ、あのご夫婦も、同じほうへ歩いていきます。
+    source: authored
+    hints:
+      ja: 藤井さんは、お寺まで近いから、行きましょうと言っています。電車で会った夫婦も、お寺のほうへ歩いています。
+      note: 「ご夫婦」＝ほかの人の夫と妻を、ていねいに言う言葉。
+      en: Ten minutes — that's no distance. Let's go! ...Oh, that couple are heading the same way.
+    teach: { words: [夫婦] }
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: 十分なら、すぐだな。行くか。……お、さっきのご夫婦も、同じほうに歩いてく。
+        hints:
+          ja: ハルトは、お寺まで近いから行こう、と言っています。電車で会った夫婦も、お寺のほうへ歩いています。
+          note: 「ご夫婦」＝ほかの人の夫と妻を、ていねいに言う言葉。「〜てく」＝「〜ていく」のくだけた言い方。
+          en: Ten minutes — that's nothing. Shall we? ...Oh, that couple from the train are heading the same way.
+        teach: { words: [夫婦] }
+    next: done
+
+  done:
+    type: end

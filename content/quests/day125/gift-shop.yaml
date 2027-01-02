@@ -1,0 +1,394 @@
+# Day 125, 昼, 駅前のデパート, seventh-floor キッチン用品売り場 (station away slot `away: depato`; Saturday 3 April 2027,
+#   春の嵐: strong wind and rain from the morning, trains may stop). f-m only (story ruling 9; C): ハルト's 花見 is put off
+#   to tomorrow by LINE (the storm), so she uses the free day to buy his birthday present (Sun 11 Apr, the day after the
+#   wedding). No target (f-m only, ruling 11).
+# Canon before today: day118-cafe (their 花見 Sat 3 Apr 十時 at いつもの改札, Sun 4 Apr if it rains; ハルト makes the
+#   お弁当 and practises; his birthday Sun 11 Apr, she keeps the evening); ruling 5 / day121-haruto-birthday-plan (中村さん's
+#   advice: something he can use every day; he is learning to cook; she chose `haruto_gift` = knife | apron | bento_box
+#   there — for knife 中村さん mentioned the 五円玉 custom — and booked ルーチェ for Sun 11 Apr 十九時); day 107 (the
+#   depato staff, 接客敬語); news day 125 (春の嵐).
+# Flow: open (rain and wind at the depato door) → postpone (this morning's LINE: 花見 tomorrow) → think (buy the present
+#   today) → advice (中村さん: 毎日使えるもの) → floor (七階) → staff_hi → need (typed: プレゼントを探しています; 見ているだけ
+#   です branches → browse → browse_back) → gift_branch / gift_branch2 (haruto_gift: knife → want_knife → staff_knife;
+#   apron → want_apron → staff_apron; bento_box or unset → want_box (sets bento_box) → staff_box) → wrap (choice;
+#   etiquette: asking to leave the
+#   price tag on → wrap_slip → wrap_again) → staff_ribbon → photo (ハルト's LINE) → h_where → reply_where (choice, both
+#   fine) → h_secret → close → done.
+# Grammar: none taught (f-m only).
+# Speech: the staff 接客敬語 (いらっしゃいませ, 〜でしょうか, お包みいたします); ハルト casual male on LINE; the player casual
+#   to him, polite to the staff.
+# Etiquette point: a present is usually given with the price tag removed, so the receiver doesn't feel the price; shop
+#   staff normally take it off when wrapping a present (hedged).
+# Reads: haruto_gift (day 121; unset → the bento box). Flags set: haruto_gift = bento_box on the fallback path only
+#   (for day 133, the birthday dinner).
+# New canon (docs/canon.md "Day 125 gift shop (f-m)"): this morning ハルト moved their 花見 to Sun 4 Apr by LINE: 十一時 at
+#   いつもの改札 (he remakes the bento tomorrow morning). The present, bought today at the depato's seventh-floor
+#   キッチン用品売り場, gift-wrapped with a navy ribbon, price tag off, a rain cover on the bag — the item chosen on day
+#   121 (`haruto_gift`): knife = a stainless-steel 三徳包丁 ¥12,000 (the staff told her of the 五円玉 custom too) | apron =
+#   a navy denim apron ¥4,800 | bento_box (also players without the flag) = a 曲げわっぱ bento box ¥6,500. It is
+#   hidden at the back of her wardrobe until the 11th; ハルト knows only that she went shopping (内緒) or nothing.
+id: day125-gift-shop
+title: 昼・嵐の日のプレゼント
+review: ai-checked
+# validate warnings kept: ハルト (name), 七階 and the three prices (merged for their readings; not taught), 横なぐり／曲げわっぱ
+#   (merged; authored glosses), 洗える (potential of 洗う). Furigana right (export).
+profiles: [f-m]
+start: open
+readings:
+  七階: ななかい
+  笑: わら   # （笑） in chat is read わら (えみ otherwise)
+  LINE: らいん
+  二人: ふたり
+  一人: ひとり
+  十分: じっぷん   # 十分ほど: ten minutes
+  一本: いっぽん
+  日本: にほん
+  方: かた   # 男性の方, 気にされる方: polite "person" (every 方 here)
+  横なぐり: よこなぐり
+  一般的: いっぱんてき
+  延期: えんき
+  三徳包丁: さんとくぼうちょう
+  一万二千円: いちまんにせんえん
+  四千八百円: よんせんはっぴゃくえん
+  六千五百円: ろくせんごひゃくえん
+  曲げわっぱ: まげわっぱ
+  弁当箱: べんとうばこ
+  紺: こん
+  雨よけ: あまよけ
+  十一時: じゅういちじ
+  改札: かいさつ
+  人気: にんき
+  生地: きじ
+  縁: えん
+  刃物: はもの
+  大人しく: { reading: おとなしく, base: 大人しい, baseReading: おとなしい }
+senses:
+  横なぐり: { gloss: "slanting, driving (rain blown sideways by the wind)" }
+  曲げわっぱ: { gloss: "magewappa (a bento box of thin bent cedar or cypress)" }
+  縁: { id: 1177490, sense: 2 }       # 縁を切る: "relationship; bond"
+  震える: { id: 1366310, sense: 1 }    # スマホが震えた: "to shake" (buzz)
+nodes:
+  open:
+    type: line
+    text: 昼。駅前のデパートの入り口で、傘を閉じた。外は、横なぐりの雨と強い風。朝のニュースでは「春の嵐」と言っていた。
+    source: authored
+    hints:
+      ja: 駅の前のデパートに着きました。外は、雨と風がとても強いです。ニュースでは、春の大きな雨と風だと言っていました。
+      note: 「嵐」＝とても強い風と雨。「横なぐり」＝風で、雨が横から強く降ってくる様子。
+      en: Midday. At the door of the department store by the station I close my umbrella. Outside, driving rain and a strong wind. The morning news called it a "spring storm".
+    teach: { words: [嵐, 横なぐり] }
+    next: postpone
+
+  postpone:
+    type: line
+    text: 今朝、ハルトからLINEが来た。「電車が止まるかもしれないから、花見は明日にしよう。明日は晴れるって」。二人の花見は、明日の日曜日に延期になった。
+    source: authored
+    hints:
+      ja: 朝、ハルトから連絡が来ました。今日の花見は、明日の日曜日に変わりました。
+      note: 「延期」＝予定の日を、あとにのばすこと。「〜って」＝「〜と言っている」の話し言葉。
+      en: "This morning a LINE came from Haruto: 'The trains might stop, so let's do the picnic tomorrow. They say it'll be sunny.' Our cherry-blossom picnic is put off to tomorrow, Sunday."
+    teach: { words: [延期] }
+    next: think
+
+  think:
+    type: line
+    text: 急に空いた土曜日。だから、今日のうちに、ハルトの誕生日プレゼントを買うことにした。誕生日は来週の日曜日、結婚式の次の日だ。
+    source: authored
+    hints:
+      ja: 今日は予定がなくなりました。それで、ハルトの誕生日のプレゼントを、今日買います。誕生日は、結婚式の次の日です。
+      note: 「空く」＝予定がなくなって、時間ができる。「〜うちに」＝その時間が終わる前に。
+      en: A Saturday suddenly free. So I've decided to buy Haruto's birthday present today. His birthday is next Sunday, the day after the wedding.
+    next: advice
+
+  advice:
+    type: line
+    text: 何を買うかは、もう決めてある。中村さんのアドバイスは「毎日使えるもの」。料理を練習しているハルトには、台所で使う物がいい。
+    source: authored
+    hints:
+      ja: 何をあげるかは、もう決めました。中村さんは、毎日使える物がいいと言いました。ハルトは料理の練習をしているので、料理に使う物にします。
+      note: 「アドバイス」＝こうしたらいいと教えること。「台所」＝料理をする部屋。キッチン。
+      en: "I've already decided what to get. Nakamura-san's advice was 'something he can use every day', and for Haruto, who's practising his cooking, something for the kitchen is right."
+    teach: { words: [台所] }
+    next: floor
+
+  floor:
+    type: line
+    text: エスカレーターで七階へ。キッチン用品の売り場には、なべやフライパン、包丁やエプロンが、きれいに並んでいる。
+    source: authored
+    hints:
+      ja: 七階に行きました。料理に使う物を売っている所に、いろいろな物があります。
+      note: 「売り場」＝店の中で、物を売っている所。「包丁」＝料理で使う、切るための道具。
+      en: Up the escalator to the seventh floor. In the kitchenware section, pots, frying pans, knives and aprons are neatly set out.
+    teach: { words: [売り場, 包丁] }
+    next: staff_hi
+
+  staff_hi:
+    type: line
+    speaker: depato-staff
+    text: いらっしゃいませ。何かお探しでしょうか。
+    source: authored
+    hints:
+      ja: 店員さんが、何をさがしているか聞いています。
+      note: 「お探しでしょうか」＝「さがしていますか」のていねいな言い方（店の人がお客さんに使う）。
+      en: Welcome. Are you looking for anything in particular?
+    next: need
+
+  # Typed. A present (with or without 誕生日／彼の) → gift_branch. 見ているだけです is also natural: it branches to browse,
+  #   then she asks anyway. A bare はい／大丈夫です is in no list (大丈夫です is ambiguous here).
+  need:
+    type: input
+    text: プレゼントを探していると、店員さんに言おう。
+    source: authored
+    hints:
+      ja: 「プレゼントを探しています」と言えます。だれの、何のプレゼントか言ってもいいです。
+      note: 「探す」＝ほしい物を見つけようとする。「誕生日プレゼント」＝生まれた日のお祝いに、あげる物。
+      en: I'll tell the assistant I'm looking for a present.
+    accept:
+      - prefix: ['', 誕生日, 誕生日の, 彼の, 彼氏の, 恋人の, 彼の誕生日, 彼の誕生日の, 彼氏の誕生日, 彼氏の誕生日の, 男の人への, 男性への, 彼への, 彼氏への, 恋人への, 恋人の誕生日の]
+        core: [プレゼントを探しています, プレゼントを探しているんです, プレゼントを探しているんですが, プレゼントを探しているんですけど, プレゼントを見ています, プレゼントを見たいんです, プレゼントを買いたいんです, プレゼントを買いに来ました]
+      - prefix: ['', 誕生日の, 彼の誕生日の, 彼氏の誕生日の]
+        core: [贈り物を探しています, 贈り物を探しているんです, 贈り物を探しているんですが]
+      - prefix: ['', 料理をする人に, 彼に, 料理が好きな人に]
+        core: [毎日使える物を探しています, 毎日使える物を探しているんです, 台所で使う物を探しています, 料理に使う物を探しています, 料理に使う物を探しているんですが]
+      - はい、プレゼントを探しています
+      - はい、誕生日プレゼントを探しています
+      - はい、彼の誕生日プレゼントを探しています
+    branches:
+      - accept:
+          - prefix: ['', いえ、, いいえ、, すみません、]
+            core: [見ているだけです, ちょっと見ているだけです, 見ているだけなので大丈夫です, ちょっと見ています]
+        next: browse
+    next: gift_branch
+
+  browse:
+    type: line
+    speaker: depato-staff
+    text: かしこまりました。ごゆっくりご覧ください。
+    source: authored
+    hints:
+      ja: 店員さんは、どうぞゆっくり見てください、と言いました。
+      note: 「ご覧ください」＝「見てください」のとてもていねいな言い方。「ごゆっくり」＝急がないで。
+      en: Certainly. Please take your time.
+    next: browse_back
+
+  browse_back:
+    type: line
+    text: 一人で十分ほど見て回ったけれど、売り場が広くて、探している物が見つからない。やっぱり、さっきの店員さんに声をかけた。
+    source: authored
+    hints:
+      ja: 一人で見ましたが、ほしい物が見つかりませんでした。それで、店員さんに話しかけました。
+      note: 「見て回る」＝いろいろな所を、順番に見ていく。「声をかける」＝話しかける。
+      en: I look around on my own for ten minutes or so, but the section's big and I can't find what I'm after. In the end I call the assistant back.
+    next: gift_branch
+
+  # haruto_gift was chosen on day 121 (with 中村さん); players without it get the bento box (set here).
+  gift_branch:
+    type: branch
+    if: { flag: haruto_gift, equals: knife }
+    then: want_knife
+    else: gift_branch2
+
+  gift_branch2:
+    type: branch
+    if: { flag: haruto_gift, equals: apron }
+    then: want_apron
+    else: want_box
+
+  want_knife:
+    type: line
+    text: 彼の誕生日に、料理用の包丁を探していると伝えた。店員さんが出してくれたのは、ステンレスの三徳包丁。一万二千円だ。
+    source: authored
+    hints:
+      ja: 彼の誕生日のために、包丁を探していると言いました。店員さんが、一万二千円の包丁を見せてくれました。
+      note: 「三徳包丁」＝肉、魚、野菜のどれにも使える包丁。「料理用」＝料理のための。
+      en: I tell her I'm looking for a kitchen knife for my boyfriend's birthday. She brings out a stainless-steel santoku knife. Twelve thousand yen.
+    next: staff_knife
+
+  staff_knife:
+    type: line
+    speaker: depato-staff
+    text: 刃物は「縁を切る」と言って、贈り物には気にされる方もいらっしゃいます。それで、もらった方から五円玉を一枚受け取って、「買った」ことにする方もいるんですよ。最近は「未来を切り開く」という意味で、喜ばれることも多いです。
+    source: authored
+    hints:
+      ja: 切る道具は、人との関係を切ると考える人もいます。それで、もらう人から五円をもらって、「買った」ことにする人もいます。今は、新しい未来を作る、という意味で、喜ぶ人も多いです。
+      note: 「刃物」＝包丁やはさみなど、切るための道具。「縁」＝人と人のつながり。「切り開く」＝道のない所に、新しい道を作る。
+      en: "Some people mind blades as presents, because of the saying 'cutting ties'. So some have the receiver hand over a five-yen coin, so that it counts as 'bought'. These days, though, they're often welcomed as 'carving out a future'."
+    teach: { words: [刃物, 縁, 切り開く] }
+    next: wrap
+
+  want_apron:
+    type: line
+    text: 彼の誕生日に、料理用のエプロンを探していると伝えた。店員さんが見せてくれたのは、紺のデニムのエプロン。四千八百円だ。
+    source: authored
+    hints:
+      ja: 彼の誕生日のために、エプロンを探していると言いました。店員さんが、四千八百円の紺色のエプロンを見せてくれました。
+      note: 「紺」＝暗い青。「デニム」＝ジーンズに使う、丈夫な布。
+      en: I tell her I'm looking for a cooking apron for my boyfriend's birthday. She shows me a navy denim apron. Four thousand eight hundred yen.
+    next: staff_apron
+
+  staff_apron:
+    type: line
+    speaker: depato-staff
+    text: こちらは男性の方にも人気の形で、丈夫な生地なので、洗濯機で洗えます。ポケットが大きくて、とても使いやすいんですよ。
+    source: authored
+    hints:
+      ja: このエプロンは、男の人にもよく売れています。強い布なので、洗濯機で洗えます。ポケットが大きくて、使いやすいです。
+      note: 「人気」＝たくさんの人に好かれていること。「丈夫」＝強くて、こわれにくい。「生地」＝服などを作る布。
+      en: This style's popular with men too, and the fabric's sturdy, so it's machine-washable. The pockets are big, so it's very practical.
+    teach: { words: [人気, 丈夫, 生地] }
+    next: wrap
+
+  want_box:
+    type: line
+    text: 彼の誕生日に、弁当箱を探していると伝えた。店員さんが見せてくれたのは、曲げわっぱの弁当箱。六千五百円だ。
+    source: authored
+    hints:
+      ja: 彼の誕生日のために、弁当箱を探していると言いました。店員さんが、六千五百円の木の弁当箱を見せてくれました。
+      note: 「弁当箱」＝お弁当を入れる箱。「曲げわっぱ」＝うすい木を曲げて作った、日本の弁当箱。
+      en: I tell her I'm looking for a bento box for my boyfriend's birthday. She shows me a magewappa box of bent wood. Six thousand five hundred yen.
+    teach: { words: [弁当箱, 曲げわっぱ] }
+    effects: { flags: { haruto_gift: bento_box } }
+    next: staff_box
+
+  staff_box:
+    type: line
+    speaker: depato-staff
+    text: こちらは一つずつ職人が手で作っているので、木の模様が全部違うんです。木がご飯の水分を吸ってくれるので、冷めてもおいしいんですよ。
+    source: authored
+    hints:
+      ja: この弁当箱は、作る人が一つずつ手で作っています。だから、木の線の形が、一つずつ違います。木が水を取るので、冷たいご飯もおいしいです。
+      note: 「職人」＝手で物を作る仕事の、専門の人。「模様」＝物の表に見える、線や形。「冷める」＝温かい物が、冷たくなる。
+      en: Each one's made by hand by a craftsman, so the grain is different on every one. The wood soaks up moisture from the rice, so it tastes good even cold.
+    teach: { words: [職人, 模様, 冷める] }
+    next: wrap
+
+  # Option 3 is the etiquette slip (its en is literal) → wrap_slip → wrap_again (the other two).
+  wrap:
+    type: choice
+    speaker: depato-staff
+    text: プレゼント用に、お包みいたしますか。
+    source: authored
+    hints:
+      ja: 店員さんが、プレゼントのために、きれいな紙で包むか聞いています。答えを選びましょう。
+      note: 「お包みいたします」＝「包みます」の謙譲語（店の人が自分のすることに使う）。「〜用」＝〜のための。
+      en: Shall I gift-wrap it for you?
+    teach: { words: [包む] }
+    options:
+      - text: はい、お願いします。誕生日のプレゼントなので。
+        en: Yes, please. It's a birthday present.
+        next: staff_ribbon
+      - text: はい。リボンもつけてもらえますか。
+        en: Yes. Could you put a ribbon on it too?
+        next: staff_ribbon
+      - text: はい。値札は、つけたままでお願いします。
+        en: Yes. Please leave the price tag on.
+        next: wrap_slip
+        etiquette:
+          ja: 日本では、プレゼントの値札は、たいてい取ってから渡します。値段がわかると、もらった人が気をつかうことがあるからです。プレゼント用に包む時は、店員さんがふつう値札を取ってくれます。
+          en: In Japan a present is usually given with the price tag taken off, since seeing the price can make the receiver feel awkward. When gift-wrapping, shop staff normally remove it for you.
+
+  wrap_slip:
+    type: line
+    speaker: depato-staff
+    text: えっ……あの、お客様、プレゼントでしたら、値札はお取りするのが一般的ですが……よろしいでしょうか。
+    source: authored
+    hints:
+      ja: 店員さんは、少しおどろいています。プレゼントなら、ふつうは値段の紙を取ります、と言っています。
+      note: 「値札」＝値段が書いてある小さい紙。「一般的」＝多くの人がそうする、ふつうの。
+      en: Oh... um, madam, for a present we'd normally take the price tag off... would that be all right?
+    teach: { words: [値札, 一般的] }
+    next: wrap_again
+
+  wrap_again:
+    type: choice
+    text: そうか。値段がわかったら、ハルトが気をつかうかもしれない。
+    source: authored
+    hints:
+      ja: 値段が見えると、ハルトが困るかもしれません。店員さんにお願いし直しましょう。
+      note: 「気をつかう」＝相手のことを考えて、心配したり、遠慮したりする。
+      en: Of course. If he saw the price, Haruto might feel awkward.
+    options:
+      - text: すみません、やっぱり値札は取ってください。
+        en: Sorry, please take the price tag off after all.
+        next: staff_ribbon
+      - text: すみません、取ってください。リボンもお願いします。
+        en: Sorry, please take it off. And a ribbon, please.
+        next: staff_ribbon
+
+  staff_ribbon:
+    type: line
+    speaker: depato-staff
+    text: かしこまりました。リボンは紺でお付けしますね。それから、今日は雨ですので、紙袋には雨よけのカバーをかけておきますね。
+    source: authored
+    hints:
+      ja: 店員さんは、紺色のリボンをつけてくれます。雨なので、紙の袋がぬれないように、上からカバーをかけてくれます。
+      note: 「雨よけ」＝雨にぬれないようにすること。また、そのための物。「かけておきます」＝前もって、かけます。
+      en: Certainly. I'll put a navy ribbon on it. And as it's raining today, I'll put a rain cover over the paper bag.
+    teach: { words: [雨よけ] }
+    next: photo
+
+  photo:
+    type: line
+    text: 包んでもらうのを待っていると、ポケットのスマホが震えた。ハルトから、写真が一枚。粉だらけの台所だ。
+    source: authored
+    hints:
+      ja: 待っている時、スマホが動きました。ハルトが写真を送ってきました。台所が白い粉でいっぱいです。
+      note: 「震える」＝小さく、何度もゆれる。ここでは、スマホが知らせのためにゆれること。「〜だらけ」＝〜がたくさんついている。
+      en: While I wait for it to be wrapped, the phone in my pocket buzzes. A photo from Haruto. A kitchen covered in flour.
+    teach: { words: [震える] }
+    next: h_where
+
+  h_where:
+    type: line
+    speaker: partner
+    text: 弁当の練習中。台所が大変なことになってる（笑）。そっちは？ 家で大人しくしてる？
+    source: authored
+    hints:
+      ja: ハルトは、お弁当の練習をしています。あなたが家で静かにしているか、聞いています。
+      note: 「大人しい」＝静かで、さわがない。「家で大人しくする」＝外に出ないで、家にいる。「（笑）」＝笑っていることを表す書き方。
+      en: Practising the lunch. The kitchen's a disaster, lol. What about you? Staying in and keeping out of trouble?
+    teach: { words: [大人しい] }
+    next: reply_where
+
+  # Both fine (not tracked): she doesn't say what she bought.
+  reply_where:
+    type: choice
+    text: プレゼントのことは、まだ内緒だ。
+    source: authored
+    hints:
+      ja: プレゼントのことは、ハルトに言いません。返事を選びましょう。どちらでもいいです。
+      note: 「内緒」＝ほかの人に言わないで、かくしておくこと。
+      en: The present is still a secret.
+    teach: { words: [内緒] }
+    options:
+      - text: ちょっと買い物に出てる。何を買ったかは、内緒。
+        en: I'm out doing a bit of shopping. What I bought is a secret.
+        next: h_secret
+      - text: 練習、がんばって！ 明日の弁当、楽しみにしてるね。
+        en: Good luck with the practice! I'm looking forward to tomorrow's lunch.
+        next: h_secret
+
+  h_secret:
+    type: line
+    speaker: partner
+    text: なんだよ、気になるな。……まあいいや。明日は十一時に、いつもの改札な。弁当は、朝作り直すから。
+    source: authored
+    hints:
+      ja: ハルトは、少し気になっています。明日は十一時に、いつもの駅の改札で会います。お弁当は、明日の朝もう一度作ります。
+      note: 「気になる」＝知りたくて、考えてしまう。「作り直す」＝もう一度、新しく作る。「改札」＝駅で切符を見せて通る所。
+      en: What's that about? Now I'm curious. ...Oh well. Tomorrow, eleven o'clock at the usual ticket gates. I'll make the lunch again in the morning.
+    next: close
+
+  close:
+    type: line
+    text: 紺のリボンがかかった箱を、雨よけのカバーごと胸に抱えた。誕生日まで、クローゼットの奥に隠しておこう。
+    source: authored
+    hints:
+      ja: リボンのついた箱を、両手で大事に持ちました。誕生日まで、見えない所にしまっておきます。
+      note: 「抱える」＝腕で、体の前に持つ。「奥」＝入り口から遠い、中のほう。「隠す」＝人に見えないようにする。
+      en: I hold the box with its navy ribbon to my chest, rain cover and all. I'll hide it at the back of the wardrobe until his birthday.
+    teach: { words: [抱える, 奥, 隠す] }
+    next: done
+
+  done:
+    type: end

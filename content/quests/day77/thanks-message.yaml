@@ -1,0 +1,395 @@
+# Day 77, 夜 at home (Sunday 14 February 2027): her thank-you message to ハルト's parents, sent through ハルト (story
+#   ruling 7; f-m only; presentation: phone; P D). Other profiles skip this slot (romance is f-m only).
+# Canon before tonight: day 76 (Sat 13 Feb: lunch at his parents' home; his mother friendly, his father quiet, warmer
+#   at the end, asked about her work); day77-valentine (his mother's LINE to ハルト last night; she gave him the 本命;
+#   she decided to write his parents a thank-you tonight); day77-sato-friend-choco (美和's card with いただきまして).
+#   temiyage (day 70/71: wagashi どら焼き | fruit 果物のゼリー | local パン屋の焼き菓子).
+# New canon: she does not have his parents' LINE, so ハルト forwards her message to his mother. His mother's word on the
+#   gift (per temiyage: wagashi — his 親父 ate most of the どら焼き by himself; fruit — the jellies were so pretty she
+#   still has them in the fridge; local — she asked where the bakery is; unset — very pleased). ハルト: not too stiff,
+#   but a little polite because his 親父 reads it too. The message (document): thanks for having her (お招き
+#   いただきまして); his mother's cooking was delicious; glad she could talk with his father (お話しできて); nervous, but
+#   their warm welcome put her at ease (迎えていただきまして); take care in the cold; looking forward to meeting again
+#   (お会いできる日を楽しみにしております). ハルト: perfect, better keigo than his. His mother replied at once: she and his father read it several times; his father said 「しっかりした子だな」; come and visit any time.
+#   ハルト will eat the rest of the chocolate tomorrow. She fell asleep quickly (unlike day 70).
+# Flow: home → ask (choice, both fine) → h_ok → br_wagashi → br_fruit → br_local → t_wagashi | t_fruit | t_local |
+#   t_none → h_tip → c1 (choice, both fine) → c1_note (まして; 美和's card) → c2 (choice; etiquette: ご苦労さまでした to
+#   his parents → c2_again with the two remaining) → c3 (choice, both fine) → c4 (choice, both fine) → draft (document)
+#   → send (choice, both fine) → h_read → h_reply → mom_reply (document) → last (choice, both fine; partner +1) →
+#   h_night → close → done.
+# Grammar (coverage map row for day 77, new; note created by day77-sato-friend-choco's commit):
+#   g-mashite (vault "～まして (kohtelias て-muoto)"): c1_note, draft (いただきまして twice).
+#   Review: g-o-suru (vault "お～する (nöyrä oma teko)"): draft (お話しできて, お会いできる).
+# Speech: ハルト casual male (俺, 〜な, 〜って, じゃん); the player casual to him; the message careful written keigo.
+# Etiquette point: ご苦労さま(でした) is felt by many to be said to people below you; to his parents, thanks
+#   (ありがとうございました) fits (hedged).
+# validate warnings kept: ハルト (the partner's name), LINE (no JMdict entry).
+# Relationships: partner +1 on last. Reads: temiyage (unset → t_none, the gift is not named). Flags set: none.
+id: day77-thanks-message
+title: 夜・ご両親へのお礼
+review: ai-checked
+presentation: phone
+profiles: [f-m]
+start: home
+readings:
+  母さん: かあさん
+  親父: おやじ
+  手料理: てりょうり
+  手土産: てみやげ
+  焼き菓子: やきがし
+  どら焼き: どらやき
+  お招き: おまねき
+  美和: みわ
+  LINE: らいん
+  二人: ふたり
+  一人: ひとり
+  お父様: おとうさま
+  お母様: おかあさま
+  そういえば: そういえば   # そう＋いえ＋ば otherwise
+  何回: なんかい
+  笑: わら              # （笑） is read わら (えみ otherwise)
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  眺める: { id: 1428830, sense: 1 }    # "to look at, to gaze at"
+  寄る: { id: 1219680, sense: 3 }      # "to stop by, to drop by"
+  合う: { id: 1284430, sense: 2 }      # よく合う: "to fit, to match, to suit"
+  しっかり: { id: 1594400, sense: 4 }  # しっかりした子: "reliably, dependably, levelheadedly"
+  そういえば: 1982210
+  お招き: { gloss: "invitation (polite); お招きいただく: to be invited" }
+nodes:
+  home:
+    type: line
+    text: 夜。お風呂のあと、ハルトのご両親へのお礼を書くことにした。でも、ご両親のLINEは知らない。
+    source: authored
+    hints:
+      ja: ハルトの両親に、ありがとうのメッセージを書きたいです。でも、両親の連絡先を知りません。
+      note: 「お礼」＝ありがとうの気持ちを伝えること。「〜ことにした」＝自分で決めた。
+      en: Night. After my bath, I decide to write a thank-you to Haruto's parents. But I don't have their LINE.
+    teach: { words: [お礼] }
+    next: ask
+
+  # Both are fine.
+  ask:
+    type: choice
+    text: ハルトに頼んでみよう。
+    source: authored
+    hints:
+      ja: ハルトに、メッセージを送ってもらえるか聞きましょう。
+      note: 「頼む」＝人に、何かをしてほしいと言う。
+      en: I'll ask Haruto.
+    options:
+      - text: ご両親にお礼を書きたいんだけど、ハルトから送ってもらえる？
+        en: I'd like to write your parents a thank-you. Could you send it on for me?
+        next: h_ok
+      - text: 昨日のお礼、ご両親に伝えたいな。書いたら、お母さんに送ってくれる？
+        en: I want to thank your parents for yesterday. If I write something, will you send it to your mum?
+        next: h_ok
+
+  h_ok:
+    type: line
+    speaker: partner
+    text: いいよ。母さん、絶対喜ぶ。あ、そういえば母さん、手土産のこと言ってた。
+    source: authored
+    hints:
+      ja: ハルトは送ってくれます。お母さんはきっと喜びます。お母さんは、手土産のことを話していたそうです。
+      note: 「絶対」＝必ず、きっと。「そういえば」＝話していて、何かを思い出した時の言葉。
+      en: Sure. Mum'll love it. Oh, that reminds me, Mum was talking about your gift.
+    teach: { words: [絶対, そういえば] }
+    next: br_wagashi
+
+  br_wagashi:
+    type: branch
+    if: { flag: temiyage, equals: wagashi }
+    then: t_wagashi
+    else: br_fruit
+
+  br_fruit:
+    type: branch
+    if: { flag: temiyage, equals: fruit }
+    then: t_fruit
+    else: br_local
+
+  br_local:
+    type: branch
+    if: { flag: temiyage, equals: local }
+    then: t_local
+    else: t_none
+
+  t_wagashi:
+    type: line
+    speaker: partner
+    text: どら焼き、親父がほとんど一人で食べたって（笑）。甘いもの、本当に好きだからな。
+    source: authored
+    hints:
+      ja: お父さんが、どら焼きをほとんど全部食べたそうです。お父さんは甘いものが大好きです。
+      note: 「ほとんど」＝全部ではないが、それに近い。「〜って」＝〜そうだ（聞いた話）。
+      en: Apparently Dad ate nearly all the dorayaki by himself (lol). He really does love sweet things.
+    teach: { words: [ほとんど] }
+    next: h_tip
+
+  t_fruit:
+    type: line
+    speaker: partner
+    text: ゼリー、きれいすぎてもったいないって、母さん、まだ冷蔵庫で眺めてるらしい（笑）
+    source: authored
+    hints:
+      ja: お母さんは、ゼリーがきれいなので、食べるのがもったいないと思っています。まだ冷蔵庫に入れて見ているそうです。
+      note: 「もったいない」＝大事なものを使ってしまうのが惜しい。「眺める」＝ゆっくり見る。
+      en: Mum says the jellies are too pretty to eat; apparently she's still gazing at them in the fridge (lol).
+    teach: { words: [もったいない, 眺める] }
+    next: h_tip
+
+  t_local:
+    type: line
+    speaker: partner
+    text: パン屋の焼き菓子、母さんがすごく気に入って、どこの店か聞いてきた。今度、そっちの町に行く時に寄りたいって。
+    source: authored
+    hints:
+      ja: お母さんは、パン屋のお菓子をとても気に入りました。いつか、その店に行きたいそうです。
+      note: 「気に入る」＝好きになる。「寄る」＝どこかへ行く途中で、ちょっと行く。
+      en: Mum loved the bakery's baked sweets and asked which shop they're from. She wants to drop by next time she's over your way.
+    teach: { words: [気に入る, 寄る] }
+    next: h_tip
+
+  t_none:
+    type: line
+    speaker: partner
+    text: 手土産、すごく喜んでた。気を遣わなくてよかったのにって言いながら、うれしそうだったよ。
+    source: authored
+    hints:
+      ja: お母さんは、手土産をとても喜んでいたそうです。
+      note: 「気を遣う」＝相手のことをよく考える。「〜のに」＝そうしなくてもよかった、という気持ち。
+      en: Mum was really pleased with the gift. She said you shouldn't have, but she looked happy.
+    teach: { words: [手土産] }
+    next: h_tip
+
+  h_tip:
+    type: line
+    speaker: partner
+    text: 堅すぎなくていいけど、親父も読むから、ちょっとていねいにな。
+    source: authored
+    hints:
+      ja: かたすぎる言葉でなくてもいいけれど、お父さんも読むので、少していねいに書いて、と言っています。
+      note: 「堅い」＝（言葉が）改まりすぎている。「〜すぎない」＝必要より多くない。
+      en: It doesn't have to be stiff, but Dad'll read it too, so make it a bit polite.
+    teach: { words: [ていねい] }
+    next: c1
+
+  # Both are fine.
+  c1:
+    type: choice
+    text: まずは、昨日のお礼から。
+    source: authored
+    hints:
+      ja: 呼んでもらったことへのお礼を書きましょう。
+      note: 「お招き」＝人を家などに呼ぶこと（ていねい）。「〜いただく」＝〜てもらう（ていねい）。
+      en: First, thanks for yesterday.
+    options:
+      - text: 昨日は、お招きいただきまして、本当にありがとうございました。
+        en: Thank you so much for having me yesterday.
+        next: c1_note
+      - text: 昨日は、お招きいただき、ありがとうございました。
+        en: Thank you for having me yesterday.
+        next: c1_note
+
+  c1_note:
+    type: line
+    text: 「お招きいただきまして」。夕方、美和さんのカードにもあった書き方だ。お礼の手紙には、「〜まして」がよく合う。
+    source: authored
+    hints:
+      ja: 美和さんのカードにも、同じていねいな言い方がありました。お礼の手紙では「〜まして」を使います。
+      note: 「〜まして」＝「〜て」のていねいな形（いただいて→いただきまして）。
+      en: '"Omaneki itadakimashite." The same kind of phrasing as in Miwa''s card this evening. "-mashite" suits a thank-you letter well.'
+    teach: { words: [お招き, 合う], grammar: [g-mashite] }
+    next: c2
+
+  c2:
+    type: choice
+    text: 次は、お昼ごはんのお礼。
+    source: authored
+    hints:
+      ja: お母さんの料理へのお礼を書きましょう。目上の人へのお礼です。
+      note: 「手料理」＝家で作った料理。「ごちそうになる」＝食事を出してもらう。
+      en: Next, thanks for lunch.
+    options:
+      - text: お母様の手料理、とてもおいしかったです。
+        en: Your home cooking was delicious.
+        next: c3
+      - text: おいしいお料理をごちそうになり、ありがとうございました。
+        en: Thank you for the wonderful meal.
+        next: c3
+      - text: お料理、ご苦労さまでした。
+        en: Thanks for all your trouble with the cooking.
+        next: c2_again
+        etiquette:
+          ja: 「ご苦労さま（でした）」は、目上の人に使うと失礼だと感じる人が多い言葉です。料理やもてなしには、「ありがとうございました」「おいしかったです」とお礼を言うのが無難です。
+          en: Many people feel ご苦労さま(でした) is something you say to those below you. For a meal or hospitality, thanks (ありがとうございました) or "it was delicious" is the safe choice.
+
+  c2_again:
+    type: choice
+    text: 書いてから、手が止まった。「ご苦労さま」は、目上の人には使わないほうがいいかもしれない。消して、書き直そう。
+    source: authored
+    hints:
+      ja: 「ご苦労さま」を消しました。料理がおいしかったことと、ありがとうを書きましょう。
+      note: 「目上」＝自分より年や立場が上の人。「書き直す」＝もう一度書く。
+      en: After typing it, my hand stops. Maybe ご苦労さま isn't for people above you. I'll delete it and rewrite.
+    options:
+      - text: お母様の手料理、とてもおいしかったです。
+        en: Your home cooking was delicious.
+        next: c3
+      - text: おいしいお料理をごちそうになり、ありがとうございました。
+        en: Thank you for the wonderful meal.
+        next: c3
+
+  # Both are fine.
+  c3:
+    type: choice
+    text: お父さんにも、一言。最後には、仕事のことを聞いてくれた。
+    source: authored
+    hints:
+      ja: お父さんと話せてうれしかったことを書きましょう。
+      note: 「一言」＝短い言葉。「お話しする」＝話す（自分がすることを低くして言う形）。
+      en: A word for his dad too. In the end he asked me about my work.
+    options:
+      - text: お父様ともお話しできて、うれしかったです。
+        en: I was glad I got to talk with his father too.
+        next: c4
+      - text: お父様に、仕事のことを聞いていただいて、うれしかったです。
+        en: I was so glad his father asked about my work.
+        next: c4
+
+  # Both are fine.
+  c4:
+    type: choice
+    text: 最後に、結びの言葉。
+    source: authored
+    hints:
+      ja: また会いたい気持ちや、相手の体を気づかう言葉で終わりましょう。
+      note: 「結び」＝手紙の終わり。「お会いする」＝会う（自分がすることを低くして言う形）。
+      en: Finally, a closing line.
+    options:
+      - text: またお会いできる日を、楽しみにしております。
+        en: I look forward to seeing you again.
+        next: draft
+      - text: 寒い日が続きますので、どうぞお体に気をつけてください。
+        en: The cold is set to go on, so please take care of yourselves.
+        next: draft
+
+  draft:
+    type: line
+    style: document
+    text: |-
+      お父様、お母様
+      昨日は、お招きいただきまして、本当にありがとうございました。
+      お母様の手料理、とてもおいしかったです。お父様ともお話しできて、うれしかったです。
+      とても緊張していましたが、温かく迎えていただきまして、ほっとしました。
+      寒い日が続きますので、どうぞお体に気をつけてください。またお会いできる日を、楽しみにしております。
+      {player}
+    source: authored
+    hints:
+      ja: できあがったメッセージです。お礼、料理のこと、お父さんと話せたこと、また会いたいことが書いてあります。
+      note: 「〜まして」＝「〜て」のていねいな形。「お話しする」「お会いする」＝自分がすることを低くして言う形（お〜する）。「迎える」＝来た人を待っていて、受け入れる。
+      en: "Dear Mr and Mrs —. Thank you so much for having me yesterday. Your home cooking was delicious, and I was glad I could talk with you too. I was very nervous, but your warm welcome put me at ease. The cold looks set to continue, so please take care. I look forward to seeing you again."
+    teach: { words: [迎える, 続く], grammar: [g-mashite, g-o-suru] }
+    next: send
+
+  # Both are fine.
+  send:
+    type: choice
+    text: 全部まとめて、少し直してから読み直した。ハルトに送ろう。
+    source: authored
+    hints:
+      ja: メッセージをハルトに送りましょう。
+      note: 「まとめる」＝ばらばらのものを、一つにする。「読み直す」＝もう一度読む。
+      en: I put it all together, tidy it up a little and read it through again. I'll send it to Haruto.
+    options:
+      - text: できた！ これ、お母さんに送ってください。
+        en: Done! Please send this to your mum.
+        next: h_read
+      - text: 変じゃないかな？ 一回読んでみて。
+        en: Does it sound odd? Have a read first.
+        next: h_read
+
+  h_read:
+    type: line
+    speaker: partner
+    text: 完璧。てか、俺より敬語うまいじゃん。母さんに送っとく。
+    source: authored
+    hints:
+      ja: ハルトは、メッセージがとてもいいと言っています。あなたの敬語は、ハルトより上手だそうです。
+      note: 「完璧」＝全部よくて、悪いところがない。「てか」＝というか（くだけた言い方）。「送っとく」＝送っておく。
+      en: Perfect. Actually, your keigo's better than mine. I'll send it to Mum.
+    teach: { words: [完璧, 敬語] }
+    next: h_reply
+
+  h_reply:
+    type: line
+    speaker: partner
+    text: 母さんから、もう返事来た。そのまま貼るな。
+    source: authored
+    hints:
+      ja: すぐに、お母さんから返事が来ました。ハルトは、それをそのまま見せてくれます。
+      note: 「返事」＝もらったメッセージに答えること。「貼る」＝（ここでは）コピーして、メッセージに入れる。
+      en: Mum's already replied. I'll paste it as is.
+    teach: { words: [返事] }
+    next: mom_reply
+
+  mom_reply:
+    type: line
+    style: document
+    text: |-
+      {player}さん、ご丁寧にありがとう。お父さんと二人で、何回も読みました。
+      お父さんが「しっかりした子だな」って。
+      またいつでも、遊びに来てくださいね。
+    source: authored
+    hints:
+      ja: お母さんは、メッセージをお父さんと何回も読みました。お父さんは、あなたのことを「しっかりしている」と言いました。
+      note: 「ご丁寧に」＝ていねいにしてくれて（お礼の言い方）。「しっかりした」＝考えや行動がきちんとしている。
+      en: "Thank you, how thoughtful. Dad and I read it again and again. Dad said, \"She's a sensible girl.\" Come and visit any time."
+    teach: { words: [丁寧, しっかり] }
+    next: last
+
+  # Both are fine.
+  last:
+    type: choice
+    text: お父さんの「しっかりした子だな」。読み返して、顔がゆるんでしまう。
+    source: authored
+    hints:
+      ja: うれしい気持ちをハルトに伝えましょう。
+      note: 「顔がゆるむ」＝うれしくて、自然に笑顔になる。
+      en: '"She''s a sensible girl." I read it again and can''t stop smiling.'
+    options:
+      - text: よかった……。お母さんに、ありがとうって伝えて。
+        en: Thank goodness... Tell your mum thank you.
+        next: h_night
+        effects: { relationships: { partner: 1 } }
+      - text: ほっとした。ハルト、送ってくれてありがとう。
+        en: What a relief. Thanks for sending it, Haruto.
+        next: h_night
+        effects: { relationships: { partner: 1 } }
+
+  h_night:
+    type: line
+    speaker: partner
+    text: おう。今日はチョコ、ありがとな。残りは明日、大事に食べる。おやすみ。
+    source: authored
+    hints:
+      ja: ハルトは、チョコのお礼を言っています。残りのチョコは、明日食べるそうです。
+      note: 「おう」＝うん（男性のくだけた返事）。「残り」＝全部使ったあとに、まだあるもの。
+      en: Yeah. Thanks for the chocolate today. I'll savour the rest tomorrow. Night.
+    teach: { words: [残り] }
+    next: close
+
+  close:
+    type: line
+    text: 長い週末だった。昨日の緊張も、今日の紅梅も、全部いい思い出だ。スマホを置くと、すぐに眠くなった。
+    source: authored
+    hints:
+      ja: 土曜日と日曜日に、いろいろなことがありました。全部いい思い出です。すぐに眠くなりました。
+      note: 「思い出」＝前にあったことで、心に残っていること。「眠い」＝寝たい気持ち。
+      en: "What a long weekend. Yesterday's nerves, today's red plum: all good memories now. As soon as I put my phone down, I'm sleepy."
+    teach: { words: [思い出, 眠い] }
+    next: done
+
+  done:
+    type: end

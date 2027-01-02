@@ -1,0 +1,376 @@
+# Day 112, 昼 at home (Sunday 21 March 2027, 春分の日), all profiles (C; story ruling 8). 佐藤さん brings おはぎ she made
+#   with 美和 for お彼岸; this morning the two of them visited her late husband's grave. Two kinds: あんこ and きなこ.
+# Canon before today: day 91 (美和 lives five minutes away since 28 Feb), day 105 (佐藤さん walks with 美和 every morning;
+#   her wrist is better; the plate went back on 15 Mar), day 77 (美和's lopsided chocolate cookies), day 111 (yesterday
+#   the player went to 月見町 and 月見寺, f-m with ハルト, others alone; this quest does not say with whom). 佐藤さん lives
+#   alone (canon); she speaks plain and warm to the player (わ／の／のよ).
+# New canon (docs/canon.md "Day 112 ohagi"): 佐藤さん's husband (主人) died seven years ago; he loved おはぎ; she still
+#   makes too many out of habit (つい多めに作ることがある). This morning she and 美和 visited his grave (お墓参り); they
+#   made the おはぎ together after; half went home with 美和. Six おはぎ for the player in a タッパー: three あんこ, three
+#   きなこ; the lopsided ones are 美和's. She and her husband went to 月見寺 once when young. Their family calls them
+#   おはぎ all year (some say ぼたもち in spring). 暑さ寒さも彼岸まで.
+# Flow: home → sato_hello (お彼岸、おはぎ) → sato_grave (お墓参り) → sato_husband (ことがある) → reply (choice, both fine) →
+#   sato_miwa (面倒になることもある) → trip (choice, both fine) → sato_tsukimi (主人と行ったことがある) → open_box →
+#   look (choice; etiquette: remarking that some are misshapen → look_slip → look_again) → sato_two (two kinds) → like_q
+#   (typed: あんこ → like_anko; branches きなこ → like_kinako, どちらも → like_both) → sato_name (ぼたもち) → sato_proverb
+#   (tatoeba:147441) → sato_sakura (と思う) → thanks (choice, both fine; sato +1) → sato_bye → close → done.
+# Grammar: review g-koto-ga-aru-mo (sato_husband つい多めに作ることがある, sato_miwa 面倒になることもある), g-to-omou
+#   (sato_sakura 咲くと思うわ). No must-teach point today in this quest (the day's targets are in
+#   day112-new-neighbour-move).
+# Etiquette point: remarking on the shape of homemade food, to the person who made it or her family, can hurt even if it
+#   is meant lightly (hedged).
+# Reads: none. Flags set: none. Relationships: sato +1 (thanks).
+id: day112-ohagi
+title: 昼・佐藤さんのおはぎ
+review: ai-checked
+start: home
+readings:
+  美和: みわ
+  春分の日: しゅんぶんのひ
+  彼岸: ひがん
+  墓参り: はかまいり
+  主人: しゅじん
+  七年: ななねん
+  多め: おおめ
+  二人: ふたり
+  月見寺: つきみでら
+  月見町: つきみちょう
+  若い頃: わかいころ
+  一度: いちど
+  六つ: むっつ
+  三つ: みっつ
+  おはぎ: おはぎ     # merged (kuromoji splits お＋はぎ)
+  あんこ: あんこ
+  ぼたもち: ぼたもち
+  暑さ: あつさ
+  寒さ: さむさ
+  甘さ: あまさ
+  半分: はんぶん
+  一人: ひとり
+  行っ: { reading: いっ, base: 行く }   # 行ってきました (kuromoji reads 行う)
+senses:
+  主人: { id: 1579780, sense: 2 }    # うちの主人: "one's husband"
+  彼岸: { id: 1483100, sense: 1 }    # お彼岸: the equinoctial week
+  崩れる: { id: 1516270, sense: 2 }  # 形が崩れた: "to lose one's shape"
+  あんこ: 1610570                    # red bean paste, not 安固
+  おはぎ: 2075920
+  甘さ: { gloss: "sweetness" }       # 甘い＋さ; JMdict has no separate entry
+nodes:
+  home:
+    type: line
+    text: 春分の日の昼。お茶をいれていると、チャイムが鳴った。佐藤さんが、タッパーを持って立っている。
+    source: authored
+    hints:
+      ja: 今日は祝日の春分の日です。昼にお茶を作っていると、佐藤さんが来ました。
+      note: 「春分の日」＝三月二十日ごろの祝日。昼と夜の長さが、ほとんど同じになる日。「タッパー」＝食べ物を入れる、ふたのついた入れ物。
+      en: Noon on the Spring Equinox holiday. As I'm making tea, the doorbell rings. Mrs Sato is standing there holding a plastic container.
+    teach: { words: [春分の日] }
+    next: sato_hello
+
+  sato_hello:
+    type: line
+    speaker: sato
+    text: こんにちは。今日はお彼岸の中日でしょう。美和と一緒に、おはぎを作ったの。よかったら、食べてね。
+    source: authored
+    hints:
+      ja: 春のお彼岸なので、佐藤さんは娘の美和さんと、おはぎという甘いものを作りました。それを持ってきてくれました。
+      note: 「お彼岸」＝春分の日と秋分の日の前後一週間。お墓参りをする。「中日」＝その真ん中の日。「おはぎ」＝ご飯をあんこなどで包んだお菓子。
+      en: Hello. It's the middle day of the equinox week today, isn't it. Miwa and I made ohagi together. Have some, if you like.
+    teach: { words: [彼岸, おはぎ] }
+    next: sato_grave
+
+  sato_grave:
+    type: line
+    speaker: sato
+    text: 今朝はね、美和と二人で、主人のお墓参りに行ってきたの。いいお天気で、よかったわ。
+    source: authored
+    hints:
+      ja: 今日の朝、佐藤さんは美和さんと、亡くなったご主人のお墓に行きました。
+      note: 「主人」＝ここでは、自分の夫。「墓参り」＝お墓に行って、花やお線香をあげ、手を合わせること。
+      en: This morning, Miwa and I went to visit my husband's grave. The weather was lovely, which was nice.
+    teach: { words: [主人, 墓参り] }
+    next: sato_husband
+
+  sato_husband:
+    type: line
+    speaker: sato
+    text: 主人が亡くなって、もう七年になるわ。おはぎが大好きな人でね。今でも、つい多めに作ることがあるのよ。
+    source: authored
+    hints:
+      ja: ご主人は七年前に亡くなりました。おはぎが好きだったので、佐藤さんは今でも、ときどきたくさん作ってしまいます。
+      note: 「亡くなる」＝「死ぬ」のていねいな言い方。「多め」＝いつもより少し多く。「〜ことがある」＝いつもではないが、ときどき〜する（辞書形＋ことがある）。
+      en: It's been seven years since my husband passed away. He loved ohagi. Even now, I sometimes end up making too many.
+    teach: { words: [亡くなる, 多め], grammar: [g-koto-ga-aru-mo] }
+    next: reply
+
+  # Both fine (no slip).
+  reply:
+    type: choice
+    text: 佐藤さんは、静かに笑っている。
+    source: authored
+    hints:
+      ja: 佐藤さんに答えましょう。どちらでも大丈夫です。
+      note: 「そうだったんですか」＝初めて知ったことに、静かに答える言い方。「きっと」＝たぶん、必ず。
+      en: Mrs Sato is smiling quietly.
+    options:
+      - text: そうだったんですか。おはぎ、ご主人の好きな味なんですね。
+        en: I see. So ohagi was your husband's favourite.
+        next: sato_miwa
+      - text: 美和さんと一緒に行けて、ご主人もきっと喜んでいらっしゃいますね。
+        en: Your husband must be glad you could go together with Miwa.
+        next: sato_miwa
+
+  sato_miwa:
+    type: line
+    speaker: sato
+    text: ふふ、ありがとう。一人だと、ご飯を作るのが面倒になることもあるけど、今は美和がよく来てくれるから。おはぎも、半分は美和が持って帰ったの。
+    source: authored
+    hints:
+      ja: 一人の時は、料理をしたくない日もあります。でも今は美和さんがよく来ます。おはぎの半分は、美和さんが持って帰りました。
+      note: 「面倒」＝手間がかかって、したくない気持ち。「〜こともある」＝そういう時もある。「半分」＝二つに分けた一つ。
+      en: Heh, thank you. On my own, cooking can feel like a chore sometimes, but Miwa comes round a lot now. She took half the ohagi home too.
+    teach: { words: [面倒, 半分], grammar: [g-koto-ga-aru-mo] }
+    next: trip
+
+  # Both fine (no slip); the trip is all-profile (ruling 7), so neither option names a companion.
+  trip:
+    type: choice
+    speaker: sato
+    text: そういえば、昨日は朝早くからお出かけだった？
+    source: authored
+    hints:
+      ja: 昨日どこへ行ったか、佐藤さんが聞いています。昨日は月見町に行きました。
+      note: 「そういえば」＝話していて思い出した時の言葉。「お出かけ」＝出かけること（ていねいな言い方）。
+      en: By the way, you were out early yesterday, weren't you?
+    options:
+      - text: はい、月見町まで日帰りで行ってきました。
+        en: Yes, I went to Tsukimi for the day.
+        next: sato_tsukimi
+      - text: はい。電車で一時間の、月見寺に行ってきました。
+        en: Yes. I went to Tsukimi Temple, an hour away by train.
+        next: sato_tsukimi
+
+  sato_tsukimi:
+    type: line
+    speaker: sato
+    text: 月見寺！ 若い頃、主人と一度行ったことがあるわ。そばがおいしい町よね。懐かしい。
+    source: authored
+    hints:
+      ja: 佐藤さんも若い時に、ご主人と月見寺へ行ったことがあります。昔のことを思い出しています。
+      note: 「若い頃」＝年が若かった時。「〜たことがある」＝前にした経験（た形＋ことがある。「辞書形＋ことがある」とは別の意味）。「懐かしい」＝昔のことを思い出して、うれしく、少しさびしい気持ち。
+      en: Tsukimi Temple! My husband and I went there once when we were young. It's a town with good soba, isn't it. That takes me back.
+    teach: { words: [若い頃, 懐かしい] }
+    next: open_box
+
+  open_box:
+    type: line
+    text: タッパーのふたを開けると、おはぎが六つ並んでいた。きれいな丸いのが三つと、少し形が崩れた大きめのが三つ。
+    source: authored
+    hints:
+      ja: 入れ物の中に、おはぎが六つあります。きれいな形のものと、少し形がくずれたものがあります。
+      note: 「ふた」＝入れ物の上をおおうもの。「並ぶ」＝列になっている。「崩れる」＝ここでは、形が変わって、きれいでなくなる。
+      en: "When I open the lid, there are six ohagi lined up: three neat round ones and three bigger ones that have lost their shape a little."
+    teach: { words: [ふた, 崩れる] }
+    next: look
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong). → look_slip → look_again.
+  look:
+    type: choice
+    text: 何か言おう。
+    source: authored
+    hints:
+      ja: おはぎを見て、何か言いましょう。
+      note: 「手作り」＝自分の手で作ったもの。「形」＝ものの外の様子。
+      en: I'll say something.
+    options:
+      - text: わあ、おいしそう！ ありがとうございます。
+        en: Wow, they look delicious! Thank you.
+        next: sato_two
+      - text: 手作りのおはぎなんて、久しぶりです。ありがとうございます。
+        en: Homemade ohagi, it's been ages. Thank you.
+        next: sato_two
+      - text: こっちの三つは、ちょっと形が崩れてますね。
+        en: These three have lost their shape a bit, haven't they.
+        next: look_slip
+        etiquette:
+          ja: 手作りの食べ物の形について言うと、軽い気持ちでも、作った人や家族は気にすることがあります。まず、お礼やうれしい気持ちを言うほうがいいでしょう。
+          en: Remarking on the shape of homemade food can bother the person who made it, or their family, even if you mean it lightly. Thanks or a happy word comes across better first.
+
+  look_slip:
+    type: line
+    speaker: sato
+    text: ……ああ、それは美和が作ったの。味は同じなのよ。本人には、言わないであげてね。
+    source: authored
+    hints:
+      ja: 形がくずれたおはぎは、美和さんが作ったものでした。佐藤さんは、美和さんには言わないで、と言っています。
+      note: 「本人」＝その人自身。ここでは美和さん。「〜ないであげて」＝その人のために、〜しないで。
+      en: ...Oh, Miwa made those. They taste the same, you know. Don't say anything to her, will you.
+    next: look_again
+
+  look_again:
+    type: choice
+    text: 美和さんのおはぎだったのか。……ちゃんとお礼を言おう。
+    source: authored
+    hints:
+      ja: 悪いことを言ってしまいました。佐藤さんに、お礼を言いましょう。
+      note: 「ちゃんと」＝きちんと。「お礼」＝ありがとうという気持ち。
+      en: So those were Miwa's. ...I should thank her properly.
+    options:
+      - text: すみません。どれもおいしそうです。ありがとうございます。
+        en: Sorry. They all look delicious. Thank you.
+        next: sato_two
+      - text: すみません。手作りのおはぎなんて、久しぶりです。ありがとうございます。
+        en: Sorry. Homemade ohagi, it's been ages. Thank you.
+        next: sato_two
+
+  sato_two:
+    type: line
+    speaker: sato
+    text: あんこのおはぎと、きなこのおはぎ。二種類あるのよ。
+    source: authored
+    hints:
+      ja: おはぎは、あんこのものと、きなこのものがあります。
+      note: 「あんこ」＝小豆を甘く煮たもの。「きなこ」＝大豆を炒って粉にしたもの。「種類」＝同じ仲間の中の、ちがうもの。
+      en: There are two kinds, red bean paste and kinako.
+    teach: { words: [あんこ, きなこ, 種類] }
+    next: like_q
+
+  # Which do you like? Three natural answers, all accepted: あんこ → like_anko; branches: きなこ → like_kinako; both →
+  # like_both. All rejoin at sato_name. A bare はい is in no list (it doesn't answer which).
+  like_q:
+    type: input
+    speaker: sato
+    text: "{player}さんは、どっちが好き？"
+    source: authored
+    hints:
+      ja: あんこときなこ、どちらが好きか答えましょう。「あんこが好きです」「きなこが好きです」「どちらも好きです」のように言えます。
+      note: 「〜が好きです」＝好きなものを言う形。「どちらも」＝二つとも。
+      en: Which do you like?
+    accept:
+      - prefix: ['', 私は、, えっと、私は、, うーん、]
+        core: [あんこが好きです, あんこです, あんこのほうが好きです, あんこがいいです, あんこかな, あんこにします, あんこのほうです, あんこが大好きです, あんこのおはぎが好きです]
+    next: like_anko
+    branches:
+      - accept:
+          - prefix: ['', 私は、, えっと、私は、, うーん、]
+            core: [きなこが好きです, きなこです, きなこのほうが好きです, きなこがいいです, きなこかな, きなこにします, きなこのほうです, きなこが大好きです, きなこのおはぎが好きです]
+        next: like_kinako
+      - accept:
+          - prefix: ['', うーん、, 私は、]
+            core: [どちらも好きです, どっちも好きです, 両方好きです, 両方です, どちらもです, どっちもです, どちらも大好きです, 両方とも好きです, 選べません, どちらも好きなので、選べません]
+        next: like_both
+
+  like_anko:
+    type: line
+    speaker: sato
+    text: あら、主人と同じ。あんこはね、昨日の夜、美和と二人で小豆から煮たのよ。
+    source: authored
+    hints:
+      ja: ご主人も、あんこが好きでした。あんこは、昨日の夜、小豆を煮て作ったそうです。
+      note: 「小豆」＝赤い小さい豆。あんこを作る。「煮る」＝水などに入れて、火にかけて作る。
+      en: Oh, same as my husband. Miwa and I made the paste from scratch last night, cooking the azuki beans.
+    teach: { words: [小豆, 煮る] }
+    next: sato_name
+
+  like_kinako:
+    type: line
+    speaker: sato
+    text: あら、美和と同じ。きなこのは、美和が子どもの頃から好きなのよ。
+    source: authored
+    hints:
+      ja: 美和さんも、子どもの時から、きなこのおはぎが好きです。
+      note: 「子どもの頃」＝子どもだった時。
+      en: Oh, same as Miwa. She's loved the kinako ones since she was little.
+    teach: { words: [子ども] }
+    next: sato_name
+
+  like_both:
+    type: line
+    speaker: sato
+    text: ふふ、それがいちばん。三つずつ入れたから、どちらも食べてね。
+    source: authored
+    hints:
+      ja: 両方好きなのがいちばんいい、と佐藤さんが言っています。どちらも三つずつあります。
+      note: 「〜ずつ」＝同じ数を、それぞれ。
+      en: Heh, that's the best answer. I put in three of each, so have both.
+    next: sato_name
+
+  sato_name:
+    type: line
+    speaker: sato
+    text: 春はぼたもち、秋はおはぎって言う人もいるけど、うちは昔から、ずっと「おはぎ」なの。
+    source: authored
+    hints:
+      ja: 春のものを「ぼたもち」、秋のものを「おはぎ」と呼ぶ人もいます。佐藤さんの家では、いつも「おはぎ」です。
+      note: 「ぼたもち」＝おはぎと同じお菓子の、べつの呼び方。春の牡丹の花から来た名前だと言われる。
+      en: Some people call them botamochi in spring and ohagi in autumn, but in our family they've always been ohagi.
+    teach: { words: [ぼたもち] }
+    next: sato_proverb
+
+  sato_proverb:
+    type: line
+    speaker: sato
+    text: 暑さ寒さも彼岸まで。
+    source: tatoeba:147441
+    hints:
+      ja: 夏の暑さも冬の寒さも、お彼岸のころまでで終わる、という昔からの言葉です。
+      note: 「暑さ」＝暑いこと。「寒さ」＝寒いこと。「〜まで」＝そこで終わる。
+      en: The heat and the cold last only until the equinox.
+    teach: { words: [暑さ, 寒さ] }
+    next: sato_sakura
+
+  sato_sakura:
+    type: line
+    speaker: sato
+    text: 昔から、そう言うでしょう。これからは、だんだん暖かくなるわね。桜も、もうすぐ咲くと思うわ。
+    source: authored
+    hints:
+      ja: お彼岸のあとは、少しずつ暖かくなります。桜も、もうすぐ咲くだろう、と佐藤さんは思っています。
+      note: 「だんだん」＝少しずつ。「〜と思う」＝自分の考えや、これからのことを言う形。
+      en: That's what they've always said, isn't it. It'll get warmer bit by bit from now on. I think the cherry blossoms will be out soon too.
+    teach: { words: [だんだん], grammar: [g-to-omou] }
+    next: thanks
+
+  # Both fine; sato +1 on either.
+  thanks:
+    type: choice
+    text: 佐藤さんの手が、少し小豆のにおいがした。
+    source: authored
+    hints:
+      ja: 佐藤さんに、最後にお礼を言いましょう。どちらでも大丈夫です。
+      note: 「いただく」＝「食べる」「もらう」の謙譲語。「タッパー」＝ふたのついた入れ物。
+      en: Mrs Sato's hands smell faintly of azuki beans.
+    options:
+      - text: 大切にいただきます。タッパーは、洗ってお返しします。
+        en: I'll enjoy every one. I'll wash the container and bring it back.
+        next: sato_bye
+        effects: { relationships: { sato: 1 } }
+      - text: ありがとうございます。美和さんにも、よろしくお伝えください。
+        en: Thank you. Please give Miwa my regards too.
+        next: sato_bye
+        effects: { relationships: { sato: 1 } }
+
+  sato_bye:
+    type: line
+    speaker: sato
+    text: はいはい。じゃあ、またね。お茶の時間に、ゆっくり食べてちょうだい。
+    source: authored
+    hints:
+      ja: 佐藤さんは帰ります。お茶を飲む時に、ゆっくり食べてね、と言っています。
+      note: 「ゆっくり」＝急がないで。「〜てちょうだい」＝〜てください（親しい人に、やわらかく言う）。
+      en: Right you are. Well, see you. Enjoy them slowly with your tea.
+    next: close
+
+  close:
+    type: line
+    text: いれたばかりのお茶と一緒に、おはぎを一つ食べた。やさしい甘さだ。今日は、昼と夜の長さが、ほとんど同じになる日らしい。
+    source: authored
+    hints:
+      ja: お茶を飲みながら、おはぎを一つ食べました。あまり甘すぎない、いい味です。今日は、昼と夜がだいたい同じ長さの日です。
+      note: 「〜たばかり」＝〜してから、まだ時間がたっていない。「甘さ」＝甘いこと、その程度。「ほとんど」＝だいたい全部。
+      en: I eat one of the ohagi with the tea I've just made. A gentle sweetness. Apparently today is the day when daytime and night-time are almost the same length.
+    teach: { words: [甘さ] }
+    next: done
+
+  done:
+    type: end

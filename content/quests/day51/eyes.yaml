@@ -1,0 +1,361 @@
+# Day 51, 夕方 at 駅前のクリニック (Tuesday 19 January 2027; station away slot `clinic`, all profiles; D B T). Story ruling 5:
+#   the clinic by the station (day 11; day 45 was its orthopaedics day) has an eye doctor (眼科の先生, `ganka`) on Tuesday
+#   evenings, 五時 to 七時. A short break, not leaving on time: she asked 部長 that morning to let her slip out for an
+#   hour (一時間だけ抜けさせてもらった) and goes back to the office afterwards (day51-kohai-overwork, 夜). Her eyes have
+#   itched and felt dry since last week (the screens all day; the day-51 news: the dry winter air), worse after
+#   yesterday's overtime. She doesn't wear contact lenses. Diagnosis: dry eye and eye strain (ドライアイ, 眼精疲労); eye
+#   drops four times a day; every twenty minutes look at something far away for about twenty seconds; don't rub; use a
+#   humidifier (she has one at home from day 11).
+# Flow: arrive (五時半; 目がかゆくてしょうがない) → reception (typed: 目がかゆくて…) → monshin (診察券, 保険証, 問診票) →
+#   form (document: 眼科の問診票 ①症状 ②いつから ③コンタクトレンズ ④画面を見る時間) → form_hours (typed: 十時間ぐらい;
+#   any realistic 八〜十五時間) → called → doc_where (point, body-front: either eye; both itch) → doc_how (typed target
+#   目がかゆくてしょうがないです／しかたがないです; a plain 目がかゆいです branches to doc_plain, where the doctor echoes it)
+#   → exam → diag (ドライアイ, 眼精疲労; dry air; fewer blinks at a screen) → doc_sleep (choice, both fine; one option
+#   says 眠くてしかたがない) → sleep_reply → advice (二十分ごとに遠くを見る; don't rub; a humidifier) → humid (choice,
+#   both fine: the one at home / a small one for her desk) → rx (目薬, 一日四回, 一滴ずつ; the pharmacy next door) →
+#   reception_out (お大事にどうぞ) → bye (choice, etiquette: answering お大事に back → bye_again) → close (back at the
+#   office at 六時半; she looks at a far-off building) → end.
+# Grammar (coverage map row for day 51, status new; note created here):
+#   g-te-shouganai (vault "～てしょうがない・てしかたがない (sietamattoman)"): arrive (目がかゆくてしょうがない), doc_plain
+#     (かゆくてしかたがない), diag (かゆくてしょうがないのは), sleep_reply (眠くてしかたがない); typed in doc_how.
+#   Review: g-sasete-moraemasen-ka (arrive: 抜けさせてもらった), g-nakucha-nakya (close: 忘れないようにしなきゃ).
+# Carried over: 受付, 問診票, 保険証, 診察券 (days 11, 45), 加湿器 (day 11), 症状 (day 11), 処方箋 (day 11).
+# Registers: 受付 接客敬語; 眼科の先生 polite and calm (です／ます); the player polite.
+# Etiquette point: お大事に is said to someone unwell; saying it back to the receptionist sounds odd; people answer
+#   ありがとうございます (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 51 eyes").
+id: day51-eyes
+title: 夕方・眼科
+review: ai-checked
+start: arrive
+readings:
+  一月十九日: いちがつじゅうくにち
+  五時半: ごじはん
+  六時半: ろくじはん
+  五時: ごじ
+  七時: しちじ
+  一時間: いちじかん
+  二十分: にじゅっぷん
+  二十秒: にじゅうびょう
+  一日四回: いちにちよんかい
+  一滴: いってき
+  眼科: がんか
+  診察券: しんさつけん
+  保険証: ほけんしょう
+  問診票: もんしんひょう
+  診察室: しんさつしつ
+  充血: じゅうけつ
+  眼精疲労: がんせいひろう
+  加湿器: かしつき
+  目薬: めぐすり
+  処方箋: しょほうせん
+  お大事に: おだいじに   # merged set phrase (teach word)
+  ①: いち
+  ②: に
+  ③: さん
+  ④: よん
+senses:
+  抜ける: { id: 1478200, sense: 4 }     # 一時間だけ抜ける: "to leave (e.g. a meeting)"
+  さす: { id: 1609820, sense: 1 }       # 目薬をさす (点す): "to pour; to add (liquid)" — putting drops in
+  約: { id: 1538100, sense: 1 }         # 約十時間: "approximately; about"
+  ひく: { id: 1169250, sense: 6 }       # 風邪をひく: 引く sense 6 "to catch (a cold)"
+  お大事に: 1002390                     # "take care of yourself; get well soon"
+  ひどい: { id: 1602060, sense: 3 }     # もっとひどくなった: "very bad; terrible"
+  まばたき: { id: 1580190, sense: 1 }   # まばたきが減る: "blink (of eyes)"
+nodes:
+  arrive:
+    type: line
+    text: 一月十九日、火曜日の五時半。部長に一時間だけ抜けさせてもらって、駅前のクリニックに来た。火曜日の夕方は、眼科の日だ。先週から、目がかゆくてしょうがない。昨日の残業で、もっとひどくなった。
+    source: authored
+    hints:
+      ja: 仕事の途中で、一時間だけ会社を出て、病院に来ました。先週から目がとてもかゆいです。昨日、遅くまで仕事をして、もっと悪くなりました。
+      note: 「抜ける」＝ここでは、仕事や集まりから、少しの間いなくなる。「抜けさせてもらう」＝抜けることを許してもらう。「眼科」＝目の病気を見る科。「〜てしょうがない」＝がまんできないぐらい、とても〜。
+      en: Tuesday, 19 January, half past five. The department head let me slip out for an hour, and I've come to the clinic by the station. Tuesday evening is eye-doctor day. Since last week my eyes have been itching like crazy. Yesterday's overtime made it worse.
+    teach: { words: [抜ける, 眼科, かゆい, ひどい], grammar: [g-te-shouganai, g-sasete-moraemasen-ka] }
+    next: reception
+
+  # Why she has come: 目がかゆくて／目がかゆいんです (+ 先週から), 目が乾いて, 眼科をお願いします, 診ていただけますか;
+  # also the target (目がかゆくてしょうがなくて). Rejected: こんにちは, はい, 腰が痛くて (the wrong complaint).
+  reception:
+    type: input
+    speaker: 受付
+    text: こんばんは。今日は、どうされましたか？
+    source: authored
+    hints:
+      ja: どうして来たのか、受付の人に言いましょう。「目がかゆくて……」と言えます。
+      note: 「どうされましたか」＝「どうしましたか」のていねいな言い方。「〜くて」で文を終わらせると、やわらかい言い方になります。
+      en: Good evening. What brings you in today?
+    accept:
+      - prefix: ['', 先週から, 先週からずっと, 最近, 最近ちょっと]
+        core: [目がかゆくて, 目がかゆいんです, 目がかゆいです, 目がかゆいんですが, 目がかゆいんですけど, 目がかゆくて来ました, 目がかゆくてしょうがなくて, 目がかゆくてしかたがなくて,
+          目がかゆくてしょうがないんです, 目がかゆくて、乾いて, 目が乾いて, 目が乾くんです, 目がかゆくて、診ていただけますか, 目がかゆいので、診ていただけますか, 目がかゆいので、診てもらえますか,
+          目が疲れて, 目が疲れているみたいで, 目の調子が悪くて, 目が赤くて, 目がかゆくて、眼科に来ました]
+      - prefix: ['', こんばんは。]
+        core: [眼科をお願いします, 眼科の診察をお願いします, 眼科をお願いしたいんですが, 目を診ていただきたいんですが, 目を診ていただけますか, 目を診てもらえますか, 目がかゆいので、眼科をお願いします]
+    next: monshin
+
+  monshin:
+    type: line
+    speaker: 受付
+    text: 眼科ですね。診察券と保険証をお願いします。それから、こちらの問診票にご記入ください。
+    source: authored
+    hints:
+      ja: 目の先生ですね。前にもらったカードと保険証を出してください。この紙に、目のことを書いてください。
+      note: 「診察券」＝その病院でもらう、自分のカード。「問診票」＝病気について答える紙。「ご記入ください」＝書いてください。
+      en: The eye doctor, then. Your patient card and insurance card, please. And please fill in this questionnaire.
+    next: form
+
+  form:
+    type: line
+    style: document
+    text: |-
+      問診票（眼科）
+      ①どんな症状がありますか。　かゆい　・　痛い　・　乾く　・　充血　・　見えにくい
+      ②いつからですか。
+      ③コンタクトレンズ　使っている　・　使っていない
+      ④一日に、パソコンやスマホの画面を見る時間　約（　　）時間
+    source: authored
+    hints:
+      ja: ①は「かゆい」と「乾く」に丸をつけます。②は「先週から」。③コンタクトレンズは使っていません。④は、一日に画面を見る時間です。
+      note: 「症状」＝病気の時の、体の様子。「乾く」＝水分がなくなる。「充血」＝目が赤くなること。「約」＝だいたい。
+      en: "Questionnaire (ophthalmology): 1. What symptoms do you have? itchy / painful / dry / red / hard to see. 2. Since when? 3. Contact lenses: yes / no. 4. Time spent looking at computer or phone screens per day: about ( ) hours"
+    teach: { words: [乾く, 充血, 約] }
+    next: form_hours
+
+  # ④ hours a day at screens: any realistic number from 八 to 十五 (she works at a PC all day and uses her phone at
+  # home; the scene doesn't pin it), with ぐらい／くらい／です／以上 (11 also written in digits: the engine does not credit
+  # 11時間 against 十一時間). Rejected: numbers under 八 (the scene says all day),
+  # 先週から (that is ②), かゆい (①).
+  form_hours:
+    type: input
+    text: ①は「かゆい」と「乾く」に丸、②は「先週から」、③は「使っていない」。会社では、一日中パソコンの前だ。家でもスマホを見る。④には、何時間と書こう？
+    source: authored
+    hints:
+      ja: 会社で九時から六時まで、それに残業と、家のスマホです。「十時間ぐらい」と書きましょう。
+      note: 「一日中」＝朝から夜まで、ずっと。「約十時間」＝だいたい十時間。
+      en: I circle "itchy" and "dry" under 1, write "since last week" under 2, "no" under 3. At the office I'm in front of a computer all day, and at home I look at my phone too. How many hours should I write under 4?
+    accept:
+      - 十時間ぐらい
+      - prefix: ['', 約, だいたい]
+        core: [八時間, 八時間ぐらい, 八時間くらい, 八時間です, 八時間ぐらいです, 八時間以上, 九時間, 九時間ぐらい, 九時間くらい, 九時間です, 九時間ぐらいです, 九時間以上, 十時間, 十時間ぐらい, 十時間くらい, 十時間です, 十時間ぐらいです, 十時間以上, 十一時間, 十一時間ぐらい, 十一時間くらい, 十一時間です, 十一時間ぐらいです, 十一時間以上, 11時間, 11時間ぐらい, 11時間くらい, 11時間です, 11時間ぐらいです, 11時間以上, 十二時間, 十二時間ぐらい, 十二時間くらい, 十二時間です, 十二時間ぐらいです, 十二時間以上, 十三時間, 十三時間ぐらい, 十三時間くらい, 十三時間です, 十三時間ぐらいです, 十三時間以上, 十四時間, 十四時間ぐらい, 十四時間くらい, 十四時間です, 十四時間ぐらいです, 十四時間以上, 十五時間, 十五時間ぐらい, 十五時間くらい, 十五時間です, 十五時間ぐらいです, 十五時間以上]
+    next: called
+
+  called:
+    type: line
+    text: 待合室で二十分ぐらい待って、名前を呼ばれた。診察室に入ると、眼科の先生が問診票を見て、「どうぞ」と言った。
+    source: authored
+    hints:
+      ja: 少し待ったあと、名前が呼ばれました。目の先生の部屋に入りました。
+      note: 「待合室」＝病院で、順番を待つ部屋。「診察室」＝医者が病気を見る部屋。
+      en: After about twenty minutes in the waiting room, my name was called. When I went into the consulting room, the eye doctor looked at my questionnaire and said, "Come in."
+    next: doc_where
+
+  doc_where:
+    type: point
+    map: body-front
+    speaker: ganka
+    text: 目がかゆいんですね。どちらの目ですか？ 指でさしてください。
+    source: authored
+    hints:
+      ja: 両方の目がかゆいです。体の絵の、目のところをさしましょう。どちらの目でもいいです。
+      note: 「どちら」＝二つのうちの、どれ。「指でさす」＝指で、その場所を見せる。
+      en: So your eyes are itchy. Which eye? Please point to it.
+    accept: [eye-r, eye-l]
+    next: doc_how
+
+  # The target: 目がかゆくてしょうがないです／しかたがないです (also 乾いて, 疲れて, 両方とも…). A plain description
+  # (目がかゆいです, 両方かゆいです, 目が乾きます) is correct too and branches to doc_plain, where the doctor echoes it
+  # with しかたがない. Rejected: はい, 右です (doc_where already asked), 痛いです (not her symptom), かゆくないです.
+  doc_how:
+    type: input
+    speaker: ganka
+    text: 両方ですか。どんな感じですか？
+    source: authored
+    hints:
+      ja: 「両方とも、目がかゆくてしょうがないです」と言いましょう。
+      note: 「〜くてしょうがない」「〜くてしかたがない」＝がまんできないぐらい、とても〜（かゆい → かゆくてしょうがない）。「両方」＝二つとも。
+      en: Both? What does it feel like?
+    accept:
+      - 両方とも、目がかゆくてしょうがないです
+      - prefix: ['', 両方とも, はい、両方とも, はい、, 両方, 夕方になると, 夜になると, 一日中, とにかく]
+        core: [目がかゆくてしょうがないです, 目がかゆくてしかたがないです, 目がかゆくてしかたないです, 目がかゆくてしょうがないんです, 目がかゆくてしかたがないんです,
+          かゆくてしょうがないです, かゆくてしかたがないです, かゆくてしかたないです, かゆくてしょうがないんです, かゆくてしょうがない,
+          目が乾いてしょうがないです, 目が乾いてしかたがないです, 乾いてしょうがないです, 目が疲れてしょうがないです, 目が疲れてしかたがないです,
+          目がかゆくて乾いて、しょうがないです, 目がかゆくてしょうがなくて、乾いています, かゆくてしょうがなくて、乾いた感じもします]
+    next: exam
+    branches:
+      - accept:
+          - prefix: ['', 両方とも, はい、両方とも, はい、, 両方]
+            core: [目がかゆいです, かゆいです, 目がとてもかゆいです, とてもかゆいです, すごくかゆいです, 目が乾きます, 目が乾いています, 目が疲れています,
+              かゆくて、乾いています, 目がかゆくて、乾いた感じがします, かゆくて、目が乾きます]
+        next: doc_plain
+
+  doc_plain:
+    type: line
+    speaker: ganka
+    text: かゆくてしかたがない、という感じですね。それは、つらいですね。
+    source: authored
+    hints:
+      ja: 先生は、「とてもかゆくて、がまんできない」ということが分かりました。
+      note: 「〜くてしかたがない」＝がまんできないぐらい、とても〜。「〜という感じ」＝そのような様子。
+      en: So it itches unbearably. That must be hard.
+    teach: { grammar: [g-te-shouganai] }
+    next: exam
+
+  exam:
+    type: line
+    text: 先生は、明るいライトで私の目を見た。「少し下を見てください」「上を見てください」。
+    source: authored
+    hints:
+      ja: 先生は、ライトを使って目を調べました。
+      note: 「ライト」＝明かり。「下を見る」＝目を下に向ける。
+      en: The doctor examined my eyes with a bright light. "Look down a little, please." "Now look up."
+    next: diag
+
+  diag:
+    type: line
+    speaker: ganka
+    text: 目が乾いて、少し充血していますね。ドライアイと、目の疲れ、眼精疲労でしょう。冬は空気が乾燥していますし、画面を長く見ていると、まばたきが減るんです。かゆくてしょうがないのは、そのせいですね。
+    source: authored
+    hints:
+      ja: 目が乾いて、赤くなっています。冬は空気が乾いていて、画面を見ていると目をあまり閉じないので、目が乾きます。
+      note: 「ドライアイ」＝目が乾く病気。「眼精疲労」＝目がとても疲れること。「乾燥」＝乾いていること。「まばたき」＝目を閉じて、すぐ開けること。「減る」＝少なくなる。「〜のせい」＝悪いことの理由。
+      en: Your eyes are dry and a little bloodshot. It's dry eye, and eye strain. The air is dry in winter, and when you look at a screen for a long time, you blink less. That's why they itch so much.
+    teach: { words: [ドライアイ, 眼精疲労, 乾燥, まばたき, 減る], grammar: [g-te-shouganai] }
+    next: doc_sleep
+
+  # Both replies are fine (no slip).
+  doc_sleep:
+    type: choice
+    speaker: ganka
+    text: 最近、よく眠れていますか？
+    source: authored
+    hints:
+      ja: 先生は、夜よく寝られているか聞いています。最近、残業で寝る時間が少ないです。
+      note: 「眠れる」＝眠ることができる。
+      en: Have you been sleeping well lately?
+    options:
+      - text: いいえ、残業で寝るのが遅くて、昼間は眠くてしかたがないんです。
+        en: No, I go to bed late because of overtime, and I can hardly stay awake during the day.
+        next: sleep_reply
+      - text: 今週は、ちょっと寝不足です。
+        en: I'm a bit short on sleep this week.
+        next: sleep_reply
+
+  sleep_reply:
+    type: line
+    speaker: ganka
+    text: 寝不足も、目によくないですよ。眠くてしかたがない時は、少し目を閉じて休むだけでも違います。
+    source: authored
+    hints:
+      ja: よく寝ないと、目にも悪いです。とても眠い時は、目を閉じて少し休むといいです。
+      note: 「寝不足」＝寝る時間が足りないこと。「眠くてしかたがない」＝がまんできないぐらい眠い。「違う」＝ここでは、よくなる。
+      en: Lack of sleep isn't good for your eyes either. When you're terribly sleepy, even just closing your eyes and resting a little makes a difference.
+    teach: { words: [寝不足], grammar: [g-te-shouganai] }
+    next: advice
+
+  advice:
+    type: line
+    speaker: ganka
+    text: それから、仕事の時は、二十分ごとに、二十秒ぐらい遠くを見てください。窓の外のビルなどでいいですよ。かゆくても、目はこすらないでくださいね。部屋が乾燥していたら、加湿器を使うといいでしょう。
+    source: authored
+    hints:
+      ja: 仕事をする時は、二十分に一回、遠くのものを二十秒見ます。目をこすってはいけません。部屋が乾いていたら、加湿器を使います。
+      note: 「〜ごとに」＝〜の時間がたつたびに。「遠く」＝遠い所。「こする」＝手で強く何回もさわる。「加湿器」＝部屋の空気に水分を出す機械。
+      en: Also, when you're working, look at something far away for about twenty seconds every twenty minutes. A building outside the window is fine. Even if they itch, please don't rub your eyes. If your room is dry, a humidifier would help.
+    teach: { words: [遠く, こする, 加湿器] }
+    next: humid
+
+  # Both replies are fine (no slip).
+  humid:
+    type: choice
+    text: 加湿器は、風邪をひいた時に買ったものが家にある。何と言おう？
+    source: authored
+    hints:
+      ja: 加湿器は、十二月に風邪をひいた時に買いました。家にあります。
+      note: 「風邪をひく」＝風邪の病気になる。
+      en: I have a humidifier at home, the one I bought when I had a cold. What should I say?
+    options:
+      - text: 家に加湿器があるので、毎晩使います。
+        en: I have one at home, so I'll use it every night.
+        next: rx
+      - text: 家にはあるので、会社の机にも、小さいのを置こうと思います。
+        en: I have one at home, so I think I'll put a small one on my desk at work too.
+        next: rx
+
+  rx:
+    type: line
+    speaker: ganka
+    text: いいですね。目薬を出しておきます。一日四回、両方の目に一滴ずつさしてください。一週間たってもよくならなかったら、また来てくださいね。
+    source: authored
+    hints:
+      ja: 目に入れる薬を出します。一日に四回、右と左の目に、一つぶずつ入れます。一週間でよくならなかったら、また来ます。
+      note: 「目薬」＝目に入れる薬。「一滴」＝水などの、一つぶ。「〜ずつ」＝同じ数を、それぞれに。「目薬をさす」＝目薬を目に入れる。
+      en: Good. I'll prescribe some eye drops. Put one drop in each eye four times a day. If it's no better after a week, come back.
+    teach: { words: [目薬, 一滴, さす] }
+    next: reception_out
+
+  reception_out:
+    type: line
+    speaker: 受付
+    text: こちらが処方箋です。お薬は、隣の薬局でお受け取りください。お大事にどうぞ。
+    source: authored
+    hints:
+      ja: 薬の紙をもらいました。薬は、隣の薬局でもらいます。
+      note: 「処方箋」＝医者が書いた、薬の紙。「お受け取りください」＝もらってください（ていねい）。「お大事に」＝体を大切にしてください。病気の人に言う言葉。
+      en: Here's your prescription. Please pick up your medicine at the pharmacy next door. Take care.
+    teach: { words: [処方箋, お大事に] }
+    next: bye
+
+  bye:
+    type: choice
+    text: 処方箋を受け取った。何と言おう？
+    source: authored
+    hints:
+      ja: お礼を言って、帰りましょう。
+      note: 「受け取る」＝渡されたものを、もらう。
+      en: I take the prescription. What should I say?
+    options:
+      - text: ありがとうございます。
+        en: Thank you.
+        next: close
+      - text: ありがとうございました。失礼します。
+        en: Thank you very much. Goodbye.
+        next: close
+      - text: お大事に。
+        en: Take care.
+        next: bye_again
+        etiquette:
+          ja: 「お大事に」は、病気やけがの人に言う言葉です。受付の人に同じ言葉を返すと、少し変に聞こえます。「ありがとうございます」と言う人がほとんどです。
+          en: お大事に is said to someone who is ill or hurt. Saying it back to the receptionist sounds a little odd; most people just say thank you.
+
+  bye_again:
+    type: choice
+    text: 受付の人が、少しにっこりした。あ、病気なのは私のほうだ。もう一度、言い直そう。
+    source: authored
+    hints:
+      ja: 「お大事に」は、病気の人に言う言葉です。お礼を言いましょう。
+      note: 「にっこりする」＝うれしそうに、少し笑う。「言い直す」＝もう一度、ちがう言い方で言う。
+      en: The receptionist gives a little smile. Oh, I'm the one who's unwell. I'll say it again.
+    options:
+      - text: ありがとうございます。
+        en: Thank you.
+        next: close
+      - text: ありがとうございました。失礼します。
+        en: Thank you very much. Goodbye.
+        next: close
+
+  close:
+    type: line
+    text: 隣の薬局で目薬をもらって、六時半に会社に戻った。席に座る前に、窓の外の遠くのビルを見た。二十分ごとに、遠くを見る。忘れないようにしなきゃ。
+    source: authored
+    hints:
+      ja: 薬をもらって、会社に帰りました。先生に言われたとおり、遠くを見ました。
+      note: 「隣」＝すぐ横。「〜ようにしなきゃ」＝〜ようにしなければ（いけない）。
+      en: I picked up the eye drops at the pharmacy next door and got back to the office at half past six. Before sitting down, I looked out of the window at a far-off building. Look at something far away every twenty minutes. I mustn't forget.
+    teach: { grammar: [g-nakucha-nakya] }
+    next: done
+
+  done:
+    type: end

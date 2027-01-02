@@ -1,0 +1,328 @@
+# Day 175, 昼 at home (Sunday 23 May 2027; all profiles; story ruling 8; D). News 175: cloudy, rain only from late at
+#   night; 衣替え: school and office uniforms change to summer on Tue 1 June; wash and dry winter clothes well before
+#   putting them away and add 防虫剤; in 梅雨 closets get damp, so open them on fine days. The player does her own change:
+#   the spring clothes fill the closet, so the summer ones won't fit (入り切れない); the 夏物 case from the bottom shelf
+#   of the 押し入れ; last summer's white short-sleeved shirt has a yellow stain on the collar (sweat left in); she
+#   washes it again and hangs it out before the rain. The 防虫剤 box (document). 佐藤さん knocks with 新じゃが from a
+#   relative (one person can't eat them all; tonight is 美和さん's first lesson, 肉じゃが). Offering to pay is the slip.
+# Canon before today: day 118 / 140 (the spring change: winter things in a 衣装ケース with two 防虫剤 on the top shelf of
+#   the 押し入れ, labelled 「冬物　四月十八日」; one light 上着 left out), day 118 (資源ゴミ（古着） 第１・第３水, not on rainy
+#   days), day 168 (the winter 掛け布団 in the 押し入れ), day 167 (美和さん's Sunday lessons from today; 肉じゃが first,
+#   her late father's favourite; 佐藤さん: start by watching; the glass 風鈴 inside the window), day 12 / 155 (お互い様).
+# Flow: open (Tatoeba) → news → closet (入り切れない: target) → c_start (choice, both fine) → oshiire → shirt → stain
+#   (がち: target) → box (document) → c_shirt (choice, both fine) → rain (がち: target) → chime → sato (食べ切れない:
+#   target) → c_gift (choice; etiquette: offering to pay → slip → c_gift_again) → sato_tip (がち: target) → sato_miwa
+#   (教え切れない: target) → c_miwa (choice, both fine) → finish → close → done.
+# Grammar (bring-back targets, every profile, no variants):
+#   g-kirenai: closet (夏の服を出しても、これでは入り切れない), sato (一人じゃ食べ切れない), sato_miwa (一回では、とても教え
+#     切れない). New vs day91 (boxes and pizza at 美和さん's move).
+#   g-gachi: stain (汗の汚れは、…黄色くなりがち), rain (梅雨に入ると、…部屋干しになりがち), sato_tip (押し入れは、湿気がこもり
+#     がち). New vs day127 (the health-check questionnaire).
+# Speech: 佐藤さん polite and warm (〜ね, 〜のよ, 〜わよ); the player polite to her; narration plain with no first person
+#   (so no male variants).
+# Etiquette point (hedged): when a neighbour shares food she was given (おすそ分け), offering to pay can feel distant;
+#   people usually just thank her, and may return the kindness later.
+# validate warnings kept: 六月一日／五月二十三日／六か月 (merged dates and a duration), 衣装ケース (merged; not taught),
+#   部屋干し (authored gloss), せる (お返しさせて; not taught).
+# New canon (docs/canon.md "Day 175 summer clothes"). Reads: none. Flags set: none. Relationship sato +1 on c_miwa.
+id: day175-summer-clothes
+title: 昼・夏服を出す
+review: ai-checked
+start: open
+readings:
+  衣替え: ころもがえ
+  六月一日: ろくがつついたち
+  一日: ついたち
+  夏服: なつふく
+  春物: はるもの
+  夏物: なつもの
+  冬物: ふゆもの
+  押し入れ: おしいれ
+  お互い様: おたがいさま
+  掛け布団: かけぶとん
+  衣装ケース: いしょうけーす
+  半袖: はんそで
+  襟: えり
+  防虫剤: ぼうちゅうざい
+  効き目: ききめ
+  六か月: ろっかげつ
+  新じゃが: しんじゃが
+  肉じゃが: にくじゃが
+  美和: みわ
+  部屋干し: へやぼし
+  資源ゴミ: しげんごみ
+  第一水曜日: だいいちすいようび
+  五月二十三日: ごがつにじゅうさんにち
+  三時: さんじ
+  風鈴: ふうりん
+senses:
+  段: { id: 1633690, sense: 2 }         # 押し入れの下の段: "shelf, tier"
+  衣替え: { id: 1593470, sense: 1 }
+  こもる: { id: 1593430, sense: 3 }     # 湿気がこもる: "to fill a space (of a gas, smell); to be stuffy"
+  通す: { id: 1432900, sense: 1 }       # 風を通す: "to let through"
+  部屋干し: { gloss: "drying laundry indoors" }
+  新じゃが: 1639260
+nodes:
+  open:
+    type: line
+    text: 日曜日の昼。クローゼットを開けて、ため息が出た。そろそろ衣替えしなくちゃ。
+    source: authored  # adapted from tatoeba:1175011 (そろそろ衣替えしなくちゃ。 kept as its last sentence)
+    hints:
+      ja: 日曜日です。季節が変わるので、服を入れかえる時期です。
+      note: 「衣替え」＝季節に合わせて、服を入れかえること。「〜なくちゃ」＝〜なくてはいけない（話し言葉）。
+      en: Sunday noon. I open the closet and sigh. It's about time I changed over my clothes for the season.
+    teach: { words: [衣替え] }
+    next: news
+
+  news:
+    type: line
+    text: 今朝のニュースでも、来週の六月一日から、学校や会社の制服が夏服に変わると言っていた。
+    source: authored
+    hints:
+      ja: ニュースによると、六月一日から、学校や会社の人は、夏の服を着ます。
+      note: 「制服」＝学校や会社で、みんなが同じように着る服。「夏服」＝夏に着る服。
+      en: "The news this morning said it too: from 1 June next week, school and company uniforms change to summer ones."
+    teach: { words: [制服, 夏服] }
+    next: closet
+
+  closet:
+    type: line
+    text: クローゼットは、春物のカーディガンや長袖のシャツで、もういっぱいだ。夏の服を出しても、これでは入り切れない。
+    source: authored
+    hints:
+      ja: クローゼットには、春の服がたくさんあります。夏の服を出しても、全部は入りません。
+      note: 「春物」＝春に着る服。「〜切れない」＝多すぎて、全部は〜できない。「長袖」＝手首まである袖。
+      en: The closet is already full of spring cardigans and long-sleeved shirts. Even if I get the summer clothes out, they won't all fit like this.
+    teach: { words: [春物], grammar: [g-kirenai] }
+    next: c_start
+
+  # Both fine (not tracked); either way the 夏物 case comes out first.
+  c_start:
+    type: choice
+    text: どこから始めよう。
+    source: authored
+    hints:
+      ja: 何から始めますか。どちらを選んでもいいです。
+      note: 「分ける」＝いくつかに、別々にする。
+      en: Where to start?
+    options:
+      - text: まず、押し入れから夏物を出そう。
+        en: First, get the summer things out of the closet space.
+        next: oshiire
+      - text: もう着ない服を分けてから、夏物を出そう。
+        en: Sort out what I don't wear any more, then get the summer things out.
+        next: oshiire
+
+  oshiire:
+    type: line
+    text: 押し入れの上の段には、四月にしまった冬物のケースと、先週洗った掛け布団。下の段から、「夏物」と書いた衣装ケースを引っぱり出した。
+    source: authored
+    hints:
+      ja: 押し入れの上には、冬の服と布団があります。下から、夏の服の箱を出しました。
+      note: 「段」＝たなの、一つ一つの高さ。「しまう」＝物を、決まった所に入れておく。「引っぱり出す」＝引いて、外に出す。
+      en: On the top shelf of the futon cupboard are the winter case I put away in April and the duvet I washed last week. From the bottom shelf I haul out the clothes case labelled "Summer".
+    teach: { words: [段] }
+    next: shirt
+
+  shirt:
+    type: line
+    text: いちばん上に、去年の夏によく着た、白い半袖のシャツがあった。……あれ？ 襟のところが、うっすら黄色くなっている。
+    source: authored
+    hints:
+      ja: 去年の夏の白いシャツが出てきました。首のところが、少し黄色いです。
+      note: 「半袖」＝ひじより短い袖。「襟」＝シャツの、首のまわりの所。「うっすら」＝少しだけ。
+      en: On top is the white short-sleeved shirt I wore all last summer. ...Huh? The collar has gone faintly yellow.
+    teach: { words: [半袖, 襟] }
+    next: stain
+
+  stain:
+    type: line
+    text: 去年の秋、さっと洗っただけで、しまったからだ。汗の汚れは、きれいに見えても、しまっている間に黄色くなりがちだ。
+    source: authored
+    hints:
+      ja: 去年、よく洗わないで、しまいました。汗の汚れは、時間がたつと、黄色くなることが多いです。
+      note: 「汗」＝暑い時などに、体から出る水。「〜がち」＝そうなることが多い（よくないこと）。
+      en: Because last autumn I gave it a quick wash and put it away. Sweat stains, even when they look clean, tend to turn yellow while things are stored.
+    teach: { words: [汗], grammar: [g-gachi] }
+    next: box
+
+  box:
+    type: line
+    style: document
+    text: 【防虫剤】衣類の上に置いてください。成分は空気より重く、上から下へ広がります。種類の違う防虫剤と、一緒に使わないでください。効き目：約六か月
+    source: authored
+    hints:
+      ja: 防虫剤の箱の説明です。服の上に置きます。ほかの防虫剤と一緒に使ってはいけません。六か月ぐらい使えます。
+      note: 「防虫剤」＝服を虫に食べられないようにする薬。「衣類」＝服。「成分」＝何からできているか。「効き目」＝薬などが、よく働くこと。
+      en: "[Insect repellent] Place on top of the clothes. The ingredients are heavier than air and spread from the top down. Do not use together with a different type of repellent. Lasts: about six months."
+    teach: { words: [防虫剤, 衣類, 効き目] }
+    next: c_shirt
+
+  # Both fine (not tracked); either way she washes it again.
+  c_shirt:
+    type: choice
+    text: 防虫剤は、春物のケースに入れよう。まずは、このシャツだ。
+    source: authored
+    hints:
+      ja: シャツをどうしますか。どちらを選んでもいいです。
+      note: 「つけおき」＝洗剤を入れた水に、しばらく入れておくこと。
+      en: The repellent can go in the spring case. First, though, this shirt.
+    options:
+      - text: もう一度、ていねいに洗おう。
+        en: Wash it again, properly this time.
+        next: rain
+      - text: 洗剤につけおきしてから、洗おう。
+        en: Soak it in detergent first, then wash it.
+        next: rain
+
+  rain:
+    type: line
+    text: 空は曇っているけれど、雨は夜遅くかららしい。梅雨に入ると、洗濯物が乾かなくて、部屋干しになりがちだ。今のうちに、ベランダに干しておこう。
+    source: authored
+    hints:
+      ja: 今日は、夜まで雨は降りません。梅雨になると、外で洗濯物が乾かないので、部屋の中に干すことが多くなります。
+      note: 「部屋干し」＝洗濯物を、部屋の中に干すこと。「〜がち」＝そうなることが多い。「今のうちに」＝できる時に、早く。
+      en: The sky is cloudy, but apparently the rain won't come till late tonight. Once the rainy season starts, washing won't dry and tends to end up hung indoors. I'd better hang it out on the balcony while I can.
+    teach: { words: [梅雨, 部屋干し], grammar: [g-gachi] }
+    next: chime
+
+  chime:
+    type: line
+    text: シャツを干していると、玄関のチャイムが鳴った。部屋は、服とケースで散らかったままだ。ドアを開けると、佐藤さんが、紙袋を持って立っていた。
+    source: authored
+    hints:
+      ja: 部屋は、服で散らかっています。佐藤さんが、袋を持って来ました。
+      note: 「紙袋」＝紙でできた袋。「〜ていると」＝〜している時に。「散らかる」＝物があちこちにあって、きれいでない。
+      en: As I'm hanging up the shirt, the doorbell rings. The room is still strewn with clothes and cases. When I open the door, Satō-san is standing there with a paper bag.
+    next: sato
+
+  sato:
+    type: line
+    speaker: sato
+    text: こんにちは。田舎の親戚から、新じゃがが届いたの。一箱も来ちゃって、一人じゃ食べ切れないから、少しもらってくれない？ 今夜の美和の肉じゃがにも、使うのよ。
+    source: authored
+    hints:
+      ja: 佐藤さんの親戚から、新しいじゃがいもがたくさん来ました。一人では全部食べられないので、少しくれます。
+      note: 「親戚」＝家族ではないけれど、血のつながりがある人。「新じゃが」＝春から夏に取れる、新しいじゃがいも。「〜切れない」＝多すぎて、全部は〜できない。
+      en: Hello. New potatoes came from my relatives in the country. A whole box, and I can't eat them all on my own, so would you take a few? I'll use them in Miwa's nikujaga tonight, too.
+    teach: { words: [親戚, 新じゃが], grammar: [g-kirenai] }
+    next: c_gift
+
+  # Options 1 and 2 fine; option 3 is the slip (its en is literal) → slip → c_gift_again (the other two).
+  c_gift:
+    type: choice
+    text: 紙袋の中に、小さいじゃがいもが、ころころ入っている。
+    source: authored
+    hints:
+      ja: 佐藤さんに、何と言いますか。佐藤さんは、もらった物を分けてくれています。
+      note: 「ころころ」＝小さくて丸い物の様子。「おすそ分け」＝もらった物を、ほかの人にも分けること。
+      en: Inside the paper bag, little potatoes are rolling about.
+    options:
+      - text: わあ、ありがとうございます。新じゃが、大好きです。
+        en: Oh, thank you. I love new potatoes.
+        next: sato_tip
+      - text: ありがとうございます。皮ごと、焼いてみます。
+        en: Thank you. I'll try roasting them in their skins.
+        next: sato_tip
+      - text: いいんですか？ じゃあ、お金を払います。いくらでしたか。
+        en: Are you sure? Then let me pay. How much were they?
+        next: slip
+        etiquette:
+          ja: 近所の人が、もらった物を分けてくれる（おすそ分け）時に、お金を払おうとすると、よそよそしく聞こえることがあります。ふつうは、お礼を言ってもらい、あとで何かでお返しすることが多いです。
+          en: When a neighbour shares something she was given, offering to pay can sound distant. People usually just thank her, and often return the kindness some other time.
+
+  slip:
+    type: line
+    speaker: sato
+    text: やだ、お金なんていいのよ。もらい物のおすそ分けなんだから。お互い様でしょう。
+    source: authored
+    hints:
+      ja: 佐藤さんは、お金はいらない、もらった物を分けているだけだ、と言いました。
+      note: 「やだ」＝いやだ（ここでは、おどろいた時の軽い言い方）。「お互い様」＝おたがいに助け合うから、気にしないで。
+      en: Oh, don't be silly, no money. I'm only passing on something I was given. We look out for each other, don't we.
+    teach: { words: [おすそ分け, お互い様] }
+    next: c_gift_again
+
+  c_gift_again:
+    type: choice
+    text: そうだった。佐藤さんは、いつも「お互い様」と言う。
+    source: authored
+    hints:
+      ja: お金ではなく、お礼を言いましょう。
+      note: 「お返し」＝もらったことへの、お礼の物。
+      en: That's right. Satō-san always says "we look out for each other".
+    options:
+      - text: すみません。じゃあ、ありがたくいただきます。
+        en: Sorry. Then I'll gratefully accept.
+        next: sato_tip
+      - text: ありがとうございます。今度、何かお返しさせてくださいね。
+        en: Thank you. Let me do something for you in return some time.
+        next: sato_tip
+
+  sato_tip:
+    type: line
+    speaker: sato
+    text: あら、衣替え中？ 押し入れはね、湿気がこもりがちだから、晴れた日には、戸を開けて、風を通すといいわよ。梅雨の間は、特にね。
+    source: authored
+    hints:
+      ja: 押し入れの中は、しめりやすいです。天気がいい日に、戸を開けて、空気を入れかえるといいです。
+      note: 「湿気」＝空気の中の水分。「こもる」＝中にたまって、外に出ない。「〜がち」＝そうなることが多い。「風を通す」＝空気を中に入れる。
+      en: Oh, changing your clothes over? The futon cupboard tends to trap the damp, you know, so on fine days open the doors and let the air through. Especially during the rainy season.
+    teach: { words: [湿気, こもる, 通す], grammar: [g-gachi] }
+    next: sato_miwa
+
+  sato_miwa:
+    type: line
+    speaker: sato
+    text: 美和はね、五時に来るの。でも、あの子は不器用だから、一回では、とても教え切れないわね。今日は、横で見ているだけでいいのよ。
+    source: authored
+    hints:
+      ja: 美和さんは、五時に来ます。一回で、全部は教えられません。今日は、見るだけでいいです。
+      note: 「不器用」＝手を使うことが、上手ではない。「〜切れない」＝全部は〜できない。「横」＝すぐそば。
+      en: Miwa's coming at five. But she's all fingers and thumbs, so I can't possibly teach her everything in one go. Today she only needs to watch beside me.
+    teach: { words: [不器用], grammar: [g-kirenai] }
+    next: c_miwa
+
+  # Both fine; sato +1 either way.
+  c_miwa:
+    type: choice
+    text: 佐藤さんは、困った顔をしながら、うれしそうだ。
+    source: authored
+    hints:
+      ja: 佐藤さんに、返事をしましょう。どちらを選んでもいいです。
+      note: 「〜ながら」＝二つのことが、同時にある様子。
+      en: Satō-san looks troubled and happy at the same time.
+    options:
+      - text: 美和さんに、がんばってくださいと伝えてください。
+        en: Please tell Miwa-san good luck from me.
+        next: finish
+        effects: { relationships: { sato: 1 } }
+      - text: 楽しみですね。肉じゃが、うまくいくといいですね。
+        en: How lovely. I hope the nikujaga goes well.
+        next: finish
+        effects: { relationships: { sato: 1 } }
+
+  finish:
+    type: line
+    text: 三時、夏の服がクローゼットに並んだ。春物は、カーディガンを一枚だけ残して、防虫剤を上にのせて、ケースへ。ふたに「春物　五月二十三日」と書いた。着ない服は紙袋に入れて、第一水曜日の資源ゴミに出すことにした。雨でなければ。
+    source: authored
+    hints:
+      ja: 三時に、夏の服をクローゼットに入れました。春の服は、ケースに入れました。着ない服は、水曜日に出します。
+      note: 「並ぶ」＝順番に、横に置かれる。「ふた」＝箱の上をふさぐ物。「資源ゴミ」＝もう一度使えるゴミ（紙、古い服など）。
+      en: By three, the summer clothes hang in a row in the closet. The spring things, all but one cardigan, go into the case with the repellent on top. On the lid I write "Spring — 23 May". The clothes I don't wear go in a paper bag for the recycling on the first Wednesday. If it isn't raining.
+    teach: { words: [資源ゴミ] }
+    next: close
+
+  close:
+    type: line
+    text: 窓の内側で、風鈴が小さく鳴った。ベランダの白いシャツが、湿った風に揺れている。
+    source: authored
+    hints:
+      ja: 窓のそばの風鈴が鳴りました。外に干したシャツが、風で動いています。
+      note: 「内側」＝中の方。「湿る」＝少しぬれている。「揺れる」＝右や左に、ゆっくり動く。
+      en: Inside the window, the wind chime gives a small ring. Out on the balcony, the white shirt sways in the damp breeze.
+    teach: { words: [湿る] }
+    next: done
+
+  done:
+    type: end

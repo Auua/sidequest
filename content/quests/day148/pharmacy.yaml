@@ -1,0 +1,307 @@
+# Day 148, 夕方 at the 薬局 next to 駅前のクリニック (Monday 26 April 2027; station away slot `pharmacy`, all profiles;
+#   story ruling 2; C T). After 鈴木さん's study group (Mondays 六時〜七時, canon day 143) she stops at the pharmacy at
+#   七時十分 for more hay-fever tablets and eye drops before Golden Week: she goes home Sat 1 – Mon 3 May, and the
+#   薬剤師 said on day 129 that ヒノキ goes on until around Golden Week.
+# Canon before today: day 68 (this pharmacy; the non-drowsy tablets 千五百八十円, drops 七百八十円, 一回一錠、一日二回
+#   （朝・夜）; お薬手帳), day 129 (the same tablets and anti-itch drops again; 二千三百六十円; ヒノキ until around GW;
+#   the dose confirmed), day 138 / 147 (the 七時 新幹線 on 1 May; three days at the 実家).
+# Flow: open (七時十分, after the study group; four days' tablets left) → pharm_hi (typed: the same medicine for the
+#   trip) → techou (her お薬手帳 handed over) → left_q (typed: 四日分) → trip_q (typed: 三日間 / 二泊三日 / 土曜日から
+#   月曜日まで) → pharm_box (七日分 one box) → country (choice, both fine) → c_inaka | c_yama → pharm_kagiranai
+#   (田舎のほうが花粉が少ないとは限りません: target) → explain (choice; etiquette: cutting the explanation short →
+#   explain_slip → explain_again) → pharm_train (dry air on the 新幹線; the drops) → pharm_techou (take the お薬手帳
+#   along) → pay (二千三百六十円) → close → done.
+# Grammar: g-to-wa-kagiranai (day-148 target, also in day148-waitlist-design): pharm_kagiranai (on every path, no
+#   variant). Review: g-ta-hou-ga-ii (pharm_techou 持っていったほうがいい), g-yasui-nikui (pharm_box 眠くなりにくい).
+# Registers: 薬剤師 接客敬語 (どうされましたか, お出しします, 拝見します); the player polite (no first person needing a
+#   male variant).
+# Medical content stays at what a pharmacist says over the counter, hedged (ヒノキ near mountains, dry air on trains).
+# Etiquette point (hedged): pharmacists explain how to take a medicine each time as part of their job; cutting them off
+#   with "I know already" can sound brusque; people usually listen, or say politely that it is the same as before.
+# Not repeated from days 68 / 85 / 129: no queue, no symptoms check, no dose typed, no alcohol question.
+# validate warnings kept: the merged counts and times (四日分, 七日分, 八錠, 三日間, 二泊三日, 七時十分, 二千三百六十円:
+#   merged by readings for the furigana and typed digits; not taught), せる (kuromoji's split of 渡すと／お待たせ), お伝え
+#   (honorific split; not taught).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 148 pharmacy").
+id: day148-pharmacy
+title: 夕方・旅行の前の薬
+review: ai-checked
+start: open
+readings:
+  七時十分: しちじじゅっぷん
+  六時: ろくじ
+  一箱: ひとはこ
+  四日: よっか
+  七日: なのか
+  三日: みっか
+  三日間: みっかかん
+  何日: なんにち
+  二千三百六十円: にせんさんびゃくろくじゅうえん
+  お薬手帳: おくすりてちょう
+  花粉症: かふんしょう
+  飲み薬: のみぐすり
+  かゆみ止め: かゆみどめ
+  勉強会: べんきょうかい
+  旅行先: りょこうさき
+  お大事に: おだいじに
+  一日: いちにち
+  二回: にかい
+  一回: いっかい
+  一錠: いちじょう
+senses:
+  ヒノキ: 1568030
+  田舎: { id: 1442750, sense: 1 }      # "countryside"
+  乾燥: { id: 1209920, sense: 1 }      # "dryness"
+  渡す: { id: 1444610, sense: 3 }      # お薬手帳を渡す: "to hand over"
+  お大事に: 1002390
+nodes:
+  open:
+    type: line
+    text: 七時十分。鈴木さんの勉強会のあと、駅前の薬局に寄った。土曜日から、実家に帰る。花粉症の飲み薬は、あと四日分しかない。ヒノキの花粉は、ゴールデンウィークのころまで続くと言われた。
+    source: authored
+    hints:
+      ja: 会社の勉強会が終わって、薬局に来ました。土曜日に実家へ帰ります。花粉症の薬は、四日分だけ残っています。
+      note: 「勉強会」＝みんなで集まって勉強する会。「四日分」＝四日の間に飲む量。「〜しかない」＝それだけで、ほかにない。
+      en: Ten past seven. After 鈴木さん's study group, I stopped at the pharmacy by the station. From Saturday I'm going home to my parents'. I've only got four days' worth of hay-fever tablets left. I was told the hinoki pollen goes on until around Golden Week.
+    teach: { words: [勉強会] }
+    next: pharm_hi
+
+  # Target: the same medicine (tablets, with or without the drops), with or without the trip as the reason.
+  #   Rejected: bare はい／こんばんは, 風邪薬をください.
+  pharm_hi:
+    type: input
+    speaker: 薬剤師
+    text: こんばんは。今日は、どうされましたか？
+    source: authored
+    hints:
+      ja: 旅行の前に、いつもの花粉症の薬が欲しいです。「前と同じ薬をください」と言いましょう。
+      note: 「どうされましたか」＝どうしましたか（尊敬語）。「〜ので」＝理由を言う形。「〜が欲しいんですが」＝やわらかいお願い。
+      en: Good evening. What can I do for you today?
+    accept:
+      - 前と同じ薬をください
+      - prefix: ['', 土曜日から旅行なので、, 土曜日から実家に帰るので、, 旅行に行くので、, 実家に帰るので、, 来週旅行なので、, 連休に実家に帰るので、, また]
+        core: [前と同じ薬をください, 前と同じ薬が欲しいんですが, 前と同じ薬をお願いします, 前と同じ飲み薬をください, 前と同じ飲み薬が欲しいんですが,
+          前と同じ飲み薬をお願いします, 前と同じ花粉症の薬をください, 花粉症の薬をください, 花粉症の薬が欲しいんですが, 花粉症の薬をお願いします,
+          花粉症の飲み薬をください, 花粉症の飲み薬をお願いします, 飲み薬をください, 飲み薬が欲しいんですが, いつもの薬をください, いつもの薬をお願いします,
+          前と同じ薬と目薬をください, 前と同じ薬と目薬をお願いします, 花粉症の薬と目薬をください, 花粉症の薬と目薬をお願いします, 飲み薬と目薬をください,
+          前と同じ飲み薬と目薬をください, 前と同じ薬を買いたいんですが, 花粉症の薬を買いたいんですが, 前と同じ薬をもらえますか, 前と同じ薬をいただけますか,
+          花粉症の薬が欲しいです, 前と同じ薬が欲しいです, 花粉症の薬をもう少し欲しいんですが, 薬が足りなくなりそうなんです, 薬が足りないんです,
+          前と同じ薬ください, 花粉症の薬ください, 花粉症の薬をもらえますか, 前と同じ薬が欲しいんですけど, 花粉症の薬が欲しいんですけど, 飲み薬が欲しいんですけど]
+    next: techou
+
+  techou:
+    type: line
+    text: お薬手帳を渡すと、薬剤師さんは、四月七日のページを開いた。前と同じ、眠くなりにくい飲み薬と、かゆみ止めの目薬だ。
+    source: authored
+    hints:
+      ja: お薬手帳を見せました。四月七日に、同じ飲み薬と目薬をもらっています。
+      note: 「渡す」＝手に持たせる、あげる。「眠くなりにくい」＝あまり眠くならない（〜にくい）。「かゆみ止め」＝かゆいのを止める薬。
+      en: I handed over my medication notebook, and the pharmacist opened it at 7 April. The same non-drowsy tablets and anti-itch eye drops as before.
+    teach: { words: [渡す, 開く] }
+    next: left_q
+
+  # Target: four days' worth (open says so); 八錠 (2 a day) is the same amount. Rejected: もうありません (open rules it
+  #   out), はい.
+  left_q:
+    type: input
+    speaker: 薬剤師
+    text: 飲み薬は、今、あと何日分ぐらい残っていますか？
+    source: authored
+    hints:
+      ja: 飲み薬は、あと四日分あります。「四日分です」と答えましょう。
+      note: 「何日分」＝何日の間に飲む量か。「残る」＝使わないで、まだある。
+      en: How many days' worth of tablets do you have left now?
+    teach: { words: [残る] }
+    accept:
+      - 四日分です
+      - prefix: ['', あと, まだ, あと、, ちょうど]
+        core: [四日分です, 四日分, 四日分残っています, 四日分ぐらいです, 四日分ぐらい残っています, 四日分あります, 四日分しかありません, 四日分だけです,
+          八錠です, 八錠残っています, 八錠あります, 八錠しかありません, 四日です, 四日ぐらいです, 四日分くらいです, 四日分ほどです,
+          四日分ある, 四日分しか残っていません, 四日分ぐらい, 四日分しかないです]
+    next: trip_q
+
+  # Target: the length or dates of the trip (Sat 1 – Mon 3 May). All forms the same story; no branch.
+  #   Rejected: 一週間です (the scene says Saturday to Monday), はい.
+  trip_q:
+    type: input
+    speaker: 薬剤師
+    text: 四日分ですね。それで、ご旅行は、何日間ですか？
+    source: authored
+    hints:
+      ja: 土曜日から月曜日まで、実家に帰ります。「三日間です」と答えましょう。
+      note: 「何日間」＝何日の長さ。「二泊三日」＝二回泊まって、三日の旅行。
+      en: Four days' worth, then. And how many days is your trip?
+    accept:
+      - 三日間です
+      - prefix: ['', 実家に帰るので、, 実家に帰るだけですが、]
+        core: [三日間です, 三日間, 三日です, 二泊三日です, 二泊三日, 土曜日から月曜日までです, 土曜日から月曜日まで, 土曜日から三日間です,
+          五月一日から三日までです, 一日から三日までです, 二泊です, 土曜日から月曜日までの三日間です, 三日間の予定です, 二泊三日の予定です,
+          三日間帰ります, 土曜日から三日間, 三日間実家に帰ります, 3日間です, 3日間,
+          五月一日から三日まで, 三日, 土曜から月曜までです, 土曜から月曜まで, 三日間ぐらいです, 二泊三日ぐらいです, 3日間ぐらいです]  # digits listed: the merged 三日間 takes no digits
+    next: pharm_box
+
+  pharm_box:
+    type: line
+    speaker: 薬剤師
+    text: 四日分だと、金曜日までですね。では、ご旅行の分と、そのあとの分で、七日分を一箱お出しします。前と同じ、眠くなりにくいお薬です。
+    source: authored
+    hints:
+      ja: 今の薬は金曜日に終わります。旅行の間とそのあとのために、七日分の箱を一つ出します。
+      note: 「お出しします」＝出します（謙譲語）。「一箱」＝箱一つ。「眠くなりにくい」＝あまり眠くならない。
+      en: Four days' worth takes you to Friday. So, for the trip and after, I'll give you one box of seven days' worth. The same non-drowsy medicine as before.
+    teach: { words: [一箱], grammar: [g-yasui-nikui] }
+    next: country
+
+  # Both fine (not tracked); both lead to the same advice.
+  country:
+    type: choice
+    text: 実家の花粉のことも、聞いておこう。
+    source: authored
+    hints:
+      ja: 実家のほうの花粉について、薬剤師さんに聞きましょう。どちらを選んでもいいです。
+      note: 「田舎」＝都会から遠くて、自然が多い所。「〜でしょうか」＝ていねいに聞く形。
+      en: I'll ask about the pollen back home too.
+    options:
+      - text: 実家は田舎なので、花粉は少ないでしょうか。
+        en: My parents' place is in the countryside. Will there be less pollen there?
+        next: c_inaka
+      - text: 実家は山が近いんですが、大丈夫でしょうか。
+        en: My parents' place is near the mountains. Will I be all right?
+        next: c_yama
+
+  c_inaka:
+    type: line
+    speaker: 薬剤師
+    text: よく、そう聞かれるんです。
+    source: authored
+    hints:
+      ja: そのような質問は、多いそうです。
+      note: 「よく」＝何回も。「聞かれる」＝人に聞かれる（受け身）。
+      en: People often ask me that.
+    next: pharm_kagiranai
+
+  c_yama:
+    type: line
+    speaker: 薬剤師
+    text: 山の近くですか。それなら、少し気をつけたほうがいいかもしれません。
+    source: authored
+    hints:
+      ja: 山の近くなら、注意したほうがいいです。
+      note: 「それなら」＝そうなら。「〜たほうがいい」＝そうするのがいい。
+      en: Near the mountains? Then you may need to take a little care.
+    next: pharm_kagiranai
+
+  pharm_kagiranai:
+    type: line
+    speaker: 薬剤師
+    text: 町より田舎のほうが、花粉が少ないとは限りません。山の近くは、ヒノキが多いこともありますので、お薬は、旅行中も朝と夜、続けてくださいね。
+    source: authored
+    hints:
+      ja: 田舎はいつも花粉が少ない、ということはありません。山の近くには、ヒノキの木が多い所もあります。旅行の間も、薬を朝と夜に飲みましょう。
+      note: 「少ないとは限りません」＝少ない時もあるが、いつもではない。「田舎」＝都会から遠くて、自然が多い所。「続ける」＝やめないで、ずっとする。
+      en: The countryside doesn't necessarily have less pollen than town. There can be a lot of hinoki near the mountains, so keep taking the tablets morning and night while you're away too.
+    teach: { words: [田舎, 山, 続ける], grammar: [g-to-wa-kagiranai] }
+    next: explain
+
+  # Options 1–2 fine; option 3 is the slip (cutting the explanation short; its en is literal) → explain_slip →
+  #   explain_again (the other two).
+  explain:
+    type: choice
+    speaker: 薬剤師
+    text: 飲み方は、前と同じで、一日二回、一回一錠です。目薬のほうは……
+    source: authored
+    hints:
+      ja: 薬剤師さんが、薬の飲み方を説明しています。前と同じですが、ていねいに聞きましょう。
+      note: 「飲み方」＝薬を飲むやり方。「一日二回」＝一日に二回。「一錠」＝薬の一つ。
+      en: You take them the same way as before, one tablet twice a day. As for the eye drops...
+    options:
+      - text: はい。（最後まで聞く）
+        en: Yes. (Listen to the end.)
+        next: pharm_train
+      - text: 前と同じですね。ありがとうございます。
+        en: The same as before, then. Thank you.
+        next: pharm_train
+      - text: それは、もう知っていますから、大丈夫です。
+        en: I know all that already, so it's fine.
+        next: explain_slip
+        etiquette:
+          ja: 薬剤師は、毎回、薬の飲み方を説明するのが仕事です。「もう知っています」と話を切ると、冷たく聞こえることがあります。最後まで聞くか、「前と同じですね」とていねいに言うのが、ふつうです。
+          en: Explaining how to take a medicine each time is part of a pharmacist's job. Cutting them off with "I already know" can sound brusque. People usually listen to the end, or say politely that it's the same as before.
+
+  explain_slip:
+    type: line
+    speaker: 薬剤師
+    text: あ……そうですよね。失礼しました。ただ、一つだけ、ご旅行のことでお伝えしたいことがあるんです。
+    source: authored
+    hints:
+      ja: 薬剤師さんは、少し困った顔をしました。でも、旅行について、大事なことを一つ言いたいそうです。
+      note: 「お伝えしたい」＝伝えたい（謙譲語）。「失礼しました」＝すみませんでした（ていねい）。
+      en: Oh... of course. Excuse me. There's just one thing about your trip I'd like to tell you, though.
+    next: explain_again
+
+  explain_again:
+    type: choice
+    text: しまった。説明は、薬剤師さんの大事な仕事なのに。
+    source: authored
+    hints:
+      ja: 話を切ってしまいました。ていねいに、最後まで聞きましょう。
+      note: 「説明」＝よくわかるように話すこと。「しまった」＝失敗した時の言葉。
+      en: Oops. Explaining is an important part of the pharmacist's job.
+    options:
+      - text: すみません。お願いします。（最後まで聞く）
+        en: Sorry. Please go on. (Listen to the end.)
+        next: pharm_train
+      - text: 失礼しました。前と同じですね。ありがとうございます。
+        en: Excuse me. The same as before, then. Thank you.
+        next: pharm_train
+
+  pharm_train:
+    type: line
+    speaker: 薬剤師
+    text: 新幹線の中は、空気が乾燥しています。目がかゆい時やかわいた時は、目薬をさしてください。こすらないでくださいね。
+    source: authored
+    hints:
+      ja: 新幹線の中は、空気がかわいています。目がかゆくなったら、目薬を使いましょう。目をこすってはいけません。
+      note: 「乾燥する」＝かわいて、水分が少なくなる。「目薬をさす」＝目薬を目に入れる。「こする」＝強くさわって、動かす。
+      en: The air on the shinkansen is dry. When your eyes itch or feel dry, put in the drops. And please don't rub them.
+    teach: { words: [乾燥, 新幹線, こする] }
+    next: pharm_techou
+
+  pharm_techou:
+    type: line
+    speaker: 薬剤師
+    text: それから、お薬手帳は、旅行にも持っていったほうがいいですよ。旅行先で病院に行くことになっても、どんな薬を飲んでいるか、すぐわかりますから。
+    source: authored
+    hints:
+      ja: お薬手帳を、旅行に持っていきましょう。ほかの町の病院でも、今飲んでいる薬がすぐわかります。
+      note: 「持っていったほうがいい」＝持っていくのがいい（〜たほうがいい）。「旅行先」＝旅行で行く所。
+      en: And it's a good idea to take your medication notebook on the trip too. If you end up at a hospital there, they'll see right away what you're taking.
+    teach: { words: [旅行先, 病院], grammar: [g-ta-hou-ga-ii] }
+    next: pay
+
+  pay:
+    type: line
+    speaker: 薬剤師
+    text: お待たせいたしました。飲み薬と目薬で、二千三百六十円です。お大事にどうぞ。よいご旅行を。
+    source: authored
+    hints:
+      ja: 薬は全部で二千三百六十円です。薬剤師さんは、「体に気をつけて、いい旅行を」と言いました。
+      note: 「お待たせいたしました」＝待たせてすみません（ていねい）。「お大事に」＝体に気をつけて。
+      en: Sorry to keep you waiting. The tablets and the drops come to 2,360 yen. Take care. Have a good trip.
+    teach: { words: [お大事に] }
+    next: close
+
+  close:
+    type: line
+    text: 外に出ると、夜の風が暖かかった。お薬手帳は、忘れないように、旅行のかばんのポケットに入れておこう。土曜日まで、あと五日だ。
+    source: authored
+    hints:
+      ja: 外は暖かい夜でした。お薬手帳を、旅行のかばんに入れておきます。旅行まで五日です。
+      note: 「暖かい」＝寒くなくて、気持ちがいい。「〜ておこう」＝あとのために、前にしておく。
+      en: Outside, the night breeze was warm. I'll put the medication notebook in the pocket of my travel bag so I don't forget it. Five days to go until Saturday.
+    teach: { words: [ポケット] }
+    next: done
+
+  done:
+    type: end

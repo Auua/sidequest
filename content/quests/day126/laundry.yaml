@@ -1,0 +1,373 @@
+# Day 126, 朝, the コインランドリー by the station (station away slot `away: coin-laundry`; Sunday 4 April 2027, clear
+#   after the storm, petals everywhere); all profiles (story ruling 10; D T). On the way she picks up the black down coat
+#   from the 駅前クリーニング (ready today); at the coin laundry every machine is busy after the storm; waiting her turn;
+#   藤井さん comes in with a bag of clothes soaked in yesterday's move (no washing machine yet) and only a 千円札.
+# Canon before today: day 14 (the black down coat), day 41 / 104 (the coin laundry: washer-dryers 標準コース 八百円
+#   約六十分, 百円玉 only, the 両替機 by the entrance; the owner, an older woman, 店の人), day 118 (the coat went to the
+#   駅前クリーニング on Sun 28 Mar, ready about Sun 4 Apr; open Sundays 九時〜十九時), day125-moving-in (藤井さん moved
+#   into 206 in the storm; her boxes got wet; the player told her about 資源ゴミ on Wednesdays), news day 125 (春の嵐),
+#   day 126 (clear after the storm, 花吹雪 in the park).
+# Flow: open (clear sky, petals) → coat (the cleaners) → tag (document: the claim slip) → bags → full (every machine
+#   busy; three people waiting) → owner (あんまり風が強かったから: target) → man (あんまり風がうるさかったから: target) →
+#   turn (choice; etiquette: taking the free machine before the people already waiting → turn_slip → turn_again) → load
+#   → fujii_in → fujii_hi → fujii_bill → bill_q (typed: 入り口に両替機があります; offering to lend coins branches →
+#   fujii_decline) → fujii_dryer (あんまり混んでいるから: target) → owner_dryer → bench → fujii_plan (花吹雪) → plans
+#   (choice, both fine) → fujii_box → close → done.
+# Grammar: g-anmari-kara (new; vault "あんまり～から (koska liikaa, puhekielinen)"): owner, man, fujii_dryer — every path.
+# Speech: 店の人 friendly plain-polite (〜のよ, 〜わね); the young man polite; 藤井さん polite and cheerful; the player
+#   polite.
+# Etiquette point: when several people are waiting for a machine, it goes to whoever was waiting first — you wait your
+#   turn rather than taking the one that frees up (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 126 laundry"): Sunday morning, clear and blue after the storm. She collected the down
+#   coat at the 駅前クリーニング (the slip: お預かり 3/28 (日), 仕上がり 4/4 (日)); it came back soft and fluffy. Her
+#   washing: sheets, towels and jeans that wouldn't dry all week (no drying weather the day before). The coin laundry
+#   was full (people couldn't hang washing out in yesterday's storm); a young man (walk-on) had slept in his car after a
+#   sleepless, windy night and came back late for his finished load; she waited her turn and got a washer about twenty
+#   minutes later (標準コース, 八百円, 約六十分). **藤井さん has no washing machine yet** (it comes with the bed and desk
+#   next week); she brought the clothes soaked yesterday and used only a dryer (乾燥機 十分百円 — new price fact), changing
+#   her 千円札 at the 両替機. 藤井さん plans to fight the mountain of boxes today and remembers Wednesday's 資源ゴミ. The
+#   player said she'd go to 中央公園 afterwards, or tidy at home (not tracked).
+id: day126-laundry
+title: 朝・嵐のあとのコインランドリー
+review: ai-checked
+# validate warnings kept: 三月二十八日／四月四日／二十分／六十分／八百円／中央公園 (merged for their readings; not taught),
+#   干せる (potential of 干す). Furigana right (export).
+start: open
+readings:
+  コインランドリー: こいんらんどりー
+  洗濯物: せんたくもの
+  何人: なんにん
+  二人: ふたり
+  日: にち   # （日） on the slip: Sunday
+  空く: あく   # 機械の空くのを待つ
+  藤井: ふじい
+  花びら: はなびら
+  真っ青: まっさお
+  三月二十八日: さんがつにじゅうはちにち
+  四月四日: しがつよっか
+  一点: いってん
+  仕上がり: しあがり
+  中身: なかみ
+  三人: さんにん
+  二十分: にじゅっぷん
+  六十分: ろくじゅっぷん
+  八百円: はっぴゃくえん
+  十分: じゅっぷん   # 十分で百円: ten minutes
+  百円: ひゃくえん
+  百円玉: ひゃくえんだま
+  千円札: せんえんさつ
+  両替機: りょうがえき
+  乾燥機: かんそうき
+  一台: いちだい
+  花吹雪: はなふぶき
+  中央公園: ちゅうおうこうえん
+  方: かた   # そちらの方たち: polite "people"
+  人: ひと
+  一人: ひとり
+senses:
+  去る: { id: 1231650, sense: 1 }      # 嵐が去る: "to leave; to go away"
+  回る: { id: 1604300, sense: 1 }      # 洗濯機が回る: "to turn; to rotate"
+  番: { id: 2022640, sense: 2 }        # 私の番: "(one's) turn"
+  約: { id: 1538100, sense: 1 }        # 約六十分: "approximately"
+  戦う: { id: 1596960, sense: 3 }      # 段ボールの山と戦う: "to struggle; to fight"
+  ふわふわ: { id: 1113060, sense: 2 }  # "soft; fluffy"
+nodes:
+  open:
+    type: line
+    text: 日曜日の朝。嵐が去って、空は真っ青だ。道には、桜の花びらがたくさん落ちている。
+    source: authored
+    hints:
+      ja: 強い雨と風は終わりました。今日は、とてもいい天気です。道に、桜の花がたくさん落ちています。
+      note: 「去る」＝行ってしまう。いなくなる。「真っ青」＝とても青い。「花びら」＝花の、一枚一枚の部分。
+      en: Sunday morning. The storm has passed and the sky is a brilliant blue. The road is covered in cherry petals.
+    teach: { words: [去る, 真っ青, 花びら] }
+    next: coat
+
+  coat:
+    type: line
+    text: まず、駅前のクリーニング屋で、ダウンコートを受け取った。ビニールの袋に、小さな紙がついている。
+    source: authored
+    hints:
+      ja: はじめに、服を洗ってくれる店で、コートをもらってきました。袋に、紙がついています。
+      note: 「受け取る」＝わたされた物を、もらう。「クリーニング屋」＝服を洗ってくれる店。
+      en: First I collect my down coat from the dry cleaner's by the station. There's a little slip on the plastic cover.
+    teach: { words: [受け取る] }
+    next: tag
+
+  tag:
+    type: line
+    style: document
+    text: 駅前クリーニング　お渡し票　ダウンコート（黒）　一点　お預かり　三月二十八日（日）　仕上がり　四月四日（日）
+    source: authored
+    hints:
+      ja: 店が服をあずかった日と、できあがった日が書いてあります。三月二十八日にあずけて、今日できあがりました。
+      note: 「お預かり」＝店が、お客さんの物をあずかること。「仕上がり」＝仕事が終わって、できあがること。「一点」＝一つ。
+      en: "Ekimae Cleaning. Collection slip. Down coat (black), 1 item. Received: Sun 28 March. Ready: Sun 4 April."
+    teach: { words: [仕上がり] }
+    next: bags
+
+  bags:
+    type: line
+    text: 片手にコート、もう片方の手に大きな洗濯袋。中身は、シーツとタオルとジーンズ。昨日の嵐で、ずっと干せなかった物だ。
+    source: authored
+    hints:
+      ja: 片方の手にコートを、もう片方の手に洗濯物の袋を持っています。昨日は天気が悪くて、外に干せませんでした。
+      note: 「片手」＝二つの手の、一つ。「中身」＝入れ物の中に入っている物。「干す」＝日や風に当てて、かわかす。
+      en: The coat in one hand, a big laundry bag in the other. Inside are sheets, towels and jeans — things I couldn't hang out because of yesterday's storm.
+    teach: { words: [片手, 中身] }
+    next: full
+
+  full:
+    type: line
+    text: コインランドリーに着くと、洗濯機も乾燥機も、全部回っていた。ベンチでは、三人が順番を待っている。
+    source: authored
+    hints:
+      ja: 店の機械は、全部使われています。ベンチで、三人が待っています。
+      note: 「回る」＝ぐるぐると動く。ここでは、機械が動いていること。「順番」＝前から決まっている、する人の順序。
+      en: At the coin laundry, every washer and dryer is going. Three people are on the bench, waiting their turn.
+    teach: { words: [順番] }
+    next: owner
+
+  owner:
+    type: line
+    speaker: 店の人
+    text: あら、いらっしゃい。今日はね、朝からずっといっぱいなのよ。昨日は、あんまり風が強かったから、どこのうちも外に干せなかったでしょう。
+    source: authored
+    hints:
+      ja: 今日は朝から、ずっとお客さんが多いです。昨日は風がとても強くて、だれも洗濯物を外に干せなかったからです。
+      note: 「あんまり〜から」＝〜が、ふつうよりずっと（強い・多い）ので。「あんまり」は「あまり」の話し言葉。
+      en: Oh, hello. It's been full since first thing today. Yesterday the wind was so strong that nobody could hang their washing outside, could they.
+    teach: { grammar: [g-anmari-kara] }
+    next: man
+
+  man:
+    type: line
+    speaker: 男の人
+    text: すみません、すみません！ ゆうべ、あんまり風がうるさかったから、ほとんど寝られなくて……。車で待っていたら、寝ちゃいました。
+    source: authored
+    hints:
+      ja: 男の人が走ってきました。夜、風の音がうるさくて、よく寝られませんでした。車の中で待っている時に、寝てしまいました。
+      note: 「ゆうべ」＝昨日の夜。「あんまりうるさかったから」＝とてもうるさかったので。「寝ちゃう」＝「寝てしまう」の話し言葉。
+      en: Sorry, sorry! Last night the wind was so loud I hardly slept... I was waiting in the car and dozed off.
+    teach: { words: [ゆうべ], grammar: [g-anmari-kara] }
+    next: turn
+
+  # Option 3 is the etiquette slip (its en is literal) → turn_slip → turn_again.
+  turn:
+    type: choice
+    text: 男の人が洗濯物を出して、洗濯機が一台空いた。
+    source: authored
+    hints:
+      ja: 洗濯機が一つ、使えるようになりました。どうするか選びましょう。
+      note: 「空く」＝使っていた人がいなくなって、使えるようになる。
+      en: The man takes his washing out, and one washer is free.
+    options:
+      - text: ベンチに座って、自分の番を待つ。
+        en: Sit on the bench and wait for my turn.
+        next: load
+      - text: 先に待っていた人に、「どうぞ」と声をかける。
+        en: Tell the person who was waiting first, "Go ahead."
+        next: load
+      - text: 空いた洗濯機に、すぐ自分の洗濯物を入れる。
+        en: Put my washing straight into the free machine.
+        next: turn_slip
+        etiquette:
+          ja: 何人かが機械の空くのを待っている時は、先に来た人から順番に使うのがふつうです。あとから来て、空いた機械をすぐ使うと、割り込みだと思われるかもしれません。
+          en: When several people are waiting for a machine, it usually goes to whoever came first. Arriving later and grabbing the one that frees up may come across as pushing in.
+
+  turn_slip:
+    type: line
+    speaker: 店の人
+    text: あ、ごめんなさいね。そちらの方たちが、先に待っていたのよ。
+    source: authored
+    hints:
+      ja: 店の人が、ベンチの人たちが先に待っていたと、教えてくれました。
+      note: 「そちらの方たち」＝その人たち（ていねいな言い方）。「先に」＝前に。
+      en: Oh, sorry, dear. These people were waiting before you.
+    next: turn_again
+
+  turn_again:
+    type: choice
+    text: しまった。ベンチの三人が、こちらを見ている。
+    source: authored
+    hints:
+      ja: 待っている人より先に、使おうとしてしまいました。あやまりましょう。
+      note: 「こちら」＝ここでは、自分のほう。
+      en: Oops. The three on the bench are looking my way.
+    options:
+      - { text: すみません。お先にどうぞ。, en: "Sorry. Please, go ahead.", next: load }
+      - { text: すみません。順番を待ちます。, en: "Sorry. I'll wait my turn.", next: load }
+
+  load:
+    type: line
+    text: 二十分ほどして、やっと私の番が来た。シーツとタオルとジーンズを入れて、百円玉を八枚。標準コースで、約六十分。
+    source: authored
+    hints:
+      ja: 二十分待って、洗濯機が使えるようになりました。洗濯物を入れて、八百円入れました。六十分ぐらいかかります。
+      note: 「番」＝自分がする時。「標準」＝ふつうの、もとになる形。「約」＝だいたい。
+      en: About twenty minutes later, it's finally my turn. Sheets, towels and jeans in, eight hundred-yen coins. Standard course, about sixty minutes.
+    teach: { words: [番, 標準, 約] }
+    next: fujii_in
+
+  fujii_in:
+    type: line
+    text: その時、ドアが開いて、大きな袋を二つ持った人が入ってきた。藤井さんだ。
+    source: authored
+    hints:
+      ja: 大きな袋を二つ持って、藤井さんが入ってきました。
+      note: 「その時」＝ちょうどその時間に。
+      en: Just then the door opens and someone comes in carrying two big bags. It's Fujii-san.
+    next: fujii_hi
+
+  fujii_hi:
+    type: line
+    speaker: fujii
+    text: あっ、{player}さん！ おはようございます。昨日は、本当にありがとうございました。洗濯機がまだないので、昨日ぬれた服を、全部持ってきちゃいました。
+    source: authored
+    hints:
+      ja: 藤井さんは、昨日のお礼を言いました。まだ洗濯機がないので、昨日雨でぬれた服を、ここに持ってきました。
+      note: 「ぬれる」＝水がついて、かわいていない。「〜ちゃう」＝「〜てしまう」の話し言葉。
+      en: Oh, it's you! Good morning. Thank you so much for yesterday. I don't have a washing machine yet, so I've brought all the clothes that got wet yesterday.
+    teach: { words: [ぬれる] }
+    next: fujii_bill
+
+  fujii_bill:
+    type: line
+    speaker: fujii
+    text: ……あれ？ この乾燥機、お札は使えないんですか？
+    source: authored
+    hints:
+      ja: 藤井さんは、千円札しか持っていません。機械に、お札が入らないようです。
+      note: 「お札」＝紙のお金。「〜んですか」＝わからないことを、たしかめる言い方。
+      en: ...Huh? This dryer doesn't take notes?
+    teach: { words: [お札] }
+    next: bill_q
+
+  # Typed. Telling her about the change machine by the entrance → fujii_dryer. Offering to lend her coins is also
+  #   natural: it branches to fujii_decline (she says thanks, but uses the machine). A bare はい／いいえ is in no list.
+  bill_q:
+    type: input
+    text: 藤井さんは、千円札を持って困っている。入り口の横に、両替機がある。教えてあげよう。
+    source: authored
+    hints:
+      ja: お札は使えません。入り口に、お札を百円玉に替える機械があります。そのことを教えましょう。
+      note: 「両替機」＝お札を、小さいお金に替える機械。「替える」＝ほかの物と取りかえる。
+      en: Fujii-san is standing there with a thousand-yen note, stuck. There's a change machine by the entrance. I'll tell her.
+    accept:
+      - prefix: ['', はい、, 百円玉だけなんです。, 百円玉しか使えないんです。, お札は使えないんです。, 使えないんです。, そうなんです。]
+        core: [入り口に両替機があります, 入り口の横に両替機があります, あそこに両替機があります, 両替機があります, 両替機で替えられます, 両替機で百円玉に替えられます, あそこの両替機で替えられます, 入り口の両替機で替えられます, 入り口の両替機を使ってください, 両替機を使ってください, 両替機で両替できます, あそこで両替できます, 入り口で両替できます, 入り口の横で両替できます, 両替機で百円玉に替えてください, 入り口の両替機で百円玉に替えてください]
+      - prefix: ['', 百円玉だけだよ。, お札は使えないよ。]   # plain replies to a junior (よ is stripped by the engine)
+        core: [入り口に両替機がある, 入り口に両替機ある, 両替機がある, 両替機ある, あそこに両替機がある, 両替機があそこにある, 両替機、あそこにある, 両替機で替えられる, あそこで両替できる, 入り口で両替できる]
+      - 両替機で替えてください
+      - 両替機で両替してください
+      - 百円玉だけです。入り口に両替機があります
+      - お札は使えません。両替機があります
+      - お札は使えません。入り口に両替機があります
+    branches:
+      - accept:
+          - prefix: ['', 百円玉、, よかったら、, 百円玉なら、]
+            core: [貸しましょうか, 私が貸しましょうか, 貸しますよ, 百円玉、ありますよ, 両替しましょうか, 替えましょうか, 私の百円玉を使ってください, 使ってください]
+        next: fujii_decline
+    next: fujii_dryer
+
+  fujii_decline:
+    type: line
+    speaker: fujii
+    text: えっ、いえいえ、大丈夫です！ あっ、あそこに両替機があるんですね。替えてきます。
+    source: authored
+    hints:
+      ja: 藤井さんは、お金を借りるのは悪いと思いました。入り口の機械で、お金を替えてきます。
+      note: 「いえいえ」＝相手の親切を、ていねいにことわる時の言い方。「替える」＝お札を小さいお金にする。
+      en: Oh, no, no, it's fine! Ah, there's a change machine over there. I'll go and change it.
+    teach: { words: [両替機] }
+    next: fujii_dryer
+
+  fujii_dryer:
+    type: line
+    speaker: fujii
+    text: ありがとうございます。でも、洗濯機は全部使っていますね……。あんまり混んでいるから、今日は乾燥機だけにします。雨でぬれただけなので。
+    source: authored
+    hints:
+      ja: 洗濯機は全部使われています。とても混んでいるので、藤井さんは、かわかす機械だけ使います。服は、雨でぬれただけです。
+      note: 「あんまり混んでいるから」＝とても混んでいるので。「乾燥機」＝洗濯物をかわかす機械。「〜だけにする」＝ほかはしないで、それだけをする。
+      en: Thank you. But all the washers are in use... It's so crowded, I'll just use a dryer today. They only got wet in the rain.
+    teach: { words: [乾燥機], grammar: [g-anmari-kara] }
+    next: owner_dryer
+
+  owner_dryer:
+    type: line
+    speaker: 店の人
+    text: 乾燥機なら、ちょうど一台空いたわよ。十分で百円ね。
+    source: authored
+    hints:
+      ja: かわかす機械が、一つ使えるようになりました。十分で百円です。
+      note: 「ちょうど」＝その時にぴったり。「十分で百円」＝十分使うと、百円。
+      en: There's a dryer just come free. A hundred yen for ten minutes.
+    next: bench
+
+  bench:
+    type: line
+    text: 二人でベンチに座った。ドアが開くたびに、外から花びらが一枚、また一枚と、舞い込んでくる。
+    source: authored
+    hints:
+      ja: 藤井さんと、ベンチに座りました。ドアが開くと、そのたびに、桜の花びらが入ってきます。
+      note: 「〜たびに」＝〜する時は、いつも。「舞い込む」＝ひらひらと、中に入ってくる。
+      en: We sit together on the bench. Every time the door opens, petals drift in from outside, one, then another.
+    teach: { words: [舞い込む] }
+    next: fujii_plan
+
+  fujii_plan:
+    type: line
+    speaker: fujii
+    text: 晴れてよかったですね。ニュースで、中央公園は花吹雪だって言っていました。{player}さんは、このあと、どこか行くんですか？
+    source: authored
+    hints:
+      ja: 今日は天気がよくなりました。公園では、桜の花びらがたくさん散っているそうです。藤井さんは、あなたの予定を聞いています。
+      note: 「花吹雪」＝桜の花びらが、雪のようにたくさん散ること。「このあと」＝これから。
+      en: Isn't it great it cleared up? The news said there's a blizzard of petals in Central Park. Are you going anywhere after this?
+    teach: { words: [花吹雪] }
+    next: plans
+
+  # Both fine (not tracked).
+  plans:
+    type: choice
+    text: 洗濯が終わったら、何をしよう。
+    source: authored
+    hints:
+      ja: このあとの予定を、藤井さんに話しましょう。どちらでもいいです。
+      note: 「片づけ」＝物を決まった所に戻して、きれいにすること。
+      en: What shall I do once the washing's done?
+    options:
+      - text: このあと、中央公園に行こうと思っています。
+        en: I'm thinking of going to Central Park after this.
+        next: fujii_box
+      - text: 家で、部屋の片づけかな。藤井さんは？
+        en: Tidying my flat at home, I guess. And you?
+        next: fujii_box
+
+  fujii_box:
+    type: line
+    speaker: fujii
+    text: いいですね。私は、段ボールの山と戦います。……あ、水曜日ですよね、資源ゴミ。ちゃんと覚えましたよ。
+    source: authored
+    hints:
+      ja: 藤井さんは、今日、たくさんの箱を片づけます。紙のゴミの日が水曜日だと、ちゃんと覚えています。
+      note: 「段ボールの山」＝たくさんの箱が、山のように重なっていること。「戦う」＝ここでは、大変なことを一生けんめいする。
+      en: Sounds nice. I'm going to do battle with my mountain of boxes. ...Oh, it's Wednesday, right, for recycling? I've got it memorised.
+    teach: { words: [戦う] }
+    next: close
+
+  close:
+    type: line
+    text: 洗濯機の窓の中で、シーツがくるくる回っている。ひざの上のダウンコートは、ふわふわで、ほんの少し、クリーニング屋のにおいがした。
+    source: authored
+    hints:
+      ja: 洗濯機の中で、シーツが回っています。ひざの上のコートは、やわらかくて、クリーニング屋のにおいが少ししました。
+      note: 「くるくる」＝何回も回る様子。「ふわふわ」＝やわらかくて、軽い様子。「ほんの少し」＝本当に少しだけ。
+      en: Behind the washer's window, my sheets go round and round. The down coat on my lap is soft and fluffy, and smells ever so slightly of the dry cleaner's.
+    teach: { words: [くるくる, ふわふわ] }
+    next: done
+
+  done:
+    type: end

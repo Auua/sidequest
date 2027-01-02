@@ -1,0 +1,388 @@
+# Day 16, 夜 at home (Tuesday 15 December 2026): the family group LINE (presentation: phone), as in day3-family-line:
+# 母 (`mama`), 父 (literal label) and the player. All profiles (no partner, no gendered wording).
+# 父 posts a photo of the 地酒 she sent on day 9 (arrived 10 Dec): one bottle is already half gone. New canon: 父 writes
+# LINE messages in stiff です／ます (a real and well-known quirk of some fathers), which 母 teases him about. He thanks
+# her; 母 tells on him (they were meant to drink it at New Year); the player replies (typed). 父 promises to keep the
+# other bottle for New Year (〜ておきます).
+# Then 父 asks whether she has bought the shinkansen ticket (もう買いましたか). He did not read day7-mama-line (a
+# one-to-one chat with 母), so asking again is natural in the group. Two directions, both accepted:
+#   not yet (main: まだ買ってない, 帰りはまだ, 行きは取ったけど帰りはまだ…) → 母: えっ、帰りはまだ買ってないの？ (Ｕターンラッシュ)
+#     → 父: book a reserved seat tonight (typed: 今から取る／今夜取っとく) → 母: どう？取れた？ (choice: window or
+#     aisle seat, both fine) → 母's relief line;
+#   already bought everything (branch) → 母: さすが.
+# Both rejoin at 母's tease: お父さんこそ、年賀状、まだ一枚も書いていませんよね？（笑）, mimicking his 敬語; 父: ……これから
+# 書きます。; the player cheers him on or teases back (typed).
+# return_day (day3-family-line / day7-mama-line): 28 → 父's pickup offer mentions arriving late at night; any other
+# value or unset → the offer is day-neutral (帰ってくる日は).
+# Etiquette point: 父 offers to drive to the station. A flat 迎えはいらない。 sounds cold to a parent's kind offer
+# (hedged); accepting with thanks, or declining with a reason and ありがとう, is fine. pickup_again offers only those two.
+# Closing: 父's sticker (a dog bowing) and 母's last line; no おやすみ input, unlike day7-mama-line.
+# Grammar (outline day 16 / coverage map): g-mada-te-inai (まだVていません; new note, linked to the vault's
+#   まだ～ていません note). Review: g-mou-mada (もう買いましたか), g-te-oku (残しておきます, 取っておいた), g-ta-hou-ga-ii.
+# Carried over: 地酒, 瓶 (day9-post-office); 新幹線, 切符, 混む, 早め, 年末年始, 売り切れる (day3-family-line /
+#   day7-mama-line); 迎える, スタンプ (day3-family-line); 改札 (days 13–14).
+# Reads: return_day. Flags set: tickets_bought (true on every path: the return ticket after New Year is booked; the
+#   outbound counts as booked after 母's day-3 and day-7 reminders),
+#   dad_pickup (true | false: 父 drives to the station, or she takes a taxi). Relationships: none.
+# Typed answers: a bare うん／わかった skips the reply being drilled and is in no list; in buy_now うん、そうする answers
+# 〜たほうがいい but skips the drilled 〜ておく, so it is rejected on purpose. Accepts are written in full forms (取っておく,
+# 買っていない): the engine expands 取っとく／買ってない in the typed input only.
+# validate warnings kept: "LINE" in the hints of photo, dad_thanks and stamp_out (the app's name, reading pinned to らいん
+# as in day1-line) and the potentials 待てる (mama_tease hints), 座れる (buy_now hints, relief_aisle), 買える (bought_q hints)
+# and 帰れる (relief_window), and 買える (ask_ticket's accepted まだ買えていない), which JMdict lists only under the base verbs.
+# Furigana is correct for all of them. Ｕターンラッシュ (mama_rush) warns because it carries an authored gloss (the JMdict
+# gloss is road traffic only); its reading is pinned.
+id: day16-family-tickets
+title: 夜・家族LINEと切符
+review: unreviewed
+presentation: phone
+start: photo
+readings:
+  # kuromoji splits or misreads these; merge them so the popup and review card show the whole word.
+  地酒: じざけ
+  年末年始: ねんまつねんし
+  Ｕターンラッシュ: ゆーたーんらっしゅ
+  指定席: していせき
+  窓側: まどがわ
+  通路側: つうろがわ
+  年賀状: ねんがじょう
+  一本: いっぽん
+  一枚: いちまい
+  ２８日: にじゅうはちにち
+  28日: にじゅうはちにち
+  笑: わら              # （笑） in chat is read わら
+  LINE: らいん          # read ぃね otherwise (as in day1-line)
+  一言: ひとこと        # 理由を一言: ひとこと, not いちげん
+senses:
+  Ｕターンラッシュ: { gloss: "the return rush (roads and trains) after a long holiday" }
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  改札: { id: 1200840, sense: 2 }     # 改札の前で: "ticket gate", not "examination of tickets"
+  迎える: { id: 1253190, sense: 1 }   # 迎えに行く: "to go out to meet"
+  スタンプ: { id: 1070030, sense: 2 } # LINE sticker, not a rubber stamp
+nodes:
+  photo:
+    type: line
+    speaker: 父
+    text: （写真：テーブルの上に、地酒の瓶が二本。一本は、もう半分ぐらいしか残っていない）
+    source: authored
+    hints:
+      ja: 家族のグループLINEに、父から写真が来ました。先週送った地酒の瓶が二本あります。一本は、もう半分ぐらい減っています。
+      note: 「地酒」＝その土地で作ったお酒。「瓶」＝ガラスの入れ物。「〜しか残っていない」＝少ししかない。
+      en: "(Photo: two bottles of local sake on the table. One is already only about half full.)"
+    teach: { words: [地酒, 瓶] }
+    next: dad_thanks
+
+  dad_thanks:
+    type: line
+    speaker: 父
+    text: 地酒、ありがとうございました。とてもおいしいです。
+    source: authored
+    hints:
+      ja: 父が、送ったお酒のお礼を言っています。家族なのに、丁寧な言葉で書いています。
+      note: 家族へのLINEでも、「〜ました」「〜です」と丁寧に書くお父さんは、けっこういます。メールや手紙のくせが出るようです。
+      en: Thank you for the local sake. It is very good.
+    next: mama_tease
+
+  # Any warm reply to the gift: glad they like it, keep the other bottle for New Year, don't drink too much.
+  mama_tease:
+    type: input
+    speaker: mama
+    text: お父さん、なんで家族に敬語なの（笑） お正月にみんなで飲もうって言ってたのに、我慢できなくて、一本開けちゃったのよ。
+    source: authored
+    hints:
+      ja: 母が、父をからかっています。お正月に家族で飲むはずだったのに、父は待てなくて、一本開けて飲み始めました。「よかった」や「もう一本は残しといてね」と返しましょう。
+      note: 「敬語」＝丁寧な言葉。「我慢できない」＝したい気持ちを止められない。「開けちゃった」＝「開けてしまった」の話し言葉。「残しといて」＝「残しておいて」。
+      en: Dad, why are you using polite language with your family (lol). We said we'd drink it together at New Year, but he couldn't wait and has already opened one.
+    teach: { words: [敬語, 我慢, お正月] }
+    accept:
+      - prefix: ['', そうなんだ、, ほんと？]
+        core: [よかった, よかったー, よかったです, 喜んでもらえてよかった, 喜んでくれてよかった, 気に入ってもらえてよかった, 気に入ってくれてよかった, おいしかったならよかった, おいしいならよかった, 口に合ってよかった, うれしい, 喜んでもらえてうれしい, 喜んでくれてうれしい]
+      - prefix: ['', えー、, お父さん、]
+        core: [もう一本はお正月まで残しておいてね, もう一本はお正月まで残しといてね, もう一本は残しておいてね, もう一本は残しといてね, お正月の分は残しておいてね, お正月の分は残しといてね, 一本は残しておいてね, 一本は残しといてね, お正月まで残しておいてね, お正月まで残しといてね, もう一本は取っておいてね, もう一本は取っといてね, もう一本はお正月まで取っておいてね, もう一本はお正月まで取っといてね, お正月まで取っておいてね, お正月まで取っといてね, 飲みすぎないでね, 飲みすぎないようにね, お正月に一緒に飲もうね, お正月まで待っていてよ, お正月まで待っててよ, お正月まで待ってほしかったな, どういたしまして, もう開けたの, もう飲んだの, 早いよ, 早すぎるよ, 敬語やめてよ]
+      - prefix: [よかった。, 喜んでもらえてよかった。, 喜んでくれてよかった。, 気に入ってもらえてよかった。]
+        core: [もう一本はお正月まで残しておいてね, もう一本はお正月まで残しといてね, もう一本は残しておいてね, もう一本は残しといてね, お正月の分は残しておいてね, お正月の分は残しといてね, 一本は残しておいてね, 一本は残しといてね, お正月まで残しておいてね, お正月まで残しといてね, もう一本は取っておいてね, もう一本は取っといてね, もう一本はお正月まで取っておいてね, もう一本はお正月まで取っといてね, お正月まで取っておいてね, お正月まで取っといてね, 飲みすぎないでね, 飲みすぎないようにね, お正月に一緒に飲もうね, お正月まで待っていてよ, お正月まで待っててよ, お正月まで待ってほしかったな]
+      # The same replies with a chat 笑 at the end.
+      - prefix: [よかった, よかったー, よかったです, 喜んでもらえてよかった, 喜んでくれてよかった, 気に入ってもらえてよかった, 気に入ってくれてよかった, おいしかったならよかった, おいしいならよかった, 口に合ってよかった, うれしい, 喜んでもらえてうれしい, 喜んでくれてうれしい, もう一本はお正月まで残しておいてね, もう一本はお正月まで残しといてね, もう一本は残しておいてね, もう一本は残しといてね, お正月の分は残しておいてね, お正月の分は残しといてね, 一本は残しておいてね, 一本は残しといてね, お正月まで残しておいてね, お正月まで残しといてね, もう一本は取っておいてね, もう一本は取っといてね, もう一本はお正月まで取っておいてね, もう一本はお正月まで取っといてね, お正月まで取っておいてね, お正月まで取っといてね, 飲みすぎないでね, 飲みすぎないようにね, お正月に一緒に飲もうね, お正月まで待っていてよ, お正月まで待っててよ, お正月まで待ってほしかったな, どういたしまして, もう開けたの, もう飲んだの, 早いよ, 早すぎるよ, 敬語やめてよ, お父さん、敬語やめてよ, お父さん、早いよ, お父さん、飲みすぎないでね]
+        core: [笑]
+    next: dad_keep
+
+  dad_keep:
+    type: line
+    speaker: 父
+    text: はい。もう一本は、お正月まで残しておきます。
+    source: authored
+    hints:
+      ja: 父は、もう一本の瓶は飲まないで、お正月までとっておく、と言っています。
+      note: 「残しておきます」＝あとのために、飲まないでおきます。「〜ておく」は、前もって何かをしておく形です。
+      en: Understood. I will keep the other bottle until New Year.
+    teach: { grammar: [g-te-oku] }
+    next: ask_ticket
+
+  # Two directions, both accepted: not yet (main; the drilled まだ〜てない) or everything already bought (branch).
+  # 行きはもう取った alone implies the return is not bought, so it goes to the main list.
+  ask_ticket:
+    type: input
+    speaker: 父
+    text: ところで、新幹線の切符は、もう買いましたか。年末年始は混むので、早めに買ったほうがいいです。
+    source: authored
+    hints:
+      ja: 新幹線の切符をもう買ったか、父が聞いています。お正月のあと、こちらに戻る帰りの切符は、まだ買っていませんね。「まだ買ってない」のように、くだけた言い方で答えましょう。全部買ってあるなら「もう買ったよ」。
+      note: 「もう〜ましたか」＝それがもう終わったかを聞く形。まだなら「まだ買ってない」（＝まだ買っていない）。今のことを言う時は、「まだ買わなかった」ではなく「まだ買っていない」と言います。父は丁寧に書いていますが、答えは家族の言葉（普通形）で大丈夫です。
+      en: By the way, have you already bought your shinkansen ticket? It gets crowded over the New Year holidays, so it is better to buy early.
+    teach: { words: [新幹線, 切符, 年末年始, 混む, 早め], grammar: [g-mou-mada, g-ta-hou-ga-ii] }
+    accept:
+      - prefix: ['', ううん、, いや、, ごめん、, 実は, それが、, 帰りは, 帰りの切符は, 帰りの切符、, 帰りの分は, 帰りのは, 行きは取ったけど、帰りは, 行きは買ったけど、帰りは, 行きはもう取ったけど、帰りは, 行きは買ってあるけど、帰りは, 行きは取ってあるけど、帰りは, 行きはもう取ってあるけど、帰りは, 行きはもう買ってあるけど、帰りは]
+        core: [まだ, まだです, まだ買っていない, まだ買っていないんだ, まだ買っていないんです, まだ買っていないの, まだ買っていないです, まだ買っていなかった, まだ買ってなかった, まだ買っていません, まだ取っていない, まだ取っていないんだ, まだ取っていないや, まだ取っていなかった, まだ取ってなかった, まだ取っていません, まだ予約していない, まだ予約していないんだ, まだ予約していなかった, まだ予約してなかった, まだ予約していません, まだ買えていない, まだ取れていない, まだなんだ, まだなんです]
+      - prefix: ['', 帰りは, 帰りの切符は, まだ。, 帰りはまだ。, まだ買っていない。]
+        core: [これから買う, 今週中に買う, 明日買う, 今夜買う, これから取る, 今夜取る]
+      - 忘れていた
+      - まだ買っていない。忘れていた
+      - まだ買っていないや
+      - prefix: ['', うん、, 実は]
+        core: [行きはもう取った, 行きはもう買った, 行きは取ってある, 行きは買ってある, 行きだけ取った, 行きだけ買った, 行きの切符だけ買った, 行きは取ったけど帰りはまだ, 行きは予約したけど帰りはまだ]
+    next: mama_rush
+    branches:
+      - accept:
+          - prefix: ['', うん、, はい、, 大丈夫、, うん、大丈夫。]
+            core: [買った, 買いました, 取った, もう買った, もう買いました, もう買ってある, もう買ってあります, もう取った, もう取りました, もう取ってある, もう予約した, もう予約しました, もう予約してある, 予約してある, もう全部買った, もう全部取った, 全部買った, 全部取った, 往復買った, 往復で買った, 往復で取った, 往復で取ってある, 往復、もう買った, 行きも帰りも買った, 行きも帰りももう買った, 行きも帰りも、もう買った, 行きも帰りも取った, 行きも帰りも取ってある, 行きも帰りも、もう取ってある, 行きも帰りも予約した]
+        next: all_bought
+
+  mama_rush:
+    type: line
+    speaker: mama
+    text: えっ、帰りはまだ買ってないの？ お正月明けの新幹線は、Ｕターンラッシュですごく混むのよ。
+    source: authored
+    hints:
+      ja: 帰りの切符をまだ買っていないのですか、と母が驚いています。お正月のあとは、実家から戻る人が多くて、新幹線がとても混みます。
+      note: 「まだ買ってないの？」＝「まだ買っていないんですか」のくだけた言い方で、驚いたり心配したりしている気持ちが出ます。「Ｕターンラッシュ」＝休みのあと、ふるさとから戻る人で、電車や道がとても混むこと。
+      en: What, you still haven't bought the one back? The shinkansen back after New Year gets incredibly crowded with the return rush.
+    teach: { words: [Ｕターンラッシュ], grammar: [g-mada-te-inai] }
+    next: buy_now
+
+  # 〜とく review: the reply says she'll book it now or tonight. A bare わかった／はーい is in no list (as in day 3).
+  buy_now:
+    type: input
+    speaker: 父
+    text: 指定席は、すぐ売り切れます。今夜のうちに取っておいたほうがいいです。
+    source: authored
+    hints:
+      ja: 座れる席は早くなくなるので、今夜、切符を買っておいたほうがいい、と父が言っています。「今から取る」「今夜取っとく」のように答えましょう。
+      note: 「指定席」＝自分の席が決まっている切符。「売り切れる」＝全部売れて、もうない。「〜ておいたほうがいい」＝前もってしておくのがいい。答えは「取っとく」（＝取っておく）や「今から取る」。
+      en: Reserved seats sell out quickly. You had better book one tonight.
+    teach: { words: [指定席, 売り切れる], grammar: [g-te-oku] }
+    accept:
+      - prefix: ['', うん、, わかった、, わかりました、, はーい、, 了解、, うん、わかった。, そうだね、, そうする。]
+        core: [今夜取っておく, 今夜買っておく, 今夜予約しておく, 今夜中に取っておく, 今夜中に買っておく, 今夜中に予約しておく, 今夜のうちに取っておく, 今夜のうちに買っておく, 今夜のうちに予約しておく, 今日中に取っておく, 今日中に買っておく, 今日中に予約しておく, 今から取っておく, 今から買っておく, 今から予約しておく, すぐ取っておく, すぐ買っておく, すぐ予約しておく, 取っておく, 買っておく, 予約しておく, 今夜取っておきます, 今から取っておきます, 今から取る, 今から買う, 今から予約する, 今から取ります, 今から買います, 今から取ってみる, 今夜取る, 今夜買う, 今夜予約する, 今夜取ります, 今夜買います, 今夜取ってみる, すぐ取る, すぐ買う, すぐ予約する, すぐ取ります, すぐ買います, すぐ取ってみる, 今すぐ取る, 今すぐ買う, 今すぐ予約する, 今すぐ取ります, 今すぐ買います, 今すぐ取ってみる, 今日中に取る, 今日中に買う, 今夜中に取る, 今夜中に買う, 今取る, 今買う, 今から見てみる, 今見てみる]
+    next: bought_q
+
+  # Both seats are a success; the reply line teaches the word she picked.
+  bought_q:
+    type: choice
+    speaker: mama
+    text: どう？ 取れた？
+    source: authored
+    hints:
+      ja: 少しあとで、切符が買えたか、母が聞いています。
+      note: 「取れた？」＝「（切符が）取れましたか」。「取れる」は「取る」ができる形です。
+      en: So? Did you get one?
+    options:
+      - text: 取れた！ 窓側の指定席。
+        en: Got it! A reserved window seat.
+        next: relief_window
+      - text: 窓側はもういっぱいだったけど、通路側が取れた。
+        en: The window seats were all gone, but I got an aisle seat.
+        next: relief_aisle
+
+  relief_window:
+    type: line
+    speaker: mama
+    text: よかった〜。窓側なら、外の景色を見ながら帰れるね。
+    source: authored
+    hints:
+      ja: 切符が取れて、母は喜んでいます。窓のそばの席なら、外を見ながら帰れますね。
+      note: 「窓側」＝窓のそば。「景色」＝外に見える山や町など。「〜ながら」＝二つのことを同時にする形。
+      en: Phew. With a window seat you can watch the scenery on the way back.
+    teach: { words: [窓側, 景色] }
+    next: tease
+
+  relief_aisle:
+    type: line
+    speaker: mama
+    text: よかった〜。通路側でも、座れれば十分よ。
+    source: authored
+    hints:
+      ja: 切符が取れて、母は喜んでいます。通路のそばの席でも、座れたらそれでいい、と言っています。
+      note: 「通路側」＝通路（人が歩く所）のそば。「座れれば十分」＝座ることができたら、それでいい。
+      en: Phew. Even an aisle seat is plenty, as long as you can sit down.
+    teach: { words: [通路側, 十分] }
+    next: tease
+
+  all_bought:
+    type: line
+    speaker: mama
+    text: さすが！ ほら、心配いらなかったでしょ、お父さん。
+    source: authored
+    hints:
+      ja: もう全部買ってあると聞いて、母は「さすが」とほめています。そして父に、心配しなくてよかったでしょう、と言っています。
+      note: 「さすが」＝思ったとおり、よくできる、とほめる言葉。「心配いらない」＝心配しなくていい。「〜でしょ」＝「〜でしょう」の話し言葉で、相手に確かめる言い方。
+      en: Well done! See, Dad? Nothing to worry about.
+    teach: { words: [さすが] }
+    next: tease
+
+  # 母 imitates 父's 敬語 to tease him (まだ〜ていません). Both tickets are booked on every path from here.
+  tease:
+    type: line
+    speaker: mama
+    text: お父さんこそ、年賀状、まだ一枚も書いていませんよね？（笑）
+    source: authored
+    hints:
+      ja: 母が、父の丁寧な書き方をまねして、からかっています。人に「早めに」と言う父は、年賀状をまだ一枚も書いていません。
+      note: 「年賀状」＝お正月に届くように送る、あいさつのはがき。「〜こそ」＝ほかの人ではなく、その人が、と強く言う。「まだ書いていません」＝今の時点で、まだ書いていない。母はわざと敬語を使っています。
+      en: Speaking of which, Dad, you haven't written a single New Year's card yet, have you? (lol)
+    teach: { words: [年賀状], grammar: [g-mada-te-inai] }
+    effects: { flags: { tickets_bought: true } }
+    next: dad_write
+
+  # Cheer him on, or tease back with 早めに (his own word). A bare うん is in no list.
+  dad_write:
+    type: input
+    speaker: 父
+    text: ……これから書きます。
+    source: authored
+    hints:
+      ja: 父は少し困って、「これから書く」と答えました。「頑張ってね」と応援するか、「お父さんも早めにね」と返しましょう。
+      note: 「……」は、すぐに言葉が出ない時の書き方です。「頑張って」＝応援する言葉。父が言った「早めに」を使って返すと、ちょっとした冗談になります。
+      en: ...I will write them now.
+    accept:
+      - prefix: ['', お父さん、]
+        core: [頑張って, 頑張ってね, 頑張れ, 頑張ってください, 早めにね, 早めに書いてね, 早く書いてね, 早めに書いたほうがいいよ, 早めに書いたほうがいいです, 楽しみにしている, 楽しみにしているね, 応援している, 無理しないでね, 私にも送ってね, 僕にも送ってね, 年賀状頑張ってね, 年賀状、早めにね, 年賀状楽しみにしている, 年賀状待っている, 年賀状、私にも送ってね, 年賀状、僕にも送ってね, 人のこと言えないね, 人のこと言えないじゃん]
+      - お父さんも早めにね
+      - お父さんこそ早めにね
+      - お父さんも早く書いてね
+      # The same replies with a chat 笑 (（笑） or 笑; punctuation is ignored) at the end.
+      - prefix: [頑張って, 頑張ってね, 頑張れ, 頑張ってください, 早めにね, 早めに書いてね, 早く書いてね, 早めに書いたほうがいいよ, 早めに書いたほうがいいです, 楽しみにしている, 楽しみにしているね, 応援している, 無理しないでね, 私にも送ってね, 僕にも送ってね, お父さんも早めにね, お父さんこそ早めにね, お父さんも早く書いてね, 年賀状頑張ってね, 年賀状、早めにね, 年賀状楽しみにしている, 年賀状待っている, 年賀状、私にも送ってね, 年賀状、僕にも送ってね, 人のこと言えないね, 人のこと言えないじゃん]
+        core: [笑]
+    next: rd_28
+
+  # return_day 28: she comes after work on the last workday and arrives late at night.
+  rd_28:
+    type: branch
+    if: { flag: return_day, equals: 28 }
+    then: offer_28
+    else: offer
+
+  offer:
+    type: line
+    speaker: 父
+    text: 帰ってくる日は、お母さんと駅まで車で迎えに行きます。
+    source: authored
+    hints:
+      ja: 実家に帰る日、父が母と一緒に、車で駅まで迎えに来てくれる、と言っています。
+      note: 「迎えに行く」＝駅などへ行って、来る人と会って一緒に帰る。父の「行きます」は、父から見た言い方です。
+      en: On the day you come home, your mother and I will come to the station by car to pick you up.
+    teach: { words: [迎える] }
+    next: pickup
+
+  offer_28:
+    type: line
+    speaker: 父
+    text: ２８日は着くのが夜遅くなるので、お母さんと駅まで車で迎えに行きます。
+    source: authored
+    hints:
+      ja: ２８日は仕事のあとに帰るので、着くのは夜遅くです。だから、父と母が車で駅まで迎えに来てくれる、と言っています。
+      note: 「着くのが遅くなる」＝着く時間が遅くなる。「迎えに行く」＝駅などへ行って、来る人と会って一緒に帰る。
+      en: On the 28th you will arrive late at night, so your mother and I will come to the station by car to pick you up.
+    teach: { words: [迎える] }
+    next: pickup
+
+  # Option 3 is the etiquette slip: a flat refusal of a parent's offer. Its en is literal and does not flag it.
+  pickup:
+    type: choice
+    source: authored
+    hints:
+      ja: 父の申し出に、どう返事しますか。家族でも、気持ちが伝わる返事にしましょう。
+      note: 断る時は、「ありがとう」や理由を一言そえると、やわらかくなります。
+      en: How do you answer your father's offer?
+    options:
+      - text: ありがとう、助かる！
+        en: Thanks, that'd be a big help!
+        next: pickup_yes
+        effects: { flags: { dad_pickup: true } }
+      - text: わざわざ来てもらうのも悪いから、タクシーで帰るよ。でも、ありがとう。
+        en: I don't want you to go to all that trouble, so I'll take a taxi. Thanks, though.
+        next: pickup_no
+        effects: { flags: { dad_pickup: false } }
+      - text: 迎えはいらない。
+        en: I don't need picking up.
+        next: pickup_again
+        etiquette:
+          ja: 家族どうしでも、親切な申し出に「いらない」とだけ返すと、冷たく聞こえることがあります。断る時は「ありがとう」や「わざわざ来てもらうのも悪いから」のような理由を一言そえると、気持ちが伝わります（仲のいい家族なら、短い返事でも気にしないこともあります）。
+          en: Even within a family, answering a kind offer with just いらない ("don't need it") can sound cold. When you decline, adding ありがとう or a short reason (わざわざ来てもらうのも悪いから, I don't want to put you out) gets your feelings across (in some close families a short reply wouldn't bother anyone).
+
+  # After the slip: only the two remaining replies.
+  pickup_again:
+    type: choice
+    source: authored
+    hints:
+      ja: もう一度、父に返事をしましょう。ありがとうの気持ちを入れて。
+      note: 受ける時は「ありがとう、助かる」、断る時は理由と「ありがとう」をそえます。
+      en: Answer your father again, and show you appreciate it.
+    options:
+      - text: ありがとう、助かる！
+        en: Thanks, that'd be a big help!
+        next: pickup_yes
+        effects: { flags: { dad_pickup: true } }
+      - text: わざわざ来てもらうのも悪いから、タクシーで帰るよ。でも、ありがとう。
+        en: I don't want you to go to all that trouble, so I'll take a taxi. Thanks, though.
+        next: pickup_no
+        effects: { flags: { dad_pickup: false } }
+
+  pickup_yes:
+    type: line
+    speaker: 父
+    text: はい。改札の前で待っています。
+    source: authored
+    hints:
+      ja: 父は、駅の改札の前で待っている、と言っています。
+      note: 「改札」＝駅で切符やカードを通して入る所。
+      en: Very well. We will wait in front of the ticket gates.
+    teach: { words: [改札] }
+    next: stamp_out
+
+  pickup_no:
+    type: line
+    speaker: mama
+    text: そう？ お父さん、張り切ってたのに（笑） じゃあ、駅に着いたら連絡してね。
+    source: authored
+    hints:
+      ja: 父は迎えに行くのを楽しみにしていたのに、と母が笑っています。駅に着いたら、知らせてね、と言っています。
+      note: 「張り切る」＝やる気がいっぱいで、元気に何かをしようとする。「連絡する」＝知らせる。
+      en: Really? And your dad was all fired up about it (lol). Well, let me know when you get to the station.
+    teach: { words: [張り切る] }
+    next: stamp_out
+
+  stamp_out:
+    type: line
+    speaker: 父
+    text: （「おやすみなさい」とお辞儀するイヌのスタンプ）
+    source: authored
+    hints:
+      ja: 父が、頭を下げるイヌのスタンプを送ってきました。
+      note: 「スタンプ」＝LINEで送る、大きな絵。「お辞儀する」＝頭を下げてあいさつする。
+      en: (A sticker of a dog bowing, saying "Good night")
+    teach: { words: [スタンプ] }
+    next: mama_last
+
+  mama_last:
+    type: line
+    speaker: mama
+    text: お父さん、最近スタンプを覚えたのよ（笑） じゃあ、おやすみ。
+    source: authored
+    hints:
+      ja: 父は最近、スタンプの使い方を覚えた、と母が笑っています。
+      note: 「覚える」＝新しいことを習って、できるようになる。「おやすみ」＝寝る前のあいさつ。
+      en: Your dad has just learned how to use stickers (lol). Well, good night.
+    next: done
+
+  done:
+    type: end

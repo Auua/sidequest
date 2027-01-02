@@ -65,3 +65,5 @@ A teach word must now be in the node's own text, because the review card's sente
 - report_buchou: 発生 moved to report. 復旧／現在 moved to buchou_ack, whose text now starts 「わかりました。現在は復旧しているんですね。」 (hints.ja and en updated). 先ほど is no longer taught.
 - buchou_ack: 承知 moved to ryoukai (了解しました branch), whose text has it.
 - The buchou_ack edit has not had an AI pass yet.
+
+**Final review fixes (2026-12-12):** senses pin 本番 {1523150, sense 5} (production environment); the (teach) row now reads 'production environment', as in day8-release.

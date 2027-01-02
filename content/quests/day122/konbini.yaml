@@ -1,0 +1,405 @@
+# Day 122, 夜 at the town konbini (Wednesday 31 March 2027; all profiles; T). Story ruling 6: on the way home from the
+#   last day of the fiscal year she buys the paper plates, cups and chopsticks for Friday's team 花見 (she pays and is
+#   paid back from the 会費 by 中村さん, the 幹事, against the receipt) and a small welcome sweet for 藤井さん, who starts
+#   tomorrow. Two separate payments (typed), the point card (typed), the receipt (choice).
+# Canon before today: day 1/4 (the regular clerk, 接客敬語; she has no point card for this shop); day 89 (the card rack,
+#   two tills); day 109/115 (the 花見 Fri 2 Apr, ten people incl. 高橋さん, families welcome, 会費 about 二千円; she buys
+#   the small things: paper plates etc.; 中村さん 幹事); day 121 (藤井さん's desk and name plate: the name is known, nobody
+#   has met her); day122-fiscal-close (the road works end today). News day 122: 年度末; the station-road works end today.
+# Flow: open (柵 cleared) → plan (立て替える) → shelf (document) → count (一人二枚使えるわけだ) → sign (document: そのため)
+#   → sweets → sweet_pick (choice; sets `welcome_sweet`) → queue → queue_pick (choice; etiquette: going ahead of the
+#   person who was called → queue_slip → queue_again) → split_think → split_q (typed: 別々にお願いします; branch: a bare
+#   お願いします → together → clerk_split) → clerk_split → point_q (typed: 持っていません; branch: 作りたい → clerk_app)
+#   → clerk_receipt → receipt_pick (choice, both fine) → clerk_choco → clerk_hanami → hanami_reply (choice, both fine)
+#   → clerk_bye → close → done.
+# Grammar (review only): g-wake-da (count, close) and g-sono-tame-ni (sign), both new today in day122-fiscal-close.
+# Registers: 店員 接客敬語 (かしこまりました, お持ちですか, ご利用ください); the player short です／ます.
+# Etiquette point: when a second till opens and the clerk calls the next customer, the person who was ahead of you goes
+#   first; stepping in front of them can annoy people (hedged).
+# New canon (docs/canon.md "Day 122 konbini"): she bought one pack each of paper plates (二十枚入り), paper cups (二十五個
+#   入り) and disposable chopsticks (三十膳入り) for the 花見, paid separately, kept the receipt for 中村さん (paid back
+#   from the 会費 on Friday); the welcome sweet for 藤井さん per `welcome_sweet`. The konbini's notice: some prices change
+#   from 1 April. Still no point card for this shop (the shop's card is now an app).
+# Reads: none. Flags set: `welcome_sweet` = cookies (individually wrapped cookies) | sakura_choco (spring-only sakura
+#   chocolates); read in day123-entrance (unset → "小さなお菓子").
+# validate warnings kept: 二十枚, 二十枚入り, 二十五個入り, 三十膳入り, 三点, 四百八十四円, 四月一日 (counts, prices and the
+#   date merged by readings:, read correctly); 桜味 (merged さくらあじ; no JMdict entry); おかけいたす (ご迷惑をおかけいたし
+#   ます, humble form); お待ち (お次でお待ちのお客様); せる (causative helper in the hints); 作れる (potential of 作る, in
+#   the accepted answers); 中央公園 (place name, merged).
+id: day122-konbini
+title: 夜・コンビニでお花見の買い物
+review: ai-checked
+start: open
+readings:
+  七時: しちじ
+  柵: さく
+  一人: ひとり
+  ポイントカード: ぽいんとかーど
+  金曜日: きんようび
+  中村: なかむら
+  藤井: ふじい
+  紙皿: かみざら
+  紙コップ: かみこっぷ
+  割りばし: わりばし
+  二十枚入り: にじゅうまいいり
+  二十五個入り: にじゅうごこいり
+  三十膳入り: さんじゅうぜんいり
+  二十枚: にじゅうまい
+  十人: じゅうにん
+  二枚: にまい
+  三点: さんてん
+  四百八十四円: よんひゃくはちじゅうよえん
+  四月一日: しがつついたち
+  値札: ねふだ
+  個包装: こほうそう
+  桜味: さくらあじ
+  会費: かいひ
+  幹事: かんじ
+  中央公園: ちゅうおうこうえん
+  満開: まんかい
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  割りばし: 1606940                    # disposable chopsticks
+  取り替える: { id: 1326830, sense: 2 }  # 値札を取り替える: "to replace"
+  限定: 1264670
+  柵: 1298250                          # さく "fence; railing" (not しがらみ)
+  会計: { id: 1198430, sense: 4 }      # 会計を別々に: "settlement (of a bill), payment"
+  読み取る: { id: 1456210, sense: 3 }  # "to scan (bar code)", as in day13-konbini-bills
+  しまう: { id: 1305380, sense: 3 }    # 財布にしまった: "to put away"
+nodes:
+  open:
+    type: line
+    text: 夜、七時すぎ。駅前の工事の柵は、もうほとんど片付いていた。帰りに、いつものコンビニに寄った。
+    source: authored
+    hints:
+      ja: 夜です。駅前の工事の柵は、もうほとんどありません。帰る時に、いつものコンビニに入りました。
+      note: 「片付く」＝きれいになる、なくなる（自動詞）。「寄る」＝帰る途中で、ちょっと入る。
+      en: Just after seven in the evening. The road-works barriers in front of the station were almost all cleared away. On the way home, I stopped at my usual convenience store.
+    next: plan
+
+  plan:
+    type: line
+    text: 金曜日のお花見の紙皿と紙コップと割りばしは、私が買う約束だ。お金はとりあえず私が立て替えて、あとで幹事の中村さんに会費から払ってもらう。
+    source: authored
+    hints:
+      ja: お花見で使う、紙のお皿とコップとはしを買います。今は自分のお金で払って、あとで中村さんに、みんなのお金から返してもらいます。
+      note: 「立て替える」＝ほかの人の代わりに、先にお金を払っておく。「会費」＝会のために、一人ずつ出すお金。「幹事」＝会の準備をする人。
+      en: I promised to buy the paper plates, paper cups and chopsticks for Friday's cherry-blossom party. I'll pay for now, and Nakamura-san, who's organising it, will pay me back from the party fee later.
+    teach: { words: [紙皿, 紙コップ, 割りばし, 立て替える, 会費] }
+    next: shelf
+
+  shelf:
+    type: line
+    style: document
+    text: |-
+      紙皿　二十枚入り
+      紙コップ　二十五個入り
+      割りばし　三十膳入り
+    source: authored
+    hints:
+      ja: 紙皿は二十枚、紙コップは二十五個、割りばしは三十膳、一つの袋に入っています。
+      note: 「〜入り」＝中に〜入っている。「膳」＝はしを数える言葉（一膳＝二本で一組）。
+      en: "Paper plates, pack of 20. Paper cups, pack of 25. Disposable chopsticks, pack of 30."
+    next: count
+
+  count:
+    type: line
+    text: 会社の人は十人。子どもも何人か来るかもしれない。紙皿を一つ買えば二十枚だから、一人二枚ぐらい使えるわけだ。一つずつでいいかな。
+    source: authored
+    hints:
+      ja: 十人と、子どもが少し来ます。紙皿は二十枚あるので、一人二枚ぐらいです。一つずつ買えば足ります。
+      note: 「〜わけだ」＝前のことから考えて、当然そうなる。「〜ずつ」＝同じ数を、それぞれに。
+      en: Ten people from work. A few children might come too. One pack of plates is twenty, so that's about two each. One pack of each should do.
+    teach: { grammar: [g-wake-da] }
+    next: sign
+
+  sign:
+    type: line
+    style: document
+    text: |-
+      お客様へ
+      四月一日より、一部の商品の価格が変わります。
+      そのため、本日の夜は、棚の値札を順番に取り替えております。
+      ご迷惑をおかけいたします。
+    source: authored
+    hints:
+      ja: 明日から、いくつかの品物の値段が変わります。それが理由で、今夜、値段の紙を取り替えています。
+      note: 「そのため」＝前の文を受けて「それが理由で」。「値札」＝値段が書いてある紙。「価格」＝値段（かたい言い方）。
+      en: "To our customers: from 1 April, the prices of some items will change. For this reason, we are replacing the price tags on the shelves one by one tonight. We apologise for the inconvenience."
+    teach: { words: [価格, 値札, 取り替える], grammar: [g-sono-tame-ni] }
+    next: sweets
+
+  sweets:
+    type: line
+    text: それから、明日から来る藤井さんに、何か小さなお菓子を買っていこう。初めての日は、きっと緊張するから。
+    source: authored
+    hints:
+      ja: 明日から会社に来る藤井さんに、お菓子をあげたいです。初めての日は、どきどきするからです。
+      note: 「緊張する」＝心配で、体や気持ちがかたくなる。「〜ていこう」＝〜してから行こう。
+      en: And I'll pick up a small sweet for Fujii-san, who starts tomorrow. The first day is bound to be nerve-racking.
+    teach: { words: [緊張] }
+    next: sweet_pick
+
+  sweet_pick:
+    type: choice
+    text: お菓子の棚には、個包装のクッキーと、春限定の桜味のチョコがある。
+    source: authored
+    hints:
+      ja: どちらのお菓子にするか、選びましょう。どちらを選んでもいいです。
+      note: 「個包装」＝一つずつ袋に入っていること。「限定」＝その時だけ。「〜味」＝その食べ物の味がする。
+      en: On the sweets shelf there are individually wrapped cookies and spring-only sakura-flavoured chocolates.
+    teach: { words: [個包装, 限定] }
+    options:
+      - text: 個包装のクッキーにしよう。机で少しずつ食べられるし。
+        en: I'll go with the individually wrapped cookies. She can eat them a few at a time at her desk.
+        next: queue
+        effects: { flags: { welcome_sweet: cookies } }
+      - text: 桜味のチョコにしよう。今の季節にぴったりだ。
+        en: I'll go with the sakura chocolates. Just right for the season.
+        next: queue
+        effects: { flags: { welcome_sweet: sakura_choco } }
+
+  queue:
+    type: line
+    text: レジには、おばあさんが一人並んでいる。後ろに並ぶと、隣のレジも開いた。
+    source: authored
+    hints:
+      ja: レジに、おばあさんが一人待っています。あなたはその後ろです。そこで、もう一つのレジも使えるようになりました。
+      note: 「並ぶ」＝順番に列を作って待つ。「隣」＝すぐ横。
+      en: There's an elderly woman waiting at the till. As I got in line behind her, the till next to it opened too.
+    next: queue_pick
+
+  # Option 3 is the slip (its en is literal and does not say it is wrong). queue_again offers the other two.
+  queue_pick:
+    type: choice
+    speaker: 店員
+    text: お次でお待ちのお客様、こちらのレジへどうぞ。
+    source: authored
+    hints:
+      ja: 店員が、次に待っている人を、もう一つのレジに呼んでいます。次の人は、前のおばあさんです。
+      note: 「お次でお待ちのお客様」＝次に待っているお客さん。
+      en: Next customer, please come to this till.
+    options:
+      - text: おばあさんが行くのを待つ。
+        en: I wait for the elderly woman to go.
+        next: split_think
+      - text: おばあさんが気づいていないので、「呼ばれていますよ」と声をかける。
+        en: She hasn't noticed, so I tell her, "They're calling you."
+        next: split_think
+      - text: すぐに隣のレジへ行く。
+        en: I go straight to the other till.
+        next: queue_slip
+        etiquette:
+          ja: レジが新しく開いて「お次の方」と呼ばれた時は、ふつう、先に並んでいた人から行きます。前の人より先に行くと、いやな気持ちにさせることがあります。
+          en: When a new till opens and the next customer is called, the person who was in line first usually goes. Stepping in ahead of them can annoy people.
+
+  queue_slip:
+    type: line
+    text: おばあさんが、少し困った顔でこちらを見た。あ、先に並んでいたのは、おばあさんだ。
+    source: authored
+    hints:
+      ja: おばあさんが困っています。おばあさんのほうが先に待っていました。
+      note: 「先に」＝ほかの人より前に。
+      en: The elderly woman gave me a slightly troubled look. Oh, she was here first.
+    next: queue_again
+
+  queue_again:
+    type: choice
+    text: 謝って、順番を譲ろう。
+    source: authored
+    hints:
+      ja: おばあさんに謝って、先に行ってもらいましょう。
+      note: 「順番」＝並んでいる前後。「譲る」＝自分の場所やものを、ほかの人にあげる。
+      en: I'll apologise and let her go first.
+    teach: { words: [順番, 譲る] }
+    options:
+      - { text: 「すみません、お先にどうぞ」と言って、後ろに戻る。, en: "I say, \"Sorry, please go ahead,\" and step back.", next: split_think }
+      - { text: 「失礼しました。どうぞ」と、レジを譲る。, en: "I say, \"Excuse me. Please,\" and give her the till.", next: split_think }
+
+  split_think:
+    type: line
+    text: 次は私の番だ。お花見の分のレシートは、中村さんに渡す。お菓子は自分のお金で払う。会計を別々にしてもらおう。
+    source: authored
+    hints:
+      ja: あなたの番です。お花見の物と、自分のお菓子は、別々に払いたいです。
+      note: 「番」＝順番で、その人がする時。「別々」＝一つにしないで、分けて。「会計」＝お金を払うこと。
+      en: It's my turn. I'll give the receipt for the party things to Nakamura-san. The sweets I'm paying for myself. I'll ask to pay for them separately.
+    teach: { words: [別々, 会計] }
+    next: split_q
+
+  # Target: 別々にお願いします (and variants: 別で, 分けて, 会計を別々に…). A bare お願いします／これお願いします is
+  # natural too: the clerk then rings everything up together and she asks to split it (branch together → clerk_split).
+  # A bare はい is rejected.
+  split_q:
+    type: input
+    speaker: 店員
+    text: いらっしゃいませ。
+    source: authored
+    hints:
+      ja: お花見の物とお菓子を、別々に払いたいと言いましょう。「別々にお願いします」と言えます。
+      note: 「別々にお願いします」＝会計を分けてください。「分ける」でも言えます。
+      en: Hello. (Ask to pay for the two lots separately.)
+    accept:
+      - prefix: ['', これとこれ、, これと、これ、, これとこれを, お花見の分と、, これだけ, これは]
+        core: [別々にお願いします, 別々でお願いします, 別々にしてください, 別々にしてもらえますか, 別々にしていただけますか, 別々にできますか, 別々に会計してください, 別々に会計をお願いします, 別でお願いします, 別にしてください, 別にお願いします, 分けてください, 分けてお願いします, 分けてもらえますか, 分けていただけますか, 分けられますか]
+      - 別々で
+      - 別々に
+      - prefix: ['', 会計を, お会計を, 支払いを, お支払いを, 会計は, お会計は]
+        core: [別々にお願いしたいんですが, 分けてほしいんですが, 別々にお願いします, 別々でお願いします, 別々にしてください, 別々にしてもらえますか, 別々にしていただけますか, 別々にできますか, 分けてください, 分けてお願いします, 分けてもらえますか, 分けていただけますか, 分けられますか, 別にしてください, 別にお願いします]
+    next: clerk_split
+    branches:
+      - accept: [お願いします, これお願いします, これをお願いします, これでお願いします]
+        next: together
+
+  together:
+    type: line
+    text: 店員さんが、全部まとめて読み取り始めた。「あ、すみません。このお菓子だけ、別にしてもらえますか。」
+    source: authored
+    hints:
+      ja: 店員が全部一緒に会計しようとしました。お菓子だけ別にしてほしいと言いました。
+      note: 「まとめて」＝全部一緒に。「読み取る」＝バーコードを機械で読む。
+      en: "The clerk started scanning everything together. \"Oh, sorry. Could you ring up just these sweets separately?\""
+    teach: { words: [読み取る] }
+    next: clerk_split
+
+  clerk_split:
+    type: line
+    speaker: 店員
+    text: かしこまりました。では、先にこちらの三点をお会計いたします。
+    source: authored
+    hints:
+      ja: 店員が「わかりました」と言って、お花見の物三つを先に会計します。
+      note: 「かしこまりました」＝「わかりました」の、とてもていねいな言い方。「三点」＝品物三つ。
+      en: Certainly. I'll ring up these three items first, then.
+    next: point_q
+
+  # Target: she has no point card for this shop (day 1, day 4): 持っていません／ないです／大丈夫です. Asking to make one
+  # (作れますか／作りたいです) is natural too → clerk_app (the card is an app now) → rejoin. A bare はい is rejected
+  # (she has none); いいです is ambiguous and in neither list.
+  point_q:
+    type: input
+    speaker: 店員
+    text: ポイントカードはお持ちですか？
+    source: authored
+    hints:
+      ja: このお店のポイントカードは、持っていません。短く答えましょう。「持っていません」と言えます。
+      note: 「お持ちですか」＝「持っていますか」のていねいな言い方。
+      en: Do you have a point card? (You still don't have one for this shop.)
+    teach: { words: [ポイントカード] }
+    accept:
+      - prefix: ['', いいえ、, いえ、]
+        core: [持っていません, 持っていないです, 持っていないんです, ないです, ないんです, ありません, 大丈夫です, 結構です, 持っていないので大丈夫です, ないので大丈夫です, 持っていません、すみません, 持っていないです、すみません, ないです、すみません, ありません、すみません]
+      - いいえ
+      - いえ
+    next: clerk_receipt
+    branches:
+      - accept:
+          - prefix: ['', いいえ、, いえ、, 持っていないんですが、, ないんですが、, 持っていません。]
+            core: [作れますか, 作りたいです, 今作れますか, ここで作れますか, 作ってもいいですか, 作りたいんですが]
+        next: clerk_app
+
+  clerk_app:
+    type: line
+    speaker: 店員
+    text: 今は、カードではなくアプリになっております。こちらのコードから、ダウンロードしてご利用ください。
+    source: authored
+    hints:
+      ja: 今、このお店のポイントは、カードではなくアプリです。コードを読んで、ダウンロードします。
+      note: 「〜になっております」＝「〜です」のていねいな言い方（お店でよく使う）。「アプリ」＝スマホに入れて使うソフト。
+      en: These days it's an app rather than a card. Please download it from this code.
+    teach: { words: [アプリ] }
+    next: clerk_receipt
+
+  clerk_receipt:
+    type: line
+    speaker: 店員
+    text: 三点で、合計四百八十四円になります。レシートはご利用ですか？
+    source: authored
+    hints:
+      ja: 店員が、全部でいくらか言って、レシートがいるかどうか聞いています。
+      note: 「合計」＝全部を足した数。「点」＝品物を数える言葉。「ご利用ですか」＝使いますか（ここでは、いりますか）。
+      en: That's three items, 484 yen altogether. Would you like the receipt?
+    teach: { words: [合計] }
+    next: receipt_pick
+
+  # Both fine (not tracked): the receipt goes to 中村さん either way.
+  receipt_pick:
+    type: choice
+    text: お花見の分のレシートは、中村さんに渡すから、必要だ。
+    source: authored
+    hints:
+      ja: レシートがほしいと言いましょう。どちらを選んでもいいです。
+      note: 「必要」＝なくてはならない。
+      en: I'll give the receipt for the party things to Nakamura-san, so I need it.
+    options:
+      - text: はい、お願いします。
+        en: Yes, please.
+        next: clerk_choco
+      - text: はい、ください。会社の会費で払うので。
+        en: Yes, please. It's being paid from the work party fee.
+        next: clerk_choco
+
+  clerk_choco:
+    type: line
+    text: 店員さんは、レシートを渡してから、お菓子を別に読み取ってくれた。お菓子のレシートは断って、お花見のレシートを財布の別のところにしまった。
+    source: authored
+    hints:
+      ja: 店員はレシートを渡して、それからお菓子の会計をしました。お菓子のレシートは、いりませんと言いました。
+      note: 「断る」＝いらないと言う。「しまう」＝物を、決まった場所に入れる。
+      en: The clerk handed me the receipt, then rang up the sweets separately. I said no to the receipt for the sweets and tucked the party one away in a separate pocket of my wallet.
+    teach: { words: [断る, しまう] }
+    next: clerk_hanami
+
+  clerk_hanami:
+    type: line
+    speaker: 店員
+    text: 紙皿に紙コップ……お花見ですか？ 中央公園の桜、もうすぐ満開だそうですね。
+    source: authored
+    hints:
+      ja: 店員が、紙皿と紙コップを見て、お花見に行くのか聞いています。
+      note: 「〜そうです」＝人から聞いた話を伝える言い方。「満開」＝花が全部さいていること。
+      en: Paper plates and paper cups... for a cherry-blossom party? I hear the cherry trees in Chuo Park will be in full bloom any day now.
+    teach: { words: [満開] }
+    next: hanami_reply
+
+  # Both fine (not tracked).
+  hanami_reply:
+    type: choice
+    text: 店員さんに答えよう。
+    source: authored
+    hints:
+      ja: お花見のことを、短く答えましょう。どちらを選んでもいいです。
+      note: 「会社の人たち」＝同じ会社で働く人たち。
+      en: I'll answer the clerk.
+    options:
+      - text: はい、金曜日に、会社の人たちと行くんです。
+        en: Yes, I'm going with people from work on Friday.
+        next: clerk_bye
+      - text: はい。晴れるといいんですけど。
+        en: Yes. I hope it stays sunny.
+        next: clerk_bye
+
+  clerk_bye:
+    type: line
+    speaker: 店員
+    text: いいですね。楽しんできてください。ありがとうございました。
+    source: authored
+    hints:
+      ja: 店員が「楽しんでください」と言いました。
+      note: 「楽しんでくる」＝行って、楽しく過ごしてくる。
+      en: How lovely. Have a great time. Thank you very much.
+    next: close
+
+  close:
+    type: line
+    text: 外に出ると、少し暖かい風が吹いていた。レシートは金曜日に中村さんに渡せばいい。会費から返してもらえるわけだ。
+    source: authored
+    hints:
+      ja: 外は、少し暖かい風です。金曜日に中村さんにレシートを渡すと、みんなのお金から返してもらえます。
+      note: 「〜わけだ」＝前のことから考えて、当然そうなる。「返す」＝借りたものを、元の人に戻す。
+      en: Outside, a slightly warm breeze was blowing. I just need to give Nakamura-san the receipt on Friday, and she'll pay me back from the party fee.
+    teach: { grammar: [g-wake-da] }
+    next: done
+
+  done:
+    type: end

@@ -37,12 +37,32 @@ export function newStory(): StoryState {
   }
 }
 
+/** A slot's `if` against the story flags: an unset flag fails `equals` and passes `notEquals`. */
+export function slotRuns(slot: Slot, flags: Record<string, FlagValue>): boolean {
+  const c = 'if' in slot ? slot.if : undefined
+  if (!c) return true
+  return c.notEquals !== undefined ? flags[c.flag] !== c.notEquals : flags[c.flag] === c.equals
+}
+
+/** No-walk slot: it starts from the 続ける button, not from a door in the town. */
+export const isNoWalk = (slot: Slot): boolean => slot.location === 'away'
+
+/** The place a no-walk slot happens at: its own `away`, else (a review) that of the closest earlier slot that has one. */
+export function slotPlace(day: CompiledDay, slot: Slot): string | undefined {
+  if ('away' in slot && slot.away) return slot.away
+  for (let i = day.slots.indexOf(slot) - 1; i >= 0; i--) {
+    const s = day.slots[i]!
+    if ('away' in s && s.away) return s.away
+  }
+  return undefined
+}
+
 export function nextSlot(s: StoryState, day: CompiledDay | null, profile: Profile): Slot | null {
   if (!day) return null
   for (const slot of day.slots) {
     if ('review' in slot) {
       if (!s.completedToday.includes('#review')) return slot
-    } else if (slot.profiles.includes(profile) && !s.completedToday.includes(slot.quest)) return slot
+    } else if (slot.profiles.includes(profile) && slotRuns(slot, s.flags) && !s.completedToday.includes(slot.quest)) return slot
   }
   return null
 }

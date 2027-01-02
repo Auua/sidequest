@@ -1,0 +1,377 @@
+# Day 43, 夜 at the ファミレス (Monday 11 January 2027, 成人の日, a holiday): dinner with ハルト (f-m only). Other profiles
+#   skip this slot (romance is f-m only).
+# Story ruling 1 (plan): the misunderstanding comes out, ordinarily. ハルト is distracted, keeps checking his work phone on
+#   a holiday; she finally asks; he says he isn't angry (怒ってるわけじゃない) but doesn't explain; it ends a little
+#   awkwardly. He is tired, not cold: he invited her, apologises, and walks her to the station. The truth (a senior on his
+#   team left suddenly at New Year and he took over that work; he didn't want to worry her right after meeting his
+#   friends) comes on day 46; nothing here hints at it beyond 会社からの連絡.
+# Canon before tonight: day42-short-replies (Sun 10 Jan): his one- or two-word replies; short_replies = asked (she asked
+#   何かあった？ 疲れてるなら、無理しないでね; he: ううん、大丈夫。) | waited (she sent おやすみ。また明日ね; he: おやすみ。, no
+#   sticker). Day 41: 彩 said he looked tired; he said projects had piled up since the new year. This morning:
+#   day43-cousin-photos (いとこの翔太くん's 成人式). The ファミレス is 駅前のファミレス (days 3, 6, 27).
+# Flow: invite (his LINE at noon: 夜、駅前のファミレスで飯食わない？) → rd (short_replies: asked → recall_asked; waited or
+#   unset → recall_waited) → arrive (七時, he is already at a window seat) → h_hi (お疲れ……あ、今日、休みだったな) → hi_reply
+#   (choice, both fine) → phone (his work phone buzzes) → phone2 (今日は休みのはずなのに) → hazu_q (typed, the はず target:
+#   今日は休みのはずだよね？; a plain 今日、休みじゃないの？／会社から？／大丈夫？ is fine too, same next) → h_work (休みのはずだった
+#   んだけど) → food (he hardly eats, sighs) → tired (疲れているはずだ。でも、それだけなのかな) → decide (choice; sets
+#   famires_outcome; etiquette: わたし、何かした？ 怒ってるんでしょ？ → decide_again with the two remaining) → h_pressed (怒ってる
+#   わけじゃない; うまく言えない) → pressed_after | h_letgo (別に、怒ってるわけじゃないから) → letgo_after → h_sorry (せっかくの
+#   休みなのに、ごめん) → wake_q (typed, the わけではない target: 謝ってほしいわけじゃないよ; 謝らなくていいよ／気にしないで is
+#   fine too, same next) → h_thanks → station (改札で別れた) → close (いつか、話してくれるかな) → done.
+# Grammar (coverage map, day 43, both new):
+#   g-hazu-desu (vault "普通形はずです (varma odotus)"): phone2 (休みのはずなのに), h_work (休みのはずだった), tired (疲れている
+#     はずだ); her typed hazu_q. Ruling 6: also taught for all profiles in day44-tanaka-lunch.
+#   g-wake-dewa-nai (vault "普通形わけではない (ei tarkoita etta aina)"): h_pressed, pressed_after, h_letgo, letgo_after; her
+#     typed wake_q. Ruling 6: also in day44-tanaka-lunch (with 必ずしも).
+#   Review: g-kana (close), g-noni (h_sorry せっかくの休みなのに).
+# Carried over: ファミレス, 注文 (day 3), 既読 (day 1), 成人の日 (day43-cousin-photos), 顔色 (day 41: 彩 said his colour wasn't
+#   good).
+# Speech: ハルト casual male (俺, 〜な), tired and clipped but warm; the player casual to him.
+# Etiquette point: deciding for someone what they feel (怒ってるんでしょ？) and making it about yourself (わたし、何かした？)
+#   can put a tired person on the defensive; an open question, or letting it rest, is usually kinder (hedged).
+# Reads: short_replies (asked | waited; unset → as waited). Flags set: famires_outcome = pressed (she pushed for an
+#   answer) | let_go (she let it rest). Day 46 reads it.
+# New canon (docs/canon.md "Day 43 famires (f-m)").
+# validate warnings kept: "ハルト" (the partner's name; names have no JMdict entry), "LINE" (reading pinned), 会える (potential
+#   of 会う; JMdict lists the base verb).
+# Typed answers in full forms; the engine strips fillers and a final ね／よ and expands contractions (わけじゃない is
+#   listed, as it is the spoken form, not a contraction the engine makes).
+id: day43-famires
+title: 夜・ファミレスで
+review: ai-checked
+profiles: [f-m]
+start: invite
+readings:
+  LINE: らいん
+  飯: めし
+  七時: しちじ
+  窓側: まどがわ
+  顔色: かおいろ
+  成人式: せいじんしき
+  振り袖: ふりそで
+  翔太: しょうた
+  気になっ: { reading: きになっ, base: 気になる }   # 気になっていた: one word, the card shows 気になる
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  飯: { id: 1482010, sense: 2 }        # 飯食わない？: "meal"
+  震える: 1366310                      # スマホが震えた: "to shake" (vibrate)
+  打つ: { id: 1408810, sense: 6 }      # 画面を見ながら何か打っている: "to type"
+  うまい: { id: 1310460, sense: 1 }    # うまく言えない: "skilful(ly)"
+  以上: { id: 1155120, sense: 2 }      # それ以上: "beyond, more than", as in day42-short-replies
+  せっかく: { id: 1596090, sense: 2 }  # せっかくの休み: "precious, rare"
+  かかえる: { id: 1516310, sense: 2 }  # 一人でかかえている: "to have (problems), to be burdened with"
+  気になる: { id: 1221690, sense: 1 }  # 返事が気になっていた: "to weigh on one's mind"
+nodes:
+  invite:
+    type: line
+    text: 昼過ぎ、ハルトからLINEが来た。「夜、駅前のファミレスで飯食わない？」 昨日の短い返事が気になっていたけど、会えるのはうれしい。
+    source: authored
+    hints:
+      ja: ハルトから、夜にファミレスでご飯を食べよう、とメッセージが来ました。昨日のことは心配ですが、会えるのはうれしいです。
+      note: 「飯」＝ご飯（男性がよく使う、くだけた言い方）。「〜ない？」＝〜しませんか（さそう言い方）。「気になる」＝心配で、忘れられない。
+      en: "Early afternoon, a LINE from Haruto: \"Want to grab dinner at the family restaurant by the station tonight?\" Yesterday's short replies have been on my mind, but I'm glad we're meeting."
+    teach: { words: [昼過ぎ, 飯, 気になる] }
+    next: rd
+
+  # short_replies (day42-short-replies): asked → recall_asked; waited and unset → recall_waited.
+  rd:
+    type: branch
+    if: { flag: short_replies, equals: asked }
+    then: recall_asked
+    else: recall_waited
+
+  recall_asked:
+    type: line
+    text: 昨日、「何かあった？」って聞いたら、「大丈夫」としか返ってこなかった。今日は、顔を見て話せるかな。
+    source: authored
+    hints:
+      ja: 昨日の夜、何かあったか聞きましたが、ハルトは「大丈夫」とだけ答えました。今日は会って話せるといいと思っています。
+      note: 「〜としか返ってこない」＝〜だけが返事として来る（ほかには何もない）。「〜かな」＝自分に聞く言い方。
+      en: Yesterday when I asked "Did something happen?", all I got back was "I'm fine". Maybe tonight we can talk face to face.
+    teach: { grammar: [g-kana] }
+    next: arrive
+
+  recall_waited:
+    type: line
+    text: 昨日は「おやすみ」とだけ送って、そのままにした。今日は、いつものハルトかな。
+    source: authored
+    hints:
+      ja: 昨日の夜は、何も聞かないで「おやすみ」と送りました。今日のハルトは、いつもと同じかどうか、考えています。
+      note: 「そのままにする」＝何もしないで、そのままの状態にしておく。「いつもの」＝ふだんと同じ。
+      en: Yesterday I just sent "good night" and left it at that. Will he be his usual self tonight?
+    teach: { grammar: [g-kana] }
+    next: arrive
+
+  arrive:
+    type: line
+    text: 七時。ファミレスに着くと、ハルトはもう窓側の席に座っていた。
+    source: authored
+    hints:
+      ja: 夜七時にファミレスに着きました。ハルトは先に来て、窓の近くの席に座っていました。
+      note: 「窓側」＝窓に近いほう。「席」＝座る場所。「座っていた」＝もう座っている状態だった。
+      en: Seven o'clock. When I get to the family restaurant, Haruto is already sitting at a window seat.
+    teach: { words: [窓側, 席] }
+    next: h_hi
+
+  h_hi:
+    type: line
+    speaker: partner
+    text: お疲れ。……あ、今日、休みだったな。駅、成人式帰りの人で混んでたよ。
+    source: authored
+    hints:
+      ja: ハルトは「お疲れ」と言ってから、今日は休みだったと気づきました。駅は、成人式から帰る人でいっぱいだったそうです。
+      note: 「お疲れ」＝仕事のあとのあいさつ（休みの日には、ふつう言いません）。「〜帰り」＝〜から帰るところ。「混む」＝人がたくさんいる。
+      en: Hey, good work today. ...Oh, it was a holiday, wasn't it. The station was packed with people coming back from the coming-of-age ceremony.
+    teach: { words: [混む] }
+    next: hi_reply
+
+  hi_reply:
+    type: choice
+    text: なんて答えよう。
+    source: authored
+    hints:
+      ja: 今日のことを、少し話しましょう。
+      note: 「振り袖」＝成人式で女性がよく着る、そでの長い着物。「いとこ」＝おじやおばの子ども。
+      en: What should I say?
+    options:
+      - text: 振り袖の人、たくさんいたね。きれいだった。
+        en: "There were lots of people in furisode. They looked lovely."
+        next: phone
+      - text: 今朝、いとこの翔太くんの成人式の写真が来たんだ。
+        en: "This morning I got photos of my cousin Shota's coming-of-age ceremony."
+        next: phone
+
+  phone:
+    type: line
+    text: 「へえ」と言ったところで、ハルトのスマホが震えた。会社のスマホだ。
+    source: authored
+    hints:
+      ja: ハルトが答えた時、仕事で使っているスマホに連絡が来ました。
+      note: 「震える」＝ここでは、スマホがブルブル動く（メッセージや電話が来た時）。
+      en: Just as he says "Oh yeah?", Haruto's phone buzzes. His work phone.
+    teach: { words: [震える] }
+    next: phone2
+
+  phone2:
+    type: line
+    text: ハルトは「ごめん」と言って、画面を見ながら何か打っている。……今日は休みのはずなのに。
+    source: authored
+    hints:
+      ja: ハルトはあやまってから、スマホでメッセージを書いています。今日は祝日で、仕事は休みだと思っていました。
+      note: 「打つ」＝ここでは、スマホやパソコンで文字を入れる。「休みのはず」＝きっと休みだ（名詞＋の＋はず）。「〜はずなのに」＝そうなるはずだったのに、違う。
+      en: Haruto says "sorry" and types something, eyes on the screen. ...Today's supposed to be his day off.
+    teach: { words: [画面, 打つ], grammar: [g-hazu-desu] }
+    next: hazu_q
+
+  # The はず target, casual: 今日は休みのはずだよね／はずでしょ／はずじゃないの. The same worry without はず (今日、休みじゃ
+  # ないの？, 会社から？, 仕事？, 大丈夫？) is natural too and goes to the same reply. A bare ねえ／うん asks nothing: no list.
+  hazu_q:
+    type: input
+    text: 思わず聞いた。
+    source: authored
+    hints:
+      ja: 「今日は休みのはずだよね？」と聞きましょう。
+      note: 「休みのはず」＝休みだと思っていた（理由があって、強くそう思う）。話し言葉では「〜はずだよね？」「〜はずでしょ？」「〜はずじゃないの？」と聞きます。
+      en: I can't help asking.
+    accept:
+      - prefix: ['', ねえ、, あれ、, ハルト、, 会社？, 仕事？, 会社から？]
+        core: [今日は休みのはずだ, 今日は休みのはずでしょう, 今日は休みのはずじゃないの, 今日は休みのはずじゃなかった, 今日は休みのはずだった, 今日は休みのはずですよね, 今日、休みのはずだ, 今日、休みのはずでしょう, 今日、休みのはずじゃないの, 今日、休みのはずじゃなかった,
+          休みのはずだ, 休みのはずでしょう, 休みのはずじゃないの, 休みのはずじゃなかった, 今日は仕事、休みのはずだ, 今日は仕事休みのはずじゃないの, 今日は会社、休みのはずでしょう, 今日は祝日のはずだ, 今日は祝日だから休みのはずだ, 今日は休みのはずなのに,
+          今日は休みのはずでしょ, 今日、休みのはずでしょ, 休みのはずでしょ, 今日は休みのはずじゃない, 今日、休みのはずじゃない]
+      # Without はず: natural, the same worry.
+      - prefix: ['', ねえ、, ハルト、]
+        core: [今日、休みじゃないの, 今日は休みじゃないの, 今日って休みじゃないの, 今日、休みでしょう, 今日は休みでしょう, 今日って休みでしょう, 今日、休みでしょ, 今日は休みでしょ, 今日って休みでしょ, 休みじゃないの, 今日も仕事なの, 仕事なの, 仕事, 会社から, 会社からなの, 会社から連絡, 仕事の連絡, 大丈夫, 仕事、大丈夫, 何かあったの, 休みなのに仕事]
+    next: h_work
+
+  h_work:
+    type: line
+    speaker: partner
+    text: うん、休みのはずだったんだけど……。ちょっと、会社から連絡。ごめん、すぐ終わる。
+    source: authored
+    hints:
+      ja: ハルトも、今日は休みのつもりでしたが、会社から連絡が来ました。すぐに終わらせる、と言っています。
+      note: 「休みのはずだった」＝休みの予定だったけれど、そうならなかった。「連絡」＝知らせ、メッセージ。
+      en: Yeah, it was supposed to be my day off... Just a message from work. Sorry, I'll be done in a sec.
+    teach: { words: [連絡], grammar: [g-hazu-desu] }
+    next: food
+
+  food:
+    type: line
+    text: ハンバーグが来ても、ハルトはあまり食べない。時々スマホを見ては、小さくため息をついている。
+    source: authored
+    hints:
+      ja: 料理が来ましたが、ハルトは少ししか食べません。何回もスマホを見て、つかれたように息をはいています。
+      note: 「〜ては」＝〜して、また〜して（くり返し）。「ため息をつく」＝つかれた時や心配な時に、長く息をはく。
+      en: Even when the hamburg steak arrives, Haruto hardly eats. Every so often he checks his phone and gives a small sigh.
+    teach: { words: [時々, ため息] }
+    next: tired
+
+  tired:
+    type: line
+    text: 顔色も、あまりよくない。最近ずっと忙しいって言っていたし、疲れているはずだ。……でも、それだけなのかな。
+    source: authored
+    hints:
+      ja: ハルトの顔は、元気がないように見えます。いつも忙しいので、きっとつかれています。でも、ほかにも理由があるかもしれない、と思っています。
+      note: 「顔色」＝顔の色やようす（体の調子がわかる）。「疲れているはずだ」＝理由があって、きっとつかれていると思う。「それだけなのかな」＝理由はそれだけなのか、と自分に聞く。
+      en: He doesn't look well, either. He's been saying he's busy for a while now, so he must be tired. ...But is that all?
+    teach: { words: [顔色, 最近], grammar: [g-hazu-desu, g-kana] }
+    next: decide
+
+  # Sets famires_outcome. Option 3 is the etiquette slip (its en is literal).
+  decide:
+    type: choice
+    text: どうしよう。
+    source: authored
+    hints:
+      ja: 何があったのか、もう一度はっきり聞くか、今日は聞かないでおくか、決めましょう。
+      note: 「聞かないでおく」＝わざと聞かないままにする。「無理しない」＝がんばりすぎない。
+      en: What should I do?
+    options:
+      - text: ねえ、やっぱり何かあったでしょ？ 昨日から、ちょっと変だよ。ちゃんと話して。
+        en: "Hey, something's happened, hasn't it? You've been a bit off since yesterday. Talk to me."
+        next: h_pressed
+        effects: { flags: { famires_outcome: pressed } }
+      - text: （今日は、聞かないでおこう）最近、忙しいんだね。無理しないでね。
+        en: "(I won't ask tonight.) You've been busy lately, huh. Don't overdo it."
+        next: h_letgo
+        effects: { flags: { famires_outcome: let_go } }
+      - text: わたし、何かした？ 怒ってるんでしょ？
+        en: "Did I do something? You're angry, aren't you?"
+        next: decide_again
+        etiquette:
+          ja: 相手の気持ちを「怒ってるんでしょ？」と決めつけたり、話を自分のこと（わたし、何かした？）にしたりすると、つかれている相手は、責められているように感じることがあります。何があったか、やさしく聞くか、今日はそっとしておくほうが、伝わりやすいことが多いです（カップルによって違います）。
+          en: Deciding for someone what they feel (怒ってるんでしょ？) or making it about yourself (わたし、何かした？) can make a tired person feel accused. Asking gently what happened, or letting it rest for tonight, usually goes over better (couples differ).
+
+  # After the slip: only the two remaining options (she stopped herself before saying it).
+  decide_again:
+    type: choice
+    text: ……言いかけて、やめた。責めたいわけじゃない。
+    source: authored
+    hints:
+      ja: 責める言い方はやめて、やさしく聞くか、今日は聞かないでおきましょう。
+      note: 「言いかける」＝言い始める。「責める」＝人の悪いところを強く言う。「〜わけじゃない」＝〜というのではない。
+      en: "...I start to say it, then stop. It's not that I want to blame him."
+    teach: { words: [責める], grammar: [g-wake-dewa-nai] }
+    options:
+      - text: ねえ、やっぱり何かあったでしょ？ 昨日から、ちょっと変だよ。ちゃんと話して。
+        en: "Hey, something's happened, hasn't it? You've been a bit off since yesterday. Talk to me."
+        next: h_pressed
+        effects: { flags: { famires_outcome: pressed } }
+      - text: （今日は、聞かないでおこう）最近、忙しいんだね。無理しないでね。
+        en: "(I won't ask tonight.) You've been busy lately, huh. Don't overdo it."
+        next: h_letgo
+        effects: { flags: { famires_outcome: let_go } }
+
+  h_pressed:
+    type: line
+    speaker: partner
+    text: ……怒ってるわけじゃないよ。本当に。ただ、今はうまく言えないんだ。ごめん。
+    source: authored
+    hints:
+      ja: ハルトは、怒っているのではない、と言いました。でも、理由は、今はまだ話せないそうです。
+      note: 「怒ってるわけじゃない」＝「怒っているわけではない」の話し言葉。相手が思っていることを、やわらかく打ち消す言い方。「うまく言えない」＝上手に説明できない。
+      en: "...It's not that I'm angry. Really. I just can't put it into words right now. Sorry."
+    teach: { words: [怒る, うまい], grammar: [g-wake-dewa-nai] }
+    next: pressed_after
+
+  pressed_after:
+    type: line
+    text: 怒っているわけではない。それはわかった。でも、それなら何があったんだろう。それ以上は、聞けなかった。
+    source: authored
+    hints:
+      ja: ハルトが怒っていないことは、わかりました。でも、何があったのかは、わかりません。もうそれ以上、聞くことができませんでした。
+      note: 「怒っているわけではない」＝怒っているのではない。「それなら」＝そうだとしたら。「聞けなかった」＝聞くことができなかった。
+      en: He isn't angry. That much I understand. But then what happened? I couldn't ask any more than that.
+    teach: { words: [以上], grammar: [g-wake-dewa-nai] }
+    next: h_sorry
+
+  h_letgo:
+    type: line
+    speaker: partner
+    text: ……ありがとう。昨日も、返事短くてごめんな。別に、怒ってるわけじゃないから。
+    source: authored
+    hints:
+      ja: ハルトはお礼を言って、昨日の短い返事のことも、あやまりました。怒っているのではない、と言っています。
+      note: 「別に」＝特に（あとに「〜ない」が来ることが多い）。「怒ってるわけじゃない」＝怒っているのではない（相手の心配を打ち消す）。
+      en: "...Thanks. And sorry my replies were so short yesterday. It's not like I'm angry or anything."
+    teach: { words: [怒る, 別に], grammar: [g-wake-dewa-nai] }
+    next: letgo_after
+
+  letgo_after:
+    type: line
+    text: 怒っているわけではない、とハルトは言った。少しほっとした。でも、何があったのかは、まだわからない。
+    source: authored
+    hints:
+      ja: ハルトが怒っていないとわかって、少し安心しました。でも、理由はまだわかりません。
+      note: 「ほっとする」＝心配がなくなって、安心する。「まだわからない」＝今もわからない。
+      en: He said he isn't angry. I'm a little relieved. But I still don't know what's going on.
+    teach: { words: [ほっと], grammar: [g-wake-dewa-nai] }
+    next: h_sorry
+
+  h_sorry:
+    type: line
+    speaker: partner
+    text: せっかくの休みなのに、ごめん。今日、ずっとスマホばっかり見てたよな。
+    source: authored
+    hints:
+      ja: ハルトは、休みの日なのに、スマホばかり見ていたことを、あやまっています。
+      note: 「せっかくの〜なのに」＝特別な、大切な〜なのに（うまく使えなくて残念）。「ばっかり」＝「ばかり」の話し言葉。
+      en: Sorry, on your day off and all. I've had my eyes on my phone the whole time, haven't I?
+    teach: { words: [せっかく], grammar: [g-noni] }
+    next: wake_q
+
+  # The わけではない target, casual: 謝ってほしいわけじゃない（よ）／怒ってるわけじゃない／責めてるわけじゃない. Other kind
+  # replies without わけ (謝らなくていいよ, 気にしないで, そんなことないよ, 大丈夫だよ) are natural too and go to the same
+  # reply. A bare うん agrees with "you were on your phone" and is in no list.
+  wake_q:
+    type: input
+    text: また「ごめん」だ。謝ってほしいんじゃないのに。
+    source: authored
+    hints:
+      ja: 「謝ってほしいわけじゃないよ」と、やさしく伝えましょう。
+      note: 「〜てほしいわけじゃない」＝〜してほしいのではない（相手が思っていることを、やわらかく打ち消す）。話し言葉では「わけじゃない」、書き言葉では「わけではない」。
+      en: "\"Sorry\" again. That's not what I want from him."
+    accept:
+      - prefix: ['', ううん、, そんなことないよ。, ハルト、, 別に]
+        core: [謝ってほしいわけじゃない, 謝ってほしいわけではない, 謝ってほしいわけじゃないから, 怒ってるわけじゃない, 怒っているわけじゃない, 怒っているわけではない, 責めてるわけじゃない, 責めているわけじゃない, 責めているわけではない,
+          わたしも怒ってるわけじゃない, わたしも怒っているわけじゃない, 私も怒ってるわけじゃない, 私も怒っているわけじゃない, 謝ってほしいわけじゃないの, ごめんって言ってほしいわけじゃない, 謝ってほしかったわけじゃない, 謝らせたいわけじゃない]
+      # Without わけ: natural, the same kindness.
+      - prefix: ['', ううん、, ハルト、]
+        core: [謝らなくていい, 謝らないで, 気にしないで, そんなことない, 大丈夫, ごめんはいらない, 会えてうれしかった, 会えてよかった, いいよ, 気にしてない]
+    next: h_thanks
+
+  h_thanks:
+    type: line
+    speaker: partner
+    text: ……うん。ありがとな。
+    source: authored
+    hints:
+      ja: ハルトは、短くお礼を言いました。
+      note: 「ありがとな」＝「ありがとう」の、男性がよく使うくだけた言い方。
+      en: "...Yeah. Thanks."
+    next: station
+
+  station:
+    type: line
+    text: 駅まで一緒に歩いて、改札で別れた。「おやすみ」と手を振ったハルトは、やっぱり疲れた顔をしていた。
+    source: authored
+    hints:
+      ja: 二人で駅まで歩いて、改札のところでさよならしました。ハルトはつかれた顔でした。
+      note: 「別れる」＝ここでは、一緒にいた人と、それぞれの場所へ行く。「手を振る」＝さよならの時に手を動かす。
+      en: We walk to the station together and say goodbye at the ticket gates. Waving "good night", Haruto still looks tired.
+    teach: { words: [別れる, 振る] }
+    next: close
+
+  close:
+    type: line
+    text: 怒っているわけではない。でも、何かを一人でかかえている。いつか、話してくれるかな。
+    source: authored
+    hints:
+      ja: ハルトは怒っていません。でも、心配なことを一人で持っているようです。いつか話してくれるかどうか、考えています。
+      note: 「かかえる」＝ここでは、問題や心配を自分だけで持つ。「〜てくれるかな」＝相手がしてくれるか、自分に聞く。
+      en: It's not that he's angry. But he's carrying something by himself. Will he tell me about it someday, I wonder?
+    teach: { words: [かかえる], grammar: [g-wake-dewa-nai, g-kana] }
+    next: done
+
+  done:
+    type: end

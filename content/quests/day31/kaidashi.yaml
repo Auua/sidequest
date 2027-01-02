@@ -1,0 +1,294 @@
+# Day 31, 昼 at 実家の近くのスーパー (Wednesday 30 December 2026): the year-end shopping (年末の買い出し) with 母 for
+# the おせち. No-walk slot (`location: away, away: jikka-shop`). All profiles (no partner, no gendered wording).
+# Canon before today: day22-mama-call (母 makes the おせち every year on the 30th and 大晦日, packs it into the 重箱 on
+#   大晦日's night; osechi_dish = datemaki (two rolls this year) | nishime (父 likes it too; she makes lots); they cook
+#   together on 大晦日); day30-arrival (she is at the 実家 since yesterday). The news: shops busy before New Year (no
+#   wording depended on). 母's speech: warm plain casual (〜のよ, 〜わね, 〜でしょ), calls herself お母さん.
+# Flow: open (駐車場 full) → mama_list → dish (osechi_dish; unset → nishime) → list_datemaki (卵を十個も) | list_nishime
+#   (野菜を三キロも) → kamaboko (値札: 一本千二百円) → price_q (typed: 千二百円もするの？; a plain 高い！ is correct Japanese
+#   and branches to price_plain, where 母 says it with も, then rejoins) → price_main | price_plain → kuromame (the last
+#   pack; an older woman reaches for it too) → kuromame_q (choice; etiquette) → kuromame_again → yuzuru → home_beans →
+#   queue (三十分も並んだ) → register (choice, both fine) → car (三十分も並んだから…) → close (choice, both fine) → end.
+# Grammar: new target g-ryou-mo (list_datemaki, list_nishime, price_q and her typed answer, price_plain, queue, car).
+#   Review: g-te-oku (car: 作っておく), g-to-shizen (〜がないと).
+# Etiquette point: when someone reaches for the last item at the same moment, letting them have it (どうぞ) is the kind,
+#   usual response; grabbing it first can seem pushy (hedged: first come, first served is fine too, but a word helps).
+# Reads: osechi_dish. Flags set: none.
+# Typed answers in full forms; the engine strips fillers, a final ね／よ and takes digits for 千二百円.
+# おせち is written おせちに／おせちを／おせちには, never おせちの: kuromoji fuses ちの (おせ＋ちの), which defeats the
+#   engine's おせち merge (reported to the controller).
+# validate warnings kept: the merged numbers (千二百円, 十個, 三キロ, 一パック: pinned readings, not JMdict headwords),
+#   作れる (potential form), せる (お待たせいたしました: furigana right). None is a teach word.
+id: day31-kaidashi
+title: 昼・おせちの買い出し
+review: ai-checked
+start: open
+readings:
+  買い出し: かいだし
+  駐車場: ちゅうしゃじょう
+  伊達巻: だてまき
+  煮しめ: にしめ
+  里芋: さといも
+  千二百円: せんにひゃくえん
+  三十分: さんじゅっぷん
+  三キロ: さんきろ
+  十個: じゅっこ
+  大晦日: おおみそか
+  紅白: こうはく
+  黒豆: くろまめ
+  値札: ねふだ
+  売り場: うりば
+  一パック: ひとぱっく
+  レジ袋: れじぶくろ
+  エコバッグ: えこばっぐ
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  買い出し: { id: 1473670, sense: 2 }   # 年末の買い出し: "buying in quantity"
+  伊達巻: { id: 1667710, sense: 2 }     # the おせち omelette roll, not the undersash
+  助かる: { id: 1344380, sense: 3 }     # 助かるわ: "to be helped, saved trouble"
+nodes:
+  open:
+    type: line
+    text: 母の車で、実家の近くのスーパーに来た。駐車場も店の中も、人でいっぱいだ。みんな、年末の買い出しだ。
+    source: authored
+    hints:
+      ja: 母が運転する車で、近所のスーパーに来ました。車を止める所も、店の中も、人がとても多いです。年の終わりに、お正月のための物をたくさん買う人たちです。
+      note: 「駐車場」＝車を止めておく所。「買い出し」＝必要な物を、まとめてたくさん買いに行くこと。「年末」＝年の終わり（十二月の終わり）。
+      en: Mum drove us to the supermarket near home. The car park and the shop are both packed. Everyone's doing their year-end shopping.
+    teach: { words: [駐車場, 買い出し] }
+    next: mama_list
+
+  mama_list:
+    type: line
+    speaker: mama
+    text: 今日は、おせちに使う材料を買うのよ。リストを作ってきたから、一緒に見てね。
+    source: authored
+    hints:
+      ja: 今日は、お正月の料理「おせち」を作るための物を買います。母は、買う物を書いた紙を持ってきました。
+      note: 「おせち」＝お正月に食べる、重箱に入った特別な料理。「材料」＝料理を作るのに使う物。「リスト」＝買う物などを書いた一覧。「作ってきた」＝家で作って、持ってきた。
+      en: Today we're buying what we need for the osechi. I made a list, so look at it with me.
+    teach: { words: [おせち, 材料] }
+    next: dish
+
+  # osechi_dish (day22-mama-call): datemaki | nishime; unset → nishime (父's favourite too).
+  dish:
+    type: branch
+    if: { flag: osechi_dish, equals: datemaki }
+    then: list_datemaki
+    else: list_nishime
+
+  list_datemaki:
+    type: line
+    speaker: mama
+    text: 頼まれた伊達巻は、卵とはんぺんで作るの。今年は二本作るから、卵を十個も使うのよ。
+    source: authored
+    hints:
+      ja: あなたが食べたいと言った伊達巻は、卵とはんぺんから作ります。今年は二本作るので、卵をたくさん（十個）使います。
+      note: 「伊達巻」＝卵とはんぺん（魚のすり身）を焼いて、巻いた甘い料理。「十個も」＝十個という、多い数。数のあとの「も」は、「そんなにたくさん」という気持ちです。
+      en: The datemaki you asked for is made with eggs and hanpen. I'm making two rolls this year, so I'll use a whole ten eggs.
+    teach: { words: [伊達巻, 卵], grammar: [g-ryou-mo] }
+    next: kamaboko
+
+  list_nishime:
+    type: line
+    speaker: mama
+    text: 頼まれた煮しめは、れんこん、ごぼう、にんじん、里芋。お父さんも好きだから、野菜を三キロも買うのよ。
+    source: authored
+    hints:
+      ja: あなたが食べたいと言った煮しめは、いろいろな野菜で作ります。父も好きなので、野菜をたくさん（三キロ）買います。
+      note: 「煮しめ」＝野菜などを、しょうゆと砂糖で、汁が少なくなるまで煮た料理。「三キロも」＝三キロという、多い量。数のあとの「も」は、「そんなにたくさん」という気持ちです。
+      en: The nishime you asked for is lotus root, burdock, carrots and taro. Your father loves it too, so I'm buying a whole three kilos of vegetables.
+    teach: { words: [煮しめ], grammar: [g-ryou-mo] }
+    next: kamaboko
+
+  kamaboko:
+    type: line
+    text: かまぼこの売り場に来た。赤と白のかまぼこが並んでいる。値札を見ると、一本、千二百円だ。
+    source: authored
+    hints:
+      ja: かまぼこ（魚から作った食べ物）を売っている所に来ました。赤いのと白いのがあります。値段が書いてある紙を見ると、一本で千二百円です。
+      note: 「かまぼこ」＝魚のすり身を蒸して作った食べ物。おせちには、赤と白のかまぼこを入れます。「売り場」＝店の中で、ある物を売っている所。「値札」＝値段を書いた札。
+      en: We reach the kamaboko counter. Red and white fish cakes are lined up. I look at the price tag, 1,200 yen for one.
+    teach: { words: [かまぼこ, 値札] }
+    next: price_q
+
+  # The target: 千二百円もするの？ (amount + も, surprise). A plain 高い！ is correct Japanese: it branches to
+  # price_plain, where 母 says it with も, then rejoins. A bare 千二百円 just reads the tag and is in no list.
+  price_q:
+    type: input
+    speaker: mama
+    text: かまぼこ、去年より高くなってるわねえ。
+    source: authored
+    hints:
+      ja: 母は、去年より値段が上がった、と言っています。一本千二百円です。高いと思ったら、「千二百円もするの？」と驚いてみましょう。
+      note: 数や値段のあとに「も」をつけると、「そんなに多い・高い」という驚きになります（千二百円もする）。「する」は、値段を言う時の動詞です（このかまぼこは千二百円する）。
+      en: Kamaboko's gone up since last year, hasn't it.
+    accept:
+      - prefix: ['', えっ、, え、, うわ、, 高い！, 高っ！, 本当だ、, 一本で]
+        core: [千二百円もするの, 千二百円もする, 千二百円も, 千二百円もするんだ, 千二百円もするなんて, 千二百円もするの？高い, 千二百円もするんだ、高い, 千二百円もするの？ 高いね, 一本千二百円もするの, 一本で千二百円もするの, 一本で千二百円もする, かまぼこが千二百円もするの, かまぼこ一本で千二百円も]
+    next: price_main
+    branches:
+      - accept:
+          - prefix: ['', えっ、, え、, うわ、, 本当だ、, うん、]
+            core: [高い, 高いね, 本当に高い, ほんとに高い, 高くなっている, すごく高い, 高すぎる, 高くなったね, 去年より高いね, 高いなあ, 千二百円は高い, 千二百円は高いね, 千二百円か、高いね, 一本千二百円は高い]
+        next: price_plain
+
+  price_main:
+    type: line
+    speaker: mama
+    text: でしょ？ 年末だけよ、こんなに高いのは。でも、おせちには紅白のかまぼこがないとね。
+    source: authored
+    hints:
+      ja: そうでしょう、と母も同じ気持ちです。こんなに高いのは年末だけです。でも、おせちに赤と白のかまぼこは必要です。
+      note: 「でしょ？」＝そうでしょう？と相手に同じ気持ちを求める言い方。「紅白」＝赤と白。お祝いの色です。「〜がないとね」＝〜がなければだめだね。
+      en: Right? It's only this pricey at the end of the year. But osechi just isn't osechi without red and white kamaboko.
+    teach: { words: [紅白] }
+    next: kuromame
+
+  price_plain:
+    type: line
+    speaker: mama
+    text: ねえ。一本、千二百円もするのよ。でも、おせちには紅白のかまぼこがないとね。
+    source: authored
+    hints:
+      ja: そうね、一本で千二百円という高い値段です、と母も驚いています。でも、おせちに赤と白のかまぼこは必要です。
+      note: 「千二百円もする」＝千二百円という、高い値段だ（数＋も：多い・高いという気持ち）。「紅白」＝赤と白。お祝いの色です。「〜がないとね」＝〜がなければだめだね。
+      en: I know. A whole 1,200 yen for one. But osechi just isn't osechi without red and white kamaboko.
+    teach: { words: [紅白], grammar: [g-ryou-mo] }
+    next: kuromame
+
+  kuromame:
+    type: line
+    text: 次は黒豆。棚には、最後の一パックだけが残っている。手を伸ばすと、隣のおばあさんも、同じパックに手を伸ばした。
+    source: authored
+    hints:
+      ja: 次に、黒い豆（黒豆）を買います。でも、棚にはもう一つしかありません。取ろうとしたら、隣にいた年上の女の人も、同じものを取ろうとしました。
+      note: 「黒豆」＝おせちに入れる、甘く煮た黒い豆。「最後の一パック」＝もう一つしかない。「残る」＝なくならないで、まだある。「手を伸ばす」＝取ろうとして、手を前に出す。
+      en: Next, black beans. There's just one pack left on the shelf. I reach for it, and the elderly woman next to me reaches for the same pack.
+    teach: { words: [黒豆, 残る] }
+    next: kuromame_q
+
+  # Etiquette point (hedged): letting the other person have the last pack; grabbing it can seem pushy. en literal.
+  kuromame_q:
+    type: choice
+    text: どうしよう。
+    source: authored
+    hints:
+      ja: 最後の一つを、同時に取ろうとしてしまいました。どうしますか。
+      note: 「どうぞ」＝相手に先にしてもらう時の言葉。「譲る」＝自分のものや順番を、ほかの人にあげる。
+      en: What shall I do?
+    options:
+      - text: 手を引いて、「どうぞ」と言う。
+        en: Pull my hand back and say, "Please, go ahead."
+        next: yuzuru
+      - text: 急いでパックを取って、かごに入れる。
+        en: Quickly grab the pack and put it in my basket.
+        next: kuromame_again
+        etiquette:
+          ja: 同時に同じものに手を伸ばした時は、「どうぞ」と相手に譲ることが多いです。何も言わずに急いで取ると、強引に見えることがあります（先に取った人のものでいい、と考える人もいますが、一言あると気持ちよく終わります）。
+          en: When two people reach for the same item at once, people often let the other have it with a どうぞ. Grabbing it quickly without a word can look pushy (some feel whoever got there first is fine, but a word or two keeps things pleasant).
+      - text: 母に「黒豆、ほかのでもいい？」と聞いてみる。
+        en: Ask Mum, "Is another kind of black beans okay?"
+        next: home_beans
+
+  kuromame_again:
+    type: choice
+    text: 隣のおばあさんが、少し困った顔をしている。どうしよう。
+    source: authored
+    hints:
+      ja: 隣の女の人は、残念そうな顔です。パックを渡すか、母に相談しましょう。
+      note: 「困った顔」＝どうしようと思っている様子。「どうぞ」と言って渡すと、相手に譲ることになります。
+      en: The elderly woman next to me looks a little put out. What shall I do?
+    options:
+      - text: パックを渡して、「どうぞ」と言う。
+        en: Hand her the pack and say, "Please, go ahead."
+        next: yuzuru
+      - text: 母に「黒豆、ほかのでもいい？」と聞いてみる。
+        en: Ask Mum, "Is another kind of black beans okay?"
+        next: home_beans
+
+  yuzuru:
+    type: line
+    speaker: おばあさん
+    text: まあ、ありがとう。助かるわ。黒豆がないと、お正月が来た気がしないのよ。
+    source: authored
+    hints:
+      ja: 女の人は、とても喜んでいます。黒豆がなければ、お正月らしくない、と言っています。
+      note: 「助かる」＝手伝ってもらったりして、ありがたい。「〜がないと」＝〜がなければ。「〜気がしない」＝〜と感じない。
+      en: Oh, thank you. That's a great help. It doesn't feel like New Year without black beans.
+    teach: { words: [助かる] }
+    next: home_beans
+
+  home_beans:
+    type: line
+    speaker: mama
+    text: いいのよ。黒豆は、乾いた豆を買って、うちで煮るから。そのほうが、ずっとおいしいの。
+    source: authored
+    hints:
+      ja: 問題ないです、と母は言いました。黒豆は、乾いた豆を買って、家で料理します。そのほうが、とてもおいしいからです。
+      note: 「乾いた豆」＝水分のない、かたい豆。「うち」＝自分の家。「煮る」＝水やだしに入れて、火にかけて料理する。「ずっと」＝比べて、とても。
+      en: That's fine. For black beans I buy dried ones and cook them at home. They're much nicer that way.
+    teach: { words: [煮る] }
+    next: queue
+
+  queue:
+    type: line
+    text: レジには、長い列ができている。かごを持って並んだ。結局、三十分も並んだ。
+    source: authored
+    hints:
+      ja: お金を払う所には、たくさんの人が並んでいます。私たちも並びました。三十分という長い時間、待ちました。
+      note: 「レジ」＝店でお金を払う所。「列」＝人が順番に並んだもの。「結局」＝いろいろあって、最後には。「三十分も」＝三十分という長い時間（数＋も：長い・多いという気持ち）。
+      en: There's a long queue at the checkouts. We joined it with our basket. In the end we queued for a whole thirty minutes.
+    teach: { words: [レジ, 列, 並ぶ], grammar: [g-ryou-mo] }
+    next: register
+
+  # Both are fine.
+  register:
+    type: choice
+    speaker: 店員
+    text: 大変お待たせいたしました。レジ袋はご利用ですか。
+    source: authored
+    hints:
+      ja: 長く待たせてすみません、と店員が言いました。お店の袋がいるか、聞いています。
+      note: 「大変お待たせいたしました」＝長く待たせて、すみませんでした（ていねいな言い方）。「レジ袋」＝店でもらう、買った物を入れる袋。「ご利用ですか」＝使いますか。
+      en: Thank you for waiting so long. Will you need a carrier bag?
+    teach: { words: [レジ袋] }
+    options:
+      - text: いいえ、大丈夫です。エコバッグがあります。
+        en: No, I'm fine. I've got a reusable bag.
+        next: car
+      - text: 一枚お願いします。
+        en: One, please.
+        next: car
+
+  car:
+    type: line
+    speaker: mama
+    text: 三十分も並んだから、疲れたでしょ。帰ったら、できるものから作っておこうね。明日は大晦日だから、一緒に重箱に詰めようね。
+    source: authored
+    hints:
+      ja: 長い時間並んだので疲れましたね、と母が言っています。家に帰ったら、今日作れる料理を先に作っておきます。明日は十二月三十一日なので、一緒におせちを箱に入れましょう。
+      note: 「三十分も」＝三十分という長い時間。「〜ておく」＝あとのために、前もってする。「大晦日」＝十二月三十一日。「重箱」＝おせちを入れる、重ねた箱。「詰める」＝すきまがないように入れる。
+      en: All that thirty-minute queue, you must be tired. When we get home, let's make what we can ahead. Tomorrow's New Year's Eve, so we'll pack the jubako together.
+    teach: { words: [疲れる, 大晦日, 重箱, 詰める], grammar: [g-ryou-mo, g-te-oku] }
+    next: close
+
+  # Both are fine; the scene ends on her own words.
+  close:
+    type: choice
+    text: 母に返事をしよう。
+    source: authored
+    hints:
+      ja: 母は、明日一緒におせちを詰めようと言っています。返事をしましょう。
+      note: 家族なので、くだけた言い方で大丈夫です。「楽しみ」＝そうなるのを、うれしく待つ気持ち。
+      en: I'll answer Mum.
+    options:
+      - text: うん、手伝うね。重箱に詰めるの、楽しみ。
+        en: Sure, I'll help. I'm looking forward to packing the jubako.
+        next: done
+      - text: うん。今年は、作り方もちゃんと覚えたいな。
+        en: Yeah. This year I want to learn properly how you make it, too.
+        next: done
+
+  done:
+    type: end

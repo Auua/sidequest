@@ -1,0 +1,291 @@
+# Day 201, 夜 at home (Friday 18 June 2027; profiles f-f, m-f, m-m; presentation: phone; story ruling 6; P). f-m gets
+#   day201-haruto-line in this slot. A LINE from 田中先輩 in 横浜 at 九時: 中村さん sent her a photo of this afternoon's
+#   キットカット box with the team's messages (day201-good-luck), so she knows 鈴木さん's exam is tomorrow. Her own
+#   qualification in her second year: she passed, but only just on the pass mark. She wants to send him luck but he
+#   said he'd be in bed by nine; suggesting she phone him is the slip (don't wake him the night before). She shows the
+#   player her draft (「明日は絶対合格してね！」); the player suggests いつもどおりで | 返事はいりません (not tracked; the
+#   final message has both). She sends it for him to read in the morning. Then the go-live next Friday (25 June, canon
+#   176): the 予約システム she built has grown; she will be watching from 横浜. tanaka +1.
+# Canon before tonight: day 82/88 (she built the 予約システム from scratch), day 124 (her LINE welcoming 高橋さん and
+#   藤井さん), day 165 (her LINEs from the 横浜支社), day 186/193 (鈴木さん's exam), day 201 good luck (this afternoon:
+#   藤井さん's 「いつもどおりの鈴木さんで」, 鈴木さん in bed by nine).
+# Flow: open → t_hi (でしょ: target) → t_photo (document) → c_hi (both fine) → t_own (といっても: target) → t_worry →
+#   c_how (choice; etiquette: phone him now → t_slip → c_how_again) → t_draft (document) → t_ask → c_edit (both fine)
+#   → t_fix (といっても: target) → t_msg (document) → t_sent → t_honban (でしょ: target) → c_honban (both fine; tanaka
+#   +1) → t_bye → close → done.
+# Grammar (repeats for the profiles without day201-haruto-line): g-to-ittemo: t_own (取ったといっても、合格点ぎりぎり),
+#   t_fix (応援といっても、横浜から祈るだけ); g-desho-daro: t_hi (明日、試験でしょ？), t_honban (来週は、いよいよ本番
+#   でしょ？) — 田中先輩 (senior) casual to the player, as the note says.
+# Speech: 田中先輩 casual, warm (〜よ, 〜の, 〜ね, 〜でしょ) as on day 165; the player polite です／ます to her and calls her
+#   田中さん (私 in polite speech suits every profile; no first person needed: no variants).
+# Etiquette point (hedged): the night before an exam, phoning someone who said he would go to bed early can wake him;
+#   people usually send a short message he can read in the morning.
+# validate warnings kept: LINE (read らいん), 二年目 (merged), 本当は (in notes).
+# Reads: none. Flags set: none. Relationships: tanaka +1 (c_honban).
+id: day201-tanaka-line
+title: 夜・田中先輩から鈴木さんへ
+review: ai-checked
+presentation: phone
+profiles: [f-f, m-f, m-m]
+start: open
+readings:
+  LINE: らいん
+  金曜日: きんようび
+  九時: くじ
+  十時: じゅうじ
+  二年目: にねんめ
+  合格点: ごうかくてん
+  二十五日: にじゅうごにち
+  田中: たなか
+  鈴木: すずき
+  中村: なかむら
+  横浜: よこはま
+  予約: よやく
+  笑: わら              # （笑） in chat is read わら
+senses:
+  届く: { id: 1457200, sense: 2 }      # 写真が届く: "to arrive"
+  合格点: 1935430
+  資格: { id: 1312690, sense: 1 }
+  起こす: { id: 1223660, sense: 2 }    # "to wake (someone)"
+  下書き: 1185370
+  応援: { id: 1179840, sense: 2 }      # 横浜から応援: "cheering (for)"
+  祈る: { id: 1222770, sense: 2 }      # "to wish, to hope"
+  本番: { id: 1523150, sense: 5 }      # the system's go-live: "production (environment)"
+  見守る: { id: 1259680, sense: 1 }
+  懐かしい: 1200490
+  小降り: 1956450
+  いよいよ: { id: 1587670, sense: 2 }  # いよいよ本番: "at last, finally"
+nodes:
+  open:
+    type: line
+    text: 金曜日の夜、九時。雨の音を聞きながら、本を読んでいると、スマホが鳴った。田中先輩からのLINEだ。
+    source: authored
+    hints:
+      ja: 夜、本を読んでいる時に、田中先輩からメッセージが来ました。
+      note: 「〜ながら」＝二つのことを、同じ時にする。「鳴る」＝音が出る。
+      en: Friday night, nine o'clock. I'm reading a book to the sound of the rain when my phone goes off. A LINE from Tanaka-senpai.
+    next: t_hi
+
+  t_hi:
+    type: line
+    speaker: tanaka
+    text: '{player}さん、こんばんは。中村さんから、キットカットの写真が届いたよ。鈴木さん、明日、試験でしょ？'
+    source: authored
+    hints:
+      ja: 中村さんが、田中先輩に写真を送りました。田中先輩は、鈴木さんの試験が明日だと知っています。
+      note: 「届く」＝送った物が着く。「〜でしょ？」＝〜よね？（くだけた確かめ方）。
+      en: Evening, {player}-san. Nakamura-san sent me a photo of the KitKat. Suzuki-san's exam is tomorrow, isn't it?
+    teach: { words: [届く], grammar: [g-desho-daro] }
+    next: t_photo
+
+  t_photo:
+    type: line
+    style: document
+    text: 赤い箱の裏に、チームのメッセージがいっぱい。「明日は、いつもどおりの鈴木さんで！　藤井」
+    source: authored
+    hints:
+      ja: 写真は、今日みんなでメッセージを書いた、チョコの箱です。
+      note: 「いっぱい」＝たくさん。
+      en: 'The back of the red box, covered in the team''s messages. "Tomorrow, just be your usual self! — Fujii"'
+    next: c_hi
+
+  # Both fine (not tracked).
+  c_hi:
+    type: choice
+    text: 田中先輩は、横浜からでも、チームのことをよく知っている。
+    source: authored
+    hints:
+      ja: 田中先輩に返事をしましょう。どちらを選んでもいいです。
+      note: 「〜からでも」＝遠い〜にいても。
+      en: Even from Yokohama, Tanaka-senpai keeps up with the team.
+    options:
+      - { text: はい。明日の十時からです。, en: "Yes. Tomorrow from ten.", next: t_own }
+      - { text: はい。今日、みんなでメッセージを書きました。, en: "Yes. We all wrote him messages today.", next: t_own }
+
+  t_own:
+    type: line
+    speaker: tanaka
+    text: 懐かしいな。私も二年目に、資格を一つ取ったの。取ったといっても、合格点ぎりぎりだったけどね（笑）
+    source: authored
+    hints:
+      ja: 田中先輩も、会社に入って二年目に、資格の試験に合格しました。でも、点数は、合格の点とほとんど同じでした。
+      note: 「資格」＝試験に合格して、もらえる力の証明。「〜といっても」＝〜と言うけれど、本当はそれほどではない。「合格点」＝合格するために必要な点数。
+      en: That takes me back. I got a qualification in my second year too. Well, "got" — I scraped through right on the pass mark, lol.
+    teach: { words: [懐かしい, 資格, 合格点], grammar: [g-to-ittemo] }
+    next: t_worry
+
+  t_worry:
+    type: line
+    speaker: tanaka
+    text: 鈴木さんに、何か送りたいんだけど……今日は九時に寝るって、中村さんが言ってたのよね。
+    source: authored
+    hints:
+      ja: 田中先輩は、鈴木さんにメッセージを送りたいです。でも、鈴木さんは、もう寝ているかもしれません。
+      note: 「〜って」＝〜と（話し言葉）。
+      en: I'd like to send Suzuki-san something... but Nakamura-san said he's going to bed at nine tonight.
+    next: c_how
+
+  # Options 1 and 2 fine; option 3 is the slip (phone him now) → t_slip → c_how_again.
+  c_how:
+    type: choice
+    text: もう九時を少し過ぎている。
+    source: authored
+    hints:
+      ja: 田中先輩に、どうしたらいいか、言いましょう。鈴木さんは、もう寝ているかもしれません。
+      note: 「過ぎる」＝その時間より、あとになる。
+      en: It's already a little after nine.
+    options:
+      - { text: 短いLINEなら、朝、起きてから読めると思います。, en: "If it's a short LINE, he can read it when he gets up.", next: t_draft }
+      - { text: 「返事はいらない」と書けば、気をつかわないと思います。, en: "If you write that he needn't reply, he won't feel he has to.", next: t_draft }
+      - text: 電話してあげてください。きっと喜びますよ。
+        en: "Give him a call. He'll be thrilled, I'm sure."
+        next: t_slip
+        etiquette:
+          ja: 試験の前の夜、早く寝ると言っていた人に電話をすると、起こしてしまうことがあります。ふつうは、朝に読める短いメッセージにします。
+          en: The night before an exam, phoning someone who said he'd go to bed early can wake him. People usually send a short message he can read in the morning.
+
+  t_slip:
+    type: line
+    speaker: tanaka
+    text: 電話？ もう寝てたら、起こしちゃうよ。試験の前の晩に起こされたら、かわいそうでしょ（笑）
+    source: authored
+    hints:
+      ja: 鈴木さんは、もう寝ているかもしれません。電話で起こしたら、かわいそうです。
+      note: 「起こす」＝寝ている人を、目が覚めるようにする。「〜ちゃう」＝〜てしまう。
+      en: A phone call? If he's asleep, I'd wake him. Getting woken up the night before an exam, poor guy, lol.
+    teach: { words: [起こす] }
+    next: c_how_again
+
+  c_how_again:
+    type: choice
+    text: たしかに、鈴木さんなら、電話が鳴ったら、慌てて出るだろう。
+    source: authored
+    hints:
+      ja: 言い直しましょう。鈴木さんを起こさない方法です。
+      note: 「慌てる」＝急に何かがあって、急いで動こうとする。
+      en: True. Suzuki-san would leap to answer if the phone rang.
+    options:
+      - { text: すみません。短いLINEなら、朝、起きてから読めると思います。, en: "Sorry. If it's a short LINE, he can read it when he gets up.", next: t_draft }
+      - { text: すみません。「返事はいらない」と書けば、気をつかわないと思います。, en: "Sorry. If you write that he needn't reply, he won't feel he has to.", next: t_draft }
+
+  t_draft:
+    type: line
+    style: document
+    text: 田中先輩の下書き：「鈴木さん、明日は絶対合格してね！　横浜から応援しています。田中」
+    source: authored
+    hints:
+      ja: 田中先輩が、鈴木さんへのメッセージを書きました。まだ送っていません。
+      note: 「下書き」＝送る前に、ためしに書いたもの。「絶対」＝必ず。
+      en: 'Tanaka-senpai''s draft: "Suzuki-san, make sure you pass tomorrow! Cheering for you from Yokohama. — Tanaka"'
+    teach: { words: [下書き] }
+    next: t_ask
+
+  t_ask:
+    type: line
+    speaker: tanaka
+    text: こんな感じで、どうかな。送る前に、{player}さんに見てほしくて。
+    source: authored
+    hints:
+      ja: 田中先輩は、送る前に、メッセージがいいかどうか、聞いています。
+      note: 「〜てほしい」＝人に〜してもらいたい。
+      en: How's this? I wanted you to look at it before I send it.
+    next: c_edit
+
+  # Both fine (not tracked); the final message (t_msg) takes in both ideas.
+  c_edit:
+    type: choice
+    text: 「絶対合格してね」か……。
+    source: authored
+    hints:
+      ja: 鈴木さんが楽な気持ちで読めるように、言いましょう。どちらを選んでもいいです。
+      note: 「楽な気持ち」＝心配や緊張が少ない気持ち。
+      en: '"Make sure you pass", hmm...'
+    options:
+      - { text: 「絶対」より、「いつもどおりで」のほうが、楽かもしれません。, en: '"Just like always" might be easier on him than "make sure".', next: t_fix }
+      - { text: 最後に「返事はいらないからね」と書くと、いいかもしれません。, en: 'It might be good to add "no need to reply" at the end.', next: t_fix }
+
+  t_fix:
+    type: line
+    speaker: tanaka
+    text: そうね。……応援といっても、私は、横浜から祈ることしかできないけど。じゃあ、こう直すね。
+    source: authored
+    hints:
+      ja: 田中先輩は、遠い横浜にいるので、心の中で祈るだけです。メッセージを直します。
+      note: 「〜といっても」＝〜と言うけれど、本当はそれほどではない。「祈る」＝うまくいくように、心から願う。「直す」＝よくする。
+      en: You're right. ...Not that "cheering" means much — all I can do is keep my fingers crossed from Yokohama. Okay, I'll change it like this.
+    teach: { words: [応援, 祈る], grammar: [g-to-ittemo] }
+    next: t_msg
+
+  t_msg:
+    type: line
+    style: document
+    text: 「鈴木さんへ。明日は、いつもどおりで大丈夫。横浜から応援しています。返事はいらないからね。田中」
+    source: authored
+    hints:
+      ja: 直したメッセージです。いつもと同じで大丈夫、返事はしなくていい、と書いてあります。
+      note: 「返事」＝もらったメッセージに答えること。
+      en: '"To Suzuki-san. Tomorrow, just like always, and you''ll be fine. Cheering for you from Yokohama. No need to reply! — Tanaka"'
+    teach: { words: [返事] }
+    next: t_sent
+
+  t_sent:
+    type: line
+    speaker: tanaka
+    text: 送った！ 朝、起きたら読んでくれるといいな。ありがとう、{player}さん。
+    source: authored
+    hints:
+      ja: 田中先輩は、メッセージを送りました。鈴木さんが、朝、読んでくれたらいいと思っています。
+      note: 「〜といいな」＝〜だったらうれしい。
+      en: Sent! I hope he reads it when he wakes up. Thanks, {player}-san.
+    next: t_honban
+
+  t_honban:
+    type: line
+    speaker: tanaka
+    text: それに、来週は、いよいよ本番でしょ？ 予約システム、私が作った時より、ずいぶん立派になったね。
+    source: authored
+    hints:
+      ja: 来週、新しい画面が、本当に使われ始めます。田中先輩が作った予約システムは、とてもよくなりました。
+      note: 「いよいよ」＝ずっと待っていたことが、もうすぐ。「本番」＝練習ではない、本当の時。「立派」＝とてもよい。
+      en: And next week it finally goes live, doesn't it? The booking system's grown up a lot since I built it.
+    teach: { words: [いよいよ, 本番, 立派], grammar: [g-desho-daro] }
+    next: c_honban
+
+  # Both fine (tanaka +1, not tracked otherwise).
+  c_honban:
+    type: choice
+    text: 本番は、来週の金曜日、二十五日だ。
+    source: authored
+    hints:
+      ja: 田中先輩に、来週のことを話しましょう。どちらを選んでもいいです。
+      note: 「本番」＝ここでは、新しい画面を、お客様が本当に使い始める日。
+      en: Go-live is next Friday, the 25th.
+    options:
+      - { text: はい、金曜日です。先輩が作ってくださった土台のおかげです。, en: "Yes, on Friday. It's all thanks to the foundation you built.", next: t_bye, effects: { relationships: { tanaka: 1 } } }
+      - { text: 緊張しますけど、頑張ります。, en: "I'm nervous, but I'll do my best.", next: t_bye, effects: { relationships: { tanaka: 1 } } }
+
+  t_bye:
+    type: line
+    speaker: tanaka
+    text: 本番の日は、横浜から見守ってるね。じゃあ、おやすみ。
+    source: authored
+    hints:
+      ja: 田中先輩は、本番の日、遠くから気にかけています。
+      note: 「見守る」＝うまくいくように、そばや遠くから、気をつけて見る。
+      en: On the day, I'll be watching over you from Yokohama. Good night!
+    teach: { words: [見守る] }
+    next: close
+
+  close:
+    type: line
+    text: 窓の外の雨は、小降りになってきた。鈴木さんは、もう、ぐっすり眠っているだろうか。
+    source: authored
+    hints:
+      ja: 雨が、少し弱くなりました。鈴木さんは、よく寝ているでしょうか。
+      note: 「小降り」＝雨が少し降っていること。「ぐっすり」＝深く、よく寝る様子。
+      en: The rain outside is easing off. I wonder if Suzuki-san is already fast asleep.
+    teach: { words: [小降り] }
+    next: done
+
+  done:
+    type: end

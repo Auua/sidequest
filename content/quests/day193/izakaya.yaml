@@ -1,0 +1,392 @@
+# Day 193, 夜 at 居酒屋「まるや」 (Thursday 10 June 2027; away izakaya; all profiles; story ruling 5; C T). 高橋さん takes
+#   鈴木さん and the player for a pre-exam pep evening (気合い入れ), nine days before Sat 19 June. 鈴木さん drinks
+#   ウーロン茶: no alcohol until the exam (chosen: his own rule since 3 June, when the plan started). Typed: the player's
+#   drink. Food (chosen): 枝豆, 唐揚げ, and one dish the player picks (not tracked). 鈴木さん's progress: today is
+#   chapter eight of twelve; the security chapters finished yesterday (canon 186 plan). The slip: "if you fail, just
+#   sit it again" (高橋さん: 落ちる is a word you don't say to someone before an exam). 高橋さん's new story (not
+#   canon 186's late night): at his second exam in 大阪 he went to the previous year's venue; that year it had moved;
+#   he ran and arrived five minutes before the start. His advice: go and see the venue beforehand (下見). 鈴木さん's
+#   venue (chosen): a test centre near さくら台駅; he has never been; he'll go this Sunday (13 June). 鈴木さん looks
+#   forward to a drink here on the way home from the exam. At 九時 高橋さん and the player split the bill; 鈴木さん's
+#   share is on them.
+# Canon before today: day 61 (まるや's drinks and prices), day 138 (高橋さん's Friday drink; he paid), day 166
+#   (鈴木さん red after one beer), day 186 (the plan; 高橋さん's 大阪 story of studying till 三時 — not repeated), day
+#   189 (さくら台: the 快速's change station), day193-clock-day (「試験まで　九日」).
+# Flow: open → seat (ご注文が…: target) → menu (document) → t_call → staff_order (ご注文は？: target) →
+#   suzuki_oolong (お休み: target) → t_order → drink_q (typed) → c_food (choice, not tracked) → staff_confirm
+#   (ご注文は以上で: target) → kanpai → suzuki_progress → c_cheer (choice; etiquette: "if you fail…" → slip_reply →
+#   c_cheer_again) → t_story (始まり: target) → t_advice → suzuki_venue → t_sunday → staff_refill (お代わり: target) →
+#   suzuki_home (帰り: target) → t_bill → c_bill (both fine) → close → done.
+# Grammar (bring-back targets, every profile, no variants):
+#   g-gochuumon-wa: seat (ご注文がお決まりになりましたら、お声がけください), staff_order (はい、ご注文は？),
+#     staff_confirm (ご注文は、以上でよろしいでしょうか). New vs day61 (田中先輩's nomikai): the short ご注文は？ when
+#     called over, and the seating line.
+#   g-renyoukei-meishi (repeat from day193-clock-day): suzuki_oolong (お酒はお休み), t_story (始まりの五分前),
+#     staff_refill (お代わり), suzuki_home (試験の帰りに).
+# Speech: 店員 接客敬語; 高橋さん polite Kansai (〜しましょか, ほな, あきません, 〜やと思い込んで, 〜ですわ); 鈴木さん
+#   polite (僕); the player polite to both, so no male variants (the typed answer accepts 私も／僕も).
+# Etiquette point (hedged): before an exam many people avoid words like 落ちる and すべる; even a kind "if you fail,
+#   you can retake it" can unsettle the person sitting it.
+# validate warnings kept: 三名様, 八章目, 二回目, 五分前 (merged counters, not taught), テストセンター (glossed), せる
+#   (させて splits).
+# Typed: drink_q (any drink on the menu, ordered as in day 138/166; 鈴木さんと同じもの accepted).
+# Reads: none. Flags set: none.
+id: day193-izakaya
+title: 夜・試験の九日前
+review: ai-checked
+start: open
+readings:
+  木曜日: もくようび
+  七時: しちじ
+  九時: くじ
+  九日: ここのか
+  十九日: じゅうくにち
+  八章目: はっしょうめ
+  十二章: じゅうにしょう
+  五分前: ごふんまえ
+  二回目: にかいめ
+  三名様: さんめいさま
+  日曜日: にちようび
+  高橋: たかはし
+  鈴木: すずき
+  大阪: おおさか
+  唐揚げ: からあげ
+  枝豆: えだまめ
+  生ビール: なまびーる
+  ウーロン茶: うーろんちゃ
+  だし巻き卵: だしまきたまご
+  焼き鳥: やきとり
+  盛り合わせ: もりあわせ
+  気合い: きあい
+  下見: したみ
+  三日: みっか
+  一個: いっこ
+  一回: いっかい
+  何分: なんぷん
+  一杯: いっぱい
+  二人: ふたり
+  行っ: { reading: いっ, base: 行く }
+  お代わり: おかわり
+  分: { reading: ぶん, pos: noun }   # 鈴木さんの分 (no clock minutes in this quest's text outside merged keys)
+  さくら台駅: さくらだいえき
+  テストセンター: てすとせんたー
+senses:
+  気合い: { id: 1591030, sense: 1 }    # "(fighting) spirit, motivation"
+  さくら台駅: { gloss: "Sakuradai Station (where the rapid to 月見町 changes)" }
+  テストセンター: { gloss: "test centre (where computer-based exams are sat)" }
+  生: { id: 1378450, sense: 7 }        # 生（ビール）: "draught beer"
+  以上: { id: 1155120, sense: 5 }      # ご注文は以上で: "that's all"
+  お代わり: { id: 1612800, sense: 1 }  # "another helping, a refill"
+  会計: { id: 1198430, sense: 2 }      # お会計: "bill (at a restaurant)"
+  分: { id: 1502860, sense: 1, pos: noun }   # 鈴木さんの分: "part, portion, share"
+nodes:
+  open:
+    type: line
+    text: 木曜日、夜七時の居酒屋「まるや」。夕方、高橋さんが「鈴木さんの試験まで、あと九日。ちょっと気合い入れに行きましょか」と言い出したのだ。
+    source: authored
+    hints:
+      ja: 木曜日の夜、まるやに来ました。高橋さんが、試験の前の鈴木さんを元気づけようと、さそいました。
+      note: 「気合い」＝何かをがんばろうとする、強い気持ち。「言い出す」＝最初に言う。「〜のだ」＝理由を説明する言い方。
+      en: Thursday, seven in the evening, at Maruya. Late this afternoon Takahashi-san came out with, "Nine days till Suzuki-san's exam. Let's go and fire him up a bit."
+    teach: { words: [気合い] }
+    next: seat
+
+  seat:
+    type: line
+    speaker: izakaya-staff
+    text: いらっしゃいませ。三名様ですね。こちらのお席へどうぞ。ご注文がお決まりになりましたら、お声がけください。
+    source: authored
+    hints:
+      ja: お店の人が、席に案内しました。注文を決めたら、呼んでください、と言っています。
+      note: 「ご注文」＝お客さんの注文を、ていねいに言う言葉。「お決まりになる」＝決まる（尊敬語）。「お声がけ」＝声をかけること。
+      en: Good evening. A party of three? This way to your table, please. When you've decided on your order, just give us a call.
+    teach: { words: [注文], grammar: [g-gochuumon-wa] }
+    next: menu
+
+  menu:
+    type: line
+    style: document
+    text: 【お飲み物】生ビール　五百五十円　ハイボール　四百五十円　レモンサワー　四百五十円　ウーロン茶　三百円　オレンジジュース　三百円　【お料理】枝豆　三百円　唐揚げ　五百円　焼き鳥の盛り合わせ　七百円　だし巻き卵　四百五十円　ポテトサラダ　四百円
+    source: authored
+    hints:
+      ja: まるやのメニューです。飲み物と、料理があります。
+      note: 「盛り合わせ」＝いろいろな物を、一つの皿にのせたもの。「だし巻き卵」＝だしを入れて焼いた卵。
+      en: "[Drinks] Draught beer ¥550, highball ¥450, lemon sour ¥450, oolong tea ¥300, orange juice ¥300. [Food] Edamame ¥300, fried chicken ¥500, assorted yakitori ¥700, rolled dashi omelette ¥450, potato salad ¥400."
+    teach: { words: [盛り合わせ] }
+    next: t_call
+
+  t_call:
+    type: line
+    speaker: takahashi
+    text: ほな、先に飲み物、頼んでしまいましょか。すみませーん！
+    source: authored
+    hints:
+      ja: 高橋さんが、店の人を呼びました。最初に、飲み物を注文します。
+      note: 「ほな」＝じゃあ（関西の言い方）。「頼む」＝ここでは、注文する。
+      en: Right, let's get the drinks ordered first. Excuse me!
+    next: staff_order
+
+  staff_order:
+    type: line
+    speaker: izakaya-staff
+    text: はい、ご注文は？
+    source: authored
+    hints:
+      ja: 店の人が来て、何を注文するか聞いています。
+      note: 「ご注文は？」＝何を注文しますか（店の人の、短い聞き方）。
+      en: Yes, what can I get you?
+    teach: { grammar: [g-gochuumon-wa] }
+    next: suzuki_oolong
+
+  suzuki_oolong:
+    type: line
+    speaker: suzuki
+    text: 僕は、ウーロン茶でお願いします。……試験が終わるまで、お酒はお休みなんです。三日に、計画を始めた日から。
+    source: authored
+    hints:
+      ja: 鈴木さんは、試験まで、お酒を飲みません。勉強の計画を始めた日から、やめています。
+      note: 「お休み」＝「休む」から。ここでは、しばらくやめていること。「計画」＝これから何をするか、決めたもの。
+      en: An oolong tea for me, please. ...No drink for me till the exam's over. Not since the third, the day I started my plan.
+    teach: { words: [休み, 計画], grammar: [g-renyoukei-meishi] }
+    next: t_order
+
+  t_order:
+    type: line
+    speaker: takahashi
+    text: えらいなあ。僕はハイボールで。{player}さんは、何にしはります？
+    source: authored
+    hints:
+      ja: 高橋さんは、ハイボールです。あなたは、何を飲みますか。メニューから選んで、店の人に言いましょう。
+      note: 「えらい」＝ここでは、りっぱだ。「しはります」＝します（関西の、ていねいな言い方）。
+      en: Good for you. A highball for me. What are you having, {player}-san?
+    next: drink_q
+
+  # Any drink from the menu, ordered politely, goes on (the scene doesn't care which; not tracked).
+  drink_q:
+    type: input
+    speaker: izakaya-staff
+    text: そちらのお客様は、何になさいますか。
+    source: authored
+    hints:
+      ja: 店の人が、あなたの飲み物を聞いています。「生ビールをお願いします」「ウーロン茶をお願いします」のように答えましょう。
+      note: 「何になさいますか」＝何にしますか（ていねいな言い方）。「〜でお願いします」も、よく使います。
+      en: And for you?
+    accept:
+      - prefix: [生, 生ビール, ビール, ハイボール, レモンサワー, サワー, ウーロン茶, オレンジジュース, ジュース, とりあえず生, とりあえずビール, 私も生, 私もビール, 僕も生, 僕もビール, 私もハイボール, 僕もハイボール, 私もウーロン茶, 僕もウーロン茶, 私はウーロン茶, 僕はウーロン茶, 私はオレンジジュース]
+        core: [で, でお願いします, をお願いします, お願いします, をください, ください, にします, を一つ, を一つお願いします, を一つください, 一つ, 一つお願いします, がいいです, をお願いできますか]
+      - 生ビール
+      - ビール
+      - ハイボール
+      - レモンサワー
+      - ウーロン茶
+      - オレンジジュース
+      - とりあえず生
+      - とりあえずビール
+      - prefix: [私は, 僕は]
+        core: [生ビールで, 生ビールをお願いします, 生ビールでお願いします, 生で, 生でお願いします, ビールで, ビールをお願いします, ハイボールで, ハイボールをお願いします, ハイボールでお願いします, レモンサワーで, レモンサワーをお願いします, オレンジジュースで, オレンジジュースをお願いします]
+      - prefix: ['', 私も, 僕も, 私は, 僕は]
+        core: [同じもので, 同じものをお願いします, 同じのをお願いします, 同じのでお願いします, 同じものでお願いします, 鈴木さんと同じもので, 鈴木さんと同じものをお願いします, 高橋さんと同じもので, 高橋さんと同じものをお願いします]
+    next: c_food
+
+  # All fine (not tracked): 高橋さん has already asked for 枝豆 and 唐揚げ.
+  c_food:
+    type: choice
+    text: 高橋さんが、枝豆と唐揚げを頼んだ。「{player}さんも、何か一つどうぞ」
+    source: authored
+    hints:
+      ja: 高橋さんは、枝豆と唐揚げを注文しました。あなたも、料理を一つ選びます。どれを選んでもいいです。
+      note: 「どうぞ」＝ここでは、選んでください、という意味。
+      en: "Takahashi-san orders edamame and fried chicken. \"You pick one too, {player}-san.\""
+    options:
+      - { text: じゃあ、焼き鳥の盛り合わせをお願いします。, en: "Then the assorted yakitori, please.", next: staff_confirm }
+      - { text: だし巻き卵を一つ、お願いします。, en: "One rolled omelette, please.", next: staff_confirm }
+      - { text: ポテトサラダをお願いします。, en: "The potato salad, please.", next: staff_confirm }
+
+  staff_confirm:
+    type: line
+    speaker: izakaya-staff
+    text: かしこまりました。ご注文は、以上でよろしいでしょうか。お飲み物から、すぐにお持ちします。
+    source: authored
+    hints:
+      ja: 店の人は、注文がこれで全部か、確かめています。飲み物を先に持ってきます。
+      note: 「以上」＝これで全部。「お持ちします」＝持ってきます（謙譲語）。
+      en: Certainly. Will that be all? I'll bring your drinks right away.
+    teach: { words: [以上], grammar: [g-gochuumon-wa] }
+    next: kanpai
+
+  kanpai:
+    type: line
+    speaker: takahashi
+    text: ほな、鈴木さんの合格に……いや、それはまだ早いな。鈴木さんの、あと九日に、乾杯！
+    source: authored
+    hints:
+      ja: 高橋さんが乾杯します。合格はまだなので、試験までの九日間のために乾杯します。
+      note: 「合格」＝試験に通ること。「乾杯」＝みんなでグラスを上げて、飲み始めること。
+      en: Right, to Suzuki-san passing... no, that's jumping the gun. To Suzuki-san's last nine days. Cheers!
+    teach: { words: [合格, 乾杯] }
+    next: suzuki_progress
+
+  suzuki_progress:
+    type: line
+    speaker: suzuki
+    text: 乾杯！ ……問題集は、今日で八章目です。苦手なセキュリティの章は、昨日、全部終わりました。まだ、ちょっと不安ですけど。
+    source: authored
+    hints:
+      ja: 鈴木さんは、問題集を毎日一章ずつしています。今日で八章です。いちばん苦手な部分は、昨日終わりました。
+      note: 「〜章目」＝本の、何番目の章か。「苦手」＝上手にできない。「不安」＝心配。
+      en: Cheers! ...Today I'm on chapter eight of the workbook. The security chapters, my weak spot, I finished yesterday. I'm still a bit nervous, though.
+    teach: { words: [苦手, 不安] }
+    next: c_cheer
+
+  # Options 1 and 2 fine; option 3 is the slip (talking about failing) → slip_reply → c_cheer_again.
+  c_cheer:
+    type: choice
+    text: 鈴木さんが、ウーロン茶のグラスを、両手で持っている。
+    source: authored
+    hints:
+      ja: 鈴木さんは、少し不安そうです。何と言いますか。
+      note: 「両手」＝右の手と左の手。
+      en: Suzuki-san is holding his glass of oolong tea in both hands.
+    options:
+      - { text: 計画どおりに進んでいるんですから、大丈夫ですよ。, en: "You're right on plan, so you'll be fine.", next: t_story }
+      - { text: セキュリティが終わったなら、あとは、もう少しですね。, en: "If the security part's done, the rest is nearly there.", next: t_story }
+      - text: もし落ちても、また受ければいいじゃないですか。
+        en: "Even if it doesn't go well, you can just sit it again, can't you?"
+        next: slip_reply
+        etiquette:
+          ja: 試験の前の人には、「落ちる」「すべる」のような言葉を言わない人が多いです。「また受ければいい」とやさしく言っても、受ける人は、かえって不安になることがあります。
+          en: Before an exam many people avoid words like 落ちる and すべる. Even a kind "you can always retake it" can leave the person sitting it more anxious.
+
+  slip_reply:
+    type: line
+    speaker: takahashi
+    text: あ、それはあきません。試験の前の人に「落ちる」は、禁句ですわ。……鈴木さん、今の、聞かんかったことにしとき。
+    source: authored
+    hints:
+      ja: 試験の前の人に「落ちる」と言うのは、よくありません。高橋さんは、鈴木さんに、今の言葉を忘れて、と言っています。
+      note: 「あきません」＝だめです（関西の言い方）。「禁句」＝言ってはいけない言葉。「しとき」＝しておき（なさい）。
+      en: Ah, no, you can't say that. "Fail" is a word you never say to someone before an exam. ...Suzuki-san, you didn't hear that, all right?
+    teach: { words: [禁句] }
+    next: c_cheer_again
+
+  c_cheer_again:
+    type: choice
+    text: 鈴木さんが、苦笑いをしている。
+    source: authored
+    hints:
+      ja: 鈴木さんに、言い直しましょう。
+      note: 「苦笑い」＝困って、少しだけ笑うこと。
+      en: Suzuki-san gives a wry smile.
+    options:
+      - { text: すみません。今のは忘れてください。計画どおりですから、大丈夫です。, en: "Sorry. Forget I said that. You're on plan, so you'll be fine.", next: t_story }
+      - { text: 失礼しました。セキュリティが終わったなら、あと少しですね。, en: "Sorry about that. If security's done, there's not far to go.", next: t_story }
+
+  t_story:
+    type: line
+    speaker: takahashi
+    text: ほな、僕の失敗を、もう一個話しましょか。大阪で二回目に受けた時、会場を、前の年と同じビルやと思い込んで行ったんです。そしたら、その年から別の会場で。走って走って、着いたのは、始まりの五分前ですわ。
+    source: authored
+    hints:
+      ja: 高橋さんは、二回目の試験の時、まちがった場所に行きました。試験の場所が変わっていました。走って、試験が始まる五分前に着きました。
+      note: 「会場」＝試験などをする場所。「思い込む」＝まちがっているのに、そうだと強く思う。「始まり」＝「始まる」から。始まる時。
+      en: Then let me tell you another of my blunders. The second time I sat it in Osaka, I went to the venue convinced it was the same building as the year before. It turned out they'd moved it that year. I ran and ran, and got there five minutes before the start.
+    teach: { words: [会場, 思い込む], grammar: [g-renyoukei-meishi] }
+    next: t_advice
+
+  t_advice:
+    type: line
+    speaker: takahashi
+    text: そやから、会場は、前に一回、自分の足で見に行っとくこと。下見ですわ。駅から何分かかるかも、わかりますし。
+    source: authored
+    hints:
+      ja: 試験の前に、一度、試験の場所を見に行ったほうがいいです。駅から何分かかるかも、わかります。
+      note: 「そやから」＝だから（関西の言い方）。「行っとく」＝行っておく。「下見」＝前もって、場所を見ておくこと。
+      en: So, go and see the venue once beforehand, on your own two feet. A recce. You'll find out how many minutes it is from the station, too.
+    teach: { words: [下見] }
+    next: suzuki_venue
+
+  suzuki_venue:
+    type: line
+    speaker: suzuki
+    text: 会場は、さくら台駅の近くのテストセンターです。……そういえば、まだ一回も行ったことがないです。
+    source: authored
+    hints:
+      ja: 鈴木さんの試験の場所は、さくら台駅の近くです。でも、鈴木さんは、そこへ行ったことがありません。
+      note: 「テストセンター」＝コンピューターで試験を受ける場所。「〜たことがない」＝前に一度もしていない。
+      en: My venue is the test centre near Sakuradai Station. ...Come to think of it, I've never once been there.
+    teach: { words: [さくら台駅, テストセンター] }
+    next: t_sunday
+
+  t_sunday:
+    type: line
+    speaker: takahashi
+    text: ほな、今度の日曜日に、散歩がてら行ってみたらよろしい。勉強の、ええ休憩にもなりますわ。
+    source: authored
+    hints:
+      ja: 次の日曜日に、散歩しながら、試験の場所を見に行くといいです。勉強の休みにもなります。
+      note: 「〜がてら」＝〜のついでに。「よろしい」＝いい。「休憩」＝少し休むこと。
+      en: Then go and have a look this Sunday, and make a walk of it. It'll make a nice break from studying, too.
+    teach: { words: [休憩] }
+    next: staff_refill
+
+  staff_refill:
+    type: line
+    speaker: izakaya-staff
+    text: 失礼します。唐揚げでございます。お飲み物のお代わりは、いかがですか。
+    source: authored
+    hints:
+      ja: 店の人が、料理を持ってきました。飲み物を、もう一杯飲むか聞いています。
+      note: 「お代わり」＝「代わる」から。同じ物を、もう一つ頼むこと。「いかがですか」＝どうですか（ていねい）。
+      en: Excuse me. Your fried chicken. Can I get anyone a refill?
+    teach: { words: [お代わり], grammar: [g-renyoukei-meishi] }
+    next: suzuki_home
+
+  suzuki_home:
+    type: line
+    speaker: suzuki
+    text: ウーロン茶、もう一杯お願いします。……試験の帰りに、ここで生ビールを一杯飲む。それを楽しみに、あと九日、がんばります。
+    source: authored
+    hints:
+      ja: 鈴木さんは、ウーロン茶をもう一つ頼みました。試験が終わって帰る時に、ここでビールを飲むのを楽しみにしています。
+      note: 「帰り」＝「帰る」から。帰る時、帰る途中。「楽しみに」＝それを待ちながら、うれしく思う。
+      en: Another oolong tea, please. ...On my way home from the exam, I'll have one draught beer here. I'll look forward to that and keep going for nine more days.
+    teach: { words: [帰り, 楽しみ], grammar: [g-renyoukei-meishi] }
+    next: t_bill
+
+  t_bill:
+    type: line
+    speaker: takahashi
+    text: 九時か。ほな、今日はこれで。お会計は、僕と{player}さんで半分ずつ。鈴木さんの分は、二人で持ちます。ええですか？
+    source: authored
+    hints:
+      ja: 九時になりました。高橋さんとあなたが、半分ずつ払います。鈴木さんは、払いません。
+      note: 「お会計」＝店でお金を払うこと。「半分ずつ」＝二人が同じだけ。「分」＝その人が払うお金。「持つ」＝ここでは、払う。
+      en: Nine already. Right, let's call it a night. The bill, you and me half each, {player}-san. We'll cover Suzuki-san's share between us. All right?
+    teach: { words: [会計, 分] }
+    next: c_bill
+
+  # Both fine (not tracked).
+  c_bill:
+    type: choice
+    text: 鈴木さんが、あわてて財布を出そうとしている。
+    source: authored
+    hints:
+      ja: 高橋さんに、何と言いますか。どちらを選んでもいいです。
+      note: 「あわてる」＝急いで、落ち着かない様子。
+      en: Suzuki-san is hurriedly trying to get his wallet out.
+    options:
+      - { text: はい、もちろんです。鈴木さん、今日は、しまってください。, en: "Yes, of course. Suzuki-san, put that away today.", next: close }
+      - { text: ぜひ、そうさせてください。合格したら、今度は鈴木さんの番ですね。, en: "Yes, let's. When you pass, it'll be your turn, Suzuki-san.", next: close }
+
+  close:
+    type: line
+    text: 店を出ると、夜の風が、少しひんやりしていた。鈴木さんは駅の前で、二人に深く頭を下げた。「ごちそうさまでした。日曜日、会場を見てきます」
+    source: authored
+    hints:
+      ja: 外は、少し涼しい風がふいていました。鈴木さんは、お礼を言いました。日曜日に、試験の場所を見に行きます。
+      note: 「ひんやり」＝少しつめたく感じる様子。「深く頭を下げる」＝ていねいに、おじぎをする。
+      en: "Outside, the night air is a little cool. In front of the station Suzuki-san bows deeply to us both. \"Thank you for the treat. On Sunday I'll go and see the venue.\""
+    next: done
+
+  done:
+    type: end

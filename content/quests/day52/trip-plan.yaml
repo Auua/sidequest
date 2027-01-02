@@ -1,0 +1,368 @@
+# Day 52, 夜 at home (Wednesday 20 January 2027, 大寒; マイナス五度 this morning, the coldest of the winter): LINE with
+#   ハルト planning the weekend onsen trip (f-m only; presentation: phone). Other profiles skip this slot (romance is f-m
+#   only); ruling 6: this quest's って is taught again for all profiles in day53-ryokan-call.
+# Story ruling 2: 雪野温泉 (two hours away: 特急, one transfer at 北川駅), 旅館「やまゆり」 (dinner and breakfast), 雪野スキー場
+#   ten minutes by bus; Sat 23 – Sun 24 Jan, one night, the two of them (ハルト's day-48 idea; 大輔's four-person trip is
+#   for later). Canon before tonight: day 48 (ハルト suggested a hot spring for two once work calms down; he promised to
+#   say when he is busy), day 50 (the weekend is set: she asked 部長 to let her leave on time on Friday for the trip),
+#   day52-demo (the demo went well this afternoon). 大輔 works at a 旅行会社 and knows good places (day 41).
+# Flow: home (十時, after the bath) → h_work (今日、仕事どうだった？) → demo_q (typed: デモ、うまくいった; a correct 疲れた／
+#   大変だった branches to h_tired) → h_good | h_tired → h_onsen (雪野温泉って知ってる？) → know (choice, both fine) → h_info
+#   (特急で二時間, 北川駅で乗り換え, 大輔が…きれいだって言ってた) → tte_q (typed, って as topic: スキー場って近いの？…) → h_ski
+#   (バスで十分だって; a beginners' lesson) → ski_choice (both fine) → h_stay (旅館とホテル、どっちがいい？) → stay_choice
+#   (choice; etiquette: どっちでもいい → stay_again with the two remaining) → h_ryokan (「やまゆり」っていう旅館; 夕飯がうまい
+#   って) → quote_q (typed, って as quote: 天気予報で、向こうは週末も雪だって言ってた) → h_snow → book_ask (he works late
+#   tomorrow too) → book_q (typed: 明日、私が電話する) → h_thanks (Sat–Sun, one night, dinner and breakfast, two people) →
+#   bed (おやすみ + the dog sticker) → close → done.
+# Grammar (coverage map, day 52): new target g-tte (vault "～って (puhekielinen to, topiikki)"): h_onsen, h_info, h_ski,
+#   h_ryokan, h_snow (quote and topic); her typed tte_q (topic) and quote_q (quote). Review: g-dake-da (h_info 一回乗り換える
+#   だけ, from day52-demo).
+# Carried over: 温泉 (vault-known), 大輔, デモ (day52-demo), スタンプ, 予約.
+# Speech: ハルト casual male (俺, 〜な, 〜だろ, 〜ぜ) as in day48-cafe; the player plain casual.
+# Etiquette point: when someone is planning something for both of you, a bare どっちでもいい can sound as if you don't
+#   care and leaves all the deciding to them; saying what you'd like, or asking what they'd like, is usually kinder
+#   (hedged: between close partners it depends on tone).
+# Relationships: partner +1 on the two warm stay options (first try or after the slip). Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 52 trip plan (f-m)").
+# validate warnings kept: ハルト (the partner's name), LINE (no JMdict entry; as in day19-after).
+# Typed answers in full forms; the engine strips fillers and a final ね／よ, expands contractions and maps 私 ⇄ わたし.
+id: day52-trip-plan
+title: 夜・週末の計画
+review: ai-checked
+presentation: phone
+profiles: [f-m]
+start: home
+readings:
+  LINE: らいん
+  十時: じゅうじ
+  大寒: だいかん
+  雪野温泉: ゆきのおんせん
+  雪野: ゆきの
+  北川駅: きたがわえき
+  大輔: だいすけ
+  二時間: にじかん
+  十分: じゅっぷん
+  一泊: いっぱく
+  夕飯: ゆうはん
+  朝飯: あさめし
+  浴衣: ゆかた
+  土曜: どよう
+  日曜: にちよう
+  向こう: むこう
+  二人: ふたり
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  スタンプ: { id: 1070030, sense: 2 }  # LINE sticker, as in day19-after
+  格好: { id: 1590480, sense: 2 }    # あったかい格好: "appearance, style" (dress)
+  助かる: { id: 1344380, sense: 3 }  # "to be helped, to be saved trouble"
+  大寒: { id: 1786720, sense: 2 }    # the solar term, about 20 January
+nodes:
+  home:
+    type: line
+    text: 夜十時。お風呂から出ると、ハルトからLINEが来ていた。大寒の今日は、朝、マイナス五度だった。週末の温泉が、ますます楽しみだ。
+    source: authored
+    hints:
+      ja: お風呂のあとで、ハルトのメッセージを見ました。今日はとても寒い日でした。週末に温泉に行くのが、もっと楽しみになりました。
+      note: 「大寒」＝一年で一番寒いころ（一月二十日ごろ）。「マイナス五度」＝0度より五度低い。「ますます」＝前よりもっと。
+      en: Ten at night. When I get out of the bath, there's a LINE from Haruto. It's Daikan today, and this morning it was minus five. I'm looking forward to the weekend's hot spring more and more.
+    teach: { words: [大寒, ますます] }
+    next: h_work
+
+  h_work:
+    type: line
+    speaker: partner
+    text: お疲れ。今日、仕事どうだった？
+    source: authored
+    hints:
+      ja: ハルトは、今日の仕事のことを聞いています。
+      note: 「お疲れ」＝お疲れさま、の短い言い方（友だちや恋人に）。「どうだった？」＝どうでしたか、のくだけた言い方。
+      en: Hey, good work today. How was work?
+    next: demo_q
+
+  # Today's news, casual: the demo went well (デモ、うまくいった／成功した／大成功だった, also with 今日の or お客さんに好評
+  # だった). Tiredness (疲れた／大変だった／緊張した) is just as natural a first answer and branches to h_tired; both rejoin
+  # at h_onsen. A bare うん is in no list.
+  demo_q:
+    type: input
+    text: 今日はデモの日だった。うまくいったことを伝えよう。
+    source: authored
+    hints:
+      ja: 「デモ、うまくいった」と送りましょう。
+      note: 「うまくいく」＝思ったとおりに、いい結果になる。友だちには「〜た」の形で短く書きます。
+      en: Today was the demo. I'll tell him it went well.
+    accept:
+      - prefix: ['', 今日の, 今日、, お客さんへの, 今日のお客さんへの]
+        core: [デモ、うまくいった, デモがうまくいった, デモはうまくいった, デモ、成功した, デモが成功した, デモ、大成功だった, デモは大成功だった,
+          デモ、うまくいったよ, デモ、うまくいきました, デモがうまくいきました, デモ、なんとかうまくいった, デモ、ちゃんと動いた, デモ、無事に終わった,
+          デモ、無事終わった, デモ、すごくうまくいった, デモ、うまくいったんだ, デモがうまくいったんだ]
+      - prefix: ['', よかった、, ばっちり、]
+        core: [うまくいった, 成功した, 大成功だった, 無事に終わった, うまくいったよ]
+    next: h_good
+    branches:
+      - accept:
+          - prefix: ['', 今日は, もう, すごく, めちゃくちゃ, デモで, デモの日で]
+            core: [疲れた, 大変だった, 緊張した, 疲れました, くたくた, へとへと, くたくただよ]
+        next: h_tired
+
+  h_good:
+    type: line
+    speaker: partner
+    text: よかったじゃん！ さすが。じゃあ、週末は思いっきり休めるな。
+    source: authored
+    hints:
+      ja: ハルトは、デモがうまくいったことを喜んでいます。
+      note: 「さすが」＝やっぱりすごい（思っていたとおり、いい結果）。「思いっきり」＝思い切り、気持ちよく十分に。
+      en: That's great! Nice one. So you can really relax this weekend.
+    teach: { words: [さすが, 思いっきり] }
+    next: h_onsen
+
+  h_tired:
+    type: line
+    speaker: partner
+    text: そっか、お疲れ。でも、終わったんだろ？ じゃあ、週末は思いっきり休めるな。
+    source: authored
+    hints:
+      ja: ハルトは、デモが終わったから、週末はゆっくり休める、と言っています。
+      note: 「〜んだろ？」＝〜んでしょう？（くだけた男性の言い方）。「思いっきり」＝思い切り、気持ちよく十分に。
+      en: I see, good work. But it's over, right? So you can really relax this weekend.
+    teach: { words: [思いっきり] }
+    next: h_onsen
+
+  h_onsen:
+    type: line
+    speaker: partner
+    text: で、週末の温泉なんだけど。雪野温泉って知ってる？
+    source: authored
+    hints:
+      ja: ハルトは、雪野温泉という場所を知っているかどうか、聞いています。
+      note: 「Nって」＝「Nは」「Nというのは」の話し言葉。相手が知らないかもしれないものについて聞く時によく使います。
+      en: So, about the hot spring this weekend. Do you know Yukino Onsen?
+    teach: { grammar: [g-tte] }
+    next: know
+
+  # Both fine.
+  know:
+    type: choice
+    text: 雪野温泉……？
+    source: authored
+    hints:
+      ja: 知っているかどうか、答えましょう。どちらでも大丈夫です。
+      note: 「名前だけ」＝名前は知っているけれど、ほかのことは知らない。
+      en: Yukino Onsen...?
+    options:
+      - { text: 知らない。どんなところ？, en: "No. What's it like?", next: h_info }
+      - { text: 名前だけ聞いたことある。, en: "I've only heard the name.", next: h_info }
+
+  h_info:
+    type: line
+    speaker: partner
+    text: ここから特急で二時間ぐらい。北川駅で一回乗り換えるだけ。大輔が、雪がすごくきれいだって言ってた。
+    source: authored
+    hints:
+      ja: 雪野温泉は、特急で二時間ぐらいです。乗り換えは一回です。大輔は、雪がきれいだと言っていました。
+      note: 「〜って言ってた」＝「〜と言っていた」の話し言葉。「特急」＝止まる駅が少ない、速い電車。「乗り換える」＝ほかの電車に移る。
+      en: About two hours from here by limited express. Just one change, at Kitagawa. Daisuke said the snow there is really beautiful.
+    teach: { words: [特急, 乗り換える], grammar: [g-tte, g-dake-da] }
+    next: tte_q
+
+  # って as topic (casual): スキー場って近いの？／スキー場ってある？／スキーってできる？／雪野温泉ってスキーもできるの？; the
+  # same questions with は／も are correct casual Japanese and are accepted too (the hint steers to って). A bare スキー？ is
+  # in no list.
+  tte_q:
+    type: input
+    text: 雪がたくさんあるなら、スキーもできるかな。聞いてみよう。
+    source: authored
+    hints:
+      ja: 「スキー場って、近いの？」と聞きましょう。
+      note: 「Nって」＝「Nは」の話し言葉。話題にしたいものを出して、それについて聞きます。
+      en: If there's a lot of snow, maybe we can ski too. I'll ask.
+    accept:
+      - prefix: ['', そこ、, 雪野温泉って、, 近くに, そこって、, じゃあ、]
+        core: [スキー場って近いの, スキー場ってある, スキー場ってあるの, スキーってできる, スキーってできるの, スキー場って近い, スキー場って遠い,
+          スキー場って遠いの, スキーもできるの, スキーもできる, スキー場もあるの, スキー場もある, スキー場は近いの, スキー場はある, スキー場はあるの,
+          スキーできる, スキー場ある, スキー場って近いですか, スキー場ってありますか,
+          スキー場って近いんですか, スキー場って近いのかな, スキー場って近くにある, スキー場って近くにあるの, スキー場って近いんだ]
+      - prefix: ['']
+        core: [雪野温泉ってスキーもできるの, 雪野温泉ってスキーできる, 雪野温泉って、スキー場もある, 雪野温泉ってスキー場あるの, 雪野温泉ではスキーもできるの]
+    next: h_ski
+
+  h_ski:
+    type: line
+    speaker: partner
+    text: 雪野スキー場っていうのがあって、旅館からバスで十分だって。初心者のレッスンもあるらしい。スキー、やったことある？
+    source: authored
+    hints:
+      ja: 雪野スキー場は、旅館からバスで十分です。はじめての人のためのレッスンもあるそうです。ハルトは、スキーをしたことがあるか聞いています。
+      note: 「〜っていう」＝〜という（名前を言う）。文の最後の「〜って」＝〜そうだ、〜と聞いた。「初心者」＝はじめてする人。
+      en: There's a place called Yukino Ski Resort, ten minutes by bus from the inn, apparently. There seem to be beginner lessons too. Have you ever skied?
+    teach: { words: [初心者, レッスン], grammar: [g-tte] }
+    next: ski_choice
+
+  # Both fine.
+  ski_choice:
+    type: choice
+    text: スキーか……。
+    source: authored
+    hints:
+      ja: スキーをしたことがあるか、答えましょう。どちらでも大丈夫です。
+      note: 「一回だけ」＝一回しかない。「〜てみたい」＝ためしに、したい。
+      en: Skiing, huh...
+    options:
+      - { text: 中学の時に、一回だけ。ほとんど覚えてない。, en: "Just once, in junior high. I hardly remember any of it.", next: h_stay }
+      - { text: ない！ でも、やってみたい。, en: "Never! But I'd love to try.", next: h_stay }
+
+  h_stay:
+    type: line
+    speaker: partner
+    text: じゃあ、日曜はレッスン受けようぜ。俺もずっとやってないし。で、泊まるのは、旅館とホテル、どっちがいい？
+    source: authored
+    hints:
+      ja: 日曜日にスキーのレッスンを受けることになりました。次に、旅館とホテルのどちらに泊まりたいか、聞いています。
+      note: 「〜ようぜ」＝〜しよう（くだけた男性の言い方）。「旅館」＝日本の古いスタイルのホテル（たたみ、温泉、和食）。
+      en: Then let's take a lesson on Sunday. I haven't skied for ages either. And where should we stay, a ryokan or a hotel?
+    teach: { words: [旅館] }
+    next: stay_choice
+
+  # Option 3 is the etiquette slip (its en is literal).
+  stay_choice:
+    type: choice
+    text: 旅館とホテル……。
+    source: authored
+    hints:
+      ja: 自分の気持ちを伝えるか、ハルトの気持ちを聞きましょう。
+      note: 「浴衣」＝夏祭りや旅館で着る、うすい着物。「〜し」＝理由を一つ足す言い方。
+      en: A ryokan or a hotel...
+    options:
+      - { text: 旅館がいい！ 浴衣も着てみたいし。, en: "A ryokan! I'd like to try wearing a yukata, too.", next: h_ryokan, effects: { relationships: { partner: 1 } } }
+      - { text: どっちもいいね。ハルトはどっちがいい？, en: "Both sound good. Which would you like?", next: h_ryokan, effects: { relationships: { partner: 1 } } }
+      - text: どっちでもいい。
+        en: "Either's fine."
+        next: stay_again
+        etiquette:
+          ja: 二人の予定を決めている時に「どっちでもいい」だけだと、興味がないように聞こえたり、決めることを全部相手にまかせているように感じさせたりすることがあります。自分の希望を言うか、「〜はどっちがいい？」と聞き返すと、やさしく聞こえます（言い方や二人の関係にもよります）。
+          en: When the two of you are planning something, a bare どっちでもいい ("either's fine") can sound as if you're not interested, or leave all the deciding to the other person. Saying what you'd like, or asking what they'd like, usually sounds kinder (it depends on tone and the couple).
+
+  # After the slip: only the two warm replies.
+  stay_again:
+    type: choice
+    text: ……返事が来ない。今の、ちょっと冷たかったかな。
+    source: authored
+    hints:
+      ja: ハルトは、一生懸命計画を立てています。自分の気持ちを伝えるか、ハルトの気持ちを聞きましょう。
+      note: 「冷たい」＝ここでは、やさしくない、気持ちがこもっていない。
+      en: "...No reply. Was that a bit cold?"
+    options:
+      - { text: ごめん、旅館がいい！ 浴衣も着てみたいし。, en: "Sorry, a ryokan! I'd like to try wearing a yukata, too.", next: h_ryokan, effects: { relationships: { partner: 1 } } }
+      - { text: ごめん、どっちもいいなと思って。ハルトはどっちがいい？, en: "Sorry, I just thought both sounded good. Which would you like?", next: h_ryokan, effects: { relationships: { partner: 1 } } }
+
+  h_ryokan:
+    type: line
+    speaker: partner
+    text: 旅館、いいよな。大輔が教えてくれた、「やまゆり」っていう旅館があるんだ。夕飯と朝飯がついてて、夕飯がすごくうまいって。
+    source: authored
+    hints:
+      ja: ハルトも旅館がいいと思っています。大輔が「やまゆり」という旅館を教えてくれました。夜と朝のごはんがついていて、夜のごはんがおいしいそうです。
+      note: 「〜っていう」＝〜という（名前）。文の最後の「〜って」＝〜そうだ（人から聞いた）。「夕飯」＝夜ごはん。「朝飯」＝朝ごはん（くだけた男性の言葉）。
+      en: A ryokan's good, yeah. There's an inn called Yamayuri that Daisuke told me about. Dinner and breakfast are included, and apparently the dinner's amazing.
+    teach: { words: [夕飯], grammar: [g-tte] }
+    next: quote_q
+
+  # って as quote: 天気予報で、向こうは週末も雪だって言ってた (also 雪が降るって, 雪みたいだって, with ニュースで, and the
+  # plain と言ってた, correct if stiff on LINE; 雪らしい, correct hearsay without って, too). A bare 雪 is in no list.
+  quote_q:
+    type: input
+    text: そういえば、今朝の天気予報で、雪野のほうは週末も雪だと言っていた。ハルトにも教えよう。
+    source: authored
+    hints:
+      ja: 「天気予報で、週末も雪だって言ってた」と送りましょう。
+      note: 「〜って言ってた」＝「〜と言っていた」の話し言葉。「天気予報」＝明日からの天気を知らせるもの。
+      en: Come to think of it, this morning's weather forecast said it'll snow up there at the weekend too. I'll tell Haruto.
+    accept:
+      - prefix: ['', そういえば、, そういえば、今朝の, 今朝の, 今朝、]
+        core: [天気予報で、週末も雪だって言ってた, 天気予報で、向こうは週末も雪だって言ってた, 天気予報で、雪野は週末も雪だって言ってた,
+          天気予報で、週末も雪が降るって言ってた, 天気予報で、週末は雪だって言ってた, 天気予報で、週末も雪みたいだって言ってた, 天気予報で、週末も雪って言ってた,
+          天気予報で、週末も雪だと言ってた, 天気予報で、週末も雪が降ると言ってた, 天気予報で、週末も雪だと言っていた, 天気予報、週末も雪だって,
+          天気予報で、週末も雪だって, 天気予報だと、週末も雪だって, ニュースで、週末も雪だって言ってた, ニュースで、週末も雪が降るって言ってた,
+          天気予報で、向こうは週末も雪が降るって言ってた, 天気予報で、雪野のほうは週末も雪だって言ってた,
+          天気予報で、週末も雪だって言っていた, 天気予報によると、週末も雪だって, 天気予報で、週末も雪らしい, 天気予報によると、週末も雪らしい]
+      - prefix: ['']
+        core: [週末も雪だって, 向こうは週末も雪だって, 週末も雪が降るって, 雪野は週末も雪だって, 週末も雪だって天気予報で言ってた, 週末も雪が降るって天気予報で言ってた, 週末も雪らしい]
+    next: h_snow
+
+  h_snow:
+    type: line
+    speaker: partner
+    text: マジか。雪の中の温泉って、最高だな。あったかい格好で来いよ。
+    source: authored
+    hints:
+      ja: ハルトは、雪を見ながら入る温泉は、とてもいいと喜んでいます。あたたかい服を着てくるように言っています。
+      note: 「マジか」＝本当？（くだけた言葉）。「Nって、最高だな」＝Nは、とてもいいな（「って」＝は）。「格好」＝着ている服の様子。
+      en: Seriously? A hot spring in the snow, that's the best. Come dressed warm.
+    teach: { words: [格好], grammar: [g-tte] }
+    next: book_ask
+
+  book_ask:
+    type: line
+    speaker: partner
+    text: 予約なんだけど、俺、明日も遅くなりそうでさ……。今度は、ちゃんと言っとく。
+    source: authored
+    hints:
+      ja: ハルトは、明日も仕事が遅くなりそうだと、前もって言っています。予約の電話をする時間がないようです。
+      note: 「〜そうで」＝〜そうなので。「言っとく」＝言っておく（くだけた言い方）。前に「忙しい時は、ちゃんと言う」と約束しました。
+      en: About the booking, I'm probably working late tomorrow too... This time I'm telling you properly.
+    next: book_q
+
+  # Her offer, casual: 明日、私が電話する／予約する (also 電話しておく／予約しておく, 私がやる, じゃあ私が). A bare うん or 大丈夫
+  # doesn't offer anything and is in no list.
+  book_q:
+    type: input
+    text: 言ってくれて、うれしい。予約は、わたしがしよう。
+    source: authored
+    hints:
+      ja: 「じゃあ、明日、私が電話する」と送りましょう。
+      note: 「私が」＝ほかの人ではなく、私（「が」で、する人をはっきり言う）。「電話しておく」＝前もって電話する（話し言葉では「電話しとく」）。
+      en: I'm glad he told me. I'll do the booking.
+    accept:
+      - prefix: ['', じゃあ、, 大丈夫、, ありがとう、, 言ってくれてありがとう、, じゃあ明日、, 明日、]
+        core: [私が電話する, 私が予約する, 私が電話しておく, 私が予約しておく, 私が電話するね, 私が予約するね, 私が旅館に電話する, 私が電話して予約する,
+          私が電話してみる, 私がやる, 私がやっておく, 私がしておく, 私がする, 私が電話します, 私が予約します, 予約は私がする, 予約は私がしておく,
+          電話は私がする, 予約は私に任せて, 私に任せて, 私が電話して予約しておく,
+          私が電話しようか, 私がしようか, 私が予約しようか, 予約しておく, 電話しておく, 予約する, 電話する]
+    next: h_thanks
+
+  h_thanks:
+    type: line
+    speaker: partner
+    text: 助かる！ ありがとな。土曜に行って、日曜に帰ってくる一泊で、夕飯と朝飯つきの二人。それで頼む。
+    source: authored
+    hints:
+      ja: ハルトは喜んでいます。土曜日に行って日曜日に帰る、一泊の旅行です。夜と朝のごはんがついた部屋を、二人で予約します。
+      note: 「助かる」＝手伝ってもらって、楽になる、ありがたい。「一泊」＝一晩泊まること。「〜つき」＝〜がついている。
+      en: "That's a big help! Thanks. Going Saturday, coming back Sunday: one night, dinner and breakfast, two people. That's the plan."
+    teach: { words: [助かる, 一泊] }
+    next: bed
+
+  bed:
+    type: line
+    speaker: partner
+    text: じゃ、おやすみ。週末、楽しみだな。
+    source: authored
+    hints:
+      ja: ハルトは、おやすみと言って、週末が楽しみだと言っています。いつもの犬のスタンプも来ました。
+      note: 「じゃ」＝じゃあ（話を終える時）。「楽しみだ」＝これからのことを、わくわくして待っている。
+      en: Well, night. Can't wait for the weekend.
+    next: close
+
+  close:
+    type: line
+    text: いつもの犬のスタンプが来た。「やまゆり」のホームページを開くと、雪の中に、古い木の旅館が建っていた。明日の夜、電話しよう。
+    source: authored
+    hints:
+      ja: ハルトのスタンプが来ました。旅館のホームページを見ました。明日の夜、予約の電話をします。
+      note: 「ホームページ」＝会社や店のウェブサイト。「建つ」＝建物がそこにある。
+      en: His usual dog sticker arrives. When I open Yamayuri's website, there's an old wooden inn standing in the snow. I'll call tomorrow night.
+    teach: { words: [スタンプ, ホームページ] }
+    next: done
+
+  done:
+    type: end

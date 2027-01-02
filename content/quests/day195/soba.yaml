@@ -1,0 +1,487 @@
+# Day 195, 昼 (Saturday 12 June 2027): lunch at the old そば屋 in front of 月見寺's 山門 (story ruling 7; C T). Station
+#   away slot (`location: station, away: soba-ya`). The plan row put the soba at 夕方, but canon 189 (both day189
+#   quests) planned lunch and day195-ajisai ends just before 十二時 with the お寺の人 sending them early to beat the
+#   queue, so the slot is 昼 (a second 昼 slot after the temple; the afternoon in the old streets and the train home are
+#   told, not played). One trip for every profile: 藤井さん is the companion in the base nodes (polite to the player;
+#   the player plain to her, no first person and no gendered endings, so no male variants); f-m: ハルト replaces her on
+#   every companion node (`variants: when: { player: female, partner: male }`; casual; light romance only in his variants).
+# Canon before today: day 111 (the そば屋: the 店の人 an older woman; お品書き ざるそば 八百円, 天ざる 千四百円, かけそば
+#   七百円, 山菜そば 九百円; noodles made fresh every morning from 月見町's own buckwheat; そば湯; f-m: ハルト had 天ざる and
+#   taught her to dip, not pour; others ate there alone on the way home, not shown); day 189 (lunch here; f-m: ハルト: 天ざる
+#   again; others: 藤井さん loves soba; the 各駅停車 runs every thirty minutes); day195-ajisai (light rain; the お寺の人:
+#   queues on festival days).
+# New canon (docs/canon.md "Day 195 soba"): just before 十二時 five or six people queued under the eaves; rain on the
+#   のれん. The 店の人 (お待たせいたしました。何名様ですか): two; a table at the back, still being cleared. Sitting down at
+#   the uncleared table and pushing the bowls aside was the slip (the 店の人: そのままで大丈夫ですよ); she waited by the
+#   door | put her umbrella in the stand (not tracked). The 店の人: 山菜そば's 山菜 are わらび, ぜんまい and たけのこ, all
+#   from the hill behind the shop. 藤井さん: 山菜そば; f-m: ハルト: 天ざる. The player's order typed (any dish; not
+#   tracked). 藤井さん: in 仙台 too there are many soba shops, but this one's aroma is different; f-m: ハルト: it tastes
+#   better than in March (partner +1 for 紫陽花も見たからじゃない？ ……二人で。). そば湯; the 店の人 asked which train home: the 四時十分
+#   各駅停車 | not decided, the old streets first (not tracked; f-m: ハルト had looked the trains up); the 店の人: up to the four
+#   o'clock trains you can still sit; from the evening the festival crowd fills them. After lunch: the old streets, then a
+#   各駅停車 home in the afternoon (not shown; no time fixed).
+# Flow: open → comp_queue → c_queue (choice, both fine) → menu (document) → wonder (なに) → staff_count (なん) → count
+#   (choice, both fine) → inside → seat (choice; etiquette: the uncleared table → seat_slip → seat_again) → seated →
+#   staff_sansai → order_ask (tatoeba; なに) → comp_order → order (typed) → order_ok → soba_come → comp_eat → c_eat
+#   (choice, both fine; f-m +1) → sobayu (なん) → c_train (choice, both fine) → staff_train (までは) → out → close → done.
+# Grammar (bring-back target, on nodes with no variant): g-nan-nani: wonder (何が入っているんだろう: なに), staff_count
+#   (何名様: なん), order_ask (何になさいますか: なに), sobayu (何時の電車: なん). Repeat g-joshi-wa: staff_train (四時台までは),
+#   out (夕方までは).
+# Speech: 藤井さん polite; ハルト casual male; the 店の人 接客敬語, warm; the player polite to the 店の人.
+# Etiquette point (hedged): in many restaurants you wait to be shown to a table and leave the clearing to the staff.
+# validate warnings kept: 月見寺, ハルト (names); 天ざる (a dish name; not taught); the merged prices, 何名様, 二名,
+#   何時(の), 四時台 (merged for their readings); 打ちたて (merged; authored gloss), そば湯 (merged; gloss); せる (お待たせ,
+#   すませる: split by kuromoji; furigana right), お待ち, 座れる (furigana right).
+# Reads: none. Flags set: none (f-m may add relationship partner +1 inside ハルト's variant).
+id: day195-soba
+title: 昼・山門の前のそば屋
+review: ai-checked
+start: open
+readings:
+  月見寺: つきみでら
+  月見町: つきみちょう
+  山門: さんもん
+  紫陽花: あじさい
+  お品書き: おしながき
+  天ざる: てんざる
+  山菜: さんさい
+  そば粉: そばこ
+  そば湯: そばゆ
+  八百円: はっぴゃくえん
+  千四百円: せんよんひゃくえん
+  七百円: ななひゃくえん
+  九百円: きゅうひゃくえん
+  何名様: なんめいさま
+  二名: にめい
+  二人: ふたり
+  十二時: じゅうにじ
+  四時十分: よじじゅっぷん
+  四時台: よじだい
+  何時: なんじ
+  仙台: せんだい
+  三月: さんがつ
+  少々: しょうしょう
+  打ちたて: うちたて
+  奥: おく
+senses:
+  打つ: { id: 1408810, sense: 8 }    # そばを打つ: "to make (noodles)"
+  打ちたて: { gloss: "freshly made (of noodles, rolled and cut by hand)" }
+  お品書き: { gloss: "menu (old-style, in a traditional restaurant)" }
+  山菜: 1302860
+  そば湯: { gloss: "the water soba was boiled in, drunk after the meal" }
+  奥: { id: 1179320, sense: 1 }
+  裏: { id: 1550190, sense: 2 }      # この裏の山: "rear; back; behind"
+  会計: { id: 1198430, sense: 4 }    # 会計をすませる: "settlement (of a bill)"
+nodes:
+  open:
+    type: line
+    text: 山門の前の通りの、古いそば屋。十二時少し前なのに、のき下にもう五、六人並んでいる。紺ののれんに、雨が細く落ちている。
+    source: authored
+    hints:
+      ja: お寺の門の前の、古いそば屋に来ました。お昼の前ですが、店の前に人が並んでいます。店の入り口の布に、雨が降っています。
+      note: 「のき下」＝屋根の下の、建物の外の所。「のれん」＝店の入り口にかける布。「並ぶ」＝順番を待って、列を作る。
+      en: The old soba shop on the street in front of the main gate. It isn't even twelve, but five or six people are already queuing under the eaves. A fine rain falls on the navy noren curtain.
+    teach: { words: [のれん] }
+    next: comp_queue
+
+  comp_queue:
+    type: line
+    speaker: fujii
+    text: 本当に並んでますね。でも、待ちます！ 私、おそば、大好きなので。
+    source: authored
+    hints:
+      ja: 藤井さんは、人が並んでいても待つと言っています。そばが大好きです。
+      note: 「本当に」＝お寺の人が言ったとおり。「〜ので」＝理由を言う言い方。
+      en: They really are queuing. But I'll wait! I love soba.
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: マジで並んでる。……でも、ここまで来て、食べないで帰るわけにはいかないよな。
+        hints:
+          ja: ハルトは、人が並んでいるのにおどろいています。でも、ここまで来たから、待って食べようと思っています。
+          note: 「マジで」＝「本当に」のくだけた言い方。「〜わけにはいかない」＝〜することはできない、と思う。
+          en: They really are queuing. ...But we can't come all this way and leave without eating.
+    next: c_queue
+
+  # Both fine (not tracked).
+  c_queue:
+    type: choice
+    text: 列のいちばん後ろに並んだ。
+    source: authored
+    hints:
+      ja: 返事をしましょう。どちらを選んでもいいです。
+      note: 「列」＝順番に並んだ人の線。
+      en: We join the back of the queue.
+    options:
+      - text: 五、六人なら、すぐだよ。
+        en: Five or six people — it won't be long.
+        next: menu
+      - text: 待ってる間に、何にするか決めておこう。
+        en: Let's decide what to have while we wait.
+        next: menu
+    variants:
+      - when: { player: female, partner: male }
+        text: 列のいちばん後ろに並んだ。
+        hints:
+          ja: 返事をしましょう。どちらを選んでもいいです。
+          note: 「列」＝順番に並んだ人の線。「天ざる」＝天ぷらと、ざるそば。
+          en: We join the back of the queue.
+        options:
+          - text: 五、六人なら、すぐだよ。
+            en: Five or six people — it won't be long.
+            next: menu
+          - text: どうせ、また天ざるでしょ？
+            en: You're having tempura zaru again anyway, right?
+            next: menu
+
+  menu:
+    type: line
+    style: document
+    text: お品書き　ざるそば　八百円　天ざる　千四百円　かけそば　七百円　山菜そば　九百円　そばは毎朝、月見町のそば粉で打っています。
+    source: authored
+    hints:
+      ja: 店の外のかべに、メニューがはってあります。四つのそばと値段が書いてあります。そばは、毎朝、店で作っています。
+      note: 「お品書き」＝メニューの古い言い方。「そば粉」＝そばの実を細かくしたもの。「そばを打つ」＝そば粉をこねて、のばして、細く切る。
+      en: "Menu: zaru soba ¥800, tempura zaru ¥1,400, kake soba ¥700, mountain-vegetable soba ¥900. Our soba is made every morning from Tsukimichō buckwheat flour."
+    teach: { words: [お品書き, そば粉, 打つ] }
+    next: wonder
+
+  wonder:
+    type: line
+    text: 山菜そばの「山菜」って、何が入っているんだろう。
+    source: authored
+    hints:
+      ja: 「山菜そば」には、どんな山菜が入っているのか、考えています。
+      note: 「何が」：「が」の前なので、「何」は「なに」と読みます。「山菜」＝山に生える、食べられる草や芽。
+      en: I wonder what's in the "mountain vegetables" of the mountain-vegetable soba.
+    teach: { words: [山菜], grammar: [g-nan-nani] }
+    next: staff_count
+
+  staff_count:
+    type: line
+    speaker: 店の人
+    text: お待たせいたしました。何名様ですか。
+    source: authored
+    hints:
+      ja: 店の人が出てきて、何人で来たか聞いています。
+      note: 「何名様」＝「何人」の、店で使うていねいな言い方。数える言葉（名）の前なので、「何」は「なん」と読みます。
+      en: Thank you for waiting. How many are you?
+    teach: { grammar: [g-nan-nani] }
+    next: count
+
+  # Both fine (not tracked).
+  count:
+    type: choice
+    text: 前の人たちが中に入って、私たちの番になった。
+    source: authored
+    hints:
+      ja: 何人か答えましょう。どちらでもいいです。
+      note: 「二名」＝「二人」のていねいな言い方。「番」＝順番。
+      en: The people in front go in, and it's our turn.
+    options:
+      - text: 二人です。
+        en: Two, please.
+        next: inside
+      - text: 二名です。
+        en: Two of us.
+        next: inside
+
+  inside:
+    type: line
+    speaker: 店の人
+    text: 二名様ですね。奥のお席へどうぞ。今、お片付けしますので、少々お待ちください。
+    source: authored
+    hints:
+      ja: 店の人は、店の奥の席に案内しています。でも、まだ前のお客さんの食器があるので、少し待ってください、と言っています。
+      note: 「奥」＝入り口から遠い、中のほう。「お片付けする」＝「片付ける」の謙譲語。「少々」＝少し。
+      en: Two, then. Please come through to the table at the back. I'll just clear it — one moment, please.
+    teach: { words: [奥, 片付け, 少々] }
+    next: seat
+
+  # The slip: sitting down at the uncleared table and moving the bowls yourself. seat_again offers the other two.
+  seat:
+    type: choice
+    text: 奥のテーブルには、前のお客さんのどんぶりと湯のみが、まだ残っている。店の人は、ほかのお客さんの注文を聞いている。
+    source: authored
+    hints:
+      ja: 奥の席には、前の人の食器がまだあります。店の人は、いそがしそうです。どうするか選びましょう。
+      note: 「どんぶり」＝深くて大きい食器。「湯のみ」＝お茶を飲む食器。「残る」＝なくならないで、そこにある。
+      en: The table at the back still has the last customers' bowls and teacups on it. The waitress is taking another table's order.
+    options:
+      - text: 入り口の横で、片付くのを待つ。
+        en: Wait by the entrance until it's cleared.
+        next: seated
+      - text: ぬれた傘を傘立てに入れて、待つ。
+        en: Put my wet umbrella in the stand and wait.
+        next: seated
+      - text: 先に座って、どんぶりを端に寄せておく。
+        en: Sit down first and push the bowls to the edge.
+        next: seat_slip
+        etiquette:
+          ja: 多くの店では、席に案内されるまで待ち、片付けはお店の人に任せます。自分で食器を動かすと、落としたり、店の人のじゃまになったりすることがあります。
+          en: In many restaurants you wait to be shown to your table and leave the clearing to the staff. Moving the dishes yourself can lead to spills or get in their way.
+
+  seat_slip:
+    type: line
+    speaker: 店の人
+    text: あっ、お客様、そのままで大丈夫ですよ。すぐお片付けしますから。おつゆがこぼれるといけませんので。
+    source: authored
+    hints:
+      ja: 店の人が急いで来て、食器はそのままにしてください、すぐ片付けます、と言いました。
+      note: 「そのままで」＝何もしないで、今のままで。「こぼれる」＝入れ物から、水などが外に出る。「〜といけませんので」＝〜になったら困るので。
+      en: Oh, please, just leave those — I'll clear them right away. We don't want the broth spilling.
+    teach: { words: [こぼれる] }
+    next: seat_again
+
+  seat_again:
+    type: choice
+    text: すみません、と立ち上がった。店の人がテーブルをふくのを待つ間……。
+    source: authored
+    hints:
+      ja: あやまって、立ちました。店の人が片付ける間、どうするか選びましょう。
+      note: 「立ち上がる」＝座っていた人が立つ。「〜間」＝〜している時ずっと。
+      en: Sorry, I say, and stand up again. While she wipes the table...
+    options:
+      - text: 入り口の横で、片付くのを待つ。
+        en: Wait by the entrance until it's cleared.
+        next: seated
+      - text: ぬれた傘を傘立てに入れて、待つ。
+        en: Put my wet umbrella in the stand and wait.
+        next: seated
+
+  seated:
+    type: line
+    text: 窓ぎわの席に座ると、ガラスの向こうに、雨にぬれた山門が見えた。店の中は、そばつゆのいい香りがする。
+    source: authored
+    hints:
+      ja: 窓の近くの席に座りました。窓から、お寺の門が見えます。店の中は、そばつゆのいいにおいがします。
+      note: 「窓ぎわ」＝窓のすぐそば。「香り」＝いいにおい。
+      en: We sit by the window; through the glass I can see the rain-soaked main gate. Inside, the shop smells wonderfully of soba broth.
+    teach: { words: [窓ぎわ, 香り] }
+    next: staff_sansai
+
+  staff_sansai:
+    type: line
+    speaker: 店の人
+    text: 山菜そば、気になりますか？ 山菜は、わらびと、ぜんまいと、たけのこです。みんな、この裏の山で採れたものなんですよ。
+    source: authored
+    hints:
+      ja: 店の人は、山菜そばに入っている山菜を教えてくれました。どれも、店の後ろの山でとれたものです。
+      note: 「気になる」＝もっと知りたいと思う。「わらび」「ぜんまい」＝春の山菜。「裏」＝後ろのほう。「採れる」＝山や畑から、とることができる。
+      en: Curious about the mountain-vegetable soba? The vegetables are bracken, royal fern and bamboo shoots. All picked on the hill right behind the shop.
+    teach: { words: [裏, 採れる] }
+    next: order_ask
+
+  order_ask:
+    type: line
+    speaker: 店の人
+    text: お客様、ご注文は何になさいますか。
+    source: tatoeba:12556411
+    hints:
+      ja: 店の人が、何を食べるか聞いています。
+      note: 「何に」：「に」の前なので、「何」は「なに」と読みます。「なさる」＝「する」の尊敬語。「〜になさいますか」＝「〜にしますか」のていねいな言い方。
+      en: What would you like to order?
+    teach: { words: [注文], grammar: [g-nan-nani] }
+    next: comp_order
+
+  comp_order:
+    type: line
+    speaker: fujii
+    text: じゃあ私、山菜そばにします！ 裏の山で採れたなんて、聞いたら食べたくなっちゃいました。
+    source: authored
+    hints:
+      ja: 藤井さんは、山菜そばを注文しました。店の後ろの山でとれたと聞いて、食べたくなりました。
+      note: 「〜にします」＝決めたことを言う言い方。「〜なんて」＝おどろいた気持ち。「〜ちゃいました」＝「〜てしまいました」。
+      en: Then I'll have the mountain-vegetable soba! Hearing it was picked on the hill out back, I just had to.
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: 俺は天ざるで。……やっぱ、これだよな。
+        hints:
+          ja: ハルトは、天ざるを注文しました。三月と同じものです。
+          note: 「〜で」＝注文の時の短い言い方（天ざるでお願いします）。「やっぱ」＝「やはり」のくだけた言い方。
+          en: Tempura zaru for me. ...Got to be this one.
+    next: order
+
+  # Typed: the player's own order. Every dish on the お品書き is orderable (ruling: every combination a menu shows), with
+  # ください／お願いします／にします／で and 私は／私も; "the same" (同じものを) is fair after the companion's order. The scene
+  # does not track which dish. A bare そばをください (which one?) is in no list.
+  order:
+    type: input
+    text: さて、私は……。
+    source: authored
+    hints:
+      ja: お品書きから、食べたいそばを選んで、注文しましょう。「ざるそばをください」「天ざるにします」のように言います。
+      note: 注文の言い方：「〜をください」「〜をお願いします」「〜にします」「〜で」。同じものなら「同じものをください」。
+      en: Now, for me...
+    accept:
+      - ざるそば
+      - 天ざる
+      - かけそば
+      - 山菜そば
+      - prefix: [ざるそば, 天ざる, かけそば, 山菜そば, 天ざるそば, ざる, かけ, 私はざるそば, 私は天ざる, 私はかけそば, 私は山菜そば, 私はざる, 私も山菜そば, 私も天ざる]
+        core: [をください, ください, をお願いします, にします, で, でお願いします, でいいです, がいいです, を一つください, を一つお願いします, を一つ, にしようかな, をお願いしたいんですが]
+      - prefix: ['', 私も, じゃあ私も]
+        core: [同じものをください, 同じものをお願いします, 同じのをください, 同じのをお願いします, 同じので, 同じものにします, 同じのにします, 同じものを一つ, 同じのでお願いします]
+    next: order_ok
+
+  order_ok:
+    type: line
+    speaker: 店の人
+    text: かしこまりました。おそば、すぐお持ちしますね。
+    source: authored
+    hints:
+      ja: 店の人は注文を聞いて、すぐに持ってくると言いました。
+      note: 「かしこまりました」＝「わかりました」の、店などで使うていねいな言い方。「お持ちする」＝「持っていく」の謙譲語。
+      en: Certainly. I'll bring your soba right away.
+    next: soba_come
+
+  soba_come:
+    type: line
+    text: 十分ほどで、そばが来た。細くて、少し灰色がかった、打ちたてのそば。まわりのお客さんにならって、ずずっとすする。
+    source: authored
+    hints:
+      ja: そばが来ました。今日作ったばかりの、細いそばです。ほかのお客さんと同じように、音を立てて食べます。
+      note: 「打ちたて」＝作ったばかり。「〜がかる」＝少し〜の色がある。「ならう」＝まねをする。「すする」＝音を立てて、口に吸いこむ。
+      en: The soba arrives in about ten minutes. Thin, faintly grey, freshly made noodles. Following the other customers, I slurp them up.
+    teach: { words: [打ちたて, すする] }
+    next: comp_eat
+
+  comp_eat:
+    type: line
+    speaker: fujii
+    text: おいしい……！ 仙台にも、おそば屋さんはたくさんあるんですけど、ここのは香りが全然違いますね。
+    source: authored
+    hints:
+      ja: 藤井さんは、そばがとてもおいしいと言っています。仙台のそばとくらべて、においがちがいます。
+      note: 「全然違う」＝とても違う。「香り」＝いいにおい。
+      en: Delicious...! There are lots of soba shops in Sendai too, but the aroma here is something else.
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: ……うまい。三月も、ここで食ったよな。なんか、あの時より、今日のほうがうまい気がする。
+        hints:
+          ja: ハルトは、そばがおいしいと言っています。三月にもここで食べましたが、今日のほうがおいしいと感じています。
+          note: 「食う」＝「食べる」の、男の人のくだけた言い方。「〜気がする」＝はっきりではないが、そう感じる。
+          en: ...So good. We ate here in March too, right? Somehow it tastes even better today.
+    next: c_eat
+
+  # Both fine (not tracked). f-m: the first option is the light romance beat (+1).
+  c_eat:
+    type: choice
+    text: 窓の外の雨は、少し弱くなってきた。
+    source: authored
+    hints:
+      ja: 返事をしましょう。どちらを選んでもいいです。
+      note: 「弱くなる」＝前より少なく、静かになる。
+      en: The rain outside is easing a little.
+    options:
+      - text: 打ちたてだからね。お母さんにも、写真送ったら？
+        en: That's freshly made soba for you. Why not send your mum a photo of it too?
+        next: sobayu
+      - text: 山菜そば、どう？ わらび、おいしそうだね。
+        en: How’s the mountain-vegetable soba? The bracken looks good.
+        next: sobayu
+    variants:
+      - when: { player: female, partner: male }
+        text: 窓の外の雨は、少し弱くなってきた。
+        hints:
+          ja: 返事をしましょう。どちらを選んでもいいです。
+          note: 「弱くなる」＝前より少なく、静かになる。
+          en: The rain outside is easing a little.
+        options:
+          - text: 今日は、紫陽花も見たからじゃない？ ……二人で。
+            en: Maybe because we saw the hydrangeas today? ...Together.
+            next: sobayu
+            effects: { relationships: { partner: 1 } }
+          - text: 天ざる、二回目だもんね。慣れたんじゃない？
+            en: It's your second tempura zaru. Maybe you're used to it now?
+            next: sobayu
+
+  sobayu:
+    type: line
+    speaker: 店の人
+    text: そば湯、お持ちしました。……お帰りは、何時の電車ですか。
+    source: authored
+    hints:
+      ja: 店の人が、そばをゆでたお湯を持ってきました。そして、帰りの電車の時間を聞いています。
+      note: 「そば湯」＝そばをゆでたお湯。残ったつゆに入れて飲む。「何時」：数える言葉（時）の前なので「なん」。「お帰り」＝「帰り」のていねいな言い方。
+      en: Here's your soba-yu. ...Which train are you taking home?
+    teach: { words: [そば湯, 帰り], grammar: [g-nan-nani] }
+    next: c_train
+
+  # Both fine (not tracked).
+  c_train:
+    type: choice
+    text: 帰りの電車は、各駅停車が三十分おきに出ている。
+    source: authored
+    hints:
+      ja: 店の人に、帰りの電車のことを答えましょう。どちらでもいいです。
+      note: 「三十分おき」＝三十分に一回。
+      en: Local trains back run every thirty minutes.
+    options:
+      - text: 四時十分の各駅停車で帰ろうと思っています。
+        en: We're thinking of taking the 4:10 local home.
+        next: staff_train
+      - text: まだ決めていないんです。町並みを見てから、と思って。
+        en: We haven't decided yet. We thought we'd look round the old streets first.
+        next: staff_train
+    variants:
+      - when: { player: female, partner: male }
+        text: ハルトは、帰りの電車も、ちゃんと調べてある。
+        hints:
+          ja: 店の人に、帰りの電車のことを答えましょう。どちらでもいいです。
+          note: 「調べてある」＝前に調べて、もうわかっている。
+          en: Haruto has looked up the trains home, of course.
+        options:
+          - text: 四時十分の各駅停車で帰ろうと思っています。
+            en: We're thinking of taking the 4:10 local home.
+            next: staff_train
+          - text: まだ決めていないんです。町並みを見てから、と思って。
+            en: We haven't decided yet. We thought we'd look round the old streets first.
+            next: staff_train
+
+  staff_train:
+    type: line
+    speaker: 店の人
+    text: 四時台までは、まだ座れると思いますよ。でも、夕方になると、まつりの帰りのお客さんで、電車がいっぱいになりますから。
+    source: authored
+    hints:
+      ja: 四時ごろの電車なら、座れるでしょう。でも、夕方は、お祭りから帰る人で、電車が混みます。
+      note: 「四時台」＝四時から四時五十九分まで。「四時台までは」：「まで」に「は」がついて、それより後とくらべています（夕方は混む）。
+      en: Up to the four o'clock trains, you should still get a seat. But come evening, the trains fill up with people heading home from the festival.
+    teach: { grammar: [g-joshi-wa] }
+    next: out
+
+  out:
+    type: line
+    text: 会計をすませて、のれんをくぐる。雨は小雨にもどっていた。帰りの電車までは、まだたっぷり時間がある。古い町並みを、ゆっくり歩いて帰ろう。
+    source: authored
+    hints:
+      ja: お金をはらって、店を出ました。雨は弱くなりました。帰りの電車まで、時間がたくさんあります。古い町を歩きます。
+      note: 「会計」＝お金をはらうこと。「すませる」＝終わらせる。「たっぷり」＝たくさん。「帰りの電車までは」：電車の時間までのことを話しています。
+      en: We pay and step out under the noren. The rain has gone back to a drizzle. There's plenty of time before the train home. Let's stroll back through the old streets.
+    teach: { words: [会計, たっぷり], grammar: [g-joshi-wa] }
+    next: close
+
+  close:
+    type: line
+    speaker: fujii
+    text: ごちそうさまでした。……今日、一緒に来られて、本当によかったです。母にも、いっぱい話せます。
+    source: authored
+    hints:
+      ja: 藤井さんは、今日いっしょに来られてよかったと言っています。お母さんに話すことが、たくさんあります。
+      note: 「来られる」＝「来る」の可能形（来ることができる）。「よかった」＝うれしい、いい結果だった。
+      en: That was lovely. ...I'm really glad I could come with you today. I'll have so much to tell my mum.
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: ごちそうさま。……よし、町並み、歩くか。傘、こっちな。
+        hints:
+          ja: ハルトは、古い町を歩こうと言っています。そして、自分の傘に入るように言っています。
+          note: 「〜か」＝「〜しようか」のくだけた言い方。「こっちな」＝「こっちの傘に入って」の短い言い方。
+          en: That hit the spot. ...Right, shall we walk the old streets? Umbrella — over here.
+    next: done
+
+  done:
+    type: end

@@ -1,0 +1,345 @@
+# Day 228, 昼 after lunch at the office (Thursday 15 July 2027; all profiles; story ruling 5; C). Hot and humid (ruling
+#   1). 藤井さん's first call alone to the client (controller ruling): 高橋さん asked her to phone 井上さん at 大川商事's
+#   reception to confirm that the waiting-list mail with the deadline at the very top in big letters (canon 215:
+#   「午後二時十一分」) went live on Tue 13 July (tested Tue 6 July, canon 219; 高橋さん released it on the 13th) and to ask how customers
+#   find it. She asks the player to sit beside her; she has a memo. 鈴木さん: どんなに緊張したって (target). The player
+#   hears only 藤井さん's side. Since Tuesday not one customer has phoned about the deadline; a regular in her seventies
+#   said at the counter she could read it without her glasses. Then 井上さん asks whether the deadline could be red;
+#   藤井さん freezes. Taking the phone from her is the slip; a note pointing at her memo's 「確認して、折り返し」 helps,
+#   and she says it herself. 鈴木さん afterwards: 声がちょっと震えたって (target). 高橋さん: a colour change is easy, but
+#   the reception screen's notice is red already, so ask 松田さん first; 藤井さん will make the call back herself
+#   (later today; not shown). It went fine. fujii +1 on the helping choices.
+# Canon before today: 215 (the deadline mail fix), 218/219 (高橋さん's fix and its tests), 212–224 (藤井さん: polite to
+#   the player; the player plain to her), 219 (her 名刺 and nerves at 大川商事), 179/215 (the red notice on reception's
+#   screen), 227 (the 打ち合わせ; nothing promised).
+# Flow: open → fujii_ask → n_why → memo (document) → c_before (both fine) → suzuki_tatte (g-tatte) → call_start →
+#   call_main → call_good → call_stuck → c_help (choice; etiquette: taking the phone → slip_help → c_help_again) →
+#   fujii_callback → n_hangup → fujii_after → suzuki_after (g-tatte) → fujii_report → c_red (both fine) →
+#   takahashi_red → fujii_yes → close → done.
+# Grammar (bring-back target, every profile, no variants): g-tatte: suzuki_tatte (どんなに緊張したって、メモがあれば
+#   大丈夫ですよ), suzuki_after (声がちょっと震えたって、ちゃんと伝わってましたよ). New vs day138 (いくら説明を書いたって,
+#   今さら後悔したって): nerves before a first client call.
+# Speech: 藤井さん polite to the player, business keigo on the phone (お世話になっております, 折り返しお電話いたします, her
+#   colleague 高橋 without さん); 鈴木さん polite (僕); 高橋さん polite Kansai; the player plain to 藤井さん with no first
+#   person or gendered endings (no variants).
+# Etiquette point (hedged): taking over someone's call in the middle can make the other side feel the first person
+#   couldn't handle it and can knock that person's confidence; people often help with a note and let them finish.
+# validate warnings kept: お忙しい (polite prefix split), merged counts 四番, 一行目; furigana checked in the export.
+# Reads: none. Flags set: none. Relationship fujii +1 (c_help and c_help_again, the helping options).
+id: day228-fujii-call
+title: 昼・藤井さんの初めての電話
+review: ai-checked
+start: open
+readings:
+  木曜日: もくようび
+  火曜日: かようび
+  月曜日: げつようび
+  十三日: じゅうさんにち
+  一件: いっけん
+  七十代: ななじゅうだい
+  四番: よんばん
+  一行目: いちぎょうめ
+  藤井: ふじい
+  鈴木: すずき
+  高橋: たかはし
+  井上: いのうえ
+  松田: まつだ
+  青葉: あおば
+  大川商事: おおかわしょうじ
+  受話器: じゅわき
+  折り返し: { reading: おりかえし, base: 折り返し }   # the noun 折り返し (call back), not the verb 折り返す
+  付箋: ふせん
+  上: うえ   # いちばん上に (kuromoji reads じょう after いちばん); 机の上 is うえ too
+  眼鏡: めがね
+senses:
+  様子: { id: 1545820, sense: 1 }      # お客様の様子: "state (of affairs), situation"
+  本番: { id: 1523150, sense: 5 }      # 本番に出した: "production environment"
+  むっと: { id: 2597990, sense: 2 }    # むっとするような暑さ: "stifling, muggy"
+  折り返し: { id: 1385890, sense: 1 }  # 折り返しお電話いたします: "(call) back without delay"
+nodes:
+  open:
+    type: line
+    text: 木曜日の昼休みのあと。窓の外は、むっとするような暑さだ。藤井さんが、机の電話の前で、メモを両手で持ったまま、じっと動かない。
+    source: authored
+    hints:
+      ja: 昼休みが終わりました。外はとても暑いです。藤井さんは、電話の前で、メモを持って、止まっています。
+      note: 「むっとする」＝暑くて、空気が重い感じ。「じっと」＝動かないで。
+      en: Thursday, after the lunch break. Outside, the heat is stifling. Fujii-san sits motionless in front of her desk phone, holding a memo in both hands.
+    teach: { words: [むっと, じっと] }
+    next: fujii_ask
+
+  fujii_ask:
+    type: line
+    speaker: fujii
+    text: "{player}さん……。今から、井上さんにお電話するんです。お客様に一人でかけるのは、初めてで……。隣で、聞いていてもらえますか。"
+    source: authored
+    hints:
+      ja: 藤井さんは、一人で、初めてお客様に電話をします。隣にいてほしいそうです。
+      note: 「隣」＝すぐ横。「〜てもらえますか」＝〜してくれませんか（ていねいなお願い）。
+      en: ...I'm about to phone Inoue-san. It's my first time calling a client on my own... Could you sit next to me and listen?
+    teach: { words: [隣] }
+    next: n_why
+
+  n_why:
+    type: line
+    text: 高橋さんに頼まれた電話だ。キャンセル待ちのメールの締め切りを、いちばん上に大きく出す修正は、先週の火曜日にテストをして、今週の火曜日、十三日に、高橋さんが本番に出した。そのあとのお客様の様子を、井上さんに聞く。
+    source: authored
+    hints:
+      ja: メールの締め切りを大きくした修正が、火曜日から使われています。お客様がどうか、井上さんに聞く電話です。
+      note: 「修正」＝直すこと。「本番」＝テストではなく、お客様が本当に使うところ。「様子」＝どんな感じか。
+      en: It's a call Takahashi-san asked her to make. The fix that puts the waiting-list mail's deadline at the very top in big letters went live on Tuesday the 13th; Takahashi-san tested it last Tuesday and released it this Tuesday. She's to ask Inoue-san how the customers have found it since.
+    teach: { words: [修正, 本番, 様子] }
+    next: memo
+
+  memo:
+    type: line
+    style: document
+    text: |-
+      【井上さんへの電話】
+      一　あいさつ（青葉システムの藤井です）
+      二　火曜日から、メールの締め切りを、いちばん上に大きく出しています
+      三　お客様から、問い合わせはありましたか
+      四　わからないことは　→　「確認して、折り返しお電話いたします」
+    source: authored
+    hints:
+      ja: 藤井さんのメモです。電話で言うことが、順番に書いてあります。
+      note: 「問い合わせ」＝わからないことを聞くこと。「折り返し」＝あとで、こちらから電話をかけ直すこと。
+      en: "[Call to Inoue-san] 1. Greeting (Fujii from Aoba Systems) / 2. Since Tuesday the mail's deadline is shown big at the very top / 3. Have customers asked about anything? / 4. Anything I don't know → \"I'll check and call you back.\""
+    teach: { words: [問い合わせ, 折り返し] }
+    next: c_before
+
+  # Both fine (not tracked).
+  c_before:
+    type: choice
+    text: 藤井さんの字は、小さくて、きちんとしている。四番には、二重の線が引いてある。
+    source: authored
+    hints:
+      ja: 電話の前の藤井さんに、声をかけましょう。どちらを選んでもいいです。
+      note: 「きちんと」＝ていねいで、整っている。「二重」＝二つ重ねること。
+      en: Her handwriting is small and neat. Item four is underlined twice.
+    teach: { words: [きちんと] }
+    options:
+      - { text: いいメモだね。このとおりに話せば、大丈夫。, en: "That's a good memo. If you talk just like this, you'll be fine.", next: suzuki_tatte }
+      - { text: ゆっくりでいいよ。ずっと隣にいるから。, en: "Take it slowly. I'll be right here beside you.", next: suzuki_tatte }
+
+  suzuki_tatte:
+    type: line
+    speaker: suzuki
+    text: どんなに緊張したって、メモがあれば大丈夫ですよ。僕も最初の電話は、メモを読んでいるだけでした。
+    source: authored
+    hints:
+      ja: 鈴木さん：とても緊張しても、メモがあれば、大丈夫です。
+      note: 「どんなに〜たって」＝どんなに〜しても（話し言葉）。「緊張する」＝心配で、体や心がかたくなる。
+      en: However nervous you get, you'll be fine with a memo. On my first call, all I did was read out my memo too.
+    teach: { words: [緊張], grammar: [g-tatte] }
+    next: call_start
+
+  call_start:
+    type: line
+    speaker: fujii
+    text: ……お世話になっております。青葉システムの藤井と申します。受付の井上様は、いらっしゃいますでしょうか。
+    source: authored
+    hints:
+      ja: 藤井さんが、電話をかけました。井上さんがいるか、聞いています。
+      note: 「お世話になっております」＝仕事の電話の、最初のあいさつ。「〜と申します」＝〜と言います（謙譲語）。
+      en: ...Thank you for your continued support. This is Fujii from Aoba Systems. Would Inoue-sama at reception be available?
+    teach: { words: [申す] }
+    next: call_main
+
+  call_main:
+    type: line
+    speaker: fujii
+    text: あ、井上さん。お忙しいところ、すみません。火曜日から、キャンセル待ちのメールの締め切りを、いちばん上に大きく出すようにしたんですが……お客様から、何か、お問い合わせはありましたか。
+    source: authored
+    hints:
+      ja: 藤井さんは、メモの二番と三番を言いました。お客様から、何か聞かれたか、たずねています。
+      note: 「お忙しいところ」＝忙しい時に、すみません、という気持ち。「締め切り」＝それまでに、しなければならない時間。
+      en: Oh, Inoue-san. Sorry to bother you when you're busy. Since Tuesday we've been showing the deadline in the waiting-list mail big at the very top... Have customers asked you anything about it?
+    teach: { words: [締め切り] }
+    next: call_good
+
+  call_good:
+    type: line
+    speaker: fujii
+    text: ……そうですか！ 一件もなかったんですね。……はい、はい。カウンターで、眼鏡がなくても読めたと……。ありがとうございます。高橋にも、伝えておきます。
+    source: authored
+    hints:
+      ja: 締め切りのことで、電話をしてきたお客様は、いませんでした。眼鏡なしで読めたと言ったお客様もいました。
+      note: 「一件も〜ない」＝ひとつも〜ない。「眼鏡」＝目がよく見えるように、かけるもの。「高橋」＝自分の会社の人なので、「さん」をつけない。
+      en: ...Really! Not a single one. ...Yes, yes. At the counter, someone said she could read it without her glasses... Thank you. I'll pass that on to Takahashi.
+    teach: { words: [伝える] }   # 眼鏡 not taught: its card reading shows the entry's katakana メガネ
+    next: call_stuck
+
+  call_stuck:
+    type: line
+    text: 藤井さんの声が、少し明るくなった。ところが、ペンが止まった。「……え、色、ですか。締め切りを、赤い字に……」藤井さんが、こっちを見た。
+    source: authored
+    hints:
+      ja: 井上さんが、締め切りを赤い字にできるか、聞きました。藤井さんは、わかりません。
+      note: 「ところが」＝でも（思ったことと、ちがうことが起きた時）。「止まる」＝動かなくなる。
+      en: "Fujii-san's voice brightens a little. But then her pen stops. \"...Oh, the colour? Making the deadline red...\" She looks at me."
+    teach: { words: [ところが, 止まる] }
+    next: c_help
+
+  # Options 1 and 2 fine (fujii +1); option 3 is the slip (taking the phone) → slip_help → c_help_again.
+  c_help:
+    type: choice
+    text: 藤井さんの目が、助けて、と言っている。
+    source: authored
+    hints:
+      ja: 藤井さんは、困っています。どう助けますか。
+      note: 「助ける」＝困っている人のために、何かをする。
+      en: Fujii-san's eyes are saying "help".
+    options:
+      - text: メモの四番を、指でとんとんとたたく。
+        en: Tap item four on her memo with my finger.
+        effects: { relationships: { fujii: 1 } }
+        next: fujii_callback
+      - text: 付箋に「確認して、折り返し」と書いて、藤井さんの前に置く。
+        en: Write "check and call back" on a sticky note and put it in front of her.
+        effects: { relationships: { fujii: 1 } }
+        next: fujii_callback
+      - text: 「ちょっと代わって」と、受話器に手をのばす。
+        en: "Say \"Let me take over\" and reach for the receiver."
+        next: slip_help
+        etiquette:
+          ja: 話している途中で電話を代わると、相手に「この人では、わからないのかな」と思われたり、話していた人が自信をなくしたりすることがあります。ふつうは、メモなどで助けて、最後まで本人に話してもらいます。
+          en: Taking over someone's call in the middle can make the other side feel the first person couldn't handle it, and can knock that person's confidence. People often help with a note and let them finish the call themselves.
+
+  slip_help:
+    type: line
+    text: 藤井さんは、受話器をぎゅっと握ったまま、小さく首を横に振った。……自分で、言いたいんだ。
+    source: authored
+    hints:
+      ja: 藤井さんは、電話を代わりたくありません。自分で話したいです。
+      note: 「握る」＝手でしっかり持つ。「首を横に振る」＝「いいえ」の気持ちを表す。
+      en: Fujii-san grips the receiver tight and gives a small shake of her head. ...She wants to say it herself.
+    teach: { words: [握る] }
+    next: c_help_again
+
+  c_help_again:
+    type: choice
+    text: 手を引っこめた。藤井さんのメモには、ちゃんと答えが書いてある。
+    source: authored
+    hints:
+      ja: 電話は代わらないで、メモで助けましょう。
+      note: 「引っこめる」＝出したものを、もとにもどす。
+      en: I pull my hand back. The answer is right there on her memo.
+    options:
+      - text: メモの四番を、指でとんとんとたたく。
+        en: Tap item four on her memo with my finger.
+        effects: { relationships: { fujii: 1 } }
+        next: fujii_callback
+      - text: 付箋に「確認して、折り返し」と書いて、藤井さんの前に置く。
+        en: Write "check and call back" on a sticky note and put it in front of her.
+        effects: { relationships: { fujii: 1 } }
+        next: fujii_callback
+
+  fujii_callback:
+    type: line
+    speaker: fujii
+    text: ……色のことは、確認して、折り返しお電話いたします。はい。本日中に。……はい、失礼いたします。
+    source: authored
+    hints:
+      ja: 藤井さんは、色のことを調べて、今日のうちに電話をかけ直すと言いました。
+      note: 「確認する」＝まちがいがないか、調べる。「本日中に」＝今日のうちに（あらたまった言い方）。
+      en: ...About the colour, I'll check and call you back. Yes. Later today. ...Yes, goodbye.
+    teach: { words: [確認, 本日] }
+    next: n_hangup
+
+  n_hangup:
+    type: line
+    text: 受話器を置くと、藤井さんは、長い息をはいて、机の上に、そっとおでこをつけた。
+    source: authored
+    hints:
+      ja: 電話が終わりました。藤井さんは、ほっとしています。
+      note: 「受話器」＝電話の、耳に当てるところ。「息をはく」＝口から空気を出す。「おでこ」＝顔の、目の上のところ。
+      en: When she puts down the receiver, Fujii-san lets out a long breath and quietly rests her forehead on the desk.
+    teach: { words: [受話器, 息, おでこ] }
+    next: fujii_after
+
+  fujii_after:
+    type: line
+    speaker: fujii
+    text: 終わりました……。私の声、震えてましたよね。
+    source: authored
+    hints:
+      ja: 藤井さんは、声が震えていたか、心配しています。
+      note: 「震える」＝こわい時や寒い時に、体や声が小さく動く。「〜てました」＝〜ていました（話し言葉）。
+      en: It's over... My voice was shaking, wasn't it?
+    teach: { words: [震える] }
+    next: suzuki_after
+
+  suzuki_after:
+    type: line
+    speaker: suzuki
+    text: 声がちょっと震えたって、ちゃんと伝わってましたよ。最後の「折り返し」も、完璧でした。
+    source: authored
+    hints:
+      ja: 鈴木さん：少し声が震えても、井上さんにはわかっていました。最後も、よくできました。
+      note: 「〜たって」＝〜ても（話し言葉）。「完璧」＝まちがいが、一つもない。
+      en: Even if your voice shook a bit, it came across fine. And the "call you back" at the end was perfect.
+    teach: { words: [完璧], grammar: [g-tatte] }
+    next: fujii_report
+
+  fujii_report:
+    type: line
+    speaker: fujii
+    text: 火曜日から、締め切りのお電話は、一件もないそうです。七十代の常連のお客様が、「眼鏡がなくても読めた」って。……それで、締め切りを赤い字にできないか、って。
+    source: authored
+    hints:
+      ja: 締め切りのことで、電話をしてきたお客様はいません。お客様は、喜んでいます。井上さんは、赤い字にしたいそうです。
+      note: 「常連」＝よく来るお客様。「〜って」＝〜と言っていました（話し言葉）。
+      en: Since Tuesday, not one phone call about the deadline. A regular in her seventies said, "I could read it without my glasses." ...And she asked if the deadline could be in red.
+    teach: { words: [常連] }
+    next: c_red
+
+  # Both fine (not tracked).
+  c_red:
+    type: choice
+    text: 赤い字。見やすそうだけど、こっちで決めていいことだろうか。
+    source: authored
+    hints:
+      ja: 色のことを、どうするか、話しましょう。どちらを選んでもいいです。
+      note: 「見やすい」＝見るのが簡単。
+      en: Red text. It'd probably be easy to see, but is that ours to decide?
+    options:
+      - { text: 高橋さんに聞いてみよう。メールを作ったのは、高橋さんだから。, en: "Let's ask Takahashi-san. He's the one who made the mail.", next: takahashi_red }
+      - { text: 色を変えるなら、松田さんにも相談したほうがいいね。, en: "If we change the colour, we'd better check with Matsuda-san too.", next: takahashi_red }
+
+  takahashi_red:
+    type: line
+    speaker: takahashi
+    text: 聞こえてましたよ。色を変えるんは、すぐできますけど……受付の画面のお知らせも赤やから、まぎらわしいかもしれませんね。松田さんにも聞いてからにしましょ。藤井さん、折り返しも、自分でかけてみます？
+    source: authored
+    hints:
+      ja: 高橋さん：色はすぐ変えられます。でも、受付の画面の赤いお知らせと、まちがえるかもしれません。松田さんに聞いてから決めます。
+      note: 「まぎらわしい」＝似ていて、まちがえやすい。「〜やから」＝〜だから（関西の言い方）。「〜てからにしましょ」＝〜してから決めましょう。
+      en: I heard. Changing the colour is quick... but the notice on reception's screen is red too, so it might be confusing. Let's ask Matsuda-san first. Fujii-san, want to make the call back yourself as well?
+    teach: { words: [まぎらわしい] }
+    next: fujii_yes
+
+  fujii_yes:
+    type: line
+    speaker: fujii
+    text: ……はい。やってみます。もう一回、メモを書きます。
+    source: authored
+    hints:
+      ja: 藤井さんは、折り返しの電話も、自分でかけます。
+      note: 「やってみる」＝ためしに、する。
+      en: ...Yes. I'll give it a try. I'll write another memo.
+    next: close
+
+  close:
+    type: line
+    text: 藤井さんは、新しいメモの一行目に、「青葉システムの藤井です」と、さっきより少し大きな字で書いた。
+    source: authored
+    hints:
+      ja: 藤井さんは、新しいメモを書き始めました。字が、少し大きくなりました。
+      note: 「一行目」＝いちばん上の行。「さっき」＝少し前。
+      en: "On the first line of a new memo, Fujii-san writes \"This is Fujii from Aoba Systems\", in slightly bigger letters than before."
+    teach: { words: [さっき] }
+    next: done
+
+  done:
+    type: end

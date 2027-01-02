@@ -1,0 +1,305 @@
+# Day 56, 夜 at home (Sunday 24 January 2027): back from 雪野温泉. A town slot (`location: home`, `spawn: station`: she
+#   walks from the station). Presentation phone: the family group LINE (母 `mama`, 父 `chichi`) with her trip photos, as in
+#   day43-cousin-photos. All profiles; f-m variants keep the romance light (母 teases about who she went with; she dodges).
+# Canon before today: day56-ski (first time skiing, red ski wear, fell once at the start, then down without falling),
+#   day56-souvenirs (雪野は温泉とおそばで有名; 温泉まんじゅう for the office, そば茶 for 佐藤さん; the train home changed at
+#   北川駅). The family chat: 父 writes stiff です／ます and has learned stickers (day 16, 28, 43); おばあちゃん is not in the
+#   group (day 43) but has video-called since day 48 (she practises with the phone every day). Nothing in canon says the
+#   family has been told about ハルト.
+# New canon: home at 八時半. She took about eighty photos and sent a few to the group (the slip: all of them); 母 had not
+#   known where she went. f-m: 母 noticed two sets of skis in a photo and asked who she went with (笑); she said she'd tell
+#   her properly another time (or 友だち！; not tracked): the family still has not been told about ハルト. Other profiles:
+#   母 says a trip alone sounds nice and she wants to go to a hot spring too. 母 will show the photos to おばあちゃん. 父
+#   sent a sticker of a skiing bear (new). f-m: ハルト's usual dog sticker and おやすみ came last.
+# Flow: home (narration: the train, 乗り換え, home 八時半) → pick (choice; etiquette: sending all eighty photos) →
+#   pick_again → sent → mama_wow → where_q (typed: 雪野温泉に行ってきた) → mama_famous → yuumei_q (typed review of today's
+#   target: 温泉とおそばで有名; a plain 温泉とおそば／温泉とおそばが有名 branches to famous_plain, where 母 says it with で有名)
+#   → dad_ski → ski_reply (choice, both fine) → dad_reply → mama_tease (f-m: who with?; alone: a trip alone) → tease_reply
+#   (choice, both fine; f-m options differ) → obaachan → close → done.
+# Grammar: review g-de-yuumei (mama_famous, famous_plain, the typed yuumei_q) and g-fukugou-doushi (home 乗り換えて; the
+#   ski_reply option 滑り続けられた, untaught). where_q's 行ってきた is unlinked (g-te-kimasu was taught on day 35).
+# Etiquette point: flooding a group chat with dozens of photos at once (notifications, hard to look through); many people
+#   pick a few and share the rest in an album (hedged). The slip's en does not say it is wrong.
+# Speech: 母 casual; 父 stiff polite; the player casual to family.
+# Reads: none. Flags set: none.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ／だよ.
+# validate warnings kept: LINE (reading pinned らいん); 八時半／八十枚 (readings pinned); ハルト (a name, f-m close);
+#   "N", "1", "2" from yuumei_q's grammar note hint; 思い出せる in a hint (JMdict lists 思い出す).
+id: day56-home
+title: 夜・旅行の写真
+review: ai-checked
+presentation: phone
+start: home
+readings:
+  LINE: らいん          # as in day28-mama-line
+  雪野: ゆきの
+  雪野温泉: ゆきのおんせん
+  北川駅: きたがわえき
+  八時半: はちじはん
+  八十枚: はちじゅうまい
+  笑: わら              # （笑） in chat is read わら
+  何で: なんで
+  二組: ふたくみ
+  一人旅: ひとりたび
+  既読: きどく          # as in day42-short-replies
+  ビデオ通話: びでおつうわ   # as in day48-grandma-video
+  一面: いちめん
+  行っ: { reading: いっ, base: 行く }   # 行ってたの／行ったの: read おこなっ otherwise
+  何て: なんて
+  一回: いっかい
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  スタンプ: { id: 1070030, sense: 2 }  # LINE sticker, as in day43-cousin-photos
+  既読: 2056830                      # as in day42-short-replies
+  一面: { id: 1166870, sense: 2 }    # 一面の雪景色: "the whole surface"
+nodes:
+  home:
+    type: line
+    text: 北川駅で乗り換えて、町に帰ってきたのは八時半。部屋に入って荷物を置くと、急に疲れが出た。スマホには、旅行で撮った写真が八十枚もある。
+    source: authored
+    hints:
+      ja: 電車を乗り換えて、夜八時半に家に着きました。とても疲れています。旅行の写真がたくさんあります。
+      note: 「乗り換える」＝電車をおりて、別の電車に乗る。「疲れが出る」＝休んだ時に、疲れを感じる。「〜も」＝数が多いと感じる気持ち。
+      en: I changed trains at Kitagawa and got back to town at half past eight. When I put my bag down in my room, the tiredness hit me all at once. I've got eighty photos from the trip on my phone.
+    teach: { words: [乗り換える, 疲れ, 撮る], grammar: [g-fukugou-doushi] }
+    next: pick
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  pick:
+    type: choice
+    text: 家族のグループLINEに、写真を送ろう。
+    source: authored
+    hints:
+      ja: 家族に、旅行の写真を送ります。何枚送るか選びましょう。
+      note: 「選ぶ」＝たくさんの中から、いいものを決める。「〜枚」＝写真や紙を数える言葉。
+      en: I'll send some photos to the family group chat.
+    options:
+      - text: いい写真を、四枚選んで送る。
+        en: Pick the four best photos and send them.
+        next: sent
+      - text: 雪景色とスキーの写真を、三枚だけ送る。
+        en: Send just three, of the snowy view and the skiing.
+        next: sent
+      - text: 撮った写真を、八十枚全部送る。
+        en: Send all eighty photos I took.
+        next: pick_again
+        etiquette:
+          ja: グループLINEに何十枚も写真を一度に送ると、みんなのスマホの通知がたくさん鳴って、見るのも大変です。いい写真を何枚か選んで送り、ほかはアルバムにまとめる人が多いです（家族なら気にしない人もいます）。
+          en: Sending dozens of photos to a group chat at once sets everyone's phone buzzing and makes them hard to look through. Many people pick a few good ones and put the rest in an album (some families don't mind).
+
+  # After the slip: only the two remaining options (nothing has been sent).
+  pick_again:
+    type: choice
+    text: ……やっぱり、八十枚は多すぎるか。お父さんのスマホが、ずっと鳴りっぱなしになる。
+    source: authored
+    hints:
+      ja: 写真が多すぎると、家族のスマホがたくさん鳴ってしまいます。少し選んで送りましょう。
+      note: 「多すぎる」＝多さがちょうどいい量をこえる。「鳴りっぱなし」＝ずっと鳴っている。
+      en: "...No, eighty is too many. Dad's phone would never stop buzzing."
+    options:
+      - text: いい写真を、四枚選んで送る。
+        en: Pick the four best photos and send them.
+        next: sent
+      - text: 雪景色とスキーの写真を、三枚だけ送る。
+        en: Send just three, of the snowy view and the skiing.
+        next: sent
+
+  sent:
+    type: line
+    text: 雪に埋まった旅館、一面の雪景色、赤いウェアでスキーをしている写真。送ると、すぐに既読がついた。
+    source: authored
+    hints:
+      ja: 雪がたくさんある旅館や、白い景色、スキーをしている写真を送りました。家族がすぐに見ました。
+      note: 「埋まる」＝上からかぶさって、見えなくなる。「一面」＝見えるところ全部。「雪景色」＝雪の景色。「既読」＝LINEで、相手がメッセージを読んだしるし。
+      en: The ryokan buried in snow, a view white all over, me skiing in the red jacket. As soon as I send them, they're marked as read.
+    teach: { words: [旅館, 埋まる, 一面, 雪景色, 既読] }
+    next: mama_wow
+
+  mama_wow:
+    type: line
+    speaker: mama
+    text: わあ、雪がすごい！ スキーしてるの？ どこに行ってたの？
+    source: authored
+    hints:
+      ja: 母が写真を見て、雪が多いのにおどろいています。どこへ行っていたか聞いています。
+      note: 「〜てたの？」＝〜ていたの？（話し言葉）。
+      en: Wow, look at the snow! Are you skiing? Where have you been?
+    next: where_q
+
+  # Where she went, casual to family: 雪野温泉 (に行ってきた／に行ってた／だよ), 雪野っていう温泉, or the ski slope. Polite
+  # forms are fine too. A bare 温泉 (true but vague) is in the list; スキー says nothing about where and is in no list.
+  where_q:
+    type: input
+    text: 母に、行ったところを教えよう。
+    source: authored
+    hints:
+      ja: 行った温泉の名前を書きましょう。「雪野温泉に行ってきたよ」
+      note: 「行ってきた」＝行って、帰ってきた（〜てくる）。家族なので、くだけた形で大丈夫です。
+      en: Tell Mum where I went.
+    accept:
+      - prefix: ['', 週末、, 土日で, 昨日から, 一泊で]
+        core: [雪野温泉に行ってきた, 雪野温泉に行ってた, 雪野温泉, 雪野温泉だよ, 雪野温泉に行ってきました, 雪野温泉に行っていました, 雪野っていう温泉に行ってきた, 雪野っていう温泉, 雪野に行ってきた, 雪野, 雪野温泉に旅行してきた, 雪野温泉に一泊してきた, 温泉に行ってきた, 雪野スキー場, 雪野温泉に行ってスキーしてきた, 雪野温泉でスキーしてきた, 雪野温泉に行ってたの, 雪野温泉に行ってきたんだ, 雪野温泉に行ってきたの, 雪野温泉です, 雪野温泉に行ってたんだ]
+    next: mama_famous
+
+  mama_famous:
+    type: line
+    speaker: mama
+    text: 雪野温泉！ 名前は聞いたことある。たしか、何かで有名なところだよね？ 何で有名なんだっけ？
+    source: authored
+    hints:
+      ja: 母は雪野温泉という名前を知っていますが、何で知られているか、思い出せません。
+      note: 「聞いたことがある」＝前に聞いた経験がある。「何で有名」＝何によって、多くの人に知られているか。「〜っけ」＝思い出そうとして聞く言い方。
+      en: Yukino Onsen! I've heard the name. It's famous for something, isn't it? What's it famous for again?
+    teach: { grammar: [g-de-yuumei] }
+    next: yuumei_q
+
+  # Today's で有名 target as review: (雪野は) 温泉とおそばで有名 (+ だよ／です／なんだって／らしい), or one of them. A correct
+  # answer without で有名 (温泉とおそば, 温泉とおそばが有名, おそばがおいしい) branches to famous_plain, where 母 says it with
+  # で有名, then rejoins. A bare 温泉 is too vague for "what's it famous for" in a town called 雪野温泉, so it branches too.
+  yuumei_q:
+    type: input
+    text: お店の人が言っていたことを、教えてあげよう。
+    source: authored
+    hints:
+      ja: 土産物屋の人の言葉を思い出しましょう。「温泉とおそばで有名だよ」
+      note: 「N1はN2で有名だ」＝N1はN2で多くの人に知られている。家族には「〜で有名だよ」「〜で有名なんだって」。
+      en: I'll tell her what the shop staff said.
+    accept:
+      - prefix: ['', 雪野は, 雪野温泉は]
+        core: [温泉とおそばで有名, 温泉とおそばで有名なんだって, 温泉とおそばで有名らしい, 温泉とおそばで有名です, 温泉とそばで有名, 温泉とそばで有名なんだって, おそばと温泉で有名, そばと温泉で有名, 温泉で有名, おそばで有名, そばで有名, 温泉まんじゅうで有名, 温泉とおそばと温泉まんじゅうで有名, 温泉とおそばで有名なんだ, 温泉とおそばで有名なところ, 温泉とおそばで有名な町]
+    next: dad_ski
+    branches:
+      - accept:
+          - prefix: ['', 雪野は, 雪野温泉は]
+            core: [温泉とおそば, 温泉とそば, 温泉とおそばが有名, 温泉とそばが有名, おそばが有名, そばが有名, 温泉が有名, おそばがおいしい, そばがおいしい, 温泉, おそば, 温泉まんじゅう, 温泉まんじゅうが有名, 温泉とおそばが有名なんだって]
+        next: famous_plain
+
+  famous_plain:
+    type: line
+    speaker: mama
+    text: そうそう、温泉とおそばで有名なのよね。テレビで見たことある。
+    source: authored
+    hints:
+      ja: 母は思い出しました。雪野温泉は温泉とそばで、多くの人に知られています。
+      note: 「そうそう」＝思い出した時の言い方。「〜で有名なのよね」＝〜で有名だよね（母の話し言葉）。
+      en: That's it, it's famous for its hot springs and soba. I saw it on TV.
+    teach: { grammar: [g-de-yuumei] }
+    next: dad_ski
+
+  dad_ski:
+    type: line
+    speaker: chichi
+    text: スキーをしたのですか。初めてでしょう。転びませんでしたか。
+    source: authored
+    hints:
+      ja: 父は、スキーは初めてだったと思うので、転ばなかったか心配しています。
+      note: 「〜でしょう」＝たぶん〜だと思う（確かめる言い方）。「転ぶ」＝立っていられなくて、たおれる。
+      en: You went skiing? It was your first time, wasn't it? Didn't you fall?
+    teach: { words: [転ぶ] }
+    next: ski_reply
+
+  ski_reply:
+    type: choice
+    text: お父さんに、何て返そう？
+    source: authored
+    hints:
+      ja: スキーがどうだったか、父に返事をしましょう。
+      note: 「滑り続ける」＝止まらないで、ずっと滑る。「〜てもらう」＝ほかの人にしてもらう。
+      en: How should I answer Dad?
+    options:
+      - text: 最初に一回転んだけど、あとは一度も転ばないで滑り続けられたよ！
+        en: I fell once at the start, but after that I kept going without falling once!
+        next: dad_reply
+      - text: 先生に教えてもらったから、大丈夫だったよ。すごく楽しかった！
+        en: I had a teacher, so I was fine. It was so much fun!
+        next: dad_reply
+
+  dad_reply:
+    type: line
+    speaker: chichi
+    text: それはよかったですね。お父さんも若いころ、よく滑りました。今度、一緒に滑りましょう。
+    source: authored
+    hints:
+      ja: 父は、よかったと言っています。父も若い時にスキーをよくしたので、いつか一緒にしたいそうです。
+      note: 「若いころ」＝若かった時。「滑る」＝ここではスキーをすること。「〜ましょう」＝さそう言い方。
+      en: That's good to hear. I skied a lot when I was young, too. Let's ski together sometime.
+    teach: { words: [若い] }
+    next: mama_tease
+
+  mama_tease:
+    type: line
+    speaker: mama
+    text: 一人旅、いいわね。お母さんも、温泉でゆっくりしたいなあ。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: ところで、誰と行ったの？ この写真、スキーの板が二組写ってるけど（笑）
+        hints:
+          ja: 母は、写真にスキーが二人分写っているのを見て、だれと行ったのか、からかうように聞いています。
+          note: 「二組」＝二つのセット（ここでは二人分のスキー）。「写る」＝写真の中に見える。「（笑）」＝笑いながら書いている。
+          en: By the way, who did you go with? There are two pairs of skis in this photo (lol).
+        teach: { words: [写る] }
+    hints:
+      ja: 母は、一人で旅行するのはいいね、自分も温泉に行きたい、と言っています。
+      note: 「一人旅」＝一人でする旅行。「〜わね」＝女性的なやわらかい言い方（母の話し言葉）。「ゆっくりする」＝のんびり休む。
+      en: A trip on your own, how lovely. I'd like to relax at a hot spring too.
+    teach: { words: [一人旅] }
+    next: tease_reply
+
+  tease_reply:
+    type: choice
+    text: 何て返そう？
+    source: authored
+    hints:
+      ja: 母に返事をしましょう。
+      note: 「今度」＝次の時。「一緒に」＝いっしょに、二人で。
+      en: What should I reply?
+    options:
+      - text: 今度、一緒に行こうよ！
+        en: Let's go together next time!
+        next: obaachan
+      - text: すごくよかったよ。おすすめ！
+        en: It was great. I recommend it!
+        next: obaachan
+    variants:
+      - when: { player: female, partner: male }
+        hints:
+          ja: 母がからかっています。返事をしましょう。
+          note: 「ちゃんと」＝きちんと、しっかり。「今度」＝次の時。
+          en: Mum's teasing me. What should I reply?
+        options:
+          - text: ……それは、今度ちゃんと話すね。
+            en: "...I'll tell you properly another time."
+            next: obaachan
+          - text: 友だち！ もう、お母さん！
+            en: A friend! Honestly, Mum!
+            next: obaachan
+
+  obaachan:
+    type: line
+    speaker: mama
+    text: はいはい（笑）。写真、おばあちゃんにも見せるね。この前のビデオ通話から、毎日スマホを触ってるのよ。
+    source: authored
+    hints:
+      ja: 母は笑っています。写真をおばあちゃんにも見せるそうです。おばあちゃんは、最近毎日スマホを使っています。
+      note: 「はいはい」＝ここでは、わかったわかった（笑いながら）。「ビデオ通話」＝顔を見ながら話す電話。「触る」＝手でさわる。ここでは、使ってみる。
+      en: Okay, okay (lol). I'll show the photos to Grandma too. Since that video call she's been playing with her phone every day.
+    teach: { words: [ビデオ通話, 触る] }
+    next: close
+
+  close:
+    type: line
+    text: 最後に、父からスキーをするクマのスタンプが来た。どこで見つけたんだろう。明日は、会社にお土産を持っていって、佐藤さんにもお茶を渡そう。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: 最後に、父からスキーをするクマのスタンプが来た。どこで見つけたんだろう。少しして、ハルトからも「今日はありがとう。おやすみ」と、いつもの犬のスタンプが来た。
+    hints:
+      ja: 父がスキーのスタンプを送ってきました。明日は会社にお土産を持っていき、隣の佐藤さんにもお茶をあげます。
+      note: 「スタンプ」＝LINEで送る絵。「見つける」＝さがして、見る。「渡す」＝手から手へあげる。
+      en: Finally, Dad sends a sticker of a skiing bear. Where did he find that? Tomorrow I'll take the souvenirs to work and give Sato-san her tea.
+    teach: { words: [スタンプ, 見つける] }
+    next: done
+
+  done:
+    type: end

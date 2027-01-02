@@ -1,0 +1,350 @@
+# Day 176, 朝 at the town station (Monday 24 May 2027; all profiles; C T). Story ruling 2: the last day to return the
+#   station's yellow 貸し傘 (borrowed Mon 17 May, canon day 169: big, bright yellow, a 「駅の貸し傘」 sticker on the handle;
+#   保証金 五百円, paid back on return; return within 一週間 to the same 改札 window). Last week she never had the time:
+#   mornings she only just made her train, and on Wed and Thu evenings she went to the 忘れ物センター for her own navy
+#   umbrella (canon days 171, 172) but had left the yellow one at home. The 駅員 asks when she borrowed it; the ¥500
+#   comes back; the loan-umbrella stand is half empty (few come back on time).
+# Canon before today: day 169 (the 貸し傘; started in April; many forgotten ビニール傘 are thrown away), day 171–172 (her
+#   navy umbrella with a name label), day 169 (she keeps the 折りたたみ傘 in her bag now). News 176: the 梅雨前線 moving
+#   north; cloudy and humid all week, showers Tue and Thu; 梅雨入り may come at the weekend.
+# Flow: open (今日までに返さなければならない: target) → week (返す時間: target) → early (返す時間, 電車に乗る時間: target)
+#   → stand → c_how (choice; etiquette: leaving it in the stand → how_slip → c_how_again) → ekiin_hi → say_q (typed:
+#   傘を返しに来ました and many forms) → ekiin_when (いつお借りになりましたか: target) → when_q (typed: 先週の月曜日です;
+#   branch: 先週です → when_vague) → ekiin_check → ekiin_record (記録をつけなければなりません: target) → ekiin_refund →
+#   c_thanks (choice, both fine) → ekiin_half → ekiin_rain (いつ頃: target) → c_bag (choice, both fine) → ekiin_bye →
+#   gate (電車に乗る時間: target) → done.
+# Grammar (all-profile nodes, no variants):
+#   g-nakereba-naranai: open (今日までに返さなければならない), ekiin_record (記録をつけなければなりませんので).
+#   g-jisho-jikan: week (窓口に寄って傘を返す時間が、全然なかった), early (傘を返す時間を作るために), gate (電車に乗る時間).
+#   g-itsu: ekiin_when (いつお借りになりましたか), ekiin_rain (梅雨入りは、いつ頃になるんでしょうね).
+# Registers: the 駅員 in polite service Japanese; the player polite. No casual player lines, so no male variants.
+# Etiquette point (hedged): a borrowed thing usually goes back to the person who lent it, by hand, so they can check
+#   it and record it (and you can say thank you); leaving it in the stand because the staff look busy skips that.
+# Typed: say_q (returning the umbrella: 返しに来ました／返したいんですが／お返しします／返却…, with 借りた／先週借りた;
+#   借りたい and bare はい rejected); when_q (the day she borrowed it: 先週の月曜日／十七日／一週間前…; 先週です alone
+#   branches to a short follow-up; 今日／昨日／火曜日 rejected).
+# Reads: none. Flags set: none.
+# validate warnings kept: 貸し傘, 忘れ物センター, 五百円, 五月十七日 (merged for their readings; glosses / counts),
+#   せる and お待ち (split humble forms お待たせしました, お待ちください), and the day file's "station slot without away
+#   place" (the town station itself, as days 143 and 169).
+# New canon: see docs/canon.md "Day 176 umbrella return".
+id: day176-umbrella-return
+title: 朝・黄色い傘を返す
+review: ai-checked
+start: open
+readings:
+  月曜日: げつようび
+  水曜日: すいようび
+  木曜日: もくようび
+  五百円: ごひゃくえん
+  五百円玉: ごひゃくえんだま
+  一週間: いっしゅうかん
+  十七日: じゅうしちにち
+  五月十七日: ごがつじゅうしちにち
+  一本: いっぽん
+  貸し傘: かしがさ
+  折りたたみ傘: おりたたみがさ
+  傘立て: かさたて
+  梅雨入り: つゆいり
+  忘れ物センター: わすれものせんたー
+  保証金: ほしょうきん
+  念のため: ねんのため
+  行っ: { reading: いっ, base: 行く }   # 二回も行ったのに (kuromoji: おこなっ)
+  方: かた                           # 返しに来てくださる方 (the only 方)
+  いつ頃: いつごろ
+  言い直し: { reading: いいなおし, base: 言い直す }
+senses:
+  貸し傘: { gloss: "umbrella lent out (e.g. by a station or shop)" }
+  忘れ物センター: { gloss: "lost-property office" }
+  寄る: { id: 1219680, sense: 3 }       # 窓口に寄る: "to stop by, to drop by"
+  念のため: { id: 1469350, sense: 1 }   # "just to make sure"
+  言い直し: { id: 1848310 }
+  記録: { id: 1223440, sense: 1 }
+  期限: { id: 1220560, sense: 2 }      # お返しの期限: "time limit, deadline"
+  空く: { id: 1586270, sense: 3 }      # 半分ぐらい空いている: "to be empty"
+nodes:
+  open:
+    type: line
+    text: 月曜日の朝。空は曇っていて、空気が重い。玄関で、黄色い大きな傘を手に取った。駅の貸し傘は、一週間以内に返す約束だ。今日までに返さなければならない。
+    source: authored
+    hints:
+      ja: 駅で借りた黄色い傘を、今日、返します。一週間のうちに返す約束だったので、今日が最後の日です。
+      note: 「〜なければならない」＝しないとだめ、という意味。約束や決まりで、自分で変えられないことによく使います。「以内」＝その時間より長くならないで。
+      en: Monday morning. The sky is overcast and the air feels heavy. In the entryway I pick up the big yellow umbrella. I promised to return the station's loan umbrella within a week. I have to take it back today.
+    teach: { words: [曇る, 約束], grammar: [g-nakereba-naranai] }
+    next: week
+
+  week:
+    type: line
+    text: 先週は、朝はいつも電車ぎりぎりで、窓口に寄って傘を返す時間が、全然なかった。水曜日と木曜日の夕方は、忘れ物センターに二回も行ったのに、黄色い傘は、家に置いたままだった。
+    source: authored
+    hints:
+      ja: 先週の朝は、いつも急いでいました。夕方、駅の忘れ物センターに行った日も、黄色い傘は家にありました。
+      note: 「返す時間」＝返すための時間。動詞の辞書形を「時間」の前に置きます。「ぎりぎり」＝時間が、ほとんどない。「寄る」＝ついでに、ちょっと行く。
+      en: Last week I only just made my train every morning, so I never had the time to stop at the window and return the umbrella. On Wednesday and Thursday evening I went to the lost-property office twice, and the yellow umbrella was sitting at home both times.
+    teach: { words: [寄る, ぎりぎり], grammar: [g-jisho-jikan] }
+    next: early
+
+  early:
+    type: line
+    text: だから今日は、傘を返す時間を作るために、いつもより少し早く家を出た。かばんには、折りたたみ傘も入っている。
+    source: authored
+    hints:
+      ja: 傘を返したいので、今日は早く出ました。小さい傘も、かばんの中にあります。
+      note: 「〜時間を作る」＝〜するための時間を、自分で用意する。
+      en: So today I left home a little earlier than usual, to make time to return the umbrella. My folding umbrella is in my bag too.
+    teach: { grammar: [g-jisho-jikan] }
+    next: stand
+
+  stand:
+    type: line
+    text: 改札の窓口の横に、貸し傘の傘立てがある。先週の月曜日は、黄色い傘でいっぱいだったのに、今は半分ぐらい空いている。窓口では、駅員さんが電話に出ていて、忙しそうだ。
+    source: authored
+    hints:
+      ja: 貸し傘を置く所は、半分ぐらい傘がありません。駅員さんは、電話で話しています。
+      note: 「空く」＝中に物や人がなくなる。「いっぱい」＝たくさんあって、もう入らない。「電話に出る」＝かかってきた電話で話す。
+      en: Beside the ticket-gate window is the stand for the loan umbrellas. Last Monday it was full of yellow umbrellas, but now it's about half empty. At the window the station attendant is on the phone and looks busy.
+    teach: { words: [空く, 傘立て] }
+    next: c_how
+
+  # Waiting is fine (both lead to ekiin_hi); option 3 is the slip (leaving it in the stand) → how_slip → c_how_again.
+  c_how:
+    type: choice
+    text: 電車まで、まだ少し時間がある。どうしよう。
+    source: authored
+    hints:
+      ja: 傘を返します。どうやって返しますか。
+      note: 「まだ時間がある」＝急がなくても大丈夫。
+      en: There's still a little time before my train. What shall I do?
+    options:
+      - { text: 電話が終わるまで、窓口の前で待とう。, en: "I'll wait at the window until the call is over.", next: ekiin_hi }
+      - { text: 電話が終わったら、すぐ声をかけよう。, en: "I'll speak up as soon as the call ends.", next: ekiin_hi }
+      - text: 忙しそうだし、傘立てに戻しておけばいいかな。
+        en: "They look busy. Maybe I can just put it back in the stand."
+        next: how_slip
+        etiquette:
+          ja: 借りた物は、貸してくれた人に、手で返すのが基本だと考える人が多いです。相手がその場で確かめて記録できますし、お礼も言えます。忙しそうでも、少し待って声をかけるほうが、安心です。
+          en: Many people feel a borrowed thing should go back by hand to whoever lent it, so they can check it and record it on the spot, and you can say thank you. Even if the staff look busy, waiting a moment and speaking to them is the safer choice.
+
+  how_slip:
+    type: line
+    speaker: ekiin
+    text: あ、お客様、すみません。貸し傘のお返しでしたら、こちらの窓口でお願いします。保証金をお返ししますので。
+    source: authored
+    hints:
+      ja: 駅員さんが、電話を終えて、声をかけました。傘は、窓口で返してほしいそうです。
+      note: 「お返し」＝ここでは、返すこと。「〜でしたら」＝〜なら（ていねいな言い方）。
+      en: Oh, excuse me. If you're returning a loan umbrella, please do it here at the window. We give you back your deposit.
+    next: c_how_again
+
+  c_how_again:
+    type: choice
+    text: 傘立てに入れかけた傘を、あわてて引っ込めた。
+    source: authored
+    hints:
+      ja: 傘を窓口に持っていきましょう。
+      note: 「〜かける」＝〜し始めて、まだ終わっていない。「引っ込める」＝出した物を、元に戻す。
+      en: I hastily pull back the umbrella I'd started putting in the stand.
+    teach: { words: [引っ込める] }
+    options:
+      - { text: すみません。窓口に持っていきます。, en: "Sorry. I'll bring it to the window.", next: ekiin_hi }
+      - { text: あ、そうですよね。お願いします。, en: "Oh, of course. Here you are.", next: ekiin_hi }
+
+  ekiin_hi:
+    type: line
+    speaker: ekiin
+    text: お待たせしました。おはようございます。
+    source: authored
+    hints:
+      ja: 駅員さんが、あいさつをしました。
+      note: 「お待たせしました」＝待たせて、すみません、という意味のあいさつ。
+      en: Sorry to keep you waiting. Good morning.
+    next: say_q
+
+  # Target: saying she has come to return the umbrella. 借りたい (borrowing), bare はい and 傘 alone are rejected.
+  say_q:
+    type: input
+    text: 黄色い傘を窓口に出して、傘を返しに来た、と言おう。
+    source: authored
+    hints:
+      ja: 「傘を返しに来ました」と言いましょう。
+      note: 「返しに来る」＝返すために来る。「動詞のます形（返し）＋に来る」で、来た目的を言います。
+      en: I'll hold the yellow umbrella out at the window and say I've come to return it.
+    accept:
+      - prefix: ['', 先週借りた, 借りた, お借りした, この]
+        core: [傘を返しに来ました, 傘を返しに来たんですが, 傘を返しに来たんですけど, 傘を返したいんですが, 傘を返したいんですけど, 傘を返したいのですが, 傘を返したいです, 傘を返します, 傘をお返しします, 傘をお返しに来ました, 傘をお返ししたいんですが, 傘をお返ししたいのですが, 傘を返却したいんですが, 傘を返却しに来ました, 傘の返却をお願いします, 傘を返却します]
+      - prefix: ['', 駅の]
+        core: [貸し傘を返しに来ました, 貸し傘を返しに来たんですが, 貸し傘を返したいんですが, 貸し傘を返したいです, 貸し傘を返します, 貸し傘をお返しします, 貸し傘をお返しに来ました, 貸し傘を返却しに来ました, 貸し傘の返却をお願いします]
+      - prefix: ['']
+        core: [傘返しに来ました, 傘返しに来たんですが, 傘返したいんですが, 傘返したいです, 傘返します, 傘お返しします, 返しに来ました, 返しに来たんですが, お返しします, お返しに来ました, これを返しに来ました, これを返したいんですが, これをお返しします, これ返しに来ました, これお返しします, 返却をお願いします]
+    next: ekiin_when
+
+  ekiin_when:
+    type: line
+    speaker: ekiin
+    text: ありがとうございます。貸し傘のお返しですね。念のため、いつお借りになりましたか。
+    source: authored
+    hints:
+      ja: 駅員さんは、傘を借りた日を聞いています。
+      note: 「いつ」＝どの日、どの時かを聞く言葉。ふつう「に」をつけません（いつ借りましたか）。「お借りになる」＝「借りる」の尊敬語。「念のため」＝もしもの時のために、たしかめておく。
+      en: Thank you. You're returning a loan umbrella. Just to be sure, when did you borrow it?
+    teach: { words: [念のため], grammar: [g-itsu] }
+    next: when_q
+
+  # Target: the day she borrowed it (Mon 17 May). 先週です alone is a real answer, too vague for the record → when_vague.
+  # 今日／昨日／火曜日／十八日 are wrong.
+  when_q:
+    type: input
+    text: 借りたのは、先週の月曜日、五月十七日だ。そう答えよう。
+    source: authored
+    hints:
+      ja: 「先週の月曜日です」と答えましょう。
+      note: 「いつ」と聞かれたら、日や曜日で答えます（月曜日です／十七日です）。答えには「に」がなくてもいいです。
+      en: I borrowed it last Monday, the seventeenth of May. I'll say so.
+    accept:
+      - prefix: ['', 先週の]
+        core: [月曜日です, 月曜です, 月曜日でした, 月曜でした, 月曜日に借りました, 月曜に借りました, 月曜日にお借りしました, 月曜日の朝です, 月曜の朝です, 月曜日の朝に借りました, 月曜日, 月曜日の朝]
+      - prefix: ['', 五月, 先週の]
+        core: [十七日です, 十七日でした, 十七日に借りました, 十七日にお借りしました, 十七日の朝です, 十七日]
+      - prefix: ['', ちょうど]
+        core: [一週間前です, 一週間前に借りました, 一週間前]
+      - 先週の月曜日、十七日です
+      - 先週の月曜日の、雨の日です
+      - 先週の月曜日、雨が降った日です
+    next: ekiin_check
+    branches:
+      - { accept: [先週です, 先週借りました, 先週, 先週お借りしました], next: when_vague }
+
+  when_vague:
+    type: line
+    speaker: ekiin
+    text: 先週の、何曜日でしょうか。
+    source: authored
+    hints:
+      ja: 駅員さんは、曜日も知りたいです。「月曜日です」と言いましょう。
+      note: 「何曜日」＝どの曜日。
+      en: Which day last week, please?
+    next: when_vague2
+
+  when_vague2:
+    type: line
+    text: 「月曜日です。先週の月曜日の朝に借りました」と言い直した。
+    source: authored
+    hints:
+      ja: 曜日も言いました。
+      note: 「言い直す」＝もう一度、ちがう言い方や、もっとくわしく言う。
+      en: '"Monday. I borrowed it last Monday morning," I say again, more precisely.'
+    teach: { words: [言い直す] }
+    next: ekiin_check
+
+  ekiin_check:
+    type: line
+    speaker: ekiin
+    text: 先週の月曜日……ああ、朝、急に土砂降りになった日ですね。あの日は、たくさんお貸ししました。お返しの期限は今日までですから、ちょうど間に合いましたね。
+    source: authored
+    hints:
+      ja: 先週の月曜日は、急に強い雨が降りました。傘を返すのは、今日までです。今日返したので、大丈夫です。
+      note: 「期限」＝それまでにしなければならない、最後の日や時間。「間に合う」＝決まった時間に、遅れない。
+      en: Last Monday... ah, the morning it suddenly bucketed down. We lent out a lot of umbrellas that day. The return deadline is today, so you've made it just in time.
+    teach: { words: [期限, 間に合う] }
+    next: ekiin_record
+
+  ekiin_record:
+    type: line
+    speaker: ekiin
+    text: 保証金をお返しする前に、こちらで記録をつけなければなりませんので、少々お待ちください。
+    source: authored
+    hints:
+      ja: お金を返す前に、駅員さんが、ノートに書きます。少し待ちます。
+      note: 「記録をつける」＝あとでわかるように、書いておく。「〜なければなりません」＝決まりで、しないとだめなこと。仕事の話で、よく使います。「少々」＝少し（ていねいな言い方）。
+      en: Before I give you back the deposit, I have to note it in the record, so please wait a moment.
+    teach: { words: [記録], grammar: [g-nakereba-naranai] }
+    next: ekiin_refund
+
+  ekiin_refund:
+    type: line
+    speaker: ekiin
+    text: お待たせしました。こちら、保証金の五百円です。ご利用、ありがとうございました。
+    source: authored
+    hints:
+      ja: 駅員さんが、五百円を返しました。
+      note: 「ご利用」＝使うこと（店や駅などで、ていねいに言う）。
+      en: Thank you for waiting. Here's your deposit, five hundred yen. Thank you for using the service.
+    teach: { words: [利用, 保証金] }
+    next: c_thanks
+
+  # Both fine (not tracked).
+  c_thanks:
+    type: choice
+    text: 手のひらに、五百円玉がのった。
+    source: authored
+    hints:
+      ja: 駅員さんに、お礼を言いましょう。どちらを選んでもいいです。
+      note: 「手のひら」＝手の、内側。
+      en: A five-hundred-yen coin lands in my palm.
+    teach: { words: [手のひら] }
+    options:
+      - { text: こちらこそ、ありがとうございました。本当に助かりました。, en: "Thank you, really. You saved me that day.", next: ekiin_half }
+      - { text: あの日は、おかげで、ほとんどぬれずに済みました。, en: "Thanks to you, I hardly got wet that day.", next: ekiin_half }
+
+  ekiin_half:
+    type: line
+    speaker: ekiin
+    text: そう言っていただけると、うれしいです。実は、期限までに返しに来てくださる方は、半分ぐらいなんですよ。
+    source: authored
+    hints:
+      ja: 傘を、決まった日までに返しに来る人は、半分ぐらいしかいません。
+      note: 「〜てくださる方」＝〜してくれる人（ていねいな言い方）。「実は」＝本当のことを言うと。
+      en: It's nice to hear that. Actually, only about half the people return them by the deadline.
+    next: ekiin_rain
+
+  ekiin_rain:
+    type: line
+    speaker: ekiin
+    text: 今週は、明日と木曜日に、にわか雨があるそうですね。梅雨入りは、いつ頃になるんでしょうね。
+    source: authored
+    hints:
+      ja: 今週は、火曜日と木曜日に、急な雨が降るそうです。梅雨は、いつ始まるのでしょう。
+      note: 「いつ頃」＝だいたい、いつ。「梅雨入り」＝梅雨が始まること。
+      en: They say there'll be showers tomorrow and on Thursday this week. I wonder when the rainy season will start.
+    teach: { words: [梅雨入り, にわか雨], grammar: [g-itsu] }
+    next: c_bag
+
+  # Both fine (not tracked).
+  c_bag:
+    type: choice
+    text: 駅員さんは、黄色い傘を傘立てに戻した。
+    source: authored
+    hints:
+      ja: 駅員さんに、答えましょう。どちらを選んでもいいです。
+      note: 「戻す」＝元の所に、また置く。
+      en: The attendant puts the yellow umbrella back in the stand.
+    teach: { words: [戻す] }
+    options:
+      - { text: 今週末かもしれないそうですよ。今は、折りたたみ傘をかばんに入れています。, en: "Apparently it might be this weekend. I keep a folding umbrella in my bag now.", next: ekiin_bye }
+      - { text: もうすぐでしょうね。自分の傘も見つかったので、もう大丈夫です。, en: "Soon, I expect. I've found my own umbrella too, so I'm all set.", next: ekiin_bye }
+
+  ekiin_bye:
+    type: line
+    speaker: ekiin
+    text: それなら安心ですね。また急な雨の時は、いつでもどうぞ。行ってらっしゃいませ。
+    source: authored
+    hints:
+      ja: 駅員さんが、「気をつけて、いってらっしゃい」と言いました。
+      note: 「いつでも」＝どんな時でも。「行ってらっしゃいませ」＝出かける人への、ていねいなあいさつ。
+      en: Then you're all set. If you're ever caught in the rain again, come by any time. Have a good day.
+    next: gate
+
+  gate:
+    type: line
+    text: 改札を通って、時計を見た。電車に乗る時間まで、まだ五分ある。戻ってきた五百円玉を、財布にしまった。
+    source: authored
+    hints:
+      ja: 電車が来るまで、五分あります。返してもらった五百円を、財布に入れました。
+      note: 「乗る時間」＝乗るための時間。「しまう」＝物を、決まった所に入れる。
+      en: I go through the gates and look at the clock. Five more minutes until it's time to get on my train. I tuck the returned ¥500 coin away in my purse.
+    teach: { words: [財布], grammar: [g-jisho-jikan] }
+    next: done
+
+  done:
+    type: end

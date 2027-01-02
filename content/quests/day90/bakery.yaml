@@ -1,0 +1,333 @@
+# Day 90, 昼 at 駅前のパン屋 (Saturday 27 February 2027; station away slot `bakery`, all profiles; T). Story ruling 7:
+#   after choosing the gift with 中村さん (day90-farewell-gift) she drops in at the bakery on the way home. The morning's
+#   春の嵐 (news: strong wind and rain early, some trains delayed, calm by midday) has passed: a few broken twigs on the
+#   pavement, the wind weaker than this morning, the air not as cold as last week (ほど〜ない／ほどではない). Only three
+#   people in the queue (December's queue for the prize-winning りんごパン was twenty, day 17). A new spring bread:
+#   いちごパン with local strawberries (day 76: the 商店街's local strawberries), less sweet than the りんごパン. The
+#   baker: few customers this morning because of the storm, so there is still りんごパン; 温かいうちに (as on day 17);
+#   the strawberry bread only while local strawberries are being picked (とれているうちに). Outside, the bag is still
+#   steaming (湯気が出ているうちに); she eats on the bench in front of the station or waits until home (eating while
+#   walking down the busy street is the slip).
+# Canon before today: day 17 (駅前のパン屋, the owner `baker` bakes the りんごパン himself, 県の小麦, city apples
+#   delivered every morning; a glass case; 「焼きたてですので、温かいうちにどうぞ」); day 71 (its 焼き菓子 at the
+#   デパート's local corner); day 76 (local strawberries from the city's greenhouses).
+# Flow: arrive (ほど強くない) → queue (十二月ほどではない) → case → baker_hello → baker_storm (朝ほどではありません) →
+#   weather_q (input: 先週ほど寒くないです; still cold → baker_cold) → baker_warm | baker_cold → order_think → order
+#   (input: りんごパンといちごパンを一つずつ) → baker_ichigo (りんごパンほど甘くない) → baker_season (とれているうちに) →
+#   baker_hand (温かいうちに) → remember → outside (湯気が出ているうちに) → eat (choice; etiquette: eating while walking
+#   → eat_again with the two others) → bench | home → taste → close → done.
+# Grammar: g-hodo-nai (new note, vault "～ほど～ない・ほどではない (vertailu, ei niin)"): arrive, queue, baker_storm,
+#   baker_ichigo, taste. g-uchi-ni (new note, vault "普通形うちに (ennen kuin liian myohaista)"; taught here so that
+#   every profile meets it; reused in day90-haruto-walk): baker_season, baker_hand, outside.
+# Registers: the baker 接客敬語 (ございます, いらっしゃる), warm; the player polite; narration plain.
+# Etiquette point: eating while walking along a busy street is often seen as bad manners in Japan; many people sit
+#   down somewhere or wait until home (hedged: some shopping streets are made for 食べ歩き).
+# Typed answers: weather_q (it is shown as not as cold as last week: 寒くない forms → baker_warm; still a bit cold is
+#   natural in February too → branch baker_cold); order (one of each, as her thought decides; both orders, with or
+#   without ください／お願いします).
+# Flags set: none. Reads: none.
+# New canon (docs/canon.md "Day 90 bakery").
+id: day90-bakery
+title: 昼・嵐のあとのパン屋
+review: ai-checked
+start: arrive
+# Warnings left: 二十人 (merged for the reading, not taught); せる (the causative helper in お待たせいたしました);
+#   楽しめる (the potential of 楽しむ, in the etiquette note).
+readings:
+  中村: なかむら
+  三人: さんにん
+  二十人: にじゅうにん
+  十二月: じゅうにがつ
+  一つ: ひとつ
+  一個: いっこ
+  焼きたて: やきたて
+  甘酸っぱい: あまずっぱい
+  農家: のうか
+  地元: じもと
+  新作: しんさく
+  甘さ: あまさ
+senses:
+  とれる: { id: 2228260, sense: 1 }   # 穫れる: "to be harvested, to be picked" (いちごがとれる)
+  生: { id: 1378450, sense: 1 }      # 生のいちご: "raw, fresh"
+  甘さ: { gloss: "sweetness" }           # JMdict has no entry for the noun 甘さ
+nodes:
+  arrive:
+    type: line
+    text: 中村さんと別れて、駅前のパン屋に寄った。歩道には、朝の嵐で折れた小さな枝が落ちている。でも、風はもう、朝ほど強くない。空気も、先週ほど冷たくない。
+    source: authored
+    hints:
+      ja: パン屋に来ました。朝の強い風で、木の枝が折れて、道に落ちています。今は、風はあまり強くありません。先週より、寒くありません。
+      note: 「歩道」＝人が歩く道。「折れる」＝細い物が、二つに切れる。「枝」＝木の、細く分かれた所。「〜は〜ほど〜ない」＝あとのほうが〜だ（今より朝のほうが風が強かった）。
+      en: I say goodbye to Nakamura-san and drop in at the bakery by the station. On the pavement lie little twigs snapped off in this morning's storm. But the wind isn't nearly as strong as it was this morning. And the air isn't as cold as last week.
+    teach: { words: [歩道, 折れる, 枝], grammar: [g-hodo-nai] }
+    next: queue
+
+  queue:
+    type: line
+    text: 店の前には、三人だけ並んでいた。十二月に来た時は、二十人も並んでいた。今日の列は、あの時ほどではない。
+    source: authored
+    hints:
+      ja: 今日は、三人しか並んでいません。十二月は、二十人も並んでいました。
+      note: 「列」＝順番を待つ人が、並んでいるもの。「〜ほどではない」＝〜と比べると、そんなに〜ない（ここでは、そんなに長くない）。
+      en: There are only three people queuing outside. When I came in December, there were twenty. Today's queue is nothing like that.
+    teach: { words: [列], grammar: [g-hodo-nai] }
+    next: case
+
+  case:
+    type: line
+    text: 順番が来て、店に入った。ガラスのケースに、りんごパンと、「春の新作　いちごパン」が並んでいる。小さな紙に「地元のいちごを使っています」と書いてある。
+    source: authored
+    hints:
+      ja: 店の中に、りんごパンと、新しいいちごのパンがあります。いちごは、この町のものです。
+      note: 「順番」＝決まった順に、何かをすること。「新作」＝新しく作った物。「地元」＝自分たちが住んでいる町や、その近く。
+      en: 'My turn comes and I go in. In the glass case are the apple bread and a "New for spring: strawberry bread". A little card says "Made with local strawberries".'
+    teach: { words: [順番, 新作, 地元] }
+    next: baker_hello
+
+  baker_hello:
+    type: line
+    speaker: baker
+    text: いらっしゃいませ。今朝はすごい嵐でしたね。朝は、お客様がほとんどいらっしゃらなくて。
+    source: authored
+    hints:
+      ja: 店主が、朝は嵐で、お客さんがほとんど来なかったと言っています。
+      note: 「今朝」＝今日の朝。「いらっしゃる」＝来る（尊敬語）。「ほとんど〜ない」＝少ししか〜ない。
+      en: Welcome. Quite a storm this morning, wasn't it? Hardly any customers came in this morning.
+    teach: { words: [今朝] }
+    next: baker_storm
+
+  baker_storm:
+    type: line
+    speaker: baker
+    text: 雨も風も、もう朝ほどではありませんね。おかげで、りんごパンも、まだございますよ。
+    source: authored
+    hints:
+      ja: 雨と風は、朝より弱くなりました。朝お客さんが少なかったので、りんごパンがまだあります。
+      note: 「〜ほどではない」＝〜と比べると、そんなに〜ない。「ございます」＝あります（ていねい）。「おかげで」＝そのために（ここでは少しじょうだん）。
+      en: The rain and wind aren't half as bad as this morning now. And thanks to it, there's still some apple bread left.
+    teach: { grammar: [g-hodo-nai] }
+    next: weather_q
+
+  # Typed: it is shown as not as cold as last week (close / arrive). 寒くない forms → baker_warm; still a little cold
+  #   (natural in February) → branch baker_cold. 大丈夫です alone answers 寒いですか？ naturally (not cold), so it is
+  #   in accept.
+  weather_q:
+    type: input
+    speaker: baker
+    text: 私は朝からずっと、店の中で焼いていて……。外は、まだ寒いですか？
+    source: authored
+    hints:
+      ja: 外の様子を答えましょう。今日は、先週より寒くありません。「先週ほど寒くないです」などが言えます。
+      note: 「〜は〜ほど〜ない」＝あとのほうが〜だ。答えは「〜ほど寒くないです」「もうあまり寒くないです」など。
+      en: "I've been inside baking since the morning... Is it still cold out? (Tell him it isn't as cold as last week.)"
+    accept:
+      - prefix: ['', いいえ、, いえ、, いいえ、今日は, 今日は]
+        core: [先週ほど寒くないです, 先週ほど寒くありません, 先週ほどではないです, 先週ほどではありません, 先週ほど寒くない, 先週ほどじゃないです, 朝ほど寒くないです, 朝ほど寒くありません, 朝ほどではないです, 朝ほどではありません, もうあまり寒くないです, あまり寒くないです, あまり寒くありません, そんなに寒くないです, そんなに寒くありません, 寒くないです, 寒くありません, 暖かいです, 少し暖かいです, ちょっと暖かいです, 暖かくなりました, 少し暖かくなりました, 大丈夫です, もう大丈夫です, それほど寒くないです, それほどでもないです]
+    branches:
+      - accept:
+          - prefix: ['', はい、, ええ、, はい、まだ, ええ、まだ, まだ]
+            core: [少し寒いです, ちょっと寒いです, 寒いです, 少し冷えます, 風が冷たいです, 少し風が冷たいです]
+          - prefix: [先週ほどではないですが、, 先週ほど寒くないですが、, 先週ほどじゃないけど、, 朝ほどではないですが、]
+            core: [少し寒いです, ちょっと寒いです, まだ少し寒いです, まだちょっと寒いです, 風が冷たいです]
+        next: baker_cold
+    next: baker_warm
+
+  baker_warm:
+    type: line
+    speaker: baker
+    text: そうですか。よかった。嵐が来ると、もう春なんだなと思いますね。
+    source: authored
+    hints:
+      ja: 店主は、寒くないと聞いて、よかったと言っています。春の嵐が来ると、春を感じるそうです。
+      note: 「〜なんだな」＝わかったことを、自分に言うような言い方。
+      en: Is that so? Good. When the storms come, you feel spring's really here, don't you?
+    next: order_think
+
+  baker_cold:
+    type: line
+    speaker: baker
+    text: そうですか。春の嵐のあとは、少し冷えますよね。焼きたてで、温まってください。
+    source: authored
+    hints:
+      ja: 店主は、嵐のあとは少し寒いですねと言っています。焼いたばかりのパンで、体を温めてくださいと言っています。
+      note: 「冷える」＝寒くなる。「焼きたて」＝焼いたばかり。「温まる」＝体などが温かくなる。
+      en: Is that so? It does get a bit chilly after a spring storm. Warm yourself up with something fresh from the oven.
+    teach: { words: [冷える, 焼きたて, 温まる] }
+    next: order_think
+
+  order_think:
+    type: line
+    text: りんごパンは、やっぱり一つ。それから、新しいいちごパンも、一つ食べてみたい。
+    source: authored
+    hints:
+      ja: りんごパンを一つと、いちごパンを一つ、買います。
+      note: 「やっぱり」＝考えたけれど、思ったとおりに。「〜てみたい」＝ためしに〜したい。
+      en: One apple bread, of course. And I'd like to try one of the new strawberry breads too.
+    next: order
+
+  # Typed: one of each, as order_think decides. Order-free pairs, with or without ください／お願いします.
+  order:
+    type: input
+    speaker: baker
+    text: ご注文は、お決まりでしょうか。
+    source: authored
+    hints:
+      ja: りんごパンといちごパンを、一つずつ頼みましょう。「りんごパンといちごパンを一つずつください」などが言えます。
+      note: 「一つずつ」＝それぞれ一つ。「〜をください」「〜をお願いします」＝店で頼む言い方。
+      en: "Have you decided what you'd like? (Order one apple bread and one strawberry bread.)"
+    accept:
+      - prefix: [りんごパンといちごパンを, いちごパンとりんごパンを, りんごパンといちごパン, いちごパンとりんごパン, りんごパンと、いちごパンを, いちごパンと、りんごパンを]
+        core: [一つずつください, 一つずつお願いします, 一つずつ, 一つずつで, 一つずつでお願いします, 一つずつにします, 一個ずつください, 一個ずつお願いします, 一個ずつ, ください, お願いします]
+      - prefix: [りんごパンを一つと、いちごパンを一つ, いちごパンを一つと、りんごパンを一つ, りんごパン一つと、いちごパン一つ, いちごパン一つと、りんごパン一つ, りんごパンを一つといちごパンを一つ, いちごパンを一つとりんごパンを一つ, りんごパン一つといちごパン一つ, いちごパン一つとりんごパン一つ]
+        core: [ください, お願いします, でお願いします]
+      - prefix: [りんごパンを一個と、いちごパンを一個, いちごパンを一個と、りんごパンを一個, りんごパンを一個といちごパンを一個, いちごパンを一個とりんごパンを一個]
+        core: [ください, お願いします]
+      - りんごパンを一つと、いちごパンを一つ
+      - いちごパンを一つと、りんごパンを一つ
+      - りんごパン一つと、いちごパン一つ
+      - いちごパン一つと、りんごパン一つ
+    next: baker_ichigo
+
+  baker_ichigo:
+    type: line
+    speaker: baker
+    text: ありがとうございます。いちごパンは、生のいちごが入っているので、りんごパンほど甘くないんですよ。ちょっと甘酸っぱくて。
+    source: authored
+    hints:
+      ja: いちごパンには、焼いていないいちごが入っています。りんごパンより甘くなくて、少しすっぱいです。
+      note: 「生」＝焼いたり、にたりしていない。「〜は〜ほど〜ない」＝あとのほうが〜だ（りんごパンのほうが甘い）。「甘酸っぱい」＝甘くて、少しすっぱい。
+      en: Thank you very much. The strawberry bread has fresh strawberries in it, so it's not as sweet as the apple bread. A little sweet and tangy.
+    teach: { words: [生, 甘酸っぱい], grammar: [g-hodo-nai] }
+    next: baker_season
+
+  baker_season:
+    type: line
+    speaker: baker
+    text: 市内の農家さんのいちごなんです。地元のいちごがとれているうちに、たくさんの方に食べていただきたくて。
+    source: authored
+    hints:
+      ja: いちごは、この町の農家のものです。いちごの季節が終わる前に、たくさんの人に食べてほしいそうです。
+      note: 「農家」＝野菜や果物を作る仕事の家。「とれる」＝野菜や果物ができて、とることができる。「〜ているうちに」＝その様子が続いている間に（終わる前に）。
+      en: They're from a farmer here in the city. While local strawberries are still being picked, I'd like as many people as possible to try them.
+    teach: { words: [市内, 農家, とれる], grammar: [g-uchi-ni] }
+    next: baker_hand
+
+  baker_hand:
+    type: line
+    speaker: baker
+    text: お待たせいたしました。りんごパンは焼きたてですので、温かいうちにどうぞ。
+    source: authored
+    hints:
+      ja: パンを渡してくれました。りんごパンは焼いたばかりなので、冷める前に食べてくださいと言っています。
+      note: 「焼きたて」＝焼いたばかり。「温かいうちに」＝温かい間に（冷めてしまう前に）。
+      en: Thank you for waiting. The apple bread is fresh out of the oven, so please enjoy it while it's warm.
+    teach: { words: [焼きたて], grammar: [g-uchi-ni] }
+    next: remember
+
+  remember:
+    type: line
+    text: 「温かいうちに」。十二月に初めて来た時も、同じことを言われたっけ。お金を払って、紙袋を受け取った。
+    source: authored
+    hints:
+      ja: 十二月にこの店に来た時も、店主に同じことを言われました。お金を払って、パンをもらいました。
+      note: 「〜っけ」＝思い出しながら言う言い方。「紙袋」＝紙で作った袋。「受け取る」＝渡された物をもらう。
+      en: '"While it''s warm." He said the same thing the first time I came, back in December. I pay and take the paper bag.'
+    teach: { words: [紙袋, 受け取る] }
+    next: outside
+
+  outside:
+    type: line
+    text: 店を出ると、紙袋から、まだ湯気が出ている。湯気が出ているうちに、食べたいなあ。
+    source: authored
+    hints:
+      ja: パンは、まだ温かいです。温かい間に、食べたいです。
+      note: 「湯気」＝温かい物から上がる、白い煙のようなもの。「〜ているうちに」＝その様子が続いている間に（終わる前に）。
+      en: When I come out of the shop, steam is still rising from the paper bag. I'd love to eat it while it's still steaming.
+    teach: { words: [湯気], grammar: [g-uchi-ni] }
+    next: eat
+
+  # Etiquette: eating while walking down the busy street → eat_again with the two others (one note, no loop).
+  eat:
+    type: choice
+    text: 駅前の道は、土曜日の買い物の人でにぎやかだ。どうしよう。
+    source: authored
+    hints:
+      ja: パンをどこで食べるか、決めましょう。道には、人がたくさんいます。
+      note: 「にぎやか」＝人が多くて、明るい感じ。
+      en: The street in front of the station is busy with Saturday shoppers. What shall I do?
+    options:
+      - text: 駅前のベンチに座って、りんごパンを食べる。
+        en: Sit on a bench in front of the station and eat the apple bread.
+        next: bench
+      - text: 家まで我慢して、帰ったらすぐに食べる。
+        en: Hold out until home, and eat it as soon as I get back.
+        next: home
+      - text: 袋から出して、歩きながら食べる。
+        en: Take it out of the bag and eat it as I walk.
+        next: eat_again
+        etiquette:
+          ja: 人が多い道で、歩きながら食べるのは、日本ではあまりいいマナーではないと思う人が多いです。どこかに座って食べるか、家まで待つ人が多いでしょう。ただ、「食べ歩き」が楽しめる商店街もあります。
+          en: In Japan, many people see eating while walking along a busy street as not very good manners. Most people sit down somewhere or wait until they get home. That said, some shopping streets are made for eating on the go.
+
+  eat_again:
+    type: choice
+    text: 一口かじったところで、前から来た人とぶつかりそうになった。……人が多いし、やめておこう。
+    source: authored
+    hints:
+      ja: 歩きながら食べると、ほかの人にぶつかりそうです。座るか、家まで待ちましょう。
+      note: 「かじる」＝歯で少し食べる。「ぶつかる」＝強く当たる。「〜そうになる」＝もう少しで〜する。
+      en: I've taken one bite when I nearly bump into someone coming the other way. ...It's crowded. I'd better not.
+    options:
+      - text: 駅前のベンチに座って、ゆっくり食べる。
+        en: Sit on a bench in front of the station and eat it slowly.
+        next: bench
+      - text: 袋に戻して、家まで我慢する。
+        en: Put it back in the bag and hold out until home.
+        next: home
+
+  bench:
+    type: line
+    text: 駅前のベンチは、もう乾いていた。座って、りんごパンをかじる。中のりんごが、まだ熱い。
+    source: authored
+    hints:
+      ja: いすは、もうぬれていません。座ってパンを食べます。パンの中のりんごは、まだ熱いです。
+      note: 「乾く」＝ぬれていた物から、水がなくなる。「かじる」＝歯で少し食べる。
+      en: The bench in front of the station has already dried. I sit down and bite into the apple bread. The apple inside is still hot.
+    teach: { words: [乾く, かじる] }
+    next: taste
+
+  home:
+    type: line
+    text: 家に着いて、すぐに紙袋を開けた。りんごパンは、まだ少し温かい。我慢してよかった。
+    source: authored
+    hints:
+      ja: 家に帰って、すぐにパンを出しました。パンは、まだ少し温かいです。
+      note: 「我慢する」＝したいことを、しないで待つ。
+      en: As soon as I get home, I open the paper bag. The apple bread is still a little warm. Glad I held out.
+    teach: { words: [我慢] }
+    next: taste
+
+  taste:
+    type: line
+    text: りんごパンは、十二月と同じ、やさしい甘さだ。いちごパンも少しかじってみる。本当に、りんごパンほど甘くない。甘酸っぱくて、春の味がする。
+    source: authored
+    hints:
+      ja: りんごパンは、前と同じでおいしいです。いちごパンは、りんごパンより甘くなくて、少しすっぱいです。
+      note: 「甘さ」＝甘い感じ。「〜は〜ほど〜ない」＝あとのほうが〜だ。「〜味がする」＝〜のような味だ。
+      en: The apple bread has the same gentle sweetness as in December. I take a little bite of the strawberry bread too. It really isn't as sweet as the apple bread. Sweet and tangy, it tastes of spring.
+    teach: { words: [甘さ], grammar: [g-hodo-nai] }
+    next: close
+
+  close:
+    type: line
+    text: 空を見上げると、朝の嵐がうそのように、雲がゆっくり流れていた。春は、もうすぐそこだ。
+    source: authored
+    hints:
+      ja: 空はもう静かです。雲がゆっくり動いています。もうすぐ春です。
+      note: 「見上げる」＝上を見る。「うそのように」＝本当とは思えないほど。「流れる」＝（雲が）動いていく。
+      en: When I look up at the sky, the clouds are drifting slowly by, as if the morning's storm had never happened. Spring is just around the corner.
+    teach: { words: [見上げる] }
+    next: done
+
+  done:
+    type: end

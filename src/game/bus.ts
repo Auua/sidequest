@@ -3,6 +3,8 @@ export interface BusEvents {
   'ui-open': void
   'ui-close': void
   markers: { active: string | null }
+  /** Place the player at this location's door (a slot with `spawn`). */
+  teleport: { location: string }
   /** TownScene finished create(); the app re-sends markers it may have emitted earlier. */
   'town-ready': void
 }

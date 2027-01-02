@@ -1,0 +1,350 @@
+# Day 34, 夜 at the 実家 (Saturday 2 January 2027): reading the 年賀状 that came for her at the 実家, and writing a reply
+#   (document + typed; no-walk slot, away jikka).
+# All profiles. f-m only: one narration line also thinks of ハルト's card (variant on flat). No partner on screen.
+# Decision (canon): the cards she wrote on day 20 (山本部長, 田中先輩, 中村さん, 鈴木さん, a university friend; f-m also ハルト)
+#   went out with her flat's address, so their replies wait in her flat's 郵便受け until she is back (3 Jan). Only old
+#   friends who know just the 実家's address write to her here: this year 高校の時の友達の美咲 (高橋美咲, 旧姓 木村; married
+#   last year, lives in the 実家's city), to whom she had sent no card.
+# Facts used: 年賀状 are not delivered on 2 January (Japan Post has not delivered on the 2nd since 2004; delivery resumes on
+#   the 3rd); a reply to an unexpected card is sent within 松の内 (until about the 7th; in some regions the 15th), after
+#   that as a 寒中見舞い; 年賀状じまい (stopping New Year cards) is a word many older people now use.
+# Flow: open (こたつ, 母 brings the cards) → mama_cards (元日に届いていた) → mama_two (二日は配達がお休み) → flat (her cards
+#   went from her flat: replies wait there; f-m variant: ハルト's too) → here (only old friends who know the 実家 address)
+#   → card (document: 美咲's card) → react (結婚, 旧姓, 名字) → mama_q (did you send her one?) → not_sent (typed: 出していない)
+#   → mama_advice (早めに返事; 松の内) → kanchu (寒中見舞い after the 7th) → chichi_cards (余った年賀はがき, 筆ペン) → first_line
+#   (choice; etiquette: writing that she forgot to send one → first_again with the two remaining) → reply (typed: 今年こそ会おうね)
+#   → address (typed: 高橋美咲様; 木村美咲様 branches to kimura_note, then rejoins) → written → obaachan (her smartphone got
+#   New Year messages too; a card still makes her happy) → chichi_jimai (年賀状じまい) → post (the corner postbox) → end.
+# Grammar: no new target. Review: g-kankeisetsu (here), g-ta-hou-ga-ii (mama_advice), g-mada-te-inai (react: まだ出していない),
+#   g-you-to-omotte-iru (chichi_jimai: 減らそうと思っています).
+# Flags: sets none, reads none.
+# Etiquette point: a reply card opens with thanks, not with "I forgot to send you one" (hedged).
+# validate warnings kept: "ハルト" (the partner's name, f-m variant), "令和九年" (merged so it reads れいわくねん, as day 20),
+#   "年賀状じまい" (merged, authored gloss; not taught), "お幸せ" (お幸せに in reply's answers, matches: probe), "書ける" (hints),
+#   "せる" (遊びに行かせてね in reply's answers). None is a teach word.
+# Typed answers in full forms; the engine strips leading fillers and a final ね／よ, and expands contractions.
+id: day34-nengajo-replies
+title: 夜・届いた年賀状
+review: ai-checked
+start: open
+readings:
+  年賀状: ねんがじょう
+  年賀はがき: ねんがはがき
+  美咲: みさき
+  高橋: たかはし
+  木村: きむら
+  旧姓: きゅうせい
+  松の内: まつのうち
+  寒中見舞い: かんちゅうみまい
+  令和九年: れいわくねん
+  元旦: がんたん
+  元日: がんじつ
+  宛て: あて
+  宛名: あてな
+  筆ペン: ふでぺん
+  二日: ふつか
+  三日: みっか
+  七日: なのか
+  三枚: さんまい
+  年賀状じまい: ねんがじょうじまい
+  一番: いちばん
+  表: おもて
+  二人: ふたり
+  角: かど
+senses:
+  年賀はがき: 1468270              # 年賀はがきなら: "New Year's postcard"
+  年賀状じまい: { gloss: "stopping sending New Year's cards (for good)" }
+  宛て: { id: 1448820, sense: 7 }  # あなた宛ての年賀状: "addressed to"
+  返事: 1512220                    # 返事の年賀状: "reply; answer"
+nodes:
+  open:
+    type: line
+    text: 夜。晩ご飯のあと、こたつでみかんを食べていると、母が年賀状を何枚か持ってきた。
+    source: authored
+    hints:
+      ja: 夜、ご飯を食べたあと、こたつに入っています。お母さんが、年賀状を持ってきました。
+      note: 「こたつ」＝テーブルの下が温かくなる、冬の家具。「何枚か」＝少しの数（何枚かはっきり言わない）。
+      en: Night. After dinner, while I was eating mandarins under the kotatsu, Mum brought over a few New Year's cards.
+    teach: { words: [こたつ] }
+    next: mama_cards
+
+  mama_cards:
+    type: line
+    speaker: mama
+    text: はい、これ、あなた宛ての年賀状。元日に届いてたんだけど、みんな来てて忙しかったから、渡すのを忘れてたの。ごめんね。
+    source: authored
+    hints:
+      ja: あなたに来た年賀状です。一月一日に来ましたが、お母さんは忙しくて、渡すのを忘れていました。
+      note: 「〜宛て」＝〜に送られた。「元日」＝一月一日。「届いてた」＝届いていた。「渡す」＝手から手へ、あげる。
+      en: Here, these are New Year's cards addressed to you. They came on New Year's Day, but everyone was here and it was so busy that I forgot to give them to you. Sorry.
+    teach: { words: [宛て] }
+    next: mama_two
+
+  mama_two:
+    type: line
+    speaker: mama
+    text: 今日は二日だから、年賀状の配達はお休みなのよ。明日、また何か来るかもね。
+    source: authored
+    hints:
+      ja: 一月二日は、年賀状が来ません。明日、また来るかもしれません。
+      note: 「配達」＝郵便などを、家まで届けること。一月二日は、年賀状の配達がありません（三日からまた来ます）。
+      en: It's the 2nd today, so there's no New Year's card delivery. Maybe something else will come tomorrow.
+    teach: { words: [配達] }
+    next: flat
+
+  flat:
+    type: line
+    text: 会社の人や大学の友達には、アパートの住所で出した。返事の年賀状は、アパートの郵便受けに届いているはずだ。三日に帰ってから、ゆっくり読もう。
+    source: authored
+    hints:
+      ja: 会社の人の年賀状は、町のアパートに届いています。帰ってから読みます。
+      note: 「返事」＝もらった手紙などに答えること。「郵便受け」＝郵便を入れてもらう箱。「〜はずだ」＝きっとそうだ（理由があって思う）。
+      en: I sent my cards to people at work and my university friend with my flat's address. Their replies should be in the letterbox at the flat. I'll read them properly when I'm back on the 3rd.
+    variants:
+      - when: { player: female, partner: male }
+        text: 会社の人や大学の友達、ハルトには、アパートの住所で出した。返事の年賀状は、アパートの郵便受けに届いているはずだ。三日に帰ってから、ゆっくり読もう。
+        hints:
+          ja: 会社の人やハルトの年賀状は、町のアパートに届いています。帰ってから読みます。
+          note: 「返事」＝もらった手紙などに答えること。「郵便受け」＝郵便を入れてもらう箱。「〜はずだ」＝きっとそうだ（理由があって思う）。
+          en: I sent my cards to people at work, my university friend and Haruto with my flat's address. Their replies should be in the letterbox at the flat. I'll read them properly when I'm back on the 3rd.
+    teach: { words: [返事, 郵便受け] }
+    next: here
+
+  here:
+    type: line
+    text: 実家に届くのは、実家の住所しか知らない昔の友達からの年賀状だ。今年は、一枚だけだった。
+    source: authored
+    hints:
+      ja: 実家には、昔の友達から年賀状が来ます。その友達は、実家の住所だけ知っています。
+      note: 「実家の住所しか知らない昔の友達」＝「友達」を前から説明しています（関係節）。「〜しか〜ない」＝それだけ。「昔」＝ずっと前。
+      en: The cards that come to my parents' place are from old friends who only know this address. This year there was just one.
+    teach: { words: [昔], grammar: [g-kankeisetsu] }
+    next: card
+
+  card:
+    type: line
+    style: document
+    text: |-
+      あけましておめでとう！
+      昨年、結婚しました。
+      今は、夫と二人で市内に住んでいます。
+      近くに来たら、ぜひ遊びに来てね。
+      今年こそ会おうね！
+      令和九年　元旦
+      高橋美咲（旧姓　木村）
+    source: authored
+    hints:
+      ja: 友達の美咲さんは、去年結婚しました。今は夫と、この町に住んでいます。「今年は会おうね」と書いてあります。
+      note: 「結婚」＝夫婦になること。「夫」＝結婚している男の人（自分の）。「市内」＝同じ市の中。「〜こそ」＝ほかの時ではなく、それを強く言う。「旧姓」＝結婚する前の名字。
+      en: "Happy New Year! I got married last year. My husband and I now live here in the city. Come and visit if you're nearby. Let's definitely meet up this year! Reiwa 9, New Year's Day. Misaki Takahashi (née Kimura)"
+    teach: { words: [結婚, 市内, 旧姓] }
+    next: react
+
+  react:
+    type: line
+    text: 高校の時の友達の美咲だ。結婚したんだ！ 木村美咲が、高橋美咲になった。……美咲には、まだ出していない。
+    source: authored
+    hints:
+      ja: 高校の友達の美咲です。結婚して、名前が変わりました。あなたは、美咲に年賀状を送っていません。
+      note: 「名字が変わる」＝結婚などで、家の名前がちがうものになる。「まだ出していない」＝今の時点で、出していない（これから出すかもしれない）。
+      en: It's Misaki, my friend from high school. She got married! Misaki Kimura has become Misaki Takahashi. …And I haven't sent her one.
+    teach: { grammar: [g-mada-te-inai] }
+    next: mama_q
+
+  mama_q:
+    type: line
+    speaker: mama
+    text: 美咲ちゃん、結婚したのね。おめでたいわね。あなた、美咲ちゃんには年賀状、出したの？
+    source: authored
+    hints:
+      ja: お母さんは、美咲さんに年賀状を送ったか、聞いています。
+      note: 「おめでたい」＝お祝いしたい、よいことだ。「出したの？」＝送ったの？
+      en: So Misaki got married. How lovely. Did you send Misaki a card?
+    teach: { words: [おめでたい] }
+    next: not_sent
+
+  # Only one answer fits (canon: 美咲 was not on her day-20 list), so there is no branch; はい／出した is rejected.
+  not_sent:
+    type: input
+    text: 母に、正直に答えよう。
+    source: authored
+    hints:
+      ja: 「まだ出していない」と言いましょう。
+      note: 「まだ〜ていない」＝今の時点で、まだしていない。「出す」＝はがきなどを送る。
+      en: Answer Mum honestly. ("I haven't sent one yet.")
+    accept:
+      - prefix: ['', ううん、, いや、, 実は、, ううん、実は, それが、, しまった、, いいえ、]
+        core: [まだ出していない, 出していない, まだ出していません, 出していません, 出していないの, まだ出していないの, 出すのを忘れていた, 忘れていた, まだ書いていない, 書いていない, 出していなかった, 出さなかった, 美咲には出していない, 美咲には出していなかった, 美咲にはまだ出していない, まだ, 住所を知らなかったから、出していない, 住所が分からなくて、出していない, 出していない。どうしよう, 出していない。今から書く, まだ出していない。これから書く]
+    next: mama_advice
+
+  mama_advice:
+    type: line
+    speaker: mama
+    text: じゃあ、早めに返事を出したほうがいいよ。松の内、七日ぐらいまでに届けば大丈夫だから。
+    source: authored
+    hints:
+      ja: すぐ返事を書くといいです。一月七日ごろまでに届けば、問題ありません。
+      note: 「〜たほうがいい」＝そうするといい（アドバイス）。「早め」＝いつもより少し早く。「松の内」＝お正月の飾りを出しておく間（ふつう一月七日まで。十五日までの地方もあります）。
+      en: Then you'd better send a reply soon. It's fine as long as it arrives within the New Year period, by about the 7th.
+    teach: { words: [早め, 松の内], grammar: [g-ta-hou-ga-ii] }
+    next: kanchu
+
+  kanchu:
+    type: line
+    speaker: mama
+    text: 七日を過ぎたら、年賀状じゃなくて、寒中見舞いにするのよ。
+    source: authored
+    hints:
+      ja: 一月七日のあとは、年賀状ではなく、冬のあいさつのはがきを出します。
+      note: 「過ぎる」＝その時より後になる。「寒中見舞い」＝寒い時期に、相手の様子をたずねる手紙やはがき。松の内のあとは、年賀状の代わりに出します。
+      en: After the 7th, you send a midwinter greeting card instead of a New Year's card.
+    teach: { words: [過ぎる, 寒中見舞い] }
+    next: chichi_cards
+
+  chichi_cards:
+    type: line
+    speaker: chichi
+    text: 年賀はがきなら、私のが三枚余っています。筆ペンもありますから、使ってください。
+    source: authored
+    hints:
+      ja: お父さんの年賀はがきが、三枚残っています。書くペンもあります。
+      note: 「余る」＝使ったあと、まだ残っている。「筆ペン」＝筆のような字が書けるペン。
+      en: If it's New Year's postcards you need, I have three left over. There's a brush pen too, so please use them.
+    teach: { words: [余る, 筆ペン] }
+    next: first_line
+
+  # Option 3 is the etiquette slip (opening with "I forgot to send you one"); its en does not give it away.
+  first_line:
+    type: choice
+    text: 美咲への返事。最初に、何を書こう。
+    source: authored
+    hints:
+      ja: 返事の年賀状の、はじめの言葉を選びましょう。
+      note: 返事の年賀状は、「あけましておめでとう」や「年賀状ありがとう」から始めることが多いです。
+      en: My reply to Misaki. What shall I write first?
+    options:
+      - text: あけましておめでとう！ 年賀状、ありがとう。
+        en: "Happy New Year! Thank you for your card."
+        next: reply
+      - text: あけましておめでとう！ 結婚、おめでとう！
+        en: "Happy New Year! Congratulations on getting married!"
+        next: reply
+      - text: ごめん、美咲に出すのを忘れてた！
+        en: "Sorry, I forgot to send you one!"
+        next: first_again
+        etiquette:
+          ja: 「出すのを忘れていた」と書くと、相手のことを忘れていたように読めて、さびしく思う人もいます。返事の年賀状は、「あけましておめでとう」や「年賀状ありがとう」から書き始めるのがふつうです。遅れたことは、書かなくてもかまいません。
+          en: Writing "I forgot to send you one" can read as if you had forgotten the person, and some people would feel a little hurt. A reply card usually starts with "Happy New Year" or "thank you for your card"; you needn't mention that yours is late.
+
+  # After the slip: only the two remaining options.
+  first_again:
+    type: choice
+    text: ……「忘れてた」は、ちょっとさびしいかな。お礼から書こう。
+    source: authored
+    hints:
+      ja: 残りの二つから、選びましょう。
+      note: 「お礼」＝ありがとうの気持ち。
+      en: …"I forgot" might sound a bit sad. I'll start with thanks.
+    options:
+      - text: あけましておめでとう！ 年賀状、ありがとう。
+        en: "Happy New Year! Thank you for your card."
+        next: reply
+      - text: あけましておめでとう！ 結婚、おめでとう！
+        en: "Happy New Year! Congratulations on getting married!"
+        next: reply
+
+  # The target: answering 今年こそ会おうね. Every warm yes is accepted (with or without a time: 春に, 帰ってきたら…).
+  reply:
+    type: input
+    text: 次は、美咲の「今年こそ会おうね！」への返事。
+    source: authored
+    hints:
+      ja: 「今年こそ会おうね」と書きましょう。「ぜひ」や「うん」をつけてもいいです。
+      note: 「〜こそ」＝ほかではなく、それを強く言う。「会おう」＝会うことを、さそう形。
+      en: "Next, my answer to Misaki's \"Let's definitely meet up this year!\" (Write the same back: 今年こそ会おうね.)"
+    accept:
+      - prefix: ['', うん、, うん、ぜひ, ぜひ, 本当に, 絶対, 私も会いたい。, 会いたいね。, こっちに帰ったら, 今度帰ったら, 春に, 夏に, 次に帰ったら, 結婚のお祝いもしたいから、, お祝いもしたいし、]
+        core: [今年こそ会おうね, 今年こそ会おう, 今年は会おうね, 今年は会おう, 会おうね, 会おう, 今年こそ会いたいね, 今年は会いたいね, 会いたいね, 絶対会おうね, ぜひ会おう, 今年こそ会いましょう, 会いましょう, 会いに行くね, 遊びに行くね, 連絡するね, 遊びに行かせてね]
+      - prefix: [今年こそ会おうね。, 今年は会おうね。, ぜひ会おう。]
+        core: [連絡するね, 帰ったら連絡するね, また連絡するね, お幸せに, 結婚おめでとう, 楽しみにしています, 楽しみにしてるね]
+    next: address
+
+  # The target: the new surname (高橋美咲様). The old surname 木村美咲様 is a natural slip (it's the name she knows): it
+  # branches to kimura_note, which explains and rewrites it, then rejoins.
+  address:
+    type: input
+    text: はがきの表に、美咲の新しい住所と名前を書く。住所は、美咲のはがきに書いてある。名前は……。
+    source: authored
+    hints:
+      ja: 美咲は結婚して、名字が変わりました。新しい名字で、「高橋美咲様」と書きましょう。
+      note: 「表」＝はがきの、住所と名前を書く方。「〜と書いてある」＝（誰かが書いて）そこに字がある。「様」＝はがきや手紙の宛名につける言葉。
+      en: On the front of the card I write Misaki's new address and name. The address is on her card. As for the name… (Write her new name with 様.)
+    accept:
+      - 高橋美咲様
+      - 高橋美咲さま
+      - 高橋美咲さん
+      - 高橋様
+      - 高橋美咲
+    next: written
+    branches:
+      - accept: [木村美咲様, 木村美咲さま, 木村美咲さん, 木村美咲, 木村様]
+        next: kimura_note
+
+  kimura_note:
+    type: line
+    text: ……あ、違う。美咲は結婚して、名字が高橋に変わったんだった。はがきの「高橋美咲（旧姓　木村）」を見て、「高橋美咲様」と書き直した。
+    source: authored
+    hints:
+      ja: 美咲の名字は、もう「木村」ではありません。新しい名字の「高橋」で書きました。
+      note: 「名字」＝家の名前（高橋、木村など）。「書き直す」＝もう一度、正しく書く。「旧姓」のほうは、結婚する前の名字です。
+      en: "…Oh, no. Misaki got married and her surname changed to Takahashi. Looking at \"Takahashi Misaki (née Kimura)\" on her card, I rewrote it as 高橋美咲様."
+    teach: { words: [名字] }
+    next: written
+
+  written:
+    type: line
+    text: 筆ペンで、一字ずつていねいに書いた。字はあまり上手じゃないけど、美咲なら笑って読んでくれるだろう。
+    source: authored
+    hints:
+      ja: ペンで、ゆっくりきれいに書きました。美咲は、きっと喜んで読みます。
+      note: 「一字ずつ」＝字を一つ一つ。「〜てくれるだろう」＝きっと〜してくれると思う。
+      en: I wrote it carefully with the brush pen, one character at a time. My handwriting isn't great, but Misaki will read it with a smile.
+    next: obaachan
+
+  obaachan:
+    type: line
+    speaker: obaachan
+    text: 今年は、スマホにも「あけましておめでとう」がたくさん来たのよ。でも、やっぱり、はがきが届くと、うれしいねえ。
+    source: authored
+    hints:
+      ja: おばあちゃんは、スマホでも新年のメッセージをもらいました。でも、はがきのほうがうれしいです。
+      note: 「やっぱり」＝前から思っていたとおり（「やはり」の話し言葉）。「〜ねえ」＝気持ちをこめた、おばあちゃんらしい言い方。
+      en: This year I got lots of "Happy New Year"s on my smartphone too. But still, it's nice when a card arrives, isn't it.
+    teach: { words: [やっぱり] }
+    next: chichi_jimai
+
+  chichi_jimai:
+    type: line
+    speaker: chichi
+    text: 私は、来年から少し減らそうと思っています。最近は、「年賀状じまい」をする人も多いそうですね。
+    source: authored
+    hints:
+      ja: お父さんは、年賀状を出す数を少なくしたいです。年賀状をやめる人も増えています。
+      note: 「減らす」＝数を少なくする。「〜ようと思っています」＝そうするつもりです。「年賀状じまい」＝年賀状を出すのを、もうやめること。
+      en: I'm thinking of cutting down a little from next year. They say lots of people are giving up New Year's cards these days.
+    teach: { words: [減らす], grammar: [g-you-to-omotte-iru] }
+    next: post
+
+  post:
+    type: line
+    text: コートを着て、角のポストまで出しに行った。明日の朝一番に集めに来るそうだ。空を見ると、星がとてもきれいだった。
+    source: authored
+    hints:
+      ja: 外に出て、近くのポストにはがきを入れました。明日の朝、郵便局の人が取りに来ます。
+      note: 「ポスト」＝手紙やはがきを入れる、道にある箱。「角」＝道が曲がる所。「集める」＝一つの所に持ってくる。「朝一番」＝朝の最初。
+      en: I put on my coat and went to post it at the postbox on the corner. They say it's collected first thing tomorrow morning. When I looked up, the stars were beautiful.
+    teach: { words: [ポスト, 集める] }
+    next: done
+
+  done:
+    type: end

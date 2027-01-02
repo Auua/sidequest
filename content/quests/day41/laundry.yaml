@@ -1,0 +1,383 @@
+# Day 41, 昼 at the コインランドリー by the station (Saturday 9 January): washing her winter 毛布, which is too big for
+# her small washing machine at home (day3-noise: she has one). An away place from the station (`coin-laundry`, plan
+# ruling 4). All profiles.
+# Flow: arrive (毛布 in a big bag; why she came) → inside (washer-dryers in a row; the instructions on the wall) → sign
+#   (document: the 洗濯乾燥機 instructions; 押すだけで、乾燥まで全部終わります; 標準 八百円 約六十分, 毛布 千円 約七十分;
+#   detergent automatic; 百円玉 only; take it out straight away) → easy (at home it takes a day to dry) → coins (千円札 →
+#   百円玉十枚 at the 両替機) → open (the only big machine has someone's washing in it) → notice (dry already: ようだ,
+#   みたい) → staff_in (the 店の人 comes out with a mop) → ask_staff (typed target: 誰かの洗濯物が残っているようです／
+#   みたいです; a plain 洗濯物が残っています(んですが) is correct and branches to staff_plain, where the 店の人 models
+#   ようですね) → staff_keep (she keeps it; 百円玉を入れるだけでいい) → how_long (typed: reading the sign aloud, 七十分です;
+#   一時間ちょっと／一時間くらい branches to time_rough) → start (これだけで) → wait (choice; etiquette: shopping till the
+#   evening without minding the end time is the slip; wait_again offers the three others) → back (seventy minutes later;
+#   the washing is gone) → owner (the owner, a family, came for it: ようでした) → owner_reply (choice, both fine) →
+#   fluffy (お日様みたいな匂い) → home → end.
+# Grammar: g-dake-de (new note, vault "Vだけで (pelkastaan tekemalla)"): sign, easy, staff_keep, staff_plain, start.
+#   g-you-desu (new note, vault "普通形ようです (havaintoon perustuva paattely)"): notice, staff_yes, staff_plain, owner,
+#   her typed ask_staff answer. g-mitai (new note, vault "～みたいだ・～みたいな・～みたいに (puhekielinen vertailu)"):
+#   notice (残っているみたい: the guess), fluffy (お日様みたいな: the likeness), her typed ask_staff answer.
+#   Ruling 5: ようです and みたい, also taught in the f-m day41-friends, are taught here for every profile.
+#   Review: g-te-aru (inside), g-to-kaite-aru (how_long: 七十分と書いてあります), g-te-oku (staff_keep).
+# Carried over: 洗濯機, 洗濯物 (day3-noise), 預かる (day35-back).
+# Speech: the 店の人 (a walk-on, older woman who runs the laundry) polite です／ます with 〜ね／〜よ; the player polite to her.
+# Etiquette point: the sign asks people to take their washing out as soon as it finishes; leaving it for hours keeps the
+#   big machine from the next person (as she has just seen). Hedged: being a few minutes late is normal.
+# Flags: sets laundry_wait = cafe | super | bench (how she spent the seventy minutes), laundry_done = true. Reads none.
+# New canon (docs/canon.md "Day 41 laundry"): the コインランドリー by the station (unmanned most of the time; the owner,
+#   an older woman, comes by to clean). Washer-dryers: 標準コース 八百円 約六十分, 毛布コース 千円 約七十分; detergent and
+#   softener automatic; 百円玉 only (両替機 by the entrance); dryer-only machines exist. Her home machine is too small for
+#   the winter 毛布. Someone had left dry washing (children's clothes: a family) in the only big machine; the owner kept
+#   it and the family came back for it.
+# Typed answers in full forms; the engine strips fillers (あの、 すみません、) and a final ね／よ. A bare はい or a bare
+#   洗濯物 says nothing and is in no list.
+# validate warnings kept: prices and durations (八百円, 千円, 六十分, 七十分; merged so they read right, not headwords).
+id: day41-laundry
+title: 昼・コインランドリー
+review: ai-checked
+start: arrive
+readings:
+  コインランドリー: こいんらんどりー   # one word; kuromoji splits it
+  毛布: もうふ
+  洗濯機: せんたくき
+  洗濯物: せんたくもの
+  乾燥機: かんそうき
+  標準: ひょうじゅん
+  八百円: はっぴゃくえん
+  千円: せんえん
+  六十分: ろくじゅっぷん
+  七十分: ななじゅっぷん
+  約: やく
+  柔軟剤: じゅうなんざい
+  両替機: りょうがえき
+  千円札: せんえんさつ
+  百円玉: ひゃくえんだま
+  十枚: じゅうまい
+  一台: いちだい
+  一日: いちにち
+  一時間: いちじかん
+  持ち主: もちぬし
+  お日様: おひさま
+  入口: いりぐち
+  今夜: こんや
+  駅前: えきまえ
+  自動: じどう
+  乾燥: かんそう
+  その間: そのあいだ            # "meanwhile" (そのかん otherwise)
+  台: だい                      # 台の上 (たい otherwise)
+  方: かた                      # 持ち主の方: polite "person" (ほう otherwise)
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  回る: { id: 1604300, sense: 1 }      # 毛布が回る: "to turn, to rotate"
+  替える: { id: 1589780, sense: 2 }    # 千円札を百円玉に替える: "to exchange"
+  預かる: { id: 1544970, sense: 1 }    # 洗濯物を預かる: "to look after, to keep", as in day35-back
+  乾く: 1209650                       # "to get dry"
+  干す: { id: 1603510, sense: 1 }      # ベランダに干す: "to air, to dry"
+  並ぶ: { id: 1508380, sense: 1 }      # 機械が並ぶ: "to line up, to stand in a row"
+  たつ: 1251100                       # 時間がたつ: 経つ "to pass (of time)"
+  だいぶ: 1414920                     # 大分 "considerably"
+  年配: { id: 1469090, sense: 2 }      # 年配の女の人: "elderly"
+  台: { id: 1412560, sense: 1 }        # 台の上: "stand, counter"
+  コインランドリー: 1049890            # "laundromat"
+nodes:
+  arrive:
+    type: line
+    text: 土曜日の昼。冬の毛布を大きい袋に入れて、駅前のコインランドリーに来た。家の洗濯機は小さくて、毛布が入らないのだ。
+    source: authored
+    hints:
+      ja: 土曜日です。毛布を洗いに、駅の近くの、お金を入れて使う洗濯の店に来ました。家の洗濯機には、毛布が入りません。
+      note: 「コインランドリー」＝お金を入れて使う洗濯機がある店。「〜のだ」＝理由を説明する言い方。
+      en: Saturday, midday. I've put my winter blanket in a big bag and come to the coin laundry by the station. My washing machine at home is small, and the blanket doesn't fit.
+    teach: { words: [毛布, 洗濯機, コインランドリー] }
+    next: inside
+
+  inside:
+    type: line
+    text: 中は暖かい。大きい洗濯機と乾燥機がずらっと並んでいて、ぐるぐる回っているのもある。壁に、使い方の紙が貼ってある。
+    source: authored
+    hints:
+      ja: 店の中には、洗濯機と、服をかわかす機械がたくさんあります。壁に、使い方が書いてある紙があります。
+      note: 「乾燥機」＝洗った物をかわかす機械。「ずらっと並ぶ」＝たくさん一列にある。「貼ってある」＝だれかが貼って、そのままになっている。
+      en: It's warm inside. Big washing machines and dryers stand in a long row, and some are spinning round and round. On the wall there's a sheet with the instructions.
+    teach: { words: [乾燥機, 並ぶ, 回る], grammar: [g-te-aru] }
+    next: sign
+
+  sign:
+    type: line
+    style: document
+    text: |-
+      【洗濯乾燥機の使い方】
+      一、洗濯物を入れて、ドアを閉めます。
+      二、コースを選びます。
+      　標準コース　八百円（約六十分）
+      　毛布コース　千円（約七十分）
+      三、百円玉を入れて、スタートを押すだけで、乾燥まで全部終わります。
+      ※洗剤・柔軟剤は自動で入ります。
+      ※百円玉だけ使えます。
+      ※終わったら、すぐに取り出してください。
+    source: authored
+    hints:
+      ja: 洗濯物を入れて、コースを選んで、お金を入れてスタートを押します。それで、かわかすところまで終わります。洗剤は機械が入れます。終わったら、すぐに出しましょう。
+      note: 「〜だけで」＝ほかに何もしなくても。「乾燥」＝かわかすこと。「洗剤」＝洗う時に使う石けんのような物。「自動で」＝機械が自分で。「取り出す」＝中から出す。
+      en: "[How to use the washer-dryer] 1. Put your washing in and close the door. 2. Choose a course. Standard course: 800 yen (about 60 minutes). Blanket course: 1,000 yen (about 70 minutes). 3. Just put in 100-yen coins and press Start, and everything is done, right through drying. * Detergent and fabric softener are added automatically. * 100-yen coins only. * Please take your washing out as soon as it finishes."
+    teach: { words: [乾燥, 洗剤, 自動, 取り出す], grammar: [g-dake-de] }
+    next: easy
+
+  easy:
+    type: line
+    text: スタートを押すだけで、乾燥まで？ 家では、洗ってからベランダに干すから、乾くまで一日かかる。洗剤も、持ってこなくてよかったんだ。
+    source: authored
+    hints:
+      ja: ボタンを一回押せば、かわかすところまで機械がします。家だと、外に干して、かわくまで長い時間がかかります。
+      note: 「押すだけで」＝押すこと一つで、ほかに何もしなくても。「干す」＝洗った物を外に出して、かわかす。「乾く」＝水がなくなる。
+      en: Just press Start and it goes right through drying? At home I wash things and hang them on the balcony, so it takes a whole day for them to dry. And I didn't need to bring detergent either.
+    teach: { words: [干す, 乾く], grammar: [g-dake-de] }
+    next: coins
+
+  coins:
+    type: line
+    text: でも、財布には千円札しかない。入口の横の両替機で、千円札を百円玉十枚に替えた。
+    source: authored
+    hints:
+      ja: 百円玉がありません。入口の近くの機械で、千円札を百円玉にしました。
+      note: 「両替機」＝お札を小さいお金にかえる機械。「替える」＝別のお金にする。「百円玉」＝百円のお金（コイン）。
+      en: But all I have in my wallet is a 1,000-yen note. At the change machine by the entrance, I changed it into ten 100-yen coins.
+    teach: { words: [両替機, 替える, 百円玉] }
+    next: open
+
+  open:
+    type: line
+    text: 毛布が入る大きい洗濯乾燥機は、一台だけだ。ドアを開けると……あれ？ 中に、タオルや子どもの服が入っている。
+    source: authored
+    hints:
+      ja: 大きい機械は一つしかありません。開けると、中にだれかの服が入っていました。
+      note: 「一台」＝機械を数える言い方。「〜だけ」＝それより多くない。
+      en: There's only one washer-dryer big enough for a blanket. I open the door and... huh? There are towels and children's clothes inside.
+    teach: { words: [一台] }
+    next: notice
+
+  notice:
+    type: line
+    text: そっと触ってみると、もう乾いている。終わってから、だいぶ時間がたっているようだ。だれかが、取りに来るのを忘れたみたい。
+    source: authored
+    hints:
+      ja: 服はもうかわいています。ずっと前に終わったと思います。だれかが、取りに来ていないと思います。
+      note: 「〜ようだ」＝見たこと、さわったことから考える言い方。「〜みたい」＝「ようだ」の話し言葉。「時間がたつ」＝時間が過ぎる。
+      en: I touch them gently, and they're already dry. It seems quite a while has passed since it finished. Looks like someone forgot to come back for it.
+    teach: { words: [触る, たつ], grammar: [g-you-desu, g-mitai] }
+    next: staff_in
+
+  staff_in:
+    type: line
+    text: その時、奥のドアから、モップを持った年配の女の人が出てきた。この店の人みたいだ。「こんにちは。何かお困りですか？」
+    source: authored
+    hints:
+      ja: お店の人が来て、「何か困っていますか」と聞きました。
+      note: 「年配」＝年を取っている（ていねいな言い方）。「お困りですか」＝「困っていますか」のていねいな言い方。
+      en: Just then, an older woman holding a mop comes out of the door at the back. She seems to be the owner. "Hello. Is something the matter?"
+    teach: { words: [年配], grammar: [g-mitai] }
+    next: ask_staff
+
+  # The target: 誰かの洗濯物が残っているようです／みたいです (also 入っている, 忘れ物がある, 誰かが…忘れた, with この洗濯機に
+  # in front). A plain statement (洗濯物が残っています／入っているんですが) is correct Japanese and branches to staff_plain,
+  # where the 店の人 looks and models ようですね. Only the ask is drilled; a bare 洗濯物 or はい is in no list.
+  ask_staff:
+    type: input
+    text: 大きい洗濯機に、だれかの洗濯物が残っている。見て分かったことを、お店の人に伝えよう。
+    source: authored
+    hints:
+      ja: 「誰かの洗濯物が残っているようです」と言いましょう。「みたいです」でもいいです。
+      note: 見たことから考えた時は「普通形＋ようです」。話し言葉では「〜みたいです」。「残っている」＝まだそこにある。
+      en: Someone's washing is still in the big machine. Tell the owner what you've noticed. (Say it seems someone's washing has been left in it.)
+    accept:
+      - prefix: ['', この洗濯機に、, この洗濯機、, この中に、, 中に、, この大きい洗濯機に、]
+        core: [誰かの洗濯物が残っているようです, 誰かの洗濯物が残っているみたいです, 洗濯物が残っているようです, 洗濯物が残っているみたいです, 誰かの洗濯物が入っているようです, 誰かの洗濯物が入っているみたいです, 洗濯物が入っているようです, 洗濯物が入っているみたいです, 忘れ物があるようです, 忘れ物があるみたいです, 誰かの忘れ物があるようです, 誰かの忘れ物があるみたいです, 誰かの洗濯物が残っているようですが, 誰かの洗濯物が残っているようですけど, 洗濯物が残っているようですが, 洗濯物が残っているようですけど, 誰かの洗濯物が残っているみたいですけど, 洗濯物が残っているみたいですけど, 誰かの洗濯物が入っているようですが, 洗濯物が入っているみたいですけど, 洗濯物が残っているみたいなんですが, 洗濯物が入っているみたいなんですが]
+      - prefix: ['', 誰かが、]
+        core: [洗濯物を忘れたようです, 洗濯物を忘れたみたいです, 洗濯物を取りに来ていないようです, 洗濯物を取りに来ていないみたいです, 取りに来るのを忘れたようです, 取りに来るのを忘れたみたいです]
+    next: staff_yes
+    branches:
+      - accept:
+          - prefix: ['', この洗濯機に、, この中に、, 中に、]
+            core: [誰かの洗濯物が残っています, 洗濯物が残っています, 誰かの洗濯物が入っています, 洗濯物が入っています, 洗濯物が残っているんですが, 洗濯物が入っているんですが, 誰かの洗濯物が残っているんですが, 誰かの洗濯物が入っているんですが, 洗濯物が残っているんですけど, 洗濯物が入っているんですけど, 誰かの洗濯物が残っているんですけど, 洗濯物があります, 洗濯物があるんですが, 忘れ物があります, 忘れ物があるんですが, 誰かの洗濯物があります]
+        next: staff_plain
+
+  staff_yes:
+    type: line
+    speaker: 店の人
+    text: あら、本当。もう乾いていますね。終わってから、だいぶたっているようです。
+    source: authored
+    hints:
+      ja: お店の人も見ました。服はかわいています。ずっと前に終わったと思っています。
+      note: 「〜ようです」＝見たことから考える、ていねいな言い方。「だいぶ」＝かなり。
+      en: Oh, so there is. It's dry already. It looks like it finished quite a while ago.
+    teach: { words: [だいぶ], grammar: [g-you-desu] }
+    next: staff_keep
+
+  staff_plain:
+    type: line
+    speaker: 店の人
+    text: あら、本当。もう乾いていますね。前のお客さんが、取りに来るのを忘れたようですね。
+    source: authored
+    hints:
+      ja: お店の人も見ました。前に使った人が、取りに来るのを忘れたと思っています。
+      note: 見たことから考えた時は「〜ようです」。「前のお客さん」＝前にこの機械を使った人。
+      en: Oh, so there is. It's dry already. It seems the last customer forgot to come back for it.
+    teach: { grammar: [g-you-desu] }
+    next: staff_keep
+
+  staff_keep:
+    type: line
+    speaker: 店の人
+    text: これは、こちらで預かっておきますね。毛布ですか？ この機械なら、毛布コースを選んで、百円玉を入れるだけでいいですよ。
+    source: authored
+    hints:
+      ja: お店の人が、服を出して持っていてくれます。毛布コースを選んで、お金を入れれば、それでいいです。
+      note: 「預かる」＝人の物を、しばらく持っている。「〜ておく」＝あとのために、今する。「入れるだけでいい」＝ほかのことはしなくていい。
+      en: I'll look after these for now. A blanket, is it? With this machine, you just choose the blanket course and put in your 100-yen coins.
+    teach: { words: [預かる], grammar: [g-te-oku, g-dake-de] }
+    next: how_long
+
+  # Reading the sign aloud to check: 七十分 (also 約七十分, 一時間十分, with くらい／ぐらい, かかります, と書いてあります).
+  # A rounder 一時間くらい／一時間ちょっと is a natural answer and branches to time_rough, where the owner says 七十分.
+  how_long:
+    type: input
+    text: 「どのくらいかかりますか？」と聞くと、お店の人は壁の紙を指さした。毛布コースの時間を読んで、確かめよう。
+    source: authored
+    hints:
+      ja: 紙には「毛布コース　千円（約七十分）」と書いてあります。「七十分ですね」と言いましょう。
+      note: 「約」＝だいたい。書いてあることを伝える時は「〜と書いてあります」。
+      en: When I ask how long it takes, the owner points at the sheet on the wall. Read the blanket course's time to check. (About seventy minutes.)
+    accept:
+      - prefix: ['', 毛布コースは、]
+        core: [七十分です, 約七十分です, 七十分くらいです, 七十分ぐらいです, 七十分かかります, 約七十分かかります, 七十分くらいかかります, 七十分ぐらいかかります, 七十分と書いてあります, 約七十分と書いてあります, 七十分ですか, 一時間十分です, 一時間十分くらいです, 一時間十分ぐらいです, 一時間十分かかります, 一時間十分くらいかかります, 七十分くらいですか, 七十分なんですね, 七十分, 約七十分, 七十分って書いてあります, 約七十分って書いてあります, 七十分かかるんですね, 七十分かかるんですか, 一時間十分ですか, 一時間十分と書いてあります]
+    next: start
+    branches:
+      - accept:
+          - prefix: ['', 毛布コースは、]
+            core: [一時間くらいです, 一時間ぐらいです, 一時間ちょっとです, 一時間ちょっとかかります, 一時間くらいかかります, 一時間ぐらいかかります, 一時間ぐらいですか, 一時間くらいですか, 一時間ちょっとですか]
+        next: time_rough
+
+  time_rough:
+    type: line
+    speaker: 店の人
+    text: そうですね、毛布コースは七十分くらいです。乾燥まで入っていますから、戻ってきたら、もうふかふかですよ。
+    source: authored
+    hints:
+      ja: 毛布コースは七十分ぐらいかかります。かわかすところまで終わります。
+      note: 「約七十分」＝だいたい七十分。「ふかふか」＝やわらかくて、ふくらんでいる様子。
+      en: That's right, the blanket course is about seventy minutes. Drying's included, so when you come back it'll be nice and fluffy.
+    next: start
+
+  start:
+    type: line
+    text: 毛布を入れてドアを閉め、毛布コースを選んで、百円玉を十枚入れた。スタートを押すと、毛布がゆっくり回り始めた。本当に、これだけでいいんだ。
+    source: authored
+    hints:
+      ja: 毛布を入れて、お金を入れて、ボタンを押しました。それだけで、機械が動き始めました。
+      note: 「これだけで」＝これ一つで、ほかに何もしなくても（N＋だけで）。「回り始める」＝回ることがスタートする。
+      en: I put the blanket in, closed the door, chose the blanket course and put in ten 100-yen coins. I pressed Start, and the blanket began to turn slowly. It really is that simple.
+    teach: { grammar: [g-dake-de] }
+    next: wait
+
+  wait:
+    type: choice
+    text: 七十分。その間、どうしよう？
+    source: authored
+    hints:
+      ja: 終わるまで七十分あります。何をするか決めましょう。紙には「終わったら、すぐに取り出してください」と書いてありました。
+      note: 「その間」＝それが終わるまでの時間。
+      en: Seventy minutes. What should I do in the meantime?
+    options:
+      - text: 駅前のカフェで、コーヒーを飲みながら待つ。
+        en: Wait at the café by the station over a coffee.
+        next: back
+        effects: { flags: { laundry_wait: cafe } }
+      - text: スーパーで買い物をする。七十分後に、スマホのアラームをかけておく。
+        en: Do some shopping at the supermarket, with a phone alarm set for seventy minutes.
+        next: back
+        effects: { flags: { laundry_wait: super } }
+      - text: ここのベンチに座って、本を読みながら待つ。
+        en: Sit on the bench here and read a book while I wait.
+        next: back
+        effects: { flags: { laundry_wait: bench } }
+      - text: 時間は気にしないで、夕方まで駅ビルで買い物する。
+        en: Not worry about the time and shop in the station building until the evening.
+        next: wait_again
+        etiquette:
+          ja: コインランドリーでは、終わったら、なるべく早く取り出すのがマナーとされています。大きい洗濯機は少ないので、長い間そのままにすると、次の人が使えません（少しおくれるのは、よくあることです）。
+          en: At a coin laundry, taking your washing out soon after it finishes is seen as good manners. There are few big machines, so leaving it for hours means the next person can't use it (being a few minutes late happens to everyone).
+
+  # After the slip: only the three others.
+  wait_again:
+    type: choice
+    text: ……だめだ。さっきの洗濯物みたいに、次の人が困る。終わる時間には、戻ってこよう。
+    source: authored
+    hints:
+      ja: ずっと取りに来ないと、次に使う人が困ります。時間になったら戻りましょう。
+      note: 「さっきの洗濯物みたいに」＝さっきの洗濯物と同じように（Nみたいに）。
+      en: ...No good. Just like that washing earlier, the next person would be stuck. I'll be back when it finishes.
+    teach: { grammar: [g-mitai] }
+    options:
+      - { text: 駅前のカフェで、コーヒーを飲みながら待つ。, en: "Wait at the café by the station over a coffee.", next: back, effects: { flags: { laundry_wait: cafe } } }
+      - { text: スーパーで買い物をする。七十分後に、スマホのアラームをかけておく。, en: "Do some shopping at the supermarket, with a phone alarm set for seventy minutes.", next: back, effects: { flags: { laundry_wait: super } } }
+      - { text: ここのベンチに座って、本を読みながら待つ。, en: "Sit on the bench here and read a book while I wait.", next: back, effects: { flags: { laundry_wait: bench } } }
+
+  back:
+    type: line
+    text: 七十分後。洗濯機の前に戻ると、ちょうど終わったところだった。台の上を見ると、さっきの洗濯物は、もうなくなっている。
+    source: authored
+    hints:
+      ja: 時間どおりに戻りました。機械は、今、終わりました。さっきの服は、もうありません。
+      note: 「〜たところ」＝〜したばかり。「台」＝物を置く、テーブルのような物。
+      en: Seventy minutes later. I get back to the machine just as it finishes. I look at the counter, and the washing from before is gone.
+    teach: { words: [台] }
+    next: owner
+
+  owner:
+    type: line
+    speaker: 店の人
+    text: さっきの洗濯物、持ち主の方が取りに来ましたよ。子どもの服が多かったから、ご家族のようでした。すごく謝っていましたよ。
+    source: authored
+    hints:
+      ja: 服の人が、取りに来ました。子どもの服がたくさんあったので、家族だと思います。
+      note: 「持ち主」＝その物を持っている人。「ご家族のようでした」＝見て、家族だと思った（Nのようだ）。
+      en: The owner of that washing came to pick it up. There were lots of children's clothes, so it seemed to be a family. They were very apologetic.
+    teach: { words: [持ち主, 謝る], grammar: [g-you-desu] }
+    next: owner_reply
+
+  owner_reply:
+    type: choice
+    text: よかった。
+    source: authored
+    hints:
+      ja: 洗濯物の人が来て、よかったです。お店の人に、ひとこと返しましょう。
+      note: 「安心する」＝心配がなくなる。
+      en: Good.
+    options:
+      - { text: そうですか。よかったです。, en: "Oh, really? I'm glad.", next: fluffy }
+      - { text: 取りに来られて、安心しました。, en: "I'm relieved they could come for it.", next: fluffy }
+
+  fluffy:
+    type: line
+    text: ドアを開けて毛布を取り出すと、まだ温かくて、ふかふかだ。顔を近づけると、お日様みたいな匂いがする。
+    source: authored
+    hints:
+      ja: 毛布は温かくて、やわらかいです。太陽の下に干したような、いい匂いがします。
+      note: 「ふかふか」＝やわらかくて、ふくらんでいる様子。「お日様みたいな匂い」＝太陽に干した物と同じような匂い（Nみたいな＋N）。
+      en: I open the door and take the blanket out, and it's still warm and fluffy. When I bring my face close, it smells like sunshine.
+    teach: { words: [ふかふか, 匂い, お日様], grammar: [g-mitai] }
+    next: home
+
+  home:
+    type: line
+    text: 毛布をたたんで袋に入れ、お店の人に「ありがとうございました」と言った。今夜は、この毛布で暖かく眠れそうだ。
+    source: authored
+    hints:
+      ja: 毛布を袋に入れて、お礼を言いました。今日の夜は、温かい毛布で寝られます。
+      note: 「たたむ」＝布や服を小さく折る。「眠れそう」＝たぶん眠れる。
+      en: I fold the blanket into the bag and say thank you to the owner. I think I'll sleep warm under this blanket tonight.
+    teach: { words: [たたむ] }
+    effects: { flags: { laundry_done: true } }
+    next: end
+
+  end:
+    type: end

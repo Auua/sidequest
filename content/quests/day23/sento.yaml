@@ -1,0 +1,516 @@
+# Day 23, 夜 at the 銭湯 (Tuesday 22 December, 冬至): her first time at the neighbourhood 銭湯, for tonight's ゆず湯, as
+# 佐藤さん recommended this afternoon (day23-yuzu). A town building (location `sento`, plan ruling 3). All profiles: the
+# player's gender picks 女湯／男湯 (variants on noren, undress and the regular in the bath).
+# Canon before tonight: day23-yuzu (towels can be borrowed at the 番台, soap is inside, crowded after 九時; she has never
+#   been to a 銭湯). The attendant is `bandai` (番台の人): friendly polite (です／ます with 〜ね). The player polite to the
+#   番台 and the regular.
+# Flow: arrive (八時; 「本日 ゆず湯」) → noren (shoe locker with a wooden key; the two curtains: variants) → bandai_hi
+#   → price (document: 大人 五百五十円, 貸しタオル 一枚 二百円) → ask_towel (typed target: タオルを一枚ください; no count
+#   (タオルを貸してください…) or 二枚 branch to towel_count, where the 番台 asks 一枚でいいですか, then towel_ok, rejoin)
+#   → pay (七百五十円; change from a 千円札) → first_time (choice, both fine) → rules_wash (お湯に入るなら、先に体を洗って
+#   ください; かけ湯) → rules_towel (タオルは湯船に入れない; 髪が長かったら、まとめて) → rules_dry (上がったら、体を拭いて
+#   から脱衣所へ) → ask_return (typed target: 使ったら、どこに返せばいいですか; the question without a たら clause is correct
+#   and branches to return_plain, where the 番台 answers with たら) → undress (variants: hair) → enter (choice; etiquette:
+#   straight into the bath because it's cold is the slip; enter_again offers the two others) → wash → soak → regular
+#   (熱かったら、ぬるいほうに入るといい; variants) → regular_yuzu → dry_off (she dries herself before the changing room) →
+#   milk_fridge → ask_milk (typed target: コーヒー牛乳を一本ください; フルーツ牛乳 branches to milk_fruit) → milk_coffee |
+#   milk_fruit (flag sento_milk) → home (flag sento_visited) → end.
+# Grammar: g-wo-kudasai (new note, vault "Nをください (pyynto saada jotain)"): price, towel_count, towel_ok, milk_fridge;
+#   her typed タオルを一枚ください／コーヒー牛乳を一本ください. g-tara (new note, vault "～たら (jos, kun)", first linked in
+#   day23-yuzu): rules_towel, rules_dry, return_plain, regular, dry_off; her typed 使ったら、どこに返せばいいですか.
+#   g-nara (new note, vault "～なら (jos kerran)"): rules_wash, rules_towel (タオルなら), enter. Review: g-naide-kudasai
+#   (rules_towel), g-to-shizen (rules_dry, regular_yuzu), g-counters (price), g-te-aru (arrive).
+# Carried over (taught again): 番台, 石けん, ゆず湯 (day23-yuzu), 湯船 (not before), 香り.
+# Etiquette point: getting into the shared bath without washing first (かけ湯 and washing at the 洗い場) is the main bath
+#   rule in Japan; the note says it plainly but kindly (hedged on how strictly people react).
+# Flags: sets sento_milk = coffee | fruit, sento_visited = true. Reads none.
+# New canon (docs/canon.md "Day 23 sento"): the neighbourhood 銭湯: 大人 五百五十円, 貸しタオル 一枚 二百円 (one large towel;
+#   returned in the basket by the 番台), soap and shampoo inside, coin-free. Shoe lockers with wooden keys; 女湯 behind
+#   the red のれん, 男湯 behind the blue one. A Mt Fuji mural; two baths (a hot one and a lukewarm one); ゆず floating on
+#   冬至. She arrived at 八時, paid 七百五十円 with a 千円札. コーヒー牛乳／フルーツ牛乳 一本 百六十円 in the fridge by the
+#   番台. The regular in the bath (an older woman / man) told her about the lukewarm bath.
+# Typed answers in full forms; the engine strips leading fillers (すみません、 あの、) and a final ね／よ. A bare はい skips
+#   the request being drilled and is in no list.
+# validate warnings kept: the prices (五百五十円, 二百円, 七百五十円, 二百五十円, 百六十円; merged so they read right, not
+#   headwords), "貸しタオル" (merged; authored gloss under senses:) and "まとめる" (authored gloss: JMdict has no hair sense).
+id: day23-sento
+title: 夜・はじめての銭湯
+review: ai-checked
+start: arrive
+readings:
+  八時: はちじ
+  本日: ほんじつ
+  ゆず湯: ゆずゆ                # one word "yuzu bath", as in day23-yuzu
+  靴箱: くつばこ
+  木: き
+  札: ふだ                      # 木の札: ふだ (さつ "banknote" otherwise)
+  女湯: おんなゆ
+  男湯: おとこゆ
+  大人: おとな
+  五百五十円: ごひゃくごじゅうえん
+  貸しタオル: かしたおる
+  一枚: いちまい
+  二枚: にまい
+  二百円: にひゃくえん
+  七百五十円: ななひゃくごじゅうえん
+  千円札: せんえんさつ
+  二百五十円: にひゃくごじゅうえん
+  百六十円: ひゃくろくじゅうえん
+  一本: いっぽん
+  掛け湯: かけゆ
+  かけ湯: かけゆ
+  湯船: ゆぶね
+  脱衣所: だついじょ
+  洗い場: あらいば
+  富士山: ふじさん
+  湯気: ゆげ
+  上がっ: { reading: あがっ, base: 上がる }
+  上がる: あがる
+  一番: いちばん
+  コーヒー牛乳: こーひーぎゅうにゅう
+  フルーツ牛乳: ふるーつぎゅうにゅう
+  銭湯: せんとう
+  一度: いちど
+  今夜: こんや
+  日本: にほん
+  おつり: おつり               # one word (お釣り); お＋つり otherwise
+  先に: さきに                 # one word "first, before"
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  札: { id: 1298970, sense: 2 }        # 木の札の鍵: "label, tag" (a wooden key tag), not "banknote"
+  のれん: { id: 1419890, sense: 1 }    # "split curtain at an entrance"
+  脱衣所: { id: 1581570, sense: 2 }    # "changing room (at a bathhouse)"
+  洗い場: { id: 1766600, sense: 2 }    # "place for washing oneself in a bathroom"
+  湯船: { id: 1448650, sense: 1 }      # "bathtub"
+  かけ湯: 2738790                     # "pouring hot water on oneself before entering the bathtub"
+  上がる: { id: 1352290, sense: 4 }    # お風呂から上がる: "to get out (of water)"
+  まとめる: { gloss: "to tie up, to put up (hair)" }   # 髪をまとめる; JMdict's senses are "to collect; to summarize"
+  鍵: { id: 1260490, sense: 1 }        # "key"
+  女湯: 1345390                       # "women's bath"
+  男湯: 2573900                       # "men's bath"
+  貸しタオル: { gloss: "rental towel" }   # merged by readings; no JMdict entry
+  おつり: { id: 1270550, sense: 1 }    # "change (for a purchase)"
+  先に: { id: 1387280, sense: 2 }      # 先に体を洗う: "first, before (something else)"
+  渡す: { id: 1444610, sense: 3 }      # タオルを渡してくれた: "to hand over", not "to ferry across"
+  合わせる: { id: 1284480, sense: 2 }  # お風呂と合わせて: "to combine, to bring together"
+  横: { id: 1180570, sense: 4 }        # 番台の横: "beside, next to"
+  流す: { id: 1552120, sense: 3 }      # 桶をお湯で流す: "to wash away"
+  ひく: { id: 1169250, sense: 6 }      # 風邪をひかない: 引く "to catch (a cold)", not 轢く
+nodes:
+  arrive:
+    type: line
+    text: 夜八時。家から歩いて、初めて近所の銭湯に来た。入口のガラスに、「本日 ゆず湯」と書いた紙が貼ってある。
+    source: authored
+    hints:
+      ja: 夜、近くの銭湯に来ました。初めてです。入口に「今日はゆず湯です」と書いてあります。
+      note: 「本日」＝今日（お店などで使う、かたい言い方）。「貼ってある」＝だれかが貼って、そのままになっている。
+      en: Eight in the evening. I walked from home and came to the neighbourhood bathhouse for the first time. On the entrance glass there's a paper that says "Yuzu bath today".
+    teach: { words: [本日, 貼る, ゆず湯], grammar: [g-te-aru] }
+    next: noren
+
+  noren:
+    type: line
+    text: 入ると、まず靴箱がある。靴を入れて、木の札の鍵を抜いた。その先に、のれんが二つ。赤いのれんが女湯、青いのれんが男湯だ。私は、赤いほう。
+    source: authored
+    hints:
+      ja: 靴を箱に入れて、木の鍵を取ります。女の人は赤いのれん、男の人は青いのれんに入ります。
+      note: 「靴箱」＝靴を入れる箱や棚。「札」＝木や紙の小さい板。「のれん」＝入口にかける布。「女湯」＝女の人のお風呂。
+      en: Inside, first there's a shoe locker. I put my shoes in and pulled out the key on its wooden tag. Beyond that, two curtains. The red curtain is the women's bath, the blue one the men's. I'm the red one.
+    teach: { words: [靴箱, のれん, 女湯] }
+    variants:
+      - when: { player: male }
+        text: 入ると、まず靴箱がある。靴を入れて、木の札の鍵を抜いた。その先に、のれんが二つ。赤いのれんが女湯、青いのれんが男湯だ。僕は、青いほう。
+        hints:
+          ja: 靴を箱に入れて、木の鍵を取ります。女の人は赤いのれん、男の人は青いのれんに入ります。
+          note: 「靴箱」＝靴を入れる箱や棚。「札」＝木や紙の小さい板。「のれん」＝入口にかける布。「男湯」＝男の人のお風呂。
+          en: Inside, first there's a shoe locker. I put my shoes in and pulled out the key on its wooden tag. Beyond that, two curtains. The red curtain is the women's bath, the blue one the men's. I'm the blue one.
+        teach: { words: [靴箱, のれん, 男湯] }
+    next: bandai_hi
+
+  bandai_hi:
+    type: line
+    speaker: bandai
+    text: いらっしゃいませ。大人の方ですね。料金は、そこに書いてありますよ。
+    source: authored
+    hints:
+      ja: 番台の人が「いらっしゃいませ」と言いました。お金のことは、紙に書いてあります。
+      note: 「大人の方」＝大人の人（ていねいな言い方）。「料金」＝使う時に払うお金。
+      en: Welcome. One adult, is it? The prices are written up there.
+    next: price
+
+  price:
+    type: line
+    style: document
+    text: |-
+      【料金】
+      大人　五百五十円
+      貸しタオル　一枚　二百円
+      石けん・シャンプーは、中にあります。
+    source: authored
+    hints:
+      ja: 大人は五百五十円です。タオルを借りると、一枚二百円です。石けんとシャンプーは、お風呂の中にあります。
+      note: 「貸しタオル」＝お店が貸すタオル。「一枚」＝うすい物を数える言い方。
+      en: "[Prices] Adults: 550 yen. Towel rental: 200 yen each. Soap and shampoo are provided inside."
+    teach: { words: [貸しタオル], grammar: [g-counters, g-wo-kudasai] }
+    next: ask_towel
+
+  # The target: タオルを一枚ください (also 一枚お願いします, 大人一人と…, 貸してください／借りたいんですが with 一枚). Asking
+  # without a count (タオルを貸してください, タオルをください) is correct Japanese and branches to towel_count, where the 番台
+  # asks 一枚でいいですか; 二枚 (realistic: she might think of two) goes there too (one large towel is enough).
+  ask_towel:
+    type: input
+    text: 急に来たから、タオルを持ってこなかった。番台の人に、一枚頼もう。
+    source: authored
+    hints:
+      ja: タオルがありません。「タオルを一枚ください」と言いましょう。
+      note: 物をたのむ時は「〜を［数］ください」。タオルは「一枚」と数えます。「お願いします」も使えます。
+      en: I came on the spur of the moment, so I didn't bring a towel. I'll ask the attendant for one. (Ask for one towel.)
+    accept:
+      - prefix: ['', 貸し, 大人一人と、, 大人一人と、貸し, あと、, それと、]
+        core: [タオルを一枚ください, タオル一枚ください, タオルを一枚お願いします, タオル一枚お願いします, タオルを一枚貸してください, タオルを一枚借りたいんですが, タオルを一枚借りられますか, タオルを一枚もらえますか, タオルを一枚いただけますか, タオルも一枚ください, タオルも一枚お願いします, タオルを一枚借りたいです]
+    next: pay
+    branches:
+      - accept:
+          - prefix: ['', 貸し, あと、]
+            core: [タオルをください, タオルください, タオルをお願いします, タオルお願いします, タオルを貸してください, タオル貸してください, タオルを借りたいんですが, タオルを借りたいです, タオルを借りられますか, タオルを貸してもらえますか, タオルはありますか, タオルを二枚ください, タオルを二枚お願いします, タオル二枚ください]
+          - prefix: ['']
+            core: [タオルを持っていないんですが, タオルを忘れてしまったんですが, タオルがないんですが, タオルを持ってこなかったんですが, タオルを忘れたので、貸してもらえますか, タオルを忘れたので、貸してください, タオルを持っていないので、貸してください, タオルを持っていないので、貸してもらえますか]
+        next: towel_count
+
+  towel_count:
+    type: line
+    speaker: bandai
+    text: 貸しタオルですね。大きいタオルなので、一枚あれば十分ですよ。一枚でいいですか？
+    source: authored
+    hints:
+      ja: お店のタオルは大きいので、一つで大丈夫です。一枚にしますか、と聞いています。
+      note: 「一枚あれば十分」＝一枚で足りる。数を言って頼む時は「タオルを一枚ください」。
+      en: A rental towel, then. They're big towels, so one is plenty. Will one be all right?
+    teach: { words: [十分], grammar: [g-wo-kudasai] }
+    next: towel_ok
+
+  towel_ok:
+    type: line
+    text: 「はい、じゃあ、タオルを一枚ください」と、もう一度、数を言って頼んだ。
+    source: authored
+    hints:
+      ja: 「タオルを一枚ください」と言いました。
+      note: 「〜を一枚ください」＝数を入れて、物をたのむ言い方。
+      en: '"Yes, one towel then, please," I asked again, this time with the number.'
+    teach: { grammar: [g-wo-kudasai] }
+    next: pay
+
+  pay:
+    type: line
+    speaker: bandai
+    text: はい、タオル一枚ね。お風呂と合わせて、七百五十円です。
+    source: authored
+    hints:
+      ja: タオル一枚とお風呂で、全部で七百五十円です。
+      note: 「合わせて」＝全部を足して。五百五十円＋二百円＝七百五十円。
+      en: Right, one towel. With the bath, that's 750 yen altogether.
+    next: change
+
+  change:
+    type: line
+    text: 千円札を出すと、二百五十円のおつりと、白い大きなタオルを渡してくれた。
+    source: authored
+    hints:
+      ja: 千円をわたしました。二百五十円がもどってきて、タオルももらいました。
+      note: 「千円札」＝千円の紙のお金。「おつり」＝払ったお金から、値段を引いて、もどってくるお金。「渡す」＝手から手にあげる。
+      en: I handed over a thousand-yen note, and the attendant gave me 250 yen change and a big white towel.
+    teach: { words: [おつり] }
+    next: first_time
+
+  # Both options are fine; they rejoin at rules_wash.
+  first_time:
+    type: choice
+    speaker: bandai
+    text: うちは初めてですか？
+    source: authored
+    hints:
+      ja: この銭湯に来たのは初めてか、聞いています。
+      note: 「うち」＝ここでは、自分のお店（この銭湯）。
+      en: Is this your first time here?
+    options:
+      - text: はい。実は、銭湯に来たのも初めてなんです。
+        en: Yes. Actually, it's my first time at a bathhouse at all.
+        next: rules_wash
+      - text: はい。ルールがよく分からないので、教えていただけますか。
+        en: Yes. I'm not sure about the rules, so could you tell me?
+        next: rules_wash
+
+  rules_wash:
+    type: line
+    speaker: bandai
+    text: じゃあ、簡単に。お湯に入るなら、先に体を洗ってくださいね。その前に、かけ湯もしてください。
+    source: authored
+    hints:
+      ja: 大きいお風呂に入る前に、体を洗ってください。お湯を体にかけてから、洗います。
+      note: 「入るなら」＝入るつもりなら（〜なら）。「先に」＝その前に。「かけ湯」＝お風呂に入る前に、お湯を体にかけること。
+      en: Then, briefly. If you're getting into the bath, please wash yourself first. And before that, pour some hot water over yourself.
+    teach: { words: [先に, かけ湯], grammar: [g-nara] }
+    next: rules_towel
+
+  rules_towel:
+    type: line
+    speaker: bandai
+    text: タオルなら、湯船に入れないでくださいね。それから、髪が長かったら、まとめてください。
+    source: authored
+    hints:
+      ja: タオルは、お風呂のお湯に入れません。髪が長い人は、ゴムなどで結んでください。
+      note: 「タオルなら」＝タオルのことは（〜なら）。「湯船」＝お湯が入った大きいお風呂。「長かったら」＝長い時は（〜たら）。「まとめる」＝ここでは、髪を一つに結ぶ。
+      en: As for the towel, please don't put it in the bath. And if your hair is long, please tie it up.
+    teach: { words: [湯船, 髪, まとめる], grammar: [g-nara, g-tara, g-naide-kudasai] }
+    next: rules_dry
+
+  rules_dry:
+    type: line
+    speaker: bandai
+    text: 上がったら、脱衣所に入る前に、体を拭いてください。床がぬれると、滑って危ないから。
+    source: authored
+    hints:
+      ja: お風呂から出た時は、服をぬぐ所に入る前に、タオルで体をふいてください。床がぬれると、すべります。
+      note: 「上がったら」＝お風呂から出たら（〜たら）。「脱衣所」＝服をぬぐ部屋。「拭く」＝タオルで水を取る。「〜と、…」＝〜すると、いつも…になる。
+      en: When you get out, please dry yourself before you go into the changing room. If the floor gets wet, people slip, and it's dangerous.
+    teach: { words: [上がる, 脱衣所, 拭く], grammar: [g-tara, g-to-shizen] }
+    next: ask_return
+
+  # The target: 使ったら、どこに返せばいいですか (also 使い終わったら／上がったら, どうすればいいですか, ここに返せばいいですか).
+  # The same question without a たら clause (タオルはどこに返しますか, 帰る時はどうすればいいですか) is correct Japanese
+  # and branches to return_plain, where the 番台 answers with 使ったら.
+  ask_return:
+    type: input
+    text: 借りたタオルは、どうすればいいんだろう。使ったあとのことを、今のうちに聞いておこう。
+    source: authored
+    hints:
+      ja: 「使ったら、どこに返せばいいですか」と聞きましょう。
+      note: 「使ったら」＝使ったあとで（〜たら）。「〜ばいいですか」＝どうするのがいいか聞く言い方。
+      en: What do I do with the rental towel? I'll ask now about after I've used it. (Ask where to return it once you've used it.)
+    accept:
+      - prefix: [使ったら, タオルは使ったら, タオルは、使ったら, 使い終わったら, タオルは使い終わったら, 終わったら, 上がったら, 帰る時、使ったら, あの、タオルは使ったら]
+        core: [どこに返せばいいですか, どこに返したらいいですか, どこに返しますか, どこに返すんですか, どうすればいいですか, どうしたらいいですか, ここに返せばいいですか, ここに返しますか, ここに返していいですか, どこに置けばいいですか, どこに置いたらいいですか, どこに出せばいいですか, 返すのはどこですか, どこに返せばいいでしょうか, 番台に返せばいいですか, どこに返却すればいいですか]
+    next: return_ans
+    branches:
+      - accept:
+          - prefix: ['', タオルは, 借りたタオルは, 帰る時, 帰る時は, 帰る時に, 使ったタオルは, あとで, タオルはあとで, 帰りに]
+            core: [どこに返せばいいですか, どこに返しますか, どこに返すんですか, どうすればいいですか, どこに返したらいいですか, どこに置けばいいですか, 返すのはどこですか, どうしたらいいですか, ここに返せばいいですか, どこに返せばいいでしょうか]
+        next: return_plain
+
+  return_ans:
+    type: line
+    speaker: bandai
+    text: 帰る時に、番台の横のかごに入れてくださいね。
+    source: authored
+    hints:
+      ja: 帰る時、番台のとなりのかごにタオルを入れます。
+      note: 「横」＝となり、そば。「かご」＝物を入れる入れ物。
+      en: When you leave, just put it in the basket next to the counter.
+    teach: { words: [横, 番台] }
+    next: undress
+
+  return_plain:
+    type: line
+    speaker: bandai
+    text: 使ったら、帰る時に、番台の横のかごに入れてくださいね。
+    source: authored
+    hints:
+      ja: 使ったあと、帰る時に、番台のとなりのかごにタオルを入れます。
+      note: 「使ったら」＝使ったあとで（〜たら）。「横」＝となり、そば。
+      en: Once you've used it, put it in the basket next to the counter when you leave.
+    teach: { words: [横, 番台], grammar: [g-tara] }
+    next: undress
+
+  undress:
+    type: line
+    text: 脱衣所で服を脱いで、ロッカーに入れた。鏡の前で、髪をゴムでまとめる。ガラスの戸の向こうは、湯気で白い。
+    source: authored
+    hints:
+      ja: 服をぬいで、ロッカーに入れました。髪を結びました。お風呂の中は、湯気で白く見えます。
+      note: 「脱ぐ」＝服などを体から取る。「湯気」＝お湯から出る、白い煙のようなもの。「向こう」＝あちら側。
+      en: In the changing room I took off my clothes and put them in a locker. In front of the mirror, I tie my hair up with a band. Beyond the glass door, it's white with steam.
+    teach: { words: [脱ぐ, 湯気] }
+    variants:
+      - when: { player: male }
+        text: 脱衣所で服を脱いで、ロッカーに入れた。髪は短いから、そのままでいい。ガラスの戸の向こうは、湯気で白い。
+        hints:
+          ja: 服をぬいで、ロッカーに入れました。髪は短いので、結びません。お風呂の中は、湯気で白く見えます。
+          note: 「脱ぐ」＝服などを体から取る。「そのままでいい」＝何もしなくていい。「湯気」＝お湯から出る、白い煙のようなもの。
+          en: In the changing room I took off my clothes and put them in a locker. My hair's short, so it's fine as it is. Beyond the glass door, it's white with steam.
+    next: enter
+
+  # Options 1 and 3 are fine; option 2 is the slip (straight into the bath); its en does not give it away. enter_again
+  # offers the two others.
+  enter:
+    type: choice
+    text: 中に入ると、奥の壁に大きな富士山の絵があった。湯船にはゆずがたくさん浮いている。寒い……。お湯に入るなら、どうするんだっけ。
+    source: authored
+    hints:
+      ja: お風呂の中です。とても寒いです。番台の人は、何と言いましたか？
+      note: 「奥」＝入口から遠い所。「入るなら」＝入るつもりなら（〜なら）。「〜っけ」＝思い出そうとする言い方。
+      en: Inside, there's a huge painting of Mt Fuji on the far wall. Lots of yuzu are floating in the bath. Brr, it's cold... If I'm getting in, what was it I'm meant to do?
+    teach: { grammar: [g-nara] }
+    options:
+      - text: （まず、かけ湯をして、洗い場で体を洗う）
+        en: (First pour hot water over myself, then wash at the washing area)
+        next: wash
+      - text: （寒いから、すぐ湯船に入る）
+        en: (It's cold, so get straight into the bath)
+        next: enter_again
+        etiquette:
+          ja: 日本の銭湯や温泉では、みんなが同じお湯に入るので、先にかけ湯をして、体を洗ってから湯船に入るのが、いちばん大事なルールです。知らなかった人には、近くの人がやさしく教えてくれることも多いですが、いやな顔をされることもあります。
+          en: At Japanese bathhouses and hot springs everyone shares the same water, so rinsing and washing before you get into the bath is the most important rule. People nearby will often kindly tell a newcomer, but some may frown.
+      - text: （洗い場の椅子に座って、お湯をかけてから、髪と体を洗う）
+        en: (Sit on a stool at the washing area, pour hot water over myself, then wash my hair and body)
+        next: wash
+
+  enter_again:
+    type: choice
+    text: ……あ、番台の人が「お湯に入るなら、先に体を洗って」と言っていた。湯船の前で止まって、やり直そう。
+    source: authored
+    hints:
+      ja: お風呂に入る前に、体を洗います。残りの二つから選びましょう。
+      note: 「やり直す」＝もう一度、はじめからする。
+      en: ...Oh, the attendant said to wash first if I'm getting in. I'll stop in front of the bath and do it properly.
+    teach: { words: [やり直す], grammar: [g-nara] }
+    options:
+      - text: （まず、かけ湯をして、洗い場で体を洗う）
+        en: (First pour hot water over myself, then wash at the washing area)
+        next: wash
+      - text: （洗い場の椅子に座って、お湯をかけてから、髪と体を洗う）
+        en: (Sit on a stool at the washing area, pour hot water over myself, then wash my hair and body)
+        next: wash
+
+  wash:
+    type: line
+    text: 洗い場の椅子に座って、髪と体を洗った。使った椅子と桶は、お湯で流して、元の所に戻す。
+    source: authored
+    hints:
+      ja: 体を洗う所で、髪と体を洗いました。使った物は、お湯できれいにして、もどします。
+      note: 「洗い場」＝体を洗う所。「桶」＝お湯を入れる、丸い入れ物。「流す」＝水やお湯で、よごれを取る。
+      en: I sat on a stool at the washing area and washed my hair and body. I rinse the stool and the bucket I used and put them back where they were.
+    teach: { words: [洗い場, 桶] }
+    next: soak
+
+  soak:
+    type: line
+    text: ゆずの浮いた湯船に、ゆっくり入る。……熱い！ でも、ゆずの甘い香りがして、気持ちいい。
+    source: authored
+    hints:
+      ja: ゆずのあるお風呂に入りました。お湯が熱いです。でも、いいにおいで、気持ちがいいです。
+      note: 「熱い」＝温度がとても高い。「香り」＝いいにおい。
+      en: I slowly get into the bath with the yuzu floating in it. ...Hot! But there's a sweet scent of yuzu, and it feels wonderful.
+    teach: { words: [香り] }
+    next: regular
+
+  regular:
+    type: line
+    speaker: 常連のおばあさん
+    text: 初めて？ ここのお湯は熱いでしょう。熱かったら、向こうのぬるいほうに入るといいわよ。
+    source: authored
+    hints:
+      ja: よく来る女の人が話しかけてきました。熱い時は、ぬるいお風呂に入ってもいいです。
+      note: 「常連」＝いつも来る客。「熱かったら」＝熱い時は（〜たら）。「ぬるい」＝少しだけ温かい。「〜といい」＝アドバイスの言い方。
+      en: First time? The water here's hot, isn't it. If it's too hot, try the lukewarm one over there.
+    teach: { words: [ぬるい], grammar: [g-tara] }
+    variants:
+      - when: { player: male }
+        speaker: 常連のおじいさん
+        text: 初めてかい？ ここのお湯は熱いだろう。熱かったら、向こうのぬるいほうに入るといいよ。
+        hints:
+          ja: よく来る男の人が話しかけてきました。熱い時は、ぬるいお風呂に入ってもいいです。
+          note: 「常連」＝いつも来る客。「〜かい？」＝年上の男の人がよく使う、やさしい質問。「熱かったら」＝熱い時は（〜たら）。「ぬるい」＝少しだけ温かい。
+          en: First time? The water here's hot, eh. If it's too hot, try the lukewarm one over there.
+    next: regular_yuzu
+
+  regular_yuzu:
+    type: line
+    text: 「大丈夫です、気持ちいいです」と答えると、笑って、「冬至のゆず湯に入ると、風邪をひかないって言うからね」と教えてくれた。
+    source: authored
+    hints:
+      ja: 大丈夫だと言いました。その人は、ゆず湯に入れば風邪にならない、と教えてくれました。
+      note: 「〜と、…」＝〜をすると、いつも…になる（〜と）。「〜って言う」＝〜と言われている。
+      en: When I said "I'm fine, it feels lovely," they laughed and told me, "They say if you take a yuzu bath on the solstice, you won't catch a cold."
+    teach: { grammar: [g-to-shizen] }
+    next: dry_off
+
+  dry_off:
+    type: line
+    text: 十分温まった。上がったら、脱衣所の前で体を拭く。番台の人に言われたとおりだ。床は、ぬらさなかった。
+    source: authored
+    hints:
+      ja: 体が温かくなりました。お風呂から出て、脱衣所に入る前に、タオルで体をふきました。
+      note: 「上がったら」＝お風呂から出たら（〜たら）。「言われたとおり」＝言われたのと同じように。
+      en: I'm warmed through. Once out, I dry myself in front of the changing room, just as the attendant told me. I didn't get the floor wet.
+    teach: { grammar: [g-tara, g-toori-ni] }
+    next: milk_fridge
+
+  milk_fridge:
+    type: line
+    text: 服を着て脱衣所を出ると、番台の横に小さい冷蔵庫があった。コーヒー牛乳とフルーツ牛乳の瓶が並んでいる。一本百六十円。銭湯のあとは、やっぱりこれだ。
+    source: authored
+    hints:
+      ja: 番台のとなりに、冷たい飲み物があります。コーヒーとフルーツの牛乳です。一本百六十円です。
+      note: 「瓶」＝ガラスの入れ物。「一本」＝細長い物や瓶を数える言い方。「やっぱり」＝思っていたとおり。
+      en: When I'm dressed and out of the changing room, there's a little fridge next to the counter. Bottles of coffee milk and fruit milk are lined up. 160 yen each. After the bath, it has to be one of these.
+    teach: { words: [コーヒー牛乳, フルーツ牛乳], grammar: [g-counters] }
+    next: ask_milk
+
+  # The target: コーヒー牛乳を一本ください (also without the count, お願いします, にします). フルーツ牛乳 is just as right and
+  # branches to milk_fruit (R15). Both set sento_milk.
+  ask_milk:
+    type: input
+    text: どちらにしようかな。番台の人に頼もう。
+    source: authored
+    hints:
+      ja: 「コーヒー牛乳を一本ください」と言いましょう。フルーツ牛乳でもいいです。
+      note: 「〜を一本ください」＝数を入れて、物をたのむ言い方。瓶は「本」で数えます。
+      en: Which shall I have? I'll ask the attendant. (Ask for a bottle of coffee milk, or fruit milk.)
+    accept:
+      - prefix: ['', あと、, じゃあ、]
+        core: [コーヒー牛乳を一本ください, コーヒー牛乳一本ください, コーヒー牛乳を一本お願いします, コーヒー牛乳一本お願いします, コーヒー牛乳をください, コーヒー牛乳ください, コーヒー牛乳をお願いします, コーヒー牛乳お願いします, コーヒー牛乳を一本もらえますか, コーヒー牛乳を一本いただけますか, コーヒー牛乳を一つください, コーヒー牛乳にします, コーヒー牛乳を一本買いたいんですが]
+    next: milk_coffee
+    branches:
+      - accept:
+          - prefix: ['', あと、, じゃあ、]
+            core: [フルーツ牛乳を一本ください, フルーツ牛乳一本ください, フルーツ牛乳を一本お願いします, フルーツ牛乳一本お願いします, フルーツ牛乳をください, フルーツ牛乳ください, フルーツ牛乳をお願いします, フルーツ牛乳お願いします, フルーツ牛乳を一本もらえますか, フルーツ牛乳を一本いただけますか, フルーツ牛乳を一つください, フルーツ牛乳にします, フルーツ牛乳を一本買いたいんですが]
+        next: milk_fruit
+
+  milk_coffee:
+    type: line
+    text: 百六十円を払って、冷たいコーヒー牛乳を一気に飲んだ。温まった体に、甘くて冷たいのが、すごくおいしい。
+    source: authored
+    hints:
+      ja: お金を払って、コーヒー牛乳をすぐに全部飲みました。とてもおいしいです。
+      note: 「一気に」＝休まないで、一回で。「温まった体」＝お風呂で温かくなった体。
+      en: I paid 160 yen and drank the cold coffee milk in one go. Sweet and cold, after a hot bath, it's delicious.
+    teach: { words: [一気に] }
+    effects: { flags: { sento_milk: coffee } }
+    next: home
+
+  milk_fruit:
+    type: line
+    text: 百六十円を払って、冷たいフルーツ牛乳を一気に飲んだ。温まった体に、甘くて冷たいのが、すごくおいしい。
+    source: authored
+    hints:
+      ja: お金を払って、フルーツ牛乳をすぐに全部飲みました。とてもおいしいです。
+      note: 「一気に」＝休まないで、一回で。「温まった体」＝お風呂で温かくなった体。
+      en: I paid 160 yen and drank the cold fruit milk in one go. Sweet and cold, after a hot bath, it's delicious.
+    teach: { words: [一気に] }
+    effects: { flags: { sento_milk: fruit } }
+    next: home
+
+  home:
+    type: line
+    text: タオルをかごに返して、「ありがとうございました」と言うと、番台の人が「また来てくださいね」と笑った。外は寒いのに、体はまだぽかぽかしている。
+    source: authored
+    hints:
+      ja: タオルを返して、お礼を言いました。外は寒いですが、体はまだ温かいです。
+      note: 「返す」＝借りた物を、もどす。「ぽかぽか」＝体が温かくて、気持ちがいい様子。「まだ〜ている」＝今も続いている。
+      en: I put the towel back in the basket and said thank you, and the attendant smiled and said, "Do come again." It's cold outside, but I'm still glowing warm.
+    teach: { words: [ぽかぽか], grammar: [g-mada-koutei] }
+    effects: { flags: { sento_visited: true } }
+    next: end
+
+  end:
+    type: end

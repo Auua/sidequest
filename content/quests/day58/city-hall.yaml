@@ -1,0 +1,452 @@
+# Day 58, 昼, the 市役所 (station away slot `away: city-hall`; Tuesday 26 January 2027). All profiles.
+# Story ruling 2: she takes the afternoon off (午後休; work in the morning, out of the office at 十二時) for two errands:
+#   the 住民票の写し here, then her address at the bank (day58-bank). The company reason: 総務 checks the 通勤手当
+#   every January, and staff whose address changed last year hand in a 住民票の写し of the new address by Fri 29 Jan
+#   (no My Number, only herself, one copy). She moved to グリーンハイツ last autumn (canon has no date; this quest
+#   fixes 令和八年十月三日 on the certificate).
+# The day-58 news (merged): counters crowded since New Year (moves, 住民票), a 番号札; at lunchtime and on Mondays the
+#   wait can be over an hour; Tue–Thu afternoons are relatively quiet; counters open weekdays 八時半〜五時十五分.
+#   So her Tuesday-afternoon visit has a short wait (about 十分). She has a マイナンバーカード (day 48).
+# Flow: open (午後休) → soumu_mail (document) → arrive (quieter than the news said) → floor (document: the floor
+#   guide) → purpose_q (typed, at the information desk: 住民票の写しがほしいんですが…) → guide_answer (三番窓口では…)
+#   → wait_q (typed 文＋か target: どのぐらい待ちますか…) → guide_wait (十分ぐらい; お昼や月曜日は一時間以上) → ticket
+#   (document) → form (document) → fill → counter_choice (choice; etiquette: going to the empty 四番窓口 before her
+#   number is called) → counter_again (only the two others) → called → clerk_hello (ご本人様ですか) → id_choice (both
+#   fine) → copies_q (typed: 一通です; 二通 is right too and branches to fee_two) → fee_one / fee_two (マイナンバーの記載
+#   は、なしでよろしいですか) → mynum_choice (both fine) → hand → juminhyo (document) → tip (コンビニでは…) → pin_choice
+#   (both fine) → pin (二階へは…) → close (二階へは、また今度) → done.
+# Grammar (coverage map, day 58; both status new):
+#   g-joshi-wa (vault "N＋partikkeli＋は (kontrasti ja aihe, では・には・へは)"): arrive (窓口には), guide_answer
+#     (三番窓口では), guide_wait (お昼や月曜日には), tip (コンビニでは), pin (二階へは), close (二階へは).
+#   g-ka-question (vault "Sか (kysymyspartikkeli)"): purpose_q's staff line (ご用件でしょうか), clerk_hello (ご本人様
+#     ですか), fee_one／fee_two (よろしいですか), copies_q (何通必要ですか); her typed wait_q.
+# Registers: the 市役所の人 (`shiyakusho`; the information desk and the clerk) polite public-service keigo; the player
+#   polite; her own thoughts plain.
+# Etiquette point: counters call numbers in order; even if a counter looks free, people usually wait until their
+#   number is called (that counter may be doing other work) (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 58 city hall"): see there.
+# validate warnings kept: the merged numbers and dates (一月二十九日, 十五番, 四番, 三百円, 六百円, 六時半, 一時半, the
+#   address 二丁目／十五番地／三〇五号, 令和八年十月三日; readings pinned, not taught), 十分 じゅっぷん (split じゅっ／ぷん as
+#   in day 53), 何通／通数 (no JMdict entry; readings pinned, not taught), お待ち and せる (お待たせ; set phrases), 思い出せる
+#   (a potential in a hint), "1"／"2" (copies_q's digit answers 1通／2通: digits are not derived from a readings-merged
+#   counter, so they are listed).
+# Typed answers in full forms; the engine strips fillers and a final ね／よ.
+id: day58-city-hall
+title: 昼・市役所で住民票
+review: ai-checked
+start: open
+readings:
+  市役所: しやくしょ
+  住民票: じゅうみんひょう
+  通勤手当: つうきんてあて
+  市民課: しみんか
+  番号札: ばんごうふだ
+  申請書: しんせいしょ
+  勤務先: きんむさき
+  暗証番号: あんしょうばんごう
+  再設定: さいせってい
+  午後休: ごごきゅう
+  十二時: じゅうにじ
+  西村: にしむら
+  一月二十九日: いちがつにじゅうくにち
+  一通: いっつう
+  二通: につう
+  何通: なんつう
+  通数: つうすう
+  写し: うつし
+  一階: いっかい
+  二階: にかい
+  三番: さんばん
+  四番: よんばん
+  十五番: じゅうごばん
+  十分: じゅっぷん
+  何分: なんぷん
+  一時間: いちじかん
+  二人: ふたり
+  三百円: さんびゃくえん
+  六百円: ろっぴゃくえん
+  六時半: ろくじはん
+  十一時: じゅういちじ
+  一時半: いちじはん
+  三時: さんじ
+  緑が丘: みどりがおか
+  二丁目: にちょうめ
+  十五番地: じゅうごばんち
+  三〇五号: さんまるごごう
+  令和八年十月三日: れいわはちねんじゅうがつみっか
+  来られ: { reading: こられ, base: 来る }   # 窓口に来られたのは (きたられ otherwise)
+  人: ひと                 # あまり人がいない (じん otherwise)
+  空い: { reading: すい, base: 空く, baseReading: すく }   # 空いている (less crowded): すいて, not あいて
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  空く: { id: 1586265, sense: 1 }    # 空いている: "to become less crowded"
+  丸: { id: 1216250, sense: 1 }      # 丸をつける: "circle"
+  再設定: 2357490                    # 暗証番号の再設定: "reset (a password)"
+nodes:
+  open:
+    type: line
+    text: 火曜日。午前中は仕事をして、十二時に会社を出た。今日は午後休だ。駅前でお昼を食べてから、市役所に来た。
+    source: authored
+    hints:
+      ja: 今日は、午前中だけ働いて、午後は休みです。お昼ごはんのあと、市役所に来ました。
+      note: 「午後休」＝午後だけ仕事を休むこと。「市役所」＝市の仕事をするところ。住民票などをもらえる。
+      en: Tuesday. I worked in the morning and left the office at twelve. I've got the afternoon off today. I had lunch by the station and came to city hall.
+    teach: { words: [午後休, 市役所] }
+    next: soumu_mail
+
+  soumu_mail:
+    type: line
+    style: document
+    text: |-
+      件名：住民票の写しの提出について
+      {player}さん
+      お疲れ様です。総務の西村です。
+      毎年一月に、通勤手当の確認をしています。
+      去年、住所が変わった方は、新しい住所の住民票の写しを一通、一月二十九日（金）までに提出してください。
+      ※マイナンバーの記載がないもの、本人だけのもので大丈夫です。
+    source: authored
+    hints:
+      ja: 会社の総務の人からのメールです。会社までの電車代を確かめるので、新しい住所の住民票を一枚、金曜日までに出してほしいそうです。マイナンバーは書いていないものでいいです。
+      note: 「通勤手当」＝会社が払う、家から会社までの交通費。「写し」＝コピー。「提出」＝書類を出すこと。「記載」＝書いてあること。
+      en: "Subject: Submitting a copy of your residence certificate. (My name), thank you for your hard work. This is Nishimura from General Affairs. Every January we check commuting allowances. If your address changed last year, please submit one copy of your residence certificate showing your new address by Friday 29 January. A copy without your My Number, covering only yourself, is fine."
+    teach: { words: [住民票, 写し, 通勤手当, 提出, 記載] }
+    next: arrive
+
+  arrive:
+    type: line
+    text: 去年の秋に引っ越してきたから、わたしも出さないといけない。年の初めは窓口が混んでいると、ニュースで言っていたけれど、今日の窓口には、あまり人がいない。火曜日の午後は、空いているらしい。
+    source: authored
+    hints:
+      ja: 去年の秋に今のアパートに来たので、住民票が必要です。ニュースでは市役所が混んでいると言っていましたが、今日はすいています。
+      note: 「窓口には」＝ほかの所はわからないけれど、窓口について言うと（に＋は）。「空く」＝人が少なくなる（すく）。
+      en: I moved here last autumn, so I have to hand one in too. The news said the counters are crowded at the start of the year, but there aren't many people at the counters today. Tuesday afternoons seem to be quiet.
+    teach: { words: [引っ越す, 窓口, 空く], grammar: [g-joshi-wa] }
+    next: floor
+
+  floor:
+    type: line
+    style: document
+    text: |-
+      ご案内
+      一階　市民課　住民票・戸籍・転入・転出
+      二階　マイナンバーカード・国民健康保険・税金
+    source: authored
+    hints:
+      ja: 入り口の案内です。住民票は一階です。マイナンバーカードのことは二階です。
+      note: 「市民課」＝住民票などの仕事をする課。「転入」＝ほかの町から引っ越してくること。「転出」＝ほかの町へ引っ越していくこと。
+      en: "Floor guide. First floor: Residents' Division (residence certificates, family register, moving in, moving out). Second floor: My Number cards, national health insurance, taxes."
+    teach: { words: [市民課] }
+    next: purpose_q
+
+  # Her request at the information desk: 住民票（の写し）+ がほしいんですが／をお願いします／を取りたいんですが／が必要
+  # なんですが and similar. A bare すみません is in no list.
+  purpose_q:
+    type: input
+    speaker: shiyakusho
+    text: こんにちは。本日は、どのようなご用件でしょうか。
+    source: authored
+    hints:
+      ja: 住民票がほしいことを伝えましょう。「住民票の写しがほしいんですが」のように言います。
+      note: 「ご用件」＝ここに来た理由、したいこと。「〜でしょうか」＝「〜ですか」のていねいな言い方。
+      en: Hello. How can I help you today?
+    teach: { grammar: [g-ka-question] }
+    accept:
+      - prefix: [住民票, 住民票の写し]
+        core: [がほしいんですが, をお願いします, をお願いしたいんですが, を取りたいんですが, を取りに来ました, が必要なんですが, がほしいです,
+          を一通お願いします, を取りたいです, をもらいたいんですが, をください, をもらいに来ました, が必要です, を一通ほしいんですが,
+          がほしいのですが, を取りたいのですが, をお願いしたいのですが, が必要なのですが, がほしいんですけど, を取りたいんですけど,
+          が必要なんですけど, をお願いしたいんですけど]
+    next: guide_answer
+
+  guide_answer:
+    type: line
+    speaker: shiyakusho
+    text: 住民票の写しですね。住民票は、一階の三番窓口です。三番窓口では、先に番号札を取って、申請書を書いてお待ちください。
+    source: authored
+    hints:
+      ja: 住民票は一階の三番の窓口です。まず番号の紙を取って、申し込みの紙を書いて、待ちます。
+      note: 「〜では」＝その場所について言うと（で＋は）。「番号札」＝順番の番号が書いてある紙。「申請書」＝役所にお願いする時に書く紙。
+      en: A copy of your residence certificate. That's counter three on the first floor. At counter three, please take a number first, fill in the application form, and wait.
+    teach: { words: [番号札, 申請書], grammar: [g-joshi-wa] }
+    next: wait_q
+
+  # The 文＋か target: a polite question about the wait with か (どのぐらい／何分ぐらい + 待ちますか／かかりますか,
+  # 待ち時間はどのぐらいですか, 長く待ちますか, 混んでいますか). A statement without か is in no list.
+  wait_q:
+    type: input
+    text: 番号札を取る前に、どのぐらい待つか聞いておこう。三時までに、銀行にも行きたい。
+    source: authored
+    hints:
+      ja: 待つ時間を聞きましょう。「どのぐらい待ちますか」のように、文の最後に「か」をつけて聞きます。
+      note: 「〜か」＝文の最後につけると、質問になる。「どのぐらい」＝どれだけの時間や量。
+      en: Before I take a number, I'll ask how long the wait is. I want to get to the bank before three, too.
+    accept:
+      - prefix: ['', 今日は, 今日は、]
+        core: [どのぐらい待ちますか, どのくらい待ちますか, どのぐらいかかりますか, どのくらいかかりますか, 何分ぐらい待ちますか,
+          何分ぐらいかかりますか, 何分くらい待ちますか, 何分くらいかかりますか, 時間はかかりますか, 長く待ちますか, 混んでいますか,
+          どのぐらい待ちそうですか, どのぐらい待つんですか, 何分ぐらい待つんですか, 待ち時間はどのぐらいですか, 待ち時間はどのくらいですか,
+          待ち時間は何分ぐらいですか, どのぐらい待ちますでしょうか, 何分ぐらい待ちますでしょうか, どのぐらい待つでしょうか, 何分ぐらいでしょうか,
+          どのぐらいでしょうか, 待ちますか, かなり待ちますか, すぐ呼ばれますか, どれぐらい待ちますか, どれくらい待ちますか, どれぐらいかかりますか,
+          どれくらいかかりますか, 待ち時間はどれぐらいですか, 待ち時間はどれくらいですか, 何分待ちますか, 何分かかりますか,
+          どのぐらい時間がかかりますか, どのくらい時間がかかりますか, 待ち時間は長いですか, 時間がかかりますか]
+    next: guide_wait
+
+  guide_wait:
+    type: line
+    speaker: shiyakusho
+    text: 今日は空いていますので、十分ぐらいだと思います。お昼や月曜日には、一時間以上お待ちいただくこともあるんですが。
+    source: authored
+    hints:
+      ja: 今日は人が少ないので、待つのは十分ぐらいだそうです。お昼や月曜日は、一時間より長く待つこともあるそうです。
+      note: 「お昼や月曜日には」＝ほかの時とちがって、その時は（に＋は）。「以上」＝それより多い。「十分」はここでは「じゅっぷん」。
+      en: It's quiet today, so I think about ten minutes. At lunchtime and on Mondays the wait can be over an hour, though.
+    teach: { grammar: [g-joshi-wa] }
+    next: ticket
+
+  ticket:
+    type: line
+    style: document
+    text: |-
+      三番窓口　住民票・戸籍
+      受付番号　十五番
+      お待ちの人数　二人
+    source: authored
+    hints:
+      ja: 番号札です。{player}さんの番号は十五番です。前に二人待っています。
+      note: 「受付番号」＝受付の順番の番号。「人数」＝人の数。
+      en: "Counter 3: residence certificates, family register. Number 15. People waiting: 2."
+    teach: { words: [受付] }
+    next: form
+
+  form:
+    type: line
+    style: document
+    text: |-
+      住民票の写しの交付申請書
+      窓口に来た人：氏名・住所・電話番号
+      必要な人：□本人だけ　□世帯全員
+      のせる項目：□本籍・筆頭者　□続柄　□マイナンバー（個人番号）
+      通数：（　　）
+      使いみち：□勤務先に提出　□その他（　　　　）
+    source: authored
+    hints:
+      ja: 申請書です。だれの住民票か、何を書いてほしいか、何枚か、何に使うかを書きます。
+      note: 「世帯」＝一緒に住んでいる家族。「通」＝書類を数える言葉。「勤務先」＝働いている会社。「使いみち」＝何に使うか。
+      en: "Application for a copy of the residence certificate. Person at the counter: name, address, phone number. For: only yourself / the whole household. Include: permanent domicile and head of family / relationship / My Number. Number of copies: ( ). Use: to submit to your employer / other ( )."
+    teach: { words: [勤務先] }
+    next: fill
+
+  fill:
+    type: line
+    text: 総務のメールのとおり、「本人だけ」に丸をつけて、マイナンバーはなし。使いみちは「勤務先に提出」。
+    source: authored
+    hints:
+      ja: メールに書いてあったとおりに、自分だけの住民票で、マイナンバーなしにしました。会社に出す、に丸をつけました。
+      note: 「〜のとおり」＝〜と同じように。「丸をつける」＝○を書いて選ぶ。
+      en: "As General Affairs' mail said, I circle \"only yourself\", no My Number. Use: \"to submit to your employer\"."
+    teach: { words: [丸] }
+    next: counter_choice
+
+  # Option 3 is the etiquette slip (its en is literal).
+  counter_choice:
+    type: choice
+    text: 書き終わって顔を上げると、となりの四番窓口には、だれもいない。
+    source: authored
+    hints:
+      ja: 自分の番号が呼ばれるまで、どうしますか。
+      note: 「顔を上げる」＝下を見ていた顔を、前に向ける。「呼ばれる」＝呼ぶ、の受け身。
+      en: When I finish writing and look up, there's nobody at counter four next to it.
+    options:
+      - { text: 番号が呼ばれるまで、待とう。, en: "I'll wait until my number is called.", next: called }
+      - { text: 待っている間に、もう一度申請書を見直そう。, en: "While I wait, I'll check the form once more.", next: called }
+      - text: だれもいないから、四番窓口に先に出してみよう。
+        en: "There's nobody there, so I'll try handing it in at counter four first."
+        next: counter_again
+        etiquette:
+          ja: 市役所の窓口は、番号札の順番で呼ばれることが多いです。空いているように見えても、その窓口はほかの仕事をしていることもあるので、自分の番号が呼ばれるまで待つのがふつうです。
+          en: City hall counters usually call numbers in order. Even if a counter looks free, it may be busy with other work, so people normally wait until their number is called.
+
+  # After the slip: only the two others.
+  counter_again:
+    type: choice
+    text: ……あ、四番窓口の人は、奥で書類を見ている。番号札もあるし、順番を待とう。
+    source: authored
+    hints:
+      ja: 四番窓口の人は、ほかの仕事をしていました。自分の番号が呼ばれるのを待ちましょう。
+      note: 「奥」＝入り口から遠い、中のほう。「順番」＝前から決まった、する人の順。
+      en: "...Oh, the person at counter four is looking through papers at the back. I have a number, so I'll wait my turn."
+    options:
+      - { text: 番号が呼ばれるまで、待とう。, en: "I'll wait until my number is called.", next: called }
+      - { text: 待っている間に、もう一度申請書を見直そう。, en: "While I wait, I'll check the form once more.", next: called }
+
+  called:
+    type: line
+    text: 「十五番の方、三番窓口へどうぞ。」十分もたたないうちに、呼ばれた。
+    source: authored
+    hints:
+      ja: 十分より短い時間で、{player}さんの番号が呼ばれました。
+      note: 「〜もたたないうちに」＝その時間がまだ終わらないのに。「方」＝人（ていねい）。
+      en: "\"Number fifteen, to counter three, please.\" I'm called in less than ten minutes."
+    next: clerk_hello
+
+  clerk_hello:
+    type: line
+    speaker: shiyakusho
+    text: お待たせいたしました。住民票の写しですね。窓口に来られたのは、ご本人様ですか。
+    source: authored
+    hints:
+      ja: 窓口の人は、住民票がほしいのは{player}さん自身か、と聞いています。
+      note: 「〜ですか」＝文の最後の「か」で質問になる。「本人」＝その人自身。「来られた」＝来た、の尊敬語。
+      en: Sorry to keep you waiting. A copy of the residence certificate. Are you the person named here yourself?
+    teach: { words: [本人], grammar: [g-ka-question] }
+    next: id_choice
+
+  id_choice:
+    type: choice
+    text: マイナンバーカードを出そう。
+    source: authored
+    hints:
+      ja: 本人だと答えて、マイナンバーカードを見せましょう。どちらでも大丈夫です。
+      note: 「本人確認」＝その人が本当にその人か、確かめること。
+      en: I'll show my My Number card.
+    options:
+      - { text: はい、本人です。これ、マイナンバーカードです。, en: "Yes, it's me. Here's my My Number card.", next: copies_q }
+      - { text: はい。本人確認は、マイナンバーカードでいいですか。, en: "Yes. Is my My Number card all right for ID?", next: copies_q }
+
+  # One copy (the 総務 mail asked for one): 一通です／一通お願いします… Two (a spare) is a natural answer too and branches
+  # to fee_two. 一枚 is accepted (people count certificates by 枚 too).
+  copies_q:
+    type: input
+    speaker: shiyakusho
+    text: ありがとうございます。……通数のところが書いてありませんが、何通必要ですか。
+    source: authored
+    hints:
+      ja: 総務のメールには、一通と書いてありました。「一通です」と答えましょう。
+      note: 「通」＝書類を数える言葉（一通、二通）。「何通」＝いくつの書類か。
+      en: Thank you. ...The number of copies is blank. How many do you need?
+    teach: { grammar: [g-ka-question] }
+    accept:
+      - prefix: ['', すみません、, あ、すみません。]
+        core: [一通です, 一通お願いします, 一通でお願いします, 一通で大丈夫です, 一通でいいです, 一通だけです, 一通だけお願いします, 一枚です,
+          一枚お願いします, 一通です。お願いします, 一通です。書き忘れました, 一通だけで大丈夫です, 一通, 1通です, 1通お願いします, 1通,
+          1通でお願いします, 1枚です]
+    next: fee_one
+    branches:
+      - accept:
+          - prefix: ['', すみません、, 念のため, 念のため、, 予備に]
+            core: [二通です, 二通お願いします, 二通でお願いします, 二通ください, 二枚です, 二枚お願いします, 二通, 2通です, 2通お願いします, 2枚です]
+        next: fee_two
+
+  fee_one:
+    type: line
+    speaker: shiyakusho
+    text: 一通ですね。手数料は三百円です。マイナンバーの記載は、なしでよろしいですか。
+    source: authored
+    hints:
+      ja: 一枚で三百円です。マイナンバーは書かなくていいか、確かめています。
+      note: 「手数料」＝役所などで、書類を出してもらう時に払うお金。「よろしいですか」＝「いいですか」のていねいな言い方。
+      en: One copy. The fee is three hundred yen. And no My Number on it, is that right?
+    teach: { words: [手数料], grammar: [g-ka-question] }
+    next: mynum_choice
+
+  fee_two:
+    type: line
+    speaker: shiyakusho
+    text: 二通ですね。手数料は一通三百円なので、六百円です。マイナンバーの記載は、なしでよろしいですか。
+    source: authored
+    hints:
+      ja: 二枚で六百円です。マイナンバーは書かなくていいか、確かめています。
+      note: 「手数料」＝役所などで、書類を出してもらう時に払うお金。「よろしいですか」＝「いいですか」のていねいな言い方。
+      en: Two copies. The fee is three hundred yen each, so six hundred yen. And no My Number on it, is that right?
+    teach: { words: [手数料], grammar: [g-ka-question] }
+    next: mynum_choice
+
+  mynum_choice:
+    type: choice
+    text: 総務のメールでは、マイナンバーはなしでよかった。
+    source: authored
+    hints:
+      ja: マイナンバーはなしでいい、と答えましょう。どちらでも大丈夫です。
+      note: 「〜でよかった」＝〜で大丈夫だった。
+      en: General Affairs' mail said no My Number was fine.
+    options:
+      - { text: はい、なしでお願いします。, en: "Yes, without it, please.", next: hand }
+      - { text: はい。会社に、なしで大丈夫だと言われました。, en: "Yes. My company told me it's fine without.", next: hand }
+
+  hand:
+    type: line
+    speaker: shiyakusho
+    text: お待たせいたしました。こちらが住民票の写しです。お名前とご住所に間違いがないか、ご確認ください。
+    source: authored
+    hints:
+      ja: 住民票ができました。名前と住所が正しいか、見てください、と言っています。
+      note: 「間違いがないか」＝間違いがあるか、ないか。「ご確認ください」＝確認してください（ていねい）。
+      en: Here you are, a copy of your residence certificate. Please check that your name and address are correct.
+    next: juminhyo
+
+  juminhyo:
+    type: line
+    style: document
+    text: |-
+      住民票の写し
+      氏名　{player}
+      住所　緑が丘二丁目十五番地　グリーンハイツ三〇五号
+      住民となった年月日　令和八年十月三日
+    source: authored
+    hints:
+      ja: 住民票です。名前と、今の住所と、この町に住み始めた日が書いてあります。去年の十月からです。
+      note: 「氏名」＝名前（書類の言葉）。「住民」＝その町に住んでいる人。「令和八年」＝二〇二六年。
+      en: "Copy of residence certificate. Name: (my name). Address: Midorigaoka 2-15, Green Heights No. 305. Date of becoming a resident: 3 October, Reiwa 8 (2026)."
+    teach: { words: [氏名] }
+    next: tip
+
+  tip:
+    type: line
+    speaker: shiyakusho
+    text: それから、マイナンバーカードをお持ちでしたら、次からはコンビニでも取れますよ。コンビニでは、朝六時半から夜十一時まで取れます。
+    source: authored
+    hints:
+      ja: マイナンバーカードがあれば、コンビニでも住民票がもらえるそうです。コンビニなら、朝早くから夜遅くまでできます。
+      note: 「コンビニでは」＝市役所とちがって、コンビニについて言うと（で＋は）。「お持ちでしたら」＝持っていたら（ていねい）。
+      en: Also, if you have a My Number card, next time you can get one at a convenience store too. At convenience stores you can get them from 6:30 in the morning until 11 at night.
+    teach: { grammar: [g-joshi-wa] }
+    next: pin_choice
+
+  pin_choice:
+    type: choice
+    text: コンビニなら、昼休みに行けたのに……。でも、暗証番号は覚えているかな。
+    source: authored
+    hints:
+      ja: コンビニで取る時は、カードの暗証番号が必要です。思い出せないことを伝えましょう。どちらでも大丈夫です。
+      note: 「暗証番号」＝カードを使う時に入れる、秘密の番号。「〜のに」＝そうできたのに、残念な気持ち。
+      en: At a convenience store I could have gone in my lunch break... But do I remember my PIN?
+    options:
+      - { text: 便利ですね。でも、暗証番号を忘れてしまって……。, en: "That's handy. But I've forgotten my PIN...", next: pin }
+      - { text: そうなんですか。暗証番号、覚えていないかもしれません。, en: "Is that right? I might not remember my PIN.", next: pin }
+
+  pin:
+    type: line
+    speaker: shiyakusho
+    text: 暗証番号の再設定は、二階の窓口でできますよ。二階へは、あちらのエレベーターでどうぞ。
+    source: authored
+    hints:
+      ja: 暗証番号をもう一度決めるのは、二階の窓口です。二階に行く時は、あのエレベーターを使ってください、と言っています。
+      note: 「再設定」＝もう一度決め直すこと。「二階へは」＝二階に行く時は（へ＋は）。
+      en: You can reset your PIN at the counter on the second floor. To get to the second floor, please take that lift over there.
+    teach: { words: [暗証番号, 再設定], grammar: [g-joshi-wa] }
+    next: close
+
+  close:
+    type: line
+    text: 時計を見ると、一時半。二階へは、また今度行こう。銀行の窓口は、三時までだ。
+    source: authored
+    hints:
+      ja: もう一時半です。暗証番号は、別の日に二階で直します。銀行は三時に閉まるので、急ぎます。
+      note: 「二階へは」＝二階に行くのは（へ＋は：ほかとくらべて）。「また今度」＝別の時に。
+      en: I check the time. Half past one. The second floor can wait for another day. The bank counter is only open until three.
+    teach: { grammar: [g-joshi-wa] }
+    next: done
+
+  done:
+    type: end

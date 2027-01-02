@@ -1,0 +1,338 @@
+# Day 96, 夜 at home (Friday 5 March 2027), after 田中先輩's 送別会 (day96-farewell): a LINE chat with ハルト (f-m only;
+#   presentation: phone; story ruling 5). Other profiles skip this slot.
+# Canon before tonight: day96-farewell (the party at まるや 19:00–21:00; her speech, with or without her notes, to the end
+#   though her voice shook; 中村さん cried; the gift per farewell_gift; 田中先輩 told the room only "family reasons"; she
+#   skipped the 二次会 for tomorrow's 七時 新幹線 home for おじいちゃん's 米寿); day 90 (ハルト heard about the gift and the
+#   secret: tanaka_knows yes → she kept 田中先輩's real reason from him too); day 91 (ハルト knows about the 米寿 trip:
+#   she told 美和 in front of him that next Saturday was out).
+# Flow: home (九時半すぎ) → h_msg (送別会、どうだった？) → reply (choice, both fine; partner +1) → h_proud (緊張しながらも,
+#   ながらも review) → told_nakamura → h_nakamura → h_photo (写真ある？) → photo (choice; etiquette: posting the team's photo
+#   on SNS without asking is the slip → photo_again with the two good options) → h_flowers → tanaka (branch on
+#   tanaka_knows) → h_secret (yes) | h_tanaka (no／unset) → h_tomorrow (何時の新幹線？) → train_q (typed: 七時の新幹線) →
+#   h_early (目覚まし) → alarm → h_grandpa (伝えといて) → night (choice, both fine) → h_night → close.
+# Grammar: no must-teach point (the day's targets are in day96-farewell, which every profile plays). Review: g-nagaramo
+#   (h_proud: 緊張しながらも), g-komu (h_proud: 気持ち込めて is 込める; told_nakamura: 寄せ書きにびっしり書き込んで).
+# Speech: ハルト casual male (俺, 〜な, 〜だろ, 〜じゃん, 〜ぞ) as in day90-haruto-walk; the player casual to him.
+# Etiquette point: many people ask before putting a photo of other people (here, colleagues at a private party) on social
+#   media; posting it without asking can upset someone (hedged).
+# Relationships: partner +1 (reply). Reads: tanaka_knows (yes → h_secret). Flags set: none.
+# New canon (docs/canon.md "Day 96 after").
+# validate warnings kept: ハルト (the partner's name in the hints), as in day19-after; 九時半 and 八十八 (merged for their
+#   readings くじはん, はちじゅうはち); すげえ and 勝手に (merged, authored glosses, as すげえ in day77-valentine); SNS (no
+#   entry); 送れる (the potential of 送る, in an option); せる (聞かせて, the causative; never links to 競る). Furigana is
+#   right for all (export); only 勝手に is a teach word, with its gloss.
+id: day96-after
+title: 夜・送別会のあとで
+review: ai-checked
+presentation: phone
+profiles: [f-m]
+start: home
+readings:
+  LINE: らいん
+  九時半: くじはん
+  七時: しちじ
+  六時: ろくじ
+  田中: たなか
+  中村: なかむら
+  横浜: よこはま
+  目覚まし: めざまし
+  八十八: はちじゅうはち
+  早起き: はやおき
+  寝坊: ねぼう
+  載せ: { reading: のせ, base: 載せる }
+  送別会: そうべつかい   # kuromoji splits 送別／会
+  勝手に: かってに       # merged: one adverb here
+  何時: なんじ           # 何時の新幹線: なんじ, not いつ
+  笑: わら               # （笑） in chat is read わら
+  すげえ: すげえ         # kuromoji splits すげ＋え, and え links to 得る
+senses:
+  載せる: { id: 1600270, sense: 9 }      # SNSに載せる: "to publish (an article)"; the nearest JMdict sense for posting online
+  勝手に: { gloss: "without asking (permission); as one pleases" }
+  すげえ: { gloss: "wow, amazing (casual すごい)" }
+  消す: { id: 1350110, sense: 2 }        # 電気を消した: "to turn off (a light)"
+nodes:
+  home:
+    type: line
+    text: 九時半すぎ、家に着いた。コートを脱いで、ソファに座る。スマホを見ると、ハルトからLINEが来ていた。
+    source: authored
+    hints:
+      ja: 送別会のあと、家に帰りました。ハルトからメッセージが来ています。
+      note: 「〜すぎ」＝その時間を少し過ぎたころ。「着く」＝目的の場所に行って、そこに入る。
+      en: A little after half past nine, I get home. I take off my coat and sit on the sofa. When I check my phone, there's a LINE message from Haruto.
+    next: h_msg
+
+  h_msg:
+    type: line
+    speaker: partner
+    text: おつかれ。送別会、どうだった？ スピーチ、ちゃんとできた？
+    source: authored
+    hints:
+      ja: ハルトは、送別会とスピーチのことを聞いています。
+      note: 「おつかれ」＝「お疲れ様」のくだけた言い方。「送別会」＝別れて行く人のための会。
+      en: Hey, well done. How was the farewell party? Did the speech go OK?
+    teach: { words: [送別会] }
+    next: reply
+
+  # Both fine (no slip).
+  reply:
+    type: choice
+    text: ハルトに、今日のことを話そう。
+    source: authored
+    hints:
+      ja: スピーチがどうだったか、ハルトに話しましょう。
+      note: 「なんとか」＝大変だったけれど、どうにか。「震える」＝声や手が、小さく何度も動く。
+      en: I'll tell Haruto about today.
+    options:
+      - text: うん、最後までちゃんと言えたよ！ 声はちょっと震えちゃったけど。
+        en: Yeah, I got all the way to the end! My voice shook a bit, though.
+        next: h_proud
+        effects: { relationships: { partner: 1 } }
+      - text: なんとか！ すごく緊張したけど、田中さんの顔を見て話せた。
+        en: Just about! I was so nervous, but I managed to speak looking at Tanaka-san.
+        next: h_proud
+        effects: { relationships: { partner: 1 } }
+
+  h_proud:
+    type: line
+    speaker: partner
+    text: すげえじゃん。緊張しながらも、最後まで気持ち込めて言えたんだな。田中さん、絶対うれしかったと思うぞ。
+    source: authored
+    hints:
+      ja: ハルトは、緊張していたのに最後まで話せたあなたを、すごいと言っています。
+      note: 「緊張しながらも」＝緊張していたけれど、それでも。「気持ち込めて」＝「気持ちを込めて」のくだけた言い方。「絶対」＝必ず。
+      en: That's amazing. Nervous as you were, you said it all with real feeling, right to the end. I bet Tanaka-san was really happy.
+    teach: { words: [緊張, 絶対], grammar: [g-nagaramo] }
+    next: told_nakamura
+
+  told_nakamura:
+    type: line
+    text: スピーチのあと、中村さんが泣いちゃったこと、みんなが寄せ書きにびっしり書き込んでいたことを話した。
+    source: authored
+    hints:
+      ja: 中村さんが泣いたことと、みんなのカードにたくさん書いてあったことを、ハルトに話しました。
+      note: 「寄せ書き」＝何人かで一枚の紙やカードに書いたもの。「書き込む」＝紙などの中に書く（ます形の語幹＋込む）。
+      en: I tell him how Nakamura-san cried after the speech, and how everyone had filled the message card right up.
+    teach: { words: [寄せ書き], grammar: [g-komu] }
+    next: h_nakamura
+
+  h_nakamura:
+    type: line
+    speaker: partner
+    text: 中村さん、泣いたのか（笑）。でも、それだけ田中さんがみんなに好かれてたってことだよな。
+    source: authored
+    hints:
+      ja: ハルトは少し笑っていますが、田中さんはみんなに好かれていたんだ、と思っています。
+      note: 「好かれる」＝ほかの人に好きだと思われる（「好く」の受け身）。「それだけ」＝それくらい、とても。
+      en: Nakamura-san cried, huh (lol). But that just shows how much everyone liked Tanaka-san.
+    next: h_photo
+
+  h_photo:
+    type: line
+    speaker: partner
+    text: 写真とか撮った？ 見たい。
+    source: authored
+    hints:
+      ja: ハルトは、送別会の写真が見たいと言っています。
+      note: 「〜とか」＝例をあげる言い方。「撮る」＝カメラやスマホで写真を作る。
+      en: Did you take any photos? I want to see.
+    teach: { words: [撮る] }
+    next: photo
+
+  photo:
+    type: choice
+    text: 最後に、店の前でみんなで撮った写真がある。どうしよう。
+    source: authored
+    hints:
+      ja: 写真には、会社の人たちが写っています。だれに、どう見せるか考えましょう。
+      note: 「写る」＝写真の中に入っている。ほかの人が写っている写真をSNSに出す時は、その人に聞いてからにする人が多いです。
+      en: There's a photo of everyone that we took in front of the restaurant at the end. What should I do?
+    teach: { words: [写真] }
+    options:
+      - text: 花束の写真なら、あるよ。ピンクと黄色で、すごくきれいだった。
+        en: I've got one of the bouquet. Pink and yellow, it was really pretty.
+        next: h_flowers
+      - text: みんなの写真は送れないけど、花束を持った田中さんの写真ならいいよって、田中さんが言ってた。
+        en: I can't send the group photo, but Tanaka-san said it's fine to show the one of her holding the bouquet.
+        next: h_flowers
+      - text: みんなで撮った写真があるから、SNSに載せるね。そっちで見て！
+        en: There's a group photo, so I'll post it on social media. Look at it there!
+        next: photo_again
+        etiquette:
+          ja: ほかの人が写っている写真をSNSに載せる時は、先に本人たちに聞く人が多いです。会社の人の顔や、プライベートな会の様子を、勝手に載せると、いやな気持ちになる人もいます。
+          en: Many people ask first before posting photos of others on social media. Some people are uncomfortable with their faces, or a private work party, being posted without their OK.
+
+  photo_again:
+    type: choice
+    speaker: partner
+    text: え、それ、みんなに聞いた？ 会社の人の写真、勝手に載せないほうがいいんじゃないか。
+    source: authored
+    hints:
+      ja: ハルトは、みんなに聞かないで写真を出すのはよくない、と言っています。ハルトにだけ見せる写真を選びましょう。
+      note: 「勝手に」＝ほかの人に聞かないで、自分だけで決めて。「載せる」＝写真や文をSNSなどに出す。
+      en: Wait, did you ask everyone? You probably shouldn't post photos of your coworkers without asking.
+    teach: { words: [勝手に, 載せる] }
+    options:
+      - text: そうだね、やめとく。花束の写真なら、あるよ。
+        en: You're right, I won't. I've got one of the bouquet, though.
+        next: h_flowers
+      - text: たしかに。田中さんがいいって言ってた、花束を持った写真だけ送るね。
+        en: True. I'll just send the one of Tanaka-san holding the bouquet. She said that one was OK.
+        next: h_flowers
+
+  h_flowers:
+    type: line
+    speaker: partner
+    text: お、きれいじゃん。春って感じだな。
+    source: authored
+    hints:
+      ja: ハルトは、写真の花がきれいだと言っています。
+      note: 「〜って感じ」＝〜のような様子だ、というくだけた言い方。
+      en: Oh, that's pretty. Feels like spring.
+    next: tanaka
+
+  tanaka:
+    type: branch
+    if: { flag: tanaka_knows, equals: yes }
+    then: h_secret
+    else: h_tanaka
+
+  # f-m with tanaka_knows = yes (day 82; day 90: she kept the reason from ハルト too).
+  h_secret:
+    type: line
+    speaker: partner
+    text: 田中さん、横浜のこと、みんなに話したの？ ……あ、内緒の話だったら、言わなくていいからな。
+    source: authored
+    hints:
+      ja: ハルトは横浜のことを聞きましたが、秘密なら話さなくていい、と言っています。
+      note: 「内緒」＝ほかの人に言わないこと。「〜なくていい」＝しなくても大丈夫。
+      en: Did Tanaka-san tell everyone about Yokohama? ...Oh, if it's a secret, you don't have to tell me.
+    teach: { words: [内緒] }
+    next: h_tomorrow
+
+  h_tanaka:
+    type: line
+    speaker: partner
+    text: 田中さん、四月から横浜か。{player}も寂しくなるな。
+    source: authored
+    hints:
+      ja: ハルトは、田中さんがいなくなって、あなたが寂しくなると思っています。
+      note: 「寂しい」＝大事な人がいなくて、心が悲しい。「〜か」＝ここでは、一人で思うように言う。
+      en: So Tanaka-san's off to Yokohama in April. You're going to miss her.
+    teach: { words: [寂しい] }
+    next: h_tomorrow
+
+  h_tomorrow:
+    type: line
+    speaker: partner
+    text: で、明日から実家だろ？ おじいちゃんの米寿のお祝い。
+    source: authored
+    hints:
+      ja: ハルトは、明日あなたが家族のところへ帰ることを知っています。
+      note: 「実家」＝親が住んでいる家。「米寿」＝八十八歳のお祝い。「〜だろ？」＝「〜でしょう？」のくだけた言い方。
+      en: And tomorrow you're off home, right? For your grandpa's 88th.
+    teach: { words: [実家, 米寿] }
+    next: train_q
+
+  # 七時の新幹線 (day96-farewell nijikai_q). Bare times (七時, 朝七時) and decision-like forms are answers too.
+  train_q:
+    type: input
+    speaker: partner
+    text: 何時の新幹線？
+    source: authored
+    hints:
+      ja: 明日は、朝七時の新幹線に乗ります。「七時の新幹線」と答えましょう。
+      note: 「何時の〜？」＝何時に出る〜？　答えは「〜時の新幹線」「〜時」。
+      en: What time's your shinkansen?
+    accept:
+      - prefix: ['', 朝, 朝の, 明日の朝, 明日の朝の, 明日は朝, 明日は朝の, 朝早く, うん、朝, 午前]
+        core:
+          - 七時の新幹線
+          - 七時の新幹線です
+          - 七時
+          - 七時です
+          - 七時の
+          - 七時のやつ
+          - 七時発
+          - 七時発の新幹線
+          - 七時に出る新幹線
+          - 七時の新幹線に乗る
+          - 七時の新幹線に乗るの
+          - 七時のに乗る
+    next: h_early
+
+  h_early:
+    type: line
+    speaker: partner
+    text: 七時！？ 早っ。じゃあ、今日はもう寝ないと。寝坊すんなよ。目覚まし、ちゃんとかけとけ。
+    source: authored
+    hints:
+      ja: ハルトは、朝が早いので、早く寝て、時計のベルを準備するように言っています。
+      note: 「寝坊」＝朝、起きる時間に起きられないこと。「すんな」＝「するな」のくだけた言い方。「目覚まし」＝決めた時間に鳴って、起こしてくれる時計。
+      en: Seven!? That's early. Then you'd better get to bed now. Don't oversleep. Set your alarm properly.
+    teach: { words: [寝坊, 目覚まし] }
+    next: alarm
+
+  alarm:
+    type: line
+    text: 言われたとおり、目覚ましを六時と六時十分に二つかけた。明日は早起きだ。
+    source: authored
+    hints:
+      ja: ハルトが言ったように、時計のベルを二つ準備しました。明日は早く起きます。
+      note: 「〜とおり」＝〜と同じように。「早起き」＝朝早く起きること。
+      en: Just as he said, I set two alarms, for six and ten past six. It's an early start tomorrow.
+    teach: { words: [早起き] }
+    next: h_grandpa
+
+  h_grandpa:
+    type: line
+    speaker: partner
+    text: おじいちゃんに、おめでとうって伝えといて。八十八歳か、すげえな。
+    source: authored
+    hints:
+      ja: ハルトは、おじいちゃんに「おめでとう」と言ってほしい、と頼んでいます。
+      note: 「伝える」＝ほかの人の言葉や気持ちを、別の人に言う。「〜といて」＝「〜ておいて」のくだけた言い方。
+      en: Tell your grandpa happy birthday from me. Eighty-eight, huh. That's amazing.
+    teach: { words: [伝える] }
+    next: night
+
+  # Both fine (no slip).
+  night:
+    type: choice
+    text: そろそろ寝よう。ハルトに返事をしよう。
+    source: authored
+    hints:
+      ja: ハルトにお礼を言って、「おやすみ」と送りましょう。
+      note: 「そろそろ」＝もうすぐ、その時間だ。「返事」＝もらったメッセージに答えること。
+      en: Time to sleep. I'll reply to Haruto.
+    options:
+      - text: うん、ちゃんと伝えるね。ありがとう。おやすみ！
+        en: Yeah, I'll pass it on. Thanks. Good night!
+        next: h_night
+      - text: ありがとう。おじいちゃん、きっと喜ぶよ。帰ったら、また話すね。おやすみ。
+        en: Thanks. Grandpa will be so pleased. I'll tell you all about it when I'm back. Good night.
+        next: h_night
+
+  h_night:
+    type: line
+    speaker: partner
+    text: おやすみ。気をつけて行ってこいよ。帰ってきたら、話、聞かせて。
+    source: authored
+    hints:
+      ja: ハルトは、気をつけて行ってきて、帰ったら話を聞かせて、と言っています。
+      note: 「行ってこい」＝「行ってきなさい」のくだけた言い方（男性的）。「聞かせて」＝話してほしい、という頼み方。
+      en: Night. Have a safe trip. Tell me all about it when you get back.
+    next: close
+
+  close:
+    type: line
+    text: スマホを置いて、電気を消した。長い一日だった。
+    source: authored
+    hints:
+      ja: スマホを置いて、部屋を暗くしました。今日は、いろいろあった日でした。
+      note: 「電気を消す」＝部屋の明かりを消す。
+      en: I put down my phone and turn off the light. It's been a long day.
+    teach: { words: [消す] }
+    next: done
+
+  done:
+    type: end

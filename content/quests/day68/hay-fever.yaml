@@ -1,0 +1,360 @@
+# Day 68, 昼 at the 薬局 next to 駅前のクリニック (Friday 5 February 2027; station away slot `pharmacy`, all profiles; D T).
+#   Story ruling 7: the cedar pollen started flying on day 64 (news) and this morning's news (day 68) forecasts more pollen
+#   than usual this year. Since Monday she has been sneezing, her nose runs and her eyes itch. In her lunch break she goes
+#   to the pharmacy she used on day 11 (cold medicine; she got her お薬手帳 there) and day 51 (eye drops for dry eye);
+#   it also sells over-the-counter medicine. She chooses a medicine that doesn't make her sleepy (afternoon at work,
+#   development has just started).
+# Flow: open (くしゃみ、鼻水、目のかゆみ; 例年より多い) → enter (お薬手帳 in her wallet) → sneeze (choice; etiquette: sneezing
+#   openly at the counter → sneeze_again with the two covered ways) → pharm_hi (typed: symptoms / 花粉症の薬; "I think it's a
+#   cold" branches to pharm_cold) → pharm_pollen (熱がなければ花粉症かも) | pharm_cold → pharm_pollen → pharm_techou (the
+#   dry-eye drops from 眼科 are in the 手帳; fine together, five minutes apart) → pharm_two (two oral medicines: strong but
+#   may cause drowsiness, or non-drowsy) → drowsy_q (typed: 眠くなりにくいほうをお願いします; the strong one branches to
+#   pharm_warn → think_again, where she switches) → pharm_hazu (眠くなりにくいはずです; 一日二回) → often_q (typed: how often
+#   the drops: 一日に何回／どのくらいおきに) → pharm_oki (四時間おきに) → sheet (document) → pharm_tips (マスク、めがね;
+#   枕カバーは一日おきに替える) → pay (二千三百六十円; written in the 手帳) → close (buys a mask at the konbini) → done.
+# Grammar (coverage map row for day 68, status new; note created here):
+#   g-oki-ni (vault "～おきに (valein, joka toinen)"): pharm_oki (四時間おきに), sheet (四時間おき), pharm_tips (一日おきに);
+#     typed in often_q (どのくらいおきに, accepted, not required).
+#   Review: g-hazu-desu (pharm_hazu 眠くなりにくいはずです; close 効いてくるはず).
+# News (day 64, 68): first cedar pollen Sun 31 Jan; forecast about twice last year's; laundry indoors, brush pollen off
+#   clothes before going in.
+# validate warnings kept: 二月五日 and the amounts, counts and times (merged by readings:, read correctly; not JMdict
+#   words), ①／② (read いち／に), 買える／せる (inflections, as in earlier quests).
+# Carried over: お薬手帳 (day 11), 目薬 (day 51), 効く (day 11, same pin).
+# Registers: 薬剤師 接客敬語 (お持ちですか, 拝見します, お出しします, 〜てくださいね); the player polite.
+# Medical content stays at what a pharmacist says over the counter: hay fever without fever, a non-drowsy antihistamine
+#   (one tablet twice a day, morning and night), anti-itch eye drops (one or two drops, up to four times a day, about
+#   every four hours; five minutes apart from her other drops; don't rub), see a doctor if no better in a week; masks,
+#   glasses, drying laundry indoors, changing the pillowcase every other day.
+# Etiquette point: 咳エチケット — when you sneeze near others, people cover their mouth and nose with a handkerchief, a
+#   tissue or the inside of the elbow, and turn away; doing it openly is seen as inconsiderate, more so in hay-fever and
+#   flu season (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 68 hay fever").
+id: day68-hay-fever
+title: 昼・花粉症の薬
+review: ai-checked
+start: open
+readings:
+  二月五日: にがついつか
+  お薬手帳: おくすりてちょう
+  一錠: いちじょう
+  一回: いっかい
+  風邪薬: かぜぐすり
+  一滴: いってき
+  二滴: にてき
+  一日: いちにち
+  二回: にかい
+  四回: よんかい
+  四時間: よじかん
+  五分: ごふん
+  一週間: いっしゅうかん
+  千五百八十円: せんごひゃくはちじゅうえん
+  七百八十円: ななひゃくはちじゅうえん
+  二千三百六十円: にせんさんびゃくろくじゅうえん
+  お大事に: おだいじに
+  枕カバー: まくらかばー
+  かゆみ止め: かゆみどめ
+  ①: いち
+  二倍: にばい
+  花粉症: かふんしょう      # split 花粉＋症 otherwise
+  飲み薬: のみぐすり
+  洗濯物: せんたくもの
+  ②: に
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  お薬手帳: { gloss: "medication notebook (a booklet recording one's prescriptions)" }   # as in day11-pharmacy
+  お大事に: 1002390                  # merged by readings: (as in day11-pharmacy)
+  効く: { id: 1591100, sense: 1 }    # よく効く: "to be effective" (as in day11-pharmacy)
+  押さえる: { id: 1589080, sense: 2 } # 口を押さえる: "to cover (a part of one's body with one's hand)"
+  こする: 1298910                    # 目をこする: "to rub" (not 鼓する)
+  替える: { id: 1589780, sense: 1 }  # 枕カバーを替える: "to replace, to change"
+  干す: { id: 1603510, sense: 1 }    # 洗濯物を干す: "to air, to dry"
+  市販: { id: 1308660, sense: 2 }    # 市販の薬: "off-the-shelf, store-bought"
+  ひく: { id: 1169250, sense: 6 }    # 風邪をひいた (pharm_hi branch): 引く sense 6 "to catch (a cold)"
+  さす: { id: 1609820, sense: 2 }    # 目薬をさす: 注す／点す "to apply" (so 点す is credited; JMdict's 差す entry has no eye-drop sense)
+  二倍: 1462920                      # 去年の二倍: "double, twice"
+  はらう: { id: 1501620, sense: 2 }  # 服の花粉をはらう: "to brush off" (not "to pay")
+nodes:
+  open:
+    type: line
+    text: 二月五日、金曜日の昼休み。月曜日から、くしゃみと鼻水が止まらない。目もかゆい。今朝のニュースでは、今年の花粉は去年の二倍ぐらいになると言っていた。……これは、花粉症かもしれない。
+    source: authored
+    hints:
+      ja: 月曜日から、くしゃみと鼻水がずっと出ます。目もかゆいです。今年は花粉が去年の二倍ぐらい多いそうです。花粉症だと思います。
+      note: 「鼻水」＝鼻から出る水。「花粉」＝花の粉。春、空気の中を飛びます。「二倍」＝同じ数を二つ合わせた数。「花粉症」＝花粉のせいで、くしゃみや鼻水が出る病気。
+      en: Friday, 5 February, lunch break. Since Monday I haven't been able to stop sneezing, and my nose keeps running. My eyes itch too. This morning's news said this year's pollen will be about twice last year's. …This might be hay fever.
+    teach: { words: [くしゃみ, 鼻水, 花粉, 二倍, 花粉症] }
+    next: enter
+
+  enter:
+    type: line
+    text: 前に風邪薬をもらった、クリニックの隣の薬局に来た。ここには、市販の薬の棚もある。財布には、お薬手帳が入っている。
+    source: authored
+    hints:
+      ja: 前にも来た、クリニックの隣の薬局です。医者の紙がなくても買える薬もあります。お薬手帳を持ってきました。
+      note: 「市販の薬」＝医者の処方箋がなくても、店で買える薬。「棚」＝物を並べて置く板。「お薬手帳」＝もらった薬を書いておく、小さいノート。
+      en: I've come to the pharmacy next to the clinic, where I got cold medicine before. They have shelves of over-the-counter medicine here too. My medication notebook is in my wallet.
+    teach: { words: [市販, 棚] }
+    next: sneeze
+
+  # Options 1 and 2 are fine (covering mouth and nose); option 3 is the etiquette slip (sneezing openly at the counter);
+  # its en is literal. sneeze_again offers only the two good options.
+  sneeze:
+    type: choice
+    text: カウンターで待っていると、また鼻がむずむずしてきた。……くしゃみが出そう！
+    source: authored
+    hints:
+      ja: また、くしゃみが出そうです。まわりに人がいます。どうしますか。
+      note: 「むずむずする」＝鼻などが、かゆいような感じ。「〜が出そう」＝もうすぐ出る感じ。
+      en: While I'm waiting at the counter, my nose starts tickling again. …I'm going to sneeze!
+    options:
+      - text: ハンカチで、口と鼻を押さえる。
+        en: Cover my mouth and nose with a handkerchief.
+        next: pharm_hi
+      - text: 横を向いて、腕の内側で押さえる。
+        en: Turn away and cover it with the inside of my elbow.
+        next: pharm_hi
+      - text: そのまま、くしゃみをする。
+        en: Just sneeze.
+        next: sneeze_again
+        etiquette:
+          ja: 人の近くでくしゃみや咳をする時は、ハンカチやティッシュ、腕の内側で口と鼻を押さえて、顔を横に向けるのが「咳エチケット」です。何もしないでくしゃみをすると、まわりの人が気になります。花粉症やインフルエンザの季節は、特に気にする人が多いです。
+          en: When you sneeze or cough near others, the done thing ("cough etiquette") is to cover your mouth and nose with a handkerchief, a tissue or the inside of your elbow, and turn your face away. Sneezing openly bothers people around you, all the more in hay-fever and flu season.
+
+  sneeze_again:
+    type: choice
+    text: ……あ、まわりの人がこっちを見ている。すみません。あ、もう一回、出そう！
+    source: authored
+    hints:
+      ja: 次のくしゃみは、口と鼻を押さえましょう。
+      note: 「まわり」＝近くの所。「押さえる」＝手などを当てて、おおう。
+      en: …Oh, the people around me are looking. Sorry. Oh no, another one's coming!
+    options:
+      - text: 今度は、ハンカチで口と鼻を押さえる。
+        en: This time, cover my mouth and nose with a handkerchief.
+        next: pharm_hi
+      - text: 今度は、横を向いて、腕の内側で押さえる。
+        en: This time, turn away and cover it with the inside of my elbow.
+        next: pharm_hi
+
+  # Symptoms or what she wants: くしゃみ（と鼻水）が止まらないんです, 目がかゆいんです, 花粉症だと思うんですが, 花粉症の薬は
+  # ありますか, 私、花粉症なんです (tatoeba 186558 wording), with 月曜日から／実は in front. "It's a cold, I think" (風邪を
+  # ひいたみたいです, 風邪薬をください) is correct too and branches to pharm_cold. Rejected: はい, こんにちは (tested).
+  pharm_hi:
+    type: input
+    speaker: 薬剤師
+    text: お待たせしました。こんにちは。今日は、どうされましたか？
+    source: authored
+    hints:
+      ja: 「くしゃみと鼻水が止まらないんです」「花粉症だと思うんですが」のように、体のことを話しましょう。
+      note: 「どうされましたか」＝どうしましたか（尊敬語）。体の具合を聞く言い方。「止まらない」＝ずっと続く。「〜んです」＝事情を説明する言い方。
+      en: Sorry to keep you waiting. Hello. What brings you in today?
+    accept:
+      - くしゃみと鼻水が止まらないんです
+      - prefix: ['', 実は、, 月曜日から, 月曜日から、, 今週から, 今週から、, 数日前から, 数日前から、]
+        core: [くしゃみと鼻水が止まらないんです, くしゃみが止まらないんです, 鼻水が止まらないんです, くしゃみと鼻水がひどいんです, くしゃみが出て、目がかゆいんです,
+          目がかゆくて、くしゃみが止まらないんです, くしゃみと鼻水が出て、目もかゆいんです, 目がかゆいんです, くしゃみと鼻水が止まりません, くしゃみが止まりません,
+          花粉症だと思うんですが, 花粉症みたいなんです, 花粉症かもしれません, 花粉症かもしれないんです, 花粉症の薬はありますか, 花粉症の薬が欲しいんですが,
+          花粉症の薬を探しているんですが, 花粉症の薬をください, 花粉症なんです, 私、花粉症なんです, 花粉症だと思います, くしゃみと鼻水が止まらなくて,
+          くしゃみと鼻水が止まらないので、花粉症の薬が欲しいんですが, 目のかゆみと鼻水がひどいんです, 鼻水と目のかゆみが止まらないんです]
+    next: pharm_pollen
+    branches:
+      - accept:
+          - prefix: ['', 実は、, 月曜日から, 月曜日から、]
+            core: [風邪をひいたみたいです, 風邪をひいたみたいなんです, 風邪だと思うんですが, 風邪かもしれません, 風邪薬をください, 風邪薬はありますか, 風邪薬が欲しいんですが,
+              風邪をひいたと思うんですが, 風邪だと思います, 風邪ひいたみたいです, 風邪をひいたかもしれません]
+        next: pharm_cold
+
+  pharm_cold:
+    type: line
+    speaker: 薬剤師
+    text: 風邪ですか。熱やのどの痛みはありますか？ ……ない？ くしゃみや鼻水だけで、目もかゆいんですね。
+    source: authored
+    hints:
+      ja: 薬剤師は、熱やのどが痛いかどうか聞きました。熱はなくて、目がかゆいです。
+      note: 「のどの痛み」＝のどが痛いこと。「〜だけ」＝それしかない。
+      en: A cold? Do you have a fever or a sore throat? …No? Just sneezing and a runny nose, and your eyes itch too.
+    next: pharm_pollen
+
+  pharm_pollen:
+    type: line
+    speaker: 薬剤師
+    text: 熱がなくて、目もかゆいなら、花粉症かもしれませんね。先週の日曜日から、スギの花粉が飛び始めましたから。お薬手帳はお持ちですか？
+    source: authored
+    hints:
+      ja: 熱がないなら、花粉症だと思います。先週の日曜日から、スギという木の花粉が飛んでいます。薬剤師がお薬手帳を見たいと言っています。
+      note: 「スギ」＝日本に多い木。春の花粉症の多くは、この木の花粉が原因です。「飛び始める」＝飛ぶことが始まる。「お持ちですか」＝持っていますか（尊敬語）。
+      en: If there's no fever and your eyes itch, it might be hay fever. The cedar pollen started flying last Sunday. Do you have your medication notebook?
+    teach: { words: [スギ] }
+    next: pharm_techou
+
+  pharm_techou:
+    type: line
+    speaker: 薬剤師
+    text: 拝見しますね。……先月、眼科でドライアイの目薬が出ていますね。今日お出しするかゆみ止めの目薬と、一緒に使っても大丈夫ですよ。続けてさす時は、五分ぐらいあけてください。
+    source: authored
+    hints:
+      ja: 薬剤師がお薬手帳を見ました。前にもらった目薬と、今日の目薬を、両方使っていいです。二つの目薬の間は、五分あけます。
+      note: 「拝見します」＝見ます（謙譲語）。「かゆみ止め」＝かゆいのを止める薬。「目薬をさす」＝目に薬を入れる。「時間をあける」＝間に時間を置く。
+      en: Let me have a look. …Last month you were given eye drops for dry eye at the eye clinic. They're fine to use together with the anti-itch drops I'll give you today. If you use them one after the other, leave about five minutes in between.
+    teach: { words: [目薬, かゆみ止め] }
+    next: pharm_two
+
+  pharm_two:
+    type: line
+    speaker: 薬剤師
+    text: 飲み薬は、二つあります。こちらはよく効きますが、眠くなることがあります。こちらは、眠くなりにくいタイプです。
+    source: authored
+    hints:
+      ja: 飲む薬は二つです。一つはよく効きますが、眠くなるかもしれません。もう一つは、あまり眠くなりません。
+      note: 「飲み薬」＝飲んで使う薬。「効く」＝薬がよく働く。「〜にくい」＝〜することが少ない、むずかしい。「タイプ」＝種類。
+      en: There are two oral medicines. This one works well, but it can make you drowsy. This one is a type that's less likely to make you sleepy.
+    teach: { words: [飲み薬, 効く] }
+    next: drowsy_q
+
+  # Afternoon at work (the hint says so; development has just started): 眠くなりにくいほうをお願いします／ください／にします,
+  # 眠くならないほうがいいです, with 午後も仕事なので in front. The strong one (よく効くほうをください) is a correct answer
+  # too and branches to pharm_warn, where the pharmacist mentions work and she switches. Rejected: はい, 両方ください
+  # (tested; two antihistamines together is not what a pharmacist sells).
+  drowsy_q:
+    type: input
+    text: 午後も仕事だ。開発が始まったばかりで、会議中に眠くなったら困る。
+    source: authored
+    hints:
+      ja: 仕事中に眠くなると困ります。「眠くなりにくいほうをお願いします」と言いましょう。
+      note: 「〜にくいほう」＝〜しにくい方の薬。「〜たら困る」＝そうなると大変だ。「〜たばかり」＝少し前に〜した。
+      en: I've got work this afternoon too. Development has only just started, and it'd be a problem if I got sleepy in a meeting.
+    accept:
+      - 眠くなりにくいほうをお願いします
+      - prefix: ['', じゃあ、, では、, 午後も仕事なので、, 仕事があるので、, 仕事中に眠くなると困るので、, 午後も仕事があるので、, 会社に戻るので、]
+        core: [眠くなりにくいほうをお願いします, 眠くなりにくいほうをください, 眠くなりにくいほうにします, 眠くなりにくいほうがいいです, 眠くなりにくいのをお願いします,
+          眠くなりにくいのをください, 眠くなりにくいのにします, 眠くならないほうがいいです, 眠くならないほうをお願いします, 眠くならないほうをください, 眠くならないのがいいです,
+          眠くならないほうにします, 眠くならないのをください, 眠くなりにくいタイプをお願いします, 眠くなりにくいタイプにします, こちらの眠くなりにくいほうをお願いします,
+          眠くなりにくいほうでお願いします, 眠くならない薬がいいです, 眠くならない薬をください, 眠くなりにくいほうで, 眠くなりにくいほうお願いします, 眠くならないほうで]
+    next: pharm_hazu
+    branches:
+      - accept:
+          - prefix: ['', じゃあ、, では、]
+            core: [よく効くほうをお願いします, よく効くほうをください, よく効くほうにします, よく効くほうがいいです, よく効くのをください, よく効くのがいいです,
+              眠くなるほうでいいです, 眠くなってもいいです, よく効くほうでお願いします]
+        next: pharm_warn
+
+  pharm_warn:
+    type: line
+    speaker: 薬剤師
+    text: こちらは、眠くなることがありますので、車の運転やお仕事の前は気をつけてください。午後もお仕事でしたら、眠くなりにくいほうが安心かもしれません。
+    source: authored
+    hints:
+      ja: よく効く薬は、眠くなるかもしれません。仕事があるなら、眠くなりにくい薬のほうがいいかもしれません。
+      note: 「〜ことがあります」＝ときどき〜する。「安心」＝心配がないこと。
+      en: This one can make you drowsy, so be careful before driving or working. If you're working this afternoon, the less drowsy one might be the safer choice.
+    teach: { words: [安心] }
+    next: think_again
+
+  think_again:
+    type: line
+    text: 確かに、会議中に眠くなったら困る。「すみません、やっぱり眠くなりにくいほうをお願いします」
+    source: authored
+    hints:
+      ja: 仕事中に眠くなると困るので、眠くなりにくい薬にしました。
+      note: 「確かに」＝本当にそうだ。「やっぱり」＝考えて、前と違うほうに決める時の言葉。
+      en: True, it'd be a problem if I got sleepy in a meeting. "Sorry, I'll have the less drowsy one after all."
+    teach: { words: [確か] }
+    next: pharm_hazu
+
+  pharm_hazu:
+    type: line
+    speaker: 薬剤師
+    text: かしこまりました。こちらなら、お仕事中も眠くなりにくいはずです。一日二回、朝と夜に一錠ずつ飲んでください。
+    source: authored
+    hints:
+      ja: この薬なら、たぶん仕事中も眠くなりません。一日に二回、朝と夜、一つずつ飲みます。
+      note: 「〜はずです」＝理由があって、きっとそうだと思う言い方。「一錠」＝薬の一つ。「〜ずつ」＝一回に同じ数。
+      en: Certainly. With this one, you should be less likely to get sleepy at work. Take one tablet twice a day, morning and night.
+    teach: { grammar: [g-hazu-desu] }
+    next: often_q
+
+  # She asks how often to use the drops: 一日に何回させばいいですか／どのくらいおきにさせばいいですか／何時間おきに…, plain
+  # 何回ですか, or 目薬は… in front. Rejected: はい, 大丈夫です (tested): the pharmacist is about to explain, but she asks.
+  often_q:
+    type: input
+    text: 目薬も、もらえることになった。でも、一日に何回さすのか、まだ聞いていない。
+    source: authored
+    hints:
+      ja: 目薬を一日に何回使うか、聞きましょう。「目薬は、一日に何回させばいいですか」と言いましょう。
+      note: 「さす」＝目薬を目に入れる。「〜ばいいですか」＝どうすればいいか聞く言い方。「どのくらいおきに」＝どのくらいの時間をあけて。
+      en: I'm getting eye drops too. But I haven't asked yet how many times a day to use them.
+    accept:
+      - 目薬は、一日に何回させばいいですか
+      - prefix: ['', あの、, すみません、, 目薬は、, あの、目薬は、, すみません、目薬は、]
+        core: [一日に何回させばいいですか, 一日何回させばいいですか, 何回させばいいですか, 一日に何回さしますか, 一日何回ですか, 一日に何回ですか, 何回さしますか,
+          どのくらいおきにさせばいいですか, 何時間おきにさせばいいですか, 何時間おきですか, どのくらいおきにさしますか, いつさせばいいですか, どのくらいさせばいいですか,
+          一日に何回使えばいいですか, 何回使えばいいですか, どう使えばいいですか, 使い方を教えてください, 何回ぐらいさせばいいですか, どれくらいおきにさせばいいですか, 何回させばいいんですか, 一日に何回させばいいんですか]
+    next: pharm_oki
+
+  pharm_oki:
+    type: line
+    speaker: 薬剤師
+    text: 一回に一滴か二滴、一日四回までです。だいたい四時間おきにさしてください。かゆくても、目はこすらないでくださいね。
+    source: authored
+    hints:
+      ja: 目薬は、一回に一つか二つ入れます。一日に四回までです。四時間ぐらいあけて使います。目をこすってはいけません。
+      note: 「一滴」＝水などの一つぶ。「〜まで」＝それより多くはだめ。「四時間おきに」＝四時間あけて、くり返す。「こする」＝手などで強くなでる。
+      en: One or two drops at a time, up to four times a day. Use them about every four hours. Even if they itch, please don't rub your eyes.
+    teach: { words: [こする], grammar: [g-oki-ni] }
+    next: sheet
+
+  sheet:
+    type: line
+    style: document
+    text: |-
+      ① 飲み薬（眠くなりにくいタイプ）　一日二回　朝・夜　一錠ずつ
+      ② 目薬（かゆみ止め）　一回一滴か二滴　一日四回まで（四時間おき）
+      ※ほかの目薬と使う時は、五分以上あけてください。
+      ※一週間ぐらい使ってもよくならない時は、病院で診てもらってください。
+    source: authored
+    hints:
+      ja: 飲み薬は朝と夜に一つずつ。目薬は一日四回まで、四時間ぐらいあけます。ほかの目薬と使う時は五分あけます。一週間でよくならなければ、病院に行きます。
+      note: 「〜以上」＝その数と、それより多い。「診てもらう」＝医者に体を見てもらう。
+      en: "① Oral medicine (less drowsy type): twice a day, morning and night, one tablet each. ② Eye drops (anti-itch): one or two drops at a time, up to four times a day (every four hours). *Leave at least five minutes when using other eye drops. *If there's no improvement after about a week, see a doctor."
+    teach: { words: [診る], grammar: [g-oki-ni] }
+    next: pharm_tips
+
+  pharm_tips:
+    type: line
+    speaker: 薬剤師
+    text: 花粉の多い日は、マスクとめがねをするといいですよ。洗濯物は部屋の中に干して、枕カバーは一日おきに替えるといいです。家に入る前に、服の花粉をはらうのも大事ですよ。
+    source: authored
+    hints:
+      ja: 花粉が多い日は、マスクとめがねをしましょう。洗った服は部屋の中でかわかします。枕カバーは、二日に一回、新しいのにします。家に入る前に、服についた花粉を落とします。
+      note: 「洗濯物」＝洗った服など。「干す」＝外や部屋で、かわかす。「一日おきに」＝一日あけて、二日に一回。「替える」＝新しい物にする。「はらう」＝手などで、ついている物を落とす。
+      en: On high-pollen days, it's good to wear a mask and glasses. Dry your laundry indoors, and change your pillowcase every other day. Brushing the pollen off your clothes before you go indoors matters too.
+    teach: { words: [洗濯物, 干す, 枕カバー, 替える], grammar: [g-oki-ni] }
+    next: pay
+
+  pay:
+    type: line
+    speaker: 薬剤師
+    text: 飲み薬が千五百八十円、目薬が七百八十円で、合計二千三百六十円です。市販のお薬も、お薬手帳に書いておきますね。どうぞ、お大事に。
+    source: authored
+    hints:
+      ja: 全部で二千三百六十円です。今日の薬も、お薬手帳に書いてくれます。
+      note: 「合計」＝全部でいくら。「書いておく」＝あとのために書く。「お大事に」＝体を大切にしてください、というあいさつ。
+      en: The oral medicine is 1,580 yen and the eye drops 780 yen, 2,360 yen in all. I'll note the over-the-counter medicine in your notebook too. Take care.
+    teach: { words: [合計] }
+    next: close
+
+  close:
+    type: line
+    text: 薬局を出て、さっそく薬を一錠飲んだ。午後の会議までには、効いてくるはず。……あ、またくしゃみ。会社に戻る前に、コンビニでマスクを買おう。
+    source: authored
+    hints:
+      ja: すぐに薬を飲みました。午後の会議までに、薬が効くと思います。マスクも買います。
+      note: 「さっそく」＝すぐに。「効いてくる」＝だんだん効く。「〜はず」＝きっとそうだと思う。
+      en: Outside the pharmacy, I take a tablet straight away. It should start working by the afternoon meeting. …Oh, another sneeze. I'll buy a mask at the convenience store before going back to the office.
+    teach: { words: [さっそく], grammar: [g-hazu-desu] }
+    next: done
+
+  done:
+    type: end

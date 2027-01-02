@@ -1,0 +1,491 @@
+# Day 24, 夜 at home (Wednesday 23 December): LINE with ハルト about tomorrow, Christmas Eve (f-m only; presentation: phone).
+# Other profiles skip this slot (romance is f-m only, story ruling 6).
+# Canon before tonight (docs/canon.md "Day 21 haruto call (f-m)", "Day 24 standup"): on Sun 20 Dec they agreed on dinner
+#   for two after work on イブ (Thu 24 Dec, a weekday) at a restaurant he has long wanted to try; he booked it on Monday
+#   21 Dec and LINEd her its name (ruling 4: イタリアン「ルーチェ」, by the station); the meeting time is settled tonight. 定時
+#   is 六時 (ruling 1); 部長 told everyone this morning to leave at 定時 tomorrow. The gloves (day20-gift, gift_item) are
+#   still a secret. Day-24 news: the station illuminations are lit 夕方5時–夜11時 until the night of the 25th.
+# Flow: she gets home and sees his LINE → haruto_booked: 月曜に送った店, ルーチェ, 七時半に予約してある → reply_choice
+#   (etiquette: a bare 了解。 to the plan he made is the slip; reply_again offers only the two warm replies) → haruto_time:
+#   七時に駅前でどう？ 六時に会社出て、間に合う？ → time_answer (typed target ～ば): 六時に出れば、間に合うと思う; a plain
+#   yes (大丈夫, 間に合う, 六時に出られる…) is correct Japanese and branches to time_plain, where he models it (六時に出れば、
+#   余裕だな), then rejoins → meet_place: 駅前の広場, the illuminations; 何かあれば、LINEして (ば + 何か) → food_choice: 何か
+#   食べたいもの、ある？ → food_reply → after_ask (typed target どこか): 食べたあと、どうする？ → どこか行く？／どこか寄って
+#   いかない？; a named plan (イルミネーションを見に行こう) branches to after_illum, going straight home to after_home; all
+#   rejoin at gift_tease → the present stays a secret (choice) → goodnight (typed) → sticker → a last look at the bag → end.
+# Grammar: g-ba (new note, vault "～ば (jos, ehto)"): time_answer (her typed answer), time_plain, meet_place.
+#   g-doko-ka (new note, vault "どこか・なにか (jokin paikka, jokin asia)"): meet_place (何かあれば), food_choice, after_ask
+#   (her typed どこか), after_where, after_home, tease_reply (何か). Review: g-kureru (予約してくれて, in options).
+# Speech: ハルト casual male (俺, 〜な, 〜だろ, 〜ぞ) as in day19-after and day21-haruto-call; the player plain casual.
+# Etiquette point: when someone has booked and planned something for you, a one-word 了解 can feel cold even on LINE; a
+#   word of thanks is usual (hedged: some couples write very short messages).
+# Relationships: partner +1 for a warm first reply (reply_choice).
+# Reads: none (the paper bag line fits gift_wrapped true and false). Flags set: none.
+# New canon (docs/canon.md "Day 24 plan (f-m)"): table booked at ルーチェ for 七時半 (not a set course: they order à la
+#   carte, she wants pasta or pizza, they plan to share); meeting 七時 in front of the station (駅前の広場, by the
+#   illuminations, not the 改札); after dinner they plan to see the illuminations / go somewhere for a little; he has already
+#   bought her present; hers is still a secret.
+# Typed answers in full forms; the engine strips leading fillers and a final ね／よ. A bare うん is in no list (it skips the
+#   drilled phrase). 七時は無理 contradicts canon (she leaves at 定時) and is in no list; the hints steer to 六時に出れば.
+# validate warnings kept: "LINE" (reading pinned to らいん), "ハルト" (the partner's name in hints), "ルーチェ" (the
+#   restaurant's name), "七時半" (merged so it reads しちじはん), "帰れる"／"上がれる" (potentials in time_answer's accepts,
+#   which match: probe), "選べる" (the potential in food_choice's hint), "覚える"／"待ち合わせ" (the cards use authored glosses;
+#   export checked). Furigana checked in the export.
+id: day24-plan
+title: 夜・明日の約束
+review: ai-checked
+presentation: phone
+profiles: [f-m]
+start: home
+readings:
+  LINE: らいん
+  笑: わら
+  七時: しちじ
+  七時半: しちじはん
+  六時: ろくじ
+  十一時: じゅういちじ
+  三十分: さんじゅっぷん
+  月曜: げつよう
+  明日: あした
+  広場: ひろば
+  半分: はんぶん
+  頼める: { reading: たのめる, base: 頼む }   # potential of 頼む (the card shows 頼む)
+  そういえば: そういえば   # one JMdict expression (そう＋言え＋ば otherwise)
+senses:
+  いよいよ: { id: 1587670, sense: 2 }   # いよいよ明日だな: "at last, finally", not "more and more"
+  ずつ: { id: 2006560, sense: 1 }       # 半分ずつ: "apiece, each" (kuromoji tags it a particle, so it needs the pin)
+  待ち合わせ: { gloss: "meeting up (at an agreed time and place)" }   # JMdict's only gloss is "appointment"
+  覚える: { gloss: "to remember; to memorize (覚えている: to remember)" }   # 覚えてる？: JMdict's senses are memorize／learn
+  頼む: { id: 1548370, sense: 2 }      # 好きなものを頼める: "to order", not "to request"
+  コース: { id: 1048830, sense: 6 }    # コースじゃなくて: "full-course meal", not "route"
+  スタンプ: { id: 1070030, sense: 2 }  # LINE sticker, as in day16-family-tickets
+nodes:
+  home:
+    type: line
+    text: 水曜日の夜。家に帰って、明日のために、ハンガーにかけた服をもう一度見た。そこへ、ハルトからLINEが来た。
+    source: authored
+    hints:
+      ja: 家に帰りました。明日着る服を、もう一度見ています。ハルトから、メッセージが来ました。
+      note: 「ハンガーにかける」＝服を、ハンガーにつるしておく。「そこへ」＝ちょうどその時。
+      en: Wednesday night. Back home, I took another look at the clothes I'd hung up for tomorrow. Just then, a LINE message came from Haruto.
+    teach: { words: [ハンガー] }
+    next: reply_choice
+
+  reply_choice:
+    type: choice
+    speaker: partner
+    text: いよいよ明日だな！ 月曜に送った店、覚えてる？ 駅前のイタリアン、ルーチェ。七時半に予約してあるから。
+    source: authored
+    hints:
+      ja: ハルトは、明日のレストランのことを書いています。七時半に、席が取ってあります。返事をしましょう。
+      note: 「いよいよ」＝待っていたことが、もうすぐ来る。「覚える」＝忘れないで、頭に入れておく。「予約してある」＝もう予約した（〜てある）。
+      en: Tomorrow's finally here! Remember the place I sent you on Monday? Luce, the Italian place by the station. I've booked us for seven thirty.
+    teach: { words: [いよいよ, 覚える, 予約] }
+    options:
+      - text: 覚えてるよ！ 予約してくれて、ありがとう。すごく楽しみ！
+        en: Of course I remember! Thanks for booking it. I can't wait!
+        next: haruto_time
+        effects: { relationships: { partner: 1 } }
+      - text: ありがとう！ ずっと行ってみたかったお店なんでしょ？ 私も楽しみ。
+        en: Thank you! It's the place you've always wanted to try, right? I'm looking forward to it too.
+        next: haruto_time
+        effects: { relationships: { partner: 1 } }
+      - text: 了解。
+        en: Got it.
+        next: reply_again
+        etiquette:
+          ja: 相手が予約や計画をしてくれた時に「了解。」だけだと、LINEでも少し冷たく感じられることがあります。「ありがとう」や「楽しみ」を一言そえる人が多いです（短いメッセージが普通のカップルもいます）。
+          en: When someone has booked and planned something for you, a one-word "Got it." can feel a little cold, even on LINE. Many people add a word like "thanks" or "can't wait" (though some couples always write very short messages).
+
+  # After the slip: only the two warm replies.
+  reply_again:
+    type: choice
+    text: ……ハルトは、ずっと前から予約のことを考えてくれていた。もう少し、気持ちを書こう。
+    source: authored
+    hints:
+      ja: ハルトは、明日のために、いろいろ準備してくれました。ありがとうの気持ちを書きましょう。
+      note: 「気持ち」＝心の中で思っていること。「〜てくれていた」＝自分のために、ずっと〜していた。
+      en: ...Haruto's been thinking about this booking for ages. I'll write a bit more of how I feel.
+    teach: { words: [気持ち] }
+    options:
+      - text: 覚えてるよ！ 予約してくれて、ありがとう。すごく楽しみ！
+        en: Of course I remember! Thanks for booking it. I can't wait!
+        next: haruto_time
+      - text: ありがとう！ ずっと行ってみたかったお店なんでしょ？ 私も楽しみ。
+        en: Thank you! It's the place you've always wanted to try, right? I'm looking forward to it too.
+        next: haruto_time
+
+  haruto_time:
+    type: line
+    speaker: partner
+    text: で、待ち合わせなんだけど、七時に駅前でどう？ 店は駅から歩いて五分だし、少しイルミネーションも見られる。
+    source: authored
+    hints:
+      ja: ハルトは、七時に駅の前で会いたいと言っています。レストランは駅の近くです。
+      note: 「待ち合わせ」＝時間と場所を決めて、会うこと。「歩いて五分」＝歩くと、五分かかる。
+      en: So, about where to meet. How about seven in front of the station? The restaurant's a five-minute walk from there, and we can see a bit of the illuminations too.
+    teach: { words: [待ち合わせ, イルミネーション] }
+    next: time_think
+
+  time_think:
+    type: line
+    text: 定時は六時。部長も、明日はみんな定時で帰りましょうと言っていた。会社から駅前までは、三十分もかからない。
+    source: authored
+    hints:
+      ja: 仕事は六時に終わります。会社から駅まで、三十分かかりません。七時には着けます。
+      note: 「定時」＝会社で決まっている、仕事が終わる時間。「〜もかからない」＝そんなに長い時間はかからない。
+      en: Quitting time is six. The department head said this morning we should all leave on time tomorrow. From the office to the station takes less than thirty minutes.
+    teach: { words: [定時, かかる] }
+    next: time_answer
+
+  # Target ～ば: 六時に出れば、間に合う(と思う). A plain yes (大丈夫, 間に合う, 六時に出られる, 七時でいい…) is correct Japanese and
+  #   branches to time_plain. 遅れる／無理 contradicts canon and is in no list; a bare うん skips the reply and is in no list.
+  time_answer:
+    type: input
+    speaker: partner
+    text: 六時に会社出て、七時に間に合う？
+    source: authored
+    hints:
+      ja: 六時に会社を出ると、七時に駅に着けます。「〜ば」を使って答えましょう。「六時に出れば、間に合うと思う。」
+      note: 「間に合う」＝決まった時間に、遅れない。「出れば」は「出る」の「ば」の形です（出る→出れば）。「〜ば、…」＝〜をすると、…になる。
+      en: If you leave the office at six, will you make it by seven?
+    accept:
+      - prefix: ['', うん、, 大丈夫、, うん、大丈夫。, 大丈夫だよ。, うん、大丈夫だよ。]
+        core:
+          - 六時に出れば間に合う
+          - 六時に出れば間に合うと思う
+          - 六時に出れば七時に間に合う
+          - 六時に出れば七時に間に合うと思う
+          - 六時に出れば七時には間に合う
+          - 六時に出れば七時には間に合うと思う
+          - 六時に会社を出れば間に合う
+          - 六時に会社出れば間に合う
+          - 六時に会社出れば間に合うと思う
+          - 定時で会社出れば間に合う
+          - 六時に会社を出れば間に合うと思う
+          - 六時に会社を出れば七時に間に合う
+          - 六時に会社を出れば七時に間に合うと思う
+          - 六時に会社を出れば七時には着く
+          - 六時に会社を出れば七時には着くと思う
+          - 六時に出れば七時には着く
+          - 六時に出れば七時には着くと思う
+          - 六時に出れば余裕で間に合う
+          - 六時に出れば大丈夫
+          - 六時に出れば十分間に合う
+          - 六時に出られれば間に合う
+          - 六時に出られれば間に合うと思う
+          - 定時で出れば間に合う
+          - 定時で出れば間に合うと思う
+          - 定時に出れば間に合う
+          - 定時に出れば間に合うと思う
+          - 定時で帰れば間に合う
+          - 定時で帰れば間に合うと思う
+          - 定時で上がれば間に合う
+          - 定時で上がれば間に合うと思う
+          - 定時で出れば大丈夫
+          - 定時に会社を出れば間に合う
+          - 定時に会社を出れば間に合うと思う
+          - 六時に出れば間に合うはず
+          - 定時で出れば間に合うはず
+    next: meet_place
+    branches:
+      - accept:
+          - prefix: ['', うん、]
+            core:
+              - 大丈夫
+              - 大丈夫だと思う
+              - 間に合う
+              - 間に合うと思う
+              - 七時に間に合う
+              - 七時には間に合う
+              - 七時には間に合うと思う
+              - 十分間に合う
+              - 余裕で間に合う
+              - 六時に出られる
+              - 六時に出られると思う
+              - 六時には出られる
+              - 定時で出られる
+              - 定時で出られると思う
+              - 定時で帰れる
+              - 定時で帰れると思う
+              - 定時で上がれる
+              - 七時でいい
+              - 七時でいいよ
+              - 七時に駅前で
+              - 七時に駅前でいい
+              - 三十分もかからないから大丈夫
+              - 三十分もかからないから間に合う
+              - 六時に出たら間に合う
+              - 六時に出たら間に合うと思う
+              - 六時に出ると間に合う
+              - 定時で出たら間に合う
+              - 間に合うよ、三十分もかからないから
+          - 大丈夫、間に合う
+          - 大丈夫、間に合うと思う
+          - 七時で大丈夫
+        next: time_plain
+
+  time_plain:
+    type: line
+    speaker: partner
+    text: よかった。六時に出れば、余裕だな。
+    source: authored
+    hints:
+      ja: ハルトは安心しました。六時に会社を出ると、時間は十分あります。
+      note: 「出れば」＝「出る」の「ば」の形。「余裕」＝時間などが、まだたくさんあること。
+      en: Good. If you leave at six, you'll have plenty of time.
+    teach: { words: [余裕], grammar: [g-ba] }
+    next: meet_place
+
+  meet_place:
+    type: line
+    speaker: partner
+    text: じゃあ、七時に駅前な。改札じゃなくて、駅前の広場のイルミネーションの前で待ってる。何かあれば、LINEして。
+    source: authored
+    hints:
+      ja: 明日は、七時に駅の前の広場で会います。いつもの改札ではありません。困ったことがあったら、連絡します。
+      note: 「改札」＝駅で切符を見せたり、カードをタッチしたりする所。「広場」＝広い場所。「何かあれば」＝もし何か（困ったこと）があったら（何か＋あれば）。
+      en: Then seven, in front of the station. Not the ticket gates this time. I'll be waiting in the square in front of the station, by the illuminations. If anything comes up, LINE me.
+    teach: { words: [改札, 広場], grammar: [g-ba, g-doko-ka] }
+    next: food_choice
+
+  food_choice:
+    type: choice
+    speaker: partner
+    text: あ、店はコースじゃなくて、好きなものを頼めるんだって。何か食べたいもの、ある？
+    source: authored
+    hints:
+      ja: レストランでは、自分で料理を選べます。食べたいものがあるか、ハルトが聞いています。
+      note: 「コース」＝料理が順番に出てくる、決まったメニュー。「頼む」＝ここでは、注文する。「何か食べたいもの」＝（決まっていない）食べたいもの。
+      en: Oh, and it's not a set course, so you can order whatever you like. Is there anything you'd like to eat?
+    teach: { words: [コース, 頼む], grammar: [g-doko-ka] }
+    options:
+      - text: パスタが食べたい！ イタリアンなんだから。
+        en: I want pasta! It's Italian, after all.
+        next: food_reply
+      - text: ピザかな。あと、何か温かいスープもあればいいな。
+        en: Pizza, maybe. And it'd be nice if they had some warm soup too.
+        next: food_reply
+
+  food_reply:
+    type: line
+    speaker: partner
+    text: いいね。じゃあ、パスタもピザも頼んで、半分ずつにしよう。
+    source: authored
+    hints:
+      ja: ハルトは、いろいろな料理を頼んで、二人で分けて食べようと言っています。
+      note: 「半分ずつ」＝二人が、同じだけ（半分）食べる。「〜ずつ」＝同じ数や量を、それぞれに。
+      en: Sounds good. Let's order both pasta and pizza and share them half and half.
+    teach: { words: [半分, ずつ] }
+    next: after_ask
+
+  # Target どこか: どこか行く？／どこか行かない？／どこかに寄っていかない？／どこかでお茶しよう. A named plan (the illuminations)
+  #   is correct Japanese and branches to after_illum; going straight home branches to after_home. 何もしない and a bare うん
+  #   are in no list. Where they go is not decided here.
+  after_ask:
+    type: input
+    speaker: partner
+    text: 食べたあとは、どうする？ 次の日も仕事だし、そんなに遅くならないほうがいいよな。
+    source: authored
+    hints:
+      ja: まだ、どこに行くか決めていません。でも、少しだけ、どこかに行きたいです。「どこか」を使って聞きましょう。「少しだけ、どこか行かない？」
+      note: 「どこか」＝決まっていない場所（どこ＋か）。「どこか行く？」は、場所はまだ決まっていない聞き方です。「へ」「に」は、なくてもいいです。
+      en: What do you want to do after we eat? We've both got work the next day, so we probably shouldn't stay out too late.
+    accept:
+      - prefix: ['', 少しだけ、, ちょっとだけ、, じゃあ、少しだけ、, 少し、, ちょっと、, 帰る前に、, 帰る前に少しだけ、, 食べたあと、]
+        core:
+          - どこか行く？
+          - どこか行かない？
+          - どこか行こう
+          - どこか行こうよ
+          - どこか行きたいな
+          - どこか行きたい
+          - どこかに行く？
+          - どこかに行かない？
+          - どこかに行こう
+          - どこかに行きたい
+          - どこかへ行かない？
+          - どこか寄っていかない？
+          - どこか寄ってかない？
+          - どこかに寄ってかない？
+          - どこか寄っていこう
+          - どこかに寄っていかない？
+          - どこかに寄っていこう
+          - どこか寄って帰ろう
+          - どこかに寄って帰ろう
+          - どこか寄って帰らない？
+          - どこかでお茶しない？
+          - どこかでお茶しよう
+          - どこかでコーヒー飲まない？
+          - どこかで温かいもの飲もう
+          - どこか散歩しない？
+          - どこか歩かない？
+          - どこかで少し歩こう
+      - どこか行きたいところある？
+      - どこか行きたいところある
+      - どこか行きたいところはある？
+      - どこか行きたい所ある？
+    next: after_where
+    branches:
+      - accept:
+          - prefix: ['', 少しだけ、, ちょっとだけ、, 少し、, 帰る前に、, 食べたあと、]
+            core:
+              - イルミネーションを見に行こう
+              - イルミネーションを見に行かない？
+              - イルミネーションを見たい
+              - イルミネーションが見たい
+              - イルミネーションを見よう
+              - イルミネーションを見ない？
+              - イルミネーションを見ていこう
+              - イルミネーションを見て帰ろう
+              - イルミネーションを見ながら歩こう
+              - イルミネーションを見ながら帰ろう
+              - イルミネーション見に行こう
+              - イルミネーション見に行かない？
+              - イルミネーション見たい
+              - イルミネーション見よう
+              - イルミネーション見ていこう
+              - イルミネーション見て帰ろう
+              - イルミネーション見ながら歩こう
+          - イルミネーション
+          - イルミネーションかな
+        next: after_illum
+      - accept:
+          - prefix: ['', うん、, そうだね、]
+            core:
+              - まっすぐ帰ろう
+              - まっすぐ帰る
+              - 今日はまっすぐ帰ろう
+              - 食べたら帰ろう
+              - 食べたら帰る
+              - すぐ帰ろう
+              - 早めに帰ろう
+              - 早く帰ろう
+              - 遅くならないうちに帰ろう
+              - 帰ろう
+          - そうだね
+          - そうだね、遅くならないほうがいいね
+        next: after_home
+
+  after_where:
+    type: line
+    speaker: partner
+    text: どこか、か……。じゃあ、駅前のイルミネーションをゆっくり見ようか。夜十一時までやってるって、ニュースで言ってた。
+    source: authored
+    hints:
+      ja: ハルトは、ご飯のあとで、駅の前のイルミネーションを見ようと言っています。夜遅くまで見られます。
+      note: 「どこか」＝決まっていない場所。「ゆっくり」＝急がないで。「〜って、ニュースで言ってた」＝ニュースで聞いた。
+      en: Somewhere, huh... Then how about we take our time looking at the illuminations by the station? The news said they're on until eleven at night.
+    teach: { words: [ゆっくり, ニュース], grammar: [g-doko-ka] }
+    next: gift_tease
+
+  after_illum:
+    type: line
+    speaker: partner
+    text: いいね。夜十一時までやってるって、ニュースで言ってた。どこかで温かい飲み物でも買って、見ながら駅まで歩こう。
+    source: authored
+    hints:
+      ja: ハルトも、イルミネーションを見たいです。夜遅くまで見られます。飲み物を買って、見ながら歩きます。
+      note: 「どこかで」＝（決まっていない）どこかの店で。「〜でも」＝たとえば〜など。「〜ながら」＝二つのことを、同じ時にする。
+      en: Sounds good. The news said they're on until eleven at night. Let's grab a hot drink somewhere and walk to the station looking at them.
+    teach: { words: [ニュース], grammar: [g-doko-ka] }
+    next: gift_tease
+
+  after_home:
+    type: line
+    speaker: partner
+    text: そうだな。でも、帰る前に、どこかでちょっとだけイルミネーションを見よう。夜十一時までやってるって、ニュースで言ってたし。
+    source: authored
+    hints:
+      ja: ハルトも、早く帰るのがいいと思っています。でも、帰る前に、少しだけイルミネーションを見たいです。
+      note: 「どこかで」＝決まっていない場所で。「ちょっとだけ」＝少しだけ。「〜し」＝理由を一つ言う言い方。
+      en: Yeah. But before we head home, let's at least see the illuminations for a bit somewhere. The news said they're on until eleven at night, after all.
+    teach: { words: [ニュース], grammar: [g-doko-ka] }
+    next: gift_tease
+
+  gift_tease:
+    type: choice
+    speaker: partner
+    text: そういえば、俺、プレゼントはもう買ったぞ。そっちは？（笑）
+    source: authored
+    hints:
+      ja: ハルトは、もうプレゼントを買いました。あなたのプレゼントのことを聞いています。手袋のことは、明日まで秘密です。
+      note: 「そういえば」＝話を思い出して、変える時の言葉。「そっち」＝ここでは、あなた。「（笑）」＝笑っている気持ち。
+      en: Oh, by the way, I've already bought your present. How about you? (lol)
+    teach: { words: [そういえば, プレゼント] }
+    options:
+      - text: 私も、もう買ってあるよ。でも、何かは明日まで秘密！
+        en: I've already got mine too. But what it is stays a secret until tomorrow!
+        next: tease_reply
+      - text: ふふ、それは明日のお楽しみ。
+        en: Hehe, you'll have to wait until tomorrow.
+        next: tease_reply
+
+  tease_reply:
+    type: line
+    speaker: partner
+    text: なんだろうな。何か、ヒントだけでも……いや、やっぱり明日まで待つわ。
+    source: authored
+    hints:
+      ja: ハルトは、プレゼントが何か知りたいです。でも、明日まで待つことにしました。
+      note: 「何か、ヒントだけでも」＝少しでいいから、何か教えて。「やっぱり」＝考えて、やはり。「〜わ」＝男性も使う、くだけた言い方。
+      en: I wonder what it is. Any hint, even just... no, actually, I'll wait until tomorrow.
+    teach: { words: [ヒント, やっぱり], grammar: [g-doko-ka] }
+    next: goodnight
+
+  # The good-night reply: おやすみ (なさい), また明日, 明日楽しみにしてる, 明日七時に駅前で…, alone or combined. A bare うん is in
+  #   no list (it skips the good night).
+  goodnight:
+    type: input
+    speaker: partner
+    text: じゃ、明日七時に駅前で。今日は早く寝ろよ。おやすみ。
+    source: authored
+    hints:
+      ja: ハルトが「おやすみ」と言いました。あなたも、夜のあいさつを返しましょう。「おやすみ。明日、楽しみにしてるね。」
+      note: 「寝ろよ」＝「寝てね」の男性のくだけた言い方。夜、寝る前のあいさつは「おやすみ」です。
+      en: Okay, seven tomorrow in front of the station. Get to bed early tonight. Good night.
+    accept:
+      - prefix: ['', うん、, うん。, ありがとう、, うん、ありがとう。, 明日楽しみにしてる。, 明日、楽しみにしてるね。, 楽しみにしてる。, また明日。, 明日七時に駅前で。, 明日七時に駅前でね。, 七時に駅前で。, 明日七時ね。, 早く寝る。, うん、早く寝る。, ハルトもね。, ハルトも早く寝てね。]
+        core:
+          - おやすみ
+          - おやすみなさい
+          - おやすみ、また明日
+          - おやすみ。明日楽しみにしてる
+          - おやすみ。楽しみにしてる
+          - おやすみ。明日、七時に駅前で
+      - prefix: ['', うん、, うん。]
+        core:
+          - また明日
+          - 明日楽しみにしてる
+          - 楽しみにしてる
+          - 明日七時に駅前で
+          - 明日七時に駅前でね。楽しみにしてる
+          - じゃあ、また明日
+          - また明日ね、楽しみにしてる
+    next: stamp_out
+
+  stamp_out:
+    type: line
+    speaker: partner
+    text: （ケーキを持ったクマが「また明日」と手をふるスタンプ）
+    source: authored
+    hints:
+      ja: ハルトから、クマが「また明日」と言っているスタンプが来ました。
+      note: 「スタンプ」＝LINEで送る、大きな絵。「手をふる」＝さようならの時に、手を動かす。
+      en: (A sticker of a bear holding a cake and waving, "See you tomorrow")
+    teach: { words: [スタンプ] }
+    next: last_look
+
+  last_look:
+    type: line
+    text: スマホを置いて、手袋の入った紙袋を、もう一度かばんの横に置いた。明日は、絶対に六時に会社を出よう。
+    source: authored
+    hints:
+      ja: ハルトへのプレゼントの手袋を、明日忘れないように、かばんの近くに置きました。明日は、六時に会社を出ます。
+      note: 「紙袋」＝紙でできた袋。「絶対に」＝必ず。「〜よう」＝自分で決めた気持ち（出よう）。
+      en: I put my phone down and set the paper bag with the gloves next to my bag again. Tomorrow I'm leaving the office at six, no matter what.
+    teach: { words: [紙袋, 手袋] }
+    next: done
+
+  done:
+    type: end

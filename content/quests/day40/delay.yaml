@@ -1,0 +1,551 @@
+# Day 40, 朝 at the station in town (Friday 8 January 2027): heavy snow overnight (the day's news: snow delays trains this
+# morning). A town slot (location station, not away). All profiles.
+# Canon before today (docs/canon.md): work starts at 9時 (始業), the 朝会 at 10時; she calls 山本部長 directly when she
+#   can't come in on time (day11-call-in-sick: 部長 plain and kind, she uses keigo-light to him). She commutes by train.
+# Flow: 八時, the station packed → board (document: 運行情報: 大雪の影響で上下線とも運転を見合わせ; 再開は九時ごろの見込み;
+#   振替輸送: 市営バス、駅前の三番乗り場) → look (her thought: 電車はしばらく来なさそう, 雪もまた強くなりそう) → stranger
+#   (隣の人: 雪のせいで、今日はどこも大変そう) → stranger_q (typed, Vそうです target): 電車、いつごろ動きそうですか？ →
+#   九時ごろ動きそうです／九時ごろになりそうです; a plain or hearsay answer (九時ごろです, 九時ごろ再開するそうです, 見込みです)
+#   is correct Japanese and branches to stranger_plain, where 隣の人 restates it with 来なさそう, then rejoins →
+#   stranger_reply (the bus will be crowded) → decide (choice, both fine: the bus now, or wait → wait_line: the snow gets
+#   heavier, the restart looks late too, so the bus after all) → bus_plan (the bus takes about an hour plus the wait: 九時半
+#   ごろ; she can't make 九時) → call_when (choice; etiquette: "it's the snow's fault, I'll explain when I get in" is the
+#   slip → call_again with the two good options) → reason_q (部長 answers; typed, せいで target): 雪のせいで電車が止まって
+#   います; without せいで (雪で／大雪の影響で／電車が止まっています／遅れそうです) it branches to reason_plain, where 部長
+#   says ああ、雪のせいで止まっているのか, then rejoins → time_q (typed, Vそうです target): 何時ごろ着けそう？ → 九時半ごろに
+#   なりそうです／三十分ぐらい遅れそうです; a plain answer (九時半ごろに着きます) branches to time_plain (部長 restates 九時半
+#   ごろになりそう), a later estimate (十時ごろ／一時間) to time_late (朝会 may be a little late; never mind) → buchou_ok
+#   (道がすべりそう; get a 遅延証明書 at the station) → bye (choice, both fine) → gate (駅員: 遅延証明書; 定期券 holders may
+#   use the 振替輸送 bus) → bus (a long queue at the bus stop; 雪のせいで今日は大変な日になりそう) → stranger_bus (隣の人 again
+#   in the queue: バス、すぐ来そうですよ) → end.
+# Grammar (coverage map, day 40; new notes, linked):
+#   g-sou-desu-yousou (V・adjそうです, vault "V・adjそうです (ulkonaon perusteella)"): look (来なさそう, 強くなりそう),
+#     stranger (大変そう), stranger_q, stranger_plain, wait_line (遅れそう), bus_plan (なりそう), buchou_ok (すべりそう),
+#     stranger_bus (来そう), and her typed stranger_q／time_q answers.
+#   g-sei-de (普通形・Nの＋せいで／せいだ, vault "せいで・せいだ (kielteinen syy)"): stranger, call_when's slip option (雪の
+#     せいなんだから), reason_plain, bus, and her typed reason_q answer. The board says 影響で (the neutral form stations use);
+#     the note says so.
+# Review: 遅れる (outline row; day24-standup), 連絡 (day24), 間に合う, 改札, 混む (day6-train).
+# Registers: 山本部長 plain and kind (〜ね, 〜て); the player polite with keigo-light to 部長 (すみません／申し訳ありません,
+#   ご迷惑をおかけして); 隣の人 (a stranger on the platform; label only, no gender) polite です／ます; 駅員 station keigo.
+# Etiquette point: even when the trains are to blame, people usually tell work before the start time that they'll be late
+#   (and roughly when), and stations hand out 遅延証明書 for it (hedged: some teams just post in the chat).
+# Flags set: none. Reads: none.
+# New canon (docs/canon.md "Day 40 delay"): Fri 8 Jan, heavy snow overnight; at 八時 her station's trains were suspended
+#   both ways (上下線とも運転見合わせ), restart expected about 九時; 振替輸送 by 市営バス from 駅前の三番乗り場 (she has a
+#   定期券). She phoned 部長 before 九時 (雪のせいで電車が止まっていて…) and said she'd be about thirty minutes late (九時半
+#   ごろ; 十時ごろ on one path); 部長: take care, the roads look slippery, get a 遅延証明書 (she got one at the gate). She
+#   took the bus (about an hour plus the wait). Her arrival time is not fixed here: day40-kohai-solo should say only that
+#   she made the 朝会 (or avoid the time).
+# Typed answers in full forms (止まっている, 遅れそう); the engine strips fillers (すみません、 あの、) and a final ね／よ. A bare
+#   はい／わかりません (stranger_q) or すみません (reason_q) does not answer and is in no list; 九時ごろ for her arrival
+#   (time_q) contradicts bus_plan and is in no list. Short plain そう forms (九時ごろ動きそう, 九時半ごろになりそう) are
+#   accepted too: a quick reply on a crowded platform, and still the target.
+# validate warnings kept: "九時半" and "三番乗り場" (merged by readings: so they read くじはん／さんばんのりば; no JMdict
+#   headword), "IC", "乗れる", "せる" (in hints only), and the day file's "station slot without away place" (a town-station
+#   scene, as day6-train). None is a teach word.
+id: day40-delay
+title: 朝・雪で電車が止まった
+review: ai-checked
+start: arrive
+readings:
+  運行情報: うんこうじょうほう
+  上下線: じょうげせん
+  振替輸送: ふりかえゆそう
+  市営バス: しえいばす
+  三番乗り場: さんばんのりば
+  乗り場: のりば
+  遅延証明書: ちえんしょうめいしょ
+  定期券: ていきけん
+  八時: はちじ
+  九時: くじ
+  九時半: くじはん
+  来なさ: { reading: こなさ, base: 来る, baseReading: くる }   # 来なさそう: kuromoji reads 来なさ as なさる
+  十時: じゅうじ
+  三十分: さんじゅっぷん
+  一時間: いちじかん
+  今日: きょう
+  明日: あした
+senses:
+  改札: { id: 1200840, sense: 2 }      # "ticket gate", not "examination of tickets"
+  見合わせる: { id: 1259570, sense: 2 } # 運転を見合わせる: "to postpone; to withhold", not "exchange glances"
+  見込み: { id: 1604480, sense: 2 }     # 再開の見込み: "expectation; forecast"
+  しばらく: { id: 1304420, sense: 2 }   # "for a while"
+  動く: { id: 1451210, sense: 2 }       # trains: "to operate; to run"
+nodes:
+  arrive:
+    type: line
+    text: 金曜日の朝、八時。駅に着くと、改札の前に人がたくさん立っていた。雪は、昨日の夜からずっと降っている。
+    source: authored
+    hints:
+      ja: いつもの時間に駅に来ました。でも、改札の前に、人がいっぱいいます。夜から雪が止まりません。
+      note: 「改札」＝駅で切符やICカードを通すところ。「ずっと」＝長い間、続けて。「〜と」＝〜したら、その時。
+      en: Friday morning, eight o'clock. When I get to the station, there are lots of people standing in front of the ticket gates. It's been snowing all night, since yesterday evening.
+    teach: { words: [改札] }
+    next: board
+
+  board:
+    type: line
+    style: document
+    text: |-
+      【運行情報】
+      大雪の影響で、上下線とも運転を見合わせています。
+      運転再開は、九時ごろの見込みです。
+      振替輸送を行っています。市営バス（駅前の三番乗り場）をご利用ください。
+    source: authored
+    hints:
+      ja: たくさん雪が降ったので、電車が止まっています。九時ごろ、また動くかもしれません。電車の代わりに、駅前のバスに乗れます。
+      note: 「影響で」＝〜が原因で（駅のお知らせでよく使う、中立な言い方）。「見合わせる」＝しばらくやめて待つ。「再開」＝止まっていたものを、また始めること。「見込み」＝たぶんそうなるという予想。「振替輸送」＝電車が止まった時、ほかの電車やバスで運ぶこと。
+      en: "[Service information] Due to heavy snow, services in both directions are suspended. Service is expected to resume at around nine. Alternative transport is available: please use the city bus (stop 3 in front of the station)."
+    teach: { words: [大雪, 影響, 運転, 見合わせる, 再開, 見込み, 振替輸送] }
+    next: look
+
+  look:
+    type: line
+    text: 九時ごろ……。電車は、しばらく来なさそうだ。空はまだ暗いし、雪もまた強くなりそう。
+    source: authored
+    hints:
+      ja: 電車が動くのは、九時ごろです。もうしばらく、電車は来ないと思います。空を見ると、雪がもっとたくさん降ると思います。
+      note: 「来なさそう」＝見たようすから、来ないと思う（来ない→来なさそう）。「強くなりそう」＝もうすぐ強くなると思う（なります→なりそう）。「しばらく」＝少しの間。
+      en: Around nine... Doesn't look like a train will come for a while. The sky's still dark, and it looks like the snow will get heavier again, too.
+    teach: { words: [しばらく], grammar: [g-sou-desu-yousou] }
+    next: stranger
+
+  stranger:
+    type: line
+    speaker: 隣の人
+    text: すごい人ですね。雪のせいで、今日はどこも大変そうですね。
+    source: authored
+    hints:
+      ja: 隣の人が話しかけてきました。雪がたくさん降ったから、今日はみんな困っていると思っています。
+      note: 「雪のせいで」＝雪が原因で（よくないことが起きた時に使います）。「大変そう」＝見たようすから、大変だと思う（大変な→大変そう）。
+      en: What a crowd. Because of the snow, everywhere looks like it's having a hard time today.
+    teach: { grammar: [g-sei-de, g-sou-desu-yousou] }
+    next: stranger_q
+
+  # Target: an appearance そう from the board (再開は九時ごろの見込み): 九時ごろ動きそうです, 九時ごろになりそうです,
+  #   しばらく動かなさそうです, 動きそうにない (the N3 そうにない is correct Japanese here too). A plain or hearsay answer
+  #   (九時ごろです, 九時ごろ再開するそうです, 〜の見込みです, 〜と書いてあります) branches to stranger_plain.
+  #   A bare はい／わかりません does not answer and is in no list.
+  stranger_q:
+    type: input
+    speaker: 隣の人
+    text: あの、ここから掲示板がよく見えなくて……。電車、いつごろ動きそうですか？
+    source: authored
+    hints:
+      ja: お知らせには「九時ごろの見込み」と書いてありました。見たことから考えて、「九時ごろ動きそうです」と答えましょう。
+      note: 「動く」＝ここでは、電車が走ること。見たことから「たぶん〜だ」と思う時は、ます形の「ます」をとって「そうです」（動きます→動きそうです、なります→なりそうです）。
+      en: Um, I can't really see the board from here... When does it look like the trains will run?
+    teach: { words: [動く] }
+    accept:
+      - prefix: ['', たぶん、, 掲示板を見ると、, お知らせを見ると、, ええと、たぶん、]
+        core:
+          - 九時ごろ動きそうです
+          - 九時ごろに動きそうです
+          - 九時ぐらいに動きそうです
+          - 九時ごろ再開しそうです
+          - 九時ごろに再開しそうです
+          - 九時ごろになりそうです
+          - 九時ぐらいになりそうです
+          - 九時ごろには動きそうです
+          - 九時までは動かなさそうです
+          - 九時ごろまでは動かなさそうです
+          - 九時ごろまで動かなさそうです
+          - しばらく動かなさそうです
+          - まだしばらく動かなさそうです
+          - まだ動かなさそうです
+          - しばらく来なさそうです
+          - まだしばらく来なさそうです
+          - 九時までは来なさそうです
+          - しばらく動きそうにないです
+          - しばらく動きそうもないです
+          - 九時ごろまで動きそうにないです
+          - 九時ごろ動きそう
+          - 九時ごろになりそう
+          - しばらく動かなさそう
+    next: stranger_reply
+    branches:
+      - accept:
+          - prefix: ['', たぶん、, 掲示板を見ると、, お知らせを見ると、, 掲示板には、]
+            core:
+              - 九時ごろです
+              - 九時ごろだそうです
+              - 九時ごろ動くそうです
+              - 九時ごろ再開するそうです
+              - 九時ごろに再開するそうです
+              - 九時ごろ再開します
+              - 九時ごろに再開します
+              - 九時ごろ動きます
+              - 九時ごろの見込みです
+              - 九時ごろの見込みだそうです
+              - 九時ごろ再開の見込みです
+              - 九時ごろ再開する見込みです
+              - 九時ごろ再開の予定です
+              - 九時ごろと書いてあります
+              - 九時ごろだと書いてあります
+              - 九時ごろ再開すると書いてあります
+              - 九時ごろって書いてあります
+              - 九時ごろと書いてありました
+              - 九時ごろだと思います
+              - 九時ごろ動くと思います
+              - 九時ごろになると思います
+              - 九時ごろになるみたいです
+              - 九時ごろみたいです
+              - 九時ごろになるようです
+              - 九時ごろらしいです
+              - しばらく動かないと思います
+              - しばらく来ないと思います
+          - 九時ごろ
+          - 九時
+          - 九時です
+        next: stranger_plain
+
+  stranger_plain:
+    type: line
+    speaker: 隣の人
+    text: 九時ごろですか……。じゃあ、電車はまだしばらく来なさそうですね。
+    source: authored
+    hints:
+      ja: 隣の人は、あなたの答えを聞いて、電車はもう少し来ないだろうと思いました。
+      note: 「来なさそうですね」＝話を聞いて、来ないと思う（来ない→来なさそう）。「じゃあ」＝それなら。
+      en: Around nine... Then it doesn't look like a train will come for a while yet.
+    teach: { grammar: [g-sou-desu-yousou] }
+    next: stranger_reply
+
+  stranger_reply:
+    type: line
+    speaker: 隣の人
+    text: ありがとうございます。九時じゃ、会議に間に合わないなあ。振替輸送のバスは、すごく混んでいそうですけどね……。
+    source: authored
+    hints:
+      ja: 隣の人は、九時に電車に乗ると、会議の時間に遅れると思っています。バスは人がたくさんいると思っています。
+      note: 「間に合う」＝決まった時間までに着く。「混む」＝人がいっぱいいる。「混んでいそう」＝見たようすから、混んでいると思う。「九時じゃ」＝九時では（話し言葉）。
+      en: Thanks. If it's nine, I won't make my meeting. Though the replacement buses look like they'll be really crowded...
+    teach: { words: [間に合う, 混む] }
+    next: decide
+
+  decide:
+    type: choice
+    text: どうしよう。私も、九時の始業には間に合わない。
+    source: authored
+    hints:
+      ja: 九時に電車が動いても、会社に着くのは九時より後です。バスで行くか、ここで待つか、決めましょう。
+      note: 「始業」＝仕事が始まること、その時間。「振替輸送」のバスは、定期券があれば使えます。
+      en: What should I do? I won't make the nine o'clock start either.
+    teach: { words: [始業] }
+    options:
+      - text: 振替輸送のバスで行こう。
+        en: I'll take the replacement bus.
+        next: bus_plan
+      - text: 九時まで、ここで待ってみよう。
+        en: I'll try waiting here until nine.
+        next: wait_line
+
+  wait_line:
+    type: line
+    text: ……でも、雪がまた強くなってきた。九時の再開も、遅れそうだ。やっぱり、バスにしよう。
+    source: authored
+    hints:
+      ja: 待っている間に、雪がもっと強くなりました。九時に電車が動かないかもしれません。バスで行くことにしました。
+      note: 「遅れそう」＝ようすを見て、遅れると思う（遅れます→遅れそう）。「やっぱり」＝考えたあとで、はじめの考えにもどる時の言葉。
+      en: ...But the snow's getting heavier again. It looks like the nine o'clock restart will be late, too. I'll take the bus after all.
+    teach: { words: [遅れる], grammar: [g-sou-desu-yousou] }
+    next: bus_plan
+
+  bus_plan:
+    type: line
+    text: バスだと、会社まで一時間ぐらいかかるらしい。バスを待つ時間もあるから、着くのは九時半ごろになりそうだ。
+    source: authored
+    hints:
+      ja: バスで会社まで、だいたい一時間です。バスが来るのも待ちます。会社に着くのは、九時半ごろだと思います。
+      note: 「〜だと」＝〜で行く場合は。「〜らしい」＝聞いた話や、見たことからの推測。「なりそう」＝なると思う（なります→なりそう）。
+      en: Apparently the bus takes about an hour to the office. And there's the wait for the bus, so it looks like I'll get in around half past nine.
+    teach: { grammar: [g-sou-desu-yousou] }
+    next: call_when
+
+  call_when:
+    type: choice
+    text: 会社に連絡しないと。どうしよう？
+    source: authored
+    hints:
+      ja: 九時に会社に着けません。だれかに知らせなければなりません。いつ、どうやって知らせるか、決めましょう。
+      note: 「連絡」＝電話やメールで知らせること。「〜しないと」＝〜しなければならない（話し言葉）。
+      en: I need to let the office know. What should I do?
+    teach: { words: [連絡] }
+    options:
+      - text: 九時になる前に、部長に電話しよう。
+        en: I'll call the department head before nine.
+        next: reason_q
+      - text: まず部長に電話して、チームのチャットにも書いておこう。
+        en: First I'll call the department head, then post in the team chat too.
+        next: reason_q
+      - text: 雪のせいなんだから、着いてから説明すればいいか。
+        en: It's the snow's fault, so I can just explain when I get there.
+        next: call_again
+        etiquette:
+          ja: 電車が遅れたのは、あなたのせいではありません。でも、始業の時間に遅れそうな時は、その前に会社に連絡して、何時ごろ着けそうかを伝えるのがふつうです。連絡がないと、部長やチームが心配します。駅では、遅れた証明に「遅延証明書」をもらえることもあります（チャットに書くだけでいいチームもあります）。
+          en: The late train isn't your fault. Still, when you look like being late for the start of work, people usually let the office know before then, and roughly when they'll get in; with no word, your manager and team will worry. Stations often hand out a delay certificate as proof. (Some teams are fine with just a chat message.)
+
+  # After the slip: only the two good options.
+  call_again:
+    type: choice
+    text: ……ううん、だまって遅れたら、みんな心配する。始業の前に、連絡しておこう。
+    source: authored
+    hints:
+      ja: 何も言わないで遅れると、会社の人が心配します。九時の前に、部長に知らせましょう。
+      note: 「だまって」＝何も言わないで。「〜ておこう」＝あとのために、今しておく。
+      en: ...No, if I'm late without a word, everyone will worry. I'll let them know before work starts.
+    options:
+      - text: 九時になる前に、部長に電話しよう。
+        en: I'll call the department head before nine.
+        next: reason_q
+      - text: まず部長に電話して、チームのチャットにも書いておこう。
+        en: First I'll call the department head, then post in the team chat too.
+        next: reason_q
+
+  # Target: the reason with せいで (雪のせいで電車が止まっています), with or without the result (遅れそうです). Without せいで
+  #   (雪で, 大雪の影響で, 大雪のため, the bare 電車が止まっています or 遅れそうです) it branches to reason_plain, where
+  #   部長 says it with せいで. A bare すみません does not answer and is in no list.
+  reason_q:
+    type: input
+    speaker: yamamoto
+    text: はい、山本です。……ああ、{player}さん、おはよう。どうしたの？
+    source: authored
+    hints:
+      ja: 部長に、遅れる理由を言いましょう。雪が原因で、悪いことが起きました。「雪のせいで、電車が止まっています。」
+      note: よくないことの原因は「名詞＋のせいで」で言えます（雪のせいで）。「止まっています」＝今、動いていない。
+      en: Hello, Yamamoto speaking. ...Oh, good morning. What's up?
+    accept:
+      - prefix: ['', おはようございます。, 朝早くにすみません。, 朝早くに申し訳ありません。, おはようございます。朝早くにすみません。, おはようございます。朝早くに申し訳ありません。, 申し訳ありません。, 実は、]
+        core:
+          - 雪のせいで電車が止まっています
+          - 大雪のせいで電車が止まっています
+          - 雪のせいで電車が止まってしまいました
+          - 雪のせいで電車が動いていません
+          - 大雪のせいで電車が動いていません
+          - 雪のせいで電車が遅れています
+          - 大雪のせいで電車が遅れています
+          - 雪のせいで電車が運転を見合わせています
+          - 雪のせいで電車が止まっていて、遅れそうです
+          - 雪のせいで電車が止まっていて、少し遅れそうです
+          - 雪のせいで電車が止まっていて、遅刻しそうです
+          - 大雪のせいで電車が止まっていて、遅れそうです
+          - 雪のせいで電車が止まって、遅れそうです
+          - 雪のせいで電車が止まっていて、九時に間に合いません
+          - 雪のせいで電車が止まっていて、九時に間に合わなさそうです
+          - 雪のせいで遅れそうです
+          - 雪のせいで少し遅れそうです
+          - 雪のせいで遅刻しそうです
+          - 雪のせいで九時に間に合いません
+          - 雪のせいで九時に間に合わなさそうです
+          - 雪のせいで電車が止まっていて、遅れます
+          - 雪のせいで遅れます
+    next: time_q
+    branches:
+      - accept:
+          - prefix: ['', おはようございます。, 朝早くにすみません。, 朝早くに申し訳ありません。, 申し訳ありません。, 実は、]
+            core:
+              - 雪で電車が止まっています
+              - 大雪で電車が止まっています
+              - 大雪の影響で電車が止まっています
+              - 大雪のため電車が止まっています
+              - 雪で電車が動いていません
+              - 雪で電車が遅れています
+              - 大雪で電車が遅れています
+              - 電車が止まっています
+              - 電車が動いていません
+              - 電車が遅れています
+              - 電車が止まってしまいました
+              - 雪で電車が止まっていて、遅れそうです
+              - 大雪で電車が止まっていて、遅れそうです
+              - 電車が止まっていて、遅れそうです
+              - 電車が止まっていて、遅刻しそうです
+              - 電車が止まっていて、九時に間に合いません
+              - 電車が止まっていて、遅れます
+              - 雪で遅れそうです
+              - 遅れそうです
+              - 少し遅れそうです
+              - 遅刻しそうです
+              - 遅れます
+              - 遅刻します
+        next: reason_plain
+
+  reason_plain:
+    type: line
+    speaker: yamamoto
+    text: ああ、この雪のせいで止まっているのか。ニュースでも、電車が遅れていると言っていたよ。
+    source: authored
+    hints:
+      ja: 部長も、ニュースで雪と電車のことを知っていました。原因は雪です。
+      note: 「この雪のせいで止まっている」＝この雪が原因で、電車が動いていない。「〜のか」＝わかった、と自分に言う言い方。
+      en: Ah, so it's stopped because of this snow. The news said the trains were running late, too.
+    teach: { words: [止まる], grammar: [g-sei-de] }
+    next: time_q
+
+  # Target: an appearance そう for her arrival (bus_plan: 九時半ごろになりそう): 九時半ごろになりそうです, 三十分ぐらい
+  #   遅れそうです, 九時半には着けそうです. A plain answer (九時半ごろに着きます, 三十分遅れます, 〜と思います) branches to
+  #   time_plain; a more cautious estimate (十時ごろ, 一時間) is realistic in the snow and branches to time_late. 九時ごろ
+  #   contradicts bus_plan and is in no list.
+  time_q:
+    type: input
+    speaker: yamamoto
+    text: そうか、大変だったね。それで、会社には何時ごろ着けそう？
+    source: authored
+    hints:
+      ja: バスで一時間ぐらいかかります。待つ時間もあります。「九時半ごろになりそうです。」と答えましょう。
+      note: 「着けそう？」＝着くことができると思う？ ようすから考えた時間は「〜になりそうです」「〜遅れそうです」で言えます。
+      en: I see, that's rough. So, about what time do you think you'll make it in?
+    accept:
+      - prefix: ['', たぶん、, バスで行くので、, 振替輸送のバスで行くので、, バスで行くので、たぶん、, すみません、たぶん、]
+        core:
+          - 九時半ごろになりそうです
+          - 九時半ぐらいになりそうです
+          - 九時半くらいになりそうです
+          - 九時半になりそうです
+          - 九時半ごろに着きそうです
+          - 九時半ごろ着きそうです
+          - 九時半ぐらいに着きそうです
+          - 九時半ごろには着けそうです
+          - 九時半には着けそうです
+          - 九時半ごろ着けそうです
+          - 九時半までには着けそうです
+          - 九時半ごろになりそう
+          - 九時半になりそう
+          - 三十分ぐらい遅れそう
+          - 三十分ぐらい遅れそうです
+          - 三十分くらい遅れそうです
+          - 三十分ほど遅れそうです
+          - 三十分遅れそうです
+          - 三十分ぐらい遅刻しそうです
+          - 九時半ごろになりそうです。すみません
+          - 九時半ごろになりそうです。申し訳ありません
+          - 三十分ぐらい遅れそうです。すみません
+          - 三十分ぐらい遅れそうです。申し訳ありません
+    next: buchou_ok
+    branches:
+      - accept:
+          - prefix: ['', たぶん、, バスで行くので、, 振替輸送のバスで行くので、]
+            core:
+              - 九時半ごろです
+              - 九時半です
+              - 九時半ごろになります
+              - 九時半ごろに着きます
+              - 九時半に着きます
+              - 九時半には着きます
+              - 九時半ごろになると思います
+              - 九時半ごろに着くと思います
+              - 九時半には着けると思います
+              - 九時半ごろかもしれません
+              - 三十分ぐらい遅れます
+              - 三十分遅れます
+              - 三十分ほど遅れます
+              - 三十分ぐらい遅れると思います
+              - 三十分ぐらい遅刻します
+          - 九時半ごろ
+          - 九時半
+        next: time_plain
+      - accept:
+          - prefix: ['', たぶん、, バスで行くので、, 振替輸送のバスで行くので、]
+            core:
+              - 十時ごろになりそうです
+              - 十時ごろに着きそうです
+              - 十時までには着けそうです
+              - 十時ごろになります
+              - 十時ごろに着きます
+              - 十時ごろになると思います
+              - 一時間ぐらい遅れそうです
+              - 一時間ほど遅れそうです
+              - 一時間ぐらい遅れます
+              - 一時間ぐらい遅れると思います
+          - 十時ごろ
+        next: time_late
+
+  time_plain:
+    type: line
+    speaker: yamamoto
+    text: 九時半ごろか。バスも混んでいて、もう少しかかりそうだね。無理しないでね。
+    source: authored
+    hints:
+      ja: 部長は、九時半ごろに着くと聞きました。バスも人が多いから、もっと時間がかかるかもしれないと思っています。
+      note: 「かかりそう」＝ようすを考えると、時間がかかると思う（かかります→かかりそう）。「無理しないで」＝がんばりすぎないで。
+      en: Around half past nine, then. The buses will be packed too, so it might take a bit longer. Don't push yourself.
+    teach: { grammar: [g-sou-desu-yousou] }
+    next: buchou_ok
+
+  time_late:
+    type: line
+    speaker: yamamoto
+    text: 十時ごろか。朝会には少し遅れそうだけど、気にしなくていいよ。
+    source: authored
+    hints:
+      ja: 部長は、十時ごろに着くと聞きました。十時からの朝会に少し遅れるかもしれませんが、大丈夫だと言っています。
+      note: 「遅れそうだけど」＝遅れると思うけれど。「気にしなくていい」＝心配しなくていい。
+      en: Around ten, then. Looks like you'll be a little late for the morning meeting, but don't worry about it.
+    teach: { grammar: [g-sou-desu-yousou] }
+    next: buchou_ok
+
+  buchou_ok:
+    type: line
+    speaker: yamamoto
+    text: わかった。今日は道も滑りそうだから、気をつけて来てね。あ、それから、駅で遅延証明書をもらっておいてくれる？
+    source: authored
+    hints:
+      ja: 部長は、雪で道がすべるかもしれないから、気をつけてと言いました。電車が遅れたことを書いた紙を、駅でもらってほしいと言っています。
+      note: 「滑りそう」＝ようすから、滑ると思う（滑ります→滑りそう）。「遅延証明書」＝電車が遅れたことを、駅が書いてくれる紙。会社に出すことがあります。
+      en: Got it. The roads look slippery today, so take care on the way in. Oh, and could you pick up a delay certificate at the station?
+    teach: { words: [滑る, 遅延証明書], grammar: [g-sou-desu-yousou] }
+    next: bye
+
+  bye:
+    type: choice
+    text: 部長に、返事をしよう。
+    source: authored
+    hints:
+      ja: 部長は、気をつけてと言ってくれました。お礼やおわびを言って、電話を終わりましょう。
+      note: 「ご迷惑をおかけして」＝相手に困ることをさせてしまって（ていねいなおわび）。「もらっておきます」＝あとのために、もらう。
+      en: I'll answer the department head.
+    options:
+      - text: はい、もらっておきます。ご迷惑をおかけして、すみません。
+        en: Yes, I'll get one. Sorry for the trouble.
+        next: gate
+      - text: わかりました。ありがとうございます。では、失礼します。
+        en: All right. Thank you. Goodbye, then.
+        next: gate
+
+  gate:
+    type: line
+    speaker: 駅員
+    text: 遅延証明書は、こちらです。定期券をお持ちのお客様は、振替輸送のバスをご利用いただけます。
+    source: authored
+    hints:
+      ja: 駅の人が、遅延証明書を配っています。定期券がある人は、お金を払わないで、バスに乗れます。
+      note: 「定期券」＝決まった区間に、決まった期間、何回でも乗れる券。「お持ちの」＝持っている（尊敬語）。「ご利用いただけます」＝使えます（ていねいな言い方）。
+      en: Delay certificates are here. Passengers with a commuter pass may use the replacement bus.
+    teach: { words: [定期券] }
+    next: bus
+
+  bus:
+    type: line
+    text: 遅延証明書を一枚もらって、三番乗り場へ。バスを待つ人の列は、もう長い。雪のせいで、今日は一日、大変な日になりそうだ。
+    source: authored
+    hints:
+      ja: 遅延証明書をもらって、バス乗り場に行きました。もう、たくさんの人が並んでいます。今日はずっと大変かもしれません。
+      note: 「列」＝順番に並んだ人のつながり。「雪のせいで」＝雪が原因で（よくないこと）。「なりそうだ」＝なると思う。
+      en: I take a delay certificate and head for stop 3. The queue for the bus is already long. Thanks to the snow, today looks like it's going to be a hard day all round.
+    teach: { words: [列], grammar: [g-sei-de] }
+    next: stranger_bus
+
+  stranger_bus:
+    type: line
+    speaker: 隣の人
+    text: あ、さっきはどうも。ほら、バス、すぐ来そうですよ。お互い、がんばりましょう。
+    source: authored
+    hints:
+      ja: さっき話した人も、同じ列にいました。バスがもうすぐ来ると思っています。
+      note: 「さっきはどうも」＝さっきはありがとう（軽いお礼）。「来そう」＝ようすから、もうすぐ来ると思う（来ます→来そう）。「お互い」＝あなたも私も。
+      en: Oh, thanks for earlier. Look, the bus looks like it's about to come. Let's both hang in there.
+    teach: { words: [お互い], grammar: [g-sou-desu-yousou] }
+    next: done
+
+  done:
+    type: end

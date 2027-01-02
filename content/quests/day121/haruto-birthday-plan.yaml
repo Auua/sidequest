@@ -1,0 +1,370 @@
+# Day 121, 夜 at home (Tuesday 30 March 2027; f-m only; P). Story ruling 5: ハルト's birthday is Sun 11 Apr, the day after
+#   美咲ちゃん's wedding (canon day 118: she comes back by 昼 and keeps the evening). She asks 中村さん (who loves giving
+#   advice) on LINE: what to give — something he can use every day; he has been practising cooking (the 花見 bento) → a
+#   good 包丁 / an apron / a bento box (flag haruto_gift); てほしい review (彼に、毎日使ってほしいんです). Where to eat: ルーチェ,
+#   their Christmas Eve restaurant (canon day 24–25); she books it online for Sun 11 Apr, 十九時, two people. The slip:
+#   leaving the booking to the birthday person himself. 中村さん keeps it secret at the office. No new target.
+# Canon before today: day 24–25 (ルーチェ, イタリアン by the station, five minutes' walk; their Christmas Eve dinner); day 67 /
+#   73 (中村さん asked about a 本命 in February; she said 内緒 or admitted a little; 田中先輩 knows); day 105 (ハルト baked
+#   White Day cookies); day 116 / 118 (ハルト makes the 花見 お弁当 and practises; their 花見 Sat 3 Apr, Sun 4 if rain);
+#   day 118 cafe (his birthday is Sun 11 Apr, the day after the wedding; she comes back by 昼).
+# Flow: open → send (choice, both fine) → n_hi → tell (choice, both fine) → n_yappari → n_when → when (narration) → n_idea
+#   → cook (narration) → n_kitchen → gift (choice; flag haruto_gift) → n_knife | n_apron | n_box → wish (てほしい review) →
+#   n_wish → dinner (choice: book ルーチェ → n_luce | ask 中村さん → n_advice → n_luce_pre → n_luce; etiquette: let him book →
+#   n_slip → dinner_again) → booked (document) →
+#   n_secret → thanks (choice, both fine) → close → done.
+# Grammar: review g-te-hoshii (wish: 彼に、毎日使ってほしいんです; n_wish).
+# Speech: 中村さん casual and bubbly on LINE (〜じゃない, 〜よ, （笑）); the player polite (です／ます) to her, as at work.
+# Etiquette point: for someone's birthday, the person celebrating usually books and plans; asking the birthday person to
+#   choose and book can take away the treat (hedged; some couples do decide together).
+# New canon (docs/canon.md "Day 121 haruto birthday plan (f-m)"): 中村さん now knows she has a boyfriend (not his name) and
+#   that his birthday is 11 Apr; she keeps it secret at the office. The present: `haruto_gift` = knife (a good 包丁) | apron
+#   (エプロン) | bento_box (お弁当箱); she buys it soon at the 駅前のデパート (day 125). Dinner: **ルーチェ, Sun 11 Apr, 十九時,
+#   two people, booked online tonight** (a surprise: she tells him only to keep the evening). 中村さん: with a 包丁 some
+#   people mind 縁が切れる; she can ask him for a five-yen coin back (only on the knife path).
+# Reads: none. Flags set: haruto_gift.
+id: day121-haruto-birthday-plan
+title: 夜・ハルトの誕生日
+review: ai-checked
+profiles: [f-m]
+presentation: phone
+start: open
+readings:
+  中村: なかむら
+  LINE: らいん
+  十一日: じゅういちにち
+  四月十一日: しがつじゅういちにち
+  十九時: じゅうくじ
+  九時: くじ
+  二名様: にめいさま
+  包丁: ほうちょう
+  弁当箱: べんとうばこ
+  お弁当箱: おべんとうばこ
+  一生もの: いっしょうもの
+  五円玉: ごえんだま
+  笑: わら              # （笑） in chat is read わら
+  何て: なんて
+  承る: うけたまわる
+  一人: ひとり
+  二人: ふたり
+  行っ: { reading: いっ, base: 行く }   # 二人で行った (not 行う)
+senses:
+  空く: { id: 1586270, sense: 4 }    # 夜は空いてる: "to be free"
+  承る: { id: 1349440, sense: 2 }    # ご予約を承りました: "to take (a reservation)"
+  縁: { id: 1177490, sense: 2 }      # 縁が切れる: "bond; connection"
+nodes:
+  open:
+    type: line
+    text: 夜九時。来月の十一日は、ハルトの誕生日だ。結婚式の次の日。プレゼントも、お店も、まだ何も決まっていない。一人で考えても決まらないので、中村さんにLINEしてみよう。
+    source: authored
+    hints:
+      ja: 恋人の誕生日のプレゼントとレストランを、まだ決めていません。会社の中村さんに相談します。
+      note: 「来月」＝次の月。「〜てみよう」＝ためしに、しよう。
+      en: Nine at night. The 11th of next month is Haruto's birthday. The day after the wedding. I haven't decided anything yet, neither a present nor a restaurant. I'm getting nowhere thinking about it alone, so I'll try messaging Nakamura-san.
+    teach: { words: [来月] }
+    next: send
+
+  # Both fine (not tracked).
+  send:
+    type: choice
+    text: 何て送ろう？
+    source: authored
+    hints:
+      ja: 中村さんに、相談したいと送りましょう。どちらを選んでもいいです。
+      note: 「相談」＝どうしたらいいか、ほかの人に話して、考えてもらうこと。
+      en: What shall I send?
+    options:
+      - { text: 中村さん、夜にすみません。ちょっと相談してもいいですか。, en: "Sorry to bother you in the evening, Nakamura-san. Could I ask your advice about something?", next: n_hi }
+      - { text: 中村さん、今、少しいいですか。プレゼントのことで、相談があるんです。, en: "Nakamura-san, have you got a moment? I'd like your advice about a present.", next: n_hi }
+
+  n_hi:
+    type: line
+    speaker: nakamura
+    text: いいよ、いいよ！ 相談なんて、めずらしいじゃない。何、何？
+    source: authored
+    hints:
+      ja: 中村さんは、喜んで話を聞こうとしています。
+      note: 「めずらしい」＝あまりない、いつもとちがう。
+      en: Sure, sure! You asking for advice, that's a first. What is it?
+    teach: { words: [めずらしい] }
+    next: tell
+
+  # Both fine (not tracked).
+  tell:
+    type: choice
+    text: 中村さんには、まだ、はっきり話したことはなかった。
+    source: authored
+    hints:
+      ja: 恋人がいることを、中村さんに話しましょう。どちらを選んでもいいです。
+      note: 「彼」＝ここでは、恋人の男の人。「付き合う」＝恋人として、いっしょにいる。
+      en: I've never really told Nakamura-san properly.
+    options:
+      - { text: 実は、彼の誕生日が来月なんです。プレゼントで迷っていて……, en: "Actually, my boyfriend's birthday is next month. I can't decide on a present...", next: n_yappari }
+      - { text: 実は、付き合っている人がいて……。来月、その人の誕生日なんです。, en: "Actually, I'm seeing someone... and it's his birthday next month.", next: n_yappari }
+
+  n_yappari:
+    type: line
+    speaker: nakamura
+    text: やっぱり！ バレンタインの時から、そうじゃないかと思ってたんだよね（笑）。で、誕生日はいつ？
+    source: authored
+    hints:
+      ja: 中村さんは、二月のバレンタインの時から、恋人がいると思っていました。
+      note: 「やっぱり」＝思っていたとおり。「〜じゃないかと思う」＝たぶん〜だと思う。
+      en: I knew it! I've had a feeling since Valentine's (lol). So when's the birthday?
+    next: when
+
+  when:
+    type: line
+    text: 四月十一日、日曜日。美咲ちゃんの結婚式の次の日で、昼には帰ってくる、と送った。
+    source: authored
+    hints:
+      ja: 誕生日は四月十一日の日曜日です。結婚式の次の日です。
+      note: 「次の日」＝その日のあとの日。
+      en: "I send: Sunday the 11th of April. The day after Misaki's wedding; I'll be back by midday."
+    next: n_idea
+
+  n_idea:
+    type: line
+    speaker: nakamura
+    text: じゃあ、夜は空いてるね。プレゼントはね、毎日使えるものがいちばんだよ。彼、最近、何かはまってることある？
+    source: authored
+    hints:
+      ja: 中村さんは、毎日使えるプレゼントがいいと言っています。恋人の好きなことを聞いています。
+      note: 「空く」＝予定がない。「はまる」＝何かがとても好きになって、夢中になる。
+      en: Then the evening's free. As for presents, something he can use every day is best. Has he got into anything lately?
+    teach: { words: [空く] }
+    next: cook
+
+  cook:
+    type: line
+    text: ハルトは、最近、料理を練習している。今度の花見のお弁当も、作ってくれることになっている。
+    source: authored
+    hints:
+      ja: 恋人は、料理の練習をしています。花見のお弁当も作ってくれます。
+      note: 「練習」＝上手になるために、何度もすること。「〜ことになっている」＝そう決まっている。
+      en: Lately Haruto has been practising his cooking. He's even making the bento for our flower viewing this weekend.
+    teach: { words: [練習] }
+    next: n_kitchen
+
+  n_kitchen:
+    type: line
+    speaker: nakamura
+    text: 料理！ いいじゃない。じゃあ、台所で使うものは？ いい包丁とか、エプロンとか、お弁当箱とか。
+    source: authored
+    hints:
+      ja: 料理が好きなら、台所で使うものがいい、と中村さんは言っています。
+      note: 「台所」＝料理をする所、キッチン。「包丁」＝料理で使う、切るための道具。
+      en: Cooking! Nice. Then how about something for the kitchen? A good knife, or an apron, or a bento box.
+    teach: { words: [台所, 包丁, エプロン] }
+    next: gift
+
+  # The present (flag haruto_gift; day 125 buys it).
+  gift:
+    type: choice
+    text: どれがいいだろう。
+    source: authored
+    hints:
+      ja: 恋人に、どのプレゼントをあげたいですか。どれを選んでもいいです。
+      note: 「切れる」＝ここでは、よく切ることができる。
+      en: Which would be best?
+    options:
+      - text: いい包丁にしようかな。よく切れる包丁があると、料理が楽しくなりそう。
+        en: Maybe a good knife. Cooking would be more fun with a knife that cuts well.
+        next: n_knife
+        effects: { flags: { haruto_gift: knife } }
+      - text: エプロンがいいかな。いつも服を汚さないように気をつけてるから。
+        en: An apron, perhaps. He's always careful not to get his clothes dirty.
+        next: n_apron
+        effects: { flags: { haruto_gift: apron } }
+      - text: お弁当箱にしようかな。花見のお弁当も作ってくれるし。
+        en: Maybe a bento box. He's making the flower-viewing bento, after all.
+        next: n_box
+        effects: { flags: { haruto_gift: bento_box } }
+
+  n_knife:
+    type: line
+    speaker: nakamura
+    text: いい包丁は、一生ものだよ！ あ、でも、刃物は「縁が切れる」って気にする人もいるの。その時は、五円玉を一枚もらって、「買った」ことにすればいいんだって。
+    source: authored
+    hints:
+      ja: いい包丁は長く使えます。でも、切る物は、人とのつながりが切れると考える人もいます。お金を少しもらえば大丈夫、と言われています。
+      note: 「一生もの」＝一生使えるもの。「刃物」＝ナイフや包丁のような、切る道具。「縁」＝人と人とのつながり。
+      en: A good knife lasts a lifetime! Oh, but some people worry that blades mean "cutting ties". If so, they say you get a five-yen coin back from him, so it counts as him buying it.
+    teach: { words: [一生もの, 刃物, 縁] }
+    next: wish
+
+  n_apron:
+    type: line
+    speaker: nakamura
+    text: エプロン、いいね！ 毎日使うし、好きな色を選べるし。料理する時に、{player}さんのことを思い出すよ（笑）。
+    source: authored
+    hints:
+      ja: エプロンは毎日使えて、色も選べます。料理の時に、あなたのことを思い出すだろう、と中村さんは言っています。
+      note: 「〜し、〜し」＝理由をいくつか並べる言い方。「思い出す」＝前のことを、また頭に浮かべる。
+      en: An apron, lovely! He'll use it every day, and you can pick his favourite colour. He'll think of you whenever he cooks (lol).
+    teach: { words: [思い出す] }
+    next: wish
+
+  n_box:
+    type: line
+    speaker: nakamura
+    text: お弁当箱、いいじゃない！ 会社に持っていけば、毎日使えるし。二段のとか、木のとか、今はいろいろあるよ。
+    source: authored
+    hints:
+      ja: お弁当箱なら、会社に持っていって、毎日使えます。いろいろな種類があります。
+      note: 「二段」＝二つ重ねる形。「木」＝ここでは、木でできたもの。
+      en: A bento box, nice! If he takes it to work he'll use it every day. There are all sorts now, two-tier ones, wooden ones.
+    next: wish
+
+  wish:
+    type: line
+    text: 「彼に、毎日使ってほしいんです」と送った。送ってから、少し恥ずかしくなった。
+    source: authored
+    hints:
+      ja: 恋人に毎日使ってもらいたい、という気持ちを送りました。
+      note: 「〜てほしい」＝ほかの人に、〜してもらいたい。「恥ずかしい」＝人に知られて、顔が赤くなるような気持ち。
+      en: I send, "I want him to use it every day." After sending it, I feel a little embarrassed.
+    teach: { words: [恥ずかしい], grammar: [g-te-hoshii] }
+    next: n_wish
+
+  n_wish:
+    type: line
+    speaker: nakamura
+    text: 「毎日使ってほしい」って、いいね！ その気持ち、カードに書いて渡しなよ。で、ごはんは？ どこで食べるか、決めた？
+    source: authored
+    hints:
+      ja: 中村さんは、その気持ちをカードに書くといい、と言っています。それから、食事の場所を聞いています。
+      note: 「〜なよ」＝「〜なさいよ」の、くだけた言い方。
+      en: "\"I want him to use it every day\" — that's sweet! Write that on a card and give it to him. And dinner? Have you decided where to eat?"
+    teach: { grammar: [g-te-hoshii] }
+    next: dinner
+
+  # The slip: leaving the booking to the birthday person. dinner_again offers the other two.
+  dinner:
+    type: choice
+    text: 誕生日の夜は、空けておくと約束した。お店は、どうしよう。
+    source: authored
+    hints:
+      ja: 誕生日の夜ごはんのお店を、どうするか選びましょう。誕生日の人の気持ちも考えましょう。
+      note: 「空けておく」＝予定を入れないでおく。「予約」＝前もって、席などを取っておくこと。
+      en: I promised to keep the evening of his birthday free. What shall I do about a restaurant?
+    options:
+      - text: クリスマスイブに行ったイタリアンのお店を、私が予約しようと思います。
+        en: I'm thinking of booking the Italian place we went to on Christmas Eve myself.
+        next: n_luce
+      - text: 中村さんなら、どんなお店にしますか。
+        en: What sort of place would you choose, Nakamura-san?
+        next: n_advice
+      - text: 彼に行きたいお店を聞いて、予約してもらおうかな。
+        en: Maybe I'll ask him where he wants to go and get him to book it.
+        next: n_slip
+        etiquette:
+          ja: 誕生日は、お祝いする人が準備するのがふつうです。誕生日の人に、お店を探して予約までしてもらうと、せっかくのお祝いの気持ちが伝わりにくいかもしれません。二人で決めるカップルもいますが、今回はあなたが準備するといいでしょう。
+          en: For a birthday, the person celebrating usually does the planning. Asking the birthday person to find and book the place can make the treat feel less special. Some couples do decide together, but this time it's nice if you arrange it.
+
+  n_slip:
+    type: line
+    speaker: nakamura
+    text: え、誕生日の人に、自分で予約させるの？ それじゃ、いつものデートと同じじゃない（笑）。
+    source: authored
+    hints:
+      ja: 中村さんは、誕生日の人に予約させるのはよくない、と言っています。
+      note: 「〜させる」＝人に〜するようにする。「いつもの」＝ふだんの。
+      en: What, make the birthday boy book it himself? Then it's just like any other date (lol).
+    next: dinner_again
+
+  dinner_again:
+    type: choice
+    text: たしかに。今回は、私が準備したい。
+    source: authored
+    hints:
+      ja: あなたが準備する方法を選びましょう。
+      note: 「今回」＝今度のこと、この時。
+      en: Fair point. This time, I want to arrange it.
+    options:
+      - { text: じゃあ、クリスマスイブに行ったイタリアンのお店を、私が予約します。, en: "Then I'll book the Italian place we went to on Christmas Eve myself.", next: n_luce }
+      - { text: 中村さんなら、どんなお店にしますか。, en: "What sort of place would you choose, Nakamura-san?", next: n_advice }
+
+  n_advice:
+    type: line
+    speaker: nakamura
+    text: 私だったら、二人の思い出のお店かな。初めてのデートとか、記念日に行ったお店とか。そういうお店、ない？
+    source: authored
+    hints:
+      ja: 中村さんは、二人の思い出があるお店がいいと言っています。
+      note: 「思い出」＝前にあったことで、心に残っていること。「記念日」＝大事なことがあった日。
+      en: If it were me, a place that means something to you both. Where you had your first date, or an anniversary. Haven't you got somewhere like that?
+    next: n_luce_pre
+
+  n_luce_pre:
+    type: line
+    text: 思い出のお店なら、クリスマスイブに二人で行った、駅の近くのイタリアン「ルーチェ」だ。そう送ると、すぐに返事が来た。
+    source: authored
+    hints:
+      ja: 思い出のお店は、クリスマスに行ったイタリアンのレストランです。
+      note: 「返事」＝相手への答え。
+      en: A place full of memories... that would be Luce, the Italian near the station where we went on Christmas Eve. I tell her so, and a reply comes straight back.
+    teach: { words: [返事] }
+    next: n_luce
+
+  n_luce:
+    type: line
+    speaker: nakamura
+    text: クリスマスのお店！ 最高じゃない。日曜日の夜は混むから、今のうちに予約しておいたほうがいいよ。
+    source: authored
+    hints:
+      ja: 中村さんは、そのお店はいいと言っています。日曜日の夜は混むので、早く予約したほうがいいです。
+      note: 「最高」＝いちばんいい。「混む」＝人が多くて、いっぱいになる。「今のうちに」＝時間がある今、早めに。
+      en: The Christmas place! Perfect. Sunday evenings get busy, so you'd better book now while you can.
+    teach: { words: [最高, 混む] }
+    next: booked
+
+  booked:
+    type: line
+    style: document
+    text: ルーチェ　ご予約内容　四月十一日（日曜日）十九時　二名様　ご予約を承りました。当日のご来店を、心よりお待ちしております。
+    source: authored
+    hints:
+      ja: レストランのホームページで、四月十一日の夜七時に、二人で予約しました。
+      note: 「承る」＝「受ける」「聞く」の、ていねいな言い方。「来店」＝お店に来ること。「心より」＝心から。
+      en: "Luce. Your booking: Sunday 11 April, 19:00, two guests. We have received your booking. We look forward to welcoming you on the day."
+    teach: { words: [承る, 来店] }
+    next: n_secret
+
+  n_secret:
+    type: line
+    speaker: nakamura
+    text: 予約できた？ よかった！ 会社では内緒にしておくから、安心して（笑）。でも、報告は待ってるからね！
+    source: authored
+    hints:
+      ja: 中村さんは、会社では話さないと言っています。でも、あとで話を聞きたいそうです。
+      note: 「内緒」＝ほかの人に言わないこと。「報告」＝あったことを伝えること。
+      en: Got the booking? Great! I'll keep it secret at the office, don't worry (lol). But I'm expecting a full report!
+    teach: { words: [内緒, 報告] }
+    next: thanks
+
+  # Both fine (not tracked).
+  thanks:
+    type: choice
+    text: 中村さんに、お礼を送ろう。
+    source: authored
+    hints:
+      ja: 相談にのってくれた中村さんに、お礼を言いましょう。どちらを選んでもいいです。
+      note: 「相談にのる」＝人の相談を聞いて、いっしょに考える。
+      en: I'll send Nakamura-san my thanks.
+    options:
+      - { text: ありがとうございました。中村さんに相談して、よかったです。, en: "Thank you so much. I'm glad I asked you.", next: close }
+      - { text: ありがとうございます！ また報告しますね。おやすみなさい。, en: "Thank you! I'll let you know how it goes. Good night.", next: close }
+
+  close:
+    type: line
+    text: 手帳の四月十一日に、小さく「ルーチェ　七時」と書いた。ハルトには、夜を空けておいて、とだけ言おう。プレゼントは、近いうちに駅前のデパートで探そう。
+    source: authored
+    hints:
+      ja: 予定をノートに書きました。恋人には、お店のことは言いません。プレゼントは、近いうちにデパートで買います。
+      note: 「近いうちに」＝あまり時間がたたないうちに。
+      en: In my planner, on the 11th of April, I write small, "Luce, seven." I'll only tell Haruto to keep the evening free. I'll look for the present at the department store by the station sometime soon.
+    next: done
+
+  done:
+    type: end

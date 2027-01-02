@@ -1,0 +1,420 @@
+# Day 134, 昼 at the office (Monday 12 April 2027; all profiles; D C). Story ruling 2: the health-check results came
+#   early for some items. 中村さん hands out the envelopes: the 速報 (everything but the blood test; the blood-test results
+#   reach the company with the full report at the end of the month: 月末には届くはず, canon day 128 "about three weeks").
+#   The 判定 sheet (A 異常なし, B 軽度異常, C 要経過観察, D 要精密検査): all A except 視力 (left eye ０．６, down from １．０
+#   last time: screen work) = C; the cover notice: C判定の方は、医師の指示にしたがって、半年後に再検査を受けてください
+#   (target にしたがって); the doctor's comment: rest your eyes once an hour (ようにする review). 鈴木さん sighs: all A, but
+#   a red note in the 問診 box: 朝食を毎日とるようにしましょう (day 127 ④); grabbing his sheet is the slip. 中村さん:
+#   朝ご飯、ちゃんと食べないと (target Vないと); 鈴木さん: 明日から早く起きないと; the stairs lasted three days. 藤井さん: all
+#   A, but 野菜を、もっと食べるようにしましょう: 野菜、食べないと. The player says hers (choice, both fine; male variant
+#   僕). 中村さん: 年をとるにしたがって、小さい字が見えにくくなってきた (target, verb use). Typed: what she'll do (目を休める
+#   ようにします; branches: 眼科／眼鏡 → b_eye; 再検査を受けます → b_recheck). 部長 overhears: from today the three
+#   o'clock tea is away from the screens (ようにしよう). Close: ヒノキ: her itchy eyes are pollen, not 視力; the midday
+#   tablet and eye drops; 三時, everyone looks out at the 葉桜.
+# Canon before today: day 127 (問診票 ①–⑥; 鈴木さん ④ yes, 朝ご飯を抜きがち; 藤井さん ③ yes, 野菜が不足しがち; the player
+#   walks and takes the stairs; 鈴木さん: the stairs from tomorrow), day 128 (the check; results to the company in about
+#   three weeks; 花粉症, ヒノキ), day 129 (pharmacy: non-drowsy tablets twice a day, eye drops).
+# Flow: open → hand (はず) → sheet (にしたがって) → comment (ようにする) → think → suzuki_sigh → ask (choice; etiquette: grabbing
+#   his sheet → ask_slip → ask_again) → s_result → n_breakfast (ないと) → s_resolve (ないと) → n_stairs → s_stairs →
+#   fujii (ないと) → s_you → tell (choice, both fine; male variant) → n_age (にしたがって) → plan (typed; branches b_eye,
+#   b_recheck) → n_ok | b_eye | b_recheck → bucho (ようにする) → suzuki_end (ないと) → close → done.
+# Grammar:
+#   g-ni-shitagatte (new; vault "～にしたがって (mukaisesti, sita mukaa)"): sheet (医師の指示にしたがって), n_age
+#     (年をとるにしたがって), b_recheck (先生の指示にしたがって).
+#   g-nai-to-end (new; vault "Vないと (taytyy, lyhennetty)"): n_breakfast (食べないと), s_resolve (起きないと), fujii
+#     (食べないと), suzuki_end (続けないと).
+#   Review: g-hazu-desu: hand (月末には届くはず), s_stairs (続くはずだったんです). g-you-ni-suru: comment (目を休めるように
+#     してください), s_result (とるようにしましょう), bucho (離れるようにしよう).
+# Speech: 中村さん casual and warm to the team (〜ね, 〜よ, 〜の); 鈴木さん and 藤井さん polite to the player; 部長 plain; the
+#   player casual to 鈴木さん and 藤井さん (her juniors); polite to 中村さん (a little older; typed answers
+#   accept both です／ます and plain forms).
+# Etiquette point: health-check results are personal; people usually don't look at a colleague's sheet unless they show
+#   it, and let them say as much as they want (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 134 health results").
+id: day134-health-results
+title: 昼・健康診断の結果
+review: ai-checked
+start: open
+readings:
+  中村: なかむら
+  鈴木: すずき
+  藤井: ふじい
+  速報: そくほう
+  月末: げつまつ
+  異常: いじょう
+  軽度: けいど
+  要経過観察: ようけいかかんさつ
+  要精密検査: ようせいみつけんさ
+  再検査: さいけんさ
+  胸部: きょうぶ
+  １．０: いってんれい
+  ０．６: れいてんろく
+  一人一人: ひとりひとり
+  方: かた              # C判定の方は (a notice: "those who")
+  前回: ぜんかい
+  半年後: はんとしご
+  一時間: いちじかん
+  一回: いっかい
+  三日: みっか
+  十分: じゅっぷん       # 十分早く起きる: ten minutes, not じゅうぶん
+  三時: さんじ
+  朝食: ちょうしょく
+  問診: もんしん
+  問診票: もんしんひょう
+  目覚まし: めざまし
+  二つ: ふたつ
+  何て: なんて
+  葉桜: はざくら
+  目薬: めぐすり
+  眼科: がんか
+  眼鏡: めがね
+  一錠: いちじょう
+  A: えー
+  B: びー
+  C: しー
+  D: でぃー
+senses:
+  再検査: 1292620                     # merged by readings:
+  とる: { id: 1326980, sense: 7 }      # 朝食をとる: "to eat; to have (e.g. lunch)"
+nodes:
+  open:
+    type: line
+    text: 月曜日、昼休みのあと。中村さんが、白い封筒を一人一人の机に配っている。先週の、健康診断の結果だ。
+    source: authored
+    hints:
+      ja: 中村さんが、みんなに封筒を渡しています。中には、健康診断の結果が入っています。
+      note: 「配る」＝一人一人に渡す。「結果」＝何かをして、最後にわかったこと。
+      en: Monday, after the lunch break. Nakamura-san is going round putting a white envelope on each desk. The results of last week's health check.
+    teach: { words: [配る, 結果] }
+    next: hand
+
+  hand:
+    type: line
+    speaker: nakamura
+    text: はい、{player}さんの分。血液検査以外の項目だけ、先に届いたの。血液検査の結果は、全部まとめて、月末には届くはずよ。
+    source: authored
+    hints:
+      ja: 血液検査の結果は、まだです。ほかの結果だけ、先に来ました。血液検査は、月の終わりごろに来ると思います。
+      note: 「項目」＝表などの、一つ一つのこと。「月末」＝月の終わり。「〜はず」＝理由があって、きっとそうだと思う。
+      en: Here's yours. Everything except the blood test came early. The blood-test results should come at the end of the month, all together with the rest.
+    teach: { words: [項目, 月末], grammar: [g-hazu-desu] }
+    next: sheet
+
+  sheet:
+    type: line
+    style: document
+    text: |-
+      健康診断結果のお知らせ（速報）
+      判定　A：異常なし　B：軽度異常　C：要経過観察　D：要精密検査
+      身長・体重　A　　血圧　A　　聴力　A
+      視力　右　１．０　左　０．６　C
+      心電図　A　　胸部レントゲン　A
+      血液検査　後日お知らせします
+      ※C判定の方は、医師の指示にしたがって、半年後に再検査を受けてください。
+    source: authored
+    hints:
+      ja: ほとんどがA（問題なし）です。でも、視力だけCです。Cの人は、お医者さんが言うとおりに、六か月あとにもう一度検査を受けます。
+      note: 「判定」＝結果を決めること。「異常」＝ふつうと違うこと。「〜にしたがって」＝〜のとおりに。「再検査」＝もう一度する検査。
+      en: "Health Check Results (Preliminary). Grades — A: no abnormality, B: slight abnormality, C: monitor, D: further tests needed. Height/weight A, blood pressure A, hearing A. Eyesight: right 1.0, left 0.6, C. ECG A, chest X-ray A. Blood test: results to follow. * Those graded C, please follow the doctor's instructions and have a re-examination in six months."
+    teach: { words: [判定, 異常, 視力, 再検査], grammar: [g-ni-shitagatte] }
+    next: comment
+
+  comment:
+    type: line
+    style: document
+    text: 医師のコメント：左目の視力が、前回より下がっています。画面を見る時間が長いのかもしれません。一時間に一回は遠くを見て、目を休めるようにしてください。
+    source: authored
+    hints:
+      ja: 左の目が、前より見えにくくなっています。パソコンを長く見ているからかもしれません。ときどき遠くを見て、目を休めてください。
+      note: 「前回」＝この前の時。「下がる」＝低くなる、悪くなる。「目を休める」＝目を使わないで、楽にする。「〜ようにしてください」＝気をつけて、そうしてください。
+      en: "Doctor's comment: The eyesight in your left eye has dropped since last time. You may be spending a long time looking at screens. Please make a point of looking into the distance once an hour to rest your eyes."
+    teach: { words: [前回, 下がる, 休める], grammar: [g-you-ni-suru] }
+    next: think
+
+  think:
+    type: line
+    text: C判定は、視力だけだった。前回は、両目とも１．０だったのに。朝から晩まで、画面ばかり見ているからだろう。
+    source: authored
+    hints:
+      ja: 悪かったのは、目だけです。前は、両方の目がよく見えていました。毎日、パソコンをたくさん見ているからだと思います。
+      note: 「両目」＝右の目と左の目。「〜とも」＝どちらも。「〜ばかり」＝それだけたくさん。
+      en: The only C is my eyesight. Last time both eyes were 1.0. It must be from staring at a screen from morning till night.
+    teach: { words: [両目] }
+    next: suzuki_sigh
+
+  suzuki_sigh:
+    type: line
+    text: 隣の席で、鈴木さんが封筒の中を見て、大きなため息をついた。
+    source: authored
+    hints:
+      ja: 鈴木さんは、結果を見て、残念そうに「はあ」と息をはきました。
+      note: 「ため息をつく」＝がっかりした時などに、長く息をはく。
+      en: At the next desk, Suzuki-san looks inside his envelope and lets out a big sigh.
+    teach: { words: [ため息] }
+    next: ask
+
+  # The slip: reaching for his sheet. ask_again offers the other two.
+  ask:
+    type: choice
+    text: 鈴木さんに、声をかけよう。
+    source: authored
+    hints:
+      ja: 鈴木さんが、どうしたのか聞きましょう。結果は、その人のものです。
+      note: 「声をかける」＝話しかける。
+      en: I'll say something to Suzuki-san.
+    options:
+      - { text: どうしたの？ 何か、よくなかった？, en: "What's wrong? Something not so good?", next: s_result }
+      - { text: 大丈夫？ すごいため息だったけど。, en: "Are you okay? That was some sigh.", next: s_result }
+      - text: え、そんなに悪かったの？ ちょっと見せて！
+        en: "What, was it that bad? Let me see!"
+        next: ask_slip
+        etiquette:
+          ja: 健康診断の結果は、とても個人的なものです。本人が見せてくれる時以外は、ほかの人の結果を見ようとしないのが、ふつうでしょう。話したいことだけ、本人に話してもらうといいです。
+          en: Health-check results are very personal. People usually don't try to look at a colleague's sheet unless they offer to show it; let them tell you as much as they want.
+
+  ask_slip:
+    type: line
+    speaker: suzuki
+    text: あっ、だめです！ ……すみません。でも、さすがに見せるのは、ちょっと恥ずかしいです。
+    source: authored
+    hints:
+      ja: 鈴木さんは、結果の紙をかくしました。人に見せるのは、はずかしいです。
+      note: 「さすがに」＝いくら〜でも、やはり。「恥ずかしい」＝人に見られたくない気持ち。
+      en: "Ah, no! ...Sorry. But showing it really is a bit embarrassing."
+    next: ask_again
+
+  ask_again:
+    type: choice
+    text: そうだ。結果は、人に見せるものじゃない。
+    source: authored
+    hints:
+      ja: 紙を見るのではなく、鈴木さんに、話を聞きましょう。
+      note: 「〜ものじゃない」＝ふつうは、〜しない。
+      en: Right. Results aren't something you show around.
+    options:
+      - { text: ごめん。どうしたの？ 何か、よくなかった？, en: "Sorry. What's wrong? Something not so good?", next: s_result }
+      - { text: ごめんね。大丈夫？ すごいため息だったけど。, en: "Sorry. Are you okay? That was some sigh.", next: s_result }
+
+  s_result:
+    type: line
+    speaker: suzuki
+    text: 判定は全部Aなんです。でも、問診のところに、赤い字で「朝食を毎日とるようにしましょう」って……。
+    source: authored
+    hints:
+      ja: 鈴木さんの結果は、全部Aでした。でも、問診の紙には、「朝ご飯を毎日食べてください」と書いてありました。
+      note: 「朝食」＝朝ご飯。「朝食をとる」＝朝ご飯を食べる。「〜ようにしましょう」＝気をつけて、そうしましょう。
+      en: "My grades are all A. But in the questionnaire section, it says in red letters: \"Make a point of eating breakfast every day\"..."
+    teach: { words: [朝食], grammar: [g-you-ni-suru] }
+    next: n_breakfast
+
+  n_breakfast:
+    type: line
+    speaker: nakamura
+    text: ほら、だから言ったでしょう。いくら眠くても、朝ご飯は、ちゃんと食べないと。
+    source: authored
+    hints:
+      ja: 中村さんは、前から、朝ご飯を食べたほうがいいと言っていました。眠くても、食べたほうがいいです。
+      note: 「いくら〜ても」＝どんなに〜ても。「Vないと」＝Vしないといけない（「いけない」を言わない、話し言葉）。
+      en: See, what did I tell you? However sleepy you are, you've got to eat a proper breakfast.
+    teach: { grammar: [g-nai-to-end] }
+    next: s_resolve
+
+  s_resolve:
+    type: line
+    speaker: suzuki
+    text: はい……。明日から、十分早く起きないと。目覚まし、二つにします。
+    source: authored
+    hints:
+      ja: 鈴木さんは、明日から、少し早く起きるつもりです。目覚まし時計を、二つ使います。
+      note: 「Vないと」＝Vしないといけない。「目覚まし」＝朝、起きるための時計。
+      en: Yes... From tomorrow I've got to get up ten minutes earlier. I'll set two alarms.
+    teach: { words: [目覚まし], grammar: [g-nai-to-end] }
+    next: n_stairs
+
+  n_stairs:
+    type: line
+    speaker: nakamura
+    text: そういえば鈴木くん、階段で三階まで上がるって言ってたよね。あれは、どうなったの？
+    source: authored
+    hints:
+      ja: 鈴木さんは、前に、毎日階段を使うと言っていました。中村さんは、今も続けているか聞いています。
+      note: 「そういえば」＝話していて、思い出した時の言葉。「階段」＝上の階に、歩いて上がる所。
+      en: Come to think of it, Suzuki-kun, you said you'd take the stairs up to the third floor. What happened to that?
+    next: s_stairs
+
+  s_stairs:
+    type: line
+    speaker: suzuki
+    text: ……三日続きました。健康診断の日から、毎日続くはずだったんですけど。
+    source: authored
+    hints:
+      ja: 鈴木さんは、三日だけ階段を使いました。そのあと、やめてしまいました。
+      note: 「続く」＝同じことが、ずっとある。「〜はずだった」＝そうなると思っていたのに、ならなかった。
+      en: ...It lasted three days. It was supposed to keep going every day from the health check on.
+    teach: { words: [続く], grammar: [g-hazu-desu] }
+    next: fujii
+
+  fujii:
+    type: line
+    speaker: fujii
+    text: 私も、判定は全部Aでした。でも、「野菜を、もっと食べるようにしましょう」って書いてあって……。コンビニのお弁当ばかりなので、野菜、食べないと。
+    source: authored
+    hints:
+      ja: 藤井さんも、全部Aでした。でも、野菜をもっと食べたほうがいいと書いてありました。いつもコンビニのお弁当なので、野菜を食べなければいけません。
+      note: 「〜ばかり」＝それだけ、いつも。「Vないと」＝Vしないといけない。
+      en: "My grades were all A too. But it said \"Make a point of eating more vegetables\"... It's nothing but convenience-store bento for me, so I've got to eat some vegetables."
+    teach: { words: [野菜], grammar: [g-nai-to-end] }
+    next: s_you
+
+  s_you:
+    type: line
+    speaker: suzuki
+    text: '{player}さんは、どうでした？ 毎日歩いているから、全部Aですよね。'
+    source: authored
+    hints:
+      ja: 鈴木さんは、あなたの結果を聞いています。
+      note: 「どうでした？」＝結果はどうだったか聞く言い方。
+      en: How about you? You walk every day, so it's all A, right?
+    next: tell
+
+  # Both fine (not tracked). She tells as much as she likes; male variant 僕 in the first option.
+  tell:
+    type: choice
+    text: 自分のことなら、話してもいい。何て言おう？
+    source: authored
+    hints:
+      ja: あなたの結果を、話したいだけ話しましょう。どちらを選んでもいいです。
+      note: 「視力」＝目がどのくらい見えるか。
+      en: My own results I don't mind sharing. What shall I say?
+    options:
+      - { text: ほとんどAだったけど、私、視力だけCだった。左目が下がってるって。, en: "Nearly all A, but my eyesight got a C. My left eye has gone down, apparently.", next: n_age }
+      - { text: 目だけ、ちょっとね。画面の見すぎかな。, en: "Just my eyes, a little. Too much screen time, I guess.", next: n_age }
+    variants:
+      - when: { player: male }
+        options:
+          - { text: ほとんどAだったけど、僕、視力だけCだった。左目が下がってるって。, en: "Nearly all A, but my eyesight got a C. My left eye has gone down, apparently.", next: n_age }
+          - { text: 目だけ、ちょっとね。画面の見すぎかな。, en: "Just my eyes, a little. Too much screen time, I guess.", next: n_age }
+
+  n_age:
+    type: line
+    speaker: nakamura
+    text: 私たちの仕事は、一日中パソコンだものね。私も、年をとるにしたがって、小さい字が見えにくくなってきたの。
+    source: authored
+    hints:
+      ja: パソコンの仕事なので、目が疲れます。中村さんも、年をとって、だんだん小さい字が見えにくくなりました。
+      note: 「年をとる」＝年が多くなる。「Vにしたがって」＝Vすると、それといっしょに、だんだん。「見えにくい」＝見るのが難しい。
+      en: Our job is computers all day long, after all. Me too — as I get older, small print has got harder to read.
+    teach: { words: [字], grammar: [g-ni-shitagatte] }
+    next: plan
+
+  # Target: the doctor's comment (目を休めるようにします, 遠くを見るようにします). Branches: an eye doctor / glasses
+  #   (b_eye) and the re-examination (b_recheck), both natural. Rejected: わかりました, 大丈夫です, はい, 何もしません.
+  plan:
+    type: input
+    speaker: nakamura
+    text: それで、{player}さんは、どうするの？ 先生は、何て？
+    source: authored
+    hints:
+      ja: お医者さんのコメントを思い出しましょう。「一時間に一回、目を休めるようにします」と答えます。
+      note: 「目を休める」＝目を使わないで、楽にする。「〜ようにします」＝気をつけて、そうします。
+      en: So what are you going to do? What did the doctor say?
+    accept:
+      - 一時間に一回、目を休めるようにします
+      - prefix: ['', これからは、, 毎日、, なるべく, 先生に言われたので、, コメントどおり、]
+        core: [一時間に一回、目を休めるようにします, 一時間に一回は、目を休めるようにします, 目を休めるようにします,
+          一時間に一回、遠くを見るようにします, 一時間に一回は、遠くを見るようにします, 遠くを見るようにします,
+          一時間に一回、遠くを見て、目を休めるようにします, 遠くを見て、目を休めるようにします, 一時間に一回は遠くを見て目を休めるようにします,
+          目を休めます, 一時間に一回、目を休めます, 遠くを見ます, 一時間に一回、遠くを見ます, 目を休めるようにする, 遠くを見るようにする,
+          一時間に一回、目を休める, 目を休めようと思います, 一時間に一回、目を休めようと思います, 目を休めるようにしようと思います,
+          ときどき目を休めるようにします, ときどき遠くを見るようにします, 画面から目を離すようにします, 画面を見すぎないようにします,
+          画面を長く見ないようにします, パソコンを見すぎないようにします, 目を休めないと, 目を休めないといけません, 目を休めなければなりません,
+          一時間に一回、目を休めないと, 一時間に一回は、目を休めないと]
+      - 一時間に一回は遠くを見なさいって
+      - 一時間に一回、目を休めるようにって
+      - 一時間に一回、目を休めるようにと言われました
+      - 目を休めるようにと言われました
+      - 遠くを見て、目を休めるようにと書いてありました
+    branches:
+      - accept:
+          - prefix: ['', 一度、, 今度、, 今週、, 週末に、]
+            core: [眼科に行きます, 眼科に行ってみます, 眼科に行こうと思います, 眼科で見てもらいます, 眼鏡を作ります, 眼鏡を作ろうかな,
+              眼鏡を作ろうと思います, 眼科に行こうかな, 眼鏡を買います, 眼鏡にします]
+        next: b_eye
+      - accept:
+          - prefix: ['', 半年後に、, 先生の指示どおり、, 言われたとおり、]
+            core: [再検査を受けます, 再検査に行きます, 半年後に再検査を受けます, 再検査を受けようと思います, 再検査を受けるようにします]
+        next: b_recheck
+    next: n_ok
+
+  n_ok:
+    type: line
+    speaker: nakamura
+    text: そうそう。一時間に一回ね。目は、休めないと疲れる一方だから。
+    source: authored
+    hints:
+      ja: 中村さんは、いい考えだと思っています。目は、休めないと、どんどん疲れます。
+      note: 「〜一方だ」＝その方向に、どんどん進む。
+      en: That's it. Once an hour. If you don't rest your eyes, they just get more and more tired.
+    next: bucho
+
+  b_eye:
+    type: line
+    speaker: nakamura
+    text: それもいいわね。でも、まずは先生のコメントどおり、一時間に一回、遠くを見ることからね。
+    source: authored
+    hints:
+      ja: 眼科もいいです。でも、最初は、お医者さんが書いたとおりに、ときどき目を休めましょう。
+      note: 「〜どおり」＝〜と同じように。「まずは」＝最初に。
+      en: That's a good idea too. But first, as the doctor wrote — look into the distance once an hour. Start there.
+    next: bucho
+
+  b_recheck:
+    type: line
+    speaker: nakamura
+    text: そうね、先生の指示にしたがって、半年後ね。でも、それまでの毎日も大事よ。一時間に一回は、目を休めてね。
+    source: authored
+    hints:
+      ja: 半年後の再検査は、大事です。でも、毎日、ときどき目を休めることも大事です。
+      note: 「〜にしたがって」＝〜のとおりに。「それまで」＝その時になる前。
+      en: Right, in six months, as the doctor says. But every day until then matters too. Rest your eyes once an hour, okay?
+    teach: { grammar: [g-ni-shitagatte] }
+    next: bucho
+
+  bucho:
+    type: line
+    speaker: yamamoto
+    text: 聞こえたぞ。目のためか。よし、今日から、三時のお茶の時間は、みんな画面から離れるようにしよう。
+    source: authored
+    hints:
+      ja: 部長も話を聞いていました。三時のお茶の時は、みんなパソコンを見ないで休みます。
+      note: 「離れる」＝そこから遠くへ行く。「〜ようにしよう」＝気をつけて、そうしよう。
+      en: I heard that. It's for the eyes, is it? Right — from today, at the three o'clock tea break, let's all make a point of getting away from our screens.
+    teach: { words: [離れる], grammar: [g-you-ni-suru] }
+    next: suzuki_end
+
+  suzuki_end:
+    type: line
+    speaker: suzuki
+    text: お茶の時間なら、毎日続けられそうです。……朝ご飯と階段も、続けないと。
+    source: authored
+    hints:
+      ja: お茶の時間に休むのは、簡単に続けられます。朝ご飯と階段も、毎日しなければいけません。
+      note: 「続けられそう」＝続けることができそう。「Vないと」＝Vしないといけない。
+      en: The tea break I can probably keep up every day. ...I've got to keep up breakfast and the stairs too.
+    teach: { words: [続ける], grammar: [g-nai-to-end] }
+    next: close
+
+  close:
+    type: line
+    text: 目がかゆいのは、視力のせいじゃない。ヒノキの花粉だ。目薬をさした。三時、みんなで窓の外を見た。葉桜の緑が、目にやさしかった。
+    source: authored
+    hints:
+      ja: 目がかゆいのは、花粉症だからです。目薬を使いました。三時に、みんなで窓の外の緑を見ました。
+      note: 「〜のせい」＝悪いことの理由。「目薬をさす」＝目に薬を入れる。「葉桜」＝花が終わって、葉が出た桜。「目にやさしい」＝目が疲れない。
+      en: My itchy eyes have nothing to do with my eyesight. It's the cypress pollen. I put in my eye drops. At three, we all look out of the window. The green of the leafing cherry trees is easy on the eyes.
+    teach: { words: [目薬, 葉桜] }
+    next: done
+
+  done:
+    type: end

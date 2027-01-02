@@ -1,0 +1,417 @@
+# Day 82, 夜 at the ラーメン屋 (Friday 19 February 2027; all profiles; C T). Story ruling 6: after today's announcement
+#   (day82-transfer: 田中先輩 to the 横浜支社 from 1 April, at her own request) 田中先輩 takes her to their usual ramen
+#   shop. She meant to tell her sooner (もっと早く言うつもりだった; if she had, it wouldn't have been such a shock:
+#   早く話せば…のに). The reason: f-m with tanaka_knows = yes, the player can guess it is about her boyfriend, and
+#   田中先輩 confirms his work is in 横浜 and they will live together there from April (the team will hear later);
+#   other profiles, and f-m with no／unset: family reasons and her own wish. She is not quitting (辞めるつもりはない).
+#   The player says how she feels (typed: 寂しくなります, or congratulations as a branch). 田中先輩 thought she was fine
+#   (平気なつもりだった) until she saw 中村さん's red eyes. She hints that from April the player will be the one looking
+#   after 鈴木さん (typed: 任せてください; doubts branch to てもしょうがない). If 横浜 were nearer she could drop in for
+#   ramen after work (近ければ…のに). They promise to eat ramen together on her days off.
+# Canon before today: day 3 / 44 / 68 (the ramen shop near the office: 食券 first, the counter, both have 醤油ラーメン;
+#   the player calls her 田中さん, です／ます); 田中先輩 on a diet since New Year; day 68 (all profiles: she has a
+#   boyfriend, unnamed, and visited his parents; f-m tanaka_knows = yes | no, unset elsewhere); day 81 (she seemed
+#   quiet; the player didn't push); day82-transfer (announced after lunch; 中村さん teary, 鈴木さん frozen; she invited
+#   the player: ちょっと話したいことがあるの).
+# Flow: open → t_order → t_sorry (言うつもりだった) → t_cant → reply (choice; etiquette slip: blaming her for not
+#   telling first → reply_again with the two remaining) → t_noni (早く話せば…のに) → ramen_comes (聞けたつもりだった)
+#   → why (branch: tanaka_knows = yes → guess (choice, both fine) → t_live → t_live2; else → t_family) → t_quit
+#   (辞めるつもりはない) → feel_q (typed: 寂しくなります; congratulations → t_congrats) → t_lonely | t_congrats →
+#   t_heiki (平気なつもりだった) → t_suzuki (見てあげることになる) → help_q (typed: 任せてください; doubts → t_doubt
+#   (心配してもしょうがない)) → t_trust | t_doubt → t_yokohama (近ければ…のに) → last (choice, both fine) → t_promise →
+#   close → done.
+# Grammar:
+#   g-tsumori-wa-nai (vault "Vつもりはない・つもりだった・たつもり (kiistetty ja toteutumaton aikomus)", new; note created
+#     here): t_sorry (言うつもりだった), ramen_comes (聞けたつもりだった), t_quit (辞めるつもりはない), t_heiki (平気な
+#     つもりだった). All profiles.
+#   Review: g-ba-noni (t_noni 早く話せば…びっくりさせなかったのに; t_yokohama 近ければ…来られるのに), g-temo-shouganai
+#     (t_doubt, on the doubts branch), g-koto-ni-natte-iru (t_suzuki 見てあげることになる).
+# Registers: 田中先輩 casual (〜の, 〜ね, 〜よ), female speech without わ; the player です／ます.
+# Etiquette point: personnel news usually can't be shared before the official announcement; blaming someone for not
+#   telling you first can make a hard moment harder for them (hedged).
+# Reads: tanaka_knows (f-m only; yes → the boyfriend path; no／unset, and all other profiles → family reasons).
+#   Flags set: none.
+# Typed answers in full forms (the engine strips fillers and a final ね／よ). 大丈夫です is in neither list of help_q
+#   (it can mean "I'll manage" or "no thanks").
+# validate warnings kept: せる (the causative helper in びっくりさせる／つらくさせる; JMdict lists the base verbs), 並ぶ
+#   (authored gloss pinned: JMdict lacks "side by side").
+# New canon (docs/canon.md "Day 82 ramen").
+id: day82-ramen
+title: 夜・田中先輩とラーメン
+review: ai-checked
+start: open
+readings:
+  田中: たなか
+  鈴木: すずき
+  中村: なかむら
+  横浜: よこはま
+  食券: しょっけん
+  醤油: しょうゆ
+  餃子: ぎょうざ
+  内緒: ないしょ
+  一か月: いっかげつ
+  一つ: ひとつ
+  湯気: ゆげ
+  来られる: { reading: こられる, base: 来る, baseReading: くる }   # 食べに来られる (read きたられる otherwise)
+  言い出せ: { reading: いいだせ, base: 言い出す, baseReading: いいだす }   # 言い出せなくて (potential of 言い出す)
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  並ぶ: { gloss: "to be side by side; to line up" }   # 並んで座る; JMdict has only "line up" and "rival"
+  平気: { id: 1507180, sense: 2 }   # 平気なつもりだった: "all right, fine"
+  のびる: { id: 1358870, sense: 5 }  # ラーメンがのびる: "to become soggy (of noodles)"
+nodes:
+  open:
+    type: line
+    text: 夜七時過ぎ。会社の近くの、いつものラーメン屋。食券を買って、田中先輩とカウンターに並んで座った。
+    source: authored
+    hints:
+      ja: 夜、田中先輩と、いつも行くラーメン屋に来ました。
+      note: 「過ぎ」＝その時間より少しあと。「並ぶ」＝横に続いて、いっしょにいる。
+      en: A little after seven in the evening. Our usual ramen shop near the office. We buy our meal tickets and sit side by side at the counter.
+    teach: { words: [過ぎ, 並ぶ] }
+    next: t_order
+
+  t_order:
+    type: line
+    speaker: tanaka
+    text: 今日は、ダイエットはお休み。餃子も注文しちゃった。
+    source: authored
+    hints:
+      ja: 田中先輩は、今日はダイエットをしません。ラーメンと一緒に、餃子も買いました。
+      note: 「注文する」＝店で、ほしい料理などを頼む。「〜ちゃった」＝〜てしまった（話し言葉）。
+      en: Tonight the diet's taking a break. I've ordered gyoza too.
+    teach: { words: [注文] }
+    next: t_sorry
+
+  t_sorry:
+    type: line
+    speaker: tanaka
+    text: 今日は、びっくりさせてごめんね。{player}さんには、もっと早く言うつもりだったの。
+    source: authored
+    hints:
+      ja: 田中先輩は、あなたに早く話そうと思っていましたが、話せませんでした。
+      note: 「〜つもりだった」＝そうしようと思っていたけれど、できなかった。「びっくりさせる」＝おどろかせる。
+      en: Sorry for springing it on you today. I meant to tell you sooner.
+    teach: { grammar: [g-tsumori-wa-nai] }
+    next: t_cant
+
+  t_cant:
+    type: line
+    speaker: tanaka
+    text: でも、なかなか言い出せなくて。……昨日も、言おうとしたんだけどね。
+    source: authored
+    hints:
+      ja: 話そうと思っても、話し始めることができませんでした。昨日も、そうでした。
+      note: 「言い出す」＝話し始める。「言い出せない」＝話し始めることができない。「言おうとした」＝言うつもりで、始めようとした。
+      en: But I just couldn't bring myself to say it. …I tried yesterday too.
+    teach: { words: [言い出す] }
+    next: reply
+
+  # Options 1 and 2 are fine; option 3 is the etiquette slip (blaming her for not telling first; its en is literal).
+  # reply_again offers only the two good options.
+  reply:
+    type: choice
+    text: 昨日の田中先輩……。何と言おう？
+    source: authored
+    hints:
+      ja: 田中先輩の話に、答えましょう。
+      note: 「何と言おう」＝何を言おうか（ひとりごと）。
+      en: Tanaka-senpai yesterday… What shall I say?
+    options:
+      - text: 昨日、少し元気がないような気がしていました。
+        en: I had a feeling you were a bit down yesterday.
+        next: t_noni
+      - text: 言いにくいことって、ありますよね。
+        en: Some things are hard to say, aren't they.
+        next: t_noni
+      - text: どうして、私には先に言ってくれなかったんですか？
+        en: Why didn't you tell me first?
+        next: reply_again
+        etiquette:
+          ja: 人事のことは、正式に発表されるまで、ほかの人に話せないことが多いです。言えなかった人を責めると、相手をもっとつらくさせるかもしれません。
+          en: Personnel news often can't be shared until it is officially announced. Blaming someone for not telling you can make a hard moment harder for them.
+
+  reply_again:
+    type: choice
+    speaker: tanaka
+    text: ……ごめんね。人事のことって、発表の前は、なかなか話せないの。
+    source: authored
+    hints:
+      ja: 会社の異動のことは、発表の前には話しにくいです。田中先輩は困っています。別のことを言いましょう。
+      note: 「人事」＝会社で、だれがどこで働くかなどを決めること。「なかなか〜ない」＝簡単には〜ない。
+      en: …Sorry. With personnel matters, you can't really talk about them before the announcement.
+    options:
+      - text: すみません。……昨日、少し元気がないような気がしていました。
+        en: Sorry. …I had a feeling you were a bit down yesterday.
+        next: t_noni
+      - text: すみません。……言いにくいことって、ありますよね。
+        en: Sorry. …Some things are hard to say, aren't they.
+        next: t_noni
+
+  t_noni:
+    type: line
+    speaker: tanaka
+    text: うん……。もっと早く話せば、こんなにびっくりさせなかったのにね。
+    source: authored
+    hints:
+      ja: 早く話していたら、あなたはこんなにおどろかなかった、と田中先輩は残念に思っています。
+      note: 「〜ば、〜のに」＝実際にはそうしなかったので、残念だ、という気持ち。
+      en: Yeah… If I'd told you sooner, you wouldn't have got such a shock.
+    teach: { grammar: [g-ba-noni] }
+    next: ramen_comes
+
+  ramen_comes:
+    type: line
+    text: 醤油ラーメンと餃子が来た。昼は、落ち着いて話を聞けたつもりだった。でも、湯気の向こうの田中先輩を見ていると、急に寂しくなった。
+    source: authored
+    hints:
+      ja: 昼は大丈夫だと思っていました。でも今、田中先輩がいなくなることが、急に寂しく感じます。
+      note: 「〜たつもり」＝自分ではそうしたと思っていた（実際は違ったかもしれない）。「湯気」＝熱いものから上がる白いもの。
+      en: The soy-sauce ramen and gyoza arrive. At lunch I thought I'd taken the news calmly. But looking at Tanaka-senpai through the steam, I suddenly feel lonely.
+    teach: { words: [落ち着く, 湯気, 寂しい], grammar: [g-tsumori-wa-nai] }
+    next: why
+
+  why:
+    type: branch
+    if: { flag: tanaka_knows, equals: yes }
+    then: guess
+    else: t_family
+
+  # f-m with tanaka_knows = yes only (she told 田中先輩 about her own partner on day 68). Both fine.
+  guess:
+    type: choice
+    text: 横浜……。田中先輩の彼のことを、ふと思い出した。
+    source: authored
+    hints:
+      ja: 田中先輩には恋人がいます。異動の理由に、関係があるかもしれません。
+      note: 「ふと」＝特に理由なく、急に。「彼」＝ここでは、恋人の男の人。
+      en: Yokohama… Suddenly I remember Tanaka-senpai's boyfriend.
+    options:
+      - text: もしかして……彼のことですか？
+        en: Could it be… about your boyfriend?
+        next: t_live
+      - text: 理由、聞いてもいいですか？ 私でよければ。
+        en: May I ask the reason? If you don't mind telling me.
+        next: t_live
+
+  t_live:
+    type: line
+    speaker: tanaka
+    text: ……やっぱり、分かっちゃうか。うん。彼の仕事が、横浜なの。四月から、向こうで一緒に暮らすことにしたんだ。
+    source: authored
+    hints:
+      ja: 田中先輩の恋人は、横浜で働いています。四月から、二人で一緒に住みます。
+      note: 「暮らす」＝毎日の生活をする、住む。「〜ことにした」＝自分で決めた。
+      en: …So you've guessed. Yes. His work is in Yokohama. We've decided to live together there from April.
+    teach: { words: [暮らす] }
+    next: t_live2
+
+  t_live2:
+    type: line
+    speaker: tanaka
+    text: 会社のみんなには、そのうち、ちゃんと話すね。それまでは、内緒にしておいて。
+    source: authored
+    hints:
+      ja: チームの人たちには、あとで田中先輩が自分で話します。それまで、ほかの人に言わないでください。
+      note: 「そのうち」＝近いうちに、いつか。「内緒」＝人に言わないこと、秘密。
+      en: I'll tell everyone at work properly before long. Until then, keep it between us.
+    teach: { words: [そのうち, 内緒] }
+    next: t_quit
+
+  # f-f／m-f／m-m, and f-m with tanaka_knows no or unset.
+  t_family:
+    type: line
+    speaker: tanaka
+    text: 理由はね……家族のこともあって。でも、自分で行きたいと思ったのも本当。会社が希望を聞いてくれて、よかった。
+    source: authored
+    hints:
+      ja: 異動の理由は、家族のことと、田中先輩自身の気持ちです。会社は、田中先輩の希望どおりにしました。
+      note: 「理由」＝どうしてそうなったか、のわけ。「希望を聞く」＝こうしたい、という気持ちを受け入れる。
+      en: The reason… well, partly family. But it's also true that I wanted to go myself. I'm glad the company listened to what I asked for.
+    teach: { words: [理由] }
+    next: t_quit
+
+  t_quit:
+    type: line
+    speaker: tanaka
+    text: あ、でも、会社を辞めるつもりはないからね。横浜でも同じ仕事。予約の仕組みのことも、いつでも連絡して。
+    source: authored
+    hints:
+      ja: 田中先輩は、会社を辞めません。横浜でも同じ仕事をします。困ったら、いつでも連絡してください。
+      note: 「〜つもりはない」＝そうする気持ちはまったくない。「辞める」＝仕事をやめる。「連絡」＝電話やメールで知らせる。
+      en: Oh, but I've no intention of quitting the company, OK? Same job in Yokohama. Get in touch any time about the booking system, too.
+    teach: { words: [辞める, 連絡], grammar: [g-tsumori-wa-nai] }
+    next: feel_q
+
+  feel_q:
+    type: input
+    text: 田中先輩に、今の気持ちを言おう。
+    source: authored
+    hints:
+      ja: 「寂しくなります」
+      note: 「寂しい」＝大切な人がいなくて、心が空いたように感じる。「寂しくなります」＝これから寂しくなる。
+      en: I'll tell Tanaka-senpai how I feel.
+    accept:
+      - prefix: ['', 正直、, やっぱり, 本当に, すごく]
+        core: [寂しくなります, 寂しいです, さみしくなります, さみしいです]   # さみしい: JMdict's other reading of 寂しい
+      - prefix: ['', 正直、]
+        core: [田中さんがいないと寂しくなります, 田中さんがいなくなると寂しくなります, 田中さんがいなくなるのは寂しいです, 寂しくなります。でも、応援しています, 寂しくなりますけど、応援しています, 寂しいですけど、応援しています, 寂しくなりますけど、横浜でも頑張ってください, 寂しいですけど、頑張ってください]
+    next: t_lonely
+    branches:
+      # The other natural direction: congratulations or encouragement first.
+      - accept:
+          - prefix: ['', 改めて、]
+            core: [おめでとうございます, おめでとうございます。応援しています, 応援しています, 横浜でも頑張ってください, 向こうでも頑張ってください, 頑張ってください, おめでとうございます。横浜でも頑張ってください]
+          - よかったですね
+          - 希望がかなって、よかったですね
+        next: t_congrats
+
+  t_lonely:
+    type: line
+    speaker: tanaka
+    text: ……ありがとう。そう言ってもらえると、うれしいな。
+    source: authored
+    hints:
+      ja: 田中先輩は、あなたの言葉をうれしく思っています。
+      note: 「〜てもらえると、うれしい」＝相手がしてくれることを喜ぶ言い方。
+      en: …Thank you. It makes me happy to hear you say that.
+    next: t_heiki
+
+  t_congrats:
+    type: line
+    speaker: tanaka
+    text: ありがとう。{player}さんにそう言ってもらえると、ほっとする。
+    source: authored
+    hints:
+      ja: 田中先輩は、あなたの言葉を聞いて、安心しました。
+      note: 「ほっとする」＝心配がなくなって、安心する。
+      en: Thanks. Hearing you say that is a relief.
+    teach: { words: [ほっと] }
+    next: t_heiki
+
+  t_heiki:
+    type: line
+    speaker: tanaka
+    text: 自分で決めたことだから、平気なつもりだったんだけどね。今日、中村さんの赤い目を見たら、私も泣きそうになっちゃった。
+    source: authored
+    hints:
+      ja: 田中先輩は、自分は大丈夫だと思っていました。でも、中村さんが泣きそうなのを見て、自分も泣きそうになりました。
+      note: 「平気」＝心配や問題がない、大丈夫。「〜なつもりだった」＝自分ではそうだと思っていた。「泣きそう」＝もうすぐ泣くように見える。
+      en: I decided it myself, so I thought I'd be fine. But when I saw Nakamura-san's red eyes today, I nearly cried too.
+    teach: { words: [平気], grammar: [g-tsumori-wa-nai] }
+    next: t_suzuki
+
+  t_suzuki:
+    type: line
+    speaker: tanaka
+    text: それでね、一つだけ。鈴木さんのこと。四月からは、{player}さんが、いちばん近くで見てあげることになると思うんだ。あの子、{player}さんのこと、すごく頼りにしてるから。
+    source: authored
+    hints:
+      ja: 田中先輩がいなくなったら、あなたが鈴木さんをいちばん近くで助けることになりそうです。鈴木さんは、あなたを信じています。
+      note: 「〜ことになる」＝（自分で決めたのではなく）そうなる。「頼りにする」＝助けてくれると信じて、あてにする。
+      en: And one more thing. Suzuki-san. From April, I think you'll be the one keeping the closest eye on him. He relies on you a lot, you know.
+    teach: { words: [頼り], grammar: [g-koto-ni-natte-iru] }
+    next: help_q
+
+  # 大丈夫です is in neither list (it could mean "I'll manage" or "no thanks").
+  help_q:
+    type: input
+    text: 鈴木さんのこと……。田中先輩に、返事をしよう。
+    source: authored
+    hints:
+      ja: 「任せてください」
+      note: 「任せる」＝人に仕事などをしてもらう。「任せてください」＝私がやるので、安心してください。
+      en: Suzuki-san… I'll give Tanaka-senpai an answer.
+    accept:
+      - prefix: ['', はい、, 分かりました。, 分かりました、]
+        core: [任せてください, 頑張ります, やってみます, 私なりに頑張ります, 精一杯頑張ります, 鈴木さんのことは任せてください, 鈴木さんのことは私に任せてください, 私に任せてください]
+      - 分かりました
+      - はい、分かりました
+      - 分かりました。頑張ってみます
+      - 頑張ってみます
+    next: t_trust
+    branches:
+      # The other natural direction: doubts.
+      - accept:
+          - prefix: ['', でも、, ちょっと, 正直、]
+            core: [自信がないです, 自信がありません, 不安です, 心配です]
+          - prefix: ['', でも、]
+            core: [私にできるでしょうか, 私で大丈夫でしょうか, 私で大丈夫ですか, 私にできますか, できるかどうか分かりません]
+        next: t_doubt
+
+  t_trust:
+    type: line
+    speaker: tanaka
+    text: うん、頼んだよ。{player}さんなら、大丈夫。
+    source: authored
+    hints:
+      ja: 田中先輩は、あなたにお願いしました。あなたならできると思っています。
+      note: 「頼んだよ」＝お願いね（もう頼んだ、という気持ちで言う）。
+      en: Great, I'm counting on you. You'll be fine.
+    next: t_yokohama
+
+  t_doubt:
+    type: line
+    speaker: tanaka
+    text: 今から心配してもしょうがないよ。鈴木さんが来た時から、ずっと見てきたじゃない。{player}さんなら、大丈夫。
+    source: authored
+    hints:
+      ja: 今心配しても、意味がありません。あなたは鈴木さんが会社に来た時から、ずっと助けてきたので、大丈夫です。
+      note: 「〜てもしょうがない」＝〜しても意味がない。「見てきた」＝前からずっと見ている。
+      en: There's no point worrying about it now. You've been looking out for him ever since he joined, haven't you? You'll be fine.
+    teach: { grammar: [g-temo-shouganai] }
+    next: t_yokohama
+
+  t_yokohama:
+    type: line
+    speaker: tanaka
+    text: あーあ。横浜がもう少し近ければ、仕事のあと、ふらっとここのラーメンを食べに来られるのにね。
+    source: authored
+    hints:
+      ja: 横浜は少し遠いので、仕事のあと、このラーメン屋に気軽に来ることはできません。田中先輩は残念に思っています。
+      note: 「〜ば、〜のに」＝実際にはそうではないので、残念だ。「ふらっと」＝特に予定なく、気軽に。
+      en: Oh well. If only Yokohama were a bit closer, I could drop in for ramen here after work.
+    teach: { words: [ふらっと], grammar: [g-ba-noni] }
+    next: last
+
+  # Both fine (no slip).
+  last:
+    type: choice
+    text: また、ここで一緒に……。
+    source: authored
+    hints:
+      ja: また田中先輩と一緒にラーメンを食べたいです。そう伝えましょう。
+      note: 「また」＝もう一度。
+      en: Here, together, again…
+    options:
+      - text: お休みの日に、食べに来てください。その時は、一緒に食べましょう。
+        en: Come and eat here on your days off. We'll eat together then.
+        next: t_promise
+      - text: 横浜のおいしいラーメン屋さん、見つけたら教えてください。
+        en: If you find a good ramen place in Yokohama, tell me about it.
+        next: t_promise
+
+  t_promise:
+    type: line
+    speaker: tanaka
+    text: うん、約束ね。……さ、のびないうちに食べよう。
+    source: authored
+    hints:
+      ja: 田中先輩は約束しました。ラーメンがやわらかくなりすぎる前に、食べましょう。
+      note: 「のびる」＝ここでは、めんが水分を吸って、やわらかくなる。「〜ないうちに」＝〜になる前に。
+      en: Yes, it's a promise. …Now, let's eat before the noodles go soggy.
+    teach: { words: [のびる] }
+    next: close
+
+  close:
+    type: line
+    text: 店を出ると、夜の風は、もうそれほど冷たくなかった。四月まで、あと一か月と少し。
+    source: authored
+    hints:
+      ja: 店の外の風は、前ほど寒くありませんでした。田中先輩がいるのは、あと少しです。
+      note: 「それほど〜ない」＝そんなに〜ない。「一か月と少し」＝一か月より少し長い。
+      en: When we step out of the shop, the night wind isn't so cold any more. A month and a bit until April.
+    next: done
+
+  done:
+    type: end

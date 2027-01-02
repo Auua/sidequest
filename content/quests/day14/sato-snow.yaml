@@ -1,0 +1,526 @@
+# Day 14, 夕方 at home (Sunday 13 December, the last quest of week 2; she is back at work tomorrow, Monday). The snow from
+# the day-13 初雪 still lies in the shade, and the repairer warned this morning (day14-water-heater) that the shady snow at
+# the building entrance has frozen. A little after 3時 (sunset is about 4時半 in mid-December, so the work ends at dusk) she washes 佐藤さん's soup container (day12-sato-soup: 容器は、
+# 元気になってから返してくれればいい) and put some sweets in it as thanks; scraping sounds from below: 佐藤さん and 山口さん
+# (`yamaguchi`, downstairs) are breaking the ice at the entrance with one shovel. 佐藤さん asks after her cold (choice), takes
+# the container back; with sato_shopping (day12-sato-soup) the player also thanks her for Friday's shopping on the doorknob.
+# The ice is too hard for the shovel. What to suggest (the etiquette choice): helping with a second shovel or carrying the
+# broken ice into the sun are right; pouring hot water on it (her heater works again) is the slip: it refreezes and gets
+# more slippery; idea_again offers only the two good options. 山口さん fetches another shovel and last winter's 融雪剤.
+# While they work, 佐藤さん talks about the morning 駅伝 (the day-14 news: she cheered at 駅前); 山口さん says herself that it was
+# too cold to go out and she watched it on local cable TV (ekiden_yama); 佐藤さん asks whether the player saw it (typed, the target: 修理で見られませんでした／忙しくて見られませんでした;
+# a bare 見ていません branches to ekiden_why, where she gives the reason). On neither path did she watch it: the repair ran
+# 10時–10時45分 while the runners passed 駅前 at about 10時半 (and on day14_aquarium she left for the station at 11時半).
+# Branch on day14_aquarium (day13-recovered, f-m only):
+#   clothes (default): 佐藤さん notices the new coat (day14-clothes: warm, light, M, black) and asks how it is (typed, the
+#     target: 軽くて暖かいです; a single adjective branches to coat_model, where she says it with くて).
+#   aquarium: 佐藤さん saw her go out before noon (choice: 水族館に行ってきました) and asks how it was (typed, the target:
+#     クラゲがきれいで、楽しかったです; a plain 楽しかったです branches to aq_model, 楽しくて、よかったわね). aq_reply (混んでいた
+#     でしょう) fits every main answer, including the tired ones (crowded; ハルト sent her home early in day14-clothes).
+# After about an hour the ice is gone and 山口さん spreads the 融雪剤. 佐藤さん thanks her and wishes her well at work tomorrow
+# (typed: お疲れ様でした／頑張ります…, sato +1). Back upstairs her hands are cold and red, but she feels warm.
+# Grammar picked with `npm run vault-suggest` (the brief's target; vault status shaky, unlinked and unused before):
+#   g-kute-de (new note, vault id "Adjektiivien ja lauseiden yhdistäminen (くて・で)"): 朝から晩まで日陰で (sato_hi), 危なくて (yama_hi),
+#     固くて (ice), 真っ赤で (idea), 重くて／冷たくて (work), 速くて (ekiden_sato), 寒くて (ekiden_yama), typed in ekiden_ask／ekiden_why,
+#     coat_ask, aq_how; modelled in coat_model (暖かそうで)／aq_model; 冷たくて (home_end).
+#   g-te-ageru (Vてくれる, carried over from day10-pair／day12-sato-soup): 洗ってくれた (container), 手伝ってくれて (bye).
+# Carried over: 容器 (day12-sato-soup), 日陰 (day14-clothes), 凍る (day13-recovered, day14-water-heater), 駅伝 (news-day14,
+#   day14-water-heater), 病み上がり (day13-recovered, day14-clothes), 見かける (day12-sato-soup, aquarium path).
+# Registers: 佐藤さん polite です／ます with warm endings (〜わね, 〜の, ありがとうね), as in day12-sato-soup; 山口さん polite
+#   です／ます with soft endings (〜んです, 〜ね), as in day8-earthquake; the player です／ます to both.
+# Reads: flags sato_shopping (day12-sato-soup) and day14_aquarium (day13-recovered; never set off f-m, so other profiles
+#   take the else paths). Sets: sato +1 (bye). Profiles: all (no gendered wording). Flags later quests may read: none new.
+# New canon: the entrance of グリーンハイツ is in shade all day; 山口さん keeps 融雪剤 from last winter; the soup container went
+#   back to 佐藤さん with sweets; 佐藤さん watched the 駅伝 at 駅前.
+# Etiquette point (practical): hot water melts ice for a moment, but on a cold evening it soon refreezes and leaves the
+#   path more slippery; people usually break the ice and clear it, or spread 融雪剤 or sand (hedged).
+id: day14-sato-snow
+title: 夕方・入り口の雪
+review: unreviewed
+start: sound
+readings:
+  融雪剤: ゆうせつざい
+  山口: やまぐち
+  一時間: いちじかん
+  真っ赤: まっか
+  二人: ふたり
+  一本: いっぽん
+  行っ: { reading: いっ, base: 行く, baseReading: いく }   # kuromoji reads 行っ as おこなっ; every 行っ in this quest is "go"
+  割る: わる
+  土: つち
+senses:
+  # The sense each word has here; see AUTHORING "Readings and the dictionary".
+  割る: { id: 1208000, sense: 3 }   # 氷を割る: "to break; to crack; to smash", not "to divide"
+  応援: { id: 1179840, sense: 2 }   # 応援に行く (the ekiden): "cheering; rooting (for)", not "aid; assistance"
+  まく: { id: 1303400 }             # 融雪剤をまく: 撒く "to scatter; to sprinkle", not 巻く／蒔く
+nodes:
+  sound:
+    type: line
+    text: 午後３時すぎ。佐藤さんのスープの容器を洗って、お礼のお菓子を入れた。返しに行こうとしたら、下からガリガリと音がする。コートを着て下りてみると、建物の入り口で、佐藤さんと山口さんがスコップで氷を割っていた。
+    source: authored
+    hints:
+      ja: 午後、佐藤さんにスープの入れ物を返しに行きます。中にお菓子を入れました。下で音がします。行ってみると、佐藤さんと山口さんが、入り口の氷をスコップでこわしていました。
+      note: 「容器」＝物を入れる入れ物。「ガリガリ」＝かたい物をけずる音。「スコップ」＝土や雪をすくう道具。「割る」＝かたい物をいくつかに分ける。
+      en: A little after three in the afternoon. I washed Sato-san's soup container and put some sweets in it as a thank-you. Just as I was about to take it back, I heard a scraping sound from downstairs. I put on my coat and went down. At the building entrance, Sato-san and Yamaguchi-san were breaking up ice with a shovel.
+    teach: { words: [スコップ, 割る] }
+    next: sato_hi
+
+  sato_hi:
+    type: line
+    speaker: sato
+    text: あら、{player}さん。ここ、朝から晩まで日陰で、おとといの雪が全然溶けないんですよ。それが凍っちゃって。
+    source: authored
+    hints:
+      ja: ここは朝から夜まで日が当たらないので、雪がなくなりません。その雪が氷になってしまいました。
+      note: 「日陰で」＝日陰だから（名詞＋「で」で理由を言う）。「溶ける」＝氷や雪が水になる。「凍っちゃって」＝「凍ってしまって」の話し言葉。
+      en: Oh, hello. This spot is in the shade from morning till night, so the snow from the night before last just won't melt. And now it's frozen.
+    teach: { words: [日陰, 溶ける, 凍る], grammar: [g-kute-de] }
+    next: yama_hi
+
+  yama_hi:
+    type: line
+    speaker: yamaguchi
+    text: 今朝、新聞配達の人が、ここで滑って転びそうになっていたんです。危なくて、ほうっておけなくて。
+    source: authored
+    hints:
+      ja: 今朝、新聞を配る人が、ここで滑って、もう少しで転ぶところでした。危ないので、そのままにできませんでした。
+      note: 「滑る」＝つるつるした所で、足が止まらずに動く。「転ぶ」＝立っていられなくて、たおれる。「危なくて、ほうっておけない」＝危ないので、そのままにしておけない（い形容詞＋「くて」で理由）。
+      en: This morning the newspaper delivery man slipped here and nearly fell. It was so dangerous I couldn't just leave it.
+    teach: { words: [滑る, 転ぶ], grammar: [g-kute-de] }
+    next: health
+
+  health:
+    type: choice
+    speaker: sato
+    text: '{player}さん、風邪はもういいんですか？'
+    source: authored
+    hints:
+      ja: 佐藤さんは、風邪がもう治ったかどうか、聞いています。
+      note: 「もういいんですか」＝もう治ったのですか（体の具合をたずねる言い方）。
+      en: Is your cold better now?
+    options:
+      - text: はい、おかげさまで、もうすっかり元気です。
+        en: Yes, thanks to you, I'm completely better.
+        next: container
+      - text: はい、もう大丈夫です。スープ、ありがとうございました。
+        en: Yes, I'm fine now. Thank you for the soup.
+        next: container
+
+  container:
+    type: line
+    speaker: sato
+    text: よかった。あら、容器、わざわざ洗ってくれたの？ お菓子まで入ってる。気を遣わなくていいのに。ありがとうね。
+    source: authored
+    hints:
+      ja: よかったです。入れ物を洗って、返してくれましたね。お菓子も入っています。そんなことをしなくてもよかったのに。ありがとう。
+      note: 「洗ってくれた」＝あなたが、佐藤さんのために洗った（「〜てくれる」）。「〜まで」＝そのうえ〜も。「気を遣う」＝相手のことを考えて、いろいろする。「〜のに」＝しなくてもよかったのに、という気持ち。
+      en: I'm glad. Oh, you washed the container for me? And there are sweets in it too. You didn't have to do that. Thank you.
+    teach: { words: [容器], grammar: [g-te-ageru] }
+    next: shop_gate
+
+  # sato_shopping: day12-sato-soup's offer_yes (she hung shopping on the doorknob on Friday evening).
+  shop_gate:
+    type: branch
+    if: { flag: sato_shopping }
+    then: shop_thanks
+    else: ice
+
+  shop_thanks:
+    type: line
+    text: 金曜日に、ドアノブに買い物の袋をかけておいてくれたお礼も言うと、佐藤さんは「ついでだったから、いいのよ」と笑った。
+    source: authored
+    hints:
+      ja: 金曜日、佐藤さんは買い物をして、ドアの取っ手にかけておいてくれました。そのお礼も言いました。佐藤さんは「自分の買い物といっしょだったから、気にしないで」と言いました。
+      note: 「ドアノブ」＝ドアを開ける時に持つところ。「〜ておいてくれた」＝あなたのために、前もってしてくれた。「ついで」＝ほかのことをする時に、いっしょにすること。
+      en: When I also thanked her for hanging the shopping on my doorknob on Friday, Sato-san laughed and said, "I was going anyway, don't mention it."
+    next: ice
+
+  ice:
+    type: line
+    speaker: sato
+    text: でもね、この氷が固くて、スコップがなかなか入らないの。
+    source: authored
+    hints:
+      ja: でも、この氷はとてもかたいです。だから、スコップがうまく入りません。
+      note: 「固くて」＝固いので（い形容詞の「い」→「くて」で理由）。「なかなか〜ない」＝がんばっても、かんたんには〜ない。
+      en: The thing is, this ice is so hard the shovel hardly goes in.
+    teach: { words: [氷, 固い], grammar: [g-kute-de] }
+    next: idea
+
+  # The option en lines are visible: none of them says the hot-water idea is the slip (it sounds helpful).
+  idea:
+    type: choice
+    text: 二人とも、手袋をしていても手が真っ赤で、寒そうだ。何と言おう。
+    source: authored
+    hints:
+      ja: 佐藤さんも山口さんも、手袋をしていますが、手が赤くなっていて、寒そうです。どう手伝いますか。
+      note: 「〜ていても」＝〜ているのに。「真っ赤で」＝とても赤くて（な形容詞＋「で」）。「〜そうだ」＝見て、そう感じる。
+      en: Even with gloves on, both of them have bright red hands and look cold. What should I say?
+    options:
+      - text: 私も手伝います。スコップ、もう一本ありますか？
+        en: I'll help too. Is there another shovel?
+        next: help_ok
+      - text: 割った氷、私が日なたに運びましょうか？
+        en: Shall I carry the broken ice out into the sun?
+        next: help_ok
+      - text: お湯をかけたら、すぐ溶けますよ。うちから持ってきます！
+        en: If we pour hot water on it, it'll melt in no time. I'll bring some from my place!
+        next: idea_again
+        etiquette:
+          ja: 凍った所にお湯をかけると、その時は溶けますが、寒い日には水がまたすぐ凍って、前よりつるつるになることが多いです。氷を割ってどけたり、融雪剤や砂をまいたりする人が多いです。
+          en: Pouring hot water on ice melts it for a moment, but on a cold day the water often freezes again soon and leaves it even more slippery than before. People usually break the ice up and clear it away, or spread de-icing salt or sand.
+
+  idea_again:
+    type: choice
+    speaker: sato
+    text: お湯はね、かけた時は溶けるけど、夜にまた凍って、もっと滑りやすくなっちゃうんですよ。
+    source: authored
+    hints:
+      ja: お湯をかけると、少しの間は溶けます。でも、夜にまた氷になって、もっと滑ります。ほかの方法で手伝いましょう。
+      note: 「〜けど」＝〜が。「滑りやすい」＝すぐ滑る（「〜やすい」＝かんたんに〜する）。「〜ちゃう」＝「〜てしまう」の話し言葉。
+      en: The thing with hot water is, it melts when you pour it, but it freezes again at night and gets even more slippery.
+    options:
+      - text: そうなんですね。じゃあ、私も手伝います。スコップ、もう一本ありますか？
+        en: I see. Then I'll help too. Is there another shovel?
+        next: help_ok
+      - text: 知りませんでした。じゃあ、割った氷を日なたに運びましょうか？
+        en: I didn't know that. Then shall I carry the broken ice out into the sun?
+        next: help_ok
+
+  help_ok:
+    type: line
+    speaker: sato
+    text: ありがとう、助かるわ。でも、病み上がりなんだから、無理しないでね。
+    source: authored
+    hints:
+      ja: ありがとう。でも、病気が治ったばかりなので、がんばりすぎないでください。
+      note: 「病み上がり」＝病気が治ったばかりの時。「〜なんだから」＝〜なのだから（理由をはっきり言う）。「無理しないで」＝がんばりすぎないで。
+      en: Thank you, that's a help. But you've only just got better, so don't overdo it.
+    teach: { words: [病み上がり] }
+    next: yama_salt
+
+  yama_salt:
+    type: line
+    speaker: yamaguchi
+    text: じゃあ、私、うちからスコップをもう一本持ってきますね。去年の冬に買った融雪剤も、まだ残っているはずです。
+    source: authored
+    hints:
+      ja: 山口さんは、自分の部屋からスコップをもう一つ持ってきます。去年買った、雪や氷を溶かす薬も、まだあると思っています。
+      note: 「融雪剤」＝雪や氷を早く溶かすために、まく薬。「〜はずです」＝たぶんそうだと思う（理由があって、そう考える）。
+      en: Then I'll fetch another shovel from my place. There should still be some of the de-icing salt I bought last winter, too.
+    teach: { words: [融雪剤] }
+    next: work
+
+  work:
+    type: line
+    text: 三人で、固い氷をスコップで割って、日なたに運んだ。氷は重くて、手も冷たくて、なかなか進まない。
+    source: authored
+    hints:
+      ja: 三人で、かたい氷をこわして、日が当たる所に持っていきました。氷が重いし、手が冷たいので、時間がかかります。
+      note: 「日なた」＝日の光が当たる所（「日陰」の反対）。「運ぶ」＝物を持って、ほかの所へ行く。「重くて、冷たくて」＝い形容詞の「くて」で、理由をならべる。
+      en: The three of us broke the hard ice with the shovels and carried it out into the sun. The ice was heavy and our hands were cold, so it was slow going.
+    teach: { words: [日なた, 運ぶ], grammar: [g-kute-de] }
+    next: ekiden_sato
+
+  ekiden_sato:
+    type: line
+    speaker: sato
+    text: そういえば、今朝の駅伝。私、駅前まで応援に行ったんですよ。選手がみんな速くて、あっという間に行っちゃったわ。
+    source: authored
+    hints:
+      ja: 今朝、駅伝がありました。佐藤さんは駅の前で、走る人たちに「がんばれ」と声をかけました。みんなとても速かったです。
+      note: 「応援」＝がんばっている人に、声をかけたりして力をあげること。「選手」＝試合やレースに出る人。「速くて」＝い形容詞の「くて」（理由）。「あっという間」＝とても短い時間。「〜ちゃった」＝「〜てしまった」の話し言葉。
+      en: By the way, the ekiden this morning — I went to the station to cheer. The runners were all so fast, they were gone in a flash.
+    teach: { words: [駅伝, 応援, 選手], grammar: [g-kute-de] }
+    next: ekiden_yama
+
+  ekiden_yama:
+    type: line
+    speaker: yamaguchi
+    text: 私は、寒くて外に出る気になれなくて……。うちで、地元のケーブルテレビで見ていました。
+    source: authored
+    hints:
+      ja: 山口さんは、寒かったので、外に出たくありませんでした。家で、町のテレビの番組で見ました。
+      note: 「寒くて」＝寒いので（い形容詞の「くて」で理由。後ろは「〜気になれない」のような気持ち）。「〜気になれない」＝〜しようという気持ちにならない。「地元」＝自分が住んでいる町。「ケーブルテレビ」＝町の番組もある有線のテレビ。
+      en: It was so cold I couldn't face going out… I watched it at home on the local cable channel.
+    teach: { grammar: [g-kute-de] }
+    next: ekiden_ask
+
+  # She saw none of it: the repairer was there 10時–10時45分 and the runners passed 駅前 at about 10時半 (news-day14).
+  # Main: no, with the reason (the target: 修理で／忙しくて／お湯が出なくて + 見られませんでした; Vて reasons such as 修理が
+  # あって, and ので／から reasons, are just as correct and accepted too). A bare 見ていません／いいえ is a true answer and branches to ekiden_why,
+  # where 佐藤さん asks what happened. 見ました would contradict the morning and is in no list. ら抜き 見れません is listed.
+  ekiden_ask:
+    type: input
+    speaker: sato
+    text: '{player}さんは、見ました？'
+    source: authored
+    hints:
+      ja: 見ていません。朝は、お湯の機械の修理がありました。「修理で、見られませんでした」と、理由も言いましょう。
+      note: 理由は、名詞＋「で」（修理で）、い形容詞＋「くて」（忙しくて）でつなげます。「見られませんでした」＝見ることができませんでした。
+      en: Did you see it?
+    accept:
+      # reason (で／くて／Vて, or ので／から: also correct) × "couldn't watch/go" (with よ); both lists anchored, reused in ekiden_why
+      - prefix: &reasons [修理で, 給湯器の修理で, 朝は給湯器の修理で, 朝は修理で, 忙しくて, ちょっと忙しくて, 朝は忙しくて, 修理で忙しくて,
+          給湯器の修理で忙しくて, お湯が出なくて, 給湯器が壊れて, 給湯器が壊れてしまって, 給湯器が壊れちゃって, 給湯器が故障して, 給湯器の故障で, 給湯器の修理があって,
+          修理があって, 修理の人が来ていて, 修理の人が来て, 修理があったので, 給湯器の修理があったので, 修理だったので, 給湯器の修理だったので, 忙しかったので,
+          給湯器が壊れたので, お湯が出なかったので, 修理があったから, 給湯器の修理があったから, 忙しかったから, 給湯器が壊れたから]
+        core: &endings [見られませんでした, 見られませんでしたよ, 見れませんでした, 見れませんでしたよ, 見られなかったです, 見られなかったんです, 見られなかったんですよ,
+          見に行けませんでした, 見に行けませんでしたよ, 見に行けなかったです, 見に行けなかったんです, 行けませんでした, 行けなかったんです]
+      # the same with an opener (いいえ、／実は、／残念ですが、…) fused onto the likeliest reasons
+      - prefix: [いいえ、修理で, いいえ、給湯器の修理で, いいえ、朝は給湯器の修理で, いいえ、忙しくて, いいえ、ちょっと忙しくて, いいえ、朝は忙しくて,
+          いいえ、お湯が出なくて, いいえ、給湯器が壊れて, いいえ、給湯器が壊れちゃって, いいえ、給湯器の修理があって, いいえ、修理があって, いいえ、修理の人が来ていて,
+          いいえ、修理の人が来て, いいえ、修理があったので, いいえ、忙しかったので, いえ、修理で, いえ、給湯器の修理で, いえ、朝は給湯器の修理で,
+          いえ、忙しくて, いえ、ちょっと忙しくて, いえ、朝は忙しくて, いえ、お湯が出なくて, いえ、給湯器が壊れて, いえ、給湯器が壊れちゃって,
+          いえ、給湯器の修理があって, いえ、修理があって, いえ、修理の人が来ていて, いえ、修理の人が来て, いえ、修理があったので, いえ、忙しかったので,
+          実は、修理で, 実は、給湯器の修理で, 実は、朝は給湯器の修理で, 実は、忙しくて, 実は、ちょっと忙しくて, 実は、朝は忙しくて,
+          実は、お湯が出なくて, 実は、給湯器が壊れて, 実は、給湯器が壊れちゃって, 実は、給湯器の修理があって, 実は、修理があって, 実は、修理の人が来ていて,
+          実は、修理の人が来て, 実は、修理があったので, 実は、忙しかったので, 残念ですが、修理で, 残念ですが、給湯器の修理で, 残念ですが、朝は給湯器の修理で,
+          残念ですが、忙しくて, 残念ですが、ちょっと忙しくて, 残念ですが、朝は忙しくて, 残念ですが、お湯が出なくて, 残念ですが、給湯器が壊れて, 残念ですが、給湯器が壊れちゃって,
+          残念ですが、給湯器の修理があって, 残念ですが、修理があって, 残念ですが、修理の人が来ていて, 残念ですが、修理の人が来て, 残念ですが、修理があったので, 残念ですが、忙しかったので,
+          残念ながら、修理で, 残念ながら、給湯器の修理で, 残念ながら、朝は給湯器の修理で, 残念ながら、忙しくて, 残念ながら、ちょっと忙しくて, 残念ながら、朝は忙しくて,
+          残念ながら、お湯が出なくて, 残念ながら、給湯器が壊れて, 残念ながら、給湯器が壊れちゃって, 残念ながら、給湯器の修理があって, 残念ながら、修理があって, 残念ながら、修理の人が来ていて,
+          残念ながら、修理の人が来て, 残念ながら、修理があったので, 残念ながら、忙しかったので, いいえ、実は、修理で, いいえ、実は、給湯器の修理で, いいえ、実は、朝は給湯器の修理で,
+          いいえ、実は、忙しくて, いいえ、実は、ちょっと忙しくて, いいえ、実は、朝は忙しくて, いいえ、実は、お湯が出なくて, いいえ、実は、給湯器が壊れて, いいえ、実は、給湯器が壊れちゃって,
+          いいえ、実は、給湯器の修理があって, いいえ、実は、修理があって, いいえ、実は、修理の人が来ていて, いいえ、実は、修理の人が来て, いいえ、実は、修理があったので, いいえ、実は、忙しかったので,
+          いいえ、残念ですが、修理で, いいえ、残念ですが、給湯器の修理で, いいえ、残念ですが、朝は給湯器の修理で, いいえ、残念ですが、忙しくて, いいえ、残念ですが、ちょっと忙しくて, いいえ、残念ですが、朝は忙しくて,
+          いいえ、残念ですが、お湯が出なくて, いいえ、残念ですが、給湯器が壊れて, いいえ、残念ですが、給湯器が壊れちゃって, いいえ、残念ですが、給湯器の修理があって, いいえ、残念ですが、修理があって, いいえ、残念ですが、修理の人が来ていて,
+          いいえ、残念ですが、修理の人が来て, いいえ、残念ですが、修理があったので, いいえ、残念ですが、忙しかったので, いいえ、残念ながら、修理で, いいえ、残念ながら、給湯器の修理で, いいえ、残念ながら、朝は給湯器の修理で,
+          いいえ、残念ながら、忙しくて, いいえ、残念ながら、ちょっと忙しくて, いいえ、残念ながら、朝は忙しくて, いいえ、残念ながら、お湯が出なくて, いいえ、残念ながら、給湯器が壊れて, いいえ、残念ながら、給湯器が壊れちゃって,
+          いいえ、残念ながら、給湯器の修理があって, いいえ、残念ながら、修理があって, いいえ、残念ながら、修理の人が来ていて, いいえ、残念ながら、修理の人が来て, いいえ、残念ながら、修理があったので, いいえ、残念ながら、忙しかったので]
+        core: *endings
+      # a reason left trailing (very natural spoken answer)
+      - prefix: ['', いいえ、, いえ、, 実は、, 残念ですが、]
+        core: [ちょっと忙しくて, 忙しくて, 朝は忙しくて, 修理で, 給湯器の修理で, 朝は給湯器の修理で, 給湯器が壊れて, 給湯器が壊れちゃって,
+          お湯が出なくて, 修理があって, 給湯器の修理があって, 修理の人が来ていて]
+      # the reason without 見られない (what kept her busy)
+      - prefix: ['', いいえ、, いえ、, 実は、, 見ていません。, いいえ、見ていません。, 見てないです。]
+        core: [朝は給湯器の修理でした, 給湯器の修理をしてもらっていました, 朝は給湯器の修理で忙しかったです, 修理で忙しかったです,
+          朝は忙しくて、それどころじゃなかったです, お湯が出なくて大変でした, 朝、お湯が出なくて大変だったんです, お湯が出なくて、それどころじゃなかったです,
+          お湯が出なくて、それどころじゃなかったんです, 給湯器が壊れて大変でした, 給湯器が壊れて、それどころじゃなかったです]
+      # "couldn't watch it." first, the reason after
+      - prefix: [見られませんでした。, いいえ、見られませんでした。, 見ていません。, いいえ、見ていません。, 見れませんでした。, 見られなかったです。, 見なかったです。, 行けませんでした。]
+        core: [修理で, 給湯器の修理で, 朝は給湯器の修理で, 給湯器の修理があって, 修理があって, 給湯器が壊れて, お湯が出なくて, 忙しくて, 朝は忙しくて, 給湯器が壊れてしまって,
+          給湯器の修理だったんです, 朝、給湯器の修理があったんです, 給湯器が壊れたんです, 修理があったので, 給湯器が壊れたので]
+    next: ekiden_reply
+    branches:
+      - accept:
+          - いいえ
+          - いえ
+          - prefix: ['', いいえ、, いえ、, 残念ながら、, 残念ですが、]
+            core: [見ていません, 見てません, 見ませんでした, 見なかったです, 見てないです, 見ていないです, 見ていないんです, 見られませんでした, 見れませんでした, 見られなかったです,
+              見られなかったんです, 見に行けませんでした, 見に行けなかったです, 行けませんでした, 行けなかったです]
+        next: ekiden_why
+
+  # The reason alone (the target again), with or without 見られませんでした. A bare はい／いいえ gives no reason.
+  ekiden_why:
+    type: input
+    speaker: sato
+    text: あら、残念。朝、何かあったんですか？
+    source: authored
+    hints:
+      ja: 朝、どうして見られなかったのか、聞いています。「給湯器の修理で、忙しくて……」と答えましょう。
+      note: 理由は、名詞＋「で」（修理で）、い形容詞＋「くて」（忙しくて）で言えます。「給湯器が壊れて」のように、動詞の「て」でもいいです。
+      en: Oh, what a shame. Did something come up this morning?
+    accept:
+      - prefix: ['', はい、, ええ、, 実は、, はい、実は、, ええ、実は、, ちょっと、]
+        core: [給湯器の修理でした, 給湯器の修理です, 給湯器の修理だったんです, 給湯器の修理がありました, 給湯器の修理があったんです, 修理がありました, 修理の人が来ていました, 修理の人が来ていたんです,
+          給湯器が壊れました, 給湯器が壊れたんです, 給湯器が壊れてしまったんです, 給湯器が壊れてしまって, 給湯器が故障しました, 給湯器が故障したんです, 給湯器が壊れて、修理してもらっていました,
+          給湯器の修理で忙しかったです, 給湯器の修理で忙しかったんです, 修理で忙しかったです, 修理で忙しかったんです, 給湯器の修理で忙しくて, 修理で忙しくて, 給湯器の修理があって,
+          お湯が出なくて, お湯が出ませんでした, お湯が出なかったんです, お湯が出なくて大変でした, お湯が出なくて大変だったんです, 給湯器が壊れて大変でした, 給湯器が壊れて大変だったんです, 忙しかったです, 朝は忙しかったです, 朝は忙しかったんです,
+          給湯器の修理で, 修理で, 朝は給湯器の修理で, 忙しくて, 給湯器が壊れて, 給湯器が壊れちゃって, お湯が出なくなって, 修理の人が来て, 給湯器を修理してもらっていて,
+          給湯器を修理してもらっていました, 修理の人が来たんです, お湯が出なくなったんです]
+      - prefix: ['', はい、, ええ、, 実は、]
+        core: [ちょっと忙しくて]
+      - prefix: *reasons
+        core: *endings
+    next: ekiden_reply
+
+  ekiden_reply:
+    type: line
+    speaker: sato
+    text: あら、そうだったの。日曜日なのに、朝から大変でしたね。
+    source: authored
+    hints:
+      ja: そうでしたか。日曜日なのに、朝からたいへんでしたね。
+      note: 「そうだったの」＝そうだったのですね（わかった、という気持ち）。「〜なのに」＝ふつうはそうではないのに（日曜日は休みの日なのに）。
+      en: Oh, I see. And on a Sunday, too — what a busy morning you had.
+    next: outing_gate
+
+  # day14_aquarium: set by day13-recovered (f-m only) when she agreed to the aquarium today at 12時.
+  outing_gate:
+    type: branch
+    if: { flag: day14_aquarium }
+    then: aq_where
+    else: coat_ask
+
+  # ---------------------------------------------------------------- clothes path (day14-clothes: warm, light, M, black)
+  # Main: two qualities joined with くて (the target), or the 〜し、〜し form she used in the shop (g-shi, day14-clothes:
+  # correct, so accepted). A single adjective (暖かいです) branches to coat_model, where 佐藤さん says it with くて.
+  # kana いい never matches 良い (known engine gap), so both spellings are listed.
+  coat_ask:
+    type: input
+    speaker: sato
+    text: あら、そのコート、新しいんですか？ 着てみて、どうですか？
+    source: authored
+    hints:
+      ja: 新しいコートは、どうですか。「軽い」「暖かい」を「くて」でつないで答えましょう。
+      note: い形容詞を二つならべる時は、前の形容詞を「くて」にします（軽い＋暖かい→軽くて暖かいです）。
+      en: Oh, is that coat new? How is it, now you're wearing it?
+    accept:
+      - prefix: ['', はい、, ええ、, とても, すごく, はい、とても, ええ、とても, はい、すごく, ええ、すごく, 今日買ったんです。, はい、今日買ったんです。, ええ、今日買ったんです。,
+          今日買いました。, はい、今日買いました。, 新しいです。, はい、新しいです。, さっき買ったんです。, はい、さっき買ったんです。]
+        core: [軽くて暖かいです, 暖かくて軽いです, 軽くて暖かいですね, 暖かくて軽いですね, 軽くて暖かくていいですよ, 暖かくて、とても気に入っています, 軽くて、気に入っています, 暖かくて、気に入っています, 軽くて、とても暖かいです, 暖かくて、とても軽いです, 軽くて、すごく暖かいです, 軽くて暖かくて、いいです, 軽くて暖かくて、良いです,
+          暖かくて、いいです, 暖かくて、良いです, 軽くて、いいです, 軽くて、良いです, 暖かくて、気持ちいいです, 暖かくて、気持ちがいいです, 暖かくて、ちょうどいいです, 暖かくて、ちょうど良いです,
+          軽くて着やすいです, 暖かくて着やすいです, 軽くて、動きやすいです, 暖かくて、助かります, 暖かくて、うれしいです, 軽くて暖かいですよ, 暖かくて軽いですよ,
+          軽いし、暖かいです, 軽いし、暖かいし、いいです, 軽いし、暖かいし、良いです, 暖かいし、軽いです, 暖かいし、軽いし、いいです,
+          軽くてあったかいです, あったかくて軽いです, 軽くて、とてもあったかいです, 軽くて、すごくあったかいです, あったかくて、いいです, あったかくて、良いです, あったかくて、気持ちいいです, 軽いし、あったかいです]
+    next: coat_reply
+    branches:
+      - accept:
+          - prefix: ['', はい、, ええ、, 今日買ったんです。, はい、今日買ったんです。, ええ、今日買ったんです。]
+            core: [暖かいです, とても暖かいです, すごく暖かいです, 暖かいですよ, あったかいです, とてもあったかいです, すごくあったかいです, 軽いです, とても軽いです, すごく軽いです, いいです, 良いです, とてもいいです, とても良いです, 気に入っています, 気に入ってます]
+        next: coat_model
+
+  coat_model:
+    type: line
+    speaker: sato
+    text: そう、よかった。軽くて暖かそうで、いいわね。
+    source: authored
+    hints:
+      ja: よかったですね。軽そうだし、暖かそうだし、いいですね。
+      note: 「軽くて」＝い形容詞の「くて」でならべる。「暖かそうで」＝「暖かそう」（見て、そう感じる）は、な形容詞と同じように「で」でつなぎます。
+      en: Oh, good. It looks light and warm — lovely.
+    teach: { grammar: [g-kute-de] }
+    next: finish
+
+  coat_reply:
+    type: line
+    speaker: sato
+    text: よかったわね。これなら、寒い朝も大丈夫ね。
+    source: authored
+    hints:
+      ja: よかったですね。このコートなら、寒い朝も問題ありませんね。
+      note: 「これなら」＝これがあれば（ほかの物ではなく、これだったら）。
+      en: I'm glad. With that, you'll be fine even on cold mornings.
+    next: finish
+
+  # ---------------------------------------------------------------- aquarium path (f-m, day14_aquarium)
+  # 佐藤さん was back from 駅前 by 11時半, when the player left for the station (day14-water-heater).
+  aq_where:
+    type: choice
+    speaker: sato
+    text: そういえば、お昼前に出かけていくのを見かけましたよ。どちらまで行ってらしたの？
+    source: authored
+    hints:
+      ja: 佐藤さんは、お昼の前にあなたが出かけるのを見ました。どこへ行ったのか聞いています。
+      note: 「見かける」＝たまたま見る。「どちらまで」＝「どこまで」のていねいな言い方。「行ってらした」＝「行っていらっしゃった」（「行っていた」の尊敬語）。
+      en: By the way, I saw you heading out before noon. Where did you go?
+    teach: { words: [見かける] }
+    options:
+      - text: 水族館に行ってきました。
+        en: I went to the aquarium.
+        next: aq_how
+      - text: 友達と、ちょっと水族館まで。
+        en: Just to the aquarium, with a friend.
+        next: aq_how
+
+  # Main: a quality joined with で／くて to how it was (the target). A plain 楽しかったです (or a separate きれいでした)
+  # is correct too and branches to aq_model, where 佐藤さん says 楽しくて、よかったわね. She got tired and ハルト sent her
+  # home early (day14-clothes), so 〜けど、ちょっと疲れました fits and is in the branch.
+  aq_how:
+    type: input
+    speaker: sato
+    text: あら、いいわね。どうでした？
+    source: authored
+    hints:
+      ja: 水族館は、どうでしたか。「クラゲがきれいで、楽しかったです」のように、「で」「くて」でつないで答えましょう。
+      note: な形容詞は「で」（きれい→きれいで）、い形容詞は「くて」（楽しい→楽しくて）で、次の言葉につなげます。
+      en: Oh, how lovely. How was it?
+    accept:
+      - prefix: ['', ええ、, とても, すごく, ええ、とても, ええ、すごく]
+        core: [水槽がきれいで楽しかったです, 楽しくて、よかったです, 楽しくて、良かったです, 楽しくて、あっという間でした, 楽しくて、また行きたいです,
+          広くて、きれいでした, 広くて、楽しかったです, 人が多くて、ちょっと疲れました, 人が多くて、少し疲れました, 楽しくて、ちょっと疲れました, 楽しくて、少し疲れました, 楽しかったけど、病み上がりで、ちょっと疲れました]
+      # the hint's model with an adverb, and canon sights (sharks, the big tank; no ペンギン: saved for next time)
+      - prefix: [クラゲがきれいで、, クラゲがとてもきれいで、, 魚がきれいで、, きれいで、, 水槽が大きくて、, サメが大きくて、, 人が多かったけど、,
+          ええ、クラゲがきれいで、, ええ、クラゲがとてもきれいで、, ええ、魚がきれいで、, ええ、きれいで、, ええ、水槽が大きくて、, ええ、サメが大きくて、, ええ、人が多かったけど、]
+        core: [楽しかったです, とても楽しかったです, すごく楽しかったです, よかったです, 良かったです]
+    next: aq_reply
+    branches:
+      - accept:
+          - prefix: ['', ええ、, とても, すごく, ええ、とても, ええ、すごく]
+            core: [楽しかったです, よかったです, 良かったです, きれいでした, クラゲがきれいでした, クラゲがとてもきれいでした, 楽しかったけど、ちょっと疲れました, 楽しかったけど、少し疲れました, 楽しかったです。クラゲがきれいでした, クラゲがきれいでした。楽しかったです]
+        next: aq_model
+
+  aq_model:
+    type: line
+    speaker: sato
+    text: そう、楽しくて、よかったわね。
+    source: authored
+    hints:
+      ja: 楽しかったなら、よかったですね。
+      note: 「楽しくて、よかった」＝楽しかったので、よかった（い形容詞の「くて」＋気持ち）。
+      en: Oh, I'm glad you had a nice time.
+    teach: { grammar: [g-kute-de] }
+    next: finish
+
+  aq_reply:
+    type: line
+    speaker: sato
+    text: そう、日曜日だから、混んでいたでしょう。今日は早く休んでくださいね。
+    source: authored
+    hints:
+      ja: 日曜日なので、人が多かったでしょうね。今日は早く寝てください。
+      note: 「〜でしょう」＝たぶん〜だと思う（相手にたしかめる気持ち）。「休んでくださいね」＝やさしくすすめる言い方。
+      en: Well, it's Sunday, so it must have been crowded. Do get some rest early tonight.
+    next: finish
+
+  # ---------------------------------------------------------------- shared end
+  finish:
+    type: line
+    text: 一時間ぐらいで、入り口の氷はほとんどなくなった。もうすぐ日が沈む。最後に、山口さんが融雪剤をまいた。これで、明日の朝は滑らないだろう。
+    source: authored
+    hints:
+      ja: 一時間ぐらいで、氷はほとんどなくなりました。もうすぐ暗くなります。山口さんが、氷を溶かす薬を地面に広げました。明日の朝は、もう滑らないと思います。
+      note: 「まく」＝粉や水などを、広い所に少しずつ散らす。「〜だろう」＝〜と思う（自分で考えていること）。
+      en: In about an hour, the ice at the entrance was nearly all gone. The sun was about to set. Last of all, Yamaguchi-san spread the de-icing salt. Nobody should slip tomorrow morning now.
+    teach: { words: [まく] }
+    next: bye
+
+  # The goodbye after working together: お疲れ様でした, thanks back, or 頑張ります for tomorrow, alone or combined.
+  # A bare はい skips the reply and is rejected.
+  bye:
+    type: input
+    speaker: sato
+    text: 今日は手伝ってくれて、本当に助かりました。明日から、お仕事頑張ってね。
+    source: authored
+    hints:
+      ja: 手伝ってくれて、ありがとう。明日から仕事、がんばってください。「お疲れ様でした」や「頑張ります」と答えましょう。
+      note: 「手伝ってくれて」＝あなたが、佐藤さんのために手伝った（「〜てくれる」）。いっしょに仕事をしたあとは「お疲れ様でした」とよく言います。
+      en: Thank you so much for helping today — it was a real help. Good luck at work from tomorrow.
+    teach: { grammar: [g-te-ageru] }
+    effects: { relationships: { sato: 1 } }
+    accept:
+      - prefix: ['', はい、, ありがとうございます。, はい、ありがとうございます。, こちらこそ、ありがとうございました。, とんでもないです。]
+        core: [頑張ります, 頑張ります。お疲れ様でした, お疲れ様でした, お疲れ様です, 佐藤さんも、お疲れ様でした, 佐藤さんも山口さんも、お疲れ様でした, 山口さんも、お疲れ様でした, お疲れ様でした。失礼します, 失礼します, ありがとうございます, ありがとうございました,
+          こちらこそ、ありがとうございました, こちらこそ、お疲れ様でした, 明日から頑張ります, また明日から頑張ります]
+      - prefix: [いいえ、, いえ、, いえいえ。]
+        core: [頑張ります, 明日から頑張ります, お疲れ様でした, 佐藤さんも、お疲れ様でした, 佐藤さんも山口さんも、お疲れ様でした, 山口さんも、お疲れ様でした,
+          こちらこそ、ありがとうございました, こちらこそ、お疲れ様でした]
+      - prefix: [いいえ、こちらこそ。, お疲れ様でした。, とんでもないです。お疲れ様でした。]
+        core: [頑張ります, 明日から頑張ります, ありがとうございました, ありがとうございます, 失礼します]
+    next: home_end
+
+  home_end:
+    type: line
+    text: 部屋に戻ると、手は冷たくて真っ赤だった。でも、体はぽかぽかして、気持ちがいい。明日から、また会社だ。
+    source: authored
+    hints:
+      ja: 部屋に帰ると、手がとても冷たくて、赤くなっていました。でも、体はあたたかくて、いい気分です。明日から、また仕事です。
+      note: 「冷たくて真っ赤」＝冷たくて、とても赤い（い形容詞の「くて」でならべる）。「ぽかぽか」＝体があたたかい様子。
+      en: When I got back to my room, my hands were cold and bright red. But my body felt warm and toasty, and it felt good. Back to work tomorrow.
+    teach: { grammar: [g-kute-de] }
+    next: done
+
+  done:
+    type: end

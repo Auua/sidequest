@@ -1,0 +1,307 @@
+# Day 118, 夕方, 駅前のカフェ (station away slot `away: cafe`; Saturday 27 March 2027, rain all day, wind from the
+#   evening). f-m only (story ruling 8; C): with ハルト — the plan for their 花見 (Sat 3 Apr, Sun 4 Apr if it rains), the
+#   お弁当 menu, and his birthday comes up indirectly: it is the day after the wedding (Sun 11 Apr). No new target
+#   (Vば～ほど review).
+# Canon before today: day 13 / 48 / 104 (the cafe is self-service; her usual hot カフェラテ, his ブレンド); day105-white-day
+#   (their 花見: by day in 中央公園 when the blossom is full, ハルト makes the お弁当); day110-haruto-plan (Sat 3 or Sun 4
+#   April, decided by the bloom and the weather; 27–28 Mar too early); day111-dinner (咲き具合を見て決めよう); day101 (the
+#   wedding: Sat 10 Apr near the 実家); ruling 2 (the team 花見 Fri 2 Apr); news day 118 (rain, petals, 満開 next week).
+# Flow: open (rain; 傘) → umbrella (choice; etiquette: carrying the dripping umbrella in → umbrella_slip (店員) →
+#   umbrella_again) → seat (ハルト has the drinks) → h_hi → h_rain (満開は来週) → h_plan (三日の土曜、雨なら日曜) → plan
+#   (choice, both fine) → h_early (早く行けば行くほど: review) → h_bento (考えれば考えるほど迷う: review) → bento (choice:
+#   flag bento_request) → h_bento_ok → h_wedding (いつ帰ってくる？) → back (narration: Sunday 昼) → h_birthday (the day
+#   after the wedding is his birthday) → birthday (choice, both fine; partner +1) → h_shy → close → done.
+# Grammar: review g-ba-hodo (h_early: 早く行けば行くほど; h_bento: 考えれば考えるほど).
+# Speech: ハルト casual male (俺, 〜な, 〜だろ, 〜よな); the player casual to him; the 店員 polite.
+# Etiquette point: on rainy days shops put out an umbrella stand or plastic umbrella bags at the door; carrying a
+#   dripping umbrella inside wets the floor (hedged).
+# New canon (docs/canon.md "Day 118 cafe (f-m)"): their 花見 is **Sat 3 Apr, 十時 at いつもの改札**, then 中央公園; if it rains,
+#   Sun 4 Apr (she checks the forecast with him on Friday night, or not: not tracked). The お弁当 (ハルト): her request is
+#   `bento_request` (tamagoyaki | karaage | onigiri). **She now knows ハルトの誕生日 is Sun 11 Apr, the day after the
+#   wedding**; she comes back from the 実家 by 昼 that Sunday and keeps the evening free, or promises to come back early
+#   and think of something (not tracked). The rain eased to a drizzle; the wind stronger; they walked to the station.
+# Relationships: partner +1 (birthday). Reads: none. Flags set: bento_request.
+id: day118-cafe
+title: 夕方・雨の日のカフェ
+review: ai-checked
+profiles: [f-m]
+start: open
+readings:
+  傘立て: かさたて
+  傘袋: かさぶくろ
+  中央公園: ちゅうおうこうえん
+  三日: みっか
+  四日: よっか
+  十日: とおか
+  十一日: じゅういちにち
+  十時: じゅうじ
+  五時: ごじ
+  改札: かいさつ
+  卵焼き: たまごやき
+  唐揚げ: からあげ
+  小降り: こぶり
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  傘袋: { gloss: "plastic umbrella bag (at a shop entrance)" }
+  決まり: { id: 1609660, sense: 2 }   # よし、決まり: "settlement; agreement"
+  迷う: { id: 1532710, sense: 2 }     # 迷っちゃって: "to waver; to be of two minds"
+  さす: { id: 1291330, sense: 6 }
+  無理: { id: 1530970, sense: 5 }     # 無理しなくていい: "to work too hard; to try too hard"     # 傘をさす: "to hold up (an umbrella)"
+nodes:
+  open:
+    type: line
+    text: 夕方五時。雨はまだ降っている。駅前のカフェの入り口で、傘を閉じた。傘から、しずくがぽたぽた落ちる。
+    source: authored
+    hints:
+      ja: 雨の中、カフェに着きました。入り口で傘を閉じると、水が落ちます。
+      note: 「しずく」＝水の小さな玉。「ぽたぽた」＝水が続けて落ちる音や様子。
+      en: Five in the evening. It's still raining. At the door of the café by the station I closed my umbrella. Drops drip from it.
+    teach: { words: [しずく, ぽたぽた] }
+    next: umbrella
+
+  # The slip: carrying the dripping umbrella inside. umbrella_again offers the other two.
+  umbrella:
+    type: choice
+    text: 入り口の横に、傘立てと、細長いビニールの傘袋が置いてある。
+    source: authored
+    hints:
+      ja: 入り口に、傘を立てておくものと、傘を入れる袋があります。傘をどうするか選びましょう。
+      note: 「傘立て」＝傘を立てて置くもの。「傘袋」＝ぬれた傘を入れる、細長い袋。
+      en: Beside the door there's an umbrella stand and some long, thin plastic umbrella bags.
+    teach: { words: [傘立て, 傘袋] }
+    options:
+      - text: 傘を傘立てに入れてから、中に入る。
+        en: Put the umbrella in the stand, then go in.
+        next: seat
+      - text: 傘を傘袋に入れて、持って入る。
+        en: Put the umbrella in a bag and take it in.
+        next: seat
+      - text: すぐ乾くから、そのまま持って入る。
+        en: It'll dry soon, so take it in as it is.
+        next: umbrella_slip
+        etiquette:
+          ja: 雨の日、お店の入り口には、よく傘立てや傘袋があります。ぬれた傘をそのまま持って入ると、床がぬれて、ほかのお客さんがすべったり、服がぬれたりすることがあります。
+          en: On rainy days shops often put an umbrella stand or plastic umbrella bags at the door. Carrying a wet umbrella straight in wets the floor, and other customers may slip or get their clothes wet.
+
+  umbrella_slip:
+    type: line
+    speaker: 店員
+    text: いらっしゃいませ。あの、お客様、申し訳ありませんが、傘は入り口の傘立てか、傘袋をご利用いただけますか。床がぬれてしまいますので。
+    source: authored
+    hints:
+      ja: 店員さんが、傘は入り口で、傘立てか袋に入れてください、と言いました。床がぬれるからです。
+      note: 「ご利用いただけますか」＝使ってもらえますか（とてもていねい）。「床」＝部屋の下の、歩くところ。
+      en: Welcome. Um, excuse me, I'm sorry, but could you use the umbrella stand by the door or an umbrella bag? The floor gets wet.
+    teach: { words: [床] }
+    next: umbrella_again
+
+  umbrella_again:
+    type: choice
+    text: 本当だ。足元に、小さな水たまりができている。入り口に戻ろう。
+    source: authored
+    hints:
+      ja: 床に水が落ちていました。入り口で、傘をどうするか選びましょう。
+      note: 「水たまり」＝水が少したまっているところ。
+      en: She's right. There's a little puddle at my feet. I'll go back to the door.
+    options:
+      - { text: すみません。傘立てに入れてきます。, en: "Sorry. I'll put it in the stand.", next: seat }
+      - { text: すみません。傘袋に入れます。, en: "Sorry. I'll put it in a bag.", next: seat }
+
+  seat:
+    type: line
+    text: 窓際の席で、ハルトが手を振っている。テーブルには、もうカップが二つ並んでいた。
+    source: authored
+    hints:
+      ja: 窓の近くの席に、ハルトがいます。飲み物を二つ、先に買っておいてくれました。
+      note: 「窓際」＝窓のすぐ近く。「手を振る」＝手を左右に動かして、あいさつする。
+      en: At a window seat, Haruto is waving. There are already two cups on the table.
+    teach: { words: [窓際] }
+    next: h_hi
+
+  h_hi:
+    type: line
+    speaker: partner
+    text: よう。雨、すごいな。カフェラテ、先に買っといた。いつものでいいよな？
+    source: authored
+    hints:
+      ja: ハルトは、あなたのいつもの飲み物を、先に買っておいてくれました。
+      note: 「買っといた」＝「買っておいた」の話し言葉。「いつもの」＝いつも頼むもの。
+      en: Hey. Some rain, huh. I got your café latte already. Your usual's okay, right?
+    next: h_rain
+
+  h_rain:
+    type: line
+    speaker: partner
+    text: この雨で、桜、全部散っちゃうかと思ったけど、ニュースだと、まだつぼみが多くて、満開は来週だってさ。
+    source: authored
+    hints:
+      ja: 雨で桜が全部落ちると思ったけれど、まだ咲いていない花が多いので、全部咲くのは来週です。
+      note: 「〜ちゃう」＝「〜てしまう」の話し言葉。「〜だってさ」＝人から聞いたことを伝える、くだけた言い方。
+      en: I thought this rain might knock all the blossom off, but the news says there are still lots of buds, and full bloom is next week.
+    next: h_plan
+
+  h_plan:
+    type: line
+    speaker: partner
+    text: だからさ、俺たちの花見、三日の土曜日にしないか。もし雨だったら、四日の日曜日。
+    source: authored
+    hints:
+      ja: ハルトは、二人の花見を、四月三日の土曜日にしたいです。雨なら、次の日の日曜日にします。
+      note: 「〜にしないか」＝「〜にしよう」と誘う、男性のくだけた言い方。「もし〜たら」＝そうなった場合。
+      en: So, how about our cherry-blossom picnic on Saturday the 3rd? If it rains, Sunday the 4th.
+    next: plan
+
+  # Both fine (not tracked): Sat 3 Apr, Sun 4 if it rains, on both paths.
+  plan:
+    type: choice
+    text: 二日はチームの花見で、場所取りもある。でも、三日なら大丈夫だ。
+    source: authored
+    hints:
+      ja: 二日は会社の花見ですが、三日は空いています。ハルトに答えましょう。どちらを選んでもいいです。
+      note: 「場所取り」＝花見などで、先に場所をとっておくこと。
+      en: The 2nd is the team's picnic, and I'm keeping the spot. But the 3rd is fine.
+    options:
+      - text: うん、三日にしよう。雨なら日曜日ね。
+        en: Yeah, let's do the 3rd. Sunday if it rains.
+        next: h_early
+      - text: いいよ。二日続けて花見だね。金曜日の夜に、天気予報を一緒に見よう。
+        en: Sure. Cherry blossom two days running! Let's check the forecast together on Friday night.
+        next: h_early
+
+  h_early:
+    type: line
+    speaker: partner
+    text: よし、決まり。中央公園は、早く行けば行くほど、いい場所が空いてるからな。十時に、いつもの改札でどう？
+    source: authored
+    hints:
+      ja: 決まりました。公園は、早く行くほど、いい場所があります。十時に、いつもの駅の改札で会いましょう、と言っています。
+      note: 「〜ば〜ほど」＝一つが進むと、もう一つも進む（早く行けば行くほど＝早いほど）。「改札」＝駅で切符を見せて通るところ。
+      en: Great, that's settled. At the Central Park, the earlier you go, the more good spots are free. Ten o'clock at the usual ticket gates?
+    teach: { words: [決まり], grammar: [g-ba-hodo] }
+    next: h_bento
+
+  h_bento:
+    type: line
+    speaker: partner
+    text: で、弁当なんだけど、何が食べたい？ 考えれば考えるほど、迷っちゃってさ。
+    source: authored
+    hints:
+      ja: ハルトはお弁当を作ります。何を入れるか考えると、たくさん考えるほど、決められなくなります。あなたに、食べたいものを聞いています。
+      note: 「考えれば考えるほど」＝たくさん考えると、そのぶんもっと（迷う）。「迷う」＝どれにするか、決められない。
+      en: "And about the lunch: what do you want? The more I think about it, the more I can't decide."
+    teach: { words: [迷う], grammar: [g-ba-hodo] }
+    next: bento
+
+  # All fine; sets bento_request for the 花見 (day 125/126).
+  bento:
+    type: choice
+    text: ハルトの手作りのお弁当。何がいいかな。
+    source: authored
+    hints:
+      ja: お弁当に入れてほしいものを選びましょう。どれを選んでもいいです。
+      note: 「手作り」＝店で買わないで、自分で作ったもの。
+      en: A lunch Haruto makes himself. What would be nice?
+    teach: { words: [手作り] }
+    options:
+      - text: 卵焼きがいいな。甘いのがいい。
+        en: Rolled omelette, please. The sweet kind.
+        next: h_bento_ok
+        effects: { flags: { bento_request: tamagoyaki } }
+      - text: 唐揚げ！ 花見といえば、唐揚げでしょう。
+        en: Fried chicken! It's not a picnic without fried chicken.
+        next: h_bento_ok
+        effects: { flags: { bento_request: karaage } }
+      - text: おにぎりがいいな。中身は、ハルトに任せる。
+        en: Rice balls would be nice. I'll leave the fillings to you.
+        next: h_bento_ok
+        effects: { flags: { bento_request: onigiri } }
+
+  h_bento_ok:
+    type: line
+    speaker: partner
+    text: 了解。じゃあ、それを中心に考える。練習しとかないとな。
+    source: authored
+    hints:
+      ja: ハルトは、あなたが言ったものを中心に、お弁当を考えます。作る練習をするそうです。
+      note: 「了解」＝わかった。「中心」＝いちばん大事なところ。「しとかないと」＝「しておかないと（いけない）」の話し言葉。
+      en: Got it. I'll build it around that, then. I'd better practise.
+    teach: { words: [了解, 中心] }
+    next: h_wedding
+
+  h_wedding:
+    type: line
+    speaker: partner
+    text: そういえば、いとこの結婚式、十日だよな。いつこっちに帰ってくるんだ？
+    source: authored
+    hints:
+      ja: ハルトは、結婚式のあと、いつ帰ってくるか聞いています。
+      note: 「いとこ」＝おじさんやおばさんの子ども。「こっち」＝ここ（自分たちの町）。
+      en: By the way, your cousin's wedding is on the 10th, right? When are you coming back here?
+    next: back
+
+  back:
+    type: line
+    text: 結婚式の次の日、十一日の日曜日の昼には、こっちに戻ってくるつもりだと話した。
+    source: authored
+    hints:
+      ja: あなたは、十一日の日曜日のお昼に帰ってくる、と言いました。
+      note: 「つもり」＝そうしようと思っていること。「戻る」＝前にいたところに、また来る。
+      en: I told him I plan to be back here by midday on Sunday the 11th, the day after the wedding.
+    next: h_birthday
+
+  h_birthday:
+    type: line
+    speaker: partner
+    text: 十一日か……。いや、結婚式の次の日って、実は、俺の誕生日なんだよな。……あ、別に、気にしなくていいから。
+    source: authored
+    hints:
+      ja: ハルトは、結婚式の次の日、十一日が自分の誕生日だと言いました。でも、気にしなくていいと言っています。
+      note: 「実は」＝本当のことを言うと。「気にする」＝心配したり、考えたりする。
+      en: The 11th, huh... Well, actually, the day after the wedding is my birthday. ...Oh, don't worry about it, though.
+    teach: { words: [実は] }
+    next: birthday
+
+  # Both fine (not tracked); partner +1 either way.
+  birthday:
+    type: choice
+    text: ハルトの誕生日が、結婚式の次の日。知らなかった。
+    source: authored
+    hints:
+      ja: ハルトの誕生日を初めて知りました。答えましょう。どちらを選んでもいいです。
+      note: 「誕生日」＝生まれた日。
+      en: Haruto's birthday is the day after the wedding. I didn't know.
+    options:
+      - text: えっ、そうなの？ じゃあ、その日の夜は空けておくね。
+        en: What, really? Then I'll keep that evening free.
+        next: h_shy
+        effects: { relationships: { partner: 1 } }
+      - text: 気にするよ！ 早く帰ってくるね。何か考えておく。
+        en: Of course I'll think about it! I'll come back early. I'll plan something.
+        next: h_shy
+        effects: { relationships: { partner: 1 } }
+
+  h_shy:
+    type: line
+    speaker: partner
+    text: 無理しなくていいって。……でも、ありがと。
+    source: authored
+    hints:
+      ja: ハルトは、無理しなくていいと言いながら、うれしそうです。
+      note: 「無理する」＝できないことを、がんばってする。「〜って」＝さっきも言ったけど、という気持ち。
+      en: You don't have to go to any trouble. ...But thanks.
+    teach: { words: [無理] }
+    next: close
+
+  close:
+    type: line
+    text: 店を出る前、ハルトは照れくさそうに、窓の外ばかり見ていた。七時前に店を出ると、雨は小降りになっていたが、風が強くなっていた。二人で傘をさして、駅まで歩いた。
+    source: authored
+    hints:
+      ja: ハルトは恥ずかしそうでした。七時の少し前に店を出ると、雨は弱くなりましたが、風が強かったです。二人で駅まで歩きました。
+      note: 「小降り」＝雨が少しだけ降ること。「照れくさい」＝少し恥ずかしい。「傘をさす」＝傘を開いて持つ。
+      en: Before we left, Haruto, looking a bit embarrassed, kept gazing out of the window. When we stepped out just before seven, the rain had eased to a drizzle, but the wind had picked up. We walked to the station together under our umbrellas.
+    teach: { words: [小降り, 照れくさい, さす] }
+    next: done
+
+  done:
+    type: end

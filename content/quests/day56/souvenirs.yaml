@@ -1,0 +1,358 @@
+# Day 56, 夕方 at 雪野温泉の土産物屋 (Sunday 24 January 2027): a no-walk slot (`location: away, away: yukino-shops`). All
+#   profiles (story ruling 2): she shops alone; in f-m (`when: { player: female, partner: male }`) ハルト is with her.
+# Canon before today: day56-ski (back from the slope, bag collected from the ryokan); ruling 4 (day 53): 佐藤さん slipped on
+#   the ice in front of グリーンハイツ and sprained her wrist (not serious); the player helped her home and was asked to feed
+#   her goldfish (flag `sato_helped`, written by day53-sato-slip). Office team: 山本部長, 田中先輩, 鈴木さん, 中村さん.
+#   Week-8 news (controller note): the local 名物 is 温泉まんじゅう at the 温泉街's 土産物屋; the 雪まつり (Sat 6 – Sun 7 Feb)
+#   sculptures, incl. a 5 m castle, are being built this weekend.
+# New canon: 四時半, the 温泉街 shop; her train home (雪野駅 五時四十分, change at 北川駅) leaves in about an hour. For the
+#   office: 温泉まんじゅう, individually wrapped (一つずつ包んである), box size per choice (twelve or twenty; not tracked; the
+#   four-piece box is the slip). For 佐藤さん: そば茶 tea bags (easy to make with one hand; the yuzu jam's jar would be hard to
+#   open with her wrist). The bags split per gift or all in one (not tracked). On the way to the station the 雪まつり's snow
+#   castle was half built in the square. f-m: ハルト bought 温泉まんじゅう for his team too.
+# Flow: arrive → staff_hi → think (ために) → ask_q (typed target か何か: 会社で配るお菓子か何かありますか; a plain
+#   お菓子はありますか／お土産を探しています branches to ask_plain, where the staff says it with か何か) → staff_yuumei
+#   (雪野は温泉とおそばで有名) → manju (配りやすい) → taste → box (choice; etiquette: the four-piece box, exactly enough) →
+#   box_again → sato_branch (sato_helped: sato_yes; else sato_no) → sato_think (お茶か何か) → sato_pick (choice: the jam →
+#   jam_hard (開けにくい) → tea; the tea → tea_ok (入れやすい)) → bag_q (typed: 別々にお願いします; 一緒で大丈夫です
+#   branches to bag_one) → bag_split | bag_one → close (Nで有名な町) → done.
+# Grammar: new targets g-de-yuumei (vault "Nは～で有名 (tunnettu jostakin)": staff_yuumei, close) and g-ka-nanika (vault
+#   "～か何か (tai jotain)": ask_plain, sato_think, the typed ask_q). Review: g-yasui-nikui (manju 配りやすい, jam_hard
+#   開けにくい, tea_ok 入れやすい), g-tame-ni (think: みんなに配るために).
+# Etiquette point: office souvenirs are usually bought with a few to spare, so nobody nearby is left out (hedged).
+# Speech: the shop staff (literal 店員) 接客敬語; ハルト casual (f-m variants only).
+# Reads: sato_helped (true → sato_yes, the goldfish; false／unset → sato_no; both mention the wrist, which is canon on every
+#   path of day53-sato-slip). Flags set: none.
+# Typed answers in full forms; the engine strips fillers and a final ね／よ. A bare はい／大丈夫です is in neither list of bag_q
+#   (大丈夫です after お分けしますか could mean either).
+# validate warnings kept: ハルト (a name); the times 四時半／五時四十分 and the box sizes 十二個入り etc. (readings pinned);
+#   そば茶 (reading pinned; JMdict lacks the compound); "N", "1", "2" from the hints' grammar notes; 配れる／作れる
+#   (potentials; JMdict lists the base verbs).
+id: day56-souvenirs
+title: 夕方・雪野のお土産
+review: ai-checked
+start: arrive
+readings:
+  雪野: ゆきの
+  温泉街: おんせんがい
+  土産物屋: みやげものや
+  北川駅: きたがわえき
+  五時四十分: ごじよんじっぷん
+  四時半: よじはん
+  まんじゅう: まんじゅう
+  四個入り: よんこいり
+  十二個入り: じゅうにこいり
+  二十個入り: にじゅっこいり
+  そば茶: そばちゃ
+  何て: なんて
+  別々: べつべつ
+  二人: ふたり
+senses:
+  # The sense each teach word has in this scene; see AUTHORING "Readings and the dictionary".
+  まんじゅう: 1574480                 # "manjū", as in day35-back
+  包む: { id: 1584060, sense: 1 }    # 一つずつ包んである: つつむ "to wrap up"
+  控えめ: 1279070                    # 甘さ控えめ: "moderate"
+  苦手: { id: 1244470, sense: 2 }     # 甘いものが苦手: "not one's cup of tea"
+  ふた: 1204540                      # 瓶のふた: "lid"
+nodes:
+  arrive:
+    type: line
+    text: 夕方四時半。旅館で荷物を受け取って、温泉街の土産物屋に入った。帰りの電車は、五時四十分。北川駅で特急に乗り換える。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: 夕方四時半。旅館で荷物を受け取って、ハルトと温泉街の土産物屋に入った。帰りの電車は、五時四十分。北川駅で特急に乗り換える。
+    hints:
+      ja: スキーのあと、旅館で荷物をもらって、お土産の店に来ました。帰りの電車まで、あと一時間ぐらいです。
+      note: 「温泉街」＝温泉の旅館や店がたくさん並んでいるところ。「土産物屋」＝お土産を売る店。「乗り換える」＝電車をおりて、別の電車に乗る。
+      en: Half past four. I pick up my bag at the ryokan and go into a souvenir shop in the hot-spring street. My train home is at 5:40; I change to the express at Kitagawa.
+    teach: { words: [温泉街, 土産物屋] }
+    next: staff_hi
+
+  staff_hi:
+    type: line
+    speaker: 店員
+    text: いらっしゃいませ。どうぞ、ご試食もございますので、ゆっくりご覧ください。
+    source: authored
+    hints:
+      ja: 店の人が、食べてみることもできますから、ゆっくり見てください、と言っています。
+      note: 「試食」＝買う前に、少し食べてみること。「ご覧ください」＝見てください（尊敬語）。
+      en: Welcome. We have samples, so please take your time and have a look.
+    teach: { words: [試食] }
+    next: think
+
+  think:
+    type: line
+    text: 明日、会社に持っていくお土産。部長、田中先輩、鈴木さん、中村さん……。みんなに配るために、一つずつ包んであるお菓子がいい。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: ハルトも、会社のお土産を探している。わたしも、明日、会社に持っていくお土産。部長、田中先輩、鈴木さん、中村さん……。みんなに配るために、一つずつ包んであるお菓子がいい。
+    hints:
+      ja: 会社の人みんなに一つずつあげたいので、一つずつ紙などに入っているお菓子を探します。
+      note: 「配る」＝一人一人にわたす。「〜ために」＝目的（配るために）。「包んである」＝だれかが包んで、今その状態だ（〜てある）。
+      en: Souvenirs to take to the office tomorrow. The section chief, Tanaka, Suzuki, Nakamura... To hand round to everyone, something individually wrapped would be best.
+    teach: { words: [配る, 包む], grammar: [g-tame-ni] }
+    next: ask_q
+
+  # The か何か target, polite to the staff: (会社で配る／会社の人に配る) お菓子か何か + ありますか／ありませんか／を探して
+  # いるんですが. A plain request without か何か (お菓子はありますか, お土産を探しています, おすすめはありますか) is correct
+  # Japanese and branches to ask_plain, where the staff says it with か何か. A bare すみません is in no list.
+  ask_q:
+    type: input
+    text: 店員さんに聞いてみよう。会社で配るのにいい、お菓子みたいなもの……。
+    source: authored
+    hints:
+      ja: 「お菓子か何か」を使って、店の人に聞きましょう。「会社で配るお菓子か何か、ありますか」
+      note: 「Nか何か」＝Nか、Nに似たもの。はっきり一つに決めないで聞く時に使います。
+      en: I'll ask the staff. Something like sweets, good for handing round at work... (Use か何か.)
+    accept:
+      - prefix: ['', 会社で配る, 会社に配る, 会社の人に配る, 職場で配る, 会社に持っていく, 会社用の, みんなに配る]
+        core: [お菓子か何かありますか, お菓子か何か、ありますか, お菓子か何かはありますか, お菓子か何かありませんか, お菓子か何かを探しています, お菓子か何か探しているんですが, お菓子か何かを探しているんですが, お菓子か何かがほしいんですが, お菓子か何か、おすすめはありますか, お菓子か何かいいものはありますか]
+    next: staff_yuumei
+    branches:
+      - accept:
+          - prefix: ['', 会社で配る, 会社に配る, 会社の人に配る, 職場で配る, 会社に持っていく, 会社用の, みんなに配る]
+            core: [お菓子はありますか, お菓子はありませんか, お菓子を探しています, お菓子を探しているんですが, お土産はありますか, お土産を探しています, お土産を探しているんですが, おすすめはありますか, おすすめは何ですか, お菓子がほしいんですが, お菓子のおすすめはありますか]
+        next: ask_plain
+
+  ask_plain:
+    type: line
+    speaker: 店員
+    text: 会社でお配りになる、お菓子か何かですね。かしこまりました。
+    source: authored
+    hints:
+      ja: 店の人は、会社で配るお菓子や、それに似たものですね、と確かめています。
+      note: 「お菓子か何か」＝お菓子か、お菓子に似たもの。「お配りになる」＝配る（尊敬語）。
+      en: Sweets or something to hand out at work, then. Certainly.
+    teach: { grammar: [g-ka-nanika] }
+    next: staff_yuumei
+
+  staff_yuumei:
+    type: line
+    speaker: 店員
+    text: 雪野は、温泉とおそばで有名なんですが、こちらの温泉まんじゅうも名物なんですよ。
+    source: authored
+    hints:
+      ja: 雪野は温泉とそばで多くの人に知られていて、温泉まんじゅうも、この町で有名な食べ物だそうです。
+      note: 「N1はN2で有名だ」＝N1はN2のおかげで、多くの人に知られている。「名物」＝その土地で有名な物。「まんじゅう」＝中にあんこが入ったお菓子。
+      en: Yukino is famous for its hot springs and soba, and these onsen manju are a local speciality too.
+    teach: { words: [有名, 名物, まんじゅう], grammar: [g-de-yuumei] }
+    next: manju
+
+  manju:
+    type: line
+    speaker: 店員
+    text: 一つずつ包んでありますので、会社で配りやすいですよ。十二個入りと二十個入り、それから小さい四個入りもございます。
+    source: authored
+    hints:
+      ja: 一つずつ包んであるので、会社の人に配るのが簡単です。箱には、十二個、二十個、四個の三つの大きさがあります。
+      note: 「配りやすい」＝配るのが簡単（〜やすい）。「〜個入り」＝箱の中に〜個入っている。
+      en: They're individually wrapped, so they're easy to hand round at work. We have boxes of twelve and twenty, and a small box of four.
+    teach: { grammar: [g-yasui-nikui] }
+    next: taste
+
+  taste:
+    type: line
+    text: 試食を一つもらった。皮はしっとりしていて、中のあんこは甘さ控えめ。これなら、甘いものが苦手な人でも食べられそうだ。
+    source: authored
+    hints:
+      ja: 一つ食べてみました。外はやわらかくて、中はあまり甘くありません。甘いものが好きではない人でも、大丈夫そうです。
+      note: 「しっとり」＝少しぬれたように、やわらかい様子。「甘さ控えめ」＝甘すぎない。「苦手」＝好きではない、上手ではない。
+      en: I try a sample. The skin is moist and soft, and the bean paste inside isn't too sweet. Even people who don't like sweet things could probably eat these.
+    teach: { words: [しっとり, 控えめ, 苦手] }
+    next: box
+
+  # Option 3 is the etiquette slip (its en is literal and does not say it is wrong).
+  box:
+    type: choice
+    text: どの箱にしよう？
+    source: authored
+    hints:
+      ja: 会社の人に配るお土産の箱を選びましょう。
+      note: 「〜人分」＝〜人のための量。「余る」＝使ったあとで、まだ残る。
+      en: Which box should I get?
+    options:
+      - text: 十二個入り。チームのみんなと、近くの席の人の分も。
+        en: The box of twelve. Enough for the team and the people at nearby desks.
+        next: sato_branch
+      - text: 二十個入り。課のみんなに配れる。
+        en: The box of twenty. Enough for everyone in the section.
+        next: sato_branch
+      - text: 四個入り。四人分で、ちょうどいい。
+        en: The box of four. Four people, just right.
+        next: box_again
+        etiquette:
+          ja: 会社へのお土産は、ちょうどの数より、少し多めに買う人が多いです。近くの席の人や、ほかのチームの人がいた時に、だれかの分が足りないと、気まずくなることがあります。余ったら、「よかったら、どうぞ」と置いておくこともできます。
+          en: Many people buy office souvenirs with a few to spare rather than the exact number. If someone from a nearby desk or another team is left out, it can feel awkward. Any extras can be left out with a "help yourself".
+
+  # After the slip: only the two remaining boxes.
+  box_again:
+    type: choice
+    text: ……でも、ほかの席の人もいるし、ちょうどだと足りないかもしれない。
+    source: authored
+    hints:
+      ja: 四個だけだと、ほかの人の分がありません。もう少し大きい箱にしましょう。
+      note: 「足りない」＝数や量が少なくて、十分ではない。「〜し」＝理由を一つ言う。
+      en: "...But there are people at other desks too, and exactly four might not be enough."
+    options:
+      - text: 十二個入り。チームのみんなと、近くの席の人の分も。
+        en: The box of twelve. Enough for the team and the people at nearby desks.
+        next: sato_branch
+      - text: 二十個入り。課のみんなに配れる。
+        en: The box of twenty. Enough for everyone in the section.
+        next: sato_branch
+
+  sato_branch:
+    type: branch
+    if: { flag: sato_helped }
+    then: sato_yes
+    else: sato_no
+
+  sato_yes:
+    type: line
+    text: それから、佐藤さんにも。手首をけがして、大変な一週間だったはずだ。金魚にえさをやりに行った時、何度も「ありがとうね」と言ってくれた。
+    source: authored
+    hints:
+      ja: 隣の佐藤さんにもお土産を買います。佐藤さんは手首をけがしました。金魚のえさをあげに行った時、とても喜んでくれました。
+      note: 「手首」＝手と腕の間。「けがをする」＝体を痛める。「Nにえさをやる」＝動物に食べ物をあげる。「〜はずだ」＝きっと〜だと思う。
+      en: And something for Sato-san too. With her injured wrist, it must have been a hard week. When I went over to feed her goldfish, she thanked me again and again.
+    teach: { words: [手首, 金魚] }
+    next: sato_think
+
+  sato_no:
+    type: line
+    text: それから、佐藤さんにも。氷の道で転んで、手首をけがしてしまった佐藤さん。大変な一週間だったはずだ。
+    source: authored
+    hints:
+      ja: 隣の佐藤さんにもお土産を買います。佐藤さんは、凍った道で転んで、手首をけがしました。
+      note: 「手首」＝手と腕の間。「けがをする」＝体を痛める。「〜はずだ」＝きっと〜だと思う。
+      en: And something for Sato-san too. She slipped on the icy path and hurt her wrist. It must have been a hard week.
+    teach: { words: [手首, 氷] }
+    next: sato_think
+
+  sato_think:
+    type: line
+    text: 片手でも使いやすいもの……。お菓子より、温かいお茶か何かがいいかな。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        speaker: partner
+        text: 隣の佐藤さんって、いつも話してる人だよね？ 手首、けがしてるなら、片手でも使いやすいものがいいんじゃない？ 温かいお茶か何かとか。
+        hints:
+          ja: ハルトは、手をけがしている佐藤さんには、片方の手でも使えるもの、たとえば温かいお茶などがいい、と言っています。
+          note: 「片手」＝片方の手。「お茶か何か」＝お茶か、お茶に似たもの。「〜とか」＝例を言う話し言葉。
+          en: Sato-san next door, the one you always talk about? If she's hurt her wrist, something easy to use one-handed would be good, wouldn't it? Like a hot tea or something.
+    hints:
+      ja: 片方の手でも使いやすいものを考えます。お菓子ではなく、温かいお茶などがいいと思いました。
+      note: 「片手」＝片方の手。「Nか何か」＝Nか、Nに似たもの。「〜かな」＝ひとりで考える時の言い方。
+      en: Something easy to use one-handed... Rather than sweets, maybe a hot tea or something.
+    teach: { words: [片手], grammar: [g-ka-nanika, g-yasui-nikui] }
+    next: sato_pick
+
+  sato_pick:
+    type: choice
+    text: 棚には、ゆずのジャムの瓶と、そば茶のティーバッグが並んでいる。
+    source: authored
+    hints:
+      ja: ゆずのジャムと、そばのお茶があります。佐藤さんにどちらがいいか、選びましょう。
+      note: 「瓶」＝ガラスの入れ物。「ティーバッグ」＝お湯に入れるだけでお茶ができる、小さい袋。
+      en: On the shelf there are jars of yuzu jam and packs of buckwheat tea bags.
+    teach: { words: [瓶] }
+    options:
+      - text: ゆずのジャムにしよう。
+        en: I'll get the yuzu jam.
+        next: jam_hard
+      - text: そば茶にしよう。
+        en: I'll get the buckwheat tea.
+        next: tea_ok
+
+  jam_hard:
+    type: line
+    speaker: 店員
+    text: ジャムも人気なんですが、瓶のふたが固いので、手首をけがされている方には、開けにくいかもしれませんね。こちらのそば茶なら、お湯を注ぐだけですよ。
+    source: authored
+    hints:
+      ja: 瓶のふたは固くて、手をけがしている人には開けるのが難しいかもしれない、と店の人が言っています。お茶なら簡単です。
+      note: 「ふた」＝入れ物の上をふさぐもの。「固い」＝力を入れないと動かない。「開けにくい」＝開けるのが難しい（〜にくい）。「注ぐ」＝水などを入れ物に入れる。
+      en: The jam is popular too, but the lids are tight, so it might be hard to open for someone with an injured wrist. With this buckwheat tea you just pour on hot water.
+    teach: { words: [ふた, 固い, 注ぐ], grammar: [g-yasui-nikui] }
+    next: bag_q
+
+  tea_ok:
+    type: line
+    speaker: 店員
+    text: そば茶は、お湯を注ぐだけなので、片手でも入れやすいですよ。体も温まります。
+    source: authored
+    hints:
+      ja: そばのお茶は、お湯を入れるだけなので、片方の手でも簡単に作れます。
+      note: 「注ぐ」＝水などを入れ物に入れる。「入れやすい」＝（お茶を）入れるのが簡単（〜やすい）。「温まる」＝温かくなる。
+      en: With buckwheat tea you just pour on hot water, so it's easy to make even with one hand. It warms you up, too.
+    teach: { words: [注ぐ], grammar: [g-yasui-nikui] }
+    next: bag_q
+
+  # The staff asks whether to split the bags (the まんじゅう for the office, the tea for 佐藤さん). Both answers are fine:
+  # split (別々に／分けて + お願いします／ください／もらえますか; はい、お願いします answers お分けしますか) → bag_split; one bag
+  # (一緒で／一つで + 大丈夫です／いいです, 分けなくて大丈夫です) → bag_one. A bare はい／大丈夫です is ambiguous and in neither list.
+  bag_q:
+    type: input
+    speaker: 店員
+    text: お会計、こちらになります。袋は、お分けしましょうか？
+    source: authored
+    hints:
+      ja: 会社のお土産と、佐藤さんのお茶を、別の袋に入れたいですね。「別々にお願いします」
+      note: 「お分けしましょうか」＝分けましょうか（謙譲語）。「別々」＝一つ一つ、分かれていること。
+      en: Here's your total. Shall I put them in separate bags?
+    accept:
+      - prefix: ['', はい、, お願いします。, はい、お願いします。]
+        core: [別々にお願いします, 別々でお願いします, 別々で, 別々に, 別々の袋にお願いします, 分けてください, 分けてお願いします, 分けてもらえますか, 分けていただけますか, 別々にしてください, 別々の袋に入れてください, 別々に入れてください, 分けてもらえると助かります]
+      - はい、お願いします
+      - お願いします
+      - はい、分けてください
+    next: bag_split
+    branches:
+      - accept:
+          - prefix: ['', いえ、, いいえ、, 大丈夫です。]
+            core: [一緒で大丈夫です, 一緒でいいです, 一つで大丈夫です, 一つでいいです, 分けなくて大丈夫です, 分けなくていいです, 一つの袋でいいです, 一つの袋で大丈夫です, 一緒にしてください, 一緒にお願いします, そのままで大丈夫です]
+        next: bag_one
+
+  bag_split:
+    type: line
+    speaker: 店員
+    text: かしこまりました。お配りになる分の小さい袋も、お入れしておきますね。ありがとうございました。
+    source: authored
+    hints:
+      ja: 店の人は、袋を分けて、配る時に使う小さい袋も入れてくれました。
+      note: 「お入れしておきます」＝入れておきます（謙譲語＋〜ておく）。「お配りになる」＝配る（尊敬語）。
+      en: Certainly. I'll put in some small bags for handing them out, too. Thank you very much.
+    teach: { words: [袋] }
+    next: close
+
+  bag_one:
+    type: line
+    speaker: 店員
+    text: かしこまりました。では、一つの袋にお入れしますね。ありがとうございました。
+    source: authored
+    hints:
+      ja: 店の人は、全部を一つの袋に入れてくれました。
+      note: 「お入れします」＝入れます（謙譲語）。
+      en: Certainly. I'll put it all in one bag, then. Thank you very much.
+    teach: { words: [袋] }
+    next: close
+
+  close:
+    type: line
+    text: 駅までの道の広場では、雪で大きなお城を作っている。二週間後の雪まつりの準備だそうだ。温泉とおそばで有名な町は、冬もにぎやかだ。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: ハルトも、会社に温泉まんじゅうを買った。駅までの道の広場では、雪で大きなお城を作っている。二週間後の雪まつりの準備だそうだ。温泉とおそばで有名な町を、二人でゆっくり歩いた。
+    hints:
+      ja: 駅に行く途中、広場で雪のお城を作っていました。二週間後に、雪のお祭りがあるそうです。
+      note: 「広場」＝町の中の広いところ。「雪まつり」＝雪で作ったものを見せるお祭り。「Nで有名な町」＝Nで多くの人に知られている町。
+      en: In the square on the way to the station, people are building a big castle out of snow, getting ready for the snow festival in two weeks. A town famous for its hot springs and soba, busy even in winter.
+    teach: { words: [広場, 城], grammar: [g-de-yuumei] }
+    next: done
+
+  done:
+    type: end

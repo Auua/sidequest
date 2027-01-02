@@ -1,0 +1,402 @@
+# Day 102, 夕方 at 駅前の歯医者 (Thursday 11 March 2027; station away slot `dentist`, all profiles; T). Story ruling 5:
+#   the follow-up the dentist asked for on Wed 10 Feb (day 73: 歯石 and cleaning; "come back in a month to check the
+#   filling and the gums"): 四時半. She left the office at 四時 again and does not go back. All fine; next 定期検診 in
+#   six months (September; the clinic sends a postcard). ところです review (今から呼ばれるところです; 今、終わったところ
+#   です), ば〜のに review (フロスも毎晩使えばいいのに、いつも忘れてしまう).
+# Canon before today: day59-dentist (the clinic: shoes off, slippers; the filling in 右下の一番奥の歯; 寝る前の歯磨き),
+#   day73-outfit (scaling on 10 Feb; どんなに疲れていても、寝る前の歯みがきは忘れないで), day99 (she is 鈴木さん's 指導係;
+#   鈴木さん writes tests), day102-tanaka-last-week (昼, the last handover; tomorrow is 田中先輩's last day).
+# Flow: arrive → snack → brush (choice; etiquette: straight to reception with crumbs in her teeth → brush_again with the
+#   two others) → brush_done → reception → suzuki_line → wait_q (typed: 今から診てもらうところです; a plain まだです／
+#   これからです branches to wait_plain) → suzuki_ok → called → filling (choice, both fine) → filling_ok → gums → floss
+#   (choice, both fine) → noni (ば〜のに) → advice → floss_q (typed: 寝る前にフロスを使うようにします) → next_check →
+#   reception_out → done_q (typed: 今、終わったところです; a plain 終わりました branches to done_plain) → suzuki_reply →
+#   close → done. wait_plain rejoins at suzuki_ok, done_plain at suzuki_reply.
+# Grammar: no new target (plan row T). Review: g-tokoro-desu (vault "Vところです"): wait_q accepts, suzuki_ok, done_q
+#   accepts, suzuki_reply; g-ba-noni (vault "～ば～のに"): noni.
+# Registers: 受付 接客敬語; 歯医者さん (`haisha`, no gender) polite and calm; 鈴木さん polite to his senior; the player
+#   polite to staff, です／ます to 鈴木さん.
+# Etiquette point: many people brush their teeth (or at least rinse) before a dental check-up, out of consideration for
+#   the dentist; many clinics have a sink by the toilet for it (hedged: not a rule).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 102 dentist"): she carries a toothbrush set in her bag (office habit); a cookie from
+#   中村さん at the 三時 break; at 四時二十分 鈴木さん LINEd a question about his tests; she answered she was about to go in,
+#   and he said tomorrow morning is fine; the filling is fine, gums firmer than in February, a little plaque between the
+#   teeth; she bought floss after day 59 but often forgets it; she promised to floss before bed; checked in six months
+#   (September, a postcard from the clinic); paid 千二百円; out a little after 五時, still light (日が長くなった); she goes
+#   home and looks at 鈴木さん's tests with him tomorrow morning.
+# validate warnings kept: 三月十一日／二月十日／四時半／一か月後／半年後／一日一回／千二百円 (dates, times and numbers merged
+#   by readings:), お待ち (お待ちください), 既 (既読: merged by readings:). Furigana is correct.
+id: day102-dentist
+title: 夕方・歯医者の検診
+review: ai-checked
+start: arrive
+readings:
+  三月十一日: さんがつじゅういちにち
+  二月十日: にがつとおか
+  四時半: よじはん
+  四時二十分: よじにじゅっぷん
+  四時: よじ
+  三時: さんじ
+  五時: ごじ
+  一か月後: いっかげつご
+  半年後: はんとしご
+  九月: くがつ
+  六割: ろくわり
+  千二百円: せんにひゃくえん
+  一日一回: いちにちいっかい
+  歯医者: はいしゃ
+  歯石: しせき
+  歯ぐき: はぐき
+  詰め物: つめもの
+  歯磨き: はみがき
+  歯ブラシ: はぶらし
+  診察券: しんさつけん
+  洗面台: せんめんだい
+  待合室: まちあいしつ
+  定期検診: ていきけんしん
+  引き締まって: { reading: ひきしまって, base: 引き締まる, pos: verb }
+  何: なん
+  間: あいだ   # 歯と歯の間: kuromoji reads ま
+  既読: きどく
+  全体的: ぜんたいてき
+senses:
+  詰め物: { id: 1659660, sense: 3 }   # "(dental) filling"
+  しみる: { id: 1391120, sense: 2 }   # 歯がしみる: "to sting"
+  汚れ: { id: 1612200, sense: 1 }   # よごれ: "dirt; stain" (here plaque)
+  以上: { id: 1155120, sense: 5 }   # 今日は以上です: "that's all"
+nodes:
+  arrive:
+    type: line
+    text: 三月十一日、木曜日の四時半前。四時に会社を出て、また駅前の歯医者に来た。二月十日に歯石を取ってもらった時、「一か月後に、詰め物と歯ぐきをもう一度見ましょう」と言われていた。今日は、このまま家に帰る。
+    source: authored
+    hints:
+      ja: 前に歯医者で、一か月したらまた来てくださいと言われました。今日はその日です。終わったら、会社には戻りません。
+      note: 「歯石」＝歯についた、かたいよごれ。「詰め物」＝虫歯のあとに入れたもの。「歯ぐき」＝歯の根もとの、ピンクのところ。「このまま」＝今の状態で、ほかの所に行かないで。
+      en: Thursday, 11 March, just before half past four. I left the office at four and came to the dentist by the station again. When they removed the tartar on 10 February, they told me, "Let's check the filling and your gums again in a month." Today I'm going straight home afterwards.
+    teach: { words: [歯石, 詰め物, 歯ぐき] }
+    next: snack
+
+  snack:
+    type: line
+    text: 入り口で靴を脱いで、スリッパに履き替えた。……そういえば、三時の休憩で、中村さんにもらったクッキーを食べた。そのあと、歯を磨いていない。
+    source: authored
+    hints:
+      ja: 三時にお菓子を食べました。そのあと、歯を磨いていません。
+      note: 「履き替える」＝今はいているものをぬいで、別のものをはく。「休憩」＝少し休むこと。「そういえば」＝急に思い出した時の言葉。
+      en: I took off my shoes at the entrance and changed into slippers. … Come to think of it, at the three o'clock break I ate a cookie Nakamura gave me. I haven't brushed my teeth since.
+    teach: { words: [休憩] }
+    next: brush
+
+  brush:
+    type: choice
+    text: かばんには、会社で使っている歯磨きセットが入っている。どうしよう？
+    source: authored
+    hints:
+      ja: 歯医者さんに見てもらう前に、歯を磨くといいです。
+      note: 「歯磨き」＝歯を磨くこと。「セット」＝いくつかの物がまとまったもの。
+      en: In my bag is the toothbrush set I use at the office. What shall I do?
+    options:
+      - text: （トイレの洗面台で、さっと歯を磨いてから受付に行く）
+        en: (Brush my teeth quickly at the sink by the toilet, then go to reception.)
+        next: brush_done
+      - text: （受付で、先に歯を磨いてもいいか聞く）
+        en: (Ask at reception whether I may brush my teeth first.)
+        next: brush_done
+      - text: （もう時間だから、そのまま受付に行く）
+        en: (It's nearly time, so go straight to reception.)
+        next: brush_again
+        etiquette:
+          ja: 歯医者に行く前に、歯を磨いたり、口をゆすいだりしていく人が多いです。口の中がきれいだと、先生も見やすく、相手への気づかいにもなります。トイレの近くに、歯磨き用の洗面台がある歯医者もよくあります（決まりではありません）。
+          en: Many people brush their teeth, or at least rinse, before seeing the dentist. A clean mouth is easier to examine and is considerate to the dentist. Many clinics have a sink near the toilet for this (it isn't a rule).
+
+  brush_again:
+    type: choice
+    text: でも、クッキーが歯に残っているかもしれない。口を開けて見てもらうのに、それは恥ずかしい。まだ受付まで少しある。
+    source: authored
+    hints:
+      ja: 口の中に、お菓子が残っているかもしれません。先に歯を磨きましょう。
+      note: 「残る」＝なくならないで、そこにある。「恥ずかしい」＝人に見られて、顔が赤くなるような気持ち。
+      en: But there might be cookie left in my teeth. That'd be embarrassing when they look in my mouth. I'm not at reception yet.
+    options:
+      - text: （トイレの洗面台で、さっと歯を磨いてから受付に行く）
+        en: (Brush my teeth quickly at the sink by the toilet, then go to reception.)
+        next: brush_done
+      - text: （受付で、先に歯を磨いてもいいか聞く）
+        en: (Ask at reception whether I may brush my teeth first.)
+        next: brush_done
+
+  brush_done:
+    type: line
+    text: トイレの横に、歯磨き用の洗面台があった。鏡の前に「ご自由にお使いください」と書いてある。急いで磨いて、口をゆすいだ。
+    source: authored
+    hints:
+      ja: 歯を磨くための場所がありました。歯を磨いて、水で口の中をきれいにしました。
+      note: 「洗面台」＝顔や手を洗う所。「ご自由にお使いください」＝だれでも使っていいです（ていねい）。「ゆすぐ」＝水を入れて動かして、きれいにする。
+      en: "Next to the toilet there was a sink for brushing teeth. A sign by the mirror says \"Please feel free to use.\" I brushed quickly and rinsed my mouth."
+    teach: { words: [洗面台, ゆすぐ] }
+    next: reception
+
+  reception:
+    type: line
+    speaker: 受付
+    text: こんにちは。四時半にご予約の方ですね。診察券をお預かりします。お呼びするまで、待合室でお待ちください。
+    source: authored
+    hints:
+      ja: 受付の人が、カードを受け取りました。名前を呼ばれるまで、待ちます。
+      note: 「診察券」＝病院や歯医者で出す、自分のカード。「待合室」＝順番を待つ部屋。
+      en: Hello. Your appointment is at half past four, isn't it? I'll take your patient card. Please wait in the waiting room until we call you.
+    teach: { words: [診察券, 待合室] }
+    next: suzuki_line
+
+  suzuki_line:
+    type: line
+    text: 待合室で座ると、スマホが小さく震えた。鈴木さんからだ。「お疲れ様です。すみません、さっきのテストのことで一つ質問があって……。歯医者さん、もう終わりましたか？」
+    source: authored
+    hints:
+      ja: 鈴木さんから、メッセージが来ました。テストについて聞きたいことがあります。
+      note: 「震える」＝ここでは、スマホがぶるぶる動く。「質問」＝分からないことを聞くこと。
+      en: "As I sit down in the waiting room, my phone buzzes quietly. It's Suzuki. \"Thanks for today. Sorry, I have one question about the tests from earlier… Are you done at the dentist yet?\""
+    teach: { words: [震える, 質問] }
+    next: wait_q
+
+  # She is about to be called. Target ところです with the dictionary form: 今から診てもらうところです (これから,
+  # 呼ばれるところ, 診察が始まるところ, 入るところ; with まだです in front). A plain まだです／これからです is correct too and
+  # branches to wait_plain (she adds the ところです line). Rejected: はい, 終わりました, 今、終わったところです (not yet).
+  wait_q:
+    type: input
+    text: まだ始まってもいない。鈴木さんに返事をしよう。
+    source: authored
+    hints:
+      ja: 「まだです。今から診てもらうところです」と送りましょう。
+      note: 「辞書形＋ところです」＝もうすぐする、今から始める時の言い方。「診てもらう」＝医者に体を調べてもらう。
+      en: It hasn't even started. I'll reply to Suzuki.
+    accept:
+      - まだです。今から診てもらうところです
+      - prefix: ['', まだです。, いえ、まだです。, まだなんです。, ごめんなさい、まだです。, すみません、まだです。]
+        core: [今から診てもらうところです, これから診てもらうところです, 今から見てもらうところです, 今から呼ばれるところです, これから呼ばれるところです, 今から診察が始まるところです,
+          これから診察が始まるところです, 今から入るところです, これから入るところです, 今から始まるところです, これから始まるところです, 今から診察室に入るところです, ちょうど今から診てもらうところです,
+          今から診察してもらうところです, これから診察してもらうところです, 今、呼ばれるのを待っているところです, 今、待っているところです, 今、待合室で待っているところです]
+    next: suzuki_ok
+    branches:
+      - accept:
+          - prefix: ['', いえ、, ごめんなさい、, すみません、]
+            core: [まだです, これからです, まだなんです, まだ終わっていません, まだ始まっていません, まだ終わっていないです, まだ始まっていないです, まだです。これからです, 今からです]
+        next: wait_plain
+
+  wait_plain:
+    type: line
+    text: 「まだです。これからです」と送ってから、もう一言足した。「今から診てもらうところなので、終わったら連絡しますね」
+    source: authored
+    hints:
+      ja: もうすぐ始まる、と付け足しました。
+      note: 「辞書形＋ところ」＝もうすぐする時。「足す」＝ここでは、言葉を加える。
+      en: "I sent \"Not yet, it's about to start,\" then added a line: \"I'm just about to go in, so I'll get in touch when I'm done.\""
+    teach: { grammar: [g-tokoro-desu] }
+    next: suzuki_ok
+
+  suzuki_ok:
+    type: line
+    speaker: suzuki
+    text: 「あ、今から診てもらうところなんですね。すみません！ 急ぎじゃないので、明日の朝でも大丈夫です」
+    source: authored
+    hints:
+      ja: 鈴木さんは、急がなくていいと言っています。明日の朝、聞きます。
+      note: 「〜ところなんですね」＝今から〜するんですね、と確かめる言い方。「急ぎ」＝早くしなければいけないこと。
+      en: "\"Oh, you're just about to go in. Sorry! It's not urgent, so tomorrow morning is fine.\""
+    teach: { words: [急ぎ], grammar: [g-tokoro-desu] }
+    next: called
+
+  called:
+    type: line
+    text: 名前を呼ばれて、診察室に入った。いつもの大きな椅子に座ると、先生がにっこり笑った。
+    source: authored
+    hints:
+      ja: 呼ばれて、先生の部屋に入りました。
+      note: 「にっこり」＝うれしそうに、やさしく笑う様子。
+      en: My name was called and I went into the treatment room. When I sat in the usual big chair, the dentist gave me a smile.
+    next: filling
+
+  # Both answers are fine (no slip).
+  filling:
+    type: choice
+    speaker: haisha
+    text: こんにちは。今日は、詰め物と歯ぐきのチェックですね。その後、冷たいものはしみませんか？
+    source: authored
+    hints:
+      ja: 冷たいものを飲んだ時、歯が痛くないか聞いています。
+      note: 「その後」＝あれから。「しみる」＝冷たいものなどで、歯がぴりっと痛む。
+      en: Hello. Today we're checking the filling and your gums. Since then, have cold things been stinging?
+    options:
+      - text: いいえ、もう全然しみません。
+        en: No, not at all any more.
+        next: filling_ok
+      - text: 冷たい水を飲むと、たまに少しだけ……。
+        en: Now and then, just a little, when I drink cold water…
+        next: filling_ok
+
+  filling_ok:
+    type: line
+    speaker: haisha
+    text: ちょっと見てみますね。……詰め物は、しっかりついています。少ししみるのは、治療のあとによくあることで、だんだんなくなりますから、心配いりませんよ。
+    source: authored
+    hints:
+      ja: 詰め物は問題ありません。少し痛いことがあっても、心配しなくていいです。
+      note: 「しっかり」＝強く、きちんと。「だんだん」＝少しずつ。「心配いりません」＝心配しなくていいです。
+      en: Let me take a look. … The filling is firmly in place. A little sensitivity is common after treatment and fades bit by bit, so there's nothing to worry about.
+    teach: { words: [しっかり, だんだん] }
+    next: gums
+
+  gums:
+    type: line
+    speaker: haisha
+    text: 歯ぐきも、二月より引き締まってきましたね。夜の歯磨き、頑張っていますね。ただ、歯と歯の間に、少し汚れが残っています。
+    source: authored
+    hints:
+      ja: 歯ぐきは前より元気です。でも、歯と歯の間に、少しよごれがあります。
+      note: 「引き締まる」＝ゆるんでいたものが、かたくしっかりする。「汚れ」＝きたないもの。「残る」＝なくならないで、そこにある。
+      en: Your gums are firmer than in February too. You've been working at brushing at night. But there's a little plaque left between your teeth.
+    teach: { words: [引き締まる, 汚れ] }
+    next: floss
+
+  # Both answers are fine (no slip); the next line follows either.
+  floss:
+    type: choice
+    speaker: haisha
+    text: フロスは使っていますか？
+    source: authored
+    hints:
+      ja: 歯と歯の間をきれいにする、糸のようなものを使っているか、聞いています。
+      note: 「フロス」＝歯と歯の間を、糸できれいにするもの。
+      en: Do you use floss?
+    options:
+      - text: 実は、一月に買ったんですが、あまり使っていなくて……。
+        en: Actually, I bought some in January, but I haven't really been using it…
+        next: noni
+      - text: ときどき使いますけど、毎日ではないです。
+        en: Sometimes, but not every day.
+        next: noni
+
+  noni:
+    type: line
+    text: 洗面所の棚に、フロスは置いてある。毎晩、ちょっと使えばいいのに、いつも忘れてしまう。
+    source: authored
+    hints:
+      ja: フロスは家にあります。毎日使えばいいと分かっていますが、使うのを忘れます。
+      note: 「〜ばいいのに」＝そうすればいいと分かっているのに、そうしない（できない）、という残念な気持ち。「棚」＝物を置く板。
+      en: The floss sits on the bathroom shelf. If only I'd use it a little every night, but I always forget.
+    teach: { words: [棚], grammar: [g-ba-noni] }
+    next: advice
+
+  advice:
+    type: line
+    speaker: haisha
+    text: 歯ブラシだけだと、歯と歯の間の汚れは、六割ぐらいしか取れないと言われているんです。一日一回、寝る前だけでいいので、フロスも使ってみてください。
+    source: authored
+    hints:
+      ja: 歯ブラシだけでは、よごれが全部は取れません。夜、寝る前に一回、フロスを使ってください。
+      note: 「六割」＝十のうちの六。「〜しか〜ない」＝それだけ（少ない）。「〜だけでいい」＝それだけで十分。
+      en: With a toothbrush alone, they say you only get about sixty per cent of the plaque between your teeth. Once a day is enough, just before bed, so please try using floss too.
+    teach: { words: [歯ブラシ] }
+    next: floss_q
+
+  # She promises: 寝る前にフロスを使うようにします (毎晩, 使います, 使ってみます, 頑張ります, 忘れないようにします).
+  # Rejected: はい, フロスは使いません, 朝使います (the dentist said before bed).
+  floss_q:
+    type: input
+    text: 今度こそ、続けよう。先生に約束しよう。
+    source: authored
+    hints:
+      ja: 「分かりました。寝る前に、フロスを使うようにします」と言いましょう。
+      note: 「〜ようにする」＝気をつけて、そうする。「今度こそ」＝今までできなかったけど、今度は必ず。
+      en: This time I'll keep it up. I'll promise the dentist.
+    accept:
+      - 寝る前にフロスを使うようにします
+      - prefix: ['', 分かりました。, はい、, 分かりました。今日から, 今日から, はい、今日から, 分かりました。これからは, これからは]
+        core: [寝る前にフロスを使うようにします, 毎晩フロスを使うようにします, 寝る前にフロスを使います, 毎晩フロスを使います, 寝る前にフロスも使います, 寝る前にフロスも使うようにします,
+          フロスを使うようにします, フロスも使うようにします, 寝る前にフロスを使ってみます, 毎晩フロスを使ってみます, フロスを使ってみます, フロスも使ってみます, 毎晩使うようにします, 寝る前に使うようにします,
+          毎晩使います, 寝る前に使います, 忘れないように使います, 忘れないようにします, フロスを忘れないようにします, 毎日フロスを使うようにします, 毎日フロスを使います, 毎日使うようにします, 頑張って使います,
+          フロス、頑張ります, 寝る前にフロスをします, 毎晩フロスをします, 毎晩フロスをするようにします]
+    next: next_check
+
+  next_check:
+    type: line
+    speaker: haisha
+    text: ぜひ。今日は以上です。全体的にきれいですよ。次は半年後、九月ごろに定期検診に来てくださいね。
+    source: authored
+    hints:
+      ja: 今日の検診は終わりです。次は、九月ごろにまた来ます。
+      note: 「以上」＝これで終わり。「全体的に」＝全部を見て。「定期検診」＝決まった間をあけて、毎回する検診。
+      en: Please do. That's all for today. Everything looks clean overall. Next time, come for a regular check-up in six months, around September.
+    teach: { words: [以上, 全体的, 定期検診] }
+    next: reception_out
+
+  reception_out:
+    type: line
+    speaker: 受付
+    text: お疲れ様でした。本日は、千二百円です。定期検診のころになりましたら、こちらからはがきでお知らせしますね。お大事にどうぞ。
+    source: authored
+    hints:
+      ja: 今日は千二百円です。九月ごろに、歯医者からはがきが来ます。
+      note: 「〜ころ」＝だいたいその時。「お知らせします」＝知らせます（ていねい）。「お大事に」＝体を大切にしてください。
+      en: Thank you. That's 1,200 yen today. When it's time for your check-up, we'll let you know by postcard. Take care.
+    next: done_q
+
+  # Outside, she answers 鈴木さん. Target ところです with the た form: 今、終わったところです (ちょうど, 歯医者が, 出た
+  # ところ). A plain 終わりました is correct too and branches to done_plain. Rejected: はい, 今から診てもらうところです
+  # (that was before), まだです.
+  done_q:
+    type: input
+    text: 外に出て、鈴木さんに返事を送ろう。
+    source: authored
+    hints:
+      ja: 「今、終わったところです」と送りましょう。
+      note: 「た形＋ところです」＝したばかりの時の言い方。「今」「ちょうど」とよく一緒に使います。
+      en: I'll go outside and reply to Suzuki.
+    accept:
+      - 今、終わったところです
+      - prefix: ['', 今, 今、, ちょうど, ちょうど今, 今ちょうど, お疲れ様です。今, お疲れ様です。, 歯医者、今, 歯医者が今, お疲れ様です。ちょうど今]
+        core: [終わったところです, 歯医者が終わったところです, 終わって出たところです, 歯医者を出たところです, 出たところです, 終わったところなんです, 終わったところです。大丈夫ですよ,
+          終わったところです。明日の朝、聞きますね, 終わったところです。明日の朝、一緒に見ましょう]
+    next: suzuki_reply
+    branches:
+      - accept:
+          - prefix: ['', 今, お疲れ様です。, もう, 歯医者は, 歯医者、]
+            core: [終わりました, 終わりましたよ, もう終わりました, 歯医者は終わりました, 今、終わりました, 無事に終わりました]
+        next: done_plain
+
+  done_plain:
+    type: line
+    text: 「終わりました」と送ると、すぐに既読がついた。続けて、「ちょうど今、終わったところです。明日の朝、一緒に見ましょう」と書いた。
+    source: authored
+    hints:
+      ja: 歯医者が終わったばかりだ、と付け足しました。明日の朝、一緒に見ます。
+      note: 「た形＋ところ」＝したばかり。「既読」＝メッセージを相手が読んだしるし。
+      en: "I sent \"All done,\" and it was marked read right away. Then I added, \"I've just this minute finished. Let's look at it together tomorrow morning.\""
+    teach: { grammar: [g-tokoro-desu] }
+    next: suzuki_reply
+
+  suzuki_reply:
+    type: line
+    speaker: suzuki
+    text: 「終わったところなんですね。お疲れ様でした！ じゃあ、明日の朝、よろしくお願いします。明日は田中さんの最後の日ですね」
+    source: authored
+    hints:
+      ja: 鈴木さんは、明日の朝に質問します。明日は、田中先輩が会社に来る最後の日です。
+      note: 「〜たところなんですね」＝したばかりなんですね、と確かめる言い方。「最後」＝いちばん終わり。
+      en: "\"You've just finished, then. Well done! I'll ask you tomorrow morning, then. Tomorrow's Tanaka's last day, isn't it.\""
+    teach: { grammar: [g-tokoro-desu] }
+    next: close
+
+  close:
+    type: line
+    text: 五時過ぎなのに、外はまだ少し明るい。三月になって、日が長くなった。明日は、田中先輩の最後の日だ。今夜は、ちゃんとフロスを使ってから寝よう。
+    source: authored
+    hints:
+      ja: もう五時ですが、まだ明るいです。明日は大事な日です。今夜はフロスを使います。
+      note: 「日が長くなる」＝明るい時間が長くなる。「ちゃんと」＝きちんと。
+      en: It's past five, but it's still a little light out. Since March came, the days have got longer. Tomorrow is Tanaka's last day. Tonight I'll use the floss properly before bed.
+    next: done
+
+  done:
+    type: end

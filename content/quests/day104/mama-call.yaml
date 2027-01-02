@@ -1,0 +1,518 @@
+# Day 104, 夜 at home (Saturday 13 March 2027): 母 (`mama`) phones about いとこの美咲ちゃん's wedding. A voice call
+#   (default presentation, as day62-mama-call). All profiles (story ruling 7, C); gendered variants for what to wear,
+#   an f-m variant for 美咲ちゃん's tease about ハルト.
+# Canon before tonight: ruling 4 / day 101 (the invitation came on Tue 9 Mar; 美咲ちゃん, 28, 恵子おばさん's elder daughter,
+#   works in 名古屋, marries 拓也さん on Sat 10 Apr at ホテルさくら坂 near the 実家, 挙式 11:00, 披露宴 12:00; she filled
+#   in the 返信はがき (出席) at breakfast on Wed 10 Mar and handed it in at the post office after work; due Sat 20 Mar);
+#   day 97 (恵子おばさん knows about ハルト in f-m, from 母). Today she washed her blanket at the coin laundry
+#   (day104-laundry). Month 4: day 113 (Mon 22 Mar, the 振替休日) is a call with 母 and buying something to wear for the
+#   wedding; day 131 (Fri 9 Apr) the train to the wedding town in the evening.
+# Flow: ring → hello (choice, both fine) → mama_card (返事のはがき、もう出したんだっけ？) → card_reply (choice, both fine)
+#   → mama_glad → mama_time (式って何時からだったっけ？) → invitation (narration: the card on her desk) → time_q (typed:
+#   十一時から; a bare 十二時 branches to time_noon) → mama_eve (前の日に帰ってくる？) → eve_reply (choice, both fine) →
+#   mama_station → mama_hotel (ホテル、何て名前だったっけ？) → hotel_q (typed: ホテルさくら坂) → mama_hotel_ok →
+#   mama_wear (variants by player gender) → wear_reply (choice, both fine; variants) → mama_buy (早ければ早いほどいい) →
+#   weekday (choice; text: とても買いに行けない; both fine) → mama_color → color (choice; etiquette: female, a white dress
+#   — white is the bride's colour; male, a black tie — the funeral tie; color_again offers the two others) → mama_ok →
+#   misaki (美咲ちゃん is looking forward to seeing her; f-m: she heard about ハルト from 恵子おばさん) → bye → after → end.
+# Grammar: g-kke (new note, vault "普通形っけ？ (muistelu, unohdus)"): mama_card (出したんだっけ), mama_time (何時から
+#   だったっけ), mama_hotel (何て名前だったっけ; adapted from tatoeba:2230586). Review: g-ba-hodo (mama_buy: 早ければ早い
+#   ほどいい), g-totemo-nai (weekday: とても買いに行けない).
+# Speech: 母 warm plain casual (〜のよ, 〜わね, 〜なさい, calls herself お母さん) as in day62-mama-call; the player plain
+#   casual.
+# Etiquette point: at Japanese weddings white is generally kept for the bride, so guests avoid a white dress; for men a
+#   white or light tie is usual and a black tie is for funerals (hedged: rules are relaxing, but many people still mind).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 104 mama call").
+# validate warnings kept: ホテルさくら坂 (the venue's name, merged; authored gloss), 四週間 (merged for よんしゅうかん),
+#   ハルト (name), せる (聞かせて), 会える (the potential of 会う, in hints). Furigana right (export).
+# Typed answers in full forms; the engine strips fillers and a final ね／よ／だよ.
+id: day104-mama-call
+title: 夜・母と結婚式の話
+review: ai-checked
+start: ring
+readings:
+  美咲: みさき
+  恵子: けいこ
+  拓也: たくや
+  挙式: きょしき
+  披露宴: ひろうえん
+  招待状: しょうたいじょう
+  十一時: じゅういちじ
+  十二時: じゅうにじ
+  午前: ごぜん
+  正午: しょうご
+  水曜日: すいようび
+  金曜日: きんようび
+  一人: ひとり
+  何て: なんて
+  何色: なにいろ
+  日本: にほん
+  笑: わら               # （笑） is read わら
+  ホテルさくら坂: ほてるさくらざか   # the hotel's name, one word
+  三連休: さんれんきゅう
+  四週間: よんしゅうかん
+  米寿: べいじゅ
+  行っ: { reading: いっ, base: 行く }
+senses:
+  楽しみ: { id: 1207250, sense: 2 }     # 楽しみにしてる: "looking forward to"
+  切る: { id: 1384830, sense: 4 }       # そろそろ切るわね: "to hang up (the phone)", as in day62-mama-call
+  式: { id: 1319060, sense: 3 }          # 式って何時から: "wedding (ceremony)"
+  たたむ: { id: 1356780, sense: 1 }      # 毛布をたたむ: "to fold (clothes, etc.)"
+  ホテルさくら坂: { gloss: "Hotel Sakurazaka (the wedding venue)" }
+nodes:
+  ring:
+    type: line
+    text: 夜、コインランドリーで洗った毛布をたたんでいると、スマホが鳴った。母からの電話だ。
+    source: authored
+    hints:
+      ja: 夜、毛布をたたんでいる時に、お母さんから電話が来ました。
+      note: 「たたむ」＝布や服を、小さく折る。「鳴る」＝音が出る。
+      en: In the evening, while I'm folding the blanket I washed at the coin laundry, my phone rings. It's Mum.
+    teach: { words: [たたむ] }
+    next: hello
+
+  # Both options are fine.
+  hello:
+    type: choice
+    text: 毛布を置いて、電話に出よう。
+    source: authored
+    hints:
+      ja: お母さんの電話に出ます。家族なので、くだけた言葉で話します。
+      note: 「電話に出る」＝かかってきた電話をとる。
+      en: I'll put the blanket down and answer.
+    options:
+      - text: もしもし、お母さん？
+        en: Hello, Mum?
+        next: mama_card
+      - text: もしもし。どうしたの？ こんな時間に。
+        en: Hello. What's up, at this time?
+        next: mama_card
+
+  mama_card:
+    type: line
+    speaker: mama
+    text: もしもし。美咲ちゃんの結婚式のことなんだけどね。返事のはがき、もう出したんだっけ？
+    source: authored
+    hints:
+      ja: お母さんは、結婚式の返事のはがきを、もう送ったか、確かめています。前に聞いたのに、忘れたようです。
+      note: 「〜たっけ？」＝知っていたはずのことを、もう一度確かめる言い方（出したんだっけ＝出したんだったかな）。
+      en: Hello. It's about Misaki's wedding. Your reply card — you've already sent it, haven't you?
+    teach: { words: [結婚式, はがき], grammar: [g-kke] }
+    next: card_reply
+
+  # Both options are fine.
+  card_reply:
+    type: choice
+    text: はがきは、水曜日に出した。
+    source: authored
+    hints:
+      ja: はがきは、もう出しました。そう答えましょう。
+      note: 「出席」＝会に行くこと。「郵便局」＝手紙やはがきを出す所。
+      en: I posted the card on Wednesday.
+    options:
+      - text: うん、水曜日に出したよ。ちゃんと「出席」にして。
+        en: Yes, I sent it on Wednesday. "Attending", of course.
+        next: mama_glad
+      - text: 出したよ。水曜日の仕事の帰りに、郵便局で。
+        en: I did. At the post office on my way home from work on Wednesday.
+        next: mama_glad
+
+  mama_glad:
+    type: line
+    speaker: mama
+    text: よかった。恵子がね、美咲ちゃん、{player}が来てくれるって、すごく喜んでたって。
+    source: authored
+    hints:
+      ja: 恵子おばさんの話では、美咲ちゃんは、あなたが来ることを、とても喜んでいます。
+      note: 「〜てくれる」＝わたしたちのために〜する。「喜ぶ」＝うれしい気持ちになる。
+      en: Good. Keiko says Misaki's really happy you're coming.
+    teach: { words: [喜ぶ] }
+    next: mama_time
+
+  mama_time:
+    type: line
+    speaker: mama
+    text: それで、式って何時からだったっけ？ お母さん、招待状をどこにしまったか、忘れちゃって。
+    source: authored
+    hints:
+      ja: お母さんは、結婚式が何時に始まるか、忘れてしまいました。招待状も見つかりません。
+      note: 「〜だったっけ？」＝忘れたことを思い出そうとする言い方。「招待状」＝会に来てください、と書いた手紙。
+      en: So what time does the ceremony start again? I've forgotten where I put the invitation.
+    teach: { words: [式, 招待状], grammar: [g-kke] }
+    next: invitation
+
+  invitation:
+    type: line
+    text: 机の上の招待状を開く。「挙式　午前十一時　披露宴　正午　会場　ホテルさくら坂」と書いてある。
+    source: authored
+    hints:
+      ja: 招待状には、式は十一時、パーティーは十二時、場所はホテルさくら坂、と書いてあります。
+      note: 「挙式」＝結婚の式。「披露宴」＝結婚式のあとの食事の会。「正午」＝昼の十二時。「会場」＝会をする所。
+      en: "I open the invitation on my desk. It says: \"Ceremony 11 a.m. Reception 12 noon. Venue: Hotel Sakurazaka.\""
+    teach: { words: [挙式, 披露宴, 正午, 会場] }
+    next: time_q
+
+  # 母 asks about the 式: 十一時 → mama_eve. A bare 十二時 (the reception) is a fair misreading and branches to time_noon.
+  time_q:
+    type: input
+    text: 招待状を見ながら、お母さんに式の時間を教えよう。
+    source: authored
+    hints:
+      ja: 「十一時からだよ」と答えましょう。
+      note: 「挙式　午前十一時」＝式は朝の十一時から。家族には、くだけた言い方で答えます。
+      en: Looking at the invitation, tell Mum what time the ceremony is. (Eleven o'clock.)
+    accept:
+      - prefix: ['', 式は, 挙式は, 結婚式は, 招待状には、, えっと、式は]
+        core: [十一時から, 十一時, 午前十一時から, 午前十一時, 十一時からだって, 十一時からって書いてある, 十一時から。披露宴は十二時から, 十一時から。披露宴は正午から, 十一時からで、披露宴は十二時から, 十一時からです]
+    next: mama_eve
+    branches:
+      - accept:
+          - prefix: ['', 昼の, 披露宴は]
+            core: [十二時から, 十二時, 十二時からだって]
+          - 正午から
+          - 正午
+        next: time_noon
+
+  time_noon:
+    type: line
+    speaker: mama
+    text: 十二時？ それは、披露宴じゃない？ 式は、その前でしょう。
+    source: authored
+    hints:
+      ja: 十二時は、披露宴の時間です。式は、それより前です。もう一度、招待状を見ましょう。
+      note: 「その前」＝それより早い時間。
+      en: Twelve? Isn't that the reception? The ceremony's before that, surely.
+    next: time_noon_fix
+
+  time_noon_fix:
+    type: line
+    text: もう一度見ると、挙式は十一時だった。「あ、ごめん。式は十一時からだった」と言い直した。
+    source: authored
+    hints:
+      ja: 式は十一時からでした。お母さんに、もう一度言いました。
+      note: 「言い直す」＝まちがえたことを、もう一度正しく言う。
+      en: "I look again: the ceremony's at eleven. \"Oh, sorry. The ceremony's from eleven,\" I correct myself."
+    next: mama_eve
+
+  mama_eve:
+    type: line
+    speaker: mama
+    text: 十一時ね。じゃあ、当日の朝じゃ間に合わないわね。前の日に、こっちに帰ってくる？
+    source: authored
+    hints:
+      ja: 式が朝早いので、その日の朝に出ると遅れます。お母さんは、前の日に家に帰ってくるか、聞いています。
+      note: 「当日」＝その日。「間に合う」＝時間に遅れない。「こっち」＝お母さんがいる所（実家）。
+      en: Eleven, right. Then you won't make it if you leave that morning. Will you come home the day before?
+    teach: { words: [当日, 間に合う] }
+    next: eve_reply
+
+  # Both options are fine (the Friday-evening plan is a plan, not booked).
+  eve_reply:
+    type: choice
+    text: 結婚式は土曜日だ。前の日は、金曜日になる。
+    source: authored
+    hints:
+      ja: 金曜日に実家に帰ると答えましょう。
+      note: 「〜つもり」＝〜しようと思っている。「〜ようかな」＝〜しようか、と考えている。
+      en: The wedding's on a Saturday, so the day before is Friday.
+    options:
+      - text: うん、金曜日の夜に帰ろうかな。
+        en: Yeah, I think I'll come home on Friday night.
+        next: mama_station
+      - text: 金曜日、仕事のあとで帰るつもり。
+        en: I'm planning to come on Friday after work.
+        next: mama_station
+
+  mama_station:
+    type: line
+    speaker: mama
+    text: そうしなさい。電車の時間が決まったら、教えてね。お父さんが駅まで迎えに行くから。
+    source: authored
+    hints:
+      ja: お母さんは、それがいいと言っています。電車の時間が決まったら、知らせてほしいそうです。お父さんが駅に来ます。
+      note: 「決まる」＝はっきりする。「迎えに行く」＝人が着く所まで行って、いっしょに帰る。
+      en: Do that. Let me know your train once it's decided. Dad will pick you up at the station.
+    teach: { words: [迎える] }
+    next: mama_hotel
+
+  mama_hotel:
+    type: line
+    speaker: mama
+    text: それと、あのホテル、何て名前だったっけ？ お父さんに聞いたのに、もう忘れちゃった。
+    source: authored
+    hints:
+      ja: お母さんは、結婚式のホテルの名前を忘れました。
+      note: 「何て名前だったっけ？」＝名前を忘れて、もう一度聞く言い方（「何て」＝何と）。
+      en: And that hotel — what was it called again? Dad told me, and I've forgotten already.
+    teach: { words: [名前], grammar: [g-kke] }
+    next: hotel_q
+
+  hotel_q:
+    type: input
+    text: 招待状に、会場の名前が書いてある。読んで教えよう。
+    source: authored
+    hints:
+      ja: 「ホテルさくら坂だよ」と答えましょう。
+      note: 「会場」＝会をする所。招待状には「会場　ホテルさくら坂」と書いてあります。
+      en: The venue's name is on the invitation. Read it out to her. (Hotel Sakurazaka.)
+    accept:
+      - prefix: ['', 会場は, 名前は, 招待状には, 会場は、, ホテルの名前は、]
+        core: [ホテルさくら坂, ホテルさくら坂だって, ホテルさくら坂って書いてある, ホテルさくら坂です]
+      - さくら坂
+      - さくら坂っていうホテル
+      - さくら坂ってホテル
+    next: mama_hotel_ok
+
+  mama_hotel_ok:
+    type: line
+    speaker: mama
+    text: そうそう、さくら坂。家からも、そんなに遠くないのよ。……で、当日は何を着ていくの？
+    source: authored
+    variants:
+      - when: { player: female }
+        text: そうそう、さくら坂。家からも、そんなに遠くないのよ。……で、当日は何を着ていくの？ ちゃんとしたワンピース、持ってる？
+        hints:
+          ja: ホテルは、実家からあまり遠くないです。お母さんは、結婚式に着ていく服があるか聞いています。
+          note: 「着ていく」＝着て、その場所へ行く。「ちゃんとした」＝きちんとした、場にあった。「ワンピース」＝上と下がつながった服。
+          en: That's it, Sakurazaka. It's not that far from home either. ...So what are you going to wear on the day? Have you got a proper dress?
+      - when: { player: male }
+        text: そうそう、さくら坂。家からも、そんなに遠くないのよ。……で、当日は何を着ていくの？ スーツは、仕事のでいいの？
+        hints:
+          ja: ホテルは、実家からあまり遠くないです。お母さんは、結婚式に着ていく服があるか聞いています。
+          note: 「着ていく」＝着て、その場所へ行く。「仕事の」＝仕事の時に着るスーツ。
+          en: That's it, Sakurazaka. It's not that far from home either. ...So what are you going to wear on the day? Will your work suit do?
+    hints:
+      ja: ホテルは、実家からあまり遠くないです。お母さんは、結婚式に何を着ていくか聞いています。
+      note: 「着ていく」＝着て、その場所へ行く。「遠くない」＝近い。
+      en: That's it, Sakurazaka. It's not that far from home either. ...So what are you going to wear on the day?
+    next: wear_reply
+
+  # Both options are fine (variants by player gender; the default is never compiled for a player without a gender).
+  wear_reply:
+    type: choice
+    text: 結婚式に着ていける服は、あったかな。
+    source: authored
+    variants:
+      - when: { player: female }
+        options:
+          - text: それがね、ちゃんとしたワンピース、持ってないんだ。
+            en: Well, that's the thing — I don't have a proper dress.
+            next: mama_buy
+          - text: 冬のならあるけど、四月にはちょっと暑いかも。
+            en: I've got a winter one, but it might be a bit warm for April.
+            next: mama_buy
+      - when: { player: male }
+        options:
+          - text: それがね、仕事用のスーツしかないんだ。
+            en: Well, that's the thing — I've only got work suits.
+            next: mama_buy
+          - text: 黒いスーツはあるけど、もう古くて、ちょっと小さいかも。
+            en: I've got a black suit, but it's old and might be a bit small now.
+            next: mama_buy
+    hints:
+      ja: 結婚式に着ていく服があるか、お母さんに話しましょう。
+      note: 「着ていける」＝着て行くことができる。「〜しかない」＝〜だけある。
+      en: Have I got anything I could wear to a wedding?
+    options:
+      - text: それがね、ちゃんとした服、持ってないんだ。
+        en: Well, that's the thing — I don't have anything proper.
+        next: mama_buy
+      - text: あるけど、もう古いかも。
+        en: I have something, but it might be too old.
+        next: mama_buy
+
+  mama_buy:
+    type: line
+    speaker: mama
+    text: じゃあ、新しいのを買ったら？ 春は結婚式が多いから、お店も込むわよ。早ければ早いほどいいわ。
+    source: authored
+    hints:
+      ja: お母さんは、新しい服を買ったほうがいいと言っています。春はお店が込むので、早く買ったほうがいいです。
+      note: 「早ければ早いほどいい」＝早いほうが、もっといい（〜ければ〜いほど）。「込む」＝人がたくさんいる。
+      en: Then why not buy something new? Spring's wedding season, so the shops get busy. The sooner the better.
+    teach: { words: [込む], grammar: [g-ba-hodo] }
+    next: weekday
+
+  # Both options are fine (no shop or date fixed: Month 4 holds the shopping).
+  weekday:
+    type: choice
+    text: でも、平日は仕事で、とても買いに行けない。四月からの準備もある。
+    source: authored
+    hints:
+      ja: 仕事がある日は、買いに行くことができません。休みの日に行くと答えましょう。
+      note: 「とても〜ない」＝どうしても〜できない。「平日」＝月曜日から金曜日。「三連休」＝三日続く休み。
+      en: But on weekdays, with work, there's no way I can go shopping. There's getting ready for April, too.
+    teach: { words: [平日], grammar: [g-totemo-nai] }
+    options:
+      - text: 平日は無理だから、来週の三連休に見に行ってみる。
+        en: Weekdays are impossible, so I'll go and look over the long weekend next week.
+        next: mama_color
+      - text: うん。休みの日に、駅ビルで探してみるね。
+        en: Yeah. I'll have a look at the station building on my day off.
+        next: mama_color
+
+  mama_color:
+    type: line
+    speaker: mama
+    text: そうね、それがいいわ。何色にするか、もう考えてるの？
+    source: authored
+    hints:
+      ja: お母さんは、どんな色の服にするか、聞いています。
+      note: 「何色」＝どんな色。「〜にする」＝〜に決める。
+      en: Yes, that's best. Have you thought about what colour?
+    next: color
+
+  # Options 1 and 2 are fine; option 3 is the slip (its en does not give it away). Variants by player gender.
+  color:
+    type: choice
+    text: 結婚式に着ていく色か。何がいいかな。
+    source: authored
+    variants:
+      - when: { player: female }
+        options:
+          - text: 紺のワンピースかな。落ち着いた感じの。
+            en: Navy, maybe. Something understated.
+            next: mama_ok
+          - text: 春だから、薄いピンクとか、いいかなって。
+            en: It's spring, so maybe a pale pink or something.
+            next: mama_ok
+          - text: 白いワンピースがいいな。春っぽくて、きれいだし。
+            en: A white dress would be nice. It's springlike and pretty.
+            next: color_again
+            etiquette:
+              ja: 日本の結婚式では、白は花嫁の色なので、招待された人は白い服を着ないのが普通です。最近は前ほど言われませんが、気にする人はまだ多いです。
+              en: At Japanese weddings white is generally kept for the bride, so guests usually avoid white. People are less strict than before, but many still mind.
+      - when: { player: male }
+        options:
+          - text: 黒いスーツに、白いネクタイかな。
+            en: A black suit with a white tie, I guess.
+            next: mama_ok
+          - text: 紺のスーツに、明るい色のネクタイとか。
+            en: A navy suit with a bright tie, maybe.
+            next: mama_ok
+          - text: 黒いスーツに、黒いネクタイでいいよね。
+            en: A black suit and a black tie should be fine, right?
+            next: color_again
+            etiquette:
+              ja: 日本では、黒いネクタイはお葬式の時のものです。結婚式では、白か、明るい色のネクタイをする人がほとんどです。
+              en: In Japan a black tie is for funerals. At weddings almost everyone wears a white or a light-coloured tie.
+    hints:
+      ja: 結婚式に着ていく服の色を、お母さんに話しましょう。
+      note: 「紺」＝暗い青。「薄い」＝色が弱い。「落ち着いた」＝目立たない、静かな感じの。
+      en: What colour to wear to a wedding... What would be good?
+    options:
+      - text: 紺かな。落ち着いた感じの。
+        en: Navy, maybe. Something understated.
+        next: mama_ok
+      - text: 春だから、明るい色がいいかなって。
+        en: It's spring, so maybe something bright.
+        next: mama_ok
+      - text: 白がいいな。春っぽくて、きれいだし。
+        en: White would be nice. It's springlike and pretty.
+        next: color_again
+        etiquette:
+          ja: 日本の結婚式では、白は花嫁の色なので、招待された人は白い服を着ないのが普通です。
+          en: At Japanese weddings white is generally kept for the bride, so guests usually avoid it.
+
+  color_again:
+    type: choice
+    speaker: mama
+    text: ちょっと、それはだめよ。結婚式なんだから。もう一回、考えてみて。
+    source: authored
+    variants:
+      - when: { player: female }
+        text: 白？ それはだめよ。白は、花嫁さんの色でしょう。美咲ちゃんと同じになっちゃうわよ。
+        hints:
+          ja: 白は花嫁の色なので、お客さんは着ません。ほかの色を選びましょう。
+          note: 「花嫁さん」＝結婚する女の人。「同じになる」＝区別がつかなくなる。
+          en: White? You can't. White's the bride's colour. You'd be dressed the same as Misaki.
+        teach: { words: [花嫁] }
+        options:
+          - text: あ、そうだった。じゃあ、紺のワンピースにする。
+            en: Oh, of course. Navy, then.
+            next: mama_ok
+          - text: そっか。じゃあ、薄いピンクにしようかな。
+            en: Right. Then maybe pale pink.
+            next: mama_ok
+      - when: { player: male }
+        text: 黒いネクタイ？ それはだめよ。黒いネクタイは、お葬式でしょう。結婚式は、白か明るい色よ。
+        hints:
+          ja: 黒いネクタイはお葬式の時にします。結婚式では、白か明るい色にしましょう。
+          note: 「お葬式」＝亡くなった人とお別れをする式。
+          en: A black tie? You can't. A black tie's for funerals. For a wedding it's white or something bright.
+        teach: { words: [葬式] }
+        options:
+          - text: あ、そうだった。じゃあ、白いネクタイにする。
+            en: Oh, of course. A white tie, then.
+            next: mama_ok
+          - text: そっか。じゃあ、明るい色のネクタイにしようかな。
+            en: Right. Then maybe a bright tie.
+            next: mama_ok
+    hints:
+      ja: ほかの色を選びましょう。
+      note: 「〜なんだから」＝〜なので、当然。
+      en: Hey, you can't do that. It's a wedding. Think again.
+    options:
+      - text: あ、そうだった。じゃあ、紺にする。
+        en: Oh, of course. Navy, then.
+        next: mama_ok
+      - text: そっか。じゃあ、明るい色にしようかな。
+        en: Right. Then something bright, maybe.
+        next: mama_ok
+
+  mama_ok:
+    type: line
+    speaker: mama
+    text: いいじゃない。買ったら、写真を送ってね。お母さんも見たいわ。
+    source: authored
+    hints:
+      ja: お母さんは、それはいいと言っています。買ったら、写真を見せてほしいそうです。
+      note: 「いいじゃない」＝いいね（ほめる言い方）。「〜てね」＝〜してください（やさしい言い方）。
+      en: That sounds lovely. Send me a photo when you've bought it. I want to see too.
+    next: misaki
+
+  misaki:
+    type: line
+    speaker: mama
+    text: 美咲ちゃん、{player}に会うのを楽しみにしてるって。おじいちゃんの米寿にも、来られなかったものね。
+    source: authored
+    variants:
+      - when: { player: female, partner: male }
+        text: 美咲ちゃんね、恵子からハルトさんのこと、聞いたみたいよ。「今度、ゆっくり話を聞かせてね」って（笑）
+        hints:
+          ja: 美咲ちゃんは、恵子おばさんから、ハルトさんのことを聞きました。今度、ハルトさんの話を聞きたいそうです。
+          note: 「〜みたいよ」＝〜らしい（聞いた話）。「聞かせて」＝話して、わたしに聞かせて（〜させて）。
+          en: "Misaki's heard about Haruto from Keiko, it seems. She said, \"Tell me all about him properly next time\" (lol)."
+        teach: { words: [ゆっくり] }
+    hints:
+      ja: 美咲ちゃんは、あなたに会うのを楽しみにしています。おじいちゃんの米寿の時も、会えませんでした。
+      note: 「楽しみにする」＝うれしい気持ちで待つ。「〜ものね」＝〜だから（理由を思い出して言う）。
+      en: Misaki says she's looking forward to seeing you. She couldn't come to Grandpa's 88th either, could she.
+    teach: { words: [楽しみ] }
+    next: bye
+
+  bye:
+    type: line
+    speaker: mama
+    text: じゃあ、そろそろ切るわね。夜はまだ冷えるから、暖かくして寝なさいね。
+    source: authored
+    hints:
+      ja: お母さんは、電話を終わります。夜は寒いので、暖かくして寝てね、と言っています。
+      note: 「切る」＝電話を終わる。「冷える」＝寒くなる。
+      en: Well, I'll hang up now. The nights are still chilly, so keep warm when you go to bed.
+    teach: { words: [切る, 冷える] }
+    next: after
+
+  after:
+    type: line
+    text: 電話を切って、招待状をもう一度見た。結婚式まで、あと四週間。何を着ていくか、ちゃんと考えよう。
+    source: authored
+    hints:
+      ja: 電話が終わりました。結婚式まで、あと四週間です。着ていく服を考えます。
+      note: 「あと〜」＝その時まで、残りが〜。「ちゃんと」＝きちんと。
+      en: I hang up and look at the invitation again. Four weeks to the wedding. I need to think properly about what to wear.
+    next: end
+
+  end:
+    type: end

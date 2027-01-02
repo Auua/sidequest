@@ -1,0 +1,432 @@
+# Day 26, 昼 at the office (Friday 25 December, Christmas Day; a normal work day): a small bug before the year-end holiday.
+# All profiles. The last work day is Mon 28 Dec (day29-shigoto-osame); this quest leaves the fix for the new year, so day 29
+# needs nothing from it.
+# Canon before today (docs/canon.md "Day 15 incident", "Day 17 kohai mistake"): the day-15 outage (a test batch deleted 12480
+#   orders; restored; no one blamed; a check item went into the 手順書). 鈴木さん is her first-year junior (she is his 指導係);
+#   on day 17 she told him to ask straight away when unsure. The incident is read lightly: 鈴木さん fears it is happening again.
+# Flow: back from lunch, 鈴木さん is waiting (待っていた) → a customer's mail (document: ordered at 九時半 on the 24th, the order
+#   history showed the 25th, 日付が…になっていました) → worry (choice, both fine: calm him, check the data together; he fears
+#   another 障害) → db (document: four orders, database time vs the date on screen) → data_ok (the data is right; only the
+#   display is off, for orders after 9 p.m.) → 田中先輩: the screen adds nine hours to Japan time again (時差の設定) → tool_open:
+#   she opens the 時間変換ツール → tool_q (typed, the V辞書形のに target): 何に使うんですか？ → 時間を変換するのに使います; a noun
+#   answer (時間の変換に使います) or ために is correct Japanese and branches to tool_plain, where 鈴木さん restates it with のに,
+#   then rejoins → tool_ok → old (document: a November order, also off) → since_q (typed, the Vていた target): 先月の注文はどう？
+#   → 先月も、もうずれていました; a present-tense or plain answer (先月もずれています／同じです) branches to since_plain, where
+#   田中先輩 models 先月の時点で、もうずれていたんだね, then rejoins → since_ok (few late orders until イブ) → suzuki_confess
+#   (テストをしていた時に、変だなと思った) → kohai_reply (choice, both fine) → fix_time (直すのは一行; テストするのに時間がかかる)
+#   → decide (choice; etiquette: fixing it quietly without telling 部長 → decide_again with the two remaining) → report
+#   (to 部長, keigo) → buchou: data fine, no rushed release before the holiday; fix in the new year (年明け) → buchou_more:
+#   reply to the customer, a notice on the site, a test added to the 手順書 → close (鈴木さん writes the reply) → end_line.
+# Grammar (coverage map, day 26; new notes, linked): g-te-ita (Vていた, vault "Vていた (oli tekemassa, tila menneessa)"):
+#   back, mail, since_plain, suzuki_confess, end_line and her typed since_q answer; g-no-ni-youto (V辞書形のに, vault
+#   "Vのに (kayttotarkoitus, kulutus)"): tool_ok, tool_plain, fix_time and her typed tool_q answer. 自動詞＋ている (outline
+#   review): ずれている (data_ok). Concessive のに is kept out of this quest so the two のに do not mix.
+# Carried over: 問い合わせ, 注文履歴, 障害, 設定, 手順書 (day15-incident), 報告 (day15-report), 気づく.
+# Registers: 鈴木さん polite and earnest (僕); 田中先輩 casual-polite (〜ね, 〜よ); 山本部長 plain and kind; the player polite to
+#   田中先輩 and 鈴木さん (casual answers are accepted too), keigo to 部長.
+# Etiquette point: many teams expect even a small bug to be reported before it is fixed (報告・相談), and avoid releasing
+#   right before a long holiday; fixing it quietly yourself can worry people later (hedged).
+# Reads: none. Flags set: none.
+# New canon (docs/canon.md "Day 26 bug"): the order-history screen showed orders placed after 9 p.m. with the next day's
+#   date (the screen added nine hours to Japan time again: a time-difference setting); the data was right; it had been
+#   happening since at least November; found through a customer's mail after the busy イブ night; 鈴木さん had noticed
+#   something odd in a test last week and said nothing; 部長: no release before the holiday, fix it in the new year; a notice
+#   on the site; 鈴木さん replies to the customer; a test goes into the 手順書.
+# Typed answers in full forms (使っている, ずれていた); the engine expands contractions and strips fillers and a final ね／よ.
+#   A bare はい／ツールです (tool_q) or 先月 (since_q) does not answer and is in no list; 今月から／昨日から contradict the
+#   November document and are rejected.
+# validate warnings kept: bare digits in the two tables (as in day15-incident's log); 九時半, 九時間, 六時半 (merged so they
+#   read くじはん／くじかん／ろくじはん; not JMdict headwords); 障害 (the authored gloss pin, as in day15-incident); せる and 直せる
+#   (the causative 安心させ in worry's hints and the potential 直せる in the etiquette note). Furigana is right for all of
+#   them (export); only 障害 is a teach word, and its card shows the gloss.
+id: day26-bug
+title: 昼・休みの前のバグ
+review: ai-checked
+start: back
+readings:
+  九時半: くじはん
+  九時: くじ
+  九時間: くじかん
+  六時半: ろくじはん
+  二十四日: にじゅうよっか
+  二十五日: にじゅうごにち
+  十一月: じゅういちがつ
+  一行: いちぎょう
+  一回: いっかい
+  年明け: としあけ
+  注文履歴: ちゅうもんりれき
+  手順書: てじゅんしょ
+  日本時間: にほんじかん
+  件名: けんめい
+  先月: せんげつ
+  時点: じてん
+  いつも通り: いつもどおり   # one JMdict entry (as always), as in day15-incident
+  # Bare digits in the two tables (12/24, 20:50, 1021 …) warn "not in dictionary": digits are left as written, as in
+  # day15-incident's log.
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  問い合わせ: 1598590                       # お客様からの問い合わせ: "inquiry", as in day15-incident
+  設定: { id: 1386060, sense: 2 }           # 時差の設定: "configuration; setup", as in day15-incident
+  障害: { gloss: "failure, outage (of a system)" }   # この前の障害, as in day15-incident
+  ずれる: { gloss: "to be off, to be out of alignment (a time, a date)" }   # JMdict 1006460 lists "to slide, to slip off" first
+  表示: { id: 1489610, sense: 2 }           # 画面の表示: "display; indication"
+  足す: { id: 1404700, sense: 1 }           # 九時間足す: "to add (numbers)"
+  変換: { id: 1510950, sense: 1 }           # 時間を変換する: "conversion"
+  起きる: { id: 1223640, sense: 3 }         # バグが起きる: "to occur", as in day15-incident
+  年明け: 1469220                           # "beginning of the year"
+  お知らせ: 1002420                         # サイトのお知らせ: "notice; notification"
+nodes:
+  back:
+    type: line
+    text: 金曜日、クリスマスの昼。会社はいつも通りだ。お昼から戻ると、鈴木さんが私の席の前で待っていた。
+    source: authored
+    hints:
+      ja: 今日は金曜日です。クリスマスですが、会社は休みではありません。昼ごはんのあと、席に戻ったら、鈴木さんがいました。
+      note: 「いつもどおり」＝いつもと同じ。「待っていた」＝私が戻った時、もう待っている最中だった（〜ていた）。
+      en: Friday, Christmas, midday. The office is the same as ever. When I get back from lunch, Suzuki is waiting in front of my desk.
+    teach: { grammar: [g-te-ita] }
+    next: suzuki_mail
+
+  suzuki_mail:
+    type: line
+    speaker: suzuki
+    text: あ、{player}さん。すみません、お客様から問い合わせのメールが来ているんです。ちょっと見てもらえますか。
+    source: authored
+    hints:
+      ja: お客様が、メールで質問をしてきました。鈴木さんは、いっしょに見てほしいと言っています。
+      note: 「問い合わせ」＝わからないことを聞くこと。「〜てもらえますか」＝〜してくれますか（ていねいなお願い）。
+      en: Ah, {player}. Sorry, we've had an inquiry email from a customer. Could you take a look?
+    teach: { words: [問い合わせ] }
+    next: mail
+
+  mail:
+    type: line
+    style: document
+    text: |-
+      件名：注文の日付について
+      昨日の夜、九時半ごろに注文しました。でも、あとで注文履歴を見たら、日付が二十五日になっていました。注文は大丈夫でしょうか。
+    source: authored
+    hints:
+      ja: お客様は、二十四日の夜に注文しました。でも、注文の記録を見ると、二十五日と書いてありました。心配しています。
+      note: 「件名」＝メールのタイトル。「日付」＝何月何日か。「〜になっていました」＝見た時には、もうそうなっていた（〜ていた）。
+      en: "Subject: About the date of my order. I placed an order last night at about half past nine. But when I looked at my order history afterwards, the date said the 25th. Is my order all right?"
+    teach: { words: [日付], grammar: [g-te-ita] }
+    next: worry
+
+  worry:
+    type: choice
+    speaker: suzuki
+    text: この前の障害みたいに、また何か消えていたら、どうしよう……。
+    source: authored
+    hints:
+      ja: 鈴木さんは、十四日の障害のように、またデータがなくなったのではないかと、心配しています。安心させましょう。
+      note: 「障害」＝システムが正しく動かなくなること。「〜みたいに」＝〜と同じように。「どうしよう」＝困った時の言葉。
+      en: What if something's gone missing again, like in the outage the other day...
+    teach: { words: [障害] }
+    options:
+      - { text: 大丈夫ですよ。まず、データベースを一緒に見てみましょう。, en: "It's all right. First, let's look at the database together.", next: db }
+      - { text: 落ち着いてください。データが消えたかどうか、確かめましょう。, en: "Calm down. Let's check whether any data was deleted.", next: db }
+
+  db:
+    type: line
+    style: document
+    text: |-
+      【データベースと画面】
+      注文番号　データベースの時間　画面の日付
+      1021　12/24 14:50　12/24
+      1022　12/24 21:30　12/25
+      1023　12/24 23:10　12/25
+      1024　12/25 08:15　12/25
+    source: authored
+    hints:
+      ja: 四つの注文があります。データベースの時間と、画面に出ている日付を、くらべています。午後三時より前の注文は、同じ日付です。
+      note: 「注文番号」＝注文につける番号。「画面」＝パソコンやスマホの、見るところ。
+      en: "[Database and screen] Order no. / database time / date on screen. 1021: 24 Dec 14:50 → 24 Dec. 1022: 24 Dec 21:30 → 25 Dec. 1023: 24 Dec 23:10 → 25 Dec. 1024: 25 Dec 08:15 → 25 Dec."
+    teach: { words: [画面] }
+    next: data_ok
+
+  data_ok:
+    type: line
+    text: データは消えていない。時間も正しい。ずれているのは、画面の表示だけだ。午後三時よりあとの注文が、次の日の日付になっている。
+    source: authored
+    hints:
+      ja: データはちゃんとあります。まちがっているのは、画面に出ている日付だけです。午後三時からあとの注文は、一日ずれています。
+      note: 「ずれる」＝正しい場所や時間から、少し動いてしまう。「表示」＝画面に出すこと、出ているもの。「〜ている」＝今の状態。
+      en: The data hasn't been deleted. The times are right too. The only thing that's off is what the screen shows. Orders placed after three in the afternoon show the next day's date.
+    teach: { words: [ずれる, 表示] }
+    next: tanaka
+
+  tanaka:
+    type: line
+    speaker: tanaka
+    text: どうしたの？……ああ、ちょうど九時間ずれてるね。画面が、日本時間にもう一回九時間足してるんだと思う。時差の設定のミスだね。
+    source: authored
+    hints:
+      ja: 田中先輩が来て、見てくれました。日本と世界の時間の差、九時間を、画面がもう一度足してしまっている、と考えています。
+      note: 「時差」＝国や場所による時間の差。日本は世界の標準の時間より九時間進んでいます。「足す」＝数をくわえる。「設定」＝機械やプログラムの、決めてある値。
+      en: What's up? ...Ah, it's exactly nine hours off. I think the screen is adding nine hours to Japan time a second time. It's a mistake in the time-zone setting.
+    teach: { words: [時差, 足す, 設定] }
+    next: tool_open
+
+  tool_open:
+    type: line
+    text: 私は「時間変換ツール」を開いて、データベースの時間を入れてみた。夜九時半の注文は、九時間足すと、次の日の朝六時半になる。
+    source: authored
+    hints:
+      ja: 時間を計算するプログラムを使いました。九時半に九時間を足すと、次の日の六時半です。だから、日付が次の日になります。
+      note: 「変換」＝ある形を、別の形に変えること。ここでは、ある国の時間を、ほかの国の時間に直すこと。
+      en: I open the "time conversion tool" and type in the database times. An order at half past nine at night, plus nine hours, becomes half past six the next morning.
+    teach: { words: [変換] }
+    next: tool_q
+
+  # The V辞書形のに target: 時間を変換するのに使います (what the tool is for). A noun + に (時間の変換に使います) or ために is
+  # correct Japanese and branches to tool_plain, which restates it with のに. Casual answers to 鈴木さん are accepted too.
+  # A bare 時間です／ツールです／便利です names no use and is in no list.
+  tool_q:
+    type: input
+    speaker: suzuki
+    text: そのツール、初めて見ました。何に使うんですか？
+    source: authored
+    hints:
+      ja: このツールで何をするか、説明しましょう。「時間を変換するのに使います」
+      note: 「辞書形＋のに使う」＝〜するために使う。「時間を変換する」「時差を確かめる」のように、動詞の辞書形のあとに「のに」をつけます。
+      en: I've never seen that tool before. What do you use it for?
+    accept:
+      - prefix: [時間を変換する, 時間を変える, 時差を確かめる, 時差を調べる, 時差を計算する, 時間を確かめる, 時間を調べる, 時間を計算する,
+          日本時間に変換する, 日本時間に直す, 時間を直す, 時差を見る,
+          これは時間を変換する, これは時差を確かめる, これは時差を調べる, これは時間を計算する, これは時間を確かめる,
+          このツールは時間を変換する, このツールは時差を確かめる, このツールは時差を調べる, このツールは時間を計算する]
+        core: [のに使います, のに使う, のに使うんです, のに使うんだ, のに使っています, のに使っている, のに使うツールです, のに使うツール,
+          のに便利です, のに便利, のに便利なんです, のに便利なツールです, のに役に立ちます, のに使えます, のにいいです]
+      - prefix: ['', これは, このツールは]
+        core: [世界の時間と日本の時間を比べるのに使います, 海外の時間を日本時間に変換するのに使います, 時差があるデータを確かめるのに使います]
+    next: tool_ok
+    branches:
+      - accept:
+          - prefix: ['', これは, このツールは]
+            core: [時間の変換に使います, 時間の変換に使う, 時差の確認に使います, 時差の確認に使う, 時間の計算に使います, 時間の計算に使う,
+              時差を確かめるために使います, 時差を確かめるために使う, 時間を変換するために使います, 時間を変換するために使う,
+              時差を確かめるためです, 時間を変換するためです, 時間を変換するツールです, 時間を変換するツール, 時差を調べるツールです,
+              時間を変換します, 時間を変換する, 時差を確かめます, 時差を調べます, 時間の変換です, 時差の確認です,
+              時間を変換するためのツールです, 時差を確かめるためのツールです, 時間の変換に便利です, 時差の確認に便利です]
+        next: tool_plain
+
+  tool_plain:
+    type: line
+    speaker: suzuki
+    text: なるほど。時間を変換するのに使うんですね。時差を確かめるのに便利そうです。
+    source: authored
+    hints:
+      ja: 鈴木さんは、ツールの使い方がわかりました。時間の差を調べる時に、役に立ちそうだと思っています。
+      note: 「辞書形＋のに使う」＝〜するために使う。「〜のに便利だ」＝〜する時に役に立つ。名詞なら「変換に使う」とも言えます。
+      en: I see. So you use it to convert times. It looks handy for checking time differences.
+    teach: { words: [便利], grammar: [g-no-ni-youto] }
+    next: old
+
+  tool_ok:
+    type: line
+    speaker: suzuki
+    text: へえ、時差を確かめるのに便利ですね。僕も使ってみます。
+    source: authored
+    hints:
+      ja: 鈴木さんは、このツールは時間の差を調べる時に役に立つ、と思いました。自分でも使うつもりです。
+      note: 「辞書形＋のに便利だ」＝〜する時に役に立つ。「〜てみます」＝ためしにします。
+      en: Huh, that's handy for checking time differences. I'll try using it too.
+    teach: { words: [便利], grammar: [g-no-ni-youto] }
+    next: old
+
+  old:
+    type: line
+    style: document
+    text: |-
+      【先月の注文】
+      注文番号　データベースの時間　画面の日付
+      0784　11/20 22:40　11/21
+      0785　11/20 10:05　11/20
+    source: authored
+    hints:
+      ja: 十一月の注文も見ました。夜十時四十分の注文が、次の日の日付になっています。今と同じです。
+      note: 「先月」＝この前の月。今は十二月なので、十一月のことです。
+      en: "[Last month's orders] Order no. / database time / date on screen. 0784: 20 Nov 22:40 → 21 Nov. 0785: 20 Nov 10:05 → 20 Nov."
+    teach: { words: [先月] }
+    next: since_q
+
+  # The Vていた target: 先月も、もうずれていました (the state was already there last month). A present-tense or plain answer
+  # (先月もずれています／同じです) is correct Japanese and branches to since_plain, which models the past state. Polite to
+  # 田中先輩; casual is accepted too. Bare 先月 does not answer; 今月から／昨日から contradict the document: no list.
+  since_q:
+    type: input
+    speaker: tanaka
+    text: いつから起きてたんだろう。先月の注文はどう？
+    source: authored
+    hints:
+      ja: 十一月の注文も、日付が次の日になっていました。前から、もうそうだったと言いましょう。「先月も、もうずれていました」
+      note: 「〜ていました」＝その時には、もうそうなっていた（状態の過去）。「もう」をつけると、「気づく前から」という意味になります。
+      en: I wonder since when this has been happening. How about last month's orders?
+    accept:
+      - prefix: ['', 先月も, 先月から, 先月の注文も, 先月の注文から, 十一月も, 十一月から, 十一月の注文も, 先月も、もう, 先月から、もう,
+          先月の注文も、もう, 十一月も、もう, 十一月から、もう, 先月にはもう, 十一月にはもう, もう, 前から, 前から、もう, 先月から、ずっと,
+          はい、先月も, はい、先月から, ずっと前から]
+        core: [ずれていました, 日付がずれていました, 起きていました, バグが起きていました, 次の日になっていました, 日付が次の日になっていました,
+          同じようにずれていました, ずれていた, 起きていた, 次の日になっていた, ずれていたみたいです, ずれていたんですね, 起きていたんですね,
+          ずれていたみたい, 起きていたみたいです, ずれていたと思います, ずれていたようです]
+    next: since_ok
+    branches:
+      - accept:
+          - prefix: ['', はい、]
+            core: [先月もずれています, 先月もずれている, 十一月もずれています, 先月の注文もずれています, 先月の注文もずれている,
+              先月も同じです, 先月も同じでした, 先月も同じ, 十一月も同じです, 十一月も同じ, 十一月もです, 同じです, 同じでした, 先月もです, 先月も,
+              先月も次の日になっています, 先月も次の日になってる, 先月からずれています, 先月から起きています, 先月からです,
+              十一月からです, 先月もずれました, 先月もありました, 先月もバグがあります]
+        next: since_plain
+
+  since_plain:
+    type: line
+    speaker: tanaka
+    text: 本当だ。じゃあ、先月の時点で、もうずれていたんだね。
+    source: authored
+    hints:
+      ja: 田中先輩も、十一月の注文を見ました。十一月には、もう同じまちがいがあった、と言っています。
+      note: 「〜の時点で」＝その時に。「もうずれていた」＝その時、もうずれた状態だった（〜ていた）。
+      en: You're right. So by last month it was already off.
+    teach: { grammar: [g-te-ita] }
+    next: since_ok
+
+  since_ok:
+    type: line
+    speaker: tanaka
+    text: 日付が一日違うだけだし、注文履歴を見るお客様は少ないから、今までだれも気づかなかったんだね。イブの夜は注文が多かったから、やっと見つかったんだ。
+    source: authored
+    hints:
+      ja: 日付が一日違うだけで、注文履歴を見る人も少ないので、だれもわかりませんでした。二十四日の夜はたくさん注文があったので、見つかりました。
+      note: 「気づく」＝見たり聞いたりして、わかる。「やっと」＝長い時間のあとで、ようやく。
+      en: The date is only one day off, and few customers look at their order history, so no one noticed until now. Christmas Eve night had lots of orders, so it finally got found.
+    teach: { words: [気づく] }
+    next: suzuki_confess
+
+  suzuki_confess:
+    type: line
+    speaker: suzuki
+    text: あの……実は先週、テストをしていた時に、僕も日付が少し変だなと思ったんです。でも、小さいことだと思って、言いませんでした。
+    source: authored
+    hints:
+      ja: 鈴木さんは、先週テストをしている最中に、おかしいと思いました。でも、だれにも話しませんでした。
+      note: 「〜ていた時に」＝〜している最中に（〜ていた）。「変だな」＝おかしいな。
+      en: Um... actually, last week, while I was testing, I thought the dates looked a bit strange too. But I thought it was a small thing, so I didn't say anything.
+    teach: { grammar: [g-te-ita] }
+    next: kohai_reply
+
+  kohai_reply:
+    type: choice
+    text: 鈴木さんは、申し訳なさそうな顔をしている。
+    source: authored
+    hints:
+      ja: 鈴木さんは、早く言わなかったことを、すまないと思っています。やさしく、次はどうしてほしいか伝えましょう。
+      note: 「申し訳なさそう」＝すまないと思っているように見える。
+      en: Suzuki looks apologetic.
+    options:
+      - { text: 気づいていたなんて、すごいですよ。次は、小さいことでも、すぐ言ってくださいね。, en: "You noticed it? That's great. Next time, tell me straight away, even if it's something small.", next: fix_time }
+      - { text: 大丈夫ですよ。小さいことでも、気になったら、いつでも聞いてくださいね。, en: "It's all right. Even small things: if something bothers you, ask me any time.", next: fix_time }
+
+  fix_time:
+    type: line
+    speaker: tanaka
+    text: 直すのは、設定を一行変えるだけだと思う。でも、ちゃんとテストするのに時間がかかるね。休みの前だし、どうする？
+    source: authored
+    hints:
+      ja: 直すことは簡単です。でも、正しく直ったか調べるのは、時間がかかります。もうすぐ年末の休みです。
+      note: 「一行」＝プログラムの一つの行。「辞書形＋のに時間がかかる」＝〜するために時間が要る。
+      en: Fixing it is probably just changing one line of the setting. But testing it properly will take time. And it's right before the holidays, so what do you want to do?
+    teach: { words: [一行], grammar: [g-no-ni-youto] }
+    next: decide
+
+  decide:
+    type: choice
+    text: どうするか、決めよう。
+    source: authored
+    hints:
+      ja: 小さいバグでも、上の人に知らせることが大切です。休みの前に、急いで直すかどうか、考えましょう。
+      note: 「報告」＝あったことを知らせること。「相談」＝どうするか、ほかの人と話して決めること。
+      en: Let's decide what to do.
+    options:
+      - { text: 部長に報告して、いつ直すか相談しましょう。, en: "Let's report it to the department head and discuss when to fix it.", next: report }
+      - { text: まずテストを書いて、それから部長に相談しましょう。, en: "Let's write a test first, then talk it over with the department head.", next: report }
+      - text: 小さいバグですから、部長には言わないで、今日こっそり直しておきます。
+        en: "It's a small bug, so I'll fix it quietly today without telling the department head."
+        next: decide_again
+        etiquette:
+          ja: 小さいバグでも、直す前に上の人に報告・相談するチームが多いです。長い休みの前に急いでリリースするのも、問題が起きた時に直せる人がいないので、避けることがよくあります。だまって直すと、あとで周りを心配させることがあります。
+          en: Many teams expect even a small bug to be reported and discussed before it's fixed, and often avoid rushing a release right before a long holiday, when no one is around to fix a new problem. Fixing it quietly on your own can worry people later.
+
+  # After the slip: only the two good options.
+  decide_again:
+    type: choice
+    text: ……やっぱり、部長に知らせたほうがいい。
+    source: authored
+    hints:
+      ja: 自分だけで決めないで、部長に話しましょう。
+      note: 「やっぱり」＝考えなおして、はじめに思ったとおり。「〜たほうがいい」＝そうするのがいい。
+      en: ...On second thought, I should let the department head know.
+    options:
+      - { text: 部長に報告して、いつ直すか相談しましょう。, en: "Let's report it to the department head and discuss when to fix it.", next: report }
+      - { text: まずテストを書いて、それから部長に相談しましょう。, en: "Let's write a test first, then talk it over with the department head.", next: report }
+
+  report:
+    type: line
+    text: 部長の席に行って、「注文履歴の日付の表示に、バグが見つかりました。データは正しいです」と報告した。
+    source: authored
+    hints:
+      ja: 部長に、見つけたまちがいのことを話しました。データはなくなっていないことも伝えました。
+      note: 「報告する」＝あったことを、上の人に知らせる。「バグ」＝プログラムのまちがい。
+      en: I go to the department head's desk and report, "We've found a bug in how dates are shown in the order history. The data itself is correct."
+    teach: { words: [報告, バグ] }
+    next: buchou
+
+  buchou:
+    type: line
+    speaker: yamamoto
+    text: 報告ありがとう。データが正しいなら、急がなくていい。休みの前に、あわててリリースするのはやめよう。年明けに直そう。
+    source: authored
+    hints:
+      ja: 部長は、データは大丈夫なので、今日すぐ直さなくてもいいと言っています。新しい年になってから直します。
+      note: 「急ぐ」＝早くしようとする。「あわてる」＝急いで、落ち着かない様子。「年明け」＝新しい年のはじめ。
+      en: Thanks for reporting it. If the data is correct, there's no need to hurry. Let's not rush out a release right before the holidays. We'll fix it in the new year.
+    teach: { words: [急ぐ, 年明け] }
+    next: buchou_more
+
+  buchou_more:
+    type: line
+    speaker: yamamoto
+    text: お客様には、注文は大丈夫だと返事をしておいて。サイトにも、お知らせを出そう。それから、この前みたいに、手順書にテストを一つ足しておこうか。
+    source: authored
+    hints:
+      ja: お客様に「注文は問題ありません」と答えます。ホームページでもみんなに知らせます。作業の説明書に、確かめることを一つ増やします。
+      note: 「返事」＝答え。「お知らせ」＝みんなに知らせる文。「手順書」＝仕事のやり方が書いてある書類。
+      en: Reply to the customer that their order is fine. Let's put up a notice on the site too. And, like last time, let's add one test to the procedure document.
+    teach: { words: [返事, お知らせ, 手順書] }
+    next: close
+
+  close:
+    type: line
+    speaker: suzuki
+    text: 休みの前に見つかって、よかったです。お客様への返事、僕が書いてみます。あとで見てもらえますか。
+    source: authored
+    hints:
+      ja: 鈴木さんは、年末の休みの前にわかってよかったと思っています。お客様へのメールを、自分で書くと言っています。
+      note: 「見つかる」＝さがしていたもの、知らなかったものが、わかる。「〜てみます」＝ためしにします。
+      en: I'm glad we found it before the holidays. I'll try writing the reply to the customer. Could you look it over afterwards?
+    next: end_line
+
+  end_line:
+    type: line
+    text: 小さなバグだったけど、先月から、もうずっと起きていた。年明けの仕事が、一つ増えた。
+    source: authored
+    hints:
+      ja: 大きな問題ではありませんでした。でも、十一月からずっとありました。新しい年にする仕事が、一つ多くなりました。
+      note: 「起きていた」＝その時には、もう起きている状態だった（〜ていた）。「増える」＝数が多くなる。
+      en: It was a small bug, but it had already been happening since last month. One more job for the new year.
+    teach: { words: [増える], grammar: [g-te-ita] }
+    next: done
+
+  done:
+    type: end

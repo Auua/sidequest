@@ -1,0 +1,360 @@
+# Day 47, 夕方 (Friday 15 January 2027, 小正月), on the way home from work: どんど焼き at 駅の近くの神社 (away place
+#   `town-shrine`, from the station door; not the 実家's `shrine` of day 33). All profiles.
+# Canon before today: the day-47 news (どんど焼き at the shrine near the station; the fire lit at 夕方四時); 佐藤さん
+#   (next door, older, warm, polite です／ます with 〜わね／〜のよ); 初詣 and おみくじ at the 実家's shrine (day 33,
+#   `omikuji_kept`: 第十二番 吉 folded in her wallet, or tied at the shrine); お餅 from 佐藤さん (day 27), お汁粉 (day 42).
+# Flow: arrive (she brought the small しめ飾り from her front door, having seen a poster at the station) → fire (the
+#   境内) → sato_hi (佐藤さん brought her decorations and last year's お守り) → greet (choice, both fine) → sato_explain
+#   (sending the gods off; mochi roasted on the fire: 無病息災) → sato_kannushi (the 神主 lit it at 四時: おつけになった;
+#   she went home for the mochi) → staff (神社の人: お持ちになった方は…; plastic and wire off first) → put (choice,
+#   etiquette: throwing it in as it is, bag and all → put_again with the two others; asking → staff_check) → put_ok →
+#   kakizome (burning 書き初め: the higher the paper flies, the better your handwriting) → omikuji (branch
+#   `omikuji_kept` = true → omikuji_line: a 吉 can stay in the wallet for the year) → mochi (bamboo sticks) → offer
+#   (typed: accepting the mochi; a polite decline branches to offer_insist) → roast → staff_warn (お焼きになる方は…) →
+#   eat → taste (choice, both fine) → sato_year (she has come every year since childhood) → walk (sato +1) → close.
+# Grammar: review g-o-ni-naru (existing note, day 38): sato_kannushi (おつけになった), staff (お持ちになった),
+#   staff_warn (お焼きになる). No new target here (the coverage map's day-47 targets are in day47-appraisal).
+# Registers: 佐藤さん polite with warm endings; 神社の人 (walk-on, literal label) polite keigo to visitors; the player
+#   です／ます to both.
+# Etiquette point: at a どんど焼き, only straw, paper and wood go in the fire; plastic, vinyl and wire are taken off
+#   first, and rules for bags differ by shrine, so asking is safest (hedged).
+# Relationships: sato +1 (walk). Reads: omikuji_kept (day33-hatsumode; unset or false: no おみくじ line).
+# Flags set: none.
+# validate warnings kept: お気 (お気をつけください in staff_warn; read おき correctly, not taught); しめ飾り (authored gloss
+#   under senses: JMdict's only sense is the act of decorating; reading しめかざり is right).
+# New canon (docs/canon.md "Day 47 dondo"): she had hung a small しめ飾り (with a little plastic mandarin) on her front
+#   door at the year end; see there.
+id: day47-dondo
+title: 夕方・どんど焼き
+review: ai-checked
+start: arrive
+readings:
+  どんど焼き: どんどやき
+  しめ飾り: しめかざり
+  お飾り: おかざり
+  お守り: おまもり
+  境内: けいだい
+  神主: かんぬし
+  神様: かみさま
+  無病息災: むびょうそくさい
+  書き初め: かきぞめ
+  針金: はりがね
+  お餅: おもち
+  一本: いっぽん
+  四時: よじ
+  一年: いちねん
+  きつね色: きつねいろ
+  二人: ふたり
+  一口: ひとくち
+  お送り: { reading: おおくり, base: 送る }   # 神様をお送りする (お〜する)
+  書け: { reading: かけ, base: 書く }         # 字がきれいに書ける (hints)
+  過ごせ: { reading: すごせ, base: 過ごす }   # 元気に過ごせそうだ
+senses:
+  # The sense each word has in this scene; see AUTHORING "Readings and the dictionary".
+  字: { id: 1315130, sense: 2 }       # 字が上手になる: "handwriting; penmanship"
+  周り: { id: 1604290, sense: 2 }     # 火の周り: "surroundings"
+  かざす: { id: 1634190, sense: 2 }   # 火にかざす: "to hold over something (e.g. towards a fire)"
+  しめ飾り: { gloss: "New Year straw decoration (hung on the front door)" }   # JMdict's only sense is the act of decorating
+nodes:
+  arrive:
+    type: line
+    text: 金曜日、仕事の帰り。駅の近くの神社で、今日はどんど焼きがある。駅でポスターを見たので、年末に玄関に飾った小さいしめ飾りを、今朝、紙袋に入れて持ってきた。
+    source: authored
+    hints:
+      ja: 仕事のあと、駅の近くの神社に行きます。お正月の飾りを燃やす行事があります。自分のしめ飾りを持ってきました。
+      note: 「どんど焼き」＝お正月の飾りを集めて燃やす行事。「しめ飾り」＝お正月に玄関などに飾る、わらで作った飾り。「帰り」＝帰る途中。
+      en: Friday, on the way home from work. Today there's a dondo-yaki at the shrine near the station. I'd seen a poster at the station, so this morning I put the little New Year straw decoration I'd hung on my front door at the end of the year into a paper bag and brought it along.
+    teach: { words: [どんど焼き, しめ飾り, 帰り] }
+    next: fire
+
+  fire:
+    type: line
+    text: 鳥居をくぐると、境内の真ん中で、大きな火が燃えていた。火の周りに、たくさんの人が集まっている。
+    source: authored
+    hints:
+      ja: 神社に入ると、大きな火がありました。人がたくさんいます。
+      note: 「鳥居」＝神社の入り口にある門。「くぐる」＝下を通る。「境内」＝神社やお寺の中の場所。「燃える」＝火がついて、焼ける。
+      en: When I passed under the torii gate, a big fire was burning in the middle of the shrine grounds. Lots of people had gathered around it.
+    teach: { words: [境内, 燃える, 周り] }
+    next: sato_hi
+
+  sato_hi:
+    type: line
+    speaker: sato
+    text: あら、{player}さん！ お仕事の帰り？ 私も、うちのお飾りと、去年のお守りを持ってきたのよ。
+    source: authored
+    hints:
+      ja: 佐藤さんに会いました。佐藤さんも、お正月の飾りと古いお守りを持ってきました。
+      note: 「お飾り」＝ここでは、お正月の飾り。「お守り」＝神社でもらう、悪いことから守ってくれる小さい物。
+      en: Oh, it's you! On your way home from work? I've brought our decorations too, and last year's charm.
+    teach: { words: [お守り] }
+    next: greet
+
+  # Both greetings are fine (no slip).
+  greet:
+    type: choice
+    text: 佐藤さんは、大きな紙袋を持っている。
+    source: authored
+    hints:
+      ja: 佐藤さんに、あいさつをしましょう。夕方なので「こんばんは」です。
+      note: 夕方から夜のあいさつは「こんばんは」。
+      en: Mrs Sato is holding a big paper bag.
+    options:
+      - { text: こんばんは。私も、玄関のしめ飾りを持ってきました。, en: "Good evening. I've brought the decoration from my front door too.", next: sato_explain }
+      - { text: 佐藤さん、こんばんは。佐藤さんも来ていたんですね。, en: "Good evening, Mrs Sato. So you came too.", next: sato_explain }
+
+  sato_explain:
+    type: line
+    speaker: sato
+    text: どんど焼きはね、お正月の飾りを燃やして、神様をお送りするの。この火で焼いたお餅を食べると、一年、病気をしないって言われているのよ。無病息災ね。
+    source: authored
+    hints:
+      ja: お正月の飾りを燃やして、神様に帰ってもらいます。この火で焼いたお餅を食べると、元気でいられます。
+      note: 「神様」＝神社にいる、人よりずっと上の存在。「無病息災」＝病気をしないで、元気でいること。「〜って言われている」＝みんなが〜と言う。
+      en: Dondo-yaki is where you burn the New Year decorations and see the gods off. They say if you eat mochi roasted on this fire, you won't fall ill all year. Good health, you know.
+    teach: { words: [神様, 無病息災] }
+    next: sato_kannushi
+
+  sato_kannushi:
+    type: line
+    speaker: sato
+    text: 火は夕方の四時に、神主さんがおつけになったの。私はその時に一度来て、お餅を取りに、うちに帰ったのよ。
+    source: authored
+    hints:
+      ja: 四時に、神主さんが火をつけました。佐藤さんは四時に来て、お餅を取りに帰りました。
+      note: 「神主」＝神社で神様にお仕えする人。「おつけになる」＝「つける」の尊敬語（お〜になる）。
+      en: The priest lit the fire at four this afternoon. I came along then, and went back home to fetch the mochi.
+    teach: { words: [神主], grammar: [g-o-ni-naru] }
+    next: staff
+
+  staff:
+    type: line
+    speaker: 神社の人
+    text: お飾りをお持ちになった方は、こちらへどうぞ。ビニールや針金は、外してからお入れください。
+    source: authored
+    hints:
+      ja: 飾りを持ってきた人は、こちらに来てください。ビニールや針金は、取ってから火に入れてください。
+      note: 「お持ちになる」＝「持つ」の尊敬語。「針金」＝金属でできた、細い糸のような物。「外す」＝ついている物を取る。
+      en: Those who've brought decorations, this way please. Please take off any plastic or wire before you put them in.
+    teach: { words: [針金, 外す], grammar: [g-o-ni-naru] }
+    next: put
+
+  put:
+    type: choice
+    text: 私のしめ飾りには、小さいみかんの飾りがついている。プラスチックみたいだ。どうしよう？
+    source: authored
+    hints:
+      ja: 神社の人の言ったことを思い出しましょう。分からない時は、聞くこともできます。
+      note: 「プラスチック」＝燃やすと、いやなにおいや煙が出る材料。「〜みたいだ」＝〜のように見える。
+      en: My decoration has a little mandarin ornament on it. It looks like plastic. What should I do?
+    options:
+      - text: すみません、このみかんの飾りも、一緒に入れてもいいですか。
+        en: "Excuse me, can I put this mandarin ornament in with it?"
+        next: staff_check
+      - text: みかんの飾りを外して、わらの部分だけ火に入れる。
+        en: Take off the mandarin and put just the straw part in the fire.
+        next: put_ok
+      - text: そのまま、紙袋ごと火に入れる。
+        en: Put it in just as it is, paper bag and all.
+        next: put_again
+        etiquette:
+          ja: どんど焼きで燃やすのは、ふつう、わらや紙や木でできた物です。プラスチックやビニール、針金は、外してから入れるように言われることが多いです。袋をどうするかは神社によってちがうので、分からない時は聞くと安心です。
+          en: At a dondo-yaki the fire is usually for things made of straw, paper or wood. You're generally asked to take off plastic, vinyl and wire first. What to do with the bag differs from shrine to shrine, so if you're not sure, it's safest to ask.
+
+  put_again:
+    type: choice
+    text: 神社の人は、ビニールや針金は外すように言っていた。もう一度考えよう。
+    source: authored
+    hints:
+      ja: プラスチックの物は、外してから入れます。神社の人に聞いてもいいです。
+      note: 「〜ように言う」＝人に「〜てください」とお願いする（話を伝える形）。
+      en: The shrine helper said to take off any plastic or wire. I'll think again.
+    options:
+      - text: すみません、このみかんの飾りも、一緒に入れてもいいですか。
+        en: "Excuse me, can I put this mandarin ornament in with it?"
+        next: staff_check
+      - text: みかんの飾りを外して、わらの部分だけ火に入れる。
+        en: Take off the mandarin and put just the straw part in the fire.
+        next: put_ok
+
+  staff_check:
+    type: line
+    speaker: 神社の人
+    text: ああ、これはプラスチックですね。燃えないので、外してください。外した物は、こちらの箱にどうぞ。
+    source: authored
+    hints:
+      ja: みかんの飾りはプラスチックなので、燃やしません。箱に入れます。
+      note: 「燃えない」＝火をつけても、焼けない（ここでは、燃やしてはいけない物）。「箱」＝物を入れる入れ物。
+      en: Ah, this one's plastic. It won't burn, so please take it off. You can put what you take off in this box.
+    next: put_ok
+
+  put_ok:
+    type: line
+    text: みかんの飾りを外して、しめ飾りを火に入れた。わらが、ぱちぱちと音を立てて燃えていく。一年、ありがとうございました。
+    source: authored
+    hints:
+      ja: しめ飾りを火に入れました。わらが燃えています。心の中でお礼を言いました。
+      note: 「わら」＝米を作った後の、かわいた草。「ぱちぱち」＝物が燃える時の小さい音。「音を立てる」＝音を出す。
+      en: I took off the mandarin and put the decoration in the fire. The straw crackled as it burned. Thank you for the year.
+    teach: { words: [わら, 音] }
+    next: kakizome
+
+  kakizome:
+    type: line
+    speaker: sato
+    text: 見て、子どもたちが書き初めを入れているわ。燃えた紙が高く上がると、字が上手になるって言うのよ。
+    source: authored
+    hints:
+      ja: 子どもたちが、お正月に書いた字を燃やしています。紙が高く上がると、字が上手になります。
+      note: 「書き初め」＝新しい年に初めて、筆で字を書くこと。また、その紙。「字」＝書いた文字。
+      en: Look, the children are putting in their New Year calligraphy. They say if the burning paper flies up high, your handwriting gets better.
+    teach: { words: [書き初め, 字] }
+    next: omikuji
+
+  # omikuji_kept (day33-hatsumode): true = her 吉 is folded in her wallet; false or unset: nothing is said.
+  omikuji:
+    type: branch
+    if: { flag: omikuji_kept, equals: true }
+    then: omikuji_line
+    else: mochi
+
+  omikuji_line:
+    type: line
+    text: 財布の中には、元日に引いた吉のおみくじが入っている。佐藤さんに話すと、「吉なら、一年お財布に入れておいてもいいのよ。お守りの代わりね」と笑った。
+    source: authored
+    hints:
+      ja: 財布に、初詣のおみくじがあります。佐藤さんは、そのまま持っていていいと言いました。
+      note: 「引く」＝ここでは、おみくじを一枚取る。「〜の代わり」＝〜のかわりになる物。
+      en: "In my wallet is the 'good luck' fortune I drew on New Year's Day. When I told Mrs Sato, she laughed: \"If it's good luck, you can keep it in your wallet for the year. Like a charm.\""
+    teach: { words: [財布, 代わり] }
+    next: mochi
+
+  mochi:
+    type: line
+    speaker: sato
+    text: さあ、お餅を焼きましょう。長い竹の棒の先にお餅をつけて、火にかざすのよ。
+    source: authored
+    hints:
+      ja: 竹の棒にお餅をつけて、火の近くで焼きます。
+      note: 「竹」＝中が空で、まっすぐ高くのびる植物。「棒」＝長くて細い木など。「かざす」＝手や物を、何かの上や前に出して持つ。
+      en: Right, let's roast the mochi. You put it on the end of a long bamboo stick and hold it over the fire.
+    teach: { words: [竹, 棒, かざす] }
+    next: offer
+
+  # Accepting the mochi (ありがとうございます／いただきます…). A polite decline (大丈夫です、結構です、遠慮しておきます)
+  # is correct Japanese too and branches to offer_insist. A bare はい／いいえ answers nothing.
+  offer:
+    type: input
+    speaker: sato
+    text: 多めに持ってきたから、{player}さんも一本どうぞ。
+    source: authored
+    hints:
+      ja: お餅をもらいます。「ありがとうございます。いただきます」。
+      note: 人から食べ物をもらう時は「いただきます」。「多め」＝少し多く。「一本」＝長い物を数える言葉。
+      en: I brought extra, so have one too.
+    accept:
+      - ありがとうございます。いただきます
+      - prefix: ['', じゃあ, では, わあ, うれしい, わあうれしい, うれしいです, 本当ですか, ありがとうございます, 本当ですかありがとうございます, うれしいですありがとうございます]
+        core: [いただきます, 一本いただきます, お言葉に甘えていただきます, ありがとうございます, ありがとうございますいただきます, じゃあ遠慮なくいただきます, 遠慮なくいただきます]
+    next: roast
+    branches:
+      - accept:
+          - prefix: ['', いえ, いいえ, そんな, 悪いので, 私は]
+            core: [大丈夫です, 結構です, 遠慮しておきます, 大丈夫です、ありがとうございます, 結構です、ありがとうございます, 佐藤さんが食べてください]
+        next: offer_insist
+
+  offer_insist:
+    type: line
+    speaker: sato
+    text: 遠慮しないで。無病息災のお餅なんだから、ね？
+    source: authored
+    hints:
+      ja: 佐藤さんは、遠慮しないで食べてほしいです。
+      note: 「遠慮する」＝相手のことを考えて、もらったりしたりしない。「遠慮しないで」＝気にしないで、どうぞ。
+      en: Don't be shy. It's the good-health mochi, after all.
+    teach: { words: [遠慮] }
+    next: roast
+
+  roast:
+    type: line
+    text: 一本受け取って、二人で火のそばに立って、お餅を焼いた。顔が熱い。お餅が少しずつふくらんで、きつね色になってきた。
+    source: authored
+    hints:
+      ja: お餅を火の近くで焼きました。お餅が大きくなって、茶色になりました。
+      note: 「受け取る」＝もらう。「ふくらむ」＝中から大きくなる。「きつね色」＝きつねのような、うすい茶色（よく焼けた色）。
+      en: I took one, and we stood by the fire together roasting the mochi. My face was hot. Little by little the mochi puffed up and turned golden brown.
+    teach: { words: [ふくらむ, きつね色] }
+    next: staff_warn
+
+  staff_warn:
+    type: line
+    speaker: 神社の人
+    text: お餅をお焼きになる方は、火に近づきすぎないよう、お気をつけください。
+    source: authored
+    hints:
+      ja: お餅を焼く人は、火の近くに行きすぎないでください。気をつけてください。
+      note: 「お焼きになる」＝「焼く」の尊敬語。「近づく」＝近くに行く。「〜すぎる」＝〜が多すぎる。
+      en: Those roasting mochi, please be careful not to get too close to the fire.
+    teach: { words: [近づく], grammar: [g-o-ni-naru] }
+    next: eat
+
+  eat:
+    type: line
+    speaker: sato
+    text: 焼けたわね。熱いから、気をつけて食べてね。……ああ、おいしい。
+    source: authored
+    hints:
+      ja: お餅が焼けました。熱いので、気をつけます。
+      note: 「焼ける」＝焼いて、食べられるようになる。
+      en: They're done. They're hot, so be careful. ...Mm, delicious.
+    next: taste
+
+  # Both are fine (no slip).
+  taste:
+    type: choice
+    text: 一口食べてみた。
+    source: authored
+    hints:
+      ja: お餅の味を、佐藤さんに話しましょう。
+      note: 「一口」＝口に一回入れる分。
+      en: I took a bite.
+    options:
+      - { text: 香ばしくて、おいしいです！, en: "It's nice and toasty, delicious!", next: sato_year }
+      - { text: 外はかりかりで、中はやわらかいですね。, en: "It's crispy outside and soft inside.", next: sato_year }
+
+  sato_year:
+    type: line
+    speaker: sato
+    text: よかった。私ね、子どものころから、毎年このどんど焼きに来ているの。昔は、近所の子どもたちと一緒に、竹を集めるのを手伝ったのよ。
+    source: authored
+    hints:
+      ja: 佐藤さんは、子どもの時から毎年来ています。子どもの時は、竹を集めるのを手伝いました。
+      note: 「昔」＝ずっと前。「近所」＝家の近く。「集める」＝一つの所に持ってくる。
+      en: I'm glad. You know, I've come to this dondo-yaki every year since I was a child. Back then I used to help gather the bamboo with the other neighbourhood kids.
+    teach: { words: [昔, 近所] }
+    next: walk
+
+  walk:
+    type: line
+    speaker: sato
+    text: もう暗いし、寒いわね。一緒に帰りましょうか。
+    source: authored
+    hints:
+      ja: 佐藤さんは、一緒に帰ろうと言っています。
+      note: 「〜し」＝理由をいくつか言う時の形。「〜ましょうか」＝一緒にしようと言う。
+      en: It's dark now, and cold. Shall we head home together?
+    effects: { relationships: { sato: 1 } }
+    next: close
+
+  close:
+    type: line
+    text: 体の中まで温かくなって、二人でグリーンハイツまで歩いて帰った。今年も一年、元気に過ごせそうだ。
+    source: authored
+    hints:
+      ja: 体が温かくなりました。佐藤さんと一緒に、アパートまで歩きました。
+      note: 「過ごす」＝時間を送る。「〜そうだ」＝そうなると思う（様子を見て言う）。
+      en: Warm right through, the two of us walked back to Green Heights together. I think I'll get through this year in good health too.
+    next: done
+
+  done:
+    type: end

@@ -1,0 +1,326 @@
+# Day 169, 朝 at the town station (Monday 17 May 2027; all profiles; C T). Story ruling 2: a sudden shower at the
+#   station on the way to work. The forecast said showers, so she walked instead of cycling, and then left her
+#   折りたたみ傘 in the 玄関. The station's 貸し傘 (chosen for this build): at the 改札's 窓口, a 保証金 of 五百円 per
+#   umbrella, paid back when it is returned; return within 一週間 to the same window. Started in April because the
+#   ビニール傘 left on trains keep increasing (ekiin). The station's 売店 has sold out of ビニール傘.
+# Canon before today: she cycles to the station on fine days since day 143 (her 水色 bicycle); the usual 八時十分
+#   train (day 143); the 忘れ物センター inside the gates (day 80; not used here). News 169: 梅雨入り expected around the end of
+#   May (earlier than usual); this week sudden short heavy showers even after clear mornings, mostly in the afternoon.
+# Flow: open (八時; walked; the sky goes dark at the 北口) → rain (a downpour; the 折りたたみ傘 left at home) →
+#   announce (雨のため、五分ほどの遅れ: target) → think → c_what (choice; etiquette: taking a ビニール傘 from the
+#   傘立て → slip_reply → c_what_again; the 売店 → kiosk (sold out; points to the 窓口)) → poster (document) →
+#   ekiin_hi → ask_q (typed: 傘を借りたいんですが and many forms) → ekiin_ok (保証金) → c_pay (choice, both fine) →
+#   ekiin_why (増える一方: target) → ekiin_why2 → c_react (choice, both fine) → ekiin_return (可能性がある: target) →
+#   announce2 (雨のため: target) → queue (長くなる一方: target) → train → close → done.
+# Grammar (all-profile nodes, no variants):
+#   g-tame-genin: announce (大雨のため、…遅れが出ております), announce2 (雨のため、床が滑りやすく…).
+#   g-ippou-da: ekiin_why (ビニール傘が、増える一方でして), queue (列は、長くなる一方だった).
+#   g-kanousei: ekiin_return (午後も、また降る可能性があるそうですから), think (夕方、雷雨になる可能性もある).
+# Registers: the 駅員 and the announcements in polite service Japanese; the 売店の人 polite and friendly; the player
+#   polite. No casual player lines, so no male variants.
+# Etiquette point (hedged): the ビニール傘 in a 傘立て all look alike, but each belongs to someone; taking one that
+#   is not yours, even "just borrowing", is taking someone else's umbrella.
+# Typed: ask_q (asking to borrow an umbrella: 借りたい／貸してください／貸していただけますか／貸し傘をお願いします,
+#   with and without 一本 and a short reason; 買いたい and bare はい rejected).
+# validate warnings kept: merged times and counts (八時, 五分, 五百円, 一週間, 一本, 二番線) and
+#   kuromoji splits in hints and options.
+# Reads: none. Flags set: none.
+# New canon: the station's 貸し傘 (保証金 五百円, back on return; within a week to the same window; since April);
+#   the umbrella is bright yellow with a 「駅の貸し傘」 sticker on the handle; the 八時十分 train came five minutes late.
+id: day169-umbrella
+title: 朝・駅のにわか雨
+review: ai-checked
+start: open
+readings:
+  八時: はちじ
+  五分: ごふん
+  五百円: ごひゃくえん
+  五百円玉: ごひゃくえんだま
+  一週間: いっしゅうかん
+  一本: いっぽん
+  二番線: にばんせん
+  北口: きたぐち
+  四月: しがつ
+  貸し傘: かしがさ
+  折りたたみ傘: おりたたみがさ
+  傘立て: かさたて
+  売り切れ: うりきれ
+  土砂降り: どしゃぶり
+  小降り: こぶり
+  雷雨: らいう
+  天気予報: てんきよほう
+  保証金: ほしょうきん
+  月曜日: げつようび
+  柄: え
+  ビニール傘: びにーるがさ
+senses:
+  貸し傘: { gloss: "umbrella lent out (e.g. by a station or shop)" }
+  柄: 1508290                          # 傘の柄 (え): "handle, grip"
+  窓口: 1401420
+  遅れ: 1422020
+  列: { id: 1558330, sense: 1 }        # 人の列: "row, line"
+  預かる: { id: 1544970, sense: 1 }    # 保証金をお預かりします: "to look after, to keep"
+nodes:
+  open:
+    type: line
+    text: 月曜日の朝、八時。晴れていたけれど、天気予報で、今週は急なにわか雨が多いと言っていたので、自転車をやめて、歩いて駅まで来た。北口に着いたとたん、空が急に暗くなった。
+    source: authored
+    hints:
+      ja: 朝は晴れていました。でも、天気予報で、今週は急に雨が降ることが多いと聞きました。だから、自転車ではなく、歩いて来ました。駅に着くと、空が暗くなりました。
+      note: 「にわか雨」＝急に降り出して、すぐやむ雨。「〜たとたん」＝〜した、ちょうどその時。
+      en: Monday morning, eight o'clock. It was sunny, but the forecast said there'd be lots of sudden showers this week, so I left the bike and walked to the station. The moment I reached the north exit, the sky suddenly went dark.
+    teach: { words: [にわか雨, 天気予報] }
+    next: rain
+
+  rain:
+    type: line
+    text: ザーッと音がして、大粒の雨が降り出した。駅の屋根の下に、人がどんどん集まってくる。……あ。折りたたみ傘を、玄関に置いたまま出てきてしまった。
+    source: authored
+    hints:
+      ja: 急に、強い雨が降り始めました。みんな、駅の屋根の下に来ます。でも、私は、小さい傘を家に忘れました。
+      note: 「降り出す」＝降り始める。「大粒」＝大きいつぶ。「〜たまま」＝そのようすを変えないで。
+      en: With a whoosh, big drops start pouring down. More and more people crowd in under the station roof. ...Oh. I've come out and left my folding umbrella sitting in the entryway.
+    teach: { words: [降り出す, 屋根, 折りたたみ傘] }
+    next: announce
+
+  announce:
+    type: line
+    speaker: アナウンス
+    text: お客様にお知らせいたします。ただいま、大雨のため、電車に五分ほどの遅れが出ております。ご迷惑をおかけいたしますが、ご了承ください。
+    source: authored
+    hints:
+      ja: 雨がひどいので、電車が五分ぐらい遅れています。すみません、という放送です。
+      note: 「〜のため」＝ここでは、原因。「雨で」と同じですが、お知らせや放送で使う、かたい言い方です。「遅れ」＝遅れること。
+      en: "Attention, please. Due to heavy rain, trains are currently running about five minutes late. We apologise for the inconvenience and ask for your understanding."
+    teach: { words: [遅れ, 迷惑], grammar: [g-tame-genin] }
+    next: think
+
+  think:
+    type: line
+    text: 五分の遅れなら、会社には間に合う。でも、天気予報では、夕方、雷雨になる可能性もあると言っていた。傘なしで一日すごしたら、びしょ濡れになってしまう。
+    source: authored
+    hints:
+      ja: 会社には、遅れません。でも、夕方も、強い雨が降るかもしれません。傘がないと、とてもぬれてしまいます。
+      note: 「可能性もある」＝そうなるかもしれない（ほかのこともあるけれど）。「雷雨」＝雷といっしょに降る雨。「びしょぬれ」＝全部ぬれること。
+      en: Five minutes late, I'll still make it to work. But the forecast also said there could be thunderstorms this evening. A whole day without an umbrella and I'll be soaked.
+    teach: { words: [雷雨, びしょ濡れ], grammar: [g-kanousei] }
+    next: c_what
+
+  # 売店 and 窓口 both fine; option 3 is the slip (taking someone's ビニール傘) → slip_reply → c_what_again.
+  c_what:
+    type: choice
+    text: 改札の横の傘立てには、ビニール傘が何本も立っている。どうしよう。
+    source: authored
+    hints:
+      ja: 傘がほしいです。どうしますか。
+      note: 「傘立て」＝傘を立てて置いておく所。「ビニール傘」＝透明な、安い傘。
+      en: There are several clear plastic umbrellas standing in the umbrella stand by the ticket gates. What shall I do?
+    teach: { words: [傘立て] }
+    options:
+      - { text: 駅の売店で、ビニール傘を買おう。, en: "I'll buy a plastic umbrella at the station kiosk.", next: kiosk }
+      - { text: 改札の窓口で、駅員さんに聞いてみよう。, en: "I'll ask the station staff at the ticket-gate window.", next: poster }
+      - text: ビニール傘は、どれも同じだし、一本借りていこう。あとで返せばいい。
+        en: "The plastic umbrellas all look the same. I'll borrow one and bring it back later."
+        next: slip_reply
+        etiquette:
+          ja: 傘立ての傘は、同じように見えても、どれもだれかの物です。「借りるだけ」のつもりでも、持ち主に聞かずに持っていくと、人の物を取ったことになります。
+          en: The umbrellas in a stand may look alike, but each one belongs to someone. Even if you only mean to borrow it, taking one without the owner's say-so is taking someone else's umbrella.
+
+  slip_reply:
+    type: line
+    speaker: 会社員の男性
+    text: あ、すみません、それ、僕の傘なんです。……ビニール傘って、みんな同じに見えますよね。
+    source: authored
+    hints:
+      ja: その傘は、この男の人の物でした。ビニール傘は、どれも同じに見えます。
+      note: 「僕の」＝僕の物。「〜に見える」＝見た感じが、〜のようだ。
+      en: Oh, sorry, that one's mine, actually. ...Plastic umbrellas all look the same, don't they?
+    next: c_what_again
+
+  c_what_again:
+    type: choice
+    text: 持ち主に、謝って傘を返した。自分の傘は、自分で何とかしよう。
+    source: authored
+    hints:
+      ja: 傘を返しました。ほかの方法を考えましょう。
+      note: 「持ち主」＝その物を持っている人。「何とかする」＝どうにかして、やってみる。
+      en: I apologise and hand the umbrella back to its owner. I'll have to sort out an umbrella of my own.
+    teach: { words: [持ち主] }
+    options:
+      - { text: 駅の売店で、ビニール傘を買おう。, en: "I'll buy a plastic umbrella at the station kiosk.", next: kiosk }
+      - { text: 改札の窓口で、駅員さんに聞いてみよう。, en: "I'll ask the station staff at the ticket-gate window.", next: poster }
+
+  kiosk:
+    type: line
+    speaker: 売店の人
+    text: すみません、ビニール傘は、さっき最後の一本が売れちゃって、売り切れなんです。改札の窓口で、傘を貸してくれますよ。
+    source: authored
+    hints:
+      ja: ビニール傘は、もうありません。でも、改札の窓口で、傘を借りられます。
+      note: 「売り切れ」＝全部売れて、もうないこと。「売れちゃって」＝売れてしまって。
+      en: Sorry, the last plastic umbrella went a moment ago, so we're sold out. They'll lend you an umbrella at the ticket-gate window, though.
+    teach: { words: [売り切れ, 窓口] }
+    next: poster
+
+  poster:
+    type: line
+    style: document
+    text: 【貸し傘のご案内】急な雨の時は、傘をお貸しします。改札の窓口でお申し出ください。保証金：一本五百円（傘をお返しいただく時に、お返しします）。一週間以内に、この駅の窓口へお返しください。
+    source: authored
+    hints:
+      ja: 急に雨が降った時、駅で傘を借りられます。五百円を払って、傘を返す時に、五百円が戻ってきます。一週間のうちに返します。
+      note: 「保証金」＝あとで返してもらう約束で、先にあずけるお金。「以内」＝その時間より長くならないで。「申し出る」＝自分から言う。
+      en: "[Umbrella loans] When it rains unexpectedly, we lend umbrellas. Please ask at the ticket-gate window. Deposit: ¥500 per umbrella (returned when you bring the umbrella back). Please return it to this station's window within one week."
+    teach: { words: [貸し傘, 保証金, 以内] }
+    next: ekiin_hi
+
+  ekiin_hi:
+    type: line
+    speaker: ekiin
+    text: おはようございます。どうされましたか。
+    source: authored
+    hints:
+      ja: 駅員さんが、「どうしましたか」と聞いています。
+      note: 「どうされましたか」＝「どうしましたか」のていねいな言い方。
+      en: Good morning. How can I help?
+    next: ask_q
+
+  # Target: asking to borrow an umbrella, many forms. 買いたい (buying), bare はい and 傘 alone are rejected.
+  ask_q:
+    type: input
+    text: 傘を借りたい、と駅員さんに言おう。
+    source: authored
+    hints:
+      ja: 「傘を借りたいんですが」と言いましょう。
+      note: 「借りる」＝人の物を、あとで返す約束で使う。「〜たいんですが」＝お願いを、やわらかく言う形。
+      en: I'll tell the station attendant I'd like to borrow an umbrella.
+    accept:
+      - prefix: ['', 傘を忘れてしまって、, 傘を忘れたので、, 傘がないので、, 傘を持っていないので、, 雨なので、]
+        core: [傘を借りたいんですが, 傘を借りたいんですけど, 傘を借りたいのですが, 傘を借りたいです, 傘を一本借りたいんですが, 傘を借りられますか, 傘を借りれますか, 傘を借りることはできますか, 傘を借りることってできますか, 傘を借りてもいいですか, 傘をお借りしたいんですが, 傘をお借りしたいのですが, 傘をお借りできますか, 傘を貸してください, 傘を一本貸してください, 傘を貸していただけますか, 傘を貸していただけませんか, 傘を貸していただけないでしょうか, 傘を貸してもらえますか, 傘を貸してもらえませんか, 傘を貸してもらえないでしょうか, 傘を貸していただきたいんですが, 傘を貸してほしいんですが, 傘を一本お願いします]
+      - prefix: ['']
+        core: [傘借りたいんですが, 傘借りたいんですけど, 傘借りたいのですが, 傘借りたいです, 傘一本借りたいんですが, 傘借りられますか, 傘借りれますか, 傘借りることはできますか, 傘借りることってできますか, 傘借りてもいいですか, 傘お借りしたいんですが, 傘お借りしたいのですが, 傘お借りできますか, 傘貸してください, 傘一本貸してください, 傘貸していただけますか, 傘貸していただけませんか, 傘貸していただけないでしょうか, 傘貸してもらえますか, 傘貸してもらえませんか, 傘貸してもらえないでしょうか, 傘貸していただきたいんですが, 傘貸してほしいんですが, 傘一本お願いします]
+      - prefix: ['', 傘を忘れてしまって、, 傘がないので、]
+        core: [貸し傘をお願いします, 貸し傘を一本お願いします, 貸し傘を借りたいんですが, 貸し傘を借りたいです, 貸し傘を使いたいんですが, 貸し傘を借りられますか]
+    next: ekiin_ok
+
+  ekiin_ok:
+    type: line
+    speaker: ekiin
+    text: はい、貸し傘ですね。では、保証金を五百円お預かりします。傘をお返しいただく時に、五百円をお返しします。
+    source: authored
+    hints:
+      ja: 五百円を払います。傘を返す時、五百円は戻ってきます。
+      note: 「お預かりします」＝あとで返すお金や物を、受け取って持っておく、というていねいな言い方。
+      en: Certainly, a loan umbrella. Then I'll take a ¥500 deposit. When you bring the umbrella back, we'll return the ¥500.
+    teach: { words: [預かる] }
+    next: c_pay
+
+  # Both fine (not tracked).
+  c_pay:
+    type: choice
+    text: 財布を出した。
+    source: authored
+    hints:
+      ja: 五百円を払いましょう。どちらを選んでもいいです。
+      note: 「財布」＝お金を入れて持ち歩く物。
+      en: I take out my purse.
+    options:
+      - { text: はい、五百円です。よろしくお願いします。, en: "Here's ¥500. Thank you.", next: ekiin_why }
+      - { text: 助かります。五百円玉で、お願いします。, en: "That's a lifesaver. Here's a ¥500 coin.", next: ekiin_why }
+
+  ekiin_why:
+    type: line
+    speaker: ekiin
+    text: ありがとうございます。こちらです。……この貸し傘、四月から始めたんですよ。電車に置き忘れられるビニール傘が、増える一方でして。
+    source: authored
+    hints:
+      ja: 駅員さんが、黄色い傘をくれました。電車に忘れるビニール傘が、どんどん増えています。それで、四月から、貸し傘を始めました。
+      note: 「増える一方」＝どんどん増え続けて、止まらない。「置き忘れる」＝どこかに置いて、持って帰るのを忘れる。「〜でして」＝〜で（ていねいな話し言葉）。
+      en: Thank you. Here you are. ...We only started these loan umbrellas in April. The number of plastic umbrellas people leave on the trains just keeps going up, you see.
+    teach: { words: [置き忘れる], grammar: [g-ippou-da] }
+    next: ekiin_why2
+
+  ekiin_why2:
+    type: line
+    speaker: ekiin
+    text: 忘れ物の傘は、取りに来る方が少ないので、結局、たくさん捨てることになるんです。それなら、使ったら返してもらえる傘を、ということで。
+    source: authored
+    hints:
+      ja: 忘れた傘を取りに来る人は、少ないです。だから、たくさんの傘を捨てます。それで、返す傘を用意しました。
+      note: 「結局」＝いろいろあって、最後には。「〜ということで」＝〜という考えで（理由をやわらかく言う）。
+      en: "Hardly anyone comes back for a forgotten umbrella, so in the end we throw a lot of them away. So we thought: why not umbrellas people can use and then give back?"
+    teach: { words: [結局, 捨てる] }
+    next: c_react
+
+  # Both fine (not tracked).
+  c_react:
+    type: choice
+    text: 黄色い大きな傘を受け取った。目立つ色だ。
+    source: authored
+    hints:
+      ja: 駅員さんに、何か言いましょう。どちらを選んでもいいです。
+      note: 「目立つ」＝ほかとちがって、すぐ目に入る。「受け取る」＝わたされた物を、もらう。
+      en: I take the big yellow umbrella. You can't miss the colour.
+    options:
+      - { text: いい仕組みですね。本当に助かりました。, en: "What a good system. You've really saved me.", next: ekiin_return }
+      - { text: 返せる傘なら、ゴミも減りますね。, en: "If people can return them, there's less rubbish too.", next: ekiin_return }
+
+  ekiin_return:
+    type: line
+    speaker: ekiin
+    text: そうなんです。お返しは、一週間以内に、この窓口へお願いします。天気予報では、午後も、また降る可能性があるそうですから、帰りまで、お持ちになっていてください。
+    source: authored
+    hints:
+      ja: 一週間のうちに、ここへ傘を返します。午後も、雨が降るかもしれないので、帰りまで持っていてください。
+      note: 「可能性がある」＝そうなるかもしれない（少しかたい言い方）。「お持ちになる」＝「持つ」の尊敬語。
+      en: That's the idea. Please bring it back to this window within a week. The forecast says it may well rain again this afternoon, so do keep it with you until you're on your way home.
+    teach: { grammar: [g-kanousei] }
+    next: announce2
+
+  announce2:
+    type: line
+    speaker: アナウンス
+    text: まもなく、二番線に、電車がまいります。雨のため、ホームの床が滑りやすくなっております。足元にご注意ください。
+    source: authored
+    hints:
+      ja: もうすぐ、電車が来ます。雨で、床が滑ります。気をつけて歩いてください。
+      note: 「〜のため」＝原因（放送のかたい言い方）。「滑る」＝ぬれた所などで、足がつるっと動く。「足元」＝足のあたり、歩く所。
+      en: The train will soon arrive at platform two. Due to the rain, the platform floor is slippery. Please mind your step.
+    teach: { words: [滑る, 足元], grammar: [g-tame-genin] }
+    next: queue
+
+  queue:
+    type: line
+    text: 改札を通る前に振り返ると、窓口の前には、傘を借りる人の列ができていた。外の雨は強くなるばかりで、列は、長くなる一方だった。
+    source: authored
+    hints:
+      ja: 窓口の前に、傘を借りる人が並んでいます。雨も強いので、並ぶ人は、どんどん増えています。
+      note: 「列」＝人が順番に並んだもの。「長くなる一方」＝どんどん長くなって、止まらない。「振り返る」＝後ろを見る。
+      en: "Before going through the gates I look back: there's a queue of people at the window waiting to borrow umbrellas. The rain outside only gets heavier, and the queue just keeps growing."
+    teach: { words: [列, 振り返る], grammar: [g-ippou-da] }
+    next: train
+
+  train:
+    type: line
+    text: いつもの電車は、五分遅れて来た。窓の外は、まだ土砂降りだ。傘の柄には、「駅の貸し傘」と書いたシールが貼ってある。
+    source: authored
+    hints:
+      ja: 電車は五分遅れました。外は、まだ強い雨です。傘の持つ所に、シールがあります。
+      note: 「土砂降り」＝とても強く降る雨。「柄」＝傘などの、手で持つ所。「貼る」＝紙やシールを、つける。
+      en: My usual train comes five minutes late. Outside the window it's still bucketing down. A sticker on the umbrella's handle says "Station loan umbrella".
+    teach: { words: [土砂降り, 柄] }
+    next: close
+
+  close:
+    type: line
+    text: 会社の駅に着くころには、雨は小降りになっていた。借りた傘のおかげで、ほとんどぬれないで会社に着いた。今度から、折りたたみ傘は、かばんに入れたままにしておこう。
+    source: authored
+    hints:
+      ja: 雨は弱くなりました。傘があったので、ぬれませんでした。これからは、小さい傘をいつもかばんに入れておきます。
+      note: 「小降り」＝雨や雪が、弱く降ること。「〜たままにしておく」＝そのようすを、変えないでおく。
+      en: By the time I reach the station near work, the rain has eased off. Thanks to the borrowed umbrella, I get to the office barely wet. From now on I'll just leave the folding umbrella in my bag.
+    teach: { words: [小降り] }
+    next: done
+
+  done:
+    type: end
