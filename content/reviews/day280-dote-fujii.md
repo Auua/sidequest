@@ -15,3 +15,7 @@ No Gemini in Build 40: the controller does the language review and records it wi
 - **Review points (no new targets):** g-fukugou-doushi on n_susuki (出始めていた), g-te-bakari-iru and g-temo-shouganai on f_break (過去問ばかり解いていて／部屋にいても、しょうがないので), g-you-na-ki-ga-suru on f_tombo (秋になったような気がします).
 - Pins: 穂 1514780/1, 解く 1198890/3 (solve), 止まる 1310620/3 (perch), 助かる 1344380/3, 戻る 1535880/2; glosses 月見団子, 単語カード.
 - Flags: none. Sources: authored.
+
+## Claude review (2027-01-02)
+
+Read in full. No changes. 七十四点 on Tuesday (ruling 1); five 団子 each for 佐藤さん and 藤井さん. Set `review: ai-checked`.

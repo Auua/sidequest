@@ -18,3 +18,7 @@ No Gemini in Build 40: the controller does the language review and records it wi
 - Pins: 十五夜 1334600, にぎわう 1463500/1, 積む 1382970/1, 巻く 1211200/2, 地方 1421450/1, かたい 1257110/1, まける 1497980/5, 代わり 1590770/3 (その代わり), お代 2695540, しまう 1305380/3, 承る 1349440/2, うす暗い 1475530 (うす暗かっ → base うす暗い), 様 1545790/1; glosses 月見団子, 予約票.
 - Flags: none. Relationships: none.
 - Sources: authored.
+
+## Claude review (2027-01-02)
+
+Read in full. No changes. 十五個 千二百円, pickup Wed 15 afternoon; the 14th branch (hard the next day) is a good R15 case; 関西's あんこ-wrapped 団子 is right. Set `review: ai-checked`.

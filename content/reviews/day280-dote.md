@@ -15,3 +15,7 @@ No Gemini in Build 40: the controller does the language review and records it wi
 - **Review points (no new targets; f-m only, the week's all-profile homes are elsewhere):** g-fukugou-doushi on n_susuki (出始めていた), g-nai-koto-wa-nai and g-totemo-nai on h_far (行けないことはないけど…とても行けないよな), g-ba-ii on h_meet (東口で待ち合わせればいい). Not repeated from day272-haruto-autumn (you-na-ki-ga-suru, nanka-nante there).
 - Pins: 穂 1514780/1, 平日 1507720/1, 羽 1171680/2 (wing), 止まる 1310620/3 (perch), 送る 1402730/2 (see off); gloss 月見団子. 十分 read じゅっぷん (minutes); the "enough" じゅうぶん is written in kana in c_meet to avoid the quest-wide override.
 - Flags: none. Sources: authored, tatoeba:9081010.
+
+## Claude review (2027-01-02)
+
+Read in full. No changes. The spot matches canon 232 (just downstream of the big 桜 before the second 橋); 月見町 an hour by train (news 110); 東口 ten minutes (news 234). Set `review: ai-checked`.

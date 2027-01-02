@@ -17,3 +17,7 @@ No Gemini in Build 40: the controller does the language review and records it wi
 - **Review points (no new targets; all-profile, every path):** g-you-to-shinai and g-tagaru on mama_calendar (離れようとしないのよ／会いたがってるのよ), g-ba-ii on mama_wait (教えてくれればいいから), g-nai-koto-wa-nai on chichi_harvest (一人でも、できないことはないんですが), g-kuse-ni on mama_bye (一番来てほしいくせにね).
 - Pins: あたり 1512080/2, 三連休 2660600 (merged reading), 手伝い 1328170/2, ひく 1169250/6 (風邪ひかない).
 - Flags: none. Sources: authored.
+
+## Claude review (2027-01-02)
+
+Read in full. One fix: the 予約票 was put in her purse (day279-depato, day280-dote), so she now takes it out of the purse and tucks it into the 手帳; gloss updated. 敬老の日 Mon 20 is the last day of a 三連休 (18–20 Sep 2027), right. Nothing decided about a visit. Set `review: ai-checked`.
