@@ -1,0 +1,380 @@
+# Day 279, 夕方 at 駅前のデパート's 地下一階 (Saturday 4 September 2027; station slot `away: depato`; all profiles; story
+#   ruling 7; C T). Late-summer heat, the first cooler mornings (ruling 1); news 279: 十五夜の団子、予約始まる (the 和菓子
+#   shops and the デパート take orders for Wed 15 Sep from today). A little after 五時, the basement food floor busy with
+#   evening shoppers. The 和菓子屋 on the 地下一階 (canon 147: its どら焼き; unnamed) has a new poster.
+#   - The poster (document): 【十五夜　月見団子　ご予約承ります】十五個入り　千二百円（税込）; お渡し日 九月十四日（火）・
+#     十五日（水）, 午前十時〜午後七時; orders from today to 十二日（日）; made fresh on the morning of each day (作りたて).
+#   - Her thought (variant): f-m: to share with ハルト on the 十五夜 (Wed 15, day 272); others: with 佐藤さん and 藤井さん,
+#     五個ずつ. Before they sell out she reserves today (売り切れないうちに).
+#   - The 店員 (接客敬語): fifteen for the 十五夜 (one for each night of the moon's waxing, a common explanation, hedged
+#     as 〜と言われています); piled in a pyramid; the shape differs by region (関西: long, wrapped in あんこ).
+#   - Typed (q_date): the pickup day, 十五日 (the 十五夜 itself). 十四日 is a branch: the 店員 accepts it, then mentions
+#     that 団子 harden by the next day and recommends the day itself; she changes to the 十五日 (story ruling).
+#   - Time: 午後 (both options fine; no clock time). Payment at pickup: 千二百円.
+#   - The slip: asking for a discount because she is buying fifteen (at a デパート prices are fixed) → slip_reply →
+#     c_price_again (the remaining two options).
+#   - The 予約票 (document): 月見団子（十五個入り）一箱, お渡し 九月十五日（水）午後, 千二百円（税込）, {player}様.
+#   - Close (variant): 十五夜まで、あと十一日.
+# Canon before today: 147 (the 地下一階's 和菓子屋 and 「地元の名店」 corner), 230 (the デパート, 接客敬語), 272 (f-m: the
+#   十五夜 with ハルト, Wed 15 evening, place not fixed; his mother made 月見団子 every year; others: 藤井さん watches
+#   from her balcony and may share お団子), 273 (the diary), news 279, story ruling 7 (fifteen; pickup Wed 15 afternoon;
+#   f-m shared with ハルト, others with 佐藤さん and 藤井さん; agent F decides the price: 千二百円).
+# Flow: open → poster (g-tate) → n_think (g-nai-uchi-ni; variant) → staff_hello → c_order (both fine) → staff_fifteen
+#   → staff_shape (g-ni-yotte-chigau) → c_shape (both fine) → q_date (input; 十四日 → staff_fourteen (g-tate) →
+#   n_change) → staff_time → c_time (both fine) → staff_pay → c_price (choice; etiquette: a discount → slip_reply →
+#   c_price_again) → staff_slip → slip_doc → n_slip (g-ba-ii) → close (variant) → done.
+# Grammar (review day: no new targets; existing notes, on nodes every profile sees; n_think teaches its point in the
+#   base and the f-m variant):
+#   g-tate: poster (当日の朝に作りたてをご用意します), staff_fourteen (作りたてが一番です; 十四日 path only).
+#   g-nai-uchi-ni: n_think (売り切れないうちに、予約しておこう).
+#   g-ni-yotte-chigau: staff_shape (地方によって、形も違うんですよ).
+#   g-ba-ii: n_slip (この予約票を持ってくればいい).
+# Speech: the 店員 接客敬語; the player polite to the 店員, no first person but 私, so no gender variants. The only
+#   variants are the sharing (f-m ハルト / others 佐藤さん・藤井さん).
+# Etiquette point (hedged): at a デパート prices are fixed and haggling is generally not done; asking can put the staff
+#   in an awkward spot (markets or some electronics shops are different).
+# validate warnings kept: merged counts, prices, dates and times (十五個入り, 十五個／五個／七個／八個, 千二百円, 九月十四日…,
+#   午前十時, 午後七時; not taught), 地下一階 (merged place), 月見団子／予約票 (glossed), 作りたて (the g-tate form; not a
+#   word card), お受け取り／お待ち (お + noun, not taught), 受け取れる／V (in hints), せる (困らせて, in the etiquette note),
+#   ハルト (name).
+# Probe (real JMdict, q_date): 51 of 51 natural 十五日 answers match (十五日でお願いします, 15日で, じゅうごにち, 九月十五日,
+#   十五日の午後に取りに来ます, 水曜日, 十五夜の日, 当日, 十五日のほうで, fillers …); 14 of 14 十四日 answers go to the
+#   branch (十四日, 14日, 火曜日, 前の日 …); 16 of 16 wrong ones are rejected (十二日, 十三日, 十六日, 今日, 明日, はい,
+#   お願いします, どちらでもいいです, 午後でお願いします, 十五個で, 十五時で, 日曜日 …).
+# Reads: none. Flags set: none.
+id: day279-depato
+title: 夕方・デパートで月見団子の予約
+review: unreviewed
+start: open
+readings:
+  地下一階: ちかいっかい
+  五時: ごじ
+  十五夜: じゅうごや
+  月見団子: つきみだんご
+  十五個入り: じゅうごこいり
+  十五個: じゅうごこ
+  五個: ごこ
+  七個: ななこ
+  八個: はっこ
+  千二百円: せんにひゃくえん
+  九月十四日: くがつじゅうよっか
+  九月十五日: くがつじゅうごにち
+  九月十二日: くがつじゅうににち
+  十四日: じゅうよっか
+  十五日: じゅうごにち
+  十二日: じゅうににち
+  十一日: じゅういちにち
+  午前十時: ごぜんじゅうじ
+  午後七時: ごごしちじ
+  火: か               # （火） after a date: 火曜日
+  水: すい             # （水） after a date: 水曜日
+  日: にち             # （日） after a date: 日曜日
+  税込: ぜいこみ
+  承り: { reading: うけたまわり, base: 承る }
+  和菓子屋: わがしや
+  予約票: よやくひょう
+  一箱: ひとはこ
+  関西: かんさい
+  細長く: { reading: ほそながく, base: 細長い }
+  一つ: ひとつ
+  お渡し: おわたし
+  当日: とうじつ
+  様: さま
+  うす暗かっ: { reading: うすぐらかっ, base: うす暗い, baseReading: うすぐらい }
+senses:
+  しまう: { id: 1305380, sense: 3 }     # 財布にしまう: "to put away"
+  承る: { id: 1349440, sense: 2 }       # ご予約承ります: "to receive (an order)"
+  うす暗い: 1475530
+  様: { id: 1545790, sense: 1 }
+  月見団子: { gloss: "moon-viewing dumplings (white rice dumplings offered at the autumn full moon)" }
+  十五夜: 1334600
+  予約票: { gloss: "reservation slip (kept to collect an order)" }
+  にぎわう: { id: 1463500, sense: 1 }
+  積む: { id: 1382970, sense: 1 }       # 団子を積む: "to pile up; to stack"
+  巻く: { id: 1211200, sense: 2 }       # あんこを巻く: "to wind; to wrap"
+  地方: { id: 1421450, sense: 1 }       # 地方によって: "district; region; area"
+  かたい: { id: 1257110, sense: 1 }    # お団子がかたくなる: "hard (texture)"
+  まける: { id: 1497980, sense: 5 }     # 値段をまける: "to give a discount"
+  代わり: { id: 1590770, sense: 3 }   # その代わり: "in return"
+  お代: 2695540
+nodes:
+  open:
+    type: line
+    text: 土曜日の夕方、五時すぎ。駅前のデパートの地下一階は、夕飯の買い物をする人で、にぎわっていた。和菓子屋の前に、新しいポスターがはってある。
+    source: authored
+    hints:
+      ja: 土曜日の夕方です。デパートの地下一階に、人がたくさんいます。和菓子屋に、新しいポスターがあります。
+      note: 「にぎわう」＝人がたくさん集まって、にぎやかになる。「和菓子屋」＝日本のお菓子を売る店。
+      en: Saturday evening, just after five. The department store's basement floor is bustling with people doing their dinner shopping. There's a new poster up in front of the Japanese sweets shop.
+    teach: { words: [にぎわう, 和菓子屋] }
+    next: poster
+
+  poster:
+    type: line
+    style: document
+    text: 【十五夜　月見団子　ご予約承ります】十五個入り　千二百円（税込）／お渡し日　九月十四日（火）・九月十五日（水）　午前十時〜午後七時／ご予約は、本日から九月十二日（日）まで。お渡し日の朝に、店内で作りたてをご用意します。
+    source: authored
+    hints:
+      ja: 月見団子を予約できます。十五個で千二百円です。受け取れる日は、十四日と十五日です。その日の朝に作ります。
+      note: 「ます形＋たて」＝〜したばかり（作りたて＝作ったばかり）。「承ります」＝「受けます」のていねいな言い方。「お渡し日」＝品物を渡す日。
+      en: "[Moon-viewing dumplings for the harvest moon — orders taken] Box of 15, ¥1,200 (tax incl.) / Pick-up: 14 Sep (Tue) or 15 Sep (Wed), 10 am – 7 pm / Orders from today until 12 Sep (Sun). Made fresh in the shop on the morning of pick-up."
+    teach: { words: [十五夜, 月見団子, 予約, 承る], grammar: [g-tate] }
+    next: n_think
+
+  n_think:
+    type: line
+    text: 十五個。佐藤さんと藤井さんと、三人で分ければ、五個ずつだ。売り切れないうちに、今日、予約しておこう。
+    source: authored
+    hints:
+      ja: 十五個を三人で分けると、一人五個です。なくなる前に、今日、予約します。
+      note: 「Vない＋うちに」＝〜になる前に、早めに（売り切れないうちに＝全部売れてしまう前に）。「〜ずつ」＝同じ数を、一人一人に。
+      en: Fifteen. Split three ways with Sato-san and Fujii-san, that's five each. I'd better order today, before they sell out.
+    teach: { words: [分ける, 売り切れる], grammar: [g-nai-uchi-ni] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 十五個。ハルトと二人で食べるには、少し多いかな。でも、十五夜だから、十五個だ。売り切れないうちに、今日、予約しておこう。
+        hints:
+          ja: 十五個は、ハルトと二人では、少し多いです。でも、十五夜なので、十五個にします。なくなる前に、今日、予約します。
+          note: 「Vない＋うちに」＝〜になる前に、早めに（売り切れないうちに＝全部売れてしまう前に）。「〜には」＝〜するのには。
+          en: Fifteen. Maybe a bit much for just Haruto and me. But it's the harvest moon, so fifteen it is. I'd better order today, before they sell out.
+        teach: { words: [多い, 売り切れる], grammar: [g-nai-uchi-ni] }
+    next: staff_hello
+
+  staff_hello:
+    type: line
+    speaker: depato-staff
+    text: いらっしゃいませ。月見団子のご予約でしょうか。
+    source: authored
+    hints:
+      ja: 店員さんが、月見団子を予約したいのか、ていねいに聞いています。
+      note: 「ご予約でしょうか」＝「予約ですか」の、ていねいな言い方。
+      en: Good evening. Is it to order moon-viewing dumplings?
+    teach: { words: [予約] }
+    next: c_order
+
+  # Both fine (not tracked).
+  c_order:
+    type: choice
+    text: ガラスのケースの中に、見本の白いお団子が、山のように積んである。
+    source: authored
+    hints:
+      ja: 店員さんに、予約したいと言いましょう。どちらでも大丈夫です。
+      note: 「見本」＝どんな物か見せるための物。「積む」＝物の上に物をのせて、重ねる。
+      en: In the glass case, a sample of white dumplings is piled up like a little mountain.
+    teach: { words: [見本, 積む] }
+    options:
+      - { text: はい。十五個入りを、一つお願いします。, en: "Yes. One box of fifteen, please.", next: staff_fifteen }
+      - { text: はい。予約したいんですが、ここでいいですか。, en: "Yes. I'd like to order — is this the right place?", next: staff_fifteen }
+
+  staff_fifteen:
+    type: line
+    speaker: depato-staff
+    text: はい、こちらで承ります。十五夜にちなんで、十五個なんです。お皿に、ピラミッドのように積んで、お供えするんですよ。
+    source: authored
+    hints:
+      ja: ここで予約できます。十五夜なので、十五個です。お皿の上に、山の形にのせて、月にあげます。
+      note: 「〜にちなんで」＝〜に関係があるので、それに合わせて。「お供えする」＝神様や月などに、物をあげる。
+      en: Certainly, we can take it here. It's fifteen in honour of the fifteenth night. You pile them up on a plate like a pyramid and offer them to the moon.
+    teach: { words: [ちなむ, お供え, ピラミッド] }
+    next: staff_shape
+
+  staff_shape:
+    type: line
+    speaker: depato-staff
+    text: 地方によって、形も違うんですよ。関西のほうでは、細長くして、あんこを巻いたお団子が多いそうです。
+    source: authored
+    hints:
+      ja: 場所が違うと、お団子の形も違います。関西では、長い形で、あんこがついているお団子が多いです。
+      note: 「Nによって違う」＝Nが違えば、ようすも違う。「地方」＝国の中の、ある広さの場所。「巻く」＝まわりを、くるくる包む。
+      en: The shape differs by region, too. In the Kansai area, apparently, they're mostly long ones wrapped in sweet bean paste.
+    teach: { words: [地方, 形, 巻く], grammar: [g-ni-yotte-chigau] }
+    next: c_shape
+
+  # Both fine (not tracked).
+  c_shape:
+    type: choice
+    text: あんこを巻いたお団子。見たことがないかもしれない。
+    source: authored
+    hints:
+      ja: 店員さんの話に、返事をしましょう。どちらでも大丈夫です。
+      note: 「あんこ」＝あずきを甘く煮た物。
+      en: Dumplings wrapped in bean paste. I may never have seen those.
+    options:
+      - { text: へえ、知りませんでした。, en: "Oh, I didn't know that.", next: q_date }
+      - { text: 丸いのが、十五夜らしくていいですね。, en: "The round ones feel right for the harvest moon.", next: q_date }
+
+  # Target: the pickup day, 十五日 (the 十五夜 itself). 十四日 (also on the poster) is a branch: the 店員 takes it, then
+  # recommends the day itself, and the player changes to the 十五日 (story ruling: pickup on the 15th). Not offered:
+  # 十三日, 十二日 (the last order day), 今日 (no pickup today); those are wrong. 水曜日 alone is the 15th (the poster).
+  q_date:
+    type: input
+    speaker: depato-staff
+    text: お渡しは、十四日と十五日がございますが、どちらになさいますか。
+    source: authored
+    hints:
+      ja: お団子を受け取る日を、言いましょう。お月見は十五夜の日です。「十五日で、お願いします」など。
+      note: 「お渡し」＝品物を渡すこと。「どちらになさいますか」＝「どちらにしますか」のていねいな言い方。
+      en: We have pick-up on the fourteenth or the fifteenth. Which would you prefer?
+    accept:
+      - prefix: ['', 九月, はい、, じゃあ、]
+        core: [十五日でお願いします, 十五日, 十五日で, 十五日です, 十五日がいい, 十五日でお願いしたいです, 十五日の水曜日, 十五日の午後, 十五日にします, 十五日がいいです, 十五日にしてください, 十五日でいいです, 十五日の水曜日でお願いします, 十五日の水曜日で, 十五日の午後でお願いします, 十五日の午後にお願いします, 十五日の午後で, 十五日の午後に取りに来ます, 十五日に取りに来ます, 十五日にお願いします, 十五日でお願いできますか]
+      - prefix: ['']
+        core: [水曜日でお願いします, 水曜日, 水曜日で, 十五夜の日, 当日, 十五夜の当日, 水曜日にします, 水曜日がいいです, 十五夜の日でお願いします, 十五夜の日で, 十五夜の日にします, 当日でお願いします, 当日で, 当日にします, 当日がいいです, 十五夜の当日でお願いします, 十五日の方でお願いします, 十五日の方で, 十五日のほうがいいです, 後のほうでお願いします]
+    next: staff_time
+    branches:
+      - accept:
+          - prefix: ['', 九月, はい、, じゃあ、]
+            core: [十四日でお願いします, 十四日, 十四日の火曜日, 十四日がいい, 十四日で, 十四日です, 十四日にします, 十四日がいいです, 十四日の火曜日でお願いします, 十四日の火曜日で, 十四日に取りに来ます, 十四日の方でお願いします]
+          - prefix: ['']
+            core: [火曜日でお願いします, 火曜日, 火曜日で, 前の日, 火曜日にします, 前の日でお願いします, 前の日にします, 前の日がいいです]
+        next: staff_fourteen
+
+  staff_fourteen:
+    type: line
+    speaker: depato-staff
+    text: 十四日ですね、かしこまりました。……ただ、お団子は、次の日にはかたくなってしまうんです。お月見が十五日でしたら、当日の作りたてが一番ですよ。
+    source: authored
+    hints:
+      ja: 十四日でも大丈夫です。でも、お団子は、一日たつとかたくなります。十五日にお月見をするなら、その日に作ったのがおいしいです。
+      note: 「ます形＋たて」＝〜したばかり（作りたて）。「当日」＝その日。「かたい」＝やわらかくない。
+      en: The fourteenth, certainly. …Only, the dumplings go hard by the next day. If you're moon-viewing on the fifteenth, freshly made on the day is best.
+    teach: { words: [当日, かたい], grammar: [g-tate] }
+    next: n_change
+
+  n_change:
+    type: line
+    text: かたいお団子は、ちょっと残念だ。十五日に変えてもらった。
+    source: authored
+    hints:
+      ja: かたいお団子はいやなので、受け取る日を十五日にしました。
+      note: 「残念」＝思ったようにならなくて、がっかりする。「変える」＝前と違うものにする。
+      en: Hard dumplings would be a shame. I ask her to change it to the fifteenth.
+    teach: { words: [残念, 変える] }
+    next: staff_time
+
+  staff_time:
+    type: line
+    speaker: depato-staff
+    text: 十五日の水曜日、十五夜の当日ですね。お時間は、午前と午後、どちらがよろしいでしょうか。
+    source: authored
+    hints:
+      ja: 十五日に受け取ります。時間は、午前か午後か、聞いています。
+      note: 「よろしいでしょうか」＝「いいですか」の、とてもていねいな言い方。「午前」＝朝から昼の十二時まで。
+      en: Wednesday the fifteenth, the day of the harvest moon. And the time — would morning or afternoon suit you?
+    teach: { words: [午前, 午後] }
+    next: c_time
+
+  # Both fine (not tracked): the pickup is in the afternoon (story ruling); no clock time is fixed.
+  c_time:
+    type: choice
+    text: お店は、夜の七時まで開いている。
+    source: authored
+    hints:
+      ja: 午後に受け取りたいと、言いましょう。どちらでも大丈夫です。
+      note: 「開く」＝ここでは、店が営業している。
+      en: The shop is open until seven in the evening.
+    options:
+      - { text: 午後でお願いします。, en: "The afternoon, please.", next: staff_pay }
+      - { text: 午後に、取りに来ます。, en: "I'll come for them in the afternoon.", next: staff_pay }
+
+  staff_pay:
+    type: line
+    speaker: depato-staff
+    text: かしこまりました。お代は、お受け取りの時に、千二百円をお願いいたします。
+    source: authored
+    hints:
+      ja: お金は、お団子を受け取る時に、千二百円払います。
+      note: 「お代」＝品物のお金。「お受け取り」＝受け取ること（ていねいな言い方）。
+      en: Certainly. Payment is ¥1,200 when you pick them up, please.
+    teach: { words: [お代] }
+    next: c_price
+
+  # Options 1 and 2 fine; option 3 (asking for a discount) is the slip → slip_reply → c_price_again (the other two).
+  c_price:
+    type: choice
+    text: 千二百円。十五個で、千二百円だ。
+    source: authored
+    hints:
+      ja: 店員さんに、返事をしましょう。
+      note: 「〜で」＝ここでは、全部で。
+      en: ¥1,200. Fifteen for ¥1,200.
+    options:
+      - { text: はい、わかりました。, en: "Yes, all right.", next: staff_slip }
+      - { text: 受け取る時に払えばいいんですね。, en: "So I pay when I collect them.", next: staff_slip }
+      - text: 十五個も買うので、少しまけてもらえませんか。
+        en: I'm buying fifteen, so could you knock a little off?
+        next: slip_reply
+        etiquette:
+          ja: デパートでは、値段が決まっていて、値段を安くしてもらう交渉は、ふつうしません。頼むと、店員さんを困らせてしまうことがあります。市場や、一部の電器店などでは、交渉できることもあります。
+          en: At a department store prices are fixed, and haggling generally isn't done; asking can put the staff in an awkward spot. At markets or some electronics shops it can be different.
+
+  slip_reply:
+    type: choice
+    speaker: depato-staff
+    text: 申し訳ございません。こちらのお値段は、決まっておりまして……。その代わり、当日の朝、やわらかいのをご用意いたしますので。
+    source: authored
+    hints:
+      ja: 店員さんは、値段は変えられないと、ていねいに言っています。言い直しましょう。
+      note: 「申し訳ございません」＝「すみません」の、とてもていねいな言い方。「その代わり」＝それはできないが、別のことで。
+      en: I'm very sorry. Our prices are fixed, I'm afraid… But on the morning itself we'll have nice soft ones ready for you.
+    teach: { words: [値段, 代わり, 用意] }
+    options:
+      - { text: すみません。はい、わかりました。, en: "Sorry. Yes, that's fine.", next: staff_slip }
+      - { text: すみません。受け取る時に払えばいいんですね。, en: "Sorry. So I pay when I collect them.", next: staff_slip }
+
+  staff_slip:
+    type: line
+    speaker: depato-staff
+    text: では、こちらが予約票です。当日は、こちらをお持ちください。お待ちしております。
+    source: authored
+    hints:
+      ja: 店員さんが、予約の紙をくれました。受け取る日に、この紙を持ってきます。
+      note: 「予約票」＝予約したことを書いた紙。「お持ちください」＝「持ってきてください」のていねいな言い方。
+      en: Here is your reservation slip, then. Please bring it with you on the day. We look forward to seeing you.
+    teach: { words: [予約票, 持つ] }
+    next: slip_doc
+
+  slip_doc:
+    type: line
+    style: document
+    text: 【ご予約票】月見団子（十五個入り）　一箱　お渡し　九月十五日（水）午後　千二百円（税込）　{player}様
+    source: authored
+    hints:
+      ja: 予約の紙です。月見団子、十五個入りを一つ。九月十五日の午後に受け取ります。千二百円です。
+      note: 「一箱」＝箱一つ。「様」＝「さん」の、とてもていねいな言い方。
+      en: "[Reservation slip] Moon-viewing dumplings (box of 15), 1 box. Pick-up: 15 Sep (Wed), afternoon. ¥1,200 (tax incl.). Customer's name."
+    teach: { words: [様] }
+    next: n_slip
+
+  n_slip:
+    type: line
+    text: 予約票を、財布の中にしまった。十五日は、この予約票を持ってくればいい。
+    source: authored
+    hints:
+      ja: 予約の紙を、財布に入れました。十五日に、この紙を持ってくれば、それで大丈夫です。
+      note: 「ば形＋いい」＝そうすれば、それで十分だ。「しまう」＝物を、決まった所に入れる。
+      en: I tuck the slip into my purse. On the fifteenth, all I have to do is bring it along.
+    teach: { words: [財布, しまう], grammar: [g-ba-ii] }
+    next: close
+
+  close:
+    type: line
+    text: 外に出ると、駅前の空は、もううす暗かった。佐藤さんと藤井さんに、五個ずつ。十五夜まで、あと十一日。
+    source: authored
+    hints:
+      ja: デパートを出ると、空が少し暗くなっていました。十五夜まで、あと十一日です。
+      note: 「うす暗い」＝少し暗い。「あと〜」＝残りが〜。
+      en: When I step outside, the sky over the station is already dusky. Five each for Sato-san and Fujii-san. Eleven days to the harvest moon.
+    teach: { words: [うす暗い] }
+    variants:
+      - when: { player: female, partner: male }
+        text: 外に出ると、駅前の空は、もううす暗かった。ハルトと二人なら、七個と八個かな。十五夜まで、あと十一日。
+        hints:
+          ja: デパートを出ると、空が少し暗くなっていました。十五個をハルトと二人で分けたら、七個と八個です。十五夜まで、あと十一日です。
+          note: 「うす暗い」＝少し暗い。「あと〜」＝残りが〜。
+          en: When I step outside, the sky over the station is already dusky. Just Haruto and me — seven and eight, maybe. Eleven days to the harvest moon.
+        teach: { words: [うす暗い] }
+    next: done
+
+  done:
+    type: end
