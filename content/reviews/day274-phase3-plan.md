@@ -16,3 +16,7 @@ No Gemini in Build 40: the controller does the language review and records it wi
 - Pins: 案 1154770/2 (draft), 引く 1169250/5 (draw a line), はし 1581610 (端), 末 1525260 (まつ), 空く 1586270/4, 都合 1444980/1, 進める 1365990/2, しっかり 1594400/3, 向こう 1277140/4 (the other party), 横 1180570/4, いつもどおり 2069030 (merged), 夕会 authored gloss. Readings: 一番上 いちばんうえ, 一人ずつ ひとりずつ, 数回 すうかい, 十月／末 split so 末 is a card.
 - validate warnings kept: 三十二度, 作れる (not taught), 夕会 (authored gloss), N (hint notes).
 - Source: all authored.
+
+## Claude review (2027-01-02)
+
+Read in full. No changes. Back-scheduling from 一月中旬 agrees with day277; 高橋さん's caution against writing 十五日 is good; the 五時 夕会 accepted as a regular team meeting (new canon). Set `review: ai-checked`.

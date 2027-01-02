@@ -15,3 +15,7 @@ No Gemini in Build 40: the controller does the language review and records it wi
 - Pins: かかる authored gloss ("to splash onto"; JMdict 掛かる has no fitting sense). いくつも not taught (no single entry token).
 - validate warnings kept: 六時半, ３０４, 泳げる, かかる (gloss), V (notes).
 - Source: all authored.
+
+## Claude review (2027-01-02)
+
+Read in full. No changes. 蓮くん's grown-up 食べられないことは、ない with 中島さん's laugh works; the tomato by the 手すり follows the player's advice (canon 240). Set `review: ai-checked`.

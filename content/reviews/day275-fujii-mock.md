@@ -15,3 +15,7 @@ No Gemini in Build 40: the controller does the language review and records it wi
 - Pins: このまま 1725390 (merged), おかげ 1001640/2, 言葉 1264540/2, 合う 1284430/2. 単語カード left split so 単語 is a card.
 - validate warnings kept: scores and counts (merged readings, not taught), 思い出せる／せる (not taught), V (notes).
 - Source: all authored.
+
+## Claude review (2027-01-02)
+
+Read in full. No changes. 七十四点; the お守り callback matches canon 249; あと一か月半 to Sat 16 Oct is right. Set `review: ai-checked`.

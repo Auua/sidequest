@@ -14,3 +14,7 @@ No Gemini in Build 40: the controller does the language review and records it wi
 - Pins: 当たる 1448810/1, 急 1228560/1 (急に), 続き 1894690/1, 都合 1444980/1, 進める 1365990/2, 日報 1464440, 夕会 authored gloss. Readings: 二人 ふたり, 一人ずつ ひとりずつ, 四時半／五時半, 九月二日.
 - validate warnings kept: merged times and dates (not taught), せる (させて／終わらせ), お待ち, 夕会 (gloss), N (notes).
 - Source: all authored.
+
+## Claude review (2027-01-02)
+
+Read in full. No changes. 外出しております (no 本社 detail to a client) via 高橋さん's note; 二時 confirmed 部長に代わって; 日報 as day 269's format. Set `review: ai-checked`.
