@@ -14,3 +14,7 @@ No Gemini in Build 39: the controller does the language review and records it wi
 - Pins: 個室 1264750/2, 超える 1593070/2, 応援 1179840/2, 番 2022640/2, 会計 1198430/2; glosses 生ビール, 単語カード (as day208); readings 唐揚げ, 生姜焼き, scores.
 - validate warnings kept: scores 七十一点 etc. (merged readings, not taught), 生ビール／単語カード (authored glosses), N in a hint note.
 - Source: all authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. Six at まるや (canon 208); 鈴木さん's ウーロン茶 agrees with canon 208; 60 → 66 → 71; sunny since the typhoon (news 272). Set `review: ai-checked`.

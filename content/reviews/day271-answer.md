@@ -15,3 +15,7 @@ No Gemini in Build 39: the controller does the language review and records it wi
 - Pins: 通る 1433030/8 (to be approved; 通っ with base 通る), 結構 1254760/2, 通知 1433470/2, 鳴る 1532910/1, 避ける 1583260/2, 言葉 1264540/4, 個室 1264750/2, 戻る 1535880/2.
 - validate warnings kept: せる (お待たせ, not taught); merged dates/amounts/company name (一月中旬 split into 一月＋中旬 so 中旬 is a card; 九月二日, 八月二十七日, 二百八十万円, 七十一点, 青葉システム株式会社 not taught); N／OK in hint notes.
 - Source: all authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. The answer as ruled (検討の結果, 公開 一月中旬, costs unchanged, Thu 2 Sep); 高橋さん stops the player replying before 部長 decides; 松田さん formal. Set `review: ai-checked`.

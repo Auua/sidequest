@@ -14,3 +14,7 @@ No Gemini in Build 39: the controller does the language review and records it wi
 - Pins/readings: 柄 1508300/1, 札 ふだ 1298970/2, 紅葉 もみじ 2857870/2, 額 ひたい 1207510, くたびれる 1003810/2, のぞく 1470840/3; merged 会長さん, 千百円, 五百五十円, 十五夜, 売れ残り, 一年中.
 - validate warnings kept: 会長さん (a literal speaker label, as day252), お隣 (in お隣さん, not taught), merged amounts and the date, N in hint notes.
 - Source: all authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. The 会長さん's お隣さん is his 盆踊り neighbour (canon 252); papa_tenugui read; the 月とうさぎ pattern as canon 252. Set `review: ai-checked`.
