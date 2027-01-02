@@ -1,0 +1,375 @@
+# Day 271, 夜 at 居酒屋「まるや」 (Friday 27 August 2027; station slot `away: izakaya`; all profiles; story ruling 6 and
+#   ruling 1; C). Booked at lunch in day271-answer (七時, the 個室 at the back, 中村さん). Clear after the 台風.
+#   - Six (controller rulings): 部長, 中村さん, 高橋さん, 鈴木さん, 藤井さん and the player. Two things to celebrate: this
+#     morning's answer (phase 3 approved, 公開 一月中旬) and 藤井さん's 七十一点 (past paper 4, 21–22 Aug; the pass mark is
+#     七十; her first time over; told on Mon 23).
+#   - 鈴木さん orders ウーロン茶 from the start (canon 208: red after half a glass); he is still recovering from 夏バテ
+#     (canon 263) and tonight eats properly: 豚の生姜焼き, as 中村さん suggested (pork).
+#   - The player's drink is a choice (not tracked; canon 61/208 menu). Toast by 部長 (plain and warm).
+#   - 高橋さん (Kansai, 僕): 台風の後は、また雨っちゅう予報やったのに、予報に反して、昨日も今日もええ天気 (target).
+#   - 藤井さん: her application closed today; she sent it on Monday (controller rulings). No exam name, no fee.
+#   - The slip: calling 七十一点 ぎりぎり first thing (藤井さん deflates; 中村さん: 今日はお祝い) → c_score_again.
+#   - 部長: 六十点、六十六点、七十一点 — 毎朝コツコツ続けた結果だ (target); 藤井さん: 鈴木さんのカードと、皆さんに応援
+#     していただいた結果です (target; canon 208: she borrowed his word cards).
+#   - 中村さん: the 商店街's 夏の終わりセール tomorrow and Sunday (sets up day272-sale; news 272).
+#   - At 九時 部長 pays the larger share (new: 多めに出す; the rest split). A cool breeze: autumn insects.
+# Canon before today: 61/166/208 (まるや, the 個室, the menu), 208 (鈴木さん's cards, 今度は僕が教える番), 262 (her 六十六点;
+#   the network questions on the morning train), 263 (夏バテ, 中村さん's 生姜焼き), day271-answer.
+# Flow: open → staff_order → suzuki_oolong → c_drink (not tracked) → staff_ok → bucho_toast → takahashi_weather
+#   (g-ni-hanshite) → suzuki_money (g-ni-hanshite) → n_food → nakamura_suzuki → suzuki_eat → bucho_fujii → fujii_score →
+#   c_score (choice; etiquette: ぎりぎり → fujii_slip → c_score_again) → bucho_kekka (g-kekka) → fujii_kekka (g-kekka) →
+#   suzuki_turn → fujii_deadline → nakamura_sale → bucho_player → c_bucho (both fine) → n_bill → close → done.
+# Grammar (bring-back targets, every profile, no variants anywhere):
+#   g-ni-hanshite: takahashi_weather (予報に反して、昨日も今日もええ天気), suzuki_money (予想に反して、お金の質問が一つも
+#     なかった). New vs day109 (spring wind; sheets) and day208 (go-live reception): the forecast after a typhoon, a
+#     junior's surprise.
+#   g-kekka: bucho_kekka (毎朝コツコツ続けた結果だな), fujii_kekka (応援していただいた結果です). New vs day108 (a report)
+#     and day165 (testing before a demo): an exam score as the fruit of study.
+# Speech: 部長 plain and warm; 中村さん casual (鈴木くん), polite to 部長; 高橋さん polite Kansai (僕); 鈴木さん (male, 僕)
+#   and 藤井さん polite; まるやの店員 接客敬語; the player casual-polite to the juniors, polite to 部長; no first person in
+#   options, so no variants.
+# Etiquette point (hedged): when someone shares good news, starting with what is still lacking (ぎりぎり) can take the
+#   joy out of it; people usually congratulate first and leave advice for later.
+# Reads: none. Flags set: none.
+id: day271-maruya
+title: 夜・まるやで二つのお祝い
+review: ai-checked
+start: open
+readings:
+  七時: しちじ
+  九時: くじ
+  六人: ろくにん
+  一回: いっかい
+  七十一点: ななじゅういってん
+  七十点: ななじゅってん
+  六十点: ろくじゅってん
+  六十六点: ろくじゅうろくてん
+  一月: いちがつ
+  唐揚げ: からあげ
+  生ビール: なまびーる
+  個室: こしつ
+  鈴木: すずき
+  中村: なかむら
+  高橋: たかはし
+  藤井: ふじい
+  大川商事: おおかわしょうじ
+  生姜焼き: しょうがやき
+  夏バテ: なつばて
+  単語カード: たんごかーど
+  商店街: しょうてんがい
+  一番: いちばん
+  月曜日: げつようび
+senses:
+  生ビール: { gloss: "draught beer" }               # JMdict has only "unpasteurized beer"
+  単語カード: { gloss: "vocabulary flashcards" }   # no JMdict entry
+  個室: { id: 1264750, sense: 2 }      # まるやの個室: "private room (in a restaurant)"
+  超える: { id: 1593070, sense: 2 }    # 七十点を超えた: "to exceed, to be more than"
+  応援: { id: 1179840, sense: 2 }      # 応援していただいた: "cheering, support"
+  番: { id: 2022640, sense: 2 }        # 僕が教える番: "(one's) turn"
+  会計: { id: 1198430, sense: 2 }      # 会計は: "bill (at a restaurant)"
+nodes:
+  open:
+    type: line
+    text: 夜七時。まるやの奥の個室に、六人がそろった。大川商事の返事と、藤井さんの七十一点。今日も、お祝いが二つある。
+    source: authored
+    hints:
+      ja: 夜七時に、チームの六人が、まるやに集まりました。今日は、二つのいいことを、お祝いします。
+      note: 「そろう」＝来るはずの人が、みんな来る。「個室」＝店の中の、ほかの客と分かれた部屋。
+      en: Seven in the evening. All six of us are gathered in Maruya's private room at the back. Okawa Shoji's answer and Fujii-san's seventy-one. Two things to celebrate again tonight.
+    teach: { words: [そろう, 個室] }
+    next: staff_order
+
+  staff_order:
+    type: line
+    speaker: izakaya-staff
+    text: いらっしゃいませ。お飲み物は、何になさいますか。
+    source: authored
+    hints:
+      ja: 店の人が、何を飲むか聞いています。
+      note: 「なさいます」＝「します」の尊敬語。
+      en: Good evening. What would you like to drink?
+    next: suzuki_oolong
+
+  suzuki_oolong:
+    type: line
+    speaker: suzuki
+    text: 僕は、最初からウーロン茶でお願いします。六月に、半分で真っ赤になりましたから。
+    source: authored
+    hints:
+      ja: 鈴木さんは、お酒に弱いので、はじめからウーロン茶を頼みました。
+      note: 「真っ赤」＝とても赤い。「最初から」＝はじめから。
+      en: Oolong tea for me, from the start, please. In June I went bright red after half a glass.
+    teach: { words: [最初, 真っ赤] }
+    next: c_drink
+
+  # Not tracked; any of the three is fine.
+  c_drink:
+    type: choice
+    text: 店員さんが、こちらを見た。
+    source: authored
+    hints:
+      ja: あなたの飲み物を選びましょう。どれでも大丈夫です。
+      note: 「生ビール」＝たるから出す、冷たいビール。「レモンサワー」＝レモンの味のお酒。
+      en: The server looks my way.
+    options:
+      - { text: 生ビールをお願いします。, en: "A draught beer, please.", next: staff_ok }
+      - { text: レモンサワーをお願いします。, en: "A lemon sour, please.", next: staff_ok }
+      - { text: 私も、ウーロン茶でお願いします。, en: "Oolong tea for me too, please.", next: staff_ok }
+
+  staff_ok:
+    type: line
+    speaker: izakaya-staff
+    text: かしこまりました。すぐにお持ちいたします。
+    source: authored
+    hints:
+      ja: 店の人は、注文がわかりました。すぐに飲み物を持ってきます。
+      note: 「かしこまりました」＝わかりました（店の人の、とてもていねいな言い方）。「お持ちいたします」＝持ってきます。
+      en: Certainly. I'll bring them right away.
+    next: bucho_toast
+
+  bucho_toast:
+    type: line
+    speaker: yamamoto
+    text: じゃあ、大川商事のネット予約と、藤井さんの七十一点に。乾杯！
+    source: authored
+    hints:
+      ja: 部長が、二つのお祝いのために、乾杯をしました。
+      note: 「乾杯」＝お祝いで、グラスを上げて、いっしょに飲むこと。
+      en: Right, then. To Okawa Shoji's online booking, and to Fujii-san's seventy-one. Cheers!
+    teach: { words: [乾杯] }
+    next: takahashi_weather
+
+  takahashi_weather:
+    type: line
+    speaker: takahashi
+    text: 台風の後は、また雨が続くっちゅう予報やったのに、予報に反して、昨日も今日もええ天気でしたね。今日の返事と一緒で、すっきりですわ。
+    source: authored
+    hints:
+      ja: 天気予報では、台風のあとも雨だと言っていました。でも、二日とも晴れました。今日の返事も、同じように気持ちがいいです。
+      note: 「Nに反して」＝Nと反対に。「予報に反して」＝予報と、ちがって。「〜っちゅう」＝〜という（関西の言い方）。「すっきり」＝気持ちが晴れて、さわやかな様子。
+      en: The forecast said the rain would carry on after the typhoon, but against the forecast it's been lovely yesterday and today. Just like today's answer — all cleared up.
+    teach: { words: [予報, すっきり], grammar: [g-ni-hanshite] }
+    next: suzuki_money
+
+  suzuki_money:
+    type: line
+    speaker: suzuki
+    text: 返事も、予想に反して、お金の質問が一つもなかったですしね。僕、まだ信じられません。
+    source: authored
+    hints:
+      ja: みんな、お金のことを聞かれると思っていました。でも、質問は一つもありませんでした。鈴木さんは、まだ驚いています。
+      note: 「予想に反して」＝思っていたのと、反対に。「信じる」＝本当だと思う。
+      en: And with the answer, against all expectations, there wasn't a single question about money. I still can't believe it.
+    teach: { words: [質問, 信じる], grammar: [g-ni-hanshite] }
+    next: n_food
+
+  n_food:
+    type: line
+    text: 枝豆と唐揚げと、大きなお皿の豚の生姜焼きが来た。鈴木さんの前には、ごはんと、おみそ汁まで並んでいる。
+    source: authored
+    hints:
+      ja: 料理が来ました。鈴木さんは、生姜焼きと、ごはんと、みそ汁を食べます。
+      note: 「生姜焼き」＝しょうがの入ったたれで焼いた、豚肉の料理。「〜まで」＝ここでは、そんな物も、という意味。
+      en: Edamame, fried chicken and a big plate of ginger pork arrive. In front of Suzuki-san there's even rice and miso soup.
+    teach: { words: [枝豆, 唐揚げ, 生姜焼き] }
+    next: nakamura_suzuki
+
+  nakamura_suzuki:
+    type: line
+    speaker: nakamura
+    text: 鈴木くん、今日はちゃんと食べてるじゃない。先週は、そうめんばっかりだったのに。
+    source: authored
+    hints:
+      ja: 中村さんは、鈴木さんがよく食べているので、うれしいです。先週は、そうめんしか食べていませんでした。
+      note: 「〜じゃない」＝ここでは、「〜ね」と、ほめるように言う言い方。「ばっかり」＝「ばかり」の話し言葉。
+      en: Suzuki, you're actually eating properly tonight. Last week it was nothing but somen.
+    next: suzuki_eat
+
+  suzuki_eat:
+    type: line
+    speaker: suzuki
+    text: 中村さんに生姜焼きを分けていただいてから、お昼に豚肉を食べるようにしたんです。そしたら、やっと食欲が戻ってきました。
+    source: authored
+    hints:
+      ja: 鈴木さんは、中村さんのアドバイスで、豚肉を食べるようにしました。今は、また食べたい気持ちが戻りました。
+      note: 「食欲」＝食べたいと思う気持ち。「〜ようにする」＝〜することを、いつも気をつけてする。「分ける」＝自分の物の一部を、人にあげる。
+      en: Ever since you shared your ginger pork with me, I've been having pork at lunch. And at last my appetite's come back.
+    teach: { words: [食欲, 豚肉] }
+    next: bucho_fujii
+
+  bucho_fujii:
+    type: line
+    speaker: yamamoto
+    text: それで、藤井さん。七十一点、よくやったな。初めて七十点を超えたんだろう？
+    source: authored
+    hints:
+      ja: 部長は、藤井さんの点をほめています。合格の七十点より、上でした。
+      note: 「超える」＝ある数より、上になる。「〜んだろう？」＝そうでしょう？と確かめる、ふつうの言い方。
+      en: Now then, Fujii-san. Seventy-one — well done. That's the first time you've gone over seventy, isn't it?
+    teach: { words: [超える] }
+    next: fujii_score
+
+  fujii_score:
+    type: line
+    speaker: fujii
+    text: はい……。六十点、六十六点、それで、やっと七十一点です。でも、本番の試験は、十月ですから。
+    source: authored
+    hints:
+      ja: 藤井さんは、点が少しずつ上がりました。でも、本当の試験は、十月です。
+      note: 「本番」＝練習ではない、本当の時。「やっと」＝長い時間のあとで、とうとう。
+      en: Yes… Sixty, sixty-six, and at last seventy-one. But the real exam isn't till October.
+    teach: { words: [本番] }
+    next: c_score
+
+  # Options 1 and 2 fine; option 3 (ぎりぎり first) is the slip → fujii_slip → c_score_again.
+  c_score:
+    type: choice
+    text: 藤井さんは、うれしそうだけど、少し照れている。
+    source: authored
+    hints:
+      ja: 藤井さんに、何と言いますか。
+      note: 「照れる」＝ほめられて、恥ずかしそうにする。「コツコツ」＝少しずつ、休まずに続ける様子。
+      en: Fujii-san looks happy, but a little embarrassed.
+    options:
+      - { text: おめでとう！ 仙台でも、毎朝続けてたもんね。, en: "Congratulations! You kept it up every morning, even in Sendai.", next: bucho_kekka }
+      - { text: すごいね。毎回、ちゃんと上がってる。, en: "That's great. Up every single time.", next: bucho_kekka }
+      - text: 七十一点か。ぎりぎりだね。
+        en: Seventy-one, huh. Only just.
+        next: fujii_slip
+        etiquette:
+          ja: 人がうれしいことを話してくれた時、はじめに足りないところを言うと、その人の喜びが小さくなってしまうことがあります。まず「おめでとう」と言って、アドバイスは、あとにすることが多いです。
+          en: When someone shares good news, starting with what is still lacking can take the joy out of it. People usually congratulate first and leave advice for later.
+
+  fujii_slip:
+    type: line
+    speaker: fujii
+    text: ……はい、ぎりぎりです。一点でも下がったら、だめなんですよね……。
+    source: authored
+    hints:
+      ja: 藤井さんは、少し元気がなくなりました。
+      note: 「ぎりぎり」＝もう少しで、だめになるところ。「下がる」＝低くなる。
+      en: …Yes, only just. If it drops by even one point, I'm out, aren't I…
+    teach: { words: [ぎりぎり, 下がる] }
+    next: c_score_again
+
+  c_score_again:
+    type: choice
+    speaker: nakamura
+    text: こら、今日はお祝いなんだから。
+    source: authored
+    hints:
+      ja: 中村さんに言われました。藤井さんに、言い直しましょう。
+      note: 「こら」＝だめだよ、と軽くしかる言葉。「言い直す」＝もう一度、ちがう言い方で言う。
+      en: Hey now, tonight's a celebration.
+    options:
+      - { text: ごめん。まず、おめでとう！ 仙台でも、毎朝続けてたもんね。, en: "Sorry. Congratulations first! You kept it up every morning, even in Sendai.", next: bucho_kekka }
+      - { text: ごめん、言い方が悪かった。毎回ちゃんと上がってるの、すごいよ。, en: "Sorry, that came out wrong. Going up every single time is great.", next: bucho_kekka }
+
+  bucho_kekka:
+    type: line
+    speaker: yamamoto
+    text: 六十、六十六、七十一か。毎朝、電車で一問ずつ、コツコツ続けた結果だな。点より、その続け方が立派だ。
+    source: authored
+    hints:
+      ja: 部長は、藤井さんが毎朝少しずつ勉強を続けたから、点が上がったと言っています。
+      note: 「V（た形）＋結果」＝〜したから、こうなった。「コツコツ」＝少しずつ、休まずに。「立派」＝とてもいい、すばらしい。
+      en: Sixty, sixty-six, seventy-one. That's what comes of plugging away, one question at a time on the train every morning. It's the way you kept at it that's impressive, more than the score.
+    teach: { words: [コツコツ, 立派], grammar: [g-kekka] }
+    next: fujii_kekka
+
+  fujii_kekka:
+    type: line
+    speaker: fujii
+    text: ありがとうございます。鈴木さんの単語カードと、皆さんに応援していただいた結果です。
+    source: authored
+    hints:
+      ja: 藤井さんは、鈴木さんのカードと、みんなの応援のおかげだ、と言っています。
+      note: 「応援する」＝がんばる人を、助けたり、元気づけたりする。「〜ていただいた結果」＝〜してもらったから、こうなった（ていねいな言い方）。
+      en: Thank you. It's thanks to Suzuki-san's flashcards and to all of you cheering me on.
+    teach: { words: [単語カード, 応援], grammar: [g-kekka] }
+    next: suzuki_turn
+
+  suzuki_turn:
+    type: line
+    speaker: suzuki
+    text: 六月に、今度は僕が教える番だって言いましたから。十月まで、カード、まだまだ作りますよ。
+    source: authored
+    hints:
+      ja: 鈴木さんは、六月に、藤井さんに教えると約束しました。十月まで、カードを作ります。
+      note: 「番」＝順番。その人がする時。「まだまだ」＝これからも、もっと。
+      en: Back in June I said it was my turn to teach. I'll keep making cards right up to October.
+    teach: { words: [番] }
+    next: fujii_deadline
+
+  fujii_deadline:
+    type: line
+    speaker: fujii
+    text: 実は、試験の申し込みも、今日が締め切りだったんです。月曜日に出しておいて、よかったです。
+    source: authored
+    hints:
+      ja: 試験の申し込みは、今日まででした。藤井さんは、月曜日に、もう出していました。
+      note: 「締め切り」＝それまでに出さなければならない、最後の日。「申し込み」＝したいと、書いて出すこと。
+      en: Actually, today was the deadline for the exam application too. I'm glad I sent it in on Monday.
+    teach: { words: [申し込み, 締め切り] }
+    next: nakamura_sale
+
+  nakamura_sale:
+    type: line
+    speaker: nakamura
+    text: 締め切りと言えば、商店街の夏の終わりセール、明日とあさってまでだって。浴衣とか、夏物が半額らしいよ。
+    source: authored
+    hints:
+      ja: 中村さんは、商店街のセールの話をしています。明日とあさってで、夏の物が半分の値段です。
+      note: 「〜と言えば」＝その言葉で思い出した話をする時の言い方。「夏物」＝夏に使う服や物。「半額」＝半分の値段。
+      en: Speaking of deadlines, the shopping street's end-of-summer sale is on tomorrow and the day after. Yukata and summer things are half price, apparently.
+    teach: { words: [夏物, 半額] }
+    next: bucho_player
+
+  bucho_player:
+    type: line
+    speaker: yamamoto
+    text: '{player}さんも、春からよくやってくれた。一月中旬までは、長いぞ。今夜くらいは、ゆっくりしてくれ。'
+    source: authored
+    hints:
+      ja: 部長は、あなたにお礼を言っています。これから一月まで、仕事が続きます。今日は休んでほしいです。
+      note: 「〜くらいは」＝せめて〜だけは。「ゆっくりする」＝急がないで、休む。
+      en: You've done well since the spring, too. It's a long road to mid-January. Tonight, at least, take it easy.
+    next: c_bucho
+
+  # Both fine (not tracked).
+  c_bucho:
+    type: choice
+    text: 部長のグラスは、もう空になっている。
+    source: authored
+    hints:
+      ja: 部長に、ひとこと言いましょう。どちらを選んでもいいです。
+      note: 「空」＝中に何もない。
+      en: The manager's glass is already empty.
+    options:
+      - { text: ありがとうございます。九月二日から、また頑張ります。, en: "Thank you. From the second of September I'll get stuck in again.", next: n_bill }
+      - { text: ありがとうございます。部長も、何か飲まれますか。, en: "Thank you. Would you like something else to drink, sir?", next: n_bill }
+
+  n_bill:
+    type: line
+    text: 九時。会計は、部長が「今日は、私が多めに出す」と言って、残りをみんなで分けた。
+    source: authored
+    hints:
+      ja: 九時にお店を出ます。部長がお金を多く払って、残りを、みんなで同じように払いました。
+      note: 「会計」＝店で、お金を払うこと。「多め」＝ふつうより、少し多く。「残り」＝のこった部分。
+      en: Nine o'clock. At the bill the manager said, "I'll put in more tonight," and the rest of us split the remainder.
+    teach: { words: [会計, 多め, 残り] }
+    next: close
+
+  close:
+    type: line
+    text: 外に出ると、少し涼しい風が吹いていた。どこかで、秋の虫が鳴いている。
+    source: authored
+    hints:
+      ja: 店の外は、少し涼しいです。秋の虫の声が聞こえます。
+      note: 「涼しい」＝暑くなくて、気持ちがいい。「鳴く」＝虫や鳥が、声を出す。
+      en: Outside, a slightly cool breeze is blowing. Somewhere, autumn insects are singing.
+    teach: { words: [涼しい, 鳴く] }
+    next: done
+
+  done:
+    type: end

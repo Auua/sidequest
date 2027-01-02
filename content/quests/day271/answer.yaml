@@ -1,0 +1,402 @@
+# Day 271, 昼 at the office (Friday 27 August 2027; all profiles; story ruling 6 and ruling 1; C). News 271: 宿題、駆け込み
+#   (not used here). 台風一過 the day before yesterday's storm; clear and hot.
+#   - 大川商事's answer (controller rulings, verbatim facts): a little before 十一時 a mail from 松田さん to 部長 and the player
+#     (Re: of the player's mail of Tue 27 July, canon 240), and at the same time 松田さん's call to 部長. 検討の結果, phase 3
+#     (the online booking) is approved with ONE change: 公開 moves from 十二月 to 一月中旬, because December is the
+#     showroom's busiest month (年末のイベント; 井上さん's reception). Costs unchanged (お見積もりのとおり; the amounts are
+#     not repeated in the mail). First phase-3 meeting Thu 2 Sep at the showroom (no time given). 予想に反して, no money
+#     questions: everyone had expected some.
+#   - The slip: while 部長 is still on the phone, replying to 松田さん at once (「承知いたしました。一月中旬で進めます」) →
+#     高橋さん stops her: a schedule change is for 部長 to decide; he is on the phone about it now → c_wait_again. Canon
+#     239–241: promise nothing; 部長 decides after hearing back.
+#   - 部長 (plain and warm to the team, polite to the client on the phone) tells the team; 高橋さん (Kansai, 僕) is relieved:
+#     no year-end rush, time to test at the largest text size (canon 253/263). 部長: it came of listening to 井上さん and
+#     writing the 提案書 in the customers' own words (canon 239). 部長 answers 松田さん's mail himself.
+#   - 中村さん proposes まるや tonight (七時, the 個室; she phones to book), also for 藤井さん's 七十一点 (controller rulings;
+#     told on Mon 23). Sets up day271-maruya.
+#   - Her 手帳 memo closes it (document).
+# Canon before today: 218 (森課長's request), 239 (the schedule 九月 設計／十月〜十一月 開発／十二月 公開; a date is a
+#   promise), 240 (the 見積書 and the mail), 241 (answer around the end of August), 246 (森課長 reading it).
+# Flow: open → n_mail1 (g-kekka) → n_mail2 → n_mail3 → n_phone → c_wait (choice; etiquette: replying at once →
+#   slip_takahashi → c_wait_again) → takahashi_peek | n_print → bucho_call → bucho_gather → bucho_news (g-kekka) →
+#   nakamura_yay → bucho_change → takahashi_jan → bucho_money → suzuki_money → nakamura_hanshite (g-ni-hanshite) →
+#   bucho_why (g-kekka) → c_reply (both fine) → bucho_meeting → nakamura_maruya → bucho_ok → n_techo (g-kekka) → close
+#   → done.
+# Grammar (bring-back targets, every profile, no variants anywhere):
+#   g-kekka: n_mail1 (社内で検討いたしました結果、…), bucho_news (検討の結果、…), bucho_why (…提案書を書いた結果だ),
+#     n_techo (検討の結果：お願いしたい). New vs day108 (a year-end report) and day165 (藤井さん's presentation): a client's
+#     decision mail and a manager's praise.
+#   g-ni-hanshite: nakamura_hanshite (予想に反して、一回で通っちゃいましたね). New vs day109 (spring wind; hanami sheets)
+#     and day208 (reception on go-live day): a proposal passing without the expected money questions.
+# Speech: 部長 plain and warm to the team (私), polite keigo to 松田さん on the phone; 高橋さん polite Kansai (僕, 〜はる,
+#   〜ですわ); 中村さん polite to 部長, casual to the player; 鈴木さん (male, 僕) and 藤井さん polite; 松田さん's mail
+#   formal (森, 松田 without さん: 内と外). The player polite; no first person in options, so no variants.
+# Etiquette point (hedged): when a client asks to change a schedule, people usually talk it over with their manager or
+#   team before answering; a quick 「承知しました」 from the person in charge alone can turn into a promise.
+# Reads: none. Flags set: none.
+id: day271-answer
+title: 昼・大川商事からの返事
+review: ai-checked
+start: open
+readings:
+  大川商事: おおかわしょうじ
+  青葉システム株式会社: あおばしすてむかぶしきがいしゃ
+  松田: まつだ
+  山本: やまもと
+  森: もり
+  森課長: もりかちょう
+  高橋: たかはし
+  中村: なかむら
+  鈴木: すずき
+  藤井: ふじい
+  井上: いのうえ
+  御社: おんしゃ
+  提案書: ていあんしょ
+  見積書: みつもりしょ
+  お見積もり: おみつもり
+  見積もり: みつもり
+  一月: いちがつ
+  通っ: { reading: とおっ, base: 通る, baseReading: とおる }
+  十二月: じゅうにがつ
+  九月二日: くがつふつか
+  八月二十七日: はちがつにじゅうしちにち
+  十一時: じゅういちじ
+  七時: しちじ
+  一点: いってん
+  一回: いっかい
+  七十一点: ななじゅういってん
+  開発費: かいはつひ
+  保守: ほしゅ
+  二百八十万円: にひゃくはちじゅうまんえん
+  年末: ねんまつ
+  一番: いちばん
+  個室: こしつ
+  件名: けんめい
+senses:
+  通る: { id: 1433030, sense: 8 }      # 一回で通る: "to be accepted, to pass (an exam, a proposal)"
+  結構: { id: 1254760, sense: 2 }      # お見積もりのとおりで結構です: "fine, all right"
+  通知: { id: 1433470, sense: 2 }      # メールの通知: "notice, notification"
+  鳴る: { id: 1532910, sense: 1 }      # 電話が鳴った: "to sound, to ring"
+  避ける: { id: 1583260, sense: 2 }    # 始めるのは避けたい: "to avoid (a situation)"
+  言葉: { id: 1264540, sense: 4 }      # お客様の言葉で: "words, remark"
+  個室: { id: 1264750, sense: 2 }      # 奥の個室: "private room (in a restaurant)"
+  戻る: { id: 1535880, sense: 2 }      # 答えになって戻ってきた: "to return, to come back"
+nodes:
+  open:
+    type: line
+    text: 金曜日、十一時前。画面のすみに、メールの通知が出た。「大川商事　松田」。件名は、七月に私が送ったメールの「Re：」だ。
+    source: authored
+    hints:
+      ja: 金曜日の朝です。大川商事の松田さんから、メールが来ました。七月のメールへの返事です。
+      note: 「通知」＝新しいメールなどが来たことを知らせるもの。「件名」＝メールの題。「すみ」＝はしの方。
+      en: "Friday, just before eleven. A mail notification pops up in the corner of my screen: \"Okawa Shoji, Matsuda\". The subject is \"Re:\" on the mail I sent in July."
+    teach: { words: [通知, 件名] }
+    next: n_mail1
+
+  n_mail1:
+    type: line
+    style: document
+    text: 青葉システム株式会社　山本様　{player}様　いつもお世話になっております。大川商事の松田でございます。お待たせいたしました。ネット予約システムのご提案につきまして、社内で検討いたしました結果、ぜひ御社にお願いしたいということになりました。
+    source: authored
+    hints:
+      ja: 大川商事の会社の中で、よく考えました。そして、ネット予約を、青葉システムに頼むことに決まりました。
+      note: 「V（た形）＋結果」＝〜した。そして、そのためにこうなった。「検討いたしました結果」＝よく考えた結果（ていねいな書き言葉）。「御社」＝相手の会社（話す時やメールの、ていねいな言い方）。
+      en: "Aoba System Co., Ltd., Mr Yamamoto, {player}: Thank you as always. This is Matsuda of Okawa Shoji. Thank you for waiting. Regarding your proposal for an online booking system: as a result of our internal review, we have decided we would very much like to ask your company to do it."
+    teach: { words: [検討, 結果, 御社], grammar: [g-kekka] }
+    next: n_mail2
+
+  n_mail2:
+    type: line
+    style: document
+    text: ただ、一点だけ、ご相談がございます。公開の時期を、十二月から一月中旬に変更していただけないでしょうか。十二月は、年末のイベントもあり、ショールームが一年で最も忙しい月です。受付が最も忙しい時期に、新しい仕組みを始めるのは避けたい、というのが森の考えでございます。
+    source: authored
+    hints:
+      ja: 一つだけ、お願いがあります。十二月は、ショールームがとても忙しいので、公開を一月の真ん中ごろにしてほしい、と書いてあります。
+      note: 「中旬」＝月の十一日から二十日ごろ。「時期」＝何かをする、だいたいの時。「避ける」＝しないようにする。「森」＝森課長（社外への書き言葉では、自分の会社の人に「さん」や「課長」をつけません）。
+      en: "There is just one thing we would like to discuss. Could you change the launch from December to mid-January? December, with the year-end events, is the showroom's busiest month of the year. Mori's view is that we would rather not start a new system when reception is at its busiest."
+    teach: { words: [時期, 中旬, 変更, 避ける] }
+    next: n_mail3
+
+  n_mail3:
+    type: line
+    style: document
+    text: 費用につきましては、お見積もりのとおりで結構です。つきましては、九月二日（木）に、ショールームにて、最初の打ち合わせをお願いできますでしょうか。引き続き、どうぞよろしくお願いいたします。
+    source: authored
+    hints:
+      ja: お金は、見積書のとおりでいいそうです。九月二日の木曜日に、ショールームで、最初の打ち合わせをしたい、と書いてあります。
+      note: 「結構です」＝ここでは、それでいいです。「〜にて」＝〜で（かたい書き言葉）。「引き続き」＝これからも続けて。
+      en: "As for the costs, the amounts in your estimate are fine. With that in mind, could we ask you for a first meeting at the showroom on Thursday 2 September? We look forward to continuing to work with you."
+    teach: { words: [費用, 結構, 打ち合わせ, 引き続き] }
+    next: n_phone
+
+  n_phone:
+    type: line
+    text: 読み終わったのと同時に、部長の机の電話が鳴った。「はい、山本です。……ああ、松田さん。いつもお世話になっております」
+    source: authored
+    hints:
+      ja: メールを読み終わった時、部長に電話がかかってきました。松田さんからです。
+      note: 「〜と同時に」＝〜と、同じ時に。「鳴る」＝音が出る。電話やベルなど。
+      en: "The moment I finish reading, the phone on the manager's desk rings. \"Yes, Yamamoto speaking. …Ah, Matsuda-san. Thank you as always.\""
+    teach: { words: [鳴る] }
+    next: c_wait
+
+  # Options 1 and 2 fine; option 3 (answering the client at once, before 部長) is the slip → slip_takahashi →
+  # c_wait_again (the two others, reworded).
+  c_wait:
+    type: choice
+    text: 部長は、電話で松田さんと話している。画面の「一月中旬」の文字を、もう一度見た。
+    source: authored
+    hints:
+      ja: 部長が、松田さんと電話で話しています。今、何をするか、選びましょう。
+      note: 「返信」＝来たメールに、答えて送るメール。「印刷」＝紙に出すこと。
+      en: The manager is on the phone to Matsuda-san. I look again at the words "mid-January" on the screen.
+    options:
+      - { text: 部長の電話が終わるまで、待とう。, en: "I'll wait until the manager's call is over.", next: takahashi_peek }
+      - { text: メールを印刷して、部長の机に置いておこう。, en: "I'll print the mail and leave it on the manager's desk.", next: n_print }
+      - text: すぐに返信しよう。「承知いたしました。一月中旬で進めます」。
+        en: "I'll reply straight away: \"Certainly. We will proceed with mid-January.\""
+        next: slip_takahashi
+        etiquette:
+          ja: 取引先から日程を変えたいと言われた時は、ふつう、まず上司やチームと相談してから答えます。担当者が一人で先に「承知しました」と返すと、それが約束になってしまうことがあります。
+          en: When a client asks to change a schedule, people usually talk it over with their manager or team before answering. A quick "understood" from the person in charge alone can turn into a promise.
+
+  slip_takahashi:
+    type: line
+    speaker: takahashi
+    text: あ、{player}さん、ちょっと待って。部長が今、その話を松田さんとしてはりますよ。日程が変わるんは大きい話やから、返事は、部長が決めてからのほうがええと思いますわ。
+    source: authored
+    hints:
+      ja: 高橋さんは、返信を止めました。日程を変えるかどうかは、部長が決めます。
+      note: 「してはります」＝していらっしゃいます（関西の言い方）。「日程」＝いつ何をするかの予定。「ええ」＝いい（関西の言い方）。
+      en: Ah, hang on a sec. The manager's talking that over with Matsuda-san right now. A change of schedule is a big deal, so I think the reply should wait until he's decided.
+    teach: { words: [日程] }
+    next: c_wait_again
+
+  c_wait_again:
+    type: choice
+    text: 指が、送信ボタンの上で止まった。
+    source: authored
+    hints:
+      ja: 高橋さんに答えて、言い直しましょう。
+      note: 「送信」＝メールを送ること。
+      en: My finger stops just above the send button.
+    options:
+      - { text: そうですね。部長の電話が終わるまで、待ちます。, en: "You're right. I'll wait until the manager's call is over.", next: bucho_call }
+      - { text: すみません。メールを印刷して、部長の机に置いておきます。, en: "Sorry. I'll print the mail and put it on his desk.", next: n_print }
+
+  takahashi_peek:
+    type: line
+    speaker: takahashi
+    text: '{player}さん、どないしました？ 画面、じっと見て。……あ、大川商事さんからや。ほな、部長の電話も、その話ですね。'
+    source: authored
+    hints:
+      ja: 高橋さんが、あなたの画面を見ました。大川商事からの返事です。部長の電話も、同じ話のようです。
+      note: 「どないしました」＝どうしましたか（関西の言い方）。「ほな」＝それなら（関西の言い方）。「じっと」＝動かないで、ずっと。
+      en: What's up? You're staring at your screen. …Oh, it's from Okawa Shoji. So the manager's call is about that too.
+    teach: { words: [じっと] }
+    next: bucho_call
+
+  n_print:
+    type: line
+    text: 印刷したメールを、そっと部長の机に置いた。部長は、受話器を耳に当てたまま、うなずいた。
+    source: authored
+    hints:
+      ja: メールを紙に出して、部長の机に置きました。部長は、電話をしながら、頭を下に動かしました。
+      note: 「受話器」＝電話の、耳に当てる所。「うなずく」＝「はい」と言うように、頭を前に動かす。「そっと」＝静かに。
+      en: I quietly put the printed mail on the manager's desk. Still holding the receiver to his ear, he nods.
+    teach: { words: [受話器, うなずく] }
+    next: bucho_call
+
+  bucho_call:
+    type: line
+    speaker: yamamoto
+    text: ええ、ええ。一月中旬ですね。……いえ、こちらこそ、ありがとうございます。九月二日に、伺います。森課長にも、よろしくお伝えください。
+    source: authored
+    hints:
+      ja: 部長は、松田さんと電話で話しています。一月中旬の公開と、九月二日の打ち合わせの話です。
+      note: 「伺います」＝行きます（へりくだった言い方）。「お伝えください」＝伝えてください（ていねいな言い方）。
+      en: Yes, yes. Mid-January. …No, thank you. We'll come round on the second of September. Please give my regards to Mr Mori.
+    teach: { words: [伺う] }
+    next: bucho_gather
+
+  bucho_gather:
+    type: line
+    speaker: yamamoto
+    text: みんな、ちょっと聞いてくれ。大川商事から、返事が来た。
+    source: authored
+    hints:
+      ja: 部長が、電話のあと、チームのみんなを呼びました。
+      note: 「聞いてくれ」＝聞いてください（上の人が下の人に言う、ふつうの言い方）。「返事」＝答え。
+      en: Everyone, listen a moment. We've had the answer from Okawa Shoji.
+    teach: { words: [返事] }
+    next: bucho_news
+
+  bucho_news:
+    type: line
+    speaker: yamamoto
+    text: 検討の結果、ネット予約は、うちにお願いしたいそうだ。正式に決まったぞ。
+    source: authored
+    hints:
+      ja: 大川商事は、よく考えて、ネット予約を青葉システムに頼むことにしました。
+      note: 「Nの結果」＝Nをして、そのためにこうなった。「検討」＝よく考えて、調べること。「正式」＝ちゃんとした決まりどおりの。「うち」＝ここでは、自分の会社。
+      en: After their review, they want us to do the online booking. It's officially decided.
+    teach: { words: [正式], grammar: [g-kekka] }
+    next: nakamura_yay
+
+  nakamura_yay:
+    type: line
+    speaker: nakamura
+    text: やった！ 部長、おめでとうございます。{player}さんも、おめでとう！ 七月から、ずっと待ってたもんね。
+    source: authored
+    hints:
+      ja: 中村さんは、とても喜んでいます。七月に提案書を出してから、ずっと待っていました。
+      note: 「〜もんね」＝〜ものね（理由を、親しく言う言い方）。
+      en: Yes! Congratulations, sir. And congratulations to you too! We've been waiting ever since July, haven't we.
+    next: bucho_change
+
+  bucho_change:
+    type: line
+    speaker: yamamoto
+    text: ただし、一つだけ変更がある。公開は、十二月じゃなくて、一月中旬だ。十二月は、ショールームが一年でいちばん忙しいそうでな。井上さんの受付がいちばん大変な時に、新しいシステムは始めたくない、ということだ。
+    source: authored
+    hints:
+      ja: 一つだけ、変わります。公開は、一月の真ん中ごろです。十二月は、受付がとても忙しいからです。
+      note: 「ただし」＝でも、一つ条件がある、と言う時の言葉。「公開」＝みんなが使えるようにすること。「〜そうでな」＝〜そうで（部長の、くだけた言い方）。
+      en: There's one change, though. The launch is mid-January, not December. December's the showroom's busiest month, apparently. They don't want to start a new system just when Inoue-san's reception has the most on.
+    teach: { words: [ただし, 公開] }
+    next: takahashi_jan
+
+  takahashi_jan:
+    type: line
+    speaker: takahashi
+    text: 一月中旬なら、年末にあわてんで済みますわ。僕、正直、ほっとしてます。テストも、字を一番大きくして、ゆっくりできますし。
+    source: authored
+    hints:
+      ja: 高橋さんは、一月なら、十二月にいそがなくていいので、安心しています。テストにも、時間が使えます。
+      note: 「あわてんで済む」＝あわてなくていい（関西の言い方）。「ほっとする」＝心配がなくなって、安心する。「正直」＝本当のことを言うと。
+      en: If it's mid-January, we won't have to rush at the end of the year. Honestly, I'm relieved. And we can take our time testing, with the text at its biggest too.
+    teach: { words: [年末, あわてる, ほっと, 正直] }
+    next: bucho_money
+
+  bucho_money:
+    type: line
+    speaker: yamamoto
+    text: それと、お金のことだ。見積もりのとおりで、いいそうだ。開発費も保守も、変わらない。……値段のことで、いろいろ聞かれると思っていたんだがな。
+    source: authored
+    hints:
+      ja: お金は、見積書のとおりです。変わりません。部長は、値段について、たくさん質問されると思っていました。
+      note: 「見積もり」＝仕事にいくらかかるか、前もって計算したもの。「開発費」＝システムを作るお金。「保守」＝作ったあと、毎月みること。
+      en: And about the money. The estimate's fine as it is, they say. Development and maintenance both stay the same. …I'd expected all sorts of questions about the price.
+    teach: { words: [見積もり, 開発費, 保守, 値段] }
+    next: suzuki_money
+
+  suzuki_money:
+    type: line
+    speaker: suzuki
+    text: 僕もです。二百八十万円って、高いって言われるんじゃないかと思って、ずっとどきどきしてました。
+    source: authored
+    hints:
+      ja: 鈴木さんも、値段が高いと言われると思って、心配していました。
+      note: 「どきどきする」＝心配や楽しみで、胸が速く動く。
+      en: Me too. I kept worrying they'd say two point eight million was too expensive.
+    teach: { words: [どきどき] }
+    next: nakamura_hanshite
+
+  nakamura_hanshite:
+    type: line
+    speaker: nakamura
+    text: みんな、そう思ってましたよね。予想に反して、一回で通っちゃいましたね。
+    source: authored
+    hints:
+      ja: みんな、お金のことで質問があると思っていました。でも、質問は一つもなく、一回で決まりました。
+      note: 「Nに反して」＝Nと反対に。「予想に反して」＝思っていたのと、反対に。「通る」＝ここでは、案や試験がOKになる。
+      en: We all thought so, didn't we? Against all expectations, it went through first time.
+    teach: { words: [予想, 通る], grammar: [g-ni-hanshite] }
+    next: bucho_why
+
+  bucho_why:
+    type: line
+    speaker: yamamoto
+    text: '{player}さんが、井上さんたちの話をよく聞いて、お客様の言葉で提案書を書いた結果だ。よくやった。'
+    source: authored
+    hints:
+      ja: 部長は、あなたをほめています。受付の人の話をよく聞いて、お客様の言葉で書いたから、うまくいきました。
+      note: 「V（た形）＋結果だ」＝〜したから、こうなった。「提案書」＝「こうしたらどうですか」と、考えを書いた書類。
+      en: This came of you listening carefully to Inoue-san and the others and writing the proposal in the customers' own words. Well done.
+    teach: { words: [提案書, 言葉], grammar: [g-kekka] }
+    next: c_reply
+
+  # Both fine (not tracked).
+  c_reply:
+    type: choice
+    text: みんなが、こっちを見ている。
+    source: authored
+    hints:
+      ja: 部長に、お礼を言いましょう。どちらを選んでもいいです。
+      note: 「スケジュール」＝いつ何をするかの予定。「そのまま」＝変えないで。
+      en: Everyone is looking at me.
+    options:
+      - { text: ありがとうございます。高橋さんのスケジュールと、部長の見積もりがあったからです。, en: "Thank you. It's thanks to Takahashi-san's schedule and your estimate.", next: bucho_meeting }
+      - { text: ありがとうございます。井上さんの声を、そのまま書いただけなんです。, en: "Thank you. I only wrote down what Inoue-san told us, as it was.", next: bucho_meeting }
+
+  bucho_meeting:
+    type: line
+    speaker: yamamoto
+    text: 九月二日の木曜日に、ショールームで、最初の打ち合わせだ。{player}さんと高橋さん、頼むよ。松田さんへのメールの返事は、私から出しておく。
+    source: authored
+    hints:
+      ja: 九月二日に、ショールームで打ち合わせがあります。あなたと高橋さんが行きます。メールの返事は、部長が書きます。
+      note: 「頼む」＝お願いする（上の人が使う、ふつうの言い方）。「出しておく」＝前もって送っておく。
+      en: The first meeting's at the showroom on Thursday the second of September. I'm counting on you and Takahashi-san. I'll answer Matsuda-san's mail myself.
+    teach: { words: [頼む] }
+    next: nakamura_maruya
+
+  nakamura_maruya:
+    type: line
+    speaker: nakamura
+    text: 部長、今夜、まるやはどうですか。藤井さんの七十一点も、まだお祝いしてないし。
+    source: authored
+    hints:
+      ja: 中村さんは、今夜、みんなで居酒屋に行こうと言っています。藤井さんの試験の点も、お祝いしたいです。
+      note: 「お祝い」＝いいことがあった時に、喜んで何かをすること。「まるや」＝いつもの居酒屋。
+      en: Sir, how about Maruya tonight? We still haven't celebrated Fujii-san's seventy-one, either.
+    teach: { words: [お祝い] }
+    next: bucho_ok
+
+  bucho_ok:
+    type: line
+    speaker: yamamoto
+    text: いいな。七時でどうだ。藤井さんは、照れなくていいぞ。中村さん、奥の個室、頼んでくれるか。
+    source: authored
+    hints:
+      ja: 部長は、今夜七時に、まるやに行くことにしました。中村さんが、店に電話します。
+      note: 「照れる」＝ほめられて、恥ずかしそうにする。「個室」＝店の中の、ほかの客と別の部屋。
+      en: Sounds good. Seven o'clock? And Fujii-san, no need to be shy. Nakamura-san, could you book the private room at the back?
+    teach: { words: [照れる, 個室] }
+    next: n_techo
+
+  n_techo:
+    type: line
+    style: document
+    text: 【大川商事　ネット予約】八月二十七日（金）松田さんからメール、部長に電話　・検討の結果：お願いしたい　・公開：十二月→一月中旬（十二月は、ショールームが一番忙しい）　・費用：見積もりのとおり　・九月二日（木）ショールームで、最初の打ち合わせ
+    source: authored
+    hints:
+      ja: 手帳のメモです。今日の返事の大事なことを、短く書きました。
+      note: 「→」＝変わった、という印。「Nの結果」＝Nをして、わかったこと。
+      en: "[Okawa Shoji: online booking] Fri 27 August: mail from Matsuda-san, call to the manager. · Result of their review: they want us to do it. · Launch: December → mid-January (December is the showroom's busiest month). · Costs: as estimated. · Thu 2 Sept: first meeting at the showroom."
+    teach: { grammar: [g-kekka] }
+    next: close
+
+  close:
+    type: line
+    text: 七月の終わりに送った提案書が、一か月たって、答えになって戻ってきた。窓の外は、台風のあとの、まだ夏の青い空だ。もうすぐ、昼休み。
+    source: authored
+    hints:
+      ja: 七月の提案書に、やっと答えが来ました。外は晴れています。もうすぐ昼休みです。
+      note: 「たつ」＝時間が過ぎる。「戻る」＝前の所へ帰ってくる。
+      en: The proposal I sent at the end of July has come back, a month later, as an answer. Outside the window, after the typhoon, the sky is still a summer blue. Nearly lunchtime.
+    teach: { words: [戻る] }
+    next: done
+
+  done:
+    type: end
