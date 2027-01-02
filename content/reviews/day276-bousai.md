@@ -15,3 +15,7 @@ No Gemini in Build 40: the controller does the language review and records it wi
 - No typed input (the plan marks this quest C), so no dictionary probe.
 - Pins: 計る 1600650/1, 向く 1277080/4 (向い with base 向く), 守る 1327120/1, 戻る 1535880/2, 三日分 (gloss). Merged readings: 駐車場, 一列, 運動靴, いざという時, 非常持ち出し袋, 非常ベル, 給湯室, the times.
 - Source: all authored.
+
+## Claude review (2027-01-02)
+
+Read in full. No changes. g-te-wa-ikenai-kara in its 'in case' sense (閉じ込められるといけないから; 切れてるといけないから), as the note; おかしも／おはしも both real. Set `review: ai-checked`.

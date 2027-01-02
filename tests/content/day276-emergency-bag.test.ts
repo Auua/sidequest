@@ -118,7 +118,7 @@ describe('day276-emergency-bag playthrough', () => {
   })
 
   it('keeps the ruling and canon: the bag contents, the typhoon water and batteries, three days is nine litres', () => {
-    expect(SRC).toContain('懐中電灯、ラジオ、軍手、マスクとタオル。それから、保険証のコピー')
+    expect(SRC).toContain('懐中電灯、ラジオ、軍手、マスクとタオル。それから、マイナ保険証のコピー')
     expect(SRC).toContain('台風の前の日に、スーパーで買った単三')
     expect(SRC).toContain('台風の時に買った二リットルの水が二本、まだ開けないで置いてある')
     expect(SRC).toContain('三日分の水をそろえるには、九リットル要る')

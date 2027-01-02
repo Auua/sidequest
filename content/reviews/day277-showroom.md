@@ -15,3 +15,7 @@ No Gemini in Build 40: the controller does the language review and records it wi
 - No typed input (C), so no dictionary probe.
 - Pins: 年配 1469090/2, 伺う 1305700/3, 逆算 1227060/1, 残す 1600260/1, 迷う 1532710/2, 案 1154770/2, 一口 1162370/2, パート 1100810/2, 失礼 1320230/3, いよいよ 1587670/2. Merged: このたび, しまった, 十月末, 中旬, 九月十六日, 二週間後, 定休日, 手順書, 電話番号, 言うて (base 言う).
 - Source: all authored.
+
+## Claude review (2027-01-02)
+
+Read in full. No changes. 井上さん's self-teasing くせに (苦手なくせに、わくわく) is natural and gentle; 高橋さん's くせに teases the player. 高橋 without さん to the client is a good keigo beat. Next meeting Thu 16 Sep, showroom closed on Wednesdays. Set `review: ai-checked`.

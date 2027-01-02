@@ -14,3 +14,7 @@ No Gemini in Build 40: the controller does the language review and records it wi
 - No typed input (C), so no dictionary probe.
 - Pins: 結論 1255020/1, 案 1154770/2, 調子 1429170/2, まとまる 1611640/3, 一行 1576020 (reading いちぎょう), glosses for 所感, 日報, 今日中, 和ませる (JMdict has no 和ませる entry). Merged: 関西人, 関西弁, 標準語, 議事録, 手順書, 電話番号, 一歩, the dates and times.
 - Source: all authored.
+
+## Claude review (2027-01-02)
+
+Read in full. No changes. 報告 結論から; the 議事録 and 日報 in written style; 部長: cost not discussed, それでいい. Set `review: ai-checked`.

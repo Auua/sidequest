@@ -14,3 +14,7 @@ No Gemini in Build 40: the controller does the language review and records it wi
 - Probe (real JMdict, script in the worktree's scratch folder, not committed): q_date 45 inputs — 九月十日 in kanji, digits, full-width and kana, with です／まで／までに／だ／かな, 賞味期限は／期限は／今年の／2027年 in front, 今月の十日, 来週の金曜(日), 十日 alone all accepted; 九月一日, 十月十日, 九月十一日, 九月十四日, 九月 alone, 金曜日 alone, 2027.09.10 and 9/10 miss. q_liters 45 inputs — 九リットル in its forms (digits, kana, ぐらい／くらい, 要ります／いります／必要です, だよ／ですね／かな, with the reason 一日三リットルだから etc.) accepted; 一日三リットル／一人一日三リットルです／一日に三リットル → the fujii_per_day branch; 三リットル, 四リットル, 六リットル, 十リットル, 9L, bare 九, 五本 and 三かける三で九リットル miss.
 - Pins: 奥 1179320/1, そろえる 1406120/1, 足す 1404700/2, 切れる 1384860/6 (期限が切れる), 要る 1546640, 写る 1321820, 単三 1417440, 別 1509430/2, 三日分 (gloss). Merged readings: 非常持ち出し袋, 懐中電灯, 液漏れ, 賞味期限, 右下, the amounts and the date (九月十日 くがつとおか).
 - Source: all authored.
+
+## Claude review (2027-01-02)
+
+Read in full. One fix: 保険証のコピー → マイナ保険証のコピー throughout (the player has a マイナ保険証, canon 11; my ruling's wording was wrong); canon line updated. Water sums (4 L + three 2 L; 藤井さん's five bottles for 9 L) are right. Set `review: ai-checked`.
