@@ -1,0 +1,400 @@
+# Day 273, 昼 at the 市立図書館 (Sunday 29 August 2027; station slot `away: library`; all profiles; story ruling 8; C).
+#   The last Sunday of the summer holidays (2学期 starts Wed 1 Sep); a little after 二時, hot. News 266: the library
+#   opens until 夜八時 from Mon 23 to the end of the holidays; controller ruling: closed Wed 25 for 台風十一号.
+#   - The notice at the door (written style): 延ばし、…お手伝いします; closed on the 25th for the typhoon.
+#   - 山口さん (205) at the counter: not one of her usual days (Mon/Wed/Fri mornings, canon 114), but she came in to help
+#     on the last Sunday of the holidays (new canon). She heard from 佐藤さん about the sea: 先週の土曜日、かもめ浜に
+#     行ったんだって？ (canon 265; who went with the player is not said).
+#   - A boy by the window (小学生, unnamed) in front of a blank 原稿用紙: his mother told 山口さん he hasn't written a
+#     single character of his 読書感想文 (一文字も書いてないんだって), with school on Wednesday.
+#   - The slip: saying loudly 「えっ、まだ一文字も？ それは、まずいですね」 where the boy can hear → y_slip (しーっ) →
+#     c_boy_again.
+#   - The 館長's sheet 【読書感想文の書き方】 (written style, canon 235's 館長: 上手に書く必要はありません); 山口さん takes it to
+#     the boy with a pad of 付箋; he reads it, opens his book and sticks on the first 付箋.
+#   - The player's books (flag `summer_book`, canon 223/235): she bought one of 山口さん's three picks, has finished it
+#     (new canon), and borrows the other two today (chizu | asagohan | kawa; unset → two of the picks). Her library card
+#     is assumed (canon 114/185: made at the counter; not tracked).
+#   - Typed: the due date on the faded 貸出票: 九月十二日（日）, two weeks (the 十二日, 再来週の日曜日 etc.).
+#   - yamaguchi +1 at c_sea.
+# Canon before today: 114, 185, 199, 211, 216 (the 子ども室 and the 読み聞かせ), 223 (summer_book), 235 (the 館長's words;
+#   half read; 山口さん's うちわ), 265 (かもめ浜, Sat 21), news 266, controller rulings.
+# Flow: open (notice; renyou-chuushi) → inside → y_hello → y_sea (n-datte) → c_sea (both fine, yamaguchi +1) → y_boy
+#   (n-datte) → c_boy (choice; etiquette: loud remark → y_slip → c_boy_again) → y_book → sheet (renyou-chuushi) →
+#   n_boy (renyou-chuushi) → y_you → b_chizu / b_asagohan / b_kawa → n_chizu | n_asagohan | n_kawa | n_book →
+#   y_counter → receipt → ret_q (input) → y_ret → close → done.
+# Grammar (bring-back targets, every profile, no variants anywhere):
+#   g-n-datte: y_sea (かもめ浜に行ったんだって？ — rising, asking to confirm what she heard), y_boy (感想文、まだ一文字も
+#     書いてないんだって — falling, passing on the mother's words). New vs day78 (office rumour) and day167 (佐藤さん on
+#     美和): a librarian's gossip about the sea and a child's homework.
+#   g-renyou-chuushi: open (開館時間を夜八時まで延ばし、…お手伝いします), sheet (最後まで読み、…考え、…比べ、), n_boy
+#     (紙を読み、本を開き、…はった — the narration's written style). New vs day92 (a written review) and day168 (a
+#     machine's instructions): a library notice and a how-to sheet for children.
+# Speech: 山口さん polite-warm with friendly endings (〜わ, 〜のよ, 〜かしら) as canon; the player polite to her; the
+#   boy plain. No first person in the options but 私, so no variants.
+# Etiquette point (hedged): a surprised remark about someone, made loud enough for them to hear, can embarrass them;
+#   people lower their voice or say nothing.
+# validate warnings kept: 八月三十一日／八月二十五日／八月二十九日／九月十二日 (merged dates), the three titles, 三冊／二冊／一枚目
+#   (merged counts), 読書感想文／感想文／貸出票／返却日／貸出日 (glossed or merged, not in JMdict), おかけ (ご迷惑をおかけしました).
+# Probe (real JMdict, ret_q): 37 of 38 natural right answers match (九月十二日です, 9月12日です, 十二日, じゅうににちです,
+#   十二日の日曜日です, 十二日までです, 返却日は十二日です, 再来週の日曜日, 二週間後です, はい／読めます＋date …; only 9/12です
+#   misses); 16 of 16 wrong ones are rejected (八月二十九日, 今日, 十一日, 十三日, 来週の日曜日, 一週間後, 日曜日, はい …).
+# Reads: summer_book (chizu | asagohan | kawa; unset → n_book). Flags set: none. Relationships: yamaguchi +1 (c_sea).
+id: day273-library
+title: 昼・夏休み最後の日曜日の図書館
+review: ai-checked
+start: open
+readings:
+  市立図書館: しりつとしょかん
+  子ども室: こどもしつ
+  読書感想文: どくしょかんそうぶん
+  感想文: かんそうぶん
+  館長: かんちょう
+  原稿用紙: げんこうようし
+  付箋: ふせん
+  貸出票: かしだしひょう
+  貸出日: かしだしび
+  返却日: へんきゃくび
+  休館: きゅうかん
+  開館: かいかん
+  八月三十一日: はちがつさんじゅういちにち
+  八月二十五日: はちがつにじゅうごにち
+  八月二十九日: はちがつにじゅうくにち
+  九月十二日: くがつじゅうににち
+  十二日: じゅうににち
+  二十五日: にじゅうごにち
+  八時: はちじ
+  二時: にじ
+  二週間: にしゅうかん
+  一文字: ひともじ
+  一枚目: いちまいめ
+  二冊: にさつ
+  三冊: さんさつ
+  一つ: ひとつ
+  水曜日: すいようび
+  土曜日: どようび
+  日焼け: ひやけ
+  夏休みの地図: なつやすみのちず
+  ひとり旅の朝ごはん: ひとりたびのあさごはん
+  川の音を聞く: かわのおとをきく
+  窓ぎわ: まどぎわ
+  再来週: さらいしゅう
+  一人: ひとり
+  一行目: いちぎょうめ
+  火: か               # （火） after a date: 火曜日
+  水: すい             # （水） after a date: 水曜日
+  日: にち             # （日） after a date: 日曜日
+  読み終わっ: { reading: よみおわっ, base: 読み終わる }
+senses:
+  読書感想文: { gloss: "book report (essay on a book you've read)" }
+  感想文: { gloss: "written impressions; (school) book report" }
+  館長: 1216240
+  原稿用紙: 1261370
+  付箋: 1496460
+  貸出票: { gloss: "loan slip (printed when you borrow library books)" }
+  返却日: { gloss: "due date; return date" }
+  休館: 1836050
+  開館: { id: 1202580, sense: 1 }
+  帰り: 1221250
+  延ばす: { id: 1600290, sense: 2 }   # 開館時間を延ばす: "to lengthen; to extend"
+  一文字: { id: 2196030, sense: 1 }   # 一文字も書いていない: "one (written) character"
+  場面: { id: 1355910, sense: 1 }
+  比べる: { id: 1483540, sense: 1 }
+  はる: { id: 1427900, sense: 1 }     # 付箋をはる: "to stick; to paste"
+  窓ぎわ: 1401430
+  日焼け: { id: 1602220, sense: 1 }
+  そろう: { id: 1406110, sense: 1 }    # 三冊そろう: "to be complete; to make a full set"
+  うすい: { id: 1475480, sense: 2 }    # 字がうすい: "pale; light; faint"
+nodes:
+  open:
+    type: line
+    style: document
+    text: 【市立図書館からのお知らせ】夏休みの終わりの八月三十一日（火）まで、開館時間を夜八時まで延ばし、宿題の本探しもお手伝いします。八月二十五日（水）は、台風のため、休館しました。ご迷惑をおかけしました。
+    source: authored
+    hints:
+      ja: 八月三十一日まで、図書館は夜八時まで開いています。宿題の本も、一緒に探してくれます。台風の日は、休みでした。
+      note: 「延ばし、」＝「延ばして、」の書き言葉の形（連用中止形）。お知らせや書類でよく使う。「休館」＝図書館などが休むこと。
+      en: "[Notice from the City Library] Until 31 August (Tue), the end of the summer holidays, we are extending our opening hours to 8 p.m. and will also help you find books for your homework. On 25 August (Wed) the library was closed because of the typhoon. We apologise for the inconvenience."
+    teach: { words: [開館, 延ばす, 宿題, 休館, 台風], grammar: [g-renyou-chuushi] }
+    next: inside
+
+  inside:
+    type: line
+    text: 日曜日の二時すぎ。図書館の中は、涼しくて、子どもでいっぱいだった。窓ぎわの机で、男の子が一人、白い原稿用紙を前に、じっと座っている。
+    source: authored
+    hints:
+      ja: 図書館は、子どもがたくさんいます。窓のそばの机で、男の子が、何も書いていない紙の前に座っています。
+      note: 「窓ぎわ」＝窓のすぐそば。「原稿用紙」＝一つのますに一字ずつ書く、作文の紙。「じっと」＝動かないで。
+      en: Just after two on Sunday. Inside, the library is cool and full of children. At a desk by the window, a boy sits perfectly still in front of a blank sheet of squared writing paper.
+    teach: { words: [窓ぎわ, 原稿用紙, じっと] }
+    next: y_hello
+
+  y_hello:
+    type: line
+    speaker: yamaguchi
+    text: あら、{player}さん、いらっしゃい。今日はね、いつもの日じゃないんだけど、夏休み最後の日曜日だから、私もお手伝いに来ているの。
+    source: authored
+    hints:
+      ja: 山口さんは、いつもは日曜日に働きませんが、今日は夏休みの最後の日曜日なので、図書館に来ています。
+      note: 「いつもの日」＝山口さんが、ふだん働く日（月・水・金の朝）。「お手伝い」＝人の仕事を手伝うこと。
+      en: Oh, hello there, welcome. It's not one of my usual days, you know, but it's the last Sunday of the summer holidays, so I've come in to help.
+    teach: { words: [最後] }
+    next: y_sea
+
+  y_sea:
+    type: line
+    speaker: yamaguchi
+    text: そうそう、佐藤さんに聞いたわよ。先週の土曜日、かもめ浜に行ったんだって？ いい色に日焼けしたわねえ。
+    source: authored
+    hints:
+      ja: 山口さんは、佐藤さんから、あなたが先週の土曜日に海に行ったと聞きました。それが本当か、聞いています。
+      note: 「〜たんだって？」＝人から聞いたことを、本当か確かめる、くだけた言い方。文の最後を上げて言う。「日焼け」＝太陽で、はだが黒くなること。
+      en: Oh, that's right, Sato-san told me. You went to Kamome Beach last Saturday, I hear? You've caught a nice bit of sun.
+    teach: { words: [先週, 日焼け], grammar: [g-n-datte] }
+    next: c_sea
+
+  # Both fine (yamaguchi +1; who went is not said, so it fits every profile).
+  c_sea:
+    type: choice
+    text: 佐藤さんから、もう伝わっていたらしい。
+    source: authored
+    hints:
+      ja: 山口さんに、海のことを話しましょう。どちらでもいいです。
+      note: 「伝わる」＝話が、ほかの人にも届く。
+      en: Word had already reached her from Sato-san, it seems.
+    options:
+      - { text: はい、行きました。海が、本当にきれいでした。, en: "Yes, I did. The sea was really beautiful.", next: y_boy, effects: { relationships: { yamaguchi: 1 } } }
+      - { text: はい。日焼けして、まだ腕が少しひりひりします。, en: "Yes. I got sunburnt, and my arms still sting a bit.", next: y_boy, effects: { relationships: { yamaguchi: 1 } } }
+
+  y_boy:
+    type: line
+    speaker: yamaguchi
+    text: いいわねえ。……ところで、あそこの窓ぎわの男の子ね、さっきお母さんが言っていたんだけど、読書感想文、まだ一文字も書いてないんだって。水曜日から学校なのにね。
+    source: authored
+    hints:
+      ja: 窓のそばの男の子は、夏休みの宿題の感想文を、まだ全然書いていません。お母さんが山口さんに言いました。学校は水曜日からです。
+      note: 「〜んだって」＝人から聞いたことを伝える、くだけた言い方。文の最後を下げて言う。「一文字も〜ない」＝一つの字も〜ない、全然〜ない。
+      en: How lovely. ...By the way, that boy by the window — his mother was saying a little while ago that he hasn't written a single word of his book report yet, apparently. And school starts on Wednesday.
+    teach: { words: [読書感想文, 一文字, 学校], grammar: [g-n-datte] }
+    next: c_boy
+
+  # Options 1 and 2 fine (not tracked); option 3 (a loud remark the boy can hear) is the slip → y_slip → c_boy_again.
+  c_boy:
+    type: choice
+    text: 男の子は、えんぴつを持ったまま、窓の外を見ている。
+    source: authored
+    hints:
+      ja: 山口さんの話に、こたえましょう。男の子は、すぐ近くにいます。
+      note: 「〜たまま」＝その状態を変えないで。
+      en: The boy is gazing out of the window, pencil still in hand.
+    options:
+      - { text: あと三日ですね。……子どものころの自分を、思い出します。, en: "Three days left, then. ...It reminds me of myself as a kid.", next: y_book }
+      - { text: 本は、もう決まっているんでしょうか。, en: "Has he at least chosen his book?", next: y_book }
+      - text: えっ、まだ一文字も？ それは、まずいですね！
+        en: "What, not a single word yet? That's bad!"
+        next: y_slip
+        etiquette:
+          ja: 近くにいる人のことを、本人に聞こえる声で、おどろいて言うと、その人がはずかしい思いをすることがあります。声を小さくするか、何も言わない人が多いです。
+          en: Saying something surprised about someone, loud enough for them to hear, can embarrass them. People usually lower their voice or say nothing.
+
+  y_slip:
+    type: line
+    speaker: yamaguchi
+    text: しーっ。聞こえちゃうわ。……ほら、あの子、下を向いちゃった。
+    source: authored
+    hints:
+      ja: 山口さんは、声が大きいと言っています。男の子に聞こえて、男の子は下を向きました。
+      note: 「しーっ」＝静かにしてほしい時に言う音。「下を向く」＝はずかしい時などに、顔を下にする。
+      en: Shh. He'll hear you. ...Look, he's hung his head.
+    teach: { words: [聞こえる, 下] }
+    next: c_boy_again
+
+  c_boy_again:
+    type: choice
+    text: 図書館で、あんな声を出すなんて。
+    source: authored
+    hints:
+      ja: 山口さんに、小さい声で言いましょう。
+      note: 「声を出す」＝声を外に出す。
+      en: Fancy raising my voice like that in a library.
+    options:
+      - { text: すみません、声が大きかったです。, en: "Sorry, I said that too loudly.", next: y_book }
+      - { text: すみません。……本は、もう決まっているんでしょうか。, en: "Sorry. ...Has he at least chosen his book?", next: y_book }
+
+  y_book:
+    type: line
+    speaker: yamaguchi
+    text: 本は、もう読んであるのよ。ただ、何から書けばいいか、わからないみたい。それでね、館長が、こういう紙を作ったの。
+    source: authored
+    hints:
+      ja: 男の子は、本はもう読みました。でも、書き方がわかりません。図書館のいちばん上の人が、書き方の紙を作りました。
+      note: 「読んである」＝もう読んで、その状態になっている。「館長」＝図書館などの、いちばん上の人。
+      en: He's already read the book, you see. He just doesn't seem to know where to start. So the head librarian made a sheet like this.
+    teach: { words: [館長, 紙] }
+    next: sheet
+
+  sheet:
+    type: line
+    style: document
+    text: 【読書感想文の書き方】一、本を最後まで読み、心に残った場面に、付箋をはる。二、その場面で、自分がどう思ったかを考え、短く書く。三、自分の生活と比べ、これからどうしたいかを、最後に書く。※上手に書く必要はありません。自分の言葉で書きましょう。（館長）
+    source: authored
+    hints:
+      ja: 一、本を全部読んで、おもしろかった所に、紙をはります。二、どう思ったかを書きます。三、自分のことと比べて、これからのことを書きます。
+      note: 「読み、」「考え、」「比べ、」＝「読んで、」「考えて、」「比べて、」の書き言葉の形（連用中止形）。「付箋」＝はったり、はがしたりできる小さい紙。「場面」＝話の中の、一つのところ。
+      en: "[How to write a book report] 1. Read the book to the end, and stick a sticky note on the scenes that stay with you. 2. Think about how you felt at that scene, and write it down briefly. 3. Compare it with your own life, and at the end write what you'd like to do from now on. *It doesn't need to be well written. Write in your own words. (Head librarian)"
+    teach: { words: [付箋, 場面, 比べる, 生活], grammar: [g-renyou-chuushi] }
+    next: n_boy
+
+  n_boy:
+    type: line
+    text: 山口さんは、その紙と付箋を持って、男の子の机に行った。男の子は、紙を読み、本を開き、しばらくして、一枚目の付箋をはった。
+    source: authored
+    hints:
+      ja: 山口さんが、男の子に紙と付箋をあげました。男の子は、紙を読んで、本を開いて、付箋を一枚はりました。
+      note: 「読み、」「開き、」＝「読んで、」「開いて、」の書き言葉の形（連用中止形）。「しばらくして」＝少し時間がたってから。
+      en: Yamaguchi-san takes the sheet and the sticky notes over to the boy's desk. The boy reads the sheet, opens his book, and after a while sticks on his first note.
+    teach: { words: [開く, しばらく, はる], grammar: [g-renyou-chuushi] }
+    next: y_you
+
+  y_you:
+    type: line
+    speaker: yamaguchi
+    text: ……あれなら、大丈夫そうね。{player}さんは、今日は、本を借りに？
+    source: authored
+    hints:
+      ja: 男の子は、もう大丈夫そうです。山口さんは、あなたが本を借りに来たのか、聞いています。
+      note: 「〜そう」＝見ると、〜のように見える。「借りに」＝借りるために。
+      en: ...He looks like he'll be all right now. And you, have you come to borrow some books today?
+    teach: { words: [借りる] }
+    next: b_chizu
+
+  b_chizu:
+    type: branch
+    if: { flag: summer_book, equals: chizu }
+    then: n_chizu
+    else: b_asagohan
+
+  b_asagohan:
+    type: branch
+    if: { flag: summer_book, equals: asagohan }
+    then: n_asagohan
+    else: b_kawa
+
+  b_kawa:
+    type: branch
+    if: { flag: summer_book, equals: kawa }
+    then: n_kawa
+    else: n_book
+
+  n_chizu:
+    type: line
+    text: 山口さんのおすすめの三冊のうち、『夏休みの地図』は、ひだまり書店で買って、先週、読み終わった。今日は、残りの『ひとり旅の朝ごはん』と『川の音を聞く』を借りに来た。
+    source: authored
+    hints:
+      ja: 山口さんがすすめた三つの本の一つは、もう買って読みました。今日は、ほかの二つを借ります。
+      note: 「読み終わる」＝最後まで読む。「残り」＝のこっているもの。
+      en: Of Yamaguchi-san's three picks, I bought "The Summer Holiday Map" at Hidamari Books and finished it last week. Today I've come to borrow the other two, "Breakfasts of a Solo Traveller" and "Listening to the River".
+    teach: { words: [読み終わる, 残り] }
+    next: y_counter
+
+  n_asagohan:
+    type: line
+    text: 山口さんのおすすめの三冊のうち、『ひとり旅の朝ごはん』は、ひだまり書店で買って、先週、読み終わった。今日は、残りの『夏休みの地図』と『川の音を聞く』を借りに来た。
+    source: authored
+    hints:
+      ja: 山口さんがすすめた三つの本の一つは、もう買って読みました。今日は、ほかの二つを借ります。
+      note: 「読み終わる」＝最後まで読む。「残り」＝のこっているもの。
+      en: Of Yamaguchi-san's three picks, I bought "Breakfasts of a Solo Traveller" at Hidamari Books and finished it last week. Today I've come to borrow the other two, "The Summer Holiday Map" and "Listening to the River".
+    teach: { words: [読み終わる, 残り] }
+    next: y_counter
+
+  n_kawa:
+    type: line
+    text: 山口さんのおすすめの三冊のうち、『川の音を聞く』は、ひだまり書店で買って、先週、読み終わった。今日は、残りの『夏休みの地図』と『ひとり旅の朝ごはん』を借りに来た。
+    source: authored
+    hints:
+      ja: 山口さんがすすめた三つの本の一つは、もう買って読みました。今日は、ほかの二つを借ります。
+      note: 「読み終わる」＝最後まで読む。「残り」＝のこっているもの。
+      en: Of Yamaguchi-san's three picks, I bought "Listening to the River" at Hidamari Books and finished it last week. Today I've come to borrow the other two, "The Summer Holiday Map" and "Breakfasts of a Solo Traveller".
+    teach: { words: [読み終わる, 残り] }
+    next: y_counter
+
+  n_book:
+    type: line
+    text: 山口さんのおすすめの三冊のうち、一冊は、ひだまり書店で買って、先週、読み終わった。今日は、残りの二冊を借りに来た。
+    source: authored
+    hints:
+      ja: 山口さんがすすめた三つの本の一つは、もう買って読みました。今日は、ほかの二つを借ります。
+      note: 「読み終わる」＝最後まで読む。「残り」＝のこっているもの。
+      en: Of Yamaguchi-san's three picks, I bought one at Hidamari Books and finished it last week. Today I've come to borrow the other two.
+    teach: { words: [読み終わる, 残り] }
+    next: y_counter
+
+  y_counter:
+    type: line
+    speaker: yamaguchi
+    text: うれしいわ。やっと、三冊そろうのね。はい、二冊。……あら、ごめんなさい。この貸出票、機械のインクが切れかけていて、字がうすいの。
+    source: authored
+    hints:
+      ja: 山口さんは、二冊の本を貸してくれました。でも、紙に書いてある字が、うすくて読みにくいです。
+      note: 「そろう」＝全部が、一つのところに集まる。「切れかける」＝もうすぐ、なくなる。「貸出票」＝本を借りた時にもらう紙。
+      en: How lovely. So you'll have all three at last. Here you are, two books. ...Oh, I'm sorry. The machine's running out of ink, and the print on this loan slip is faint.
+    teach: { words: [そろう, 貸出票, 機械, うすい] }
+    next: receipt
+
+  receipt:
+    type: line
+    style: document
+    text: 【貸出票】市立図書館　貸出日　八月二十九日（日）　返却日　九月十二日（日）　二冊
+    source: authored
+    hints:
+      ja: 本を借りた日は、今日、八月二十九日です。返す日は、九月十二日の日曜日です。
+      note: 「貸出日」＝本を借りた日。「返却日」＝本を返す日。
+      en: "[Loan slip] City Library. Borrowed: 29 August (Sun). Due back: 12 September (Sun). 2 books."
+    teach: { words: [返却日] }
+    next: ret_q
+
+  # Target: the due date, 九月十二日（日）. The loan date (八月二十九日, today) and other days are wrong. 二週間後 and
+  # 再来週の日曜日 are right too (the 12th is two weeks from today).
+  ret_q:
+    type: input
+    speaker: yamaguchi
+    text: 返却日のところ、読めるかしら。こっちからだと、逆さまで読みにくくて。
+    source: authored
+    hints:
+      ja: 貸出票の「返却日」の日を、山口さんに言いましょう。「〜日です」と答えます。
+      note: 「返却日」＝本を返す日。「貸出日」は、借りた日（今日）です。
+      en: Can you read the due date? It's upside down from this side, and hard to make out.
+    accept:
+      - prefix: ['', 九月]
+        core: [十二日です, 十二日, 十二日の日曜日です, 十二日の日曜日, 十二日、日曜日です, 十二日までです, 十二日まで, 十二日までだと思います, 十二日だと思います, 十二日って書いてあります, 十二日と書いてあります, 十二日みたいです, 十二日のようです]
+      - prefix: ['', 返却日は, 返すのは]
+        core: [九月十二日です, 九月十二日の日曜日です, 九月十二日までです, 十二日です, 十二日の日曜日です, 十二日までです]
+      - prefix: ['']
+        core: [再来週の日曜日です, 再来週の日曜日, 再来週の日曜日までです, 二週間後です, 二週間後の日曜日です, 二週間後の十二日です, 読めます、九月十二日です, 読めます、十二日です, はい、九月十二日です, はい、十二日です, 大丈夫です、九月十二日です, 大丈夫です、十二日です]
+    next: y_ret
+
+  y_ret:
+    type: line
+    speaker: yamaguchi
+    text: 九月十二日ね、ありがとう。ちょうど二週間。学校が始まって、少し落ち着いたころね。……あの子の感想文も、それまでには、きっと終わっているわ。
+    source: authored
+    hints:
+      ja: 本を返す日は、九月十二日です。二週間あります。山口さんは、男の子の感想文も、きっと終わると思っています。
+      note: 「ちょうど」＝多くも少なくもなく、ぴったり。「落ち着く」＝さわがしいことが終わって、静かになる。
+      en: The twelfth of September, thank you. Exactly two weeks. Just when things have settled down a little after school starts. ...And that boy's book report will surely be finished by then, too.
+    teach: { words: [ちょうど, 落ち着く] }
+    next: close
+
+  close:
+    type: line
+    text: 帰りに窓ぎわを見ると、男の子の原稿用紙に、一行目が書いてあった。外に出ると、セミの声と、夏の終わりの強い日差しが待っていた。
+    source: authored
+    hints:
+      ja: 帰る時、男の子は、原稿用紙に一行書いていました。外は、セミが鳴いていて、まだ日差しが強いです。
+      note: 「帰り」＝帰る時。「一行目」＝一番目の行。「日差し」＝太陽の光。
+      en: On my way out I glance at the window desk — the first line is written on the boy's squared paper. Outside, the cicadas and the strong sun of the summer's end are waiting for me.
+    teach: { words: [帰り, 日差し, セミ] }
+    next: done
+
+  done:
+    type: end
