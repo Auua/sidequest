@@ -13,3 +13,7 @@ No Gemini in Build 39: the controller does the language review and records it wi
 - Targets (common nodes, no variants): g-kesshite-nai on mama_line (風が強い間は、ベランダには、決して出ないでね) and sato_rule (台風の夜は、決して窓のそばで寝ちゃいけない: 決して＋〜てはいけない, remembered words); g-no-da on n_realize (一人で風の音を聞いているのが、心細かったのだ) and n_quiet (明け方近く……台風は、もう北へ抜けていったのだ), realisation in narration.
 - Pins: 打ちつける authored gloss (beat against), 横 1180570/4, あたり 1512080/1, のぞく 1470840/1 (覗く), 主人 1579780/2 (husband), 抜ける 1478200/8 (pass through), なかなか 1599420/2. Readings: 抜け → 抜ける, 一人 ひとり, 二人 ふたり, 間 あいだ, 台風十一号, 十一時半, 一晩中, 明け方, 湯のみ, 長居.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. Windows rattle all night (as the diary); 佐藤さん's late husband's rule; nobody hurt; 父 worried about the 稲. Set `review: ai-checked`.

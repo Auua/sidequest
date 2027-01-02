@@ -13,3 +13,7 @@ No Gemini in Build 39: the controller does the language review and records it wi
 - Targets (common nodes, no variants): g-you-to-suru on open (ベランダに出ようとして、足が止まった: "about to …") and sato_night (帰って寝ようとした時にね、…大きな音がしたの: Vようとした時); g-koto-wa-nai on sato_calm (心配することはないわよ) and sato_later (全部、今片づけることはないわよ). New vs day75/124 and day127/128.
 - Pins: ちゃんと 1007720/2. Readings: 散らばっ → 散らばる, 折れ → 折れる, 駐車場, 物干し竿 ものほしざお, 今ごろ, 洗濯ばさみ, 一日中 いちにちじゅう, 台風一過, 平常, お日様, 日傘.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. 三十四度 and trains normal (news 270); pots back out; the branch left for みどり管理; 山口さん below (205). Set `review: ai-checked`.

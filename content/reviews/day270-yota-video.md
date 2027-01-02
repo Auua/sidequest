@@ -13,3 +13,7 @@ No Gemini in Build 39: the controller does the language review and records it wi
 - Targets (common nodes on every path, no variants): g-you-to-suru on yota_one_day (最初は、一日で全部終わらせようとしたんだけど: attempt) and kenta_night (寝ないで続きをやろうとしてさ); g-koto-wa-nai on kenta_compare (人と比べることはないんだよ) and kenta_rush (あわてることはないって: the plan's 「あわてることはないよ」, said by 健太さん so it sits in node text).
 - Pins: まとめる 1440930/1 (put together), ちゃんと 1007720/2. Readings: 陽太くん (merged, a name), 一人 ひとり, 手 て (手で描いた), 五日 いつか, 一匹, 描い → 描く.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. Each yota_research path matches the diary and day 266; まだ五日ある (Thu 26 → Wed 1) is right; 健太さん casual. Set `review: ai-checked`.

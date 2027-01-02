@@ -14,3 +14,7 @@ No Gemini in Build 39: the controller does the language review and records it wi
 - Targets (common nodes, no variants): g-no-da on n_why (電車が一本も動いていないのだ: explanation/realisation in narration) and doc_nippo (大事なのは、場所ではなく、すぐに聞ける空気なのだ: なのだ in a written report); g-kesshite-nai on doc_mail (台風の間は、決して外に出ないこと), plus lunch_slip (slip path). New situations vs day120 (manual, wedding speech).
 - Pins: 収まる 1330490/1, 空気 1245470/2 (mood), 揺れる 1545710/1, 映る authored gloss (appear on a screen), 無理 1530970/5, ちゃんと 1007720/2. Readings: 一人 ひとり, 間 あいだ, 一つ下 ひとつした, 物干し竿 ものほしざお, 日報, 所感, 画面共有, 計画運休, 一行／二行.
 - Sources: authored (Tatoeba has no fitting typhoon/remote-work sentence with these targets).
+
+## Claude review (2027-01-01)
+
+Read in full. Fixed 「おととい買った食パン」 → 「昨日買った」 (bought Tue 24, day 268). 部長's rules (決して外に出ないこと); the 日報 in だ・である style. Set `review: ai-checked`.
