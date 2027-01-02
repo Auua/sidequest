@@ -1,0 +1,410 @@
+# Day 277, 昼 at 大川商事's showroom (Thursday 2 September 2027; away showroom; all profiles; story ruling 5 and ruling 1;
+#   C). News 277: 新学期 (not used here). The first phase-3 meeting (online booking), 二時, the small 応接室 behind
+#   reception (canon 162/215); the time 二時 was fixed on the phone with 松田さん on Mon 30 Aug (day 274, ruling 1).
+#   - Present: 松田さん and 井上さん; 森課長 greets them for the first five minutes, then leaves for a meeting. From 青葉
+#     システム the player (担当) and 高橋さん (canon 271); 部長 stays at the office.
+#   - 高橋さん speaks standard Japanese all through the meeting (the set-up for day277-reflection's 「関西人のくせに、今日は
+#     ずっと標準語でしたわ」) and falls back into Kansai outside.
+#   - The rough schedule, worked back from 公開 一月中旬 (逆算): 十月末 the screen design fixed; 十二月 the test with 井上さん's
+#     staff (the part-timer too, canon 197/208); 一月中旬 公開. No exact January date (canon 239).
+#   - 井上さん's one request: booking by phone must stay, for older customers. Phase 3 adds online booking (もう一つの入り口,
+#     canon 239/241) and does not replace the phone. The player suggests showing the 電話番号 large on the booking page's
+#     first screen; 高橋さん puts it in the first screen draft. Costs are not discussed.
+#   - Next meeting in two weeks, Thu 16 Sep (no time said); the showroom is closed on Wednesdays (定休日).
+#   - The slip: telling the client 「高橋さんが…作ってくださいます」 (own colleague with さん and 尊敬語; canon 241's 内と外)
+#     → n_slip → c_test_again.
+# Canon before today: 149/162 (井上さん, the 応接室, 受付の井上), 197/208 (the part-timer, 井上さん's notebook), 215 (the
+#   retro; 森課長's idea), 227 (about half the customers in their sixties and seventies; keep phone booking), 239 (「もう一つの
+#   入り口」; a date is a promise), 241 (井上 worried most about the phone; 内と外 with 林さん), 271 (the answer; 一月中旬).
+# Flow: open → matsuda_open → mori_greet → mori_leave → n_mori_out → matsuda_sched → takahashi_sched → sched (document)
+#   → inoue_test → c_test (choice; etiquette: 高橋さん + くださる to the client → n_slip → c_test_again) → inoue_ok →
+#   inoue_kuse (g-kuse-ni) → inoue_phone → c_phone (both fine) → inoue_relief → c_idea (both fine) → matsuda_dewanai
+#   (g-no-dewa-nai-darou) → inoue_dewanai (g-no-dewa-nai-darou) → takahashi_draft → matsuda_next → c_next (both fine) →
+#   n_leave → takahashi_kuse (g-kuse-ni) → takahashi_idea → close (g-no-dewa-nai-darou) → done.
+# Grammar (bring-back targets, every profile, every path, no variants):
+#   g-no-dewa-nai-darou: matsuda_dewanai (…迷わずにお電話できるのではないでしょうか — the polite spoken form the note names),
+#     inoue_dewanai (…あきらめてしまう方も、減るのではないでしょうか), close (her own thought, plain: …安心して予約できるの
+#     ではないだろうか). New vs day105/210 (diary pages): a client meeting and a design idea.
+#   g-kuse-ni: inoue_kuse (私、パソコンは苦手なくせに、…わくわくしてしまうんです — self-teasing), takahashi_kuse (「今日は
+#     緊張してへん」って言うてたくせに、コーヒー、一口も飲んでへんかったでしょ — friendly teasing between colleagues).
+#     New vs day103 (a farewell) and day210 (母 on 父 and 陽太くん).
+# Speech: 松田さん, 森課長, 井上さん business keigo (森, 井上, 松田 without さん to outsiders; 課長の森); the player keigo, 山本
+#   and 高橋 without さん to the client; 高橋さん standard polite in the meeting, Kansai (僕, 〜へん, 〜やない) outside. The
+#   player has no first person: no variants.
+# Etiquette point (hedged): in front of a client, people usually refer to colleagues from their own company without さん
+#   and without 尊敬語 (高橋が作ります), as they do for their own 部長.
+# validate warnings kept: 十月末, 二週間後, 九月十六日, 三十三度 (merged dates and numbers, not taught), せる (安心させ in a
+#   hint, not taught).
+# Reads: none. Flags set: none.
+id: day277-showroom
+title: 昼・ショールームで最初の打ち合わせ
+review: unreviewed
+start: open
+readings:
+  大川商事: おおかわしょうじ
+  井上: いのうえ
+  松田: まつだ
+  森: もり
+  高橋: たかはし
+  山本: やまもと
+  応接室: おうせつしつ
+  二時: にじ
+  三時: さんじ
+  十月末: じゅうがつまつ
+  十二月: じゅうにがつ
+  一月: いちがつ
+  中旬: ちゅうじゅん
+  九月十六日: くがつじゅうろくにち
+  十六日: じゅうろくにち
+  二週間後: にしゅうかんご
+  三十三度: さんじゅうさんど
+  五分: ごふん
+  定休日: ていきゅうび
+  手順書: てじゅんしょ
+  電話番号: でんわばんごう
+  言うて: { reading: いうて, base: 言う }
+  このたび: このたび
+  しまった: しまった
+senses:
+  パート: { id: 1100810, sense: 2 }   # パートの者: "part-timer"
+  失礼: { id: 1320230, sense: 3 }     # 失礼いたします: "to leave"
+  いよいよ: { id: 1587670, sense: 2 } # "at last"
+  年配: { id: 1469090, sense: 2 }      # ご年配のお客様: "elderly"
+  伺う: { id: 1305700, sense: 3 }      # お話を伺う: "to hear"
+  逆算: { id: 1227060, sense: 1 }
+  残す: { id: 1600260, sense: 1 }
+  迷う: { id: 1532710, sense: 2 }      # 迷わずに: "to hesitate, to waver"
+  案: { id: 1154770, sense: 2 }        # 画面の案: "draft"
+  一口: { id: 1162370, sense: 2 }      # コーヒー、一口も: "sip"
+nodes:
+  open:
+    type: line
+    text: 木曜日、二時少し前。大川商事のショールームの、受付の奥の応接室。月曜日に松田さんと電話で決めた、二時からの打ち合わせだ。今日から、いよいよネット予約の仕事が始まる。
+    source: authored
+    hints:
+      ja: 大川商事のショールームに来ました。今日から、ネット予約のシステムの仕事が、本当に始まります。
+      note: 「打ち合わせ」＝仕事の前に、相談して決めること。「いよいよ」＝待っていたことが、とうとう。
+      en: Thursday, a little before two. The reception room behind the front desk at Okawa Trading's showroom. It's the two o'clock meeting I fixed with Mr Matsuda on the phone on Monday. From today, the online-booking work really begins.
+    teach: { words: [打ち合わせ, いよいよ] }
+    next: matsuda_open
+
+  matsuda_open:
+    type: line
+    speaker: matsuda
+    text: 本日は、お暑い中、お越しいただきまして、ありがとうございます。課長の森が、最初に一言、ごあいさつしたいと申しております。
+    source: authored
+    hints:
+      ja: 暑いのに、来てくれて、ありがとうございます。森課長が、はじめに少しあいさつをしたいそうです。
+      note: 「お越しいただく」＝来てもらう（ていねい）。「一言」＝少しの言葉。「申しております」＝「言っています」の謙譲語。
+      en: Thank you for coming today in this heat. Mr Mori, our section manager, would like to say a few words first.
+    teach: { words: [一言, あいさつ] }
+    next: mori_greet
+
+  mori_greet:
+    type: line
+    speaker: mori
+    text: このたびは、よろしくお願いいたします。十二月は、うちがいちばん忙しい月でして。公開を一月中旬にしていただいて、本当に助かりました。
+    source: authored
+    hints:
+      ja: 今回は、よろしくお願いします。十二月はとても忙しいので、公開を一月にしてもらって、よかったです。
+      note: 「このたび」＝今回（ていねい）。「中旬」＝月の十一日から二十日ごろ。「助かる」＝困らなくて、ありがたい。
+      en: Thank you for taking this on. December is our busiest month, so moving the launch to mid-January has really helped us.
+    teach: { words: [このたび, 中旬, 助かる] }
+    next: mori_leave
+
+  mori_leave:
+    type: line
+    speaker: mori
+    text: 申し訳ないのですが、このあと別の会議がありまして、私は五分ほどで失礼いたします。あとは、松田と井上が、お話を伺います。
+    source: authored
+    hints:
+      ja: 森課長は、ほかの会議があるので、五分で帰ります。そのあとは、松田さんと井上さんが話を聞きます。
+      note: 「失礼する」＝ここでは、その場から帰る（ていねい）。「伺う」＝「聞く」の謙譲語。
+      en: I'm sorry, but I have another meeting after this, so I'll have to leave in about five minutes. Mr Matsuda and Ms Inoue will hear you out after that.
+    teach: { words: [会議, 失礼, 伺う] }
+    next: n_mori_out
+
+  n_mori_out:
+    type: line
+    text: 森課長は、山本部長によろしくと言って、ちょうど五分で、部屋を出ていかれた。
+    source: authored
+    hints:
+      ja: 森課長は、五分たって、部屋を出ました。山本部長へのあいさつも、頼まれました。
+      note: 「よろしく（と言う）」＝ここでは、その人に、あいさつを伝えてほしい。「出ていかれた」＝「出ていった」の尊敬語。
+      en: Mr Mori asked to be remembered to Mr Yamamoto and left the room after exactly five minutes.
+    teach: { words: [ちょうど] }
+    next: matsuda_sched
+
+  matsuda_sched:
+    type: line
+    speaker: matsuda
+    text: では、さっそくですが、スケジュールから。公開の一月中旬から逆算すると、どうなりますでしょうか。
+    source: authored
+    hints:
+      ja: すぐに、予定の話をしましょう。一月中旬の公開から、前に戻って考えると、いつ何をしますか。
+      note: 「さっそく」＝すぐに。「逆算する」＝終わりの日から、前に向かって数える。
+      en: Well then, let's get straight to it, starting with the schedule. Counting back from the mid-January launch, how would it look?
+    teach: { words: [さっそく, 逆算] }
+    next: takahashi_sched
+
+  takahashi_sched:
+    type: line
+    speaker: takahashi
+    text: はい。一月中旬に公開するには、十二月に、受付の皆さんにテストしていただく必要があります。そのためには、十月末までに、画面のデザインを決めておきたいと考えております。
+    source: authored
+    hints:
+      ja: 一月に公開したいので、十二月に受付の人にテストしてもらいます。だから、十月の終わりまでに、画面のデザインを決めます。
+      note: 「Vるには」＝〜するためには。「十月末」＝十月の終わり。「デザイン」＝見た目、形や色。
+      en: Certainly. To launch in mid-January, we'll need the reception staff to test it in December. For that, we'd like to have the screen design fixed by the end of October.
+    teach: { words: [公開, テスト, デザイン] }
+    next: sched
+
+  sched:
+    type: line
+    style: document
+    text: 【スケジュール（案）】十月末　画面のデザインを決める／十二月　受付の皆さんとテスト／一月中旬　公開
+    source: authored
+    hints:
+      ja: 十月の終わりにデザインを決めて、十二月にテストをして、一月の中ごろに公開します。
+      note: 「案」＝まだ決まっていない、考え。「公開」＝多くの人が使えるようにすること。
+      en: "[Schedule (draft)] End of October: fix the screen design / December: test with the reception staff / Mid-January: launch"
+    teach: { words: [スケジュール, 案] }
+    next: inoue_test
+
+  inoue_test:
+    type: line
+    speaker: inoue
+    text: 十二月のテストは、パートの者も一緒でよろしいでしょうか。週に二日の者なので、新しい画面に慣れるのに、時間がかかるかもしれません。
+    source: authored
+    hints:
+      ja: 十二月のテストに、パートの人も来てもいいですか。週に二日しか来ないので、新しい画面を覚えるのに、時間がかかりそうです。
+      note: 「パートの者」＝パートで働いている人（自分の会社の人なので「者」）。「慣れる」＝何回もして、ふつうにできるようになる。
+      en: For the test in December, would it be all right for our part-timer to join too? She only comes in two days a week, so getting used to a new screen may take her a while.
+    teach: { words: [パート, 慣れる] }
+    next: c_test
+
+  # Options 1 and 2 fine; option 3 is the slip (高橋さん + くださる to the client) → n_slip → c_test_again.
+  c_test:
+    type: choice
+    text: 井上さんは、少し心配そうだ。
+    source: authored
+    hints:
+      ja: 井上さんに、返事をしましょう。お客様の前で、自分の会社の人を、どう呼びますか。
+      note: 「手順」＝する順番。「ご用意いたします」＝「用意します」の謙譲語。
+      en: Ms Inoue looks a little worried.
+    options:
+      - { text: もちろんです。テストの手順は、こちらでご用意いたします。, en: "Of course. We'll prepare the test steps on our side.", next: inoue_ok }
+      - { text: はい、ぜひご一緒に。当日は、高橋と私が伺います。, en: "Yes, please join us. Takahashi and I will come over on the day.", next: inoue_ok }
+      - text: はい。高橋さんが、わかりやすい手順書を作ってくださいます。
+        en: "Yes. Mr Takahashi will kindly write an easy-to-follow set of instructions."
+        next: n_slip
+        etiquette:
+          ja: お客様の前では、自分の会社の人のことは、「さん」を付けないで呼び、尊敬語も使わないのがふつうです（高橋が作ります）。自分の部長を「山本」と呼ぶのと同じです。
+          en: In front of a client, people usually refer to colleagues from their own company without さん and without 尊敬語 (高橋が作ります), just as they say "Yamamoto" for their own 部長.
+
+  n_slip:
+    type: line
+    text: 横で、高橋さんが、小さく首を振った。……しまった。お客様の前では、「高橋さん」ではなく、「高橋」だ。
+    source: authored
+    hints:
+      ja: お客様の前で、自分の会社の人に「さん」を付けてしまいました。高橋さんが、ちがうよ、と教えてくれました。
+      note: 「首を振る」＝「いいえ」の意味で、頭を左右に動かす。「しまった」＝失敗した時に、思わず出る言葉。
+      en: Beside me, Mr Takahashi gave a tiny shake of his head. …Oops. In front of the client, it's not "Mr Takahashi", it's "Takahashi".
+    teach: { words: [首, 振る, しまった] }
+    next: c_test_again
+
+  c_test_again:
+    type: choice
+    text: 言い直そう。
+    source: authored
+    hints:
+      ja: 「さん」を付けないで、言い直しましょう。
+      note: 「言い直す」＝もう一度、正しく言う。「失礼いたしました」＝「すみません」のていねいな言い方。
+      en: I'll say it again.
+    options:
+      - { text: 失礼いたしました。テストの手順は、こちらでご用意いたします。, en: "I beg your pardon. We'll prepare the test steps on our side.", next: inoue_ok }
+      - { text: 失礼いたしました。当日は、高橋と私が伺います。, en: "I beg your pardon. Takahashi and I will come over on the day.", next: inoue_ok }
+
+  inoue_ok:
+    type: line
+    speaker: inoue
+    text: ありがとうございます。それなら、パートの者も安心です。
+    source: authored
+    hints:
+      ja: よかったです。パートの人も、心配しなくていいです。
+      note: 「それなら」＝そういうことなら。「安心」＝心配がないこと。
+      en: Thank you. That'll put our part-timer's mind at rest too.
+    teach: { words: [安心] }
+    next: inoue_kuse
+
+  inoue_kuse:
+    type: line
+    speaker: inoue
+    text: 実は、私、パソコンは苦手なくせに、新しい画面の話になると、いつもわくわくしてしまうんです。
+    source: authored
+    hints:
+      ja: 井上さんは、パソコンが得意ではないのに、新しい画面の話は、とても楽しみだ、と笑って言っています。
+      note: 「〜くせに」＝〜のに（自分のことを、からかって言う時にも使う）。な形容詞は「な」＋くせに。「苦手」＝上手ではない。「わくわくする」＝楽しみで、気持ちが高まる。
+      en: To be honest, for someone who's hopeless with computers, I always get excited when the talk turns to a new screen.
+    teach: { words: [実は, 苦手, わくわく], grammar: [g-kuse-ni] }
+    next: inoue_phone
+
+  inoue_phone:
+    type: line
+    speaker: inoue
+    text: それで、一つだけ、お願いがあるんです。お電話での予約は、これからも残していただけないでしょうか。ご年配のお客様の中には、電話でないと不安だという方が、まだたくさんいらっしゃるので。
+    source: authored
+    hints:
+      ja: 電話の予約を、なくさないでほしい、と井上さんは言っています。お年寄りのお客様は、電話のほうが安心だからです。
+      note: 「残す」＝なくさないで、そのままにする。「年配」＝年を取っていること。「不安」＝心配で、落ち着かない気持ち。
+      en: And there's just one thing I'd like to ask. Could you keep booking by phone from now on, too? Among our older customers, there are still a lot who feel uneasy unless it's by phone.
+    teach: { words: [残す, 年配, 不安] }
+    next: c_phone
+
+  # Both fine (not tracked). Canon 239/241: online booking is もう一つの入り口; the phone stays as it is.
+  c_phone:
+    type: choice
+    text: 電話の予約は、なくならない。ネット予約は、もう一つの入り口だ。
+    source: authored
+    hints:
+      ja: 井上さんを、安心させましょう。どちらでも大丈夫です。
+      note: 「入り口」＝中に入る所。ここでは、予約をする方法の一つ。「加える」＝足す。
+      en: Phone booking isn't going away. Online booking is a second way in.
+    options:
+      - { text: はい、お電話の予約は、今までどおり残ります。ネット予約は、もう一つの入り口として加えるものです。, en: "Yes, phone booking stays just as it is. Online booking is something we're adding as a second way in.", next: inoue_relief }
+      - { text: ご安心ください。ネット予約が始まっても、お電話は、これまでと同じように受けられます。, en: "Please don't worry. Even once online booking starts, you'll take phone bookings the same as before.", next: inoue_relief }
+
+  inoue_relief:
+    type: line
+    speaker: inoue
+    text: よかった……。それを伺って、ほっとしました。
+    source: authored
+    hints:
+      ja: 井上さんは、それを聞いて、安心しました。
+      note: 「伺う」＝ここでは「聞く」の謙譲語。「ほっとする」＝心配がなくなって、楽になる。
+      en: Oh, good… I'm so relieved to hear that.
+    teach: { words: [ほっと] }
+    next: c_idea
+
+  # Both fine (not tracked): the player's suggestion (controller ruling), in two wordings.
+  c_idea:
+    type: choice
+    text: 井上さんのノートに並んでいた、お客様の名前が浮かんだ。
+    source: authored
+    hints:
+      ja: ネットが苦手なお客様のために、何かできることを、言ってみましょう。どちらでも大丈夫です。
+      note: 「浮かぶ」＝ここでは、頭の中に出てくる。「載せる」＝ページなどに書いて出す。
+      en: The customers' names lined up in Ms Inoue's notebook come to mind.
+    options:
+      - { text: それでしたら、予約ページの最初の画面に、お電話番号を大きく出してはいかがでしょうか。, en: "In that case, how about showing the phone number large on the first screen of the booking page?", next: matsuda_dewanai }
+      - { text: ネットが苦手な方のために、最初の画面に、電話番号を大きく載せるのはどうでしょうか。, en: "For people who aren't comfortable online, what about putting the phone number in large print on the first screen?", next: matsuda_dewanai }
+
+  matsuda_dewanai:
+    type: line
+    speaker: matsuda
+    text: なるほど。最初に番号が大きく出ていれば、ネットが苦手なお客様も、迷わずにお電話できるのではないでしょうか。
+    source: authored
+    hints:
+      ja: 最初の画面に、電話番号が大きく書いてあると、ネットが苦手なお客様も、すぐに電話できるだろう、と松田さんは思っています。
+      note: 「〜のではないでしょうか」＝たぶん〜だと思う（ひかえめに言う）。「迷う」＝どうしたらいいか、決められない。「〜ずに」＝〜ないで。
+      en: I see. If the number's there in big print from the start, I'd think customers who aren't comfortable online could phone without hesitating.
+    teach: { words: [なるほど, 番号, 迷う], grammar: [g-no-dewa-nai-darou] }
+    next: inoue_dewanai
+
+  inoue_dewanai:
+    type: line
+    speaker: inoue
+    text: ええ。それなら、「ネットはわからないから」と、予約をあきらめてしまう方も、減るのではないでしょうか。
+    source: authored
+    hints:
+      ja: そうすれば、ネットがわからないからと、予約をやめてしまうお客様も、少なくなるだろう、と井上さんは思っています。
+      note: 「あきらめる」＝したいことを、しないと決める。「減る」＝少なくなる。「〜のではないでしょうか」＝たぶん〜だと思う。
+      en: Yes. Then there may well be fewer people who give up on booking because "I don't understand the internet".
+    teach: { words: [あきらめる, 減る], grammar: [g-no-dewa-nai-darou] }
+    next: takahashi_draft
+
+  takahashi_draft:
+    type: line
+    speaker: takahashi
+    text: では、最初の画面の案に、電話番号を大きく入れておきます。十月末のデザインの時に、ご覧いただけますでしょうか。
+    source: authored
+    hints:
+      ja: 高橋さんは、最初の画面の案に、電話番号を大きく書きます。十月の終わりに、見てもらいます。
+      note: 「案」＝まだ決まっていない考えや形。「ご覧いただく」＝見てもらう（ていねい）。
+      en: Then I'll put the phone number in large on the first-screen draft. Could you take a look at it when we do the design at the end of October?
+    teach: { words: [電話番号, 画面] }
+    next: matsuda_next
+
+  matsuda_next:
+    type: line
+    speaker: matsuda
+    text: 承知いたしました。次回は、二週間後の九月十六日、木曜日でいかがでしょう。水曜日は、ショールームが定休日でして。
+    source: authored
+    hints:
+      ja: 次の打ち合わせは、二週間あとの、九月十六日の木曜日にしたい、と松田さんは言っています。水曜日は、ショールームが休みです。
+      note: 「次回」＝次の時。「定休日」＝店などが、毎週決まって休む日。
+      en: Understood. For the next meeting, how about two weeks from now, Thursday the sixteenth of September? The showroom is closed on Wednesdays.
+    teach: { words: [次回, 定休日] }
+    next: c_next
+
+  # Both fine (not tracked); no time is fixed for the 16th here.
+  c_next:
+    type: choice
+    text: 二週間後の木曜日だ。
+    source: authored
+    hints:
+      ja: 松田さんに、返事をしましょう。どちらでも大丈夫です。
+      note: 「伺う」＝ここでは「行く」の謙譲語。
+      en: Thursday in two weeks.
+    options:
+      - { text: 承知いたしました。では、十六日の木曜日に、また伺います。, en: "Understood. We'll come again on Thursday the sixteenth, then.", next: n_leave }
+      - { text: ありがとうございます。十六日の木曜日、よろしくお願いいたします。, en: "Thank you. We look forward to Thursday the sixteenth.", next: n_leave }
+
+  n_leave:
+    type: line
+    text: 三時少し前、松田さんと井上さんに見送られて、ショールームを出た。外は、まだ三十三度だ。
+    source: authored
+    hints:
+      ja: 三時の少し前に、ショールームを出ました。二人が、出口まで送ってくれました。外は、とても暑いです。
+      note: 「見送る」＝帰る人を、出口などまで行って送る。
+      en: A little before three, Mr Matsuda and Ms Inoue saw us off and we left the showroom. Outside it's still thirty-three degrees.
+    teach: { words: [見送る] }
+    next: takahashi_kuse
+
+  takahashi_kuse:
+    type: line
+    speaker: takahashi
+    text: ふう……。{player}さん、「今日は緊張してへん」って言うてたくせに、コーヒー、一口も飲んでへんかったでしょ。
+    source: authored
+    hints:
+      ja: 高橋さんは、「あなたは、緊張していないと言ったのに、コーヒーを少しも飲まなかった」と、からかっています。
+      note: 「〜くせに」＝〜のに（親しい人を、からかう時にも使う）。「緊張」＝心配で、体や心がかたくなること。「一口」＝一回、口に入れるだけの量。「〜てへん」＝関西の「〜ていない」。
+      en: Phew… You said "I'm not nervous today", and yet you didn't drink a single sip of your coffee, did you?
+    teach: { words: [緊張, 一口], grammar: [g-kuse-ni] }
+    next: takahashi_idea
+
+  takahashi_idea:
+    type: line
+    speaker: takahashi
+    text: でも、電話番号の話は、よかったですよ。あれ、井上さんのノートを思い出して、思いついたんやないですか。
+    source: authored
+    hints:
+      ja: 電話番号のアイデアは、よかったです。井上さんのノートのことを考えて、出てきたアイデアでしょう、と高橋さんは言っています。
+      note: 「思いつく」＝考えが、頭にうかぶ。「〜やないですか」＝関西の「〜じゃないですか」。
+      en: But that phone-number idea was good. You thought of it remembering Ms Inoue's notebook, didn't you?
+    teach: { words: [思い出す, 思いつく] }
+    next: close
+
+  close:
+    type: line
+    text: 電話番号が最初に大きく出ていれば、あのノートのお客様たちも、安心して予約できるのではないだろうか。駅までの道で、手帳に、今日のことを書いておこう。
+    source: authored
+    hints:
+      ja: 最初の画面に電話番号があれば、ノートに名前があったお客様も、安心して予約できるだろう、と思います。
+      note: 「〜のではないだろうか」＝たぶん〜だと思う（ひかえめな考え。少し書き言葉）。「手帳」＝予定などを書く、小さいノート。
+      en: If the phone number is big on the first screen, those customers in the notebook may well be able to book without worrying. On the way to the station I'll jot today down in my planner.
+    teach: { words: [手帳], grammar: [g-no-dewa-nai-darou] }
+    next: done
+
+  done:
+    type: end
