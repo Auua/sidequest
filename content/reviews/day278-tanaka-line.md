@@ -15,3 +15,7 @@ No Gemini in Build 40: the controller does the language review and records it wi
 - Pins: 日本庭園 and お客様 glossed; readings 一晩 ひとばん (merged), お琴, 再来週.
 - validate warnings kept: 田中 (name), LINE, 九時半 (merged time).
 - Source: all authored.
+
+## Claude review (2027-01-02)
+
+Read in full. No changes. 田中先輩 built the 予約システム's phone-era bookings (canon 99); her 月見の会 in an unnamed 日本庭園. Set `review: ai-checked`.

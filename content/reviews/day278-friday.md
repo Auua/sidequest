@@ -16,3 +16,7 @@ No Gemini in Build 40: the controller does the language review and records it wi
 - Pins: のぞく 1470840/4 (to take a quick look at), 途中 1582200/2 (in the middle of), 本番 glossed (the real thing, here the actual exam; JMdict's first senses are about performances), 過去問 glossed; readings 描い → かい (表を描いて, not えがいて), 放っておい → ほうっておい (base 放っておく), 一人, 一問, 六回目 etc.
 - validate warnings kept: 過去問, 本番 (glossed); 五回目／三回目／六回目, 七十四 (merged, not taught); 六時半 (merged time); やれる (potential, not taught); ア・イ・ウ・エ; V in a hint note.
 - Source: all authored.
+
+## Claude review (2027-01-02)
+
+Read in full. No changes. 帰ろうとしない on 鈴木さん (twice, all profiles); 部長's とみえる reads as an older man's plain speech, fine; 七十四点 on Tuesday. Set `review: ai-checked`.

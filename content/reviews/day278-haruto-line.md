@@ -14,3 +14,7 @@ No Gemini in Build 40: the controller does the language review and records it wi
 - No typed input, so no dictionary probe.
 - validate warnings kept: ハルト (name), LINE, 九時半 (merged time, not taught), V in a hint note.
 - Source: all authored.
+
+## Claude review (2027-01-02)
+
+Read in full. No changes. Sun 一時 at the top of the 土手 steps (day280-dote says 昼すぎ; consistent); あと十二日 is right. Set `review: ai-checked`.

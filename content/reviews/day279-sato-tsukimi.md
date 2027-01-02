@@ -16,3 +16,7 @@ No Gemini in Build 40: the controller does the language review and records it wi
 - Pins: すすき 1475470 (薄／芒, not 薄い), 穂 1514780/1, 係 1589840/1, 分ける 1503000/2 (to share), 渡す 1444610/3 (to hand over), お月見 glossed; readings お米 おこめ (kuromoji gave おべい), 二人 ふたり, 洗濯物, この前, お月見 (merged), 切り (切りに行く, base 切る). The opening avoids 上の空 (read うわのそら).
 - validate warnings kept: 何本 (counter), 歩ける (potential), V in a hint note, ハルト (f-m variant).
 - Source: all authored.
+
+## Claude review (2027-01-02)
+
+Read in full. No changes. すすき as 稲穂の代わり; she cuts it Tue 14 and hands it over that evening; in other profiles the player brings the 団子 (day279-depato, five each). Set `review: ai-checked`.
