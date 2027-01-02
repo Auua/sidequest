@@ -14,3 +14,7 @@ No Gemini in Build 39: the controller does the language review and records it wi
 - **Targets (all-profile, no variants):** g-totemo-nai on fujii_sixty (十月までに七十点なんて、とても取れないと思っていました), fujii_form (一人では、とても書けません), plus suzuki_slip on the slip path (とても眠れませんでした); g-betsuni-nai on suzuki_easy (別に難しくないですよ), fujii_kana (別に、急いでいたわけじゃないんですけど), fujii_modest (別に、大したことはしていません).
 - Pins: 超える 1593070/2, 項目 1283000/1, 入力 1466850/2, 会場, 送信, 大した 1412960, 済む 1295070/1, 握る 1152720/1, ひく 1169250/6 (かぜをひく), 先 1387210/5, 合う 1284430/2; glosses for 過去問, 本番, 勝手(に).
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. 七十一点 and the application as ruled; 藤井　葵 as in earlier quests; the exam Sat 16 Oct 十時 is new canon (passed to day 272's writer); the two-line fix done. Set `review: ai-checked`.

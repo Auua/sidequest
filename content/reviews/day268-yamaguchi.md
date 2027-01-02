@@ -15,3 +15,7 @@ No Gemini in Build 39: the controller does the language review and records it wi
 - **Targets (all-profile, no variants):** g-n-ja-nai on yamaguchi_guess (困るんじゃない？), yamaguchi_thu (並ぶんじゃない？), yamaguchi_balcony (危ないんじゃない？) — casual, as 山口さん talks to the player; g-ta-tokoro-ni on notice (入り口を入ったところの掲示板に), library_notice (入り口を出たところの返却ポスト), yamaguchi_post (自動ドアを出たところの、すぐ右). Place sense only.
 - Pins: 掲示板 1250630/1, 臨時 1555610/1, 休館, 返却, 列 1558330/1, 植木鉢, 物干し竿, 館長, 近づく, 端, 外す, 寝かせる 1359970/2; gloss 読書感想文; reading 入り口 いりぐち.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. Library closed Wed 25 (news 269); 山口さん in 205 below the player; みどり管理's notice. Set `review: ai-checked`.

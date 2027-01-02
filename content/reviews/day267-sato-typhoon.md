@@ -15,3 +15,7 @@ No Gemini in Build 39: the controller does the language review and records it wi
 - **Targets (all-profile, no variants):** g-betsuni-nai on sato_notafraid (別に怖くはないけど), sato_now (やってみたら、別に難しくなかったの), plus sato_slip on the slip path (別に、無理じゃないの); g-totemo-nai on sato_husband (私一人では、とても下ろせないと思っていたのよ), sato_water (三日分なんて、重くて、とても一度には運べない).
 - Pins: 仕切り 1305170/1, 鉢 1477090/2, 物干し竿, 竿 1214060/1, 下ろす 1589580/1, 外す 1203270/1, 端 1581610/1, あたり 1512080/2, 主人 1579780/2, 飛ばす, 預かる, すだれ 1559100, 寝かせる 1359970/2; readings 懐中電灯, すだれ, 一度, 運べ (base 運ぶ).
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. 佐藤さん's routine and her late husband; third floor; the plants she kept in August. Set `review: ai-checked`.
