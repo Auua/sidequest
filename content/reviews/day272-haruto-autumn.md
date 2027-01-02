@@ -15,3 +15,7 @@ No Gemini in Build 39: the controller does the language review and records it wi
 - Pins: 月見 1255630, 月見団子 (gloss; no JMdict headword), 平日 1507720/1, 誘う 1541900/1, 空ける 1202450/9 (leave one's schedule open), 虫 1426680/1, 鳴く 1532870/1, 切る 1384830/4.
 - partner +1 on c_bye. Reads none; flags none.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. 十五夜 Wed 15 Sep (あと十八日 from Sat 28 is right); place not fixed; no promise beyond the evening. Set `review: ai-checked`.

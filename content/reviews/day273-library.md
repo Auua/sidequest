@@ -18,3 +18,7 @@ No Gemini in Build 39: the controller does the language review and records it wi
 - Pins: 開館 1202580/1, 延ばす 1600290/2, 休館 1836050, 館長 1216240, 原稿用紙 1261370, 付箋 1496460, 一文字 2196030/1 (ひともじ), 場面 1355910/1, 比べる 1483540/1, はる 1427900/1, 窓ぎわ 1401430, 日焼け 1602220/1, そろう 1406110/1, うすい 1475480/2, 帰り 1221250; glosses 読書感想文, 感想文, 貸出票, 返却日. Readings: 読み終わっ (base 読み終わる), 一人 ひとり, 一行目 いちぎょうめ, （火）（水）（日） か／すい／にち.
 - yamaguchi +1 on c_sea. Reads summer_book; flags none.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. Library hours and the closed Wed 25 agree with news 266/269; the three summer books follow summer_book (canon 222); due Sun 12 Sep. Set `review: ai-checked`.

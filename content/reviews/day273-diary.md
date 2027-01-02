@@ -14,3 +14,7 @@ No Gemini in Build 39: the controller does the language review and records it wi
 - Pins: 文 1505090/1 (ぶん; kuromoji gave もじ), 甘い 1213400/1 with 甘かっ read あまかっ (kuromoji gave うまかった), 迎え火 1693730, 送り火 1402650, 見送る 1259830/1, 線 1391780/1, 書き写す 1343760, 付箋 1496460, 中旬 1424490, 公開 1273370, 検討 1258000, 枝 1310530/1, 一晩中 1611360, 超える 1593070/2, 測る 1600650/1, 過去問 2121340, 自由研究 (gloss). Readings: 間 あいだ, 一本 いっぽん, 二人 ふたり, 一冊 いっさつ, （木） もく.
 - Reads yota_research; flags none; no relationships.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. Two fixes: 「おじいちゃんを見送り」 → 「父方のおじいちゃんを見送り」 (the narration rule from Build 37); 藤井さん's 「まぐれかも」 (said only in the others-only day272-fujii-autumn) → 「ぎりぎりです」, which she says at まるや in every profile; gloss updated. The summary of days 267–271 checked against the merged quests. Set `review: ai-checked`.

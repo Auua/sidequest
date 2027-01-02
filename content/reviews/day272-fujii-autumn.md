@@ -16,3 +16,7 @@ No Gemini in Build 39: the controller does the language review and records it wi
 - Pins: 梨 1549860, 過去問 2121340, まぐれ 1611590, 本番 1523150/1, 芋煮会 2570560, 芋煮 2866514, 河原 1590760, 鍋 1459720/1, 申し込み 1605140, 紙袋 1311580, 助かる 1344380/3, 緊張 1241880/1, おすそ分け 1694760, 虫 1426680/1, 鳴く 1532870/1, 月見団子 (gloss). Reading みそ味 みそあじ (kuromoji reads 〜味 as み).
 - fujii +1 on c_moon. Reads none; flags none.
 - Sources: authored.
+
+## Claude review (2027-01-01)
+
+Read in full. No changes. Paper 5 first half on Sat 28; the exam in October (Sat 16, day 267); 仙台's 芋煮. Set `review: ai-checked`.
