@@ -1,7 +1,7 @@
 // Scripted playthrough of the real day269-storm-night quest (content/quests/day269/storm-night.yaml) with QuestRunner.
 // Day 269, 夜 at home (Wed 25 August; all profiles): 台風十一号 at its closest. 母's LINE (ベランダには、決して出ないでね),
-// 藤井さん's LINE from 206, f-m: ハルト's LINE in a variant, 佐藤さん at the door with a 懐中電灯 (a quick goodnight is the
-// slip), tea and her late husband's rule (決して窓のそばで寝ちゃいけない), 心細かったのだ, and 北へ抜けていったのだ.
+// 藤井さん's LINE from 206, f-m: ハルト's LINE in a variant, 佐藤さん at the door with the おせんべい to share (a quick
+// goodnight is the slip), tea and her late husband's rule (決して窓のそばで寝ちゃいけない), 心細かったのだ, and 北へ抜けていったのだ.
 // Targets g-kesshite-nai, g-no-da on nodes every profile sees.
 import { readFileSync } from 'node:fs'
 import { beforeAll, describe, expect, it } from 'vitest'
@@ -82,10 +82,10 @@ const play = (q: CompiledQuest, a: 0 | 1, slip: boolean) => {
   walk(r, ['n_tea', 'sato_tea', 'sato_rule'])
   expect(nodeOf(r)).toBe('c_sato')
   r.choose(a)
-  walk(r, ['n_realize', 'n_quiet', 'sato_bye'])
+  walk(r, ['n_realize', 'sato_bye'])
   expect(nodeOf(r)).toBe('c_bye')
   r.choose(a)
-  walk(r, ['close'])
+  walk(r, ['n_quiet', 'close'])
   expect(r.view().kind).toBe('end')
   return r
 }
@@ -134,11 +134,14 @@ describe('day269-storm-night playthrough', () => {
     }
   })
 
-  it('nobody hurt and no power cut: the torch is only in case; the storm passes by 十一時半', () => {
+  it('nobody hurt and no power cut: 佐藤さん brings the おせんべい; 佐藤さん leaves at 十一時半; the windows rattle all night, quiet towards dawn', () => {
     const fm = all[0] as CompiledQuest
-    expect(textOf(fm, 'sato_door')).toContain('もし停電したら')
-    expect(textOf(fm, 'n_quiet')).toContain('十一時半')
-    for (const id of Object.keys(fm.nodes)) expect(textOf(fm, id)).not.toMatch(/けが|停電した。|停電している/)
+    expect(textOf(fm, 'sato_door')).toContain('おせんべい')
+    expect(textOf(fm, 'open')).toContain('窓のそば')
+    expect(textOf(fm, 'sato_bye')).toContain('十一時半')
+    expect(textOf(fm, 'n_quiet')).toContain('一晩中がたがた')
+    expect(textOf(fm, 'n_quiet')).toContain('明け方')
+    for (const id of Object.keys(fm.nodes)) expect(textOf(fm, id)).not.toMatch(/けが|停電/)
   })
 
   it('slip: a quick goodnight gets a note, then only the remaining options', () => {
